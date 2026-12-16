@@ -36,7 +36,7 @@ Household appliances on the water: washing machine (front, narrow, top-loading, 
 | `defineTools: drycab` | 1112 | — | Сушильный шкаф для одежды: слив конденсата, питание |
 | `defineTools: towel` | 1117 | — | Полотенцесушитель водяной или электрический |
 
-### src/blocks/plumbing/baths.js (1234 строк)
+### src/blocks/plumbing/baths.js (1243 строк)
 
 Baths: built-in (screen/podium) and freestanding
 
@@ -66,12 +66,12 @@ Baths: built-in (screen/podium) and freestanding
 | `bathFinSpec` | 659 | — | Specification rows of the finish of a screen / podium |
 | `bathGklScreen` | 701 | — |  |
 | `bathGklSpec` | 749 | — | Materials of the screen (one layer of boards, tiles on both sides of nothing — only the outside) |
-| `bathPolyW` | 1032 | — | a built-in bath closes the walls it stands against up to its rim (no finish behind it, the finish of the wall comes down onto the rim) and,… |
-| `bathWallContacts` | 1051 | — | Where the rim meets the walls: [{ w, side, a, b (world ends on the face), len }] — from the covered parts |
-| `bathSealBuild` | 1078 | — | 3D of the seal along the rim at the walls, in the local frame of the bath |
-| `bathSealSpec` | 1122 | — | Specification rows of the joint bath — walls (silicone tubes 280 ml ≈ 7.5 m of a 6×6 bead, border pieces 1.85 m) |
-| `bathFinFields` | 1139 | — | Properties of the finish of a screen / podium: material, colour, tile format, joint, layout, mitre |
-| `bathMigrate` | 1202 | — |  |
+| `bathPolyW` | 1031 | — | a built-in bath closes the walls it stands against up to its rim (no finish behind it, the finish of the wall comes down onto the rim) and,… |
+| `bathWallContacts` | 1060 | — | Where the rim meets the walls: [{ w, side, a, b (world ends on the face), len }] — from the covered parts |
+| `bathSealBuild` | 1087 | — | 3D of the seal along the rim at the walls, in the local frame of the bath |
+| `bathSealSpec` | 1131 | — | Specification rows of the joint bath — walls (silicone tubes 280 ml ≈ 7.5 m of a 6×6 bead, border pieces 1.85 m) |
+| `bathFinFields` | 1148 | — | Properties of the finish of a screen / podium: material, colour, tile format, joint, layout, mitre |
+| `bathMigrate` | 1211 | — |  |
 
 ### src/blocks/plumbing/checks-plumbing.js (460 строк)
 
@@ -167,7 +167,7 @@ Floor drains (Viega, MCH, point drains) and pipes in the screed
 | `mkDrain` | 551 | — |  |
 | `defineTools: drain` | 557 | — | Трап (Viega, MCH, TECE, точечный) |
 
-### src/blocks/plumbing/fixtures.js (1211 строк)
+### src/blocks/plumbing/fixtures.js (1217 строк)
 
 Plumbing fixtures registry FIXK and the fixture element type
 

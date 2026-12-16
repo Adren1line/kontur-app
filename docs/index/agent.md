@@ -53,22 +53,22 @@ The one door to the model for the agents
 | `agRedact` | 224 | — | Text without the API key (the key never goes into messages, logs or errors) |
 | `agErrText` | 230 | в | A model error → the text shown to the user (codes → plain Russian; the API key is cut out) |
 
-### src/agent/ops.js (503 строк)
+### src/agent/ops.js (509 строк)
 
 Operations layer of the AI agent: validates and applies a JSON list of operations in ONE undo step, marks every created entity with e.ai (run, source, reason,…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `agPt` | 31 | — |  |
-| `agNum` | 37 | — |  |
-| `agSys` | 47 | — |  |
-| `agPickWallType` | 55 | — | Wall type for kind + thickness: the closest of the suitable types |
-| `agHostPos` | 78 | — |  |
-| `agOnWall` | 91 | — | Position of a wall-mounted element at point p on the nearest face of wall w |
-| `agApply` | 112 | э | (shell 1) |
-| `agRunEnts` | 480 | в |  |
-| `agAccept` | 482 | в |  |
-| `agReject` | 495 | в |  |
+| `agPt` | 32 | — |  |
+| `agNum` | 38 | — |  |
+| `agSys` | 48 | — |  |
+| `agPickWallType` | 56 | — | Wall type for kind + thickness: the closest of the suitable types |
+| `agHostPos` | 79 | — |  |
+| `agOnWall` | 92 | — | Position of a wall-mounted element at point p on the nearest face of wall w |
+| `agApply` | 113 | э | (shell 1) |
+| `agRunEnts` | 486 | в |  |
+| `agAccept` | 488 | в |  |
+| `agReject` | 501 | в |  |
 
 ### src/agent/panel.js (329 строк)
 

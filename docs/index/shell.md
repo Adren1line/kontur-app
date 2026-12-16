@@ -432,25 +432,25 @@ Profiles dialog
 | `initProfilesDialog` | 552 | в | Wires the DXF file input (the window itself is built on the first opening) |
 | `uiHooks.openProfiles` | 589 | — | the door and window panels (building) open this dialog through the hook, not through an import of the shell |
 
-### src/ui/properties.js (815 строк)
+### src/ui/properties.js (828 строк)
 
 Properties panel of the selection
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `devDialogPanel` | 85 | э | Form of a device in the object dialog (XT.dev.dialogPanel): the fields, the block of mechanisms, the light options, the panel of its kind (electrical 1) |
-| `fieldsFor` | 93 | в |  |
-| `fieldGet` | 98 | в | The value a simple field of the panel shows (the type's own `get` first, then the generic reading) |
-| `heldUnderSlab` | 171 | — | A typed height held under the slab over the element (XT.<type>.zMax): above it the value is cut and the log says so |
-| `fieldSet` | 178 | в |  |
-| `titleSelects` | 435 | — | Gives every select of a panel without a hint the full text of its chosen option (the width may cut a long value) |
-| `fitLongLabels` | 448 | — | A label that does not fit a third of the row in two lines (measured; without a layout — longer than LONG_LABEL characters) gets the class «… |
-| `isBasicField` | 472 | — | Is the field basic (always shown on a phone) or advanced (folded into «Дополнительно»)? |
-| `propRowsAdv` | 480 | — | Rows of the fields of one element for the panel: the advanced ones carry class `adv` (hidden on a phone until «Дополнительно» is opened) |
-| `propRow` | 494 | в |  |
-| `finRow` | 508 | — |  |
-| `updateProps` | 519 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
-| `toCatalog` | 773 | — |  |
+| `devDialogPanel` | 86 | э | Form of a device in the object dialog (XT.dev.dialogPanel): the fields, the block of mechanisms, the light options, the panel of its kind (electrical 1) |
+| `fieldsFor` | 94 | в |  |
+| `fieldGet` | 99 | в | The value a simple field of the panel shows (the type's own `get` first, then the generic reading) |
+| `heldUnderSlab` | 172 | — | A typed height held under the slab over the element (XT.<type>.zMax): above it the value is cut and the log says so |
+| `fieldSet` | 179 | в |  |
+| `titleSelects` | 436 | — | Gives every select of a panel without a hint the full text of its chosen option (the width may cut a long value) |
+| `fitLongLabels` | 449 | — | A label that does not fit a third of the row in two lines (measured; without a layout — longer than LONG_LABEL characters) gets the class «… |
+| `isBasicField` | 473 | — | Is the field basic (always shown on a phone) or advanced (folded into «Дополнительно»)? |
+| `propRowsAdv` | 481 | — | Rows of the fields of one element for the panel: the advanced ones carry class `adv` (hidden on a phone until «Дополнительно» is opened) |
+| `propRow` | 495 | в |  |
+| `finRow` | 509 | — |  |
+| `updateProps` | 520 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
+| `toCatalog` | 786 | — |  |
 
 ### src/ui/recovery-ui.js (145 строк)
 

@@ -910,7 +910,6 @@ FIXK.bath = {
         ? []
         : [
             ['Установка', 'cfg.inst', 's', Object.entries(BATHI)],
-            ['Покрытие пола под ванной', 'cfg.floorUnder', 'b'],
             ['Шов у стены', 'cfg.seal', 's', Object.entries(BATH_SEAL)],
             ...(c.inst !== 'legs' ? [['Ниша для ног', 'cfg.toe', 'b']] : []),
             ...(c.inst === 'podium' || c.inst === 'gkl'
@@ -1028,7 +1027,7 @@ FIXK.bath = {
   }
 };
 /* a built-in bath closes the walls it stands against up to its rim (no finish behind it, the finish of the wall
-   comes down onto the rim) and, unless cfg.floorUnder, the floor covering under it */
+   comes down onto the rim) and, unless the property «Чистовой пол под элементом» is on, the floor finish under it */
 const bathPolyW = e => bathOutline(e.cfg, 0, false).map(([x, y]) => LP(e, x, y));
 FACE_BLOCKERS['fix:bath'] = e => {
   bathMigrate(e);
@@ -1038,12 +1037,22 @@ FACE_BLOCKERS['fix:bath'] = e => {
   return { poly: bathPolyW(e), z0: z - 50, z1: z + rimZ(c, 0), by: 'bath' };
 };
 CUTK['fix:bath'] = (e, where) => {
-  if (where !== 'cover') return null;
+  if (where !== 'floor') return null;
   bathMigrate(e);
-  const c = e.cfg;
-  if (c.type === 'free' || c.floorUnder) return null;
-  return bathPolyW(e);
+  return e.cfg.type === 'free' ? null : bathPolyW(e);
 };
+/** The property «Чистовой пол под элементом» of a bath: the old `cfg.floorUnder` is its value for a bath that has none; a free-standing bath has no such property. */
+FIXK.bath.floorFin = e => {
+  bathMigrate(e);
+  return e.cfg.type === 'free' ? null : { def: !!e.cfg.floorUnder };
+};
+/** The footprint of a shower tray (the other bases of a shower are the floor itself). */
+CUTK['fix:shower'] = (e, where) => {
+  const c = e.cfg;
+  if (where !== 'floor' || !c || c.base !== 'tray') return null;
+  return [LP(e, -c.w / 2, 0), LP(e, c.w / 2, 0), LP(e, c.w / 2, c.d), LP(e, -c.w / 2, c.d)];
+};
+FIXK.shower.floorFin = e => (e.cfg && e.cfg.base === 'tray' ? { def: false } : null);
 /* a built-in bath against the walls: the rim right at the wall, the wall finish comes down onto the rim, the joint
    is sealed — sanitary silicone, or a bath border (PVC / ceramic angle) on silicone */
 const BATH_SEAL = { sealant: 'герметик', border: 'бортик (уголок) на герметике', none: 'без уплотнения' };

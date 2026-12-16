@@ -62,7 +62,7 @@
 
 | Ключ | Значение | Регистрация | Блок | Вызывают |
 |---|---|---|---|---|
-| `uiHooks.afterEdit` | (встроена) | src/blocks/building/walls/wall-autojoin.js:119 | building | model 1, shell 1 |
+| `uiHooks.afterEdit` | (встроена) | src/blocks/building/walls/wall-autojoin.js:120 | building | model 1, shell 1 |
 | `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1644 | views | model 1 |
 | `uiHooks.arLayout` | arLayout (src/blocks/views/ar/ar.js:687) | src/blocks/views/ar/ar.js:703 | views | views 1 |
 | `uiHooks.arMsg` | msg (src/blocks/views/ar/ar.js:349) | src/blocks/views/ar/ar.js:1696 | views | views 1 |
@@ -153,8 +153,8 @@
 | `uiHooks.vrOn` | (встроена) | src/blocks/views/ar/vr.js:83 | views | views 1 |
 | `uiHooks.wsPanel` | (встроена) | src/blocks/views/sheet-ui.js:2649 | views | shell 1 |
 | `uiHooks.wsSet` | (встроена) | src/blocks/views/sheet-ui.js:2725 | views | shell 1 |
-| `uiHooks.zoneOps` | ZONE_OP (src/blocks/building/walls/zone-tools.js:21) | src/blocks/building/walls/zone-tools.js:106 | building | building 1, furniture 1 |
-| `uiHooks.zoneOutlineAt` | zoneOutlineAt (src/blocks/building/walls/zone-tools.js:76) | src/blocks/building/walls/zone-tools.js:105 | building | building 1, furniture 1 |
+| `uiHooks.zoneOps` | ZONE_OP (src/blocks/building/walls/zone-tools.js:21) | src/blocks/building/walls/zone-tools.js:110 | building | building 1, furniture 1 |
+| `uiHooks.zoneOutlineAt` | zoneOutlineAt (src/blocks/building/walls/zone-tools.js:79) | src/blocks/building/walls/zone-tools.js:109 | building | building 1, furniture 1 |
 
 ## migrate.step
 
@@ -313,7 +313,7 @@
 | `dist` | 51 | да | distance from point p to the element (negative = inside), null = not hit |
 | `build3` | 49 | да | 3D model (usually MB → meshGroup) |
 | `fields` | 35 | да | simple fields for the generic properties table |
-| `onSet` | 34 | да | called after a form field changed (derived values, normalisation) |
+| `onSet` | 35 | да | called after a form field changed (derived values, normalisation) |
 | `action` | 24 | да | buttons with data-xa="action" in the panel |
 | `labelBox` | 16 | да | the screen box(es) of the caption the element draws on the plan (px; the same text, font and point as the draw, via view2d captionBox); nul… |
 | `specThumb` | 15 | да | miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of th… |
@@ -322,16 +322,18 @@
 | `zLim` | 12 | да | the range of the typed value of the height field `key` (v59.164): the form and `fieldSet` hold the value inside it with a note in the log,… |
 | `anno` | 11 | да | annotation (not part of the model) |
 | `k3own` | 9 | да | k3 returns the whole key (the key is JSON(k3)); otherwise the key is JSON([e, k3(e)]) |
+| `cut` | 8 | да | plan outline ({x,y}) the element cuts out of the finish of the level: 'floor' — the layout of the floor covering, 'ceil' — ceilings (a rail… |
 | `mirror` | 8 | да | called after map when the element is mirrored (f = reflection, th = mirror angle): fixes what a plain map cannot (a wall swaps its ends) |
 | `parts3` | 7 | да | exploded / "parts" model for the object dialog and views |
 | `bind` | 6 | да | binds the controls of the panel after it was rendered (buttons, selects of its own) |
 | `hosted` | 6 | да | lives on a host element (e.host): moved/copied/deleted with it |
 | `ifc` | 6 | да | IFC export: [class, predefined type, property set] |
-| `cut` | 5 | да | plan outline ({x,y}) the element cuts out of the finish of the level: 'floor' — the layout of the floor covering, 'ceil' — ceilings (a rail… |
+| `floorFin` | 5 | да | the element has the property «Чистовой пол под элементом» (`e.finUnder`, true / false; `def` is the value of an element that has none): the… |
 | `ifcSolids` | 5 | да | IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline… |
 | `name` | 5 | да | name of the element in the «Выбрано» line of the properties panel (default: TN[type]) |
 | `panelAfter` | 5 | да | HTML under the properties table (button rows): after «Параметры объекта…», before the issues |
 | `set` | 5 | да | a simple field with its own rule (fieldSet asks the type first): true = handled here, the generic code does not write it |
+| `floorFinFoot` | 4 | да | with `floorFin`: the `cut(e,'floor')` (or CUTK) of the element is its footprint, and the generic code turns it from a cutter of the whole f… |
 | `get` | 4 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `snapOnly` | 4 | да | the snaps of this element are only its keys: no «Ближайшая» / «Нормаль» / «Пересечение» by its prims and no snaps to the edges of its 3D (l… |
 | `followPorts` | 3 | да | after the element changed: moves the connected ends found by `portsOf` to the new places (a duct end to its spigot, a tap to the same run a… |

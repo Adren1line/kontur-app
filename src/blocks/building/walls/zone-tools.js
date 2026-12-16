@@ -14,7 +14,7 @@ import { entsPush, entsSet, newId, selAdd, selClear } from '../../../core/model-
 import { defineTools, kw } from '../../commands/index.js';
 import { log } from '../../uikit/index.js';
 import { drawEnt } from '../../view2d/index.js';
-import { roomAt } from '../slabs/floors.js';
+import { roomAt, roomPolyAt } from '../slabs/floors.js';
 import { rasterOutline } from '../slabs/plan-cutters.js';
 import { opInfo } from './walls.js';
 
@@ -72,11 +72,15 @@ function edgeOpenings(poly, kinds) {
   }
   return out;
 }
-/** Room outline at p with the openings handled by mode (ZONE_OP). */
-function zoneOutlineAt(p, mode) {
-  const r = roomAt(p);
-  if (!r) return null;
-  let poly = r.poly;
+/**
+ * Room outline at p with the openings handled by mode (ZONE_OP). `floor` — the outline of a floor: only the walls that stand on the floor
+ * close the room (a wall hanging over it does not).
+ */
+function zoneOutlineAt(p, mode, floor) {
+  const room = q => (floor ? roomPolyAt(q, { floor: true }) : (roomAt(q) || {}).poly || null);
+  const poly0 = room(p);
+  if (!poly0) return null;
+  let poly = poly0;
   if (!mode || mode === 'wall') return poly;
   if (mode === 'mid' || mode === 'far') {
     const E = edgeOpenings(poly, ['door', 'opening', 'window']);
@@ -96,8 +100,8 @@ function zoneOutlineAt(p, mode) {
       const far = add(x.I.c, mul(x.I.wi.n, -x.s * (x.I.h + 40)));
       rects.push(x.rect(2 * x.I.h));
       if (polys.some(q => inPoly(far, q))) continue;
-      const r2 = roomAt(far);
-      if (r2) polys.push(r2.poly);
+      const r2 = room(far);
+      if (r2) polys.push(r2);
     }
   return polys.length > 1 || rects.length ? unionPolys([...polys, ...rects]) || poly : poly;
 }

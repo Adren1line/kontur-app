@@ -501,48 +501,59 @@ Parts of a floor zone (floorz.parts, «Конструктор пола»): the d
 | `fpJointName` | 484 | в | The profile name: the kind, the material of a profile (the metal), the way it is counted |
 | `fpBars` | 492 | в | Number of bars of a profile of the length L (mm) by the bar length: the bars of 8% reserve for cuts, as the profiles of the finish (trims) |
 | `fpMap` | 495 | в | Moves the zone's parts with a transform of points (copy, move, rotate, mirror): cuts and the seeds of the sets |
-| `fpInner` | 511 | в | A point well inside a region (the centroid, or the middle of the widest horizontal chord when the centroid falls outside): the seed of the… |
+| `fpInner` | 511 | э | A point well inside a region (the centroid, or the middle of the widest horizontal chord when the centroid falls outside): the seed of the… |
 
-### src/blocks/building/slabs/floors.js (1446 строк)
+### src/blocks/building/slabs/floors.js (1687 строк)
 
 Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `floorLayer` | 105 | э | A floor layer with its default thickness (samples 3) |
-| `floorLayersOf` | 108 | э | (samples 3, agent 1, furniture 1) |
-| `rayHitPoly` | 112 | — |  |
-| `zoneDrains` | 128 | — | drains inside a floor zone: [{kind:'pt',c}\|{kind:'ln',a,b}] |
-| `floorsState` | 156 | э | Mutable state of this module that other modules read or change (shell 1) |
-| `zoneSurf` | 159 | э | (finishes 1) |
-| `zoneStack` | 216 | — |  |
-| `zoneLayerFns` | 230 | — | z-functions per layer: returns [{k,th,bot(x,y),top(x,y)}] |
-| `floorZoneAt` | 257 | э | (heating 1, plumbing 1) |
-| `floorAt` | 275 | э | The floor build-up at a point: { zone, ffl (finished floor), slabTop, above (layers over the screed), scr (screed thickness), base } where… (plumbing 5, heating 1, routing 1, shell 1) |
-| `scrMinAll` | 291 | э | (electrical 2, plumbing 1) |
-| `zoneTris` | 300 | — |  |
-| `cutTris` | 359 | — | Triangles minus the outlines of what cuts the floor (convectors, columns, shafts, floor boxes, drains) |
-| `boundaryRim` | 366 | — | Boundary edges [A, B] (points, the solid on the left) of an upward-facing triangulation, with T-junctions resolved |
-| `rimPoints` | 418 | — | Points of an outline edge A→B: the vertices of the triangulation lying on it plus a uniform subdivision (so that the rim has no T-junctions) |
-| `floorBuild` | 430 | — |  |
-| `floorSound` | 527 | — | The soundproofing floor «ТН-ПОЛ Акустик Проф» of a zone (a ТЕХНОФЛОР plate under the screed): the row of the document's table (ΔLnw, total)… |
-| `floorChecks` | 542 | э | The checks of a floor zone; a zone divided into parts gives the checks of each part (with its number) and those of the joints (plumbing 1) |
-| `floorChecks0` | 550 | — | The checks of one floor zone (the whole zone or a part of it as a virtual zone) |
-| `roomLbl` | 624 | — | The caption of a room on the plan (name: finish; the pie and the levels): two lines, each with its font and screen point, placed at the cen… |
-| `XT.floorz` | 647 | — |  |
-| `floorCutKeys` | 1017 | — | Snap points of the dividing lines of a zone: the vertices and the middles of the sides |
-| `floorCutPrims` | 1027 | — | Snap and trim primitives of the dividing lines (arcs by the flattened line) |
-| `fpSetMat` | 1043 | э | Sets the covering of a part of a zone by the material (the finishing layer, the format, the pattern, the joint, the gap and the colour foll… (shell 1) |
-| `mkFloorZ` | 1074 | — |  |
-| `addFloorZ` | 1169 | э | (shell 1) |
-| `roomAt` | 1186 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
-| `roomPolyAt` | 1190 | э | (commands 2, agent 1, plumbing 1, shell 1, views 1) |
-| `rasterLoop` | 1266 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
-| `wallsFootprint` | 1332 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
-| `distToPoly` | 1399 | э | (plumbing 3, model 1) |
-| `dpSimplify` | 1404 | — |  |
-| `defineTools: floorz` | 1434 | — | Пол: пирог, стяжка, наливной, уклоны |
-| `defineTools: floorparts` | 1440 | — | Конструктор пола: участки, покрытия, стыки и профили |
+| `floorLayer` | 106 | э | A floor layer with its default thickness (samples 3) |
+| `floorLayersOf` | 109 | э | (samples 3, agent 1, furniture 1) |
+| `rayHitPoly` | 113 | — |  |
+| `zoneDrains` | 129 | — | drains inside a floor zone: [{kind:'pt',c}\|{kind:'ln',a,b}] |
+| `floorsState` | 157 | э | Mutable state of this module that other modules read or change (shell 1) |
+| `zoneSurf` | 160 | э | (finishes 1) |
+| `zoneStack` | 217 | — |  |
+| `zoneLayerFns` | 231 | — | z-functions per layer: returns [{k,th,bot(x,y),top(x,y)}] |
+| `floorZoneAt` | 258 | э | (heating 1, plumbing 1) |
+| `floorAt` | 276 | э | The floor build-up at a point: { zone, ffl (finished floor), slabTop, above (layers over the screed), scr (screed thickness), base } where… (plumbing 5, heating 1, routing 1, shell 1) |
+| `scrMinAll` | 292 | э | (electrical 2, plumbing 1) |
+| `zoneTris` | 301 | — |  |
+| `cutTris` | 360 | — | Triangles minus the outlines of what cuts the floor (convectors, columns, shafts, floor boxes, drains) |
+| `boundaryRim` | 367 | — | Boundary edges [A, B] (points, the solid on the left) of an upward-facing triangulation, with T-junctions resolved |
+| `rimPoints` | 419 | — | Points of an outline edge A→B: the vertices of the triangulation lying on it plus a uniform subdivision (so that the rim has no T-junctions) |
+| `floorLayerGeom` | 437 | — | The plan geometry of the layers of a floor zone that are cut by the same cutters: the triangles of the zone minus the cutters, the rim alon… |
+| `floorBuild` | 464 | — |  |
+| `floorSound` | 543 | — | The soundproofing floor «ТН-ПОЛ Акустик Проф» of a zone (a ТЕХНОФЛОР plate under the screed): the row of the document's table (ΔLnw, total)… |
+| `floorChecks` | 558 | э | The checks of a floor zone; a zone divided into parts gives the checks of each part (with its number) and those of the joints (plumbing 1) |
+| `floorWallIntrusion` | 573 | — | How much of the outline of a floor zone lies in the bodies of the walls that cross its edge (the openings down to the floor are not bodies;… |
+| `floorZoneBox` | 580 | — | Bounding box [x0, y0, x1, y1] of an outline |
+| `floorNetArea` | 595 | — | The area of a floor zone without the bodies that stand on the floor, mm²: what the layers of the build-up really cover |
+| `wallsSig` | 610 | — | Signature of the walls (and the openings in them) of the level: a change of any wall changes it |
+| `floorsFollowWalls` | 630 | в | After an edit (the hook afterEdit, once per finished action, in the undo step of the edit): when the walls of the level changed, the zones… |
+| `floorSrcOf` | 654 | э | The origin of a zone found from a room: { p: the point in the room, op: the mode of the openings, sig: signature of the outline } — what «О… (agent 1, furniture 1) |
+| `floorSig` | 658 | — | Short signature of an outline: an edit of its vertices changes it (tells an outline found from the room from one edited by hand) |
+| `floorFitToWalls` | 670 | — | Brings the outline of a floor zone to the faces of the walls: a zone made by «Заполнение» that has not been edited by hand finds its room a… |
+| `floorChecks0` | 714 | — | The checks of one floor zone (the whole zone or a part of it as a virtual zone) |
+| `roomLbl` | 788 | — | The caption of a room on the plan (name: finish; the pie and the levels): two lines, each with its font and screen point, placed at the cen… |
+| `XT.floorz` | 811 | — |  |
+| `floorCutKeys` | 1198 | — | Snap points of the dividing lines of a zone: the vertices and the middles of the sides |
+| `floorCutPrims` | 1208 | — | Snap and trim primitives of the dividing lines (arcs by the flattened line) |
+| `fpSetMat` | 1224 | э | Sets the covering of a part of a zone by the material (the finishing layer, the format, the pattern, the joint, the gap and the colour foll… (shell 1) |
+| `mkFloorZ` | 1255 | — |  |
+| `addFloorZ` | 1357 | э | Adds a floor zone with the outline `poly` (shell 1) |
+| `roomAt` | 1375 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
+| `roomPolyAt` | 1385 | э | The outline of the room at p from the faces of the walls (the raster flood fill on a 20 mm grid, snapped to the faces) (commands 2, plumbing 1, shell 1, views 1) |
+| `roomFloorPolyAt` | 1468 | э | The outline of the room at p for a floor: like roomPolyAt, but only the walls that stand on the floor close the room (a wall hanging over i… (agent 1, furniture 1) |
+| `rasterLoop` | 1475 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
+| `snapRasterLoop` | 1522 | — | A boundary loop of raster cells simplified, each edge moved onto the nearest parallel wall face and the corners rebuilt; null when nothing… |
+| `wallsFootprint` | 1573 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
+| `distToPoly` | 1640 | э | (plumbing 3, model 1) |
+| `dpSimplify` | 1645 | — |  |
+| `defineTools: floorz` | 1675 | — | Пол: пирог, стяжка, наливной, уклоны |
+| `defineTools: floorparts` | 1681 | — | Конструктор пола: участки, покрытия, стыки и профили |
 
 ### src/blocks/building/slabs/level-links.js (405 строк)
 
@@ -618,28 +629,31 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 | `initLevels` | 508 | э | Floor switcher in the header (▼ name ▲) and PgUp / PgDn (shell 1) |
 | `afterRestore` | 534 | — |  |
 
-### src/blocks/building/slabs/plan-cutters.js (324 строк)
+### src/blocks/building/slabs/plan-cutters.js (371 строк)
 
 Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `CUTK` | 15 | э | Cut outlines by type and kind: CUTK['dev:flbox'] = (e, where) => [{x, y}] \| null (plumbing 3, routing 1) |
-| `cutArea` | 16 | — |  |
-| `cutHull` | 26 | — | Convex hull (CCW) of [x, y] points |
-| `planCutters` | 47 | — | Outlines that cut the floor (where 'floor') or the ceiling ('ceil') of the current level: [{ e, poly: [{x,y}], q: [[x,y]] convex CCW, box:… |
-| `cutHalf` | 79 | — | Part of the polygon on the left of a→b (keep) or on the right |
-| `subtractConvex` | 99 | — | Polygon [[x,y]] minus a convex CCW polygon → list of polygons |
-| `cutBoxOf` | 111 | — |  |
-| `boxOverlap` | 124 | — |  |
-| `cutPolys` | 126 | э | Polygons [[x,y]] with all cutters removed (cutters from planCutters) (finishes 1) |
-| `cuttersIn` | 139 | в | Cutters that boxOverlap the zone polygon ({x,y} points) |
-| `coverCuttersIn` | 145 | э | What cuts a floor covering: everything that cuts the floor, and what stands on the floor with no covering under it (where 'cover': a built-… (finishes 1) |
-| `clipZone` | 149 | в | 2D: limits the following drawing to the zone minus the cutters (even–odd clip); call inside ctx.save() |
-| `cutSimplify` | 167 | — |  |
-| `rasterOutline` | 204 | в | Outer outline of the region where inside(x, y) is true, traced on a grid of st mm inside box [x0, y0, x1, y1]; each edge is snapped onto th… |
-| `segsOf` | 292 | — |  |
-| `zoneMinusCutters` | 297 | в | A zone outline with the cutters that cross its edge taken out (columns at walls, shafts in corners): { pts, holes } — holes are the cutters… |
+| `CUTK` | 16 | э | Cut outlines by type and kind: CUTK['dev:flbox'] = (e, where) => [{x, y}] \| null (plumbing 3, routing 1) |
+| `cutArea` | 17 | — |  |
+| `cutHull` | 27 | — | Convex hull (CCW) of [x, y] points |
+| `floorFinOf` | 49 | э | The property «Чистовой пол под элементом» of an element: null when its type has none (no hook `floorFin`) (shell 1) |
+| `planCutters` | 65 | — | Outlines that cut the floor (where 'floor') or the ceiling ('ceil') of the current level: [{ e, poly: [{x,y}], q: [[x,y]] convex CCW, box:… |
+| `cutHalf` | 108 | — | Part of the polygon on the left of a→b (keep) or on the right |
+| `subtractConvex` | 128 | — | Polygon [[x,y]] minus a convex CCW polygon → list of polygons |
+| `cutBoxOf` | 140 | — |  |
+| `boxOverlap` | 153 | — |  |
+| `cutPolys` | 155 | э | Polygons [[x,y]] with all cutters removed (cutters from planCutters) (finishes 1) |
+| `cuttersIn` | 168 | в | Cutters that boxOverlap the zone polygon ({x,y} points) |
+| `coverCuttersIn` | 174 | э | What cuts a floor covering: everything that cuts the floor, and what stands on the floor with no finish under it (where 'cover': a bath, a… (finishes 1) |
+| `clipZone` | 178 | в | 2D: limits the following drawing to the zone minus the cutters (even–odd clip); call inside ctx.save() |
+| `cutSimplify` | 196 | — |  |
+| `rasterOutline` | 233 | в | Outer outline of the region where inside(x, y) is true, traced on a grid of st mm inside box [x0, y0, x1, y1]; each edge is snapped onto th… |
+| `crossesEdge` | 322 | — | True when an edge of the outline a crosses an edge of the outline b (a wall that runs through a zone from side to side has no vertex inside… |
+| `nearEdge` | 329 | — | True when a vertex of the outline b lies within 6 mm of an edge of the outline a |
+| `segsOf` | 337 | — |  |
+| `zoneMinusCutters` | 342 | в | A zone outline with the cutters that cross its edge taken out (columns at walls, shafts in corners): { pts, holes } — holes are the cutters… |
 
 ### src/blocks/building/slabs/railings.js (305 строк)
 
@@ -801,15 +815,15 @@ Stairs: geometry, solids, treads/finishes, railings on stairs, plan, checks, wal
 | `stairSplit` | 1884 | в |  |
 | `defineTools: stair` | 1929 | — | Лестница |
 
-### src/blocks/building/structure/gkl-bodies.js (426 строк)
+### src/blocks/building/structure/gkl-bodies.js (435 строк)
 
 Modelled GKL bodies: boxes, suspended fireplaces, niches
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `gbodyCalc` | 45 | в |  |
-| `XT.gbody` | 107 | — |  |
-| `gbodyLoad` | 377 | — |  |
+| `gbodyCalc` | 46 | в |  |
+| `XT.gbody` | 108 | — |  |
+| `gbodyLoad` | 386 | — |  |
 
 ### src/blocks/building/structure/reinforcement.js (1072 строк)
 
@@ -863,39 +877,40 @@ Revision (access) hatches: frames, reach of hatches, which elements need access,
 | `hatchAxis` | 882 | э | Explode/preview axis of a revision hatch: along its normal (walls) or vertical (floor/ceiling) (shell 1) |
 | `defineTools: rhatch` | 890 | — | Ревизионный люк |
 
-### src/blocks/building/structure/solid-body.js (810 строк)
+### src/blocks/building/structure/solid-body.js (828 строк)
 
 Universal solid bodies («Тело»): boxes, podiums, niches, fireplaces, columns casings, furniture-like built-ins
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `SMAT` | 29 | э | Body materials (commands 1, shell 1) |
-| `SINS` | 76 | э | Inserts (reinforcement inside a body) (shell 1) |
-| `SFIN` | 85 | э | Finishes applied to faces (shell 1) |
-| `SPTS` | 96 | э | Electrical points on faces (shell 1) |
-| `solidEval` | 107 | э | The body as parts by material: { parts: [{ mat, P (polygons), ins }], faces: Map key → face } (shell 1) |
-| `insideSolid` | 150 | — | Is a point inside a polygon solid (ray casting along +x with a tiny skew)? |
-| `pointInPoly3` | 164 | — |  |
-| `solidFaces` | 181 | э | Logical faces with their state: against a wall / floor / ceiling / another part (not finished, not clad) (shell 1) |
-| `solidDefFin` | 206 | — |  |
-| `faceFrame` | 215 | — | 2D frame of a face: u horizontal (or x for horizontal faces), v up / y |
-| `face2D` | 219 | э | Face polygons in 2D (face frame), bbox in the frame (shell 1) |
-| `clipArea` | 231 | — | Area of the part of convex polygon (2D) inside an axis-aligned rect |
-| `faceLayout` | 262 | э | Layout of a face: sheets (framed materials) or tiles / panels (finish): cells of the grid with the covered area (shell 1) |
-| `solidCalc` | 309 | э | All quantities of the body: per part, finishes, points, totals (shell 2) |
-| `solidMiter` | 359 | — | 45° mitre of tiles / stone on the outer edges of a body: the length of the convex edges where two faces with a tile finish meet (e.g. the c… |
-| `solidEdgeLen` | 364 | — | Length of the edges shared by the faces of the list (convexOnly: the outer edges only), mm |
-| `solidFrameCfg` | 414 | — | Frame settings of a body: system and step of the studs (OSB — on a wooden frame by default) |
-| `solidFrame` | 424 | — | Frame of one framed material of a body: studs on every clad face (vertical faces — vertical studs across the width, horizontal faces — ribs… |
-| `solidSplitLen` | 453 | — | Length of the seams inside faces (one face split into polygons by the CSG), counted twice — as in perimeters |
-| `planPolys` | 483 | — | Plan outline polygons: projections of the faces looking up (tops) and the vertical faces (edges) |
-| `solidMaterialsName` | 497 | — |  |
-| `XT.solid` | 501 | — |  |
-| `solidMeshes` | 725 | — | Meshes of a body: faces coloured by finish; parts view adds inserts and frame lines |
-| `newSolid` | 766 | э | New body from a plan polygon: one 'add' feature from z0 to z1 (commands 1, shell 1) |
-| `addFeature` | 791 | э | Adds a feature (push/pull result) and returns it (shell 1) |
-| `solidTouch` | 798 | э | (shell 1) |
-| `solidInfo` | 802 | — | Summary for tests / panels |
+| `SMAT` | 30 | э | Body materials (commands 1, shell 1) |
+| `SINS` | 77 | э | Inserts (reinforcement inside a body) (shell 1) |
+| `SFIN` | 86 | э | Finishes applied to faces (shell 1) |
+| `SPTS` | 97 | э | Electrical points on faces (shell 1) |
+| `solidEval` | 108 | э | The body as parts by material: { parts: [{ mat, P (polygons), ins }], faces: Map key → face } (shell 1) |
+| `insideSolid` | 151 | — | Is a point inside a polygon solid (ray casting along +x with a tiny skew)? |
+| `pointInPoly3` | 165 | — |  |
+| `solidFaces` | 182 | э | Logical faces with their state: against a wall / floor / ceiling / another part (not finished, not clad) (shell 1) |
+| `solidDefFin` | 207 | — |  |
+| `faceFrame` | 216 | — | 2D frame of a face: u horizontal (or x for horizontal faces), v up / y |
+| `face2D` | 220 | э | Face polygons in 2D (face frame), bbox in the frame (shell 1) |
+| `clipArea` | 232 | — | Area of the part of convex polygon (2D) inside an axis-aligned rect |
+| `faceLayout` | 263 | э | Layout of a face: sheets (framed materials) or tiles / panels (finish): cells of the grid with the covered area (shell 1) |
+| `solidCalc` | 310 | э | All quantities of the body: per part, finishes, points, totals (shell 2) |
+| `solidMiter` | 360 | — | 45° mitre of tiles / stone on the outer edges of a body: the length of the convex edges where two faces with a tile finish meet (e.g. the c… |
+| `solidEdgeLen` | 365 | — | Length of the edges shared by the faces of the list (convexOnly: the outer edges only), mm |
+| `solidFrameCfg` | 415 | — | Frame settings of a body: system and step of the studs (OSB — on a wooden frame by default) |
+| `solidFrame` | 425 | — | Frame of one framed material of a body: studs on every clad face (vertical faces — vertical studs across the width, horizontal faces — ribs… |
+| `solidSplitLen` | 454 | — | Length of the seams inside faces (one face split into polygons by the CSG), counted twice — as in perimeters |
+| `planPolys` | 484 | — | Plan outline polygons: projections of the faces looking up (tops) and the vertical faces (edges) |
+| `solidMaterialsName` | 498 | — |  |
+| `solidFloorCut` | 503 | — | What a solid cuts out of the floor: the bottom faces of its parts that rest on the floor (no higher than WALL_FLOOR_REACH) |
+| `XT.solid` | 514 | — |  |
+| `solidMeshes` | 743 | — | Meshes of a body: faces coloured by finish; parts view adds inserts and frame lines |
+| `newSolid` | 784 | э | New body from a plan polygon: one 'add' feature from z0 to z1 (commands 1, shell 1) |
+| `addFeature` | 809 | э | Adds a feature (push/pull result) and returns it (shell 1) |
+| `solidTouch` | 816 | э | (shell 1) |
+| `solidInfo` | 820 | — | Summary for tests / panels |
 
 ### src/blocks/building/structure/steel-profiles.js (269 строк)
 
@@ -930,7 +945,7 @@ Collisions of load-bearing structure (columns, beams) with openings (doors, wind
 | `structClashIssues` | 138 | в | Model check: clashes left in the project (older files) |
 | `guardChange` | 142 | — | → structGuard |
 
-### src/blocks/building/structure/structure.js (694 строк)
+### src/blocks/building/structure/structure.js (697 строк)
 
 Load-bearing structure: columns and beams
 
@@ -944,15 +959,15 @@ Load-bearing structure: columns and beams
 | `rebarLocal` | 78 | — |  |
 | `placeOnCol` | 105 | э | (commands 1) |
 | `XT.col` | 135 | — |  |
-| `colName` | 350 | — |  |
-| `drawSteelCol` | 356 | — |  |
-| `buildSteelCol` | 408 | — |  |
-| `steelSpec` | 447 | — | Specification rows of a steel column / beam: steel by mass, plates, anchors, fire protection |
-| `XT.beam` | 488 | — |  |
-| `beamName` | 668 | — |  |
-| `beamMB` | 674 | — | Mesh builder in the beam frame: x across, y up from the section centre, z along the beam from a |
-| `structSpan` | 682 | — | Height range { z0, z1 } of a column or beam: what the cutaway of the 3D view compares with the cut height (XT.<type>.cutSpan) |
-| `structBox` | 687 | э | Plan footprint and height range of a structural element (for clash checks) (commands 1, hvac 1) |
+| `colName` | 353 | — |  |
+| `drawSteelCol` | 359 | — |  |
+| `buildSteelCol` | 411 | — |  |
+| `steelSpec` | 450 | — | Specification rows of a steel column / beam: steel by mass, plates, anchors, fire protection |
+| `XT.beam` | 491 | — |  |
+| `beamName` | 671 | — |  |
+| `beamMB` | 677 | — | Mesh builder in the beam frame: x across, y up from the section centre, z along the beam from a |
+| `structSpan` | 685 | — | Height range { z0, z1 } of a column or beam: what the cutaway of the 3D view compares with the cut height (XT.<type>.cutSpan) |
+| `structBox` | 690 | э | Plan footprint and height range of a structural element (for clash checks) (commands 1, hvac 1) |
 
 ### src/blocks/building/ved-building.js (202 строк)
 
@@ -1036,19 +1051,19 @@ Curved walls: a wall with `arc` — the sagitta (mm) of its axis, positive to th
 | `sagittaThrough` | 156 | э | Sagitta of the arc through a, b and a third point m (signed like `arc`); null when the points are in line (commands 1) |
 | `sagittaOfR` | 172 | э | Sagitta for a radius R (the shorter arc), with the side of the bulge sgn (commands 1, shell 1) |
 
-### src/blocks/building/walls/wall-autojoin.js (144 строк)
+### src/blocks/building/walls/wall-autojoin.js (147 строк)
 
 Walls join (L mitre / butt, T, X) only where their axis ends meet exactly
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `axisCross` | 20 | — | Crossing of the axis lines of two walls (null for parallel ones) |
-| `autoJoinEnd` | 34 | э | Moves the end `k` ('a' \| 'b') of wall w onto the wall it touches (commands 1) |
-| `autoJoinWalls` | 81 | — | Free ends of the given walls (or all walls) joined to their neighbours; returns the count |
-| `autoJoinAfterEdit` | 94 | — | After every edit: free ends of the walls of the level that stop at another wall (drawn separately, moved by a grip, imported) are joined |
-| `uiHooks.afterEdit` | 119 | — | after every edit: the ends are joined, then the heights of the walls are put in force (the level, the slab over a wall: slabs/wall-cap.js) |
-| `joinWallsCmd` | 124 | э | Command «Состыковать стены»: the selected walls, or all walls of the level (shell 1) |
-| `defineTools: joinwalls` | 134 | — |  |
+| `axisCross` | 21 | — | Crossing of the axis lines of two walls (null for parallel ones) |
+| `autoJoinEnd` | 35 | э | Moves the end `k` ('a' \| 'b') of wall w onto the wall it touches (commands 1) |
+| `autoJoinWalls` | 82 | — | Free ends of the given walls (or all walls) joined to their neighbours; returns the count |
+| `autoJoinAfterEdit` | 95 | — | After every edit: free ends of the walls of the level that stop at another wall (drawn separately, moved by a grip, imported) are joined |
+| `uiHooks.afterEdit` | 120 | — | after every edit: the ends are joined, then the heights of the walls are put in force (the level, the slab over a wall: slabs/wall-cap.js) |
+| `joinWallsCmd` | 127 | э | Command «Состыковать стены»: the selected walls, or all walls of the level (shell 1) |
+| `defineTools: joinwalls` | 137 | — |  |
 
 ### src/blocks/building/walls/wall-corners.js (346 строк)
 
@@ -1140,15 +1155,15 @@ Wall types: Knauf systems and layered walls, materials, finishes
 | `docDefaults.wtypes` | 412 | — | → defaultWallTypes |
 | `migrate.step(order 10)` | 414 | — | migration of older projects: every wall has a type and finishes of both sides |
 
-### src/blocks/building/walls/wall-xt.js (496 строк)
+### src/blocks/building/walls/wall-xt.js (503 строк)
 
 XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.wall` | 43 | — |  |
-| `wallCoreSurf` | 483 | — | The 3D surface of the core layer of a wall type (core/surface.js): reinforced concrete — pores and seams of the pour, ceramic and silicate… |
-| `wallCoreCol` | 489 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
+| `XT.wall` | 45 | — |  |
+| `wallCoreSurf` | 490 | — | The 3D surface of the core layer of a wall type (core/surface.js): reinforced concrete — pores and seams of the pour, ceramic and silicate… |
+| `wallCoreCol` | 496 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
 
 ### src/blocks/building/walls/walls.js (1567 строк)
 
@@ -1199,7 +1214,7 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | `migrate.step(order 90)` | 1560 | — | → syncWalls |
 | `afterAdd(order 5)` | 1562 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
 
-### src/blocks/building/walls/zone-tools.js (296 строк)
+### src/blocks/building/walls/zone-tools.js (300 строк)
 
 Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об…
 
@@ -1209,14 +1224,14 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | `boxOfPts` | 29 | — |  |
 | `unionPolys` | 44 | — | Union of polygons as one outline (raster trace snapped back to their edges) |
 | `edgeOpenings` | 49 | — | Openings (doors, portals, floor-level windows) on the edge of a polygon: side, rect from the face inwards |
-| `zoneOutlineAt` | 76 | — | Room outline at p with the openings handled by mode (ZONE_OP) |
-| `uiHooks.zoneOutlineAt` | 105 | — | → zoneOutlineAt |
-| `uiHooks.zoneOps` | 106 | — | → ZONE_OP |
-| `zoneAtPt` | 110 | — |  |
-| `halfPoly` | 118 | — |  |
-| `splitZone` | 145 | — | Splits zone z by the line a–b; returns the new zone or null |
-| `mkZoneSplit` | 170 | — |  |
-| `mergeZones` | 216 | — |  |
-| `mkZoneMerge` | 246 | — |  |
-| `defineTools: ztrans` | 286 | — | Переход: граница внутри пола или потолка, зона делится на две |
-| `defineTools: zmerge` | 291 | — | Объединить полы или потолки в один, вместе с проёмами между ними |
+| `zoneOutlineAt` | 79 | — | Room outline at p with the openings handled by mode (ZONE_OP) |
+| `uiHooks.zoneOutlineAt` | 109 | — | → zoneOutlineAt |
+| `uiHooks.zoneOps` | 110 | — | → ZONE_OP |
+| `zoneAtPt` | 114 | — |  |
+| `halfPoly` | 122 | — |  |
+| `splitZone` | 149 | — | Splits zone z by the line a–b; returns the new zone or null |
+| `mkZoneSplit` | 174 | — |  |
+| `mergeZones` | 220 | — |  |
+| `mkZoneMerge` | 250 | — |  |
+| `defineTools: ztrans` | 290 | — | Переход: граница внутри пола или потолка, зона делится на две |
+| `defineTools: zmerge` | 295 | — | Объединить полы или потолки в один, вместе с проёмами между ними |

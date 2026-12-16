@@ -65,7 +65,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (237 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (158 из 395) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (241 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (158 из 399) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -126,6 +126,7 @@
 | `CEILK` | `src/blocks/building/slabs/ceilings.js` | commands (1) |
 | `ceilLayout` | `src/blocks/building/slabs/ceilings.js` | electrical (1) |
 | `ceilOutline` | `src/blocks/building/slabs/ceilings.js` | finishes (1), hvac (1) |
+| `fpInner` | `src/blocks/building/slabs/floor-parts.js` | — |
 | `fpJointNames` | `src/blocks/building/slabs/floor-parts.js` | finishes (1) |
 | `fpRegions` | `src/blocks/building/slabs/floor-parts.js` | shell (1) |
 | `fpInfo` | `src/blocks/building/slabs/floor-parts-ui.js` | shell (1) |
@@ -137,11 +138,13 @@
 | `floorChecks` | `src/blocks/building/slabs/floors.js` | plumbing (1) |
 | `floorLayer` | `src/blocks/building/slabs/floors.js` | samples (3) |
 | `floorLayersOf` | `src/blocks/building/slabs/floors.js` | samples (3), agent (1), furniture (1) |
+| `floorSrcOf` | `src/blocks/building/slabs/floors.js` | agent (1), furniture (1) |
 | `floorsState` | `src/blocks/building/slabs/floors.js` | shell (1) |
 | `floorZoneAt` | `src/blocks/building/slabs/floors.js` | heating (1), plumbing (1) |
 | `fpSetMat` | `src/blocks/building/slabs/floors.js` | shell (1) |
 | `roomAt` | `src/blocks/building/slabs/floors.js` | electrical (2), drafting (1), furniture (1), heating (1), hvac (1), network (1) |
-| `roomPolyAt` | `src/blocks/building/slabs/floors.js` | commands (2), agent (1), plumbing (1), shell (1), views (1) |
+| `roomFloorPolyAt` | `src/blocks/building/slabs/floors.js` | agent (1), furniture (1) |
+| `roomPolyAt` | `src/blocks/building/slabs/floors.js` | commands (2), plumbing (1), shell (1), views (1) |
 | `scrMinAll` | `src/blocks/building/slabs/floors.js` | electrical (2), plumbing (1) |
 | `wallsFootprint` | `src/blocks/building/slabs/floors.js` | commands (1), network (1) |
 | `zoneSurf` | `src/blocks/building/slabs/floors.js` | finishes (1) |
@@ -184,6 +187,7 @@
 | `coverCuttersIn` | `src/blocks/building/slabs/plan-cutters.js` | finishes (1) |
 | `CUTK` | `src/blocks/building/slabs/plan-cutters.js` | plumbing (3), routing (1) |
 | `cutPolys` | `src/blocks/building/slabs/plan-cutters.js` | finishes (1) |
+| `floorFinOf` | `src/blocks/building/slabs/plan-cutters.js` | shell (1) |
 | `offsetPolyline` | `src/blocks/building/slabs/railings.js` | electrical (2) |
 | `slabHoles` | `src/blocks/building/slabs/railings.js` | view3d (1) |
 | `slabOutline` | `src/blocks/building/slabs/railings.js` | commands (1), view3d (1) |
@@ -313,7 +317,7 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 42 / 293 | ок |
+| geometry | 0 | 43 / 295 | ок |
 | kernel | 0 | 25 / 61 | ок |
 | model | 1 | 42 / 204 | ок |
 | catalog | 2 | 6 / 9 | мимо depends |
@@ -377,10 +381,10 @@
 | `src/blocks/building/slabs/ceilings.js` | 1190 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
 | `src/blocks/building/slabs/floor-parts-ui.js` | 645 | «Конструктор пола»: what the floor zone does with its parts (floor-parts.js) — the joints between the regions (kinds by the difference of heights and coverings… |
 | `src/blocks/building/slabs/floor-parts.js` | 532 | Parts of a floor zone (floorz.parts, «Конструктор пола»): the dividing lines and closed outlines drawn inside a zone (polylines with arc segments, the same dat… |
-| `src/blocks/building/slabs/floors.js` | 1446 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
+| `src/blocks/building/slabs/floors.js` | 1687 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
 | `src/blocks/building/slabs/level-links.js` | 405 | Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or… |
 | `src/blocks/building/slabs/levels.js` | 540 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
-| `src/blocks/building/slabs/plan-cutters.js` | 324 | Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите |
+| `src/blocks/building/slabs/plan-cutters.js` | 371 | Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите |
 | `src/blocks/building/slabs/railings.js` | 305 | Railings as standalone elements (galleries, openings) and slab holes |
 | `src/blocks/building/slabs/roof.js` | 378 | Roof — a visual element (no layers, no structure): over an outline (by points or the outline of the level's walls) |
 | `src/blocks/building/slabs/second-light.js` | 260 | «Второй свет» (a double-height room) |
@@ -390,29 +394,29 @@
 | `src/blocks/building/sound-systems.js` | 164 | Soundproofing systems of the manufacturer (task 14 of the roadmap) as DATA over the existing machinery: wall systems are templates of the wall-type constructor… |
 | `src/blocks/building/spec-building.js` | 450 | Specification sections of the building block: the walls (types, GKL / Knauf layout, masonry, finishes, rounded corners), the openings (door and window buckets,… |
 | `src/blocks/building/stairs/stairs.js` | 1935 | Stairs: geometry, solids, treads/finishes, railings on stairs, plan, checks, walls under stairs |
-| `src/blocks/building/structure/gkl-bodies.js` | 426 | Modelled GKL bodies: boxes, suspended fireplaces, niches |
+| `src/blocks/building/structure/gkl-bodies.js` | 435 | Modelled GKL bodies: boxes, suspended fireplaces, niches |
 | `src/blocks/building/structure/reinforcement.js` | 1072 | Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a simple verdict |
 | `src/blocks/building/structure/revision-hatches.js` | 896 | Revision (access) hatches: frames, reach of hatches, which elements need access, hatch views and specification |
-| `src/blocks/building/structure/solid-body.js` | 810 | Universal solid bodies («Тело»): boxes, podiums, niches, fireplaces, columns casings, furniture-like built-ins |
+| `src/blocks/building/structure/solid-body.js` | 828 | Universal solid bodies («Тело»): boxes, podiums, niches, fireplaces, columns casings, furniture-like built-ins |
 | `src/blocks/building/structure/steel-profiles.js` | 269 | Catalogue of rolled and welded steel sections for columns and beams, timber and masonry presets, and section geometry |
 | `src/blocks/building/structure/struct-clash.js` | 142 | Collisions of load-bearing structure (columns, beams) with openings (doors, windows, shaped openings), ventilation shafts and other columns |
-| `src/blocks/building/structure/structure.js` | 694 | Load-bearing structure: columns and beams |
+| `src/blocks/building/structure/structure.js` | 697 | Load-bearing structure: columns and beams |
 | `src/blocks/building/ved-building.js` | 202 | Sources of ведомостей of the building block (registry blocks/spec/ved-model): экспликация помещений, ведомость проёмов (окна, двери), стены по типам, потолки,… |
 | `src/blocks/building/walls/frame-parts.js` | 175 | Knauf frame parts from manufacturer models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the generator extrudes the section to… |
 | `src/blocks/building/walls/gkl-sheets.js` | 128 | GKL sheet layout and stock packing for partitions and ceilings |
 | `src/blocks/building/walls/profiles.js` | 186 | Profiles (sections) for door/window frames, extensions and casings |
 | `src/blocks/building/walls/wall-arc.js` | 175 | Curved walls: a wall with `arc` — the sagitta (mm) of its axis, positive to the left of a→b (the side of the wall normal n) |
-| `src/blocks/building/walls/wall-autojoin.js` | 144 | Walls join (L mitre / butt, T, X) only where their axis ends meet exactly |
+| `src/blocks/building/walls/wall-autojoin.js` | 147 | Walls join (L mitre / butt, T, X) only where their axis ends meet exactly |
 | `src/blocks/building/walls/wall-corners.js` | 346 | Rounded wall corners |
 | `src/blocks/building/walls/wall-current.js` | 65 | The wall type new walls are drawn with: it follows the last type chosen anywhere — in the wall command, in its right-click menu, in the properties of a wall, i… |
 | `src/blocks/building/walls/wall-niches.js` | 544 | Niches in walls and partitions («Ниша», НИША): a recess pushed into a wall side — like push/pull of the converter: the outline on the face (two points along th… |
 | `src/blocks/building/walls/wall-tie.js` | 89 | How a wall meets the slabs |
 | `src/blocks/building/walls/wall-types.js` | 433 | Wall types: Knauf systems and layered walls, materials, finishes |
-| `src/blocks/building/walls/wall-xt.js` | 496 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
+| `src/blocks/building/walls/wall-xt.js` | 503 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
 | `src/blocks/building/walls/walls.js` | 1567 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
-| `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
+| `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 55 модулей, 28565 строк.
+Итого: 55 модулей, 28897 строк.
 <!-- auto:end -->
 
 ## Инварианты

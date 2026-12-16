@@ -22,7 +22,7 @@ export {
 export { SILL_M, WSYS, defWinCfg, hingeAtHigh, winDoorToggle, winModel, winOpRects } from './openings/windows.js';
 export { CEILK, ceilFrameEdges, ceilLayout, ceilOutline } from './slabs/ceilings.js';
 export { fpInfo, fpOpen, fpState } from './slabs/floor-parts-ui.js';
-export { fpJointNames, fpRegions } from './slabs/floor-parts.js';
+export { fpInner, fpJointNames, fpRegions } from './slabs/floor-parts.js';
 export {
   addFloorZ,
   distToPoly,
@@ -30,10 +30,12 @@ export {
   floorChecks,
   floorLayer,
   floorLayersOf,
+  floorSrcOf,
   floorZoneAt,
   floorsState,
   fpSetMat,
   roomAt,
+  roomFloorPolyAt,
   roomPolyAt,
   scrMinAll,
   wallsFootprint,
@@ -79,7 +81,7 @@ export {
   withLevel,
   withLevelView
 } from './slabs/levels.js';
-export { CUTK, coverCuttersIn, cutPolys } from './slabs/plan-cutters.js';
+export { CUTK, coverCuttersIn, cutPolys, floorFinOf } from './slabs/plan-cutters.js';
 export { offsetPolyline, slabHoles, slabOutline } from './slabs/railings.js';
 export { ceilSlabTop, lvArr, secondLight, slabCsgMeshes, slabPierce, slabUnder } from './slabs/second-light.js';
 export { sholePoly, slabHoleAt } from './slabs/slab-openings.js';

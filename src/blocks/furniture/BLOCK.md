@@ -101,7 +101,7 @@
 | uikit | 2 | 12 / 35 | ок |
 | view2d | 2 | 6 / 18 | ок |
 | view3d | 2 | 7 / 12 | ок |
-| building | 3a | 8 / 18 | ок |
+| building | 3a | 8 / 20 | ок |
 | finishes | 3b | 2 / 5 | мимо depends, между 3b |
 | plumbing | 3b | 2 / 3 | мимо depends, между 3b |
 
@@ -143,14 +143,14 @@
 | `src/blocks/furniture/open-anim-3d.js` | 191 | The opening animation of furniture in the main 3D view (three.js): the meshes of the moving groups (userData.grp) get a matrix per frame (open-anim.js), the li… |
 | `src/blocks/furniture/open-anim.js` | 247 | Opening animation of the fronts of case furniture and kitchens (show only: nothing is written into the document) |
 | `src/blocks/furniture/parts-editor.js` | 386 | Own parts of furniture: a module of a kitchen or island, or a section of a wardrobe, can be built (or rebuilt) from separate parts — sides, bottom, top, shelve… |
-| `src/blocks/furniture/room-fill.js` | 281 | Отделка помещения одним щелчком (команда ПОМЕЩЕНИЕ): внутри помещения создаются пол с пирогом, потолок, отделка сторон стен, обращённых в помещение, и плинтус… |
+| `src/blocks/furniture/room-fill.js` | 288 | Отделка помещения одним щелчком (команда ПОМЕЩЕНИЕ): внутри помещения создаются пол с пирогом, потолок, отделка сторон стен, обращённых в помещение, и плинтус… |
 | `src/blocks/furniture/sheet-furniture.js` | 397 | Own furniture from sheets: a corpus item (cab) whose parts are edited one by one — panels of LDSP, MDF, plywood, HDF, doors with their hinges, drawer fronts, d… |
 | `src/blocks/furniture/sheet-island.js` | 48 | The drawing sheet of an island or a bar counter without cabinets: the plan of the tops, the panels and the supports (legs, a pipe, a column) with the overall s… |
 | `src/blocks/furniture/tv.js` | 416 | TV sets with stands and wall brackets |
 | `src/blocks/furniture/tz-front.js` | 92 | Sheets of the technical task for the fronts of case furniture and the kitchen: the front with the blanks of its hinges and handle put where the drilling (`dril… |
 | `src/blocks/furniture/tz-sheet.js` | 661 | The common sheet of the technical task (A3) for a part with hardware — a door leaf, a glass panel, a furniture front: the view of the part with sizes, the blan… |
 
-Итого: 22 модулей, 16695 строк.
+Итого: 22 модулей, 16702 строк.
 <!-- auto:end -->
 
 ## Инварианты

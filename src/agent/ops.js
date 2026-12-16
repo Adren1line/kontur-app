@@ -10,8 +10,9 @@ import {
   defDoorCfg,
   defWinCfg,
   floorLayersOf,
+  floorSrcOf,
   opDefaults,
-  roomPolyAt,
+  roomFloorPolyAt,
   wallInfo
 } from '../blocks/building/index.js';
 import { placeOnWall } from '../blocks/commands/index.js';
@@ -228,7 +229,11 @@ export function agApply(ops, ctx) {
     },
     room(op) {
       let pts = null;
-      if (op.p) pts = roomPolyAt(agPt(op.p));
+      let src = null;
+      if (op.p) {
+        pts = roomFloorPolyAt(agPt(op.p));
+        if (pts) src = floorSrcOf(agPt(op.p), 'wall', pts);
+      }
       if (!pts && Array.isArray(op.pts) && op.pts.length > 2) pts = op.pts.map(q => agPt(q));
       if (!pts) throw new Error('нет замкнутого помещения в этой точке');
       const pre = op.pre && typeof op.pre === 'string' ? op.pre : 'tile';
@@ -243,6 +248,7 @@ export function agApply(ops, ctx) {
         {
           type: 'floorz',
           pts: pts.map(q => P(q.x, q.y)),
+          ...(src ? { src } : {}),
           pre,
           name: op.name || '',
           ffl: 0,

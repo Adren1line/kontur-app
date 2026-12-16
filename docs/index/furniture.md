@@ -513,7 +513,7 @@ Own parts of furniture: a module of a kitchen or island, or a section of a wardr
 | `partsMesh` | 275 | в | Draws the parts with B(x0,y0,z0,x1,y1,z1,col,op,part,tag) of the module |
 | `partsEditor` | 293 | в | The editor: a list of parts with their sizes, buttons to add parts of each kind |
 
-### src/blocks/furniture/room-fill.js (281 строк)
+### src/blocks/furniture/room-fill.js (288 строк)
 
 Отделка помещения одним щелчком (команда ПОМЕЩЕНИЕ): внутри помещения создаются пол с пирогом, потолок, отделка сторон стен, обращённых в помещение, и плинтус…
 
@@ -522,8 +522,8 @@ Own parts of furniture: a module of a kitchen or island, or a section of a wardr
 | `rfCfg` | 22 | — |  |
 | `nextId` | 27 | — |  |
 | `fillRoom` | 29 | — | Fills the room at p; returns what was made |
-| `mkRoomFill` | 222 | — |  |
-| `defineTools: roomfill` | 275 | — | Отделка помещения: пол, потолок, стены и плинтус одним щелчком |
+| `mkRoomFill` | 229 | — |  |
+| `defineTools: roomfill` | 282 | — | Отделка помещения: пол, потолок, стены и плинтус одним щелчком |
 
 ### src/blocks/furniture/sheet-furniture.js (397 строк)
 

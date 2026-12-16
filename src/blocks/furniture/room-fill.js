@@ -11,7 +11,7 @@ import { add, dist, dot, inPoly, mul, nrm, polyArea, polyCentroid, sub } from '.
 import { changed, pushUndo } from '../../core/history.js';
 import { entsPush, newId } from '../../core/model-api.js';
 import { query, queryAny } from '../../core/query.js';
-import { floorLayersOf, getProf, opInfo, roomAt, wallInfo } from '../building/index.js';
+import { floorLayersOf, floorSrcOf, getProf, opInfo, roomAt, roomFloorPolyAt, wallInfo } from '../building/index.js';
 import { defineTools, kw } from '../commands/index.js';
 import { FINM, TRIMK } from '../finishes/index.js';
 import { log } from '../uikit/index.js';
@@ -34,6 +34,12 @@ function fillRoom(p, cfg = rfCfg()) {
   if (polyArea(poly) < 0) poly = poly.slice().reverse();
   const made = { floor: 0, ceil: 0, walls: 0, plinth: 0 };
   const inside = q => inPoly(q, poly);
+  // the floor goes on inside the islands of the room (a closet of walls inside it); the ceiling, the finish and the plinth take the outline
+  let floorPoly = poly;
+  if (cfg.floor) {
+    const fp = poly0 ? uiHooks.zoneOutlineAt(p, cfg.op, true) : roomFloorPolyAt(p);
+    if (fp && fp.length > 2) floorPoly = polyArea(fp) < 0 ? fp.slice().reverse() : fp;
+  }
   pushUndo();
   // floor
   if (cfg.floor && !queryAny('floorz', e => e.pts && inside(polyCentroid(e.pts)))) {
@@ -41,7 +47,8 @@ function fillRoom(p, cfg = rfCfg()) {
     entsPush({
       id: nextId(),
       type: 'floorz',
-      pts: poly.map(q => ({ ...q })),
+      pts: floorPoly.map(q => ({ ...q })),
+      ...(p ? { src: floorSrcOf(p, cfg.op, floorPoly) } : {}),
       pre: cfg.floor,
       name: '',
       ffl: wet ? -10 : 0,

@@ -22,6 +22,8 @@ import { wallCapSig, wallCapSplit, wallSetH } from '../slabs/wall-cap.js';
 import { stairClampXF, stairSig, stairSplit } from '../stairs/stairs.js';
 import { STOCK_MAX, profMass } from './profile-stock.js';
 import { arcOf, arcPrism, arcPt, sagittaThrough } from './wall-arc.js';
+import { wallFloorCut } from './wall-floor-cut.js';
+import { islandFinCut, islandSet, wallFloorFin } from './wall-islands.js';
 import { wallTie } from './wall-tie.js';
 import { KN, MATS, SHEETS, computeType, typeOf } from './wall-types.js';
 import {
@@ -42,6 +44,11 @@ import {
 
 XT.wall = {
   layer: 'Стены',
+  /** What the wall cuts out of the floor: its body minus the openings down to the floor (several convex pieces) — the covering never lies in a wall. */
+  cut: (w, where) => (where === 'cover' ? islandFinCut(w) : wallFloorCut(w, where)),
+  /** The wall of an island of walls has the property «Чистовой пол под элементом» (one for the island, wall-islands.js). */
+  floorFin: wallFloorFin,
+  onSet: islandSet,
   /** Miniature of a row of a wall finish (paint, tile, plaster, wallpaper): a plate of the colour of the face. */
   specThumb(e, row) {
     const n = String(row.name || '');

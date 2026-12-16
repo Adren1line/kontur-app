@@ -37,7 +37,7 @@ Building blocks of property panels: rows and groups, forms bound to paths in an 
 | `cB` | 218 | э | (building 1) |
 | `cC` | 219 | э | (building 1) |
 | `cGrp` | 221 | э | (building 2, electrical 2, routing 1, shell 1) |
-| `cR` | 223 | э | (building 9, electrical 6, furniture 5, hvac 5, plumbing 4, network 3, finishes 2, heating 1, routing 1, shell 1, views 1) |
+| `cR` | 223 | э | (building 9, electrical 6, furniture 5, hvac 5, plumbing 4, network 3, finishes 2, shell 2, heating 1, routing 1, views 1) |
 
 ### src/blocks/uikit/index.js (26 строк)
 

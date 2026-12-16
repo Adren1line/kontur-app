@@ -30,7 +30,7 @@
 | `cC` | `src/blocks/uikit/forms.js` | building (1) |
 | `cGrp` | `src/blocks/uikit/forms.js` | building (2), electrical (2), routing (1), shell (1) |
 | `cN` | `src/blocks/uikit/forms.js` | building (1) |
-| `cR` | `src/blocks/uikit/forms.js` | building (9), electrical (6), furniture (5), hvac (5), plumbing (4), network (3), finishes (2), heating (1), routing (1), shell (1), views (1) |
+| `cR` | `src/blocks/uikit/forms.js` | building (9), electrical (6), furniture (5), hvac (5), plumbing (4), network (3), finishes (2), shell (2), heating (1), routing (1), views (1) |
 | `cS` | `src/blocks/uikit/forms.js` | building (1) |
 | `getPath` | `src/blocks/uikit/forms.js` | plumbing (1), shell (1) |
 | `grpOpts` | `src/blocks/uikit/forms.js` | electrical (3) |

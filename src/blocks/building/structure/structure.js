@@ -139,6 +139,9 @@ XT.col = {
   cutSpan: e => ({ pts: [e.p], ...structSpan(e) }),
   /** Plan outline of the column that it cuts out of the floor and ceiling finish (hook cut of the contract). */
   cut: e => colPoly(e),
+  /** The floor finish is cut out under a column unless the property «Чистовой пол под элементом» is on (the screed goes under it). */
+  floorFin: () => ({ def: false }),
+  floorFinFoot: true,
   prims: e => closedSegs(colPoly(e)),
   dist: e => null,
   keys: e => [

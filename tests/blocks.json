@@ -2359,6 +2359,12 @@
     "view3d",
     "views"
   ],
+  "1422-flz1-floor-walls.test.js": [
+    "building",
+    "finishes",
+    "furniture",
+    "agent"
+  ],
   "1235-flr1-floor-parts.test.js": [
     "building",
     "finishes",
@@ -2507,5 +2513,8 @@
   ],
   "1421-doorhw-python-lib.test.js": [
     "building"
+  ],
+  "1423-glb-to-obj.test.js": [
+    "model"
   ]
 }

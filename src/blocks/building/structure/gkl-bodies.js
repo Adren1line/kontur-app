@@ -30,6 +30,7 @@ import { cR, esc, log, openGroups, xGroups } from '../../uikit/index.js';
 import { hexA, pathPoly, seg, w2s } from '../../view2d/index.js';
 import { V3, edgeMat, groupAddMesh, matFor, meshGroup } from '../../view3d/index.js';
 import { SH_T, SH_W, pack1D, packSheets, sheetLen, studStock, surfPieces } from '../walls/gkl-sheets.js';
+import { WALL_FLOOR_REACH, floorBodyCut } from '../walls/wall-floor-cut.js';
 import { SHEETS } from '../walls/wall-types.js';
 import { wallInfo } from '../walls/walls.js';
 import { loadCheck } from './reinforcement.js';
@@ -106,6 +107,14 @@ export function gbodyCalc(e) {
 }
 XT.gbody = {
   layer: 'Конструкции',
+  /** A box that stands on the floor has the property «Чистовой пол под элементом» (off by default): the screed goes under it, the finish ends at it. */
+  floorFin: e => ((+e.z0 || 0) <= WALL_FLOOR_REACH ? { def: false } : null),
+  floorFinFoot: true,
+  /** The footprint of a box that stands on the floor (it starts no higher than WALL_FLOOR_REACH). */
+  cut: (e, where) =>
+    where === 'floor' && (+e.z0 || 0) <= WALL_FLOOR_REACH && (+e.z1 || 0) > 0 && e.pts && e.pts.length > 2
+      ? floorBodyCut([e.pts])
+      : null,
   prims: e => closedSegs(e.pts),
   dist: e => null,
   keys: e => [...e.pts.map(p => ({ p, k: 'end' })), ...closedSegs(e.pts).map(s => ({ p: mid(s.a, s.b), k: 'mid' }))],

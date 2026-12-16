@@ -22,6 +22,7 @@ import { cR, esc, xGroups } from '../../uikit/index.js';
 import { hexA, w2s } from '../../view2d/index.js';
 import { meshGroup } from '../../view3d/index.js';
 import { SH_W, packSheets } from '../walls/gkl-sheets.js';
+import { WALL_FLOOR_REACH, floorBodyCut } from '../walls/wall-floor-cut.js';
 import { wallInfo } from '../walls/walls.js';
 
 /* ---------- materials ---------- */
@@ -498,8 +499,25 @@ function solidMaterialsName(e) {
   const R = solidEval(e);
   return [...new Set(R.parts.filter(p => !p.ins).map(p => (SMAT[p.mat] || {}).n))].join(' + ');
 }
+/** What a solid cuts out of the floor: the bottom faces of its parts that rest on the floor (no higher than WALL_FLOOR_REACH). */
+function solidFloorCut(e, where) {
+  if (where !== 'floor') return null;
+  const polys = [];
+  for (const p of solidEval(e).parts) {
+    if (p.ins) continue;
+    for (const q of p.P)
+      if (q.pl.n[2] < -0.05 && q.v.every(v => v[2] <= WALL_FLOOR_REACH) && q.v.length > 2)
+        polys.push(q.v.map(v => P(v[0], v[1])));
+  }
+  return polys.length ? floorBodyCut(polys) : null;
+}
 XT.solid = {
   layer: 'Конструкции',
+  /** A solid has the property «Чистовой пол под элементом» (off by default): its footprint cuts the finish of the floor only. */
+  floorFin: () => ({ def: false }),
+  floorFinFoot: true,
+  /** The footprint of the solid on the floor. */
+  cut: solidFloorCut,
   prims: e => {
     const out = [];
     for (const s of planPolys(e).sides)

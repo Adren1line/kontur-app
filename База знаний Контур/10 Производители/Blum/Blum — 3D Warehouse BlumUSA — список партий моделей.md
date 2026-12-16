@@ -1,0 +1,582 @@
+---
+source: 3dwarehouse.sketchup.com/by/BlumUSA (API warehouse/v1.0, 752 записи, 746 артикулов)
+retrieved: 2026-12-16
+program: Контур
+used_by: приём моделей Blum (model-intake), tools/glb-to-obj.js
+version: 1
+---
+
+# Blum — 3D Warehouse BlumUSA: недостающие модели, партии по 100
+
+Источник: 3dwarehouse.sketchup.com/by/BlumUSA, 746 моделей; в Контуре по артикулам уже есть 197; ниже — 549 недостающих (часть может быть у нас без артикула).
+
+## Партия 1 — 100 моделей: AVENTOS 98, LEGRABOX 2
+
+- `22L6001` — AVENTOS HL top lift up Mounting bracket for face frame cabinet
+- `22Q080Z` — AVENTOS HL top lift up Connector set for cross stabilizer rod
+- `22L3900` — AVENTOS HL top lift up Lever
+- `22L3800` — AVENTOS HL top lift up Lever
+- `22L3500` — AVENTOS HL top lift up Lever
+- `22L3200` — AVENTOS HL top lift up, lever (Set), CH=300-339 mm, non-handed
+- `22S3500` — AVENTOS HS top up & over lift system, lever (Set), CH=350-800 mm, non-handed
+- `22S2810` — AVENTOS HS top up & over lift system, lift mechanism (Set), CH=650-800 mm, with SYSTEM scr
+- `22S2800` — AVENTOS HS top up & over lift system, lift mechanism (Set), CH=650-800 mm, for screwing on
+- `22S2510` — AVENTOS HS top up & over lift system, lift mechanism (Set), CH=480-660 mm, with SYSTEM scr
+- `22S2500` — AVENTOS HS top up & over lift system, lift mechanism (Set), CH=480-660 mm, for screwing on
+- `22S2210` — AVENTOS HS top up & over lift system, lift mechanism (Set), CH=350-540 mm, with SYSTEM scr
+- `22S2200` — AVENTOS HS top up & over lift system, lift mechanism (Set), CH=350-540 mm, for screwing on
+- `22Q1076U` — AVENTOS HL top lift up, stabilizer rod, round, length: 1076 mm
+- `22Q0007` — AVENTOS HL top lift up, stabilizer fixing
+- `22Q0004` — AVENTOS HL top lift up, length adapter for cross stabiliser, insertion
+- `22Q0002` — AVENTOS HL top lift up, stabilizer adapter
+- `22L2510` — AVENTOS HL top lift up, lift mechanism (Set), CH=390-580 mm, with SYSTEM screws, suitable 
+- `22L2500` — AVENTOS HL top lift up, lift mechanism (Set), CH=390-580 mm, for screwing on, suitable for
+- `22L2210` — AVENTOS HL top lift up, lift mechanism (Set), CH=300-389 mm, with SYSTEM screws, suitable 
+- `22L2200` — AVENTOS HL top lift up, lift mechanism (Set), CH=300-389 mm, for screwing on, suitable for
+- `20S4200A` — AVENTOS HS/HL/HK and HK top lift systems, arm assembly mounting plate For narrow aluminum 
+- `20S4200` — AVENTOS HS/HL/HK arm assembly mounting plate for wood and wide aluminum doors, non-handed,
+- `23.8000` — Cover cap set AVENTOS HF/HS/HL top (incl. crank switch for drilling, enclosed), plain, rig
+- `22F3900` — AVENTOS HF top bi-fold lift system, lever (Set), CH=840-1200 mm, non-handed
+- `22F3500` — AVENTOS HF top bi-fold lift system, lever (Set), CH=600-910 mm, non-handed
+- `22F3200` — AVENTOS HF top bi-fold lift system, lever (Set), CH=480-610 mm, non-handed
+- `22F2810` — AVENTOS HF top bi-fold lift system, lift mechanism (Set), PF=10000-19300 (with 2 pcs.), wi
+- `22F2800` — AVENTOS HF top bi-fold lift system, lift mechanism (Set), PF=10000-19300 (with 2 pcs.), fo
+- `22F2510` — AVENTOS HF top bi-fold lift system, lift mechanism (Set), PF=2700-13500 (with 2 pcs.), wit
+- `22F2500` — AVENTOS HF top bi-fold lift system, lift mechanism (Set), PF=2700-13500 (with 2 pcs.), for
+- `22.8000` — Cover cap set AVENTOS HF/HS/HL top, plain, right+left, printed
+- `78Z5530T28` — CLIP top center hinge AVENTOS HF (Set), free swing, hinge cup: press-in
+- `24K8000` — AVENTOS HKi, cover cap, plain, right+left
+- `24K42E1` — AVENTOS HKi, front fixing bracket for wood fronts, EXPANDO
+- `24K4201A` — AVENTOS HKi, front fixing bracket for narrow aluminum frames, screw-on
+- `24K2800T` — AVENTOS HKi, lift mechanism (Set), PF=2600-7800 (with 2 pcs), for TIP-ON
+- `24K2800` — AVENTOS HKi, lift mechanism (Set), PF=2600-7800 (with 2 pcs)
+- `24K2700T` — AVENTOS HKi, lift mechanism (Set), PF=1730-5200 (with 2 pieces), for TIP-ON
+- `24K2700` — AVENTOS HKi, lift mechanism (Set), PF=1730-5200 (with 2 pieces)
+- `24K2500T` — AVENTOS HKi, lift mechanism (Set), PF=930-2800 (with 2 pieces), for TIP-ON
+- `24K2500` — AVENTOS HKi, lift mechanism (Set), PF=930-2800 (with 2 pieces)
+- `24K2300T` — AVENTOS HKi, lift mechanism (Set), PF=420-1610 (with 2 pieces), for TIP-ON
+- `24K2300` — AVENTOS HKi, lift mechanism (Set), PF=420-1610 (with 2 pieces)
+- `20K2B00.N6` — AVENTOS HK-S stay lift lift mechanism
+- `20K2C00.N6` — AVENTOS HK-S stay lift lift mechanism
+- `20K2B00TN6` — AVENTOS HK-S stay lift Lift mechanism
+- `20K2C00TN6` — AVENTOS HK-S stay lift Lift mechanism
+- `20K2E00.N6` — AVENTOS HK-S stay lift lift mechanism
+- `23KA000` — SERVO-DRIVE for AVENTOS drive unit
+- `22K8000` — AVENTOS HK top stay lift, Cover cap large
+- `20L3900.06` — AVENTOS HL lift up, arm assembly (set), CH=450-580 mm
+- `20L2700.N5` — AVENTOS HL lift up, lift mechanism, suitable for SERVO-DRIVE
+- `20L2500.N5` — AVENTOS HL lift up, lift mechanism, suitable for SERVO-DRIVE
+- `20L2300.N5` — AVENTOS HL lift up, lift mechanism, suitable for SERVO-DRIVE
+- `23P5020` — SERVO-DRIVE switch for AVENTOS, non-handed
+- `21P5020` — SERVO-DRIVE switch for AVENTOS, non-handed
+- `20S42T1` — AVENTOS HS/HL/HK top lift systems, front fixing bracket front fixing bracket for thin fron
+- `20S4F01` — AVENTOS HS/HL arm assembly adapter plate, for large overlay 5 piece doors, pair
+- `20Q153ZN` — AVENTOS HS up and over lift system, connector set for cross stabilizer rod mounted, round
+- `20K1501T` — AVENTOS HK-XS small stay lift, lift mechanism, PF=800-1600 (one-sided lift mechanism), for
+- `20K1501` — AVENTOS HK-XS small stay lift, lift mechanism, PF=800-1800 (one-sided lift mechanism)
+- `20K1301T` — AVENTOS HK-XS small stay lift, lift mechanism, PF=500-1200 (one-sided lift mechanism), for
+- `20K1301` — AVENTOS HK-XS small stay lift, lift mechanism, PF=500-1500 (one-sided lift mechanism)
+- `20K1101T` — AVENTOS HK-XS small stay lift, lift mechanism, PF=180-800 (one-sided lift mechanism), for 
+- `20K1101` — AVENTOS HK-XS small stay lift, lift mechanism, PF=200-1000 (one-sided lift mechanism)
+- `22K6001` — AVENTOS HK top stay lift, mounting bracket for face frame cabinet, screw-on
+- `22K2900T` — AVENTOS HK top stay lift, lift mechanism, PF=3200-9000 (with 2 pieces), for TIP-ON
+- `22K2900` — AVENTOS HK top stay lift, lift mechanism, PF=3200-9000 (with 2 pieces), suitable for SERVO
+- `22K2700T` — AVENTOS HK top stay lift, lift mechanism, PF=1730-5200 (2 pieces), for TIP-ON
+- `22K2700` — AVENTOS HK top stay lift, lift mechanism, PF=1730-5200 (2 pieces), suitable for SERVO-DRIV
+- `22K2500T` — AVENTOS HK top stay lift, lift mechanism, PF=930-2800 (2 pieces), for TIP-ON
+- `22K2500` — AVENTOS HK top stay lift, lift mechanism, PF=930-2800 (2 pieces), suitable for SERVO-DRIVE
+- `22K2300T` — AVENTOS HK top stay lift, lift mechanism, PF=420-1610 (2 pieces), for TIP-ON
+- `22K2300` — AVENTOS HK top stay lift, lift mechanism, PF=420-1610 (2 pieces), suitable for SERVO-DRIVE
+- `20K7A11` — 75° angle restriction clip for AVENTOS HK-S
+- `ABD.1000` — AVENTOS HK top stay lift,  AVENTOS HK top cover cap, non-handed
+- `ABD.1000.BL` — AVENTOS HK top stay lift,  AVENTOS HK top cover cap, non-handed, printed (blum)
+- `20K5501` — AVENTOS HK-XS small stay lift, cabinet mounting plate, screw-on
+- `20K5131` — AVENTOS HK-XS small stay lift, cabinet mounting plate, press-in
+- `20K5101` — AVENTOS HK-XS small stay lift, cabinet mounting plate, screw-on
+- `20K4501` — AVENTOS HK-XS arm assembly adapter plate for large overlay 5 piece doors
+- `20K4101A` — AVENTOS HK-XS small stay lift, front fixing bracket for narrow aluminum frames, screw-on
+- `20K4101` — AVENTOS HK-XS lever arm mounting plate for wood and wide aluminum doors, screw-on
+- `20K51E1` — AVENTOS HK-XS small stay lift, cabinet mounting plate, EXPANDO
+- `20K7A41` — 100° angle restriction clip for AVENTOS HK-S
+- `20K6A01` — AVENTOS HK-S stay lift mounting bracket for face frame cabinet (set)
+- `20K4A00A02` — AVENTOS HK-S stay lift, mounting plate for narrow aluminum frames (set), screw-on
+- `175H3F00` — AVENTOS HF/HK-S arm assembly adapter plate for large overlay 5 piece doors, right+left
+- `78Z550ATA6` — Narrow aluminum hardware set, for AVENTOS HF
+- `20F6001` — AVENTOS HF bi-fold lift system mounting bracket for face frame cabinet (set)
+- `20F3900.01` — AVENTOS HF bi-fold lift system, telescopic arm (set), CH=760-1040 mm, non-handed
+- `20F3800.01` — AVENTOS HF bi-fold lift system, telescopic arm (set), CH=700-900 mm, non-handed
+- `20F3500.01` — AVENTOS HF bi-fold lift system, telescopic arm (set), CH=560-710 mm, non-handed
+- `20F3200.01` — AVENTOS HF bi-fold lift system, telescopic arm (set), CH=480-570 mm, non-handed
+- `20F2800.N5` — AVENTOS HF bi-fold lift system, lift mechanism, PF=9000-17250 (with 2 pieces), suitable fo
+- `20F2500.N5` — AVENTOS HF bi-fold lift system, lift mechanism, PF=5350-10150 (with 2 pieces), suitable fo
+- `20F2200.N5` — AVENTOS HF bi-fold lift system, lift mechanism, PF=2600-5500 (with 2 pieces), suitable for
+- `ZS4.400MU` — LEGRABOX/MERIVOBOX/MOVENTO lateral stabilizer set, NL=400 mm, CW=1400 mm, full ext., for c
+- `ZI7.0M07` — Latch for interior drawer, for LEGRABOX/MERIVOBOX-45X
+
+## Партия 2 — 100 моделей: LEGRABOX 100
+
+- `773M65S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=6
+- `773M65S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=6
+- `773M60S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=6
+- `773M60S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=6
+- `773M55S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=5
+- `773M55S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=5
+- `773M50S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=5
+- `773M50S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=5
+- `773M45S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=4
+- `773M45S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=4
+- `773K55S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 70 kg, NL=
+- `773K55S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 70 kg, NL=
+- `773K50S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 70 kg, NL=
+- `773K50S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 70 kg, NL=
+- `773K45S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 70 kg, NL=
+- `773K45S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 70 kg, NL=
+- `773F65S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 70 kg, 
+- `773F65S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 70 kg, 
+- `773F55S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 70 kg, 
+- `773F55S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 70 kg, 
+- `773F50S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 70 kg, 
+- `773F50S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 70 kg, 
+- `773F45S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 70 kg, 
+- `773F45S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 70 kg, 
+- `773C65S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 70 kg, 
+- `773C65S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 70 kg, 
+- `773C60S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 70 kg, 
+- `773C60S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 70 kg, 
+- `773C55S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 70 kg, 
+- `773C55S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 70 kg, 
+- `773C50S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 70 kg, 
+- `773C50S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 70 kg, 
+- `773C45S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 70 kg, 
+- `773C45S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 70 kg, 
+- `770N55S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height N (66.5 mm), 40 kg, NL=5
+- `770N55S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height N (66.5 mm), 40 kg, NL=5
+- `770N50S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height N (66.5 mm), 40 kg, NL=5
+- `770N50S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height N (66.5 mm), 40 kg, NL=5
+- `770N45S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height N (66.5 mm), 40 kg, NL=4
+- `770N45S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height N (66.5 mm), 40 kg, NL=4
+- `770M55S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=550
+- `770M55S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=550
+- `770M50S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=500
+- `770M50S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=500
+- `770M45S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=450
+- `770M45S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=450
+- `770M40S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), NL=400 mm
+- `770M40S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), NL=400 mm
+- `770M35S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=350
+- `770M35S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=350
+- `770M27S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=270
+- `770M27S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=270
+- `770K55S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=
+- `770K55S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=
+- `770K50S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=
+- `770K50S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=
+- `770K45S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=
+- `770K45S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=
+- `770K40S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=
+- `770K40S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=
+- `770K35S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=
+- `770K35S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=
+- `770F55S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 40 kg, 
+- `770F55S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 40 kg, 
+- `770F50S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 40 kg, 
+- `770F50S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 40 kg, 
+- `770F45S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 40 kg, 
+- `770F45S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 40 kg, 
+- `770F40S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 40 kg, 
+- `770F40S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 40 kg, 
+- `770C55S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 40 kg, 
+- `770C55S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 40 kg, 
+- `770C50S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 40 kg, 
+- `770C50S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 40 kg, 
+- `770C45S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 40 kg, 
+- `770C45S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 40 kg, 
+- `770C40S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 40 kg, 
+- `770C40S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 40 kg, 
+- `770C35S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 40 kg, 
+- `770C35S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 40 kg, 
+- `770C27S0S` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 40 kg, 
+- `770C27S0I` — LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 40 kg, 
+- `ZA7.5710.BT` — LEGRABOX cover cap, internal, height N, rectangular, non-handed, indented (blum)
+- `ZC7U10F0` — AMBIA-LINE lateral divider for cross gallery, for LEGRABOX
+- `ZC7U10E0` — AMBIA-LINE cross gallery connector, for LEGRABOX
+- `ZC7S550RS1` — AMBIA-LINE utensil insert (narrow) for LEGRABOX drawer, steel, NL=550 mm, width=100 mm
+- `ZC7S550BS3` — AMBIA-LINE  flatware insert for LEGRABOX drawer, nylon/steel, 5 cutlery compartments, NL=5
+- `ZC7S500RS2` — AMBIA-LINE utensil insert (wide) for LEGRABOX drawer, steel, NL=500 mm, width=200 mm
+- `ZC7S500RS1` — AMBIA-LINE utensil insert (narrow) for LEGRABOX drawer, steel, NL=500 mm, width=100 mm
+- `ZC7S500BS3` — AMBIA-LINE  flatware insert for LEGRABOX drawer, nylon/steel, 6 cutlery compartments, NL=5
+- `ZC7Q020SS` — AMBIA-LINE wide cross divider for LEGRABOX drawer
+- `ZC7Q010SS` — AMBIA-LINE narrow cross divider for LEGRABOX drawer
+- `ZC7Q0P0FS` — AMBIA-LINE adjustable cross divider for LEGRABOX deep drawer (ZC7F400RSP)
+- `ZC7F400RSP` — AMBIA-LINE divider insert for LEGRABOX drawer, steel, NL=400 mm, width=218 mm
+- `ZC7A0P0C` — AMBIA-LINE adapter plate for LEGRABOX deep drawer height C, steel
+- `ZC7S550RS2` — AMBIA-LINE utensil insert (wide) for LEGRABOX drawer, steel, NL=550 mm, width=200 mm
+- `T60L7340` — TIP-ON BLUMOTION set (Unit + trigger + Adapter) for LEGRABOX/MOVENTO, Type L1, NL=350-750 
+- `ZV7.1043C01` — LEGRABOX front piece, for interior drawer and interior roll-out with cross gallery, CW=120
+- `ZS7M650LU` — LEGRABOX lateral stabilizer set, NL=650 mm, CW=1400 mm, full ext., for cutting to size
+- `ZS7M400LU` — LEGRABOX lateral stabilizer set, NL=400 mm, CW=1400 mm, full ext., for cutting to size
+
+## Партия 3 — 100 моделей: LEGRABOX 13, MERIVOBOX 47, METABOX 7, ORGA-LINE 11, AMBIA-LINE 2, EXPANDO 2, INSERTA 1, TANDEMBOX 17
+
+- `ZR7.1080U` — LEGRABOX cross gallery rail, up to CW=1200 mm, length=1080 mm, for cutting to size
+- `ZI7.3CS0` — LEGRABOX front fixing bracket, height C, interior roll-out for gallery, right+left
+- `ZI7.3CI0` — LEGRABOX front fixing bracket, height C, interior roll-out for gallery, right+left
+- `ZI7.0MS0` — LEGRABOX front fixing bracket, height M, for interior drawer, right+left
+- `ZI7.0MI0` — LEGRABOX front fixing bracket, height M, for interior drawer, right+left
+- `ZI7.0KS0` — LEGRABOX front fixing bracket, height K, for interior drawer, right+left
+- `ZI7.0KI0` — LEGRABOX front fixing bracket, height K, for interior drawer, right+left
+- `ZA7.5709.BT` — LEGRABOX cover cap, internal, height M/C/F/K, rectangular, non-handed, indented (blum)
+- `ZA7.5700.BT` — LEGRABOX cover cap, internal, height M/C/F/K, rectangular, non-handed, indented (blum)
+- `ZA7.0709` — LEGRABOX cover cap, external, rectangular, non-handed
+- `ZA7.0700` — LEGRABOX cover cap, external, rectangular, non-handed
+- `Z96.10E1` — TANDEMBOX/LEGRABOX front/bottom stabilizer, EXPANDO
+- `Z96.00T1` — LEGRABOX front/bottom stabilizer, EXPANDO T
+- `T60H4570` — Set (TIP-ON BLUMOTION unit + trigger + Adapter), for MERIVOBOX, Type L5, NL=450-650 mm, To
+- `T60H4540` — Set (TIP-ON BLUMOTION unit + trigger + Adapter), for MERIVOBOX, Type L3, NL=350-650 mm, To
+- `T60H4340` — Set (TIP-ON BLUMOTION unit + trigger + Adapter), for MERIVOBOX, Type L1, NL=350-650 mm, To
+- `T60H4140` — Set (TIP-ON BLUMOTION unit + trigger + Adapter), for MERIVOBOX, Type S1, NL=270-300 mm, To
+- `ZS4.650MU` — MERIVOBOX lateral stabilizer set, NL=650 mm, CW=1400 mm, full ext., for cutting to size
+- `ZL4M00808` — MERIVOBOX BOXCOVER, Height E, front/back, right+left, for MERIVOBOX-45X
+- `ZL4.600S.E` — MERIVOBOX BOXCAP, NL=600 mm, Height E, right+left
+- `ZL4.550S.E` — MERIVOBOX BOXCAP, NL=550 mm, Height E, right+left
+- `ZL4.500S.E` — MERIVOBOX BOXCAP, NL=500 mm, Height E, right+left
+- `ZL4.450S.E` — MERIVOBOX BOXCAP, NL=450 mm, Height E, right+left
+- `ZL4.400S.E` — MERIVOBOX BOXCAP, NL=400 mm, Height E, right+left
+- `ZL4.350S.E` — MERIVOBOX BOXCAP, NL=350 mm, Height E, right+left
+- `ZL4.270S.E` — MERIVOBOX BOXCAP, NL=270 mm, Height E, right+left
+- `ZR4.600RS.E` — MERIVOBOX longside gallery rail, NL=600 mm
+- `ZR4.550RS.E` — MERIVOBOX longside gallery rail, NL=550 mm
+- `ZR4.500RS.E` — MERIVOBOX longside gallery rail, NL=500 mm
+- `ZR4.450RS.E` — MERIVOBOX longside gallery rail, NL=450 mm
+- `ZR4.400RS.E` — MERIVOBOX longside gallery rail, NL=400 mm
+- `ZR4.350RS.E` — MERIVOBOX longside gallery rail, NL=350 mm
+- `ZR4.270RS.E` — MERIVOBOX longside gallery rail, NL=270 mm
+- `ZV4.1042M` — Front piece, CW=1200 mm, for cutting to size, for MERIVOBOX-45X
+- `ZR4.1059U` — MERIVOBOX cross gallery rail, to CW=1200 mm, Length=1059 mm, for cutting to size
+- `ZI4.2ES1` — MERIVOBOX-45X front fixing bracket, height E, for interior roll-out, right+left
+- `ZI4.0MS1` — MERIVOBOX-45X front fixing bracket, height M, for interior drawer, right+left
+- `ZF4.5012` — MERIVOBOX-45X FRONT FIXING BRACKET TOP, screw-on, non-handed
+- `ZF4.5002` — MERIVOBOX-45X FRONT FIXING BRACKET TOP, screw-on, non-handed
+- `ZF4.1002` — MERIVOBOX-45X FRONT FIXING BRACKET BOTTOM, screw-on, non-handed
+- `ZF4.10I2` — MERIVOBOX-45X FRONT FIXING BRACKET BOTTOM, INSERTA, non-handed
+- `ZB4M000S` — MERIVOBOX-45X back fixing bracket, height M (108mm), right+left
+- `ZB4E000S` — MERIVOBOX-45X back fixing bracket, height E (209mm), right+left
+- `470M6002S` — MERIVOBOX drawer side, height M (91 mm), NL=600 mm
+- `470M5502S` — MERIVOBOX drawer side, height M (91 mm), NL=550 mm
+- `470M5002S` — MERIVOBOX drawer side, height M (91 mm), NL=500 mm
+- `470M4502S` — MERIVOBOX drawer side, height M (91 mm), NL=450 mm
+- `470M4002S` — MERIVOBOX drawer side, height M (91 mm), NL=400 mm
+- `470M3502S` — MERIVOBOX drawer side, height M (91 mm), NL=350 mm
+- `470M2702S` — MERIVOBOX drawer side, height M (91 mm), NL=270 mm
+- `453.6001B` — MERIVOBOX cabinet profile, 70 kg, NL=600 mm
+- `453.5501B` — MERIVOBOX cabinet profile, 70 kg, NL=550 mm
+- `453.5001B` — MERIVOBOX cabinet profile, 70 kg, NL=500 mm
+- `453.4501B` — MERIVOBOX cabinet profile, 70 kg, NL=450 mm
+- `450.5501B` — MERIVOBOX cabinet profile, 40 kg, NL=550
+- `450.5001B` — MERIVOBOX cabinet profile, 40 kg, NL=500
+- `450.4501B` — MERIVOBOX cabinet profile, 40 kg, NL=450
+- `450.4001B` — MERIVOBOX cabinet profile, 40 kg, NL=400
+- `450.3501B` — MERIVOBOX cabinet profile, 40 kg, NL=350
+- `450.2701B` — MERIVOBOX cabinet profile, 40 kg, NL=270 mm
+- `ZRM.0005` — TANDEMBOX/METABOX METAFILE rail support bracket
+- `ZRM.0003` — TANDEMBOX/METABOX METAFILE rail cover
+- `ZSF.1610.05` — METABOX standard front fixing bracket, height N, press-in, left
+- `ZSF.1610.04` — METABOX standard front fixing bracket, height N, press-in, right
+- `ZSF.1510.05` — METABOX standard front fixing bracket, height N, screw-on, left
+- `ZSF.1510.04` — METABOX standard front fixing bracket, height N, screw-on, right
+- `ZSB.0090.01` — METABOX drawer front support bracket, for standard drawers
+- `ZHI.533FI3A` — ORGA-LINE utensil set (partially filled), for wooden drawer, NL=533 mm, width=293 mm
+- `ZFZ.38G0I` — ORGA-LINE spice tray, 2 pcs per set
+- `ZRG.1118Q` — ORGA-LINE cross gallery rail, length=1118 mm, for cutting to size
+- `ZSZ.02M0` — ORGA-LINE knife holder, for 4 large and 5 small knives, width=177.5 mm
+- `ZHI.533TI5A` — ORGA-LINE flatware set (partially filled), for wooden drawer, NL=533 mm, width=477 mm
+- `ZHI.533TI4A` — ORGA-LINE flatware set (partially filled), for wooden drawer, NL=533 mm, width=400 mm
+- `ZHI.533MI3A` — ORGA-LINE flatware set (partially filled), for wooden drawer, NL=533 mm, width=302 mm
+- `ZHI.533KI4A` — ORGA-LINE flatware set (partially filled), for wooden drawer, NL=533 mm, width=381 mm
+- `ZHI.533FI1A` — ORGA-LINE utensil set (partially filled), for wooden drawer, NL=533 mm, width=108 mm
+- `ZHI.533BI3A` — ORGA-LINE flatware set (partially filled), for wooden drawer, NL=533 mm, width=285 mm
+- `ZHI.533BI1A` — ORGA-LINE flatware set (partially filled), for wooden drawer, NL=533 mm, width=108 mm
+- `ZC7G0P0I` — AMBIA-LINE spice tray, 1 piece
+- `ZC7M0200` — AMBIA-LINE knife holder, for 4 large and 5 small knives, width=186 mm
+- `71M258E` — CLIP standard hinge 100°, full overlay application, hinge cup: EXPANDO
+- `177H3100E` — CLIP mounting plate, in-line, 0 mm, steel, EXPANDO (pre-mounted screws with split dowels),
+- `174H7100I` — CLIP mounting plate, wing, 0 mm, steel, INSERTA, HA: cam
+- `ZSI.020Q` — ORGA-LINE double cross divider for TANDEMBOX/TANDEM drawer, width=176 mm
+- `ZSI.010Q` — ORGA-LINE single cross divider for TANDEMBOX/TANDEM drawer, width=88 mm
+- `ZST.500BA` — TANDEMBOX lateral stabilizer set (attached at top), NL=500 mm, CW=1200 mm, full ext., draw
+- `ZSF.345E.D1` — TANDEMBOX front fixing bracket, height D, EXPANDO, set, SPACE CORNER
+- `ZSF.340E.M1` — TANDEMBOX front fixing bracket, height M, EXPANDO, set, SPACE CORNER
+- `ZSF.39A2` — TANDEMBOX front fixing bracket, INSERTA, non-handed
+- `ZSF.35A2` — TANDEMBOX front fixing bracket, screw-on, non-handed
+- `ZRG.1046Z` — TANDEMBOX cross gallery rail, for Interior roll-out, up to CW=1200 mm, length=1046.3 mm, f
+- `ZRG.487RSIC` — TANDEMBOX longside gallery rail (upper), for deep drawer, NL=550 mm, right+left
+- `ZRG.437RSIC` — TANDEMBOX longside gallery rail (upper), for deep drawer, NL=500 mm, right+left
+- `ZRG.387RSIC` — TANDEMBOX longside gallery rail (upper), for deep drawer, NL=450 mm, right+left
+- `ZRF.2200.01` — TANDEMBOX gallery attachment for aluminum framed front
+- `ZIF.80M7` — Handles for interior drawers, for TANDEMBOX
+- `ZIF.80M5` — Handles for interior drawers, for TANDEMBOX
+- `ZIF.75D0.US` — TANDEMBOX front fixing bracket, height D, for interior roll-out with 2 longside gallery ra
+- `ZIF.71M0` — TANDEMBOX front fixing bracket, height M, for interior drawer, right+left
+- `ZAA.532C.BT` — TANDEMBOX cover cap, rectangular, non-handed, indented (blum)
+
+## Партия 4 — 100 моделей: TANDEMBOX 30, TANDEM 33, MOVENTO 20, CLIP top 17
+
+- `Z31L1036A` — TANDEMBOX front piece, for interior drawer and interior roll-out with cross gallery, CW=12
+- `578.5501B` — TANDEMBOX BLUMOTION cabinet profile, 30 kg, NL=550 mm, right+left
+- `ZSI.550MI3` — ORGA-LINE odds and ends set, for TANDEMBOX drawer, NL=550 mm, width=297 mm
+- `ZSI.550KI4A` — ORGA-LINE flatware set, for TANDEMBOX drawer, NL=550 mm, width=377 mm
+- `ZSI.550FI3` — ORGA-LINE utensil set (partially filled), for TANDEMBOX drawer, NL=550 mm, width=291 mm
+- `ZSI.550FI1` — ORGA-LINE utensil set (partially filled), for TANDEMBOX drawer, NL=550 mm, width=105 mm
+- `ZSI.550BI3A` — ORGA-LINE flatware set, for TANDEMBOX drawer, NL=550 mm, width=280 mm
+- `ZSI.550BI1N` — ORGA-LINE odds and ends set, for TANDEMBOX drawer, NL=550 mm, width=103 mm
+- `ZSI.500MI3` — ORGA-LINE odds and ends set, for TANDEMBOX drawer, NL=500 mm, width=297 mm
+- `ZSI.500KI4A` — ORGA-LINE flatware set, for TANDEMBOX drawer, NL=500 mm, width=377 mm
+- `ZSI.500FI3` — ORGA-LINE utensil set (partially filled), for TANDEMBOX drawer, NL=500 mm, width=291 mm
+- `ZSI.500FI1` — ORGA-LINE utensil set (partially filled), for TANDEMBOX drawer, NL=500 mm, width=105 mm
+- `ZSI.500BI3A` — ORGA-LINE flatware set, for TANDEMBOX drawer, NL=500 mm, width=280 mm
+- `ZSI.500BI1N` — ORGA-LINE odds and ends set, for TANDEMBOX drawer, NL=500 mm, width=103 mm
+- `ZSI.030SI` — ORGA-LINE triple tray,  TANDEMBOX/TANDEM drawer, length=264 mm, width=88 mm
+- `ZSI.020SI` — ORGA-LINE double tray,  TANDEMBOX/TANDEM drawer, length=176 mm, width=88 mm
+- `ZSI.010SI` — ORGA-LINE single tray,  TANDEMBOX/TANDEM drawer, length=88 mm, width=88 mm
+- `ZRU.01E0` — ORGA-LINE cross gallery rail connector, for TANDEMBOX
+- `Z43H100S.01` — ORGA-LINE lateral divider,  TANDEMBOX deep drawer
+- `Z40H1077A` — ORGA-LINE cross divider profile, for TANDEMBOX deep drawer, length=1077 mm, aluminum
+- `Z40H000A` — ORGA-LINE spring connector, for TANDEMBOX deep drawer
+- `Z30D000SL` — TANDEMBOX rear fixing bracket, height D (224 mm), right+left
+- `Z30B000S.04` — TANDEMBOX rear fixing bracket, height B (160 mm), right+left
+- `578.5001B` — TANDEMBOX BLUMOTION cabinet profile, 30 kg, NL=500 mm, right+left
+- `578.4501B` — TANDEMBOX BLUMOTION cabinet profile, 30 kg, NL=450 mm, right+left
+- `578.4001B` — TANDEMBOX BLUMOTION cabinet profile, 30 kg, NL=400 mm, right+left
+- `378M5502SA` — TANDEMBOX drawer profile, height M (83 mm), NL=550 mm, right+left, for TANDEMBOX intivo/an
+- `378M5002SA` — TANDEMBOX drawer profile, height M (83 mm), NL=500 mm, right+left, for TANDEMBOX intivo/an
+- `378M4502SA` — TANDEMBOX drawer profile, height M (83 mm), NL=450 mm, right+left
+- `378M4002SA` — TANDEMBOX drawer profile, height M (83 mm), NL=400 mm, right+left
+- `295H5750` — Face frame pull-out shelf lock for TANDEM and MOVENTO H/. series runners. Can be combined 
+- `T51.1400` — Nylon locking device (right side) for TANDEM edge BLUMOTION
+- `T51.1901.PS` — TANDEM locking device, with height, depth, and side-to-side adjustment
+- `T51.1901.20` — TANDEM 563/569 locking device, with side-to-side adjustment, vertical mount application
+- `563H5330B` — TANDEM plus BLUMOTION full ext., 30 kg, NL=533 mm, for locking device, left/right
+- `563H4570B` — TANDEM plus BLUMOTION full ext., 30 kg, NL=457 mm, for locking device, left/right
+- `563H3810B` — TANDEM plus BLUMOTION full ext., 30 kg, NL=381 mm, for locking device, left/right
+- `563H3050B` — TANDEM plus BLUMOTION full ext., 30 kg, NL=305 mm, for locking device, left/right
+- `ZST.686TU01` — TANDEM lateral stabilizer set, 9-27" drawer length, up to 54-1/2" wide cabinet, for cuttin
+- `T59.3570` — TANDEM spacer, screw-on version, spacer thickness: 25 mm
+- `T51.1801` — TANDEM locking device, left
+- `T51.1801.20` — TANDEM locking device for vertical mount application, right
+- `T51.1700.23` — TANDEM locking device, right+left
+- `T51.1700.04` — TANDEM locking device, right
+- `T51.0801.20` — TANDEM locking device for narrow drawers, recess depth 1/2 inch, right
+- `563H2290B10` — TANDEM plus BLUMOTION full ext., 30 kg, NL=229 mm, for locking device, left/right
+- `563F5330B` — TANDEM plus BLUMOTION full ext., 30 kg, NL=533 mm, for locking device, left/right
+- `563F4570B` — TANDEM plus BLUMOTION full ext., 30 kg, NL=457 mm, for locking device, left/right
+- `563F3810B` — TANDEM plus BLUMOTION full ext., 30 kg, NL=381 mm, for locking device, left/right
+- `563F3050B` — TANDEM plus BLUMOTION full ext., 30 kg, NL=305 mm, for locking device, left/right
+- `563F2290B10` — TANDEM plus BLUMOTION full ext., 30 kg, NL=229 mm, for Panel material thickness 17-19mm, f
+- `563.5330B` — TANDEM plus BLUMOTION full ext., 30 kg, NL=533 mm, for locking device, left/right
+- `563.4570B` — TANDEM plus BLUMOTION full ext., 30 kg, NL=457 mm, for locking device, left/right
+- `554H5330B01` — TANDEM BLUMOTION partial ext., 30 kg, NL=533 mm, for locking device, left/right
+- `554H4570B01` — TANDEM edge BLUMOTION partial ext., 30 kg, NL=457 mm, for locking device, left/right
+- `554H3810B01` — TANDEM edge BLUMOTION partial ext., 30 kg, NL=381 mm, for locking device, left/right
+- `554H3050B01` — TANDEM edge BLUMOTION partial ext., 30 kg, NL=305 mm, for locking device, left/right
+- `554H2290B01` — TANDEM edge BLUMOTION partial ext., 30 kg, NL=229 mm, for locking device, left/right
+- `295.3700.22` — Rear mount socket, TANDEM 562H/F
+- `295.3700.21` — Rear mount socket, TANDEM 562H/F
+- `295.3550.01` — Rear mount socket, TANDEM 552H and 562H
+- `T51.7000.01` — MOVENTO/TANDEM rear mounting block, non-handed
+- `ZHI.533SS65` — ORGA-LINE interior side rail for cross divider, NL=533 mm,  TANDEM wooden drawer
+- `ZS7M686MU` — MOVENTO lateral stabilizer set, NL=686 mm, CW=1400 mm, full ext., for cutting to size
+- `T51.7601` — MOVENTO locking device, with side-to-side adjustment, right
+- `T51.7601.20` — MOVENTO 763/769 locking device for vertical mount application, side adjustment, right
+- `T51.0501.20` — MOVENTO 763/769 locking device for narrow drawers, vertical mount, 1/2 inch bottom recess,
+- `769R5337SF` — MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=533 mm, with locking
+- `769R5330S` — MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=533 mm, with locking
+- `769.7620S` — MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=762 mm, for locking 
+- `769.6860S` — MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=686 mm, for locking 
+- `769.6100S` — MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=610 mm, for locking 
+- `769.5330S` — MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=533 mm, for locking 
+- `769.4570S` — MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=457 mm, for locking 
+- `763H5330S` — MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=533 mm, for locking 
+- `763H4570S` — MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=457 mm, for locking 
+- `763H3810S` — MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=381 mm, for locking 
+- `763H3050S` — MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=305 mm, for locking 
+- `763.5330S` — MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=533 mm, for locking 
+- `763.4570S` — MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=457 mm, for locking 
+- `763.3810S` — MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=381 mm, for locking 
+- `763.3050S` — MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=305 mm, for locking 
+- `298.7600` — POSISTOP and depth adjustment for MOVENTO locking device, right+left
+- `79T9990B37` — CLIP top 95° blind corner hinge, overlay, self closing, INSERTA, 37 mm setback
+- `79T9590B` — CLIP top blind corner hinge 95°, inset application, hinge cup: INSERTA
+- `79T9580` — CLIP top blind corner hinge 95°, inset application, hinge cup: press-in
+- `79T9550` — CLIP top blind corner hinge 95°, inset application, hinge cup: screw-on
+- `79T8530` — CLIP top bi-fold hinge
+- `79T8500` — CLIP top bi-fold hinge 60°, hinge cup: screw-on
+- `79T5590B` — CLIP top 110°, + 45° diagonal hinge, self closing, INSERTA
+- `79T5580` — CLIP top 110°, + 45° diagonal hinge, straight-arm, self closing, press-in
+- `79T5550` — CLIP top 110°, + 45° diagonal hinge, self closing, screw-on
+- `79A9698BT` — CLIP top angled hinge 45° I, half overlay appl., hinge cup: INSERTA
+- `79A9596BT1` — CLIP top angled hinge 30° II, overlay, hinge cup: INSERTA
+- `79A9595BT` — CLIP top angled hinge 20° II, overlay, hinge cup: INSERTA
+- `79A9498BT` — CLIP top angled hinge 45° III, max. overlay, hinge cup: INSERTA
+- `79A9496BT` — CLIP top angled hinge 30° III, max. overlay, hinge cup: INSERTA
+- `79A9494BT` — CLIP top angled hinge 15° III, max. overlay, hinge cup: INSERTA
+- `79A5493BT` — CLIP top angled hinge -15° III, max. overlay, hinge cup: INSERTA
+- `79A5491BT` — CLIP top angled hinge -30° III, max. overlay, hinge cup: INSERTA
+
+## Партия 5 — 100 моделей: CLIP top 64, CLIP top BLUMOTION 17, COMPACT 19
+
+- `79A5490BT` — CLIP top angled hinge -45° III, max. overlay, hinge cup: INSERTA
+- `75T4300` — CLIP top glass door hinge 94°, inset application, hinge cup: screw-on
+- `75T4200` — CLIP top glass door hinge 94°, half overlay application, hinge cup: screw-on
+- `75T4100` — CLIP top glass door hinge 94°, full overlay application, hinge cup: screw-on
+- `75T1590B` — CLIP top standard hinge 107°, full overlay application, hinge cup: INSERTA
+- `75T1580` — CLIP top standard hinge 107°, full overlay application, hinge cup: press-in
+- `75T1550` — CLIP top standard hinge 107°, full overlay application, hinge cup: screw-on
+- `73T5590B` — CLIP top standard hinge 120°+, full overlay application, hinge cup: INSERTA
+- `73T5580` — CLIP top standard hinge 120°+, full overlay application, hinge cup: press-in
+- `73T5550` — CLIP top standard hinge 120°+, full overlay application, hinge cup: screw-on
+- `73T3590` — CLIP top standard hinge 110°+, full overlay application, hinge cup: INSERTA
+- `73T3580` — CLIP top standard hinge 110°+, full overlay application, hinge cup: press-in
+- `73T3550` — CLIP top standard hinge 110°+, full overlay application, hinge cup: screw-on
+- `73T558E` — CLIP top standard hinge 120°+, full overlay application, hinge cup: EXPANDO
+- `73T358E` — CLIP top standard hinge 110°+, full overlay application, hinge cup: EXPANDO
+- `72T3580.TL` — CLIP top standard hinge 110°+, full overlay application, free swing, hinge cup: press-in
+- `72T550A.TL` — CLIP top 120° aluminum door hinge, straight-arm, free swing, screw-on
+- `71T9790B` — CLIP top thick door hinge 95°, inset application, hinge cup: INSERTA
+- `71T9780` — CLIP top thick door hinge 95°, inset application, hinge cup: press-in
+- `71T9750` — CLIP top thick door hinge 95°, inset application, hinge cup: screw-on
+- `71T9690B` — CLIP top thick door hinge 95°, half overlay application, hinge cup: INSERTA
+- `71T9680` — CLIP top thick door hinge 95°, half overlay application, hinge cup: press-in
+- `71T9650` — CLIP top thick door hinge 95°, half overlay application, hinge cup: screw-on
+- `71T9590B` — CLIP top thick door hinge 95°, full overlay application, hinge cup: INSERTA
+- `71T9580` — CLIP top thick door hinge 95°, full overlay application, hinge cup: press-in
+- `71T9550` — CLIP top thick door hinge 95°, full overlay application, hinge cup: screw-on
+- `71T7590` — CLIP top Wide angle hinge for zero protrusion 155°, full overlay application, hinge cup: I
+- `71T7550` — CLIP top Wide angle hinge for zero protrusion 155°, full overlay application, hinge cup: s
+- `71T6680` — CLIP top wide angled hinge 170°, half overlay application, hinge cup: press-in
+- `71T6650` — CLIP top wide angled hinge 170°, half overlay application, hinge cup: screw-on
+- `71T6640B` — CLIP top wide angled hinge 170°, half overlay application, hinge cup: INSERTA
+- `71T6580` — CLIP top wide angled hinge 170°, full overlay application, hinge cup: press-in
+- `71T6550` — CLIP top wide angled hinge 170°, full overlay application, hinge cup: screw-on
+- `71T6540B` — CLIP top wide angled hinge 170°, full overlay application, hinge cup: INSERTA
+- `71T5690B` — CLIP top standard hinge 120°, half overlay application, hinge cup: INSERTA
+- `71T5680` — CLIP top standard hinge 120°, half overlay application, hinge cup: press-in
+- `71T5650` — CLIP top standard hinge 120°, half overlay application, hinge cup: screw-on
+- `71T5590B` — CLIP top standard hinge 120°, full overlay application, hinge cup: INSERTA
+- `71T5580` — CLIP top standard hinge 120°, full overlay application, hinge cup: press-in
+- `71T5550` — CLIP top standard hinge 120°, full overlay application, hinge cup: screw-on
+- `71T3790` — CLIP top standard hinge 110°, inset application, hinge cup: INSERTA
+- `71T3780` — CLIP top standard hinge 110°, inset application, hinge cup: press-in
+- `71T3750` — CLIP top standard hinge 110°, inset application, hinge cup: screw-on
+- `71T3690` — CLIP top standard hinge 110°, half overlay application, hinge cup: INSERTA
+- `71T3680` — CLIP top standard hinge 110°, half overlay application, hinge cup: press-in
+- `71T3650` — CLIP top standard hinge 110°, half overlay application, hinge cup: screw-on
+- `71T3590` — CLIP top standard hinge 110°, full overlay application, hinge cup: INSERTA
+- `71T3580` — CLIP top standard hinge 110°, full overlay application, hinge cup: press-in
+- `71T3550` — CLIP top standard hinge 110°, full overlay application, hinge cup: screw-on
+- `71T0750` — CLIP top mini hinge 94°, inset application, hinge cup: screw-on
+- `71T0650` — CLIP top mini hinge 94°, half overlay application, hinge cup: screw-on
+- `71T558E` — CLIP top standard hinge 120°, full overlay application, hinge cup: EXPANDO
+- `71T0550` — CLIP top mini hinge 94°, full overlay application, hinge cup: screw-on
+- `71T358E` — CLIP top standard hinge 110°, full overlay application, hinge cup: EXPANDO
+- `70T9750.TL` — CLIP top thick door hinge 95°, inset application, free swing, hinge cup: screw-on
+- `70T9650.TL` — CLIP top thick door hinge 95°, half overlay application, free swing, hinge cup: screw-on
+- `70T9580.TL` — CLIP top thick door hinge 95°, full overlay application, free swing, hinge cup: press-in
+- `70T9550.TL` — CLIP top thick door hinge 95°, full overlay application, free swing, hinge cup: screw-on
+- `70T6650.TL` — CLIP top wide angled hinge 170°, half overlay application, free swing, hinge cup: screw-on
+- `70T6550.TL` — CLIP top wide angled hinge 170°, full overlay application, free swing, hinge cup: screw-on
+- `70T6540B.TL` — CLIP top wide angled hinge 170°, full overlay application, free swing, hinge cup: INSERTA
+- `70T3750.TL` — CLIP top standard hinge 110°, inset application, free swing, hinge cup: screw-on
+- `70T3650.TL` — CLIP top standard hinge 110°, half overlay application, free swing, hinge cup: screw-on
+- `70T3580.TL` — CLIP top standard hinge 110°, full overlay application, free swing, hinge cup: press-in
+- `70T3507.21` — Hinge cup spacer for CLIP top BLUMOTION, screw-on version, spacer thickness: 1.5 mm
+- `71B9680` — CLIP top BLUMOTION thick door hinge 95°, half overlay application, hinge cup: press-in
+- `71B9580` — CLIP top BLUMOTION thick door hinge 95°, full overlay application, hinge cup: press-in
+- `71B9550` — CLIP top BLUMOTION thick door hinge 95°, full overlay application, hinge cup: screw-on
+- `71B7690` — CLIP top BLUMOTION wide angled hinge 155°, half overlay application, hinge cup: INSERTA
+- `71B7650` — CLIP top BLUMOTION wide angled hinge 155°, half overlay application, hinge cup: screw-on
+- `71B7580D` — CLIP top BLUMOTION zero protrusion hinge for thick door 125°, full overlay application, hi
+- `71B3750` — CLIP top BLUMOTION standard hinge 110°, inset application, hinge cup: screw-on
+- `71B3690` — CLIP top BLUMOTION standard hinge 110°, half overlay application, hinge cup: INSERTA
+- `71B3680` — CLIP top BLUMOTION standard hinge 110°, half overlay application, hinge cup: press-in
+- `71B3650` — CLIP top BLUMOTION standard hinge 110°, half overlay application, hinge cup: screw-on
+- `71B3590` — CLIP top BLUMOTION standard hinge 110°, full overlay application, hinge cup: INSERTA
+- `71B3580` — CLIP top BLUMOTION standard hinge 110°, full overlay application, hinge cup: press-in
+- `71B3550` — CLIP top BLUMOTION standard hinge 110°, full overlay application, hinge cup: screw-on
+- `71B950A` — CLIP top BLUMOTION 95° narrow aluminum door hinge, straight-arm, self closing, screw-on
+- `71B453T` — CLIP top BLUMOTION Hinge for thin doors 110°, hinge cup: EXPANDO T
+- `71B358E` — CLIP top BLUMOTION standard hinge 110°, full overlay application, hinge cup: EXPANDO
+- `38N355A.06` — COMPACT hinge
+- `31C358BS16` — COMPACT CLIP hinge 1", 110°, with spring, mounting plate: with pre-mounted wood screw, hin
+- `31C355BS21` — COMPACT CLIP hinge 1-5/16", 110°, with spring, mounting plate: with pre-mounted wood screw
+- `30C258BS08` — COMPACT CLIP hinge 1/2", 105°, with spring, mounting plate: with pre-mounted wood screw, h
+- `30C258BS05` — COMPACT CLIP hinge 5/16", 105°, with spring, mounting plate: with pre-mounted wood screw, 
+- `30C255BS12` — COMPACT CLIP hinge 3/4", 105°, with spring, mounting plate: with pre-mounted wood screw, h
+- `30C255BS10` — COMPACT CLIP hinge 5/8", 105°, with spring, mounting plate: with pre-mounted wood screw, h
+- `30C255BS08` — COMPACT CLIP hinge 1/2", 105°, with spring, mounting plate: with pre-mounted wood screw, h
+- `38C355B9` — Hinge cup spacer for COMPACT BLUMOTION
+- `34.3582.01` — Press-in dowel for COMPACT
+- `39C358B.24` — COMPACT BLUMOTION hinge 1-1/2", 110°, with spring, hinge cup: press-in
+- `38N358B.10` — COMPACT BLUMOTION hinge 5/8", 105�, with spring, hinge cup: press-in
+- `38N355B.08` — COMPACT BLUMOTION hinge 1/2", 105°, with spring, hinge cup: screw-on
+- `38C358B.20` — COMPACT BLUMOTION hinge 1-1/4", 107°, with spring, hinge cup: press-in
+- `39C358C.25` — COMPACT hinge 1-9/16", 110°, with spring, hinge cup: press-in
+- `39C358C.24` — COMPACT hinge 1-1/2", 110°, with spring, hinge cup: press-in
+- `39C358C.22` — COMPACT hinge 1-3/8", 110°, with spring, hinge cup: press-in
+- `39C355A.20` — COMPACT hinge
+- `38N355A.12` — COMPACT hinge
+
+## Партия 6 — 49 моделей: COMPACT 3, SERVO-DRIVE 7, TIP-ON 1, SPACE STEP Cross profile 1, SPACE STEP Spacer part strip 1, SPACE STEP set 2, Rear mount plug-in socket for face frame 1, CLIP standard hinge 107° 1, Pull-out shelf lock set  1, 110° stop for 155°/92° stop for 125°.  7 1, 92° angle restriction clip for 155° wide 1, Hinge cup cover cap 3, Press-in dowel 1, 86° angle restriction clip for 110° hing 1, Mounting plate spacer 1, Glass door hinge 2, Hinge arm cover cap 2, 86° angle restriction clip for 107° hing 1, 130° angle restriction clip for 170° wid 1, CLIP mounting plate 3, Corner post for interior roll-outs for t 1, Corner post for interior roll-outs with  1, Spacer piece for locking device 1, Plug-in socket. 6mm minimum back panel t 1, Screw-on socket.  Non-handed 1, Rear mount socket for concealed runners. 1, Drawer front adjuster 1, Blum plate holder 1, BLUMOTION 1, Blum distance bumper  1, CLIP standard hinge 100° 4
+
+- `38C358C.22` — COMPACT hinge
+- `38C355A.20` — COMPACT hinge
+- `36.3515` — Distance spacer for COMPACT hinges, insert, spacer thickness: 0.8 mm
+- `Z10T00B2` — SERVO-DRIVE drive unit adapter, horizontal aluminum profile
+- `Z10NE04UG22` — SERVO-DRIVE power supply (With flex U)
+- `Z10NA40UG` — SERVO-DRIVE plug-in transformer
+- `Z10M200U` — SERVO-DRIVE power cord, USA/Canada (North America), 2 m
+- `Z10K800AE` — SERVO-DRIVE universal cable, 8 m
+- `Z10D7201.01` — SERVO-DRIVE bottom bracket
+- `Z10D5011` — SERVO-DRIVE bracket profile adapter
+- `ZST.1089W` — TIP-ON synchronization rod, CW=1400 mm
+- `Z95Q1040A` — SPACE STEP Cross profile, Aluminum
+- `Z95D4100` — SPACE STEP Spacer part strip, Nylon
+- `Z95.4600` — SPACE STEP set, Nylon/steel, NL=460 mm
+- `Z95.4100` — SPACE STEP set, Nylon/steel, NL=410 mm
+- `295.6510.21` — Rear mount plug-in socket for face frame cabinetry. 554H. Two required per drawer, lateral
+- `75M1580` — CLIP standard hinge 107°, full overlay application, hinge cup: press-in
+- `295H5700` — Pull-out shelf lock set
+- `70T7553` — 110° stop for 155°/92° stop for 125°.  7 pivoting point hinges
+- `70T7553.09` — 92° angle restriction clip for 155° wide angle hinge
+- `70T7504` — Hinge cup cover cap, plain
+- `70T5582.01` — Press-in dowel, nylon
+- `70T3553` — 86° angle restriction clip for 110° hinge
+- `70T3504` — Hinge cup cover cap, plain
+- `70T1504` — Hinge cup cover cap, plain
+- `181.613` — Mounting plate spacer, wing plate, screw-on version, spacer thickness: 3 mm
+- `84.4140` — Glass door hinge, hinge cup cover cap, round
+- `84.4120` — Glass door hinge, hinge cup cover cap, D-shape
+- `80.6507` — Hinge arm cover cap, plain, non-handed
+- `74.1103` — 86° angle restriction clip for 107° hinge
+- `70.6103` — 130° angle restriction clip for 170° wide angle hinge
+- `70.4503.BP` — Hinge arm cover cap, stamped (blum)
+- `175L6630.22` — CLIP mounting plate, wing, 3 mm, zinc, screw-on, HA: elongated hole
+- `175H9100` — CLIP mounting plate, wing, 0 mm, zinc, system screws, HA: two-part
+- `175H6040` — CLIP mounting plate, wing, 4.5 mm, zinc, screw-on, HA: cam
+- `ZTU.00Z0` — Corner post for interior roll-outs for two gallery rails
+- `ZTU.00D0` — Corner post for interior roll-outs with three gallery front fixing brackets
+- `T59.K010M` — Spacer piece for locking device, screw-on version, spacer thickness: 3.5 mm
+- `295.6410` — Plug-in socket. 6mm minimum back panel thickness.
+- `295.6400` — Screw-on socket.  Non-handed, two-piece design uses two #6 flat head wood screws.
+- `295.3750.03` — Rear mount socket for concealed runners.
+- `295.1000.21` — Drawer front adjuster, press-in
+- `ZC7T0350` — Blum plate holder, height=170 mm, diameter of plates=186-322mm, 1 piece
+- `970.5201` — BLUMOTION adapter plate, in-line (20/32), nylon / Zinc
+- `993.1220` — Blum distance bumper
+- `71M2550` — CLIP standard hinge 100°, full overlay application, hinge cup: screw-on
+- `70M2650.TL` — CLIP standard hinge 100°, half overlay application, free swing, hinge cup: screw-on
+- `70M2580.TL` — CLIP standard hinge 100°, full overlay application, free swing, hinge cup: press-in
+- `70M2550.TL` — CLIP standard hinge 100°, full overlay application, free swing, hinge cup: screw-on
+
+## Порядок
+- На сайте ограничение — 100 моделей за раз; качать по партиям.
+- Партия 1 скачана 2026-12-16 (glb → OBJ + MTL, `tools/glb-to-obj.js`; единицы — метры, Y вверх).

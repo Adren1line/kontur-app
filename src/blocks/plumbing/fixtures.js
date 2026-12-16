@@ -1045,6 +1045,12 @@ const FIX_MAIN_ROW = {
 };
 XT.fix = {
   layer: 'Сантехника',
+  /** The property «Чистовой пол под элементом» of the kinds that stand on the floor with a footprint (FIXK[kind].floorFin: a bath, a shower tray). */
+  floorFin: e => {
+    const K = FIXK[e.kind];
+    return K && K.floorFin ? K.floorFin(e) : null;
+  },
+  floorFinFoot: true,
   /** Miniature of a row: the appliance itself for its own row (the sink for «Раковина …», not for its mixer or siphon); a riser or an outlet is only a part of a node (no picture). */
   specThumb: (e, row) => !!FIX_MAIN_ROW[e.kind] && FIX_MAIN_ROW[e.kind].test(row.name || ''),
   /** Whether a fixture has its own cabinet (a manifold node of either format): the service hatch is then not required. */

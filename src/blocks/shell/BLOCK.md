@@ -87,10 +87,10 @@
 | io | 2 | 6 / 27 | ок |
 | routing | 2 | 5 / 29 | ок |
 | spec | 2 | 8 / 23 | ок |
-| uikit | 2 | 32 / 92 | ок |
+| uikit | 2 | 32 / 93 | ок |
 | view2d | 2 | 24 / 78 | ок |
 | view3d | 2 | 13 / 60 | ок |
-| building | 3a | 15 / 108 | ок |
+| building | 3a | 15 / 109 | ок |
 | drafting | 3a | 11 / 34 | ок |
 | electrical | 3b | 7 / 57 | ок |
 | finishes | 3b | 3 / 12 | ок |
@@ -146,7 +146,7 @@
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
 | `src/ui/pointer.js` | 533 | Pointer input on the plan: pan, zoom, pinch, selection, grips |
 | `src/ui/profiles-dialog.js` | 589 | Profiles dialog |
-| `src/ui/properties.js` | 815 | Properties panel of the selection |
+| `src/ui/properties.js` | 828 | Properties panel of the selection |
 | `src/ui/recovery-ui.js` | 145 | Questions about the saved project: what to do after a start that did not finish (a hang while drawing the first frame), what to do when the same project is ope… |
 | `src/ui/responsive.js` | 475 | Phones, tablets and laptops with a touchpad |
 | `src/ui/reveal.js` | 359 | The circular reveal of the side menus: a panel opens as a circle that grows from the button that called it (`clip-path: circle(R at x y)`) and closes by the re… |
@@ -168,7 +168,7 @@
 | `src/ui/wall-types-dialog.js` | 781 | Wall types dialog |
 | `src/ui/workspaces.js` | 538 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 44 модулей, 17250 строк.
+Итого: 44 модулей, 17263 строк.
 <!-- auto:end -->
 
 ## Инварианты

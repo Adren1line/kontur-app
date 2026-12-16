@@ -8,6 +8,7 @@
  */
 import { S } from '../../../core/document.js';
 import { ctx } from '../../../core/env.js';
+import { segPt, segSeg } from '../../../core/geom.js';
 import { XT } from '../../../core/xt.js';
 import { w2s } from '../../view2d/index.js';
 
@@ -41,6 +42,23 @@ function cutHull(P_) {
   return lo.slice(0, -1).concat(up.slice(0, -1));
 }
 /**
+ * The property «Чистовой пол под элементом» of an element: null when its type has none (no hook `floorFin`).
+ * @param {object} e element
+ * @returns {{on:boolean, def:boolean}|null} `on` — the top finishing layer goes under the element
+ */
+export function floorFinOf(e) {
+  const X = XT[e.type];
+  if (!X || !X.floorFin) return null;
+  let d = null;
+  try {
+    d = X.floorFin(e);
+  } catch (err) {
+    return null;
+  }
+  if (!d) return null;
+  return { def: !!d.def, on: typeof e.finUnder === 'boolean' ? e.finUnder : !!d.def };
+}
+/**
  * Outlines that cut the floor (where 'floor') or the ceiling ('ceil') of the current level:
  * [{ e, poly: [{x,y}], q: [[x,y]] convex CCW, box: [x0,y0,x1,y1] }].
  */
@@ -53,25 +71,36 @@ function planCutters(where, lv) {
     try {
       const X = XT[e.type];
       const K = e.kind != null ? CUTK[e.type + ':' + e.kind] : null;
-      if (K) poly = K(e, where);
-      else if (X && X.cut) poly = X.cut(e, where);
+      // a body that stands on the floor: the screed and the layers under the finish go under it; its footprint cuts the finish only
+      const F = X && X.floorFinFoot && (where === 'floor' || where === 'cover') ? floorFinOf(e) : null;
+      let wh = where;
+      if (F) {
+        if (where === 'floor' || F.on) continue;
+        wh = 'floor';
+      }
+      if (K) poly = K(e, wh);
+      else if (X && X.cut) poly = X.cut(e, wh);
     } catch (err) {
       poly = null;
     }
-    if (!poly || poly.length < 3) continue;
-    const q = cutHull(poly.map(p => [p.x, p.y]));
-    if (q.length < 3 || Math.abs(cutArea(q)) < 1) continue;
-    let x0 = Infinity,
-      y0 = Infinity,
-      x1 = -Infinity,
-      y1 = -Infinity;
-    for (const [x, y] of q) {
-      x0 = Math.min(x0, x);
-      y0 = Math.min(y0, y);
-      x1 = Math.max(x1, x);
-      y1 = Math.max(y1, y);
+    if (!poly || !poly.length) continue;
+    // a hook may give several outlines (a wall with doors: the pieces between the openings)
+    for (const pl of Array.isArray(poly[0]) ? poly : [poly]) {
+      if (pl.length < 3) continue;
+      const q = cutHull(pl.map(p => [p.x, p.y]));
+      if (q.length < 3 || Math.abs(cutArea(q)) < 1) continue;
+      let x0 = Infinity,
+        y0 = Infinity,
+        x1 = -Infinity,
+        y1 = -Infinity;
+      for (const [x, y] of q) {
+        x0 = Math.min(x0, x);
+        y0 = Math.min(y0, y);
+        x1 = Math.max(x1, x);
+        y1 = Math.max(y1, y);
+      }
+      out.push({ e, poly: pl, q, box: [x0, y0, x1, y1] });
     }
-    out.push({ e, poly, q, box: [x0, y0, x1, y1] });
   }
   return out;
 }
@@ -140,8 +169,8 @@ export function cuttersIn(pts, where, lv) {
   const b = cutBoxOf(pts.map(p => [p.x, p.y]));
   return planCutters(where, lv).filter(c => boxOverlap(b, c.box));
 }
-/** What cuts a floor covering: everything that cuts the floor, and what stands on the floor with no covering under
- * it (where 'cover': a built-in bath unless the covering goes under it). */
+/** What cuts a floor covering: everything that cuts the floor, and what stands on the floor with no finish under
+ * it (where 'cover': a bath, a column, a box, an island of walls whose property «Чистовой пол под элементом» is off). */
 export function coverCuttersIn(pts, lv) {
   return [...cuttersIn(pts, 'floor', lv), ...cuttersIn(pts, 'cover', lv)];
 }
@@ -289,13 +318,29 @@ export function rasterOutline(inside, box, st, lines) {
   }
   return out.filter((q, i) => Math.hypot(q.x - out[(i + 1) % out.length].x, q.y - out[(i + 1) % out.length].y) > 1);
 }
+/** True when an edge of the outline a crosses an edge of the outline b (a wall that runs through a zone from side to side has no vertex inside it). */
+function crossesEdge(a, b) {
+  for (let i = 0; i < a.length; i++)
+    for (let k = 0; k < b.length; k++)
+      if (segSeg(a[i], a[(i + 1) % a.length], b[k], b[(k + 1) % b.length])) return true;
+  return false;
+}
+/** True when a vertex of the outline b lies within 6 mm of an edge of the outline a. */
+function nearEdge(a, b) {
+  for (const v of b)
+    for (let i = 0; i < a.length; i++) {
+      const p = segPt(a[i], a[(i + 1) % a.length], v);
+      if (Math.hypot(p.x - v.x, p.y - v.y) < 6) return true;
+    }
+  return false;
+}
 const segsOf = q => q.map((p, i) => [p, q[(i + 1) % q.length]]);
 /**
  * A zone outline with the cutters that cross its edge taken out (columns at walls, shafts in corners):
- * { pts, holes } — holes are the cutters lying fully inside. Cached by the caller.
+ * { pts, holes } — holes are the cutters lying fully inside. Cached by the caller. `only(cutter)` limits the cutters taken out (the walls only).
  */
-export function zoneMinusCutters(pts, where, lv) {
-  const cuts = cuttersIn(pts, where, lv);
+export function zoneMinusCutters(pts, where, lv, only) {
+  const cuts = cuttersIn(pts, where, lv).filter(c => !only || only(c));
   if (!cuts.length) return { pts, holes: [] };
   const inP = (x, y, q) => {
     let c = false;
@@ -310,8 +355,10 @@ export function zoneMinusCutters(pts, where, lv) {
     edge = [];
   for (const c of cuts) {
     const ins = c.poly.map(p => inP(p.x, p.y, pts));
-    if (ins.every(Boolean)) holes.push(c.q.map(([x, y]) => ({ x, y })));
-    else if (ins.some(Boolean) || pts.some(p => inP(p.x, p.y, c.poly))) edge.push(c);
+    // a cutter that reaches the edge of the zone (a partition from wall to wall, drawn in by 1.5 mm) cuts the outline, it is not a hole
+    if (ins.every(Boolean) && !nearEdge(pts, c.poly)) holes.push(c.q.map(([x, y]) => ({ x, y })));
+    else if (ins.every(Boolean)) edge.push(c);
+    else if (ins.some(Boolean) || pts.some(p => inP(p.x, p.y, c.poly)) || crossesEdge(pts, c.poly)) edge.push(c);
   }
   if (!edge.length) return { pts, holes };
   const box = cutBoxOf(pts.map(p => [p.x, p.y]));

@@ -13,6 +13,7 @@ import { P, dist, dot, mul, sub } from '../../../core/geom.js';
 import { changed, pushUndo } from '../../../core/history.js';
 import { defineTools } from '../../commands/index.js';
 import { log } from '../../uikit/index.js';
+import { floorsFollowWalls } from '../slabs/floors.js';
 import { wallFitAll } from '../slabs/wall-cap.js';
 
 const AJ_EPS = 2;
@@ -119,6 +120,8 @@ function autoJoinAfterEdit() {
 uiHooks.afterEdit = () => {
   autoJoinAfterEdit();
   wallFitAll();
+  // the floors made from a room follow the walls (a wall drawn, moved or deleted): once per finished action, in its undo step
+  floorsFollowWalls();
 };
 /** Command «Состыковать стены»: the selected walls, or all walls of the level. */
 export function joinWallsCmd() {

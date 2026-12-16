@@ -15,6 +15,7 @@ import {
   defFin,
   doorMass,
   findOrMakeType,
+  floorFinOf,
   hosted,
   locOffT,
   opArea,
@@ -42,7 +43,7 @@ import {
 import { bindZones, zonesPanel } from '../blocks/finishes/index.js';
 import { PVC_MAT, PVC_SIZES, ductAxisZ } from '../blocks/hvac/index.js';
 import { DEVK, ensureGroup, methodZ, relinkWires, secParse } from '../blocks/routing/index.js';
-import { cGrp, esc, log, xBindForm, xRows, zHold } from '../blocks/uikit/index.js';
+import { cGrp, cR, esc, log, xBindForm, xRows, zHold } from '../blocks/uikit/index.js';
 import { safeCol } from '../core/doc-sanitize.js';
 import { S, documentState, uiHooks, uid } from '../core/document.js';
 import { $, D2R } from '../core/env.js';
@@ -653,6 +654,18 @@ export function updateProps() {
     if (odSupports(e))
       after = `<div class="btnrow"><button class="btn pri" data-xa="obj">Параметры объекта…</button></div>` + after;
     if (XT[e.type] && XT[e.type].panelAfter) after += XT[e.type].panelAfter(e);
+    // the property «Чистовой пол под элементом» of the types that have it (the hook floorFin)
+    const ff = floorFinOf(e);
+    if (ff)
+      after += cGrp(
+        'Пол под элементом',
+        ff.on ? 'чистовой' : 'без чистового',
+        cR(
+          'Чистовой пол под элементом',
+          `<input type="checkbox" data-x="finUnder" data-xt="b" ${ff.on ? 'checked' : ''}>`
+        ) +
+          '<p class="hint">Касается только верхнего слоя: покрытия, клея, подложки. Стяжка, наливной пол и слои под ними идут под элементом всегда.</p>'
+      );
     after += issuesPanel(e) + metaPanel(e);
   }
   if (uiHooks.phaseProps) after = uiHooks.phaseProps(es) + after;

@@ -40,11 +40,12 @@ import { cR, esc, log, xGroups } from '../../uikit/index.js';
 import { captionBox, drawEnt, hexA, pathPoly, w2s } from '../../view2d/index.js';
 import { meshGroup } from '../../view3d/index.js';
 import { SND_PLATE, SND_SCREED_MIN, SND_SRC, sndFloorRow } from '../sound-systems.js';
+import { WALL_FLOOR_REACH } from '../walls/wall-floor-cut.js';
 import { lineX, wallInfo } from '../walls/walls.js';
 import { fpChecks, fpDeps, fpDraw, fpMeshes, fpOpen, fpPanelRows, fpSpec, mkFloorParts } from './floor-parts-ui.js';
-import { fpFlat, fpMap, fpOn, fpZoneAt, fpZones } from './floor-parts.js';
+import { fpFlat, fpInner, fpMap, fpOn, fpZoneAt, fpZones } from './floor-parts.js';
 import { lvCur, lvMark } from './levels.js';
-import { clipZone, cutPolys, cuttersIn } from './plan-cutters.js';
+import { clipZone, coverCuttersIn, cutPolys, cuttersIn, zoneMinusCutters } from './plan-cutters.js';
 
 /* floor build-up (пирог пола): плита → стяжка → наливной пол → покрытие, отметки, выравнивание, уклоны к трапам.
    Level datum ±0.000 = чистый пол; верх плиты этажа = lvCur().top (например −80). */
@@ -78,15 +79,15 @@ var FLK = {
   },
   semidry: { n: 'Полусухая стяжка (фибра)', col: '#cfc6b4', th: 50, u: 'м³', screed: true, min: 40, rho: 1900 },
   self: { n: 'Наливной пол (самонивелир)', col: '#dcd6ca', th: 5, u: 'кг', kgmm: 1.6, min: 3, max: 30 },
-  glue: { n: 'Плиточный клей', col: '#bfbab0', th: 5, u: 'кг', kgmm: 1.3 },
-  tile: { n: 'Керамогранит / плитка', col: '#e9e6df', th: 10, u: 'м²', fin: true, waste: 1.1 },
-  underlay: { n: 'Подложка', col: '#7aa7c9', th: 2, u: 'м²' },
-  lam: { n: 'Ламинат', col: '#c49a6c', th: 8, u: 'м²', fin: true, waste: 1.07 },
-  eng: { n: 'Инженерная доска', col: '#a8835a', th: 15, u: 'м²', fin: true, waste: 1.07 },
-  parquet: { n: 'Паркетная доска', col: '#b88a5a', th: 14, u: 'м²', fin: true, waste: 1.07 },
-  pglue: { n: 'Клей для паркета / кварцвинила', col: '#9a8f7d', th: 1, u: 'кг', kgmm: 1.2 },
-  vinyl: { n: 'Кварцвинил (SPC/LVT)', col: '#b8a58a', th: 4, u: 'м²', fin: true, waste: 1.07 },
-  carpet: { n: 'Ковролин', col: '#8c7d6b', th: 8, u: 'м²', fin: true, waste: 1.1 },
+  glue: { n: 'Плиточный клей', col: '#bfbab0', th: 5, u: 'кг', kgmm: 1.3, cov: true },
+  tile: { n: 'Керамогранит / плитка', col: '#e9e6df', th: 10, u: 'м²', fin: true, waste: 1.1, cov: true },
+  underlay: { n: 'Подложка', col: '#7aa7c9', th: 2, u: 'м²', cov: true },
+  lam: { n: 'Ламинат', col: '#c49a6c', th: 8, u: 'м²', fin: true, waste: 1.07, cov: true },
+  eng: { n: 'Инженерная доска', col: '#a8835a', th: 15, u: 'м²', fin: true, waste: 1.07, cov: true },
+  parquet: { n: 'Паркетная доска', col: '#b88a5a', th: 14, u: 'м²', fin: true, waste: 1.07, cov: true },
+  pglue: { n: 'Клей для паркета / кварцвинила', col: '#9a8f7d', th: 1, u: 'кг', kgmm: 1.2, cov: true },
+  vinyl: { n: 'Кварцвинил (SPC/LVT)', col: '#b8a58a', th: 4, u: 'м²', fin: true, waste: 1.07, cov: true },
+  carpet: { n: 'Ковролин', col: '#8c7d6b', th: 8, u: 'м²', fin: true, waste: 1.1, cov: true },
   ufh: { n: 'Тёплый водяной пол: мат с бобышками', col: '#5b6b7a', th: 30, u: 'м²' },
   ply: { n: 'Фанера ФСФ (квадраты 750×750, клей + дюбели)', col: '#d8b98a', th: 15, u: 'м²' },
   ufhel: { n: 'Тёплый пол электрический: кабель / мат в клею', col: '#8a5b7a', th: 3, u: 'м²' }
@@ -427,26 +428,20 @@ function rimPoints(A, B, V, step) {
   }
   return [...ts].sort((x, y) => x - y).map(t => add(A, mul(sub(B, A), t)));
 }
-function floorBuild(z, mb) {
-  const cuts = cuttersIn(z.pts, 'floor', z.__lv);
+/**
+ * The plan geometry of the layers of a floor zone that are cut by the same cutters: the triangles of the zone minus the cutters, the rim along
+ * the boundary and the outlines of the cut-outs.
+ * @param {object} z floor zone
+ * @param {object[]} cuts cutters (cuttersIn / coverCuttersIn)
+ */
+function floorLayerGeom(z, cuts) {
   // every triangle faces up (the layer is a closed solid: top, bottom and a rim, all wound outward)
   const T = cutTris(zoneTris(z), cuts).map(t =>
     (t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[1][1] - t[0][1]) * (t[2][0] - t[0][0]) >= 0 ? t : [t[0], t[2], t[1]]
   );
   const V = T.flat();
-  const Ls = zoneLayerFns(z);
   const poly = z.pts;
   const ccw = polyArea(poly) > 0;
-  const finL = Ls.slice()
-    .reverse()
-    .find(l => (FLK[l.k] || {}).fin);
-  let covered = '';
-  if (finL)
-    try {
-      covered = coverMesh(z, mb, (x, y) => finL.top(x, y));
-    } catch (err) {
-      console.error(err);
-    }
   // flat and uniformly sloped floors: the rim follows the boundary edges of the triangulation exactly (cut-outs may overlap or touch the edge)
   const sm = zoneSurf(z).mode;
   let rim = null;
@@ -464,9 +459,30 @@ function floorBuild(z, mb) {
     });
   const loopQ = [null, ...cutQ];
   for (const q of cutQ) loops.push(polyArea(q) > 0 ? q.slice().reverse() : q);
+  return { T, V, rim, loops, cutQ, loopQ };
+}
+function floorBuild(z, mb) {
+  // the layers under the finish are cut by the bodies only (walls, and what has no finish property); the finish with its glue by the finish cutters too
+  const cuts = cuttersIn(z.pts, 'floor', z.__lv);
+  const coverCuts = coverCuttersIn(z.pts, z.__lv);
+  const G0 = floorLayerGeom(z, cuts);
+  const G1 = coverCuts.length === cuts.length ? G0 : floorLayerGeom(z, coverCuts);
+  const Ls = zoneLayerFns(z);
+  const poly = z.pts;
+  const finL = Ls.slice()
+    .reverse()
+    .find(l => (FLK[l.k] || {}).fin);
+  let covered = '';
+  if (finL)
+    try {
+      covered = coverMesh(z, mb, (x, y) => finL.top(x, y));
+    } catch (err) {
+      console.error(err);
+    }
   for (const l of Ls) {
     const K = FLK[l.k] || { n: l.k, col: '#ccc' };
     if ((+l.th || 0) < 0.5 && !l.screed) continue;
+    const { T, V, rim, loops, cutQ, loopQ } = K.cov ? G1 : G0;
     mb.tag(`${K.n}${l.screed ? '' : ' ' + l.th + ' мм'}`);
     const col = covered && l === finL ? covered : K.col;
     const topF = covered && l === finL ? (x, y) => l.top(x, y) - 3 : l.top;
@@ -545,6 +561,154 @@ export function floorChecks(z) {
   const out = [];
   for (const q of Z) for (const [l, m] of floorChecks0(q)) out.push([l, `Участок ${q.__part}: ${m}`]);
   return out.concat(fpChecks(z));
+}
+/** Area (mm²) of the outline of a floor zone in the walls above which the outline is stale (the button «Обновить по стенам» shows). */
+const FL_WALL_TOL = 2e4;
+/**
+ * How much of the outline of a floor zone lies in the bodies of the walls that cross its edge (the openings down to the floor are not bodies; an island inside the outline is not an intrusion), mm².
+ * The floor itself is cut at the walls anyway (XT.wall.cut); this tells that the outline is stale (a wall drawn or moved after the zone, a zone drawn by hand over a wall).
+ * @param {object} z floor zone
+ * @returns {number}
+ */
+function floorWallIntrusion(z) {
+  if (!z.pts || z.pts.length < 3) return 0;
+  // a body of walls that lies wholly inside the outline (an island) is not an intrusion: the floor goes on round and inside it
+  const r = zoneMinusCutters(z.pts, 'floor', z.__lv, c => c.e.type === 'wall');
+  return r.pts === z.pts ? 0 : Math.max(0, Math.abs(polyArea(z.pts)) - Math.abs(polyArea(r.pts)));
+}
+/** Bounding box [x0, y0, x1, y1] of an outline. */
+const floorZoneBox = pts => [
+  Math.min(...pts.map(p => p.x)),
+  Math.min(...pts.map(p => p.y)),
+  Math.max(...pts.map(p => p.x)),
+  Math.max(...pts.map(p => p.y))
+];
+/** The types of the bodies that stand on the floor: what the layers of the floor never lie in (walls, columns, boxes, solids). */
+const FL_BODY = { wall: 1, col: 1, gbody: 1, solid: 1 };
+/**
+ * The area of a floor zone without the bodies that stand on the floor, mm²: what the layers of the build-up really cover. `cover` — the area of the
+ * top finishing layer (the covering, its glue and underlay): the bodies without the property «Чистовой пол под элементом» are taken out of it too.
+ * @param {object} z floor zone (or a part of it)
+ * @param {boolean} [cover]
+ * @returns {number}
+ */
+function floorNetArea(z, cover) {
+  const A = Math.abs(polyArea(z.pts));
+  // what has no finish under it (a bath, a tray, a column, a box, an island) is a cutter of the finish (where 'cover'): all of them are bodies
+  const cs = cuttersIn(z.pts, 'floor', z.__lv)
+    .filter(c => FL_BODY[c.e.type])
+    .concat(cover ? cuttersIn(z.pts, 'cover', z.__lv) : []);
+  if (!cs.length) return A;
+  const area = q => {
+    let a = 0;
+    for (let i = 0; i < q.length; i++) a += q[i][0] * q[(i + 1) % q.length][1] - q[(i + 1) % q.length][0] * q[i][1];
+    return Math.abs(a / 2);
+  };
+  return cutPolys([z.pts.map(p => [p.x, p.y])], cs).reduce((s, q) => s + area(q), 0);
+}
+/** Signature of the walls (and the openings in them) of the level: a change of any wall changes it. */
+function wallsSig() {
+  let h = 7;
+  const mix = v => {
+    h = (Math.imul(h, 31) + Math.round((+v || 0) * 10)) | 0;
+  };
+  for (const e of S.ents) {
+    if (e.type === 'wall') {
+      mix(e.id);
+      for (const v of [e.a.x, e.a.y, e.b.x, e.b.y, e.th, e.z, e.h, e.arc]) mix(v);
+    } else if (e.type === 'door' || e.type === 'opening' || e.type === 'window')
+      for (const v of [e.id, e.host, e.t, e.w, e.sill]) mix(v);
+  }
+  return h;
+}
+const wallSigs = new Map();
+/**
+ * After an edit (the hook afterEdit, once per finished action, in the undo step of the edit): when the walls of the level changed, the zones made
+ * by «Заполнение» whose outline nobody edited find their room again — a wall drawn, moved or deleted is followed by the floor. A zone drawn by hand
+ * keeps its outline (its floor is the outline minus the walls anyway).
+ */
+export function floorsFollowWalls() {
+  const lv = lvCur(),
+    key = String(lv && (lv.id != null ? lv.id : lv.n));
+  const sig = wallsSig(),
+    prev = wallSigs.get(key);
+  wallSigs.set(key, sig);
+  if (prev === undefined || prev === sig) return;
+  const zs = S.ents.filter(e => e.type === 'floorz' && e.src && e.src.sig === floorSig(e.pts));
+  if (!zs.length) return;
+  documentState.docVer++;
+  for (const z of zs) {
+    try {
+      floorFitToWalls(z, true);
+    } catch (err) {
+      console.error(err);
+    }
+  }
+}
+/**
+ * The origin of a zone found from a room: { p: the point in the room, op: the mode of the openings, sig: signature of the outline } — what «Обновить по стенам» needs.
+ * @param {{x:number,y:number}} p
+ * @param {string} [op] mode of the openings (ZONE_OP), 'wall' when omitted
+ * @param {{x:number,y:number}[]} poly the outline the zone got
+ */
+export function floorSrcOf(p, op, poly) {
+  return { p: { x: p.x, y: p.y }, op: op || 'wall', sig: floorSig(poly) };
+}
+/** Short signature of an outline: an edit of its vertices changes it (tells an outline found from the room from one edited by hand). */
+function floorSig(pts) {
+  let h = pts.length;
+  for (const p of pts) h = (Math.imul(h, 31) + Math.round(p.x) * 7 + Math.round(p.y)) | 0;
+  return h;
+}
+/**
+ * Brings the outline of a floor zone to the faces of the walls: a zone made by «Заполнение» that has not been edited by hand finds its room again
+ * from the point it was made at (the openings by the mode it was made with); any other zone is trimmed by the bodies of the walls. The parts
+ * (cuts, settings) of the zone stay.
+ * @param {object} z floor zone
+ * @returns {boolean} true when the outline changed
+ */
+function floorFitToWalls(z, auto) {
+  let pts = null;
+  if (z.src && z.src.sig === floorSig(z.pts)) {
+    // the room the zone was made from, or the room at the middle of the zone now: the one that shares most with the zone
+    const op = z.src.op;
+    const roomAtP = p =>
+      op && op !== 'wall' && uiHooks.zoneOutlineAt ? uiHooks.zoneOutlineAt(p, op, true) : roomFloorPolyAt(p);
+    const box = floorZoneBox(z.pts);
+    const share = q => {
+      let n = 0;
+      const st = Math.max(50, Math.sqrt(((box[2] - box[0]) * (box[3] - box[1])) / 4000));
+      for (let y = box[1] + st / 2; y < box[3]; y += st)
+        for (let x = box[0] + st / 2; x < box[2]; x += st) if (inPoly({ x, y }, z.pts) && inPoly({ x, y }, q)) n++;
+      return n * st * st;
+    };
+    let bestA = 0;
+    for (const c of [z.src.p, fpInner(z.pts)]) {
+      if (bestA >= 0.9 * Math.abs(polyArea(z.pts))) break;
+      let q = null;
+      try {
+        q = roomAtP(c);
+      } catch (err) {}
+      if (!q || q.length < 3) continue;
+      const a = share(q);
+      if (a > bestA) {
+        bestA = a;
+        pts = q;
+      }
+    }
+    if (pts && bestA < 0.3 * Math.abs(polyArea(z.pts))) pts = null;
+  }
+  if (!pts) {
+    const r = zoneMinusCutters(z.pts, 'floor', z.__lv, c => c.e.type === 'wall');
+    if (r.pts !== z.pts && r.pts.length > 2) pts = r.pts;
+  }
+  if (!pts || floorSig(pts) === floorSig(z.pts)) return false;
+  z.pts = pts.map(p => ({ x: p.x, y: p.y }));
+  if (z.src) {
+    z.src.sig = floorSig(z.pts);
+    if (!inPoly(z.src.p, z.pts)) z.src.p = fpInner(z.pts);
+  }
+  return true;
 }
 /** The checks of one floor zone (the whole zone or a part of it as a virtual zone). */
 function floorChecks0(z) {
@@ -702,7 +866,7 @@ XT.floorz = {
       // the fill and the covering stop at columns, convectors, floor boxes, drains
       // a zone divided into parts: each part is drawn as a zone of its own (its covering and layout)
       for (const z of fpZones(e) || [e]) {
-        const cuts = cuttersIn(z.pts, 'floor', e.__lv);
+        const cuts = coverCuttersIn(z.pts, e.__lv);
         const zf = (z.layers || [])
           .slice()
           .reverse()
@@ -818,7 +982,12 @@ XT.floorz = {
         ctx.restore();
       });
   },
-  k3: e => [lvCur().top, zoneDrains(e).map(d => (d.kind === 'pt' ? [d.c.x, d.c.y] : [d.a.x, d.a.y, d.b.x, d.b.y]))],
+  // the cutters (walls, columns, boxes, a bath … and their property «Чистовой пол под элементом») are in the key: the floor is the zone minus them
+  k3: e => [
+    lvCur().top,
+    zoneDrains(e).map(d => (d.kind === 'pt' ? [d.c.x, d.c.y] : [d.a.x, d.a.y, d.b.x, d.b.y])),
+    coverCuttersIn(e.pts, e.__lv).map(c => c.q.map(p => [Math.round(p[0]), Math.round(p[1])]))
+  ],
   build3(e) {
     if (e.pts.length < 3) return null;
     const mb = MB();
@@ -879,9 +1048,12 @@ XT.floorz = {
       [
         'Проверки',
         '',
-        floorChecks(e)
+        (floorChecks(e)
           .map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`)
-          .join('') || cR('Нормы', '✓')
+          .join('') || cR('Нормы', '✓')) +
+          (floorWallIntrusion(e) > FL_WALL_TOL
+            ? '<dt></dt><dd><button class="btn" data-xa="wallfit">Обновить по стенам</button></dd>'
+            : '')
       ]
     ]);
   },
@@ -918,6 +1090,12 @@ XT.floorz = {
   },
   action(e, a, el, b) {
     if (a === 'fpopen') return fpOpen(e);
+    if (a === 'wallfit') {
+      pushUndo();
+      floorFitToWalls(e);
+      changed();
+      return;
+    }
     const i = +b.dataset.i;
     const L = e.layers || (e.layers = []);
     pushUndo();
@@ -945,7 +1123,9 @@ XT.floorz = {
       return;
     }
     coverSpec(e, put);
-    const A = Math.abs(polyArea(e.pts)) / 1e6;
+    const A = floorNetArea(e) / 1e6;
+    // the finishing layer (the covering, its glue, the underlay) is not laid where the property «Чистовой пол под элементом» is off
+    const Ac = floorNetArea(e, true) / 1e6;
     const St = zoneStack(e);
     const per = plen([...e.pts, e.pts[0]]) / 1000;
     const S_ = 'Полы';
@@ -974,8 +1154,9 @@ XT.floorz = {
         continue;
       }
       if (K.kgmm) {
+        const Ak = K.cov ? Ac : A;
         put(S_, 'fl' + l.k, { name: `${K.n} (${l.th} мм)`, u: 'кг' }, r => {
-          r.q = Math.round(r.q + A * l.th * K.kgmm);
+          r.q = Math.round(r.q + Ak * l.th * K.kgmm);
           r.ids.push(e.id);
         });
         continue;
@@ -997,7 +1178,7 @@ XT.floorz = {
           r.ids.push(e.id);
         });
       }
-      const q = K.hydro ? A + per * 0.2 : A * (K.waste || 1);
+      const q = K.hydro ? A + per * 0.2 : (K.cov ? Ac : A) * (K.waste || 1);
       put(
         S_,
         'fl' + l.k + (K.fin ? '' : l.th),
@@ -1142,15 +1323,15 @@ function mkFloorZ() {
       if (!pts.length && mode() === 'fill') {
         let poly =
           mkFloorZ.op && mkFloorZ.op !== 'wall' && uiHooks.zoneOutlineAt
-            ? uiHooks.zoneOutlineAt(p, mkFloorZ.op)
-            : roomPolyAt(p);
+            ? uiHooks.zoneOutlineAt(p, mkFloorZ.op, true)
+            : roomFloorPolyAt(p);
         if (!poly) {
           try {
             poly = closedBoundaryAt(p);
           } catch (err) {}
         }
         if (poly) {
-          addFloorZ(poly, pre, p);
+          addFloorZ(poly, pre, p, mkFloorZ.op);
           return 'end';
         }
         log('Здесь нет замкнутого помещения — рисую контур по точкам (или выберите «Контур»)');
@@ -1166,11 +1347,19 @@ function mkFloorZ() {
     }
   };
 }
-export function addFloorZ(poly, pre, p) {
+/**
+ * Adds a floor zone with the outline `poly`.
+ * @param {{x:number,y:number}[]} poly outline
+ * @param {string} pre template of the build-up (FLPRE)
+ * @param {{x:number,y:number}} [p] the point inside the room the outline was found from: kept as `src`, so that «Обновить по стенам» finds the room again
+ * @param {string} [op] how the openings were taken (ZONE_OP), 'wall' when omitted
+ */
+export function addFloorZ(poly, pre, p, op) {
   const wet = pre === 'wet';
   const e = addEnt({
     type: 'floorz',
     pts: poly,
+    ...(p ? { src: floorSrcOf(p, op, poly) } : {}),
     pre,
     name: '',
     ffl: wet ? -10 : 0,
@@ -1187,13 +1376,20 @@ export function roomAt(p) {
   const poly = roomPolyAt(p);
   return poly ? { poly } : null;
 }
-export function roomPolyAt(p) {
+/**
+ * The outline of the room at p from the faces of the walls (the raster flood fill on a 20 mm grid, snapped to the faces).
+ * @param {{x:number,y:number}} p a point inside the room
+ * @param {{holes?:{x:number,y:number}[][], floor?:boolean}} [opt] `holes` — an array that receives the outlines of the islands (rooms and bodies of walls inside the room); `floor` — only the walls that stand on the floor close the room (a wall hanging over it, WALL_FLOOR_REACH, does not)
+ * @returns {{x:number,y:number}[]|null}
+ */
+export function roomPolyAt(p, opt) {
   // walls within 40 m around the point: a room is never larger, and a far-away part of the model does not
   // blow up the grid
   const R_ = 40000;
   const walls = S.ents.filter(
     e =>
       e.type === 'wall' &&
+      !(opt && opt.floor && (+e.z || 0) > WALL_FLOOR_REACH) &&
       Math.min(e.a.x, e.b.x) < p.x + R_ &&
       Math.max(e.a.x, e.b.x) > p.x - R_ &&
       Math.min(e.a.y, e.b.y) < p.y + R_ &&
@@ -1260,10 +1456,23 @@ export function roomPolyAt(p) {
         stack.push(q);
       }
   }
-  return rasterLoop(F, nx, ny, ox, oy, st, polys);
+  return rasterLoop(F, nx, ny, ox, oy, st, polys, opt && opt.holes);
 }
-/** The largest boundary loop of the filled cells F, simplified and snapped to the wall faces. */
-function rasterLoop(F, nx, ny, ox, oy, st, polys) {
+/**
+ * The outline of the room at p for a floor: like roomPolyAt, but only the walls that stand on the floor close the room (a wall hanging over it does not).
+ * A room or a body of walls standing free inside the room (an island) does not make a hole in the outline: the floor goes on inside it, the bodies of
+ * its walls are cut out of the floor by XT.wall.cut, and the finish under the island is chosen by its walls (`finUnder`, XT.wall.floorFin).
+ * @param {{x:number,y:number}} p a point inside the room
+ * @returns {{x:number,y:number}[]|null}
+ */
+export function roomFloorPolyAt(p) {
+  return roomPolyAt(p, { floor: true });
+}
+/**
+ * The largest boundary loop of the filled cells F, simplified and snapped to the wall faces.
+ * @param {{x:number,y:number}[][]} [holesOut] when given, receives the other loops that run against the largest one (the islands), snapped the same way
+ */
+function rasterLoop(F, nx, ny, ox, oy, st, polys, holesOut) {
   // boundary edges of the filled region → loops
   const E = new Map();
   const key = (i, j) => i + ',' + j;
@@ -1277,6 +1486,7 @@ function rasterLoop(F, nx, ny, ox, oy, st, polys) {
       if (!F[j * nx + i - 1]) addE([i, j + 1], [i, j]);
     }
   let bestL = null;
+  const loops = [];
   const used = new Set();
   for (const k0 of E.keys()) {
     if (used.has(k0)) continue;
@@ -1291,13 +1501,27 @@ function rasterLoop(F, nx, ny, ox, oy, st, polys) {
       if (!nx_) break;
       k = key(...nx_);
     }
+    loops.push(loop);
     if (!bestL || Math.abs(polyArea(loop)) > Math.abs(polyArea(bestL))) bestL = loop;
   }
   if (!bestL || bestL.length < 4) return null;
-  let poly = dpSimplify(bestL, st * 0.9);
-  // snap each edge onto the nearest parallel wall face, then rebuild corners
   const faces = [];
   for (const q of polys) for (let i = 0; i < q.length; i++) faces.push([q[i], q[(i + 1) % q.length]]);
+  if (holesOut) {
+    // islands: loops of the other winding with some area (a single stray cell is not an island)
+    const sg = Math.sign(polyArea(bestL));
+    for (const L of loops) {
+      if (L === bestL || L.length < 4 || Math.sign(polyArea(L)) === sg || Math.abs(polyArea(L)) < 4e4) continue;
+      const h = snapRasterLoop(L, st, faces, polys);
+      if (h) holesOut.push(h);
+    }
+  }
+  return snapRasterLoop(bestL, st, faces, polys);
+}
+/** A boundary loop of raster cells simplified, each edge moved onto the nearest parallel wall face and the corners rebuilt; null when nothing is left. */
+function snapRasterLoop(bestL, st, faces, polys) {
+  let poly = dpSimplify(bestL, st * 0.9);
+  // snap each edge onto the nearest parallel wall face, then rebuild corners
   const lines = poly.map((a, i) => {
     const b = poly[(i + 1) % poly.length];
     const u = nrm(sub(b, a));
@@ -1321,6 +1545,23 @@ function rasterLoop(F, nx, ny, ox, oy, st, polys) {
       B = lines[i];
     const q = lineX(A.p, A.u, B.p, B.u);
     out.push(q && dist(q, poly[i]) < st * 4 ? q : poly[i]);
+  }
+  // a corner of two snapped lines of faceted (arc) or oblique walls may fall into a wall body: back to its face
+  for (let i = 0; i < out.length; i++) {
+    for (const q of polys) {
+      if (!inPoly(out[i], q) || distToPoly(out[i], q) < 0.5) continue;
+      let bp = null,
+        bd = Infinity;
+      for (let k = 0; k < q.length; k++) {
+        const c = segPt(q[k], q[(k + 1) % q.length], out[i]);
+        const d = dist(c, out[i]);
+        if (d < bd) {
+          bd = d;
+          bp = c;
+        }
+      }
+      if (bp) out[i] = bp;
+    }
   }
   const clean = out.filter((q, i) => dist(q, out[(i + 1) % out.length]) > 1);
   return clean.length > 2 ? clean : null;
