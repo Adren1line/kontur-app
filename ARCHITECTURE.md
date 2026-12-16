@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.231 — подъёмный фасад открывается наружу
+
+- Причина: `oaRotX(…, -1.2*u)` в `casework.js` и `kitMove` (`kitchen.js`) вращал фасад внутрь. Теперь `AV_KINDS[вид].move(t)` / `avMove` / `avFrontLocal` (`aventos.js`) — одна функция хода для анимации и статичной позы (`cwFlapLocal`). Тест 1433.
+
 ## v59.230 — Blum AVENTOS: модели и ручной выбор подъёмника
 
 - bl1: типы моделей `lift`, `liftfix`, `legrabox` (`models/src/furniture/…/blum-<арт>`), генератор `tools/gen-blum-aventos.js`; тест 1430.

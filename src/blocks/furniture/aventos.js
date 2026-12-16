@@ -33,14 +33,69 @@ import { libModelsOf } from '../catalog/index.js';
  * @property {number|null} fg2 maximum weight of the front with two mechanisms, kg (null — by the tables of the levers / mechanisms)
  * @property {AvMech[]} mechs power mechanisms
  * @property {{art:string,kh:[number,number],fg?:[number,number]}[]} [arms] levers (HF, HS, HL: a choice)
+ * @property {number} ow opening angle OW of the turn, degrees (catalogue; HS — tilt of the front, HL — none, «уточнить»)
+ * @property {(t:number, d:AvMoveDims) => AvPart[]} move motion of the front by the progress t ∈ [0..1] (one function per kind, see avMove)
  * @property {string} src pages of the extract
  * @property {string[]} notes
  */
+/**
+ * @typedef {Object} AvMoveDims sizes for the motion of the front
+ * @property {number} H height of the front, mm
+ * @property {number} up how far the lower edge must rise to stand above the top of the cabinet, mm (≥ 0)
+ */
+/**
+ * @typedef {Object} AvPart one rigid part of the front (the whole front, or a half of HF) in the frame of the front: y outwards from the outer face,
+ * z up from the top edge (the hinge axis of the turn is y = 0, z = 0); the pose = the turns `steps` one after another (about the points of the CLOSED
+ * front, a > 0 — the lower edge goes out and up), then the shift (dy outwards, dz up).
+ * @property {string} id 'front' | 'upper' | 'lower' (HF)
+ * @property {{a:number,y:number,z:number}[]} steps turns, rad about (y, z)
+ * @property {number} dy
+ * @property {number} dz
+ */
+const AV_RAD = Math.PI / 180;
+/** HK, HK-S, HK-XS, HKi: a turn about the top edge, the lower edge goes out and up (catalogue: OW 107° / 105°). */
+function mvTurn(t, d, ow = 107) {
+  return [{ id: 'front', steps: [{ a: ow * AV_RAD * t, y: 0, z: 0 }], dy: 0, dz: 0 }];
+}
+/**
+ * HS top: the front goes up and over the cabinet, tilting its lower edge a little outwards (up & over); the angle 15° and the shift out 0.1·FH are
+ * «уточнить» (the catalogue gives the pages of the levers, not the path).
+ */
+function mvUpOver(t, d) {
+  const b = 15 * AV_RAD;
+  const dz = Math.max(0, d.up - d.H * (1 - Math.cos(b)));
+  return [{ id: 'front', steps: [{ a: b * t, y: 0, z: 0 }], dy: 0.1 * d.H * t, dz: dz * t }];
+}
+/** HL top: the front goes straight up parallel to itself over the cabinet. */
+function mvLift(t, d) {
+  return [{ id: 'front', steps: [], dy: 0, dz: d.up * t }];
+}
+/**
+ * HF top: two halves; the upper turns about the top edge by OW2 (116°, catalogue 81°–116°), the lower folds on the hinge between the halves by 150°
+ * («уточнить»: the catalogue gives no fold angle) and goes with the upper.
+ */
+function mvFold(t, d) {
+  const ow = 116 * AV_RAD * t;
+  return [
+    { id: 'upper', steps: [{ a: ow, y: 0, z: 0 }], dy: 0, dz: 0 },
+    {
+      id: 'lower',
+      steps: [
+        { a: 150 * AV_RAD * t, y: 0, z: -d.H / 2 },
+        { a: ow, y: 0, z: 0 }
+      ],
+      dy: 0,
+      dz: 0
+    }
+  ];
+}
 /** @type {Object<string,AvKind>} */
 export const AV_KINDS = {
   hki: {
     n: 'AVENTOS HKi (встроенный)',
     how: 'поворот вверх, механизм встроен в боковины (фрезеровка), петли не нужны',
+    ow: 107,
+    move: mvTurn,
     KH: [null, 600],
     KB: 1800,
     LT: 271,
@@ -61,6 +116,8 @@ export const AV_KINDS = {
   hf: {
     n: 'AVENTOS HF top (складной)',
     how: 'складной, два фасада на петлях, рычаги',
+    ow: 116,
+    move: mvFold,
     KH: [480, 1200],
     KB: 1800,
     LT: 264,
@@ -85,6 +142,8 @@ export const AV_KINDS = {
   hs: {
     n: 'AVENTOS HS top (откидной)',
     how: 'откидной вверх и назад (up & over), рычаги',
+    ow: 15,
+    move: mvUpOver,
     KH: [350, 800],
     KB: 1800,
     LT: 264,
@@ -104,6 +163,8 @@ export const AV_KINDS = {
   hl: {
     n: 'AVENTOS HL top (вертикальный)',
     how: 'вертикальный подъём фасада параллельно корпусу, рычаги, поперечный стабилизатор',
+    ow: 0,
+    move: mvLift,
     KH: [300, 580],
     KB: 1800,
     LT: 264,
@@ -129,6 +190,8 @@ export const AV_KINDS = {
   hk: {
     n: 'AVENTOS HK top (поворотный)',
     how: 'поворот вверх, рычаг закрыт (ничего не выступает)',
+    ow: 107,
+    move: mvTurn,
     KH: [205, 600],
     KB: 1800,
     LT: null,
@@ -153,6 +216,8 @@ export const AV_KINDS = {
   hks: {
     n: 'AVENTOS HK-S (малый поворотный)',
     how: 'поворот вверх, малый механизм (TIP-ON или с пружиной)',
+    ow: 107,
+    move: mvTurn,
     KH: [null, 600],
     KB: null,
     LT: null,
@@ -174,6 +239,8 @@ export const AV_KINDS = {
   hkxs: {
     n: 'AVENTOS HK-XS (малый, на петлях)',
     how: 'поворот вверх на петлях CLIP top, механизм с одной или двух сторон',
+    ow: 105,
+    move: (t, d) => mvTurn(t, d, 105),
     KH: [240, 600],
     KB: null,
     LT: 125,
@@ -364,4 +431,54 @@ export function avBill(c, d) {
   if (c.handle === 'push' && ['hk', 'hks', 'hkxs', 'hki'].includes(c.lift))
     add('Blum TIP-ON 956.1004 короткий с магнитом (с фиксирующей пластиной)');
   return rows;
+}
+
+/**
+ * Motion of the front of a lift by the progress t ∈ [0..1]: the poses of its rigid parts (the whole front; the halves of HF). One function per kind
+ * (AV_KINDS[kind].move); no lift ('' / 'none' / an unknown key) — as HK (the old front, up and out). The levers and the mechanism follow these poses.
+ * @param {string} kind key of AV_KINDS (cfg.lift)
+ * @param {number} t progress 0 (closed) … 1 (open)
+ * @param {AvMoveDims} d sizes
+ * @returns {AvPart[]}
+ */
+function avMove(kind, t, d) {
+  const k = AV_KINDS[kind] || AV_KINDS.hk;
+  return k.move(Math.max(0, Math.min(1, t)), d);
+}
+/** Open angle of the turn of a kind, degrees (no lift — as HK). */
+function avOpenAngle(kind) {
+  return (AV_KINDS[kind] || AV_KINDS.hk).ow;
+}
+/**
+ * The point map of a part of the front for a pose: (x, y, z) → [x, y', z'] in the frame of the front, `py`, `pz` — the world y of the outer face and z of the
+ * top edge of the closed front.
+ * @param {AvPart} part
+ * @param {number} py
+ * @param {number} pz
+ */
+function avPartXf(part, py, pz) {
+  return (x, y, z) => {
+    for (const s of part.steps) {
+      const qy = py + s.y,
+        qz = pz + s.z,
+        c = Math.cos(s.a),
+        sn = Math.sin(s.a),
+        dy = y - qy,
+        dz = z - qz;
+      y = qy + dy * c - dz * sn;
+      z = qz + dy * sn + dz * c;
+    }
+    return [x, y + part.dy, z + part.dz];
+  };
+}
+/**
+ * The motion of a whole front (one mesh: HF is not split yet — the whole front goes as the upper half) as a function of the progress for open-anim `local`.
+ * @param {string} kind cfg.lift
+ * @param {AvMoveDims} d
+ * @param {number} py world y of the outer face of the front
+ * @param {number} pz world z of the top edge of the front
+ * @returns {(u:number) => (x:number,y:number,z:number) => number[]}
+ */
+export function avFrontLocal(kind, d, py, pz) {
+  return u => avPartXf(avMove(kind, u, d)[0], py, pz);
 }

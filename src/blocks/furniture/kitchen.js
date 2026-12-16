@@ -20,7 +20,7 @@ import { DEVK } from '../routing/index.js';
 import { cR, esc, openWindow, xGroups } from '../uikit/index.js';
 import { captionBox, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
-import { avBill, avChosen } from './aventos.js';
+import { avBill, avChosen, avFrontLocal } from './aventos.js';
 import { BLUM_DR, BLUM_NL, cabParts, hingesFor } from './cabinets.js';
 import { dr3Box, dr3Cut, dr3FrontBores, dr3Handle, dr3HandleSpots, dr3Screws } from './drill-3d.js';
 import { drBores, drRows, drillUnit } from './drilling.js';
@@ -749,9 +749,10 @@ export function kitTopHoles(e, it) {
 }
 /**
  * Records the motion of one front of a module for the opening animation (blocks/furniture/open-anim): a door turns about its hinge
- * edge (95°), a drawer comes out by 0.9·NL, a flap of a lift goes up, a dishwasher door folds down. `xf` takes the run to the world.
+ * edge (95°), a drawer comes out by 0.9·NL, a flap of a lift goes up and out by the kind of the lift `lift` (cfg.lift, aventos.js avMove; none — as HK),
+ * a dishwasher door folds down. `xf` takes the run to the world.
  */
-function kitMove(A, gid, f, it, xf, d, ft, nl, hg) {
+function kitMove(A, gid, f, it, xf, d, ft, nl, hg, lift = '') {
   const base = (x, y, z) => xf(it.s0 + x, y, z);
   const mv = { gid, kind: f.kind, base };
   const py = d + ft;
@@ -775,7 +776,7 @@ function kitMove(A, gid, f, it, xf, d, ft, nl, hg) {
     };
   }
   if (!mv.local) {
-    if (f.kind === 'flap') mv.local = u => oaRotX(py, f.z1, -1.2 * u);
+    if (f.kind === 'flap') mv.local = avFrontLocal(lift, { H: f.z1 - f.z0, up: f.z1 - f.z0 + 10 }, py, f.z1);
     else if (f.kind === 'dw') mv.local = u => oaRotX(py, f.z0, -1.5 * u);
     else {
       const sg = f.hinge === 'R' ? -1 : 1,
@@ -998,7 +999,7 @@ export function kitBuild(e, mb, o) {
             F.grp('');
           }
           if (gid) {
-            kitMove(A, gid, f, it, xf, cd, ft, nl, hg);
+            kitMove(A, gid, f, it, xf, cd, ft, nl, hg, c.lift);
             if (f.kind === 'drawer' && !dm) {
               // the box of the drawer behind its front, it comes out with it (only in the animation: closed it is hidden in the carcass)
               mb.tag('Ящик (корпус выдвижной)');
@@ -1106,7 +1107,7 @@ export function kitBuild(e, mb, o) {
           hg = kitHingesPut(F, SBp.F, f, w, d, kitXFlip(it.r), gid);
           F.grp('');
         }
-        if (gid) kitMove(A, gid, f, it, xf, d, ft, 0, hg);
+        if (gid) kitMove(A, gid, f, it, xf, d, ft, 0, hg, c.lift);
       }
     }
   }

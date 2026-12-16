@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-Ej8QWEVMfZbX7FIvlMtQ1m0EjGLOiJnsyIqqgVVELjY=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-GX2oVbxI0mynwi9sr5uIABXB/QDqlNctTmzjehsf1d4=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -13892,7 +13892,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.230</div>
+  <div class="kl-ver">v59.231</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21058,7 +21058,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.230';
+const APP_VER = '59.231';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -112113,9 +112113,10 @@ function kitTopHoles(e, it) {
 }
 /**
  * Records the motion of one front of a module for the opening animation (blocks/furniture/open-anim): a door turns about its hinge
- * edge (95°), a drawer comes out by 0.9·NL, a flap of a lift goes up, a dishwasher door folds down. `xf` takes the run to the world.
+ * edge (95°), a drawer comes out by 0.9·NL, a flap of a lift goes up and out by the kind of the lift `lift` (cfg.lift, aventos.js avMove; none — as HK),
+ * a dishwasher door folds down. `xf` takes the run to the world.
  */
-function kitMove(A, gid, f, it, xf, d, ft, nl, hg) {
+function kitMove(A, gid, f, it, xf, d, ft, nl, hg, lift = '') {
   const base = (x, y, z) => xf(it.s0 + x, y, z);
   const mv = { gid, kind: f.kind, base };
   const py = d + ft;
@@ -112139,7 +112140,7 @@ function kitMove(A, gid, f, it, xf, d, ft, nl, hg) {
     };
   }
   if (!mv.local) {
-    if (f.kind === 'flap') mv.local = u => oaRotX(py, f.z1, -1.2 * u);
+    if (f.kind === 'flap') mv.local = avFrontLocal(lift, { H: f.z1 - f.z0, up: f.z1 - f.z0 + 10 }, py, f.z1);
     else if (f.kind === 'dw') mv.local = u => oaRotX(py, f.z0, -1.5 * u);
     else {
       const sg = f.hinge === 'R' ? -1 : 1,
@@ -112362,7 +112363,7 @@ function kitBuild(e, mb, o) {
             F.grp('');
           }
           if (gid) {
-            kitMove(A, gid, f, it, xf, cd, ft, nl, hg);
+            kitMove(A, gid, f, it, xf, cd, ft, nl, hg, c.lift);
             if (f.kind === 'drawer' && !dm) {
               // the box of the drawer behind its front, it comes out with it (only in the animation: closed it is hidden in the carcass)
               mb.tag('Ящик (корпус выдвижной)');
@@ -112470,7 +112471,7 @@ function kitBuild(e, mb, o) {
           hg = kitHingesPut(F, SBp.F, f, w, d, kitXFlip(it.r), gid);
           F.grp('');
         }
-        if (gid) kitMove(A, gid, f, it, xf, d, ft, 0, hg);
+        if (gid) kitMove(A, gid, f, it, xf, d, ft, 0, hg, c.lift);
       }
     }
   }
@@ -115250,6 +115251,18 @@ function cwDrill(e, U) {
   }
   return { N, join, groups };
 }
+/**
+ * Motion of the flap front of a casework item by the kind of its lift (cfg.lift, aventos.js avMove; no lift — as HK): the function of the progress → the
+ * point map in the frame of the section. The front goes out (y grows) and up, never into the cabinet.
+ * @param {object} c config
+ * @param {object} f front (kind 'flap')
+ * @param {object} G geometry (cwGeom)
+ * @param {number} y0 y of the inner face of the front
+ */
+function cwFlapLocal(c, f, G, y0) {
+  const H = f.z1 - f.z0;
+  return avFrontLocal(c.lift, { H, up: Math.max(0, G.zt - f.z0) + 10 }, y0 + f.ft.t, f.z1);
+}
 /** Bill of the hardware of a casework item: the fasteners and the supports are counted from the drilling (cwDrill), the rest from the geometry. */
 function cwHardware(e, G = cwGeom(e), U = cwUnits(e, G)) {
   const c = e.cfg;
@@ -116357,7 +116370,7 @@ function cwMeshes(e, o = {}) {
         mv.local = u => oaShift(0, tr * u, 0);
         // the middle rail of the runner goes half the way (the group gid + 'M', open-anim.js oaSubs)
         mv.sub = [{ grp: gid + 'M', local: u => oaShift(0, tr * 0.5 * u, 0) }];
-      } else mv.local = u => oaRotX(y0 + f.ft.t, f.z1, -1.2 * u);
+      } else mv.local = cwFlapLocal(c, f, G, y0);
       A.moves.push(mv);
     } else if (open && (f.kind === 'door' || f.kind === 'flap' || f.kind === 'drawer')) {
       if (f.kind === 'door') {
@@ -116379,15 +116392,12 @@ function cwMeshes(e, o = {}) {
         const d = (f.NL || 450) * 0.7;
         xf = (x, y, z) => base(x, y + d, z);
       } else {
-        const pz = f.z1,
-          py = y0 + f.ft.t,
-          a2 = -1.2;
-        xf = (x, y, z) =>
-          base(
-            x,
-            py + (y - py) * Math.cos(a2) - (z - pz) * Math.sin(a2),
-            pz + (y - py) * Math.sin(a2) + (z - pz) * Math.cos(a2)
-          );
+        // the open flap (no animation): the end pose of the motion of the lift (aventos.js), up and out
+        const fl = cwFlapLocal(c, f, G, y0)(1);
+        xf = (x, y, z) => {
+          const q = fl(x, y, z);
+          return base(q[0], q[1], q[2]);
+        };
       }
     }
     const mb = MB(xf);
@@ -241423,14 +241433,69 @@ function asmSheets(M, sel) {
  * @property {number|null} fg2 maximum weight of the front with two mechanisms, kg (null — by the tables of the levers / mechanisms)
  * @property {AvMech[]} mechs power mechanisms
  * @property {{art:string,kh:[number,number],fg?:[number,number]}[]} [arms] levers (HF, HS, HL: a choice)
+ * @property {number} ow opening angle OW of the turn, degrees (catalogue; HS — tilt of the front, HL — none, «уточнить»)
+ * @property {(t:number, d:AvMoveDims) => AvPart[]} move motion of the front by the progress t ∈ [0..1] (one function per kind, see avMove)
  * @property {string} src pages of the extract
  * @property {string[]} notes
  */
+/**
+ * @typedef {Object} AvMoveDims sizes for the motion of the front
+ * @property {number} H height of the front, mm
+ * @property {number} up how far the lower edge must rise to stand above the top of the cabinet, mm (≥ 0)
+ */
+/**
+ * @typedef {Object} AvPart one rigid part of the front (the whole front, or a half of HF) in the frame of the front: y outwards from the outer face,
+ * z up from the top edge (the hinge axis of the turn is y = 0, z = 0); the pose = the turns `steps` one after another (about the points of the CLOSED
+ * front, a > 0 — the lower edge goes out and up), then the shift (dy outwards, dz up).
+ * @property {string} id 'front' | 'upper' | 'lower' (HF)
+ * @property {{a:number,y:number,z:number}[]} steps turns, rad about (y, z)
+ * @property {number} dy
+ * @property {number} dz
+ */
+const AV_RAD = Math.PI / 180;
+/** HK, HK-S, HK-XS, HKi: a turn about the top edge, the lower edge goes out and up (catalogue: OW 107° / 105°). */
+function mvTurn(t, d, ow = 107) {
+  return [{ id: 'front', steps: [{ a: ow * AV_RAD * t, y: 0, z: 0 }], dy: 0, dz: 0 }];
+}
+/**
+ * HS top: the front goes up and over the cabinet, tilting its lower edge a little outwards (up & over); the angle 15° and the shift out 0.1·FH are
+ * «уточнить» (the catalogue gives the pages of the levers, not the path).
+ */
+function mvUpOver(t, d) {
+  const b = 15 * AV_RAD;
+  const dz = Math.max(0, d.up - d.H * (1 - Math.cos(b)));
+  return [{ id: 'front', steps: [{ a: b * t, y: 0, z: 0 }], dy: 0.1 * d.H * t, dz: dz * t }];
+}
+/** HL top: the front goes straight up parallel to itself over the cabinet. */
+function mvLift(t, d) {
+  return [{ id: 'front', steps: [], dy: 0, dz: d.up * t }];
+}
+/**
+ * HF top: two halves; the upper turns about the top edge by OW2 (116°, catalogue 81°–116°), the lower folds on the hinge between the halves by 150°
+ * («уточнить»: the catalogue gives no fold angle) and goes with the upper.
+ */
+function mvFold(t, d) {
+  const ow = 116 * AV_RAD * t;
+  return [
+    { id: 'upper', steps: [{ a: ow, y: 0, z: 0 }], dy: 0, dz: 0 },
+    {
+      id: 'lower',
+      steps: [
+        { a: 150 * AV_RAD * t, y: 0, z: -d.H / 2 },
+        { a: ow, y: 0, z: 0 }
+      ],
+      dy: 0,
+      dz: 0
+    }
+  ];
+}
 /** @type {Object<string,AvKind>} */
 const AV_KINDS = {
   hki: {
     n: 'AVENTOS HKi (встроенный)',
     how: 'поворот вверх, механизм встроен в боковины (фрезеровка), петли не нужны',
+    ow: 107,
+    move: mvTurn,
     KH: [null, 600],
     KB: 1800,
     LT: 271,
@@ -241451,6 +241516,8 @@ const AV_KINDS = {
   hf: {
     n: 'AVENTOS HF top (складной)',
     how: 'складной, два фасада на петлях, рычаги',
+    ow: 116,
+    move: mvFold,
     KH: [480, 1200],
     KB: 1800,
     LT: 264,
@@ -241475,6 +241542,8 @@ const AV_KINDS = {
   hs: {
     n: 'AVENTOS HS top (откидной)',
     how: 'откидной вверх и назад (up & over), рычаги',
+    ow: 15,
+    move: mvUpOver,
     KH: [350, 800],
     KB: 1800,
     LT: 264,
@@ -241494,6 +241563,8 @@ const AV_KINDS = {
   hl: {
     n: 'AVENTOS HL top (вертикальный)',
     how: 'вертикальный подъём фасада параллельно корпусу, рычаги, поперечный стабилизатор',
+    ow: 0,
+    move: mvLift,
     KH: [300, 580],
     KB: 1800,
     LT: 264,
@@ -241519,6 +241590,8 @@ const AV_KINDS = {
   hk: {
     n: 'AVENTOS HK top (поворотный)',
     how: 'поворот вверх, рычаг закрыт (ничего не выступает)',
+    ow: 107,
+    move: mvTurn,
     KH: [205, 600],
     KB: 1800,
     LT: null,
@@ -241543,6 +241616,8 @@ const AV_KINDS = {
   hks: {
     n: 'AVENTOS HK-S (малый поворотный)',
     how: 'поворот вверх, малый механизм (TIP-ON или с пружиной)',
+    ow: 107,
+    move: mvTurn,
     KH: [null, 600],
     KB: null,
     LT: null,
@@ -241564,6 +241639,8 @@ const AV_KINDS = {
   hkxs: {
     n: 'AVENTOS HK-XS (малый, на петлях)',
     how: 'поворот вверх на петлях CLIP top, механизм с одной или двух сторон',
+    ow: 105,
+    move: (t, d) => mvTurn(t, d, 105),
     KH: [240, 600],
     KB: null,
     LT: 125,
@@ -241754,6 +241831,56 @@ function avBill(c, d) {
   if (c.handle === 'push' && ['hk', 'hks', 'hkxs', 'hki'].includes(c.lift))
     add('Blum TIP-ON 956.1004 короткий с магнитом (с фиксирующей пластиной)');
   return rows;
+}
+
+/**
+ * Motion of the front of a lift by the progress t ∈ [0..1]: the poses of its rigid parts (the whole front; the halves of HF). One function per kind
+ * (AV_KINDS[kind].move); no lift ('' / 'none' / an unknown key) — as HK (the old front, up and out). The levers and the mechanism follow these poses.
+ * @param {string} kind key of AV_KINDS (cfg.lift)
+ * @param {number} t progress 0 (closed) … 1 (open)
+ * @param {AvMoveDims} d sizes
+ * @returns {AvPart[]}
+ */
+function avMove(kind, t, d) {
+  const k = AV_KINDS[kind] || AV_KINDS.hk;
+  return k.move(Math.max(0, Math.min(1, t)), d);
+}
+/** Open angle of the turn of a kind, degrees (no lift — as HK). */
+function avOpenAngle(kind) {
+  return (AV_KINDS[kind] || AV_KINDS.hk).ow;
+}
+/**
+ * The point map of a part of the front for a pose: (x, y, z) → [x, y', z'] in the frame of the front, `py`, `pz` — the world y of the outer face and z of the
+ * top edge of the closed front.
+ * @param {AvPart} part
+ * @param {number} py
+ * @param {number} pz
+ */
+function avPartXf(part, py, pz) {
+  return (x, y, z) => {
+    for (const s of part.steps) {
+      const qy = py + s.y,
+        qz = pz + s.z,
+        c = Math.cos(s.a),
+        sn = Math.sin(s.a),
+        dy = y - qy,
+        dz = z - qz;
+      y = qy + dy * c - dz * sn;
+      z = qz + dy * sn + dz * c;
+    }
+    return [x, y + part.dy, z + part.dz];
+  };
+}
+/**
+ * The motion of a whole front (one mesh: HF is not split yet — the whole front goes as the upper half) as a function of the progress for open-anim `local`.
+ * @param {string} kind cfg.lift
+ * @param {AvMoveDims} d
+ * @param {number} py world y of the outer face of the front
+ * @param {number} pz world z of the top edge of the front
+ * @returns {(u:number) => (x:number,y:number,z:number) => number[]}
+ */
+function avFrontLocal(kind, d, py, pz) {
+  return u => avPartXf(avMove(kind, u, d)[0], py, pz);
 }
 
 // ===== blocks/furniture/checks-furniture.js =====

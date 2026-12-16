@@ -2528,5 +2528,9 @@
   "1432-furniture-aventos-browser.test.js": [
     "furniture",
     "catalog"
+  ],
+  "1433-furniture-aventos-motion.test.js": [
+    "furniture",
+    "catalog"
   ]
 }

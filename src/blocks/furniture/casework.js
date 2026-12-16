@@ -25,7 +25,7 @@ import { defineTools } from '../commands/index.js';
 import { cR, esc, escNum, log, xGroups } from '../uikit/index.js';
 import { captionBox, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
-import { avBill, avChecks, avChosen, avFrontKg, avMech, avRec } from './aventos.js';
+import { avBill, avChecks, avChosen, avFrontKg, avFrontLocal, avMech, avRec } from './aventos.js';
 import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
 import { openCasework } from './casework-ui.js';
 import { dr3Box, dr3Cut, dr3FrontBores, dr3HandleSpots, dr3Screws } from './drill-3d.js';
@@ -76,7 +76,7 @@ import {
 } from './hw-models.js';
 import { kitNormal } from './kitchen.js';
 import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
-import { oaInnerShare, oaRotX, oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
+import { oaInnerShare, oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
 import { partCol, partsToCut } from './parts-editor.js';
 import { sfFix, sfPut, sfRows, sfThickNote } from './shelf-ecc.js';
 
@@ -1101,6 +1101,18 @@ export function cwDrill(e, U) {
     groups.push({ R, W });
   }
   return { N, join, groups };
+}
+/**
+ * Motion of the flap front of a casework item by the kind of its lift (cfg.lift, aventos.js avMove; no lift — as HK): the function of the progress → the
+ * point map in the frame of the section. The front goes out (y grows) and up, never into the cabinet.
+ * @param {object} c config
+ * @param {object} f front (kind 'flap')
+ * @param {object} G geometry (cwGeom)
+ * @param {number} y0 y of the inner face of the front
+ */
+function cwFlapLocal(c, f, G, y0) {
+  const H = f.z1 - f.z0;
+  return avFrontLocal(c.lift, { H, up: Math.max(0, G.zt - f.z0) + 10 }, y0 + f.ft.t, f.z1);
 }
 /** Bill of the hardware of a casework item: the fasteners and the supports are counted from the drilling (cwDrill), the rest from the geometry. */
 export function cwHardware(e, G = cwGeom(e), U = cwUnits(e, G)) {
@@ -2209,7 +2221,7 @@ export function cwMeshes(e, o = {}) {
         mv.local = u => oaShift(0, tr * u, 0);
         // the middle rail of the runner goes half the way (the group gid + 'M', open-anim.js oaSubs)
         mv.sub = [{ grp: gid + 'M', local: u => oaShift(0, tr * 0.5 * u, 0) }];
-      } else mv.local = u => oaRotX(y0 + f.ft.t, f.z1, -1.2 * u);
+      } else mv.local = cwFlapLocal(c, f, G, y0);
       A.moves.push(mv);
     } else if (open && (f.kind === 'door' || f.kind === 'flap' || f.kind === 'drawer')) {
       if (f.kind === 'door') {
@@ -2231,15 +2243,12 @@ export function cwMeshes(e, o = {}) {
         const d = (f.NL || 450) * 0.7;
         xf = (x, y, z) => base(x, y + d, z);
       } else {
-        const pz = f.z1,
-          py = y0 + f.ft.t,
-          a2 = -1.2;
-        xf = (x, y, z) =>
-          base(
-            x,
-            py + (y - py) * Math.cos(a2) - (z - pz) * Math.sin(a2),
-            pz + (y - py) * Math.sin(a2) + (z - pz) * Math.cos(a2)
-          );
+        // the open flap (no animation): the end pose of the motion of the lift (aventos.js), up and out
+        const fl = cwFlapLocal(c, f, G, y0)(1);
+        xf = (x, y, z) => {
+          const q = fl(x, y, z);
+          return base(q[0], q[1], q[2]);
+        };
       }
     }
     const mb = MB(xf);
