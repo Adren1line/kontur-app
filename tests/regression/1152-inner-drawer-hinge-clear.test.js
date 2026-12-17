@@ -39,7 +39,7 @@
     for (const t of ['hinge', 'plate', 'runner', 'drawer']) for (const r of libModelsOf('furniture', t)) if (built.models.find(x => x.id === r.id)) load(r.id);
     // --- 2. a wardrobe of two sections, the left one is three inner drawers behind a door on a hinge
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const mk = cfg => {
       const e = cwCreate([{ a: P(0, 300), b: P(1200, 300) }], 'shkaf', x => ((x.id = S.nextId++), S.ents.push(x), x));

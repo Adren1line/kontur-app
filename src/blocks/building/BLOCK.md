@@ -32,7 +32,7 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.wtypes` | samples 11, shell 11, agent 5, commands 3, io 2, view3d 2, network 1 | — |
+| `S.wtypes` | samples 12, shell 11, agent 5, commands 3, io 2, view3d 2, network 1 | — |
 | `S.curWt` | shell 10, commands 1, view3d 1 | — |
 | `S.ceil` | hvac 28, electrical 20, finishes 20, furniture 20, commands 11, views 10, agent 5, network 5, plumbing 5, view3d 3, routing 2, shell 2, heating 1, io 1, view2d 1 | — |
 | `S.x.screed` | electrical 8, shell 2, io 1, plumbing 1 | — |
@@ -77,15 +77,15 @@
 | `MAT_CLS` | `src/blocks/building/build-catalog.js` | shell (1) |
 | `profsAll` | `src/blocks/building/build-catalog.js` | shell (1) |
 | `registerLib` | `src/blocks/building/build-catalog.js` | shell (1) |
-| `ceilSet` | `src/blocks/building/doc-api.js` | samples (2), agent (1), shell (1) |
+| `ceilSet` | `src/blocks/building/doc-api.js` | samples (3), agent (1), shell (1) |
 | `curWtSet` | `src/blocks/building/doc-api.js` | samples (1), shell (1) |
-| `screedSet` | `src/blocks/building/doc-api.js` | samples (1), shell (1) |
+| `screedSet` | `src/blocks/building/doc-api.js` | samples (2), shell (1) |
 | `wtypesPush` | `src/blocks/building/doc-api.js` | shell (1) |
 | `wtypesSet` | `src/blocks/building/doc-api.js` | samples (1), shell (1) |
 | `ALU_SYS` | `src/blocks/building/openings/curtain-walls.js` | heating (1) |
 | `buildAlu3` | `src/blocks/building/openings/curtain-walls.js` | view3d (1) |
 | `drawAluPlan` | `src/blocks/building/openings/curtain-walls.js` | view2d (1) |
-| `winAluCfg` | `src/blocks/building/openings/curtain-walls.js` | samples (2), commands (1) |
+| `winAluCfg` | `src/blocks/building/openings/curtain-walls.js` | samples (3), commands (1) |
 | `doorDrawModel` | `src/blocks/building/openings/door-drawings.js` | furniture (1) |
 | `doorSheets` | `src/blocks/building/openings/door-drawings.js` | furniture (1) |
 | `closerSet` | `src/blocks/building/openings/door-hw.js` | view3d (1) |
@@ -95,8 +95,8 @@
 | `hingeSet` | `src/blocks/building/openings/door-hw.js` | view3d (1) |
 | `leafBody` | `src/blocks/building/openings/door-hw.js` | view3d (1) |
 | `stopSet` | `src/blocks/building/openings/door-hw.js` | view3d (1) |
-| `applyDoorMode` | `src/blocks/building/openings/doors.js` | samples (3) |
-| `defDoorCfg` | `src/blocks/building/openings/doors.js` | samples (3), agent (1), commands (1), io (1) |
+| `applyDoorMode` | `src/blocks/building/openings/doors.js` | samples (4) |
+| `defDoorCfg` | `src/blocks/building/openings/doors.js` | samples (4), agent (1), commands (1), io (1) |
 | `doorModel` | `src/blocks/building/openings/doors.js` | view2d (1), view3d (1) |
 | `entryFrame` | `src/blocks/building/openings/doors.js` | view3d (1) |
 | `entryLeaf` | `src/blocks/building/openings/doors.js` | view3d (1) |
@@ -115,7 +115,7 @@
 | `winHinges` | `src/blocks/building/openings/window-parts.js` | view3d (1) |
 | `winSashRing` | `src/blocks/building/openings/window-parts.js` | view3d (1) |
 | `winSill` | `src/blocks/building/openings/window-parts.js` | view3d (1) |
-| `defWinCfg` | `src/blocks/building/openings/windows.js` | samples (3), agent (1), commands (1), io (1), shell (1) |
+| `defWinCfg` | `src/blocks/building/openings/windows.js` | samples (4), agent (1), commands (1), io (1), shell (1) |
 | `hingeAtHigh` | `src/blocks/building/openings/windows.js` | view2d (1), view3d (1) |
 | `SILL_M` | `src/blocks/building/openings/windows.js` | view2d (1), view3d (1) |
 | `winDoorToggle` | `src/blocks/building/openings/windows.js` | samples (1) |
@@ -136,8 +136,8 @@
 | `distToPoly` | `src/blocks/building/slabs/floors.js` | plumbing (3), model (1) |
 | `floorAt` | `src/blocks/building/slabs/floors.js` | plumbing (5), heating (1), routing (1), shell (1) |
 | `floorChecks` | `src/blocks/building/slabs/floors.js` | plumbing (1) |
-| `floorLayer` | `src/blocks/building/slabs/floors.js` | samples (3) |
-| `floorLayersOf` | `src/blocks/building/slabs/floors.js` | samples (3), agent (1), furniture (1) |
+| `floorLayer` | `src/blocks/building/slabs/floors.js` | samples (4) |
+| `floorLayersOf` | `src/blocks/building/slabs/floors.js` | samples (4), agent (1), furniture (1) |
 | `floorSrcOf` | `src/blocks/building/slabs/floors.js` | agent (1), furniture (1) |
 | `floorsState` | `src/blocks/building/slabs/floors.js` | shell (1) |
 | `floorZoneAt` | `src/blocks/building/slabs/floors.js` | heating (1), plumbing (1) |
@@ -170,10 +170,10 @@
 | `drawLvOverlay` | `src/blocks/building/slabs/levels.js` | view2d (1) |
 | `drawLvUnderlay` | `src/blocks/building/slabs/levels.js` | view2d (1) |
 | `initLevels` | `src/blocks/building/slabs/levels.js` | shell (1) |
-| `levelsState` | `src/blocks/building/slabs/levels.js` | samples (2), io (1) |
-| `LV` | `src/blocks/building/slabs/levels.js` | views (6), io (3), electrical (2), hvac (2), samples (2), shell (1) |
+| `levelsState` | `src/blocks/building/slabs/levels.js` | samples (3), io (1) |
+| `LV` | `src/blocks/building/slabs/levels.js` | views (6), io (3), samples (3), electrical (2), hvac (2), shell (1) |
 | `lvById` | `src/blocks/building/slabs/levels.js` | — |
-| `lvCur` | `src/blocks/building/slabs/levels.js` | hvac (6), plumbing (5), electrical (3), samples (3), commands (2), io (2), shell (2), views (2), heating (1), view3d (1) |
+| `lvCur` | `src/blocks/building/slabs/levels.js` | hvac (6), plumbing (5), samples (4), electrical (3), commands (2), io (2), shell (2), views (2), heating (1), view3d (1) |
 | `lvEntById` | `src/blocks/building/slabs/levels.js` | view3d (1) |
 | `lvMark` | `src/blocks/building/slabs/levels.js` | plumbing (1) |
 | `openLevels` | `src/blocks/building/slabs/levels.js` | shell (2) |
@@ -202,7 +202,7 @@
 | `wallSnd` | `src/blocks/building/sound-checks.js` | plumbing (1) |
 | `SND_SRC` | `src/blocks/building/sound-systems.js` | shell (2) |
 | `wallSpecArea` | `src/blocks/building/spec-building.js` | finishes (1) |
-| `stairDefaults` | `src/blocks/building/stairs/stairs.js` | samples (2) |
+| `stairDefaults` | `src/blocks/building/stairs/stairs.js` | samples (3) |
 | `DYNK` | `src/blocks/building/structure/reinforcement.js` | commands (1) |
 | `loadCheck` | `src/blocks/building/structure/reinforcement.js` | commands (1) |
 | `PANEL_M` | `src/blocks/building/structure/reinforcement.js` | commands (1) |
@@ -269,7 +269,7 @@
 | `setCurWt` | `src/blocks/building/walls/wall-current.js` | shell (3), commands (1) |
 | `wtQuickMenu` | `src/blocks/building/walls/wall-current.js` | commands (1) |
 | `cavityOf` | `src/blocks/building/walls/wall-types.js` | commands (1) |
-| `computeType` | `src/blocks/building/walls/wall-types.js` | io (3), samples (3), agent (2), hvac (2), plumbing (2), shell (2), view3d (2), views (2), commands (1), electrical (1), finishes (1), heating (1), network (1), view2d (1) |
+| `computeType` | `src/blocks/building/walls/wall-types.js` | samples (4), io (3), agent (2), hvac (2), plumbing (2), shell (2), view3d (2), views (2), commands (1), electrical (1), finishes (1), heating (1), network (1), view2d (1) |
 | `coreOf` | `src/blocks/building/walls/wall-types.js` | electrical (1), plumbing (1) |
 | `defaultWallTypes` | `src/blocks/building/walls/wall-types.js` | samples (1) |
 | `defFin` | `src/blocks/building/walls/wall-types.js` | io (2), commands (1), shell (1) |
@@ -306,7 +306,7 @@
 | `RFLIM` | `src/blocks/building/walls/walls.js` | shell (1) |
 | `syncWalls` | `src/blocks/building/walls/walls.js` | shell (5) |
 | `wallFrame` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
-| `wallInfo` | `src/blocks/building/walls/walls.js` | finishes (12), plumbing (9), furniture (4), electrical (3), commands (2), hvac (2), samples (2), view3d (2), agent (1), heating (1), io (1), network (1), shell (1), view2d (1), views (1) |
+| `wallInfo` | `src/blocks/building/walls/walls.js` | finishes (12), plumbing (9), furniture (4), electrical (3), samples (3), commands (2), hvac (2), view3d (2), agent (1), heating (1), io (1), network (1), shell (1), view2d (1), views (1) |
 | `wallNiches` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `wallPieces` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `WLOC` | `src/blocks/building/walls/walls.js` | shell (2), commands (1) |
@@ -411,12 +411,12 @@
 | `src/blocks/building/walls/wall-current.js` | 65 | The wall type new walls are drawn with: it follows the last type chosen anywhere — in the wall command, in its right-click menu, in the properties of a wall, i… |
 | `src/blocks/building/walls/wall-niches.js` | 544 | Niches in walls and partitions («Ниша», НИША): a recess pushed into a wall side — like push/pull of the converter: the outline on the face (two points along th… |
 | `src/blocks/building/walls/wall-tie.js` | 89 | How a wall meets the slabs |
-| `src/blocks/building/walls/wall-types.js` | 433 | Wall types: Knauf systems and layered walls, materials, finishes |
+| `src/blocks/building/walls/wall-types.js` | 438 | Wall types: Knauf systems and layered walls, materials, finishes |
 | `src/blocks/building/walls/wall-xt.js` | 503 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
 | `src/blocks/building/walls/walls.js` | 1567 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 55 модулей, 28897 строк.
+Итого: 55 модулей, 28902 строк.
 <!-- auto:end -->
 
 ## Инварианты

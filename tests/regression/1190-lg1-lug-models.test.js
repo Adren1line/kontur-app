@@ -212,7 +212,7 @@
     const lm = mb.meshes().filter(m => /^Наконечник/.test(m.tag || ''));
     ok(lm.length > 0 && lm.every(m => m.lod === 'n'), 'the lugs are near-only (lod n): ' + lm.length);
     ok(lm.some(m => /: лапка|: манжета/.test(m.tag)) && lm.some(m => /^Наконечник втулочный \d/.test(m.tag)), 'the models are in the panel');
-    sample('villa');
+    sample('modern');
     buildPanel();
     ok(panelLugs(panelLayout()).length > 20 && panelWireClash(panelLayout()).length === 0, 'the demo villa: panelWireClash is empty');
     // the budget of the triangles: the lugs of the demo villa had 12184 triangles with the procedural graphics (32 lugs); lg2 models follow the drawings (≥ 28 sides, chamfers), see TRI_MAX

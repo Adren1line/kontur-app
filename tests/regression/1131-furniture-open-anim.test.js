@@ -38,7 +38,7 @@
     st.snap('a', 1);
     near(st.u('a', 5), 1, 1e-12, 'snap (reduced motion)');
     // --- 2. the wardrobe: the doors by the hinge
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const runs = [{ a: P(500, 300), b: P(2100, 300) }];
     const e = cwCreate(runs, 'wardrobe', x => ((x.id = S.nextId++), S.ents.push(x), x));
@@ -115,7 +115,7 @@
     ok(JSON.stringify(S.ents) === docBefore, 'the document is as it was');
     ok(JSON.stringify([...cwHardware(e, G, cwUnits(e, G)).values()]) === rowsBefore, 'the bill is as it was');
     // --- 3. the drawers: the box comes out with the front
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const t = cwCreate([{ a: P(0, 300), b: P(1200, 300) }], 'tumba', x => ((x.id = S.nextId++), S.ents.push(x), x));
     t.cfg.drawer = 'tandembox';
@@ -146,7 +146,7 @@
     const cm = Ac.moves.find(m => m.kind === 'coupe');
     ok(Math.abs(oaMatrix(cm, 1)[3]) + Math.abs(oaMatrix(cm, 1)[7]) > 100, 'it slides by more than 100 mm');
     // --- 5. the kitchen
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const k = addEnt({ type: 'kitchen', runs: [{ a: P(0, 0), b: P(3600, 0) }], cfg: kitDefaults(), mods: [], layer: ensureLayer('Мебель') });
     kitAutofill(k);

@@ -7,7 +7,7 @@ setTimeout(() => {
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
-    sample('villa');
+    sample('modern');
     changed();
     S.ceil = 2700;
     const mk = (kind, lc, extra) => ({ type: 'dev', kind, p: P(1000, 1000), rot: 0, z: 2700, group: 1, pw: 15, lc, ...extra });

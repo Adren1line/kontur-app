@@ -46,7 +46,7 @@
 | `ceilGroup` | `src/blocks/finishes/ceiling-edges.js` | building (1) |
 | `ceilJointLen` | `src/blocks/finishes/ceiling-edges.js` | building (1) |
 | `ceilShadowGaps` | `src/blocks/finishes/ceiling-edges.js` | building (1) |
-| `curtainAtWindow` | `src/blocks/finishes/curtains.js` | samples (2) |
+| `curtainAtWindow` | `src/blocks/finishes/curtains.js` | samples (3) |
 | `EVR_PROFILES` | `src/blocks/finishes/evroplast.js` | shell (1) |
 | `evrFind` | `src/blocks/finishes/evroplast.js` | shell (1) |
 | `evrInfoHtml` | `src/blocks/finishes/evroplast.js` | shell (1) |
@@ -72,7 +72,7 @@
 | `coverSpec` | `src/blocks/finishes/floor-cover.js` | building (1) |
 | `drawCover` | `src/blocks/finishes/floor-cover.js` | building (1) |
 | `initLayoutView` | `src/blocks/finishes/layout-view.js` | shell (1) |
-| `MRPRE` | `src/blocks/finishes/mirrors.js` | samples (2) |
+| `MRPRE` | `src/blocks/finishes/mirrors.js` | samples (3) |
 | `mlFacing` | `src/blocks/finishes/molding-editor.js` | views (1) |
 | `mlSheetDims` | `src/blocks/finishes/molding-editor.js` | views (1) |
 | `openMoldingEditor` | `src/blocks/finishes/molding-editor.js` | shell (1) |

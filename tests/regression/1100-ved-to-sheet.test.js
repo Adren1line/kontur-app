@@ -7,7 +7,7 @@
     };
     await new Promise(r => setTimeout(r, 300));
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     const P_ = proj();
     P_.sheets.length = 0;
     const box = i => [i.x, i.y, i.x + i.w, i.y + i.h];

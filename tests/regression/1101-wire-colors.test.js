@@ -7,7 +7,7 @@
     };
     await new Promise(r => setTimeout(r, 300));
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     const ws = S.ents.filter(e => e.type === 'wire' && e.group != null);
     ok(ws.length > 5, 'wires of the villa: ' + ws.length);
     const groups = [...new Set(ws.map(w => w.group))];

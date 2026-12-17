@@ -14,7 +14,7 @@
     const per = M['confirmat-7x50'].sol[0].T.length * 3;
     const row = (rows, re) => rows.filter(r => re.test(r.n || r[0])).reduce((a, r) => a + (r.q != null ? r.q : r[1]), 0);
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const k = addEnt({ type: 'kitchen', runs: [{ a: P(0, 3000), b: P(3600, 3000) }], cfg: kitDefaults(), mods: [], layer: ensureLayer('Мебель') });
     kitAutofill(k);

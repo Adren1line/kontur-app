@@ -116,8 +116,8 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `qrPngUrl` | `src/blocks/views/qr.js` | shell (1) |
 | `qrStickers` | `src/blocks/views/qr.js` | shell (1) |
 | `elecSchemeSvg` | `src/blocks/views/schemes.js` | electrical (1) |
-| `addSheet` | `src/blocks/views/sheet-model.js` | samples (3), hvac (1), shell (1) |
-| `proj` | `src/blocks/views/sheet-model.js` | samples (3), io (2), shell (1) |
+| `addSheet` | `src/blocks/views/sheet-model.js` | samples (4), hvac (1), shell (1) |
+| `proj` | `src/blocks/views/sheet-model.js` | samples (4), io (2), shell (1) |
 | `shCur` | `src/blocks/views/sheet-model.js` | shell (1) |
 | `shInner` | `src/blocks/views/sheet-model.js` | hvac (1) |
 | `shSize` | `src/blocks/views/sheet-model.js` | io (1), shell (1) |
@@ -146,13 +146,13 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `drawSheet` | `src/blocks/views/sheet-render.js` | io (1) |
 | `SHT` | `src/blocks/views/sheet-render.js` | io (1), shell (1) |
 | `addCamVp` | `src/blocks/views/sheet-ui.js` | hvac (1), shell (1) |
-| `addImg` | `src/blocks/views/sheet-ui.js` | samples (2), shell (1) |
+| `addImg` | `src/blocks/views/sheet-ui.js` | samples (3), shell (1) |
 | `addMfIsoSheet` | `src/blocks/views/sheet-ui.js` | shell (1) |
-| `addPlanVp` | `src/blocks/views/sheet-ui.js` | hvac (1), shell (1) |
-| `addSpec` | `src/blocks/views/sheet-ui.js` | shell (1) |
-| `addStarterSet` | `src/blocks/views/sheet-ui.js` | samples (3), shell (1) |
+| `addPlanVp` | `src/blocks/views/sheet-ui.js` | hvac (1), samples (1), shell (1) |
+| `addSpec` | `src/blocks/views/sheet-ui.js` | samples (1), shell (1) |
+| `addStarterSet` | `src/blocks/views/sheet-ui.js` | samples (4), shell (1) |
 | `addVedItem` | `src/blocks/views/sheet-ui.js` | shell (1) |
-| `addViewVp` | `src/blocks/views/sheet-ui.js` | shell (1) |
+| `addViewVp` | `src/blocks/views/sheet-ui.js` | samples (1), shell (1) |
 | `enterMS` | `src/blocks/views/sheet-ui.js` | shell (1) |
 | `exitMS` | `src/blocks/views/sheet-ui.js` | shell (1) |
 | `goSheet` | `src/blocks/views/sheet-ui.js` | shell (1) |

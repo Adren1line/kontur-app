@@ -457,6 +457,9 @@ z / ceil, drape, tulle, open, col, full}; `curtainAtWindow`.
 `blocks/finishes/moldings` — `XT.molding` {host, side, s0, s1, mode, corner, R, n, gapF, margin, z0, z1, railZ, gapV,
 prof}; `mlLayout` → пути (s, z) на грани стены; 3D — `sweepProfile` с переносом (s, отступ, z) в мир.
 `samples/house.js` — демо-дом (по умолчанию), `sample('flat')` — прежняя квартира.
+`samples/modern.js` — `sample('modern')`: двухэтажный дом 15,6 × 10,8 м со вторым светом и всеми разделами (пункт меню
+«Пример: дом 250 м², два этажа, все разделы»); `samples/villa.js` — `sample('villa')`: одноэтажный дом, в меню его нет,
+остаётся объектом регрессионных тестов.
 
 ### Выпуск версии
 
@@ -1130,6 +1133,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
 
+
+## v59.237 — новый демо-дом
+
+- nd2 (Fable): `src/samples/modern.js` (`sample('modern')`), `wt_gb300i`, `avNet` — высота в ключе узла, `hvac-clash` — стояк связи этажей; меню `sampleModern`; вилла — тестовый объект без пункта меню. Тесты 1470, 1471; 77 тестов переведены на новый дом. Эталоны нового дома (golden, visual) добавлены с согласия владельца; `visual.js ref --samples` больше не стирает снимки других проектов.
 
 ## v59.236 — AVENTOS в кухне и листовой мебели
 

@@ -60,7 +60,7 @@ setTimeout(() => {
     };
 
     // ---------- A. the demo project: every kind, every height-like field ----------
-    sample('villa');
+    sample('modern');
     const HEI = /Отметк|Высот|От пола|Низ|Верх|Ось штанги|центра экрана|Подоконник|Уровень/i;
     const MARK = /Отметк|Низ|От пола|Высота установки|центра|Ось штанги|Подоконник|Верх карниза|Высота врезки|Высота оси/i;
     // fields that are not the height of a thing in the model: the plane of a calculation, the size of a text on the sheet

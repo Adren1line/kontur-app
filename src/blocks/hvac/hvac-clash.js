@@ -357,8 +357,9 @@ function hcFind() {
     const e = A.e,
       hor = A.segs.filter(s => !s.drop),
       top = Math.max(...hor.map(s => Math.max(s.a[2], s.b[2]))) + A.hh;
-    // slab
-    if (top > slabZ + HC_TOL) {
+    // slab; the piece of a riser link (vent-links) goes through the slab by the hole the link makes — not a clash
+    const pierce = e.rlk != null && A.segs.every(s => Math.hypot(s.a[0] - s.b[0], s.a[1] - s.b[1]) < 2.5);
+    if (!pierce && top > slabZ + HC_TOL) {
       const s = hor.reduce((m, t) => (Math.max(t.a[2], t.b[2]) > Math.max(m.a[2], m.b[2]) + 1e-9 ? t : m), hor[0]);
       out.push({
         kind: 'slab',

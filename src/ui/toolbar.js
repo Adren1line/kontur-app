@@ -313,20 +313,23 @@ export function initToolbar() {
     if (f === 'import' || f === 'open') pickFile(f === 'open' ? '.json' : '.ifc,.ifczip,.glb,.gltf,.obj');
     if (f === 'expProj') exportProject();
     if (f === 'expCat') exportCatalog();
-    if (f === 'sample' || f === 'sampleFlat' || f === 'sampleVilla') {
+    // 'sampleVilla' is not in the menu any more: the villa stays as the object of the regression tests
+    if (f === 'sample' || f === 'sampleFlat' || f === 'sampleModern' || f === 'sampleVilla') {
       if (!(await askUnsaved())) return log('Загрузка примера отменена');
       const u = snapshot();
-      sample(f === 'sampleVilla' ? 'villa' : f === 'sampleFlat' ? 'flat' : 'house');
+      sample(f === 'sampleModern' ? 'modern' : f === 'sampleVilla' ? 'villa' : f === 'sampleFlat' ? 'flat' : 'house');
       documentState.undoS = [u];
       changed();
       fileMarkSaved();
       zoomExtents();
       log(
-        f === 'sampleVilla'
-          ? 'Загружен пример: одноэтажный дом 139 м² — все разделы, от отделки до вентиляции и листов'
-          : f === 'sampleFlat'
-            ? 'Загружен пример: двухуровневая квартира с кухней, санузлами и инженерией'
-            : 'Загружен пример: дом 14 × 10 м со вторым светом, прачечной, кухней и спальнями'
+        f === 'sampleModern'
+          ? 'Загружен пример: двухэтажный дом 250 м² со вторым светом — все разделы, от отделки до вентиляции и листов'
+          : f === 'sampleVilla'
+            ? 'Загружен пример: одноэтажный дом 139 м² — все разделы, от отделки до вентиляции и листов'
+            : f === 'sampleFlat'
+              ? 'Загружен пример: двухуровневая квартира с кухней, санузлами и инженерией'
+              : 'Загружен пример: дом 14 × 10 м со вторым светом, прачечной, кухней и спальнями'
       );
       if (is3D()) setTimeout(() => camTo('iso'), 60);
     }

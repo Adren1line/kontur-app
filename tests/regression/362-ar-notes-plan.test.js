@@ -6,7 +6,7 @@ setTimeout(() => {
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
-    sample('villa');
+    sample('modern');
     changed();
     const door = S.ents.find(e => e.type === 'door');
     const n = arNoteAdd({ p: { x: 2000, y: -208, z: 965 }, kind: 'issue', text: 'Зазор у косяка 12 мм', ent: door.id, photo: 'data:image/jpeg;base64,AAAA' });

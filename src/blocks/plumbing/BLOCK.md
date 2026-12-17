@@ -31,7 +31,7 @@
 | Тип | Проверяют вне блока |
 |---|---|
 | `pipe` | building 5, hvac 5, model 2, commands 1, electrical 1, furniture 1, io 1, shell 1, view2d 1, views 1 |
-| `fix` | building 12, commands 3, shell 3, view3d 3, views 3, agent 2, finishes 2, furniture 2, electrical 1, heating 1, hvac 1, io 1, samples 1 |
+| `fix` | building 12, commands 3, shell 3, view3d 3, views 3, agent 2, finishes 2, furniture 2, samples 2, electrical 1, heating 1, hvac 1, io 1 |
 
 ## Публичный API
 
@@ -47,7 +47,7 @@
 | `pipeInWallZone` | `src/blocks/plumbing/drains.js` | furniture (1), shell (1) |
 | `FIX_ACT` | `src/blocks/plumbing/fixtures.js` | — |
 | `FIX_INFO` | `src/blocks/plumbing/fixtures.js` | — |
-| `FIXK` | `src/blocks/plumbing/fixtures.js` | samples (3), agent (2), shell (2), commands (1), routing (1) |
+| `FIXK` | `src/blocks/plumbing/fixtures.js` | samples (4), agent (2), shell (2), commands (1), routing (1) |
 | `leakRoute` | `src/blocks/plumbing/leak-sensors.js` | shell (1) |
 | `leakZone` | `src/blocks/plumbing/leak-sensors.js` | shell (1) |
 | `leakZones` | `src/blocks/plumbing/leak-sensors.js` | shell (2) |
@@ -55,7 +55,7 @@
 | `initManifold` | `src/blocks/plumbing/manifold.js` | shell (1) |
 | `manifoldState` | `src/blocks/plumbing/manifold.js` | shell (1) |
 | `MFC` | `src/blocks/plumbing/manifold.js` | shell (1) |
-| `mfDefault` | `src/blocks/plumbing/manifold.js` | samples (1), shell (1) |
+| `mfDefault` | `src/blocks/plumbing/manifold.js` | samples (2), shell (1) |
 | `mfLay` | `src/blocks/plumbing/manifold.js` | shell (1) |
 | `mfSvg` | `src/blocks/plumbing/manifold.js` | views (1) |
 | `mfTemplateCfg` | `src/blocks/plumbing/manifold.js` | shell (1) |
@@ -121,7 +121,7 @@
 | `PLUMB_CATS` | `src/blocks/plumbing/plumb-cat.js` | shell (2) |
 | `plumbShow` | `src/blocks/plumbing/plumb-cat.js` | shell (2) |
 | `plumbShowSet` | `src/blocks/plumbing/plumb-cat.js` | shell (2) |
-| `riserNodeDef` | `src/blocks/plumbing/risers.js` | samples (2) |
+| `riserNodeDef` | `src/blocks/plumbing/risers.js` | samples (3) |
 | `finTh` | `src/blocks/plumbing/sanitary-lib.js` | finishes (1) |
 | `initSanitaryLib` | `src/blocks/plumbing/sanitary-lib.js` | shell (1) |
 | `instGeo` | `src/blocks/plumbing/sanitary-lib.js` | building (1) |
@@ -146,7 +146,7 @@
 | `sfitLens` | `src/blocks/plumbing/sewer-fit.js` | — |
 | `sfitPipeName` | `src/blocks/plumbing/sewer-fit.js` | — |
 | `sfitRunPieces` | `src/blocks/plumbing/sewer-fit.js` | — |
-| `sewerGenerate` | `src/blocks/plumbing/sewer-gen.js` | samples (1), shell (1) |
+| `sewerGenerate` | `src/blocks/plumbing/sewer-gen.js` | samples (2), shell (1) |
 | `sewObstacles` | `src/blocks/plumbing/sewer-gen.js` | electrical (1) |
 | `teceModuleAt` | `src/blocks/plumbing/tece-modules.js` | building (1) |
 | `vtOf` | `src/blocks/plumbing/viega-traps.js` | building (1) |
@@ -154,7 +154,7 @@
 | `wvFace` | `src/blocks/plumbing/wall-valve.js` | — |
 | `wvOut` | `src/blocks/plumbing/wall-valve.js` | — |
 | `wvValve` | `src/blocks/plumbing/wall-valve.js` | — |
-| `waterGenerate` | `src/blocks/plumbing/water-gen.js` | samples (1), shell (1) |
+| `waterGenerate` | `src/blocks/plumbing/water-gen.js` | samples (2), shell (1) |
 
 ## Зависимости
 

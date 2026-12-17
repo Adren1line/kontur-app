@@ -11,7 +11,7 @@
 
   // 1. demo projects are not changed by the sanitizer
   window.__legacySample = false;
-  for (const k of ['house', 'villa', 'flat']) {
+  for (const k of ['house', 'villa', 'modern', 'flat']) {
     sample(k);
     const a = snapshot();
     const o = docSanitize(JSON.parse(a));

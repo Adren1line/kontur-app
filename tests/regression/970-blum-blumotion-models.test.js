@@ -153,7 +153,7 @@
       near(Math.max(...mh.P.map(p => p[1])), yD + r.meta.cupDepth, 0.3, 'cup bottom ' + r.art + ' (cup rides with the door at 90°: y of the closed bottom is moved by the pose)');
     }
     // --- 6. old project: no models loaded → the old graphics, the specification as before; the rows do not mention the model articles
-    sample('villa');
+    sample('modern');
     const runs = [{ a: P(500, 300), b: P(2100, 300) }];
     const arr = [];
     const e = cwCreate(runs, 'wardrobe', x => (arr.push(x), (x.id = S.nextId++), S.ents.push(x), x));

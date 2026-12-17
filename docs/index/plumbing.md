@@ -182,7 +182,7 @@ Plumbing fixtures registry FIXK and the fixture element type
 | `FIX_ACT` | 59 | э |  |
 | `wallDir` | 65 | — | The direction of a water port by fixture kind (docs/MODELS.md, «Вывод воды со стены»): kind → (port, fixture) → local unit vector or null |
 | `FIX_PORT_DIR` | 66 | в |  |
-| `FIXK` | 80 | э | (samples 3, agent 2, shell 2, commands 1, routing 1) |
+| `FIXK` | 80 | э | (samples 4, agent 2, shell 2, commands 1, routing 1) |
 | `fixScreed` | 1012 | в |  |
 | `fixHull` | 1015 | в |  |
 | `XT.fix` | 1046 | — |  |
@@ -514,7 +514,7 @@ Manifold node constructor (water / heating / underfloor): components, layout, po
 | `mfc` | 161 | — |  |
 | `mfOutChain` | 162 | — |  |
 | `mfInChain` | 192 | — |  |
-| `mfDefault` | 209 | э | The default configuration (version 1, lines of chains) of a node of the type (water / heat / ufh) and the mode (plumber / owner) (samples 1, shell 1) |
+| `mfDefault` | 209 | э | The default configuration (version 1, lines of chains) of a node of the type (water / heat / ufh) and the mode (plumber / owner) (samples 2, shell 1) |
 | `mfAutoWater` | 240 | в | one outlet per consumer port (radial layout) |
 | `mfSetMode` | 267 | — |  |
 | `MFP` | 289 | в |  |
@@ -917,7 +917,7 @@ Risers with inlet nodes (tees, angle taps) and sewer risers
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `riserNodeDef` | 34 | э | (samples 2) |
+| `riserNodeDef` | 34 | э | (samples 3) |
 | `riserNodes` | 51 | — |  |
 | `riserNodePath` | 57 | — |  |
 | `riserWBuild` | 84 | — |  |
@@ -1112,7 +1112,7 @@ Sewer generator: lays the drain pipes from the fixtures of the level to the sewe
 | `planLen` | 303 | — |  |
 | `posOn` | 305 | — | Distance along a polyline to its point nearest p |
 | `sewOutlets` | 317 | — | Outlets of the fixtures to connect: [{q (port), fix}]; ports already met by a sewer pipe end are skipped |
-| `sewerGenerate` | 343 | э | Lays the sewer of the level (samples 1, shell 1) |
+| `sewerGenerate` | 343 | э | Lays the sewer of the level (samples 2, shell 1) |
 | `pipeFloorHits` | 575 | в | Pipes at floor level crossing a bath / shower tray / floor WC / washer in plan (checked for every sewer pipe) |
 | `sewerGenCmd` | 610 | — |  |
 | `defineTools: sewergen` | 625 | — | Развести канализацию: трассы от приборов к стояку с уклоном, поворотами 2×45° и в обход ванн, поддонов и мебели |
@@ -1193,6 +1193,6 @@ Water supply generator: radial lines from the outlets of a water manifold to the
 | `wgClear` | 229 | — |  |
 | `wgDejog` | 246 | — | Removes the short jog at the start of a route (a leg shorter than 120 mm between the port and the first turn, followed by a leg across it a… |
 | `wgSearch` | 261 | — | A* with 4 directions and a turn cost; wall cells cost a lot and only straight through |
-| `waterGenerate` | 369 | э | (samples 1, shell 1) |
+| `waterGenerate` | 369 | э | (samples 2, shell 1) |
 | `waterGenCmd` | 469 | — |  |
 | `defineTools: watergen` | 482 | — | Развести водоснабжение: линии ХВС и ГВС от коллектора к каждому прибору в полу, в обход стен, приборов и мебели, рядом идущие — в общих кор… |

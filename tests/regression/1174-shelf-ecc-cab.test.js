@@ -11,7 +11,7 @@
     const built = require(path.join(ROOT, 'tools', 'models.js')).buildAll();
     const ab = u => u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength);
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const mk = (kind, t) => {
       const e = { type: 'cab', id: S.nextId++, p: P(1000, 300), rot: 0, z: 0, cfg: { ...cbDefaults(kind) }, layer: 'Мебель' };

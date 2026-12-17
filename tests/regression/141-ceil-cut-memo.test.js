@@ -5,7 +5,7 @@ setTimeout(() => {
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
-    sample('villa');
+    sample('modern');
     changed();
     let n = 0;
     const z0 = zoneMinusCutters;

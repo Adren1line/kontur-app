@@ -8,7 +8,7 @@ setTimeout(()=>{try{window.__legacySample=false;
   seen.add(e.type);n++;
   if(typeof h!=='string')bad.push(e.type+': '+(Array.isArray(h)?'array':typeof h));
   else if(/,kind,|,slope,|,cfg\.[a-z]+,[snbc],/.test(h))bad.push(e.type+': raw descriptions in the html');};
- for(const k of ['house','flat','villa']){sample(k);for(const e of S.ents.slice())scan(e);}
+ for(const k of ['house','flat','villa', 'modern']){sample(k);for(const e of S.ents.slice())scan(e);}
  // types that no demo project holds: a bare element
  for(const t of Object.keys(XT)){if(seen.has(t)||!XT[t].panel||typeof XT[t].panel!=='function')continue;scan({id:1,type:t,pts:[P(0,0),P(3000,0),P(3000,3000),P(0,3000)],a:P(0,0),b:P(1000,0),p:P(0,0),kind:'gable',cfg:{},runs:[],mods:[],th:200,w:900,h:2000});}
  console.log('panels checked',n,'types',seen.size);

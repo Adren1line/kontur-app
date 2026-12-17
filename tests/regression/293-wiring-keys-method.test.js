@@ -28,7 +28,7 @@ setTimeout(() => {
       ok(L.map(l => l.id + ':' + l.swk).join() === keys, kind + ': a second run keeps the keys');
     }
     // the setting of the wiring is taken for the lights
-    sample('villa');
+    sample('modern');
     S.elec.defMethod = 'wall';
     optimizeWiring();
     ok(

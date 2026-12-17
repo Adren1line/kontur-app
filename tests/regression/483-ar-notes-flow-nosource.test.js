@@ -32,7 +32,7 @@ setTimeout(() => {
     changed();
     ok(!S.ents.some(e => (e.type === 'pipe' || e.type === 'wire') && flowPathOf(e)), 'the house demo has no networks');
     // the notes
-    sample('villa');
+    sample('modern');
     changed();
     const door = S.ents.find(e => e.type === 'door');
     arNoteAdd({ p: { x: 2000, y: 0, z: 0 }, kind: 'info', text: 'Короткая', ent: door.id });

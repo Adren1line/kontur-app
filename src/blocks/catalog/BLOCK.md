@@ -36,7 +36,7 @@
 | Имя | Модуль | Используют |
 |---|---|---|
 | `assetGeomInfo` | `src/blocks/catalog/assets.js` | io (1), shell (1) |
-| `ASSETS` | `src/blocks/catalog/assets.js` | shell (8), io (5), samples (3), view2d (2), commands (1), model (1), routing (1), view3d (1) |
+| `ASSETS` | `src/blocks/catalog/assets.js` | shell (8), io (5), samples (4), view2d (2), commands (1), model (1), routing (1), view3d (1) |
 | `builtins` | `src/blocks/catalog/assets.js` | shell (1) |
 | `hex2rgb` | `src/blocks/catalog/assets.js` | building (2), geometry (2), view3d (2), electrical (1), finishes (1), io (1), plumbing (1), shell (1), view2d (1), views (1) |
 | `idb` | `src/blocks/catalog/assets.js` | io (3), shell (3), model (1) |

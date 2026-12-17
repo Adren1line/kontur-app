@@ -9,7 +9,7 @@
     };
     await new Promise(r => setTimeout(r, 300));
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     const g3 = S.elec.groups.find(g => g.n === 3),
       g4 = S.elec.groups.find(g => g.n === 4);
     ok(g3 && g4, 'groups 3 and 4');

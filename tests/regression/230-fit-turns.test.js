@@ -242,7 +242,7 @@
     ok(S.ents.filter(e => e.type === 'pipe').pop().mat === 'PPR PN20 армированный', 'PPR is still a choice');
     // --- 6. the auto water layout: PEX pipes, the elbows stand at their 90° turns, no generic bends, no double counting
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     redo();
     inject();
     redo();

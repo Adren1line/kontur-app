@@ -14,7 +14,7 @@
     const per = M['confirmat-7x50'].sol[0].T.length * 3;
     const row = (rows, re) => rows.filter(r => re.test(r.n || r[0])).reduce((a, r) => a + (r.q != null ? r.q : r[1]), 0);
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     for (const r of libModelsOf('furniture', 'screw')) libModelInject(r.id, kmbDecode(ab(built.models.find(x => x.id === r.id).rawBuf)));
     const heads = R => R.parts.reduce((a, p) => a + (p.holes || []).filter(h => h.k === 'conf' && h.thr).length, 0);

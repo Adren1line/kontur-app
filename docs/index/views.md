@@ -498,12 +498,12 @@ Project sheets (раздел «Проект»): the template (format, orientatio
 | `SH_STYLE` | 32 | в |  |
 | `SH_CAM` | 39 | в |  |
 | `defTpl` | 51 | — | Default template of the project |
-| `proj` | 72 | э | (samples 3, io 2, shell 1) |
+| `proj` | 72 | э | (samples 4, io 2, shell 1) |
 | `shById` | 82 | в |  |
 | `shCur` | 83 | э | (shell 1) |
 | `shSize` | 85 | э | Sheet size, mm [w, h] (landscape: the long side horizontal) (io 1, shell 1) |
 | `shIndex` | 91 | в |  |
-| `addSheet` | 92 | э | (samples 3, hvac 1, shell 1) |
+| `addSheet` | 92 | э | (samples 4, hvac 1, shell 1) |
 | `itemById` | 99 | в |  |
 | `newItemId` | 102 | в |  |
 | `shInner` | 107 | э | The drawable area inside the frame: [x0, y0, x1, y1] (ГОСТ: 20 mm on the left, 5 elsewhere) (hvac 1) |
@@ -672,16 +672,16 @@ Drawing of a sheet into the current 2D context, paper coordinates through the pl
 | `uiHooks.sheetClip` | 945 | — | → sheetClip |
 | `freeSpot` | 959 | — |  |
 | `levelBox` | 969 | — | Box { x0, y0, x1, y1 } of the building elements of a level (a default box when it has none) |
-| `addPlanVp` | 988 | э | (hvac 1, shell 1) |
+| `addPlanVp` | 988 | э | (hvac 1, samples 1, shell 1) |
 | `arrangePlans` | 1025 | — | Plans of a sheet (not locked) in a row or a column at the largest common standard scale that fits |
 | `fitCamFrame` | 1078 | — | Sizes the frame of a camera viewport by its content: the smallest standard scale (not below `minN`) at which the whole view fits the sheet,… |
 | `addCamVp` | 1100 | э | (hvac 1, shell 1) |
 | `uiHooks.viewToSheet` | 1154 | — | «На лист» from the views dialog: onto the current sheet (a new one if there are none), then show it |
-| `addViewVp` | 1180 | э | Any project view (менеджер «Проектные виды») onto the sheet: the plan with its scale and layers, a node in a round frame with the wall laye… (shell 1) |
-| `addImg` | 1220 | э | (samples 2, shell 1) |
+| `addViewVp` | 1180 | э | Any project view (менеджер «Проектные виды») onto the sheet: the plan with its scale and layers, a node in a round frame with the wall laye… (samples 1, shell 1) |
+| `addImg` | 1220 | э | (samples 3, shell 1) |
 | `addMfIsoSheet` | 1250 | э | A new sheet «Коллекторный узел — изометрия» (A3, landscape) with the output graphic of the collector node id: mode 'asm' (assembly) or 'exp… (shell 1) |
 | `mfIsoToSheet` | 1265 | э | «На лист» of a collector node: one undo step (the node must be of version 2: the caller migrates it); goes to the new sheet (shell 1) |
-| `addSpec` | 1279 | э | (shell 1) |
+| `addSpec` | 1279 | э | (samples 1, shell 1) |
 | `vedStampRect` | 1298 | — | The place the stamp of a sheet takes: [x, y, x2, y2] (paper mm, y up), null when there is none |
 | `vedObstacles` | 1313 | — | The boxes on a sheet that a table must not cover: the stamp and every object of the sheet (except `skip`), as [x, y, x2, y2] |
 | `vedFreeSlot` | 1331 | — | A free place for a column of the width w on a sheet: the frame minus the stamp and the margins minus the boxes of all the objects (never ov… |
@@ -691,7 +691,7 @@ Drawing of a sheet into the current 2D context, paper coordinates through the pl
 | `vedSheetOpen` | 1463 | в | True when a sheet is open for editing now (the sheets workspace with a current sheet) |
 | `vedToSheet` | 1473 | э | «На лист» of a ведомость: puts the first part on the sheet and nothing else is checked: target — a sheet id, 'new' (a new sheet) or none (t… (shell 1) |
 | `addFurnSet` | 1499 | — | Furniture / kitchen drawing set: one sheet per page (the pages carry their own frame) |
-| `addStarterSet` | 1519 | э | A starter set: general plan, furniture, electrics, plumbing, heating, 3D (samples 3, shell 1) |
+| `addStarterSet` | 1519 | э | A starter set: general plan, furniture, electrics, plumbing, heating, 3D (samples 4, shell 1) |
 | `dim3Plane` | 1537 | — |  |
 | `dim3Off` | 1551 | — |  |
 | `dim3Make` | 1570 | — | A 3D dimension from two model points; the measuring mode follows the axis when the points are aligned |

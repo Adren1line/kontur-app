@@ -19,7 +19,7 @@ setTimeout(() => {
         setTimeout(() => this.onload && this.onload(), 0);
       }
     };
-    sample('villa');
+    sample('modern');
     changed();
     const sh = addSheet('Окна видов');
     sheetMode(true);

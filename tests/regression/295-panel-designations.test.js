@@ -6,7 +6,7 @@ setTimeout(() => {
       if (!c) throw new Error(m);
     };
     const plain = m => JSON.stringify([...m.byGroup.entries()]) + m.kind.main2 + m.kind.relay + m.kind.uzoF;
-    for (const kind of ['flat', 'house', 'villa']) {
+    for (const kind of ['flat', 'house', 'villa', 'modern']) {
       sample(kind);
       documentState.docVer++;
       S.x.panel.mods = [];

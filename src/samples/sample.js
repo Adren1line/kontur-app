@@ -13,6 +13,7 @@ import { CATS, catColor, documentState, hideReset } from '../core/document.js';
 import { curSet, entsPush, entsSet, layersSet, newId, selClear, setNextId, xSet } from '../core/model-api.js';
 import { defaultX } from '../core/xt.js';
 import { sampleHouse } from './house.js';
+import { sampleModern } from './modern.js';
 import { sampleDuplex } from './studio.js';
 import { sampleVilla } from './villa.js';
 
@@ -48,7 +49,11 @@ export function emptyDocument(fv = 2) {
   profilesSet(defaultProfiles());
   xSet(defaultX(fv));
 }
-/** Builds a demo project: the house with the second light (default) or the two-level flat ('flat'). */
+/**
+ * Builds a demo project: the house with the second light (default), the two-level flat ('flat'), the modern house with all
+ * the disciplines on two levels ('modern') or the one-storey villa ('villa' — kept as the object of the regression tests,
+ * not in the menu).
+ */
 export function sample(kind) {
   // the regression tests start from their own fixture project
   if (typeof window !== 'undefined' && window.__legacySample && typeof window.__sampleFixture === 'function')
@@ -60,7 +65,8 @@ export function sample(kind) {
     entsPush(o);
     return o;
   };
-  if (kind === 'villa') sampleVilla(E);
+  if (kind === 'modern') sampleModern(E);
+  else if (kind === 'villa') sampleVilla(E);
   else if (kind === 'flat') sampleDuplex(E);
   else sampleHouse(E);
   // the defaults of the fields are written once, here, as for a project that is opened (not by the first view or edit)

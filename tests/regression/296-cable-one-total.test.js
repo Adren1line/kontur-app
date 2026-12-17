@@ -33,7 +33,7 @@ setTimeout(() => {
     ok(Math.abs(q - want) < 0.15, 'cable ' + q + ' vs the route model ' + want.toFixed(2));
     for (const p of parts()) if (/^Электромонтаж: трассы/.test(p)) ok(!rowsOf(p).some(r => /^Кабель /.test(r[0])), 'no cable row in the routes table');
     // the demo projects: the routes table has no cable row either
-    for (const kind of ['flat', 'house', 'villa']) {
+    for (const kind of ['flat', 'house', 'villa', 'modern']) {
       sample(kind);
       documentState.docVer++;
       renderSpec();

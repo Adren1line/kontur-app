@@ -37,8 +37,8 @@
 
 | Имя | Модуль | Используют |
 |---|---|---|
-| `cbDefaults` | `src/blocks/furniture/cabinets.js` | samples (3), shell (1) |
-| `cwCreate` | `src/blocks/furniture/casework.js` | samples (3), building (1), shell (1) |
+| `cbDefaults` | `src/blocks/furniture/cabinets.js` | samples (4), shell (1) |
+| `cwCreate` | `src/blocks/furniture/casework.js` | samples (4), building (1), shell (1) |
 | `cwGeom` | `src/blocks/furniture/casework.js` | shell (1) |
 | `cwNiche` | `src/blocks/furniture/casework.js` | shell (1) |
 | `cwView` | `src/blocks/furniture/casework-ui.js` | shell (1) |
@@ -65,9 +65,9 @@
 | `hwHingeAvoid` | `src/blocks/furniture/hw-models.js` | shell (1) |
 | `hwHingeUse` | `src/blocks/furniture/hw-models.js` | shell (1) |
 | `KD` | `src/blocks/furniture/kitchen.js` | shell (1) |
-| `kitAutofill` | `src/blocks/furniture/kitchen.js` | samples (3), shell (1) |
+| `kitAutofill` | `src/blocks/furniture/kitchen.js` | samples (4), shell (1) |
 | `kitChecks` | `src/blocks/furniture/kitchen.js` | shell (1) |
-| `kitDefaults` | `src/blocks/furniture/kitchen.js` | samples (3), shell (1) |
+| `kitDefaults` | `src/blocks/furniture/kitchen.js` | samples (4), shell (1) |
 | `kitFrontsOf` | `src/blocks/furniture/kitchen.js` | io (1) |
 | `kitLayout` | `src/blocks/furniture/kitchen.js` | io (1), shell (1) |
 | `openKitchen` | `src/blocks/furniture/kitchen.js` | shell (1) |

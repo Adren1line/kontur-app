@@ -50,8 +50,8 @@ Writes into the keys of the document S that the block `building` owns (S.wtypes,
 | `wtypesSet` | 11 | э | S.wtypes = arr: assigns this very array (samples 1, shell 1) |
 | `wtypesPush` | 15 | э | S.wtypes.push(t); returns the new length like push (shell 1) |
 | `curWtSet` | 19 | э | S.curWt = id: the current wall type (samples 1, shell 1) |
-| `ceilSet` | 23 | э | S.ceil = h: the ceiling height, mm (samples 2, agent 1, shell 1) |
-| `screedSet` | 27 | э | S.x.screed = v: the screed thickness, mm (samples 1, shell 1) |
+| `ceilSet` | 23 | э | S.ceil = h: the ceiling height, mm (samples 3, agent 1, shell 1) |
+| `screedSet` | 27 | э | S.x.screed = v: the screed thickness, mm (samples 2, shell 1) |
 
 ### src/blocks/building/openings/curtain-walls.js (878 строк)
 
@@ -61,7 +61,7 @@ Aluminium glazing (витражи): stick curtain walls (стоечно-риге
 |---|---|---|---|
 | `ALU_SYS` | 27 | э | (heating 1) |
 | `aluDefaults` | 125 | в |  |
-| `winAluCfg` | 151 | э | Window config of a new aluminium glazing (samples 2, commands 1) |
+| `winAluCfg` | 151 | э | Window config of a new aluminium glazing (samples 3, commands 1) |
 | `aluList` | 154 | — |  |
 | `aluCell` | 167 | — |  |
 | `aluModel` | 171 | — | Geometry of an aluminium glazing in the model coordinates of windows.js |
@@ -198,8 +198,8 @@ Door configurator model (leaves, frames, hardware), entry doors
 | `GLASS_T` | 38 | в |  |
 | `DCOL` | 39 | в |  |
 | `MCOL` | 49 | в |  |
-| `defDoorCfg` | 59 | э | (samples 3, agent 1, commands 1, io 1) |
-| `applyDoorMode` | 91 | э | (samples 3) |
+| `defDoorCfg` | 59 | э | (samples 4, agent 1, commands 1, io 1) |
+| `applyDoorMode` | 91 | э | (samples 4) |
 | `doorModel` | 137 | э | (view2d 1, view3d 1) |
 | `ENTRY_GAP` | 238 | в | Clearances of a stepped (entry) leaf in the rabbet of a steel frame, mm: the lip back to the stop face (the seal contour is squeezed there)… |
 | `frameRebate` | 246 | — | The rabbet of a frame from its section (frame points already shifted by the installation gap): the inner corner of the stop — the vertex be… |
@@ -403,7 +403,7 @@ Window configurator model
 | `WPRE` | 39 | в |  |
 | `SILL_M` | 65 | э | (view2d 1, view3d 1) |
 | `SLOPE_T` | 70 | в |  |
-| `defWinCfg` | 71 | э | (samples 3, agent 1, commands 1, io 1, shell 1) |
+| `defWinCfg` | 71 | э | (samples 4, agent 1, commands 1, io 1, shell 1) |
 | `winDoorDefaults` | 92 | в | Balcony door in a window (балконный блок): the door goes down to the floor, the window part keeps its sill |
 | `WDOOR_PANEL` | 95 | в |  |
 | `winDoorToggle` | 97 | э | Turns the balcony door on / off keeping the window part where it is: the opening grows down to the floor (samples 1) |
@@ -509,8 +509,8 @@ Floor build-up zones (slab → screed → levelling → covering), slopes, room 
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `floorLayer` | 106 | э | A floor layer with its default thickness (samples 3) |
-| `floorLayersOf` | 109 | э | (samples 3, agent 1, furniture 1) |
+| `floorLayer` | 106 | э | A floor layer with its default thickness (samples 4) |
+| `floorLayersOf` | 109 | э | (samples 4, agent 1, furniture 1) |
 | `rayHitPoly` | 113 | — |  |
 | `zoneDrains` | 129 | — | drains inside a floor zone: [{kind:'pt',c}\|{kind:'ln',a,b}] |
 | `floorsState` | 157 | э | Mutable state of this module that other modules read or change (shell 1) |
@@ -595,8 +595,8 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `LV` | 25 | э | levels (этажи) (views 6, io 3, electrical 2, hvac 2, samples 2, shell 1) |
-| `lvCur` | 38 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (hvac 6, plumbing 5, electrical 3, samples 3, commands 2, io 2, shell 2, views 2, heating 1, view3d 1) |
+| `LV` | 25 | э | levels (этажи) (views 6, io 3, samples 3, electrical 2, hvac 2, shell 1) |
+| `lvCur` | 38 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (hvac 6, plumbing 5, samples 4, electrical 3, commands 2, io 2, shell 2, views 2, heating 1, view3d 1) |
 | `lvById` | 43 | э |  |
 | `lvSorted` | 46 | — |  |
 | `lvBelow` | 51 | в |  |
@@ -606,7 +606,7 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 | `WLVKEEP` | 65 | э |  |
 | `withLevel` | 67 | э | Runs fn with the entities of level id as the current ones (no history, no events) (electrical 1, io 1) |
 | `withLevelView` | 90 | э | Like withLevel, but for looking only: fields that the code of the views fills in lazily (defaults, route caches) on the way are not left in… (views 1) |
-| `levelsState` | 101 | э | Mutable state of this module that other modules read or change (samples 2, io 1) |
+| `levelsState` | 101 | э | Mutable state of this module that other modules read or change (samples 3, io 1) |
 | `switchLevel` | 105 | э | (views 4, shell 1) |
 | `lvMark` | 121 | э | (plumbing 1) |
 | `addLevel` | 125 | э | Adds a level above the top one (o: n, z, h, top, slab, copyFrom — a level whose walls and columns are copied) and switches to it; returns t… (shell 1) |
@@ -785,7 +785,7 @@ Stairs: geometry, solids, treads/finishes, railings on stairs, plan, checks, wal
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `RLT` | 37 | в |  |
-| `stairDefaults` | 59 | э | (samples 2) |
+| `stairDefaults` | 59 | э | (samples 3) |
 | `stN` | 87 | — |  |
 | `railsCfg` | 90 | — |  |
 | `trOf` | 98 | — |  |
@@ -1125,7 +1125,7 @@ How a wall meets the slabs
 | `wallIsOuter` | 32 | — | Is the wall on the outer contour of its level (one face sees no other wall)? |
 | `wallTie` | 61 | в | Extra wall height below the finished floor and above the wall top in the 3D model: {below, above} (mm, ≥ 0) |
 
-### src/blocks/building/walls/wall-types.js (433 строк)
+### src/blocks/building/walls/wall-types.js (438 строк)
 
 Wall types: Knauf systems and layered walls, materials, finishes
 
@@ -1139,21 +1139,21 @@ Wall types: Knauf systems and layered walls, materials, finishes
 | `FIN` | 134 | э | (finishes 2, shell 1) |
 | `defFin` | 141 | э | (io 2, commands 1, shell 1) |
 | `tcache` | 142 | э | (shell 1) |
-| `computeType` | 143 | э | (io 3, samples 3, agent 2, hvac 2, plumbing 2, shell 2, view3d 2, views 2, commands 1, electrical 1, finishes 1, heating 1, network 1, view2d 1) |
+| `computeType` | 143 | э | (samples 4, io 3, agent 2, hvac 2, plumbing 2, shell 2, view3d 2, views 2, commands 1, electrical 1, finishes 1, heating 1, network 1, view2d 1) |
 | `knName` | 209 | э | (shell 1) |
 | `defaultWallTypes` | 217 | э | (samples 1) |
-| `typeOf` | 265 | э | (views 3, hvac 2, plumbing 2, agent 1, electrical 1, finishes 1, heating 1, io 1, network 1, shell 1, view2d 1, view3d 1) |
-| `findOrMakeType` | 266 | э | (io 2, shell 2) |
-| `customLayers` | 280 | — | Layers of a custom («Конструктор») type in the common layer format of computeType: boards → cls 'gkl' (sheet layout, screws), frames → fram… |
-| `knaufToCustom` | 362 | э | A custom type from a Knauf system type (to continue editing it freely) (shell 1) |
-| `coreOf` | 382 | э | (electrical 1, plumbing 1) |
-| `isFramedType` | 387 | э | Framed (dry) construction: a Knauf system or a custom type with a frame layer (views 2, plumbing 1) |
-| `isKnauf` | 389 | э | (electrical 5, commands 1, finishes 1, furniture 1, plumbing 1, view2d 1) |
-| `isRC` | 390 | э | (electrical 3, plumbing 2, view3d 1) |
-| `cavityOf` | 391 | э | (commands 1) |
-| `sheetLayers` | 397 | в |  |
-| `docDefaults.wtypes` | 412 | — | → defaultWallTypes |
-| `migrate.step(order 10)` | 414 | — | migration of older projects: every wall has a type and finishes of both sides |
+| `typeOf` | 270 | э | (views 3, hvac 2, plumbing 2, agent 1, electrical 1, finishes 1, heating 1, io 1, network 1, shell 1, view2d 1, view3d 1) |
+| `findOrMakeType` | 271 | э | (io 2, shell 2) |
+| `customLayers` | 285 | — | Layers of a custom («Конструктор») type in the common layer format of computeType: boards → cls 'gkl' (sheet layout, screws), frames → fram… |
+| `knaufToCustom` | 367 | э | A custom type from a Knauf system type (to continue editing it freely) (shell 1) |
+| `coreOf` | 387 | э | (electrical 1, plumbing 1) |
+| `isFramedType` | 392 | э | Framed (dry) construction: a Knauf system or a custom type with a frame layer (views 2, plumbing 1) |
+| `isKnauf` | 394 | э | (electrical 5, commands 1, finishes 1, furniture 1, plumbing 1, view2d 1) |
+| `isRC` | 395 | э | (electrical 3, plumbing 2, view3d 1) |
+| `cavityOf` | 396 | э | (commands 1) |
+| `sheetLayers` | 402 | в |  |
+| `docDefaults.wtypes` | 417 | — | → defaultWallTypes |
+| `migrate.step(order 10)` | 419 | — | migration of older projects: every wall has a type and finishes of both sides |
 
 ### src/blocks/building/walls/wall-xt.js (503 строк)
 
@@ -1192,7 +1192,7 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | `xRangeAt` | 357 | — |  |
 | `prismL` | 363 | э | (finishes 1, view3d 1, views 1) |
 | `wallPieces` | 412 | э | (view3d 1, views 1) |
-| `wallInfo` | 426 | э | (finishes 12, plumbing 9, furniture 4, electrical 3, commands 2, hvac 2, samples 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
+| `wallInfo` | 426 | э | (finishes 12, plumbing 9, furniture 4, electrical 3, samples 3, commands 2, hvac 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
 | `syncWalls` | 466 | э | (shell 5) |
 | `doorMass` | 530 | э | (shell 1) |
 | `rfOf` | 534 | — |  |

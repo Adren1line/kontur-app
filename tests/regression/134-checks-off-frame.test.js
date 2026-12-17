@@ -5,7 +5,7 @@ setTimeout(() => {
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
-    sample('villa');
+    sample('modern');
     changed();
     const L0 = validate();
     ok(L0.length > 0 && issuesFresh(), 'the sample has issues, computed on demand');

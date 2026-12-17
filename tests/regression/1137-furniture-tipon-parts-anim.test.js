@@ -47,7 +47,7 @@
     near(450 * Math.sin(Ps(0.18).a), 17, 0.01, 'a low door: the edge moves by 17 mm');
     near(Ps(0.18).e, 17 / 38, 1e-9, 'a low door: 17 of 38 mm of the travel');
     // --- 3. the cabinet without handles (casework): closed, in motion, open
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const e = cwCreate([{ a: P(0, 300), b: P(900, 300) }], 'wallcab', x => ((x.id = S.nextId++), S.ents.push(x), x));
     const G0 = cwGeom(e);

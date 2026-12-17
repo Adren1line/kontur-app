@@ -1,7 +1,7 @@
 // Speed bench: opens the built program in a headless browser, loads a sample project (and its copies ×2, ×4 side by
 // side), measures the plan frame, the cursor, one edit (the frame right after it, long tasks of the page) and the
 // 3D scene, and prints one table. The numbers depend on the machine: compare runs on the same machine only.
-// usage: node tools/perf.js [--sample villa] [--scale 1,2,4] [--no3d] [--md docs/PERF.md --label v59.21]
+// usage: node tools/perf.js [--sample villa|modern|house|flat] [--scale 1,2,4] [--no3d] [--md docs/PERF.md --label v59.21]
 // The 3D libraries are taken from THREE_DIR (a checkout of three.js r128) — the bench works without a network.
 const fs = require('fs');
 const path = require('path');

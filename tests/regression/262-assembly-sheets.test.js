@@ -24,7 +24,7 @@ setTimeout(() => {
       });
       return n;
     };
-    sample('villa');
+    sample('modern');
     changed();
     const runs = [{ a: P(500, 300), b: P(3100, 300) }];
     const e = cwCreate(runs, 'wardrobe', x => (((x.id = S.nextId++), S.ents.push(x)), x));

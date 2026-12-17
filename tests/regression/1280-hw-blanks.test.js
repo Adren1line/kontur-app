@@ -11,7 +11,7 @@
     const built = require(path.join(ROOT, 'tools', 'models.js')).buildAll();
     const ab = u => u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength);
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     // 1. every blank has a source, a tolerance text and a place; the hinge cup is the drilling's
     for (const [id, b] of Object.entries(HW_BLANKS)) {

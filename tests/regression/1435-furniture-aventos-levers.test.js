@@ -105,7 +105,7 @@
     ok(avArms('', 0.5, { H: 400 }).length === 0 && avArms('none', 0.5, { H: 400 }).length === 0, 'no lift — no levers');
 
     // ---- the casework: the levers in the 3D, the mechanism of HF, the handle at the lower edge
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const mk = cfg => {
       const e = cwCreate([{ a: P(0, 300), b: P(900, 300) }], 'wardrobe', x => ((x.id = S.nextId++), S.ents.push(x), x));

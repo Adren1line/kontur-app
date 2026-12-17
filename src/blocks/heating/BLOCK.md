@@ -25,7 +25,7 @@
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `rad` | samples 4, io 1 |
+| `rad` | samples 6, io 1 |
 | `ufh` | plumbing 5, model 1 |
 
 ## Публичный API
@@ -39,8 +39,8 @@
 | `heatLoss` | `src/blocks/heating/heating.js` | hvac (1) |
 | `heatPanel` | `src/blocks/heating/heating.js` | building (1) |
 | `initHeating` | `src/blocks/heating/heating.js` | shell (1) |
-| `radDefaults` | `src/blocks/heating/heating.js` | samples (3), shell (1) |
-| `radFit` | `src/blocks/heating/heating.js` | samples (3) |
+| `radDefaults` | `src/blocks/heating/heating.js` | samples (4), shell (1) |
+| `radFit` | `src/blocks/heating/heating.js` | samples (4) |
 | `wallU` | `src/blocks/heating/heating.js` | hvac (1) |
 | `winU` | `src/blocks/heating/heating.js` | hvac (1) |
 

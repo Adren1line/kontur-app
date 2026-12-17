@@ -5,7 +5,7 @@ setTimeout(() => {
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
-    sample('villa');
+    sample('modern');
     changed();
     const nodes = S.ents.filter(x => x.type === 'fix' && x.kind === 'manifold');
     ok(nodes.length > 0, 'the sample has manifold nodes');

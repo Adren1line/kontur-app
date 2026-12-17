@@ -23,7 +23,7 @@ setTimeout(()=>{(async()=>{try{window.__legacySample=false;
   console.log(sm,(sync.text.length/1e6).toFixed(2),'MB',JSON.stringify(sync.stats.byClass));
  }
  // 6. pipes, ducts and cables as sweeps; the round trip reads the same classes and counts
- sample('villa');documentState.docVer++;
+ sample('modern');documentState.docVer++;
  const t0=Date.now();const R=writeIFC();console.log('villa export ms',Date.now()-t0);const c=cnt(R.text);
  const pipes=S.ents.filter(e=>e.type==='pipe'||e.type==='wire'||e.type==='duct').length;
  console.log('sweeps',c.IFCSWEPTDISKSOLID||0,'pipes/wires/ducts',pipes);

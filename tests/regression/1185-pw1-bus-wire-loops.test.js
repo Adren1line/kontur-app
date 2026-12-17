@@ -100,7 +100,7 @@
     ok(T.get(key(up, 0)).vb.side === 0 && T.get(key(pe, 0)).vb.side === 1, 'the N bar next to the PE bar has no side, the PE bar at the end of the row has');
     panelWireClash(L);
     // R14: the check is empty for the panel by default and for the panels of the three demo projects
-    for (const kind of ['house', 'flat', 'villa']) {
+    for (const kind of ['house', 'flat', 'villa', 'modern']) {
       window.__legacySample = false;
       sample(kind);
       buildPanel();

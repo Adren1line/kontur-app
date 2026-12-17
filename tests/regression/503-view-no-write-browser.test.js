@@ -55,7 +55,7 @@
     try {
       const ctx = await b.newContext({ viewport: { width: 1300, height: 850 } });
       const pg = await open(ctx);
-      for (const m of ['sample', 'sampleFlat', 'sampleVilla']) {
+      for (const m of ['sample', 'sampleFlat', 'sampleModern']) {
         await pg.evaluate(m => document.querySelector(`#filemenu [data-f="${m}"]`).click(), m);
         await pg.waitForTimeout(2000);
         const s1 = await pg.evaluate(() => window.__kontur.snapshot());

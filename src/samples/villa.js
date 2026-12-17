@@ -2,6 +2,8 @@
  * samples/villa.js
  *
  * Test project «all the functions»: a one-storey house 12,6 × 11 m inside the walls (≈ 139 m²).
+ * It is not in the menu of the demo projects any more (the house on two levels, samples/modern.js, took its place): it is
+ * kept as the object of the regression tests, `sample('villa')`.
  *  West strip — прихожая, техническое помещение (щит, бойлер, коллекторы, приточно-вытяжная установка, стирка),
  *               гостевой санузел с душем, ванная при главной спальне.
  *  Middle     — кухня-гостиная с островом и витражом на террасу, коридор.

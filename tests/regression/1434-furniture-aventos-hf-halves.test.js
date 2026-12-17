@@ -40,7 +40,7 @@
       ok(a.every((v, i) => Math.abs(v - b[i]) < 1e-9), 'HK: upper = the front');
     }
     // ---- the casework: the cut list, the 3D, the static open picture
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const mk = cfg => {
       const e = cwCreate([{ a: P(0, 300), b: P(900, 300) }], 'wardrobe', x => ((x.id = S.nextId++), S.ents.push(x), x));
@@ -121,7 +121,7 @@
     const zEnd = Math.max(...P0.map(p => oaPt(oaMatrix(mv, 1), p)[2]), ...P1.map(p => oaPt(oaMatrix(lm, 1), p)[2]), top(ms));
     near(top(cwMeshes(e2)), zEnd, 0.01, 'HF: the static open picture = the end of the animation');
     // ---- the kitchen: the wall flap with HF — two panels, the lower front in its group
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const kc = { ...kitDefaults(), handle: 'bar' };
     const k = addEnt({ type: 'kitchen', runs: [{ a: P(0, 0), b: P(1200, 0) }], cfg: kc, mods: [], layer: ensureLayer('Мебель') });

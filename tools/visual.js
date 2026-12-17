@@ -4,8 +4,10 @@
 // the browser: a pixel counts as different when a channel differs by more than 24. A diff PNG (differing pixels red,
 // the rest faded) goes to tests/visual/diff/. Exit 1 when an image differs by more than 0.05 % of its pixels.
 // The PNGs live in tests/visual/ of THIS repo (gitignored); the build and the page come from the tree given.
-// usage: node tools/visual.js ref <treeDir>
+// usage: node tools/visual.js ref <treeDir> [--samples modern] [--out <folder>]
 //        node tools/visual.js cur <treeDir>
+// --samples — only these demo projects (any kind of sample()); --out — the folder for the PNGs of this run instead of
+// tests/visual/<mode> (new references to look at, without touching tests/visual/ref).
 // The 3D libraries are taken from THREE_DIR (a checkout of three.js r128, default /tmp/three) — no network needed.
 const fs = require('fs');
 const path = require('path');
@@ -17,11 +19,15 @@ if (!['ref', 'cur'].includes(MODE) || !TREE) {
   console.log('usage: node tools/visual.js ref|cur <treeDir>');
   process.exit(2);
 }
-const SAMPLES = ['house', 'flat', 'villa'];
+const argOf = k => {
+  const i = process.argv.indexOf('--' + k);
+  return i < 0 ? '' : process.argv[i + 1] || '';
+};
+const SAMPLES = argOf('samples') ? argOf('samples').split(',') : ['house', 'flat', 'villa', 'modern'];
 const WS = ['arch', 'elec', 'plumb', 'hvac'];
 const THREE_DIR = process.env.THREE_DIR || '/tmp/three';
 const OUT = path.join(__dirname, '..', 'tests', 'visual');
-const SHOTS = path.join(OUT, MODE);
+const SHOTS = argOf('out') ? path.resolve(argOf('out')) : path.join(OUT, MODE);
 const REF = path.join(OUT, 'ref');
 const DIFF = path.join(OUT, 'diff');
 const HTML = path.join(TREE, 'dist', 'kontur-offline.html');
@@ -168,7 +174,8 @@ const dataUrl = f => 'data:image/png;base64,' + fs.readFileSync(f).toString('bas
   if (!fs.existsSync(path.join(THREE_DIR, 'build'))) console.log('! THREE_DIR not found — 3D will not load');
   build();
   for (const d of [OUT, SHOTS, REF, DIFF]) fs.mkdirSync(d, { recursive: true });
-  for (const f of fs.readdirSync(SHOTS)) fs.unlinkSync(path.join(SHOTS, f));
+  // with --samples only the pictures of those demo projects are cleared: the references of the others (not in git) stay
+  for (const f of fs.readdirSync(SHOTS)) if (!argOf('samples') || SAMPLES.some(k => f.endsWith('-' + k + '.png'))) fs.unlinkSync(path.join(SHOTS, f));
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   try {
     for (const s of SAMPLES) {
@@ -180,7 +187,7 @@ const dataUrl = f => 'data:image/png;base64,' + fs.readFileSync(f).toString('bas
   }
   const names = fs.readdirSync(SHOTS).filter(f => f.endsWith('.png')).sort();
   if (MODE === 'ref') {
-    console.log(`saved ${names.length} reference images to ${REF}`);
+    console.log(`saved ${names.length} reference images to ${SHOTS}`);
     console.log(`time ${((Date.now() - t0) / 1000).toFixed(0)} s`);
     return;
   }

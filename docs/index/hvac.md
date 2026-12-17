@@ -8,7 +8,7 @@ Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liq
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `acPorts` | 46 | э | Ports of a unit: where the line set and the drain leave it, and the outdoor valves (samples 2) |
+| `acPorts` | 46 | э | Ports of a unit: where the line set and the drain leave it, and the outdoor valves (samples 3) |
 | `aclAC` | 68 | — |  |
 | `capOf` | 69 | — |  |
 | `drainOf` | 75 | — |  |
@@ -31,7 +31,7 @@ Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liq
 | `defineTools: acfreon` | 685 | — | Трасса фреона |
 | `defineTools: acdrain` | 691 | — | Дренаж конденсата |
 
-### src/blocks/hvac/air-calc.js (1260 строк)
+### src/blocks/hvac/air-calc.js (1262 строк)
 
 Design calculations for ventilation and air conditioning (simplified engineering models): - air exchange per room by the norms (per person for living rooms, fi…
 
@@ -68,15 +68,15 @@ Design calculations for ventilation and air conditioning (simplified engineering
 | `pz_` | 415 | — | Height of a duct point: its own, else the height of the duct, mm |
 | `avKey` | 416 | — |  |
 | `avNet` | 421 | — | The network of one system: pieces of ducts between joints, the source, terminals, flows, pressure |
-| `nearNode` | 937 | — | The node of the network nearest to a point (plan distance up to 60 mm, the height within 100 mm where the node has one) |
-| `avDuctCalc` | 954 | в | Calculated state of a duct for the plan and the properties: { flow, v, vmax, ratio, sys } of its busiest piece (cached by document version)… |
-| `avSystems` | 978 | в | All systems that have ducts or terminals |
-| `avVoid` | 986 | — | Ceiling void available for ducts over a point, mm (slab underside − false ceiling − 50 mm clearance) |
-| `avApplyNet` | 995 | э | Writes the network flows to the ducts and (sizes=true) selects sections: a duct whose pieces carry different flows is cut at its tees first… (agent 1) |
-| `avNoise` | 1060 | в | Sound level near a terminal, dB(A), by its face velocity (empirical, ±3 dB) |
-| `avIssues` | 1074 | в | Issues of the climate design: [{id, lvl, msg, p}] (cached by document version) |
-| `avSeparate` | 1219 | э | Resolves duct-to-duct clashes by height: of two crossing ducts the smaller one moves up or down until the gap is 50 mm, staying between the… (agent 1) |
-| `migrate.step(order 50)` | 1254 | — | v59.4: the standard colours of the air systems changed; a system that had a standard colour follows |
+| `nearNode` | 939 | — | The node of the network nearest to a point (plan distance up to 60 mm, the height within 100 mm where the node has one) |
+| `avDuctCalc` | 956 | в | Calculated state of a duct for the plan and the properties: { flow, v, vmax, ratio, sys } of its busiest piece (cached by document version)… |
+| `avSystems` | 980 | в | All systems that have ducts or terminals |
+| `avVoid` | 988 | — | Ceiling void available for ducts over a point, mm (slab underside − false ceiling − 50 mm clearance) |
+| `avApplyNet` | 997 | э | Writes the network flows to the ducts and (sizes=true) selects sections: a duct whose pieces carry different flows is cut at its tees first… (agent 1) |
+| `avNoise` | 1062 | в | Sound level near a terminal, dB(A), by its face velocity (empirical, ±3 dB) |
+| `avIssues` | 1076 | в | Issues of the climate design: [{id, lvl, msg, p}] (cached by document version) |
+| `avSeparate` | 1221 | э | Resolves duct-to-duct clashes by height: of two crossing ducts the smaller one moves up or down until the gap is 50 mm, staying between the… (agent 1) |
+| `migrate.step(order 50)` | 1256 | — | v59.4: the standard colours of the air systems changed; a system that had a standard colour follows |
 
 ### src/blocks/hvac/air-conditioners.js (1331 строк)
 
@@ -179,7 +179,7 @@ Air of a room (type 'acalc', a calculation zone over a room, like the lighting c
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `acalcDefaults` | 47 | э | (samples 1) |
+| `acalcDefaults` | 47 | э | (samples 2) |
 | `zoneRoom` | 53 | — | The room of a zone: the drawn room (floor zone) under its centre, else the zone itself as a room |
 | `acFlow` | 58 | — | Supply air of an air conditioner, m³/h: its own, by the model, else ≈ 160 m³/h per kW |
 | `acHeat` | 60 | — | Heating of an air conditioner / fan coil, kW |
@@ -222,7 +222,7 @@ Ventilation equipment and its connection (type 'hvu'): - ahu — heat-recovery a
 | `hvSecDef` | 226 | — | The section a spigot has by the model / the round Ø of the unit, as text: «Ø250» or the catalogue's «500×250» |
 | `hvSpigotsL` | 234 | — | Spigots in the local frame: { x, y, z, dir:[dx,dy,dz], d, role, sys, n }; a rectangular one also shape: 'rect', w, hh |
 | `hvSpigotsRaw` | 255 | — | The spigots of a unit as the model and the round Ø of the catalogue make them (before the unit's own sections) |
-| `hvSpigots` | 355 | э | Spigots in the world: { p:[x,y,z] (the end of the spigot), dir, d, role, sys, n, e } (samples 1, shell 1) |
+| `hvSpigots` | 355 | э | Spigots in the world: { p:[x,y,z] (the end of the spigot), dir, d, role, sys, n, e } (samples 2, shell 1) |
 | `hvPoly` | 371 | — | Plan outline of the body |
 | `plenSlot` | 390 | в | Free area of the slot grille of a plenum, m², and the air velocity in the slots |
 | `n1` | 398 | — |  |
@@ -275,7 +275,7 @@ Ventilation equipment and its connection (type 'hvu'): - ahu — heat-recovery a
 | `flexD` | 2014 | — | The Ø of a hose put on a spigot: the spigot's own, for a rectangular one the standard Ø of about the same area |
 | `freeSpigots` | 2020 | — | Free spigots of other equipment a connection may go to (not the street side of an air handling unit) |
 | `spigotPath` | 2024 | — | The path between two spigots: out of each along its axis; a rigid run keeps to the axes of the plan |
-| `flexConnect` | 2045 | э | Connects every free round spigot of the unit: to the nearest main duct or to the nearest free spigot of other equipment (an adapter to a du… (samples 1, shell 1) |
+| `flexConnect` | 2045 | э | Connects every free round spigot of the unit: to the nearest main duct or to the nearest free spigot of other equipment (an adapter to a du… (samples 2, shell 1) |
 | `ductAxisZ` | 2136 | э | The axis height of a duct: the height of its longest horizontal run (shell 1) |
 | `ductBends3` | 2151 | — | Bend angles of a duct with a 3D path (per-point heights), rounded to 15° |
 | `hvHooks` | 2167 | в | Spigots of other units (ducted air conditioners with chambers) — filled by air-conditioners.js |
@@ -289,14 +289,14 @@ Ventilation equipment and its connection (type 'hvu'): - ahu — heat-recovery a
 | `mkHvu` | 2290 | в | The command of an equipment part: «kind» is ahu, sil, red, tee, plen, dbox or one of the rectangular fittings |
 | `ductEndAt` | 2445 | — | The free end of a duct near a point: { d, i, u (outward direction in plan), z } or null |
 | `attachAtEnd` | 2469 | э | A fitting clicked at the free end of a duct goes onto it: its inlet on the end, the duct's height, Ø and system, turned along the run (a ve… (shell 1) |
-| `insertSilencer` | 2509 | э | Cuts a duct at a point and puts a silencer into the gap (axis, height, Ø and system of the duct) (samples 1, shell 1) |
+| `insertSilencer` | 2509 | э | Cuts a duct at a point and puts a silencer into the gap (axis, height, Ø and system of the duct) (samples 2, shell 1) |
 | `insertInline` | 2514 | э | Cuts a round duct at a point and puts an inline part into the gap: a silencer, a reducer (the run after it takes the smaller Ø) or a tee (t… (samples 1, shell 1) |
 | `rfFit` | 2587 | — | A rectangular part sized for a duct: its section (a rectangular duct's W × H) and what the command remembers |
 | `SIL_SNAP` | 2598 | — |  |
 | `unitAt` | 2601 | — | The equipment under a click: its body, its chambers or any of its spigots |
 | `mkFlex` | 2610 | — |  |
 | `mkLabels` | 2654 | — |  |
-| `ventAlbum` | 2663 | э | Album sheets of the ventilation: the plan (systems over the dimmed architecture, with the leaders), the axonometric scheme (systems only, w… (samples 1, shell 1) |
+| `ventAlbum` | 2663 | э | Album sheets of the ventilation: the plan (systems over the dimmed architecture, with the leaders), the axonometric scheme (systems only, w… (samples 2, shell 1) |
 | `defineTools: ventsheet` | 2710 | — | Листы вентиляции: план, аксонометрия, 3D |
 | `defineTools: ahu` | 2723 | — | Приточно-вытяжная установка |
 | `defineTools: silencer` | 2729 | — | Шумоглушитель |
@@ -509,7 +509,7 @@ XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in
 | `tightTxt` | 303 | — | Tightness class of a duct as text: the class of its system, else what its joint gives (TDC — C, rail — A, round with EPDM — D) |
 | `ductFields` | 310 | — | Simple fields of a duct for the properties table (XT.duct.fields) |
 
-### src/blocks/hvac/hvac-clash.js (599 строк)
+### src/blocks/hvac/hvac-clash.js (600 строк)
 
 Collisions of air ducts (with insulation) with other ducts, pipes, AC lines and units, ventilation units, beams, columns, the slab, the false ceiling and walls…
 
@@ -535,13 +535,13 @@ Collisions of air ducts (with insulation) with other ducts, pipes, AC lines and 
 | `hcInOpening` | 266 | — | Rough opening (door, window, shaped opening) of wall w that contains plan point p at heights z0..z1 (z0 null: any height) |
 | `hcWho` | 277 | — | The word for a duct in a message: hose or duct |
 | `hcFind` | 278 | — |  |
-| `hvacClashes` | 463 | в | Collisions of the ducts on the current level, cached by docVer (opts.fresh recomputes) |
-| `hvacClashIssues` | 472 | в | Model check: 'bad' and 'warn' duct collisions go to validate(); wall crossings with 'info' do not |
-| `ductHangRows` | 486 | — | Hangers of a rigid duct by the step of СП 73.13330.2016 (6 m round up to Ø630 / rectangular up to the perimeter 1600, else 4 m / 3 m; 4.5 m… |
-| `capDim` | 493 | — | The catalogue length of the cap of a duct end for its name: round «, L=50 мм» (НЕВАТОМ стр |
-| `hcSizeTxt` | 500 | — |  |
-| `hvacQty` | 508 | в | Ventilation quantities of the current level beyond duct length and bends: [{ grp, name, u, q, ids }] |
-| `hcUnitNear` | 589 | — | A terminal or a ducted indoor unit at the plan point p: the duct end there is a connection, not a free end |
+| `hvacClashes` | 464 | в | Collisions of the ducts on the current level, cached by docVer (opts.fresh recomputes) |
+| `hvacClashIssues` | 473 | в | Model check: 'bad' and 'warn' duct collisions go to validate(); wall crossings with 'info' do not |
+| `ductHangRows` | 487 | — | Hangers of a rigid duct by the step of СП 73.13330.2016 (6 m round up to Ø630 / rectangular up to the perimeter 1600, else 4 m / 3 m; 4.5 m… |
+| `capDim` | 494 | — | The catalogue length of the cap of a duct end for its name: round «, L=50 мм» (НЕВАТОМ стр |
+| `hcSizeTxt` | 501 | — |  |
+| `hvacQty` | 509 | в | Ventilation quantities of the current level beyond duct length and bends: [{ grp, name, u, q, ids }] |
+| `hcUnitNear` | 590 | — | A terminal or a ducted indoor unit at the plan point p: the duct end there is a connection, not a free end |
 
 ### src/blocks/hvac/pvc-ducts.js (142 строк)
 
@@ -682,7 +682,7 @@ Links of the ventilation risers of neighbouring levels through the slab (the com
 | `rlinkPierceFor` | 386 | — | The hole in the slab of the upper level for the transition (a new one is tied to the link) |
 | `ventLinkMake` | 400 | э | Links the riser end `a` (refs { lv, id, ch?, end }) to `b` and builds the transition (shell 1) |
 | `ventLinkRemove` | 411 | э | Removes a link with everything it built (shell 1) |
-| `ventLinkAuto` | 422 | э | Links the risers that stand in line (within the tolerance in the plan) on neighbouring levels: the top of each riser of a level to the bott… (shell 1) |
+| `ventLinkAuto` | 422 | э | Links the risers that stand in line (within the tolerance in the plan) on neighbouring levels: the top of each riser of a level to the bott… (samples 1, shell 1) |
 | `ventLinksOf` | 439 | в | The link of the riser of an element on a level (any of its ends), or [] |
 | `isRiser` | 443 | — | Whether the element is a riser the links know (a shaft or a duct with a vertical end) |
 | `afterAdd(order 60)` | 447 | — | a new riser over or under a riser in line joins it at once (a transition off the axis is made only by the command) |

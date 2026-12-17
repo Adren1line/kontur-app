@@ -47,7 +47,7 @@
     }
     // the casework: the unit of HK without its lever — 134 mm under the top panel (with the lever — 165.6), the front end of the housing at the front edge of the panel
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const mk = cfg => {
       const e = cwCreate([{ a: P(500, 300), b: P(1500, 300) }], 'wardrobe', x => ((x.id = S.nextId++), S.ents.push(x), x));

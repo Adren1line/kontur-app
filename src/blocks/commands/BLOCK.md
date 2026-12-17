@@ -42,7 +42,7 @@
 | `mkGrip` | `src/blocks/commands/commands.js` | shell (1) |
 | `mkInsert` | `src/blocks/commands/commands.js` | shell (2), io (1) |
 | `mkWall` | `src/blocks/commands/commands.js` | io (1), view3d (1) |
-| `placeOnWall` | `src/blocks/commands/commands.js` | hvac (4), furniture (3), samples (3), plumbing (2), agent (1), electrical (1), heating (1), shell (1) |
+| `placeOnWall` | `src/blocks/commands/commands.js` | hvac (4), samples (4), furniture (3), plumbing (2), agent (1), electrical (1), heating (1), shell (1) |
 | `resolveCmd` | `src/blocks/commands/commands.js` | shell (2) |
 | `selEnts` | `src/blocks/commands/commands.js` | shell (8), drafting (5), plumbing (4), view2d (1), view3d (1) |
 | `startCmd` | `src/blocks/commands/commands.js` | shell (11), drafting (4), building (2), finishes (2), views (2), electrical (1), hvac (1), io (1), network (1), plumbing (1) |

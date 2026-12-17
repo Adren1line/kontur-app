@@ -6,7 +6,7 @@ setTimeout(() => {
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
-    sample('villa');
+    sample('modern');
     changed();
     const d = S.ents.find(e => e.type === 'duct' && !e.flex);
     fieldSet(d, 'mat', PVC_MAT);

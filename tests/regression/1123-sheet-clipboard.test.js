@@ -7,7 +7,7 @@ setTimeout(() => {
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
-    sample('villa');
+    sample('modern');
     changed();
     const P_ = proj();
     P_.sheets.length = 0;

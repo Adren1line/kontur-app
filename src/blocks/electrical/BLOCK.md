@@ -30,8 +30,8 @@
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `dev` | hvac 16, samples 9, shell 8, building 3, furniture 3, routing 3, view3d 3, commands 2, view2d 2, views 2, agent 1, finishes 1, model 1, plumbing 1 |
-| `wire` | shell 5, view2d 3, commands 1, routing 1, view3d 1, views 1 |
+| `dev` | hvac 16, samples 10, shell 8, building 3, furniture 3, routing 3, view3d 3, commands 2, view2d 2, views 2, agent 1, finishes 1, model 1, plumbing 1 |
+| `wire` | shell 5, view2d 3, commands 1, routing 1, samples 1, view3d 1, views 1 |
 | `track` | model 1 |
 | `tmod` | — |
 | `lcalc` | — |
@@ -55,11 +55,11 @@
 | `drawCeilLightsOverlay` | `src/blocks/electrical/ceiling-lights.js` | building (1) |
 | `spotHits` | `src/blocks/electrical/ceiling-lights.js` | samples (1) |
 | `nearestWallFace` | `src/blocks/electrical/dev-host.js` | finishes (2), commands (1) |
-| `defBlk` | `src/blocks/electrical/device-series.js` | samples (3), shell (2), commands (1), plumbing (1), view3d (1) |
+| `defBlk` | `src/blocks/electrical/device-series.js` | samples (4), shell (2), commands (1), plumbing (1), view3d (1) |
 | `SER_OWN` | `src/blocks/electrical/device-series.js` | shell (2) |
 | `shade` | `src/blocks/electrical/device-series.js` | building (1) |
 | `blkPanel` | `src/blocks/electrical/devices.js` | shell (1) |
-| `DEF_MODS` | `src/blocks/electrical/devices.js` | samples (3), commands (1), plumbing (1), shell (1), view3d (1) |
+| `DEF_MODS` | `src/blocks/electrical/devices.js` | samples (4), commands (1), plumbing (1), shell (1), view3d (1) |
 | `drawBlkPosts` | `src/blocks/electrical/devices.js` | view2d (1) |
 | `keyName` | `src/blocks/electrical/devices.js` | shell (1) |
 | `MOD2K` | `src/blocks/electrical/devices.js` | view2d (1) |
@@ -70,14 +70,14 @@
 | `elecColorBySet` | `src/blocks/electrical/elec-api.js` | shell (1) |
 | `elecConduitClipsSet` | `src/blocks/electrical/elec-api.js` | shell (1) |
 | `elecCoverSet` | `src/blocks/electrical/elec-api.js` | shell (1) |
-| `elecCurSet` | `src/blocks/electrical/elec-api.js` | samples (1) |
+| `elecCurSet` | `src/blocks/electrical/elec-api.js` | samples (2) |
 | `elecDefMethodSet` | `src/blocks/electrical/elec-api.js` | shell (1) |
-| `elecGroupsSet` | `src/blocks/electrical/elec-api.js` | samples (1), shell (1) |
+| `elecGroupsSet` | `src/blocks/electrical/elec-api.js` | samples (2), shell (1) |
 | `elecGroupWireColor` | `src/blocks/electrical/elec-api.js` | shell (1) |
 | `elecJointsSet` | `src/blocks/electrical/elec-api.js` | shell (1) |
 | `elecReserveSet` | `src/blocks/electrical/elec-api.js` | shell (1) |
 | `elecSet` | `src/blocks/electrical/elec-api.js` | samples (1) |
-| `elecSockMethodSet` | `src/blocks/electrical/elec-api.js` | samples (1), shell (1) |
+| `elecSockMethodSet` | `src/blocks/electrical/elec-api.js` | samples (2), shell (1) |
 | `furnSocketW` | `src/blocks/electrical/furn-load.js` | shell (1) |
 | `initJunctionBoxes` | `src/blocks/electrical/junction-boxes.js` | shell (1) |
 | `jbAll` | `src/blocks/electrical/junction-boxes.js` | shell (1) |
@@ -87,7 +87,7 @@
 | `initLedPorts` | `src/blocks/electrical/led-lines.js` | shell (1) |
 | `ledCallout` | `src/blocks/electrical/led-lines.js` | shell (1) |
 | `ledFeed` | `src/blocks/electrical/led-lines.js` | shell (1) |
-| `ceilAt` | `src/blocks/electrical/lights.js` | samples (3) |
+| `ceilAt` | `src/blocks/electrical/lights.js` | samples (4) |
 | `devCfgPanel` | `src/blocks/electrical/lights.js` | shell (1) |
 | `LCD` | `src/blocks/electrical/lights.js` | view3d (1) |
 | `lightMesh` | `src/blocks/electrical/lights.js` | view3d (1) |
@@ -100,7 +100,7 @@
 | `pendIsNew` | `src/blocks/electrical/pendants.js` | — |
 | `addIES` | `src/blocks/electrical/photometry.js` | shell (1) |
 | `initPhotometry` | `src/blocks/electrical/photometry.js` | shell (1) |
-| `lcalcDefaults` | `src/blocks/electrical/photometry.js` | samples (1), shell (1) |
+| `lcalcDefaults` | `src/blocks/electrical/photometry.js` | samples (2), shell (1) |
 | `lcalcRun` | `src/blocks/electrical/photometry.js` | shell (1) |
 | `isLV` | `src/blocks/electrical/power-supplies.js` | shell (1) |
 | `psuPlan` | `src/blocks/electrical/power-supplies.js` | shell (1) |
@@ -126,8 +126,8 @@
 | `keyLabel` | `src/blocks/electrical/wiring.js` | view2d (1) |
 | `lightKeyOf` | `src/blocks/electrical/wiring.js` | shell (2) |
 | `nearestSwitch` | `src/blocks/electrical/wiring.js` | commands (1) |
-| `optimizeWiring` | `src/blocks/electrical/wiring.js` | shell (2), samples (1) |
-| `switchKeys` | `src/blocks/electrical/wiring.js` | samples (2), commands (1) |
+| `optimizeWiring` | `src/blocks/electrical/wiring.js` | samples (2), shell (2) |
+| `switchKeys` | `src/blocks/electrical/wiring.js` | samples (3), commands (1) |
 | `wireExtra` | `src/blocks/electrical/wiring.js` | routing (1) |
 | `wireKeyOptions` | `src/blocks/electrical/wiring.js` | commands (1) |
 | `wireTopo` | `src/blocks/electrical/wiring.js` | view2d (1), view3d (1) |

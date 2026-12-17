@@ -11,7 +11,7 @@
     const built = require(path.join(ROOT, 'tools', 'models.js')).buildAll();
     const ab = u => u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength);
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const k = addEnt({ type: 'kitchen', runs: [{ a: P(0, 0), b: P(3000, 0) }], cfg: kitDefaults(), mods: [], layer: ensureLayer('Мебель') });
     kitAutofill(k);

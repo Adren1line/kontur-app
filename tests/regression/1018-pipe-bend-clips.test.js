@@ -185,7 +185,7 @@
     };
     const jobsAll = () => S.ents.filter(e => e.type === 'pipe').reduce((n, e) => n + bends(e).length, 0);
     ok(spec() === jobsAll() && spec() === 6, 'the specification: ' + spec() + ' rows = ' + jobsAll() + ' clips');
-    sample('villa');
+    sample('modern');
     documentState.docVer++;
     waterGenerate();
     documentState.docVer++;

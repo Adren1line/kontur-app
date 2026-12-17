@@ -439,7 +439,9 @@ function avNet(sysId, o = {}) {
     if (!vends.length || !d) return k;
     const z = p.z != null ? +p.z : +d.z || 0;
     const v = vends.find(q => Math.hypot(q.x - p.x, q.y - p.y) < 3 && Math.abs(q.z - z) < 60);
-    return v ? k + v.k : k;
+    // the height is in the key: runs that stand one over another on an axis (a riser and the piece of a link through the
+    // slab over it) keep their far ends apart
+    return v ? k + v.k + Math.round(v.z) : k;
   };
   // tees: a duct end that lands inside another duct of the system splits that duct there
   const cuts = new Map(ducts.map(d => [d, []]));

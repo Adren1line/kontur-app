@@ -259,7 +259,12 @@ export function defaultWallTypes() {
     K('wt_c115', 'С115', 50, 'ГКЛ', 'ГКЛ'),
     K('wt_c116', 'С116', 50, 'ГКЛ', 'ГКЛ'),
     K('wt_c623', 'С623', 27, 'ГКЛ', 'ГКЛ', false),
-    K('wt_c631', 'С631', 0, 'ГКЛ', 'ГКЛ', false)
+    K('wt_c631', 'С631', 0, 'ГКЛ', 'ГКЛ', false),
+    // the outer wall of a house: the masonry inside, the insulation outside (the first layer is on the left of a → b)
+    L('wt_gb300i', 'Газобетон D500 300 + минеральная вата 100', [
+      ['Газобетон D500', 300],
+      ['Минеральная вата', 100]
+    ])
   ];
 }
 export const typeOf = w => S.wtypes.find(t => t.id === w.wt) || null;

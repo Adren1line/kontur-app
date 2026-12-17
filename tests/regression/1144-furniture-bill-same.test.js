@@ -10,7 +10,7 @@
     const built = require(path.join(ROOT, 'tools', 'models.js')).buildAll();
     const ab = u => u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength);
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const w = cwCreate([{ a: P(0, 300), b: P(2300, 300) }], 'wardrobe', x => ((x.id = S.nextId++), S.ents.push(x), x));
     const t = cwCreate([{ a: P(0, 900), b: P(1200, 900) }], 'tumba', x => ((x.id = S.nextId++), S.ents.push(x), x));

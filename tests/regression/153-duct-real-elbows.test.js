@@ -6,7 +6,7 @@ setTimeout(() => {
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
-    sample('villa');
+    sample('modern');
     changed();
     const pvc = { type: 'duct', mat: PVC_MAT },
       galv = { type: 'duct', mat: 'Оцинкованная сталь' };

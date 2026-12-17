@@ -5,7 +5,7 @@ setTimeout(() => {
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
-    sample('villa');
+    sample('modern');
     changed();
     const runs = [{ a: P(500, 300), b: P(2100, 300) }];
     const mk = pr => {

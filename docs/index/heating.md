@@ -27,7 +27,7 @@ Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / 
 | `heatCfg` | 63 | э | (hvac 1) |
 | `roomTin` | 77 | — | Room temperature by its name (ГОСТ 30494 / СП 60 — допустимые значения для жилых помещений) |
 | `RADK` | 95 | в |  |
-| `radDefaults` | 104 | э | (samples 3, shell 1) |
+| `radDefaults` | 104 | э | (samples 4, shell 1) |
 | `radModel` | 127 | — | Geometry and output of a radiator / convector: { W (length along the wall), H, D, z0, Qn, dTn, n, name } |
 | `radHold` | 192 | — | The typed bottom of a heater held inside its place: the top of the heater not above the top of the wall it hangs on (the slab over it), the… |
 | `radQ` | 197 | — | Output at the project temperatures and the room temperature |
@@ -60,7 +60,7 @@ Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / 
 | `radPorts` | 1067 | — | Connection points T1 / T2 of the radiator in the plan format of the pipe command: [{ k, n, s, d, p, z, dir, inst, port }] |
 | `radDrawPorts` | 1089 | — | Plan marks of the connection points T1 (red) and T2 (blue) of a radiator |
 | `XT.rad` | 1102 | — |  |
-| `radFit` | 1392 | э | Sizes the device to cover the heat loss of its room minus the other sources (devices in the room share it) (samples 3) |
+| `radFit` | 1392 | э | Sizes the device to cover the heat loss of its room minus the other sources (devices in the room share it) (samples 4) |
 | `radChecks` | 1410 | — |  |
 | `mkRad` | 1449 | — |  |
 | `defineTools: rad` | 1500 | — | Радиатор / конвектор |

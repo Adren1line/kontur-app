@@ -55,7 +55,7 @@
       return o;
     };
     // an old project: models not loaded yet — the wardrobe builds, no Blum parts, no errors
-    sample('villa');
+    sample('modern');
     const runs = [{ a: P(500, 300), b: P(2100, 300) }];
     const arr = [];
     const e = cwCreate(runs, 'wardrobe', x => (arr.push(x), (x.id = S.nextId++), S.ents.push(x), x));

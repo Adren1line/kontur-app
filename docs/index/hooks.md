@@ -54,7 +54,7 @@
 | `docDefaults.elec` | defaultElec (src/blocks/routing/engineering-data.js:146) | src/blocks/routing/engineering-data.js:315 | routing |
 | `docDefaults.profiles` | defaultProfiles (src/blocks/building/walls/profiles.js:32) | src/blocks/building/walls/profiles.js:186 | building |
 | `docDefaults.vent` | defaultVent (src/blocks/routing/engineering-data.js:159) | src/blocks/routing/engineering-data.js:316 | routing |
-| `docDefaults.wtypes` | defaultWallTypes (src/blocks/building/walls/wall-types.js:217) | src/blocks/building/walls/wall-types.js:412 | building |
+| `docDefaults.wtypes` | defaultWallTypes (src/blocks/building/walls/wall-types.js:217) | src/blocks/building/walls/wall-types.js:417 | building |
 
 ## uiHooks
 
@@ -162,14 +162,14 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 10 | (встроена) | src/blocks/building/walls/wall-types.js:414 | building |
+| 10 | (встроена) | src/blocks/building/walls/wall-types.js:419 | building |
 | 20 | (встроена) | src/blocks/finishes/moldings.js:997 | finishes |
 | 30 | (встроена) | src/blocks/building/openings/doors.js:507 | building |
 | 31 | (встроена) | src/blocks/building/openings/windows.js:246 | building |
 | 35 | (встроена) | src/blocks/drafting/text-styles.js:14 | drafting |
 | 40 | (встроена) | src/app/migrate.js:25 | model |
 | 41 | (встроена) | src/blocks/electrical/wiring.js:754 | electrical |
-| 50 | (встроена) | src/blocks/hvac/air-calc.js:1254 | hvac |
+| 50 | (встроена) | src/blocks/hvac/air-calc.js:1256 | hvac |
 | 55 | (встроена) | src/blocks/plumbing/pipes.js:103 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:262 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:416 | plumbing |

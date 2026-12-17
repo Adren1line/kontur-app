@@ -8,7 +8,7 @@ setTimeout(() => {
     };
     ok(resolveCmd('подсветка') === 'flowhl' && resolveCmd('ПОДСВЕТКА') === 'flowhl' && resolveCmd('flowhl') === 'flowhl', 'the command ПОДСВЕТКА and its aliases');
     ok(resolveCmd('течение') === 'flow', 'the command ТЕЧЕНИЕ stays');
-    sample('villa');
+    sample('modern');
     changed();
     const saved = [];
     const store = global.localStorage;

@@ -7,7 +7,7 @@
     };
     const eq = (a, b, m) => ok(a === b, `${m}: ${a} vs ${b}`);
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     // --- the name of the row in the casework and in the cabinet module (the old name is gone)
     const w = cwCreate([{ a: P(500, 300), b: P(2900, 300) }], 'wardrobe', x => ((x.id = S.nextId++), S.ents.push(x), x));

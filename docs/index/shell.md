@@ -777,7 +777,7 @@ Split-button tool groups and repeat of the last tool
 | `LASTRUN` | 201 | в | repeat the last tool with the same settings (Space / Enter on an empty command line) |
 | `noteRun` | 215 | э | (commands 1) |
 
-### src/ui/toolbar.js (360 строк)
+### src/ui/toolbar.js (363 строк)
 
 Toolbar: icons, buttons, snap popup
 

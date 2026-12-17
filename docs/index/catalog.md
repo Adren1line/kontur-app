@@ -8,7 +8,7 @@ Asset store (IndexedDB) for imported 3D models and thumbnails, built-in procedur
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ASSETS` | 10 | э | asset store (shell 8, io 5, samples 3, view2d 2, commands 1, model 1, routing 1, view3d 1) |
+| `ASSETS` | 10 | э | asset store (shell 8, io 5, samples 4, view2d 2, commands 1, model 1, routing 1, view3d 1) |
 | `idb` | 11 | э | (io 3, shell 3, model 1) |
 | `hex2rgb` | 74 | э | (building 2, geometry 2, view3d 2, electrical 1, finishes 1, io 1, plumbing 1, shell 1, view2d 1, views 1) |
 | `assetGeomInfo` | 78 | э | (io 1, shell 1) |

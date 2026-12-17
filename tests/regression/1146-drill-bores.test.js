@@ -75,7 +75,7 @@
     }
     // --- the bores of a unit are the holes of the drilling
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const w = cwCreate([{ a: P(500, 300), b: P(2900, 300) }], 'wardrobe', x => ((x.id = S.nextId++), S.ents.push(x), x));
     w.cfg.shelfFix = 'cam';

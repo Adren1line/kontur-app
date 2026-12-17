@@ -38,7 +38,7 @@
     ok(!hwRunnerModel(), 'not loaded: no model');
     // --- 2. casework: before the load nothing, after — runners by the parts
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const mk = (kind, b, cfg) => {
       const e = cwCreate([{ a: P(0, 300), b: P(b, 300) }], kind, x => ((x.id = S.nextId++), S.ents.push(x), x));

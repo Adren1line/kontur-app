@@ -5,7 +5,7 @@ setTimeout(() => {
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
-    sample('villa');
+    sample('modern');
     changed();
     validate();
     // lazy defaults (light fittings get theirs on the first frame) settle once

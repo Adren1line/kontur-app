@@ -36,7 +36,7 @@
       'no static markup of the windows at start'
     );
     await pg.evaluate(() => {
-      window.__kontur.sample('villa');
+      window.__kontur.sample('modern');
       window.__kontur.changed();
     });
     await pg.waitForTimeout(800);

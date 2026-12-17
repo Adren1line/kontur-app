@@ -49,7 +49,7 @@ Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling,
 | `crFix` | 130 | — | Fasteners: ceiling — every ≤ 500 mm, wall brackets — every ≤ 1200 mm (one bracket carries all rows) |
 | `crCaption` | 143 | — | The caption of a curtain rod on the plan (text, screen point, angle, font), or null when the rod is too short on the screen: the draw and t… |
 | `XT.curtain` | 158 | — |  |
-| `curtainAtWindow` | 730 | э | A curtain rail over the window near p (overhang ext on each side), or null (samples 2) |
+| `curtainAtWindow` | 730 | э | A curtain rail over the window near p (overhang ext on each side), or null (samples 3) |
 | `mkCurtain` | 766 | — |  |
 | `defineTools: curtain` | 829 | — | Карниз для штор: в нише, в натяжном потолке, потолочный, настенный, электро |
 
@@ -237,7 +237,7 @@ Mirror generator: shapes, frames, lighting, heating, mounting
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `MRPRE` | 44 | э | (samples 2) |
+| `MRPRE` | 44 | э | (samples 3) |
 | `mirrorOutline` | 94 | — |  |
 | `mirrorFrame` | 148 | — |  |
 | `mirrorPerim` | 151 | — |  |

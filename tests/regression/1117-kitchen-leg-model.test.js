@@ -40,7 +40,7 @@
       return { n: cells.length, zmin, zmax, nz };
     };
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const mkKit = () => {
       const k = addEnt({
@@ -85,7 +85,7 @@
       ok(r.n === expect, 'same number of legs at ' + h);
     }
     // --- 4. the casework on legs: the rack / chest of drawers on legs
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const arr = [];
     const t = cwCreate([{ a: P(500, 300), b: P(1500, 300) }], 'tumba', x => (arr.push(x), (x.id = S.nextId++), S.ents.push(x), x));

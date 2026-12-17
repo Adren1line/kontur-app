@@ -11,7 +11,7 @@
     const built = require(path.join(ROOT, 'tools', 'models.js')).buildAll();
     const ab = u => u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength);
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const w = cwCreate([{ a: P(500, 300), b: P(2900, 300) }], 'wardrobe', x => ((x.id = S.nextId++), S.ents.push(x), x));
     ok(!('shelfFix' in w.cfg), 'a new product has no shelfFix key (the default is the pins)');

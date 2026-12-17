@@ -58,7 +58,7 @@
     ok(hwHingeBlocks([], [[16, 250, 1400, 700, 300, 1450]], 'L', 16, 560, 0).length === 0, 'a rod in the middle of the depth is far from the plate');
     ok(hwHingeBlocks([], [[16, 480, 1400, 700, 531, 1451]], 'L', 16, 560, 0).length === 1, 'a rod in front is an obstacle');
     // --- 2. the wardrobe: a hinge at 1688 above the door bottom stood on the fixed shelf (1665…1681)
-    sample('villa');
+    sample('modern');
     const arr = [];
     const mk = () => cwCreate([{ a: P(500, 300), b: P(2100, 300) }], 'wardrobe', x => (arr.push(x), (x.id = S.nextId++), S.ents.push(x), x));
     const e = mk();

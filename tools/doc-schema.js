@@ -1,4 +1,4 @@
-// Generates src/core/doc-schema.js: the document paths that hold numbers in the demo projects (house, villa, flat and the
+// Generates src/core/doc-schema.js: the document paths that hold numbers in the demo projects (house, villa, flat, modern and the
 // legacy test fixture). The sanitizer of a project read from outside (core/doc-sanitize.js) turns a non-number at such a
 // path into a number or drops the field, so text in a number field never reaches the interface.
 // A path: 'E<type>.cfg.alu.gap' for an element field, 'x.proj.sheets[].id' for the rest; array items are '[]', keys made
@@ -17,7 +17,7 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js'))) fs.copyFileS
 const head = "require('./env.js');const M3=require('./mock3full.js');const uni=global.document.querySelector('THREE');global.THREE=new Proxy({},{get(t,k){return M3[k]||uni[k]}});\n";
 const dump = path.join(out, 'doc-schema.json');
 const snip = `window.__legacySample=false;const outs=[];
-for (const k of ['house','villa','flat']) { sample(k); try{changed()}catch(e){} outs.push(JSON.parse(snapshot())); }
+for (const k of ['house','villa','flat','modern']) { sample(k); try{changed()}catch(e){} outs.push(JSON.parse(snapshot())); }
 window.__legacySample=true; sample(); outs.push(JSON.parse(snapshot()));
 require('fs').writeFileSync(${JSON.stringify(dump)}, JSON.stringify(outs));`;
 const run = path.join(out, 'doc-schema.run.js');

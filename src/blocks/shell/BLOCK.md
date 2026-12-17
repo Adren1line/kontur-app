@@ -163,12 +163,12 @@
 | `src/ui/text-styles-dialog.js` | 264 | The window «Стили текста и размеров» (Настройки → Текст и размеры; also from the sheet menu and the panel of the dimension): the default style of new texts (S.… |
 | `src/ui/theme.js` | 308 | UI settings and themes |
 | `src/ui/tool-groups.js` | 225 | Split-button tool groups and repeat of the last tool |
-| `src/ui/toolbar.js` | 360 | Toolbar: icons, buttons, snap popup |
+| `src/ui/toolbar.js` | 363 | Toolbar: icons, buttons, snap popup |
 | `src/ui/vault-ui.js` | 237 | The windows of the vault (core/vault.js): the password question at start, the password of an encrypted file, «Защита паролем» — set, change or remove the proje… |
 | `src/ui/wall-types-dialog.js` | 781 | Wall types dialog |
 | `src/ui/workspaces.js` | 538 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 44 модулей, 17264 строк.
+Итого: 44 модулей, 17267 строк.
 <!-- auto:end -->
 
 ## Инварианты

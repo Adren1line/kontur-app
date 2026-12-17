@@ -328,7 +328,7 @@ setTimeout(() => {
       ok(inBodies(effRings(z)) < 0.002, op + ': island walls are free');
     }
     // 12. the demo projects: every zone of the flat and the villa is free of bodies, no stale outline
-    for (const nm of ['flat', 'villa']) {
+    for (const nm of ['flat', 'villa', 'modern']) {
       sample(nm); changed();
       for (const z of S.ents.filter(e => e.type === 'floorz')) {
         const f = inBodies(effRings(z));

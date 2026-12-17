@@ -30,7 +30,7 @@
     await pg.goto('file://' + html);
     await pg.waitForFunction(() => window.__kontur && window.__kontur.sample, null, { timeout: 60000 });
     await pg.evaluate(() => {
-      window.__kontur.sample('villa');
+      window.__kontur.sample('modern');
       window.__kontur.changed();
     });
     await pg.waitForTimeout(800);

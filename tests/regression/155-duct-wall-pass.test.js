@@ -6,7 +6,7 @@ setTimeout(() => {
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
-    sample('villa');
+    sample('modern');
     changed();
     const walls = S.ents.filter(e => e.type === 'wall');
     const core = walls.find(w => wallPassKind(w) === 'core');

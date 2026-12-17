@@ -24,7 +24,7 @@
         ok(q[0] === 5 && Math.abs(q[1] - 10) < 1e-9 && Math.abs(q[2] - 1700) < 1e-9, 'closed = identity ' + k);
       }
     // ---- the casework: the end of the animation, the middle and the static open picture
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const mk = cfg => {
       const e = cwCreate([{ a: P(0, 300), b: P(900, 300) }], 'wardrobe', x => ((x.id = S.nextId++), S.ents.push(x), x));

@@ -6,7 +6,7 @@ setTimeout(() => {
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
-    sample('villa');
+    sample('modern');
     const w = S.ents.filter(e => e.type === 'wall').find(e => wallInfo(e).ops.length && wallInfo(e).L > 3000);
     ok(w, 'a wall with an opening');
     const Z = x =>

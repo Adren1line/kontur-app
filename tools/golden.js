@@ -1,12 +1,19 @@
 // Golden snapshots: the specification table and the checks (issues) of every demo project.
-// usage: node tools/golden.js [--update]   compares with tests/golden/<sample>.json (exit 1 on a difference); --update rewrites them.
+// usage: node tools/golden.js [--update] [--samples modern,villa] [--dir <folder>]
+//   compares with tests/golden/<sample>.json (exit 1 on a difference); --update rewrites them. --samples — only these demo projects
+//   (any kind of sample(), e.g. the new house `modern` whose goldens are not in the repository yet), --dir — the folder of the golden
+//   files instead of tests/golden (to look at new goldens without writing them into the repository).
 // The project is built by sample(kind) inside the same harness as tools/test.js (dist/app.js + tests/env.js), the
 // specification is read from the rendered #spec table (the only place where all rows are assembled), the issues from validate().
 // Normalised: rows and issues sorted, numbers rounded to 3 decimals, element ids and plan points dropped (ids shift with any
 // change of the build order; what matters is the name, quantity, unit and the text of the issue).
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
-const root = path.join(__dirname, '..'), dir = path.join(root, 'tests'), gdir = path.join(dir, 'golden');
-const SAMPLES = { house: 'house', flat: 'flat', villa: 'villa' };
+const argOf = k => { const i = process.argv.indexOf('--' + k); return i < 0 ? '' : process.argv[i + 1] || ''; };
+const root = path.join(__dirname, '..'), dir = path.join(root, 'tests'), gdir = argOf('dir') ? path.resolve(argOf('dir')) : path.join(dir, 'golden');
+const SAMPLES = argOf('samples') ? Object.fromEntries(argOf('samples').split(',').map(k => [k, k])) : { house: 'house', flat: 'flat', villa: 'villa', modern: 'modern' };
+// samples whose issues are taken from every level (the issue of a level other than the first is prefixed with its name); the older
+// goldens keep the issues of the open level only
+const ALL_LEVELS = ['modern'];
 const update = process.argv.includes('--update');
 
 function snapshotRaw() {
@@ -17,7 +24,8 @@ function snapshotRaw() {
   const probe = `setTimeout(()=>{try{window.__legacySample=false;const R={};
     for(const [name,kind] of Object.entries(${JSON.stringify(SAMPLES)})){
       sample(kind);documentState.docVer++;renderSpec();const html=$('#spec').innerHTML;
-      const iss=validate().map(i=>({lvl:i.lvl,msg:i.msg}));
+      let iss=validate().map(i=>({lvl:i.lvl,msg:i.msg}));
+      if(${JSON.stringify(ALL_LEVELS)}.includes(kind)){const L=LV(),c=L.cur;for(const lv of L.list.filter(l=>l.id!==c)){switchLevel(lv.id,true);documentState.docVer++;iss=iss.concat(validate().map(i=>({lvl:i.lvl,msg:lv.n+' · '+i.msg})))}switchLevel(c,true);documentState.docVer++}
       R[name]={html,iss}}
     console.log('@@GOLDEN@@'+JSON.stringify(R)+'@@END@@')}catch(err){console.log('ERR',err.stack)}},150);`;
   const out = path.join(dir, 'out'); fs.mkdirSync(out, { recursive: true });

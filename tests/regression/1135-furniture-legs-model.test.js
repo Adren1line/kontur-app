@@ -27,7 +27,7 @@
       return { n: cells.length, zmin, zmax, nz, cells };
     };
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const mk = (kind, b) => cwCreate([{ a: P(500, 300), b: P(b, 300) }], kind, x => ((x.id = S.nextId++), S.ents.push(x), x));
     const w = mk('wardrobe', 2900);

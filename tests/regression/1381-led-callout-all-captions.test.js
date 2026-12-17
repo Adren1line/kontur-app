@@ -11,7 +11,7 @@
     const ov = (a, b) => !(a.x1 < b.x0 || b.x1 < a.x0 || a.y1 < b.y0 || b.y1 < a.y0);
     for (const t of ['wire', 'pipe', 'ceil', 'curtain', 'molding', 'dim', 'note', 'sect'])
       ok(typeof XT[t].labelBox === 'function', 'the type ' + t + ' has the hook labelBox');
-    for (const name of ['villa', 'house', 'studio']) {
+    for (const name of ['villa', 'modern', 'house', 'studio']) {
       sample(name);
       for (const l of S.layers) l.on = true;
       view.k = 0.12;

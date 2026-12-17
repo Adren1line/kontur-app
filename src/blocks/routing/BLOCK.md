@@ -42,7 +42,7 @@ floor-outlets.js: напольные выходы — электрические
 | `devAt` | `src/blocks/routing/engineering-data.js` | agent (1), commands (1) |
 | `devCenter` | `src/blocks/routing/engineering-data.js` | electrical (1) |
 | `devF` | `src/blocks/routing/engineering-data.js` | plumbing (6), building (2), furniture (2), hvac (2), electrical (1), shell (1), view2d (1), view3d (1) |
-| `DEVK` | `src/blocks/routing/engineering-data.js` | electrical (19), hvac (9), samples (3), shell (3), agent (2), building (2), furniture (2), network (2), plumbing (2), commands (1), view2d (1), view3d (1) |
+| `DEVK` | `src/blocks/routing/engineering-data.js` | electrical (19), hvac (9), samples (4), shell (3), agent (2), building (2), furniture (2), network (2), plumbing (2), commands (1), view2d (1), view3d (1) |
 | `devR` | `src/blocks/routing/engineering-data.js` | electrical (1), view2d (1) |
 | `devS` | `src/blocks/routing/engineering-data.js` | plumbing (4), hvac (2), building (1), shell (1), view2d (1) |
 | `DUCT_INS` | `src/blocks/routing/engineering-data.js` | hvac (1) |
@@ -55,7 +55,7 @@ floor-outlets.js: напольные выходы — электрические
 | `ductVel` | `src/blocks/routing/engineering-data.js` | hvac (1), shell (1) |
 | `ductW` | `src/blocks/routing/engineering-data.js` | hvac (4), view2d (1), view3d (1) |
 | `ensureGroup` | `src/blocks/routing/engineering-data.js` | shell (2), commands (1) |
-| `FAMS` | `src/blocks/routing/engineering-data.js` | samples (3), hvac (2), agent (1), commands (1), electrical (1), plumbing (1), shell (1) |
+| `FAMS` | `src/blocks/routing/engineering-data.js` | samples (4), hvac (2), agent (1), commands (1), electrical (1), plumbing (1), shell (1) |
 | `flowHooks` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `GPAL` | `src/blocks/routing/engineering-data.js` | shell (1) |
 | `groupOf` | `src/blocks/routing/engineering-data.js` | electrical (6), commands (1), hvac (1), view2d (1) |

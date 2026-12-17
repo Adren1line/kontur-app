@@ -194,7 +194,7 @@
       ok(f4 > m5.meshes().reduce((s, m) => s + m.pos.length, 0), 'the rounded slab got two pockets');
     }
     // --- 5. the wardrobe with open doors
-    sample('villa');
+    sample('modern');
     const runs = [{ a: P(500, 300), b: P(2100, 300) }];
     const e = cwCreate(runs, 'wardrobe', x => ((x.id = S.nextId++), S.ents.push(x), x));
     delete e.cfg.drawer;

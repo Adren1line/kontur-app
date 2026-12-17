@@ -170,7 +170,7 @@
     ok(jobsOf(mp).length === 0 || [...sl2].every(a => a.startsWith('734')), 'multilayer: sleeves 734xxx only');
     // --- 6. the villa: euro cones on manifold ports, wall elbows at the fixtures, floor bends
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     documentState.docVer++;
     inject();
     documentState.docVer++;

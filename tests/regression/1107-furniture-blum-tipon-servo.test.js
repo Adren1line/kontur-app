@@ -28,7 +28,7 @@
     ok(/T60L7570/.test(JSON.stringify(hwTipBmPick(650))), 'NL 650 → T60L7570');
     ok(hwServoWatts() === 72, 'servo watts');
     // --- 3. rows and meshes of an old project (default config)
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const mk = (prod, cfg) => {
       const e = cwCreate([{ a: P(0, 300), b: P(1200, 300) }], prod, x => ((x.id = S.nextId++), S.ents.push(x), x));

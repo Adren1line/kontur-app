@@ -66,7 +66,7 @@
     for (const r of recs) ok(built.models.find(m => m.id === r.id).rawBuf.length < 600000, r.id + ' ≤ 0,6 MB');
     // --- the product
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const w = cwCreate([{ a: P(500, 300), b: P(2900, 300) }], 'wardrobe', x => ((x.id = S.nextId++), S.ents.push(x), x));
     const rows = () => {

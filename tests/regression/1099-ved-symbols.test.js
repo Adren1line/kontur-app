@@ -6,7 +6,7 @@
     };
     await new Promise(r => setTimeout(r, 300));
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     const SYMS = ['el-devices', 'el-lights', 'low-devices', 'equip-fixtures', 'heat-rad', 'el-cables', 'el-groups', 'water-pipes', 'sewer-pipes', 'heat-pipes', 'vent-ducts', 'fin-rooms', 'arch-openings'];
     const have = [],
       none = [];

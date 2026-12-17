@@ -42,7 +42,7 @@
     ok(avFrontKg({ x0: 0, x1: 1000, z0: 0, z1: 500, ft: { kg: 11.5 } }) === 5.75, 'FG = area × kg/m²');
     // ---- the casework: antresol with the lift
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const mk = (b, cfg) => {
       const e = cwCreate([{ a: P(500, 300), b: P(b, 300) }], 'wardrobe', x => ((x.id = S.nextId++), S.ents.push(x), x));

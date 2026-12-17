@@ -120,7 +120,7 @@ Wiring-device series (Schneider AtlasDesign / ArtGallery / flush): palettes, fra
 | `blkNorm` | 58 | в |  |
 | `framePal` | 77 | в |  |
 | `mechHex` | 85 | в |  |
-| `defBlk` | 86 | э | (samples 3, shell 2, commands 1, plumbing 1, view3d 1) |
+| `defBlk` | 86 | э | (samples 4, shell 2, commands 1, plumbing 1, view3d 1) |
 | `blkSize` | 101 | в | frame / insert outline sizes, as in the catalogue |
 | `SERIES` | 108 | в | Wiring-device series (frames + mechanisms) |
 | `blkSeriesRows` | 111 | в | Series-dependent rows of the block panel: mechanism colour, frame material/colour, frame size |
@@ -156,7 +156,7 @@ Modular wiring devices: mechanisms, back boxes, the block panel, keys of switche
 |---|---|---|---|
 | `MODK` | 18 | э | (shell 1) |
 | `BOXK` | 37 | в |  |
-| `DEF_MODS` | 45 | э | (samples 3, commands 1, plumbing 1, shell 1, view3d 1) |
+| `DEF_MODS` | 45 | э | (samples 4, commands 1, plumbing 1, shell 1, view3d 1) |
 | `boxType` | 60 | в |  |
 | `blkPanel` | 72 | э | (shell 1) |
 | `onBlockFieldSet` | 138 | в | Called by the property forms after a `blk.*` field of a socket/switch block was edited |
@@ -204,8 +204,8 @@ Writes into the key S.elec that the block `electrical` owns, as functions: other
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `elecSet` | 10 | э | S.elec = o: assigns this very object (samples 1) |
-| `elecGroupsSet` | 14 | э | S.elec.groups = arr: assigns this very array (samples 1, shell 1) |
-| `elecCurSet` | 18 | э | S.elec.cur = n: the current group (samples 1) |
+| `elecGroupsSet` | 14 | э | S.elec.groups = arr: assigns this very array (samples 2, shell 1) |
+| `elecCurSet` | 18 | э | S.elec.cur = n: the current group (samples 2) |
 | `elecReserveSet` | 22 | э | S.elec.reserve = v (shell 1) |
 | `elecJointsSet` | 26 | э | S.elec.joints = v (shell 1) |
 | `elecColorBySet` | 30 | э | S.elec.colorBy = v (shell 1) |
@@ -213,7 +213,7 @@ Writes into the key S.elec that the block `electrical` owns, as functions: other
 | `elecWireColor` | 54 | — | Assigns the colour of one cable route (`wc`; '' — «как у группы») |
 | `elecDefMethodSet` | 59 | э | S.elec.defMethod = v (shell 1) |
 | `elecCoverSet` | 63 | э | S.elec.cover = v (shell 1) |
-| `elecSockMethodSet` | 67 | э | S.elec.sockMethod = v (samples 1, shell 1) |
+| `elecSockMethodSet` | 67 | э | S.elec.sockMethod = v (samples 2, shell 1) |
 | `elecConduitClipsSet` | 71 | э | S.elec.conduitClips = v: the snap-in holders of the conduit on (not false) / off (shell 1) |
 
 ### src/blocks/electrical/furn-load.js (58 строк)
@@ -303,7 +303,7 @@ Light fittings: kinds, parameters, 3D models, light settings panel
 | `lcOf` | 75 | в | Light options of a lamp with the defaults of its kind filled in, as a copy: reading never writes into the document (use lcEdit to change) |
 | `migrate.step(order 96)` | 81 | — | a project is opened: lamps get their light options once (viewing no longer writes them) |
 | `lcEdit` | 85 | в | The light options stored in the element (made complete, so that they can be changed in place): the only writer of e.lc |
-| `ceilAt` | 92 | э | (samples 3) |
+| `ceilAt` | 92 | э | (samples 4) |
 | `ceilKindAt` | 101 | в |  |
 | `lathe` | 106 | — | Solid of revolution about a vertical axis: prof = [[radius, z], ...] from one end to the other |
 | `globe` | 117 | — | Sphere as a lathe (opal globes, joints) |
@@ -457,7 +457,7 @@ Lighting calculation
 | `photOf` | 167 | — | Photometry of a light: { lm, cd(g, c), beam, src: 'IES'\|'default' } |
 | `sources` | 188 | — | All luminaires with position (mm), aiming axis and rotation |
 | `Edirect` | 217 | — | Direct horizontal illuminance (lx) at a point (mm) from the given sources |
-| `lcalcDefaults` | 236 | э | (samples 1, shell 1) |
+| `lcalcDefaults` | 236 | э | (samples 2, shell 1) |
 | `lcalcStep` | 246 | — | The grid pitch of a calculation zone kept within reason: not finer than 50 mm and not more than 40 000 cells over the bounding box w × h (m… |
 | `lcalcRun` | 257 | э | Calculation of a zone: grid of maintained illuminance and the statistics (shell 1) |
 | `distToPolyEdge` | 330 | — |  |
@@ -686,7 +686,7 @@ Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wa
 | `wireGroupIssues` | 47 | в | Check «the group of a cable is not the group of its consumer»: a cable of group N leads to a light / socket of group M (a hand-drawn cable… |
 | `polyDist` | 63 | — | Distance from a point to a closed polygon (0 inside) |
 | `bindLightsToKeys` | 75 | — | Gives a key to the lights that have none: the nearest switch of the same room (a switch stands in the wall, so «the same room» is a contour… |
-| `optimizeWiring` | 152 | э | Rebuilds all the wiring: lights get their switch keys, then the feed, switched lines, light chains and socket lines are drawn (shell 2, samples 1) |
+| `optimizeWiring` | 152 | э | Rebuilds all the wiring: lights get their switch keys, then the feed, switched lines, light chains and socket lines are drawn (samples 2, shell 2) |
 | `groupTree` | 280 | — | Draws the missing lines of one group from `root` (the panel, or the riser on another floor) to the devices `devs`: the shortest orthogonal… |
 | `groupDevs` | 346 | — | The consumers of group `n` of the open level that the panel feeds (a light on a switch key takes its power through the switch) |
 | `treeDist` | 352 | — | «Distance» for the tree on the open level: orthogonal length plus every wall the straight line crosses (a pass costs a hole, a sleeve and a… |
@@ -698,7 +698,7 @@ Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wa
 | `wireExtra` | 547 | э | (routing 1) |
 | `wireJointsSpec` | 555 | в |  |
 | `isSwitch` | 595 | э | (commands 1, shell 1) |
-| `switchKeys` | 607 | э | (samples 2, commands 1) |
+| `switchKeys` | 607 | э | (samples 3, commands 1) |
 | `keyLabel` | 628 | э | (view2d 1) |
 | `allKeys` | 631 | в |  |
 | `isLight` | 638 | э | (commands 1, shell 1) |

@@ -91,7 +91,7 @@
       return e;
     };
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     const drillZ = (W, G) => {
       const z = [];
       for (const [, list] of drBores(W, [0, G.yB, 0])) for (const b of list) if (b.k === 'run') z.push(b.p[2]);

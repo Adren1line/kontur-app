@@ -2581,5 +2581,14 @@
   "1445-furniture-aventos-kitchen-inside.test.js": [
     "furniture",
     "catalog"
+  ],
+  "1470-sample-modern.test.js": [
+    "samples",
+    "building",
+    "hvac"
+  ],
+  "1471-vent-riser-coaxial-net.test.js": [
+    "hvac",
+    "building"
   ]
 }

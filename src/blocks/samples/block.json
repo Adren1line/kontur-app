@@ -28,6 +28,7 @@
   ],
   "files": [
     "src/samples/house.js",
+    "src/samples/modern.js",
     "src/samples/sample.js",
     "src/samples/studio.js",
     "src/samples/villa.js"

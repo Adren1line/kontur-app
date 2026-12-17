@@ -38,7 +38,7 @@
 
 | Имя | Модуль | Используют |
 |---|---|---|
-| `acPorts` | `src/blocks/hvac/ac-lines.js` | samples (2) |
+| `acPorts` | `src/blocks/hvac/ac-lines.js` | samples (3) |
 | `avApplyNet` | `src/blocks/hvac/air-calc.js` | agent (1) |
 | `avApplyRoomFlows` | `src/blocks/hvac/air-calc.js` | agent (1) |
 | `avSeparate` | `src/blocks/hvac/air-calc.js` | agent (1) |
@@ -48,24 +48,24 @@
 | `avRoomPanel` | `src/blocks/hvac/air-panel.js` | building (1) |
 | `initAirCalc` | `src/blocks/hvac/air-panel.js` | shell (1) |
 | `openAirCalc` | `src/blocks/hvac/air-panel.js` | shell (1) |
-| `acalcDefaults` | `src/blocks/hvac/air-room.js` | samples (1) |
+| `acalcDefaults` | `src/blocks/hvac/air-room.js` | samples (2) |
 | `initAirRoom` | `src/blocks/hvac/air-room.js` | shell (1) |
 | `attachAtEnd` | `src/blocks/hvac/air-units.js` | shell (1) |
 | `ductAxisZ` | `src/blocks/hvac/air-units.js` | shell (1) |
 | `ductLen3` | `src/blocks/hvac/air-units.js` | views (1) |
 | `ductPath3` | `src/blocks/hvac/air-units.js` | view3d (1), views (1) |
-| `flexConnect` | `src/blocks/hvac/air-units.js` | samples (1), shell (1) |
+| `flexConnect` | `src/blocks/hvac/air-units.js` | samples (2), shell (1) |
 | `hvDim` | `src/blocks/hvac/air-units.js` | views (1) |
 | `hvFollow` | `src/blocks/hvac/air-units.js` | shell (1) |
 | `hvPorts` | `src/blocks/hvac/air-units.js` | shell (1) |
 | `hvShade` | `src/blocks/hvac/air-units.js` | view3d (1) |
-| `hvSpigots` | `src/blocks/hvac/air-units.js` | samples (1), shell (1) |
+| `hvSpigots` | `src/blocks/hvac/air-units.js` | samples (2), shell (1) |
 | `hvZ` | `src/blocks/hvac/air-units.js` | views (1) |
 | `insertInline` | `src/blocks/hvac/air-units.js` | samples (1), shell (1) |
-| `insertSilencer` | `src/blocks/hvac/air-units.js` | samples (1), shell (1) |
+| `insertSilencer` | `src/blocks/hvac/air-units.js` | samples (2), shell (1) |
 | `labelSystems` | `src/blocks/hvac/air-units.js` | shell (1) |
 | `spigotAt` | `src/blocks/hvac/air-units.js` | commands (1) |
-| `ventAlbum` | `src/blocks/hvac/air-units.js` | samples (1), shell (1) |
+| `ventAlbum` | `src/blocks/hvac/air-units.js` | samples (2), shell (1) |
 | `ventLabel` | `src/blocks/hvac/air-units.js` | drafting (1), views (1) |
 | `NV_TIGHT` | `src/blocks/hvac/duct-catalog.js` | shell (1) |
 | `nvTightName` | `src/blocks/hvac/duct-catalog.js` | shell (1) |
@@ -87,7 +87,7 @@
 | `ventSystemsPush` | `src/blocks/hvac/vent-api.js` | agent (1), shell (1) |
 | `ventSystemsSplice` | `src/blocks/hvac/vent-api.js` | shell (1) |
 | `ventVmaxSet` | `src/blocks/hvac/vent-api.js` | shell (1) |
-| `ventLinkAuto` | `src/blocks/hvac/vent-links.js` | shell (1) |
+| `ventLinkAuto` | `src/blocks/hvac/vent-links.js` | samples (1), shell (1) |
 | `ventLinkMake` | `src/blocks/hvac/vent-links.js` | shell (1) |
 | `ventLinkRemove` | `src/blocks/hvac/vent-links.js` | shell (1) |
 | `vsDefaults` | `src/blocks/hvac/vent-shafts.js` | shell (1) |
@@ -140,7 +140,7 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/hvac/ac-lines.js` | 697 | Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liquid / gas) in insulation, optionally with the inter-unit cable, any vertex can… |
-| `src/blocks/hvac/air-calc.js` | 1260 | Design calculations for ventilation and air conditioning (simplified engineering models): - air exchange per room by the norms (per person for living rooms, fi… |
+| `src/blocks/hvac/air-calc.js` | 1262 | Design calculations for ventilation and air conditioning (simplified engineering models): - air exchange per room by the norms (per person for living rooms, fi… |
 | `src/blocks/hvac/air-conditioners.js` | 1331 | Air conditioners: split, ducted, cassette; routes, grilles, checks |
 | `src/blocks/hvac/air-flow.js` | 249 | Aerodynamic formulas of the duct networks: section area, equivalent diameter, velocity, friction by Altshul, local loss coefficients, recommended velocities an… |
 | `src/blocks/hvac/air-panel.js` | 346 | Window «Расчёт климата»: air exchange by rooms, cooling loads and air conditioners, duct networks (flows, sections, pressure, dampers), noise, collisions, quan… |
@@ -155,7 +155,7 @@
 | `src/blocks/hvac/duct-joints.js` | 260 | Joints of a flexible duct (and the saddle of a rigid tap) with what it is joined to, so that nothing is left open: the hose slips over a spigot with an overlap… |
 | `src/blocks/hvac/duct-penetrations.js` | 160 | Where a duct passes a wall |
 | `src/blocks/hvac/duct-xt.js` | 351 | XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in the registry of element types: plan primitives with the sides of the duct, picking… |
-| `src/blocks/hvac/hvac-clash.js` | 599 | Collisions of air ducts (with insulation) with other ducts, pipes, AC lines and units, ventilation units, beams, columns, the slab, the false ceiling and walls… |
+| `src/blocks/hvac/hvac-clash.js` | 600 | Collisions of air ducts (with insulation) with other ducts, pipes, AC lines and units, ventilation units, beams, columns, the slab, the false ceiling and walls… |
 | `src/blocks/hvac/pvc-ducts.js` | 142 | Flat PVC duct system (plastic rectangular channels): channels of up to 2 m joined by connectors, horizontal and vertical elbows, adapters from rectangular to r… |
 | `src/blocks/hvac/rect-fittings.js` | 910 | Fittings of rectangular ducts as separate parts (type 'hvu', kinds rred, rrc, rjog, rbend, rtee, rcap, rflg): a rectangular reducer (concentric or one-sided),… |
 | `src/blocks/hvac/rect-parts.js` | 59 | The commands of the rectangular duct fittings (rect-fittings.js): a reducer, a rectangle–round reducer, a jog, an elbow, a tee / tap, a cap and the flange adap… |
@@ -166,7 +166,7 @@
 | `src/blocks/hvac/vent-shafts.js` | 872 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
 | `src/blocks/hvac/vent-terminals.js` | 260 | Shaped ventilation devices: round ceiling diffuser (stepped cones), ceiling and wall grilles with angled louvres, supply valve with a round grille, air handlin… |
 
-Итого: 26 модулей, 14313 строк.
+Итого: 26 модулей, 14316 строк.
 <!-- auto:end -->
 
 ## Инварианты

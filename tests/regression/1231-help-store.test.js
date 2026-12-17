@@ -8,7 +8,7 @@
     };
     await new Promise(r => setTimeout(r, 300));
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     // --- addresses
     ok(helpUrlOk('https://www.youtube.com/watch?v=abc123') && helpUrlOk('http://example.com/a b') === '', 'http / https only, no spaces');
     for (const bad of ['javascript:alert(1)', 'data:text/html,<script>', 'file:///etc/passwd', 'ftp://x.y', '//x.y', 'https://', ' ', 'vbscript:x', 'https://a.b/"onclick=1'])

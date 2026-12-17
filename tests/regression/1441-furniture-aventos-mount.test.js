@@ -120,7 +120,7 @@
     ok(avLF('hs', { KH: 600, FG: 10 }).lf === null && avLF('hk', { KH: 400, FG: null }).lf === null, 'HS (tables) and no weight — no LF');
     ok(avHint('hk', { KH: 400, FG: null }).lines.some(l => /LF не рассчитан/.test(l)), 'no weight: said so');
     // ---- the casework: the weight of the handle enters the hint and the checks
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const e = cwCreate([{ a: P(0, 300), b: P(900, 300) }], 'wardrobe', x => ((x.id = S.nextId++), S.ents.push(x), x));
     Object.assign(e.cfg, { topFill: 'ant', antH: 450, antOpen: 'lift', handle: 'bar', lift: 'hk', liftArt: '22K2300', liftHg: 0.4 });

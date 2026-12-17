@@ -10,7 +10,7 @@ Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D
 |---|---|---|---|
 | `CBK` | 69 | в | корпусная мебель: корпус из ЛДСП (боковины, крыша/дно, перегородки, полки, задняя стенка, цоколь), фасады, ящики; деталировка с размерами и… |
 | `BLUM_DR` | 80 | в |  |
-| `cbDefaults` | 85 | э | (samples 3, shell 1) |
+| `cbDefaults` | 85 | э | (samples 4, shell 1) |
 | `BLUM_NL` | 119 | в |  |
 | `hingeCount` | 124 | в | Hinges by the door height (Blum chart): up to 900 — 2, 1600 — 3, 2000 — 4, 2400 — 5. |
 | `hingesFor` | 128 | в | Hinges of a door h × w: by height and by mass (≈ 6 kg on a pair, then +1 per 4 kg) — the larger |
@@ -123,7 +123,7 @@ Case furniture generator along walls (wardrobes, sliding wardrobes, built-in nic
 | `cwRay` | 2765 | — |  |
 | `cwNiche` | 2778 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
 | `cwWallAt` | 2806 | — |  |
-| `cwCreate` | 2810 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
+| `cwCreate` | 2810 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 4, building 1, shell 1) |
 | `mkCasework` | 2821 | — |  |
 | `defineTools: casework` | 2901 | — | Корпусная мебель по стенам (генератор) |
 
@@ -386,11 +386,11 @@ Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the
 | `KM` | 70 | в | кухня: зона по стенам (прямая, Г, П), модули в отдельном конструкторе — нижние, навесные, пеналы, техника; столешница, цоколь, фартук; фурн… |
 | `kdep` | 151 | — | Depth of the worktop of a run (an island's back side has its own) |
 | `kmFS` | 153 | в | Freestanding units: own height, no carcass, the worktop stops at them |
-| `kitDefaults` | 161 | э | (samples 3, shell 1) |
+| `kitDefaults` | 161 | э | (samples 4, shell 1) |
 | `kitWallPast` | 184 | — | Is there a wall right past an end of a run (then no end panel is needed there)? |
 | `kitRuns` | 191 | — |  |
 | `kitLayout` | 212 | э | (io 1, shell 1) |
-| `kitAutofill` | 243 | э | Fills the modules of a kitchen by its runs: tall cabinet and base cabinets, the hob, the upper row; long walls are filled to the end (samples 3, shell 1) |
+| `kitAutofill` | 243 | э | Fills the modules of a kitchen by its runs: tall cabinet and base cabinets, the hob, the upper row; long walls are filled to the end (samples 4, shell 1) |
 | `kitXF` | 356 | в |  |
 | `kitHoodT` | 363 | — | Hood type of a hood module (its own or the kitchen's) |
 | `kitHobT` | 365 | — | Hob type of a module with a hob |

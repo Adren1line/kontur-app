@@ -54,7 +54,7 @@
     for (const r of recs) ok(built.models.find(m => m.id === r.id).rawBuf.length < 600000, r.id + ' ≤ 0,6 MB');
     // the number: screws in 3D = confirmat holes of the drilling = the bill of the drilling
     window.__legacySample = false;
-    sample('villa');
+    sample('modern');
     S.ents.length = 0;
     const w = cwCreate([{ a: P(500, 300), b: P(2900, 300) }], 'wardrobe', x => ((x.id = S.nextId++), S.ents.push(x), x));
     const G = cwGeom(w),
