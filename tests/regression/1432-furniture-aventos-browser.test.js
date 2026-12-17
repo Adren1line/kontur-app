@@ -58,12 +58,14 @@
                   lo[k] = Math.min(lo[k], en.pos0[i + k]);
                   hi[k] = Math.max(hi[k], en.pos0[i + k]);
                 }
-              if (hi[2] > 2100 && hi[2] - lo[2] < 400) r.push({ lo, hi });
+              if (hi[2] > 2000 && hi[2] - lo[2] < 400) r.push({ lo, hi });
             }
           return r;
         });
       const U = await unit();
-      ok(U.length > 0 && Math.abs(Math.max(...U.map(u => u.hi[2])) - 2384) < 0.6, kind + ': the unit hangs under the top panel (2384): ' + JSON.stringify(U.map(u => u.hi[2])));
+      // av4: HF — the mechanism goes down to the axis of its lever (aventos.js avMechTop), still under the top panel
+      const zU = Math.max(...U.map(u => u.hi[2]));
+      ok(U.length > 0 && (kind === 'hf' ? zU <= 2384.6 && zU > 2000 : Math.abs(zU - 2384) < 0.6), kind + ': the unit hangs under the top panel (2384): ' + JSON.stringify(U.map(u => u.hi[2])));
       ok(Math.min(...U.map(u => u.lo[0])) < 20 && Math.max(...U.map(u => u.hi[0])) > 880, kind + ': units on the outer panels of both sections');
       const cam = (yaw, pitch, dist) =>
         pg.evaluate(

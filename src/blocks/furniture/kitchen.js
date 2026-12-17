@@ -20,7 +20,7 @@ import { DEVK } from '../routing/index.js';
 import { cR, esc, openWindow, xGroups } from '../uikit/index.js';
 import { captionBox, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
-import { avBill, avChosen, avFrontLocal } from './aventos.js';
+import { avArms, avBill, avChosen, avFrontLocal, avHalves } from './aventos.js';
 import { BLUM_DR, BLUM_NL, cabParts, hingesFor } from './cabinets.js';
 import { dr3Box, dr3Cut, dr3FrontBores, dr3Handle, dr3HandleSpots, dr3Screws } from './drill-3d.js';
 import { drBores, drRows, drillUnit } from './drilling.js';
@@ -39,6 +39,7 @@ import {
   hwLegsPut,
   hwPutDrawer,
   hwPutHinges,
+  hwPutLiftArms,
   hwPutRunners,
   hwReady,
   hwRunnerModel
@@ -354,13 +355,15 @@ const kitHobT = (e, m) => (m && m.hobT) || e.cfg.hobT || 'ind';
 const KIT_NICHE = { t_fridge: 1, t_freezer: 1, t_oven: 1, t_oven2: 1, t_steam: 1, t_coffee: 1, t_wine: 1, w_mw: 1 };
 /** Appliance fronts: f.tech — not a front of the carcass (no hinges, not in the cutting list). */
 const TECH_F = { oven: 1, mw: 1, steam: 1, coffee: 1, warm: 1 };
+/** Gap between the fronts of a kitchen module, mm (kitFrontsOf; the halves of an HF flap, aventos.js avHalves). */
+const KIT_FG = 3;
 export function kitFrontsOf(e, it) {
   const c = e.cfg,
     m = it.m,
     w = +m.w,
     k = m.kind;
   if (m.parts) return [];
-  const g = 3;
+  const g = KIT_FG;
   const F = [];
   const zb = c.legs,
     zt = c.legs + c.baseH;
@@ -561,23 +564,38 @@ export function kitUnit(e, it, n) {
     U.parts.push(rail(0, 100), rail(cc.d - 100, cc.d));
   }
   // fronts and drawer boxes from the kitchen layout
-  for (const f of kitFrontsOf(e, it)) {
+  // the flap of HF top is two fronts on the middle hinges (aventos.js avHalves): two panels of the cut list
+  const frontsCut = kitFrontsOf(e, it).flatMap(f =>
+    f.kind === 'flap'
+      ? avHalves(c.lift, f.z0, f.z1, KIT_FG).map(h => ({
+          ...f,
+          z0: h.z0,
+          z1: h.z1,
+          half: h.id === 'front' ? '' : h.id
+        }))
+      : [f]
+  );
+  for (const f of frontsCut) {
     const H_ = Math.round(f.z1 - f.z0),
       W_ = Math.round(f.x1 - f.x0);
     if (f.tech) continue;
     U.parts.push({
       name:
-        f.kind === 'door'
-          ? 'Фасад распашной'
-          : f.kind === 'drawer'
-            ? 'Фасад ящика'
-            : f.kind === 'flap'
-              ? 'Фасад подъёмный'
-              : f.kind === 'dw'
-                ? 'Фасад ПММ (на петлях ПММ)'
-                : f.kind === 'glass'
-                  ? 'Дверь стеклянная (рамка)'
-                  : 'Панель глухая углового модуля',
+        f.half === 'upper'
+          ? 'Фасад подъёмный верхний (HF)'
+          : f.half === 'lower'
+            ? 'Фасад подъёмный нижний (HF)'
+            : f.kind === 'door'
+              ? 'Фасад распашной'
+              : f.kind === 'drawer'
+                ? 'Фасад ящика'
+                : f.kind === 'flap'
+                  ? 'Фасад подъёмный'
+                  : f.kind === 'dw'
+                    ? 'Фасад ПММ (на петлях ПММ)'
+                    : f.kind === 'glass'
+                      ? 'Дверь стеклянная (рамка)'
+                      : 'Панель глухая углового модуля',
       L: H_,
       W: W_,
       t: 18,
@@ -776,8 +794,25 @@ function kitMove(A, gid, f, it, xf, d, ft, nl, hg, lift = '') {
     };
   }
   if (!mv.local) {
-    if (f.kind === 'flap') mv.local = avFrontLocal(lift, { H: f.z1 - f.z0, up: f.z1 - f.z0 + 10 }, py, f.z1);
-    else if (f.kind === 'dw') mv.local = u => oaRotX(py, f.z0, -1.5 * u);
+    if (f.kind === 'flap') {
+      const dm = kitFlapDims(f, ft);
+      mv.local = avFrontLocal(lift, dm, py, f.z1, 'upper');
+      // HF: the lower front folds on the upper one (its group gid + 'B', kitUnitMeshes)
+      if (avHalves(lift, f.z0, f.z1, KIT_FG).length > 1)
+        mv.sub = [{ grp: gid + 'B', local: avFrontLocal(lift, dm, py, f.z1, 'lower') }];
+      // the levers on both side panels (hw-models.js hwPutLiftArms, as in the casework), rebuilt by steps; the closed ones — kitLiftArms in the static build
+      if (avArms(lift, 0, dm).length)
+        mv.links = {
+          grp: gid + 'L',
+          step: u => Math.round(u * 60),
+          build: u => {
+            const lb = MB(base);
+            lb.grp(gid + 'L');
+            kitLiftArms(lb, lift, dm, +it.m.w, py, f.z1, u);
+            return lb.meshes();
+          }
+        };
+    } else if (f.kind === 'dw') mv.local = u => oaRotX(py, f.z0, -1.5 * u);
     else {
       const sg = f.hinge === 'R' ? -1 : 1,
         ang = (95 * Math.PI) / 180;
@@ -785,6 +820,30 @@ function kitMove(A, gid, f, it, xf, d, ft, nl, hg, lift = '') {
     }
   }
   A.moves.push(mv);
+}
+/** Thickness of the carcass panels of a kitchen module, mm (the inner faces of the side panels: kitHingeSpec, kitLiftArms). */
+const KIT_CT = 16;
+/**
+ * Sizes of the kinematics of the lift of a kitchen flap (aventos.js AvMoveDims): the carcass of KIT_CT mm, its top half a gap of the fronts over the front.
+ * @param {object} f front (kind 'flap')
+ * @param {number} ft thickness of the front
+ */
+function kitFlapDims(f, ft) {
+  return { H: f.z1 - f.z0, T: ft, g: KIT_FG, zc: KIT_FG / 2, zu: KIT_FG / 2 - KIT_CT, KH: f.z1 - f.z0 + KIT_FG };
+}
+/**
+ * The levers of the lift of a flap of a kitchen module on both side panels (aventos.js avArms → hw-models.js hwPutLiftArms; approximation, MISSING-av4).
+ * @param {object} mb builder in the frame of the module
+ * @param {string} lift cfg.lift
+ * @param {object} dm sizes of the kinematics (aventos.js AvMoveDims)
+ * @param {number} w width of the module
+ * @param {number} py y of the outer face of the front
+ * @param {number} pz z of the top edge of the front
+ * @param {number} u progress 0…1
+ */
+function kitLiftArms(mb, lift, dm, w, py, pz, u) {
+  const arms = avArms(lift, u, dm);
+  if (arms.length) for (const sd of ['L', 'R']) hwPutLiftArms(mb, arms, sd, sd === 'L' ? KIT_CT : w - KIT_CT, py, pz);
 }
 /**
  * CLIP hinges of a kitchen door from the Blum models (fh6), the same places as the corpus (hwHingeZs by hingesFor): the cup into `F` (rides with the door,
@@ -1091,7 +1150,16 @@ export function kitBuild(e, mb, o) {
         kitCupPockets(F, f, w, d, true);
         const fb = dr3FrontBores(FB(it, c.wallZ), f, 0, c.wallZ);
         dr3Cut(F, fb);
-        kitFrontPanel(F, f, d, ft, c.fcol, c.fstyle);
+        // HF top: two fronts, the lower one in the group gid + 'B' with its part of the motion (kitMove), the handle (at the bottom of a wall unit) on it
+        const hv = f.kind === 'flap' ? avHalves(c.lift, f.z0, f.z1, KIT_FG) : [f];
+        hv.forEach((h, i) => {
+          if (i) F.grp(gid && gid + 'B');
+          kitFrontPanel(F, { ...f, z0: h.z0, z1: h.z1 }, d, ft, c.fcol, c.fstyle);
+        });
+        if (hv.length > 1) {
+          const sp = dr3HandleSpots(fb);
+          F.grp((sp.length ? sp[0][1] : f.z0 + 50) < hv[1].z1 ? gid && gid + 'B' : gid);
+        }
         dr3Cut(F, null);
         F.pockets(null);
         if (hk) {
@@ -1108,6 +1176,13 @@ export function kitBuild(e, mb, o) {
           F.grp('');
         }
         if (gid) kitMove(A, gid, f, it, xf, d, ft, 0, hg, c.lift);
+        if (f.kind === 'flap') {
+          // the levers of the lift: closed in the static build (the animation rebuilds them: kitMove)
+          const dm = kitFlapDims(f, ft);
+          F.grp(gid && gid + 'L');
+          kitLiftArms(F, c.lift, dm, w, d + ft, f.z1, 0);
+          F.grp('');
+        }
       }
     }
   }

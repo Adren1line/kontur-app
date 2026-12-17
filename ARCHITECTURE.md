@@ -1131,6 +1131,11 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.232 — AVENTOS по схемам каталога
+
+- av3: `avHalves` — HF из двух половин (раскрой, 3D, окно шкафа), тест 1434; данные каталога по рычагам — база знаний (av3).
+- av4: `AV_GEO` (приближения по видам сбоку каталога, стр. 19, 28, 40, 46, 52, 61, 68), `avKin` / `avArms`, `hwPutLiftArms`, `mv.links`, `avMechTop`; ручка подъёмного фасада у нижней кромки (`cwHandleMesh`). Тест 1435, обновлены 1432–1434. База знаний «Blum — AVENTOS, виды сбоку каталога и кинематика рычагов (av4)».
+
 ## v59.231 — подъёмный фасад открывается наружу
 
 - Причина: `oaRotX(…, -1.2*u)` в `casework.js` и `kitMove` (`kitchen.js`) вращал фасад внутрь. Теперь `AV_KINDS[вид].move(t)` / `avMove` / `avFrontLocal` (`aventos.js`) — одна функция хода для анимации и статичной позы (`cwFlapLocal`). Тест 1433.

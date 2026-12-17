@@ -1,6 +1,6 @@
-// av2: the motion of the top flap by the kind of the AVENTOS lift (aventos.js avMove, one function per kind; casework cwFlapLocal): the front goes out and up,
-// never into the cabinet. HK / HK-S / HK-XS / HKi — a turn about the top edge by OW (107° / 105°); HS — up and over with the lower edge out; HL — straight up over the
-// cabinet; HF — two halves (the upper turns by OW2 116°, the lower folds on it). No lift ('' / «нет») — as HK (it opened INTO the cabinet before). At the end of the animation
+// av2, av4: the motion of the top flap by the kind of the AVENTOS lift (aventos.js avMove, one function per kind; casework cwFlapLocal): the front goes out and up,
+// never into the cabinet. HK / HK-S / HK-XS / HKi — a turn about the top edge by OW (107° / 105°); HS — up and over with the lower edge out; HL — a parallelogram
+// (a / b / c of the catalogue); HF — two halves (the upper turns by OW2 116°, the lower hangs from the fold under it) — av4: the kinematics of the levers (aventos.js avKin). No lift ('' / «нет») — as HK (it opened INTO the cabinet before). At the end of the animation
 // the picture = the static open picture; the moves of the lever and the mechanism will follow avMove (the same function).
 (async () => {
   try {
@@ -62,18 +62,23 @@
       const E1 = ext(at(1)),
         Em = ext(at(0.5));
       if (k === 'hl') {
+        // av4: a parallelogram (catalogue p. 46, lever 22L3800 for KH 390–540): out by a = 176 and up by b = 425 at the end, out by c = 245 at the most
         near(E1.s1 - E1.s0, E0.s1 - E0.s0, 0.5, 'HL: parallel, the same thickness');
-        near(E1.s0, 0, 0.5, 'HL: straight up (no shift out)');
-        ok(E1.z0 >= G.zt - 0.5, 'HL: the lower edge over the cabinet: ' + E1.z0);
-        near(Em.z0 - E0.z0, (E1.z0 - E0.z0) / 2, 0.5, 'HL: the middle is half the way');
+        near(E1.s0 - E0.s0, 176, 1, 'HL: out by a at the end');
+        near(E1.z0 - E0.z0, 425, 1, 'HL: up by b');
+        let cm = 0;
+        for (let i = 0; i <= 40; i++) cm = Math.max(cm, ext(at(i / 40)).s0 - E0.s0);
+        near(cm, 245, 2, 'HL: out by c at the most');
       } else if (k === 'hs') {
-        ok(E1.z0 >= G.zt - 0.5 && E1.s1 > E0.s1, 'HS: over the cabinet and out: ' + JSON.stringify(E1));
+        // av4: up and over (catalogue p. 40): the top end over the cabinet behind the front plane, the front at 17° to the horizontal, its lower edge out
+        ok(E1.z0 >= E0.z1 - 0.5 && E1.s0 < -40 && E1.s1 > 300, 'HS: over the cabinet and out: ' + JSON.stringify(E1));
       } else if (k === 'hf') {
         ok(E1.s1 > 100 && Em.s1 > 50, 'HF: out ' + E1.s1);
       } else {
         ok(E1.s1 > 300, k + ': the lower edge is far out: ' + E1.s1);
         ok(E1.z1 > E0.z1 + 50, k + ': and up (the lower edge is above the top edge)');
-        ok(Em.s1 > E0.s1 + 100 && Em.z1 >= E0.z1 - 0.5, k + ': at the middle it is out');
+        // av4: the top edge goes down by up to 16 mm (HK top p. 52: the near end of the open front at the front top corner of the cabinet)
+        ok(Em.s1 > E0.s1 + 100 && Em.z1 >= E0.z1 - 20, k + ': at the middle it is out');
       }
       // the end of the animation = the static open picture (the highest point of the fronts)
       const e2 = mk({ lift: k, showOpen: true });
@@ -86,12 +91,13 @@
       const zStat = top(cwMeshes(e2));
       near(zStat, zEnd, 0.01, k + ': the static open picture = the end of the animation');
     }
-    // HF halves directly: the folded lower half stays out of the cabinet too
+    // HF halves directly (av4, catalogue p. 28): open, the lower half hangs from the fold under the upper one, its lower edge towards the cabinet, out of it
     {
-      const p = avMove('hf', 1, { H: 450, up: 480 });
-      const lo = p.find(q => q.id === 'lower');
-      const tip = avPartXf(lo, 0, 0)(0, 0, -450);
-      ok(tip[2] > 0 && tip[1] > -30, 'HF: the folded lower half lies over the top edge, not in the cabinet: ' + tip);
+      const p = avMove('hf', 1, { H: 900, T: 19, g: 3 });
+      const lo = avPartXf(p.find(q => q.id === 'lower'), 0, 0);
+      const bot = lo(0, 0, -900),
+        top = lo(0, 0, -451.5);
+      ok(bot[1] > 0 && bot[2] < top[2] && bot[1] < top[1], 'HF: the lower half hangs under the fold, its lower edge towards the cabinet: ' + bot + ' / ' + top);
     }
     console.log('ALL OK');
   } catch (e) {

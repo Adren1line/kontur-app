@@ -790,11 +790,13 @@ function hwPartBox(m, id) {
 }
 /**
  * One power mechanism of an AVENTOS lift (type `lift`, models of Blum 3D Warehouse: tools/gen-blum-aventos.js) on a side panel of a cabinet: the unit hangs under the top panel,
- * its plane against the panel, its front end towards the front. Mounting by the catalogue (the offset from the top and from the front) is NOT in the extract of the catalogue: temporarily by
+ * its plane against the panel, its front end towards the front. Mounting by the catalogue (the offset from the top and from the front) is NOT in the catalogue text (av3: the drilling positions
+ * of pp. 28, 40, 46, 52 have no base edge; КБ «Blum — AVENTOS, кинематика рычагов и место механизма (av3)»): by
  * the geometry of the model (the top of the unit at the underside of the top panel, the front end at yFront) — «уточнить». The side the model is drawn for is taken from the sign of its
  * x (the interior is −x for a model at x < 0): on the other panel it is mirrored. A set exported as exploded pieces (parts `mech` / `mech1` and the cap `cap` / `cap1`) is put assembled:
  * the cap is moved so that its box has the same centre as the box of its mechanism (the cap is a shell of the size of the mechanism); the second mechanism of a pair and the brand plate are not drawn.
- * The levers are not put: the file has them in the open pose, apart from the unit (the unit shows them closed).
+ * The levers — hwPutLiftArms (parametric bars by the kinematics of aventos.js avKin; the models of the levers are not used: their axes are not known, MISSING-av4).
+ * HF: the mechanism goes down to the axis of its lever (aventos.js avMechTop — zTop given by the caller).
  * @param {object} mb builder of the carcass
  * @param {object} rec record of the library (avRec)
  * @param {'L'|'R'} side panel
@@ -828,6 +830,39 @@ export function hwPutLift(mb, rec, side, xi, yFront, zTop) {
     hwModelPut(mb, m, [id], at(sh), side !== native);
   }
   return true;
+}
+/**
+ * The levers of an AVENTOS lift on one side panel (aventos.js avArms, in the frame of the front): parametric bars between the axes with pins on the axes, in the planes
+ * next to the mechanism (AvArm.o from the face of the panel). An APPROXIMATION of the kinematics by the drawings of the catalogue (aventos.js AV_GEO): the models of the
+ * levers of Blum 3D Warehouse are not put — their axes are not known reliably (MISSING-av3, MISSING-av4). Hardware (mb.hw: the X-ray, the switch «Фурнитура»).
+ * @param {object} mb builder (the frame of the item: x across, y outwards from the carcass, z up)
+ * @param {import('./aventos.js').AvArm[]} arms
+ * @param {'L'|'R'} side panel
+ * @param {number} xi x of the inner face of the panel
+ * @param {number} py y of the outer face of the closed front (y = 0 of the frame of the front)
+ * @param {number} pz z of the top edge of the closed front (z = 0 of the frame of the front)
+ */
+export function hwPutLiftArms(mb, arms, side, xi, py, pz) {
+  const sg = side === 'L' ? 1 : -1;
+  mb.hw(true);
+  mb.tag('Blum AVENTOS: рычаги (кинематика — приближение)');
+  for (const a of arms) {
+    const x = xi + sg * a.o,
+      A = [x, py + a.a[0], pz + a.a[1]],
+      B = [x, py + a.b[0], pz + a.b[1]];
+    const col = a.id === 'plate' ? '#8a8f95' : a.id === 'rod' ? '#c9ccd0' : '#a3a8ae';
+    mb.obox(A, B, a.th, a.w, col, undefined, [1, 0, 0]);
+    if (a.id !== 'plate' && a.id !== 'rod' && a.id !== 'cyl')
+      for (const p of [A, B])
+        mb.tube(
+          [p[0] - a.th / 2 - 1.5, p[1], p[2]],
+          [p[0] + a.th / 2 + 1.5, p[1], p[2]],
+          Math.min(5, a.w / 3),
+          '#5d6268',
+          12
+        );
+  }
+  mb.hw(false);
 }
 /** Records of the TIP-ON of a door: unit 956A1004 and the inline adapter 956A1201, or null while the library has none. */
 function hwTipOnRecs() {

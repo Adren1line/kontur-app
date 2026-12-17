@@ -13,7 +13,7 @@ import { changed, pushUndo } from '../../core/history.js';
 import { meshState } from '../../core/mesh.js';
 import { byId } from '../building/index.js';
 import { esc, openWindow } from '../uikit/index.js';
-import { AV_KINDS, AV_ORDER, avHint, avLiftKind } from './aventos.js';
+import { AV_KINDS, AV_ORDER, avHalves, avHint, avLiftKind } from './aventos.js';
 import { BLUM_DR, BLUM_NL } from './cabinets.js';
 import {
   CW_FT,
@@ -804,7 +804,9 @@ function cwElevation(cv) {
         g.fillText('⟷', X((f.x0 + f.x1) / 2), Y((f.z0 + f.z1) / 2));
         continue;
       }
-      rect(f.x0, f.z0, f.x1, f.z1, gl ? 'rgba(200,220,226,.55)' : c.fcol, '#4b5056', 1);
+      // the flap of HF top — two fronts (aventos.js avHalves), as in the cut list and the 3D
+      for (const h of f.kind === 'flap' ? avHalves(c.lift, f.z0, f.z1, +c.fg) : [f])
+        rect(f.x0, h.z0, f.x1, h.z1, gl ? 'rgba(200,220,226,.55)' : c.fcol, '#4b5056', 1);
       if (f.ft.mill || f.ft.frame) {
         const a = f.ft.frame || 70;
         g.strokeStyle = 'rgba(0,0,0,.25)';
@@ -828,7 +830,7 @@ function cwElevation(cv) {
       }
       g.stroke();
       g.setLineDash([]);
-      // handle
+      // handle (a lift flap — at its lower edge, av4: Blum)
       g.fillStyle = (CW_HCOL[c.hCol] || CW_HCOL.black)[1];
       const xh = f.kind === 'door' ? (f.hinge === 'L' ? f.x1 - 45 : f.x0 + 45) : (f.x0 + f.x1) / 2;
       if (c.handle === 'bar' || c.handle === 'long') {
@@ -836,15 +838,20 @@ function cwElevation(cv) {
         if (f.kind === 'door') {
           const zc = f.ant ? f.z0 + 40 + L / 2 : Math.min(f.z1 - 40 - L / 2, Math.max(f.z0 + 40 + L / 2, +c.hZ));
           g.fillRect(X(xh) - 2, Y(zc + L / 2), 4, L * k);
-        } else g.fillRect(X(xh - L / 2), Y(f.z1 - 45) - 2, L * k, 4);
+        } else g.fillRect(X(xh - L / 2), Y(f.kind === 'flap' ? f.z0 + 45 : f.z1 - 45) - 2, L * k, 4);
       } else if (c.handle === 'knob' || c.handle === 'leather') {
-        const zc = f.kind === 'door' ? Math.min(f.z1 - 80, Math.max(f.z0 + 80, f.ant ? f.z0 + 60 : +c.hZ)) : f.z1 - 50;
+        const zc =
+          f.kind === 'door'
+            ? Math.min(f.z1 - 80, Math.max(f.z0 + 80, f.ant ? f.z0 + 60 : +c.hZ))
+            : f.kind === 'flap'
+              ? f.z0 + 50
+              : f.z1 - 50;
         g.beginPath();
         g.arc(X(xh), Y(zc), Math.max(2.5, 15 * k), 0, TAU);
         g.fill();
       } else if (c.handle === 'gola' || c.handle === 'milled' || c.handle === 'edge') {
         if (f.kind === 'door') g.fillRect(X(f.hinge === 'L' ? f.x1 - 20 : f.x0), Y(f.z1), 20 * k, (f.z1 - f.z0) * k);
-        else g.fillRect(X(f.x0 + 40), Y(f.z1), (f.x1 - f.x0 - 80) * k, 18 * k);
+        else g.fillRect(X(f.x0 + 40), Y(f.kind === 'flap' ? f.z0 + 18 : f.z1), (f.x1 - f.x0 - 80) * k, 18 * k);
       }
     }
   }

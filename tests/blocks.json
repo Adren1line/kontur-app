@@ -2532,5 +2532,13 @@
   "1433-furniture-aventos-motion.test.js": [
     "furniture",
     "catalog"
+  ],
+  "1434-furniture-aventos-hf-halves.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1435-furniture-aventos-levers.test.js": [
+    "furniture",
+    "catalog"
   ]
 }

@@ -25,7 +25,18 @@ import { defineTools } from '../commands/index.js';
 import { cR, esc, escNum, log, xGroups } from '../uikit/index.js';
 import { captionBox, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
-import { avBill, avChecks, avChosen, avFrontKg, avFrontLocal, avMech, avRec } from './aventos.js';
+import {
+  avArms,
+  avBill,
+  avChecks,
+  avChosen,
+  avFrontKg,
+  avFrontLocal,
+  avHalves,
+  avMech,
+  avMechTop,
+  avRec
+} from './aventos.js';
 import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
 import { openCasework } from './casework-ui.js';
 import { dr3Box, dr3Cut, dr3FrontBores, dr3HandleSpots, dr3Screws } from './drill-3d.js';
@@ -59,6 +70,7 @@ import {
   hwPutDrawer,
   hwPutHinges,
   hwPutLift,
+  hwPutLiftArms,
   hwPutRunners,
   hwPutServoBase,
   hwPutServoDrive,
@@ -837,7 +849,9 @@ export function cwUnits(e, G = cwGeom(e)) {
     // fronts of this section
     for (const f of G.fronts.filter(f => f.sec === S_)) {
       const FT = f.ft;
-      const nm =
+      // the flap of HF top is two fronts on the middle hinges (aventos.js avHalves): two panels of the cut list
+      const hv = f.kind === 'flap' ? avHalves(c.lift, f.z0, f.z1, +c.fg) : [{ id: 'front', z0: f.z0, z1: f.z1 }];
+      const nm0 =
         f.kind === 'drawer'
           ? 'Фасад ящика'
           : f.kind === 'fixed'
@@ -848,19 +862,22 @@ export function cwUnits(e, G = cwGeom(e)) {
                 ? 'Фасад антресоли распашной'
                 : 'Фасад распашной';
       const mat = FT.mat;
-      add_(
-        `${nm} — ${FT.n}`,
-        f.z1 - f.z0,
-        f.x1 - f.x0,
-        [f.x0 - S_.b0, G.Dc, f.z0, f.x1 - S_.b0, G.Dc + FT.t, f.z1],
-        mat === 'ldsp' ? 'по периметру 2 мм' : mat === 'front' ? 'по периметру (покраска / шпон)' : '',
-        mat,
-        1,
-        'Фасады',
-        FT.t,
-        f.hinge
-      );
-      parts[parts.length - 1].kgm2 = FT.kg;
+      for (const h of hv) {
+        const nm = h.id === 'upper' ? nm0 + ' верхний (HF)' : h.id === 'lower' ? nm0 + ' нижний (HF)' : nm0;
+        add_(
+          `${nm} — ${FT.n}`,
+          h.z1 - h.z0,
+          f.x1 - f.x0,
+          [f.x0 - S_.b0, G.Dc, h.z0, f.x1 - S_.b0, G.Dc + FT.t, h.z1],
+          mat === 'ldsp' ? 'по периметру 2 мм' : mat === 'front' ? 'по периметру (покраска / шпон)' : '',
+          mat,
+          1,
+          'Фасады',
+          FT.t,
+          f.hinge
+        );
+        parts[parts.length - 1].kgm2 = FT.kg;
+      }
     }
     // a section taken apart: its own parts instead of the generated carcass (the fronts stay generated)
     if (Array.isArray(s.parts)) {
@@ -1109,10 +1126,36 @@ export function cwDrill(e, U) {
  * @param {object} f front (kind 'flap')
  * @param {object} G geometry (cwGeom)
  * @param {number} y0 y of the inner face of the front
+ * @param {string} [id] part of the front: 'upper' / 'lower' — the halves of HF (avHalves), any other kind has the one front
  */
-function cwFlapLocal(c, f, G, y0) {
+function cwFlapLocal(c, f, G, y0, id = 'upper') {
+  return avFrontLocal(c.lift, cwFlapDims(c, f, G), y0 + f.ft.t, f.z1, id);
+}
+/**
+ * Sizes of the motion of the flap front of a casework item for the kinematics of the lift (aventos.js AvMoveDims): the height of the flap, the thickness of the front, the
+ * gap of the halves of HF, the top of the cabinet and the underside of the top panel over the top edge of the front, the lever chosen.
+ * @param {object} c config
+ * @param {object} f front (kind 'flap')
+ * @param {object} G geometry (cwGeom)
+ */
+function cwFlapDims(c, f, G) {
   const H = f.z1 - f.z0;
-  return avFrontLocal(c.lift, { H, up: Math.max(0, G.zt - f.z0) + 10 }, y0 + f.ft.t, f.z1);
+  return { H, T: f.ft.t || 19, g: +c.fg, zc: G.zt - f.z1, zu: G.zt - G.t - f.z1, KH: H, arm: c.liftArm || '' };
+}
+/**
+ * The levers of the lift of a flap on both side panels of its section for the progress u (aventos.js avArms → hw-models.js hwPutLiftArms; approximation, MISSING-av4).
+ * @param {object} mb builder of the frame of the section
+ * @param {object} c config
+ * @param {object} f front (kind 'flap')
+ * @param {object} G geometry
+ * @param {number} y0 y of the inner face of the front
+ * @param {number} u progress 0…1
+ */
+function cwLiftArms(mb, c, f, G, y0, u) {
+  const arms = avArms(c.lift, u, cwFlapDims(c, f, G));
+  if (!arms.length) return;
+  for (const sd of ['L', 'R'])
+    hwPutLiftArms(mb, arms, sd, sd === 'L' ? f.sec.ix0 : f.sec.ix1, y0 + (f.ft.t || 19), f.z1);
 }
 /** Bill of the hardware of a casework item: the fasteners and the supports are counted from the drilling (cwDrill), the rest from the geometry. */
 export function cwHardware(e, G = cwGeom(e), U = cwUnits(e, G)) {
@@ -1713,6 +1756,8 @@ function cwFrontMesh(mb, c, FT, x0, x1, z0, z1, y0, opts = {}) {
  */
 function cwHandleMesh(mb, c, f, y0, kind, spots = []) {
   const HD = c.handle;
+  // a lift flap: the handle at its lower edge (Blum AVENTOS, av4), a drawer — at the top
+  const lo = kind === 'flap';
   const hc = (CW_HCOL[c.hCol] || CW_HCOL.black)[1];
   const th = f.ft.t || 16;
   const yf = y0 + th;
@@ -1731,7 +1776,8 @@ function cwHandleMesh(mb, c, f, y0, kind, spots = []) {
     if (door) {
       const xa = f.hinge === 'L' ? f.x1 - 26 : f.x0 + 4;
       mb.box(xa, yf - 9, f.z0 + 4, xa + 22, yf + 0.5, f.z1 - 4, cwShade(c.fcol, 0.62));
-    } else mb.box(f.x0 + 40, yf - 9, f.z1 - 26, f.x1 - 40, yf + 0.5, f.z1 - 4, cwShade(c.fcol, 0.62));
+    } else if (lo) mb.box(f.x0 + 40, yf - 9, f.z0 + 4, f.x1 - 40, yf + 0.5, f.z0 + 26, cwShade(c.fcol, 0.62));
+    else mb.box(f.x0 + 40, yf - 9, f.z1 - 26, f.x1 - 40, yf + 0.5, f.z1 - 4, cwShade(c.fcol, 0.62));
     return;
   }
   if (HD === 'edge') {
@@ -1755,9 +1801,10 @@ function cwHandleMesh(mb, c, f, y0, kind, spots = []) {
     } else {
       const xa = f.x0 + (f.x1 - f.x0) * 0.25,
         xb = f.x1 - (f.x1 - f.x0) * 0.25;
-      mb.rbox(xa, y0, f.z1 - 3, xb, yf + 12, f.z1 + 11, 2, hc, 2);
+      const ze = lo ? f.z0 - 8 : f.z1;
+      mb.rbox(xa, y0, ze - 3, xb, yf + 12, ze + 11, 2, hc, 2);
       mb.lod('n');
-      mb.box(xa + 3, yf + 2, f.z1 + 1, xb - 3, yf + 11.5, f.z1 + 9, '#1c1d1f');
+      mb.box(xa + 3, yf + 2, ze + 1, xb - 3, yf + 11.5, ze + 9, '#1c1d1f');
       mb.lod('');
     }
     return;
@@ -1777,7 +1824,7 @@ function cwHandleMesh(mb, c, f, y0, kind, spots = []) {
     mb.lod('');
   };
   if (HD === 'knob' || HD === 'leather') {
-    let zc = door ? Math.min(f.z1 - 80, Math.max(f.z0 + 80, f.ant ? f.z0 + 60 : +c.hZ)) : f.z1 - 50;
+    let zc = door ? Math.min(f.z1 - 80, Math.max(f.z0 + 80, f.ant ? f.z0 + 60 : +c.hZ)) : lo ? f.z0 + 50 : f.z1 - 50;
     if (HD === 'knob') {
       let xK = xEdge;
       if (spots.length) [xK, zc] = spots[0];
@@ -1886,7 +1933,7 @@ function cwHandleMesh(mb, c, f, y0, kind, spots = []) {
     mb.rbox(xEdge - 6, yf + pr - 12, zc - len / 2 - 14, xEdge + 6, yf + pr, zc + len / 2 + 14, 5, hc, 3);
   } else {
     const len = Math.min(L, f.x1 - f.x0 - 80);
-    const zc = f.z1 - 45;
+    const zc = lo ? f.z0 + 45 : f.z1 - 45;
     for (const x of [xEdge - len / 2, xEdge + len / 2]) {
       mb.tube([x, yf, zc], [x, yf + pr - 6, zc], 4.5, hc, 14);
       rosette(x, zc);
@@ -2181,6 +2228,10 @@ export function cwMeshes(e, o = {}) {
     }
     let xf = base;
     const y0 = G.yF;
+    // the flap of HF top: two fronts (aventos.js avHalves), the lower one is a group of its own (gid + 'B') with its part of the motion
+    const halves = f.kind === 'flap' ? avHalves(c.lift, f.z0, f.z1, +c.fg) : null;
+    const lower = halves && halves.length > 1 ? halves[1] : null;
+    let xfLo = base;
     // the hinges of a door with a model: the door moves as the cup of the hinge does, the cups sit in round pockets of the door
     const hp = f.kind === 'door' && !f.ft.bare && !f.ft.alu ? cwHingePick(f) : null;
     const hxi = f.hinge === 'L' ? f.sec.ix0 : f.sec.ix1;
@@ -2221,7 +2272,22 @@ export function cwMeshes(e, o = {}) {
         mv.local = u => oaShift(0, tr * u, 0);
         // the middle rail of the runner goes half the way (the group gid + 'M', open-anim.js oaSubs)
         mv.sub = [{ grp: gid + 'M', local: u => oaShift(0, tr * 0.5 * u, 0) }];
-      } else mv.local = cwFlapLocal(c, f, G, y0);
+      } else {
+        mv.local = cwFlapLocal(c, f, G, y0);
+        if (lower) mv.sub = [{ grp: gid + 'B', local: cwFlapLocal(c, f, G, y0, 'lower') }];
+        // the levers of the lift change their shape with the progress: rebuilt by steps (open-anim-3d), the closed ones are in the static build
+        if (avArms(c.lift, 0, cwFlapDims(c, f, G)).length)
+          mv.links = {
+            grp: gid + 'L',
+            step: u => Math.round(u * 60),
+            build: u => {
+              const lb = MB(base);
+              lb.grp(gid + 'L');
+              cwLiftArms(lb, c, f, G, y0, u);
+              return lb.meshes();
+            }
+          };
+      }
       A.moves.push(mv);
     } else if (open && (f.kind === 'door' || f.kind === 'flap' || f.kind === 'drawer')) {
       if (f.kind === 'door') {
@@ -2244,11 +2310,15 @@ export function cwMeshes(e, o = {}) {
         xf = (x, y, z) => base(x, y + d, z);
       } else {
         // the open flap (no animation): the end pose of the motion of the lift (aventos.js), up and out
-        const fl = cwFlapLocal(c, f, G, y0)(1);
-        xf = (x, y, z) => {
-          const q = fl(x, y, z);
-          return base(q[0], q[1], q[2]);
+        const pose = id => {
+          const fl = cwFlapLocal(c, f, G, y0, id)(1);
+          return (x, y, z) => {
+            const q = fl(x, y, z);
+            return base(q[0], q[1], q[2]);
+          };
         };
+        xf = pose('upper');
+        if (lower) xfLo = pose('lower');
       }
     }
     const mb = MB(xf);
@@ -2256,15 +2326,23 @@ export function cwMeshes(e, o = {}) {
     if (hp) mb.pockets(hwCupPockets(hp, f.hinge, hxi, y0, f.z0, hzs));
     // the holes of the handle and the INSERTA holes of the drilling (the cups are the pockets above); the handle stands on the axes of the handle holes
     const fb = f.kind === 'fixed' ? [] : dr3FrontBores(drF, f);
+    // HF: the upper front in mb, the lower one in its own builder; the handle on the half that has it (the holes of the drilling, else the place of cwHandleMesh)
+    const mbLo = lower ? MB(xfLo) : null;
+    if (mbLo && A) mbLo.grp(gid + 'B');
     dr3Cut(mb, fb);
-    cwFrontMesh(mb, c, f.ft, f.x0, f.x1, f.z0, f.z1, y0, {});
+    cwFrontMesh(mb, c, f.ft, f.x0, f.x1, lower ? halves[0].z0 : f.z0, f.z1, y0, {});
     dr3Cut(mb, null);
+    if (mbLo) cwFrontMesh(mbLo, c, f.ft, f.x0, f.x1, lower.z0, lower.z1, y0, {});
     mb.pockets(null);
     if (f.kind !== 'fixed') {
-      mb.hw(true);
-      cwHandleMesh(mb, c, f, y0, f.kind === 'door' ? 'door' : 'drawer', dr3HandleSpots(fb));
-      mb.hw(false);
+      const spots = dr3HandleSpots(fb),
+        zh = spots.length ? spots[0][1] : f.kind === 'flap' ? f.z0 + 45 : f.z1 - 45,
+        mh = mbLo && zh < lower.z1 ? mbLo : mb;
+      mh.hw(true);
+      cwHandleMesh(mh, c, f, y0, f.kind === 'door' ? 'door' : f.kind === 'flap' ? 'flap' : 'drawer', spots);
+      mh.hw(false);
     }
+    if (mbLo) out.push(...mbLo.meshes());
     if (hp) hwPutHinges(mb, mbOf(R), hp, f.hinge, hxi, y0, f.z0, hzs, opened, A ? 'rest' : 'all');
     if (A) {
       const mv = A.moves.find(q => q.gid === gid);
@@ -2274,9 +2352,19 @@ export function cwMeshes(e, o = {}) {
     if (f.kind === 'flap' && avChosen(c)) {
       // the power mechanisms of the chosen AVENTOS on both side panels of the section (temporarily by the geometry of the model: hwPutLift)
       const rec = avRec(avMech(c));
+      const mt = avMechTop(c.lift, cwFlapDims(c, f, G));
       if (rec)
         for (const sd of ['L', 'R'])
-          hwPutLift(mbOf(R), rec, sd, sd === 'L' ? f.sec.ix0 : f.sec.ix1, y0 - 10, G.zt - G.t);
+          hwPutLift(
+            mbOf(R),
+            rec,
+            sd,
+            sd === 'L' ? f.sec.ix0 : f.sec.ix1,
+            y0 - 10,
+            mt === null ? G.zt - G.t : f.z1 + mt
+          );
+      // the levers (the animation builds them in the group of the links, above)
+      if (!A) cwLiftArms(mbOf(R), c, f, G, y0, open ? 1 : 0);
     }
     if (tip) {
       // TIP-ON (tools/gen-blum.js, 956A1004 + adapter 956A1201): the housing and the adapter on the panel, the catch plate rides with the door, the
