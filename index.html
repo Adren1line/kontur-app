@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-uQdpVsXTB0Yr6SlhCCXhcCzeBD0dPhPREzbVwgKLiB8=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-Fo0aKqUWWHSwt0KAgeA20A/UHcWIj3qlQngLALZQtCw=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -13892,7 +13892,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.232</div>
+  <div class="kl-ver">v59.233</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21058,7 +21058,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.232';
+const APP_VER = '59.233';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -25851,6 +25851,8 @@ function segQ(seg, r) {
   const b = Math.max(seg, Math.round(10 + 4 * Math.sqrt(Math.max(0, r || 0))));
   return Math.max(8, Math.min(meshState.lite ? 28 : 96, Math.round(b * meshState.TQK)));
 }
+/** The most crests of one ribbed sweep in the light build (a phone). */
+const LITE_RIBS = 100;
 /**
  * A ribbed sweep (corrugated pipe / hose) along a polyline: points every half pitch, the radius alternates between
  * r and r - depth. One mesh strip instead of a ring per rib.
@@ -25858,7 +25860,10 @@ function segQ(seg, r) {
 function ribSweep(mb, pts, r, depth, pitch, col, seg = 8, k = 2) {
   // a phone: twice the pitch, fewer sides, a zigzag instead of a wave (a quarter of the vertices of a hose)
   if (meshState.lite) {
-    pitch *= 2;
+    let len = 0;
+    for (let i = 0; i + 1 < pts.length; i++)
+      len += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1], pts[i + 1][2] - pts[i][2]);
+    pitch = Math.max(pitch * 2, len / LITE_RIBS); // a long hose keeps at most LITE_RIBS crests (on a phone the ribbed body is the only one drawn)
     seg = Math.min(seg, 10);
     k = Math.min(k, 2);
   }
@@ -40209,6 +40214,9 @@ function renderCut(extra) {
 }
 // picking ignores the invisible upper part of cut walls
 function cutAbove(h) {
+  // the hit lies in the part cut off by a clipping plane (section «Подрезать 3D», section plane of the camera): invisible, not pickable
+  const pl = V3.r && V3.r.clippingPlanes;
+  if (pl && pl.length && h.point && pl.some(q => q.distanceToPoint(h.point) < -0.5)) return true;
   if (!V3.cutIds || !V3.cutIds.size || cutCfg().mode === 'off') return false;
   let o = h.object;
   while (o && o.userData.id === undefined && o.userData.eid === undefined) o = o.parent;
@@ -40364,7 +40372,14 @@ function renderCats3() {
   });
   $('#v3catsBtn').classList.toggle('on', Object.keys(cats3()).length > 0);
 }
-function hit3(e) {
+/**
+ * The first visible hit of the ray through the pointer: what a clipping plane (section «Подрезать 3D», section plane of the camera) or the cutaway
+ * cuts off is skipped (see cutAbove).
+ * @param {{clientX:number,clientY:number}} e pointer event
+ * @param {boolean} [anyMesh] the first visible mesh of any object (a point for a command); otherwise the first pickable element
+ * @returns {null|{e:object|null,point:object,grp:*}}
+ */
+function hit3(e, anyMesh) {
   const rect = V3.r.domElement.getBoundingClientRect();
   const m = new THREE.Vector2(
     ((e.clientX - rect.left) / rect.width) * 2 - 1,
@@ -40375,7 +40390,8 @@ function hit3(e) {
   rc.setFromCamera(m, V3.cam);
   const hits = rc
     .intersectObjects(V3.root.children, true)
-    .filter(h => !h.object.userData.edge && h.object.visible && !cutAbove(h));
+    .filter(h => !h.object.userData.edge && h.object.visible && (!anyMesh || h.object.isMesh) && !cutAbove(h));
+  if (anyMesh) return hits.length ? { e: null, point: hits[0].point, grp: undefined } : null;
   for (const h of hits) {
     let o = h.object;
     while (o && o.userData.id === undefined) o = o.parent;
@@ -136002,13 +136018,10 @@ function mkPipe(cfg) {
         if (rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), -lz), t)) return P(t.x, t.y);
         return null;
       }
-      const hits = rc
-        .intersectObjects(V3.root.children, true)
-        .filter(h => !h.object.userData.edge && h.object.visible && h.object.isMesh);
-      if (hits.length) {
-        const h = hits[0].point;
-        const r = P(h.x, h.y);
-        r.z = Math.round(h.z);
+      const hit = hit3(ev, true); // the first visible mesh (what a clipping plane or the cutaway cuts off is skipped)
+      if (hit) {
+        const r = P(hit.point.x, hit.point.y);
+        r.z = Math.round(hit.point.z);
         return r;
       }
       if (rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), -z), t)) {
@@ -165275,6 +165288,7 @@ function xBoot() {
     mpCatalogCards,
     camSnaps,
     startCmd,
+    mkPipe,
     fpInfo,
     fpOpen,
     fpRegions,
@@ -236913,6 +236927,18 @@ function ceilRuns(e) {
   });
   const others = query('ceil', o => o !== e && o.pts && o.pts.length > 2);
   const oPolys = others.map(o => ceilOutline(o));
+  // openings (doors, windows, passages): two ceilings that meet inside a wall meet in the open only where an opening is
+  const ops = [];
+  for (const t of ['door', 'opening', 'window'])
+    for (const o of query(t)) {
+      let I = null;
+      try {
+        I = opInfo(o);
+      } catch (err) {
+        I = null;
+      }
+      if (I) ops.push({ o, rect: I.rect, z0: +o.sill || 0, z1: (+o.sill || 0) + (+o.h || 0) });
+    }
   const fe = ceilFrameEdges(e);
   const classify = (p, outw) => {
     for (const f of fe) {
@@ -236925,12 +236951,18 @@ function ceilRuns(e) {
     }
     for (const d of [25, 60]) {
       const q = add(p, mul(outw, d));
-      if (wpolys.some(w => w && inPoly(q, w))) return { kind: 'wall' };
       const k = oPolys.findIndex(o => o && inPoly(q, o));
+      if (wpolys.some(w => w && inPoly(q, w))) {
+        // inside a wall: the step between two ceilings that meet here shows only in the opening of that wall
+        const op = k >= 0 ? ops.find(x => inPoly(q, x.rect)) : null;
+        if (op) return { kind: 'ceil', o: others[k], op };
+        return { kind: 'wall' };
+      }
       if (k >= 0) return { kind: 'ceil', o: others[k] };
     }
     return { kind: 'free' };
   };
+  const sameCls = (c, d) => c.kind === d.kind && c.o === d.o && c.f === d.f && c.op === d.op;
   for (let i = 0; i < n; i++) {
     const a = pts[i],
       b = pts[(i + 1) % n];
@@ -236938,19 +236970,30 @@ function ceilRuns(e) {
     if (L < 1) continue;
     const u = mul(sub(b, a), 1 / L);
     const outw = A > 0 ? P(u.y, -u.x) : P(-u.y, u.x);
+    const at = s => classify(add(a, mul(u, s)), outw);
     const step = Math.max(40, Math.min(200, L / 6));
-    let cur = null;
-    for (let s = 0; s < L; s += step) {
-      const s1 = Math.min(L, s + step);
-      const c = classify(add(a, mul(u, (s + s1) / 2)), outw);
-      if (cur && cur.kind === c.kind && cur.o === c.o && cur.f === c.f) cur.s1 = s1;
-      else {
-        if (cur) res.push(cur);
-        cur = { ...c, s0: s, s1 };
+    // samples in the middle of the steps; the boundary between two different neighbours is found by bisection
+    // (to a millimetre), so a neighbour that starts between two samples does not leave a gap or a double face
+    const mids = [];
+    for (let s = 0; s < L; s += step) mids.push((s + Math.min(L, s + step)) / 2);
+    const cls = mids.map(at);
+    let cur = { ...cls[0], s0: 0, s1: L };
+    const edgeRuns = [];
+    for (let k = 1; k < mids.length; k++) {
+      if (sameCls(cur, cls[k])) continue;
+      let lo = mids[k - 1],
+        hi = mids[k];
+      for (let it = 0; it < 8 && hi - lo > 0.5; it++) {
+        const m = (lo + hi) / 2;
+        if (sameCls(cur, at(m))) lo = m;
+        else hi = m;
       }
+      cur.s1 = (lo + hi) / 2;
+      edgeRuns.push(cur);
+      cur = { ...cls[k], s0: cur.s1, s1: L };
     }
-    if (cur) res.push(cur);
-    for (const r of res) if (!r.a) Object.assign(r, { a: add(a, mul(u, r.s0)), b: add(a, mul(u, r.s1)), u, outw });
+    edgeRuns.push(cur);
+    for (const r of edgeRuns) res.push(Object.assign(r, { a: add(a, mul(u, r.s0)), b: add(a, mul(u, r.s1)), u, outw }));
   }
   // a niche inside the ceiling (a hole): its edges are runs of their own
   for (const f of fe)
@@ -236980,7 +237023,12 @@ function ceilRuns(e) {
                 : o;
         if (drawer === e) {
           r.z0 = Math.min(ze, zo);
-          r.z1 = Math.max(ze, zo) + (ze < zo && o.kind === 'gkl' ? 0 : 0);
+          r.z1 = Math.max(ze, zo);
+          // in a doorway the step shows only as high as the opening
+          if (r.op) {
+            r.z0 = Math.max(r.z0, r.op.z0);
+            r.z1 = Math.min(r.z1, r.op.z1);
+          }
         }
       }
       r.joint = e.kind === 'gkl' && o.kind === 'gkl' && e.sep !== true && o.sep !== true;
@@ -260221,7 +260269,65 @@ const SVG_INH = [
  * Walks a parsed SVG and paints it with canvas calls on ctx (a recorder or a real canvas).
  * hooks: { el(el, style) — before each element, pen(strokeWidth) — before each stroke }.
  */
-function svgPaint(ctx, root, hooks = {}) {
+function svgPaint(ctx0, root, hooks = {}) {
+  // path box in the local coordinates of the element — the area a pattern fill has to cover
+  let bb = null;
+  const grow = (x, y) => {
+    if (!bb) bb = [x, y, x, y];
+    else {
+      if (x < bb[0]) bb[0] = x;
+      if (y < bb[1]) bb[1] = y;
+      if (x > bb[2]) bb[2] = x;
+      if (y > bb[3]) bb[3] = y;
+    }
+  };
+  const PTS = {
+    moveTo: a => [[a[0], a[1]]],
+    lineTo: a => [[a[0], a[1]]],
+    bezierCurveTo: a => [
+      [a[0], a[1]],
+      [a[2], a[3]],
+      [a[4], a[5]]
+    ],
+    quadraticCurveTo: a => [
+      [a[0], a[1]],
+      [a[2], a[3]]
+    ],
+    rect: a => [
+      [a[0], a[1]],
+      [a[0] + a[2], a[1] + a[3]]
+    ],
+    arc: a => [
+      [a[0] - a[2], a[1] - a[2]],
+      [a[0] + a[2], a[1] + a[2]]
+    ],
+    ellipse: a => [
+      [a[0] - a[2], a[1] - a[3]],
+      [a[0] + a[2], a[1] + a[3]]
+    ]
+  };
+  const ctx = new Proxy(ctx0, {
+    get(t, k) {
+      const v = t[k];
+      if (typeof v !== 'function') return v;
+      return (...a) => {
+        if (k === 'beginPath') bb = null;
+        else if (PTS[k]) for (const p of PTS[k](a)) grow(p[0], p[1]);
+        return v.apply(t, a);
+      };
+    },
+    set(t, k, v) {
+      t[k] = v;
+      return true;
+    }
+  });
+  // patterns of the document by id (a fill="url(#id)" is drawn as the pattern lines clipped to the shape)
+  const pats = new Map();
+  (function seek(n) {
+    if (n.nodeType !== 1) return;
+    if (n.nodeName.toLowerCase() === 'pattern' && n.getAttribute('id')) pats.set(n.getAttribute('id'), n);
+    for (const c of n.childNodes) seek(c);
+  })(root);
   const walk = (el, inh) => {
     if (el.nodeType !== 1) return;
     const tag = el.nodeName.toLowerCase();
@@ -260244,8 +260350,61 @@ function svgPaint(ctx, root, hooks = {}) {
     if (Number.isFinite(op) && el.getAttribute('opacity') != null) ctx.globalAlpha *= op;
     if (hooks.el) hooks.el(el, S);
     const f = a => parseFloat(el.getAttribute(a)) || 0;
+    const hatchFill = (pat, box, S0) => {
+      const w = parseFloat(pat.getAttribute('width')) || 0,
+        h = parseFloat(pat.getAttribute('height')) || 0;
+      if (!(w > 0 && h > 0)) return;
+      const M = svgTf(
+        (pat.getAttribute('patternTransform') || '') +
+          ' translate(' +
+          (parseFloat(pat.getAttribute('x')) || 0) +
+          ',' +
+          (parseFloat(pat.getAttribute('y')) || 0) +
+          ')'
+      );
+      const det = M[0] * M[3] - M[1] * M[2];
+      if (Math.abs(det) < 1e-12) return;
+      let u0 = Infinity,
+        u1 = -Infinity,
+        v0 = Infinity,
+        v1 = -Infinity;
+      for (const [x, y] of [
+        [box[0], box[1]],
+        [box[2], box[1]],
+        [box[2], box[3]],
+        [box[0], box[3]]
+      ]) {
+        const px = x - M[4],
+          py = y - M[5];
+        const u = (M[3] * px - M[2] * py) / det,
+          v = (-M[1] * px + M[0] * py) / det;
+        u0 = Math.min(u0, u);
+        u1 = Math.max(u1, u);
+        v0 = Math.min(v0, v);
+        v1 = Math.max(v1, v);
+      }
+      const i0 = Math.floor(u0 / w),
+        i1 = Math.ceil(u1 / w),
+        j0 = Math.floor(v0 / h),
+        j1 = Math.ceil(v1 / h);
+      if ((i1 - i0 + 1) * (j1 - j0 + 1) > 40000) return;
+      const keep = bb;
+      ctx.save();
+      ctx.clip();
+      ctx.transform(...M);
+      for (let i = i0; i <= i1; i++)
+        for (let j = j0; j <= j1; j++) {
+          ctx.save();
+          ctx.translate(i * w, j * h);
+          for (const c of pat.childNodes) walk(c, { fill: 'none' });
+          ctx.restore();
+        }
+      ctx.restore();
+      bb = keep;
+    };
     const paint = () => {
       const fill = S.fill == null ? '#000' : S.fill;
+      const um = /^url\(\s*['"]?#([^)'"\s]+)/.exec(fill || '');
       if (fill && fill !== 'none' && !/^url/.test(fill)) {
         ctx.save();
         ctx.fillStyle = fill;
@@ -260273,6 +260432,8 @@ function svgPaint(ctx, root, hooks = {}) {
         ctx.stroke();
         ctx.restore();
       }
+      // the pattern after the outline: its lines clip against the path that is still current
+      if (um && pats.has(um[1]) && bb) hatchFill(pats.get(um[1]), bb.slice());
     };
     switch (tag) {
       case 'svg':
@@ -269561,15 +269722,31 @@ function plathe(mb, prof, cx, cy, col, N = 36) {
   );
 }
 /**
+ * A corrugated body as a pair «smooth from afar (lod 'f') / ribbed near the camera (lod 'n')». On a phone (meshState.lite) meshes() drops every
+ * near-only part without `hw` / `det`, so the pair would lose its near half and the hose would vanish close to the camera (ph2): there the one
+ * ribbed body is drawn at any distance (ribSweep makes it light on a phone: twice the pitch, a zigzag), without the level of detail.
+ * @param {object} mb mesh builder
+ * @param {() => void} smooth draws the smooth stand-in
+ * @param {() => void} ribs draws the ribbed body
+ */
+function gofLod(mb, smooth, ribs) {
+  if (meshState.lite) return ribs();
+  mb.lod('f');
+  smooth();
+  mb.lod('n');
+  ribs();
+  mb.lod('');
+}
+/**
  * Corrugated hose (гофра): a smooth hose from afar, ribs near the camera. pts — a path (rounded here), r — outer radius.
  */
 function gofra(mb, pts, r, col, bend = 40) {
   const P = roundPath(pts, bend).pts;
-  mb.lod('f');
-  mb.sweep(P, r * 0.94, col, 16);
-  mb.lod('n');
-  ribSweep(mb, P, r, r * 0.12, r * 0.55, col, 16);
-  mb.lod('');
+  gofLod(
+    mb,
+    () => mb.sweep(P, r * 0.94, col, 16),
+    () => ribSweep(mb, P, r, r * 0.12, r * 0.55, col, 16)
+  );
 }
 /** Longest stretch of a corrugated tube whose crests are built (mm); a longer one gets a coarser pitch (the number of the faces stays bounded). */
 const GOFTUBE_MAX = 6000;
@@ -269583,15 +269760,17 @@ function gofraTube(mb, pts, r, depth, pitch, col) {
   let L = 0;
   for (let i = 1; i < pts.length; i++)
     L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]);
-  mb.lod('f');
-  mb.sweep(pts, r - depth * 0.45, col, 14);
-  mb.lod('n');
-  mb.smooth(true);
-  mb.ribbed(true);
-  ribSweep(mb, pts, r, depth, pitch * Math.max(1, L / GOFTUBE_MAX), col, 14, 4);
-  mb.ribbed(false);
-  mb.smooth(false);
-  mb.lod('');
+  gofLod(
+    mb,
+    () => mb.sweep(pts, r - depth * 0.45, col, 14),
+    () => {
+      mb.smooth(true);
+      mb.ribbed(true);
+      ribSweep(mb, pts, r, depth, pitch * Math.max(1, L / GOFTUBE_MAX), col, 14, 4);
+      mb.ribbed(false);
+      mb.smooth(false);
+    }
+  );
 }
 /** Angle valve on the wall at (x, z) with a braided hose up to (tx, ty, tz). */
 function angleValve(mb, x, z, tx, ty, tz, handle) {
@@ -270046,13 +270225,13 @@ function uHook(mb, x, y, z, col = '#e4e7ea', alongY = false) {
 /** A hose given by a dense smooth path (the result of the hose solver): a corrugated one (ribs near the camera) when `rib` is set, else a smooth rubber one; pts — the axis, r — outer radius. */
 function hoseSweep(mb, pts, r, col, rib = false) {
   mb.smooth(true);
-  if (rib) {
-    mb.lod('f');
-    mb.sweep(pts, r * 0.94, col, 14);
-    mb.lod('n');
-    ribSweep(mb, pts, r, r * 0.12, r * 0.55, col, 14);
-    mb.lod('');
-  } else mb.sweep(pts, r, col, 12);
+  if (rib)
+    gofLod(
+      mb,
+      () => mb.sweep(pts, r * 0.94, col, 14),
+      () => ribSweep(mb, pts, r, r * 0.12, r * 0.55, col, 14)
+    );
+  else mb.sweep(pts, r, col, 12);
   mb.smooth(false);
 }
 

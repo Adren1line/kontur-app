@@ -299,7 +299,7 @@
 | `locOffT` | `src/blocks/building/walls/walls.js` | commands (1), shell (1), view3d (1) |
 | `nicheBands` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `nicheHoles` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
-| `opInfo` | `src/blocks/building/walls/walls.js` | hvac (3), furniture (2), shell (2), finishes (1), heating (1), io (1), view2d (1) |
+| `opInfo` | `src/blocks/building/walls/walls.js` | hvac (3), finishes (2), furniture (2), shell (2), heating (1), io (1), view2d (1) |
 | `prismL` | `src/blocks/building/walls/walls.js` | finishes (1), view3d (1), views (1) |
 | `rectSub` | `src/blocks/building/walls/walls.js` | finishes (2), plumbing (2), view3d (1), views (1) |
 | `RFK` | `src/blocks/building/walls/walls.js` | shell (1) |

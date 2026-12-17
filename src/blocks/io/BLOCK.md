@@ -123,9 +123,9 @@
 | `src/blocks/io/kontur-format.js` | 416 | Native .kontur file: chunked binary container with optional deflate |
 | `src/blocks/io/library.js` | 185 | The library as a whole: one file with every element of the catalogue (with models, anchors and parameters) — saved, loaded (added to the catalogue or replacing… |
 | `src/blocks/io/save-contents.js` | 94 | What goes into a project file beyond what is seen on the plan (SEC-13): before «Сохранить проект…» and «Экспорт проекта в JSON…» a window lists it — AR notes w… |
-| `src/blocks/io/svg-cad.js` | 433 | SVG drawings (furniture sheets, drilling maps, cutting maps — all drawn in sheet millimetres) → CAD document |
+| `src/blocks/io/svg-cad.js` | 546 | SVG drawings (furniture sheets, drilling maps, cutting maps — all drawn in sheet millimetres) → CAD document |
 
-Итого: 23 модулей, 10358 строк.
+Итого: 23 модулей, 10471 строк.
 <!-- auto:end -->
 
 ## Инварианты

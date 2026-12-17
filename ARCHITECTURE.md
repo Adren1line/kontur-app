@@ -1131,6 +1131,13 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.233 — штриховка в DXF, стык потолков, гофра на телефоне, выбор при разрезе
+
+- dx2: `svgPaint` / `hatchFill` (`io/svg-cad.js`) — `<pattern>` → линии в DXF; тест 1311.
+- ce2: `ceilRuns` (`finishes/ceiling-edges.js`) — граница соседей делением пополам до 0,5 мм, учёт проёмов; тесты 1436, 1437.
+- ph2: `gofLod` (`plumbing/plumb-parts.js`) — в лёгкой сборке одно ребристое тело; `LITE_RIBS` в `ribSweep`; тест 1342.
+- sel3: `cutAbove` учитывает `V3.r.clippingPlanes`, `hit3(ev, true)` для `pick3` трассировки; тест 1440.
+
 ## v59.232 — AVENTOS по схемам каталога
 
 - av3: `avHalves` — HF из двух половин (раскрой, 3D, окно шкафа), тест 1434; данные каталога по рычагам — база знаний (av3).

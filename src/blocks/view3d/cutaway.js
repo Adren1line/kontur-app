@@ -348,6 +348,9 @@ export function renderCut(extra) {
 }
 // picking ignores the invisible upper part of cut walls
 export function cutAbove(h) {
+  // the hit lies in the part cut off by a clipping plane (section «Подрезать 3D», section plane of the camera): invisible, not pickable
+  const pl = V3.r && V3.r.clippingPlanes;
+  if (pl && pl.length && h.point && pl.some(q => q.distanceToPoint(h.point) < -0.5)) return true;
   if (!V3.cutIds || !V3.cutIds.size || cutCfg().mode === 'off') return false;
   let o = h.object;
   while (o && o.userData.id === undefined && o.userData.eid === undefined) o = o.parent;

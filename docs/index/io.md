@@ -343,7 +343,7 @@ What goes into a project file beyond what is seen on the plan (SEC-13): before �
 | `saveSnapshot` | 36 | в | The project JSON for a file; lean — without the service data: agent runs, AR note photos, geolocation, attached files |
 | `saveAsk` | 61 | в | Asks before a project is written to a file: lists what goes in (saveContents) and offers «Без служебных данных» |
 
-### src/blocks/io/svg-cad.js (433 строк)
+### src/blocks/io/svg-cad.js (546 строк)
 
 SVG drawings (furniture sheets, drilling maps, cutting maps — all drawn in sheet millimetres) → CAD document
 
@@ -355,5 +355,5 @@ SVG drawings (furniture sheets, drilling maps, cutting maps — all drawn in she
 | `xmlParse` | 201 | в | Minimal XML parser (well-formed SVG): nodes with nodeName, nodeType, getAttribute, childNodes, textContent |
 | `svgAttr` | 243 | — | Presentation attribute or style property |
 | `svgPaint` | 270 | в | Walks a parsed SVG and paints it with canvas calls on ctx (a recorder or a real canvas) |
-| `svgViewBox` | 398 | в | viewBox of a parsed SVG: [x, y, w, h] |
-| `svgToCad` | 410 | в | Paints one SVG document into a CAD document (sheet millimetres, y up) |
+| `svgViewBox` | 511 | в | viewBox of a parsed SVG: [x, y, w, h] |
+| `svgToCad` | 523 | в | Paints one SVG document into a CAD document (sheet millimetres, y up) |

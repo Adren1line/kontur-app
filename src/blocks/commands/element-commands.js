@@ -1102,13 +1102,10 @@ export function mkPipe(cfg) {
         if (rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), -lz), t)) return P(t.x, t.y);
         return null;
       }
-      const hits = rc
-        .intersectObjects(V3.root.children, true)
-        .filter(h => !h.object.userData.edge && h.object.visible && h.object.isMesh);
-      if (hits.length) {
-        const h = hits[0].point;
-        const r = P(h.x, h.y);
-        r.z = Math.round(h.z);
+      const hit = hit3(ev, true); // the first visible mesh (what a clipping plane or the cutaway cuts off is skipped)
+      if (hit) {
+        const r = P(hit.point.x, hit.point.y);
+        r.z = Math.round(hit.point.z);
         return r;
       }
       if (rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), -z), t)) {

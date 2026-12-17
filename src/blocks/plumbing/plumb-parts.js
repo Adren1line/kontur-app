@@ -8,7 +8,7 @@
  */
 import { TAU } from '../../core/env.js';
 import { sanLoft, seRing } from '../../core/loft.js';
-import { ribSweep, roundPath } from '../../core/mesh.js';
+import { meshState, ribSweep, roundPath } from '../../core/mesh.js';
 import { libModel, libModelInfo, libModelPut, libModelsOf } from '../catalog/index.js';
 
 export const PCHR = '#c9cdd1',
@@ -26,15 +26,31 @@ export function plathe(mb, prof, cx, cy, col, N = 36) {
   );
 }
 /**
+ * A corrugated body as a pair «smooth from afar (lod 'f') / ribbed near the camera (lod 'n')». On a phone (meshState.lite) meshes() drops every
+ * near-only part without `hw` / `det`, so the pair would lose its near half and the hose would vanish close to the camera (ph2): there the one
+ * ribbed body is drawn at any distance (ribSweep makes it light on a phone: twice the pitch, a zigzag), without the level of detail.
+ * @param {object} mb mesh builder
+ * @param {() => void} smooth draws the smooth stand-in
+ * @param {() => void} ribs draws the ribbed body
+ */
+function gofLod(mb, smooth, ribs) {
+  if (meshState.lite) return ribs();
+  mb.lod('f');
+  smooth();
+  mb.lod('n');
+  ribs();
+  mb.lod('');
+}
+/**
  * Corrugated hose (гофра): a smooth hose from afar, ribs near the camera. pts — a path (rounded here), r — outer radius.
  */
 export function gofra(mb, pts, r, col, bend = 40) {
   const P = roundPath(pts, bend).pts;
-  mb.lod('f');
-  mb.sweep(P, r * 0.94, col, 16);
-  mb.lod('n');
-  ribSweep(mb, P, r, r * 0.12, r * 0.55, col, 16);
-  mb.lod('');
+  gofLod(
+    mb,
+    () => mb.sweep(P, r * 0.94, col, 16),
+    () => ribSweep(mb, P, r, r * 0.12, r * 0.55, col, 16)
+  );
 }
 /** Longest stretch of a corrugated tube whose crests are built (mm); a longer one gets a coarser pitch (the number of the faces stays bounded). */
 const GOFTUBE_MAX = 6000;
@@ -48,15 +64,17 @@ export function gofraTube(mb, pts, r, depth, pitch, col) {
   let L = 0;
   for (let i = 1; i < pts.length; i++)
     L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]);
-  mb.lod('f');
-  mb.sweep(pts, r - depth * 0.45, col, 14);
-  mb.lod('n');
-  mb.smooth(true);
-  mb.ribbed(true);
-  ribSweep(mb, pts, r, depth, pitch * Math.max(1, L / GOFTUBE_MAX), col, 14, 4);
-  mb.ribbed(false);
-  mb.smooth(false);
-  mb.lod('');
+  gofLod(
+    mb,
+    () => mb.sweep(pts, r - depth * 0.45, col, 14),
+    () => {
+      mb.smooth(true);
+      mb.ribbed(true);
+      ribSweep(mb, pts, r, depth, pitch * Math.max(1, L / GOFTUBE_MAX), col, 14, 4);
+      mb.ribbed(false);
+      mb.smooth(false);
+    }
+  );
 }
 /** Angle valve on the wall at (x, z) with a braided hose up to (tx, ty, tz). */
 export function angleValve(mb, x, z, tx, ty, tz, handle) {
@@ -511,12 +529,12 @@ export function uHook(mb, x, y, z, col = '#e4e7ea', alongY = false) {
 /** A hose given by a dense smooth path (the result of the hose solver): a corrugated one (ribs near the camera) when `rib` is set, else a smooth rubber one; pts — the axis, r — outer radius. */
 export function hoseSweep(mb, pts, r, col, rib = false) {
   mb.smooth(true);
-  if (rib) {
-    mb.lod('f');
-    mb.sweep(pts, r * 0.94, col, 14);
-    mb.lod('n');
-    ribSweep(mb, pts, r, r * 0.12, r * 0.55, col, 14);
-    mb.lod('');
-  } else mb.sweep(pts, r, col, 12);
+  if (rib)
+    gofLod(
+      mb,
+      () => mb.sweep(pts, r * 0.94, col, 14),
+      () => ribSweep(mb, pts, r, r * 0.12, r * 0.55, col, 14)
+    );
+  else mb.sweep(pts, r, col, 12);
   mb.smooth(false);
 }

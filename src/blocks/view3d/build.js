@@ -178,7 +178,14 @@ function renderCats3() {
   });
   $('#v3catsBtn').classList.toggle('on', Object.keys(cats3()).length > 0);
 }
-export function hit3(e) {
+/**
+ * The first visible hit of the ray through the pointer: what a clipping plane (section «Подрезать 3D», section plane of the camera) or the cutaway
+ * cuts off is skipped (see cutAbove).
+ * @param {{clientX:number,clientY:number}} e pointer event
+ * @param {boolean} [anyMesh] the first visible mesh of any object (a point for a command); otherwise the first pickable element
+ * @returns {null|{e:object|null,point:object,grp:*}}
+ */
+export function hit3(e, anyMesh) {
   const rect = V3.r.domElement.getBoundingClientRect();
   const m = new THREE.Vector2(
     ((e.clientX - rect.left) / rect.width) * 2 - 1,
@@ -189,7 +196,8 @@ export function hit3(e) {
   rc.setFromCamera(m, V3.cam);
   const hits = rc
     .intersectObjects(V3.root.children, true)
-    .filter(h => !h.object.userData.edge && h.object.visible && !cutAbove(h));
+    .filter(h => !h.object.userData.edge && h.object.visible && (!anyMesh || h.object.isMesh) && !cutAbove(h));
+  if (anyMesh) return hits.length ? { e: null, point: hits[0].point, grp: undefined } : null;
   for (const h of hits) {
     let o = h.object;
     while (o && o.userData.id === undefined) o = o.parent;

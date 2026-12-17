@@ -23,6 +23,8 @@ export function segQ(seg, r) {
   const b = Math.max(seg, Math.round(10 + 4 * Math.sqrt(Math.max(0, r || 0))));
   return Math.max(8, Math.min(meshState.lite ? 28 : 96, Math.round(b * meshState.TQK)));
 }
+/** The most crests of one ribbed sweep in the light build (a phone). */
+const LITE_RIBS = 100;
 /**
  * A ribbed sweep (corrugated pipe / hose) along a polyline: points every half pitch, the radius alternates between
  * r and r - depth. One mesh strip instead of a ring per rib.
@@ -30,7 +32,10 @@ export function segQ(seg, r) {
 export function ribSweep(mb, pts, r, depth, pitch, col, seg = 8, k = 2) {
   // a phone: twice the pitch, fewer sides, a zigzag instead of a wave (a quarter of the vertices of a hose)
   if (meshState.lite) {
-    pitch *= 2;
+    let len = 0;
+    for (let i = 0; i + 1 < pts.length; i++)
+      len += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1], pts[i + 1][2] - pts[i][2]);
+    pitch = Math.max(pitch * 2, len / LITE_RIBS); // a long hose keeps at most LITE_RIBS crests (on a phone the ribbed body is the only one drawn)
     seg = Math.min(seg, 10);
     k = Math.min(k, 2);
   }

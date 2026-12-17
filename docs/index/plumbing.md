@@ -884,7 +884,7 @@ Categories of the plumbing fixtures (1 rough-in, 2 sewer, 3 finish, 4 equipment)
 | `plumbCatHidden` | 78 | — | Hidden by the category switches: true for a fixture of a category that is switched off |
 | `plumbShowSet` | 83 | э | Switches the display of a category on or off (the plan and 3D redraw by the caller); returns the state (shell 2) |
 
-### src/blocks/plumbing/plumb-parts.js (522 строк)
+### src/blocks/plumbing/plumb-parts.js (540 строк)
 
 Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with a braided hose, bottle trap, deck and wall mixers (basin / kitchen), a dual flu…
 
@@ -894,21 +894,22 @@ Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with 
 | `PDARK` | 15 | в |  |
 | `PGREY` | 16 | в |  |
 | `plathe` | 19 | в | Solid of revolution about a vertical axis at (cx, cy): prof = [[r, z], ...] |
-| `gofra` | 31 | в | Corrugated hose (гофра): a smooth hose from afar, ribs near the camera |
-| `gofraTube` | 47 | в | The corrugated tube of the stainless water pipe along a ready path (it is not rounded here: the bends of the pipe are already arcs): from a… |
-| `angleValve` | 62 | в | Angle valve on the wall at (x, z) with a braided hose up to (tx, ty, tz) |
-| `partHex` | 105 | в | Colour of the first chunk of a part of a library model as '#rrggbb' (for the tubes that fill the gaps between the pieces) |
-| `basinSiphonId` | 119 | в | The id of the library siphon of a basin by the mounting: 'open' (visible, Grohe) or 'closed' (inside a vanity, McAlpine); null when the dat… |
-| `bottleTrap` | 128 | в | The siphon of a basin from the model of the manufacturer (type wsif: Grohe for the open mounting, McAlpine inside a vanity): the model is p… |
-| `deckMixer` | 146 | в | Deck mixer for a basin: round body on the deck at (x, y, z) with a short spout forward and a lever; H — height of the body (default 160) |
-| `wallMixer` | 191 | в | Wall mixer for a basin: round plate, lever on top, spout |
-| `dualButton` | 230 | в | Dual flush button on a tank lid at (x, y, z): a ring with two keys (small and large) |
-| `showerPanel` | 253 | в | Concealed shower control on the wall face at height z: thermostat (two knobs) or a single lever |
-| `rainHead` | 322 | в | Overhead shower head: a thin disc / square plate with a rounded edge and nozzles |
-| `handShowerSet` | 357 | в | Wall outlet (elbow), a holder and a hand shower hanging on it, with a hose loop |
-| `sagHose` | 468 | — | A flexible hose drooping between two points (a cubic curve with slack below the chord): the same soft sagging line as the flexible mixer co… |
-| `uHook` | 502 | в | The plastic U-hook that holds the end of a drain hose on a trap or a standpipe: an inverted U over the pipe at (x, y), the arc springs at z… |
-| `hoseSweep` | 512 | в | A hose given by a dense smooth path (the result of the hose solver): a corrugated one (ribs near the camera) when `rib` is set, else a smoo… |
+| `gofLod` | 36 | — | A corrugated body as a pair «smooth from afar (lod 'f') / ribbed near the camera (lod 'n')» |
+| `gofra` | 47 | в | Corrugated hose (гофра): a smooth hose from afar, ribs near the camera |
+| `gofraTube` | 63 | в | The corrugated tube of the stainless water pipe along a ready path (it is not rounded here: the bends of the pipe are already arcs): from a… |
+| `angleValve` | 80 | в | Angle valve on the wall at (x, z) with a braided hose up to (tx, ty, tz) |
+| `partHex` | 123 | в | Colour of the first chunk of a part of a library model as '#rrggbb' (for the tubes that fill the gaps between the pieces) |
+| `basinSiphonId` | 137 | в | The id of the library siphon of a basin by the mounting: 'open' (visible, Grohe) or 'closed' (inside a vanity, McAlpine); null when the dat… |
+| `bottleTrap` | 146 | в | The siphon of a basin from the model of the manufacturer (type wsif: Grohe for the open mounting, McAlpine inside a vanity): the model is p… |
+| `deckMixer` | 164 | в | Deck mixer for a basin: round body on the deck at (x, y, z) with a short spout forward and a lever; H — height of the body (default 160) |
+| `wallMixer` | 209 | в | Wall mixer for a basin: round plate, lever on top, spout |
+| `dualButton` | 248 | в | Dual flush button on a tank lid at (x, y, z): a ring with two keys (small and large) |
+| `showerPanel` | 271 | в | Concealed shower control on the wall face at height z: thermostat (two knobs) or a single lever |
+| `rainHead` | 340 | в | Overhead shower head: a thin disc / square plate with a rounded edge and nozzles |
+| `handShowerSet` | 375 | в | Wall outlet (elbow), a holder and a hand shower hanging on it, with a hose loop |
+| `sagHose` | 486 | — | A flexible hose drooping between two points (a cubic curve with slack below the chord): the same soft sagging line as the flexible mixer co… |
+| `uHook` | 520 | в | The plastic U-hook that holds the end of a drain hose on a trap or a standpipe: an inverted U over the pipe at (x, y), the arc springs at z… |
+| `hoseSweep` | 530 | в | A hose given by a dense smooth path (the result of the hose solver): a corrugated one (ribs near the camera) when `rib` is set, else a smoo… |
 
 ### src/blocks/plumbing/risers.js (643 строк)
 

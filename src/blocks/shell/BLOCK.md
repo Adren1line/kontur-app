@@ -83,7 +83,7 @@
 | model | 1 | 32 / 228 | ок |
 | catalog | 2 | 12 / 64 | ок |
 | checks | 2 | 4 / 7 | ок |
-| commands | 2 | 24 / 75 | ок |
+| commands | 2 | 24 / 76 | ок |
 | io | 2 | 6 / 27 | ок |
 | routing | 2 | 5 / 29 | ок |
 | spec | 2 | 8 / 23 | ок |
@@ -123,7 +123,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 1101 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 1102 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 281 | Command line: log, prompt, input parsing, history |
@@ -168,7 +168,7 @@
 | `src/ui/wall-types-dialog.js` | 781 | Wall types dialog |
 | `src/ui/workspaces.js` | 538 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 44 модулей, 17263 строк.
+Итого: 44 модулей, 17264 строк.
 <!-- auto:end -->
 
 ## Инварианты

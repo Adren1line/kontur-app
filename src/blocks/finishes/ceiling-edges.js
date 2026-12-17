@@ -15,7 +15,7 @@
 import { S, documentState } from '../../core/document.js';
 import { P, add, clamp, dist, dot, inPoly, mul, nrm, sub } from '../../core/geom.js';
 import { query } from '../../core/query.js';
-import { SH_T, ceilFrameEdges, ceilOutline, prismL, wallInfo } from '../building/index.js';
+import { SH_T, ceilFrameEdges, ceilOutline, opInfo, prismL, wallInfo } from '../building/index.js';
 
 export const CEIL_CORN = { none: 'Без обработки', round: 'Скругление', chamfer: 'Фаска', notch: 'Обратная выборка' };
 export const CEIL_CORN_IN = { none: 'Без обработки', round: 'Скругление', chamfer: 'Фаска' };
@@ -211,6 +211,18 @@ function ceilRuns(e) {
   });
   const others = query('ceil', o => o !== e && o.pts && o.pts.length > 2);
   const oPolys = others.map(o => ceilOutline(o));
+  // openings (doors, windows, passages): two ceilings that meet inside a wall meet in the open only where an opening is
+  const ops = [];
+  for (const t of ['door', 'opening', 'window'])
+    for (const o of query(t)) {
+      let I = null;
+      try {
+        I = opInfo(o);
+      } catch (err) {
+        I = null;
+      }
+      if (I) ops.push({ o, rect: I.rect, z0: +o.sill || 0, z1: (+o.sill || 0) + (+o.h || 0) });
+    }
   const fe = ceilFrameEdges(e);
   const classify = (p, outw) => {
     for (const f of fe) {
@@ -223,12 +235,18 @@ function ceilRuns(e) {
     }
     for (const d of [25, 60]) {
       const q = add(p, mul(outw, d));
-      if (wpolys.some(w => w && inPoly(q, w))) return { kind: 'wall' };
       const k = oPolys.findIndex(o => o && inPoly(q, o));
+      if (wpolys.some(w => w && inPoly(q, w))) {
+        // inside a wall: the step between two ceilings that meet here shows only in the opening of that wall
+        const op = k >= 0 ? ops.find(x => inPoly(q, x.rect)) : null;
+        if (op) return { kind: 'ceil', o: others[k], op };
+        return { kind: 'wall' };
+      }
       if (k >= 0) return { kind: 'ceil', o: others[k] };
     }
     return { kind: 'free' };
   };
+  const sameCls = (c, d) => c.kind === d.kind && c.o === d.o && c.f === d.f && c.op === d.op;
   for (let i = 0; i < n; i++) {
     const a = pts[i],
       b = pts[(i + 1) % n];
@@ -236,19 +254,30 @@ function ceilRuns(e) {
     if (L < 1) continue;
     const u = mul(sub(b, a), 1 / L);
     const outw = A > 0 ? P(u.y, -u.x) : P(-u.y, u.x);
+    const at = s => classify(add(a, mul(u, s)), outw);
     const step = Math.max(40, Math.min(200, L / 6));
-    let cur = null;
-    for (let s = 0; s < L; s += step) {
-      const s1 = Math.min(L, s + step);
-      const c = classify(add(a, mul(u, (s + s1) / 2)), outw);
-      if (cur && cur.kind === c.kind && cur.o === c.o && cur.f === c.f) cur.s1 = s1;
-      else {
-        if (cur) res.push(cur);
-        cur = { ...c, s0: s, s1 };
+    // samples in the middle of the steps; the boundary between two different neighbours is found by bisection
+    // (to a millimetre), so a neighbour that starts between two samples does not leave a gap or a double face
+    const mids = [];
+    for (let s = 0; s < L; s += step) mids.push((s + Math.min(L, s + step)) / 2);
+    const cls = mids.map(at);
+    let cur = { ...cls[0], s0: 0, s1: L };
+    const edgeRuns = [];
+    for (let k = 1; k < mids.length; k++) {
+      if (sameCls(cur, cls[k])) continue;
+      let lo = mids[k - 1],
+        hi = mids[k];
+      for (let it = 0; it < 8 && hi - lo > 0.5; it++) {
+        const m = (lo + hi) / 2;
+        if (sameCls(cur, at(m))) lo = m;
+        else hi = m;
       }
+      cur.s1 = (lo + hi) / 2;
+      edgeRuns.push(cur);
+      cur = { ...cls[k], s0: cur.s1, s1: L };
     }
-    if (cur) res.push(cur);
-    for (const r of res) if (!r.a) Object.assign(r, { a: add(a, mul(u, r.s0)), b: add(a, mul(u, r.s1)), u, outw });
+    edgeRuns.push(cur);
+    for (const r of edgeRuns) res.push(Object.assign(r, { a: add(a, mul(u, r.s0)), b: add(a, mul(u, r.s1)), u, outw }));
   }
   // a niche inside the ceiling (a hole): its edges are runs of their own
   for (const f of fe)
@@ -278,7 +307,12 @@ function ceilRuns(e) {
                 : o;
         if (drawer === e) {
           r.z0 = Math.min(ze, zo);
-          r.z1 = Math.max(ze, zo) + (ze < zo && o.kind === 'gkl' ? 0 : 0);
+          r.z1 = Math.max(ze, zo);
+          // in a doorway the step shows only as high as the opening
+          if (r.op) {
+            r.z0 = Math.max(r.z0, r.op.z0);
+            r.z1 = Math.min(r.z1, r.op.z1);
+          }
         }
       }
       r.joint = e.kind === 'gkl' && o.kind === 'gkl' && e.sep !== true && o.sep !== true;

@@ -1207,7 +1207,7 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | `gklFrame3D` | 1107 | э | (shell 2, views 1) |
 | `gklFaceGroup` | 1329 | в | The sheets of a plasterboard wall on a bare face (no finishing): the outer layer as thin sheets with the texture of its kind (grey / green… |
 | `drawStudsPlan` | 1391 | э | plan: studs as real C-sections, timber / UA at door openings, junction studs (view2d 1) |
-| `opInfo` | 1501 | э | (hvac 3, furniture 2, shell 2, finishes 1, heating 1, io 1, view2d 1) |
+| `opInfo` | 1501 | э | (hvac 3, finishes 2, furniture 2, shell 2, heating 1, io 1, view2d 1) |
 | `wallNiches` | 1523 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
 | `userNiches` | 1527 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
 | `wallFrame` | 1547 | э | (view3d 1, views 1) |

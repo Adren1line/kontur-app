@@ -108,7 +108,7 @@
 | uikit | 2 | 10 / 28 | ок |
 | view2d | 2 | 6 / 15 | ок |
 | view3d | 2 | 5 / 8 | ок |
-| building | 3a | 15 / 52 | ок |
+| building | 3a | 15 / 53 | ок |
 | electrical | 3b | 2 / 2 | мимо depends, между 3b |
 | plumbing | 3b | 1 / 1 | мимо depends, между 3b |
 | shell | 4 | 2 / 2 | мимо depends, выше слоем |
@@ -135,7 +135,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/finishes/ceiling-edges.js` | 324 | What lies along the edges of a ceiling, and what follows from it: - corners of the outline: rounded, chamfered or notched (a quarter-circle cut out of an outer… |
+| `src/blocks/finishes/ceiling-edges.js` | 358 | What lies along the edges of a ceiling, and what follows from it: - corners of the outline: rounded, chamfered or notched (a quarter-circle cut out of an outer… |
 | `src/blocks/finishes/checks-finishes.js` | 173 | Checks of the finishes block (docs/validation.js runs them): tile layouts with narrow cuts, flush panels (chase, depth) in the wall zones, mirrors, curtain nic… |
 | `src/blocks/finishes/curtains.js` | 835 | Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling, ceiling plastic or aluminium rails, wall rods on brackets, wall profile rails,… |
 | `src/blocks/finishes/evroplast-db.js` | 20 | Сечения карнизов, плинтусов и молдингов Европласт (162 артикулов): генерируется tools/evroplast-profiles.js из DXF (models/inbox/evroplast) и models/src/interi… |
@@ -154,7 +154,7 @@
 | `src/blocks/finishes/trims.js` | 1072 | Transition elements: plinths, shadow gaps, cornices |
 | `src/blocks/finishes/ved-finishes.js` | 215 | Source of ведомостей «Ведомость отделки помещений»: по помещению — покрытие пола (материал, раскладка, размер), стяжка, потолки (registry blocks/spec/ved-model) |
 
-Итого: 18 модулей, 10399 строк.
+Итого: 18 модулей, 10433 строк.
 <!-- auto:end -->
 
 ## Инварианты

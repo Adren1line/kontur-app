@@ -2447,6 +2447,10 @@
     "building",
     "view3d"
   ],
+  "1311-door-dxf-hatch.test.js": [
+    "io",
+    "building"
+  ],
   "1310-door-tz-set.test.js": [
     "building",
     "furniture",
@@ -2475,6 +2479,12 @@
   ],
   "1340-door-leaf-visible-browser.test.js": [
     "building",
+    "view3d",
+    "geometry"
+  ],
+  "1342-gofra-phone-lod-browser.test.js": [
+    "plumbing",
+    "electrical",
     "view3d",
     "geometry"
   ],
@@ -2540,5 +2550,16 @@
   "1435-furniture-aventos-levers.test.js": [
     "furniture",
     "catalog"
+  ],
+  "1436-ceil-step-closure.test.js": [
+    "finishes",
+    "building"
+  ],
+  "1437-ceil-step-closure-browser.test.js": [
+    "finishes",
+    "building"
+  ],
+  "1440-pick3-clip-browser.test.js": [
+    "view3d"
   ]
 }

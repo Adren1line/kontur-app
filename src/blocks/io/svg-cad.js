@@ -267,7 +267,65 @@ const SVG_INH = [
  * Walks a parsed SVG and paints it with canvas calls on ctx (a recorder or a real canvas).
  * hooks: { el(el, style) — before each element, pen(strokeWidth) — before each stroke }.
  */
-export function svgPaint(ctx, root, hooks = {}) {
+export function svgPaint(ctx0, root, hooks = {}) {
+  // path box in the local coordinates of the element — the area a pattern fill has to cover
+  let bb = null;
+  const grow = (x, y) => {
+    if (!bb) bb = [x, y, x, y];
+    else {
+      if (x < bb[0]) bb[0] = x;
+      if (y < bb[1]) bb[1] = y;
+      if (x > bb[2]) bb[2] = x;
+      if (y > bb[3]) bb[3] = y;
+    }
+  };
+  const PTS = {
+    moveTo: a => [[a[0], a[1]]],
+    lineTo: a => [[a[0], a[1]]],
+    bezierCurveTo: a => [
+      [a[0], a[1]],
+      [a[2], a[3]],
+      [a[4], a[5]]
+    ],
+    quadraticCurveTo: a => [
+      [a[0], a[1]],
+      [a[2], a[3]]
+    ],
+    rect: a => [
+      [a[0], a[1]],
+      [a[0] + a[2], a[1] + a[3]]
+    ],
+    arc: a => [
+      [a[0] - a[2], a[1] - a[2]],
+      [a[0] + a[2], a[1] + a[2]]
+    ],
+    ellipse: a => [
+      [a[0] - a[2], a[1] - a[3]],
+      [a[0] + a[2], a[1] + a[3]]
+    ]
+  };
+  const ctx = new Proxy(ctx0, {
+    get(t, k) {
+      const v = t[k];
+      if (typeof v !== 'function') return v;
+      return (...a) => {
+        if (k === 'beginPath') bb = null;
+        else if (PTS[k]) for (const p of PTS[k](a)) grow(p[0], p[1]);
+        return v.apply(t, a);
+      };
+    },
+    set(t, k, v) {
+      t[k] = v;
+      return true;
+    }
+  });
+  // patterns of the document by id (a fill="url(#id)" is drawn as the pattern lines clipped to the shape)
+  const pats = new Map();
+  (function seek(n) {
+    if (n.nodeType !== 1) return;
+    if (n.nodeName.toLowerCase() === 'pattern' && n.getAttribute('id')) pats.set(n.getAttribute('id'), n);
+    for (const c of n.childNodes) seek(c);
+  })(root);
   const walk = (el, inh) => {
     if (el.nodeType !== 1) return;
     const tag = el.nodeName.toLowerCase();
@@ -290,8 +348,61 @@ export function svgPaint(ctx, root, hooks = {}) {
     if (Number.isFinite(op) && el.getAttribute('opacity') != null) ctx.globalAlpha *= op;
     if (hooks.el) hooks.el(el, S);
     const f = a => parseFloat(el.getAttribute(a)) || 0;
+    const hatchFill = (pat, box, S0) => {
+      const w = parseFloat(pat.getAttribute('width')) || 0,
+        h = parseFloat(pat.getAttribute('height')) || 0;
+      if (!(w > 0 && h > 0)) return;
+      const M = svgTf(
+        (pat.getAttribute('patternTransform') || '') +
+          ' translate(' +
+          (parseFloat(pat.getAttribute('x')) || 0) +
+          ',' +
+          (parseFloat(pat.getAttribute('y')) || 0) +
+          ')'
+      );
+      const det = M[0] * M[3] - M[1] * M[2];
+      if (Math.abs(det) < 1e-12) return;
+      let u0 = Infinity,
+        u1 = -Infinity,
+        v0 = Infinity,
+        v1 = -Infinity;
+      for (const [x, y] of [
+        [box[0], box[1]],
+        [box[2], box[1]],
+        [box[2], box[3]],
+        [box[0], box[3]]
+      ]) {
+        const px = x - M[4],
+          py = y - M[5];
+        const u = (M[3] * px - M[2] * py) / det,
+          v = (-M[1] * px + M[0] * py) / det;
+        u0 = Math.min(u0, u);
+        u1 = Math.max(u1, u);
+        v0 = Math.min(v0, v);
+        v1 = Math.max(v1, v);
+      }
+      const i0 = Math.floor(u0 / w),
+        i1 = Math.ceil(u1 / w),
+        j0 = Math.floor(v0 / h),
+        j1 = Math.ceil(v1 / h);
+      if ((i1 - i0 + 1) * (j1 - j0 + 1) > 40000) return;
+      const keep = bb;
+      ctx.save();
+      ctx.clip();
+      ctx.transform(...M);
+      for (let i = i0; i <= i1; i++)
+        for (let j = j0; j <= j1; j++) {
+          ctx.save();
+          ctx.translate(i * w, j * h);
+          for (const c of pat.childNodes) walk(c, { fill: 'none' });
+          ctx.restore();
+        }
+      ctx.restore();
+      bb = keep;
+    };
     const paint = () => {
       const fill = S.fill == null ? '#000' : S.fill;
+      const um = /^url\(\s*['"]?#([^)'"\s]+)/.exec(fill || '');
       if (fill && fill !== 'none' && !/^url/.test(fill)) {
         ctx.save();
         ctx.fillStyle = fill;
@@ -319,6 +430,8 @@ export function svgPaint(ctx, root, hooks = {}) {
         ctx.stroke();
         ctx.restore();
       }
+      // the pattern after the outline: its lines clip against the path that is still current
+      if (um && pats.has(um[1]) && bb) hatchFill(pats.get(um[1]), bb.slice());
     };
     switch (tag) {
       case 'svg':

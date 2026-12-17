@@ -71,7 +71,7 @@ import {
   vaultWrapFile
 } from '../blocks/catalog/index.js';
 import { issuesNow, validate } from '../blocks/checks/index.js';
-import { CMDS, commandsState, mkDuct, placeOnWall, startCmd } from '../blocks/commands/index.js';
+import { CMDS, commandsState, mkDuct, mkPipe, placeOnWall, startCmd } from '../blocks/commands/index.js';
 import { initDynamicInput, modifyState, tFont, textEditor } from '../blocks/drafting/index.js';
 import { clipModel, clipStations } from '../blocks/electrical/conduit-clips.js';
 import {
@@ -629,6 +629,7 @@ function xBoot() {
     mpCatalogCards,
     camSnaps,
     startCmd,
+    mkPipe,
     fpInfo,
     fpOpen,
     fpRegions,

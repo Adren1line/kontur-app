@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/finishes/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/finishes/ceiling-edges.js (324 строк)
+### src/blocks/finishes/ceiling-edges.js (358 строк)
 
 What lies along the edges of a ceiling, and what follows from it: - corners of the outline: rounded, chamfered or notched (a quarter-circle cut out of an outer…
 
@@ -18,10 +18,10 @@ What lies along the edges of a ceiling, and what follows from it: - corners of t
 | `nicheTop` | 175 | в | Top of a niche: the highest of the ceilings that touch it plus its depth |
 | `ceilNicheTaken` | 182 | в | True when a ceiling takes the niche of the curtain rail with this id (a board of a plasterboard ceiling closes it) |
 | `ceilRuns` | 191 | — | Runs along the outline of a ceiling: [{a, b, len, kind: 'wall' \| 'ceil' \| 'niche' \| 'free', o (the other ceiling), z0, z1 (a board to draw,… |
-| `ceilBoards` | 290 | э | Boards of a ceiling (free edges up to the slab, steps to the neighbour): [{a, b, inw, z0, z1, len}] (building 1) |
-| `ceilGroup` | 296 | э | Plasterboard ceilings joined into one frame with e (sorted by id; [e] when alone or separate) (building 1) |
-| `ceilJointLen` | 311 | э | Length of the edges a ceiling shares with the ceilings of its joint frame, m (building 1) |
-| `ceilBoardsMesh` | 319 | э | 3D boards as prisms (thickness th, inside the outline) into a mesh builder (building 1) |
+| `ceilBoards` | 324 | э | Boards of a ceiling (free edges up to the slab, steps to the neighbour): [{a, b, inw, z0, z1, len}] (building 1) |
+| `ceilGroup` | 330 | э | Plasterboard ceilings joined into one frame with e (sorted by id; [e] when alone or separate) (building 1) |
+| `ceilJointLen` | 345 | э | Length of the edges a ceiling shares with the ceilings of its joint frame, m (building 1) |
+| `ceilBoardsMesh` | 353 | э | 3D boards as prisms (thickness th, inside the outline) into a mesh builder (building 1) |
 
 ### src/blocks/finishes/checks-finishes.js (173 строк)
 
