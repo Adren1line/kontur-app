@@ -12,6 +12,7 @@
  * cfg.lift: '' — no choice (the old row of the specification by the height of the front, no model), 'none' — no lift, else a key of AV_KINDS.
  */
 import { libModelsOf } from '../catalog/index.js';
+import { esc } from '../uikit/index.js';
 
 /**
  * @typedef {Object} AvMech
@@ -590,7 +591,7 @@ function avKin(kind, dm) {
 /** Motion of the parts of the front of a kind (AV_KINDS[kind].move): the kinematics of its levers. */
 const avMv = kind => (t, d) => avKin(kind, d).parts(t);
 /** @type {Object<string,AvKind>} */
-export const AV_KINDS = {
+const AV_KINDS = {
   hki: {
     n: 'AVENTOS HKi (встроенный)',
     how: 'поворот вверх, механизм встроен в боковины (фрезеровка), петли не нужны',
@@ -768,11 +769,64 @@ export const AV_KINDS = {
   }
 };
 /** Keys of the kinds in the order of the list of the UI. */
-export const AV_ORDER = ['hk', 'hks', 'hkxs', 'hki', 'hf', 'hs', 'hl'];
+const AV_ORDER = ['hk', 'hks', 'hkxs', 'hki', 'hf', 'hs', 'hl'];
 
 /** Kind of the choice (AV_KINDS) of a config, or null (no choice or «нет»). */
-export function avLiftKind(c) {
+function avLiftKind(c) {
   return c && c.lift && AV_KINDS[c.lift] ? AV_KINDS[c.lift] : null;
+}
+/**
+ * The fields of the choice of the AVENTOS lift of a flap by hand — the same for the casework, the kitchen and the sheet furniture (R13): the kind, the power mechanism (the one the
+ * power factor calls for is marked «рекомендуется»), the lever (the kinds that have a choice), the weight of one handle (cfg.liftHg, for LF) and the hint by the catalogue
+ * (avHint: the range of the height of the cabinet, the weight of the front by the program data, LF = KH × FG, the mechanisms and the levers of the table of the catalogue).
+ * @param {object} c config (lift, liftArt, liftArm, liftHg)
+ * @param {object|null} d sizes of the flap (avHint: KH, KB, LW, FG, HG, push), null — no flap to count by
+ * @param {{sel:function(string,string,string,Array<[string,string]>):string,num:function(string,string,number,string):string}} F builders of the
+ *   fields of the window (a select with the label, key, value and options; a number field)
+ * @returns {string} html
+ */
+export function avLiftFields(c, d, F) {
+  const k = avLiftKind(c);
+  const sel = (lab, key, v, list) => F.sel(lab, key, v, [['', '— не выбран —'], ...list]);
+  const h = k && d ? avHint(c.lift, d) : null;
+  return (
+    F.sel('Подъёмник (вручную)', 'lift', c.lift || '', [
+      ['', 'как раньше: строка по высоте, без модели'],
+      ['none', 'нет'],
+      ...AV_ORDER.map(q => [q, AV_KINDS[q].n])
+    ]) +
+    (k
+      ? sel(
+          'Силовой механизм',
+          'liftArt',
+          c.liftArt,
+          k.mechs.map(m => [
+            m.art,
+            m.art +
+              (m.lf ? ` · LF ${m.lf[0]}–${m.lf[1]}` : m.kh ? ` · KH ${m.kh[0]}–${m.kh[1]}` : '') +
+              (m.tip ? ' · TIP-ON' : '') +
+              (h && h.rec === m.art ? ' · рекомендуется' : '')
+          ])
+        ) +
+        (k.arms
+          ? sel(
+              'Рычаг',
+              'liftArm',
+              c.liftArm,
+              k.arms.map(m => [
+                m.art,
+                `${m.art} · KH ${m.kh[0]}–${m.kh[1]}${m.fg ? ` · FG ${m.fg[0]}–${m.fg[1]} кг` : ''}`
+              ])
+            )
+          : '') +
+        F.num('Вес ручки, кг (для LF)', 'liftHg', c.liftHg || 0, 'step="0.05" min="0"') +
+        `<div class="hint ${h && !h.ok ? 'warn' : ''}">${h ? h.lines.map(x => esc(x)).join('<br>') : ''}</div>`
+      : '')
+  );
+}
+/** After a change of the key `key` of the lift fields: the articles of another kind do not fit — a new kind clears the mechanism and the lever. */
+export function avFieldChanged(c, key) {
+  if (key === 'lift') c.liftArt = c.liftArm = '';
 }
 /** Whether the config gives a choice of a lift (a kind is chosen, or «нет»): the old row of the specification is replaced. */
 export function avChosen(c) {
@@ -807,6 +861,12 @@ export function avRec(m) {
 export function avFrontKg(f) {
   const kg = f && f.ft && f.ft.kg;
   return kg ? Math.round(((f.x1 - f.x0) * (f.z1 - f.z0) * kg) / 1e4) / 100 : null;
+}
+/** Mass of 1 m² of a front of MDF 19 mm, kg (the program data: the casework CW_FT.mdf); a front of another thickness — in proportion to it (avMdfKg). */
+export const AV_MDF_KG = 14.4;
+/** Mass of 1 m² of a front of MDF of the thickness t mm, kg: AV_MDF_KG × t / 19 (the program's own estimate, as for the carcass boards in cwMass). */
+export function avMdfKg(t) {
+  return Math.round(((AV_MDF_KG * t) / 19) * 100) / 100;
 }
 /** Whether v is in the range r = [from, to] (a null end is open, no range is always true). */
 const inR = (v, r) => !r || ((r[0] === null || v >= r[0]) && (r[1] === null || v <= r[1]));
@@ -851,7 +911,7 @@ function avLF(kind, d) {
  *   one handle (kg), TIP-ON
  * @returns {{ok:boolean,lines:string[],mechs:string[],arms:string[],rec:string|null}}
  */
-export function avHint(kind, d) {
+function avHint(kind, d) {
   const k = AV_KINDS[kind];
   if (!k) return { ok: true, lines: [], mechs: [], arms: [], rec: null };
   const lines = [

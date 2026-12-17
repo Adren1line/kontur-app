@@ -26,6 +26,7 @@ import { cR, esc, escNum, log, xGroups } from '../uikit/index.js';
 import { captionBox, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import {
+  AV_MDF_KG,
   avArms,
   avBill,
   avChecks,
@@ -110,7 +111,7 @@ export var CW_PR = {
 /** Front types: thickness, sheet material for the cutting list (or an order item), mass kg/m². */
 export var CW_FT = {
   ldsp: { n: 'ЛДСП 16, кромка ПВХ 2 мм', t: 16, mat: 'ldsp', kg: 11.5 },
-  mdf: { n: 'МДФ 19 крашеный (эмаль), гладкий', t: 19, mat: 'front', kg: 14.4, mdf: true },
+  mdf: { n: 'МДФ 19 крашеный (эмаль), гладкий', t: 19, mat: 'front', kg: AV_MDF_KG, mdf: true },
   mill: { n: 'МДФ 19 крашеный, фрезеровка', t: 19, mat: 'front', kg: 14.4, mdf: true, mill: true },
   shaker: { n: 'МДФ 22 филёнчатый (шейкер)', t: 22, mat: 'front', kg: 15.8, mdf: true, frame: 70 },
   classic: {

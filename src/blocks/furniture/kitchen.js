@@ -20,7 +20,21 @@ import { DEVK } from '../routing/index.js';
 import { cR, esc, openWindow, xGroups } from '../uikit/index.js';
 import { captionBox, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
-import { avArms, avBill, avChosen, avFrontLocal, avHalves } from './aventos.js';
+import {
+  avArms,
+  avBill,
+  avChecks,
+  avChosen,
+  avFieldChanged,
+  avFrontKg,
+  avFrontLocal,
+  avHalves,
+  avLiftFields,
+  avMdfKg,
+  avMech,
+  avMechTop,
+  avRec
+} from './aventos.js';
 import { BLUM_DR, BLUM_NL, cabParts, hingesFor } from './cabinets.js';
 import { dr3Box, dr3Cut, dr3FrontBores, dr3Handle, dr3HandleSpots, dr3Screws } from './drill-3d.js';
 import { drBores, drRows, drillUnit } from './drilling.js';
@@ -39,6 +53,7 @@ import {
   hwLegsPut,
   hwPutDrawer,
   hwPutHinges,
+  hwPutLift,
   hwPutLiftArms,
   hwPutRunners,
   hwReady,
@@ -770,7 +785,7 @@ export function kitTopHoles(e, it) {
  * edge (95°), a drawer comes out by 0.9·NL, a flap of a lift goes up and out by the kind of the lift `lift` (cfg.lift, aventos.js avMove; none — as HK),
  * a dishwasher door folds down. `xf` takes the run to the world.
  */
-function kitMove(A, gid, f, it, xf, d, ft, nl, hg, lift = '') {
+function kitMove(A, gid, f, it, xf, d, ft, nl, hg, lift = '', arm = '') {
   const base = (x, y, z) => xf(it.s0 + x, y, z);
   const mv = { gid, kind: f.kind, base };
   const py = d + ft;
@@ -795,7 +810,7 @@ function kitMove(A, gid, f, it, xf, d, ft, nl, hg, lift = '') {
   }
   if (!mv.local) {
     if (f.kind === 'flap') {
-      const dm = kitFlapDims(f, ft);
+      const dm = kitFlapDims(f, ft, arm);
       mv.local = avFrontLocal(lift, dm, py, f.z1, 'upper');
       // HF: the lower front folds on the upper one (its group gid + 'B', kitUnitMeshes)
       if (avHalves(lift, f.z0, f.z1, KIT_FG).length > 1)
@@ -823,13 +838,64 @@ function kitMove(A, gid, f, it, xf, d, ft, nl, hg, lift = '') {
 }
 /** Thickness of the carcass panels of a kitchen module, mm (the inner faces of the side panels: kitHingeSpec, kitLiftArms). */
 const KIT_CT = 16;
+/** Thickness of the fronts of the kitchen modules, mm. */
+const KIT_FT = 18;
+/**
+ * Sizes of a kitchen flap for the choice of the AVENTOS lift (aventos.js avHint / avChecks / avBill): the height of the cabinet KH (the flap and a gap), the width of the front, the
+ * inner width of the module, the weight of the front (MDF of the thickness of the kitchen fronts, program data), the weight of one handle (cfg.liftHg) and TIP-ON (no handle).
+ * @param {object} e kitchen
+ * @param {object} f front (kind 'flap', kitFrontsOf)
+ * @param {number} w width of the module
+ * @returns {{KH:number,KB:number,LW:number,FG:number|null,HG:number,push:boolean}}
+ */
+function kitLiftDims(e, f, w) {
+  return {
+    KH: kitFlapDims(f, KIT_FT).KH,
+    KB: f.x1 - f.x0,
+    LW: w - 2 * KIT_CT,
+    FG: avFrontKg({ ...f, ft: { kg: avMdfKg(KIT_FT) } }),
+    HG: +e.cfg.liftHg || 0,
+    push: e.cfg.handle === 'tipon'
+  };
+}
+/**
+ * The flaps of the wall modules of a kitchen (the modules with the AVENTOS lift): [{ it, f }] in the order of the layout.
+ * @param {object} e kitchen
+ * @param {object} [L] kitLayout(e)
+ */
+function kitFlaps(e, L = kitLayout(e)) {
+  const out = [];
+  for (const it of L.items)
+    if (it.row === 'up' && !it.m.parts) for (const f of kitFrontsOf(e, it)) if (f.kind === 'flap') out.push({ it, f });
+  return out;
+}
+/**
+ * The power mechanisms of the chosen AVENTOS on both side panels of a wall module (hw-models.js hwPutLift, as in the casework): the front end at the front edge of the panel, the top
+ * under the top panel by the instruction of Blum (aventos.js avMechTop; HK-S, HK-XS, HKi — no number: under the top panel). Nothing while no lift is chosen or its model is not loaded.
+ * @param {object} mb builder of the carcass in the frame of the module
+ * @param {object} c kitchen config (lift, liftArt)
+ * @param {object} f front (kind 'flap')
+ * @param {number} w width of the module
+ * @param {number} d y of the front edge of the side panel
+ * @param {object} dm kitFlapDims
+ */
+function kitLiftPut(mb, c, f, w, d, dm) {
+  if (!avChosen(c)) return;
+  const rec = avRec(avMech(c));
+  if (!rec) return;
+  const mt = avMechTop(c.lift, dm);
+  mb.tag('Подъёмник AVENTOS (механизм)');
+  for (const sd of ['L', 'R'])
+    hwPutLift(mb, rec, sd, sd === 'L' ? KIT_CT : w - KIT_CT, d, f.z1 + (mt === null ? dm.zu : mt));
+}
 /**
  * Sizes of the kinematics of the lift of a kitchen flap (aventos.js AvMoveDims): the carcass of KIT_CT mm, its top half a gap of the fronts over the front.
  * @param {object} f front (kind 'flap')
  * @param {number} ft thickness of the front
+ * @param {string} [arm] article of the lever (cfg.liftArm: the kinds with a choice of levers draw it by its length)
  */
-function kitFlapDims(f, ft) {
-  return { H: f.z1 - f.z0, T: ft, g: KIT_FG, zc: KIT_FG / 2, zu: KIT_FG / 2 - KIT_CT, KH: f.z1 - f.z0 + KIT_FG };
+function kitFlapDims(f, ft, arm = '') {
+  return { H: f.z1 - f.z0, T: ft, g: KIT_FG, zc: KIT_FG / 2, zu: KIT_FG / 2 - KIT_CT, KH: f.z1 - f.z0 + KIT_FG, arm };
 }
 /**
  * The levers of the lift of a flap of a kitchen module on both side panels (aventos.js avArms → hw-models.js hwPutLiftArms; approximation, MISSING-av4).
@@ -895,7 +961,7 @@ export function kitBuild(e, mb, o) {
   const c = e.cfg,
     L = kitLayout(e);
   const cd = c.depth - 40,
-    ft = 18;
+    ft = KIT_FT;
   const zt = c.legs + c.baseH;
   const BK = '#16181b';
   const SUBS = [];
@@ -1058,7 +1124,7 @@ export function kitBuild(e, mb, o) {
             F.grp('');
           }
           if (gid) {
-            kitMove(A, gid, f, it, xf, cd, ft, nl, hg, c.lift);
+            kitMove(A, gid, f, it, xf, cd, ft, nl, hg, c.lift, c.liftArm);
             if (f.kind === 'drawer' && !dm) {
               // the box of the drawer behind its front, it comes out with it (only in the animation: closed it is hidden in the carcass)
               mb.tag('Ящик (корпус выдвижной)');
@@ -1175,13 +1241,14 @@ export function kitBuild(e, mb, o) {
           hg = kitHingesPut(F, SBp.F, f, w, d, kitXFlip(it.r), gid);
           F.grp('');
         }
-        if (gid) kitMove(A, gid, f, it, xf, d, ft, 0, hg, c.lift);
+        if (gid) kitMove(A, gid, f, it, xf, d, ft, 0, hg, c.lift, c.liftArm);
         if (f.kind === 'flap') {
           // the levers of the lift: closed in the static build (the animation rebuilds them: kitMove)
-          const dm = kitFlapDims(f, ft);
+          const dm = kitFlapDims(f, ft, c.liftArm);
           F.grp(gid && gid + 'L');
           kitLiftArms(F, c.lift, dm, w, d + ft, f.z1, 0);
           F.grp('');
+          kitLiftPut(SBp.F, c, f, w, d, dm);
         }
       }
     }
@@ -1884,7 +1951,7 @@ export function kitHardware(e) {
         add_(`${BLUM_DR[c.drawer]}, NL ${BLUM_NL(cd)} мм${c.handle === 'tipon' ? ', SERVO-DRIVE' : ', BLUMOTION'}`, 1);
       if (f.kind === 'flap') {
         // the lift chosen by hand (cfg.lift, aventos.js) — the same rows as the casework; no choice — the old row by the height
-        if (avChosen(c)) for (const [n, q] of avBill(c, { KB: f.x1 - f.x0, LW: f.x1 - f.x0 - 36 }) || []) add_(n, q);
+        if (avChosen(c)) for (const [n, q] of avBill(c, kitLiftDims(e, f, +it.m.w)) || []) add_(n, q);
         else add_(f.z1 - f.z0 > 450 ? 'Blum AVENTOS HF (складной подъёмник)' : 'Blum AVENTOS HK top (подъёмник)', 1);
       }
       if (f.kind === 'dw') add_('Петли для фасада ПММ (комплект Häfele)', 1);
@@ -2086,6 +2153,14 @@ export function kitChecks(e) {
     if (ws.length && Math.min(...ws.map(f => dist(f.p, sp))) > 4000)
       out.push(['info', 'Мойка далеко от стояка (> 4 м): канализацию тянуть с уклоном ≥ 2–3% — проверьте высоту.']);
   }
+  // the AVENTOS lift chosen by hand (aventos.js avChecks — the same as in the casework): a mismatch with the catalogue is a warning
+  const seenLift = new Set();
+  for (const { it, f } of kitFlaps(e, L))
+    for (const q of avChecks(c, { ...kitLiftDims(e, f, +it.m.w), where: `${KM[it.m.kind].n} ${it.m.w}` }))
+      if (!seenLift.has(q.text)) {
+        seenLift.add(q.text);
+        out.push([q.lvl, q.text]);
+      }
   return out;
 }
 /* ---------- entity ---------- */
@@ -2504,6 +2579,24 @@ export function kdE() {
 }
 /** Hooks filled by other modules (the island registers its constructor proxy). */
 export const kitHooks = {};
+/** A number field of the lift group (the weight of the handle: step 0,05 kg, not negative). */
+const kitNum = (lab, k, v) =>
+  `<label class="fl">${esc(lab)}<input type="number" data-kc="${esc(k)}" value="${Number(v)}" step="0.05" min="0"></label>`;
+/**
+ * The choice of the AVENTOS lift of the wall modules with a flap by hand (cfg.lift…, aventos.js avLiftFields — the same fields and the hint as in the casework): only while the
+ * kitchen has such a module; the hint is counted by the flap of the selected module (else by the first one).
+ * @param {object} e kitchen
+ * @param {object} L kitLayout(e)
+ * @param {function} sel builder of a select of the window (label, key, value, options)
+ * @returns {string} html
+ */
+function kitLiftUi(e, L, sel) {
+  const FL = kitFlaps(e, L);
+  if (!FL.length || e.island) return '';
+  const m = e.mods.find(x => x.id === KD.sel),
+    q = FL.find(x => x.it.m === m) || FL[0];
+  return `<div class="sech bld-sech">Подъёмник AVENTOS (верхние шкафы)</div><div class="bld-grid">${avLiftFields(e.cfg, kitLiftDims(e, q.f, +q.it.m.w), { sel, num: kitNum })}</div>`;
+}
 export function renderKitchen() {
   const e = kdE();
   if (!e) return;
@@ -2545,7 +2638,7 @@ export function renderKitchen() {
               ])
             : '')
     }
-    ${col('Фасады', 'fcol', c.fcol)}${col('Корпуса', 'ccol', c.ccol)}${isl ? '' : col('Столешница', 'topCol', c.topCol)}${isl ? '' : '<button class="btn" id="kdAuto">Заполнить автоматически</button>'}</div>`;
+    ${col('Фасады', 'fcol', c.fcol)}${col('Корпуса', 'ccol', c.ccol)}${isl ? '' : col('Столешница', 'topCol', c.topCol)}${isl ? '' : '<button class="btn" id="kdAuto">Заполнить автоматически</button>'}</div>${kitLiftUi(e, L, sel)}`;
   const groups = {};
   for (const [k, v] of Object.entries(KM)) {
     if (isl && (v.row !== 'low' || v.tall || v.fs)) continue;
@@ -2642,6 +2735,7 @@ export function renderKitchen() {
         (i.onchange = () => {
           pushUndo();
           c[i.dataset.kc] = i.type === 'number' ? parseFloat(i.value) || 0 : i.value;
+          avFieldChanged(c, i.dataset.kc);
           ch();
         })
     );

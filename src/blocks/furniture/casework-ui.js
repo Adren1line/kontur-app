@@ -13,7 +13,7 @@ import { changed, pushUndo } from '../../core/history.js';
 import { meshState } from '../../core/mesh.js';
 import { byId } from '../building/index.js';
 import { esc, openWindow } from '../uikit/index.js';
-import { AV_KINDS, AV_ORDER, avHalves, avHint, avLiftKind } from './aventos.js';
+import { avFieldChanged, avHalves, avLiftFields } from './aventos.js';
 import { BLUM_DR, BLUM_NL } from './cabinets.js';
 import {
   CW_FT,
@@ -167,51 +167,10 @@ const cwNum = (lab, k, v, extra = '') =>
 const cwSel = (lab, k, v, o, num) =>
   `<label class="fl">${lab}<select data-cw="${k}" ${num ? 'data-t="n"' : ''}>${o.map(([a, b]) => `<option value="${a}" ${String(a) === String(v) ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select></label>`;
 const cwCol = (lab, k, v) => `<label class="fl">${lab}<input type="color" data-cw="${k}" value="${v}"></label>`;
-/**
- * The choice of the AVENTOS lift of the antresol flap by hand (aventos.js): the kind, the power mechanism (the one the power factor calls for is marked «рекомендуется»), the
- * lever (the kinds that have a choice), the weight of one handle (cfg.liftHg, for LF) and the hint by the catalogue (the range of the height of the cabinet, the weight of the
- * front by the program data, LF = KH × FG, the mechanisms and levers of the table of the catalogue).
- */
+/** The choice of the AVENTOS lift of the antresol flap by hand: the fields of aventos.js avLiftFields (the same as in the kitchen and the sheet furniture). */
 const cwLiftUi = (c, G) => {
-  const f = G.fronts.find(q => q.kind === 'flap'),
-    k = avLiftKind(c),
-    d = f ? cwLiftDims(G, f) : null;
-  const sel = (lab, key, v, list) => cwSel(lab, key, v, [['', '— не выбран —'], ...list]);
-  const h = k && d ? avHint(c.lift, d) : null;
-  return (
-    cwSel('Подъёмник (вручную)', 'lift', c.lift || '', [
-      ['', 'как раньше: строка по высоте, без модели'],
-      ['none', 'нет'],
-      ...AV_ORDER.map(q => [q, AV_KINDS[q].n])
-    ]) +
-    (k
-      ? sel(
-          'Силовой механизм',
-          'liftArt',
-          c.liftArt,
-          k.mechs.map(m => [
-            m.art,
-            m.art +
-              (m.lf ? ` · LF ${m.lf[0]}–${m.lf[1]}` : m.kh ? ` · KH ${m.kh[0]}–${m.kh[1]}` : '') +
-              (m.tip ? ' · TIP-ON' : '') +
-              (h && h.rec === m.art ? ' · рекомендуется' : '')
-          ])
-        ) +
-        (k.arms
-          ? sel(
-              'Рычаг',
-              'liftArm',
-              c.liftArm,
-              k.arms.map(m => [
-                m.art,
-                `${m.art} · KH ${m.kh[0]}–${m.kh[1]}${m.fg ? ` · FG ${m.fg[0]}–${m.fg[1]} кг` : ''}`
-              ])
-            )
-          : '') +
-        cwNum('Вес ручки, кг (для LF)', 'liftHg', c.liftHg || 0, 'step="0.05" min="0"') +
-        `<div class="hint ${h && !h.ok ? 'warn' : ''}">${h ? h.lines.map(esc).join('<br>') : ''}</div>`
-      : '')
-  );
+  const f = G.fronts.find(q => q.kind === 'flap');
+  return avLiftFields(c, f ? cwLiftDims(G, f) : null, { sel: cwSel, num: cwNum });
 };
 const cwChk = (lab, k, v) =>
   `<label class="ck"><input type="checkbox" data-cw="${k}" data-t="b" ${v ? 'checked' : ''}>${lab}</label>`;
@@ -404,7 +363,7 @@ function renderCasework() {
     ${cwBlumGrp(c)}`;
   cwBind($('#cwLeft'), c, k => {
     if (k === 'build' && c.build === 'built') c.back = 'none';
-    if (k === 'lift') c.liftArt = c.liftArm = ''; // the articles of another kind do not fit
+    avFieldChanged(c, k);
   });
   const pSel = $('#cwLeft').querySelector('[data-cw="_product"]');
   if (pSel) pSel.onchange = null;

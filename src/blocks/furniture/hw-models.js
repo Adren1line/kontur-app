@@ -858,25 +858,29 @@ export function hwPutLift(mb, rec, side, xi, yFront, zTop) {
       for (const ch of P[id] || [])
         for (let k = 0; k < ch.v.length; k += 3) zMax = Math.max(zMax, rot(ch.v[k + 1], ch.v[k + 2])[1]);
   }
+  // the cap is a shell a little bigger than the mechanism: centred on it, its edge can stick out of the box of the mechanism — then the whole unit is moved inward (down from the top
+  // panel, back from the front edge, off the panel) so that the box of the unit (the mechanism and the cap) is what stands against the panel, the top panel and the front edge (av7)
+  let capSh = [0, 0, 0],
+    ub = b;
+  if (cap && !rot) {
+    const c0 = cen(b),
+      cb = hwPartBox(m, cap),
+      c1 = cen(cb);
+    capSh = [c0[0] - c1[0], c0[1] - c1[1], c0[2] - c1[2]];
+    const cs = [0, 1, 2, 3, 4, 5].map(i => cb[i] + capSh[i % 3]);
+    ub = [0, 1, 2, 3, 4, 5].map(i => (i < 3 ? Math.min(b[i], cs[i]) : Math.max(b[i], cs[i])));
+  }
   const at = sh => (fx, fy, fz) => {
     const x = fx + sh[0],
-      u = native === 'R' ? b[3] - x : x - b[0],
+      u = native === 'R' ? ub[3] - x : x - ub[0],
       X = side === 'R' ? xi - u : xi + u;
     if (rot) {
       const q = rot(fy, fz);
       return [X, yFront - st.front + (q[0] - st.a[0]), zTop + (q[1] - zMax)];
     }
-    return [X, yFront + (fy + sh[1] - b[4]), zTop + (fz + sh[2] - b[5])];
+    return [X, yFront + (fy + sh[1] - ub[4]), zTop + (fz + sh[2] - ub[5])];
   };
-  for (const id of ids) {
-    let sh = [0, 0, 0];
-    if (id === cap) {
-      const c0 = cen(b),
-        c1 = cen(hwPartBox(m, cap));
-      sh = [c0[0] - c1[0], c0[1] - c1[1], c0[2] - c1[2]];
-    }
-    hwModelPut(mb, m, [id], at(sh), side !== native);
-  }
+  for (const id of ids) hwModelPut(mb, m, [id], at(id === cap ? capSh : [0, 0, 0]), side !== native);
   return true;
 }
 /**

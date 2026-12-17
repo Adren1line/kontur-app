@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.236 — AVENTOS в кухне и листовой мебели
+
+- av7: `avLiftFields`, `avFieldChanged`, `AV_MDF_KG` (`aventos.js`); кухня — `kitLiftDims`, `kitFlaps`, `kitLiftPut`, `cfg.liftArm` в `kitFlapDims` / `kitMove`; листовая мебель — `sheetLiftDims`, `sheetChecks`; `mini3d` пересобирается по шине `libmodel`; `hwPutLift` — выравнивание по габариту механизм + колпачок. Тесты 1443, 1444, 1445.
+
 ## v59.235 — AVENTOS: модели в шкафу, порты при разрезе
 
 - av6: `liftFixes` (`tools/gen-blum-aventos.js`) — части `arm` / `rod` скрыты (`meta.hide`), `meta.stand` для HK-XS, `meta.pivots`; `AV_GEO.turn.l1 = 89,96` (по модели), `hwPutLiftArms(…, rec)`; тест 1442. HL / HS — длины моделей не сходятся с инструкцией (база знаний av6).

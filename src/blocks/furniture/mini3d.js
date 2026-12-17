@@ -14,6 +14,7 @@
  * The groups (mesh.grp) are moved per frame by a rigid motion of their vertices, not rebuilt; V.toggleAll / V.toggleOne open and close them,
  * V.setXray(true) shows the carcass, fronts and shelves translucent with thin edges and the hardware (mesh.hw) solid.
  */
+import { bus } from '../../core/bus.js';
 import { S } from '../../core/document.js';
 import { add, clamp, mul } from '../../core/geom.js';
 import { mf3GL, mf3Normals } from '../plumbing/index.js';
@@ -535,5 +536,10 @@ export function mini3D(A) {
     V.draw();
     return true;
   };
+  // a model file (the unit of the lift, a hinge, a runner) arrives later than the first build: the open view is rebuilt when its key has changed (hwReady in the key)
+  bus.on('libmodel', () => {
+    const e = V.cv && !V.cv.hidden && V.gl && A.getE ? A.getE() : null;
+    if (e && V.id === e.id && V.key !== A.sig(e)) V.show(V.cv, e);
+  });
   return V;
 }

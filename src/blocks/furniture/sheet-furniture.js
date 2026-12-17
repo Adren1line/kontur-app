@@ -14,8 +14,8 @@ import { pushUndo } from '../../core/history.js';
 import { opInfo } from '../building/index.js';
 import { FINM, faceFinishAt, zoneCalc } from '../finishes/index.js';
 import { esc, openWindow } from '../uikit/index.js';
-import { avBill, avChosen } from './aventos.js';
-import { cbDefaults, hingesFor } from './cabinets.js';
+import { avBill, avChecks, avChosen, avFieldChanged, avFrontKg, avLiftFields, avMdfKg } from './aventos.js';
+import { cabDrill, cbDefaults, hingesFor } from './cabinets.js';
 import { drRows } from './drilling.js';
 import { PART_OPEN, partCarcass, partsEditor, partsToCut } from './parts-editor.js';
 import { sfFix, sfRows } from './shelf-ecc.js';
@@ -140,7 +140,9 @@ export function sheetParts(c) {
         kind: p.hinge === 'fix' ? 'fixed' : p.hinge === 'T' || p.hinge === 'B' ? 'flap' : 'door',
         hinge: p.hinge || 'L',
         mat: p.mat,
-        t: Math.min(p.w, p.d, p.h)
+        t: Math.min(p.w, p.d, p.h),
+        // the weight of a front board for the lift (aventos.js avFrontKg): MDF of its thickness; a mirror or another material — not known
+        ...(p.mat === 'front' ? { ft: { kg: avMdfKg(Math.min(p.w, p.d, p.h)) } } : {})
       });
     else if (p.k === 'dfront') fronts.push({ ...box, kind: 'drawer', NL: 0 });
     else if (p.k === 'mirror') fronts.push({ ...box, kind: 'mirror' });
@@ -179,7 +181,7 @@ export function sheetHardware(c, R, D) {
   }, 0);
   add_(`Петля ${hn}${c.handle === 'push' ? ' без пружины (под TIP-ON)' : ' BLUMOTION'} + ответная планка`, hc);
   for (const f of flaps)
-    if (avChosen(c)) for (const [n, q, u] of avBill(c, { KB: f.x1 - f.x0, LW: f.x1 - f.x0 - 36 }) || []) add_(n, q, u);
+    if (avChosen(c)) for (const [n, q, u] of avBill(c, sheetLiftDims(c, f)) || []) add_(n, q, u);
     else add_('Подъёмный механизм Blum AVENTOS HK-S / петли для откидной двери (комплект)', 1);
   if (c.handle === 'push') add_('Толкатель Blum TIP-ON', doors.length + flaps.length);
   for (const f of drw) {
@@ -220,6 +222,43 @@ export function sheetHardware(c, R, D) {
   return rows;
 }
 
+/**
+ * Sizes of a flap of an own item for the choice of the AVENTOS lift (aventos.js avHint / avChecks / avBill): the height of the cabinet KH (the flap and the gaps of the preset, 3 mm),
+ * the width of the front, the inner width of the item, the weight of the front (a MDF board by its thickness), the weight of one handle (cfg.liftHg) and TIP-ON (no handle).
+ * @param {object} c config of the item
+ * @param {object} f front of sheetParts (kind 'flap')
+ * @returns {{KH:number,KB:number,LW:number,FG:number|null,HG:number,push:boolean}}
+ */
+function sheetLiftDims(c, f) {
+  return {
+    KH: f.z1 - f.z0 + 3,
+    KB: f.x1 - f.x0,
+    LW: +c.w - 2 * (+c.t || 16),
+    FG: avFrontKg(f),
+    HG: +c.liftHg || 0,
+    push: c.handle === 'push'
+  };
+}
+/**
+ * Checks of the lift of an own item against the catalogue (aventos.js avChecks — the same as in the casework): a mismatch is a warning.
+ * @param {object} c config of the item
+ * @param {{ fronts: object[] }} R parts of sheetParts
+ * @returns {Array<[string,string]>} [level, text]
+ */
+export function sheetChecks(c, R = sheetParts(c)) {
+  const out = [];
+  R.fronts
+    .filter(f => f.kind === 'flap')
+    .forEach((f, i) => {
+      for (const q of avChecks(c, {
+        ...sheetLiftDims(c, f),
+        where: R.fronts.filter(x => x.kind === 'flap').length > 1 ? `Фасад ${i + 1}` : ''
+      }))
+        out.push([q.lvl, q.text]);
+    });
+  return out;
+}
+
 /* ---------- the editor dialog ---------- */
 let SHF = null;
 /** Opens the parts editor of an own item: parts, presets, hinges, own hardware. done() after every change. */
@@ -242,13 +281,31 @@ export function openSheetEditor(e, done) {
   dlg.hidden = false;
   renderSheet();
 }
+/**
+ * The choice of the AVENTOS lift of the flaps of an own item by hand (cfg.lift…, aventos.js avLiftFields — the same fields and the hint as in the casework): only while the item has
+ * a flap (a door with the hinges at the top or at the bottom); the hint is counted by the first flap.
+ * @param {object} c config of the item
+ * @param {{ fronts: object[] }} R parts of sheetParts
+ * @returns {string} html
+ */
+function shLiftUi(c, R) {
+  const f = R.fronts.find(q => q.kind === 'flap');
+  if (!f) return '';
+  const sel = (lab, k, v, o) =>
+    `<label class="fl">${esc(lab)}<select data-sl="${esc(k)}">${o.map(([a, b]) => `<option value="${esc(a)}" ${String(a) === String(v) ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select></label>`;
+  const num = (lab, k, v) =>
+    `<label class="fl">${esc(lab)}<input type="number" data-sl="${esc(k)}" value="${Number(v)}" step="0.05" min="0"></label>`;
+  const ch = sheetChecks(c, R);
+  return `<div class="sech bld-sech">Подъёмник AVENTOS (откидные фасады)</div><div class="bld-grid">${avLiftFields(c, sheetLiftDims(c, f), { sel, num })}</div>${ch.map(([l, m]) => `<div class="${esc(l)} bld-chk">${esc(m)}</div>`).join('')}`;
+}
 function renderSheet() {
   if (!SHF) return;
   const { e, done } = SHF,
     c = e.cfg;
   const body = $('#shBody');
   if (SHF.win) SHF.win.setTitle(`Изделие из листов ${c.w}×${c.h}×${c.d}`);
-  const hw = sheetHardware(c, sheetParts(c));
+  const hf = sheetParts(c);
+  const hw = sheetHardware(c, hf, cabDrill(c, hf));
   body.innerHTML = `<div class="bld-row bld-bar"><label class="fl">Заготовка<select id="shPre">${Object.entries(
     SHEET_PRE
   )
@@ -262,6 +319,7 @@ function renderSheet() {
     .join(
       ''
     )}</select></label><span class="hint">Открывание двери — в столбце «Открывание»: ${esc(Object.values(PART_OPEN).join(', '))}.</span></div><div id="shParts"></div>
+  ${shLiftUi(c, hf)}
   <div class="sech bld-sech">Фурнитура (по деталям + своя)</div>
   <table class="mtbl bld-tbl"><tbody>${hw.map(([n, q, u]) => `<tr><td>${esc(n)}</td><td class="bld-qty">${q} ${esc(u)}</td></tr>`).join('')}</tbody></table>
   <div class="sech bld-sech">Своя фурнитура</div>${(c.hwx || [])
@@ -293,6 +351,16 @@ function renderSheet() {
     done();
     renderSheet();
   };
+  body.querySelectorAll('[data-sl]').forEach(
+    i =>
+      (i.onchange = () => {
+        pushUndo();
+        c[i.dataset.sl] = i.type === 'number' ? parseFloat(i.value) || 0 : i.value;
+        avFieldChanged(c, i.dataset.sl);
+        done();
+        renderSheet();
+      })
+  );
   body.querySelector('#shHwAdd').onclick = () => {
     pushUndo();
     (c.hwx = c.hwx || []).push({ n: '', q: 1 });

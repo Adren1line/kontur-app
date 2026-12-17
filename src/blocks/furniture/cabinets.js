@@ -60,7 +60,7 @@ import {
 import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
 import { oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
 import { partsMesh } from './parts-editor.js';
-import { openSheetEditor, sheetHardware, sheetParts, sheetPreset } from './sheet-furniture.js';
+import { openSheetEditor, sheetChecks, sheetHardware, sheetParts, sheetPreset } from './sheet-furniture.js';
 import { SF_FIX, sfFix, sfPut, sfRows, sfThickNote } from './shelf-ecc.js';
 
 /* корпусная мебель: корпус из ЛДСП (боковины, крыша/дно, перегородки, полки, задняя стенка, цоколь), фасады, ящики;
@@ -648,7 +648,7 @@ function cabPoly(e) {
 function cabChecks(e, R = cabParts(e.cfg)) {
   const out = [];
   const c = e.cfg;
-  if (c.own) return out;
+  if (c.own) return sheetChecks(c, R);
   // the eccentric shelf supports are made for certain plate thicknesses (sfThickNote, shelf-ecc.js — the same rule as the casework)
   if (sfFix(c) && R.parts.some(p => /^Полка( над штангой)?$/.test(p.name))) {
     const nt = sfThickNote(c.shelfFix, +c.t || 16);

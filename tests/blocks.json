@@ -2569,5 +2569,17 @@
   "1442-furniture-aventos-models.test.js": [
     "furniture",
     "catalog"
+  ],
+  "1443-furniture-aventos-kitchen-sheet.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1444-furniture-aventos-kitchen-sheet-browser.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1445-furniture-aventos-kitchen-inside.test.js": [
+    "furniture",
+    "catalog"
   ]
 }

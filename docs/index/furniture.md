@@ -34,7 +34,7 @@ Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D
 | `defineTools: cab` | 1045 | — | Шкаф или стеллаж: точка у стены |
 | `migrate.step(order 60)` | 1054 | — | v39.11: furniture keeps the height it was given; the old automatic filler strip to the ceiling is dropped |
 
-### src/blocks/furniture/casework-ui.js (1115 строк)
+### src/blocks/furniture/casework-ui.js (1074 строк)
 
 Constructor of the case furniture generator: product templates, sizes and gaps, carcass, opening and fronts, handles; per section — width, leaves, hinge side,…
 
@@ -46,86 +46,86 @@ Constructor of the case furniture generator: product templates, sizes and gaps, 
 | `cwNum` | 165 | — |  |
 | `cwSel` | 167 | — |  |
 | `cwCol` | 169 | — |  |
-| `cwLiftUi` | 175 | — | The choice of the AVENTOS lift of the antresol flap by hand (aventos.js): the kind, the power mechanism (the one the power factor calls for… |
-| `cwChk` | 216 | — |  |
-| `cwBlumGrp` | 219 | — | The group «Открывание Blum»: TIP-ON of the doors (only with the handle «без ручек», cfg.tip), the drawer opening (cfg.dopen) and the hint o… |
-| `cwShelfGrp` | 236 | — | The group «Полки»: the fixing of the loose shelves (cfg.shelfFix, shelf-ecc.js) |
-| `cwGrp` | 238 | — |  |
-| `cwSet` | 240 | — |  |
-| `cwBind` | 246 | — |  |
-| `renderCasework` | 260 | — | Re-renders the constructor panels and the view |
-| `cwDraw2` | 643 | — | Redraws the view area: 3D, or the elevation of the current wall |
-| `cwBtns` | 662 | — | The pressed state of the buttons of the window (the mode, the opened fronts, the x-ray) |
-| `cwElevation` | 673 | — | Elevation of the current wall on a canvas (view: fronts or interior) with dimensions; fills CWD.hits |
-| `cwSheetScale` | 959 | — | The scale of a sheet with the walls of G side by side: the one that fits wMax × hMax sheet mm (the width and the height of the working area) |
-| `cwGeneral` | 964 | в | General view (A3): fronts of every wall with opening marks and dimensions |
-| `cwGeneralInside` | 1039 | в | Interior view (A3): carcass, zones and items of every wall, zone heights |
+| `cwLiftUi` | 171 | — | The choice of the AVENTOS lift of the antresol flap by hand: the fields of aventos.js avLiftFields (the same as in the kitchen and the shee… |
+| `cwChk` | 175 | — |  |
+| `cwBlumGrp` | 178 | — | The group «Открывание Blum»: TIP-ON of the doors (only with the handle «без ручек», cfg.tip), the drawer opening (cfg.dopen) and the hint o… |
+| `cwShelfGrp` | 195 | — | The group «Полки»: the fixing of the loose shelves (cfg.shelfFix, shelf-ecc.js) |
+| `cwGrp` | 197 | — |  |
+| `cwSet` | 199 | — |  |
+| `cwBind` | 205 | — |  |
+| `renderCasework` | 219 | — | Re-renders the constructor panels and the view |
+| `cwDraw2` | 602 | — | Redraws the view area: 3D, or the elevation of the current wall |
+| `cwBtns` | 621 | — | The pressed state of the buttons of the window (the mode, the opened fronts, the x-ray) |
+| `cwElevation` | 632 | — | Elevation of the current wall on a canvas (view: fronts or interior) with dimensions; fills CWD.hits |
+| `cwSheetScale` | 918 | — | The scale of a sheet with the walls of G side by side: the one that fits wMax × hMax sheet mm (the width and the height of the working area) |
+| `cwGeneral` | 923 | в | General view (A3): fronts of every wall with opening marks and dimensions |
+| `cwGeneralInside` | 998 | в | Interior view (A3): carcass, zones and items of every wall, zone heights |
 
-### src/blocks/furniture/casework.js (2906 строк)
+### src/blocks/furniture/casework.js (2907 строк)
 
 Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `CW_PR` | 96 | в |  |
-| `CW_FT` | 111 | в | Front types: thickness, sheet material for the cutting list (or an order item), mass kg/m² |
-| `CW_MILL` | 154 | в |  |
-| `CW_GLASS` | 162 | в |  |
-| `CW_HD` | 171 | в | Handles: projection from the front (mm) matters for the opening next to a wall |
-| `CW_HCOL` | 181 | в |  |
-| `CW_HINGE` | 187 | в |  |
-| `CW_SL` | 192 | в |  |
-| `CW_SLF` | 196 | в |  |
-| `CW_ZK` | 202 | в |  |
-| `CW_SP` | 214 | в | Interior presets of a section, zones from the bottom up (h 0 — takes the rest) |
-| `cwDefaults` | 273 | в |  |
-| `cwFT` | 321 | — |  |
-| `cwRuns` | 324 | — |  |
-| `cwXF` | 334 | в |  |
-| `cwGeom` | 344 | э | Full geometry of the product: runs with carcass extents, sections with interior zones, fronts (shell 1) |
-| `cwSpacerT` | 443 | — | Thickness of a spacer for the need `need` (mm): the nearest of CW_SPACER_ROW that is not smaller; above 32 mm — the smallest pack of two sh… |
-| `cwSpacers` | 457 | — | Spacers (false strips) next to inner drawers / pull-outs: behind hinged doors for the hinge arms (none with 155° zero-protrusion hinges), b… |
-| `cwItems` | 487 | — | Rods, lifts, pull-outs and inner drawers of a section (3D, hardware, parts) |
-| `cwZones` | 541 | — | Interior zones of a section from the bottom up, separated by fixed shelves |
-| `cwLeaves` | 569 | в |  |
-| `cwHingedFronts` | 573 | — |  |
-| `cwCoupe` | 632 | — | Sliding doors of a run: equal doors overlapping by the profile width, alternating tracks |
-| `cwCoupeJoints` | 665 | — | Joint zones of the sliding doors in run-local x (doors overlap there; a drawer behind it hits the profile) |
-| `cwRound` | 672 | — |  |
-| `cwUnits` | 677 | в | Units for the drawings: { name, c: {w,h,d}, parts, no, sec } — boxes local to the section cell: x from the cell start, y from the carcass b… |
-| `cwHingeName` | 988 | — |  |
-| `cwOverlay` | 997 | — | Overhang of a door edge at its hinge side over the inner face of the panel, mm (negative: the door stands inside the opening) |
-| `cwHingePick` | 1002 | — | Hinge and plate model of a hinged door (by the overlay), or null |
-| `cwHingeBlocks` | 1010 | — | Heights beside the hinge plates of a door that are taken (hwHingeBlocks): the parts of the section behind the door (shelves, bottom, top, d… |
-| `cwTipOn` | 1036 | — | The TIP-ON pusher of a door (cfg.tip, handle «push»), or null: on the side panel or the partition opposite to the hinges (cfg.tipPos '' / '… |
-| `cwHinges` | 1085 | — | Hinges per door: by height (Blum chart) and by mass (≈ 6 kg per hinge pair, then +1 per 4 kg) |
-| `cwFrontKg` | 1088 | — |  |
-| `cwDrill` | 1098 | в | The drilling of a casework item: one carcass along each run (the sections of a run share partitions, so they are drilled together), the sam… |
-| `cwFlapLocal` | 1132 | — | Motion of the flap front of a casework item by the kind of its lift (cfg.lift, aventos.js avMove; no lift — as HK): the function of the pro… |
-| `cwFlapDims` | 1142 | — | Sizes of the motion of the flap front of a casework item for the kinematics of the lift (aventos.js AvMoveDims): the height of the flap, th… |
-| `cwLiftArms` | 1163 | — | The levers of the lift of a flap on both side panels of its section for the progress u (aventos.js avArms → hw-models.js hwPutLiftArms; app… |
-| `cwHardware` | 1172 | в | Bill of the hardware of a casework item: the fasteners and the supports are counted from the drilling (cwDrill), the rest from the geometry |
-| `cwMass` | 1317 | в | Mass of the product, kg (carcass, fronts, doors), from areas × kg/m² |
-| `cwLiftDims` | 1344 | в | Sizes of a flap for the choice of the AVENTOS lift (aventos.js): the height of the cabinet of the flap KH (the antresol box: from the under… |
-| `cwChecks` | 1355 | в |  |
-| `cwLiftGap` | 1549 | — | Ceiling gap that lets a carcass assembled lying on the floor be raised: the side diagonal must pass under the ceiling (+10 mm) |
-| `cwApply` | 1557 | в | Applies a product template: settings and sections with interiors for every run |
-| `cwShade` | 1647 | — |  |
-| `cwFrontMesh` | 1653 | — | A front panel at y0 (outer face at y0 + th) with the style of its type |
-| `cwHandleMesh` | 1775 | — | The handle of a front |
-| `cwMeshes` | 1971 | в | Meshes of the product |
-| `cwFoot` | 2447 | — |  |
-| `cwDraw` | 2454 | — |  |
-| `cwCaptions` | 2551 | — | The captions of the sections on the plan: text, screen point, font, align, baseline |
-| `cwPanelForm` | 2565 | — |  |
-| `XT.casework` | 2622 | — |  |
-| `cwRaySeg` | 2755 | — |  |
-| `cwRay` | 2764 | — |  |
-| `cwNiche` | 2777 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
-| `cwWallAt` | 2805 | — |  |
-| `cwCreate` | 2809 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
-| `mkCasework` | 2820 | — |  |
-| `defineTools: casework` | 2900 | — | Корпусная мебель по стенам (генератор) |
+| `CW_PR` | 97 | в |  |
+| `CW_FT` | 112 | в | Front types: thickness, sheet material for the cutting list (or an order item), mass kg/m² |
+| `CW_MILL` | 155 | в |  |
+| `CW_GLASS` | 163 | в |  |
+| `CW_HD` | 172 | в | Handles: projection from the front (mm) matters for the opening next to a wall |
+| `CW_HCOL` | 182 | в |  |
+| `CW_HINGE` | 188 | в |  |
+| `CW_SL` | 193 | в |  |
+| `CW_SLF` | 197 | в |  |
+| `CW_ZK` | 203 | в |  |
+| `CW_SP` | 215 | в | Interior presets of a section, zones from the bottom up (h 0 — takes the rest) |
+| `cwDefaults` | 274 | в |  |
+| `cwFT` | 322 | — |  |
+| `cwRuns` | 325 | — |  |
+| `cwXF` | 335 | в |  |
+| `cwGeom` | 345 | э | Full geometry of the product: runs with carcass extents, sections with interior zones, fronts (shell 1) |
+| `cwSpacerT` | 444 | — | Thickness of a spacer for the need `need` (mm): the nearest of CW_SPACER_ROW that is not smaller; above 32 mm — the smallest pack of two sh… |
+| `cwSpacers` | 458 | — | Spacers (false strips) next to inner drawers / pull-outs: behind hinged doors for the hinge arms (none with 155° zero-protrusion hinges), b… |
+| `cwItems` | 488 | — | Rods, lifts, pull-outs and inner drawers of a section (3D, hardware, parts) |
+| `cwZones` | 542 | — | Interior zones of a section from the bottom up, separated by fixed shelves |
+| `cwLeaves` | 570 | в |  |
+| `cwHingedFronts` | 574 | — |  |
+| `cwCoupe` | 633 | — | Sliding doors of a run: equal doors overlapping by the profile width, alternating tracks |
+| `cwCoupeJoints` | 666 | — | Joint zones of the sliding doors in run-local x (doors overlap there; a drawer behind it hits the profile) |
+| `cwRound` | 673 | — |  |
+| `cwUnits` | 678 | в | Units for the drawings: { name, c: {w,h,d}, parts, no, sec } — boxes local to the section cell: x from the cell start, y from the carcass b… |
+| `cwHingeName` | 989 | — |  |
+| `cwOverlay` | 998 | — | Overhang of a door edge at its hinge side over the inner face of the panel, mm (negative: the door stands inside the opening) |
+| `cwHingePick` | 1003 | — | Hinge and plate model of a hinged door (by the overlay), or null |
+| `cwHingeBlocks` | 1011 | — | Heights beside the hinge plates of a door that are taken (hwHingeBlocks): the parts of the section behind the door (shelves, bottom, top, d… |
+| `cwTipOn` | 1037 | — | The TIP-ON pusher of a door (cfg.tip, handle «push»), or null: on the side panel or the partition opposite to the hinges (cfg.tipPos '' / '… |
+| `cwHinges` | 1086 | — | Hinges per door: by height (Blum chart) and by mass (≈ 6 kg per hinge pair, then +1 per 4 kg) |
+| `cwFrontKg` | 1089 | — |  |
+| `cwDrill` | 1099 | в | The drilling of a casework item: one carcass along each run (the sections of a run share partitions, so they are drilled together), the sam… |
+| `cwFlapLocal` | 1133 | — | Motion of the flap front of a casework item by the kind of its lift (cfg.lift, aventos.js avMove; no lift — as HK): the function of the pro… |
+| `cwFlapDims` | 1143 | — | Sizes of the motion of the flap front of a casework item for the kinematics of the lift (aventos.js AvMoveDims): the height of the flap, th… |
+| `cwLiftArms` | 1164 | — | The levers of the lift of a flap on both side panels of its section for the progress u (aventos.js avArms → hw-models.js hwPutLiftArms; app… |
+| `cwHardware` | 1173 | в | Bill of the hardware of a casework item: the fasteners and the supports are counted from the drilling (cwDrill), the rest from the geometry |
+| `cwMass` | 1318 | в | Mass of the product, kg (carcass, fronts, doors), from areas × kg/m² |
+| `cwLiftDims` | 1345 | в | Sizes of a flap for the choice of the AVENTOS lift (aventos.js): the height of the cabinet of the flap KH (the antresol box: from the under… |
+| `cwChecks` | 1356 | в |  |
+| `cwLiftGap` | 1550 | — | Ceiling gap that lets a carcass assembled lying on the floor be raised: the side diagonal must pass under the ceiling (+10 mm) |
+| `cwApply` | 1558 | в | Applies a product template: settings and sections with interiors for every run |
+| `cwShade` | 1648 | — |  |
+| `cwFrontMesh` | 1654 | — | A front panel at y0 (outer face at y0 + th) with the style of its type |
+| `cwHandleMesh` | 1776 | — | The handle of a front |
+| `cwMeshes` | 1972 | в | Meshes of the product |
+| `cwFoot` | 2448 | — |  |
+| `cwDraw` | 2455 | — |  |
+| `cwCaptions` | 2552 | — | The captions of the sections on the plan: text, screen point, font, align, baseline |
+| `cwPanelForm` | 2566 | — |  |
+| `XT.casework` | 2623 | — |  |
+| `cwRaySeg` | 2756 | — |  |
+| `cwRay` | 2765 | — |  |
+| `cwNiche` | 2778 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
+| `cwWallAt` | 2806 | — |  |
+| `cwCreate` | 2810 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
+| `mkCasework` | 2821 | — |  |
+| `defineTools: casework` | 2901 | — | Корпусная мебель по стенам (генератор) |
 
 ### src/blocks/furniture/checks-furniture.js (26 строк)
 
@@ -233,7 +233,7 @@ Library of the blanks of hardware: for every kind of hardware (hinge cup and pla
 | `hwBlank` | 494 | в | The blank with its features: { id, kind, host, title, src, tol, todo, feats } |
 | `hwPlace` | 510 | в | Puts the features of a blank on a view of the part |
 
-### src/blocks/furniture/hw-models.js (1163 строк)
+### src/blocks/furniture/hw-models.js (1167 строк)
 
 Blum hardware from the model library (models/src/furniture, tools/gen-blum.js) in the 3D of furniture: hinges with their mounting plates, the TANDEMBOX antaro…
 
@@ -295,22 +295,22 @@ Blum hardware from the model library (models/src/furniture, tools/gen-blum.js) i
 | `hwPartBox` | 781 | — | Box [x0,y0,z0,x1,y1,z1] of one part of a decoded model (axes of Контур, mm) |
 | `hwLiftBox` | 800 | — | The box of a lift model by which it is placed and the side it is drawn for: the mechanism part (HK-S) or the parts that are drawn (the mode… |
 | `hwPutLift` | 831 | в | One power mechanism of an AVENTOS lift (type `lift`, models of Blum 3D Warehouse: tools/gen-blum-aventos.js) on a side panel of a cabinet:… |
-| `hwPutLiftLever` | 887 | — | A lever of the model (a part of the record with the centres of its two holes: meta.pivots[id] = { a, b } — [y, z] of the model) in place of… |
-| `hwPutLiftArms` | 926 | в | The levers of an AVENTOS lift on one side panel (aventos.js avArms, in the frame of the front): parametric bars between the axes with pins… |
-| `hwTipOnRecs` | 951 | — | Records of the TIP-ON of a door: unit 956A1004 and the inline adapter 956A1201, or null while the library has none |
-| `hwPutTipOn` | 968 | в | Puts a TIP-ON pusher of a door on the side panel opposite to the hinges: the inline adapter 956A1201 and the housing of 956A1004 on the pan… |
-| `hwTipOnPush` | 1023 | — | The geometry of the TIP-ON push of a door: the push-out path (mm) and the angle (rad) the door turns by while the plunger pushes it out, fo… |
-| `hwTipOnPose` | 1041 | в | The pose of a door with a TIP-ON pusher by the eased progress u of the opening 0…1: first (up to HW_TIP_PUSH_U) the plunger comes out by th… |
-| `hwTipBmPick` | 1053 | в | Record of the TIP-ON BLUMOTION set by the nominal length of the drawer (catalogue p |
-| `hwPutTipBm` | 1061 | в | Puts the TIP-ON BLUMOTION set of one drawer on the side panel `side` ('L' / 'R'), its rear end at y yR (the back wall; y grows to the front… |
-| `hwPutZ10` | 1072 | — | Puts a part of the Z10 family (SERVO-DRIVE) by its article; `xf(X, Y, Z)` places a point of the model |
-| `hwPutServoDrive` | 1084 | в | One SERVO-DRIVE drive of a drawer on the back wall (the frame of the Z10 models: the wall at Y = 14, the interior −Y, X across, Z up): the… |
-| `hwPutServoBase` | 1093 | в | The common parts of SERVO-DRIVE of a section: the carrier profile Z10T1170A on the back wall (from z0, cut to hp) and the power supply Z10N… |
-| `hwDoorDamperRows` | 1104 | в | Specification rows [name, qty] of the door damper (cfg.dmp): 'a973' — one per hinge (`hinges`), 'a971' / 'a970' — one per door |
-| `hwTipOnAdapterRow` | 1111 | в | The adapter row of the TIP-ON pusher: the long unit 956A — inline adapter 956A1201, the short one 956. — 956.1201 (catalogue p |
-| `hwDrawerLabel` | 1117 | в | The text of the drawer opening in a specification row: as before by the handle, else by cfg.dopen |
-| `hwDrawerOpenRows` | 1129 | в | Extra specification rows [name, qty] of the drawer opening: TIP-ON BLUMOTION — a set T60L… per drawer by NL (catalogue p |
-| `hwServoWatts` | 1160 | в | Power of the SERVO-DRIVE power supply of a product, W: from the record of the model (meta.elec.w, Z10NE04UG), 72 W when the library is not… |
+| `hwPutLiftLever` | 891 | — | A lever of the model (a part of the record with the centres of its two holes: meta.pivots[id] = { a, b } — [y, z] of the model) in place of… |
+| `hwPutLiftArms` | 930 | в | The levers of an AVENTOS lift on one side panel (aventos.js avArms, in the frame of the front): parametric bars between the axes with pins… |
+| `hwTipOnRecs` | 955 | — | Records of the TIP-ON of a door: unit 956A1004 and the inline adapter 956A1201, or null while the library has none |
+| `hwPutTipOn` | 972 | в | Puts a TIP-ON pusher of a door on the side panel opposite to the hinges: the inline adapter 956A1201 and the housing of 956A1004 on the pan… |
+| `hwTipOnPush` | 1027 | — | The geometry of the TIP-ON push of a door: the push-out path (mm) and the angle (rad) the door turns by while the plunger pushes it out, fo… |
+| `hwTipOnPose` | 1045 | в | The pose of a door with a TIP-ON pusher by the eased progress u of the opening 0…1: first (up to HW_TIP_PUSH_U) the plunger comes out by th… |
+| `hwTipBmPick` | 1057 | в | Record of the TIP-ON BLUMOTION set by the nominal length of the drawer (catalogue p |
+| `hwPutTipBm` | 1065 | в | Puts the TIP-ON BLUMOTION set of one drawer on the side panel `side` ('L' / 'R'), its rear end at y yR (the back wall; y grows to the front… |
+| `hwPutZ10` | 1076 | — | Puts a part of the Z10 family (SERVO-DRIVE) by its article; `xf(X, Y, Z)` places a point of the model |
+| `hwPutServoDrive` | 1088 | в | One SERVO-DRIVE drive of a drawer on the back wall (the frame of the Z10 models: the wall at Y = 14, the interior −Y, X across, Z up): the… |
+| `hwPutServoBase` | 1097 | в | The common parts of SERVO-DRIVE of a section: the carrier profile Z10T1170A on the back wall (from z0, cut to hp) and the power supply Z10N… |
+| `hwDoorDamperRows` | 1108 | в | Specification rows [name, qty] of the door damper (cfg.dmp): 'a973' — one per hinge (`hinges`), 'a971' / 'a970' — one per door |
+| `hwTipOnAdapterRow` | 1115 | в | The adapter row of the TIP-ON pusher: the long unit 956A — inline adapter 956A1201, the short one 956. — 956.1201 (catalogue p |
+| `hwDrawerLabel` | 1121 | в | The text of the drawer opening in a specification row: as before by the handle, else by cfg.dopen |
+| `hwDrawerOpenRows` | 1133 | в | Extra specification rows [name, qty] of the drawer opening: TIP-ON BLUMOTION — a set T60L… per drawer by NL (catalogue p |
+| `hwServoWatts` | 1164 | в | Power of the SERVO-DRIVE power supply of a product, W: from the record of the model (meta.elec.w, Z10NE04UG), 72 W when the library is not… |
 
 ### src/blocks/furniture/kitchen-3d.js (104 строк)
 
@@ -377,84 +377,90 @@ Kitchen islands and bar counters (type 'kisland'): islands — rectangular, with
 | `defineTools: island` | 1816 | — | Кухонный остров |
 | `defineTools: barcounter` | 1822 | — | Барная стойка |
 
-### src/blocks/furniture/kitchen.js (2900 строк)
+### src/blocks/furniture/kitchen.js (2994 строк)
 
 Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the constructor dialog
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `KM` | 55 | в | кухня: зона по стенам (прямая, Г, П), модули в отдельном конструкторе — нижние, навесные, пеналы, техника; столешница, цоколь, фартук; фурн… |
-| `kdep` | 136 | — | Depth of the worktop of a run (an island's back side has its own) |
-| `kmFS` | 138 | в | Freestanding units: own height, no carcass, the worktop stops at them |
-| `kitDefaults` | 146 | э | (samples 3, shell 1) |
-| `kitWallPast` | 169 | — | Is there a wall right past an end of a run (then no end panel is needed there)? |
-| `kitRuns` | 176 | — |  |
-| `kitLayout` | 197 | э | (io 1, shell 1) |
-| `kitAutofill` | 228 | э | Fills the modules of a kitchen by its runs: tall cabinet and base cabinets, the hob, the upper row; long walls are filled to the end (samples 3, shell 1) |
-| `kitXF` | 341 | в |  |
-| `kitHoodT` | 348 | — | Hood type of a hood module (its own or the kitchen's) |
-| `kitHobT` | 350 | — | Hob type of a module with a hob |
-| `kitFrontsOf` | 360 | э | (io 1) |
-| `kitSinkOwn` | 459 | — | The library record of the steel single-bowl sink (Omoikiri) when the sink sk is such a sink, otherwise null |
-| `kitXFlip` | 463 | — | Winding flip of a run frame: true when its frame (x along the run, y from the wall) is mirrored |
-| `kitUnitCfg` | 465 | — | Config of the pseudo cabinet of a kitchen module (cabParts): the same carcass for the cutting list, the drawings, the 3D and the drilling |
-| `kitUnit` | 519 | в | The unit of a kitchen module: the carcass (sides, bottom, roof or rails, back, shelves — cabParts), the fronts and the drawer boxes, with t… |
-| `kitDrill` | 653 | — | The drilling of the kitchen (the same holes as the drawings): every module with a carcass of its own is drilled as the unit of kitUnit, the… |
-| `kitCarcassPut` | 677 | — | The carcass of a module into the sub-builder `F` (x along the module): the panels of the unit with the bores of its drilling near the camer… |
-| `kitSink` | 693 | — | Sink of a module: type, mounting, material (the kitchen's material by default) |
-| `kitSinkGeom` | 710 | — | Geometry of a sink in the module frame (x along the run from the module's left edge, y from the wall): bowls (rectangles or a circle), the… |
-| `kitTopHoles` | 763 | в | Cut-outs of the worktop in the run frame (x from the run start): sinks, and the opening of a vent hob |
-| `kitMove` | 773 | — | Records the motion of one front of a module for the opening animation (blocks/furniture/open-anim): a door turns about its hinge edge (95°)… |
-| `kitFlapDims` | 831 | — | Sizes of the kinematics of the lift of a kitchen flap (aventos.js AvMoveDims): the carcass of KIT_CT mm, its top half a gap of the fronts o… |
-| `kitLiftArms` | 844 | — | The levers of the lift of a flap of a kitchen module on both side panels (aventos.js avArms → hw-models.js hwPutLiftArms; approximation, MI… |
-| `kitHingeSpec` | 860 | — | CLIP hinges of a kitchen door from the Blum models (fh6), the same places as the corpus (hwHingeZs by hingesFor): the cup into `F` (rides w… |
-| `kitCupPockets` | 868 | — | Round pockets of the hinge cups in the back of a kitchen door (MB.pockets; fh6): set before kitFrontPanel, `null` after |
-| `kitHingesPut` | 873 | — | Blum hinges and mounting plates of a kitchen door (models; the arm on the carcass, the cup moves with the door group gid) |
-| `kitBuild` | 892 | в | The meshes of the kitchen into `mb` |
-| `kitApronCorner` | 1225 | — | The corner joint of the apron at the start ('a') or the end ('b') of a worktop piece: the mitre factor cot(φ/2) of the corner angle φ, or n… |
-| `kitTopSegs` | 1241 | — | Pieces of the worktop of a run (they stop at tall units and freestanding appliances) with their cut-outs |
-| `kitEndPanels` | 1265 | — | Decorative end panels (боковины) at the free ends of a run: the low row and the wall row |
-| `kitEndParts` | 1291 | в | End panels as parts of the drawings (one unit) |
-| `kitFreeUnit` | 1337 | — | Freestanding appliances: fridges (single, side-by-side, French door), a cooker, a washing machine |
-| `kitSinkMesh` | 1451 | — | The sink: bowls, a drainer wing, the rim at the mounting height, the mixer |
-| `kitModelsReady` | 1569 | в | Which of the manufacturer models of a kitchen (sink, mixer, hob with the hood) are loaded: part of the 3D cache key |
-| `kitHobMesh` | 1578 | — | Hobs: induction, flex, gas with grates, domino, induction with a built-in hood |
-| `kitHoodOpen` | 1646 | — | Open hoods: dome (chimney), inclined, built into the ceiling |
-| `r_n` | 1685 | — |  |
-| `kitHoodNorm` | 1695 | — | Height of the hood over the worktop by the norm: gas 750, electric 650 mm |
-| `kitHoodZ` | 1697 | — | Bottom of the hood (its cabinet) above the floor |
-| `kitHobGas` | 1707 | — |  |
-| `kitHoodCab` | 1709 | — | Bottom of the cabinet of a hood module (raised over the hob so that the hood is high enough) |
-| `kitHoodBottom` | 1714 | — | Height of the hood's underside above the floor (for the check over the hob); null — none / in the ceiling |
-| `kitLowDepth` | 1721 | — | Plan depth of a base-row module (mm): appliances 600/680, a module with parts — by the parts, else the carcase depth + 18. |
-| `kitCaptions` | 1741 | — | The captions of the base modules on the plan (the width in mm): text, screen point, font, align, baseline |
-| `kitDraw` | 1753 | в |  |
-| `kitHardware` | 1859 | в |  |
-| `kitWorktopLen` | 1924 | — |  |
-| `kitFinTop` | 1931 | — | The underside of the finished ceiling over the runs of a kitchen (the lowest one), mm; Infinity for a kitchen without runs |
-| `kitChecks` | 1934 | э | (shell 1) |
-| `kitchenPanelForm` | 2092 | — |  |
-| `XT.kitchen` | 2132 | — |  |
-| `kitNormal` | 2314 | в |  |
-| `mkKitchen` | 2323 | — |  |
-| `kitModU` | 2356 | — | The frame of a module for its parts: width, carcass depth, bottom and top heights |
-| `kitModToParts` | 2372 | — | A standard module as separate parts (carcass, fronts, appliance envelopes) — to edit them one by one |
-| `KD` | 2440 | э | (shell 1) |
-| `openKitchen` | 2442 | э | Kitchen constructor dialog: 3D view or 2D elevation of the selected wall, module catalogue and settings (shell 1) |
-| `kdE` | 2500 | в |  |
-| `kitHooks` | 2506 | в | Hooks filled by other modules (the island registers its constructor proxy) |
-| `renderKitchen` | 2507 | э | (shell 1) |
-| `drawKitchenElevation` | 2734 | — | 2D elevation of the current wall with clickable modules |
-| `kdDraw` | 2876 | — | Redraws the view area of the kitchen dialog in the current mode (3D, or the 2D elevation as fallback) |
-| `defineTools: kitchen` | 2894 | — | Кухня (конструктор модулей) |
+| `KM` | 70 | в | кухня: зона по стенам (прямая, Г, П), модули в отдельном конструкторе — нижние, навесные, пеналы, техника; столешница, цоколь, фартук; фурн… |
+| `kdep` | 151 | — | Depth of the worktop of a run (an island's back side has its own) |
+| `kmFS` | 153 | в | Freestanding units: own height, no carcass, the worktop stops at them |
+| `kitDefaults` | 161 | э | (samples 3, shell 1) |
+| `kitWallPast` | 184 | — | Is there a wall right past an end of a run (then no end panel is needed there)? |
+| `kitRuns` | 191 | — |  |
+| `kitLayout` | 212 | э | (io 1, shell 1) |
+| `kitAutofill` | 243 | э | Fills the modules of a kitchen by its runs: tall cabinet and base cabinets, the hob, the upper row; long walls are filled to the end (samples 3, shell 1) |
+| `kitXF` | 356 | в |  |
+| `kitHoodT` | 363 | — | Hood type of a hood module (its own or the kitchen's) |
+| `kitHobT` | 365 | — | Hob type of a module with a hob |
+| `kitFrontsOf` | 375 | э | (io 1) |
+| `kitSinkOwn` | 474 | — | The library record of the steel single-bowl sink (Omoikiri) when the sink sk is such a sink, otherwise null |
+| `kitXFlip` | 478 | — | Winding flip of a run frame: true when its frame (x along the run, y from the wall) is mirrored |
+| `kitUnitCfg` | 480 | — | Config of the pseudo cabinet of a kitchen module (cabParts): the same carcass for the cutting list, the drawings, the 3D and the drilling |
+| `kitUnit` | 534 | в | The unit of a kitchen module: the carcass (sides, bottom, roof or rails, back, shelves — cabParts), the fronts and the drawer boxes, with t… |
+| `kitDrill` | 668 | — | The drilling of the kitchen (the same holes as the drawings): every module with a carcass of its own is drilled as the unit of kitUnit, the… |
+| `kitCarcassPut` | 692 | — | The carcass of a module into the sub-builder `F` (x along the module): the panels of the unit with the bores of its drilling near the camer… |
+| `kitSink` | 708 | — | Sink of a module: type, mounting, material (the kitchen's material by default) |
+| `kitSinkGeom` | 725 | — | Geometry of a sink in the module frame (x along the run from the module's left edge, y from the wall): bowls (rectangles or a circle), the… |
+| `kitTopHoles` | 778 | в | Cut-outs of the worktop in the run frame (x from the run start): sinks, and the opening of a vent hob |
+| `kitMove` | 788 | — | Records the motion of one front of a module for the opening animation (blocks/furniture/open-anim): a door turns about its hinge edge (95°)… |
+| `kitLiftDims` | 851 | — | Sizes of a kitchen flap for the choice of the AVENTOS lift (aventos.js avHint / avChecks / avBill): the height of the cabinet KH (the flap… |
+| `kitFlaps` | 866 | — | The flaps of the wall modules of a kitchen (the modules with the AVENTOS lift): [{ it, f }] in the order of the layout |
+| `kitLiftPut` | 882 | — | The power mechanisms of the chosen AVENTOS on both side panels of a wall module (hw-models.js hwPutLift, as in the casework): the front end… |
+| `kitFlapDims` | 897 | — | Sizes of the kinematics of the lift of a kitchen flap (aventos.js AvMoveDims): the carcass of KIT_CT mm, its top half a gap of the fronts o… |
+| `kitLiftArms` | 910 | — | The levers of the lift of a flap of a kitchen module on both side panels (aventos.js avArms → hw-models.js hwPutLiftArms; approximation, MI… |
+| `kitHingeSpec` | 926 | — | CLIP hinges of a kitchen door from the Blum models (fh6), the same places as the corpus (hwHingeZs by hingesFor): the cup into `F` (rides w… |
+| `kitCupPockets` | 934 | — | Round pockets of the hinge cups in the back of a kitchen door (MB.pockets; fh6): set before kitFrontPanel, `null` after |
+| `kitHingesPut` | 939 | — | Blum hinges and mounting plates of a kitchen door (models; the arm on the carcass, the cup moves with the door group gid) |
+| `kitBuild` | 958 | в | The meshes of the kitchen into `mb` |
+| `kitApronCorner` | 1292 | — | The corner joint of the apron at the start ('a') or the end ('b') of a worktop piece: the mitre factor cot(φ/2) of the corner angle φ, or n… |
+| `kitTopSegs` | 1308 | — | Pieces of the worktop of a run (they stop at tall units and freestanding appliances) with their cut-outs |
+| `kitEndPanels` | 1332 | — | Decorative end panels (боковины) at the free ends of a run: the low row and the wall row |
+| `kitEndParts` | 1358 | в | End panels as parts of the drawings (one unit) |
+| `kitFreeUnit` | 1404 | — | Freestanding appliances: fridges (single, side-by-side, French door), a cooker, a washing machine |
+| `kitSinkMesh` | 1518 | — | The sink: bowls, a drainer wing, the rim at the mounting height, the mixer |
+| `kitModelsReady` | 1636 | в | Which of the manufacturer models of a kitchen (sink, mixer, hob with the hood) are loaded: part of the 3D cache key |
+| `kitHobMesh` | 1645 | — | Hobs: induction, flex, gas with grates, domino, induction with a built-in hood |
+| `kitHoodOpen` | 1713 | — | Open hoods: dome (chimney), inclined, built into the ceiling |
+| `r_n` | 1752 | — |  |
+| `kitHoodNorm` | 1762 | — | Height of the hood over the worktop by the norm: gas 750, electric 650 mm |
+| `kitHoodZ` | 1764 | — | Bottom of the hood (its cabinet) above the floor |
+| `kitHobGas` | 1774 | — |  |
+| `kitHoodCab` | 1776 | — | Bottom of the cabinet of a hood module (raised over the hob so that the hood is high enough) |
+| `kitHoodBottom` | 1781 | — | Height of the hood's underside above the floor (for the check over the hob); null — none / in the ceiling |
+| `kitLowDepth` | 1788 | — | Plan depth of a base-row module (mm): appliances 600/680, a module with parts — by the parts, else the carcase depth + 18. |
+| `kitCaptions` | 1808 | — | The captions of the base modules on the plan (the width in mm): text, screen point, font, align, baseline |
+| `kitDraw` | 1820 | в |  |
+| `kitHardware` | 1926 | в |  |
+| `kitWorktopLen` | 1991 | — |  |
+| `kitFinTop` | 1998 | — | The underside of the finished ceiling over the runs of a kitchen (the lowest one), mm; Infinity for a kitchen without runs |
+| `kitChecks` | 2001 | э | (shell 1) |
+| `kitchenPanelForm` | 2167 | — |  |
+| `XT.kitchen` | 2207 | — |  |
+| `kitNormal` | 2389 | в |  |
+| `mkKitchen` | 2398 | — |  |
+| `kitModU` | 2431 | — | The frame of a module for its parts: width, carcass depth, bottom and top heights |
+| `kitModToParts` | 2447 | — | A standard module as separate parts (carcass, fronts, appliance envelopes) — to edit them one by one |
+| `KD` | 2515 | э | (shell 1) |
+| `openKitchen` | 2517 | э | Kitchen constructor dialog: 3D view or 2D elevation of the selected wall, module catalogue and settings (shell 1) |
+| `kdE` | 2575 | в |  |
+| `kitHooks` | 2581 | в | Hooks filled by other modules (the island registers its constructor proxy) |
+| `kitNum` | 2583 | — | A number field of the lift group (the weight of the handle: step 0,05 kg, not negative) |
+| `kitLiftUi` | 2593 | — | The choice of the AVENTOS lift of the wall modules with a flap by hand (cfg.lift…, aventos.js avLiftFields — the same fields and the hint a… |
+| `renderKitchen` | 2600 | э | (shell 1) |
+| `drawKitchenElevation` | 2828 | — | 2D elevation of the current wall with clickable modules |
+| `kdDraw` | 2970 | — | Redraws the view area of the kitchen dialog in the current mode (3D, or the 2D elevation as fallback) |
+| `defineTools: kitchen` | 2988 | — | Кухня (конструктор модулей) |
 
-### src/blocks/furniture/mini3d.js (539 строк)
+### src/blocks/furniture/mini3d.js (545 строк)
 
 Small WebGL viewer for furniture constructors (kitchen, case furniture): orbit, zoom, pan, picking, translucent walls behind the runs, a floor grid and a selec…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `mini3D` | 26 | в |  |
+| `mini3D` | 27 | в |  |
+| `bus.on('libmodel') в mini3D` | 540 | — | a model file (the unit of the lift, a hinge, a runner) arrives later than the first build: the open view is rebuilt when its key has change… |
 
 ### src/blocks/furniture/open-anim-3d.js (191 строк)
 
@@ -537,7 +543,7 @@ Own parts of furniture: a module of a kitchen or island, or a section of a wardr
 | `mkRoomFill` | 229 | — |  |
 | `defineTools: roomfill` | 282 | — | Отделка помещения: пол, потолок, стены и плинтус одним щелчком |
 
-### src/blocks/furniture/sheet-furniture.js (400 строк)
+### src/blocks/furniture/sheet-furniture.js (468 строк)
 
 Own furniture from sheets: a corpus item (cab) whose parts are edited one by one — panels of LDSP, MDF, plywood, HDF, doors with their hinges, drawer fronts, d…
 
@@ -547,10 +553,13 @@ Own furniture from sheets: a corpus item (cab) whose parts are edited one by one
 | `sfP` | 39 | — |  |
 | `sheetPreset` | 53 | э | Parts of a preset for an item w × h × d (carcass depth d; fronts in front of it) (shell 1) |
 | `sheetParts` | 126 | в | cabParts of an own item: parts for the drawings / spec / 3D, fronts for the hardware and the plan |
-| `sheetHardware` | 160 | в | Hardware of an own item: [name, qty, unit] |
-| `openSheetEditor` | 226 | э | Opens the parts editor of an own item: parts, presets, hinges, own hardware (shell 1) |
-| `renderSheet` | 245 | — |  |
-| `hiddenDoorFor` | 331 | э | A hidden door made of furniture: the opening is lined with furniture jambs (MDF / LDSP boards — the hinges go into them), the leaf is a fur… (building 1, shell 1) |
+| `sheetHardware` | 162 | в | Hardware of an own item: [name, qty, unit] |
+| `sheetLiftDims` | 232 | — | Sizes of a flap of an own item for the choice of the AVENTOS lift (aventos.js avHint / avChecks / avBill): the height of the cabinet KH (th… |
+| `sheetChecks` | 248 | в | Checks of the lift of an own item against the catalogue (aventos.js avChecks — the same as in the casework): a mismatch is a warning |
+| `openSheetEditor` | 265 | э | Opens the parts editor of an own item: parts, presets, hinges, own hardware (shell 1) |
+| `shLiftUi` | 291 | — | The choice of the AVENTOS lift of the flaps of an own item by hand (cfg.lift…, aventos.js avLiftFields — the same fields and the hint as in… |
+| `renderSheet` | 301 | — |  |
+| `hiddenDoorFor` | 399 | э | A hidden door made of furniture: the opening is lined with furniture jambs (MDF / LDSP boards — the hinges go into them), the leaf is a fur… (building 1, shell 1) |
 
 ### src/blocks/furniture/sheet-island.js (48 строк)
 

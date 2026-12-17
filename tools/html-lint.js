@@ -16,7 +16,7 @@ const SAFE_CALL = new Set(['esc', 'safeCol', 'escNum', 'safeImg', 'safeThumb', '
 // functions that return ready, escaped HTML (their own templates are checked where they are written)
 const HTML_FN = new Set([
   'qrNum', 'qrRaw', 'hlpRaw', 'hlpMark', 'hlpSel', 'uiHooks.helpBadge',
-  'wcCell', 'vsRaw', 'cwBlumGrp', 'oa3Btns',
+  'wcCell', 'avLiftFields', 'kitLiftUi', 'shLiftUi', 'vsRaw', 'cwBlumGrp', 'oa3Btns',
   'sel_', 'surfPanel',
   'sel_', 'wpSelHTML', 'wpBrushHTML', 'zoneOptsHTML',
   'ovBtn', 'ovlSection', 'cR', 'cS', 'cN', 'cB', 'cC', 'cGrp', 'xRows', 'xGroups', 'thumbHtml', 'agUl', 'agImgStrip', 'agReport', 'agHistory', 'agKeySettings', 'agKeyOpt',
