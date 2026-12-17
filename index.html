@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-Fo0aKqUWWHSwt0KAgeA20A/UHcWIj3qlQngLALZQtCw=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-hNuEethLXC/uJBWyDVAsxXqvienFeLQCNP6RaD+3K6A=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -13892,7 +13892,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.233</div>
+  <div class="kl-ver">v59.234</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21058,7 +21058,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.233';
+const APP_VER = '59.234';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -114510,6 +114510,7 @@ function cwDefaults() {
     lift: '', // AVENTOS of the flap by hand: '' (no choice: the old row), 'none', or a kind of aventos.js (hk, hks, hkxs, hki, hf, hs, hl)
     liftArt: '', // article of the power mechanism (aventos.js AV_KINDS[lift].mechs)
     liftArm: '', // article of the lever (kinds with a choice of levers)
+    liftHg: 0, // weight of one handle of the flap, kg (0 — not known: LF without the handle; aventos.js avLF)
     gL: 5,
     gR: 5,
     fillL: 50,
@@ -115367,7 +115368,15 @@ function cwFlapLocal(c, f, G, y0, id = 'upper') {
  */
 function cwFlapDims(c, f, G) {
   const H = f.z1 - f.z0;
-  return { H, T: f.ft.t || 19, g: +c.fg, zc: G.zt - f.z1, zu: G.zt - G.t - f.z1, KH: H, arm: c.liftArm || '' };
+  return {
+    H,
+    T: f.ft.t || 19,
+    g: +c.fg,
+    zc: G.zt - f.z1,
+    zu: G.zt - G.t - f.z1,
+    KH: cwLiftDims(G, f).KH,
+    arm: c.liftArm || ''
+  };
 }
 /**
  * The levers of the lift of a flap on both side panels of its section for the progress u (aventos.js avArms → hw-models.js hwPutLiftArms; approximation, MISSING-av4).
@@ -115554,12 +115563,19 @@ function cwMass(e, U = cwUnits(e)) {
 /* ---------- checks: gaps, opening, ergonomics, mounting ---------- */
 /**
  * Sizes of a flap for the choice of the AVENTOS lift (aventos.js): the height of the cabinet of the flap KH (the antresol box: from the underside of its bottom shelf to the top),
- * the width of the front, the inner width LW of the section and the weight of the front (kg, program data).
- * @returns {{KH:number,KB:number,LW:number,FG:number|null}}
+ * the width of the front, the inner width LW of the section, the weight of the front (kg, program data), the weight of one handle (cfg.liftHg, kg) and TIP-ON (no handle).
+ * @returns {{KH:number,KB:number,LW:number,FG:number|null,HG:number,push:boolean}}
  */
 function cwLiftDims(G, f) {
   const KH = f.ant ? G.zt - G.zA + G.t / 2 : f.z1 - f.z0 + (+G.c.fg || 0);
-  return { KH, KB: f.x1 - f.x0, LW: f.sec ? f.sec.ix1 - f.sec.ix0 : f.x1 - f.x0, FG: avFrontKg(f) };
+  return {
+    KH,
+    KB: f.x1 - f.x0,
+    LW: f.sec ? f.sec.ix1 - f.sec.ix0 : f.x1 - f.x0,
+    FG: avFrontKg(f),
+    HG: +G.c.liftHg || 0,
+    push: G.c.handle === 'push'
+  };
 }
 function cwChecks(e, G = cwGeom(e)) {
   const c = e.cfg,
@@ -116577,19 +116593,13 @@ function cwMeshes(e, o = {}) {
     }
     if (hp && c.dmp) hwPutDamper(mbOf(R), c.dmp, hp, f.hinge, hxi, y0, f.z0, hzs, cwHingeBlocks(f, G, U));
     if (f.kind === 'flap' && avChosen(c)) {
-      // the power mechanisms of the chosen AVENTOS on both side panels of the section (temporarily by the geometry of the model: hwPutLift)
+      // the power mechanisms of the chosen AVENTOS on both side panels of the section: the front end at the front edge of the panel, the top under the top panel by the
+      // instruction of Blum (aventos.js AV_MOUNT → avMechTop; HK-S, HK-XS, HKi — no number: the model under the top panel)
       const rec = avRec(avMech(c));
       const mt = avMechTop(c.lift, cwFlapDims(c, f, G));
       if (rec)
         for (const sd of ['L', 'R'])
-          hwPutLift(
-            mbOf(R),
-            rec,
-            sd,
-            sd === 'L' ? f.sec.ix0 : f.sec.ix1,
-            y0 - 10,
-            mt === null ? G.zt - G.t : f.z1 + mt
-          );
+          hwPutLift(mbOf(R), rec, sd, sd === 'L' ? f.sec.ix0 : f.sec.ix1, y0, mt === null ? G.zt - G.t : f.z1 + mt);
       // the levers (the animation builds them in the group of the links, above)
       if (!A) cwLiftArms(mbOf(R), c, f, G, y0, open ? 1 : 0);
     }
@@ -123954,8 +123964,9 @@ const cwSel = (lab, k, v, o, num) =>
   `<label class="fl">${lab}<select data-cw="${k}" ${num ? 'data-t="n"' : ''}>${o.map(([a, b]) => `<option value="${a}" ${String(a) === String(v) ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select></label>`;
 const cwCol = (lab, k, v) => `<label class="fl">${lab}<input type="color" data-cw="${k}" value="${v}"></label>`;
 /**
- * The choice of the AVENTOS lift of the antresol flap by hand (aventos.js): the kind, the power mechanism, the lever (the kinds that have a choice) and the hint by the catalogue
- * (the range of the height of the cabinet, the weight of the front by the program data, the mechanisms and levers of the table of the catalogue).
+ * The choice of the AVENTOS lift of the antresol flap by hand (aventos.js): the kind, the power mechanism (the one the power factor calls for is marked «рекомендуется»), the
+ * lever (the kinds that have a choice), the weight of one handle (cfg.liftHg, for LF) and the hint by the catalogue (the range of the height of the cabinet, the weight of the
+ * front by the program data, LF = KH × FG, the mechanisms and levers of the table of the catalogue).
  */
 const cwLiftUi = (c, G) => {
   const f = G.fronts.find(q => q.kind === 'flap'),
@@ -123978,7 +123989,8 @@ const cwLiftUi = (c, G) => {
             m.art,
             m.art +
               (m.lf ? ` · LF ${m.lf[0]}–${m.lf[1]}` : m.kh ? ` · KH ${m.kh[0]}–${m.kh[1]}` : '') +
-              (m.tip ? ' · TIP-ON' : '')
+              (m.tip ? ' · TIP-ON' : '') +
+              (h && h.rec === m.art ? ' · рекомендуется' : '')
           ])
         ) +
         (k.arms
@@ -123992,6 +124004,7 @@ const cwLiftUi = (c, G) => {
               ])
             )
           : '') +
+        cwNum('Вес ручки, кг (для LF)', 'liftHg', c.liftHg || 0, 'step="0.05" min="0"') +
         `<div class="hint ${h && !h.ok ? 'warn' : ''}">${h ? h.lines.map(esc).join('<br>') : ''}</div>`
       : '')
   );
@@ -241611,9 +241624,9 @@ function asmSheets(M, sel) {
  * (КБ «Blum — подъёмные механизмы AVENTOS», catalogue 2024-2025 pp. 10–69), the hint to the choice, the checks, the rows of the specification and the
  * pick of the model of the library (type `lift`, `liftfix`; the 3D: hw-models.js hwPutLift).
  *
- * Numbers are only from the catalogue (the extract of the knowledge base): what it does not give is null / «уточнить». The power factor LF (PF in the files of
- * Blum) is NOT calculated: the catalogue gives it as a diagram of KH and the weight of the front FG, the diagram is not in the extract. The weight of a
- * front FG is taken from the data of the program (kg / m² of the front type), the handle is not counted (the catalogue counts it twice: a remark in the hint).
+ * Numbers are only from the catalogue and the planning pages of Blum (КБ «Blum — подъёмные механизмы AVENTOS», «… размеры монтажа из инструкций (av5)»): what they do
+ * not give is null / «уточнить». The power factor LF (PF in the files of Blum) = KH (mm) × FG (kg, with the double weight of the handle; catalogue ru p. 50): avLF. The
+ * weight of a front FG is taken from the data of the program (kg / m² of the front type), the handle — by its weight cfg.liftHg when given.
  * cfg.lift: '' — no choice (the old row of the specification by the height of the front, no model), 'none' — no lift, else a key of AV_KINDS.
  */
 
@@ -241679,7 +241692,7 @@ function asmSheets(M, sel) {
  * @typedef {Object} AvKin the kinematics of a lift for one set of sizes (avKin): the poses of the parts of the front and the levers by the progress t ∈ [0..1].
  * @property {(t:number) => AvPart[]} parts
  * @property {(t:number) => AvArm[]} arms
- * @property {number|null} mechTop z of the top of the power mechanism in the frame of the front (HF: the lever axis is at its front lower corner), null — under the top panel
+ * @property {number|null} mechTop z of the top of the power mechanism in the frame of the front (AV_MOUNT, the instruction of Blum), null — no number: under the top panel
  * @property {object} geo the axes and lengths found (for the tests and the notes): O… on the side panel, A… on the front, L… lengths
  */
 const AV_RAD = Math.PI / 180;
@@ -241734,31 +241747,111 @@ const avBisY = (p, q, y) => {
 /** Bar of the side view. */
 const avBar = (id, a, b, w, o, th = 8) => ({ id, a, b, w, th, o });
 /**
- * The geometry of the kinds — APPROXIMATIONS from the drawings of the catalogue Blum 2024-2025 (the side views measured in proportion to the drawn front thickness and
- * the labelled sizes; «снято с чертежа», ±2–5 mm) and from the models; to be checked by the instructions of mounting (MISSING-av4). Sizes in mm in the frame of the
- * front (AvMoveDims).
+ * @typedef {Object} AvMount mounting sizes of a kind from the planning pages of Blum (brochure «AVENTOS top Technical Brochure», Blum Inc. 2026, mm; КБ «Blum — AVENTOS,
+ * размеры монтажа из инструкций (av5)»): the base of the heights is the underside of the top panel (zu) unless said otherwise, of the depths — the front edge of the side panel.
+ * @property {number|null} top the top of the power mechanism under the top panel, mm (null — not given: the model under the top panel)
+ * @property {number|null} [topLo] the same for the low cabinets (HF: KH < 520)
+ * @property {number|null} bot the lowest point of the mechanism (with its lever closed) under the top panel, mm (= LH min, HK / HK-S)
+ * @property {number|null} depth the depth of the mechanism from the front edge, mm
+ * @property {{z:number,zLo?:number,x:number[],base:string}|null} drill the drilling of the side panel for the system screws: z under the top of the cabinet, x from the front edge
+ * @property {{z:number,zLo?:number,n:number,p:number,base:string}|null} door the holes of the bracket on the front: the first hole z under `base`, n holes every p mm
+ * @property {string} src pages
+ */
+/**
+ * The mounting of the kinds by the planning pages of Blum (numbers of the source; `base` of the door holes: 'zu' — under the underside of the top panel (the overlay FAo of
+ * the formula «62 + FAo» cancels: the front top edge is FAo over the underside), 'zc' — under the top of the cabinet (HK-S «78 − F»: the front top is F under the top),
+ * 'lower' — under the top edge of the lower front of HF).
+ * @type {Object<string,AvMount>}
+ */
+const AV_MOUNT = {
+  hk: {
+    top: 3,
+    bot: 173,
+    depth: 187,
+    drill: { z: 36, x: [37, 69, 133, 165], base: 'zc' },
+    door: { z: 62, n: 4, p: 32, base: 'zu' },
+    src: 'брошюра AVENTOS top, стр. 43–44 (HK top)'
+  },
+  hks: {
+    top: null,
+    bot: 163,
+    depth: 163,
+    drill: { z: 37, x: [35.5, 53, 125], base: 'zc' },
+    door: { z: 78, n: 2, p: 32, base: 'zc' },
+    src: 'брошюра AVENTOS top, стр. 50–51 (HK-S): «163 min» — от верха корпуса'
+  },
+  hkxs: {
+    top: null,
+    bot: null,
+    depth: 125,
+    drill: { z: 137, x: [37], base: 'zu' },
+    door: { z: 126, n: 2, p: 32, base: 'zu' },
+    src: 'брошюра AVENTOS top, стр. 57 (HK-XS): Y = 137 + D + K, фасад 126 + D + K + OL (D = K = 0)'
+  },
+  hki: {
+    top: null,
+    bot: null,
+    depth: null,
+    drill: null,
+    door: null,
+    src: 'нет в брошюре AVENTOS top (HKi — каталог ru стр. 12–18)'
+  },
+  hf: {
+    top: 89,
+    topLo: 66.5,
+    bot: 194,
+    depth: 264,
+    drill: { z: 116, zLo: 93, x: [101, 229], base: 'zc' },
+    door: { z: 189, zLo: 170, n: 2, p: 32, base: 'lower' },
+    src: 'брошюра AVENTOS top, стр. 14–16 (HF top); A мин. 66,5 / 89 — каталог ru стр. 24'
+  },
+  hs: {
+    top: 9.5,
+    bot: 141,
+    depth: 264,
+    drill: { z: 63, x: [101, 229], base: 'zc' },
+    door: { z: 195, n: 4, p: 32, base: 'zu' },
+    src: 'брошюра AVENTOS top, стр. 24–25 (HS top)'
+  },
+  hl: {
+    top: 4,
+    bot: 141,
+    depth: 264,
+    drill: { z: 63, x: [101, 229], base: 'zc' },
+    door: { z: 113, n: 4, p: 32, base: 'zu' },
+    src: 'брошюра AVENTOS top, стр. 32–33 (HL top); Z по рычагу — AV_GEO.lift.Z'
+  }
+};
+/**
+ * The geometry of the kinds in the frame of the front (AvMoveDims), mm. From the source (AV_MOUNT, the planning pages of Blum): the place of the mechanism, the holes of the
+ * brackets, the open pose of HS (57 / 140 and the tips 277 / 516 / 707, 36 / 39 / 99 of p. 24), the Y formulas (HK, HK-S, HKi, HF), the table a / b / c of HL. APPROXIMATIONS
+ * (the axes of the levers are not drawn in any document of Blum, MISSING-av5): the axis of a bracket relative to its holes, the axis of the lever in the mechanism, the
+ * shift of the top edge of HK out (p. 52 of the catalogue ru), the angle of the lower front of HF.
  */
 const AV_GEO = {
-  // HK top p. 52, HK-S p. 61, HKi p. 19: the front turns about its top edge by OW, at the end the top edge is 3 mm out and 16 mm down (p. 52: the near end of the open
-  // front at the front top corner of the cabinet); the arm is a knee: the axis in the mechanism near its front (95 mm under the top), the bracket on the front 63 mm
-  // under the top edge, 18 mm behind the inner face (p. 52: the knuckle of the arm in the open drawing turned back to the closed front)
-  turn: { sh: [3, -16], O: [-12, -95], A: [-18, -63] },
-  // HK-XS p. 68 and the photo: the front on CLIP top hinges turns about its top edge by 105°; the telescopic strut stands on the side panel at the front (its lower
-  // axis 37 mm behind the front plane — «37» of the drilling drawing — and 160 mm under the top panel: the body of the model 20K1x01, 174 mm, hangs under the top panel),
-  // its rod goes up to the bracket of the front (25 mm behind the inner face, 40 mm under the top edge); open, the strut rises forwards to the front (photo HK-XS)
-  strut: { O: [-37, -160], A: [-25, -40] },
-  // HF top p. 28: the upper front turns about the top edge by OW2 116°; open, the lower front hangs from the fold at 14.5° to the vertical, its lower edge towards the
-  // cabinet; the fold axis 31.5 mm under the gap, in the middle of the thickness (so that Y = FH·cos(64°) + 38 = FH·0.44 + 38 of the table, FH — the height of the UPPER
-  // front); the lever from the mechanism (25 mm behind the front plane) to the bracket of the lower front (22 mm behind its inner face, ka·FH under its top edge);
-  // the axis of the lever on the mechanism — on the bisector of the closed and open positions of the bracket (the lever is rigid), ka from 0.45 down until the
-  // mechanism is under the top panel
-  fold: { ow: 116, psi: -14.5, fz: 31.5, Ay: -22, Oy: -25, ka: 0.45, mechUp: 87 },
-  // HS top p. 40: open, the front lies at 17.1° to the horizontal (turn 72.9°), the corner of its inner face at the top edge 57.6 mm behind the front plane and 137 mm
-  // over the top (from 277 / 516 / 707 and 36 / 39 / 99 of the open drawing for FH 350 / 600 / 800); the lever 22S3500 on the bracket Z = 195 (+ FAo + F) under the top
-  // edge, the second link 260 under it; the axes on the mechanism — on the bisectors of the closed and open positions (12 and 25 mm behind the front plane)
-  upover: { ao: 72.9, C: [-57.6, 137], A1: [-5, -195], A2: [-40, -260], O1y: -12, O2y: -25 },
-  // HL top p. 46: a parallelogram of two levers; the radius and the angles from a / b / c of the table (a — out at the end, b — up, c — out at the most); the upper
-  // axis on the mechanism 100 mm under the top panel, the second lever 35 mm behind and 45 mm over it
+  // HK top / HK-S / HKi: the front turns about its top edge by OW; at the end the top edge is sh[0] out (p. 52 ru: 3 mm, снято с чертежа) and up so that the highest point of
+  // the open front is Y over the top of the cabinet: HK top Y = FH·0.29 + FD − SOB (p. 44), HK-S Y = FH·0.29 − 15 + FD (p. 51), HKi Y = FH·0.29 − 32 + FD (ru p. 15) —
+  // `yk` = the constant of the formula, 'sob' — minus the top panel; the arm is a knee: the axis in the mechanism O (near its front, under the top panel — приближение), the
+  // axis of the bracket on the front: at the first hole of the bracket (AV_MOUNT.door), 18 mm behind the inner face (приближение)
+  turn: { sx: 3, yk: { hk: 'sob', hks: -15, hki: -32, '': 'sob' }, O: [-12, -90], Ay: -18, AyNo: -63 },
+  // HK-XS p. 57: the front on CLIP top hinges turns about its top edge by 105°; the strut: its lower axis on the plate of the side panel (holes 37 mm behind the front edge,
+  // 137 and 169 mm under the top panel — the axis between them, приближение); its rod on the front 40 mm under the top edge, 25 mm behind the inner face (av4, by the
+  // photo; NOT at the plate of the front of p. 57 — holes 126 / 158 mm under the top panel: with the axis there the closed strut would be shorter than the model, the
+  // linkage of the plate is not drawn — MISSING-av5)
+  strut: { Oy: -37, Ay: -25, Az: -40 },
+  // HF top p. 14–16: the upper front turns about the top edge by OW2 116°; open, the lower front hangs from the fold at 14.5° to the vertical (снято с чертежа ru p. 28); the fold
+  // axis 30 mm under the gap and 6.5 mm into the front from its outer face — fitted to both formulas of p. 14, Y = FHo·0.44 + 38 and X max = FH·0.9 + 1.5·FD + 35
+  // (±1 mm for KH 480…1150, FD 19); the lever: on the bracket of the lower front — the first hole 189 (KH < 520: 170) under its top edge (p. 16),
+  // 22 mm behind the inner face (приближение); on the mechanism (top 89 / 66.5, bottom 194 / 171.5 under the top panel, p. 14) — the point of the perpendicular bisector of
+  // the closed and open bracket (a rigid lever) inside the body of the mechanism, nearest to its front lower corner
+  fold: { ow: 116, psi: -14.5, fz: 30, fy: -6.5, Ay: -22 },
+  // HS top p. 24: open, the upper corner of the outer face 57 mm behind the front plane and 140 mm over the top of the cabinet, the front at 17.3° to the horizontal (the
+  // tips 277 / 516 / 707 and 36 / 39 / 99 for FH 350 / 600 / 800 — the outer face, ±1 mm); the lever on the bracket Z = 195 + FAo (p. 25: the first hole 195 under the
+  // top panel), 5 mm behind the inner face; the second link 65 mm under it (приближение); the axes on the mechanism — on the bisectors (12 and 25 mm behind the front plane)
+  upover: { U: [-57, 140], al: 17.3, A1y: -5, A2d: 65, A2y: -40, O1y: -12, O2y: -25 },
+  // HL top p. 32–33: a parallelogram of two levers; the radius and the angles from a / b / c of the table (a — out at the end, b — up, c — out at the most); the bracket
+  // Z + FAo by the lever (the first of four holes Z under the top panel); the axis of the lever on the bracket — at the lowest hole (Z + 96, приближение: then the axis on the
+  // mechanism comes out 45–47 mm under the top panel for all four levers — inside the mechanism 4…141 of p. 32); the second lever 12 mm ahead and 35 mm under (приближение: inside the mechanism, the levers do not touch the top panel)
   lift: {
     tab: {
       '22L3200': [112, 272.5, 155.5],
@@ -241766,26 +241859,46 @@ const AV_GEO = {
       '22L3800': [176, 425, 245],
       '22L3900': [214.5, 517, 297.5]
     },
-    O: [-26, -100],
-    v: [-35, 45]
+    Z: { '22L3200': 113, '22L3500': 153, '22L3800': 203, '22L3900': 256 },
+    Ad: 96,
+    Ay: -26,
+    v: [12, -35]
   }
 };
+/** The z of the first hole of the bracket on the front in the frame of the front (AV_MOUNT.door), or null. */
+function avDoorZ(kind, d) {
+  const m = AV_MOUNT[kind],
+    q = m && m.door;
+  if (!q) return null;
+  const z = q.zLo !== undefined && d.KH && d.KH < 520 ? q.zLo : q.z;
+  return q.base === 'zc' ? d.zc - z : q.base === 'lower' ? null : d.zu - z;
+}
 /**
- * HK, HK-S, HKi (and no lift): the turn about the top edge with the shift of p. 52; the arm — a knee (two links O–K–A) whose lengths come from the distances O–A over the
- * travel (the sum a little more than the longest, the difference less than the shortest).
+ * HK, HK-S, HKi (and no lift): the turn about the top edge by OW with the shift at the end (AV_GEO.turn: the height from the Y formula of the kind); the arm — a knee (two
+ * links O–K–A) whose lengths come from the distances O–A over the travel (the sum a little more than the longest, the difference less than the shortest).
+ * @param {object} d sizes (avKin)
+ * @param {number} ow opening angle, degrees
+ * @param {string} kind 'hk' | 'hks' | 'hki' | '' (no lift)
  */
-function avKinTurn(d, ow) {
+function avKinTurn(d, ow, kind) {
   const g = AV_GEO.turn,
-    T = d.T;
-  const P = t => avPose('front', ow * AV_RAD * t, [0, 0], [g.sh[0] * t, g.sh[1] * t]);
-  const O = [-T + g.O[0], d.zc + g.O[1]],
-    A = [-T + g.A[0], g.A[1]];
+    T = d.T,
+    H = d.H,
+    r = ow * AV_RAD;
+  // the highest point of the open front (the outer lower corner, turned) is Y over the top of the cabinet: Y = FH·0.29 + FD + yk (yk = −SOB for HK top)
+  const yk = g.yk[kind] === 'sob' || g.yk[kind] === undefined ? -(d.zc - d.zu) : g.yk[kind],
+    hiE = H * Math.sin(r - Math.PI / 2),
+    sz = d.zc + H * 0.29 + T + yk - hiE;
+  const P = t => avPose('front', r * t, [0, 0], [g.sx * t, sz * t]);
+  const zA = avDoorZ(kind, d);
+  const O = [-T + g.O[0], d.zu + g.O[1]],
+    A = [-T + g.Ay, zA === null ? g.AyNo : zA];
   let dmin = 1e9,
     dmax = 0;
   for (let i = 0; i <= 40; i++) {
-    const r = vLen(vSub(avPoseXf(P(i / 40))(A), O));
-    dmin = Math.min(dmin, r);
-    dmax = Math.max(dmax, r);
+    const q = vLen(vSub(avPoseXf(P(i / 40))(A), O));
+    dmin = Math.min(dmin, q);
+    dmax = Math.max(dmax, q);
   }
   const sum = dmax + 10,
     dif = Math.min(8, dmin * 0.8),
@@ -241802,20 +241915,24 @@ function avKinTurn(d, ow) {
       return [
         avBar('lever', O, k, 16, 29),
         avBar('knee', k, a, 14, 37),
-        avBar('plate', a, avPoseXf(P(t))([-T - 1, g.A[1]]), 20, 37, 10)
+        avBar('plate', a, avPoseXf(P(t))([-T - 1, A[1]]), 20, 37, 10)
       ];
     },
-    mechTop: null,
-    geo: { O, A, l1, l2, dmin, dmax }
+    mechTop: avMountTop(kind, d),
+    geo: { O, A, l1, l2, dmin, dmax, sz }
   };
 }
-/** HK-XS: the turn on the hinges by 105°, the telescopic strut (the cylinder from the axis on the side panel, the rod from the bracket of the front). */
+/**
+ * HK-XS: the turn on the hinges by 105°, the telescopic strut (the cylinder from the axis on the plate of the side panel — AV_MOUNT.hkxs, between its two holes; the rod
+ * from the front, AV_GEO.strut).
+ */
 function avKinStrut(d, ow) {
   const g = AV_GEO.strut,
-    T = d.T;
+    T = d.T,
+    M = AV_MOUNT.hkxs;
   const P = t => avPose('front', ow * AV_RAD * t, [0, 0], [0, 0]);
-  const O = [-T + g.O[0], Math.max(d.zu + g.O[1], -d.H + 20)],
-    A = [-T + g.A[0], g.A[1]];
+  const O = [-T + g.Oy, Math.max(d.zu - M.drill.z - M.door.p / 2, -d.H + 20)],
+    A = [-T + g.Ay, g.Az];
   let dmax = 0;
   for (let i = 0; i <= 40; i++) dmax = Math.max(dmax, vLen(vSub(avPoseXf(P(i / 40))(A), O)));
   const Lc = (dmax + 10) / 2,
@@ -241830,58 +241947,109 @@ function avKinStrut(d, ow) {
       return [
         avBar('cyl', O, vAdd(O, [u[0] * Lc, u[1] * Lc]), 22, 29, 18),
         avBar('rod', a, vSub(a, [u[0] * Lr, u[1] * Lr]), 10, 29, 10),
-        avBar('plate', a, avPoseXf(P(t))([-T - 1, g.A[1]]), 18, 29, 10)
+        avBar('plate', a, avPoseXf(P(t))([-T - 1, A[1]]), 18, 29, 10)
       ];
     },
     mechTop: null,
     geo: { O, A, Lc, Lr, dmax }
   };
 }
+/** The top of the mechanism of a kind in the frame of the front by AV_MOUNT (under the top panel), or null when the source gives none. */
+function avMountTop(kind, d) {
+  const m = AV_MOUNT[kind];
+  if (!m || m.top === null || m.top === undefined) return null;
+  return d.zu - (m.topLo !== undefined && d.KH && d.KH < 520 ? m.topLo : m.top);
+}
+/**
+ * The points of the perpendicular bisector of p and q inside the box y ∈ [y0, y1], z ∈ [z0, z1] (the possible axes of a rigid lever whose end goes from p to q and whose axis
+ * is in the body of the mechanism), from the one nearest to the point c to the farthest, n + 1 of them; the nearest point of the whole bisector alone when the line misses the box.
+ * @returns {{pts:number[][],inside:boolean}}
+ */
+function avBisBox(p, q, c, y0, y1, z0, z1, n = 20) {
+  const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2],
+    d = vSub(q, p),
+    l = vLen(d),
+    u = [-d[1] / l, d[0] / l];
+  let lo = -1e9,
+    hi = 1e9;
+  for (const [a, b0, b1] of [
+    [0, y0, y1],
+    [1, z0, z1]
+  ]) {
+    if (Math.abs(u[a]) < 1e-12) {
+      if (m[a] < b0 || m[a] > b1) lo = 1e9;
+      continue;
+    }
+    const t0 = (b0 - m[a]) / u[a],
+      t1 = (b1 - m[a]) / u[a];
+    lo = Math.max(lo, Math.min(t0, t1));
+    hi = Math.min(hi, Math.max(t0, t1));
+  }
+  const at = t => vAdd(m, [u[0] * t, u[1] * t]);
+  const tc = (c[0] - m[0]) * u[0] + (c[1] - m[1]) * u[1];
+  if (lo > hi) return { pts: [at(tc)], inside: false };
+  const ts = Math.max(lo, Math.min(hi, tc)),
+    te = Math.abs(ts - lo) > Math.abs(ts - hi) ? lo : hi;
+  return { pts: Array.from({ length: n + 1 }, (_, i) => at(ts + ((te - ts) * i) / n)), inside: true };
+}
 /**
  * HF top: a four-bar — the upper front (the axis of its hinges at the top edge), the lower front on the fold hinges, the lever from the mechanism to the bracket of the lower
- * front. The upper turns by OW2·t, the lower follows the lever (two circles: the lever about its axis, the bracket about the fold).
+ * front. The upper turns by OW2·t, the lower follows the lever (two circles: the lever about its axis, the bracket about the fold). The mechanism stands where the instruction
+ * puts it (AV_MOUNT.hf: 89 / 66.5 mm under the top panel), the bracket — at its first hole (189 / 170 mm under the top edge of the lower front); the axis of the lever — on the
+ * bisector of the closed and open bracket inside the body of the mechanism (avBisBox), the first from its front lower corner with which the fold goes out (приближение).
  */
 function avKinFold(d) {
   const g = AV_GEO.fold,
+    M = AV_MOUNT.hf,
     T = d.T,
     gp = d.g,
     h = (d.H - gp) / 2;
-  const pf = [-T / 2, -h - gp / 2 - g.fz],
+  const pf = [g.fy, -h - gp / 2 - g.fz],
     thE = g.ow * AV_RAD,
     psE = g.psi * AV_RAD;
-  const syn = ka => {
-    const Ac = [-T + g.Ay, -h - gp - ka * h];
-    const Ao = vAdd(vRot(thE, pf), vRot(psE, vSub(Ac, pf)));
-    const O = avBisY(Ac, Ao, -T + g.Oy),
-      L = vLen(vSub(Ac, O)),
-      r = vLen(vSub(Ac, pf)),
+  const lo = d.KH && d.KH < 520,
+    top = d.zu - (lo ? M.topLo : M.top),
+    bot = d.zu - (lo ? M.bot - (M.top - M.topLo) : M.bot),
+    zd = Math.min(lo ? M.door.zLo : M.door.z, h - 20);
+  const Ac = [-T + g.Ay, -h - gp - zd];
+  const Ao = vAdd(vRot(thE, pf), vRot(psE, vSub(Ac, pf)));
+  const B = avBisBox(Ac, Ao, [-T - 10, bot + 10], -T - M.depth + 10, -T - 5, bot + 5, top - 5);
+  const r = vLen(vSub(Ac, pf)),
+    a0 = vAng(vSub(Ac, pf));
+  // the chain of an axis O: the lower front by the lever; null when it does not close over the travel
+  const chain = O => {
+    const L = vLen(vSub(Ac, O)),
       s = Math.sign(vCross(vSub(pf, O), vSub(Ac, O))) || 1;
     for (let i = 0; i <= 58; i++) if (!avCC(O, L, vRot((thE * i) / 58, pf), r, s)) return null;
-    return { Ac, O, L, r, s, ka };
+    return { O, L, s };
   };
-  let S = null;
-  for (let ka = g.ka; ka <= 0.9 + 1e-9; ka += 0.05) {
-    const q = syn(ka);
+  // the first axis from the front lower corner of the mechanism along the bisector with which the fold goes out (the bottom of the lower front at least 10 mm behind
+  // the fold from 15 % of the travel on — the side view of HF, ru p. 28); else the last that closes
+  const outside = C => {
+    for (let i = 6; i <= 40; i++) {
+      const th = (thE * i) / 40,
+        F = vRot(th, pf),
+        A = avCC(C.O, C.L, F, r, C.s),
+        ps = vAng(vSub(A, F)) - a0;
+      if (vAdd(F, vRot(ps, vSub([0, -d.H], pf)))[0] > F[0] - 10) return false;
+    }
+    return true;
+  };
+  let C = null;
+  for (const O of B.pts) {
+    const q = chain(O);
     if (!q) continue;
-    S = q;
-    if (q.O[1] + g.mechUp <= d.zu - 2) break;
+    C = q;
+    if (outside(q)) break;
   }
-  if (!S)
-    S = {
-      Ac: [-T + g.Ay, -h - gp - g.ka * h],
-      O: [-T + g.Oy, d.zu - g.mechUp - 2],
-      L: 0,
-      r: 0,
-      s: 1,
-      ka: g.ka,
-      open: true
-    };
-  const a0 = vAng(vSub(S.Ac, pf));
+  const closed = B.inside && !!C;
+  const O = C ? C.O : B.pts[0],
+    L = C ? C.L : 0;
   const at = t => {
     const th = thE * t,
       F = vRot(th, pf),
-      A = S.L ? avCC(S.O, S.L, F, S.r, S.s) || vAdd(F, vSub(S.Ac, pf)) : vAdd(F, vSub(S.Ac, pf)),
-      ps = S.L ? vAng(vSub(A, F)) - a0 : 0;
+      A = closed ? avCC(O, L, F, r, C.s) || vAdd(F, vSub(Ac, pf)) : vAdd(F, vSub(Ac, pf)),
+      ps = closed ? vAng(vSub(A, F)) - a0 : 0;
     return { th, F, A, ps };
   };
   return {
@@ -241891,23 +242059,26 @@ function avKinFold(d) {
     },
     arms: t => {
       const q = at(t),
-        lo = avPose('lower', q.ps, pf, q.F);
-      return [avBar('lever', S.O, q.A, 18, 29), avBar('plate', q.A, avPoseXf(lo)([-T - 1, S.Ac[1]]), 24, 29, 12)];
+        lo2 = avPose('lower', q.ps, pf, q.F);
+      return [avBar('lever', O, q.A, 18, 29), avBar('plate', q.A, avPoseXf(lo2)([-T - 1, Ac[1]]), 24, 29, 12)];
     },
-    mechTop: S.O[1] + g.mechUp,
-    geo: { pf, O: S.O, A: S.Ac, L: S.L, ka: S.ka, h }
+    mechTop: top,
+    geo: { pf, O, A: Ac, L, h, closed, top, bot }
   };
 }
-/** HS top: a four-bar synthesised by the two positions of the catalogue (closed and p. 40 open); the lever turns its axis linearly with t. */
+/**
+ * HS top: a four-bar synthesised by the two positions (closed and open of p. 24: the upper corner of the outer face at U, the front at `al` to the horizontal); the lever is
+ * on the bracket at its first hole (AV_MOUNT.hs, 195 mm under the top panel); the lever turns its axis linearly with t.
+ */
 function avKinUpOver(d) {
   const g = AV_GEO.upover,
     T = d.T,
-    ao = g.ao * AV_RAD,
-    C = [-T, 0],
-    Co = [-T + g.C[0], d.zc + g.C[1]];
-  const X = p => vAdd(Co, vRot(ao, vSub(p, C)));
-  const A1 = [-T + g.A1[0], g.A1[1]],
-    A2 = [-T + g.A2[0], Math.max(g.A2[1], -d.H + 15)];
+    ao = (90 - g.al) * AV_RAD,
+    Co = [-T + g.U[0], d.zc + g.U[1]];
+  const X = p => vAdd(Co, vRot(ao, p));
+  const z1 = Math.max(d.zu - AV_MOUNT.hs.door.z, -d.H + 30),
+    A1 = [-T + g.A1y, z1],
+    A2 = [-T + g.A2y, Math.max(z1 - g.A2d, -d.H + 15)];
   const O1 = avBisY(A1, X(A1), -T + g.O1y),
     O2 = avBisY(A2, X(A2), -T + g.O2y);
   const L1 = vLen(vSub(A1, O1)),
@@ -241940,7 +242111,7 @@ function avKinUpOver(d) {
         avBar('plate', q.a1, P([-T - 1, A1[1]]), 16, 34, 10)
       ];
     },
-    mechTop: null,
+    mechTop: avMountTop('hs', d),
     geo: { O1, O2, A1, A2, L1, L2 }
   };
 }
@@ -241970,8 +242141,9 @@ function avKinLift(d) {
     (AV_KINDS.hl.arms.find(m => kh >= m.kh[0] && kh <= m.kh[1]) || {}).art ||
     (kh < 300 ? '22L3200' : '22L3900');
   const F = avHlFit(g.tab[art]);
-  const O1 = [-T + g.O[0], d.zu + g.O[1]],
-    A1 = vAdd(O1, [F.R * Math.sin(F.pc), -F.R * Math.cos(F.pc)]),
+  // the axis on the bracket at its lowest hole (the first hole Z under the top panel, p. 33), the axis on the mechanism R up the lever from it
+  const A1 = [-T + g.Ay, Math.max(d.zu - g.Z[art] - g.Ad, -d.H + 15)],
+    O1 = vSub(A1, [F.R * Math.sin(F.pc), -F.R * Math.cos(F.pc)]),
     O2 = vAdd(O1, g.v),
     A2 = vAdd(A1, g.v);
   const sh = t => {
@@ -241992,7 +242164,7 @@ function avKinLift(d) {
         avBar('plate', vAdd(A2, s), vAdd([-T - 1, A2[1]], s), 16, 37, 10)
       ];
     },
-    mechTop: null,
+    mechTop: avMountTop('hl', d),
     geo: { O1, O2, A1, A2, R: F.R, pc: F.pc, po: F.po, art }
   };
 }
@@ -242025,7 +242197,7 @@ function avKin(kind, dm) {
   else if (kk.kin === 'upover') K = avKinUpOver(d);
   else if (kk.kin === 'lift') K = avKinLift(d);
   else if (kk.kin === 'strut') K = avKinStrut(d, kk.ow);
-  else K = avKinTurn(d, kk.ow);
+  else K = avKinTurn(d, kk.ow, k);
   if (!k) K = { ...K, arms: () => [] };
   if (AV_KIN_CACHE.size > 400) AV_KIN_CACHE.clear();
   AV_KIN_CACHE.set(key, K);
@@ -242256,46 +242428,116 @@ function avFrontKg(f) {
 const inR = (v, r) => !r || ((r[0] === null || v >= r[0]) && (r[1] === null || v <= r[1]));
 /** Text of a range for the hint: «480–1200», «до 600», «уточнить» when the catalogue has none. */
 const avRng = r => (r ? (r[0] === null ? 'до ' + r[1] : r[0] + '–' + r[1]) : 'уточнить');
+/** How many times the weight of one handle enters FG (catalogue ru p. 50, brochure pp. 11, 37, 47, 53: «including the double handle weight»; HF p. 11, HL — once). */
+const AV_HANDLE_X = { hk: 2, hks: 2, hkxs: 2, hki: 2, hs: 2, hf: 1, hl: 1 };
+/** Number format of the hint: 2790, 6,25. */
+const avNum = v => String(Math.round(v * 100) / 100).replace('.', ',');
 /**
- * The hint to the choice of a lift by the catalogue: the range of the height of the cabinet, the mechanisms whose table fits the height (and the weight),
- * the levers; LF is not calculated (the diagram of the catalogue is not in the data) — only the ranges of the sets.
+ * The power factor of a flap (catalogue Blum ru 2024-2025 p. 50: «Коэффициент мощности LF = высота корпуса KH (мм) × вес фасада FG, включая двойной вес ручки (кг)»;
+ * the brochure of Blum Inc.: inch × lb, the same ranges: 238 in·lb = 2742 mm·kg): LF = KH × (FG + x · handle), x — AV_HANDLE_X; HF — KH of both fronts (symmetric; the
+ * asymmetric TKH = FHo × 2 + gaps is not drawn by the program). The fitting mechanisms: LF in the range of the set (HK-XS — doubled: one mechanism on each side panel,
+ * brochure p. 53), the TIP-ON version («T») only with TIP-ON; the recommended — the most powerful of them (brochure p. 11: «the more powerful lift mechanism for applications
+ * in overlapping ranges»), `edge` — LF within 5 % of an end of its range (a trial application). Kinds without LF (HS, HL: tables of KH and FG) — lf null.
  * @param {string} kind key of AV_KINDS
- * @param {{KH:number,KB?:number,FG?:number|null}} d height of the cabinet, width of the cabinet, weight of the front (kg) when known
- * @returns {{ok:boolean,lines:string[],mechs:string[],arms:string[]}}
+ * @param {{KH:number,FG?:number|null,HG?:number,push?:boolean}} d height of the cabinet, weight of the front, weight of one handle (kg), TIP-ON
+ * @returns {{lf:number|null,fg:number|null,k:number,fits:string[],rec:string|null,edge:boolean,over:boolean}}
+ */
+function avLF(kind, d) {
+  const K = AV_KINDS[kind];
+  const out = { lf: null, fg: null, k: kind === 'hkxs' ? 2 : 1, fits: [], rec: null, edge: false, over: false };
+  if (!K || !K.mechs.some(m => m.lf) || !d || !d.FG) return out;
+  out.fg = Math.round((d.FG + (AV_HANDLE_X[kind] || 1) * (+d.HG || 0)) * 100) / 100;
+  out.lf = Math.round(d.KH * out.fg);
+  const ms = K.mechs.filter(m => m.lf && !!m.tip === !!d.push);
+  const fit = ms.filter(m => out.lf >= m.lf[0] * out.k && out.lf <= m.lf[1] * out.k);
+  out.fits = fit.map(m => m.art);
+  if (fit.length) {
+    const r = fit.reduce((a, m) => (m.lf[1] > a.lf[1] ? m : a));
+    out.rec = r.art;
+    const span = (r.lf[1] - r.lf[0]) * out.k;
+    out.edge = out.lf - r.lf[0] * out.k < span * 0.05 || r.lf[1] * out.k - out.lf < span * 0.05;
+  } else out.over = ms.length > 0 && out.lf > Math.max(...ms.map(m => m.lf[1])) * out.k;
+  return out;
+}
+/**
+ * The hint to the choice of a lift by the catalogue: the range of the height of the cabinet, the power factor LF = KH × FG (avLF) and the mechanism it calls for, the mechanisms
+ * and levers whose table fits the height (and the weight) — HS, HL.
+ * @param {string} kind key of AV_KINDS
+ * @param {{KH:number,KB?:number,FG?:number|null,HG?:number,push?:boolean}} d height of the cabinet, width of the cabinet, weight of the front (kg) when known, weight of
+ *   one handle (kg), TIP-ON
+ * @returns {{ok:boolean,lines:string[],mechs:string[],arms:string[],rec:string|null}}
  */
 function avHint(kind, d) {
   const k = AV_KINDS[kind];
-  if (!k) return { ok: true, lines: [], mechs: [], arms: [] };
+  if (!k) return { ok: true, lines: [], mechs: [], arms: [], rec: null };
   const lines = [
     `${k.n}: высота корпуса KH ${avRng(k.KH)} мм${k.KB ? ', ширина до ' + k.KB : ''}${k.LT ? ', глубина внутри от ' + k.LT : ''} (${k.src}).`
   ];
   let ok = inR(d.KH, k.KH);
   if (!ok) lines.push(`Ваша высота корпуса ${Math.round(d.KH)} мм вне диапазона вида.`);
   const fg = d.FG;
+  const hx = AV_HANDLE_X[kind] || 1;
   if (fg)
     lines.push(
-      `Вес фасада по данным программы ≈ ${String(fg).replace('.', ',')} кг (без ручки; в каталоге вес ручки считается дважды).`
+      `Вес фасада по данным программы ≈ ${avNum(fg)} кг` +
+        (d.HG
+          ? ` + ручка ${avNum(d.HG)} кг${hx === 2 ? ' × 2 (в каталоге вес ручки считается дважды)' : ''}.`
+          : ` (вес ручки не задан${hx === 2 ? '; в каталоге он считается дважды' : ''}).`)
     );
-  const mechs = k.mechs.filter(m => inR(d.KH, m.kh) && inR(fg || null, m.fg)).map(m => m.art);
-  const arms = (k.arms || []).filter(m => inR(d.KH, m.kh) && inR(fg || null, m.fg)).map(m => m.art);
-  if (k.mechs.some(m => m.lf))
-    lines.push(
-      'Подбор по коэффициенту мощности LF (по высоте и весу фасада — диаграмма каталога): расчёт LF не выполняется (диаграммы нет в данных), выберите комплект по диапазонам LF.'
-    );
-  if (k.fg2 && fg && fg > k.fg2) {
+  const fgT = fg ? fg + hx * (+d.HG || 0) : null;
+  const mechs = k.mechs.filter(m => inR(d.KH, m.kh) && inR(fgT, m.fg)).map(m => m.art);
+  const arms = (k.arms || []).filter(m => inR(d.KH, m.kh) && inR(fgT, m.fg)).map(m => m.art);
+  const L = avLF(kind, d);
+  if (k.mechs.some(m => m.lf)) {
+    if (L.lf === null)
+      lines.push(
+        'Коэффициент мощности LF = KH × FG: вес фасада неизвестен (у типа фасада нет массы) — LF не рассчитан.'
+      );
+    else {
+      lines.push(
+        `Коэффициент мощности LF = KH × FG = ${Math.round(d.KH)} × ${avNum(L.fg)} = ${L.lf}` +
+          (L.k === 2 ? ' (механизмы с двух сторон — диапазоны вдвое)' : '') +
+          '.'
+      );
+      if (L.rec)
+        lines.push(
+          `Подходит: ${L.fits.join(', ')}; рекомендуется ${L.rec}` +
+            (L.fits.length > 1 ? ' (в зоне пересечения — более мощный)' : '') +
+            (L.edge ? '; LF у края диапазона — пробная установка' : '') +
+            '.'
+        );
+      else {
+        ok = false;
+        lines.push(
+          L.over
+            ? `LF больше диапазонов всех механизмов${d.push ? ' TIP-ON' : ''}` +
+                (kind === 'hkxs' ? '.' : ' — третий механизм (LF до +50 %) или другой вид.')
+            : `LF меньше диапазонов механизмов${d.push ? ' TIP-ON' : ''} — фасад слишком лёгкий для вида.`
+        );
+      }
+    }
+  }
+  if (k.fg2 && fgT && fgT > k.fg2) {
     ok = false;
     lines.push(`Вес фасада больше ${k.fg2} кг (предел для двух механизмов; третий механизм — LF до +50 %).`);
   }
   if (arms.length) lines.push('Рычаги по таблице каталога: ' + arms.join(', ') + '.');
   if (k.mechs.some(m => m.kh))
     lines.push('Механизмы по таблице каталога: ' + (mechs.join(', ') || 'нет подходящих') + '.');
-  return { ok, lines: lines.concat(k.notes), mechs, arms };
+  return {
+    ok,
+    lines: lines.concat(k.notes),
+    mechs: L.fits.length ? L.fits : mechs,
+    arms,
+    rec: L.rec || mechs[0] || null
+  };
 }
 /**
  * The checks of a chosen lift against the catalogue: height and width out of the range of the kind, the mechanism or the lever from another kind or table, the weight,
  * the TIP-ON version without TIP-ON. A mismatch is a warning, not a ban.
  * @param {object} c config (lift, liftArt, liftArm, handle)
- * @param {{KH:number,KB:number,FG?:number|null,where?:string}} d height of the cabinet, width of the front, weight of the front
+ * @param {{KH:number,KB:number,FG?:number|null,HG?:number,where?:string}} d height of the cabinet, width of the front, weight of the front, weight of one handle (kg);
+ *   the power factor LF = KH × FG out of the range of the chosen mechanism — a warning (avLF)
  * @returns {{lvl:string,text:string}[]}
  */
 function avChecks(c, d) {
@@ -242303,6 +242545,7 @@ function avChecks(c, d) {
   const k = avLiftKind(c);
   if (!k) return out;
   const w = (d.where ? d.where + ': ' : '') + k.n + ': ';
+  const fgT = d.FG ? Math.round((d.FG + (AV_HANDLE_X[c.lift] || 1) * (+d.HG || 0)) * 100) / 100 : null;
   const W = (lvl, t) => out.push({ lvl, text: w + t });
   if (!inR(d.KH, k.KH)) W('warn', `высота корпуса ${Math.round(d.KH)} мм вне диапазона каталога (${avRng(k.KH)} мм).`);
   if (k.KB && d.KB > k.KB) W('warn', `ширина ${Math.round(d.KB)} мм больше ${k.KB} мм.`);
@@ -242312,20 +242555,27 @@ function avChecks(c, d) {
   else {
     if (m.kh && !inR(d.KH, m.kh))
       W('warn', `механизм ${m.art} по таблице каталога для KH ${avRng(m.kh)} мм, у шкафа ${Math.round(d.KH)}.`);
-    if (m.fg && d.FG && !inR(d.FG, m.fg))
-      W('warn', `механизм ${m.art} по таблице для FG ${avRng(m.fg)} кг, вес фасада ≈ ${d.FG} кг.`);
+    if (m.fg && fgT && !inR(fgT, m.fg))
+      W('warn', `механизм ${m.art} по таблице для FG ${avRng(m.fg)} кг, вес фасада ≈ ${avNum(fgT)} кг.`);
+    const L = m.lf ? avLF(c.lift, { ...d, push: !!m.tip }) : null;
+    if (L && L.lf !== null && !(L.lf >= m.lf[0] * L.k && L.lf <= m.lf[1] * L.k))
+      W(
+        'warn',
+        `коэффициент мощности LF = ${L.lf} вне диапазона ${m.art} (${m.lf[0] * L.k}–${m.lf[1] * L.k})` +
+          (L.rec ? `: подходит ${L.rec}.` : '.')
+      );
     if (m.tip && c.handle !== 'push')
       W('warn', `механизм ${m.art} (T) — без пружины, для TIP-ON: у фасада нет TIP-ON (ручки без «без ручек»).`);
   }
-  if (k.fg2 && d.FG && d.FG > k.fg2) W('warn', `вес фасада ≈ ${d.FG} кг больше ${k.fg2} кг (два механизма).`);
+  if (k.fg2 && fgT && fgT > k.fg2) W('warn', `вес фасада ≈ ${avNum(fgT)} кг больше ${k.fg2} кг (два механизма).`);
   if (k.arms) {
     const a = avArm(c);
     if (!c.liftArm) W('info', 'рычаг не выбран.');
     else if (!a) W('warn', `рычаг ${c.liftArm} не из вида «${k.n}».`);
     else {
       if (!inR(d.KH, a.kh)) W('warn', `рычаг ${a.art} для KH ${avRng(a.kh)} мм, у шкафа ${Math.round(d.KH)}.`);
-      if (a.fg && d.FG && !inR(d.FG, a.fg))
-        W('warn', `рычаг ${a.art} для FG ${avRng(a.fg)} кг, вес фасада ≈ ${d.FG} кг.`);
+      if (a.fg && fgT && !inR(fgT, a.fg))
+        W('warn', `рычаг ${a.art} для FG ${avRng(a.fg)} кг, вес фасада ≈ ${avNum(fgT)} кг.`);
     }
   }
   return out;
@@ -242408,8 +242658,8 @@ function avArms(kind, t, d) {
   return AV_KINDS[kind] ? avKin(kind, d).arms(Math.max(0, Math.min(1, t))) : [];
 }
 /**
- * The top of the power mechanism of a kind in the frame of the front, or null (under the top panel, hwPutLift by the geometry of the model): HF — the axis of the
- * lever is at the front lower corner of the mechanism, the mechanism goes down with it (avKin).
+ * The top of the power mechanism of a kind in the frame of the front by the instruction of Blum (AV_MOUNT: HK top 3, HF 89 / 66.5, HS 9.5, HL 4 mm under the top panel), or
+ * null (HK-S, HK-XS, HKi — no number: under the top panel, hwPutLift by the geometry of the model).
  * @param {string} kind cfg.lift
  * @param {AvMoveDims} d sizes
  * @returns {number|null}

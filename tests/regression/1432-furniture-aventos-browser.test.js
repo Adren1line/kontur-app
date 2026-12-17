@@ -63,9 +63,10 @@
           return r;
         });
       const U = await unit();
-      // av4: HF — the mechanism goes down to the axis of its lever (aventos.js avMechTop), still under the top panel
+      // av5: the top of the unit under the top panel (2384) by the instruction of Blum (aventos.js AV_MOUNT): HK top 3 mm, HL 4 mm, HF 66.5 mm (KH < 520)
       const zU = Math.max(...U.map(u => u.hi[2]));
-      ok(U.length > 0 && (kind === 'hf' ? zU <= 2384.6 && zU > 2000 : Math.abs(zU - 2384) < 0.6), kind + ': the unit hangs under the top panel (2384): ' + JSON.stringify(U.map(u => u.hi[2])));
+      const zW = { hk: [2381], hl: [2380], hf: [2384 - 66.5, 2384 - 89] }[kind]; // HF: 66.5 for KH < 520, else 89 (KH — the cabinet of the antresol)
+      ok(U.length > 0 && zW.some(z => Math.abs(zU - z) < 0.6), kind + ': the unit hangs under the top panel by the instruction (' + zW + '): ' + JSON.stringify(U.map(u => u.hi[2])));
       ok(Math.min(...U.map(u => u.lo[0])) < 20 && Math.max(...U.map(u => u.hi[0])) > 880, kind + ': units on the outer panels of both sections');
       const cam = (yaw, pitch, dist) =>
         pg.evaluate(

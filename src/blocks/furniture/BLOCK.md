@@ -128,8 +128,8 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/furniture/cabinets.js` | 1062 | Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D |
-| `src/blocks/furniture/casework-ui.js` | 1112 | Constructor of the case furniture generator: product templates, sizes and gaps, carcass, opening and fronts, handles; per section — width, leaves, hinge side,… |
-| `src/blocks/furniture/casework.js` | 2894 | Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish… |
+| `src/blocks/furniture/casework-ui.js` | 1115 | Constructor of the case furniture generator: product templates, sizes and gaps, carcass, opening and fronts, handles; per section — width, leaves, hinge side,… |
+| `src/blocks/furniture/casework.js` | 2904 | Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish… |
 | `src/blocks/furniture/checks-furniture.js` | 26 | Checks of the furniture block (docs/validation.js runs them): the checklists of the TV and the kitchen |
 | `src/blocks/furniture/drilling.js` | 535 | Drilling (присадка) of case furniture from the geometry of its parts |
 | `src/blocks/furniture/furniture-drawings.js` | 1433 | Drawing set (A3) for case furniture and the kitchen: general view, part drawings, cutting maps, assembly scheme, specification |
@@ -150,7 +150,7 @@
 | `src/blocks/furniture/tz-front.js` | 92 | Sheets of the technical task for the fronts of case furniture and the kitchen: the front with the blanks of its hinges and handle put where the drilling (`dril… |
 | `src/blocks/furniture/tz-sheet.js` | 661 | The common sheet of the technical task (A3) for a part with hardware — a door leaf, a glass panel, a furniture front: the view of the part with sizes, the blan… |
 
-Итого: 22 модулей, 17052 строк.
+Итого: 22 модулей, 17065 строк.
 <!-- auto:end -->
 
 ## Инварианты

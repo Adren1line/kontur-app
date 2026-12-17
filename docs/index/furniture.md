@@ -34,7 +34,7 @@ Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D
 | `defineTools: cab` | 1045 | — | Шкаф или стеллаж: точка у стены |
 | `migrate.step(order 60)` | 1054 | — | v39.11: furniture keeps the height it was given; the old automatic filler strip to the ceiling is dropped |
 
-### src/blocks/furniture/casework-ui.js (1112 строк)
+### src/blocks/furniture/casework-ui.js (1115 строк)
 
 Constructor of the case furniture generator: product templates, sizes and gaps, carcass, opening and fronts, handles; per section — width, leaves, hinge side,…
 
@@ -46,22 +46,22 @@ Constructor of the case furniture generator: product templates, sizes and gaps, 
 | `cwNum` | 165 | — |  |
 | `cwSel` | 167 | — |  |
 | `cwCol` | 169 | — |  |
-| `cwLiftUi` | 174 | — | The choice of the AVENTOS lift of the antresol flap by hand (aventos.js): the kind, the power mechanism, the lever (the kinds that have a c… |
-| `cwChk` | 213 | — |  |
-| `cwBlumGrp` | 216 | — | The group «Открывание Blum»: TIP-ON of the doors (only with the handle «без ручек», cfg.tip), the drawer opening (cfg.dopen) and the hint o… |
-| `cwShelfGrp` | 233 | — | The group «Полки»: the fixing of the loose shelves (cfg.shelfFix, shelf-ecc.js) |
-| `cwGrp` | 235 | — |  |
-| `cwSet` | 237 | — |  |
-| `cwBind` | 243 | — |  |
-| `renderCasework` | 257 | — | Re-renders the constructor panels and the view |
-| `cwDraw2` | 640 | — | Redraws the view area: 3D, or the elevation of the current wall |
-| `cwBtns` | 659 | — | The pressed state of the buttons of the window (the mode, the opened fronts, the x-ray) |
-| `cwElevation` | 670 | — | Elevation of the current wall on a canvas (view: fronts or interior) with dimensions; fills CWD.hits |
-| `cwSheetScale` | 956 | — | The scale of a sheet with the walls of G side by side: the one that fits wMax × hMax sheet mm (the width and the height of the working area) |
-| `cwGeneral` | 961 | в | General view (A3): fronts of every wall with opening marks and dimensions |
-| `cwGeneralInside` | 1036 | в | Interior view (A3): carcass, zones and items of every wall, zone heights |
+| `cwLiftUi` | 175 | — | The choice of the AVENTOS lift of the antresol flap by hand (aventos.js): the kind, the power mechanism (the one the power factor calls for… |
+| `cwChk` | 216 | — |  |
+| `cwBlumGrp` | 219 | — | The group «Открывание Blum»: TIP-ON of the doors (only with the handle «без ручек», cfg.tip), the drawer opening (cfg.dopen) and the hint o… |
+| `cwShelfGrp` | 236 | — | The group «Полки»: the fixing of the loose shelves (cfg.shelfFix, shelf-ecc.js) |
+| `cwGrp` | 238 | — |  |
+| `cwSet` | 240 | — |  |
+| `cwBind` | 246 | — |  |
+| `renderCasework` | 260 | — | Re-renders the constructor panels and the view |
+| `cwDraw2` | 643 | — | Redraws the view area: 3D, or the elevation of the current wall |
+| `cwBtns` | 662 | — | The pressed state of the buttons of the window (the mode, the opened fronts, the x-ray) |
+| `cwElevation` | 673 | — | Elevation of the current wall on a canvas (view: fronts or interior) with dimensions; fills CWD.hits |
+| `cwSheetScale` | 959 | — | The scale of a sheet with the walls of G side by side: the one that fits wMax × hMax sheet mm (the width and the height of the working area) |
+| `cwGeneral` | 964 | в | General view (A3): fronts of every wall with opening marks and dimensions |
+| `cwGeneralInside` | 1039 | в | Interior view (A3): carcass, zones and items of every wall, zone heights |
 
-### src/blocks/furniture/casework.js (2894 строк)
+### src/blocks/furniture/casework.js (2904 строк)
 
 Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish…
 
@@ -79,53 +79,53 @@ Case furniture generator along walls (wardrobes, sliding wardrobes, built-in nic
 | `CW_ZK` | 202 | в |  |
 | `CW_SP` | 214 | в | Interior presets of a section, zones from the bottom up (h 0 — takes the rest) |
 | `cwDefaults` | 273 | в |  |
-| `cwFT` | 320 | — |  |
-| `cwRuns` | 323 | — |  |
-| `cwXF` | 333 | в |  |
-| `cwGeom` | 343 | э | Full geometry of the product: runs with carcass extents, sections with interior zones, fronts (shell 1) |
-| `cwSpacerT` | 442 | — | Thickness of a spacer for the need `need` (mm): the nearest of CW_SPACER_ROW that is not smaller; above 32 mm — the smallest pack of two sh… |
-| `cwSpacers` | 456 | — | Spacers (false strips) next to inner drawers / pull-outs: behind hinged doors for the hinge arms (none with 155° zero-protrusion hinges), b… |
-| `cwItems` | 486 | — | Rods, lifts, pull-outs and inner drawers of a section (3D, hardware, parts) |
-| `cwZones` | 540 | — | Interior zones of a section from the bottom up, separated by fixed shelves |
-| `cwLeaves` | 568 | в |  |
-| `cwHingedFronts` | 572 | — |  |
-| `cwCoupe` | 631 | — | Sliding doors of a run: equal doors overlapping by the profile width, alternating tracks |
-| `cwCoupeJoints` | 664 | — | Joint zones of the sliding doors in run-local x (doors overlap there; a drawer behind it hits the profile) |
-| `cwRound` | 671 | — |  |
-| `cwUnits` | 676 | в | Units for the drawings: { name, c: {w,h,d}, parts, no, sec } — boxes local to the section cell: x from the cell start, y from the carcass b… |
-| `cwHingeName` | 987 | — |  |
-| `cwOverlay` | 996 | — | Overhang of a door edge at its hinge side over the inner face of the panel, mm (negative: the door stands inside the opening) |
-| `cwHingePick` | 1001 | — | Hinge and plate model of a hinged door (by the overlay), or null |
-| `cwHingeBlocks` | 1009 | — | Heights beside the hinge plates of a door that are taken (hwHingeBlocks): the parts of the section behind the door (shelves, bottom, top, d… |
-| `cwTipOn` | 1035 | — | The TIP-ON pusher of a door (cfg.tip, handle «push»), or null: on the side panel or the partition opposite to the hinges (cfg.tipPos '' / '… |
-| `cwHinges` | 1084 | — | Hinges per door: by height (Blum chart) and by mass (≈ 6 kg per hinge pair, then +1 per 4 kg) |
-| `cwFrontKg` | 1087 | — |  |
-| `cwDrill` | 1097 | в | The drilling of a casework item: one carcass along each run (the sections of a run share partitions, so they are drilled together), the sam… |
-| `cwFlapLocal` | 1131 | — | Motion of the flap front of a casework item by the kind of its lift (cfg.lift, aventos.js avMove; no lift — as HK): the function of the pro… |
-| `cwFlapDims` | 1141 | — | Sizes of the motion of the flap front of a casework item for the kinematics of the lift (aventos.js AvMoveDims): the height of the flap, th… |
-| `cwLiftArms` | 1154 | — | The levers of the lift of a flap on both side panels of its section for the progress u (aventos.js avArms → hw-models.js hwPutLiftArms; app… |
-| `cwHardware` | 1161 | в | Bill of the hardware of a casework item: the fasteners and the supports are counted from the drilling (cwDrill), the rest from the geometry |
-| `cwMass` | 1306 | в | Mass of the product, kg (carcass, fronts, doors), from areas × kg/m² |
-| `cwLiftDims` | 1333 | в | Sizes of a flap for the choice of the AVENTOS lift (aventos.js): the height of the cabinet of the flap KH (the antresol box: from the under… |
-| `cwChecks` | 1337 | в |  |
-| `cwLiftGap` | 1531 | — | Ceiling gap that lets a carcass assembled lying on the floor be raised: the side diagonal must pass under the ceiling (+10 mm) |
-| `cwApply` | 1539 | в | Applies a product template: settings and sections with interiors for every run |
-| `cwShade` | 1629 | — |  |
-| `cwFrontMesh` | 1635 | — | A front panel at y0 (outer face at y0 + th) with the style of its type |
-| `cwHandleMesh` | 1757 | — | The handle of a front |
-| `cwMeshes` | 1953 | в | Meshes of the product |
-| `cwFoot` | 2435 | — |  |
-| `cwDraw` | 2442 | — |  |
-| `cwCaptions` | 2539 | — | The captions of the sections on the plan: text, screen point, font, align, baseline |
-| `cwPanelForm` | 2553 | — |  |
-| `XT.casework` | 2610 | — |  |
-| `cwRaySeg` | 2743 | — |  |
-| `cwRay` | 2752 | — |  |
-| `cwNiche` | 2765 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
-| `cwWallAt` | 2793 | — |  |
-| `cwCreate` | 2797 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
-| `mkCasework` | 2808 | — |  |
-| `defineTools: casework` | 2888 | — | Корпусная мебель по стенам (генератор) |
+| `cwFT` | 321 | — |  |
+| `cwRuns` | 324 | — |  |
+| `cwXF` | 334 | в |  |
+| `cwGeom` | 344 | э | Full geometry of the product: runs with carcass extents, sections with interior zones, fronts (shell 1) |
+| `cwSpacerT` | 443 | — | Thickness of a spacer for the need `need` (mm): the nearest of CW_SPACER_ROW that is not smaller; above 32 mm — the smallest pack of two sh… |
+| `cwSpacers` | 457 | — | Spacers (false strips) next to inner drawers / pull-outs: behind hinged doors for the hinge arms (none with 155° zero-protrusion hinges), b… |
+| `cwItems` | 487 | — | Rods, lifts, pull-outs and inner drawers of a section (3D, hardware, parts) |
+| `cwZones` | 541 | — | Interior zones of a section from the bottom up, separated by fixed shelves |
+| `cwLeaves` | 569 | в |  |
+| `cwHingedFronts` | 573 | — |  |
+| `cwCoupe` | 632 | — | Sliding doors of a run: equal doors overlapping by the profile width, alternating tracks |
+| `cwCoupeJoints` | 665 | — | Joint zones of the sliding doors in run-local x (doors overlap there; a drawer behind it hits the profile) |
+| `cwRound` | 672 | — |  |
+| `cwUnits` | 677 | в | Units for the drawings: { name, c: {w,h,d}, parts, no, sec } — boxes local to the section cell: x from the cell start, y from the carcass b… |
+| `cwHingeName` | 988 | — |  |
+| `cwOverlay` | 997 | — | Overhang of a door edge at its hinge side over the inner face of the panel, mm (negative: the door stands inside the opening) |
+| `cwHingePick` | 1002 | — | Hinge and plate model of a hinged door (by the overlay), or null |
+| `cwHingeBlocks` | 1010 | — | Heights beside the hinge plates of a door that are taken (hwHingeBlocks): the parts of the section behind the door (shelves, bottom, top, d… |
+| `cwTipOn` | 1036 | — | The TIP-ON pusher of a door (cfg.tip, handle «push»), or null: on the side panel or the partition opposite to the hinges (cfg.tipPos '' / '… |
+| `cwHinges` | 1085 | — | Hinges per door: by height (Blum chart) and by mass (≈ 6 kg per hinge pair, then +1 per 4 kg) |
+| `cwFrontKg` | 1088 | — |  |
+| `cwDrill` | 1098 | в | The drilling of a casework item: one carcass along each run (the sections of a run share partitions, so they are drilled together), the sam… |
+| `cwFlapLocal` | 1132 | — | Motion of the flap front of a casework item by the kind of its lift (cfg.lift, aventos.js avMove; no lift — as HK): the function of the pro… |
+| `cwFlapDims` | 1142 | — | Sizes of the motion of the flap front of a casework item for the kinematics of the lift (aventos.js AvMoveDims): the height of the flap, th… |
+| `cwLiftArms` | 1163 | — | The levers of the lift of a flap on both side panels of its section for the progress u (aventos.js avArms → hw-models.js hwPutLiftArms; app… |
+| `cwHardware` | 1170 | в | Bill of the hardware of a casework item: the fasteners and the supports are counted from the drilling (cwDrill), the rest from the geometry |
+| `cwMass` | 1315 | в | Mass of the product, kg (carcass, fronts, doors), from areas × kg/m² |
+| `cwLiftDims` | 1342 | в | Sizes of a flap for the choice of the AVENTOS lift (aventos.js): the height of the cabinet of the flap KH (the antresol box: from the under… |
+| `cwChecks` | 1353 | в |  |
+| `cwLiftGap` | 1547 | — | Ceiling gap that lets a carcass assembled lying on the floor be raised: the side diagonal must pass under the ceiling (+10 mm) |
+| `cwApply` | 1555 | в | Applies a product template: settings and sections with interiors for every run |
+| `cwShade` | 1645 | — |  |
+| `cwFrontMesh` | 1651 | — | A front panel at y0 (outer face at y0 + th) with the style of its type |
+| `cwHandleMesh` | 1773 | — | The handle of a front |
+| `cwMeshes` | 1969 | в | Meshes of the product |
+| `cwFoot` | 2445 | — |  |
+| `cwDraw` | 2452 | — |  |
+| `cwCaptions` | 2549 | — | The captions of the sections on the plan: text, screen point, font, align, baseline |
+| `cwPanelForm` | 2563 | — |  |
+| `XT.casework` | 2620 | — |  |
+| `cwRaySeg` | 2753 | — |  |
+| `cwRay` | 2762 | — |  |
+| `cwNiche` | 2775 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
+| `cwWallAt` | 2803 | — |  |
+| `cwCreate` | 2807 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
+| `mkCasework` | 2818 | — |  |
+| `defineTools: casework` | 2898 | — | Корпусная мебель по стенам (генератор) |
 
 ### src/blocks/furniture/checks-furniture.js (26 строк)
 

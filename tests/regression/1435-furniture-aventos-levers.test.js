@@ -2,7 +2,7 @@
 // 46, 52, 61, 68 — MISSING-av4): the links keep their lengths along the whole travel (±0.5 mm), the end of a lever on the front rides with the front, the fronts and the
 // levers never go into the cabinet / through the top panel, the levers stand inside the side panels; HF — the lower half hangs from the fold UNDER the upper one (the fold
 // outside), open Y = FH × 0.44 + 38 (p. 28, FH — the upper front) ±3 mm; the handle of a lift flap is at its lower edge (the casework, HF — on the lower half);
-// the casework draws the levers (the static build, the animation group gid + 'L', the open picture) and lowers the mechanism of HF to the axis of its lever.
+// the casework draws the levers (the static build, the animation group gid + 'L', the open picture); av5: the mechanism of HF stands by the instruction (89 mm under the top panel).
 (async () => {
   try {
     const ok = (c, m) => {
@@ -135,7 +135,7 @@
       const zc = (Math.min(...hz) + Math.max(...hz)) / 2;
       near(zc, f.z0 + 45, 8, `casework ${k}: the handle at the lower edge`);
     }
-    // HF: the mechanism goes down to the axis of its lever (avMechTop), under the top panel
+    // HF: the mechanism by the instruction of Blum (avMechTop, AV_MOUNT: 89 mm under the top panel)
     {
       const e = mk({ lift: 'hf', liftArt: '22F2500', liftArm: '22F3500', antH: 800 });
       const G = cwGeom(e),

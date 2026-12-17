@@ -70,8 +70,9 @@
         for (let i = 0; i <= 40; i++) cm = Math.max(cm, ext(at(i / 40)).s0 - E0.s0);
         near(cm, 245, 2, 'HL: out by c at the most');
       } else if (k === 'hs') {
-        // av4: up and over (catalogue p. 40): the top end over the cabinet behind the front plane, the front at 17° to the horizontal, its lower edge out
-        ok(E1.z0 >= E0.z1 - 0.5 && E1.s0 < -40 && E1.s1 > 300, 'HS: over the cabinet and out: ' + JSON.stringify(E1));
+        // av4, av5: up and over (brochure p. 24): the top end 140 mm over the cabinet and 57 behind the front plane, the front at 17.3° to the horizontal, its lower edge
+        // out — for FH over ~470 lower than the top of the cabinet (p. 24: FH 600 — 39 mm under it)
+        ok(E1.z1 >= E0.z1 + 100 && E1.s0 < -40 && E1.s1 > 300, 'HS: over the cabinet and out: ' + JSON.stringify(E1));
       } else if (k === 'hf') {
         ok(E1.s1 > 100 && Em.s1 > 50, 'HF: out ' + E1.s1);
       } else {

@@ -37,7 +37,8 @@
     h = avHint('hl', { KH: 700, FG: 5 });
     ok(!h.ok && h.mechs.length === 0, 'HL KH 700 is out of the range 300–580');
     h = avHint('hk', { KH: 450, FG: 20 });
-    ok(!h.ok && h.lines.some(l => /больше 18 кг/.test(l)) && h.lines.some(l => /LF не выполняется|расчёт LF/.test(l)), 'HK: FG over 18 kg, LF is not calculated');
+    // av5: LF = KH × FG (catalogue ru p. 50): 450 × 20 = 9000 — the end of 22K2900 (3200–9000), a trial application
+    ok(!h.ok && h.lines.some(l => /больше 18 кг/.test(l)) && h.lines.some(l => /LF = KH × FG = 450 × 20 = 9000/.test(l)) && h.rec === '22K2900' && h.lines.some(l => /пробная установка/.test(l)), 'HK: FG over 18 kg, LF 9000 → 22K2900: ' + h.lines.join(' | '));
     ok(avFrontKg({ x0: 0, x1: 1000, z0: 0, z1: 500, ft: { kg: 11.5 } }) === 5.75, 'FG = area × kg/m²');
     // ---- the casework: antresol with the lift
     window.__legacySample = false;
@@ -66,7 +67,10 @@
     ok(bill(hl).some(n => /22L3800 — рычаги/.test(n)) && bill(hl).some(n => /22Q1076U/.test(n)), 'HL: lever and the stabilizer rod');
     ok(!bill(hl).some(n => /22Q080Z/.test(n)), 'HL: no connector kit under 1190 mm of the inner width');
     // checks: warnings, not bans
-    ok(!checks(hk).some(m => /AVENTOS/.test(m)), 'HK in range: no remark: ' + checks(hk).filter(m => /AVENTOS/.test(m)));
+    // av5: the power factor LF = KH × FG of this flap is just over 22K2300 (420–1610) — a warning naming the fitting set; with it — no remark
+    ok(checks(hk).some(m => /LF = \d+ вне диапазона 22K2300 \(420–1610\): подходит 22K2500/.test(m)), 'HK: LF out of 22K2300: ' + checks(hk).filter(m => /AVENTOS/.test(m)));
+    const hk5 = mk(1500, { lift: 'hk', liftArt: '22K2500' });
+    ok(!checks(hk5).some(m => /AVENTOS/.test(m)), 'HK in range: no remark: ' + checks(hk5).filter(m => /AVENTOS/.test(m)));
     const hs = mk(1500, { lift: 'hl', liftArt: '22L2510', liftArm: '22L3800', antH: 700 });
     ok(checks(hs).some(m => /высота корпуса 7\d\d мм вне диапазона каталога \(300–580/.test(m)), 'HL at 700: out of the range');
     const bad = mk(1500, { lift: 'hk', liftArt: '22S2510' });
@@ -102,7 +106,9 @@
     const t = G.t;
     const s0 = secs[0];
     const all = box(ms);
-    near(all[5], G.zt - t, 0.6, 'the top of the unit is under the top panel');
+    // av5: by the instruction of Blum (brochure p. 43) the top of the HK top unit is 3 mm under the top panel, its front end at the front edge of the side panel
+    near(all[5], G.zt - t - 3, 0.6, 'the top of the unit 3 mm under the top panel');
+    near(all[4] - 300, G.yF, 0.6, 'the front end of the unit at the front edge of the panel');
     ok(all[3] - all[0] > 800, 'the units stand on the panels of both sections');
     const Lx = [],
       Rx = [];
@@ -130,7 +136,7 @@
             z = m.pos[i + 2];
           if (x > s.ix1 + 0.5 && x < g.runs[0].secs[1].sec && false) continue;
           ok(z <= g.zt - g.t + 0.5, `${art}: under the top panel z=${z}`);
-          ok(y <= g.yF - 10 + 0.5 && y >= g.yB - 0.5, `${art}: behind the front plane and before the back y=${y}`);
+          ok(y <= g.yF + 0.5 && y >= g.yB - 0.5, `${art}: behind the front plane and before the back y=${y}`);
           ok(z >= g.zA + g.t / 2 - 0.5, `${art}: above the shelf of the antresol z=${z}`);
         }
       // x: the units of a section lie between its inner faces

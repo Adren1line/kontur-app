@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.234 — AVENTOS по инструкциям Blum
+
+- av5: `AV_MOUNT`, `AV_GEO`, `avDoorZ`, `avMountTop`, `avBisBox`, `avLF` (`furniture/aventos.js`); `cfg.liftHg`; база знаний «Blum — AVENTOS, размеры монтажа из инструкций (av5)» (брошюра AVENTOS top, каталог ru стр. 50). Тест 1441, обновлены 1431–1435.
+
 ## v59.233 — штриховка в DXF, стык потолков, гофра на телефоне, выбор при разрезе
 
 - dx2: `svgPaint` / `hatchFill` (`io/svg-cad.js`) — `<pattern>` → линии в DXF; тест 1311.

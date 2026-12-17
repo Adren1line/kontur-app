@@ -2561,5 +2561,9 @@
   ],
   "1440-pick3-clip-browser.test.js": [
     "view3d"
+  ],
+  "1441-furniture-aventos-mount.test.js": [
+    "furniture",
+    "catalog"
   ]
 }

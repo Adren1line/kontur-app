@@ -168,8 +168,9 @@ const cwSel = (lab, k, v, o, num) =>
   `<label class="fl">${lab}<select data-cw="${k}" ${num ? 'data-t="n"' : ''}>${o.map(([a, b]) => `<option value="${a}" ${String(a) === String(v) ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select></label>`;
 const cwCol = (lab, k, v) => `<label class="fl">${lab}<input type="color" data-cw="${k}" value="${v}"></label>`;
 /**
- * The choice of the AVENTOS lift of the antresol flap by hand (aventos.js): the kind, the power mechanism, the lever (the kinds that have a choice) and the hint by the catalogue
- * (the range of the height of the cabinet, the weight of the front by the program data, the mechanisms and levers of the table of the catalogue).
+ * The choice of the AVENTOS lift of the antresol flap by hand (aventos.js): the kind, the power mechanism (the one the power factor calls for is marked «рекомендуется»), the
+ * lever (the kinds that have a choice), the weight of one handle (cfg.liftHg, for LF) and the hint by the catalogue (the range of the height of the cabinet, the weight of the
+ * front by the program data, LF = KH × FG, the mechanisms and levers of the table of the catalogue).
  */
 const cwLiftUi = (c, G) => {
   const f = G.fronts.find(q => q.kind === 'flap'),
@@ -192,7 +193,8 @@ const cwLiftUi = (c, G) => {
             m.art,
             m.art +
               (m.lf ? ` · LF ${m.lf[0]}–${m.lf[1]}` : m.kh ? ` · KH ${m.kh[0]}–${m.kh[1]}` : '') +
-              (m.tip ? ' · TIP-ON' : '')
+              (m.tip ? ' · TIP-ON' : '') +
+              (h && h.rec === m.art ? ' · рекомендуется' : '')
           ])
         ) +
         (k.arms
@@ -206,6 +208,7 @@ const cwLiftUi = (c, G) => {
               ])
             )
           : '') +
+        cwNum('Вес ручки, кг (для LF)', 'liftHg', c.liftHg || 0, 'step="0.05" min="0"') +
         `<div class="hint ${h && !h.ok ? 'warn' : ''}">${h ? h.lines.map(esc).join('<br>') : ''}</div>`
       : '')
   );

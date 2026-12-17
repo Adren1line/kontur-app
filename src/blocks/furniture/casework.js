@@ -283,6 +283,7 @@ export function cwDefaults() {
     lift: '', // AVENTOS of the flap by hand: '' (no choice: the old row), 'none', or a kind of aventos.js (hk, hks, hkxs, hki, hf, hs, hl)
     liftArt: '', // article of the power mechanism (aventos.js AV_KINDS[lift].mechs)
     liftArm: '', // article of the lever (kinds with a choice of levers)
+    liftHg: 0, // weight of one handle of the flap, kg (0 — not known: LF without the handle; aventos.js avLF)
     gL: 5,
     gR: 5,
     fillL: 50,
@@ -1140,7 +1141,15 @@ function cwFlapLocal(c, f, G, y0, id = 'upper') {
  */
 function cwFlapDims(c, f, G) {
   const H = f.z1 - f.z0;
-  return { H, T: f.ft.t || 19, g: +c.fg, zc: G.zt - f.z1, zu: G.zt - G.t - f.z1, KH: H, arm: c.liftArm || '' };
+  return {
+    H,
+    T: f.ft.t || 19,
+    g: +c.fg,
+    zc: G.zt - f.z1,
+    zu: G.zt - G.t - f.z1,
+    KH: cwLiftDims(G, f).KH,
+    arm: c.liftArm || ''
+  };
 }
 /**
  * The levers of the lift of a flap on both side panels of its section for the progress u (aventos.js avArms → hw-models.js hwPutLiftArms; approximation, MISSING-av4).
@@ -1327,12 +1336,19 @@ export function cwMass(e, U = cwUnits(e)) {
 /* ---------- checks: gaps, opening, ergonomics, mounting ---------- */
 /**
  * Sizes of a flap for the choice of the AVENTOS lift (aventos.js): the height of the cabinet of the flap KH (the antresol box: from the underside of its bottom shelf to the top),
- * the width of the front, the inner width LW of the section and the weight of the front (kg, program data).
- * @returns {{KH:number,KB:number,LW:number,FG:number|null}}
+ * the width of the front, the inner width LW of the section, the weight of the front (kg, program data), the weight of one handle (cfg.liftHg, kg) and TIP-ON (no handle).
+ * @returns {{KH:number,KB:number,LW:number,FG:number|null,HG:number,push:boolean}}
  */
 export function cwLiftDims(G, f) {
   const KH = f.ant ? G.zt - G.zA + G.t / 2 : f.z1 - f.z0 + (+G.c.fg || 0);
-  return { KH, KB: f.x1 - f.x0, LW: f.sec ? f.sec.ix1 - f.sec.ix0 : f.x1 - f.x0, FG: avFrontKg(f) };
+  return {
+    KH,
+    KB: f.x1 - f.x0,
+    LW: f.sec ? f.sec.ix1 - f.sec.ix0 : f.x1 - f.x0,
+    FG: avFrontKg(f),
+    HG: +G.c.liftHg || 0,
+    push: G.c.handle === 'push'
+  };
 }
 export function cwChecks(e, G = cwGeom(e)) {
   const c = e.cfg,
@@ -2350,19 +2366,13 @@ export function cwMeshes(e, o = {}) {
     }
     if (hp && c.dmp) hwPutDamper(mbOf(R), c.dmp, hp, f.hinge, hxi, y0, f.z0, hzs, cwHingeBlocks(f, G, U));
     if (f.kind === 'flap' && avChosen(c)) {
-      // the power mechanisms of the chosen AVENTOS on both side panels of the section (temporarily by the geometry of the model: hwPutLift)
+      // the power mechanisms of the chosen AVENTOS on both side panels of the section: the front end at the front edge of the panel, the top under the top panel by the
+      // instruction of Blum (aventos.js AV_MOUNT → avMechTop; HK-S, HK-XS, HKi — no number: the model under the top panel)
       const rec = avRec(avMech(c));
       const mt = avMechTop(c.lift, cwFlapDims(c, f, G));
       if (rec)
         for (const sd of ['L', 'R'])
-          hwPutLift(
-            mbOf(R),
-            rec,
-            sd,
-            sd === 'L' ? f.sec.ix0 : f.sec.ix1,
-            y0 - 10,
-            mt === null ? G.zt - G.t : f.z1 + mt
-          );
+          hwPutLift(mbOf(R), rec, sd, sd === 'L' ? f.sec.ix0 : f.sec.ix1, y0, mt === null ? G.zt - G.t : f.z1 + mt);
       // the levers (the animation builds them in the group of the links, above)
       if (!A) cwLiftArms(mbOf(R), c, f, G, y0, open ? 1 : 0);
     }
