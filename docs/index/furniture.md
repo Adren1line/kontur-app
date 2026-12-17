@@ -61,7 +61,7 @@ Constructor of the case furniture generator: product templates, sizes and gaps, 
 | `cwGeneral` | 964 | в | General view (A3): fronts of every wall with opening marks and dimensions |
 | `cwGeneralInside` | 1039 | в | Interior view (A3): carcass, zones and items of every wall, zone heights |
 
-### src/blocks/furniture/casework.js (2904 строк)
+### src/blocks/furniture/casework.js (2906 строк)
 
 Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish…
 
@@ -104,28 +104,28 @@ Case furniture generator along walls (wardrobes, sliding wardrobes, built-in nic
 | `cwFlapLocal` | 1132 | — | Motion of the flap front of a casework item by the kind of its lift (cfg.lift, aventos.js avMove; no lift — as HK): the function of the pro… |
 | `cwFlapDims` | 1142 | — | Sizes of the motion of the flap front of a casework item for the kinematics of the lift (aventos.js AvMoveDims): the height of the flap, th… |
 | `cwLiftArms` | 1163 | — | The levers of the lift of a flap on both side panels of its section for the progress u (aventos.js avArms → hw-models.js hwPutLiftArms; app… |
-| `cwHardware` | 1170 | в | Bill of the hardware of a casework item: the fasteners and the supports are counted from the drilling (cwDrill), the rest from the geometry |
-| `cwMass` | 1315 | в | Mass of the product, kg (carcass, fronts, doors), from areas × kg/m² |
-| `cwLiftDims` | 1342 | в | Sizes of a flap for the choice of the AVENTOS lift (aventos.js): the height of the cabinet of the flap KH (the antresol box: from the under… |
-| `cwChecks` | 1353 | в |  |
-| `cwLiftGap` | 1547 | — | Ceiling gap that lets a carcass assembled lying on the floor be raised: the side diagonal must pass under the ceiling (+10 mm) |
-| `cwApply` | 1555 | в | Applies a product template: settings and sections with interiors for every run |
-| `cwShade` | 1645 | — |  |
-| `cwFrontMesh` | 1651 | — | A front panel at y0 (outer face at y0 + th) with the style of its type |
-| `cwHandleMesh` | 1773 | — | The handle of a front |
-| `cwMeshes` | 1969 | в | Meshes of the product |
-| `cwFoot` | 2445 | — |  |
-| `cwDraw` | 2452 | — |  |
-| `cwCaptions` | 2549 | — | The captions of the sections on the plan: text, screen point, font, align, baseline |
-| `cwPanelForm` | 2563 | — |  |
-| `XT.casework` | 2620 | — |  |
-| `cwRaySeg` | 2753 | — |  |
-| `cwRay` | 2762 | — |  |
-| `cwNiche` | 2775 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
-| `cwWallAt` | 2803 | — |  |
-| `cwCreate` | 2807 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
-| `mkCasework` | 2818 | — |  |
-| `defineTools: casework` | 2898 | — | Корпусная мебель по стенам (генератор) |
+| `cwHardware` | 1172 | в | Bill of the hardware of a casework item: the fasteners and the supports are counted from the drilling (cwDrill), the rest from the geometry |
+| `cwMass` | 1317 | в | Mass of the product, kg (carcass, fronts, doors), from areas × kg/m² |
+| `cwLiftDims` | 1344 | в | Sizes of a flap for the choice of the AVENTOS lift (aventos.js): the height of the cabinet of the flap KH (the antresol box: from the under… |
+| `cwChecks` | 1355 | в |  |
+| `cwLiftGap` | 1549 | — | Ceiling gap that lets a carcass assembled lying on the floor be raised: the side diagonal must pass under the ceiling (+10 mm) |
+| `cwApply` | 1557 | в | Applies a product template: settings and sections with interiors for every run |
+| `cwShade` | 1647 | — |  |
+| `cwFrontMesh` | 1653 | — | A front panel at y0 (outer face at y0 + th) with the style of its type |
+| `cwHandleMesh` | 1775 | — | The handle of a front |
+| `cwMeshes` | 1971 | в | Meshes of the product |
+| `cwFoot` | 2447 | — |  |
+| `cwDraw` | 2454 | — |  |
+| `cwCaptions` | 2551 | — | The captions of the sections on the plan: text, screen point, font, align, baseline |
+| `cwPanelForm` | 2565 | — |  |
+| `XT.casework` | 2622 | — |  |
+| `cwRaySeg` | 2755 | — |  |
+| `cwRay` | 2764 | — |  |
+| `cwNiche` | 2777 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
+| `cwWallAt` | 2805 | — |  |
+| `cwCreate` | 2809 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
+| `mkCasework` | 2820 | — |  |
+| `defineTools: casework` | 2900 | — | Корпусная мебель по стенам (генератор) |
 
 ### src/blocks/furniture/checks-furniture.js (26 строк)
 
@@ -233,7 +233,7 @@ Library of the blanks of hardware: for every kind of hardware (hinge cup and pla
 | `hwBlank` | 494 | в | The blank with its features: { id, kind, host, title, src, tol, todo, feats } |
 | `hwPlace` | 510 | в | Puts the features of a blank on a view of the part |
 
-### src/blocks/furniture/hw-models.js (1080 строк)
+### src/blocks/furniture/hw-models.js (1163 строк)
 
 Blum hardware from the model library (models/src/furniture, tools/gen-blum.js) in the 3D of furniture: hinges with their mounting plates, the TANDEMBOX antaro…
 
@@ -293,22 +293,24 @@ Blum hardware from the model library (models/src/furniture, tools/gen-blum.js) i
 | `hwDmpRec` | 736 | — | The record of the door damper for cfg.dmp ('a973' / 'a971' / 'a970'), or null |
 | `hwPutDamper` | 749 | в | Puts the BLUMOTION of a door: 'a973' — on the arm of every hinge (the model is exported in the frame of the CLIP hinge, so it sits on the a… |
 | `hwPartBox` | 781 | — | Box [x0,y0,z0,x1,y1,z1] of one part of a decoded model (axes of Контур, mm) |
-| `hwPutLift` | 808 | в | One power mechanism of an AVENTOS lift (type `lift`, models of Blum 3D Warehouse: tools/gen-blum-aventos.js) on a side panel of a cabinet:… |
-| `hwPutLiftArms` | 845 | в | The levers of an AVENTOS lift on one side panel (aventos.js avArms, in the frame of the front): parametric bars between the axes with pins… |
-| `hwTipOnRecs` | 868 | — | Records of the TIP-ON of a door: unit 956A1004 and the inline adapter 956A1201, or null while the library has none |
-| `hwPutTipOn` | 885 | в | Puts a TIP-ON pusher of a door on the side panel opposite to the hinges: the inline adapter 956A1201 and the housing of 956A1004 on the pan… |
-| `hwTipOnPush` | 940 | — | The geometry of the TIP-ON push of a door: the push-out path (mm) and the angle (rad) the door turns by while the plunger pushes it out, fo… |
-| `hwTipOnPose` | 958 | в | The pose of a door with a TIP-ON pusher by the eased progress u of the opening 0…1: first (up to HW_TIP_PUSH_U) the plunger comes out by th… |
-| `hwTipBmPick` | 970 | в | Record of the TIP-ON BLUMOTION set by the nominal length of the drawer (catalogue p |
-| `hwPutTipBm` | 978 | в | Puts the TIP-ON BLUMOTION set of one drawer on the side panel `side` ('L' / 'R'), its rear end at y yR (the back wall; y grows to the front… |
-| `hwPutZ10` | 989 | — | Puts a part of the Z10 family (SERVO-DRIVE) by its article; `xf(X, Y, Z)` places a point of the model |
-| `hwPutServoDrive` | 1001 | в | One SERVO-DRIVE drive of a drawer on the back wall (the frame of the Z10 models: the wall at Y = 14, the interior −Y, X across, Z up): the… |
-| `hwPutServoBase` | 1010 | в | The common parts of SERVO-DRIVE of a section: the carrier profile Z10T1170A on the back wall (from z0, cut to hp) and the power supply Z10N… |
-| `hwDoorDamperRows` | 1021 | в | Specification rows [name, qty] of the door damper (cfg.dmp): 'a973' — one per hinge (`hinges`), 'a971' / 'a970' — one per door |
-| `hwTipOnAdapterRow` | 1028 | в | The adapter row of the TIP-ON pusher: the long unit 956A — inline adapter 956A1201, the short one 956. — 956.1201 (catalogue p |
-| `hwDrawerLabel` | 1034 | в | The text of the drawer opening in a specification row: as before by the handle, else by cfg.dopen |
-| `hwDrawerOpenRows` | 1046 | в | Extra specification rows [name, qty] of the drawer opening: TIP-ON BLUMOTION — a set T60L… per drawer by NL (catalogue p |
-| `hwServoWatts` | 1077 | в | Power of the SERVO-DRIVE power supply of a product, W: from the record of the model (meta.elec.w, Z10NE04UG), 72 W when the library is not… |
+| `hwLiftBox` | 800 | — | The box of a lift model by which it is placed and the side it is drawn for: the mechanism part (HK-S) or the parts that are drawn (the mode… |
+| `hwPutLift` | 831 | в | One power mechanism of an AVENTOS lift (type `lift`, models of Blum 3D Warehouse: tools/gen-blum-aventos.js) on a side panel of a cabinet:… |
+| `hwPutLiftLever` | 887 | — | A lever of the model (a part of the record with the centres of its two holes: meta.pivots[id] = { a, b } — [y, z] of the model) in place of… |
+| `hwPutLiftArms` | 926 | в | The levers of an AVENTOS lift on one side panel (aventos.js avArms, in the frame of the front): parametric bars between the axes with pins… |
+| `hwTipOnRecs` | 951 | — | Records of the TIP-ON of a door: unit 956A1004 and the inline adapter 956A1201, or null while the library has none |
+| `hwPutTipOn` | 968 | в | Puts a TIP-ON pusher of a door on the side panel opposite to the hinges: the inline adapter 956A1201 and the housing of 956A1004 on the pan… |
+| `hwTipOnPush` | 1023 | — | The geometry of the TIP-ON push of a door: the push-out path (mm) and the angle (rad) the door turns by while the plunger pushes it out, fo… |
+| `hwTipOnPose` | 1041 | в | The pose of a door with a TIP-ON pusher by the eased progress u of the opening 0…1: first (up to HW_TIP_PUSH_U) the plunger comes out by th… |
+| `hwTipBmPick` | 1053 | в | Record of the TIP-ON BLUMOTION set by the nominal length of the drawer (catalogue p |
+| `hwPutTipBm` | 1061 | в | Puts the TIP-ON BLUMOTION set of one drawer on the side panel `side` ('L' / 'R'), its rear end at y yR (the back wall; y grows to the front… |
+| `hwPutZ10` | 1072 | — | Puts a part of the Z10 family (SERVO-DRIVE) by its article; `xf(X, Y, Z)` places a point of the model |
+| `hwPutServoDrive` | 1084 | в | One SERVO-DRIVE drive of a drawer on the back wall (the frame of the Z10 models: the wall at Y = 14, the interior −Y, X across, Z up): the… |
+| `hwPutServoBase` | 1093 | в | The common parts of SERVO-DRIVE of a section: the carrier profile Z10T1170A on the back wall (from z0, cut to hp) and the power supply Z10N… |
+| `hwDoorDamperRows` | 1104 | в | Specification rows [name, qty] of the door damper (cfg.dmp): 'a973' — one per hinge (`hinges`), 'a971' / 'a970' — one per door |
+| `hwTipOnAdapterRow` | 1111 | в | The adapter row of the TIP-ON pusher: the long unit 956A — inline adapter 956A1201, the short one 956. — 956.1201 (catalogue p |
+| `hwDrawerLabel` | 1117 | в | The text of the drawer opening in a specification row: as before by the handle, else by cfg.dopen |
+| `hwDrawerOpenRows` | 1129 | в | Extra specification rows [name, qty] of the drawer opening: TIP-ON BLUMOTION — a set T60L… per drawer by NL (catalogue p |
+| `hwServoWatts` | 1160 | в | Power of the SERVO-DRIVE power supply of a product, W: from the record of the model (meta.elec.w, Z10NE04UG), 72 W when the library is not… |
 
 ### src/blocks/furniture/kitchen-3d.js (104 строк)
 

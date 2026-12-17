@@ -215,7 +215,9 @@ const AV_GEO = {
   // the open front is Y over the top of the cabinet: HK top Y = FH·0.29 + FD − SOB (p. 44), HK-S Y = FH·0.29 − 15 + FD (p. 51), HKi Y = FH·0.29 − 32 + FD (ru p. 15) —
   // `yk` = the constant of the formula, 'sob' — minus the top panel; the arm is a knee: the axis in the mechanism O (near its front, under the top panel — приближение), the
   // axis of the bracket on the front: at the first hole of the bracket (AV_MOUNT.door), 18 mm behind the inner face (приближение)
-  turn: { sx: 3, yk: { hk: 'sob', hks: -15, hki: -32, '': 'sob' }, O: [-12, -90], Ay: -18, AyNo: -63 },
+  // HK top: l1 — the link between the pivot on the housing and the knee = the distance between the centres of the two holes of the lever in the model 22K23xx…22K29xx (the part `lever`,
+  // meta.pivots: 89.96 mm, the file of 3D Warehouse); the knee is the rest of the sum (av6)
+  turn: { l1: 89.96, sx: 3, yk: { hk: 'sob', hks: -15, hki: -32, '': 'sob' }, O: [-12, -90], Ay: -18, AyNo: -63 },
   // HK-XS p. 57: the front on CLIP top hinges turns about its top edge by 105°; the strut: its lower axis on the plate of the side panel (holes 37 mm behind the front edge,
   // 137 and 169 mm under the top panel — the axis between them, приближение); its rod on the front 40 mm under the top edge, 25 mm behind the inner face (av4, by the
   // photo; NOT at the plate of the front of p. 57 — holes 126 / 158 mm under the top panel: with the axis there the closed strut would be shorter than the model, the
@@ -284,8 +286,8 @@ function avKinTurn(d, ow, kind) {
   }
   const sum = dmax + 10,
     dif = Math.min(8, dmin * 0.8),
-    l1 = (sum + dif) / 2,
-    l2 = (sum - dif) / 2;
+    l1 = kind === 'hk' && g.l1 ? g.l1 : (sum + dif) / 2,
+    l2 = kind === 'hk' && g.l1 ? sum - g.l1 : (sum - dif) / 2;
   // the knee of the closed arm stays in the cabinet (behind the front plane)
   const k0 = [1, -1].map(s => avCC(O, l1, A, l2, s));
   const s = k0[0][0] < k0[1][0] ? 1 : -1;

@@ -1131,6 +1131,11 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.235 — AVENTOS: модели в шкафу, порты при разрезе
+
+- av6: `liftFixes` (`tools/gen-blum-aventos.js`) — части `arm` / `rod` скрыты (`meta.hide`), `meta.stand` для HK-XS, `meta.pivots`; `AV_GEO.turn.l1 = 89,96` (по модели), `hwPutLiftArms(…, rec)`; тест 1442. HL / HS — длины моделей не сходятся с инструкцией (база знаний av6).
+- sel4: `portClipped3` (`commands/element-commands.js`) для `pick3` и `portMarks3`; тест 1440.
+
 ## v59.234 — AVENTOS по инструкциям Blum
 
 - av5: `AV_MOUNT`, `AV_GEO`, `avDoorZ`, `avMountTop`, `avBisBox`, `avLF` (`furniture/aventos.js`); `cfg.liftHg`; база знаний «Blum — AVENTOS, размеры монтажа из инструкций (av5)» (брошюра AVENTOS top, каталог ru стр. 50). Тест 1441, обновлены 1431–1435.

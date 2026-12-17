@@ -747,6 +747,15 @@ export function prev3(list, col) {
   V3.pv = l;
   req3();
 }
+/**
+ * A port lies in the part cut off by a clipping plane of the 3D window (section «Подрезать 3D», section plane of the camera): not offered, not marked.
+ * @param {{p:{x:number,y:number},z:number}} q port of a device
+ * @returns {boolean}
+ */
+function portClipped3(q) {
+  const cps = V3.r && V3.r.clippingPlanes;
+  return !!(cps && cps.length) && cps.some(c => c.distanceToPoint(new THREE.Vector3(q.p.x, q.p.y, q.z)) < -0.5);
+}
 function portMarks3(g, col) {
   if (!V3.inited) return;
   clearMarks3();
@@ -754,7 +763,7 @@ function portMarks3(g, col) {
   for (const f of query('fix'))
     if (visible(f))
       for (const q of portsOf(f))
-        if ((PSYS[q.s] || {}).g === g) {
+        if ((PSYS[q.s] || {}).g === g && !portClipped3(q)) {
           mb.box(q.p.x - 28, q.p.y - 28, q.z - 28, q.p.x + 28, q.p.y + 28, q.z + 28, col);
         }
   const grp = meshGroup(mb.meshes(), {});
@@ -1069,6 +1078,7 @@ export function mkPipe(cfg) {
             if ((PSYS[q.s] || {}).g !== G()) continue;
             const v = new THREE.Vector3(q.p.x, q.p.y, q.z).project(V3.cam);
             if (v.z > 1) continue;
+            if (portClipped3(q)) continue;
             const dd = Math.hypot(((v.x + 1) / 2) * rect.width - mx, ((1 - v.y) / 2) * rect.height - my);
             if (dd < bd) {
               bd = dd;

@@ -789,13 +789,36 @@ function hwPartBox(m, id) {
   return b;
 }
 /**
+ * The box of a lift model by which it is placed and the side it is drawn for: the mechanism part (HK-S) or the parts that are drawn (the model hides some: meta.hide), else the whole model;
+ * `native` — the panel the model stands on as exported (the interior is −x for a model at x < 0 — 'R').
+ * @param {object} m decoded model
+ * @param {object} rec record of the library
+ * @param {string[]} ids parts that are drawn
+ * @param {string|null} mech id of the mechanism part
+ * @returns {{b:number[],native:'L'|'R'}}
+ */
+function hwLiftBox(m, rec, ids, mech) {
+  const hide = (rec.meta && rec.meta.hide) || [];
+  let b = m.bbox;
+  if (mech) b = hwPartBox(m, mech);
+  else if (hide.length) {
+    b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
+    for (const id of ids) {
+      const w = hwPartBox(m, id);
+      for (let a = 0; a < 3; a++) ((b[a] = Math.min(b[a], w[a])), (b[a + 3] = Math.max(b[a + 3], w[a + 3])));
+    }
+  }
+  return { b, native: (b[0] + b[3]) / 2 < 0 ? 'R' : 'L' };
+}
+/**
  * One power mechanism of an AVENTOS lift (type `lift`, models of Blum 3D Warehouse: tools/gen-blum-aventos.js) on a side panel of a cabinet: the unit hangs under the top panel,
  * its plane against the panel, its front end towards the front. Mounting by the catalogue (the offset from the top and from the front) is NOT in the catalogue text (av3: the drilling positions
  * of pp. 28, 40, 46, 52 have no base edge; КБ «Blum — AVENTOS, кинематика рычагов и место механизма (av3)»): by
  * the geometry of the model (the top of the unit at the underside of the top panel, the front end at yFront) — «уточнить». The side the model is drawn for is taken from the sign of its
  * x (the interior is −x for a model at x < 0): on the other panel it is mirrored. A set exported as exploded pieces (parts `mech` / `mech1` and the cap `cap` / `cap1`) is put assembled:
  * the cap is moved so that its box has the same centre as the box of its mechanism (the cap is a shell of the size of the mechanism); the second mechanism of a pair and the brand plate are not drawn.
- * The levers — hwPutLiftArms (parametric bars by the kinematics of aventos.js avKin; the models of the levers are not used: their axes are not known, MISSING-av4).
+ * The levers — hwPutLiftArms (parametric bars by the kinematics of aventos.js avKin; the models of the levers are not used: their pivot distances differ from the links of the kinematics, MISSING-av6).
+ * av6: `meta.hide` of the model — parts that are not put (the fixed lever of HK top); `meta.stand` — a model exported leaning is stood upright (HK-XS).
  * HF: the mechanism goes down to the axis of its lever (aventos.js avMechTop — zTop given by the caller).
  * @param {object} mb builder of the carcass
  * @param {object} rec record of the library (avRec)
@@ -811,14 +834,39 @@ export function hwPutLift(mb, rec, side, xi, yFront, zTop) {
   const P = m.parts,
     mech = P.mech1 ? 'mech1' : P.mech ? 'mech' : null,
     cap = P.cap1 ? 'cap1' : P.cap ? 'cap' : null;
-  const ids = mech ? [mech, ...(cap ? [cap] : [])] : Object.keys(P);
-  const b = mech ? hwPartBox(m, mech) : m.bbox,
-    native = (b[0] + b[3]) / 2 < 0 ? 'R' : 'L';
+  // av6: parts the model marks as hidden (meta.hide: the fixed lever of the closed pose of HK top — the kinematics draws the lever) are not put
+  const hide = (rec.meta && rec.meta.hide) || [];
+  const ids = (mech ? [mech, ...(cap ? [cap] : [])] : Object.keys(P)).filter(id => !hide.includes(id));
+  // the place of the unit is by the box of the parts that are drawn (the housing of HK top stands at the front edge, not its hidden lever)
+  const { b, native } = hwLiftBox(m, rec, ids, mech);
   const cen = q => [0, 1, 2].map(a => (q[a] + q[a + 3]) / 2);
+  // av6: a model exported leaning (HK-XS: meta.stand — the axis of the body by the centres of its two holes, [y, z] of the model): turned about the lower hole so that the axis is vertical,
+  // the axis of the holes `front` mm behind the front edge of the panel, the top of the body at the underside of the top panel
+  const st = rec.meta && rec.meta.stand;
+  let rot = null,
+    zMax = 0;
+  if (st) {
+    const an = Math.PI / 2 - Math.atan2(st.b[1] - st.a[1], st.b[0] - st.a[0]),
+      c = Math.cos(an),
+      sn = Math.sin(an);
+    rot = (y, z) => [
+      st.a[0] + (y - st.a[0]) * c - (z - st.a[1]) * sn,
+      st.a[1] + (y - st.a[0]) * sn + (z - st.a[1]) * c
+    ];
+    zMax = -1e9;
+    for (const id of ids)
+      for (const ch of P[id] || [])
+        for (let k = 0; k < ch.v.length; k += 3) zMax = Math.max(zMax, rot(ch.v[k + 1], ch.v[k + 2])[1]);
+  }
   const at = sh => (fx, fy, fz) => {
     const x = fx + sh[0],
-      u = native === 'R' ? b[3] - x : x - b[0];
-    return [side === 'R' ? xi - u : xi + u, yFront + (fy + sh[1] - b[4]), zTop + (fz + sh[2] - b[5])];
+      u = native === 'R' ? b[3] - x : x - b[0],
+      X = side === 'R' ? xi - u : xi + u;
+    if (rot) {
+      const q = rot(fy, fz);
+      return [X, yFront - st.front + (q[0] - st.a[0]), zTop + (q[1] - zMax)];
+    }
+    return [X, yFront + (fy + sh[1] - b[4]), zTop + (fz + sh[2] - b[5])];
   };
   for (const id of ids) {
     let sh = [0, 0, 0];
@@ -832,6 +880,38 @@ export function hwPutLift(mb, rec, side, xi, yFront, zTop) {
   return true;
 }
 /**
+ * A lever of the model (a part of the record with the centres of its two holes: meta.pivots[id] = { a, b } — [y, z] of the model) in place of a bar of the kinematics: the part is moved
+ * rigidly so that the hole `a` stands on the axis A and the hole `b` on the axis B (in the world, x = the plane of the bar is the plane of the model against the panel: as in hwPutLift).
+ * @returns {boolean} false: not put (the bar is drawn)
+ */
+function hwPutLiftLever(mb, m, rec, id, side, xi, A, B) {
+  const pv = rec.meta.pivots[id],
+    ids = Object.keys(m.parts).filter(q => !(rec.meta.hide || []).includes(q) || q === id),
+    mech = m.parts.mech1 ? 'mech1' : m.parts.mech ? 'mech' : null,
+    { b, native } = hwLiftBox(
+      m,
+      rec,
+      ids.filter(q => q !== id),
+      mech
+    ),
+    th = Math.atan2(B[2] - A[2], B[1] - A[1]) - Math.atan2(pv.b[1] - pv.a[1], pv.b[0] - pv.a[0]),
+    c = Math.cos(th),
+    s = Math.sin(th);
+  hwModelPut(
+    mb,
+    m,
+    [id],
+    (fx, fy, fz) => {
+      const u = native === 'R' ? b[3] - fx : fx - b[0],
+        dy = fy - pv.a[0],
+        dz = fz - pv.a[1];
+      return [side === 'R' ? xi - u : xi + u, A[1] + dy * c - dz * s, A[2] + dy * s + dz * c];
+    },
+    side !== native
+  );
+  return true;
+}
+/**
  * The levers of an AVENTOS lift on one side panel (aventos.js avArms, in the frame of the front): parametric bars between the axes with pins on the axes, in the planes
  * next to the mechanism (AvArm.o from the face of the panel). An APPROXIMATION of the kinematics by the drawings of the catalogue (aventos.js AV_GEO): the models of the
  * levers of Blum 3D Warehouse are not put — their axes are not known reliably (MISSING-av3, MISSING-av4). Hardware (mb.hw: the X-ray, the switch «Фурнитура»).
@@ -841,15 +921,18 @@ export function hwPutLift(mb, rec, side, xi, yFront, zTop) {
  * @param {number} xi x of the inner face of the panel
  * @param {number} py y of the outer face of the closed front (y = 0 of the frame of the front)
  * @param {number} pz z of the top edge of the closed front (z = 0 of the frame of the front)
+ * @param {object} [rec] record of the mechanism model: a lever with `meta.pivots` (HK top: the link between the housing and the knee, av6) is put as the model instead of its bar
  */
-export function hwPutLiftArms(mb, arms, side, xi, py, pz) {
+export function hwPutLiftArms(mb, arms, side, xi, py, pz, rec) {
   const sg = side === 'L' ? 1 : -1;
   mb.hw(true);
   mb.tag('Blum AVENTOS: рычаги (кинематика — приближение)');
+  const mm = rec && rec.meta && rec.meta.pivots && libModel(rec.id);
   for (const a of arms) {
     const x = xi + sg * a.o,
       A = [x, py + a.a[0], pz + a.a[1]],
       B = [x, py + a.b[0], pz + a.b[1]];
+    if (mm && mm.parts[a.id] && rec.meta.pivots[a.id] && hwPutLiftLever(mb, mm, rec, a.id, side, xi, A, B)) continue;
     const col = a.id === 'plate' ? '#8a8f95' : a.id === 'rod' ? '#c9ccd0' : '#a3a8ae';
     mb.obox(A, B, a.th, a.w, col, undefined, [1, 0, 0]);
     if (a.id !== 'plate' && a.id !== 'rod' && a.id !== 'cyl')

@@ -2565,5 +2565,9 @@
   "1441-furniture-aventos-mount.test.js": [
     "furniture",
     "catalog"
+  ],
+  "1442-furniture-aventos-models.test.js": [
+    "furniture",
+    "catalog"
   ]
 }

@@ -2921,7 +2921,7 @@ export const LIBMODELS = [
     file: 'blum-20k1101.kmb',
     bbox: [5.4, -75.05, -60.25, 25.6, 35.35, 113.4],
     tris: 1885,
-    parts: ['body'],
+    parts: ['rod', 'body'],
     meta: {
       size: [20.2, 173.7, 110.4],
       kind: 'mechanism',
@@ -2929,12 +2929,18 @@ export const LIBMODELS = [
       tris: 1910,
       src: 'https://3dwarehouse.sketchup.com/model/2f2f5caf-a449-4333-b479-31ae19544f7d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '200-1000',
+      hide: ['rod'],
+      stand: {
+        a: [0, -48],
+        b: [-55.85, 99.25],
+        front: 37
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-4',
     o: 279984,
-    n: 18560
+    n: 18912
   },
   {
     id: 'blum-20k1101t',
@@ -2948,7 +2954,7 @@ export const LIBMODELS = [
     file: 'blum-20k1101t.kmb',
     bbox: [5.4, -75.05, -60.25, 25.6, 35.35, 113.4],
     tris: 1885,
-    parts: ['body'],
+    parts: ['rod', 'body'],
     meta: {
       size: [20.2, 173.7, 110.4],
       kind: 'mechanism',
@@ -2957,12 +2963,18 @@ export const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/e5281e79-98c9-473a-bec8-b8e3a7c0575d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '180-800',
       tipOn: true,
+      hide: ['rod'],
+      stand: {
+        a: [0, -48],
+        b: [-55.85, 99.25],
+        front: 37
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-4',
-    o: 298544,
-    n: 18564
+    o: 298896,
+    n: 18920
   },
   {
     id: 'blum-20k1301',
@@ -2976,7 +2988,7 @@ export const LIBMODELS = [
     file: 'blum-20k1301.kmb',
     bbox: [5.4, -75.05, -60.25, 25.6, 35.35, 113.4],
     tris: 1885,
-    parts: ['body'],
+    parts: ['rod', 'body'],
     meta: {
       size: [20.2, 173.7, 110.4],
       kind: 'mechanism',
@@ -2984,12 +2996,18 @@ export const LIBMODELS = [
       tris: 1910,
       src: 'https://3dwarehouse.sketchup.com/model/0057e760-9831-4ff3-a267-4843b1010edd (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '500-1500',
+      hide: ['rod'],
+      stand: {
+        a: [0, -48],
+        b: [-55.85, 99.25],
+        front: 37
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-4',
-    o: 317108,
-    n: 18560
+    o: 317816,
+    n: 18912
   },
   {
     id: 'blum-20k1301t',
@@ -3003,7 +3021,7 @@ export const LIBMODELS = [
     file: 'blum-20k1301t.kmb',
     bbox: [5.4, -75.05, -60.25, 25.6, 35.35, 113.4],
     tris: 1885,
-    parts: ['body'],
+    parts: ['rod', 'body'],
     meta: {
       size: [20.2, 173.7, 110.4],
       kind: 'mechanism',
@@ -3012,12 +3030,18 @@ export const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/bbd3d8e9-e7cd-45bb-9a9f-7ac0d40220e6 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '500-1200',
       tipOn: true,
+      hide: ['rod'],
+      stand: {
+        a: [0, -48],
+        b: [-55.85, 99.25],
+        front: 37
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-4',
-    o: 335668,
-    n: 18564
+    o: 336728,
+    n: 18920
   },
   {
     id: 'blum-20k1501',
@@ -3031,7 +3055,7 @@ export const LIBMODELS = [
     file: 'blum-20k1501.kmb',
     bbox: [5.4, -75.05, -60.25, 25.6, 35.35, 113.4],
     tris: 1885,
-    parts: ['body'],
+    parts: ['rod', 'body'],
     meta: {
       size: [20.2, 173.7, 110.4],
       kind: 'mechanism',
@@ -3039,12 +3063,18 @@ export const LIBMODELS = [
       tris: 1910,
       src: 'https://3dwarehouse.sketchup.com/model/ff65d1b1-255b-4a40-8272-3ca56e5b9111 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '800-1800',
+      hide: ['rod'],
+      stand: {
+        a: [0, -48],
+        b: [-55.85, 99.25],
+        front: 37
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-4',
-    o: 354232,
-    n: 18572
+    o: 355648,
+    n: 18924
   },
   {
     id: 'blum-20k1501t',
@@ -3058,7 +3088,7 @@ export const LIBMODELS = [
     file: 'blum-20k1501t.kmb',
     bbox: [5.4, -75.05, -60.25, 25.6, 35.35, 113.4],
     tris: 1885,
-    parts: ['body'],
+    parts: ['rod', 'body'],
     meta: {
       size: [20.2, 173.7, 110.4],
       kind: 'mechanism',
@@ -3067,12 +3097,18 @@ export const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/a803cb57-39e4-47c8-964d-c02ff894dcc2 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '800-1600',
       tipOn: true,
+      hide: ['rod'],
+      stand: {
+        a: [0, -48],
+        b: [-55.85, 99.25],
+        front: 37
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-4',
-    o: 372804,
-    n: 18564
+    o: 374572,
+    n: 18920
   },
   {
     id: 'blum-20k2b00-n6',
@@ -3105,7 +3141,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-lift-3',
-    o: 52888,
+    o: 53520,
     n: 86012
   },
   {
@@ -3138,7 +3174,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-lift-3',
-    o: 138900,
+    o: 139532,
     n: 186744
   },
   {
@@ -3172,7 +3208,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-lift-3',
-    o: 325644,
+    o: 326276,
     n: 195124
   },
   {
@@ -4045,7 +4081,7 @@ export const LIBMODELS = [
     file: 'blum-22k2300.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5628,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -4054,12 +4090,19 @@ export const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/34fc9a4f-a0e3-4fdf-b20e-1602dd0aa2dc (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '420-1610',
       servo: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-2',
     o: 148436,
-    n: 51112
+    n: 51748
   },
   {
     id: 'blum-22k2300t',
@@ -4073,7 +4116,7 @@ export const LIBMODELS = [
     file: 'blum-22k2300t.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5769,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -4082,12 +4125,19 @@ export const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/b7fe6643-848a-4d7b-a52e-009f0c55940d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '420-1610',
       tipOn: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-2',
-    o: 199548,
-    n: 52888
+    o: 200184,
+    n: 53520
   },
   {
     id: 'blum-22k2500',
@@ -4101,7 +4151,7 @@ export const LIBMODELS = [
     file: 'blum-22k2500.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5769,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -4110,12 +4160,19 @@ export const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/ecda4d4b-eec2-4c2f-b4b6-1caf402e48e7 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '930-2800',
       servo: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-2',
-    o: 252436,
-    n: 52888
+    o: 253704,
+    n: 53516
   },
   {
     id: 'blum-22k2500t',
@@ -4129,7 +4186,7 @@ export const LIBMODELS = [
     file: 'blum-22k2500t.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5769,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -4138,12 +4195,19 @@ export const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/b2b4fc25-5605-45a2-a8b8-51f825a964f4 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '930-2800',
       tipOn: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-2',
-    o: 305324,
-    n: 52888
+    o: 307220,
+    n: 53520
   },
   {
     id: 'blum-22k2700',
@@ -4157,7 +4221,7 @@ export const LIBMODELS = [
     file: 'blum-22k2700.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5769,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -4166,12 +4230,19 @@ export const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/47103f16-cbef-47a9-995c-4264d47911c9 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '1730-5200',
       servo: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-2',
-    o: 358212,
-    n: 52888
+    o: 360740,
+    n: 53516
   },
   {
     id: 'blum-22k2700t',
@@ -4185,7 +4256,7 @@ export const LIBMODELS = [
     file: 'blum-22k2700t.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5769,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -4194,12 +4265,19 @@ export const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/11e4ac7b-07b2-4151-8287-0475a94592ec (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '1730-5200',
       tipOn: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-2',
-    o: 411100,
-    n: 52888
+    o: 414256,
+    n: 53520
   },
   {
     id: 'blum-22k2900',
@@ -4213,7 +4291,7 @@ export const LIBMODELS = [
     file: 'blum-22k2900.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5769,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -4222,12 +4300,19 @@ export const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/9caa12f9-d15a-41cc-8473-33030cbdc3c8 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '3200-9000',
       servo: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-2',
-    o: 463988,
-    n: 52888
+    o: 467776,
+    n: 53516
   },
   {
     id: 'blum-22k2900t',
@@ -4241,7 +4326,7 @@ export const LIBMODELS = [
     file: 'blum-22k2900t.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5769,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -4250,12 +4335,19 @@ export const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/3d17faba-1342-45c5-9a72-0d754026b159 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '3200-9000',
       tipOn: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-3',
     o: 0,
-    n: 52888
+    n: 53520
   },
   {
     id: 'blum-22k6001',
@@ -5025,7 +5117,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-lift-4',
-    o: 391368,
+    o: 393492,
     n: 70140
   },
   {
@@ -48766,16 +48858,16 @@ export const LIBPACKS = {
     h: '13359a9756846fdb'
   },
   'furniture-lift-2': {
-    n: 516876,
-    h: '1f7f2025eb9bffb8'
+    n: 521292,
+    h: 'c7072b46566ebd8f'
   },
   'furniture-lift-3': {
-    n: 520768,
-    h: '539779c7c3c0d8ac'
+    n: 521400,
+    h: 'b5f6e8d570c45a26'
   },
   'furniture-lift-4': {
-    n: 461508,
-    h: 'f838376264f28188'
+    n: 463632,
+    h: '09aab3402794cc9e'
   },
   'furniture-lift-5': {
     n: 513748,

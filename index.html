@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-hNuEethLXC/uJBWyDVAsxXqvienFeLQCNP6RaD+3K6A=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-TXP7InvNCUfLZrKuf/wzqKQ/Xy/KL4Ai5gum+Rdnoc0=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -13892,7 +13892,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.234</div>
+  <div class="kl-ver">v59.235</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21058,7 +21058,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.234';
+const APP_VER = '59.235';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -115390,8 +115390,10 @@ function cwFlapDims(c, f, G) {
 function cwLiftArms(mb, c, f, G, y0, u) {
   const arms = avArms(c.lift, u, cwFlapDims(c, f, G));
   if (!arms.length) return;
+  // av6: the lever of HK top is the part of the model of the mechanism (rec), the rest — bars
+  const rec = avRec(avMech(c));
   for (const sd of ['L', 'R'])
-    hwPutLiftArms(mb, arms, sd, sd === 'L' ? f.sec.ix0 : f.sec.ix1, y0 + (f.ft.t || 19), f.z1);
+    hwPutLiftArms(mb, arms, sd, sd === 'L' ? f.sec.ix0 : f.sec.ix1, y0 + (f.ft.t || 19), f.z1, rec);
 }
 /** Bill of the hardware of a casework item: the fasteners and the supports are counted from the drilling (cwDrill), the rest from the geometry. */
 function cwHardware(e, G = cwGeom(e), U = cwUnits(e, G)) {
@@ -135676,6 +135678,15 @@ function prev3(list, col) {
   V3.pv = l;
   req3();
 }
+/**
+ * A port lies in the part cut off by a clipping plane of the 3D window (section «Подрезать 3D», section plane of the camera): not offered, not marked.
+ * @param {{p:{x:number,y:number},z:number}} q port of a device
+ * @returns {boolean}
+ */
+function portClipped3(q) {
+  const cps = V3.r && V3.r.clippingPlanes;
+  return !!(cps && cps.length) && cps.some(c => c.distanceToPoint(new THREE.Vector3(q.p.x, q.p.y, q.z)) < -0.5);
+}
 function portMarks3(g, col) {
   if (!V3.inited) return;
   clearMarks3();
@@ -135683,7 +135694,7 @@ function portMarks3(g, col) {
   for (const f of query('fix'))
     if (visible(f))
       for (const q of portsOf(f))
-        if ((PSYS[q.s] || {}).g === g) {
+        if ((PSYS[q.s] || {}).g === g && !portClipped3(q)) {
           mb.box(q.p.x - 28, q.p.y - 28, q.z - 28, q.p.x + 28, q.p.y + 28, q.z + 28, col);
         }
   const grp = meshGroup(mb.meshes(), {});
@@ -135998,6 +136009,7 @@ function mkPipe(cfg) {
             if ((PSYS[q.s] || {}).g !== G()) continue;
             const v = new THREE.Vector3(q.p.x, q.p.y, q.z).project(V3.cam);
             if (v.z > 1) continue;
+            if (portClipped3(q)) continue;
             const dd = Math.hypot(((v.x + 1) / 2) * rect.width - mx, ((1 - v.y) / 2) * rect.height - my);
             if (dd < bd) {
               bd = dd;
@@ -183044,7 +183056,7 @@ const LIBMODELS = [
     file: 'blum-20k1101.kmb',
     bbox: [5.4, -75.05, -60.25, 25.6, 35.35, 113.4],
     tris: 1885,
-    parts: ['body'],
+    parts: ['rod', 'body'],
     meta: {
       size: [20.2, 173.7, 110.4],
       kind: 'mechanism',
@@ -183052,12 +183064,18 @@ const LIBMODELS = [
       tris: 1910,
       src: 'https://3dwarehouse.sketchup.com/model/2f2f5caf-a449-4333-b479-31ae19544f7d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '200-1000',
+      hide: ['rod'],
+      stand: {
+        a: [0, -48],
+        b: [-55.85, 99.25],
+        front: 37
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-4',
     o: 279984,
-    n: 18560
+    n: 18912
   },
   {
     id: 'blum-20k1101t',
@@ -183071,7 +183089,7 @@ const LIBMODELS = [
     file: 'blum-20k1101t.kmb',
     bbox: [5.4, -75.05, -60.25, 25.6, 35.35, 113.4],
     tris: 1885,
-    parts: ['body'],
+    parts: ['rod', 'body'],
     meta: {
       size: [20.2, 173.7, 110.4],
       kind: 'mechanism',
@@ -183080,12 +183098,18 @@ const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/e5281e79-98c9-473a-bec8-b8e3a7c0575d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '180-800',
       tipOn: true,
+      hide: ['rod'],
+      stand: {
+        a: [0, -48],
+        b: [-55.85, 99.25],
+        front: 37
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-4',
-    o: 298544,
-    n: 18564
+    o: 298896,
+    n: 18920
   },
   {
     id: 'blum-20k1301',
@@ -183099,7 +183123,7 @@ const LIBMODELS = [
     file: 'blum-20k1301.kmb',
     bbox: [5.4, -75.05, -60.25, 25.6, 35.35, 113.4],
     tris: 1885,
-    parts: ['body'],
+    parts: ['rod', 'body'],
     meta: {
       size: [20.2, 173.7, 110.4],
       kind: 'mechanism',
@@ -183107,12 +183131,18 @@ const LIBMODELS = [
       tris: 1910,
       src: 'https://3dwarehouse.sketchup.com/model/0057e760-9831-4ff3-a267-4843b1010edd (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '500-1500',
+      hide: ['rod'],
+      stand: {
+        a: [0, -48],
+        b: [-55.85, 99.25],
+        front: 37
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-4',
-    o: 317108,
-    n: 18560
+    o: 317816,
+    n: 18912
   },
   {
     id: 'blum-20k1301t',
@@ -183126,7 +183156,7 @@ const LIBMODELS = [
     file: 'blum-20k1301t.kmb',
     bbox: [5.4, -75.05, -60.25, 25.6, 35.35, 113.4],
     tris: 1885,
-    parts: ['body'],
+    parts: ['rod', 'body'],
     meta: {
       size: [20.2, 173.7, 110.4],
       kind: 'mechanism',
@@ -183135,12 +183165,18 @@ const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/bbd3d8e9-e7cd-45bb-9a9f-7ac0d40220e6 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '500-1200',
       tipOn: true,
+      hide: ['rod'],
+      stand: {
+        a: [0, -48],
+        b: [-55.85, 99.25],
+        front: 37
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-4',
-    o: 335668,
-    n: 18564
+    o: 336728,
+    n: 18920
   },
   {
     id: 'blum-20k1501',
@@ -183154,7 +183190,7 @@ const LIBMODELS = [
     file: 'blum-20k1501.kmb',
     bbox: [5.4, -75.05, -60.25, 25.6, 35.35, 113.4],
     tris: 1885,
-    parts: ['body'],
+    parts: ['rod', 'body'],
     meta: {
       size: [20.2, 173.7, 110.4],
       kind: 'mechanism',
@@ -183162,12 +183198,18 @@ const LIBMODELS = [
       tris: 1910,
       src: 'https://3dwarehouse.sketchup.com/model/ff65d1b1-255b-4a40-8272-3ca56e5b9111 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '800-1800',
+      hide: ['rod'],
+      stand: {
+        a: [0, -48],
+        b: [-55.85, 99.25],
+        front: 37
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-4',
-    o: 354232,
-    n: 18572
+    o: 355648,
+    n: 18924
   },
   {
     id: 'blum-20k1501t',
@@ -183181,7 +183223,7 @@ const LIBMODELS = [
     file: 'blum-20k1501t.kmb',
     bbox: [5.4, -75.05, -60.25, 25.6, 35.35, 113.4],
     tris: 1885,
-    parts: ['body'],
+    parts: ['rod', 'body'],
     meta: {
       size: [20.2, 173.7, 110.4],
       kind: 'mechanism',
@@ -183190,12 +183232,18 @@ const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/a803cb57-39e4-47c8-964d-c02ff894dcc2 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '800-1600',
       tipOn: true,
+      hide: ['rod'],
+      stand: {
+        a: [0, -48],
+        b: [-55.85, 99.25],
+        front: 37
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-4',
-    o: 372804,
-    n: 18564
+    o: 374572,
+    n: 18920
   },
   {
     id: 'blum-20k2b00-n6',
@@ -183228,7 +183276,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-lift-3',
-    o: 52888,
+    o: 53520,
     n: 86012
   },
   {
@@ -183261,7 +183309,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-lift-3',
-    o: 138900,
+    o: 139532,
     n: 186744
   },
   {
@@ -183295,7 +183343,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-lift-3',
-    o: 325644,
+    o: 326276,
     n: 195124
   },
   {
@@ -184168,7 +184216,7 @@ const LIBMODELS = [
     file: 'blum-22k2300.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5628,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -184177,12 +184225,19 @@ const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/34fc9a4f-a0e3-4fdf-b20e-1602dd0aa2dc (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '420-1610',
       servo: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-2',
     o: 148436,
-    n: 51112
+    n: 51748
   },
   {
     id: 'blum-22k2300t',
@@ -184196,7 +184251,7 @@ const LIBMODELS = [
     file: 'blum-22k2300t.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5769,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -184205,12 +184260,19 @@ const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/b7fe6643-848a-4d7b-a52e-009f0c55940d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '420-1610',
       tipOn: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-2',
-    o: 199548,
-    n: 52888
+    o: 200184,
+    n: 53520
   },
   {
     id: 'blum-22k2500',
@@ -184224,7 +184286,7 @@ const LIBMODELS = [
     file: 'blum-22k2500.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5769,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -184233,12 +184295,19 @@ const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/ecda4d4b-eec2-4c2f-b4b6-1caf402e48e7 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '930-2800',
       servo: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-2',
-    o: 252436,
-    n: 52888
+    o: 253704,
+    n: 53516
   },
   {
     id: 'blum-22k2500t',
@@ -184252,7 +184321,7 @@ const LIBMODELS = [
     file: 'blum-22k2500t.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5769,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -184261,12 +184330,19 @@ const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/b2b4fc25-5605-45a2-a8b8-51f825a964f4 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '930-2800',
       tipOn: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-2',
-    o: 305324,
-    n: 52888
+    o: 307220,
+    n: 53520
   },
   {
     id: 'blum-22k2700',
@@ -184280,7 +184356,7 @@ const LIBMODELS = [
     file: 'blum-22k2700.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5769,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -184289,12 +184365,19 @@ const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/47103f16-cbef-47a9-995c-4264d47911c9 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '1730-5200',
       servo: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-2',
-    o: 358212,
-    n: 52888
+    o: 360740,
+    n: 53516
   },
   {
     id: 'blum-22k2700t',
@@ -184308,7 +184391,7 @@ const LIBMODELS = [
     file: 'blum-22k2700t.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5769,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -184317,12 +184400,19 @@ const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/11e4ac7b-07b2-4151-8287-0475a94592ec (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '1730-5200',
       tipOn: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-2',
-    o: 411100,
-    n: 52888
+    o: 414256,
+    n: 53520
   },
   {
     id: 'blum-22k2900',
@@ -184336,7 +184426,7 @@ const LIBMODELS = [
     file: 'blum-22k2900.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5769,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -184345,12 +184435,19 @@ const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/9caa12f9-d15a-41cc-8473-33030cbdc3c8 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '3200-9000',
       servo: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-2',
-    o: 463988,
-    n: 52888
+    o: 467776,
+    n: 53516
   },
   {
     id: 'blum-22k2900t',
@@ -184364,7 +184461,7 @@ const LIBMODELS = [
     file: 'blum-22k2900t.kmb',
     bbox: [-25, -144, -129.6, 0, 34.95, 36],
     tris: 5769,
-    parts: ['body'],
+    parts: ['arm', 'lever', 'body'],
     meta: {
       size: [25, 165.6, 178.9],
       kind: 'mechanism',
@@ -184373,12 +184470,19 @@ const LIBMODELS = [
       src: 'https://3dwarehouse.sketchup.com/model/3d17faba-1342-45c5-9a72-0d754026b159 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
       pf: '3200-9000',
       tipOn: true,
+      hide: ['arm', 'lever'],
+      pivots: {
+        lever: {
+          a: [-45.92, -92.15],
+          b: [20.12, -31.07]
+        }
+      },
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
     pk: 'furniture-lift-3',
     o: 0,
-    n: 52888
+    n: 53520
   },
   {
     id: 'blum-22k6001',
@@ -185148,7 +185252,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-lift-4',
-    o: 391368,
+    o: 393492,
     n: 70140
   },
   {
@@ -228889,16 +228993,16 @@ const LIBPACKS = {
     h: '13359a9756846fdb'
   },
   'furniture-lift-2': {
-    n: 516876,
-    h: '1f7f2025eb9bffb8'
+    n: 521292,
+    h: 'c7072b46566ebd8f'
   },
   'furniture-lift-3': {
-    n: 520768,
-    h: '539779c7c3c0d8ac'
+    n: 521400,
+    h: 'b5f6e8d570c45a26'
   },
   'furniture-lift-4': {
-    n: 461508,
-    h: 'f838376264f28188'
+    n: 463632,
+    h: '09aab3402794cc9e'
   },
   'furniture-lift-5': {
     n: 513748,
@@ -241833,7 +241937,9 @@ const AV_GEO = {
   // the open front is Y over the top of the cabinet: HK top Y = FH·0.29 + FD − SOB (p. 44), HK-S Y = FH·0.29 − 15 + FD (p. 51), HKi Y = FH·0.29 − 32 + FD (ru p. 15) —
   // `yk` = the constant of the formula, 'sob' — minus the top panel; the arm is a knee: the axis in the mechanism O (near its front, under the top panel — приближение), the
   // axis of the bracket on the front: at the first hole of the bracket (AV_MOUNT.door), 18 mm behind the inner face (приближение)
-  turn: { sx: 3, yk: { hk: 'sob', hks: -15, hki: -32, '': 'sob' }, O: [-12, -90], Ay: -18, AyNo: -63 },
+  // HK top: l1 — the link between the pivot on the housing and the knee = the distance between the centres of the two holes of the lever in the model 22K23xx…22K29xx (the part `lever`,
+  // meta.pivots: 89.96 mm, the file of 3D Warehouse); the knee is the rest of the sum (av6)
+  turn: { l1: 89.96, sx: 3, yk: { hk: 'sob', hks: -15, hki: -32, '': 'sob' }, O: [-12, -90], Ay: -18, AyNo: -63 },
   // HK-XS p. 57: the front on CLIP top hinges turns about its top edge by 105°; the strut: its lower axis on the plate of the side panel (holes 37 mm behind the front edge,
   // 137 and 169 mm under the top panel — the axis between them, приближение); its rod on the front 40 mm under the top edge, 25 mm behind the inner face (av4, by the
   // photo; NOT at the plate of the front of p. 57 — holes 126 / 158 mm under the top panel: with the axis there the closed strut would be shorter than the model, the
@@ -241902,8 +242008,8 @@ function avKinTurn(d, ow, kind) {
   }
   const sum = dmax + 10,
     dif = Math.min(8, dmin * 0.8),
-    l1 = (sum + dif) / 2,
-    l2 = (sum - dif) / 2;
+    l1 = kind === 'hk' && g.l1 ? g.l1 : (sum + dif) / 2,
+    l2 = kind === 'hk' && g.l1 ? sum - g.l1 : (sum - dif) / 2;
   // the knee of the closed arm stays in the cabinet (behind the front plane)
   const k0 = [1, -1].map(s => avCC(O, l1, A, l2, s));
   const s = k0[0][0] < k0[1][0] ? 1 : -1;
@@ -244633,13 +244739,36 @@ function hwPartBox(m, id) {
   return b;
 }
 /**
+ * The box of a lift model by which it is placed and the side it is drawn for: the mechanism part (HK-S) or the parts that are drawn (the model hides some: meta.hide), else the whole model;
+ * `native` — the panel the model stands on as exported (the interior is −x for a model at x < 0 — 'R').
+ * @param {object} m decoded model
+ * @param {object} rec record of the library
+ * @param {string[]} ids parts that are drawn
+ * @param {string|null} mech id of the mechanism part
+ * @returns {{b:number[],native:'L'|'R'}}
+ */
+function hwLiftBox(m, rec, ids, mech) {
+  const hide = (rec.meta && rec.meta.hide) || [];
+  let b = m.bbox;
+  if (mech) b = hwPartBox(m, mech);
+  else if (hide.length) {
+    b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
+    for (const id of ids) {
+      const w = hwPartBox(m, id);
+      for (let a = 0; a < 3; a++) ((b[a] = Math.min(b[a], w[a])), (b[a + 3] = Math.max(b[a + 3], w[a + 3])));
+    }
+  }
+  return { b, native: (b[0] + b[3]) / 2 < 0 ? 'R' : 'L' };
+}
+/**
  * One power mechanism of an AVENTOS lift (type `lift`, models of Blum 3D Warehouse: tools/gen-blum-aventos.js) on a side panel of a cabinet: the unit hangs under the top panel,
  * its plane against the panel, its front end towards the front. Mounting by the catalogue (the offset from the top and from the front) is NOT in the catalogue text (av3: the drilling positions
  * of pp. 28, 40, 46, 52 have no base edge; КБ «Blum — AVENTOS, кинематика рычагов и место механизма (av3)»): by
  * the geometry of the model (the top of the unit at the underside of the top panel, the front end at yFront) — «уточнить». The side the model is drawn for is taken from the sign of its
  * x (the interior is −x for a model at x < 0): on the other panel it is mirrored. A set exported as exploded pieces (parts `mech` / `mech1` and the cap `cap` / `cap1`) is put assembled:
  * the cap is moved so that its box has the same centre as the box of its mechanism (the cap is a shell of the size of the mechanism); the second mechanism of a pair and the brand plate are not drawn.
- * The levers — hwPutLiftArms (parametric bars by the kinematics of aventos.js avKin; the models of the levers are not used: their axes are not known, MISSING-av4).
+ * The levers — hwPutLiftArms (parametric bars by the kinematics of aventos.js avKin; the models of the levers are not used: their pivot distances differ from the links of the kinematics, MISSING-av6).
+ * av6: `meta.hide` of the model — parts that are not put (the fixed lever of HK top); `meta.stand` — a model exported leaning is stood upright (HK-XS).
  * HF: the mechanism goes down to the axis of its lever (aventos.js avMechTop — zTop given by the caller).
  * @param {object} mb builder of the carcass
  * @param {object} rec record of the library (avRec)
@@ -244655,14 +244784,39 @@ function hwPutLift(mb, rec, side, xi, yFront, zTop) {
   const P = m.parts,
     mech = P.mech1 ? 'mech1' : P.mech ? 'mech' : null,
     cap = P.cap1 ? 'cap1' : P.cap ? 'cap' : null;
-  const ids = mech ? [mech, ...(cap ? [cap] : [])] : Object.keys(P);
-  const b = mech ? hwPartBox(m, mech) : m.bbox,
-    native = (b[0] + b[3]) / 2 < 0 ? 'R' : 'L';
+  // av6: parts the model marks as hidden (meta.hide: the fixed lever of the closed pose of HK top — the kinematics draws the lever) are not put
+  const hide = (rec.meta && rec.meta.hide) || [];
+  const ids = (mech ? [mech, ...(cap ? [cap] : [])] : Object.keys(P)).filter(id => !hide.includes(id));
+  // the place of the unit is by the box of the parts that are drawn (the housing of HK top stands at the front edge, not its hidden lever)
+  const { b, native } = hwLiftBox(m, rec, ids, mech);
   const cen = q => [0, 1, 2].map(a => (q[a] + q[a + 3]) / 2);
+  // av6: a model exported leaning (HK-XS: meta.stand — the axis of the body by the centres of its two holes, [y, z] of the model): turned about the lower hole so that the axis is vertical,
+  // the axis of the holes `front` mm behind the front edge of the panel, the top of the body at the underside of the top panel
+  const st = rec.meta && rec.meta.stand;
+  let rot = null,
+    zMax = 0;
+  if (st) {
+    const an = Math.PI / 2 - Math.atan2(st.b[1] - st.a[1], st.b[0] - st.a[0]),
+      c = Math.cos(an),
+      sn = Math.sin(an);
+    rot = (y, z) => [
+      st.a[0] + (y - st.a[0]) * c - (z - st.a[1]) * sn,
+      st.a[1] + (y - st.a[0]) * sn + (z - st.a[1]) * c
+    ];
+    zMax = -1e9;
+    for (const id of ids)
+      for (const ch of P[id] || [])
+        for (let k = 0; k < ch.v.length; k += 3) zMax = Math.max(zMax, rot(ch.v[k + 1], ch.v[k + 2])[1]);
+  }
   const at = sh => (fx, fy, fz) => {
     const x = fx + sh[0],
-      u = native === 'R' ? b[3] - x : x - b[0];
-    return [side === 'R' ? xi - u : xi + u, yFront + (fy + sh[1] - b[4]), zTop + (fz + sh[2] - b[5])];
+      u = native === 'R' ? b[3] - x : x - b[0],
+      X = side === 'R' ? xi - u : xi + u;
+    if (rot) {
+      const q = rot(fy, fz);
+      return [X, yFront - st.front + (q[0] - st.a[0]), zTop + (q[1] - zMax)];
+    }
+    return [X, yFront + (fy + sh[1] - b[4]), zTop + (fz + sh[2] - b[5])];
   };
   for (const id of ids) {
     let sh = [0, 0, 0];
@@ -244676,6 +244830,38 @@ function hwPutLift(mb, rec, side, xi, yFront, zTop) {
   return true;
 }
 /**
+ * A lever of the model (a part of the record with the centres of its two holes: meta.pivots[id] = { a, b } — [y, z] of the model) in place of a bar of the kinematics: the part is moved
+ * rigidly so that the hole `a` stands on the axis A and the hole `b` on the axis B (in the world, x = the plane of the bar is the plane of the model against the panel: as in hwPutLift).
+ * @returns {boolean} false: not put (the bar is drawn)
+ */
+function hwPutLiftLever(mb, m, rec, id, side, xi, A, B) {
+  const pv = rec.meta.pivots[id],
+    ids = Object.keys(m.parts).filter(q => !(rec.meta.hide || []).includes(q) || q === id),
+    mech = m.parts.mech1 ? 'mech1' : m.parts.mech ? 'mech' : null,
+    { b, native } = hwLiftBox(
+      m,
+      rec,
+      ids.filter(q => q !== id),
+      mech
+    ),
+    th = Math.atan2(B[2] - A[2], B[1] - A[1]) - Math.atan2(pv.b[1] - pv.a[1], pv.b[0] - pv.a[0]),
+    c = Math.cos(th),
+    s = Math.sin(th);
+  hwModelPut(
+    mb,
+    m,
+    [id],
+    (fx, fy, fz) => {
+      const u = native === 'R' ? b[3] - fx : fx - b[0],
+        dy = fy - pv.a[0],
+        dz = fz - pv.a[1];
+      return [side === 'R' ? xi - u : xi + u, A[1] + dy * c - dz * s, A[2] + dy * s + dz * c];
+    },
+    side !== native
+  );
+  return true;
+}
+/**
  * The levers of an AVENTOS lift on one side panel (aventos.js avArms, in the frame of the front): parametric bars between the axes with pins on the axes, in the planes
  * next to the mechanism (AvArm.o from the face of the panel). An APPROXIMATION of the kinematics by the drawings of the catalogue (aventos.js AV_GEO): the models of the
  * levers of Blum 3D Warehouse are not put — their axes are not known reliably (MISSING-av3, MISSING-av4). Hardware (mb.hw: the X-ray, the switch «Фурнитура»).
@@ -244685,15 +244871,18 @@ function hwPutLift(mb, rec, side, xi, yFront, zTop) {
  * @param {number} xi x of the inner face of the panel
  * @param {number} py y of the outer face of the closed front (y = 0 of the frame of the front)
  * @param {number} pz z of the top edge of the closed front (z = 0 of the frame of the front)
+ * @param {object} [rec] record of the mechanism model: a lever with `meta.pivots` (HK top: the link between the housing and the knee, av6) is put as the model instead of its bar
  */
-function hwPutLiftArms(mb, arms, side, xi, py, pz) {
+function hwPutLiftArms(mb, arms, side, xi, py, pz, rec) {
   const sg = side === 'L' ? 1 : -1;
   mb.hw(true);
   mb.tag('Blum AVENTOS: рычаги (кинематика — приближение)');
+  const mm = rec && rec.meta && rec.meta.pivots && libModel(rec.id);
   for (const a of arms) {
     const x = xi + sg * a.o,
       A = [x, py + a.a[0], pz + a.a[1]],
       B = [x, py + a.b[0], pz + a.b[1]];
+    if (mm && mm.parts[a.id] && rec.meta.pivots[a.id] && hwPutLiftLever(mb, mm, rec, a.id, side, xi, A, B)) continue;
     const col = a.id === 'plate' ? '#8a8f95' : a.id === 'rod' ? '#c9ccd0' : '#a3a8ae';
     mb.obox(A, B, a.th, a.w, col, undefined, [1, 0, 0]);
     if (a.id !== 'plate' && a.id !== 'rod' && a.id !== 'cyl')

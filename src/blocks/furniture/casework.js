@@ -1163,8 +1163,10 @@ function cwFlapDims(c, f, G) {
 function cwLiftArms(mb, c, f, G, y0, u) {
   const arms = avArms(c.lift, u, cwFlapDims(c, f, G));
   if (!arms.length) return;
+  // av6: the lever of HK top is the part of the model of the mechanism (rec), the rest — bars
+  const rec = avRec(avMech(c));
   for (const sd of ['L', 'R'])
-    hwPutLiftArms(mb, arms, sd, sd === 'L' ? f.sec.ix0 : f.sec.ix1, y0 + (f.ft.t || 19), f.z1);
+    hwPutLiftArms(mb, arms, sd, sd === 'L' ? f.sec.ix0 : f.sec.ix1, y0 + (f.ft.t || 19), f.z1, rec);
 }
 /** Bill of the hardware of a casework item: the fasteners and the supports are counted from the drilling (cwDrill), the rest from the geometry. */
 export function cwHardware(e, G = cwGeom(e), U = cwUnits(e, G)) {

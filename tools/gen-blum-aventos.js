@@ -208,7 +208,8 @@ function build(dir, art) {
     kf = fix ? 0.001 : 1,
     g = { ...g0, size: g0.size.map(v => Math.round(v * kf * 10) / 10), lo: g0.lo.map(v => v * kf), hi: g0.hi.map(v => v * kf) };
   const M = mats(fs.readFileSync(path.join(dir, 'model.mtl'), 'utf8')),
-    parts = partsOf(art, readText(path.join(dir, 'model.obj')), kf);
+    fx = liftFixes(art, Object.keys(M), dir),
+    parts = [...partsOf(art, readText(path.join(dir, 'model.obj')), kf), ...fx.parts];
   const pf = (desc.match(/PF\s*=\s*([\d-]+)/) || attrs.map(a => a.match(/^PF\s*=\s*([\d-]+)/)).find(Boolean) || [])[1],
     ch = (desc.match(/CH\s*=\s*(\d+)-(\d+)/) || []).slice(1).map(Number);
   const materials = {};
@@ -231,6 +232,7 @@ function build(dir, art) {
     ...(/non-handed/i.test(desc + attrs.join()) ? { nonHanded: true } : {}),
     ...(attrs.length ? { attrs } : {}),
     ...(far ? { originFile: origin.map(v => Math.round(v * 100) / 100) } : {}),
+    ...fx.meta,
     note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
   };
   return {
@@ -252,6 +254,68 @@ function build(dir, art) {
     ports: [],
     note: desc
   };
+}
+/**
+ * av6: HK top (22K23xx…22K29xx, with T): the file has the fixed lever in the closed pose — the largest connected piece of the only material (a bar 130 mm long hanging along the front
+ * of the unit, outside the housing). It is its own part `arm` (select by material + component 0 of the baker) and is NOT drawn in the cabinet (meta.hide): the lever is drawn by
+ * the kinematics of the lift (aventos.js avArms), a second fixed one would stand beside it.
+ * HK-XS (20K1101 / 1301 / 1501, with T): the file is exported with the body leaning ≈ 21° back. `meta.stand` — the axis of the body (the centres of its two round holes, the lower one
+ * is the screw hole of the plate, the upper one is the pivot of the rod; axes of Контур, [y, z], mm, found from the geometry of the file) and `front` — the distance from the front
+ * edge of the side panel to the axis of the holes (the plate of the side panel is 37 mm from the front, brochure p. 57, AV_MOUNT.hkxs): hw-models.js hwPutLift turns the model about the lower hole so
+ * that the axis stands vertical.
+ * @param {string} art article
+ * @param {string[]} mats materials of the model (names)
+ * @param {string} dir folder of the model (the rod of HK-XS is found by the geometry)
+ * @returns {{parts:object[],meta:object}} what is added to parts[] and meta of model.json (empty for other models)
+ */
+function liftFixes(art, mats, dir) {
+  if (/^22K2[3579]00T?$/.test(art)) {
+    // the pieces of the only material, found by their boxes (file axes, mm): the bar of the closed lever `arm`, the link housing — knee `lever` (the holes at its ends are the pivots)
+    const { readObj, bakerComps } = require('./gen-blum.js');
+    const o0 = readObj(path.join(dir, 'model.obj.gz')),
+      o = { V: o0.V.map(v => v.map(x => x * 1000)), F: o0.F.filter(f => f.m === mats[0]) },
+      cs = bakerComps(o),
+      find = (lo, hi) => {
+        const k = cs.findIndex(c => [0, 1, 2].every(i => Math.abs(c.lo[i] - lo[i]) < 0.3 && Math.abs(c.hi[i] - hi[i]) < 0.3));
+        if (k < 0) throw new Error(art + ': piece ' + lo + ' not found');
+        return k;
+      };
+    return {
+      parts: [
+        {
+          id: 'arm',
+          tag: `Blum ${art} Рычаг в закрытом положении (неподвижный, в шкафу не рисуется: рычаг рисует кинематика)`,
+          select: { mat: mats[0], comp: find([-21, -129.6, 11.2], [-3.8, 3.8, 34.9]) }
+        },
+        {
+          id: 'lever',
+          tag: `Blum ${art} Звено рычага (корпус — колено): ставится по кинематике, в корпусе не рисуется`,
+          select: { mat: mats[0], comp: find([-19, -97.6, -51.4], [-6, -26.1, 25.1]) }
+        }
+      ],
+      // centres of the two holes of the link, [y, z] of the model in the axes of Контур (= the file z, y): a — on the housing, b — on the knee (the distance 89.96)
+      meta: { hide: ['arm', 'lever'], pivots: { lever: { a: [-45.92, -92.15], b: [20.12, -31.07] } } }
+    };
+  }
+  if (/^20K1[135]01T?$/.test(art)) {
+    // the rod with the hook (the smaller of the two bodies of the file, it turns on the upper pin of the body) is the lever of the kinematics: a part `rod`, not drawn (meta.hide) —
+    // in the closed pose its hook would stand in the front panel; the body (the other piece) is stood upright. The rod is in every material that has its faces: per-material pieces by the baker's numbering
+    const { readObj, bakerComps } = require('./gen-blum.js');
+    const o0 = readObj(path.join(dir, 'model.obj.gz')),
+      o = { V: o0.V.map(v => v.map(x => x * 1000)), F: o0.F }, // mm, as the baker sees the file
+      rod = new Set(bakerComps(o)[1].fi),
+      parts = [];
+    for (const mt of mats) {
+      const idx = o.F.map((f, i) => i).filter(i => o.F[i].m === mt),
+        cs = bakerComps({ V: o.V, F: idx.map(i => o.F[i]) });
+      cs.forEach((c, k) => {
+        if (c.fi.every(j => rod.has(idx[j])))
+          parts.push({ id: 'rod', tag: `Blum ${art} Шток с крючком (рычаг рисует кинематика, в шкафу не рисуется)`, select: { mat: mt, comp: k } });
+      });
+    }
+    return { parts, meta: { hide: ['rod'], stand: { a: [0, -48], b: [-55.85, 99.25], front: 37 } } };
+  }
+  return { parts: [], meta: {} };
 }
 const J = o => JSON.stringify(o, null, 2) + '\n';
 /** Folders of the batch in models/src (those with source.txt). */
