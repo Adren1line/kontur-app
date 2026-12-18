@@ -54,6 +54,22 @@ function facePlace(w, t, side) {
   const p = add(add(w.a, mul(wi.u, tt)), mul(wi.n, (side * w.th) / 2));
   return { p, rot: ang(mul(wi.n, side)) + Math.PI / 2 };
 }
+/**
+ * The host wall of a device was flipped (its ends swapped, building flipWall): the place along the wall is counted
+ * from the other end, the side changes sign, the remembered ends are the new ones (so rehostDevices does not take the
+ * swap for a trimmed start).
+ * @param {object} d the device
+ * @param {object} w the wall (its ends already swapped)
+ * @param {number} L the length of the wall
+ */
+export function devHostFlip(d, w, L) {
+  if (d.ht != null) d.ht = Math.round((L - d.ht) * 10) / 10;
+  if (d.hs) d.hs = -d.hs;
+  if (w.a && w.b) {
+    d._ha = { x: w.a.x, y: w.a.y };
+    d._hb = { x: w.b.x, y: w.b.y };
+  }
+}
 /** Puts every wall device back on its wall face. Returns the number of moved devices. */
 function rehostDevices() {
   let n = 0;

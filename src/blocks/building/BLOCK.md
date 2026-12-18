@@ -32,20 +32,21 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.wtypes` | samples 12, shell 11, agent 5, commands 3, io 2, view3d 2, network 1 | — |
-| `S.curWt` | shell 10, commands 1, view3d 1 | — |
+| `S.wtypes` | samples 12, shell 10, agent 5, commands 5, io 2, view3d 2, network 1 | — |
+| `S.curWt` | shell 11, commands 6, view3d 1 | — |
 | `S.ceil` | hvac 28, electrical 20, finishes 20, furniture 20, commands 11, views 10, agent 5, network 5, plumbing 5, view3d 3, routing 2, shell 2, heating 1, io 1, view2d 1 | — |
 | `S.x.screed` | electrical 8, shell 2, io 1, plumbing 1 | — |
 | `S.x.wniche` | — | — |
+| `S.x.wbtn` | commands 2, shell 2 | — |
 
 Типы объектов (`owns.types`); в колонке — другие блоки, проверяющие литерал типа (`X.type === '…'`, `switch`, `includes`), и число проверок:
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `wall` | shell 17, electrical 14, finishes 10, furniture 10, plumbing 10, views 9, view3d 5, hvac 4, view2d 4, commands 3, drafting 3, network 3, agent 2, io 2, heating 1 |
-| `door` | drafting 9, shell 9, finishes 7, commands 6, io 5, view3d 3, hvac 2, view2d 2, agent 1, furniture 1, heating 1, model 1, network 1, views 1 |
-| `window` | drafting 9, shell 7, commands 6, heating 4, hvac 4, io 3, view2d 3, agent 2, view3d 2, finishes 1, model 1, network 1, views 1 |
-| `opening` | hvac 3, io 2, agent 1, finishes 1, network 1, shell 1 |
+| `wall` | shell 18, electrical 14, finishes 10, furniture 10, plumbing 10, views 9, view2d 5, view3d 5, hvac 4, commands 3, drafting 3, network 3, agent 2, io 2, heating 1 |
+| `door` | drafting 9, shell 8, finishes 7, commands 6, io 5, view3d 3, hvac 2, view2d 2, agent 1, furniture 1, heating 1, model 1, network 1, views 1 |
+| `window` | drafting 9, commands 6, shell 6, heating 4, hvac 4, io 3, view2d 3, agent 2, view3d 2, finishes 1, model 1, network 1, views 1 |
+| `opening` | hvac 3, io 2, agent 1, finishes 1, network 1 |
 | `glass` | — |
 | `slab` | drafting 6, view3d 4, views 4, electrical 3, view2d 3, commands 1, io 1, model 1, shell 1 |
 | `ceil` | electrical 6, hvac 5, views 5, finishes 4, shell 4, view3d 2, furniture 1, io 1, samples 1 |
@@ -65,7 +66,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (241 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (158 из 399) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (247 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (159 из 406) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -80,6 +81,7 @@
 | `ceilSet` | `src/blocks/building/doc-api.js` | samples (3), agent (1), shell (1) |
 | `curWtSet` | `src/blocks/building/doc-api.js` | samples (1), shell (1) |
 | `screedSet` | `src/blocks/building/doc-api.js` | samples (2), shell (1) |
+| `wallBtnSet` | `src/blocks/building/doc-api.js` | shell (1) |
 | `wtypesPush` | `src/blocks/building/doc-api.js` | shell (1) |
 | `wtypesSet` | `src/blocks/building/doc-api.js` | samples (1), shell (1) |
 | `ALU_SYS` | `src/blocks/building/openings/curtain-walls.js` | heating (1) |
@@ -282,15 +284,19 @@
 | `knaufToCustom` | `src/blocks/building/walls/wall-types.js` | shell (1) |
 | `knName` | `src/blocks/building/walls/wall-types.js` | shell (1) |
 | `MATS` | `src/blocks/building/walls/wall-types.js` | views (2), shell (1), view3d (1) |
+| `presetLabel` | `src/blocks/building/walls/wall-types.js` | commands (1), shell (1) |
+| `presetType` | `src/blocks/building/walls/wall-types.js` | commands (1) |
 | `RAL` | `src/blocks/building/walls/wall-types.js` | finishes (2), shell (1) |
 | `SHEETS` | `src/blocks/building/walls/wall-types.js` | shell (2), view2d (1), view3d (1), views (1) |
 | `tcache` | `src/blocks/building/walls/wall-types.js` | shell (1) |
 | `typeOf` | `src/blocks/building/walls/wall-types.js` | views (3), hvac (2), plumbing (2), agent (1), electrical (1), finishes (1), heating (1), io (1), network (1), shell (1), view2d (1), view3d (1) |
+| `WALL_PRESETS` | `src/blocks/building/walls/wall-types.js` | shell (2), commands (1) |
 | `byId` | `src/blocks/building/walls/walls.js` | electrical (16), shell (8), plumbing (7), views (6), furniture (5), hvac (5), view3d (5), finishes (4), drafting (2), commands (1), heating (1), routing (1) |
 | `clipX` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `clipY` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `doorMass` | `src/blocks/building/walls/walls.js` | shell (1) |
 | `drawStudsPlan` | `src/blocks/building/walls/walls.js` | view2d (1) |
+| `flipSelWalls` | `src/blocks/building/walls/walls.js` | shell (3) |
 | `gklFrame3D` | `src/blocks/building/walls/walls.js` | shell (2), views (1) |
 | `gklWall` | `src/blocks/building/walls/walls.js` | plumbing (1), shell (1), views (1) |
 | `hosted` | `src/blocks/building/walls/walls.js` | shell (2), heating (1), hvac (1), io (1) |
@@ -310,6 +316,7 @@
 | `wallNiches` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `wallPieces` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `WLOC` | `src/blocks/building/walls/walls.js` | shell (2), commands (1) |
+| `WLOC_SHORT` | `src/blocks/building/walls/walls.js` | commands (1) |
 
 ## Зависимости
 
@@ -319,13 +326,13 @@
 |---|---|---|---|
 | geometry | 0 | 43 / 295 | ок |
 | kernel | 0 | 25 / 61 | ок |
-| model | 1 | 42 / 204 | ок |
+| model | 1 | 42 / 207 | ок |
 | catalog | 2 | 6 / 9 | мимо depends |
 | checks | 2 | 3 / 3 | ок |
 | commands | 2 | 15 / 25 | ок |
 | routing | 2 | 8 / 12 | ок |
 | spec | 2 | 2 / 4 | ок |
-| uikit | 2 | 26 / 74 | ок |
+| uikit | 2 | 27 / 75 | ок |
 | view2d | 2 | 24 / 67 | ок |
 | view3d | 2 | 20 / 35 | ок |
 | drafting | 3a | 3 / 4 | мимо depends |
@@ -344,11 +351,11 @@
 
 | Вид | Что | Исходящие | Входящие |
 |---|---|---|---|
-| depends | импорт мимо depends | 32 / 82 | 20 / 152 |
-| layer | импорт из более высокого слоя | 23 / 69 | 16 / 148 |
+| depends | импорт мимо depends | 32 / 82 | 20 / 156 |
+| layer | импорт из более высокого слоя | 23 / 69 | 16 / 152 |
 | state | запись в чужой ключ S | 1 / 1 | — |
-| type | проверка чужого типа | 12 / 24 | 130 / 221 |
-| cycle | обратные рёбра циклов | 23 / 69 | 20 / 152 |
+| type | проверка чужого типа | 12 / 24 | 130 / 222 |
+| cycle | обратные рёбра циклов | 23 / 69 | 20 / 156 |
 
 ## События
 
@@ -362,7 +369,7 @@
 |---|---|---|
 | `src/blocks/building/build-catalog.js` | 353 | Catalogue for custom wall and lining types («Конструктор»): sheet boards, frame profiles, insulation, and the project library of the user's own materials / boa… |
 | `src/blocks/building/checks-building.js` | 271 | Checks of the building block (docs/validation.js runs them): niches deeper than the wall, wall height and brackets, sheet joints, door leaves, openings in load… |
-| `src/blocks/building/doc-api.js` | 29 | Writes into the keys of the document S that the block `building` owns (S.wtypes, S.curWt, S.ceil, S.x.screed), as functions: other blocks call these instead of… |
+| `src/blocks/building/doc-api.js` | 35 | Writes into the keys of the document S that the block `building` owns (S.wtypes, S.curWt, S.ceil, S.x.screed, S.x.wbtn), as functions: other blocks call these… |
 | `src/blocks/building/openings/curtain-walls.js` | 878 | Aluminium glazing (витражи): stick curtain walls (стоечно-ригельные: стойки, ригели, прижимная планка, декоративная крышка) and frame systems (рамные витражи,… |
 | `src/blocks/building/openings/door-drawings.js` | 2885 | Drawing set (A3) of a door, like the one of case furniture: general view with the plan section, the leaf with its filling and every milling on its edges, the f… |
 | `src/blocks/building/openings/door-hw.js` | 724 | Shaped parts of an interior door in 3D: the leaf by its style (flat, panelled, ribbed, grooved, glazed with beads and a glazing grid, aluminium edges), hinges,… |
@@ -374,8 +381,8 @@
 | `src/blocks/building/openings/glass.js` | 495 | Glass constructions as one element type `glass`: shower screens and doors (use 'shower') and interior glass partitions (use 'part'), each as a frameless system… |
 | `src/blocks/building/openings/opening-panels.js` | 571 | Properties panels of doors and windows (XT.door / XT.window panel and bind) |
 | `src/blocks/building/openings/opening-place.js` | 124 | Placing a door, a window or an opening on a wall: the wall under a point, a free place beside the neighbours, and the re-hosting of an opening that is moved or… |
-| `src/blocks/building/openings/opening-xt.js` | 223 | XT.door and XT.window — the element types «door» and «window» in the registry of element types |
-| `src/blocks/building/openings/openings.js` | 712 | Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round… |
+| `src/blocks/building/openings/opening-xt.js` | 229 | XT.door and XT.window — the element types «door» and «window» in the registry of element types |
+| `src/blocks/building/openings/openings.js` | 716 | Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round… |
 | `src/blocks/building/openings/window-parts.js` | 376 | Shaped parts of a PVC window, in the local frame of the window model (s — along the wall, d — across it, + into the room, z — up; see buildWin3 in view3d/build… |
 | `src/blocks/building/openings/windows.js` | 251 | Window configurator model |
 | `src/blocks/building/slabs/ceilings.js` | 1190 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
@@ -408,15 +415,15 @@
 | `src/blocks/building/walls/wall-arc.js` | 175 | Curved walls: a wall with `arc` — the sagitta (mm) of its axis, positive to the left of a→b (the side of the wall normal n) |
 | `src/blocks/building/walls/wall-autojoin.js` | 147 | Walls join (L mitre / butt, T, X) only where their axis ends meet exactly |
 | `src/blocks/building/walls/wall-corners.js` | 346 | Rounded wall corners |
-| `src/blocks/building/walls/wall-current.js` | 65 | The wall type new walls are drawn with: it follows the last type chosen anywhere — in the wall command, in its right-click menu, in the properties of a wall, i… |
-| `src/blocks/building/walls/wall-niches.js` | 544 | Niches in walls and partitions («Ниша», НИША): a recess pushed into a wall side — like push/pull of the converter: the outline on the face (two points along th… |
+| `src/blocks/building/walls/wall-current.js` | 70 | The wall type new walls are drawn with: it follows the last type chosen anywhere — in the wall command, in its right-click menu, in the properties of a wall, i… |
+| `src/blocks/building/walls/wall-niches.js` | 549 | Niches in walls and partitions («Ниша», НИША): a recess pushed into a wall side — like push/pull of the converter: the outline on the face (two points along th… |
 | `src/blocks/building/walls/wall-tie.js` | 89 | How a wall meets the slabs |
-| `src/blocks/building/walls/wall-types.js` | 438 | Wall types: Knauf systems and layered walls, materials, finishes |
+| `src/blocks/building/walls/wall-types.js` | 604 | Wall types: Knauf systems and layered walls, materials, finishes |
 | `src/blocks/building/walls/wall-xt.js` | 503 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
-| `src/blocks/building/walls/walls.js` | 1567 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
+| `src/blocks/building/walls/walls.js` | 1663 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 55 модулей, 28902 строк.
+Итого: 55 модулей, 29190 строк.
 <!-- auto:end -->
 
 ## Инварианты

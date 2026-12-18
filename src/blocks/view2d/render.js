@@ -475,10 +475,15 @@ function hatch(q, deg, gap, col) {
   ctx.stroke();
   ctx.restore();
 }
-function drawWallDetail(w) {
+/**
+ * The layers of a wall on the plan (hatches, insulation, boards, finishes, studs, zones) inside its outline.
+ * @param {object} w the wall
+ * @param {boolean} [ghost] the ghost of the wall command (not in the document): its outline is not cached, no studs and zones
+ */
+export function drawWallDetail(w, ghost = false) {
   const t = typeOf(w),
     ct = computeType(t),
-    wi = wallInfo(w),
+    wi = wallInfo(w, ghost),
     px = w.th * view.k;
   if (!(px >= 4) || px > 1e5) return;
   const u = wi.u,
@@ -595,8 +600,9 @@ function drawWallDetail(w) {
       const o = sg * (w.th / 2 - 1.3 / view.k);
       seg(add(A, mul(n, o)), add(B, mul(n, o)));
     }
-  if ((px > 34 || (nodeState.pieForce && px > 12)) && ct.info && ct.info.sys) drawStudsPlan(w);
+  if (!ghost && (px > 34 || (nodeState.pieForce && px > 12)) && ct.info && ct.info.sys) drawStudsPlan(w);
   ctx.restore();
+  if (ghost) return;
   // finishes outside the wall's clip: surface panels stand proud of the wall, and a finish follows the rounded
   // corners, which belong to the neighbour's outline
   drawZonesSafe(w);
@@ -2029,6 +2035,7 @@ function drawModel0(o) {
         seg(add(w.a, mul(n_, off)), add(w.b, mul(n_, off)));
         ctx.restore();
       }
+      if (o.sel && S.sel.size === 1 && !commandsState.cmd) drawFlipMark(w);
     }
   }
   for (const e of vis) {
@@ -2068,6 +2075,64 @@ function drawModel0(o) {
   CAD.pen = null;
   CAD.ent = null;
   return { wp, gripEnt };
+}
+/**
+ * Where the flip arrows of a selected wall stand (Revit): beside the middle of its outer face (side А), on the outside.
+ * @param {object} w the wall
+ * @returns {{p:{x:number,y:number},n:{x:number,y:number}}} the world point and the outward normal there
+ */
+function flipMarkOf(w) {
+  const wi = wallInfo(w);
+  const d = w.th / 2 + 22 / view.k;
+  if (wi.arc) {
+    const L = wi.arc.L / 2;
+    const p0 = arcPt(wi.arc, L, 0),
+      p1 = arcPt(wi.arc, L, d);
+    const v = sub(p1, p0),
+      l = Math.hypot(v.x, v.y) || 1;
+    return { p: p1, n: mul(v, 1 / l) };
+  }
+  return { p: add(mid(w.a, w.b), mul(wi.n, d)), n: wi.n };
+}
+/** The flip arrows of a selected wall: two arrowheads across the wall at its outer side (a click flips it, pointer.js). */
+function drawFlipMark(w) {
+  const { p, n } = flipMarkOf(w);
+  const s = w2s(p),
+    s2 = w2s(add(p, n));
+  const ux = s2.x - s.x,
+    uy = s2.y - s.y,
+    ul = Math.hypot(ux, uy) || 1;
+  const nx = ux / ul,
+    ny = uy / ul;
+  ctx.save();
+  ctx.fillStyle = C.sel;
+  ctx.strokeStyle = 'rgba(0,0,0,.35)';
+  ctx.lineWidth = 1;
+  for (const k of [1, -1]) {
+    const bx = s.x + nx * k * 3,
+      by = s.y + ny * k * 3;
+    ctx.beginPath();
+    ctx.moveTo(bx + nx * k * 8, by + ny * k * 8);
+    ctx.lineTo(bx - ny * 6, by + nx * 6);
+    ctx.lineTo(bx + ny * 6, by - nx * 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+/**
+ * The selected wall whose flip arrows are under the screen point (the only selected element, no command), or null.
+ * @param {number} sx screen x
+ * @param {number} sy screen y
+ * @returns {object|null} the wall
+ */
+export function flipMarkHit(sx, sy) {
+  if (S.sel.size !== 1 || commandsState.cmd) return null;
+  const w = query('wall', e => S.sel.has(e.id))[0];
+  if (!w || !w.a || !w.b) return null;
+  const s = w2s(flipMarkOf(w).p);
+  return Math.hypot(s.x - sx, s.y - sy) <= 12 ? w : null;
 }
 /** The highlight of the hovered element (drawn in the turned canvas together with the model). */
 function drawHover(wp) {

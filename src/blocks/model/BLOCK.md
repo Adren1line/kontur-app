@@ -19,15 +19,15 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.ents` | building 92, electrical 88, plumbing 51, hvac 45, shell 25, views 23, samples 22, drafting 19, io 12, view3d 12, view2d 11, agent 9, commands 7, finishes 7, furniture 7, heating 4, spec 3, checks 1, network 1, routing 1 | — |
+| `S.ents` | building 93, electrical 88, plumbing 51, hvac 45, shell 25, views 23, samples 22, drafting 19, io 12, view3d 12, view2d 11, agent 9, commands 7, finishes 7, furniture 7, heating 4, spec 3, checks 1, network 1, routing 1 | — |
 | `S.layers` | shell 17, views 9, drafting 7, io 3, samples 2 | — |
 | `S.cur` | shell 5, drafting 2 | — |
-| `S.sel` | shell 19, drafting 13, views 11, commands 9, view3d 7, building 4, electrical 3, view2d 3, io 2 | — |
+| `S.sel` | shell 20, drafting 13, views 11, commands 9, view3d 7, view2d 6, building 5, electrical 3, io 2 | — |
 | `S.nextId` | shell 1 | — |
 | `S.x.lv` | building 9, view3d 8, network 7, spec 4, hvac 2, electrical 1, view2d 1 | — |
 | `S.x.stages` | views 7, drafting 2 | — |
 | `S.x.vrot` | view2d 4 | — |
-| `S.x` | views 18, io 8, building 6, shell 5, spec 5, view2d 5, drafting 4, plumbing 3, network 2, view3d 2, electrical 1, hvac 1 | — |
+| `S.x` | views 18, building 8, io 8, shell 5, spec 5, view2d 5, drafting 4, plumbing 3, network 2, view3d 2, commands 1, electrical 1, hvac 1 | — |
 | `S.x.*` | — | — |
 
 Типов объектов в собственности нет.
@@ -113,7 +113,7 @@
 | `afterAdd` | `src/core/history.js` | building (1), checks (1), hvac (1) |
 | `afterChange` | `src/core/history.js` | shell (2), checks (1), electrical (1), view2d (1), view3d (1) |
 | `afterRestore` | `src/core/history.js` | building (1), view2d (1), views (1) |
-| `changed` | `src/core/history.js` | shell (16), building (13), views (12), hvac (8), plumbing (8), drafting (7), furniture (6), electrical (5), finishes (4), io (3), agent (2), commands (2), heating (1), spec (1), uikit (1), view3d (1) |
+| `changed` | `src/core/history.js` | shell (16), building (14), views (12), hvac (8), plumbing (8), drafting (7), furniture (6), electrical (5), finishes (4), io (3), agent (2), commands (2), heating (1), spec (1), uikit (1), view3d (1) |
 | `docDefaults` | `src/core/history.js` | building (2), routing (1) |
 | `dropBadEnts` | `src/core/history.js` | io (1) |
 | `eraseIds` | `src/core/history.js` | agent (1), commands (1), hvac (1) |
@@ -122,7 +122,7 @@
 | `fileUnsavedSince` | `src/core/history.js` | shell (1) |
 | `guardChange` | `src/core/history.js` | building (1) |
 | `KEY` | `src/core/history.js` | shell (1) |
-| `pushUndo` | `src/core/history.js` | shell (16), building (12), views (11), hvac (8), furniture (7), plumbing (7), drafting (6), electrical (6), finishes (4), io (3), agent (2), commands (1), heating (1), routing (1), spec (1), uikit (1), view3d (1) |
+| `pushUndo` | `src/core/history.js` | shell (16), building (13), views (11), hvac (8), furniture (7), plumbing (7), drafting (6), electrical (6), finishes (4), io (3), agent (2), commands (1), heating (1), routing (1), spec (1), uikit (1), view3d (1) |
 | `redo` | `src/core/history.js` | shell (4), commands (1), plumbing (1) |
 | `restore` | `src/core/history.js` | io (1), shell (1) |
 | `restoreState` | `src/core/history.js` | view2d (1) |
@@ -154,7 +154,7 @@
 | `OV_STATES` | `src/core/overlays.js` | views (2), shell (1) |
 | `OVERLAYS` | `src/core/overlays.js` | views (2), shell (1) |
 | `ovResolve` | `src/core/overlays.js` | shell (1), views (1) |
-| `query` | `src/core/query.js` | hvac (8), electrical (7), finishes (7), plumbing (7), building (6), network (6), furniture (5), shell (5), views (5), commands (2), io (2), view2d (2), drafting (1), heating (1), routing (1), samples (1), spec (1), view3d (1) |
+| `query` | `src/core/query.js` | hvac (8), building (7), electrical (7), finishes (7), plumbing (7), network (6), shell (6), furniture (5), views (5), commands (2), io (2), view2d (2), drafting (1), heating (1), routing (1), samples (1), spec (1), view3d (1) |
 | `queryAny` | `src/core/query.js` | furniture (5), hvac (5), commands (1), finishes (1), views (1) |
 | `queryFirst` | `src/core/query.js` | building (1), electrical (1), finishes (1), heating (1), hvac (1), plumbing (1) |
 | `defaultX` | `src/core/xt.js` | samples (1) |
@@ -204,9 +204,9 @@
 | `src/core/model-api.js` | 83 | Writes into the keys of the document S that the block `model` owns, as functions: other blocks call these instead of assigning S.sel / S.ents / S.nextId / S.la… |
 | `src/core/overlays.js` | 65 | Registry of the «расчётные наложения» of the plan: what the program draws over the model as a result of a calculation or as service marking, not as an element… |
 | `src/core/query.js` | 31 | Query of the model by element type: the one way for a block to ask "which elements of type X are there" instead of filtering by the literal type of someone els… |
-| `src/core/xt.js` | 178 | XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d… |
+| `src/core/xt.js` | 179 | XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d… |
 
-Итого: 10 модулей, 2252 строк.
+Итого: 10 модулей, 2253 строк.
 <!-- auto:end -->
 
 ## Инварианты

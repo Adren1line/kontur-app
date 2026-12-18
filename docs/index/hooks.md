@@ -9,7 +9,7 @@
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
 | 5 | followLedWires (src/blocks/electrical/led-lines.js:399) | src/blocks/electrical/led-lines.js:418 | electrical |
-| 10 | (встроена) | src/blocks/view2d/render.js:2492 | view2d |
+| 10 | (встроена) | src/blocks/view2d/render.js:2557 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:525 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
 | 40 | (встроена) | src/blocks/view3d/build.js:1374 | view3d |
@@ -29,7 +29,7 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 5 | (встроена) | src/blocks/building/walls/walls.js:1562 | building |
+| 5 | (встроена) | src/blocks/building/walls/walls.js:1658 | building |
 | 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:149) | src/blocks/checks/validation.js:158 | checks |
 | 60 | (встроена) | src/blocks/hvac/vent-links.js:447 | hvac |
 | 62 | (встроена) | src/blocks/electrical/level-risers.js:213 | null |
@@ -54,7 +54,7 @@
 | `docDefaults.elec` | defaultElec (src/blocks/routing/engineering-data.js:146) | src/blocks/routing/engineering-data.js:315 | routing |
 | `docDefaults.profiles` | defaultProfiles (src/blocks/building/walls/profiles.js:32) | src/blocks/building/walls/profiles.js:186 | building |
 | `docDefaults.vent` | defaultVent (src/blocks/routing/engineering-data.js:159) | src/blocks/routing/engineering-data.js:316 | routing |
-| `docDefaults.wtypes` | defaultWallTypes (src/blocks/building/walls/wall-types.js:217) | src/blocks/building/walls/wall-types.js:417 | building |
+| `docDefaults.wtypes` | defaultWallTypes (src/blocks/building/walls/wall-types.js:322) | src/blocks/building/walls/wall-types.js:569 | building |
 
 ## uiHooks
 
@@ -98,11 +98,11 @@
 | `uiHooks.helpProps` | (встроена) | src/ui/help-ui.js:758 | shell | shell 1 |
 | `uiHooks.issuesFresh` | issuesFresh (src/blocks/checks/validation.js:106) | src/blocks/checks/validation.js:111 | checks | view3d 1 |
 | `uiHooks.issuesNow` | issuesNow (src/blocks/checks/validation.js:102) | src/blocks/checks/validation.js:110 | checks | view3d 1 |
-| `uiHooks.lastWt` | lastWt (src/blocks/building/walls/wall-current.js:28) | src/blocks/building/walls/wall-current.js:59 | building | model 1 |
+| `uiHooks.lastWt` | lastWt (src/blocks/building/walls/wall-current.js:28) | src/blocks/building/walls/wall-current.js:64 | building | model 1 |
 | `uiHooks.layerChip` | renderLayerChip (src/ui/layout.js:43) | src/ui/layout.js:63 | shell | shell 1 |
-| `uiHooks.log` | log (src/blocks/uikit/messages.js:11) | src/ui/command-line.js:235 | shell | model 1, view2d 1, view3d 1 |
+| `uiHooks.log` | log (src/blocks/uikit/messages.js:11) | src/ui/command-line.js:281 | shell | model 1, view2d 1, view3d 1 |
 | `uiHooks.mkPline` | mkPline (src/blocks/drafting/polyline.js:166) | src/blocks/drafting/polyline.js:290 | drafting | building 1 |
-| `uiHooks.onChanged` | (встроена) | src/blocks/electrical/dev-host.js:111 | electrical | model 1, shell 1 |
+| `uiHooks.onChanged` | (встроена) | src/blocks/electrical/dev-host.js:127 | electrical | model 1, shell 1 |
 | `uiHooks.openArNotes` | openArNotes (src/blocks/views/ar/ar-notes.js:298) | src/blocks/views/ar/ar-notes.js:425 | views | shell 1 |
 | `uiHooks.openDropdown` | (встроена) | src/ui/layout.js:190 | shell | shell 2 |
 | `uiHooks.openFurnDraw` | openFurnDraw (src/blocks/furniture/furniture-drawings.js:1154) | src/blocks/furniture/furniture-drawings.js:1205 | furniture | building 2 |
@@ -162,7 +162,8 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 10 | (встроена) | src/blocks/building/walls/wall-types.js:419 | building |
+| 10 | (встроена) | src/blocks/building/walls/wall-types.js:585 | building |
+| 11 | (встроена) | src/blocks/building/walls/wall-types.js:571 | building |
 | 20 | (встроена) | src/blocks/finishes/moldings.js:997 | finishes |
 | 30 | (встроена) | src/blocks/building/openings/doors.js:507 | building |
 | 31 | (встроена) | src/blocks/building/openings/windows.js:246 | building |
@@ -178,7 +179,7 @@
 | 61 | (встроена) | src/blocks/building/openings/doors.js:510 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:30 | model |
-| 90 | syncWalls (src/blocks/building/walls/walls.js:466) | src/blocks/building/walls/walls.js:1560 | building |
+| 90 | syncWalls (src/blocks/building/walls/walls.js:561) | src/blocks/building/walls/walls.js:1656 | building |
 | 95 | (встроена) | src/app/migrate.js:51 | model |
 | 96 | (встроена) | src/blocks/electrical/lights.js:81 | electrical |
 
@@ -337,6 +338,7 @@
 | `get` | 4 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `snapOnly` | 4 | да | the snaps of this element are only its keys: no «Ближайшая» / «Нормаль» / «Пересечение» by its prims and no snaps to the edges of its 3D (l… |
 | `followPorts` | 3 | да | after the element changed: moves the connected ends found by `portsOf` to the new places (a duct end to its spigot, a tap to the same run a… |
+| `hostFlip` | 3 | да | the host wall `w` was flipped (flipWall of building/walls/walls.js: its ends swapped, the length `L` along the old axis): the element stays… |
 | `matchExtra` | 3 | да | properties the panel shows by its own controls: [{k, l, g, put(dst)}] — put writes the property of e into dst |
 | `ovl` | 3 | да | the calculation overlay this element is (id of core/overlays.js): in the state «нет» it is not drawn, not picked, gives no snaps (it is sti… |
 | `portsOf` | 3 | да | the connections that stand on the element before it changes: [{ d: connected entity, i: point index, … }] (duct ends at the spigots of a un… |

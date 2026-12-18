@@ -82,7 +82,7 @@ Checks of the electrical block (docs/validation.js runs them): flush boxes in co
 | `checkRule('ceiling-lights')` | 174 | — | порядок 84 |
 | `checkRule('lcalc')` | 175 | — | порядок 92 |
 
-### src/blocks/electrical/dev-host.js (140 строк)
+### src/blocks/electrical/dev-host.js (156 строк)
 
 Wall-mounted devices (sockets, switches, panels, data outlets…) stay on the face of their wall
 
@@ -91,21 +91,22 @@ Wall-mounted devices (sockets, switches, panels, data outlets…) stay on the fa
 | `isWallDev` | 19 | — |  |
 | `nearestWallFace` | 22 | э | The nearest visible wall to point p, with the place on it: { w, t, side } or null (finishes 2, commands 1) |
 | `facePlace` | 51 | — | Point on the wall face and the rotation of a device that faces out of it |
-| `rehostDevices` | 58 | — | Puts every wall device back on its wall face |
-| `uiHooks.onChanged` | 111 | — |  |
-| `wallGap` | 119 | — | The gap, mm, between a point and the surface of the nearest straight wall (Infinity when there is none) |
-| `devHostIssues` | 124 | в | Issues: wall devices that are not on a wall: no wall at their place (the gap to the surface is told) |
+| `devHostFlip` | 65 | в | The host wall of a device was flipped (its ends swapped, building flipWall): the place along the wall is counted from the other end, the si… |
+| `rehostDevices` | 74 | — | Puts every wall device back on its wall face |
+| `uiHooks.onChanged` | 127 | — |  |
+| `wallGap` | 135 | — | The gap, mm, between a point and the surface of the nearest straight wall (Infinity when there is none) |
+| `devHostIssues` | 140 | в | Issues: wall devices that are not on a wall: no wall at their place (the gap to the surface is told) |
 
-### src/blocks/electrical/dev-xt.js (223 строк)
+### src/blocks/electrical/dev-xt.js (226 строк)
 
 XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.dev` | 34 | — |  |
-| `devFields` | 150 | — | Simple fields of a device for the properties table (XT.dev.fields) |
-| `devPanel` | 202 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
-| `devPanelAfter` | 220 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
+| `XT.dev` | 35 | — |  |
+| `devFields` | 153 | — | Simple fields of a device for the properties table (XT.dev.fields) |
+| `devPanel` | 205 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
+| `devPanelAfter` | 223 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
 
 ### src/blocks/electrical/device-series.js (141 строк)
 

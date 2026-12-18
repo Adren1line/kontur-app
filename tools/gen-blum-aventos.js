@@ -19,6 +19,7 @@ const TYPES = ['lift', 'liftfix', 'legrabox'];
 /** Rules of the type and the kind by the article / the description of Blum (first match wins): [regexp, type, kind, Russian title]. */
 const KINDS = [
   [/^(ZI7|ZS4)/, 'legrabox', null, null], // kind and title by the article, see LEG
+  [/^LEGRABOX pure .*drawer/i, 'legrabox', 'drawer-set', null], // batch 2 (bl2): the hardware set of a drawer, the title is made from the description, see legTitle
   [/SERVO-DRIVE switch/i, 'lift', 'servo-switch', 'Выключатель SERVO-DRIVE'],
   [/SERVO-DRIVE for AVENTOS drive unit/i, 'lift', 'servo-drive', 'Привод SERVO-DRIVE для AVENTOS'],
   [/cover cap/i, 'liftfix', 'cap', 'Заглушка (крышка)'],
@@ -37,6 +38,21 @@ const LEG = {
   'ZS4.400MU': ['stabilizer', 'Боковой стабилизатор LEGRABOX / MERIVOBOX / MOVENTO']
 };
 
+/**
+ * Russian title and numbers of a LEGRABOX drawer set by the description of Blum ('LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 70 kg, NL=650 mm').
+ * @param {string} desc description of Blum
+ * @returns {{title:string,meta:object}} title and meta fields (`height` letter and mm, `load` kg, `nl` mm, `deep`)
+ */
+function legTitle(desc) {
+  const h = desc.match(/height ([A-Z]) \(([\d.]+) mm\)/),
+    kg = desc.match(/(\d+) kg/),
+    nl = desc.match(/NL=(\d+)/),
+    deep = /deep drawer/i.test(desc);
+  return {
+    title: `Набор выдвижного ящика LEGRABOX pure BLUMOTION${deep ? ' (глубокий)' : ''}${h ? ', высота ' + h[1] + ' (' + h[2] + ' мм)' : ''}${kg ? ', ' + kg[1] + ' кг' : ''}${nl ? ', NL ' + nl[1] + ' мм' : ''}`,
+    meta: { ...(h ? { heightLetter: h[1], height: +h[2] } : {}), ...(kg ? { load: +kg[1] } : {}), ...(nl ? { nl: +nl[1] } : {}), ...(deep ? { deep: true } : {}) }
+  };
+}
 /** Reads a text file; model.obj may be packed as model.obj.gz. */
 const readText = f => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : zlib.gunzipSync(fs.readFileSync(f + '.gz')).toString('utf8'));
 /** Id of the model by the article: lower case, dots to dashes (as blum-z10a3000-04). */
@@ -141,6 +157,14 @@ function nameOf(art, g) {
     if (g.n === 788) return ['stablen', 'Компенсатор длины стабилизатора (как 22Q0004)'];
     return ['stabpart', 'Деталь стабилизатора, 90 мм (название по каталогу — уточнить)'];
   }
+  if (/^77[03][A-Z]\d{2}S0[SI]$/.test(art)) {
+    // LEGRABOX drawer set exported as exploded pieces (file axes: X across, Y up, Z depth): 2 side profiles, 2 runners, 2 rear fixings, 2 (or 3) front fixings; names by size
+    const [x, y, z] = [0, 1, 2].map(i => g.hi[i] - g.lo[i]);
+    if (g.n > 4000 && z > 250) return y < 55 ? ['runner', 'Направляющая (рельс, по геометрии)'] : ['side', 'Боковой профиль ящика (по геометрии)'];
+    if (x <= 12 && z <= 35) return ['frontfix', 'Передний фиксатор фасада (по геометрии, название по каталогу — уточнить)'];
+    if (x <= 20 && z <= 20) return ['rearfix', 'Задний крюк / фиксатор (по геометрии, название по каталогу — уточнить)'];
+    return null;
+  }
   if (art === '22Q080Z') {
     if (g.n === 936) return ['connector', 'Соединитель Ø20 (цинк)'];
     if (g.n === 822) return ['holder', 'Держатель стабилизатора (как 22Q0007)'];
@@ -201,7 +225,9 @@ function build(dir, art) {
   const rule = ruleOf(art, desc);
   if (!rule) throw new Error('no rule for ' + art + ': ' + desc);
   let [, type, kind, title] = rule;
-  if (type === 'legrabox') [kind, title] = LEG[art];
+  let legMeta = {};
+  if (type === 'legrabox' && !kind) [kind, title] = LEG[art];
+  else if (type === 'legrabox') ({ title, meta: legMeta } = legTitle(desc));
   const g0 = geom(readText(path.join(dir, 'model.obj')));
   // the file of 20K5501 is 28 × 47 × 49 «metres»: a plate of the size of a mm drawing (the 20K5101 family is ≈ 30–50 mm) — its numbers are millimetres
   const fix = Math.max(...g0.size) > 5000,
@@ -221,6 +247,7 @@ function build(dir, art) {
     size: g.size,
     ...(fix ? { unitFix: 'в файле числа мм под видом метров (28 × 47 × 49 «м»): units mm' } : {}),
     kind,
+    ...legMeta,
     descEn: desc,
     tris: g.tris,
     src: 'https://' + url + ' (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',

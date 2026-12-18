@@ -5057,6 +5057,30 @@
       ],
       "nav": true,
       "from": "TASK-nd2"
+    },
+    {
+      "id": "ws1-wall-revit",
+      "target": {
+        "kind": "block",
+        "name": "building"
+      },
+      "title": "Стена: линия привязки, переворот, названия типов, кнопки команды",
+      "when": "Правка линии привязки стены, переворота готовой стены, сторон А/Б, автоназвания типа стены или панели команды СТЕНА",
+      "where": "building/walls/walls.js: WLOC, locOffT (coreRangeT — несущий слой), syncWalls (держит линию привязки по e.ro, зовёт syncTypeNames), flipWall/flipWalls + хук XT.<тип>.hostFlip; wall-types.js: wallTypeName, syncTypeNames, WALL_PRESETS, presetType; commands/commands.js: mkWall (bar, onSpace, onEsc), flipSelWalls; ui/command-line.js renderCmdBar (кнопки, списки, флажки, числа)",
+      "how": "Линия привязки = ось + n·ro (n — нормаль влево от a→b, сторона А — наружная). Смена состава — только через syncWalls (один путь для свойств, диалога, команд). Переворот — flipWall: концы a↔b, ro → −ro, syncWalls сдвигает ось; элементы на стене получают hostFlip. Новые хуки команды: onSpace, onEsc (true — забрал клавишу).",
+      "tests": [
+        "1472-wall-revit-names",
+        "1473-wall-revit-loc",
+        "1474-wall-revit-draw",
+        "1475-wall-flip",
+        "1476-wall-revit-browser"
+      ],
+      "rules": [
+        "wt_gb300i не менять (стены старых проектов вывернутся)",
+        "старые стены при миграции не двигать"
+      ],
+      "nav": true,
+      "from": "TASK-ws1"
     }
   ]
 }

@@ -206,19 +206,128 @@ export function computeType(t) {
   tcache.set(t.id, { key, r });
   return r;
 }
+/** Short names of materials in the auto name of a wall type («газобетон 180, штукатурка 10/10»). */
+const MAT_SHORT = {
+  'Газобетон D500': 'газобетон',
+  'Кирпич керамический': 'кирпич',
+  'Кирпич силикатный': 'кирпич силикатный',
+  'ПГП Кнауф': 'ПГП',
+  'Керамзитобетонный блок': 'керамзитоблок',
+  Железобетон: 'монолит ЖБ',
+  'Штукатурка гипсовая': 'штукатурка',
+  'Штукатурка цементная': 'штукатурка цем.',
+  Шпаклёвка: 'шпаклёвка',
+  'Минеральная вата': 'минвата',
+  'Воздушный зазор': 'зазор',
+  'Кладка (обобщённо)': 'кладка'
+};
+/** A number of a name: one decimal, a comma. */
+const fmc = v => fmt(v).replace('.', ',');
+/** The short name of a material for the auto name of a wall type. */
+const matShort = m => MAT_SHORT[m] || String(m || '').replace(/^./, c => c.toLowerCase());
+const MASONRY = new Set(['aer', 'brick', 'pgp', 'block', 'conc']);
+/**
+ * The auto name of a wall type (rule of the owner, 2026-12-18): the full outer thickness first, then the build-up —
+ * «Стена 200 — газобетон 180, штукатурка 10/10», «Наружная 400 — газобетон 300, минвата 100»,
+ * «Перегородка 100 — С111, ПС 75, ГКЛ/ГКЛ». The word: a Knauf partition / a frame wall with boards on both sides —
+ * «Перегородка», a lining — «Облицовка», masonry with insulation — «Наружная», masonry thinner than 150 mm — «Перегородка»,
+ * the rest — «Стена». A layered type whose insulation lies on the side Б (inside by the convention А — наружная)
+ * gets «(утеплитель изнутри)».
+ * @param {object} t wall type
+ * @returns {string}
+ */
+function wallTypeName(t) {
+  const ct = computeType({ ...t, id: '__n' });
+  const tot = fmc(ct.total);
+  if (t.kind === 'knauf') {
+    const s = KN[t.sys];
+    if (!s) return t.name || 'Стена';
+    const pr = t.sys === 'С631' ? '' : t.sys === 'С623' ? 'ПП 60/27' : 'ПС ' + t.prof;
+    const sh = s.kind === 'lin' ? t.sa : `${t.sa}/${t.sb}`;
+    return `${s.kind === 'lin' ? 'Облицовка' : 'Перегородка'} ${tot} — ${[t.sys, pr, sh].filter(Boolean).join(', ')}`;
+  }
+  const L = ct.layers;
+  const fin = l => l.cls === 'plas';
+  let i0 = 0,
+    i1 = L.length - 1;
+  while (i0 <= i1 && fin(L[i0])) i0++;
+  while (i1 >= i0 && fin(L[i1])) i1--;
+  const fa = L.slice(0, i0),
+    fb = L.slice(i1 + 1),
+    mid = L.slice(i0, i1 + 1);
+  const isCore = l => MASONRY.has(l.cls) || l.frame;
+  const parts = [...mid.filter(isCore), ...mid.filter(l => !isCore(l))].map(l => `${matShort(l.m)} ${fmc(l.th)}`);
+  const sum = a => fmc(a.reduce((x, l) => x + l.th, 0));
+  if (fa.length && fb.length && matShort(fa[0].m) === matShort(fb[0].m))
+    parts.push(`${matShort(fa[0].m)} ${sum(fa)}/${sum(fb)}`);
+  else {
+    if (fa.length) parts.push(`${matShort(fa[0].m)} ${sum(fa)} (А)`);
+    if (fb.length) parts.push(`${matShort(fb[0].m)} ${sum(fb)} (Б)`);
+  }
+  const mas = mid.filter(l => MASONRY.has(l.cls));
+  const insI = mid.findIndex(l => l.cls === 'ins' && !l.frame),
+    masI = mid.findIndex(l => MASONRY.has(l.cls));
+  const boards = L.filter(l => l.cls === 'gkl').length;
+  let word = 'Стена';
+  if (!mas.length && mid.some(l => l.frame))
+    word =
+      L[0] && L[L.length - 1] && L[0].cls === 'gkl' && L[L.length - 1].cls === 'gkl' && boards
+        ? 'Перегородка'
+        : 'Облицовка';
+  else if (mas.length && insI >= 0) word = 'Наружная';
+  else if (mas.length && mas.reduce((x, l) => x + l.th, 0) < 150) word = 'Перегородка';
+  const tail =
+    word === 'Наружная' && insI > masI && !L.slice(0, masI + i0).some(l => l.cls === 'ins')
+      ? ' (утеплитель изнутри)'
+      : '';
+  return `${word} ${tot} — ${parts.join(', ') || matShort((L[0] || {}).m)}${tail}`;
+}
+/** The auto name of a Knauf type (kept for the callers of the former name; the same as wallTypeName). */
 export function knName(t) {
-  const s = KN[t.sys];
-  if (!s) return t.name || 'Стена';
-  const pr = t.sys === 'С631' ? '' : t.sys === 'С623' ? 'ПП 60/27' : 'ПС ' + t.prof;
-  const sh = s.kind === 'lin' ? t.sa : `${t.sa}/${t.sb}`;
-  const tot = computeType({ ...t, id: '__n' }).total;
-  return `${t.sys.replace('С', 'С ')} · ${[pr, sh].filter(Boolean).join(' · ')} · ${fmt(tot)} мм`;
+  return wallTypeName(t);
+}
+/** Names of the base set before the names by the full thickness (v59.238): a type of an old project that still has it is renamed on opening. */
+const OLD_KIT_NAMES = {
+  wt_gb: 'Газобетон D500 180 + штукатурка 10/10',
+  wt_gb100: 'Газобетон D500 100 + штукатурка 10/10',
+  wt_brick: 'Кирпич керамический 250 + штукатурка 20/20',
+  wt_brick120: 'Кирпич керамический 120 + штукатурка 15/15',
+  wt_pgp: 'ПГП Кнауф 100 + шпаклёвка',
+  wt_rc: 'Монолит ЖБ 200 + штукатурка 10/10',
+  wt_gb300i: 'Газобетон D500 300 + минеральная вата 100'
+};
+/**
+ * Renames the wall types whose name is automatic (`t.auto === true`) by their current build-up (wallTypeName); two
+ * equal names get « (2)», « (3)». Called by syncWalls — the one path after a type, a wall or a build-up changed.
+ * @returns {number} the number of renamed types
+ */
+export function syncTypeNames() {
+  let n = 0;
+  const seen = new Set();
+  for (const t of S.wtypes || []) {
+    if (t.auto !== true) {
+      seen.add(t.name);
+      continue;
+    }
+    let nm = wallTypeName(t);
+    for (let k = 2; seen.has(nm); k++) nm = `${wallTypeName(t)} (${k})`;
+    seen.add(nm);
+    if (t.name !== nm) {
+      t.name = nm;
+      n++;
+    }
+  }
+  return n;
 }
 export function defaultWallTypes() {
-  const L = (id, name, layers) => ({ id, name, kind: 'layers', layers: layers.map(([m, th]) => ({ m, th })) });
+  const L = (id, name, layers) => {
+    const t = { id, name, kind: 'layers', layers: layers.map(([m, th]) => ({ m, th })), auto: true };
+    t.name = wallTypeName(t);
+    return t;
+  };
   const K = (id, sys, prof, sa, sb, ins = true) => {
     const t = { id, kind: 'knauf', sys, prof, step: 600, sa, sb, ins, gap: KN[sys].gap, auto: true };
-    t.name = knName(t);
+    t.name = wallTypeName(t);
     return t;
   };
   return [
@@ -264,8 +373,48 @@ export function defaultWallTypes() {
     L('wt_gb300i', 'Газобетон D500 300 + минеральная вата 100', [
       ['Газобетон D500', 300],
       ['Минеральная вата', 100]
+    ]),
+    // the same wall by the convention of Revit: the first layer (side А, on the left of a → b) is the outer one —
+    // drawn clockwise, the insulation is outside (the button «Наружная» of the wall command)
+    L('wt_gb300o', 'Наружная 400 — газобетон 300, минвата 100', [
+      ['Минеральная вата', 100],
+      ['Газобетон D500', 300]
     ])
   ];
+}
+/**
+ * The three buttons of the wall command (like the presets of Revit): the kind, the word of the button and the type of
+ * the base set behind it; the project may set another type for a button (S.x.wbtn[k], «Типы стен…»).
+ */
+export const WALL_PRESETS = [
+  { k: 'ext', n: 'Наружная', wt: 'wt_gb300o', tip: 'Наружная стена: утеплитель — наружная сторона (слева по ходу)' },
+  { k: 'int', n: 'Внутренняя', wt: 'wt_gb', tip: 'Внутренняя стена' },
+  { k: 'part', n: 'Перегородка', wt: 'wt_c111', tip: 'Перегородка' }
+];
+/**
+ * The type behind the button `k` of the wall command; a type of the base set that the project does not have yet
+ * (an old project) is added from the set. null — no such button.
+ * @param {string} k 'ext' | 'int' | 'part'
+ * @returns {object|null} the wall type of the project
+ */
+export function presetType(k) {
+  const p = WALL_PRESETS.find(x => x.k === k);
+  if (!p) return null;
+  const id = ((S.x && S.x.wbtn) || {})[k];
+  let t = id && S.wtypes.find(x => x.id === id);
+  if (t) return t;
+  t = S.wtypes.find(x => x.id === p.wt);
+  if (t) return t;
+  const d = defaultWallTypes().find(x => x.id === p.wt);
+  S.wtypes.push(d);
+  return d;
+}
+/** The caption of the button `k`: its word and the full thickness of its type («Наружная 400»). */
+export function presetLabel(k) {
+  const p = WALL_PRESETS.find(x => x.k === k);
+  const id = ((S.x && S.x.wbtn) || {})[k] || p.wt;
+  const t = S.wtypes.find(x => x.id === id) || defaultWallTypes().find(x => x.id === p.wt);
+  return `${p.n} ${fmt(computeType(t).total)}`;
 }
 export const typeOf = w => S.wtypes.find(t => t.id === w.wt) || null;
 export function findOrMakeType(t) {
@@ -273,7 +422,10 @@ export function findOrMakeType(t) {
   const f = S.wtypes.find(x => sig(x) === sig(t));
   if (f) return f;
   t.id = 'wt_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-  if (t.kind === 'knauf' && t.auto !== false) t.name = knName(t);
+  if (t.auto !== false) {
+    t.auto = true;
+    t.name = wallTypeName(t);
+  }
   S.wtypes.push(t);
   return t;
 }
@@ -415,6 +567,20 @@ export function sheetLayers(w, side) {
 }
 
 docDefaults.wtypes = defaultWallTypes;
+/* names by the full thickness (v59.238): the types of an old project whose name was automatic get the new name; the walls do not move */
+migrate.step(() => {
+  for (const t of S.wtypes) {
+    if (t.auto === false || t.auto === true) continue; // set by the dialog: kept
+    if (
+      t.kind === 'knauf' ||
+      (OLD_KIT_NAMES[t.id] && t.name === OLD_KIT_NAMES[t.id]) ||
+      /^Стена \d+(\.\d+)? мм$/.test(t.name || '') ||
+      t.name === 'Новая стена'
+    )
+      t.auto = true;
+  }
+  syncTypeNames();
+}, 11);
 /* migration of older projects: every wall has a type and finishes of both sides */
 migrate.step(() => {
   if (!S.wtypes.some(t => t.id === S.curWt)) S.curWt = S.wtypes[0].id;

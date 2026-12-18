@@ -2531,6 +2531,10 @@
     "furniture",
     "catalog"
   ],
+  "1448-furniture-blum-legrabox-3dw.test.js": [
+    "furniture",
+    "catalog"
+  ],
   "1431-furniture-aventos-select.test.js": [
     "furniture",
     "catalog"
@@ -2590,5 +2594,23 @@
   "1471-vent-riser-coaxial-net.test.js": [
     "hvac",
     "building"
+  ],
+  "1472-wall-revit-names.test.js": [
+    "building"
+  ],
+  "1473-wall-revit-loc.test.js": [
+    "building"
+  ],
+  "1474-wall-revit-draw.test.js": [
+    "building",
+    "commands"
+  ],
+  "1475-wall-flip.test.js": [
+    "building",
+    "commands"
+  ],
+  "1476-wall-revit-browser.test.js": [
+    "building",
+    "commands"
   ]
 }

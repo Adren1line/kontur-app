@@ -1,6 +1,6 @@
 // Публичный API блока building; генерируется tools/imports.js — не править вручную.
 export { BRK, CTPL, MAT_CLS, boardsAll, insAll, lib, profsAll, registerLib } from './build-catalog.js';
-export { ceilSet, curWtSet, screedSet, wtypesPush, wtypesSet } from './doc-api.js';
+export { ceilSet, curWtSet, screedSet, wallBtnSet, wtypesPush, wtypesSet } from './doc-api.js';
 export { ALU_SYS, buildAlu3, drawAluPlan, winAluCfg } from './openings/curtain-walls.js';
 export { doorDrawModel, doorSheets } from './openings/door-drawings.js';
 export { closerSet, doorInner3, doorSeal3, handleSet, hingeSet, leafBody, stopSet } from './openings/door-hw.js';
@@ -140,6 +140,7 @@ export {
   MATS,
   RAL,
   SHEETS,
+  WALL_PRESETS,
   cavityOf,
   computeType,
   coreOf,
@@ -151,6 +152,8 @@ export {
   isRC,
   knName,
   knaufToCustom,
+  presetLabel,
+  presetType,
   tcache,
   typeOf
 } from './walls/wall-types.js';
@@ -158,11 +161,13 @@ export {
   RFK,
   RFLIM,
   WLOC,
+  WLOC_SHORT,
   byId,
   clipX,
   clipY,
   doorMass,
   drawStudsPlan,
+  flipSelWalls,
   gklFrame3D,
   gklWall,
   hosted,

@@ -566,7 +566,7 @@ export function updateProps() {
       const ct = computeType(typeOf(e));
       h += `<div class="btnrow"><button class="btn" id="bSecondLight" title="Стены поднимаются до верха стен этажа выше, стены над ними там убираются; перекрытие режется по стенам и окнам">Второй свет — стены на два этажа</button></div>`;
       h +=
-        `<div class="hd">Отделка · А — слева по ходу стены</div>` +
+        `<div class="hd">Отделка · А — наружная (слева по ходу), Б — внутренняя</div>` +
         finRow('fa', 'А', es) +
         (ct.info.lin ? '' : finRow('fb', 'Б', es));
       if (es.length === 1)

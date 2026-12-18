@@ -1,0 +1,159 @@
+{
+  "id": "blum-770m40s0s",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "LEGRABOX",
+  "art": "770M40S0S",
+  "name": "Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90 мм), NL 400 мм 770M40S0S",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum 770M40S0S Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90 мм), NL 400 мм",
+      "col": "#cccccc"
+    },
+    "grau_220": {
+      "tag": "Blum 770M40S0S Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90 мм), NL 400 мм",
+      "col": "#d2d2d2"
+    }
+  },
+  "parts": [
+    {
+      "id": "frontfix1",
+      "tag": "Blum 770M40S0S Передний фиксатор фасада (по геометрии, название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          -61.6,
+          -50.8,
+          55.1,
+          97.9,
+          -29.8,
+          0.6
+        ]
+      }
+    },
+    {
+      "id": "side1",
+      "tag": "Blum 770M40S0S Боковой профиль ящика (по геометрии)",
+      "select": {
+        "box": [
+          -17.7,
+          48.7,
+          118.6,
+          210.8,
+          -500.8,
+          -106.2
+        ]
+      }
+    },
+    {
+      "id": "frontfix2",
+      "tag": "Blum 770M40S0S Передний фиксатор фасада (по геометрии, название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          0.3,
+          11.1,
+          62.8,
+          105.6,
+          -34.5,
+          -4
+        ]
+      }
+    },
+    {
+      "id": "runner1",
+      "tag": "Blum 770M40S0S Направляющая (рельс, по геометрии)",
+      "select": {
+        "box": [
+          14.6,
+          78,
+          -0.5,
+          49.5,
+          -430.1,
+          -31.1
+        ]
+      }
+    },
+    {
+      "id": "rearfix1",
+      "tag": "Blum 770M40S0S Задний крюк / фиксатор (по геометрии, название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          40.6,
+          58.5,
+          2.5,
+          64.1,
+          -526.9,
+          -509.1
+        ]
+      }
+    },
+    {
+      "id": "rearfix2",
+      "tag": "Blum 770M40S0S Задний крюк / фиксатор (по геометрии, название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          78.6,
+          96.5,
+          -0.5,
+          61.1,
+          -530.4,
+          -512.6
+        ]
+      }
+    },
+    {
+      "id": "runner2",
+      "tag": "Blum 770M40S0S Направляющая (рельс, по геометрии)",
+      "select": {
+        "box": [
+          172.3,
+          235.8,
+          -0.5,
+          49.5,
+          -459.1,
+          -60.1
+        ]
+      }
+    },
+    {
+      "id": "side2",
+      "tag": "Blum 770M40S0S Боковой профиль ящика (по геометрии)",
+      "select": {
+        "box": [
+          379.6,
+          446,
+          77.3,
+          169.5,
+          -548.8,
+          -154.3
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      506.6,
+      210.3,
+      548.4
+    ],
+    "kind": "drawer-set",
+    "heightLetter": "M",
+    "height": 90,
+    "nl": 400,
+    "descEn": "LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), NL=400 mm",
+    "tris": 32242,
+    "src": "https://3dwarehouse.sketchup.com/model/c2625f0e-b078-4a75-b755-9e6f3ffdee4d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "tipOn": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), NL=400 mm"
+}

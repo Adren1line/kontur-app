@@ -3,7 +3,7 @@
  *
  * Context menu and clipboard (copy/paste/duplicate/select similar).
  */
-import { WLOC, byId } from '../blocks/building/index.js';
+import { WALL_PRESETS, WLOC, byId, presetLabel } from '../blocks/building/index.js';
 import { CMDS, commandsState, endCmd, eraseSel, lastCmd, selEnts, wantsPoint } from '../blocks/commands/index.js';
 import { canRemoveVertex, gripEdge, gripVertex } from '../blocks/drafting/index.js';
 import { snapPipes } from '../blocks/plumbing/index.js';
@@ -15,6 +15,7 @@ import { $, cin, cv } from '../core/env.js';
 import { P, add, sub } from '../core/geom.js';
 import { changed, pushUndo } from '../core/history.js';
 import { entsPush, newId, selSet } from '../core/model-api.js';
+import { query } from '../core/query.js';
 import { XT } from '../core/xt.js';
 import { groupName } from './browser-panel.js';
 import { promptText, refreshPrompt, submit } from './command-line.js';
@@ -157,22 +158,18 @@ export function showCtx(x, y, at) {
     B('enter', 'Ввод', 'Enter');
     B('esc', 'Отмена', 'Esc');
     if (commandsState.cmd.name === 'wall') {
+      const c = commandsState.cmd;
+      B('wflip', (c.flipNow && c.flipNow() ? '● ' : '') + 'Перевернуть следующую стену', 'Пробел');
       HR();
       H('Линия привязки');
-      for (const [k, n] of Object.entries(WLOC))
-        B(
-          'loc:' + k,
-          (commandsState.cmd.locNow && commandsState.cmd.locNow() === k ? '● ' : '○ ') +
-            n +
-            (k === 'fa' ? ' — линия по левой грани' : k === 'fb' ? ' — линия по правой грани' : ''),
-          ''
-        );
-    }
-    if (commandsState.cmd.name === 'wall') {
+      for (const [k, n] of Object.entries(WLOC)) B('loc:' + k, (c.locNow && c.locNow() === k ? '● ' : '○ ') + n, '');
       HR();
+      // the three presets first, then the whole list (nothing cut: the current type is always there)
+      H('Стена');
+      for (const p of WALL_PRESETS) B('wpre:' + p.k, esc(presetLabel(p.k)), '');
       H('Тип стены');
-      for (const t of S.wtypes.slice(0, 14)) B('wt:' + t.id, (t.id === S.curWt ? '● ' : '○ ') + esc(t.name), '');
-      if (S.wtypes.length > 14) B('opt:Тип', 'Другие типы…', '');
+      for (const t of S.wtypes) B('wt:' + t.id, (t.id === S.curWt ? '● ' : '○ ') + esc(t.name), '');
+      B('opt:Тип', 'Все типы стен, создать свой…', '');
     }
     const op = cmdOptions().filter(o => !(commandsState.cmd.name === 'wall' && /^(привязка|тип)$/i.test(o)));
     if (op.length) {
@@ -222,6 +219,7 @@ export function showCtx(x, y, at) {
       if (n === 1) B('matchprop', 'Копировать свойства…', 'КС');
       B('rotate', 'Повернуть…', '');
       B('array', 'Массив…', '');
+      if (query('wall', null, selEnts()).length) B('wflipsel', 'Перевернуть стену (наружу ↔ внутрь)', 'Пробел');
       HR();
       B('scr:zoomsel', 'Показать выделенное', '');
       B('scr:hidesel', 'Скрыть выделенное', '');
@@ -240,7 +238,11 @@ export function showCtx(x, y, at) {
     B('redo', 'Вернуть', 'Ctrl+Y', !documentState.redoS.length);
     B('zoom', 'Показать всё', '');
     if (hideState.hid.size || hideState.dim.size) B('scr:hideoff', 'Вернуть всё скрытое', '');
-    if (lastCmd && CMDS[lastCmd]) B('repeat', 'Повторить: ' + CMDS[lastCmd].t.toLowerCase(), '');
+    if (lastCmd && CMDS[lastCmd]) {
+      // a command may describe what the repeat draws («Повторить: стена (Наружная 400, Чистовая: наружная)»)
+      const d = CMDS[lastCmd].d ? CMDS[lastCmd].d() : '';
+      B('repeat', 'Повторить: ' + CMDS[lastCmd].t.toLowerCase() + (d ? ` (${esc(d)})` : ''), 'Enter');
+    }
   }
   m.innerHTML = it.join('');
   placePop(m, x, y);

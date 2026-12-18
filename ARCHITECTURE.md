@@ -1134,6 +1134,12 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.238 — стены как в Revit (этап 1), LEGRABOX
+
+- ws1: `wallTypeName`, `WALL_PRESETS` / `presetType`, `wt_gb300o`, `WLOC` (6) / `WLOC_SHORT`, `e.loc`, `S.x.wbtn`; хуки команд `onSpace`, `onEsc`; панель команды — списки, флажки, поля; `drawWallDetail` в режиме призрака; `flipWall` / `flipWalls` / `flipSelWalls`, хук `hostFlip`; миграция названий (шаг 11). Тесты 1472–1476. Эталоны golden — новые названия стен (согласовано владельцем).
+- bl2: `models/src/furniture/legrabox/blum-77*` (28), `legTitle` в `tools/gen-blum-aventos.js`; тест 1448.
+- Известно: 912-left-panel-inside-browser падает на телефоне 400×800 («draft: no tools») — так же на v59.237, не от этого выпуска.
+
 ## v59.237 — новый демо-дом
 
 - nd2 (Fable): `src/samples/modern.js` (`sample('modern')`), `wt_gb300i`, `avNet` — высота в ключе узла, `hvac-clash` — стояк связи этажей; меню `sampleModern`; вилла — тестовый объект без пункта меню. Тесты 1470, 1471; 77 тестов переведены на новый дом. Эталоны нового дома (golden, visual) добавлены с согласия владельца; `visual.js ref --samples` больше не стирает снимки других проектов.

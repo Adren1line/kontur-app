@@ -372,6 +372,10 @@ XT.opening = {
   zLim: (e, k) => openingZLim(e, k),
   layer: 'Стены',
   hosted: true,
+  /** The wall was flipped (flipWall): the opening keeps its place in the room. */
+  hostFlip: (e, w, L) => {
+    if (e.t != null) e.t = L - e.t;
+  },
   prims: e => {
     const I = opInfo(e);
     return I ? closedSegs(I.rect) : [];

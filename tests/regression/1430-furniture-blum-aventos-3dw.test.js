@@ -14,11 +14,11 @@
     ok(T.length === 100, 'summary has 100 articles');
     const baker = require(path.join(ROOT, 'tools', 'models.js'));
     const built = baker.buildAll(); // throws when a model is over the limit of the baker (0.6 MB) or out of the ±1638 mm range
-    ok(built.recs.filter(r => /^(lift|liftfix|legrabox)$/.test(r.type) && r.brand === 'Blum').length === 100, 'baked 100');
+    ok(built.recs.filter(r => /^(lift|liftfix|legrabox)$/.test(r.type) && r.brand === 'Blum' && !/^77[03]/.test(r.art)).length === 100, 'baked 100');
     const of = t => LIBMODELS.filter(m => m.type === t && m.brand === 'Blum');
     ok(of('lift').length === 70, 'lift ' + of('lift').length);
     ok(of('liftfix').length === 28, 'liftfix ' + of('liftfix').length);
-    ok(of('legrabox').length === 2, 'legrabox ' + of('legrabox').length);
+    ok(of('legrabox').filter(m => /^(ZI7|ZS4)/.test(m.art)).length === 2, 'legrabox of batch 1 ' + of('legrabox').length); // batch 2 (bl2) adds the drawer sets, test 1448
     ok(of('servo').length === 20, 'servo of earlier batches unchanged ' + of('servo').length);
     for (const [art, fam, tris, f] of T) {
       const r = LIBMODELS.find(m => m.art === art && /^(lift|liftfix|legrabox)$/.test(m.type));

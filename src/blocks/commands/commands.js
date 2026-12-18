@@ -22,7 +22,9 @@ import { GRP, noteRun } from '../../ui/tool-groups.js';
 import { syncTools } from '../../ui/toolbar.js';
 import { openWT } from '../../ui/wall-types-dialog.js';
 import {
+  WALL_PRESETS,
   WLOC,
+  WLOC_SHORT,
   arcOf,
   arcPt,
   autoJoinEnd,
@@ -36,6 +38,8 @@ import {
   locOffT,
   lvCur,
   placeOnCol,
+  presetLabel,
+  presetType,
   roomPolyAt,
   sagittaOfR,
   sagittaThrough,
@@ -87,6 +91,7 @@ import {
   drawDuct,
   drawEnt,
   drawOpening,
+  drawWallDetail,
   drawWire,
   ghostSeg,
   pickAt,
@@ -485,10 +490,35 @@ export function mkGrip(e, g) {
     }
   };
 }
+/** The id of the type behind the button k of the wall command without adding it to the project (presetType adds). */
+const presetId = k => {
+  const p = WALL_PRESETS.find(x => x.k === k);
+  return (S.x && S.x.wbtn && S.x.wbtn[k]) || (p && p.wt);
+};
+/** A word of the wall command for the repeat («Повторить: Стена (Наружная 400, Чистовая: наружная)»). */
+function wallRepeatInfo() {
+  const t = S.wtypes.find(x => x.id === S.curWt);
+  const pk = WALL_PRESETS.find(p => presetId(p.k) === S.curWt);
+  const tn = pk ? presetLabel(pk.k) : t ? t.name.split(' — ')[0] : '';
+  const loc = WLOC_SHORT[mkWall.loc] || WLOC_SHORT.c;
+  return [tn, loc, mkWall.flip ? 'перевёрнута' : '', mkWall.chain === false ? 'без цепочки' : '']
+    .filter(Boolean)
+    .join(', ');
+}
+/**
+ * The wall command (СТЕНА), drawn as in Revit: the bar over the plan (Options Bar) — three buttons of the presets
+ * «Наружная / Внутренняя / Перегородка» (WALL_PRESETS) and «Другой тип…», the location line (six of Revit), the
+ * chain, the offset, the height, «⇄» (flip), line / arc. The side А (the first layer, the outer one) is on the left of
+ * the drawing direction: a clockwise outline puts it outside. The space bar flips the next segment (onSpace), the first
+ * Esc ends the chain and stays in the command (onEsc), the second leaves. Type, location line, side, chain, offset and
+ * height are remembered on the function (mkWall.loc, .flip, .chain, .off, .h): a repeat draws the same wall.
+ * @returns {object} the command
+ */
 export function mkWall() {
-  const pts = [],
+  let pts = [],
     offs = [],
     arcs = [],
+    flips = [],
     made = [];
   // arc mode: the next segment is an arc — its end, then a point on it (or a radius)
   let arcMode = !!mkWall.arc,
@@ -500,12 +530,16 @@ export function mkWall() {
     setCurWt(sw[0].wt, true);
     if (sw[0].h > 0) mkWall.h = sw[0].h;
   }
+  if (mkWall.chain == null) mkWall.chain = true;
   let h = mkWall.h || 2700,
     ask = null,
     loc = WLOC[mkWall.loc] ? mkWall.loc : 'c',
     closed = false;
   const T = () => S.wtypes.find(t => t.id === S.curWt) || S.wtypes[0];
   const OFF = () => locOffT(T(), loc);
+  // the axis of the next segment from the cursor line: the offset (to the right of the drawing direction) and the
+  // location line; a flipped segment has its outer side on the right (the wall is stored the other way round)
+  const SEG_OFF = () => (+mkWall.off || 0) + (mkWall.flip ? -1 : 1) * OFF();
   const center = () => {
     const n = pts.length,
       m = closed ? n : n - 1;
@@ -551,10 +585,16 @@ export function mkWall() {
     made.forEach((id, i) => {
       const w = byId(id);
       if (w) {
-        w.a = c[i];
-        w.b = c[(i + 1) % c.length];
+        const p0 = c[i],
+          p1 = c[(i + 1) % c.length];
+        // a flipped segment is stored from its end to its start: its side А (outer) is on the right of the drawing
+        w.a = flips[i] ? p1 : p0;
+        w.b = flips[i] ? p0 : p1;
         const g = center.sg && center.sg[i];
-        if (arcs[i] && g && g.apex) w.arc = Math.round((sagittaThrough(w.a, w.b, g.apex) || arcs[i]) * 10) / 10;
+        if (arcs[i] && g && g.apex) {
+          const sg_ = sagittaThrough(p0, p1, g.apex) || arcs[i];
+          w.arc = Math.round((flips[i] ? -sg_ : sg_) * 10) / 10;
+        }
       }
     });
     // the free ends of the chain join the walls they touch (a corner on a face corner, a T on a face)
@@ -562,10 +602,20 @@ export function mkWall() {
       const skip = new Set(made);
       const w0 = byId(made[0]),
         w1 = byId(made[made.length - 1]);
-      if (w0) autoJoinEnd(w0, 'a', skip);
-      if (w1) autoJoinEnd(w1, 'b', skip);
+      if (w0) autoJoinEnd(w0, flips[0] ? 'b' : 'a', skip);
+      if (w1) autoJoinEnd(w1, flips[made.length - 1] ? 'a' : 'b', skip);
     }
     changed();
+  };
+  // a new chain: the walls made stay, the next point starts a new wall
+  const newChain = () => {
+    pts = [];
+    offs = [];
+    arcs = [];
+    flips = [];
+    made = [];
+    arcEnd = null;
+    closed = false;
   };
   const mk = () => {
     const t = T();
@@ -580,7 +630,7 @@ export function mkWall() {
       z: 0,
       wt: t.id,
       loc,
-      ro: offs[i],
+      ro: OFF(),
       ...(arcs[i] ? { arc: arcs[i] } : {}),
       fa: defFin(),
       fb: computeType(t).info.lin ? { k: 'none', ral: '', col: '#d3d0c9' } : defFin(),
@@ -588,6 +638,13 @@ export function mkWall() {
     });
     made.push(w.id);
     relayout();
+    // the chain is off: every segment is a wall of its own, the command waits for a new start
+    if (!mkWall.chain && !closed) newChain();
+  };
+  const pushSeg = arc => {
+    arcs.push(arc);
+    offs.push(SEG_OFF());
+    flips.push(!!mkWall.flip);
   };
   const setArc = on => {
     arcMode = mkWall.arc = on;
@@ -597,9 +654,8 @@ export function mkWall() {
   };
   const addArc = sg => {
     pts.push(arcEnd);
-    arcs.push(Math.round(sg * 10) / 10);
     arcEnd = null;
-    offs.push(OFF());
+    pushSeg(Math.round(sg * 10) / 10);
     mk();
   };
   const LK = Object.keys(WLOC);
@@ -608,21 +664,121 @@ export function mkWall() {
     log('Линия привязки для следующих стен: ' + WLOC[k]);
     dirty();
   };
-  return {
+  const flip = () => {
+    mkWall.flip = !mkWall.flip;
+    log(
+      mkWall.flip ? 'Следующая стена перевёрнута: наружная сторона справа по ходу' : 'Наружная сторона — слева по ходу'
+    );
+    dirty();
+  };
+  const usePreset = k => {
+    const t = presetType(k);
+    if (t) setCurWt(t.id);
+    dirty();
+  };
+  const otherType = () => {
+    const b = typeof document !== 'undefined' && document.getElementById ? document.getElementById('cmdBar') : null;
+    if (b && b.getBoundingClientRect) {
+      const r = b.getBoundingClientRect();
+      wtQuickMenu(r.left, r.bottom + 4, true);
+      return;
+    }
+    const r = cin.getBoundingClientRect ? cin.getBoundingClientRect() : { left: 200, top: 400 };
+    wtQuickMenu(r.left, r.top);
+  };
+  const cmd = {
     name: 'wall',
     locNow: () => loc,
     setLoc,
+    flipNow: () => !!mkWall.flip,
+    flip,
+    usePreset,
+    chainOn: () => !!mkWall.chain,
     base: () => (ask ? null : pts[pts.length - 1]),
     prompt: () =>
       ask === 'h'
         ? `Высота стены <${h}>:`
-        : arcEnd
-          ? 'Дуга: точка на дуге или радиус (знак — сторона), Esc — отмена дуги:'
-          : `${!pts.length ? 'Начало стены' : arcMode ? 'Конец дуги' : 'Следующая точка'} · ${arcMode ? 'ДУГА · ' : ''}привязка: ${WLOC[loc]} · ${T().name} · h ${h} · ПКМ — меню · [${arcMode ? 'Прямая' : 'Дуга'}/Привязка/Тип/Высота${pts.length > 1 ? '/Отменить' : ''}${pts.length >= 3 ? '/Замкнуть' : ''}]:`,
+        : ask === 'off'
+          ? `Смещение от линии курсора, мм (+ вправо по ходу) <${+mkWall.off || 0}>:`
+          : arcEnd
+            ? 'Дуга: точка на дуге или радиус, Esc — отмена дуги:'
+            : `${!pts.length ? 'Начало стены' : arcMode ? 'Конец дуги' : 'Следующая точка'} [${arcMode ? 'Прямая' : 'Дуга'}/Привязка/Тип/Высота${pts.length > 1 ? '/Отменить' : ''}${pts.length >= 3 ? '/Замкнуть' : ''}]:`,
+    // the Options Bar of Revit: the presets, the location line, flip, chain, offset, height, line / arc
     bar: () => [
+      ...WALL_PRESETS.map(p => ({
+        n: presetLabel(p.k),
+        on: S.curWt === presetId(p.k),
+        a: () => usePreset(p.k),
+        t: p.tip + ' — ' + ((S.wtypes.find(x => x.id === presetId(p.k)) || {}).name || 'добавится из комплекта')
+      })),
+      {
+        n: WALL_PRESETS.some(p => presetId(p.k) === S.curWt) ? 'Другой тип…' : T().name.split(' — ')[0] + ' ▾',
+        on: !WALL_PRESETS.some(p => presetId(p.k) === S.curWt),
+        a: otherType,
+        t: 'Полный список типов стен: ' + T().name
+      },
+      { sep: true },
+      {
+        n: 'Привязка',
+        sel: Object.entries(WLOC_SHORT),
+        v: loc,
+        a: v => setLoc(v),
+        t: 'Линия привязки (как в Revit): ' + WLOC[loc]
+      },
+      { n: '⇄', on: !!mkWall.flip, a: flip, t: 'Перевернуть (пробел): наружная сторона — справа по ходу' },
+      {
+        n: 'Цепочка',
+        chk: true,
+        on: !!mkWall.chain,
+        a: v => {
+          mkWall.chain = !!v;
+          if (!v && made.length) newChain();
+        },
+        t: 'Стены цепочкой: конец одной — начало следующей'
+      },
+      {
+        n: 'Смещение',
+        num: true,
+        v: +mkWall.off || 0,
+        a: v => (mkWall.off = v),
+        t: 'Смещение линии привязки от курсора, мм: + вправо по ходу'
+      },
+      {
+        n: 'Высота',
+        num: true,
+        v: h,
+        a: v => {
+          if (v > 0) h = mkWall.h = v;
+        },
+        t: 'Высота стены, мм'
+      },
+      { sep: true },
       { n: 'Прямая', on: !arcMode, a: () => setArc(false) },
       { n: 'Дуга', on: arcMode, a: () => setArc(true), t: 'Сегмент по дуге: конец, затем точка на дуге или радиус' }
     ],
+    // the space bar (Revit): flips the side of the next segment
+    onSpace() {
+      if (ask) return false;
+      flip();
+      return true;
+    },
+    // the first Esc ends the chain (or cancels the arc point) and stays in the command; with nothing started — leaves
+    onEsc() {
+      if (ask) {
+        ask = null;
+        return true;
+      }
+      if (arcEnd) {
+        arcEnd = null;
+        return true;
+      }
+      if (pts.length) {
+        newChain();
+        log('Цепочка завершена. Начало новой стены или Esc — выход');
+        return true;
+      }
+      return false;
+    },
     onPoint(p) {
       if (ask) return;
       if (pts.length && dist(p, pts[pts.length - 1]) < 1e-6) return;
@@ -638,8 +794,7 @@ export function mkWall() {
       }
       pts.push(p);
       if (pts.length > 1) {
-        arcs.push(0);
-        offs.push(OFF());
+        pushSeg(0);
         mk();
       }
     },
@@ -656,7 +811,8 @@ export function mkWall() {
         addArc(sg);
         return;
       }
-      if (v > 0) {
+      if (ask === 'off') mkWall.off = v;
+      else if (v > 0) {
         h = mkWall.h = v;
       }
       ask = null;
@@ -678,12 +834,30 @@ export function mkWall() {
         setLoc('c');
         return true;
       }
-      if (kw(s, 'а', 'сторона а', 'a')) {
+      if (kw(s, 'а', 'сторона а', 'a', 'наружная', 'нар')) {
         setLoc('fa');
         return true;
       }
-      if (kw(s, 'б', 'сторона б', 'b')) {
+      if (kw(s, 'б', 'сторона б', 'b', 'внутренняя', 'вн')) {
         setLoc('fb');
+        return true;
+      }
+      if (kw(s, 'ядро', 'ось ядра', 'core')) {
+        setLoc('core');
+        return true;
+      }
+      if (kw(s, 'пов', 'перевернуть', 'flip', 'f')) {
+        flip();
+        return true;
+      }
+      if (kw(s, 'цеп', 'цепочка', 'chain')) {
+        mkWall.chain = !mkWall.chain;
+        if (!mkWall.chain && made.length) newChain();
+        log(mkWall.chain ? 'Цепочка включена' : 'Цепочка выключена: каждая стена отдельно');
+        return true;
+      }
+      if (kw(s, 'см', 'смещение', 'off', 'offset')) {
+        ask = 'off';
         return true;
       }
       if (kw(s, 'т', 'тип', 't', 'type')) {
@@ -697,8 +871,7 @@ export function mkWall() {
       }
       if (kw(s, 'з', 'замкнуть', 'c') && pts.length >= 3) {
         closed = true;
-        arcs.push(0);
-        offs.push(OFF());
+        pushSeg(0);
         mk();
         return 'end';
       }
@@ -708,6 +881,7 @@ export function mkWall() {
           made.pop();
           offs.pop();
           arcs.pop();
+          flips.pop();
         }
         pts.pop();
         if (made.length) relayout();
@@ -738,33 +912,68 @@ export function mkWall() {
         return;
       }
       if (pts.length && !ask) {
-        const t = T();
-        const off = OFF();
         const q = pts[pts.length - 1];
         if (len(sub(cur, q)) < 1) return;
-        const u = nrm(sub(cur, q));
-        const nn = P(-u.y, u.x);
-        const a = sub(q, mul(nn, off)),
-          b = sub(cur, mul(nn, off));
-        drawEnt({ type: 'wall', a, b, th: computeType(t).total, h, id: -1 }, 'ghost');
-        ctx.save();
-        ctx.strokeStyle = '#f0b44c';
-        ctx.setLineDash([10, 4]);
-        ctx.lineWidth = 1.4;
-        seg(q, cur);
-        ctx.setLineDash([]);
-        const m_ = w2s(mid(q, cur));
-        ctx.fillStyle = '#f0b44c';
-        ctx.font = `600 11px ${TFONT}`;
-        ctx.textAlign = 'center';
-        const ns = w2s(add(mid(q, cur), mul(nn, Math.max(t ? computeType(t).total : 100, 40 / view.k) * 0.9)));
-        ctx.fillText('А', ns.x, ns.y);
-        const ns2 = w2s(sub(mid(q, cur), mul(nn, Math.max(computeType(t).total, 40 / view.k) * 0.9)));
-        ctx.fillText('Б', ns2.x, ns2.y);
-        ctx.restore();
+        wallGhost(T(), q, cur, SEG_OFF(), !!mkWall.flip, h);
       }
     }
   };
+  return cmd;
+}
+/**
+ * The ghost of the next wall segment from q to cur: the outline with the layers of the type (drawWallDetail), the
+ * cursor line and the mark «наружу» on the outer face (side А) — taken from the wall itself, not from the cursor line.
+ * @param {object} t wall type
+ * @param {object} q start of the cursor line
+ * @param {object} cur the cursor
+ * @param {number} off offset of the axis to the right of the cursor line, mm (SEG_OFF)
+ * @param {boolean} fl the segment is flipped (outer side on the right)
+ * @param {number} h height, mm
+ */
+function wallGhost(t, q, cur, off, fl, h) {
+  const ct = computeType(t);
+  const u = nrm(sub(cur, q));
+  const nn = P(-u.y, u.x);
+  const a = sub(q, mul(nn, off)),
+    b = sub(cur, mul(nn, off));
+  const g = { type: 'wall', a: fl ? b : a, b: fl ? a : b, th: ct.total, h, wt: t.id, id: -1 };
+  drawEnt(g, 'ghost');
+  try {
+    drawWallDetail(g, true);
+  } catch (_) {}
+  ctx.save();
+  ctx.strokeStyle = '#f0b44c';
+  ctx.setLineDash([10, 4]);
+  ctx.lineWidth = 1.4;
+  seg(q, cur);
+  ctx.setLineDash([]);
+  // the outer side: the normal of the stored wall (left of its a → b)
+  const gn = fl ? mul(nn, -1) : nn;
+  // at a third of the segment: the middle is taken by the length field of the dynamic input
+  const m0 = add(add(a, mul(sub(b, a), 0.3)), mul(gn, ct.total / 2));
+  const m1 = add(m0, mul(gn, Math.max(ct.total * 0.6, 26 / view.k)));
+  ctx.lineWidth = 1.6;
+  seg(m0, m1);
+  const s1 = w2s(m1),
+    s0 = w2s(m0);
+  const ax = s1.x - s0.x,
+    ay = s1.y - s0.y,
+    al = Math.hypot(ax, ay) || 1;
+  const ux = ax / al,
+    uy = ay / al;
+  ctx.fillStyle = '#f0b44c';
+  ctx.beginPath();
+  ctx.moveTo(s1.x + ux * 6, s1.y + uy * 6);
+  ctx.lineTo(s1.x - uy * 4, s1.y + ux * 4);
+  ctx.lineTo(s1.x + uy * 4, s1.y - ux * 4);
+  ctx.closePath();
+  ctx.fill();
+  ctx.font = `600 11px ${TFONT}`;
+  // the word beyond the arrow head, aligned away from the wall
+  ctx.textAlign = ux > 0.4 ? 'left' : ux < -0.4 ? 'right' : 'center';
+  ctx.textBaseline = uy > 0.4 ? 'top' : uy < -0.4 ? 'bottom' : 'middle';
+  ctx.fillText('наружу', s1.x + ux * 10, s1.y + uy * 10);
+  ctx.restore();
 }
 export function placeOnWall(p, mount) {
   if (mount === 'ceil') return { p, rot: 0, host: null };
@@ -1775,7 +1984,7 @@ export const CMDS = {
     },
     a: ['redo', 'вернуть']
   },
-  wall: { t: 'СТЕНА', m: mkWall, a: ['wa', 'wall', 'ст', 'стена'] },
+  wall: { t: 'СТЕНА', m: mkWall, a: ['wa', 'wall', 'ст', 'стена'], d: wallRepeatInfo },
   door: { t: 'ДВЕРЬ', m: () => mkOpening('door'), a: ['dr', 'door', 'дв', 'дверь'] },
   window: { t: 'ОКНО', m: () => mkOpening('window'), a: ['win', 'window', 'ок', 'окно'] },
   vitrage: { t: 'ВИТРАЖ', m: () => mkOpening('vitrage'), a: ['vitrage', 'curtainwall', 'витраж'] },

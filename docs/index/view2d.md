@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/view2d/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/view2d/index.js (72 строк)
+### src/blocks/view2d/index.js (74 строк)
 
 Публичный API блока view2d; генерируется tools/imports.js — не править вручную
 
@@ -45,7 +45,7 @@ Picking and selection on the plan, grips, box selection
 | `finishBox` | 159 | э | (shell 1) |
 | `selChanged` | 194 | э | (shell 10, commands 1, spec 1, view3d 1, views 1) |
 
-### src/blocks/view2d/render.js (2492 строк)
+### src/blocks/view2d/render.js (2557 строк)
 
 2D renderer of the plan: entities, pens (lineweights), grid, cursor
 
@@ -68,54 +68,57 @@ Picking and selection on the plan, grips, box selection
 | `leafColor` | 374 | э | (view3d 1) |
 | `drawWinPlan` | 383 | — |  |
 | `hatch` | 437 | — |  |
-| `drawWallDetail` | 478 | — |  |
-| `drawZonesSafe` | 604 | — |  |
-| `devTagSpec` | 622 | э | The caption of a device on the plan (the group number of an electrical device, the system of a ventilation terminal) as one descriptor: tex… (electrical 1) |
-| `devTag` | 658 | э | Draws the caption of a device by its descriptor (devTagSpec), in the overlay of the cables (electrical 1) |
-| `drawDev` | 671 | э | (commands 1, electrical 1) |
-| `wireCaption` | 938 | э | The caption of a cable on the plan (the plain view: group, key, cable, length) on its longest segment: text, screen point, angle, font, shi… (electrical 1) |
-| `drawWire` | 965 | э | (commands 1, electrical 1) |
-| `offsetLine` | 1010 | э | (drafting 1, finishes 1, view3d 1, views 1) |
-| `ductBreakClip` | 1034 | — | A lower duct is drawn with a break where a higher one crosses it: the band of the upper duct (its width plus a gap on each side) is clipped… |
-| `ductTop` | 1068 | — | The top of a duct along its run (the highest point of its section) |
-| `segSegX` | 1070 | — |  |
-| `drawDuctHoles` | 1082 | — | Holes in the walls a duct passes (drilled / cut in a block wall, a framed opening in a framed one): the outline of the hole in the wall wit… |
-| `flexPlanPts` | 1124 | — | The route of a flexible duct on the plan: the 3D path rounded like in the model (flexBuild), projected on the plan |
-| `ductVelColor` | 1134 | — | Colour of a duct by the ratio of its velocity to the recommended one (null without a calculation) |
-| `drawDuct` | 1138 | э | (commands 1, hvac 1) |
-| `drawInst` | 1275 | — | Plan drawing of a catalog object (inst): its hull, the model lines from above, the name, the ports |
-| `trackCtx` | 1310 | — | Counts ctx.save()/restore() so that a frame can be put back in order after an element threw in the middle of its drawing |
-| `safeDraw` | 1328 | — | Runs the drawing of one element; an exception skips the element (the canvas state is put back) and is reported once per element |
-| `drawEnt` | 1345 | э | Draws an element on the plan; an element that cannot be drawn is skipped, the frame goes on (building 8, drafting 6, furniture 4, hvac 4, network 3, commands 2, electrical 2, views 2, heating 1, shell 1) |
-| `drawEnt0` | 1349 | — | Draws one element on the plan (the body of drawEnt, without the protection of the frame) |
-| `ghostSeg` | 1396 | э | (drafting 5, commands 2, views 1) |
-| `drawGrid` | 1410 | — | The grid runs along the axes of the screen: its nodes are the world turned by the screen angle about the origin |
-| `drawUCS` | 1467 | — |  |
-| `drawModelLines` | 1508 | — | Lines of a catalogue model (its frame) on the plan: one Path2D on screen, segment by segment for exports |
-| `glyph` | 1539 | — |  |
-| `infLine` | 1628 | э | (drafting 1) |
-| `tip` | 1636 | — |  |
-| `cur` | 1659 | э | (shell 4, view3d 2, commands 1, drafting 1) |
-| `CAD` | 1662 | э | CAD display of the drawing: pens (lineweights by ГОСТ 2.303), LWT on/off, butt caps / mitre joins, no glow and no tinted fills, slanted dra… (drafting 1, io 1) |
-| `cadOn` | 1663 | — |  |
-| `lwtOn` | 1664 | — |  |
-| `lwPx` | 1666 | — | paper lineweight, мм → screen px (model space, like AutoCAD LWDISPLAY: constant on screen) |
-| `cadKeep` | 1705 | э | While a text of a chosen font (built-in or Windows by name) is drawn, the CAD display keeps its font and slant: the owner's choice shows on… (drafting 1, electrical 1) |
-| `renderHooks` | 1710 | э | Sheet mode registers here (blocks/views/sheet-ui): on() — sheet shown; draw() — paper and viewports; ui() — handles (shell 2, views 1) |
-| `renderState` | 1711 | э | (shell 3, io 1) |
-| `planElev` | 1722 | — | The elevation of an element for the plan height filter: its axis / bottom above the floor of its level; null — always shown |
-| `drawModel` | 1733 | э | (views 2, io 1, shell 1) |
-| `entBox` | 1781 | — |  |
-| `cullScreen` | 1807 | — |  |
-| `drawModel0` | 1842 | — |  |
-| `drawHover` | 2073 | — | The highlight of the hovered element (drawn in the turned canvas together with the model) |
-| `render` | 2094 | э | (shell 2, views 1) |
-| `loop` | 2306 | э | (shell 1) |
-| `initRender` | 2315 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
-| `installCadShim` | 2319 | э | CAD display (pens, narrow slanted font, no translucent fills) on a 2D context; also used for off-screen sheets (views 2) |
-| `drawCornerDetail` | 2437 | — | Plan detail of rounded outer corners: GKL segment strips (framed) or the sawn corner with mortar (solid walls) |
-| `reportRenderError` | 2476 | — | A failure while drawing the plan is reported once in a while instead of silently leaving the plan half-empty |
-| `afterChange(order 10)` | 2492 | — |  |
+| `drawWallDetail` | 483 | э | The layers of a wall on the plan (hatches, insulation, boards, finishes, studs, zones) inside its outline (commands 1) |
+| `drawZonesSafe` | 610 | — |  |
+| `devTagSpec` | 628 | э | The caption of a device on the plan (the group number of an electrical device, the system of a ventilation terminal) as one descriptor: tex… (electrical 1) |
+| `devTag` | 664 | э | Draws the caption of a device by its descriptor (devTagSpec), in the overlay of the cables (electrical 1) |
+| `drawDev` | 677 | э | (commands 1, electrical 1) |
+| `wireCaption` | 944 | э | The caption of a cable on the plan (the plain view: group, key, cable, length) on its longest segment: text, screen point, angle, font, shi… (electrical 1) |
+| `drawWire` | 971 | э | (commands 1, electrical 1) |
+| `offsetLine` | 1016 | э | (drafting 1, finishes 1, view3d 1, views 1) |
+| `ductBreakClip` | 1040 | — | A lower duct is drawn with a break where a higher one crosses it: the band of the upper duct (its width plus a gap on each side) is clipped… |
+| `ductTop` | 1074 | — | The top of a duct along its run (the highest point of its section) |
+| `segSegX` | 1076 | — |  |
+| `drawDuctHoles` | 1088 | — | Holes in the walls a duct passes (drilled / cut in a block wall, a framed opening in a framed one): the outline of the hole in the wall wit… |
+| `flexPlanPts` | 1130 | — | The route of a flexible duct on the plan: the 3D path rounded like in the model (flexBuild), projected on the plan |
+| `ductVelColor` | 1140 | — | Colour of a duct by the ratio of its velocity to the recommended one (null without a calculation) |
+| `drawDuct` | 1144 | э | (commands 1, hvac 1) |
+| `drawInst` | 1281 | — | Plan drawing of a catalog object (inst): its hull, the model lines from above, the name, the ports |
+| `trackCtx` | 1316 | — | Counts ctx.save()/restore() so that a frame can be put back in order after an element threw in the middle of its drawing |
+| `safeDraw` | 1334 | — | Runs the drawing of one element; an exception skips the element (the canvas state is put back) and is reported once per element |
+| `drawEnt` | 1351 | э | Draws an element on the plan; an element that cannot be drawn is skipped, the frame goes on (building 8, drafting 6, furniture 4, hvac 4, network 3, commands 2, electrical 2, views 2, heating 1, shell 1) |
+| `drawEnt0` | 1355 | — | Draws one element on the plan (the body of drawEnt, without the protection of the frame) |
+| `ghostSeg` | 1402 | э | (drafting 5, commands 2, views 1) |
+| `drawGrid` | 1416 | — | The grid runs along the axes of the screen: its nodes are the world turned by the screen angle about the origin |
+| `drawUCS` | 1473 | — |  |
+| `drawModelLines` | 1514 | — | Lines of a catalogue model (its frame) on the plan: one Path2D on screen, segment by segment for exports |
+| `glyph` | 1545 | — |  |
+| `infLine` | 1634 | э | (drafting 1) |
+| `tip` | 1642 | — |  |
+| `cur` | 1665 | э | (shell 4, view3d 2, commands 1, drafting 1) |
+| `CAD` | 1668 | э | CAD display of the drawing: pens (lineweights by ГОСТ 2.303), LWT on/off, butt caps / mitre joins, no glow and no tinted fills, slanted dra… (drafting 1, io 1) |
+| `cadOn` | 1669 | — |  |
+| `lwtOn` | 1670 | — |  |
+| `lwPx` | 1672 | — | paper lineweight, мм → screen px (model space, like AutoCAD LWDISPLAY: constant on screen) |
+| `cadKeep` | 1711 | э | While a text of a chosen font (built-in or Windows by name) is drawn, the CAD display keeps its font and slant: the owner's choice shows on… (drafting 1, electrical 1) |
+| `renderHooks` | 1716 | э | Sheet mode registers here (blocks/views/sheet-ui): on() — sheet shown; draw() — paper and viewports; ui() — handles (shell 2, views 1) |
+| `renderState` | 1717 | э | (shell 3, io 1) |
+| `planElev` | 1728 | — | The elevation of an element for the plan height filter: its axis / bottom above the floor of its level; null — always shown |
+| `drawModel` | 1739 | э | (views 2, io 1, shell 1) |
+| `entBox` | 1787 | — |  |
+| `cullScreen` | 1813 | — |  |
+| `drawModel0` | 1848 | — |  |
+| `flipMarkOf` | 2084 | — | Where the flip arrows of a selected wall stand (Revit): beside the middle of its outer face (side А), on the outside |
+| `drawFlipMark` | 2098 | — | The flip arrows of a selected wall: two arrowheads across the wall at its outer side (a click flips it, pointer.js) |
+| `flipMarkHit` | 2130 | э | The selected wall whose flip arrows are under the screen point (the only selected element, no command), or null (shell 1) |
+| `drawHover` | 2138 | — | The highlight of the hovered element (drawn in the turned canvas together with the model) |
+| `render` | 2159 | э | (shell 2, views 1) |
+| `loop` | 2371 | э | (shell 1) |
+| `initRender` | 2380 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `installCadShim` | 2384 | э | CAD display (pens, narrow slanted font, no translucent fills) on a 2D context; also used for off-screen sheets (views 2) |
+| `drawCornerDetail` | 2502 | — | Plan detail of rounded outer corners: GKL segment strips (framed) or the sawn corner with mortar (solid walls) |
+| `reportRenderError` | 2541 | — | A failure while drawing the plan is reported once in a while instead of silently leaving the plan half-empty |
+| `afterChange(order 10)` | 2557 | — |  |
 
 ### src/blocks/view2d/snapping.js (364 строк)
 

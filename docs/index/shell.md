@@ -57,7 +57,7 @@ Compact mode of the interface: one button («Компактно» in the first r
 | `defineTools: compact` | 49 | — | Компактный режим интерфейса: скрыть панели и оставить поле · КОМПАКТ |
 | `initCompact` | 64 | в | Wires the button and the key F4; restores the remembered mode |
 
-### src/ui/command-line.js (281 строк)
+### src/ui/command-line.js (327 строк)
 
 Command line: log, prompt, input parsing, history
 
@@ -65,40 +65,40 @@ Command line: log, prompt, input parsing, history
 |---|---|---|---|
 | `safeThumb` | 28 | в | A thumbnail read from a catalogue file: only a PNG/JPEG/WebP data URL is allowed |
 | `promptText` | 30 | в |  |
-| `renderCmdBar` | 39 | — | Buttons of the running command (cmd.bar(): [{n, on, a, t}]) over the drawing — modes like fill / contour |
-| `refreshPrompt` | 70 | э | (building 1, commands 1, finishes 1, view2d 1) |
-| `normIn` | 89 | — |  |
-| `parseNum` | 90 | в |  |
-| `parsePoint` | 101 | — | Parses a point typed in the command line; a point beyond ±10 km (or not a finite number) is refused with a message |
-| `parsePoint0` | 110 | — | Parses a point typed in the command line («x,y», «@dx,dy», «@длина<угол») without the range check |
-| `applyOverride` | 130 | в |  |
-| `recall` | 147 | в |  |
-| `commandLineState` | 149 | в | Mutable state of this module that other modules read or change |
-| `submit` | 152 | в |  |
-| `initCommandLine` | 224 | в | Wires this module to the page (DOM events, initial UI state) |
-| `uiHooks.log` | 235 | — | → log |
-| `cmdDialog` | 242 | в | The command line of a phone is not on the screen: it opens as a dialog («Командная строка…» of the burger and of «⋮», the ⌨ of the bottom p… |
-| `initCmdDialog` | 255 | в | Builds the header (title, ✕) and the backdrop of the command-line dialog; shown by the CSS of the phone only |
+| `renderCmdBar` | 44 | — | The bar of the running command over the drawing (cmd.bar()) — modes like fill / contour and the Options Bar of the wall command |
+| `refreshPrompt` | 116 | э | (building 1, commands 1, finishes 1, view2d 1) |
+| `normIn` | 135 | — |  |
+| `parseNum` | 136 | в |  |
+| `parsePoint` | 147 | — | Parses a point typed in the command line; a point beyond ±10 km (or not a finite number) is refused with a message |
+| `parsePoint0` | 156 | — | Parses a point typed in the command line («x,y», «@dx,dy», «@длина<угол») without the range check |
+| `applyOverride` | 176 | в |  |
+| `recall` | 193 | в |  |
+| `commandLineState` | 195 | в | Mutable state of this module that other modules read or change |
+| `submit` | 198 | в |  |
+| `initCommandLine` | 270 | в | Wires this module to the page (DOM events, initial UI state) |
+| `uiHooks.log` | 281 | — | → log |
+| `cmdDialog` | 288 | в | The command line of a phone is not on the screen: it opens as a dialog («Командная строка…» of the burger and of «⋮», the ⌨ of the bottom p… |
+| `initCmdDialog` | 301 | в | Builds the header (title, ✕) and the backdrop of the command-line dialog; shown by the CSS of the phone only |
 
-### src/ui/context-menu.js (260 строк)
+### src/ui/context-menu.js (262 строк)
 
 Context menu and clipboard (copy/paste/duplicate/select similar)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `isHostedT` | 25 | — |  |
-| `clipHas` | 27 | в | True when the program clipboard has something: the model's or the sheets' |
-| `clipSelN` | 30 | в | The number of things Ctrl+C can take now: the selected elements of the model, or of the paper of a sheet (the item and its annotations) |
-| `clipCopy` | 32 | в | Copies (cut: cuts) the selection into the program clipboard: on the paper of a sheet the sheet's items, in the model the elements |
-| `clipPaste` | 56 | в | Pastes the program clipboard; `at` — the point of the pasting; `here` — the point is set by a menu (on a sheet: paste at once, without wait… |
-| `dupSel` | 95 | в |  |
-| `selectSimilar` | 101 | в |  |
-| `cmdOptions` | 123 | — |  |
-| `sendInput` | 132 | в |  |
-| `showCtx` | 137 | э | (view3d 1) |
-| `CTX` | 248 | в |  |
-| `cmdTitle` | 249 | — |  |
-| `initContextMenu` | 256 | в | Wires this module to the page (DOM events, initial UI state) |
+| `isHostedT` | 26 | — |  |
+| `clipHas` | 28 | в | True when the program clipboard has something: the model's or the sheets' |
+| `clipSelN` | 31 | в | The number of things Ctrl+C can take now: the selected elements of the model, or of the paper of a sheet (the item and its annotations) |
+| `clipCopy` | 33 | в | Copies (cut: cuts) the selection into the program clipboard: on the paper of a sheet the sheet's items, in the model the elements |
+| `clipPaste` | 57 | в | Pastes the program clipboard; `at` — the point of the pasting; `here` — the point is set by a menu (on a sheet: paste at once, without wait… |
+| `dupSel` | 96 | в |  |
+| `selectSimilar` | 102 | в |  |
+| `cmdOptions` | 124 | — |  |
+| `sendInput` | 133 | в |  |
+| `showCtx` | 138 | э | (view3d 1) |
+| `CTX` | 250 | в |  |
+| `cmdTitle` | 251 | — |  |
+| `initContextMenu` | 258 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/forms.js (118 строк)
 
@@ -194,15 +194,15 @@ Small movements of the frame (docs/UI-LAYOUT.md, «Движение и мате�
 | `initBusy` | 100 | — | While the field is being panned, zoomed or rotated (a pressed button on the stage, the wheel) the html element carries the class `k-busy` (… |
 | `initMotion` | 127 | в | Starts the small movements of the frame (call once at start) |
 
-### src/ui/keyboard.js (236 строк)
+### src/ui/keyboard.js (260 строк)
 
 Keyboard shortcuts and mode toggles
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `toggleMode` | 42 | в |  |
-| `escape` | 51 | в |  |
-| `initKeyboard` | 73 | в | Wires this module to the page (DOM events, initial UI state) |
+| `toggleMode` | 43 | в |  |
+| `escape` | 52 | в |  |
+| `initKeyboard` | 81 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/layer-switch.js (311 строк)
 
@@ -288,7 +288,7 @@ Frame of the application window (docs/UI-LAYOUT.md): the burger and the header c
 | `syncSideTog` | 479 | — | Sets the «‹» / «›» button of the right panel to the open or closed state of the panel |
 | `initLayout` | 491 | в | Wires the frame to the page |
 
-### src/ui/menubar.js (781 строк)
+### src/ui/menubar.js (782 строк)
 
 Menu bar and small dialogs
 
@@ -298,22 +298,22 @@ Menu bar and small dialogs
 | `clickId` | 52 | — |  |
 | `drawModeItems` | 57 | — | «Настройки → Черчение»: the toggles of the mode strip (grid, step, ortho, angles, snap, tracking, …) as menu items |
 | `MENUS` | 76 | в |  |
-| `insertMenu` | 397 | — |  |
-| `fileAct` | 438 | — |  |
-| `menubarState` | 443 | в | Mutable state of this module that other modules read or change |
-| `syncBurger` | 447 | в | Sets the state of the burger button: «open» while its menu (or the phone drawer) is open; the CSS turns the burger into the logo |
-| `renderMbar` | 456 | в |  |
-| `isPhoneForm` | 467 | — | Форма «телефон»: безопасно и вне браузера (тесты без DOM) |
-| `mbarFit` | 473 | — | The menu bar never runs under its neighbours: the items that do not fit hide behind the «⋮» button (mbarMore lists them) |
-| `mbarMore` | 492 | — | The menus hidden by mbarFit, as a list under the «⋮» button; a press opens that menu under the same button |
-| `openMenu` | 513 | в | Opens the drop-down of a menu bar item under its button, or under another anchor (the burger opens «Файл») |
-| `hideMbmenu` | 550 | в | Hides the list of the menu bar: it shrinks into the circle it grew from (ui/reveal.js); with no motion it hides at once |
-| `closeMenu` | 564 | — |  |
-| `miniDlg` | 571 | — | A simple window with an HTML body, on the common frame (openWindow); w is an old width in px, mapped to a size class |
-| `openUI` | 574 | — |  |
-| `openHelp` | 690 | в | The window «Горячие клавиши и команды» (a table of the commands and their aliases) |
-| `openAbout` | 712 | — |  |
-| `initMenubar` | 725 | в | Wires this module to the page (DOM events, initial UI state) |
+| `insertMenu` | 398 | — |  |
+| `fileAct` | 439 | — |  |
+| `menubarState` | 444 | в | Mutable state of this module that other modules read or change |
+| `syncBurger` | 448 | в | Sets the state of the burger button: «open» while its menu (or the phone drawer) is open; the CSS turns the burger into the logo |
+| `renderMbar` | 457 | в |  |
+| `isPhoneForm` | 468 | — | Форма «телефон»: безопасно и вне браузера (тесты без DOM) |
+| `mbarFit` | 474 | — | The menu bar never runs under its neighbours: the items that do not fit hide behind the «⋮» button (mbarMore lists them) |
+| `mbarMore` | 493 | — | The menus hidden by mbarFit, as a list under the «⋮» button; a press opens that menu under the same button |
+| `openMenu` | 514 | в | Opens the drop-down of a menu bar item under its button, or under another anchor (the burger opens «Файл») |
+| `hideMbmenu` | 551 | в | Hides the list of the menu bar: it shrinks into the circle it grew from (ui/reveal.js); with no motion it hides at once |
+| `closeMenu` | 565 | — |  |
+| `miniDlg` | 572 | — | A simple window with an HTML body, on the common frame (openWindow); w is an old width in px, mapped to a size class |
+| `openUI` | 575 | — |  |
+| `openHelp` | 691 | в | The window «Горячие клавиши и команды» (a table of the commands and their aliases) |
+| `openAbout` | 713 | — |  |
+| `initMenubar` | 726 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/match-props.js (443 строк)
 
@@ -394,23 +394,23 @@ The base palette of the project: 120 RAL Classic colours with the nearest NCS an
 | `initPalette` | 279 | в | Wires the palette to every colour field of the page |
 | `palUsed` | 304 | в | Colours used in the project: hex → [elements]; scans the element, its cfg and their nested objects |
 
-### src/ui/pointer.js (533 строк)
+### src/ui/pointer.js (550 строк)
 
 Pointer input on the plan: pan, zoom, pinch, selection, grips
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `evPos` | 58 | — |  |
-| `updateCursor` | 62 | э | (view2d 1) |
-| `zoomPic` | 83 | — | The zoom of the wheel / the pinch: over the selected picture of a sheet it is the zoom of its frame (views/sheet-ui), elsewhere — the zoom… |
-| `up` | 86 | — |  |
-| `touchCancel` | 136 | — |  |
-| `touchDown` | 141 | — |  |
-| `touchMove` | 187 | — |  |
-| `touchUp` | 219 | — | Returns true when the touch is fully handled here |
-| `initPointer` | 269 | в | Wires this module to the page (DOM events, initial UI state) |
-| `primaryDown` | 344 | — | The left button / a tap: a point for the command, a grip, a pick, or the start of a selection box |
-| `initPointerRest` | 407 | — |  |
+| `evPos` | 59 | — |  |
+| `updateCursor` | 63 | э | (view2d 1) |
+| `zoomPic` | 84 | — | The zoom of the wheel / the pinch: over the selected picture of a sheet it is the zoom of its frame (views/sheet-ui), elsewhere — the zoom… |
+| `up` | 87 | — |  |
+| `touchCancel` | 137 | — |  |
+| `touchDown` | 142 | — |  |
+| `touchMove` | 188 | — |  |
+| `touchUp` | 220 | — | Returns true when the touch is fully handled here |
+| `initPointer` | 270 | в | Wires this module to the page (DOM events, initial UI state) |
+| `primaryDown` | 345 | — | The left button / a tap: a point for the command, a grip, a pick, or the start of a selection box |
+| `initPointerRest` | 416 | — |  |
 
 ### src/ui/profiles-dialog.js (589 строк)
 
@@ -813,27 +813,27 @@ The windows of the vault (core/vault.js): the password question at start, the pa
 | `defineTools: vaultlock` | 225 | — | Заблокировать: забыть ключ в памяти до ввода пароля проекта |
 | `defineTools: vault` | 231 | — | Защита паролем: шифрование проекта в браузере и файлов «.kontur» |
 
-### src/ui/wall-types-dialog.js (781 строк)
+### src/ui/wall-types-dialog.js (805 строк)
 
 Wall types dialog
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `wtUsage` | 45 | — |  |
-| `sheetOpts` | 46 | — |  |
-| `openWT` | 52 | э | Opens the wall types window (built on the first call, not at start: the frame code is loaded after the start-up code) and shows the type `i… (building 1, commands 1) |
-| `renderWT` | 58 | — |  |
-| `wtEditor` | 87 | в |  |
-| `drawSection` | 339 | — |  |
-| `wtWindow` | 425 | — | Builds the wall types window once: three creation buttons in the header, the list of types on the left, the editor of the chosen type in th… |
-| `wtNewKnauf` | 450 | — | Adds a Knauf partition type (С112) and selects it |
-| `wtNewCustom` | 468 | — | Adds an empty custom wall (constructor) type and selects it |
-| `wtNewLayers` | 482 | — | Adds a layered wall type (plaster, aerated concrete, plaster) and selects it |
-| `opt` | 502 | — |  |
-| `ctLayerColor` | 506 | — |  |
-| `ctEditorHTML` | 513 | — |  |
-| `ctConsHTML` | 631 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
-| `ctBind` | 662 | — |  |
+| `wtUsage` | 48 | — |  |
+| `sheetOpts` | 49 | — |  |
+| `openWT` | 55 | э | Opens the wall types window (built on the first call, not at start: the frame code is loaded after the start-up code) and shows the type `i… (building 1, commands 1) |
+| `renderWT` | 61 | — |  |
+| `wtEditor` | 90 | в |  |
+| `drawSection` | 359 | — |  |
+| `wtWindow` | 445 | — | Builds the wall types window once: three creation buttons in the header, the list of types on the left, the editor of the chosen type in th… |
+| `wtNewKnauf` | 470 | — | Adds a Knauf partition type (С112) and selects it |
+| `wtNewCustom` | 488 | — | Adds an empty custom wall (constructor) type and selects it |
+| `wtNewLayers` | 504 | — | Adds a layered wall type (plaster, aerated concrete, plaster) and selects it |
+| `opt` | 526 | — |  |
+| `ctLayerColor` | 530 | — |  |
+| `ctEditorHTML` | 537 | — |  |
+| `ctConsHTML` | 655 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
+| `ctBind` | 686 | — |  |
 
 ### src/ui/workspaces.js (538 строк)
 

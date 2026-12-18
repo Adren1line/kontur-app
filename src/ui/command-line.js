@@ -15,7 +15,7 @@ import {
   wantsPoint
 } from '../blocks/commands/index.js';
 import { DYN } from '../blocks/drafting/index.js';
-import { esc, log } from '../blocks/uikit/index.js';
+import { esc, escNum, log } from '../blocks/uikit/index.js';
 import { cur, dirty, fromFrame, viewAng } from '../blocks/view2d/index.js';
 import { OSN, OVR, uiHooks } from '../core/document.js';
 import { $, D2R, cin } from '../core/env.js';
@@ -35,7 +35,12 @@ export function promptText() {
     return commandsState.tmp.pts.length ? 'Вторая точка для середины:' : 'Первая точка для середины:';
   return commandsState.cmd.prompt();
 }
-/** Buttons of the running command (cmd.bar(): [{n, on, a, t}]) over the drawing — modes like fill / contour. */
+/**
+ * The bar of the running command over the drawing (cmd.bar()) — modes like fill / contour and the Options Bar of the
+ * wall command. Items: a button { n, on, a(), t }; a list { n, sel: [[value, label]], v, a(value), t }; a check box
+ * { n, chk: true, on, a(checked), t }; a number { n, num: true, v, a(number), t }; a divider { sep: true }.
+ * The bar is redrawn only when its content changed and never while one of its fields has the focus.
+ */
 function renderCmdBar() {
   if (typeof document === 'undefined' || !document.createElement || typeof document.getElementById !== 'function')
     return;
@@ -45,6 +50,12 @@ function renderCmdBar() {
     if (bar) bar.hidden = true;
     return;
   }
+  const its = () => (commandsState.cmd && commandsState.cmd.bar ? commandsState.cmd.bar() : []);
+  const done = () => {
+    refreshPrompt();
+    dirty();
+    cin.focus({ preventScroll: true });
+  };
   if (!bar) {
     const host = document.getElementById('pw') || document.body;
     if (!host || !host.appendChild) return;
@@ -54,18 +65,53 @@ function renderCmdBar() {
     host.appendChild(bar);
     bar.addEventListener('click', ev => {
       const b = ev.target.closest('button');
-      const its = commandsState.cmd && commandsState.cmd.bar ? commandsState.cmd.bar() : [];
-      if (b && its[+b.dataset.i]) {
-        its[+b.dataset.i].a();
-        refreshPrompt();
-        cin.focus({ preventScroll: true });
+      const x = b && its()[+b.dataset.i];
+      if (x && x.a) {
+        x.a();
+        done();
       }
+    });
+    bar.addEventListener('change', ev => {
+      const el = ev.target.closest('[data-i]');
+      const x = el && its()[+el.dataset.i];
+      if (!x || !x.a) return;
+      if (x.chk) x.a(!!el.checked);
+      else if (x.num) {
+        const v = parseNum(el.value);
+        if (v != null) x.a(v);
+      } else if (x.sel) x.a(el.value);
+      done();
+    });
+    bar.addEventListener('keydown', ev => {
+      // Enter in a number field applies it and gives the keys back to the drawing; Esc leaves the field
+      if (ev.key === 'Enter' || ev.key === 'Escape') {
+        ev.stopPropagation();
+        ev.preventDefault();
+        if (ev.key === 'Enter') ev.target.dispatchEvent(new Event('change', { bubbles: true }));
+        cin.focus({ preventScroll: true });
+      } else ev.stopPropagation();
     });
   }
   bar.hidden = false;
-  bar.innerHTML = items
-    .map((x, i) => `<button data-i="${i}" class="${x.on ? 'on' : ''}" title="${esc(x.t || '')}">${esc(x.n)}</button>`)
+  const html = items
+    .map((x, i) => {
+      const tt = x.t || '';
+      if (x.sep) return '<span class="cbsep"></span>';
+      if (x.sel)
+        return `<label class="cbf" title="${esc(tt)}">${esc(x.n)}<select data-i="${escNum(i)}">${x.sel.map(([v, l]) => `<option value="${esc(v)}" ${v === x.v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+      if (x.chk)
+        return `<label class="cbf" title="${esc(tt)}"><input type="checkbox" data-i="${escNum(i)}" ${x.on ? 'checked' : ''}>${esc(x.n)}</label>`;
+      if (x.num)
+        return `<label class="cbf" title="${esc(tt)}">${esc(x.n)}<input type="text" inputmode="decimal" size="5" data-i="${escNum(i)}" value="${esc(String(x.v))}"></label>`;
+      return `<button data-i="${escNum(i)}" class="${x.on ? 'on' : ''}" title="${esc(tt)}">${esc(x.n)}</button>`;
+    })
     .join('');
+  const ae = document.activeElement;
+  if (ae && bar.contains && bar.contains(ae) && ae.tagName !== 'BUTTON') return;
+  if (bar._html !== html) {
+    bar._html = html;
+    bar.innerHTML = html;
+  }
 }
 export function refreshPrompt() {
   renderCmdBar();

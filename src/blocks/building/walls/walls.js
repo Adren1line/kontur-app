@@ -7,14 +7,16 @@ import { migrate } from '../../../app/migrate.js';
 import { S, documentState, view } from '../../../core/document.js';
 import { TAU, ctx } from '../../../core/env.js';
 import { P, add, clamp, dist, dot, len, mid, mul, segPt, sub, triPolyXY } from '../../../core/geom.js';
-import { afterAdd } from '../../../core/history.js';
+import { afterAdd, changed, pushUndo } from '../../../core/history.js';
 import { MB } from '../../../core/mesh.js';
+import { query } from '../../../core/query.js';
 import { surfDesc } from '../../../core/surface.js';
 import { XT } from '../../../core/xt.js';
 import { panelLayout } from '../../electrical/index.js';
 import { zoneCalc, zoneRects } from '../../finishes/index.js';
 import { hygGeo, instGeo, mixerGeo, shsGeo, vtOf } from '../../plumbing/index.js';
 import { devF } from '../../routing/index.js';
+import { log } from '../../uikit/index.js';
 import { pathPoly } from '../../view2d/index.js';
 import { meshGroup } from '../../view3d/index.js';
 import { BRK } from '../build-catalog.js';
@@ -32,7 +34,7 @@ import {
   wallCornerFrame,
   wallCornerMods
 } from './wall-corners.js';
-import { KN, SHEETS, computeType, isFramedType, typeOf } from './wall-types.js';
+import { KN, SHEETS, computeType, isFramedType, syncTypeNames, typeOf } from './wall-types.js';
 
 /* BIM element geometry */
 let wcache = new Map(),
@@ -74,7 +76,29 @@ export const JMODES = {
   through: 'Насквозь — эта стена проходит',
   none: 'Не соединять'
 };
-export const WLOC = { c: 'Ось', fa: 'Сторона А', fb: 'Сторона Б' };
+/**
+ * The location line of a wall — the six of Revit (Location Line), Russian names of Revit. The side А (the first layer,
+ * on the left of a → b) is the outer one («наружная»), Б — the inner one; the core («несущий слой») is the masonry /
+ * concrete / frame layers without plaster, boards, air and insulation (coreRangeT). Stored in the wall (`e.loc`); the
+ * offset of the line from the axis is kept in `e.ro`, and syncWalls keeps the line in place when the build-up changes.
+ */
+export const WLOC = {
+  c: 'Осевая линия стены',
+  core: 'Осевая линия несущего слоя',
+  fa: 'Чистовая поверхность: наружная',
+  fb: 'Чистовая поверхность: внутренняя',
+  ka: 'Поверхность несущего слоя: наружная',
+  kb: 'Поверхность несущего слоя: внутренняя'
+};
+/** Short names of the location lines for the narrow places (the bar of the wall command, the prompt). */
+export const WLOC_SHORT = {
+  c: 'Ось стены',
+  core: 'Ось несущего слоя',
+  fa: 'Чистовая: наружная',
+  fb: 'Чистовая: внутренняя',
+  ka: 'Несущий слой: наружная',
+  kb: 'Несущий слой: внутренняя'
+};
 export const RFK = {
   wood: 'Брус в стойке ПС',
   ua: 'Профиль ПУ (металл 2 мм)',
@@ -91,7 +115,10 @@ function coreRangeT(t, th) {
     y -= l.th;
     return r;
   });
-  let c = L.filter(r => r.l.frame || !['plas', 'gkl', 'air'].includes(r.l.cls));
+  // the core: masonry, concrete, frames; insulation outside a frame is not the core (the outer wall: the core face is
+  // the face of the aerated concrete under the insulation, as the core of Revit)
+  let c = L.filter(r => r.l.frame || !['plas', 'gkl', 'air', 'ins'].includes(r.l.cls));
+  if (!c.length) c = L.filter(r => r.l.frame || !['plas', 'gkl', 'air'].includes(r.l.cls));
   if (!c.length) c = L.filter(r => r.l.cls !== 'plas');
   if (!c.length) return { y0: -th / 2, y1: th / 2 };
   return { y0: Math.min(...c.map(r => r.y0)), y1: Math.max(...c.map(r => r.y1)) };
@@ -462,8 +489,77 @@ export function wallInfo(w, ghost) {
   return r;
 }
 
+/* ---------- flipping a wall (the arrows of Revit, the space bar) ---------- */
+/**
+ * Flips a wall round its location line, as Revit does: the outer side (А) goes to the other side of the line, the
+ * line itself stays. The ends swap (a ↔ b), the offset of the line `ro` changes sign so that syncWalls moves the axis
+ * by twice the offset and keeps the joints; the finishes of the sides (fa ↔ fb) and the joints of the ends
+ * (ja ↔ jb) swap, the finish zones of the faces keep their places in the room; the elements on the wall (doors,
+ * windows, openings, niches, wall devices) are told by the hook XT[type].hostFlip and stay where they are in the room.
+ * Does not call syncWalls (flipWalls does, once for all).
+ * @param {object} w the wall
+ */
+function flipWall(w) {
+  if (!w || w.type !== 'wall' || !w.a || !w.b) return;
+  const A = arcOf(w);
+  const L = A ? A.L : dist(w.a, w.b);
+  const ro = w.ro ?? locOffT(typeOf(w), w.loc || 'c', w.th);
+  [w.a, w.b] = [w.b, w.a];
+  if (w.arc) w.arc = -w.arc;
+  // the line was at axis + n·ro; with the normal reversed the same line is at −ro: syncWalls moves the axis to it
+  w.ro = -ro;
+  [w.fa, w.fb] = [w.fb, w.fa];
+  const ja = w.ja,
+    jb = w.jb;
+  if (jb === undefined) delete w.ja;
+  else w.ja = jb;
+  if (ja === undefined) delete w.jb;
+  else w.jb = ja;
+  for (const z of w.zones || []) {
+    z.side = -(z.side || 1);
+    if (z.x0 != null && z.x1 != null) [z.x0, z.x1] = [Math.round(L - z.x1), Math.round(L - z.x0)];
+  }
+  for (const o of S.ents) {
+    if (o.host !== w.id || o === w) continue;
+    const X = XT[o.type];
+    if (X && X.hostFlip) X.hostFlip(o, w, L);
+  }
+}
+/**
+ * Flips the walls of the list (flipWall each) and puts them on their location lines (syncWalls). No undo step:
+ * the caller makes it.
+ * @param {object[]} ws walls (other elements are skipped)
+ * @returns {number} the number of flipped walls
+ */
+function flipWalls(ws) {
+  let n = 0;
+  for (const w of ws || [])
+    if (w && w.type === 'wall') {
+      flipWall(w);
+      n++;
+    }
+  if (n) syncWalls();
+  return n;
+}
+
+/**
+ * Flips the selected walls round their location lines (flipWalls: Revit — the arrows of a selected wall, the space bar
+ * with walls selected), one undo step.
+ * @param {object[]} [ws] the walls (default: the selected ones)
+ * @returns {number} the number of flipped walls
+ */
+export function flipSelWalls(ws) {
+  ws = ws || query('wall', e => S.sel.has(e.id));
+  if (!ws.length) return 0;
+  pushUndo();
+  const n = flipWalls(ws);
+  changed();
+  log(n === 1 ? 'Стена перевёрнута: наружная сторона на другой стороне линии привязки' : `Перевёрнуто стен: ${n}`);
+  return n;
+}
 /* ---------- keeping the location line when thickness changes ---------- */
 export function syncWalls() {
+  syncTypeNames();
   const ws = S.ents.filter(e => e.type === 'wall');
   const moves = new Map();
   for (const e of ws) {

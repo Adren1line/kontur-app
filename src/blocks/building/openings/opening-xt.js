@@ -34,6 +34,12 @@ import { defWinCfg } from './windows.js';
 /** Hooks shared by a door and a window: the opening in the wall. */
 const hostedOpening = {
   hosted: true,
+  /** The wall was flipped (flipWall): the opening keeps its place, its swing and its hinges in the room (Revit: doors and windows do not flip with the wall). */
+  hostFlip: (e, w, L) => {
+    if (e.t != null) e.t = L - e.t;
+    e.flip = !e.flip;
+    if (e.type === 'door' || e.hand !== undefined) e.hand = !e.hand;
+  },
   zLim: (e, k) => openingZLim(e, k),
   prims: e => {
     const I = opInfo(e);

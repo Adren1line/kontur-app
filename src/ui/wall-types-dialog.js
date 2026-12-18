@@ -13,10 +13,12 @@ import {
   RFLIM,
   SHEETS,
   SND_SRC,
+  WALL_PRESETS,
   boardsAll,
   computeType,
   curWtSet,
   findOrMakeType,
+  flipSelWalls,
   insAll,
   knName,
   knaufToCustom,
@@ -26,6 +28,7 @@ import {
   setCurWt,
   syncWalls,
   tcache,
+  wallBtnSet,
   wtypesPush,
   wtypesSet
 } from '../blocks/building/index.js';
@@ -91,7 +94,9 @@ export function wtEditor(el, t, mode) {
     i = ct.info,
     used = wtUsage(t.id),
     nsel = query('wall', null, selEnts()).length;
-  let h = `<div class="form"><label style="grid-column:1/-1">Название<input id="wtName" value="${esc(t.name)}"></label>`;
+  // the button of the wall command this type stands behind (S.x.wbtn, or the type of the base set)
+  const btnOf = WALL_PRESETS.find(p => ((S.x.wbtn || {})[p.k] || p.wt) === t.id);
+  let h = `<div class="form"><label style="grid-column:1/-1">Название<input id="wtName" value="${esc(t.name)}"></label><label title="Название собирается из полной толщины и состава и меняется вместе с составом"><input type="checkbox" id="wtAutoName" ${t.auto === true ? 'checked' : ''}> Название по толщине и составу</label>${side ? '' : `<label title="Какой тип рисует кнопка в панели команды СТЕНА">Кнопка команды СТЕНА<select id="wtBtn"><option value="">—</option>${WALL_PRESETS.map(p => `<option value="${esc(p.k)}" ${btnOf === p ? 'selected' : ''}>${esc(p.n)}</option>`).join('')}</select></label>`}`;
   if (t.kind === 'knauf') {
     const sd = KN[t.sys];
     h += `<label style="grid-column:1/-1">Система<select data-w="sys">${Object.keys(KN)
@@ -164,7 +169,7 @@ export function wtEditor(el, t, mode) {
   }
   h += `<div class="hint">${t.kind === 'custom' ? 'Конструктор: слои от стороны А к стороне Б — листы (любой материал и толщина), каркасы (профиль, шаг, крепление, утеплитель внутри), утеплитель, зазоры, кладка и штукатурка. Раскладка листов, каркас, проёмы, усиления и спецификация считаются по этому составу. Макс. высота — ориентир по каталогу профиля с поправкой на шаг и число листов.' : t.kind === 'knauf' ? 'Данные: технические листы КНАУФ (С11, 2025) и техкарта С111. Предельные высоты — для шага 600 мм и обычных требований; при шаге 400/300 допустимая высота больше. Значения с пометкой «ориентир.» сверяйте с актуальным техлистом. Rw зависит от плотности минваты, EI — от типа листа (ГКЛО/ГКЛВО с обеих сторон).' : 'Тип задаёт состав стены. Изменения сразу применяются ко всем стенам этого типа.'}</div>`;
   if (side)
-    h += `<p class="hint" style="margin:4px 0">Это параметры <b>типа</b>: изменения применяются ко всем стенам этого типа (${used} шт.). Чтобы поменять только выбранные стены — «Отдельный тип для выбранных».</p><div class="btnrow"><button class="btn" id="wtSideDup">Отдельный тип для выбранных</button><button class="btn" id="wtSideFlip" title="Сторона А ↔ Б: например, чтобы зазор нароста смотрел на несущую стену">Поменять стороны А↔Б</button><button class="btn" id="wtSideUse">${t.id === S.curWt ? 'Рисую этим типом ✓' : 'Рисовать этим типом'}</button><button class="btn" id="wtSideOpen">Все типы стен…</button></div>`;
+    h += `<p class="hint" style="margin:4px 0">Это параметры <b>типа</b>: изменения применяются ко всем стенам этого типа (${used} шт.). Чтобы поменять только выбранные стены — «Отдельный тип для выбранных».</p><div class="btnrow"><button class="btn" id="wtSideDup">Отдельный тип для выбранных</button><button class="btn" id="wtSideFlip" title="Перевернуть выбранные стены вокруг линии привязки (как в Revit; пробел): сторона А (наружная) ↔ Б — например, чтобы зазор нароста смотрел на несущую стену">Перевернуть (А ↔ Б)</button><button class="btn" id="wtSideUse">${t.id === S.curWt ? 'Рисую этим типом ✓' : 'Рисовать этим типом'}</button><button class="btn" id="wtSideOpen">Все типы стен…</button></div>`;
   else
     h += `<div class="btnrow">${t.kind !== 'custom' ? '<button class="btn" id="wtToC">Открыть в конструкторе (копия)</button>' : ''}<button class="btn pri" id="wtUse">${t.id === S.curWt ? 'Рисую этим типом ✓' : 'Рисовать этим типом'}</button><button class="btn" id="wtApply" ${nsel ? '' : 'disabled'}>Применить к выбранным стенам (${nsel})</button><button class="btn" id="wtDup">Дублировать</button><button class="btn" id="wtDel" ${used || S.wtypes.length < 2 ? 'disabled title="Тип используется"' : ''}>Удалить</button></div>`;
   el.innerHTML = h;
@@ -198,6 +203,28 @@ export function wtEditor(el, t, mode) {
         commit();
       })
   );
+  const anI = el.querySelector('#wtAutoName');
+  if (anI)
+    anI.onchange = () => {
+      pushUndo();
+      t.auto = anI.checked;
+      syncWalls();
+      changed();
+      rer();
+    };
+  const btI = el.querySelector('#wtBtn');
+  if (btI)
+    btI.onchange = () => {
+      pushUndo();
+      // the type leaves the button it stood behind (that button gets the type of the base set back)
+      for (const p of WALL_PRESETS) if ((S.x.wbtn || {})[p.k] === t.id) wallBtnSet(p.k, '');
+      if (btI.value) wallBtnSet(btI.value, t.id === WALL_PRESETS.find(p => p.k === btI.value).wt ? '' : t.id);
+      changed();
+      rer();
+      log(
+        btI.value ? `Кнопка «${WALL_PRESETS.find(p => p.k === btI.value).n}» рисует «${t.name}»` : 'Тип снят с кнопки'
+      );
+    };
   const nmI = el.querySelector('#wtName');
   nmI.onchange = () => {
     pushUndo();
@@ -317,15 +344,8 @@ export function wtEditor(el, t, mode) {
       log('Создан отдельный тип для выбранных стен');
     };
     q('#wtSideFlip').onclick = () => {
-      pushUndo();
-      for (const w of query('wall', null, selEnts())) {
-        const L = Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y);
-        [w.a, w.b] = [w.b, w.a];
-        for (const o of query(['door', 'window', 'opening'])) if (o.host === w.id && o.t != null) o.t = L - o.t;
-      }
-      syncWalls();
-      changed();
-      log('Стороны стены поменяны местами (А↔Б)');
+      flipSelWalls(query('wall', null, selEnts()));
+      updateProps();
     };
     q('#wtSideUse').onclick = () => {
       setCurWt(t.id, true);
@@ -402,8 +422,8 @@ function drawSection(t, ct, cv_) {
   g.strokeRect(x0 + 0.5, top + 0.5, x1 - x0, bot - top);
   g.font = '11px "IBM Plex Sans", sans-serif';
   g.fillStyle = '#8b939d';
-  g.fillText('А', x0 + 2, top - 3);
-  g.fillText('Б', x0 + 2, bot + 11);
+  g.fillText('А — наружная', x0 + 2, top - 3);
+  g.fillText('Б — внутренняя', x0 + 2, bot + 11);
   const n = lab.length,
     gap = (bot - top) / Math.max(1, n);
   g.font = '12px "IBM Plex Sans", sans-serif';
@@ -470,10 +490,12 @@ function wtNewCustom() {
   const t = {
     id: 'wt_' + Date.now().toString(36),
     name: 'Своя стена',
+    auto: true,
     kind: 'custom',
     layers: JSON.parse(JSON.stringify(CTPL.part1.layers))
   };
   wtypesPush(t);
+  syncWalls();
   wtSel = t.id;
   changed();
   renderWT();
@@ -484,6 +506,7 @@ function wtNewLayers() {
   const t = {
     id: 'wt_' + Date.now().toString(36),
     name: 'Новая стена',
+    auto: true,
     kind: 'layers',
     layers: [
       { m: 'Штукатурка гипсовая', th: 10 },
@@ -492,6 +515,7 @@ function wtNewLayers() {
     ]
   };
   wtypesPush(t);
+  syncWalls();
   wtSel = t.id;
   changed();
   renderWT();

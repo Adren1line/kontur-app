@@ -3,7 +3,7 @@
  *
  * Pointer input on the plan: pan, zoom, pinch, selection, grips.
  */
-import { setCurWt } from '../blocks/building/index.js';
+import { flipSelWalls, setCurWt } from '../blocks/building/index.js';
 import {
   commandsState,
   deliverPoint,
@@ -21,6 +21,7 @@ import {
   cur,
   dirty,
   finishBox,
+  flipMarkHit,
   hitGrip,
   panBy,
   panFrom,
@@ -362,6 +363,14 @@ function primaryDown(e, sx, sy) {
       return;
     }
     if (!commandsState.cmd) {
+      // the flip arrows of a selected wall (Revit): a click flips it round its location line
+      const fw = flipMarkHit(sx, sy);
+      if (fw) {
+        flipSelWalls([fw]);
+        updateProps();
+        dirty();
+        return;
+      }
       const g = hitGrip(sx, sy);
       // Ctrl + click on a vertex: remove it
       // Ctrl + click on the middle of a segment: a vertex there
@@ -488,6 +497,14 @@ function initPointerRest() {
       setCurWt(a.slice(3));
       refreshPrompt();
       updateProps();
+    } else if (a.startsWith('wpre:')) {
+      if (commandsState.cmd && commandsState.cmd.usePreset) commandsState.cmd.usePreset(a.slice(5));
+      refreshPrompt();
+      updateProps();
+    } else if (a === 'wflipsel') flipSelWalls();
+    else if (a === 'wflip') {
+      if (commandsState.cmd && commandsState.cmd.flip) commandsState.cmd.flip();
+      refreshPrompt();
     } else if (a.startsWith('opt:')) sendInput(a.slice(4));
     else if (a === 'snap') showSnapMenu(e.clientX, e.clientY);
     else if (a === 'vdel' || a === 'vadd' || a === 'vmove' || a === 'vadde' || a === 'vsegm') {

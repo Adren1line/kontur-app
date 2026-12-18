@@ -160,7 +160,7 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `undoSame` | 179 | э | True when a step equals the current document (shell 2) |
 | `undoPrune` | 187 | — | Drops pooled strings no step refers to any more (cheap: runs when the pool has grown well past the steps) |
 | `dropBadEnts` | 201 | э | Removes the elements that are not fit to live in the document (NaN, beyond ±10 km) after an import or the agent; they go to the quarantine… (io 1) |
-| `pushUndo` | 214 | э | (shell 16, building 12, views 11, hvac 8, furniture 7, plumbing 7, drafting 6, electrical 6, finishes 4, io 3, agent 2, commands 1, heating 1, routing 1, spec 1, uikit 1, view3d 1) |
+| `pushUndo` | 214 | э | (shell 16, building 13, views 11, hvac 8, furniture 7, plumbing 7, drafting 6, electrical 6, finishes 4, io 3, agent 2, commands 1, heating 1, routing 1, spec 1, uikit 1, view3d 1) |
 | `undo` | 221 | э | (shell 6, commands 1, drafting 1, plumbing 1) |
 | `redo` | 231 | э | (shell 4, commands 1, plumbing 1) |
 | `fileUnsaved` | 244 | э | True while there are changes that are not saved to a file (a .kontur / JSON, opened from a file, or a new empty project counts as saved) (io 1, shell 1) |
@@ -173,7 +173,7 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `flushSave` | 325 | — | Writes the project at once (the autosave timer is skipped); true when it is stored |
 | `save` | 377 | э | (shell 5, finishes 1, view3d 1, views 1) |
 | `savePending` | 382 | — | True while an autosave is waiting for its timer (a change was made less than 400 ms ago) |
-| `changed` | 395 | э | (shell 16, building 13, views 12, hvac 8, plumbing 8, drafting 7, furniture 6, electrical 5, finishes 4, io 3, agent 2, commands 2, heating 1, spec 1, uikit 1, view3d 1) |
+| `changed` | 395 | э | (shell 16, building 14, views 12, hvac 8, plumbing 8, drafting 7, furniture 6, electrical 5, finishes 4, io 3, agent 2, commands 2, heating 1, spec 1, uikit 1, view3d 1) |
 | `tx` | 428 | э | (network 3, drafting 2) |
 | `addEnt` | 498 | э | (building 8, drafting 6, hvac 6, furniture 5, finishes 4, commands 2, electrical 2, views 2, heating 1, plumbing 1, shell 1) |
 | `eraseIds` | 515 | э | (agent 1, commands 1, hvac 1) |
@@ -222,18 +222,18 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `matcher` | 13 | — |  |
-| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, electrical 7, finishes 7, plumbing 7, building 6, network 6, furniture 5, shell 5, views 5, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, samples 1, spec 1, view3d 1) |
+| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, building 7, electrical 7, finishes 7, plumbing 7, network 6, shell 6, furniture 5, views 5, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, samples 1, spec 1, view3d 1) |
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (building 1, electrical 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 
-### src/core/xt.js (178 строк)
+### src/core/xt.js (179 строк)
 
 XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT` | 117 | э | (building 21, electrical 11, shell 9, finishes 7, drafting 6, furniture 6, hvac 6, views 6, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, routing 1, spec 1, uikit 1) |
-| `TN` | 119 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 6, network 3, building 2, electrical 2, views 1) |
-| `defaultX` | 149 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
-| `NV` | 165 | э | (shell 4, electrical 3, view2d 2, view3d 2, views 2, heating 1, io 1, plumbing 1) |
-| `NVN` | 169 | э | (shell 1) |
+| `XT` | 118 | э | (building 21, electrical 11, shell 9, finishes 7, drafting 6, furniture 6, hvac 6, views 6, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, routing 1, spec 1, uikit 1) |
+| `TN` | 120 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 6, network 3, building 2, electrical 2, views 1) |
+| `defaultX` | 150 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
+| `NV` | 166 | э | (shell 4, electrical 3, view2d 2, view3d 2, views 2, heating 1, io 1, plumbing 1) |
+| `NVN` | 170 | э | (shell 1) |

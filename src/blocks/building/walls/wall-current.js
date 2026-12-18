@@ -33,8 +33,13 @@ function lastWt() {
     return null;
   }
 }
-/** Quick list of wall types at a screen point (the [Тип] option of the wall command). */
-export function wtQuickMenu(x, y) {
+/**
+ * Quick list of wall types at a screen point (the [Тип] option of the wall command, «Другой тип…» of its bar).
+ * @param {number} x screen x
+ * @param {number} y screen y
+ * @param {boolean} [below] the list opens down from the point (the bar over the plan); otherwise up from it
+ */
+export function wtQuickMenu(x, y, below) {
   const m = $('#flymenu');
   if (!m) return openWT(S.curWt);
   m.classList.remove('grpm');
@@ -54,7 +59,7 @@ export function wtQuickMenu(x, y) {
   };
   hideMenus();
   m.hidden = false;
-  placePop(m, x, y - m.offsetHeight - 8);
+  placePop(m, x, below ? y : y - m.offsetHeight - 8);
 }
 uiHooks.lastWt = lastWt;
 // a fresh project (nothing restored): the remembered type

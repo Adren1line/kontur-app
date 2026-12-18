@@ -70,9 +70,9 @@
 | io | 2 | 1 / 1 | мимо depends |
 | routing | 2 | 1 / 12 | мимо depends |
 | uikit | 2 | 2 / 3 | ок |
-| view2d | 2 | 2 / 22 | мимо depends |
+| view2d | 2 | 2 / 23 | мимо depends |
 | view3d | 2 | 2 / 10 | мимо depends |
-| building | 3a | 2 / 47 | мимо depends, выше слоем |
+| building | 3a | 2 / 51 | мимо depends, выше слоем |
 | drafting | 3a | 1 / 5 | мимо depends, выше слоем |
 | electrical | 3b | 1 / 10 | мимо depends, выше слоем |
 | finishes | 3b | 2 / 4 | мимо depends, выше слоем |
@@ -86,11 +86,11 @@
 
 | Вид | Что | Исходящие | Входящие |
 |---|---|---|---|
-| depends | импорт мимо depends | 19 / 147 | 11 / 29 |
-| layer | импорт из более высокого слоя | 12 / 101 | — |
+| depends | импорт мимо depends | 19 / 152 | 11 / 29 |
+| layer | импорт из более высокого слоя | 12 / 105 | — |
 | state | запись в чужой ключ S | 2 / 4 | — |
 | type | проверка чужого типа | 16 / 29 | — |
-| cycle | обратные рёбра циклов | 13 / 102 | 10 / 28 |
+| cycle | обратные рёбра циклов | 13 / 106 | 10 / 28 |
 
 ## События
 
@@ -102,12 +102,12 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/commands/commands.js` | 2032 | Command engine: the command table CMDS of the core tools, command start/finish, point input, core commands (line, rect, wall, device, wire, duct, opening, slab… |
+| `src/blocks/commands/commands.js` | 2241 | Command engine: the command table CMDS of the core tools, command start/finish, point input, core commands (line, rect, wall, device, wire, duct, opening, slab… |
 | `src/blocks/commands/element-commands.js` | 1592 | Commands that create BIM elements: ceilings, columns, beams, GKL bodies, reinforcement, loads, pipes, fixtures, trims, notes, sections, nodes; 3D picking helpe… |
 | `src/blocks/commands/index.js` | 27 | Публичный API блока commands; генерируется tools/imports.js — не править вручную |
 | `src/blocks/commands/tools.js` | 34 | Tool catalog API: defineTools() registers command, icon, tooltip, help and flyout of a tool in one place |
 
-Итого: 4 модулей, 3685 строк.
+Итого: 4 модулей, 3894 строк.
 <!-- auto:end -->
 
 ## Инварианты

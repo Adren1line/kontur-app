@@ -3,6 +3,7 @@
  *
  * Keyboard shortcuts and mode toggles.
  */
+import { flipSelWalls } from '../blocks/building/index.js';
 import {
   closeFloatWindow,
   cmdContinues,
@@ -59,6 +60,13 @@ export function escape() {
     commandsState.ovr = null;
     refreshPrompt();
   } else if (commandsState.cmd) {
+    // a command may take the first Esc itself (the wall command: the end of the chain, the command goes on)
+    if (commandsState.cmd.onEsc && commandsState.cmd.onEsc()) {
+      cin.value = '';
+      refreshPrompt();
+      dirty();
+      return;
+    }
     log('*Прервано*');
     endCmd();
   } else {
@@ -211,6 +219,22 @@ export function initKeyboard() {
       cin.value.trim() &&
       !resolveCmd(cin.value) &&
       cmdContinues(cin.value);
+    // the space bar with an empty line: the command may take it (the wall command flips the next segment); with no
+    // command and walls selected it flips them (Revit)
+    if (e.key === ' ' && !spaceInName && !cin.value.trim()) {
+      if (commandsState.cmd && commandsState.cmd.onSpace) {
+        if (commandsState.cmd.onSpace()) {
+          e.preventDefault();
+          refreshPrompt();
+          dirty();
+          return;
+        }
+      } else if (!commandsState.cmd && S.sel.size && flipSelWalls()) {
+        e.preventDefault();
+        dirty();
+        return;
+      }
+    }
     if (
       e.key === 'Enter' ||
       (e.key === ' ' &&

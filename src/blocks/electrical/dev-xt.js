@@ -23,6 +23,7 @@ import { esc, grpOpts, sysOpts } from '../uikit/index.js';
 import { captionBox, devTagSpec, drawDev } from '../view2d/index.js';
 import { buildDev3 } from '../view3d/index.js';
 import { devSetZ, devZEff } from './dev-height.js';
+import { devHostFlip } from './dev-host.js';
 import { blkSpec } from './devices-3d.js';
 import { MODK, blkPanel, onBlockFieldSet } from './devices.js';
 import { jbOfDev, jbSig } from './junction-boxes.js';
@@ -32,6 +33,8 @@ import { DEDICATED } from './wire-colors.js';
 import { allKeys, isLight, isSwitch } from './wiring.js';
 
 XT.dev = {
+  /** The wall was flipped (flipWall): a wall device stays on the same face of the room (devHostFlip). */
+  hostFlip: (e, w, L) => devHostFlip(e, w, L),
   /** Miniature of a row: the device itself for the rows «Выключатель …» / «Розетка …» (frames and boxes are its parts); a cable outlet has no picture of its own (a placeholder box). */
   specThumb: (e, row) =>
     e.kind === 'eout' ? false : /^(Выключатель|Розетка)\s/.test(row.name || '') ? true : undefined,

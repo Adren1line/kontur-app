@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-rr1KQkHkFQboTQLwZPIoMgV+L5g9yTiT3CaKbK3t5GM=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-A9ra2bqWa24xM5v6U2x/9E+4KkpPujuJJoy7EwKz9CI=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -3370,6 +3370,43 @@ label.ck {
 }
 #cmdBar[hidden] {
   display: none;
+}
+/* the Options Bar of a command (the wall command): lists, check boxes, numbers, dividers */
+#cmdBar {
+  align-items: center;
+  flex-wrap: wrap;
+  /* absolute at left 50 %: without max-content the box would shrink to half of the plan and wrap */
+  width: max-content;
+  max-width: calc(100% - 24px);
+  justify-content: center;
+}
+#cmdBar .cbsep {
+  width: 1px;
+  align-self: stretch;
+  margin: 3px 4px;
+  background: var(--line);
+}
+#cmdBar .cbf {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+#cmdBar .cbf select,
+#cmdBar .cbf input[type='text'] {
+  background: var(--panel2);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 4px;
+  font: inherit;
+}
+#cmdBar .cbf input[type='text'] {
+  width: 56px;
+  text-align: right;
 }
 
 /* the panel tab: sections, checks, tables, 3D */
@@ -13892,7 +13929,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.237</div>
+  <div class="kl-ver">v59.238</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21058,7 +21095,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.237';
+const APP_VER = '59.238';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -21555,6 +21592,7 @@ function ovResolve(id, vp, x) {
  * @property {(e)=>null|IfcSolid[]} ifcSolids  IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline), { k:'bar', a, b, w, h, col } (a rectangular bar between two points), { k:'ext', pts:[[x,y]], holes?, z0, depth, col } (a prism over a plan outline); null — use the mesh
  * Behaviour flags and hooks
  * @property {boolean} hosted             lives on a host element (e.host): moved/copied/deleted with it
+ * @property {(e,w,L:number)=>void} hostFlip  the host wall `w` was flipped (flipWall of building/walls/walls.js: its ends swapped, the length `L` along the old axis): the element stays where it is in the room — the place along the wall becomes L − t, the side of the wall changes sign. Called by flipWall for every element with e.host = w.id. Types: door, window (the shared hostedOpening record), opening, wniche, dev
  * @property {string|((e)=>string)} net   engineering network for the network view ('el', 'water', …)
  * @property {string} topKind            the switch of «Потолок» in 3D that hides the element ('beam' — «Ригели»; the other kinds are decided by view3d/cutaway.js)
  * @property {boolean} struct             load-bearing structure
@@ -22907,19 +22945,128 @@ function computeType(t) {
   tcache.set(t.id, { key, r });
   return r;
 }
+/** Short names of materials in the auto name of a wall type («газобетон 180, штукатурка 10/10»). */
+const MAT_SHORT = {
+  'Газобетон D500': 'газобетон',
+  'Кирпич керамический': 'кирпич',
+  'Кирпич силикатный': 'кирпич силикатный',
+  'ПГП Кнауф': 'ПГП',
+  'Керамзитобетонный блок': 'керамзитоблок',
+  Железобетон: 'монолит ЖБ',
+  'Штукатурка гипсовая': 'штукатурка',
+  'Штукатурка цементная': 'штукатурка цем.',
+  Шпаклёвка: 'шпаклёвка',
+  'Минеральная вата': 'минвата',
+  'Воздушный зазор': 'зазор',
+  'Кладка (обобщённо)': 'кладка'
+};
+/** A number of a name: one decimal, a comma. */
+const fmc = v => fmt(v).replace('.', ',');
+/** The short name of a material for the auto name of a wall type. */
+const matShort = m => MAT_SHORT[m] || String(m || '').replace(/^./, c => c.toLowerCase());
+const MASONRY = new Set(['aer', 'brick', 'pgp', 'block', 'conc']);
+/**
+ * The auto name of a wall type (rule of the owner, 2026-12-18): the full outer thickness first, then the build-up —
+ * «Стена 200 — газобетон 180, штукатурка 10/10», «Наружная 400 — газобетон 300, минвата 100»,
+ * «Перегородка 100 — С111, ПС 75, ГКЛ/ГКЛ». The word: a Knauf partition / a frame wall with boards on both sides —
+ * «Перегородка», a lining — «Облицовка», masonry with insulation — «Наружная», masonry thinner than 150 mm — «Перегородка»,
+ * the rest — «Стена». A layered type whose insulation lies on the side Б (inside by the convention А — наружная)
+ * gets «(утеплитель изнутри)».
+ * @param {object} t wall type
+ * @returns {string}
+ */
+function wallTypeName(t) {
+  const ct = computeType({ ...t, id: '__n' });
+  const tot = fmc(ct.total);
+  if (t.kind === 'knauf') {
+    const s = KN[t.sys];
+    if (!s) return t.name || 'Стена';
+    const pr = t.sys === 'С631' ? '' : t.sys === 'С623' ? 'ПП 60/27' : 'ПС ' + t.prof;
+    const sh = s.kind === 'lin' ? t.sa : `${t.sa}/${t.sb}`;
+    return `${s.kind === 'lin' ? 'Облицовка' : 'Перегородка'} ${tot} — ${[t.sys, pr, sh].filter(Boolean).join(', ')}`;
+  }
+  const L = ct.layers;
+  const fin = l => l.cls === 'plas';
+  let i0 = 0,
+    i1 = L.length - 1;
+  while (i0 <= i1 && fin(L[i0])) i0++;
+  while (i1 >= i0 && fin(L[i1])) i1--;
+  const fa = L.slice(0, i0),
+    fb = L.slice(i1 + 1),
+    mid = L.slice(i0, i1 + 1);
+  const isCore = l => MASONRY.has(l.cls) || l.frame;
+  const parts = [...mid.filter(isCore), ...mid.filter(l => !isCore(l))].map(l => `${matShort(l.m)} ${fmc(l.th)}`);
+  const sum = a => fmc(a.reduce((x, l) => x + l.th, 0));
+  if (fa.length && fb.length && matShort(fa[0].m) === matShort(fb[0].m))
+    parts.push(`${matShort(fa[0].m)} ${sum(fa)}/${sum(fb)}`);
+  else {
+    if (fa.length) parts.push(`${matShort(fa[0].m)} ${sum(fa)} (А)`);
+    if (fb.length) parts.push(`${matShort(fb[0].m)} ${sum(fb)} (Б)`);
+  }
+  const mas = mid.filter(l => MASONRY.has(l.cls));
+  const insI = mid.findIndex(l => l.cls === 'ins' && !l.frame),
+    masI = mid.findIndex(l => MASONRY.has(l.cls));
+  const boards = L.filter(l => l.cls === 'gkl').length;
+  let word = 'Стена';
+  if (!mas.length && mid.some(l => l.frame))
+    word =
+      L[0] && L[L.length - 1] && L[0].cls === 'gkl' && L[L.length - 1].cls === 'gkl' && boards
+        ? 'Перегородка'
+        : 'Облицовка';
+  else if (mas.length && insI >= 0) word = 'Наружная';
+  else if (mas.length && mas.reduce((x, l) => x + l.th, 0) < 150) word = 'Перегородка';
+  const tail =
+    word === 'Наружная' && insI > masI && !L.slice(0, masI + i0).some(l => l.cls === 'ins')
+      ? ' (утеплитель изнутри)'
+      : '';
+  return `${word} ${tot} — ${parts.join(', ') || matShort((L[0] || {}).m)}${tail}`;
+}
+/** The auto name of a Knauf type (kept for the callers of the former name; the same as wallTypeName). */
 function knName(t) {
-  const s = KN[t.sys];
-  if (!s) return t.name || 'Стена';
-  const pr = t.sys === 'С631' ? '' : t.sys === 'С623' ? 'ПП 60/27' : 'ПС ' + t.prof;
-  const sh = s.kind === 'lin' ? t.sa : `${t.sa}/${t.sb}`;
-  const tot = computeType({ ...t, id: '__n' }).total;
-  return `${t.sys.replace('С', 'С ')} · ${[pr, sh].filter(Boolean).join(' · ')} · ${fmt(tot)} мм`;
+  return wallTypeName(t);
+}
+/** Names of the base set before the names by the full thickness (v59.238): a type of an old project that still has it is renamed on opening. */
+const OLD_KIT_NAMES = {
+  wt_gb: 'Газобетон D500 180 + штукатурка 10/10',
+  wt_gb100: 'Газобетон D500 100 + штукатурка 10/10',
+  wt_brick: 'Кирпич керамический 250 + штукатурка 20/20',
+  wt_brick120: 'Кирпич керамический 120 + штукатурка 15/15',
+  wt_pgp: 'ПГП Кнауф 100 + шпаклёвка',
+  wt_rc: 'Монолит ЖБ 200 + штукатурка 10/10',
+  wt_gb300i: 'Газобетон D500 300 + минеральная вата 100'
+};
+/**
+ * Renames the wall types whose name is automatic (`t.auto === true`) by their current build-up (wallTypeName); two
+ * equal names get « (2)», « (3)». Called by syncWalls — the one path after a type, a wall or a build-up changed.
+ * @returns {number} the number of renamed types
+ */
+function syncTypeNames() {
+  let n = 0;
+  const seen = new Set();
+  for (const t of S.wtypes || []) {
+    if (t.auto !== true) {
+      seen.add(t.name);
+      continue;
+    }
+    let nm = wallTypeName(t);
+    for (let k = 2; seen.has(nm); k++) nm = `${wallTypeName(t)} (${k})`;
+    seen.add(nm);
+    if (t.name !== nm) {
+      t.name = nm;
+      n++;
+    }
+  }
+  return n;
 }
 function defaultWallTypes() {
-  const L = (id, name, layers) => ({ id, name, kind: 'layers', layers: layers.map(([m, th]) => ({ m, th })) });
+  const L = (id, name, layers) => {
+    const t = { id, name, kind: 'layers', layers: layers.map(([m, th]) => ({ m, th })), auto: true };
+    t.name = wallTypeName(t);
+    return t;
+  };
   const K = (id, sys, prof, sa, sb, ins = true) => {
     const t = { id, kind: 'knauf', sys, prof, step: 600, sa, sb, ins, gap: KN[sys].gap, auto: true };
-    t.name = knName(t);
+    t.name = wallTypeName(t);
     return t;
   };
   return [
@@ -22965,8 +23112,48 @@ function defaultWallTypes() {
     L('wt_gb300i', 'Газобетон D500 300 + минеральная вата 100', [
       ['Газобетон D500', 300],
       ['Минеральная вата', 100]
+    ]),
+    // the same wall by the convention of Revit: the first layer (side А, on the left of a → b) is the outer one —
+    // drawn clockwise, the insulation is outside (the button «Наружная» of the wall command)
+    L('wt_gb300o', 'Наружная 400 — газобетон 300, минвата 100', [
+      ['Минеральная вата', 100],
+      ['Газобетон D500', 300]
     ])
   ];
+}
+/**
+ * The three buttons of the wall command (like the presets of Revit): the kind, the word of the button and the type of
+ * the base set behind it; the project may set another type for a button (S.x.wbtn[k], «Типы стен…»).
+ */
+const WALL_PRESETS = [
+  { k: 'ext', n: 'Наружная', wt: 'wt_gb300o', tip: 'Наружная стена: утеплитель — наружная сторона (слева по ходу)' },
+  { k: 'int', n: 'Внутренняя', wt: 'wt_gb', tip: 'Внутренняя стена' },
+  { k: 'part', n: 'Перегородка', wt: 'wt_c111', tip: 'Перегородка' }
+];
+/**
+ * The type behind the button `k` of the wall command; a type of the base set that the project does not have yet
+ * (an old project) is added from the set. null — no such button.
+ * @param {string} k 'ext' | 'int' | 'part'
+ * @returns {object|null} the wall type of the project
+ */
+function presetType(k) {
+  const p = WALL_PRESETS.find(x => x.k === k);
+  if (!p) return null;
+  const id = ((S.x && S.x.wbtn) || {})[k];
+  let t = id && S.wtypes.find(x => x.id === id);
+  if (t) return t;
+  t = S.wtypes.find(x => x.id === p.wt);
+  if (t) return t;
+  const d = defaultWallTypes().find(x => x.id === p.wt);
+  S.wtypes.push(d);
+  return d;
+}
+/** The caption of the button `k`: its word and the full thickness of its type («Наружная 400»). */
+function presetLabel(k) {
+  const p = WALL_PRESETS.find(x => x.k === k);
+  const id = ((S.x && S.x.wbtn) || {})[k] || p.wt;
+  const t = S.wtypes.find(x => x.id === id) || defaultWallTypes().find(x => x.id === p.wt);
+  return `${p.n} ${fmt(computeType(t).total)}`;
 }
 const typeOf = w => S.wtypes.find(t => t.id === w.wt) || null;
 function findOrMakeType(t) {
@@ -22974,7 +23161,10 @@ function findOrMakeType(t) {
   const f = S.wtypes.find(x => sig(x) === sig(t));
   if (f) return f;
   t.id = 'wt_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-  if (t.kind === 'knauf' && t.auto !== false) t.name = knName(t);
+  if (t.auto !== false) {
+    t.auto = true;
+    t.name = wallTypeName(t);
+  }
   S.wtypes.push(t);
   return t;
 }
@@ -23116,6 +23306,20 @@ function sheetLayers(w, side) {
 }
 
 docDefaults.wtypes = defaultWallTypes;
+/* names by the full thickness (v59.238): the types of an old project whose name was automatic get the new name; the walls do not move */
+migrate.step(() => {
+  for (const t of S.wtypes) {
+    if (t.auto === false || t.auto === true) continue; // set by the dialog: kept
+    if (
+      t.kind === 'knauf' ||
+      (OLD_KIT_NAMES[t.id] && t.name === OLD_KIT_NAMES[t.id]) ||
+      /^Стена \d+(\.\d+)? мм$/.test(t.name || '') ||
+      t.name === 'Новая стена'
+    )
+      t.auto = true;
+  }
+  syncTypeNames();
+}, 11);
 /* migration of older projects: every wall has a type and finishes of both sides */
 migrate.step(() => {
   if (!S.wtypes.some(t => t.id === S.curWt)) S.curWt = S.wtypes[0].id;
@@ -30037,6 +30241,8 @@ function cafeAssets() {
 
 
 
+
+
 /* BIM element geometry */
 let wcache = new Map(),
   wcVer = -1,
@@ -30077,7 +30283,29 @@ const JMODES = {
   through: 'Насквозь — эта стена проходит',
   none: 'Не соединять'
 };
-const WLOC = { c: 'Ось', fa: 'Сторона А', fb: 'Сторона Б' };
+/**
+ * The location line of a wall — the six of Revit (Location Line), Russian names of Revit. The side А (the first layer,
+ * on the left of a → b) is the outer one («наружная»), Б — the inner one; the core («несущий слой») is the masonry /
+ * concrete / frame layers without plaster, boards, air and insulation (coreRangeT). Stored in the wall (`e.loc`); the
+ * offset of the line from the axis is kept in `e.ro`, and syncWalls keeps the line in place when the build-up changes.
+ */
+const WLOC = {
+  c: 'Осевая линия стены',
+  core: 'Осевая линия несущего слоя',
+  fa: 'Чистовая поверхность: наружная',
+  fb: 'Чистовая поверхность: внутренняя',
+  ka: 'Поверхность несущего слоя: наружная',
+  kb: 'Поверхность несущего слоя: внутренняя'
+};
+/** Short names of the location lines for the narrow places (the bar of the wall command, the prompt). */
+const WLOC_SHORT = {
+  c: 'Ось стены',
+  core: 'Ось несущего слоя',
+  fa: 'Чистовая: наружная',
+  fb: 'Чистовая: внутренняя',
+  ka: 'Несущий слой: наружная',
+  kb: 'Несущий слой: внутренняя'
+};
 const RFK = {
   wood: 'Брус в стойке ПС',
   ua: 'Профиль ПУ (металл 2 мм)',
@@ -30094,7 +30322,10 @@ function coreRangeT(t, th) {
     y -= l.th;
     return r;
   });
-  let c = L.filter(r => r.l.frame || !['plas', 'gkl', 'air'].includes(r.l.cls));
+  // the core: masonry, concrete, frames; insulation outside a frame is not the core (the outer wall: the core face is
+  // the face of the aerated concrete under the insulation, as the core of Revit)
+  let c = L.filter(r => r.l.frame || !['plas', 'gkl', 'air', 'ins'].includes(r.l.cls));
+  if (!c.length) c = L.filter(r => r.l.frame || !['plas', 'gkl', 'air'].includes(r.l.cls));
   if (!c.length) c = L.filter(r => r.l.cls !== 'plas');
   if (!c.length) return { y0: -th / 2, y1: th / 2 };
   return { y0: Math.min(...c.map(r => r.y0)), y1: Math.max(...c.map(r => r.y1)) };
@@ -30465,8 +30696,77 @@ function wallInfo(w, ghost) {
   return r;
 }
 
+/* ---------- flipping a wall (the arrows of Revit, the space bar) ---------- */
+/**
+ * Flips a wall round its location line, as Revit does: the outer side (А) goes to the other side of the line, the
+ * line itself stays. The ends swap (a ↔ b), the offset of the line `ro` changes sign so that syncWalls moves the axis
+ * by twice the offset and keeps the joints; the finishes of the sides (fa ↔ fb) and the joints of the ends
+ * (ja ↔ jb) swap, the finish zones of the faces keep their places in the room; the elements on the wall (doors,
+ * windows, openings, niches, wall devices) are told by the hook XT[type].hostFlip and stay where they are in the room.
+ * Does not call syncWalls (flipWalls does, once for all).
+ * @param {object} w the wall
+ */
+function flipWall(w) {
+  if (!w || w.type !== 'wall' || !w.a || !w.b) return;
+  const A = arcOf(w);
+  const L = A ? A.L : dist(w.a, w.b);
+  const ro = w.ro ?? locOffT(typeOf(w), w.loc || 'c', w.th);
+  [w.a, w.b] = [w.b, w.a];
+  if (w.arc) w.arc = -w.arc;
+  // the line was at axis + n·ro; with the normal reversed the same line is at −ro: syncWalls moves the axis to it
+  w.ro = -ro;
+  [w.fa, w.fb] = [w.fb, w.fa];
+  const ja = w.ja,
+    jb = w.jb;
+  if (jb === undefined) delete w.ja;
+  else w.ja = jb;
+  if (ja === undefined) delete w.jb;
+  else w.jb = ja;
+  for (const z of w.zones || []) {
+    z.side = -(z.side || 1);
+    if (z.x0 != null && z.x1 != null) [z.x0, z.x1] = [Math.round(L - z.x1), Math.round(L - z.x0)];
+  }
+  for (const o of S.ents) {
+    if (o.host !== w.id || o === w) continue;
+    const X = XT[o.type];
+    if (X && X.hostFlip) X.hostFlip(o, w, L);
+  }
+}
+/**
+ * Flips the walls of the list (flipWall each) and puts them on their location lines (syncWalls). No undo step:
+ * the caller makes it.
+ * @param {object[]} ws walls (other elements are skipped)
+ * @returns {number} the number of flipped walls
+ */
+function flipWalls(ws) {
+  let n = 0;
+  for (const w of ws || [])
+    if (w && w.type === 'wall') {
+      flipWall(w);
+      n++;
+    }
+  if (n) syncWalls();
+  return n;
+}
+
+/**
+ * Flips the selected walls round their location lines (flipWalls: Revit — the arrows of a selected wall, the space bar
+ * with walls selected), one undo step.
+ * @param {object[]} [ws] the walls (default: the selected ones)
+ * @returns {number} the number of flipped walls
+ */
+function flipSelWalls(ws) {
+  ws = ws || query('wall', e => S.sel.has(e.id));
+  if (!ws.length) return 0;
+  pushUndo();
+  const n = flipWalls(ws);
+  changed();
+  log(n === 1 ? 'Стена перевёрнута: наружная сторона на другой стороне линии привязки' : `Перевёрнуто стен: ${n}`);
+  return n;
+}
 /* ---------- keeping the location line when thickness changes ---------- */
 function syncWalls() {
+  syncTypeNames();
   const ws = S.ents.filter(e => e.type === 'wall');
   const moves = new Map();
   for (const e of ws) {
@@ -31951,7 +32251,7 @@ function vrotSet(id, a) {
 /**
  * blocks/building/doc-api.js
  *
- * Writes into the keys of the document S that the block `building` owns (S.wtypes, S.curWt, S.ceil, S.x.screed), as
+ * Writes into the keys of the document S that the block `building` owns (S.wtypes, S.curWt, S.ceil, S.x.screed, S.x.wbtn), as
  * functions: other blocks call these instead of assigning the keys themselves. Every function is one line of the
  * original behaviour: no checks, no events, and NO undo.
  */
@@ -31968,6 +32268,12 @@ function wtypesPush(t) {
 /** S.curWt = id: the current wall type. */
 function curWtSet(id) {
   S.curWt = id;
+}
+/** S.x.wbtn[k] = id: the wall type behind the button k ('ext' | 'int' | 'part') of the wall command; id '' — the type of the base set. */
+function wallBtnSet(k, id) {
+  S.x.wbtn = { ...(S.x.wbtn || {}) };
+  if (id) S.x.wbtn[k] = id;
+  else delete S.x.wbtn[k];
 }
 /** S.ceil = h: the ceiling height, mm. */
 function ceilSet(h) {
@@ -33622,10 +33928,35 @@ function mkGrip(e, g) {
     }
   };
 }
+/** The id of the type behind the button k of the wall command without adding it to the project (presetType adds). */
+const presetId = k => {
+  const p = WALL_PRESETS.find(x => x.k === k);
+  return (S.x && S.x.wbtn && S.x.wbtn[k]) || (p && p.wt);
+};
+/** A word of the wall command for the repeat («Повторить: Стена (Наружная 400, Чистовая: наружная)»). */
+function wallRepeatInfo() {
+  const t = S.wtypes.find(x => x.id === S.curWt);
+  const pk = WALL_PRESETS.find(p => presetId(p.k) === S.curWt);
+  const tn = pk ? presetLabel(pk.k) : t ? t.name.split(' — ')[0] : '';
+  const loc = WLOC_SHORT[mkWall.loc] || WLOC_SHORT.c;
+  return [tn, loc, mkWall.flip ? 'перевёрнута' : '', mkWall.chain === false ? 'без цепочки' : '']
+    .filter(Boolean)
+    .join(', ');
+}
+/**
+ * The wall command (СТЕНА), drawn as in Revit: the bar over the plan (Options Bar) — three buttons of the presets
+ * «Наружная / Внутренняя / Перегородка» (WALL_PRESETS) and «Другой тип…», the location line (six of Revit), the
+ * chain, the offset, the height, «⇄» (flip), line / arc. The side А (the first layer, the outer one) is on the left of
+ * the drawing direction: a clockwise outline puts it outside. The space bar flips the next segment (onSpace), the first
+ * Esc ends the chain and stays in the command (onEsc), the second leaves. Type, location line, side, chain, offset and
+ * height are remembered on the function (mkWall.loc, .flip, .chain, .off, .h): a repeat draws the same wall.
+ * @returns {object} the command
+ */
 function mkWall() {
-  const pts = [],
+  let pts = [],
     offs = [],
     arcs = [],
+    flips = [],
     made = [];
   // arc mode: the next segment is an arc — its end, then a point on it (or a radius)
   let arcMode = !!mkWall.arc,
@@ -33637,12 +33968,16 @@ function mkWall() {
     setCurWt(sw[0].wt, true);
     if (sw[0].h > 0) mkWall.h = sw[0].h;
   }
+  if (mkWall.chain == null) mkWall.chain = true;
   let h = mkWall.h || 2700,
     ask = null,
     loc = WLOC[mkWall.loc] ? mkWall.loc : 'c',
     closed = false;
   const T = () => S.wtypes.find(t => t.id === S.curWt) || S.wtypes[0];
   const OFF = () => locOffT(T(), loc);
+  // the axis of the next segment from the cursor line: the offset (to the right of the drawing direction) and the
+  // location line; a flipped segment has its outer side on the right (the wall is stored the other way round)
+  const SEG_OFF = () => (+mkWall.off || 0) + (mkWall.flip ? -1 : 1) * OFF();
   const center = () => {
     const n = pts.length,
       m = closed ? n : n - 1;
@@ -33688,10 +34023,16 @@ function mkWall() {
     made.forEach((id, i) => {
       const w = byId(id);
       if (w) {
-        w.a = c[i];
-        w.b = c[(i + 1) % c.length];
+        const p0 = c[i],
+          p1 = c[(i + 1) % c.length];
+        // a flipped segment is stored from its end to its start: its side А (outer) is on the right of the drawing
+        w.a = flips[i] ? p1 : p0;
+        w.b = flips[i] ? p0 : p1;
         const g = center.sg && center.sg[i];
-        if (arcs[i] && g && g.apex) w.arc = Math.round((sagittaThrough(w.a, w.b, g.apex) || arcs[i]) * 10) / 10;
+        if (arcs[i] && g && g.apex) {
+          const sg_ = sagittaThrough(p0, p1, g.apex) || arcs[i];
+          w.arc = Math.round((flips[i] ? -sg_ : sg_) * 10) / 10;
+        }
       }
     });
     // the free ends of the chain join the walls they touch (a corner on a face corner, a T on a face)
@@ -33699,10 +34040,20 @@ function mkWall() {
       const skip = new Set(made);
       const w0 = byId(made[0]),
         w1 = byId(made[made.length - 1]);
-      if (w0) autoJoinEnd(w0, 'a', skip);
-      if (w1) autoJoinEnd(w1, 'b', skip);
+      if (w0) autoJoinEnd(w0, flips[0] ? 'b' : 'a', skip);
+      if (w1) autoJoinEnd(w1, flips[made.length - 1] ? 'a' : 'b', skip);
     }
     changed();
+  };
+  // a new chain: the walls made stay, the next point starts a new wall
+  const newChain = () => {
+    pts = [];
+    offs = [];
+    arcs = [];
+    flips = [];
+    made = [];
+    arcEnd = null;
+    closed = false;
   };
   const mk = () => {
     const t = T();
@@ -33717,7 +34068,7 @@ function mkWall() {
       z: 0,
       wt: t.id,
       loc,
-      ro: offs[i],
+      ro: OFF(),
       ...(arcs[i] ? { arc: arcs[i] } : {}),
       fa: defFin(),
       fb: computeType(t).info.lin ? { k: 'none', ral: '', col: '#d3d0c9' } : defFin(),
@@ -33725,6 +34076,13 @@ function mkWall() {
     });
     made.push(w.id);
     relayout();
+    // the chain is off: every segment is a wall of its own, the command waits for a new start
+    if (!mkWall.chain && !closed) newChain();
+  };
+  const pushSeg = arc => {
+    arcs.push(arc);
+    offs.push(SEG_OFF());
+    flips.push(!!mkWall.flip);
   };
   const setArc = on => {
     arcMode = mkWall.arc = on;
@@ -33734,9 +34092,8 @@ function mkWall() {
   };
   const addArc = sg => {
     pts.push(arcEnd);
-    arcs.push(Math.round(sg * 10) / 10);
     arcEnd = null;
-    offs.push(OFF());
+    pushSeg(Math.round(sg * 10) / 10);
     mk();
   };
   const LK = Object.keys(WLOC);
@@ -33745,21 +34102,121 @@ function mkWall() {
     log('Линия привязки для следующих стен: ' + WLOC[k]);
     dirty();
   };
-  return {
+  const flip = () => {
+    mkWall.flip = !mkWall.flip;
+    log(
+      mkWall.flip ? 'Следующая стена перевёрнута: наружная сторона справа по ходу' : 'Наружная сторона — слева по ходу'
+    );
+    dirty();
+  };
+  const usePreset = k => {
+    const t = presetType(k);
+    if (t) setCurWt(t.id);
+    dirty();
+  };
+  const otherType = () => {
+    const b = typeof document !== 'undefined' && document.getElementById ? document.getElementById('cmdBar') : null;
+    if (b && b.getBoundingClientRect) {
+      const r = b.getBoundingClientRect();
+      wtQuickMenu(r.left, r.bottom + 4, true);
+      return;
+    }
+    const r = cin.getBoundingClientRect ? cin.getBoundingClientRect() : { left: 200, top: 400 };
+    wtQuickMenu(r.left, r.top);
+  };
+  const cmd = {
     name: 'wall',
     locNow: () => loc,
     setLoc,
+    flipNow: () => !!mkWall.flip,
+    flip,
+    usePreset,
+    chainOn: () => !!mkWall.chain,
     base: () => (ask ? null : pts[pts.length - 1]),
     prompt: () =>
       ask === 'h'
         ? `Высота стены <${h}>:`
-        : arcEnd
-          ? 'Дуга: точка на дуге или радиус (знак — сторона), Esc — отмена дуги:'
-          : `${!pts.length ? 'Начало стены' : arcMode ? 'Конец дуги' : 'Следующая точка'} · ${arcMode ? 'ДУГА · ' : ''}привязка: ${WLOC[loc]} · ${T().name} · h ${h} · ПКМ — меню · [${arcMode ? 'Прямая' : 'Дуга'}/Привязка/Тип/Высота${pts.length > 1 ? '/Отменить' : ''}${pts.length >= 3 ? '/Замкнуть' : ''}]:`,
+        : ask === 'off'
+          ? `Смещение от линии курсора, мм (+ вправо по ходу) <${+mkWall.off || 0}>:`
+          : arcEnd
+            ? 'Дуга: точка на дуге или радиус, Esc — отмена дуги:'
+            : `${!pts.length ? 'Начало стены' : arcMode ? 'Конец дуги' : 'Следующая точка'} [${arcMode ? 'Прямая' : 'Дуга'}/Привязка/Тип/Высота${pts.length > 1 ? '/Отменить' : ''}${pts.length >= 3 ? '/Замкнуть' : ''}]:`,
+    // the Options Bar of Revit: the presets, the location line, flip, chain, offset, height, line / arc
     bar: () => [
+      ...WALL_PRESETS.map(p => ({
+        n: presetLabel(p.k),
+        on: S.curWt === presetId(p.k),
+        a: () => usePreset(p.k),
+        t: p.tip + ' — ' + ((S.wtypes.find(x => x.id === presetId(p.k)) || {}).name || 'добавится из комплекта')
+      })),
+      {
+        n: WALL_PRESETS.some(p => presetId(p.k) === S.curWt) ? 'Другой тип…' : T().name.split(' — ')[0] + ' ▾',
+        on: !WALL_PRESETS.some(p => presetId(p.k) === S.curWt),
+        a: otherType,
+        t: 'Полный список типов стен: ' + T().name
+      },
+      { sep: true },
+      {
+        n: 'Привязка',
+        sel: Object.entries(WLOC_SHORT),
+        v: loc,
+        a: v => setLoc(v),
+        t: 'Линия привязки (как в Revit): ' + WLOC[loc]
+      },
+      { n: '⇄', on: !!mkWall.flip, a: flip, t: 'Перевернуть (пробел): наружная сторона — справа по ходу' },
+      {
+        n: 'Цепочка',
+        chk: true,
+        on: !!mkWall.chain,
+        a: v => {
+          mkWall.chain = !!v;
+          if (!v && made.length) newChain();
+        },
+        t: 'Стены цепочкой: конец одной — начало следующей'
+      },
+      {
+        n: 'Смещение',
+        num: true,
+        v: +mkWall.off || 0,
+        a: v => (mkWall.off = v),
+        t: 'Смещение линии привязки от курсора, мм: + вправо по ходу'
+      },
+      {
+        n: 'Высота',
+        num: true,
+        v: h,
+        a: v => {
+          if (v > 0) h = mkWall.h = v;
+        },
+        t: 'Высота стены, мм'
+      },
+      { sep: true },
       { n: 'Прямая', on: !arcMode, a: () => setArc(false) },
       { n: 'Дуга', on: arcMode, a: () => setArc(true), t: 'Сегмент по дуге: конец, затем точка на дуге или радиус' }
     ],
+    // the space bar (Revit): flips the side of the next segment
+    onSpace() {
+      if (ask) return false;
+      flip();
+      return true;
+    },
+    // the first Esc ends the chain (or cancels the arc point) and stays in the command; with nothing started — leaves
+    onEsc() {
+      if (ask) {
+        ask = null;
+        return true;
+      }
+      if (arcEnd) {
+        arcEnd = null;
+        return true;
+      }
+      if (pts.length) {
+        newChain();
+        log('Цепочка завершена. Начало новой стены или Esc — выход');
+        return true;
+      }
+      return false;
+    },
     onPoint(p) {
       if (ask) return;
       if (pts.length && dist(p, pts[pts.length - 1]) < 1e-6) return;
@@ -33775,8 +34232,7 @@ function mkWall() {
       }
       pts.push(p);
       if (pts.length > 1) {
-        arcs.push(0);
-        offs.push(OFF());
+        pushSeg(0);
         mk();
       }
     },
@@ -33793,7 +34249,8 @@ function mkWall() {
         addArc(sg);
         return;
       }
-      if (v > 0) {
+      if (ask === 'off') mkWall.off = v;
+      else if (v > 0) {
         h = mkWall.h = v;
       }
       ask = null;
@@ -33815,12 +34272,30 @@ function mkWall() {
         setLoc('c');
         return true;
       }
-      if (kw(s, 'а', 'сторона а', 'a')) {
+      if (kw(s, 'а', 'сторона а', 'a', 'наружная', 'нар')) {
         setLoc('fa');
         return true;
       }
-      if (kw(s, 'б', 'сторона б', 'b')) {
+      if (kw(s, 'б', 'сторона б', 'b', 'внутренняя', 'вн')) {
         setLoc('fb');
+        return true;
+      }
+      if (kw(s, 'ядро', 'ось ядра', 'core')) {
+        setLoc('core');
+        return true;
+      }
+      if (kw(s, 'пов', 'перевернуть', 'flip', 'f')) {
+        flip();
+        return true;
+      }
+      if (kw(s, 'цеп', 'цепочка', 'chain')) {
+        mkWall.chain = !mkWall.chain;
+        if (!mkWall.chain && made.length) newChain();
+        log(mkWall.chain ? 'Цепочка включена' : 'Цепочка выключена: каждая стена отдельно');
+        return true;
+      }
+      if (kw(s, 'см', 'смещение', 'off', 'offset')) {
+        ask = 'off';
         return true;
       }
       if (kw(s, 'т', 'тип', 't', 'type')) {
@@ -33834,8 +34309,7 @@ function mkWall() {
       }
       if (kw(s, 'з', 'замкнуть', 'c') && pts.length >= 3) {
         closed = true;
-        arcs.push(0);
-        offs.push(OFF());
+        pushSeg(0);
         mk();
         return 'end';
       }
@@ -33845,6 +34319,7 @@ function mkWall() {
           made.pop();
           offs.pop();
           arcs.pop();
+          flips.pop();
         }
         pts.pop();
         if (made.length) relayout();
@@ -33875,33 +34350,68 @@ function mkWall() {
         return;
       }
       if (pts.length && !ask) {
-        const t = T();
-        const off = OFF();
         const q = pts[pts.length - 1];
         if (len(sub(cur, q)) < 1) return;
-        const u = nrm(sub(cur, q));
-        const nn = P(-u.y, u.x);
-        const a = sub(q, mul(nn, off)),
-          b = sub(cur, mul(nn, off));
-        drawEnt({ type: 'wall', a, b, th: computeType(t).total, h, id: -1 }, 'ghost');
-        ctx.save();
-        ctx.strokeStyle = '#f0b44c';
-        ctx.setLineDash([10, 4]);
-        ctx.lineWidth = 1.4;
-        seg(q, cur);
-        ctx.setLineDash([]);
-        const m_ = w2s(mid(q, cur));
-        ctx.fillStyle = '#f0b44c';
-        ctx.font = `600 11px ${TFONT}`;
-        ctx.textAlign = 'center';
-        const ns = w2s(add(mid(q, cur), mul(nn, Math.max(t ? computeType(t).total : 100, 40 / view.k) * 0.9)));
-        ctx.fillText('А', ns.x, ns.y);
-        const ns2 = w2s(sub(mid(q, cur), mul(nn, Math.max(computeType(t).total, 40 / view.k) * 0.9)));
-        ctx.fillText('Б', ns2.x, ns2.y);
-        ctx.restore();
+        wallGhost(T(), q, cur, SEG_OFF(), !!mkWall.flip, h);
       }
     }
   };
+  return cmd;
+}
+/**
+ * The ghost of the next wall segment from q to cur: the outline with the layers of the type (drawWallDetail), the
+ * cursor line and the mark «наружу» on the outer face (side А) — taken from the wall itself, not from the cursor line.
+ * @param {object} t wall type
+ * @param {object} q start of the cursor line
+ * @param {object} cur the cursor
+ * @param {number} off offset of the axis to the right of the cursor line, mm (SEG_OFF)
+ * @param {boolean} fl the segment is flipped (outer side on the right)
+ * @param {number} h height, mm
+ */
+function wallGhost(t, q, cur, off, fl, h) {
+  const ct = computeType(t);
+  const u = nrm(sub(cur, q));
+  const nn = P(-u.y, u.x);
+  const a = sub(q, mul(nn, off)),
+    b = sub(cur, mul(nn, off));
+  const g = { type: 'wall', a: fl ? b : a, b: fl ? a : b, th: ct.total, h, wt: t.id, id: -1 };
+  drawEnt(g, 'ghost');
+  try {
+    drawWallDetail(g, true);
+  } catch (_) {}
+  ctx.save();
+  ctx.strokeStyle = '#f0b44c';
+  ctx.setLineDash([10, 4]);
+  ctx.lineWidth = 1.4;
+  seg(q, cur);
+  ctx.setLineDash([]);
+  // the outer side: the normal of the stored wall (left of its a → b)
+  const gn = fl ? mul(nn, -1) : nn;
+  // at a third of the segment: the middle is taken by the length field of the dynamic input
+  const m0 = add(add(a, mul(sub(b, a), 0.3)), mul(gn, ct.total / 2));
+  const m1 = add(m0, mul(gn, Math.max(ct.total * 0.6, 26 / view.k)));
+  ctx.lineWidth = 1.6;
+  seg(m0, m1);
+  const s1 = w2s(m1),
+    s0 = w2s(m0);
+  const ax = s1.x - s0.x,
+    ay = s1.y - s0.y,
+    al = Math.hypot(ax, ay) || 1;
+  const ux = ax / al,
+    uy = ay / al;
+  ctx.fillStyle = '#f0b44c';
+  ctx.beginPath();
+  ctx.moveTo(s1.x + ux * 6, s1.y + uy * 6);
+  ctx.lineTo(s1.x - uy * 4, s1.y + ux * 4);
+  ctx.lineTo(s1.x + uy * 4, s1.y - ux * 4);
+  ctx.closePath();
+  ctx.fill();
+  ctx.font = `600 11px ${TFONT}`;
+  // the word beyond the arrow head, aligned away from the wall
+  ctx.textAlign = ux > 0.4 ? 'left' : ux < -0.4 ? 'right' : 'center';
+  ctx.textBaseline = uy > 0.4 ? 'top' : uy < -0.4 ? 'bottom' : 'middle';
+  ctx.fillText('наружу', s1.x + ux * 10, s1.y + uy * 10);
+  ctx.restore();
 }
 function placeOnWall(p, mount) {
   if (mount === 'ceil') return { p, rot: 0, host: null };
@@ -34912,7 +35422,7 @@ const CMDS = {
     },
     a: ['redo', 'вернуть']
   },
-  wall: { t: 'СТЕНА', m: mkWall, a: ['wa', 'wall', 'ст', 'стена'] },
+  wall: { t: 'СТЕНА', m: mkWall, a: ['wa', 'wall', 'ст', 'стена'], d: wallRepeatInfo },
   door: { t: 'ДВЕРЬ', m: () => mkOpening('door'), a: ['dr', 'door', 'дв', 'дверь'] },
   window: { t: 'ОКНО', m: () => mkOpening('window'), a: ['win', 'window', 'ок', 'окно'] },
   vitrage: { t: 'ВИТРАЖ', m: () => mkOpening('vitrage'), a: ['vitrage', 'curtainwall', 'витраж'] },
@@ -35217,7 +35727,12 @@ function promptText() {
     return commandsState.tmp.pts.length ? 'Вторая точка для середины:' : 'Первая точка для середины:';
   return commandsState.cmd.prompt();
 }
-/** Buttons of the running command (cmd.bar(): [{n, on, a, t}]) over the drawing — modes like fill / contour. */
+/**
+ * The bar of the running command over the drawing (cmd.bar()) — modes like fill / contour and the Options Bar of the
+ * wall command. Items: a button { n, on, a(), t }; a list { n, sel: [[value, label]], v, a(value), t }; a check box
+ * { n, chk: true, on, a(checked), t }; a number { n, num: true, v, a(number), t }; a divider { sep: true }.
+ * The bar is redrawn only when its content changed and never while one of its fields has the focus.
+ */
 function renderCmdBar() {
   if (typeof document === 'undefined' || !document.createElement || typeof document.getElementById !== 'function')
     return;
@@ -35227,6 +35742,12 @@ function renderCmdBar() {
     if (bar) bar.hidden = true;
     return;
   }
+  const its = () => (commandsState.cmd && commandsState.cmd.bar ? commandsState.cmd.bar() : []);
+  const done = () => {
+    refreshPrompt();
+    dirty();
+    cin.focus({ preventScroll: true });
+  };
   if (!bar) {
     const host = document.getElementById('pw') || document.body;
     if (!host || !host.appendChild) return;
@@ -35236,18 +35757,53 @@ function renderCmdBar() {
     host.appendChild(bar);
     bar.addEventListener('click', ev => {
       const b = ev.target.closest('button');
-      const its = commandsState.cmd && commandsState.cmd.bar ? commandsState.cmd.bar() : [];
-      if (b && its[+b.dataset.i]) {
-        its[+b.dataset.i].a();
-        refreshPrompt();
-        cin.focus({ preventScroll: true });
+      const x = b && its()[+b.dataset.i];
+      if (x && x.a) {
+        x.a();
+        done();
       }
+    });
+    bar.addEventListener('change', ev => {
+      const el = ev.target.closest('[data-i]');
+      const x = el && its()[+el.dataset.i];
+      if (!x || !x.a) return;
+      if (x.chk) x.a(!!el.checked);
+      else if (x.num) {
+        const v = parseNum(el.value);
+        if (v != null) x.a(v);
+      } else if (x.sel) x.a(el.value);
+      done();
+    });
+    bar.addEventListener('keydown', ev => {
+      // Enter in a number field applies it and gives the keys back to the drawing; Esc leaves the field
+      if (ev.key === 'Enter' || ev.key === 'Escape') {
+        ev.stopPropagation();
+        ev.preventDefault();
+        if (ev.key === 'Enter') ev.target.dispatchEvent(new Event('change', { bubbles: true }));
+        cin.focus({ preventScroll: true });
+      } else ev.stopPropagation();
     });
   }
   bar.hidden = false;
-  bar.innerHTML = items
-    .map((x, i) => `<button data-i="${i}" class="${x.on ? 'on' : ''}" title="${esc(x.t || '')}">${esc(x.n)}</button>`)
+  const html = items
+    .map((x, i) => {
+      const tt = x.t || '';
+      if (x.sep) return '<span class="cbsep"></span>';
+      if (x.sel)
+        return `<label class="cbf" title="${esc(tt)}">${esc(x.n)}<select data-i="${escNum(i)}">${x.sel.map(([v, l]) => `<option value="${esc(v)}" ${v === x.v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+      if (x.chk)
+        return `<label class="cbf" title="${esc(tt)}"><input type="checkbox" data-i="${escNum(i)}" ${x.on ? 'checked' : ''}>${esc(x.n)}</label>`;
+      if (x.num)
+        return `<label class="cbf" title="${esc(tt)}">${esc(x.n)}<input type="text" inputmode="decimal" size="5" data-i="${escNum(i)}" value="${esc(String(x.v))}"></label>`;
+      return `<button data-i="${escNum(i)}" class="${x.on ? 'on' : ''}" title="${esc(tt)}">${esc(x.n)}</button>`;
+    })
     .join('');
+  const ae = document.activeElement;
+  if (ae && bar.contains && bar.contains(ae) && ae.tagName !== 'BUTTON') return;
+  if (bar._html !== html) {
+    bar._html = html;
+    bar.innerHTML = html;
+  }
 }
 function refreshPrompt() {
   renderCmdBar();
@@ -36424,10 +36980,15 @@ function hatch(q, deg, gap, col) {
   ctx.stroke();
   ctx.restore();
 }
-function drawWallDetail(w) {
+/**
+ * The layers of a wall on the plan (hatches, insulation, boards, finishes, studs, zones) inside its outline.
+ * @param {object} w the wall
+ * @param {boolean} [ghost] the ghost of the wall command (not in the document): its outline is not cached, no studs and zones
+ */
+function drawWallDetail(w, ghost = false) {
   const t = typeOf(w),
     ct = computeType(t),
-    wi = wallInfo(w),
+    wi = wallInfo(w, ghost),
     px = w.th * view.k;
   if (!(px >= 4) || px > 1e5) return;
   const u = wi.u,
@@ -36544,8 +37105,9 @@ function drawWallDetail(w) {
       const o = sg * (w.th / 2 - 1.3 / view.k);
       seg(add(A, mul(n, o)), add(B, mul(n, o)));
     }
-  if ((px > 34 || (nodeState.pieForce && px > 12)) && ct.info && ct.info.sys) drawStudsPlan(w);
+  if (!ghost && (px > 34 || (nodeState.pieForce && px > 12)) && ct.info && ct.info.sys) drawStudsPlan(w);
   ctx.restore();
+  if (ghost) return;
   // finishes outside the wall's clip: surface panels stand proud of the wall, and a finish follows the rounded
   // corners, which belong to the neighbour's outline
   drawZonesSafe(w);
@@ -37978,6 +38540,7 @@ function drawModel0(o) {
         seg(add(w.a, mul(n_, off)), add(w.b, mul(n_, off)));
         ctx.restore();
       }
+      if (o.sel && S.sel.size === 1 && !commandsState.cmd) drawFlipMark(w);
     }
   }
   for (const e of vis) {
@@ -38017,6 +38580,64 @@ function drawModel0(o) {
   CAD.pen = null;
   CAD.ent = null;
   return { wp, gripEnt };
+}
+/**
+ * Where the flip arrows of a selected wall stand (Revit): beside the middle of its outer face (side А), on the outside.
+ * @param {object} w the wall
+ * @returns {{p:{x:number,y:number},n:{x:number,y:number}}} the world point and the outward normal there
+ */
+function flipMarkOf(w) {
+  const wi = wallInfo(w);
+  const d = w.th / 2 + 22 / view.k;
+  if (wi.arc) {
+    const L = wi.arc.L / 2;
+    const p0 = arcPt(wi.arc, L, 0),
+      p1 = arcPt(wi.arc, L, d);
+    const v = sub(p1, p0),
+      l = Math.hypot(v.x, v.y) || 1;
+    return { p: p1, n: mul(v, 1 / l) };
+  }
+  return { p: add(mid(w.a, w.b), mul(wi.n, d)), n: wi.n };
+}
+/** The flip arrows of a selected wall: two arrowheads across the wall at its outer side (a click flips it, pointer.js). */
+function drawFlipMark(w) {
+  const { p, n } = flipMarkOf(w);
+  const s = w2s(p),
+    s2 = w2s(add(p, n));
+  const ux = s2.x - s.x,
+    uy = s2.y - s.y,
+    ul = Math.hypot(ux, uy) || 1;
+  const nx = ux / ul,
+    ny = uy / ul;
+  ctx.save();
+  ctx.fillStyle = C.sel;
+  ctx.strokeStyle = 'rgba(0,0,0,.35)';
+  ctx.lineWidth = 1;
+  for (const k of [1, -1]) {
+    const bx = s.x + nx * k * 3,
+      by = s.y + ny * k * 3;
+    ctx.beginPath();
+    ctx.moveTo(bx + nx * k * 8, by + ny * k * 8);
+    ctx.lineTo(bx - ny * 6, by + nx * 6);
+    ctx.lineTo(bx + ny * 6, by - nx * 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+/**
+ * The selected wall whose flip arrows are under the screen point (the only selected element, no command), or null.
+ * @param {number} sx screen x
+ * @param {number} sy screen y
+ * @returns {object|null} the wall
+ */
+function flipMarkHit(sx, sy) {
+  if (S.sel.size !== 1 || commandsState.cmd) return null;
+  const w = query('wall', e => S.sel.has(e.id))[0];
+  if (!w || !w.a || !w.b) return null;
+  const s = w2s(flipMarkOf(w).p);
+  return Math.hypot(s.x - sx, s.y - sy) <= 12 ? w : null;
 }
 /** The highlight of the hovered element (drawn in the turned canvas together with the model). */
 function drawHover(wp) {
@@ -41917,6 +42538,14 @@ function primaryDown(e, sx, sy) {
       return;
     }
     if (!commandsState.cmd) {
+      // the flip arrows of a selected wall (Revit): a click flips it round its location line
+      const fw = flipMarkHit(sx, sy);
+      if (fw) {
+        flipSelWalls([fw]);
+        updateProps();
+        dirty();
+        return;
+      }
       const g = hitGrip(sx, sy);
       // Ctrl + click on a vertex: remove it
       // Ctrl + click on the middle of a segment: a vertex there
@@ -42043,6 +42672,14 @@ function initPointerRest() {
       setCurWt(a.slice(3));
       refreshPrompt();
       updateProps();
+    } else if (a.startsWith('wpre:')) {
+      if (commandsState.cmd && commandsState.cmd.usePreset) commandsState.cmd.usePreset(a.slice(5));
+      refreshPrompt();
+      updateProps();
+    } else if (a === 'wflipsel') flipSelWalls();
+    else if (a === 'wflip') {
+      if (commandsState.cmd && commandsState.cmd.flip) commandsState.cmd.flip();
+      refreshPrompt();
     } else if (a.startsWith('opt:')) sendInput(a.slice(4));
     else if (a === 'snap') showSnapMenu(e.clientX, e.clientY);
     else if (a === 'vdel' || a === 'vadd' || a === 'vmove' || a === 'vadde' || a === 'vsegm') {
@@ -42093,6 +42730,7 @@ function initPointerRest() {
  *
  * Context menu and clipboard (copy/paste/duplicate/select similar).
  */
+
 
 
 
@@ -42247,22 +42885,18 @@ function showCtx(x, y, at) {
     B('enter', 'Ввод', 'Enter');
     B('esc', 'Отмена', 'Esc');
     if (commandsState.cmd.name === 'wall') {
+      const c = commandsState.cmd;
+      B('wflip', (c.flipNow && c.flipNow() ? '● ' : '') + 'Перевернуть следующую стену', 'Пробел');
       HR();
       H('Линия привязки');
-      for (const [k, n] of Object.entries(WLOC))
-        B(
-          'loc:' + k,
-          (commandsState.cmd.locNow && commandsState.cmd.locNow() === k ? '● ' : '○ ') +
-            n +
-            (k === 'fa' ? ' — линия по левой грани' : k === 'fb' ? ' — линия по правой грани' : ''),
-          ''
-        );
-    }
-    if (commandsState.cmd.name === 'wall') {
+      for (const [k, n] of Object.entries(WLOC)) B('loc:' + k, (c.locNow && c.locNow() === k ? '● ' : '○ ') + n, '');
       HR();
+      // the three presets first, then the whole list (nothing cut: the current type is always there)
+      H('Стена');
+      for (const p of WALL_PRESETS) B('wpre:' + p.k, esc(presetLabel(p.k)), '');
       H('Тип стены');
-      for (const t of S.wtypes.slice(0, 14)) B('wt:' + t.id, (t.id === S.curWt ? '● ' : '○ ') + esc(t.name), '');
-      if (S.wtypes.length > 14) B('opt:Тип', 'Другие типы…', '');
+      for (const t of S.wtypes) B('wt:' + t.id, (t.id === S.curWt ? '● ' : '○ ') + esc(t.name), '');
+      B('opt:Тип', 'Все типы стен, создать свой…', '');
     }
     const op = cmdOptions().filter(o => !(commandsState.cmd.name === 'wall' && /^(привязка|тип)$/i.test(o)));
     if (op.length) {
@@ -42312,6 +42946,7 @@ function showCtx(x, y, at) {
       if (n === 1) B('matchprop', 'Копировать свойства…', 'КС');
       B('rotate', 'Повернуть…', '');
       B('array', 'Массив…', '');
+      if (query('wall', null, selEnts()).length) B('wflipsel', 'Перевернуть стену (наружу ↔ внутрь)', 'Пробел');
       HR();
       B('scr:zoomsel', 'Показать выделенное', '');
       B('scr:hidesel', 'Скрыть выделенное', '');
@@ -42330,7 +42965,11 @@ function showCtx(x, y, at) {
     B('redo', 'Вернуть', 'Ctrl+Y', !documentState.redoS.length);
     B('zoom', 'Показать всё', '');
     if (hideState.hid.size || hideState.dim.size) B('scr:hideoff', 'Вернуть всё скрытое', '');
-    if (lastCmd && CMDS[lastCmd]) B('repeat', 'Повторить: ' + CMDS[lastCmd].t.toLowerCase(), '');
+    if (lastCmd && CMDS[lastCmd]) {
+      // a command may describe what the repeat draws («Повторить: стена (Наружная 400, Чистовая: наружная)»)
+      const d = CMDS[lastCmd].d ? CMDS[lastCmd].d() : '';
+      B('repeat', 'Повторить: ' + CMDS[lastCmd].t.toLowerCase() + (d ? ` (${esc(d)})` : ''), 'Enter');
+    }
   }
   m.innerHTML = it.join('');
   placePop(m, x, y);
@@ -43543,6 +44182,7 @@ const MENUS = [
       { n: 'Интерфейс…', a: () => openUI() },
       { n: 'Объектная привязка…', k: 'F3', a: () => setTimeout(() => clickId('bOs'), 0) },
       { n: 'Стили текста и размеров…', k: 'шрифты, окончания', a: () => uiHooks.textStyles && uiHooks.textStyles() },
+      { n: 'Кнопки команды СТЕНА…', k: 'наружная, внутренняя, перегородка', a: () => openWT(S.curWt) },
       { h: 'Черчение' },
       ...drawModeItems(),
       '-',
@@ -44021,6 +44661,7 @@ function initMenubar() {
 
 
 
+
 /* keyboard */
 const FKEYS = { F3: 'osnap', F7: 'grid', F8: 'ortho', F9: 'snap', F10: 'polar', F11: 'otrack' };
 const MODE_N = {
@@ -44051,6 +44692,13 @@ function escape() {
     commandsState.ovr = null;
     refreshPrompt();
   } else if (commandsState.cmd) {
+    // a command may take the first Esc itself (the wall command: the end of the chain, the command goes on)
+    if (commandsState.cmd.onEsc && commandsState.cmd.onEsc()) {
+      cin.value = '';
+      refreshPrompt();
+      dirty();
+      return;
+    }
     log('*Прервано*');
     endCmd();
   } else {
@@ -44203,6 +44851,22 @@ function initKeyboard() {
       cin.value.trim() &&
       !resolveCmd(cin.value) &&
       cmdContinues(cin.value);
+    // the space bar with an empty line: the command may take it (the wall command flips the next segment); with no
+    // command and walls selected it flips them (Revit)
+    if (e.key === ' ' && !spaceInName && !cin.value.trim()) {
+      if (commandsState.cmd && commandsState.cmd.onSpace) {
+        if (commandsState.cmd.onSpace()) {
+          e.preventDefault();
+          refreshPrompt();
+          dirty();
+          return;
+        }
+      } else if (!commandsState.cmd && S.sel.size && flipSelWalls()) {
+        e.preventDefault();
+        dirty();
+        return;
+      }
+    }
     if (
       e.key === 'Enter' ||
       (e.key === ' ' &&
@@ -45324,7 +45988,7 @@ function updateProps() {
       const ct = computeType(typeOf(e));
       h += `<div class="btnrow"><button class="btn" id="bSecondLight" title="Стены поднимаются до верха стен этажа выше, стены над ними там убираются; перекрытие режется по стенам и окнам">Второй свет — стены на два этажа</button></div>`;
       h +=
-        `<div class="hd">Отделка · А — слева по ходу стены</div>` +
+        `<div class="hd">Отделка · А — наружная (слева по ходу), Б — внутренняя</div>` +
         finRow('fa', 'А', es) +
         (ct.info.lin ? '' : finRow('fb', 'Б', es));
       if (es.length === 1)
@@ -48056,7 +48720,9 @@ function wtEditor(el, t, mode) {
     i = ct.info,
     used = wtUsage(t.id),
     nsel = query('wall', null, selEnts()).length;
-  let h = `<div class="form"><label style="grid-column:1/-1">Название<input id="wtName" value="${esc(t.name)}"></label>`;
+  // the button of the wall command this type stands behind (S.x.wbtn, or the type of the base set)
+  const btnOf = WALL_PRESETS.find(p => ((S.x.wbtn || {})[p.k] || p.wt) === t.id);
+  let h = `<div class="form"><label style="grid-column:1/-1">Название<input id="wtName" value="${esc(t.name)}"></label><label title="Название собирается из полной толщины и состава и меняется вместе с составом"><input type="checkbox" id="wtAutoName" ${t.auto === true ? 'checked' : ''}> Название по толщине и составу</label>${side ? '' : `<label title="Какой тип рисует кнопка в панели команды СТЕНА">Кнопка команды СТЕНА<select id="wtBtn"><option value="">—</option>${WALL_PRESETS.map(p => `<option value="${esc(p.k)}" ${btnOf === p ? 'selected' : ''}>${esc(p.n)}</option>`).join('')}</select></label>`}`;
   if (t.kind === 'knauf') {
     const sd = KN[t.sys];
     h += `<label style="grid-column:1/-1">Система<select data-w="sys">${Object.keys(KN)
@@ -48129,7 +48795,7 @@ function wtEditor(el, t, mode) {
   }
   h += `<div class="hint">${t.kind === 'custom' ? 'Конструктор: слои от стороны А к стороне Б — листы (любой материал и толщина), каркасы (профиль, шаг, крепление, утеплитель внутри), утеплитель, зазоры, кладка и штукатурка. Раскладка листов, каркас, проёмы, усиления и спецификация считаются по этому составу. Макс. высота — ориентир по каталогу профиля с поправкой на шаг и число листов.' : t.kind === 'knauf' ? 'Данные: технические листы КНАУФ (С11, 2025) и техкарта С111. Предельные высоты — для шага 600 мм и обычных требований; при шаге 400/300 допустимая высота больше. Значения с пометкой «ориентир.» сверяйте с актуальным техлистом. Rw зависит от плотности минваты, EI — от типа листа (ГКЛО/ГКЛВО с обеих сторон).' : 'Тип задаёт состав стены. Изменения сразу применяются ко всем стенам этого типа.'}</div>`;
   if (side)
-    h += `<p class="hint" style="margin:4px 0">Это параметры <b>типа</b>: изменения применяются ко всем стенам этого типа (${used} шт.). Чтобы поменять только выбранные стены — «Отдельный тип для выбранных».</p><div class="btnrow"><button class="btn" id="wtSideDup">Отдельный тип для выбранных</button><button class="btn" id="wtSideFlip" title="Сторона А ↔ Б: например, чтобы зазор нароста смотрел на несущую стену">Поменять стороны А↔Б</button><button class="btn" id="wtSideUse">${t.id === S.curWt ? 'Рисую этим типом ✓' : 'Рисовать этим типом'}</button><button class="btn" id="wtSideOpen">Все типы стен…</button></div>`;
+    h += `<p class="hint" style="margin:4px 0">Это параметры <b>типа</b>: изменения применяются ко всем стенам этого типа (${used} шт.). Чтобы поменять только выбранные стены — «Отдельный тип для выбранных».</p><div class="btnrow"><button class="btn" id="wtSideDup">Отдельный тип для выбранных</button><button class="btn" id="wtSideFlip" title="Перевернуть выбранные стены вокруг линии привязки (как в Revit; пробел): сторона А (наружная) ↔ Б — например, чтобы зазор нароста смотрел на несущую стену">Перевернуть (А ↔ Б)</button><button class="btn" id="wtSideUse">${t.id === S.curWt ? 'Рисую этим типом ✓' : 'Рисовать этим типом'}</button><button class="btn" id="wtSideOpen">Все типы стен…</button></div>`;
   else
     h += `<div class="btnrow">${t.kind !== 'custom' ? '<button class="btn" id="wtToC">Открыть в конструкторе (копия)</button>' : ''}<button class="btn pri" id="wtUse">${t.id === S.curWt ? 'Рисую этим типом ✓' : 'Рисовать этим типом'}</button><button class="btn" id="wtApply" ${nsel ? '' : 'disabled'}>Применить к выбранным стенам (${nsel})</button><button class="btn" id="wtDup">Дублировать</button><button class="btn" id="wtDel" ${used || S.wtypes.length < 2 ? 'disabled title="Тип используется"' : ''}>Удалить</button></div>`;
   el.innerHTML = h;
@@ -48163,6 +48829,28 @@ function wtEditor(el, t, mode) {
         commit();
       })
   );
+  const anI = el.querySelector('#wtAutoName');
+  if (anI)
+    anI.onchange = () => {
+      pushUndo();
+      t.auto = anI.checked;
+      syncWalls();
+      changed();
+      rer();
+    };
+  const btI = el.querySelector('#wtBtn');
+  if (btI)
+    btI.onchange = () => {
+      pushUndo();
+      // the type leaves the button it stood behind (that button gets the type of the base set back)
+      for (const p of WALL_PRESETS) if ((S.x.wbtn || {})[p.k] === t.id) wallBtnSet(p.k, '');
+      if (btI.value) wallBtnSet(btI.value, t.id === WALL_PRESETS.find(p => p.k === btI.value).wt ? '' : t.id);
+      changed();
+      rer();
+      log(
+        btI.value ? `Кнопка «${WALL_PRESETS.find(p => p.k === btI.value).n}» рисует «${t.name}»` : 'Тип снят с кнопки'
+      );
+    };
   const nmI = el.querySelector('#wtName');
   nmI.onchange = () => {
     pushUndo();
@@ -48282,15 +48970,8 @@ function wtEditor(el, t, mode) {
       log('Создан отдельный тип для выбранных стен');
     };
     q('#wtSideFlip').onclick = () => {
-      pushUndo();
-      for (const w of query('wall', null, selEnts())) {
-        const L = Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y);
-        [w.a, w.b] = [w.b, w.a];
-        for (const o of query(['door', 'window', 'opening'])) if (o.host === w.id && o.t != null) o.t = L - o.t;
-      }
-      syncWalls();
-      changed();
-      log('Стороны стены поменяны местами (А↔Б)');
+      flipSelWalls(query('wall', null, selEnts()));
+      updateProps();
     };
     q('#wtSideUse').onclick = () => {
       setCurWt(t.id, true);
@@ -48367,8 +49048,8 @@ function drawSection(t, ct, cv_) {
   g.strokeRect(x0 + 0.5, top + 0.5, x1 - x0, bot - top);
   g.font = '11px "IBM Plex Sans", sans-serif';
   g.fillStyle = '#8b939d';
-  g.fillText('А', x0 + 2, top - 3);
-  g.fillText('Б', x0 + 2, bot + 11);
+  g.fillText('А — наружная', x0 + 2, top - 3);
+  g.fillText('Б — внутренняя', x0 + 2, bot + 11);
   const n = lab.length,
     gap = (bot - top) / Math.max(1, n);
   g.font = '12px "IBM Plex Sans", sans-serif';
@@ -48435,10 +49116,12 @@ function wtNewCustom() {
   const t = {
     id: 'wt_' + Date.now().toString(36),
     name: 'Своя стена',
+    auto: true,
     kind: 'custom',
     layers: JSON.parse(JSON.stringify(CTPL.part1.layers))
   };
   wtypesPush(t);
+  syncWalls();
   wtSel = t.id;
   changed();
   renderWT();
@@ -48449,6 +49132,7 @@ function wtNewLayers() {
   const t = {
     id: 'wt_' + Date.now().toString(36),
     name: 'Новая стена',
+    auto: true,
     kind: 'layers',
     layers: [
       { m: 'Штукатурка гипсовая', th: 10 },
@@ -48457,6 +49141,7 @@ function wtNewLayers() {
     ]
   };
   wtypesPush(t);
+  syncWalls();
   wtSel = t.id;
   changed();
   renderWT();
@@ -120868,6 +121553,22 @@ function facePlace(w, t, side) {
   const p = add(add(w.a, mul(wi.u, tt)), mul(wi.n, (side * w.th) / 2));
   return { p, rot: ang(mul(wi.n, side)) + Math.PI / 2 };
 }
+/**
+ * The host wall of a device was flipped (its ends swapped, building flipWall): the place along the wall is counted
+ * from the other end, the side changes sign, the remembered ends are the new ones (so rehostDevices does not take the
+ * swap for a trimmed start).
+ * @param {object} d the device
+ * @param {object} w the wall (its ends already swapped)
+ * @param {number} L the length of the wall
+ */
+function devHostFlip(d, w, L) {
+  if (d.ht != null) d.ht = Math.round((L - d.ht) * 10) / 10;
+  if (d.hs) d.hs = -d.hs;
+  if (w.a && w.b) {
+    d._ha = { x: w.a.x, y: w.a.y };
+    d._hb = { x: w.b.x, y: w.b.y };
+  }
+}
 /** Puts every wall device back on its wall face. Returns the number of moved devices. */
 function rehostDevices() {
   let n = 0;
@@ -146185,6 +146886,10 @@ XT.opening = {
   zLim: (e, k) => openingZLim(e, k),
   layer: 'Стены',
   hosted: true,
+  /** The wall was flipped (flipWall): the opening keeps its place in the room. */
+  hostFlip: (e, w, L) => {
+    if (e.t != null) e.t = L - e.t;
+  },
   prims: e => {
     const I = opInfo(e);
     return I ? closedSegs(I.rect) : [];
@@ -146988,8 +147693,13 @@ function lastWt() {
     return null;
   }
 }
-/** Quick list of wall types at a screen point (the [Тип] option of the wall command). */
-function wtQuickMenu(x, y) {
+/**
+ * Quick list of wall types at a screen point (the [Тип] option of the wall command, «Другой тип…» of its bar).
+ * @param {number} x screen x
+ * @param {number} y screen y
+ * @param {boolean} [below] the list opens down from the point (the bar over the plan); otherwise up from it
+ */
+function wtQuickMenu(x, y, below) {
   const m = $('#flymenu');
   if (!m) return openWT(S.curWt);
   m.classList.remove('grpm');
@@ -147009,7 +147719,7 @@ function wtQuickMenu(x, y) {
   };
   hideMenus();
   m.hidden = false;
-  placePop(m, x, y - m.offsetHeight - 8);
+  placePop(m, x, below ? y : y - m.offsetHeight - 8);
 }
 uiHooks.lastWt = lastWt;
 // a fresh project (nothing restored): the remembered type
@@ -176595,6 +177305,12 @@ function openingOffGroup(pairs, leaving) {
 /** Hooks shared by a door and a window: the opening in the wall. */
 const hostedOpening = {
   hosted: true,
+  /** The wall was flipped (flipWall): the opening keeps its place, its swing and its hinges in the room (Revit: doors and windows do not flip with the wall). */
+  hostFlip: (e, w, L) => {
+    if (e.t != null) e.t = L - e.t;
+    e.flip = !e.flip;
+    if (e.type === 'door' || e.hand !== undefined) e.hand = !e.hand;
+  },
   zLim: (e, k) => openingZLim(e, k),
   prims: e => {
     const I = opInfo(e);
@@ -181702,6 +182418,11 @@ TN.wniche = 'Ниша в стене';
 XT.wniche = {
   layer: 'Стены',
   hosted: true,
+  /** The wall was flipped (flipWall): the niche stays in the same face of the room. */
+  hostFlip: (e, w, L) => {
+    if (e.t != null) e.t = L - e.t;
+    e.side = -(e.side || 1);
+  },
   prims: e => {
     const F = wnFrame(e);
     if (!F) return [];
@@ -185591,8 +186312,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 216036,
+    pk: 'furniture-legrabox-27',
+    o: 424508,
     n: 9996
   },
   {
@@ -185619,8 +186340,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 226032,
+    pk: 'furniture-legrabox-27',
+    o: 434504,
     n: 9996
   },
   {
@@ -185647,8 +186368,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 236028,
+    pk: 'furniture-legrabox-27',
+    o: 444500,
     n: 9996
   },
   {
@@ -185676,8 +186397,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 246024,
+    pk: 'furniture-legrabox-27',
+    o: 454496,
     n: 6988
   },
   {
@@ -185705,8 +186426,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 253012,
+    pk: 'furniture-legrabox-27',
+    o: 461484,
     n: 6964
   },
   {
@@ -185734,8 +186455,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 259976,
+    pk: 'furniture-legrabox-27',
+    o: 468448,
     n: 6932
   },
   {
@@ -185763,8 +186484,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 266908,
+    pk: 'furniture-legrabox-27',
+    o: 475380,
     n: 6924
   },
   {
@@ -192329,6 +193050,872 @@ const LIBMODELS = [
     n: 206780
   },
   {
+    id: 'blum-770k35s0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770K35S0I',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота K (128.5 мм), 40 кг, NL 350 мм 770K35S0I',
+    def: false,
+    file: 'blum-770k35s0i.kmb',
+    bbox: [-58.5, -607.65, -9.5, 369.9, 47.65, 243.8],
+    tris: 33646,
+    parts: ['side1', 'frontfix1', 'runner1', 'rearfix1', 'rearfix2', 'frontfix2', 'runner2', 'side2'],
+    meta: {
+      size: [428.4, 253.3, 655.3],
+      kind: 'drawer-set',
+      heightLetter: 'K',
+      height: 128.5,
+      load: 40,
+      nl: 350,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=350 mm',
+      tris: 34544,
+      src: 'https://3dwarehouse.sketchup.com/model/40a8ffe9-5214-4c4f-b240-d75b775df8f0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-leg',
+    o: 114624,
+    n: 310744
+  },
+  {
+    id: 'blum-770k35s0s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770K35S0S',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота K (128.5 мм), 40 кг, NL 350 мм 770K35S0S',
+    def: false,
+    file: 'blum-770k35s0s.kmb',
+    bbox: [-7.3, -606.5, 0, 336.4, 46.05, 252.15],
+    tris: 33784,
+    parts: ['side1', 'frontfix1', 'frontfix2', 'runner1', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [343.7, 252.2, 652.5],
+      kind: 'drawer-set',
+      heightLetter: 'K',
+      height: 128.5,
+      load: 40,
+      nl: 350,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=350 mm',
+      tris: 34544,
+      src: 'https://3dwarehouse.sketchup.com/model/a5af910c-27d8-45ee-b2c0-aa46e7130f58 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox',
+    o: 0,
+    n: 311604
+  },
+  {
+    id: 'blum-770k40s0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770K40S0I',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота K (128.5 мм), 40 кг, NL 400 мм 770K40S0I',
+    def: false,
+    file: 'blum-770k40s0i.kmb',
+    bbox: [-176.95, -727.65, 0, 377.1, 0, 216.4],
+    tris: 33757,
+    parts: ['side1', 'frontfix1', 'frontfix2', 'rearfix1', 'runner1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [554, 216.4, 727.7],
+      kind: 'drawer-set',
+      heightLetter: 'K',
+      height: 128.5,
+      load: 40,
+      nl: 400,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=400 mm',
+      tris: 34554,
+      src: 'https://3dwarehouse.sketchup.com/model/84158b13-b17c-461d-ac5c-c74c8a7a43e6 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-2',
+    o: 0,
+    n: 311564
+  },
+  {
+    id: 'blum-770k45s0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770K45S0I',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота K (128.5 мм), 40 кг, NL 450 мм 770K45S0I',
+    def: false,
+    file: 'blum-770k45s0i.kmb',
+    bbox: [-11.1, -793.45, 0, 393.4, 72, 284.5],
+    tris: 34354,
+    parts: ['frontfix1', 'side1', 'runner1', 'rearfix1', 'frontfix2', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [404.5, 284.5, 865.5],
+      kind: 'drawer-set',
+      heightLetter: 'K',
+      height: 128.5,
+      load: 40,
+      nl: 450,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=450 mm',
+      tris: 35184,
+      src: 'https://3dwarehouse.sketchup.com/model/783a12d7-01a4-4ca0-9196-da690371de28 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-3',
+    o: 0,
+    n: 316916
+  },
+  {
+    id: 'blum-770k45s0s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770K45S0S',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота K (128.5 мм), 40 кг, NL 450 мм 770K45S0S',
+    def: false,
+    file: 'blum-770k45s0s.kmb',
+    bbox: [-30.3, -739.95, 0, 382.6, 94.55, 255.25],
+    tris: 34334,
+    parts: ['side1', 'frontfix1', 'runner1', 'rearfix1', 'frontfix2', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [412.9, 255.3, 834.5],
+      kind: 'drawer-set',
+      heightLetter: 'K',
+      height: 128.5,
+      load: 40,
+      nl: 450,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=450 mm',
+      tris: 35184,
+      src: 'https://3dwarehouse.sketchup.com/model/83e171b8-632c-43e4-be4e-26c541021e9a (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-4',
+    o: 0,
+    n: 316956
+  },
+  {
+    id: 'blum-770k50s0s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770K50S0S',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота K (128.5 мм), 40 кг, NL 500 мм 770K50S0S',
+    def: false,
+    file: 'blum-770k50s0s.kmb',
+    bbox: [0, -884.25, 0, 367.9, 89.4, 286.35],
+    tris: 34736,
+    parts: ['runner1', 'side1', 'rearfix1', 'frontfix1', 'rearfix2', 'frontfix2', 'runner2', 'side2'],
+    meta: {
+      size: [367.9, 286.4, 973.6],
+      kind: 'drawer-set',
+      heightLetter: 'K',
+      height: 128.5,
+      load: 40,
+      nl: 500,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height K (128.5 mm), 40 kg, NL=500 mm',
+      tris: 35514,
+      src: 'https://3dwarehouse.sketchup.com/model/f8712cb1-5e76-422a-91cc-8e2b0914076f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-5',
+    o: 0,
+    n: 320240
+  },
+  {
+    id: 'blum-770m27s0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770M27S0I',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90 мм), 40 кг, NL 270 мм 770M27S0I',
+    def: false,
+    file: 'blum-770m27s0i.kmb',
+    bbox: [-109.55, -462.65, 0, 324.55, 24.4, 172.45],
+    tris: 29682,
+    parts: ['side1', 'frontfix1', 'frontfix2', 'runner1', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [434.1, 172.5, 487.1],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90,
+      load: 40,
+      nl: 270,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=270 mm',
+      tris: 30374,
+      src: 'https://3dwarehouse.sketchup.com/model/1b2fcf36-6638-473c-af28-15192804926d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-6',
+    o: 0,
+    n: 273140
+  },
+  {
+    id: 'blum-770m27s0s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770M27S0S',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90 мм), 40 кг, NL 270 мм 770M27S0S',
+    def: false,
+    file: 'blum-770m27s0s.kmb',
+    bbox: [0, -466.2, 0, 347.15, 49.35, 215.05],
+    tris: 29751,
+    parts: ['side1', 'frontfix1', 'frontfix2', 'runner1', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [347.2, 215, 515.6],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90,
+      load: 40,
+      nl: 270,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=270 mm',
+      tris: 30374,
+      src: 'https://3dwarehouse.sketchup.com/model/3921406d-88fe-40c0-af1b-804cc67afe30 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-7',
+    o: 0,
+    n: 273512
+  },
+  {
+    id: 'blum-770m35s0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770M35S0I',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90 мм), 40 кг, NL 350 мм 770M35S0I',
+    def: false,
+    file: 'blum-770m35s0i.kmb',
+    bbox: [-54.15, -588.6, 0, 350.2, 53.8, 194.15],
+    tris: 31592,
+    parts: ['side1', 'frontfix1', 'runner1', 'rearfix1', 'frontfix2', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [404.3, 194.1, 642.4],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90,
+      load: 40,
+      nl: 350,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=350 mm',
+      tris: 32232,
+      src: 'https://3dwarehouse.sketchup.com/model/0c86eba8-bf80-47f9-b5ff-5c43ba85ad75 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-8',
+    o: 0,
+    n: 290184
+  },
+  {
+    id: 'blum-770m35s0s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770M35S0S',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90 мм), 40 кг, NL 350 мм 770M35S0S',
+    def: false,
+    file: 'blum-770m35s0s.kmb',
+    bbox: [4.9, -537.65, 0, 358.15, 49.25, 200.75],
+    tris: 31622,
+    parts: ['frontfix1', 'side1', 'runner1', 'frontfix2', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [353.3, 200.7, 586.9],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90,
+      load: 40,
+      nl: 350,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=350 mm',
+      tris: 32232,
+      src: 'https://3dwarehouse.sketchup.com/model/a38ba6f7-505c-4b15-bd2b-dd50ac6971b3 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-9',
+    o: 0,
+    n: 290472
+  },
+  {
+    id: 'blum-770m40s0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770M40S0I',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90 мм), NL 400 мм 770M40S0I',
+    def: false,
+    file: 'blum-770m40s0i.kmb',
+    bbox: [-61.9, -673.9, 0, 362.8, 0, 222.85],
+    tris: 31509,
+    parts: ['frontfix1', 'side1', 'frontfix2', 'runner1', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [424.7, 222.8, 673.9],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90,
+      nl: 400,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), NL=400 mm',
+      tris: 32242,
+      src: 'https://3dwarehouse.sketchup.com/model/fdb54d0a-e8f9-41ad-a655-102709bbe9c6 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-10',
+    o: 0,
+    n: 289564
+  },
+  {
+    id: 'blum-770m40s0s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770M40S0S',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90 мм), NL 400 мм 770M40S0S',
+    def: false,
+    file: 'blum-770m40s0s.kmb',
+    bbox: [-61.15, -548.35, 0, 445.45, 0.1, 210.25],
+    tris: 31598,
+    parts: ['frontfix1', 'side1', 'frontfix2', 'runner1', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [506.6, 210.3, 548.4],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90,
+      nl: 400,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), NL=400 mm',
+      tris: 32242,
+      src: 'https://3dwarehouse.sketchup.com/model/c2625f0e-b078-4a75-b755-9e6f3ffdee4d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-11',
+    o: 0,
+    n: 290104
+  },
+  {
+    id: 'blum-770m45s0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770M45S0I',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90 мм), 40 кг, NL 450 мм 770M45S0I',
+    def: false,
+    file: 'blum-770m45s0i.kmb',
+    bbox: [-81.05, -699.85, 0, 372.15, -10.3, 220.1],
+    tris: 32188,
+    parts: ['frontfix1', 'frontfix2', 'side1', 'runner1', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [453.2, 220.1, 689.6],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90,
+      load: 40,
+      nl: 450,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=450 mm',
+      tris: 32872,
+      src: 'https://3dwarehouse.sketchup.com/model/780ba747-572a-4543-b364-ce1aacced032 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-12',
+    o: 0,
+    n: 295588
+  },
+  {
+    id: 'blum-770m45s0s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770M45S0S',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90 мм), 40 кг, NL 450 мм 770M45S0S',
+    def: false,
+    file: 'blum-770m45s0s.kmb',
+    bbox: [-81.75, -655.7, -3.05, 357.85, -14.1, 202.35],
+    tris: 32186,
+    parts: ['frontfix1', 'side1', 'frontfix2', 'runner1', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [439.6, 205.4, 641.6],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90,
+      load: 40,
+      nl: 450,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=450 mm',
+      tris: 32872,
+      src: 'https://3dwarehouse.sketchup.com/model/e78b1167-a060-434e-aed3-f03dfee899c9 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-13',
+    o: 0,
+    n: 295476
+  },
+  {
+    id: 'blum-770m50s0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770M50S0I',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90 мм), 40 кг, NL 500 мм 770M50S0I',
+    def: false,
+    file: 'blum-770m50s0i.kmb',
+    bbox: [-92.2, -732.35, 0, 356.45, 46.05, 179.55],
+    tris: 32506,
+    parts: ['side1', 'frontfix1', 'frontfix2', 'runner1', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [448.7, 179.5, 778.4],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90,
+      load: 40,
+      nl: 500,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=500 mm',
+      tris: 33202,
+      src: 'https://3dwarehouse.sketchup.com/model/37a11e96-dddb-41b8-8342-80fcdafeeb55 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-14',
+    o: 0,
+    n: 298456
+  },
+  {
+    id: 'blum-770m50s0s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770M50S0S',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90 мм), 40 кг, NL 500 мм 770M50S0S',
+    def: false,
+    file: 'blum-770m50s0s.kmb',
+    bbox: [-67.3, -656.75, 0, 404.95, 51, 218.2],
+    tris: 32578,
+    parts: ['frontfix1', 'side1', 'frontfix2', 'runner1', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [472.3, 218.2, 707.8],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90,
+      load: 40,
+      nl: 500,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=500 mm',
+      tris: 33200,
+      src: 'https://3dwarehouse.sketchup.com/model/2e6034f7-d1c2-4065-b1b6-be8f362b6653 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-15',
+    o: 0,
+    n: 298856
+  },
+  {
+    id: 'blum-770m55s0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770M55S0I',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90 мм), 40 кг, NL 550 мм 770M55S0I',
+    def: false,
+    file: 'blum-770m55s0i.kmb',
+    bbox: [-92, -770.35, 0, 389.3, 23.45, 184.1],
+    tris: 33913,
+    parts: ['side1', 'frontfix1', 'frontfix2', 'runner1', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [481.3, 184.1, 793.8],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90,
+      load: 40,
+      nl: 550,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=550 mm',
+      tris: 34664,
+      src: 'https://3dwarehouse.sketchup.com/model/6ba869b5-3a4f-425e-89c7-569e80d4116b (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-16',
+    o: 0,
+    n: 311140
+  },
+  {
+    id: 'blum-770m55s0s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '770M55S0S',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90 мм), 40 кг, NL 550 мм 770M55S0S',
+    def: false,
+    file: 'blum-770m55s0s.kmb',
+    bbox: [-276, -860.8, 0, 387.5, 21.5, 113.25],
+    tris: 34012,
+    parts: ['side1', 'frontfix1', 'frontfix2', 'runner1', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [663.5, 113.2, 882.3],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90,
+      load: 40,
+      nl: 550,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90 mm), 40 kg, NL=550 mm',
+      tris: 34664,
+      src: 'https://3dwarehouse.sketchup.com/model/b799a738-b64f-4a71-82df-4ef00082eb32 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-17',
+    o: 0,
+    n: 311872
+  },
+  {
+    id: 'blum-773m45s0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '773M45S0I',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90.5 мм), 70 кг, NL 450 мм 773M45S0I',
+    def: false,
+    file: 'blum-773m45s0i.kmb',
+    bbox: [-101.6, -667.8, 0, 361.65, 46.05, 141.8],
+    tris: 34227,
+    parts: ['side1', 'runner1', 'frontfix1', 'frontfix2', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [463.3, 141.8, 713.9],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90.5,
+      load: 70,
+      nl: 450,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=450 mm',
+      tris: 34964,
+      src: 'https://3dwarehouse.sketchup.com/model/e3fd1efb-b74c-43ce-b598-8778d0237432 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-18',
+    o: 0,
+    n: 313932
+  },
+  {
+    id: 'blum-773m45s0s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '773M45S0S',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90.5 мм), 70 кг, NL 450 мм 773M45S0S',
+    def: false,
+    file: 'blum-773m45s0s.kmb',
+    bbox: [-53.95, -663.6, 0, 352.25, 44.15, 172.15],
+    tris: 34314,
+    parts: ['side1', 'runner1', 'frontfix1', 'frontfix2', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [406.2, 172.2, 707.8],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90.5,
+      load: 70,
+      nl: 450,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=450 mm',
+      tris: 34964,
+      src: 'https://3dwarehouse.sketchup.com/model/828b88c1-c2fb-4642-83c2-850f2bb15048 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-19',
+    o: 0,
+    n: 314616
+  },
+  {
+    id: 'blum-773m50s0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '773M50S0I',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90.5 мм), 70 кг, NL 500 мм 773M50S0I',
+    def: false,
+    file: 'blum-773m50s0i.kmb',
+    bbox: [-66.65, -645.75, 0, 391.35, 52.8, 157.05],
+    tris: 34562,
+    parts: ['side1', 'runner1', 'frontfix1', 'frontfix2', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [458, 157.1, 698.6],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90.5,
+      load: 70,
+      nl: 500,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=500 mm',
+      tris: 35294,
+      src: 'https://3dwarehouse.sketchup.com/model/d8ea38bb-5ad9-4a7e-9537-6b886be4bec5 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-20',
+    o: 0,
+    n: 316940
+  },
+  {
+    id: 'blum-773m50s0s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '773M50S0S',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90.5 мм), 70 кг, NL 500 мм 773M50S0S',
+    def: false,
+    file: 'blum-773m50s0s.kmb',
+    bbox: [0, -666.8, 0, 386.85, 52.15, 184.85],
+    tris: 34637,
+    parts: ['side1', 'runner1', 'frontfix1', 'frontfix2', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [386.9, 184.9, 718.9],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90.5,
+      load: 70,
+      nl: 500,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=500 mm',
+      tris: 35292,
+      src: 'https://3dwarehouse.sketchup.com/model/e7b16672-fa77-4cb3-bba7-a5810577e499 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-21',
+    o: 0,
+    n: 317428
+  },
+  {
+    id: 'blum-773m55s0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '773M55S0I',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90.5 мм), 70 кг, NL 550 мм 773M55S0I',
+    def: false,
+    file: 'blum-773m55s0i.kmb',
+    bbox: [-122.25, -693.65, 0, 406.55, 54.35, 146.45],
+    tris: 34572,
+    parts: ['side1', 'runner1', 'frontfix1', 'frontfix2', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [528.8, 146.5, 748],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90.5,
+      load: 70,
+      nl: 550,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=550 mm',
+      tris: 35292,
+      src: 'https://3dwarehouse.sketchup.com/model/d5c3ca18-22ac-4c0c-a598-561b101fac4c (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-22',
+    o: 0,
+    n: 317072
+  },
+  {
+    id: 'blum-773m55s0s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '773M55S0S',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90.5 мм), 70 кг, NL 550 мм 773M55S0S',
+    def: false,
+    file: 'blum-773m55s0s.kmb',
+    bbox: [-1.55, -666.1, 0, 405.45, 53.45, 202.35],
+    tris: 34658,
+    parts: ['runner1', 'side1', 'frontfix1', 'frontfix2', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [407, 202.3, 719.5],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90.5,
+      load: 70,
+      nl: 550,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=550 mm',
+      tris: 35292,
+      src: 'https://3dwarehouse.sketchup.com/model/22cda473-0cc9-41bd-a5b3-1f00457c55a3 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-23',
+    o: 0,
+    n: 317488
+  },
+  {
+    id: 'blum-773m60s0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '773M60S0I',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90.5 мм), 70 кг, NL 600 мм 773M60S0I',
+    def: false,
+    file: 'blum-773m60s0i.kmb',
+    bbox: [-100, -718.25, 0, 414.5, 55.35, 163.4],
+    tris: 35229,
+    parts: ['side1', 'runner1', 'frontfix1', 'frontfix2', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [514.5, 163.4, 773.6],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90.5,
+      load: 70,
+      nl: 600,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=600 mm',
+      tris: 35930,
+      src: 'https://3dwarehouse.sketchup.com/model/c62297a7-4840-4bda-bb26-2f8460b2a028 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-24',
+    o: 0,
+    n: 323004
+  },
+  {
+    id: 'blum-773m60s0s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '773M60S0S',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90.5 мм), 70 кг, NL 600 мм 773M60S0S',
+    def: false,
+    file: 'blum-773m60s0s.kmb',
+    bbox: [-0.05, -715.7, 0, 399.8, 54.15, 181.7],
+    tris: 35262,
+    parts: ['runner1', 'side1', 'frontfix1', 'frontfix2', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [399.8, 181.7, 769.8],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90.5,
+      load: 70,
+      nl: 600,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=600 mm',
+      tris: 35932,
+      src: 'https://3dwarehouse.sketchup.com/model/80a2c5aa-de26-4b6c-b90e-5847ccee589a (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-25',
+    o: 0,
+    n: 323048
+  },
+  {
+    id: 'blum-773m65s0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '773M65S0I',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90.5 мм), 70 кг, NL 650 мм 773M65S0I',
+    def: false,
+    file: 'blum-773m65s0i.kmb',
+    bbox: [0, -795.7, 0, 424.5, 49.45, 197.6],
+    tris: 35205,
+    parts: ['runner1', 'side1', 'frontfix1', 'frontfix2', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [424.5, 197.6, 845.2],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90.5,
+      load: 70,
+      nl: 650,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=650 mm',
+      tris: 35934,
+      src: 'https://3dwarehouse.sketchup.com/model/1c2d0ad4-931f-43c3-a73f-38cda4dbe12b (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-26',
+    o: 0,
+    n: 322744
+  },
+  {
+    id: 'blum-773m65s0s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: '773M65S0S',
+    name: 'Набор выдвижного ящика LEGRABOX pure BLUMOTION, высота M (90.5 мм), 70 кг, NL 650 мм 773M65S0S',
+    def: false,
+    file: 'blum-773m65s0s.kmb',
+    bbox: [-46.05, -778.15, 0, 402.8, 47.9, 170.6],
+    tris: 35272,
+    parts: ['side1', 'runner1', 'frontfix1', 'frontfix2', 'rearfix1', 'rearfix2', 'runner2', 'side2'],
+    meta: {
+      size: [448.8, 170.6, 826],
+      kind: 'drawer-set',
+      heightLetter: 'M',
+      height: 90.5,
+      load: 70,
+      nl: 650,
+      descEn: 'LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, drawer, height M (90.5 mm), 70 kg, NL=650 mm',
+      tris: 35934,
+      src: 'https://3dwarehouse.sketchup.com/model/c70a9e3c-fc52-4ade-ae6e-ceaf78349a05 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-27',
+    o: 0,
+    n: 323096
+  },
+  {
     id: 'blum-78z550ata6',
     section: 'furniture',
     type: 'liftfix',
@@ -194240,8 +195827,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 114624,
+    pk: 'furniture-legrabox-27',
+    o: 323096,
     n: 22792
   },
   {
@@ -194267,8 +195854,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 137416,
+    pk: 'furniture-legrabox-27',
+    o: 345888,
     n: 78620
   },
   {
@@ -231735,8 +233322,116 @@ const LIBPACKS = {
     h: '409a356ca3a1ce9d'
   },
   'furniture-leg': {
-    n: 273832,
-    h: '6ec53047d9aa35df'
+    n: 425368,
+    h: '1bfe899e25b53e0e'
+  },
+  'furniture-legrabox': {
+    n: 311604,
+    h: 'f9afaf0a7bc55e5e'
+  },
+  'furniture-legrabox-2': {
+    n: 311564,
+    h: '223c4da949413faa'
+  },
+  'furniture-legrabox-3': {
+    n: 316916,
+    h: '234b6a1943cf9021'
+  },
+  'furniture-legrabox-4': {
+    n: 316956,
+    h: 'fd5b962469c7e509'
+  },
+  'furniture-legrabox-5': {
+    n: 320240,
+    h: 'e2bfb1b1777b27e5'
+  },
+  'furniture-legrabox-6': {
+    n: 273140,
+    h: 'e56674de4e4cdda5'
+  },
+  'furniture-legrabox-7': {
+    n: 273512,
+    h: 'c264fa182cc43a56'
+  },
+  'furniture-legrabox-8': {
+    n: 290184,
+    h: 'f4dd75a90124fc45'
+  },
+  'furniture-legrabox-9': {
+    n: 290472,
+    h: '0c58081d844e6333'
+  },
+  'furniture-legrabox-10': {
+    n: 289564,
+    h: 'e23738ecc83c213d'
+  },
+  'furniture-legrabox-11': {
+    n: 290104,
+    h: '7b69d6f9e32010c3'
+  },
+  'furniture-legrabox-12': {
+    n: 295588,
+    h: '838a84ae705a97ee'
+  },
+  'furniture-legrabox-13': {
+    n: 295476,
+    h: '6b81858c8670282e'
+  },
+  'furniture-legrabox-14': {
+    n: 298456,
+    h: '93b779b509b5d5be'
+  },
+  'furniture-legrabox-15': {
+    n: 298856,
+    h: 'ba0865dceada65f3'
+  },
+  'furniture-legrabox-16': {
+    n: 311140,
+    h: '7dbcbba75271c852'
+  },
+  'furniture-legrabox-17': {
+    n: 311872,
+    h: '9eb34deefe89cc95'
+  },
+  'furniture-legrabox-18': {
+    n: 313932,
+    h: '778a4610d02261b5'
+  },
+  'furniture-legrabox-19': {
+    n: 314616,
+    h: '5abd5db5b57e73db'
+  },
+  'furniture-legrabox-20': {
+    n: 316940,
+    h: 'd1d71cad8c1afe07'
+  },
+  'furniture-legrabox-21': {
+    n: 317428,
+    h: '53a2e92bdcc76814'
+  },
+  'furniture-legrabox-22': {
+    n: 317072,
+    h: '4cf35ccf0f5ea113'
+  },
+  'furniture-legrabox-23': {
+    n: 317488,
+    h: '8290a78bf6bc0f5d'
+  },
+  'furniture-legrabox-24': {
+    n: 323004,
+    h: 'deb2d1c2f0bba3d6'
+  },
+  'furniture-legrabox-25': {
+    n: 323048,
+    h: '7bba64ee17bb1d48'
+  },
+  'furniture-legrabox-26': {
+    n: 322744,
+    h: '603a18cf3a2eedee'
+  },
+  'furniture-legrabox-27': {
+    n: 482304,
+    h: '9db47e9c01a00f0b'
   },
   'furniture-lift': {
     n: 522556,
@@ -234057,7 +235752,10 @@ function clipSpec(put, routes, section) {
 
 
 
+
 XT.dev = {
+  /** The wall was flipped (flipWall): a wall device stays on the same face of the room (devHostFlip). */
+  hostFlip: (e, w, L) => devHostFlip(e, w, L),
   /** Miniature of a row: the device itself for the rows «Выключатель …» / «Розетка …» (frames and boxes are its parts); a cable outlet has no picture of its own (a placeholder box). */
   specThumb: (e, row) =>
     e.kind === 'eout' ? false : /^(Выключатель|Розетка)\s/.test(row.name || '') ? true : undefined,

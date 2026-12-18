@@ -237,7 +237,8 @@ setTimeout(() => {
     // the specification is assembled for both floors
     renderSpec();
     const html = $('#spec').innerHTML;
-    ok(/Газобетон D500 300/.test(html) && /Инсталляция/.test(html), 'specification rows');
+    // names of wall types by the full thickness (ws1, rule of the owner 2026-12-18)
+    ok(/Наружная 400 — газобетон 300/.test(html) && /Инсталляция/.test(html), 'specification rows');
     // the villa is still built (it is the object of many regression tests)
     sample('villa');
     ok(LV().list.length === 1 && S.ents.some(e => e.type === 'roof' && e.kind === 'gable'), 'the villa is kept');

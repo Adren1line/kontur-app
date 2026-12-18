@@ -3313,6 +3313,43 @@ label.ck {
 #cmdBar[hidden] {
   display: none;
 }
+/* the Options Bar of a command (the wall command): lists, check boxes, numbers, dividers */
+#cmdBar {
+  align-items: center;
+  flex-wrap: wrap;
+  /* absolute at left 50 %: without max-content the box would shrink to half of the plan and wrap */
+  width: max-content;
+  max-width: calc(100% - 24px);
+  justify-content: center;
+}
+#cmdBar .cbsep {
+  width: 1px;
+  align-self: stretch;
+  margin: 3px 4px;
+  background: var(--line);
+}
+#cmdBar .cbf {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+#cmdBar .cbf select,
+#cmdBar .cbf input[type='text'] {
+  background: var(--panel2);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 4px;
+  font: inherit;
+}
+#cmdBar .cbf input[type='text'] {
+  width: 56px;
+  text-align: right;
+}
 
 /* the panel tab: sections, checks, tables, 3D */
 .pnbadge {

@@ -325,6 +325,7 @@ export const MENUS = [
       { n: 'Интерфейс…', a: () => openUI() },
       { n: 'Объектная привязка…', k: 'F3', a: () => setTimeout(() => clickId('bOs'), 0) },
       { n: 'Стили текста и размеров…', k: 'шрифты, окончания', a: () => uiHooks.textStyles && uiHooks.textStyles() },
+      { n: 'Кнопки команды СТЕНА…', k: 'наружная, внутренняя, перегородка', a: () => openWT(S.curWt) },
       { h: 'Черчение' },
       ...drawModeItems(),
       '-',

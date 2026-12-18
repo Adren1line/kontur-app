@@ -103,6 +103,7 @@
  * @property {(e)=>null|IfcSolid[]} ifcSolids  IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline), { k:'bar', a, b, w, h, col } (a rectangular bar between two points), { k:'ext', pts:[[x,y]], holes?, z0, depth, col } (a prism over a plan outline); null — use the mesh
  * Behaviour flags and hooks
  * @property {boolean} hosted             lives on a host element (e.host): moved/copied/deleted with it
+ * @property {(e,w,L:number)=>void} hostFlip  the host wall `w` was flipped (flipWall of building/walls/walls.js: its ends swapped, the length `L` along the old axis): the element stays where it is in the room — the place along the wall becomes L − t, the side of the wall changes sign. Called by flipWall for every element with e.host = w.id. Types: door, window (the shared hostedOpening record), opening, wniche, dev
  * @property {string|((e)=>string)} net   engineering network for the network view ('el', 'water', …)
  * @property {string} topKind            the switch of «Потолок» in 3D that hides the element ('beam' — «Ригели»; the other kinds are decided by view3d/cutaway.js)
  * @property {boolean} struct             load-bearing structure

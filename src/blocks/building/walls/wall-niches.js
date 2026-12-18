@@ -96,6 +96,11 @@ TN.wniche = 'Ниша в стене';
 XT.wniche = {
   layer: 'Стены',
   hosted: true,
+  /** The wall was flipped (flipWall): the niche stays in the same face of the room. */
+  hostFlip: (e, w, L) => {
+    if (e.t != null) e.t = L - e.t;
+    e.side = -(e.side || 1);
+  },
   prims: e => {
     const F = wnFrame(e);
     if (!F) return [];
