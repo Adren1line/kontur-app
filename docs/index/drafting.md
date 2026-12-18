@@ -83,19 +83,20 @@ Drafting draw commands: polygon, ellipse, spline, construction lines, points, ha
 | `defineTools: divide` | 588 | — | Поделить / Разметить |
 | `defineTools: measure` | 598 | — |  |
 
-### src/blocks/drafting/dynamic-input.js (175 строк)
+### src/blocks/drafting/dynamic-input.js (186 строк)
 
 Dynamic input (length/angle next to the cursor) and edge grips of polylines/rectangles/slabs
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `DYN` | 18 | э | AutoCAD-style drafting: dynamic input (length / angle on the rubber band), new draw tools (polygon, ellipse, spline, xline, ray, point, hat… (shell 2, commands 1) |
-| `dynOn` | 19 | э | (shell 1, view2d 1) |
-| `dynPt` | 22 | э | the point the command receives: a locked length (Tab) is applied along the cursor direction (commands 1, view2d 1) |
-| `dynBox` | 31 | — |  |
-| `drawDyn` | 59 | э | AutoCAD-like dynamic input drawn at the cursor: aligned dimension + angle arc, or X/Y before the first point (view2d 1) |
-| `edgeGrips` | 131 | э | (building 2, heating 1) |
-| `initDynamicInput` | 164 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `DYN` | 19 | э | AutoCAD-style drafting: dynamic input (length / angle on the rubber band), new draw tools (polygon, ellipse, spline, xline, ray, point, hat… (shell 2, commands 1) |
+| `dynOn` | 20 | э | (shell 1, view2d 1) |
+| `dynPt` | 23 | э | the point the command receives: a locked length (Tab) is applied along the cursor direction (commands 1, view2d 1) |
+| `dynBox` | 32 | — |  |
+| `drawDyn` | 60 | э | AutoCAD-like dynamic input drawn at the cursor: aligned dimension + angle arc, or X/Y before the first point (view2d 1) |
+| `edgeGrips` | 139 | э | Grips at the middles of the segments of an outline (of an arc segment — at the middle of the arc): a drag moves the whole side along its no… (building 2, heating 1) |
+| `uiHooks.edgeGrips` | 172 | — | The edge grips for the types of the blocks below that keep an outline in their own data (a slab opening of a free shape): `uiHooks.edgeGrip… |
+| `initDynamicInput` | 175 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
 ### src/blocks/drafting/entities.js (600 строк)
 
@@ -260,7 +261,7 @@ Polylines with arc segments (bulges): geometry, sub-paths, the PLINE command
 | `mkPline` | 166 | э | The PLINE command (commands 1) |
 | `uiHooks.mkPline` | 290 | — | The PLINE command for the tools that draw polylines into their own data (the floor constructor): `uiHooks.mkPline({ sink })` |
 
-### src/blocks/drafting/prims-xt.js (218 строк)
+### src/blocks/drafting/prims-xt.js (220 строк)
 
 XT.line, XT.pline, XT.circle, XT.arc — the plain drafting primitives in the registry of element types: plan primitives, snap points, sample points, mapping (mo…
 
@@ -272,8 +273,8 @@ XT.line, XT.pline, XT.circle, XT.arc — the plain drafting primitives in the re
 | `drawPrims` | 57 | — |  |
 | `XT.line` | 59 | — |  |
 | `XT.pline` | 83 | — |  |
-| `XT.circle` | 145 | — |  |
-| `XT.arc` | 171 | — |  |
+| `XT.circle` | 147 | — |  |
+| `XT.arc` | 173 | — |  |
 
 ### src/blocks/drafting/stages.js (489 строк)
 
@@ -339,17 +340,23 @@ Text: fonts, annotative height, multi-line layout, in-place editor, the TEXT com
 | `textEditor` | 104 | э | (shell 1) |
 | `mkText` | 233 | э | (commands 1) |
 
-### src/blocks/drafting/vertex-edit.js (101 строк)
+### src/blocks/drafting/vertex-edit.js (204 строк)
 
 Editing the vertices of anything drawn through points (polylines, splines, pipes, wires, ducts, tracks, slabs, ceilings, roofs, railings…), as with the multifu…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `isClosedPts` | 30 | э | (view2d 1) |
-| `gripVertex` | 36 | э | The vertex a grip stands on: {e, i} or null (shell 2, view2d 1) |
-| `gripEdge` | 44 | э | The segment an edge grip stands on (its middle): {e, i} — between points i and i+1 — or null (shell 2, view2d 1) |
-| `minPts` | 53 | — |  |
-| `canRemoveVertex` | 56 | э | (shell 1) |
-| `removeVertex` | 60 | э | Removes vertex i: the neighbours are joined directly (shell 1) |
-| `addVertex` | 77 | э | Adds a vertex in the middle of the segment i → i+1 (or at the point p on it) (shell 1) |
-| `deleteHoveredVertex` | 95 | э | Delete over a grip: true when a vertex was handled (the object itself is not erased) (shell 1) |
+| `isClosedPts` | 36 | э | (view2d 1) |
+| `hasArcEdges` | 44 | э | True when the outline of the element keeps arc segments as bulges in `e.b` (the hook `XT.<type>.arcEdges`) (shell 1) |
+| `bulgesOf` | 49 | — | The bulges of an outline as numbers, one per point (missing ones are 0); a copy |
+| `edgeIsArc` | 56 | э | True when the segment i → i+1 of an outline with arc segments is an arc (shell 1) |
+| `bulgeThrough` | 67 | — | Bulge of the arc from a to b that passes through the point p (the sign as in a polyline: positive — counter-clockwise from a to b); 0 when… |
+| `arcEdgeGrip` | 87 | э | A grip that bends the segment i → i+1 of an outline with arc segments: the point the grip is put to lies on the arc (on the chord — a strai… (shell 1) |
+| `straightenEdge` | 110 | э | Makes the arc segment i → i+1 of an outline straight again (shell 1) |
+| `gripVertex` | 122 | э | The vertex a grip stands on: {e, i} or null (shell 2, view2d 1) |
+| `gripEdge` | 130 | э | The segment an edge grip stands on (its middle): {e, i} — between points i and i+1 — or null (shell 2, view2d 1) |
+| `minPts` | 139 | — |  |
+| `canRemoveVertex` | 142 | э | (shell 1) |
+| `removeVertex` | 146 | э | Removes vertex i: the neighbours are joined directly (shell 1) |
+| `addVertex` | 171 | э | Adds a vertex in the middle of the segment i → i+1 (or at the point p on it); on an arc segment — in the middle of the arc, which becomes t… (shell 1) |
+| `deleteHoveredVertex` | 198 | э | Delete over a grip: true when a vertex was handled (the object itself is not erased) (shell 1) |

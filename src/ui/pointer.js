@@ -15,7 +15,14 @@ import {
   startCmd,
   wantsPoint
 } from '../blocks/commands/index.js';
-import { addVertex, gripEdge, gripVertex, removeVertex } from '../blocks/drafting/index.js';
+import {
+  addVertex,
+  arcEdgeGrip,
+  gripEdge,
+  gripVertex,
+  removeVertex,
+  straightenEdge
+} from '../blocks/drafting/index.js';
 import {
   acquire,
   cur,
@@ -507,14 +514,23 @@ function initPointerRest() {
       refreshPrompt();
     } else if (a.startsWith('opt:')) sendInput(a.slice(4));
     else if (a === 'snap') showSnapMenu(e.clientX, e.clientY);
-    else if (a === 'vdel' || a === 'vadd' || a === 'vmove' || a === 'vadde' || a === 'vsegm') {
+    else if (['vdel', 'vadd', 'vmove', 'vadde', 'vsegm', 'varc', 'vline'].includes(a)) {
       const it = CTX.grip;
       const v = gripVertex(it),
         ge = gripEdge(it);
       if (a === 'vdel' && v) removeVertex(v.e, v.i);
       else if (a === 'vadd' && v) addVertex(v.e, v.i < v.e.pts.length - 1 ? v.i : v.i - 1);
       else if (a === 'vadde' && ge) addVertex(ge.e, ge.i, it.g.p);
-      else if (a === 'vsegm' && it) {
+      else if (a === 'vline' && ge) straightenEdge(ge.e, ge.i);
+      else if (a === 'varc' && ge) {
+        // the edge is bent by the same grip command: the next point lies on the arc
+        const g = arcEdgeGrip(ge.e, ge.i);
+        if (g) {
+          commandsState.cmd = mkGrip(ge.e, g);
+          refreshPrompt();
+          syncTools();
+        }
+      } else if (a === 'vsegm' && it) {
         commandsState.cmd = mkGrip(it.e, it.g);
         refreshPrompt();
         syncTools();

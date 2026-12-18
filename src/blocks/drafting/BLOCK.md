@@ -48,7 +48,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/drafting/index.js` (36 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (33 из 69) используются только внутри блока.
+Точка входа блока — `src/blocks/drafting/index.js` (40 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (33 из 73) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -82,12 +82,16 @@
 | `styleSet` | `src/blocks/drafting/text-styles.js` | shell (1) |
 | `stylesReset` | `src/blocks/drafting/text-styles.js` | shell (1) |
 | `addVertex` | `src/blocks/drafting/vertex-edit.js` | shell (1) |
+| `arcEdgeGrip` | `src/blocks/drafting/vertex-edit.js` | shell (1) |
 | `canRemoveVertex` | `src/blocks/drafting/vertex-edit.js` | shell (1) |
 | `deleteHoveredVertex` | `src/blocks/drafting/vertex-edit.js` | shell (1) |
+| `edgeIsArc` | `src/blocks/drafting/vertex-edit.js` | shell (1) |
 | `gripEdge` | `src/blocks/drafting/vertex-edit.js` | shell (2), view2d (1) |
 | `gripVertex` | `src/blocks/drafting/vertex-edit.js` | shell (2), view2d (1) |
+| `hasArcEdges` | `src/blocks/drafting/vertex-edit.js` | shell (1) |
 | `isClosedPts` | `src/blocks/drafting/vertex-edit.js` | view2d (1) |
 | `removeVertex` | `src/blocks/drafting/vertex-edit.js` | shell (1) |
+| `straightenEdge` | `src/blocks/drafting/vertex-edit.js` | shell (1) |
 
 ## Зависимости
 
@@ -95,9 +99,9 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 15 / 157 | ок |
+| geometry | 0 | 15 / 160 | ок |
 | kernel | 0 | 14 / 50 | ок |
-| model | 1 | 16 / 110 | ок |
+| model | 1 | 17 / 112 | ок |
 | commands | 2 | 10 / 25 | ок |
 | routing | 2 | 1 / 1 | мимо depends |
 | uikit | 2 | 13 / 19 | ок |
@@ -136,7 +140,7 @@
 | `src/blocks/drafting/arcs.js` | 188 | Arc command variants (3 points, start-centre-end, tangent…) |
 | `src/blocks/drafting/dim-commands.js` | 266 | Dimension commands: aligned, angular, radius, diameter, chain, baseline |
 | `src/blocks/drafting/draw-commands.js` | 604 | Drafting draw commands: polygon, ellipse, spline, construction lines, points, hatch, revision cloud, divide/measure |
-| `src/blocks/drafting/dynamic-input.js` | 175 | Dynamic input (length/angle next to the cursor) and edge grips of polylines/rectangles/slabs |
+| `src/blocks/drafting/dynamic-input.js` | 186 | Dynamic input (length/angle next to the cursor) and edge grips of polylines/rectangles/slabs |
 | `src/blocks/drafting/entities.js` | 600 | Drafting entity types: ellipse, spline, xline/ray, point, hatch, aligned/radial dimensions |
 | `src/blocks/drafting/inquiry-commands.js` | 143 | Inquiry commands: distance, area, point coordinates |
 | `src/blocks/drafting/modify-commands.js` | 506 | Modify commands: mirror, scale, stretch, lengthen, match properties |
@@ -144,13 +148,13 @@
 | `src/blocks/drafting/path-objects.js` | 158 | The drafting tools on objects drawn through points (wires, pipes, ducts, profiles, railings, tracks, AC lines, underfloor heating loops): trim, extend, break,… |
 | `src/blocks/drafting/phases.js` | 233 | Фазы элементов и упрощённое отображение |
 | `src/blocks/drafting/polyline.js` | 290 | Polylines with arc segments (bulges): geometry, sub-paths, the PLINE command |
-| `src/blocks/drafting/prims-xt.js` | 218 | XT.line, XT.pline, XT.circle, XT.arc — the plain drafting primitives in the registry of element types: plan primitives, snap points, sample points, mapping (mo… |
+| `src/blocks/drafting/prims-xt.js` | 220 | XT.line, XT.pline, XT.circle, XT.arc — the plain drafting primitives in the registry of element types: plan primitives, snap points, sample points, mapping (mo… |
 | `src/blocks/drafting/stages.js` | 489 | Стадии черчения (раздел «Черчение») |
 | `src/blocks/drafting/text-styles.js` | 41 | Owner of the styles of text and dimensions in the document: S.x.textStyle (default style of new texts), S.x.dimStyle (style of dimensions) and S.x.fv (version… |
 | `src/blocks/drafting/text.js` | 258 | Text: fonts, annotative height, multi-line layout, in-place editor, the TEXT command |
-| `src/blocks/drafting/vertex-edit.js` | 101 | Editing the vertices of anything drawn through points (polylines, splines, pipes, wires, ducts, tracks, slabs, ceilings, roofs, railings…), as with the multifu… |
+| `src/blocks/drafting/vertex-edit.js` | 204 | Editing the vertices of anything drawn through points (polylines, splines, pipes, wires, ducts, tracks, slabs, ceilings, roofs, railings…), as with the multifu… |
 
-Итого: 18 модулей, 6082 строк.
+Итого: 18 модулей, 6198 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -170,6 +174,7 @@
 - демонтаж и монтаж → src/blocks/drafting/phases
 - стадии черчения → src/blocks/drafting/stages
 - трубы, провода, воздуховоды как путь → src/blocks/drafting/path-objects, src/blocks/drafting/vertex-edit
+- вершины и дуги контура (добавить / удалить вершину, «Дуга» / «Выпрямить» в меню ручки ребра; тип с дугами объявляет хук `arcEdges`, выпуклости `e.b` идут в ногу с `e.pts`) → src/blocks/drafting/vertex-edit (`addVertex`, `removeVertex`, `arcEdgeGrip`, `straightenEdge`, `bulgeThrough`), ручки рёбер — src/blocks/drafting/dynamic-input (`edgeGrips`, для блоков ниже — `uiHooks.edgeGrips`)
 
 ## Тесты
 

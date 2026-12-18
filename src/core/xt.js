@@ -34,6 +34,7 @@
  * @property {(n,e,f,dA)=>void} map       copy geometry of e into n mapped by f (move/rotate/mirror/scale), dA = rotation
  * @property {(n,e,f,th)=>void} mirror    called after map when the element is mirrored (f = reflection, th = mirror angle): fixes what a plain map cannot (a wall swaps its ends)
  * @property {(e,set)=>Grip[]} grips      editable grips: [{p, apply: set((n, p) => …)}]
+ * @property {(e)=>boolean} arcEdges      the outline `e.pts` of the element keeps arc segments as bulges in `e.b` (one per point, as in a polyline): the vertex editing (drafting/vertex-edit.js) keeps `e.b` in step with `e.pts`, and the menu of an edge grip offers «Дуга» / «Выпрямить». Types: pline, shole (a free outline)
  * @property {(e,color,o,ghost,col)=>void} draw  draw on the plan (ctx, w2s, view.k); o = {sel, hover}
  * 3D
  * @property {(e)=>any} k3                cache key: the 3D model is rebuilt only when JSON(k3) changes; null = no 3D
@@ -86,7 +87,7 @@
  * @property {(e)=>number} zMax           the highest axis height the element may be given (the underside of the slab over it minus its own half-height): the fields «Отметка …» are held under it
  * @property {(e,key,value)=>({lo?:number,hi?:number,why?:string,whyLo?:string}|null)} zLim the range of the typed value of the height field `key` (v59.164): the form and `fieldSet` hold the value inside it with a note in the log, the getter that draws it uses `heldZ` (building/slabs/z-limit.js); null — the field is not limited
  * @property {(e)=>({x0:number,y0:number,x1:number,y1:number}|Array<{x0:number,y0:number,x1:number,y1:number}>|null)} labelBox  the screen box(es) of the caption the element draws on the plan (px; the same text, font and point as the draw, via view2d captionBox); null or [] — no caption drawn now. The LED callouts (electrical/led-lines) keep off these boxes
- * @property {(e,path,value)=>void} onSet called after a form field changed (derived values, normalisation)
+ * @property {(e,path,value,old)=>void} onSet called after a form field changed (derived values, normalisation); `old` — the value of the field before the change
  * @property {(el,e,changed)=>void} bind     binds the controls of the panel after it was rendered (buttons, selects of its own)
  * @property {(e,action,el,button)=>void} action  buttons with data-xa="action" in the panel
  * @property {(e,row,ctx)=>any} specThumb  miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of the library, { sample: {k:'swatch', col, tile} } — a plate of a finish; undefined — the default rules; ctx = { first, primary } (primary: the row is the first row of every element it lists)

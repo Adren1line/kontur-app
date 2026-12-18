@@ -5,7 +5,7 @@
  */
 import { WALL_PRESETS, WLOC, byId, presetLabel } from '../blocks/building/index.js';
 import { CMDS, commandsState, endCmd, eraseSel, lastCmd, selEnts, wantsPoint } from '../blocks/commands/index.js';
-import { canRemoveVertex, gripEdge, gripVertex } from '../blocks/drafting/index.js';
+import { canRemoveVertex, edgeIsArc, gripEdge, gripVertex, hasArcEdges } from '../blocks/drafting/index.js';
 import { snapPipes } from '../blocks/plumbing/index.js';
 import { esc, log } from '../blocks/uikit/index.js';
 import { dirty, renderState, selChanged } from '../blocks/view2d/index.js';
@@ -196,6 +196,12 @@ export function showCtx(x, y, at) {
       H('Отрезок');
       B('vsegm', 'Переместить отрезок (привязка по середине)', '');
       B('vadde', 'Добавить вершину здесь', 'Ctrl+щелчок');
+      // an outline with arc segments (a polyline, a slab opening of a free shape): bend the edge or make it straight
+      if (hasArcEdges(ge.e)) {
+        const arc = edgeIsArc(ge.e, ge.i);
+        B('varc', arc ? 'Изменить дугу (точка на дуге)' : 'Дуга: выгнуть отрезок', '');
+        if (arc) B('vline', 'Выпрямить (отрезок вместо дуги)', '');
+      }
       HR();
     }
     const n = S.sel.size;

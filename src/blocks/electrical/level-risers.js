@@ -18,7 +18,18 @@ import { P, add, dist, mul, nrm, segPt, sub } from '../../core/geom.js';
 import { afterAdd, changed } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { XT } from '../../core/xt.js';
-import { LV, RL_TOL, WLVKEEP, lvCur, lvNeighbour, lvPush, rlinkLevels, rlinkPierce } from '../building/index.js';
+import {
+  LV,
+  RL_TOL,
+  WLVKEEP,
+  lvCur,
+  lvNeighbour,
+  lvPush,
+  rlinkLevels,
+  rlinkPierce,
+  sholeCen,
+  sholeNear
+} from '../building/index.js';
 import { DEVK } from '../routing/index.js';
 import { esc, escNum, log } from '../uikit/index.js';
 import { w2s } from '../view2d/index.js';
@@ -147,23 +158,14 @@ function inShaft(pr, p) {
 function criseHole(pr) {
   return (
     inShaft(pr, pr.up.d.p) ||
-    criseLevelEnts(pr.up.lv.id).some(
-      e =>
-        e.type === 'shole' &&
-        dist(e.p, pr.up.d.p) <= Math.max(RL_TOL, (e.shape === 'round' ? e.d : Math.min(e.w, e.h)) / 2)
-    )
+    criseLevelEnts(pr.up.lv.id).some(e => e.type === 'shole' && sholeNear(e, pr.up.d.p, RL_TOL))
   );
 }
 /** Whether a channel set by the user (a shaft or a hole that the program did not make itself) takes the riser. */
 function criseOwnChannel(pr) {
   return (
     inShaft(pr, pr.up.d.p) ||
-    criseLevelEnts(pr.up.lv.id).some(
-      e =>
-        e.type === 'shole' &&
-        !e.autoSleeve &&
-        dist(e.p, pr.up.d.p) <= Math.max(RL_TOL, (e.shape === 'round' ? e.d : Math.min(e.w, e.h)) / 2)
-    )
+    criseLevelEnts(pr.up.lv.id).some(e => e.type === 'shole' && !e.autoSleeve && sholeNear(e, pr.up.d.p, RL_TOL))
   );
 }
 /**
@@ -245,7 +247,7 @@ export function criseChannel(lv, nb, from) {
   for (const d of criseLevelEnts(lv.id))
     if (isCrise(d) && d.ud === dir && crisePair(d)) c.push({ p: d.p, src: 'riser', d });
   for (const e of criseLevelEnts(upLv.id))
-    if (e.type === 'shole' && e.rlk == null && !e.autoSleeve) c.push({ p: e.p, src: 'shole', d: null });
+    if (e.type === 'shole' && e.rlk == null && !e.autoSleeve) c.push({ p: sholeCen(e), src: 'shole', d: null });
   for (const l of [lv, nb])
     for (const e of criseLevelEnts(l.id))
       if (e.type === 'vshaft') {

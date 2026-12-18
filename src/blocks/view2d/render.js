@@ -2216,7 +2216,9 @@ export function render() {
       const s = w2s(renderState.hoverGrip.g.p);
       const t = hgv
         ? 'тяните — переместить · Del / Ctrl+щелчок — удалить вершину · ПКМ — меню'
-        : 'тяните — переместить отрезок (привязка по середине) · Ctrl+щелчок — добавить вершину · ПКМ — меню';
+        : XT[hge.e.type] && XT[hge.e.type].arcEdges && XT[hge.e.type].arcEdges(hge.e)
+          ? 'тяните — переместить отрезок · Ctrl+щелчок — добавить вершину · ПКМ — меню: дуга / отрезок'
+          : 'тяните — переместить отрезок (привязка по середине) · Ctrl+щелчок — добавить вершину · ПКМ — меню';
       ctx.save();
       ctx.font = '11px ' + TFONT;
       const w = ctx.measureText(t).width + 12;

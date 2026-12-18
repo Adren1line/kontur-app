@@ -154,13 +154,15 @@ export function writeFormField(e, p, v, after) {
   const X = XT[e.type];
   // connected things follow the ports of the element (duct ends at the spigots of a fitting)
   const tok = X && X.portsOf ? X.portsOf(e) : null;
+  // the value before the change: a type that rebuilds its geometry by the new value needs the old one (the shape of a slab opening)
+  const old = getPath(e, p);
   if (p === 'rotd') e.rot = v * D2R;
   else {
     // the limit of the type by the slab / wall / floor (zLim) holds a height typed in the panel and one copied by «Копирование свойств» alike
     v = zHold(e, p, v);
     setPathX(e, p, v);
   }
-  if (X && X.onSet) X.onSet(e, p, v);
+  if (X && X.onSet) X.onSet(e, p, v, old);
   if (tok && X.followPorts) X.followPorts(e, tok);
   if (after) after(p, v);
 }

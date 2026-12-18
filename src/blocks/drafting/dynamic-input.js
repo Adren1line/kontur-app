@@ -3,6 +3,7 @@
  *
  * Dynamic input (length/angle next to the cursor) and edge grips of polylines/rectangles/slabs.
  */
+import { uiHooks } from '../../core/document.js';
 import { D2R, ctx } from '../../core/env.js';
 import { P, add, ang, dist, dot, fmt, len, mid, mul, nAng, nrm, sub } from '../../core/geom.js';
 import { themeState } from '../../ui/theme.js';
@@ -128,6 +129,13 @@ export function drawDyn() {
 }
 
 /* ---------------- edge grips: drag a whole side of a polyline / rectangle / polygon / slab ---------------- */
+/**
+ * Grips at the middles of the segments of an outline (of an arc segment — at the middle of the arc): a drag moves the
+ * whole side along its normal (Ctrl — freely). The outline is closed for a slab or with `e.closed`.
+ * @param {{pts:{x:number,y:number}[], b?:number[], closed?:boolean, type?:string}} e element (or its stand-in with `closed`)
+ * @param {function(function):function} set wrapper of a grip change (see the hook `grips`)
+ * @returns {{p:{x:number,y:number}, edge:boolean, seg:number, apply:function}[]}
+ */
 export function edgeGrips(e, set) {
   const pts = e.pts,
     n = pts.length,
@@ -159,6 +167,9 @@ export function edgeGrips(e, set) {
   }
   return out;
 }
+
+/** The edge grips for the types of the blocks below that keep an outline in their own data (a slab opening of a free shape): `uiHooks.edgeGrips(e, set)`. */
+uiHooks.edgeGrips = edgeGrips;
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
 export function initDynamicInput() {

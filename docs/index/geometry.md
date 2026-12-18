@@ -36,10 +36,10 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 |---|---|---|---|
 | `P` | 9 | э | geometry (building 24, drafting 13, electrical 11, hvac 11, plumbing 6, finishes 5, furniture 5, io 5, shell 5, views 5, network 4, samples 4, view2d 4, view3d 3, commands 2, routing 2, agent 1, catalog 1, checks 1, heating 1, model 1) |
 | `add` | 10 | э | (building 22, drafting 10, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, view2d 3, commands 2, views 2, agent 1, heating 1, model 1, network 1, routing 1) |
-| `sub` | 11 | э | (building 22, drafting 11, plumbing 10, furniture 8, finishes 7, electrical 6, hvac 4, shell 4, views 4, io 3, samples 3, view2d 3, commands 2, agent 1, heating 1, model 1, network 1, routing 1, view3d 1) |
+| `sub` | 11 | э | (building 22, drafting 12, plumbing 10, furniture 8, finishes 7, electrical 6, hvac 4, shell 4, views 4, io 3, samples 3, view2d 3, commands 2, agent 1, heating 1, model 1, network 1, routing 1, view3d 1) |
 | `mul` | 12 | э | (building 23, drafting 9, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, views 3, commands 2, view2d 2, agent 1, heating 1, model 1, network 1, routing 1) |
-| `dot` | 13 | э | (building 15, plumbing 9, drafting 7, finishes 6, electrical 5, furniture 4, samples 3, views 3, commands 2, hvac 2, view2d 2, agent 1, heating 1, io 1, model 1, network 1, routing 1) |
-| `cross` | 14 | э | (drafting 3, building 2, io 2, view2d 2, commands 1, heating 1, hvac 1, plumbing 1) |
+| `dot` | 13 | э | (building 15, plumbing 9, drafting 8, finishes 6, electrical 5, furniture 4, samples 3, views 3, commands 2, hvac 2, view2d 2, agent 1, heating 1, io 1, model 1, network 1, routing 1) |
+| `cross` | 14 | э | (drafting 4, building 2, io 2, view2d 2, commands 1, heating 1, hvac 1, plumbing 1) |
 | `len` | 15 | э | (drafting 4, building 2, commands 2, io 1, model 1, plumbing 1) |
 | `dist` | 16 | э | (building 23, plumbing 14, drafting 13, electrical 11, hvac 10, finishes 6, furniture 6, network 5, views 4, shell 3, view2d 3, commands 2, io 2, samples 2, agent 1, heating 1, model 1, routing 1, view3d 1) |
 | `nrm` | 17 | э | (building 10, drafting 9, electrical 5, furniture 4, finishes 3, hvac 3, commands 2, plumbing 2, shell 2, view2d 2, views 2, heating 1, io 1, model 1, routing 1, view3d 1) |
@@ -60,8 +60,8 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `circCirc` | 80 | э | (model 1) |
 | `arc3` | 89 | э | (drafting 1, io 1) |
 | `onArc` | 111 | э | (view2d 2, model 1) |
-| `polyArea` | 112 | э | (building 10, drafting 5, electrical 2, finishes 2, furniture 2, heating 2, hvac 2, agent 1, commands 1, io 1, network 1) |
-| `polyCentroid` | 121 | э | (building 8, electrical 2, network 2, shell 2, commands 1, drafting 1, finishes 1, furniture 1, heating 1, hvac 1, model 1, plumbing 1, view2d 1) |
+| `polyArea` | 112 | э | (building 11, drafting 5, electrical 2, finishes 2, furniture 2, heating 2, hvac 2, agent 1, commands 1, io 1, network 1) |
+| `polyCentroid` | 121 | э | (building 9, electrical 2, network 2, shell 2, commands 1, drafting 1, finishes 1, furniture 1, heating 1, hvac 1, model 1, plumbing 1, view2d 1) |
 | `inPoly` | 143 | э | (building 18, plumbing 8, electrical 7, furniture 6, hvac 6, drafting 4, finishes 3, commands 1, heating 1, model 1, network 1) |
 | `convexHull` | 152 | э | (building 1, catalog 1, plumbing 1) |
 | `filletPoly` | 179 | э | Rounds the corners of a closed polygon (building 1) |

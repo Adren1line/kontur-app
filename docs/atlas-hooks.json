@@ -5081,6 +5081,28 @@
       ],
       "nav": true,
       "from": "TASK-ws1"
+    },
+    {
+      "id": "op1-shole-free",
+      "target": {
+        "kind": "block",
+        "name": "building"
+      },
+      "title": "Отверстие в плите: формы (круглое, прямоугольное, свободный контур), кто его читает, площадь плиты",
+      "when": "Добавить форму отверстия в плите, поменять рисование или правку свободного контура, найти, почему плита не вырезается или площадь плиты не та",
+      "where": "building/slabs/slab-openings.js: запись `XT.shole`, `sholePoly` (контур, дуги развёрнуты `fpFlat`), `sholeArea` (точная площадь), `sholeCen` (точка внутри), `sholeBad` (самопересечение), `sholeNear` / `sholeFits` (стояки и связи этажей), `mkSHole` (команда; свободный контур рисует `uiHooks.mkPline({ sink })`), `sholeFreeIssues` (проверки); building/slabs/railings.js: `slabOpenings` → `slabHoles` (3D, IFC) и `slabArea` (спецификация и свойства плиты); правка контура — drafting/vertex-edit.js (`addVertex`, `removeVertex`, `arcEdgeGrip`, `straightenEdge`), меню ручки — ui/context-menu.js + ui/pointer.js (`varc`, `vline`)",
+      "how": "Свободный контур — `shape: 'free'`, `pts` + `b` (выпуклости дуг по одной на вершину, как у полилинии), центра `p` нет. Все читатели берут контур из `sholePoly`, центр из `sholeCen`, площадь из `sholeArea` — новая форма добавляется только там. Тип с дугами в контуре объявляет хук `arcEdges` (контракт `core/xt.js`): правка вершин держит `e.b` в ногу с `e.pts`, меню ручки ребра даёт «Дуга» / «Выпрямить» (команда `mkGrip` с `g.prompt`). Ручки рёбер — `uiHooks.edgeGrips` (building не импортирует drafting). Смена формы в свойствах — `XT.shole.onSet(e, 'shape', v, old)`: `writeFormField` передаёт прежнее значение четвёртым аргументом. Плиту режет отверстие своего этажа, лежащее целиком внутри её контура и не пересекающее себя; в спецификации всех этажей элементы несут `__lv` (`specAllLevels`).",
+      "tests": [
+        "1490-shole-free",
+        "1491-shole-free-browser",
+        "798-riser-slab-hole"
+      ],
+      "rules": [
+        "центр свободного контура не хранить: `sholeCen(e)`",
+        "читателям не разбирать `e.shape` самим — только функции slab-openings.js",
+        "эталоны: площадь «Перекрытие … мм» считается за вычетом отверстий"
+      ],
+      "nav": true
     }
   ]
 }

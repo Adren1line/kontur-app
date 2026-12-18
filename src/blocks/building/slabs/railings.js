@@ -5,7 +5,7 @@
  */
 import { S, ensureLayer, view, visible } from '../../../core/document.js';
 import { C, ctx } from '../../../core/env.js';
-import { P, add, dist, inPoly, mul, nrm, segPt, sub } from '../../../core/geom.js';
+import { P, add, dist, inPoly, mul, nrm, polyArea, segPt, sub } from '../../../core/geom.js';
 import { addEnt } from '../../../core/history.js';
 import { MB } from '../../../core/mesh.js';
 import { XT } from '../../../core/xt.js';
@@ -16,7 +16,7 @@ import { drawEnt, pathPoly, w2s } from '../../view2d/index.js';
 import { meshGroup } from '../../view3d/index.js';
 import { RLT, railBuild, stairHole } from '../stairs/stairs.js';
 import { LV, WLV, WLVKEEP, lvBelow, lvById } from './levels.js';
-import { sholePoly } from './slab-openings.js';
+import { sholeArea, sholeBad, sholePoly } from './slab-openings.js';
 import { slabPassHoles } from './slab-pass.js';
 
 /* ---------- railing entity (galleries, mezzanines, openings) ---------- */
@@ -261,15 +261,47 @@ export function slabRiserHoles(e) {
     return [];
   }
 }
+/**
+ * The openings (shole) that cut the slab: the ones of its level whose outline lies inside the outline of the slab; a
+ * free outline that crosses itself cuts nothing (the checks say so). In the specification of all levels the elements
+ * of every level stand in one list and carry `__lv` (levels.js, specAllLevels): an opening cuts the slabs of its own level only.
+ * @param {object} e slab
+ * @returns {object[]} elements 'shole'
+ */
+function slabOpenings(e) {
+  const out = [];
+  if (!e.pts || e.pts.length < 3) return out;
+  for (const h of S.ents) {
+    if (h.type !== 'shole' || h.__lv !== e.__lv || sholeBad(h)) continue;
+    const P_ = sholePoly(h);
+    if (P_.length > 2 && P_.every(p => inPoly(p, e.pts))) out.push(h);
+  }
+  return out;
+}
+/**
+ * Area of a slab without its openings, mm²: the drawn outline minus the openings (shole) that cut it — a circle, a
+ * rectangle, a free outline with its arcs (exact areas). The holes of the stairs and of the risers are not taken off.
+ * @param {object} e slab
+ * @returns {{net:number, gross:number, holes:number, n:number}} net — the area of the slab; gross — of its outline; holes — of the openings; n — their number
+ */
+export function slabArea(e) {
+  const gross = Math.abs(polyArea(e.pts || []));
+  let holes = 0,
+    n = 0;
+  try {
+    for (const h of slabOpenings(e)) {
+      holes += sholeArea(h);
+      n++;
+    }
+  } catch (err) {}
+  holes = Math.min(holes, gross);
+  return { net: gross - holes, gross, holes, n };
+}
 /** Holes of a slab that are drawn as separate elements: openings (shole) and the stairs of the level below. */
 function slabHolesOwn(e) {
   const out = [];
   try {
-    for (const h of S.ents)
-      if (h.type === 'shole') {
-        const P_ = sholePoly(h);
-        if (P_.every(p => inPoly(p, e.pts))) out.push(P_.map(p => ({ x: Math.round(p.x), y: Math.round(p.y) })));
-      }
+    for (const h of slabOpenings(e)) out.push(sholePoly(h).map(p => ({ x: Math.round(p.x), y: Math.round(p.y) })));
   } catch (err) {}
   try {
     if (!S.x.lv) return out;

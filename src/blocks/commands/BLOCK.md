@@ -35,7 +35,7 @@
 | `eraseSel` | `src/blocks/commands/commands.js` | shell (5) |
 | `finishIf` | `src/blocks/commands/commands.js` | shell (2), building (1), view3d (1) |
 | `getBase` | `src/blocks/commands/commands.js` | shell (2), view2d (2), drafting (1), view3d (1) |
-| `kw` | `src/blocks/commands/commands.js` | building (5), drafting (5), hvac (3), furniture (2), network (2), views (2), electrical (1), finishes (1), shell (1) |
+| `kw` | `src/blocks/commands/commands.js` | building (6), drafting (5), hvac (3), furniture (2), network (2), views (2), electrical (1), finishes (1), shell (1) |
 | `lastCmd` | `src/blocks/commands/commands.js` | shell (3) |
 | `mkDevice` | `src/blocks/commands/commands.js` | electrical (1), routing (1), view3d (1) |
 | `mkDuct` | `src/blocks/commands/commands.js` | hvac (1), shell (1) |
@@ -102,12 +102,12 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/commands/commands.js` | 2241 | Command engine: the command table CMDS of the core tools, command start/finish, point input, core commands (line, rect, wall, device, wire, duct, opening, slab… |
+| `src/blocks/commands/commands.js` | 2242 | Command engine: the command table CMDS of the core tools, command start/finish, point input, core commands (line, rect, wall, device, wire, duct, opening, slab… |
 | `src/blocks/commands/element-commands.js` | 1592 | Commands that create BIM elements: ceilings, columns, beams, GKL bodies, reinforcement, loads, pipes, fixtures, trims, notes, sections, nodes; 3D picking helpe… |
 | `src/blocks/commands/index.js` | 27 | Публичный API блока commands; генерируется tools/imports.js — не править вручную |
 | `src/blocks/commands/tools.js` | 34 | Tool catalog API: defineTools() registers command, icon, tooltip, help and flyout of a tool in one place |
 
-Итого: 4 модулей, 3894 строк.
+Итого: 4 модулей, 3895 строк.
 <!-- auto:end -->
 
 ## Инварианты

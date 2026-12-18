@@ -66,7 +66,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (247 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (159 из 406) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (249 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (163 из 412) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -199,6 +199,8 @@
 | `slabCsgMeshes` | `src/blocks/building/slabs/second-light.js` | view3d (1) |
 | `slabPierce` | `src/blocks/building/slabs/second-light.js` | view3d (1) |
 | `slabUnder` | `src/blocks/building/slabs/second-light.js` | electrical (2), plumbing (2), hvac (1) |
+| `sholeCen` | `src/blocks/building/slabs/slab-openings.js` | — |
+| `sholeNear` | `src/blocks/building/slabs/slab-openings.js` | — |
 | `sholePoly` | `src/blocks/building/slabs/slab-openings.js` | electrical (1) |
 | `slabHoleAt` | `src/blocks/building/slabs/slab-openings.js` | commands (1) |
 | `wallSnd` | `src/blocks/building/sound-checks.js` | plumbing (1) |
@@ -324,15 +326,15 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 43 / 295 | ок |
+| geometry | 0 | 43 / 297 | ок |
 | kernel | 0 | 25 / 61 | ок |
-| model | 1 | 42 / 207 | ок |
+| model | 1 | 42 / 208 | ок |
 | catalog | 2 | 6 / 9 | мимо depends |
 | checks | 2 | 3 / 3 | ок |
-| commands | 2 | 15 / 25 | ок |
+| commands | 2 | 15 / 26 | ок |
 | routing | 2 | 8 / 12 | ок |
 | spec | 2 | 2 / 4 | ок |
-| uikit | 2 | 27 / 75 | ок |
+| uikit | 2 | 27 / 77 | ок |
 | view2d | 2 | 24 / 67 | ок |
 | view3d | 2 | 20 / 35 | ок |
 | drafting | 3a | 3 / 4 | мимо depends |
@@ -389,14 +391,14 @@
 | `src/blocks/building/slabs/floor-parts-ui.js` | 645 | «Конструктор пола»: what the floor zone does with its parts (floor-parts.js) — the joints between the regions (kinds by the difference of heights and coverings… |
 | `src/blocks/building/slabs/floor-parts.js` | 532 | Parts of a floor zone (floorz.parts, «Конструктор пола»): the dividing lines and closed outlines drawn inside a zone (polylines with arc segments, the same dat… |
 | `src/blocks/building/slabs/floors.js` | 1687 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
-| `src/blocks/building/slabs/level-links.js` | 405 | Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or… |
+| `src/blocks/building/slabs/level-links.js` | 399 | Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or… |
 | `src/blocks/building/slabs/levels.js` | 540 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
 | `src/blocks/building/slabs/plan-cutters.js` | 371 | Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите |
-| `src/blocks/building/slabs/railings.js` | 305 | Railings as standalone elements (galleries, openings) and slab holes |
+| `src/blocks/building/slabs/railings.js` | 337 | Railings as standalone elements (galleries, openings) and slab holes |
 | `src/blocks/building/slabs/roof.js` | 378 | Roof — a visual element (no layers, no structure): over an outline (by points or the outline of the level's walls) |
 | `src/blocks/building/slabs/second-light.js` | 260 | «Второй свет» (a double-height room) |
-| `src/blocks/building/slabs/slab-openings.js` | 332 | Openings in slabs (penetrations) and checks of pipes passing through slabs |
-| `src/blocks/building/slabs/slab-xt.js` | 133 | XT.slab — the element type «slab» (floor slab, ceiling slab) in the registry of element types: plan primitives, snap points, grips, mapping (move / rotate / mi… |
+| `src/blocks/building/slabs/slab-openings.js` | 834 | Openings in slabs (penetrations) and checks of pipes passing through slabs |
+| `src/blocks/building/slabs/slab-xt.js` | 141 | XT.slab — the element type «slab» (floor slab, ceiling slab) in the registry of element types: plan primitives, snap points, grips, mapping (move / rotate / mi… |
 | `src/blocks/building/sound-checks.js` | 43 | Checks of the soundproofing systems (sound-systems.js): sockets and switches in a soundproofed wall, pipes through it, the space of an acoustic ceiling |
 | `src/blocks/building/sound-systems.js` | 164 | Soundproofing systems of the manufacturer (task 14 of the roadmap) as DATA over the existing machinery: wall systems are templates of the wall-type constructor… |
 | `src/blocks/building/spec-building.js` | 450 | Specification sections of the building block: the walls (types, GKL / Knauf layout, masonry, finishes, rounded corners), the openings (door and window buckets,… |
@@ -423,7 +425,7 @@
 | `src/blocks/building/walls/walls.js` | 1663 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 55 модулей, 29190 строк.
+Итого: 55 модулей, 29726 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -441,6 +443,7 @@
 
 ## Типовые задачи → куда смотреть
 
+- отверстие в плите: формы (круглое, прямоугольное, свободный контур `pts` + `b`), рисование и правка контура, кто его читает, площадь плиты за вычетом отверстий → src/blocks/building/slabs/slab-openings.js (`sholePoly`, `sholeArea`, `sholeCen`, `sholeBad`, `sholeNear`, `sholeFits`, `mkSHole`, `sholeFreeIssues`), src/blocks/building/slabs/railings.js (`slabOpenings`, `slabHoles`, `slabArea`); правка вершин и дуг — src/blocks/drafting/vertex-edit.js (хук `arcEdges`)
 - связь стояков соседних этажей (общий механизм для вентиляции и канализации: записи `S.x.rl`, поставщики стояков `rlinkProvider`, планировщик пути перехода `rlinkPlan`, проходка `rlinkPierce`, метки на плане, `lvPush`/`lvErase` для элементов любого этажа) → src/blocks/building/slabs/level-links; системная часть (вентиляция) — src/blocks/hvac/vent-links
 - состав стены, слои, стыки, отверстия → src/blocks/building/walls/walls.js, src/blocks/building/walls/wall-types.js, src/blocks/building/build-catalog.js
 - дверь и окно: модель, фурнитура, чертежи → src/blocks/building/openings/doors.js, src/blocks/building/openings/door-hw.js, src/blocks/building/openings/door-drawings.js, src/blocks/building/openings/windows.js, src/blocks/building/openings/window-parts.js

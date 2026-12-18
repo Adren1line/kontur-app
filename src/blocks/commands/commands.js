@@ -460,6 +460,7 @@ function mkPan() {
     onEnter: () => 'end'
   };
 }
+/** The command of a grip being dragged: the next point puts the grip (`g.apply(orig, p)` gives the changed copy); `g.prompt` — its own prompt (bending an edge into an arc). */
 export function mkGrip(e, g) {
   const orig = JSON.parse(JSON.stringify(e));
   return {
@@ -467,7 +468,7 @@ export function mkGrip(e, g) {
     grip: true,
     ent: e,
     base: () => g.p,
-    prompt: () => '** РАСТЯНУТЬ ** Новое положение ручки:',
+    prompt: () => g.prompt || '** РАСТЯНУТЬ ** Новое положение ручки:',
     onPoint(p) {
       pushUndo();
       // connected things follow the ports of the element (duct ends at the spigots of a unit, taps on a main duct)

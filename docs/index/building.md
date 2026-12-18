@@ -556,39 +556,39 @@ Floor build-up zones (slab → screed → levelling → covering), slopes, room 
 | `defineTools: floorz` | 1675 | — | Пол: пирог, стяжка, наливной, уклоны |
 | `defineTools: floorparts` | 1681 | — | Конструктор пола: участки, покрытия, стыки и профили |
 
-### src/blocks/building/slabs/level-links.js (405 строк)
+### src/blocks/building/slabs/level-links.js (399 строк)
 
 Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `RL_TOL` | 27 | э | The plan distance, mm, within which two risers of neighbouring levels count as one axis (hvac 1) |
-| `rlinks` | 33 | — | The list of the link records for reading: a document that has none is not changed by a read (an empty list that is not stored) |
-| `rlinksW` | 37 | — | The list of the link records for writing (created on the first record) |
-| `rlinkProvider` | 43 | э | Registers the provider of the risers of a system: fn(ref) → { x, y, z, shape, d, w, hh, ins, … } or null (hvac 1) |
-| `lvSortedAll` | 47 | — | The levels sorted from the lowest |
-| `lvNeighbour` | 53 | э | The level just above (dir = 1) or below (dir = −1) the level id, or null (electrical 1, hvac 1) |
-| `lvEntsOf` | 59 | э | The elements of a level by its id without switching to it (the open level — S.ents) (hvac 1) |
-| `lvFind` | 64 | э | An element of any level by id (hvac 1, shell 1) |
-| `lvPush` | 68 | э | Adds an element to any level (a new id if it has none); the caller calls changed() and pushUndo() (hvac 1, shell 1) |
-| `lvErase` | 76 | э | Deletes the elements with the given ids from a level; returns how many went (hvac 1) |
-| `lvLocalZ` | 89 | э | A height given in the coordinates of the level `from` as a height in the coordinates of the level `to` (hvac 1) |
-| `rlinkLevels` | 96 | э | The heights between the lower level and the upper one in the coordinates of the lower one: the underside of the slab between them, its top,… (hvac 1) |
-| `rlinkGet` | 105 | э | A link by id, or null (hvac 1) |
-| `rlinkList` | 109 | э | The links of a system (all when sys is omitted) (hvac 1, shell 1) |
-| `rlinkAt` | 113 | э | The links that an element touches (its channel, when ch is given) (hvac 1) |
-| `rlinkPeer` | 119 | — | The other end of a link as seen from the ref (lv, id, ch) |
-| `rlinkEnd` | 124 | э | The end of a link resolved by the provider of its system: { …provider data, ref, lv (the level) } or null (hvac 1) |
-| `rlinkAxial` | 133 | э | Whether two ends lie on one axis in the plan (within the tolerance) (hvac 1) |
-| `rlinkAdd` | 140 | э | Adds a link of the lower riser `a` to the upper riser `b` (refs) (hvac 1) |
-| `rlinkDel` | 166 | э | Removes the record of a link (what the system built for it is removed by the system: `made`); returns it (hvac 1) |
-| `rlinkPlan` | 184 | э | Plans the path of a transition between two risers (hvac 1) |
-| `rlPt3` | 259 | — | A point of a path: { x, y, z } |
-| `rlinkPierce` | 265 | э | A hole in the slab of the upper level at a point for a transition of the given size, if there is none yet: round (Ø) or rectangular (w × h)… (hvac 1) |
-| `rlinkMarks` | 298 | — | The marks of the links on the plan of the open level: a ring at the axis of the riser, an arrow up (↑) or down (↓) and the name of the leve… |
-| `drawRlinkMarks` | 320 | в | Draws the marks of the links on the plan (called from drawLvOverlay) |
-| `rlinkProblems` | 361 | — | Problems of the records: an element of a link is gone, the levels are not neighbours any more, the ends do not exist for the provider |
-| `checkRule('level-links')` | 395 | — | порядок 83 |
+| `RL_TOL` | 28 | э | The plan distance, mm, within which two risers of neighbouring levels count as one axis (hvac 1) |
+| `rlinks` | 34 | — | The list of the link records for reading: a document that has none is not changed by a read (an empty list that is not stored) |
+| `rlinksW` | 38 | — | The list of the link records for writing (created on the first record) |
+| `rlinkProvider` | 44 | э | Registers the provider of the risers of a system: fn(ref) → { x, y, z, shape, d, w, hh, ins, … } or null (hvac 1) |
+| `lvSortedAll` | 48 | — | The levels sorted from the lowest |
+| `lvNeighbour` | 54 | э | The level just above (dir = 1) or below (dir = −1) the level id, or null (electrical 1, hvac 1) |
+| `lvEntsOf` | 60 | э | The elements of a level by its id without switching to it (the open level — S.ents) (hvac 1) |
+| `lvFind` | 65 | э | An element of any level by id (hvac 1, shell 1) |
+| `lvPush` | 69 | э | Adds an element to any level (a new id if it has none); the caller calls changed() and pushUndo() (hvac 1, shell 1) |
+| `lvErase` | 77 | э | Deletes the elements with the given ids from a level; returns how many went (hvac 1) |
+| `lvLocalZ` | 90 | э | A height given in the coordinates of the level `from` as a height in the coordinates of the level `to` (hvac 1) |
+| `rlinkLevels` | 97 | э | The heights between the lower level and the upper one in the coordinates of the lower one: the underside of the slab between them, its top,… (hvac 1) |
+| `rlinkGet` | 106 | э | A link by id, or null (hvac 1) |
+| `rlinkList` | 110 | э | The links of a system (all when sys is omitted) (hvac 1, shell 1) |
+| `rlinkAt` | 114 | э | The links that an element touches (its channel, when ch is given) (hvac 1) |
+| `rlinkPeer` | 120 | — | The other end of a link as seen from the ref (lv, id, ch) |
+| `rlinkEnd` | 125 | э | The end of a link resolved by the provider of its system: { …provider data, ref, lv (the level) } or null (hvac 1) |
+| `rlinkAxial` | 134 | э | Whether two ends lie on one axis in the plan (within the tolerance) (hvac 1) |
+| `rlinkAdd` | 141 | э | Adds a link of the lower riser `a` to the upper riser `b` (refs) (hvac 1) |
+| `rlinkDel` | 167 | э | Removes the record of a link (what the system built for it is removed by the system: `made`); returns it (hvac 1) |
+| `rlinkPlan` | 185 | э | Plans the path of a transition between two risers (hvac 1) |
+| `rlPt3` | 260 | — | A point of a path: { x, y, z } |
+| `rlinkPierce` | 266 | э | A hole in the slab of the upper level at a point for a transition of the given size, if there is none yet: round (Ø) or rectangular (w × h)… (hvac 1) |
+| `rlinkMarks` | 292 | — | The marks of the links on the plan of the open level: a ring at the axis of the riser, an arrow up (↑) or down (↓) and the name of the leve… |
+| `drawRlinkMarks` | 314 | в | Draws the marks of the links on the plan (called from drawLvOverlay) |
+| `rlinkProblems` | 355 | — | Problems of the records: an element of a link is gone, the levels are not neighbours any more, the ends do not exist for the provider |
+| `checkRule('level-links')` | 389 | — | порядок 83 |
 
 ### src/blocks/building/slabs/levels.js (540 строк)
 
@@ -656,7 +656,7 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 | `segsOf` | 337 | — |  |
 | `zoneMinusCutters` | 342 | в | A zone outline with the cutters that cross its edge taken out (columns at walls, shafts in corners): { pts, holes } — holes are the cutters… |
 
-### src/blocks/building/slabs/railings.js (305 строк)
+### src/blocks/building/slabs/railings.js (337 строк)
 
 Railings as standalone elements (galleries, openings) and slab holes
 
@@ -669,8 +669,10 @@ Railings as standalone elements (galleries, openings) and slab holes
 | `slabOutline` | 184 | э | Outline of a slab as it is built: an edge that runs along the inner face of a wall is moved to the far face of that wall — the slab rests o… (commands 1, view3d 1) |
 | `slabHoles` | 249 | э | All holes of a slab: openings (shole), the stairs of the level below, and the holes the risers and shafts make themselves (slab-pass.js) (view3d 1) |
 | `slabRiserHoles` | 257 | в | Only the holes that the risers and shafts make themselves (for the plan symbol): [[{x,y}]] |
-| `slabHolesOwn` | 265 | — | Holes of a slab that are drawn as separate elements: openings (shole) and the stairs of the level below |
-| `defineTools: rail` | 299 | — | Ограждение |
+| `slabOpenings` | 271 | — | The openings (shole) that cut the slab: the ones of its level whose outline lies inside the outline of the slab; a free outline that crosse… |
+| `slabArea` | 287 | в | Area of a slab without its openings, mm²: the drawn outline minus the openings (shole) that cut it — a circle, a rectangle, a free outline… |
+| `slabHolesOwn` | 301 | — | Holes of a slab that are drawn as separate elements: openings (shole) and the stairs of the level below |
+| `defineTools: rail` | 331 | — | Ограждение |
 
 ### src/blocks/building/slabs/roof.js (378 строк)
 
@@ -702,31 +704,46 @@ Roof — a visual element (no layers, no structure): over an outline (by points 
 | `ceilSlabTop` | 227 | э | Where a ceiling slab over the current level goes: its top (relative to the level floor) at the floor slab top of the level above (or the le… (commands 2) |
 | `slabUnder` | 247 | э | The underside of the slab over a set of points, mm in the level's coordinates: the room height `S.ceil`, or lower where a ceiling slab of t… (electrical 2, plumbing 2, hvac 1) |
 
-### src/blocks/building/slabs/slab-openings.js (332 строк)
+### src/blocks/building/slabs/slab-openings.js (834 строк)
 
 Openings in slabs (penetrations) and checks of pipes passing through slabs
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `sholePoly` | 24 | э | (electrical 1) |
-| `slabHoleAt` | 42 | э | (commands 1) |
-| `XT.shole` | 51 | — |  |
-| `mkSHole` | 201 | — |  |
-| `pipeSlabHits` | 250 | — | where does a pipe go into the slab? |
-| `slabPassIssues` | 276 | в |  |
-| `defineTools: shole` | 326 | — | Отверстие в плите (проходка) |
+| `sholeFree` | 35 | — | True for an opening of a free shape: a closed outline `pts` of three points or more (arc segments — the bulges `b`) |
+| `freeGeo` | 47 | — | Derived geometry of an opening of a free shape |
+| `polyCrossesSelf` | 77 | — | True when two edges of a closed polygon that are not neighbours cross (the ends of the edges are not counted) |
+| `segInPoly` | 101 | — | Parameters 0…1 of the pieces of the segment a–b that lie inside the closed polygon q: [[t0, t1], …] |
+| `polyInner` | 125 | — | A point inside a closed polygon: its centroid, or (a concave outline whose centroid is outside) the middle of the widest piece of the horiz… |
+| `sholePoly` | 145 | э | Plan outline of a slab opening: the circle by 32 points, the turned rectangle, or the free outline with its arcs flattened (electrical 1) |
+| `sholeArea` | 169 | в | Area of a slab opening, mm²: the circle and the rectangle by their sizes, the free outline exactly (with its arcs) |
+| `sholeCen` | 180 | э | A point of the opening that lies inside it: the centre `p` of a round or a rectangular one, a point inside the free outline (it has no stor… |
+| `sholeBad` | 185 | в | True when the free outline of the opening crosses itself (such an opening does not cut the slab) |
+| `sholeM2` | 187 | — | Area of the opening as the text of the program, m² with two decimals: «1.25» |
+| `sholeTag` | 189 | — | Size of the opening as text: «Ø110», «300×300», «свободной формы 1.25 м²» |
+| `sholeNear` | 203 | э | True when the point p is at the opening within `tol` mm: closer to its centre than `tol` or half of its clear size (a round or a rectangula… |
+| `sholeFits` | 219 | в | True when a thing of the given size centred at p passes through the opening: a circle of Ø `d` or a box `w × h` (a free outline: the point… |
+| `sholeOutlineOf` | 239 | — | The free outline that repeats a round or a rectangular opening (the shape of an existing opening is switched to «Свободный контур»): the fo… |
+| `slabHoleAt` | 256 | э | The opening under a point: `d` — the diameter of the thing that must pass (a round opening holds it whole) (commands 1) |
+| `XT.shole` | 265 | — |  |
+| `mkSHole` | 552 | — | The command «Отверстие в плите» |
+| `sholeFromPline` | 679 | — | An opening of a free shape from a drawn polyline (closed by a straight segment when it was left open); null when it has fewer than three po… |
+| `pipeSlabHits` | 700 | — | where does a pipe go into the slab? |
+| `slabPassIssues` | 726 | в |  |
+| `sholeFreeIssues` | 788 | — | Issues of an opening of a free shape: an outline that is not set, an outline that crosses itself (it does not cut the slab), an outline tha… |
+| `defineTools: shole` | 828 | — | Отверстие в плите (проходка) |
 
-### src/blocks/building/slabs/slab-xt.js (133 строк)
+### src/blocks/building/slabs/slab-xt.js (141 строк)
 
 XT.slab — the element type «slab» (floor slab, ceiling slab) in the registry of element types: plan primitives, snap points, grips, mapping (move / rotate / mi…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `XT.slab` | 24 | — |  |
-| `slabPassMarks` | 80 | — | Plan symbol of the holes that risers and shafts make in the slab: the dashed contour and a cross, like an opening (shole) |
-| `slabPanel` | 102 | — | Properties panel of a slab (XT.slab.panel): the area and the button that takes the outline from a polyline |
-| `slabPanelAfter` | 106 | — | Button row of a slab under the properties table (XT.slab.panelAfter) |
-| `bindSlabLine` | 110 | — | Binds the slab panel (XT.slab.bind): «outline from a polyline» |
+| `slabPassMarks` | 81 | — | Plan symbol of the holes that risers and shafts make in the slab: the dashed contour and a cross, like an opening (shole) |
+| `slabPanel` | 103 | — | Properties panel of a slab (XT.slab.panel): the area without the openings (and what the openings take), the volume |
+| `slabPanelAfter` | 114 | — | Button row of a slab under the properties table (XT.slab.panelAfter) |
+| `bindSlabLine` | 118 | — | Binds the slab panel (XT.slab.bind): «outline from a polyline» |
 
 ### src/blocks/building/sound-checks.js (43 строк)
 

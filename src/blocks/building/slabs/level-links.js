@@ -22,6 +22,7 @@ import { entsPush, newId } from '../../../core/model-api.js';
 import { checkRule } from '../../checks/index.js';
 import { hexA, w2s } from '../../view2d/index.js';
 import { LV, lvCur } from './levels.js';
+import { sholeFits } from './slab-openings.js';
 
 /** The plan distance, mm, within which two risers of neighbouring levels count as one axis. */
 export const RL_TOL = 30;
@@ -264,14 +265,7 @@ const rlPt3 = (x, y, z) => ({ x, y, z });
  */
 export function rlinkPierce(upId, p, size, tag) {
   const a = lvEntsOf(upId);
-  const have = a.find(
-    e =>
-      e.type === 'shole' &&
-      (e.shape === 'round'
-        ? dist(e.p, p) + (size.d || 0) / 2 <= (e.d || 110) / 2 + 1
-        : Math.abs(e.p.x - p.x) <= (e.w || 200) / 2 - (size.w || size.d || 0) / 2 + 1 &&
-          Math.abs(e.p.y - p.y) <= (e.h || 200) / 2 - (size.h || size.d || 0) / 2 + 1)
-  );
+  const have = a.find(e => e.type === 'shole' && sholeFits(e, p, size));
   if (have) return have;
   const rnd = size.shape !== 'rect';
   const e = {

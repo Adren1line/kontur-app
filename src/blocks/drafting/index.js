@@ -10,10 +10,14 @@ export { projectFontSet, styleSet, stylesReset } from './text-styles.js';
 export { SCALES, fontOptions, mkText, tFont, tH, textEditor, weightOptions } from './text.js';
 export {
   addVertex,
+  arcEdgeGrip,
   canRemoveVertex,
   deleteHoveredVertex,
+  edgeIsArc,
   gripEdge,
   gripVertex,
+  hasArcEdges,
   isClosedPts,
-  removeVertex
+  removeVertex,
+  straightenEdge
 } from './vertex-edit.js';

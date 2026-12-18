@@ -121,6 +121,8 @@ XT.pline = {
     e.pts
       .map((v, i) => ({ p: v, apply: set((n, p) => (n.pts[i] = p)) }))
       .concat(e.pts.length <= 200 ? edgeGrips(e, set) : []),
+  /** A polyline keeps arc segments as bulges `e.b`: the vertex editing keeps them in step, an edge is bent from the menu of its grip. */
+  arcEdges: () => true,
   draw: e => {
     if (hasB(e)) {
       strokePrims(XT.pline.prims(e));

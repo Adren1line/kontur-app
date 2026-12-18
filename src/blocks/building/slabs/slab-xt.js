@@ -10,15 +10,15 @@
  */
 import { closedSegs } from '../../../core/entity-geometry.js';
 import { $, ctx } from '../../../core/env.js';
-import { fmt, mid, polyArea } from '../../../core/geom.js';
+import { fmt, mid } from '../../../core/geom.js';
 import { pushUndo } from '../../../core/history.js';
 import { XT } from '../../../core/xt.js';
 import { startCmd } from '../../commands/index.js';
 import { edgeGrips } from '../../drafting/index.js';
-import { log } from '../../uikit/index.js';
+import { escNum, log } from '../../uikit/index.js';
 import { pathPoly, pickAt } from '../../view2d/index.js';
 import { buildSlab3 } from '../../view3d/index.js';
-import { slabHoles, slabOutline, slabRiserHoles } from './railings.js';
+import { slabArea, slabHoles, slabOutline, slabRiserHoles } from './railings.js';
 import { slabPierce } from './second-light.js';
 
 XT.slab = {
@@ -61,7 +61,8 @@ XT.slab = {
   ],
   spec: (e, put) => {
     put('Конструкции', 's' + e.th, { name: `Перекрытие ${fmt(e.th)} мм`, u: 'м²', base: true }, r => {
-      r.q += Math.abs(polyArea(e.pts)) / 1e6;
+      // the area of the slab: its outline without the openings (shole) that cut it
+      r.q += slabArea(e).net / 1e6;
       r.ids.push(e.id);
     });
   },
@@ -98,9 +99,16 @@ function slabPassMarks(e) {
   }
   ctx.restore();
 }
-/** Properties panel of a slab (XT.slab.panel): the area and the button that takes the outline from a polyline. */
+/** Properties panel of a slab (XT.slab.panel): the area without the openings (and what the openings take), the volume. */
 function slabPanel(e) {
-  return `<dt>Площадь</dt><dd>${(Math.abs(polyArea(e.pts)) / 1e6).toFixed(2)} м²</dd>`;
+  const A = slabArea(e);
+  return (
+    `<dt>Площадь</dt><dd>${(A.net / 1e6).toFixed(2)} м²` +
+    (A.n
+      ? ` <span class="hint">контур ${(A.gross / 1e6).toFixed(2)} − отверстия ${(A.holes / 1e6).toFixed(2)} (${escNum(A.n)} шт)</span>`
+      : '') +
+    `</dd><dt>Объём</dt><dd>${((A.net / 1e6) * ((e.th || 0) / 1000)).toFixed(2)} м³</dd>`
+  );
 }
 /** Button row of a slab under the properties table (XT.slab.panelAfter). */
 function slabPanelAfter() {

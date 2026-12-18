@@ -1134,6 +1134,11 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.239 — отверстие свободной формы в плите
+
+- op1: `shole` `{ shape: 'free', pts, b }`, рисование через `uiHooks.mkPline({ sink })`, правка `drafting/vertex-edit.js`; хук контракта `arcEdges`, `uiHooks.edgeGrips`, аргумент `old` у `onSet`; `slabArea` вычитает отверстия. Тесты 1490, 1491. Эталоны golden: строка «Перекрытие 200 мм» во всех четырёх проектах (согласовано владельцем).
+- Проект MEP-режима — `work/mep/MEP-design.md`; правило владельца в базе знаний.
+
 ## v59.238 — стены как в Revit (этап 1), LEGRABOX
 
 - ws1: `wallTypeName`, `WALL_PRESETS` / `presetType`, `wt_gb300o`, `WLOC` (6) / `WLOC_SHORT`, `e.loc`, `S.x.wbtn`; хуки команд `onSpace`, `onEsc`; панель команды — списки, флажки, поля; `drawWallDetail` в режиме призрака; `flipWall` / `flipWalls` / `flipSelWalls`, хук `hostFlip`; миграция названий (шаг 11). Тесты 1472–1476. Эталоны golden — новые названия стен (согласовано владельцем).

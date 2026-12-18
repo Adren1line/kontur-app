@@ -15,26 +15,26 @@ Upgrades older project data (fields added in later versions) when a project is l
 | `settleDefaults` | 43 | в | Writes the defaults that the panel of an element fills in lazily (so the project file does not depend on what was looked at) |
 | `migrate.step(order 95)` | 51 | — | a project is opened: every element gets its panel defaults once |
 
-### src/core/doc-sanitize.js (450 строк)
+### src/core/doc-sanitize.js (452 строк)
 
 Checks a project or a catalogue model read from outside (a file, the browser's autosave, a library, the converter) before it becomes the document: the first of…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `plainToken` | 55 | — | True for a string with no markup characters (quotes, angle brackets, &, =, ;, backslash, braces, control codes) |
-| `safeCol` | 58 | э | A colour safe in markup and CSS: #rgb / #rrggbb / #rrggbbaa; otherwise the fallback (default '#d9dde3') (shell 9, views 3, furniture 1) |
-| `docColor` | 60 | — | A colour value of a document: #hex, rgb()/hsl() of numbers or a plain word ('white', 'белый'); otherwise null |
-| `safeImg` | 68 | э | A picture safe as src: a data:image/(png\|jpeg\|webp);base64 URL within the size limit; otherwise null (views 3) |
-| `safePdf` | 73 | — | A PDF safe as a stored file: a data:application/pdf;base64 URL within the size limit; otherwise null |
-| `safeUrl` | 79 | э | A web address safe to put into a link: http or https only, no spaces or control codes, at most 2000 characters; otherwise '' (views 1) |
-| `sanVal` | 92 | — | Generic walk of a value: returns the cleaned value (undefined — drop the field) |
-| `sanEnts` | 180 | — | An element list: elements without an integer id or with a type that is not a plain token are dropped |
-| `sanPics` | 208 | — | The picture store of the sheets (S.x.pics, blocks/views/pic-store) and the items `pic`: only plain references, data:image/(png\|jpeg\|webp) p… |
-| `sanHelp` | 250 | — | The help of the elements (S.x.help, blocks/views/help-store) and the store of the files (S.x.files, PDF): an item holds a kind from the lis… |
-| `sanX` | 307 | — | S.x lists with their own rules (after the generic walk): ids and numbers that the interface puts into markup |
-| `docSanitize` | 356 | — | Cleans a parsed project (the object restore() reads) in place of trust: returns a new object; stats of what was changed are in the non-enum… |
-| `docParse` | 389 | в | Parses a project JSON string with the size limit and cleans it (docSanitize) |
-| `assetSanitize` | 399 | э | Cleans a catalogue model read from outside (project file, library, converter): numbers, colours, thumbnail, meshes and hull of the right ty… (io 2, shell 1) |
+| `plainToken` | 57 | — | True for a string with no markup characters (quotes, angle brackets, &, =, ;, backslash, braces, control codes) |
+| `safeCol` | 60 | э | A colour safe in markup and CSS: #rgb / #rrggbb / #rrggbbaa; otherwise the fallback (default '#d9dde3') (shell 9, views 3, furniture 1) |
+| `docColor` | 62 | — | A colour value of a document: #hex, rgb()/hsl() of numbers or a plain word ('white', 'белый'); otherwise null |
+| `safeImg` | 70 | э | A picture safe as src: a data:image/(png\|jpeg\|webp);base64 URL within the size limit; otherwise null (views 3) |
+| `safePdf` | 75 | — | A PDF safe as a stored file: a data:application/pdf;base64 URL within the size limit; otherwise null |
+| `safeUrl` | 81 | э | A web address safe to put into a link: http or https only, no spaces or control codes, at most 2000 characters; otherwise '' (views 1) |
+| `sanVal` | 94 | — | Generic walk of a value: returns the cleaned value (undefined — drop the field) |
+| `sanEnts` | 182 | — | An element list: elements without an integer id or with a type that is not a plain token are dropped |
+| `sanPics` | 210 | — | The picture store of the sheets (S.x.pics, blocks/views/pic-store) and the items `pic`: only plain references, data:image/(png\|jpeg\|webp) p… |
+| `sanHelp` | 252 | — | The help of the elements (S.x.help, blocks/views/help-store) and the store of the files (S.x.files, PDF): an item holds a kind from the lis… |
+| `sanX` | 309 | — | S.x lists with their own rules (after the generic walk): ids and numbers that the interface puts into markup |
+| `docSanitize` | 358 | — | Cleans a parsed project (the object restore() reads) in place of trust: returns a new object; stats of what was changed are in the non-enum… |
+| `docParse` | 391 | в | Parses a project JSON string with the size limit and cleans it (docSanitize) |
+| `assetSanitize` | 401 | э | Cleans a catalogue model read from outside (project file, library, converter): numbers, colours, thumbnail, meshes and hull of the right ty… (io 2, shell 1) |
 
 ### src/core/doc-schema.js (70 строк)
 
@@ -75,7 +75,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `dimMetrics` | 239 | в | Sizes of one dimension in model units (mm): the style (with e.ds) times the annotation scale; .st is the style itself |
 | `dimTxt` | 247 | в | Text of a dimension value by the style: precision, units, decimal separator |
 | `clipState` | 259 | э | The program clipboard is one for the model and the sheets: `kind` is where the last copy / cut was made ('model' \| 'sheet' \| null); the dat… (shell 1, views 1) |
-| `uiHooks` | 261 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 18, views 13, building 9, furniture 4, view3d 4, drafting 3, view2d 3, finishes 2, spec 2, agent 1, checks 1, electrical 1, io 1, routing 1) |
+| `uiHooks` | 261 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 18, views 13, building 10, drafting 4, furniture 4, view3d 4, view2d 3, finishes 2, spec 2, agent 1, checks 1, electrical 1, io 1, routing 1) |
 | `vpVis` | 262 | — |  |
 | `wsView` | 268 | э | Engineering sections on the working plan: wiring, pipes, ducts, heating are drawn (and picked, snapped) only in the workspace of their sect… (shell 3, view2d 1) |
 | `entSection` | 287 | э | Workspaces an element belongs to as an engineering one: null — always shown (shell 1) |
@@ -226,14 +226,14 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (building 1, electrical 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 
-### src/core/xt.js (179 строк)
+### src/core/xt.js (180 строк)
 
 XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT` | 118 | э | (building 21, electrical 11, shell 9, finishes 7, drafting 6, furniture 6, hvac 6, views 6, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, routing 1, spec 1, uikit 1) |
-| `TN` | 120 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 6, network 3, building 2, electrical 2, views 1) |
-| `defaultX` | 150 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
-| `NV` | 166 | э | (shell 4, electrical 3, view2d 2, view3d 2, views 2, heating 1, io 1, plumbing 1) |
-| `NVN` | 170 | э | (shell 1) |
+| `XT` | 119 | э | (building 21, electrical 11, shell 9, drafting 7, finishes 7, furniture 6, hvac 6, views 6, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, routing 1, spec 1, uikit 1) |
+| `TN` | 121 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 6, network 3, building 2, electrical 2, views 1) |
+| `defaultX` | 151 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
+| `NV` | 167 | э | (shell 4, electrical 3, view2d 2, view3d 2, views 2, heating 1, io 1, plumbing 1) |
+| `NVN` | 171 | э | (shell 1) |

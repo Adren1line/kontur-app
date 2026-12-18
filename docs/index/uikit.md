@@ -9,10 +9,10 @@ Generic DOM and text helpers for property forms: HTML escaping, colour check
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `esc` | 7 | э | Text → HTML text or attribute value (both quote kinds escaped) (shell 25, views 15, building 13, furniture 11, plumbing 11, electrical 9, finishes 8, hvac 8, drafting 5, io 3, network 2, agent 1, checks 1, heating 1, routing 1, spec 1, view3d 1) |
-| `escNum` | 13 | э | A number for markup: the value as a finite number (a string or anything else from a file → the fallback, default 0) (views 8, shell 7, furniture 3, building 2, agent 1, drafting 1, electrical 1, hvac 1, plumbing 1, spec 1) |
+| `escNum` | 13 | э | A number for markup: the value as a finite number (a string or anything else from a file → the fallback, default 0) (views 8, shell 7, building 3, furniture 3, agent 1, drafting 1, electrical 1, hvac 1, plumbing 1, spec 1) |
 | `hexOk` | 18 | э | (plumbing 3, building 2, finishes 2, shell 2, views 1) |
 
-### src/blocks/uikit/forms.js (223 строк)
+### src/blocks/uikit/forms.js (225 строк)
 
 Building blocks of property panels: rows and groups, forms bound to paths in an element, option lists
 
@@ -25,19 +25,19 @@ Building blocks of property panels: rows and groups, forms bound to paths in an 
 | `zHold` | 104 | э | A typed height held inside the limit of the type (`XT.<type>.zLim(e, key, value)` → `{lo, hi, why}`): the part over / under the limit is cu… (shell 1) |
 | `xBindForm` | 120 | э | (shell 2) |
 | `writeFormField` | 153 | э | Writes one field of a path form into an element the way its panel does: the value into the path, connected things follow the ports of the e… (shell 1) |
-| `setPathX` | 167 | э | (building 1, plumbing 1) |
-| `metaOf` | 177 | э | (commands 1, shell 1) |
-| `fieldLimit` | 185 | — | The largest \|value\| a number field accepts: data-max of the field, a coordinate (…x, …y) — 1e7 mm, any other field — 1e6 |
-| `initFormGuard` | 192 | э | Wires the page: a number field refuses NaN, Infinity and values beyond its limit (the old value comes back, a message is shown); the handle… (shell 1) |
-| `grpOpts` | 211 | э | (electrical 3) |
-| `sysOpts` | 212 | э | (electrical 1, hvac 1) |
-| `openGroups` | 213 | э | (building 3, shell 2) |
-| `cS` | 214 | э | (building 1) |
-| `cN` | 216 | э | (building 1) |
-| `cB` | 218 | э | (building 1) |
-| `cC` | 219 | э | (building 1) |
-| `cGrp` | 221 | э | (building 2, electrical 2, routing 1, shell 1) |
-| `cR` | 223 | э | (building 9, electrical 6, furniture 5, hvac 5, plumbing 4, network 3, finishes 2, shell 2, heating 1, routing 1, views 1) |
+| `setPathX` | 169 | э | (building 1, plumbing 1) |
+| `metaOf` | 179 | э | (commands 1, shell 1) |
+| `fieldLimit` | 187 | — | The largest \|value\| a number field accepts: data-max of the field, a coordinate (…x, …y) — 1e7 mm, any other field — 1e6 |
+| `initFormGuard` | 194 | э | Wires the page: a number field refuses NaN, Infinity and values beyond its limit (the old value comes back, a message is shown); the handle… (shell 1) |
+| `grpOpts` | 213 | э | (electrical 3) |
+| `sysOpts` | 214 | э | (electrical 1, hvac 1) |
+| `openGroups` | 215 | э | (building 3, shell 2) |
+| `cS` | 216 | э | (building 1) |
+| `cN` | 218 | э | (building 1) |
+| `cB` | 220 | э | (building 1) |
+| `cC` | 221 | э | (building 1) |
+| `cGrp` | 223 | э | (building 2, electrical 2, routing 1, shell 1) |
+| `cR` | 225 | э | (building 9, electrical 6, furniture 5, hvac 5, plumbing 4, network 3, finishes 2, shell 2, heating 1, routing 1, views 1) |
 
 ### src/blocks/uikit/index.js (26 строк)
 
@@ -51,7 +51,7 @@ Messages to the user: the command-line log (last three lines)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `log` | 11 | э | (shell 25, building 20, views 10, drafting 9, electrical 7, finishes 7, io 7, plumbing 6, furniture 5, hvac 5, network 3, view3d 3, commands 2, spec 2, catalog 1, checks 1, heating 1, view2d 1) |
+| `log` | 11 | э | (shell 25, building 21, views 10, drafting 9, electrical 7, finishes 7, io 7, plumbing 6, furniture 5, hvac 5, network 3, view3d 3, commands 2, spec 2, catalog 1, checks 1, heating 1, view2d 1) |
 
 ### src/blocks/uikit/popfit.js (67 строк)
 

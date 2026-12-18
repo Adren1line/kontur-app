@@ -2612,5 +2612,17 @@
   "1476-wall-revit-browser.test.js": [
     "building",
     "commands"
+  ],
+  "1490-shole-free.test.js": [
+    "building",
+    "drafting",
+    "commands"
+  ],
+  "1491-shole-free-browser.test.js": [
+    "building",
+    "drafting",
+    "shell",
+    "view2d",
+    "view3d"
   ]
 }

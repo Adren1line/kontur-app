@@ -45,7 +45,7 @@ Picking and selection on the plan, grips, box selection
 | `finishBox` | 159 | э | (shell 1) |
 | `selChanged` | 194 | э | (shell 10, commands 1, spec 1, view3d 1, views 1) |
 
-### src/blocks/view2d/render.js (2557 строк)
+### src/blocks/view2d/render.js (2559 строк)
 
 2D renderer of the plan: entities, pens (lineweights), grid, cursor
 
@@ -113,12 +113,12 @@ Picking and selection on the plan, grips, box selection
 | `flipMarkHit` | 2130 | э | The selected wall whose flip arrows are under the screen point (the only selected element, no command), or null (shell 1) |
 | `drawHover` | 2138 | — | The highlight of the hovered element (drawn in the turned canvas together with the model) |
 | `render` | 2159 | э | (shell 2, views 1) |
-| `loop` | 2371 | э | (shell 1) |
-| `initRender` | 2380 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
-| `installCadShim` | 2384 | э | CAD display (pens, narrow slanted font, no translucent fills) on a 2D context; also used for off-screen sheets (views 2) |
-| `drawCornerDetail` | 2502 | — | Plan detail of rounded outer corners: GKL segment strips (framed) or the sawn corner with mortar (solid walls) |
-| `reportRenderError` | 2541 | — | A failure while drawing the plan is reported once in a while instead of silently leaving the plan half-empty |
-| `afterChange(order 10)` | 2557 | — |  |
+| `loop` | 2373 | э | (shell 1) |
+| `initRender` | 2382 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `installCadShim` | 2386 | э | CAD display (pens, narrow slanted font, no translucent fills) on a 2D context; also used for off-screen sheets (views 2) |
+| `drawCornerDetail` | 2504 | — | Plan detail of rounded outer corners: GKL segment strips (framed) or the sawn corner with mortar (solid walls) |
+| `reportRenderError` | 2543 | — | A failure while drawing the plan is reported once in a while instead of silently leaving the plan half-empty |
+| `afterChange(order 10)` | 2559 | — |  |
 
 ### src/blocks/view2d/snapping.js (364 строк)
 

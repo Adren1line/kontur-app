@@ -80,7 +80,7 @@ Command line: log, prompt, input parsing, history
 | `cmdDialog` | 288 | в | The command line of a phone is not on the screen: it opens as a dialog («Командная строка…» of the burger and of «⋮», the ⌨ of the bottom p… |
 | `initCmdDialog` | 301 | в | Builds the header (title, ✕) and the backdrop of the command-line dialog; shown by the CSS of the phone only |
 
-### src/ui/context-menu.js (262 строк)
+### src/ui/context-menu.js (268 строк)
 
 Context menu and clipboard (copy/paste/duplicate/select similar)
 
@@ -96,9 +96,9 @@ Context menu and clipboard (copy/paste/duplicate/select similar)
 | `cmdOptions` | 124 | — |  |
 | `sendInput` | 133 | в |  |
 | `showCtx` | 138 | э | (view3d 1) |
-| `CTX` | 250 | в |  |
-| `cmdTitle` | 251 | — |  |
-| `initContextMenu` | 258 | в | Wires this module to the page (DOM events, initial UI state) |
+| `CTX` | 256 | в |  |
+| `cmdTitle` | 257 | — |  |
+| `initContextMenu` | 264 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/forms.js (118 строк)
 
@@ -394,23 +394,23 @@ The base palette of the project: 120 RAL Classic colours with the nearest NCS an
 | `initPalette` | 279 | в | Wires the palette to every colour field of the page |
 | `palUsed` | 304 | в | Colours used in the project: hex → [elements]; scans the element, its cfg and their nested objects |
 
-### src/ui/pointer.js (550 строк)
+### src/ui/pointer.js (566 строк)
 
 Pointer input on the plan: pan, zoom, pinch, selection, grips
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `evPos` | 59 | — |  |
-| `updateCursor` | 63 | э | (view2d 1) |
-| `zoomPic` | 84 | — | The zoom of the wheel / the pinch: over the selected picture of a sheet it is the zoom of its frame (views/sheet-ui), elsewhere — the zoom… |
-| `up` | 87 | — |  |
-| `touchCancel` | 137 | — |  |
-| `touchDown` | 142 | — |  |
-| `touchMove` | 188 | — |  |
-| `touchUp` | 220 | — | Returns true when the touch is fully handled here |
-| `initPointer` | 270 | в | Wires this module to the page (DOM events, initial UI state) |
-| `primaryDown` | 345 | — | The left button / a tap: a point for the command, a grip, a pick, or the start of a selection box |
-| `initPointerRest` | 416 | — |  |
+| `evPos` | 66 | — |  |
+| `updateCursor` | 70 | э | (view2d 1) |
+| `zoomPic` | 91 | — | The zoom of the wheel / the pinch: over the selected picture of a sheet it is the zoom of its frame (views/sheet-ui), elsewhere — the zoom… |
+| `up` | 94 | — |  |
+| `touchCancel` | 144 | — |  |
+| `touchDown` | 149 | — |  |
+| `touchMove` | 195 | — |  |
+| `touchUp` | 227 | — | Returns true when the touch is fully handled here |
+| `initPointer` | 277 | в | Wires this module to the page (DOM events, initial UI state) |
+| `primaryDown` | 352 | — | The left button / a tap: a point for the command, a grip, a pick, or the start of a selection box |
+| `initPointerRest` | 423 | — |  |
 
 ### src/ui/profiles-dialog.js (589 строк)
 
