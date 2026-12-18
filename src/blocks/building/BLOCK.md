@@ -43,7 +43,7 @@
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `wall` | shell 18, electrical 14, finishes 10, furniture 10, plumbing 10, views 9, view2d 5, view3d 5, hvac 4, commands 3, drafting 3, network 3, agent 2, io 2, heating 1 |
+| `wall` | shell 18, electrical 14, plumbing 11, finishes 10, furniture 10, views 9, view2d 5, view3d 5, hvac 4, commands 3, drafting 3, network 3, agent 2, io 2, heating 1 |
 | `door` | drafting 9, shell 8, finishes 7, commands 6, io 5, view3d 3, hvac 2, view2d 2, agent 1, furniture 1, heating 1, model 1, network 1, views 1 |
 | `window` | drafting 9, commands 6, shell 6, heating 4, hvac 4, io 3, view2d 3, agent 2, view3d 2, finishes 1, model 1, network 1, views 1 |
 | `opening` | hvac 3, io 2, agent 1, finishes 1, network 1 |
@@ -66,7 +66,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (249 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (163 из 412) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (256 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (165 из 421) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -272,6 +272,13 @@
 | `wallFaceRounds` | `src/blocks/building/walls/wall-corners.js` | finishes (1) |
 | `setCurWt` | `src/blocks/building/walls/wall-current.js` | shell (3), commands (1) |
 | `wtQuickMenu` | `src/blocks/building/walls/wall-current.js` | commands (1) |
+| `passOutline` | `src/blocks/building/walls/wall-passes.js` | hvac (1) |
+| `passPlanPoly` | `src/blocks/building/walls/wall-passes.js` | hvac (1) |
+| `passRing` | `src/blocks/building/walls/wall-passes.js` | hvac (1) |
+| `passSpan` | `src/blocks/building/walls/wall-passes.js` | hvac (1) |
+| `wallAxisHit` | `src/blocks/building/walls/wall-passes.js` | hvac (1), plumbing (1) |
+| `wallPassCuts` | `src/blocks/building/walls/wall-passes.js` | finishes (1) |
+| `wallPassGeom` | `src/blocks/building/walls/wall-passes.js` | hvac (1) |
 | `cavityOf` | `src/blocks/building/walls/wall-types.js` | commands (1) |
 | `computeType` | `src/blocks/building/walls/wall-types.js` | samples (4), io (3), agent (2), hvac (2), plumbing (2), shell (2), view3d (2), views (2), commands (1), electrical (1), finishes (1), heating (1), network (1), view2d (1) |
 | `coreOf` | `src/blocks/building/walls/wall-types.js` | electrical (1), plumbing (1) |
@@ -326,9 +333,9 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 43 / 297 | ок |
+| geometry | 0 | 44 / 299 | ок |
 | kernel | 0 | 25 / 61 | ок |
-| model | 1 | 42 / 208 | ок |
+| model | 1 | 43 / 211 | ок |
 | catalog | 2 | 6 / 9 | мимо depends |
 | checks | 2 | 3 / 3 | ок |
 | commands | 2 | 15 / 26 | ок |
@@ -419,13 +426,14 @@
 | `src/blocks/building/walls/wall-corners.js` | 346 | Rounded wall corners |
 | `src/blocks/building/walls/wall-current.js` | 70 | The wall type new walls are drawn with: it follows the last type chosen anywhere — in the wall command, in its right-click menu, in the properties of a wall, i… |
 | `src/blocks/building/walls/wall-niches.js` | 549 | Niches in walls and partitions («Ниша», НИША): a recess pushed into a wall side — like push/pull of the converter: the outline on the face (two points along th… |
+| `src/blocks/building/walls/wall-passes.js` | 670 | Holes that engineering routes make in the walls they pass (a duct, a pipe) |
 | `src/blocks/building/walls/wall-tie.js` | 89 | How a wall meets the slabs |
 | `src/blocks/building/walls/wall-types.js` | 604 | Wall types: Knauf systems and layered walls, materials, finishes |
-| `src/blocks/building/walls/wall-xt.js` | 503 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
-| `src/blocks/building/walls/walls.js` | 1663 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
+| `src/blocks/building/walls/wall-xt.js` | 518 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
+| `src/blocks/building/walls/walls.js` | 1666 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 55 модулей, 29726 строк.
+Итого: 56 модулей, 30414 строк.
 <!-- auto:end -->
 
 ## Инварианты

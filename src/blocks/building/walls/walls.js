@@ -1420,14 +1420,17 @@ export function gklFrame3D(w, exp = 0) {
  * lies 0.5…0.9 mm over the face of the wall body, in the sizes of the layout (gklWall). Not built for a face with a finish.
  * @param {object} w wall
  * @param {number[]} sides sides to cover: 1 (A), -1 (B)
+ * @param {object[]} [cuts] shaped cuts in the frame of the wall (wall-passes.js wallPassCuts): the holes of the routes that pass the
+ *   wall go through the sheets too
  * @returns {object|null} group of meshes in the world frame, or null (not a framed plasterboard wall, or no layout)
  */
-export function gklFaceGroup(w, sides) {
+export function gklFaceGroup(w, sides, cuts) {
   if (arcOf(w) || !sides.length) return null;
   const G = gklWall(w);
   if (!G || !G.sides.length) return null;
   const F = wallFrame(w),
     mb = MB(F.xf);
+  if (cuts && cuts.length) mb.cuts(cuts, { whole: true });
   const step = G.step || 600,
     pitch = Math.round((1000 * (1000 / step)) / 29);
   let any = false;

@@ -53,6 +53,7 @@ import {
   pipeTeesOf,
   sewerChecks
 } from './pipe-network.js';
+import { pipeWallPasses } from './pipe-wall-pass.js';
 import { gofraTube } from './plumb-parts.js';
 import {
   PK_DIAMS,
@@ -967,6 +968,8 @@ XT.pipe = {
   like: (a, b) => (PSYS[a.sys] || PSYS.hvs).kind === (PSYS[b.sys] || PSYS.hvs).kind,
   net: e => (PSYS[e.sys] || PSYS.hvs).g,
   layer: 'Водоснабжение',
+  /** The holes the pipe makes in the walls it passes: a round channel along the axis of the run (pipe-wall-pass.js). */
+  wallPass: pipeWallPasses,
   prims: e => {
     const r = [];
     for (let i = 0; i < e.pts.length - 1; i++) r.push({ t: 's', a: e.pts[i], b: e.pts[i + 1] });

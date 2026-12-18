@@ -720,7 +720,8 @@ export function MB(xf) {
    * being captured (group array, p, q, r, …) while a cut solid is drawn.
    */
   let CUTS = [],
-    CAP = null;
+    CAP = null,
+    CUT_WHOLE = false;
   /** A cut grows by this much, mm: no face of a cut lies in a face of the solid (the BSP of core/csg.js splits such faces badly). */
   const CUT_GROW = 0.013;
   /** The cuts whose box overlaps the box lo…hi (a touch does not count). */
@@ -827,16 +828,19 @@ export function MB(xf) {
         const lo = [0, 1, 2].map(j => Math.floor((Math.min(a[j], b[j]) - E) / C)),
           hi = [0, 1, 2].map(j => Math.floor((Math.max(a[j], b[j]) + E) / C));
         const on = [];
-        for (let x = lo[0]; x <= hi[0]; x++)
-          for (let y = lo[1]; y <= hi[1]; y++)
-            for (let z = lo[2]; z <= hi[2]; z++)
-              for (const vi of grid.get(ck(x, y, z)) || []) {
-                const v = V[vi];
-                const t = ((v[0] - a[0]) * d[0] + (v[1] - a[1]) * d[1] + (v[2] - a[2]) * d[2]) / L2;
-                if (t <= 1e-6 || t >= 1 - 1e-6) continue;
-                const q = [a[0] + d[0] * t - v[0], a[1] + d[1] * t - v[1], a[2] + d[2] * t - v[2]];
-                if (q[0] * q[0] + q[1] * q[1] + q[2] * q[2] < E * E) on.push([t, v]);
-              }
+        const test = v => {
+          const t = ((v[0] - a[0]) * d[0] + (v[1] - a[1]) * d[1] + (v[2] - a[2]) * d[2]) / L2;
+          if (t <= 1e-6 || t >= 1 - 1e-6) return;
+          const q = [a[0] + d[0] * t - v[0], a[1] + d[1] * t - v[1], a[2] + d[2] * t - v[2]];
+          if (q[0] * q[0] + q[1] * q[1] + q[2] * q[2] < E * E) on.push([t, v]);
+        };
+        // a long skew edge (a face of a wall with a hole): its box holds more cells than there are vertices — all the vertices
+        // are tried instead of the cells
+        if ((hi[0] - lo[0] + 1) * (hi[1] - lo[1] + 1) * (hi[2] - lo[2] + 1) > V.length) for (const v of V) test(v);
+        else
+          for (let x = lo[0]; x <= hi[0]; x++)
+            for (let y = lo[1]; y <= hi[1]; y++)
+              for (let z = lo[2]; z <= hi[2]; z++) for (const vi of grid.get(ck(x, y, z)) || []) test(V[vi]);
         on.sort((p, q) => p[0] - q[0]);
         for (const [, v] of on) out.push(v);
       }
@@ -850,7 +854,8 @@ export function MB(xf) {
    */
   const cutRun = fn => {
     if (CAP) return fn();
-    const split = LOD === '' && !DET && !HW;
+    // `whole` cuts (a hole through a wall) are part of the shape: cut at any distance and on a phone, no plain stand-in
+    const split = LOD === '' && !DET && !HW && !CUT_WHOLE;
     // a phone (meshState.lite) builds no near-only part (meshes() drops lod 'n'): the plain solid is drawn at any distance, as dr3Box does —
     // else the far stand-in hides near the camera and nothing takes its place (the leaf of a door vanished, v59.218)
     if (split && meshState.lite) {
@@ -883,7 +888,9 @@ export function MB(xf) {
   /**
    * A cut of mb.cuts as a solid of core/csg.js with its box: { box: [x0, y0, z0, x1, y1, z1] } — a box; { poly: [[u, v]…], a, t0, t1 } —
    * a prism along the axis a (0 x, 1 y, 2 z) from t0 to t1, the outline in the axes (a + 1) % 3, (a + 2) % 3; { cyl: [u, v], r, a, t0, t1, n }
-   * — a round hole as a prism of n sides (the polygon goes round the circle: the hole is not smaller than r).
+   * — a round hole as a prism of n sides (the polygon goes round the circle: the hole is not smaller than r). With `fr` = { o, u, v, n } (unit
+   * vectors, a right-handed frame) the prism of `poly` / `cyl` is oblique: the outline lies in (u, v) at o and runs along n from t0 to t1 —
+   * a hole drilled at an angle to the faces of the solid (a duct or a pipe through a wall).
    */
   const cutSolid = c => {
     const e = CUT_GROW;
@@ -950,6 +957,30 @@ export function MB(xf) {
     const E = i => [0, 1, 2].map(j => (j === i ? 1 : 0));
     const t0 = Math.min(c.t0, c.t1) - e,
       t1 = Math.max(c.t0, c.t1) + e;
+    if (c.fr) {
+      const F = c.fr,
+        P0 = prismSolid(F, pts, t0, t1, 'cut');
+      // the sides of the prism come last; four of them a quarter of the outline apart go first — the BSP of the cut then splits a
+      // big face of the solid into four big pieces round the hole and cuts only the small patch in the middle by the other sides
+      // (else every side sends a long sliver from the hole to the far edge of the face, and the welding of the seams crawls)
+      const n = pts.length,
+        caps = P0.length - n;
+      let P = P0;
+      if (n > 4 && caps >= 0) {
+        const first = [0, Math.round(n / 4), Math.round(n / 2), Math.round((3 * n) / 4)];
+        const sides = P0.slice(caps);
+        P = [...first.map(i => sides[i]), ...P0.slice(0, caps), ...sides.filter((_, i) => !first.includes(i))];
+      }
+      const lo = [1e18, 1e18, 1e18],
+        hi = [-1e18, -1e18, -1e18];
+      for (const pg of P)
+        for (const v of pg.v)
+          for (let j = 0; j < 3; j++) {
+            if (v[j] < lo[j]) lo[j] = v[j];
+            if (v[j] > hi[j]) hi[j] = v[j];
+          }
+      return { bb: [lo, hi], P };
+    }
     const lo = [0, 0, 0],
       hi = [0, 0, 0];
     lo[a] = t0;
@@ -1115,9 +1146,12 @@ export function MB(xf) {
      * Shaped cuts for the boxes (`box`, `rbox`) that follow and for `solid(fn)`: [{ box } | { poly, a, t0, t1 } | { cyl, r, a, t0, t1 }] in the
      * coordinates of the builder (see cutSolid) — the mortises of door hardware (the data `meta.cut` of a model: blocks/building/openings/door-models.js).
      * A box that a cut touches is subtracted by core/csg.js: the cut one near the camera, the plain one from afar. Empty list or nothing — off.
+     * A cut may be oblique: { poly | cyl + r, fr: { o, u, v, n }, t0, t1 } (see cutSolid). `opt.whole` — the cuts are part of the shape (a
+     * hole through a wall): the cut solid is drawn at any distance and on a phone, with no plain stand-in from afar.
      */
-    cuts(list) {
+    cuts(list, opt) {
       CUTS = (list || []).map(cutSolid).filter(c => c.P.length);
+      CUT_WHOLE = !!(opt && opt.whole && CUTS.length);
     },
     /** Draws fn (any primitives: a swept profile of a door frame) as one closed solid with the cuts of `cuts` subtracted. */
     solid(fn) {

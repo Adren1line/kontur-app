@@ -24,6 +24,7 @@ import { STOCK_MAX, profMass } from './profile-stock.js';
 import { arcOf, arcPrism, arcPt, sagittaThrough } from './wall-arc.js';
 import { wallFloorCut } from './wall-floor-cut.js';
 import { islandFinCut, islandSet, wallFloorFin } from './wall-islands.js';
+import { passPrism, wallPassCuts, wallPassSig } from './wall-passes.js';
 import { wallTie } from './wall-tie.js';
 import { KN, MATS, SHEETS, computeType, typeOf } from './wall-types.js';
 import {
@@ -130,6 +131,7 @@ XT.wall = {
       typeof stairSig === 'function' ? stairSig(e) : 0,
       wallCapSig(e),
       wallTie(e),
+      wallPassSig(e),
       nk,
       e.zones || 0,
       e.fa,
@@ -190,7 +192,10 @@ XT.wall = {
             mb.surf(bySurf);
             if (tie.below > 0.5) arcPrism(mb, wi.arc, wi.lp, -tie.below, 0, C6, z0);
             if (tie.above > 0.5) arcPrism(mb, wi.arc, wi.lp, e.h, e.h + tie.above, C6, z0);
-            arcPrism(mb, wi.arc, wi.lp, 0, e.h, C6, z0);
+            // the holes of the routes that pass the wall (ducts): channels along their axes, in world coordinates here
+            mb.cuts(wallPassCuts(e, true), { whole: true });
+            mb.solid(() => arcPrism(mb, wi.arc, wi.lp, 0, e.h, C6, z0));
+            mb.cuts();
           },
           { edges: true }
         )
@@ -211,9 +216,18 @@ XT.wall = {
               prismXZ(mb, poly, -e.th / 2, e.th / 2, C6.yn, C6.yp, C6.xn);
           // fillets of inner wall corners (material added in the corner)
           for (const f of wi.fills || []) prismL(mb, f, 0, e.h, C6);
+          // the holes of the routes that pass the wall (ducts, pipes): a straight channel along the axis of every pass through the
+          // whole build-up — a piece of the body gets its holes directly (passPrism); where a channel crosses an edge of a piece
+          // (a corner, an end, the bottom of the wall) the channels are subtracted from the piece as solids (mb.cuts)
+          const pcs = wallPassCuts(e);
+          mb.cuts(pcs, { whole: true });
+          const body = pcs.length
+            ? (q, a, b) => passPrism(mb, q, a, b, C6, pcs) || mb.solid(() => prismL(mb, q, a, b, C6))
+            : (q, a, b) => prismL(mb, q, a, b, C6);
           if (!nich.length) {
             for (const pc of stairSplit(e, wi, wallCapSplit(e, wallPieces(wi, e.h))))
-              prismL(mb, clipX(wi.lp, pc.x0, pc.x1), pc.z0, pc.z1, C6);
+              body(clipX(wi.lp, pc.x0, pc.x1), pc.z0, pc.z1);
+            mb.cuts();
             return;
           }
           const h2 = e.th / 2,
@@ -232,9 +246,10 @@ XT.wall = {
             for (const pc0 of stairSplit(e, wi, wallCapSplit(e, wallPieces(wi, e.h))))
               for (const pc of rectSub(pc0, hs)) {
                 const q = clipX(lyr, pc.x0, pc.x1);
-                if (q.length >= 3) prismL(mb, q, pc.z0, pc.z1, C6);
+                if (q.length >= 3) body(q, pc.z0, pc.z1);
               }
           }
+          mb.cuts();
         },
         { edges: true }
       )
@@ -245,7 +260,7 @@ XT.wall = {
       return !(f && f.k !== 'none') && !(e.zones || []).some(z => z.side === sd) && !(sd < 0 && ct.info.lin);
     });
     if (bare.length && ct.layers.some(l => l.cls === 'gkl')) {
-      const gf = gklFaceGroup(e, bare);
+      const gf = gklFaceGroup(e, bare, wallPassCuts(e));
       if (gf) G3.add(gf);
     }
     return G3;

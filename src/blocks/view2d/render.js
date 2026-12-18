@@ -89,7 +89,7 @@ import {
   wireTopo
 } from '../electrical/index.js';
 import { drawZonesPlan } from '../finishes/index.js';
-import { ductWallCrossings } from '../hvac/index.js';
+import { ductHoleMarks } from '../hvac/index.js';
 import {
   DEVK,
   devF,
@@ -1083,44 +1083,40 @@ function segSegX(a, b, c, d) {
   if (t <= 0.02 || t >= 0.98 || u <= 0.02 || u >= 0.98) return null;
   return add(a, mul(r, t));
 }
-/** Holes in the walls a duct passes (drilled / cut in a block wall, a framed opening in a framed one): the outline
- * of the hole in the wall with a cross, its size beside it when there is room. */
+/**
+ * Holes in the walls a duct passes (drilled / cut in a block wall, a framed opening in a framed one): the strip of the channel
+ * between the faces of the wall with a cross — a parallelogram along the real axis of the duct, so a pass at an angle is drawn at
+ * its angle (hvac/duct-penetrations.js ductHoleMarks, the same geometry the 3D hole is cut by); its size beside it when there
+ * is room. A framed wall: also the outline of the framed opening, which follows the wall.
+ */
 function drawDuctHoles(e, col) {
-  let cs;
+  let ms;
   try {
-    cs = ductWallCrossings(e);
+    ms = ductHoleMarks(e);
   } catch (err) {
     return;
   }
-  for (const c of cs) {
-    const wi = wallInfo(c.w),
-      u = wi.u,
-      n = wi.n;
-    const cos = Math.max(0.2, Math.abs(c.u[0] * n.x + c.u[1] * n.y));
-    const hw = (c.round ? c.hole.D : c.hole.W) / 2 / cos,
-      ht = c.depth / 2;
-    const q = [
-      add(add(c.p, mul(u, -hw)), mul(n, -ht)),
-      add(add(c.p, mul(u, hw)), mul(n, -ht)),
-      add(add(c.p, mul(u, hw)), mul(n, ht)),
-      add(add(c.p, mul(u, -hw)), mul(n, ht))
-    ];
+  for (const m of ms) {
+    const q = m.poly;
     ctx.save();
-    ctx.strokeStyle = c.kind === 'frame' ? '#9aa3ad' : '#e0a040';
+    ctx.strokeStyle = m.kind === 'frame' ? '#9aa3ad' : '#e0a040';
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 3]);
     pathPoly(q);
     ctx.stroke();
+    if (m.box) {
+      pathPoly(m.box);
+      ctx.stroke();
+    }
     ctx.setLineDash([]);
-    seg(q[0], q[2]);
-    seg(q[1], q[3]);
-    if (hw * 2 * view.k > 40) {
-      const s = w2s(add(c.p, mul(n, ht + 10 / view.k)));
+    for (const d of m.cross) seg(d[0], d[1]);
+    if (m.wide * view.k > 40) {
+      const s = w2s(add(m.at, mul(m.n, 10 / view.k)));
       ctx.font = '10px "IBM Plex Mono", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = ctx.strokeStyle;
-      ctx.fillText(c.round ? `отв. Ø${c.hole.D}` : `отв. ${c.hole.W}×${c.hole.H}`, s.x, s.y);
+      ctx.fillText(m.label, s.x, s.y);
     }
     ctx.restore();
   }

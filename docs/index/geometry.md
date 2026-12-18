@@ -34,7 +34,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `P` | 9 | э | geometry (building 24, drafting 13, electrical 11, hvac 11, plumbing 6, finishes 5, furniture 5, io 5, shell 5, views 5, network 4, samples 4, view2d 4, view3d 3, commands 2, routing 2, agent 1, catalog 1, checks 1, heating 1, model 1) |
+| `P` | 9 | э | geometry (building 25, drafting 13, electrical 11, hvac 11, plumbing 6, finishes 5, furniture 5, io 5, shell 5, views 5, network 4, samples 4, view2d 4, view3d 3, commands 2, routing 2, agent 1, catalog 1, checks 1, heating 1, model 1) |
 | `add` | 10 | э | (building 22, drafting 10, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, view2d 3, commands 2, views 2, agent 1, heating 1, model 1, network 1, routing 1) |
 | `sub` | 11 | э | (building 22, drafting 12, plumbing 10, furniture 8, finishes 7, electrical 6, hvac 4, shell 4, views 4, io 3, samples 3, view2d 3, commands 2, agent 1, heating 1, model 1, network 1, routing 1, view3d 1) |
 | `mul` | 12 | э | (building 23, drafting 9, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, views 3, commands 2, view2d 2, agent 1, heating 1, model 1, network 1, routing 1) |
@@ -54,7 +54,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `fmtMoney` | 41 | э | (shell 1) |
 | `clamp` | 42 | э | (building 8, electrical 8, drafting 5, plumbing 4, shell 3, commands 2, finishes 2, hvac 2, io 2, view2d 2, furniture 1, routing 1, view3d 1) |
 | `segPt` | 43 | э | (building 12, plumbing 9, electrical 8, hvac 5, finishes 4, drafting 3, furniture 3, commands 2, network 2, io 1, model 1, shell 1, view2d 1, views 1) |
-| `segSeg` | 50 | э | (hvac 3, building 1, electrical 1, model 1, plumbing 1, view2d 1) |
+| `segSeg` | 50 | э | (building 2, hvac 2, electrical 1, model 1, plumbing 1, view2d 1) |
 | `lineLine` | 60 | э | (drafting 1, view2d 1) |
 | `segCirc` | 66 | э | (model 1, view2d 1) |
 | `circCirc` | 80 | э | (model 1) |
@@ -84,7 +84,7 @@ Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes
 | `sanPipe` | 71 | э | polyline pipe with real bends (quadratic arcs at corners) (plumbing 4) |
 | `sanShade` | 76 | э | (electrical 1, plumbing 1) |
 
-### src/core/mesh.js (1535 строк)
+### src/core/mesh.js (1569 строк)
 
 MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK)
 
@@ -103,8 +103,8 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `flexRoundR` | 308 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
 | `roundPath` | 311 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
 | `MB` | 383 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, commands 1, heating 1, routing 1) |
-| `detailSize` | 1502 | — | Characteristic size of the details in a flat triangle array (9 numbers a triangle): the mean of the longest edge of a triangle, mm |
-| `lodCells` | 1519 | — | Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL |
+| `detailSize` | 1536 | — | Characteristic size of the details in a flat triangle array (9 numbers a triangle): the mean of the longest edge of a triangle, mm |
+| `lodCells` | 1553 | — | Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL |
 
 ### src/core/surface.js (131 строк)
 

@@ -52,7 +52,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 |---|---|---|---|
 | `CATS` | 12 | э | categories & document (io 1, samples 1, shell 1) |
 | `catColor` | 40 | э | (samples 1, shell 1) |
-| `S` | 41 | э | (building 36, electrical 27, shell 22, plumbing 21, views 18, hvac 16, drafting 14, furniture 9, finishes 8, io 8, view3d 6, agent 4, network 4, samples 4, spec 4, view2d 4, routing 3, commands 2, checks 1, heating 1, uikit 1) |
+| `S` | 41 | э | (building 37, electrical 27, shell 22, plumbing 21, views 18, hvac 16, drafting 14, furniture 9, finishes 8, io 8, view3d 6, agent 4, network 4, samples 4, spec 4, view2d 4, routing 3, commands 2, checks 1, heating 1, uikit 1) |
 | `view` | 55 | э | The plan view: x, y — the world point at the screen centre (mm), k — px per mm, a — screen angle (rad, the model turned counter-clockwise o… (building 16, views 8, electrical 7, hvac 7, finishes 6, drafting 5, furniture 5, plumbing 4, view2d 4, network 3, routing 3, shell 3, commands 2, io 2, heating 1) |
 | `newAnnoRot` | 57 | э | Angle (rad) a new text or callout gets: horizontal on the turned plan screen, i.e. minus the screen angle (0 on sheets) (commands 1, drafting 1) |
 | `modes` | 60 | э | (shell 3, view2d 2, view3d 1, views 1) |
@@ -98,13 +98,13 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `ovDimSheet` | 421 | — | True for an element that is a dimmed overlay and is looked at on a sheet: it is not picked there |
 | `in2d` | 426 | э | Drawn / picked / snapped in the current 2D context (in paper space the model is not there) (view2d 2, io 1, shell 1) |
 | `sysOff` | 429 | — | A ventilation system switched off in the list of systems hides its ducts and units |
-| `visible` | 436 | э | (electrical 16, plumbing 14, building 7, hvac 7, views 5, drafting 4, network 4, view3d 4, finishes 3, view2d 3, commands 2, io 2, routing 2, shell 2, checks 1, furniture 1, heating 1, spec 1) |
+| `visible` | 436 | э | (electrical 16, plumbing 15, building 7, hvac 7, views 5, drafting 4, network 4, view3d 4, finishes 3, view2d 3, commands 2, io 2, routing 2, shell 2, checks 1, furniture 1, heating 1, spec 1) |
 | `hasLeader` | 441 | э | A shown leader points at this element: its own caption would only double that text on the drawing (hvac 1, view2d 1) |
 | `pickable` | 442 | э | (shell 4, building 2, commands 2, drafting 1, view2d 1, view3d 1) |
 | `ANN_TYPES` | 447 | э | drafting entities that belong to the viewport they were drawn in (dimensions, texts, leaders, lines) (drafting 1) |
 | `ensureLayer` | 468 | э | Makes sure the layer n exists and returns its name (building 13, hvac 7, furniture 6, electrical 4, finishes 4, samples 4, views 4, drafting 3, io 3, network 3, commands 2, plumbing 2, agent 1, heating 1, shell 1) |
 | `uid` | 475 | э | (shell 2, electrical 1, io 1) |
-| `documentState` | 477 | э | Mutable state of this module that other modules read or change (plumbing 11, electrical 9, shell 8, building 6, hvac 6, finishes 5, samples 5, view3d 5, agent 2, io 2, view2d 2, views 2, checks 1, network 1, routing 1, spec 1) |
+| `documentState` | 477 | э | Mutable state of this module that other modules read or change (plumbing 11, electrical 9, shell 8, building 7, hvac 6, finishes 5, samples 5, view3d 5, agent 2, io 2, view2d 2, views 2, checks 1, network 1, routing 1, spec 1) |
 
 ### src/core/entity-geometry.js (312 строк)
 
@@ -222,18 +222,18 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `matcher` | 13 | — |  |
-| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, building 7, electrical 7, finishes 7, plumbing 7, network 6, shell 6, furniture 5, views 5, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, samples 1, spec 1, view3d 1) |
+| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, plumbing 8, building 7, electrical 7, finishes 7, network 6, shell 6, furniture 5, views 5, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, samples 1, spec 1, view3d 1) |
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (building 1, electrical 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 
-### src/core/xt.js (180 строк)
+### src/core/xt.js (181 строк)
 
 XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT` | 119 | э | (building 21, electrical 11, shell 9, drafting 7, finishes 7, furniture 6, hvac 6, views 6, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, routing 1, spec 1, uikit 1) |
-| `TN` | 121 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 6, network 3, building 2, electrical 2, views 1) |
-| `defaultX` | 151 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
-| `NV` | 167 | э | (shell 4, electrical 3, view2d 2, view3d 2, views 2, heating 1, io 1, plumbing 1) |
-| `NVN` | 171 | э | (shell 1) |
+| `XT` | 120 | э | (building 22, electrical 11, shell 9, drafting 7, finishes 7, furniture 6, hvac 6, views 6, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, routing 1, spec 1, uikit 1) |
+| `TN` | 122 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 6, network 3, building 2, electrical 2, views 1) |
+| `defaultX` | 152 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
+| `NV` | 168 | э | (shell 4, electrical 3, view2d 2, view3d 2, views 2, heating 1, io 1, plumbing 1) |
+| `NVN` | 172 | э | (shell 1) |

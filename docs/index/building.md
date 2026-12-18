@@ -1133,6 +1133,33 @@ Niches in walls and partitions («Ниша», НИША): a recess pushed into a 
 | `mkWallNiche` | 414 | — | Command НИША: two points on a wall side along the wall (in 3D — two corners), then the depth into the wall |
 | `defineTools: wniche` | 543 | — | Ниша в стене или перегородке |
 
+### src/blocks/building/walls/wall-passes.js (670 строк)
+
+Holes that engineering routes make in the walls they pass (a duct, a pipe)
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `dot3` | 26 | — | Dot product of two 3D vectors |
+| `unit3` | 28 | — | The 3D vector `v` scaled to unit length (a zero vector stays as it is) |
+| `wallAxisHit` | 42 | э | Where the 3D segment A–B crosses the centre surface of wall `w` within its height: the axis a–b of a straight wall, the arc of a curved one… (hvac 1, plumbing 1) |
+| `wallPassGeom` | 92 | э | The geometry of one pass: the frame of its channel and the wall there (hvac 1) |
+| `passOutline` | 144 | э | The outline of a pass (or of what goes through it) in the plane across the axis: a circle of PASS_SEG points or a rectangle with its sides… (hvac 1) |
+| `passFacePt` | 172 | — | The point of the channel of pass `c` on a face of the wall: the point (u, v) of the section moved along the axis until it lies in the plane… |
+| `passPlanPoly` | 183 | э | The plan symbol of a pass: the strip of the channel between the faces of the wall — a parallelogram whose long sides follow the axis and wh… (hvac 1) |
+| `passSpan` | 200 | э | The box of the channel of a pass inside the wall in the frame of the wall at the pass: along the wall (x from the pass point) and by height… (hvac 1) |
+| `passRing` | 226 | э | The filling of a pass inside the wall (mounting foam, a seal): the ring between the hole and what goes through it (hvac 1) |
+| `allPasses` | 263 | — | All passes of the open level (pass geometries), collected once per document version from the types with XT[type].wallPass |
+| `inOpening` | 286 | — | Is the pass inside a door, a window or an opening of its wall: nothing to cut there |
+| `passReach` | 297 | — | Half of the length of the channel of pass `c` along its axis: from the centre surface past a face of the wall, mm |
+| `wallPasses` | 304 | — | The passes that cut wall `w`: its own ones and those of the walls joined to it whose channel reaches into its body (a route through a corne… |
+| `wallPassSig` | 350 | в | The key of the passes of wall `w` for the cache of its 3D model (XT.wall.k3): the model is rebuilt when a route that passes the wall moves,… |
+| `wallPassCuts` | 375 | э | The channels of the passes of wall `w` as shaped cuts for mb.cuts (core/mesh.js, with `{ whole: true }`): an oblique prism along the axis o… (finishes 1) |
+| `passShade` | 395 | — | A colour `k` times darker ('#rrggbb'): the wall of a hole reads as a cut, like the walls of the shaped cuts of core/mesh.js |
+| `passFaceTris` | 410 | — | The triangles of a convex outline with one convex hole inside it (2D): the two outlines are zipped going round the hole — an edge of the ho… |
+| `passPrism` | 468 | в | A piece of the body of a wall (a prism of the convex outline `poly` from z0 to z1, as prismL draws it) with the channels of the passes cut… |
+| `passTube` | 518 | — | One channel against a piece of a wall (passPrism): the two rings of its outline on the side faces it enters and leaves by |
+| `passPrismDraw` | 598 | — | Draws a piece of a wall with the holes of its channels (the faces `F` with their holes, the rings `tubes`): see passPrism |
+
 ### src/blocks/building/walls/wall-tie.js (89 строк)
 
 How a wall meets the slabs
@@ -1181,17 +1208,17 @@ Wall types: Knauf systems and layered walls, materials, finishes
 | `migrate.step(order 11)` | 571 | — | names by the full thickness (v59.238): the types of an old project whose name was automatic get the new name; the walls do not move |
 | `migrate.step(order 10)` | 585 | — | migration of older projects: every wall has a type and finishes of both sides |
 
-### src/blocks/building/walls/wall-xt.js (503 строк)
+### src/blocks/building/walls/wall-xt.js (518 строк)
 
 XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.wall` | 45 | — |  |
-| `wallCoreSurf` | 490 | — | The 3D surface of the core layer of a wall type (core/surface.js): reinforced concrete — pores and seams of the pour, ceramic and silicate… |
-| `wallCoreCol` | 496 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
+| `XT.wall` | 46 | — |  |
+| `wallCoreSurf` | 505 | — | The 3D surface of the core layer of a wall type (core/surface.js): reinforced concrete — pores and seams of the pour, ceramic and silicate… |
+| `wallCoreCol` | 511 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
 
-### src/blocks/building/walls/walls.js (1663 строк)
+### src/blocks/building/walls/walls.js (1666 строк)
 
 Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches
 
@@ -1235,14 +1262,14 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | `profU` | 1171 | — |  |
 | `bandXZ` | 1180 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
 | `gklFrame3D` | 1203 | э | (shell 2, views 1) |
-| `gklFaceGroup` | 1425 | в | The sheets of a plasterboard wall on a bare face (no finishing): the outer layer as thin sheets with the texture of its kind (grey / green… |
-| `drawStudsPlan` | 1487 | э | plan: studs as real C-sections, timber / UA at door openings, junction studs (view2d 1) |
-| `opInfo` | 1597 | э | (hvac 3, finishes 2, furniture 2, shell 2, heating 1, io 1, view2d 1) |
-| `wallNiches` | 1619 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
-| `userNiches` | 1623 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
-| `wallFrame` | 1643 | э | (view3d 1, views 1) |
-| `migrate.step(order 90)` | 1656 | — | → syncWalls |
-| `afterAdd(order 5)` | 1658 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
+| `gklFaceGroup` | 1427 | в | The sheets of a plasterboard wall on a bare face (no finishing): the outer layer as thin sheets with the texture of its kind (grey / green… |
+| `drawStudsPlan` | 1490 | э | plan: studs as real C-sections, timber / UA at door openings, junction studs (view2d 1) |
+| `opInfo` | 1600 | э | (hvac 3, finishes 2, furniture 2, shell 2, heating 1, io 1, view2d 1) |
+| `wallNiches` | 1622 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
+| `userNiches` | 1626 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
+| `wallFrame` | 1646 | э | (view3d 1, views 1) |
+| `migrate.step(order 90)` | 1659 | — | → syncWalls |
+| `afterAdd(order 5)` | 1661 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
 
 ### src/blocks/building/walls/zone-tools.js (300 строк)
 

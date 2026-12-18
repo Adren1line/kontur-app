@@ -81,7 +81,7 @@
 | `ОСТРОВ` | остров, island, полуостров | island | Кухонный остров | Интерьер → Мебель → «Остров» | `mkIsland()` | src/blocks/furniture/kitchen-island.js:1728 | furniture | src/blocks/furniture/kitchen-island.js:1817 |
 | `ОТВЕРСТИЕ В ПЛИТЕ` | shole, проходка, отверстие, гильза | shole | Отверстие в плите (проходка) | Архитектура → Этажи и плиты → «Отверстие» | `mkSHole` | src/blocks/building/slabs/slab-openings.js:552 | building | src/blocks/building/slabs/slab-openings.js:829 |
 | `ОТВОДПРЯМ` | отводпрямоугольный, отводпрям, колено, rectbend | rbend | Отвод прямоугольный 90°/45° | Климат → Прямоугольные детали → «Отвод прям.» | `mkHvu()` | src/blocks/hvac/air-units.js:2290 | hvac | src/blocks/hvac/rect-parts.js:32 |
-| `ОТДЕЛКА` | otd, finish, отд, отделка, покраска, краска, панели | finish | Отделка стен: покраска, плитка, панели — на сторону стены или зоной | Интерьер → Отделка → «Отделка» | `mkFinish()` | src/blocks/finishes/finishing.js:834 | finishes | src/blocks/commands/commands.js:2038 |
+| `ОТДЕЛКА` | otd, finish, отд, отделка, покраска, краска, панели | finish | Отделка стен: покраска, плитка, панели — на сторону стены или зоной | Интерьер → Отделка → «Отделка» | `mkFinish()` | src/blocks/finishes/finishing.js:839 | finishes | src/blocks/commands/commands.js:2038 |
 | `ОТМЕНИТЬ` | u, undo, отменить | undo |  | — | `undo()` | src/core/history.js:221 | model | src/blocks/commands/commands.js:1972 |
 | `ОТРЕЗОК` | l, line, отр, отрезок | line | Отрезок | Черчение → Рисование → «Отрезок» | `mkLine` | src/blocks/commands/commands.js:126 | commands | src/blocks/commands/commands.js:1952 |
 | `ПАН` | p, pan, пан | pan | Панорама | — | `mkPan` | src/blocks/commands/commands.js:455 | commands | src/blocks/commands/commands.js:1963 |
@@ -173,7 +173,7 @@
 | `ТРАП` | drain, трап, лоток | drain | Трап (Viega, MCH, TECE, точечный) | Сантехника → Канализация → «Трап» | `mkDrain` | src/blocks/plumbing/drains.js:551 | plumbing | src/blocks/plumbing/drains.js:558 |
 | `ТРЕК` | track, трек, шинопровод | track | Трековое освещение | Электрика → Свет → «Трек» | `mkTrack` | src/blocks/electrical/tracks.js:482 | electrical | src/blocks/electrical/tracks.js:1042 |
 | `ТРОЙНИК` | тройник, разветвитель, врезка, крестовина, tee | ductee | Тройник | Климат → Детали → «Тройник» | `mkHvu()` | src/blocks/hvac/air-units.js:2290 | hvac | src/blocks/hvac/air-units.js:2758 |
-| `ТРУБА` | pipe, тр, труба, трубопровод | pipe | Трубопровод ХВС/ГВС/К | Сантехника → Трубы → «Труба» | `pipePicker()` | src/blocks/plumbing/pipes.js:1643 | plumbing | src/blocks/plumbing/pipes.js:1773 |
+| `ТРУБА` | pipe, тр, труба, трубопровод | pipe | Трубопровод ХВС/ГВС/К | Сантехника → Трубы → «Труба» | `pipePicker()` | src/blocks/plumbing/pipes.js:1646 | plumbing | src/blocks/plumbing/pipes.js:1776 |
 | `УВЕЛИЧИТЬ` | len, lengthen, увеличить, увел | lengthen | Увеличить (изменить длину) | — | `mkLengthen` | src/blocks/drafting/modify-commands.js:379 | drafting | src/blocks/drafting/modify-commands.js:501 |
 | `УДАЛИТЬ УЧАСТОК ПРОФИЛЯ` | trimgap, удучасток | trimgap | Удалить участок плинтуса / профиля между двумя точками | — | `mkTrimGap` | src/blocks/finishes/trims.js:630 | finishes | src/blocks/finishes/trims.js:689 |
 | `УДЛИНИТЬ` | ex, extend, удл, удлинить | extend | Удлинить (Shift — обрезать) | — | `mkCut()` | src/blocks/drafting/modify.js:680 | drafting | src/blocks/drafting/modify.js:1192 |
@@ -184,7 +184,7 @@
 | `УТКА` | утка, jog | rjog | Утка прямоугольная (смещение) | Климат → Прямоугольные детали → «Утка» | `mkHvu()` | src/blocks/hvac/air-units.js:2290 | hvac | src/blocks/hvac/rect-parts.js:26 |
 | `ФАСКА` | cha, chamfer, фас, фаска | chamfer | Фаска | — | `mkFillet()` | src/blocks/drafting/modify.js:775 | drafting | src/blocks/drafting/modify.js:1202 |
 | `ФРЕОН` | фреон, фреонопровод, freon, медь | acfreon | Трасса фреона | Климат → Кондиционеры → «Фреон» | `mkAcl()` | src/blocks/hvac/ac-lines.js:578 | hvac | src/blocks/hvac/ac-lines.js:686 |
-| `ХОМУТЫ` | clamps, хомуты, хомут | clamps | Хомуты канализации: показывать и считать / выключить (при замерах) | Сантехника → Канализация → «clamps» | `log()` | src/blocks/uikit/messages.js:11 | plumbing | src/blocks/plumbing/pipes.js:1761 |
+| `ХОМУТЫ` | clamps, хомуты, хомут | clamps | Хомуты канализации: показывать и считать / выключить (при замерах) | Сантехника → Канализация → «clamps» | `log()` | src/blocks/uikit/messages.js:11 | plumbing | src/blocks/plumbing/pipes.js:1764 |
 | `ШТРИХ` | h, bh, hatch, штр, штрих, штриховка | hatch | Штриховка | Черчение → Рисование → «Штриховка» | `mkHatch` | src/blocks/drafting/draw-commands.js:333 | drafting | src/blocks/drafting/draw-commands.js:578 |
 | `ШУМОГЛУШИТЕЛЬ` | шумоглушитель, глушитель, csr, silencer | silencer | Шумоглушитель | Климат → Оборудование → «Глушитель» | `mkHvu()` | src/blocks/hvac/air-units.js:2290 | hvac | src/blocks/hvac/air-units.js:2730 |
 | `ЩИТ / КОРОБКА` | eq, щит, коробка | eq | Щит, распаячная коробка | Электрика → Щит и кабели → «Щит» | `mkDevice()` | src/blocks/commands/commands.js:1001 | commands | src/blocks/commands/commands.js:2042 |

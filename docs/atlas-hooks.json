@@ -5103,6 +5103,29 @@
         "эталоны: площадь «Перекрытие … мм» считается за вычетом отверстий"
       ],
       "nav": true
+    },
+    {
+      "id": "op2-wall-pass",
+      "target": {
+        "kind": "block",
+        "name": "building"
+      },
+      "title": "Отверстия в стенах под проходы трасс (воздуховод, труба)",
+      "when": "Правка отверстия в стене под проход трассы: форма и ось выреза, новый тип трассы с отверстием (кабель, лоток), пена / обрамление проходки, символ отверстия на плане",
+      "where": "building/walls/wall-passes.js: wallAxisHit (пересечение с осью / дугой стены), wallPassGeom, wallPassCuts (вырезы для mb.cuts), passPrism (кусок стены с отверстиями напрямую), passRing, passPlanPoly, passSpan, wallPassSig (ключ кэша 3D стены); core/mesh.js cutSolid — наклонная призма `fr`, mb.cuts(…, { whole: true }); hvac/duct-penetrations.js: ductWallPasses, ductHoleMarks, penetrationMesh; plumbing/pipe-wall-pass.js: pipeWallPasses; план — view2d/render.js drawDuctHoles; отделка — finishes/finishing.js zonesGroup; листы ГКЛ — walls.js gklFaceGroup",
+      "how": "Тип сообщает проходы хуком XT.<тип>.wallPass(e) → [{ wall, p, d, n, r | w, h }] (контракт в core/xt.js). Стена (XT.wall.build3) режет канал вдоль оси d: простой кусок — passPrism, край куска / угол / перекрытие отверстий — mb.cuts (CSG). Новая трасса с отверстием — только хук wallPass в записи типа; геометрию заполнения брать из wallPassGeom / passRing, чтобы совпадала с вырезом.",
+      "tests": [
+        "1480-op2-wall-pass-holes",
+        "1481-op2-wall-pass-browser",
+        "155-duct-wall-pass",
+        "157-flex-wall-hole"
+      ],
+      "rules": [
+        "вырез стены — только существующий mb.cuts / passPrism, не новый механизм",
+        "размер отверстия — из данных проходки, чисел «из головы» не вписывать"
+      ],
+      "nav": true,
+      "from": "TASK-op2"
     }
   ]
 }

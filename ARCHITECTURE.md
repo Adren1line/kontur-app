@@ -1134,6 +1134,12 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.240 — отверстия в стенах под воздуховоды и трубы
+
+- op2: хук `XT.<тип>.wallPass` (duct, pipe), `building/walls/wall-passes.js` (`wallPasses`, `wallPassCuts` → `mb.cuts`, `passPrism`), `plumbing/pipe-wall-pass.js`; тесты 1480, 1481. Эталоны golden без изменений, снимки в пороге.
+- Не сделано: отверстия кабелей, символ отверстия трубы на плане, гильза трубы.
+- nrm1: «20 Монтаж и нормы/Нормы MEP — …» (5 тем и сводка).
+
 ## v59.239 — отверстие свободной формы в плите
 
 - op1: `shole` `{ shape: 'free', pts, b }`, рисование через `uiHooks.mkPline({ sink })`, правка `drafting/vertex-edit.js`; хук контракта `arcEdges`, `uiHooks.edgeGrips`, аргумент `old` у `onSet`; `slabArea` вычитает отверстия. Тесты 1490, 1491. Эталоны golden: строка «Перекрытие 200 мм» во всех четырёх проектах (согласовано владельцем).

@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-ctUcqctUA4ZNCcoGsfWm4Od8dm/R3O8igTSgOtUEN20=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-xNPF6jflX4XvSACNXck5lq4Dp2UQO4g/mo0eDtIlr98=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -13929,7 +13929,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.239</div>
+  <div class="kl-ver">v59.240</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21095,7 +21095,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.239';
+const APP_VER = '59.240';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -21537,6 +21537,7 @@ function ovResolve(id, vp, x) {
  * @property {boolean} floorFinFoot  with `floorFin`: the `cut(e,'floor')` (or CUTK) of the element is its footprint, and the generic code turns it from a cutter of the whole floor into a cutter of the finish only (planCutters: no cutter for 'floor', the footprint for 'cover' when the property is off). Without it the type gives the cutters itself (a wall: its body for 'floor', the inside of an island for 'cover'). Types: col, gbody, solid, fix
  * @property {(e,where:'floor'|'ceil')=>({depth:number,kind:string}|null)} cutFrame  the cut of this element has its own frame (a curtain niche: edge track, hangers, a board of `depth` mm); null — no frame. Read by blocks/building/slabs/ceilings.js (frameEdgesOf: the edges of the ceiling cut that run along a framed cutter) and blocks/finishes/checks-finishes.js. Type: curtain (needs `cut`)
  * @property {(e,level)=>({polys:Point[][],z0:number,z1:number}|null)} slabHole  the hole the element makes itself in the slabs it crosses (a riser, a vent shaft): contours in the plan and the height range from the floor of `level`, mm; null — no hole. Read by blocks/building/slabs/slab-pass.js for every element of every level that crosses a slab by height. Types: fix (passes to FIXK[kind].slabHole: the riser kinds of plumbing/risers.js), vshaft
+ * @property {(e)=>Array<{wall:object,p:number[],d:number[],n?:number[],r?:number,w?:number,h?:number}>} wallPass  the holes the element makes itself in the walls it passes (a duct, a pipe): for every pass the wall entity, the point [x, y, z] of the axis on the centre surface of the wall (mm, z from the floor of the level), the 3D direction of the axis and the size of the hole — the radius `r` of a round one or `w` × `h` of a rectangular one. The wall cuts a straight channel along that axis through its build-up and its finish (blocks/building/walls/wall-passes.js: `wallPasses`, `wallPassCuts` → `mb.cuts`; the cache key of the 3D of the wall follows the passes). Types: duct, pipe
  * @property {(e,w)=>Array<{x0:number,x1:number,z0:number,z1:number,side:number,depth:number,raw?:number,n:string,id:number,noFrame?:boolean}>} wallNiches  the niches the element cuts into the build-up of the wall `w` (wall frame: x along the axis from w.a, z from the wall bottom, depth from the structural face of the side ±1): the layers and the sheets of the wall are cut there (walls.js wallNiches → wallOpeningNiches: 3D, sections, the sheet layout). Type: trim (a recessed profile whose section goes deeper than the finish)
  * @property {(e,w,side:number)=>({x0:number,x1:number,z0:number,z1:number}|null)} faceCut  the part of the face of the wall `w` (side ±1) where the element takes the place of the finish — the finish of the zones ends at it (finishing.js sideObstacles; x along the axis, z absolute height, mm). Type: trim (a recessed profile: the groove in the finish)
  * @property {(l,M,c,hz:number[])=>object|null} hwPlan  the hardware models of a door leaf and their mortises (shaped cuts of MB.cuts in the leaf and the frame): `buildDoor3` asks it before it sweeps the frame and builds the leaf. Type: door (blocks/building/openings/door-models.js doorHwPlan)
@@ -26758,7 +26759,8 @@ function MB(xf) {
    * being captured (group array, p, q, r, …) while a cut solid is drawn.
    */
   let CUTS = [],
-    CAP = null;
+    CAP = null,
+    CUT_WHOLE = false;
   /** A cut grows by this much, mm: no face of a cut lies in a face of the solid (the BSP of core/csg.js splits such faces badly). */
   const CUT_GROW = 0.013;
   /** The cuts whose box overlaps the box lo…hi (a touch does not count). */
@@ -26865,16 +26867,19 @@ function MB(xf) {
         const lo = [0, 1, 2].map(j => Math.floor((Math.min(a[j], b[j]) - E) / C)),
           hi = [0, 1, 2].map(j => Math.floor((Math.max(a[j], b[j]) + E) / C));
         const on = [];
-        for (let x = lo[0]; x <= hi[0]; x++)
-          for (let y = lo[1]; y <= hi[1]; y++)
-            for (let z = lo[2]; z <= hi[2]; z++)
-              for (const vi of grid.get(ck(x, y, z)) || []) {
-                const v = V[vi];
-                const t = ((v[0] - a[0]) * d[0] + (v[1] - a[1]) * d[1] + (v[2] - a[2]) * d[2]) / L2;
-                if (t <= 1e-6 || t >= 1 - 1e-6) continue;
-                const q = [a[0] + d[0] * t - v[0], a[1] + d[1] * t - v[1], a[2] + d[2] * t - v[2]];
-                if (q[0] * q[0] + q[1] * q[1] + q[2] * q[2] < E * E) on.push([t, v]);
-              }
+        const test = v => {
+          const t = ((v[0] - a[0]) * d[0] + (v[1] - a[1]) * d[1] + (v[2] - a[2]) * d[2]) / L2;
+          if (t <= 1e-6 || t >= 1 - 1e-6) return;
+          const q = [a[0] + d[0] * t - v[0], a[1] + d[1] * t - v[1], a[2] + d[2] * t - v[2]];
+          if (q[0] * q[0] + q[1] * q[1] + q[2] * q[2] < E * E) on.push([t, v]);
+        };
+        // a long skew edge (a face of a wall with a hole): its box holds more cells than there are vertices — all the vertices
+        // are tried instead of the cells
+        if ((hi[0] - lo[0] + 1) * (hi[1] - lo[1] + 1) * (hi[2] - lo[2] + 1) > V.length) for (const v of V) test(v);
+        else
+          for (let x = lo[0]; x <= hi[0]; x++)
+            for (let y = lo[1]; y <= hi[1]; y++)
+              for (let z = lo[2]; z <= hi[2]; z++) for (const vi of grid.get(ck(x, y, z)) || []) test(V[vi]);
         on.sort((p, q) => p[0] - q[0]);
         for (const [, v] of on) out.push(v);
       }
@@ -26888,7 +26893,8 @@ function MB(xf) {
    */
   const cutRun = fn => {
     if (CAP) return fn();
-    const split = LOD === '' && !DET && !HW;
+    // `whole` cuts (a hole through a wall) are part of the shape: cut at any distance and on a phone, no plain stand-in
+    const split = LOD === '' && !DET && !HW && !CUT_WHOLE;
     // a phone (meshState.lite) builds no near-only part (meshes() drops lod 'n'): the plain solid is drawn at any distance, as dr3Box does —
     // else the far stand-in hides near the camera and nothing takes its place (the leaf of a door vanished, v59.218)
     if (split && meshState.lite) {
@@ -26921,7 +26927,9 @@ function MB(xf) {
   /**
    * A cut of mb.cuts as a solid of core/csg.js with its box: { box: [x0, y0, z0, x1, y1, z1] } — a box; { poly: [[u, v]…], a, t0, t1 } —
    * a prism along the axis a (0 x, 1 y, 2 z) from t0 to t1, the outline in the axes (a + 1) % 3, (a + 2) % 3; { cyl: [u, v], r, a, t0, t1, n }
-   * — a round hole as a prism of n sides (the polygon goes round the circle: the hole is not smaller than r).
+   * — a round hole as a prism of n sides (the polygon goes round the circle: the hole is not smaller than r). With `fr` = { o, u, v, n } (unit
+   * vectors, a right-handed frame) the prism of `poly` / `cyl` is oblique: the outline lies in (u, v) at o and runs along n from t0 to t1 —
+   * a hole drilled at an angle to the faces of the solid (a duct or a pipe through a wall).
    */
   const cutSolid = c => {
     const e = CUT_GROW;
@@ -26988,6 +26996,30 @@ function MB(xf) {
     const E = i => [0, 1, 2].map(j => (j === i ? 1 : 0));
     const t0 = Math.min(c.t0, c.t1) - e,
       t1 = Math.max(c.t0, c.t1) + e;
+    if (c.fr) {
+      const F = c.fr,
+        P0 = prismSolid(F, pts, t0, t1, 'cut');
+      // the sides of the prism come last; four of them a quarter of the outline apart go first — the BSP of the cut then splits a
+      // big face of the solid into four big pieces round the hole and cuts only the small patch in the middle by the other sides
+      // (else every side sends a long sliver from the hole to the far edge of the face, and the welding of the seams crawls)
+      const n = pts.length,
+        caps = P0.length - n;
+      let P = P0;
+      if (n > 4 && caps >= 0) {
+        const first = [0, Math.round(n / 4), Math.round(n / 2), Math.round((3 * n) / 4)];
+        const sides = P0.slice(caps);
+        P = [...first.map(i => sides[i]), ...P0.slice(0, caps), ...sides.filter((_, i) => !first.includes(i))];
+      }
+      const lo = [1e18, 1e18, 1e18],
+        hi = [-1e18, -1e18, -1e18];
+      for (const pg of P)
+        for (const v of pg.v)
+          for (let j = 0; j < 3; j++) {
+            if (v[j] < lo[j]) lo[j] = v[j];
+            if (v[j] > hi[j]) hi[j] = v[j];
+          }
+      return { bb: [lo, hi], P };
+    }
     const lo = [0, 0, 0],
       hi = [0, 0, 0];
     lo[a] = t0;
@@ -27153,9 +27185,12 @@ function MB(xf) {
      * Shaped cuts for the boxes (`box`, `rbox`) that follow and for `solid(fn)`: [{ box } | { poly, a, t0, t1 } | { cyl, r, a, t0, t1 }] in the
      * coordinates of the builder (see cutSolid) — the mortises of door hardware (the data `meta.cut` of a model: blocks/building/openings/door-models.js).
      * A box that a cut touches is subtracted by core/csg.js: the cut one near the camera, the plain one from afar. Empty list or nothing — off.
+     * A cut may be oblique: { poly | cyl + r, fr: { o, u, v, n }, t0, t1 } (see cutSolid). `opt.whole` — the cuts are part of the shape (a
+     * hole through a wall): the cut solid is drawn at any distance and on a phone, with no plain stand-in from afar.
      */
-    cuts(list) {
+    cuts(list, opt) {
       CUTS = (list || []).map(cutSolid).filter(c => c.P.length);
+      CUT_WHOLE = !!(opt && opt.whole && CUTS.length);
     },
     /** Draws fn (any primitives: a swept profile of a door frame) as one closed solid with the cuts of `cuts` subtracted. */
     solid(fn) {
@@ -31628,14 +31663,17 @@ function gklFrame3D(w, exp = 0) {
  * lies 0.5…0.9 mm over the face of the wall body, in the sizes of the layout (gklWall). Not built for a face with a finish.
  * @param {object} w wall
  * @param {number[]} sides sides to cover: 1 (A), -1 (B)
+ * @param {object[]} [cuts] shaped cuts in the frame of the wall (wall-passes.js wallPassCuts): the holes of the routes that pass the
+ *   wall go through the sheets too
  * @returns {object|null} group of meshes in the world frame, or null (not a framed plasterboard wall, or no layout)
  */
-function gklFaceGroup(w, sides) {
+function gklFaceGroup(w, sides, cuts) {
   if (arcOf(w) || !sides.length) return null;
   const G = gklWall(w);
   if (!G || !G.sides.length) return null;
   const F = wallFrame(w),
     mb = MB(F.xf);
+  if (cuts && cuts.length) mb.cuts(cuts, { whole: true });
   const step = G.step || 600,
     pitch = Math.round((1000 * (1000 / step)) / 29);
   let any = false;
@@ -37590,44 +37628,40 @@ function segSegX(a, b, c, d) {
   if (t <= 0.02 || t >= 0.98 || u <= 0.02 || u >= 0.98) return null;
   return add(a, mul(r, t));
 }
-/** Holes in the walls a duct passes (drilled / cut in a block wall, a framed opening in a framed one): the outline
- * of the hole in the wall with a cross, its size beside it when there is room. */
+/**
+ * Holes in the walls a duct passes (drilled / cut in a block wall, a framed opening in a framed one): the strip of the channel
+ * between the faces of the wall with a cross — a parallelogram along the real axis of the duct, so a pass at an angle is drawn at
+ * its angle (hvac/duct-penetrations.js ductHoleMarks, the same geometry the 3D hole is cut by); its size beside it when there
+ * is room. A framed wall: also the outline of the framed opening, which follows the wall.
+ */
 function drawDuctHoles(e, col) {
-  let cs;
+  let ms;
   try {
-    cs = ductWallCrossings(e);
+    ms = ductHoleMarks(e);
   } catch (err) {
     return;
   }
-  for (const c of cs) {
-    const wi = wallInfo(c.w),
-      u = wi.u,
-      n = wi.n;
-    const cos = Math.max(0.2, Math.abs(c.u[0] * n.x + c.u[1] * n.y));
-    const hw = (c.round ? c.hole.D : c.hole.W) / 2 / cos,
-      ht = c.depth / 2;
-    const q = [
-      add(add(c.p, mul(u, -hw)), mul(n, -ht)),
-      add(add(c.p, mul(u, hw)), mul(n, -ht)),
-      add(add(c.p, mul(u, hw)), mul(n, ht)),
-      add(add(c.p, mul(u, -hw)), mul(n, ht))
-    ];
+  for (const m of ms) {
+    const q = m.poly;
     ctx.save();
-    ctx.strokeStyle = c.kind === 'frame' ? '#9aa3ad' : '#e0a040';
+    ctx.strokeStyle = m.kind === 'frame' ? '#9aa3ad' : '#e0a040';
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 3]);
     pathPoly(q);
     ctx.stroke();
+    if (m.box) {
+      pathPoly(m.box);
+      ctx.stroke();
+    }
     ctx.setLineDash([]);
-    seg(q[0], q[2]);
-    seg(q[1], q[3]);
-    if (hw * 2 * view.k > 40) {
-      const s = w2s(add(c.p, mul(n, ht + 10 / view.k)));
+    for (const d of m.cross) seg(d[0], d[1]);
+    if (m.wide * view.k > 40) {
+      const s = w2s(add(m.at, mul(m.n, 10 / view.k)));
       ctx.font = '10px "IBM Plex Mono", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = ctx.strokeStyle;
-      ctx.fillText(c.round ? `отв. Ø${c.hole.D}` : `отв. ${c.hole.W}×${c.hole.H}`, s.x, s.y);
+      ctx.fillText(m.label, s.x, s.y);
     }
     ctx.restore();
   }
@@ -57462,12 +57496,90 @@ XT.load = {
   spec() {}
 };
 
+// ===== blocks/plumbing/pipe-wall-pass.js =====
+/**
+ * blocks/plumbing/pipe-wall-pass
+ *
+ * Where a pipe passes a wall: the hole the pipe makes itself (XT.pipe.wallPass → blocks/building/walls/wall-passes.js). The wall cuts
+ * a round channel along the real axis of the run — a sewer pipe laid with a slope passes the wall at its slope, a run at an angle in
+ * the plan leaves an ellipse on the faces. A rise steeper than 60° does not pass a wall sideways (it goes up inside the wall or
+ * beside it), a run whose axis lies below the bottom of the wall goes under it, a run through a door or an opening needs no hole
+ * (the wall drops such a pass itself).
+ */
+
+
+
+
+
+
+/**
+ * The hole is this much larger than the pipe with its insulation, mm on the diameter: the least gap the program itself accepts for a
+ * pipe in a hole (the rule of the openings in slabs, building/slabs/slab-openings.js: «нужен зазор ≥ 10 мм»).
+ */
+const PIPE_PASS_GAP = 10;
+
+/**
+ * The passes of pipe e through the walls of the level: one per crossing of the axis of a run with the centre surface of a wall.
+ * @param {object} e pipe
+ * @returns {Array<{wall:object, p:number[], d:number[], n:number[], r:number}>} see XT.wallPass (core/xt.js)
+ */
+function pipeWallPasses(e) {
+  const out = [];
+  if (!e.pts || e.pts.length < 2 || !(+e.d > 0)) return out;
+  const zs = pipeZ(e);
+  const r = (+e.d + 2 * insTh(e) + PIPE_PASS_GAP) / 2;
+  let x0 = 1e18,
+    y0 = 1e18,
+    x1 = -1e18,
+    y1 = -1e18;
+  for (const p of e.pts) {
+    x0 = Math.min(x0, p.x);
+    y0 = Math.min(y0, p.y);
+    x1 = Math.max(x1, p.x);
+    y1 = Math.max(y1, p.y);
+  }
+  for (const w of query('wall')) {
+    if (!visible(w) || !w.a || !w.b) continue;
+    // far from the pipe: the box of the axis of the wall (a curved one bulges by its sagitta)
+    const m = Math.abs(+w.arc || 0) + 1;
+    if (
+      Math.max(w.a.x, w.b.x) + m < x0 ||
+      Math.min(w.a.x, w.b.x) - m > x1 ||
+      Math.max(w.a.y, w.b.y) + m < y0 ||
+      Math.min(w.a.y, w.b.y) - m > y1
+    )
+      continue;
+    const w0 = +w.z || 0,
+      w1 = w0 + (+w.h || 0);
+    for (let i = 1; i < e.pts.length; i++) {
+      const A = [e.pts[i - 1].x, e.pts[i - 1].y, zs[i - 1]],
+        B = [e.pts[i].x, e.pts[i].y, zs[i]];
+      const lh = Math.hypot(B[0] - A[0], B[1] - A[1]);
+      if (lh < 1 || Math.abs(B[2] - A[2]) > lh * 1.75) continue;
+      const hit = wallAxisHit(w, A, B);
+      // the axis below the bottom of the wall or above its top: the run goes under the wall (in the floor) or over it
+      if (!hit || hit.z <= w0 || hit.z >= w1) continue;
+      if (out.some(x => x.wall === w && Math.hypot(x.p[0] - hit.p.x, x.p[1] - hit.p.y) < 2 * r)) continue;
+      const l = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]);
+      out.push({
+        wall: w,
+        p: [hit.p.x, hit.p.y, hit.z],
+        d: [(B[0] - A[0]) / l, (B[1] - A[1]) / l, (B[2] - A[2]) / l],
+        n: hit.n,
+        r
+      });
+    }
+  }
+  return out;
+}
+
 // ===== blocks/plumbing/pipes.js =====
 /**
  * blocks/plumbing/pipes
  *
  * Pipes: systems, materials, catalogue fittings, the pipe element type.
  */
+
 
 
 
@@ -58381,6 +58493,8 @@ XT.pipe = {
   like: (a, b) => (PSYS[a.sys] || PSYS.hvs).kind === (PSYS[b.sys] || PSYS.hvs).kind,
   net: e => (PSYS[e.sys] || PSYS.hvs).g,
   layer: 'Водоснабжение',
+  /** The holes the pipe makes in the walls it passes: a round channel along the axis of the run (pipe-wall-pass.js). */
+  wallPass: pipeWallPasses,
   prims: e => {
     const r = [];
     for (let i = 0; i < e.pts.length - 1; i++) r.push({ t: 's', a: e.pts[i], b: e.pts[i + 1] });
@@ -64611,6 +64725,11 @@ function zonesGroup(w) {
     z0w = w.z || 0;
   const mb = MB((x, y, z) => [o.x + u.x * x + n.x * y, o.y + u.y * x + n.y * y, z + z0w]);
   const mb2 = MB();
+  // the holes of the routes that pass the wall go through its finish too (the boxes of the zones are cut by the same channels)
+  // (the channels run past the faces by the thickest finish of the wall)
+  const over = Math.max(0, ...w.zones.map(z => +zoneCalc(w, z).outer || 0)) + 5;
+  mb.cuts(wallPassCuts(w, false, over), { whole: true });
+  mb2.cuts(wallPassCuts(w, true, over), { whole: true });
   const AL = '#b9bec4';
   for (const z of w.zones) {
     const s = z.side,
@@ -183543,6 +183662,678 @@ defineTools({
   }
 });
 
+// ===== blocks/building/walls/wall-passes.js =====
+/**
+ * blocks/building/walls/wall-passes
+ *
+ * Holes that engineering routes make in the walls they pass (a duct, a pipe). The element reports its passes itself through
+ * XT[type].wallPass(e) — the point of the axis on the centre surface of the wall, the direction of the axis and the size of the
+ * hole (like XT[type].slabHole for the slabs, slabs/slab-pass.js). The wall cuts a straight channel along the axis of the pass
+ * through its whole build-up with the shaped cuts of the mesh builder (mb.cuts of core/mesh.js, an oblique prism): a pass at an
+ * angle in the plan or sloped by height leaves an ellipse / a parallelogram on the faces. The finish of the wall is cut by the
+ * same solids. The geometry of a pass (the outline on a face, the plan symbol, the filling ring) is here too, so that the plan,
+ * the 3D and the fillings of the owners of the routes agree with the hole.
+ */
+
+
+
+
+
+
+/** The least cosine between the axis of a pass and the normal of the wall: a pass flatter than that is cut as if at this angle. */
+const PASS_COS_MIN = 0.2;
+/** A channel runs this far past the faces of the wall, mm (plus what a skew outline needs). */
+const PASS_OVER = 5;
+/** Sides of the outline of a round pass (the hole, its filling). */
+const PASS_SEG = 32;
+
+/** Dot product of two 3D vectors. */
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/** The 3D vector `v` scaled to unit length (a zero vector stays as it is). */
+const unit3 = v => {
+  const l = Math.hypot(v[0], v[1], v[2]) || 1;
+  return [v[0] / l, v[1] / l, v[2] / l];
+};
+
+/**
+ * Where the 3D segment A–B crosses the centre surface of wall `w` within its height: the axis a–b of a straight wall, the arc of a
+ * curved one (not the chord).
+ * @param {object} w wall
+ * @param {number[]} A [x, y, z] of the start, mm (z from the floor of the level)
+ * @param {number[]} B [x, y, z] of the end
+ * @returns {{p:{x:number,y:number}, z:number, t:number, n:number[]}|null} the point, its height, the share of A–B and the unit normal
+ *   of the wall there ([nx, ny, 0]); null — no crossing
+ */
+function wallAxisHit(w, A, B) {
+  if (!w || !w.a || !w.b) return null;
+  const a = P(A[0], A[1]),
+    b = P(B[0], B[1]);
+  const lh = Math.hypot(b.x - a.x, b.y - a.y);
+  if (lh < 1e-6) return null;
+  const arc = arcOf(w);
+  let p = null,
+    n = null;
+  if (arc) {
+    // the segment against the circle of the axis; the hit must lie within the sweep of the arc
+    const dx = b.x - a.x,
+      dy = b.y - a.y,
+      fx = a.x - arc.C.x,
+      fy = a.y - arc.C.y;
+    const qa = dx * dx + dy * dy,
+      qb = 2 * (fx * dx + fy * dy),
+      qc = fx * fx + fy * fy - arc.R * arc.R;
+    const D = qb * qb - 4 * qa * qc;
+    if (D < 0) return null;
+    for (const sg of [-1, 1]) {
+      const t = (-qb + sg * Math.sqrt(D)) / (2 * qa);
+      if (t < -1e-9 || t > 1 + 1e-9) continue;
+      const q = P(a.x + dx * t, a.y + dy * t);
+      const lx = arcLocal(arc, q)[0];
+      if (lx < -1e-6 || lx > arc.L + 1e-6) continue;
+      p = q;
+      n = [(q.x - arc.C.x) / arc.R, (q.y - arc.C.y) / arc.R, 0];
+      break;
+    }
+    if (!p) return null;
+  } else {
+    p = segSeg(a, b, w.a, w.b);
+    if (!p) return null;
+    const wn = wallInfo(w).n;
+    n = [wn.x, wn.y, 0];
+  }
+  const t = Math.hypot(p.x - a.x, p.y - a.y) / lh;
+  return { p, z: A[2] + (B[2] - A[2]) * t, t, n };
+}
+
+/**
+ * The geometry of one pass: the frame of its channel and the wall there.
+ * @param {{wall:object, p:number[], d:number[], r?:number, w?:number, h?:number, id?:number}} raw a pass as XT[type].wallPass gives it:
+ *   the wall, the point [x, y, z] of the axis on the centre surface of the wall, the direction of the axis, the radius of a round
+ *   hole or the width × height of a rectangular one, mm
+ * @returns {object|null} { wall, id, p, d, n, th, cs, fu, fv, round, r, hw, hh, pts } — d, n, fu, fv are unit vectors: the axis,
+ *   the normal of the wall at the pass, the horizontal across the axis and the «up» of the section; cs = |d·n| (not less than
+ *   PASS_COS_MIN); pts — the outline of the hole in (fu, fv); null — a pass that cannot be cut (no wall, a vertical axis)
+ */
+function wallPassGeom(raw) {
+  const w = raw && raw.wall;
+  if (!w || !w.a || !w.b || !raw.p || !raw.d) return null;
+  const d = unit3(raw.d);
+  const lh = Math.hypot(d[0], d[1]);
+  if (lh < 1e-6) return null;
+  let n = raw.n;
+  if (!n) {
+    const arc = arcOf(w);
+    if (arc) n = unit3([raw.p[0] - arc.C.x, raw.p[1] - arc.C.y, 0]);
+    else {
+      const wn = wallInfo(w).n;
+      n = [wn.x, wn.y, 0];
+    }
+  }
+  const dn = dot3(d, n);
+  const cs = Math.max(PASS_COS_MIN, Math.abs(dn));
+  const fu = [-d[1] / lh, d[0] / lh, 0];
+  // fv = d × fu: «up» of the section (vertical for a level axis)
+  const fv = [d[1] * fu[2] - d[2] * fu[1], d[2] * fu[0] - d[0] * fu[2], d[0] * fu[1] - d[1] * fu[0]];
+  const round = raw.r > 0;
+  const hw = round ? raw.r : raw.w / 2,
+    hh = round ? raw.r : raw.h / 2;
+  if (!(hw > 0) || !(hh > 0)) return null;
+  return {
+    wall: w,
+    id: raw.id,
+    p: raw.p.slice(),
+    d,
+    n,
+    th: +w.th || 100,
+    cs,
+    // the signed d·n the faces are solved with: never flatter than PASS_COS_MIN
+    dn: (dn < 0 ? -1 : 1) * cs,
+    fu,
+    fv,
+    round,
+    r: round ? raw.r : 0,
+    hw,
+    hh,
+    pts: passOutline(round, hw, hh, 0)
+  };
+}
+/**
+ * The outline of a pass (or of what goes through it) in the plane across the axis: a circle of PASS_SEG points or a rectangle with
+ * its sides split so that both kinds have the same number of points, counter-clockwise from the «right» of the section.
+ * @param {boolean} round a round section
+ * @param {number} hw half of the width (the radius of a round one), mm
+ * @param {number} hh half of the height, mm
+ * @param {number} grow the outline moves outwards by this much, mm (negative — inwards)
+ * @returns {number[][]} [[u, v]…]
+ */
+function passOutline(round, hw, hh, grow = 0) {
+  const out = [];
+  if (round) {
+    // the polygon goes round the circle: the hole is not smaller than its radius
+    const r = (hw + grow) / Math.cos(Math.PI / PASS_SEG);
+    for (let k = 0; k < PASS_SEG; k++)
+      out.push([r * Math.cos((k / PASS_SEG) * 2 * Math.PI), r * Math.sin((k / PASS_SEG) * 2 * Math.PI)]);
+    return out;
+  }
+  const a = hw + grow,
+    b = hh + grow;
+  return [
+    [a, -b],
+    [a, b],
+    [-a, b],
+    [-a, -b]
+  ];
+}
+/**
+ * The point of the channel of pass `c` on a face of the wall: the point (u, v) of the section moved along the axis until it lies in
+ * the plane of the face (a curved wall: the tangent plane at the pass).
+ * @param {object} c pass geometry (wallPassGeom)
+ * @param {number} u across the axis, horizontal, mm
+ * @param {number} v across the axis, «up», mm
+ * @param {number} side +1 — the face the normal of the wall points to, −1 — the other one
+ * @param {number} inset depth from the face into the wall, mm
+ * @returns {number[]} [x, y, z], mm
+ */
+function passFacePt(c, u, v, side, inset = 0) {
+  const off = [c.fu[0] * u + c.fv[0] * v, c.fu[1] * u + c.fv[1] * v, c.fu[2] * u + c.fv[2] * v];
+  const t = (side * Math.max(0, c.th / 2 - inset) - dot3(off, c.n)) / c.dn;
+  return [c.p[0] + off[0] + c.d[0] * t, c.p[1] + off[1] + c.d[1] * t, c.p[2] + off[2] + c.d[2] * t];
+}
+/**
+ * The plan symbol of a pass: the strip of the channel between the faces of the wall — a parallelogram whose long sides follow the
+ * axis and whose ends lie on the faces (a rectangle for a pass square to the wall).
+ * @param {object} c pass geometry (wallPassGeom)
+ * @returns {Array<{x:number,y:number}>} four points
+ */
+function passPlanPoly(c) {
+  return [
+    [-c.hw, -1],
+    [c.hw, -1],
+    [c.hw, 1],
+    [-c.hw, 1]
+  ].map(([u, s]) => {
+    const q = passFacePt(c, u, 0, s);
+    return P(q[0], q[1]);
+  });
+}
+/**
+ * The box of the channel of a pass inside the wall in the frame of the wall at the pass: along the wall (x from the pass point) and
+ * by height (world z).
+ * @param {object} c pass geometry (wallPassGeom)
+ * @returns {{x0:number,x1:number,z0:number,z1:number,t:number[]}} t — the unit vector along the wall there
+ */
+function passSpan(c) {
+  const t = [-c.n[1], c.n[0], 0];
+  let x0 = 1e18,
+    x1 = -1e18,
+    z0 = 1e18,
+    z1 = -1e18;
+  for (const q of c.pts)
+    for (const s of [-1, 1]) {
+      const g = passFacePt(c, q[0], q[1], s);
+      const x = (g[0] - c.p[0]) * t[0] + (g[1] - c.p[1]) * t[1];
+      x0 = Math.min(x0, x);
+      x1 = Math.max(x1, x);
+      z0 = Math.min(z0, g[2]);
+      z1 = Math.max(z1, g[2]);
+    }
+  return { x0, x1, z0, z1, t };
+}
+/**
+ * The filling of a pass inside the wall (mounting foam, a seal): the ring between the hole and what goes through it. Its ends lie
+ * in the faces of the wall (`inset` mm deep), so at any angle nothing sticks out of the wall and nothing is sunk into it.
+ * @param {object} mb mesh builder in world coordinates
+ * @param {object} c pass geometry (wallPassGeom)
+ * @param {number[][]} inner the outline of what goes through, in (fu, fv): as many points as c.pts (passOutline)
+ * @param {string} col colour
+ * @param {number} inset depth of the ends from the faces, mm
+ */
+function passRing(mb, c, inner, col, inset = 0) {
+  const O = c.pts,
+    N = O.length;
+  if (!inner || inner.length !== N) return;
+  const ring = (pts, s) => pts.map(q => passFacePt(c, q[0], q[1], s, inset));
+  const Oa = ring(O, -1),
+    Ob = ring(O, 1),
+    Ia = ring(inner, -1),
+    Ib = ring(inner, 1);
+  // a quad wound so that its normal points along `out`
+  const quad = (a, b, d, e, out) => {
+    const x = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
+      y = [e[0] - a[0], e[1] - a[1], e[2] - a[2]];
+    const nr = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]];
+    if (dot3(nr, out) < 0) {
+      mb.tri3(col, a, e, d);
+      mb.tri3(col, a, d, b);
+    } else {
+      mb.tri3(col, a, b, d);
+      mb.tri3(col, a, d, e);
+    }
+  };
+  for (let k = 0; k < N; k++) {
+    const j = (k + 1) % N;
+    const mu = (O[k][0] + O[j][0]) / 2,
+      mv = (O[k][1] + O[j][1]) / 2;
+    // away from the axis at this side of the outline
+    const rad = [c.fu[0] * mu + c.fv[0] * mv, c.fu[1] * mu + c.fv[1] * mv, c.fu[2] * mu + c.fv[2] * mv];
+    quad(Oa[k], Oa[j], Ob[j], Ob[k], rad);
+    quad(Ia[k], Ia[j], Ib[j], Ib[k], [-rad[0], -rad[1], -rad[2]]);
+    quad(Oa[k], Oa[j], Ia[j], Ia[k], [-c.n[0], -c.n[1], 0]);
+    quad(Ob[k], Ob[j], Ib[j], Ib[k], c.n);
+  }
+}
+
+const MEMO = { ver: -1, all: [], by: new Map() };
+/** All passes of the open level (pass geometries), collected once per document version from the types with XT[type].wallPass. */
+function allPasses() {
+  if (MEMO.ver === documentState.docVer) return MEMO.all;
+  const all = [];
+  for (const e of S.ents) {
+    const X = XT[e.type];
+    if (!X || !X.wallPass) continue;
+    let list = null;
+    try {
+      list = X.wallPass(e);
+    } catch (err) {
+      list = null;
+    }
+    for (const raw of list || []) {
+      const c = wallPassGeom({ ...raw, id: e.id });
+      if (c && !inOpening(c)) all.push(c);
+    }
+  }
+  MEMO.ver = documentState.docVer;
+  MEMO.all = all;
+  MEMO.by = new Map();
+  return all;
+}
+/** Is the pass inside a door, a window or an opening of its wall: nothing to cut there. */
+function inOpening(c) {
+  const w = c.wall;
+  if (arcOf(w)) return false;
+  const wi = wallInfo(w);
+  const x = (c.p[0] - w.a.x) * wi.u.x + (c.p[1] - w.a.y) * wi.u.y,
+    z = c.p[2] - (+w.z || 0);
+  return (wi.ops || []).some(
+    op => x > op.s0 && x < op.s1 && z > (+op.o.sill || 0) && z < (+op.o.sill || 0) + (+op.o.h || 0)
+  );
+}
+/** Half of the length of the channel of pass `c` along its axis: from the centre surface past a face of the wall, mm. */
+const passReach = c => (c.th / 2 + Math.hypot(c.hw, c.hh) * Math.sqrt(Math.max(0, 1 - c.cs * c.cs))) / c.cs + PASS_OVER;
+/**
+ * The passes that cut wall `w`: its own ones and those of the walls joined to it whose channel reaches into its body (a route
+ * through a corner goes through both walls along one straight channel).
+ * @param {object} w wall
+ * @returns {object[]} pass geometries (wallPassGeom)
+ */
+function wallPasses(w) {
+  const all = allPasses();
+  if (!all.length) return all;
+  let r = MEMO.by.get(w.id);
+  if (r) return r;
+  r = [];
+  let box = null;
+  for (const c of all) {
+    if (c.wall === w || c.wall.id === w.id) {
+      r.push(c);
+      continue;
+    }
+    // a pass of another wall: only when the ends of its channel come within the box of this wall
+    if (!box) {
+      const poly = wallInfo(w).poly;
+      box = [
+        Math.min(...poly.map(q => q.x)),
+        Math.min(...poly.map(q => q.y)),
+        Math.max(...poly.map(q => q.x)),
+        Math.max(...poly.map(q => q.y))
+      ];
+    }
+    const L = passReach(c),
+      m = Math.max(c.hw, c.hh);
+    const xa = c.p[0] - c.d[0] * L,
+      xb = c.p[0] + c.d[0] * L,
+      ya = c.p[1] - c.d[1] * L,
+      yb = c.p[1] + c.d[1] * L;
+    if (
+      Math.max(xa, xb) + m < box[0] ||
+      Math.min(xa, xb) - m > box[2] ||
+      Math.max(ya, yb) + m < box[1] ||
+      Math.min(ya, yb) - m > box[3]
+    )
+      continue;
+    r.push(c);
+  }
+  MEMO.by.set(w.id, r);
+  return r;
+}
+/**
+ * The key of the passes of wall `w` for the cache of its 3D model (XT.wall.k3): the model is rebuilt when a route that passes the
+ * wall moves, turns or changes its size.
+ * @param {object} w wall
+ * @returns {number|Array} 0 — no passes
+ */
+function wallPassSig(w) {
+  const ps = wallPasses(w);
+  if (!ps.length) return 0;
+  const r = v => Math.round(v * 10) / 10,
+    r3 = v => Math.round(v * 1000) / 1000;
+  return ps.map(c => [
+    r(c.p[0]),
+    r(c.p[1]),
+    r(c.p[2]),
+    r3(c.d[0]),
+    r3(c.d[1]),
+    r3(c.d[2]),
+    c.round ? r(c.r) : [r(c.hw), r(c.hh)]
+  ]);
+}
+/**
+ * The channels of the passes of wall `w` as shaped cuts for mb.cuts (core/mesh.js, with `{ whole: true }`): an oblique prism along
+ * the axis of every pass, longer than the wall is thick.
+ * @param {object} w wall
+ * @param {boolean} [world] true — in world coordinates (a curved wall, a finish built along its face); else in the frame of the
+ *   wall: x along the axis from w.a, y across, z from the bottom of the wall
+ * @param {number} [over] the channels are this much longer past the faces, mm: the thickness of what stands on the faces (the
+ *   finish — its owner knows it)
+ * @returns {object[]} cuts for mb.cuts ([] — nothing to cut)
+ */
+function wallPassCuts(w, world, over = 0) {
+  const ps = wallPasses(w);
+  if (!ps.length) return ps;
+  const wi = wallInfo(w),
+    z0 = +w.z || 0;
+  const pt = world
+    ? q => q
+    : q => [
+        (q[0] - w.a.x) * wi.u.x + (q[1] - w.a.y) * wi.u.y,
+        (q[0] - w.a.x) * wi.n.x + (q[1] - w.a.y) * wi.n.y,
+        q[2] - z0
+      ];
+  const vec = world ? v => v : v => [v[0] * wi.u.x + v[1] * wi.u.y, v[0] * wi.n.x + v[1] * wi.n.y, v[2]];
+  return ps.map(c => {
+    const L = passReach(c) + over / c.cs;
+    return { poly: c.pts, fr: { o: pt(c.p), u: vec(c.fu), v: vec(c.fv), n: vec(c.d) }, t0: -L, t1: L };
+  });
+}
+
+/** A colour `k` times darker ('#rrggbb'): the wall of a hole reads as a cut, like the walls of the shaped cuts of core/mesh.js. */
+function passShade(col, k = 0.78) {
+  const m = /^#([0-9a-f]{6})$/i.exec(String(col));
+  if (!m) return col;
+  const v = parseInt(m[1], 16);
+  const c = i => Math.round(((v >> i) & 255) * k);
+  return '#' + ((1 << 24) | (c(16) << 16) | (c(8) << 8) | c(0)).toString(16).slice(1);
+}
+/**
+ * The triangles of a convex outline with one convex hole inside it (2D): the two outlines are zipped going round the hole — an edge
+ * of the hole is joined to the current corner of the outline while it faces that corner, then the outline moves to its next corner.
+ * The vertices of the result are only the corners of the outline and the points of the hole (no seams on the face).
+ * @param {number[][]} R the outline (a rectangle), counter-clockwise
+ * @param {number[][]} H the outline of the hole, convex
+ * @returns {number[][][]} triangles [[a, b, c]…], counter-clockwise
+ */
+function passFaceTris(R, H) {
+  let ar = 0;
+  for (let i = 0; i < H.length; i++) {
+    const a = H[i],
+      b = H[(i + 1) % H.length];
+    ar += a[0] * b[1] - b[0] * a[1];
+  }
+  const hole = ar < 0 ? H.slice().reverse() : H;
+  const n = hole.length,
+    m = R.length;
+  // is p strictly to the right of a → b (outside the hole at that edge)
+  const right = (a, b, p) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) < -1e-9;
+  // start: a corner of the outline the first edge of the hole faces, taken as late as possible going round (the corner before the
+  // one that edge does not face any more), so that the edges before the start that face it are met at the end of the round
+  let i0 = -1;
+  for (let k = 0; k < m; k++)
+    if (right(hole[0], hole[1], R[k]) && !right(hole[0], hole[1], R[(k + 1) % m])) {
+      i0 = k;
+      break;
+    }
+  if (i0 < 0)
+    i0 = Math.max(
+      0,
+      R.findIndex(q => right(hole[0], hole[1], q))
+    );
+  const O = R.map((_, k) => R[(i0 + k) % m]);
+  const out = [];
+  let i = 0,
+    j = 0;
+  while (i < m || j < n) {
+    const Oi = O[i % m],
+      Hj = hole[j % n],
+      Hn = hole[(j + 1) % n];
+    if (i >= m || (j < n && right(Hj, Hn, Oi))) {
+      out.push([Hn, Hj, Oi]);
+      j++;
+    } else {
+      out.push([Oi, O[(i + 1) % m], Hj]);
+      i++;
+    }
+  }
+  return out;
+}
+/**
+ * A piece of the body of a wall (a prism of the convex outline `poly` from z0 to z1, as prismL draws it) with the channels of the
+ * passes cut through it, built directly: each face a channel goes through gets its hole (an ellipse / a parallelogram for a pass at
+ * an angle), the walls of the channel join the two holes. That covers the usual case — a channel that enters by one side face of the
+ * piece and leaves by another, whole and clear of the edges. A channel across an edge, an end, the top or the bottom of the piece,
+ * or one whose hole overlaps another, is subtracted from the piece drawn so far as a solid (mb.cuts — the caller has set all the
+ * channels, they are restored on return). An outline that is not convex is left to the caller.
+ * @param {object} mb mesh builder in the frame of the wall
+ * @param {number[][]} poly outline of the piece [[x, y]…], counter-clockwise
+ * @param {number} z0 bottom, mm
+ * @param {number} z1 top, mm
+ * @param {string|object} col one colour or the colours of the faces { xn, yp, yn, zn, zp } (as prismL)
+ * @param {object[]} cuts the channels in the frame of the wall (wallPassCuts)
+ * @returns {boolean} true — the piece is drawn; false — nothing is drawn, the caller draws it (and subtracts the channels)
+ */
+function passPrism(mb, poly, z0, z1, col, cuts) {
+  const N = poly.length;
+  if (N < 3 || z1 - z0 < 1e-6) return true;
+  const M = 1; // a hole stays this far from the edges of its face, mm
+  // convex and counter-clockwise only
+  let area = 0;
+  for (let i = 0; i < N; i++) {
+    const a = poly[i],
+      b = poly[(i + 1) % N],
+      c = poly[(i + 2) % N];
+    area += a[0] * b[1] - b[0] * a[1];
+    if ((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]) < -1e-6) return false;
+  }
+  if (area <= 0) return false;
+  const F = poly.map((a, i) => {
+    const b = poly[(i + 1) % N],
+      L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return L < 1e-6
+      ? null
+      : { a, b, L, t: [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n: [(b[1] - a[1]) / L, -(b[0] - a[0]) / L], holes: [] };
+  });
+  const tubes = [],
+    hard = [];
+  for (const c of cuts) {
+    const one = passTube(c, F, z0, z1, M);
+    if (one === 0) continue; // the channel does not touch the piece
+    if (!one) hard.push(c);
+    else tubes.push(one);
+  }
+  const draw = () => passPrismDraw(mb, poly, z0, z1, col, F, tubes);
+  if (!hard.length) {
+    if (tubes.length) draw();
+    else prismL(mb, poly, z0, z1, col);
+    return true;
+  }
+  mb.cuts(hard, { whole: true });
+  mb.solid(tubes.length ? draw : () => prismL(mb, poly, z0, z1, col));
+  mb.cuts(cuts, { whole: true });
+  return true;
+}
+/**
+ * One channel against a piece of a wall (passPrism): the two rings of its outline on the side faces it enters and leaves by.
+ * @param {object} c channel (a cut of wallPassCuts)
+ * @param {Array<object|null>} F side faces of the piece { a, b, L, t, n, holes }; the holes of the channel are added to its two faces
+ * @param {number} z0 bottom of the piece
+ * @param {number} z1 top of the piece
+ * @param {number} M a hole stays this far from the edges of its face, mm
+ * @returns {object|number|null} { In, Out, o, d } — the rings; 0 — the channel does not touch the piece; null — it cannot be cut
+ *   directly (across an edge, ends inside, overlaps another hole)
+ */
+function passTube(c, F, z0, z1, M) {
+  const N = F.length;
+  {
+    const fr = c.fr,
+      d = fr.n;
+    let fin = -1,
+      fout = -1,
+      miss = 0;
+    const In = [],
+      Out = [];
+    for (const q of c.poly) {
+      const V = [
+        fr.o[0] + fr.u[0] * q[0] + fr.v[0] * q[1],
+        fr.o[1] + fr.u[1] * q[0] + fr.v[1] * q[1],
+        fr.o[2] + fr.u[2] * q[0] + fr.v[2] * q[1]
+      ];
+      let tin = -1e18,
+        tout = 1e18,
+        ki = -1,
+        ko = -1;
+      for (let i = 0; i < N; i++) {
+        const f = F[i];
+        if (!f) continue;
+        const den = d[0] * f.n[0] + d[1] * f.n[1],
+          num = (f.a[0] - V[0]) * f.n[0] + (f.a[1] - V[1]) * f.n[1];
+        if (Math.abs(den) < 1e-9) {
+          if (num < 0) tin = 1e18; // outside this face all the way
+          continue;
+        }
+        const t = num / den;
+        if (den < 0) {
+          if (t > tin) {
+            tin = t;
+            ki = i;
+          }
+        } else if (t < tout) {
+          tout = t;
+          ko = i;
+        }
+      }
+      if (tin >= tout || tout < c.t0 || tin > c.t1) {
+        // this line of the channel misses the piece
+        miss++;
+        continue;
+      }
+      // the channel ends inside the piece
+      if (tin < c.t0 || tout > c.t1) return null;
+      if (fin < 0) {
+        fin = ki;
+        fout = ko;
+      } else if (fin !== ki || fout !== ko) return null;
+      In.push([V[0] + d[0] * tin, V[1] + d[1] * tin, V[2] + d[2] * tin]);
+      Out.push([V[0] + d[0] * tout, V[1] + d[1] * tout, V[2] + d[2] * tout]);
+    }
+    if (miss === c.poly.length) return 0;
+    if (miss || fin < 0 || fout < 0) return null;
+    // the holes on the faces: along the face (s) and by height, clear of the edges
+    const onFace = (f, ring) => {
+      // each point of the hole keeps its 3D point: the face and the wall of the channel share their vertices exactly
+      const H = ring.map(g => {
+        const q = [(g[0] - f.a[0]) * f.t[0] + (g[1] - f.a[1]) * f.t[1], g[2]];
+        q.p3 = g;
+        return q;
+      });
+      const s = H.map(g => g[0]),
+        z = H.map(g => g[1]);
+      const h = { H, s0: Math.min(...s), s1: Math.max(...s) };
+      if (h.s0 < M || h.s1 > f.L - M || Math.min(...z) < z0 + M || Math.max(...z) > z1 - M) return null;
+      if (f.holes.some(o => h.s0 < o.s1 + M && h.s1 > o.s0 - M)) return null;
+      return h;
+    };
+    const hi = onFace(F[fin], In),
+      ho = hi && onFace(F[fout], Out);
+    if (!hi || !ho) return null;
+    F[fin].holes.push(hi);
+    F[fout].holes.push(ho);
+    return { In, Out, o: fr.o, d };
+  }
+}
+/** Draws a piece of a wall with the holes of its channels (the faces `F` with their holes, the rings `tubes`): see passPrism. */
+function passPrismDraw(mb, poly, z0, z1, col, F, tubes) {
+  const N = poly.length;
+  const C_ = k => (typeof col === 'string' ? col : col[k]);
+  // a face with several holes is drawn in strips, one hole in each; the ends of the seams between the strips are vertices of the
+  // caps too, so the surface stays closed
+  for (const f of F) {
+    if (!f) continue;
+    f.holes.sort((p, q) => p.s0 - q.s0);
+    f.seams = f.holes.slice(1).map((h, i) => (f.holes[i].s1 + h.s0) / 2);
+    f.at = g =>
+      g.p3 || (g[0] === f.L ? [f.b[0], f.b[1], g[1]] : [f.a[0] + f.t[0] * g[0], f.a[1] + f.t[1] * g[0], g[1]]);
+  }
+  // the caps: a fan from the centroid, as prismL
+  const cx = poly.reduce((t, q) => t + q[0], 0) / N,
+    cy = poly.reduce((t, q) => t + q[1], 0) / N;
+  for (const f of F) {
+    if (!f) continue;
+    const ss = [0, ...f.seams, f.L];
+    for (let k = 0; k + 1 < ss.length; k++) {
+      mb.tri3(C_('zp'), [cx, cy, z1], f.at([ss[k], z1]), f.at([ss[k + 1], z1]));
+      mb.tri3(C_('zn'), [cx, cy, z0], f.at([ss[k + 1], z0]), f.at([ss[k], z0]));
+    }
+  }
+  for (const f of F) {
+    if (!f) continue;
+    const k = f.n[1] > 0.6 ? 'yp' : f.n[1] < -0.6 ? 'yn' : 'xn';
+    const at = f.at;
+    if (!f.holes.length) {
+      mb.tri3(C_(k), at([0, z0]), at([f.L, z0]), at([f.L, z1]));
+      mb.tri3(C_(k), at([0, z0]), at([f.L, z1]), at([0, z1]));
+      continue;
+    }
+    const ss = [0, ...f.seams, f.L];
+    f.holes.forEach((h, i) => {
+      for (const t of passFaceTris(
+        [
+          [ss[i], z0],
+          [ss[i + 1], z0],
+          [ss[i + 1], z1],
+          [ss[i], z1]
+        ],
+        h.H
+      ))
+        mb.tri3(C_(k), at(t[0]), at(t[1]), at(t[2]));
+    });
+  }
+  // the walls of the channels, facing into the hole
+  const cw = passShade(C_('zp'));
+  for (const t of tubes) {
+    const n = t.In.length;
+    for (let k = 0; k < n; k++) {
+      const j = (k + 1) % n;
+      const a = t.In[k],
+        b = t.In[j],
+        c = t.Out[j],
+        e = t.Out[k];
+      const x = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
+        y = [e[0] - a[0], e[1] - a[1], e[2] - a[2]];
+      const nr = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]];
+      // towards the axis of the channel
+      const mid = [(a[0] + c[0]) / 2 - t.o[0], (a[1] + c[1]) / 2 - t.o[1], (a[2] + c[2]) / 2 - t.o[2]];
+      const al = dot3(mid, t.d);
+      const rad = [mid[0] - t.d[0] * al, mid[1] - t.d[1] * al, mid[2] - t.d[2] * al];
+      if (dot3(nr, rad) > 0) {
+        mb.tri3(cw, a, e, c);
+        mb.tri3(cw, a, c, b);
+      } else {
+        mb.tri3(cw, a, b, c);
+        mb.tri3(cw, a, c, e);
+      }
+    }
+  }
+}
+
 // ===== blocks/building/walls/wall-tie.js =====
 /**
  * blocks/building/walls/wall-tie.js
@@ -183665,6 +184456,7 @@ function wallTie(e) {
 
 
 
+
 XT.wall = {
   layer: 'Стены',
   /** What the wall cuts out of the floor: its body minus the openings down to the floor (several convex pieces) — the covering never lies in a wall. */
@@ -183753,6 +184545,7 @@ XT.wall = {
       typeof stairSig === 'function' ? stairSig(e) : 0,
       wallCapSig(e),
       wallTie(e),
+      wallPassSig(e),
       nk,
       e.zones || 0,
       e.fa,
@@ -183813,7 +184606,10 @@ XT.wall = {
             mb.surf(bySurf);
             if (tie.below > 0.5) arcPrism(mb, wi.arc, wi.lp, -tie.below, 0, C6, z0);
             if (tie.above > 0.5) arcPrism(mb, wi.arc, wi.lp, e.h, e.h + tie.above, C6, z0);
-            arcPrism(mb, wi.arc, wi.lp, 0, e.h, C6, z0);
+            // the holes of the routes that pass the wall (ducts): channels along their axes, in world coordinates here
+            mb.cuts(wallPassCuts(e, true), { whole: true });
+            mb.solid(() => arcPrism(mb, wi.arc, wi.lp, 0, e.h, C6, z0));
+            mb.cuts();
           },
           { edges: true }
         )
@@ -183834,9 +184630,18 @@ XT.wall = {
               prismXZ(mb, poly, -e.th / 2, e.th / 2, C6.yn, C6.yp, C6.xn);
           // fillets of inner wall corners (material added in the corner)
           for (const f of wi.fills || []) prismL(mb, f, 0, e.h, C6);
+          // the holes of the routes that pass the wall (ducts, pipes): a straight channel along the axis of every pass through the
+          // whole build-up — a piece of the body gets its holes directly (passPrism); where a channel crosses an edge of a piece
+          // (a corner, an end, the bottom of the wall) the channels are subtracted from the piece as solids (mb.cuts)
+          const pcs = wallPassCuts(e);
+          mb.cuts(pcs, { whole: true });
+          const body = pcs.length
+            ? (q, a, b) => passPrism(mb, q, a, b, C6, pcs) || mb.solid(() => prismL(mb, q, a, b, C6))
+            : (q, a, b) => prismL(mb, q, a, b, C6);
           if (!nich.length) {
             for (const pc of stairSplit(e, wi, wallCapSplit(e, wallPieces(wi, e.h))))
-              prismL(mb, clipX(wi.lp, pc.x0, pc.x1), pc.z0, pc.z1, C6);
+              body(clipX(wi.lp, pc.x0, pc.x1), pc.z0, pc.z1);
+            mb.cuts();
             return;
           }
           const h2 = e.th / 2,
@@ -183855,9 +184660,10 @@ XT.wall = {
             for (const pc0 of stairSplit(e, wi, wallCapSplit(e, wallPieces(wi, e.h))))
               for (const pc of rectSub(pc0, hs)) {
                 const q = clipX(lyr, pc.x0, pc.x1);
-                if (q.length >= 3) prismL(mb, q, pc.z0, pc.z1, C6);
+                if (q.length >= 3) body(q, pc.z0, pc.z1);
               }
           }
+          mb.cuts();
         },
         { edges: true }
       )
@@ -183868,7 +184674,7 @@ XT.wall = {
       return !(f && f.k !== 'none') && !(e.zones || []).some(z => z.side === sd) && !(sd < 0 && ct.info.lin);
     });
     if (bare.length && ct.layers.some(l => l.cls === 'gkl')) {
-      const gf = gklFaceGroup(e, bare);
+      const gf = gklFaceGroup(e, bare, wallPassCuts(e));
       if (gf) G3.add(gf);
     }
     return G3;
@@ -254806,10 +255612,11 @@ function ductWallCrossings0(e) {
       // 60° does not pass a wall sideways
       const lh = Math.hypot(b[0] - a[0], b[1] - a[1]);
       if (lh < 1 || Math.abs(b[2] - a[2]) > lh * 1.75) continue;
-      const p = segSeg(P(a[0], a[1]), P(b[0], b[1]), w.a, w.b);
-      if (!p) continue;
-      const tz = Math.hypot(p.x - a[0], p.y - a[1]) / lh;
-      const zc = a[2] + (b[2] - a[2]) * tz;
+      // the centre surface of the wall: its axis, the arc of a curved one (building/walls/wall-passes.js)
+      const hit = wallAxisHit(w, a, b);
+      if (!hit) continue;
+      const p = hit.p,
+        zc = hit.z;
       if (zc + H / 2 <= w0 || zc - H / 2 >= w1) continue;
       if (out.some(x => x.w === w && dist(x.p, p) < 150)) continue;
       // through a door / window opening: nothing to make
@@ -254834,6 +255641,14 @@ function ductWallCrossings0(e) {
         w,
         p,
         z: Math.round(zc),
+        // the axis of the pass in 3D (a sloped leg passes the wall at its slope) and the size of the duct with its insulation
+        zc,
+        d3: (() => {
+          const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1;
+          return [(b[0] - a[0]) / l, (b[1] - a[1]) / l, (b[2] - a[2]) / l];
+        })(),
+        n: hit.n,
+        size: [W, H],
         flex: !!e.flex,
         u: [
           (b[0] - a[0]) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1),
@@ -254879,25 +255694,157 @@ function penetrationRows(e) {
   }
   return rows;
 }
-/** 3D of the passes: the foam ring in the wall and, in a framed wall, the profile frame. mb in world coords. */
+/**
+ * The pass of a crossing as the wall cuts it (XT.duct.wallPass → building/walls/wall-passes.js): the point of the axis on the centre
+ * surface of the wall, the 3D direction of the axis and the size of the hole.
+ * @param {object} c a crossing of ductWallCrossings
+ * @returns {{wall:object, p:number[], d:number[], n:number[], r?:number, w?:number, h?:number}}
+ */
+const ductPassOf = c => ({
+  wall: c.w,
+  p: [c.p.x, c.p.y, c.zc],
+  d: c.d3,
+  n: c.n,
+  ...(c.round ? { r: c.hole.D / 2 } : { w: c.hole.W, h: c.hole.H })
+});
+/** The passes of duct e through the walls (XT.duct.wallPass): one per crossing. */
+const ductWallPasses = e => ductWallCrossings(e).map(ductPassOf);
+/** Signed area × 2 of a plan polygon (positive — counter-clockwise). */
+const polyArea2 = q => q.reduce((t, p, i) => t + p.x * q[(i + 1) % q.length].y - q[(i + 1) % q.length].x * p.y, 0);
+/**
+ * The strip of a pass cut by the outline of its wall (a mitred end at a corner cuts it): the part of the convex polygon `q` inside the
+ * convex outline of wall `w`. A curved wall or an outline that is not convex — `q` itself.
+ * @param {Array<{x:number,y:number}>} q the strip
+ * @param {object} w wall
+ * @returns {Array<{x:number,y:number}>} the cut polygon, or `q` (the same array) when nothing is cut
+ */
+function holeInWall(q, w) {
+  if (w.arc) return q;
+  const wp = wallInfo(w).poly;
+  if (!wp || wp.length < 3) return q;
+  const sg = polyArea2(wp) > 0 ? 1 : -1;
+  let out = q,
+    cut = false;
+  for (let i = 0; i < wp.length; i++) {
+    const a = wp[i],
+      b = wp[(i + 1) % wp.length],
+      c = wp[(i + 2) % wp.length];
+    // a reflex vertex: the outline is not convex (a rounded inner corner) — leave the strip whole
+    if (sg * ((b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x)) < -1e-6) return q;
+    const side = p => sg * ((b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x));
+    const nx = [];
+    for (let k = 0; k < out.length; k++) {
+      const p = out[k],
+        r = out[(k + 1) % out.length];
+      const sp = side(p),
+        sr = side(r);
+      if (sp >= -1e-6) nx.push(p);
+      if ((sp > 1e-6 && sr < -1e-6) || (sp < -1e-6 && sr > 1e-6)) {
+        const t = sp / (sp - sr);
+        nx.push(P(p.x + (r.x - p.x) * t, p.y + (r.y - p.y) * t));
+        cut = true;
+      } else if (sp < -1e-6) cut = true;
+    }
+    out = nx;
+    if (out.length < 3) return q;
+  }
+  return cut ? out : q;
+}
+/** The part of the segment a–b inside the convex polygon `q` ([p, r]), or null. */
+function clipSegConvex(a, b, q) {
+  const sg = polyArea2(q) > 0 ? 1 : -1;
+  let t0 = 0,
+    t1 = 1;
+  for (let i = 0; i < q.length; i++) {
+    const u = q[i],
+      v = q[(i + 1) % q.length];
+    const side = p => sg * ((v.x - u.x) * (p.y - u.y) - (v.y - u.y) * (p.x - u.x));
+    const sa = side(a),
+      sb = side(b);
+    if (sa < 0 && sb < 0) return null;
+    if (sa < 0) t0 = Math.max(t0, sa / (sa - sb));
+    else if (sb < 0) t1 = Math.min(t1, sa / (sa - sb));
+  }
+  if (t1 - t0 < 1e-6) return null;
+  return [P(a.x + (b.x - a.x) * t0, a.y + (b.y - a.y) * t0), P(a.x + (b.x - a.x) * t1, a.y + (b.y - a.y) * t1)];
+}
+/**
+ * The plan symbols of the passes of duct e: for every pass the strip of the channel between the faces of the wall — a parallelogram
+ * along the real axis of the duct (a rectangle for a pass square to the wall), the same geometry the 3D hole is cut by.
+ * @param {object} e duct
+ * @returns {Array<{kind:string, poly:Array<{x:number,y:number}>, cross:Array<Array<{x:number,y:number}>>, wide:number, box:Array<{x:number,y:number}>|null, at:{x:number,y:number}, n:{x:number,y:number}, label:string}>}
+ *   poly — the points of the strip (four; more or fewer where a corner of the walls cuts it); cross — the two diagonals; box — the outline of the framed opening of a framed wall (it follows the wall), else null;
+ *   at — the point on the face of the wall the caption stands at, n — the unit normal of the wall there; label — «отв. …»
+ */
+function ductHoleMarks(e) {
+  const out = [];
+  for (const c of ductWallCrossings(e)) {
+    const g = wallPassGeom(ductPassOf(c));
+    if (!g) continue;
+    // at a corner the strip ends at the joint of the walls: it is cut by the outline of its own wall
+    const full = passPlanPoly(g),
+      poly = holeInWall(full, c.w);
+    const ht = c.depth / 2;
+    const at = (x, y) => P(c.p.x - g.n[1] * x + g.n[0] * y, c.p.y + g.n[0] * x + g.n[1] * y);
+    let box = null;
+    if (c.kind === 'frame') {
+      const sp = passSpan(g);
+      box = [at(sp.x0, -ht), at(sp.x1, -ht), at(sp.x1, ht), at(sp.x0, ht)];
+    }
+    out.push({
+      kind: c.kind,
+      poly,
+      // the cross: the diagonals of the strip (of a strip cut to another number of points — of the whole one, inside the cut outline)
+      cross:
+        poly.length === 4
+          ? [
+              [poly[0], poly[2]],
+              [poly[1], poly[3]]
+            ]
+          : [
+              [full[0], full[2]],
+              [full[1], full[3]]
+            ]
+              .map(d => clipSegConvex(d[0], d[1], poly))
+              .filter(Boolean),
+      box,
+      // the width of the strip on the face of the wall, mm (the caption is drawn when there is room for it)
+      wide: Math.hypot(full[1].x - full[0].x, full[1].y - full[0].y),
+      at: at(0, ht),
+      n: P(g.n[0], g.n[1]),
+      label: c.round ? `отв. Ø${c.hole.D}` : `отв. ${c.hole.W}×${c.hole.H}`
+    });
+  }
+  return out;
+}
+/** Thickness of the profile of the frame round a pass in a framed wall and the sheets it sits behind, mm (as drawn before: 27 round the hole). */
+const PEN_FRAME = 27,
+  PEN_SHEET = 13;
+/**
+ * 3D of the passes: the mounting foam — a ring between the hole and the duct along the axis of the pass, its ends in the faces of
+ * the wall (nothing sticks out at an angle); in a framed wall also the frame of profiles round the opening, inside the wall behind
+ * the sheets. mb in world coords.
+ */
 function penetrationMesh(mb, e) {
   for (const c of ductWallCrossings(e)) {
-    // only inside the wall: from face to face along the duct (a skew crossing is longer than the thickness)
-    const nw = wallInfo(c.w).n;
-    const cs = Math.max(0.2, Math.abs(c.u[0] * nw.x + c.u[1] * nw.y));
-    const half = c.depth / 2 / cs - 1;
-    const A = [c.p.x - c.u[0] * half, c.p.y - c.u[1] * half, c.z],
-      B = [c.p.x + c.u[0] * half, c.p.y + c.u[1] * half, c.z];
-    const Wd = c.round ? c.hole.D : c.hole.W,
-      Hd = c.round ? c.hole.D : c.hole.H;
+    const g = wallPassGeom(ductPassOf(c));
+    if (!g) continue;
     mb.tag(
       `Проходка: пена монтажная (${c.kind === 'frame' ? 'обход в каркасе' : c.round ? 'алмазное бурение' : 'вырезка'})`
     );
-    if (c.round) mb.tube(A, B, Wd / 2, '#e8d48a', 24);
-    else mb.obox(A, B, Wd, Hd, '#e8d48a');
+    passRing(mb, g, passOutline(c.round, c.size[0] / 2, c.size[1] / 2), '#e8d48a', 2);
     if (c.kind === 'frame') {
+      // the frame follows the wall, not the duct: four profiles round the box of the channel, between the sheets
       mb.tag('Проходка: обрамление профилем');
-      mb.obox(A, B, Wd + 2 * 27, Hd + 2 * 27, '#b9bec4');
+      const sp = passSpan(g),
+        t = sp.t,
+        wd = Math.max(10, g.th - 2 * PEN_SHEET);
+      const at = (x, z) => [g.p[0] + t[0] * x, g.p[1] + t[1] * x, z];
+      const bar = (x0, x1, z0, z1) => mb.obox(at(x0, (z0 + z1) / 2), at(x1, (z0 + z1) / 2), wd, z1 - z0, '#b9bec4');
+      bar(sp.x0 - PEN_FRAME, sp.x1 + PEN_FRAME, sp.z1, sp.z1 + PEN_FRAME);
+      bar(sp.x0 - PEN_FRAME, sp.x1 + PEN_FRAME, sp.z0 - PEN_FRAME, sp.z0);
+      bar(sp.x0 - PEN_FRAME, sp.x0, sp.z0, sp.z1);
+      bar(sp.x1, sp.x1 + PEN_FRAME, sp.z0, sp.z1);
     }
   }
 }
@@ -255027,7 +255974,7 @@ XT.duct = {
       e.flex || 0,
       e.tap || 0,
       e.mat || 0,
-      JSON.stringify(ductWallCrossings(e).map(c => [c.p, c.kind, c.depth])),
+      JSON.stringify(ductWallCrossings(e).map(c => [c.p, c.kind, c.depth, c.zc, c.d3])),
       e.group != null ? groupOf(e.group).col : 0,
       e.sys ? sysOf(e.sys).col : 0,
       zs,
@@ -255036,6 +255983,8 @@ XT.duct = {
     ];
   },
   build3: e => buildDuct3(e, ductTransitions(e)),
+  /** The holes the duct makes in the walls it passes: the wall cuts a channel along the axis of every pass (building/walls/wall-passes.js). */
+  wallPass: ductWallPasses,
   /**
    * IFC export: the duct as solids — a disk swept along the axis (round or flexible) or a bar per segment (rectangular).
    * @param {object} e the duct

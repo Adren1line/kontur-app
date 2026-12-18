@@ -480,20 +480,26 @@ Joints of a flexible duct (and the saddle of a rigid tap) with what it is joined
 | `flexBuild` | 190 | э | Builds a flexible duct: a coiled sleeve along the rounded path, put over the spigots and the collars with clamps (view3d 1) |
 | `tapRings` | 237 | в | The saddle on the main and the rolled (beaded) joint at the spigot of a rigid tap (XT.duct.build3 → ductDetails3) |
 
-### src/blocks/hvac/duct-penetrations.js (160 строк)
+### src/blocks/hvac/duct-penetrations.js (312 строк)
 
 Where a duct passes a wall
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `wallPassKind` | 20 | в | How a wall is passed: 'frame' (a framed wall or construction), 'core' (block / monolithic), 'other' |
-| `wallMatName` | 30 | — |  |
-| `ductWallCrossings` | 40 | э | Crossings of duct e with the walls: [{ w, p, z, kind, round, D \| W×H (hole), depth, foamL }] (view2d 1) |
-| `ductWallCrossings0` | 48 | — |  |
-| `penetrationRows` | 111 | в | Specification rows of the passes of duct e: [{ k, name, u, q }] |
-| `penetrationMesh` | 140 | э | 3D of the passes: the foam ring in the wall and, in a framed wall, the profile frame (view3d 1) |
+| `wallPassKind` | 31 | в | How a wall is passed: 'frame' (a framed wall or construction), 'core' (block / monolithic), 'other' |
+| `wallMatName` | 41 | — |  |
+| `ductWallCrossings` | 51 | в | Crossings of duct e with the walls: [{ w, p, z, kind, round, D \| W×H (hole), depth, foamL }] |
+| `ductWallCrossings0` | 59 | — |  |
+| `penetrationRows` | 131 | в | Specification rows of the passes of duct e: [{ k, name, u, q }] |
+| `ductPassOf` | 165 | — | The pass of a crossing as the wall cuts it (XT.duct.wallPass → building/walls/wall-passes.js): the point of the axis on the centre surface… |
+| `ductWallPasses` | 173 | в | The passes of duct e through the walls (XT.duct.wallPass): one per crossing |
+| `polyArea2` | 175 | — | Signed area × 2 of a plan polygon (positive — counter-clockwise) |
+| `holeInWall` | 183 | — | The strip of a pass cut by the outline of its wall (a mitred end at a corner cuts it): the part of the convex polygon `q` inside the convex… |
+| `clipSegConvex` | 216 | — | The part of the segment a–b inside the convex polygon `q` ([p, r]), or null |
+| `ductHoleMarks` | 241 | э | The plan symbols of the passes of duct e: for every pass the strip of the channel between the faces of the wall — a parallelogram along the… (view2d 1) |
+| `penetrationMesh` | 290 | э | 3D of the passes: the mounting foam — a ring between the hole and the duct along the axis of the pass, its ends in the faces of the wall (n… (view3d 1) |
 
-### src/blocks/hvac/duct-xt.js (351 строк)
+### src/blocks/hvac/duct-xt.js (353 строк)
 
 XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in the registry of element types: plan primitives with the sides of the duct, picking…
 
@@ -502,12 +508,12 @@ XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in
 | `ductSides` | 46 | — | The outline of a duct in plan: the left and the right side (offset by half the width plus insulation) and the two end faces |
 | `offsetPts` | 55 | — | A polyline offset by d to the left (mitred joins) |
 | `XT.duct` | 76 | — |  |
-| `ductPanel` | 261 | — | Properties panel of a duct (XT.duct.panel): the air velocity and the calculated sizes |
-| `ductPanelAfter` | 283 | — | Button row of a duct under the properties table (XT.duct.panelAfter) |
-| `secOptions` | 287 | — | Options of the standard section row for a duct, with its own section in front when it is not in the row: [[value, label]] |
-| `ductFlowTxt` | 296 | — | The calculated flow of a duct as text for the properties: «120 · рассчитан» |
-| `tightTxt` | 303 | — | Tightness class of a duct as text: the class of its system, else what its joint gives (TDC — C, rail — A, round with EPDM — D) |
-| `ductFields` | 310 | — | Simple fields of a duct for the properties table (XT.duct.fields) |
+| `ductPanel` | 263 | — | Properties panel of a duct (XT.duct.panel): the air velocity and the calculated sizes |
+| `ductPanelAfter` | 285 | — | Button row of a duct under the properties table (XT.duct.panelAfter) |
+| `secOptions` | 289 | — | Options of the standard section row for a duct, with its own section in front when it is not in the row: [[value, label]] |
+| `ductFlowTxt` | 298 | — | The calculated flow of a duct as text for the properties: «120 · рассчитан» |
+| `tightTxt` | 305 | — | Tightness class of a duct as text: the class of its system, else what its joint gives (TDC — C, rail — A, round with EPDM — D) |
+| `ductFields` | 312 | — | Simple fields of a duct for the properties table (XT.duct.fields) |
 
 ### src/blocks/hvac/hvac-clash.js (600 строк)
 

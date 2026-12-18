@@ -96,7 +96,7 @@ The face a wall finish lies on, as a developed strip: s runs along the face (mm)
 | `panelMesh` | 219 | в | Adds a panel (s range sa…sb, height za…zb, depth da…db outward) to a mesh builder in world coordinates (z of the wall base added by the cal… |
 | `panelPlan` | 266 | в | Plan outline of a panel band (depth da…db): a closed polygon in world x/y |
 
-### src/blocks/finishes/finishing.js (1301 строк)
+### src/blocks/finishes/finishing.js (1306 строк)
 
 Wall finishing: whole sides or zones, panels, areas and edges for the specification, the finishing tool
 
@@ -125,27 +125,27 @@ Wall finishing: whole sides or zones, panels, areas and edges for the specificat
 | `bevelBox` | 365 | — | A box whose ends are slanted: the end x moves by ka / kb per mm of depth from the face (wall frame, y — across) |
 | `zoneSurfDesc` | 404 | — | The surface of a zone of a wall for the 3D texture: decorative plaster — grain, veneer panel — grain along the height (z.grain 'h' — across… |
 | `zonesGroup` | 409 | — |  |
-| `zoneFollows` | 486 | — | The face path of a zone, or null when the plain straight build is exact (straight wall, no rounding, no layout) |
-| `zonePieces` | 497 | — | Pieces of a zone in face coordinates (x = s): the panels of its layout (panels) or the whole span, minus openings |
-| `wpGeo` | 517 | — | Geometry of a wall-panel zone for battens, profiles and the specification: pieces without layout, grid, battens (wpBattens) and runs of the… |
-| `wpZoneInfo` | 534 | в | Offset, battens and profile runs of a wall-panel zone for the checks and tests: null for other zones |
-| `zonePanels` | 549 | — | Panels of a zone for the specification: full panels and cut ones (by area), with the layout |
-| `drawZonesPlan` | 564 | э | (view2d 1) |
-| `zonesSpec` | 633 | в |  |
-| `brush` | 769 | — |  |
-| `wallSideAt` | 784 | э | (building 1) |
-| `applySide` | 799 | — |  |
-| `newZone` | 809 | — |  |
-| `mkFinish` | 834 | э | (commands 1) |
-| `showFinPop` | 952 | — | Shows or hides the floating panel of the finishing brush (a `float` window of the common frame, id finpop); closing it with × ends the comm… |
-| `zonesPanel` | 1067 | э | (shell 1) |
-| `zoneOptsHTML` | 1117 | — | Thickness / mounting / system fields of a zone row of the wall properties (a string of ready markup) |
-| `wpSelHTML` | 1136 | — | System choice and orientation of a wall-panel zone (the kind and the mounting come from the system) |
-| `wpBrushHTML` | 1157 | — | Brush row of the finishing tool for wall panels: the system and the orientation |
-| `wpCalcText` | 1174 | — | The offset of a wall-panel zone from the wall (panel + battens) and what the system leaves to be clarified |
-| `panelLayoutHTML` | 1180 | — | Panel layout of a zone: size, joint, alignment, bending on curves |
-| `surfPanel` | 1206 | — | Row of the surface of a zone (finish; the grain of a veneer) for the panel: plaster, veneer, panels and paint have a finish in 3D |
-| `bindZones` | 1223 | э | (shell 1) |
+| `zoneFollows` | 491 | — | The face path of a zone, or null when the plain straight build is exact (straight wall, no rounding, no layout) |
+| `zonePieces` | 502 | — | Pieces of a zone in face coordinates (x = s): the panels of its layout (panels) or the whole span, minus openings |
+| `wpGeo` | 522 | — | Geometry of a wall-panel zone for battens, profiles and the specification: pieces without layout, grid, battens (wpBattens) and runs of the… |
+| `wpZoneInfo` | 539 | в | Offset, battens and profile runs of a wall-panel zone for the checks and tests: null for other zones |
+| `zonePanels` | 554 | — | Panels of a zone for the specification: full panels and cut ones (by area), with the layout |
+| `drawZonesPlan` | 569 | э | (view2d 1) |
+| `zonesSpec` | 638 | в |  |
+| `brush` | 774 | — |  |
+| `wallSideAt` | 789 | э | (building 1) |
+| `applySide` | 804 | — |  |
+| `newZone` | 814 | — |  |
+| `mkFinish` | 839 | э | (commands 1) |
+| `showFinPop` | 957 | — | Shows or hides the floating panel of the finishing brush (a `float` window of the common frame, id finpop); closing it with × ends the comm… |
+| `zonesPanel` | 1072 | э | (shell 1) |
+| `zoneOptsHTML` | 1122 | — | Thickness / mounting / system fields of a zone row of the wall properties (a string of ready markup) |
+| `wpSelHTML` | 1141 | — | System choice and orientation of a wall-panel zone (the kind and the mounting come from the system) |
+| `wpBrushHTML` | 1162 | — | Brush row of the finishing tool for wall panels: the system and the orientation |
+| `wpCalcText` | 1179 | — | The offset of a wall-panel zone from the wall (panel + battens) and what the system leaves to be clarified |
+| `panelLayoutHTML` | 1185 | — | Panel layout of a zone: size, joint, alignment, bending on curves |
+| `surfPanel` | 1211 | — | Row of the surface of a zone (finish; the grain of a veneer) for the panel: plaster, veneer, panels and paint have a finish in 3D |
+| `bindZones` | 1228 | э | (shell 1) |
 
 ### src/blocks/finishes/floor-cover.js (1787 строк)
 

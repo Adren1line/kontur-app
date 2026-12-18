@@ -2624,5 +2624,16 @@
     "shell",
     "view2d",
     "view3d"
+  ],
+  "1480-op2-wall-pass-holes.test.js": [
+    "building",
+    "hvac",
+    "plumbing",
+    "finishes"
+  ],
+  "1481-op2-wall-pass-browser.test.js": [
+    "building",
+    "hvac",
+    "plumbing"
   ]
 }

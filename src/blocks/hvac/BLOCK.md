@@ -34,7 +34,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/hvac/index.js` (54 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (167 из 221) используются только внутри блока.
+Точка входа блока — `src/blocks/hvac/index.js` (54 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (169 из 223) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -74,7 +74,7 @@
 | `ductLib` | `src/blocks/hvac/duct-fittings.js` | commands (1) |
 | `ductSnapTurn` | `src/blocks/hvac/duct-fittings.js` | commands (1) |
 | `flexBuild` | `src/blocks/hvac/duct-joints.js` | view3d (1) |
-| `ductWallCrossings` | `src/blocks/hvac/duct-penetrations.js` | view2d (1) |
+| `ductHoleMarks` | `src/blocks/hvac/duct-penetrations.js` | view2d (1) |
 | `penetrationMesh` | `src/blocks/hvac/duct-penetrations.js` | view3d (1) |
 | `PVC_MAT` | `src/blocks/hvac/pvc-ducts.js` | commands (1), shell (1) |
 | `PVC_SIZES` | `src/blocks/hvac/pvc-ducts.js` | commands (1), shell (1) |
@@ -99,7 +99,7 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 17 / 86 | ок |
+| geometry | 0 | 17 / 85 | ок |
 | kernel | 0 | 6 / 21 | ок |
 | model | 1 | 17 / 103 | ок |
 | catalog | 2 | 2 / 9 | ок |
@@ -110,7 +110,7 @@
 | uikit | 2 | 9 / 31 | ок |
 | view2d | 2 | 7 / 19 | ок |
 | view3d | 2 | 8 / 9 | ок |
-| building | 3a | 10 / 45 | ок |
+| building | 3a | 10 / 51 | ок |
 | heating | 3b | 2 / 5 | мимо depends, между 3b |
 | plumbing | 3b | 2 / 4 | мимо depends, между 3b |
 | views | 3b | 1 / 4 | мимо depends, между 3b |
@@ -153,8 +153,8 @@
 | `src/blocks/hvac/duct-catalog.js` | 398 | Данные каталога воздуховодов и фасонных частей — без геометрии и без обращения к документу |
 | `src/blocks/hvac/duct-fittings.js` | 751 | Real duct fittings: every material has its catalogue of elbows, and a turn of a duct is made only of them (like the sewer pipes): the duct command snaps the ne… |
 | `src/blocks/hvac/duct-joints.js` | 260 | Joints of a flexible duct (and the saddle of a rigid tap) with what it is joined to, so that nothing is left open: the hose slips over a spigot with an overlap… |
-| `src/blocks/hvac/duct-penetrations.js` | 160 | Where a duct passes a wall |
-| `src/blocks/hvac/duct-xt.js` | 351 | XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in the registry of element types: plan primitives with the sides of the duct, picking… |
+| `src/blocks/hvac/duct-penetrations.js` | 312 | Where a duct passes a wall |
+| `src/blocks/hvac/duct-xt.js` | 353 | XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in the registry of element types: plan primitives with the sides of the duct, picking… |
 | `src/blocks/hvac/hvac-clash.js` | 600 | Collisions of air ducts (with insulation) with other ducts, pipes, AC lines and units, ventilation units, beams, columns, the slab, the false ceiling and walls… |
 | `src/blocks/hvac/pvc-ducts.js` | 142 | Flat PVC duct system (plastic rectangular channels): channels of up to 2 m joined by connectors, horizontal and vertical elbows, adapters from rectangular to r… |
 | `src/blocks/hvac/rect-fittings.js` | 910 | Fittings of rectangular ducts as separate parts (type 'hvu', kinds rred, rrc, rjog, rbend, rtee, rcap, rflg): a rectangular reducer (concentric or one-sided),… |
@@ -166,7 +166,7 @@
 | `src/blocks/hvac/vent-shafts.js` | 872 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
 | `src/blocks/hvac/vent-terminals.js` | 260 | Shaped ventilation devices: round ceiling diffuser (stepped cones), ceiling and wall grilles with angled louvres, supply valve with a round grille, air handlin… |
 
-Итого: 26 модулей, 14316 строк.
+Итого: 26 модулей, 14470 строк.
 <!-- auto:end -->
 
 ## Инварианты

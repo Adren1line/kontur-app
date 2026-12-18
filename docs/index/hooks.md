@@ -9,7 +9,7 @@
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
 | 5 | followLedWires (src/blocks/electrical/led-lines.js:399) | src/blocks/electrical/led-lines.js:418 | electrical |
-| 10 | (встроена) | src/blocks/view2d/render.js:2559 | view2d |
+| 10 | (встроена) | src/blocks/view2d/render.js:2555 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:525 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
 | 40 | (встроена) | src/blocks/view3d/build.js:1374 | view3d |
@@ -29,7 +29,7 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 5 | (встроена) | src/blocks/building/walls/walls.js:1658 | building |
+| 5 | (встроена) | src/blocks/building/walls/walls.js:1661 | building |
 | 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:149) | src/blocks/checks/validation.js:158 | checks |
 | 60 | (встроена) | src/blocks/hvac/vent-links.js:447 | hvac |
 | 62 | (встроена) | src/blocks/electrical/level-risers.js:215 | null |
@@ -172,7 +172,7 @@
 | 40 | (встроена) | src/app/migrate.js:25 | model |
 | 41 | (встроена) | src/blocks/electrical/wiring.js:754 | electrical |
 | 50 | (встроена) | src/blocks/hvac/air-calc.js:1256 | hvac |
-| 55 | (встроена) | src/blocks/plumbing/pipes.js:103 | plumbing |
+| 55 | (встроена) | src/blocks/plumbing/pipes.js:104 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:262 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:416 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/tece-modules.js:224 | plumbing |
@@ -180,7 +180,7 @@
 | 61 | (встроена) | src/blocks/building/openings/doors.js:510 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:30 | model |
-| 90 | syncWalls (src/blocks/building/walls/walls.js:561) | src/blocks/building/walls/walls.js:1656 | building |
+| 90 | syncWalls (src/blocks/building/walls/walls.js:561) | src/blocks/building/walls/walls.js:1659 | building |
 | 95 | (встроена) | src/app/migrate.js:51 | model |
 | 96 | (встроена) | src/blocks/electrical/lights.js:81 | electrical |
 
@@ -357,6 +357,7 @@
 | `needsAccess` | 2 | да | why the element needs a revision hatch (blocks/building/structure/revision-hatches.js) |
 | `slabHole` | 2 | да | the hole the element makes itself in the slabs it crosses (a riser, a vent shaft): contours in the plan and the height range from the floor… |
 | `surf` | 2 | да | surfaces that things can be placed over (tables, counters): plan polygon and height of the top above the floor, mm (the height checks of pe… |
+| `wallPass` | 2 | да | the holes the element makes itself in the walls it passes (a duct, a pipe): for every pass the wall entity, the point [x, y, z] of the axis… |
 | `basic` | 1 | да | keys of `fields` that the phone panel shows at once (the rest — under «Дополнительно»; a field may also carry `adv: true\|false`); default:… |
 | `calc` | 1 | да | the calculation of the element (glass: the report with the issues, the result is the same as glassCalcOf(e)); no generic caller — glass-vie… |
 | `cutFrame` | 1 | да | the cut of this element has its own frame (a curtain niche: edge track, hangers, a board of `depth` mm); null — no frame |

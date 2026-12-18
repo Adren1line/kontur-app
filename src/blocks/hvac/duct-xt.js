@@ -35,7 +35,7 @@ import { ductFollow, ductLen3, ductPath3, ductPorts, ductTransitions, trName } f
 import { NV_TIGHT, nvBarRect, nvOffCatalog, nvTightName, nvTightOf } from './duct-catalog.js';
 import { ductElbows, ductLib, ductSysRows, ductTurns, rectJoinName } from './duct-fittings.js';
 import { ductJointsKey } from './duct-joints.js';
-import { ductWallCrossings } from './duct-penetrations.js';
+import { ductWallCrossings, ductWallPasses } from './duct-penetrations.js';
 import { PVC_MAT, PVC_SIZES, isPvc, pvcSpec } from './pvc-ducts.js';
 import { ventLinkInfo } from './vent-links.js';
 
@@ -134,7 +134,7 @@ XT.duct = {
       e.flex || 0,
       e.tap || 0,
       e.mat || 0,
-      JSON.stringify(ductWallCrossings(e).map(c => [c.p, c.kind, c.depth])),
+      JSON.stringify(ductWallCrossings(e).map(c => [c.p, c.kind, c.depth, c.zc, c.d3])),
       e.group != null ? groupOf(e.group).col : 0,
       e.sys ? sysOf(e.sys).col : 0,
       zs,
@@ -143,6 +143,8 @@ XT.duct = {
     ];
   },
   build3: e => buildDuct3(e, ductTransitions(e)),
+  /** The holes the duct makes in the walls it passes: the wall cuts a channel along the axis of every pass (building/walls/wall-passes.js). */
+  wallPass: ductWallPasses,
   /**
    * IFC export: the duct as solids — a disk swept along the axis (round or flexible) or a bar per segment (rectangular).
    * @param {object} e the duct

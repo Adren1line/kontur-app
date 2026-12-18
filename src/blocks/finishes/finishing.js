@@ -12,7 +12,7 @@ import { query } from '../../core/query.js';
 import { FIN_MODES, surfDesc, surfFin } from '../../core/surface.js';
 import { XT } from '../../core/xt.js';
 import { refreshPrompt } from '../../ui/command-line.js';
-import { FIN, RAL, computeType, rectSub, typeOf, wallInfo, winOpRects } from '../building/index.js';
+import { FIN, RAL, computeType, rectSub, typeOf, wallInfo, wallPassCuts, winOpRects } from '../building/index.js';
 import { commandsState, endCmd } from '../commands/index.js';
 import { finTh } from '../plumbing/index.js';
 import { esc, hexOk, log, openWindow } from '../uikit/index.js';
@@ -415,6 +415,11 @@ function zonesGroup(w) {
     z0w = w.z || 0;
   const mb = MB((x, y, z) => [o.x + u.x * x + n.x * y, o.y + u.y * x + n.y * y, z + z0w]);
   const mb2 = MB();
+  // the holes of the routes that pass the wall go through its finish too (the boxes of the zones are cut by the same channels)
+  // (the channels run past the faces by the thickest finish of the wall)
+  const over = Math.max(0, ...w.zones.map(z => +zoneCalc(w, z).outer || 0)) + 5;
+  mb.cuts(wallPassCuts(w, false, over), { whole: true });
+  mb2.cuts(wallPassCuts(w, true, over), { whole: true });
   const AL = '#b9bec4';
   for (const z of w.zones) {
     const s = z.side,
