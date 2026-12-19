@@ -19,6 +19,8 @@
  */
 import { P, add, clamp, dist, len, mul, sub } from '../../../core/geom.js';
 import {
+  BUILDUP_FREE_GAP,
+  buildupFree,
   buildupOf,
   clipY,
   computeType,
@@ -323,14 +325,20 @@ export function wallBand(w, lp, y0, y1) {
 }
 
 /**
- * The parts of the levelling build-ups along the wall: where the frame stands and where the gap is too small for it
- * and the build-up is plaster of a changing thickness. The border is where the build-up is exactly as thick as its
- * boards and its profile (`need`): thinner — the profile does not fit between the base and the boards.
+ * The parts of the levelling build-ups along the wall, three kinds of them (ws3, ws4):
+ *  - «штукатурка» — the gap is too small for the frame: plaster of a changing thickness. The border is where the
+ *    build-up is exactly as thick as its boards and its profile (`need`): thinner — the profile does not fit between
+ *    the base and the boards;
+ *  - «каркас на прямых подвесах» — the frame stands and is hung on the base: the gap between the frame and the base
+ *    is up to BUILDUP_FREE_GAP;
+ *  - «каркас как перегородка» (`free`) — the gap is larger: the frame is not fixed to the base (rule of the owner,
+ *    wall-types.js BUILDUP_FREE_GAP), it is a stud frame held by the floor, the ceiling and the adjoining walls.
  * @param {object} w wall
- * @returns {{side:number,key:string,kind:'frame'|'plaster',x0:number,x1:number,t0:number,t1:number,need:number,
- *   yN:number,yBaseN:Function}[]} t0 / t1 — the thickness of the build-up at x0 / x1; yN — the plane of the build-up and
- *   yBaseN(x) — the face of the base under it, both across the nominal build-up (the frame of gklWall; taperXf puts
- *   them in place); empty — no levelling build-up
+ * @returns {{side:number,key:string,kind:'frame'|'plaster',free:boolean,x0:number,x1:number,t0:number,t1:number,
+ *   need:number,yN:number,yBaseN:Function}[]} kind 'frame' with free false — on hangers, with free true — as a
+ *   partition; t0 / t1 — the thickness of the build-up at x0 / x1; yN — the plane of the build-up and yBaseN(x) —
+ *   the face of the base under it, both across the nominal build-up (the frame of gklWall; taperXf puts them in
+ *   place); empty — no levelling build-up
  */
 export function levelZones(w) {
   const W = wallTaper(w);
@@ -338,12 +346,26 @@ export function levelZones(w) {
   const out = [];
   for (const s of W.sides) {
     const [t0, t1] = s.t;
-    const push = (kind, x0, x1) =>
-      x1 - x0 > 0.5 &&
+    // the borders: where the build-up is as thick as its boards and profile, and where the gap behind the frame
+    // reaches the limit of fixing to the base
+    const xs = [0, W.L];
+    if (Math.abs(t1 - t0) > 1e-9)
+      for (const lim of [s.need, s.need + BUILDUP_FREE_GAP]) {
+        const x = (W.L * (lim - t0)) / (t1 - t0);
+        if (x > 0.5 && x < W.L - 0.5) xs.push(x);
+      }
+    xs.sort((p, q) => p - q);
+    for (let i = 0; i + 1 < xs.length; i++) {
+      const x0 = xs[i],
+        x1 = xs[i + 1];
+      if (x1 - x0 <= 0.5) continue;
+      const tm = s.at((x0 + x1) / 2);
+      const frame = tm >= s.need - 0.01;
       out.push({
         side: s.side,
         key: s.key,
-        kind,
+        kind: frame ? 'frame' : 'plaster',
+        free: frame && buildupFree(tm - s.need),
         x0,
         x1,
         t0: s.at(x0),
@@ -352,13 +374,6 @@ export function levelZones(w) {
         yN: s.side * (W.th / 2),
         yBaseN: s.yBaseN
       });
-    const k0 = t0 >= s.need - 0.01,
-      k1 = t1 >= s.need - 0.01;
-    if (k0 === k1) push(k0 ? 'frame' : 'plaster', 0, W.L);
-    else {
-      const xs = (W.L * (s.need - t0)) / (t1 - t0);
-      push(k0 ? 'frame' : 'plaster', 0, xs);
-      push(k1 ? 'frame' : 'plaster', xs, W.L);
     }
   }
   return out;
@@ -434,7 +449,8 @@ export function levelPlaster(w) {
  * @param {object} w wall
  * @returns {null|{cAvg:number,frac:(side:number)=>number,lev:(side:number)=>boolean,plaster:object[]}} null — an
  *   ordinary wall; cAvg — the mean extra thickness of the base, mm; frac(side) — the part of the length of the wall
- *   where the frame of the build-up of that side stands (1 — no levelling on the side); lev(side) — the side is
+ *   where the frame of the build-up of that side stands (1 — no levelling on the side); fracFree(side) — the part of
+ *   the length where that frame works as a partition (0 — no levelling on the side); lev(side) — the side is
  *   levelled; plaster — levelPlaster with `area` net of the openings (`vol` by it)
  */
 export function levelSpec(w) {
@@ -446,6 +462,8 @@ export function levelSpec(w) {
     if (!z.length) return 1;
     return z.filter(q => q.kind === 'frame').reduce((a, q) => a + q.x1 - q.x0, 0) / W.L;
   };
+  const fracFree = side =>
+    zs.filter(q => q.side === side && q.kind === 'frame' && q.free).reduce((a, q) => a + q.x1 - q.x0, 0) / W.L;
   const ops = hosted(w.id);
   const plaster = levelPlaster(w).map(p => {
     let cut = 0;
@@ -457,7 +475,7 @@ export function levelSpec(w) {
     const area = Math.max(0, p.area - cut);
     return { ...p, area, vol: (area * p.avg) / 1000 };
   });
-  return { cAvg: (W.c[0] + W.c[1]) / 2, frac, lev: side => zs.some(q => q.side === side), plaster };
+  return { cAvg: (W.c[0] + W.c[1]) / 2, frac, fracFree, lev: side => zs.some(q => q.side === side), plaster };
 }
 
 /* ---------- the panel of properties and the grips ---------- */

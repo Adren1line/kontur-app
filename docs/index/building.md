@@ -19,7 +19,7 @@ Catalogue for custom wall and lining types («Конструктор»): sheet b
 | `frameMaxH` | 236 | в | Max height of a frame: catalogue value for step 600 and one board per side, corrected for step and boards |
 | `CTPL` | 243 | э | Ready-made stacks for the constructor (templates) (shell 1) |
 
-### src/blocks/building/checks-building.js (301 строк)
+### src/blocks/building/checks-building.js (332 строк)
 
 Checks of the building block (docs/validation.js runs them): niches deeper than the wall, wall height and brackets, sheet joints, door leaves, openings in load…
 
@@ -31,15 +31,15 @@ Checks of the building block (docs/validation.js runs them): niches deeper than 
 | `checkRule('openings-overlap')` | 108 | — | two openings of one wall that overlap (the placing commands never do it; the properties and the grips can) |
 | `checkRule('wall-on-wall')` | 132 | — | one wall on top of another: they run along one line and share a stretch longer than 50 mm |
 | `checkRule('wall')` | 149 | — | порядок 50 |
-| `checkRule('load')` | 225 | — | порядок 52 |
-| `checkRule('reinf')` | 242 | — | порядок 54 |
-| `checkRule('gbody')` | 256 | — | порядок 56 |
-| `checkRule('struct-clash')` | 273 | — | порядок 76 |
-| `checkRule('hatches')` | 274 | — | порядок 80 |
-| `checkRule('slab-passages')` | 275 | — | порядок 82 |
-| `checkRule('opening')` | 278 | — | the walk over all elements (sweep 'misc'): the checklists of the opening, glass and the other types, see checks-electrical.js etc. |
-| `checkRule('glass')` | 286 | — | порядок 93 |
-| `checkRule('stairs')` | 295 | — | порядок 98 |
+| `checkRule('load')` | 256 | — | порядок 52 |
+| `checkRule('reinf')` | 273 | — | порядок 54 |
+| `checkRule('gbody')` | 287 | — | порядок 56 |
+| `checkRule('struct-clash')` | 304 | — | порядок 76 |
+| `checkRule('hatches')` | 305 | — | порядок 80 |
+| `checkRule('slab-passages')` | 306 | — | порядок 82 |
+| `checkRule('opening')` | 309 | — | the walk over all elements (sweep 'misc'): the checklists of the opening, glass and the other types, see checks-electrical.js etc. |
+| `checkRule('glass')` | 317 | — | порядок 93 |
+| `checkRule('stairs')` | 326 | — | порядок 98 |
 
 ### src/blocks/building/doc-api.js (35 строк)
 
@@ -776,7 +776,7 @@ Soundproofing systems of the manufacturer (task 14 of the roadmap) as DATA over 
 | `sndCeilInfo` | 152 | в | Rating line of a ceiling with `ac` for the properties and the spec: Rw / ΔLw hold for ONE layer of ГКЛ only |
 | `sndWallLine` | 164 | — | One-line description of a wall system for the properties: «Rw 58 дБ · 62,5 мм (по документу)» |
 
-### src/blocks/building/spec-building.js (537 строк)
+### src/blocks/building/spec-building.js (545 строк)
 
 Specification sections of the building block: the walls (types, GKL / Knauf layout, masonry, finishes, rounded corners), the openings (door and window buckets,…
 
@@ -1172,7 +1172,7 @@ How a wall meets the slabs
 | `wallIsOuter` | 32 | — | Is the wall on the outer contour of its level (one face sees no other wall)? |
 | `wallTie` | 61 | в | Extra wall height below the finished floor and above the wall top in the 3D model: {below, above} (mm, ≥ 0) |
 
-### src/blocks/building/walls/wall-types.js (787 строк)
+### src/blocks/building/walls/wall-types.js (845 строк)
 
 Wall types: Knauf systems and layered walls, materials, finishes
 
@@ -1200,88 +1200,92 @@ Wall types: Knauf systems and layered walls, materials, finishes
 | `typeOf` | 441 | э | (views 3, hvac 2, plumbing 2, agent 1, electrical 1, finishes 1, heating 1, io 1, network 1, shell 1, view2d 1, view3d 1) |
 | `findOrMakeType` | 442 | э | (io 2, shell 2) |
 | `customLayers` | 459 | — | Layers of a custom («Конструктор») type in the common layer format of computeType: boards → cls 'gkl' (sheet layout, screws), frames → fram… |
-| `boardWord` | 548 | — | The short word of a board for the name of a build-up: «ГКЛ», «ГКЛВ», «ГВЛ», «Аквапанель» |
-| `buildupBrk` | 561 | в | The bracket of a build-up by the gap between its frame and the base: the first of BRK (build-catalog.js) whose `maxGap` holds the gap; no g… |
-| `buildupSideOf` | 575 | — | One side of a composite wall read from the layers of that side, ordered from the face of the wall to the base: the boards, the frame, the g… |
-| `wallBaseOf` | 612 | э | The base («основа») of a wall type of layers or of the constructor: its masonry / concrete layers (shell 1) |
-| `buildupOf` | 634 | э | A composite wall type read from its layers: a base of masonry / concrete and a build-up («нарост») on a frame on the side А, the side Б or… (shell 1) |
-| `buildupSide` | 651 | — | The layers of one build-up of the given full thickness, from the face of the wall to the base: `n` boards, the frame, the gap that is left… |
-| `setBuildup` | 685 | э | Sets, changes or removes the build-up of a side of a wall type in place: the base and the other side stay (shell 1) |
-| `knaufToCustom` | 702 | э | A custom type from a Knauf system type (to continue editing it freely) (shell 1) |
-| `coreOf` | 722 | э | (electrical 1, plumbing 1) |
-| `isFramedType` | 727 | э | Framed (dry) construction: a Knauf system or a custom type with a frame layer (views 2, plumbing 1) |
-| `isKnauf` | 729 | э | (electrical 5, commands 1, finishes 1, furniture 1, plumbing 1, view2d 1) |
-| `isRC` | 730 | э | (electrical 3, plumbing 2, view3d 1) |
-| `cavityOf` | 731 | э | (commands 1) |
-| `sheetLayers` | 737 | в |  |
-| `docDefaults.wtypes` | 752 | — | → defaultWallTypes |
-| `migrate.step(order 11)` | 754 | — | names by the full thickness (v59.238): the types of an old project whose name was automatic get the new name; the walls do not move |
-| `migrate.step(order 10)` | 768 | — | migration of older projects: every wall has a type and finishes of both sides |
+| `boardWord` | 562 | — | The short word of a board for the name of a build-up: «ГКЛ», «ГКЛВ», «ГВЛ», «Аквапанель» |
+| `BUILDUP_FREE_GAP` | 575 | э | The largest gap between the frame of a build-up and its base at which the frame is still fixed to the base, mm |
+| `buildupFree` | 582 | э | Does the frame of a build-up with this gap to the base work as a partition: not fixed to the base (no hangers, no brackets), a stud frame h… |
+| `buildupBrk` | 590 | в | The fixing of the frame of a build-up to its base by the gap between them: the direct hanger up to BUILDUP_FREE_GAP; no gap — the profile l… |
+| `buildupStud` | 606 | э | The stud profile of a build-up that works as a partition, when its type asks for the ceiling profile (ПП 60/27 cannot stand without hangers… (shell 1) |
+| `buildupSideOf` | 627 | — | One side of a composite wall read from the layers of that side, ordered from the face of the wall to the base: the boards, the frame, the g… |
+| `wallBaseOf` | 669 | э | The base («основа») of a wall type of layers or of the constructor: its masonry / concrete layers (shell 1) |
+| `buildupOf` | 691 | э | A composite wall type read from its layers: a base of masonry / concrete and a build-up («нарост») on a frame on the side А, the side Б or… (shell 1) |
+| `buildupSide` | 709 | — | The layers of one build-up of the given full thickness, from the face of the wall to the base: `n` boards, the frame, the gap that is left… |
+| `setBuildup` | 743 | э | Sets, changes or removes the build-up of a side of a wall type in place: the base and the other side stay (shell 1) |
+| `knaufToCustom` | 760 | э | A custom type from a Knauf system type (to continue editing it freely) (shell 1) |
+| `coreOf` | 780 | э | (electrical 1, plumbing 1) |
+| `isFramedType` | 785 | э | Framed (dry) construction: a Knauf system or a custom type with a frame layer (views 2, plumbing 1) |
+| `isKnauf` | 787 | э | (electrical 5, commands 1, finishes 1, furniture 1, plumbing 1, view2d 1) |
+| `isRC` | 788 | э | (electrical 3, plumbing 2, view3d 1) |
+| `cavityOf` | 789 | э | (commands 1) |
+| `sheetLayers` | 795 | в |  |
+| `docDefaults.wtypes` | 810 | — | → defaultWallTypes |
+| `migrate.step(order 11)` | 812 | — | names by the full thickness (v59.238): the types of an old project whose name was automatic get the new name; the walls do not move |
+| `migrate.step(order 10)` | 826 | — | migration of older projects: every wall has a type and finishes of both sides |
 
-### src/blocks/building/walls/wall-xt.js (535 строк)
+### src/blocks/building/walls/wall-xt.js (531 строк)
 
 XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `XT.wall` | 54 | — |  |
-| `wallCoreSurf` | 522 | — | The 3D surface of the core layer of a wall type (core/surface.js): reinforced concrete — pores and seams of the pour, ceramic and silicate… |
-| `wallCoreCol` | 528 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
+| `wallCoreSurf` | 518 | — | The 3D surface of the core layer of a wall type (core/surface.js): reinforced concrete — pores and seams of the pour, ceramic and silicate… |
+| `wallCoreCol` | 524 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
 
-### src/blocks/building/walls/walls.js (2022 строк)
+### src/blocks/building/walls/walls.js (2137 строк)
 
 Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `rebuildW` | 65 | — |  |
-| `byId` | 78 | э | (electrical 16, shell 8, plumbing 7, views 6, furniture 5, hvac 5, view3d 5, finishes 4, drafting 2, mep 2, commands 1, heating 1, routing 1) |
-| `hosted` | 88 | э | (shell 2, heating 1, hvac 1, io 1) |
-| `JMODES` | 94 | в | wall joins (L / T / X / multi), location line, real profiles, door-opening reinforcement (timber / steel UA / double stud) |
-| `WLOC` | 107 | э | The location line of a wall — the six of Revit (Location Line), Russian names of Revit (shell 2, commands 1) |
-| `WLOC_SHORT` | 116 | э | Short names of the location lines for the narrow places (the bar of the wall command, the prompt) (commands 1) |
-| `RFK` | 124 | э | (shell 1) |
-| `RFLIM` | 130 | э | (shell 1) |
-| `coreRangeT` | 140 | э | The core (the bearing layer, «основа») of a wall type across its thickness, in the frame of the wall (y from the axis, + to the side А) |
-| `locOffT` | 162 | э | (commands 1, shell 1, view3d 1) |
-| `wEndDir` | 182 | — | Direction from the end `end` (0 — a, 1 — b) into the wall: along its axis, the tangent for a curved wall |
-| `wBasis` | 191 | — |  |
-| `lineX` | 197 | э | (commands 1, drafting 1, heating 1) |
-| `joinsAll` | 206 | э | (finishes 2, view2d 1, views 1) |
-| `endCut` | 268 | — |  |
-| `wallPolyLocal` | 362 | — |  |
-| `clipHP` | 385 | — |  |
-| `clipX` | 400 | э | (view3d 1, views 1) |
-| `clipY` | 405 | э | (views 1) |
-| `xRangeAt` | 410 | — |  |
-| `xLineAt` | 417 | — | The x range of an outline `lp` (wall-local) on the line y: where the line crosses its edges; null — it does not |
-| `prismL` | 427 | э | (finishes 1, view3d 1, views 1) |
-| `wallPieces` | 476 | э | (view3d 1, views 1) |
-| `wallInfo` | 490 | э | (finishes 12, plumbing 10, furniture 4, electrical 3, samples 3, commands 2, hvac 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
-| `flipWall` | 528 | — | Flips a wall round its location line, as Revit does: the outer side (А) goes to the other side of the line, the line itself stays |
-| `flipWalls` | 561 | — | Flips the walls of the list (flipWall each) and puts them on their location lines (syncWalls) |
-| `flipSelWalls` | 578 | э | Flips the selected walls round their location lines (flipWalls: Revit — the arrows of a selected wall, the space bar with walls selected),… (shell 3) |
-| `syncWalls` | 588 | э | (shell 5) |
-| `doorMass` | 653 | э | (shell 1) |
-| `rfOf` | 657 | — |  |
-| `rectSub` | 664 | э | rectangle minus holes → list of rectangles (wall-local x/z) (finishes 2, plumbing 2, view3d 1, views 1) |
-| `wallOpeningNiches` | 685 | — | embedded objects that need a niche in a wall: flush panel, concealed bodies of mixers / shower sets |
-| `nicheBands` | 842 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
-| `nicheHoles` | 855 | э | (view3d 1, views 1) |
-| `gklWall` | 864 | э | (shell 2, views 2, plumbing 1) |
-| `profC` | 1384 | — |  |
-| `profU` | 1397 | — |  |
-| `bandXZ` | 1406 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
-| `gklFrame3D` | 1438 | э | The frame of a framed wall with its sheets as a 3D group: studs, tracks, brackets, reinforcement of the door openings, the sheets by the la… (shell 2, views 1) |
-| `gklFaceGroup` | 1725 | в | The sheets of a plasterboard wall on a bare face (no finishing): the outer layer as thin sheets with the texture of its kind (grey / green… |
-| `drawStudsPlan` | 1793 | э | drawBuildupPlan) — they are drawn as soon as the layers are readable, the studs only close up (view2d 1) |
-| `opInfo` | 1911 | э | (hvac 3, finishes 2, furniture 2, shell 2, heating 1, io 1, view2d 1) |
-| `wallNiches` | 1965 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
-| `userNiches` | 1969 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
-| `wallFrame` | 1989 | э | (view3d 1, views 1) |
-| `migrate.step(order 89)` | 2005 | — | the core of a composite wall is its masonry alone (ws2, v59.241): a wall of an older project whose location line was counted by the former… |
-| `migrate.step(order 90)` | 2015 | — | → syncWalls |
-| `afterAdd(order 5)` | 2017 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
+| `rebuildW` | 67 | — |  |
+| `byId` | 80 | э | (electrical 16, shell 8, plumbing 7, views 6, furniture 5, hvac 5, view3d 5, finishes 4, drafting 2, mep 2, commands 1, heating 1, routing 1) |
+| `hosted` | 90 | э | (shell 2, heating 1, hvac 1, io 1) |
+| `JMODES` | 96 | в | wall joins (L / T / X / multi), location line, real profiles, door-opening reinforcement (timber / steel UA / double stud) |
+| `WLOC` | 109 | э | The location line of a wall — the six of Revit (Location Line), Russian names of Revit (shell 2, commands 1) |
+| `WLOC_SHORT` | 118 | э | Short names of the location lines for the narrow places (the bar of the wall command, the prompt) (commands 1) |
+| `RFK` | 126 | э | (shell 1) |
+| `RFLIM` | 132 | э | (shell 1) |
+| `coreRangeT` | 142 | э | The core (the bearing layer, «основа») of a wall type across its thickness, in the frame of the wall (y from the axis, + to the side А) |
+| `locOffT` | 164 | э | (commands 1, shell 1, view3d 1) |
+| `wEndDir` | 184 | — | Direction from the end `end` (0 — a, 1 — b) into the wall: along its axis, the tangent for a curved wall |
+| `wBasis` | 193 | — |  |
+| `lineX` | 199 | э | (commands 1, drafting 1, heating 1) |
+| `joinsAll` | 208 | э | (finishes 2, view2d 1, views 1) |
+| `endCut` | 270 | — |  |
+| `wallPolyLocal` | 364 | — |  |
+| `clipHP` | 387 | — |  |
+| `clipX` | 402 | э | (view3d 1, views 1) |
+| `clipY` | 407 | э | (views 1) |
+| `xRangeAt` | 412 | — |  |
+| `xLineAt` | 419 | — | The x range of an outline `lp` (wall-local) on the line y: where the line crosses its edges; null — it does not |
+| `prismL` | 429 | э | (finishes 1, view3d 1, views 1) |
+| `wallPieces` | 478 | э | (view3d 1, views 1) |
+| `wallInfo` | 492 | э | (finishes 12, plumbing 10, furniture 4, electrical 3, samples 3, commands 2, hvac 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
+| `flipWall` | 530 | — | Flips a wall round its location line, as Revit does: the outer side (А) goes to the other side of the line, the line itself stays |
+| `flipWalls` | 563 | — | Flips the walls of the list (flipWall each) and puts them on their location lines (syncWalls) |
+| `flipSelWalls` | 580 | э | Flips the selected walls round their location lines (flipWalls: Revit — the arrows of a selected wall, the space bar with walls selected),… (shell 3) |
+| `syncWalls` | 590 | э | (shell 5) |
+| `doorMass` | 655 | э | (shell 1) |
+| `rfOf` | 659 | — |  |
+| `rectSub` | 666 | э | rectangle minus holes → list of rectangles (wall-local x/z) (finishes 2, plumbing 2, view3d 1, views 1) |
+| `wallOpeningNiches` | 687 | — | embedded objects that need a niche in a wall: flush panel, concealed bodies of mixers / shower sets |
+| `nicheBands` | 844 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
+| `nicheHoles` | 857 | э | (view3d 1, views 1) |
+| `gklWall` | 866 | э | (shell 2, views 2, plumbing 1) |
+| `frameSwAt` | 1488 | — | The part of a build-up built of another profile than the type asks for (gklWall `free` with `sw`: the frame works as a partition, the ceili… |
+| `profC` | 1494 | — |  |
+| `profU` | 1507 | — |  |
+| `bandXZ` | 1516 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
+| `gklFrame3D` | 1548 | э | The frame of a framed wall with its sheets as a 3D group: studs, tracks, brackets, reinforcement of the door openings, the sheets by the la… (shell 2, views 1) |
+| `gklFaceGroup` | 1839 | в | The sheets of a plasterboard wall on a bare face (no finishing): the outer layer as thin sheets with the texture of its kind (grey / green… |
+| `drawStudsPlan` | 1907 | э | drawBuildupPlan) — they are drawn as soon as the layers are readable, the studs only close up (view2d 1) |
+| `opInfo` | 2026 | э | (hvac 3, finishes 2, furniture 2, shell 2, heating 1, io 1, view2d 1) |
+| `wallNiches` | 2080 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
+| `userNiches` | 2084 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
+| `wallFrame` | 2104 | э | (view3d 1, views 1) |
+| `migrate.step(order 89)` | 2120 | — | the core of a composite wall is its masonry alone (ws2, v59.241): a wall of an older project whose location line was counted by the former… |
+| `migrate.step(order 90)` | 2130 | — | → syncWalls |
+| `afterAdd(order 5)` | 2132 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
 
 ### src/blocks/building/walls/zone-tools.js (300 строк)
 

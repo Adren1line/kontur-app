@@ -43,7 +43,7 @@
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `wall` | shell 18, electrical 14, plumbing 12, finishes 10, furniture 10, views 9, view2d 5, view3d 5, hvac 4, commands 3, drafting 3, network 3, agent 2, io 2, heating 1 |
+| `wall` | shell 19, electrical 14, plumbing 12, finishes 10, furniture 10, views 9, view2d 5, view3d 5, hvac 4, commands 3, drafting 3, network 3, agent 2, io 2, heating 1 |
 | `door` | drafting 9, shell 8, finishes 7, commands 6, io 5, view3d 3, hvac 2, view2d 2, agent 1, furniture 1, heating 1, model 1, network 1, views 1 |
 | `window` | drafting 9, commands 6, shell 6, heating 4, hvac 4, io 3, view2d 3, agent 2, view3d 2, finishes 1, model 1, network 1, views 1 |
 | `opening` | hvac 3, io 2, agent 1, finishes 1, network 1 |
@@ -66,7 +66,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (262 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (166 из 428) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (265 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (166 из 431) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -280,7 +280,10 @@
 | `wallPassCuts` | `src/blocks/building/walls/wall-passes.js` | finishes (1), views (1) |
 | `wallPasses` | `src/blocks/building/walls/wall-passes.js` | — |
 | `wallPassGeom` | `src/blocks/building/walls/wall-passes.js` | hvac (1) |
+| `BUILDUP_FREE_GAP` | `src/blocks/building/walls/wall-types.js` | — |
+| `buildupFree` | `src/blocks/building/walls/wall-types.js` | — |
 | `buildupOf` | `src/blocks/building/walls/wall-types.js` | shell (1) |
+| `buildupStud` | `src/blocks/building/walls/wall-types.js` | shell (1) |
 | `cavityOf` | `src/blocks/building/walls/wall-types.js` | commands (1) |
 | `computeType` | `src/blocks/building/walls/wall-types.js` | samples (4), io (3), shell (3), agent (2), hvac (2), plumbing (2), view3d (2), views (2), commands (1), electrical (1), finishes (1), heating (1), network (1), view2d (1) |
 | `coreOf` | `src/blocks/building/walls/wall-types.js` | electrical (1), plumbing (1) |
@@ -383,7 +386,7 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/building/build-catalog.js` | 363 | Catalogue for custom wall and lining types («Конструктор»): sheet boards, frame profiles, insulation, and the project library of the user's own materials / boa… |
-| `src/blocks/building/checks-building.js` | 301 | Checks of the building block (docs/validation.js runs them): niches deeper than the wall, wall height and brackets, sheet joints, door leaves, openings in load… |
+| `src/blocks/building/checks-building.js` | 332 | Checks of the building block (docs/validation.js runs them): niches deeper than the wall, wall height and brackets, sheet joints, door leaves, openings in load… |
 | `src/blocks/building/doc-api.js` | 35 | Writes into the keys of the document S that the block `building` owns (S.wtypes, S.curWt, S.ceil, S.x.screed, S.x.wbtn), as functions: other blocks call these… |
 | `src/blocks/building/openings/curtain-walls.js` | 878 | Aluminium glazing (витражи): stick curtain walls (стоечно-ригельные: стойки, ригели, прижимная планка, декоративная крышка) and frame systems (рамные витражи,… |
 | `src/blocks/building/openings/door-drawings.js` | 2885 | Drawing set (A3) of a door, like the one of case furniture: general view with the plan section, the leaf with its filling and every milling on its edges, the f… |
@@ -414,7 +417,7 @@
 | `src/blocks/building/slabs/slab-xt.js` | 141 | XT.slab — the element type «slab» (floor slab, ceiling slab) in the registry of element types: plan primitives, snap points, grips, mapping (move / rotate / mi… |
 | `src/blocks/building/sound-checks.js` | 43 | Checks of the soundproofing systems (sound-systems.js): sockets and switches in a soundproofed wall, pipes through it, the space of an acoustic ceiling |
 | `src/blocks/building/sound-systems.js` | 164 | Soundproofing systems of the manufacturer (task 14 of the roadmap) as DATA over the existing machinery: wall systems are templates of the wall-type constructor… |
-| `src/blocks/building/spec-building.js` | 537 | Specification sections of the building block: the walls (types, GKL / Knauf layout, masonry, finishes, rounded corners), the openings (door and window buckets,… |
+| `src/blocks/building/spec-building.js` | 545 | Specification sections of the building block: the walls (types, GKL / Knauf layout, masonry, finishes, rounded corners), the openings (door and window buckets,… |
 | `src/blocks/building/stairs/stairs.js` | 1935 | Stairs: geometry, solids, treads/finishes, railings on stairs, plan, checks, walls under stairs |
 | `src/blocks/building/structure/gkl-bodies.js` | 435 | Modelled GKL bodies: boxes, suspended fireplaces, niches |
 | `src/blocks/building/structure/reinforcement.js` | 1072 | Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a simple verdict |
@@ -434,12 +437,12 @@
 | `src/blocks/building/walls/wall-niches.js` | 549 | Niches in walls and partitions («Ниша», НИША): a recess pushed into a wall side — like push/pull of the converter: the outline on the face (two points along th… |
 | `src/blocks/building/walls/wall-passes.js` | 683 | Holes that engineering routes make in the walls they pass (a duct, a pipe) |
 | `src/blocks/building/walls/wall-tie.js` | 89 | How a wall meets the slabs |
-| `src/blocks/building/walls/wall-types.js` | 787 | Wall types: Knauf systems and layered walls, materials, finishes |
-| `src/blocks/building/walls/wall-xt.js` | 535 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
-| `src/blocks/building/walls/walls.js` | 2022 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
+| `src/blocks/building/walls/wall-types.js` | 845 | Wall types: Knauf systems and layered walls, materials, finishes |
+| `src/blocks/building/walls/wall-xt.js` | 531 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
+| `src/blocks/building/walls/walls.js` | 2137 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 56 модулей, 31149 строк.
+Итого: 56 модулей, 31357 строк.
 <!-- auto:end -->
 
 ## Инварианты

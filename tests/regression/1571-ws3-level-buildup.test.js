@@ -39,15 +39,16 @@ setTimeout(()=>{try{
  const eb=G.rev.boards.filter(b=>b.kind==='end');ok(eb.length===1&&eb[0].x0>5900,'end boards '+JSON.stringify(eb));
  // 3D каркаса: в группе есть тело штукатурки, группа собирается
  const g3=gklFrame3D(w,0);ok(g3,'frame 3D');
- // большой зазор: 20…300 мм — прямые, директоры, удлинённые по месту
+ // большой зазор: 20…300 мм — прямые подвесы до зазора 120 мм, дальше каркас к основе не крепится (ws4; директоров и удлинённых нет)
  const w2=addEnt({type:'wall',a:P(0,3000),b:P(6000,3000),th:300,h:2700,z:0,wt:t.id,layer:'Стены',loc:'fa'});
  syncWalls();setTaper(w2,'a',0,20);setTaper(w2,'a',1,300);documentState.docVer++;
  const G2=gklWall(w2),kinds=new Set(G2.brackets.map(b=>b.kind));
- ok(kinds.has('direct')&&kinds.has('director')&&kinds.has('long'),'kinds by the gap '+[...kinds]);
- for(const b of G2.brackets){const g=Math.abs(b.yb-b.ya);ok(b.kind===buildupBrk(g)&&g<=BRK[b.kind].maxGap+0.01,'kind fits the gap '+b.kind+' '+g)}
- const xk=k=>G2.brackets.filter(b=>b.kind===k).map(b=>b.x);
- ok(Math.max(...xk('direct'))<Math.min(...xk('director'))&&Math.max(...xk('director'))<Math.min(...xk('long')),'kinds follow the gap along the wall');
- ok(G2.brkInfo.length===3&&G2.brkInfo.reduce((a,b)=>a+b.count,0)===G2.brackets.length,'brkInfo by kinds');
+ ok(kinds.size===1&&kinds.has('direct'),'direct hangers only '+[...kinds]);
+ for(const b of G2.brackets){const g=Math.abs(b.yb-b.ya);ok(b.kind===buildupBrk(g)&&g<=120.01,'kind fits the gap '+b.kind+' '+g)}
+ // граница «на подвесах / как перегородка» — где зазор за каркасом 120 мм: нарост 39,5 + 120 = 159,5 мм
+ const xf=6000*(159.5-20)/280;
+ ok(G2.lev.length===3&&G2.lev[2].free&&near(G2.lev[2].x0,xf)&&Math.max(...G2.brackets.map(b=>b.x))<xf,'no hangers past the border '+xf);
+ ok(G2.brkInfo.length===1&&G2.brkInfo[0].count===G2.brackets.length,'brkInfo: one kind');
  // профиль ПС 50: каркас встаёт позже (62,5 мм), штукатурка до 62,5 мм — замечание (Ротбанд: 5–50, локально до 100)
  const t5=mkT('wt_ws3s','ps50');
  const w5=addEnt({type:'wall',a:P(0,6000),b:P(6000,6000),th:300,h:2700,z:0,wt:t5.id,layer:'Стены',loc:'fa'});

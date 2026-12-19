@@ -1147,6 +1147,11 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.244 — нарост как перегородка
+
+- ws4: `BUILDUP_FREE_GAP` = 120 (правило владельца), `buildupFree`, `buildupStud` (по `PROFS.maxH`, `frameMaxH`), `buildupBrk` → `direct | none`, `levelZones` — три участка, `G.free`; тесты 1576–1585, обновлены 1520, 1521, 1523, 1525, 1571, 1572, 1575. Эталоны без изменений.
+- Под вопросом: предел высоты свободного каркаса взят из перегородок (источник для облицовки С 625 не найден); второй контур профилей у проёмов остаётся на основе.
+
 ## v59.243 — стены, этап 3
 
 - ws3: `w.tp = { c, a, b }`, `building/walls/wall-taper.js` (`taperXf`, `levelZones`), `opInfo(o).rect` — трапеция в клине; тесты 1570–1575; база знаний «10 Производители/Knauf/Выравнивание стен — штукатурка и каркас (ws3).md».

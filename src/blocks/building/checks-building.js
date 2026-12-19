@@ -21,7 +21,7 @@ import { hostPt, isCons, loadCheck, tubeSec } from './structure/reinforcement.js
 import { hatchIssues } from './structure/revision-hatches.js';
 import { structClashIssues } from './structure/struct-clash.js';
 import { ARC_BUILDUP_NO, LEVEL_PLASTER, levelPlaster } from './walls/wall-taper.js';
-import { buildupOf, cavityOf, computeType, isFramedType, isRC, typeOf } from './walls/wall-types.js';
+import { BUILDUP_FREE_GAP, buildupOf, cavityOf, computeType, isFramedType, isRC, typeOf } from './walls/wall-types.js';
 import { RFK, byId, gklWall, opInfo, wallNiches } from './walls/walls.js';
 
 /** Names of the opening types for the messages. */
@@ -190,6 +190,37 @@ checkRule('wall', {
         );
     }
     const G = gklWall(e);
+    // a build-up whose gap to the base is larger than BUILDUP_FREE_GAP (ws4, rule of the owner): the frame is not
+    // fixed to the base and works as a partition; a ceiling profile is replaced by a stud one there
+    if (G)
+      for (const z of G.free || []) {
+        const sdN = z.side > 0 ? 'А' : 'Б';
+        const at = add(e.a, mul(sub(e.b, e.a), (z.x0 + z.x1) / 2 / Math.max(1, dist(e.a, e.b))));
+        const r1 = v => fmt(Math.round(v * 10) / 10),
+          r0 = v => fmt(Math.round(v));
+        const gp = z.gap1 - z.gap0 >= 0.5 ? `${r1(z.gap0)}…${r1(z.gap1)}` : r1(z.gap0);
+        const where = z.whole ? '' : ` на участке ${r0(z.x0)}…${r0(z.x1)} мм от начала стены`;
+        add_(
+          e,
+          'info',
+          `Нарост стороны ${sdN}${where}: зазор до основы ${gp} мм больше ${BUILDUP_FREE_GAP} мм — каркас не крепится к основе и работает как перегородка (направляющие — к полу и потолку, крайние стойки — к примыкающим стенам).`,
+          at
+        );
+        if (z.sw)
+          add_(
+            e,
+            'warn',
+            `Нарост стороны ${sdN}${where}: профиль «${z.sw.from.n}» без подвесов к основе не стоит — участок собран из стоечного профиля ${z.studName} и направляющих ${z.trackName} (по высоте стены ${fmt(e.h)} мм; держит до ${fmt(z.sw.maxH)} мм, ориентир.). Выберите в типе стены стоечный профиль.`,
+            at
+          );
+        if (z.sw ? !z.sw.ok : !z.c.free && z.maxH && e.h > z.maxH)
+          add_(
+            e,
+            'bad',
+            `Нарост стороны ${sdN}${where}: каркас без крепления к основе из ${z.studName || G.studName} держит высоту до ${fmt(z.maxH)} мм (ориентир.), стена — ${fmt(e.h)} мм. Возьмите профиль большего сечения или уменьшите шаг стоек.`,
+            at
+          );
+      }
     if (G)
       for (const b of G.brkInfo || [])
         if (b.maxGap && b.gap > b.maxGap + 0.5)

@@ -370,34 +370,33 @@ XT.wall = {
           );
       if (G.hasFrame) {
         // bars of standard lengths (profile-stock.js): «шт × длина», the metres are for reference; a taller wall is spliced with a connector
-        put(
-          S_,
-          'ps' + G.studName + G.psStock,
-          {
-            name: `Профиль ${G.studName}, L=${G.psStock} (справочно ${G.psPlan.metres.toFixed(1).replace('.', ',')} п. м)`,
-            u: 'шт'
-          },
-          r => {
-            r.q += G.psCount;
-            r.ids.push(e.id);
-          }
-        );
-        put(
-          S_,
-          'pn' + G.trackName + G.pnStock,
-          {
-            name: `Профиль ${G.trackName}, L=${G.pnStock} (справочно ${G.pnPlan.metres.toFixed(1).replace('.', ',')} п. м)`,
-            u: 'шт'
-          },
-          r => {
-            r.q += G.pnCount;
-            r.ids.push(e.id);
-          }
-        );
-        for (const [pl, nm] of [
-          [G.psPlan, G.studName],
-          [G.pnPlan, G.trackName]
-        ])
+        // the bars: of the profile of the type, and of every part of a build-up built of another profile (gklWall
+        // `free` with `sw`: the frame works as a partition, ws4)
+        const bars = [
+          [G.psPlan, G.studName, 'ps'],
+          [G.pnPlan, G.trackName, 'pn'],
+          ...(G.free || [])
+            .filter(z => z.sw)
+            .flatMap(z => [
+              [z.psPlan, z.studName, 'ps'],
+              [z.pnPlan, z.trackName, 'pn']
+            ])
+        ];
+        for (const [pl, nm, k] of bars)
+          if (pl.n)
+            put(
+              S_,
+              k + nm + pl.stock,
+              {
+                name: `Профиль ${nm}, L=${pl.stock} (справочно ${pl.metres.toFixed(1).replace('.', ',')} п. м)`,
+                u: 'шт'
+              },
+              r => {
+                r.q += pl.n;
+                r.ids.push(e.id);
+              }
+            );
+        for (const [pl, nm] of bars)
           if (pl.spl)
             put(
               S_,
@@ -411,10 +410,7 @@ XT.wall = {
                 r.ids.push(e.id);
               }
             );
-        for (const [pl, nm, k] of [
-          [G.psPlan, G.studName, 'ps'],
-          [G.pnPlan, G.trackName, 'pn']
-        ]) {
+        for (const [pl, nm, k] of bars) {
           const kg = profMass(nm);
           if (kg && pl.n)
             put(

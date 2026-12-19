@@ -184,13 +184,14 @@ export function buildupReveals(B, ops, ends, Hh) {
 
 /**
  * The reveals of a composite wall on the plan: the strip of board that closes the build-up at the jambs of the
- * openings and at the free ends of the wall (the gap of the build-up does not open into the opening).
+ * openings and at the free ends of the wall (the gap of the build-up does not open into the opening). Also the parts
+ * of a levelling build-up: the plaster wedge and the border «on hangers / as a partition» (gklWall `free`).
  * @param {object} w wall
  * @param {object|null} G frame of the wall (gklWall); nothing is drawn without reveals (`G.rev`)
  * @param {{u:{x:number,y:number},n:{x:number,y:number}}} wi wallInfo of the wall
  */
 export function drawBuildupPlan(w, G, wi) {
-  if (!G || (!G.rev && !(G.lev || []).some(z => z.kind === 'plaster'))) return;
+  if (!G || (!G.rev && !(G.lev || []).some(z => z.kind === 'plaster') && !(G.free || []).length)) return;
   const TW = wallTaper(w);
   const P0 = (t, d) => add(add(w.a, mul(wi.u, t)), mul(wi.n, TW ? TW.fy(d, t) : d));
   ctx.save();
@@ -204,6 +205,24 @@ export function drawBuildupPlan(w, G, wi) {
     pathPoly([P0(z.x0, z.yBaseN(z.x0)), P0(z.x1, z.yBaseN(z.x1)), P0(z.x1, z.yN), P0(z.x0, z.yN)]);
     ctx.fill();
     ctx.stroke();
+  }
+  // where the frame stops being hung on the base and goes on as a partition (ws4): a dashed line across the build-up
+  // at the border of the two parts
+  const sideOf = z => G.bu && G.bu.sides.find(s => s.side === z.side);
+  for (const z of G.free || []) {
+    const bs = sideOf(z);
+    if (!bs || z.whole) continue;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(233,171,69,.95)';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([5, 3]);
+    for (const xb of [z.x0, z.x1]) {
+      if (xb < G.fx0 + 1 || xb > G.fx1 - 1) continue;
+      const yb = bs.lev ? bs.lev.yBaseN(xb) : bs.yBase;
+      pathPoly([P0(xb, bs.yBd), P0(xb, yb)], false);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
   for (const b of (G.rev || { boards: [] }).boards) {
     if (b.kind !== 'jamb' && b.kind !== 'end') continue;

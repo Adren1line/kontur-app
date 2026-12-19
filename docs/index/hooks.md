@@ -30,7 +30,7 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 5 | (встроена) | src/blocks/building/walls/walls.js:2017 | building |
+| 5 | (встроена) | src/blocks/building/walls/walls.js:2132 | building |
 | 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:149) | src/blocks/checks/validation.js:158 | checks |
 | 60 | (встроена) | src/blocks/hvac/vent-links.js:447 | hvac |
 | 62 | (встроена) | src/blocks/electrical/level-risers.js:215 | null |
@@ -56,7 +56,7 @@
 | `docDefaults.elec` | defaultElec (src/blocks/routing/engineering-data.js:146) | src/blocks/routing/engineering-data.js:315 | routing |
 | `docDefaults.profiles` | defaultProfiles (src/blocks/building/walls/profiles.js:32) | src/blocks/building/walls/profiles.js:186 | building |
 | `docDefaults.vent` | defaultVent (src/blocks/routing/engineering-data.js:159) | src/blocks/routing/engineering-data.js:316 | routing |
-| `docDefaults.wtypes` | defaultWallTypes (src/blocks/building/walls/wall-types.js:344) | src/blocks/building/walls/wall-types.js:752 | building |
+| `docDefaults.wtypes` | defaultWallTypes (src/blocks/building/walls/wall-types.js:344) | src/blocks/building/walls/wall-types.js:810 | building |
 
 ## uiHooks
 
@@ -171,8 +171,8 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 10 | (встроена) | src/blocks/building/walls/wall-types.js:768 | building |
-| 11 | (встроена) | src/blocks/building/walls/wall-types.js:754 | building |
+| 10 | (встроена) | src/blocks/building/walls/wall-types.js:826 | building |
+| 11 | (встроена) | src/blocks/building/walls/wall-types.js:812 | building |
 | 20 | (встроена) | src/blocks/finishes/moldings.js:997 | finishes |
 | 30 | (встроена) | src/blocks/building/openings/doors.js:533 | building |
 | 31 | (встроена) | src/blocks/building/openings/windows.js:246 | building |
@@ -188,8 +188,8 @@
 | 61 | (встроена) | src/blocks/building/openings/doors.js:536 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:31 | model |
-| 89 | (встроена) | src/blocks/building/walls/walls.js:2005 | building |
-| 90 | syncWalls (src/blocks/building/walls/walls.js:588) | src/blocks/building/walls/walls.js:2015 | building |
+| 89 | (встроена) | src/blocks/building/walls/walls.js:2120 | building |
+| 90 | syncWalls (src/blocks/building/walls/walls.js:590) | src/blocks/building/walls/walls.js:2130 | building |
 | 95 | (встроена) | src/app/migrate.js:52 | model |
 | 96 | (встроена) | src/blocks/electrical/lights.js:81 | electrical |
 
@@ -266,9 +266,9 @@
 | 48 | `fix-ports` |  | src/blocks/plumbing/checks-plumbing.js:244 | plumbing |
 | 49 | `fix-wm-access` |  | src/blocks/plumbing/checks-plumbing.js:308 | plumbing |
 | 50 | `wall` |  | src/blocks/building/checks-building.js:149 | building |
-| 52 | `load` |  | src/blocks/building/checks-building.js:225 | building |
-| 54 | `reinf` |  | src/blocks/building/checks-building.js:242 | building |
-| 56 | `gbody` |  | src/blocks/building/checks-building.js:256 | building |
+| 52 | `load` |  | src/blocks/building/checks-building.js:256 | building |
+| 54 | `reinf` |  | src/blocks/building/checks-building.js:273 | building |
+| 56 | `gbody` |  | src/blocks/building/checks-building.js:287 | building |
 | 57 | `wall-on-wall` |  | src/blocks/building/checks-building.js:132 | building |
 | 60 | `wire-branch` |  | src/blocks/electrical/checks-electrical.js:153 | electrical |
 | 62 | `switches` |  | src/blocks/electrical/checks-electrical.js:167 | electrical |
@@ -280,14 +280,14 @@
 | 73 | `leak-sensors` |  | src/blocks/plumbing/leak-sensors.js:537 | plumbing |
 | 74 | `power-supplies` |  | src/blocks/electrical/checks-electrical.js:171 | electrical |
 | 75 | `led-connected` |  | src/blocks/electrical/checks-electrical.js:172 | electrical |
-| 76 | `struct-clash` |  | src/blocks/building/checks-building.js:273 | building |
+| 76 | `struct-clash` |  | src/blocks/building/checks-building.js:304 | building |
 | 77 | `sound-socket` |  | src/blocks/building/sound-checks.js:19 | building |
 | 78 | `hvac-clash` | да | src/blocks/hvac/checks-hvac.js:17 | hvac |
 | 79 | `assembly` |  | src/blocks/assembly/asm-type.js:408 | assembly |
 | 79 | `sound-ceil` |  | src/blocks/building/sound-checks.js:38 | building |
-| 80 | `hatches` |  | src/blocks/building/checks-building.js:274 | building |
+| 80 | `hatches` |  | src/blocks/building/checks-building.js:305 | building |
 | 81 | `sound-pipe-wall` |  | src/blocks/plumbing/checks-plumbing.js:439 | plumbing |
-| 82 | `slab-passages` |  | src/blocks/building/checks-building.js:275 | building |
+| 82 | `slab-passages` |  | src/blocks/building/checks-building.js:306 | building |
 | 83 | `level-links` |  | src/blocks/building/slabs/level-links.js:389 | building |
 | 84 | `ceiling-lights` |  | src/blocks/electrical/checks-electrical.js:174 | electrical |
 | 85 | `pendant-height` |  | src/blocks/electrical/checks-electrical.js:173 | electrical |
@@ -297,12 +297,12 @@
 | 89 | `trim-recessed` |  | src/blocks/finishes/checks-finishes.js:132 | finishes |
 | 89 | `tv` |  | src/blocks/furniture/checks-furniture.js:11 | furniture |
 | 90 | `kitchen` |  | src/blocks/furniture/checks-furniture.js:19 | furniture |
-| 91 | `opening` |  | src/blocks/building/checks-building.js:278 | building |
+| 91 | `opening` |  | src/blocks/building/checks-building.js:309 | building |
 | 92 | `lcalc` |  | src/blocks/electrical/checks-electrical.js:175 | electrical |
-| 93 | `glass` |  | src/blocks/building/checks-building.js:286 | building |
+| 93 | `glass` |  | src/blocks/building/checks-building.js:317 | building |
 | 94 | `air-conditioners` |  | src/blocks/hvac/checks-hvac.js:25 | hvac |
 | 96 | `hvu-ducts` |  | src/blocks/hvac/checks-hvac.js:32 | hvac |
-| 98 | `stairs` |  | src/blocks/building/checks-building.js:295 | building |
+| 98 | `stairs` |  | src/blocks/building/checks-building.js:326 | building |
 | 110 | `net-coverage` | да | src/blocks/network/checks-network.js:33 | network |
 | 111 | `net-devices` |  | src/blocks/network/checks-network.js:70 | network |
 | 112 | `net-cameras` |  | src/blocks/network/checks-network.js:181 | network |

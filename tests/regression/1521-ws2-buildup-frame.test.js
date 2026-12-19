@@ -65,8 +65,8 @@ setTimeout(()=>{try{
  const tr=G.tracks.filter(x=>x.kind==='trim');
  ok(tr.length===2&&tr.every(x=>x.x0<=ps[0].x0&&x.x1>=ps[0].x1&&x.x1-x.x0<=1300),'trimmers '+JSON.stringify(tr));
  ok(tr.some(x=>Math.abs(x.z-ps[0].z1)<0.1&&x.up)&&tr.some(x=>Math.abs(x.z-ps[0].z0)<0.1&&!x.up),'trimmers above and below');
- // кронштейны — к грани своей основы (y = 0), а не сквозь кладку к дальней грани стены
- ok(G.brackets.length>0&&G.brackets.every(b=>b.yb===0&&b.ya===137.5)&&G.brkInfo[0].gap===137.5&&G.brkInfo[0].kind==='director','brackets to the base '+JSON.stringify(G.brkInfo));
+ // ws4: зазор 137,5 мм больше 120 — каркас к основе не крепится (ни подвесов, ни кронштейнов), работает как перегородка
+ ok(G.brackets.length===0&&G.brkInfo.length===0&&G.free.length===1&&G.free[0].whole&&G.free[0].gap0===137.5&&!G.free[0].sw,'no brackets, the frame is free '+JSON.stringify(G.brkInfo));
  // листы: откосы вошли в раскрой стороны
  const ly=G.sides[0].layers[0];
  ok(G.sides.length===1&&ly.revArea>0&&Math.abs(ly.revArea-G.rev.boards.reduce((a,b)=>a+b.w*b.h,0)/1e6)<1e-9,'reveals in the sheet count '+ly.revArea);
@@ -81,7 +81,8 @@ setTimeout(()=>{try{
  ok(G2.rev.boards.filter(b=>b.side===-1&&b.op===d.id).length===3&&G2.rev.boards.filter(b=>b.side===1&&b.op===d.id).length===3,'reveals of both sides');
  const sB=G2.bu.sides.find(x=>x.side===-1);
  ok(Math.abs(sB.gap-37.5)<1e-6&&!sB.base,'the gap of 37,5 mm holds no second contour');
- ok(G2.brackets.some(b=>b.yb===sB.yBase)&&G2.brackets.some(b=>b.yb===G2.bu.sides.find(x=>x.side===1).yBase),'brackets of both sides go to their faces of the base');
+ // кронштейны — к грани своей основы, а не сквозь кладку: сторона Б (зазор 37,5) — на подвесах, сторона А (137,5) — без крепления
+ ok(G2.brackets.length>0&&G2.brackets.every(b=>b.yb===sB.yBase&&b.kind==='direct')&&G2.free.length===1&&G2.free[0].side===1,'hangers of the side Б go to its face of the base, the side А is free');
  // перегородка Кнауф рядом — прежний каркас: без откосов, стойки у двери на кромке проёма
  const wk=addEnt({type:'wall',a:P(0,5000),b:P(4000,5000),th:100,h:2700,z:0,wt:'wt_c111',layer:'Стены'});
  addEnt({type:'door',host:wk.id,t:2000,w:900,h:2100,layer:'Двери'});

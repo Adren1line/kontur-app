@@ -38,17 +38,19 @@ setTimeout(()=>{try{
  // хлысты стоек посчитаны вместе со вторым контуром
  ok(G.psPlan.metres*1000>=G.studs.reduce((a,s)=>a+s.z1-s.z0,0)+G.rev.studs.reduce((a,s)=>a+s.z1-s.z0,0)-1,'bars hold the second contour');
  // крепление к основе, крепёж, утеплитель в каркасе
- ok(row(R,/^Кронштейн-директор/)&&row(R,/^Анкер-клин/)&&row(R,/^Шуруп LN 9/),'brackets and their fixings');
+ // ws4: зазор 137,5 мм — каркас как перегородка: ни кронштейнов, ни их крепежа; крепёж к полу / потолку / стенам — строки перегородок
+ ok(!row(R,/Кронштейн|^Подвес/)&&!row(R,/^Анкер-клин/)&&!row(R,/^Шуруп LN 9/),'no brackets and no fixings of them');
  ok(row(R,/^Шуруп TN 25/)&&row(R,/^Дюбель-гвоздь 6×40/)&&row(R,/^Лента уплотнительная$/),'screws, dowels, tape');
  const ins=row(R,/^Минвата акустическая 37 кг\/м³, 50 мм/);ok(ins&&near(ins.q,A),'insulation in the frame '+(ins&&ins.q));
  // без утеплителя — строки нет
  t.layers[1].ins='none';tcache.delete(t.id);documentState.docVer++;R=rows();
  ok(!row(R,/^Минвата акустическая/),'no insulation row');
- // проверки — существующие для ГКЛ: зазор больше допустимого для кронштейна (директор — до 200 мм)
- ok(!validate().some(i=>/зазор/i.test(i.msg)&&/кронштейн|подвес/i.test(i.msg)),'the gap of 137,5 mm fits the bracket');
+ // проверки: прежнего «зазор больше, чем допускает кронштейн» у нароста нет — вместо него сведение «работает как перегородка»
+ ok(!validate().some(i=>/больше, чем допускает/i.test(i.msg)),'no bracket-gap remark for a build-up');
  const fr=t.layers.find(l=>l.k==='frame');fr.brk='direct';tcache.delete(t.id);documentState.docVer++;
+ ok(!validate().some(i=>/больше, чем допускает/i.test(i.msg))&&gklWall(w).brackets.length===0,'a bracket written in the layer does not hang a frame with a gap over 120 mm');
  const is=validate().filter(i=>/137|зазор/i.test(i.msg));
- ok(is.length>0,'the existing check of the bracket gap fires: '+validate().map(i=>i.msg).join(' | '));
+ ok(is.length===1&&is[0].lvl==='info'&&/зазор до основы 137[.,]5 мм больше 120 мм — каркас не крепится к основе и работает как перегородка/.test(is[0].msg),'the remark «as a partition»: '+validate().map(i=>i.msg).join(' | '));
  console.log(is.map(i=>i.msg).join('\n'));
  // перегородка Кнауф: новых строк нет
  S.ents.length=0;documentState.docVer++;

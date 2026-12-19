@@ -216,8 +216,10 @@
         return [...names];
       });
       console.log(parts.join(' | '));
-      for (const re of [/^Газобетон D500/, /^Минвата/, /^Листы А1/, /^Стойки ПС 50\/50$/, /^Направляющие ПН 50\/40$/, /^Откос нароста/, /обрамление откоса на основе/, /Кронштейн-директор/])
+      for (const re of [/^Газобетон D500/, /^Минвата/, /^Листы А1/, /^Стойки ПС 50\/50$/, /^Направляющие ПН 50\/40$/, /^Откос нароста/, /обрамление откоса на основе/])
         ok(parts.some(p => re.test(p)), 'layer / part of the layered model: ' + re + ' in ' + parts.join(' | '));
+      // ws4: the gap of 137.5 mm is over 120 mm — the frame is not fixed to the base (no hangers, no brackets)
+      ok(!parts.some(p => /Подвес|Кронштейн|Анкер кронштейна/.test(p)), 'no brackets to the base: ' + parts.join(' | '));
       const rl = await rays('lay', ACROSS);
       console.log('layers', JSON.stringify(rl.map(r => [r.n, r.parts])));
       ok(rl[0].n === 0 && rl[1].n === 0, 'every layer is cut by the door and the window: ' + JSON.stringify(rl.slice(0, 2)));
@@ -350,7 +352,7 @@
       }));
       console.log(JSON.stringify(f0).slice(0, 300));
       ok(f0.th === '200' && f0.p === 'ps50' && f0.n === '1' && f0.base === 'Газобетон D500' && f0.bth === '200' && !f0.bOn, 'the form shows the type: ' + JSON.stringify(f0).slice(0, 200));
-      ok(/Зазор до основы 137[.,]5 мм/.test(f0.hint) && /Кронштейн-директор/.test(f0.hint), 'the gap and the bracket are shown: ' + f0.hint.slice(-200));
+      ok(/Зазор до основы 137[.,]5 мм · каркас не крепится к основе, работает как перегородка/.test(f0.hint) && !/Кронштейн/.test(f0.hint), 'the gap and «as a partition» are shown (ws4): ' + f0.hint.slice(-200));
       const setF = async (sel, v) => {
         await pg.evaluate(
           ({ sel, v }) => {

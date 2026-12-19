@@ -457,8 +457,16 @@ function customSpec(e, ty, ct, A, put, kn, mas) {
     if (l.frame) {
       const p = l.prof,
         stud = l.step || 600;
-      row(kn, 'cfs' + p.n, `${p.n.split(' + ')[0]} — стойки (шаг ${stud})`, 'м', (A * 1000) / stud);
-      row(kn, 'cft' + p.track, `${p.track} — направляющие / обвязка`, 'м', A * 0.7);
+      // a build-up that works as a partition (ws4: the gap to the base is larger than BUILDUP_FREE_GAP) and whose type
+      // asks for the ceiling profile: that part of the side is of the stud profile picked by gklWall (`free`, `sw`)
+      const sw = sd ? ((gklWall(e) || {}).free || []).find(z => z.side === sd && z.sw) : null;
+      const Af = !sw ? 0 : LV && LV.lev(sd) ? A0 * LV.fracFree(sd) : A;
+      row(kn, 'cfs' + p.n, `${p.n.split(' + ')[0]} — стойки (шаг ${stud})`, 'м', ((A - Af) * 1000) / stud);
+      row(kn, 'cft' + p.track, `${p.track} — направляющие / обвязка`, 'м', (A - Af) * 0.7);
+      if (sw) {
+        row(kn, 'cfs' + sw.sw.p.n, `${sw.studName} — стойки (шаг ${stud})`, 'м', (Af * 1000) / stud);
+        row(kn, 'cft' + sw.trackName, `${sw.trackName} — направляющие / обвязка`, 'м', Af * 0.7);
+      }
       if (LV && sd && LV.lev(sd)) {
         // the brackets of a levelled side: by the kinds really picked at the fixing points (gklWall brkInfo)
         for (const b of (gklWall(e) || { brkInfo: [] }).brkInfo) {

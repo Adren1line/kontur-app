@@ -1,6 +1,6 @@
 // ws3 in a real browser (playwright): wedge walls and the levelling build-up. A wall whose build-up goes from 20 to 100 mm
 // (the range of the owner): plaster where the frame does not fit, the frame on direct hangers further on; 20…300 mm — direct
-// hangers, directors, long brackets by the gap; a wedge wall of layers with a door, a corner and a T joint on its inclined
+// hangers up to the gap of 120 mm, a stud frame not fixed to the base further on (ws4); a wedge wall of layers with a door, a corner and a T joint on its inclined
 // face; the corner of two composite walls. Rays of three.js across the levelled wall: plaster on the base and no sheets in
 // the plaster part, sheets and no plaster in the frame part. Pictures scratchpad/ws3/ws3-*.png (plan, 3D, the X-ray of the
 // frame, the layered model); no page errors.
@@ -83,7 +83,7 @@
         // 1) 20…100 мм (the range of the owner), a window in the part with the frame, a door in the plaster part
         const w1 = wall(P(0, 0), P(6000, 0), tl, { loc: 'fa', tp: { a: [20, 100] } });
         K.addEnt({ type: 'window', host: w1.id, t: 4300, w: 1200, h: 1400, sill: 900, layer: 'Окна' });
-        // 2) 20…300 мм: direct hangers, directors, long brackets
+        // 2) 20…300 мм: direct hangers, then the frame works as a partition (ws4)
         const w2 = wall(P(0, 2500), P(6000, 2500), tl, { loc: 'fa', tp: { a: [20, 300] } });
         // 3) a wedge wall of layers 0…+150 with a door, a corner and a T joint on its inclined face
         const w3 = wall(P(0, -3000), P(4000, -3000), lay, { loc: 'fa', tp: { c: [0, 150] } });
@@ -248,7 +248,7 @@
       await shot3('ws3-layers-20-100');
       parts = await layers([W[1]], true);
       console.log('parts 20…300: ' + JSON.stringify(parts.filter(p => /Подвес|Кронштейн/.test(p))));
-      ok(parts.some(p => /^Подвес прямой/.test(p)) && parts.some(p => /директор/.test(p)) && parts.some(p => /удлин/.test(p)), '20…300: three kinds of brackets');
+      ok(parts.some(p => /^Подвес прямой/.test(p)) && !parts.some(p => /директор|удлин/i.test(p)), '20…300: direct hangers only (ws4: no directors, no long brackets)');
       await cam(3000, 2500, 1300, 7500, 0.5, 0.35);
       await shot3('ws3-xray-20-300');
       await cam(3000, 2500, 2700, 5200, 0.01, 1.45);

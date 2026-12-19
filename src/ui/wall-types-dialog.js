@@ -16,6 +16,7 @@ import {
   WALL_PRESETS,
   boardsAll,
   buildupOf,
+  buildupStud,
   computeType,
   curWtSet,
   findOrMakeType,
@@ -561,6 +562,28 @@ function ctLayerColor(l) {
 /** The build-up a side gets when it is switched on in the form (the example of the owner: 200 mm of plasterboard on ПС 50). */
 const BU_DEF = () => ({ th: 200, n: 1, b: 'gkl125', p: 'ps50', step: 600, ins: 'none' });
 /**
+ * What the hint of a build-up that works as a partition says about its profile: a ceiling profile (ПП 60/27) cannot
+ * stand without hangers, the frame is built of the stud profile picked by the height of the wall (buildupStud) —
+ * for the tallest wall of this type in the project; without walls the profile is not known yet.
+ * @param {object} t wall type
+ * @param {object} s build-up of a side (buildupOf(t).a / .b)
+ * @returns {string} text to add to the hint ('' — the profile of the type is a stud one)
+ */
+function buFreeProf(t, s) {
+  const p = profsAll()[s.p];
+  if (!p || p.kind !== 'furring') return '';
+  const H = Math.max(0, ...query('wall', e => e.wt === t.id).map(e => +e.h || 0));
+  const head = ` · «${p.n.split(' + ')[0]}» без подвесов не стоит — каркас собирается из стоечного профиля`;
+  if (!H) return head + ' (ПС / ПН подбирается по высоте стены)';
+  const q = buildupStud(H, s.step, s.n, p.depth + s.gap);
+  if (!q) return head;
+  return (
+    head +
+    ` ${q.p.n.split(' + ')[0]} и направляющих ${q.p.track} (по высоте стены ${fmt(H)} мм` +
+    (q.ok ? ')' : `; держит только до ${fmt(q.maxH)} мм)`)
+  );
+}
+/**
  * The form «Основа и нарост на каркасе» of the constructor (ws2: a composite wall is configured without assembling
  * the layers by hand): the material and the thickness of the base, and for either side of it — a build-up of a given
  * full thickness: the profile, the pitch of the studs, the number and the kind of the sheets, the insulation. The gap
@@ -656,7 +679,9 @@ function buHTML(t) {
         )
       ) +
       wide(
-        `Зазор до основы ${fmt(s.gap)} мм · крепление к основе: ${esc(K.n)}${s.gap > (K.maxGap || Infinity) ? ' — зазор больше допустимого' : ''}`
+        s.free
+          ? `Зазор до основы ${fmt(s.gap)} мм · каркас не крепится к основе, работает как перегородка${esc(buFreeProf(t, s))}`
+          : `Зазор до основы ${fmt(s.gap)} мм · крепление к основе: ${esc(K.n)}${s.gap > (K.maxGap || Infinity) ? ' — зазор больше допустимого' : ''}`
       );
   }
   return h + '</div>';

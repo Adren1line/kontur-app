@@ -464,6 +464,15 @@ function customLayers(t) {
   const layers = [];
   let mass = 0;
   const frames = [];
+  // a composite wall (ws4): the frame of a build-up whose gap to the base is larger than BUILDUP_FREE_GAP is not
+  // fixed to the base — it works as a partition (no brackets, the height limit of a free frame)
+  const bu = buildupOf(t),
+    nL = (t.layers || []).length;
+  const freeAt = new Map();
+  if (bu) {
+    if (bu.a && bu.a.free) freeAt.set(bu.a.fi, bu.a);
+    if (bu.b && bu.b.free) freeAt.set(nL - 1 - bu.b.fi, bu.b);
+  }
   for (const L of t.layers || []) {
     if (L.k === 'board') {
       const b = B[L.b] || B.gkl125;
@@ -474,6 +483,8 @@ function customLayers(t) {
       const ins = IN[L.ins] && L.ins !== 'none' ? IN[L.ins] : null;
       const d = p.depth;
       const iTh = ins ? Math.min(d, +L.insTh || d) : 0;
+      const free = freeAt.get(layers.length);
+      const brk = L.brk || (p.kind === 'furring' || L.fix === 'brackets' ? (p.vib ? 'vibro' : 'direct') : 'none');
       layers.push({
         m: `Каркас ${p.n}${ins ? ' + ' + ins.n.toLowerCase() : ''}`,
         th: d,
@@ -481,10 +492,13 @@ function customLayers(t) {
         frame: true,
         prof: p,
         step: +L.step || 600,
-        fix: L.fix || (p.kind === 'furring' ? 'brackets' : 'free'),
+        fix: free ? 'free' : L.fix || (p.kind === 'furring' ? 'brackets' : 'free'),
         bstep: +L.bstep || 800,
         // brackets / direct hangers to the base wall: kind, vertical step, every n-th stud
-        brk: L.brk || (p.kind === 'furring' || L.fix === 'brackets' ? (p.vib ? 'vibro' : 'direct') : 'none'),
+        brk: free ? 'none' : brk,
+        // a build-up that works as a partition: `free` — its gap to the base in the type, mm; `brkHang` — the hanger
+        // of the places where the gap of a levelling build-up gets small enough to hang the frame (gklWall)
+        ...(free ? { free: free.gap, brkHang: brk === 'vibro' ? 'vibro' : 'direct' } : {}),
         bz: +L.bz || +L.bstep || 1000,
         bn: Math.max(1, +L.bn || 1),
         ins,
@@ -553,15 +567,51 @@ const boardWord = b =>
         .split(/[\s(]/)[0])) ||
   'на каркасе';
 /**
- * The bracket of a build-up by the gap between its frame and the base: the first of BRK (build-catalog.js) whose
- * `maxGap` holds the gap; no gap — the frame stands free.
+ * The largest gap between the frame of a build-up and its base at which the frame is still fixed to the base, mm.
+ * Rule of the owner (2026-12-19, «База знаний Контур/00 Правила владельца/Стены как в Revit и названия по толщине —
+ * правило владельца.md»): «Если зазор выше 120 мм, мы уже не крепим к стене, там дальше уже работает как
+ * перегородка и связки — стены, пол и потолок — достаточно».
+ */
+export const BUILDUP_FREE_GAP = 120;
+/**
+ * Does the frame of a build-up with this gap to the base work as a partition: not fixed to the base (no hangers, no
+ * brackets), a stud frame held by the floor, the ceiling and the adjoining walls.
+ * @param {number} gap mm, from the frame to the base
+ * @returns {boolean}
+ */
+export const buildupFree = gap => gap > BUILDUP_FREE_GAP + 0.05;
+/**
+ * The fixing of the frame of a build-up to its base by the gap between them: the direct hanger up to
+ * BUILDUP_FREE_GAP; no gap — the profile lies on the base; a larger gap — nothing either: the frame works as a
+ * partition (buildupFree).
  * @param {number} gap mm
- * @returns {string} key of BRK
+ * @returns {string} key of BRK: 'direct' | 'none'
  */
 export function buildupBrk(gap) {
-  if (!(gap > 0)) return 'none';
-  for (const k of ['direct', 'director', 'long']) if (gap <= BRK[k].maxGap) return k;
-  return 'long';
+  if (!(gap > 0) || buildupFree(gap)) return 'none';
+  return 'direct';
+}
+/**
+ * The stud profile of a build-up that works as a partition, when its type asks for the ceiling profile (ПП 60/27
+ * cannot stand without hangers): the shallowest ПС of the catalogue whose height limit — the one of the framed
+ * partitions (frameMaxH: PROFS.maxH corrected for the pitch and the boards) — holds the height of the wall and that
+ * fits between the boards and the base.
+ * @param {number} H height of the wall, mm
+ * @param {number} step pitch of the studs, mm
+ * @param {number} n boards of the build-up
+ * @param {number} room mm between the back of the boards and the base (Infinity — any depth fits)
+ * @returns {{id:string,p:object,maxH:number,ok:boolean}|null} ok false — no profile that fits holds the height (the
+ *   deepest that fits is given); null — nothing fits
+ */
+export function buildupStud(H, step, n, room = Infinity) {
+  const fit = Object.entries(profsAll())
+    .filter(([id, p]) => p.kind === 'stud' && !/^ua/.test(id) && p.depth <= room + 0.05)
+    .map(([id, p]) => ({ id, p, maxH: frameMaxH(p, step, n, 1) }))
+    .filter(q => q.maxH != null)
+    .sort((a, b) => a.p.depth - b.p.depth);
+  if (!fit.length) return null;
+  const q = fit.find(x => x.maxH >= H) || fit[fit.length - 1];
+  return { ...q, ok: q.maxH >= H };
 }
 /**
  * One side of a composite wall read from the layers of that side, ordered from the face of the wall to the base:
@@ -570,7 +620,9 @@ export function buildupBrk(gap) {
  * @returns {{th:number,n:number,b:string,p:string,step:number,ins:string,insTh:number,gap:number,brk:string,bz:number,bn:number,word:string,simple:boolean}|null}
  *   th — the full thickness of the build-up, n — the number of boards, b / p / ins — keys of the catalogue, gap — the
  *   distance from the frame to the base, simple — the side is exactly «boards, frame, gap» (the form of the
- *   constructor can rebuild it); null — no frame on this side (no build-up)
+ *   constructor can rebuild it); free — the gap is larger than BUILDUP_FREE_GAP: the frame is not fixed to the base
+ *   and works as a partition (`brk` is 'none' whatever the layer says); fi — the index of the frame in `ls`;
+ *   null — no frame on this side (no build-up)
  */
 function buildupSideOf(ls) {
   const fi = ls.findIndex(l => l.k === 'frame');
@@ -587,7 +639,10 @@ function buildupSideOf(ls) {
   const thOf = l => (l.k === 'board' ? bth(l) : l.k === 'frame' ? (PR[l.p] || PR.ps75).depth : +l.th || 0);
   const gap = rest.reduce((a, l) => a + thOf(l), 0);
   const b0 = bds.find(l => l.k === 'board');
+  const free = buildupFree(gap);
   return {
+    fi,
+    free,
     th: Math.round(ls.reduce((a, l) => a + thOf(l), 0) * 10) / 10,
     n: bds.filter(l => l.k === 'board').length,
     b: b0 ? b0.b : 'gkl125',
@@ -596,7 +651,9 @@ function buildupSideOf(ls) {
     ins: f.ins || 'none',
     insTh: +f.insTh || 0,
     gap: Math.round(gap * 10) / 10,
-    brk: f.brk || (p.kind === 'furring' || f.fix === 'brackets' ? (p.vib ? 'vibro' : 'direct') : 'none'),
+    brk: free
+      ? 'none'
+      : f.brk || (p.kind === 'furring' || f.fix === 'brackets' ? (p.vib ? 'vibro' : 'direct') : 'none'),
     bz: +f.bz || +f.bstep || 1000,
     bn: Math.max(1, +f.bn || 1),
     word: boardWord(b0 ? B[b0.b] || B.gkl125 : null),
@@ -644,7 +701,8 @@ export function buildupOf(t) {
 /**
  * The layers of one build-up of the given full thickness, from the face of the wall to the base: `n` boards, the
  * frame, the gap that is left (th − boards − profile; a build-up thinner than its boards and profile has no gap and
- * comes out thicker). The bracket is the one that holds the gap (buildupBrk) unless given.
+ * comes out thicker). The bracket is the one that holds the gap (buildupBrk) unless given; a gap larger than
+ * BUILDUP_FREE_GAP takes none (the frame works as a partition).
  * @param {{th:number,n?:number,b?:string,p?:string,step?:number,ins?:string,insTh?:number,brk?:string,bz?:number,bn?:number}} s
  * @returns {object[]} layers of a custom type
  */
@@ -655,7 +713,7 @@ function buildupSide(s) {
     p = PR[s.p] ? s.p : 'ps50',
     n = Math.max(1, Math.min(3, Math.round(+s.n || 1)));
   const gap = Math.max(0, Math.round((+s.th - n * B[b].th - PR[p].depth) * 10) / 10);
-  const brk = s.brk && BRK[s.brk] ? s.brk : PR[p].vib ? 'vibro' : buildupBrk(gap);
+  const brk = buildupFree(gap) ? 'none' : s.brk && BRK[s.brk] ? s.brk : PR[p].vib ? 'vibro' : buildupBrk(gap);
   const fr = {
     k: 'frame',
     p,

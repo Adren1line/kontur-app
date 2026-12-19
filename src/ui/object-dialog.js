@@ -373,6 +373,18 @@ function odFormHtml(e) {
           `${G.studs.length * G.fr} шт → ${G.psCount} × L${G.psStock}${G.psPlan.spl ? ` + ${G.psPlan.spl} нарощ. (соединитель)` : ''}`
         ) +
         cR('Направляющие ' + G.trackName, `${(G.pnLen / 1000).toFixed(1)} м → ${G.pnCount} × L${G.pnStock}`) +
+        // a build-up that works as a partition (the gap to the base is larger than 120 mm): its part of the frame
+        (G.free || [])
+          .map(z =>
+            cR(
+              `Нарост ${z.side > 0 ? 'А' : 'Б'} как перегородка`,
+              `${z.whole ? 'вся стена' : `${fmt(z.x0)}…${fmt(z.x1)} мм`} · без крепления к основе` +
+                (z.sw
+                  ? ` · ${esc(z.studName)}: ${z.psPlan.n} × L${z.psPlan.stock}, ${esc(z.trackName)}: ${z.pnPlan.n} × L${z.pnPlan.stock}`
+                  : '')
+            )
+          )
+          .join('') +
         (G.psPlan.spl || G.pnPlan.spl
           ? cR('Наращивание', 'выше 4500 мм — соединитель профилей, длина нахлёста не задана (уточнить)')
           : '') +

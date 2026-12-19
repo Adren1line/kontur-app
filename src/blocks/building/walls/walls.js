@@ -19,7 +19,7 @@ import { devF } from '../../routing/index.js';
 import { log } from '../../uikit/index.js';
 import { pathPoly } from '../../view2d/index.js';
 import { meshGroup } from '../../view3d/index.js';
-import { BRK } from '../build-catalog.js';
+import { BRK, frameMaxH } from '../build-catalog.js';
 import { opFrame, prismXZ } from '../openings/openings.js';
 import { hatchWallNiches } from '../structure/revision-hatches.js';
 import { HANGER_H, HANGER_W, hangerPut, studPut, trackPut } from './frame-parts.js';
@@ -50,7 +50,9 @@ import {
   KN,
   SHEETS,
   buildupBrk,
+  buildupFree,
   buildupOf,
+  buildupStud,
   computeType,
   isFramedType,
   isMasonryCls,
@@ -936,18 +938,22 @@ export function gklWall(w) {
   // the rest of the wall is plaster of a changing thickness — the frame ends at the border, flush with the plaster
   const lev = BU ? levelZones(w) : [];
   const zCut = [false, false];
-  for (const z of lev) {
-    if (z.kind !== 'frame') continue;
-    if (z.x0 > fx0) {
-      fx0 = z.x0;
+  const levSides = new Set(lev.map(z => z.side));
+  for (const sd of levSides) {
+    // the frame of a side: its part on hangers and its part that works as a partition (ws4) — one frame along the wall
+    const fz = lev.filter(z => z.side === sd && z.kind === 'frame');
+    if (!fz.length) continue;
+    const za = Math.min(...fz.map(z => z.x0)),
+      zb = Math.max(...fz.map(z => z.x1));
+    if (za > fx0) {
+      fx0 = za;
       zCut[0] = true;
     }
-    if (z.x1 < fx1) {
-      fx1 = z.x1;
+    if (zb < fx1) {
+      fx1 = zb;
       zCut[1] = true;
     }
   }
-  const levSides = new Set(lev.map(z => z.side));
   for (const sd of levSides) if (!lev.some(z => z.side === sd && z.kind === 'frame')) fx1 = fx0; // plaster all along: no frame at all
   if (BU && TW)
     for (const bs of BU.sides) {
@@ -986,6 +992,54 @@ export function gklWall(w) {
     }
   const pops = BU ? buildupPasses(w, wi) : [];
   const hasFrame = (t.kind === 'custom' ? cav.length > 0 : t.sys !== 'С631') && fx1 - fx0 > 60;
+  // a build-up whose gap to the base is larger than BUILDUP_FREE_GAP (ws4, rule of the owner): the frame is not fixed
+  // to the base there — it works as a partition (stud and track profiles, held by the floor, the ceiling and the
+  // adjoining walls). The parts of the frame where that is so, per side; a ceiling profile (ПП 60/27) cannot stand
+  // without hangers — the part is built of the stud profile picked by the height of the wall (`sw`, buildupStud)
+  const free = [];
+  if (BU && hasFrame)
+    for (const bs of BU.sides) {
+      const c = bs.c;
+      const ya = bs.side > 0 ? c.y0 : c.y1;
+      const gapAt = x => (bs.lev ? Math.abs(bs.lev.yBaseN(x) - ya) : bs.gap);
+      const rng = bs.lev
+        ? lev.filter(z => z.side === bs.side && z.kind === 'frame' && z.free).map(z => [z.x0, z.x1])
+        : c.free
+          ? [[fx0, fx1]]
+          : [];
+      for (const [a, b] of rng) {
+        const x0 = Math.max(a, fx0),
+          x1 = Math.min(b, fx1);
+        if (x1 - x0 < 1) continue;
+        const g0 = Math.min(gapAt(x0), gapAt(x1)),
+          g1 = Math.max(gapAt(x0), gapAt(x1));
+        const nb = sec.filter(l => l.cls === 'gkl' && (bs.side > 0 ? l.y0 >= c.y1 - 0.01 : l.y1 <= c.y0 + 0.01)).length;
+        const q = c.prof && c.prof.kind === 'furring' ? buildupStud(Hh, c.step || step, nb, bs.depth + g0) : null;
+        const d = q ? q.p.depth : bs.depth;
+        free.push({
+          side: bs.side,
+          c,
+          x0,
+          x1,
+          whole: x0 <= fx0 + 1 && x1 >= fx1 - 1,
+          gap0: g0,
+          gap1: g1,
+          // the cavity of the frame of this part: from the back of the boards towards the base
+          y0: bs.side > 0 ? bs.yBd - d : bs.yBd,
+          y1: bs.side > 0 ? bs.yBd : bs.yBd + d,
+          sw: q ? { id: q.id, p: q.p, maxH: q.maxH, ok: q.ok, from: c.prof } : null,
+          // the height a free frame of this profile holds (the limit of the framed partitions); null — not known
+          maxH: q ? q.maxH : frameMaxH(c.prof, c.step || step, nb, 1),
+          studName: q ? q.p.n.split(' + ')[0] : null,
+          trackName: q ? q.p.track : null,
+          ps: [],
+          pn: []
+        });
+      }
+    }
+  const swz = free.filter(z => z.sw);
+  /** the parts built of another profile (`sw`) that hold the place x along the wall */
+  const swAt = x => swz.filter(z => x >= z.x0 - 0.5 && x <= z.x1 + 0.5);
   const studs = [],
     tracks = [],
     bent = [],
@@ -1023,6 +1077,14 @@ export function gklWall(w) {
         Object.assign(near, c);
       }
     }
+    // where the profile of the frame changes (hangers ↔ as a partition): each of the two frames ends with its own stud
+    for (const z of swz)
+      for (const xb of [z.x0, z.x1]) {
+        if (xb < fx0 + 60 || xb > fx1 - 60) continue;
+        if (xs.some(q => Math.abs(q.x - xb) < 45 && PRI[q.k] > PRI.end)) continue; // a jamb / a joint stands there
+        for (let i = xs.length - 1; i >= 0; i--) if (Math.abs(xs[i].x - xb) < 45) xs.splice(i, 1);
+        xs.push({ x: xb, k: 'end', dir: -1, zb: true }, { x: xb, k: 'end', dir: 1, zb: true });
+      }
     for (const c of xs) {
       const o = fops.find(o => c.x > o.x0 + 20 && c.x < o.x1 - 20);
       const rf = c.k === 'door' ? rfOf(c.o.d, t) : null;
@@ -1045,7 +1107,8 @@ export function gklWall(w) {
           kind: c.k,
           dir: c.dir,
           rf,
-          door: c.k === 'door' ? c.o.id : null
+          door: c.k === 'door' ? c.o.id : null,
+          ...(c.zb ? { zb: true } : {})
         });
       else {
         const r_ = o.niche ? 0 : rv;
@@ -1095,20 +1158,30 @@ export function gklWall(w) {
         if (tr.x1 - tr.x0 < 1) tracks.splice(i, 1);
       }
     }
+    // the tracks of the floor and of the ceiling are cut where the profile of the frame changes
+    for (const z of swz)
+      for (const xb of [z.x0, z.x1])
+        for (const tr of tracks.slice()) {
+          if ((tr.kind !== 'bot' && tr.kind !== 'top') || xb < tr.x0 + 1 || xb > tr.x1 - 1) continue;
+          tracks.push({ ...tr, x0: xb });
+          tr.x1 = xb;
+        }
     // brackets / direct hangers from the studs to the base wall (linings, «наросты» with a gap to the wall)
     for (const c of cav) {
-      if (!c.brk || c.brk === 'none') continue;
+      // a composite wall: the brackets go to the face of its own base (masonry), on either side of it
+      const bs = BU && BU.sides.find(x => x.c === c);
+      // a levelling build-up of a type whose gap is «as a partition»: hangers stand where the gap gets small (brkHang)
+      const cbrk = bs && bs.lev ? c.brkHang || c.brk : c.brk;
+      if (!cbrk || cbrk === 'none') continue;
       const i = sec.indexOf(c);
       const boardsUp = sec.slice(0, i).some(l => l.cls === 'gkl'),
         boardsDn = sec.slice(i + 1).some(l => l.cls === 'gkl');
-      // a composite wall: the brackets go to the face of its own base (masonry), on either side of it
-      const bs = BU && BU.sides.find(x => x.c === c);
       if (!bs && boardsUp && boardsDn) continue; // a partition: nothing to fix to
       const dn = bs ? bs.side > 0 : !boardsDn; // base wall on the −y side
       const ya = dn ? c.y0 : c.y1,
         yb = bs ? bs.yBase : dn ? -w.th / 2 : w.th / 2;
       const gap = Math.abs(yb - ya);
-      const K = BRK[c.brk] || BRK.direct;
+      const K = BRK[cbrk] || BRK.direct;
       let k = 0;
       // a levelling build-up: the bracket of every fixing point is picked by the gap at that point (buildupBrk)
       const lv = bs && bs.lev;
@@ -1117,12 +1190,13 @@ export function gklWall(w) {
         if (st.z0 > 10 || st.z1 < Hh - 10) continue;
         if (k++ % (c.bn || 1)) continue;
         const bx = st.x + st.dir * 25;
-        let kind = c.brk,
+        let kind = cbrk,
           ybx = yb;
         if (lv) {
           ybx = lv.yBaseN(bx);
           const g = Math.abs(ybx - ya);
-          if (c.brk !== 'vibro') kind = buildupBrk(g);
+          if (buildupFree(g)) continue; // the frame works as a partition here: nothing ties it to the base
+          if (cbrk !== 'vibro') kind = buildupBrk(g);
           if (kind === 'none') continue; // the profile lies on the base: nothing to hang
           const q = byKind.get(kind) || { n: 0, gap: 0, gmin: Infinity };
           q.gap = Math.max(q.gap, g);
@@ -1146,7 +1220,7 @@ export function gklWall(w) {
             side: dn ? -1 : 1,
             lev: true
           });
-      else brkInfo.push({ kind: c.brk, n: K.n, gap, maxGap: K.maxGap, side: dn ? -1 : 1 });
+      else brkInfo.push({ kind: cbrk, n: K.n, gap, maxGap: K.maxGap, side: dn ? -1 : 1 });
     }
     // shaped openings: bent ПН along the outline + short studs to the lintel / sill track
     for (const o of ops) {
@@ -1279,7 +1353,10 @@ export function gklWall(w) {
   let brusM = 0,
     ps2N = 0;
   for (const st of studs) {
-    const n = fr;
+    // the studs of a part built of another profile go to the bars of that part
+    const zs = swAt(st.x + st.dir * 25);
+    for (const z of zs) z.ps.push(st.z1 - st.z0);
+    const n = Math.max(0, fr - zs.length);
     if (st.kind === 'door' && st.rf === 'ua') {
       for (let i = 0; i < n; i++) uaPieces.push(st.z1 - st.z0);
       continue;
@@ -1300,7 +1377,14 @@ export function gklWall(w) {
   }
   for (const a of arcs) for (let i = 0; i < a.studs.length; i++) psPieces.push(Hh);
   if (rev) for (const st of rev.studs) psPieces.push(st.z1 - st.z0);
-  const pnLen = (tracks.reduce((a, t_) => a + (t_.x1 - t_.x0) + (t_.kind === 'lint' ? 300 : 0), 0) + bentL) * fr + arcL;
+  const trSw = t_ => swAt((t_.x0 + t_.x1) / 2);
+  const pnLen =
+    tracks.reduce(
+      (a, t_) => a + (t_.x1 - t_.x0 + (t_.kind === 'lint' ? 300 : 0)) * Math.max(0, fr - trSw(t_).length),
+      0
+    ) +
+    bentL * fr +
+    arcL;
   const FL = Math.max(0, fx1 - fx0);
   const uaN = uaPieces.length ? pack1D(uaPieces, studStock(Hh)) : 0;
   const uaStuds = uaPieces.length;
@@ -1314,8 +1398,17 @@ export function gklWall(w) {
   };
   const pnPieces = [];
   for (let i = 0; i < fr; i++) {
-    for (const t_ of tracks) pnPieces.push(t_.x1 - t_.x0 + (t_.kind === 'lint' ? 300 : 0));
+    for (const t_ of tracks) {
+      const zs = trSw(t_),
+        l_ = t_.x1 - t_.x0 + (t_.kind === 'lint' ? 300 : 0);
+      if (i < zs.length) zs[i].pn.push(l_);
+      else pnPieces.push(l_);
+    }
     pnPieces.push(...chunk(bentL, 3000));
+  }
+  for (const z of swz) {
+    z.psPlan = barPlan(z.ps, { stock: studStock(Hh) });
+    z.pnPlan = barPlan(z.pn);
   }
   pnPieces.push(...chunk(arcL, 3000));
   if (rev) for (const tr of rev.tracks) pnPieces.push(tr.x1 - tr.x0);
@@ -1345,6 +1438,11 @@ export function gklWall(w) {
     bu: BU,
     // a wedge wall / a levelling build-up (wall-taper.js): the parts «каркас» / «штукатурка» along the wall
     lev,
+    // the parts of the frame of a build-up that work as a partition (ws4: the gap to the base is larger than
+    // BUILDUP_FREE_GAP): `{ side, c, x0, x1, whole, gap0, gap1, y0, y1, sw, maxH, studName, trackName, psPlan, pnPlan }` —
+    // sw: the part is built of the stud profile `sw.p` instead of the ceiling profile of the type (its bars — psPlan /
+    // pnPlan, its cavity — y0…y1)
+    free,
     // the corners with another composite wall: `{ end, side, role: 'through' | 'butt', with, convex }`
     corners: bcorn,
     rev,
@@ -1378,6 +1476,18 @@ export function gklWall(w) {
   };
   gklSheetsState.gkCache.set(w.id, r);
   return r;
+}
+/**
+ * The part of a build-up built of another profile than the type asks for (gklWall `free` with `sw`: the frame works
+ * as a partition, the ceiling profile is replaced by a stud one) that holds a place of a cavity.
+ * @param {object} G frame of the wall (gklWall)
+ * @param {object} c cavity (a layer of `G.cav`)
+ * @param {number} x mm along the wall
+ * @returns {object|null} the part (its cavity `y0`…`y1`, `studName`, `trackName`); null — the profile of the type
+ */
+function frameSwAt(G, c, x) {
+  for (const z of G.free || []) if (z.sw && z.c === c && x >= z.x0 - 0.5 && x <= z.x1 + 0.5) return z;
+  return null;
 }
 /* realistic thin-wall profiles (wall-local coordinates) */
 const PTH = 1.2; // visual metal thickness, мм (реально 0,6 мм)
@@ -1449,8 +1559,11 @@ export function gklFrame3D(w, exp = 0, cuts) {
     ua = '#7f8790';
   for (const st of G.studs)
     for (const c of dy) {
-      const y0 = c.y0 + 0.5,
-        y1 = c.y1 - 0.5;
+      // a part of a build-up built of another profile (as a partition, ws4): its own cavity and names
+      const fz = frameSwAt(G, c, st.x + st.dir * 25);
+      const y0 = (fz ? fz.y0 : c.y0) + 0.5,
+        y1 = (fz ? fz.y1 : c.y1) - 0.5;
+      const studName = fz ? fz.studName : G.studName;
       if (st.kind === 'door' && st.rf === 'ua') {
         mb.tag(`Усиление проёма: профиль ПУ ${G.prof}/40/2`);
         profC(mb, st.x, st.dir, y0, y1, st.z0, st.z1, ua, 40, 0, 2);
@@ -1461,7 +1574,7 @@ export function gklFrame3D(w, exp = 0, cuts) {
         }
         continue;
       }
-      const stTag = st.kind === 'join' ? `Стойки примыкания ${G.studName}` : `Стойки ${G.studName}`;
+      const stTag = st.kind === 'join' ? `Стойки примыкания ${studName}` : `Стойки ${studName}`;
       mb.tag(stTag);
       // the section of the Knauf stud (model); the box C-section is the stand-in while the model is not loaded
       studPut(mb, st.x, st.dir, y0, y1, st.z0, st.z1, stTag) ||
@@ -1473,17 +1586,18 @@ export function gklFrame3D(w, exp = 0, cuts) {
         mb.box(a, y0 + PTH + 0.5, st.z0 + PTH, b, y1 - PTH - 0.5, st.z1 - PTH, wood);
       }
       if (st.kind === 'door' && st.rf === 'ps2') {
-        mb.tag(`Стойки ${G.studName}`);
-        studPut(mb, st.x + st.dir * 48.5, -st.dir, y0, y1, st.z0, st.z1, `Стойки ${G.studName}`, 2) ||
+        mb.tag(`Стойки ${studName}`);
+        studPut(mb, st.x + st.dir * 48.5, -st.dir, y0, y1, st.z0, st.z1, `Стойки ${studName}`, 2) ||
           profC(mb, st.x + st.dir * 50, -st.dir, y0 + PTH, y1 - PTH, st.z0, st.z1, steel);
       }
     }
-  const trTag = `Направляющие ${G.trackName}`;
-  mb.tag(trTag);
   for (const tr of G.tracks)
     for (const c of dy) {
-      const y0 = c.y0 + 0.5,
-        y1 = c.y1 - 0.5;
+      const fz = frameSwAt(G, c, (tr.x0 + tr.x1) / 2);
+      const y0 = (fz ? fz.y0 : c.y0) + 0.5,
+        y1 = (fz ? fz.y1 : c.y1) - 0.5;
+      const trTag = `Направляющие ${fz ? fz.trackName : G.trackName}`;
+      mb.tag(trTag);
       if (tr.kind === 'top')
         trackPut(mb, tr.x0, tr.x1, y0, y1, tr.z, false, trTag) || profU(mb, tr.x0, tr.x1, y0, y1, tr.z, false, steel2);
       else if (tr.kind === 'bot')
@@ -1829,8 +1943,9 @@ export function drawStudsPlan(w, revealsOnly) {
   for (const { st, c } of planStuds) {
     if (st.z0 > 10) continue;
     {
-      const y0 = c.y0 + 0.5,
-        y1 = c.y1 - 0.5,
+      const fz = frameSwAt(G, c, st.x + st.dir * 25);
+      const y0 = (fz ? fz.y0 : c.y0) + 0.5,
+        y1 = (fz ? fz.y1 : c.y1) - 0.5,
         x = st.x,
         s = st.dir;
       const fl = st.rf === 'ua' ? 40 : 50,

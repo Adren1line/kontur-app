@@ -2754,5 +2754,41 @@
     "building",
     "views",
     "view2d"
+  ],
+  "1576-ws4-free-type.test.js": [
+    "building"
+  ],
+  "1577-ws4-free-frame.test.js": [
+    "building"
+  ],
+  "1578-ws4-stud-swap.test.js": [
+    "building"
+  ],
+  "1579-ws4-level-zones.test.js": [
+    "building"
+  ],
+  "1580-ws4-level-frame.test.js": [
+    "building"
+  ],
+  "1581-ws4-spec.test.js": [
+    "building",
+    "spec"
+  ],
+  "1582-ws4-checks.test.js": [
+    "building",
+    "checks"
+  ],
+  "1583-ws4-old-projects.test.js": [
+    "building",
+    "samples"
+  ],
+  "1584-ws4-hint.test.js": [
+    "building",
+    "shell"
+  ],
+  "1585-ws4-browser.test.js": [
+    "building",
+    "views",
+    "view2d"
   ]
 }

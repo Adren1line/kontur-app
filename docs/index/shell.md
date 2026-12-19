@@ -350,7 +350,7 @@ Engineering dialog (groups, panel, collector)
 | `defineTools: coll` | 385 | — |  |
 | `initMepDialog` | 398 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
 
-### src/ui/object-dialog.js (579 строк)
+### src/ui/object-dialog.js (591 строк)
 
 Object settings dialog: form + 3D / exploded preview
 
@@ -369,13 +369,13 @@ Object settings dialog: form + 3D / exploded preview
 | `odFit` | 322 | — |  |
 | `odRender` | 342 | — |  |
 | `odFormHtml` | 357 | — |  |
-| `odBindForm` | 386 | — |  |
-| `odBarHtml` | 403 | — |  |
-| `odBindBar` | 419 | — |  |
-| `od2d` | 448 | — |  |
-| `bindXA` | 539 | в |  |
-| `labelsApart` | 562 | э | Labels of the parts over a 3D view, moved apart: a label that would cover another drops a row lower (approximate box: 6.5 px a letter at 11… (views 1) |
-| `odAxis` | 577 | э | Axis along which the parts of an element are exploded in the object dialog (views 1) |
+| `odBindForm` | 398 | — |  |
+| `odBarHtml` | 415 | — |  |
+| `odBindBar` | 431 | — |  |
+| `od2d` | 460 | — |  |
+| `bindXA` | 551 | в |  |
+| `labelsApart` | 574 | э | Labels of the parts over a 3D view, moved apart: a label that would cover another drops a row lower (approximate box: 6.5 px a letter at 11… (views 1) |
+| `odAxis` | 589 | э | Axis along which the parts of an element are exploded in the object dialog (views 1) |
 
 ### src/ui/palette.js (319 строк)
 
@@ -813,30 +813,31 @@ The windows of the vault (core/vault.js): the password question at start, the pa
 | `defineTools: vaultlock` | 225 | — | Заблокировать: забыть ключ в памяти до ввода пароля проекта |
 | `defineTools: vault` | 231 | — | Защита паролем: шифрование проекта в браузере и файлов «.kontur» |
 
-### src/ui/wall-types-dialog.js (958 строк)
+### src/ui/wall-types-dialog.js (983 строк)
 
 Wall types dialog
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `wtUsage` | 52 | — |  |
-| `sheetOpts` | 53 | — |  |
-| `openWT` | 59 | э | Opens the wall types window (built on the first call, not at start: the frame code is loaded after the start-up code) and shows the type `i… (building 1, commands 1) |
-| `renderWT` | 65 | — |  |
-| `wtEditor` | 94 | в |  |
-| `drawSection` | 363 | — |  |
-| `wtWindow` | 449 | — | Builds the wall types window once: three creation buttons in the header, the list of types on the left, the editor of the chosen type in th… |
-| `wtNewKnauf` | 475 | — | Adds a Knauf partition type (С112) and selects it |
-| `wtNewCustom` | 493 | — | Adds an empty custom wall (constructor) type and selects it |
-| `wtNewComposite` | 512 | — | Adds a composite wall type «основа + нарост» — the example of the owner (CTPL.gb200bu200: aerated concrete 200 and a plasterboard build-up… |
-| `wtNewLayers` | 528 | — | Adds a layered wall type (plaster, aerated concrete, plaster) and selects it |
-| `opt` | 550 | — |  |
-| `ctLayerColor` | 554 | — |  |
-| `BU_DEF` | 562 | — | The build-up a side gets when it is switched on in the form (the example of the owner: 200 mm of plasterboard on ПС 50) |
-| `buHTML` | 571 | — | The form «Основа и нарост на каркасе» of the constructor (ws2: a composite wall is configured without assembling the layers by hand): the m… |
-| `ctEditorHTML` | 664 | — |  |
-| `ctConsHTML` | 782 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
-| `ctBind` | 813 | — |  |
+| `wtUsage` | 53 | — |  |
+| `sheetOpts` | 54 | — |  |
+| `openWT` | 60 | э | Opens the wall types window (built on the first call, not at start: the frame code is loaded after the start-up code) and shows the type `i… (building 1, commands 1) |
+| `renderWT` | 66 | — |  |
+| `wtEditor` | 95 | в |  |
+| `drawSection` | 364 | — |  |
+| `wtWindow` | 450 | — | Builds the wall types window once: three creation buttons in the header, the list of types on the left, the editor of the chosen type in th… |
+| `wtNewKnauf` | 476 | — | Adds a Knauf partition type (С112) and selects it |
+| `wtNewCustom` | 494 | — | Adds an empty custom wall (constructor) type and selects it |
+| `wtNewComposite` | 513 | — | Adds a composite wall type «основа + нарост» — the example of the owner (CTPL.gb200bu200: aerated concrete 200 and a plasterboard build-up… |
+| `wtNewLayers` | 529 | — | Adds a layered wall type (plaster, aerated concrete, plaster) and selects it |
+| `opt` | 551 | — |  |
+| `ctLayerColor` | 555 | — |  |
+| `BU_DEF` | 563 | — | The build-up a side gets when it is switched on in the form (the example of the owner: 200 mm of plasterboard on ПС 50) |
+| `buFreeProf` | 572 | — | What the hint of a build-up that works as a partition says about its profile: a ceiling profile (ПП 60/27) cannot stand without hangers, th… |
+| `buHTML` | 594 | — | The form «Основа и нарост на каркасе» of the constructor (ws2: a composite wall is configured without assembling the layers by hand): the m… |
+| `ctEditorHTML` | 689 | — |  |
+| `ctConsHTML` | 807 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
+| `ctBind` | 838 | — |  |
 
 ### src/ui/workspaces.js (538 строк)
 

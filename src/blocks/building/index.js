@@ -145,13 +145,16 @@ export {
   wallPasses
 } from './walls/wall-passes.js';
 export {
+  BUILDUP_FREE_GAP,
   FIN,
   KN,
   MATS,
   RAL,
   SHEETS,
   WALL_PRESETS,
+  buildupFree,
   buildupOf,
+  buildupStud,
   cavityOf,
   computeType,
   coreOf,

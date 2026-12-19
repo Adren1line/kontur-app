@@ -51,13 +51,12 @@ setTimeout(()=>{try{
  ok(row(R,/Анкер-клин/).q===h1*BRK.direct.dowel,'anchors of the hangers');
  // основа: без клина — объём по типу
  ok(near(row(R,/^Газобетон D500$/).q,A*0.2,0.002),'base volume');
- // 20…300 мм: подвесы трёх видов — три строки с фактическим числом
+ // 20…300 мм: прямые подвесы — по фактическому числу; директоров и удлинённых кронштейнов нет (ws4: дальше 120 мм каркас как перегородка)
  setTaper(w,'a',1,300);documentState.docVer++;
  const R2=rows(),G2=gklWall(w);
- for(const k of ['direct','director','long']){
-  const n=G2.brackets.filter(b=>b.kind===k).length,r=R2.find(x=>x.name===BRK[k].n);
-  ok(n>0&&r&&r.q===n,'row of «'+BRK[k].n+'»: '+(r&&r.q)+' / '+n);
- }
+ {const n=G2.brackets.length,r=R2.find(x=>x.name===BRK.direct.n);
+  ok(n>0&&G2.brackets.every(b=>b.kind==='direct')&&r&&r.q===n,'row of «'+BRK.direct.n+'»: '+(r&&r.q)+' / '+n);
+  ok(!R2.some(x=>x.name===BRK.director.n||x.name===BRK.long.n),'no director / long brackets')}
  // проём на участке штукатурки вычитается из её площади
  setTaper(w,'a',1,100);addEnt({type:'door',host:w.id,t:700,w:900,h:2100,layer:'Двери'});documentState.docVer++;
  const pm2=row(rows(),/Ротбанд — выравнивающий слой, средняя толщина/);

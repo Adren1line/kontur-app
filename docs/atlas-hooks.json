@@ -5349,6 +5349,37 @@
       ],
       "nav": true,
       "from": "TASK-ws3"
+    },
+    {
+      "id": "ws4-buildup-free",
+      "target": {
+        "kind": "block",
+        "name": "building"
+      },
+      "title": "Нарост с зазором до основы больше 120 мм: каркас не крепится к основе, работает как перегородка",
+      "when": "Правка крепления каркаса нароста к основе (подвесы, предел зазора), участков выравнивающего нароста «штукатурка / на подвесах / как перегородка», замены потолочного профиля стоечным, подсказки формы нароста, замечаний и строк спецификации такого каркаса",
+      "where": "building/walls/wall-types.js: BUILDUP_FREE_GAP, buildupFree, buildupBrk (direct | none), buildupStud (ПС по высоте: frameMaxH), buildupSideOf (free, brk), customLayers (слой каркаса: free, brk none, brkHang); wall-taper.js levelZones (kind frame + free), levelSpec.fracFree; walls.js gklWall (free → G.free: side, x0, x1, whole, gap0/1, y0/y1, sw, maxH, psPlan/pnPlan; пара стоек zb и разрез направляющих на границе), frameSwAt, gklFrame3D, drawStudsPlan; wall-buildup.js drawBuildupPlan (штриховая граница); checks-building.js (правило wall); spec-building.js customSpec (sw, Af); wall-xt.js XT.wall.spec (bars); ui/wall-types-dialog.js buHTML, buFreeProf; ui/object-dialog.js",
+      "how": "Правило считается при чтении типа, файл проекта не переписывается: customLayers ставит каркасу стороны нароста с зазором > BUILDUP_FREE_GAP brk 'none' и free (тогда info.maxH — предел свободного каркаса, как у перегородки). У клина зазор берётся по месту: levelZones делит участок каркаса на подвесы и free, gklWall вешает подвес только там, где !buildupFree(зазор в точке). Участки «как перегородка» — G.free; если профиль типа потолочный (kind 'furring'), участок строится из стоечного (sw = buildupStud(высота, шаг, листы, место)), его полость y0…y1 — от тыла листов к основе, его стойки и направляющие считаются отдельными хлыстами (psPlan / pnPlan участка). BRK (каталог кронштейнов облицовок и потолков) не менялся.",
+      "tests": [
+        "1576-ws4-free-type",
+        "1577-ws4-free-frame",
+        "1578-ws4-stud-swap",
+        "1579-ws4-level-zones",
+        "1580-ws4-level-frame",
+        "1581-ws4-spec",
+        "1582-ws4-checks",
+        "1583-ws4-old-projects",
+        "1584-ws4-hint",
+        "1585-ws4-browser"
+      ],
+      "rules": [
+        "120 мм — слова владельца (BUILDUP_FREE_GAP); числа пределов высоты — только PROFS.maxH через frameMaxH",
+        "R13: каркас, раскладка и спецификация — те же gklWall / customSpec; второго каркаса нет",
+        "BRK.maxGap и кронштейны облицовок без своей кладки, потолков не трогать",
+        "откосы у проёмов (второй контур на основе) остаются — замкнутый контур нароста"
+      ],
+      "nav": true,
+      "from": "TASK-ws4"
     }
   ]
 }

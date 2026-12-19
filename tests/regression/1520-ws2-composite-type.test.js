@@ -16,9 +16,10 @@ setTimeout(()=>{try{
  const bu=buildupOf(t);
  ok(bu&&bu.a&&!bu.b&&bu.i0===3&&bu.i1===3,'buildupOf '+JSON.stringify(bu));
  ok(bu.a.th===200&&bu.a.n===1&&bu.a.p==='ps50'&&bu.a.gap===137.5&&bu.a.simple&&bu.a.word==='ГКЛ','side А '+JSON.stringify(bu.a));
- ok(bu.a.brk==='director','bracket of the preset '+bu.a.brk);
- // кронштейн по зазору: до 120 — прямой подвес, до 200 — директор, дальше — удлинённый; без зазора — нет
- ok(buildupBrk(0)==='none'&&buildupBrk(100)==='direct'&&buildupBrk(137.5)==='director'&&buildupBrk(300)==='long','buildupBrk');
+ // ws4 (правило владельца): зазор больше 120 мм — каркас к основе не крепится, работает как перегородка
+ ok(bu.a.brk==='none'&&bu.a.free===true,'the preset is not fixed to the base '+bu.a.brk+' '+bu.a.free);
+ // крепление по зазору: до 120 — прямой подвес; без зазора и больше 120 — нет (директор и удлинённый в наросте не ставятся)
+ ok(buildupBrk(0)==='none'&&buildupBrk(100)==='direct'&&buildupBrk(120)==='direct'&&buildupBrk(137.5)==='none'&&buildupBrk(300)==='none','buildupBrk');
  // общая толщина нароста → зазор: 2 листа 12,5 + ПС 75 при 150 → зазор 50
  const L2=buildupSide({th:150,n:2,b:'gklv125',p:'ps75',step:400,ins:'mw37'});
  ok(L2.length===4&&L2[0].k==='board'&&L2[1].k==='board'&&L2[2].k==='frame'&&L2[3].k==='air'&&L2[3].th===50,'buildupSide '+JSON.stringify(L2));
