@@ -23,13 +23,15 @@ floor-outlets.js: напольные выходы — электрические
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/routing/index.js` (55 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 55) используются только внутри блока.
+Точка входа блока — `src/blocks/routing/index.js` (57 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 57) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
 | `allInstPorts` | `src/blocks/routing/asset-ports.js` | plumbing (1) |
 | `drawInstPorts` | `src/blocks/routing/asset-ports.js` | view2d (1) |
-| `portHooks` | `src/blocks/routing/asset-ports.js` | heating (1), hvac (1) |
+| `entPortAt` | `src/blocks/routing/asset-ports.js` | assembly (1) |
+| `entPorts` | `src/blocks/routing/asset-ports.js` | assembly (1), shell (1) |
+| `portHooks` | `src/blocks/routing/asset-ports.js` | assembly (1), heating (1), hvac (1), plumbing (1) |
 | `ACL_STD` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `BREAKERS` | `src/blocks/routing/engineering-data.js` | shell (1) |
 | `brkA` | `src/blocks/routing/engineering-data.js` | electrical (3), shell (1), views (1) |
@@ -41,10 +43,10 @@ floor-outlets.js: напольные выходы — электрические
 | `defaultVent` | `src/blocks/routing/engineering-data.js` | agent (1), samples (1) |
 | `devAt` | `src/blocks/routing/engineering-data.js` | agent (1), commands (1) |
 | `devCenter` | `src/blocks/routing/engineering-data.js` | electrical (1) |
-| `devF` | `src/blocks/routing/engineering-data.js` | plumbing (6), building (2), furniture (2), hvac (2), electrical (1), shell (1), view2d (1), view3d (1) |
+| `devF` | `src/blocks/routing/engineering-data.js` | plumbing (7), building (2), furniture (2), hvac (2), electrical (1), shell (1), view2d (1), view3d (1) |
 | `DEVK` | `src/blocks/routing/engineering-data.js` | electrical (19), hvac (9), samples (4), shell (3), agent (2), building (2), furniture (2), network (2), plumbing (2), commands (1), view2d (1), view3d (1) |
 | `devR` | `src/blocks/routing/engineering-data.js` | electrical (1), view2d (1) |
-| `devS` | `src/blocks/routing/engineering-data.js` | plumbing (4), hvac (2), building (1), shell (1), view2d (1) |
+| `devS` | `src/blocks/routing/engineering-data.js` | plumbing (5), hvac (2), building (1), shell (1), view2d (1) |
 | `DUCT_INS` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `DUCT_MATS` | `src/blocks/routing/engineering-data.js` | hvac (2), agent (1), commands (1) |
 | `ductArea` | `src/blocks/routing/engineering-data.js` | hvac (3) |
@@ -59,7 +61,7 @@ floor-outlets.js: напольные выходы — электрические
 | `flowHooks` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `GPAL` | `src/blocks/routing/engineering-data.js` | shell (1) |
 | `groupOf` | `src/blocks/routing/engineering-data.js` | electrical (6), commands (1), hvac (1), view2d (1) |
-| `LP` | `src/blocks/routing/engineering-data.js` | plumbing (10), hvac (7), building (4), furniture (3), heating (1) |
+| `LP` | `src/blocks/routing/engineering-data.js` | plumbing (11), hvac (7), building (4), furniture (3), heating (1) |
 | `METHODS` | `src/blocks/routing/engineering-data.js` | electrical (5), commands (1), shell (1) |
 | `methodZ` | `src/blocks/routing/engineering-data.js` | electrical (3), shell (3), commands (1) |
 | `plen` | `src/blocks/routing/engineering-data.js` | building (2), electrical (2), finishes (2), hvac (2), heating (1), plumbing (1) |
@@ -124,14 +126,14 @@ floor-outlets.js: напольные выходы — электрические
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/routing/asset-ports.js` | 81 | Connection anchors of catalogue elements made in the converter (modelling: water, drain, heating, gas, power, low-current, ventilation, condensate) |
+| `src/blocks/routing/asset-ports.js` | 126 | Connection anchors of catalogue elements made in the converter (modelling: water, drain, heating, gas, power, low-current, ventilation, condensate) |
 | `src/blocks/routing/engineering-data.js` | 316 | Engineering reference data: cables, breakers, laying methods, device kinds, groups, ventilation systems and ducts |
 | `src/blocks/routing/floor-outlets.js` | 592 | Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes for 2…4 posts with any inserts (230 V sockets, RJ45, USB, TV, HDMI), pop-up so… |
 | `src/blocks/routing/flow-path.js` | 434 | «Путь и направление» сети: по выделенной трубе или проводу находит всю связную линию (трасса) и ориентирует её по топологии от источника к потребителям (или на… |
 | `src/blocks/routing/index.js` | 58 | Публичный API блока routing; генерируется tools/imports.js — не править вручную |
 | `src/blocks/routing/panel-designations.js` | 103 | Position designations of the panel apparatus (ГОСТ 2.710, through numbering over the panel): one source for the single-line diagram and the list of the apparat… |
 
-Итого: 6 модулей, 1584 строк.
+Итого: 6 модулей, 1629 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -146,6 +148,7 @@ floor-outlets.js: напольные выходы — электрические
 ## Типовые задачи → куда смотреть
 
 - порты изделий и точки подключения трубы или провода → src/blocks/routing/asset-ports.js
+- порты одного элемента с устойчивыми именами (`entPorts(e)`, `entPortAt(id, имя)`; поставщики `portHooks.ent`) — для стыковки сборок `asm` по идентификатору элемента и имени порта → src/blocks/routing/asset-ports.js
 - кабели, автоматы, прокладка, виды устройств, системы вентиляции → src/blocks/routing/engineering-data.js
 - напольные розетки, выходы из пола, коробки в полу → src/blocks/routing/floor-outlets.js
 - трассировка проводов, труб и воздуховодов живёт в предметных блоках (electrical, plumbing, hvac), а не здесь

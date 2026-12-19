@@ -43,7 +43,7 @@ export {
 export { mfIsoDrawing, mfIsoState } from './mf-iso.js';
 export { nodeState } from './node.js';
 export { fileGet, picAdd, picGet, picPurge, picStats } from './pic-store.js';
-export { renderPie3D } from './pie3d.js';
+export { renderPie3D, wallLayers3D } from './pie3d.js';
 export { QR_DESIGN, qrDesignNorm, qrPicture, qrPngUrl, qrStickers } from './qr.js';
 export { elecSchemeSvg } from './schemes.js';
 export {

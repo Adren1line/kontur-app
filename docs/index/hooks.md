@@ -9,7 +9,7 @@
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
 | 5 | followLedWires (src/blocks/electrical/led-lines.js:399) | src/blocks/electrical/led-lines.js:418 | electrical |
-| 10 | (встроена) | src/blocks/view2d/render.js:2555 | view2d |
+| 10 | (встроена) | src/blocks/view2d/render.js:2559 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:525 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
 | 40 | (встроена) | src/blocks/view3d/build.js:1374 | view3d |
@@ -29,7 +29,7 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 5 | (встроена) | src/blocks/building/walls/walls.js:1661 | building |
+| 5 | (встроена) | src/blocks/building/walls/walls.js:1797 | building |
 | 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:149) | src/blocks/checks/validation.js:158 | checks |
 | 60 | (встроена) | src/blocks/hvac/vent-links.js:447 | hvac |
 | 62 | (встроена) | src/blocks/electrical/level-risers.js:215 | null |
@@ -54,7 +54,7 @@
 | `docDefaults.elec` | defaultElec (src/blocks/routing/engineering-data.js:146) | src/blocks/routing/engineering-data.js:315 | routing |
 | `docDefaults.profiles` | defaultProfiles (src/blocks/building/walls/profiles.js:32) | src/blocks/building/walls/profiles.js:186 | building |
 | `docDefaults.vent` | defaultVent (src/blocks/routing/engineering-data.js:159) | src/blocks/routing/engineering-data.js:316 | routing |
-| `docDefaults.wtypes` | defaultWallTypes (src/blocks/building/walls/wall-types.js:322) | src/blocks/building/walls/wall-types.js:569 | building |
+| `docDefaults.wtypes` | defaultWallTypes (src/blocks/building/walls/wall-types.js:344) | src/blocks/building/walls/wall-types.js:752 | building |
 
 ## uiHooks
 
@@ -120,7 +120,7 @@
 | `uiHooks.picFromFile` | picFromFile (src/blocks/views/sheet-pic.js:128) | src/blocks/views/sheet-pic.js:201 | views | finishes 1 |
 | `uiHooks.picGet` | picGet (src/blocks/views/pic-store.js:31) | src/blocks/views/pic-store.js:36 | views | view3d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:922 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:1003 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:88 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -163,25 +163,26 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 10 | (встроена) | src/blocks/building/walls/wall-types.js:585 | building |
-| 11 | (встроена) | src/blocks/building/walls/wall-types.js:571 | building |
+| 10 | (встроена) | src/blocks/building/walls/wall-types.js:768 | building |
+| 11 | (встроена) | src/blocks/building/walls/wall-types.js:754 | building |
 | 20 | (встроена) | src/blocks/finishes/moldings.js:997 | finishes |
-| 30 | (встроена) | src/blocks/building/openings/doors.js:507 | building |
+| 30 | (встроена) | src/blocks/building/openings/doors.js:532 | building |
 | 31 | (встроена) | src/blocks/building/openings/windows.js:246 | building |
 | 35 | (встроена) | src/blocks/drafting/text-styles.js:14 | drafting |
-| 40 | (встроена) | src/app/migrate.js:25 | model |
+| 40 | (встроена) | src/app/migrate.js:26 | model |
 | 41 | (встроена) | src/blocks/electrical/wiring.js:754 | electrical |
 | 50 | (встроена) | src/blocks/hvac/air-calc.js:1256 | hvac |
 | 55 | (встроена) | src/blocks/plumbing/pipes.js:104 | plumbing |
-| 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:262 | plumbing |
+| 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:272 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:416 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/tece-modules.js:224 | plumbing |
 | 60 | (встроена) | src/blocks/furniture/cabinets.js:1054 | furniture |
-| 61 | (встроена) | src/blocks/building/openings/doors.js:510 | building |
+| 61 | (встроена) | src/blocks/building/openings/doors.js:535 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
-| 70 | (встроена) | src/app/migrate.js:30 | model |
-| 90 | syncWalls (src/blocks/building/walls/walls.js:561) | src/blocks/building/walls/walls.js:1659 | building |
-| 95 | (встроена) | src/app/migrate.js:51 | model |
+| 70 | (встроена) | src/app/migrate.js:31 | model |
+| 89 | (встроена) | src/blocks/building/walls/walls.js:1785 | building |
+| 90 | syncWalls (src/blocks/building/walls/walls.js:576) | src/blocks/building/walls/walls.js:1795 | building |
+| 95 | (встроена) | src/app/migrate.js:52 | model |
 | 96 | (встроена) | src/blocks/electrical/lights.js:81 | electrical |
 
 ## События bus
@@ -272,6 +273,7 @@
 | 76 | `struct-clash` |  | src/blocks/building/checks-building.js:243 | building |
 | 77 | `sound-socket` |  | src/blocks/building/sound-checks.js:19 | building |
 | 78 | `hvac-clash` | да | src/blocks/hvac/checks-hvac.js:17 | hvac |
+| 79 | `assembly` |  | src/blocks/assembly/asm-type.js:405 | assembly |
 | 79 | `sound-ceil` |  | src/blocks/building/sound-checks.js:38 | building |
 | 80 | `hatches` |  | src/blocks/building/checks-building.js:244 | building |
 | 81 | `sound-pipe-wall` |  | src/blocks/plumbing/checks-plumbing.js:439 | plumbing |
@@ -297,47 +299,48 @@
 
 ## Хуки записи XT
 
-Ключи записей `XT.<тип>` (всего типов с записью: 67). «Типов» — сколько записей реализует ключ; «Контракт» — описан ли ключ в `@typedef ElementType` (`src/core/xt.js`). Список реализующих типов — в `types.md`.
+Ключи записей `XT.<тип>` (всего типов с записью: 68). «Типов» — сколько записей реализует ключ; «Контракт» — описан ли ключ в `@typedef ElementType` (`src/core/xt.js`). Список реализующих типов — в `types.md`.
 
 | Хук | Типов | Контракт | Назначение |
 |---|---|---|---|
-| `draw` | 65 | да | draw on the plan (ctx, w2s, view.k); o = {sel, hover} |
-| `keys` | 65 | да | snap key points (k: 'end' \| 'mid' \| 'ins' \| 'cen' \| 'quad' \| …; area — capture radius of a 'cen' around the point, mm) |
-| `map` | 65 | да | copy geometry of e into n mapped by f (move/rotate/mirror/scale), dA = rotation |
-| `panel` | 65 | да | HTML of the properties panel (use xGroups / xRows from ui/forms.js) |
-| `prims` | 65 | да | plan primitives ({t:'s',a,b} segments, arcs) for picking, snapping, trim |
-| `sample` | 65 | да | points that represent the element (zoom extents, box selection) |
+| `draw` | 66 | да | draw on the plan (ctx, w2s, view.k); o = {sel, hover} |
+| `keys` | 66 | да | snap key points (k: 'end' \| 'mid' \| 'ins' \| 'cen' \| 'quad' \| …; area — capture radius of a 'cen' around the point, mm) |
+| `map` | 66 | да | copy geometry of e into n mapped by f (move/rotate/mirror/scale), dA = rotation |
+| `panel` | 66 | да | HTML of the properties panel (use xGroups / xRows from ui/forms.js) |
+| `prims` | 66 | да | plan primitives ({t:'s',a,b} segments, arcs) for picking, snapping, trim |
+| `sample` | 66 | да | points that represent the element (zoom extents, box selection) |
 | `grips` | 64 | да | editable grips: [{p, apply: set((n, p) => …)}] |
-| `k3` | 63 | да | cache key: the 3D model is rebuilt only when JSON(k3) changes; null = no 3D |
-| `group` | 60 | да | one-line description for the project browser |
-| `spec` | 58 | да | specification rows: put(section, key, {name, u}, row => {row.q += …}) |
-| `layer` | 57 | да | default layer of new elements of this type |
-| `dist` | 51 | да | distance from point p to the element (negative = inside), null = not hit |
-| `build3` | 49 | да | 3D model (usually MB → meshGroup) |
+| `k3` | 64 | да | cache key: the 3D model is rebuilt only when JSON(k3) changes; null = no 3D |
+| `group` | 61 | да | one-line description for the project browser |
+| `spec` | 59 | да | specification rows: put(section, key, {name, u}, row => {row.q += …}) |
+| `layer` | 58 | да | default layer of new elements of this type |
+| `dist` | 52 | да | distance from point p to the element (negative = inside), null = not hit |
+| `build3` | 50 | да | 3D model (usually MB → meshGroup) |
 | `fields` | 35 | да | simple fields for the generic properties table |
 | `onSet` | 35 | да | called after a form field changed (derived values, normalisation); `old` — the value of the field before the change |
 | `action` | 24 | да | buttons with data-xa="action" in the panel |
 | `labelBox` | 16 | да | the screen box(es) of the caption the element draws on the plan (px; the same text, font and point as the draw, via view2d captionBox); nul… |
+| `net` | 15 | да | engineering network for the network view ('el', 'water', …) |
 | `specThumb` | 15 | да | miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of th… |
-| `net` | 14 | да | engineering network for the network view ('el', 'water', …) |
 | `inside` | 13 | да | point-in-element test for window/crossing selection |
 | `zLim` | 12 | да | the range of the typed value of the height field `key` (v59.164): the form and `fieldSet` hold the value inside it with a note in the log,… |
 | `anno` | 11 | да | annotation (not part of the model) |
+| `mirror` | 10 | да | called after map when the element is mirrored (f = reflection, th = mirror angle): fixes what a plain map cannot (a wall swaps its ends) |
 | `k3own` | 9 | да | k3 returns the whole key (the key is JSON(k3)); otherwise the key is JSON([e, k3(e)]) |
-| `mirror` | 9 | да | called after map when the element is mirrored (f = reflection, th = mirror angle): fixes what a plain map cannot (a wall swaps its ends) |
 | `cut` | 8 | да | plan outline ({x,y}) the element cuts out of the finish of the level: 'floor' — the layout of the floor covering, 'ceil' — ceilings (a rail… |
 | `parts3` | 7 | да | exploded / "parts" model for the object dialog and views |
 | `bind` | 6 | да | binds the controls of the panel after it was rendered (buttons, selects of its own) |
 | `hosted` | 6 | да | lives on a host element (e.host): moved/copied/deleted with it |
 | `ifc` | 6 | да | IFC export: [class, predefined type, property set] |
+| `name` | 6 | да | name of the element in the «Выбрано» line of the properties panel (default: TN[type]) |
 | `floorFin` | 5 | да | the element has the property «Чистовой пол под элементом» (`e.finUnder`, true / false; `def` is the value of an element that has none): the… |
 | `ifcSolids` | 5 | да | IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline… |
-| `name` | 5 | да | name of the element in the «Выбрано» line of the properties panel (default: TN[type]) |
 | `panelAfter` | 5 | да | HTML under the properties table (button rows): after «Параметры объекта…», before the issues |
 | `set` | 5 | да | a simple field with its own rule (fieldSet asks the type first): true = handled here, the generic code does not write it |
 | `floorFinFoot` | 4 | да | with `floorFin`: the `cut(e,'floor')` (or CUTK) of the element is its footprint, and the generic code turns it from a cutter of the whole f… |
 | `get` | 4 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `snapOnly` | 4 | да | the snaps of this element are only its keys: no «Ближайшая» / «Нормаль» / «Пересечение» by its prims and no snaps to the edges of its 3D (l… |
+| `checks` | 3 | да | the checks of the element that its own panel and the check rules read: [['bad'\|'warn'\|'info', text]] |
 | `followPorts` | 3 | да | after the element changed: moves the connected ends found by `portsOf` to the new places (a duct end to its spigot, a tap to the same run a… |
 | `hostFlip` | 3 | да | the host wall `w` was flipped (flipWall of building/walls/walls.js: its ends swapped, the length `L` along the old axis): the element stays… |
 | `matchExtra` | 3 | да | properties the panel shows by its own controls: [{k, l, g, put(dst)}] — put writes the property of e into dst |
@@ -346,7 +349,6 @@
 | `struct` | 3 | да | load-bearing structure |
 | `accessPoints` | 2 | да | points a revision hatch must reach |
 | `arcEdges` | 2 | да | the outline `e.pts` of the element keeps arc segments as bulges in `e.b` (one per point, as in a polyline): the vertex editing (drafting/ve… |
-| `checks` | 2 | да | the checks of the element that its own panel and the check rules read: [['bad'\|'warn'\|'info', text]] |
 | `cutSpan` | 2 | да | the height range { z0, z1 } (mm) and the plan points of a body that the 3D cutaway cuts like a column: the part above the cut height is cli… |
 | `elecLoad` | 2 | да | a 230 V consumer that the element carries and that needs a socket next to it (furniture with SERVO-DRIVE: the power supply, 72 W); the elec… |
 | `furn` | 2 | да | the drawing model of a piece of furniture (units, title, hardware, kit, plan); read by furnModel in blocks/furniture/furniture-drawings.js |
@@ -359,6 +361,7 @@
 | `surf` | 2 | да | surfaces that things can be placed over (tables, counters): plan polygon and height of the top above the floor, mm (the height checks of pe… |
 | `wallPass` | 2 | да | the holes the element makes itself in the walls it passes (a duct, a pipe): for every pass the wall entity, the point [x, y, z] of the axis… |
 | `basic` | 1 | да | keys of `fields` that the phone panel shows at once (the rest — under «Дополнительно»; a field may also carry `adv: true\|false`); default:… |
+| `bodies` | 1 | да | the bodies of the element for the intersection checks (R14), in the level: capsules { a, b, r } (the axis [x, y, z] of a pipe or of an arm… |
 | `calc` | 1 | да | the calculation of the element (glass: the report with the issues, the result is the same as glassCalcOf(e)); no generic caller — glass-vie… |
 | `cutFrame` | 1 | да | the cut of this element has its own frame (a curtain niche: edge track, hangers, a board of `depth` mm); null — no frame |
 | `dialogPanel` | 1 | да | HTML of the form in the object dialog when it differs from `panel` (default: panel) |

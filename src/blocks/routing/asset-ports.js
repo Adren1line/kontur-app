@@ -43,8 +43,53 @@ function assetPortsOf(e) {
     port: true
   }));
 }
-/** Providers of connection ports of other element types (a block adds `() => [{ k, n, s, d, p, z, dir, inst, port }]`): the pipe command and the plan snaps see them like the ports of catalogue instances. */
-export const portHooks = { ext: [] };
+/**
+ * Providers of connection ports of other element types (a block adds `() => [{ k, n, s, d, p, z, dir, inst, port }]`): the pipe command and the plan snaps see
+ * them like the ports of catalogue instances. `ent` — providers of the ports of one element (a block adds `e => [ports] | null`, null — not its element):
+ * the ports that are not in `ext` (the fixtures of the plumbing block) are named here, so that a docking may be kept by the id of the element and the name
+ * of the port (entPorts, entPortAt).
+ */
+export const portHooks = { ext: [], ent: [] };
+/**
+ * The connection ports of one element with stable names: [{ id, k, n, s, d, p: {x, y}, z, dir, … }]. The ports come from the catalogue anchors of an
+ * instance, from the providers `portHooks.ent`, then from `portHooks.ext` (the ports whose `inst` is the element). A port without a name of its own (`id`)
+ * is named by its system and its number among the ports of that system: «k», «k2», «hvs».
+ */
+export function entPorts(e) {
+  let ps = null;
+  if (e.type === 'inst') ps = assetPortsOf(e);
+  for (const f of portHooks.ent) {
+    if (ps && ps.length) break;
+    try {
+      const r = f(e);
+      if (r) ps = r;
+    } catch (err) {
+      console.warn('portHooks.ent', err);
+    }
+  }
+  if (!ps || !ps.length) {
+    ps = [];
+    for (const f of portHooks.ext)
+      try {
+        ps.push(...f().filter(q => q.inst === e));
+      } catch (err) {
+        console.warn('portHooks', err);
+      }
+  }
+  const seen = new Map();
+  return ps.map(q => {
+    if (q.id != null) return q;
+    const base = String(q.s || q.k || 'p');
+    const n = (seen.get(base) || 0) + 1;
+    seen.set(base, n);
+    return { ...q, id: n > 1 ? base + n : base };
+  });
+}
+/** The port named `name` of the element with the id entId (see entPorts), or null when the element or the port is gone. */
+export function entPortAt(entId, name) {
+  const e = S.ents.find(x => x.id === entId);
+  return (e && entPorts(e).find(q => q.id === name)) || null;
+}
 /** Ports of all visible instances (for the pipe snapping), then those the blocks bring through `portHooks.ext`. */
 export function allInstPorts() {
   const out = [];

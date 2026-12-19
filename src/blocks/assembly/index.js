@@ -1,0 +1,55 @@
+// Публичный API блока assembly; генерируется tools/imports.js — не править вручную.
+export {
+  asmAddPipe,
+  asmClashBoxes,
+  asmConnect,
+  asmCopy,
+  asmDelete,
+  asmDisconnect,
+  asmDot,
+  asmFixLinks,
+  asmFreePorts,
+  asmGroup,
+  asmInsertAt,
+  asmInsertFree,
+  asmKey,
+  asmLinkEnds,
+  asmLinkOf,
+  asmLinked,
+  asmMirror,
+  asmMove,
+  asmPart,
+  asmPortPos,
+  asmR3,
+  asmR6,
+  asmRotate,
+  asmSub,
+  asmXf
+} from './asm-core.js';
+export { asmLibKit, asmLibLabel, asmRecOf } from './asm-lib.js';
+export { asmAim, asmBranch, asmChain, asmCutLens, asmLine, asmSetLen, asmSwap } from './asm-ops.js';
+export { asmJoint, asmJointOf, asmJoints, asmSys, asmSystem, asmSystems } from './asm-ports.js';
+export {
+  asmAdd,
+  asmBodies,
+  asmChecks,
+  asmClash,
+  asmDo,
+  asmDock,
+  asmDockNear,
+  asmDocks,
+  asmNew,
+  asmPortsW,
+  asmSpecRows,
+  asmSummary,
+  asmUndock,
+  asmW
+} from './asm-type.js';
+export {
+  asmAutoBlock,
+  asmVariantInfo,
+  asmVariantKind,
+  asmVariantKinds,
+  asmVariantOf,
+  asmVariantSet
+} from './asm-variants.js';

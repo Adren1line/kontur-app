@@ -301,7 +301,7 @@ const passReach = c => (c.th / 2 + Math.hypot(c.hw, c.hh) * Math.sqrt(Math.max(0
  * @param {object} w wall
  * @returns {object[]} pass geometries (wallPassGeom)
  */
-function wallPasses(w) {
+export function wallPasses(w) {
   const all = allPasses();
   if (!all.length) return all;
   let r = MEMO.by.get(w.id);

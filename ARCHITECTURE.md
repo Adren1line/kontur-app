@@ -92,7 +92,7 @@
 | 3D | `k3` (ключ кэша), `build3`, `parts3` |
 | Свойства | `panel`, `fields`, `onSet`, `action` |
 | Спецификация | `spec(e, put)` |
-| Флаги и хуки | `hosted`, `net`, `needsAccess`, `hasCabinet`, `accessPoints` |
+| Флаги и хуки | `hosted`, `net`, `needsAccess`, `hasCabinet`, `accessPoints`, `bodies` (тела для проверки пересечений) |
 | Вырез пола и потолка | `cut(e, 'floor'\|'ceil') → [{x, y}]` — контур; `cutFrame(e, 'ceil') → {depth, kind}` — вырез с рамкой (ниша карниза): потолок строит по его кромке обрамление, бортик глубиной `depth` и подвесы (`ceilFrameEdges`) |
 | Срез стен по высоте в 3D | `cutSpan(e) → {pts, z0, z1}` — точки плана (для зоны среза) и высота тела: колонна и ригель подрезаются по высоте среза с заливкой сечения (stencil), ригель целиком выше среза скрывается; тип без хука не трогается (`view3d/cutaway.js`) |
 
@@ -139,6 +139,17 @@
 3D-привязки: `view3d/placing.js` — `snap3` (конечные, середины, на ребре, направления X/Y/Z от базовой точки), `mark3`.
 
 `XT.fix` передаёт работу виду прибора: `FIXK[kind].build`, `.panel`, `.spec`, `.ports`, `.action`, `.k3`.
+
+Сборка по портам (`type: 'asm'`, блок `blocks/assembly`, слой 2) — ядро MEP-режима, вынесенное из конструктора коллектора. Конфигурация
+`{ parts: [{ id, k, p, r, prm }], links: [{ a: { part, port }, b }] }` и чистые операции над ней — `asm-core.js` (`asmConnect`, `asmInsertAt`, `asmMove`,
+`asmRotate`, `asmMirror`, `asmCopy`, `asmDelete`, `asmFixLinks`, `asmClashBoxes`…) и `asm-ops.js` (`asmChain`, `asmLine` — «линия → нарезка на трубы»,
+`asmSetLen`, `asmBranch`, `asmSwap`, `asmAim`). Ядро не знает видов деталей: вид — у поставщика (kit) системы (`asmSystem(id, { kit, stock, pipeOf,
+joinOf, family, spec, … })`, `asm-ports.js`), совместимость портов — в реестре правил стыков (`asmJoint` → `asmJointOf`: `ok` / `via` — через переход
+с артикулом / `bad` — почему нельзя). Системы: `mf` — коллекторный узел (`MP_KIT` в `plumbing/manifold-parts.js`; `mp*` в `plumbing/manifold-ops.js` —
+обёртки ядра с прежними именами), `polokal` — канализация POLO-KAL NG (`plumbing/asm-sewer.js`, детали — записи библиотеки через `asmLibKit`,
+`asm-lib.js`). `XT.asm` (`asm-type.js`): детали в осях сборки, план / 3D / спецификация / тела — от системы; хук `bodies(e)` — тела элемента для
+проверки пересечений (R14) без знания типа по имени; стыковка с портами других элементов — по id и имени порта (`routing`: `entPorts`, `entPortAt`,
+поставщики `portHooks.ent`). Варианты системы «авто / вручную» — `asm-variants.js` (`S.x.asmVar`, `asmVariantSet`, страж генераторов `asmAutoBlock`).
 
 Электроустройства (`type: 'dev'`) аналогично расширяются хуками вида `DEVK[kind]` (необязательные):
 
@@ -1133,6 +1144,12 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
 
+
+## v59.241 — стены, этап 2; ядро MEP
+
+- ws2: `buildupOf`, `buildupSide`, `setBuildup`, `CTPL.gb200bu200`, `building/walls/wall-buildup.js` (`buildupReveals`, `buildupPasses`, `drawBuildupPlan`), `cfg.seat`, миграция 89; тесты 1520–1525.
+- mep2: блок `assembly` (`asm-core`, `asm-ports`, `asm-ops`, `asm-type`, `asm-variants`, `asm-lib`), тип `asm`, хук `bodies`, система `polokal`; тесты 1500–1507.
+- Известно: пользовательский тип «своя кладка + каркас» из старого проекта получает новое название и отделку стороны Б (геометрия на месте).
 
 ## v59.240 — отверстия в стенах под воздуховоды и трубы
 

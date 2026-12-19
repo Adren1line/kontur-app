@@ -6,6 +6,18 @@
  * separate parts (cfg.parts) and the explicit connections between their ports (cfg.links); nothing is joined by itself. The operations on the set are in
  * manifold-ops.js, the editor in manifold-ed.js.
  */
+import {
+  asmClashBoxes,
+  asmDot,
+  asmFreePorts,
+  asmJoint,
+  asmJointOf,
+  asmKey,
+  asmLinkEnds,
+  asmLinked,
+  asmPortPos,
+  asmSystem
+} from '../assembly/index.js';
 import { v3mul, v3sub } from './manifold-3d.js';
 import { mfArmCard, mfCtrlSize, mfTeeArm } from './manifold-arm.js';
 import {
@@ -658,23 +670,58 @@ export function mpPorts(pt) {
   }
 }
 /** The key of a port reference { part, port } as a string. */
-const mpKey = (part, port) => part + ':' + port;
+const mpKey = asmKey;
 /** The set of the keys of the ports that are connected by a link. */
-function mpLinked(c) {
-  const s = new Set();
-  for (const l of c.links || []) {
-    s.add(mpKey(l.a.part, l.a.port));
-    s.add(mpKey(l.b.part, l.b.port));
-  }
-  return s;
-}
+const mpLinked = asmLinked;
 /** The point where a link joins: the position of the port on the part a, or null when a part or a port is missing. */
-export function mpPortPos(c, ref) {
-  const pt = (c.parts || []).find(q => q.id === ref.part);
-  const q = pt && mpPorts(pt).find(x => x.id === ref.port);
-  return q ? q.p : null;
-}
+const mpPortPos = (c, ref) => asmPortPos(MP_KIT, c, ref);
 
+/* ---- the node as a system of the core of an assembly (blocks/assembly) ---- */
+/**
+ * The kit of the collector node for the core of an assembly: the ports, the new part, the id and the name of a part, and what only the parts of the node have —
+ * the wall place of a tank that moves with it, the link to a fixture that a copy does not keep, a TECE model that turns about its own top.
+ */
+export const MP_KIT = {
+  ports: mpPorts,
+  make: mpNew,
+  id: mpId,
+  name: (c, p) => `${mpKind(p).s} ${(PSYS[p.prm.sys] || PSYS.hvs).n}`,
+  seed: (tp, tq) => ({ sys: tp.prm.sys, dn: tq && tq.thr ? tq.thr : undefined }),
+  xf(pt, f) {
+    const pr = pt.prm;
+    if (pt.k === 'tank' && pr.wx != null && pr.wz != null) {
+      const [R] = mfTankR(pr);
+      const C = f.pt([pr.wx, (pr.wy != null ? pr.wy : 15) + R, pr.wz]);
+      pr.wx = Math.round(C[0]);
+      pr.wz = Math.round(C[2]);
+      pr.wy = Math.max(5, Math.round(C[1] - R));
+    }
+  },
+  onCopy(n) {
+    if (n.prm.fix != null) delete n.prm.fix;
+  },
+  onMirror(pt) {
+    if (pt.k === 'tank') delete pt.prm.wx;
+  },
+  // a TECE model turns about its own top (the handle of a valve stays up), the others about the axis across the port
+  flipAxis: (pa, qa) => (mpKind(pa).fam === 'tmod' && Math.abs(asmDot(qa.d, pa.r[2])) < 0.2 ? pa.r[2] : null)
+};
+// the collector node is the first system of the core of an assembly: its kinds and its catalogue are the palette
+asmSystem('mf', { n: 'Коллекторный узел', kit: MP_KIT, layer: 'Сантехника', palette: mpCatalog });
+// the joints of the node: two threads are the same thread, two plain pipe ends are of one diameter
+asmJoint({
+  a: 'thr',
+  b: 'thr',
+  n: 'резьба — резьба',
+  test: (a, b) => (a.size === b.size ? { st: 'ok' } : { st: 'bad', why: 'Не совпадает резьба', sa: a.size, sb: b.size })
+});
+asmJoint({
+  a: 'pipe',
+  b: 'pipe',
+  n: 'труба — труба',
+  test: (a, b) =>
+    a.size === b.size ? { st: 'ok' } : { st: 'bad', why: 'Не совпадает диаметр', sa: 'Ø' + a.size, sb: 'Ø' + b.size }
+});
 /* ---- layout: parts → items ---- */
 /** Items of one part for the 3D build / plan: pushes to items (and to lines for a bar); returns nothing. */
 function mpPartItems(c, pt, items, lines) {
@@ -1106,39 +1153,24 @@ export function mpChecks(e) {
   const c = e.cfg,
     out = [];
   const parts = c.parts || [];
-  const byId = new Map(parts.map(p => [p.id, p]));
-  const lk = mpLinked(c);
   const nameOf = pt => `${mpKind(pt).s} ${(PSYS[pt.prm.sys] || PSYS.hvs).n}`;
-  for (const pt of parts) {
+  for (const { pt, q } of asmFreePorts(MP_KIT, c)) {
     const K = mpKind(pt);
-    for (const q of mpPorts(pt)) {
-      if (q.closed || lk.has(mpKey(pt.id, q.id))) continue;
-      if (K.fam === 'oend' && q.id !== 'a') continue;
-      if (K.fam === 'pipe') continue;
-      out.push({
-        sev: 'warn',
-        msg: `${nameOf(pt)}: порт «${q.id}» открыт — поставьте заглушку или соедините`,
-        part: pt.id
-      });
-    }
+    if (K.fam === 'oend' && q.id !== 'a') continue;
+    if (K.fam === 'pipe') continue;
+    out.push({
+      sev: 'warn',
+      msg: `${nameOf(pt)}: порт «${q.id}» открыт — поставьте заглушку или соедините`,
+      part: pt.id
+    });
   }
-  for (const l of c.links || []) {
-    const pa = byId.get(l.a.part),
-      pb = byId.get(l.b.part);
-    if (!pa || !pb) continue;
-    const qa = mpPorts(pa).find(q => q.id === l.a.port),
-      qb = mpPorts(pb).find(q => q.id === l.b.port);
-    if (!qa || !qb) continue;
-    if (qa.thr && qb.thr && qa.thr !== qb.thr)
+  for (const { pa, pb, qa, qb } of asmLinkEnds(MP_KIT, c)) {
+    // the rule of the joint (a thread to the same thread, a plain end to the same diameter) is in the registry of the core: asmJoint
+    const j = asmJointOf(qa, qb);
+    if (j.st === 'bad')
       out.push({
         sev: 'warn',
-        msg: `Не совпадает резьба в соединении ${nameOf(pa)} — ${nameOf(pb)}: ${qa.thr} и ${qb.thr}`,
-        part: pa.id
-      });
-    else if (qa.pd && qb.pd && !qa.thr && !qb.thr && qa.pd !== qb.pd)
-      out.push({
-        sev: 'warn',
-        msg: `Не совпадает диаметр в соединении ${nameOf(pa)} — ${nameOf(pb)}: Ø${qa.pd} и Ø${qb.pd}`,
+        msg: `${j.why} в соединении ${nameOf(pa)} — ${nameOf(pb)}: ${j.sa} и ${j.sb}`,
         part: pa.id
       });
     if (Math.hypot(...v3sub(qa.p, qb.p)) > 3)
@@ -1179,57 +1211,19 @@ export function mpChecks(e) {
 }
 /** The intersections of the parts of a node of version 2 (the parts joined by a link and the pipes of the user are not counted), in the form of mfClash: [{ a, b, msg }]. */
 export function mpClash(e) {
-  const c = e.cfg,
-    out = [];
-  const bx = mfBoxes(e);
+  const c = e.cfg;
   const parts = new Map((c.parts || []).map(p => [p.id, p]));
-  // parts joined directly or through one part between them (a fitting between a valve and an end) do not count as intersecting
-  const nb = new Map();
-  for (const l of c.links || []) {
-    if (!nb.has(l.a.part)) nb.set(l.a.part, new Set());
-    if (!nb.has(l.b.part)) nb.set(l.b.part, new Set());
-    nb.get(l.a.part).add(l.b.part);
-    nb.get(l.b.part).add(l.a.part);
-  }
-  const linked = new Set();
-  for (const [a, s1] of nb)
-    for (const b of s1) {
-      linked.add(a + '|' + b);
-      for (const d of nb.get(b)) linked.add(a + '|' + d);
-    }
-  const grp = a => a.split('|')[0];
-  const skip = b => {
-    const p = parts.get(grp(b.a));
-    return !p || p.k === 'cab' || (p.k === 'pipe' && !p.prm.as);
-  };
-  for (let i = bx.length - 1; i >= 0; i--) if (skip(bx[i])) bx.splice(i, 1);
-  for (const b of bx)
-    if (b.mn[1] < -1 && !/Кронштейн/.test(b.n))
-      out.push({
-        a: b.a,
-        b: null,
-        msg: `${b.n} заходит в стену на ${Math.round(-b.mn[1])} мм — увеличьте отступ от стены`
-      });
-  for (let i = 0; i < bx.length; i++)
-    for (let j = i + 1; j < bx.length; j++) {
-      const A = bx[i],
-        B = bx[j];
-      const ga = grp(A.a),
-        gb = grp(B.a);
-      if (ga === gb || linked.has(ga + '|' + gb)) continue;
-      const tol = 2;
-      let ov = true;
-      for (let k = 0; k < 3; k++)
-        if (A.mx[k] - tol <= B.mn[k] || B.mx[k] - tol <= A.mn[k]) {
-          ov = false;
-          break;
-        }
-      if (ov) {
-        const dpt = Math.min(...[0, 1, 2].map(k => Math.min(A.mx[k], B.mx[k]) - Math.max(A.mn[k], B.mn[k])));
-        if (dpt > 3) out.push({ a: A.a, b: B.a, msg: `Пересечение: ${A.n} и ${B.n} (≈${Math.round(dpt)} мм)` });
-      }
-    }
-  return out;
+  return asmClashBoxes(mfBoxes(e), c.links, {
+    // the cabinet and the pipes of the user are not checked
+    skip: b => {
+      const p = parts.get(b.a.split('|')[0]);
+      return !p || p.k === 'cab' || (p.k === 'pipe' && !p.prm.as);
+    },
+    each: b =>
+      b.mn[1] < -1 && !/Кронштейн/.test(b.n)
+        ? { a: b.a, b: null, msg: `${b.n} заходит в стену на ${Math.round(-b.mn[1])} мм — увеличьте отступ от стены` }
+        : null
+  });
 }
 /** The checks of a node of version 2 for the project check rule: [{ sev, msg }] (empty for a node of the old format). */
 export function mfNodeChecks(e) {

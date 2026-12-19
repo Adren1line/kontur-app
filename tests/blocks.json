@@ -2635,5 +2635,65 @@
     "building",
     "hvac",
     "plumbing"
+  ],
+  "1500-asm-core-manifold.test.js": [
+    "assembly",
+    "plumbing"
+  ],
+  "1501-asm-ports-joints.test.js": [
+    "assembly",
+    "plumbing"
+  ],
+  "1502-asm-chain-line.test.js": [
+    "assembly",
+    "plumbing"
+  ],
+  "1503-asm-branch-swap-len.test.js": [
+    "assembly",
+    "plumbing"
+  ],
+  "1504-asm-type.test.js": [
+    "assembly",
+    "plumbing",
+    "spec",
+    "checks"
+  ],
+  "1505-asm-dock-ports.test.js": [
+    "assembly",
+    "routing",
+    "plumbing"
+  ],
+  "1506-asm-variants.test.js": [
+    "assembly",
+    "plumbing"
+  ],
+  "1507-asm-polokal-browser.test.js": [
+    "assembly",
+    "plumbing",
+    "view3d"
+  ],
+  "1520-ws2-composite-type.test.js": [
+    "building"
+  ],
+  "1521-ws2-buildup-frame.test.js": [
+    "building",
+    "hvac"
+  ],
+  "1522-ws2-buildup-loc.test.js": [
+    "building",
+    "commands"
+  ],
+  "1523-ws2-buildup-spec.test.js": [
+    "building",
+    "spec"
+  ],
+  "1524-ws2-old-projects.test.js": [
+    "building",
+    "samples"
+  ],
+  "1525-ws2-buildup-browser.test.js": [
+    "building",
+    "views",
+    "shell"
   ]
 }

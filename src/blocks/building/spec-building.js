@@ -22,7 +22,7 @@ import { SND_PLATE } from './sound-systems.js';
 import { getProf } from './walls/profiles.js';
 import { arcOf } from './walls/wall-arc.js';
 import { cornerFinishQty } from './walls/wall-corners.js';
-import { KN, MATS, SHEETS, computeType, isKnauf, typeOf } from './walls/wall-types.js';
+import { KN, MATS, SHEETS, computeType, isKnauf, isMasonryCls, typeOf } from './walls/wall-types.js';
 import { gklWall, hosted, joinsAll } from './walls/walls.js';
 
 /** Type, computed type, length (mm) and net area (m², without the openings) of a wall; shared with the finishes table. */
@@ -446,5 +446,25 @@ function customSpec(e, ty, ct, A, put, kn, mas) {
     const md = MATS[l.m];
     if (md && (md.cls === 'plas' || /клей/i.test(l.m))) row(mas, l.m + l.th, `${l.m}, ${fmt(l.th)} мм`, 'м²', A);
     else row(mas, 'v' + l.m, l.m, 'м³', (A * l.th) / 1000, 3);
+  }
+  // a composite wall «основа + нарост» (ws2): the base by its area too; the reveals that close the build-up at the
+  // openings and at the free ends — their boards join the boards of the side, the second contour of profiles is named
+  if (ct.info.comp) {
+    for (const l of L)
+      if (!l.frame && isMasonryCls(l.cls))
+        row(mas, 'a' + l.m + l.th, `${l.m}, ${fmt(l.th)} мм — основа под нарост на каркасе`, 'м²', A);
+    const G = gklWall(e);
+    if (G && G.rev) {
+      const by = new Map();
+      for (const b of G.rev.boards) by.set(b.sheet, (by.get(b.sheet) || 0) + (b.w * b.h) / 1e6);
+      for (const [sh, ra] of by) {
+        const l = L.find(x => x.cls === 'gkl' && x.sheet === sh);
+        if (!l) continue;
+        row(kn, 'cb' + sh, `${l.m} (+5 %)`, 'м²', ra * 1.05);
+        row(kn, 'crv' + sh, `в т. ч. откосы нароста у проёмов и торцов — ${l.m}`, 'м²', ra);
+      }
+      const pm = G.rev.studs.reduce((a, x) => a + x.z1 - x.z0, 0) + G.rev.tracks.reduce((a, x) => a + x.x1 - x.x0, 0);
+      row(kn, 'crp', 'в т. ч. обрамление откосов нароста на основе (второй контур профилей у проёмов)', 'м', pm / 1000);
+    }
   }
 }

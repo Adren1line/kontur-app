@@ -17,6 +17,7 @@ import { P, dist, dot, inPoly, segPt, segSeg, sub } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { entsPush, entsSplice, newId } from '../../core/model-api.js';
 import { XT } from '../../core/xt.js';
+import { asmAutoBlock } from '../assembly/index.js';
 import { distToPoly, lvCur, wallInfo } from '../building/index.js';
 import { defineTools, selEnts } from '../commands/index.js';
 import { devF } from '../routing/index.js';
@@ -341,6 +342,8 @@ function sewOutlets(fixes) {
  * opts.fixes: fixtures to connect (default: all of the level), opts.riser: the riser fixture.
  */
 export function sewerGenerate(opts = {}) {
+  // the manual variant of the sewer is active (an assembly, blocks/assembly): the auto route is not laid and the assembly is not touched
+  if (asmAutoBlock('k')) return { err: asmAutoBlock('k') };
   const fixes = opts.fixes || S.ents.filter(e => e.type === 'fix');
   const risers = S.ents.filter(e => e.type === 'fix' && e.kind === 'riserK');
   const outs = sewOutlets(fixes);

@@ -8,7 +8,8 @@ import { S } from '../../../core/document.js';
 import { D2R } from '../../../core/env.js';
 import { add, mul } from '../../../core/geom.js';
 import { getProf } from '../walls/profiles.js';
-import { opInfo } from '../walls/walls.js';
+import { computeType, typeOf } from '../walls/wall-types.js';
+import { coreRangeT, opInfo } from '../walls/walls.js';
 import { frameForHinges } from './hinge-mill.js';
 
 /* door configurator */
@@ -138,13 +139,17 @@ export function doorModel(e) {
   const I = opInfo(e);
   if (!I) return null;
   const c = e.cfg || defDoorCfg();
-  const T = I.w.th,
-    W = e.w,
+  const W = e.w,
     H = e.h;
   const sd = e.flip ? -1 : 1,
     u = I.wi.u,
     nA = mul(I.wi.n, sd),
     O = add(I.w.a, mul(u, I.t - W / 2));
+  // the seat of the frame across a composite wall «основа + нарост» (ws2): 'face' — in the finished face of the wall
+  // (the plane of the build-up), 'core' — in the base (masonry): the frame, the extension and the casings live in the
+  // thickness of the base, the build-up in front of them is a reveal as deep as the build-up (no casing on that side)
+  const seat = doorSeat(e, I.w);
+  const T = I.w.th - seat.a - seat.b;
   const mir = c.mode === 'hidden' && c.flushSide === 'opposite';
   const Dm = d => (mir ? -T - d : d);
   // the jamb thickened under concealed hinges (hinge-mill.js): the plan, the 3D and the drawings take the same profile
@@ -188,12 +193,12 @@ export function doorModel(e) {
       bx = C2[0] - F[0] + Ex;
     }
   }
-  if (c.casing.a) {
+  if (c.casing.a && seat.a < 0.5) {
     const cp = getProf(c.casing.prof, 'casing'),
       Wn = cp.an.W || [0, 0];
     casA = { prof: cp, pts: cp.pts.map(p => [p[0] - Wn[0] + Cx, p[1] - Wn[1]]) };
   }
-  if (c.casing.b) {
+  if (c.casing.b && seat.b < 0.5) {
     const cp = getProf(c.casing.prof, 'casing'),
       Wn = cp.an.W || [0, 0];
     casB = { prof: cp, pts: cp.pts.map(p => [p[0] - Wn[0] + bx, -T - (p[1] - Wn[1])]) };
@@ -229,8 +234,28 @@ export function doorModel(e) {
   if (rb && th > rb.depth - 0.5) leaves.forEach(l => leafStep(l, rb, { W, H, Lx, Ly, th, Dm }));
   // the plan section of every leaf (view2d draws it turned by leafRot)
   for (const l of leaves) l.outline = leafOutline(l);
-  const Wp = (s, d) => add(add(O, mul(u, s)), mul(nA, T / 2 + d));
-  return { I, c, T, W, H, u, nA, O, Wp, Dm, frPts, ext, casA, casB, leaves, Lx, Ly, Cx, Ex, span, th, zb, zt, fr, mir };
+  const Wp = (s, d) => add(add(O, mul(u, s)), mul(nA, I.w.th / 2 - seat.a + d));
+  return {
+    ...{ I, c, T, W, H, u, nA, O, Wp, Dm, frPts, ext, casA, casB, leaves, Lx, Ly, Cx, Ex, span, th, zb, zt, fr, mir },
+    seat
+  };
+}
+/**
+ * Where the frame of a door sits across its wall: the depths of the build-ups in front of the frame (`a` — on the
+ * side the door opens to) and behind it (`b`), mm. Zero on both sides unless the door is seated in the base
+ * (`cfg.seat === 'core'`) of a composite wall «основа + нарост».
+ * @param {object} e door
+ * @param {object} w its wall
+ * @returns {{a:number,b:number,comp:boolean}} comp — the wall is a composite one (the choice makes sense)
+ */
+function doorSeat(e, w) {
+  const t = typeOf(w);
+  const comp = !!(t && computeType(t).info.comp);
+  if (!comp || !e.cfg || e.cfg.seat !== 'core') return { a: 0, b: 0, comp };
+  const cr = coreRangeT(t, w.th);
+  const p = Math.max(0, w.th / 2 - cr.y1),
+    n = Math.max(0, cr.y0 + w.th / 2);
+  return e.flip ? { a: n, b: p, comp } : { a: p, b: n, comp };
 }
 /** Clearances of a stepped (entry) leaf in the rabbet of a steel frame, mm: the lip back to the stop face (the seal
  * contour is squeezed there) and the body of the leaf to the stop edge. Owner's rule 3–4 mm; the section:

@@ -141,7 +141,8 @@ export {
   passSpan,
   wallAxisHit,
   wallPassCuts,
-  wallPassGeom
+  wallPassGeom,
+  wallPasses
 } from './walls/wall-passes.js';
 export {
   FIN,
@@ -150,6 +151,7 @@ export {
   RAL,
   SHEETS,
   WALL_PRESETS,
+  buildupOf,
   cavityOf,
   computeType,
   coreOf,
@@ -158,13 +160,16 @@ export {
   findOrMakeType,
   isFramedType,
   isKnauf,
+  isMasonryCls,
   isRC,
   knName,
   knaufToCustom,
   presetLabel,
   presetType,
+  setBuildup,
   tcache,
-  typeOf
+  typeOf,
+  wallBaseOf
 } from './walls/wall-types.js';
 export {
   RFK,

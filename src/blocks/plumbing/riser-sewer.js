@@ -10,13 +10,10 @@
 import { lvCur } from '../building/index.js';
 import { libModel, libModelPut, libModelReady } from '../catalog/index.js';
 import { DIRECT_MAX, clampCfg, clampMode, clampRodRows, clampTop, clampsOn, rodLen, sewClampGap } from './clamp-fix.js';
+import { fitXf } from './pipe-fit.js';
+import { clampStep, sockClampTs } from './pipe-network.js';
+import { V3d, V3m, V3n, V3s } from './pipes.js';
 import {
-  V3d,
-  V3m,
-  V3n,
-  V3s,
-  clampStep,
-  fitXf,
   pkCross,
   pkElbowRec,
   pkFind,
@@ -35,9 +32,8 @@ import {
   sfitFixRows,
   sfitLens,
   sfitPipeName,
-  sfitRunPieces,
-  sockClampTs
-} from './index.js';
+  sfitRunPieces
+} from './sewer-fit.js';
 
 /** DN of the riser. */
 const RK_D = 110;

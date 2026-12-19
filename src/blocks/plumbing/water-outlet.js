@@ -14,22 +14,10 @@ import { addEnt, changed, pushUndo } from '../../core/history.js';
 import { libModel, libModelInfo, libModelPut } from '../catalog/index.js';
 import { LP, devF, devS } from '../routing/index.js';
 import { esc } from '../uikit/index.js';
-import {
-  FIXK,
-  FIX_ACT,
-  FIX_INFO,
-  PSYS,
-  WV_ELB,
-  fitFind,
-  fitPort,
-  fitRow,
-  fitSleeve,
-  fitXf,
-  portsOf,
-  wvFace,
-  wvOut,
-  wvValve
-} from './index.js';
+import { FIXK, FIX_ACT, FIX_INFO } from './fixtures.js';
+import { fitFind, fitPort, fitRow, fitSleeve, fitXf } from './pipe-fit.js';
+import { PSYS, portsOf } from './pipes.js';
+import { WV_ELB, wvFace, wvOut, wvValve } from './wall-valve.js';
 
 /** Purposes: name, default height of the outlet axes above the finished floor, library modules of the in-module version. */
 const WOUT_USE = {

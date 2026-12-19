@@ -104,7 +104,7 @@
 | `lazyPart` | `src/blocks/view3d/scene.js` | electrical (1) |
 | `lodOk` | `src/blocks/view3d/scene.js` | furniture (1) |
 | `matFor` | `src/blocks/view3d/scene.js` | building (2) |
-| `meshGroup` | `src/blocks/view3d/scene.js` | building (16), electrical (8), furniture (6), hvac (6), finishes (5), network (2), plumbing (2), shell (2), commands (1), heating (1), routing (1), views (1) |
+| `meshGroup` | `src/blocks/view3d/scene.js` | building (16), electrical (8), furniture (6), hvac (6), finishes (5), network (2), plumbing (2), shell (2), assembly (1), commands (1), heating (1), routing (1), views (1) |
 | `req3` | `src/blocks/view3d/scene.js` | shell (3), views (3), commands (1), furniture (1) |
 | `sceneState` | `src/blocks/view3d/scene.js` | shell (6), views (2), commands (1), drafting (1), electrical (1), hvac (1), network (1), view2d (1) |
 | `setCamView` | `src/blocks/view3d/scene.js` | views (1) |

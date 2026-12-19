@@ -34,14 +34,14 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `P` | 9 | э | geometry (building 25, drafting 13, electrical 11, hvac 11, plumbing 6, finishes 5, furniture 5, io 5, shell 5, views 5, network 4, samples 4, view2d 4, view3d 3, commands 2, routing 2, agent 1, catalog 1, checks 1, heating 1, model 1) |
+| `P` | 9 | э | geometry (building 25, drafting 13, electrical 11, hvac 11, plumbing 6, finishes 5, furniture 5, io 5, shell 5, views 5, network 4, samples 4, view2d 4, view3d 3, commands 2, routing 2, agent 1, assembly 1, catalog 1, checks 1, heating 1, model 1) |
 | `add` | 10 | э | (building 22, drafting 10, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, view2d 3, commands 2, views 2, agent 1, heating 1, model 1, network 1, routing 1) |
-| `sub` | 11 | э | (building 22, drafting 12, plumbing 10, furniture 8, finishes 7, electrical 6, hvac 4, shell 4, views 4, io 3, samples 3, view2d 3, commands 2, agent 1, heating 1, model 1, network 1, routing 1, view3d 1) |
+| `sub` | 11 | э | (building 22, drafting 12, plumbing 11, furniture 8, finishes 7, electrical 6, hvac 4, shell 4, views 4, io 3, samples 3, view2d 3, commands 2, agent 1, heating 1, model 1, network 1, routing 1, view3d 1) |
 | `mul` | 12 | э | (building 23, drafting 9, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, views 3, commands 2, view2d 2, agent 1, heating 1, model 1, network 1, routing 1) |
-| `dot` | 13 | э | (building 15, plumbing 9, drafting 8, finishes 6, electrical 5, furniture 4, samples 3, views 3, commands 2, hvac 2, view2d 2, agent 1, heating 1, io 1, model 1, network 1, routing 1) |
+| `dot` | 13 | э | (building 15, plumbing 10, drafting 8, finishes 6, electrical 5, furniture 4, samples 3, views 3, commands 2, hvac 2, view2d 2, agent 1, heating 1, io 1, model 1, network 1, routing 1) |
 | `cross` | 14 | э | (drafting 4, building 2, io 2, view2d 2, commands 1, heating 1, hvac 1, plumbing 1) |
 | `len` | 15 | э | (drafting 4, building 2, commands 2, io 1, model 1, plumbing 1) |
-| `dist` | 16 | э | (building 23, plumbing 14, drafting 13, electrical 11, hvac 10, finishes 6, furniture 6, network 5, views 4, shell 3, view2d 3, commands 2, io 2, samples 2, agent 1, heating 1, model 1, routing 1, view3d 1) |
+| `dist` | 16 | э | (building 23, plumbing 15, drafting 13, electrical 11, hvac 10, finishes 6, furniture 6, network 5, views 4, shell 3, view2d 3, commands 2, io 2, samples 2, agent 1, assembly 1, heating 1, model 1, routing 1, view3d 1) |
 | `nrm` | 17 | э | (building 10, drafting 9, electrical 5, furniture 4, finishes 3, hvac 3, commands 2, plumbing 2, shell 2, view2d 2, views 2, heating 1, io 1, model 1, routing 1, view3d 1) |
 | `ang` | 21 | э | (drafting 11, building 5, finishes 3, electrical 2, view2d 2, commands 1, furniture 1, io 1, model 1, plumbing 1, shell 1) |
 | `polar` | 22 | э | (drafting 9, view2d 2, building 1, furniture 1, io 1, model 1, shell 1) |
@@ -53,7 +53,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `fmt` | 37 | э | (building 19, shell 12, views 10, drafting 7, finishes 6, hvac 6, plumbing 6, electrical 3, commands 2, network 2, routing 2, furniture 1, uikit 1, view2d 1, view3d 1) |
 | `fmtMoney` | 41 | э | (shell 1) |
 | `clamp` | 42 | э | (building 8, electrical 8, drafting 5, plumbing 4, shell 3, commands 2, finishes 2, hvac 2, io 2, view2d 2, furniture 1, routing 1, view3d 1) |
-| `segPt` | 43 | э | (building 12, plumbing 9, electrical 8, hvac 5, finishes 4, drafting 3, furniture 3, commands 2, network 2, io 1, model 1, shell 1, view2d 1, views 1) |
+| `segPt` | 43 | э | (building 12, plumbing 9, electrical 8, hvac 5, finishes 4, drafting 3, furniture 3, commands 2, network 2, assembly 1, io 1, model 1, shell 1, view2d 1, views 1) |
 | `segSeg` | 50 | э | (building 2, hvac 2, electrical 1, model 1, plumbing 1, view2d 1) |
 | `lineLine` | 60 | э | (drafting 1, view2d 1) |
 | `segCirc` | 66 | э | (model 1, view2d 1) |
@@ -62,7 +62,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `onArc` | 111 | э | (view2d 2, model 1) |
 | `polyArea` | 112 | э | (building 11, drafting 5, electrical 2, finishes 2, furniture 2, heating 2, hvac 2, agent 1, commands 1, io 1, network 1) |
 | `polyCentroid` | 121 | э | (building 9, electrical 2, network 2, shell 2, commands 1, drafting 1, finishes 1, furniture 1, heating 1, hvac 1, model 1, plumbing 1, view2d 1) |
-| `inPoly` | 143 | э | (building 18, plumbing 8, electrical 7, furniture 6, hvac 6, drafting 4, finishes 3, commands 1, heating 1, model 1, network 1) |
+| `inPoly` | 143 | э | (building 18, plumbing 9, electrical 7, furniture 6, hvac 6, drafting 4, finishes 3, commands 1, heating 1, model 1, network 1) |
 | `convexHull` | 152 | э | (building 1, catalog 1, plumbing 1) |
 | `filletPoly` | 179 | э | Rounds the corners of a closed polygon (building 1) |
 | `arcPts` | 228 | э | Points of the short arc around C from P1 to P2 (both on the circle), including the ends (building 1) |
@@ -102,7 +102,7 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `mitreRing` | 273 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
 | `flexRoundR` | 308 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
 | `roundPath` | 311 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
-| `MB` | 383 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, commands 1, heating 1, routing 1) |
+| `MB` | 383 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, assembly 1, commands 1, heating 1, routing 1) |
 | `detailSize` | 1536 | — | Characteristic size of the details in a flat triangle array (9 numbers a triangle): the mean of the longest edge of a triangle, mm |
 | `lodCells` | 1553 | — | Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL |
 
@@ -138,7 +138,7 @@ Parametric linear parts from manufacturer models («профиль-сечени�
 | `profileLoad` | 46 | э | Starts the load of the geometry of a model (once) and tells whether it is ready: the generator that waits for a model asks with this (electrical 1) |
 | `profileReady` | 50 | э | True when the geometry of the model is loaded (for the cache keys of the 3D items; no load is started) (building 2, plumbing 2, electrical 1) |
 | `profileProps` | 58 | э | Properties of the section of a profile model for the strength checks: { w, h, t, I, W, Ib, Wb, kg } — size across and along v, an equivalen… (building 1) |
-| `profileExtrude` | 84 | э | Extrudes the section of a profile model along a line: map(s, x, y) gives the 3D point of the section point (x, y) at the distance s; the ba… (building 2, plumbing 2, electrical 1, furniture 1) |
+| `profileExtrude` | 84 | э | Extrudes the section of a profile model along a line: map(s, x, y) gives the 3D point of the section point (x, y) at the distance s; the ba… (plumbing 3, building 2, electrical 1, furniture 1) |
 | `angleSeat` | 180 | — | Seat of the connecting angle in the model's own axes, from the ports of the model: { c: [x, y, z] } — the point where the face of the profi… |
 | `profileAngle` | 192 | э | Puts the connecting angle into a joint: P — the point where the face of the profile A meets the face of the profile B, ey — the unit vector… (plumbing 2, building 1) |
 | `modelPlace` | 207 | э | Puts a whole model (all its parts) of the library into a mesh builder: map(x, y, z) places a point of the model (axes of the model after it… (building 1) |

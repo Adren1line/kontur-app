@@ -11,7 +11,7 @@ const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'src'), OUT = pat
 const t0 = Date.now();
 
 // ---------------------------------------------------------------- block mapping
-const LAYER = { kernel: 0, geometry: 0, model: 1, commands: 2, view2d: 2, view3d: 2, routing: 2, spec: 2, checks: 2, io: 2, catalog: 2,
+const LAYER = { kernel: 0, geometry: 0, model: 1, commands: 2, view2d: 2, view3d: 2, routing: 2, spec: 2, checks: 2, io: 2, catalog: 2, assembly: 2,
   drafting: 3, building: 3, finishes: 3, furniture: 3, electrical: 3, plumbing: 3, heating: 3, hvac: 3, network: 3, views: 3, shell: 4, agent: 4, samples: 4 };
 const DISCIPLINES = new Set(['drafting', 'building', 'finishes', 'furniture', 'electrical', 'plumbing', 'heating', 'hvac', 'network', 'views']);
 const ALLOWED_DISC = new Set(['finishes>building', 'furniture>building']);

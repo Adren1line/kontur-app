@@ -15,7 +15,7 @@
 |---|---|---|
 | 0 | kernel, geometry | шина событий, окружение; геометрия, сетки, CSG |
 | 1 | model | документ `S`, история и отмена (`tx`), реестр типов `XT`, запрос `query`, функции записи `model-api` |
-| 2 | commands, view2d, view3d, routing, spec, checks, io, catalog, uikit | сервисы: команды, план, 3D, трассировка и порты, спецификация, проверки, файлы, каталог, формы |
+| 2 | commands, view2d, view3d, routing, spec, checks, io, catalog, uikit, assembly | сервисы: команды, план, 3D, трассировка и порты, спецификация, проверки, файлы, каталог, формы, ядро сборки по портам (тип `asm`) |
 | 3a | building, drafting | конструкции и черчение — основа для дисциплин |
 | 3b | electrical, plumbing, heating, hvac, finishes, furniture, views | дисциплины; друг друга не импортируют |
 | 4 | shell, agent | интерфейс приложения, ИИ-агент |

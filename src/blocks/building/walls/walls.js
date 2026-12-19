@@ -26,6 +26,7 @@ import { HANGER_H, HANGER_W, hangerPut, studPut, trackPut } from './frame-parts.
 import { SH_W, chooseOff, gklSheetsState, pack1D, packSheets, sheetLen, studStock, surfPieces } from './gkl-sheets.js';
 import { barPlan } from './profile-stock.js';
 import { arcBendPoly, arcLocal, arcOf, wArcTan } from './wall-arc.js';
+import { buildupPasses, buildupReveals, buildupSides, drawBuildupPlan } from './wall-buildup.js';
 import {
   applyCornerClips,
   cornerArcs,
@@ -34,7 +35,7 @@ import {
   wallCornerFrame,
   wallCornerMods
 } from './wall-corners.js';
-import { KN, SHEETS, computeType, isFramedType, syncTypeNames, typeOf } from './wall-types.js';
+import { KN, SHEETS, computeType, isFramedType, isMasonryCls, syncTypeNames, typeOf } from './wall-types.js';
 
 /* BIM element geometry */
 let wcache = new Map(),
@@ -106,7 +107,16 @@ export const RFK = {
   none: 'Без усиления'
 };
 export const RFLIM = { wood: 25, ua: 50, ps2: 25, none: 15 }; // ориентировочные пределы массы полотна, кг
-function coreRangeT(t, th) {
+/**
+ * The core (the bearing layer, «основа») of a wall type across its thickness, in the frame of the wall (y from the
+ * axis, + to the side А).
+ * @param {object} t wall type
+ * @param {number} [th] full thickness (default: of the type)
+ * @param {boolean} [old] the rule before ws2 (v59.240 and older): the frame of a build-up counted as the core
+ *   together with the masonry — only for the migration that keeps the old walls in place
+ * @returns {{y0:number,y1:number}}
+ */
+export function coreRangeT(t, th, old) {
   const ct = computeType(t);
   th = th ?? ct.total;
   let y = th / 2;
@@ -115,6 +125,11 @@ function coreRangeT(t, th) {
     y -= l.th;
     return r;
   });
+  // a composite wall (masonry + a build-up on a frame, ws2): the core is the masonry alone — the build-up is an outer
+  // layer that moves when the build-up changes (rule of the owner: «основа на месте, смещается нарост ГКЛ»)
+  const mas = old ? [] : L.filter(r => !r.l.frame && isMasonryCls(r.l.cls));
+  if (mas.length && L.some(r => r.l.frame))
+    return { y0: Math.min(...mas.map(r => r.y0)), y1: Math.max(...mas.map(r => r.y1)) };
   // the core: masonry, concrete, frames; insulation outside a frame is not the core (the outer wall: the core face is
   // the face of the aerated concrete under the insulation, as the core of Revit)
   let c = L.filter(r => r.l.frame || !['plas', 'gkl', 'air', 'ins'].includes(r.l.cls));
@@ -123,7 +138,7 @@ function coreRangeT(t, th) {
   if (!c.length) return { y0: -th / 2, y1: th / 2 };
   return { y0: Math.min(...c.map(r => r.y0)), y1: Math.max(...c.map(r => r.y1)) };
 }
-export function locOffT(t, loc, th) {
+export function locOffT(t, loc, th, old) {
   const ct = computeType(t);
   th = th ?? ct.total;
   switch (loc) {
@@ -132,13 +147,13 @@ export function locOffT(t, loc, th) {
     case 'fb':
       return -th / 2;
     case 'core': {
-      const c = coreRangeT(t, th);
+      const c = coreRangeT(t, th, old);
       return (c.y0 + c.y1) / 2;
     }
     case 'ka':
-      return coreRangeT(t, th).y1;
+      return coreRangeT(t, th, old).y1;
     case 'kb':
-      return coreRangeT(t, th).y0;
+      return coreRangeT(t, th, old).y0;
   }
   return 0;
 }
@@ -891,6 +906,19 @@ export function gklWall(w) {
       if (k.end === 0) fx0 = Math.max(fx0, k.xT);
       else fx1 = Math.min(fx1, k.xT);
     }
+  // a composite wall «основа + нарост» (wall-buildup.js): the contour of the build-up is closed at the openings and at
+  // the free ends by a reveal board `rv` thick — the jamb studs and the lintels step back by it
+  const BU = t.kind === 'custom' && ct.info.comp && !wi.arc ? buildupSides(w, sec) : null;
+  const rv = BU ? BU.tb : 0;
+  const freeEnds = [];
+  if (BU)
+    for (const k of [0, 1]) {
+      const E = J && J.ends[k];
+      if (E && E.mode !== 'none' && (E.parts.length || E.host)) continue;
+      if (k === 0) freeEnds.push({ x: (fx0 += rv), dir: 1 });
+      else freeEnds.push({ x: (fx1 -= rv), dir: -1 });
+    }
+  const pops = BU ? buildupPasses(w, wi) : [];
   const hasFrame = (t.kind === 'custom' ? cav.length > 0 : t.sys !== 'С631') && fx1 - fx0 > 60;
   const studs = [],
     tracks = [],
@@ -907,7 +935,11 @@ export function gklWall(w) {
     cand.push({ x: fx0, k: 'end', dir: 1 }, { x: fx1, k: 'end', dir: -1 });
     for (let x = fx0 + step; x < fx1 - 50; x += step) cand.push({ x, k: 'reg', dir: 1 });
     for (const o of fops) {
-      cand.push({ x: o.x0, k: o.door ? 'door' : 'op', dir: -1, o }, { x: o.x1, k: o.door ? 'door' : 'op', dir: 1, o });
+      const r_ = o.niche ? 0 : rv;
+      cand.push(
+        { x: o.x0 - r_, k: o.door ? 'door' : 'op', dir: -1, o },
+        { x: o.x1 + r_, k: o.door ? 'door' : 'op', dir: 1, o }
+      );
     }
     for (const tj of tees) {
       const xc = clamp(tj.x - 25, fx0 + 55, fx1 - 105);
@@ -928,7 +960,18 @@ export function gklWall(w) {
     for (const c of xs) {
       const o = fops.find(o => c.x > o.x0 + 20 && c.x < o.x1 - 20);
       const rf = c.k === 'door' ? rfOf(c.o.d, t) : null;
-      if (!o)
+      // a pass of a route (a duct, a pipe) in the way of the stud: the stud is cut, trimmers close the frame (below)
+      const xa = Math.min(c.x, c.x + 50 * c.dir),
+        xb = Math.max(c.x, c.x + 50 * c.dir);
+      const hit = o ? [] : pops.filter(q => xa < q.x1 && xb > q.x0);
+      if (hit.length) {
+        for (const q of hit) q.cut = true;
+        for (const g of rectSub(
+          { x0: 0, x1: 2, z0: 0, z1: Hh },
+          hit.map(q => ({ x0: -1, x1: 3, z0: q.z0, z1: q.z1 }))
+        ))
+          if (g.z1 - g.z0 > 50) studs.push({ x: Math.round(c.x), z0: g.z0, z1: g.z1, kind: 'short', dir: c.dir });
+      } else if (!o)
         studs.push({
           x: Math.round(c.x),
           z0: 0,
@@ -939,8 +982,9 @@ export function gklWall(w) {
           door: c.k === 'door' ? c.o.id : null
         });
       else {
-        if (o.z0 > 50) studs.push({ x: Math.round(c.x), z0: 0, z1: o.z0, kind: 'short', dir: c.dir });
-        if (o.z1 < Hh - 50) studs.push({ x: Math.round(c.x), z0: o.z1, z1: Hh, kind: 'short', dir: c.dir });
+        const r_ = o.niche ? 0 : rv;
+        if (o.z0 > 50) studs.push({ x: Math.round(c.x), z0: 0, z1: o.z0 - r_, kind: 'short', dir: c.dir });
+        if (o.z1 < Hh - 50) studs.push({ x: Math.round(c.x), z0: o.z1 + r_, z1: Hh, kind: 'short', dir: c.dir });
       }
     }
     let segs = [[fx0, fx1]];
@@ -949,15 +993,26 @@ export function gklWall(w) {
         o.x1 <= a || o.x0 >= b
           ? [[a, b]]
           : [
-              [a, o.x0],
-              [o.x1, b]
+              [a, o.x0 - rv],
+              [o.x1 + rv, b]
             ].filter(([p, q]) => q - p > 1)
       );
     segs.forEach(([a, b]) => tracks.push({ x0: a, x1: b, z: 0, kind: 'bot' }));
     tracks.push({ x0: fx0, x1: fx1, z: Hh, kind: 'top' });
     for (const o of fops) {
-      if (o.z1 < Hh - 1) tracks.push({ x0: o.x0, x1: o.x1, z: o.z1, kind: 'lint' });
-      if (o.z0 > 1) tracks.push({ x0: o.x0, x1: o.x1, z: o.z0, kind: 'lint' });
+      const r_ = o.niche ? 0 : rv;
+      if (o.z1 < Hh - 1) tracks.push({ x0: o.x0 - r_, x1: o.x1 + r_, z: o.z1 + r_, kind: 'lint' });
+      // the sill track of a build-up opens downwards (the short studs stand in it; its flanges would pierce the reveal)
+      if (o.z0 > 1) tracks.push({ x0: o.x0 - r_, x1: o.x1 + r_, z: o.z0 - r_, kind: 'lint', up: !BU });
+    }
+    // trimmers of the passes that cut a stud: from the whole stud on the left to the one on the right, above and below
+    for (const q of pops) {
+      if (!q.cut) continue;
+      const whole = studs.filter(st => st.z0 <= q.z0 && st.z1 >= q.z1);
+      const xl = Math.max(fx0, ...whole.filter(st => st.x <= q.x0).map(st => st.x)),
+        xr = Math.min(fx1, ...whole.filter(st => st.x >= q.x1).map(st => st.x));
+      if (q.z1 < Hh - 1) tracks.push({ x0: xl, x1: xr, z: q.z1, kind: 'trim', up: true });
+      if (q.z0 > 1) tracks.push({ x0: xl, x1: xr, z: q.z0, kind: 'trim', up: false });
     }
     // brackets / direct hangers from the studs to the base wall (linings, «наросты» with a gap to the wall)
     for (const c of cav) {
@@ -965,10 +1020,12 @@ export function gklWall(w) {
       const i = sec.indexOf(c);
       const boardsUp = sec.slice(0, i).some(l => l.cls === 'gkl'),
         boardsDn = sec.slice(i + 1).some(l => l.cls === 'gkl');
-      if (boardsUp && boardsDn) continue; // a partition: nothing to fix to
-      const dn = !boardsDn; // base wall on the −y side
+      // a composite wall: the brackets go to the face of its own base (masonry), on either side of it
+      const bs = BU && BU.sides.find(x => x.c === c);
+      if (!bs && boardsUp && boardsDn) continue; // a partition: nothing to fix to
+      const dn = bs ? bs.side > 0 : !boardsDn; // base wall on the −y side
       const ya = dn ? c.y0 : c.y1,
-        yb = dn ? -w.th / 2 : w.th / 2;
+        yb = bs ? bs.yBase : dn ? -w.th / 2 : w.th / 2;
       const gap = Math.abs(yb - ya);
       const K = BRK[c.brk] || BRK.direct;
       let k = 0;
@@ -1057,6 +1114,17 @@ export function gklWall(w) {
     });
     sides.push({ side: sd, layers });
   }
+  // the reveals of a composite wall: strips of the outer board into the sheet count of their side, a second contour of
+  // profiles on the base
+  const rev = BU && hasFrame ? buildupReveals(BU, ops, freeEnds, Hh) : null;
+  if (rev)
+    for (const sd of sides) {
+      const ly = sd.layers[0],
+        bs = rev.boards.filter(b => b.side === sd.side);
+      if (!ly || !bs.length) continue;
+      ly.count = packSheets([...ly.pieces, ...bs], Ls);
+      ly.revArea = bs.reduce((a, b) => a + b.w * b.h, 0) / 1e6;
+    }
   const ds = studs.filter(x => x.kind === 'door');
   const psPieces = [];
   const uaPieces = [];
@@ -1083,13 +1151,14 @@ export function gklWall(w) {
     doors.push({ id: o.id, rf, mass, lim, ok: mass <= lim, p: add(w.a, mul(wi.u, (o.x0 + o.x1) / 2)) });
   }
   for (const a of arcs) for (let i = 0; i < a.studs.length; i++) psPieces.push(Hh);
+  if (rev) for (const st of rev.studs) psPieces.push(st.z1 - st.z0);
   const pnLen = (tracks.reduce((a, t_) => a + (t_.x1 - t_.x0) + (t_.kind === 'lint' ? 300 : 0), 0) + bentL) * fr + arcL;
   const FL = Math.max(0, fx1 - fx0);
   const uaN = uaPieces.length ? pack1D(uaPieces, studStock(Hh)) : 0;
   const uaStuds = uaPieces.length;
   // the bars: studs cut from the standard length that holds the height (a taller wall — spliced), tracks from the length with the fewest metres;
   // the dowels (step 500 mm, + 1 at the end) stand along every floor / ceiling track run, the sealing tape runs along all the tracks
-  const trackRuns = tracks.filter(t_ => t_.kind !== 'lint').map(t_ => t_.x1 - t_.x0);
+  const trackRuns = tracks.filter(t_ => t_.kind === 'bot' || t_.kind === 'top').map(t_ => t_.x1 - t_.x0);
   const chunk = (B, c) => {
     const o = [];
     for (let q = B; q > 0.5; q -= c) o.push(Math.min(c, q));
@@ -1101,6 +1170,7 @@ export function gklWall(w) {
     pnPieces.push(...chunk(bentL, 3000));
   }
   pnPieces.push(...chunk(arcL, 3000));
+  if (rev) for (const tr of rev.tracks) pnPieces.push(tr.x1 - tr.x0);
   const psPlan = hasFrame ? barPlan(psPieces, { stock: studStock(Hh) }) : barPlan([]);
   const pnPlan = hasFrame ? barPlan(pnPieces) : barPlan([]);
   const r = {
@@ -1123,6 +1193,10 @@ export function gklWall(w) {
     hasFrame,
     brackets,
     brkInfo,
+    // a composite wall «основа + нарост» (wall-buildup.js): its sides, the reveals that close the contour, the passes
+    bu: BU,
+    rev,
+    passes: pops,
     studName: s.custom && ct.info.profName ? ct.info.profName.split(' + ')[0] : `ПС ${prof}/50`,
     trackName: s.custom && ct.layers.find(l => l.frame) ? ct.layers.find(l => l.frame).prof.track : `ПН ${prof}/40`,
     fx0,
@@ -1200,7 +1274,16 @@ function bandXZ(pts, d) {
   });
   return [...pts, ...outer.reverse()];
 }
-export function gklFrame3D(w, exp = 0) {
+/**
+ * The frame of a framed wall with its sheets as a 3D group: studs, tracks, brackets, reinforcement of the door
+ * openings, the sheets by the layout; for a composite wall «основа + нарост» also the reveals of the build-up.
+ * @param {object} w wall
+ * @param {number} [exp] exploded view: the sheets move off the frame by this much per layer, mm
+ * @param {object[]} [cuts] shaped cuts (wall-passes.js wallPassCuts): the holes of the routes that pass the wall go
+ *   through the sheets and the reveal boards
+ * @returns {object|null} group, or null (a curved wall, not a framed one)
+ */
+export function gklFrame3D(w, exp = 0, cuts) {
   // a curved wall: the frame is not modelled (bent studs and runners on site)
   if (arcOf(w)) return null;
   const G = gklWall(w);
@@ -1253,10 +1336,34 @@ export function gklFrame3D(w, exp = 0) {
         trackPut(mb, tr.x0, tr.x1, y0, y1, tr.z, false, trTag) || profU(mb, tr.x0, tr.x1, y0, y1, tr.z, false, steel2);
       else if (tr.kind === 'bot')
         trackPut(mb, tr.x0, tr.x1, y0, y1, tr.z, true, trTag) || profU(mb, tr.x0, tr.x1, y0, y1, tr.z, true, steel2);
+      else if (tr.kind === 'trim')
+        trackPut(mb, tr.x0, tr.x1, y0, y1, tr.z, tr.up, trTag) || profU(mb, tr.x0, tr.x1, y0, y1, tr.z, tr.up, steel2);
       else
-        trackPut(mb, tr.x0 - 150, tr.x1 + 150, y0, y1, tr.z, true, trTag) ||
-          profU(mb, tr.x0 - 150, tr.x1 + 150, y0, y1, tr.z, true, steel2);
+        trackPut(mb, tr.x0 - 150, tr.x1 + 150, y0, y1, tr.z, tr.up !== false, trTag) ||
+          profU(mb, tr.x0 - 150, tr.x1 + 150, y0, y1, tr.z, tr.up !== false, steel2);
     }
+  // a composite wall: the second contour on the base and the reveal boards that close the build-up at the openings
+  if (G.rev) {
+    const rsTag = `Стойки ${G.studName} — обрамление откоса на основе`,
+      rtTag = `Направляющие ${G.trackName} — обрамление откоса на основе`;
+    for (const st of G.rev.studs) {
+      mb.tag(rsTag);
+      studPut(mb, st.x, st.dir, st.y0 + 0.5, st.y1 - 0.5, st.z0, st.z1, rsTag) ||
+        profC(mb, st.x, st.dir, st.y0 + 0.5, st.y1 - 0.5, st.z0, st.z1, steel);
+    }
+    for (const tr of G.rev.tracks) {
+      mb.tag(rtTag);
+      trackPut(mb, tr.x0, tr.x1, tr.y0 + 0.5, tr.y1 - 0.5, tr.z, tr.up, rtTag) ||
+        profU(mb, tr.x0, tr.x1, tr.y0 + 0.5, tr.y1 - 0.5, tr.z, tr.up, steel2);
+    }
+    if (cuts && cuts.length) mb.cuts(cuts, { whole: true });
+    for (const b of G.rev.boards) {
+      mb.tag(`Откос нароста · ${(SHEETS[b.sheet] || SHEETS['ГКЛ']).n}`);
+      const off = b.side * exp;
+      mb.box(b.x0, b.y0 + off, b.z0, b.x1, b.y1 + off, b.z1, (SHEETS[b.sheet] || SHEETS['ГКЛ']).col);
+    }
+    mb.cuts();
+  }
   if (G.brackets.length) {
     for (const b of G.brackets) {
       const K = BRK[b.kind] || BRK.direct;
@@ -1388,6 +1495,8 @@ export function gklFrame3D(w, exp = 0) {
     mb.tag(`Шпаклёвка гипсовая по радиусу (до ${pb.tp} мм, затирка в плавный переход)`);
     prismL(mb, pb.poly.map(toL), 3, w.h - 3, '#f4f1ea', T.side * exp * 4);
   }
+  const cut = !!(cuts && cuts.length);
+  if (cut) mb.cuts(cuts, { whole: true });
   for (const sd of G.sides)
     for (const ly of sd.layers) {
       mb.tag(`Листы ${sd.side > 0 ? 'А' : 'Б'}${ly.k + 1} · ${(SHEETS[ly.sheet] || { n: ly.sheet }).n}`);
@@ -1406,11 +1515,13 @@ export function gklFrame3D(w, exp = 0) {
         if (p0.x1 - p0.x0 < 5) continue;
         for (const p of rectSub({ x0: p0.x0, x1: p0.x1, z0: p0.z0, z1: p0.z1 }, holes)) {
           const q = clipX(lyr, p.x0 + 2, p.x1 - 2);
-          if (q.length >= 3) prismL(mb, q, p.z0 + 2, p.z1 - 2, col, off);
+          if (q.length >= 3 && cut) mb.solid(() => prismL(mb, q, p.z0 + 2, p.z1 - 2, col, off));
+          else if (q.length >= 3) prismL(mb, q, p.z0 + 2, p.z1 - 2, col, off);
           else mb.box(p.x0 + 3, ly.y0 + off, p.z0 + 3, p.x1 - 3, ly.y1 + off, p.z1 - 3, col);
         }
       }
     }
+  if (cut) mb.cuts();
   return meshGroup(mb.meshes(), { edges: true });
 }
 /**
@@ -1487,10 +1598,17 @@ export function gklFaceGroup(w, sides, cuts) {
   return any ? meshGroup(mb.meshes(), { edges: false }) : null;
 }
 /* plan: studs as real C-sections, timber / UA at door openings, junction studs */
-export function drawStudsPlan(w) {
+/**
+ * @param {object} w wall
+ * @param {boolean} [revealsOnly] only the reveals of a composite wall «основа + нарост» (wall-buildup.js
+ *   drawBuildupPlan) — they are drawn as soon as the layers are readable, the studs only close up
+ */
+export function drawStudsPlan(w, revealsOnly) {
   const G = gklWall(w);
   if (!G || !G.hasFrame) return;
   const wi = wallInfo(w);
+  drawBuildupPlan(w, G, wi);
+  if (revealsOnly) return;
   const u = wi.u,
     n = wi.n;
   const P0 = (t, d) => add(add(w.a, mul(u, t)), mul(n, d));
@@ -1515,9 +1633,14 @@ export function drawStudsPlan(w) {
     );
     ctx.stroke();
   }
-  for (const st of G.studs) {
+  // the studs of the frame in every cavity, then the second contour of a build-up on the base (their own place across the wall)
+  const planStuds = [
+    ...G.studs.flatMap(st => G.cav.map(c => ({ st, c }))),
+    ...(G.rev ? G.rev.studs.map(st => ({ st, c: st })) : [])
+  ];
+  for (const { st, c } of planStuds) {
     if (st.z0 > 10) continue;
-    for (const c of G.cav) {
+    {
       const y0 = c.y0 + 0.5,
         y1 = c.y1 - 0.5,
         x = st.x,
@@ -1656,6 +1779,19 @@ export function wallFrame(w) {
   };
 }
 
+/* the core of a composite wall is its masonry alone (ws2, v59.241): a wall of an older project whose location line was
+   counted by the former rule (the frame of the build-up inside the core) keeps its place — only the stored offset of
+   the line is rewritten, so syncWalls does not move it */
+migrate.step(() => {
+  for (const e of S.ents) {
+    if (e.type !== 'wall' || e.ro == null || !['core', 'ka', 'kb'].includes(e.loc)) continue;
+    const t = typeOf(e);
+    if (!t || !computeType(t).info.comp) continue;
+    const was = locOffT(t, e.loc, e.th, true),
+      now = locOffT(t, e.loc, e.th);
+    if (Math.abs(was - now) > 0.01 && Math.abs(e.ro - was) <= 0.01) e.ro = now;
+  }
+}, 89);
 migrate.step(syncWalls, 90);
 // a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step)
 afterAdd(e => {

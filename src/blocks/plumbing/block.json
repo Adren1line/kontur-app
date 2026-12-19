@@ -14,17 +14,22 @@
     "building",
     "catalog",
     "spec",
-    "checks"
+    "checks",
+    "assembly"
   ],
   "files": [
     "src/blocks/plumbing/appliances.js",
+    "src/blocks/plumbing/asm-sewer.js",
     "src/blocks/plumbing/baths.js",
     "src/blocks/plumbing/checks-plumbing.js",
+    "src/blocks/plumbing/clamp-fix.js",
     "src/blocks/plumbing/collector-legacy.js",
     "src/blocks/plumbing/crossings.js",
     "src/blocks/plumbing/drain-tece.js",
+    "src/blocks/plumbing/drain-vario.js",
     "src/blocks/plumbing/drains.js",
     "src/blocks/plumbing/fixtures.js",
+    "src/blocks/plumbing/gofra-data.js",
     "src/blocks/plumbing/hose-solver.js",
     "src/blocks/plumbing/leak-sensors.js",
     "src/blocks/plumbing/manifold-3d.js",
@@ -42,12 +47,14 @@
     "src/blocks/plumbing/pipe-bundles.js",
     "src/blocks/plumbing/pipe-fit.js",
     "src/blocks/plumbing/pipe-flow.js",
+    "src/blocks/plumbing/pipe-holders.js",
     "src/blocks/plumbing/pipe-inwall.js",
     "src/blocks/plumbing/pipe-wall-pass.js",
     "src/blocks/plumbing/pipe-network.js",
     "src/blocks/plumbing/pipes.js",
     "src/blocks/plumbing/plumb-cat.js",
     "src/blocks/plumbing/plumb-parts.js",
+    "src/blocks/plumbing/riser-sewer.js",
     "src/blocks/plumbing/risers.js",
     "src/blocks/plumbing/sanitary-lib.js",
     "src/blocks/plumbing/sewer-fit.js",
@@ -57,7 +64,8 @@
     "src/blocks/plumbing/ved-plumbing.js",
     "src/blocks/plumbing/viega-traps.js",
     "src/blocks/plumbing/wall-valve.js",
-    "src/blocks/plumbing/water-gen.js"
+    "src/blocks/plumbing/water-gen.js",
+    "src/blocks/plumbing/water-outlet.js"
   ],
   "owns": {
     "types": [
@@ -65,11 +73,12 @@
       "fix"
     ],
     "doc": [
+      "x.clamps",
       "x.coll",
       "x.pipeLook"
     ]
   },
   "emits": [],
   "listens": [],
-  "notes": ""
+  "notes": "x.clamps — крепление хомутов канализации (clamp-fix.js): ключ получил хозяина, когда модуль внесён в манифест (mep2). assembly — ядро сборки по портам: узел коллектора — его первая система, канализация POLO-KAL NG — вторая (asm-sewer.js)."
 }

@@ -21,6 +21,7 @@ import {
   computeType,
   cornerArcs,
   gklFrame3D,
+  gklWall,
   hangerPut,
   isFramedType,
   joinsAll,
@@ -36,6 +37,7 @@ import {
   typeOf,
   wallFrame,
   wallNiches,
+  wallPassCuts,
   wallPieces
 } from '../building/index.js';
 import { blkMeshes } from '../electrical/index.js';
@@ -425,7 +427,9 @@ export function wallLayers3D(w, exp = 0) {
   let y = w.th / 2;
   const H = w.h;
   const nich = wallNiches(w);
-  const isK = t && t.kind === 'knauf';
+  // a Knauf system and a composite wall «основа + нарост» (ws2): the sheets, the frame and the reveals come from the
+  // frame model (gklFrame3D), the other layers are strips
+  const isK = !!t && (t.kind === 'knauf' || !!ct.info.comp);
   // solid walls with rounded outer corners: the body is sawn off / dressed (chamfer cuts) and rounded with mortar,
   // the plaster layer follows the radius
   const toL = q => [dot(sub(q, w.a), wi.u), dot(sub(q, w.a), wi.n)];
@@ -454,15 +458,32 @@ export function wallLayers3D(w, exp = 0) {
       return { A, side, fin, rb, mf, clips };
     })
     .filter(Boolean);
-  const strip = (Y0, Y1, col, dy = 0, body = false) => {
+  // the holes of the routes that pass the wall (wall-passes.js) go through every layer, as in the body of the wall
+  const pcs = wallPassCuts(w);
+  if (pcs.length) mb.cuts(pcs, { whole: true });
+  // a composite wall: the filling of the cavity of a build-up stops at the reveal boards of the openings and of the free ends
+  const G = isK && ct.info.comp ? gklWall(w) : null;
+  const tb = G && G.bu ? G.bu.tb : 0;
+  const revHoles =
+    G && G.rev
+      ? [
+          ...G.ops.map(o => ({ x0: o.x0 - tb, x1: o.x1 + tb, z0: o.z0 - tb, z1: o.z1 + tb })),
+          ...G.rev.boards.filter(b => b.kind === 'end').map(b => ({ x0: b.x0 - 1, x1: b.x1 + 1, z0: -1, z1: H + 1 })),
+          { x0: -1e6, x1: G.fx0 - tb, z0: -1, z1: H + 1 },
+          { x0: G.fx1 + tb, x1: 1e6, z0: -1, z1: H + 1 }
+        ]
+      : [];
+  const strip = (Y0, Y1, col, dy = 0, body = false, cavity = false) => {
     for (const [y0, y1] of nicheBands(w, nich, Y0, Y1)) {
       const lyr = clipY(wi.lp, y0, y1);
-      const hs = nicheHoles(w, nich, y0, y1);
+      const hs = [...nicheHoles(w, nich, y0, y1), ...(cavity ? revHoles : [])];
       for (const pc0 of wallPieces(wi, H))
         for (const pc of rectSub(pc0, hs)) {
           let q = clipX(lyr, pc.x0, pc.x1);
           if (body) for (const r of rnd) q = clipKeep(q, r.clips);
-          if (q.length >= 3) prismL(mb, q, pc.z0, pc.z1, col, dy);
+          if (q.length < 3) continue;
+          if (pcs.length) mb.solid(() => prismL(mb, q, pc.z0, pc.z1, col, dy));
+          else prismL(mb, q, pc.z0, pc.z1, col, dy);
         }
     }
   };
@@ -498,8 +519,9 @@ export function wallLayers3D(w, exp = 0) {
           ? (SHEETS[l.sheet] || SHEETS['ГКЛ']).col
           : (MATS[l.m] || { col: '#c9c3b8' }).col;
     mb.tag(l.cls === 'ins' ? 'Минвата' : l.m);
-    strip(y0 + (l.cls === 'ins' ? 1 : 0), y1 - (l.cls === 'ins' ? 1 : 0), col, off, l.cls !== 'plas');
+    strip(y0 + (l.cls === 'ins' ? 1 : 0), y1 - (l.cls === 'ins' ? 1 : 0), col, off, l.cls !== 'plas', !!l.frame);
   }
+  mb.cuts();
   for (const r of rnd) {
     if (!r.A.own || r.seg || isK) continue;
     mb.tag(`Раствор: скругление угла R${Math.round(r.rb)} по спилу (угол спилен и стёсан)`);
@@ -512,7 +534,7 @@ export function wallLayers3D(w, exp = 0) {
   }
   const g = meshGroup(mb.meshes(), { edges: true });
   if (isK) {
-    const f = gklFrame3D(w, exp);
+    const f = gklFrame3D(w, exp, pcs);
     if (f) g.add(f);
   }
   return withZones(w, g);

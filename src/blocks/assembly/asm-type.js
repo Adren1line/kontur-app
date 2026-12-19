@@ -1,0 +1,593 @@
+/**
+ * blocks/assembly/asm-type
+ *
+ * The element type «asm» — an assembly: parts and the links between their ports inside one element of the level (the format of a collector node of version 2):
+ *   { type: 'asm', sys (the id of the system, asmSystem), name, p: {x, y}, z (the height of the origin over the floor), rot,
+ *     parts: [{ id, k, p: [x, y, z], r: [[…],[…],[…]], prm }], links: [{ a: { part, port }, b: { part, port } }],
+ *     ext: [{ part, port, to: { ent, port } }], v: 1 }
+ * The parts stand in the axes of the assembly (x, y — the plan turned by rot about p, z — up from z), so a move of the assembly is one field. In the
+ * architectural mode the assembly is one object: it is picked by any of its parts, moved, copied, turned, mirrored and deleted as a whole by the common code
+ * (the hooks map / mirror). The plan, the 3D, the bodies for the intersection checks and the specification rows are asked from the system of the assembly.
+ * ext — the dockings with the ports of other elements (fixtures, risers, other assemblies) by the id of the element and the name of the port (entPorts of the
+ * routing block), not by coordinates: a docking whose port has gone away is reported by the checks.
+ */
+import { S, ensureLayer, view, visible } from '../../core/document.js';
+import { TAU, ctx } from '../../core/env.js';
+import { P, dist, segPt } from '../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { TN, XT } from '../../core/xt.js';
+import { checkRule } from '../checks/index.js';
+import { entPortAt, entPorts, portHooks } from '../routing/index.js';
+import { esc, xGroups } from '../uikit/index.js';
+import { w2s } from '../view2d/index.js';
+import { meshGroup } from '../view3d/index.js';
+import { asmFreePorts, asmKey, asmLinkEnds, asmLinked, asmPart } from './asm-core.js';
+import { asmLibAxes, asmLibBuild, asmLibLabel, asmLibReady } from './asm-lib.js';
+import { asmJointOf, asmPort, asmSys } from './asm-ports.js';
+
+TN.asm = 'Сборка';
+
+/** The system record of an assembly (asmSys), or null when the system is not registered (a project of a newer version). */
+const asmSysOf = e => asmSys(e.sys);
+/** The kit of the system of an assembly (a kit without parts when the system is unknown). */
+const asmKitOf = e => (asmSysOf(e) || { kit: { ports: () => [], make: () => null } }).kit;
+/**
+ * A new assembly of the system sysId (not yet in the document): o: { name, p, z, rot, layer }.
+ * @returns {object} the element record
+ */
+export function asmNew(sysId, o = {}) {
+  const Y = asmSys(sysId) || {};
+  return {
+    type: 'asm',
+    sys: sysId,
+    name: o.name || Y.n || 'Сборка',
+    layer: o.layer || Y.layer || 'Сборки',
+    p: o.p ? P(o.p.x, o.p.y) : P(0, 0),
+    z: o.z || 0,
+    rot: o.rot || 0,
+    parts: [],
+    links: [],
+    ext: [],
+    v: 1
+  };
+}
+/** Puts a new assembly of the system into the document (one undo step) and returns it; o as in asmNew, o.fill(e) fills its parts before it is added. */
+export function asmAdd(sysId, o = {}) {
+  const e = asmNew(sysId, o);
+  ensureLayer(e.layer);
+  if (o.fill) o.fill(e);
+  return addEnt(e);
+}
+/** One undo step over an assembly: pushUndo(), the change fn(e) of its parts and links, changed(). fn returns the messages (or nothing); they are returned. */
+export function asmDo(e, fn) {
+  pushUndo();
+  const r = fn(e);
+  changed();
+  return r === undefined ? [] : r;
+}
+/** The map of the axes of an assembly to the level: { pt (point [x, y, z] → [X, Y, Z]), vec (direction), inv (a level point → the axes of the assembly) }. */
+export function asmW(e) {
+  const c = Math.cos(e.rot || 0),
+    s = Math.sin(e.rot || 0),
+    z0 = e.z || 0;
+  return {
+    pt: q => [e.p.x + c * q[0] - s * q[1], e.p.y + s * q[0] + c * q[1], z0 + q[2]],
+    vec: v => [c * v[0] - s * v[1], s * v[0] + c * v[1], v[2]],
+    inv: w => {
+      const x = w[0] - e.p.x,
+        y = w[1] - e.p.y;
+      return [c * x + s * y, -s * x + c * y, w[2] - z0];
+    }
+  };
+}
+/** The axes of the parts of an assembly in the level: [{ part, a, b, d, sock }] (see asmLibAxes; a system may give its own by `axes`). */
+function asmAxes(e) {
+  const Y = asmSysOf(e);
+  if (!Y) return [];
+  const W = asmW(e),
+    out = [];
+  for (const pt of e.parts || [])
+    for (const s of Y.axes ? Y.axes(pt) : asmLibAxes(Y.kit, pt))
+      out.push({ part: pt.id, a: W.pt(s.a), b: W.pt(s.b), d: s.d, sock: !!s.sock });
+  return out;
+}
+/** The ports of an assembly in the level: [{ part, id, p: [x, y, z], d, tip, free, port (the common record, asmPort) }]. */
+export function asmPortsW(e) {
+  const kit = asmKitOf(e),
+    W = asmW(e),
+    lk = asmLinked(e),
+    out = [];
+  const docked = new Set((e.ext || []).map(x => asmKey(x.part, x.port)));
+  for (const pt of e.parts || [])
+    for (const q of kit.ports(pt))
+      out.push({
+        part: pt.id,
+        id: q.id,
+        p: W.pt(q.p),
+        d: W.vec(q.d),
+        tip: W.pt(q.tip || q.p),
+        free: !q.closed && !lk.has(asmKey(pt.id, q.id)) && !docked.has(asmKey(pt.id, q.id)),
+        port: asmPort(q)
+      });
+  return out;
+}
+/** The free ports of an assembly as connection points of the pipe command and of other assemblies (the format of portHooks: { k, n, s, d, p, z, dir, inst, port, id }). */
+function asmExtPorts(e) {
+  return asmPortsW(e)
+    .filter(q => q.free)
+    .map(q => ({
+      k: q.port.med,
+      n: q.port.n || `${e.name}: ${q.id}`,
+      s: q.port.med,
+      d: q.port.pd || (typeof q.port.size === 'number' ? q.port.size : 0),
+      p: P(q.tip[0], q.tip[1]),
+      z: q.tip[2],
+      dir: q.d,
+      inst: e,
+      port: true,
+      id: asmKey(q.part, q.id),
+      conn: q.port.conn
+    }));
+}
+portHooks.ext.push(() => S.ents.filter(e => e.type === 'asm' && visible(e)).flatMap(asmExtPorts));
+portHooks.ent.push(e => (e.type === 'asm' ? asmExtPorts(e) : null));
+
+/* ---- docking ---- */
+/**
+ * How far the port w of another element ({ p: {x, y}, z }) is from the port q of an assembly, mm: the distance to the segment from the seat of the port to
+ * its mouth (the end of an outlet stands somewhere inside a socket; for a plain end the segment is its tip).
+ */
+function asmDockGap(q, w) {
+  const a = q.p,
+    b = q.tip,
+    c = [w.p.x, w.p.y, w.z || 0];
+  const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
+    l2 = ab[0] * ab[0] + ab[1] * ab[1] + ab[2] * ab[2];
+  const t =
+    l2 < 1e-9
+      ? 0
+      : Math.max(0, Math.min(1, ((c[0] - a[0]) * ab[0] + (c[1] - a[1]) * ab[1] + (c[2] - a[2]) * ab[2]) / l2));
+  return Math.hypot(c[0] - a[0] - ab[0] * t, c[1] - a[1] - ab[1] * t, c[2] - a[2] - ab[2] * t);
+}
+/** The docking record of the port ref { part, port } of an assembly, or undefined. */
+const asmDockOf = (e, ref) => (e.ext || []).find(x => x.part === ref.part && x.port === ref.port);
+/**
+ * Docks the free port ref { part, port } of an assembly with the port portName of the element entId (a fixture, a riser, another assembly): the docking is
+ * kept by the id and the name, not by the place. Returns { ok, msgs } (the geometry is not changed: the caller brings the port to its place).
+ */
+export function asmDock(e, ref, entId, portName) {
+  const q = asmPortsW(e).find(x => x.part === ref.part && x.id === ref.port);
+  if (!q) return { ok: false, msgs: ['Порт не найден'] };
+  if (!q.free) return { ok: false, msgs: ['Порт занят: сначала разъедините его'] };
+  if (!entPortAt(entId, portName)) return { ok: false, msgs: ['У элемента нет такого порта'] };
+  (e.ext || (e.ext = [])).push({ part: ref.part, port: ref.port, to: { ent: entId, port: portName } });
+  return { ok: true, msgs: [] };
+}
+/** Removes the docking of the port ref; returns true when there was one. */
+export function asmUndock(e, ref) {
+  const n = (e.ext || []).length;
+  e.ext = (e.ext || []).filter(x => !(x.part === ref.part && x.port === ref.port));
+  return e.ext.length < n;
+}
+/**
+ * Docks the free port ref with the nearest port of another element within tol mm of it (asmDockGap; the ports of fixtures, risers, radiators, other assemblies:
+ * entPorts of the routing block). Returns { ok, to: { ent, port }, gap, msgs }.
+ */
+export function asmDockNear(e, ref, tol = 30) {
+  const q = asmPortsW(e).find(x => x.part === ref.part && x.id === ref.port);
+  if (!q) return { ok: false, msgs: ['Порт не найден'] };
+  let best = null,
+    bd = tol;
+  for (const o of S.ents) {
+    if (o === e || !visible(o)) continue;
+    for (const w of entPorts(o)) {
+      const g = asmDockGap(q, w);
+      if (g <= bd) {
+        bd = g;
+        best = { ent: o.id, port: w.id };
+      }
+    }
+  }
+  if (!best) return { ok: false, msgs: [`Рядом (до ${tol} мм) нет порта`] };
+  const r = asmDock(e, ref, best.ent, best.port);
+  return { ...r, to: best, gap: bd };
+}
+/** The state of the dockings of an assembly: [{ x (the record), port (the port of the other element or null), gap (mm between the two ports) }]. */
+export function asmDocks(e) {
+  const ps = asmPortsW(e);
+  return (e.ext || []).map(x => {
+    const mine = ps.find(q => q.part === x.part && q.id === x.port);
+    const port = entPortAt(x.to.ent, x.to.port);
+    const gap = mine && port ? asmDockGap(mine, port) : Infinity;
+    return { x, mine, port, gap };
+  });
+}
+
+/* ---- bodies and checks ---- */
+/**
+ * The bodies of an assembly for the intersection checks, in the level: capsules { a, b, r, part } — the axis of every pipe and of every arm of a fitting with
+ * the radius of the pipe (a system may give the bodies of a part itself by `bodies(pt)`, in the axes of the assembly).
+ */
+export function asmBodies(e) {
+  const Y = asmSysOf(e);
+  if (!Y) return [];
+  const W = asmW(e),
+    out = [];
+  for (const pt of e.parts || []) {
+    const bs = Y.bodies ? Y.bodies(pt) : asmLibAxes(Y.kit, pt).map(s => ({ a: s.a, b: s.b, r: s.d / 2 }));
+    for (const b of bs)
+      if (b.mn) {
+        // a box of a part: its corners in the level
+        const cs = [0, 1, 2, 3, 4, 5, 6, 7].map(i =>
+          W.pt([i & 1 ? b.mx[0] : b.mn[0], i & 2 ? b.mx[1] : b.mn[1], i & 4 ? b.mx[2] : b.mn[2]])
+        );
+        out.push({
+          mn: [0, 1, 2].map(k => Math.min(...cs.map(c => c[k]))),
+          mx: [0, 1, 2].map(k => Math.max(...cs.map(c => c[k]))),
+          part: pt.id
+        });
+      } else out.push({ a: W.pt(b.a), b: W.pt(b.b), r: b.r, part: pt.id });
+  }
+  return out;
+}
+/** The smallest distance between two segments [a1, b1] and [a2, b2] in 3D. */
+function asmSegGap(a1, b1, a2, b2) {
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+    dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const d1 = sub(b1, a1),
+    d2 = sub(b2, a2),
+    r = sub(a1, a2);
+  const A = dot(d1, d1),
+    E = dot(d2, d2),
+    F = dot(d2, r);
+  let s = 0,
+    t = 0;
+  const cl = v => Math.max(0, Math.min(1, v));
+  if (A <= 1e-9 && E <= 1e-9) return Math.hypot(...r);
+  if (A <= 1e-9) t = cl(F / E);
+  else {
+    const C = dot(d1, r);
+    if (E <= 1e-9) s = cl(-C / A);
+    else {
+      const B = dot(d1, d2),
+        den = A * E - B * B;
+      s = den > 1e-9 ? cl((B * F - C * E) / den) : 0;
+      t = (B * s + F) / E;
+      if (t < 0) {
+        t = 0;
+        s = cl(-C / A);
+      } else if (t > 1) {
+        t = 1;
+        s = cl((B - C) / A);
+      }
+    }
+  }
+  const p = [0, 1, 2].map(i => a1[i] + d1[i] * s - (a2[i] + d2[i] * t));
+  return Math.hypot(...p);
+}
+/** How deep two bodies (capsules { a, b, r } or boxes { mn, mx }) go into each other, mm (≤ 0 — they do not meet). A box is taken by its diagonal capsule. */
+function asmBodyHit(A, B) {
+  const cap = b =>
+    b.mn
+      ? {
+          a: [(b.mn[0] + b.mx[0]) / 2, (b.mn[1] + b.mx[1]) / 2, b.mn[2]],
+          b: [(b.mn[0] + b.mx[0]) / 2, (b.mn[1] + b.mx[1]) / 2, b.mx[2]],
+          r: Math.min(b.mx[0] - b.mn[0], b.mx[1] - b.mn[1]) / 2
+        }
+      : b;
+  if (A.mn && B.mn) return Math.min(...[0, 1, 2].map(k => Math.min(A.mx[k], B.mx[k]) - Math.max(A.mn[k], B.mn[k])));
+  const a = cap(A),
+    b = cap(B);
+  return a.r + b.r - asmSegGap(a.a, a.b, b.a, b.b);
+}
+/**
+ * The intersections of the parts of an assembly between themselves: two parts whose bodies go into each other by more than 3 mm. The parts joined by a link
+ * directly or through one part between them do not count (a plain end stands in a socket). Returns [{ a, b, msg }] with the ids of the parts.
+ */
+export function asmClash(e) {
+  const kit = asmKitOf(e);
+  const nb = new Map();
+  for (const l of e.links || []) {
+    if (!nb.has(l.a.part)) nb.set(l.a.part, new Set());
+    if (!nb.has(l.b.part)) nb.set(l.b.part, new Set());
+    nb.get(l.a.part).add(l.b.part);
+    nb.get(l.b.part).add(l.a.part);
+  }
+  const near = (a, b) => {
+    const s = nb.get(a);
+    if (!s) return false;
+    if (s.has(b)) return true;
+    for (const m of s) if (nb.get(m).has(b)) return true;
+    return false;
+  };
+  const bs = asmBodies(e),
+    seen = new Set(),
+    out = [];
+  const nm = id => (kit.name ? kit.name(e, asmPart(e, id)) : id);
+  for (let i = 0; i < bs.length; i++)
+    for (let j = i + 1; j < bs.length; j++) {
+      const A = bs[i],
+        B = bs[j];
+      if (A.part === B.part || near(A.part, B.part)) continue;
+      const k = A.part < B.part ? A.part + '|' + B.part : B.part + '|' + A.part;
+      if (seen.has(k)) continue;
+      const dp = asmBodyHit(A, B);
+      if (dp > 3) {
+        seen.add(k);
+        out.push({ a: A.part, b: B.part, msg: `Пересечение: ${nm(A.part)} и ${nm(B.part)} (≈${Math.round(dp)} мм)` });
+      }
+    }
+  return out;
+}
+/**
+ * The intersections of an assembly with the other elements that give their bodies (the hook `bodies` of the type): [{ e (the other element), part, msg }].
+ * The elements docked with the assembly are skipped (their ports meet by design).
+ */
+function asmClashOthers(e) {
+  const mine = asmBodies(e),
+    out = [];
+  const docked = new Set((e.ext || []).map(x => x.to.ent));
+  for (const o of S.ents) {
+    if (o === e || !visible(o) || docked.has(o.id)) continue;
+    const X = XT[o.type];
+    if (!X || !X.bodies) continue;
+    const theirs = X.bodies(o);
+    let worst = 0,
+      part = null;
+    for (const A of mine)
+      for (const B of theirs) {
+        const dp = asmBodyHit(A, B);
+        if (dp > worst) {
+          worst = dp;
+          part = A.part;
+        }
+      }
+    if (worst > 3)
+      out.push({
+        e: o,
+        part,
+        msg: `Пересечение с «${(X.name ? X.name(o) : TN[o.type]) || o.type}» (≈${Math.round(worst)} мм)`
+      });
+  }
+  return out;
+}
+/**
+ * The checks of an assembly: an open port (not joined, not docked, not plugged), a joint the rules forbid or allow only through a transition part, a link whose
+ * ports do not meet, a docking that is torn (the element or its port is gone, the port has moved away), the intersections of the parts between themselves
+ * and with the other elements that give bodies. Returns [{ sev: 'bad' | 'warn' | 'info', msg, part }].
+ */
+export function asmChecks(e) {
+  const Y = asmSysOf(e),
+    out = [];
+  if (!Y) return [{ sev: 'warn', msg: `Система сборки «${e.sys}» неизвестна этой версии программы`, part: null }];
+  const kit = Y.kit,
+    nm = pt => (kit.name ? kit.name(e, pt) : String(pt.k));
+  const docked = new Set((e.ext || []).map(x => asmKey(x.part, x.port)));
+  for (const { pt, q } of asmFreePorts(kit, e)) {
+    if (docked.has(asmKey(pt.id, q.id))) continue;
+    out.push({
+      sev: 'warn',
+      msg: `${nm(pt)}: порт «${q.id}» открыт — подключите его или поставьте заглушку`,
+      part: pt.id
+    });
+  }
+  for (const { pa, pb, qa, qb } of asmLinkEnds(kit, e)) {
+    const j = asmJointOf(qa, qb);
+    if (j.st === 'bad')
+      out.push({ sev: 'bad', msg: `${nm(pa)} — ${nm(pb)}: ${j.why || 'детали не соединяются'}`, part: pa.id });
+    else if (j.st === 'via')
+      out.push({
+        sev: 'warn',
+        msg: `${nm(pa)} — ${nm(pb)}: нужен переход ${j.via ? [j.via.art, j.via.name].filter(Boolean).join(' ') : ''}`.trim(),
+        part: pa.id
+      });
+    if (Math.hypot(qa.p[0] - qb.p[0], qa.p[1] - qb.p[1], qa.p[2] - qb.p[2]) > 3)
+      out.push({ sev: 'warn', msg: `Порты соединения ${nm(pa)} — ${nm(pb)} не совпадают по месту`, part: pa.id });
+  }
+  for (const d of asmDocks(e)) {
+    const pt = asmPart(e, d.x.part);
+    const who = pt ? nm(pt) : '?';
+    if (!d.mine) out.push({ sev: 'warn', msg: `Стыковка без порта: деталь удалена`, part: d.x.part });
+    else if (!d.port)
+      out.push({ sev: 'warn', msg: `${who}: стыковка разорвана — элемент или его порт удалён`, part: d.x.part });
+    else if (d.gap > 5)
+      out.push({
+        sev: 'warn',
+        msg: `${who}: стыковка разорвана — порт ушёл на ${Math.round(d.gap)} мм`,
+        part: d.x.part
+      });
+  }
+  for (const c of asmClash(e)) out.push({ sev: 'bad', msg: c.msg, part: c.a });
+  for (const c of asmClashOthers(e)) out.push({ sev: 'bad', msg: c.msg, part: c.part });
+  return out;
+}
+checkRule('assembly', {
+  order: 79,
+  run({ add: put }) {
+    for (const e of S.ents)
+      if (e.type === 'asm' && visible(e))
+        for (const c of asmChecks(e)) if (c.sev !== 'info') put(e, c.sev, `${e.name}: ${c.msg}`, e.p);
+  }
+});
+
+/* ---- the composition ---- */
+/** The composition of an assembly in short: { parts, pipes, fits, len (mm of pipes), ds (the diameters), free (open ports), docks }. */
+export function asmSummary(e) {
+  const kit = asmKitOf(e);
+  const ps = e.parts || [];
+  const pipes = ps.filter(p => p.prm.len != null);
+  const ds = new Set();
+  for (const pt of ps) for (const q of kit.ports(pt)) if (q.pd) ds.add(q.pd);
+  const docked = new Set((e.ext || []).map(x => asmKey(x.part, x.port)));
+  return {
+    parts: ps.length,
+    pipes: pipes.length,
+    fits: ps.length - pipes.length,
+    len: pipes.reduce((s, p) => s + (+p.prm.len || 0), 0),
+    ds: [...ds].sort((a, b) => a - b),
+    free: asmFreePorts(kit, e).filter(x => !docked.has(asmKey(x.pt.id, x.q.id))).length,
+    docks: (e.ext || []).length
+  };
+}
+/** The specification rows of an assembly, part by part: [{ sec, key, name, u, q }] (the rows of the system, or one row by the label of a part). */
+export function asmSpecRows(e) {
+  const Y = asmSysOf(e);
+  if (!Y) return [];
+  const sec = Y.sec || 'Сборки',
+    out = [];
+  for (const pt of e.parts || []) {
+    const rows = Y.spec ? Y.spec(pt) : [{ key: 'asm:' + asmLibLabel(pt), name: asmLibLabel(pt), u: 'шт', q: 1 }];
+    for (const r of rows)
+      out.push({ sec: r.sec || sec, key: r.key, name: r.name, u: r.u || 'шт', q: r.q == null ? 1 : r.q });
+  }
+  return out;
+}
+
+/** The plan segments of an assembly: [{ a: {x, y}, b: {x, y}, d, sock, vert (a vertical piece: a point in the plan) }]. */
+function asmPlanSegs(e) {
+  return asmAxes(e).map(s => {
+    const a = P(s.a[0], s.a[1]),
+      b = P(s.b[0], s.b[1]);
+    return { a, b, d: s.d, sock: s.sock, vert: dist(a, b) < 1, part: s.part };
+  });
+}
+
+XT.asm = {
+  layer: null,
+  net: e => (asmSysOf(e) || {}).net || null,
+  prims: e =>
+    asmPlanSegs(e)
+      .filter(s => !s.vert)
+      .map(s => ({ t: 's', a: s.a, b: s.b })),
+  dist: (e, p) => {
+    let m = Infinity;
+    for (const s of asmPlanSegs(e)) m = Math.min(m, Math.max(0, dist(segPt(s.a, s.b, p), p) - s.d / 2));
+    return m === Infinity ? null : m;
+  },
+  keys: e => [
+    { p: e.p, k: 'ins' },
+    ...asmPortsW(e)
+      .filter(q => q.free)
+      .map(q => ({ p: P(q.tip[0], q.tip[1]), k: 'end' }))
+  ],
+  sample: e => {
+    const ps = asmPlanSegs(e).flatMap(s => [s.a, s.b]);
+    return ps.length ? ps : [e.p];
+  },
+  map: (n, e, f, dA) => {
+    n.p = f(e.p);
+    n.rot = (e.rot || 0) + dA;
+  },
+  /** A mirrored assembly: the common map has turned its axes, the parts are reflected across its own x axis (a mirrored part is drawn with its model flipped). */
+  mirror: n => {
+    const kit = asmKitOf(n);
+    const f = { pt: p => [p[0], -p[1], p[2]], vec: v => [v[0], -v[1], v[2]] };
+    for (const pt of n.parts || []) {
+      pt.p = f.pt(pt.p);
+      pt.r = pt.r.map(f.vec);
+      if (pt.prm.pts) pt.prm.pts = pt.prm.pts.map(f.pt);
+      if (kit.xf) kit.xf(pt, f);
+    }
+  },
+  draw(e, color, o, ghost) {
+    const Y = asmSysOf(e);
+    const k = view.k;
+    ctx.save();
+    ctx.lineCap = 'butt';
+    ctx.strokeStyle = color;
+    for (const s of asmPlanSegs(e)) {
+      const a = w2s(s.a),
+        b = w2s(s.b);
+      if (s.vert) {
+        // a vertical piece: a circle of its diameter
+        ctx.lineWidth = o.hover || o.sel ? 2 : 1.3;
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, Math.max(3.5, (s.d / 2) * k), 0, TAU);
+        ctx.stroke();
+        continue;
+      }
+      ctx.lineWidth = Math.max(o.hover || o.sel ? 2.6 : 1.6, s.d * k);
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+    if (!ghost && (o.sel || o.hover || k > 0.12)) {
+      ctx.fillStyle = (Y && Y.col && Y.col.port) || color;
+      for (const q of asmPortsW(e)) {
+        if (!q.free) continue;
+        const s = w2s(P(q.tip[0], q.tip[1]));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, o.sel ? 4 : 3, 0, TAU);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  },
+  k3: e => {
+    const Y = asmSysOf(e);
+    return (e.parts || []).map(pt => (Y && Y.ready ? Y.ready(pt) : asmLibReady(pt)));
+  },
+  build3(e) {
+    const Y = asmSysOf(e);
+    if (!Y) return null;
+    const W = asmW(e);
+    const mb = MB((x, y, z) => W.pt([x, y, z]));
+    for (const pt of e.parts || []) {
+      const o = { ...(Y.col || {}), tag: `${Y.kit.name ? Y.kit.name(e, pt) : pt.k}@${pt.id}` };
+      if (Y.build) Y.build(pt, mb, o);
+      else asmLibBuild(Y.kit, pt, mb, o);
+    }
+    return meshGroup(mb.meshes(), { edges: true });
+  },
+  /** The bodies of the assembly for the intersection checks (see asmBodies). */
+  bodies: e => asmBodies(e),
+  /** The checks of the assembly for its panel and the check rule «assembly» (see asmChecks). */
+  checks: e => asmChecks(e).map(c => [c.sev, c.msg]),
+  group: e => `Сборка · ${(asmSysOf(e) || { n: e.sys }).n}`,
+  name: e => 'Сборка: ' + (e.name || (asmSysOf(e) || { n: e.sys }).n),
+  panel(e) {
+    const Y = asmSysOf(e),
+      M = asmSummary(e),
+      ch = asmChecks(e).filter(c => c.sev !== 'info');
+    const comp =
+      `деталей ${M.parts}: труб ${M.pipes}` +
+      (M.pipes ? ` (${(M.len / 1000).toFixed(2).replace('.', ',')} м)` : '') +
+      `, фитингов ${M.fits}` +
+      (M.ds.length ? ` · Ø ${M.ds.join(', ')}` : '');
+    return xGroups(e, [
+      [
+        'Сборка',
+        'asm',
+        [
+          ['Название', 'name', 't'],
+          ['Система', esc(Y ? Y.n : e.sys), 'r'],
+          ['Состав', esc(comp), 'r'],
+          ['Открытых портов', String(M.free), 'r'],
+          ['Стыковок', String(M.docks), 'r'],
+          [
+            'Замечаний',
+            ch.length ? esc(String(ch.length) + ': ' + ch[0].msg + (ch.length > 1 ? ' …' : '')) : 'нет',
+            'r'
+          ]
+        ]
+      ],
+      [
+        'Положение',
+        'asmpos',
+        [
+          ['Отметка начала, мм', 'z', 'n'],
+          ['Поворот, °', 'rotd', 'n']
+        ]
+      ]
+    ]);
+  },
+  spec(e, put) {
+    for (const r of asmSpecRows(e))
+      put(r.sec, r.key, { name: r.name, u: r.u }, row => {
+        row.q += r.q;
+        row.ids.push(e.id);
+      });
+  }
+};

@@ -11,6 +11,7 @@ import { S, documentState, view, visible } from '../../core/document.js';
 import { D2R, ctx } from '../../core/env.js';
 import { P, dist, segPt } from '../../core/geom.js';
 import { query } from '../../core/query.js';
+import { asmCutLens } from '../assembly/index.js';
 import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
 import { hexA, pathPoly, w2s } from '../view2d/index.js';
 import { clampTop, drawClampRod } from './clamp-fix.js';
@@ -134,29 +135,8 @@ export const sfitElbowName = (e, a, d) => {
  */
 function sfitPieces(L, one, stock) {
   const all = stock || SEW_LEN;
-  const lens = one ? [all[0]] : all;
-  const pieces = [],
-    joints = [];
-  let rest = L,
-    pos = 0;
-  const mx = lens[0];
-  while (rest > 5) {
-    let l;
-    if (rest <= mx + 5) {
-      // one cut pipe when the waste is small, otherwise whole pipes first
-      const one1 = lens
-        .slice()
-        .reverse()
-        .find(x => x >= rest - 5);
-      l = one1 && one1 - rest <= 250 ? one1 : lens.find(x => x <= rest + 5) || one1;
-    } else l = lens.find(x => x <= rest + 5);
-    const use = Math.min(l, rest);
-    pieces.push({ L: use, stock: l, cut: use < l - 5, at: pos });
-    pos += use;
-    rest -= use;
-    if (rest > 5) joints.push(pos);
-  }
-  return { pieces, joints };
+  // the rule of the cut is the common one of the core of an assembly (the same pieces in the auto route and in «line → pieces»)
+  return asmCutLens(L, one ? [all[0]] : all);
 }
 
 /**

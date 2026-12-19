@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (1102 строк)
+### src/app/boot.js (1183 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 442 | — |  |
-| `uiHooks.redraw` | 922 | — |  |
+| `xBoot` | 481 | — |  |
+| `uiHooks.redraw` | 1003 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -813,27 +813,30 @@ The windows of the vault (core/vault.js): the password question at start, the pa
 | `defineTools: vaultlock` | 225 | — | Заблокировать: забыть ключ в памяти до ввода пароля проекта |
 | `defineTools: vault` | 231 | — | Защита паролем: шифрование проекта в браузере и файлов «.kontur» |
 
-### src/ui/wall-types-dialog.js (805 строк)
+### src/ui/wall-types-dialog.js (958 строк)
 
 Wall types dialog
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `wtUsage` | 48 | — |  |
-| `sheetOpts` | 49 | — |  |
-| `openWT` | 55 | э | Opens the wall types window (built on the first call, not at start: the frame code is loaded after the start-up code) and shows the type `i… (building 1, commands 1) |
-| `renderWT` | 61 | — |  |
-| `wtEditor` | 90 | в |  |
-| `drawSection` | 359 | — |  |
-| `wtWindow` | 445 | — | Builds the wall types window once: three creation buttons in the header, the list of types on the left, the editor of the chosen type in th… |
-| `wtNewKnauf` | 470 | — | Adds a Knauf partition type (С112) and selects it |
-| `wtNewCustom` | 488 | — | Adds an empty custom wall (constructor) type and selects it |
-| `wtNewLayers` | 504 | — | Adds a layered wall type (plaster, aerated concrete, plaster) and selects it |
-| `opt` | 526 | — |  |
-| `ctLayerColor` | 530 | — |  |
-| `ctEditorHTML` | 537 | — |  |
-| `ctConsHTML` | 655 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
-| `ctBind` | 686 | — |  |
+| `wtUsage` | 52 | — |  |
+| `sheetOpts` | 53 | — |  |
+| `openWT` | 59 | э | Opens the wall types window (built on the first call, not at start: the frame code is loaded after the start-up code) and shows the type `i… (building 1, commands 1) |
+| `renderWT` | 65 | — |  |
+| `wtEditor` | 94 | в |  |
+| `drawSection` | 363 | — |  |
+| `wtWindow` | 449 | — | Builds the wall types window once: three creation buttons in the header, the list of types on the left, the editor of the chosen type in th… |
+| `wtNewKnauf` | 475 | — | Adds a Knauf partition type (С112) and selects it |
+| `wtNewCustom` | 493 | — | Adds an empty custom wall (constructor) type and selects it |
+| `wtNewComposite` | 512 | — | Adds a composite wall type «основа + нарост» — the example of the owner (CTPL.gb200bu200: aerated concrete 200 and a plasterboard build-up… |
+| `wtNewLayers` | 528 | — | Adds a layered wall type (plaster, aerated concrete, plaster) and selects it |
+| `opt` | 550 | — |  |
+| `ctLayerColor` | 554 | — |  |
+| `BU_DEF` | 562 | — | The build-up a side gets when it is switched on in the form (the example of the owner: 200 mm of plasterboard on ПС 50) |
+| `buHTML` | 571 | — | The form «Основа и нарост на каркасе» of the constructor (ws2: a composite wall is configured without assembling the layers by hand): the m… |
+| `ctEditorHTML` | 664 | — |  |
+| `ctConsHTML` | 782 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
+| `ctBind` | 813 | — |  |
 
 ### src/ui/workspaces.js (538 строк)
 

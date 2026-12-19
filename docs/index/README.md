@@ -10,7 +10,7 @@
 | `doc-keys.md` | ключи документа `S`: хозяин, функции записи, чужие записи, читатели |
 | `hooks.md` | точки расширения: afterChange, guardChange, afterAdd, afterRestore, docDefaults, uiHooks, migrate.step, события bus, specSection, checkRule, хуки XT |
 
-Блоки: [agent](agent.md), [building](building.md), [catalog](catalog.md), [checks](checks.md), [commands](commands.md), [drafting](drafting.md), [electrical](electrical.md), [finishes](finishes.md), [furniture](furniture.md), [geometry](geometry.md), [heating](heating.md), [hvac](hvac.md), [io](io.md), [kernel](kernel.md), [model](model.md), [network](network.md), [plumbing](plumbing.md), [routing](routing.md), [samples](samples.md), [shell](shell.md), [spec](spec.md), [uikit](uikit.md), [view2d](view2d.md), [view3d](view3d.md), [views](views.md).
+Блоки: [agent](agent.md), [assembly](assembly.md), [building](building.md), [catalog](catalog.md), [checks](checks.md), [commands](commands.md), [drafting](drafting.md), [electrical](electrical.md), [finishes](finishes.md), [furniture](furniture.md), [geometry](geometry.md), [heating](heating.md), [hvac](hvac.md), [io](io.md), [kernel](kernel.md), [model](model.md), [network](network.md), [plumbing](plumbing.md), [routing](routing.md), [samples](samples.md), [shell](shell.md), [spec](spec.md), [uikit](uikit.md), [view2d](view2d.md), [view3d](view3d.md), [views](views.md).
 
 ## Как обновлять
 
@@ -23,13 +23,13 @@
 
 | Показатель | Значение |
 |---|---|
-| Модулей | 460 |
-| Блоков | 25 |
-| Функций верхнего уровня | 6224 |
-| …из них с описанием | 4464 (71,7 %) |
-| …без описания | 1760 |
-| Экспортируемых функций | 2640 |
-| …из них с описанием | 1945 (73,7 %) |
+| Модулей | 469 |
+| Блоков | 26 |
+| Функций верхнего уровня | 6347 |
+| …из них с описанием | 4589 (72,3 %) |
+| …без описания | 1758 |
+| Экспортируемых функций | 2719 |
+| …из них с описанием | 2025 (74,5 %) |
 | Команд | 188 |
-| Типов элементов | 67 |
-| Ключей документа S | 59 |
+| Типов элементов | 68 |
+| Ключей документа S | 60 |

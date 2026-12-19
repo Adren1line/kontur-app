@@ -74,31 +74,32 @@
 
 ## Зависимости
 
-Слой: 4. Объявлено в `depends`: kernel, geometry, model, uikit, commands, view2d, view3d, routing, spec, checks, io, catalog, building, drafting, finishes, furniture, electrical, plumbing, heating, hvac, views. Колонка «Импортов» — модулей блока / имён.
+Слой: 4. Объявлено в `depends`: kernel, geometry, model, uikit, commands, view2d, view3d, routing, spec, checks, io, catalog, building, drafting, finishes, furniture, electrical, plumbing, heating, hvac, views, assembly. Колонка «Импортов» — модулей блока / имён.
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
 | geometry | 0 | 17 / 52 | ок |
 | kernel | 0 | 32 / 72 | ок |
 | model | 1 | 32 / 229 | ок |
+| assembly | 2 | 1 / 33 | ок |
 | catalog | 2 | 12 / 64 | ок |
 | checks | 2 | 4 / 7 | ок |
 | commands | 2 | 24 / 76 | ок |
 | io | 2 | 6 / 27 | ок |
-| routing | 2 | 5 / 29 | ок |
+| routing | 2 | 5 / 30 | ок |
 | spec | 2 | 8 / 23 | ок |
 | uikit | 2 | 32 / 94 | ок |
 | view2d | 2 | 24 / 79 | ок |
 | view3d | 2 | 13 / 60 | ок |
-| building | 3a | 16 / 116 | ок |
+| building | 3a | 16 / 122 | ок |
 | drafting | 3a | 11 / 38 | ок |
 | electrical | 3b | 7 / 57 | ок |
 | finishes | 3b | 3 / 12 | ок |
 | furniture | 3b | 1 / 28 | ок |
 | heating | 3b | 1 / 2 | ок |
 | hvac | 3b | 3 / 31 | ок |
-| plumbing | 3b | 8 / 57 | ок |
-| views | 3b | 9 / 117 | ок |
+| plumbing | 3b | 8 / 58 | ок |
+| views | 3b | 9 / 118 | ок |
 | agent | 4 | 3 / 15 | мимо depends |
 | samples | 5 | 2 / 3 | мимо depends, выше слоем |
 
@@ -123,7 +124,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 1102 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 1183 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 327 | Command line: log, prompt, input parsing, history |
@@ -165,10 +166,10 @@
 | `src/ui/tool-groups.js` | 225 | Split-button tool groups and repeat of the last tool |
 | `src/ui/toolbar.js` | 363 | Toolbar: icons, buttons, snap popup |
 | `src/ui/vault-ui.js` | 237 | The windows of the vault (core/vault.js): the password question at start, the password of an encrypted file, «Защита паролем» — set, change or remove the proje… |
-| `src/ui/wall-types-dialog.js` | 805 | Wall types dialog |
+| `src/ui/wall-types-dialog.js` | 958 | Wall types dialog |
 | `src/ui/workspaces.js` | 538 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 44 модулей, 17403 строк.
+Итого: 44 модулей, 17637 строк.
 <!-- auto:end -->
 
 ## Инварианты

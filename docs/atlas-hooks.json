@@ -5126,6 +5126,138 @@
       ],
       "nav": true,
       "from": "TASK-op2"
+    },
+    {
+      "id": "mep2-asm-core",
+      "target": {
+        "kind": "block",
+        "name": "assembly"
+      },
+      "title": "Ядро сборки по портам: конфигурация, kit, операции, как добавить систему",
+      "when": "нужно собрать узел из деталей с портами (канализация, вода, отопление, воздух, электрика), добавить новую систему деталей, новую операцию над сборкой или понять, почему деталь не соединяется",
+      "where": "src/blocks/assembly/asm-core.js — чистые операции над конфигурацией `c = { parts: [{ id, k, p, r, prm }], links: [{ a: { part, port }, b }] }`: `asmInsertAt`, `asmInsertFree`, `asmConnect(kit, c, A, B, carry)`, `asmDisconnect`, `asmMove`, `asmCopy`, `asmRotate`, `asmMirror`, `asmDelete`, `asmAddPipe`, `asmFixLinks`, `asmXf`, `asmGroup`, `asmTail`, `asmMate`, `asmLinkOf`, `asmPortPos`, `asmFreePorts`, `asmLinkEnds`, `asmClashBoxes`; asm-ports.js — `asmPort` (общая запись порта), `asmJoint` / `asmJointOf` (реестр правил стыков), `asmSystem` / `asmSys` (реестр систем); asm-lib.js — `asmLibKit` (детали из библиотеки моделей: вид `lib` — запись model.json, вид `run` — кусок трубы), `asmLibBuild`, `asmLibAxes`",
+      "how": "Ядро не знает видов деталей: всё, что зависит от вида, спрашивается у kit системы (`ports(pt)`, `make(kind, o)`, `id`, `name`, `seed`, `xf`, `onCopy`, `onMirror`, `flipAxis` — typedef AsmKit в asm-core.js). Связь живёт, пока два порта совпадают (≤ 2 мм): операция, которая двигает детали, сама рвёт разошедшиеся связи и возвращает сообщения. Отмену оформляет вызывающий (`asmDo(e, fn)` у сборки, `mpDo` у коллектора). Новая система — модуль-поставщик в блоке дисциплины: `asmSystem(id, { n, kit, layer, sec, med, var, col, palette, stock, pipeOf, joinOf, family, spec, build?, bodies?, axes?, ready? })` и правила `asmJoint({ a, b, med?, test })`; образец — plumbing/asm-sewer.js (POLO-KAL NG) и регистрация коллектора `asmSystem('mf', …)` в plumbing/manifold-parts.js. Порт раструба у библиотечной детали стоит в точке упора (устье минус `stop`), гладкий конец — на торце: соединённые порты совпадают в одной точке",
+      "tests": [
+        "1500-asm-core-manifold",
+        "1501-asm-ports-joints",
+        "1502-asm-chain-line"
+      ],
+      "rules": [
+        "в ядре нет `if` по виду детали и по типу элемента: вид — через kit, совместимость — через asmJoint",
+        "ядро (слой 2) дисциплины не импортирует: они регистрируют себя в реестрах",
+        "операция меняет только конфигурацию: без pushUndo и changed"
+      ],
+      "nav": true
+    },
+    {
+      "id": "mep2-asm-ops",
+      "target": {
+        "kind": "block",
+        "name": "assembly"
+      },
+      "title": "Операции сборки: цепочка, линия → нарезка на трубы, длина куска, ветка в разрыв, замена детали",
+      "when": "нужно нарисовать прямой участок или стояк линией, вставить тройник в трубу, заменить фитинг без разрыва цепочки, задать длину куска трубы или продолжить цепочку деталей",
+      "where": "src/blocks/assembly/asm-ops.js: `asmLine(sys, c, A, B, d, { from, to, len, rev })`, `asmCutLens(L, lens)` (правило нарезки — им же режет автотрасса: plumbing/sewer-fit.js `sfitPieces`), `asmChain`, `asmSetLen(sys, c, id, len, { anchor, to })`, `asmBranch(sys, c, id, t, tee, { side })`, `asmSwap(sys, c, id, repl, { anchor, via })`, `asmAim(kit, c, id, pivot, port, dir, carry)`, `asmPlace`, `asmInsertPort`",
+      "how": "Первый аргумент — запись системы (`asmSys(id)`): складские длины `stock(d)`, труба `pipeOf(d, len, stock)`, муфта `joinOf(d)`, семейство `family(pt)`. `asmLine` меряет по пробной трубе, сколько кусок добавляет к своей длине (посадка раструба), и соединяются ли две трубы напрямую (правило стыка порта b с портом a); если нет — между кусками ставится муфта системы. Нарезка: целые трубы, последняя — обрезка; одна обрезная труба, если отход ≤ 250 мм. `asmSetLen`, `asmBranch`, `asmSwap` двигают хвост цепочки вместе с портом (`asmTail`, `carry` у `asmConnect`), петля не переносится. Неудачная операция ничего не меняет (`asmSafe`: конфигурация возвращается)",
+      "tests": [
+        "1502-asm-chain-line",
+        "1503-asm-branch-swap-len"
+      ],
+      "rules": [
+        "длины труб — только из системы (`stock`), чисел в ядре нет",
+        "труба с длиной — деталь с `prm.len`; ветка и длина работают только с ней"
+      ],
+      "nav": true
+    },
+    {
+      "id": "mep2-asm-type",
+      "target": {
+        "kind": "block",
+        "name": "assembly"
+      },
+      "title": "Элемент «Сборка» (asm): данные, план, 3D, спецификация, тела для пересечений, стыковка",
+      "when": "нужно поставить сборку в проект, поменять её рисунок на плане или в 3D, строки спецификации, проверки, проверку пересечений (R14) или стыковку с прибором / стояком",
+      "where": "src/blocks/assembly/asm-type.js: запись `XT.asm` (prims, dist, keys, sample, map, mirror, draw, k3, build3, bodies, checks, group, name, panel, spec), `asmNew` / `asmAdd` / `asmDo`, `asmW` (оси сборки → этаж), `asmAxes`, `asmPortsW`, `asmExtPorts`, `asmDock` / `asmDockNear` / `asmUndock` / `asmDocks`, `asmBodies`, `asmBodyHit`, `asmClash`, `asmClashOthers`, `asmChecks`, `asmSummary`, `asmSpecRows`, правило проверок `checkRule('assembly')`; порты других элементов по имени — src/blocks/routing/asset-ports.js `entPorts(e)`, `entPortAt(id, name)`, поставщики `portHooks.ent` (приборы — plumbing/pipes.js); хук контракта `bodies` — src/core/xt.js",
+      "how": "Детали стоят в осях сборки (`p`, `rot`, `z` — одно место на всю сборку), поэтому перенос, поворот и копия — общий `map`; `mirror` отражает детали по своей оси x (у отражённой детали рамка левая — модель рисуется с перевёрнутым обходом). План, 3D, тела и строки спецификации спрашиваются у системы (`axes` / `build` / `bodies` / `spec`), по умолчанию — у библиотечного kit (asm-lib.js). `bodies(e)` — капсулы `{ a, b, r, part }` и коробки `{ mn, mx }` в координатах этажа: `asmClash` — детали между собой (соединённые напрямую или через одну не считаются), `asmClashOthers` — с любым элементом, у типа которого есть `bodies`. Стыковка `ext[]` хранит id элемента и имя порта; зазор меряется до отрезка «упор — устье» порта, > 5 мм — замечание «стыковка разорвана». Свободные порты сборки отдаются в `portHooks.ext` (инструмент «Труба») под именем «деталь:порт»",
+      "tests": [
+        "1504-asm-type",
+        "1505-asm-dock-ports",
+        "1507-asm-polokal-browser"
+      ],
+      "rules": [
+        "новый хук типа — сначала в `@typedef ElementType` (R15)",
+        "строки спецификации сборки — те же названия и ключи, что у автотрассы (plumbing/asm-sewer.js `spec`)",
+        "неизвестная система (проект новее программы) не ломает открытие: ничего не рисуется, замечание в проверках"
+      ],
+      "nav": true
+    },
+    {
+      "id": "mep2-asm-variants",
+      "target": {
+        "kind": "block",
+        "name": "assembly"
+      },
+      "title": "Варианты системы «авто / вручную»: где хранятся и как переключаются",
+      "when": "нужно переключить систему между автотрассой и ручной сборкой, научить генератор не строить трассу при ручном варианте или добавить варианты новой системе",
+      "where": "src/blocks/assembly/asm-variants.js: `asmVariantKind(key, { n, auto })`, `asmVariantOf(key)`, `asmVariantInfo(key)`, `asmVariantSet(key, 'auto' | 'man')`, `asmAutoBlock(key)`; данные — `S.x.asmVar[<id этажа>][<ключ>] = { on, off: [элементы неактивного варианта] }`; регистрация ключей `k` и `water` — src/blocks/plumbing/asm-sewer.js; стражи — `sewerGenerate` (plumbing/sewer-gen.js), `waterGenerate` (plumbing/water-gen.js)",
+      "how": "Активный вариант живёт в `S.ents` как обычно, неактивный лежит в `S.x.asmVar` и ни в чём не участвует. `asmVariantSet` одним шагом отмены уносит элементы активного варианта (авто — по предикату `auto(e)` дисциплины, ручной — сборки, у системы которых `var === key`) и возвращает сохранённые с прежними id. Генератор в начале спрашивает `asmAutoBlock(key)`: непустая строка — причина отказа (`{ err }`). Сборки генераторы не трогают: они заменяют только свои элементы с `gen:`",
+      "tests": [
+        "1506-asm-variants"
+      ],
+      "rules": [
+        "интерфейса переключения в ядре нет: только данные и функции записи",
+        "ключ этажа — `S.x.lv.cur`: внутри `withLevel` чужого этажа вариант читается для текущего этажа (учесть в среде MEP-режима)"
+      ],
+      "nav": true
+    },
+    {
+      "id": "mep2-manifold-constructor",
+      "target": {
+        "kind": "block",
+        "name": "plumbing"
+      },
+      "title": "Конструктор коллектора: как устроен узел версии 2 и что из него вынесено в ядро сборки",
+      "when": "нужно поправить операцию конструктора коллектора (вставить, соединить, перенести, повернуть, отразить, копировать, труба), его проверки или пересечения, либо понять, где теперь код операции",
+      "where": "src/blocks/plumbing/manifold-ops.js — миграция старого узла (`mpFromLegacy`, `mfMigrate`), шаблоны (`mpApplyTemplate`), `mpDo` и обёртки с прежними именами (`mpConnect`, `mpInsertAt`, `mpInsertFree`, `mpMove`, `mpCopy`, `mpRotate`, `mpMirror`, `mpDelete`, `mpDisconnect`, `mpAddPipe`, `mpFixLinks`, `mpXf`, `mpGroup`, `mpLinkOf`, `mpPart`) над ядром src/blocks/assembly/asm-core.js; src/blocks/plumbing/manifold-parts.js — каталог видов (`mpKinds`, `MP_CATS`, `mpCatalog`), `mpNew`, `mpPorts`, kit узла `MP_KIT`, регистрация `asmSystem('mf', …)` и правил стыков (резьба — резьба, труба — труба), раскладка `mpLay`, внешние порты `mpExtPorts`, спецификация `mpSpec`, проверки `mpChecks` (открытые порты и стыки — через `asmFreePorts`, `asmLinkEnds`, `asmJointOf`), пересечения `mpClash` (через `asmClashBoxes`); окно — manifold-ed.js (состояние `MFE`, привязки `mfeSnap`, клавиши `mfeKey`), 3D окна — manifold-3d.js",
+      "how": "Узел — `cfg.parts` + `cfg.links` (формат конфигурации ядра). Что есть только у деталей узла, лежит в `MP_KIT`: место бака на стене едет вместе с баком (`xf`), копия не хранит связь с прибором (`onCopy`), отражённый бак теряет привязку к стене (`onMirror`), модель TECE при развороте на 180° крутится вокруг своего верха (`flipAxis`), вставляемая деталь наследует систему и резьбу порта (`seed`). Поведение коллектора при выносе не менялось: сценарий сравнения старого и нового бандла — 248 шагов случайных операций, вывод побайтно одинаков",
+      "tests": [
+        "207-manifold-ops",
+        "209-manifold-checks",
+        "1500-asm-core-manifold",
+        "208-manifold-constructor-browser"
+      ],
+      "rules": [
+        "имена `mp*` — публичный API блока и тестовый интерфейс: не переименовывать",
+        "общую операцию править в ядре (asm-core.js), особенность детали узла — в `MP_KIT`"
+      ],
+      "nav": true
+    },
+    {
+      "id": "ws2-wall-buildup",
+      "target": {
+        "kind": "block",
+        "name": "building"
+      },
+      "title": "Составная стена «основа + нарост на каркасе»: тип, замкнутый каркас у проёмов, откосы, конструктор",
+      "when": "Правка составной стены (кладка + облицовка на каркасе): состав и название типа, форма «Основа и нарост на каркасе», каркас и откосы нароста у проёмов / торцов / проходов трасс, посадка дверной коробки (в основе / в плоскости нароста), несущий слой для привязок, строки спецификации",
+      "where": "building/walls/wall-types.js: wallBaseOf, buildupOf, buildupSide, setBuildup, buildupBrk, wallTypeName (ветка составной), customLayers (info.comp, info.lin); build-catalog.js CTPL.gb200bu200; walls/wall-buildup.js: buildupSides, buildupPasses, buildupReveals, drawBuildupPlan; walls/walls.js: gklWall (BU, rv, freeEnds, pops → G.bu / G.rev / G.passes, дорожки kind 'trim'), gklFrame3D (второй контур, откосы, cuts), drawStudsPlan(w, revealsOnly), coreRangeT (основа = кладка) + миграция 89; openings/doors.js doorSeat / doorModel (cfg.seat), opening-panels.js doorPanel; views/pie3d.js wallLayers3D; spec-building.js customSpec; ui/wall-types-dialog.js buHTML, ctBind ([data-bu]), wtNewComposite",
+      "how": "Составная стена — обычный тип конструктора (kind 'custom'): отдельного вида типа и второго каркаса нет. Тип читается buildupOf(t) → { i0, i1, a, b } (основа — слои кладки, сторона — листы / каркас / зазор), собирается buildupSide({ th, n, b, p, step, ins }) (зазор = th − листы − профиль, кронштейн buildupBrk по зазору), меняется на месте setBuildup(t, 'a' | 'b', s | null). Каркас — тот же gklWall: у составной стойки проёмов и перемычки отступают на толщину листа откоса (rv), buildupReveals даёт полосы листа и второй контур профилей на основе (G.rev: boards, studs, tracks), buildupPasses — короба проходов трасс (стойка режется, перемычки kind 'trim'). Листы откосов входят в раскрой стороны (ly.count, ly.revArea), профили — в psPieces / pnPieces. Послойный вид — wallLayers3D: у составной листы, каркас и откосы из gklFrame3D(w, exp, wallPassCuts(w)), заполнение полости не доходит до откоса. Привязки: coreRangeT — у составной основа = кладка (каркас нароста — наружный слой); прежнее правило оставлено параметром old только для миграции 89. Дверь: doorSeat(e, w) → глубины нароста перед / за коробкой, doorModel считает T и Wp от грани основы.",
+      "tests": [
+        "1520-ws2-composite-type",
+        "1521-ws2-buildup-frame",
+        "1522-ws2-buildup-loc",
+        "1523-ws2-buildup-spec",
+        "1524-ws2-old-projects",
+        "1525-ws2-buildup-browser"
+      ],
+      "rules": [
+        "R13: составная стена — тип конструктора; каркас, раскладка листов и спецификация — существующие gklWall / customSpec, не второй механизм",
+        "стены старых проектов при миграции не двигать (миграция 89 переписывает только e.ro)",
+        "info.lin (облицовка без отделки стороны Б) — только у типа без своей кладки",
+        "клиновидные стены и выравнивающий нарост с переменным каркасом — этап 3"
+      ],
+      "nav": true,
+      "from": "TASK-ws2"
     }
   ]
 }

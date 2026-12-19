@@ -13,7 +13,7 @@ import { hideMenus, placePop } from '../../ui/toolbar.js';
 import { byId, floorAt, lvCur, slabUnder } from '../building/index.js';
 import { hex2rgb, skinAnchors, skinGet, skinsState } from '../catalog/index.js';
 import { defineTools, mkPipe, pipeLen3, startCmd } from '../commands/index.js';
-import { LP, allInstPorts, plen, rgbHex } from '../routing/index.js';
+import { LP, allInstPorts, plen, portHooks, rgbHex } from '../routing/index.js';
 import { cR, esc, log, xGroups } from '../uikit/index.js';
 import { blend, captionBox, captionBoxRot, hexA, pathPoly, seg, snapHooks, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
@@ -163,6 +163,8 @@ snapHooks.ports = (w, R) => {
   for (const q of allInstPorts()) if (dist(q.p, w) <= R) out.push(q);
   return out;
 };
+// the ports of a fixture by its record, with stable names (routing entPorts): a docking of an assembly keeps the id of the fixture and the name of the port
+portHooks.ent.push(f => (f.type === 'fix' ? portsOf(f) : null));
 /**
  * The port nearest to the point p in the plan within tol (mm; g — the group of the system), or null. Ports at the same place in the plan (the outlets of a
  * manifold column, a stack of ports of one fixture) are told apart by the height: the nearest in z wins, so that the result does not depend on the order of the ports.

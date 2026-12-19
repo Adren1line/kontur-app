@@ -212,7 +212,7 @@ three.js scene, materials, mesh groups, 3D view state
 | `geoRelease` | 467 | в | Gives a geometry back: a shared one is freed when the last mesh using it goes, a plain one at once |
 | `dedupStats` | 483 | э | Number of distinct shared geometries and the uses saved by sharing (for the diagnostics and the tests) (shell 1) |
 | `xrayMat` | 497 | в | The translucent material of the «Рентген» view for a mesh of colour rgb (0..1): a cold tint of its colour at 0.18, no depth write |
-| `meshGroup` | 504 | э | (building 16, electrical 8, furniture 6, hvac 6, finishes 5, network 2, plumbing 2, shell 2, commands 1, heating 1, routing 1, views 1) |
+| `meshGroup` | 504 | э | (building 16, electrical 8, furniture 6, hvac 6, finishes 5, network 2, plumbing 2, shell 2, assembly 1, commands 1, heating 1, routing 1, views 1) |
 | `fitPixelRatio` | 567 | в | Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn with a lower ratio,… |
 | `init3D` | 580 | э | (views 4) |
 | `fitCamProj` | 794 | — | The projection of the 3D window: the aspect of the window and, in the view from a camera of the project (`V3.camView`), its lens — the fiel… |

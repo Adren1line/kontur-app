@@ -10,7 +10,10 @@
  * The places are those of the modular clips of a bundle (pipe-bundles.js) and of the single clamps of a level run (pipe-network.js).
  */
 import { documentState } from '../../core/document.js';
-import { pipeClampFix, pipeCross, pipeModuleClips, pipeModules, pipeTeesOf } from './index.js';
+import { pipeCross } from './crossings.js';
+import { pipeModuleClips } from './pipe-bundles.js';
+import { pipeClampFix, pipeTeesOf } from './pipe-network.js';
+import { pipeModules } from './pipes.js';
 
 /** Clip supports of PP-R pipes, mm: single { L (width of the base), H (total height), a (base → axis) }, double { L, L1 (between the axes), H, a }. */
 const PPR_CLIP = {

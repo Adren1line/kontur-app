@@ -7,7 +7,7 @@ import { migrate } from '../../../app/migrate.js';
 import { S } from '../../../core/document.js';
 import { fmt } from '../../../core/geom.js';
 import { docDefaults } from '../../../core/history.js';
-import { boardsAll, frameMaxH, insAll, matRho, profsAll, registerLib } from '../build-catalog.js';
+import { BRK, boardsAll, frameMaxH, insAll, matRho, profsAll, registerLib } from '../build-catalog.js';
 import { sndWallSys } from '../sound-systems.js';
 
 /* wall types: Knauf systems & layered walls */
@@ -226,6 +226,8 @@ const fmc = v => fmt(v).replace('.', ',');
 /** The short name of a material for the auto name of a wall type. */
 const matShort = m => MAT_SHORT[m] || String(m || '').replace(/^./, c => c.toLowerCase());
 const MASONRY = new Set(['aer', 'brick', 'pgp', 'block', 'conc']);
+/** Is a layer class the masonry / concrete of a wall (its base — «основа»): aerated concrete, brick, ПГП, blocks, concrete. */
+export const isMasonryCls = cls => MASONRY.has(cls);
 /**
  * The auto name of a wall type (rule of the owner, 2026-12-18): the full outer thickness first, then the build-up —
  * «Стена 200 — газобетон 180, штукатурка 10/10», «Наружная 400 — газобетон 300, минвата 100»,
@@ -247,6 +249,26 @@ function wallTypeName(t) {
     return `${s.kind === 'lin' ? 'Облицовка' : 'Перегородка'} ${tot} — ${[t.sys, pr, sh].filter(Boolean).join(', ')}`;
   }
   const L = ct.layers;
+  const bu = buildupOf(t);
+  if (bu) {
+    // a composite wall (rule of the owner, ws2): «Стена 400 — газобетон 200, нарост ГКЛ 200»
+    const sum = a => fmc(a.reduce((x, l) => x + l.th, 0));
+    const parts = L.slice(bu.i0, bu.i1 + 1)
+      .filter(l => l.th > 0 && l.cls !== 'air')
+      .map(l => `${matShort(l.m)} ${fmc(l.th)}`);
+    const LA = L.slice(0, bu.i0),
+      LB = L.slice(bu.i1 + 1);
+    if (bu.a && bu.b && bu.a.word === bu.b.word) parts.push(`нарост ${bu.a.word} ${sum(LA)}/${sum(LB)}`);
+    else
+      for (const [sd, ls, k] of [
+        [bu.a, LA, 'А'],
+        [bu.b, LB, 'Б']
+      ]) {
+        if (sd) parts.push(`нарост ${sd.word} ${sum(ls)}` + (bu.a && bu.b ? ` (${k})` : ''));
+        else if (ls.some(l => l.th > 0)) parts.push(`${matShort(ls[0].m)} ${sum(ls)} (${k})`);
+      }
+    return `Стена ${tot} — ${parts.join(', ')}`;
+  }
   const fin = l => l.cls === 'plas';
   let i0 = 0,
     i1 = L.length - 1;
@@ -501,7 +523,13 @@ function customLayers(t) {
     profName: f0 ? f0.p.n : null,
     step: f0 ? f0.step : 600,
     frames: frames.length,
-    lin: lin && layers.slice(li + 1).some(l => l.cls !== 'gkl' && l.cls !== 'air' && l.cls !== 'ins'),
+    // a lining whose back is a foreign base wall (no finish of the side Б). A composite wall («основа + нарост», ws2) has
+    // its own masonry: its side Б is a real face with a finish
+    lin:
+      lin &&
+      layers.slice(li + 1).some(l => l.cls !== 'gkl' && l.cls !== 'air' && l.cls !== 'ins') &&
+      !layers.some(l => MASONRY.has(l.cls)),
+    comp: fi >= 0 && layers.some(l => !l.frame && MASONRY.has(l.cls)),
     maxH: maxHs.length ? Math.min(...maxHs) : null,
     approxH: true,
     furring: !!(f0 && f0.p.kind === 'furring'),
@@ -514,6 +542,161 @@ function customLayers(t) {
     info.Rw = snd.Rw;
   }
   return { layers, info };
+}
+/* ---------- composite wall: a base (masonry) + a build-up («нарост») on a frame, ws2 ---------- */
+/** The short word of a board for the name of a build-up: «ГКЛ», «ГКЛВ», «ГВЛ», «Аквапанель». */
+const boardWord = b =>
+  (b &&
+    (b.sheet ||
+      String(b.n || '')
+        .replace(/^Кнауф\s+/, '')
+        .split(/[\s(]/)[0])) ||
+  'на каркасе';
+/**
+ * The bracket of a build-up by the gap between its frame and the base: the first of BRK (build-catalog.js) whose
+ * `maxGap` holds the gap; no gap — the frame stands free.
+ * @param {number} gap mm
+ * @returns {string} key of BRK
+ */
+function buildupBrk(gap) {
+  if (!(gap > 0)) return 'none';
+  for (const k of ['direct', 'director', 'long']) if (gap <= BRK[k].maxGap) return k;
+  return 'long';
+}
+/**
+ * One side of a composite wall read from the layers of that side, ordered from the face of the wall to the base:
+ * the boards, the frame, the gap to the base.
+ * @param {object[]} ls layers of a custom type (`{ k: 'board' | 'frame' | 'air' | … }`), the outer one first
+ * @returns {{th:number,n:number,b:string,p:string,step:number,ins:string,insTh:number,gap:number,brk:string,bz:number,bn:number,word:string,simple:boolean}|null}
+ *   th — the full thickness of the build-up, n — the number of boards, b / p / ins — keys of the catalogue, gap — the
+ *   distance from the frame to the base, simple — the side is exactly «boards, frame, gap» (the form of the
+ *   constructor can rebuild it); null — no frame on this side (no build-up)
+ */
+function buildupSideOf(ls) {
+  const fi = ls.findIndex(l => l.k === 'frame');
+  if (fi < 0) return null;
+  const B = boardsAll(),
+    PR = profsAll();
+  const f = ls[fi],
+    p = PR[f.p] || PR.ps75;
+  const bds = ls.slice(0, fi),
+    rest = ls.slice(fi + 1);
+  const bth = l => (B[l.b] || B.gkl125).th;
+  const simple =
+    bds.every(l => l.k === 'board' && l.b === bds[0].b) && rest.length <= 1 && rest.every(l => l.k === 'air');
+  const thOf = l => (l.k === 'board' ? bth(l) : l.k === 'frame' ? (PR[l.p] || PR.ps75).depth : +l.th || 0);
+  const gap = rest.reduce((a, l) => a + thOf(l), 0);
+  const b0 = bds.find(l => l.k === 'board');
+  return {
+    th: Math.round(ls.reduce((a, l) => a + thOf(l), 0) * 10) / 10,
+    n: bds.filter(l => l.k === 'board').length,
+    b: b0 ? b0.b : 'gkl125',
+    p: PR[f.p] ? f.p : 'ps75',
+    step: +f.step || 600,
+    ins: f.ins || 'none',
+    insTh: +f.insTh || 0,
+    gap: Math.round(gap * 10) / 10,
+    brk: f.brk || (p.kind === 'furring' || f.fix === 'brackets' ? (p.vib ? 'vibro' : 'direct') : 'none'),
+    bz: +f.bz || +f.bstep || 1000,
+    bn: Math.max(1, +f.bn || 1),
+    word: boardWord(b0 ? B[b0.b] || B.gkl125 : null),
+    simple
+  };
+}
+/**
+ * The base («основа») of a wall type of layers or of the constructor: its masonry / concrete layers.
+ * @param {object} t wall type
+ * @returns {{i0:number,i1:number}|null} indices of the first and the last masonry layer in `t.layers`; null — a Knauf
+ *   system or a type without masonry
+ */
+export function wallBaseOf(t) {
+  if (!t || (t.kind !== 'custom' && t.kind !== 'layers')) return null;
+  registerLib();
+  const ls = t.layers || [];
+  const mas = l => (l.k === 'mat' || !l.k) && MASONRY.has((MATS[l.m] || {}).cls || 'block') && +l.th > 0;
+  const i0 = ls.findIndex(mas);
+  if (i0 < 0) return null;
+  let i1 = i0;
+  ls.forEach((l, i) => {
+    if (mas(l)) i1 = i;
+  });
+  return { i0, i1 };
+}
+/**
+ * A composite wall type read from its layers: a base of masonry / concrete and a build-up («нарост») on a frame on
+ * the side А, the side Б or both (rule of the owner, ws2: «газоблок + нарост ГКЛ 200 мм»). It is an ordinary type of
+ * the constructor (`kind: 'custom'`), not a kind of its own: the frame, the sheet layout and the specification are
+ * the ones of the framed walls.
+ * @param {object} t wall type
+ * @returns {{i0:number,i1:number,a:object|null,b:object|null}|null} i0…i1 — the layers of the base (the first and the
+ *   last masonry layer), a / b — the build-up of the side (buildupSideOf); null — not a composite wall
+ */
+export function buildupOf(t) {
+  if (!t || t.kind !== 'custom') return null;
+  const base = wallBaseOf(t);
+  if (!base) return null;
+  const ls = t.layers,
+    { i0, i1 } = base;
+  const a = buildupSideOf(ls.slice(0, i0)),
+    b = buildupSideOf(ls.slice(i1 + 1).reverse());
+  return a || b ? { i0, i1, a, b } : null;
+}
+/**
+ * The layers of one build-up of the given full thickness, from the face of the wall to the base: `n` boards, the
+ * frame, the gap that is left (th − boards − profile; a build-up thinner than its boards and profile has no gap and
+ * comes out thicker). The bracket is the one that holds the gap (buildupBrk) unless given.
+ * @param {{th:number,n?:number,b?:string,p?:string,step?:number,ins?:string,insTh?:number,brk?:string,bz?:number,bn?:number}} s
+ * @returns {object[]} layers of a custom type
+ */
+function buildupSide(s) {
+  const B = boardsAll(),
+    PR = profsAll();
+  const b = B[s.b] ? s.b : 'gkl125',
+    p = PR[s.p] ? s.p : 'ps50',
+    n = Math.max(1, Math.min(3, Math.round(+s.n || 1)));
+  const gap = Math.max(0, Math.round((+s.th - n * B[b].th - PR[p].depth) * 10) / 10);
+  const brk = s.brk && BRK[s.brk] ? s.brk : PR[p].vib ? 'vibro' : buildupBrk(gap);
+  const fr = {
+    k: 'frame',
+    p,
+    step: +s.step || 600,
+    ins: s.ins || 'none',
+    fix: 'free',
+    brk,
+    bz: +s.bz || 1000,
+    bn: +s.bn || 1
+  };
+  if (+s.insTh > 0) fr.insTh = +s.insTh;
+  const out = [];
+  for (let i = 0; i < n; i++) out.push({ k: 'board', b });
+  out.push(fr);
+  if (gap > 0) out.push({ k: 'air', th: gap, n: 'Зазор до основы' });
+  return out;
+}
+/**
+ * Sets, changes or removes the build-up of a side of a wall type in place: the base and the other side stay. A type
+ * of layers (`kind: 'layers'`: masonry with plaster) becomes a type of the constructor first; the plaster of the side
+ * that gets a build-up is dropped (the frame stands against the masonry).
+ * @param {object} t wall type (changed in place)
+ * @param {'a'|'b'} side side А (the first layers, the outer one) or Б
+ * @param {object|null} s build-up (see buildupSide); null — remove the build-up of the side
+ * @returns {boolean} false — the type has no masonry base (nothing changed)
+ */
+export function setBuildup(t, side, s) {
+  const bi = wallBaseOf(t);
+  if (!bi) return false;
+  let ls = t.layers;
+  if (t.kind === 'layers') ls = ls.map(l => ({ k: 'mat', m: l.m, th: +l.th || 0 }));
+  const { i0, i1 } = bi;
+  const A = ls.slice(0, i0),
+    base = ls.slice(i0, i1 + 1),
+    Bs = ls.slice(i1 + 1);
+  const nw = s ? buildupSide(s) : [];
+  t.kind = 'custom';
+  t.layers = side === 'b' ? [...A, ...base, ...nw.reverse()] : [...nw, ...base, ...Bs];
+  delete t.ac;
+  tcache.delete(t.id);
+  return true;
 }
 /** A custom type from a Knauf system type (to continue editing it freely). */
 export function knaufToCustom(t) {

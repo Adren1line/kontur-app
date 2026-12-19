@@ -40,7 +40,7 @@
       const ring = []; A.nodes.forEach((n, name) => { if (Math.abs(Math.hypot(n.x, n.y) - A.RAD[n.b.layer]) > 0.6) ring.push(name); });
       return { n: rects.length, bad, ring, canv: document.querySelectorAll('canvas.fxc').length };
     });
-    ok(lay.n === 25 && lay.bad.length === 0, 'the labels of the blocks do not overlap each other and the nodes: ' + lay.n + ' ' + lay.bad.slice(0, 4).join('; '));
+    ok(lay.n === 26 && lay.bad.length === 0, 'the labels of the blocks do not overlap each other and the nodes: ' + lay.n + ' ' + lay.bad.slice(0, 4).join('; '));
     ok(lay.ring.length === 0, 'every block stands on the circle of its layer: ' + lay.ring.join(','));
     const op = await sp.evaluate(() => { const a = document.querySelector('.edge.bad:not(.core)'), b = document.querySelector('.edge:not(.bad):not(.core)'); return [getComputedStyle(a).opacity, getComputedStyle(b).opacity]; });
     ok(op[0] === op[1], 'violations are as dim as the other edges at rest: ' + op);

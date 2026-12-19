@@ -15,19 +15,23 @@ import {
   SND_SRC,
   WALL_PRESETS,
   boardsAll,
+  buildupOf,
   computeType,
   curWtSet,
   findOrMakeType,
   flipSelWalls,
   insAll,
+  isMasonryCls,
   knName,
   knaufToCustom,
   lib,
   profsAll,
   registerLib,
+  setBuildup,
   setCurWt,
   syncWalls,
   tcache,
+  wallBaseOf,
   wallBtnSet,
   wtypesPush,
   wtypesSet
@@ -453,6 +457,7 @@ function wtWindow() {
     actions: [
       { n: '+ Система Кнауф', id: 'wtNewK', a: wtNewKnauf },
       { n: '+ Стена из слоёв', id: 'wtNewL', a: wtNewLayers },
+      { n: '+ Основа + нарост ГКЛ', id: 'wtNewB', a: wtNewComposite },
       { n: '+ Конструктор стены / облицовки', id: 'wtNewC', pri: true, a: wtNewCustom }
     ],
     left: '<div id="wtlist"></div>',
@@ -500,6 +505,25 @@ function wtNewCustom() {
   changed();
   renderWT();
 }
+/**
+ * Adds a composite wall type «основа + нарост» — the example of the owner (CTPL.gb200bu200: aerated concrete 200 and a
+ * plasterboard build-up of 200 mm on a frame) — and selects it; its form «Основа и нарост на каркасе» edits it.
+ */
+function wtNewComposite() {
+  pushUndo();
+  const t = {
+    id: 'wt_' + Date.now().toString(36),
+    name: CTPL.gb200bu200.n,
+    auto: true,
+    kind: 'custom',
+    layers: JSON.parse(JSON.stringify(CTPL.gb200bu200.layers))
+  };
+  wtypesPush(t);
+  syncWalls();
+  wtSel = t.id;
+  changed();
+  renderWT();
+}
 /** Adds a layered wall type (plaster, aerated concrete, plaster) and selects it. */
 function wtNewLayers() {
   pushUndo();
@@ -533,6 +557,109 @@ function ctLayerColor(l) {
   if (l.k === 'ins') return (insAll()[l.i] || {}).col || '#e7d58f';
   if (l.k === 'air') return '#2a3037';
   return (MATS[l.m] || { col: '#c9c3b8' }).col;
+}
+/** The build-up a side gets when it is switched on in the form (the example of the owner: 200 mm of plasterboard on ПС 50). */
+const BU_DEF = () => ({ th: 200, n: 1, b: 'gkl125', p: 'ps50', step: 600, ins: 'none' });
+/**
+ * The form «Основа и нарост на каркасе» of the constructor (ws2: a composite wall is configured without assembling
+ * the layers by hand): the material and the thickness of the base, and for either side of it — a build-up of a given
+ * full thickness: the profile, the pitch of the studs, the number and the kind of the sheets, the insulation. The gap
+ * to the base and the bracket follow from the thickness (wall-types.js buildupSide). Empty for a type without masonry.
+ * @param {object} t custom wall type
+ * @returns {string} html
+ */
+function buHTML(t) {
+  const base = wallBaseOf(t);
+  if (!base) return '';
+  const bu = buildupOf(t) || { a: null, b: null };
+  const B = boardsAll(),
+    PR = profsAll(),
+    IN = insAll();
+  const bl = t.layers[base.i0];
+  // a field of the form: every piece is escaped where it is written (the pieces are joined as plain strings)
+  const sel = (key, entries, cur) =>
+    `<select data-bu="${esc(key)}">${entries
+      .map(([v, n]) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(n)}</option>`)
+      .join('')}</select>`;
+  const num = (key, v, step, min) =>
+    `<input type="number" data-bu="${esc(key)}" value="${escNum(v, '')}" step="${escNum(step)}" min="${escNum(min)}">`;
+  const lab = (text, field) => '<label>' + esc(text) + field + '</label>';
+  const wide = inner => '<span class="hint" style="grid-column:1/-1">' + inner + '</span>';
+  let h = '<div class="fl">Основа и нарост на каркасе</div><div class="form" id="buForm">';
+  h +=
+    base.i0 === base.i1
+      ? lab(
+          'Основа',
+          sel(
+            'base:m',
+            Object.keys(MATS)
+              .filter(m => isMasonryCls(MATS[m].cls))
+              .map(m => [m, m]),
+            bl.m
+          )
+        ) + lab('Толщина основы, мм', num('base:th', bl.th, 10, 10))
+      : wide('Основа из нескольких слоёв — правится в слоях ниже');
+  for (const [k, nm] of [
+    ['a', 'А (наружная, первые слои)'],
+    ['b', 'Б']
+  ]) {
+    const s = bu[k];
+    h += `<label style="grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;color:var(--fg)"><input type="checkbox" data-bu="${esc(k)}:on" ${s ? 'checked' : ''}> Нарост на каркасе, сторона ${esc(nm)}${s ? ` — ${fmt(s.th)} мм` : ''}</label>`;
+    if (!s) continue;
+    if (!s.simple) {
+      h += wide(
+        `Состав стороны изменён вручную — правится в слоях ниже. <button class="btn" data-bu="${esc(k)}:reset">Собрать заново: листы, каркас, зазор</button>`
+      );
+      continue;
+    }
+    const K = BRK[s.brk] || BRK.none;
+    h +=
+      lab('Общая толщина нароста, мм', num(k + ':th', s.th, 5, 20)) +
+      lab(
+        'Профиль каркаса',
+        sel(
+          k + ':p',
+          Object.entries(PR).map(([id, x]) => [id, x.n]),
+          s.p
+        )
+      ) +
+      lab(
+        'Шаг стоек',
+        sel(
+          k + ':step',
+          [...new Set([600, 400, 300, s.step])].map(v => [v, v + ' мм']),
+          s.step
+        )
+      ) +
+      lab(
+        'Листов',
+        sel(
+          k + ':n',
+          [1, 2, 3].map(v => [v, v === 1 ? '1 слой' : v + ' слоя']),
+          s.n
+        )
+      ) +
+      lab(
+        'Лист',
+        sel(
+          k + ':b',
+          Object.entries(B).map(([id, b]) => [id, b.n]),
+          s.b
+        )
+      ) +
+      lab(
+        'Утеплитель в каркасе',
+        sel(
+          k + ':ins',
+          Object.entries(IN).map(([id, x]) => [id, x.n]),
+          s.ins
+        )
+      ) +
+      wide(
+        `Зазор до основы ${fmt(s.gap)} мм · крепление к основе: ${esc(K.n)}${s.gap > (K.maxGap || Infinity) ? ' — зазор больше допустимого' : ''}`
+      );
+  }
+  return h + '</div>';
 }
 function ctEditorHTML(t) {
   registerLib();
@@ -611,7 +738,7 @@ function ctEditorHTML(t) {
   return `<div class="fl">Шаблон</div><div class="btnrow"><select id="ctTpl"><option value="">— загрузить готовый состав —</option>${opt(
     Object.entries(CTPL).map(([k, v]) => [k, v.n]),
     ''
-  )}</select><span class="hint">заменит слои этого типа</span></div>
+  )}</select><span class="hint">заменит слои этого типа</span></div><!--bu-->
   <div class="fl">Слои от стороны А к стороне Б</div><div class="ctl">${rows}</div>
   <div class="btnrow">${Object.entries(CTK)
     .map(([k, n]) => `<button class="btn" data-ca="${k}">+ ${n}</button>`)
@@ -649,7 +776,7 @@ function ctEditorHTML(t) {
       <label>Цвет<input id="libCol" type="color" value="#d6d3cc"></label>
       <button class="btn pri" id="libAdd">Добавить в библиотеку</button>
     </div>
-  </details>`;
+  </details>`.replace('<!--bu-->', () => buHTML(t)); // the form is built of escaped pieces (buHTML)
 }
 /** Per m² materials of a custom type (shown in the dialog; the specification uses the same rules). */
 function ctConsHTML(t, ct) {
@@ -709,6 +836,32 @@ function ctBind(el, t, commit, rer) {
         commit();
       })
   );
+  // the form «Основа и нарост на каркасе»: the base layer in place, a side through setBuildup (wall-types.js)
+  q('[data-bu]').forEach(inp => {
+    const run = () => {
+      const [k, f] = inp.dataset.bu.split(':');
+      const base = wallBaseOf(t);
+      if (!base) return;
+      const num = ['th', 'step', 'n'].includes(f) ? parseFloat(inp.value) : null;
+      if (num != null && !(num > 0)) return;
+      pushUndo();
+      if (k === 'base') t.layers[base.i0][f] = num ?? inp.value;
+      else {
+        const cur = (buildupOf(t) || {})[k];
+        if (f === 'on') setBuildup(t, k, inp.checked ? BU_DEF() : null);
+        else if (f === 'reset') setBuildup(t, k, { ...BU_DEF(), th: cur ? cur.th : 200 });
+        else if (cur) {
+          // the bracket follows the new gap (buildupBrk)
+          const s = { ...cur, [f]: num ?? inp.value };
+          delete s.brk;
+          setBuildup(t, k, s);
+        }
+      }
+      commit();
+    };
+    if (inp.tagName === 'BUTTON') inp.onclick = run;
+    else inp.onchange = run;
+  });
   q('[data-cm]').forEach(
     b =>
       (b.onclick = () => {

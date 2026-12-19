@@ -1,0 +1,36 @@
+{
+  "name": "assembly",
+  "title": "Сборка по портам",
+  "layer": 2,
+  "depends": [
+    "kernel",
+    "geometry",
+    "model",
+    "uikit",
+    "catalog",
+    "view2d",
+    "view3d",
+    "routing",
+    "checks"
+  ],
+  "files": [
+    "src/blocks/assembly/asm-core.js",
+    "src/blocks/assembly/asm-lib.js",
+    "src/blocks/assembly/asm-ops.js",
+    "src/blocks/assembly/asm-ports.js",
+    "src/blocks/assembly/asm-type.js",
+    "src/blocks/assembly/asm-variants.js",
+    "src/blocks/assembly/index.js"
+  ],
+  "owns": {
+    "types": [
+      "asm"
+    ],
+    "doc": [
+      "x.asmVar"
+    ]
+  },
+  "emits": [],
+  "listens": [],
+  "notes": "Ядро MEP-режима (этап 1, проект work/mep/MEP-design.md): чистые операции сборки по портам, вынесенные из конструктора коллектора (plumbing/manifold-ops.js — обёртки с прежними именами), порт и реестр правил стыков asmJoint, реестр систем asmSystem, тип элемента asm, варианты «авто / вручную». catalog — модели библиотеки для деталей; view2d, view3d — план и 3D типа asm; routing — реестр точек подключения portHooks; checks — правило проверки «assembly». Дисциплины ядро не импортирует: они регистрируют себя в реестрах (R7)."
+}

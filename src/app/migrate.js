@@ -5,7 +5,8 @@
  * registry and the migrations of its own data; every block registers the migration of its data from its own module:
  * migrate.step(fn, order) — steps run in the order of `order` (equal orders: registration order).
  * Orders in use: 10 wall types and walls, 20 profiles, 30-31 doors / windows, 40 document extras (S.x), 41 wiring keys,
- * 50 air system colours, 60-62 furniture / door entry / devices, 70 layers of old element kinds, 90 wall joints.
+ * 50 air system colours, 60-62 furniture / door entry / devices, 70 layers of old element kinds, 89 location line of
+ * composite walls, 90 wall joints.
  */
 import { S, ensureLayer } from '../core/document.js';
 import { XT, defaultX } from '../core/xt.js';

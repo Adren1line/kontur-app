@@ -16,6 +16,7 @@ import { S, visible } from '../../core/document.js';
 import { P, dist, inPoly } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { entsPush, entsSplice, newId } from '../../core/model-api.js';
+import { asmAutoBlock } from '../assembly/index.js';
 import { distToPoly } from '../building/index.js';
 import { defineTools, selEnts } from '../commands/index.js';
 import { log } from '../uikit/index.js';
@@ -367,6 +368,8 @@ function wgSearch(G, a, b) {
   return v.filter((p, k) => k === 0 || dist(p, v[k - 1]) > 1);
 }
 export function waterGenerate(opts = {}) {
+  // the manual variant of the water supply is active (an assembly, blocks/assembly): the auto route is not laid
+  if (asmAutoBlock('water')) return { err: asmAutoBlock('water') };
   const fixes = opts.fixes || S.ents.filter(e => e.type === 'fix');
   pushUndo();
   // a run for chosen fixtures replaces only their own lines; the lines of the others stay and keep their outlets

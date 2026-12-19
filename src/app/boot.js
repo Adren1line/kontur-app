@@ -19,10 +19,46 @@ import { agApply } from '../agent/ops.js';
 import { initAgent } from '../agent/panel.js';
 import { agSummary } from '../agent/summary.js';
 import {
+  asmAdd,
+  asmAim,
+  asmBodies,
+  asmBranch,
+  asmChain,
+  asmChecks,
+  asmClash,
+  asmConnect,
+  asmDelete,
+  asmDo,
+  asmDock,
+  asmDockNear,
+  asmDocks,
+  asmJointOf,
+  asmJoints,
+  asmLine,
+  asmMove,
+  asmNew,
+  asmPart,
+  asmPortsW,
+  asmRotate,
+  asmSetLen,
+  asmSpecRows,
+  asmSummary,
+  asmSwap,
+  asmSys,
+  asmSystems,
+  asmUndock,
+  asmVariantInfo,
+  asmVariantKinds,
+  asmVariantOf,
+  asmVariantSet,
+  asmW
+} from '../blocks/assembly/index.js';
+import {
   LV,
   addFloorZ,
   addLevel,
   byId,
+  computeType,
   defWinCfg,
   floorAt,
   fpInfo,
@@ -31,6 +67,7 @@ import {
   fpSetMat,
   fpState,
   gklFrame3D,
+  gklWall,
   initLevels,
   lvCur,
   lvFind,
@@ -197,12 +234,13 @@ import {
   openSanLib,
   pipeCross,
   pipeInWallZone,
+  pkFind,
   portsOf,
   pwRuns,
   sewerGenerate,
   waterGenerate
 } from '../blocks/plumbing/index.js';
-import { DEVK, FAMS, flowPathOf, flowPathsDrop, methodZ, wireLen } from '../blocks/routing/index.js';
+import { DEVK, FAMS, entPorts, flowPathOf, flowPathsDrop, methodZ, wireLen } from '../blocks/routing/index.js';
 import {
   initSpec,
   specRowsPriced,
@@ -363,7 +401,8 @@ import {
   vrState,
   vrStop,
   vrTeleport,
-  vrTurn
+  vrTurn,
+  wallLayers3D
 } from '../blocks/views/index.js';
 import { assetSanitize } from '../core/doc-sanitize.js';
 import {
@@ -860,6 +899,10 @@ function xBoot() {
     zoomExtents,
     zoomToEnts,
     gklFrame3D,
+    gklWall,
+    syncWalls,
+    wallLayers3D,
+    computeType,
     V3,
     glStats,
     dedupStats,
@@ -895,7 +938,45 @@ function xBoot() {
     flowFxOverview,
     flowFxParticles,
     flowFxToggle,
-    flowFxTick
+    flowFxTick,
+    // the core of an assembly by ports (blocks/assembly): the systems, the element «asm», the operations and the variants «auto / manual»
+    asm: {
+      asmSys,
+      asmSystems,
+      asmJoints,
+      asmJointOf,
+      asmNew,
+      asmAdd,
+      asmDo,
+      asmChain,
+      asmAim,
+      asmPart,
+      asmW,
+      asmLine,
+      asmSetLen,
+      asmBranch,
+      asmSwap,
+      asmConnect,
+      asmMove,
+      asmRotate,
+      asmDelete,
+      asmPortsW,
+      asmDock,
+      asmDockNear,
+      asmUndock,
+      asmDocks,
+      asmChecks,
+      asmClash,
+      asmBodies,
+      asmSpecRows,
+      asmSummary,
+      asmVariantOf,
+      asmVariantInfo,
+      asmVariantSet,
+      asmVariantKinds,
+      entPorts,
+      pkFind
+    }
   };
   // the handle gives the whole document to any script: only where the page is a local file or a dev server,
   // never on the published page

@@ -2,16 +2,18 @@
 
 Паспорт блока: `src/blocks/routing/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/routing/asset-ports.js (81 строк)
+### src/blocks/routing/asset-ports.js (126 строк)
 
 Connection anchors of catalogue elements made in the converter (modelling: water, drain, heating, gas, power, low-current, ventilation, condensate)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `assetPortsOf` | 28 | — | Ports of an instance in the model: [{k, n, s, d, p, z, dir, inst}] |
-| `portHooks` | 47 | э | Providers of connection ports of other element types (a block adds `() => [{ k, n, s, d, p, z, dir, inst, port }]`): the pipe command and t… (heating 1, hvac 1) |
-| `allInstPorts` | 49 | э | Ports of all visible instances (for the pipe snapping), then those the blocks bring through `portHooks.ext` (plumbing 1) |
-| `drawInstPorts` | 60 | э | (view2d 1) |
+| `portHooks` | 52 | э | Providers of connection ports of other element types (a block adds `() => [{ k, n, s, d, p, z, dir, inst, port }]`): the pipe command and t… (assembly 1, heating 1, hvac 1, plumbing 1) |
+| `entPorts` | 58 | э | The connection ports of one element with stable names: [{ id, k, n, s, d, p: {x, y}, z, dir, … }] (assembly 1, shell 1) |
+| `entPortAt` | 89 | э | The port named `name` of the element with the id entId (see entPorts), or null when the element or the port is gone (assembly 1) |
+| `allInstPorts` | 94 | э | Ports of all visible instances (for the pipe snapping), then those the blocks bring through `portHooks.ext` (plumbing 1) |
+| `drawInstPorts` | 105 | э | (view2d 1) |
 
 ### src/blocks/routing/engineering-data.js (316 строк)
 
@@ -56,15 +58,15 @@ Engineering reference data: cables, breakers, laying methods, device kinds, grou
 | `ductLen` | 241 | э | (hvac 2, shell 1) |
 | `ductBends` | 245 | э | (hvac 2) |
 | `devAt` | 255 | э | (agent 1, commands 1) |
-| `devF` | 265 | э | (plumbing 6, building 2, furniture 2, hvac 2, electrical 1, shell 1, view2d 1, view3d 1) |
-| `devS` | 266 | э | (plumbing 4, hvac 2, building 1, shell 1, view2d 1) |
+| `devF` | 265 | э | (plumbing 7, building 2, furniture 2, hvac 2, electrical 1, shell 1, view2d 1, view3d 1) |
+| `devS` | 266 | э | (plumbing 5, hvac 2, building 1, shell 1, view2d 1) |
 | `devR` | 267 | э | (electrical 1, view2d 1) |
 | `devCenter` | 268 | э | (electrical 1) |
 | `sizeWH` | 273 | э | (hvac 4, electrical 1, view2d 1, view3d 1) |
 | `wireEnd` | 279 | — | The plan point where a wire / duct ends at the element `o`: a device — its point; any other element — the point of its hook `XT.<type>.wire… |
 | `relinkWires` | 287 | э | Puts the ends of the wires and ducts back at the elements they are joined to (devices and the elements with the hook `wirePort`) (commands 1, drafting 1, shell 1) |
 | `rgbHex` | 295 | э | (view3d 2, finishes 1, geometry 1, plumbing 1) |
-| `LP` | 304 | э | (plumbing 10, hvac 7, building 4, furniture 3, heating 1) |
+| `LP` | 304 | э | (plumbing 11, hvac 7, building 4, furniture 3, heating 1) |
 | `xfLocal` | 309 | э | (furniture 2, hvac 2, building 1, heating 1, plumbing 1) |
 | `docDefaults.elec` | 315 | — | → defaultElec |
 | `docDefaults.vent` | 316 | — | → defaultVent |

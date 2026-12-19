@@ -311,6 +311,16 @@ export const CTPL = {
       { k: 'air', th: 100, n: 'Зазор до стены (коммуникации)' }
     ]
   },
+  // the example of the owner (ws2): aerated concrete 200 + a plasterboard build-up of 200 mm on a frame, 400 in all
+  gb200bu200: {
+    n: 'Стена 400: газобетон 200 + нарост ГКЛ 200 на каркасе ПС 50',
+    layers: [
+      { k: 'board', b: 'gkl125' },
+      { k: 'frame', p: 'ps50', step: 600, ins: 'none', fix: 'free', brk: 'director', bz: 1000, bn: 1 },
+      { k: 'air', th: 137.5, n: 'Зазор до основы' },
+      { k: 'mat', m: 'Газобетон D500', th: 200 }
+    ]
+  },
   linGlue: {
     n: 'Облицовка ГКЛ на клей по кирпичу',
     layers: [

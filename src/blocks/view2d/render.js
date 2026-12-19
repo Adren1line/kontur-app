@@ -600,7 +600,10 @@ export function drawWallDetail(w, ghost = false) {
       const o = sg * (w.th / 2 - 1.3 / view.k);
       seg(add(A, mul(n, o)), add(B, mul(n, o)));
     }
-  if (!ghost && (px > 34 || (nodeState.pieForce && px > 12)) && ct.info && ct.info.sys) drawStudsPlan(w);
+  // a composite wall «основа + нарост»: the reveals close the build-up at the openings and at the free ends
+  // (drawn already where the layers are readable; the studs — only close up)
+  const studs = px > 34 || (nodeState.pieForce && px > 12);
+  if (!ghost && ct.info && ct.info.sys && (studs || (ct.info.comp && px > 9))) drawStudsPlan(w, !studs);
   ctx.restore();
   if (ghost) return;
   // finishes outside the wall's clip: surface panels stand proud of the wall, and a finish follows the rounded
@@ -1685,6 +1688,7 @@ const CAD_PEN = {
   wire: 0.35,
   ledline: 0.5,
   pipe: 0.5,
+  asm: 0.5,
   duct: 0.5,
   trim: 0.25,
   gbody: 0.5,
