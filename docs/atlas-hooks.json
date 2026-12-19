@@ -5321,6 +5321,34 @@
         "строки спецификации хомутов и шпилек — те же ключи, что у автотрассы (pkclip…, ksbolt…, ksrod…)"
       ],
       "nav": true
+    },
+    {
+      "id": "ws3-wall-taper",
+      "target": {
+        "kind": "block",
+        "name": "building"
+      },
+      "title": "Клиновидная стена и выравнивающий нарост: фактические грани, участки «каркас / штукатурка», подвес по зазору, угол двух наростов",
+      "when": "Правка клина стены (две толщины), выравнивающего нароста (толщина нароста в начале / в конце), границы «каркас / штукатурка», подбора подвесов по месту, стыка листов в углу двух составных стен, спецификации и проверок штукатурки; любой код, которому нужна фактическая грань или толщина стены в точке",
+      "where": "building/walls/wall-taper.js: wallTaper (y(s,x), yA, yB, yn, fy, sides), wallThAt, wallFacesAt, wallEndFaces / wallFaceLine (стыки), wallRectLocal, wallBand (полоса слоя), taperXf (каркас на плоскости своей стороны), levelZones, levelPlaster, levelSpec, setTaper, taperFields / taperField / taperFieldSet / taperGrips, taperSwapEnds, arcBuildupDenied, LEVEL_PLASTER; walls.js: endCut, wallPolyLocal, wallInfo (контур), gklWall (lev, zCut, подвес по точке, bcorn → G.corners, ly.rect), gklFrame3D (тело штукатурки), opInfo (стена «по месту» для проёмов), flipWall; wall-buildup.js buildupReveals (глубина откоса по месту), drawBuildupPlan; wall-passes.js (канал на фактическую толщину); spec-building.js taperSpec, customSpec (LV); checks-building.js (слой штукатурки, дуга); view2d/render.js drawWallDetail (pA / pB); views/pie3d.js, view3d/cutaway.js (wallBand); finishes/finish-path.js facePath; openings/doors.js doorSeat (w.__seat)",
+      "how": "Клин — данные стены w.tp = { c: [d0, d1], a: [t0, t1], b: [t0, t1] } (c — прибавка к основе, a / b — полная толщина нароста стороны в начале / в конце); w.th остаётся толщиной типа, линия a → b — ось номинальной стены, линия привязки (ось + n·ro) — место, где клин и номинал совпадают. wallTaper(w).y(s, x) — место поперёк стены границы, лежащей на глубине s номинального пирога, на расстоянии x вдоль стены (линейно по x). Контур стены — wallRectLocal + endCut по фактическим граням; слои — wallBand вместо clipY. Каркас считается в номинальном пироге (gklWall, как раньше) и ставится на плоскость своей стороны через taperXf / TW.fy; основа под ним — side.yBaseN(x). levelZones режет стену на «frame» / «plaster» по условию толщина нароста ≥ листы + профиль (need); каркас, листы, откосы — только на участке frame; подвес каждой точки — buildupBrk(зазор в точке), brkInfo по видам с count. Угол двух наростов на стыке «на ус»: стена с меньшим id — through (листы до грани угла), другая — butt; угловая стойка — st.corner. Кому нужна толщина или грань в точке — wallThAt / wallFacesAt, а не w.th / 2.",
+      "tests": [
+        "1570-ws3-wedge-geometry",
+        "1571-ws3-level-buildup",
+        "1572-ws3-spec",
+        "1573-ws3-corner-openings",
+        "1574-ws3-old-projects",
+        "1575-ws3-browser"
+      ],
+      "rules": [
+        "стена без w.tp не меняется (старые проекты, эталоны)",
+        "числа штукатурки — только LEVEL_PLASTER из «База знаний Контур/10 Производители/Knauf/Выравнивание стен — штукатурка и каркас (ws3).md»; BRK.maxGap не менять без источника",
+        "R13: каркас, раскладка и спецификация — те же gklWall / customSpec; второго каркаса нет",
+        "дуговая стена: ни клина, ни нароста (arcBuildupDenied, taperDenied)",
+        "прочий код, читающий w.th / 2 (устройства на стене, ниши, плинтусы, зоны отделки), видит номинальную стену — переводить на wallFacesAt по мере надобности"
+      ],
+      "nav": true,
+      "from": "TASK-ws3"
     }
   ]
 }

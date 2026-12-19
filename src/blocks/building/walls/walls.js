@@ -6,7 +6,7 @@
 import { migrate } from '../../../app/migrate.js';
 import { S, documentState, view } from '../../../core/document.js';
 import { TAU, ctx } from '../../../core/env.js';
-import { P, add, clamp, dist, dot, len, mid, mul, segPt, sub, triPolyXY } from '../../../core/geom.js';
+import { P, add, clamp, dist, dot, fmt, len, mid, mul, segPt, sub, triPolyXY } from '../../../core/geom.js';
 import { afterAdd, changed, pushUndo } from '../../../core/history.js';
 import { MB } from '../../../core/mesh.js';
 import { query } from '../../../core/query.js';
@@ -35,7 +35,28 @@ import {
   wallCornerFrame,
   wallCornerMods
 } from './wall-corners.js';
-import { KN, SHEETS, computeType, isFramedType, isMasonryCls, syncTypeNames, typeOf } from './wall-types.js';
+import {
+  LEVEL_PLASTER,
+  levelZones,
+  taperSwapEnds,
+  taperXf,
+  wallBand,
+  wallEndFaces,
+  wallFaceLine,
+  wallRectLocal,
+  wallTaper
+} from './wall-taper.js';
+import {
+  KN,
+  SHEETS,
+  buildupBrk,
+  buildupOf,
+  computeType,
+  isFramedType,
+  isMasonryCls,
+  syncTypeNames,
+  typeOf
+} from './wall-types.js';
 
 /* BIM element geometry */
 let wcache = new Map(),
@@ -245,13 +266,11 @@ export function joinsAll() {
   return JN;
 }
 function endCut(w, end, J) {
-  const h = w.th / 2;
   const E = J.ends[end];
   const P_ = E.P,
-    d = E.d,
-    l = P(-d.y, d.x);
-  const fl = add(P_, mul(l, h)),
-    fr = sub(P_, mul(l, h));
+    d = E.d;
+  // the faces at the end: parallel to the axis, or the real planes of a wedge wall (wall-taper.js)
+  const { fl, fr, dl, dr } = wallEndFaces(w, end, P_, d);
   const perp = { L: fl, R: fr, mid: [], kind: 'free' };
   if (E.mode === 'none') return perp;
   const lim = Math.max(w.th, 150) * 4;
@@ -261,8 +280,8 @@ function endCut(w, end, J) {
     const Bo = wBasis(o);
     let f = Bo.n;
     if (dot(f, d) * sel < 0) f = mul(f, -1);
-    const q = add(o.a, mul(f, o.th / 2));
-    return { L: ok(lineX(fl, d, q, Bo.u), fl), R: ok(lineX(fr, d, q, Bo.u), fr), mid: [], kind, o: o.id };
+    const F = wallFaceLine(o, dot(f, Bo.n) > 0 ? 1 : -1);
+    return { L: ok(lineX(fl, dl, F.q, F.dir), fl), R: ok(lineX(fr, dr, F.q, F.dir), fr), mid: [], kind, o: o.id };
   };
   if (!E.parts.length) return E.host ? faceCut(E.host.o, 1, 'T') : perp;
   // three or more walls in one point: the two main walls (the thickest; a straight pair first) join each other as
@@ -324,7 +343,7 @@ function endCut(w, end, J) {
     if (m === 'through') return faceCut(o, -1, 'Lt');
   }
   const a0 = Math.atan2(d.y, d.x);
-  const all = [{ d, th: w.th, me: true }, ...E.parts.map(p => ({ d: p.d, th: p.o.th }))];
+  const all = [{ d, me: true }, ...E.parts.map(p => ({ d: p.d, F: wallEndFaces(p.o, p.end, P_, p.d) }))];
   all.forEach(x => {
     x.a = x.me ? 0 : (((Math.atan2(x.d.y, x.d.x) - a0) % TAU) + TAU) % TAU || TAU;
   });
@@ -333,23 +352,15 @@ function endCut(w, end, J) {
     n = all.length,
     nx = all[(i + 1) % n],
     pv = all[(i - 1 + n) % n];
-  const lf = x => add(P_, mul(P(-x.d.y, x.d.x), x.th / 2)),
-    rf = x => sub(P_, mul(P(-x.d.y, x.d.x), x.th / 2));
   return {
-    L: ok(lineX(fl, d, rf(nx), nx.d), fl),
-    R: ok(lineX(fr, d, lf(pv), pv.d), fr),
+    L: ok(lineX(fl, dl, nx.F.fr, nx.F.dr), fl),
+    R: ok(lineX(fr, dr, pv.F.fl, pv.F.dl), fr),
     mid: [P_],
     kind: E.parts.length === 1 ? 'Lm' : 'M'
   };
 }
 function wallPolyLocal(w, B) {
-  const h = w.th / 2;
-  const rect = [
-    [0, -h],
-    [B.L, -h],
-    [B.L, h],
-    [0, h]
-  ];
+  const rect = wallRectLocal(w, B.L);
   const J = joinsAll().get(w.id);
   if (!J || !J.ends[0]) return { lp: rect, cuts: [null, null] };
   const A = arcOf(w);
@@ -401,6 +412,17 @@ function xRangeAt(lp, y) {
   if (c.length < 3) return null;
   const xs = c.map(p => p[0]);
   return [Math.min(...xs), Math.max(...xs)];
+}
+/** The x range of an outline `lp` (wall-local) on the line y: where the line crosses its edges; null — it does not. */
+function xLineAt(lp, y) {
+  const xs = [];
+  for (let i = 0; i < lp.length; i++) {
+    const a = lp[i],
+      b = lp[(i + 1) % lp.length];
+    if (a[1] === b[1] || (a[1] - y) * (b[1] - y) > 0) continue;
+    xs.push(a[0] + ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]));
+  }
+  return xs.length >= 2 ? [Math.min(...xs), Math.max(...xs)] : null;
 }
 export function prismL(mb, poly, z0, z1, col, dy = 0) {
   if (poly.length < 3 || z1 - z0 < 1e-6) return;
@@ -473,20 +495,9 @@ export function wallInfo(w, ghost) {
   if (A) B.L = A.L;
   const L = B.L,
     u = B.u,
-    n = B.n,
-    h = w.th / 2;
+    n = B.n;
   const G_ = ghost || w.id == null || w.id < 0 || !joinsAll().has(w.id);
-  const pl = G_
-    ? {
-        lp: [
-          [0, -h],
-          [L, -h],
-          [L, h],
-          [0, h]
-        ],
-        cuts: [null, null]
-      }
-    : wallPolyLocal(w, B);
+  const pl = G_ ? { lp: wallRectLocal(w, L), cuts: [null, null] } : wallPolyLocal(w, B);
   const lp = pl.lp;
   const xs = lp.map(p => p[0]);
   const e0 = Math.max(0, -Math.min(...xs)),
@@ -521,6 +532,7 @@ function flipWall(w) {
   const ro = w.ro ?? locOffT(typeOf(w), w.loc || 'c', w.th);
   [w.a, w.b] = [w.b, w.a];
   if (w.arc) w.arc = -w.arc;
+  taperSwapEnds(w);
   // the line was at axis + n·ro; with the normal reversed the same line is at −ro: syncWalls moves the axis to it
   w.ro = -ro;
   [w.fa, w.fb] = [w.fb, w.fa];
@@ -890,9 +902,19 @@ export function gklWall(w) {
   const gk = sec.filter(l => l.cls === 'gkl');
   let fx0 = 0,
     fx1 = L;
+  // a wedge wall (wall-taper.js): the layers are looked up by their real planes
+  const TW = wallTaper(w);
+  const xrAt = TW
+    ? y_ => {
+        const c_ = wallBand(w, wi.lp, y_ - 0.5, y_ + 0.5);
+        if (c_.length < 3) return null;
+        const xs = c_.map(p => p[0]);
+        return [Math.min(...xs), Math.max(...xs)];
+      }
+    : y_ => xRangeAt(wi.lp, y_);
   if (cav.length) {
-    const r0 = xRangeAt(wi.lp, cav[0].y1 - 1),
-      r1 = xRangeAt(wi.lp, cav[cav.length - 1].y0 + 1);
+    const r0 = xrAt(cav[0].y1 - 1),
+      r1 = xrAt(cav[cav.length - 1].y0 + 1);
     if (r0 && r1) {
       fx0 = Math.max(r0[0], r1[0]);
       fx1 = Math.min(r0[1], r1[1]);
@@ -910,9 +932,53 @@ export function gklWall(w) {
   // the free ends by a reveal board `rv` thick — the jamb studs and the lintels step back by it
   const BU = t.kind === 'custom' && ct.info.comp && !wi.arc ? buildupSides(w, sec) : null;
   const rv = BU ? BU.tb : 0;
+  // a levelling build-up (ws3): the frame stands only where the build-up is as thick as its boards and its profile;
+  // the rest of the wall is plaster of a changing thickness — the frame ends at the border, flush with the plaster
+  const lev = BU ? levelZones(w) : [];
+  const zCut = [false, false];
+  for (const z of lev) {
+    if (z.kind !== 'frame') continue;
+    if (z.x0 > fx0) {
+      fx0 = z.x0;
+      zCut[0] = true;
+    }
+    if (z.x1 < fx1) {
+      fx1 = z.x1;
+      zCut[1] = true;
+    }
+  }
+  const levSides = new Set(lev.map(z => z.side));
+  for (const sd of levSides) if (!lev.some(z => z.side === sd && z.kind === 'frame')) fx1 = fx0; // plaster all along: no frame at all
+  if (BU && TW)
+    for (const bs of BU.sides) {
+      const ts = TW.sides.find(q => q.side === bs.side);
+      if (ts) bs.lev = ts;
+    }
+  // the corner of two composite walls (ws3): where two build-ups meet on a mitre, the boards of one wall run through
+  // to the face of the corner and the boards of the other butt against them (the wall with the lower id runs
+  // through); the end stud of each wall at the corner is its corner stud
+  const bcorn = [];
+  if (BU && J)
+    for (const k of [0, 1]) {
+      const E = J.ends[k],
+        cut = wi.cuts && wi.cuts[k];
+      if (!E || E.mode === 'none' || E.parts.length !== 1 || !cut || cut.kind !== 'Lm') continue;
+      const pt = E.parts[0],
+        o = pt.o;
+      const bo = o.arc ? null : buildupOf(typeOf(o));
+      if (!bo) continue;
+      const no = wBasis(o).n;
+      for (const bs of BU.sides) {
+        const convex = dot(mul(wi.n, bs.side), pt.d) < 0;
+        const sp = [1, -1].find(q => dot(mul(no, q), E.d) < 0 === convex);
+        if (!(sp > 0 ? bo.a : bo.b)) continue;
+        bcorn.push({ end: k, side: bs.side, role: w.id < o.id ? 'through' : 'butt', with: o.id, convex });
+      }
+    }
   const freeEnds = [];
   if (BU)
     for (const k of [0, 1]) {
+      if (zCut[k]) continue;
       const E = J && J.ends[k];
       if (E && E.mode !== 'none' && (E.parts.length || E.host)) continue;
       if (k === 0) freeEnds.push({ x: (fx0 += rv), dir: 1 });
@@ -1014,6 +1080,21 @@ export function gklWall(w) {
       if (q.z1 < Hh - 1) tracks.push({ x0: xl, x1: xr, z: q.z1, kind: 'trim', up: true });
       if (q.z0 > 1) tracks.push({ x0: xl, x1: xr, z: q.z0, kind: 'trim', up: false });
     }
+    for (const k of new Set(bcorn.map(q => q.end))) {
+      const x = k ? fx1 : fx0;
+      const st = studs.find(q => q.kind === 'end' && Math.abs(q.x - Math.round(x)) <= 1 && q.z0 === 0);
+      if (st) st.corner = true;
+    }
+    // a levelling build-up: nothing of the frame stands in the part that is plaster
+    if (lev.length) {
+      for (let i = studs.length - 1; i >= 0; i--) if (studs[i].x < fx0 - 1 || studs[i].x > fx1 + 1) studs.splice(i, 1);
+      for (let i = tracks.length - 1; i >= 0; i--) {
+        const tr = tracks[i];
+        tr.x0 = Math.max(tr.x0, fx0);
+        tr.x1 = Math.min(tr.x1, fx1);
+        if (tr.x1 - tr.x0 < 1) tracks.splice(i, 1);
+      }
+    }
     // brackets / direct hangers from the studs to the base wall (linings, «наросты» with a gap to the wall)
     for (const c of cav) {
       if (!c.brk || c.brk === 'none') continue;
@@ -1029,13 +1110,43 @@ export function gklWall(w) {
       const gap = Math.abs(yb - ya);
       const K = BRK[c.brk] || BRK.direct;
       let k = 0;
+      // a levelling build-up: the bracket of every fixing point is picked by the gap at that point (buildupBrk)
+      const lv = bs && bs.lev;
+      const byKind = new Map();
       for (const st of studs.slice().sort((a, b) => a.x - b.x)) {
         if (st.z0 > 10 || st.z1 < Hh - 10) continue;
         if (k++ % (c.bn || 1)) continue;
-        for (let z = Math.min(600, (c.bz || 1000) / 2); z < Hh - 150; z += c.bz || 1000)
-          brackets.push({ x: st.x + st.dir * 25, z, ya, yb, kind: c.brk, c });
+        const bx = st.x + st.dir * 25;
+        let kind = c.brk,
+          ybx = yb;
+        if (lv) {
+          ybx = lv.yBaseN(bx);
+          const g = Math.abs(ybx - ya);
+          if (c.brk !== 'vibro') kind = buildupBrk(g);
+          if (kind === 'none') continue; // the profile lies on the base: nothing to hang
+          const q = byKind.get(kind) || { n: 0, gap: 0, gmin: Infinity };
+          q.gap = Math.max(q.gap, g);
+          q.gmin = Math.min(q.gmin, g);
+          byKind.set(kind, q);
+        }
+        for (let z = Math.min(600, (c.bz || 1000) / 2); z < Hh - 150; z += c.bz || 1000) {
+          brackets.push({ x: bx, z, ya, yb: ybx, kind, c });
+          if (lv) byKind.get(kind).n++;
+        }
       }
-      brkInfo.push({ kind: c.brk, n: K.n, gap, maxGap: K.maxGap, side: dn ? -1 : 1 });
+      if (lv)
+        for (const [kind, q] of byKind)
+          brkInfo.push({
+            kind,
+            n: (BRK[kind] || K).n,
+            gap: q.gap,
+            gapMin: q.gmin,
+            count: q.n,
+            maxGap: (BRK[kind] || K).maxGap,
+            side: dn ? -1 : 1,
+            lev: true
+          });
+      else brkInfo.push({ kind: c.brk, n: K.n, gap, maxGap: K.maxGap, side: dn ? -1 : 1 });
     }
     // shaped openings: bent ПН along the outline + short studs to the lintel / sill track
     for (const o of ops) {
@@ -1080,7 +1191,26 @@ export function gklWall(w) {
     if (!ls.length) continue;
     const ordered = sd > 0 ? ls.slice().reverse() : ls.slice();
     const layers = ordered.map((l, k) => {
-      const r = (xRangeAt(wi.lp, (l.y0 + l.y1) / 2) || [0, L]).slice();
+      const r = (xrAt((l.y0 + l.y1) / 2) || [0, L]).slice();
+      // a levelling build-up: the sheets stop where the frame does (plaster goes on)
+      for (const z of lev)
+        if (z.side === sd && z.kind === 'plaster') {
+          if (z.x0 < 1) r[0] = Math.max(r[0], z.x1);
+          else r[1] = Math.min(r[1], z.x0);
+        }
+      if (r[1] < r[0]) r[1] = r[0];
+      // the corner of two build-ups: the through boards reach the face of the corner, the others stop at their back
+      let rect = !!TW;
+      for (const bc of bcorn) {
+        if (bc.side !== sd) continue;
+        const ra = TW ? xrAt(l.y1 - 0.05) : xLineAt(wi.lp, l.y1 - 0.001),
+          rb = TW ? xrAt(l.y0 + 0.05) : xLineAt(wi.lp, l.y0 + 0.001);
+        if (!ra || !rb) continue;
+        const far = bc.role === 'through';
+        if (bc.end) r[1] = far ? Math.max(ra[1], rb[1]) : Math.min(ra[1], rb[1]);
+        else r[0] = far ? Math.min(ra[0], rb[0]) : Math.max(ra[0], rb[0]);
+        rect = true;
+      }
       // the sheets on the rounded side stop at the tangent point (the radius is closed by segment strips)
       for (const A of cornerArcs(w, J))
         if (Math.sign(dot(A.no, wi.n)) === sd || A.seg) {
@@ -1090,6 +1220,20 @@ export function gklWall(w) {
         }
       const sx0 = r[0],
         Wd = r[1] - r[0];
+      if (Wd < 1)
+        return {
+          k,
+          sheet: l.sheet,
+          y0: l.y0,
+          y1: l.y1,
+          off: 0,
+          sx0,
+          sx1: r[1],
+          badJoints: 0,
+          pieces: [],
+          count: 0,
+          area: 0
+        };
       const ops2 = [...ops, ...nicheHoles(w, nich, l.y0, l.y1)].map(o => ({ ...o, x0: o.x0 - sx0, x1: o.x1 - sx0 }));
       const base = (sd > 0 ? 0 : SH_W / 2) + (k % 2 ? SH_W / 2 : 0);
       const co = chooseOff(Wd, ops2, base);
@@ -1106,6 +1250,7 @@ export function gklWall(w) {
         off: co.off,
         sx0,
         sx1: r[1],
+        rect,
         badJoints: co.bad,
         pieces,
         count: packSheets(pieces, Ls),
@@ -1116,7 +1261,10 @@ export function gklWall(w) {
   }
   // the reveals of a composite wall: strips of the outer board into the sheet count of their side, a second contour of
   // profiles on the base
-  const rev = BU && hasFrame ? buildupReveals(BU, ops, freeEnds, Hh) : null;
+  const rev =
+    BU && hasFrame
+      ? buildupReveals(BU, lev.length ? ops.filter(o => o.x0 >= fx0 - 1 && o.x1 <= fx1 + 1) : ops, freeEnds, Hh)
+      : null;
   if (rev)
     for (const sd of sides) {
       const ly = sd.layers[0],
@@ -1195,6 +1343,10 @@ export function gklWall(w) {
     brkInfo,
     // a composite wall «основа + нарост» (wall-buildup.js): its sides, the reveals that close the contour, the passes
     bu: BU,
+    // a wedge wall / a levelling build-up (wall-taper.js): the parts «каркас» / «штукатурка» along the wall
+    lev,
+    // the corners with another composite wall: `{ end, side, role: 'through' | 'butt', with, convex }`
+    corners: bcorn,
     rev,
     passes: pops,
     studName: s.custom && ct.info.profName ? ct.info.profName.split(' + ')[0] : `ПС ${prof}/50`,
@@ -1289,7 +1441,7 @@ export function gklFrame3D(w, exp = 0, cuts) {
   const G = gklWall(w);
   if (!G) return null;
   const F = wallFrame(w),
-    mb = MB(F.xf);
+    mb = MB(taperXf(w, F.xf));
   const dy = G.cav.length ? G.cav : [];
   const steel = '#b9c0c8',
     steel2 = '#a7afb8',
@@ -1363,6 +1515,32 @@ export function gklFrame3D(w, exp = 0, cuts) {
       mb.box(b.x0, b.y0 + off, b.z0, b.x1, b.y1 + off, b.z1, (SHEETS[b.sheet] || SHEETS['ГКЛ']).col);
     }
     mb.cuts();
+  }
+  // a levelling build-up: the plaster of a changing thickness where the frame does not fit (wall-taper.js levelZones)
+  for (const z of G.lev || []) {
+    if (z.kind !== 'plaster') continue;
+    mb.tag(
+      `${LEVEL_PLASTER.n} — выравнивающий слой ${fmt(Math.min(z.t0, z.t1)).replace('.', ',')}…${fmt(Math.max(z.t0, z.t1)).replace('.', ',')} мм`
+    );
+    const off = z.side * exp;
+    const poly =
+      z.side > 0
+        ? [
+            [z.x0, z.yBaseN(z.x0)],
+            [z.x1, z.yBaseN(z.x1)],
+            [z.x1, z.yN],
+            [z.x0, z.yN]
+          ]
+        : [
+            [z.x0, z.yN],
+            [z.x1, z.yN],
+            [z.x1, z.yBaseN(z.x1)],
+            [z.x0, z.yBaseN(z.x0)]
+          ];
+    for (const p of rectSub({ x0: z.x0, x1: z.x1, z0: 0, z1: G.Hh }, G.ops)) {
+      const q = clipX(poly, p.x0, p.x1);
+      if (q.length >= 3) prismL(mb, q, p.z0, p.z1, '#d9d4c8', off);
+    }
   }
   if (G.brackets.length) {
     for (const b of G.brackets) {
@@ -1502,7 +1680,16 @@ export function gklFrame3D(w, exp = 0, cuts) {
       mb.tag(`Листы ${sd.side > 0 ? 'А' : 'Б'}${ly.k + 1} · ${(SHEETS[ly.sheet] || { n: ly.sheet }).n}`);
       const col = (SHEETS[ly.sheet] || SHEETS['ГКЛ']).col;
       const off = sd.side * exp * (ly.k + 1);
-      const lyr = clipY((G.w && wallInfo(G.w).lp) || [], ly.y0, ly.y1);
+      // a wedge wall, a corner of two build-ups: the sheets are laid out on the plane of their side (taperXf), from end to end of
+      // their run (at a corner — past the mitre, to the face of the corner)
+      const lyr = ly.rect
+        ? [
+            [ly.sx0, ly.y0],
+            [ly.sx1, ly.y0],
+            [ly.sx1, ly.y1],
+            [ly.sx0, ly.y1]
+          ]
+        : clipY((G.w && wallInfo(G.w).lp) || [], ly.y0, ly.y1);
       const holes = [...G.ops, ...nicheHoles(G.w, G.nich || [], ly.y0, ly.y1)];
       for (const p00 of ly.pieces) {
         // sheets on the rounded side stop at the tangent point of the radius
@@ -1540,7 +1727,7 @@ export function gklFaceGroup(w, sides, cuts) {
   const G = gklWall(w);
   if (!G || !G.sides.length) return null;
   const F = wallFrame(w),
-    mb = MB(F.xf);
+    mb = MB(taperXf(w, F.xf));
   if (cuts && cuts.length) mb.cuts(cuts, { whole: true });
   const step = G.step || 600,
     pitch = Math.round((1000 * (1000 / step)) / 29);
@@ -1605,13 +1792,14 @@ export function gklFaceGroup(w, sides, cuts) {
  */
 export function drawStudsPlan(w, revealsOnly) {
   const G = gklWall(w);
-  if (!G || !G.hasFrame) return;
+  if (!G) return;
   const wi = wallInfo(w);
   drawBuildupPlan(w, G, wi);
-  if (revealsOnly) return;
+  if (revealsOnly || !G.hasFrame) return;
   const u = wi.u,
     n = wi.n;
-  const P0 = (t, d) => add(add(w.a, mul(u, t)), mul(n, d));
+  const TW = wallTaper(w);
+  const P0 = (t, d) => add(add(w.a, mul(u, t)), mul(n, TW ? TW.fy(d, t) : d));
   ctx.save();
   ctx.lineJoin = 'miter';
   const lw = Math.max(1, Math.min(2.2, 1.2 * view.k));
@@ -1725,10 +1913,42 @@ export function opInfo(o) {
   if (!w || w.type !== 'wall') return null;
   const wi = wallInfo(w);
   const t = clamp(o.t, o.w / 2, Math.max(o.w / 2, wi.L - o.w / 2));
+  const n = wi.n;
+  // a wedge wall (wall-taper.js): the opening sees the wall as it is at its place — the thickness there (the depth
+  // of the reveal) and the middle between the faces there; the wall is taken as parallel within the opening
+  const TW = wallTaper(w);
+  if (TW) {
+    const ya = TW.yA(t),
+      yb = TW.yB(t);
+    const off = mul(n, (ya + yb) / 2),
+      hv = (ya - yb) / 2;
+    const wv = {
+      ...w,
+      a: add(w.a, off),
+      b: add(w.b, off),
+      th: ya - yb,
+      __seat: { p: ya - TW.y(TW.sM0, t), n: TW.y(TW.sM1, t) - yb }
+    };
+    const q0 = add(wv.a, mul(wi.u, t - o.w / 2)),
+      q1 = add(wv.a, mul(wi.u, t + o.w / 2));
+    // the outline of the opening follows the real faces at both jambs (a trapezium): the plan clears the whole cut
+    const fp = (x, y) => add(add(w.a, mul(wi.u, x)), mul(n, y));
+    const x0 = t - o.w / 2,
+      x1 = t + o.w / 2;
+    return {
+      w: wv,
+      wi,
+      t,
+      c: add(wv.a, mul(wi.u, t)),
+      s0: q0,
+      s1: q1,
+      h: hv,
+      rect: [fp(x0, TW.yA(x0)), fp(x1, TW.yA(x1)), fp(x1, TW.yB(x1)), fp(x0, TW.yB(x0))]
+    };
+  }
   const s0 = add(w.a, mul(wi.u, t - o.w / 2)),
     s1 = add(w.a, mul(wi.u, t + o.w / 2)),
-    h = w.th / 2,
-    n = wi.n;
+    h = w.th / 2;
   return {
     w,
     wi,

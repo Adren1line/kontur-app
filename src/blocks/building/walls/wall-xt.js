@@ -25,13 +25,21 @@ import { arcOf, arcPrism, arcPt, sagittaThrough } from './wall-arc.js';
 import { wallFloorCut } from './wall-floor-cut.js';
 import { islandFinCut, islandSet, wallFloorFin } from './wall-islands.js';
 import { passPrism, wallPassCuts, wallPassSig } from './wall-passes.js';
+import {
+  arcBuildupDenied,
+  taperField,
+  taperFieldSet,
+  taperFields,
+  taperGrips,
+  taperSwapEnds,
+  wallBand
+} from './wall-taper.js';
 import { wallTie } from './wall-tie.js';
-import { KN, MATS, SHEETS, computeType, typeOf } from './wall-types.js';
+import { KN, MATS, SHEETS, buildupOf, computeType, typeOf } from './wall-types.js';
 import {
   JMODES,
   WLOC,
   clipX,
-  clipY,
   gklFaceGroup,
   gklWall,
   hosted,
@@ -79,19 +87,25 @@ XT.wall = {
   mirror: (n, e, f) => {
     n.a = f(e.b);
     n.b = f(e.a);
+    if (e.tp) {
+      n.tp = JSON.parse(JSON.stringify(e.tp));
+      taperSwapEnds(n);
+    }
   },
   grips: (e, set, mv) => {
     // the middle of a wall: a curved one bends through the dragged point (Shift — moves the whole wall);
     // a straight wall gets a second grip at a quarter for bending it
     const A = arcOf(e);
     const bend = { apply: set((n, p) => (n.arc = Math.round((sagittaThrough(n.a, n.b, p) || 0) * 10) / 10)) };
-    if (e.id != null && hosted(e.id).length) bend.apply = null;
+    if ((e.id != null && hosted(e.id).length) || e.tp || buildupOf(typeOf(e))) bend.apply = null;
     const g = [
       { p: e.a, apply: set((n, p) => (n.a = p)) },
       { p: e.b, apply: set((n, p) => (n.b = p)) },
       { p: A ? arcPt(A, A.L / 2) : mid(e.a, e.b), apply: mv(A ? arcPt(A, A.L / 2) : mid(e.a, e.b)) }
     ];
     if (A && bend.apply) g.push({ p: arcPt(A, A.L * 0.3), apply: bend.apply, tip: 'Изгиб дуги' });
+    // a wedge wall (wall-taper.js): the ends of the faces that the wedge moves — dragging one sets the thickness there
+    for (const fg of taperGrips(e)) g.push({ p: fg.p, tip: fg.tip, apply: set((n, p) => fg.put(n, p)) });
     return g;
   },
   draw: (e, color, o, ghost, col) => {
@@ -140,6 +154,7 @@ XT.wall = {
       e.a,
       e.b,
       e.arc || 0,
+      e.tp || 0,
       e.th,
       e.h,
       e.z,
@@ -241,7 +256,7 @@ XT.wall = {
             const y0 = ys[k],
               y1 = ys[k + 1];
             if (y1 - y0 < 0.3) continue;
-            const lyr = clipY(wi.lp, y0, y1);
+            const lyr = wallBand(e, wi.lp, y0, y1);
             const hs = nicheHoles(e, nich, y0, y1);
             for (const pc0 of stairSplit(e, wi, wallCapSplit(e, wallPieces(wi, e.h))))
               for (const pc of rectSub(pc0, hs)) {
@@ -265,7 +280,8 @@ XT.wall = {
     }
     return G3;
   },
-  set: (e, k, raw) => wallSetH(e, k, raw, log),
+  get: (e, k) => taperField(e, k),
+  set: (e, k, raw) => arcBuildupDenied(e, k, raw, log) || taperFieldSet(e, k, raw, log) || wallSetH(e, k, raw, log),
   /** «Копирование свойств»: the finish of the sides А and Б (the panel edits it by its own selects). */
   matchExtra: e => [
     {
@@ -327,6 +343,7 @@ XT.wall = {
           ['screed', 'На чистый пол (стяжку)']
         ]
       },
+      ...taperFields(e),
       { l: 'Линия привязки', k: 'loc', sel: Object.entries(WLOC) },
       { l: 'Стык в начале', k: 'ja', sel: Object.entries(JMODES) },
       { l: 'Стык в конце', k: 'jb', sel: Object.entries(JMODES) }

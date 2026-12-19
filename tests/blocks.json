@@ -2729,5 +2729,30 @@
     "mep",
     "assembly",
     "plumbing"
+  ],
+  "1570-ws3-wedge-geometry.test.js": [
+    "building",
+    "shell"
+  ],
+  "1571-ws3-level-buildup.test.js": [
+    "building",
+    "checks"
+  ],
+  "1572-ws3-spec.test.js": [
+    "building",
+    "spec"
+  ],
+  "1573-ws3-corner-openings.test.js": [
+    "building",
+    "finishes"
+  ],
+  "1574-ws3-old-projects.test.js": [
+    "building",
+    "samples"
+  ],
+  "1575-ws3-browser.test.js": [
+    "building",
+    "views",
+    "view2d"
   ]
 }

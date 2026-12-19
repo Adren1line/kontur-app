@@ -7,7 +7,7 @@
  * Orders of the rules: 20, 38, 50–56, 76, 80, 82, 91, 93, 98 (one list for all blocks, see docs/validation.js).
  */
 import { S, visible } from '../../core/document.js';
-import { fmt, mid, polyCentroid, sub } from '../../core/geom.js';
+import { add, dist, fmt, mid, mul, polyCentroid, sub } from '../../core/geom.js';
 import { XT } from '../../core/xt.js';
 import { checkRule } from '../checks/index.js';
 import { aluChecks } from './openings/curtain-walls.js';
@@ -20,7 +20,8 @@ import { gbodyCalc } from './structure/gkl-bodies.js';
 import { hostPt, isCons, loadCheck, tubeSec } from './structure/reinforcement.js';
 import { hatchIssues } from './structure/revision-hatches.js';
 import { structClashIssues } from './structure/struct-clash.js';
-import { cavityOf, computeType, isFramedType, isRC, typeOf } from './walls/wall-types.js';
+import { ARC_BUILDUP_NO, LEVEL_PLASTER, levelPlaster } from './walls/wall-taper.js';
+import { buildupOf, cavityOf, computeType, isFramedType, isRC, typeOf } from './walls/wall-types.js';
 import { RFK, byId, gklWall, opInfo, wallNiches } from './walls/walls.js';
 
 /** Names of the opening types for the messages. */
@@ -159,6 +160,35 @@ checkRule('wall', {
         `Высота ${fmt(e.h)} больше допустимой для системы (${fmt(i.maxH)} мм${i.approxH ? ', ориентир.' : ''}).`,
         mid(e.a, e.b)
       );
+    // a build-up on a frame is not built on a curved wall (ws3): an old project may have one
+    if (e.arc && buildupOf(typeOf(e))) add_(e, 'warn', ARC_BUILDUP_NO + '.', mid(e.a, e.b));
+    // a levelling build-up (ws3): the plaster where the frame does not fit — within the layer of the manufacturer
+    // (LEVEL_PLASTER: КНАУФ-Ротбанд, стена 5 – 50 мм, локально до 100 мм)
+    for (const p of levelPlaster(e)) {
+      const at = add(e.a, mul(sub(e.b, e.a), (p.x0 + p.x1) / 2 / Math.max(1, dist(e.a, e.b))));
+      const sdN = p.side > 0 ? 'А' : 'Б';
+      if (p.tMax > LEVEL_PLASTER.maxLocal + 0.5)
+        add_(
+          e,
+          'bad',
+          `Выравнивающая штукатурка на стороне ${sdN}: слой до ${fmt(p.tMax)} мм больше допустимого (${LEVEL_PLASTER.max} мм, локально до ${LEVEL_PLASTER.maxLocal} мм) — возьмите профиль меньшей глубины, чтобы каркас встал раньше.`,
+          at
+        );
+      else if (p.tMax > LEVEL_PLASTER.max + 0.5)
+        add_(
+          e,
+          'warn',
+          `Выравнивающая штукатурка на стороне ${sdN}: слой до ${fmt(p.tMax)} мм больше ${LEVEL_PLASTER.max} мм (допускается только локально, до ${LEVEL_PLASTER.maxLocal} мм) — возьмите профиль меньшей глубины.`,
+          at
+        );
+      if (p.tMin < LEVEL_PLASTER.min - 0.05)
+        add_(
+          e,
+          'warn',
+          `Выравнивающая штукатурка на стороне ${sdN}: слой от ${fmt(p.tMin)} мм — тоньше наименьшего (${LEVEL_PLASTER.min} мм).`,
+          at
+        );
+    }
     const G = gklWall(e);
     if (G)
       for (const b of G.brkInfo || [])

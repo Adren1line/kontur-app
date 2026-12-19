@@ -253,8 +253,9 @@ function doorSeat(e, w) {
   const comp = !!(t && computeType(t).info.comp);
   if (!comp || !e.cfg || e.cfg.seat !== 'core') return { a: 0, b: 0, comp };
   const cr = coreRangeT(t, w.th);
-  const p = Math.max(0, w.th / 2 - cr.y1),
-    n = Math.max(0, cr.y0 + w.th / 2);
+  // a wedge wall / a levelling build-up: the depths of the build-ups at the place of the door (opInfo)
+  const p = w.__seat ? Math.max(0, w.__seat.p) : Math.max(0, w.th / 2 - cr.y1),
+    n = w.__seat ? Math.max(0, w.__seat.n) : Math.max(0, cr.y0 + w.th / 2);
   return e.flip ? { a: n, b: p, comp } : { a: p, b: n, comp };
 }
 /** Clearances of a stepped (entry) leaf in the rabbet of a steel frame, mm: the lip back to the stop face (the seal

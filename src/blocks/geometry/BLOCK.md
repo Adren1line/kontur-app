@@ -32,7 +32,7 @@
 | `prismSolid` | `src/core/csg.js` | building (2), shell (1) |
 | `solidBBox` | `src/core/csg.js` | building (1) |
 | `solidVolume` | `src/core/csg.js` | building (1) |
-| `add` | `src/core/geom.js` | building (22), drafting (10), finishes (9), furniture (7), electrical (6), hvac (5), plumbing (5), io (3), shell (3), view2d (3), commands (2), views (2), agent (1), heating (1), model (1), network (1), routing (1) |
+| `add` | `src/core/geom.js` | building (23), drafting (10), finishes (9), furniture (7), electrical (6), hvac (5), plumbing (5), io (3), shell (3), view2d (3), commands (2), views (2), agent (1), heating (1), model (1), network (1), routing (1) |
 | `ang` | `src/core/geom.js` | drafting (11), building (5), finishes (3), electrical (2), view2d (2), commands (1), furniture (1), io (1), model (1), plumbing (1), shell (1) |
 | `angIn` | `src/core/geom.js` | drafting (3), model (1), view2d (1) |
 | `arc3` | `src/core/geom.js` | drafting (1), io (1) |
@@ -41,16 +41,16 @@
 | `clamp` | `src/core/geom.js` | building (8), electrical (8), drafting (5), plumbing (4), shell (3), commands (2), finishes (2), hvac (2), io (2), view2d (2), furniture (1), routing (1), view3d (1) |
 | `convexHull` | `src/core/geom.js` | building (1), catalog (1), plumbing (1) |
 | `cross` | `src/core/geom.js` | drafting (4), building (2), io (2), view2d (2), commands (1), heating (1), hvac (1), plumbing (1) |
-| `dist` | `src/core/geom.js` | building (23), plumbing (15), drafting (13), electrical (11), hvac (10), finishes (6), furniture (6), network (5), views (4), shell (3), view2d (3), commands (2), io (2), samples (2), agent (1), assembly (1), heating (1), model (1), routing (1), view3d (1) |
+| `dist` | `src/core/geom.js` | building (24), plumbing (15), drafting (13), electrical (11), hvac (10), finishes (6), furniture (6), network (5), views (4), shell (3), view2d (3), commands (2), io (2), samples (2), agent (1), assembly (1), heating (1), model (1), routing (1), view3d (1) |
 | `dot` | `src/core/geom.js` | building (15), plumbing (10), drafting (8), finishes (6), electrical (5), furniture (4), samples (3), views (3), commands (2), hvac (2), view2d (2), agent (1), heating (1), io (1), model (1), network (1), routing (1) |
 | `filletPoly` | `src/core/geom.js` | building (1) |
-| `fmt` | `src/core/geom.js` | building (19), shell (12), views (10), drafting (7), finishes (6), hvac (6), plumbing (6), electrical (3), commands (2), network (2), routing (2), furniture (1), uikit (1), view2d (1), view3d (1) |
+| `fmt` | `src/core/geom.js` | building (20), shell (12), views (10), drafting (7), finishes (6), hvac (6), plumbing (6), electrical (3), commands (2), network (2), routing (2), furniture (1), uikit (1), view2d (1), view3d (1) |
 | `fmtMoney` | `src/core/geom.js` | shell (1) |
 | `inPoly` | `src/core/geom.js` | building (18), plumbing (9), electrical (7), furniture (6), hvac (6), drafting (4), finishes (3), commands (1), heating (1), model (1), network (1) |
 | `len` | `src/core/geom.js` | drafting (4), building (2), commands (2), io (1), model (1), plumbing (1) |
 | `lineLine` | `src/core/geom.js` | drafting (1), view2d (1) |
 | `mid` | `src/core/geom.js` | building (14), drafting (9), hvac (4), electrical (3), finishes (2), plumbing (2), view2d (2), commands (1), furniture (1), heating (1), io (1), model (1), shell (1), views (1) |
-| `mul` | `src/core/geom.js` | building (23), drafting (9), finishes (9), furniture (7), electrical (6), hvac (5), plumbing (5), io (3), shell (3), views (3), commands (2), view2d (2), agent (1), heating (1), model (1), network (1), routing (1) |
+| `mul` | `src/core/geom.js` | building (24), drafting (9), finishes (9), furniture (7), electrical (6), hvac (5), plumbing (5), io (3), shell (3), views (3), commands (2), view2d (2), agent (1), heating (1), model (1), network (1), routing (1) |
 | `nAng` | `src/core/geom.js` | drafting (7), io (1), shell (1), uikit (1), view2d (1) |
 | `nrm` | `src/core/geom.js` | building (10), drafting (9), electrical (5), furniture (4), finishes (3), hvac (3), commands (2), plumbing (2), shell (2), view2d (2), views (2), heating (1), io (1), model (1), routing (1), view3d (1) |
 | `onArc` | `src/core/geom.js` | view2d (2), model (1) |

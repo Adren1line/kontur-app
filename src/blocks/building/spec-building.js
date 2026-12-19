@@ -22,6 +22,7 @@ import { SND_PLATE } from './sound-systems.js';
 import { getProf } from './walls/profiles.js';
 import { arcOf } from './walls/wall-arc.js';
 import { cornerFinishQty } from './walls/wall-corners.js';
+import { LEVEL_PLASTER, levelSpec } from './walls/wall-taper.js';
 import { KN, MATS, SHEETS, computeType, isKnauf, isMasonryCls, typeOf } from './walls/wall-types.js';
 import { gklWall, hosted, joinsAll } from './walls/walls.js';
 
@@ -34,6 +35,43 @@ export function wallSpecArea(e) {
   const opA = ops.reduce((a, o) => a + opArea(o) * (Math.max(0, Math.min(o.h, e.h - (o.sill || 0))) / o.h), 0);
   const A = Math.max(0, (L * e.h) / 1e6 - opA);
   return { ty, ct, L, A };
+}
+
+/**
+ * The rows of a wedge wall / of a levelling build-up by the real geometry (ws3): the base — the volume of the wedge on
+ * top of the thickness of the type (into the row of its material), the plaster of the levelling build-up — by its
+ * volume, with the mean layer and the weight by the consumption of the manufacturer (LEVEL_PLASTER).
+ * @param {object} e wall
+ * @param {object[]} L layers of the computed type
+ * @param {object} LV levelSpec(e)
+ * @param {number} A net area of the wall, m²
+ * @param {(k:string,name:string,u:string,v:number,dec?:number)=>void} row adds to a row of the table of masonry
+ * @param {string} pre prefix of the key of the row of a material by volume ('v' — the constructor, '' — layers)
+ */
+function taperSpec(e, L, LV, A, row, pre) {
+  if (Math.abs(LV.cAvg) > 0.01) {
+    let core = null;
+    for (const l of L) if (!l.frame && isMasonryCls(l.cls) && (!core || l.th > core.th)) core = l;
+    if (core) row(pre + core.m, core.m, 'м³', (A * LV.cAvg) / 1000, 3);
+  }
+  for (const p of LV.plaster) {
+    const avg = Math.round(p.avg * 10) / 10;
+    row('lvv', `${LEVEL_PLASTER.n} — выравнивающий слой переменной толщины, объём`, 'м³', p.vol, 3);
+    row(
+      'lva' + avg,
+      `${LEVEL_PLASTER.n} — выравнивающий слой, средняя толщина ${String(avg).replace('.', ',')} мм`,
+      'м²',
+      p.area,
+      2
+    );
+    row(
+      'lvk',
+      `${LEVEL_PLASTER.n} — расход (${String(LEVEL_PLASTER.kg10).replace('.', ',')} кг/м² на 10 мм слоя)`,
+      'кг',
+      (p.area * p.avg * LEVEL_PLASTER.kg10) / 10,
+      1
+    );
+  }
 }
 
 /** One pass over the visible walls, doors and windows: the buckets of all base tables of the building. */
@@ -116,6 +154,15 @@ function collectBuilding(ctx) {
           if (md.cls === 'plas') put(mas, l.m + l.th, { name: `${l.m}, ${fmt(l.th)} мм`, u: 'м²' }, r => (r.q += A));
           else put(mas, l.m, { name: l.m, u: 'м³' }, r => (r.q += (A * l.th) / 1000));
         }
+      if (ty && ty.kind !== 'custom' && ty.kind !== 'knauf' && levelSpec(e))
+        taperSpec(
+          e,
+          ct.layers,
+          levelSpec(e),
+          A,
+          (k, name, u, v) => v && put(mas, k, { name, u }, r => ((r.q += v), r.ids.push(e.id))),
+          ''
+        );
     } else if (e.type === 'door') {
       const M = doorModel(e);
       if (!M) continue;
@@ -380,8 +427,16 @@ function customSpec(e, ty, ct, A, put, kn, mas) {
     });
   // boards: runs of boards next to a frame; the outermost board of a run gets 29 screws/m², the inner ones 13;
   // screw length = boards from this one to the frame + 10 mm
+  // a wedge wall / a levelling build-up (ws3, wall-taper.js): the boards and the frame of a levelled side by the part of
+  // the wall where the frame stands, the rest of it is plaster
+  const LV = levelSpec(e);
+  const iM0 = L.findIndex(l => !l.frame && isMasonryCls(l.cls)),
+    iM1 = L.length - 1 - [...L].reverse().findIndex(l => !l.frame && isMasonryCls(l.cls));
+  const sideOf = i => (iM0 < 0 ? 0 : i < iM0 ? 1 : i > iM1 ? -1 : 0);
+  const A0 = A;
   L.forEach((l, i) => {
     if (l.cls !== 'gkl') return;
+    const A = LV ? A0 * LV.frac(sideOf(i)) : A0;
     row(kn, 'cb' + l.sheet, `${l.m} (+5 %)`, 'м²', A * 1.05);
     let a = i,
       b = i;
@@ -397,12 +452,23 @@ function customSpec(e, ty, ct, A, put, kn, mas) {
     row(kn, 'csc' + len, `Шуруп TN ${len} (саморез по металлу / дереву)`, 'шт', A * (outer ? 29 : 13), 0);
   });
   for (const l of L) {
+    const sd = sideOf(L.indexOf(l));
+    const A = LV ? A0 * LV.frac(sd) : A0;
     if (l.frame) {
       const p = l.prof,
         stud = l.step || 600;
       row(kn, 'cfs' + p.n, `${p.n.split(' + ')[0]} — стойки (шаг ${stud})`, 'м', (A * 1000) / stud);
       row(kn, 'cft' + p.track, `${p.track} — направляющие / обвязка`, 'м', A * 0.7);
-      if (l.brk && l.brk !== 'none') {
+      if (LV && sd && LV.lev(sd)) {
+        // the brackets of a levelled side: by the kinds really picked at the fixing points (gklWall brkInfo)
+        for (const b of (gklWall(e) || { brkInfo: [] }).brkInfo) {
+          if (!b.lev || b.side !== -sd) continue;
+          const K = BRK[b.kind];
+          row(kn, 'cfb' + b.kind, K.n, 'шт', b.count, 0);
+          row(kn, 'cfba', 'Анкер-клин / дюбель 6×40 для кронштейнов', 'шт', b.count * K.dowel, 0);
+          row(kn, 'cfbs', 'Шуруп LN 9 (кронштейн — профиль)', 'шт', b.count * K.screw, 0);
+        }
+      } else if (l.brk && l.brk !== 'none') {
         const K = BRK[l.brk],
           n = (A * 1e6) / (stud * l.bn * l.bz);
         row(kn, 'cfb' + l.brk, K.n, 'шт', n, 0);
@@ -447,6 +513,7 @@ function customSpec(e, ty, ct, A, put, kn, mas) {
     if (md && (md.cls === 'plas' || /клей/i.test(l.m))) row(mas, l.m + l.th, `${l.m}, ${fmt(l.th)} мм`, 'м²', A);
     else row(mas, 'v' + l.m, l.m, 'м³', (A * l.th) / 1000, 3);
   }
+  if (LV) taperSpec(e, L, LV, A, (k, name, u, v, dec) => row(mas, k, name, u, v, dec), 'v');
   // a composite wall «основа + нарост» (ws2): the base by its area too; the reveals that close the build-up at the
   // openings and at the free ends — their boards join the boards of the side, the second contour of profiles is named
   if (ct.info.comp) {

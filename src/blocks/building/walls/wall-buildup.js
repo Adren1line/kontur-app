@@ -17,6 +17,7 @@ import { ctx } from '../../../core/env.js';
 import { add, mul } from '../../../core/geom.js';
 import { pathPoly } from '../../view2d/index.js';
 import { SHEETS, isMasonryCls, passSpan, wallPasses } from '../index.js';
+import { wallTaper } from './wall-taper.js';
 
 /** The frame goes round a pass with this clearance, mm (as the framed opening of hvac/duct-penetrations.js: 20 mm larger). */
 const PASS_GAP = 20;
@@ -107,13 +108,38 @@ export function buildupReveals(B, ops, ends, Hh) {
     studs = [],
     tracks = [];
   const tb = B.tb;
-  for (const s of B.sides) {
-    const wd = s.y1 - s.y0;
-    if (wd < 1) continue;
-    // the place of the second contour: on the base, as deep as the profile
-    const by0 = s.side > 0 ? s.yBase : s.yBase - s.depth,
+  for (const s0 of B.sides) {
+    if (s0.y1 - s0.y0 < 1 && !s0.lev) continue;
+    // a levelling build-up (wall-taper.js): the base is at its own distance at every place — the reveal is as deep
+    // as the build-up is there, the second contour stands where the gap holds a profile there
+    const at = x => {
+      if (!s0.lev) return s0;
+      const yBase = s0.lev.yBaseN(x),
+        gap = Math.abs((s0.side > 0 ? s0.c.y0 : s0.c.y1) - yBase);
+      return {
+        ...s0,
+        yBase,
+        y0: Math.min(yBase, s0.yBd),
+        y1: Math.max(yBase, s0.yBd),
+        gap,
+        base: gap >= s0.depth + 5
+      };
+    };
+    let s = s0,
+      wd = s.y1 - s.y0,
+      by0 = 0,
+      by1 = 0;
+    /** the section of the build-up at the place x of the reveal */
+    const put = x => {
+      s = at(x);
+      wd = s.y1 - s.y0;
+      // the place of the second contour: on the base, as deep as the profile
+      by0 = s.side > 0 ? s.yBase : s.yBase - s.depth;
       by1 = by0 + s.depth;
+    };
+    put(0);
     const board = (kind, x0, x1, z0, z1, op) =>
+      wd >= 1 &&
       boards.push({
         side: s.side,
         kind,
@@ -129,6 +155,7 @@ export function buildupReveals(B, ops, ends, Hh) {
         op
       });
     for (const o of ops) {
+      put((o.x0 + o.x1) / 2);
       const top = o.z1 < Hh - 1,
         bot = o.z0 > 1;
       const za = bot ? o.z0 - tb : 0,
@@ -147,6 +174,7 @@ export function buildupReveals(B, ops, ends, Hh) {
         tracks.push({ side: s.side, x0: o.x0 - tb, x1: o.x1 + tb, z: za, up: false, y0: by0, y1: by1, op: o.id });
     }
     for (const e of ends) {
+      put(e.x);
       board('end', e.dir > 0 ? e.x - tb : e.x, e.dir > 0 ? e.x : e.x + tb, 0, Hh, null);
       if (s.base) studs.push({ side: s.side, x: e.x, dir: e.dir, z0: 0, z1: Hh, y0: by0, y1: by1, op: null });
     }
@@ -162,13 +190,22 @@ export function buildupReveals(B, ops, ends, Hh) {
  * @param {{u:{x:number,y:number},n:{x:number,y:number}}} wi wallInfo of the wall
  */
 export function drawBuildupPlan(w, G, wi) {
-  if (!G || !G.rev) return;
-  const P0 = (t, d) => add(add(w.a, mul(wi.u, t)), mul(wi.n, d));
+  if (!G || (!G.rev && !(G.lev || []).some(z => z.kind === 'plaster'))) return;
+  const TW = wallTaper(w);
+  const P0 = (t, d) => add(add(w.a, mul(wi.u, t)), mul(wi.n, TW ? TW.fy(d, t) : d));
   ctx.save();
   ctx.lineJoin = 'miter';
   ctx.lineWidth = 0.8;
   ctx.strokeStyle = 'rgba(15,17,20,.7)';
-  for (const b of G.rev.boards) {
+  // a levelling build-up: the part that is plaster (the frame does not fit) — a filled wedge on the base
+  for (const z of G.lev || []) {
+    if (z.kind !== 'plaster') continue;
+    ctx.fillStyle = 'rgba(190,178,150,.9)';
+    pathPoly([P0(z.x0, z.yBaseN(z.x0)), P0(z.x1, z.yBaseN(z.x1)), P0(z.x1, z.yN), P0(z.x0, z.yN)]);
+    ctx.fill();
+    ctx.stroke();
+  }
+  for (const b of (G.rev || { boards: [] }).boards) {
     if (b.kind !== 'jamb' && b.kind !== 'end') continue;
     ctx.fillStyle = (SHEETS[b.sheet] || SHEETS['ГКЛ']).col;
     pathPoly([P0(b.x0, b.y0), P0(b.x1, b.y0), P0(b.x1, b.y1), P0(b.x0, b.y1)]);

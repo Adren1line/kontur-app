@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-+Iz8I2zgnWIK7OdTr5EecKjQgQQzz9kCTGhMnBvjOa8=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-jT3r/uEH5cmWKK6H9PuGOCin2RYq0JUUkFp3yeCHHh0=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14316,7 +14316,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.242</div>
+  <div class="kl-ver">v59.243</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21483,7 +21483,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.242';
+const APP_VER = '59.243';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -25186,8 +25186,9 @@ function doorSeat(e, w) {
   const comp = !!(t && computeType(t).info.comp);
   if (!comp || !e.cfg || e.cfg.seat !== 'core') return { a: 0, b: 0, comp };
   const cr = coreRangeT(t, w.th);
-  const p = Math.max(0, w.th / 2 - cr.y1),
-    n = Math.max(0, cr.y0 + w.th / 2);
+  // a wedge wall / a levelling build-up: the depths of the build-ups at the place of the door (opInfo)
+  const p = w.__seat ? Math.max(0, w.__seat.p) : Math.max(0, w.th / 2 - cr.y1),
+    n = w.__seat ? Math.max(0, w.__seat.n) : Math.max(0, cr.y0 + w.th / 2);
   return e.flip ? { a: n, b: p, comp } : { a: p, b: n, comp };
 }
 /** Clearances of a stepped (entry) leaf in the rabbet of a steel frame, mm: the lip back to the stop face (the seal
@@ -30878,6 +30879,7 @@ function cafeAssets() {
 
 
 
+
 /* BIM element geometry */
 let wcache = new Map(),
   wcVer = -1,
@@ -31086,13 +31088,11 @@ function joinsAll() {
   return JN;
 }
 function endCut(w, end, J) {
-  const h = w.th / 2;
   const E = J.ends[end];
   const P_ = E.P,
-    d = E.d,
-    l = P(-d.y, d.x);
-  const fl = add(P_, mul(l, h)),
-    fr = sub(P_, mul(l, h));
+    d = E.d;
+  // the faces at the end: parallel to the axis, or the real planes of a wedge wall (wall-taper.js)
+  const { fl, fr, dl, dr } = wallEndFaces(w, end, P_, d);
   const perp = { L: fl, R: fr, mid: [], kind: 'free' };
   if (E.mode === 'none') return perp;
   const lim = Math.max(w.th, 150) * 4;
@@ -31102,8 +31102,8 @@ function endCut(w, end, J) {
     const Bo = wBasis(o);
     let f = Bo.n;
     if (dot(f, d) * sel < 0) f = mul(f, -1);
-    const q = add(o.a, mul(f, o.th / 2));
-    return { L: ok(lineX(fl, d, q, Bo.u), fl), R: ok(lineX(fr, d, q, Bo.u), fr), mid: [], kind, o: o.id };
+    const F = wallFaceLine(o, dot(f, Bo.n) > 0 ? 1 : -1);
+    return { L: ok(lineX(fl, dl, F.q, F.dir), fl), R: ok(lineX(fr, dr, F.q, F.dir), fr), mid: [], kind, o: o.id };
   };
   if (!E.parts.length) return E.host ? faceCut(E.host.o, 1, 'T') : perp;
   // three or more walls in one point: the two main walls (the thickest; a straight pair first) join each other as
@@ -31165,7 +31165,7 @@ function endCut(w, end, J) {
     if (m === 'through') return faceCut(o, -1, 'Lt');
   }
   const a0 = Math.atan2(d.y, d.x);
-  const all = [{ d, th: w.th, me: true }, ...E.parts.map(p => ({ d: p.d, th: p.o.th }))];
+  const all = [{ d, me: true }, ...E.parts.map(p => ({ d: p.d, F: wallEndFaces(p.o, p.end, P_, p.d) }))];
   all.forEach(x => {
     x.a = x.me ? 0 : (((Math.atan2(x.d.y, x.d.x) - a0) % TAU) + TAU) % TAU || TAU;
   });
@@ -31174,23 +31174,15 @@ function endCut(w, end, J) {
     n = all.length,
     nx = all[(i + 1) % n],
     pv = all[(i - 1 + n) % n];
-  const lf = x => add(P_, mul(P(-x.d.y, x.d.x), x.th / 2)),
-    rf = x => sub(P_, mul(P(-x.d.y, x.d.x), x.th / 2));
   return {
-    L: ok(lineX(fl, d, rf(nx), nx.d), fl),
-    R: ok(lineX(fr, d, lf(pv), pv.d), fr),
+    L: ok(lineX(fl, dl, nx.F.fr, nx.F.dr), fl),
+    R: ok(lineX(fr, dr, pv.F.fl, pv.F.dl), fr),
     mid: [P_],
     kind: E.parts.length === 1 ? 'Lm' : 'M'
   };
 }
 function wallPolyLocal(w, B) {
-  const h = w.th / 2;
-  const rect = [
-    [0, -h],
-    [B.L, -h],
-    [B.L, h],
-    [0, h]
-  ];
+  const rect = wallRectLocal(w, B.L);
   const J = joinsAll().get(w.id);
   if (!J || !J.ends[0]) return { lp: rect, cuts: [null, null] };
   const A = arcOf(w);
@@ -31242,6 +31234,17 @@ function xRangeAt(lp, y) {
   if (c.length < 3) return null;
   const xs = c.map(p => p[0]);
   return [Math.min(...xs), Math.max(...xs)];
+}
+/** The x range of an outline `lp` (wall-local) on the line y: where the line crosses its edges; null — it does not. */
+function xLineAt(lp, y) {
+  const xs = [];
+  for (let i = 0; i < lp.length; i++) {
+    const a = lp[i],
+      b = lp[(i + 1) % lp.length];
+    if (a[1] === b[1] || (a[1] - y) * (b[1] - y) > 0) continue;
+    xs.push(a[0] + ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]));
+  }
+  return xs.length >= 2 ? [Math.min(...xs), Math.max(...xs)] : null;
 }
 function prismL(mb, poly, z0, z1, col, dy = 0) {
   if (poly.length < 3 || z1 - z0 < 1e-6) return;
@@ -31314,20 +31317,9 @@ function wallInfo(w, ghost) {
   if (A) B.L = A.L;
   const L = B.L,
     u = B.u,
-    n = B.n,
-    h = w.th / 2;
+    n = B.n;
   const G_ = ghost || w.id == null || w.id < 0 || !joinsAll().has(w.id);
-  const pl = G_
-    ? {
-        lp: [
-          [0, -h],
-          [L, -h],
-          [L, h],
-          [0, h]
-        ],
-        cuts: [null, null]
-      }
-    : wallPolyLocal(w, B);
+  const pl = G_ ? { lp: wallRectLocal(w, L), cuts: [null, null] } : wallPolyLocal(w, B);
   const lp = pl.lp;
   const xs = lp.map(p => p[0]);
   const e0 = Math.max(0, -Math.min(...xs)),
@@ -31362,6 +31354,7 @@ function flipWall(w) {
   const ro = w.ro ?? locOffT(typeOf(w), w.loc || 'c', w.th);
   [w.a, w.b] = [w.b, w.a];
   if (w.arc) w.arc = -w.arc;
+  taperSwapEnds(w);
   // the line was at axis + n·ro; with the normal reversed the same line is at −ro: syncWalls moves the axis to it
   w.ro = -ro;
   [w.fa, w.fb] = [w.fb, w.fa];
@@ -31731,9 +31724,19 @@ function gklWall(w) {
   const gk = sec.filter(l => l.cls === 'gkl');
   let fx0 = 0,
     fx1 = L;
+  // a wedge wall (wall-taper.js): the layers are looked up by their real planes
+  const TW = wallTaper(w);
+  const xrAt = TW
+    ? y_ => {
+        const c_ = wallBand(w, wi.lp, y_ - 0.5, y_ + 0.5);
+        if (c_.length < 3) return null;
+        const xs = c_.map(p => p[0]);
+        return [Math.min(...xs), Math.max(...xs)];
+      }
+    : y_ => xRangeAt(wi.lp, y_);
   if (cav.length) {
-    const r0 = xRangeAt(wi.lp, cav[0].y1 - 1),
-      r1 = xRangeAt(wi.lp, cav[cav.length - 1].y0 + 1);
+    const r0 = xrAt(cav[0].y1 - 1),
+      r1 = xrAt(cav[cav.length - 1].y0 + 1);
     if (r0 && r1) {
       fx0 = Math.max(r0[0], r1[0]);
       fx1 = Math.min(r0[1], r1[1]);
@@ -31751,9 +31754,53 @@ function gklWall(w) {
   // the free ends by a reveal board `rv` thick — the jamb studs and the lintels step back by it
   const BU = t.kind === 'custom' && ct.info.comp && !wi.arc ? buildupSides(w, sec) : null;
   const rv = BU ? BU.tb : 0;
+  // a levelling build-up (ws3): the frame stands only where the build-up is as thick as its boards and its profile;
+  // the rest of the wall is plaster of a changing thickness — the frame ends at the border, flush with the plaster
+  const lev = BU ? levelZones(w) : [];
+  const zCut = [false, false];
+  for (const z of lev) {
+    if (z.kind !== 'frame') continue;
+    if (z.x0 > fx0) {
+      fx0 = z.x0;
+      zCut[0] = true;
+    }
+    if (z.x1 < fx1) {
+      fx1 = z.x1;
+      zCut[1] = true;
+    }
+  }
+  const levSides = new Set(lev.map(z => z.side));
+  for (const sd of levSides) if (!lev.some(z => z.side === sd && z.kind === 'frame')) fx1 = fx0; // plaster all along: no frame at all
+  if (BU && TW)
+    for (const bs of BU.sides) {
+      const ts = TW.sides.find(q => q.side === bs.side);
+      if (ts) bs.lev = ts;
+    }
+  // the corner of two composite walls (ws3): where two build-ups meet on a mitre, the boards of one wall run through
+  // to the face of the corner and the boards of the other butt against them (the wall with the lower id runs
+  // through); the end stud of each wall at the corner is its corner stud
+  const bcorn = [];
+  if (BU && J)
+    for (const k of [0, 1]) {
+      const E = J.ends[k],
+        cut = wi.cuts && wi.cuts[k];
+      if (!E || E.mode === 'none' || E.parts.length !== 1 || !cut || cut.kind !== 'Lm') continue;
+      const pt = E.parts[0],
+        o = pt.o;
+      const bo = o.arc ? null : buildupOf(typeOf(o));
+      if (!bo) continue;
+      const no = wBasis(o).n;
+      for (const bs of BU.sides) {
+        const convex = dot(mul(wi.n, bs.side), pt.d) < 0;
+        const sp = [1, -1].find(q => dot(mul(no, q), E.d) < 0 === convex);
+        if (!(sp > 0 ? bo.a : bo.b)) continue;
+        bcorn.push({ end: k, side: bs.side, role: w.id < o.id ? 'through' : 'butt', with: o.id, convex });
+      }
+    }
   const freeEnds = [];
   if (BU)
     for (const k of [0, 1]) {
+      if (zCut[k]) continue;
       const E = J && J.ends[k];
       if (E && E.mode !== 'none' && (E.parts.length || E.host)) continue;
       if (k === 0) freeEnds.push({ x: (fx0 += rv), dir: 1 });
@@ -31855,6 +31902,21 @@ function gklWall(w) {
       if (q.z1 < Hh - 1) tracks.push({ x0: xl, x1: xr, z: q.z1, kind: 'trim', up: true });
       if (q.z0 > 1) tracks.push({ x0: xl, x1: xr, z: q.z0, kind: 'trim', up: false });
     }
+    for (const k of new Set(bcorn.map(q => q.end))) {
+      const x = k ? fx1 : fx0;
+      const st = studs.find(q => q.kind === 'end' && Math.abs(q.x - Math.round(x)) <= 1 && q.z0 === 0);
+      if (st) st.corner = true;
+    }
+    // a levelling build-up: nothing of the frame stands in the part that is plaster
+    if (lev.length) {
+      for (let i = studs.length - 1; i >= 0; i--) if (studs[i].x < fx0 - 1 || studs[i].x > fx1 + 1) studs.splice(i, 1);
+      for (let i = tracks.length - 1; i >= 0; i--) {
+        const tr = tracks[i];
+        tr.x0 = Math.max(tr.x0, fx0);
+        tr.x1 = Math.min(tr.x1, fx1);
+        if (tr.x1 - tr.x0 < 1) tracks.splice(i, 1);
+      }
+    }
     // brackets / direct hangers from the studs to the base wall (linings, «наросты» with a gap to the wall)
     for (const c of cav) {
       if (!c.brk || c.brk === 'none') continue;
@@ -31870,13 +31932,43 @@ function gklWall(w) {
       const gap = Math.abs(yb - ya);
       const K = BRK[c.brk] || BRK.direct;
       let k = 0;
+      // a levelling build-up: the bracket of every fixing point is picked by the gap at that point (buildupBrk)
+      const lv = bs && bs.lev;
+      const byKind = new Map();
       for (const st of studs.slice().sort((a, b) => a.x - b.x)) {
         if (st.z0 > 10 || st.z1 < Hh - 10) continue;
         if (k++ % (c.bn || 1)) continue;
-        for (let z = Math.min(600, (c.bz || 1000) / 2); z < Hh - 150; z += c.bz || 1000)
-          brackets.push({ x: st.x + st.dir * 25, z, ya, yb, kind: c.brk, c });
+        const bx = st.x + st.dir * 25;
+        let kind = c.brk,
+          ybx = yb;
+        if (lv) {
+          ybx = lv.yBaseN(bx);
+          const g = Math.abs(ybx - ya);
+          if (c.brk !== 'vibro') kind = buildupBrk(g);
+          if (kind === 'none') continue; // the profile lies on the base: nothing to hang
+          const q = byKind.get(kind) || { n: 0, gap: 0, gmin: Infinity };
+          q.gap = Math.max(q.gap, g);
+          q.gmin = Math.min(q.gmin, g);
+          byKind.set(kind, q);
+        }
+        for (let z = Math.min(600, (c.bz || 1000) / 2); z < Hh - 150; z += c.bz || 1000) {
+          brackets.push({ x: bx, z, ya, yb: ybx, kind, c });
+          if (lv) byKind.get(kind).n++;
+        }
       }
-      brkInfo.push({ kind: c.brk, n: K.n, gap, maxGap: K.maxGap, side: dn ? -1 : 1 });
+      if (lv)
+        for (const [kind, q] of byKind)
+          brkInfo.push({
+            kind,
+            n: (BRK[kind] || K).n,
+            gap: q.gap,
+            gapMin: q.gmin,
+            count: q.n,
+            maxGap: (BRK[kind] || K).maxGap,
+            side: dn ? -1 : 1,
+            lev: true
+          });
+      else brkInfo.push({ kind: c.brk, n: K.n, gap, maxGap: K.maxGap, side: dn ? -1 : 1 });
     }
     // shaped openings: bent ПН along the outline + short studs to the lintel / sill track
     for (const o of ops) {
@@ -31921,7 +32013,26 @@ function gklWall(w) {
     if (!ls.length) continue;
     const ordered = sd > 0 ? ls.slice().reverse() : ls.slice();
     const layers = ordered.map((l, k) => {
-      const r = (xRangeAt(wi.lp, (l.y0 + l.y1) / 2) || [0, L]).slice();
+      const r = (xrAt((l.y0 + l.y1) / 2) || [0, L]).slice();
+      // a levelling build-up: the sheets stop where the frame does (plaster goes on)
+      for (const z of lev)
+        if (z.side === sd && z.kind === 'plaster') {
+          if (z.x0 < 1) r[0] = Math.max(r[0], z.x1);
+          else r[1] = Math.min(r[1], z.x0);
+        }
+      if (r[1] < r[0]) r[1] = r[0];
+      // the corner of two build-ups: the through boards reach the face of the corner, the others stop at their back
+      let rect = !!TW;
+      for (const bc of bcorn) {
+        if (bc.side !== sd) continue;
+        const ra = TW ? xrAt(l.y1 - 0.05) : xLineAt(wi.lp, l.y1 - 0.001),
+          rb = TW ? xrAt(l.y0 + 0.05) : xLineAt(wi.lp, l.y0 + 0.001);
+        if (!ra || !rb) continue;
+        const far = bc.role === 'through';
+        if (bc.end) r[1] = far ? Math.max(ra[1], rb[1]) : Math.min(ra[1], rb[1]);
+        else r[0] = far ? Math.min(ra[0], rb[0]) : Math.max(ra[0], rb[0]);
+        rect = true;
+      }
       // the sheets on the rounded side stop at the tangent point (the radius is closed by segment strips)
       for (const A of cornerArcs(w, J))
         if (Math.sign(dot(A.no, wi.n)) === sd || A.seg) {
@@ -31931,6 +32042,20 @@ function gklWall(w) {
         }
       const sx0 = r[0],
         Wd = r[1] - r[0];
+      if (Wd < 1)
+        return {
+          k,
+          sheet: l.sheet,
+          y0: l.y0,
+          y1: l.y1,
+          off: 0,
+          sx0,
+          sx1: r[1],
+          badJoints: 0,
+          pieces: [],
+          count: 0,
+          area: 0
+        };
       const ops2 = [...ops, ...nicheHoles(w, nich, l.y0, l.y1)].map(o => ({ ...o, x0: o.x0 - sx0, x1: o.x1 - sx0 }));
       const base = (sd > 0 ? 0 : SH_W / 2) + (k % 2 ? SH_W / 2 : 0);
       const co = chooseOff(Wd, ops2, base);
@@ -31947,6 +32072,7 @@ function gklWall(w) {
         off: co.off,
         sx0,
         sx1: r[1],
+        rect,
         badJoints: co.bad,
         pieces,
         count: packSheets(pieces, Ls),
@@ -31957,7 +32083,10 @@ function gklWall(w) {
   }
   // the reveals of a composite wall: strips of the outer board into the sheet count of their side, a second contour of
   // profiles on the base
-  const rev = BU && hasFrame ? buildupReveals(BU, ops, freeEnds, Hh) : null;
+  const rev =
+    BU && hasFrame
+      ? buildupReveals(BU, lev.length ? ops.filter(o => o.x0 >= fx0 - 1 && o.x1 <= fx1 + 1) : ops, freeEnds, Hh)
+      : null;
   if (rev)
     for (const sd of sides) {
       const ly = sd.layers[0],
@@ -32036,6 +32165,10 @@ function gklWall(w) {
     brkInfo,
     // a composite wall «основа + нарост» (wall-buildup.js): its sides, the reveals that close the contour, the passes
     bu: BU,
+    // a wedge wall / a levelling build-up (wall-taper.js): the parts «каркас» / «штукатурка» along the wall
+    lev,
+    // the corners with another composite wall: `{ end, side, role: 'through' | 'butt', with, convex }`
+    corners: bcorn,
     rev,
     passes: pops,
     studName: s.custom && ct.info.profName ? ct.info.profName.split(' + ')[0] : `ПС ${prof}/50`,
@@ -32130,7 +32263,7 @@ function gklFrame3D(w, exp = 0, cuts) {
   const G = gklWall(w);
   if (!G) return null;
   const F = wallFrame(w),
-    mb = MB(F.xf);
+    mb = MB(taperXf(w, F.xf));
   const dy = G.cav.length ? G.cav : [];
   const steel = '#b9c0c8',
     steel2 = '#a7afb8',
@@ -32204,6 +32337,32 @@ function gklFrame3D(w, exp = 0, cuts) {
       mb.box(b.x0, b.y0 + off, b.z0, b.x1, b.y1 + off, b.z1, (SHEETS[b.sheet] || SHEETS['ГКЛ']).col);
     }
     mb.cuts();
+  }
+  // a levelling build-up: the plaster of a changing thickness where the frame does not fit (wall-taper.js levelZones)
+  for (const z of G.lev || []) {
+    if (z.kind !== 'plaster') continue;
+    mb.tag(
+      `${LEVEL_PLASTER.n} — выравнивающий слой ${fmt(Math.min(z.t0, z.t1)).replace('.', ',')}…${fmt(Math.max(z.t0, z.t1)).replace('.', ',')} мм`
+    );
+    const off = z.side * exp;
+    const poly =
+      z.side > 0
+        ? [
+            [z.x0, z.yBaseN(z.x0)],
+            [z.x1, z.yBaseN(z.x1)],
+            [z.x1, z.yN],
+            [z.x0, z.yN]
+          ]
+        : [
+            [z.x0, z.yN],
+            [z.x1, z.yN],
+            [z.x1, z.yBaseN(z.x1)],
+            [z.x0, z.yBaseN(z.x0)]
+          ];
+    for (const p of rectSub({ x0: z.x0, x1: z.x1, z0: 0, z1: G.Hh }, G.ops)) {
+      const q = clipX(poly, p.x0, p.x1);
+      if (q.length >= 3) prismL(mb, q, p.z0, p.z1, '#d9d4c8', off);
+    }
   }
   if (G.brackets.length) {
     for (const b of G.brackets) {
@@ -32343,7 +32502,16 @@ function gklFrame3D(w, exp = 0, cuts) {
       mb.tag(`Листы ${sd.side > 0 ? 'А' : 'Б'}${ly.k + 1} · ${(SHEETS[ly.sheet] || { n: ly.sheet }).n}`);
       const col = (SHEETS[ly.sheet] || SHEETS['ГКЛ']).col;
       const off = sd.side * exp * (ly.k + 1);
-      const lyr = clipY((G.w && wallInfo(G.w).lp) || [], ly.y0, ly.y1);
+      // a wedge wall, a corner of two build-ups: the sheets are laid out on the plane of their side (taperXf), from end to end of
+      // their run (at a corner — past the mitre, to the face of the corner)
+      const lyr = ly.rect
+        ? [
+            [ly.sx0, ly.y0],
+            [ly.sx1, ly.y0],
+            [ly.sx1, ly.y1],
+            [ly.sx0, ly.y1]
+          ]
+        : clipY((G.w && wallInfo(G.w).lp) || [], ly.y0, ly.y1);
       const holes = [...G.ops, ...nicheHoles(G.w, G.nich || [], ly.y0, ly.y1)];
       for (const p00 of ly.pieces) {
         // sheets on the rounded side stop at the tangent point of the radius
@@ -32381,7 +32549,7 @@ function gklFaceGroup(w, sides, cuts) {
   const G = gklWall(w);
   if (!G || !G.sides.length) return null;
   const F = wallFrame(w),
-    mb = MB(F.xf);
+    mb = MB(taperXf(w, F.xf));
   if (cuts && cuts.length) mb.cuts(cuts, { whole: true });
   const step = G.step || 600,
     pitch = Math.round((1000 * (1000 / step)) / 29);
@@ -32446,13 +32614,14 @@ function gklFaceGroup(w, sides, cuts) {
  */
 function drawStudsPlan(w, revealsOnly) {
   const G = gklWall(w);
-  if (!G || !G.hasFrame) return;
+  if (!G) return;
   const wi = wallInfo(w);
   drawBuildupPlan(w, G, wi);
-  if (revealsOnly) return;
+  if (revealsOnly || !G.hasFrame) return;
   const u = wi.u,
     n = wi.n;
-  const P0 = (t, d) => add(add(w.a, mul(u, t)), mul(n, d));
+  const TW = wallTaper(w);
+  const P0 = (t, d) => add(add(w.a, mul(u, t)), mul(n, TW ? TW.fy(d, t) : d));
   ctx.save();
   ctx.lineJoin = 'miter';
   const lw = Math.max(1, Math.min(2.2, 1.2 * view.k));
@@ -32566,10 +32735,42 @@ function opInfo(o) {
   if (!w || w.type !== 'wall') return null;
   const wi = wallInfo(w);
   const t = clamp(o.t, o.w / 2, Math.max(o.w / 2, wi.L - o.w / 2));
+  const n = wi.n;
+  // a wedge wall (wall-taper.js): the opening sees the wall as it is at its place — the thickness there (the depth
+  // of the reveal) and the middle between the faces there; the wall is taken as parallel within the opening
+  const TW = wallTaper(w);
+  if (TW) {
+    const ya = TW.yA(t),
+      yb = TW.yB(t);
+    const off = mul(n, (ya + yb) / 2),
+      hv = (ya - yb) / 2;
+    const wv = {
+      ...w,
+      a: add(w.a, off),
+      b: add(w.b, off),
+      th: ya - yb,
+      __seat: { p: ya - TW.y(TW.sM0, t), n: TW.y(TW.sM1, t) - yb }
+    };
+    const q0 = add(wv.a, mul(wi.u, t - o.w / 2)),
+      q1 = add(wv.a, mul(wi.u, t + o.w / 2));
+    // the outline of the opening follows the real faces at both jambs (a trapezium): the plan clears the whole cut
+    const fp = (x, y) => add(add(w.a, mul(wi.u, x)), mul(n, y));
+    const x0 = t - o.w / 2,
+      x1 = t + o.w / 2;
+    return {
+      w: wv,
+      wi,
+      t,
+      c: add(wv.a, mul(wi.u, t)),
+      s0: q0,
+      s1: q1,
+      h: hv,
+      rect: [fp(x0, TW.yA(x0)), fp(x1, TW.yA(x1)), fp(x1, TW.yB(x1)), fp(x0, TW.yB(x0))]
+    };
+  }
   const s0 = add(w.a, mul(wi.u, t - o.w / 2)),
     s1 = add(w.a, mul(wi.u, t + o.w / 2)),
-    h = w.th / 2,
-    n = wi.n;
+    h = w.th / 2;
   return {
     w,
     wi,
@@ -37391,6 +37592,7 @@ function selChanged() {
 
 
 
+
 /* 2D rendering */
 let needs = true;
 const dirty = () => {
@@ -37556,7 +37758,8 @@ function drawOpening(o, color, opt = {}) {
   }
   if (!ghost) {
     ctx.fillStyle = C.canvas;
-    const ex = 1.5 / view.k;
+    // a wedge wall: the faces are inclined — the smoothed edge of the mask must clear the whole stroke of the outline
+    const ex = (I.w.__seat ? 3 : 1.5) / view.k;
     const u = I.wi.u;
     pathPoly(
       [
@@ -37830,12 +38033,18 @@ function drawWallDetail(w, ghost = false) {
     drawZonesSafe(w);
     return;
   }
+  // a wedge wall (building/walls/wall-taper.js): the layers follow their real planes — a nominal place across the wall
+  // is moved to where the layer is at that distance along the wall
+  const TW = wallTaper(w);
+  const yW = (o, x) => (TW ? TW.yn(o, x) : o);
+  const pA = o => add(A, mul(n, yW(o, -wi.e0))),
+    pB = o => add(B, mul(n, yW(o, wi.L + wi.e1)));
   let off = w.th / 2;
   ct.layers.forEach((l, i) => {
     const o1 = off,
       o2 = off - l.th;
     off = o2;
-    const q = [add(A, mul(n, o1)), add(B, mul(n, o1)), add(B, mul(n, o2)), add(A, mul(n, o2))];
+    const q = [pA(o1), pB(o1), pB(o2), pA(o2)];
     if (l.cls === 'gkl') {
       ctx.fillStyle = hexA((SHEETS[l.sheet] || SHEETS['ГКЛ']).col, 0.6);
       pathPoly(q);
@@ -37852,7 +38061,7 @@ function drawWallDetail(w, ghost = false) {
       let k = 0;
       const zig = Math.max(st / 2, Lx / 20000);
       for (let s = 0; s <= Lx + st; s += zig, k++)
-        pts.push(add(add(A, mul(u, s)), mul(n, k % 2 ? o2 + st * 0.1 : o1 - st * 0.1)));
+        pts.push(add(add(A, mul(u, s)), mul(n, yW(k % 2 ? o2 + st * 0.1 : o1 - st * 0.1, s - wi.e0))));
       ctx.strokeStyle = 'rgba(231,213,143,.65)';
       ctx.lineWidth = 0.9;
       pathPoly(pts, false);
@@ -37865,7 +38074,7 @@ function drawWallDetail(w, ghost = false) {
     if (i > 0 && px > 9) {
       ctx.strokeStyle = 'rgba(15,17,20,.6)';
       ctx.lineWidth = 0.8;
-      seg(add(A, mul(n, o1)), add(B, mul(n, o1)));
+      seg(pA(o1), pB(o1));
     }
   });
   if (px > 8)
@@ -37877,7 +38086,7 @@ function drawWallDetail(w, ghost = false) {
       ctx.strokeStyle = f.col;
       ctx.lineWidth = 2.4;
       const o = sg * (w.th / 2 - 1.3 / view.k);
-      seg(add(A, mul(n, o)), add(B, mul(n, o)));
+      seg(pA(o), pB(o));
     }
   // a composite wall «основа + нарост»: the reveals close the build-up at the openings and at the free ends
   // (drawn already where the layers are readable; the studs — only close up)
@@ -41313,6 +41522,7 @@ function cats3() {
 
 
 
+
 /* ---------- Sims-like cutaway: walls between camera and view centre drop to a low stub ---------- */
 const CUTM = { off: 'полные', cut: 'срез', low: 'низкие' },
   CUTH = [150, 400, 900, 1200];
@@ -41547,7 +41757,7 @@ function cutCaps(ids, h) {
               ? '#3a4048'
               : (MATS[l.m] || { col: '#c9c3b8' }).col;
       for (const [b0, b1] of nicheBands(w, nich, y0, y1)) {
-        const lyr = clipY(wi.lp, b0, b1);
+        const lyr = wallBand(w, wi.lp, b0, b1);
         const hs = nicheHoles(w, nich, b0, b1).filter(n => n.z0 < hz && n.z1 > hz);
         for (const p0 of xs)
           for (const p of rectSub(
@@ -77489,6 +77699,7 @@ defineTools({
 
 
 
+
 /* 3D wall "pie", layered walls in views, engineering views
    (horizontal / complex sections, 3D section box, components) */
 /**
@@ -77918,7 +78129,7 @@ function wallLayers3D(w, exp = 0) {
       : [];
   const strip = (Y0, Y1, col, dy = 0, body = false, cavity = false) => {
     for (const [y0, y1] of nicheBands(w, nich, Y0, Y1)) {
-      const lyr = clipY(wi.lp, y0, y1);
+      const lyr = wallBand(w, wi.lp, y0, y1);
       const hs = [...nicheHoles(w, nich, y0, y1), ...(cavity ? revHoles : [])];
       for (const pc0 of wallPieces(wi, H))
         for (const pc of rectSub(pc0, hs)) {
@@ -175369,6 +175580,7 @@ for (const [id, v] of Object.entries(SND_WALLS)) CTPL[id] = { n: v.n, ac: id, la
 
 
 
+
 /** Names of the opening types for the messages. */
 const OPN_NAME = { door: 'дверь', window: 'окно', opening: 'проём' };
 /** Length (mm) of the stretch two straight walls share when they lie one on another (axes within half the thinner wall, parallel, same heights); 0 otherwise. */
@@ -175505,6 +175717,35 @@ checkRule('wall', {
         `Высота ${fmt(e.h)} больше допустимой для системы (${fmt(i.maxH)} мм${i.approxH ? ', ориентир.' : ''}).`,
         mid(e.a, e.b)
       );
+    // a build-up on a frame is not built on a curved wall (ws3): an old project may have one
+    if (e.arc && buildupOf(typeOf(e))) add_(e, 'warn', ARC_BUILDUP_NO + '.', mid(e.a, e.b));
+    // a levelling build-up (ws3): the plaster where the frame does not fit — within the layer of the manufacturer
+    // (LEVEL_PLASTER: КНАУФ-Ротбанд, стена 5 – 50 мм, локально до 100 мм)
+    for (const p of levelPlaster(e)) {
+      const at = add(e.a, mul(sub(e.b, e.a), (p.x0 + p.x1) / 2 / Math.max(1, dist(e.a, e.b))));
+      const sdN = p.side > 0 ? 'А' : 'Б';
+      if (p.tMax > LEVEL_PLASTER.maxLocal + 0.5)
+        add_(
+          e,
+          'bad',
+          `Выравнивающая штукатурка на стороне ${sdN}: слой до ${fmt(p.tMax)} мм больше допустимого (${LEVEL_PLASTER.max} мм, локально до ${LEVEL_PLASTER.maxLocal} мм) — возьмите профиль меньшей глубины, чтобы каркас встал раньше.`,
+          at
+        );
+      else if (p.tMax > LEVEL_PLASTER.max + 0.5)
+        add_(
+          e,
+          'warn',
+          `Выравнивающая штукатурка на стороне ${sdN}: слой до ${fmt(p.tMax)} мм больше ${LEVEL_PLASTER.max} мм (допускается только локально, до ${LEVEL_PLASTER.maxLocal} мм) — возьмите профиль меньшей глубины.`,
+          at
+        );
+      if (p.tMin < LEVEL_PLASTER.min - 0.05)
+        add_(
+          e,
+          'warn',
+          `Выравнивающая штукатурка на стороне ${sdN}: слой от ${fmt(p.tMin)} мм — тоньше наименьшего (${LEVEL_PLASTER.min} мм).`,
+          at
+        );
+    }
     const G = gklWall(e);
     if (G)
       for (const b of G.brkInfo || [])
@@ -184388,6 +184629,7 @@ checkRule('sound-ceil', {
 
 
 
+
 /** Type, computed type, length (mm) and net area (m², without the openings) of a wall; shared with the finishes table. */
 function wallSpecArea(e) {
   const ty = typeOf(e),
@@ -184397,6 +184639,43 @@ function wallSpecArea(e) {
   const opA = ops.reduce((a, o) => a + opArea(o) * (Math.max(0, Math.min(o.h, e.h - (o.sill || 0))) / o.h), 0);
   const A = Math.max(0, (L * e.h) / 1e6 - opA);
   return { ty, ct, L, A };
+}
+
+/**
+ * The rows of a wedge wall / of a levelling build-up by the real geometry (ws3): the base — the volume of the wedge on
+ * top of the thickness of the type (into the row of its material), the plaster of the levelling build-up — by its
+ * volume, with the mean layer and the weight by the consumption of the manufacturer (LEVEL_PLASTER).
+ * @param {object} e wall
+ * @param {object[]} L layers of the computed type
+ * @param {object} LV levelSpec(e)
+ * @param {number} A net area of the wall, m²
+ * @param {(k:string,name:string,u:string,v:number,dec?:number)=>void} row adds to a row of the table of masonry
+ * @param {string} pre prefix of the key of the row of a material by volume ('v' — the constructor, '' — layers)
+ */
+function taperSpec(e, L, LV, A, row, pre) {
+  if (Math.abs(LV.cAvg) > 0.01) {
+    let core = null;
+    for (const l of L) if (!l.frame && isMasonryCls(l.cls) && (!core || l.th > core.th)) core = l;
+    if (core) row(pre + core.m, core.m, 'м³', (A * LV.cAvg) / 1000, 3);
+  }
+  for (const p of LV.plaster) {
+    const avg = Math.round(p.avg * 10) / 10;
+    row('lvv', `${LEVEL_PLASTER.n} — выравнивающий слой переменной толщины, объём`, 'м³', p.vol, 3);
+    row(
+      'lva' + avg,
+      `${LEVEL_PLASTER.n} — выравнивающий слой, средняя толщина ${String(avg).replace('.', ',')} мм`,
+      'м²',
+      p.area,
+      2
+    );
+    row(
+      'lvk',
+      `${LEVEL_PLASTER.n} — расход (${String(LEVEL_PLASTER.kg10).replace('.', ',')} кг/м² на 10 мм слоя)`,
+      'кг',
+      (p.area * p.avg * LEVEL_PLASTER.kg10) / 10,
+      1
+    );
+  }
 }
 
 /** One pass over the visible walls, doors and windows: the buckets of all base tables of the building. */
@@ -184479,6 +184758,15 @@ function collectBuilding(ctx) {
           if (md.cls === 'plas') put(mas, l.m + l.th, { name: `${l.m}, ${fmt(l.th)} мм`, u: 'м²' }, r => (r.q += A));
           else put(mas, l.m, { name: l.m, u: 'м³' }, r => (r.q += (A * l.th) / 1000));
         }
+      if (ty && ty.kind !== 'custom' && ty.kind !== 'knauf' && levelSpec(e))
+        taperSpec(
+          e,
+          ct.layers,
+          levelSpec(e),
+          A,
+          (k, name, u, v) => v && put(mas, k, { name, u }, r => ((r.q += v), r.ids.push(e.id))),
+          ''
+        );
     } else if (e.type === 'door') {
       const M = doorModel(e);
       if (!M) continue;
@@ -184743,8 +185031,16 @@ function customSpec(e, ty, ct, A, put, kn, mas) {
     });
   // boards: runs of boards next to a frame; the outermost board of a run gets 29 screws/m², the inner ones 13;
   // screw length = boards from this one to the frame + 10 mm
+  // a wedge wall / a levelling build-up (ws3, wall-taper.js): the boards and the frame of a levelled side by the part of
+  // the wall where the frame stands, the rest of it is plaster
+  const LV = levelSpec(e);
+  const iM0 = L.findIndex(l => !l.frame && isMasonryCls(l.cls)),
+    iM1 = L.length - 1 - [...L].reverse().findIndex(l => !l.frame && isMasonryCls(l.cls));
+  const sideOf = i => (iM0 < 0 ? 0 : i < iM0 ? 1 : i > iM1 ? -1 : 0);
+  const A0 = A;
   L.forEach((l, i) => {
     if (l.cls !== 'gkl') return;
+    const A = LV ? A0 * LV.frac(sideOf(i)) : A0;
     row(kn, 'cb' + l.sheet, `${l.m} (+5 %)`, 'м²', A * 1.05);
     let a = i,
       b = i;
@@ -184760,12 +185056,23 @@ function customSpec(e, ty, ct, A, put, kn, mas) {
     row(kn, 'csc' + len, `Шуруп TN ${len} (саморез по металлу / дереву)`, 'шт', A * (outer ? 29 : 13), 0);
   });
   for (const l of L) {
+    const sd = sideOf(L.indexOf(l));
+    const A = LV ? A0 * LV.frac(sd) : A0;
     if (l.frame) {
       const p = l.prof,
         stud = l.step || 600;
       row(kn, 'cfs' + p.n, `${p.n.split(' + ')[0]} — стойки (шаг ${stud})`, 'м', (A * 1000) / stud);
       row(kn, 'cft' + p.track, `${p.track} — направляющие / обвязка`, 'м', A * 0.7);
-      if (l.brk && l.brk !== 'none') {
+      if (LV && sd && LV.lev(sd)) {
+        // the brackets of a levelled side: by the kinds really picked at the fixing points (gklWall brkInfo)
+        for (const b of (gklWall(e) || { brkInfo: [] }).brkInfo) {
+          if (!b.lev || b.side !== -sd) continue;
+          const K = BRK[b.kind];
+          row(kn, 'cfb' + b.kind, K.n, 'шт', b.count, 0);
+          row(kn, 'cfba', 'Анкер-клин / дюбель 6×40 для кронштейнов', 'шт', b.count * K.dowel, 0);
+          row(kn, 'cfbs', 'Шуруп LN 9 (кронштейн — профиль)', 'шт', b.count * K.screw, 0);
+        }
+      } else if (l.brk && l.brk !== 'none') {
         const K = BRK[l.brk],
           n = (A * 1e6) / (stud * l.bn * l.bz);
         row(kn, 'cfb' + l.brk, K.n, 'шт', n, 0);
@@ -184810,6 +185117,7 @@ function customSpec(e, ty, ct, A, put, kn, mas) {
     if (md && (md.cls === 'plas' || /клей/i.test(l.m))) row(mas, l.m + l.th, `${l.m}, ${fmt(l.th)} мм`, 'м²', A);
     else row(mas, 'v' + l.m, l.m, 'м³', (A * l.th) / 1000, 3);
   }
+  if (LV) taperSpec(e, L, LV, A, (k, name, u, v, dec) => row(mas, k, name, u, v, dec), 'v');
   // a composite wall «основа + нарост» (ws2): the base by its area too; the reveals that close the build-up at the
   // openings and at the free ends — their boards join the boards of the side, the second contour of profiles is named
   if (ct.info.comp) {
@@ -186920,6 +187228,7 @@ defineTools({
 
 
 
+
 /** The frame goes round a pass with this clearance, mm (as the framed opening of hvac/duct-penetrations.js: 20 mm larger). */
 const PASS_GAP = 20;
 
@@ -187009,13 +187318,38 @@ function buildupReveals(B, ops, ends, Hh) {
     studs = [],
     tracks = [];
   const tb = B.tb;
-  for (const s of B.sides) {
-    const wd = s.y1 - s.y0;
-    if (wd < 1) continue;
-    // the place of the second contour: on the base, as deep as the profile
-    const by0 = s.side > 0 ? s.yBase : s.yBase - s.depth,
+  for (const s0 of B.sides) {
+    if (s0.y1 - s0.y0 < 1 && !s0.lev) continue;
+    // a levelling build-up (wall-taper.js): the base is at its own distance at every place — the reveal is as deep
+    // as the build-up is there, the second contour stands where the gap holds a profile there
+    const at = x => {
+      if (!s0.lev) return s0;
+      const yBase = s0.lev.yBaseN(x),
+        gap = Math.abs((s0.side > 0 ? s0.c.y0 : s0.c.y1) - yBase);
+      return {
+        ...s0,
+        yBase,
+        y0: Math.min(yBase, s0.yBd),
+        y1: Math.max(yBase, s0.yBd),
+        gap,
+        base: gap >= s0.depth + 5
+      };
+    };
+    let s = s0,
+      wd = s.y1 - s.y0,
+      by0 = 0,
+      by1 = 0;
+    /** the section of the build-up at the place x of the reveal */
+    const put = x => {
+      s = at(x);
+      wd = s.y1 - s.y0;
+      // the place of the second contour: on the base, as deep as the profile
+      by0 = s.side > 0 ? s.yBase : s.yBase - s.depth;
       by1 = by0 + s.depth;
+    };
+    put(0);
     const board = (kind, x0, x1, z0, z1, op) =>
+      wd >= 1 &&
       boards.push({
         side: s.side,
         kind,
@@ -187031,6 +187365,7 @@ function buildupReveals(B, ops, ends, Hh) {
         op
       });
     for (const o of ops) {
+      put((o.x0 + o.x1) / 2);
       const top = o.z1 < Hh - 1,
         bot = o.z0 > 1;
       const za = bot ? o.z0 - tb : 0,
@@ -187049,6 +187384,7 @@ function buildupReveals(B, ops, ends, Hh) {
         tracks.push({ side: s.side, x0: o.x0 - tb, x1: o.x1 + tb, z: za, up: false, y0: by0, y1: by1, op: o.id });
     }
     for (const e of ends) {
+      put(e.x);
       board('end', e.dir > 0 ? e.x - tb : e.x, e.dir > 0 ? e.x : e.x + tb, 0, Hh, null);
       if (s.base) studs.push({ side: s.side, x: e.x, dir: e.dir, z0: 0, z1: Hh, y0: by0, y1: by1, op: null });
     }
@@ -187064,13 +187400,22 @@ function buildupReveals(B, ops, ends, Hh) {
  * @param {{u:{x:number,y:number},n:{x:number,y:number}}} wi wallInfo of the wall
  */
 function drawBuildupPlan(w, G, wi) {
-  if (!G || !G.rev) return;
-  const P0 = (t, d) => add(add(w.a, mul(wi.u, t)), mul(wi.n, d));
+  if (!G || (!G.rev && !(G.lev || []).some(z => z.kind === 'plaster'))) return;
+  const TW = wallTaper(w);
+  const P0 = (t, d) => add(add(w.a, mul(wi.u, t)), mul(wi.n, TW ? TW.fy(d, t) : d));
   ctx.save();
   ctx.lineJoin = 'miter';
   ctx.lineWidth = 0.8;
   ctx.strokeStyle = 'rgba(15,17,20,.7)';
-  for (const b of G.rev.boards) {
+  // a levelling build-up: the part that is plaster (the frame does not fit) — a filled wedge on the base
+  for (const z of G.lev || []) {
+    if (z.kind !== 'plaster') continue;
+    ctx.fillStyle = 'rgba(190,178,150,.9)';
+    pathPoly([P0(z.x0, z.yBaseN(z.x0)), P0(z.x1, z.yBaseN(z.x1)), P0(z.x1, z.yN), P0(z.x0, z.yN)]);
+    ctx.fill();
+    ctx.stroke();
+  }
+  for (const b of (G.rev || { boards: [] }).boards) {
     if (b.kind !== 'jamb' && b.kind !== 'end') continue;
     ctx.fillStyle = (SHEETS[b.sheet] || SHEETS['ГКЛ']).col;
     pathPoly([P0(b.x0, b.y0), P0(b.x1, b.y0), P0(b.x1, b.y1), P0(b.x0, b.y1)]);
@@ -188231,6 +188576,7 @@ defineTools({
 
 
 
+
 /** The least cosine between the axis of a pass and the normal of the wall: a pass flatter than that is cut as if at this angle. */
 const PASS_COS_MIN = 0.2;
 /** A channel runs this far past the faces of the wall, mm (plus what a skew outline needs). */
@@ -188329,13 +188675,25 @@ function wallPassGeom(raw) {
   const hw = round ? raw.r : raw.w / 2,
     hh = round ? raw.r : raw.h / 2;
   if (!(hw > 0) || !(hh > 0)) return null;
+  // a wedge wall (wall-taper.js): the channel is as long as the wall is thick at the pass, round the middle between
+  // the faces there
+  let pp = raw.p.slice(),
+    thv = +w.th || 100;
+  if (wallTaper(w)) {
+    const wi = wallInfo(w);
+    const f = wallFacesAt(w, (raw.p[0] - w.a.x) * wi.u.x + (raw.p[1] - w.a.y) * wi.u.y);
+    thv = f.ya - f.yb;
+    const dw = d[0] * wi.n.x + d[1] * wi.n.y;
+    const k = (f.ya + f.yb) / 2 / ((dw < 0 ? -1 : 1) * Math.max(PASS_COS_MIN, Math.abs(dw)));
+    pp = [pp[0] + d[0] * k, pp[1] + d[1] * k, pp[2] + d[2] * k];
+  }
   return {
     wall: w,
     id: raw.id,
-    p: raw.p.slice(),
+    p: pp,
     d,
     n,
-    th: +w.th || 100,
+    th: thv,
     cs,
     // the signed d·n the faces are solved with: never flatter than PASS_COS_MIN
     dn: (dn < 0 ? -1 : 1) * cs,
@@ -188885,6 +189243,601 @@ function passPrismDraw(mb, poly, z0, z1, col, F, tubes) {
   }
 }
 
+// ===== blocks/building/walls/wall-taper.js =====
+/**
+ * blocks/building/walls/wall-taper.js
+ *
+ * Wedge walls and the levelling build-up (ws3, words of the owner: «клиновидные стены с замеров… прямолинейный нарост
+ * с пересчётом каркаса (20…100 мм), где каркас не встаёт — штукатурка»).
+ *
+ * The data live on the wall, not on its type: `w.tp = { c?: [d0, d1], a?: [t0, t1], b?: [t0, t1] }`
+ *  - `c` — what the base (the core: masonry) gets on top of its thickness in the type, at the start and at the end of
+ *    the wall, mm (a wall measured 200 at one end and 260 at the other: `c: [0, 60]`);
+ *  - `a` / `b` — the full thickness of the build-up of the side А / Б at the start and at the end (a composite wall
+ *    «основа + нарост»): the plane of the build-up is straight, the gap to the base changes along the wall.
+ * A wall without `w.tp` is what it was (old projects do not change).
+ *
+ * `w.th` stays the thickness of the type and the line a → b stays the axis of that nominal wall: the location line
+ * (ось + n · ro, walls.js) is where the wedge wall and the nominal one coincide — the chosen face / axis is held, the
+ * wedge goes to the other side (the Revit rule of the owner). Everything else is counted from that line:
+ * `wallTaper(w).y(s, x)` gives the place across the wall of the boundary that lies `s` deep in the nominal build-up
+ * (from the face А) at the distance `x` along the wall; it is linear in `x`, so the faces and the layers are planes.
+ */
+
+
+
+/**
+ * The plaster that closes the part of a levelling build-up where the frame does not fit. Numbers of the
+ * manufacturer: КНАУФ-Ротбанд, «Толщина слоя: стена 5 – 50 мм (локально до 100 мм)», «Расход при нанесении слоя
+ * 10 мм: ~8,5 кг/м²» (knauf.ru, the page of the product; информационный лист 06/2020 «стена мин./макс.: 5/50 мм») —
+ * «База знаний Контур/10 Производители/Knauf/Выравнивание стен — штукатурка и каркас (ws3).md».
+ */
+const LEVEL_PLASTER = {
+  n: 'Штукатурка гипсовая КНАУФ-Ротбанд',
+  min: 5,
+  max: 50,
+  maxLocal: 100,
+  kg10: 8.5
+};
+
+/** The value between the two of a pair `[start, end]` at the part `f` of the way (0 — the start, 1 — the end). */
+const lerp2 = (v, f) => v[0] + (v[1] - v[0]) * f;
+/** A pair of numbers `[start, end]` of the wedge, or null if the value is not one. */
+const pair = v => (Array.isArray(v) && v.length === 2 && v.every(x => Number.isFinite(+x)) ? [+v[0], +v[1]] : null);
+
+/**
+ * Can the wall be a wedge / carry a levelling build-up: a straight wall whose type has a base of masonry / concrete
+ * (a type of layers or of the constructor). A Knauf partition and a curved wall cannot.
+ * @param {object} w wall
+ * @returns {string} '' — it can; otherwise the reason, for the user
+ */
+function taperDenied(w) {
+  if (!w || w.type !== 'wall') return 'не стена';
+  if (w.arc)
+    return 'Клин и выравнивающий нарост на дуговой стене не делаются: грани дуги не плоскости — выпрямите стену';
+  const t = typeOf(w);
+  if (!t || !wallBaseOf(t))
+    return 'Клин задаётся стене с основой из кладки или бетона (каркасная перегородка — постоянной толщины)';
+  return '';
+}
+
+/**
+ * The wedge of a wall: where its faces and its layers really are.
+ * @param {object} w wall
+ * @returns {null|{L:number,th:number,T:(x:number)=>number,y:(s:number,x:number)=>number,yA:(x:number)=>number,
+ *   yB:(x:number)=>number,yn:(yNom:number,x:number)=>number,c:number[],sides:object[]}} null — an ordinary wall;
+ *   T — the full thickness at x; y — the place across the wall (from the line a → b, + to the side А) of the boundary
+ *   `s` deep in the nominal build-up; yA / yB — the faces; yn — the same for a nominal place `yNom` (th / 2 − s);
+ *   c — the extra thickness of the base at the ends; sides — the levelling build-ups `{ side: 1 | -1, key: 'a' | 'b',
+ *   nom, need, t: [t0, t1], at(x), yFace(x), yBase(x) }`: nom — the thickness of the build-up in the type, need — its
+ *   boards and profile (the least the frame takes), at(x) — the thickness at x, yFace / yBase — its plane and the
+ *   face of the base under it
+ */
+function wallTaper(w) {
+  const tp = w && w.tp;
+  if (!tp || w.arc) return null;
+  const t = typeOf(w);
+  const bi = t && wallBaseOf(t);
+  if (!bi) return null;
+  const c = pair(tp.c) || [0, 0];
+  const bu = buildupOf(t);
+  const ct = computeType(t),
+    th = ct.total;
+  const L = Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y);
+  if (!(L > 1)) return null;
+  // the nominal build-up: depths from the face А
+  let s = 0;
+  const Ls = ct.layers.map(l => {
+    const r = { l, s0: s, s1: s + l.th };
+    s += l.th;
+    return r;
+  });
+  const mas = Ls.filter(r => !r.l.frame && isMasonryCls(r.l.cls));
+  if (!mas.length) return null;
+  const sM0 = Math.min(...mas.map(r => r.s0)),
+    sM1 = Math.max(...mas.map(r => r.s1));
+  // the base that takes the wedge: the masonry of a composite wall, the core of a wall of layers
+  const framed = Ls.some(r => r.l.frame);
+  let sC0 = sM0,
+    sC1 = sM1;
+  if (!framed) {
+    const cr = coreRangeT(t, th);
+    sC0 = th / 2 - cr.y1;
+    sC1 = th / 2 - cr.y0;
+  }
+  const sides = [];
+  const side = (key, sd, nom, ls) => {
+    const v = pair(tp[key]);
+    const info = bu && bu[key];
+    if (!v || !info) return null;
+    const need = Math.round((nom - info.gap) * 10) / 10;
+    const o = { side: sd, key, nom, need, gapNom: info.gap, t: v, at: x => lerp2(v, x / L), ls };
+    sides.push(o);
+    return o;
+  };
+  const sa = side(
+    'a',
+    1,
+    sM0,
+    Ls.filter(r => r.s1 <= sM0 + 0.01)
+  );
+  const sb = side(
+    'b',
+    -1,
+    th - sM1,
+    Ls.filter(r => r.s0 >= sM1 - 0.01)
+  );
+  if (!sides.length && Math.abs(c[0]) < 0.05 && Math.abs(c[1]) < 0.05) return null;
+  const gA = x => (sa ? sa.at(x) - sa.nom : 0),
+    gB = x => (sb ? sb.at(x) - sb.nom : 0),
+    cx = x => lerp2(c, x / L);
+  /** the real depth from the face А of the boundary `s` deep in the nominal build-up */
+  const D = (s_, x) => {
+    let d = s_;
+    if (s_ >= sM0 - 0.01) d += gA(x);
+    if (s_ >= sC1 - 0.01) d += cx(x);
+    else if (s_ > sC0) d += (cx(x) * (s_ - sC0)) / Math.max(1, sC1 - sC0);
+    if (s_ > sM1 + 0.01) d += gB(x);
+    return d;
+  };
+  const T = x => th + gA(x) + cx(x) + gB(x);
+  const loc = w.loc || 'c';
+  const ro = w.ro ?? locOffT(t, loc, th);
+  const cr = coreRangeT(t, th);
+  const sK0 = th / 2 - cr.y1,
+    sK1 = th / 2 - cr.y0;
+  const yA = x => {
+    switch (loc) {
+      case 'fa':
+        return ro;
+      case 'fb':
+        return ro + T(x);
+      case 'ka':
+        return ro + D(sK0, x);
+      case 'kb':
+        return ro + D(sK1, x);
+      case 'core':
+        return ro + (D(sK0, x) + D(sK1, x)) / 2;
+    }
+    return ro + T(x) / 2;
+  };
+  const y = (s_, x) => yA(x) - D(s_, x);
+  if (sa) {
+    sa.yFace = x => yA(x);
+    sa.yBase = x => y(sM0, x);
+  }
+  if (sb) {
+    sb.yFace = x => y(th, x);
+    sb.yBase = x => y(sM1, x);
+  }
+  const yB = x => y(th, x);
+  const yMid = th / 2 - (sM0 + sM1) / 2;
+  const cl = x => clamp(x, 0, L);
+  // the frame of a build-up is laid out in the nominal build-up and rides on the face of its side
+  const fy = (yNom, x) => (yNom >= yMid ? yNom + yA(cl(x)) - th / 2 : yNom + yB(cl(x)) + th / 2);
+  for (const sd of sides) sd.yBaseN = x => (sd.side > 0 ? th / 2 - sd.at(cl(x)) : -th / 2 + sd.at(cl(x)));
+  return { L, th, T, y, yA, yB, yn: (yNom, x) => y(th / 2 - yNom, x), fy, c, sides, sM0, sM1 };
+}
+
+/**
+ * The transform of the frame of a wall: the frame is laid out across the nominal build-up (gklWall) and in a wedge
+ * wall it rides on the face of its side — the places across the wall are moved onto the real faces.
+ * @param {object} w wall
+ * @param {(x:number,y:number,z:number)=>number[]} xf local → world of the wall (wallFrame(w).xf)
+ * @returns {(x:number,y:number,z:number)=>number[]}
+ */
+function taperXf(w, xf) {
+  const W = wallTaper(w);
+  return W ? (x, y, z) => xf(x, W.fy(y, x), z) : xf;
+}
+
+/**
+ * The full thickness of a wall at the distance `x` along it (a wedge wall: by the place).
+ * @param {object} w wall
+ * @param {number} x mm from the start `a`
+ * @returns {number}
+ */
+function wallThAt(w, x) {
+  const W = wallTaper(w);
+  return W ? W.T(clamp(x, 0, W.L)) : w.th;
+}
+
+/**
+ * The faces of a wall at the place `x`: the offsets from its line a → b to the face А and to the face Б.
+ * @param {object} w wall
+ * @param {number} x mm from the start `a`
+ * @returns {{ya:number,yb:number}}
+ */
+function wallFacesAt(w, x) {
+  const W = wallTaper(w);
+  if (!W) return { ya: w.th / 2, yb: -w.th / 2 };
+  x = clamp(x, 0, W.L);
+  return { ya: W.yA(x), yb: W.yB(x) };
+}
+
+/**
+ * The faces of a wall at one of its ends, for the joints (endCut of walls.js): a point and a direction of the face on
+ * the left and on the right of the direction `d` that looks from the end into the wall.
+ * @param {object} w wall
+ * @param {0|1} end 0 — the start `a`, 1 — the end `b`
+ * @param {{x:number,y:number}} P_ the point of the end
+ * @param {{x:number,y:number}} d unit direction from the end into the wall
+ * @returns {{fl:object,fr:object,dl:object,dr:object}}
+ */
+function wallEndFaces(w, end, P_, d) {
+  const W = wallTaper(w);
+  const l = P(-d.y, d.x);
+  if (!W) {
+    const h = w.th / 2;
+    return { fl: add(P_, mul(l, h)), fr: sub(P_, mul(l, h)), dl: d, dr: d };
+  }
+  const u = mul(sub(w.b, w.a), 1 / W.L),
+    n = P(-u.y, u.x);
+  const dir = f => {
+    const v = add(mul(u, W.L), mul(n, f(W.L) - f(0)));
+    return mul(v, 1 / len(v));
+  };
+  const dA = dir(W.yA),
+    dB = dir(W.yB);
+  return end
+    ? { fl: add(P_, mul(n, W.yB(W.L))), fr: add(P_, mul(n, W.yA(W.L))), dl: mul(dB, -1), dr: mul(dA, -1) }
+    : { fl: add(P_, mul(n, W.yA(0))), fr: add(P_, mul(n, W.yB(0))), dl: dA, dr: dB };
+}
+
+/**
+ * The line of a face of a wall (for a wall that another one butts against).
+ * @param {object} w wall
+ * @param {1|-1} sd +1 — the face А (on the left of a → b), −1 — the face Б
+ * @returns {{q:object,dir:object}} a point of the face and its direction
+ */
+function wallFaceLine(w, sd) {
+  const F = wallEndFaces(w, 0, w.a, mul(sub(w.b, w.a), 1 / Math.max(1e-9, dist(w.a, w.b))));
+  return sd > 0 ? { q: F.fl, dir: F.dl } : { q: F.fr, dir: F.dr };
+}
+
+/**
+ * The outline of a wall without joints in its own frame (x along a → b, y across): a rectangle, a trapezium for a
+ * wedge wall.
+ * @param {object} w wall
+ * @param {number} L length
+ * @returns {number[][]} from the start of the face Б counter-clockwise
+ */
+function wallRectLocal(w, L) {
+  const W = wallTaper(w);
+  const h = w.th / 2;
+  if (!W)
+    return [
+      [0, -h],
+      [L, -h],
+      [L, h],
+      [0, h]
+    ];
+  return [
+    [0, W.yB(0)],
+    [L, W.yB(L)],
+    [L, W.yA(L)],
+    [0, W.yA(0)]
+  ];
+}
+
+/** Half-plane clip of a local polygon: keeps f(p) ≥ 0. */
+function clipF(poly, f) {
+  const out = [];
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i],
+      b = poly[(i + 1) % poly.length];
+    const fa = f(a),
+      fb = f(b);
+    if (fa >= 0) out.push(a);
+    if (fa >= 0 !== fb >= 0) {
+      const k = fa / (fa - fb);
+      out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]);
+    }
+  }
+  return out;
+}
+
+/**
+ * The band of a layer in the outline of a wall: between the nominal places y0 and y1 across the wall (as the layers
+ * of the type lie, from −th / 2 to th / 2). In a wedge wall the band follows the real planes of the layer.
+ * @param {object} w wall
+ * @param {number[][]} lp outline of the wall in its frame (wallInfo(w).lp)
+ * @param {number} y0 lower nominal bound
+ * @param {number} y1 upper nominal bound
+ * @returns {number[][]} polygon (may be empty)
+ */
+function wallBand(w, lp, y0, y1) {
+  const W = wallTaper(w);
+  if (!W) return clipY(lp, y0, y1);
+  // the outer bounds of the wall are its faces wherever they are
+  const lo = y0 <= -W.th / 2 + 0.01 ? null : q => q[1] - W.yn(y0, q[0]),
+    hi = y1 >= W.th / 2 - 0.01 ? null : q => W.yn(y1, q[0]) - q[1];
+  let p = lp;
+  if (lo) p = clipF(p, lo);
+  if (hi) p = clipF(p, hi);
+  return p;
+}
+
+/**
+ * The parts of the levelling build-ups along the wall: where the frame stands and where the gap is too small for it
+ * and the build-up is plaster of a changing thickness. The border is where the build-up is exactly as thick as its
+ * boards and its profile (`need`): thinner — the profile does not fit between the base and the boards.
+ * @param {object} w wall
+ * @returns {{side:number,key:string,kind:'frame'|'plaster',x0:number,x1:number,t0:number,t1:number,need:number,
+ *   yN:number,yBaseN:Function}[]} t0 / t1 — the thickness of the build-up at x0 / x1; yN — the plane of the build-up and
+ *   yBaseN(x) — the face of the base under it, both across the nominal build-up (the frame of gklWall; taperXf puts
+ *   them in place); empty — no levelling build-up
+ */
+function levelZones(w) {
+  const W = wallTaper(w);
+  if (!W) return [];
+  const out = [];
+  for (const s of W.sides) {
+    const [t0, t1] = s.t;
+    const push = (kind, x0, x1) =>
+      x1 - x0 > 0.5 &&
+      out.push({
+        side: s.side,
+        key: s.key,
+        kind,
+        x0,
+        x1,
+        t0: s.at(x0),
+        t1: s.at(x1),
+        need: s.need,
+        yN: s.side * (W.th / 2),
+        yBaseN: s.yBaseN
+      });
+    const k0 = t0 >= s.need - 0.01,
+      k1 = t1 >= s.need - 0.01;
+    if (k0 === k1) push(k0 ? 'frame' : 'plaster', 0, W.L);
+    else {
+      const xs = (W.L * (s.need - t0)) / (t1 - t0);
+      push(k0 ? 'frame' : 'plaster', 0, xs);
+      push(k1 ? 'frame' : 'plaster', xs, W.L);
+    }
+  }
+  return out;
+}
+
+/**
+ * Sets one number of the wedge of a wall (the panel of properties, the grips of the faces). No undo step, no
+ * redraw: the caller makes them.
+ * @param {object} w wall
+ * @param {'c'|'a'|'b'} key the base (the extra thickness) or the build-up of a side (its full thickness)
+ * @param {0|1} i the start or the end of the wall
+ * @param {number} v mm
+ * @returns {string} '' — set; otherwise why not, for the user
+ */
+function setTaper(w, key, i, v) {
+  const no = taperDenied(w);
+  if (no) return no;
+  if (!Number.isFinite(v)) return 'Нужно число, мм';
+  const t = typeOf(w),
+    ct = computeType(t);
+  const tp = { ...(w.tp || {}) };
+  if (key === 'c') {
+    const base = ct.layers.filter(l => !l.frame && isMasonryCls(l.cls)).reduce((a, l) => a + l.th, 0);
+    if (base + v < 20) return 'Основа получается тоньше 20 мм — проверьте замер';
+    const c = pair(tp.c) || [0, 0];
+    c[i] = Math.round(v * 10) / 10;
+    tp.c = c;
+    if (!c[0] && !c[1]) delete tp.c;
+  } else {
+    const bu = buildupOf(t);
+    const s = bu && bu[key];
+    if (!s) return 'У типа стены нет нароста на каркасе с этой стороны';
+    if (v < 0) return 'Толщина нароста не может быть меньше нуля';
+    const p = pair(tp[key]) || [s.th, s.th];
+    p[i] = Math.round(v * 10) / 10;
+    tp[key] = p;
+    if (Math.abs(p[0] - s.th) < 0.05 && Math.abs(p[1] - s.th) < 0.05) delete tp[key];
+  }
+  if (Object.keys(tp).length) w.tp = tp;
+  else delete w.tp;
+  return '';
+}
+
+/**
+ * The plaster of the levelling build-ups of a wall for the specification and the checks: by the real volume.
+ * @param {object} w wall
+ * @returns {{side:number,x0:number,x1:number,t0:number,t1:number,area:number,vol:number,avg:number,tMin:number,
+ *   tMax:number}[]} area — m² of the face (openings are not taken out here), vol — m³, avg — the mean layer, mm
+ */
+function levelPlaster(w) {
+  return levelZones(w)
+    .filter(z => z.kind === 'plaster')
+    .map(z => {
+      const area = ((z.x1 - z.x0) * w.h) / 1e6,
+        avg = (z.t0 + z.t1) / 2;
+      return {
+        side: z.side,
+        x0: z.x0,
+        x1: z.x1,
+        t0: z.t0,
+        t1: z.t1,
+        area,
+        avg,
+        vol: (area * avg) / 1000,
+        tMin: Math.min(z.t0, z.t1),
+        tMax: Math.max(z.t0, z.t1)
+      };
+    });
+}
+
+/**
+ * What the specification of a wedge wall / of a wall with a levelling build-up counts by the real geometry.
+ * @param {object} w wall
+ * @returns {null|{cAvg:number,frac:(side:number)=>number,lev:(side:number)=>boolean,plaster:object[]}} null — an
+ *   ordinary wall; cAvg — the mean extra thickness of the base, mm; frac(side) — the part of the length of the wall
+ *   where the frame of the build-up of that side stands (1 — no levelling on the side); lev(side) — the side is
+ *   levelled; plaster — levelPlaster with `area` net of the openings (`vol` by it)
+ */
+function levelSpec(w) {
+  const W = wallTaper(w);
+  if (!W) return null;
+  const zs = levelZones(w);
+  const frac = side => {
+    const z = zs.filter(q => q.side === side);
+    if (!z.length) return 1;
+    return z.filter(q => q.kind === 'frame').reduce((a, q) => a + q.x1 - q.x0, 0) / W.L;
+  };
+  const ops = hosted(w.id);
+  const plaster = levelPlaster(w).map(p => {
+    let cut = 0;
+    for (const o of ops) {
+      const x0 = Math.max(p.x0, o.t - o.w / 2),
+        x1 = Math.min(p.x1, o.t + o.w / 2);
+      if (x1 > x0) cut += ((x1 - x0) * Math.max(0, Math.min(o.h, w.h - (o.sill || 0)))) / 1e6;
+    }
+    const area = Math.max(0, p.area - cut);
+    return { ...p, area, vol: (area * p.avg) / 1000 };
+  });
+  return { cAvg: (W.c[0] + W.c[1]) / 2, frac, lev: side => zs.some(q => q.side === side), plaster };
+}
+
+/* ---------- the panel of properties and the grips ---------- */
+/** The fields of the wedge in the panel: key of the field → the key of `w.tp` and the end (0 — the start, 1 — the end). */
+const TF = { tw0: ['c', 0], tw1: ['c', 1], bua0: ['a', 0], bua1: ['a', 1], bub0: ['b', 0], bub1: ['b', 1] };
+
+/**
+ * The fields of the wedge in the panel of a wall: the full thickness at the start and at the end (the base takes the
+ * difference), and for a composite wall the thickness of the build-up of a side at the start and at the end.
+ * @param {object} e wall
+ * @returns {object[]} fields of the panel (empty — the wall cannot be a wedge)
+ */
+function taperFields(e) {
+  if (taperDenied(e)) return [];
+  const F = [
+    { l: 'Клин: толщина в начале', k: 'tw0', num: true },
+    { l: 'Клин: толщина в конце', k: 'tw1', num: true }
+  ];
+  const bu = buildupOf(typeOf(e));
+  for (const k of ['a', 'b'])
+    if (bu && bu[k])
+      F.push(
+        { l: `Нарост ${k === 'a' ? 'А' : 'Б'}: толщина в начале`, k: `bu${k}0`, num: true },
+        { l: `Нарост ${k === 'a' ? 'А' : 'Б'}: толщина в конце`, k: `bu${k}1`, num: true }
+      );
+  return F;
+}
+
+/**
+ * The value of a field of the wedge (XT.wall.get).
+ * @param {object} e wall
+ * @param {string} k key of the field
+ * @returns {number|undefined} undefined — not a field of the wedge
+ */
+function taperField(e, k) {
+  const f = TF[k];
+  if (!f) return undefined;
+  const r = v => Math.round(v * 10) / 10;
+  if (f[0] === 'c') return r(wallThAt(e, f[1] ? 1e9 : 0));
+  const bu = buildupOf(typeOf(e)),
+    s = bu && bu[f[0]];
+  const p = pair(e.tp && e.tp[f[0]]);
+  return p ? r(p[f[1]]) : s ? r(s.th) : 0;
+}
+
+/**
+ * Writes a field of the wedge (XT.wall.set): the full thickness at an end goes into the base, the thickness of a
+ * build-up — into the gap of that build-up.
+ * @param {object} e wall
+ * @param {string} k key of the field
+ * @param {*} raw entered value
+ * @param {(m:string,bad?:boolean)=>void} [say] message to the user
+ * @returns {boolean} true — the field is one of the wedge (handled)
+ */
+function taperFieldSet(e, k, raw, say) {
+  const f = TF[k];
+  if (!f) return false;
+  const v = parseFloat(String(raw).replace(',', '.'));
+  let why;
+  if (f[0] === 'c') {
+    const c = pair(e.tp && e.tp.c) || [0, 0];
+    why = setTaper(e, 'c', f[1], c[f[1]] + v - wallThAt(e, f[1] ? 1e9 : 0));
+  } else why = setTaper(e, f[0], f[1], v);
+  if (why && say) say(why, true);
+  return true;
+}
+
+/**
+ * The grips of the faces of a wedge wall: at each end, the face that the wedge moves (a face that lies on the
+ * location line does not move and has no grip). Dragging sets the thickness at that end: of the build-up of the
+ * side if the wall has one there, of the base otherwise.
+ * @param {object} e wall
+ * @returns {{p:{x:number,y:number},tip:string,put:(n:object,p:object)=>void}[]} empty — not a wedge wall
+ */
+function taperGrips(e) {
+  const W = wallTaper(e);
+  if (!W) return [];
+  const u = mul(sub(e.b, e.a), 1 / W.L),
+    n = P(-u.y, u.x);
+  const bu = buildupOf(typeOf(e)) || {};
+  const out = [];
+  for (const i of [0, 1])
+    for (const sd of [1, -1]) {
+      const x = i ? W.L : 0;
+      const key = bu[sd > 0 ? 'a' : 'b'] ? (sd > 0 ? 'a' : 'b') : 'c';
+      const yOf = w_ => {
+        const f = wallFacesAt(w_, x);
+        return sd > 0 ? f.ya : f.yb;
+      };
+      const cur = w_ => (key === 'c' ? (pair(w_.tp && w_.tp.c) || [0, 0])[i] : taperField(w_, `bu${key}${i}`));
+      // how the face moves per millimetre of the thickness: 0 — it lies on the location line
+      const probe = { ...e, tp: JSON.parse(JSON.stringify(e.tp)) };
+      const y0 = yOf(e);
+      if (setTaper(probe, key, i, cur(e) + 10)) continue;
+      const kf = (yOf(probe) - y0) / 10;
+      if (Math.abs(kf) < 1e-6) continue;
+      out.push({
+        p: add(add(e.a, mul(u, x)), mul(n, y0)),
+        tip: key === 'c' ? 'Клин: толщина стены у этого конца' : 'Нарост: толщина у этого конца',
+        put: (w_, p) => {
+          const y = (p.x - w_.a.x) * n.x + (p.y - w_.a.y) * n.y;
+          setTaper(w_, key, i, Math.round(cur(w_) + (y - yOf(w_)) / kf));
+        }
+      });
+    }
+  return out;
+}
+
+/** Why a composite wall cannot be bent into an arc (the frame and the boards of a build-up are planes). */
+const ARC_BUILDUP_NO =
+  'Нарост на каркасе на дуговой стене не строится (каркас, листы и откосы нароста — плоские): оставьте стену прямой или смените тип стены на однослойный';
+
+/**
+ * Refuses to bend a wall that carries a build-up on a frame or a wedge (the field «Дуга» of the panel).
+ * @param {object} e wall
+ * @param {string} k key of the field
+ * @param {*} raw entered value
+ * @param {(m:string,bad?:boolean)=>void} [say] message to the user
+ * @returns {boolean} true — refused (the field is handled, nothing changed)
+ */
+function arcBuildupDenied(e, k, raw, say) {
+  if (k !== 'arc' || !(Math.abs(parseFloat(String(raw).replace(',', '.'))) > 0)) return false;
+  const why = buildupOf(typeOf(e))
+    ? ARC_BUILDUP_NO
+    : e.tp
+      ? 'Клиновидная стена не гнётся в дугу: сначала снимите клин (равные толщины в начале и в конце)'
+      : '';
+  if (!why) return false;
+  if (say) say(why, true);
+  return true;
+}
+
+/**
+ * The ends of a wall swapped (a mirror, a flip round the location line): the wedge keeps its place in the room — what
+ * was at the start is at the end now.
+ * @param {object} w wall (changed in place)
+ */
+function taperSwapEnds(w) {
+  if (!w || !w.tp) return;
+  const tp = {};
+  for (const k of Object.keys(w.tp)) tp[k] = pair(w.tp[k]) ? [w.tp[k][1], w.tp[k][0]] : w.tp[k];
+  w.tp = tp;
+}
+
 // ===== blocks/building/walls/wall-tie.js =====
 /**
  * blocks/building/walls/wall-tie.js
@@ -189008,6 +189961,7 @@ function wallTie(e) {
 
 
 
+
 XT.wall = {
   layer: 'Стены',
   /** What the wall cuts out of the floor: its body minus the openings down to the floor (several convex pieces) — the covering never lies in a wall. */
@@ -189044,19 +189998,25 @@ XT.wall = {
   mirror: (n, e, f) => {
     n.a = f(e.b);
     n.b = f(e.a);
+    if (e.tp) {
+      n.tp = JSON.parse(JSON.stringify(e.tp));
+      taperSwapEnds(n);
+    }
   },
   grips: (e, set, mv) => {
     // the middle of a wall: a curved one bends through the dragged point (Shift — moves the whole wall);
     // a straight wall gets a second grip at a quarter for bending it
     const A = arcOf(e);
     const bend = { apply: set((n, p) => (n.arc = Math.round((sagittaThrough(n.a, n.b, p) || 0) * 10) / 10)) };
-    if (e.id != null && hosted(e.id).length) bend.apply = null;
+    if ((e.id != null && hosted(e.id).length) || e.tp || buildupOf(typeOf(e))) bend.apply = null;
     const g = [
       { p: e.a, apply: set((n, p) => (n.a = p)) },
       { p: e.b, apply: set((n, p) => (n.b = p)) },
       { p: A ? arcPt(A, A.L / 2) : mid(e.a, e.b), apply: mv(A ? arcPt(A, A.L / 2) : mid(e.a, e.b)) }
     ];
     if (A && bend.apply) g.push({ p: arcPt(A, A.L * 0.3), apply: bend.apply, tip: 'Изгиб дуги' });
+    // a wedge wall (wall-taper.js): the ends of the faces that the wedge moves — dragging one sets the thickness there
+    for (const fg of taperGrips(e)) g.push({ p: fg.p, tip: fg.tip, apply: set((n, p) => fg.put(n, p)) });
     return g;
   },
   draw: (e, color, o, ghost, col) => {
@@ -189105,6 +190065,7 @@ XT.wall = {
       e.a,
       e.b,
       e.arc || 0,
+      e.tp || 0,
       e.th,
       e.h,
       e.z,
@@ -189206,7 +190167,7 @@ XT.wall = {
             const y0 = ys[k],
               y1 = ys[k + 1];
             if (y1 - y0 < 0.3) continue;
-            const lyr = clipY(wi.lp, y0, y1);
+            const lyr = wallBand(e, wi.lp, y0, y1);
             const hs = nicheHoles(e, nich, y0, y1);
             for (const pc0 of stairSplit(e, wi, wallCapSplit(e, wallPieces(wi, e.h))))
               for (const pc of rectSub(pc0, hs)) {
@@ -189230,7 +190191,8 @@ XT.wall = {
     }
     return G3;
   },
-  set: (e, k, raw) => wallSetH(e, k, raw, log),
+  get: (e, k) => taperField(e, k),
+  set: (e, k, raw) => arcBuildupDenied(e, k, raw, log) || taperFieldSet(e, k, raw, log) || wallSetH(e, k, raw, log),
   /** «Копирование свойств»: the finish of the sides А and Б (the panel edits it by its own selects). */
   matchExtra: e => [
     {
@@ -189292,6 +190254,7 @@ XT.wall = {
           ['screed', 'На чистый пол (стяжку)']
         ]
       },
+      ...taperFields(e),
       { l: 'Линия привязки', k: 'loc', sel: Object.entries(WLOC) },
       { l: 'Стык в начале', k: 'ja', sel: Object.entries(JMODES) },
       { l: 'Стык в конце', k: 'jb', sel: Object.entries(JMODES) }
@@ -248082,6 +249045,7 @@ function evrOrnamentAdd(mb, p, path, sg, depth, col) {
 
 
 
+
 /** Defaults of a panel layout per material key (width along the face, height 0 = whole zone, joint). */
 const PANEL_DEF = {
   veneer: { pw: 1200, ph: 0, pg: 0, bend: 'smooth' },
@@ -248097,9 +249061,16 @@ function facePath(w, side, opt = {}) {
   const A = arcOf(w);
   const L = wi.L,
     h = w.th / 2;
+  // a wedge wall (building/walls/wall-taper.js): the finish lies on the real, inclined face
+  const TW = A ? null : wallTaper(w);
   const at0 = A
     ? (x, d) => arcPt(A, x, side * (h + d))
-    : (x, d) => add(add(w.a, mul(wi.u, x)), mul(wi.n, side * (h + d)));
+    : TW
+      ? (x, d) => {
+          const f = wallFacesAt(w, x);
+          return add(add(w.a, mul(wi.u, x)), mul(wi.n, side > 0 ? f.ya + d : f.yb - d));
+        }
+      : (x, d) => add(add(w.a, mul(wi.u, x)), mul(wi.n, side * (h + d)));
   // straight part on this side: from the tangent points of the roundings (if any)
   let xa = 0,
     xb = L,

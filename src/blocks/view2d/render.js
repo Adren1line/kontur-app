@@ -73,6 +73,7 @@ import {
   wallInfo,
   winModel
 } from '../building/index.js';
+import { wallTaper } from '../building/walls/wall-taper.js';
 import { ASSETS, hex2rgb } from '../catalog/index.js';
 import { commandsState, getBase, wantsPoint } from '../commands/index.js';
 import { drawDyn, dynOn, dynPt, gripEdge, gripVertex } from '../drafting/index.js';
@@ -277,7 +278,8 @@ export function drawOpening(o, color, opt = {}) {
   }
   if (!ghost) {
     ctx.fillStyle = C.canvas;
-    const ex = 1.5 / view.k;
+    // a wedge wall: the faces are inclined — the smoothed edge of the mask must clear the whole stroke of the outline
+    const ex = (I.w.__seat ? 3 : 1.5) / view.k;
     const u = I.wi.u;
     pathPoly(
       [
@@ -551,12 +553,18 @@ export function drawWallDetail(w, ghost = false) {
     drawZonesSafe(w);
     return;
   }
+  // a wedge wall (building/walls/wall-taper.js): the layers follow their real planes — a nominal place across the wall
+  // is moved to where the layer is at that distance along the wall
+  const TW = wallTaper(w);
+  const yW = (o, x) => (TW ? TW.yn(o, x) : o);
+  const pA = o => add(A, mul(n, yW(o, -wi.e0))),
+    pB = o => add(B, mul(n, yW(o, wi.L + wi.e1)));
   let off = w.th / 2;
   ct.layers.forEach((l, i) => {
     const o1 = off,
       o2 = off - l.th;
     off = o2;
-    const q = [add(A, mul(n, o1)), add(B, mul(n, o1)), add(B, mul(n, o2)), add(A, mul(n, o2))];
+    const q = [pA(o1), pB(o1), pB(o2), pA(o2)];
     if (l.cls === 'gkl') {
       ctx.fillStyle = hexA((SHEETS[l.sheet] || SHEETS['ГКЛ']).col, 0.6);
       pathPoly(q);
@@ -573,7 +581,7 @@ export function drawWallDetail(w, ghost = false) {
       let k = 0;
       const zig = Math.max(st / 2, Lx / 20000);
       for (let s = 0; s <= Lx + st; s += zig, k++)
-        pts.push(add(add(A, mul(u, s)), mul(n, k % 2 ? o2 + st * 0.1 : o1 - st * 0.1)));
+        pts.push(add(add(A, mul(u, s)), mul(n, yW(k % 2 ? o2 + st * 0.1 : o1 - st * 0.1, s - wi.e0))));
       ctx.strokeStyle = 'rgba(231,213,143,.65)';
       ctx.lineWidth = 0.9;
       pathPoly(pts, false);
@@ -586,7 +594,7 @@ export function drawWallDetail(w, ghost = false) {
     if (i > 0 && px > 9) {
       ctx.strokeStyle = 'rgba(15,17,20,.6)';
       ctx.lineWidth = 0.8;
-      seg(add(A, mul(n, o1)), add(B, mul(n, o1)));
+      seg(pA(o1), pB(o1));
     }
   });
   if (px > 8)
@@ -598,7 +606,7 @@ export function drawWallDetail(w, ghost = false) {
       ctx.strokeStyle = f.col;
       ctx.lineWidth = 2.4;
       const o = sg * (w.th / 2 - 1.3 / view.k);
-      seg(add(A, mul(n, o)), add(B, mul(n, o)));
+      seg(pA(o), pB(o));
     }
   // a composite wall «основа + нарост»: the reveals close the build-up at the openings and at the free ends
   // (drawn already where the layers are readable; the studs — only close up)

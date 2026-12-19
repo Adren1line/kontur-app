@@ -40,6 +40,7 @@ import {
   wallPassCuts,
   wallPieces
 } from '../building/index.js';
+import { wallBand } from '../building/walls/wall-taper.js';
 import { blkMeshes } from '../electrical/index.js';
 import { withZones } from '../finishes/index.js';
 import { esc } from '../uikit/index.js';
@@ -475,7 +476,7 @@ export function wallLayers3D(w, exp = 0) {
       : [];
   const strip = (Y0, Y1, col, dy = 0, body = false, cavity = false) => {
     for (const [y0, y1] of nicheBands(w, nich, Y0, Y1)) {
-      const lyr = clipY(wi.lp, y0, y1);
+      const lyr = wallBand(w, wi.lp, y0, y1);
       const hs = [...nicheHoles(w, nich, y0, y1), ...(cavity ? revHoles : [])];
       for (const pc0 of wallPieces(wi, H))
         for (const pc of rectSub(pc0, hs)) {

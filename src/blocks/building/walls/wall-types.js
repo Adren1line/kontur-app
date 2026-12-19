@@ -558,7 +558,7 @@ const boardWord = b =>
  * @param {number} gap mm
  * @returns {string} key of BRK
  */
-function buildupBrk(gap) {
+export function buildupBrk(gap) {
   if (!(gap > 0)) return 'none';
   for (const k of ['direct', 'director', 'long']) if (gap <= BRK[k].maxGap) return k;
   return 'long';

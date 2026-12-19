@@ -15,7 +15,6 @@ import {
   arcPrism,
   byId,
   clipX,
-  clipY,
   computeType,
   lvCur,
   nicheBands,
@@ -28,6 +27,7 @@ import {
   wallNiches,
   wallPieces
 } from '../building/index.js';
+import { wallBand } from '../building/walls/wall-taper.js';
 import { hex2rgb } from '../catalog/index.js';
 import { rgbHex } from '../routing/index.js';
 import { disposeObj, sync3DSoon } from './build.js';
@@ -269,7 +269,7 @@ function cutCaps(ids, h) {
               ? '#3a4048'
               : (MATS[l.m] || { col: '#c9c3b8' }).col;
       for (const [b0, b1] of nicheBands(w, nich, y0, y1)) {
-        const lyr = clipY(wi.lp, b0, b1);
+        const lyr = wallBand(w, wi.lp, b0, b1);
         const hs = nicheHoles(w, nich, b0, b1).filter(n => n.z0 < hz && n.z1 > hz);
         for (const p0 of xs)
           for (const p of rectSub(

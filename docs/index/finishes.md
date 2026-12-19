@@ -77,24 +77,24 @@ Library of cornice, plinth and molding sections of Evroplast (from DXF, tools/ev
 | `clipHalf` | 128 | — | Clips a convex polygon of [x, y, z, u, v…] points by the half-space s(point) ≥ 0 (s — a function of the point), interpolating all the numbe… |
 | `evrOrnamentAdd` | 149 | в | Adds the ornament of a plinth with a relief to the mesh builder: the module is repeated along every straight run of the path (from its star… |
 
-### src/blocks/finishes/finish-path.js (282 строк)
+### src/blocks/finishes/finish-path.js (290 строк)
 
 The face a wall finish lies on, as a developed strip: s runs along the face (mm), d is the depth outward from the structural face
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `PANEL_DEF` | 18 | в | Defaults of a panel layout per material key (width along the face, height 0 = whole zone, joint) |
-| `facePath` | 27 | э | Face path of a wall side: { s0, s1, L, at(s, d) → point, out(s) → outward unit vector, xs(s) → wall x or null } (shell 1) |
-| `finAt` | 111 | в | Thickness of the finish on a wall side at s (clamped to the wall) and height z: the face the trims sit on |
-| `zoneSpan` | 120 | в | The developed s range of a zone: a zone reaching a wall end continues around its rounding (unless wrap is off) |
-| `panelGrid` | 128 | в | Panel layout of a zone: columns [sa, sb] along the face and rows [za, zb]; joints of pg mm between panels |
-| `segSplit` | 163 | в | Flat panels cannot cross a bend: a panel is cut at the joins of the straight face and a rounding, and on a curved part into facets no wider… |
-| `zoneSegW` | 181 | в | Width of a segment on a curve for a zone, mm |
-| `zoneBend` | 184 | в | Bending mode of a zone: 'smooth' (bent with the face) or 'seg' (flat facets) |
-| `faceSamples` | 189 | в | s samples of a piece of the face: dense on curved parts (≤ 4°, ≤ 60 mm), the ends only on straight ones |
-| `bevAt` | 209 | — | Point of the face path with the ends of a panel cut along the neighbour wall: bev = { ka, kb } — the shift of the start (sa) and of the end… |
-| `panelMesh` | 219 | в | Adds a panel (s range sa…sb, height za…zb, depth da…db outward) to a mesh builder in world coordinates (z of the wall base added by the cal… |
-| `panelPlan` | 266 | в | Plan outline of a panel band (depth da…db): a closed polygon in world x/y |
+| `PANEL_DEF` | 19 | в | Defaults of a panel layout per material key (width along the face, height 0 = whole zone, joint) |
+| `facePath` | 28 | э | Face path of a wall side: { s0, s1, L, at(s, d) → point, out(s) → outward unit vector, xs(s) → wall x or null } (shell 1) |
+| `finAt` | 119 | в | Thickness of the finish on a wall side at s (clamped to the wall) and height z: the face the trims sit on |
+| `zoneSpan` | 128 | в | The developed s range of a zone: a zone reaching a wall end continues around its rounding (unless wrap is off) |
+| `panelGrid` | 136 | в | Panel layout of a zone: columns [sa, sb] along the face and rows [za, zb]; joints of pg mm between panels |
+| `segSplit` | 171 | в | Flat panels cannot cross a bend: a panel is cut at the joins of the straight face and a rounding, and on a curved part into facets no wider… |
+| `zoneSegW` | 189 | в | Width of a segment on a curve for a zone, mm |
+| `zoneBend` | 192 | в | Bending mode of a zone: 'smooth' (bent with the face) or 'seg' (flat facets) |
+| `faceSamples` | 197 | в | s samples of a piece of the face: dense on curved parts (≤ 4°, ≤ 60 mm), the ends only on straight ones |
+| `bevAt` | 217 | — | Point of the face path with the ends of a panel cut along the neighbour wall: bev = { ka, kb } — the shift of the start (sa) and of the end… |
+| `panelMesh` | 227 | в | Adds a panel (s range sa…sb, height za…zb, depth da…db outward) to a mesh builder in world coordinates (z of the wall base added by the cal… |
+| `panelPlan` | 274 | в | Plan outline of a panel band (depth da…db): a closed polygon in world x/y |
 
 ### src/blocks/finishes/finishing.js (1306 строк)
 

@@ -179,6 +179,7 @@ export {
   byId,
   clipX,
   clipY,
+  coreRangeT,
   doorMass,
   drawStudsPlan,
   flipSelWalls,

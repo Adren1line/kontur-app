@@ -1147,6 +1147,11 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.243 — стены, этап 3
+
+- ws3: `w.tp = { c, a, b }`, `building/walls/wall-taper.js` (`taperXf`, `levelZones`), `opInfo(o).rect` — трапеция в клине; тесты 1570–1575; база знаний «10 Производители/Knauf/Выравнивание стен — штукатурка и каркас (ws3).md».
+- Известно: код, читающий `w.th / 2` напрямую (устройства на стене, ниши, плинтусы), видит номинальную стену; в проёме стена принята параллельной.
+
 ## v59.242 — режим MEP, этап 2
 
 - mep3: блок `mep` (`mepm-core`, `mepm-ed`, `mepm-mode`, `mepm-ui`, `mepm-view`), `assembly/asm-ed.js` (общий редактор; `manifold-ed.js` на обёртках), `plumbing/asm-sewer-mep.js`, хуки `uiHooks.v3Look / v3Clip / v3Tap / v3Hover / v3Dbl`, `clampRay`, `sfitAsmParts`, `pkmFromAuto`; исправлен лишний отвод в `sfStubRows`. Тесты 1540–1544, 1560, 1561.

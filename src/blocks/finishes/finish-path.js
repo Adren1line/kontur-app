@@ -11,6 +11,7 @@
  */
 import { P, add, dot, mul, nrm, sub } from '../../core/geom.js';
 import { arcOf, arcPt, joinsAll, wallFaceRounds, wallInfo } from '../building/index.js';
+import { wallFacesAt, wallTaper } from '../building/walls/wall-taper.js';
 import { faceFinishAt } from './finishing.js';
 import { wpDims, wpSys } from './wall-panels-db.js';
 
@@ -29,9 +30,16 @@ export function facePath(w, side, opt = {}) {
   const A = arcOf(w);
   const L = wi.L,
     h = w.th / 2;
+  // a wedge wall (building/walls/wall-taper.js): the finish lies on the real, inclined face
+  const TW = A ? null : wallTaper(w);
   const at0 = A
     ? (x, d) => arcPt(A, x, side * (h + d))
-    : (x, d) => add(add(w.a, mul(wi.u, x)), mul(wi.n, side * (h + d)));
+    : TW
+      ? (x, d) => {
+          const f = wallFacesAt(w, x);
+          return add(add(w.a, mul(wi.u, x)), mul(wi.n, side > 0 ? f.ya + d : f.yb - d));
+        }
+      : (x, d) => add(add(w.a, mul(wi.u, x)), mul(wi.n, side * (h + d)));
   // straight part on this side: from the tangent points of the roundings (if any)
   let xa = 0,
     xb = L,

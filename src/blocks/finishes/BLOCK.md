@@ -140,7 +140,7 @@
 | `src/blocks/finishes/curtains.js` | 835 | Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling, ceiling plastic or aluminium rails, wall rods on brackets, wall profile rails,… |
 | `src/blocks/finishes/evroplast-db.js` | 20 | Сечения карнизов, плинтусов и молдингов Европласт (162 артикулов): генерируется tools/evroplast-profiles.js из DXF (models/inbox/evroplast) и models/src/interi… |
 | `src/blocks/finishes/evroplast.js` | 205 | Library of cornice, plinth and molding sections of Evroplast (from DXF, tools/evroplast-profiles.js): read-only profiles of the kind «trim» that are not stored… |
-| `src/blocks/finishes/finish-path.js` | 282 | The face a wall finish lies on, as a developed strip: s runs along the face (mm), d is the depth outward from the structural face |
+| `src/blocks/finishes/finish-path.js` | 290 | The face a wall finish lies on, as a developed strip: s runs along the face (mm), d is the depth outward from the structural face |
 | `src/blocks/finishes/finishing.js` | 1306 | Wall finishing: whole sides or zones, panels, areas and edges for the specification, the finishing tool |
 | `src/blocks/finishes/floor-cover.js` | 1787 | Floor coverings of a floor zone (floorz.cover): materials with their standard formats, layout generator (deck with offsets, English 1/2, 1/3, classic / double… |
 | `src/blocks/finishes/layout-cut.js` | 280 | Cutting of tiles (wall tiles, floor tiles and porcelain, planks) for a layout: which tile each cut piece comes from, where in that tile it lies, and what goes… |
@@ -154,7 +154,7 @@
 | `src/blocks/finishes/trims.js` | 1072 | Transition elements: plinths, shadow gaps, cornices |
 | `src/blocks/finishes/ved-finishes.js` | 215 | Source of ведомостей «Ведомость отделки помещений»: по помещению — покрытие пола (материал, раскладка, размер), стяжка, потолки (registry blocks/spec/ved-model) |
 
-Итого: 18 модулей, 10438 строк.
+Итого: 18 модулей, 10446 строк.
 <!-- auto:end -->
 
 ## Инварианты

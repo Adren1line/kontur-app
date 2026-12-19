@@ -13,6 +13,7 @@ import { S, documentState } from '../../../core/document.js';
 import { P, segSeg } from '../../../core/geom.js';
 import { XT } from '../../../core/xt.js';
 import { arcLocal, arcOf } from './wall-arc.js';
+import { wallFacesAt, wallTaper } from './wall-taper.js';
 import { prismL, wallInfo } from './walls.js';
 
 /** The least cosine between the axis of a pass and the normal of the wall: a pass flatter than that is cut as if at this angle. */
@@ -113,13 +114,25 @@ export function wallPassGeom(raw) {
   const hw = round ? raw.r : raw.w / 2,
     hh = round ? raw.r : raw.h / 2;
   if (!(hw > 0) || !(hh > 0)) return null;
+  // a wedge wall (wall-taper.js): the channel is as long as the wall is thick at the pass, round the middle between
+  // the faces there
+  let pp = raw.p.slice(),
+    thv = +w.th || 100;
+  if (wallTaper(w)) {
+    const wi = wallInfo(w);
+    const f = wallFacesAt(w, (raw.p[0] - w.a.x) * wi.u.x + (raw.p[1] - w.a.y) * wi.u.y);
+    thv = f.ya - f.yb;
+    const dw = d[0] * wi.n.x + d[1] * wi.n.y;
+    const k = (f.ya + f.yb) / 2 / ((dw < 0 ? -1 : 1) * Math.max(PASS_COS_MIN, Math.abs(dw)));
+    pp = [pp[0] + d[0] * k, pp[1] + d[1] * k, pp[2] + d[2] * k];
+  }
   return {
     wall: w,
     id: raw.id,
-    p: raw.p.slice(),
+    p: pp,
     d,
     n,
-    th: +w.th || 100,
+    th: thv,
     cs,
     // the signed d·n the faces are solved with: never flatter than PASS_COS_MIN
     dn: (dn < 0 ? -1 : 1) * cs,
