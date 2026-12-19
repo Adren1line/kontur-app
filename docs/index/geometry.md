@@ -34,7 +34,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `P` | 9 | э | geometry (building 25, drafting 13, electrical 11, hvac 11, plumbing 6, finishes 5, furniture 5, io 5, shell 5, views 5, network 4, samples 4, view2d 4, view3d 3, commands 2, routing 2, agent 1, assembly 1, catalog 1, checks 1, heating 1, model 1) |
+| `P` | 9 | э | geometry (building 25, drafting 13, electrical 11, hvac 11, plumbing 6, finishes 5, furniture 5, io 5, shell 5, views 5, network 4, samples 4, view2d 4, mep 3, view3d 3, commands 2, routing 2, agent 1, assembly 1, catalog 1, checks 1, heating 1, model 1) |
 | `add` | 10 | э | (building 22, drafting 10, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, view2d 3, commands 2, views 2, agent 1, heating 1, model 1, network 1, routing 1) |
 | `sub` | 11 | э | (building 22, drafting 12, plumbing 11, furniture 8, finishes 7, electrical 6, hvac 4, shell 4, views 4, io 3, samples 3, view2d 3, commands 2, agent 1, heating 1, model 1, network 1, routing 1, view3d 1) |
 | `mul` | 12 | э | (building 23, drafting 9, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, views 3, commands 2, view2d 2, agent 1, heating 1, model 1, network 1, routing 1) |
@@ -102,7 +102,7 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `mitreRing` | 273 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
 | `flexRoundR` | 308 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
 | `roundPath` | 311 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
-| `MB` | 383 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, assembly 1, commands 1, heating 1, routing 1) |
+| `MB` | 383 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, assembly 1, commands 1, heating 1, mep 1, routing 1) |
 | `detailSize` | 1536 | — | Characteristic size of the details in a flat triangle array (9 numbers a triangle): the mean of the longest edge of a triangle, mm |
 | `lodCells` | 1553 | — | Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL |
 

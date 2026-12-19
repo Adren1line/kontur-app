@@ -19,6 +19,7 @@
   ],
   "files": [
     "src/blocks/plumbing/appliances.js",
+    "src/blocks/plumbing/asm-sewer-mep.js",
     "src/blocks/plumbing/asm-sewer.js",
     "src/blocks/plumbing/baths.js",
     "src/blocks/plumbing/checks-plumbing.js",

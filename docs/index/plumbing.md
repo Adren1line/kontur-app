@@ -36,16 +36,49 @@ Household appliances on the water: washing machine (front, narrow, top-loading, 
 | `defineTools: drycab` | 1112 | — | Сушильный шкаф для одежды: слив конденсата, питание |
 | `defineTools: towel` | 1117 | — | Полотенцесушитель водяной или электрический |
 
-### src/blocks/plumbing/asm-sewer.js (140 строк)
+### src/blocks/plumbing/asm-sewer-mep.js (498 строк)
+
+What the sewer POLO-KAL NG gives to the MEP mode (blocks/mep) besides its parts (asm-sewer.js): the fasteners set by hand — a clamp POLO-CLIP of the library at…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `pkmPipe` | 24 | — | A pipe of the series for the functions of the auto route: { sser, d, sclip } |
+| `pkmAt` | 26 | — | The point A moved along d by s |
+| `pkmX` | 28 | — | The cross product of two 3D vectors |
+| `pkmU` | 30 | — | A 3D vector of the unit length |
+| `pkmInvVec` | 35 | — | The direction v of the level in the axes of the assembly (W — asmW) |
+| `pkmIsClamp` | 41 | в | Is the part a fastener of this module |
+| `pkmClampSeat` | 47 | — | Finds the surface of the clamp pt of the assembly e again and writes its fixing: the place on the pipe by prm.s, the direction to the neare… |
+| `pkmClampAt` | 93 | в | A clamp on the pipe hostId of the assembly e at s mm from its end a (not yet in the assembly): the clamp of the series for the DN of the pi… |
+| `pkmClampTurn` | 115 | в | Turns the clamp id of the assembly e about its pipe by deg degrees: the direction is then set by hand, the rod goes to the surface it meets |
+| `pkmClampWall` | 129 | в | Moves the point of the clamp id on the wall to the point w (the axes of the assembly): the clamp looks to it; null — back to the nearest su… |
+| `pkmSettle` | 140 | в | After the pipes of the assembly e changed: the clamps follow their pipes and find their surfaces again; the clamps of the deleted pipes go… |
+| `pkmChains` | 146 | — | The straight chains of the pipes of the assembly: [[{ pt, s0 (the start of the pipe along the chain) }], …] — the pieces joined end to end… |
+| `pkmClampOffer` | 179 | в | The clamps the manual asks for where there are none yet: along every straight chain of pipes the clamps stand evenly with the spacing not o… |
+| `pkmItem` | 211 | — | The fixing of a clamp as an item of the auto route (pipeClampFix) in the axes of the assembly, for the 3D of the rod and its specification… |
+| `pkmClampBuild` | 220 | в | The 3D of a clamp into the mesh builder (the axes of the assembly): the model POLO-CLIP with its rod; a ring while the file is not loaded |
+| `pkmClampReady` | 231 | в | The readiness of the model of a clamp (the 3D is rebuilt when the file arrives) |
+| `pkmClampSpec` | 233 | в | The specification row of a clamp: the row of the clamps of the auto route (sfitFixRows: «Poloplast POLO-KAL NG <art> …») |
+| `pkmRodRows` | 238 | в | The rows of the rods, the hanger bolts and the anchors of all the clamps of the assembly e (the rods are cut together, as in the auto route) |
+| `pkmFlow` | 242 | в | The flow in a piece of a pipe: it enters at the socket and leaves at the plain end (the socket looks against the flow): [from, to] port ids |
+| `pkmSlopeMin` | 244 | в | The least slope of a horizontal pipe of DN d (the table of the program SEW_MIN: СП 30.13330) |
+| `pkmCaption` | 246 | в | The caption of a piece of a pipe on the plan: «Ø110 · i 0,02» (the slope of a horizontal piece along the flow), «Ø110» for a vertical one |
+| `pkmMm` | 255 | — | A number as a slope in mm per m |
+| `pkmChecks` | 261 | в | The checks of a gravity sewer over the assembly e: a horizontal piece that rises by the flow (a back slope), a slope under the least one fo… |
+| `pkmXPort` | 332 | в | The kind and the direction of a sewer port of another element the assembly docks with: a riser takes a plain end into its socket, a fixture… |
+| `pkmFromAuto` | 353 | в | Fills the assembly a (new, its place is set) with the parts of the auto route — the pipes `pipes` of the series (sfitAsmParts): every piece… |
+| `pkmAxes` | 498 | в | The axes of a part for the plan and the bodies: a fastener has none |
+
+### src/blocks/plumbing/asm-sewer.js (219 строк)
 
 The sewer of the series Poloplast POLO-KAL NG as a system of the core of an assembly (blocks/assembly): the supplier of the parts for a manual assembly
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `pkaPipe` | 19 | — | A pipe of the series for the names of the rows: { sser, d } |
-| `pkaRecs` | 23 | — | The records of the series that are parts of an assembly (those with ports; the clamps and the plates have none) |
-| `pkaStock` | 25 | — | The stock lengths of the pipes PKEM of DN d that the library has, longest first |
-| `pkaReducer` | 27 | — | The transition part between the DN a and b (a reducer of the series whose two ports have these DN), or null |
+| `pkaPipe` | 48 | — | A pipe of the series for the names of the rows: { sser, d } |
+| `pkaRecs` | 52 | — | The records of the series that are parts of an assembly (those with ports; the clamps and the plates have none) |
+| `pkaStock` | 54 | — | The stock lengths of the pipes PKEM of DN d that the library has, longest first |
+| `pkaReducer` | 56 | — | The transition part between the DN a and b (a reducer of the series whose two ports have these DN), or null |
 
 ### src/blocks/plumbing/baths.js (1243 строк)
 
@@ -106,7 +139,7 @@ Checks of the plumbing block (docs/validation.js runs them): a socket close to a
 | `checkRule('fix-drain-tece')` | 411 | — | a TECE shower drain: the travel of its supports and the slope of the floor to it (TG 2020 of TECEdrainline 2-28 / 2-9, TECEdrainprofile 1-2… |
 | `checkRule('sound-pipe-wall')` | 439 | — | a pipe through a soundproofed wall (soundproofing systems of the building block): the node with a sleeve and a sealed gap |
 
-### src/blocks/plumbing/clamp-fix.js (289 строк)
+### src/blocks/plumbing/clamp-fix.js (305 строк)
 
 Fixing of the sewer pipes: to what surface a clamp is fixed (a wall / the slab over the pipe / nothing), where the nut socket of the clamp looks, the threaded…
 
@@ -127,10 +160,11 @@ Fixing of the sewer pipes: to what surface a clamp is fixed (a wall / the slab o
 | `inWallBody` | 138 | — | Is the point in the body of a wall (a pipe in a chase: not clamped) |
 | `DIRECT_MAX` | 141 | в | Below this distance from the socket to the surface a clamp is screwed straight on, without a rod, mm |
 | `clampSurface` | 148 | в | The fixing of one clamp: the point p = [x, y, z] of the axis, the unit direction u of the pipe, d the diameter, o: top (the end of the sock… |
-| `rodLen` | 203 | в | The length of the rod for a distance socket → surface, mm (up to 10 mm) |
-| `rodStocks` | 207 | — | Cutting of rods of the given lengths from stock rods of the length stock (first fit, longest first): the number of stock rods |
-| `drawClampRod` | 228 | в | Draws what joins a clamp to the surface (item of pipeClampFix: dir — to the surface, t — the axis → surface, direct): the threaded rod (M8… |
-| `clampRodRows` | 258 | в | The specification rows of the rods of the clamps of items fx (pipeClampFix): rods cut from stock rods (the rows «Шпилька резьбовая M8, оцин… |
+| `clampRay` | 204 | в | The distance from the point p = [x, y, z] of the level along the unit direction dir to the surface a clamp set by hand is fixed to: the fir… |
+| `rodLen` | 219 | в | The length of the rod for a distance socket → surface, mm (up to 10 mm) |
+| `rodStocks` | 223 | — | Cutting of rods of the given lengths from stock rods of the length stock (first fit, longest first): the number of stock rods |
+| `drawClampRod` | 244 | в | Draws what joins a clamp to the surface (item of pipeClampFix: dir — to the surface, t — the axis → surface, direct): the threaded rod (M8… |
+| `clampRodRows` | 274 | в | The specification rows of the rods of the clamps of items fx (pipeClampFix): rods cut from stock rods (the rows «Шпилька резьбовая M8, оцин… |
 
 ### src/blocks/plumbing/collector-legacy.js (66 строк)
 
@@ -356,79 +390,65 @@ Models of the armature of the collector node (type mfarm of the model library): 
 | `mfSensAt` | 351 | — | Place of the leak sensor of a node with the leak module: { p (the middle of the bottom on the floor), w, d } — under the node, in front of… |
 | `mfPutSens` | 357 | в | Puts the leak sensor on the floor (false while not loaded) |
 
-### src/blocks/plumbing/manifold-ed.js (2006 строк)
+### src/blocks/plumbing/manifold-ed.js (1598 строк)
 
 The constructor of the collector node (window «Конструктор коллектора…»): free assembly from separate parts
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `mfeOnModel` | 94 | — | Rebuilds the open constructor when a model of the library arrives (the cabinet, the group, the splitter, the ends are drawn by their models) |
-| `MFE` | 107 | э | State of the constructor: the node id, the selection (part ids), the active command, the working plane, the snap step and the cursor data (shell 1) |
-| `pid` | 130 | — | The part id of a mesh address «id\|…» |
-| `mfeNode` | 132 | — | The node being edited (re-read by id: undo replaces the entities) |
-| `near` | 134 | — | True when two points are less than 1.5 mm apart |
-| `rnd` | 136 | — | The value rounded to the step s (as is when s is 0) |
-| `rnd1` | 138 | — | The value rounded to 0.1 |
-| `mfeMesh` | 143 | — | A GL mesh record (position / normal buffers, colour, opacity, box, address, name) of a mesh of the mesh builder |
-| `mfeFree` | 173 | — | Frees the GL buffers of a list of mesh records |
-| `mfeGhostMeshes` | 182 | — | Builds the meshes of a list of parts as a scratch node of the node e (for the ghost of a command): returns GL mesh records |
-| `mfePorts` | 198 | — | The ports of all the parts of the node with their state, for the picking and the overlay: [{ part, port, p, d, q, state }] |
-| `mfeBuild` | 220 | — | Rebuilds the meshes, the layout, the ports and the clashes of the node being edited |
-| `mfeDraw` | 265 | — | Draws the 3D view: the meshes (selected and hovered parts tinted, the clashing ones red), the wall, the grid, the ghost of the command; the… |
-| `mfeOverlay` | 330 | — | The 2D overlay over the view: ports (a free one — the colour of its system, a connected one — a green dot, a mismatch — red), the labels an… |
-| `mfePlanePt` | 437 | — | The point of the ray of the event on the working plane: the wall plane (parallel to the wall, y = y0) or the floor plane (z = z0); null whe… |
-| `mfeSc` | 452 | — | The distance in pixels from the cursor of the event to the screen image of the point p |
-| `mfePortAt` | 461 | — | The port under the cursor (within 14 px, the nearest) or null: { part, port, p, d, state } |
-| `mfeSnap` | 481 | — | The snap point under the cursor: { p, kind ('port' \| 'center' \| 'end' \| 'plane'), ref } |
-| `mfeOrtho` | 516 | — | The direction and the length of the move from the base to the point p: the dominant axis when the orthogonal mode is on; { p, d (unit), len… |
-| `mfeHint` | 541 | — | Sets the hint of the command line and the status of the view |
-| `mfeTool` | 547 | — | Starts a command (or ends the active one when tool is null) and shows its hint |
-| `mfeSelect` | 564 | э | Selects the parts ids (replacing the selection) and refreshes the panels (shell 1) |
-| `mfeRefresh` | 571 | — | Rebuilds everything after the node changed (an operation or an undo): re-reads the node, drops selected ids that are gone, redraws and refr… |
-| `mfeOp` | 582 | — | Runs an operation on the node as one undo step, shows its messages, rebuilds the view |
-| `mfeArm` | 597 | — | The kind the insert command is armed with and its default parameters (current system / thread of the last part) |
-| `mfeFreePart` | 601 | — | The frame of a new part placed free on the working plane: the default one turned by R (90° steps) about the normal of the plane |
-| `mfeGhostIns` | 616 | — | Hover / ghost update of the insert command: the part that would be placed at the cursor, drawn translucent |
-| `mfeInsertClick` | 645 | — | Applies the insert command at the point of the event |
-| `mfeMovedParts` | 668 | — | The selected parts as they would stand after the move by d (clones), for the ghost of «Перенести» / «Копировать» |
-| `mfeApplyMove` | 676 | — | Moves or copies the selection by d as one step (the number or the second point) |
-| `mfeClick` | 694 | — | A click on the view with the active command (or a plain selection when there is none) |
-| `mfePipeClick` | 771 | — | A click of the pipe command: a point (snapped to a port, a centre, an end or the plane), the runs are orthogonal |
-| `mfeLegs` | 795 | — | Orthogonal legs from a to b: x, then y, then z (the points after a) |
-| `mfePipeFinish` | 806 | — | Finishes the pipe: a part «pipe» by the points, joined to the ports at its ends (one step) |
-| `mfeParseNums` | 830 | — | The numbers of a typed text: the comma is the decimal separator («10,5» is 10.5), several numbers are separated by a space or «;» («10,5;0;… |
-| `mfeTyped` | 839 | — | The number typed in the dynamic field: the length (along the direction of the cursor), or dx dy dz (three numbers separated by a space or «… |
-| `mfeDynOpen` | 866 | — | Opens the dynamic input with the first typed character when a command is waiting for a number |
-| `mfeWantsNumber` | 899 | — | True when a number can be typed now (a command waits for a length) |
-| `mf3Esc` | 904 | э | Closes what Esc closes first: the dynamic field, the command (phase), the selection; true when something was closed (for the keyboard handl… (shell 1) |
-| `mfeFields` | 952 | — | The parameter fields of a part for the property panel: [[label, html]] by its kind |
-| `mfeSide` | 1107 | — | Fills the property panel for the selection: the node (nothing selected), a part (fields, position, rotation, ports) or several parts |
-| `mfeHtml` | 1133 | — | Marks a string that is ready markup (its pieces are escaped where it is built), for the HTML lint |
-| `mfeSec` | 1135 | — | A collapsible section of the property panel; its state is kept by the key between redraws (MFE.secs) |
-| `mfeRotHTML` | 1140 | — | The rotation controls (buttons ±90° about each axis and an angle) |
-| `mfeSideOne` | 1169 | — | The panel of one part: the name, the parameters, then the collapsed position, rotation and ports |
-| `mfeNodeHTML` | 1199 | — | The panel of the node (nothing selected): the composition and checks first; the template and the parameters of the node are collapsed |
-| `mfeSetField` | 1232 | — | Changes a field of a part from the property panel (one step); keeps the inlet end of a bar when its size changes; cuts the links torn |
-| `mfeSideBind` | 1254 | — | Wires the controls of the property panel |
-| `mfeRotate` | 1353 | — | Rotates the selection by deg degrees about the node axis a ('x', 'y', 'z'): one step |
-| `mfeCmd` | 1362 | э | A command of the command bar or of the panel by its name (shell 1) |
-| `mfeNodeList` | 1494 | — | Rewrites the names in the node list of the window (the type of a node changes with a template) |
-| `mfeFitCab` | 1504 | — | Chooses the cabinet by the bars of the node and puts it around them (the middle of the bars, the back on the wall) |
-| `mfFitFor` | 1512 | — | The cabinet chosen for the layout g (the record and the box), or null |
-| `mfModeBar` | 1516 | — | HTML of the «Конструктор / Схема» mode tabs of the collector tab (the common sub-tabs of the windows) |
-| `mfeToolbar` | 1522 | — | Marks the active command button and the toggles in the command bar |
-| `mfeCatalogHTML` | 1541 | — | The catalogue of the parts (left): the categories (the one used last is open), a filter by the text (name, article, manufacturer) and by th… |
-| `mfeMfrs` | 1572 | — | The manufacturers of the catalogue for the filter list: [name, …] (empty when there is only one) |
-| `mfeMenu` | 1578 | — | Opens or closes the menu «⋮» / «На лист»: items [[label, action, checked]] (null — a separator); the action is a command of mfeCmd or 'view… |
-| `mfeView` | 1616 | — | Sets a standard camera of the view by its name (front, side, top, iso, fit) |
-| `mfeRender` | 1638 | — | Draws the constructor of the node e into el: the mode tabs, one command bar (the rest in the menu «⋮»), the catalogue, the 3D view with the… |
-| `bus.on('libmodel')` | 1655 | — | → mfeOnModel |
-| `mfeCatBind` | 1758 | — | Wires the catalogue: the category headers (one open at a time, the last used stays open) and the buttons of the parts (insert command) |
-| `mfeInput` | 1793 | — | The pointer and keyboard of the view: the camera as in the main 3D (wheel — to the cursor, MMB / RMB — pan, Ctrl + LMB — orbit), a click wi… |
-| `mfeDocKey` | 1903 | — | The keys of the constructor from the whole page, not only from the canvas: while the 3D editor is open and the focus is not in a field (a b… |
-| `mfeKey` | 1913 | — | Keys of the view: a digit opens the numeric field when a command waits for a number; X / Y / Z lock the axis; R, Tab, Delete, Enter, Backsp… |
-| `mfeOpen3D` | 1971 | э | Opens the 3D constructor on the node id (the mode and the node of the collector tab); the caller opens the window (openMEP('coll')) (shell 1) |
-| `renderCollTab` | 1976 | э | The collector tab of the window: for the node being edited the scheme or the 3D constructor; a node of the old format is moved to parts whe… (shell 1) |
+| `mfeOnModel` | 95 | — | Rebuilds the open constructor when a model of the library arrives (the cabinet, the group, the splitter, the ends are drawn by their models) |
+| `MFE` | 108 | э | State of the constructor: the node id, the selection (part ids), the active command, the working plane, the snap step and the cursor data (shell 1) |
+| `pid` | 131 | — | The part id of a mesh address «id\|…» |
+| `mfeNode` | 133 | — | The node being edited (re-read by id: undo replaces the entities) |
+| `near` | 135 | — | True when two points are less than 1.5 mm apart |
+| `rnd1` | 137 | — | The value rounded to 0.1 |
+| `mfeMesh` | 142 | — | A GL mesh record (position / normal buffers, colour, opacity, box, address, name) of a mesh of the mesh builder |
+| `mfeFree` | 172 | — | Frees the GL buffers of a list of mesh records |
+| `mfeGhostMeshes` | 181 | — | Builds the meshes of a list of parts as a scratch node of the node e (for the ghost of a command): returns GL mesh records |
+| `mfePorts` | 197 | — | The ports of all the parts of the node with their state, for the picking and the overlay: [{ part, port, p, d, q, state }] |
+| `mfeBuild` | 219 | — | Rebuilds the meshes, the layout, the ports and the clashes of the node being edited |
+| `mfeDraw` | 264 | — | Draws the 3D view: the meshes (selected and hovered parts tinted, the clashing ones red), the wall, the grid, the ghost of the command; the… |
+| `mfeOverlay` | 329 | — | The 2D overlay over the view: ports (a free one — the colour of its system, a connected one — a green dot, a mismatch — red), the labels an… |
+| `mfeHint` | 449 | — | Sets the hint of the command line and the status of the view |
+| `mfeTool` | 509 | — | Starts a command (or ends the active one when tool is null) and shows its hint |
+| `mfeSelect` | 511 | э | Selects the parts ids (replacing the selection) and refreshes the panels (shell 1) |
+| `mfeRefresh` | 515 | — | Rebuilds everything after the node changed (an operation or an undo): re-reads the node, drops selected ids that are gone, redraws and refr… |
+| `mfeOp` | 526 | — | Runs an operation on the node as one undo step, shows its messages, rebuilds the view |
+| `mfeArm` | 541 | — | The kind the insert command is armed with and its default parameters (current system / thread of the last part) |
+| `mfeFreePart` | 545 | — | The frame of a new part placed free on the working plane: the default one turned by R (90° steps) about the normal of the plane |
+| `mfeClick` | 560 | — | A click on the view with the active command (or a plain selection when there is none) |
+| `mfePipeFinish` | 562 | — | Finishes the pipe: a part «pipe» by the points, joined to the ports at its ends (one step) |
+| `mfeTyped` | 566 | — | The number typed in the dynamic field: the length (along the direction of the cursor), or dx dy dz (three numbers separated by a space or «… |
+| `mfeDynOpen` | 568 | — | Opens the dynamic input with the first typed character when a command is waiting for a number |
+| `mf3Esc` | 601 | э | Closes what Esc closes first: the dynamic field, the command (phase), the selection; true when something was closed (for the keyboard handl… (shell 1) |
+| `mfeFields` | 628 | — | The parameter fields of a part for the property panel: [[label, html]] by its kind |
+| `mfeSide` | 783 | — | Fills the property panel for the selection: the node (nothing selected), a part (fields, position, rotation, ports) or several parts |
+| `mfeHtml` | 809 | — | Marks a string that is ready markup (its pieces are escaped where it is built), for the HTML lint |
+| `mfeSec` | 811 | — | A collapsible section of the property panel; its state is kept by the key between redraws (MFE.secs) |
+| `mfeRotHTML` | 816 | — | The rotation controls (buttons ±90° about each axis and an angle) |
+| `mfeSideOne` | 845 | — | The panel of one part: the name, the parameters, then the collapsed position, rotation and ports |
+| `mfeNodeHTML` | 875 | — | The panel of the node (nothing selected): the composition and checks first; the template and the parameters of the node are collapsed |
+| `mfeSetField` | 908 | — | Changes a field of a part from the property panel (one step); keeps the inlet end of a bar when its size changes; cuts the links torn |
+| `mfeSideBind` | 930 | — | Wires the controls of the property panel |
+| `mfeRotate` | 1029 | — | Rotates the selection by deg degrees about the node axis a ('x', 'y', 'z'): one step |
+| `mfeCmd` | 1038 | э | A command of the command bar or of the panel by its name (shell 1) |
+| `mfeNodeList` | 1170 | — | Rewrites the names in the node list of the window (the type of a node changes with a template) |
+| `mfeFitCab` | 1180 | — | Chooses the cabinet by the bars of the node and puts it around them (the middle of the bars, the back on the wall) |
+| `mfFitFor` | 1188 | — | The cabinet chosen for the layout g (the record and the box), or null |
+| `mfModeBar` | 1192 | — | HTML of the «Конструктор / Схема» mode tabs of the collector tab (the common sub-tabs of the windows) |
+| `mfeToolbar` | 1198 | — | Marks the active command button and the toggles in the command bar |
+| `mfeCatalogHTML` | 1217 | — | The catalogue of the parts (left): the categories (the one used last is open), a filter by the text (name, article, manufacturer) and by th… |
+| `mfeMfrs` | 1248 | — | The manufacturers of the catalogue for the filter list: [name, …] (empty when there is only one) |
+| `mfeMenu` | 1254 | — | Opens or closes the menu «⋮» / «На лист»: items [[label, action, checked]] (null — a separator); the action is a command of mfeCmd or 'view… |
+| `mfeView` | 1292 | — | Sets a standard camera of the view by its name (front, side, top, iso, fit) |
+| `mfeRender` | 1314 | — | Draws the constructor of the node e into el: the mode tabs, one command bar (the rest in the menu «⋮»), the catalogue, the 3D view with the… |
+| `bus.on('libmodel')` | 1331 | — | → mfeOnModel |
+| `mfeCatBind` | 1434 | — | Wires the catalogue: the category headers (one open at a time, the last used stays open) and the buttons of the parts (insert command) |
+| `mfeInput` | 1469 | — | The pointer and keyboard of the view: the camera as in the main 3D (wheel — to the cursor, MMB / RMB — pan, Ctrl + LMB — orbit), a click wi… |
+| `mfeDocKey` | 1550 | — | The keys of the constructor from the whole page, not only from the canvas: while the 3D editor is open and the focus is not in a field (a b… |
+| `mfeKey` | 1560 | — | Keys of the view: a digit opens the numeric field when a command waits for a number; X / Y / Z lock the axis; R, Tab, Delete, Enter, Backsp… |
+| `mfeOpen3D` | 1562 | э | Opens the 3D constructor on the node id (the mode and the node of the collector tab); the caller opens the window (openMEP('coll')) (shell 1) |
+| `renderCollTab` | 1567 | э | The collector tab of the window: for the node being edited the scheme or the 3D constructor; a node of the old format is moved to parts whe… (shell 1) |
 
 ### src/blocks/plumbing/manifold-iso.js (186 строк)
 
@@ -1128,7 +1148,7 @@ Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor
 | `initSanitaryLib` | 2187 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 | `bus.on('libmodel') в initSanitaryLib` | 2189 | — | a library model came from the network: only the items of that model are rebuilt (their 3D key includes the flag) |
 
-### src/blocks/plumbing/sewer-fit.js (1710 строк)
+### src/blocks/plumbing/sewer-fit.js (1766 строк)
 
 Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 1451; DN32 … DN110): the places where sewer pipes meet (couplings, reducers, elbo…
 
@@ -1197,28 +1217,29 @@ Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 14
 | `sfitClassify` | 806 | — | Classifies the meeting of legs (the unit directions from the point into each pipe) at the point c: returns the site { kind, c, legs, d, row… |
 | `sfitCornerCross` | 1026 | — | Corner cross of POLO-KAL NG at the meeting of four legs: a run (the collinear pair) and two branches at 87.5° / 90° to it and to each other |
 | `sfStubRows` | 1053 | — | Names of the elbow rows at the vertical stubs of the ends at the ports of fixtures (87.5° at the outlet) |
-| `sfitRows` | 1063 | в | Specification rows { key, name } of the sites the pipe owns (every fitting is counted once, by its owner) and of the elbows at the outlets |
-| `sfitKey` | 1071 | в | Key of the 3D / plan cache part: the sites that touch the pipe, their kinds and places |
-| `pkReady` | 1105 | — | Key of the readiness of the model files the pipe e may draw (sockets, elbows of its bends, clamps, plates, connecting clamps) and of its fi… |
-| `sfitChecks` | 1124 | в | Checks of a sewer pipe by its sites: [{ lvl, msg, p }] (every site is reported by its owner) |
-| `sfCutPoly` | 1147 | — | Cuts a polyline (3D points) by the arc-length ranges [[s0, s1]] to remove: returns the remaining polylines |
-| `sfNearS` | 1180 | — | Arc length of the point of the polyline nearest to c, with the distance to it |
-| `sfitCutPaths` | 1196 | в | The 3D paths of a sewer pipe cut at its fittings: the ends (sockets of the fittings) and the runs at the tees |
-| `sfCollar` | 1227 | — | A socket collar: the hub of a fitting at its end point a, the body goes toward the unit vector t |
-| `sfCurve` | 1236 | — | Quadratic curve through A, c, B: points |
-| `sfitCorners` | 1251 | — | Bends of the pipe e that are separate parts: the turns inside the pipe and the 87.5° elbows at the outlets of fixtures: [{ q (corner), u (i… |
-| `sfitDraw3` | 1272 | в | Draws the fittings owned by the pipe e into the mesh builder mb (fcol — the color of the fittings) |
-| `sfitDrawSite3` | 1297 | — | Draws one site |
-| `v3neg` | 1391 | — | The opposite 3D vector |
-| `sfitDrawSockets` | 1396 | в | Draws the sockets PKEM at the pieces of the pipe e (the models of the library; the pipe itself is the swept tube) |
-| `sfClampUp` | 1413 | — | The unit direction «up» of a clamp on the pipe at the point p with the direction u: up for a horizontal pipe, to the nearest wall for a ver… |
-| `sfitDrawClamps` | 1429 | в | Draws the clamps POLO-CLIP at the points CL of the pipe e (near(PATHS, c) gives the point of the 3D path and its direction) |
-| `sfitAsvJoints` | 1465 | — | The sockets of the pipe e that are joints (the places for the connecting clamps ASV): [{ c (the point on the axis of the pipe at the middle… |
-| `sfitDrawAsv` | 1505 | в | Draws the connecting clamps ASV on the socket joints of the pipe e (the property «защита от расстыковки») |
-| `sfitFixRows` | 1519 | в | The specification rows of the fixing of the pipe e in the series POLO-KAL NG: the clamps by the article (n — how many clamps the pipe has),… |
-| `sfitHasClip` | 1540 | в | Does the pipe e use the clamps of the series (a record for its DN): then the old row «Хомут с резиновым уплотнением» is not written |
-| `sfitDrawPlan` | 1545 | в | Draws the fittings owned by the pipe e on the plan as outlines (col — the color of the system, dark — the outline) |
-| `sfitPurchase` | 1674 | в | The purchase list of the sewer pipes: how many whole stock pipes of every length to buy when the cut pieces are taken from the offcuts of t… |
+| `sfitRows` | 1064 | в | Specification rows { key, name } of the sites the pipe owns (every fitting is counted once, by its owner) and of the elbows at the outlets |
+| `sfitKey` | 1072 | в | Key of the 3D / plan cache part: the sites that touch the pipe, their kinds and places |
+| `pkReady` | 1106 | — | Key of the readiness of the model files the pipe e may draw (sockets, elbows of its bends, clamps, plates, connecting clamps) and of its fi… |
+| `sfitChecks` | 1125 | в | Checks of a sewer pipe by its sites: [{ lvl, msg, p }] (every site is reported by its owner) |
+| `sfCutPoly` | 1148 | — | Cuts a polyline (3D points) by the arc-length ranges [[s0, s1]] to remove: returns the remaining polylines |
+| `sfNearS` | 1181 | — | Arc length of the point of the polyline nearest to c, with the distance to it |
+| `sfitCutPaths` | 1197 | в | The 3D paths of a sewer pipe cut at its fittings: the ends (sockets of the fittings) and the runs at the tees |
+| `sfCollar` | 1228 | — | A socket collar: the hub of a fitting at its end point a, the body goes toward the unit vector t |
+| `sfCurve` | 1237 | — | Quadratic curve through A, c, B: points |
+| `sfitCorners` | 1252 | — | Bends of the pipe e that are separate parts: the turns inside the pipe and the 87.5° elbows at the outlets of fixtures: [{ q (corner), u (i… |
+| `sfitAsmParts` | 1278 | в | The pipe e of the series POLO-KAL NG as separate parts for an assembly (plumbing/asm-sewer-mep.js: «open the auto route in the MEP mode»),… |
+| `sfitDraw3` | 1328 | в | Draws the fittings owned by the pipe e into the mesh builder mb (fcol — the color of the fittings) |
+| `sfitDrawSite3` | 1353 | — | Draws one site |
+| `v3neg` | 1447 | — | The opposite 3D vector |
+| `sfitDrawSockets` | 1452 | в | Draws the sockets PKEM at the pieces of the pipe e (the models of the library; the pipe itself is the swept tube) |
+| `sfClampUp` | 1469 | — | The unit direction «up» of a clamp on the pipe at the point p with the direction u: up for a horizontal pipe, to the nearest wall for a ver… |
+| `sfitDrawClamps` | 1485 | в | Draws the clamps POLO-CLIP at the points CL of the pipe e (near(PATHS, c) gives the point of the 3D path and its direction) |
+| `sfitAsvJoints` | 1521 | — | The sockets of the pipe e that are joints (the places for the connecting clamps ASV): [{ c (the point on the axis of the pipe at the middle… |
+| `sfitDrawAsv` | 1561 | в | Draws the connecting clamps ASV on the socket joints of the pipe e (the property «защита от расстыковки») |
+| `sfitFixRows` | 1575 | в | The specification rows of the fixing of the pipe e in the series POLO-KAL NG: the clamps by the article (n — how many clamps the pipe has),… |
+| `sfitHasClip` | 1596 | в | Does the pipe e use the clamps of the series (a record for its DN): then the old row «Хомут с резиновым уплотнением» is not written |
+| `sfitDrawPlan` | 1601 | в | Draws the fittings owned by the pipe e on the plan as outlines (col — the color of the system, dark — the outline) |
+| `sfitPurchase` | 1730 | в | The purchase list of the sewer pipes: how many whole stock pipes of every length to buy when the cut pieces are taken from the offcuts of t… |
 
 ### src/blocks/plumbing/sewer-gen.js (641 строк)
 

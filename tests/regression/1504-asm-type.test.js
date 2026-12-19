@@ -140,7 +140,10 @@ setTimeout(() => {
     near(b0.a[2], 150, 0.01, 'a body is in the coordinates of the level: z');
     near(b0.r, 25, 0.01, 'the radius of a pipe DN50');
     ok(asmClash(e).length === 0, 'the node does not intersect itself: ' + JSON.stringify(asmClash(e)));
-    const ch = asmChecks(e);
+    // the pipes of this node lie level: since the MEP mode (mep3) the series also remarks a slope under the least one — counted apart
+    const chAll = asmChecks(e);
+    const ch = chAll.filter(c => !/уклон/.test(c.msg));
+    ok(chAll.length - ch.length >= 1 && chAll.filter(c => /уклон/.test(c.msg)).every(c => c.sev === 'warn' && /меньше наименьшего/.test(c.msg)), 'level pipes: the slope is under the least one (a warning)');
     ok(ch.length === 3 && ch.every(c => c.sev === 'warn' && /открыт/.test(c.msg)), 'the only remarks are the three open ports: ' + JSON.stringify(ch.map(c => c.msg)));
     ok(JSON.stringify(X.checks(e)[0]) === JSON.stringify(['warn', ch[0].msg]), 'the hook checks');
     // an intentional intersection: a free pipe laid through the first pipe is caught

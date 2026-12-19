@@ -175,7 +175,7 @@ Library of manufacturer models (OBJ from SketchUp, baked by tools/models.js into
 | `libModelLoad` | 143 | — | Starts the load of a model (once); resolves with the decoded model or null |
 | `libModelWhen` | 189 | э | Promise of the decoded model: starts the load once (a model that is loading or loaded is not asked again); null for an unknown model or a f… (shell 2) |
 | `libModel` | 193 | э | The decoded model if it is ready, otherwise null (the load is started on the first call) (plumbing 17, furniture 3, heating 2, hvac 2, shell 2, assembly 1, building 1, electrical 1, network 1) |
-| `libModelReady` | 200 | э | True when the geometry of the model is loaded (cheap: no load is started) (plumbing 12, furniture 3, heating 2, hvac 2, assembly 1, building 1, electrical 1, shell 1) |
+| `libModelReady` | 200 | э | True when the geometry of the model is loaded (cheap: no load is started) (plumbing 13, furniture 3, heating 2, hvac 2, assembly 1, building 1, electrical 1, shell 1) |
 | `libModelPut` | 210 | э | Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror), col (#rrg… (plumbing 17, furniture 3, heating 2, hvac 2, assembly 1, building 1, electrical 1, network 1, shell 1) |
 | `libModelInject` | 236 | — | Test hook: puts a decoded model into the cache without a download |
 

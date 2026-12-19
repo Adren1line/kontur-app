@@ -24,7 +24,8 @@
     "heating",
     "hvac",
     "views",
-    "assembly"
+    "assembly",
+    "mep"
   ],
   "files": [
     "src/app/boot.js",
@@ -78,5 +79,5 @@
   },
   "emits": [],
   "listens": [],
-  "notes": "assembly — ядро сборки по портам (слой 2): тестовый интерфейс window.__kontur.asm в app/boot.js (mep2)."
+  "notes": "assembly — ядро сборки по портам (слой 2): тестовый интерфейс window.__kontur.asm в app/boot.js (mep2). mep — MEP-режим: initMepMode в app/boot.js, пункты «Открыть в MEP» / «Собрать отсюда» контекстного меню, тестовый интерфейс window.__kontur.mep (mep3)."
 }

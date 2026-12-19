@@ -39,7 +39,7 @@
 | `CAD` | `src/blocks/view2d/render.js` | drafting (1), io (1) |
 | `cadKeep` | `src/blocks/view2d/render.js` | drafting (1), electrical (1) |
 | `captionBox` | `src/blocks/view2d/render.js` | furniture (4), building (2), electrical (1), plumbing (1) |
-| `captionBoxRot` | `src/blocks/view2d/render.js` | finishes (2), electrical (1), plumbing (1) |
+| `captionBoxRot` | `src/blocks/view2d/render.js` | finishes (2), assembly (1), electrical (1), plumbing (1) |
 | `cur` | `src/blocks/view2d/render.js` | shell (4), view3d (2), commands (1), drafting (1) |
 | `devTag` | `src/blocks/view2d/render.js` | electrical (1) |
 | `devTagSpec` | `src/blocks/view2d/render.js` | electrical (1) |

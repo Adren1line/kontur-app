@@ -141,7 +141,8 @@
         kinds: e.parts.map(p => p.k).join(),
         links: e.links.length,
         rows,
-        checks: A.asmChecks(e).map(c => c.sev + ': ' + c.msg),
+        // the remarks about the slope of the level pipes (the checks of the series, mep3) are counted in test 1540
+        checks: A.asmChecks(e).filter(c => !/уклон/.test(c.msg)).map(c => c.sev + ': ' + c.msg),
         clash: A.asmClash(e).length,
         bodies: K.XT.asm.bodies(e).length,
         sum: A.asmSummary(e),

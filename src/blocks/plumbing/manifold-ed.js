@@ -12,6 +12,7 @@ import { $, TAU } from '../../core/env.js';
 import { clamp } from '../../core/geom.js';
 import { changed, pushUndo, redo, undo } from '../../core/history.js';
 import { MB, meshState } from '../../core/mesh.js';
+import { asmEdNums, asmEditor } from '../assembly/index.js';
 import { byId } from '../building/index.js';
 import { esc, fitPop, log } from '../uikit/index.js';
 import { smoothNormals } from '../view3d/index.js';
@@ -132,8 +133,6 @@ const pid = a => (a ? a.split('|')[0] : null);
 const mfeNode = () => (MFE.id != null ? byId(MFE.id) : null);
 /** True when two points are less than 1.5 mm apart. */
 const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 1.5;
-/** The value rounded to the step s (as is when s is 0). */
-const rnd = (v, s) => (s > 0 ? Math.round(v / s) * s : v);
 /** The value rounded to 0.1. */
 const rnd1 = v => Math.round(v * 10) / 10;
 const SYSN = Object.fromEntries(MF_LSYS());
@@ -432,97 +431,6 @@ function mfeOverlay() {
   }
 }
 
-/* ---- snaps and the working plane ---- */
-/** The point of the ray of the event on the working plane: the wall plane (parallel to the wall, y = y0) or the floor plane (z = z0); null when parallel. */
-function mfePlanePt(ev, ref) {
-  const e = mfeNode(),
-    c = mfCfg(e);
-  const { o, d } = mf3Ray(ev);
-  const wall = MFE.plane === 'wall';
-  const a = wall ? 1 : 2;
-  const v0 = ref ? ref[a] : wall ? c.dy : c.z;
-  if (Math.abs(d[a]) < 1e-4) return null;
-  const t = (v0 - o[a]) / d[a];
-  if (t < 0) return null;
-  const p = v3add(o, v3mul(d, t));
-  p[a] = v0;
-  return p;
-}
-/** The distance in pixels from the cursor of the event to the screen image of the point p. */
-const mfeSc = (ev, p) => {
-  const q = mf3Proj(p),
-    r = MF3.cv.getBoundingClientRect();
-  return q.ok ? Math.hypot(ev.clientX - r.left - q.x, ev.clientY - r.top - q.y) : 1e9;
-};
-/**
- * The port under the cursor (within 14 px, the nearest) or null: { part, port, p, d, state }. Ports that lie at the same point (within a pixel) are told apart
- * the same way every time: not the port of the part the command has already taken (connect), not the port of a selected part, then by the name.
- */
-function mfePortAt(ev) {
-  const cand = [];
-  for (const q of MFE.ports) {
-    if (q.state === 'closed') continue;
-    const d = mfeSc(ev, q.p);
-    if (d < 14) cand.push({ q, d });
-  }
-  if (!cand.length) return null;
-  const dmin = Math.min(...cand.map(x => x.d));
-  const T = MFE.tool;
-  const taken = T && T.a ? T.a.part : null;
-  const rank = q => (q.part === taken ? 2 : 0) + (MFE.sel.includes(q.part) ? 1 : 0);
-  const tie = cand.filter(x => x.d <= dmin + 1);
-  tie.sort((a, b) => rank(a.q) - rank(b.q) || (a.q.part + ':' + a.q.port < b.q.part + ':' + b.q.port ? -1 : 1));
-  return tie[0].q;
-}
-/**
- * The snap point under the cursor: { p, kind ('port' | 'center' | 'end' | 'plane'), ref }. Ports first, then the centres of the parts and the ends of the pipes,
- * else the point of the working plane (the step of the grid). ref — the plane point of the base (the plane passes through it).
- */
-function mfeSnap(ev, ref) {
-  const e = mfeNode();
-  if (!e) return null;
-  const c = mfCfg(e);
-  const q = mfePortAt(ev);
-  if (q) return { p: q.p, kind: 'port', ref: { part: q.part, port: q.port }, state: q.state };
-  let best = null,
-    bd = 12;
-  for (const pt of c.parts) {
-    const ps = mpPorts(pt);
-    const cn = ps.length > 1 ? [0, 1, 2].map(i => (ps[0].p[i] + ps[1].p[i]) / 2) : pt.p;
-    for (const [p, k] of [
-      [cn, 'center'],
-      [pt.p, 'end']
-    ]) {
-      const d = mfeSc(ev, p);
-      if (d < bd) {
-        bd = d;
-        best = { p, kind: k, part: pt.id };
-      }
-    }
-  }
-  if (best) return best;
-  let p = null;
-  if (MFE.lock && ref) {
-    const ax = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }[MFE.lock];
-    const t = mf3AxisT(ev, ref, ax);
-    if (t != null) p = v3add(ref, v3mul(ax, rnd(t, MFE.snap)));
-  } else {
-    p = mfePlanePt(ev, ref);
-    if (p) p = p.map((v, i) => ((MFE.plane === 'wall' ? i !== 1 : i !== 2) ? rnd(v, MFE.snap) : v));
-  }
-  return p ? { p, kind: 'plane' } : null;
-}
-/** The direction and the length of the move from the base to the point p: the dominant axis when the orthogonal mode is on; { p, d (unit), len }. */
-function mfeOrtho(base, p) {
-  let v = v3sub(p, base);
-  if (MFE.ortho && !MFE.lock) {
-    const k = [0, 1, 2].reduce((m, i) => (Math.abs(v[i]) > Math.abs(v[m]) ? i : m), 0);
-    v = v.map((x, i) => (i === k ? x : 0));
-  }
-  const len = Math.hypot(...v);
-  return { p: v3add(base, v), d: len > 1e-6 ? v3mul(v, 1 / len) : [1, 0, 0], len };
-}
-
 /* ---- commands ---- */
 const HINT = {
   none: 'Выберите деталь щелчком (Shift — добавить, двойной щелчок — всё связанное) или выберите деталь в каталоге слева, чтобы вставить её. Колесо — масштаб к курсору, СКМ — панорама, Ctrl + ЛКМ — орбита.',
@@ -543,29 +451,65 @@ function mfeHint(t) {
   const h = document.getElementById('mf3hint');
   if (h) h.textContent = t;
 }
+/**
+ * The adapter of the constructor for the common editor of an assembly (AsmEdView of blocks/assembly/asm-ed.js): the WebGL view of the window (mf3Ray, mf3Proj,
+ * mf3Pick), the operations of the node (mp*) and the panels of the window.
+ */
+const MFE_VIEW = {
+  cfg: () => {
+    const e = mfeNode();
+    return e ? mfCfg(e) : null;
+  },
+  ports: pt => mpPorts(pt),
+  part: (c, id) => mpPart(c, id),
+  ray: ev => mf3Ray(ev),
+  proj: p => mf3Proj(p),
+  rect: () => MF3.cv.getBoundingClientRect(),
+  axisT: (ev, ref, ax) => mf3AxisT(ev, ref, ax),
+  pick: ev => {
+    const h = mf3Pick(ev);
+    return (h && pid(h.addr)) || null;
+  },
+  plane: ref => {
+    const c = mfCfg(mfeNode());
+    const wall = MFE.plane === 'wall';
+    const a = wall ? 1 : 2;
+    return { a, v0: ref ? ref[a] : wall ? c.dy : c.z };
+  },
+  op: fn => mfeOp(fn),
+  draw: () => mfeDraw(),
+  refresh: () => mfeRefresh(),
+  side: () => mfeSide(),
+  toolbar: () => mfeToolbar(),
+  hint: t => mfeHint(t),
+  log: (m, bad) => log(m, bad),
+  hints: HINT,
+  ghost: parts => mfeGhostMeshes(mfeNode(), parts),
+  freeGhost: g => mfeFree(g && g.meshes),
+  insertAt: (c, kind, ref, tab, prm) => mpInsertAt(c, kind, ref, tab, prm),
+  freePart: (kind, prm, p) => mfeFreePart(kind, prm, p),
+  insertFree: (c, f) => mpInsertFree(c, f.k, f.p, f.r, f.prm, f.prm.sys),
+  move: (c, ids, d) => mpMove(c, ids, d),
+  copy: (c, ids, d) => mpCopy(c, ids, d),
+  connect: (c, a, b) => mpConnect(c, a, b),
+  disconnect: (c, ref) => mpDisconnect(c, ref),
+  addPipe: (c, pts, T, a, b) => mpAddPipe(c, pts, T.sys, T.d, a, b),
+  xf: (n, map) => mpXf(n, map),
+  group: (c, id) => mpGroup(c, id),
+  onSelect: sel => {
+    manifoldState.MFSEL = sel.length === 1 ? sel[0] : null;
+  },
+  cmd: name => mfeCmd(name),
+  rotKey: ev => mfeRotate('y', ev.shiftKey ? -90 : 90),
+  dynOpen: ch => mfeDynOpen(ch)
+};
+/** The common editor of an assembly over the state and the view of the constructor. */
+const MFED = asmEditor(MFE, MFE_VIEW);
 /** Starts a command (or ends the active one when tool is null) and shows its hint. */
-function mfeTool(tool) {
-  MFE.tool = tool;
-  MFE.lock = null;
-  mfeFree(MFE.ghost && MFE.ghost.meshes);
-  MFE.ghost = null;
-  MFE.cur = null;
-  const k = tool ? tool.k : 'none';
-  let h = HINT[k] || HINT.none;
-  if (tool && (k === 'move' || k === 'copy'))
-    h = tool.ph === 'to' ? HINT.moveT : tool.ph === 'base' ? HINT.moveB : HINT.move1;
-  if (tool && k === 'conn') h = HINT.conn;
-  mfeHint(h);
-  mfeToolbar();
-  mfeDraw();
-  mfeSide();
-}
+const mfeTool = tool => MFED.tool(tool);
 /** Selects the parts ids (replacing the selection) and refreshes the panels. */
 export function mfeSelect(ids) {
-  MFE.sel = ids.filter((v, i) => ids.indexOf(v) === i);
-  manifoldState.MFSEL = MFE.sel.length === 1 ? MFE.sel[0] : null;
-  mfeDraw();
-  mfeSide();
+  MFED.select(ids);
 }
 /** Rebuilds everything after the node changed (an operation or an undo): re-reads the node, drops selected ids that are gone, redraws and refreshes the panels. */
 function mfeRefresh() {
@@ -612,256 +556,14 @@ function mfeFreePart(kind, prm, p) {
   if (MFE.rot) pt.r = pt.r.map(v => mfRotP(v, [0, 0, 0], ax, (MFE.rot * Math.PI) / 2));
   return pt;
 }
-/** Hover / ghost update of the insert command: the part that would be placed at the cursor, drawn translucent. */
-function mfeGhostIns(ev) {
-  const T = MFE.tool,
-    e = mfeNode();
-  if (!e || !T || T.k !== 'ins') return;
-  const c = mfCfg(e);
-  const sn = mfeSnap(ev);
-  if (!sn) return;
-  MFE.cur = sn;
-  const tgt = sn.kind === 'port' && sn.state === 'free' ? sn.ref : null;
-  const key = JSON.stringify([T.kind, T.prm, MFE.tab, MFE.rot, MFE.plane, tgt, sn.p.map(v => Math.round(v))]);
-  if (MFE.ghost && MFE.ghost.key === key) return;
-  let part = null;
-  try {
-    if (tgt) {
-      const tp = mpPart(c, tgt.part);
-      const scratch = { parts: [JSON.parse(JSON.stringify(tp))], links: [] };
-      part = mpInsertAt(scratch, T.kind, tgt, MFE.tab, T.prm);
-      if (part) {
-        const mine = mpPorts(part).filter(q => !q.closed);
-        T.tabN = mine.length;
-      }
-    } else part = mfeFreePart(T.kind, T.prm, sn.p);
-  } catch (err) {
-    part = null;
-  }
-  mfeFree(MFE.ghost && MFE.ghost.meshes);
-  MFE.ghost = part ? { key, meshes: mfeGhostMeshes(e, [part]) } : null;
-}
-/** Applies the insert command at the point of the event. */
-function mfeInsertClick(ev) {
-  const T = MFE.tool;
-  const sn = mfeSnap(ev);
-  if (!sn) return;
-  const tgt = sn.kind === 'port' ? sn.ref : null;
-  if (tgt && sn.state !== 'free') {
-    log('Порт уже соединён: сначала разъедините его', true);
-    return;
-  }
-  let id = null;
-  mfeOp(c => {
-    let pt = tgt ? mpInsertAt(c, T.kind, tgt, MFE.tab, T.prm) : null;
-    if (!pt) {
-      const f = mfeFreePart(T.kind, T.prm, sn.p);
-      pt = mpInsertFree(c, T.kind, f.p, f.r, f.prm, f.prm.sys);
-    }
-    id = pt.id;
-  });
-  MFE.sel = id ? [id] : [];
-  MFE.ghost = null;
-  mfeRefresh();
-}
-/** The selected parts as they would stand after the move by d (clones), for the ghost of «Перенести» / «Копировать». */
-function mfeMovedParts(c, d) {
-  return MFE.sel.map(id => {
-    const n = JSON.parse(JSON.stringify(mpPart(c, id)));
-    mpXf(n, { pt: p => [p[0] + d[0], p[1] + d[1], p[2] + d[2]], vec: v => v });
-    return n;
-  });
-}
-/** Moves or copies the selection by d as one step (the number or the second point). */
-function mfeApplyMove(d) {
-  const T = MFE.tool;
-  if (Math.hypot(...d) < 0.01) return;
-  const ids = MFE.sel.slice();
-  if (T.k === 'copy') {
-    let nw = [];
-    mfeOp(c => {
-      nw = mpCopy(c, ids, d);
-    });
-    MFE.sel = nw;
-  } else mfeOp(c => mpMove(c, ids, d));
-  mfeRefresh();
-  if (T.k === 'copy') {
-    T.ph = 'to';
-    mfeTool(T);
-  } else mfeTool(null);
-}
 /** A click on the view with the active command (or a plain selection when there is none). */
-function mfeClick(ev) {
-  const T = MFE.tool,
-    e = mfeNode();
-  if (!e) return;
-  const c = mfCfg(e);
-  if (T && T.k === 'ins') return mfeInsertClick(ev);
-  if (T && (T.k === 'move' || T.k === 'copy')) {
-    if (T.ph === 'sel') {
-      const h = mf3Pick(ev);
-      if (h && pid(h.addr)) {
-        MFE.sel = [pid(h.addr)];
-        T.ph = 'base';
-        mfeTool(T);
-      }
-      return;
-    }
-    const sn = mfeSnap(ev, T.ph === 'to' ? T.base : null);
-    if (!sn) return;
-    if (T.ph === 'base') {
-      T.base = sn.p.slice();
-      T.ph = 'to';
-      mfeTool(T);
-      return;
-    }
-    const o = mfeOrtho(T.base, sn.p);
-    return mfeApplyMove(v3sub(sn.kind === 'plane' || MFE.ortho ? o.p : sn.p, T.base));
-  }
-  if (T && T.k === 'conn') {
-    const q = mfePortAt(ev);
-    if (!q) return;
-    if (!T.a) {
-      T.a = { part: q.part, port: q.port };
-      mfeHint(HINT.connB);
-      mfeDraw();
-      return;
-    }
-    if (q.state !== 'free') {
-      log('Порт второй детали занят: сначала разъедините его', true);
-      return;
-    }
-    const a = T.a;
-    T.a = null;
-    const res = { ok: false };
-    mfeOp(cc => {
-      Object.assign(res, mpConnect(cc, a, { part: q.part, port: q.port }));
-      return res.msgs;
-    });
-    if (!res.ok) log((res.msgs || []).join(' '), true);
-    else MFE.sel = [a.part];
-    mfeHint(HINT.conn);
-    mfeRefresh();
-    return;
-  }
-  if (T && T.k === 'disc') {
-    const q = mfePortAt(ev);
-    if (!q) return;
-    if (q.state === 'free') {
-      log('Порт и так свободен');
-      return;
-    }
-    mfeOp(cc => {
-      mpDisconnect(cc, { part: q.part, port: q.port });
-    });
-    return;
-  }
-  if (T && T.k === 'pipe') return mfePipeClick(ev);
-  // select
-  const h = mf3Pick(ev);
-  const id = h && pid(h.addr);
-  if (!id || !mpPart(c, id)) {
-    if (!ev.shiftKey) mfeSelect([]);
-    return;
-  }
-  if (ev.shiftKey) mfeSelect(MFE.sel.includes(id) ? MFE.sel.filter(x => x !== id) : MFE.sel.concat(id));
-  else mfeSelect([id]);
-}
-/** A click of the pipe command: a point (snapped to a port, a centre, an end or the plane), the runs are orthogonal. */
-function mfePipeClick(ev) {
-  const T = MFE.tool;
-  const last = T.pts[T.pts.length - 1];
-  const sn = mfeSnap(ev, last || null);
-  if (!sn) return;
-  let p = sn.p.slice();
-  if (last && sn.kind === 'plane') p = mfeOrtho(last, p).p;
-  const isPort = sn.kind === 'port' && sn.state === 'free';
-  if (!T.pts.length) {
-    T.pts.push(p);
-    if (isPort) T.a = sn.ref;
-    mfeHint(HINT.pipe);
-    return mfeDraw();
-  }
-  // a run to a port that is off the axes: legs by the axes (x, then y, then z)
-  const legs = mfeLegs(last, p);
-  for (const q of legs) if (Math.hypot(...v3sub(q, T.pts[T.pts.length - 1])) > 0.5) T.pts.push(q);
-  if (isPort) {
-    T.b = sn.ref;
-    return mfePipeFinish();
-  }
-  mfeDraw();
-}
-/** Orthogonal legs from a to b: x, then y, then z (the points after a). */
-function mfeLegs(a, b) {
-  const out = [],
-    cur = a.slice();
-  for (const k of [0, 1, 2])
-    if (Math.abs(b[k] - cur[k]) > 0.5) {
-      cur[k] = b[k];
-      out.push(cur.slice());
-    }
-  return out.length ? out : [b.slice()];
-}
+const mfeClick = ev => MFED.click(ev);
 /** Finishes the pipe: a part «pipe» by the points, joined to the ports at its ends (one step). */
-function mfePipeFinish() {
-  const T = MFE.tool;
-  if (!T || T.pts.length < 2) {
-    T.pts = [];
-    T.a = T.b = null;
-    mfeDraw();
-    return;
-  }
-  const pts = T.pts.map(p => p.slice()),
-    a = T.a,
-    b = T.b;
-  let id = null;
-  mfeOp(c => {
-    id = mpAddPipe(c, pts, T.sys, T.d, a, b).id;
-  });
-  T.pts = [];
-  T.a = T.b = null;
-  MFE.sel = id ? [id] : [];
-  mfeRefresh();
-}
-/**
- * The numbers of a typed text: the comma is the decimal separator («10,5» is 10.5), several numbers are separated by a space or «;» («10,5;0;0»).
- * Returns the numbers that parse.
- */
-function mfeParseNums(txt) {
-  return String(txt)
-    .split(/[\s;]+/)
-    .map(s => s.trim().replace(/,/g, '.').replace('·', '.'))
-    .filter(s => s !== '')
-    .map(s => (/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s) ? parseFloat(s) : NaN))
-    .filter(v => isFinite(v));
-}
+const mfePipeFinish = () => MFED.pipeFinish();
+/** The numbers of a typed text (the comma is the decimal separator, several numbers through a space or «;»): asmEdNums of the common editor. */
+const mfeParseNums = asmEdNums;
 /** The number typed in the dynamic field: the length (along the direction of the cursor), or dx dy dz (three numbers separated by a space or «;»). */
-function mfeTyped(txt) {
-  const T = MFE.tool;
-  const nums = mfeParseNums(txt);
-  if (!nums.length) return;
-  const cd = MFE.cur && T && (T.base || T.pts.length) ? v3sub(MFE.cur.p, T.base || T.pts[T.pts.length - 1]) : [1, 0, 0];
-  const dir = (() => {
-    const k = [0, 1, 2].reduce((m, i) => (Math.abs(cd[i]) > Math.abs(cd[m]) ? i : m), 0);
-    if (MFE.lock)
-      return { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }[MFE.lock].map(
-        v => v * (cd[{ x: 0, y: 1, z: 2 }[MFE.lock]] < 0 ? -1 : 1)
-      );
-    const u = [0, 0, 0];
-    u[k] = cd[k] < 0 ? -1 : 1;
-    return u;
-  })();
-  if (T && (T.k === 'move' || T.k === 'copy') && T.ph === 'to') {
-    const d = nums.length >= 3 ? nums.slice(0, 3) : v3mul(dir, nums[0]);
-    return mfeApplyMove(d);
-  }
-  if (T && T.k === 'pipe' && T.pts.length) {
-    const a = T.pts[T.pts.length - 1];
-    const p = nums.length >= 3 ? v3add(a, nums.slice(0, 3)) : v3add(a, v3mul(dir, nums[0]));
-    T.pts.push(p.map(rnd1));
-    mfeDraw();
-  }
-}
+const mfeTyped = txt => MFED.typed(txt);
 /** Opens the dynamic input with the first typed character when a command is waiting for a number. */
 function mfeDynOpen(ch) {
   const w = document.getElementById('mf3dynw'),
@@ -895,11 +597,6 @@ function mfeDynOpen(ch) {
     }, 150);
   };
 }
-/** True when a number can be typed now (a command waits for a length). */
-const mfeWantsNumber = () => {
-  const T = MFE.tool;
-  return !!T && (((T.k === 'move' || T.k === 'copy') && T.ph === 'to') || (T.k === 'pipe' && T.pts.length > 0));
-};
 /** Closes what Esc closes first: the dynamic field, the command (phase), the selection; true when something was closed (for the keyboard handler of the window). */
 export function mf3Esc() {
   const mn = document.querySelector('.mfx-menu');
@@ -915,28 +612,7 @@ export function mf3Esc() {
   }
   const dlg = document.getElementById('mepdlg');
   if (!dlg || dlg.hidden || MFMODE !== '3d' || !MF3.cv || !document.body.contains(MF3.cv)) return false;
-  const T = MFE.tool;
-  if (T) {
-    if ((T.k === 'move' || T.k === 'copy') && T.ph === 'to') {
-      T.ph = 'base';
-      T.base = null;
-      mfeTool(T);
-    } else if (T.k === 'pipe' && T.pts.length) {
-      T.pts = [];
-      T.a = T.b = null;
-      mfeDraw();
-    } else if (T.k === 'conn' && T.a) {
-      T.a = null;
-      mfeHint(HINT.conn);
-      mfeDraw();
-    } else mfeTool(null);
-    return true;
-  }
-  if (MFE.sel.length) {
-    mfeSelect([]);
-    return true;
-  }
-  return false;
+  return MFED.esc();
 }
 
 /* ---- panels ---- */
@@ -1826,36 +1502,7 @@ function mfeInput(cv) {
     if (drag && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) > 6) drag.click = false;
     if (!MF3.lines) return;
     const T = MFE.tool;
-    if (T && T.k === 'ins') mfeGhostIns(ev);
-    else if (T && (T.k === 'move' || T.k === 'copy') && T.ph !== 'sel') {
-      const sn = mfeSnap(ev, T.ph === 'to' ? T.base : null);
-      if (sn) {
-        if (T.ph === 'to') {
-          const o = mfeOrtho(T.base, sn.p);
-          sn.p = sn.kind === 'plane' || MFE.ortho ? o.p : sn.p;
-          const d = v3sub(sn.p, T.base);
-          const e = mfeNode();
-          const key = d.map(Math.round).join(',') + MFE.sel.join();
-          if (MFE.sel.length <= 6 && (!MFE.ghost || MFE.ghost.key !== key)) {
-            mfeFree(MFE.ghost && MFE.ghost.meshes);
-            MFE.ghost = { key, meshes: mfeGhostMeshes(e, mfeMovedParts(mfCfg(e), d)) };
-          }
-        }
-        MFE.cur = sn;
-      }
-    } else if (T && (T.k === 'pipe' || T.k === 'conn' || T.k === 'disc')) {
-      const sn = T.k === 'pipe' ? mfeSnap(ev, T.pts[T.pts.length - 1] || null) : null;
-      if (sn && T.pts.length && sn.kind === 'plane') sn.p = mfeOrtho(T.pts[T.pts.length - 1], sn.p).p;
-      MFE.cur = sn;
-    } else MFE.cur = null;
-    const q = mfePortAt(ev);
-    const h = q
-      ? { part: q.part, port: q.port }
-      : (() => {
-          const m = mf3Pick(ev);
-          return m && pid(m.addr) ? { part: pid(m.addr) } : null;
-        })();
-    MFE.hov = h;
+    const h = MFED.hover(ev);
     cv.style.cursor = h && !T ? 'pointer' : T ? 'crosshair' : 'default';
     mfeDraw();
   });
@@ -1910,63 +1557,7 @@ function mfeDocKey(ev) {
   mfeKey(ev);
 }
 /** Keys of the view: a digit opens the numeric field when a command waits for a number; X / Y / Z lock the axis; R, Tab, Delete, Enter, Backspace. */
-function mfeKey(ev) {
-  if (/INPUT|SELECT|TEXTAREA/.test((ev.target || {}).tagName || '')) return;
-  const T = MFE.tool;
-  const k = ev.key;
-  if (ev.ctrlKey || ev.metaKey) {
-    if (/^[zяZЯ]$/.test(k)) {
-      ev.preventDefault();
-      mfeCmd(ev.shiftKey ? 'redo' : 'undo');
-    } else if (/^[yнYН]$/.test(k)) {
-      ev.preventDefault();
-      mfeCmd('redo');
-    } else if (/^[aфAФ]$/.test(k)) {
-      ev.preventDefault();
-      mfeCmd('all');
-    }
-    return;
-  }
-  if (/^[0-9.,\-]$/.test(k) && mfeWantsNumber()) {
-    ev.preventDefault();
-    mfeDynOpen(k);
-    return;
-  }
-  if (T && T.k === 'ins') {
-    if (k === 'Tab') {
-      ev.preventDefault();
-      mfeCmd('tab');
-    } else if (/^[rRкК]$/.test(k)) mfeCmd('rot90');
-    return;
-  }
-  if (T && (T.k === 'move' || T.k === 'copy' || T.k === 'pipe') && /^[xXчЧyYнНzZяЯ]$/.test(k)) {
-    const m = { x: 'x', ч: 'x', y: 'y', н: 'y', z: 'z', я: 'z' }[k.toLowerCase()];
-    MFE.lock = MFE.lock === m ? null : m;
-    mfeHint(`${HINT[T.k === 'pipe' ? 'pipe' : 'moveT']} Ось: ${MFE.lock ? MFE.lock.toUpperCase() : 'по курсору'}.`);
-    return;
-  }
-  if (T && T.k === 'pipe') {
-    if (k === 'Enter') {
-      ev.preventDefault();
-      mfePipeFinish();
-    } else if (k === 'Backspace') {
-      ev.preventDefault();
-      T.pts.pop();
-      mfeDraw();
-    }
-    return;
-  }
-  if (k === 'Delete' || k === 'Backspace') {
-    // while a command is active the keys belong to it (Backspace edits a typed number), they do not delete the parts
-    if (MFE.sel.length && !T) {
-      ev.preventDefault();
-      mfeCmd('del');
-    }
-  } else if (/^[rRкК]$/.test(k) && MFE.sel.length) {
-    ev.preventDefault();
-    mfeRotate('y', ev.shiftKey ? -90 : 90);
-  }
-}
+const mfeKey = ev => MFED.key(ev);
 /** Opens the 3D constructor on the node id (the mode and the node of the collector tab); the caller opens the window (openMEP('coll')). */
 export function mfeOpen3D(id) {
   MFMODE = '3d';
@@ -2001,6 +1592,7 @@ export function renderCollTab(el) {
 void clamp;
 void v3dot;
 void mpLinkOf;
+void mfeParseNums;
 void pushUndo;
 void near;
 void mfeFitCab;

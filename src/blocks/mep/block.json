@@ -1,0 +1,35 @@
+{
+  "name": "mep",
+  "title": "MEP-режим",
+  "layer": "3b",
+  "depends": [
+    "kernel",
+    "geometry",
+    "model",
+    "uikit",
+    "commands",
+    "view3d",
+    "routing",
+    "building",
+    "assembly"
+  ],
+  "files": [
+    "src/blocks/mep/mepm-core.js",
+    "src/blocks/mep/mepm-ed.js",
+    "src/blocks/mep/mepm-mode.js",
+    "src/blocks/mep/mepm-ui.js",
+    "src/blocks/mep/mepm-view.js",
+    "src/blocks/mep/index.js"
+  ],
+  "owns": {
+    "types": [],
+    "doc": []
+  },
+  "emits": [
+    "mep:mode"
+  ],
+  "listens": [
+    "mep:open"
+  ],
+  "notes": "Среда MEP-режима (этап 2, проект work/mep/MEP-design.md): режим — состояние основной 3D-сцены, в документ не пишется. assembly — ядро сборки, общий редактор asmEditor, тип asm и варианты «авто / вручную»; view3d — сцена, хуки uiHooks.v3Look / v3Clip / v3Tap / v3Hover / v3Dbl; routing — порты приборов и стояков entPorts; building — byId, контур помещения roomAt; commands — команда МЕП. Дисциплины блок не импортирует: серия спрашивается у записи системы asmSys (палитра, семейство, поток, крепления, автотрасса)."
+}

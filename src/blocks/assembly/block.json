@@ -15,6 +15,7 @@
   ],
   "files": [
     "src/blocks/assembly/asm-core.js",
+    "src/blocks/assembly/asm-ed.js",
     "src/blocks/assembly/asm-lib.js",
     "src/blocks/assembly/asm-ops.js",
     "src/blocks/assembly/asm-ports.js",

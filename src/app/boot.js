@@ -199,6 +199,39 @@ import {
   writeIFCAsync
 } from '../blocks/io/index.js';
 import {
+  MEPC,
+  MEPED,
+  MEPM,
+  MEPV,
+  initMepMode,
+  mepmArm,
+  mepmAsm,
+  mepmCanOpen,
+  mepmCmd,
+  mepmEnter,
+  mepmExit,
+  mepmFromAuto,
+  mepmInsert,
+  mepmLineTool,
+  mepmPartInfo,
+  mepmPartLen,
+  mepmPartSlope,
+  mepmPartSwap,
+  mepmPartTurn,
+  mepmPorts,
+  mepmProjW,
+  mepmRefresh,
+  mepmRun,
+  mepmScope,
+  mepmSetSlope,
+  mepmShow,
+  mepmStartAt,
+  mepmSys,
+  mepmTurn,
+  mepmVariant,
+  mepmW
+} from '../blocks/mep/index.js';
+import {
   FIXK,
   MF3,
   MFE,
@@ -939,6 +972,41 @@ function xBoot() {
     flowFxParticles,
     flowFxToggle,
     flowFxTick,
+    // the MEP mode (blocks/mep): the state, the entry and the exit, the editor and its commands, the operations of the mode
+    mep: {
+      MEPM,
+      MEPED,
+      MEPC,
+      MEPV,
+      mepmEnter,
+      mepmExit,
+      mepmShow,
+      mepmScope,
+      mepmVariant,
+      mepmFromAuto,
+      mepmCmd,
+      mepmArm,
+      mepmLineTool,
+      mepmRefresh,
+      mepmAsm,
+      mepmSys,
+      mepmPorts,
+      mepmInsert,
+      mepmStartAt,
+      mepmSetSlope,
+      mepmTurn,
+      mepmRun,
+      mepmPartInfo,
+      mepmPartLen,
+      mepmPartSlope,
+      mepmPartSwap,
+      mepmPartTurn,
+      mepmProjW,
+      mepmW,
+      mepmCanOpen,
+      /** the depth of the undo stack (the tests count the undo steps of an action) */
+      MEPUNDO: () => documentState.undoS.length
+    },
     // the core of an assembly by ports (blocks/assembly): the systems, the element «asm», the operations and the variants «auto / manual»
     asm: {
       asmSys,
@@ -1008,6 +1076,7 @@ initPointer();
 initContextMenu();
 initMenubar();
 initKeyboard();
+initMepMode();
 initHeating();
 initLayerSwitch();
 initScreenHide();

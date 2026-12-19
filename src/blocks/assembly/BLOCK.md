@@ -15,75 +15,81 @@
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `asm` | — |
+| `asm` | mep 2 |
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/assembly/index.js` (61 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (12 из 73) используются только внутри блока.
+Точка входа блока — `src/blocks/assembly/index.js` (67 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (8 из 75) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
 | `asmAddPipe` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmClashBoxes` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
-| `asmConnect` | `src/blocks/assembly/asm-core.js` | plumbing (1), shell (1) |
-| `asmCopy` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
-| `asmDelete` | `src/blocks/assembly/asm-core.js` | plumbing (1), shell (1) |
-| `asmDisconnect` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
+| `asmConnect` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1), shell (1) |
+| `asmCopy` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1) |
+| `asmDelete` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1), shell (1) |
+| `asmDisconnect` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1) |
 | `asmDot` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmFixLinks` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmFreePorts` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
-| `asmGroup` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
+| `asmGroup` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1) |
 | `asmInsertAt` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
-| `asmInsertFree` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
+| `asmInsertFree` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1) |
 | `asmKey` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmLinked` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmLinkEnds` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
-| `asmLinkOf` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
+| `asmLinkOf` | `src/blocks/assembly/asm-core.js` | mep (2), plumbing (2) |
 | `asmMirror` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
-| `asmMove` | `src/blocks/assembly/asm-core.js` | plumbing (1), shell (1) |
-| `asmPart` | `src/blocks/assembly/asm-core.js` | plumbing (1), shell (1) |
+| `asmMove` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1), shell (1) |
+| `asmPart` | `src/blocks/assembly/asm-core.js` | mep (3), plumbing (2), shell (1) |
 | `asmPortPos` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmR3` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmR6` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
-| `asmRotate` | `src/blocks/assembly/asm-core.js` | plumbing (1), shell (1) |
+| `asmRotate` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1), shell (1) |
 | `asmSub` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
-| `asmXf` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
+| `asmTail` | `src/blocks/assembly/asm-core.js` | mep (1) |
+| `asmXf` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1) |
+| `asmEditor` | `src/blocks/assembly/asm-ed.js` | mep (1), plumbing (1) |
+| `asmEdNums` | `src/blocks/assembly/asm-ed.js` | plumbing (1) |
+| `asmLibAxes` | `src/blocks/assembly/asm-lib.js` | plumbing (1) |
+| `asmLibBuild` | `src/blocks/assembly/asm-lib.js` | plumbing (1) |
 | `asmLibKit` | `src/blocks/assembly/asm-lib.js` | plumbing (1) |
 | `asmLibLabel` | `src/blocks/assembly/asm-lib.js` | plumbing (1) |
-| `asmRecOf` | `src/blocks/assembly/asm-lib.js` | plumbing (1) |
-| `asmAim` | `src/blocks/assembly/asm-ops.js` | shell (1) |
-| `asmBranch` | `src/blocks/assembly/asm-ops.js` | shell (1) |
-| `asmChain` | `src/blocks/assembly/asm-ops.js` | shell (1) |
+| `asmLibReady` | `src/blocks/assembly/asm-lib.js` | plumbing (1) |
+| `asmRecOf` | `src/blocks/assembly/asm-lib.js` | mep (1), plumbing (1) |
+| `asmAim` | `src/blocks/assembly/asm-ops.js` | mep (1), shell (1) |
+| `asmBranch` | `src/blocks/assembly/asm-ops.js` | mep (1), shell (1) |
+| `asmChain` | `src/blocks/assembly/asm-ops.js` | mep (1), shell (1) |
 | `asmCutLens` | `src/blocks/assembly/asm-ops.js` | plumbing (1) |
-| `asmLine` | `src/blocks/assembly/asm-ops.js` | shell (1) |
-| `asmSetLen` | `src/blocks/assembly/asm-ops.js` | shell (1) |
-| `asmSwap` | `src/blocks/assembly/asm-ops.js` | shell (1) |
+| `asmLine` | `src/blocks/assembly/asm-ops.js` | mep (1), shell (1) |
+| `asmSetLen` | `src/blocks/assembly/asm-ops.js` | mep (1), shell (1) |
+| `asmSwap` | `src/blocks/assembly/asm-ops.js` | mep (1), shell (1) |
 | `asmJoint` | `src/blocks/assembly/asm-ports.js` | plumbing (2) |
-| `asmJointOf` | `src/blocks/assembly/asm-ports.js` | plumbing (1), shell (1) |
+| `asmJointOf` | `src/blocks/assembly/asm-ports.js` | plumbing (2), mep (1), shell (1) |
 | `asmJoints` | `src/blocks/assembly/asm-ports.js` | shell (1) |
-| `asmSys` | `src/blocks/assembly/asm-ports.js` | shell (1) |
+| `asmSys` | `src/blocks/assembly/asm-ports.js` | mep (2), shell (1) |
 | `asmSystem` | `src/blocks/assembly/asm-ports.js` | plumbing (2) |
 | `asmSystems` | `src/blocks/assembly/asm-ports.js` | shell (1) |
-| `asmAdd` | `src/blocks/assembly/asm-type.js` | shell (1) |
-| `asmBodies` | `src/blocks/assembly/asm-type.js` | shell (1) |
-| `asmChecks` | `src/blocks/assembly/asm-type.js` | shell (1) |
+| `asmAdd` | `src/blocks/assembly/asm-type.js` | mep (2), shell (1) |
+| `asmBodies` | `src/blocks/assembly/asm-type.js` | mep (1), shell (1) |
+| `asmChecks` | `src/blocks/assembly/asm-type.js` | mep (1), shell (1) |
 | `asmClash` | `src/blocks/assembly/asm-type.js` | shell (1) |
-| `asmDo` | `src/blocks/assembly/asm-type.js` | shell (1) |
+| `asmDo` | `src/blocks/assembly/asm-type.js` | mep (1), shell (1) |
 | `asmDock` | `src/blocks/assembly/asm-type.js` | shell (1) |
-| `asmDockNear` | `src/blocks/assembly/asm-type.js` | shell (1) |
-| `asmDocks` | `src/blocks/assembly/asm-type.js` | shell (1) |
-| `asmNew` | `src/blocks/assembly/asm-type.js` | shell (1) |
-| `asmPortsW` | `src/blocks/assembly/asm-type.js` | shell (1) |
+| `asmDockNear` | `src/blocks/assembly/asm-type.js` | mep (1), plumbing (1), shell (1) |
+| `asmDocks` | `src/blocks/assembly/asm-type.js` | mep (1), shell (1) |
+| `asmNew` | `src/blocks/assembly/asm-type.js` | mep (1), shell (1) |
+| `asmPortsW` | `src/blocks/assembly/asm-type.js` | mep (1), plumbing (1), shell (1) |
 | `asmSpecRows` | `src/blocks/assembly/asm-type.js` | shell (1) |
-| `asmSummary` | `src/blocks/assembly/asm-type.js` | shell (1) |
-| `asmUndock` | `src/blocks/assembly/asm-type.js` | shell (1) |
-| `asmW` | `src/blocks/assembly/asm-type.js` | shell (1) |
+| `asmSummary` | `src/blocks/assembly/asm-type.js` | mep (1), shell (1) |
+| `asmUndock` | `src/blocks/assembly/asm-type.js` | mep (1), shell (1) |
+| `asmW` | `src/blocks/assembly/asm-type.js` | mep (2), plumbing (1), shell (1) |
 | `asmAutoBlock` | `src/blocks/assembly/asm-variants.js` | plumbing (2) |
-| `asmVariantInfo` | `src/blocks/assembly/asm-variants.js` | shell (1) |
+| `asmVariantInfo` | `src/blocks/assembly/asm-variants.js` | mep (1), shell (1) |
 | `asmVariantKind` | `src/blocks/assembly/asm-variants.js` | plumbing (1) |
 | `asmVariantKinds` | `src/blocks/assembly/asm-variants.js` | shell (1) |
-| `asmVariantOf` | `src/blocks/assembly/asm-variants.js` | shell (1) |
-| `asmVariantSet` | `src/blocks/assembly/asm-variants.js` | shell (1) |
+| `asmVariantOf` | `src/blocks/assembly/asm-variants.js` | mep (1), shell (1) |
+| `asmVariantSet` | `src/blocks/assembly/asm-variants.js` | mep (1), shell (1) |
 
 ## Зависимости
 
@@ -92,13 +98,13 @@
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
 | geometry | 0 | 1 / 4 | ок |
-| kernel | 0 | 2 / 3 | ок |
-| model | 1 | 2 / 15 | ок |
+| kernel | 0 | 2 / 4 | ок |
+| model | 1 | 2 / 17 | ок |
 | catalog | 2 | 1 / 4 | ок |
 | checks | 2 | 1 / 1 | ок |
 | routing | 2 | 1 / 3 | ок |
 | uikit | 2 | 1 / 2 | ок |
-| view2d | 2 | 1 / 1 | ок |
+| view2d | 2 | 1 / 2 | ок |
 | view3d | 2 | 1 / 1 | ок |
 
 ## Нарушения границ
@@ -116,14 +122,15 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/assembly/asm-core.js` | 404 | The core of an assembly by ports: pure operations on a configuration c = { parts: [{ id, k, p, r, prm }], links: [{ a: { part, port }, b: { part, port } }] } (… |
+| `src/blocks/assembly/asm-ed.js` | 576 | The editor of an assembly without drawing: the logic of the interaction that the constructor of the collector node had (plumbing/manifold-ed.js) — the command… |
 | `src/blocks/assembly/asm-lib.js` | 229 | The kit of the parts that come from the library of models (blocks/catalog, model.json) — the common supplier of the kinds for the systems whose parts are manuf… |
 | `src/blocks/assembly/asm-ops.js` | 488 | The operations of the core of an assembly that the collector constructor did not have: the chain (insert and go on from the free port of the new part), the bra… |
 | `src/blocks/assembly/asm-ports.js` | 100 | The port of an assembly part, the registry of the joint rules and the registry of the systems |
-| `src/blocks/assembly/asm-type.js` | 593 | The element type «asm» — an assembly: parts and the links between their ports inside one element of the level (the format of a collector node of version 2): {… |
-| `src/blocks/assembly/asm-variants.js` | 103 | The variants «auto / manual» of a system (decision of the owner, 2026-12-18): the project keeps both the auto route of a system (the elements a generator lays:… |
-| `src/blocks/assembly/index.js` | 55 | Публичный API блока assembly; генерируется tools/imports.js — не править вручную |
+| `src/blocks/assembly/asm-type.js` | 681 | The element type «asm» — an assembly: parts and the links between their ports inside one element of the level (the format of a collector node of version 2): {… |
+| `src/blocks/assembly/asm-variants.js` | 113 | The variants «auto / manual» of a system (decision of the owner, 2026-12-18): the project keeps both the auto route of a system (the elements a generator lays:… |
+| `src/blocks/assembly/index.js` | 57 | Публичный API блока assembly; генерируется tools/imports.js — не править вручную |
 
-Итого: 7 модулей, 1972 строк.
+Итого: 8 модулей, 2648 строк.
 <!-- auto:end -->
 
 ## Назначение

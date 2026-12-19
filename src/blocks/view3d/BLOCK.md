@@ -37,7 +37,7 @@
 
 | Имя | Модуль | Используют |
 |---|---|---|
-| `applySel3D` | `src/blocks/view3d/build.js` | views (3), drafting (1), view2d (1) |
+| `applySel3D` | `src/blocks/view3d/build.js` | views (3), drafting (1), mep (1), view2d (1) |
 | `boxesGroup` | `src/blocks/view3d/build.js` | building (1) |
 | `build3` | `src/blocks/view3d/build.js` | shell (3), views (2), building (1) |
 | `buildDev3` | `src/blocks/view3d/build.js` | electrical (1) |
@@ -47,17 +47,17 @@
 | `buildWin3` | `src/blocks/view3d/build.js` | building (1) |
 | `buildWire3` | `src/blocks/view3d/build.js` | electrical (1) |
 | `camTo` | `src/blocks/view3d/build.js` | shell (2), io (1) |
-| `disposeObj` | `src/blocks/view3d/build.js` | shell (3), views (2), building (1) |
+| `disposeObj` | `src/blocks/view3d/build.js` | shell (3), views (2), building (1), mep (1) |
 | `hide3Pause` | `src/blocks/view3d/build.js` | views (1) |
 | `hide3Resume` | `src/blocks/view3d/build.js` | views (1) |
-| `hit3` | `src/blocks/view3d/build.js` | commands (1) |
+| `hit3` | `src/blocks/view3d/build.js` | commands (1), mep (1) |
 | `initBuild` | `src/blocks/view3d/build.js` | shell (1) |
 | `key3` | `src/blocks/view3d/build.js` | building (1), view2d (1), views (1) |
 | `s3Stat` | `src/blocks/view3d/build.js` | shell (1) |
-| `setView` | `src/blocks/view3d/build.js` | shell (3), commands (1), drafting (1), electrical (1), hvac (1), network (1), spec (1), views (1) |
+| `setView` | `src/blocks/view3d/build.js` | shell (3), commands (1), drafting (1), electrical (1), hvac (1), mep (1), network (1), spec (1), views (1) |
 | `setXray3` | `src/blocks/view3d/build.js` | furniture (1), views (1) |
 | `sweepProfile` | `src/blocks/view3d/build.js` | finishes (2) |
-| `sync3D` | `src/blocks/view3d/build.js` | shell (4), views (3), building (1), drafting (1), plumbing (1) |
+| `sync3D` | `src/blocks/view3d/build.js` | shell (4), views (3), building (1), drafting (1), mep (1), plumbing (1) |
 | `sync3DBusy` | `src/blocks/view3d/build.js` | shell (1) |
 | `sync3DSoon` | `src/blocks/view3d/build.js` | shell (1) |
 | `wirePlain3` | `src/blocks/view3d/build.js` | electrical (1) |
@@ -82,11 +82,11 @@
 | `glSweep` | `src/blocks/view3d/gl-pool.js` | shell (1) |
 | `glTouch` | `src/blocks/view3d/gl-pool.js` | views (3), shell (1) |
 | `hoverFxSet` | `src/blocks/view3d/hover-fx.js` | views (2) |
-| `applyClip` | `src/blocks/view3d/network-view.js` | drafting (1), views (1) |
+| `applyClip` | `src/blocks/view3d/network-view.js` | drafting (1), mep (1), views (1) |
 | `isNetEnt` | `src/blocks/view3d/network-view.js` | building (1), view2d (1) |
 | `netShown` | `src/blocks/view3d/network-view.js` | view2d (2) |
 | `networkViewState` | `src/blocks/view3d/network-view.js` | checks (1), shell (1) |
-| `setNV` | `src/blocks/view3d/network-view.js` | shell (3), views (1) |
+| `setNV` | `src/blocks/view3d/network-view.js` | shell (3), mep (1), views (1) |
 | `xHatch` | `src/blocks/view3d/network-view.js` | view2d (1) |
 | `xRenderOverlay` | `src/blocks/view3d/network-view.js` | view2d (1) |
 | `clear3pick` | `src/blocks/view3d/placing.js` | commands (1) |
@@ -104,12 +104,12 @@
 | `lazyPart` | `src/blocks/view3d/scene.js` | electrical (1) |
 | `lodOk` | `src/blocks/view3d/scene.js` | furniture (1) |
 | `matFor` | `src/blocks/view3d/scene.js` | building (2) |
-| `meshGroup` | `src/blocks/view3d/scene.js` | building (16), electrical (8), furniture (6), hvac (6), finishes (5), network (2), plumbing (2), shell (2), assembly (1), commands (1), heating (1), routing (1), views (1) |
-| `req3` | `src/blocks/view3d/scene.js` | shell (3), views (3), commands (1), furniture (1) |
-| `sceneState` | `src/blocks/view3d/scene.js` | shell (6), views (2), commands (1), drafting (1), electrical (1), hvac (1), network (1), view2d (1) |
+| `meshGroup` | `src/blocks/view3d/scene.js` | building (16), electrical (8), furniture (6), hvac (6), finishes (5), network (2), plumbing (2), shell (2), assembly (1), commands (1), heating (1), mep (1), routing (1), views (1) |
+| `req3` | `src/blocks/view3d/scene.js` | mep (3), shell (3), views (3), commands (1), furniture (1) |
+| `sceneState` | `src/blocks/view3d/scene.js` | shell (6), views (2), commands (1), drafting (1), electrical (1), hvac (1), mep (1), network (1), view2d (1) |
 | `setCamView` | `src/blocks/view3d/scene.js` | views (1) |
 | `smoothNormals` | `src/blocks/view3d/scene.js` | furniture (1), plumbing (1) |
-| `V3` | `src/blocks/view3d/scene.js` | shell (6), views (6), building (3), commands (2), drafting (1), furniture (1) |
+| `V3` | `src/blocks/view3d/scene.js` | shell (6), views (6), mep (4), building (3), commands (2), drafting (1), furniture (1) |
 | `vertGroups` | `src/blocks/view3d/scene.js` | view2d (1) |
 | `capFillRule` | `src/blocks/view3d/section-caps.js` | views (2) |
 | `cull3Stat` | `src/blocks/view3d/section-caps.js` | shell (1) |
@@ -123,7 +123,7 @@
 |---|---|---|---|
 | geometry | 0 | 7 / 19 | ок |
 | kernel | 0 | 8 / 15 | ок |
-| model | 1 | 8 / 46 | ок |
+| model | 1 | 8 / 47 | ок |
 | catalog | 2 | 2 / 4 | мимо depends |
 | checks | 2 | 1 / 3 | мимо depends |
 | commands | 2 | 4 / 15 | мимо depends |
@@ -160,20 +160,20 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/view3d/batch.js` | 390 | Static merge of small meshes for the main 3D view (lod2): many small objects of the same material in one area are drawn as ONE mesh, so that a villa costs hund… |
-| `src/blocks/view3d/build.js` | 1374 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
+| `src/blocks/view3d/build.js` | 1382 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
 | `src/blocks/view3d/cutaway.js` | 385 | 3D cutaway (walls between camera and view centre drop to a low stub; columns and beams across the cut are clipped and capped, a beam wholly above the cut is hi… |
 | `src/blocks/view3d/flow-fx.js` | 880 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
 | `src/blocks/view3d/gl-pool.js` | 195 | Registry of the WebGL renderers of the page |
 | `src/blocks/view3d/hover-fx.js` | 69 | Подсветка объекта «под прицелом» (перекрестие AR): материал объекта заменяется светящимся, поверх контура рисуются рёбра без проверки глубины |
 | `src/blocks/view3d/index.js` | 67 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
-| `src/blocks/view3d/network-view.js` | 169 | Network view: highlight engineering networks, x-ray other elements, clipping |
+| `src/blocks/view3d/network-view.js` | 172 | Network view: highlight engineering networks, x-ray other elements, clipping |
 | `src/blocks/view3d/placing.js` | 365 | Drawing and placing in 3D: points from surfaces or the work plane |
 | `src/blocks/view3d/quality.js` | 61 | 3D surface quality: automatic by camera distance or fixed |
-| `src/blocks/view3d/scene.js` | 968 | three.js scene, materials, mesh groups, 3D view state |
+| `src/blocks/view3d/scene.js` | 972 | three.js scene, materials, mesh groups, 3D view state |
 | `src/blocks/view3d/section-caps.js` | 674 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
 | `src/blocks/view3d/surface.js` | 283 | Materials of the surfaces with a texture: procedural pictures drawn on a canvas (no files, cached by key, light), the finish (matt / semi-matt / gloss — roughn… |
 
-Итого: 13 модулей, 5880 строк.
+Итого: 13 модулей, 5895 строк.
 <!-- auto:end -->
 
 ## Инварианты

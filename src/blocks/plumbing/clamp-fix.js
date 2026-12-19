@@ -196,6 +196,22 @@ export function clampSurface(p, u, d, o) {
   };
 }
 
+/**
+ * The distance from the point p = [x, y, z] of the level along the unit direction dir to the surface a clamp set by hand is fixed to: the first wall face
+ * along the horizontal part of dir, or the underside of the slab when dir looks up (|dz| over 0.7). Returns { t, kind: 'wall' | 'ceil' } or
+ * { t: Infinity, kind: 'far' } when nothing is met.
+ */
+export function clampRay(p, dir) {
+  if (dir[2] > 0.7) {
+    const sb = slabUnderside(p[0], p[1]);
+    return sb > p[2] ? { t: (sb - p[2]) / dir[2], kind: 'ceil' } : { t: Infinity, kind: 'far' };
+  }
+  const l = Math.hypot(dir[0], dir[1]);
+  if (l < 0.3) return { t: Infinity, kind: 'far' };
+  const t = wallRayHit(p[0], p[1], dir[0] / l, dir[1] / l, walls());
+  return t < Infinity ? { t: t / l, kind: 'wall' } : { t: Infinity, kind: 'far' };
+}
+
 /* ---- the rods ---- */
 /** Allowance of a rod over the distance socket → surface, mm: into the nut socket of the clamp 15 and into the anchor 25 (common practice, no source of a maker). */
 const ROD_ALLOW = 40;

@@ -58,7 +58,7 @@ Picking and selection on the plan, grips, box selection
 | `strokePrims` | 137 | э | (drafting 4, building 1) |
 | `seg` | 160 | э | (building 6, drafting 2, electrical 2, plumbing 2, commands 1, views 1) |
 | `captionBox` | 172 | э | Screen box {x0,y0,x1,y1} (px) of a caption drawn with fillText at the screen point s: the measured width of the text in the font (CSS strin… (furniture 4, building 2, electrical 1, plumbing 1) |
-| `captionBoxRot` | 194 | э | Screen box of a caption drawn after `translate(s)` + `rotate(rot)` (the text of a wire, a pipe, a curtain rod, a moulding): the bounding bo… (finishes 2, electrical 1, plumbing 1) |
+| `captionBoxRot` | 194 | э | Screen box of a caption drawn after `translate(s)` + `rotate(rot)` (the text of a wire, a pipe, a curtain rod, a moulding): the bounding bo… (finishes 2, assembly 1, electrical 1, plumbing 1) |
 | `textWBox` | 233 | э | Screen box of the label drawn by drawTextW (the same arguments): the notes, sections and dimensions keep their text through it (drafting 2) |
 | `drawTextW` | 245 | э | Draws a label in world units; f — font { font, wt, ital } (by default the font of the dimension style: the labels of notes, sections and an… (drafting 3, views 1) |
 | `drawOpening` | 268 | э | (building 1, commands 1) |

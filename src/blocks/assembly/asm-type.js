@@ -11,6 +11,7 @@
  * ext — the dockings with the ports of other elements (fixtures, risers, other assemblies) by the id of the element and the name of the port (entPorts of the
  * routing block), not by coordinates: a docking whose port has gone away is reported by the checks.
  */
+import { bus } from '../../core/bus.js';
 import { S, ensureLayer, view, visible } from '../../core/document.js';
 import { TAU, ctx } from '../../core/env.js';
 import { P, dist, segPt } from '../../core/geom.js';
@@ -20,7 +21,7 @@ import { TN, XT } from '../../core/xt.js';
 import { checkRule } from '../checks/index.js';
 import { entPortAt, entPorts, portHooks } from '../routing/index.js';
 import { esc, xGroups } from '../uikit/index.js';
-import { w2s } from '../view2d/index.js';
+import { captionBoxRot, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { asmFreePorts, asmKey, asmLinkEnds, asmLinked, asmPart } from './asm-core.js';
 import { asmLibAxes, asmLibBuild, asmLibLabel, asmLibReady } from './asm-lib.js';
@@ -398,6 +399,8 @@ export function asmChecks(e) {
         part: d.x.part
       });
   }
+  // the checks of the series (the slope and the direction of the sockets of a gravity sewer …)
+  if (Y.checks) for (const c of Y.checks(e)) out.push(c);
   for (const c of asmClash(e)) out.push({ sev: 'bad', msg: c.msg, part: c.a });
   for (const c of asmClashOthers(e)) out.push({ sev: 'bad', msg: c.msg, part: c.part });
   return out;
@@ -412,10 +415,12 @@ checkRule('assembly', {
 });
 
 /* ---- the composition ---- */
-/** The composition of an assembly in short: { parts, pipes, fits, len (mm of pipes), ds (the diameters), free (open ports), docks }. */
+/** The composition of an assembly in short: { parts, pipes, fits, fixes (fasteners), len (mm of pipes), ds (the diameters), free (open ports), docks }. */
 export function asmSummary(e) {
   const kit = asmKitOf(e);
   const ps = e.parts || [];
+  const Y = asmSysOf(e);
+  const fixes = Y && Y.isFix ? ps.filter(p => Y.isFix(p)).length : 0;
   const pipes = ps.filter(p => p.prm.len != null);
   const ds = new Set();
   for (const pt of ps) for (const q of kit.ports(pt)) if (q.pd) ds.add(q.pd);
@@ -423,7 +428,8 @@ export function asmSummary(e) {
   return {
     parts: ps.length,
     pipes: pipes.length,
-    fits: ps.length - pipes.length,
+    fits: ps.length - pipes.length - fixes,
+    fixes,
     len: pipes.reduce((s, p) => s + (+p.prm.len || 0), 0),
     ds: [...ds].sort((a, b) => a - b),
     free: asmFreePorts(kit, e).filter(x => !docked.has(asmKey(x.pt.id, x.q.id))).length,
@@ -441,6 +447,10 @@ export function asmSpecRows(e) {
     for (const r of rows)
       out.push({ sec: r.sec || sec, key: r.key, name: r.name, u: r.u || 'шт', q: r.q == null ? 1 : r.q });
   }
+  // the rows counted over the whole assembly (the rods of the fasteners are cut together)
+  if (Y.specMore)
+    for (const r of Y.specMore(e))
+      out.push({ sec: r.sec || sec, key: r.key, name: r.name, u: r.u || 'шт', q: r.q == null ? 1 : r.q });
   return out;
 }
 
@@ -451,6 +461,32 @@ function asmPlanSegs(e) {
       b = P(s.b[0], s.b[1]);
     return { a, b, d: s.d, sock: s.sock, vert: dist(a, b) < 1, part: s.part };
   });
+}
+
+/** The font of the captions of an assembly on the plan. */
+const ASM_CAP_FONT = '10px "IBM Plex Mono", monospace';
+/**
+ * The captions of the pipes of an assembly on the plan (Ø and what the system adds: the slope of a sewer piece): [{ t, s (the screen point), rot }] — over
+ * the middle of every straight piece that is long enough on the screen. XT.asm.draw draws them and XT.asm.labelBox measures them by the same descriptors.
+ */
+function asmCaptions(e) {
+  const Y = asmSysOf(e),
+    out = [];
+  if (!Y || !(view.k > 0.09)) return out;
+  const W = asmW(e);
+  for (const pt of e.parts || []) {
+    if (pt.prm.len == null) continue;
+    const a3 = W.pt(pt.p),
+      b3 = W.pt([0, 1, 2].map(i => pt.p[i] + pt.r[2][i] * pt.prm.len));
+    const a = w2s(P(a3[0], a3[1])),
+      b = w2s(P(b3[0], b3[1]));
+    const t = Y.caption ? Y.caption(pt) : `Ø${pt.prm.d}`;
+    if (!t || Math.hypot(b.x - a.x, b.y - a.y) < t.length * 6.4 + 16) continue;
+    let rot = Math.atan2(b.y - a.y, b.x - a.x);
+    if (rot > Math.PI / 2 + 1e-6 || rot < -Math.PI / 2 - 1e-6) rot += Math.PI;
+    out.push({ t, s: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, rot, dy: -Math.max(4, (pt.prm.d / 2) * view.k + 3) });
+  }
+  return out;
 }
 
 XT.asm = {
@@ -513,6 +549,46 @@ XT.asm = {
       ctx.lineTo(b.x, b.y);
       ctx.stroke();
     }
+    if (!ghost && k > 0.07) {
+      // the symbols of the fittings (a ring at the centre of a fitting) and of the fasteners (a cross on the pipe)
+      const W = asmW(e);
+      ctx.lineWidth = 1.2;
+      ctx.fillStyle = '#fff';
+      const seen = new Set();
+      for (const s of asmPlanSegs(e)) {
+        const pt = asmPart(e, s.part);
+        if (!pt || pt.prm.len != null || seen.has(s.part)) continue;
+        seen.add(s.part);
+        const c = w2s(s.b);
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, Math.max(2.6, Math.min(5, (s.d / 3) * k)), 0, TAU);
+        ctx.fill();
+        ctx.stroke();
+      }
+      for (const pt of e.parts || []) {
+        if (!pt.prm.host) continue;
+        const w = W.pt(pt.p),
+          c = w2s(P(w[0], w[1]));
+        ctx.beginPath();
+        ctx.moveTo(c.x - 4, c.y - 4);
+        ctx.lineTo(c.x + 4, c.y + 4);
+        ctx.moveTo(c.x - 4, c.y + 4);
+        ctx.lineTo(c.x + 4, c.y - 4);
+        ctx.stroke();
+      }
+      // the captions: Ø and the slope
+      ctx.fillStyle = color;
+      ctx.font = ASM_CAP_FONT;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      for (const c of asmCaptions(e)) {
+        ctx.save();
+        ctx.translate(c.s.x, c.s.y);
+        ctx.rotate(c.rot);
+        ctx.fillText(c.t, 0, c.dy);
+        ctx.restore();
+      }
+    }
     if (!ghost && (o.sel || o.hover || k > 0.12)) {
       ctx.fillStyle = (Y && Y.col && Y.col.port) || color;
       for (const q of asmPortsW(e)) {
@@ -541,6 +617,10 @@ XT.asm = {
     }
     return meshGroup(mb.meshes(), { edges: true });
   },
+  /** The screen boxes of the captions of the pipes on the plan (the callouts of other types keep off them). */
+  labelBox: e => asmCaptions(e).map(c => captionBoxRot(c.t, c.s, ASM_CAP_FONT, c.rot, 'center', 'bottom', c.dy)),
+  /** IFC export: an assembly of pipes and fittings goes as a pipe segment (the parts are not exported one by one). */
+  ifc: () => ['IFCPIPESEGMENT', 'NOTDEFINED', null],
   /** The bodies of the assembly for the intersection checks (see asmBodies). */
   bodies: e => asmBodies(e),
   /** The checks of the assembly for its panel and the check rule «assembly» (see asmChecks). */
@@ -556,32 +636,40 @@ XT.asm = {
       (M.pipes ? ` (${(M.len / 1000).toFixed(2).replace('.', ',')} м)` : '') +
       `, фитингов ${M.fits}` +
       (M.ds.length ? ` · Ø ${M.ds.join(', ')}` : '');
-    return xGroups(e, [
-      [
-        'Сборка',
-        'asm',
+    const mep = `<div class="btnrow"><button class="btn pri" data-xa="mep" title="Открыть сборку в MEP-режиме: выбор и настройка каждой детали · МЕП">Открыть в MEP</button></div>`;
+    return (
+      mep +
+      xGroups(e, [
         [
-          ['Название', 'name', 't'],
-          ['Система', esc(Y ? Y.n : e.sys), 'r'],
-          ['Состав', esc(comp), 'r'],
-          ['Открытых портов', String(M.free), 'r'],
-          ['Стыковок', String(M.docks), 'r'],
+          'Сборка',
+          'asm',
           [
-            'Замечаний',
-            ch.length ? esc(String(ch.length) + ': ' + ch[0].msg + (ch.length > 1 ? ' …' : '')) : 'нет',
-            'r'
+            ['Название', 'name', 't'],
+            ['Система', esc(Y ? Y.n : e.sys), 'r'],
+            ['Состав', esc(comp), 'r'],
+            ['Открытых портов', String(M.free), 'r'],
+            ['Стыковок', String(M.docks), 'r'],
+            [
+              'Замечаний',
+              ch.length ? esc(String(ch.length) + ': ' + ch[0].msg + (ch.length > 1 ? ' …' : '')) : 'нет',
+              'r'
+            ]
+          ]
+        ],
+        [
+          'Положение',
+          'asmpos',
+          [
+            ['Отметка начала, мм', 'z', 'n'],
+            ['Поворот, °', 'rotd', 'n']
           ]
         ]
-      ],
-      [
-        'Положение',
-        'asmpos',
-        [
-          ['Отметка начала, мм', 'z', 'n'],
-          ['Поворот, °', 'rotd', 'n']
-        ]
-      ]
-    ]);
+      ])
+    );
+  },
+  /** The button «Открыть в MEP» of the panel: the MEP mode (blocks/mep) listens to the event. */
+  action(e, a) {
+    if (a === 'mep') bus.emit('mep:open', { asm: e.id });
   },
   spec(e, put) {
     for (const r of asmSpecRows(e))

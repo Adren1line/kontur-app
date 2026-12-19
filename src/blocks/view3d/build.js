@@ -1028,7 +1028,10 @@ export function applySel3D() {
     const sel = S.sel.has(id);
     const en = byId(id) || (o.lv != null && S.x.lv && o.lv !== S.x.lv.cur ? lvEntById(o.lv, id) : null);
     const Ld = en && layerOf(en);
-    if (en && scrHidden(en)) {
+    // the look a mode asks for (the MEP mode, blocks/mep): 'hide', 'ghost', 'solid' (not dimmed by the network view) or a material of its own
+    const look = en && uiHooks.v3Look ? uiHooks.v3Look(en) : null;
+    const lookMat = look && look.isMaterial ? look : null;
+    if (en && (scrHidden(en) || look === 'hide')) {
       o.obj.visible = false;
       o.hid3 = true;
     } else if (o.hid3) {
@@ -1036,10 +1039,13 @@ export function applySel3D() {
       unhid = true;
     }
     const gh =
-      (NV.on && !o.net) ||
-      !!(Ld && Ld.dim) ||
-      !!(en && scrDimmed(en)) ||
-      !!(uiHooks.flowFxDims && uiHooks.flowFxDims(id));
+      look === 'solid' || lookMat
+        ? false
+        : (NV.on && !o.net) ||
+          look === 'ghost' ||
+          !!(Ld && Ld.dim) ||
+          !!(en && scrDimmed(en)) ||
+          !!(uiHooks.flowFxDims && uiHooks.flowFxDims(id));
     // a line of the path on show: a flat body in the colour of the system, the core of the glow (the selected one is lighter)
     const pathLine = uiHooks.flowFxBody ? uiHooks.flowFxBody(id, sel) : null;
     const ph = en && uiHooks.phaseMat3 ? uiHooks.phaseMat3(en) : null;
@@ -1058,10 +1064,12 @@ export function applySel3D() {
               ? m.userData.base.userData.selMat
               : ph
                 ? ph
-                : gh
-                  ? ghostMat()
-                  : m.userData.base;
-      if (m.userData.edge) m.visible = (V3.edges || xr) && !gh && !pathLine && lodOk(m);
+                : lookMat
+                  ? lookMat
+                  : gh
+                    ? ghostMat()
+                    : m.userData.base;
+      if (m.userData.edge) m.visible = (V3.edges || xr) && !gh && !lookMat && !pathLine && lodOk(m);
       else if (m.isMesh && m.userData.hw) m.visible = V3.hw !== false && lodOk(m);
     });
   }

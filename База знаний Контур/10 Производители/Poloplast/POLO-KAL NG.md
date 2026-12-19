@@ -2,7 +2,7 @@
 source: https://www.poloplast.com/fileadmin/downloads/downloads_gesamt/Gebaudeentwasserung_POLO-KAL/poloplast-technical-manual-building-drainage-en-int-2026-06.pdf ; https://www.poloplast.com/fileadmin/downloads/downloads_gesamt/Gebaudeentwasserung_POLO-KAL/Leistungsprofil_POLO-KAL_NG_FR_A4_240409_LAY.pdf ; https://www.poloplast.com/fileadmin/downloads/downloads_gesamt/Gebaudeentwasserung_POLO-KAL/Sortimentsliste_03-2024_DE_HT_.pdf ; https://www.poloplast.com/en-at/products/building-drainage/polo-kal-ng.html
 retrieved: 2026-11-30
 program: Контур
-used_by: plumbing/sewer-fit (модели POLO-KAL NG)
+used_by: plumbing/sewer-fit (модели POLO-KAL NG), plumbing/asm-sewer-mep (MEP-режим: шаг ручных креплений)
 version: Technical manual Building drainage, int. 2026-06 (poloplast-technical-manual-building-drainage-en-int-2026-06); Sortimentsliste 03-2024 (DE); Leistungsprofil POLO-KAL NG 2024-04-09 (FR)
 ---
 

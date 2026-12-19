@@ -12,8 +12,9 @@
 | 10 | (встроена) | src/blocks/view2d/render.js:2559 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:525 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
-| 40 | (встроена) | src/blocks/view3d/build.js:1374 | view3d |
+| 40 | (встроена) | src/blocks/view3d/build.js:1382 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
+| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:364) | src/blocks/mep/mepm-mode.js:370 | mep |
 
 ## guardChange
 
@@ -44,6 +45,7 @@
 | 50 (по умолчанию) | (встроена) | src/blocks/building/slabs/wall-cap.js:302 | null |
 | 50 (по умолчанию) | (встроена) | src/blocks/view2d/viewport.js:165 | view2d |
 | 50 (по умолчанию) | (встроена) | src/blocks/views/sheet-win.js:164 | views |
+| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:364) | src/blocks/mep/mepm-mode.js:371 | mep |
 
 ## docDefaults
 
@@ -102,6 +104,7 @@
 | `uiHooks.lastWt` | lastWt (src/blocks/building/walls/wall-current.js:28) | src/blocks/building/walls/wall-current.js:64 | building | model 1 |
 | `uiHooks.layerChip` | renderLayerChip (src/ui/layout.js:43) | src/ui/layout.js:63 | shell | shell 1 |
 | `uiHooks.log` | log (src/blocks/uikit/messages.js:11) | src/ui/command-line.js:281 | shell | model 1, view2d 1, view3d 1 |
+| `uiHooks.mepOn` | (встроена) | src/blocks/mep/mepm-mode.js:274 | mep | assembly 1 |
 | `uiHooks.mkPline` | mkPline (src/blocks/drafting/polyline.js:166) | src/blocks/drafting/polyline.js:290 | drafting | building 2 |
 | `uiHooks.onChanged` | (встроена) | src/blocks/electrical/dev-host.js:127 | electrical | model 1, shell 1 |
 | `uiHooks.openArNotes` | openArNotes (src/blocks/views/ar/ar-notes.js:298) | src/blocks/views/ar/ar-notes.js:425 | views | shell 1 |
@@ -120,7 +123,7 @@
 | `uiHooks.picFromFile` | picFromFile (src/blocks/views/sheet-pic.js:128) | src/blocks/views/sheet-pic.js:201 | views | finishes 1 |
 | `uiHooks.picGet` | picGet (src/blocks/views/pic-store.js:31) | src/blocks/views/pic-store.js:36 | views | view3d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:1003 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:1071 | shell | mep 1, shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:88 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -144,7 +147,12 @@
 | `uiHooks.tabConflict` | (встроена) | src/ui/recovery-ui.js:72 | shell | model 1 |
 | `uiHooks.textStyles` | openTextStyles (src/ui/text-styles-dialog.js:180) | src/ui/text-styles-dialog.js:264 | shell | shell 1 |
 | `uiHooks.tz` | (встроена) | src/blocks/furniture/tz-sheet.js:649 | furniture | building 2 |
+| `uiHooks.v3Clip` | (встроена) | src/blocks/mep/mepm-mode.js:262 | mep | view3d 1 |
+| `uiHooks.v3Dbl` | (встроена) | src/blocks/mep/mepm-mode.js:314 | mep | view3d 1 |
+| `uiHooks.v3Hover` | (встроена) | src/blocks/mep/mepm-mode.js:299 | mep | view3d 1 |
 | `uiHooks.v3Init` | (встроена) | src/blocks/views/viewcube3d.js:52 | views | view3d 1 |
+| `uiHooks.v3Look` | (встроена) | src/blocks/mep/mepm-mode.js:249 | mep | view3d 1 |
+| `uiHooks.v3Tap` | (встроена) | src/blocks/mep/mepm-mode.js:278 | mep | view3d 1 |
 | `uiHooks.validateSoon` | (встроена) | src/blocks/checks/validation.js:112 | checks | view3d 1 |
 | `uiHooks.vaultLocked` | (встроена) | src/agent/panel.js:282 | agent | shell 1 |
 | `uiHooks.viewToSheet` | (встроена) | src/blocks/views/sheet-ui.js:1154 | views | drafting 1, views 1 |
@@ -191,7 +199,9 @@
 
 | Событие | Излучают | Слушают |
 |---|---|---|
-| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/electrical/panel.js:923; src/blocks/furniture/mini3d.js:540; src/blocks/plumbing/manifold-ed.js:1655 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
+| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/electrical/panel.js:923; src/blocks/furniture/mini3d.js:540; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
+| `mep:mode` | src/blocks/mep/mepm-mode.js:153; src/blocks/mep/mepm-mode.js:184 | src/blocks/mep/mepm-mode.js:393 |
+| `mep:open` | src/blocks/assembly/asm-type.js:672 | src/blocks/mep/mepm-mode.js:372 |
 | `model:ents-changed` | src/core/history.js:420 | — |
 
 ## specSection
@@ -273,7 +283,7 @@
 | 76 | `struct-clash` |  | src/blocks/building/checks-building.js:243 | building |
 | 77 | `sound-socket` |  | src/blocks/building/sound-checks.js:19 | building |
 | 78 | `hvac-clash` | да | src/blocks/hvac/checks-hvac.js:17 | hvac |
-| 79 | `assembly` |  | src/blocks/assembly/asm-type.js:405 | assembly |
+| 79 | `assembly` |  | src/blocks/assembly/asm-type.js:408 | assembly |
 | 79 | `sound-ceil` |  | src/blocks/building/sound-checks.js:38 | building |
 | 80 | `hatches` |  | src/blocks/building/checks-building.js:244 | building |
 | 81 | `sound-pipe-wall` |  | src/blocks/plumbing/checks-plumbing.js:439 | plumbing |
@@ -318,8 +328,8 @@
 | `build3` | 50 | да | 3D model (usually MB → meshGroup) |
 | `fields` | 35 | да | simple fields for the generic properties table |
 | `onSet` | 35 | да | called after a form field changed (derived values, normalisation); `old` — the value of the field before the change |
-| `action` | 24 | да | buttons with data-xa="action" in the panel |
-| `labelBox` | 16 | да | the screen box(es) of the caption the element draws on the plan (px; the same text, font and point as the draw, via view2d captionBox); nul… |
+| `action` | 25 | да | buttons with data-xa="action" in the panel |
+| `labelBox` | 17 | да | the screen box(es) of the caption the element draws on the plan (px; the same text, font and point as the draw, via view2d captionBox); nul… |
 | `net` | 15 | да | engineering network for the network view ('el', 'water', …) |
 | `specThumb` | 15 | да | miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of th… |
 | `inside` | 13 | да | point-in-element test for window/crossing selection |
@@ -328,10 +338,10 @@
 | `mirror` | 10 | да | called after map when the element is mirrored (f = reflection, th = mirror angle): fixes what a plain map cannot (a wall swaps its ends) |
 | `k3own` | 9 | да | k3 returns the whole key (the key is JSON(k3)); otherwise the key is JSON([e, k3(e)]) |
 | `cut` | 8 | да | plan outline ({x,y}) the element cuts out of the finish of the level: 'floor' — the layout of the floor covering, 'ceil' — ceilings (a rail… |
+| `ifc` | 7 | да | IFC export: [class, predefined type, property set] |
 | `parts3` | 7 | да | exploded / "parts" model for the object dialog and views |
 | `bind` | 6 | да | binds the controls of the panel after it was rendered (buttons, selects of its own) |
 | `hosted` | 6 | да | lives on a host element (e.host): moved/copied/deleted with it |
-| `ifc` | 6 | да | IFC export: [class, predefined type, property set] |
 | `name` | 6 | да | name of the element in the «Выбрано» line of the properties panel (default: TN[type]) |
 | `floorFin` | 5 | да | the element has the property «Чистовой пол под элементом» (`e.finUnder`, true / false; `def` is the value of an element that has none): the… |
 | `ifcSolids` | 5 | да | IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline… |

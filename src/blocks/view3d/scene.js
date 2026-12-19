@@ -741,6 +741,8 @@ export function init3D() {
     down = { x: e.clientX, y: e.clientY, b: e.button };
   });
   r.domElement.addEventListener('pointermove', e => {
+    // a mode that takes the pointer of the 3D window itself (the MEP mode, blocks/mep)
+    if (uiHooks.v3Hover && !(e.buttons & 1) && uiHooks.v3Hover(e)) return;
     if (commandsState.cmd && commandsState.cmd.pick3 && commandsState.cmd.preview3 && !(e.buttons & 1)) {
       try {
         commandsState.cmd.preview3(commandsState.cmd.pick3(e));
@@ -761,6 +763,7 @@ export function init3D() {
   r.domElement.addEventListener('pointerup', e => {
     if (!down || down.b !== 0 || tc.dragging) return;
     if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) return;
+    if (uiHooks.v3Tap && uiHooks.v3Tap(e)) return;
     if (wantsPoint() && !(commandsState.cmd && commandsState.cmd.pick3)) {
       try {
         gen3Click(e);
@@ -776,6 +779,7 @@ export function init3D() {
     showCtx(e.clientX, e.clientY, cur.r ? cur.r.p : null);
   });
   r.domElement.addEventListener('dblclick', e => {
+    if (uiHooks.v3Dbl && uiHooks.v3Dbl(e)) return;
     if (camLocked()) return;
     const hit = hit3(e);
     if (hit) {

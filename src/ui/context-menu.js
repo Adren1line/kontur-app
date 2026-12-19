@@ -6,6 +6,7 @@
 import { WALL_PRESETS, WLOC, byId, presetLabel } from '../blocks/building/index.js';
 import { CMDS, commandsState, endCmd, eraseSel, lastCmd, selEnts, wantsPoint } from '../blocks/commands/index.js';
 import { canRemoveVertex, edgeIsArc, gripEdge, gripVertex, hasArcEdges } from '../blocks/drafting/index.js';
+import { mepmCanOpen } from '../blocks/mep/index.js';
 import { snapPipes } from '../blocks/plumbing/index.js';
 import { esc, log } from '../blocks/uikit/index.js';
 import { dirty, renderState, selChanged } from '../blocks/view2d/index.js';
@@ -230,6 +231,8 @@ export function showCtx(x, y, at) {
       B('scr:zoomsel', 'Показать выделенное', '');
       B('scr:hidesel', 'Скрыть выделенное', '');
       B('scr:hideoth', 'Скрыть всё, кроме выделенного', '');
+      if (n === 1 && mepmCanOpen(selEnts()[0]))
+        B('mepopen', mepmCanOpen(selEnts()[0]) === 'asm' ? 'Открыть в MEP' : 'Собрать отсюда (MEP)', 'МЕП');
       B('similar', 'Выбрать подобные', '');
       if (n === 1) B('props', 'Параметры объекта…', '');
       B('del', 'Удалить', 'Del');

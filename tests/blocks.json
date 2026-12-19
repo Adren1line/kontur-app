@@ -2695,5 +2695,39 @@
     "building",
     "views",
     "shell"
+  ],
+  "1540-mep-core-sewer.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1541-mep-variants-auto.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1542-asm-editor-common.test.js": [
+    "assembly"
+  ],
+  "1560-mep-mode-browser.test.js": [
+    "mep",
+    "assembly",
+    "plumbing",
+    "view3d"
+  ],
+  "1561-mep-phone-view-browser.test.js": [
+    "mep",
+    "assembly",
+    "view3d"
+  ],
+  "1543-mep-auto-open.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1544-mep-outlet-dir.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
   ]
 }

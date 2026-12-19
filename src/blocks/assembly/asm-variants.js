@@ -11,9 +11,9 @@
  * The key of a variant is the system as the generators know it ('k' — sewer, 'water' …). Which elements are the auto route of a key is told by the
  * discipline (asmVariantKind); the manual ones are the assemblies whose system record names the key in `var`.
  */
-import { S } from '../../core/document.js';
+import { S, uiHooks } from '../../core/document.js';
 import { changed, pushUndo } from '../../core/history.js';
-import { entsPush, entsSet, selSet } from '../../core/model-api.js';
+import { entsPush, entsSet, newId, selSet } from '../../core/model-api.js';
 import { asmSys } from './asm-ports.js';
 
 /** The kinds of variants: key → { n, auto }. */
@@ -71,21 +71,28 @@ export function asmVariantInfo(key) {
 /**
  * Makes the variant which ('auto' | 'man') of the key active on the current level, by one undo step: the elements of the variant that was active leave the
  * document and are kept aside, the kept elements of the other come back (with their ids). A manual variant may be switched on before anything is assembled.
+ * o.make() — builds the elements of the new variant from the active one while it is still in the document (they are added in the same undo step).
  * @returns {{ok:boolean, on:string, out:number, back:number, same?:boolean, msg?:string}} out — how many elements were put aside, back — how many came back
  */
-export function asmVariantSet(key, which) {
+export function asmVariantSet(key, which, o = {}) {
   if (!ASM_VARS.has(key)) return { ok: false, on: 'auto', out: 0, back: 0, msg: `У системы «${key}» нет вариантов` };
   if (which !== 'auto' && which !== 'man')
     return { ok: false, on: asmVariantOf(key), out: 0, back: 0, msg: 'Вариант: auto или man' };
   const cur = asmVariantOf(key);
   if (cur === which) return { ok: true, on: cur, out: 0, back: 0, same: true };
   pushUndo();
+  // the elements of the new variant made from the active one (the auto route opened in the MEP mode becomes an assembly) join the document in the same step
+  const made = o.make ? o.make() || [] : [];
   const r = asmVarRec(key, true);
   const out = S.ents.filter(e => asmVarHas(key, cur, e));
   const gone = new Set(out.map(e => e.id));
   const back = r.off || [];
   entsSet(S.ents.filter(e => !gone.has(e.id)));
   if (back.length) entsPush(...back);
+  for (const e of made) {
+    if (e.id == null) e.id = newId();
+    entsPush(e);
+  }
   r.off = out;
   r.on = which;
   selSet([...S.sel].filter(id => !gone.has(id)));
@@ -97,6 +104,9 @@ export function asmVariantSet(key, which) {
  * assembled by hand and the generator does nothing.
  */
 export function asmAutoBlock(key) {
+  // the MEP mode (blocks/mep) is a manual one: no generator runs while it is on
+  const mep = uiHooks.mepOn ? uiHooks.mepOn() : '';
+  if (mep) return mep;
   if (asmVariantOf(key) !== 'man') return '';
   const K = ASM_VARS.get(key);
   return `${K ? K.n : 'Система'}: активен ручной вариант (сборка) — автотрасса не строится. Переключите вариант на автоматический, чтобы развести заново`;

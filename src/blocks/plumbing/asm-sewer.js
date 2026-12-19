@@ -8,8 +8,37 @@
  * (sewer-fit.js), so the rows add up. The variants «auto / manual» of the sewer and of the water supply are registered here too: the auto route of a system
  * is the pipes its generator has laid (gen: 'sewer' / 'water').
  */
-import { asmJoint, asmLibKit, asmLibLabel, asmRecOf, asmSystem, asmVariantKind } from '../assembly/index.js';
+import { S } from '../../core/document.js';
+import {
+  asmJoint,
+  asmLibBuild,
+  asmLibKit,
+  asmLibLabel,
+  asmLibReady,
+  asmRecOf,
+  asmSystem,
+  asmVariantKind
+} from '../assembly/index.js';
 import { libModelsOf } from '../catalog/index.js';
+import {
+  pkmAxes,
+  pkmCaption,
+  pkmChecks,
+  pkmClampAt,
+  pkmClampBuild,
+  pkmClampOffer,
+  pkmClampReady,
+  pkmClampSpec,
+  pkmClampTurn,
+  pkmClampWall,
+  pkmFlow,
+  pkmFromAuto,
+  pkmIsClamp,
+  pkmRodRows,
+  pkmSettle,
+  pkmSlopeMin,
+  pkmXPort
+} from './asm-sewer-mep.js';
 import { PSYS } from './pipes.js';
 import { pkFind, pkRow, pkSockRec, sfitCols, sfitCutName, sfitLens, sfitPipeName } from './sewer-fit.js';
 
@@ -27,7 +56,12 @@ const pkaStock = d => sfitLens(pkaPipe(d), []).filter(x => pkFind('pipe', mt => 
 const pkaReducer = (a, b) =>
   pkFind('reducer', mt => (mt.dn.a === a && mt.dn.b === b) || (mt.dn.a === b && mt.dn.b === a)) || null;
 /** The kit of the series: the library parts in the medium «k». */
-const PKA_KIT = asmLibKit({ med: 'k', name: pt => (pt.k === 'run' ? `Труба DN${pt.prm.d}` : asmLibLabel(pt)) });
+const PKA_LIB = asmLibKit({
+  med: 'k',
+  name: pt => (pt.k === 'run' ? `Труба DN${pt.prm.d}` : pkmIsClamp(pt) ? `Хомут DN${pt.prm.d}` : asmLibLabel(pt))
+});
+/** The kit with the fasteners set by hand (asm-sewer-mep.js): a clamp is a part without ports. */
+const PKA_KIT = { ...PKA_LIB, ports: pt => (pkmIsClamp(pt) ? [] : PKA_LIB.ports(pt)) };
 
 // a plain end goes into a socket of the same DN; of another DN — through a reducer of the series when it has one
 asmJoint({
@@ -69,7 +103,51 @@ asmJoint({
 });
 
 asmSystem(PKA_SYS, {
+  id: PKA_SYS,
   n: 'Канализация POLO-KAL NG',
+  /** The short name of the series for the palette of the MEP mode. */
+  ser: 'Poloplast POLO-KAL NG',
+  /** The families of the palette in its order: [meta.fit, the name]. */
+  fams: [
+    ['pipe', 'Трубы PKEM'],
+    ['elbow', 'Отводы PKB'],
+    ['tee', 'Тройники PKEA'],
+    ['tee45p', 'Тройники параллельные PKPA'],
+    ['cross', 'Крестовины'],
+    ['reducer', 'Переходы PKR / PKRK'],
+    ['coupling', 'Муфты PKD'],
+    ['rev', 'Ревизии'],
+    ['cap', 'Заглушки PKM'],
+    ['cond', 'Конденсатосборники'],
+    ['comp', 'Длинный раструб']
+  ],
+  /** The 3D of a part: a fastener — the clamp of the library with its rod, the rest — the library part. */
+  build: (pt, mb, o) => (pkmIsClamp(pt) ? pkmClampBuild(pt, mb, o) : asmLibBuild(PKA_KIT, pt, mb, o)),
+  axes: pt => pkmAxes(PKA_KIT, pt),
+  bodies: pt => pkmAxes(PKA_KIT, pt).map(x => ({ a: x.a, b: x.b, r: x.d / 2 })),
+  ready: pt => (pkmIsClamp(pt) ? pkmClampReady(pt) : asmLibReady(pt)),
+  /** The caption of a piece on the plan: Ø and the slope of a horizontal piece. */
+  caption: pkmCaption,
+  flow: pkmFlow,
+  slopeMin: pkmSlopeMin,
+  checks: e => pkmChecks(PKA_KIT, e),
+  xport: pkmXPort,
+  /** The fasteners set by hand (the MEP mode): a clamp at a point of a pipe, its turn, its point on the wall, the offer by the step of the manual. */
+  clips: [
+    ['m8', 'POLO-CLIP M8'],
+    ['m10', 'POLO-CLIP M10'],
+    ['hs', 'POLO-CLIP HS шумопоглощающий (DN90, DN110)']
+  ],
+  clampAt: (e, host, at, o) => pkmClampAt(PKA_KIT, e, host, at, o),
+  clampTurn: pkmClampTurn,
+  clampWall: pkmClampWall,
+  clampOffer: (e, o) => pkmClampOffer(PKA_KIT, e, o),
+  isFix: pkmIsClamp,
+  settle: pkmSettle,
+  specMore: pkmRodRows,
+  /** The auto route of the level (the pipes the generator has laid) as the parts of the new assembly a. */
+  autoEnts: () => S.ents.filter(e => e.type === 'pipe' && e.gen === 'sewer'),
+  fromAuto: (a, pipes) => pkmFromAuto(PKA_KIT, a, pipes),
   kit: PKA_KIT,
   layer: 'Канализация',
   sec: 'Канализация',
@@ -114,6 +192,7 @@ asmSystem(PKA_SYS, {
   },
   /** The specification rows of a part: the rows of the auto route (sfitPipeName / sfitCutName, «Poloplast POLO-KAL NG <art> <name>»). */
   spec: pt => {
+    if (pkmIsClamp(pt)) return pkmClampSpec(pt);
     if (pt.k === 'run') {
       const e = pkaPipe(pt.prm.d),
         st = pt.prm.stock || pt.prm.len;

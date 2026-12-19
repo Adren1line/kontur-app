@@ -141,6 +141,8 @@
 `XT.fix` передаёт работу виду прибора: `FIXK[kind].build`, `.panel`, `.spec`, `.ports`, `.action`, `.k3`.
 
 Сборка по портам (`type: 'asm'`, блок `blocks/assembly`, слой 2) — ядро MEP-режима, вынесенное из конструктора коллектора. Конфигурация
+
+MEP-режим (блок `blocks/mep`, слой 3b) — среда ручной сборки в основной 3D-сцене: состояние `MEPM` не входит в документ; показ, отсечение и указатель 3D-окна режим получает через хуки `uiHooks.v3Look` / `v3Clip` / `v3Tap` / `v3Hover` / `v3Dbl` (`view3d`), команды работают на общем редакторе `asmEditor` (`assembly/asm-ed.js`) — том же, на который переведён конструктор коллектора (адаптер вида: свой WebGL окна коллектора или three.js основной сцены). Серия (палитра, семейства, поток, крепления, автотрасса) — запись системы `asmSys`, которую регистрирует дисциплина; блок `mep` дисциплины не импортирует.
 `{ parts: [{ id, k, p, r, prm }], links: [{ a: { part, port }, b }] }` и чистые операции над ней — `asm-core.js` (`asmConnect`, `asmInsertAt`, `asmMove`,
 `asmRotate`, `asmMirror`, `asmCopy`, `asmDelete`, `asmFixLinks`, `asmClashBoxes`…) и `asm-ops.js` (`asmChain`, `asmLine` — «линия → нарезка на трубы»,
 `asmSetLen`, `asmBranch`, `asmSwap`, `asmAim`). Ядро не знает видов деталей: вид — у поставщика (kit) системы (`asmSystem(id, { kit, stock, pipeOf,
@@ -1144,6 +1146,11 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
 
+
+## v59.242 — режим MEP, этап 2
+
+- mep3: блок `mep` (`mepm-core`, `mepm-ed`, `mepm-mode`, `mepm-ui`, `mepm-view`), `assembly/asm-ed.js` (общий редактор; `manifold-ed.js` на обёртках), `plumbing/asm-sewer-mep.js`, хуки `uiHooks.v3Look / v3Clip / v3Tap / v3Hover / v3Dbl`, `clampRay`, `sfitAsmParts`, `pkmFromAuto`; исправлен лишний отвод в `sfStubRows`. Тесты 1540–1544, 1560, 1561.
+- Известно: 1543 проходит с допусками на flat и modern (открытые стыки автотрассы → сборка); 1560 один раз из пяти упал под нагрузкой.
 
 ## v59.241 — стены, этап 2; ядро MEP
 

@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (1183 строк)
+### src/app/boot.js (1252 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 481 | — |  |
-| `uiHooks.redraw` | 1003 | — |  |
+| `xBoot` | 514 | — |  |
+| `uiHooks.redraw` | 1071 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -80,25 +80,25 @@ Command line: log, prompt, input parsing, history
 | `cmdDialog` | 288 | в | The command line of a phone is not on the screen: it opens as a dialog («Командная строка…» of the burger and of «⋮», the ⌨ of the bottom p… |
 | `initCmdDialog` | 301 | в | Builds the header (title, ✕) and the backdrop of the command-line dialog; shown by the CSS of the phone only |
 
-### src/ui/context-menu.js (268 строк)
+### src/ui/context-menu.js (271 строк)
 
 Context menu and clipboard (copy/paste/duplicate/select similar)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `isHostedT` | 26 | — |  |
-| `clipHas` | 28 | в | True when the program clipboard has something: the model's or the sheets' |
-| `clipSelN` | 31 | в | The number of things Ctrl+C can take now: the selected elements of the model, or of the paper of a sheet (the item and its annotations) |
-| `clipCopy` | 33 | в | Copies (cut: cuts) the selection into the program clipboard: on the paper of a sheet the sheet's items, in the model the elements |
-| `clipPaste` | 57 | в | Pastes the program clipboard; `at` — the point of the pasting; `here` — the point is set by a menu (on a sheet: paste at once, without wait… |
-| `dupSel` | 96 | в |  |
-| `selectSimilar` | 102 | в |  |
-| `cmdOptions` | 124 | — |  |
-| `sendInput` | 133 | в |  |
-| `showCtx` | 138 | э | (view3d 1) |
-| `CTX` | 256 | в |  |
-| `cmdTitle` | 257 | — |  |
-| `initContextMenu` | 264 | в | Wires this module to the page (DOM events, initial UI state) |
+| `isHostedT` | 27 | — |  |
+| `clipHas` | 29 | в | True when the program clipboard has something: the model's or the sheets' |
+| `clipSelN` | 32 | в | The number of things Ctrl+C can take now: the selected elements of the model, or of the paper of a sheet (the item and its annotations) |
+| `clipCopy` | 34 | в | Copies (cut: cuts) the selection into the program clipboard: on the paper of a sheet the sheet's items, in the model the elements |
+| `clipPaste` | 58 | в | Pastes the program clipboard; `at` — the point of the pasting; `here` — the point is set by a menu (on a sheet: paste at once, without wait… |
+| `dupSel` | 97 | в |  |
+| `selectSimilar` | 103 | в |  |
+| `cmdOptions` | 125 | — |  |
+| `sendInput` | 134 | в |  |
+| `showCtx` | 139 | э | (view3d 1) |
+| `CTX` | 259 | в |  |
+| `cmdTitle` | 260 | — |  |
+| `initContextMenu` | 267 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/forms.js (118 строк)
 
@@ -394,23 +394,23 @@ The base palette of the project: 120 RAL Classic colours with the nearest NCS an
 | `initPalette` | 279 | в | Wires the palette to every colour field of the page |
 | `palUsed` | 304 | в | Colours used in the project: hex → [elements]; scans the element, its cfg and their nested objects |
 
-### src/ui/pointer.js (566 строк)
+### src/ui/pointer.js (568 строк)
 
 Pointer input on the plan: pan, zoom, pinch, selection, grips
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `evPos` | 66 | — |  |
-| `updateCursor` | 70 | э | (view2d 1) |
-| `zoomPic` | 91 | — | The zoom of the wheel / the pinch: over the selected picture of a sheet it is the zoom of its frame (views/sheet-ui), elsewhere — the zoom… |
-| `up` | 94 | — |  |
-| `touchCancel` | 144 | — |  |
-| `touchDown` | 149 | — |  |
-| `touchMove` | 195 | — |  |
-| `touchUp` | 227 | — | Returns true when the touch is fully handled here |
-| `initPointer` | 277 | в | Wires this module to the page (DOM events, initial UI state) |
-| `primaryDown` | 352 | — | The left button / a tap: a point for the command, a grip, a pick, or the start of a selection box |
-| `initPointerRest` | 423 | — |  |
+| `evPos` | 67 | — |  |
+| `updateCursor` | 71 | э | (view2d 1) |
+| `zoomPic` | 92 | — | The zoom of the wheel / the pinch: over the selected picture of a sheet it is the zoom of its frame (views/sheet-ui), elsewhere — the zoom… |
+| `up` | 95 | — |  |
+| `touchCancel` | 145 | — |  |
+| `touchDown` | 150 | — |  |
+| `touchMove` | 196 | — |  |
+| `touchUp` | 228 | — | Returns true when the touch is fully handled here |
+| `initPointer` | 278 | в | Wires this module to the page (DOM events, initial UI state) |
+| `primaryDown` | 353 | — | The left button / a tap: a point for the command, a grip, a pick, or the start of a selection box |
+| `initPointerRest` | 424 | — |  |
 
 ### src/ui/profiles-dialog.js (589 строк)
 

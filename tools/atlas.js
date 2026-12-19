@@ -325,7 +325,7 @@ function collect() {
 
   // блоки: итоги
   const testsOf = b => tests.filter(t => t[1].includes(b)).map(t => t[0]);
-  const groupOf = { kernel: 'Основа', geometry: 'Основа', model: 'Данные', catalog: 'Данные', io: 'Данные', commands: 'Команды', routing: 'Команды', uikit: 'Команды', assembly: 'Инженерия', view2d: 'Виды', view3d: 'Виды', spec: 'Результат', checks: 'Результат', building: 'Конструкции', drafting: 'Конструкции', electrical: 'Инженерия', plumbing: 'Инженерия', heating: 'Инженерия', hvac: 'Инженерия', network: 'Инженерия', furniture: 'Интерьер', finishes: 'Интерьер', views: 'Листы', shell: 'Оболочка', agent: 'Оболочка', samples: 'Демо' };
+  const groupOf = { kernel: 'Основа', geometry: 'Основа', model: 'Данные', catalog: 'Данные', io: 'Данные', commands: 'Команды', routing: 'Команды', uikit: 'Команды', assembly: 'Инженерия', mep: 'Режимы', view2d: 'Виды', view3d: 'Виды', spec: 'Результат', checks: 'Результат', building: 'Конструкции', drafting: 'Конструкции', electrical: 'Инженерия', plumbing: 'Инженерия', heating: 'Инженерия', hvac: 'Инженерия', network: 'Инженерия', furniture: 'Интерьер', finishes: 'Интерьер', views: 'Листы', shell: 'Оболочка', agent: 'Оболочка', samples: 'Демо' };
   for (const b of blocks) {
     b.group = groupOf[b.name] || 'Прочее';
     b.loc = b.files.reduce((s, f) => s + f.loc, 0);

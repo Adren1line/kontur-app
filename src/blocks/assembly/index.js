@@ -24,9 +24,11 @@ export {
   asmR6,
   asmRotate,
   asmSub,
+  asmTail,
   asmXf
 } from './asm-core.js';
-export { asmLibKit, asmLibLabel, asmRecOf } from './asm-lib.js';
+export { asmEdNums, asmEditor } from './asm-ed.js';
+export { asmLibAxes, asmLibBuild, asmLibKit, asmLibLabel, asmLibReady, asmRecOf } from './asm-lib.js';
 export { asmAim, asmBranch, asmChain, asmCutLens, asmLine, asmSetLen, asmSwap } from './asm-ops.js';
 export { asmJoint, asmJointOf, asmJoints, asmSys, asmSystem, asmSystems } from './asm-ports.js';
 export {

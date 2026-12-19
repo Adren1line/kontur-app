@@ -3,7 +3,7 @@
  *
  * Network view: highlight engineering networks, x-ray other elements, clipping.
  */
-import { S, hideState, ovDraw } from '../../core/document.js';
+import { S, hideState, ovDraw, uiHooks } from '../../core/document.js';
 import { $, TAU, TFONT, ctx } from '../../core/env.js';
 import { NV, XT } from '../../core/xt.js';
 import { renderWS } from '../../ui/side-panel.js';
@@ -67,6 +67,9 @@ export function applyClip() {
   }
   const cc = V3.camView && V3.camView.cut;
   if (cc && cc.n) pl.push(new THREE.Plane(new THREE.Vector3(cc.n[0], cc.n[1], cc.n[2]), cc.c));
+  // the box a mode cuts the view by (the MEP mode: the room of the assembly): planes [nx, ny, nz, c]
+  if (uiHooks.v3Clip)
+    for (const q of uiHooks.v3Clip() || []) pl.push(new THREE.Plane(new THREE.Vector3(q[0], q[1], q[2]), q[3]));
   V3.r.clippingPlanes = pl;
   req3();
 }

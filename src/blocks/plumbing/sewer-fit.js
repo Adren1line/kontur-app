@@ -1055,7 +1055,8 @@ function sfStubRows(e) {
   const zs = pipeZ(e);
   for (const en of pipeEnds(e)) {
     const q = portAt(en.p, 30, 'k');
-    if (q && q.fix && Math.abs(q.z - zs[en.i]) > 2) out.push({ key: 'sfst87', name: sfitElbowName(e, 87.5) });
+    // only where the elbow is really put (sfitCorners): not at the tee of a riser — the pipe comes to it without an elbow
+    if (q && q.fix && !q.rk && Math.abs(q.z - zs[en.i]) > 2) out.push({ key: 'sfst87', name: sfitElbowName(e, 87.5) });
   }
   return out;
 }
@@ -1265,6 +1266,61 @@ function sfitCorners(e) {
     const t = sfAngOf(u, v);
     if (t < 20) continue;
     out.push({ q: L.p, u, v, ch: sfitChain(e.d, [87.5], t, 0, e), stub: true });
+  }
+  return out;
+}
+/**
+ * The pipe e of the series POLO-KAL NG as separate parts for an assembly (plumbing/asm-sewer-mep.js: «open the auto route in the MEP mode»), in the level:
+ * the fittings the pipe owns and the elbows of its bends — { rec (the id of the record), xf (model point → level point) }; the pieces of its runs and the
+ * inserts between the elbows of a bend — { run: { a (the plain end), z (the unit direction from it to the socket), len, sock (the pipe has its socket),
+ * stock, cut } }. The same places the 3D of the pipe draws them at (sfDrawBend, sfitDrawSite3, sfitDrawSockets).
+ */
+export function sfitAsmParts(e) {
+  const out = [];
+  if (!sfitOn(e) || sfitSer(e) !== 'polokal') return out;
+  for (const c of sfitCorners(e)) {
+    const k = V3d(c.u, c.v);
+    const side = [c.v[0] - c.u[0] * k, c.v[1] - c.u[1] * k, c.v[2] - c.u[2] * k];
+    if (V3l(side) < 1e-6) continue;
+    const n = V3n(side);
+    for (const p of c.ch.parts) {
+      if (p.k === 'e' && p.m) {
+        const E = sfW(c.q, c.u, n, p.E),
+          Vv = sfW(c.q, c.u, n, p.V),
+          X = sfW(c.q, c.u, n, p.X);
+        out.push({
+          rec: p.m.id,
+          xf: fitXf(Vv, p.m.meta.c, pkPort(p.m, 'b').dir, pkPort(p.m, 'a').dir, V3s(E, Vv), V3s(X, Vv))
+        });
+      } else if (p.k !== 'e' && !p.direct && p.A && p.B) {
+        const A = sfW(c.q, c.u, n, p.A),
+          B = sfW(c.q, c.u, n, p.B);
+        const len = V3l(V3s(B, A));
+        if (len > 1) out.push({ run: { a: A, z: V3n(V3s(B, A)), len, sock: false, stock: 0, cut: true } });
+      }
+    }
+  }
+  for (const s of sfitInfo(e).own) if (s.mdl && s.mdl.m) out.push({ rec: s.mdl.m.id, xf: s.mdl.xf });
+  for (const run of pipeModules(e).runs) {
+    if (run.L < 1) continue;
+    for (const pc of run.pieces) {
+      const sd = pc.sd < 0 ? -1 : 1;
+      const z = sd < 0 ? v3neg(run.u3) : run.u3;
+      const J = V3m(run.a3, run.u3, pc.ext ? pc.bj : sd > 0 ? pc.at + pc.L : pc.at);
+      // a piece whose socket is not made (its end goes into a socket of a fitting) is a plain tube up to the place of the mouth
+      const more = pc.ext && pc.nosock ? pc.ext : 0;
+      out.push({
+        run: {
+          a: V3m(J, z, -pc.L),
+          z,
+          len: pc.L + more,
+          sock: !!pc.ext && !pc.nosock,
+          stock: pc.stock || 0,
+          cut: !!pc.cut,
+          spec: pc.L
+        }
+      });
+    }
   }
   return out;
 }

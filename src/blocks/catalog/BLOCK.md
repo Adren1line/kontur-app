@@ -52,7 +52,7 @@
 | `libModelDef` | `src/blocks/catalog/model-lib.js` | furniture (2), hvac (2), plumbing (1) |
 | `libModelInfo` | `src/blocks/catalog/model-lib.js` | plumbing (6), shell (3), assembly (1), furniture (1), heating (1) |
 | `libModelPut` | `src/blocks/catalog/model-lib.js` | plumbing (17), furniture (3), heating (2), hvac (2), assembly (1), building (1), electrical (1), network (1), shell (1) |
-| `libModelReady` | `src/blocks/catalog/model-lib.js` | plumbing (12), furniture (3), heating (2), hvac (2), assembly (1), building (1), electrical (1), shell (1) |
+| `libModelReady` | `src/blocks/catalog/model-lib.js` | plumbing (13), furniture (3), heating (2), hvac (2), assembly (1), building (1), electrical (1), shell (1) |
 | `libModelsOf` | `src/blocks/catalog/model-lib.js` | plumbing (11), furniture (2), building (1), electrical (1), heating (1), hvac (1), network (1) |
 | `libModelWhen` | `src/blocks/catalog/model-lib.js` | shell (2) |
 | `SKIN_SLOTS` | `src/blocks/catalog/skins.js` | shell (2) |

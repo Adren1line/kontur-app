@@ -5258,6 +5258,69 @@
       ],
       "nav": true,
       "from": "TASK-ws2"
+    },
+    {
+      "id": "mep3-mode",
+      "target": {
+        "kind": "block",
+        "name": "mep"
+      },
+      "title": "MEP-режим: вход и выход, показ, отсечение, указатель и клавиши в основной 3D-сцене",
+      "when": "нужно поменять вход в режим, что в нём видно, отсечение по помещению / этажу / дому, поведение Esc и клавиш, добавить команду режима",
+      "where": "src/blocks/mep/mepm-mode.js: `mepmEnter(o)`, `mepmExit()`, `mepmShow(v)`, `mepmScope(v)`, `mepmKey`, `mepmCanOpen(e)` / `mepmEnterFor(e)` (контекстное меню), команда `МЕП` (defineTools), кнопка шапки `#bMepMode` («Режимы ▾»); состояние `MEPM` — mepm-core.js; хуки 3D-вида `uiHooks.v3Look(en)` ('hide' | 'ghost' | 'solid' | материал — view3d/build.js applySel3D), `uiHooks.v3Clip()` (плоскости [nx, ny, nz, c] — view3d/network-view.js applyClip), `uiHooks.v3Tap / v3Hover / v3Dbl` (view3d/scene.js); панели — mepm-ui.js (`mepmUIOn`), наложение портов и призраков — mepm-view.js (`mepmOverlay`)",
+      "how": "Режим — состояние сцены, не документа: на входе запоминается «Вид сетей» и режим этажей (`MEPM.saved`), включается приглушение (`setNV`), выделение снимается; на выходе всё возвращается, сборка выделяется как один объект. Показ решает хук `v3Look`: сборка — 'solid', объекты с портами системы (приборы, стояк — из `MEPV.xports`) — по пресету, чужие сети — 'ghost' / 'hide', конструкции в пресете «С конструкциями» — плотный материал. Щелчок и движение 3D-окна в режиме забирают `v3Tap` / `v3Hover` и отдают общему редактору `MEPED` (assembly/asm-ed.js). Клавиши ловятся на фазе захвата документа: командная строка программы держит фокус, пока она пуста — клавиши принадлежат режиму",
+      "tests": [
+        "1560-mep-mode-browser",
+        "1561-mep-phone-view-browser"
+      ],
+      "rules": [
+        "состояние режима в документ не пишется",
+        "вне режима хуки v3Look / v3Clip / v3Tap возвращают пусто — обычный 3D-вид не меняется",
+        "на телефоне (MEPM.ro) ничего не меняется: палитра и поля не строятся"
+      ],
+      "nav": true
+    },
+    {
+      "id": "mep3-editor",
+      "target": {
+        "kind": "block",
+        "name": "assembly"
+      },
+      "title": "Общий редактор сборки без рисования (asmEditor): привязки, фазы команд, ввод чисел, клавиши — один на коллектор и MEP-режим",
+      "when": "нужно поправить привязку, выбор порта под курсором, ортогональный режим, ввод длины числом, порядок Esc или клавиши в конструкторе коллектора или в MEP-режиме, либо подключить редактор к новому виду",
+      "where": "src/blocks/assembly/asm-ed.js: `asmEditor(st, V)` → `planePt`, `sc`, `portAt`, `snap`, `ortho`, `tool`, `select`, `ghostIns`, `insertClick`, `applyMove`, `click`, `pipeClick`, `pipeFinish`, `typed`, `wantsNumber`, `esc`, `hover`, `key`; `asmEdNums`, `asmEdLegs`; адаптер коллектора — `MFE_VIEW` в src/blocks/plumbing/manifold-ed.js (свой WebGL: mf3Ray, mf3Proj, mf3Pick; операции mp*), адаптер основной сцены — `MEP_VIEW` в src/blocks/mep/mepm-ed.js (three.js: mepmRay, mepmProjW, mepmPickAt; операции asm*)",
+      "how": "Редактор не знает ни движка 3D, ни видов деталей: всё берёт у адаптера `V` (typedef AsmEdView в шапке asm-ed.js — луч, проекция, выбор детали, рабочая плоскость, операции, панели). Состояние (`sel`, `tool`, `lock`, `ports`, `ghost` …) — объект вызывающего (`MFE` у коллектора, `MEPM.ed` у режима). Команду системы добавляет таблица `V.tools[имя] = { click, move, key, esc, wants, typed }`: она получает щелчок, число и Esc раньше встроенных команд (так сделаны «ins», «line», «clamp» MEP-режима). Функции `mfe*` в manifold-ed.js — тонкие обёртки над `MFED`",
+      "tests": [
+        "1542-asm-editor-common",
+        "208-manifold-constructor-browser",
+        "271-manifold-editor-keys-browser",
+        "1560-mep-mode-browser"
+      ],
+      "rules": [
+        "поведение коллектора при правке редактора не меняется: тесты 204–209, 270–271, 580–583, 760–763 и снимки окна",
+        "в редакторе нет обращений к DOM и к 3D: только через адаптер"
+      ],
+      "nav": true
+    },
+    {
+      "id": "mep3-sewer-manual",
+      "target": {
+        "kind": "block",
+        "name": "plumbing"
+      },
+      "title": "Канализация POLO-KAL NG в MEP-режиме: крепления вручную, уклон и направление раструбов, порты приборов, автотрасса → сборка",
+      "when": "нужно поправить хомут, поставленный вручную (поверхность, шпилька, поворот, точка на стене, подсказка по шагу), проверки уклона и раструбов сборки, стыковку с выпуском прибора или стояком, преобразование автотрассы в сборку",
+      "where": "src/blocks/plumbing/asm-sewer-mep.js: `pkmClampAt`, `pkmClampSeat`, `pkmClampTurn`, `pkmClampWall`, `pkmClampOffer`, `pkmSettle`, `pkmClampBuild`, `pkmRodRows`, `pkmChecks`, `pkmFlow`, `pkmSlopeMin`, `pkmCaption`, `pkmXPort`, `pkmFromAuto`; запись системы — src/blocks/plumbing/asm-sewer.js (`asmSystem('polokal', { clampAt, clampTurn, clampWall, clampOffer, settle, checks, flow, slopeMin, xport, fromAuto, autoEnts, fams, clips … })`); детали автотрассы — `sfitAsmParts(e)` в sewer-fit.js; поверхность крепления — `clampSurface`, `clampRay` в clamp-fix.js; шаг — `sfitClampStep` (таблица PK_STEP: руководство Poloplast, 7.2.1, стр. 47)",
+      "how": "Крепление — деталь сборки вида 'clamp' без портов: `p` — точка на оси трубы, `r` = [ось трубы, направление к опоре, их произведение], `prm` = { host, s (мм от конца a трубы), d, clip, kind ('wall' | 'ceil' | 'far' | 'floor'), t (ось → опора), rod, direct, man }; две точки — `p` и `p + r[1]·t`. Опора ищется как у автотрассы (`clampSurface`), после поворота или указания точки на стене — лучом по заданному направлению (`clampRay`, `prm.man`). После любой операции режима `settle(e)` возвращает хомуты на оси их труб и ищет опоры заново. Подсказка по шагу раскладывает хомуты равномерно вдоль прямой цепочки труб с шагом не больше шага руководства; место, где труба лежит на полу, хомута не получает. Поток в куске — от раструба к гладкому концу; контруклон — ошибка, уклон меньше `SEW_MIN` — замечание. Автотрасса: каждый кусок и фитинг `sfitAsmParts` становится деталью на своём месте, совпавшие порты соединяются, концы у приборов и стояка стыкуются",
+      "tests": [
+        "1540-mep-core-sewer",
+        "1541-mep-variants-auto"
+      ],
+      "rules": [
+        "шаг креплений и наименьший уклон — только из таблиц с источником (PK_STEP, SEW_MIN); DN без шага в руководстве подсказки не получает",
+        "строки спецификации хомутов и шпилек — те же ключи, что у автотрассы (pkclip…, ksbolt…, ksrod…)"
+      ],
+      "nav": true
     }
   ]
 }

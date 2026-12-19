@@ -546,7 +546,7 @@ Floor build-up zones (slab → screed → levelling → covering), slopes, room 
 | `fpSetMat` | 1224 | э | Sets the covering of a part of a zone by the material (the finishing layer, the format, the pattern, the joint, the gap and the colour foll… (shell 1) |
 | `mkFloorZ` | 1255 | — |  |
 | `addFloorZ` | 1357 | э | Adds a floor zone with the outline `poly` (shell 1) |
-| `roomAt` | 1375 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
+| `roomAt` | 1375 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, mep 1, network 1) |
 | `roomPolyAt` | 1385 | э | The outline of the room at p from the faces of the walls (the raster flood fill on a 20 mm grid, snapped to the faces) (commands 2, plumbing 1, shell 1, views 1) |
 | `roomFloorPolyAt` | 1468 | э | The outline of the room at p for a floor: like roomPolyAt, but only the walls that stand on the floor close the room (a wall hanging over i… (agent 1, furniture 1) |
 | `rasterLoop` | 1475 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
@@ -1234,7 +1234,7 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `rebuildW` | 44 | — |  |
-| `byId` | 57 | э | (electrical 16, shell 8, plumbing 7, views 6, furniture 5, hvac 5, view3d 5, finishes 4, drafting 2, commands 1, heating 1, routing 1) |
+| `byId` | 57 | э | (electrical 16, shell 8, plumbing 7, views 6, furniture 5, hvac 5, view3d 5, finishes 4, drafting 2, mep 2, commands 1, heating 1, routing 1) |
 | `hosted` | 67 | э | (shell 2, heating 1, hvac 1, io 1) |
 | `JMODES` | 73 | в | wall joins (L / T / X / multi), location line, real profiles, door-opening reinforcement (timber / steel UA / double stud) |
 | `WLOC` | 86 | э | The location line of a wall — the six of Revit (Location Line), Russian names of Revit (shell 2, commands 1) |

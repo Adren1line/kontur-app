@@ -10,7 +10,7 @@
 | `doc-keys.md` | ключи документа `S`: хозяин, функции записи, чужие записи, читатели |
 | `hooks.md` | точки расширения: afterChange, guardChange, afterAdd, afterRestore, docDefaults, uiHooks, migrate.step, события bus, specSection, checkRule, хуки XT |
 
-Блоки: [agent](agent.md), [assembly](assembly.md), [building](building.md), [catalog](catalog.md), [checks](checks.md), [commands](commands.md), [drafting](drafting.md), [electrical](electrical.md), [finishes](finishes.md), [furniture](furniture.md), [geometry](geometry.md), [heating](heating.md), [hvac](hvac.md), [io](io.md), [kernel](kernel.md), [model](model.md), [network](network.md), [plumbing](plumbing.md), [routing](routing.md), [samples](samples.md), [shell](shell.md), [spec](spec.md), [uikit](uikit.md), [view2d](view2d.md), [view3d](view3d.md), [views](views.md).
+Блоки: [agent](agent.md), [assembly](assembly.md), [building](building.md), [catalog](catalog.md), [checks](checks.md), [commands](commands.md), [drafting](drafting.md), [electrical](electrical.md), [finishes](finishes.md), [furniture](furniture.md), [geometry](geometry.md), [heating](heating.md), [hvac](hvac.md), [io](io.md), [kernel](kernel.md), [mep](mep.md), [model](model.md), [network](network.md), [plumbing](plumbing.md), [routing](routing.md), [samples](samples.md), [shell](shell.md), [spec](spec.md), [uikit](uikit.md), [view2d](view2d.md), [view3d](view3d.md), [views](views.md).
 
 ## Как обновлять
 
@@ -23,13 +23,13 @@
 
 | Показатель | Значение |
 |---|---|
-| Модулей | 469 |
-| Блоков | 26 |
-| Функций верхнего уровня | 6347 |
-| …из них с описанием | 4589 (72,3 %) |
+| Модулей | 477 |
+| Блоков | 27 |
+| Функций верхнего уровня | 6451 |
+| …из них с описанием | 4693 (72,7 %) |
 | …без описания | 1758 |
-| Экспортируемых функций | 2719 |
-| …из них с описанием | 2025 (74,5 %) |
-| Команд | 188 |
+| Экспортируемых функций | 2785 |
+| …из них с описанием | 2091 (75,1 %) |
+| Команд | 189 |
 | Типов элементов | 68 |
 | Ключей документа S | 60 |
