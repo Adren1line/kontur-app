@@ -308,7 +308,7 @@
 | `typeOf` | `src/blocks/building/walls/wall-types.js` | views (3), hvac (2), plumbing (2), agent (1), electrical (1), finishes (1), heating (1), io (1), network (1), shell (1), view2d (1), view3d (1) |
 | `WALL_PRESETS` | `src/blocks/building/walls/wall-types.js` | shell (2), commands (1) |
 | `wallBaseOf` | `src/blocks/building/walls/wall-types.js` | shell (1) |
-| `byId` | `src/blocks/building/walls/walls.js` | electrical (16), shell (8), plumbing (7), views (6), furniture (5), hvac (5), view3d (5), finishes (4), drafting (2), mep (2), commands (1), heating (1), routing (1) |
+| `byId` | `src/blocks/building/walls/walls.js` | electrical (16), shell (8), plumbing (7), views (6), furniture (5), hvac (5), view3d (5), finishes (4), mep (3), drafting (2), commands (1), heating (1), routing (1) |
 | `clipX` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `clipY` | `src/blocks/building/walls/walls.js` | views (1) |
 | `coreRangeT` | `src/blocks/building/walls/walls.js` | — |

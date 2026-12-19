@@ -23,8 +23,8 @@
 
 | Имя | Модуль | Используют |
 |---|---|---|
-| `esc` | `src/blocks/uikit/dom.js` | shell (25), views (15), building (13), plumbing (12), furniture (11), electrical (9), finishes (8), hvac (8), drafting (5), io (3), network (2), agent (1), assembly (1), checks (1), heating (1), mep (1), routing (1), spec (1), view3d (1) |
-| `escNum` | `src/blocks/uikit/dom.js` | views (8), shell (7), building (3), furniture (3), agent (1), drafting (1), electrical (1), hvac (1), mep (1), plumbing (1), spec (1) |
+| `esc` | `src/blocks/uikit/dom.js` | shell (25), views (15), building (13), plumbing (12), furniture (11), electrical (9), finishes (8), hvac (8), drafting (5), io (3), mep (2), network (2), agent (1), assembly (1), checks (1), heating (1), routing (1), spec (1), view3d (1) |
+| `escNum` | `src/blocks/uikit/dom.js` | views (8), shell (7), building (3), furniture (3), mep (2), agent (1), drafting (1), electrical (1), hvac (1), plumbing (1), spec (1) |
 | `hexOk` | `src/blocks/uikit/dom.js` | plumbing (3), building (2), finishes (2), shell (2), views (1) |
 | `cB` | `src/blocks/uikit/forms.js` | building (1) |
 | `cC` | `src/blocks/uikit/forms.js` | building (1) |
@@ -44,7 +44,7 @@
 | `xGroups` | `src/blocks/uikit/forms.js` | building (13), furniture (5), hvac (5), electrical (4), finishes (4), network (3), drafting (2), plumbing (2), assembly (1), heating (1), views (1) |
 | `xRows` | `src/blocks/uikit/forms.js` | electrical (5), hvac (5), building (2), furniture (2), finishes (1), heating (1), routing (1), shell (1) |
 | `zHold` | `src/blocks/uikit/forms.js` | shell (1) |
-| `log` | `src/blocks/uikit/messages.js` | shell (25), building (21), views (10), drafting (9), electrical (7), finishes (7), io (7), plumbing (6), furniture (5), hvac (5), network (3), view3d (3), commands (2), mep (2), spec (2), catalog (1), checks (1), heating (1), view2d (1) |
+| `log` | `src/blocks/uikit/messages.js` | shell (25), building (21), views (10), drafting (9), electrical (7), finishes (7), io (7), plumbing (6), furniture (5), hvac (5), mep (3), network (3), view3d (3), commands (2), spec (2), catalog (1), checks (1), heating (1), view2d (1) |
 | `fitPop` | `src/blocks/uikit/popfit.js` | shell (2), plumbing (1) |
 | `placeNear` | `src/blocks/uikit/popfit.js` | shell (2) |
 | `loaderDone` | `src/blocks/uikit/progress.js` | shell (1) |

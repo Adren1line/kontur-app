@@ -15,7 +15,7 @@
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `asm` | mep 2 |
+| `asm` | mep 3 |
 
 ## Публичный API
 
@@ -77,13 +77,13 @@
 | `asmDo` | `src/blocks/assembly/asm-type.js` | mep (1), shell (1) |
 | `asmDock` | `src/blocks/assembly/asm-type.js` | shell (1) |
 | `asmDockNear` | `src/blocks/assembly/asm-type.js` | mep (1), plumbing (1), shell (1) |
-| `asmDocks` | `src/blocks/assembly/asm-type.js` | mep (1), shell (1) |
+| `asmDocks` | `src/blocks/assembly/asm-type.js` | mep (2), shell (1) |
 | `asmNew` | `src/blocks/assembly/asm-type.js` | mep (1), shell (1) |
 | `asmPortsW` | `src/blocks/assembly/asm-type.js` | mep (1), plumbing (1), shell (1) |
 | `asmSpecRows` | `src/blocks/assembly/asm-type.js` | shell (1) |
 | `asmSummary` | `src/blocks/assembly/asm-type.js` | mep (1), shell (1) |
 | `asmUndock` | `src/blocks/assembly/asm-type.js` | mep (1), shell (1) |
-| `asmW` | `src/blocks/assembly/asm-type.js` | mep (2), plumbing (1), shell (1) |
+| `asmW` | `src/blocks/assembly/asm-type.js` | mep (3), plumbing (1), shell (1) |
 | `asmAutoBlock` | `src/blocks/assembly/asm-variants.js` | plumbing (2) |
 | `asmVariantInfo` | `src/blocks/assembly/asm-variants.js` | mep (1), shell (1) |
 | `asmVariantKind` | `src/blocks/assembly/asm-variants.js` | plumbing (1) |

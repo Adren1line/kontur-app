@@ -135,7 +135,77 @@ The view of the MEP mode in the main 3D scene (three.js): the projection of a po
 | `mepmOverlayOff` | 233 | в | Removes the overlay |
 | `mepmOverlay` | 239 | — | Draws the overlay (see the header) |
 
-### src/blocks/mep/index.js (37 строк)
+### src/blocks/mep/mepsim-core.js (1191 строк)
+
+The calculation of the simulation of a gravity sewer of the MEP mode (no DOM, no 3D)
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `SIMK` | 25 | э | The numbers and the tables of the norms the simulation of the sewer uses (shell 1) |
+| `simSeg` | 311 | — | The geometry of a round section filled to h/d = hd (0…1): { kw (the area of the flow / d²), rs (the hydraulic radius / d) } |
+| `simVel` | 327 | — | The velocity of a level piece filled to hd, m/s — СП 40-102-2000, the formulas 18–23: i = λ·V^b / (2g·4R), λ = 0,2·(K_э / 4R)^a, a = 0,3124… |
+| `simQ` | 350 | — | The flow of a level piece filled to hd, l/s: q = V·K_w·d² (СП 40-102-2000, the formula 25) |
+| `simHyd` | 360 | э | The filling and the velocity of a level piece by its flow: { hd, v, qfull (the flow of the full section, l/s), qmax (the largest flow of th… (shell 1) |
+| `simSlopeFor` | 386 | — | The least slope along the flow at which the pipe di carries the flow q, l/s (its largest flow is not under q), or null when no slope up to… |
+| `simAlpha` | 401 | — | α of the table Б.2 by the product NP (linear between the rows of the table); null over the part of the table that is carried here (NP > 5) |
+| `simNormFlow` | 420 | — | The design flow of the sewage of a piece that takes n water fixtures out of nAll of the house, l/s — СП 30.13330.2020: P = q_hr,u·U / (q₀·N… |
+| `simRiserAng` | 436 | — | The angle of the tables of the risers the angle a (degrees) is, within 3°: 45, 60 or 87.5 — or null |
+| `simRiserCap` | 443 | — | The capacity of a polypropylene riser, l/s — СП 30.13330.2020, the appendix К |
+| `simSub` | 467 | — | The difference a − b of two points |
+| `simLen` | 469 | — | The length of a vector |
+| `simDot` | 471 | — | The dot product of two vectors |
+| `simNum` | 473 | в | A number for a message: the decimal comma, n digits |
+| `simMm` | 475 | — | A slope as mm per m |
+| `simTree` | 483 | — | The tree of the flow of a network: every part gets its way down (to the sink) — { down: Map key → { to, port (mine), toPort }, root: Map ke… |
+| `simPath` | 557 | — | The path of the flow through a part: the points from its inlet (or its far end) to its outlet, in the level, mm |
+| `simSolve` | 572 | э | Solves the network for a scenario (shell 1) |
+| `simOverHint` | 1039 | — | The hint of an overflow: only the DN of the series of the assembly (dns — the DN it has pipes of) are offered |
+| `mepsimNet` | 1055 | э | The network of the system Y on the level for simSolve: the parts of all its visible assemblies with their ports in the level (the fasteners… (shell 1) |
+| `mepsimBlank` | 1144 | — | A new scenario with the name n: nothing runs, the choice of the fixtures by hand |
+| `mepsimStore` | 1151 | в | The store of the scenarios of the medium med ('k' — sewer): { cur, list: [{ id, n, mode, on: { '<ent>:<port>': 1 }, U, house, ke, hmax, ven… |
+| `mepsimScn` | 1165 | э | The current scenario of the medium (a blank one while the project has none; nothing is written) (shell 1) |
+| `mepsimScnDo` | 1173 | э | Changes the scenarios of the medium — one undo step of the project (in the view-only mode the project is not touched) (shell 1) |
+| `mepsimScnAdd` | 1183 | в | Adds a scenario (a copy of the current one when copy is set) and makes it the current one |
+
+### src/blocks/mep/mepsim-view.js (109 строк)
+
+The simulation of the MEP mode in the 3D scene: the state of the run (MEPSIM — not a part of the document), the start and the stop, the picture of the result —…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `MEPSIM` | 18 | э | The state of the simulation: on — a run is shown; res — its result (simSolve), never written to the project; from — the place it is started… (shell 1) |
+| `MEPSIM_ERR` | 20 | в | The short names of the errors for the marks and the list |
+| `mepsimErrVal` | 31 | — | The number line of the mark of an error (the value that breaks the rule) |
+| `mepsimPicture` | 41 | — | What the layer of the flow effect draws for a result: { segs, marks } |
+| `mepsimRun` | 71 | э | Runs the simulation of the system of the mode and shows it: the network is read from the assemblies, solved for the current scenario and dr… (shell 1) |
+| `mepsimStop` | 86 | э | Stops the simulation: the water and the marks are removed, the assemblies look as before (shell 1) |
+| `mepsimRate` | 95 | э | Sets the speed of the animation: 0,5 \| 1 \| 4; pause — true / false (omitted — kept) (shell 1) |
+| `mepsimLookAt` | 101 | в | Turns the camera to the level point at (mm), keeping the direction of the view, about `dist` mm away |
+
+### src/blocks/mep/mepsim-ui.js (457 строк)
+
+The panel of the simulation of the MEP mode: the button «Симуляция» of the bar of the mode, the scenario (the fixtures docked with the assemblies, the switch «…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `mepsimMed` | 22 | — | The medium of the system of the mode ('k') |
+| `mepsimPeek` | 24 | — | The network of the mode solved without a picture: the fixtures for the list before the first run |
+| `mepsimRow` | 29 | — | A row «label : value» |
+| `mepsimHTML` | 31 | — | The markup of the panel |
+| `mepsimDraw` | 263 | — | Redraws the panel (keeps its scroll) |
+| `mepsimAgain` | 275 | — | Runs again when a run is shown (after a change of the scenario or of the assembly) and redraws the panel |
+| `mepsimSet` | 280 | — | Changes the current scenario by fn(scenario) and redraws |
+| `mepsimSelKey` | 285 | — | The key of the network part of the selected detail of the assembly being edited, or null |
+| `mepsimSelect` | 290 | — | Selects the part of the network key «<assembly>:<part>» in the editor when it belongs to the assembly being edited |
+| `mepsimBind` | 296 | — | The clicks and the fields of the panel |
+| `mepsimOpen` | 392 | э | Opens or closes the panel of the simulation (closing stops the run) (shell 1) |
+| `mepsimButton` | 413 | — | Puts the button «Симуляция» into the bar of the mode (the bar is rebuilt by the mode: the button is put back) |
+| `mepsimInit` | 432 | — | Wires the simulation to the mode: the button appears with the mode, the run ends with it; a change of the document redraws a shown run |
+| `bus.on('mep:mode')` | 433 | — |  |
+| `afterChange(order 95)` | 454 | — | → again |
+| `afterRestore(order 95)` | 455 | — | → again |
+
+### src/blocks/mep/index.js (40 строк)
 
 Публичный API блока mep; генерируется tools/imports.js — не править вручную
 

@@ -2790,5 +2790,28 @@
     "building",
     "views",
     "view2d"
+  ],
+  "1600-mepsim-hydraulics.test.js": [
+    "mep"
+  ],
+  "1601-mepsim-design-flow.test.js": [
+    "mep"
+  ],
+  "1602-mepsim-network.test.js": [
+    "mep"
+  ],
+  "1603-mepsim-project.test.js": [
+    "mep",
+    "plumbing",
+    "assembly"
+  ],
+  "1610-mepsim-browser.test.js": [
+    "mep",
+    "view3d",
+    "plumbing"
+  ],
+  "1611-mepsim-phone-browser.test.js": [
+    "mep",
+    "view3d"
   ]
 }

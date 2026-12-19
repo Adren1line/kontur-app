@@ -36,7 +36,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/plumbing/index.js` (77 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (351 из 428) используются только внутри блока.
+Точка входа блока — `src/blocks/plumbing/index.js` (77 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (354 из 431) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -166,8 +166,9 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/plumbing/appliances.js` | 1122 | Household appliances on the water: washing machine (front, narrow, top-loading, a washer-dryer column, a dryer; the base graphics without a brand come from the… |
-| `src/blocks/plumbing/asm-sewer-mep.js` | 498 | What the sewer POLO-KAL NG gives to the MEP mode (blocks/mep) besides its parts (asm-sewer.js): the fasteners set by hand — a clamp POLO-CLIP of the library at… |
-| `src/blocks/plumbing/asm-sewer.js` | 219 | The sewer of the series Poloplast POLO-KAL NG as a system of the core of an assembly (blocks/assembly): the supplier of the parts for a manual assembly |
+| `src/blocks/plumbing/asm-sewer-mep.js` | 502 | What the sewer POLO-KAL NG gives to the MEP mode (blocks/mep) besides its parts (asm-sewer.js): the fasteners set by hand — a clamp POLO-CLIP of the library at… |
+| `src/blocks/plumbing/asm-sewer-sim.js` | 95 | What the simulation of the sewer of the MEP mode (blocks/mep/mepsim-core.js) asks of the series POLO-KAL NG: the inner diameter of a pipe by its DN (the table… |
+| `src/blocks/plumbing/asm-sewer.js` | 222 | The sewer of the series Poloplast POLO-KAL NG as a system of the core of an assembly (blocks/assembly): the supplier of the parts for a manual assembly |
 | `src/blocks/plumbing/baths.js` | 1243 | Baths: built-in (screen/podium) and freestanding |
 | `src/blocks/plumbing/checks-plumbing.js` | 460 | Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa… |
 | `src/blocks/plumbing/clamp-fix.js` | 305 | Fixing of the sewer pipes: to what surface a clamp is fixed (a wall / the slab over the pipe / nothing), where the nut socket of the clamp looks, the threaded… |
@@ -215,7 +216,7 @@
 | `src/blocks/plumbing/water-gen.js` | 498 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 | `src/blocks/plumbing/water-outlet.js` | 492 | The wall outlet «Вывод воды» (fixture kind `wout`): the place on a wall where the water pipes come out for a washbasin, a sink, a washing machine, a bidet or a… |
 
-Итого: 49 модулей, 30141 строк.
+Итого: 50 модулей, 30243 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -5,13 +5,17 @@
 
 ## Данные
 
-Ключей документа `S` в собственности нет.
+Ключи документа `S` (`owns.doc`); в колонках — другие блоки и число обращений к ключу:
+
+| Ключ | Читают | Пишут |
+|---|---|---|
+| `S.x.sim` | — | — |
 
 Типов объектов в собственности нет.
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/mep/index.js` (32 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (19 из 51) используются только внутри блока.
+Точка входа блока — `src/blocks/mep/index.js` (43 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (24 из 67) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -47,6 +51,17 @@
 | `mepmProjW` | `src/blocks/mep/mepm-view.js` | shell (1) |
 | `mepmW` | `src/blocks/mep/mepm-view.js` | shell (1) |
 | `MEPV` | `src/blocks/mep/mepm-view.js` | shell (1) |
+| `mepsimNet` | `src/blocks/mep/mepsim-core.js` | shell (1) |
+| `mepsimScn` | `src/blocks/mep/mepsim-core.js` | shell (1) |
+| `mepsimScnDo` | `src/blocks/mep/mepsim-core.js` | shell (1) |
+| `simHyd` | `src/blocks/mep/mepsim-core.js` | shell (1) |
+| `SIMK` | `src/blocks/mep/mepsim-core.js` | shell (1) |
+| `simSolve` | `src/blocks/mep/mepsim-core.js` | shell (1) |
+| `mepsimOpen` | `src/blocks/mep/mepsim-ui.js` | shell (1) |
+| `MEPSIM` | `src/blocks/mep/mepsim-view.js` | shell (1) |
+| `mepsimRate` | `src/blocks/mep/mepsim-view.js` | shell (1) |
+| `mepsimRun` | `src/blocks/mep/mepsim-view.js` | shell (1) |
+| `mepsimStop` | `src/blocks/mep/mepsim-view.js` | shell (1) |
 
 ## Зависимости
 
@@ -55,14 +70,14 @@
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
 | geometry | 0 | 4 / 4 | ок |
-| kernel | 0 | 1 / 2 | ок |
-| model | 1 | 3 / 15 | ок |
-| assembly | 2 | 5 / 42 | ок |
+| kernel | 0 | 2 / 3 | ок |
+| model | 1 | 6 / 24 | ок |
+| assembly | 2 | 6 / 44 | ок |
 | commands | 2 | 1 / 1 | ок |
 | routing | 2 | 2 / 2 | ок |
-| uikit | 2 | 3 / 4 | ок |
-| view3d | 2 | 4 / 16 | ок |
-| building | 3a | 2 / 3 | ок |
+| uikit | 2 | 4 / 7 | ок |
+| view3d | 2 | 6 / 21 | ок |
+| building | 3a | 3 / 4 | ок |
 
 ## Нарушения границ
 
@@ -78,14 +93,17 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/mep/index.js` | 37 | Публичный API блока mep; генерируется tools/imports.js — не править вручную |
+| `src/blocks/mep/index.js` | 40 | Публичный API блока mep; генерируется tools/imports.js — не править вручную |
 | `src/blocks/mep/mepm-core.js` | 407 | The state of the MEP mode and its operations over the assembly being edited (no DOM, no 3D): the mode is a state of the main 3D scene, not a part of the docume… |
 | `src/blocks/mep/mepm-ed.js` | 823 | The editor of the MEP mode: the common editor of an assembly (blocks/assembly/asm-ed.js — the same one the constructor of the collector works on) over the adap… |
 | `src/blocks/mep/mepm-mode.js` | 400 | The MEP mode as a state of the main 3D scene: the entry (the command «МЕП», «Открыть в MEP» of an assembly, «Собрать отсюда» of a fixture or a riser) and the e… |
 | `src/blocks/mep/mepm-ui.js` | 463 | The panels of the MEP mode over the main 3D window: the mepmBarDraw of the mode (the switch «Архитектура / Инженерия (MEP)», the system, what is shown, the cut… |
 | `src/blocks/mep/mepm-view.js` | 420 | The view of the MEP mode in the main 3D scene (three.js): the projection of a point and the ray of the cursor in the axes of the assembly being edited, the par… |
+| `src/blocks/mep/mepsim-core.js` | 1191 | The calculation of the simulation of a gravity sewer of the MEP mode (no DOM, no 3D) |
+| `src/blocks/mep/mepsim-ui.js` | 457 | The panel of the simulation of the MEP mode: the button «Симуляция» of the bar of the mode, the scenario (the fixtures docked with the assemblies, the switch «… |
+| `src/blocks/mep/mepsim-view.js` | 109 | The simulation of the MEP mode in the 3D scene: the state of the run (MEPSIM — not a part of the document), the start and the stop, the picture of the result —… |
 
-Итого: 6 модулей, 2550 строк.
+Итого: 9 модулей, 4310 строк.
 <!-- auto:end -->
 
 ## Назначение
@@ -99,7 +117,9 @@
 - В режиме автотрассировка не работает: генераторы спрашивают `asmAutoBlock`, тот — хук `uiHooks.mepOn`.
 - 3D-сцену блок не перестраивает сам: показ — хук `uiHooks.v3Look`, отсечение — `uiHooks.v3Clip`, указатель — `uiHooks.v3Tap` / `v3Hover` / `v3Dbl` (`view3d`); вне режима хуки ничего не делают.
 - На телефоне (`data-form="phone"`) режим только для просмотра: палитра, команды и поля не строятся, операции ничего не меняют (`MEPM.ro`).
-- Числа (шаг креплений, наименьший уклон) — только из записи системы, у которой они взяты из источника; в блоке чисел норм нет.
+- Числа сборки (шаг креплений, наименьший уклон) — только из записи системы, у которой они взяты из источника. Числа норм симуляции канализации стоят в одной таблице `SIMK` (`mepsim-core.js`), каждое — с источником (документ, пункт, таблица) из базы знаний; чего нормы не дают, не подставляется — результат помечается «нет данных нормы» (`res.missing`), допущения перечислены в `res.assumed`.
+- Симуляция запускается только вручную (`mepsimRun` по кнопке панели); результат (`MEPSIM.res`) — наложение, в документ не пишется; в документе только сценарии (`S.x.sim`, запись — `mepsimScnDo`, один шаг отмены). В режиме «только просмотр» сценарии живут в памяти сеанса, документ не меняется.
+- Расчёт (`simSolve` и функции `sim*`) — чистый: без DOM, 3D и документа; виды приборов и внутренние диаметры серии даёт запись системы `asmSys(id).sim` (блок дисциплины).
 
 ## Типовые задачи → куда смотреть
 
@@ -112,8 +132,12 @@
 | Что нарисовано поверх 3D (порты, призрак, подсветка) | `mepm-view.js`: `mepmOverlay`, выбор детали — `mepmPickAt` |
 | Палитра, панель детали, панель сборки | `mepm-ui.js`: `palHTML`, `partHTML`, `asmHTML` |
 | Варианты «авто / вручную», «Открыть автотрассу в MEP» | `mepm-mode.js`: `mepmVariant`, `mepmFromAuto`; данные — `assembly/asm-variants.js` |
+| Симуляция канализации: формула, таблица нормы, новая ошибка | `mepsim-core.js`: `SIMK` (числа с источниками), `simHyd` / `simVel` (наполнение и скорость), `simNormFlow`, `simRiserCap`, `simSolve` (сеть, расходы, ошибки `errs`), `mepsimNet` (сеть из сборок) |
+| Симуляция: что нарисовано в 3D, скорость, пауза | `mepsim-view.js`: `mepsimRun`, `mepsimPicture`, `mepsimRate`, `mepsimStop`; слой воды — `view3d/flow-fx.js` `flowFxSim`, `flowFxSimRate` |
+| Симуляция: панель, сценарии, «запустить отсюда» | `mepsim-ui.js`: `mepsimHTML`, `mepsimBind`, `mepsimOpen`; сценарии — `mepsimStore`, `mepsimScn`, `mepsimScnDo`, `mepsimScnAdd` (`mepsim-core.js`) |
+| Какой строке таблицы А.1 соответствует прибор, внутренний диаметр трубы серии | блок дисциплины: `plumbing/asm-sewer-sim.js` (`PK_SIM`: `fix`, `di`) |
 | Новая система (вода, отопление, воздух, электрика) | блок дисциплины: `asmSystem(id, { palette, fams, family, flow, slopeMin, checks, xport, clampAt, clampOffer, settle, fromAuto … })` по образцу `plumbing/asm-sewer.js` |
 
 ## Тесты
 
-`1540-mep-core-sewer`, `1541-mep-variants-auto`, `1542-asm-editor-common` (общий редактор), `1560-mep-mode-browser` (сценарий мышью и клавиатурой), `1561-mep-phone-view-browser`.
+`1540-mep-core-sewer`, `1541-mep-variants-auto`, `1542-asm-editor-common` (общий редактор), `1560-mep-mode-browser` (сценарий мышью и клавиатурой), `1561-mep-phone-view-browser`. Симуляция канализации: `1600-mepsim-hydraulics` (формулы против ручного расчёта и таблиц СП 40-107), `1601-mepsim-design-flow` (одновременность, стояки), `1602-mepsim-network` (расходы, «запустить отсюда», каждая ошибка), `1603-mepsim-project` (сеть из сборки, сценарии в проекте), `1610-mepsim-browser` (кадры), `1611-mepsim-phone-browser`.

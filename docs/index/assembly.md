@@ -138,7 +138,7 @@ The element type «asm» — an assembly: parts and the links between their port
 | `asmNew` | 40 | э | A new assembly of the system sysId (not yet in the document): o: { name, p, z, rot, layer } (mep 1, shell 1) |
 | `asmAdd` | 57 | э | Puts a new assembly of the system into the document (one undo step) and returns it; o as in asmNew, o.fill(e) fills its parts before it is… (mep 2, shell 1) |
 | `asmDo` | 64 | э | One undo step over an assembly: pushUndo(), the change fn(e) of its parts and links, changed() (mep 1, shell 1) |
-| `asmW` | 71 | э | The map of the axes of an assembly to the level: { pt (point [x, y, z] → [X, Y, Z]), vec (direction), inv (a level point → the axes of the… (mep 2, plumbing 1, shell 1) |
+| `asmW` | 71 | э | The map of the axes of an assembly to the level: { pt (point [x, y, z] → [X, Y, Z]), vec (direction), inv (a level point → the axes of the… (mep 3, plumbing 1, shell 1) |
 | `asmAxes` | 86 | — | The axes of the parts of an assembly in the level: [{ part, a, b, d, sock }] (see asmLibAxes; a system may give its own by `axes`) |
 | `asmPortsW` | 97 | э | The ports of an assembly in the level: [{ part, id, p: [x, y, z], d, tip, free, port (the common record, asmPort) }] (mep 1, plumbing 1, shell 1) |
 | `asmExtPorts` | 117 | — | The free ports of an assembly as connection points of the pipe command and of other assemblies (the format of portHooks: { k, n, s, d, p, z… |
@@ -147,7 +147,7 @@ The element type «asm» — an assembly: parts and the links between their port
 | `asmDock` | 160 | э | Docks the free port ref { part, port } of an assembly with the port portName of the element entId (a fixture, a riser, another assembly): t… (shell 1) |
 | `asmUndock` | 169 | э | Removes the docking of the port ref; returns true when there was one (mep 1, shell 1) |
 | `asmDockNear` | 178 | э | Docks the free port ref with the nearest port of another element within tol mm of it (asmDockGap; the ports of fixtures, risers, radiators,… (mep 1, plumbing 1, shell 1) |
-| `asmDocks` | 198 | э | The state of the dockings of an assembly: [{ x (the record), port (the port of the other element or null), gap (mm between the two ports) }] (mep 1, shell 1) |
+| `asmDocks` | 198 | э | The state of the dockings of an assembly: [{ x (the record), port (the port of the other element or null), gap (mm between the two ports) }] (mep 2, shell 1) |
 | `asmBodies` | 213 | э | The bodies of an assembly for the intersection checks, in the level: capsules { a, b, r, part } — the axis of every pipe and of every arm o… (mep 1, shell 1) |
 | `asmSegGap` | 236 | — | The smallest distance between two segments [a1, b1] and [a2, b2] in 3D |
 | `asmBodyHit` | 271 | — | How deep two bodies (capsules { a, b, r } or boxes { mn, mx }) go into each other, mm (≤ 0 — they do not meet) |

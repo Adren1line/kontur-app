@@ -15,6 +15,7 @@
 | 40 | (встроена) | src/blocks/view3d/build.js:1382 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
 | 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:364) | src/blocks/mep/mepm-mode.js:370 | mep |
+| 95 | again | src/blocks/mep/mepsim-ui.js:454 | mep |
 
 ## guardChange
 
@@ -46,6 +47,7 @@
 | 50 (по умолчанию) | (встроена) | src/blocks/view2d/viewport.js:165 | view2d |
 | 50 (по умолчанию) | (встроена) | src/blocks/views/sheet-win.js:164 | views |
 | 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:364) | src/blocks/mep/mepm-mode.js:371 | mep |
+| 95 | again | src/blocks/mep/mepsim-ui.js:455 | mep |
 
 ## docDefaults
 
@@ -86,10 +88,10 @@
 | `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:99) | src/ui/layout.js:117 | shell | view2d 1 |
 | `uiHooks.floorCover` | (встроена) | src/blocks/finishes/floor-cover.js:1787 | finishes | building 1 |
 | `uiHooks.flowEpoch` | (встроена) | src/blocks/routing/flow-path.js:181 | routing | view3d 1 |
-| `uiHooks.flowFxBody` | flowFxBody (src/blocks/view3d/flow-fx.js:90) | src/blocks/view3d/flow-fx.js:879 | view3d | view3d 1 |
-| `uiHooks.flowFxDims` | flowFxDims (src/blocks/view3d/flow-fx.js:75) | src/blocks/view3d/flow-fx.js:878 | view3d | view3d 1 |
-| `uiHooks.flowFxScale` | (встроена) | src/blocks/view3d/flow-fx.js:486 | view3d | view3d 1 |
-| `uiHooks.flowFxSync` | flowFxSync (src/blocks/view3d/flow-fx.js:521) | src/blocks/view3d/flow-fx.js:880 | view3d | routing 1, view3d 1 |
+| `uiHooks.flowFxBody` | flowFxBody (src/blocks/view3d/flow-fx.js:96) | src/blocks/view3d/flow-fx.js:1027 | view3d | view3d 1 |
+| `uiHooks.flowFxDims` | flowFxDims (src/blocks/view3d/flow-fx.js:81) | src/blocks/view3d/flow-fx.js:1026 | view3d | view3d 1 |
+| `uiHooks.flowFxScale` | (встроена) | src/blocks/view3d/flow-fx.js:497 | view3d | view3d 1 |
+| `uiHooks.flowFxSync` | flowFxSync (src/blocks/view3d/flow-fx.js:669) | src/blocks/view3d/flow-fx.js:1028 | view3d | routing 1, view3d 1 |
 | `uiHooks.flowInfoOf` | flowInfoOf (src/blocks/routing/flow-path.js:204) | src/blocks/routing/flow-path.js:221 | routing | view3d 1, views 1 |
 | `uiHooks.flowPathOf` | flowPathOf (src/blocks/routing/flow-path.js:163) | src/blocks/routing/flow-path.js:180 | routing | view3d 1, views 1 |
 | `uiHooks.frontTap` | (встроена) | src/blocks/furniture/open-anim-3d.js:173 | furniture | view3d 1 |
@@ -123,7 +125,7 @@
 | `uiHooks.picFromFile` | picFromFile (src/blocks/views/sheet-pic.js:128) | src/blocks/views/sheet-pic.js:201 | views | finishes 1 |
 | `uiHooks.picGet` | picGet (src/blocks/views/pic-store.js:31) | src/blocks/views/pic-store.js:36 | views | view3d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:1071 | shell | mep 1, shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:1096 | shell | mep 1, shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:88 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -200,7 +202,7 @@
 | Событие | Излучают | Слушают |
 |---|---|---|
 | `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/electrical/panel.js:923; src/blocks/furniture/mini3d.js:540; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
-| `mep:mode` | src/blocks/mep/mepm-mode.js:153; src/blocks/mep/mepm-mode.js:184 | src/blocks/mep/mepm-mode.js:393 |
+| `mep:mode` | src/blocks/mep/mepm-mode.js:153; src/blocks/mep/mepm-mode.js:184 | src/blocks/mep/mepm-mode.js:393; src/blocks/mep/mepsim-ui.js:433 |
 | `mep:open` | src/blocks/assembly/asm-type.js:672 | src/blocks/mep/mepm-mode.js:372 |
 | `model:ents-changed` | src/core/history.js:420 | — |
 

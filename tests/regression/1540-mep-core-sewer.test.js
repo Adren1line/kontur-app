@@ -108,7 +108,7 @@ setTimeout(() => {
       'a level piece, the flow goes from the socket to the plain end'
     );
     ok(
-      asmChecks(e).some(c => c.part === pipe.id && /уклон 0 мм\/м меньше наименьшего 20 мм\/м/.test(c.msg)),
+      asmChecks(e).some(c => c.part === pipe.id && /уклон 0 мм\/м меньше наименьшего 9,1 мм\/м \(1\/D; СП 30\.13330\.2020, п\. 19\.1/.test(c.msg)),
       'a level pipe: the slope is under the least one'
     );
     mepmSetSlope(Y, e, pipe.id, 0.02);

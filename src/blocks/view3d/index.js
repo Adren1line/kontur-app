@@ -34,6 +34,8 @@ export {
   flowFxOverview,
   flowFxParticles,
   flowFxShow,
+  flowFxSim,
+  flowFxSimRate,
   flowFxState,
   flowFxSync,
   flowFxTick,

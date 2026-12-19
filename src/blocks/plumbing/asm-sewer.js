@@ -39,6 +39,7 @@ import {
   pkmSlopeMin,
   pkmXPort
 } from './asm-sewer-mep.js';
+import { PK_SIM } from './asm-sewer-sim.js';
 import { PSYS } from './pipes.js';
 import { pkFind, pkRow, pkSockRec, sfitCols, sfitCutName, sfitLens, sfitPipeName } from './sewer-fit.js';
 
@@ -132,6 +133,8 @@ asmSystem(PKA_SYS, {
   slopeMin: pkmSlopeMin,
   checks: e => pkmChecks(PKA_KIT, e),
   xport: pkmXPort,
+  /** What the simulation of the MEP mode asks of the series (asm-sewer-sim.js): the inner diameters and the rows of the fixtures. */
+  sim: PK_SIM,
   /** The fasteners set by hand (the MEP mode): a clamp at a point of a pipe, its turn, its point on the wall, the offer by the step of the manual. */
   clips: [
     ['m8', 'POLO-CLIP M8'],

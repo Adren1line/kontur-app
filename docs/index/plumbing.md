@@ -36,7 +36,7 @@ Household appliances on the water: washing machine (front, narrow, top-loading, 
 | `defineTools: drycab` | 1112 | — | Сушильный шкаф для одежды: слив конденсата, питание |
 | `defineTools: towel` | 1117 | — | Полотенцесушитель водяной или электрический |
 
-### src/blocks/plumbing/asm-sewer-mep.js (498 строк)
+### src/blocks/plumbing/asm-sewer-mep.js (502 строк)
 
 What the sewer POLO-KAL NG gives to the MEP mode (blocks/mep) besides its parts (asm-sewer.js): the fasteners set by hand — a clamp POLO-CLIP of the library at…
 
@@ -61,24 +61,35 @@ What the sewer POLO-KAL NG gives to the MEP mode (blocks/mep) besides its parts 
 | `pkmClampSpec` | 233 | в | The specification row of a clamp: the row of the clamps of the auto route (sfitFixRows: «Poloplast POLO-KAL NG <art> …») |
 | `pkmRodRows` | 238 | в | The rows of the rods, the hanger bolts and the anchors of all the clamps of the assembly e (the rods are cut together, as in the auto route) |
 | `pkmFlow` | 242 | в | The flow in a piece of a pipe: it enters at the socket and leaves at the plain end (the socket looks against the flow): [from, to] port ids |
-| `pkmSlopeMin` | 244 | в | The least slope of a horizontal pipe of DN d (the table of the program SEW_MIN: СП 30.13330) |
+| `pkmSlopeMin` | 244 | в | The least slope of a horizontal pipe of DN d: the rule 1/d of СП 30.13330.2020, 19.1 (sewSlopeMin — the same one the simulation takes) |
 | `pkmCaption` | 246 | в | The caption of a piece of a pipe on the plan: «Ø110 · i 0,02» (the slope of a horizontal piece along the flow), «Ø110» for a vertical one |
 | `pkmMm` | 255 | — | A number as a slope in mm per m |
 | `pkmChecks` | 261 | в | The checks of a gravity sewer over the assembly e: a horizontal piece that rises by the flow (a back slope), a slope under the least one fo… |
-| `pkmXPort` | 332 | в | The kind and the direction of a sewer port of another element the assembly docks with: a riser takes a plain end into its socket, a fixture… |
-| `pkmFromAuto` | 353 | в | Fills the assembly a (new, its place is set) with the parts of the auto route — the pipes `pipes` of the series (sfitAsmParts): every piece… |
-| `pkmAxes` | 498 | в | The axes of a part for the plan and the bodies: a fastener has none |
+| `pkmXPort` | 336 | в | The kind and the direction of a sewer port of another element the assembly docks with: a riser takes a plain end into its socket, a fixture… |
+| `pkmFromAuto` | 357 | в | Fills the assembly a (new, its place is set) with the parts of the auto route — the pipes `pipes` of the series (sfitAsmParts): every piece… |
+| `pkmAxes` | 502 | в | The axes of a part for the plan and the bodies: a fastener has none |
 
-### src/blocks/plumbing/asm-sewer.js (219 строк)
+### src/blocks/plumbing/asm-sewer-sim.js (95 строк)
+
+What the simulation of the sewer of the MEP mode (blocks/mep/mepsim-core.js) asks of the series POLO-KAL NG: the inner diameter of a pipe by its DN (the table…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `sewSlopeMin` | 32 | в | The least slope of a horizontal sewer pipe of the outer diameter d, mm — the one rule of the program for the checks of an assembly of the M… |
+| `SEW_SLOPE_SRC` | 36 | в | The source of sewSlopeMin for the messages and the panels |
+| `pkSimFix` | 45 | — | The row of the table А.1 (СП 30.13330.2020) of the fixture f docked by its sewer port w: { row (the key of the row in the simulation), n (t… |
+| `PK_SIM` | 89 | в | The record of the simulation of the series: di(d) → mm or null, diSrc, fix(f, w) → the row of a fixture, mat — the material of the tables o… |
+
+### src/blocks/plumbing/asm-sewer.js (222 строк)
 
 The sewer of the series Poloplast POLO-KAL NG as a system of the core of an assembly (blocks/assembly): the supplier of the parts for a manual assembly
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `pkaPipe` | 48 | — | A pipe of the series for the names of the rows: { sser, d } |
-| `pkaRecs` | 52 | — | The records of the series that are parts of an assembly (those with ports; the clamps and the plates have none) |
-| `pkaStock` | 54 | — | The stock lengths of the pipes PKEM of DN d that the library has, longest first |
-| `pkaReducer` | 56 | — | The transition part between the DN a and b (a reducer of the series whose two ports have these DN), or null |
+| `pkaPipe` | 49 | — | A pipe of the series for the names of the rows: { sser, d } |
+| `pkaRecs` | 53 | — | The records of the series that are parts of an assembly (those with ports; the clamps and the plates have none) |
+| `pkaStock` | 55 | — | The stock lengths of the pipes PKEM of DN d that the library has, longest first |
+| `pkaReducer` | 57 | — | The transition part between the DN a and b (a reducer of the series whose two ports have these DN), or null |
 
 ### src/blocks/plumbing/baths.js (1243 строк)
 

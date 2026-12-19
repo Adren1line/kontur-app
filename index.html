@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-0gneF0ZcNwr6mGzuaqvXr1Vte62D33y92lZTctVMuas=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-D0F8qlbq+kl+H3PLu22p96YjboM1OdAXSQxaJ/6Wzyc=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -6520,6 +6520,196 @@ html[data-mep] #side {
   display: none !important;
 }
 .mepm.ro #mepmVar {
+  display: none;
+}
+
+/* The simulation of the MEP mode (blocks/mep/mepsim-ui.js): the panel of the scenario and of the result over the 3D window. */
+#mepsimBtn {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: transparent;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+#mepsimBtn.on {
+  background: #2f9bff;
+  border-color: #2f9bff;
+  color: #fff;
+}
+.mepsim {
+  position: absolute;
+  top: 56px;
+  left: 8px;
+  bottom: 36px;
+  width: 318px;
+  z-index: 40;
+  scrollbar-width: thin;
+  overflow: auto;
+  padding: 10px;
+  font: 12.5px/1.35 var(--f-ui, system-ui, sans-serif);
+  color: var(--fg);
+  /* opaque even where the skin makes its panels glassy: the list of the errors must read over the 3D and the bars under it */
+  background:
+    linear-gradient(var(--panel), var(--panel)),
+    #f2f2f4;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 16%);
+}
+.mepsim button,
+.mepsim select,
+.mepsim input {
+  font: inherit;
+  color: inherit;
+}
+.mepsim-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.mepsim-head button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.mepsim .mepm-seg {
+  display: flex;
+  margin: 6px 0;
+}
+.mepsim .mepm-seg button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 5px 6px;
+  cursor: pointer;
+}
+.mepsim .mepm-seg button.on,
+.mepsim-run button.on {
+  background: var(--acc, #2f9bff);
+  color: #fff;
+}
+.mepsim-fx {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line);
+}
+.mepsim-fx label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.mepsim-fx i {
+  font-style: normal;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+.mepsim-fx.nodata i {
+  color: #c77700;
+}
+.mepsim-fx button,
+.mepsim-run button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  padding: 3px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mepsim-run {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.mepsim-run button.pri {
+  background: #2f9bff;
+  border-color: #2f9bff;
+  color: #fff;
+  font-weight: 600;
+}
+.mepsim-par {
+  margin: 6px 0;
+}
+.mepsim-par summary {
+  cursor: pointer;
+  opacity: 0.8;
+}
+.mepsim .mepm-row input {
+  width: 128px;
+}
+.mepsim-leg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 6px 0 2px;
+  opacity: 0.85;
+}
+.mepsim-leg i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-left: 6px;
+}
+.mepsim-leg i.ok,
+.mepsim-seg.ok {
+  --c: #2f9bff;
+}
+.mepsim-leg i.warn,
+.mepsim-seg.warn {
+  --c: #ffb020;
+}
+.mepsim-leg i.bad,
+.mepsim-seg.bad {
+  --c: #ff4040;
+}
+.mepsim-leg i {
+  background: var(--c);
+}
+.mepsim-seg {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-left: 4px solid var(--c, var(--line));
+  background: transparent;
+  padding: 4px 6px;
+  margin: 2px 0;
+  cursor: pointer;
+}
+.mepsim-seg i {
+  font-style: normal;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+.mepsim .mepm-chk em {
+  display: block;
+  font-style: normal;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+/* while the panel is open the palette of the series gives its place */
+html[data-mepsim] .mepm-pal {
+  display: none;
+}
+/* a phone (view only): the panel is a sheet at the bottom, the card of the assembly gives its place */
+.mepsim.ro {
+  top: auto;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  width: auto;
+  max-height: 38%;
+}
+html[data-mepsim] .mepm.ro .mepm-side {
   display: none;
 }
 
@@ -14316,7 +14506,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.244</div>
+  <div class="kl-ver">v59.245</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21483,7 +21673,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.244';
+const APP_VER = '59.245';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -80502,6 +80692,12 @@ const flowFxState = {
   mlabels: [],
   fkey: '',
   fIss: null,
+  // the layer of a simulation (flowFxSim): its group, its labels, the factor of its time (0 — a pause) and its own time, s
+  simGroup: null,
+  simLabels: [],
+  simRate: 1,
+  simT: 0,
+  simAt: 0,
   vReq: -1,
   vAt: 0
 };
@@ -80851,8 +81047,13 @@ function flowFxTick(now, cam) {
   const t = F.freeze != null ? F.freeze : still ? 0 : now / 1000;
   F.t = t;
   FX_T.value = t % 3600;
+  // the time of the simulation layer runs by its own factor (a pause, ×0,5, ×4); a frozen time is taken as it is
+  if (F.freeze != null) F.simT = F.freeze;
+  else if (!still && F.simGroup) F.simT += Math.min(0.25, Math.max(0, (now - F.simAt) / 1000)) * F.simRate;
+  F.simAt = now;
+  SIM_T.value = F.simT % 3600;
   if (F.external) flowFxFaults();
-  if (!F.group && !F.fgroup) return;
+  if (!F.group && !F.fgroup && !F.simGroup) return;
   for (const g of F.glows) {
     if (!g.power) continue;
     if (g.born < 0) g.born = t;
@@ -80908,7 +81109,7 @@ const FX_LABEL = 0.055,
 function flowFxScale(cam, now) {
   const F = flowFxState;
   cam = cam || V3.cam;
-  if (!(F.group || F.fgroup) || !cam || typeof THREE === 'undefined' || !V3.root) return;
+  if (!(F.group || F.fgroup || F.simGroup) || !cam || typeof THREE === 'undefined' || !V3.root) return;
   V3.root.updateMatrixWorld();
   const inv = new THREE.Matrix4().copy(V3.root.matrixWorld).invert();
   const c = new THREE.Vector3();
@@ -80917,7 +81118,7 @@ function flowFxScale(cam, now) {
   // the camera is taken into the model units (in AR the model sits in a 0.001 scaled group), distances come out in them
   const k = 2 * Math.tan(((cam.fov || 45) * Math.PI) / 360);
   const f = (d, share, base) => Math.max(FX_MIN, Math.min(FX_MAX, (d * k * share) / base));
-  for (const sp of F.labels.concat(F.mlabels)) {
+  for (const sp of F.labels.concat(F.mlabels, F.simLabels)) {
     const z = f(sp.position.distanceTo(c), FX_LABEL, sp.userData.size[1]);
     sp.scale.set(sp.userData.size[0] * z, sp.userData.size[1] * z, 1);
   }
@@ -80934,7 +81135,9 @@ const FX_FPS = 30;
 function flowFxLoop() {
   const F = flowFxState;
   F.loop = 0;
-  if (!F.group || !F.anim || F.reduced || F.external || F.freeze != null) return;
+  if (!(F.group || F.simGroup) || !F.anim || F.reduced || F.external || F.freeze != null) return;
+  // a paused simulation with no path on show needs no frames
+  if (!F.group && !F.simRate) return;
   const now = performance.now();
   // the bands run by the clock, not by the frame: at most FX_FPS redraws a second (a full render of the model each time)
   if (now - F.lastDraw >= 1000 / FX_FPS - 1) {
@@ -80943,6 +81146,141 @@ function flowFxLoop() {
     req3();
   }
   F.loop = requestAnimationFrame(flowFxLoop);
+}
+/* ---- the layer of a simulation: the water in the pipes by a calculated field ---- */
+/** The time of the simulation layer (its own: a pause and a factor of the speed). */
+const SIM_T = { value: 0 };
+/** The colours of the states of a piece of a simulation: no flow, in the norm, close to the limit, a breach. */
+const SIM_COL = { idle: '#7f8a96', ok: '#2f9bff', warn: '#ffb020', bad: '#ff4040' };
+/** The period of the running bands of the water, mm. */
+const SIM_PER = 420;
+const SIM_VS = `attribute vec3 aCol;attribute float aS;attribute float aV;attribute float aStill;varying vec3 vCol;varying float vS;varying float vV;varying float vStill;
+void main(){vCol=aCol;vStill=aStill;vS=aS;vV=aV;
+gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`;
+const SIM_FS = `uniform float uTime;varying vec3 vCol;varying float vS;varying float vV;varying float vStill;
+void main(){float ph=vS/${SIM_PER}.0-uTime*vV*1000.0/${SIM_PER}.0;
+float run=0.5+0.5*cos(6.2831853*ph);run*=run;
+float band=mix(run,0.6+0.12*sin(uTime*2.2),vStill);
+vec3 c=mix(vCol*0.55,mix(vCol,vec3(1.0),0.6),band*(1.0-vStill*0.5));
+gl_FragColor=vec4(c,mix(0.72+0.25*band,0.86,vStill));}`;
+/**
+ * The mesh data of the water of one leg a → b of a piece: a prism of the section of a round pipe of the radius r filled to `fill` (0…1) — a level leg
+ * shows the level of the water, a vertical one a core of the flow. Appends to the arrays of `G` ({ pos, col, s, v, still, idx }).
+ */
+function simLeg(G, a, b, r, fill, col, s0, v, still) {
+  const ax = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+  const L = ax.length();
+  if (L < 0.5) return s0;
+  ax.multiplyScalar(1 / L);
+  const vert = Math.hypot(ax.x, ax.y) < 0.5;
+  // the frame of the section: up — the vertical across the axis, side — across both
+  const up = vert ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1).addScaledVector(ax, -ax.z).normalize();
+  const side = new THREE.Vector3().crossVectors(ax, up);
+  const prof = [];
+  const N = 9;
+  if (vert) {
+    const rr = r * Math.sqrt(Math.max(0.12, Math.min(1, fill || 0.3)));
+    for (let k = 0; k < N; k++) prof.push([Math.cos((k / N) * 6.2831853) * rr, Math.sin((k / N) * 6.2831853) * rr]);
+  } else {
+    const f = Math.max(0.04, Math.min(1, fill));
+    const th = Math.acos(1 - 2 * f); // half of the central angle of the wetted arc
+    for (let k = 0; k <= N; k++) {
+      const t = -th + (2 * th * k) / N;
+      prof.push([Math.sin(t) * r, -Math.cos(t) * r]);
+    }
+  }
+  const base = G.pos.length / 3,
+    n = prof.length;
+  for (const [end, sv] of [
+    [a, s0],
+    [b, s0 + L]
+  ])
+    for (const [x, y] of prof) {
+      G.pos.push(end[0] + side.x * x + up.x * y, end[1] + side.y * x + up.y * y, end[2] + side.z * x + up.z * y);
+      G.col.push(col.r, col.g, col.b);
+      G.s.push(sv);
+      G.v.push(v);
+      G.still.push(still ? 1 : 0);
+    }
+  for (let k = 0; k < n; k++) {
+    const k2 = (k + 1) % n;
+    G.idx.push(base + k, base + k2, base + n + k, base + k2, base + n + k2, base + n + k);
+  }
+  for (let k = 1; k < n - 1; k++) G.idx.push(base, base + k + 1, base + k, base + n, base + n + k, base + n + k + 1);
+  return s0 + L;
+}
+/**
+ * Shows the layer of a simulation over the scene (null — removes it): the water in the pieces and the marks of the errors. The layer does not depend on
+ * the path on show; its bands run with the velocity of every piece by the clock of the effect (flowFxTick, flowFxFreeze, the wish for less motion).
+ * @param {{segs:Array<{pts:number[][],r:number,fill:number,v:number,st:string,still?:boolean}>,marks?:Array<{at:number[],l1:string,l2?:string,sev:string}>}|null} o
+ *   segs — pts in the level (mm) along the flow, r — the inner radius (mm), fill — h/d, v — m/s, st — 'idle' | 'ok' | 'warn' | 'bad', still — standing water
+ * @returns {{segs:number,marks:number}|null} what is drawn
+ */
+function flowFxSim(o) {
+  const F = flowFxState;
+  if (F.simGroup) release(F.simGroup);
+  F.simGroup = null;
+  F.simLabels = [];
+  if (!o || typeof THREE === 'undefined' || !V3.inited) {
+    req3();
+    return null;
+  }
+  const g = new THREE.Group();
+  g.userData.fx = true;
+  const G = { pos: [], col: [], s: [], v: [], still: [], idx: [] };
+  let n = 0;
+  for (const sg of o.segs || []) {
+    if (!(sg.fill > 0) && !sg.still) continue;
+    const col = new THREE.Color(SIM_COL[sg.st] || SIM_COL.ok);
+    let s0 = 0;
+    for (let k = 1; k < sg.pts.length; k++)
+      s0 = simLeg(G, sg.pts[k - 1], sg.pts[k], sg.r, sg.fill, col, s0, sg.still ? 0 : sg.v || 0, !!sg.still);
+    n++;
+  }
+  if (G.idx.length) {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(G.pos, 3));
+    geo.setAttribute('aCol', new THREE.Float32BufferAttribute(G.col, 3));
+    geo.setAttribute('aS', new THREE.Float32BufferAttribute(G.s, 1));
+    geo.setAttribute('aV', new THREE.Float32BufferAttribute(G.v, 1));
+    geo.setAttribute('aStill', new THREE.Float32BufferAttribute(G.still, 1));
+    geo.setIndex(G.idx);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uTime: SIM_T },
+      vertexShader: SIM_VS,
+      fragmentShader: SIM_FS,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+      side: THREE.DoubleSide
+    });
+    const m = new THREE.Mesh(geo, mat);
+    m.renderOrder = 9;
+    m.frustumCulled = false;
+    m.userData.fx = true;
+    m.userData.sim = true;
+    g.add(m);
+  }
+  for (const k of o.marks || []) {
+    const sp = labelSprite(k.at, k.l1, k.l2 || '', SIM_COL[k.sev] || SIM_COL.bad, true, F.simLabels);
+    sp.userData.simMark = true;
+    g.add(sp);
+  }
+  F.simGroup = g;
+  V3.root.add(g);
+  F.simAt = performance.now();
+  flowFxTick(F.simAt);
+  if (!F.loop && !F.external) F.loop = requestAnimationFrame(flowFxLoop);
+  req3();
+  return { segs: n, marks: F.simLabels.length };
+}
+/** Sets the factor of the time of the simulation layer: 0 — a pause, 0,5, 1, 4. */
+function flowFxSimRate(k) {
+  const F = flowFxState;
+  F.simRate = Math.max(0, +k || 0);
+  F.simAt = performance.now();
+  if (F.simGroup && !F.loop && !F.external) F.loop = requestAnimationFrame(flowFxLoop);
+  req3();
 }
 /** Shows the path (null — hides it): the glow and the labels over the scene, the rest of the model dimmed. With the highlight off nothing is shown. */
 function flowFxShow(P) {
@@ -173029,6 +173367,20 @@ function xBoot() {
       mepmCanOpen,
       /** the depth of the undo stack (the tests count the undo steps of an action) */
       MEPUNDO: () => documentState.undoS.length
+    },
+    // the simulation of the MEP mode (blocks/mep/mepsim-*): the state of the run, the start and the stop, the calculation and the scenarios
+    sim: {
+      MEPSIM,
+      SIMK,
+      mepsimRun,
+      mepsimStop,
+      mepsimOpen,
+      mepsimRate,
+      mepsimNet,
+      mepsimScn,
+      mepsimScnDo,
+      simSolve,
+      simHyd
     },
     // the core of an assembly by ports (blocks/assembly): the systems, the element «asm», the operations and the variants «auto / manual»
     asm: {
@@ -273007,6 +273359,1769 @@ function mepmOverlay() {
   else if (MEPV.tip && MEPV.tipAt) label(MEPV.tipAt, MEPV.tip);
 }
 
+// ===== blocks/mep/mepsim-core.js =====
+/**
+ * blocks/mep/mepsim-core
+ *
+ * The calculation of the simulation of a gravity sewer of the MEP mode (no DOM, no 3D). The simulation is started by hand only; its result is an overlay that
+ * is never written to the project, the scenarios (which fixtures run) are kept in the project (S.x.sim).
+ *
+ * What is counted: the flow of every piece of the assembly (the sum of the flows of the fixtures that run, or the design flow by the formulas of
+ * СП 30.13330.2020), the filling h/d and the velocity of a level piece (СП 40-102-2000, formulas 18–25: Darcy — Weisbach by the hydraulic radius), the
+ * self-cleaning (СП 30.13330.2020, 19.1), the capacity of a riser (СП 30.13330.2020, the tables К.2, К.6, К.8). Every number of a norm stands in SIMK with
+ * its source; they come from the knowledge base («20 Монтаж и нормы/Нормы MEP — канализация (для симуляции).md», «…водоснабжение…»). What the norms of the
+ * knowledge base do not give is not invented: the result says «нет данных нормы» (the list `missing` of the result).
+ *
+ * The functions of the calculation are pure: simSeg, simVel, simHyd, simAlpha, simNormFlow, simRiserCap, simSolve(net, scn, o). The network `net` is read
+ * from the assemblies of the system by mepsimNet(Y); the series gives its inner diameters and the rows of the fixtures by the record `sim` of the system
+ * (asmSys(id).sim — plumbing/asm-sewer-sim.js), so the block knows no kinds of fixtures.
+ */
+
+
+
+
+
+
+/* ---- the numbers of the norms (every one with its source) ---- */
+/** The numbers and the tables of the norms the simulation of the sewer uses. */
+const SIMK = {
+  /** СП 30.13330.2020, the table А.1: the flow of the sewage of a fixture q₀ˢ, l/s (the rows the fixtures of the program map to). */
+  a1: {
+    basin: { q: 0.15, n: 'Умывальник со смесителем', src: 'таблица А.1, строка 2' },
+    ksink: { q: 1.0, n: 'Мойка со смесителем', src: 'таблица А.1, строка 4' },
+    bath: { q: 1.1, n: 'Ванна со смесителем', src: 'таблица А.1, строка 6' },
+    showerLow: { q: 0.2, n: 'Душевая кабина с мелким поддоном', src: 'таблица А.1, строка 10' },
+    showerDeep: { q: 0.6, n: 'Душевая кабина с глубоким поддоном', src: 'таблица А.1, строка 11' },
+    bidet: { q: 0.15, n: 'Гигиенический душ (биде)', src: 'таблица А.1, строка 13' },
+    wc: { q: 1.6, n: 'Унитаз со смывным бачком', src: 'таблица А.1, строка 16' },
+    trap50: { q: 0.7, n: 'Трап Ø50', src: 'таблица А.1, строка 22 (50)' },
+    trap100: { q: 1.1, n: 'Трап Ø100', src: 'таблица А.1, строка 22 (100)' },
+    dishwasher: { q: 0.15, n: 'Посудомоечная машина', src: 'таблица А.1, строка 23' },
+    washer: { q: 1.0, n: 'Стиральная машина', src: 'таблица А.1, строка 24' }
+  },
+  a1Src: 'СП 30.13330.2020, таблица А.1',
+  /**
+   * СП 30.13330.2020, the table А.2, the dwellings: the water of a resident in the hour of the largest use q_hr,u (l) and the flow of a fixture q₀ (l/s).
+   */
+  a2: [
+    { n: 'без ванн', qhr: 5.0, q0: 0.2 },
+    { n: 'с ваннами и водонагревателями на твёрдом топливе', qhr: 8.1, q0: 0.3 },
+    { n: 'с ваннами и газовыми водонагревателями', qhr: 8.7, q0: 0.3 },
+    { n: 'с централизованной горячей водой, умывальниками, мойками и душами', qhr: 8.2, q0: 0.2 },
+    { n: 'с сидячими ваннами и душами', qhr: 10.3, q0: 0.3 },
+    { n: 'с ваннами длиной от 1500 мм и душами', qhr: 11.6, q0: 0.3 }
+  ],
+  a2Src: 'СП 30.13330.2020, таблица А.2 (жилые дома квартирного типа)',
+  /** СП 30.13330.2020, the appendix Б, the table Б.2: α by the product NP (the part up to NP = 5); below 0,015 α = 0,200. */
+  alpha: [
+    [0.015, 0.202],
+    [0.016, 0.205],
+    [0.017, 0.207],
+    [0.018, 0.21],
+    [0.019, 0.212],
+    [0.02, 0.215],
+    [0.021, 0.217],
+    [0.022, 0.219],
+    [0.023, 0.222],
+    [0.024, 0.224],
+    [0.025, 0.226],
+    [0.026, 0.228],
+    [0.027, 0.23],
+    [0.028, 0.233],
+    [0.029, 0.235],
+    [0.03, 0.237],
+    [0.031, 0.239],
+    [0.032, 0.241],
+    [0.033, 0.243],
+    [0.034, 0.245],
+    [0.035, 0.247],
+    [0.036, 0.249],
+    [0.037, 0.25],
+    [0.038, 0.252],
+    [0.039, 0.254],
+    [0.04, 0.256],
+    [0.041, 0.258],
+    [0.042, 0.259],
+    [0.043, 0.261],
+    [0.044, 0.263],
+    [0.045, 0.265],
+    [0.046, 0.266],
+    [0.047, 0.268],
+    [0.048, 0.27],
+    [0.049, 0.271],
+    [0.05, 0.273],
+    [0.052, 0.276],
+    [0.054, 0.28],
+    [0.056, 0.283],
+    [0.058, 0.286],
+    [0.06, 0.289],
+    [0.062, 0.292],
+    [0.064, 0.295],
+    [0.065, 0.298],
+    [0.068, 0.301],
+    [0.07, 0.304],
+    [0.072, 0.307],
+    [0.074, 0.309],
+    [0.076, 0.312],
+    [0.078, 0.315],
+    [0.08, 0.318],
+    [0.082, 0.32],
+    [0.084, 0.323],
+    [0.086, 0.326],
+    [0.088, 0.328],
+    [0.09, 0.331],
+    [0.092, 0.333],
+    [0.094, 0.336],
+    [0.096, 0.338],
+    [0.098, 0.341],
+    [0.1, 0.343],
+    [0.105, 0.349],
+    [0.11, 0.355],
+    [0.115, 0.361],
+    [0.12, 0.367],
+    [0.125, 0.373],
+    [0.13, 0.378],
+    [0.135, 0.384],
+    [0.14, 0.389],
+    [0.145, 0.394],
+    [0.15, 0.399],
+    [0.155, 0.405],
+    [0.16, 0.41],
+    [0.165, 0.415],
+    [0.17, 0.42],
+    [0.175, 0.425],
+    [0.18, 0.43],
+    [0.185, 0.435],
+    [0.19, 0.439],
+    [0.195, 0.444],
+    [0.2, 0.449],
+    [0.21, 0.458],
+    [0.22, 0.467],
+    [0.23, 0.476],
+    [0.24, 0.485],
+    [0.25, 0.493],
+    [0.26, 0.502],
+    [0.27, 0.51],
+    [0.28, 0.518],
+    [0.29, 0.526],
+    [0.3, 0.534],
+    [0.31, 0.542],
+    [0.32, 0.55],
+    [0.33, 0.558],
+    [0.34, 0.565],
+    [0.35, 0.573],
+    [0.36, 0.58],
+    [0.37, 0.588],
+    [0.38, 0.595],
+    [0.39, 0.602],
+    [0.4, 0.61],
+    [0.41, 0.617],
+    [0.42, 0.624],
+    [0.43, 0.631],
+    [0.44, 0.638],
+    [0.45, 0.645],
+    [0.46, 0.652],
+    [0.47, 0.658],
+    [0.48, 0.665],
+    [0.49, 0.672],
+    [0.5, 0.678],
+    [0.52, 0.692],
+    [0.54, 0.704],
+    [0.56, 0.717],
+    [0.58, 0.73],
+    [0.6, 0.742],
+    [0.62, 0.755],
+    [0.64, 0.767],
+    [0.66, 0.779],
+    [0.68, 0.791],
+    [0.7, 0.803],
+    [0.72, 0.815],
+    [0.74, 0.826],
+    [0.76, 0.838],
+    [0.78, 0.849],
+    [0.8, 0.86],
+    [0.82, 0.872],
+    [0.84, 0.883],
+    [0.86, 0.894],
+    [0.88, 0.905],
+    [0.9, 0.916],
+    [0.92, 0.927],
+    [0.94, 0.937],
+    [0.96, 0.948],
+    [0.98, 0.959],
+    [1, 0.969],
+    [1.05, 0.995],
+    [1.1, 1.021],
+    [1.15, 1.046],
+    [1.2, 1.071],
+    [1.25, 1.096],
+    [1.3, 1.12],
+    [1.35, 1.144],
+    [1.4, 1.168],
+    [1.45, 1.191],
+    [1.5, 1.215],
+    [1.55, 1.238],
+    [1.6, 1.261],
+    [1.65, 1.283],
+    [1.7, 1.306],
+    [1.75, 1.328],
+    [1.8, 1.35],
+    [1.85, 1.372],
+    [1.9, 1.394],
+    [1.95, 1.416],
+    [2, 1.437],
+    [2.1, 1.479],
+    [2.2, 1.521],
+    [2.3, 1.563],
+    [2.4, 1.604],
+    [2.5, 1.644],
+    [2.6, 1.684],
+    [2.7, 1.724],
+    [2.8, 1.763],
+    [2.9, 1.802],
+    [3, 1.84],
+    [3.1, 1.879],
+    [3.2, 1.917],
+    [3.3, 1.954],
+    [3.4, 1.991],
+    [3.5, 2.029],
+    [3.6, 2.065],
+    [3.7, 2.102],
+    [3.8, 2.138],
+    [3.9, 2.174],
+    [4, 2.21],
+    [4.1, 2.246],
+    [4.2, 2.281],
+    [4.3, 2.317],
+    [4.4, 2.352],
+    [4.5, 2.386],
+    [4.6, 2.421],
+    [4.7, 2.456],
+    [4.8, 2.49],
+    [4.9, 2.524],
+    [5, 2.558]
+  ],
+  alphaLow: 0.2,
+  alphaSrc: 'СП 30.13330.2020, приложение Б, таблица Б.2',
+  /** СП 30.13330.2020, 19.1: the self-cleaning V·√(h/d) ≥ K (K = 0,5 for polymer pipes), the velocity not under 0,7 m/s, the filling not under 0,3. */
+  clean: { k: 0.5, v: 0.7, hd: 0.3, src: 'СП 30.13330.2020, п. 19.1 (формула 33); СП 40-107-2003, п. 4.14' },
+  /** The viscosity of the household sewage, m²/s: СП 40-102-2000, 4.5.5. */
+  nu: 1.49e-6,
+  nuSrc: 'СП 40-102-2000, п. 4.5.5',
+  /**
+   * The equivalent roughness K_э, m. No norm of the knowledge base names it for a polypropylene sewer pipe; the value here is the one the nomograms of the
+   * appendix В of СП 40-102-2000 are drawn for. With it the formulas 18–25 repeat the tables of the appendix В of СП 40-107-2003 for the pipes 40 × 1,8
+   * and 50 × 1,8 mm within about 2 % — so it is taken as the default and shown as an assumption (the user may change it).
+   */
+  ke: 0.00002,
+  keSrc:
+    'допущение: K_э для ПП канализации нормой не назван; принято 0,00002 м — значение номограмм прил. В СП 40-102-2000, при нём формулы повторяют таблицы прил. В СП 40-107-2003 (трубы 40 и 50 мм)',
+  hydSrc: 'СП 40-102-2000, п. 4.5.5–4.5.6 (формулы 18–25)',
+  g: 9.81,
+  /**
+   * СП 30.13330.2020, the appendix К: the capacity of a polypropylene riser, l/s. vent — the table К.2 (a ventilated riser), valve — К.8 (a riser with an
+   * air valve), none — К.6 (a riser without ventilation, by its working height 1…9 m). Key: «<DN of the riser>/<DN of the branch>» → by the angle.
+   */
+  riser: {
+    vent: {
+      '50/40': { 45: 1.23, 60: 1.14, 87.5: 0.76 },
+      '110/40': { 45: 8.95, 60: 8.25, 87.5: 5.5 },
+      '50/50': { 45: 1.1, 60: 1.03, 87.5: 0.69 },
+      '110/50': { 45: 8.4, 60: 7.8, 87.5: 5.2 },
+      '110/110': { 45: 5.9, 60: 5.4, 87.5: 3.6 }
+    },
+    valve: {
+      '50/50': { 45: 1.1, 60: 1.03, 87.5: 0.69 },
+      '110/50': { 45: 6.81, 60: 5.98, 87.5: 4.16 },
+      '110/110': { 45: 4.83, 60: 4.24, 87.5: 2.95 }
+    },
+    /** К.6: [height, m] → angle → [50/40, 50/50, 110/40, 110/50, 110/110]. */
+    none: {
+      cols: ['50/40', '50/50', '110/40', '110/50', '110/110'],
+      1: { 45: [1.6, 1.8, 8.8, 9.5, 10.6], 60: [1.52, 1.7, 8.5, 9.1, 10.1], 87.5: [1.44, 1.65, 8.0, 8.4, 9.5] },
+      2: { 45: [0.96, 1.12, 5.4, 5.8, 6.8], 60: [0.91, 1.05, 5.1, 5.5, 6.4], 87.5: [0.88, 0.97, 4.7, 4.95, 5.9] },
+      3: { 45: [0.72, 0.8, 3.8, 4.0, 5.0], 60: [0.66, 0.74, 3.5, 3.7, 4.6], 87.5: [0.58, 0.65, 3.2, 3.3, 4.1] },
+      4: { 45: [0.5, 0.6, 2.8, 3.0, 3.7], 60: [0.47, 0.55, 2.6, 2.7, 3.4], 87.5: [0.42, 0.48, 2.3, 2.4, 3.0] },
+      5: { 45: [0.5, 0.6, 2.1, 2.25, 3.0], 60: [0.47, 0.55, 1.95, 2.05, 2.7], 87.5: [0.42, 0.48, 1.77, 1.85, 2.4] },
+      6: { 45: [0.5, 0.6, 1.77, 1.85, 2.35], 60: [0.47, 0.55, 1.67, 1.7, 2.1], 87.5: [0.42, 0.48, 1.42, 1.5, 1.8] },
+      7: { 45: [0.5, 0.6, 1.42, 1.55, 2.0], 60: [0.47, 0.55, 1.3, 1.4, 1.8], 87.5: [0.42, 0.48, 1.07, 1.2, 1.6] },
+      8: { 45: [0.5, 0.6, 1.2, 1.3, 1.7], 60: [0.47, 0.55, 1.15, 1.2, 1.55], 87.5: [0.42, 0.48, 0.96, 1.0, 1.4] },
+      9: { 45: [0.5, 0.6, 1.04, 1.1, 1.15], 60: [0.47, 0.55, 0.95, 1.0, 1.12] }
+    },
+    /** 19.5: for a ventilated riser shorter than 90·D the table value is multiplied by (90·D / L)^0,298. */
+    shortPow: 0.298,
+    src: {
+      vent: 'СП 30.13330.2020, приложение К, таблица К.2; п. 19.5',
+      valve: 'СП 30.13330.2020, приложение К, таблица К.8',
+      none: 'СП 30.13330.2020, приложение К, таблица К.6'
+    },
+    seal: 'СП 30.13330.2020, п. 19.2: разрежение в стояке не более 0,9 высоты гидрозатвора (таблицы — для гидрозатворов 50–60 мм)'
+  },
+  /** The ventilation of the risers for the lists. */
+  vents: [
+    ['vent', 'вентилируемый'],
+    ['valve', 'с воздушным клапаном'],
+    ['none', 'невентилируемый']
+  ]
+};
+
+/* ---- the hydraulics of a partly filled round pipe ---- */
+/**
+ * The geometry of a round section filled to h/d = hd (0…1): { kw (the area of the flow / d²), rs (the hydraulic radius / d) }. It is the exact form of the
+ * table 2 of СП 40-102-2000 (h/d = 0,5 → K_w = 0,3927, R_s = 0,2500·d).
+ */
+function simSeg(hd) {
+  const x = Math.max(1e-6, Math.min(1, hd));
+  const th = 2 * Math.acos(1 - 2 * x); // the central angle of the wetted arc
+  const kw = (th - Math.sin(th)) / 8;
+  return { kw, rs: kw / (th / 2) };
+}
+/**
+ * The velocity of a level piece filled to hd, m/s — СП 40-102-2000, the formulas 18–23: i = λ·V^b / (2g·4R), λ = 0,2·(K_э / 4R)^a, a = 0,3124·K_э^0,0516
+ * (K_э in mm in this power — it is how the formula repeats the tables of the norm), b = 3 − lg Re_кв / lg Re_ф (not over 2), Re_кв = 500·4R / K_э,
+ * Re_ф = V·4R / ν.
+ * @param {number} di  the inner diameter, mm
+ * @param {number} i   the slope (m per m), over 0
+ * @param {number} hd  the filling h/d
+ * @param {number} [ke] K_э, m
+ * @returns {{v:number,b:number,a:number,lam:number,low:boolean}} low — the flow is so small that the power b fell under 1 and is held at 1 (out of the formula)
+ */
+function simVel(di, i, hd, ke = SIMK.ke) {
+  const r4 = 4 * simSeg(hd).rs * (di / 1000);
+  const a = 0.3124 * Math.pow(ke * 1000, 0.0516);
+  const lam = 0.2 * Math.pow(ke / r4, a);
+  const rek = (500 * r4) / ke;
+  let v = 1,
+    b = 2,
+    low = false;
+  for (let k = 0; k < 80; k++) {
+    const ref = Math.max(v * r4, 1e-12) / SIMK.nu;
+    const raw = ref > 10 ? 3 - Math.log10(rek) / Math.log10(ref) : 1;
+    low = raw < 1;
+    b = Math.min(2, Math.max(1, raw));
+    const nv = Math.pow((i * 2 * SIMK.g * r4) / lam, 1 / b);
+    if (Math.abs(nv - v) < 1e-10) {
+      v = nv;
+      break;
+    }
+    v = (v + nv) / 2;
+  }
+  return { v, b, a, lam, low };
+}
+/** The flow of a level piece filled to hd, l/s: q = V·K_w·d² (СП 40-102-2000, the formula 25). */
+const simQ = (di, i, hd, ke) => simVel(di, i, hd, ke).v * simSeg(hd).kw * (di / 1000) ** 2 * 1000;
+/**
+ * The filling and the velocity of a level piece by its flow: { hd, v, qfull (the flow of the full section, l/s), qmax (the largest flow of the pipe, l/s),
+ * hmax (the filling of the largest flow), over (the flow is larger than qmax: the pipe runs full), low } — or { nodata: 'ke' } without K_э,
+ * { flat: true } without a slope along the flow.
+ * @param {number} q   the flow, l/s
+ * @param {number} di  the inner diameter, mm
+ * @param {number} i   the slope along the flow, m per m
+ * @param {number} [ke] K_э, m
+ */
+function simHyd(q, di, i, ke = SIMK.ke) {
+  if (!(ke > 0)) return { nodata: 'ke' };
+  if (!(i > 0)) return { flat: true };
+  let hmax = 1,
+    qmax = 0;
+  for (let h = 0.8; h <= 1.0001; h += 0.005) {
+    const x = simQ(di, i, h, ke);
+    if (x > qmax) {
+      qmax = x;
+      hmax = h;
+    }
+  }
+  const qfull = simQ(di, i, 1, ke);
+  if (q > qmax) return { over: true, qmax, qfull, hmax, hd: 1, v: q / 1000 / (simSeg(1).kw * (di / 1000) ** 2) };
+  let lo = 1e-4,
+    hi = hmax;
+  for (let k = 0; k < 50; k++) {
+    const m = (lo + hi) / 2;
+    if (simQ(di, i, m, ke) < q) lo = m;
+    else hi = m;
+  }
+  const hd = (lo + hi) / 2;
+  const V = simVel(di, i, hd, ke);
+  return { hd, v: V.v, qfull, qmax, hmax, over: false, low: V.low };
+}
+/** The least slope along the flow at which the pipe di carries the flow q, l/s (its largest flow is not under q), or null when no slope up to 0,5 does. */
+function simSlopeFor(q, di, ke = SIMK.ke) {
+  const cap = i => simHyd(1e9, di, i, ke).qmax;
+  if (cap(0.5) < q) return null;
+  let lo = 1e-5,
+    hi = 0.5;
+  for (let k = 0; k < 40; k++) {
+    const m = (lo + hi) / 2;
+    if (cap(m) < q) lo = m;
+    else hi = m;
+  }
+  return hi;
+}
+
+/* ---- the design flow by СП 30.13330.2020 ---- */
+/** α of the table Б.2 by the product NP (linear between the rows of the table); null over the part of the table that is carried here (NP > 5). */
+function simAlpha(np) {
+  const T = SIMK.alpha;
+  if (!(np >= 0)) return null;
+  if (np < T[0][0]) return SIMK.alphaLow;
+  if (np > T[T.length - 1][0]) return null;
+  for (let k = 1; k < T.length; k++)
+    if (np <= T[k][0]) {
+      const [x0, y0] = T[k - 1],
+        [x1, y1] = T[k];
+      return y0 + ((y1 - y0) * (np - x0)) / (x1 - x0);
+    }
+  return T[T.length - 1][1];
+}
+/**
+ * The design flow of the sewage of a piece that takes n water fixtures out of nAll of the house, l/s — СП 30.13330.2020: P = q_hr,u·U / (q₀·N·3600)
+ * (5.4, the formula 3), q_tot = 5·q₀·α(n·P) (5.3, the formula 2), qˢ = q_tot + q₀ˢ (5.5, the formula 5; q₀ˢ — the largest flow of a fixture on the piece).
+ * @param {{n:number,nAll:number,q0s:number,U:number,house:number}} o  U — the residents, house — the row of the table А.2
+ * @returns {{q:number,p:number,np:number,alpha:number,qtot:number}|{nodata:string}}
+ */
+function simNormFlow(o) {
+  const H = SIMK.a2[o.house];
+  if (!H) return { nodata: 'тип жилого дома (таблица А.2) не выбран' };
+  if (!(o.U > 0)) return { nodata: 'число жителей не задано' };
+  if (!(o.nAll > 0) || !(o.n > 0)) return { q: o.q0s || 0, p: 0, np: 0, alpha: 0, qtot: 0 };
+  const p = (H.qhr * o.U) / (H.q0 * o.nAll * 3600);
+  if (p > 0.1) return { nodata: `P = ${p.toFixed(3)} > 0,1: нужна таблица Б.1 (в программу не перенесена)` };
+  const np = o.n * p,
+    alpha = simAlpha(np);
+  if (alpha == null) return { nodata: `NP = ${np.toFixed(2)} вне перенесённой части таблицы Б.2` };
+  const qtot = 5 * H.q0 * alpha;
+  return { q: qtot + (o.q0s || 0), p, np, alpha, qtot };
+}
+
+/* ---- the capacity of a riser ---- */
+/** The angle of the tables of the risers the angle a (degrees) is, within 3°: 45, 60 or 87.5 — or null. */
+const simRiserAng = a => [45, 60, 87.5].find(x => Math.abs(x - a) <= 3) || null;
+/**
+ * The capacity of a polypropylene riser, l/s — СП 30.13330.2020, the appendix К.
+ * @param {{dn:number,br:number,ang:number,vent:string,L:number,di?:number}} o  dn — the DN of the riser, br — the DN of the floor branch, ang — the angle of
+ *   the branch (degrees), vent — 'vent' | 'valve' | 'none', L — the working height of the riser, m, di — the inner diameter of the riser, mm (19.5)
+ * @returns {{cap:number,src:string,k?:number}|{nodata:string}}
+ */
+function simRiserCap(o) {
+  const R = SIMK.riser,
+    ang = simRiserAng(o.ang),
+    key = `${o.dn}/${o.br}`;
+  if (!ang) return { nodata: `угол отвода ${Math.round(o.ang * 10) / 10}° — в таблицах только 45°, 60° и 87,5°` };
+  if (o.vent === 'none') {
+    const col = R.none.cols.indexOf(key);
+    const h = Math.max(1, Math.ceil(o.L - 1e-9));
+    const row = R.none[h];
+    if (col < 0 || !row || !row[ang])
+      return { nodata: `нет строки таблицы К.6 для стояка ${key}, высота ${h} м, ${ang}°` };
+    return { cap: row[ang][col], src: R.src.none };
+  }
+  const T = R[o.vent === 'valve' ? 'valve' : 'vent'][key];
+  if (!T || T[ang] == null) return { nodata: `нет строки таблицы для стояка DN${o.dn} с отводом DN${o.br}` };
+  if (o.vent === 'valve') return { cap: T[ang], src: R.src.valve };
+  // 19.5: a ventilated riser shorter than 90·D carries more
+  const d90 = o.di ? (90 * o.di) / 1000 : 0;
+  const k = d90 && o.L > 0 && o.L < d90 ? Math.pow(d90 / o.L, R.shortPow) : 1;
+  return { cap: T[ang] * k, src: R.src.vent, k };
+}
+
+/* ---- the network and its solution ---- */
+/** The difference a − b of two points. */
+const simSub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+/** The length of a vector. */
+const simLen = v => Math.hypot(v[0], v[1], v[2]);
+/** The dot product of two vectors. */
+const simDot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/** A number for a message: the decimal comma, n digits. */
+const simNum = (v, n = 2) => String(Math.round(v * 10 ** n) / 10 ** n).replace('.', ',');
+/** A slope as mm per m. */
+const simMm = i => simNum(i * 1000, 1);
+
+/**
+ * The tree of the flow of a network: every part gets its way down (to the sink) — { down: Map key → { to, port (mine), toPort }, root: Map key → the port of
+ * the outlet, order (the keys from the sinks up), kids: Map key → [keys], notes }. The sinks are the parts docked with a riser (dock.sink); a group of
+ * parts without one drains to its lowest free port (a note says so).
+ * @param {{parts:object[],links:Array,docks:object[]}} net
+ */
+function simTree(net) {
+  const byKey = new Map(net.parts.map(p => [p.key, p]));
+  const adj = new Map(net.parts.map(p => [p.key, []]));
+  for (const [a, pa, b, pb] of net.links) {
+    if (!byKey.has(a) || !byKey.has(b)) continue;
+    adj.get(a).push({ to: b, port: pa, toPort: pb });
+    adj.get(b).push({ to: a, port: pb, toPort: pa });
+  }
+  const down = new Map(),
+    root = new Map(),
+    order = [],
+    kids = new Map(net.parts.map(p => [p.key, []])),
+    notes = [];
+  const seen = new Set();
+  const walk = start => {
+    const wave = [start];
+    seen.add(start);
+    while (wave.length) {
+      const k = wave.shift();
+      order.push(k);
+      for (const l of adj.get(k)) {
+        if (seen.has(l.to)) continue;
+        seen.add(l.to);
+        down.set(l.to, { to: k, port: l.toPort, toPort: l.port });
+        kids.get(k).push(l.to);
+        wave.push(l.to);
+      }
+    }
+  };
+  for (const d of net.docks)
+    if (d.sink && byKey.has(d.key) && !seen.has(d.key)) {
+      root.set(d.key, { port: d.port, sink: d });
+      walk(d.key);
+    }
+  // the groups without a sink: the lowest free port is taken as the outlet
+  const used = new Set();
+  for (const [a, pa, b, pb] of net.links) used.add(a + '|' + pa).add(b + '|' + pb);
+  for (const d of net.docks) used.add(d.key + '|' + d.port);
+  for (const p of net.parts) {
+    if (seen.has(p.key)) continue;
+    const grp = [],
+      w = [p.key],
+      g = new Set([p.key]);
+    while (w.length) {
+      const k = w.shift();
+      grp.push(k);
+      for (const l of adj.get(k))
+        if (!g.has(l.to)) {
+          g.add(l.to);
+          w.push(l.to);
+        }
+    }
+    let best = null;
+    for (const k of grp)
+      for (const q of byKey.get(k).ports)
+        if (!q.closed && !used.has(k + '|' + q.id) && (!best || q.p[2] < best.q.p[2])) best = { k, q };
+    if (!best) {
+      for (const k of grp) seen.add(k);
+      notes.push({
+        key: p.key,
+        msg: `${byKey.get(p.key).name}: у группы деталей нет выпуска — ни стояка, ни свободного конца`
+      });
+      continue;
+    }
+    root.set(best.k, { port: best.q.id, sink: null });
+    notes.push({
+      key: best.k,
+      msg: `${byKey.get(best.k).name}: выпуск не состыкован со стояком — за выпуск принят нижний свободный конец`
+    });
+    walk(best.k);
+  }
+  return { down, root, order, kids, byKey, notes };
+}
+/** The path of the flow through a part: the points from its inlet (or its far end) to its outlet, in the level, mm. */
+function simPath(p, outPort, inPort) {
+  const out = p.ports.find(q => q.id === outPort),
+    inn = p.ports.find(q => q.id === inPort) || p.ports.find(q => q.id !== outPort);
+  if (!out || !inn) return null;
+  return p.pipe || !p.c ? [inn.p, out.p] : [inn.p, p.c, out.p];
+}
+/**
+ * Solves the network for a scenario.
+ * @param {{parts:object[],links:Array,docks:object[],di:(d:number)=>number|null,dns?:number[]}} net  parts: { key, name, pipe, dn, ports: [{ id, p, d, kind,
+ *   pd, closed }], c }; links: [keyA, portA, keyB, portB]; docks: { key, port, sink, fx: { key, n, row, w, z } | null, n }
+ * @param {{mode?:string,on?:object,U?:number,house?:number,ke?:number|null,hmax?:number|null,vent?:string}} scn  mode 'man' — the fixtures of `on` run,
+ *   'norm' — the design flow by the norm
+ * @param {{from?:{part?:string,fx?:string}}} [o]  «запустить отсюда»: only the way down from the part (or from the fixture) is counted and shown
+ * @returns {{segs:object[],errs:object[],fixtures:object[],notes:object[],missing:string[],assumed:string[],total:number,mode:string}}
+ */
+function simSolve(net, scn = {}, o = {}) {
+  const T = simTree(net);
+  const mode = scn.mode === 'norm' ? 'norm' : 'man';
+  const ke = scn.ke > 0 ? scn.ke : SIMK.ke;
+  // the least slope of a piece: the rule of the system (Y.slopeMin = sewSlopeMin of the plumbing block, the same the checks of the assembly take)
+  const iminOf = d => {
+    const v = net.imin ? net.imin(d) : null;
+    if (!(v > 0)) missing.add('наименьший уклон: система сборки не дала правила (Y.slopeMin)');
+    return v > 0 ? v : null;
+  };
+  const vent = scn.vent || 'vent';
+  const errs = [],
+    notes = T.notes.slice(),
+    missing = new Set(),
+    assumed = new Set();
+  if (!(scn.ke > 0)) assumed.add(SIMK.keSrc);
+  // the fixtures: a dock with a fixture is a source at its part
+  const fixtures = [];
+  const srcAt = new Map();
+  for (const d of net.docks) {
+    if (d.sink || !T.byKey.has(d.key)) continue;
+    const fx = d.fx || { key: d.ent + ':' + d.eport, n: d.n || 'Прибор', row: null };
+    // an outlet docked twice (two parts stand on it) is one fixture
+    if (fixtures.some(x => x.key === fx.key)) continue;
+    const row = fx.row ? SIMK.a1[fx.row] : null;
+    const f = {
+      key: fx.key,
+      n: fx.n,
+      row: fx.row || null,
+      rowN: row ? row.n : null,
+      q: row ? row.q : null,
+      src: row ? `${SIMK.a1Src}: ${row.src}` : null,
+      w: !!fx.w,
+      z: fx.z != null ? fx.z : null,
+      at: fx.at || null,
+      part: d.key,
+      port: d.port,
+      note: fx.note || '',
+      on: false
+    };
+    if (!row) missing.add(`расход стоков прибора «${fx.n}» — в таблице А.1 нет строки для этого вида`);
+    fixtures.push(f);
+    if (!srcAt.has(d.key)) srcAt.set(d.key, []);
+    srcAt.get(d.key).push(f);
+  }
+  // the place the run starts from
+  let scope = null,
+    only = null;
+  if (o.from && o.from.fx) {
+    const f = fixtures.find(x => x.key === o.from.fx);
+    if (f) {
+      only = new Set([f.key]);
+      scope = f.part;
+    }
+  } else if (o.from && o.from.part && T.byKey.has(o.from.part)) scope = o.from.part;
+  // the fixtures above every part (through the tree)
+  const up = new Map();
+  for (let k = T.order.length - 1; k >= 0; k--) {
+    const key = T.order[k];
+    const list = (srcAt.get(key) || []).slice();
+    for (const c of T.kids.get(key)) list.push(...up.get(c));
+    up.set(key, list);
+  }
+  if (scope && !only) only = new Set((up.get(scope) || []).map(f => f.key));
+  const live = f => (!only || only.has(f.key)) && f.q != null;
+  for (const f of fixtures)
+    f.on = live(f) && (mode === 'norm' || !!(scn.on && scn.on[f.key]) || !!(o.from && o.from.fx === f.key));
+  const shown = new Set();
+  if (scope) for (let k = scope; k; k = (T.down.get(k) || {}).to) shown.add(k);
+  const nAll = fixtures.filter(f => live(f) && f.w).length;
+  let normErr = null;
+  /** The flow of the part key, l/s, and how it was got. */
+  const flowOf = key => {
+    const fs = up.get(key).filter(f => f.on);
+    if (!fs.length) return { q: 0, n: 0 };
+    if (mode === 'man') return { q: fs.reduce((s, f) => s + f.q, 0), n: fs.length };
+    const r = simNormFlow({
+      n: fs.filter(f => f.w).length,
+      nAll,
+      q0s: Math.max(...fs.map(f => f.q)),
+      U: scn.U,
+      house: scn.house
+    });
+    if (r.nodata) {
+      normErr = r.nodata;
+      return { q: null, n: fs.length };
+    }
+    return { q: r.q, n: fs.length, norm: r };
+  };
+  const segs = [];
+  const segBy = new Map();
+  for (const key of T.order) {
+    if (scope && !shown.has(key)) continue;
+    const p = T.byKey.get(key);
+    const dn = T.down.get(key),
+      rt = T.root.get(key);
+    const outPort = dn ? dn.port : rt ? rt.port : null;
+    if (!outPort) continue;
+    // the inlet: the port the flow of the largest branch comes by; a pipe — its other end
+    let inPort = null;
+    const kid = T.kids.get(key).find(c => up.get(c).some(f => f.on)) || T.kids.get(key)[0];
+    if (kid) inPort = T.down.get(kid).toPort;
+    else if ((srcAt.get(key) || []).length) inPort = srcAt.get(key)[0].port;
+    const pts = simPath(p, outPort, inPort);
+    if (!pts) continue;
+    // a fitting takes the flow by several ports: the other inlets that carry water are drawn too (from the port to the centre of the fitting)
+    const alt = [];
+    if (!p.pipe && p.c) {
+      const ins = T.kids
+        .get(key)
+        .filter(c => up.get(c).some(f => f.on))
+        .map(c => T.down.get(c).toPort)
+        .concat((srcAt.get(key) || []).filter(f => f.on).map(f => f.port));
+      for (const id of new Set(ins)) {
+        const q = id !== inPort && p.ports.find(x => x.id === id);
+        if (q) alt.push([q.p, p.c]);
+      }
+    }
+    const F = flowOf(key);
+    const a = pts[0],
+      b = pts[pts.length - 1];
+    const v = simSub(b, a),
+      L = pts.slice(1).reduce((s, x, i) => s + simLen(simSub(x, pts[i])), 0),
+      hl = Math.hypot(v[0], v[1]);
+    const vert = hl < 0.5 * simLen(v);
+    const i = hl > 1e-6 ? (a[2] - b[2]) / hl : 0;
+    const di = net.di ? net.di(p.dn) : null;
+    const s = {
+      key,
+      name: p.name,
+      pipe: !!p.pipe,
+      // a piece shorter than its own DN is a stub inside a joint: it only carries the flow, its slope is not judged
+      stub: !!p.pipe && L < p.dn,
+      dn: p.dn,
+      di,
+      pts,
+      len: L,
+      vert,
+      i,
+      q: F.q,
+      n: F.n,
+      norm: F.norm || null,
+      hd: null,
+      v: null,
+      st: 'idle',
+      still: false,
+      alt,
+      why: ''
+    };
+    segs.push(s);
+    segBy.set(key, s);
+  }
+  if (normErr) missing.add(`расчётный случай: ${normErr}`);
+  const mid = s => {
+    const a = s.pts[0],
+      b = s.pts[s.pts.length - 1];
+    return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+  };
+  const add = (s, code, sev, msg, hint, num, src) => {
+    errs.push({
+      code,
+      sev,
+      key: s.key,
+      name: s.name,
+      at: mid(s),
+      msg,
+      hint: hint || '',
+      num: num != null ? num : null,
+      src: src || ''
+    });
+    if (sev === 'bad') s.st = 'bad';
+    else if (sev === 'warn' && s.st !== 'bad') s.st = 'warn';
+  };
+  const dns = (net.dns || []).slice().sort((x, y) => x - y);
+  for (const s of segs) {
+    if (!s.pipe || s.stub) {
+      // a fitting (and a stub) only carries the flow: it takes the look of the pipe below it later
+      continue;
+    }
+    const nm = `${s.name}`;
+    if (!s.vert && s.i < -0.0005) {
+      // a back slope: the water stands in the «bag» whether the fixtures run or not
+      const rise = -s.i * Math.hypot(s.pts[1][0] - s.pts[0][0], s.pts[1][1] - s.pts[0][1]);
+      s.still = true;
+      s.hd = s.di ? Math.min(1, rise / s.di) : 1;
+      s.v = 0;
+      add(
+        s,
+        'back',
+        'bad',
+        `${nm}: контруклон ${simMm(-s.i)} мм/м — участок поднимается по ходу стока, вода стоит («мешок» глубиной ${simNum(Math.min(rise, s.di || rise), 0)} мм)`,
+        iminOf(s.dn)
+          ? `задайте уклон по ходу стока не меньше 1/D = ${simMm(iminOf(s.dn))} мм/м`
+          : 'задайте уклон по ходу стока',
+        -s.i,
+        'геометрия сборки; уклон нерасчётного участка 1/d — ' + SIMK.clean.src
+      );
+      continue;
+    }
+    if (s.q == null) {
+      s.why = 'нет данных нормы';
+      continue;
+    }
+    if (!(s.q > 0)) continue;
+    s.st = 'ok';
+    if (s.vert) continue;
+    if (!s.di) {
+      s.why = 'нет данных: внутренний диаметр';
+      missing.add(`внутренний диаметр трубы DN${s.dn} — в таблице серии его нет`);
+      continue;
+    }
+    const H = simHyd(s.q, s.di, s.i, ke);
+    const iMin = iminOf(s.dn);
+    if (H.flat) {
+      s.still = true;
+      s.hd = 0.5;
+      s.v = 0;
+      add(
+        s,
+        'flat',
+        'bad',
+        `${nm}: уклона нет (${simMm(s.i)} мм/м) — сток не течёт самотёком`,
+        iMin ? `задайте уклон не меньше 1/D = ${simMm(iMin)} мм/м` : 'задайте уклон по ходу стока',
+        s.i,
+        SIMK.clean.src
+      );
+      continue;
+    }
+    s.hd = H.hd;
+    s.v = H.v;
+    s.qmax = H.qmax;
+    s.qfull = H.qfull;
+    if (H.low) s.why = 'расход очень мал — вне области формулы';
+    if (H.over) {
+      // what to change: the next DN of the series that carries the flow at this slope, or the slope this DN needs
+      const bigger = dns.find(d => d > s.dn && net.di(d) && !simHyd(s.q, net.di(d), s.i, ke).over);
+      const need = simSlopeFor(s.q, s.di, ke);
+      add(
+        s,
+        'over',
+        'bad',
+        `${nm}: переполнение — расход ${simNum(s.q)} л/с больше наибольшей пропускной способности ${simNum(H.qmax)} л/с при уклоне ${simMm(s.i)} мм/м; труба идёт полным сечением`,
+        simOverHint(bigger, need, s.dn, dns, net.ser),
+        s.q / H.qmax,
+        SIMK.hydSrc
+      );
+      continue;
+    }
+    if (scn.hmax > 0 && s.hd > scn.hmax + 1e-9) {
+      add(
+        s,
+        'fill',
+        'bad',
+        `${nm}: наполнение ${simNum(s.hd)} выше заданного предела ${simNum(scn.hmax)}`,
+        'увеличьте диаметр или уклон',
+        s.hd,
+        'предел задан пользователем: в нормах базы знаний наибольшее наполнение не названо'
+      );
+      continue;
+    }
+    // close to the limit: the flow is already over the flow of the full section (only the unstable top of the section is left)
+    if (s.q >= H.qfull) {
+      s.st = 'warn';
+      s.why = `близко к пределу: расход ${simNum(s.q)} л/с не меньше расхода полного сечения ${simNum(H.qfull)} л/с`;
+    }
+    const C = SIMK.clean;
+    const kq = s.v * Math.sqrt(s.hd);
+    const clean = s.v >= C.v && s.hd >= C.hd && kq >= C.k;
+    s.clean = clean;
+    if (!clean) {
+      if (iMin && s.i + 1e-9 >= iMin) {
+        s.why = (s.why ? s.why + '; ' : '') + `безрасчётный участок: уклон не меньше 1/D (${C.src.split(';')[0]})`;
+      } else
+        add(
+          s,
+          'noclean',
+          'warn',
+          `${nm}: нет самоочищения — V = ${simNum(s.v)} м/с, h/d = ${simNum(s.hd)}, V·√(h/d) = ${simNum(kq)} (нужно V ≥ ${simNum(C.v, 1)}, h/d ≥ ${simNum(C.hd, 1)}, V·√(h/d) ≥ ${simNum(C.k, 1)}), уклон ${simMm(s.i)} мм/м${iMin ? ` меньше 1/D = ${simMm(iMin)} мм/м` : ''}`,
+          iMin
+            ? `увеличьте уклон до ${simMm(iMin)} мм/м (безрасчётный участок) или уменьшите диаметр`
+            : 'увеличьте уклон или уменьшите диаметр',
+          kq,
+          C.src
+        );
+    }
+  }
+  // a socket that looks along the flow: the upper part must enter the socket of the lower one with its plain end
+  for (const s of segs) {
+    const dn = T.down.get(s.key);
+    if (!dn) continue;
+    const p = T.byKey.get(s.key),
+      lower = T.byKey.get(dn.to);
+    const mine = p.ports.find(q => q.id === dn.port),
+      his = lower.ports.find(q => q.id === dn.toPort);
+    if (mine && his && mine.kind === 'sock' && his.kind === 'spig')
+      errs.push({
+        code: 'sock',
+        sev: 'warn',
+        key: s.key,
+        name: s.name,
+        at: mine.p.slice(),
+        msg: `${s.name}: раструб смотрит по ходу стока — стык собран против потока`,
+        hint: 'разверните деталь раструбом навстречу стоку',
+        num: null,
+        src: 'правило сборки программы (pkmChecks); пункта нормы в базе знаний нет'
+      });
+  }
+  // the risers: a tee whose way down is vertical, by the table of the appendix К
+  for (const s of segs) {
+    const p = T.byKey.get(s.key);
+    if (p.pipe || p.ports.length < 3 || !(s.q > 0)) continue;
+    const dn = T.down.get(s.key),
+      rt = T.root.get(s.key);
+    const out = p.ports.find(q => q.id === (dn ? dn.port : rt.port));
+    if (!out || !out.d || Math.abs(out.d[2]) < 0.87 * simLen(out.d)) continue;
+    // the vertical run this tee stands in: down to the first part that is not vertical, up by the port opposite to the outlet
+    let top = out.p[2],
+      bot = out.p[2];
+    for (let k = dn && dn.to; k; k = (T.down.get(k) || {}).to) {
+      const x = segBy.get(k) || null,
+        pp = T.byKey.get(k);
+      const zs = pp.ports.map(q => q.p[2]);
+      if (x && x.pipe && !x.vert) break;
+      bot = Math.min(bot, ...zs);
+    }
+    const walkUp = k => {
+      const pp = T.byKey.get(k);
+      top = Math.max(top, ...pp.ports.map(q => q.p[2]));
+      for (const c of T.kids.get(k)) {
+        const cp = T.byKey.get(c),
+          d = T.down.get(c);
+        const q = cp.ports.find(x => x.id === d.port);
+        if (q && q.d && Math.abs(q.d[2]) > 0.87 * simLen(q.d)) walkUp(c);
+      }
+    };
+    walkUp(s.key);
+    const L = Math.max(0.001, (top - bot) / 1000);
+    for (const q of p.ports) {
+      if (q === out || !q.d) continue;
+      const cos = Math.abs(simDot(q.d, out.d)) / (simLen(q.d) * simLen(out.d));
+      if (cos > 0.996) continue; // the port of the riser itself
+      const kidKey = T.kids.get(s.key).find(c => T.down.get(c).toPort === q.id);
+      const feeds =
+        (kidKey && up.get(kidKey).some(f => f.on)) || (srcAt.get(s.key) || []).some(f => f.on && f.port === q.id);
+      if (!feeds) continue;
+      const ang = (Math.acos(Math.min(1, cos)) * 180) / Math.PI;
+      const R = simRiserCap({
+        dn: out.pd || p.dn,
+        br: q.pd || p.dn,
+        ang,
+        vent,
+        L,
+        di: net.di ? net.di(out.pd || p.dn) : null
+      });
+      if (R.nodata) {
+        s.why = `стояк: нет данных нормы — ${R.nodata}`;
+        missing.add(`пропускная способность стояка: ${R.nodata}`);
+        continue;
+      }
+      s.riser = { cap: R.cap, L, ang: simRiserAng(ang), br: q.pd, vent };
+      if (s.q > R.cap + 1e-9) {
+        const alt = [45, 60]
+          .filter(a2 => a2 < simRiserAng(ang))
+          .map(a2 => ({
+            a: a2,
+            r: simRiserCap({ dn: out.pd || p.dn, br: q.pd || p.dn, ang: a2, vent, L, di: net.di(out.pd || p.dn) })
+          }))
+          .find(x => x.r.cap >= s.q);
+        add(
+          s,
+          'riser',
+          'bad',
+          `${s.name}: перегруз стояка DN${out.pd || p.dn} — расход ${simNum(s.q)} л/с больше пропускной способности ${simNum(R.cap)} л/с (отвод DN${q.pd}, ${simNum(simRiserAng(ang), 1)}°, ${SIMK.vents.find(x => x[0] === vent)[1]}, рабочая высота ${simNum(L, 1)} м); разрежение сорвёт гидрозатворы`,
+          alt
+            ? `присоедините отвод под ${alt.a}° (${simNum(alt.r.cap)} л/с) или увеличьте диаметр стояка`
+            : 'увеличьте диаметр стояка',
+          s.q / R.cap,
+          `${R.src}; ${SIMK.riser.seal}`
+        );
+      } else if (s.q > 0.9 * R.cap && s.st === 'ok') {
+        s.st = 'warn';
+        s.why = `стояк близко к пределу: ${simNum(s.q)} из ${simNum(R.cap)} л/с`;
+      }
+    }
+  }
+  // the back-up of a low fixture: a piece that runs full pushes the water out of the lowest outlet above it
+  for (const s of segs) {
+    if (!errs.some(e => e.key === s.key && e.code === 'over')) continue;
+    const fs = up.get(s.key).filter(f => f.z != null);
+    if (fs.length < 2) continue;
+    const low = fs.reduce((a, b) => (b.z < a.z ? b : a));
+    const others = up.get(s.key).filter(f => f.on && f !== low);
+    if (!others.length || errs.some(e => e.code === 'backup' && e.fx === low.key)) continue;
+    errs.push({
+      code: 'backup',
+      sev: 'bad',
+      key: low.part,
+      fx: low.key,
+      name: low.n,
+      at: low.at || mid(segBy.get(low.part) || s),
+      msg: `${low.n}: подпор — ${s.name} ниже по течению переполнен; при работе остальных приборов вода выйдет через самый низкий выпуск (отметка ${simNum(low.z, 0)} мм)`,
+      hint: 'устраните переполнение участка: диаметр или уклон',
+      num: null,
+      src: 'следствие переполнения (сообщающиеся сосуды); отдельного пункта нормы в базе знаний нет'
+    });
+  }
+  // a fitting (and a stub) looks like the nearest real piece below it (or above it at the outlet)
+  const real = x => x && x.pipe && !x.stub;
+  for (const s of segs) {
+    if (real(s)) continue;
+    let ref = null;
+    for (let k = (T.down.get(s.key) || {}).to; k && !ref; k = (T.down.get(k) || {}).to)
+      if (real(segBy.get(k))) ref = segBy.get(k);
+    if (!ref)
+      ref = T.kids
+        .get(s.key)
+        .map(c => segBy.get(c))
+        .find(real);
+    if (s.q > 0 && s.st === 'idle') s.st = 'ok';
+    if (ref && s.q > 0) {
+      s.hd = ref.vert ? null : ref.hd;
+      s.v = ref.v;
+      if (ref.st === 'bad' && s.st !== 'bad' && ref.q === s.q) s.st = ref.st;
+      s.still = ref.still;
+    }
+  }
+  if (!(scn.hmax > 0))
+    missing.add(
+      'наибольшее допустимое наполнение — в СП 30.13330.2020 и СП 40-107-2003 задано только наименьшее (0,3); предел можно задать вручную'
+    );
+  missing.add('наибольший допустимый уклон — в нормах базы знаний не назван: слишком крутой участок не проверяется');
+  missing.add(
+    'длина и перепад невентилируемого отвода (срыв гидрозатвора на отводе) — в нормах базы знаний не названы'
+  );
+  if (mode === 'norm')
+    assumed.add(
+      'расчётный случай: расход каждого участка — по формуле 5 (стояк) СП 30.13330.2020; формула 7 для горизонтального сборного трубопровода не применена — в базе знаний нет формулы часового расхода'
+    );
+  const sev = { bad: 0, warn: 1 };
+  errs.sort((a, b) => sev[a.sev] - sev[b.sev]);
+  const outs = segs.filter(s => T.root.has(s.key));
+  return {
+    segs,
+    errs,
+    fixtures,
+    notes,
+    missing: [...missing],
+    assumed: [...assumed],
+    total: outs.reduce((a, s) => a + (s.q || 0), 0),
+    mode,
+    ke,
+    vent,
+    from: o.from || null
+  };
+}
+
+/**
+ * The hint of an overflow: only the DN of the series of the assembly (dns — the DN it has pipes of) are offered. bigger — the next DN of the series that
+ * carries the flow at the slope of the piece (or undefined), need — the slope the DN of the piece needs (or null), dn — the DN of the piece, ser — the name
+ * of the series. When the series has no bigger DN that carries the flow, the hint says so and offers the slope.
+ * @param {number|undefined} bigger
+ * @param {number|null} need
+ * @param {number} dn
+ * @param {number[]} dns
+ * @param {string} ser
+ * @returns {string}
+ */
+function simOverHint(bigger, need, dn, dns, ser) {
+  const slope = need ? `уклон до ${simMm(need)} мм/м` : '';
+  if (bigger) return `увеличьте диаметр до DN${bigger}` + (slope ? ` или ${slope}` : '');
+  const list = dns.length ? ` (есть ${dns.map(d => 'DN' + d).join(', ')})` : '';
+  const none = `в серии${ser ? ' ' + ser : ''}${list} нет диаметра больше DN${dn}, который пропустит этот расход`;
+  return slope ? `${none} — увеличьте ${slope}` : `${none}; уменьшите расход: разделите приборы на две ветки`;
+}
+
+/* ---- the network of the project and the scenarios ---- */
+/**
+ * The network of the system Y on the level for simSolve: the parts of all its visible assemblies with their ports in the level (the fasteners are left out),
+ * the links (inside an assembly and between two assemblies docked with each other), the docks with the fixtures and the riser. The row of a fixture and the
+ * inner diameters come from the record `sim` of the system.
+ * @param {object} Y  the record of the system (asmSys)
+ * @returns {{parts:object[],links:Array,docks:object[],di:Function,dns:number[]}}
+ */
+function mepsimNet(Y) {
+  const sim = (Y && Y.sim) || {};
+  // the DN of the series that a hint may offer: those with an inner diameter and with pipes in the library of the series (Y.stock)
+  const dns = (sim.dns ? sim.dns() : []).filter(d => !Y || !Y.stock || (Y.stock(d) || []).length > 0);
+  const net = {
+    parts: [],
+    links: [],
+    docks: [],
+    di: sim.di || (() => null),
+    dns,
+    ser: (Y && (Y.ser || Y.n)) || '',
+    imin: (Y && Y.slopeMin) || null
+  };
+  if (!Y) return net;
+  const asms = query('asm', a => a.sys === Y.id && visible(a));
+  const ids = new Set(asms.map(a => a.id));
+  for (const e of asms) {
+    const W = asmW(e),
+      kit = Y.kit;
+    for (const pt of e.parts || []) {
+      if (Y.isFix && Y.isFix(pt)) continue;
+      const ports = kit.ports(pt).map(q => ({
+        id: q.id,
+        p: W.pt(q.p),
+        d: q.d ? W.vec(q.d) : null,
+        kind: q.kind || null,
+        pd: q.pd || 0,
+        closed: !!q.closed
+      }));
+      if (!ports.length) continue;
+      const ax = pt.k !== 'run' && Y.axes ? Y.axes(pt) : [];
+      net.parts.push({
+        key: e.id + ':' + pt.id,
+        asm: e.id,
+        id: pt.id,
+        pipe: pt.k === 'run',
+        dn: (pt.prm && pt.prm.d) || Math.max(0, ...ports.map(q => q.pd)),
+        name: kit.name ? kit.name(e, pt) : pt.k,
+        ports,
+        c: ax.length ? W.pt(ax[0].b) : null
+      });
+    }
+    for (const l of e.links || []) net.links.push([e.id + ':' + l.a.part, l.a.port, e.id + ':' + l.b.part, l.b.port]);
+    for (const D of asmDocks(e)) {
+      const x = D.x,
+        other = byId(x.to.ent);
+      if (!other || !D.port) continue;
+      const key = e.id + ':' + x.part;
+      if (ids.has(other.id)) {
+        // two assemblies docked with each other: a link (written once, by the assembly with the smaller id or the only one that keeps the dock)
+        const i = String(x.to.port).lastIndexOf(':');
+        net.links.push([key, x.port, other.id + ':' + String(x.to.port).slice(0, i), String(x.to.port).slice(i + 1)]);
+        continue;
+      }
+      const w = D.port;
+      const xp = Y.xport ? Y.xport(w) : {};
+      const fx = !xp.sink && Y.sim && Y.sim.fix ? Y.sim.fix(other, w) : null;
+      net.docks.push({
+        key,
+        port: x.port,
+        ent: other.id,
+        eport: x.to.port,
+        sink: !!xp.sink,
+        n: (other.name || w.n || 'Прибор') + '',
+        fx: xp.sink
+          ? null
+          : {
+              key: other.id + ':' + x.to.port,
+              n: fx ? fx.n : other.name || w.n || 'Прибор',
+              row: fx ? fx.row : null,
+              w: fx ? fx.w : false,
+              note: fx ? fx.note || '' : '',
+              z: w.z || 0,
+              at: [w.p.x, w.p.y, w.z || 0]
+            }
+      });
+    }
+  }
+  // a pair of assemblies may keep the dock on both sides: one link is enough
+  const seen = new Set();
+  net.links = net.links.filter(l => {
+    const k = [l[0] + '|' + l[1], l[2] + '|' + l[3]].sort().join('~');
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  return net;
+}
+/** A new scenario with the name n: nothing runs, the choice of the fixtures by hand. */
+const mepsimBlank = (id, n) => ({ id, n, mode: 'man', on: {}, U: null, house: 5, ke: null, hmax: null, vent: 'vent' });
+/** The scenarios kept while the project may not be changed (the view-only mode of a phone): the same shape as S.x.sim. */
+const MEPSIM_MEM = {};
+/**
+ * The store of the scenarios of the medium med ('k' — sewer): { cur, list: [{ id, n, mode, on: { '<ent>:<port>': 1 }, U, house, ke, hmax, vent }] }.
+ * With `ro` the store of the session is used (nothing is written to the project); `make` creates the record with one scenario when there is none.
+ */
+function mepsimStore(med, ro, make) {
+  const base = ro ? MEPSIM_MEM : S.x || {};
+  if (ro && !MEPSIM_MEM.sim && S.x && S.x.sim) MEPSIM_MEM.sim = JSON.parse(JSON.stringify(S.x.sim));
+  if (!base.sim) {
+    if (!make) return null;
+    base.sim = {};
+  }
+  if (!base.sim[med]) {
+    if (!make) return null;
+    base.sim[med] = { cur: 1, list: [mepsimBlank(1, 'Сценарий 1')] };
+  }
+  return base.sim[med];
+}
+/** The current scenario of the medium (a blank one while the project has none; nothing is written). */
+function mepsimScn(med, ro) {
+  const st = mepsimStore(med, ro, false);
+  return (st && (st.list.find(s => s.id === st.cur) || st.list[0])) || mepsimBlank(1, 'Сценарий 1');
+}
+/**
+ * Changes the scenarios of the medium — one undo step of the project (in the view-only mode the project is not touched). fn(store, current scenario).
+ * Returns the current scenario after the change.
+ */
+function mepsimScnDo(med, ro, fn) {
+  if (!ro) pushUndo();
+  const st = mepsimStore(med, ro, true);
+  fn(st, st.list.find(s => s.id === st.cur) || st.list[0]);
+  if (!st.list.length) st.list.push(mepsimBlank(1, 'Сценарий 1'));
+  if (!st.list.some(s => s.id === st.cur)) st.cur = st.list[0].id;
+  if (!ro) changed();
+  return mepsimScn(med, ro);
+}
+/** Adds a scenario (a copy of the current one when copy is set) and makes it the current one. */
+function mepsimScnAdd(med, ro, copy) {
+  return mepsimScnDo(med, ro, (st, cur) => {
+    const id = Math.max(0, ...st.list.map(s => s.id)) + 1;
+    st.list.push(
+      copy && cur ? { ...JSON.parse(JSON.stringify(cur)), id, n: `Сценарий ${id}` } : mepsimBlank(id, `Сценарий ${id}`)
+    );
+    st.cur = id;
+  });
+}
+
+// ===== blocks/mep/mepsim-ui.js =====
+/**
+ * blocks/mep/mepsim-ui
+ *
+ * The panel of the simulation of the MEP mode: the button «Симуляция» of the bar of the mode, the scenario (the fixtures docked with the assemblies, the
+ * switch «льёт» of each, «Все», «Ни одного», «Расчётный случай по норме»), the start and the stop, «Запустить отсюда» of a fixture or of the selected
+ * part, the pause and the speed, the list of the errors (a click turns the camera to the place), the pieces with their numbers, the assumptions and what
+ * the norms do not give. The simulation never starts by itself; while it is shown, a change of the scenario or of the assembly redraws it. On a phone
+ * (view only) the panel works the same, the scenarios are kept for the session and the project is not changed.
+ */
+
+
+
+
+
+
+
+
+
+
+const MEPSIMUI = { root: null, btn: null, obs: null, tab: 'err' };
+/** The medium of the system of the mode ('k'). */
+const mepsimMed = () => (mepmSys() || {}).med || 'k';
+/** The network of the mode solved without a picture: the fixtures for the list before the first run. */
+function mepsimPeek() {
+  const Y = mepmSys();
+  return Y ? simSolve(mepsimNet(Y), mepsimScn(Y.med, MEPM.ro), {}) : null;
+}
+/** A row «label : value». */
+const mepsimRow = (l, v) => '<div class="mepm-row"><span>' + esc(l) + '</span><b>' + v + '</b></div>';
+/** The markup of the panel. */
+function mepsimHTML() {
+  const Y = mepmSys();
+  if (!Y) return '';
+  const med = mepsimMed(),
+    ro = MEPM.ro;
+  const st = mepsimStore(med, ro, false),
+    scn = mepsimScn(med, ro);
+  const R = MEPSIM.res || mepsimPeek();
+  const h = [];
+  h.push(
+    '<div class="mepsim-head"><b>Симуляция · канализация</b><button data-s="close" title="Закрыть и остановить симуляцию" aria-label="Закрыть">✕</button></div>'
+  );
+  if (!Y.sim) {
+    h.push('<div class="mepm-note warn">Для этой системы симуляции пока нет.</div>');
+    return h.join('');
+  }
+  // the scenario
+  const list = st ? st.list : [scn];
+  h.push(
+    '<div class="mepm-row"><span>Сценарий</span><select data-s="scn" aria-label="Сценарий">' +
+      list
+        .map(
+          s =>
+            '<option value="' + escNum(s.id) + '"' + (s.id === scn.id ? ' selected' : '') + '>' + esc(s.n) + '</option>'
+        )
+        .join('') +
+      '</select></div>' +
+      '<div class="mepm-btns"><button data-s="scnNew" title="Новый сценарий">Новый</button><button data-s="scnCopy" title="Копия текущего сценария">Копия</button>' +
+      (list.length > 1 ? '<button data-s="scnDel" title="Удалить текущий сценарий">Удалить</button>' : '') +
+      '</div>'
+  );
+  h.push(
+    '<div class="mepm-seg mepsim-mode" role="group" aria-label="Что считать"><button data-s="mode" data-v="man" class="' +
+      (scn.mode !== 'norm' ? 'on' : '') +
+      '" title="Расход участка — сумма расходов приборов, которые льют">Выбранные приборы</button><button data-s="mode" data-v="norm" class="' +
+      (scn.mode === 'norm' ? 'on' : '') +
+      '" title="Расчётный расход по формулам одновременности СП 30.13330.2020">Расчётный случай по норме</button></div>'
+  );
+  const fx = R ? R.fixtures : [];
+  h.push('<div class="mepm-sub">Потребители' + (fx.length ? ' · ' + fx.length : '') + '</div>');
+  if (!fx.length)
+    h.push(
+      '<div class="mepm-note">Со сборкой не состыкован ни один прибор. Состыкуйте выпуски приборов («Состыковать»).</div>'
+    );
+  else {
+    if (scn.mode !== 'norm')
+      h.push('<div class="mepm-btns"><button data-s="all">Все</button><button data-s="none">Ни одного</button></div>');
+    for (const f of fx) {
+      const on = scn.mode === 'norm' ? f.q != null : !!(scn.on && scn.on[f.key]);
+      h.push(
+        '<div class="mepsim-fx' +
+          (f.q == null ? ' nodata' : '') +
+          '">' +
+          '<label title="' +
+          esc(f.src || 'расход прибора нормой не задан') +
+          '"><input type="checkbox" data-s="fx" data-k="' +
+          esc(f.key) +
+          '"' +
+          (on ? ' checked' : '') +
+          (scn.mode === 'norm' || f.q == null ? ' disabled' : '') +
+          '> <span>' +
+          esc(f.n) +
+          '</span></label>' +
+          '<i>' +
+          (f.q != null ? esc(simNum(f.q)) + ' л/с' : 'нет данных нормы') +
+          '</i>' +
+          (f.q != null
+            ? '<button data-s="fromFx" data-k="' +
+              esc(f.key) +
+              '" title="Запустить отсюда: только этот прибор и путь от него до стояка">▶ отсюда</button>'
+            : '') +
+          '</div>'
+      );
+    }
+  }
+  if (scn.mode === 'norm')
+    h.push(
+      '<div class="mepm-row"><span>Жителей, чел.</span><input type="number" min="1" step="1" data-s="U" value="' +
+        esc(scn.U > 0 ? scn.U : '') +
+        '" placeholder="задайте" aria-label="Число жителей"></div>' +
+        '<div class="mepm-row"><span>Дом (табл. А.2)</span><select data-s="house" aria-label="Тип жилого дома">' +
+        SIMK.a2
+          .map(
+            (a, i) =>
+              '<option value="' + escNum(i) + '"' + (i === scn.house ? ' selected' : '') + '>' + esc(a.n) + '</option>'
+          )
+          .join('') +
+        '</select></div>'
+    );
+  h.push(
+    '<details class="mepsim-par"><summary>Исходные данные</summary>' +
+      '<div class="mepm-row"><span>Стояк</span><select data-s="vent" aria-label="Вентиляция стояка">' +
+      SIMK.vents
+        .map(
+          ([k, n]) =>
+            '<option value="' +
+            esc(k) +
+            '"' +
+            (k === (scn.vent || 'vent') ? ' selected' : '') +
+            '>' +
+            esc(n) +
+            '</option>'
+        )
+        .join('') +
+      '</select></div>' +
+      '<div class="mepm-row"><span>K<sub>э</sub>, мм</span><input type="number" min="0.001" step="0.001" data-s="ke" value="' +
+      esc(scn.ke > 0 ? scn.ke * 1000 : '') +
+      '" placeholder="' +
+      esc(simNum(SIMK.ke * 1000, 3)) +
+      ' — допущение" aria-label="Эквивалентная шероховатость, мм"></div>' +
+      '<div class="mepm-row"><span>Наибольшее h/d</span><input type="number" min="0.3" max="1" step="0.05" data-s="hmax" value="' +
+      esc(scn.hmax > 0 ? scn.hmax : '') +
+      '" placeholder="нет данных нормы" aria-label="Наибольшее наполнение"></div>' +
+      '</details>'
+  );
+  // the run
+  const run = MEPSIM.on;
+  h.push(
+    '<div class="mepsim-run"><button data-s="run" class="pri" title="Посчитать и показать воду в трубах для всей системы">' +
+      (run ? '↻ Вся система' : '▶ Запустить') +
+      '</button>' +
+      '<button data-s="fromSel" title="Запустить отсюда: выберите деталь в 3D — считается и показывается только путь ниже по течению от неё">▶ От выбранной детали</button>' +
+      (run ? '<button data-s="stop" title="Остановить: убрать воду и метки">■ Стоп</button>' : '') +
+      '</div>'
+  );
+  if (run) {
+    h.push(
+      '<div class="mepsim-run"><button data-s="pause" title="Пауза / продолжить">' +
+        (MEPSIM.paused ? '▶' : '⏸') +
+        '</button>' +
+        [0.5, 1, 4]
+          .map(
+            k =>
+              '<button data-s="rate" data-v="' +
+              escNum(k) +
+              '" class="' +
+              (MEPSIM.rate === k ? 'on' : '') +
+              '">×' +
+              esc(simNum(k, 1)) +
+              '</button>'
+          )
+          .join('') +
+        '</div>'
+    );
+    const res = MEPSIM.res;
+    if (res.from) h.push('<div class="mepm-note">Запущено с места: показан только путь ниже по течению.</div>');
+    h.push(mepsimRow('Расход на выпуске', esc(simNum(res.total)) + ' л/с'));
+    for (const n of res.notes) h.push('<div class="mepm-note warn">' + esc(n.msg) + '</div>');
+    h.push(
+      '<div class="mepsim-leg"><i class="ok"></i>норма<i class="warn"></i>близко к пределу<i class="bad"></i>нарушение</div>' +
+        '<div class="mepm-seg mepsim-tabs" role="tablist"><button data-s="tab" data-v="err" class="' +
+        (MEPSIMUI.tab === 'err' ? 'on' : '') +
+        '">Ошибки · ' +
+        escNum(res.errs.length) +
+        '</button><button data-s="tab" data-v="seg" class="' +
+        (MEPSIMUI.tab === 'seg' ? 'on' : '') +
+        '">Участки</button><button data-s="tab" data-v="src" class="' +
+        (MEPSIMUI.tab === 'src' ? 'on' : '') +
+        '">Нормы</button></div>'
+    );
+    if (MEPSIMUI.tab === 'err') {
+      if (!res.errs.length) h.push('<div class="mepm-note ok">Ошибок нет</div>');
+      res.errs.forEach((er, i) =>
+        h.push(
+          '<button class="mepm-chk ' +
+            esc(er.sev) +
+            '" data-s="err" data-i="' +
+            escNum(i) +
+            '" title="' +
+            esc(er.src) +
+            '"><b>' +
+            esc(MEPSIM_ERR[er.code] || 'Ошибка') +
+            '.</b> ' +
+            esc(er.msg) +
+            (er.hint ? '<em> Что менять: ' + esc(er.hint) + '.</em>' : '') +
+            '</button>'
+        )
+      );
+    } else if (MEPSIMUI.tab === 'seg') {
+      const rows = res.segs.filter(s => s.pipe && !s.stub && (s.q > 0 || s.still || s.q == null));
+      if (!rows.length) h.push('<div class="mepm-note">Вода не идёт: включите приборы.</div>');
+      h.push('<div class="mepsim-tbl">');
+      for (const s of rows)
+        h.push(
+          '<button class="mepsim-seg ' +
+            esc(s.st) +
+            '" data-s="seg" data-k="' +
+            esc(s.key) +
+            '" title="' +
+            esc(s.why || '') +
+            '"><span>' +
+            esc(s.name) +
+            (s.vert ? ' · верт.' : ' · i ' + esc(simNum(s.i * 1000, 1))) +
+            '</span>' +
+            '<i>' +
+            (s.q == null
+              ? 'нет данных нормы'
+              : esc(simNum(s.q)) +
+                ' л/с' +
+                (s.vert || s.hd == null || s.still
+                  ? ''
+                  : ' · h/d ' + esc(simNum(s.hd)) + ' · ' + esc(simNum(s.v)) + ' м/с')) +
+            '</i></button>'
+        );
+      h.push('</div>');
+    } else {
+      h.push('<div class="mepm-sub">Допущения</div>');
+      for (const t of res.assumed) h.push('<div class="mepm-note warn">' + esc(t) + '</div>');
+      if (!res.assumed.length) h.push('<div class="mepm-note ok">Нет</div>');
+      h.push('<div class="mepm-sub">Нет данных нормы</div>');
+      for (const t of res.missing) h.push('<div class="mepm-note">' + esc(t) + '</div>');
+      h.push(
+        '<div class="mepm-sub">Источники</div><div class="mepm-note">' +
+          [
+            SIMK.a1Src,
+            SIMK.hydSrc,
+            SIMK.clean.src,
+            SIMK.riser.src[res.vent] || SIMK.riser.src.vent,
+            (Y.sim.diSrc || '') + ' (внутренние диаметры)'
+          ]
+            .map(esc)
+            .join('<br>') +
+          '</div>'
+      );
+    }
+  } else
+    h.push(
+      '<div class="mepm-note">Симуляция запускается только вручную. Отметьте приборы, которые льют, и нажмите «Запустить».</div>'
+    );
+  return h.join('');
+}
+/** Redraws the panel (keeps its scroll). */
+function mepsimDraw() {
+  const r = MEPSIMUI.root;
+  if (!r || !MEPSIM.open) return;
+  const y = r.scrollTop,
+    open = !!(r.querySelector('.mepsim-par') || {}).open;
+  r.innerHTML = mepsimHTML();
+  const d = r.querySelector('.mepsim-par');
+  if (d && open) d.open = true;
+  r.scrollTop = y;
+  if (MEPSIMUI.btn) MEPSIMUI.btn.classList.toggle('on', MEPSIM.open);
+}
+/** Runs again when a run is shown (after a change of the scenario or of the assembly) and redraws the panel. */
+function mepsimAgain() {
+  if (MEPSIM.on) mepsimRun();
+  mepsimDraw();
+}
+/** Changes the current scenario by fn(scenario) and redraws. */
+function mepsimSet(fn) {
+  mepsimScnDo(mepsimMed(), MEPM.ro, (st, cur) => fn(cur, st));
+  mepsimAgain();
+}
+/** The key of the network part of the selected detail of the assembly being edited, or null. */
+function mepsimSelKey() {
+  const e = mepmAsm();
+  return e && MEPM.ed.sel.length ? e.id + ':' + MEPM.ed.sel[0] : null;
+}
+/** Selects the part of the network key «<assembly>:<part>» in the editor when it belongs to the assembly being edited. */
+function mepsimSelect(key) {
+  const i = String(key).indexOf(':');
+  const e = mepmAsm();
+  if (e && String(e.id) === String(key).slice(0, i)) MEPED.select([String(key).slice(i + 1)]);
+}
+/** The clicks and the fields of the panel. */
+function mepsimBind(root) {
+  root.addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (!b || !root.contains(b)) return;
+    const d = b.dataset,
+      med = mepsimMed();
+    switch (d.s) {
+      case 'close':
+        return mepsimOpen(false);
+      case 'scnNew':
+      case 'scnCopy':
+        mepsimScnAdd(med, MEPM.ro, d.s === 'scnCopy');
+        return mepsimAgain();
+      case 'scnDel':
+        return mepsimSet((cur, st) => {
+          st.list = st.list.filter(s => s !== cur);
+        });
+      case 'mode':
+        return mepsimSet(cur => {
+          cur.mode = d.v === 'norm' ? 'norm' : 'man';
+        });
+      case 'all':
+      case 'none': {
+        const fx = (MEPSIM.res || mepsimPeek() || { fixtures: [] }).fixtures;
+        return mepsimSet(cur => {
+          cur.on = {};
+          if (d.s === 'all') for (const f of fx) if (f.q != null) cur.on[f.key] = 1;
+        });
+      }
+      case 'run':
+        mepsimRun({ from: null });
+        return mepsimDraw();
+      case 'fromSel': {
+        const k = mepsimSelKey();
+        if (!k) return log('Симуляция отсюда: сначала выберите деталь сборки в 3D', true);
+        const res = mepsimRun({ from: { part: k } });
+        if (res && !res.fixtures.some(f => f.on))
+          log('Выше выбранной детали нет включённых приборов: отметьте их в сценарии', true);
+        return mepsimDraw();
+      }
+      case 'fromFx':
+        mepsimRun({ from: { fx: d.k } });
+        return mepsimDraw();
+      case 'stop':
+        mepsimStop();
+        return mepsimDraw();
+      case 'pause':
+        mepsimRate(0, !MEPSIM.paused);
+        return mepsimDraw();
+      case 'rate':
+        mepsimRate(+d.v, false);
+        return mepsimDraw();
+      case 'tab':
+        MEPSIMUI.tab = d.v;
+        return mepsimDraw();
+      case 'err': {
+        const er = MEPSIM.res && MEPSIM.res.errs[+d.i];
+        if (!er) return;
+        mepsimLookAt(er.at);
+        return mepsimSelect(er.key);
+      }
+      case 'seg': {
+        const s = MEPSIM.res && MEPSIM.res.segs.find(x => x.key === d.k);
+        if (!s) return;
+        const a = s.pts[0],
+          c = s.pts[s.pts.length - 1];
+        mepsimLookAt([(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2]);
+        return mepsimSelect(s.key);
+      }
+    }
+  });
+  root.addEventListener('change', ev => {
+    const t = ev.target,
+      k = t.dataset && t.dataset.s;
+    if (!k) return;
+    const num = () => +String(t.value).replace(',', '.');
+    if (k === 'scn')
+      return mepsimSet((cur, st) => {
+        st.cur = +t.value;
+      });
+    if (k === 'fx')
+      return mepsimSet(cur => {
+        cur.on = cur.on || {};
+        if (t.checked) cur.on[t.dataset.k] = 1;
+        else delete cur.on[t.dataset.k];
+      });
+    if (k === 'U') return mepsimSet(cur => (cur.U = num() > 0 ? Math.round(num()) : null));
+    if (k === 'house') return mepsimSet(cur => (cur.house = +t.value));
+    if (k === 'vent') return mepsimSet(cur => (cur.vent = t.value));
+    if (k === 'ke') return mepsimSet(cur => (cur.ke = num() > 0 ? num() / 1000 : null));
+    if (k === 'hmax') return mepsimSet(cur => (cur.hmax = num() > 0 && num() <= 1 ? num() : null));
+  });
+  for (const t of ['pointerdown', 'pointerup', 'wheel', 'dblclick', 'contextmenu', 'keydown'])
+    root.addEventListener(t, ev => ev.stopPropagation());
+}
+/** Opens or closes the panel of the simulation (closing stops the run). */
+function mepsimOpen(on) {
+  if (!MEPM.on) on = false;
+  MEPSIM.open = !!on;
+  if (on) {
+    if (!MEPSIMUI.root) {
+      MEPSIMUI.root = document.createElement('div');
+      MEPSIMUI.root.id = 'mepsim';
+      MEPSIMUI.root.className = 'mepsim';
+      mepsimBind(MEPSIMUI.root);
+    }
+    if (MEPSIMUI.root.parentNode !== V3.host) V3.host.appendChild(MEPSIMUI.root);
+    MEPSIMUI.root.classList.toggle('ro', MEPM.ro);
+    mepsimDraw();
+  } else {
+    mepsimStop();
+    if (MEPSIMUI.root && MEPSIMUI.root.parentNode) MEPSIMUI.root.parentNode.removeChild(MEPSIMUI.root);
+    if (MEPSIMUI.btn) MEPSIMUI.btn.classList.remove('on');
+  }
+  document.documentElement.toggleAttribute('data-mepsim', !!on);
+}
+/** Puts the button «Симуляция» into the bar of the mode (the bar is rebuilt by the mode: the button is put back). */
+function mepsimButton() {
+  const bar = document.querySelector('#mepmBar');
+  if (!bar || bar.querySelector('#mepsimBtn')) return;
+  const b = document.createElement('button');
+  b.id = 'mepsimBtn';
+  b.type = 'button';
+  b.textContent = 'Симуляция ▶';
+  b.title =
+    'Симуляция канализации: какие приборы льют, расход, наполнение и скорость в трубах, ошибки на месте. Запускается только вручную';
+  b.classList.toggle('on', MEPSIM.open);
+  b.onclick = ev => {
+    ev.stopPropagation();
+    mepsimOpen(!MEPSIM.open);
+  };
+  const exit = bar.querySelector('[data-c="exit"]');
+  bar.insertBefore(b, exit || null);
+  MEPSIMUI.btn = b;
+}
+/** Wires the simulation to the mode: the button appears with the mode, the run ends with it; a change of the document redraws a shown run. */
+function mepsimInit() {
+  bus.on('mep:mode', o => {
+    if (o.on) {
+      mepsimButton();
+      const host = document.querySelector('#mepm');
+      if (host && typeof MutationObserver !== 'undefined') {
+        if (MEPSIMUI.obs) MEPSIMUI.obs.disconnect();
+        MEPSIMUI.obs = new MutationObserver(mepsimButton);
+        MEPSIMUI.obs.observe(host, { childList: true });
+      }
+    } else {
+      if (MEPSIMUI.obs) MEPSIMUI.obs.disconnect();
+      MEPSIMUI.obs = null;
+      mepsimOpen(false);
+    }
+  });
+  const again = () => {
+    if (!MEPM.on || !MEPSIM.open || MEPSIM.ver === documentState.docVer) return;
+    Promise.resolve().then(() => {
+      if (MEPM.on && MEPSIM.open) mepsimAgain();
+    });
+  };
+  afterChange(again, 95);
+  afterRestore(again, 95);
+}
+mepsimInit();
+
+// ===== blocks/mep/mepsim-view.js =====
+/**
+ * blocks/mep/mepsim-view
+ *
+ * The simulation of the MEP mode in the 3D scene: the state of the run (MEPSIM — not a part of the document), the start and the stop, the picture of the
+ * result — the water in the pipes (the level by the calculated filling, the bands that run with the velocity of the piece, the colour by the state) and the
+ * marks of the errors at their places. The picture is the layer of a simulation of the flow effect of the 3D view (view3d/flow-fx.js: flowFxSim): the water
+ * is drawn over the pipes (no depth test) as a body of the inner section filled to the level, so it is seen «through the wall» of a pipe.
+ */
+
+
+
+
+
+/**
+ * The state of the simulation: on — a run is shown; res — its result (simSolve), never written to the project; from — the place it is started from
+ * ({ part } | { fx } | null — the whole system); rate — the factor of the time (0,5 | 1 | 4); paused; ver — the version of the document of the result.
+ */
+const MEPSIM = { on: false, open: false, res: null, from: null, rate: 1, paused: false, ver: -1 };
+/** The short names of the errors for the marks and the list. */
+const MEPSIM_ERR = {
+  over: 'Переполнение',
+  fill: 'Наполнение выше предела',
+  noclean: 'Нет самоочищения',
+  back: 'Контруклон: вода стоит',
+  flat: 'Нет уклона',
+  riser: 'Перегруз стояка',
+  sock: 'Раструб против потока',
+  backup: 'Подпор прибора'
+};
+/** The number line of the mark of an error (the value that breaks the rule). */
+function mepsimErrVal(er, s) {
+  if (!s) return '';
+  if (er.code === 'over') return `${simNum(s.q)} > ${simNum(s.qmax)} л/с`;
+  if (er.code === 'fill') return `h/d ${simNum(s.hd)}`;
+  if (er.code === 'noclean') return `V ${simNum(s.v)} м/с · h/d ${simNum(s.hd)}`;
+  if (er.code === 'back' || er.code === 'flat') return `уклон ${simNum(s.i * 1000, 1)} мм/м`;
+  if (er.code === 'riser' && s.riser) return `${simNum(s.q)} > ${simNum(s.riser.cap)} л/с`;
+  return '';
+}
+/** What the layer of the flow effect draws for a result: { segs, marks }. */
+function mepsimPicture(res) {
+  const by = new Map(res.segs.map(s => [s.key, s]));
+  const segs = [];
+  for (const s of res.segs) {
+    if (!(s.still || (s.q > 0 && s.st !== 'idle'))) continue;
+    const one = {
+      pts: s.pts,
+      r: (s.di || s.dn * 0.92) / 2,
+      // a piece whose filling the norms do not give (no K_э, a vertical one) is shown as a thin stream
+      fill: s.still ? s.hd : s.vert ? 0.3 : s.hd != null ? s.hd : 0.15,
+      v: s.v != null && s.v > 0 ? s.v : s.vert ? 1 : 0.5,
+      st: s.st,
+      still: s.still
+    };
+    segs.push(one);
+    for (const pts of s.alt || []) segs.push({ ...one, pts });
+  }
+  const marks = res.errs.map(er => ({
+    at: er.at,
+    l1: MEPSIM_ERR[er.code] || 'Ошибка',
+    l2: mepsimErrVal(er, by.get(er.key)),
+    sev: er.sev
+  }));
+  return { segs, marks };
+}
+/**
+ * Runs the simulation of the system of the mode and shows it: the network is read from the assemblies, solved for the current scenario and drawn.
+ * @param {{from?:{part?:string,fx?:string}|null}} [o]  from — «запустить отсюда»; without o the place of the last run is kept
+ * @returns {object|null} the result (simSolve), or null when the mode is off
+ */
+function mepsimRun(o) {
+  const Y = mepmSys();
+  if (!MEPM.on || !Y) return null;
+  if (o && 'from' in o) MEPSIM.from = o.from || null;
+  const net = mepsimNet(Y);
+  const res = simSolve(net, mepsimScn(Y.med, MEPM.ro), { from: MEPSIM.from });
+  MEPSIM.res = res;
+  MEPSIM.ver = documentState.docVer;
+  MEPSIM.on = true;
+  flowFxSim(mepsimPicture(res));
+  flowFxSimRate(MEPSIM.paused ? 0 : MEPSIM.rate);
+  req3();
+  return res;
+}
+/** Stops the simulation: the water and the marks are removed, the assemblies look as before. */
+function mepsimStop() {
+  if (!MEPSIM.on && !MEPSIM.res) return;
+  MEPSIM.on = false;
+  MEPSIM.res = null;
+  MEPSIM.from = null;
+  flowFxSim(null);
+  req3();
+}
+/** Sets the speed of the animation: 0,5 | 1 | 4; pause — true / false (omitted — kept). */
+function mepsimRate(k, pause) {
+  if (k) MEPSIM.rate = k;
+  if (pause != null) MEPSIM.paused = !!pause;
+  flowFxSimRate(MEPSIM.paused ? 0 : MEPSIM.rate);
+}
+/** Turns the camera to the level point at (mm), keeping the direction of the view, about `dist` mm away. */
+function mepsimLookAt(at, dist = 2600) {
+  if (!V3.inited || !at) return;
+  const c = new THREE.Vector3(at[0], at[1], at[2]);
+  const dir = V3.cam.position.clone().sub(V3.ctl.target).normalize();
+  V3.cam.position.copy(c).add(dir.multiplyScalar(dist));
+  V3.ctl.target.copy(c);
+  V3.ctl.update();
+  req3();
+}
+
 // ===== blocks/network/cam-calc.js =====
 /**
  * blocks/network/cam-calc
@@ -276620,8 +278735,8 @@ const pkmRodRows = e => clampRodRows(e.parts.filter(pkmIsClamp).map(pkmItem));
 /* ---- the flow and the checks of a gravity sewer ---- */
 /** The flow in a piece of a pipe: it enters at the socket and leaves at the plain end (the socket looks against the flow): [from, to] port ids. */
 const pkmFlow = pt => (pt.k === 'run' ? ['b', 'a'] : null);
-/** The least slope of a horizontal pipe of DN d (the table of the program SEW_MIN: СП 30.13330). */
-const pkmSlopeMin = d => SEW_MIN[d] || 0.02;
+/** The least slope of a horizontal pipe of DN d: the rule 1/d of СП 30.13330.2020, 19.1 (sewSlopeMin — the same one the simulation takes). */
+const pkmSlopeMin = d => sewSlopeMin(d) || 0;
 /** The caption of a piece of a pipe on the plan: «Ø110 · i 0,02» (the slope of a horizontal piece along the flow), «Ø110» for a vertical one. */
 function pkmCaption(pt) {
   if (pt.k !== 'run') return '';
@@ -276669,7 +278784,11 @@ function pkmChecks(kit, e) {
       });
       seen.add(pt.id);
     } else if (i < mn - 0.0005)
-      out.push({ sev: 'warn', msg: `${nm}: уклон ${pkmMm(i)} мм/м меньше наименьшего ${pkmMm(mn)} мм/м`, part: pt.id });
+      out.push({
+        sev: 'warn',
+        msg: `${nm}: уклон ${pkmMm(i)} мм/м меньше наименьшего ${pkmMm(mn)} мм/м (1/D; ${SEW_SLOPE_SRC.split(';')[0]})`,
+        part: pt.id
+      });
   }
   // by the way to the riser: from the part docked with a socket of another element, joint by joint
   const sinks = [];
@@ -276876,6 +278995,103 @@ function pkmFromAuto(kit, a, pipes) {
 }
 /** The axes of a part for the plan and the bodies: a fastener has none. */
 const pkmAxes = (kit, pt) => (pkmIsClamp(pt) ? [] : asmLibAxes(kit, pt));
+
+// ===== blocks/plumbing/asm-sewer-sim.js =====
+/**
+ * blocks/plumbing/asm-sewer-sim
+ *
+ * What the simulation of the sewer of the MEP mode (blocks/mep/mepsim-core.js) asks of the series POLO-KAL NG: the inner diameter of a pipe by its DN (the
+ * table of the manual of Poloplast) and which row of the table А.1 of СП 30.13330.2020 a fixture of the project is (the simulation keeps the rows and their
+ * numbers; here is only the knowledge of the kinds of the fixtures of this block). The record is given to the system as `sim` (asm-sewer.js).
+ */
+/**
+ * The inner diameter di of a pipe POLO-KAL NG by DN, mm. Source: Poloplast, technical manual POLO-KAL NG, 2.1 «Pipe geometry», p. 20 (the knowledge base:
+ * «10 Производители/Poloplast/POLO-KAL NG.md», the column di).
+ */
+const PK_DI = {
+  32: 28.4,
+  40: 36.4,
+  50: 46.0,
+  75: 69.8,
+  90: 84.0,
+  110: 103.2,
+  125: 117.2,
+  160: 150.2,
+  200: 186.4,
+  250: 232.8
+};
+/**
+ * The least slope of a horizontal sewer pipe of the outer diameter d, mm — the one rule of the program for the checks of an assembly of the MEP mode
+ * (pkmChecks, the system record `slopeMin`) and for the simulation (mepsim-core.js): СП 30.13330.2020, 19.1 — a piece whose self-cleaning is not shown by
+ * calculation is laid at the slope 1/d (СП 40-107-2003, 4.14: «не менее 1/D»; D — the outer diameter in mm, СП 30.13330.2016, 8.4.2). The knowledge base:
+ * «20 Монтаж и нормы/Нормы MEP — канализация (для симуляции).md», section 4. The table SEW_MIN (pipes.js) stays for the auto route only.
+ * @param {number} d  the outer diameter (DN of the series), mm
+ * @returns {number|null}  the slope (a fraction), null without a diameter
+ */
+function sewSlopeMin(d) {
+  return d > 0 ? 1 / d : null;
+}
+/** The source of sewSlopeMin for the messages and the panels. */
+const SEW_SLOPE_SRC = 'СП 30.13330.2020, п. 19.1 (нерасчётный участок — уклон 1/d); СП 40-107-2003, п. 4.14';
+/** The source of PK_DI for the panels. */
+const PK_DI_SRC = 'Poloplast, руководство POLO-KAL NG, разд. 2.1, стр. 20';
+
+/**
+ * The row of the table А.1 (СП 30.13330.2020) of the fixture f docked by its sewer port w: { row (the key of the row in the simulation), n (the name for
+ * the list), w (true — the fixture draws water: it counts in the number of fixtures N of the formula of the probability), note } — or null when the kind
+ * has no row (its flow is not known: «нет данных нормы»).
+ */
+function pkSimFix(f, w) {
+  if (!f || f.type !== 'fix') return null;
+  const c = f.cfg || {},
+    d = (w && w.d) || 0;
+  const trap = d >= 100 ? 'trap100' : 'trap50';
+  switch (f.kind) {
+    case 'wcinst':
+    case 'wcfloor':
+      return { row: 'wc', n: 'Унитаз', w: true };
+    case 'sink':
+    case 'tecemod':
+      return { row: 'basin', n: 'Умывальник', w: true };
+    case 'ksink':
+      return { row: 'ksink', n: 'Мойка', w: true };
+    case 'bath':
+      return { row: 'bath', n: 'Ванна', w: true };
+    case 'shower':
+      return c.base === 'tray'
+        ? { row: 'showerLow', n: 'Душ с поддоном', w: true, note: 'поддон принят мелким (строка 10 таблицы А.1)' }
+        : { row: trap, n: 'Душ с трапом', w: true };
+    case 'fdrain':
+      return { row: trap, n: 'Трап', w: false };
+    case 'washer':
+      return { row: 'washer', n: 'Стиральная машина', w: true };
+    case 'vtrap':
+      return /dish/.test(c.app || '')
+        ? { row: 'dishwasher', n: 'Посудомоечная машина', w: true }
+        : { row: 'washer', n: 'Стиральная машина', w: true };
+    case 'wout':
+      // an outlet of the wall for a fixture that is not drawn: by its use
+      return c.use === 'basin'
+        ? { row: 'basin', n: 'Умывальник (вывод)', w: true }
+        : c.use === 'bidet'
+          ? { row: 'bidet', n: 'Биде (вывод)', w: true }
+          : c.use === 'wc'
+            ? { row: 'wc', n: 'Унитаз (вывод)', w: true }
+            : c.use === 'washer'
+              ? { row: 'washer', n: 'Стиральная машина (вывод)', w: true }
+              : null;
+    default:
+      return null;
+  }
+}
+/** The record of the simulation of the series: di(d) → mm or null, diSrc, fix(f, w) → the row of a fixture, mat — the material of the tables of the risers. */
+const PK_SIM = {
+  di: d => PK_DI[d] || null,
+  dns: () => Object.keys(PK_DI).map(Number),
+  diSrc: PK_DI_SRC,
+  fix: pkSimFix,
+  mat: 'pp'
+};
 
 // ===== blocks/plumbing/sewer-fit.js =====
 /**
@@ -278649,6 +280865,7 @@ function sfitPurchase(ents, extra) {
 
 
 
+
 /** The id of the system. */
 const PKA_SYS = 'polokal';
 /** A pipe of the series for the names of the rows: { sser, d }. */
@@ -278739,6 +280956,8 @@ asmSystem(PKA_SYS, {
   slopeMin: pkmSlopeMin,
   checks: e => pkmChecks(PKA_KIT, e),
   xport: pkmXPort,
+  /** What the simulation of the MEP mode asks of the series (asm-sewer-sim.js): the inner diameters and the rows of the fixtures. */
+  sim: PK_SIM,
   /** The fasteners set by hand (the MEP mode): a clamp at a point of a pipe, its turn, its point on the wall, the offer by the step of the manual. */
   clips: [
     ['m8', 'POLO-CLIP M8'],

@@ -126,7 +126,7 @@ Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cu
 | `cullBox` | 597 | — | World box of an object (padded: parts that swing out of it — a door leaf, a drawer — stay inside), cached until its transform or child coun… |
 | `cullOutside` | 639 | — | Hides the element objects (children of the scene's top groups: the model root, the extra groups of the views) whose box lies wholly on the… |
 
-### src/blocks/view3d/index.js (67 строк)
+### src/blocks/view3d/index.js (69 строк)
 
 Публичный API блока view3d; генерируется tools/imports.js — не править вручную
 
@@ -188,7 +188,7 @@ three.js scene, materials, mesh groups, 3D view state
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `V3` | 24 | э | 3D (shell 6, views 6, mep 4, building 3, commands 2, drafting 1, furniture 1) |
+| `V3` | 24 | э | 3D (mep 6, shell 6, views 6, building 3, commands 2, drafting 1, furniture 1) |
 | `sceneState` | 38 | э | Mutable state of this module that other modules read or change (shell 6, views 2, commands 1, drafting 1, electrical 1, hvac 1, mep 1, network 1, view2d 1) |
 | `is3D` | 43 | э | (shell 2, io 1) |
 | `MATC` | 44 | в |  |
@@ -220,7 +220,7 @@ three.js scene, materials, mesh groups, 3D view state
 | `camLocked` | 885 | в | Is the 3D window in the view from a camera that is locked («Зафиксировать камеру»): the gestures do not move the view |
 | `camNavDone` | 894 | — | The end of a gesture that moved the 3D window: in the view from a camera that is not locked, `V3.camView.onNav` (views/camera.js) writes th… |
 | `camShot` | 912 | э | A picture of the view from a camera exactly `w` × `h` px (PNG data URL): the drawing buffer is set to that size for one frame, the lens is… (views 1) |
-| `req3` | 951 | э | (mep 3, shell 3, views 3, commands 1, furniture 1) |
+| `req3` | 951 | э | (mep 4, shell 3, views 3, commands 1, furniture 1) |
 | `cats3` | 966 | в |  |
 
 ### src/blocks/view3d/surface.js (283 строк)
@@ -256,50 +256,53 @@ Registry of the WebGL renderers of the page
 | `glSweep` | 171 | э | One pass of the pool: an auxiliary renderer that has not been on screen or in use for its idle time is released (shell 1) |
 | `glStats` | 191 | э | The live contexts of the pool, for the diagnostics and the tests (shell 1) |
 
-### src/blocks/view3d/flow-fx.js (880 строк)
+### src/blocks/view3d/flow-fx.js (1028 строк)
 
 Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `flowFxState` | 33 | э | State of the effect: `hl` — the highlight of the path on the selection is on (the master switch: off — no path, no dimming, no glow, no flo… (views 2, shell 1) |
-| `flowFxDims` | 75 | — | True when the object of the element `id` must be dimmed because a path is on show and the element is not on it |
-| `flowFxBody` | 90 | — | Material of the body of a line of the path on show (a pipe or a cable of `P.ids`), or null for any other element |
-| `flowGlowMat` | 141 | — | Shader material of the glow: one per system colour and sprite size, shared by the paths of one build (`sh.mats`) |
-| `flowFxLimits` | 183 | — | Sets the shared uniforms of the glow for the renderer that draws it: the largest sprite is below the point size the device can draw (a spri… |
-| `rrect` | 197 | — | Draws a rounded rectangle path (the canvas of old Safari has no roundRect) |
-| `labelSprite` | 210 | — | Label sprite (two lines) at the point p of the model (mm): dark glass, a thin light frame, a bar of the system colour |
-| `release` | 251 | — | Releases the geometries, materials and textures of the objects under `g` (each once) and takes `g` out of its parent |
-| `flowFxDispose` | 268 | — | Removes the effect objects (geometry, materials, label textures) from the scene |
-| `actOf` | 275 | — | Opaque-ish scalar 0…1 of the load of a path: the program's number (`P.act`) or the middle when it has none |
-| `flowGlowBuild` | 283 | — | Builds the glow of a path: a cloud of particles along the axes of its runs, the colour of the system (`glow` in the list of the state keeps… |
-| `flowFxBuild` | 335 | — | Builds the effect group of a path: the glow cloud, and (not lite) the labels of the sources and the sinks; in the engineering mode also the… |
-| `pointAt` | 376 | — | The point of a run at the distance s from its start (mm, [x, y, z]) |
-| `flowGlowMul` | 389 | — | The particle budget factor of a set of paths: 1 while all fit into the budget of the screen (desktop / phone in AR), more when the lines ar… |
-| `flowFxParticles` | 396 | э | Number of the particles of the glow on the screen now (all the clouds of the effect) (shell 1) |
-| `flowFxTick` | 404 | э | Sets the glow for the time: the bands of light that run along a pipe and the white flashes on a cable (the pulse of a circuit goes from the… (shell 1, views 1) |
-| `flowFxFreeze` | 447 | э | Freezes the time of the effect: the bands of the pipes stand at the time `t` (s) and, when `age` is given, every circuit shows its flash at… (shell 1) |
-| `flowFxScale` | 464 | — | Keeps the arrows and the labels at a steady size on the screen: scaled by the distance to the camera (the base size is the drawn one, the f… |
-| `uiHooks.flowFxScale` | 486 | — |  |
-| `flowFxLoop` | 490 | — | Internal frame loop of the 3D window while the glow moves (AR runs its own frames and calls flowFxTick) |
-| `flowFxShow` | 504 | э | Shows the path (null — hides it): the glow and the labels over the scene, the rest of the model dimmed (shell 1, views 1) |
-| `flowFxSync` | 521 | э | Takes the path from the selection: exactly one pipe or cable route selected shows its line, anything else hides it (shell 1, views 1) |
-| `seen` | 534 | — | True when the object of the element is on the screen (not hidden, not turned fully transparent by the layers of AR) |
-| `flowFxAll` | 551 | — | Overview of the flows (nothing is selected, the highlight, the overview and the animation are on): the light of every visible network of th… |
-| `flowFxOverview` | 598 | э | Turns the overview of all flows on or off (AR: on while the camera view is open) (shell 1, views 1) |
-| `flowFxFaultsOf` | 607 | э | Faults of an element from the checks of the project: a pipe or a cable with a remark (warning or error), a «Не подключено» remark of any el… (views 1) |
-| `faultKind` | 614 | — | True when the issue `i` of the element `e` is a fault of a network the effect shows |
-| `faultCanvas` | 620 | — | Canvas of the fault mark: a red disc with a light ring and a warning triangle, a soft red glow round it |
-| `flowFxFaults` | 653 | — | Marks of the faults (AR): a red mark with the warning icon on the place of each fault — a line with no source (from the flow path), a pipe… |
-| `flowFxMode` | 756 | э | Sets the viewing mode: 'view' (no flow, the selected path stays lit), 'run' (the flow runs, all networks on show), 'eng' (the flow runs, th… (views 1) |
-| `flowFxToggle` | 789 | э | Turns the animation of the flow on or off (the path stays shown); returns the new state (shell 1, views 1) |
-| `flowFxSave` | 796 | — | Saves the switches of the effect for this user (a browser without storage just forgets them) |
-| `flowFxButtons` | 804 | — | The label of the button of the highlight switch: the state is in the text and in `aria-pressed` |
-| `flowFxHighlight` | 820 | э | Turns the highlight of pipes and cables on or off (the master switch; `on` omitted — the other way round) (shell 1, views 1) |
-| `flowFxInit` | 847 | — | Takes the saved choice of the user and the system wish for less motion (called once when the module loads) |
-| `uiHooks.flowFxDims` | 878 | — | applySel3D (build.js) asks the effect through the hooks: the dimming of the other objects and the path of the selection |
-| `uiHooks.flowFxBody` | 879 | — | → flowFxBody |
-| `uiHooks.flowFxSync` | 880 | — | → flowFxSync |
+| `flowFxDims` | 81 | — | True when the object of the element `id` must be dimmed because a path is on show and the element is not on it |
+| `flowFxBody` | 96 | — | Material of the body of a line of the path on show (a pipe or a cable of `P.ids`), or null for any other element |
+| `flowGlowMat` | 147 | — | Shader material of the glow: one per system colour and sprite size, shared by the paths of one build (`sh.mats`) |
+| `flowFxLimits` | 189 | — | Sets the shared uniforms of the glow for the renderer that draws it: the largest sprite is below the point size the device can draw (a spri… |
+| `rrect` | 203 | — | Draws a rounded rectangle path (the canvas of old Safari has no roundRect) |
+| `labelSprite` | 216 | — | Label sprite (two lines) at the point p of the model (mm): dark glass, a thin light frame, a bar of the system colour |
+| `release` | 257 | — | Releases the geometries, materials and textures of the objects under `g` (each once) and takes `g` out of its parent |
+| `flowFxDispose` | 274 | — | Removes the effect objects (geometry, materials, label textures) from the scene |
+| `actOf` | 281 | — | Opaque-ish scalar 0…1 of the load of a path: the program's number (`P.act`) or the middle when it has none |
+| `flowGlowBuild` | 289 | — | Builds the glow of a path: a cloud of particles along the axes of its runs, the colour of the system (`glow` in the list of the state keeps… |
+| `flowFxBuild` | 341 | — | Builds the effect group of a path: the glow cloud, and (not lite) the labels of the sources and the sinks; in the engineering mode also the… |
+| `pointAt` | 382 | — | The point of a run at the distance s from its start (mm, [x, y, z]) |
+| `flowGlowMul` | 395 | — | The particle budget factor of a set of paths: 1 while all fit into the budget of the screen (desktop / phone in AR), more when the lines ar… |
+| `flowFxParticles` | 402 | э | Number of the particles of the glow on the screen now (all the clouds of the effect) (shell 1) |
+| `flowFxTick` | 410 | э | Sets the glow for the time: the bands of light that run along a pipe and the white flashes on a cable (the pulse of a circuit goes from the… (shell 1, views 1) |
+| `flowFxFreeze` | 458 | э | Freezes the time of the effect: the bands of the pipes stand at the time `t` (s) and, when `age` is given, every circuit shows its flash at… (shell 1) |
+| `flowFxScale` | 475 | — | Keeps the arrows and the labels at a steady size on the screen: scaled by the distance to the camera (the base size is the drawn one, the f… |
+| `uiHooks.flowFxScale` | 497 | — |  |
+| `flowFxLoop` | 501 | — | Internal frame loop of the 3D window while the glow moves (AR runs its own frames and calls flowFxTick) |
+| `simLeg` | 536 | — | The mesh data of the water of one leg a → b of a piece: a prism of the section of a round pipe of the radius r filled to `fill` (0…1) — a l… |
+| `flowFxSim` | 585 | э | Shows the layer of a simulation over the scene (null — removes it): the water in the pieces and the marks of the errors (mep 1) |
+| `flowFxSimRate` | 644 | э | Sets the factor of the time of the simulation layer: 0 — a pause, 0,5, 1, 4. (mep 1) |
+| `flowFxShow` | 652 | э | Shows the path (null — hides it): the glow and the labels over the scene, the rest of the model dimmed (shell 1, views 1) |
+| `flowFxSync` | 669 | э | Takes the path from the selection: exactly one pipe or cable route selected shows its line, anything else hides it (shell 1, views 1) |
+| `seen` | 682 | — | True when the object of the element is on the screen (not hidden, not turned fully transparent by the layers of AR) |
+| `flowFxAll` | 699 | — | Overview of the flows (nothing is selected, the highlight, the overview and the animation are on): the light of every visible network of th… |
+| `flowFxOverview` | 746 | э | Turns the overview of all flows on or off (AR: on while the camera view is open) (shell 1, views 1) |
+| `flowFxFaultsOf` | 755 | э | Faults of an element from the checks of the project: a pipe or a cable with a remark (warning or error), a «Не подключено» remark of any el… (views 1) |
+| `faultKind` | 762 | — | True when the issue `i` of the element `e` is a fault of a network the effect shows |
+| `faultCanvas` | 768 | — | Canvas of the fault mark: a red disc with a light ring and a warning triangle, a soft red glow round it |
+| `flowFxFaults` | 801 | — | Marks of the faults (AR): a red mark with the warning icon on the place of each fault — a line with no source (from the flow path), a pipe… |
+| `flowFxMode` | 904 | э | Sets the viewing mode: 'view' (no flow, the selected path stays lit), 'run' (the flow runs, all networks on show), 'eng' (the flow runs, th… (views 1) |
+| `flowFxToggle` | 937 | э | Turns the animation of the flow on or off (the path stays shown); returns the new state (shell 1, views 1) |
+| `flowFxSave` | 944 | — | Saves the switches of the effect for this user (a browser without storage just forgets them) |
+| `flowFxButtons` | 952 | — | The label of the button of the highlight switch: the state is in the text and in `aria-pressed` |
+| `flowFxHighlight` | 968 | э | Turns the highlight of pipes and cables on or off (the master switch; `on` omitted — the other way round) (shell 1, views 1) |
+| `flowFxInit` | 995 | — | Takes the saved choice of the user and the system wish for less motion (called once when the module loads) |
+| `uiHooks.flowFxDims` | 1026 | — | applySel3D (build.js) asks the effect through the hooks: the dimming of the other objects and the path of the selection |
+| `uiHooks.flowFxBody` | 1027 | — | → flowFxBody |
+| `uiHooks.flowFxSync` | 1028 | — | → flowFxSync |
 
 ### src/blocks/view3d/hover-fx.js (69 строк)
 

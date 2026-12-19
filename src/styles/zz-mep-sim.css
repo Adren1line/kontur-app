@@ -1,0 +1,189 @@
+/* The simulation of the MEP mode (blocks/mep/mepsim-ui.js): the panel of the scenario and of the result over the 3D window. */
+#mepsimBtn {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: transparent;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+#mepsimBtn.on {
+  background: #2f9bff;
+  border-color: #2f9bff;
+  color: #fff;
+}
+.mepsim {
+  position: absolute;
+  top: 56px;
+  left: 8px;
+  bottom: 36px;
+  width: 318px;
+  z-index: 40;
+  scrollbar-width: thin;
+  overflow: auto;
+  padding: 10px;
+  font: 12.5px/1.35 var(--f-ui, system-ui, sans-serif);
+  color: var(--fg);
+  /* opaque even where the skin makes its panels glassy: the list of the errors must read over the 3D and the bars under it */
+  background:
+    linear-gradient(var(--panel), var(--panel)),
+    #f2f2f4;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 16%);
+}
+.mepsim button,
+.mepsim select,
+.mepsim input {
+  font: inherit;
+  color: inherit;
+}
+.mepsim-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.mepsim-head button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.mepsim .mepm-seg {
+  display: flex;
+  margin: 6px 0;
+}
+.mepsim .mepm-seg button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 5px 6px;
+  cursor: pointer;
+}
+.mepsim .mepm-seg button.on,
+.mepsim-run button.on {
+  background: var(--acc, #2f9bff);
+  color: #fff;
+}
+.mepsim-fx {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line);
+}
+.mepsim-fx label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.mepsim-fx i {
+  font-style: normal;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+.mepsim-fx.nodata i {
+  color: #c77700;
+}
+.mepsim-fx button,
+.mepsim-run button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  padding: 3px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mepsim-run {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.mepsim-run button.pri {
+  background: #2f9bff;
+  border-color: #2f9bff;
+  color: #fff;
+  font-weight: 600;
+}
+.mepsim-par {
+  margin: 6px 0;
+}
+.mepsim-par summary {
+  cursor: pointer;
+  opacity: 0.8;
+}
+.mepsim .mepm-row input {
+  width: 128px;
+}
+.mepsim-leg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 6px 0 2px;
+  opacity: 0.85;
+}
+.mepsim-leg i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-left: 6px;
+}
+.mepsim-leg i.ok,
+.mepsim-seg.ok {
+  --c: #2f9bff;
+}
+.mepsim-leg i.warn,
+.mepsim-seg.warn {
+  --c: #ffb020;
+}
+.mepsim-leg i.bad,
+.mepsim-seg.bad {
+  --c: #ff4040;
+}
+.mepsim-leg i {
+  background: var(--c);
+}
+.mepsim-seg {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-left: 4px solid var(--c, var(--line));
+  background: transparent;
+  padding: 4px 6px;
+  margin: 2px 0;
+  cursor: pointer;
+}
+.mepsim-seg i {
+  font-style: normal;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+.mepsim .mepm-chk em {
+  display: block;
+  font-style: normal;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+/* while the panel is open the palette of the series gives its place */
+html[data-mepsim] .mepm-pal {
+  display: none;
+}
+/* a phone (view only): the panel is a sheet at the bottom, the card of the assembly gives its place */
+.mepsim.ro {
+  top: auto;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  width: auto;
+  max-height: 38%;
+}
+html[data-mepsim] .mepm.ro .mepm-side {
+  display: none;
+}

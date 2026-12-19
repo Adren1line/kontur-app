@@ -15,9 +15,9 @@
 import { asmDockNear, asmJointOf, asmLibAxes, asmLinkOf, asmPart, asmPortsW, asmW } from '../assembly/index.js';
 import { libModelReady } from '../catalog/index.js';
 import { LP } from '../routing/index.js';
+import { SEW_SLOPE_SRC, sewSlopeMin } from './asm-sewer-sim.js';
 import { clampRay, clampRodRows, clampSurface, clampTop, drawClampRod } from './clamp-fix.js';
 import { pipeClampFix } from './pipe-network.js';
-import { SEW_MIN } from './pipes.js';
 import { pkRow, pkSockRec, sfitAsmParts, sfitClampStep, sfitClipRec, sfitDrawClamps } from './sewer-fit.js';
 
 /** A pipe of the series for the functions of the auto route: { sser, d, sclip }. */
@@ -240,8 +240,8 @@ export const pkmRodRows = e => clampRodRows(e.parts.filter(pkmIsClamp).map(pkmIt
 /* ---- the flow and the checks of a gravity sewer ---- */
 /** The flow in a piece of a pipe: it enters at the socket and leaves at the plain end (the socket looks against the flow): [from, to] port ids. */
 export const pkmFlow = pt => (pt.k === 'run' ? ['b', 'a'] : null);
-/** The least slope of a horizontal pipe of DN d (the table of the program SEW_MIN: СП 30.13330). */
-export const pkmSlopeMin = d => SEW_MIN[d] || 0.02;
+/** The least slope of a horizontal pipe of DN d: the rule 1/d of СП 30.13330.2020, 19.1 (sewSlopeMin — the same one the simulation takes). */
+export const pkmSlopeMin = d => sewSlopeMin(d) || 0;
 /** The caption of a piece of a pipe on the plan: «Ø110 · i 0,02» (the slope of a horizontal piece along the flow), «Ø110» for a vertical one. */
 export function pkmCaption(pt) {
   if (pt.k !== 'run') return '';
@@ -289,7 +289,11 @@ export function pkmChecks(kit, e) {
       });
       seen.add(pt.id);
     } else if (i < mn - 0.0005)
-      out.push({ sev: 'warn', msg: `${nm}: уклон ${pkmMm(i)} мм/м меньше наименьшего ${pkmMm(mn)} мм/м`, part: pt.id });
+      out.push({
+        sev: 'warn',
+        msg: `${nm}: уклон ${pkmMm(i)} мм/м меньше наименьшего ${pkmMm(mn)} мм/м (1/D; ${SEW_SLOPE_SRC.split(';')[0]})`,
+        part: pt.id
+      });
   }
   // by the way to the riser: from the part docked with a socket of another element, joint by joint
   const sinks = [];

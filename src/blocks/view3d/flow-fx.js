@@ -58,6 +58,12 @@ export const flowFxState = {
   mlabels: [],
   fkey: '',
   fIss: null,
+  // the layer of a simulation (flowFxSim): its group, its labels, the factor of its time (0 — a pause) and its own time, s
+  simGroup: null,
+  simLabels: [],
+  simRate: 1,
+  simT: 0,
+  simAt: 0,
   vReq: -1,
   vAt: 0
 };
@@ -407,8 +413,13 @@ export function flowFxTick(now, cam) {
   const t = F.freeze != null ? F.freeze : still ? 0 : now / 1000;
   F.t = t;
   FX_T.value = t % 3600;
+  // the time of the simulation layer runs by its own factor (a pause, ×0,5, ×4); a frozen time is taken as it is
+  if (F.freeze != null) F.simT = F.freeze;
+  else if (!still && F.simGroup) F.simT += Math.min(0.25, Math.max(0, (now - F.simAt) / 1000)) * F.simRate;
+  F.simAt = now;
+  SIM_T.value = F.simT % 3600;
   if (F.external) flowFxFaults();
-  if (!F.group && !F.fgroup) return;
+  if (!F.group && !F.fgroup && !F.simGroup) return;
   for (const g of F.glows) {
     if (!g.power) continue;
     if (g.born < 0) g.born = t;
@@ -464,7 +475,7 @@ const FX_LABEL = 0.055,
 function flowFxScale(cam, now) {
   const F = flowFxState;
   cam = cam || V3.cam;
-  if (!(F.group || F.fgroup) || !cam || typeof THREE === 'undefined' || !V3.root) return;
+  if (!(F.group || F.fgroup || F.simGroup) || !cam || typeof THREE === 'undefined' || !V3.root) return;
   V3.root.updateMatrixWorld();
   const inv = new THREE.Matrix4().copy(V3.root.matrixWorld).invert();
   const c = new THREE.Vector3();
@@ -473,7 +484,7 @@ function flowFxScale(cam, now) {
   // the camera is taken into the model units (in AR the model sits in a 0.001 scaled group), distances come out in them
   const k = 2 * Math.tan(((cam.fov || 45) * Math.PI) / 360);
   const f = (d, share, base) => Math.max(FX_MIN, Math.min(FX_MAX, (d * k * share) / base));
-  for (const sp of F.labels.concat(F.mlabels)) {
+  for (const sp of F.labels.concat(F.mlabels, F.simLabels)) {
     const z = f(sp.position.distanceTo(c), FX_LABEL, sp.userData.size[1]);
     sp.scale.set(sp.userData.size[0] * z, sp.userData.size[1] * z, 1);
   }
@@ -490,7 +501,9 @@ const FX_FPS = 30;
 function flowFxLoop() {
   const F = flowFxState;
   F.loop = 0;
-  if (!F.group || !F.anim || F.reduced || F.external || F.freeze != null) return;
+  if (!(F.group || F.simGroup) || !F.anim || F.reduced || F.external || F.freeze != null) return;
+  // a paused simulation with no path on show needs no frames
+  if (!F.group && !F.simRate) return;
   const now = performance.now();
   // the bands run by the clock, not by the frame: at most FX_FPS redraws a second (a full render of the model each time)
   if (now - F.lastDraw >= 1000 / FX_FPS - 1) {
@@ -499,6 +512,141 @@ function flowFxLoop() {
     req3();
   }
   F.loop = requestAnimationFrame(flowFxLoop);
+}
+/* ---- the layer of a simulation: the water in the pipes by a calculated field ---- */
+/** The time of the simulation layer (its own: a pause and a factor of the speed). */
+const SIM_T = { value: 0 };
+/** The colours of the states of a piece of a simulation: no flow, in the norm, close to the limit, a breach. */
+const SIM_COL = { idle: '#7f8a96', ok: '#2f9bff', warn: '#ffb020', bad: '#ff4040' };
+/** The period of the running bands of the water, mm. */
+const SIM_PER = 420;
+const SIM_VS = `attribute vec3 aCol;attribute float aS;attribute float aV;attribute float aStill;varying vec3 vCol;varying float vS;varying float vV;varying float vStill;
+void main(){vCol=aCol;vStill=aStill;vS=aS;vV=aV;
+gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`;
+const SIM_FS = `uniform float uTime;varying vec3 vCol;varying float vS;varying float vV;varying float vStill;
+void main(){float ph=vS/${SIM_PER}.0-uTime*vV*1000.0/${SIM_PER}.0;
+float run=0.5+0.5*cos(6.2831853*ph);run*=run;
+float band=mix(run,0.6+0.12*sin(uTime*2.2),vStill);
+vec3 c=mix(vCol*0.55,mix(vCol,vec3(1.0),0.6),band*(1.0-vStill*0.5));
+gl_FragColor=vec4(c,mix(0.72+0.25*band,0.86,vStill));}`;
+/**
+ * The mesh data of the water of one leg a → b of a piece: a prism of the section of a round pipe of the radius r filled to `fill` (0…1) — a level leg
+ * shows the level of the water, a vertical one a core of the flow. Appends to the arrays of `G` ({ pos, col, s, v, still, idx }).
+ */
+function simLeg(G, a, b, r, fill, col, s0, v, still) {
+  const ax = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+  const L = ax.length();
+  if (L < 0.5) return s0;
+  ax.multiplyScalar(1 / L);
+  const vert = Math.hypot(ax.x, ax.y) < 0.5;
+  // the frame of the section: up — the vertical across the axis, side — across both
+  const up = vert ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1).addScaledVector(ax, -ax.z).normalize();
+  const side = new THREE.Vector3().crossVectors(ax, up);
+  const prof = [];
+  const N = 9;
+  if (vert) {
+    const rr = r * Math.sqrt(Math.max(0.12, Math.min(1, fill || 0.3)));
+    for (let k = 0; k < N; k++) prof.push([Math.cos((k / N) * 6.2831853) * rr, Math.sin((k / N) * 6.2831853) * rr]);
+  } else {
+    const f = Math.max(0.04, Math.min(1, fill));
+    const th = Math.acos(1 - 2 * f); // half of the central angle of the wetted arc
+    for (let k = 0; k <= N; k++) {
+      const t = -th + (2 * th * k) / N;
+      prof.push([Math.sin(t) * r, -Math.cos(t) * r]);
+    }
+  }
+  const base = G.pos.length / 3,
+    n = prof.length;
+  for (const [end, sv] of [
+    [a, s0],
+    [b, s0 + L]
+  ])
+    for (const [x, y] of prof) {
+      G.pos.push(end[0] + side.x * x + up.x * y, end[1] + side.y * x + up.y * y, end[2] + side.z * x + up.z * y);
+      G.col.push(col.r, col.g, col.b);
+      G.s.push(sv);
+      G.v.push(v);
+      G.still.push(still ? 1 : 0);
+    }
+  for (let k = 0; k < n; k++) {
+    const k2 = (k + 1) % n;
+    G.idx.push(base + k, base + k2, base + n + k, base + k2, base + n + k2, base + n + k);
+  }
+  for (let k = 1; k < n - 1; k++) G.idx.push(base, base + k + 1, base + k, base + n, base + n + k, base + n + k + 1);
+  return s0 + L;
+}
+/**
+ * Shows the layer of a simulation over the scene (null — removes it): the water in the pieces and the marks of the errors. The layer does not depend on
+ * the path on show; its bands run with the velocity of every piece by the clock of the effect (flowFxTick, flowFxFreeze, the wish for less motion).
+ * @param {{segs:Array<{pts:number[][],r:number,fill:number,v:number,st:string,still?:boolean}>,marks?:Array<{at:number[],l1:string,l2?:string,sev:string}>}|null} o
+ *   segs — pts in the level (mm) along the flow, r — the inner radius (mm), fill — h/d, v — m/s, st — 'idle' | 'ok' | 'warn' | 'bad', still — standing water
+ * @returns {{segs:number,marks:number}|null} what is drawn
+ */
+export function flowFxSim(o) {
+  const F = flowFxState;
+  if (F.simGroup) release(F.simGroup);
+  F.simGroup = null;
+  F.simLabels = [];
+  if (!o || typeof THREE === 'undefined' || !V3.inited) {
+    req3();
+    return null;
+  }
+  const g = new THREE.Group();
+  g.userData.fx = true;
+  const G = { pos: [], col: [], s: [], v: [], still: [], idx: [] };
+  let n = 0;
+  for (const sg of o.segs || []) {
+    if (!(sg.fill > 0) && !sg.still) continue;
+    const col = new THREE.Color(SIM_COL[sg.st] || SIM_COL.ok);
+    let s0 = 0;
+    for (let k = 1; k < sg.pts.length; k++)
+      s0 = simLeg(G, sg.pts[k - 1], sg.pts[k], sg.r, sg.fill, col, s0, sg.still ? 0 : sg.v || 0, !!sg.still);
+    n++;
+  }
+  if (G.idx.length) {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(G.pos, 3));
+    geo.setAttribute('aCol', new THREE.Float32BufferAttribute(G.col, 3));
+    geo.setAttribute('aS', new THREE.Float32BufferAttribute(G.s, 1));
+    geo.setAttribute('aV', new THREE.Float32BufferAttribute(G.v, 1));
+    geo.setAttribute('aStill', new THREE.Float32BufferAttribute(G.still, 1));
+    geo.setIndex(G.idx);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uTime: SIM_T },
+      vertexShader: SIM_VS,
+      fragmentShader: SIM_FS,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+      side: THREE.DoubleSide
+    });
+    const m = new THREE.Mesh(geo, mat);
+    m.renderOrder = 9;
+    m.frustumCulled = false;
+    m.userData.fx = true;
+    m.userData.sim = true;
+    g.add(m);
+  }
+  for (const k of o.marks || []) {
+    const sp = labelSprite(k.at, k.l1, k.l2 || '', SIM_COL[k.sev] || SIM_COL.bad, true, F.simLabels);
+    sp.userData.simMark = true;
+    g.add(sp);
+  }
+  F.simGroup = g;
+  V3.root.add(g);
+  F.simAt = performance.now();
+  flowFxTick(F.simAt);
+  if (!F.loop && !F.external) F.loop = requestAnimationFrame(flowFxLoop);
+  req3();
+  return { segs: n, marks: F.simLabels.length };
+}
+/** Sets the factor of the time of the simulation layer: 0 — a pause, 0,5, 1, 4. */
+export function flowFxSimRate(k) {
+  const F = flowFxState;
+  F.simRate = Math.max(0, +k || 0);
+  F.simAt = performance.now();
+  if (F.simGroup && !F.loop && !F.external) F.loop = requestAnimationFrame(flowFxLoop);
+  req3();
 }
 /** Shows the path (null — hides it): the glow and the labels over the scene, the rest of the model dimmed. With the highlight off nothing is shown. */
 export function flowFxShow(P) {

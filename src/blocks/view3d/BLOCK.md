@@ -33,7 +33,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/view3d/index.js` (77 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (30 из 107) используются только внутри блока.
+Точка входа блока — `src/blocks/view3d/index.js` (79 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (30 из 109) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -70,6 +70,8 @@
 | `flowFxOverview` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
 | `flowFxParticles` | `src/blocks/view3d/flow-fx.js` | shell (1) |
 | `flowFxShow` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
+| `flowFxSim` | `src/blocks/view3d/flow-fx.js` | mep (1) |
+| `flowFxSimRate` | `src/blocks/view3d/flow-fx.js` | mep (1) |
 | `flowFxState` | `src/blocks/view3d/flow-fx.js` | views (2), shell (1) |
 | `flowFxSync` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
 | `flowFxTick` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
@@ -105,11 +107,11 @@
 | `lodOk` | `src/blocks/view3d/scene.js` | furniture (1) |
 | `matFor` | `src/blocks/view3d/scene.js` | building (2) |
 | `meshGroup` | `src/blocks/view3d/scene.js` | building (16), electrical (8), furniture (6), hvac (6), finishes (5), network (2), plumbing (2), shell (2), assembly (1), commands (1), heating (1), mep (1), routing (1), views (1) |
-| `req3` | `src/blocks/view3d/scene.js` | mep (3), shell (3), views (3), commands (1), furniture (1) |
+| `req3` | `src/blocks/view3d/scene.js` | mep (4), shell (3), views (3), commands (1), furniture (1) |
 | `sceneState` | `src/blocks/view3d/scene.js` | shell (6), views (2), commands (1), drafting (1), electrical (1), hvac (1), mep (1), network (1), view2d (1) |
 | `setCamView` | `src/blocks/view3d/scene.js` | views (1) |
 | `smoothNormals` | `src/blocks/view3d/scene.js` | furniture (1), plumbing (1) |
-| `V3` | `src/blocks/view3d/scene.js` | shell (6), views (6), mep (4), building (3), commands (2), drafting (1), furniture (1) |
+| `V3` | `src/blocks/view3d/scene.js` | mep (6), shell (6), views (6), building (3), commands (2), drafting (1), furniture (1) |
 | `vertGroups` | `src/blocks/view3d/scene.js` | view2d (1) |
 | `capFillRule` | `src/blocks/view3d/section-caps.js` | views (2) |
 | `cull3Stat` | `src/blocks/view3d/section-caps.js` | shell (1) |
@@ -162,10 +164,10 @@
 | `src/blocks/view3d/batch.js` | 390 | Static merge of small meshes for the main 3D view (lod2): many small objects of the same material in one area are drawn as ONE mesh, so that a villa costs hund… |
 | `src/blocks/view3d/build.js` | 1382 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
 | `src/blocks/view3d/cutaway.js` | 385 | 3D cutaway (walls between camera and view centre drop to a low stub; columns and beams across the cut are clipped and capped, a beam wholly above the cut is hi… |
-| `src/blocks/view3d/flow-fx.js` | 880 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
+| `src/blocks/view3d/flow-fx.js` | 1028 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
 | `src/blocks/view3d/gl-pool.js` | 195 | Registry of the WebGL renderers of the page |
 | `src/blocks/view3d/hover-fx.js` | 69 | Подсветка объекта «под прицелом» (перекрестие AR): материал объекта заменяется светящимся, поверх контура рисуются рёбра без проверки глубины |
-| `src/blocks/view3d/index.js` | 67 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
+| `src/blocks/view3d/index.js` | 69 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
 | `src/blocks/view3d/network-view.js` | 172 | Network view: highlight engineering networks, x-ray other elements, clipping |
 | `src/blocks/view3d/placing.js` | 365 | Drawing and placing in 3D: points from surfaces or the work plane |
 | `src/blocks/view3d/quality.js` | 61 | 3D surface quality: automatic by camera distance or fixed |
@@ -173,7 +175,7 @@
 | `src/blocks/view3d/section-caps.js` | 674 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
 | `src/blocks/view3d/surface.js` | 283 | Materials of the surfaces with a texture: procedural pictures drawn on a canvas (no files, cached by key, light), the finish (matt / semi-matt / gloss — roughn… |
 
-Итого: 13 модулей, 5895 строк.
+Итого: 13 модулей, 6045 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -198,7 +200,7 @@
 - точки на поверхностях и 3D-привязки → src/blocks/view3d/placing.js
 - сцена, материалы, группы мешей, состояние 3D-вида → src/blocks/view3d/scene.js
 - качество поверхности → src/blocks/view3d/quality.js
-- подсветка пути трубы или провода облаком частиц, вспышка электрики, подписи приёмников, кнопки «Течение» и «Подсветка трасс» → src/blocks/view3d/flow-fx (`flowFxShow`, `flowFxSync`, `flowFxToggle`, `flowFxHighlight`), числа и расписание вспышек — src/blocks/view3d/flow-glow (`GLOW`, `pulseClock`, `glowLayout`); подсветка объекта под прицелом → src/blocks/view3d/hover-fx (`hoverFxSet`)
+- подсветка пути трубы или провода облаком частиц, вспышка электрики, подписи приёмников, кнопки «Течение» и «Подсветка трасс» → src/blocks/view3d/flow-fx (`flowFxShow`, `flowFxSync`, `flowFxToggle`, `flowFxHighlight`), числа и расписание вспышек — src/blocks/view3d/flow-glow (`GLOW`, `pulseClock`, `glowLayout`); подсветка объекта под прицелом → src/blocks/view3d/hover-fx (`hoverFxSet`); слой симуляции — вода в трубах по расчётному полю (уровень, скорость полос, цвет состояния) и метки ошибок: `flowFxSim(o)`, `flowFxSimRate(k)` (время слоя — своё: пауза и множитель; заморозка — общая `flowFxFreeze`)
 
 ## Тесты
 

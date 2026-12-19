@@ -17,7 +17,7 @@
 | `S.sel` | model | selSet (src/core/model-api.js:16); selAssign (src/core/model-api.js:20); selClear (src/core/model-api.js:24); selAdd (src/core/model-api.js:28); selDel (src/core/model-api.js:32) | tx (src/core/history.js:428); eraseIds (src/core/history.js:515); restore (src/core/history.js:61) | — | shell 20, drafting 13, views 11, commands 9, view3d 7, view2d 6, building 5, electrical 3, io 2, mep 2, assembly 1, model 1 |
 | `S.vent` | hvac | ventSet (src/blocks/hvac/vent-api.js:10); ventCurSet (src/blocks/hvac/vent-api.js:14); ventSystemsPush (src/blocks/hvac/vent-api.js:18); ventSystemsSplice (src/blocks/hvac/vent-api.js:22); ventOffSet (src/blocks/hvac/vent-api.js:26); ventOffPut (src/blocks/hvac/vent-api.js:30); ventOffDel (src/blocks/hvac/vent-api.js:34); ventFlexMaxSet (src/blocks/hvac/vent-api.js:38); … ещё 2 | (код модуля) (src/blocks/hvac/air-calc.js:1260); acSysOf (src/blocks/hvac/air-conditioners.js:235); avClick (src/blocks/hvac/air-panel.js:248); avChange (src/blocks/hvac/air-panel.js:281) | commands: mkDevice (src/blocks/commands/commands.js:1001); commands: mkDuct (src/blocks/commands/commands.js:1392); model: restore (src/core/history.js:61) | hvac 43, shell 13, agent 8, commands 8, model 3, view2d 3, routing 1, uikit 1 |
 | `S.wtypes` | building | wtypesSet (src/blocks/building/doc-api.js:11); wtypesPush (src/blocks/building/doc-api.js:15) | presetType (src/blocks/building/walls/wall-types.js:422); findOrMakeType (src/blocks/building/walls/wall-types.js:442); (код модуля) (src/blocks/building/walls/wall-types.js:837) | model: restore (src/core/history.js:61) | building 16, samples 12, shell 10, agent 5, commands 5, model 3, io 2, view3d 2, network 1 |
-| `S.x` | model | xInit (src/core/model-api.js:72); xSet (src/core/model-api.js:76) | (код модуля) (src/app/migrate.js:27); restore (src/core/history.js:61) | — | views 18, building 8, io 8, model 6, shell 5, spec 5, view2d 5, drafting 4, plumbing 4, ? 3, assembly 2, network 2, view3d 2, commands 1, electrical 1, hvac 1 |
+| `S.x` | model | xInit (src/core/model-api.js:72); xSet (src/core/model-api.js:76) | (код модуля) (src/app/migrate.js:27); restore (src/core/history.js:61) | — | views 18, building 8, io 8, model 6, shell 5, spec 5, view2d 5, drafting 4, plumbing 4, ? 3, assembly 2, mep 2, network 2, view3d 2, commands 1, electrical 1, hvac 1 |
 | `S.x.*` | model | — | (код модуля) (src/app/migrate.js:29) | — | model 1 |
 | `S.x.agRuns` | agent | — | agRuns (src/agent/flow.js:65) | — | agent 2 |
 | `S.x.ar` | views | — | arCfg (src/blocks/views/ar/ar.js:54) | — | views 6 |
@@ -55,6 +55,7 @@
 | `S.x.roomFill` | furniture | — | rfCfg (src/blocks/furniture/room-fill.js:22) | — | furniture 2 |
 | `S.x.sanlib` | catalog | — | — | plumbing: sanUser (src/blocks/plumbing/sanitary-lib.js:357) | plumbing 2 |
 | `S.x.screed` | building | screedSet (src/blocks/building/doc-api.js:33) | — | — | electrical 8, building 2, shell 2, ? 1, io 1, plumbing 1 |
+| `S.x.sim` | mep | — | — | — | mep 2 |
 | `S.x.stages` | model | — | — | — | views 7, drafting 2 |
 | `S.x.textStyle` | drafting | — | styleSet (src/blocks/drafting/text-styles.js:25); stylesReset (src/blocks/drafting/text-styles.js:34) | — | drafting 1 |
 | `S.x.title` | — | — | — | — | io 5, views 5 |

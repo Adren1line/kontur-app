@@ -8,8 +8,8 @@ Generic DOM and text helpers for property forms: HTML escaping, colour check
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `esc` | 7 | э | Text → HTML text or attribute value (both quote kinds escaped) (shell 25, views 15, building 13, plumbing 12, furniture 11, electrical 9, finishes 8, hvac 8, drafting 5, io 3, network 2, agent 1, assembly 1, checks 1, heating 1, mep 1, routing 1, spec 1, view3d 1) |
-| `escNum` | 13 | э | A number for markup: the value as a finite number (a string or anything else from a file → the fallback, default 0) (views 8, shell 7, building 3, furniture 3, agent 1, drafting 1, electrical 1, hvac 1, mep 1, plumbing 1, spec 1) |
+| `esc` | 7 | э | Text → HTML text or attribute value (both quote kinds escaped) (shell 25, views 15, building 13, plumbing 12, furniture 11, electrical 9, finishes 8, hvac 8, drafting 5, io 3, mep 2, network 2, agent 1, assembly 1, checks 1, heating 1, routing 1, spec 1, view3d 1) |
+| `escNum` | 13 | э | A number for markup: the value as a finite number (a string or anything else from a file → the fallback, default 0) (views 8, shell 7, building 3, furniture 3, mep 2, agent 1, drafting 1, electrical 1, hvac 1, plumbing 1, spec 1) |
 | `hexOk` | 18 | э | (plumbing 3, building 2, finishes 2, shell 2, views 1) |
 
 ### src/blocks/uikit/forms.js (225 строк)
@@ -51,7 +51,7 @@ Messages to the user: the command-line log (last three lines)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `log` | 11 | э | (shell 25, building 21, views 10, drafting 9, electrical 7, finishes 7, io 7, plumbing 6, furniture 5, hvac 5, network 3, view3d 3, commands 2, mep 2, spec 2, catalog 1, checks 1, heating 1, view2d 1) |
+| `log` | 11 | э | (shell 25, building 21, views 10, drafting 9, electrical 7, finishes 7, io 7, plumbing 6, furniture 5, hvac 5, mep 3, network 3, view3d 3, commands 2, spec 2, catalog 1, checks 1, heating 1, view2d 1) |
 
 ### src/blocks/uikit/popfit.js (67 строк)
 

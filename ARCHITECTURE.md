@@ -1147,6 +1147,11 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.245 — симуляция канализации
+
+- sim1: `mep/mepsim-core.js` (`simSolve`, `mepsimNet`, `simOverHint`), `mepsim-view.js`, `mepsim-ui.js`, `plumbing/asm-sewer-sim.js` (`PK_SIM`, `sewSlopeMin`, `SEW_SLOPE_SRC`), `view3d/flow-fx.js` (`flowFxSim`, `flowFxSimRate`), `S.x.sim`; тесты 1600–1611. База знаний «40 Программа/Симуляция канализации — как считает программа.md».
+- Допущение: K_э = 0,00002 м (совпадение с таблицами СП 40-107 1,1–1,6 %). Автотрасса остаётся на `SEW_MIN`.
+
 ## v59.244 — нарост как перегородка
 
 - ws4: `BUILDUP_FREE_GAP` = 120 (правило владельца), `buildupFree`, `buildupStud` (по `PROFS.maxH`, `frameMaxH`), `buildupBrk` → `direct | none`, `levelZones` — три участка, `G.free`; тесты 1576–1585, обновлены 1520, 1521, 1523, 1525, 1571, 1572, 1575. Эталоны без изменений.

@@ -202,7 +202,9 @@ import {
   MEPC,
   MEPED,
   MEPM,
+  MEPSIM,
   MEPV,
+  SIMK,
   initMepMode,
   mepmArm,
   mepmAsm,
@@ -229,7 +231,16 @@ import {
   mepmSys,
   mepmTurn,
   mepmVariant,
-  mepmW
+  mepmW,
+  mepsimNet,
+  mepsimOpen,
+  mepsimRate,
+  mepsimRun,
+  mepsimScn,
+  mepsimScnDo,
+  mepsimStop,
+  simHyd,
+  simSolve
 } from '../blocks/mep/index.js';
 import {
   FIXK,
@@ -1006,6 +1017,20 @@ function xBoot() {
       mepmCanOpen,
       /** the depth of the undo stack (the tests count the undo steps of an action) */
       MEPUNDO: () => documentState.undoS.length
+    },
+    // the simulation of the MEP mode (blocks/mep/mepsim-*): the state of the run, the start and the stop, the calculation and the scenarios
+    sim: {
+      MEPSIM,
+      SIMK,
+      mepsimRun,
+      mepsimStop,
+      mepsimOpen,
+      mepsimRate,
+      mepsimNet,
+      mepsimScn,
+      mepsimScnDo,
+      simSolve,
+      simHyd
     },
     // the core of an assembly by ports (blocks/assembly): the systems, the element «asm», the operations and the variants «auto / manual»
     asm: {

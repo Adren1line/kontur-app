@@ -35,3 +35,6 @@ export {
   mepmVariant
 } from './mepm-mode.js';
 export { MEPV, mepmProjW, mepmW } from './mepm-view.js';
+export { SIMK, mepsimNet, mepsimScn, mepsimScnDo, simHyd, simSolve } from './mepsim-core.js';
+export { mepsimOpen } from './mepsim-ui.js';
+export { MEPSIM, mepsimRate, mepsimRun, mepsimStop } from './mepsim-view.js';
