@@ -7,28 +7,47 @@
  * - automatic wiring: input → the input device → the next devices of the input chain (a surge arrester in parallel) →
  *   the RCDs and the breakers (a run of breakers is fed once, the comb bus does the rest) → the outgoing lines: L from
  *   the breaker, N from the bus (or from the 2nd pole of a 2-pole device), PE from the PE bus;
- * - wires drawn by hand: from a terminal to a terminal, the colour of the core chosen (L, N, PE, other);
+ * - wires drawn by hand: from a terminal to a terminal, the colour of the core chosen (L1, L2, L3, N, PE, control);
  * - routing: from the terminal into the gutter / cable duct next to the row, along it, across the side gutter to another
  *   row, into the terminal; parallel wires take lanes.
  * - an upright bus bar (ШНИ, TDM): the wires of its screws are loops in the front view — out of the lug sideways (the lug lies along the row,
  *   `ringLug3D` horiz), past the end of the bar, along the bar to the gutter and into it; the loops are nested by the order of the screws
  *   (`busLoops`), so they cross neither each other nor the bar; `panelWireClash` checks the result in 3D.
- * Colours (3D): L — brown, N — blue, PE — yellow-green, other — black; the front drawing (wires by phase, bundles, marker sleeves) — panel-front.js.
+ * Colours — one table with the front drawing (`PANEL_CORE`): L1 yellow, L2 black, L3 red, N blue, PE yellow with green bands, control brown;
+ * the phase of a wire L — `ph` (`panelWires`); the front drawing (bundles, marker sleeves) — panel-front.js.
  */
 import { S } from '../../core/document.js';
 import { roundPath } from '../../core/mesh.js';
 import { brkA, cableMm, groupOf } from '../routing/index.js';
-import { busModules, busPick, busReach, busScrews, combPhases, dinTerminals, modPoles } from './din-modules.js';
-import { modW, panelDepths, panelLayout } from './panel.js';
+import { combNBox, feedInBox } from './comb-n.js';
+import { busModules, busPick, busReach, busScrews, dinTerminals, modPoles } from './din-modules.js';
+import { modW, panelCombRuns, panelDepths, panelLayout, panelModPhases } from './panel.js';
 import { BUS_LAYER, BUS_PITCH, busLugKinds, busLugLayer, ferrule3D, lugKindOf, lugOf, ringLug3D } from './wire-lugs.js';
 
-const PWCOL = { L: '#7a4a24', N: '#2b62c4', PE: '#b4c430', X: '#1e1f22' };
-export const PWNAME = {
-  L: 'L — фаза (коричневый)',
-  N: 'N — ноль (синий)',
-  PE: 'PE — земля (жёлто-зелёный)',
-  X: 'прочее (чёрный)'
+/**
+ * The colours of the cores of the panel — one table for the front drawing (panel-front.js) and the 3D (`wires3D`), owner 2026-12-20
+ * («цвет так же»): L1 yellow, L2 black, L3 red, N blue, PE yellow with green (the drawing — dashes, the 3D — bands), the control wires
+ * brown. `n` — the name in the choice of the core of a wire drawn by hand.
+ */
+export const PANEL_CORE = {
+  L1: { col: '#f2b705', n: 'L1 — фаза (жёлтый)' },
+  L2: { col: '#1d1d1f', n: 'L2 — фаза (чёрный)' },
+  L3: { col: '#e02020', n: 'L3 — фаза (красный)' },
+  N: { col: '#1f6fd1', n: 'N — ноль (синий)' },
+  PE: { col: '#f2cf3a', alt: '#2e9e44', n: 'PE — земля (жёлто-зелёный)' },
+  X: { col: '#8b5a2b', n: 'управление (коричневый)' }
 };
+/** The choice of the core of a wire drawn by hand (key → name): the phases L1…L3, N, PE, control. */
+export const PWNAME = Object.fromEntries(Object.entries(PANEL_CORE).map(([k, v]) => [k, v.n]));
+/**
+ * The core of a wire of the panel for the colour table: L with its phase (`w.ph`, 1 when not known) → 'L1'…'L3', N, PE, the rest 'X'.
+ * @param {{c: string, ph?: number}} w wire of the panel (`panelWires`)
+ * @returns {'L1'|'L2'|'L3'|'N'|'PE'|'X'}
+ */
+export function panelCoreOf(w) {
+  if (w.c === 'L') return /** @type {*} */ ('L' + (w.ph >= 1 && w.ph <= 3 ? w.ph : 1));
+  return w.c === 'N' || w.c === 'PE' ? w.c : 'X';
+}
 const PW_MODW = 17.5;
 /**
  * Outer diameter of a single-core wire with insulation by the section, mm. Assumption (the programme has no table of the makers): the
@@ -128,7 +147,15 @@ function panelTerms(L = panelLayout()) {
   });
   return T;
 }
-/** Automatic wiring: [{a, b, c}] — keys of terminals, or {exit|input: {x}} for the outgoing lines and the input. */
+/** Kinds of devices whose first three poles are the phases L1, L2, L3 (the last pole of the 4-pole ones is N). */
+const PH3_K = /^(mcb3|mcb4|uzo4|cont4|surge4|meter3)$/;
+/**
+ * Automatic wiring: [{a, b, c, ph?, g?, fi?}] — keys of terminals, or {exit|input: {x}} for the outgoing lines and the input. ph — the phase
+ * of a wire L (1…3, TASK-ph1): a three-phase input brings L1, L2, L3 to the poles 1–3 of the main breaker 3P+N, the input chain keeps the
+ * poles, every breaker of a group is fed from the pole of its phase (`panelModPhases`); a run under a comb is fed once per phase (a 3P comb —
+ * one wire per phase, to the first breaker of the phase), the blue comb N of a run — one N wire to the first pole N. fi — the wire feeds a
+ * comb (the end on the comb takes the feed-in terminal when «Ввод на гребёнку: клемма»).
+ */
 function autoWires(L = panelLayout()) {
   const P_ = S.x.panel,
     mods = P_.mods || [];
@@ -136,40 +163,61 @@ function autoWires(L = panelLayout()) {
   const T = panelTerms(L);
   const has = k => T.has(k);
   // g — the group of an outgoing line (the marking of the wire on the drawing, panel-front.js)
-  const W_ = (a, b, c, g) => {
-    if ((typeof a !== 'string' || has(a)) && (typeof b !== 'string' || has(b)))
-      out.push(g == null ? { a, b, c, auto: true } : { a, b, c, auto: true, g });
+  const W_ = (a, b, c, g, ex) => {
+    if ((typeof a !== 'string' || has(a)) && (typeof b !== 'string' || has(b))) {
+      const w = g == null ? { a, b, c, auto: true } : { a, b, c, auto: true, g };
+      out.push(ex ? Object.assign(w, ex) : w);
+    }
   };
   const busFree = { nbus: [], pebus: [] };
   for (const [k, t] of T) if (t.bus) busFree[t.bus].push(k);
   const bus = kind => busFree[kind].shift() || null;
   const poles = m => modPoles(m.k, modW(m));
+  const is3 = m => PH3_K.test(m.k);
   // the input chain
   const heads = [];
   for (const m of mods) {
-    if (HEAD.test(m.k) || /^surge/.test(m.k)) heads.push(m);
+    if (HEAD.test(m.k) || /^surge/.test(m.k) || m.head) heads.push(m);
     else if (heads.length) break;
   }
   const main = heads.find(m => !/^surge/.test(m.k)) || mods.find(m => PW_BRK.test(m.k));
   if (!main) return out;
   const inX = L.x0 + 20;
-  W_({ input: { x: inX } }, `${main.id}|0|t`, 'L');
-  if (poles(main) > 1) W_({ input: { x: inX + 6 } }, `${main.id}|${poles(main) - 1}|t`, 'N');
+  if (is3(main) && poles(main) >= 3) {
+    for (let p = 0; p < 3; p++) W_({ input: { x: inX + p * 6 } }, `${main.id}|${p}|t`, 'L', null, { ph: p + 1 });
+    if (poles(main) > 3) W_({ input: { x: inX + 18 } }, `${main.id}|${poles(main) - 1}|t`, 'N');
+  } else {
+    W_({ input: { x: inX } }, `${main.id}|0|t`, 'L', null, { ph: 1 });
+    if (poles(main) > 1) W_({ input: { x: inX + 6 } }, `${main.id}|${poles(main) - 1}|t`, 'N');
+  }
   const pe0 = bus('pebus');
-  if (pe0) W_({ input: { x: inX + 12 } }, pe0, 'PE');
+  if (pe0) W_({ input: { x: inX + (is3(main) ? 24 : 12) } }, pe0, 'PE');
   let F = main;
   for (const m of heads) {
     if (m === main) continue;
     const n = Math.min(poles(F), poles(m));
-    for (let p = 0; p < n; p++)
-      W_(`${F.id}|${p === n - 1 && n > 1 ? poles(F) - 1 : p}|b`, `${m.id}|${p}|t`, p === n - 1 && n > 1 ? 'N' : 'L');
+    for (let p = 0; p < n; p++) {
+      const isN = p === n - 1 && n > 1;
+      W_(
+        `${F.id}|${isN ? poles(F) - 1 : p}|b`,
+        `${m.id}|${p}|t`,
+        isN ? 'N' : 'L',
+        null,
+        isN ? null : { ph: is3(F) && is3(m) ? p + 1 : 1 }
+      );
+    }
     if (!/^surge/.test(m.k)) F = m;
   }
   const fN = poles(F) > 1 ? `${F.id}|${poles(F) - 1}|b` : null;
+  // the pole of the feeder for a phase: a three-phase feeder — poles 1–3, a single-phase one — its first pole
+  const fL = ph => `${F.id}|${is3(F) && poles(F) >= 3 ? ph - 1 : 0}|b`;
+  const mph = panelModPhases(L);
+  const phOf = m => mph.get(m.id) || 1;
   // RCDs from the feeder; their N to the N bus
   const rcds = mods.filter(m => /^uzo/.test(m.k) && m.k !== 'uzoF' && !heads.includes(m));
   for (const r of rcds) {
-    W_(`${F.id}|0|b`, `${r.id}|0|t`, 'L');
+    if (is3(r) && is3(F)) for (let p = 0; p < 3; p++) W_(fL(p + 1), `${r.id}|${p}|t`, 'L', null, { ph: p + 1 });
+    else W_(fL(phOf(r)), `${r.id}|0|t`, 'L', null, { ph: phOf(r) });
     if (fN) W_(fN, `${r.id}|${poles(r) - 1}|t`, 'N');
     const nb = bus('nbus');
     if (nb) W_(`${r.id}|${poles(r) - 1}|b`, nb, 'N');
@@ -178,27 +226,33 @@ function autoWires(L = panelLayout()) {
     const nb = bus('nbus');
     if (nb) W_(fN, nb, 'N');
   }
-  // breakers: a run of neighbours with the same source is fed once (the comb bus feeds the rest)
+  // breakers: a run under one comb with the same source is fed once per phase (the comb feeds the rest), the comb N — once
   const srcOf = m => rcds.find(r => (r.g || []).some(g => (m.g || []).includes(g))) || F;
-  let prev = null;
-  const at = new Map();
-  L.rowsL.forEach((R, ri) => R.items.forEach(it => at.set(it.m, { ri, x: it.x, w: it.w })));
+  const runOf = new Map();
+  panelCombRuns(L).forEach((c, i) => c.ids.forEach(id => runOf.set(id, { i, c })));
+  const fed = new Set();
   for (const m of mods) {
     if (!PW_BRK.test(m.k) || m === main || heads.includes(m)) continue;
     const S_ = srcOf(m);
-    const p = at.get(m),
-      q = prev && at.get(prev.m);
-    const combed = prev && prev.src === S_ && q && p && q.ri === p.ri && q.x + q.w === p.x;
-    if (!combed) W_(`${S_.id}|0|b`, `${m.id}|0|t`, 'L');
-    if (poles(m) > 1 && m.k !== 'mcb2' && m.k !== 'mcb3')
-      W_(`${S_.id}|${poles(S_) - 1}|b`, `${m.id}|${poles(m) - 1}|t`, 'N');
-    prev = { m, src: S_ };
+    const ph = phOf(m);
+    const run = runOf.get(m.id);
+    // the source pole of the phase: the feeder by the phase, an RCD — its first pole (its phase)
+    const sL = S_ === F ? fL(ph) : `${S_.id}|0|b`;
+    const kL = run ? `${run.i}|${S_.id}|L${run.c.ph === 3 ? ph : ''}` : null;
+    if (!kL || !fed.has(kL)) W_(sL, `${m.id}|0|t`, 'L', null, run ? { ph, fi: true } : { ph });
+    if (kL) fed.add(kL);
+    if (poles(m) > 1 && m.k !== 'mcb2' && m.k !== 'mcb3') {
+      const sN = `${S_.id}|${poles(S_) - 1}|b`;
+      const kN = run && run.c.nx.length ? `${run.i}|${S_.id}|N` : null;
+      if (!kN || !fed.has(kN)) W_(sN, `${m.id}|${poles(m) - 1}|t`, 'N', null, kN ? { fi: true } : null);
+      if (kN) fed.add(kN);
+    }
     // the outgoing line of the group
     if ((m.g || []).length) {
-      const t = at.get(m);
-      const ex = L.x0 + (t ? t.x * PW_MODW + 8 : 0);
+      const at = L.rowsL.flatMap(R => R.items).find(it => it.m === m);
+      const ex = L.x0 + (at ? at.x * PW_MODW + 8 : 0);
       const gn = m.g[0];
-      W_(`${m.id}|0|b`, { exit: { x: ex } }, 'L', gn);
+      W_(`${m.id}|0|b`, { exit: { x: ex } }, 'L', gn, { ph });
       if (poles(m) > 1) W_(`${m.id}|${poles(m) - 1}|b`, { exit: { x: ex + 4 } }, 'N', gn);
       else {
         const nb = bus('nbus');
@@ -210,11 +264,65 @@ function autoWires(L = panelLayout()) {
   }
   return out;
 }
-/** All wires: the automatic ones (unless switched off) and the ones drawn by hand. */
+/**
+ * The phase of a wire L that does not carry one (a wire drawn by hand, old 'L'): a pole 1–3 of a three-phase device at one of its ends,
+ * else the phase of the device of the group at an end (`panelModPhases`), else 1.
+ * @param {{a: *, b: *}} w wire
+ * @param {Map} T terminals (`panelTerms`)
+ * @param {Map<string, number>} mph phases of the devices
+ * @returns {1|2|3}
+ */
+function wirePhase(w, T, mph) {
+  let alt = 0;
+  for (const e of [w.a, w.b]) {
+    if (typeof e !== 'string') continue;
+    const t = T.get(e);
+    if (!t || t.bus || !t.m) continue;
+    const p = +e.split('|')[1];
+    if (PH3_K.test(t.m.k) && p < 3) return /** @type {1|2|3} */ (p + 1);
+    if (!alt && mph.has(t.m.id)) alt = mph.get(t.m.id);
+  }
+  return /** @type {1|2|3} */ (alt || 1);
+}
+/**
+ * All wires: the automatic ones (unless switched off) and the ones drawn by hand. A wire drawn by hand with the core 'L1'…'L3' is the wire
+ * L of that phase; every wire L gets its phase `ph` (`wirePhase` when it has none) — the colour of the drawing and the 3D (`PANEL_CORE`).
+ */
 export function panelWires(L = panelLayout()) {
   const P_ = S.x.panel;
-  const man = (P_.wires || []).map((w, i) => ({ ...w, man: i }));
-  return (P_.autoW === false ? [] : nestBusScrews(L, autoWires(L))).concat(man);
+  const man = (P_.wires || []).map((w, i) => {
+    const m = /^L([123])$/.exec(w.c || '');
+    return m ? { ...w, c: 'L', ph: +m[1], man: i } : { ...w, man: i };
+  });
+  const all = (P_.autoW === false ? [] : nestBusScrews(L, autoWires(L))).concat(man);
+  if (all.some(w => w.c === 'L' && !w.ph)) {
+    const T = panelTerms(L),
+      mph = panelModPhases(L);
+    for (const w of all) if (w.c === 'L' && !w.ph) w.ph = wirePhase(w, T, mph);
+  }
+  return all;
+}
+/**
+ * The feed-in terminals of the combs (TASK-ph1, «Ввод на гребёнку: клемма» — `S.x.panel.feedIn === 'clamp'`): the end on a comb of every
+ * wire that feeds it (`fi` of `autoWires`) — L on the phase comb (3P: a terminal per phase), N on the comb N. Empty with the choice «провод».
+ * @param {object} [L] panelLayout()
+ * @returns {{key: string, x: number, y: number, row: number, c: string, ph: number, comb: 1|3, onN: boolean, run: object}[]} x, y — the clamp
+ *   (2D, mm of the panel)
+ */
+export function feedInPoints(L = panelLayout()) {
+  if (S.x.panel.feedIn !== 'clamp') return [];
+  const T = panelTerms(L),
+    runs = panelCombRuns(L),
+    out = [];
+  for (const w of panelWires(L)) {
+    if (!w.fi || w.man != null || typeof w.b !== 'string') continue;
+    const t = T.get(w.b);
+    if (!t || !t.m) continue;
+    const run = runs.find(c => c.ids.includes(t.m.id));
+    if (!run) continue;
+    out.push({ key: w.b, x: t.x, y: t.y, row: t.row, c: w.c, ph: w.ph || 0, comb: run.ph, onN: w.c === 'N', run });
+  }
+  return out;
 }
 /**
  * Where the far end of a wire is: { gi (the gutter of its side), x (mm, 2D), toward (true: the wire goes from the gutter on to a clamp, towards
@@ -822,13 +930,56 @@ function wirePaths3D(L, z0, yM, yB, nominal = false) {
   const placed = W_.map((w, i) => build(w, i)).filter(Boolean);
   return { paths: placed, lugs: placed.flatMap(p => p.lugs), boxes, inChannel };
 }
+/** Length of a green band of the wire PE in 3D and of the yellow gap after it, mm. */
+const PE_BAND = 12;
+/**
+ * The pieces of a polyline for the bands of a wire PE: from the start, a piece of `step` mm every 2 · `step` mm (along the path).
+ * @param {number[][]} R the axis of the wire
+ * @param {number} step length of a band, mm
+ * @returns {number[][][]} the pieces (polylines)
+ */
+function pathBands(R, step) {
+  const out = [];
+  let s = 0,
+    cur = null;
+  const on = t => Math.floor(t / step) % 2 === 0;
+  for (let i = 0; i + 1 < R.length; i++) {
+    const a = R[i],
+      b = R[i + 1],
+      L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    if (L < 1e-9) continue;
+    const at = t => {
+      const k = (t - s) / L;
+      return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+    };
+    let t = s;
+    while (t < s + L - 1e-9) {
+      const nx = Math.min(s + L, (Math.floor(t / step) + 1) * step);
+      if (on(t)) {
+        if (!cur) out.push((cur = [at(t)]));
+        cur.push(at(nx));
+      } else cur = null;
+      t = nx;
+    }
+    s += L;
+  }
+  return out.filter(q => q.length > 1);
+}
 /** The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends. */
 export function wires3D(mb, L, z0, yM, yB) {
   const H = L.H;
   const { paths, lugs } = wirePaths3D(L, z0, yM, yB);
   for (const { w, R, pts, ta, tb, r } of paths) {
-    mb.tag(`Провод ${w.c || ''}${w.man != null ? ' (свой)' : ''}`);
-    mb.sweep(R, r, PWCOL[w.c] || PWCOL.X, 8);
+    const core = panelCoreOf(w),
+      C = PANEL_CORE[core];
+    mb.tag(`Провод ${core}${w.man != null ? ' (свой)' : ''}`);
+    mb.sweep(R, r, C.col, 8);
+    // PE: green bands over the yellow (the drawing — green dashes), near the camera only
+    if (C.alt) {
+      mb.lod('n');
+      for (const q of pathBands(R, PE_BAND)) mb.sweep(q, r * 1.08, C.alt, 8);
+      mb.lod('');
+    }
     // the outgoing / incoming cable sheath through the gland
     if ((!ta || !tb) && w.c === 'L') {
       // the sheath of the cable through the gland (one per line, round its cores)
@@ -956,42 +1107,45 @@ function panelBoxes(L, yM, z0 = 0) {
     H = L.H,
     mods = S.x.panel.mods || [];
   const boxes = [];
-  const combCh = S.x.panel.comb || {};
+  // the combs: the common place of the teeth (the checks do not depend on the loaded models); the 3P comb — its housing 15.5 × 13.5 mm
+  // in front of the pins (din-modules.js comb3pD); the comb N — its bar above the phase comb (comb-n.js combNBox)
+  for (const c of panelCombRuns(L)) {
+    const zr = z0 + H - L.rowsL[c.ri].y;
+    const a = L.x0 - W / 2 + c.x * PW_MODW,
+      b = a + c.w * PW_MODW;
+    const wy = yM + 70 - 24.1,
+      wz = zr + 38.5;
+    const p3 = c.ph === 3;
+    boxes.push({
+      kind: 'comb',
+      n: p3 ? 'шина-гребёнка 3P' : 'шина-гребёнка',
+      lo: p3 ? [a + 1, wy - 13.5, wz] : [a + 1, wy - 7.1, wz],
+      hi: p3 ? [b - 1, wy + 2, wz + 13.9] : [b - 1, wy + 7.1, wz + 4.3],
+      mods: c.ids
+    });
+    if (c.nx.length) {
+      const nb = combNBox(a, b, wy, wz, c.ph);
+      boxes.push({ kind: 'comb', n: 'шина-гребёнка N', lo: nb.lo, hi: nb.hi, mods: c.ids });
+    }
+  }
+  // the feed-in terminals on the combs (comb-n.js feedInBox; the nominal places — the checks do not depend on the loaded models)
+  for (const f of feedInPoints(L)) {
+    const zr = z0 + H - L.rowsL[f.row].y;
+    const b = feedInBox(f.x - W / 2, yM + 70 - 24.1, zr + 38.5, f.comb, f.onN);
+    boxes.push({
+      kind: 'comb',
+      n: f.onN ? 'клемма вводная N' : 'клемма вводная',
+      lo: b.lo,
+      hi: b.hi,
+      mods: [f.key.split('|')[0]]
+    });
+  }
   L.rowsL.forEach((R, ri) => {
     const zr = z0 + H - R.y;
-    let run = null;
-    const flush = () => {
-      if (run && run.n > 1) {
-        // the common place of the teeth (the checks do not depend on the loaded models); the 3P comb — its housing 15.5 × 13.5 mm
-        // in front of the pins (din-modules.js comb3pD)
-        const wy = yM + 70 - 24.1,
-          wz = zr + 38.5;
-        const p3 = combPhases(run.ks, combCh[ri]) === 3;
-        boxes.push({
-          kind: 'comb',
-          n: p3 ? 'шина-гребёнка 3P' : 'шина-гребёнка',
-          lo: p3 ? [run.a + 1, wy - 13.5, wz] : [run.a + 1, wy - 7.1, wz],
-          hi: p3 ? [run.b - 1, wy + 2, wz + 13.9] : [run.b - 1, wy + 7.1, wz + 4.3],
-          mods: run.ids
-        });
-      }
-      run = null;
-    };
     for (const it of R.items) {
       const m = it.m,
         X0 = L.x0 - W / 2 + it.x * PW_MODW,
         w = it.w * PW_MODW;
-      if (/^(mcb|rcbo)/.test(m.k)) {
-        if (run && Math.abs(run.b - X0) < 0.5) {
-          run.b = X0 + w;
-          run.n++;
-          run.ids.push(m.id);
-          run.ks.push(m.k);
-        } else {
-          flush();
-          run = { a: X0, b: X0 + w, n: 1, k: m.k, ids: [m.id], ks: [m.k] };
-        }
-      } else flush();
       if (m.k === 'blank') continue;
       if (m.k === 'nbus' || m.k === 'pebus') {
         const rec = busPick(m.k, mods);
@@ -1025,7 +1179,6 @@ function panelBoxes(L, yM, z0 = 0) {
         hi: [X0 + w - 0.15, yM + 70, zr + 32]
       });
     }
-    flush();
   });
   return boxes;
 }

@@ -21,8 +21,8 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.elec` | shell 12, routing 4, commands 2, hvac 1, plumbing 1, uikit 1, view2d 1, view3d 1, views 1 | commands 2, routing 2 |
-| `S.x.panel` | views 5, routing 4 | — |
+| `S.elec` | shell 12, routing 7, commands 2, hvac 1, plumbing 1, uikit 1, view2d 1, view3d 1, views 1 | commands 2, routing 2 |
+| `S.x.panel` | routing 5, views 5 | — |
 | `S.x.led` | — | — |
 | `S.x.ies` | — | — |
 
@@ -39,7 +39,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/electrical/index.js` (88 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (129 из 217) используются только внутри блока.
+Точка входа блока — `src/blocks/electrical/index.js` (89 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (141 из 230) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -72,6 +72,7 @@
 | `elecCoverSet` | `src/blocks/electrical/elec-api.js` | shell (1) |
 | `elecCurSet` | `src/blocks/electrical/elec-api.js` | samples (2) |
 | `elecDefMethodSet` | `src/blocks/electrical/elec-api.js` | shell (1) |
+| `elecGroupPhase` | `src/blocks/electrical/elec-api.js` | shell (1) |
 | `elecGroupsSet` | `src/blocks/electrical/elec-api.js` | samples (2), shell (1) |
 | `elecGroupWireColor` | `src/blocks/electrical/elec-api.js` | shell (1) |
 | `elecJointsSet` | `src/blocks/electrical/elec-api.js` | shell (1) |
@@ -140,13 +141,13 @@
 |---|---|---|---|
 | geometry | 0 | 25 / 138 | ок |
 | kernel | 0 | 12 / 27 | ок |
-| model | 1 | 29 / 125 | ок |
+| model | 1 | 30 / 126 | ок |
 | catalog | 2 | 3 / 7 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 6 / 9 | ок |
-| routing | 2 | 21 / 63 | ок |
+| routing | 2 | 21 / 66 | ок |
 | spec | 2 | 2 / 5 | ок |
-| uikit | 2 | 15 / 39 | ок |
+| uikit | 2 | 16 / 40 | ок |
 | view2d | 2 | 10 / 30 | ок |
 | view3d | 2 | 12 / 17 | ок |
 | building | 3a | 18 / 53 | ок |
@@ -183,27 +184,28 @@
 | `src/blocks/electrical/cables.js` | 137 | Cables, corrugated conduits, colours by purpose |
 | `src/blocks/electrical/ceiling-lights.js` | 284 | Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and reinforcement |
 | `src/blocks/electrical/checks-electrical.js` | 182 | Checks of the electrical block (docs/validation.js runs them): flush boxes in columns and load-bearing / RC / plasterboard walls, devices under a beam, wall ch… |
+| `src/blocks/electrical/comb-n.js` | 190 | The blue comb bus N and the feed-in terminals of the combs (TASK-ph1, the sample of the owner `use-3pn.jpg`: «Системы 3P+N» — the white comb BS9 3/12 of the ph… |
 | `src/blocks/electrical/dev-host.js` | 156 | Wall-mounted devices (sockets, switches, panels, data outlets…) stay on the face of their wall |
 | `src/blocks/electrical/dev-xt.js` | 226 | XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry… |
 | `src/blocks/electrical/device-series.js` | 141 | Wiring-device series (Schneider AtlasDesign / ArtGallery / flush): palettes, frame materials, block defaults and panel rows |
 | `src/blocks/electrical/devices-3d.js` | 394 | 3D models of socket/switch blocks: frames with a window per post, mechanisms (Schuko, RJ45, TV, keys) |
 | `src/blocks/electrical/devices.js` | 295 | Modular wiring devices: mechanisms, back boxes, the block panel, keys of switches |
-| `src/blocks/electrical/din-modules.js` | 916 | Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of real ones: - the common body of a module: a rear block 90 mm high, the terminal sh… |
-| `src/blocks/electrical/elec-api.js` | 73 | Writes into the key S.elec that the block `electrical` owns, as functions: other blocks call these instead of assigning S.elec themselves |
+| `src/blocks/electrical/din-modules.js` | 919 | Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of real ones: - the common body of a module: a rear block 90 mm high, the terminal sh… |
+| `src/blocks/electrical/elec-api.js` | 86 | Writes into the key S.elec that the block `electrical` owns, as functions: other blocks call these instead of assigning S.elec themselves |
 | `src/blocks/electrical/furn-load.js` | 58 | 230 V consumers that furniture carries (hook `XT.<type>.elecLoad`: furniture with SERVO-DRIVE — the Blum power supply, 72 W) and the socket that feeds them |
 | `src/blocks/electrical/junction-boxes.js` | 670 | Junction boxes of the wiring: the size from the number of cables coming in, what is joined to what inside, the load |
 | `src/blocks/electrical/led-lines.js` | 827 | Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — one tool: a click on a niche (or on anything that offers lighting lines: XT[type].ledSegs(e, mode) —… |
 | `src/blocks/electrical/lights.js` | 959 | Light fittings: kinds, parameters, 3D models, light settings panel |
 | `src/blocks/electrical/panel-front.js` | 653 | The front drawing of the panel (the «Сборка» tab of the panel and the inserted drawing «Щит» of a sheet), drawn like a wiring diagram of a fitter (the sample o… |
-| `src/blocks/electrical/panel-wiring.js` | 1086 | Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and in 3D: - terminals: the clamps of every pole of a module, top and bottom (the h… |
-| `src/blocks/electrical/panel.js` | 1232 | Electrical panel: enclosure, DIN modules layout, drawing and 3D |
+| `src/blocks/electrical/panel-wiring.js` | 1239 | Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and in 3D: - terminals: the clamps of every pole of a module, top and bottom (the h… |
+| `src/blocks/electrical/panel.js` | 1492 | Electrical panel: enclosure, DIN modules layout, drawing and 3D |
 | `src/blocks/electrical/pendants-3d.js` | 839 | 3D models of pendant lights and chandeliers of the new model (see pendants.js): the shades (domes, cones, glass globes, an Edison lamp, rattan, fabric, paper,… |
 | `src/blocks/electrical/pendants-checks.js` | 83 | Height checks of the pendant lights of the new model: the lowest point over a passage must be at least 2100 mm above the floor; over a table or a counter (foun… |
 | `src/blocks/electrical/pendants.js` | 736 | Pendant lights and chandeliers: the catalogue of shades (forms), suspensions and canopies, the layout of a fixture (where the shades hang, how deep it reaches)… |
 | `src/blocks/electrical/photometry.js` | 681 | Lighting calculation |
 | `src/blocks/electrical/power-supplies.js` | 558 | Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-voltage power supply system: consumers on 24/48 V are fed from power supplies placed in the a… |
 | `src/blocks/electrical/routing.js` | 1804 | Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification |
-| `src/blocks/electrical/spec-electrical.js` | 144 | Specification sections of the electrical block: the «Электрика» table (devices, junction / mounting boxes, cables) and the tables that are filled through put()… |
+| `src/blocks/electrical/spec-electrical.js` | 156 | Specification sections of the electrical block: the «Электрика» table (devices, junction / mounting boxes, cables) and the tables that are filled through put()… |
 | `src/blocks/electrical/tracks.js` | 1053 | Track lighting: track geometry, stock cutting, connectors, drivers, track modules |
 | `src/blocks/electrical/ved-electrical.js` | 389 | Sources of ведомостей of the electrical block: ведомость групп щита, кабельный журнал, розетки и выключатели, светильники, щитовое оборудование и коробки (regi… |
 | `src/blocks/electrical/wire-colors.js` | 245 | Wire colours by purpose, shaded by the load the wire carries: - sockets (230 V) — orange, pale → deep as the load grows; - lighting (230 V) — yellow, the same… |
@@ -212,7 +214,7 @@
 | `src/blocks/electrical/wire-xt.js` | 228 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
 | `src/blocks/electrical/wiring.js` | 754 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 33 модулей, 16986 строк.
+Итого: 34 модулей, 17617 строк.
 <!-- auto:end -->
 
 ## Инварианты

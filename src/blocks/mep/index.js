@@ -1,4 +1,5 @@
 // Публичный API блока mep; генерируется tools/imports.js — не править вручную.
+export { mepmAlignChain } from './mepm-align.js';
 export {
   MEPM,
   mepmAsm,
@@ -16,6 +17,8 @@ export {
 export {
   MEPC,
   MEPED,
+  mepmAlign,
+  mepmAlignApply,
   mepmArm,
   mepmCmd,
   mepmCtxItems,

@@ -25,28 +25,28 @@
 |---|---|---|
 | `asmAddPipe` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmClashBoxes` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
-| `asmConnect` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1), shell (1) |
+| `asmConnect` | `src/blocks/assembly/asm-core.js` | mep (2), plumbing (1), shell (1) |
 | `asmCopy` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1) |
 | `asmDelete` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1), shell (1) |
 | `asmDisconnect` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1) |
 | `asmDot` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmFixLinks` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmFreePorts` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
-| `asmGroup` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1) |
+| `asmGroup` | `src/blocks/assembly/asm-core.js` | mep (2), plumbing (1) |
 | `asmInsertAt` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmInsertFree` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1) |
 | `asmKey` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1) |
 | `asmLinked` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmLinkEnds` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
-| `asmLinkOf` | `src/blocks/assembly/asm-core.js` | plumbing (3), mep (2), shell (1) |
-| `asmMate` | `src/blocks/assembly/asm-core.js` | mep (1) |
+| `asmLinkOf` | `src/blocks/assembly/asm-core.js` | mep (3), plumbing (3), shell (1) |
+| `asmMate` | `src/blocks/assembly/asm-core.js` | mep (2) |
 | `asmMirror` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmMove` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1), shell (1) |
-| `asmPart` | `src/blocks/assembly/asm-core.js` | mep (4), plumbing (3), shell (1) |
+| `asmPart` | `src/blocks/assembly/asm-core.js` | mep (5), plumbing (3), shell (1) |
 | `asmPortPos` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmR3` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmR6` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
-| `asmRotate` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1), shell (1) |
+| `asmRotate` | `src/blocks/assembly/asm-core.js` | mep (2), plumbing (1), shell (1) |
 | `asmSub` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmTail` | `src/blocks/assembly/asm-core.js` | mep (1) |
 | `asmXf` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1) |
@@ -63,10 +63,10 @@
 | `asmChain` | `src/blocks/assembly/asm-ops.js` | mep (1), shell (1) |
 | `asmCutLens` | `src/blocks/assembly/asm-ops.js` | plumbing (1) |
 | `asmLine` | `src/blocks/assembly/asm-ops.js` | mep (1), shell (1) |
-| `asmSetLen` | `src/blocks/assembly/asm-ops.js` | mep (1), shell (1) |
-| `asmSwap` | `src/blocks/assembly/asm-ops.js` | mep (1), shell (1) |
+| `asmSetLen` | `src/blocks/assembly/asm-ops.js` | mep (2), shell (1) |
+| `asmSwap` | `src/blocks/assembly/asm-ops.js` | mep (2), shell (1) |
 | `asmJoint` | `src/blocks/assembly/asm-ports.js` | plumbing (3) |
-| `asmJointOf` | `src/blocks/assembly/asm-ports.js` | plumbing (3), mep (2), shell (1) |
+| `asmJointOf` | `src/blocks/assembly/asm-ports.js` | mep (3), plumbing (3), shell (1) |
 | `asmJoints` | `src/blocks/assembly/asm-ports.js` | shell (1) |
 | `asmSys` | `src/blocks/assembly/asm-ports.js` | mep (5), plumbing (1), shell (1) |
 | `asmSystem` | `src/blocks/assembly/asm-ports.js` | plumbing (3) |
@@ -85,7 +85,7 @@
 | `asmSummary` | `src/blocks/assembly/asm-type.js` | mep (1), shell (1) |
 | `asmUndock` | `src/blocks/assembly/asm-type.js` | mep (1), shell (1) |
 | `asmViewOf` | `src/blocks/assembly/asm-type.js` | mep (1) |
-| `asmW` | `src/blocks/assembly/asm-type.js` | mep (4), plumbing (2), shell (1) |
+| `asmW` | `src/blocks/assembly/asm-type.js` | mep (5), plumbing (2), shell (1) |
 | `asmAutoBlock` | `src/blocks/assembly/asm-variants.js` | plumbing (2) |
 | `asmVariantInfo` | `src/blocks/assembly/asm-variants.js` | mep (1), shell (1) |
 | `asmVariantKind` | `src/blocks/assembly/asm-variants.js` | plumbing (1) |

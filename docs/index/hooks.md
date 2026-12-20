@@ -14,7 +14,7 @@
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
 | 40 | (встроена) | src/blocks/view3d/build.js:1419 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
-| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:443) | src/blocks/mep/mepm-mode.js:449 | mep |
+| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:449) | src/blocks/mep/mepm-mode.js:455 | mep |
 | 95 | again | src/blocks/mep/mepsim-ui.js:454 | mep |
 
 ## guardChange
@@ -46,7 +46,7 @@
 | 50 (по умолчанию) | (встроена) | src/blocks/building/slabs/wall-cap.js:302 | null |
 | 50 (по умолчанию) | (встроена) | src/blocks/view2d/viewport.js:165 | view2d |
 | 50 (по умолчанию) | (встроена) | src/blocks/views/sheet-win.js:164 | views |
-| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:443) | src/blocks/mep/mepm-mode.js:450 | mep |
+| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:449) | src/blocks/mep/mepm-mode.js:456 | mep |
 | 95 | again | src/blocks/mep/mepsim-ui.js:455 | mep |
 
 ## docDefaults
@@ -127,7 +127,7 @@
 | `uiHooks.picFromFile` | picFromFile (src/blocks/views/sheet-pic.js:128) | src/blocks/views/sheet-pic.js:201 | views | finishes 1 |
 | `uiHooks.picGet` | picGet (src/blocks/views/pic-store.js:32) | src/blocks/views/pic-store.js:37 | views | view3d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:1122 | shell | mep 1, shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:1129 | shell | mep 1, shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:88 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -205,9 +205,9 @@
 
 | Событие | Излучают | Слушают |
 |---|---|---|
-| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/building/slabs/levels.js:257; src/blocks/electrical/panel.js:1050; src/blocks/furniture/mini3d.js:540; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
-| `mep:mode` | src/blocks/mep/mepm-mode.js:155; src/blocks/mep/mepm-mode.js:188 | src/blocks/mep/mepm-mode.js:491; src/blocks/mep/mepsim-ui.js:433 |
-| `mep:open` | src/blocks/assembly/asm-type.js:835 | src/blocks/mep/mepm-mode.js:451 |
+| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/building/slabs/levels.js:257; src/blocks/electrical/panel.js:1285; src/blocks/furniture/mini3d.js:540; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
+| `mep:mode` | src/blocks/mep/mepm-mode.js:155; src/blocks/mep/mepm-mode.js:188 | src/blocks/mep/mepm-mode.js:497; src/blocks/mep/mepsim-ui.js:433 |
+| `mep:open` | src/blocks/assembly/asm-type.js:835 | src/blocks/mep/mepm-mode.js:457 |
 | `model:ents-changed` | src/core/history.js:441 | — |
 
 ## specSection
@@ -222,20 +222,20 @@
 | 40 | `wall-finish` | Отделка стен | src/blocks/finishes/spec-finishes.js:12 | finishes |
 | 50 | `knauf` | Материалы Кнауф (по расходу на 1 м² из техлиста С11) | src/blocks/building/spec-building.js:385 | building |
 | 60 | `masonry` | Кладка, бетон, штукатурка | src/blocks/building/spec-building.js:390 | building |
-| 70 | `electrical` | Электрика | src/blocks/electrical/spec-electrical.js:70 | electrical |
+| 70 | `electrical` | Электрика | src/blocks/electrical/spec-electrical.js:71 | electrical |
 | 80 | `hvac` | Вентиляция | src/blocks/hvac/spec-hvac.js:13 | hvac |
-| 100 | `electrical-joints` | Электрика: соединения и перемычки | src/blocks/electrical/spec-electrical.js:82 | electrical |
-| 101 | `electrical-psu` |  | src/blocks/electrical/spec-electrical.js:88 | electrical |
-| 102 | `electrical-routes` |  | src/blocks/electrical/spec-electrical.js:89 | electrical |
+| 100 | `electrical-joints` | Электрика: соединения и перемычки | src/blocks/electrical/spec-electrical.js:83 | electrical |
+| 101 | `electrical-psu` |  | src/blocks/electrical/spec-electrical.js:89 | electrical |
+| 102 | `electrical-routes` |  | src/blocks/electrical/spec-electrical.js:90 | electrical |
 | 110 | `bearing` | Несущие конструкции | src/blocks/building/spec-building.js:397 | building |
 | 120 | `ceilings` | Потолки | src/blocks/building/spec-building.js:398 | building |
 | 130 | `trims` | Переходные элементы | src/blocks/building/spec-building.js:399 | building |
 | 140 | `gkl-layout` | ГКЛ: раскрой и каркас (шт) | src/blocks/building/spec-building.js:400 | building |
 | 150 | `reinforcement` | Усиления | src/blocks/building/spec-building.js:401 | building |
 | 160 | `entry-doors` | Входные двери | src/blocks/building/spec-building.js:402 | building |
-| 170 | `electrical-fittings` | Электроустановочные изделия (модульно) | src/blocks/electrical/spec-electrical.js:100 | electrical |
+| 170 | `electrical-fittings` | Электроустановочные изделия (модульно) | src/blocks/electrical/spec-electrical.js:101 | electrical |
 | 172 | `network` | Сеть и Wi-Fi | src/blocks/network/spec-network.js:8 | network |
-| 180 | `panel` | Щит (по составу из вкладки «Щит») | src/blocks/electrical/spec-electrical.js:101 | electrical |
+| 180 | `panel` | Щит (по составу из вкладки «Щит») | src/blocks/electrical/spec-electrical.js:102 | electrical |
 | 190 | `water` | Водоснабжение | src/blocks/plumbing/spec-plumbing.js:16 | plumbing |
 | 200 | `sewer` | Канализация | src/blocks/plumbing/spec-plumbing.js:17 | plumbing |
 | 205 | `sewerbuy` |  | src/blocks/plumbing/spec-plumbing.js:18 | plumbing |

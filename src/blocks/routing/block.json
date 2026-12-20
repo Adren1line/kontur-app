@@ -14,6 +14,7 @@
     "src/blocks/routing/floor-outlets.js",
     "src/blocks/routing/index.js",
     "src/blocks/routing/panel-designations.js",
+    "src/blocks/routing/group-phases.js",
     "src/blocks/routing/flow-path.js"
   ],
   "owns": {

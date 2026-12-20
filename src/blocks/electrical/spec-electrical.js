@@ -10,8 +10,9 @@ import { S } from '../../core/document.js';
 import { plural } from '../../core/geom.js';
 import { DEVK, sizeWH, wireLen } from '../routing/index.js';
 import { specSection } from '../spec/index.js';
+import { combNSpec } from './comb-n.js';
 import { comb3Spec, modelSpecTail } from './din-modules.js';
-import { panelLugs } from './panel-wiring.js';
+import { feedInPoints, panelLugs } from './panel-wiring.js';
 import { MODL, panelCombRuns, panelSize } from './panel.js';
 import { psuSpec } from './power-supplies.js';
 import { elecEngSpec, wireRoute } from './routing.js';
@@ -138,6 +139,17 @@ specSection('panel', {
           r.q = c3.caps;
         });
       }
+      // the blue comb N and the feed-in terminals of the combs (comb-n.js combNSpec, TASK-ph1)
+      const fi = feedInPoints();
+      for (const r of combNSpec(
+        panelCombRuns()
+          .filter(c => c.nx.length)
+          .map(c => c.poles),
+        { p3: fi.filter(f => !f.onN && f.comb === 3).length, p1: fi.filter(f => f.onN || f.comb !== 3).length }
+      ))
+        put(S_, r.key, { name: r.name, u: 'шт' }, q => {
+          q.q = r.q;
+        });
       lugsSpec(put, S_, panelLugs());
     }
   }

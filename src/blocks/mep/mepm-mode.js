@@ -386,7 +386,7 @@ uiHooks.v3Dbl = ev => {
   if (id && e) MEPED.select(MEPED.V.group(e, id));
   return true;
 };
-/** The keys of the mode from the whole page (capture): Esc steps the command back, then leaves the mode; B folds the palette; the keys of the editor do not reach the command line. */
+/** The keys of the mode from the whole page (capture): Esc steps the command back, then leaves the mode; B folds the palette; В (D) — «Выставить»; the keys of the editor do not reach the command line. */
 function mepmKey(ev) {
   if (!MEPM.on) return;
   const t = ev.target || {};
@@ -431,6 +431,12 @@ function mepmKey(ev) {
   if (/^[bBиИ]$/.test(ev.key) && !ev.altKey) {
     eat();
     mepmPalToggle();
+    return;
+  }
+  // В (D on the Latin layout) — «Выставить»: two ports brought together by the chain between them
+  if (/^[dDвВ]$/.test(ev.key) && !ev.altKey) {
+    eat();
+    mepmCmd('align');
     return;
   }
   if (!st.tool && !st.sel.length) return;

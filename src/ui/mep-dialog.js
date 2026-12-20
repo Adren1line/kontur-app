@@ -7,6 +7,7 @@ import { ceilSet } from '../blocks/building/index.js';
 import { defineTools } from '../blocks/commands/index.js';
 import {
   WIRE_PALETTE,
+  elecGroupPhase,
   elecGroupWireColor,
   elecGroupsSet,
   elecReserveSet,
@@ -41,6 +42,7 @@ import {
   ductLen,
   ductVel,
   ensureGroup,
+  groupPhases,
   methodZ,
   secTxt,
   wireLen
@@ -139,6 +141,22 @@ function groupCheck(gr, s) {
   return out;
 }
 /** Redraws the active tab of the engineering window. */
+/**
+ * The «Фаза» cell of a group row with a three-phase input (TASK-ph1): «авто (Lx)» — spread by the power (`groupPhases`), L1…L3 — by hand.
+ * @param {object} gr group
+ * @param {{ph: Map<number, number>}} GP `groupPhases`
+ * @returns {string} HTML
+ */
+function groupPhaseCell(gr, GP) {
+  const cur = +gr.ph >= 1 && +gr.ph <= 3 ? +gr.ph : 0;
+  const opts = [
+    [0, cur ? 'авто' : `авто (L${GP.ph.get(gr.n) || 1})`],
+    [1, 'L1'],
+    [2, 'L2'],
+    [3, 'L3']
+  ];
+  return `<td><select data-gph="${escNum(gr.n)}" aria-label="Фаза группы">${opts.map(([v, t]) => `<option value="${escNum(v)}" ${v === cur ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></td>`;
+}
 /** The «Провода» cell of a group row: the colour assigned to the wires of the group (auto / palette / own) and a ⚠ for a colour that is hardly seen. */
 function wcCell(gr) {
   const wc = gr.wc || '';
@@ -171,11 +189,13 @@ export function renderMEP() {
   }
   if (mepTab === 'el') {
     const st = groupStats();
+    // the phase of a group with a three-phase input (TASK-ph1)
+    const GP = groupPhases(st);
     el.innerHTML = `<p class="hint">Группы — линии квартирного щита. Устройства и трассы получают группу при установке (опция «Группа» в команде). Ток считается по сумме мощностей устройств при 230 В. Проверка сечения медного кабеля при скрытой прокладке по типовой практике: 1,5 мм² — автомат до 10 А, 2,5 мм² — до 16 А, 4 мм² — до 25 А, 6 мм² — до 32 А.</p>
-    <div class="tblwrap"><table class="mtbl"><thead><tr><th>№</th><th>Название</th><th>Автомат</th><th>Кабель</th><th>Цвет</th><th title="Цвет проводов группы: на плане, в 3D, в потоке, на схеме щита и в ведомостях">Провода</th><th class="n">Устр.</th><th class="n">P, Вт</th><th class="n">I, А</th><th class="n">Кабель, м</th><th>Проверка</th><th></th></tr></thead><tbody>${S.elec.groups
+    <div class="tblwrap"><table class="mtbl"><thead><tr><th>№</th><th>Название</th><th>Автомат</th><th>Кабель</th><th>Цвет</th><th title="Цвет проводов группы: на плане, в 3D, в потоке, на схеме щита и в ведомостях">Провода</th>${GP.ph3 ? '<th title="Фаза группы при трёхфазном вводе: авто — по мощности с выравниванием фаз">Фаза</th>' : ''}<th class="n">Устр.</th><th class="n">P, Вт</th><th class="n">I, А</th><th class="n">Кабель, м</th><th>Проверка</th><th></th></tr></thead><tbody>${S.elec.groups
       .map(gr => {
         const s = st.get(gr.n) || { P: 0, n: 0, L: 0, ids: [] };
-        return `<tr data-g="${esc(gr.n)}"><td class="n">${esc(gr.n)}</td><td><input data-k="name" value="${esc(gr.name)}" aria-label="Название группы"></td><td><select data-k="brk">${BREAKERS.map(b => `<option ${b === gr.brk ? 'selected' : ''}>${b}</option>`).join('')}</select></td><td><select data-k="cable">${CABLES.map(c => `<option ${c === gr.cable ? 'selected' : ''}>${c}</option>`).join('')}</select></td><td><input type="color" data-nopal data-k="col" value="${safeCol(gr.col, '#888888')}" aria-label="Цвет группы"></td><td>${wcCell(gr)}</td><td class="n">${esc(s.n)}</td><td class="n">${Math.round(s.P)}</td><td class="n">${fmtNum(s.P / 230, 1)}</td><td class="n">${fmtNum(s.L / 1000, 1)}</td><td>${groupCheck(
+        return `<tr data-g="${esc(gr.n)}"><td class="n">${esc(gr.n)}</td><td><input data-k="name" value="${esc(gr.name)}" aria-label="Название группы"></td><td><select data-k="brk">${BREAKERS.map(b => `<option ${b === gr.brk ? 'selected' : ''}>${b}</option>`).join('')}</select></td><td><select data-k="cable">${CABLES.map(c => `<option ${c === gr.cable ? 'selected' : ''}>${c}</option>`).join('')}</select></td><td><input type="color" data-nopal data-k="col" value="${safeCol(gr.col, '#888888')}" aria-label="Цвет группы"></td><td>${wcCell(gr)}</td>${GP.ph3 ? groupPhaseCell(gr, GP) : ''}<td class="n">${esc(s.n)}</td><td class="n">${Math.round(s.P)}</td><td class="n">${fmtNum(s.P / 230, 1)}</td><td class="n">${fmtNum(s.L / 1000, 1)}</td><td>${groupCheck(
           gr,
           s
         )
@@ -185,6 +205,7 @@ export function renderMEP() {
           )}</td><td><button class="btn" data-del="${esc(gr.n)}" aria-label="Удалить группу" ${s.n || s.L ? 'disabled title="Группа используется"' : ''}>×</button></td></tr>`;
       })
       .join('')}</tbody></table></div>
+    ${GP.ph3 ? `<p class="hint" id="mepPhases">Нагрузка фаз: L1 ${fmtNum(GP.load[0] / 1000, 2)} · L2 ${fmtNum(GP.load[1] / 1000, 2)} · L3 ${fmtNum(GP.load[2] / 1000, 2)} кВт, перекос ${Math.round(GP.skew)} % ((макс − мин) / макс).</p>` : ''}
     <div class="btnrow mep-row"><button class="btn" id="mepAddG">+ Группа</button><label class="fl mep-fl">Запас кабеля на каждое подключение, мм <input type="number" id="mepRes" class="mep-num" value="${esc(S.elec.reserve)}"></label></div>`;
     el.querySelectorAll('tr[data-g] [data-k]').forEach(
       inp =>
@@ -215,6 +236,15 @@ export function renderMEP() {
           }
           pushUndo();
           elecGroupWireColor(n, v);
+          changed();
+          renderMEP();
+        })
+    );
+    el.querySelectorAll('[data-gph]').forEach(
+      sl =>
+        (sl.onchange = () => {
+          pushUndo();
+          elecGroupPhase(+sl.dataset.gph, +sl.value || 0);
           changed();
           renderMEP();
         })

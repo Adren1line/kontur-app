@@ -18,6 +18,7 @@ export {
   elecCoverSet,
   elecCurSet,
   elecDefMethodSet,
+  elecGroupPhase,
   elecGroupWireColor,
   elecGroupsSet,
   elecJointsSet,

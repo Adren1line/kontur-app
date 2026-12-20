@@ -473,7 +473,7 @@ QR code of the help page of an element (task 13): the encoder of the standard IS
 | `sheetCubeHover` | 350 | — |  |
 | `uiHooks.sheetCube` | 361 | — |  |
 
-### src/blocks/views/schemes.js (152 строк)
+### src/blocks/views/schemes.js (179 строк)
 
 Generated schemes for sheets: the single-line diagram of the apartment panel (input, main switch, meter, surge protection, fire RCD, the bus, every group with…
 

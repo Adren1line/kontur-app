@@ -22,7 +22,7 @@ Checks a project or a catalogue model read from outside (a file, the browser's a
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `plainToken` | 57 | — | True for a string with no markup characters (quotes, angle brackets, &, =, ;, backslash, braces, control codes) |
-| `safeCol` | 60 | э | A colour safe in markup and CSS: #rgb / #rrggbb / #rrggbbaa; otherwise the fallback (default '#d9dde3') (shell 9, views 3, electrical 2, furniture 1) |
+| `safeCol` | 60 | э | A colour safe in markup and CSS: #rgb / #rrggbb / #rrggbbaa; otherwise the fallback (default '#d9dde3') (shell 9, electrical 3, views 3, furniture 1) |
 | `docColor` | 62 | — | A colour value of a document: #hex, rgb()/hsl() of numbers or a plain word ('white', 'белый'); otherwise null |
 | `safeImg` | 70 | э | A picture safe as src: a data:image/(png\|jpeg\|webp);base64 URL within the size limit; otherwise null (views 3) |
 | `safePdf` | 75 | — | A PDF safe as a stored file: a data:application/pdf;base64 URL within the size limit; otherwise null |
@@ -52,7 +52,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 |---|---|---|---|
 | `CATS` | 12 | э | categories & document (io 1, samples 1, shell 1) |
 | `catColor` | 40 | э | (samples 1, shell 1) |
-| `S` | 41 | э | (building 37, electrical 28, plumbing 25, shell 22, views 18, hvac 16, drafting 14, furniture 9, finishes 8, io 8, view3d 6, agent 4, mep 4, network 4, samples 4, spec 4, view2d 4, routing 3, assembly 2, commands 2, checks 1, heating 1, uikit 1) |
+| `S` | 41 | э | (building 37, electrical 28, plumbing 25, shell 22, views 18, hvac 16, drafting 14, furniture 9, finishes 8, io 8, view3d 6, agent 4, mep 4, network 4, routing 4, samples 4, spec 4, view2d 4, assembly 2, commands 2, checks 1, heating 1, uikit 1) |
 | `view` | 55 | э | The plan view: x, y — the world point at the screen centre (mm), k — px per mm, a — screen angle (rad, the model turned counter-clockwise o… (building 16, views 8, electrical 7, hvac 7, finishes 6, drafting 5, furniture 5, plumbing 4, view2d 4, network 3, routing 3, shell 3, commands 2, io 2, assembly 1, heating 1) |
 | `newAnnoRot` | 57 | э | Angle (rad) a new text or callout gets: horizontal on the turned plan screen, i.e. minus the screen angle (0 on sheets) (commands 1, drafting 1) |
 | `modes` | 60 | э | (shell 3, view2d 2, view3d 1, views 1) |

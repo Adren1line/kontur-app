@@ -8,7 +8,8 @@
  * («4», «N4», «PE4», «L1», «MC1»).
  * - the wires and their ends are those of the panel (`panelWires`, `routeCtx`: the terminals, the loops of the upright bars), only the
  *   drawing lays them out: the 3D routes (`wireRoute2D`, `wirePaths3D`) and the clash check are not touched;
- * - colours by the phase: L1 yellow, L2 black, L3 red, N blue, PE yellow with green dashes, the other (control) wires brown; the width of
+ * - colours by the phase (one table with the 3D, `PANEL_CORE`): L1 yellow, L2 black, L3 red, N blue, PE yellow with green dashes, the other
+ *   (control) wires brown; the phase of a wire L — of its group or the pole of a three-phase device (`panelWires`, TASK-ph1); the width of
  *   the line by the section of the wire (`wireSection` → `wireDia`);
  * - the lanes: in a gutter the wires that come from the row above take the upper lanes, then the ones that come from above and go to
  *   a side channel, the ones that join the two rows, the ones from below to a channel, the ones from below (so the drops of the wires
@@ -20,19 +21,9 @@ import { safeCol } from '../../core/doc-sanitize.js';
 import { S } from '../../core/document.js';
 import { esc } from '../uikit/index.js';
 import { busPick, busReach } from './din-modules.js';
-import { panelWires, routeCtx, wireDia, wireSection } from './panel-wiring.js';
-import { panelLayout } from './panel.js';
+import { PANEL_CORE, feedInPoints, panelCoreOf, panelWires, routeCtx, wireDia, wireSection } from './panel-wiring.js';
+import { panelCombRuns, panelLayout } from './panel.js';
 
-/** Colours of the wires on the drawing: the phases L1 / L2 / L3, N, PE (yellow with green dashes), the other wires (control). */
-const PF_COL = {
-  L1: '#f2b705',
-  L2: '#1d1d1f',
-  L3: '#e02020',
-  N: '#1f6fd1',
-  PE: '#f2cf3a',
-  PEg: '#2e9e44',
-  X: '#8b5a2b'
-};
 /** Colours of the digits of the marker sleeves (the colour code of IEC 60062: 0 black … 9 white). */
 const PF_DIGIT = [
   '#1d1d1f',
@@ -49,12 +40,28 @@ const PF_DIGIT = [
 /** Length of one cell of a marker sleeve along the wire, mm of the drawing. */
 const PF_CELL = 4;
 /** Room above the modules for the comb bus strip, mm. */
-export const PF_COMB = 5;
+const PF_COMB = 5;
 /** Clear gap between the neighbour lanes of a bundle, mm (the bundle is tight: a lane is its thickest wire and this gap). */
 const PF_GAP = 0.5;
-/** Kinds of devices whose first three poles are the phases L1, L2, L3. */
-const PF_3PH = /^(mcb3|mcb4|uzo4|cont4|surge4)$/;
-
+/** Room for the strip of the comb N above the phase comb strip, mm of the drawing (TASK-ph1). */
+export const PF_COMBN = 4.6;
+/** Room for a feed-in terminal on a comb, mm of the drawing. */
+const PF_FEED = 10;
+/**
+ * The room above the axis of every row of the drawing for the modules and what stands on them: 45 (half a module) + the comb strip
+ * (`PF_COMB`), + the strip of the comb N when a run of the row has it, + a feed-in terminal when the row has one.
+ * @param {object} L panelLayout()
+ * @returns {number[]} mm per row
+ */
+function pfTop(L) {
+  const runs = panelCombRuns(L),
+    fi = feedInPoints(L);
+  return L.rowsL.map((_, ri) => {
+    const hasN = runs.some(c => c.ri === ri && c.nx.length);
+    const f = fi.filter(q => q.row === ri);
+    return 45 + PF_COMB + (hasN ? PF_COMBN : 0) + (f.length ? PF_FEED + (f.some(q => q.onN) ? PF_COMBN : 0) : 0);
+  });
+}
 /**
  * Width of the line of a wire on the drawing by its section, mm: half the outer diameter (`wireDia`), 1.2…2.6.
  * @param {number} mm2 section of the wire
@@ -64,22 +71,13 @@ function pfSw(mm2) {
   return Math.max(1.2, Math.min(2.6, wireDia(mm2) / 2));
 }
 /**
- * The phase of a wire L: 1…3 — the pole of a three-phase device that one of its ends sits on (poles 1–3 → L1–L3), else 1 (a
- * single-phase panel feeds every line from L1); 0 for N, PE and the other wires.
- * @param {{a: *, b: *, c: string}} w wire of the panel
- * @param {Map} T terminals (`panelTerms`)
+ * The phase of a wire L: `w.ph` (`panelWires` gives every wire L its phase: the pole of a three-phase device, the phase of the group —
+ * TASK-ph1), 1 when not known; 0 for N, PE and the other wires.
+ * @param {{c: string, ph?: number}} w wire of the panel
  * @returns {number}
  */
-function pfPhase(w, T) {
-  if (w.c !== 'L') return 0;
-  for (const e of [w.a, w.b]) {
-    if (typeof e !== 'string') continue;
-    const t = T.get(e);
-    if (!t || t.bus || !t.m) continue;
-    const p = +e.split('|')[1];
-    if (PF_3PH.test(t.m.k) && p < 3) return p + 1;
-  }
-  return 1;
+function pfPhase(w) {
+  return w.c !== 'L' ? 0 : w.ph >= 1 && w.ph <= 3 ? w.ph : 1;
 }
 /**
  * The marking of a wire (the same on both ends): the outgoing line of a group — «4», «N4», «PE4»; the other wires — the phase
@@ -102,13 +100,12 @@ function pfMark(w, ph, xn) {
 function pfCells(mark) {
   return (String(mark).match(/[A-Za-zА-Яа-я]+|\d/g) || []).map(t => ({ t, d: /\d/.test(t) }));
 }
-/** The style of a wire: colour, width, dash (PE). */
+/** The style of a wire: colour, width, dash (PE) — from the one table of the cores of the panel (`PANEL_CORE`, the same in 3D). */
 function pfStyle(w, ph, mm2) {
   const sw = pfSw(mm2);
-  if (w.c === 'N') return { col: PF_COL.N, sw };
-  if (w.c === 'PE') return { col: PF_COL.PE, sw, dash: PF_COL.PEg };
-  if (w.c === 'L') return { col: PF_COL['L' + (ph || 1)], sw };
-  return { col: PF_COL.X, sw };
+  const k = panelCoreOf({ c: w.c, ph }),
+    C = PANEL_CORE[k];
+  return k === 'PE' ? { col: C.col, sw, dash: C.alt } : { col: C.col, sw };
 }
 const PF_CLS = { aa: 0, as: 1, sa: 1, ab: 2, ba: 2, bs: 3, sb: 3, bb: 4 };
 /**
@@ -127,9 +124,11 @@ export function pfPlan(L = panelLayout()) {
     loops = ctx.loops;
   const R = L.rowsL,
     n = R.length;
+  // the room above the modules of a row: the comb strip, the strip of the comb N and the feed-in terminals (TASK-ph1, `pfTop`)
+  const top = pfTop(L);
   // how far a row reaches up / down from its axis: the modules, the comb strip, the upright bars
-  const reach = R.map(Rw => {
-    let up = 45 + PF_COMB,
+  const reach = R.map((Rw, ri) => {
+    let up = top[ri],
       dn = 45;
     for (const it of Rw.items)
       if (/bus$/.test(it.m.k)) {
@@ -144,7 +143,7 @@ export function pfPlan(L = panelLayout()) {
   // styles, markings
   let xn = 0;
   const info = W.map(w => {
-    const ph = pfPhase(w, T),
+    const ph = pfPhase(w),
       st = pfStyle(w, ph, wireSection(w, T)),
       mark = pfMark(w, ph, w.c === 'X' ? ++xn : 0);
     return { ...st, ph, mark, cells: pfCells(mark) };
@@ -277,7 +276,7 @@ export function pfPlan(L = panelLayout()) {
           [t.x, t.y, row],
           [xc, t.y, row]
         ],
-        tag: [xc, up ? Ry - reach[row].up + PF_COMB - 1 : Ry + reach[row].dn + 1, row, 0, up ? -1 : 1],
+        tag: [xc, up ? Ry - reach[row].up + top[row] - 45 - 1 : Ry + reach[row].dn + 1, row, 0, up ? -1 : 1],
         key: e
       };
     }
@@ -286,7 +285,7 @@ export function pfPlan(L = panelLayout()) {
       k = shareUsed.get(e) || 0;
     shareUsed.set(e, k + 1);
     const x = t.x + (ns > 1 ? (k - (ns - 1) / 2) * P : 0);
-    const edge = t.bus ? 10 : up ? 45 + PF_COMB : 46.2;
+    const edge = t.bus ? 10 : up ? top[row] : 46.2;
     return {
       gi: up ? row : row + 1,
       att: up ? 'b' : 'a',
@@ -563,6 +562,7 @@ export function pfPlan(L = panelLayout()) {
     Wd,
     Hd,
     rowY: R.map((Rw, r) => Rw.y + shift[r]),
+    top,
     P,
     tag: TAG,
     map,

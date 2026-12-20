@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (1303 строк)
+### src/app/boot.js (1310 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 536 | — |  |
-| `uiHooks.redraw` | 1122 | — |  |
+| `xBoot` | 539 | — |  |
+| `uiHooks.redraw` | 1129 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -334,21 +334,22 @@ Tool «Копирование свойств» (КОПИРОВАТЬСВОЙСТ
 | `initMatchProps` | 430 | в | Declares the tool: command, palette entry, icon, help (called once by app/boot.js; the tool sits in the common tools of the «Модель» bar) |
 | `defineTools: matchprop в initMatchProps` | 432 | — | Копирование свойств |
 
-### src/ui/mep-dialog.js (401 строк)
+### src/ui/mep-dialog.js (431 строк)
 
 Engineering dialog (groups, panel, collector)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `mepWindow` | 70 | — | Builds the «Инженерные системы» window once, on the first call (the frame code loads after the start-up code): one row of tabs, the body is… |
-| `openMEP` | 88 | э | Opens the engineering window on the tab `t` (the last tab when omitted) (commands 1, plumbing 1) |
-| `groupStats` | 94 | э | (electrical 1, views 1) |
-| `groupCheck` | 126 | — |  |
-| `wcCell` | 143 | — | The «Провода» cell of a group row: the colour assigned to the wires of the group (auto / palette / own) and a ⚠ for a colour that is hardly… |
-| `renderMEP` | 155 | э | (electrical 1, plumbing 1) |
-| `defineTools: panel` | 374 | — | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов |
-| `defineTools: coll` | 385 | — |  |
-| `initMepDialog` | 398 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
+| `mepWindow` | 72 | — | Builds the «Инженерные системы» window once, on the first call (the frame code loads after the start-up code): one row of tabs, the body is… |
+| `openMEP` | 90 | э | Opens the engineering window on the tab `t` (the last tab when omitted) (commands 1, plumbing 1) |
+| `groupStats` | 96 | э | (electrical 1, views 1) |
+| `groupCheck` | 128 | — |  |
+| `groupPhaseCell` | 150 | — | The «Фаза» cell of a group row with a three-phase input (TASK-ph1): «авто (Lx)» — spread by the power (`groupPhases`), L1…L3 — by hand |
+| `wcCell` | 161 | — | The «Провода» cell of a group row: the colour assigned to the wires of the group (auto / palette / own) and a ⚠ for a colour that is hardly… |
+| `renderMEP` | 173 | э | (electrical 1, plumbing 1) |
+| `defineTools: panel` | 404 | — | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов |
+| `defineTools: coll` | 415 | — |  |
+| `initMepDialog` | 428 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
 
 ### src/ui/object-dialog.js (591 строк)
 

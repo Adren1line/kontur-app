@@ -540,7 +540,7 @@ export function combPhases(ks, choice) {
  * of the housing (15.5 × 13.5 mm).
  * @returns {number} the number of poles
  */
-function comb3pD(mb, xa, n, wy, wz) {
+function comb3pD(mb, xa, n, wy, wz, skip = []) {
   const rec = dinModelOf('comb3');
   const m = rec ? libModel(rec.id) : null;
   if (!m) {
@@ -560,6 +560,7 @@ function comb3pD(mb, xa, n, wy, wz) {
   for (let i = 1; i < n - 1; i++) put('mid', (x, y, z) => [at(x, i, m0), wy + y, z0 + z]);
   put('tail', (x, y, z) => [at(x, n - 1, t0), wy + y, z0 + z]);
   for (let i = 0; i < n; i++) {
+    if (skip.includes(i)) continue;
     const id = 'tooth' + ((i % 3) + 1),
       xc = C.teeth[id];
     put(id, (x, y, z) => [xa + 17.5 * (i + 0.5) + (x - xc), wy + y, z0 + z]);
@@ -605,14 +606,15 @@ export function comb3Spec(pieces) {
  * kind of its first module: the window gives the depth y and the face z; without a loaded model of the breaker — the common values
  * 45.9 and 38.5 mm); the bar lies on the face. Until the model is loaded a plain bar stands in its place.
  * @param {number} [ph] phases of the comb: 1 (default) or 3 (`combPhases`)
+ * @param {number[]} [skip] poles (modules from the start of the run) without a tooth: the poles N under the blue comb N (TASK-ph1)
  */
-export function comb3D(mb, xa, xb, zr, yM, kind, ph = 1) {
+export function comb3D(mb, xa, xb, zr, yM, kind, ph = 1, skip = []) {
   const n = Math.max(2, Math.round((xb - xa) / 17.5));
   const win = kind ? dinTerminals(kind, xa, 17.5, zr, yM) : null;
   // the 3P comb over a breaker drawn by the programme (no model): the window of the drawing — y 15.5…22.5 from the front, the shoulder
   // face 37 mm above the axis of the rail (module3D)
   if (ph === 3)
-    return void comb3pD(mb, xa, n, win && win[0] ? win[0].t.y : yM + 19, win && win[0] ? win[0].t.z : zr + 37);
+    return void comb3pD(mb, xa, n, win && win[0] ? win[0].t.y : yM + 19, win && win[0] ? win[0].t.z : zr + 37, skip);
   const wy = win && win[0] ? win[0].t.y : yM + DIN_D - 24.1,
     wz = win && win[0] ? win[0].t.z : zr + 38.5;
   const rec = combModelOf();
@@ -628,7 +630,8 @@ export function comb3D(mb, xa, xb, zr, yM, kind, ph = 1) {
   put('head', (x, y, z) => [at(x, 0, 0), wy + y, wz + 0.4 + z]);
   for (let i = 1; i < n - 1; i++) put('mid', (x, y, z) => [at(x, i, 90), wy + y, wz + 0.4 + z]);
   put('tail', (x, y, z) => [at(x, n - 1, 198), wy + y, wz + 0.4 + z]);
-  for (let i = 0; i < n; i++) put('tooth', (x, y, z) => [xa + 17.5 * (i + 0.5) + (x - 207), wy + y, wz + 0.4 + z]);
+  for (let i = 0; i < n; i++)
+    if (!skip.includes(i)) put('tooth', (x, y, z) => [xa + 17.5 * (i + 0.5) + (x - 207), wy + y, wz + 0.4 + z]);
 }
 /** The cable duct between rows: the channel with fingers (on the back plate). */
 export function duct3D(mb, xa, xb, zc, yB) {

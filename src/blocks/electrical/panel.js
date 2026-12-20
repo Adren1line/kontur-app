@@ -9,10 +9,20 @@ import { clamp, fmtNum, plural } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { groupStats, renderMEP } from '../../ui/mep-dialog.js';
-import { DEVK, brkA, cableMm, groupOf, panelDesignations } from '../routing/index.js';
+import {
+  DEVK,
+  PHASE_HOOK,
+  brkA,
+  cableMm,
+  groupOf,
+  groupPhases,
+  panelDesignations,
+  panelIs3ph
+} from '../routing/index.js';
 import { esc, escNum } from '../uikit/index.js';
 import { glCreate, meshGroup } from '../view3d/index.js';
 import { elecSchemeSvg } from '../views/index.js';
+import { combN3D, combNSpec, combNSvg, combWin, feedIn3D, feedInSvg } from './comb-n.js';
 import {
   busModules,
   busPick,
@@ -20,13 +30,15 @@ import {
   comb3D,
   combPhases,
   dinModelsKey,
+  dinTerminals,
   duct3D,
   modPoles,
   module3D,
   moduleSvg
 } from './din-modules.js';
-import { PF_COMB, pfPlan, pfWiresSvg } from './panel-front.js';
-import { PWNAME, panelChannels, panelWireClash, termsSvg, wires3D } from './panel-wiring.js';
+import { elecGroupPhase } from './elec-api.js';
+import { PF_COMBN, pfPlan, pfWiresSvg } from './panel-front.js';
+import { PWNAME, feedInPoints, panelChannels, panelWireClash, termsSvg, wires3D } from './panel-wiring.js';
 import { panelPsuModules } from './power-supplies.js';
 
 // the 3D of the panel depends on which library models of the devices are loaded (a loaded model replaces the stub)
@@ -76,31 +88,48 @@ export function modW(m) {
   }
   return M.wv && M.wv.includes(+m.wd) ? +m.wd : M.w;
 }
+/**
+ * Assembles the panel anew by the groups (the button «Собрать заново по группам», the input devices). A three-phase input
+ * (`head.ph3`, TASK-ph1): the main breaker 3P+N, the meter, the surge arrester and the fire RCD in their 3P+N versions, no voltage relay
+ * (the relay of the palette is single-phase); the breakers of the groups go by their phases (L1, then L2, then L3 — so that a single-phase
+ * comb joins one phase), the RCDs of the groups take the groups of one phase; the main breaker by the most loaded phase.
+ */
 function buildPanel() {
   const P_ = S.x.panel;
   const st = groupStats();
+  const ph3 = !!P_.head.ph3;
+  const GP = groupPhases(st, ph3);
   let Ptot = 0;
   for (const [, s] of st) Ptot += s.P;
-  const I = (Ptot * 0.7) / 230;
+  const I = ((ph3 ? Math.max(...GP.load) : Ptot) * 0.7) / 230;
   const main = [25, 32, 40, 50, 63].find(a => a >= I * 1.25) || 63;
   const mods = [];
   const add_ = (k, r, g, label) => mods.push({ id: uid(), k, r: r ?? MODL[k].r, g: g || [], label: label || '' });
-  add_('main2', 'C' + Math.max(32, main));
-  if (P_.head.meter) add_('meter');
-  if (P_.head.relay) add_('relay');
-  if (P_.head.surge) add_('surge');
-  if (P_.head.uzoF) add_('uzoF');
+  add_(ph3 ? 'mcb4' : 'main2', 'C' + Math.max(32, main), [], ph3 ? 'Вводной автомат 3P+N' : '');
+  if (P_.head.meter) add_(ph3 ? 'meter3' : 'meter');
+  if (P_.head.relay && !ph3) add_('relay');
+  if (P_.head.surge) add_(ph3 ? 'surge4' : 'surge');
+  if (P_.head.uzoF) {
+    if (ph3) {
+      add_('uzo4', '63 А / 100 мА', [], 'УЗО противопожарное 4P');
+      mods[mods.length - 1].head = true;
+    } else add_('uzoF');
+  }
   const uz = [];
-  for (const g of S.elec.groups) {
+  const G = S.elec.groups.filter(g => String(g.brk) !== '—');
+  const phOf = g => GP.ph.get(g.n) || 1;
+  if (ph3) G.sort((a, b) => phOf(a) - phOf(b));
+  for (const g of G) {
     const b = String(g.brk);
-    if (b === '—') continue;
     const A = brkA(b) || 16;
     if (/Диф/i.test(b)) add_('rcbo', `C${A} / 30 мА`, [g.n], g.name);
     else if (/УЗО/i.test(b)) uz.push({ g, A });
     else add_('mcb1', 'C' + A, [g.n], g.name);
   }
-  for (let i = 0; i < uz.length; i += 4) {
-    const ch = uz.slice(i, i + 4);
+  // the RCDs of the groups: up to 4 groups each, the groups of one RCD on one phase
+  for (let i = 0; i < uz.length; ) {
+    const ch = [uz[i++]];
+    while (i < uz.length && ch.length < 4 && phOf(uz[i].g) === phOf(ch[0].g)) ch.push(uz[i++]);
     add_(
       'uzo',
       '40 А / 30 мА',
@@ -255,45 +284,146 @@ function freezeRows() {
   );
 }
 /**
+ * The main (input) device of the panel: the first breaker 2P (`main2`) or 3P+N (`mcb4`) of the assembly that stands at the head of the
+ * list (before the first group breaker), or null.
+ * @param {object[]} [mods] devices of the panel
+ * @returns {object|null}
+ */
+function panelMain(mods = S.x.panel.mods || []) {
+  for (const m of mods) {
+    if (m.k === 'main2' || m.k === 'mcb4') return m.k === 'main2' || !(m.g || []).length ? m : null;
+    if (/^(mcb|rcbo)/.test(m.k)) return null;
+  }
+  return null;
+}
+/** Kinds of the devices of a comb run whose last pole is N (the blue comb N takes it). */
+const N_POLE = /^(rcbo|mcb1n)$/;
+/**
  * The comb buses of the panel: every run of neighbouring breakers (mcb…, rcbo; not the main switch) of two and more modules in a row
  * gets one comb. ph — its phases (`combPhases`: the choice of the row `S.x.panel.comb[row]` '1p' / '3p', else 3 for a run with a
- * three-pole breaker); poles — its teeth (one per 17.5 mm module of the run).
+ * three-pole breaker); poles — its teeth (one per 17.5 mm module of the run). With a three-phase input a single-phase comb never joins
+ * breakers of different phases (TASK-ph1): the run is cut where the phase of the group changes (`groupPhases`). n — the poles N of the
+ * run (the devices 1P+N: rcbo, mcb1n) for the blue comb N over it (`combN`, unless switched off by `S.x.panel.combN === false`).
  * @param {object} [L] panelLayout()
- * @returns {{ri: number, x: number, w: number, poles: number, ph: 1|3, ids: string[], ks: string[]}[]} x, w — in modules of the row
+ * @returns {{ri: number, x: number, w: number, poles: number, ph: 1|3, ids: string[], ks: string[], nx: number[], skip: number[]}[]}
+ *   x, w — in modules of the row; nx — x of the poles N (in modules of the row) when the run gets the comb N; skip — the teeth of the
+ *   phase comb left out (the modules of the poles N under the comb N, counted from the start of the run)
  */
 export function panelCombRuns(L = panelLayout()) {
   const out = [],
-    ch = S.x.panel.comb || {};
+    P_ = S.x.panel,
+    ch = P_.comb || {},
+    main = panelMain(P_.mods),
+    ph3 = panelIs3ph(),
+    gp = ph3 ? groupPhases(groupStats(), true).ph : null,
+    basePh = m => (gp && gp.get((m.g || [])[0])) || 1;
   L.rowsL.forEach((R, ri) => {
+    const runs = [];
     let run = null;
-    const flush = () => {
-      if (run && run.n > 1)
+    for (const it of R.items) {
+      if (BRK_RUN(it.m.k) && it.m.k !== 'main2' && it.m !== main) {
+        if (run && Math.abs(run.x + run.w - it.x) < 0.01) (run.its.push(it), (run.w += it.w));
+        else runs.push((run = { x: it.x, w: it.w, its: [it] }));
+      } else run = null;
+    }
+    for (const r of runs) {
+      const ph = combPhases(
+        r.its.map(it => it.m.k),
+        ch[ri]
+      );
+      // a single-phase comb with a three-phase input: the pieces of one phase
+      const parts = [];
+      if (ph === 1 && ph3)
+        for (const it of r.its) {
+          const last = parts[parts.length - 1];
+          if (last && last.ph === basePh(it.m)) last.its.push(it);
+          else parts.push({ ph: basePh(it.m), its: [it] });
+        }
+      else parts.push({ its: r.its });
+      for (const q of parts) {
+        if (q.its.length < 2) continue;
+        const x = q.its[0].x,
+          w = q.its.reduce((a, it) => a + it.w, 0);
+        const withN = P_.combN !== false && q.its.some(it => N_POLE.test(it.m.k));
+        const nx = [],
+          skip = [];
+        if (withN)
+          for (const it of q.its) {
+            if (!N_POLE.test(it.m.k)) continue;
+            const np = modPoles(it.m.k, it.w);
+            nx.push(it.x + (it.w / np) * (np - 0.5));
+            if (it.w >= np - 0.01) skip.push(Math.round(it.x - x) + np - 1);
+          }
         out.push({
           ri,
-          x: run.x,
-          w: run.w,
-          poles: Math.max(2, Math.round(run.w)),
-          ph: combPhases(run.ks, ch[ri]),
-          ids: run.ids,
-          ks: run.ks
+          x,
+          w,
+          poles: Math.max(2, Math.round(w)),
+          ph,
+          ids: q.its.map(it => it.m.id),
+          ks: q.its.map(it => it.m.k),
+          nx,
+          skip
         });
-      run = null;
-    };
-    for (const it of R.items) {
-      if (BRK_RUN(it.m.k) && it.m.k !== 'main2') {
-        if (run && Math.abs(run.x + run.w - it.x) < 0.01) {
-          run.w += it.w;
-          run.n++;
-          run.ids.push(it.m.id);
-          run.ks.push(it.m.k);
-        } else {
-          flush();
-          run = { x: it.x, w: it.w, n: 1, ids: [it.m.id], ks: [it.m.k] };
-        }
-      } else flush();
+      }
     }
-    flush();
   });
+  return out;
+}
+/**
+ * The phases that a 3P comb fixes (TASK-ph1, hook `PHASE_HOOK.fixed` of `groupPhases`): the group of a breaker under a 3P comb takes the
+ * phase of the tooth of its first pole (module i of the run → (i mod 3) + 1); groups with a phase set by hand are left out.
+ * @param {object} [L] panelLayout()
+ * @returns {Map<number, number>} number of the group → phase
+ */
+function panelTeethPhases(L = panelLayout()) {
+  const out = new Map(),
+    P_ = S.x.panel,
+    ch = P_.comb || {},
+    main = panelMain(P_.mods);
+  L.rowsL.forEach((R, ri) => {
+    let run = null;
+    const runs = [];
+    for (const it of R.items) {
+      if (BRK_RUN(it.m.k) && it.m.k !== 'main2' && it.m !== main) {
+        if (run && Math.abs(run.x + run.w - it.x) < 0.01) (run.its.push(it), (run.w += it.w));
+        else runs.push((run = { x: it.x, w: it.w, its: [it] }));
+      } else run = null;
+    }
+    for (const r of runs)
+      if (
+        r.its.length > 1 &&
+        combPhases(
+          r.its.map(it => it.m.k),
+          ch[ri]
+        ) === 3
+      )
+        for (const it of r.its) {
+          const g = (it.m.g || [])[0],
+            gr = g != null && S.elec.groups.find(x => x.n === g);
+          if (gr && !(+gr.ph >= 1 && +gr.ph <= 3)) out.set(g, (Math.round(it.x - r.x) % 3) + 1);
+        }
+  });
+  return out;
+}
+PHASE_HOOK.fixed = () => panelTeethPhases();
+/**
+ * The phase of every device of the groups of the panel (TASK-ph1): a breaker under a 3P comb — the phase of the tooth of its first pole
+ * (module i of the run → (i mod 3) + 1, as `comb3pD` lays the teeth); otherwise the phase of its group (`groupPhases`: by hand or spread
+ * automatically); a single-phase input — L1. The RCDs of the groups take the phase of their first group.
+ * @param {object} [L] panelLayout()
+ * @returns {Map<string, 1|2|3>} id of the device → phase
+ */
+export function panelModPhases(L = panelLayout()) {
+  const out = new Map();
+  if (!panelIs3ph()) return out;
+  const gp = groupPhases(groupStats(), true).ph;
+  for (const m of S.x.panel.mods || []) if ((m.g || []).length) out.set(m.id, gp.get(m.g[0]) || 1);
+  for (const c of panelCombRuns(L)) {
+    if (c.ph !== 3) continue;
+    for (const it of L.rowsL[c.ri].items)
+      if (c.ids.includes(it.m.id)) out.set(it.m.id, (Math.round(it.x - c.x) % 3) + 1);
+  }
   return out;
 }
 const MODCOL = k =>
@@ -345,11 +475,12 @@ export function panelSvgMM(selId) {
   s += `<rect x="0" y="0" width="${Number(W)}" height="${Number(H)}" rx="5" fill="#f4f5f6" stroke="#5d656f" stroke-width="1.4"/><rect x="9" y="9" width="${Number(W - 18)}" height="${Number(H - 18)}" rx="2" fill="#ffffff" stroke="#c9ced3" stroke-width="0.6"/>`;
   const xa = L.x0 + dx,
     xb = L.x0 + L.per * MOD_W + dx;
+  const runs = panelCombRuns(L);
   // cable ducts between the rows (the gutters with the bundles)
   L.rowsL.forEach((R, i) => {
     if (!L.rowsL[i + 1]) return;
     const y1 = FP.rowY[i] + 45 + 3,
-      y2 = FP.rowY[i + 1] - 45 - PF_COMB - 3;
+      y2 = FP.rowY[i + 1] - FP.top[i + 1] - 3;
     if (y2 - y1 > 4)
       s += `<rect x="${Number(xa - 10)}" y="${Number(y1)}" width="${Number(xb - xa + 20)}" height="${Number(y2 - y1)}" rx="1.5" fill="#eef0f2" stroke="#d3d7dc" stroke-width="0.4"/>`;
   });
@@ -395,40 +526,39 @@ export function panelSvgMM(selId) {
         ) +
         '</g>';
     }
-    // the comb bus over every run of breakers: a strip with the number of poles
-    let run = null;
-    const flush = () => {
-      if (run && run.n > 1) {
-        const pl = run.p.size === 1 ? [...run.p][0] : 0;
-        s += `<g class="pncomb"><rect x="${Number(run.a + 0.6)}" y="${Number(Ry - 45 - 4.4)}" width="${Number(run.b - run.a - 1.2)}" height="3.8" rx="0.8" fill="#fbfbf8" stroke="#6f7780" stroke-width="0.4"/>`;
-        for (const xc of run.xs)
-          s += `<line x1="${Number(xc)}" y1="${Number(Ry - 45 - 0.6)}" x2="${Number(xc)}" y2="${Number(Ry - 45 + 2.5)}" stroke="#6f7780" stroke-width="0.8"/>`;
-        if (pl)
-          s += `<text x="${Number(run.a + 1.6)}" y="${Number(Ry - 45 - 1.4)}" font-size="2.8" font-weight="700" fill="#2b2f35">${Number(pl)}P</text>`;
-        s += '</g>';
-      }
-      run = null;
-    };
-    for (const it of R.items) {
-      const X = xa + it.x * MOD_W;
-      if (BRK_RUN(it.m.k) && it.m.k !== 'main2') {
-        const np = /^(mcb1n|rcbo)$/.test(it.m.k) ? 1 : modPoles(it.m.k, it.w),
-          pw = (it.w * MOD_W) / modPoles(it.m.k, it.w);
-        const xs = Array.from({ length: modPoles(it.m.k, it.w) }, (_, k) => X + pw * (k + 0.5));
-        if (run && Math.abs(run.b - X) < 0.5) {
-          run.b = X + it.w * MOD_W;
-          run.n++;
-          run.p.add(np);
-          run.xs.push(...xs);
-        } else {
-          flush();
-          run = { a: X, b: X + it.w * MOD_W, n: 1, p: new Set([np]), xs };
-        }
-      } else flush();
+    // the comb bus over every run of breakers (panelCombRuns): a strip with the number of poles, the teeth (none at the poles N under the
+    // comb N); the blue comb N above it (TASK-ph1)
+    for (const c of runs.filter(q => q.ri === i)) {
+      const its = R.items.filter(it => c.ids.includes(it.m.id));
+      const a = xa + c.x * MOD_W,
+        b = a + c.w * MOD_W;
+      const np = new Set(its.map(it => (/^(mcb1n|rcbo)$/.test(it.m.k) ? 1 : modPoles(it.m.k, it.w))));
+      const pl = c.ph === 3 ? 3 : np.size === 1 ? [...np][0] : 0;
+      const nset = c.nx.map(x => xa + x * MOD_W);
+      const xs = its.flatMap(it => {
+        const n = modPoles(it.m.k, it.w),
+          pw = (it.w * MOD_W) / n,
+          X = xa + it.x * MOD_W;
+        return Array.from({ length: n }, (_, k) => X + pw * (k + 0.5)).filter(
+          x => !nset.some(q => Math.abs(q - x) < 0.5)
+        );
+      });
+      s += `<g class="pncomb"><rect x="${Number(a + 0.6)}" y="${Number(Ry - 45 - 4.4)}" width="${Number(b - a - 1.2)}" height="3.8" rx="0.8" fill="#fbfbf8" stroke="#6f7780" stroke-width="0.4"/>`;
+      for (const xc of xs)
+        s += `<line x1="${Number(xc)}" y1="${Number(Ry - 45 - 0.6)}" x2="${Number(xc)}" y2="${Number(Ry - 45 + 2.5)}" stroke="#6f7780" stroke-width="0.8"/>`;
+      if (pl)
+        s += `<text x="${Number(a + 1.6)}" y="${Number(Ry - 45 - 1.4)}" font-size="2.8" font-weight="700" fill="#2b2f35">${Number(pl)}P</text>`;
+      s += '</g>';
+      if (nset.length) s += combNSvg(a, b, nset, Ry - 45 - 4.4 - PF_COMBN, Ry - 45 + 2.5);
     }
-    flush();
   });
   s += pfWiresSvg(FP, PW.sel);
+  // the feed-in terminals on the combs (over the wires: the wire enters the terminal from above)
+  for (const f of feedInPoints(L)) {
+    const Ry = FP.rowY[f.row];
+    const yb = Ry - 45 - 4.4 - (f.onN ? PF_COMBN : 0);
+    s += feedInSvg(f.x + dx, yb, f.onN ? 'N' : 'L' + (f.ph || 1));
+  }
   if (FP.input)
     s += `<g class="pnin" pointer-events="none"><rect x="${Number(FP.input.x1)}" y="${Number(FP.input.y1)}" width="${Number(FP.input.x2 - FP.input.x1)}" height="${Number(FP.input.y2 - FP.input.y1)}" rx="1" fill="#ffffff" stroke="#3a4049" stroke-width="0.6"/><text x="${Number((FP.input.x1 + FP.input.x2) / 2)}" y="${Number(FP.input.y1 + 7.2)}" font-size="4.2" text-anchor="middle" fill="#1f2328">Ввод</text></g>`;
   if (PW.mode) s += termsSvg(L, PW.pick, FP.map);
@@ -439,7 +569,7 @@ export function panelSvgMM(selId) {
 }
 let PSEL = null;
 /** Drawing wires by hand in the assembly: the mode, the first terminal picked, the colour, the selected wire. */
-const PW = { mode: false, pick: null, c: 'L', sel: null };
+const PW = { mode: false, pick: null, c: 'L1', sel: null };
 const PPAL = [
   ['Ввод и учёт', ['main2', 'mcb4', 'meter', 'meter6', 'meter3', 'relay', 'vrel', 'surge', 'surge4', 'uzoF']],
   ['Защита групп', ['mcb1', 'mcb1n', 'mcb2', 'mcb3', 'rcbo', 'uzo', 'uzoA', 'uzo4']],
@@ -467,6 +597,51 @@ function combRowsHTML(L) {
       })
       .join('')
   );
+}
+/**
+ * The phases of the groups in the assembly (TASK-ph1): with a three-phase input — the load of L1, L2, L3, the imbalance (without a
+ * judgement: the knowledge base has no norm for it), how many groups are set by hand; the choice «Ввод на гребёнку» (a wire to the first
+ * breaker or the feed-in terminal on the comb) and the blue comb N.
+ * @returns {string} HTML
+ */
+function phasesHTML() {
+  const P_ = S.x.panel;
+  const L = panelLayout();
+  const runs = panelCombRuns(L);
+  let s = '';
+  if (panelIs3ph()) {
+    const GP = groupPhases(groupStats(), true);
+    s += `<div class="sech mep-mt10">Фазы групп</div><p class="hint" id="pnPhases">L1 ${fmtNum(GP.load[0] / 1000, 2)} · L2 ${fmtNum(GP.load[1] / 1000, 2)} · L3 ${fmtNum(GP.load[2] / 1000, 2)} кВт; перекос ${Math.round(GP.skew)} % ((макс − мин) / макс). Распределение автоматическое по мощности${GP.man.size ? `, вручную — ${GP.man.size} ${plural(GP.man.size, 'группа', 'группы', 'групп')}` : ''}; фазу группы меняют у аппарата или в таблице групп.</p>`;
+  }
+  if (runs.length)
+    s += `<label class="fl mep-fl">Ввод на гребёнку <select id="pnFeed"><option value="wire" ${P_.feedIn === 'clamp' ? '' : 'selected'}>провод к первому автомату</option><option value="clamp" ${P_.feedIn === 'clamp' ? 'selected' : ''}>клемма Feed-in</option></select></label>`;
+  if (runs.some(c => c.nx.length) || P_.combN === false)
+    s += `<label class="fl mep-fl"><input type="checkbox" id="pnCombN" ${P_.combN === false ? '' : 'checked'}>Гребёнка N (синяя) над аппаратами 1P+N</label>`;
+  return s;
+}
+/**
+ * The phase of the groups of a device in its editor (three-phase input only): «авто (Lx)» / L1 / L2 / L3; under a 3P comb the phase is
+ * the one of the tooth, shown as a hint.
+ * @param {object} m device of the panel
+ * @returns {string} HTML
+ */
+function modPhaseHTML(m) {
+  if (!panelIs3ph() || !(m.g || []).length) return '';
+  const n = m.g[0],
+    gr = S.elec.groups.find(g => g.n === n);
+  if (!gr) return '';
+  const GP = groupPhases(groupStats(), true);
+  const cur = +gr.ph >= 1 && +gr.ph <= 3 ? +gr.ph : 0;
+  const auto = GP.ph.get(n) || 1;
+  const real = panelModPhases().get(m.id);
+  const opts = [
+    [0, `авто (L${cur ? '?' : auto})`],
+    [1, 'L1'],
+    [2, 'L2'],
+    [3, 'L3']
+  ];
+  if (cur) opts[0][1] = 'авто';
+  return `<label>Фаза группы ${escNum(n)}<select data-gph="${escNum(n)}">${opts.map(([v, t]) => `<option value="${escNum(v)}" ${v === cur ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>${real && real !== (cur || auto) ? `<p class="hint warn">Аппарат стоит на зубе L${escNum(real)} гребёнки 3P.</p>` : ''}`;
 }
 function renderPanelAsm(el) {
   const P_ = S.x.panel;
@@ -498,12 +673,13 @@ function renderPanelAsm(el) {
            .map(([k, v]) => `<option value="${k}" ${k === sel.k ? 'selected' : ''}>${esc(v.n)}</option>`)
            .join(
              ''
-           )}</select></label><label>Номинал<input data-pe="r" value="${esc(sel.r || '')}"></label>${MODL[sel.k] && MODL[sel.k].wv ? `<label>Ширина, модулей<select data-pe="wd">${MODL[sel.k].wv.map(v => `<option value="${escNum(v)}" ${v === modW(sel) ? 'selected' : ''}>${escNum(v)}${v === MODL[sel.k].w ? ' (типовая)' : ''}</option>`).join('')}</select></label>` : ''}<label>Группы (через запятую)<input data-pe="g" value="${esc((sel.g || []).join(', '))}"></label><label>Подпись<input data-pe="label" value="${esc(sel.label || '')}"></label><label>Ряд<select data-pe="row">${L.rowsL.map((_, i) => `<option value="${i}" ${(sel.row ?? L.rowsL.findIndex(R => R.items.some(it => it.m === sel))) === i ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></label></div>
+           )}</select></label><label>Номинал<input data-pe="r" value="${esc(sel.r || '')}"></label>${MODL[sel.k] && MODL[sel.k].wv ? `<label>Ширина, модулей<select data-pe="wd">${MODL[sel.k].wv.map(v => `<option value="${escNum(v)}" ${v === modW(sel) ? 'selected' : ''}>${escNum(v)}${v === MODL[sel.k].w ? ' (типовая)' : ''}</option>`).join('')}</select></label>` : ''}<label>Группы (через запятую)<input data-pe="g" value="${esc((sel.g || []).join(', '))}"></label>${modPhaseHTML(sel)}<label>Подпись<input data-pe="label" value="${esc(sel.label || '')}"></label><label>Ряд<select data-pe="row">${L.rowsL.map((_, i) => `<option value="${i}" ${(sel.row ?? L.rowsL.findIndex(R => R.items.some(it => it.m === sel))) === i ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></label></div>
      <div class="btnrow"><button class="btn" id="pnL">◀</button><button class="btn" id="pnR">▶</button><button class="btn" id="pnDup">Копия</button><button class="btn" id="pnDel">Удалить</button></div>`
        : '<p class="hint">Выберите аппарат на щите. Перетаскивание — изменить место или ряд.</p>'
    }
-     <div class="sech mep-mt8">Вводные аппараты <span class="hint">(пересоберут щит)</span></div>${ck('pnRelay', 'relay', 'Реле напряжения')}${ck('pnUzoF', 'uzoF', 'УЗО 100 мА')}${ck('pnSurge', 'surge', 'УЗИП')}${ck('pnMeter', 'meter', 'Счётчик в щите')}
+     <div class="sech mep-mt8">Вводные аппараты <span class="hint">(пересоберут щит)</span></div><label class="fl mep-fl"><input type="checkbox" id="pnPh3" ${panelIs3ph() ? 'checked' : ''}>Трёхфазный ввод (3P+N)</label>${ck('pnRelay', 'relay', 'Реле напряжения')}${ck('pnUzoF', 'uzoF', 'УЗО 100 мА')}${ck('pnSurge', 'surge', 'УЗИП')}${ck('pnMeter', 'meter', 'Счётчик в щите')}
      <div class="btnrow"><button class="btn pri" id="pnAuto">Собрать заново по группам</button></div>
+     ${phasesHTML()}
      ${combRowsHTML(L)}
      <div class="sech mep-mt10">Провода в щите</div>
      <label class="fl mep-fl"><input type="checkbox" id="pnAutoW" ${P_.autoW === false ? '' : 'checked'}>Разводка автоматически (по схеме щита)</label>
@@ -525,6 +701,7 @@ function renderPanelAsm(el) {
     re();
   };
   for (const [id, k] of [
+    ['pnPh3', 'ph3'],
     ['pnRelay', 'relay'],
     ['pnUzoF', 'uzoF'],
     ['pnSurge', 'surge'],
@@ -566,6 +743,26 @@ function renderPanelAsm(el) {
         re();
       })
   );
+  el.querySelectorAll('[data-gph]').forEach(
+    sl =>
+      (sl.onchange = () => {
+        pushUndo();
+        elecGroupPhase(+sl.dataset.gph, +sl.value || 0);
+        re();
+      })
+  );
+  if (q('#pnFeed'))
+    q('#pnFeed').onchange = ev => {
+      pushUndo();
+      P_.feedIn = ev.target.value === 'clamp' ? 'clamp' : 'wire';
+      re();
+    };
+  if (q('#pnCombN'))
+    q('#pnCombN').onchange = ev => {
+      pushUndo();
+      P_.combN = ev.target.checked;
+      re();
+    };
   q('#pnCover').onchange = ev => {
     pushUndo();
     P_.cover = ev.target.checked;
@@ -832,6 +1029,30 @@ function panelChecks() {
       `Резерв мест ${free} мод. (${Math.round((100 * free) / L.box)} %)`,
       'Не меньше 20 % — для будущих линий.'
     );
+  // the phases of the groups (TASK-ph1): the imbalance shown without a judgement (no norm in the knowledge base), a breaker on a tooth
+  // of a 3P comb that is not the phase chosen for its group
+  if (panelIs3ph()) {
+    const GP = groupPhases(groupStats(), true);
+    const kw = w => fmtNum(w / 1000, 2);
+    put(
+      'info',
+      `Нагрузка фаз: L1 ${kw(GP.load[0])}, L2 ${kw(GP.load[1])}, L3 ${kw(GP.load[2])} кВт; перекос ${Math.round(GP.skew)} %`,
+      'Перекос — (макс − мин) / макс по расчётной мощности групп. Группы распределены по фазам автоматически (крупные — первыми, на наименее загруженную фазу); фазу можно задать вручную у аппарата или в таблице групп. Нормы допустимого перекоса в базе знаний нет — оценка не даётся.'
+    );
+    const real = panelModPhases(L);
+    for (const m of P_.mods) {
+      const g = (m.g || [])[0],
+        gr = g != null && S.elec.groups.find(x => x.n === g);
+      if (!gr || !real.has(m.id)) continue;
+      const want = GP.ph.get(g) || 1;
+      if (real.get(m.id) !== want)
+        put(
+          'warn',
+          `Группа ${g}: назначена L${want}, а автомат стоит на зубе L${real.get(m.id)} гребёнки 3P`,
+          'Переставьте автомат на место своей фазы, смените фазу группы или поставьте в ряду гребёнку 1P.'
+        );
+    }
+  }
   const main = P_.mods.find(m => m.k === 'main2' || m.k === 'mcb4');
   const grpA = S.elec.groups.map(g => brkA(String(g.brk)) || 0);
   const maxA = Math.max(0, ...grpA);
@@ -960,8 +1181,20 @@ function checksHTML(ck) {
     )
     .join('')}</div>`;
 }
-/** The line of the 3P comb buses in the list of parts of the panel (rows and poles), or '' without them. */
-function comb3RowHTML(L) {
+/** The line of the 3P comb buses in the list of parts of the panel (rows and poles), or '' without them; nf — the lines of the comb N and of the feed-in terminals instead. */
+function comb3RowHTML(L, nf = false) {
+  // nf: the lines of the blue comb N and of the feed-in terminals (comb-n.js combNSpec, TASK-ph1)
+  if (nf) {
+    const fi = feedInPoints(L);
+    return combNSpec(
+      panelCombRuns(L)
+        .filter(c => c.nx.length)
+        .map(c => c.poles),
+      { p3: fi.filter(f => !f.onN && f.comb === 3).length, p1: fi.filter(f => f.onN || f.comb !== 3).length }
+    )
+      .map(r => `<tr><td>${esc(r.name)}</td><td>${escNum(r.q)} шт</td></tr>`)
+      .join('');
+  }
   const c3 = panelCombRuns(L).filter(c => c.ph === 3);
   return c3.length
     ? `<tr><td>Шина-гребёнка 3P PIN, шаг 17,8 мм (L1, L2, L3 по очереди), заглушки торцевые</td><td>${esc(c3.map(c => `ряд ${c.ri + 1}: ${c.poles} полюс.`).join('; '))}</td></tr>`
@@ -970,10 +1203,11 @@ function comb3RowHTML(L) {
 function listHTML() {
   const P_ = S.x.panel,
     L = panelLayout(),
-    des = panelDes();
+    des = panelDes(),
+    mph = panelModPhases(L);
   const rows = P_.mods.map((m, i) => {
     const M = MODL[m.k] || { n: m.k, w: 1 };
-    const g = m.g && m.g.length ? 'гр. ' + m.g.join(', ') : '';
+    const g = m.g && m.g.length ? 'гр. ' + m.g.join(', ') + (mph.has(m.id) ? ' · L' + mph.get(m.id) : '') : '';
     return `<tr><td>${i + 1}</td><td><b>${esc(des.get(m.id) || '')}</b></td><td>${esc(M.n)}</td><td>${esc(m.r || '')}</td><td>${escNum(modPoles(m.k, modW(m)))}</td><td>${escNum(modW(m))}</td><td>${esc([g, m.label].filter(Boolean).join(' · '))}</td></tr>`;
   });
   const runs = L.rowsL.reduce((a, R) => a + R.items.filter(it => BRK_RUN(it.m.k) && it.m.k !== 'main2').length, 0);
@@ -985,6 +1219,7 @@ function listHTML() {
   <tr><td>DIN-рейка TS35</td><td>${L.rows} × ${escNum(railLength(L.W))} мм</td></tr>
   <tr><td>Шина-гребёнка (по рядам автоматов)</td><td>${runs} ${plural(runs, 'полюсное место', 'полюсных места', 'полюсных мест')}</td></tr>
   ${comb3RowHTML(L)}
+  ${comb3RowHTML(L, true)}
   <tr><td>Кабель-канал перфорированный 25×40</td><td>${Math.max(0, L.rows - 1)} × ${Math.round(L.per * MOD_W + 28)} мм</td></tr>
   </tbody></table>`;
 }
@@ -1172,9 +1407,34 @@ export function panelMeshes(e) {
     }
   }
   // the comb bus over every run of breakers: 1P or 3P by the choice of the row (panelCombRuns)
+  // the poles N of a run under the blue comb N (TASK-ph1, comb-n.js) and the feed-in terminals of the combs
   for (const c of panelCombRuns(L)) {
-    const x0 = L.x0 - W / 2 + c.x * MOD_W;
-    comb3D(mb, x0, x0 + c.w * MOD_W, z0 + H - L.rowsL[c.ri].y, yM, c.ks[0], c.ph);
+    const x0 = L.x0 - W / 2 + c.x * MOD_W,
+      zr = z0 + H - L.rowsL[c.ri].y;
+    comb3D(mb, x0, x0 + c.w * MOD_W, zr, yM, c.ks[0], c.ph, c.skip);
+    if (c.nx.length) {
+      const { wy, wz } = combWin(c.ks[0], x0, zr, yM, c.ph);
+      // the pins over the windows N of the loaded models (the model of a device 1P+N may have both clamps in one module), else the nominal poles
+      const xs = L.rowsL[c.ri].items
+        .filter(it => c.ids.includes(it.m.id) && /^(rcbo|mcb1n)$/.test(it.m.k))
+        .map(it => {
+          const X = L.x0 - W / 2 + it.x * MOD_W,
+            np = modPoles(it.m.k, it.w),
+            win = dinTerminals(it.m.k, X, it.w * MOD_W, zr, yM);
+          return win && win[np - 1] ? win[np - 1].t.x : X + ((it.w * MOD_W) / np) * (np - 0.5);
+        });
+      combN3D(mb, x0, x0 + c.w * MOD_W, xs, wy, wz, c.ph);
+    }
+  }
+  for (const f of feedInPoints(L)) {
+    const zr = z0 + H - L.rowsL[f.row].y,
+      xr = L.x0 - W / 2 + f.run.x * MOD_W;
+    const { wy, wz } = combWin(f.run.ks[0], xr, zr, yM, f.comb);
+    // over the window of the loaded model of the device, else the nominal clamp
+    const [id, p] = f.key.split('|'),
+      it = L.rowsL[f.row].items.find(q => q.m.id === id),
+      win = it && dinTerminals(it.m.k, L.x0 - W / 2 + it.x * MOD_W, it.w * MOD_W, zr, yM);
+    feedIn3D(mb, win && win[+p] ? win[+p].t.x : f.x - W / 2, wy, wz, f.comb, f.onN);
   }
   // the wires inside
   wires3D(mb, L, z0, yM, yB - t);

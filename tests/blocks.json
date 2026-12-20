@@ -2960,5 +2960,61 @@
   ],
   "1720-pv2-din-front-look.test.js": [
     "electrical"
+  ],
+  "1740-mal1-align-len.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1741-mal1-align-turn.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1742-mal1-align-slope.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1743-mal1-align-elbow.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1744-mal1-align-locked-tee.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1745-mal1-align-refuse.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1746-mal1-align-browser.test.js": [
+    "mep",
+    "assembly",
+    "plumbing",
+    "shell"
+  ],
+  "1730-ph1-group-phases.test.js": [
+    "electrical",
+    "routing",
+    "views"
+  ],
+  "1731-ph1-phase-wiring.test.js": [
+    "electrical",
+    "routing"
+  ],
+  "1732-ph1-comb-n-feed-in.test.js": [
+    "electrical",
+    "spec"
+  ],
+  "1733-ph1-core-colours.test.js": [
+    "electrical"
+  ],
+  "1734-ph1-panel-3pn-browser.test.js": [
+    "electrical",
+    "views"
   ]
 }

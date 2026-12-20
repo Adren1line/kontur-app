@@ -47,6 +47,19 @@ export function elecGroupWireColor(n, col) {
   return true;
 }
 /**
+ * Assigns the phase of a group (`ph` 1…3 — L1…L3 by hand; 0 / anything else — «авто»: the group is spread by `groupPhases`). Returns
+ * true when the group exists. TASK-ph1.
+ * @param {number} n number of the group
+ * @param {number} ph 1, 2, 3 or 0
+ */
+export function elecGroupPhase(n, ph) {
+  const g = (S.elec.groups || []).find(x => x.n === n);
+  if (!g) return false;
+  if (ph >= 1 && ph <= 3) g.ph = ph;
+  else delete g.ph;
+  return true;
+}
+/**
  * Assigns the colour of one cable route (`wc`; '' — «как у группы»).
  * @param {object} w element `wire`
  * @param {string} col #rrggbb or ''

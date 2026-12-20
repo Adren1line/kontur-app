@@ -55,4 +55,5 @@ export {
   flowProvider,
   flowSolve
 } from './flow-path.js';
+export { PHASE_HOOK, groupPhases, panelIs3ph } from './group-phases.js';
 export { panelDesignations } from './panel-designations.js';

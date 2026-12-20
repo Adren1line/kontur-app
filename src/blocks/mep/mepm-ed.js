@@ -39,6 +39,7 @@ import { LV, lvCur } from '../building/index.js';
 import { placeOnWall } from '../commands/index.js';
 import { log } from '../uikit/index.js';
 import { V3, req3 } from '../view3d/index.js';
+import { mepmAlignChain, mepmAlignPlan } from './mepm-align.js';
 import {
   MEPM,
   mepmAsm,
@@ -96,6 +97,12 @@ const MEP_HINT = {
     'Стояк: Enter — на этом этаже; два числа — этажи «с … по …» (1 — нижний) или отметки низа и верха, мм от пола этажа. Esc — другая точка.',
   wpwall: 'Рабочая плоскость: щёлкните по стене.',
   wpfree: 'Рабочая плоскость по двум точкам: первая точка на полу.',
+  align:
+    'Выставить: щёлкните по первому порту — свободному порту сборки, который нужно подвести. Esc — выйти из команды.',
+  align2:
+    'Выставить: теперь второй порт — свободный порт сборки или выпуск прибора / стояка. Подсвечены детали, которые программа может менять: длины труб, повороты фитингов, уклон; закреплённые не трогаются. Esc — другой первый порт.',
+  align3:
+    'Выставить: призрак — результат. Enter или «Применить» — применить одним шагом, Esc или «Отмена» — отказаться.',
   wpset:
     'Вертикальная рабочая плоскость: «Труба» и вставка детали ведутся в ней (привязка к сетке и ортогональ — вдоль плоскости и вверх), «По нормали» — вид поперёк неё. П — следующая плоскость.'
 };
@@ -621,6 +628,172 @@ const MEP_LINE = {
   }
 };
 
+/* ---- the command «align» («Выставить»): two ports brought together by the chain between them (mepm-align.js) ---- */
+/** The signature of the geometry of an assembly: a plan is applied only to the state it was computed for. */
+const mepmAlignSig = e => (e ? JSON.stringify([e.parts, e.links, e.ext || []]) : '');
+const MEP_ALIGN = {
+  /** The port under the cursor: { ref, state } — a port of the assembly; { xp } — the port of a fixture or of a riser (for the second port only). */
+  pick(ev, T) {
+    const q = MEPED.portAt(ev);
+    if (q) return { ref: { part: q.part, port: q.port }, state: q.state };
+    const xp = T.A ? mepmXPortAt(ev) : null;
+    return xp ? { xp } : null;
+  },
+  move(ev, T) {
+    const st = MEPM.ed,
+      e = mepmAsm(),
+      Y = mepmSys();
+    T.ev = { clientX: ev.clientX, clientY: ev.clientY };
+    if (T.plan) {
+      st.ghost = T.ghost;
+      return;
+    }
+    st.ghost = null;
+    st.cur = null;
+    T.chain = null;
+    const g = e ? MEP_ALIGN.pick(ev, T) : null;
+    if (!g) {
+      MEPV.tip = T.A
+        ? 'Второй порт: свободный порт сборки, выпуск прибора или стояк'
+        : 'Первый порт: свободный порт сборки';
+      return;
+    }
+    if (g.ref) {
+      const q = st.ports.find(x => x.part === g.ref.part && x.port === g.ref.port);
+      if (q) st.cur = { p: q.p, kind: 'port' };
+    } else st.cur = { p: mepmW().inv(g.xp.pw), kind: 'xport' };
+    if (!T.A) {
+      MEPV.tip = g.state === 'free' ? 'Первый порт — щёлкните' : 'Порт занят: нужен свободный';
+      return;
+    }
+    if (g.ref && g.ref.part === T.A.part) {
+      MEPV.tip = 'Порт той же детали: нужен порт другой';
+      return;
+    }
+    if (g.ref && g.state !== 'free') {
+      MEPV.tip = 'Порт занят: нужен свободный';
+      return;
+    }
+    const ch = mepmAlignChain(Y, e, T.A, g.ref || g.xp);
+    T.chain = ch;
+    MEPV.tip = ch.whole
+      ? `Незакреплённая часть переедет целиком (${ch.parts.length} дет.)`
+      : ch.parts.length
+        ? `Свести: можно менять деталей — ${ch.parts.length}${ch.locked.length ? `, закреплено — ${ch.locked.length}` : ''}`
+        : 'Между портами нет деталей, которые можно менять';
+  },
+  click(ev, T) {
+    if (T.plan) return;
+    const g = MEP_ALIGN.pick(ev, T);
+    if (!g)
+      return log(
+        T.A ? 'Укажите второй порт: свободный порт сборки, выпуск прибора или стояк' : 'Укажите свободный порт сборки',
+        true
+      );
+    if (!T.A) {
+      if (g.state !== 'free') return log('Порт занят: для «Выставить» нужен свободный порт', true);
+      T.A = g.ref;
+      T.err = null;
+      MEPUI.hint(MEP_HINT.align2);
+      MEPUI.side();
+      return mepmDraw();
+    }
+    mepmAlignRun(T, g.ref || g.xp);
+  },
+  key(ev, T) {
+    if (ev.key === 'Enter' && T.plan) {
+      ev.preventDefault();
+      mepmAlignApply();
+      return true;
+    }
+    return false;
+  },
+  esc(T) {
+    if (T.plan || T.err) {
+      mepmAlignDrop(T);
+      return true;
+    }
+    if (T.A) {
+      T.A = null;
+      T.chain = null;
+      MEPUI.hint(MEP_HINT.align);
+      MEPUI.side();
+      mepmDraw();
+      return true;
+    }
+    return false;
+  },
+  wants: () => false
+};
+/** Computes the plan of the command T for the second port B (mepmAlignPlan): the ghost of the result and the lines «что изменится», or the reason. */
+function mepmAlignRun(T, B) {
+  const e = mepmAsm(),
+    Y = mepmSys(),
+    st = MEPM.ed;
+  const plan = e ? mepmAlignPlan(Y, e, T.A, B) : { ok: false, err: 'Нет сборки' };
+  T.B = B;
+  T.sig = mepmAlignSig(e);
+  T.plan = plan.ok ? plan : null;
+  T.err = plan.ok ? null : plan;
+  T.chain = plan.ok ? null : { parts: plan.parts || [], locked: [], docked: [] };
+  T.ghost = plan.ok
+    ? { key: 'align', meshes: plan.changed.map(id => asmPart(plan.cfg, id)).filter(p => p && !p.prm.host) }
+    : null;
+  st.ghost = T.ghost;
+  if (plan.ok) MEPUI.hint(`Что изменится: ${plan.text}. Enter — применить, Esc — отмена.`);
+  else {
+    log(plan.err + (plan.hint ? '. ' + plan.hint : ''), true);
+    MEPUI.hint(MEP_HINT.align2);
+  }
+  MEPUI.side();
+  mepmDraw();
+  return plan;
+}
+/** Drops the plan (or the refusal) of the command T: the second port is chosen again. */
+function mepmAlignDrop(T) {
+  T.plan = T.err = T.ghost = T.B = null;
+  T.chain = null;
+  MEPM.ed.ghost = null;
+  MEPUI.hint(T.A ? MEP_HINT.align2 : MEP_HINT.align);
+  MEPUI.side();
+  mepmDraw();
+}
+/**
+ * «Выставить» by the program (the tests, the panel): the command is armed with the first port A and planned for the second port B ({ part, port } of
+ * the assembly, or an item of mepmXPorts). Returns the plan (mepmAlignPlan): nothing is changed until mepmAlignApply.
+ */
+export function mepmAlign(A, B) {
+  if (MEPM.ro) return { ok: false, err: 'Только просмотр' };
+  MEPED.tool({ k: 'align', A: { part: A.part, port: A.port } });
+  return mepmAlignRun(MEPM.ed.tool, B);
+}
+/**
+ * Applies the plan of the command «Выставить» as one undo step (the guard of the locked parts of mepmOp stays: a plan that would move a locked part is
+ * refused); a plan computed for another state of the assembly (an undo since) is computed again first. Returns { ok, msgs, plan }.
+ */
+export function mepmAlignApply() {
+  const T = MEPM.ed.tool;
+  if (!T || T.k !== 'align' || !T.plan) return { ok: false, msgs: ['Выставить: сначала укажите два порта'] };
+  let e = mepmAsm();
+  if (mepmAlignSig(e) !== T.sig && !mepmAlignRun(T, T.B).ok) return { ok: false, msgs: [T.err.err] };
+  const plan = T.plan,
+    before = mepmAlignSig(e);
+  const msgs = mepmOp(a => {
+    a.parts = mepmClone(plan.cfg.parts);
+    a.links = mepmClone(plan.cfg.links);
+    a.ext = mepmClone(plan.cfg.ext);
+    return [];
+  }, true);
+  e = mepmAsm();
+  const ok = mepmAlignSig(e) !== before;
+  if (!ok) return { ok: false, msgs, plan };
+  log('Выставлено: ' + plan.text);
+  MEPED.tool(null);
+  MEPM.ed.sel = plan.changed.filter(id => asmPart(e, id) && !asmPart(e, id).prm.host);
+  mepmRefresh();
+  return { ok: true, msgs, plan };
+}
+
 /* ---- the fasteners ---- */
 const MEP_CLAMP = {
   /** The pipe under the cursor and the place on it: { id, s } or null. */
@@ -1053,7 +1226,7 @@ const MEP_VIEW = {
     return true;
   },
   dynOpen: ch => MEPUI.dyn(ch),
-  tools: { ins: MEP_INS, line: MEP_LINE, clamp: MEP_CLAMP, wallpt: MEP_WALLPT, riser: MEP_RISER }
+  tools: { ins: MEP_INS, line: MEP_LINE, clamp: MEP_CLAMP, wallpt: MEP_WALLPT, riser: MEP_RISER, align: MEP_ALIGN }
 };
 /** The common editor of an assembly over the main 3D scene. */
 export const MEPED = asmEditor(MEPM.ed, MEP_VIEW);
@@ -1200,6 +1373,18 @@ export function mepmCmd(name, arg) {
       return MEPED.tool({ k: 'wallpt', id: arg });
     case 'riser':
       return MEPED.tool({ k: 'riser', A: null });
+    case 'align': {
+      // at a part: its single free port is the first one
+      const one = e && st.sel.length === 1 ? asmPart(e, st.sel[0]) : null;
+      const fr = one ? st.ports.filter(q => q.part === one.id && q.state === 'free') : [];
+      MEPED.tool({ k: 'align', A: fr.length === 1 ? { part: one.id, port: fr[0].port } : null });
+      if (fr.length === 1) MEPUI.hint(MEP_HINT.align2);
+      return;
+    }
+    case 'alignOk':
+      return mepmAlignApply();
+    case 'alignNo':
+      return st.tool && st.tool.k === 'align' && mepmAlignDrop(st.tool);
     case 'wp': {
       // the next working plane (the key П), or the one named
       const ks = MEP_WP.map(x => x[0]);
@@ -1338,6 +1523,8 @@ export function mepmCtxItems(x, y) {
         out.push({ a: 'hold:' + v, n: ((one.hold || '') === v ? '● ' : '○ ') + n, k: '' });
     }
   }
+  if (one && st.ports.some(q => q.part === one.id && q.state === 'free'))
+    out.push({ a: 'align', n: 'Выставить…', k: 'В' });
   out.push({ h: '' }, { a: 'del', n: 'Удалить', k: 'Del' });
   return out;
 }

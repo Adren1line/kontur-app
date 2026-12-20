@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-HkFQBtXXWDLFs1XMznQLwboNkB9XbyaQbq4mkNZ4A5Q=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-fxl9Ao0O5VgyGRJyQ7Y0iQv9vbSPvxriDqPrgYDsIug=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14829,7 +14829,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.250</div>
+  <div class="kl-ver">v59.251</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21996,7 +21996,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.250';
+const APP_VER = '59.251';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -34038,6 +34038,19 @@ function elecGroupWireColor(n, col) {
     if ((S.elec.colorBy || 'kind') !== 'assigned' && (S.elec.colorBy || 'kind') !== 'group')
       S.elec.colorBy = 'assigned';
   } else delete g.wc;
+  return true;
+}
+/**
+ * Assigns the phase of a group (`ph` 1…3 — L1…L3 by hand; 0 / anything else — «авто»: the group is spread by `groupPhases`). Returns
+ * true when the group exists. TASK-ph1.
+ * @param {number} n number of the group
+ * @param {number} ph 1, 2, 3 or 0
+ */
+function elecGroupPhase(n, ph) {
+  const g = (S.elec.groups || []).find(x => x.n === n);
+  if (!g) return false;
+  if (ph >= 1 && ph <= 3) g.ph = ph;
+  else delete g.ph;
   return true;
 }
 /**
@@ -52278,6 +52291,22 @@ function groupCheck(gr, s) {
   return out;
 }
 /** Redraws the active tab of the engineering window. */
+/**
+ * The «Фаза» cell of a group row with a three-phase input (TASK-ph1): «авто (Lx)» — spread by the power (`groupPhases`), L1…L3 — by hand.
+ * @param {object} gr group
+ * @param {{ph: Map<number, number>}} GP `groupPhases`
+ * @returns {string} HTML
+ */
+function groupPhaseCell(gr, GP) {
+  const cur = +gr.ph >= 1 && +gr.ph <= 3 ? +gr.ph : 0;
+  const opts = [
+    [0, cur ? 'авто' : `авто (L${GP.ph.get(gr.n) || 1})`],
+    [1, 'L1'],
+    [2, 'L2'],
+    [3, 'L3']
+  ];
+  return `<td><select data-gph="${escNum(gr.n)}" aria-label="Фаза группы">${opts.map(([v, t]) => `<option value="${escNum(v)}" ${v === cur ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></td>`;
+}
 /** The «Провода» cell of a group row: the colour assigned to the wires of the group (auto / palette / own) and a ⚠ for a colour that is hardly seen. */
 function wcCell(gr) {
   const wc = gr.wc || '';
@@ -52310,11 +52339,13 @@ function renderMEP() {
   }
   if (mepTab === 'el') {
     const st = groupStats();
+    // the phase of a group with a three-phase input (TASK-ph1)
+    const GP = groupPhases(st);
     el.innerHTML = `<p class="hint">Группы — линии квартирного щита. Устройства и трассы получают группу при установке (опция «Группа» в команде). Ток считается по сумме мощностей устройств при 230 В. Проверка сечения медного кабеля при скрытой прокладке по типовой практике: 1,5 мм² — автомат до 10 А, 2,5 мм² — до 16 А, 4 мм² — до 25 А, 6 мм² — до 32 А.</p>
-    <div class="tblwrap"><table class="mtbl"><thead><tr><th>№</th><th>Название</th><th>Автомат</th><th>Кабель</th><th>Цвет</th><th title="Цвет проводов группы: на плане, в 3D, в потоке, на схеме щита и в ведомостях">Провода</th><th class="n">Устр.</th><th class="n">P, Вт</th><th class="n">I, А</th><th class="n">Кабель, м</th><th>Проверка</th><th></th></tr></thead><tbody>${S.elec.groups
+    <div class="tblwrap"><table class="mtbl"><thead><tr><th>№</th><th>Название</th><th>Автомат</th><th>Кабель</th><th>Цвет</th><th title="Цвет проводов группы: на плане, в 3D, в потоке, на схеме щита и в ведомостях">Провода</th>${GP.ph3 ? '<th title="Фаза группы при трёхфазном вводе: авто — по мощности с выравниванием фаз">Фаза</th>' : ''}<th class="n">Устр.</th><th class="n">P, Вт</th><th class="n">I, А</th><th class="n">Кабель, м</th><th>Проверка</th><th></th></tr></thead><tbody>${S.elec.groups
       .map(gr => {
         const s = st.get(gr.n) || { P: 0, n: 0, L: 0, ids: [] };
-        return `<tr data-g="${esc(gr.n)}"><td class="n">${esc(gr.n)}</td><td><input data-k="name" value="${esc(gr.name)}" aria-label="Название группы"></td><td><select data-k="brk">${BREAKERS.map(b => `<option ${b === gr.brk ? 'selected' : ''}>${b}</option>`).join('')}</select></td><td><select data-k="cable">${CABLES.map(c => `<option ${c === gr.cable ? 'selected' : ''}>${c}</option>`).join('')}</select></td><td><input type="color" data-nopal data-k="col" value="${safeCol(gr.col, '#888888')}" aria-label="Цвет группы"></td><td>${wcCell(gr)}</td><td class="n">${esc(s.n)}</td><td class="n">${Math.round(s.P)}</td><td class="n">${fmtNum(s.P / 230, 1)}</td><td class="n">${fmtNum(s.L / 1000, 1)}</td><td>${groupCheck(
+        return `<tr data-g="${esc(gr.n)}"><td class="n">${esc(gr.n)}</td><td><input data-k="name" value="${esc(gr.name)}" aria-label="Название группы"></td><td><select data-k="brk">${BREAKERS.map(b => `<option ${b === gr.brk ? 'selected' : ''}>${b}</option>`).join('')}</select></td><td><select data-k="cable">${CABLES.map(c => `<option ${c === gr.cable ? 'selected' : ''}>${c}</option>`).join('')}</select></td><td><input type="color" data-nopal data-k="col" value="${safeCol(gr.col, '#888888')}" aria-label="Цвет группы"></td><td>${wcCell(gr)}</td>${GP.ph3 ? groupPhaseCell(gr, GP) : ''}<td class="n">${esc(s.n)}</td><td class="n">${Math.round(s.P)}</td><td class="n">${fmtNum(s.P / 230, 1)}</td><td class="n">${fmtNum(s.L / 1000, 1)}</td><td>${groupCheck(
           gr,
           s
         )
@@ -52324,6 +52355,7 @@ function renderMEP() {
           )}</td><td><button class="btn" data-del="${esc(gr.n)}" aria-label="Удалить группу" ${s.n || s.L ? 'disabled title="Группа используется"' : ''}>×</button></td></tr>`;
       })
       .join('')}</tbody></table></div>
+    ${GP.ph3 ? `<p class="hint" id="mepPhases">Нагрузка фаз: L1 ${fmtNum(GP.load[0] / 1000, 2)} · L2 ${fmtNum(GP.load[1] / 1000, 2)} · L3 ${fmtNum(GP.load[2] / 1000, 2)} кВт, перекос ${Math.round(GP.skew)} % ((макс − мин) / макс).</p>` : ''}
     <div class="btnrow mep-row"><button class="btn" id="mepAddG">+ Группа</button><label class="fl mep-fl">Запас кабеля на каждое подключение, мм <input type="number" id="mepRes" class="mep-num" value="${esc(S.elec.reserve)}"></label></div>`;
     el.querySelectorAll('tr[data-g] [data-k]').forEach(
       inp =>
@@ -52354,6 +52386,15 @@ function renderMEP() {
           }
           pushUndo();
           elecGroupWireColor(n, v);
+          changed();
+          renderMEP();
+        })
+    );
+    el.querySelectorAll('[data-gph]').forEach(
+      sl =>
+        (sl.onchange = () => {
+          pushUndo();
+          elecGroupPhase(+sl.dataset.gph, +sl.value || 0);
           changed();
           renderMEP();
         })
@@ -72306,12 +72347,92 @@ migrate.step(() => {
   for (const e of S.ents) if (e.type === 'dev' && !e.blk && DEF_MODS[e.kind]) e.blk = defBlk(e.kind);
 }, 62);
 
+// ===== blocks/routing/group-phases.js =====
+/**
+ * blocks/routing/group-phases
+ *
+ * The phases of the groups of the panel (TASK-ph1, owner 2026-12-20): with a three-phase input every single-phase group sits on L1,
+ * L2 or L3. A group may have its own phase (`S.elec.groups[].ph` = 1…3, chosen by hand in the table of the groups or at the device of
+ * the panel); the others are spread automatically so that the loads of the phases are as even as they can be (the largest group first,
+ * on the phase with the least load). With a single-phase input every group is on L1. One function for the panel, the single-line
+ * diagram and the lists (so they never disagree).
+ */
+
+
+/**
+ * The hooks of the phases: `fixed()` — the groups whose phase the assembly fixes (a breaker under a 3P comb takes the phase of its tooth:
+ * Map n → 1…3), set by the block `electrical` (panel.js); null — none.
+ * @type {{fixed: (null|function(): Map<number, number>)}}
+ */
+const PHASE_HOOK = { fixed: null };
+/**
+ * Is the input of the panel three-phase: the first input device of the assembly is the breaker 3P+N (`mcb4`), or — before the panel is
+ * assembled — the choice «Трёхфазный ввод» (`S.x.panel.head.ph3`).
+ * @returns {boolean}
+ */
+function panelIs3ph() {
+  const P = (S.x && S.x.panel) || {};
+  const main = (P.mods || []).find(m => m.k === 'main2' || m.k === 'mcb4');
+  if (main) return main.k === 'mcb4';
+  return !!(P.head && P.head.ph3);
+}
+/**
+ * The phases of the groups. Groups without a device (`brk` «—») take no phase. A manual phase (`ph` 1…3) is kept, the rest go by the
+ * rule of the longest job first: sorted by the power (then by the number), each to the phase with the least load so far (a tie — the
+ * lower phase); a group that the assembly fixes (under a 3P comb) keeps that phase. Single-phase input — every group on L1.
+ * @param {Map<number, {P: number}>} st the power of the groups (`groupStats` of the engineering window)
+ * @param {boolean} [ph3] three-phase input (default `panelIs3ph()`)
+ * @param {Map<number, number>|null} [fixed] the groups whose phase the assembly fixes (default `PHASE_HOOK.fixed()`: under a 3P comb) — they
+ *   load their phase first, like the manual ones (a manual phase wins)
+ * @returns {{ph: Map<number, 1|2|3>, man: Set<number>, load: number[], skew: number, ph3: boolean}} load — W on L1, L2, L3 (index 0…2);
+ *   skew — the imbalance of the phases, % ((Pmax − Pmin) / Pmax · 100, 0 without load or with a single-phase input)
+ */
+function groupPhases(st, ph3 = panelIs3ph(), fixed = ph3 && PHASE_HOOK.fixed ? PHASE_HOOK.fixed() : null) {
+  const G = (S.elec && S.elec.groups ? S.elec.groups : []).filter(g => String(g.brk) !== '—');
+  const P = g => +((st && st.get(g.n)) || {}).P || 0;
+  const ph = new Map(),
+    man = new Set(),
+    load = [0, 0, 0];
+  if (!ph3) {
+    for (const g of G) {
+      ph.set(g.n, 1);
+      load[0] += P(g);
+    }
+    return { ph, man, load, skew: 0, ph3: false };
+  }
+  const auto = [];
+  for (const g of G) {
+    const p = +g.ph;
+    const f = fixed && fixed.get(g.n);
+    if (p >= 1 && p <= 3) {
+      ph.set(g.n, p);
+      man.add(g.n);
+      load[p - 1] += P(g);
+    } else if (f >= 1 && f <= 3) {
+      ph.set(g.n, f);
+      load[f - 1] += P(g);
+    } else auto.push(g);
+  }
+  auto.sort((a, b) => P(b) - P(a) || a.n - b.n);
+  for (const g of auto) {
+    let k = 0;
+    for (let i = 1; i < 3; i++) if (load[i] < load[k] - 1e-9) k = i;
+    ph.set(g.n, k + 1);
+    load[k] += P(g);
+  }
+  const mx = Math.max(...load),
+    mn = Math.min(...load);
+  return { ph, man, load, skew: mx > 0 ? ((mx - mn) / mx) * 100 : 0, ph3: true };
+}
+
 // ===== blocks/electrical/panel.js =====
 /**
  * blocks/electrical/panel
  *
  * Electrical panel: enclosure, DIN modules layout, drawing and 3D.
  */
+
+
 
 
 
@@ -72374,31 +72495,48 @@ function modW(m) {
   }
   return M.wv && M.wv.includes(+m.wd) ? +m.wd : M.w;
 }
+/**
+ * Assembles the panel anew by the groups (the button «Собрать заново по группам», the input devices). A three-phase input
+ * (`head.ph3`, TASK-ph1): the main breaker 3P+N, the meter, the surge arrester and the fire RCD in their 3P+N versions, no voltage relay
+ * (the relay of the palette is single-phase); the breakers of the groups go by their phases (L1, then L2, then L3 — so that a single-phase
+ * comb joins one phase), the RCDs of the groups take the groups of one phase; the main breaker by the most loaded phase.
+ */
 function buildPanel() {
   const P_ = S.x.panel;
   const st = groupStats();
+  const ph3 = !!P_.head.ph3;
+  const GP = groupPhases(st, ph3);
   let Ptot = 0;
   for (const [, s] of st) Ptot += s.P;
-  const I = (Ptot * 0.7) / 230;
+  const I = ((ph3 ? Math.max(...GP.load) : Ptot) * 0.7) / 230;
   const main = [25, 32, 40, 50, 63].find(a => a >= I * 1.25) || 63;
   const mods = [];
   const add_ = (k, r, g, label) => mods.push({ id: uid(), k, r: r ?? MODL[k].r, g: g || [], label: label || '' });
-  add_('main2', 'C' + Math.max(32, main));
-  if (P_.head.meter) add_('meter');
-  if (P_.head.relay) add_('relay');
-  if (P_.head.surge) add_('surge');
-  if (P_.head.uzoF) add_('uzoF');
+  add_(ph3 ? 'mcb4' : 'main2', 'C' + Math.max(32, main), [], ph3 ? 'Вводной автомат 3P+N' : '');
+  if (P_.head.meter) add_(ph3 ? 'meter3' : 'meter');
+  if (P_.head.relay && !ph3) add_('relay');
+  if (P_.head.surge) add_(ph3 ? 'surge4' : 'surge');
+  if (P_.head.uzoF) {
+    if (ph3) {
+      add_('uzo4', '63 А / 100 мА', [], 'УЗО противопожарное 4P');
+      mods[mods.length - 1].head = true;
+    } else add_('uzoF');
+  }
   const uz = [];
-  for (const g of S.elec.groups) {
+  const G = S.elec.groups.filter(g => String(g.brk) !== '—');
+  const phOf = g => GP.ph.get(g.n) || 1;
+  if (ph3) G.sort((a, b) => phOf(a) - phOf(b));
+  for (const g of G) {
     const b = String(g.brk);
-    if (b === '—') continue;
     const A = brkA(b) || 16;
     if (/Диф/i.test(b)) add_('rcbo', `C${A} / 30 мА`, [g.n], g.name);
     else if (/УЗО/i.test(b)) uz.push({ g, A });
     else add_('mcb1', 'C' + A, [g.n], g.name);
   }
-  for (let i = 0; i < uz.length; i += 4) {
-    const ch = uz.slice(i, i + 4);
+  // the RCDs of the groups: up to 4 groups each, the groups of one RCD on one phase
+  for (let i = 0; i < uz.length; ) {
+    const ch = [uz[i++]];
+    while (i < uz.length && ch.length < 4 && phOf(uz[i].g) === phOf(ch[0].g)) ch.push(uz[i++]);
     add_(
       'uzo',
       '40 А / 30 мА',
@@ -72553,45 +72691,146 @@ function freezeRows() {
   );
 }
 /**
+ * The main (input) device of the panel: the first breaker 2P (`main2`) or 3P+N (`mcb4`) of the assembly that stands at the head of the
+ * list (before the first group breaker), or null.
+ * @param {object[]} [mods] devices of the panel
+ * @returns {object|null}
+ */
+function panelMain(mods = S.x.panel.mods || []) {
+  for (const m of mods) {
+    if (m.k === 'main2' || m.k === 'mcb4') return m.k === 'main2' || !(m.g || []).length ? m : null;
+    if (/^(mcb|rcbo)/.test(m.k)) return null;
+  }
+  return null;
+}
+/** Kinds of the devices of a comb run whose last pole is N (the blue comb N takes it). */
+const N_POLE = /^(rcbo|mcb1n)$/;
+/**
  * The comb buses of the panel: every run of neighbouring breakers (mcb…, rcbo; not the main switch) of two and more modules in a row
  * gets one comb. ph — its phases (`combPhases`: the choice of the row `S.x.panel.comb[row]` '1p' / '3p', else 3 for a run with a
- * three-pole breaker); poles — its teeth (one per 17.5 mm module of the run).
+ * three-pole breaker); poles — its teeth (one per 17.5 mm module of the run). With a three-phase input a single-phase comb never joins
+ * breakers of different phases (TASK-ph1): the run is cut where the phase of the group changes (`groupPhases`). n — the poles N of the
+ * run (the devices 1P+N: rcbo, mcb1n) for the blue comb N over it (`combN`, unless switched off by `S.x.panel.combN === false`).
  * @param {object} [L] panelLayout()
- * @returns {{ri: number, x: number, w: number, poles: number, ph: 1|3, ids: string[], ks: string[]}[]} x, w — in modules of the row
+ * @returns {{ri: number, x: number, w: number, poles: number, ph: 1|3, ids: string[], ks: string[], nx: number[], skip: number[]}[]}
+ *   x, w — in modules of the row; nx — x of the poles N (in modules of the row) when the run gets the comb N; skip — the teeth of the
+ *   phase comb left out (the modules of the poles N under the comb N, counted from the start of the run)
  */
 function panelCombRuns(L = panelLayout()) {
   const out = [],
-    ch = S.x.panel.comb || {};
+    P_ = S.x.panel,
+    ch = P_.comb || {},
+    main = panelMain(P_.mods),
+    ph3 = panelIs3ph(),
+    gp = ph3 ? groupPhases(groupStats(), true).ph : null,
+    basePh = m => (gp && gp.get((m.g || [])[0])) || 1;
   L.rowsL.forEach((R, ri) => {
+    const runs = [];
     let run = null;
-    const flush = () => {
-      if (run && run.n > 1)
+    for (const it of R.items) {
+      if (BRK_RUN(it.m.k) && it.m.k !== 'main2' && it.m !== main) {
+        if (run && Math.abs(run.x + run.w - it.x) < 0.01) (run.its.push(it), (run.w += it.w));
+        else runs.push((run = { x: it.x, w: it.w, its: [it] }));
+      } else run = null;
+    }
+    for (const r of runs) {
+      const ph = combPhases(
+        r.its.map(it => it.m.k),
+        ch[ri]
+      );
+      // a single-phase comb with a three-phase input: the pieces of one phase
+      const parts = [];
+      if (ph === 1 && ph3)
+        for (const it of r.its) {
+          const last = parts[parts.length - 1];
+          if (last && last.ph === basePh(it.m)) last.its.push(it);
+          else parts.push({ ph: basePh(it.m), its: [it] });
+        }
+      else parts.push({ its: r.its });
+      for (const q of parts) {
+        if (q.its.length < 2) continue;
+        const x = q.its[0].x,
+          w = q.its.reduce((a, it) => a + it.w, 0);
+        const withN = P_.combN !== false && q.its.some(it => N_POLE.test(it.m.k));
+        const nx = [],
+          skip = [];
+        if (withN)
+          for (const it of q.its) {
+            if (!N_POLE.test(it.m.k)) continue;
+            const np = modPoles(it.m.k, it.w);
+            nx.push(it.x + (it.w / np) * (np - 0.5));
+            if (it.w >= np - 0.01) skip.push(Math.round(it.x - x) + np - 1);
+          }
         out.push({
           ri,
-          x: run.x,
-          w: run.w,
-          poles: Math.max(2, Math.round(run.w)),
-          ph: combPhases(run.ks, ch[ri]),
-          ids: run.ids,
-          ks: run.ks
+          x,
+          w,
+          poles: Math.max(2, Math.round(w)),
+          ph,
+          ids: q.its.map(it => it.m.id),
+          ks: q.its.map(it => it.m.k),
+          nx,
+          skip
         });
-      run = null;
-    };
-    for (const it of R.items) {
-      if (BRK_RUN(it.m.k) && it.m.k !== 'main2') {
-        if (run && Math.abs(run.x + run.w - it.x) < 0.01) {
-          run.w += it.w;
-          run.n++;
-          run.ids.push(it.m.id);
-          run.ks.push(it.m.k);
-        } else {
-          flush();
-          run = { x: it.x, w: it.w, n: 1, ids: [it.m.id], ks: [it.m.k] };
-        }
-      } else flush();
+      }
     }
-    flush();
   });
+  return out;
+}
+/**
+ * The phases that a 3P comb fixes (TASK-ph1, hook `PHASE_HOOK.fixed` of `groupPhases`): the group of a breaker under a 3P comb takes the
+ * phase of the tooth of its first pole (module i of the run → (i mod 3) + 1); groups with a phase set by hand are left out.
+ * @param {object} [L] panelLayout()
+ * @returns {Map<number, number>} number of the group → phase
+ */
+function panelTeethPhases(L = panelLayout()) {
+  const out = new Map(),
+    P_ = S.x.panel,
+    ch = P_.comb || {},
+    main = panelMain(P_.mods);
+  L.rowsL.forEach((R, ri) => {
+    let run = null;
+    const runs = [];
+    for (const it of R.items) {
+      if (BRK_RUN(it.m.k) && it.m.k !== 'main2' && it.m !== main) {
+        if (run && Math.abs(run.x + run.w - it.x) < 0.01) (run.its.push(it), (run.w += it.w));
+        else runs.push((run = { x: it.x, w: it.w, its: [it] }));
+      } else run = null;
+    }
+    for (const r of runs)
+      if (
+        r.its.length > 1 &&
+        combPhases(
+          r.its.map(it => it.m.k),
+          ch[ri]
+        ) === 3
+      )
+        for (const it of r.its) {
+          const g = (it.m.g || [])[0],
+            gr = g != null && S.elec.groups.find(x => x.n === g);
+          if (gr && !(+gr.ph >= 1 && +gr.ph <= 3)) out.set(g, (Math.round(it.x - r.x) % 3) + 1);
+        }
+  });
+  return out;
+}
+PHASE_HOOK.fixed = () => panelTeethPhases();
+/**
+ * The phase of every device of the groups of the panel (TASK-ph1): a breaker under a 3P comb — the phase of the tooth of its first pole
+ * (module i of the run → (i mod 3) + 1, as `comb3pD` lays the teeth); otherwise the phase of its group (`groupPhases`: by hand or spread
+ * automatically); a single-phase input — L1. The RCDs of the groups take the phase of their first group.
+ * @param {object} [L] panelLayout()
+ * @returns {Map<string, 1|2|3>} id of the device → phase
+ */
+function panelModPhases(L = panelLayout()) {
+  const out = new Map();
+  if (!panelIs3ph()) return out;
+  const gp = groupPhases(groupStats(), true).ph;
+  for (const m of S.x.panel.mods || []) if ((m.g || []).length) out.set(m.id, gp.get(m.g[0]) || 1);
+  for (const c of panelCombRuns(L)) {
+    if (c.ph !== 3) continue;
+    for (const it of L.rowsL[c.ri].items)
+      if (c.ids.includes(it.m.id)) out.set(it.m.id, (Math.round(it.x - c.x) % 3) + 1);
+  }
   return out;
 }
 const MODCOL = k =>
@@ -72643,11 +72882,12 @@ function panelSvgMM(selId) {
   s += `<rect x="0" y="0" width="${Number(W)}" height="${Number(H)}" rx="5" fill="#f4f5f6" stroke="#5d656f" stroke-width="1.4"/><rect x="9" y="9" width="${Number(W - 18)}" height="${Number(H - 18)}" rx="2" fill="#ffffff" stroke="#c9ced3" stroke-width="0.6"/>`;
   const xa = L.x0 + dx,
     xb = L.x0 + L.per * MOD_W + dx;
+  const runs = panelCombRuns(L);
   // cable ducts between the rows (the gutters with the bundles)
   L.rowsL.forEach((R, i) => {
     if (!L.rowsL[i + 1]) return;
     const y1 = FP.rowY[i] + 45 + 3,
-      y2 = FP.rowY[i + 1] - 45 - PF_COMB - 3;
+      y2 = FP.rowY[i + 1] - FP.top[i + 1] - 3;
     if (y2 - y1 > 4)
       s += `<rect x="${Number(xa - 10)}" y="${Number(y1)}" width="${Number(xb - xa + 20)}" height="${Number(y2 - y1)}" rx="1.5" fill="#eef0f2" stroke="#d3d7dc" stroke-width="0.4"/>`;
   });
@@ -72693,40 +72933,39 @@ function panelSvgMM(selId) {
         ) +
         '</g>';
     }
-    // the comb bus over every run of breakers: a strip with the number of poles
-    let run = null;
-    const flush = () => {
-      if (run && run.n > 1) {
-        const pl = run.p.size === 1 ? [...run.p][0] : 0;
-        s += `<g class="pncomb"><rect x="${Number(run.a + 0.6)}" y="${Number(Ry - 45 - 4.4)}" width="${Number(run.b - run.a - 1.2)}" height="3.8" rx="0.8" fill="#fbfbf8" stroke="#6f7780" stroke-width="0.4"/>`;
-        for (const xc of run.xs)
-          s += `<line x1="${Number(xc)}" y1="${Number(Ry - 45 - 0.6)}" x2="${Number(xc)}" y2="${Number(Ry - 45 + 2.5)}" stroke="#6f7780" stroke-width="0.8"/>`;
-        if (pl)
-          s += `<text x="${Number(run.a + 1.6)}" y="${Number(Ry - 45 - 1.4)}" font-size="2.8" font-weight="700" fill="#2b2f35">${Number(pl)}P</text>`;
-        s += '</g>';
-      }
-      run = null;
-    };
-    for (const it of R.items) {
-      const X = xa + it.x * MOD_W;
-      if (BRK_RUN(it.m.k) && it.m.k !== 'main2') {
-        const np = /^(mcb1n|rcbo)$/.test(it.m.k) ? 1 : modPoles(it.m.k, it.w),
-          pw = (it.w * MOD_W) / modPoles(it.m.k, it.w);
-        const xs = Array.from({ length: modPoles(it.m.k, it.w) }, (_, k) => X + pw * (k + 0.5));
-        if (run && Math.abs(run.b - X) < 0.5) {
-          run.b = X + it.w * MOD_W;
-          run.n++;
-          run.p.add(np);
-          run.xs.push(...xs);
-        } else {
-          flush();
-          run = { a: X, b: X + it.w * MOD_W, n: 1, p: new Set([np]), xs };
-        }
-      } else flush();
+    // the comb bus over every run of breakers (panelCombRuns): a strip with the number of poles, the teeth (none at the poles N under the
+    // comb N); the blue comb N above it (TASK-ph1)
+    for (const c of runs.filter(q => q.ri === i)) {
+      const its = R.items.filter(it => c.ids.includes(it.m.id));
+      const a = xa + c.x * MOD_W,
+        b = a + c.w * MOD_W;
+      const np = new Set(its.map(it => (/^(mcb1n|rcbo)$/.test(it.m.k) ? 1 : modPoles(it.m.k, it.w))));
+      const pl = c.ph === 3 ? 3 : np.size === 1 ? [...np][0] : 0;
+      const nset = c.nx.map(x => xa + x * MOD_W);
+      const xs = its.flatMap(it => {
+        const n = modPoles(it.m.k, it.w),
+          pw = (it.w * MOD_W) / n,
+          X = xa + it.x * MOD_W;
+        return Array.from({ length: n }, (_, k) => X + pw * (k + 0.5)).filter(
+          x => !nset.some(q => Math.abs(q - x) < 0.5)
+        );
+      });
+      s += `<g class="pncomb"><rect x="${Number(a + 0.6)}" y="${Number(Ry - 45 - 4.4)}" width="${Number(b - a - 1.2)}" height="3.8" rx="0.8" fill="#fbfbf8" stroke="#6f7780" stroke-width="0.4"/>`;
+      for (const xc of xs)
+        s += `<line x1="${Number(xc)}" y1="${Number(Ry - 45 - 0.6)}" x2="${Number(xc)}" y2="${Number(Ry - 45 + 2.5)}" stroke="#6f7780" stroke-width="0.8"/>`;
+      if (pl)
+        s += `<text x="${Number(a + 1.6)}" y="${Number(Ry - 45 - 1.4)}" font-size="2.8" font-weight="700" fill="#2b2f35">${Number(pl)}P</text>`;
+      s += '</g>';
+      if (nset.length) s += combNSvg(a, b, nset, Ry - 45 - 4.4 - PF_COMBN, Ry - 45 + 2.5);
     }
-    flush();
   });
   s += pfWiresSvg(FP, PW.sel);
+  // the feed-in terminals on the combs (over the wires: the wire enters the terminal from above)
+  for (const f of feedInPoints(L)) {
+    const Ry = FP.rowY[f.row];
+    const yb = Ry - 45 - 4.4 - (f.onN ? PF_COMBN : 0);
+    s += feedInSvg(f.x + dx, yb, f.onN ? 'N' : 'L' + (f.ph || 1));
+  }
   if (FP.input)
     s += `<g class="pnin" pointer-events="none"><rect x="${Number(FP.input.x1)}" y="${Number(FP.input.y1)}" width="${Number(FP.input.x2 - FP.input.x1)}" height="${Number(FP.input.y2 - FP.input.y1)}" rx="1" fill="#ffffff" stroke="#3a4049" stroke-width="0.6"/><text x="${Number((FP.input.x1 + FP.input.x2) / 2)}" y="${Number(FP.input.y1 + 7.2)}" font-size="4.2" text-anchor="middle" fill="#1f2328">Ввод</text></g>`;
   if (PW.mode) s += termsSvg(L, PW.pick, FP.map);
@@ -72737,7 +72976,7 @@ function panelSvgMM(selId) {
 }
 let PSEL = null;
 /** Drawing wires by hand in the assembly: the mode, the first terminal picked, the colour, the selected wire. */
-const PW = { mode: false, pick: null, c: 'L', sel: null };
+const PW = { mode: false, pick: null, c: 'L1', sel: null };
 const PPAL = [
   ['Ввод и учёт', ['main2', 'mcb4', 'meter', 'meter6', 'meter3', 'relay', 'vrel', 'surge', 'surge4', 'uzoF']],
   ['Защита групп', ['mcb1', 'mcb1n', 'mcb2', 'mcb3', 'rcbo', 'uzo', 'uzoA', 'uzo4']],
@@ -72765,6 +73004,51 @@ function combRowsHTML(L) {
       })
       .join('')
   );
+}
+/**
+ * The phases of the groups in the assembly (TASK-ph1): with a three-phase input — the load of L1, L2, L3, the imbalance (without a
+ * judgement: the knowledge base has no norm for it), how many groups are set by hand; the choice «Ввод на гребёнку» (a wire to the first
+ * breaker or the feed-in terminal on the comb) and the blue comb N.
+ * @returns {string} HTML
+ */
+function phasesHTML() {
+  const P_ = S.x.panel;
+  const L = panelLayout();
+  const runs = panelCombRuns(L);
+  let s = '';
+  if (panelIs3ph()) {
+    const GP = groupPhases(groupStats(), true);
+    s += `<div class="sech mep-mt10">Фазы групп</div><p class="hint" id="pnPhases">L1 ${fmtNum(GP.load[0] / 1000, 2)} · L2 ${fmtNum(GP.load[1] / 1000, 2)} · L3 ${fmtNum(GP.load[2] / 1000, 2)} кВт; перекос ${Math.round(GP.skew)} % ((макс − мин) / макс). Распределение автоматическое по мощности${GP.man.size ? `, вручную — ${GP.man.size} ${plural(GP.man.size, 'группа', 'группы', 'групп')}` : ''}; фазу группы меняют у аппарата или в таблице групп.</p>`;
+  }
+  if (runs.length)
+    s += `<label class="fl mep-fl">Ввод на гребёнку <select id="pnFeed"><option value="wire" ${P_.feedIn === 'clamp' ? '' : 'selected'}>провод к первому автомату</option><option value="clamp" ${P_.feedIn === 'clamp' ? 'selected' : ''}>клемма Feed-in</option></select></label>`;
+  if (runs.some(c => c.nx.length) || P_.combN === false)
+    s += `<label class="fl mep-fl"><input type="checkbox" id="pnCombN" ${P_.combN === false ? '' : 'checked'}>Гребёнка N (синяя) над аппаратами 1P+N</label>`;
+  return s;
+}
+/**
+ * The phase of the groups of a device in its editor (three-phase input only): «авто (Lx)» / L1 / L2 / L3; under a 3P comb the phase is
+ * the one of the tooth, shown as a hint.
+ * @param {object} m device of the panel
+ * @returns {string} HTML
+ */
+function modPhaseHTML(m) {
+  if (!panelIs3ph() || !(m.g || []).length) return '';
+  const n = m.g[0],
+    gr = S.elec.groups.find(g => g.n === n);
+  if (!gr) return '';
+  const GP = groupPhases(groupStats(), true);
+  const cur = +gr.ph >= 1 && +gr.ph <= 3 ? +gr.ph : 0;
+  const auto = GP.ph.get(n) || 1;
+  const real = panelModPhases().get(m.id);
+  const opts = [
+    [0, `авто (L${cur ? '?' : auto})`],
+    [1, 'L1'],
+    [2, 'L2'],
+    [3, 'L3']
+  ];
+  if (cur) opts[0][1] = 'авто';
+  return `<label>Фаза группы ${escNum(n)}<select data-gph="${escNum(n)}">${opts.map(([v, t]) => `<option value="${escNum(v)}" ${v === cur ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>${real && real !== (cur || auto) ? `<p class="hint warn">Аппарат стоит на зубе L${escNum(real)} гребёнки 3P.</p>` : ''}`;
 }
 function renderPanelAsm(el) {
   const P_ = S.x.panel;
@@ -72796,12 +73080,13 @@ function renderPanelAsm(el) {
            .map(([k, v]) => `<option value="${k}" ${k === sel.k ? 'selected' : ''}>${esc(v.n)}</option>`)
            .join(
              ''
-           )}</select></label><label>Номинал<input data-pe="r" value="${esc(sel.r || '')}"></label>${MODL[sel.k] && MODL[sel.k].wv ? `<label>Ширина, модулей<select data-pe="wd">${MODL[sel.k].wv.map(v => `<option value="${escNum(v)}" ${v === modW(sel) ? 'selected' : ''}>${escNum(v)}${v === MODL[sel.k].w ? ' (типовая)' : ''}</option>`).join('')}</select></label>` : ''}<label>Группы (через запятую)<input data-pe="g" value="${esc((sel.g || []).join(', '))}"></label><label>Подпись<input data-pe="label" value="${esc(sel.label || '')}"></label><label>Ряд<select data-pe="row">${L.rowsL.map((_, i) => `<option value="${i}" ${(sel.row ?? L.rowsL.findIndex(R => R.items.some(it => it.m === sel))) === i ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></label></div>
+           )}</select></label><label>Номинал<input data-pe="r" value="${esc(sel.r || '')}"></label>${MODL[sel.k] && MODL[sel.k].wv ? `<label>Ширина, модулей<select data-pe="wd">${MODL[sel.k].wv.map(v => `<option value="${escNum(v)}" ${v === modW(sel) ? 'selected' : ''}>${escNum(v)}${v === MODL[sel.k].w ? ' (типовая)' : ''}</option>`).join('')}</select></label>` : ''}<label>Группы (через запятую)<input data-pe="g" value="${esc((sel.g || []).join(', '))}"></label>${modPhaseHTML(sel)}<label>Подпись<input data-pe="label" value="${esc(sel.label || '')}"></label><label>Ряд<select data-pe="row">${L.rowsL.map((_, i) => `<option value="${i}" ${(sel.row ?? L.rowsL.findIndex(R => R.items.some(it => it.m === sel))) === i ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></label></div>
      <div class="btnrow"><button class="btn" id="pnL">◀</button><button class="btn" id="pnR">▶</button><button class="btn" id="pnDup">Копия</button><button class="btn" id="pnDel">Удалить</button></div>`
        : '<p class="hint">Выберите аппарат на щите. Перетаскивание — изменить место или ряд.</p>'
    }
-     <div class="sech mep-mt8">Вводные аппараты <span class="hint">(пересоберут щит)</span></div>${ck('pnRelay', 'relay', 'Реле напряжения')}${ck('pnUzoF', 'uzoF', 'УЗО 100 мА')}${ck('pnSurge', 'surge', 'УЗИП')}${ck('pnMeter', 'meter', 'Счётчик в щите')}
+     <div class="sech mep-mt8">Вводные аппараты <span class="hint">(пересоберут щит)</span></div><label class="fl mep-fl"><input type="checkbox" id="pnPh3" ${panelIs3ph() ? 'checked' : ''}>Трёхфазный ввод (3P+N)</label>${ck('pnRelay', 'relay', 'Реле напряжения')}${ck('pnUzoF', 'uzoF', 'УЗО 100 мА')}${ck('pnSurge', 'surge', 'УЗИП')}${ck('pnMeter', 'meter', 'Счётчик в щите')}
      <div class="btnrow"><button class="btn pri" id="pnAuto">Собрать заново по группам</button></div>
+     ${phasesHTML()}
      ${combRowsHTML(L)}
      <div class="sech mep-mt10">Провода в щите</div>
      <label class="fl mep-fl"><input type="checkbox" id="pnAutoW" ${P_.autoW === false ? '' : 'checked'}>Разводка автоматически (по схеме щита)</label>
@@ -72823,6 +73108,7 @@ function renderPanelAsm(el) {
     re();
   };
   for (const [id, k] of [
+    ['pnPh3', 'ph3'],
     ['pnRelay', 'relay'],
     ['pnUzoF', 'uzoF'],
     ['pnSurge', 'surge'],
@@ -72864,6 +73150,26 @@ function renderPanelAsm(el) {
         re();
       })
   );
+  el.querySelectorAll('[data-gph]').forEach(
+    sl =>
+      (sl.onchange = () => {
+        pushUndo();
+        elecGroupPhase(+sl.dataset.gph, +sl.value || 0);
+        re();
+      })
+  );
+  if (q('#pnFeed'))
+    q('#pnFeed').onchange = ev => {
+      pushUndo();
+      P_.feedIn = ev.target.value === 'clamp' ? 'clamp' : 'wire';
+      re();
+    };
+  if (q('#pnCombN'))
+    q('#pnCombN').onchange = ev => {
+      pushUndo();
+      P_.combN = ev.target.checked;
+      re();
+    };
   q('#pnCover').onchange = ev => {
     pushUndo();
     P_.cover = ev.target.checked;
@@ -73130,6 +73436,30 @@ function panelChecks() {
       `Резерв мест ${free} мод. (${Math.round((100 * free) / L.box)} %)`,
       'Не меньше 20 % — для будущих линий.'
     );
+  // the phases of the groups (TASK-ph1): the imbalance shown without a judgement (no norm in the knowledge base), a breaker on a tooth
+  // of a 3P comb that is not the phase chosen for its group
+  if (panelIs3ph()) {
+    const GP = groupPhases(groupStats(), true);
+    const kw = w => fmtNum(w / 1000, 2);
+    put(
+      'info',
+      `Нагрузка фаз: L1 ${kw(GP.load[0])}, L2 ${kw(GP.load[1])}, L3 ${kw(GP.load[2])} кВт; перекос ${Math.round(GP.skew)} %`,
+      'Перекос — (макс − мин) / макс по расчётной мощности групп. Группы распределены по фазам автоматически (крупные — первыми, на наименее загруженную фазу); фазу можно задать вручную у аппарата или в таблице групп. Нормы допустимого перекоса в базе знаний нет — оценка не даётся.'
+    );
+    const real = panelModPhases(L);
+    for (const m of P_.mods) {
+      const g = (m.g || [])[0],
+        gr = g != null && S.elec.groups.find(x => x.n === g);
+      if (!gr || !real.has(m.id)) continue;
+      const want = GP.ph.get(g) || 1;
+      if (real.get(m.id) !== want)
+        put(
+          'warn',
+          `Группа ${g}: назначена L${want}, а автомат стоит на зубе L${real.get(m.id)} гребёнки 3P`,
+          'Переставьте автомат на место своей фазы, смените фазу группы или поставьте в ряду гребёнку 1P.'
+        );
+    }
+  }
   const main = P_.mods.find(m => m.k === 'main2' || m.k === 'mcb4');
   const grpA = S.elec.groups.map(g => brkA(String(g.brk)) || 0);
   const maxA = Math.max(0, ...grpA);
@@ -73258,8 +73588,20 @@ function checksHTML(ck) {
     )
     .join('')}</div>`;
 }
-/** The line of the 3P comb buses in the list of parts of the panel (rows and poles), or '' without them. */
-function comb3RowHTML(L) {
+/** The line of the 3P comb buses in the list of parts of the panel (rows and poles), or '' without them; nf — the lines of the comb N and of the feed-in terminals instead. */
+function comb3RowHTML(L, nf = false) {
+  // nf: the lines of the blue comb N and of the feed-in terminals (comb-n.js combNSpec, TASK-ph1)
+  if (nf) {
+    const fi = feedInPoints(L);
+    return combNSpec(
+      panelCombRuns(L)
+        .filter(c => c.nx.length)
+        .map(c => c.poles),
+      { p3: fi.filter(f => !f.onN && f.comb === 3).length, p1: fi.filter(f => f.onN || f.comb !== 3).length }
+    )
+      .map(r => `<tr><td>${esc(r.name)}</td><td>${escNum(r.q)} шт</td></tr>`)
+      .join('');
+  }
   const c3 = panelCombRuns(L).filter(c => c.ph === 3);
   return c3.length
     ? `<tr><td>Шина-гребёнка 3P PIN, шаг 17,8 мм (L1, L2, L3 по очереди), заглушки торцевые</td><td>${esc(c3.map(c => `ряд ${c.ri + 1}: ${c.poles} полюс.`).join('; '))}</td></tr>`
@@ -73268,10 +73610,11 @@ function comb3RowHTML(L) {
 function listHTML() {
   const P_ = S.x.panel,
     L = panelLayout(),
-    des = panelDes();
+    des = panelDes(),
+    mph = panelModPhases(L);
   const rows = P_.mods.map((m, i) => {
     const M = MODL[m.k] || { n: m.k, w: 1 };
-    const g = m.g && m.g.length ? 'гр. ' + m.g.join(', ') : '';
+    const g = m.g && m.g.length ? 'гр. ' + m.g.join(', ') + (mph.has(m.id) ? ' · L' + mph.get(m.id) : '') : '';
     return `<tr><td>${i + 1}</td><td><b>${esc(des.get(m.id) || '')}</b></td><td>${esc(M.n)}</td><td>${esc(m.r || '')}</td><td>${escNum(modPoles(m.k, modW(m)))}</td><td>${escNum(modW(m))}</td><td>${esc([g, m.label].filter(Boolean).join(' · '))}</td></tr>`;
   });
   const runs = L.rowsL.reduce((a, R) => a + R.items.filter(it => BRK_RUN(it.m.k) && it.m.k !== 'main2').length, 0);
@@ -73283,6 +73626,7 @@ function listHTML() {
   <tr><td>DIN-рейка TS35</td><td>${L.rows} × ${escNum(railLength(L.W))} мм</td></tr>
   <tr><td>Шина-гребёнка (по рядам автоматов)</td><td>${runs} ${plural(runs, 'полюсное место', 'полюсных места', 'полюсных мест')}</td></tr>
   ${comb3RowHTML(L)}
+  ${comb3RowHTML(L, true)}
   <tr><td>Кабель-канал перфорированный 25×40</td><td>${Math.max(0, L.rows - 1)} × ${Math.round(L.per * MOD_W + 28)} мм</td></tr>
   </tbody></table>`;
 }
@@ -73470,9 +73814,34 @@ function panelMeshes(e) {
     }
   }
   // the comb bus over every run of breakers: 1P or 3P by the choice of the row (panelCombRuns)
+  // the poles N of a run under the blue comb N (TASK-ph1, comb-n.js) and the feed-in terminals of the combs
   for (const c of panelCombRuns(L)) {
-    const x0 = L.x0 - W / 2 + c.x * MOD_W;
-    comb3D(mb, x0, x0 + c.w * MOD_W, z0 + H - L.rowsL[c.ri].y, yM, c.ks[0], c.ph);
+    const x0 = L.x0 - W / 2 + c.x * MOD_W,
+      zr = z0 + H - L.rowsL[c.ri].y;
+    comb3D(mb, x0, x0 + c.w * MOD_W, zr, yM, c.ks[0], c.ph, c.skip);
+    if (c.nx.length) {
+      const { wy, wz } = combWin(c.ks[0], x0, zr, yM, c.ph);
+      // the pins over the windows N of the loaded models (the model of a device 1P+N may have both clamps in one module), else the nominal poles
+      const xs = L.rowsL[c.ri].items
+        .filter(it => c.ids.includes(it.m.id) && /^(rcbo|mcb1n)$/.test(it.m.k))
+        .map(it => {
+          const X = L.x0 - W / 2 + it.x * MOD_W,
+            np = modPoles(it.m.k, it.w),
+            win = dinTerminals(it.m.k, X, it.w * MOD_W, zr, yM);
+          return win && win[np - 1] ? win[np - 1].t.x : X + ((it.w * MOD_W) / np) * (np - 0.5);
+        });
+      combN3D(mb, x0, x0 + c.w * MOD_W, xs, wy, wz, c.ph);
+    }
+  }
+  for (const f of feedInPoints(L)) {
+    const zr = z0 + H - L.rowsL[f.row].y,
+      xr = L.x0 - W / 2 + f.run.x * MOD_W;
+    const { wy, wz } = combWin(f.run.ks[0], xr, zr, yM, f.comb);
+    // over the window of the loaded model of the device, else the nominal clamp
+    const [id, p] = f.key.split('|'),
+      it = L.rowsL[f.row].items.find(q => q.m.id === id),
+      win = it && dinTerminals(it.m.k, L.x0 - W / 2 + it.x * MOD_W, it.w * MOD_W, zr, yM);
+    feedIn3D(mb, win && win[+p] ? win[+p].t.x : f.x - W / 2, wy, wz, f.comb, f.onN);
   }
   // the wires inside
   wires3D(mb, L, z0, yM, yB - t);
@@ -133076,12 +133445,16 @@ function elecSchemeSvg() {
   const n = Math.max(1, G.length);
   const colW = 26,
     x0 = 70;
-  const W = Math.max(260, x0 + n * colW + 20),
-    H = 190;
+  const W = Math.max(260, x0 + n * colW + 20);
+  let H = 190;
   let s = '';
   let Ptot = 0;
   for (const g of G) Ptot += (st.get(g.n) || {}).P || 0;
-  const Ic = (Ptot * 0.7) / 230;
+  // the phases of the groups (TASK-ph1): with a three-phase input the main breaker goes by the most loaded phase
+  const GP = groupPhases(st);
+  const ph3 = GP.ph3;
+  const Ic = ((ph3 ? Math.max(...GP.load) : Ptot) * 0.7) / 230;
+  if (ph3) H += 10;
   const main = [25, 32, 40, 50, 63].find(a => a >= Ic * 1.25) || 63;
   const P_ = (S.x.panel && S.x.panel.head) || {};
   // the designations are the ones of the list of the apparatus (one function, through numbering over the panel)
@@ -133090,22 +133463,32 @@ function elecSchemeSvg() {
   // input chain
   let y = 16;
   const xi = 30;
-  s += t(xi, y, 'Ввод 230 В', 2.5) + t(xi, y + 3.5, 'от этажного щита', 2);
+  s += t(xi, y, ph3 ? 'Ввод 380/220 В' : 'Ввод 230 В', 2.5) + t(xi, y + 3.5, 'от этажного щита', 2);
   y += 6;
   s += l(xi, y, xi, y + 4, 0.5);
   y += 4;
-  s += qf(xi, y) + t(xi + 5, y + 6, `${D.kind.main2 || 'QF1'} C${Math.max(32, main)} 2P`, 2.2, 'start');
+  s +=
+    qf(xi, y) +
+    t(
+      xi + 5,
+      y + 6,
+      ph3
+        ? `${D.kind.mcb4 || 'QF1'} C${Math.max(32, main)} 3P+N`
+        : `${D.kind.main2 || 'QF1'} C${Math.max(32, main)} 2P`,
+      2.2,
+      'start'
+    );
   y += 10;
   if (P_.meter !== false) {
     s +=
       r(xi - 5, y, 10, 7, 0.35) +
       t(xi, y + 4.8, 'Wh', 2.5) +
-      t(xi + 7, y + 4.5, `${D.kind.meter || D.kind.meter6 || 'PI1'} счётчик`, 2.2, 'start');
+      t(xi + 7, y + 4.5, `${D.kind.meter || D.kind.meter6 || D.kind.meter3 || 'PI1'} счётчик`, 2.2, 'start');
     y += 7;
     s += l(xi, y, xi, y + 2, 0.5);
     y += 2;
   }
-  if (P_.relay) {
+  if (P_.relay && !ph3) {
     s +=
       r(xi - 5, y, 10, 7, 0.35) +
       t(xi, y + 4.8, 'U', 2.5) +
@@ -133120,13 +133503,23 @@ function elecSchemeSvg() {
     y += 8;
   }
   if (P_.uzoF) {
-    s += rcd(xi, y, '100 мА') + t(xi + 5, y + 5, `${D.kind.uzoF || 'QD1'} УЗО противопож.`, 2.2, 'start');
+    s +=
+      rcd(xi, y, '100 мА') +
+      t(
+        xi + 5,
+        y + 5,
+        `${(ph3 ? D.kind.uzo4 : D.kind.uzoF) || 'QD1'} УЗО противопож.${ph3 ? ' 4P' : ''}`,
+        2.2,
+        'start'
+      );
     y += 10;
   }
   s += l(xi, y, xi, 66, 0.5);
   // bus
   const yb = 66;
-  s += l(xi, yb, x0 + n * colW - colW / 2 + 4, yb, 1.2) + t(xi - 2, yb - 1.5, 'L, N, PE', 2.2, 'end');
+  s +=
+    l(xi, yb, x0 + n * colW - colW / 2 + 4, yb, 1.2) +
+    t(xi - 2, yb - 1.5, ph3 ? 'L1, L2, L3, N, PE' : 'L, N, PE', 2.2, 'end');
   // groups
   G.forEach((g, i) => {
     const x = x0 + i * colW;
@@ -133161,6 +133554,7 @@ function elecSchemeSvg() {
       ['Наименование', g => g.name || ''],
       ['Аппарат', g => String(g.brk)],
       ['Кабель', g => (g.cable || '').replace('ВВГнг(А)-LS ', 'ВВГнг-LS ')],
+      ...(ph3 ? [['Фаза', g => 'L' + (GP.ph.get(g.n) || 1)]] : []),
       ['P, кВт', g => (((st.get(g.n) || {}).P || 0) / 1000).toFixed(2).replace('.', ',')],
       ['I, А', g => (((st.get(g.n) || {}).P || 0) / 220).toFixed(1).replace('.', ',')],
       ['L, м', g => (((st.get(g.n) || {}).L || 0) / 1000).toFixed(1).replace('.', ',')],
@@ -133180,7 +133574,9 @@ function elecSchemeSvg() {
   s += t(
     10,
     yt + rows.length * rh + 7,
-    `Расчётная мощность ${(Ptot / 1000).toFixed(1).replace('.', ',')} кВт, Кс 0,7 → Iр ${Ic.toFixed(1).replace('.', ',')} А; вводной аппарат C${Math.max(32, main)}.`,
+    ph3
+      ? `Расчётная мощность ${(Ptot / 1000).toFixed(1).replace('.', ',')} кВт: L1 ${(GP.load[0] / 1000).toFixed(2).replace('.', ',')}, L2 ${(GP.load[1] / 1000).toFixed(2).replace('.', ',')}, L3 ${(GP.load[2] / 1000).toFixed(2).replace('.', ',')} кВт (перекос ${Math.round(GP.skew)} %); Кс 0,7 → Iр ${Ic.toFixed(1).replace('.', ',')} А по наиболее загруженной фазе; вводной аппарат C${Math.max(32, main)} 3P+N.`
+      : `Расчётная мощность ${(Ptot / 1000).toFixed(1).replace('.', ',')} кВт, Кс 0,7 → Iр ${Ic.toFixed(1).replace('.', ',')} А; вводной аппарат C${Math.max(32, main)}.`,
     2.4,
     'start'
   );
@@ -157414,6 +157810,11 @@ const MEP_TOOLS = [
     'Стояк канализации через этажи: точка на полу, затем этажи «с … по …» или отметки (Enter — этот этаж) · СТОЯК'
   ],
   ['clamp', 'Крепление', 'Хомут на трубу: точка на трубе, шпилька до ближайшей стены или плиты'],
+  [
+    'align',
+    'Выставить',
+    'Выставить (В): два порта — программа подберёт длины труб, повороты фитингов, уклон и при необходимости угол отвода, чтобы порты сошлись; закреплённые детали не трогаются'
+  ],
   ['del', 'Удалить', 'Удалить выбранные детали (Delete)'],
   ['disc', 'Разъединить', 'Разъединить соединённый порт', true],
   ['copy', 'Копировать', 'Копировать выбранные детали', true],
@@ -157428,6 +157829,8 @@ const MEP_ICO = {
   move: '<path d="M10 2v16M2 10h16M7.5 4.5L10 2l2.5 2.5M7.5 15.5L10 18l2.5-2.5M4.5 7.5L2 10l2.5 2.5M15.5 7.5L18 10l-2.5 2.5"/>',
   copy: '<rect x="3" y="3" width="10" height="10" rx="1.5"/><path d="M7 15.5V17h10V7h-1.5"/>',
   clamp: '<circle cx="10" cy="13" r="4"/><path d="M10 9V2.5M6.5 2.5h7"/>',
+  align:
+    '<circle cx="4" cy="15.5" r="2.3"/><circle cx="16" cy="4.5" r="2.3"/><path d="M6 13.5l7.8-7.2M9.5 6.3h4.3v4.3"/>',
   dock: '<rect x="12" y="4.5" width="5.5" height="11" rx="1"/><path d="M2 10h7.5M7 7.5L9.5 10 7 12.5"/>',
   del: '<path d="M4 6h12M8 6V4h4v2M6 6l1 10.5h6L14 6"/>',
   undo: '<path d="M7.5 4.5L4 8l3.5 3.5M4 8h8.5a4 4 0 010 8H10"/>',
@@ -157725,6 +158128,8 @@ function mepmFloatHTML(Y, e, st) {
       : IB('lock', 'Закрепить деталь: ни длина соседней трубы, ни перенос, ни поворот её не сдвинут (L)')
   );
   if (!I.fix) h.push(IB('group', 'Выбрать всё соединённое'));
+  if (!I.fix && I.ports.some(q => q.state === 'free'))
+    h.push(IB('align', 'Выставить (В): свести свободный порт этой детали с другим портом'));
   h.push(IB('del', 'Удалить (Delete)'));
   return mepmHtml(h.join(''));
 }
@@ -157878,6 +158283,43 @@ function asmHTML(Y, e) {
   if (ch.length > 12) h.push(`<div class="mepm-note">… ещё ${ch.length - 12}</div>`);
   return mepmHtml(h.join(''));
 }
+/**
+ * The card of the command «Выставить» (T — the command): the step, the parts that may change, the lines «что изменится» of the plan with «Применить» /
+ * «Отмена», or the reason of a refusal with what to unlock or to add.
+ */
+function mepmAlignHTML(Y, e, T) {
+  const h = ['<div class="mepm-h">Выставить</div>'];
+  const nm = id => {
+    const pt = e ? asmPart(e, id) : null;
+    return pt ? (Y.kit.name ? Y.kit.name(e, pt) : pt.k) : id;
+  };
+  if (!T.A)
+    h.push(
+      '<div class="mepm-note">1. Щёлкните по первому порту — свободному порту сборки, который нужно подвести.</div>'
+    );
+  else {
+    h.push(mepmRow('Первый порт', esc(nm(T.A.part) + ' · ' + T.A.port)));
+    if (!T.plan && !T.err)
+      h.push(
+        '<div class="mepm-note">2. Щёлкните по второму порту — свободному порту сборки, выпуску прибора или стояку. Зелёным подсвечены детали, которые можно менять; закреплённые не трогаются.</div>'
+      );
+  }
+  if (T.err) {
+    h.push(`<div class="mepm-note bad" id="mepmAlignErr">${esc(T.err.err)}</div>`);
+    if (T.err.hint) h.push(`<div class="mepm-note warn">${esc(T.err.hint)}</div>`);
+    h.push('<div class="mepm-btns"><button data-c="alignNo">Другой второй порт</button></div>');
+  }
+  if (T.plan) {
+    h.push('<div class="mepm-sub">Что изменится</div>');
+    h.push(
+      `<div class="mepm-note warn" id="mepmAlignText">${T.plan.lines.length ? T.plan.lines.map(l => esc(l.n)).join('<br>') : esc(T.plan.text)}</div>`
+    );
+    h.push(
+      '<div class="mepm-btns"><button data-c="alignOk" class="pri" title="Применить одним шагом (Enter)">Применить</button><button data-c="alignNo" title="Отказаться (Esc)">Отмена</button></div>'
+    );
+  }
+  return mepmHtml(h.join(''));
+}
 /** Refreshes the property panel (right). */
 function mepmSideDraw() {
   const el = MEPUIS.root && MEPUIS.root.querySelector('#mepmSide');
@@ -157891,7 +158333,9 @@ function mepmSideDraw() {
   if (was) MEPUIS.asmOpen = was.open;
   if (MEPM.offer && MEPM.offer.parts && MEPM.offer.parts.length) MEPUIS.asmOpen = true;
   let top = '';
-  if (st.tool && st.tool.k === 'ins' && !MEPM.ro)
+  if (st.tool && st.tool.k === 'align' && !MEPM.ro)
+    top = '<div class="mepm-card" id="mepmAlign">' + mepmAlignHTML(Y, e, st.tool) + '</div>';
+  else if (st.tool && st.tool.k === 'ins' && !MEPM.ro)
     top = '<div class="mepm-card" id="mepmIns">' + mepmInsHTML(st.tool) + '</div>';
   else if (e && st.sel.length === 1) {
     const I = mepmPartInfo(Y, e, st.sel[0]);
@@ -158597,7 +159041,7 @@ uiHooks.v3Dbl = ev => {
   if (id && e) MEPED.select(MEPED.V.group(e, id));
   return true;
 };
-/** The keys of the mode from the whole page (capture): Esc steps the command back, then leaves the mode; B folds the palette; the keys of the editor do not reach the command line. */
+/** The keys of the mode from the whole page (capture): Esc steps the command back, then leaves the mode; B folds the palette; В (D) — «Выставить»; the keys of the editor do not reach the command line. */
 function mepmKey(ev) {
   if (!MEPM.on) return;
   const t = ev.target || {};
@@ -158642,6 +159086,12 @@ function mepmKey(ev) {
   if (/^[bBиИ]$/.test(ev.key) && !ev.altKey) {
     eat();
     mepmPalToggle();
+    return;
+  }
+  // В (D on the Latin layout) — «Выставить»: two ports brought together by the chain between them
+  if (/^[dDвВ]$/.test(ev.key) && !ev.altKey) {
+    eat();
+    mepmCmd('align');
     return;
   }
   if (!st.tool && !st.sel.length) return;
@@ -174904,6 +175354,10 @@ function xBoot() {
       mepmPartLock,
       mepmPartHold,
       mepmLenKeep,
+      /** «Выставить» (TASK-mal1): the plan for two ports, the editable chain, the application of the plan */
+      mepmAlign,
+      mepmAlignApply,
+      mepmAlignChain,
       mepmProjW,
       mepmW,
       mepmCanOpen,
@@ -247292,6 +247746,198 @@ checkRule('lcalc', {
   }
 });
 
+// ===== blocks/electrical/comb-n.js =====
+/**
+ * blocks/electrical/comb-n
+ *
+ * The blue comb bus N and the feed-in terminals of the combs (TASK-ph1, the sample of the owner `use-3pn.jpg`: «Системы 3P+N» — the
+ * white comb BS9 3/12 of the phases, the blue BS9 1/12 NA of N over it, the feed-in terminals «Feed-in 25-30 3P» on the phase comb and
+ * «Feed-in 25-15 1P» on the comb N). The library has no models of them: they are drawn by the programme (3D and the front drawing) until
+ * the owner sends models.
+ * Sizes: the pitch of the poles 17.5 mm (BS9 1/12 NA, 2CSL910011R1012 — 12 poles, length 210 mm, RS datasheet); the section 10 mm²
+ * (BS9-3/12, Onninen). The sections of the bar N, the pins and the feed-in terminals — ПРОМЕР по use-3pn.jpg (no numbers found in the
+ * makers' documents, see «База знаний Контур/10 Производители/Шина-гребёнка N и вводные клеммы Feed-in (ABB BS9, промер).md»).
+ * - the comb N lies behind and above the phase comb (over the bodies of the breakers, its top not higher than the housing of a 3P comb),
+ *   its pins just behind the housing of the phase comb (y + 3.2 from the axis of the windows) go down into the windows of the poles N; the
+ *   phase comb has no tooth there (`comb3D` skip);
+ * - a feed-in terminal sits on the comb over the first pole of a phase (the end of the wire that feeds the comb, «Ввод на гребёнку:
+ *   клемма»): the wire enters it from above.
+ */
+
+
+
+
+/**
+ * The sizes of the comb N and of the feed-in terminals, mm. ПРОМЕР по use-3pn.jpg (a picture: ±30 %), the pitch — BS9 1/12 NA.
+ * barY × barZ — the section of the bar N, pinY — the offset of its pins behind the axis of the windows, pinW × pinT — the section of a
+ * pin, pinDown — how deep a pin goes below the face of the windows; fiX × fiY ×
+ * fiZ — the body of a feed-in terminal, fiPin — its pin below the body; bot3 / bot1 — the bottom of the bar N above the face of the windows
+ * under a 3P / 1P comb: over the top of the bodies of the breakers (45 mm above the axis of the rail), the top of the bar under 3P is the
+ * top of the housing of the phase comb (the bar stays out of the cable duct above the row).
+ */
+const COMBN = {
+  pitch: 17.5,
+  poles: 12,
+  mm2: 10,
+  barY: 7,
+  barZ: 5.7,
+  pinY: 3.2,
+  pinW: 4,
+  pinT: 2,
+  pinDown: 9,
+  bot3: 8.2,
+  bot1: 6.7,
+  fiX: 12,
+  fiY: 14,
+  fiZ: 12,
+  fiPin: 12
+};
+/** Colours: the bar N (blue, like the sample), the copper of the pins, the body and the screw of a feed-in terminal. */
+const CN_COL = { bar: '#1f7fd6', pin: '#c98a4a', fi: '#ecebe6', screw: '#9aa1a9' };
+/** Top of the housing of the phase comb above the face of the windows: 3P (EKF PIN, 13.5 + 0.4) / 1P (the model, 4.3). */
+const combTop = ph => (ph === 3 ? 13.9 : 4.3);
+/** Bottom of the bar N above the face of the windows. */
+const barBot = ph => (ph === 3 ? COMBN.bot3 : COMBN.bot1);
+/**
+ * The axis of the windows under a comb (the same place `comb3D` lays the comb on): the window of the loaded model of the first breaker of
+ * the run, else the drawing of the programme (3P: y + 19 from the front, the face 37 mm above the axis of the rail; 1P: y + 45.9, 38.5).
+ * @param {string} kind kind of the first module of the run
+ * @param {number} xa start of the run (3D x)
+ * @param {number} zr axis of the rail (3D z)
+ * @param {number} yM front plane of the modules
+ * @param {1|3} ph phases of the comb
+ * @returns {{wy: number, wz: number}}
+ */
+function combWin(kind, xa, zr, yM, ph) {
+  const win = kind ? dinTerminals(kind, xa, 17.5, zr, yM) : null;
+  const t = win && win[0] ? win[0].t : null;
+  if (ph === 3) return { wy: t ? t.y : yM + 19, wz: t ? t.z : zr + 37 };
+  return { wy: t ? t.y : yM + 70 - 24.1, wz: t ? t.z : zr + 38.5 };
+}
+/**
+ * The box of the bar N over a run a…b (3D; for the clash check of the wires, `panelBoxes`).
+ * @returns {{lo: number[], hi: number[]}}
+ */
+function combNBox(a, b, wy, wz, ph) {
+  const z = wz + barBot(ph);
+  return {
+    lo: [a + 1, wy + COMBN.pinY - COMBN.pinT, z],
+    hi: [b - 1, wy + COMBN.pinY - COMBN.pinT + COMBN.barY, z + COMBN.barZ]
+  };
+}
+/**
+ * The blue comb N over a run a…b: the bar above the phase comb and a pin down into every pole N (xs — the x of the poles, 3D).
+ * @param {object} mb mesh builder
+ * @returns {number} the number of the pins
+ */
+function combN3D(mb, a, b, xs, wy, wz, ph) {
+  const B = combNBox(a, b, wy, wz, ph);
+  mb.tag('Шина-гребёнка N (синяя)');
+  mb.box(B.lo[0], B.lo[1], B.lo[2], B.hi[0], B.hi[1], B.hi[2], CN_COL.bar);
+  const y0 = wy + COMBN.pinY - COMBN.pinT / 2;
+  for (const x of xs)
+    mb.box(
+      x - COMBN.pinW / 2,
+      y0 - COMBN.pinT / 2,
+      wz - COMBN.pinDown,
+      x + COMBN.pinW / 2,
+      y0 + COMBN.pinT / 2,
+      B.lo[2],
+      CN_COL.pin
+    );
+  return xs.length;
+}
+/**
+ * The body of a feed-in terminal over the pole x (3D), in front of the axis of the windows: on the phase comb — on its housing, on the comb N —
+ * above its bar (the pin reaches back to the bar).
+ * @returns {{lo: number[], hi: number[]}}
+ */
+function feedInBox(x, wy, wz, ph, onN) {
+  const C = COMBN;
+  const zb = onN ? combNBox(x - 10, x + 10, wy, wz, ph).hi[2] + 1 : wz + combTop(ph) + 1;
+  // the body in front of the axis of the windows (over the housing of the phase comb): behind it the lanes of the cable duct run
+  const y0 = wy - C.fiY;
+  return { lo: [x - C.fiX / 2, y0, zb], hi: [x + C.fiX / 2, y0 + C.fiY, zb + C.fiZ] };
+}
+/**
+ * A feed-in terminal over the pole x (3D): on the phase comb (in front of the bar N) or on the bar N (`onN`); the body with the screw on
+ * top, the pin down into the window beside the tooth.
+ * @param {object} mb mesh builder
+ * @param {boolean} onN the terminal of the comb N
+ */
+function feedIn3D(mb, x, wy, wz, ph, onN) {
+  const C = COMBN;
+  const B = feedInBox(x, wy, wz, ph, onN),
+    zb = B.lo[2],
+    y0 = B.lo[1];
+  mb.tag(onN ? 'Клемма вводная Feed-in 1P (N)' : 'Клемма вводная Feed-in');
+  mb.box(x - C.fiX / 2, y0, zb, x + C.fiX / 2, y0 + C.fiY, zb + C.fiZ, CN_COL.fi);
+  mb.cyl(x, y0 + 3.5, zb + C.fiZ, zb + C.fiZ + 1, 2.6, CN_COL.screw, 12);
+  const yp = onN ? wy + C.pinY - C.pinT / 2 : y0 + C.fiY / 2;
+  if (onN) mb.box(x - 1.5, y0 + C.fiY - 3, zb - 1.5, x + 1.5, yp + 1.5, zb, CN_COL.pin);
+  mb.box(x - 1.5, yp - 1.5, zb - C.fiPin, x + 1.5, yp + 1.5, zb, CN_COL.pin);
+}
+/**
+ * The comb N on the front drawing: a blue strip of `h` mm with its top at y, the teeth down to the clamps of the poles N.
+ * @param {number} a start of the run (x of the drawing)
+ * @param {number} b end of the run
+ * @param {number[]} xs x of the poles N (the drawing)
+ * @param {number} y top of the strip
+ * @param {number} yt the lower end of the teeth
+ * @returns {string} SVG
+ */
+function combNSvg(a, b, xs, y, yt) {
+  let s = `<g class="pncombn"><rect x="${Number(a + 0.6)}" y="${Number(y)}" width="${Number(b - a - 1.2)}" height="3.4" rx="0.8" fill="${safeCol(CN_COL.bar)}" stroke="#0f4f8a" stroke-width="0.4"/>`;
+  for (const x of xs)
+    s += `<line x1="${Number(x)}" y1="${Number(y + 3.4)}" x2="${Number(x)}" y2="${Number(yt)}" stroke="#0f4f8a" stroke-width="0.8"/>`;
+  return (
+    s +
+    `<text x="${Number(a + 1.6)}" y="${Number(y + 2.6)}" font-size="2.6" font-weight="700" fill="#ffffff">N</text></g>`
+  );
+}
+/**
+ * A feed-in terminal on the front drawing: the body (12 mm wide) with the screw, its bottom at y.
+ * @param {number} x the pole
+ * @param {number} y bottom of the body (on the comb)
+ * @param {string} t the text (L1…L3, N)
+ * @returns {string} SVG
+ */
+function feedInSvg(x, y, t) {
+  const w = COMBN.fiX,
+    h = 9;
+  return `<g class="pnfeed"><rect x="${Number(x - w / 2)}" y="${Number(y - h)}" width="${Number(w)}" height="${Number(h)}" rx="1.2" fill="${safeCol(CN_COL.fi)}" stroke="#5d656f" stroke-width="0.5"/><circle cx="${Number(x)}" cy="${Number(y - h + 3.2)}" r="2" fill="${safeCol(CN_COL.screw)}" stroke="#4a5058" stroke-width="0.35"/><line x1="${Number(x - 1.3)}" y1="${Number(y - h + 3.2)}" x2="${Number(x + 1.3)}" y2="${Number(y - h + 3.2)}" stroke="#4a5058" stroke-width="0.4"/><text x="${Number(x)}" y="${Number(y - 0.9)}" font-size="2.4" text-anchor="middle" fill="#2b2f35">${esc(t)}</text></g>`;
+}
+/**
+ * The comb N and the feed-in terminals in the list of parts: pieces of 12 poles (BS9 1/12 NA) for the runs; terminals 3P on the 3P combs,
+ * 1P on the single-phase combs and on the combs N.
+ * @param {number[]} polesN poles of the runs that have the comb N
+ * @param {{p3: number, p1: number}} fi the feed-in terminals (0 — the wire goes to the first breaker)
+ * @returns {{key: string, name: string, q: number}[]}
+ */
+function combNSpec(polesN, fi) {
+  const out = [];
+  const n = polesN.reduce((s, p) => s + Math.ceil(p / COMBN.poles), 0);
+  if (n)
+    out.push({
+      key: 'combN',
+      name: `Шина-гребёнка N (синяя) 1P, ${COMBN.poles} полюсов, шаг 17,5 мм, ${COMBN.mm2} мм² (типа ABB BS9 1/12 NA), отрезки ${polesN.join(' + ')} полюс.`,
+      q: n
+    });
+  if (fi.p3)
+    out.push({
+      key: 'feed3',
+      name: 'Клемма вводная на шину-гребёнку 3P, до 25 мм² (типа ABB Feed-in 25-30 3P)',
+      q: fi.p3
+    });
+  if (fi.p1)
+    out.push({
+      key: 'feed1',
+      name: 'Клемма вводная на шину-гребёнку 1P, до 25 мм² (типа ABB Feed-in 25-15 1P)',
+      q: fi.p1
+    });
+  return out;
+}
+
 // ===== blocks/electrical/conduit-clips.js =====
 /**
  * blocks/electrical/conduit-clips
@@ -248655,7 +249301,7 @@ function combPhases(ks, choice) {
  * of the housing (15.5 × 13.5 mm).
  * @returns {number} the number of poles
  */
-function comb3pD(mb, xa, n, wy, wz) {
+function comb3pD(mb, xa, n, wy, wz, skip = []) {
   const rec = dinModelOf('comb3');
   const m = rec ? libModel(rec.id) : null;
   if (!m) {
@@ -248675,6 +249321,7 @@ function comb3pD(mb, xa, n, wy, wz) {
   for (let i = 1; i < n - 1; i++) put('mid', (x, y, z) => [at(x, i, m0), wy + y, z0 + z]);
   put('tail', (x, y, z) => [at(x, n - 1, t0), wy + y, z0 + z]);
   for (let i = 0; i < n; i++) {
+    if (skip.includes(i)) continue;
     const id = 'tooth' + ((i % 3) + 1),
       xc = C.teeth[id];
     put(id, (x, y, z) => [xa + 17.5 * (i + 0.5) + (x - xc), wy + y, z0 + z]);
@@ -248720,14 +249367,15 @@ function comb3Spec(pieces) {
  * kind of its first module: the window gives the depth y and the face z; without a loaded model of the breaker — the common values
  * 45.9 and 38.5 mm); the bar lies on the face. Until the model is loaded a plain bar stands in its place.
  * @param {number} [ph] phases of the comb: 1 (default) or 3 (`combPhases`)
+ * @param {number[]} [skip] poles (modules from the start of the run) without a tooth: the poles N under the blue comb N (TASK-ph1)
  */
-function comb3D(mb, xa, xb, zr, yM, kind, ph = 1) {
+function comb3D(mb, xa, xb, zr, yM, kind, ph = 1, skip = []) {
   const n = Math.max(2, Math.round((xb - xa) / 17.5));
   const win = kind ? dinTerminals(kind, xa, 17.5, zr, yM) : null;
   // the 3P comb over a breaker drawn by the programme (no model): the window of the drawing — y 15.5…22.5 from the front, the shoulder
   // face 37 mm above the axis of the rail (module3D)
   if (ph === 3)
-    return void comb3pD(mb, xa, n, win && win[0] ? win[0].t.y : yM + 19, win && win[0] ? win[0].t.z : zr + 37);
+    return void comb3pD(mb, xa, n, win && win[0] ? win[0].t.y : yM + 19, win && win[0] ? win[0].t.z : zr + 37, skip);
   const wy = win && win[0] ? win[0].t.y : yM + DIN_D - 24.1,
     wz = win && win[0] ? win[0].t.z : zr + 38.5;
   const rec = combModelOf();
@@ -248743,7 +249391,8 @@ function comb3D(mb, xa, xb, zr, yM, kind, ph = 1) {
   put('head', (x, y, z) => [at(x, 0, 0), wy + y, wz + 0.4 + z]);
   for (let i = 1; i < n - 1; i++) put('mid', (x, y, z) => [at(x, i, 90), wy + y, wz + 0.4 + z]);
   put('tail', (x, y, z) => [at(x, n - 1, 198), wy + y, wz + 0.4 + z]);
-  for (let i = 0; i < n; i++) put('tooth', (x, y, z) => [xa + 17.5 * (i + 0.5) + (x - 207), wy + y, wz + 0.4 + z]);
+  for (let i = 0; i < n; i++)
+    if (!skip.includes(i)) put('tooth', (x, y, z) => [xa + 17.5 * (i + 0.5) + (x - 207), wy + y, wz + 0.4 + z]);
 }
 /** The cable duct between rows: the channel with fingers (on the back plate). */
 function duct3D(mb, xa, xb, zc, yB) {
@@ -249620,7 +250269,8 @@ function segKeys(segs) {
  * («4», «N4», «PE4», «L1», «MC1»).
  * - the wires and their ends are those of the panel (`panelWires`, `routeCtx`: the terminals, the loops of the upright bars), only the
  *   drawing lays them out: the 3D routes (`wireRoute2D`, `wirePaths3D`) and the clash check are not touched;
- * - colours by the phase: L1 yellow, L2 black, L3 red, N blue, PE yellow with green dashes, the other (control) wires brown; the width of
+ * - colours by the phase (one table with the 3D, `PANEL_CORE`): L1 yellow, L2 black, L3 red, N blue, PE yellow with green dashes, the other
+ *   (control) wires brown; the phase of a wire L — of its group or the pole of a three-phase device (`panelWires`, TASK-ph1); the width of
  *   the line by the section of the wire (`wireSection` → `wireDia`);
  * - the lanes: in a gutter the wires that come from the row above take the upper lanes, then the ones that come from above and go to
  *   a side channel, the ones that join the two rows, the ones from below to a channel, the ones from below (so the drops of the wires
@@ -249635,16 +250285,6 @@ function segKeys(segs) {
 
 
 
-/** Colours of the wires on the drawing: the phases L1 / L2 / L3, N, PE (yellow with green dashes), the other wires (control). */
-const PF_COL = {
-  L1: '#f2b705',
-  L2: '#1d1d1f',
-  L3: '#e02020',
-  N: '#1f6fd1',
-  PE: '#f2cf3a',
-  PEg: '#2e9e44',
-  X: '#8b5a2b'
-};
 /** Colours of the digits of the marker sleeves (the colour code of IEC 60062: 0 black … 9 white). */
 const PF_DIGIT = [
   '#1d1d1f',
@@ -249664,9 +250304,25 @@ const PF_CELL = 4;
 const PF_COMB = 5;
 /** Clear gap between the neighbour lanes of a bundle, mm (the bundle is tight: a lane is its thickest wire and this gap). */
 const PF_GAP = 0.5;
-/** Kinds of devices whose first three poles are the phases L1, L2, L3. */
-const PF_3PH = /^(mcb3|mcb4|uzo4|cont4|surge4)$/;
-
+/** Room for the strip of the comb N above the phase comb strip, mm of the drawing (TASK-ph1). */
+const PF_COMBN = 4.6;
+/** Room for a feed-in terminal on a comb, mm of the drawing. */
+const PF_FEED = 10;
+/**
+ * The room above the axis of every row of the drawing for the modules and what stands on them: 45 (half a module) + the comb strip
+ * (`PF_COMB`), + the strip of the comb N when a run of the row has it, + a feed-in terminal when the row has one.
+ * @param {object} L panelLayout()
+ * @returns {number[]} mm per row
+ */
+function pfTop(L) {
+  const runs = panelCombRuns(L),
+    fi = feedInPoints(L);
+  return L.rowsL.map((_, ri) => {
+    const hasN = runs.some(c => c.ri === ri && c.nx.length);
+    const f = fi.filter(q => q.row === ri);
+    return 45 + PF_COMB + (hasN ? PF_COMBN : 0) + (f.length ? PF_FEED + (f.some(q => q.onN) ? PF_COMBN : 0) : 0);
+  });
+}
 /**
  * Width of the line of a wire on the drawing by its section, mm: half the outer diameter (`wireDia`), 1.2…2.6.
  * @param {number} mm2 section of the wire
@@ -249676,22 +250332,13 @@ function pfSw(mm2) {
   return Math.max(1.2, Math.min(2.6, wireDia(mm2) / 2));
 }
 /**
- * The phase of a wire L: 1…3 — the pole of a three-phase device that one of its ends sits on (poles 1–3 → L1–L3), else 1 (a
- * single-phase panel feeds every line from L1); 0 for N, PE and the other wires.
- * @param {{a: *, b: *, c: string}} w wire of the panel
- * @param {Map} T terminals (`panelTerms`)
+ * The phase of a wire L: `w.ph` (`panelWires` gives every wire L its phase: the pole of a three-phase device, the phase of the group —
+ * TASK-ph1), 1 when not known; 0 for N, PE and the other wires.
+ * @param {{c: string, ph?: number}} w wire of the panel
  * @returns {number}
  */
-function pfPhase(w, T) {
-  if (w.c !== 'L') return 0;
-  for (const e of [w.a, w.b]) {
-    if (typeof e !== 'string') continue;
-    const t = T.get(e);
-    if (!t || t.bus || !t.m) continue;
-    const p = +e.split('|')[1];
-    if (PF_3PH.test(t.m.k) && p < 3) return p + 1;
-  }
-  return 1;
+function pfPhase(w) {
+  return w.c !== 'L' ? 0 : w.ph >= 1 && w.ph <= 3 ? w.ph : 1;
 }
 /**
  * The marking of a wire (the same on both ends): the outgoing line of a group — «4», «N4», «PE4»; the other wires — the phase
@@ -249714,13 +250361,12 @@ function pfMark(w, ph, xn) {
 function pfCells(mark) {
   return (String(mark).match(/[A-Za-zА-Яа-я]+|\d/g) || []).map(t => ({ t, d: /\d/.test(t) }));
 }
-/** The style of a wire: colour, width, dash (PE). */
+/** The style of a wire: colour, width, dash (PE) — from the one table of the cores of the panel (`PANEL_CORE`, the same in 3D). */
 function pfStyle(w, ph, mm2) {
   const sw = pfSw(mm2);
-  if (w.c === 'N') return { col: PF_COL.N, sw };
-  if (w.c === 'PE') return { col: PF_COL.PE, sw, dash: PF_COL.PEg };
-  if (w.c === 'L') return { col: PF_COL['L' + (ph || 1)], sw };
-  return { col: PF_COL.X, sw };
+  const k = panelCoreOf({ c: w.c, ph }),
+    C = PANEL_CORE[k];
+  return k === 'PE' ? { col: C.col, sw, dash: C.alt } : { col: C.col, sw };
 }
 const PF_CLS = { aa: 0, as: 1, sa: 1, ab: 2, ba: 2, bs: 3, sb: 3, bb: 4 };
 /**
@@ -249739,9 +250385,11 @@ function pfPlan(L = panelLayout()) {
     loops = ctx.loops;
   const R = L.rowsL,
     n = R.length;
+  // the room above the modules of a row: the comb strip, the strip of the comb N and the feed-in terminals (TASK-ph1, `pfTop`)
+  const top = pfTop(L);
   // how far a row reaches up / down from its axis: the modules, the comb strip, the upright bars
-  const reach = R.map(Rw => {
-    let up = 45 + PF_COMB,
+  const reach = R.map((Rw, ri) => {
+    let up = top[ri],
       dn = 45;
     for (const it of Rw.items)
       if (/bus$/.test(it.m.k)) {
@@ -249756,7 +250404,7 @@ function pfPlan(L = panelLayout()) {
   // styles, markings
   let xn = 0;
   const info = W.map(w => {
-    const ph = pfPhase(w, T),
+    const ph = pfPhase(w),
       st = pfStyle(w, ph, wireSection(w, T)),
       mark = pfMark(w, ph, w.c === 'X' ? ++xn : 0);
     return { ...st, ph, mark, cells: pfCells(mark) };
@@ -249889,7 +250537,7 @@ function pfPlan(L = panelLayout()) {
           [t.x, t.y, row],
           [xc, t.y, row]
         ],
-        tag: [xc, up ? Ry - reach[row].up + PF_COMB - 1 : Ry + reach[row].dn + 1, row, 0, up ? -1 : 1],
+        tag: [xc, up ? Ry - reach[row].up + top[row] - 45 - 1 : Ry + reach[row].dn + 1, row, 0, up ? -1 : 1],
         key: e
       };
     }
@@ -249898,7 +250546,7 @@ function pfPlan(L = panelLayout()) {
       k = shareUsed.get(e) || 0;
     shareUsed.set(e, k + 1);
     const x = t.x + (ns > 1 ? (k - (ns - 1) / 2) * P : 0);
-    const edge = t.bus ? 10 : up ? 45 + PF_COMB : 46.2;
+    const edge = t.bus ? 10 : up ? top[row] : 46.2;
     return {
       gi: up ? row : row + 1,
       att: up ? 'b' : 'a',
@@ -250175,6 +250823,7 @@ function pfPlan(L = panelLayout()) {
     Wd,
     Hd,
     rowY: R.map((Rw, r) => Rw.y + shift[r]),
+    top,
     P,
     tag: TAG,
     map,
@@ -250274,13 +250923,14 @@ function pfWiresSvg(plan, sel) {
  * - automatic wiring: input → the input device → the next devices of the input chain (a surge arrester in parallel) →
  *   the RCDs and the breakers (a run of breakers is fed once, the comb bus does the rest) → the outgoing lines: L from
  *   the breaker, N from the bus (or from the 2nd pole of a 2-pole device), PE from the PE bus;
- * - wires drawn by hand: from a terminal to a terminal, the colour of the core chosen (L, N, PE, other);
+ * - wires drawn by hand: from a terminal to a terminal, the colour of the core chosen (L1, L2, L3, N, PE, control);
  * - routing: from the terminal into the gutter / cable duct next to the row, along it, across the side gutter to another
  *   row, into the terminal; parallel wires take lanes.
  * - an upright bus bar (ШНИ, TDM): the wires of its screws are loops in the front view — out of the lug sideways (the lug lies along the row,
  *   `ringLug3D` horiz), past the end of the bar, along the bar to the gutter and into it; the loops are nested by the order of the screws
  *   (`busLoops`), so they cross neither each other nor the bar; `panelWireClash` checks the result in 3D.
- * Colours (3D): L — brown, N — blue, PE — yellow-green, other — black; the front drawing (wires by phase, bundles, marker sleeves) — panel-front.js.
+ * Colours — one table with the front drawing (`PANEL_CORE`): L1 yellow, L2 black, L3 red, N blue, PE yellow with green bands, control brown;
+ * the phase of a wire L — `ph` (`panelWires`); the front drawing (bundles, marker sleeves) — panel-front.js.
  */
 
 
@@ -250289,13 +250939,31 @@ function pfWiresSvg(plan, sel) {
 
 
 
-const PWCOL = { L: '#7a4a24', N: '#2b62c4', PE: '#b4c430', X: '#1e1f22' };
-const PWNAME = {
-  L: 'L — фаза (коричневый)',
-  N: 'N — ноль (синий)',
-  PE: 'PE — земля (жёлто-зелёный)',
-  X: 'прочее (чёрный)'
+
+/**
+ * The colours of the cores of the panel — one table for the front drawing (panel-front.js) and the 3D (`wires3D`), owner 2026-12-20
+ * («цвет так же»): L1 yellow, L2 black, L3 red, N blue, PE yellow with green (the drawing — dashes, the 3D — bands), the control wires
+ * brown. `n` — the name in the choice of the core of a wire drawn by hand.
+ */
+const PANEL_CORE = {
+  L1: { col: '#f2b705', n: 'L1 — фаза (жёлтый)' },
+  L2: { col: '#1d1d1f', n: 'L2 — фаза (чёрный)' },
+  L3: { col: '#e02020', n: 'L3 — фаза (красный)' },
+  N: { col: '#1f6fd1', n: 'N — ноль (синий)' },
+  PE: { col: '#f2cf3a', alt: '#2e9e44', n: 'PE — земля (жёлто-зелёный)' },
+  X: { col: '#8b5a2b', n: 'управление (коричневый)' }
 };
+/** The choice of the core of a wire drawn by hand (key → name): the phases L1…L3, N, PE, control. */
+const PWNAME = Object.fromEntries(Object.entries(PANEL_CORE).map(([k, v]) => [k, v.n]));
+/**
+ * The core of a wire of the panel for the colour table: L with its phase (`w.ph`, 1 when not known) → 'L1'…'L3', N, PE, the rest 'X'.
+ * @param {{c: string, ph?: number}} w wire of the panel (`panelWires`)
+ * @returns {'L1'|'L2'|'L3'|'N'|'PE'|'X'}
+ */
+function panelCoreOf(w) {
+  if (w.c === 'L') return /** @type {*} */ ('L' + (w.ph >= 1 && w.ph <= 3 ? w.ph : 1));
+  return w.c === 'N' || w.c === 'PE' ? w.c : 'X';
+}
 const PW_MODW = 17.5;
 /**
  * Outer diameter of a single-core wire with insulation by the section, mm. Assumption (the programme has no table of the makers): the
@@ -250395,7 +251063,15 @@ function panelTerms(L = panelLayout()) {
   });
   return T;
 }
-/** Automatic wiring: [{a, b, c}] — keys of terminals, or {exit|input: {x}} for the outgoing lines and the input. */
+/** Kinds of devices whose first three poles are the phases L1, L2, L3 (the last pole of the 4-pole ones is N). */
+const PH3_K = /^(mcb3|mcb4|uzo4|cont4|surge4|meter3)$/;
+/**
+ * Automatic wiring: [{a, b, c, ph?, g?, fi?}] — keys of terminals, or {exit|input: {x}} for the outgoing lines and the input. ph — the phase
+ * of a wire L (1…3, TASK-ph1): a three-phase input brings L1, L2, L3 to the poles 1–3 of the main breaker 3P+N, the input chain keeps the
+ * poles, every breaker of a group is fed from the pole of its phase (`panelModPhases`); a run under a comb is fed once per phase (a 3P comb —
+ * one wire per phase, to the first breaker of the phase), the blue comb N of a run — one N wire to the first pole N. fi — the wire feeds a
+ * comb (the end on the comb takes the feed-in terminal when «Ввод на гребёнку: клемма»).
+ */
 function autoWires(L = panelLayout()) {
   const P_ = S.x.panel,
     mods = P_.mods || [];
@@ -250403,40 +251079,61 @@ function autoWires(L = panelLayout()) {
   const T = panelTerms(L);
   const has = k => T.has(k);
   // g — the group of an outgoing line (the marking of the wire on the drawing, panel-front.js)
-  const W_ = (a, b, c, g) => {
-    if ((typeof a !== 'string' || has(a)) && (typeof b !== 'string' || has(b)))
-      out.push(g == null ? { a, b, c, auto: true } : { a, b, c, auto: true, g });
+  const W_ = (a, b, c, g, ex) => {
+    if ((typeof a !== 'string' || has(a)) && (typeof b !== 'string' || has(b))) {
+      const w = g == null ? { a, b, c, auto: true } : { a, b, c, auto: true, g };
+      out.push(ex ? Object.assign(w, ex) : w);
+    }
   };
   const busFree = { nbus: [], pebus: [] };
   for (const [k, t] of T) if (t.bus) busFree[t.bus].push(k);
   const bus = kind => busFree[kind].shift() || null;
   const poles = m => modPoles(m.k, modW(m));
+  const is3 = m => PH3_K.test(m.k);
   // the input chain
   const heads = [];
   for (const m of mods) {
-    if (HEAD.test(m.k) || /^surge/.test(m.k)) heads.push(m);
+    if (HEAD.test(m.k) || /^surge/.test(m.k) || m.head) heads.push(m);
     else if (heads.length) break;
   }
   const main = heads.find(m => !/^surge/.test(m.k)) || mods.find(m => PW_BRK.test(m.k));
   if (!main) return out;
   const inX = L.x0 + 20;
-  W_({ input: { x: inX } }, `${main.id}|0|t`, 'L');
-  if (poles(main) > 1) W_({ input: { x: inX + 6 } }, `${main.id}|${poles(main) - 1}|t`, 'N');
+  if (is3(main) && poles(main) >= 3) {
+    for (let p = 0; p < 3; p++) W_({ input: { x: inX + p * 6 } }, `${main.id}|${p}|t`, 'L', null, { ph: p + 1 });
+    if (poles(main) > 3) W_({ input: { x: inX + 18 } }, `${main.id}|${poles(main) - 1}|t`, 'N');
+  } else {
+    W_({ input: { x: inX } }, `${main.id}|0|t`, 'L', null, { ph: 1 });
+    if (poles(main) > 1) W_({ input: { x: inX + 6 } }, `${main.id}|${poles(main) - 1}|t`, 'N');
+  }
   const pe0 = bus('pebus');
-  if (pe0) W_({ input: { x: inX + 12 } }, pe0, 'PE');
+  if (pe0) W_({ input: { x: inX + (is3(main) ? 24 : 12) } }, pe0, 'PE');
   let F = main;
   for (const m of heads) {
     if (m === main) continue;
     const n = Math.min(poles(F), poles(m));
-    for (let p = 0; p < n; p++)
-      W_(`${F.id}|${p === n - 1 && n > 1 ? poles(F) - 1 : p}|b`, `${m.id}|${p}|t`, p === n - 1 && n > 1 ? 'N' : 'L');
+    for (let p = 0; p < n; p++) {
+      const isN = p === n - 1 && n > 1;
+      W_(
+        `${F.id}|${isN ? poles(F) - 1 : p}|b`,
+        `${m.id}|${p}|t`,
+        isN ? 'N' : 'L',
+        null,
+        isN ? null : { ph: is3(F) && is3(m) ? p + 1 : 1 }
+      );
+    }
     if (!/^surge/.test(m.k)) F = m;
   }
   const fN = poles(F) > 1 ? `${F.id}|${poles(F) - 1}|b` : null;
+  // the pole of the feeder for a phase: a three-phase feeder — poles 1–3, a single-phase one — its first pole
+  const fL = ph => `${F.id}|${is3(F) && poles(F) >= 3 ? ph - 1 : 0}|b`;
+  const mph = panelModPhases(L);
+  const phOf = m => mph.get(m.id) || 1;
   // RCDs from the feeder; their N to the N bus
   const rcds = mods.filter(m => /^uzo/.test(m.k) && m.k !== 'uzoF' && !heads.includes(m));
   for (const r of rcds) {
-    W_(`${F.id}|0|b`, `${r.id}|0|t`, 'L');
+    if (is3(r) && is3(F)) for (let p = 0; p < 3; p++) W_(fL(p + 1), `${r.id}|${p}|t`, 'L', null, { ph: p + 1 });
+    else W_(fL(phOf(r)), `${r.id}|0|t`, 'L', null, { ph: phOf(r) });
     if (fN) W_(fN, `${r.id}|${poles(r) - 1}|t`, 'N');
     const nb = bus('nbus');
     if (nb) W_(`${r.id}|${poles(r) - 1}|b`, nb, 'N');
@@ -250445,27 +251142,33 @@ function autoWires(L = panelLayout()) {
     const nb = bus('nbus');
     if (nb) W_(fN, nb, 'N');
   }
-  // breakers: a run of neighbours with the same source is fed once (the comb bus feeds the rest)
+  // breakers: a run under one comb with the same source is fed once per phase (the comb feeds the rest), the comb N — once
   const srcOf = m => rcds.find(r => (r.g || []).some(g => (m.g || []).includes(g))) || F;
-  let prev = null;
-  const at = new Map();
-  L.rowsL.forEach((R, ri) => R.items.forEach(it => at.set(it.m, { ri, x: it.x, w: it.w })));
+  const runOf = new Map();
+  panelCombRuns(L).forEach((c, i) => c.ids.forEach(id => runOf.set(id, { i, c })));
+  const fed = new Set();
   for (const m of mods) {
     if (!PW_BRK.test(m.k) || m === main || heads.includes(m)) continue;
     const S_ = srcOf(m);
-    const p = at.get(m),
-      q = prev && at.get(prev.m);
-    const combed = prev && prev.src === S_ && q && p && q.ri === p.ri && q.x + q.w === p.x;
-    if (!combed) W_(`${S_.id}|0|b`, `${m.id}|0|t`, 'L');
-    if (poles(m) > 1 && m.k !== 'mcb2' && m.k !== 'mcb3')
-      W_(`${S_.id}|${poles(S_) - 1}|b`, `${m.id}|${poles(m) - 1}|t`, 'N');
-    prev = { m, src: S_ };
+    const ph = phOf(m);
+    const run = runOf.get(m.id);
+    // the source pole of the phase: the feeder by the phase, an RCD — its first pole (its phase)
+    const sL = S_ === F ? fL(ph) : `${S_.id}|0|b`;
+    const kL = run ? `${run.i}|${S_.id}|L${run.c.ph === 3 ? ph : ''}` : null;
+    if (!kL || !fed.has(kL)) W_(sL, `${m.id}|0|t`, 'L', null, run ? { ph, fi: true } : { ph });
+    if (kL) fed.add(kL);
+    if (poles(m) > 1 && m.k !== 'mcb2' && m.k !== 'mcb3') {
+      const sN = `${S_.id}|${poles(S_) - 1}|b`;
+      const kN = run && run.c.nx.length ? `${run.i}|${S_.id}|N` : null;
+      if (!kN || !fed.has(kN)) W_(sN, `${m.id}|${poles(m) - 1}|t`, 'N', null, kN ? { fi: true } : null);
+      if (kN) fed.add(kN);
+    }
     // the outgoing line of the group
     if ((m.g || []).length) {
-      const t = at.get(m);
-      const ex = L.x0 + (t ? t.x * PW_MODW + 8 : 0);
+      const at = L.rowsL.flatMap(R => R.items).find(it => it.m === m);
+      const ex = L.x0 + (at ? at.x * PW_MODW + 8 : 0);
       const gn = m.g[0];
-      W_(`${m.id}|0|b`, { exit: { x: ex } }, 'L', gn);
+      W_(`${m.id}|0|b`, { exit: { x: ex } }, 'L', gn, { ph });
       if (poles(m) > 1) W_(`${m.id}|${poles(m) - 1}|b`, { exit: { x: ex + 4 } }, 'N', gn);
       else {
         const nb = bus('nbus');
@@ -250477,11 +251180,65 @@ function autoWires(L = panelLayout()) {
   }
   return out;
 }
-/** All wires: the automatic ones (unless switched off) and the ones drawn by hand. */
+/**
+ * The phase of a wire L that does not carry one (a wire drawn by hand, old 'L'): a pole 1–3 of a three-phase device at one of its ends,
+ * else the phase of the device of the group at an end (`panelModPhases`), else 1.
+ * @param {{a: *, b: *}} w wire
+ * @param {Map} T terminals (`panelTerms`)
+ * @param {Map<string, number>} mph phases of the devices
+ * @returns {1|2|3}
+ */
+function wirePhase(w, T, mph) {
+  let alt = 0;
+  for (const e of [w.a, w.b]) {
+    if (typeof e !== 'string') continue;
+    const t = T.get(e);
+    if (!t || t.bus || !t.m) continue;
+    const p = +e.split('|')[1];
+    if (PH3_K.test(t.m.k) && p < 3) return /** @type {1|2|3} */ (p + 1);
+    if (!alt && mph.has(t.m.id)) alt = mph.get(t.m.id);
+  }
+  return /** @type {1|2|3} */ (alt || 1);
+}
+/**
+ * All wires: the automatic ones (unless switched off) and the ones drawn by hand. A wire drawn by hand with the core 'L1'…'L3' is the wire
+ * L of that phase; every wire L gets its phase `ph` (`wirePhase` when it has none) — the colour of the drawing and the 3D (`PANEL_CORE`).
+ */
 function panelWires(L = panelLayout()) {
   const P_ = S.x.panel;
-  const man = (P_.wires || []).map((w, i) => ({ ...w, man: i }));
-  return (P_.autoW === false ? [] : nestBusScrews(L, autoWires(L))).concat(man);
+  const man = (P_.wires || []).map((w, i) => {
+    const m = /^L([123])$/.exec(w.c || '');
+    return m ? { ...w, c: 'L', ph: +m[1], man: i } : { ...w, man: i };
+  });
+  const all = (P_.autoW === false ? [] : nestBusScrews(L, autoWires(L))).concat(man);
+  if (all.some(w => w.c === 'L' && !w.ph)) {
+    const T = panelTerms(L),
+      mph = panelModPhases(L);
+    for (const w of all) if (w.c === 'L' && !w.ph) w.ph = wirePhase(w, T, mph);
+  }
+  return all;
+}
+/**
+ * The feed-in terminals of the combs (TASK-ph1, «Ввод на гребёнку: клемма» — `S.x.panel.feedIn === 'clamp'`): the end on a comb of every
+ * wire that feeds it (`fi` of `autoWires`) — L on the phase comb (3P: a terminal per phase), N on the comb N. Empty with the choice «провод».
+ * @param {object} [L] panelLayout()
+ * @returns {{key: string, x: number, y: number, row: number, c: string, ph: number, comb: 1|3, onN: boolean, run: object}[]} x, y — the clamp
+ *   (2D, mm of the panel)
+ */
+function feedInPoints(L = panelLayout()) {
+  if (S.x.panel.feedIn !== 'clamp') return [];
+  const T = panelTerms(L),
+    runs = panelCombRuns(L),
+    out = [];
+  for (const w of panelWires(L)) {
+    if (!w.fi || w.man != null || typeof w.b !== 'string') continue;
+    const t = T.get(w.b);
+    if (!t || !t.m) continue;
+    const run = runs.find(c => c.ids.includes(t.m.id));
+    if (!run) continue;
+    out.push({ key: w.b, x: t.x, y: t.y, row: t.row, c: w.c, ph: w.ph || 0, comb: run.ph, onN: w.c === 'N', run });
+  }
+  return out;
 }
 /**
  * Where the far end of a wire is: { gi (the gutter of its side), x (mm, 2D), toward (true: the wire goes from the gutter on to a clamp, towards
@@ -251089,13 +251846,56 @@ function wirePaths3D(L, z0, yM, yB, nominal = false) {
   const placed = W_.map((w, i) => build(w, i)).filter(Boolean);
   return { paths: placed, lugs: placed.flatMap(p => p.lugs), boxes, inChannel };
 }
+/** Length of a green band of the wire PE in 3D and of the yellow gap after it, mm. */
+const PE_BAND = 12;
+/**
+ * The pieces of a polyline for the bands of a wire PE: from the start, a piece of `step` mm every 2 · `step` mm (along the path).
+ * @param {number[][]} R the axis of the wire
+ * @param {number} step length of a band, mm
+ * @returns {number[][][]} the pieces (polylines)
+ */
+function pathBands(R, step) {
+  const out = [];
+  let s = 0,
+    cur = null;
+  const on = t => Math.floor(t / step) % 2 === 0;
+  for (let i = 0; i + 1 < R.length; i++) {
+    const a = R[i],
+      b = R[i + 1],
+      L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    if (L < 1e-9) continue;
+    const at = t => {
+      const k = (t - s) / L;
+      return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+    };
+    let t = s;
+    while (t < s + L - 1e-9) {
+      const nx = Math.min(s + L, (Math.floor(t / step) + 1) * step);
+      if (on(t)) {
+        if (!cur) out.push((cur = [at(t)]));
+        cur.push(at(nx));
+      } else cur = null;
+      t = nx;
+    }
+    s += L;
+  }
+  return out.filter(q => q.length > 1);
+}
 /** The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends. */
 function wires3D(mb, L, z0, yM, yB) {
   const H = L.H;
   const { paths, lugs } = wirePaths3D(L, z0, yM, yB);
   for (const { w, R, pts, ta, tb, r } of paths) {
-    mb.tag(`Провод ${w.c || ''}${w.man != null ? ' (свой)' : ''}`);
-    mb.sweep(R, r, PWCOL[w.c] || PWCOL.X, 8);
+    const core = panelCoreOf(w),
+      C = PANEL_CORE[core];
+    mb.tag(`Провод ${core}${w.man != null ? ' (свой)' : ''}`);
+    mb.sweep(R, r, C.col, 8);
+    // PE: green bands over the yellow (the drawing — green dashes), near the camera only
+    if (C.alt) {
+      mb.lod('n');
+      for (const q of pathBands(R, PE_BAND)) mb.sweep(q, r * 1.08, C.alt, 8);
+      mb.lod('');
+    }
     // the outgoing / incoming cable sheath through the gland
     if ((!ta || !tb) && w.c === 'L') {
       // the sheath of the cable through the gland (one per line, round its cores)
@@ -251223,42 +252023,45 @@ function panelBoxes(L, yM, z0 = 0) {
     H = L.H,
     mods = S.x.panel.mods || [];
   const boxes = [];
-  const combCh = S.x.panel.comb || {};
+  // the combs: the common place of the teeth (the checks do not depend on the loaded models); the 3P comb — its housing 15.5 × 13.5 mm
+  // in front of the pins (din-modules.js comb3pD); the comb N — its bar above the phase comb (comb-n.js combNBox)
+  for (const c of panelCombRuns(L)) {
+    const zr = z0 + H - L.rowsL[c.ri].y;
+    const a = L.x0 - W / 2 + c.x * PW_MODW,
+      b = a + c.w * PW_MODW;
+    const wy = yM + 70 - 24.1,
+      wz = zr + 38.5;
+    const p3 = c.ph === 3;
+    boxes.push({
+      kind: 'comb',
+      n: p3 ? 'шина-гребёнка 3P' : 'шина-гребёнка',
+      lo: p3 ? [a + 1, wy - 13.5, wz] : [a + 1, wy - 7.1, wz],
+      hi: p3 ? [b - 1, wy + 2, wz + 13.9] : [b - 1, wy + 7.1, wz + 4.3],
+      mods: c.ids
+    });
+    if (c.nx.length) {
+      const nb = combNBox(a, b, wy, wz, c.ph);
+      boxes.push({ kind: 'comb', n: 'шина-гребёнка N', lo: nb.lo, hi: nb.hi, mods: c.ids });
+    }
+  }
+  // the feed-in terminals on the combs (comb-n.js feedInBox; the nominal places — the checks do not depend on the loaded models)
+  for (const f of feedInPoints(L)) {
+    const zr = z0 + H - L.rowsL[f.row].y;
+    const b = feedInBox(f.x - W / 2, yM + 70 - 24.1, zr + 38.5, f.comb, f.onN);
+    boxes.push({
+      kind: 'comb',
+      n: f.onN ? 'клемма вводная N' : 'клемма вводная',
+      lo: b.lo,
+      hi: b.hi,
+      mods: [f.key.split('|')[0]]
+    });
+  }
   L.rowsL.forEach((R, ri) => {
     const zr = z0 + H - R.y;
-    let run = null;
-    const flush = () => {
-      if (run && run.n > 1) {
-        // the common place of the teeth (the checks do not depend on the loaded models); the 3P comb — its housing 15.5 × 13.5 mm
-        // in front of the pins (din-modules.js comb3pD)
-        const wy = yM + 70 - 24.1,
-          wz = zr + 38.5;
-        const p3 = combPhases(run.ks, combCh[ri]) === 3;
-        boxes.push({
-          kind: 'comb',
-          n: p3 ? 'шина-гребёнка 3P' : 'шина-гребёнка',
-          lo: p3 ? [run.a + 1, wy - 13.5, wz] : [run.a + 1, wy - 7.1, wz],
-          hi: p3 ? [run.b - 1, wy + 2, wz + 13.9] : [run.b - 1, wy + 7.1, wz + 4.3],
-          mods: run.ids
-        });
-      }
-      run = null;
-    };
     for (const it of R.items) {
       const m = it.m,
         X0 = L.x0 - W / 2 + it.x * PW_MODW,
         w = it.w * PW_MODW;
-      if (/^(mcb|rcbo)/.test(m.k)) {
-        if (run && Math.abs(run.b - X0) < 0.5) {
-          run.b = X0 + w;
-          run.n++;
-          run.ids.push(m.id);
-          run.ks.push(m.k);
-        } else {
-          flush();
-          run = { a: X0, b: X0 + w, n: 1, k: m.k, ids: [m.id], ks: [m.k] };
-        }
-      } else flush();
       if (m.k === 'blank') continue;
       if (m.k === 'nbus' || m.k === 'pebus') {
         const rec = busPick(m.k, mods);
@@ -251292,7 +252095,6 @@ function panelBoxes(L, yM, z0 = 0) {
         hi: [X0 + w - 0.15, yM + 70, zr + 32]
       });
     }
-    flush();
   });
   return boxes;
 }
@@ -252859,6 +253661,7 @@ defineTools({
 
 
 
+
 /**
  * Length of a cable to buy, mm: along the real route with the drops to the devices plus the reserve at both ends (the
  * only figure for the cable in the specification); a cable that cannot be routed — by its own polyline.
@@ -252979,6 +253782,17 @@ specSection('panel', {
           r.q = c3.caps;
         });
       }
+      // the blue comb N and the feed-in terminals of the combs (comb-n.js combNSpec, TASK-ph1)
+      const fi = feedInPoints();
+      for (const r of combNSpec(
+        panelCombRuns()
+          .filter(c => c.nx.length)
+          .map(c => c.poles),
+        { p3: fi.filter(f => !f.onN && f.comb === 3).length, p1: fi.filter(f => f.onN || f.comb !== 3).length }
+      ))
+        put(S_, r.key, { name: r.name, u: 'шт' }, q => {
+          q.q = r.q;
+        });
       lugsSpec(put, S_, panelLugs());
     }
   }
@@ -277479,6 +278293,881 @@ function svgToCad(cad, svgText, opt = {}) {
   return cad;
 }
 
+// ===== blocks/mep/mepm-align.js =====
+/**
+ * blocks/mep/mepm-align
+ *
+ * «Выставить» of the MEP mode (TASK-mal1): two ports are brought together by the parts that are already there — the program sets the lengths of the
+ * pipes, the turns of the fittings about the axes of their joined ports, the slope of the horizontal pipes and, when that is not enough, takes an elbow
+ * of another angle of the series or puts an elbow at the free port. Nothing here touches the DOM, the 3D or the document: the plan is computed on a copy
+ * of the assembly (mepmAlignPlan) and the editor applies it as one undo step (mepm-ed.js, mepmOp — the guard of the locked parts stays there).
+ *
+ * The solver. A degree of freedom (a «dof») is a change of one part that moves the side of the assembly beyond it: the length of a pipe (the end on the
+ * other side stays, the far end moves along the axis), the turn of a fitting about the axis of its port to the other side, the tilt of a horizontal pipe
+ * about the horizontal axis across it through the end that stays. A dof is allowed only when the side it moves holds one of the two ports and not the
+ * other, holds no locked part (`part.lock`) and no docked port (the outlet of a fixture, a riser — they never move; the docked port may be the pivot
+ * itself). The moved sides are nested, so the place of a port is the product of the exponentials of the dofs from the base to the tip (the «product of
+ * exponentials» of a serial chain, the axes taken in the present state). The unknowns are found by Levenberg–Marquardt on the residual: the gap of the
+ * ports (mm), the sum of their directions (they must look at each other), the slope of every horizontal pipe that is moved (a sewer — not less than
+ * 1/D: Y.slopeMin, sewSlopeMin; not less than it was if it was less already; any — not over ALN.imax), the verticality of the vertical pipes, and a
+ * small weight on every change (the least change is taken). The stages go from the mildest: lengths and turns; + tilts; + another elbow of the series
+ * (asmSwap, family of the same DN); + an elbow put at the free port (mepmInsert). A part of the assembly that is not fixed at all (no lock, no docking)
+ * is moved whole instead (asmConnect — as «Соединить»). The plan is checked by the real operations of the core (asmSetLen, asmRotate) on a copy.
+ */
+
+
+
+/**
+ * The tolerances and the weights of the solver (not data of a product): tol — the gap of the ports, mm; ang — the angle between their axes, degrees;
+ * min — the shortest piece of a pipe the solver leaves, mm; imax — the steepest slope of a horizontal pipe; kd — mm per unit of the direction error;
+ * ks — mm per unit of the slope error; starts / iters — the starts and the iterations of a solve.
+ */
+const ALN = { tol: 0.5, ang: 0.2, min: 20, imax: 0.15, kd: 400, ks: 4000, starts: 8, iters: 70 };
+
+/** a + b of two 3D vectors. */
+const alnAdd = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+/** a − b of two 3D vectors. */
+const alnSub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+/** The dot product. */
+const alnDot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/** The length of a 3D vector. */
+const alnLen = a => Math.hypot(a[0], a[1], a[2]);
+/** A vector of the unit length (zero stays zero). */
+const alnUnit = a => {
+  const l = alnLen(a) || 1;
+  return [a[0] / l, a[1] / l, a[2] / l];
+};
+/** A deep copy of plain data. */
+const alnClone = x => JSON.parse(JSON.stringify(x));
+/** A number with the decimal comma. */
+const alnNum = (v, n = 0) => String(Math.round(v * 10 ** n) / 10 ** n).replace('.', ',');
+
+/* ---- rigid maps { R (3×3, rows), t } ---- */
+/** The identity map. */
+const alnXI = () => ({
+  R: [
+    [1, 0, 0],
+    [0, 1, 0],
+    [0, 0, 1]
+  ],
+  t: [0, 0, 0]
+});
+/** The map of a turn by th radians about the unit axis u through the point c (Rodrigues). */
+function alnXRot(u, c, th) {
+  const cs = Math.cos(th),
+    sn = Math.sin(th),
+    k = 1 - cs;
+  const [x, y, z] = u;
+  const R = [
+    [cs + x * x * k, x * y * k - z * sn, x * z * k + y * sn],
+    [y * x * k + z * sn, cs + y * y * k, y * z * k - x * sn],
+    [z * x * k - y * sn, z * y * k + x * sn, cs + z * z * k]
+  ];
+  return { R, t: alnSub(c, alnXVec({ R }, c)) };
+}
+/** The map of a shift by s along u. */
+const alnXShift = (u, s) => ({ ...alnXI(), t: [u[0] * s, u[1] * s, u[2] * s] });
+/** The vector v turned by the map X (its R only). */
+const alnXVec = (X, v) => [alnDot(X.R[0], v), alnDot(X.R[1], v), alnDot(X.R[2], v)];
+/** The point p mapped by X. */
+const alnXPt = (X, p) => alnAdd(alnXVec(X, p), X.t);
+/** The map X ∘ Y (Y first). */
+function alnXMul(X, Y) {
+  const col = j => [Y.R[0][j], Y.R[1][j], Y.R[2][j]];
+  const R = [0, 1, 2].map(i => [0, 1, 2].map(j => alnDot(X.R[i], col(j))));
+  return { R, t: alnAdd(alnXVec(X, Y.t), X.t) };
+}
+
+/* ---- the graph of the assembly ---- */
+/** The ports of the part pt (the kit of the system), cached on the model m. */
+function alnPorts(m, pt) {
+  let ps = m.ports.get(pt.id);
+  if (!ps) m.ports.set(pt.id, (ps = m.kit.ports(pt)));
+  return ps;
+}
+/**
+ * The side of the part id beyond its port pivot: the part itself and every part reached through its other ports without passing through it.
+ * loop — the side comes back to the mate of the pivot (a ring: the dof would tear it).
+ */
+function alnSide(m, id, pivot) {
+  const c = m.c;
+  const set = new Set([id]);
+  const front = [];
+  for (const q of alnPorts(m, asmPart(c, id))) {
+    if (q.id === pivot) continue;
+    const o = asmMate(c, { part: id, port: q.id });
+    if (o && !set.has(o.part)) {
+      set.add(o.part);
+      front.push(o.part);
+    }
+  }
+  while (front.length) {
+    const u = front.pop();
+    for (const l of c.links || []) {
+      const v = l.a.part === u ? l.b.part : l.b.part === u ? l.a.part : null;
+      if (v == null || v === id || set.has(v)) continue;
+      set.add(v);
+      front.push(v);
+    }
+  }
+  const pm = asmMate(c, { part: id, port: pivot });
+  return { set, loop: !!pm && set.has(pm.part) };
+}
+/** Whether the part pt is a straight piece of a pipe. */
+const alnPipe = pt => !!pt && pt.prm && pt.prm.len != null;
+/** The name of a part for the messages. */
+const alnName = (m, pt) => (pt ? (m.kit.name ? m.kit.name(m.c, pt) : pt.k) : '?');
+
+/**
+ * The dofs of the configuration c for the ports A (a free port of the assembly) and B ({ part, port } of the assembly, or null — the port of another
+ * element, it never moves). o.kinds — the kinds allowed ('len', 'rot', 'tilt'); o.free — the locks are ignored (to tell what to unlock).
+ * Returns { dofs (sorted: each side from the base to the tip), parts (the ids of the parts that may change), locked, docked (what stopped a dof) }.
+ */
+function alnDofs(m, A, B, o) {
+  const c = m.c,
+    Y = m.Y;
+  const kinds = new Set(o.kinds || ['len', 'rot']);
+  const docked = new Set((c.ext || []).map(x => x.part + ':' + x.port));
+  const lockedSeen = new Set(),
+    dockSeen = new Set();
+  const cands = [];
+  for (const pt of c.parts) {
+    const ps = alnPorts(m, pt);
+    if (ps.length < 2 || pt.prm.host) continue;
+    let mine = null;
+    for (const q of ps) {
+      const key = pt.id + ':' + q.id;
+      if (!asmLinkOf(c, { part: pt.id, port: q.id }) && !docked.has(key)) continue;
+      if (alnPipe(pt) && q.id !== 'a' && q.id !== 'b') continue;
+      const S = alnSide(m, pt.id, q.id);
+      if (S.loop) continue;
+      const hasA = S.set.has(A.part),
+        hasB = !!B && S.set.has(B.part);
+      if (hasA === hasB) continue;
+      // what holds the side: a locked part, a docked port other than the pivot
+      let stop = false;
+      for (const id of S.set) {
+        const p = asmPart(c, id);
+        if (p && p.lock && !o.free) {
+          lockedSeen.add(id);
+          stop = true;
+        }
+      }
+      for (const x of c.ext || [])
+        if (S.set.has(x.part) && !(x.part === pt.id && x.port === q.id)) {
+          dockSeen.add(x.part);
+          stop = true;
+        }
+      if (stop) continue;
+      const cand = { pt, q, side: hasA ? 'A' : 'B', set: S.set };
+      if (!mine || (mine.side === 'B' && cand.side === 'A')) mine = cand;
+    }
+    if (mine) cands.push(mine);
+  }
+  // the two sides must not share a part (the maps of the two sides are taken apart)
+  const inA = new Set();
+  for (const k of cands) if (k.side === 'A') for (const id of k.set) inA.add(id);
+  const use = cands.filter(k => k.side === 'A' || ![...k.set].some(id => inA.has(id)));
+  const dofs = [];
+  for (const k of use) {
+    const { pt, q } = k;
+    if (alnPipe(pt)) {
+      const go = alnPorts(m, pt).find(x => x.id === (q.id === 'a' ? 'b' : 'a'));
+      if (!go) continue;
+      const u = alnUnit(alnSub(go.p, q.p));
+      const len0 = pt.prm.len;
+      const st = Y.stock ? Y.stock(pt.prm.d) || [] : [];
+      const mx = st.length ? Math.max(...st) : Infinity;
+      const tail = new Set(k.set);
+      tail.delete(pt.id);
+      if (kinds.has('len'))
+        dofs.push({
+          k: 'len',
+          part: pt.id,
+          pivot: q.id,
+          side: k.side,
+          set: tail,
+          size: k.set.size - 0.5,
+          u,
+          c: q.p,
+          len0,
+          lo: Math.min(0, ALN.min - len0),
+          hi: Math.max(0, mx - len0)
+        });
+      const R = mepmRun(Y, pt);
+      if (kinds.has('tilt') && R && !R.vert && Math.abs(u[2]) < 0.3) {
+        const h = alnUnit([-u[1], u[0], 0]);
+        dofs.push({ k: 'tilt', part: pt.id, pivot: q.id, side: k.side, set: k.set, size: k.set.size, u: h, c: q.p });
+      }
+    } else if (kinds.has('rot'))
+      dofs.push({
+        k: 'rot',
+        part: pt.id,
+        pivot: q.id,
+        side: k.side,
+        set: k.set,
+        size: k.set.size,
+        u: alnUnit(q.d),
+        c: q.p
+      });
+  }
+  // from the base to the tip: the larger side first
+  dofs.sort((a, b) => b.size - a.size);
+  return { dofs, parts: [...new Set(use.map(k => k.pt.id))], locked: [...lockedSeen], docked: [...dockSeen] };
+}
+/** The map of the dof d by its value v (mm for a length, radians for a turn or a tilt). */
+const alnMap = (d, v) => (d.k === 'len' ? alnXShift(d.u, v) : alnXRot(d.u, d.c, v));
+
+/**
+ * The model of a solve: the ports (their place and direction in the present state), the dofs and the pipes whose slope is watched.
+ * T — the target: { p, d } of the port B, or of the port of another element (fixed).
+ */
+function alnModel(m, A, B, T, o) {
+  const c = m.c,
+    Y = m.Y;
+  const D = alnDofs(m, A, B, o);
+  const qa = alnPorts(m, asmPart(c, A.part)).find(q => q.id === A.port);
+  const watch = [];
+  const moved = new Set();
+  for (const d of D.dofs) for (const id of d.set) moved.add(id);
+  for (const d of D.dofs) moved.add(d.part);
+  for (const id of moved) {
+    const pt = asmPart(c, id);
+    const R = alnPipe(pt) ? mepmRun(Y, pt) : null;
+    if (!R || R.len < 1) continue;
+    const v = alnUnit(alnSub(R.to, R.from));
+    const hz = Math.hypot(v[0], v[1]);
+    const i0 = hz > 1e-9 ? -v[2] / hz : 0;
+    const w = { id, v, dofs: D.dofs.filter(d => d.set.has(id)) };
+    if (hz > 0.98 && Math.abs(i0) <= 0.2) {
+      w.hor = true;
+      const mn = !o.noSlope && Y.slopeMin ? Y.slopeMin(pt.prm.d) || 0 : null;
+      // a slope already less than 1/D may stay as it is, but a pipe the plan tilts gets 1/D (alnSolve makes it strict then)
+      w.min = mn != null ? Math.min(mn, i0) : null;
+      w.mn = mn;
+      w.i0 = i0;
+      w.max = Math.max(ALN.imax, Math.abs(i0));
+    } else if (hz < 0.02) w.vert = true;
+    else continue;
+    watch.push(w);
+  }
+  return { A: { p: qa.p, d: qa.d }, T, dofs: D.dofs, D, watch, side: o.side };
+}
+/** The scale of a dof: mm per unit of its value (a turn of 1 rad weighs as 300 mm of a length). */
+const alnScale = d => (d.k === 'len' ? 1 : 300);
+/**
+ * The weights of the change of the dofs (the least change — fewest parts): a dof nearer to the tip of its side (the port that moves) is cheaper, and a
+ * dof that already changes much gets cheaper still (iteratively reweighted least squares ≈ the sum of the changes, not of their squares: one pipe takes
+ * the whole difference instead of every pipe of the line taking a part of it).
+ */
+function alnWeights(M, q) {
+  const tip = { A: 0, B: 0 };
+  const w = new Array(M.dofs.length);
+  for (let i = M.dofs.length - 1; i >= 0; i--) {
+    const d = M.dofs[i];
+    const rank = 1 + 0.3 * tip[d.side]++;
+    w[i] = rank / Math.sqrt(Math.abs(q ? q[i] : 0) * alnScale(d) + 1);
+  }
+  return w;
+}
+/**
+ * The residual of the model M for the values q (one per dof): the gap of the ports (mm), the error of the directions (×kd), the slopes and the
+ * verticality of the watched pipes (×ks), the change itself (×wr — the least change wins). Also returns gap and ang (degrees) of the ports.
+ */
+function alnRes(M, q, wr) {
+  let GA = alnXI(),
+    GB = alnXI();
+  M.dofs.forEach((d, i) => {
+    const X = alnMap(d, q[i]);
+    if (d.side === 'A') GA = alnXMul(GA, X);
+    else GB = alnXMul(GB, X);
+  });
+  const pa = alnXPt(GA, M.A.p),
+    da = alnXVec(GA, M.A.d);
+  const pb = alnXPt(GB, M.T.p),
+    db = alnXVec(GB, M.T.d);
+  const r = [...alnSub(pa, pb), ...alnAdd(da, db).map(v => v * ALN.kd)];
+  let viol = 0;
+  const flat = [];
+  for (const w of M.watch) {
+    let G = alnXI();
+    for (const d of w.dofs) G = alnXMul(G, alnMap(d, q[M.dofs.indexOf(d)]));
+    const v = alnXVec(G, w.v);
+    const hz = Math.hypot(v[0], v[1]);
+    if (w.hor) {
+      const i = hz > 1e-9 ? -v[2] / hz : 0;
+      const lo = w.min != null ? Math.max(0, w.min - i) : 0,
+        hi = Math.max(0, Math.abs(i) - w.max);
+      r.push(lo * ALN.ks, hi * ALN.ks);
+      viol = Math.max(viol, lo, hi);
+      if (w.mn != null && w.min < w.mn && i < w.mn - 1e-6 && Math.abs(i - w.i0) > 1e-4) flat.push(w);
+    } else {
+      r.push(v[0] * ALN.ks, v[1] * ALN.ks);
+      viol = Math.max(viol, hz > 2e-3 ? hz : 0);
+    }
+  }
+  if (wr) M.dofs.forEach((d, i) => r.push(q[i] * wr * alnScale(d) * (M.wt ? M.wt[i] : 1)));
+  const ca = Math.max(-1, Math.min(1, -alnDot(alnUnit(da), alnUnit(db))));
+  return { r, gap: alnLen(alnSub(pa, pb)), ang: (Math.acos(ca) * 180) / Math.PI, viol, flat };
+}
+/** Solves the square system A x = b (Gauss with the choice of the pivot); null when singular. */
+function alnGauss(A, b) {
+  const n = b.length,
+    M = A.map((row, i) => [...row, b[i]]);
+  for (let i = 0; i < n; i++) {
+    let p = i;
+    for (let k = i + 1; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[p][i])) p = k;
+    if (Math.abs(M[p][i]) < 1e-14) return null;
+    [M[i], M[p]] = [M[p], M[i]];
+    for (let k = i + 1; k < n; k++) {
+      const f = M[k][i] / M[i][i];
+      if (f) for (let j = i; j <= n; j++) M[k][j] -= f * M[i][j];
+    }
+  }
+  const x = new Array(n).fill(0);
+  for (let i = n - 1; i >= 0; i--) {
+    let s = M[i][n];
+    for (let j = i + 1; j < n; j++) s -= M[i][j] * x[j];
+    x[i] = s / M[i][i];
+  }
+  return x;
+}
+/** Levenberg–Marquardt over the residual of the model from q0 within the bounds of the lengths; wr — the weight of the change. Returns q. */
+function alnLM(M, q0, wr, iters) {
+  const n = M.dofs.length;
+  const clamp = q =>
+    q.map((v, i) =>
+      M.fix && M.fix.has(i) ? 0 : M.dofs[i].k === 'len' ? Math.max(M.dofs[i].lo, Math.min(M.dofs[i].hi, v)) : v
+    );
+  const cost = q => alnRes(M, q, wr).r.reduce((s, v) => s + v * v, 0);
+  let q = clamp(q0.slice()),
+    f = cost(q),
+    mu = 1e-3;
+  for (let it = 0; it < iters && f > 1e-12; it++) {
+    const r0 = alnRes(M, q, wr).r;
+    const J = M.dofs.map((d, j) => {
+      const h = d.k === 'len' ? 1e-3 : 1e-6;
+      const q1 = q.slice();
+      q1[j] += h;
+      const r1 = alnRes(M, q1, wr).r;
+      return r1.map((v, i) => (v - r0[i]) / h);
+    });
+    const H = J.map(a => J.map(b => a.reduce((s, v, i) => s + v * b[i], 0)));
+    const g = J.map(a => a.reduce((s, v, i) => s + v * r0[i], 0));
+    let done = false;
+    for (let k = 0; k < 12 && !done; k++) {
+      const A = H.map((row, i) => row.map((v, j) => (i === j ? v + mu * (v + 1e-9) : v)));
+      const dx = alnGauss(
+        A,
+        g.map(v => -v)
+      );
+      if (!dx) {
+        mu *= 10;
+        continue;
+      }
+      const qn = clamp(q.map((v, i) => v + dx[i]));
+      const fn = cost(qn);
+      if (fn < f) {
+        const small = dx.every((v, i) => Math.abs(v) < (M.dofs[i].k === 'len' ? 1e-5 : 1e-9));
+        q = qn;
+        f = fn;
+        mu = Math.max(1e-9, mu / 4);
+        done = true;
+        if (small) it = iters;
+      } else mu *= 5;
+    }
+    if (!done) break;
+  }
+  return q;
+}
+/** An angle brought to (−π, π]. */
+const alnWrap = a => {
+  let x = a % (2 * Math.PI);
+  if (x > Math.PI) x -= 2 * Math.PI;
+  if (x <= -Math.PI) x += 2 * Math.PI;
+  return x;
+};
+/**
+ * Solves the model: the start from the present state, then the starts with the fittings turned by a quarter, a half … (a fixed sequence: the same
+ * plan every time). Returns { q, ok, gap, ang, viol } of the first plan that meets the tolerances, or the best one found.
+ */
+function alnSolve(M) {
+  const n = M.dofs.length;
+  const turns = [Math.PI / 2, -Math.PI / 2, Math.PI, Math.PI / 4, -Math.PI / 4, (3 * Math.PI) / 4, (-3 * Math.PI) / 4];
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let best = null,
+    strict = 0;
+  for (let s = 0; s < ALN.starts; s++) {
+    const q0 = M.dofs.map(d => (s && d.k === 'rot' && rnd() < 0.6 ? turns[Math.floor(rnd() * turns.length)] : 0));
+    let q = q0;
+    M.wt = alnWeights(M, null);
+    for (let k = 0; k < 4; k++) {
+      q = alnLM(M, q, 0.02, ALN.iters);
+      M.wt = alnWeights(M, q);
+    }
+    q = alnLM(M, q, 1e-5, ALN.iters);
+    q = q.map((v, i) => (M.dofs[i].k === 'len' ? v : alnWrap(v)));
+    const R = alnRes(M, q, 0);
+    let ok = R.gap <= ALN.tol && R.ang <= ALN.ang && R.viol <= 1e-5;
+    // a flat pipe (less than 1/D before) that the plan tilts must get 1/D: the start is solved again with the strict bound for it
+    if (ok && R.flat.length) {
+      if (strict++ < 3) {
+        for (const w of R.flat) w.min = w.mn;
+        s--;
+        continue;
+      }
+      ok = false;
+    }
+    const res = { q, ok, gap: R.gap, ang: R.ang, viol: R.viol };
+    if (ok) return alnPrune(M, res);
+    if (!best || R.gap + R.ang * 10 < best.gap + best.ang * 10) best = res;
+    if (!n) break;
+  }
+  return best || { q: [], ok: false, gap: Infinity, ang: 180, viol: 0 };
+}
+/**
+ * Fewer parts changed: the dofs with the smallest change are tried at zero one by one (the others solve again); a dof stays at zero when the ports
+ * still meet. Returns the solution (the same object when nothing could be dropped).
+ */
+function alnPrune(M, res) {
+  const ok = R => R.gap <= ALN.tol && R.ang <= ALN.ang && R.viol <= 1e-5 && !R.flat.length;
+  const order = M.dofs
+    .map((d, i) => ({ i, x: Math.abs(res.q[i]) * alnScale(d) }))
+    .filter(o => o.x > 1e-6)
+    .sort((a, b) => a.x - b.x);
+  let best = res;
+  M.fix = new Set();
+  for (const o of order) {
+    if (order.length - M.fix.size <= 1) break;
+    M.fix.add(o.i);
+    const q = alnLM(M, alnLM(M, best.q, 0.02, ALN.iters), 1e-5, ALN.iters).map((v, i) =>
+      M.dofs[i].k === 'len' ? v : alnWrap(v)
+    );
+    const R = alnRes(M, q, 0);
+    if (ok(R)) best = { q, ok: true, gap: R.gap, ang: R.ang, viol: R.viol };
+    else M.fix.delete(o.i);
+  }
+  M.fix = null;
+  return best;
+}
+/**
+ * Applies the values q of the dofs of the model M to the configuration c by the operations of the core, from the tip to the base (the axes of every dof
+ * are those of the present state, so the order is the one of the product of exponentials). Returns the messages of the core.
+ */
+function alnApply(m, M, q) {
+  const c = m.c,
+    Y = m.Y,
+    msgs = [];
+  for (let i = M.dofs.length - 1; i >= 0; i--) {
+    const d = M.dofs[i],
+      v = q[i];
+    if (d.k === 'len') {
+      if (Math.abs(v) < 1e-4) continue;
+      const r = asmSetLen(Y, c, d.part, d.len0 + v, { anchor: d.pivot });
+      if (!r.ok) return { err: r.msgs.join(' ') };
+      msgs.push(...r.msgs);
+    } else if (Math.abs(v) > 1e-9) msgs.push(...asmRotate(Y.kit, c, [...d.set], d.u, (v * 180) / Math.PI, d.c));
+  }
+  m.ports.clear();
+  return { msgs };
+}
+
+/**
+ * The target of the port B in the axes of the assembly e: a port of the assembly ({ part, port }) or a port of another element (an item of mepmXPorts:
+ * { ent, port, pw, dw, raw }). Returns { p, d, q (a port record for the rule of the joint), ref | xp } or { err }.
+ */
+function alnTarget(m, e, B) {
+  if (B && B.ent != null) {
+    const W = asmW(e);
+    const x = m.Y.xport && B.raw ? m.Y.xport(B.raw) : null;
+    const dw = B.dw || (x && x.dir) || [0, 0, -1];
+    const p = W.inv(B.pw),
+      d = alnUnit(alnSub(W.inv(dw), W.inv([0, 0, 0])));
+    const q = { id: B.port, p, d, kind: (x && x.conn) || B.conn || 'spig', pd: B.pd, sys: m.Y.med, stop: 0 };
+    return { p, d, q, xp: B };
+  }
+  const pt = B ? asmPart(m.c, B.part) : null;
+  const q = pt ? alnPorts(m, pt).find(x => x.id === B.port) : null;
+  if (!q) return { err: 'Второй порт не найден' };
+  return { p: q.p, d: q.d, q, ref: { part: B.part, port: B.port } };
+}
+/** Whether the port ref of the configuration c is free: not linked, not docked, not closed. */
+function alnFree(m, ref) {
+  const pt = asmPart(m.c, ref.part);
+  const q = pt ? alnPorts(m, pt).find(x => x.id === ref.port) : null;
+  if (!q) return { err: 'Порт не найден' };
+  if (q.closed) return { err: 'Порт закрыт' };
+  if (asmLinkOf(m.c, ref)) return { err: 'Порт уже соединён: сначала разъедините его' };
+  if ((m.c.ext || []).some(x => x.part === ref.part && x.port === ref.port))
+    return { err: 'Порт состыкован с прибором или стояком: сначала отстыкуйте его' };
+  return { q };
+}
+/** The parts of the configuration that hold their place: locked (`part.lock`) or docked with another element. */
+const alnHeld = (c, ids) =>
+  ids.some(id => {
+    const p = asmPart(c, id);
+    return (p && p.lock) || (c.ext || []).some(x => x.part === id);
+  });
+
+/**
+ * The editable chain between the port A and the port B (for the highlight while the second port is chosen): { parts — the ids of the parts the
+ * solver may change, locked, docked — the ids that hold a side, whole: 'A' | 'B' | '' — a part of the assembly that is not fixed and moves whole }.
+ */
+function mepmAlignChain(Y, e, A, B) {
+  const m = { Y, kit: Y.kit, c: e, ports: new Map() };
+  const Bref = B && B.ent == null ? B : null;
+  const whole = alnWhole(m, A, Bref);
+  if (whole) return { parts: whole.ids, locked: [], docked: [], whole: whole.side };
+  const D = alnDofs(m, A, Bref, { kinds: ['len', 'rot', 'tilt'] });
+  return { parts: D.parts, locked: D.locked, docked: D.docked, whole: '' };
+}
+/**
+ * The side moved whole: when A and B are in different groups of linked parts and one group holds nothing (no lock, no docking), that group goes to the
+ * other port as by «Соединить». Returns { side: 'A' | 'B', ids } or null.
+ */
+function alnWhole(m, A, Bref) {
+  const c = m.c;
+  const gA = asmGroup(c, A.part);
+  if (Bref && gA.includes(Bref.part)) return null;
+  if (!alnHeld(c, gA)) return { side: 'A', ids: gA };
+  if (Bref) {
+    const gB = asmGroup(c, Bref.part);
+    if (!alnHeld(c, gB)) return { side: 'B', ids: gB };
+  }
+  return null;
+}
+/** Links (or docks) the ports A and B of the configuration c when they meet (≤ 2 mm). */
+function alnJoin(m, A, T) {
+  const c = m.c;
+  const qa = alnPorts(m, asmPart(c, A.part)).find(q => q.id === A.port);
+  if (!qa) return false;
+  if (T.ref) {
+    const qb = alnPorts(m, asmPart(c, T.ref.part)).find(q => q.id === T.ref.port);
+    if (!qb || alnLen(alnSub(qa.p, qb.p)) > 2) return false;
+    if (!asmLinkOf(c, A) && !asmLinkOf(c, T.ref)) c.links.push({ a: { ...A }, b: { ...T.ref } });
+    return true;
+  }
+  if (alnLen(alnSub(qa.p, T.p)) > 2) return false;
+  (c.ext || (c.ext = [])).push({ part: A.part, port: A.port, to: { ent: T.xp.ent, port: T.xp.port } });
+  return true;
+}
+/** The whole group moved to the other port (asmConnect; a port of another element — through a stand-in part, as mepmStartAt). */
+function alnMoveWhole(m, A, T, w) {
+  const c = m.c,
+    kit = m.kit;
+  if (w.side === 'B') return asmConnect(kit, c, T.ref, A, w.ids);
+  if (T.ref) return asmConnect(kit, c, A, T.ref, w.ids);
+  const stub = {
+    id: '~x',
+    k: '~x',
+    p: T.p.slice(),
+    r: [
+      [1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1]
+    ],
+    prm: {}
+  };
+  const kitX = { ...kit, ports: pt => (pt.id === '~x' ? [T.q] : kit.ports(pt)) };
+  c.parts.push(stub);
+  const r = asmConnect(kitX, c, A, { part: '~x', port: T.q.id }, w.ids);
+  c.parts = c.parts.filter(x => x.id !== '~x');
+  c.links = c.links.filter(l => l.a.part !== '~x' && l.b.part !== '~x');
+  return r;
+}
+/** The elbows of the palette for the port q: two ports of its DN that do not look apart (not a coupling). */
+function alnElbows(m, q) {
+  const Y = m.Y;
+  const items = Y.palette ? Y.palette() : [];
+  const out = [];
+  for (const it of items) {
+    if (it.fit && it.fit !== 'elbow') continue;
+    const probe = m.kit.make(it.kind, { prm: it.prm });
+    const ps = m.kit.ports(probe).filter(x => !x.closed);
+    if (ps.length !== 2 || ps.some(x => x.pd !== q.pd)) continue;
+    const ang = (Math.acos(Math.max(-1, Math.min(1, -alnDot(ps[0].d, ps[1].d)))) * 180) / Math.PI;
+    if (ang < 1) continue;
+    out.push({ ...it, ang });
+  }
+  return out.sort((a, b) => a.ang - b.ang);
+}
+/** The angle of a part (an elbow): the angle between the axes of its two ports, degrees (0 — not a bend). */
+function alnBend(m, pt) {
+  const ps = alnPorts(m, pt).filter(x => !x.closed);
+  if (ps.length !== 2) return 0;
+  return (Math.acos(Math.max(-1, Math.min(1, -alnDot(ps[0].d, ps[1].d)))) * 180) / Math.PI;
+}
+
+/**
+ * One try: the model of the configuration m.c for the ports A, B solved with the kinds of the dofs; on success the configuration is changed by the
+ * operations of the core and the ports are joined. Returns { ok, M, q, gap, ang } (m.c is changed only when ok).
+ */
+function alnTry(m, A, B, o) {
+  const T = alnTarget(m, m.c, B);
+  if (T.err) return { ok: false, gap: Infinity, ang: 180 };
+  const M = alnModel(m, A, T.ref || null, T, o);
+  if (!M.dofs.length) return { ok: false, M, gap: alnLen(alnSub(M.A.p, T.p)), ang: 180, none: true };
+  const S = alnSolve(M);
+  if (!S.ok) return { ok: false, M, ...S };
+  const keep = alnClone(m.c);
+  const r = alnApply(m, M, S.q);
+  if (r.err || !alnJoin(m, A, alnTarget(m, m.c, B))) {
+    Object.assign(m.c, keep);
+    m.ports.clear();
+    return { ok: false, M, ...S, err: r.err };
+  }
+  return { ok: true, M, ...S, msgs: r.msgs };
+}
+/** The lines «что изменится» of a solved try: the lengths and the turns that changed, with the names of the parts (the slopes — alnDone). */
+function alnLines(m, c0, M, q) {
+  const out = [];
+  const name = id => alnName({ ...m, c: c0 }, asmPart(c0, id));
+  M.dofs.forEach((d, i) => {
+    const v = q[i];
+    if (d.k === 'len' && Math.abs(v) >= 0.5)
+      out.push({ part: d.part, k: 'len', n: `${name(d.part)}: длина ${alnNum(d.len0)} → ${alnNum(d.len0 + v)} мм` });
+    else if (d.k === 'rot' && Math.abs(v) >= 0.0009)
+      out.push({
+        part: d.part,
+        k: 'rot',
+        n: `${name(d.part)}: поворот ${v > 0 ? '+' : '−'}${alnNum((Math.abs(v) * 180) / Math.PI, 1)}°`
+      });
+  });
+  // the slopes are told by alnDone as they come out after the whole change (the turns of the fittings before a pipe change its slope too)
+  return { out };
+}
+/** The slope of a horizontal piece id of the configuration c along the flow, mm per m (null — not a horizontal piece: steeper than 200 mm/m). */
+function alnSlope(Y, c, id) {
+  const R = mepmRun(Y, asmPart(c, id));
+  return R && !R.vert && Math.abs(R.i) <= 0.2 ? R.i * 1000 : null;
+}
+
+/**
+ * Plans «Выставить» of the assembly e: the free port A ({ part, port }) of the assembly is brought to the port B — a free port of the assembly
+ * ({ part, port }) or the port of another element (an item of mepmXPorts: { ent, port, pw, dw, raw }). Nothing in e is changed: the plan is a new
+ * configuration. Returns
+ *   { ok: true, cfg: { parts, links, ext }, lines: [{ part, k, n }], text (one line «что изменится»), changed (the ids of the parts that change or
+ *     move), stage ('none' | 'whole' | 'len' | 'tilt' | 'swap' | 'insert'), gap, ang }
+ * or { ok: false, err (the reason), hint (what to unlock or to add), parts (the editable chain) }.
+ */
+function mepmAlignPlan(Y, e, A, B) {
+  if (!Y || !e) return { ok: false, err: 'Нет сборки' };
+  const c0 = { parts: e.parts, links: e.links, ext: e.ext || [] };
+  const mk = c => ({ Y, kit: Y.kit, c, ports: new Map() });
+  const m0 = mk(c0);
+  const fa = alnFree(m0, A);
+  if (fa.err) return { ok: false, err: 'Первый порт: ' + fa.err };
+  const Bref = B && B.ent == null ? B : null;
+  if (Bref) {
+    if (Bref.part === A.part) return { ok: false, err: 'Порты одной детали не сводятся: укажите порт другой детали' };
+    const fb = alnFree(m0, Bref);
+    if (fb.err) return { ok: false, err: 'Второй порт: ' + fb.err };
+  } else if (!B || B.ent == null) return { ok: false, err: 'Укажите второй порт' };
+  else if (B.used) return { ok: false, err: 'Этот выпуск уже занят другой сборкой' };
+  const T0 = alnTarget(m0, e, B);
+  if (T0.err) return { ok: false, err: T0.err };
+  // the joint of the two ports by the rules of the series (asmJoint)
+  const j = asmJointOf(fa.q, T0.q);
+  if (j.st === 'bad') return { ok: false, err: `Порты не соединяются: ${j.why || 'правило стыка запрещает'}` };
+  if (j.st === 'via')
+    return {
+      ok: false,
+      err: `Порты не соединяются напрямую${j.why ? ': ' + j.why : ''}`,
+      hint: j.via
+        ? `Нужен переход: ${[j.via.art, j.via.name].filter(Boolean).join(' ')} — поставьте его на один из портов`
+        : ''
+    };
+  const base = () => alnClone({ parts: e.parts, links: e.links, ext: e.ext || [] });
+  const done = (m, stage, lines, extra) => alnDone(Y, e, m.c, stage, lines, extra);
+  // already together: only the link
+  const g0 = alnLen(alnSub(fa.q.p, T0.p)),
+    a0 = (Math.acos(Math.max(-1, Math.min(1, -alnDot(fa.q.d, T0.d)))) * 180) / Math.PI;
+  if (g0 <= 2 && a0 <= ALN.ang) {
+    const m = mk(base());
+    alnJoin(m, A, alnTarget(m, m.c, B));
+    return done(m, 'none', [], {});
+  }
+  // a group that holds nothing goes whole
+  const w = alnWhole(m0, A, Bref);
+  if (w) {
+    const m = mk(base());
+    const r = alnMoveWhole(m, A, alnTarget(m, m.c, B), w);
+    m.ports.clear();
+    if (r.ok && (w.side === 'B' || !Bref ? alnJoin(m, A, alnTarget(m, m.c, B)) : true))
+      return done(
+        m,
+        'whole',
+        [
+          {
+            part: w.side === 'A' ? A.part : Bref.part,
+            k: 'whole',
+            n: `Перенесена целиком незакреплённая часть: ${w.ids.length} дет.`
+          }
+        ],
+        {}
+      );
+  }
+  const t0 = Date.now();
+  const tryKinds = (m, kinds, o2) => alnTry(m, A, B, { kinds, ...(o2 || {}) });
+  // 1 — lengths and turns; 2 — and the tilts
+  let last = null;
+  for (const [stage, kinds] of [
+    ['len', ['len', 'rot']],
+    ['tilt', ['len', 'rot', 'tilt']]
+  ]) {
+    const m = mk(base());
+    const r = tryKinds(m, kinds);
+    last = r;
+    if (r.ok) return done(m, stage, alnLines(m, c0, r.M, r.q).out, { r });
+  }
+  // 3 — an elbow of another angle of the series instead of one of the chain
+  const all = ['len', 'rot', 'tilt'];
+  const chain = alnDofs(m0, A, Bref, { kinds: all });
+  const elbows = chain.dofs.filter(d => d.k === 'rot' && alnBend(m0, asmPart(c0, d.part)) > 1);
+  for (const d of elbows) {
+    const pt = asmPart(c0, d.part);
+    const a = alnBend(m0, pt);
+    const fam = (Y.family ? Y.family(pt) : []).filter(f => !f.other && !(f.prm && pt.prm && f.prm.rec === pt.prm.rec));
+    const alts = fam
+      .map(f => ({ f, ang: alnBend(m0, Y.kit.make(f.kind, { prm: f.prm })) }))
+      .filter(x => x.ang > 1 && Math.abs(x.ang - a) > 0.5)
+      .sort((x, y) => Math.abs(x.ang - a) - Math.abs(y.ang - a));
+    for (const x of alts) {
+      if (Date.now() - t0 > 6000) break;
+      const m = mk(base());
+      const s = asmSwap(Y, m.c, d.part, { kind: x.f.kind, prm: { ...x.f.prm } }, { keep: true, anchor: d.pivot });
+      m.ports.clear();
+      if (!s.ok) continue;
+      const r = tryKinds(m, all);
+      if (r.ok)
+        return done(
+          m,
+          'swap',
+          [
+            { part: d.part, k: 'swap', n: `${alnName(m0, pt)} → ${alnName(m, asmPart(m.c, d.part))}` },
+            ...alnLines(m, c0, r.M, r.q).out.filter(l => l.part !== d.part || l.k !== 'rot')
+          ],
+          { r }
+        );
+    }
+  }
+  // 4 — an elbow put at a free port that moves (A; B when it is a port of the assembly on a side that moves)
+  const ends = [{ ref: A, q: fa.q, side: 'A' }];
+  if (Bref) ends.push({ ref: Bref, q: T0.q, side: 'B' });
+  for (const end of ends) {
+    if (!chain.dofs.some(d => d.side === end.side)) continue;
+    for (const it of alnElbows(m0, end.q)) {
+      if (Date.now() - t0 > 9000) break;
+      for (let tab = 0; tab < 2; tab++) {
+        const m = mk(base());
+        const ins = mepmInsert(Y, m.c, it, end.ref, tab, 0);
+        m.ports.clear();
+        if (!ins.part || !ins.next) continue;
+        const A2 = end.side === 'A' ? ins.next : A,
+          B2 = end.side === 'A' ? B : ins.next;
+        const r = alnTry(m, A2, B2, { kinds: all });
+        if (r.ok)
+          return done(
+            m,
+            'insert',
+            [
+              { part: ins.part.id, k: 'insert', n: `добавлен ${alnName(m, ins.part)}` },
+              ...alnLines(m, c0, r.M, r.q).out
+            ],
+            { r }
+          );
+      }
+    }
+  }
+  return alnWhy(Y, mk, base, A, B, Bref, chain, last);
+}
+/**
+ * The reason of a refusal and what to do: nothing may change between the ports (locked parts, dockings), the slope of the sewer would be less than
+ * 1/D, or the chain has too few joints (a pipe or an elbow is needed).
+ */
+function alnWhy(Y, mk, base, A, B, Bref, chain, last) {
+  const m0 = mk(base());
+  const names = ids => ids.map(id => `«${alnName(m0, asmPart(m0.c, id))}»`).join(', ');
+  const all = ['len', 'rot', 'tilt'];
+  // would it go without the locks? with any slope?
+  const freeOK = chain.locked.length > 0 && alnTry(mk(base()), A, B, { kinds: all, free: true }).ok;
+  const unlock = freeOK ? ` Свести можно, если открепить: ${names(chain.locked)}.` : '';
+  if (!chain.dofs.length)
+    return {
+      ok: false,
+      err: 'Между портами нет деталей, которые можно менять',
+      hint:
+        (freeOK
+          ? `Открепите: ${names(chain.locked)}. `
+          : chain.locked.length
+            ? `Закреплены: ${names(chain.locked)}. `
+            : '') +
+        (chain.docked.length ? `Состыкованы с прибором или стояком: ${names(chain.docked)}. ` : '') +
+        (freeOK ? '' : 'Добавьте трубу и отвод между портами'),
+      parts: chain.parts
+    };
+  if (Y.slopeMin && chain.dofs.length && alnTry(mk(base()), A, B, { kinds: all, noSlope: true }).ok)
+    return {
+      ok: false,
+      err: 'Свести можно только с уклоном канализации меньше 1/D (против стока)',
+      hint: `Уклон не меньше 1/D (СП 30.13330.2020, п. 19.1): измените высоту второго порта или добавьте отвод.${unlock}`,
+      parts: chain.parts
+    };
+  if (freeOK)
+    return {
+      ok: false,
+      err: 'Свести нельзя, не сдвинув закреплённые детали',
+      hint: `Открепите: ${names(chain.locked)} — или закрепите другую сторону`,
+      parts: chain.parts
+    };
+  const gap = last && isFinite(last.gap) ? alnNum(last.gap) : '?',
+    ang = last && isFinite(last.ang) ? alnNum(last.ang, 1) : '?';
+  return {
+    ok: false,
+    err: `Не хватает подвижности цепочки: остаётся ${gap} мм и ${ang}°`,
+    hint: 'Добавьте трубу или отвод между портами, или откройте замок у детали цепочки',
+    parts: chain.parts
+  };
+}
+/** The plan as the caller gets it: the new configuration, the lines «что изменится» (with the slopes as they come out) and the ids that change. */
+function alnDone(Y, e, c1, stage, lines, extra) {
+  const c0 = { parts: e.parts, links: e.links, ext: e.ext || [] };
+  const L = lines.slice();
+  const told = new Set(L.map(l => l.part));
+  const changed = [];
+  const nm = (c, pt) => (Y.kit.name ? Y.kit.name(c, pt) : pt.k);
+  for (const pt of c1.parts) {
+    const p0 = asmPart(c0, pt.id);
+    if (!p0 || JSON.stringify([p0.p, p0.r, p0.prm, p0.k]) !== JSON.stringify([pt.p, pt.r, pt.prm, pt.k]))
+      changed.push(pt.id);
+    if (!p0 || pt.prm.host) continue;
+    const i0 = alnSlope(Y, c0, pt.id),
+      i1 = alnSlope(Y, c1, pt.id);
+    if (
+      i0 != null &&
+      i1 != null &&
+      Math.abs(i1 - i0) >= 0.2 &&
+      (told.has(pt.id) || (extra.r && extra.r.M && extra.r.M.watch.some(w => w.id === pt.id)))
+    )
+      L.push({ part: pt.id, k: 'slope', n: `${nm(c0, p0)}: уклон ${alnNum(i0, 1)} → ${alnNum(i1, 1)} мм/м` });
+  }
+  const moved = changed.filter(id => !L.some(l => l.part === id) && !asmPart(c1, id).prm.host).length;
+  if (moved) L.push({ part: null, k: 'move', n: `сдвинутся вместе с цепочкой: ${moved} дет.` });
+  const text = L.length ? L.map(l => l.n).join('; ') : 'Порты уже сходятся — будут соединены';
+  const r = extra.r || {};
+  return {
+    ok: true,
+    cfg: { parts: c1.parts, links: c1.links, ext: c1.ext || [] },
+    lines: L,
+    text,
+    changed,
+    stage,
+    gap: r.gap || 0,
+    ang: r.ang || 0
+  };
+}
+
 // ===== blocks/mep/mepm-ed.js =====
 /**
  * blocks/mep/mepm-ed
@@ -277490,6 +279179,7 @@ function svgToCad(cad, svgText, opt = {}) {
  * into a cut) or free; «line» — a pipe by a line from a port or a point to a point, cut into the pipes of the series; «clamp» — a fastener at a point of a
  * pipe; «wallpt» — the point of a fastener on the wall. Every change is one undo step of the document (asmDo / asmAdd).
  */
+
 
 
 
@@ -277528,6 +279218,12 @@ const MEP_HINT = {
     'Стояк: Enter — на этом этаже; два числа — этажи «с … по …» (1 — нижний) или отметки низа и верха, мм от пола этажа. Esc — другая точка.',
   wpwall: 'Рабочая плоскость: щёлкните по стене.',
   wpfree: 'Рабочая плоскость по двум точкам: первая точка на полу.',
+  align:
+    'Выставить: щёлкните по первому порту — свободному порту сборки, который нужно подвести. Esc — выйти из команды.',
+  align2:
+    'Выставить: теперь второй порт — свободный порт сборки или выпуск прибора / стояка. Подсвечены детали, которые программа может менять: длины труб, повороты фитингов, уклон; закреплённые не трогаются. Esc — другой первый порт.',
+  align3:
+    'Выставить: призрак — результат. Enter или «Применить» — применить одним шагом, Esc или «Отмена» — отказаться.',
   wpset:
     'Вертикальная рабочая плоскость: «Труба» и вставка детали ведутся в ней (привязка к сетке и ортогональ — вдоль плоскости и вверх), «По нормали» — вид поперёк неё. П — следующая плоскость.'
 };
@@ -278053,6 +279749,172 @@ const MEP_LINE = {
   }
 };
 
+/* ---- the command «align» («Выставить»): two ports brought together by the chain between them (mepm-align.js) ---- */
+/** The signature of the geometry of an assembly: a plan is applied only to the state it was computed for. */
+const mepmAlignSig = e => (e ? JSON.stringify([e.parts, e.links, e.ext || []]) : '');
+const MEP_ALIGN = {
+  /** The port under the cursor: { ref, state } — a port of the assembly; { xp } — the port of a fixture or of a riser (for the second port only). */
+  pick(ev, T) {
+    const q = MEPED.portAt(ev);
+    if (q) return { ref: { part: q.part, port: q.port }, state: q.state };
+    const xp = T.A ? mepmXPortAt(ev) : null;
+    return xp ? { xp } : null;
+  },
+  move(ev, T) {
+    const st = MEPM.ed,
+      e = mepmAsm(),
+      Y = mepmSys();
+    T.ev = { clientX: ev.clientX, clientY: ev.clientY };
+    if (T.plan) {
+      st.ghost = T.ghost;
+      return;
+    }
+    st.ghost = null;
+    st.cur = null;
+    T.chain = null;
+    const g = e ? MEP_ALIGN.pick(ev, T) : null;
+    if (!g) {
+      MEPV.tip = T.A
+        ? 'Второй порт: свободный порт сборки, выпуск прибора или стояк'
+        : 'Первый порт: свободный порт сборки';
+      return;
+    }
+    if (g.ref) {
+      const q = st.ports.find(x => x.part === g.ref.part && x.port === g.ref.port);
+      if (q) st.cur = { p: q.p, kind: 'port' };
+    } else st.cur = { p: mepmW().inv(g.xp.pw), kind: 'xport' };
+    if (!T.A) {
+      MEPV.tip = g.state === 'free' ? 'Первый порт — щёлкните' : 'Порт занят: нужен свободный';
+      return;
+    }
+    if (g.ref && g.ref.part === T.A.part) {
+      MEPV.tip = 'Порт той же детали: нужен порт другой';
+      return;
+    }
+    if (g.ref && g.state !== 'free') {
+      MEPV.tip = 'Порт занят: нужен свободный';
+      return;
+    }
+    const ch = mepmAlignChain(Y, e, T.A, g.ref || g.xp);
+    T.chain = ch;
+    MEPV.tip = ch.whole
+      ? `Незакреплённая часть переедет целиком (${ch.parts.length} дет.)`
+      : ch.parts.length
+        ? `Свести: можно менять деталей — ${ch.parts.length}${ch.locked.length ? `, закреплено — ${ch.locked.length}` : ''}`
+        : 'Между портами нет деталей, которые можно менять';
+  },
+  click(ev, T) {
+    if (T.plan) return;
+    const g = MEP_ALIGN.pick(ev, T);
+    if (!g)
+      return log(
+        T.A ? 'Укажите второй порт: свободный порт сборки, выпуск прибора или стояк' : 'Укажите свободный порт сборки',
+        true
+      );
+    if (!T.A) {
+      if (g.state !== 'free') return log('Порт занят: для «Выставить» нужен свободный порт', true);
+      T.A = g.ref;
+      T.err = null;
+      MEPUI.hint(MEP_HINT.align2);
+      MEPUI.side();
+      return mepmDraw();
+    }
+    mepmAlignRun(T, g.ref || g.xp);
+  },
+  key(ev, T) {
+    if (ev.key === 'Enter' && T.plan) {
+      ev.preventDefault();
+      mepmAlignApply();
+      return true;
+    }
+    return false;
+  },
+  esc(T) {
+    if (T.plan || T.err) {
+      mepmAlignDrop(T);
+      return true;
+    }
+    if (T.A) {
+      T.A = null;
+      T.chain = null;
+      MEPUI.hint(MEP_HINT.align);
+      MEPUI.side();
+      mepmDraw();
+      return true;
+    }
+    return false;
+  },
+  wants: () => false
+};
+/** Computes the plan of the command T for the second port B (mepmAlignPlan): the ghost of the result and the lines «что изменится», or the reason. */
+function mepmAlignRun(T, B) {
+  const e = mepmAsm(),
+    Y = mepmSys(),
+    st = MEPM.ed;
+  const plan = e ? mepmAlignPlan(Y, e, T.A, B) : { ok: false, err: 'Нет сборки' };
+  T.B = B;
+  T.sig = mepmAlignSig(e);
+  T.plan = plan.ok ? plan : null;
+  T.err = plan.ok ? null : plan;
+  T.chain = plan.ok ? null : { parts: plan.parts || [], locked: [], docked: [] };
+  T.ghost = plan.ok
+    ? { key: 'align', meshes: plan.changed.map(id => asmPart(plan.cfg, id)).filter(p => p && !p.prm.host) }
+    : null;
+  st.ghost = T.ghost;
+  if (plan.ok) MEPUI.hint(`Что изменится: ${plan.text}. Enter — применить, Esc — отмена.`);
+  else {
+    log(plan.err + (plan.hint ? '. ' + plan.hint : ''), true);
+    MEPUI.hint(MEP_HINT.align2);
+  }
+  MEPUI.side();
+  mepmDraw();
+  return plan;
+}
+/** Drops the plan (or the refusal) of the command T: the second port is chosen again. */
+function mepmAlignDrop(T) {
+  T.plan = T.err = T.ghost = T.B = null;
+  T.chain = null;
+  MEPM.ed.ghost = null;
+  MEPUI.hint(T.A ? MEP_HINT.align2 : MEP_HINT.align);
+  MEPUI.side();
+  mepmDraw();
+}
+/**
+ * «Выставить» by the program (the tests, the panel): the command is armed with the first port A and planned for the second port B ({ part, port } of
+ * the assembly, or an item of mepmXPorts). Returns the plan (mepmAlignPlan): nothing is changed until mepmAlignApply.
+ */
+function mepmAlign(A, B) {
+  if (MEPM.ro) return { ok: false, err: 'Только просмотр' };
+  MEPED.tool({ k: 'align', A: { part: A.part, port: A.port } });
+  return mepmAlignRun(MEPM.ed.tool, B);
+}
+/**
+ * Applies the plan of the command «Выставить» as one undo step (the guard of the locked parts of mepmOp stays: a plan that would move a locked part is
+ * refused); a plan computed for another state of the assembly (an undo since) is computed again first. Returns { ok, msgs, plan }.
+ */
+function mepmAlignApply() {
+  const T = MEPM.ed.tool;
+  if (!T || T.k !== 'align' || !T.plan) return { ok: false, msgs: ['Выставить: сначала укажите два порта'] };
+  let e = mepmAsm();
+  if (mepmAlignSig(e) !== T.sig && !mepmAlignRun(T, T.B).ok) return { ok: false, msgs: [T.err.err] };
+  const plan = T.plan,
+    before = mepmAlignSig(e);
+  const msgs = mepmOp(a => {
+    a.parts = mepmClone(plan.cfg.parts);
+    a.links = mepmClone(plan.cfg.links);
+    a.ext = mepmClone(plan.cfg.ext);
+    return [];
+  }, true);
+  e = mepmAsm();
+  const ok = mepmAlignSig(e) !== before;
+  if (!ok) return { ok: false, msgs, plan };
+  log('Выставлено: ' + plan.text);
+  MEPED.tool(null);
+  MEPM.ed.sel = plan.changed.filter(id => asmPart(e, id) && !asmPart(e, id).prm.host);
+  mepmRefresh();
+  return { ok: true, msgs, plan };
+}
+
 /* ---- the fasteners ---- */
 const MEP_CLAMP = {
   /** The pipe under the cursor and the place on it: { id, s } or null. */
@@ -278485,7 +280347,7 @@ const MEP_VIEW = {
     return true;
   },
   dynOpen: ch => MEPUI.dyn(ch),
-  tools: { ins: MEP_INS, line: MEP_LINE, clamp: MEP_CLAMP, wallpt: MEP_WALLPT, riser: MEP_RISER }
+  tools: { ins: MEP_INS, line: MEP_LINE, clamp: MEP_CLAMP, wallpt: MEP_WALLPT, riser: MEP_RISER, align: MEP_ALIGN }
 };
 /** The common editor of an assembly over the main 3D scene. */
 const MEPED = asmEditor(MEPM.ed, MEP_VIEW);
@@ -278632,6 +280494,18 @@ function mepmCmd(name, arg) {
       return MEPED.tool({ k: 'wallpt', id: arg });
     case 'riser':
       return MEPED.tool({ k: 'riser', A: null });
+    case 'align': {
+      // at a part: its single free port is the first one
+      const one = e && st.sel.length === 1 ? asmPart(e, st.sel[0]) : null;
+      const fr = one ? st.ports.filter(q => q.part === one.id && q.state === 'free') : [];
+      MEPED.tool({ k: 'align', A: fr.length === 1 ? { part: one.id, port: fr[0].port } : null });
+      if (fr.length === 1) MEPUI.hint(MEP_HINT.align2);
+      return;
+    }
+    case 'alignOk':
+      return mepmAlignApply();
+    case 'alignNo':
+      return st.tool && st.tool.k === 'align' && mepmAlignDrop(st.tool);
     case 'wp': {
       // the next working plane (the key П), or the one named
       const ks = MEP_WP.map(x => x[0]);
@@ -278770,6 +280644,8 @@ function mepmCtxItems(x, y) {
         out.push({ a: 'hold:' + v, n: ((one.hold || '') === v ? '● ' : '○ ') + n, k: '' });
     }
   }
+  if (one && st.ports.some(q => q.part === one.id && q.state === 'free'))
+    out.push({ a: 'align', n: 'Выставить…', k: 'В' });
   out.push({ h: '' }, { a: 'del', n: 'Удалить', k: 'Del' });
   return out;
 }
@@ -279370,6 +281246,25 @@ function mepmOverlay() {
     for (const id of st.sel) {
       const pt = e.parts.find(p => p.id === id);
       if (pt) body(pt, 'rgba(37,99,235,.3)', 3);
+    }
+    // the command «Выставить»: the parts the solver may change (green), the locked ones that hold the chain (red), the first port (a ring)
+    const T = st.tool;
+    if (T && T.k === 'align' && !MEPM.ro) {
+      const of = id => e.parts.find(p => p.id === id);
+      if (T.chain && !T.plan) for (const id of T.chain.parts) if (of(id)) body(of(id), 'rgba(16,185,129,.42)', 5);
+      if (T.chain && !T.plan) for (const id of T.chain.locked || []) if (of(id)) body(of(id), 'rgba(226,60,60,.4)', 5);
+      const qa = T.A ? st.ports.find(q => q.part === T.A.part && q.port === T.A.port) : null;
+      const s = qa ? P2(qa.p) : null;
+      if (s && s.ok) {
+        g.save();
+        g.strokeStyle = '#10b981';
+        g.lineWidth = 3;
+        g.beginPath();
+        g.arc(s.x, s.y, 10, 0, Math.PI * 2);
+        g.stroke();
+        g.restore();
+        label(s, '1');
+      }
     }
     // the arrow of the flow on the selected piece
     if (st.sel.length === 1) {

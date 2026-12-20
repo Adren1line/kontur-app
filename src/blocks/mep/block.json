@@ -17,6 +17,7 @@
     "src/blocks/mep/mepm-core.js",
     "src/blocks/mep/mepm-ed.js",
     "src/blocks/mep/mepm-levels.js",
+    "src/blocks/mep/mepm-align.js",
     "src/blocks/mep/mepm-mode.js",
     "src/blocks/mep/mepm-ui.js",
     "src/blocks/mep/mepm-view.js",

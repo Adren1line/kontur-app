@@ -7,7 +7,7 @@
  */
 import { S } from '../../core/document.js';
 import { groupStats } from '../../ui/mep-dialog.js';
-import { brkA, panelDesignations } from '../routing/index.js';
+import { brkA, groupPhases, panelDesignations } from '../routing/index.js';
 import { esc } from '../uikit/index.js';
 
 const t = (x, y, s, sz = 2.5, a = 'middle', extra = '') =>
@@ -36,12 +36,16 @@ export function elecSchemeSvg() {
   const n = Math.max(1, G.length);
   const colW = 26,
     x0 = 70;
-  const W = Math.max(260, x0 + n * colW + 20),
-    H = 190;
+  const W = Math.max(260, x0 + n * colW + 20);
+  let H = 190;
   let s = '';
   let Ptot = 0;
   for (const g of G) Ptot += (st.get(g.n) || {}).P || 0;
-  const Ic = (Ptot * 0.7) / 230;
+  // the phases of the groups (TASK-ph1): with a three-phase input the main breaker goes by the most loaded phase
+  const GP = groupPhases(st);
+  const ph3 = GP.ph3;
+  const Ic = ((ph3 ? Math.max(...GP.load) : Ptot) * 0.7) / 230;
+  if (ph3) H += 10;
   const main = [25, 32, 40, 50, 63].find(a => a >= Ic * 1.25) || 63;
   const P_ = (S.x.panel && S.x.panel.head) || {};
   // the designations are the ones of the list of the apparatus (one function, through numbering over the panel)
@@ -50,22 +54,32 @@ export function elecSchemeSvg() {
   // input chain
   let y = 16;
   const xi = 30;
-  s += t(xi, y, 'Ввод 230 В', 2.5) + t(xi, y + 3.5, 'от этажного щита', 2);
+  s += t(xi, y, ph3 ? 'Ввод 380/220 В' : 'Ввод 230 В', 2.5) + t(xi, y + 3.5, 'от этажного щита', 2);
   y += 6;
   s += l(xi, y, xi, y + 4, 0.5);
   y += 4;
-  s += qf(xi, y) + t(xi + 5, y + 6, `${D.kind.main2 || 'QF1'} C${Math.max(32, main)} 2P`, 2.2, 'start');
+  s +=
+    qf(xi, y) +
+    t(
+      xi + 5,
+      y + 6,
+      ph3
+        ? `${D.kind.mcb4 || 'QF1'} C${Math.max(32, main)} 3P+N`
+        : `${D.kind.main2 || 'QF1'} C${Math.max(32, main)} 2P`,
+      2.2,
+      'start'
+    );
   y += 10;
   if (P_.meter !== false) {
     s +=
       r(xi - 5, y, 10, 7, 0.35) +
       t(xi, y + 4.8, 'Wh', 2.5) +
-      t(xi + 7, y + 4.5, `${D.kind.meter || D.kind.meter6 || 'PI1'} счётчик`, 2.2, 'start');
+      t(xi + 7, y + 4.5, `${D.kind.meter || D.kind.meter6 || D.kind.meter3 || 'PI1'} счётчик`, 2.2, 'start');
     y += 7;
     s += l(xi, y, xi, y + 2, 0.5);
     y += 2;
   }
-  if (P_.relay) {
+  if (P_.relay && !ph3) {
     s +=
       r(xi - 5, y, 10, 7, 0.35) +
       t(xi, y + 4.8, 'U', 2.5) +
@@ -80,13 +94,23 @@ export function elecSchemeSvg() {
     y += 8;
   }
   if (P_.uzoF) {
-    s += rcd(xi, y, '100 мА') + t(xi + 5, y + 5, `${D.kind.uzoF || 'QD1'} УЗО противопож.`, 2.2, 'start');
+    s +=
+      rcd(xi, y, '100 мА') +
+      t(
+        xi + 5,
+        y + 5,
+        `${(ph3 ? D.kind.uzo4 : D.kind.uzoF) || 'QD1'} УЗО противопож.${ph3 ? ' 4P' : ''}`,
+        2.2,
+        'start'
+      );
     y += 10;
   }
   s += l(xi, y, xi, 66, 0.5);
   // bus
   const yb = 66;
-  s += l(xi, yb, x0 + n * colW - colW / 2 + 4, yb, 1.2) + t(xi - 2, yb - 1.5, 'L, N, PE', 2.2, 'end');
+  s +=
+    l(xi, yb, x0 + n * colW - colW / 2 + 4, yb, 1.2) +
+    t(xi - 2, yb - 1.5, ph3 ? 'L1, L2, L3, N, PE' : 'L, N, PE', 2.2, 'end');
   // groups
   G.forEach((g, i) => {
     const x = x0 + i * colW;
@@ -121,6 +145,7 @@ export function elecSchemeSvg() {
       ['Наименование', g => g.name || ''],
       ['Аппарат', g => String(g.brk)],
       ['Кабель', g => (g.cable || '').replace('ВВГнг(А)-LS ', 'ВВГнг-LS ')],
+      ...(ph3 ? [['Фаза', g => 'L' + (GP.ph.get(g.n) || 1)]] : []),
       ['P, кВт', g => (((st.get(g.n) || {}).P || 0) / 1000).toFixed(2).replace('.', ',')],
       ['I, А', g => (((st.get(g.n) || {}).P || 0) / 220).toFixed(1).replace('.', ',')],
       ['L, м', g => (((st.get(g.n) || {}).L || 0) / 1000).toFixed(1).replace('.', ',')],
@@ -140,7 +165,9 @@ export function elecSchemeSvg() {
   s += t(
     10,
     yt + rows.length * rh + 7,
-    `Расчётная мощность ${(Ptot / 1000).toFixed(1).replace('.', ',')} кВт, Кс 0,7 → Iр ${Ic.toFixed(1).replace('.', ',')} А; вводной аппарат C${Math.max(32, main)}.`,
+    ph3
+      ? `Расчётная мощность ${(Ptot / 1000).toFixed(1).replace('.', ',')} кВт: L1 ${(GP.load[0] / 1000).toFixed(2).replace('.', ',')}, L2 ${(GP.load[1] / 1000).toFixed(2).replace('.', ',')}, L3 ${(GP.load[2] / 1000).toFixed(2).replace('.', ',')} кВт (перекос ${Math.round(GP.skew)} %); Кс 0,7 → Iр ${Ic.toFixed(1).replace('.', ',')} А по наиболее загруженной фазе; вводной аппарат C${Math.max(32, main)} 3P+N.`
+      : `Расчётная мощность ${(Ptot / 1000).toFixed(1).replace('.', ',')} кВт, Кс 0,7 → Iр ${Ic.toFixed(1).replace('.', ',')} А; вводной аппарат C${Math.max(32, main)}.`,
     2.4,
     'start'
   );

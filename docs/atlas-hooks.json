@@ -5542,6 +5542,33 @@
       "from": "TASK-mlk1"
     },
     {
+      "id": "mal1-mep-align",
+      "target": {
+        "kind": "block",
+        "name": "mep"
+      },
+      "title": "MEP-режим: «Выставить» — свести два порта подбором длин, поворотов, уклона и угла отвода",
+      "when": "нужно поправить команду «Выставить» (В): выбор портов, подсветку цепочки, решатель (какие детали меняются, допуски, уклон 1/D, замена или вставка отвода), призрак и строку «Что изменится», причины отказа",
+      "where": "src/blocks/mep/mepm-align.js: `mepmAlignPlan(Y, e, A, B)` (план на копии: { ok, cfg, lines, text, changed, stage } | { err, hint, parts }), `mepmAlignChain` (подсветка), внутри — `alnDofs` (степени свободы), `alnModel` / `alnRes` (невязка), `alnLM` (Левенберг — Марквардт), `alnSolve` / `alnPrune`, `alnApply` (asmSetLen / asmRotate), `alnWhy` (причина отказа), константы `ALN`; команда — `MEP_ALIGN` (таблица tools), `mepmAlign(A, B)`, `mepmAlignApply()`, команды `align` / `alignOk` / `alignNo` в `mepmCmd` (src/blocks/mep/mepm-ed.js); карточка — `mepmAlignHTML` (mepm-ui.js), подсветка — `mepmOverlay` (mepm-view.js), клавиша — `mepmKey` (mepm-mode.js)",
+      "how": "Степень свободы — изменение одной детали, которое двигает сторону сборки за ней: длина трубы (дальний конец вдоль оси), поворот фитинга вокруг оси порта к другой стороне, наклон горизонтальной трубы вокруг горизонтальной оси через неподвижный конец. Допустима, если двигаемая сторона держит один из двух портов и не держит закреплённых деталей и состыкованных портов (кроме оси поворота). Стороны вложены, место порта — произведение экспонент от основания к концу (оси — в текущем положении). Неизвестные ищет Левенберг — Марквардт по невязке: зазор портов, сумма их направлений, уклоны и вертикальность двигаемых труб, малый вес изменений (перевзвешивание ≈ сумма модулей и обрезка — меняется меньше деталей). Этапы: длины + повороты → + наклон → замена отвода (`asmSwap`, семейство того же DN) → отвод на свободном порту (`mepmInsert`). План проверяется настоящими операциями ядра на копии и применяется в `mepmOp` одним шагом (страж замка остаётся). Незакреплённая отдельная часть переносится целиком (`asmConnect`)",
+      "tests": [
+        "1740-mal1-align-len",
+        "1741-mal1-align-turn",
+        "1742-mal1-align-slope",
+        "1743-mal1-align-elbow",
+        "1744-mal1-align-locked-tee",
+        "1745-mal1-align-refuse",
+        "1746-mal1-align-browser"
+      ],
+      "rules": [
+        "закреплённые детали, выпуски приборов и стояки решатель не двигает: степени свободы с ними не строятся, применённый план проходит `mepmLockGuard`",
+        "наименьший уклон канализации — только `Y.slopeMin` (sewSlopeMin = 1/D); числа `ALN` — допуски и веса решателя, не данные изделий",
+        "план ничего не меняет в документе до «Применить»"
+      ],
+      "nav": true,
+      "from": "TASK-mal1"
+    },
+    {
       "id": "mrs1-riser-asm",
       "target": {
         "kind": "block",
@@ -5644,6 +5671,30 @@
       ],
       "nav": true,
       "from": "TASK-mpf1"
+    },
+    {
+      "id": "ph1-panel-phases",
+      "target": {
+        "kind": "block",
+        "name": "electrical"
+      },
+      "title": "Фазы групп щита, провода по фазам, гребёнка N, вводные клеммы Feed-in, одна таблица цветов жил (2D = 3D)",
+      "when": "трёхфазный ввод, распределение групп по L1/L2/L3, ручная фаза группы, перекос фаз, фаза провода и его цвет в 2D/3D, питание гребёнки по фазам, синяя гребёнка N над аппаратами 1P+N, клемма ввода на гребёнку",
+      "where": "src/blocks/routing/group-phases.js (`panelIs3ph`, `groupPhases`, `PHASE_HOOK`); electrical/elec-api.js `elecGroupPhase`; electrical/panel.js (`buildPanel`, `panelMain`, `panelCombRuns` — nx / skip, `panelTeethPhases`, `panelModPhases`, `phasesHTML`, `modPhaseHTML`, `panelChecks`, `comb3RowHTML(L, true)`); electrical/panel-wiring.js (`PANEL_CORE`, `PWNAME`, `panelCoreOf`, `autoWires` — ph / fi, `wirePhase`, `panelWires`, `feedInPoints`, `panelBoxes`, `pathBands`); electrical/comb-n.js (`COMBN`, `combWin`, `combNBox`, `combN3D`, `feedInBox`, `feedIn3D`, `combNSvg`, `feedInSvg`, `combNSpec`); electrical/panel-front.js (`pfTop`, `pfPhase`, `pfStyle`); din-modules.js `comb3D(..., skip)`; views/schemes.js `elecSchemeSvg`; ui/mep-dialog.js `groupPhaseCell`",
+      "how": "Трёхфазность — первый вводной аппарат `mcb4` (до сборки — `S.x.panel.head.ph3`). Фаза группы: ручная `S.elec.groups[].ph` (1…3), иначе — зафиксированная гребёнкой 3P (`PHASE_HOOK.fixed` = `panelTeethPhases`: модуль i прогона → (i mod 3) + 1), иначе LPT по мощности (`groupStats`). Однофазная гребёнка при 3P-вводе режется по фазам (`panelCombRuns`). `autoWires`: ввод L1–L3 на полюса 0–2 вводного, провод питания автомата — от полюса фазы фидера, прогон под гребёнкой питается один раз на (источник, фаза) — `fi: true`; гребёнка N (`nx` — полюса N rcbo / mcb1n, `skip` — модули без фазного зуба) питается одним N. Цвет — `PANEL_CORE[panelCoreOf(w)]` и в `pfStyle`, и в `wires3D` (PE в 3D — зелёные полосы `pathBands`). Клеммы Feed-in — концы `fi`-проводов при `S.x.panel.feedIn === 'clamp'` (`feedInPoints`), в 3D над окном модели, в проверке коллизий — коробки `panelBoxes` (не помещаются под жёлобом при шаге рядов 125 мм). Размеры гребёнки N / клемм — промер (`COMBN`), шаг 17,5 мм — ABB BS9 1/12 NA. Тесты 1730–1734",
+      "tests": [
+        "1730-ph1-group-phases",
+        "1731-ph1-phase-wiring",
+        "1732-ph1-comb-n-feed-in",
+        "1733-ph1-core-colours",
+        "1734-ph1-panel-3pn-browser"
+      ],
+      "rules": [
+        "R13",
+        "R14"
+      ],
+      "nav": true,
+      "from": "TASK-ph1"
     }
   ]
 }

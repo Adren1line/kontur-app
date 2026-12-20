@@ -9,6 +9,8 @@ setTimeout(() => {
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
+    // ph1: one table of the cores for the drawing and the 3D (panel-wiring.js PANEL_CORE)
+    const PF_COL = { L1: PANEL_CORE.L1.col, L2: PANEL_CORE.L2.col, L3: PANEL_CORE.L3.col, N: PANEL_CORE.N.col, PE: PANEL_CORE.PE.col, PEg: PANEL_CORE.PE.alt, X: PANEL_CORE.X.col };
     /** Parallel pieces of two different wires that lie on each other: [{ i, j, at }]. */
     const overlaps = plan => {
       const segs = [];

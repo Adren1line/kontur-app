@@ -93,7 +93,7 @@ Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes
 | `flOf` | 461 | — |  |
 | `defineTools: fout` | 578 | — | Напольная розетка / лючок / вывод |
 
-### src/blocks/routing/index.js (58 строк)
+### src/blocks/routing/index.js (59 строк)
 
 Публичный API блока routing; генерируется tools/imports.js — не править вручную
 
@@ -107,6 +107,16 @@ Position designations of the panel apparatus (ГОСТ 2.710, through numbering 
 |---|---|---|---|
 | `planMods` | 52 | — | The modules «Собрать щит» puts for the groups, in its order (without power supplies and buses): [{ id, k, g }] |
 | `panelDesignations` | 78 | э | Designations of the panel apparatus, numbered through the panel in the order of the modules: QF1, QF2…, QD1…, FV1… Returns { byMod: Map(mod… (electrical 1, views 1) |
+
+### src/blocks/routing/group-phases.js (76 строк)
+
+The phases of the groups of the panel (TASK-ph1, owner 2026-12-20): with a three-phase input every single-phase group sits on L1, L2 or L3
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `PHASE_HOOK` | 17 | э | The hooks of the phases: `fixed()` — the groups whose phase the assembly fixes (a breaker under a 3P comb takes the phase of its tooth: Map… (electrical 1) |
+| `panelIs3ph` | 23 | э | Is the input of the panel three-phase: the first input device of the assembly is the breaker 3P+N (`mcb4`), or — before the panel is assemb… (electrical 1) |
+| `groupPhases` | 40 | э | The phases of the groups (electrical 1, shell 1, views 1) |
 
 ### src/blocks/routing/flow-path.js (434 строк)
 

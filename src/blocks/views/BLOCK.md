@@ -192,7 +192,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | model | 1 | 28 / 143 | ок |
 | catalog | 2 | 1 / 1 | мимо depends |
 | commands | 2 | 9 / 17 | ок |
-| routing | 2 | 1 / 2 | ок |
+| routing | 2 | 1 / 3 | ок |
 | spec | 2 | 4 / 27 | ок |
 | uikit | 2 | 18 / 49 | ок |
 | view2d | 2 | 14 / 52 | ок |
@@ -245,7 +245,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/pie3d.js` | 588 | Wall "pie" in 3D and layered walls for views |
 | `src/blocks/views/qr.js` | 563 | QR code of the help page of an element (task 13): the encoder of the standard ISO/IEC 18004 (byte mode, UTF-8, error correction L / M / Q / H, versions 1–10, t… |
 | `src/blocks/views/sbox-view.js` | 361 | «3D-вид с секущим кубом» — обычный (не инженерный) 3D-вид как в Revit: модель внутри секущего куба, тонировка материалов с чёрными кромками или «скрытые линии»… |
-| `src/blocks/views/schemes.js` | 152 | Generated schemes for sheets: the single-line diagram of the apartment panel (input, main switch, meter, surge protection, fire RCD, the bus, every group with… |
+| `src/blocks/views/schemes.js` | 179 | Generated schemes for sheets: the single-line diagram of the apartment panel (input, main switch, meter, surge protection, fire RCD, the bus, every group with… |
 | `src/blocks/views/sheet-model.js` | 344 | Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b… |
 | `src/blocks/views/sheet-pic.js` | 765 | The item «Изображение» of a sheet (`t: 'pic'`, not the drawing `img` of the program): a loaded picture or a render of the 3D view in a frame with a title and a… |
 | `src/blocks/views/sheet-render.js` | 1307 | Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod… |
@@ -261,7 +261,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1061 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 31 модулей, 17796 строк.
+Итого: 31 модулей, 17823 строк.
 <!-- auto:end -->
 
 ## Инварианты

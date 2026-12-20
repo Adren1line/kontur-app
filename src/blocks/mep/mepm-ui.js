@@ -71,6 +71,11 @@ const MEP_TOOLS = [
     'Стояк канализации через этажи: точка на полу, затем этажи «с … по …» или отметки (Enter — этот этаж) · СТОЯК'
   ],
   ['clamp', 'Крепление', 'Хомут на трубу: точка на трубе, шпилька до ближайшей стены или плиты'],
+  [
+    'align',
+    'Выставить',
+    'Выставить (В): два порта — программа подберёт длины труб, повороты фитингов, уклон и при необходимости угол отвода, чтобы порты сошлись; закреплённые детали не трогаются'
+  ],
   ['del', 'Удалить', 'Удалить выбранные детали (Delete)'],
   ['disc', 'Разъединить', 'Разъединить соединённый порт', true],
   ['copy', 'Копировать', 'Копировать выбранные детали', true],
@@ -85,6 +90,8 @@ const MEP_ICO = {
   move: '<path d="M10 2v16M2 10h16M7.5 4.5L10 2l2.5 2.5M7.5 15.5L10 18l2.5-2.5M4.5 7.5L2 10l2.5 2.5M15.5 7.5L18 10l-2.5 2.5"/>',
   copy: '<rect x="3" y="3" width="10" height="10" rx="1.5"/><path d="M7 15.5V17h10V7h-1.5"/>',
   clamp: '<circle cx="10" cy="13" r="4"/><path d="M10 9V2.5M6.5 2.5h7"/>',
+  align:
+    '<circle cx="4" cy="15.5" r="2.3"/><circle cx="16" cy="4.5" r="2.3"/><path d="M6 13.5l7.8-7.2M9.5 6.3h4.3v4.3"/>',
   dock: '<rect x="12" y="4.5" width="5.5" height="11" rx="1"/><path d="M2 10h7.5M7 7.5L9.5 10 7 12.5"/>',
   del: '<path d="M4 6h12M8 6V4h4v2M6 6l1 10.5h6L14 6"/>',
   undo: '<path d="M7.5 4.5L4 8l3.5 3.5M4 8h8.5a4 4 0 010 8H10"/>',
@@ -382,6 +389,8 @@ function mepmFloatHTML(Y, e, st) {
       : IB('lock', 'Закрепить деталь: ни длина соседней трубы, ни перенос, ни поворот её не сдвинут (L)')
   );
   if (!I.fix) h.push(IB('group', 'Выбрать всё соединённое'));
+  if (!I.fix && I.ports.some(q => q.state === 'free'))
+    h.push(IB('align', 'Выставить (В): свести свободный порт этой детали с другим портом'));
   h.push(IB('del', 'Удалить (Delete)'));
   return mepmHtml(h.join(''));
 }
@@ -535,6 +544,43 @@ function asmHTML(Y, e) {
   if (ch.length > 12) h.push(`<div class="mepm-note">… ещё ${ch.length - 12}</div>`);
   return mepmHtml(h.join(''));
 }
+/**
+ * The card of the command «Выставить» (T — the command): the step, the parts that may change, the lines «что изменится» of the plan with «Применить» /
+ * «Отмена», or the reason of a refusal with what to unlock or to add.
+ */
+function mepmAlignHTML(Y, e, T) {
+  const h = ['<div class="mepm-h">Выставить</div>'];
+  const nm = id => {
+    const pt = e ? asmPart(e, id) : null;
+    return pt ? (Y.kit.name ? Y.kit.name(e, pt) : pt.k) : id;
+  };
+  if (!T.A)
+    h.push(
+      '<div class="mepm-note">1. Щёлкните по первому порту — свободному порту сборки, который нужно подвести.</div>'
+    );
+  else {
+    h.push(mepmRow('Первый порт', esc(nm(T.A.part) + ' · ' + T.A.port)));
+    if (!T.plan && !T.err)
+      h.push(
+        '<div class="mepm-note">2. Щёлкните по второму порту — свободному порту сборки, выпуску прибора или стояку. Зелёным подсвечены детали, которые можно менять; закреплённые не трогаются.</div>'
+      );
+  }
+  if (T.err) {
+    h.push(`<div class="mepm-note bad" id="mepmAlignErr">${esc(T.err.err)}</div>`);
+    if (T.err.hint) h.push(`<div class="mepm-note warn">${esc(T.err.hint)}</div>`);
+    h.push('<div class="mepm-btns"><button data-c="alignNo">Другой второй порт</button></div>');
+  }
+  if (T.plan) {
+    h.push('<div class="mepm-sub">Что изменится</div>');
+    h.push(
+      `<div class="mepm-note warn" id="mepmAlignText">${T.plan.lines.length ? T.plan.lines.map(l => esc(l.n)).join('<br>') : esc(T.plan.text)}</div>`
+    );
+    h.push(
+      '<div class="mepm-btns"><button data-c="alignOk" class="pri" title="Применить одним шагом (Enter)">Применить</button><button data-c="alignNo" title="Отказаться (Esc)">Отмена</button></div>'
+    );
+  }
+  return mepmHtml(h.join(''));
+}
 /** Refreshes the property panel (right). */
 function mepmSideDraw() {
   const el = MEPUIS.root && MEPUIS.root.querySelector('#mepmSide');
@@ -548,7 +594,9 @@ function mepmSideDraw() {
   if (was) MEPUIS.asmOpen = was.open;
   if (MEPM.offer && MEPM.offer.parts && MEPM.offer.parts.length) MEPUIS.asmOpen = true;
   let top = '';
-  if (st.tool && st.tool.k === 'ins' && !MEPM.ro)
+  if (st.tool && st.tool.k === 'align' && !MEPM.ro)
+    top = '<div class="mepm-card" id="mepmAlign">' + mepmAlignHTML(Y, e, st.tool) + '</div>';
+  else if (st.tool && st.tool.k === 'ins' && !MEPM.ro)
     top = '<div class="mepm-card" id="mepmIns">' + mepmInsHTML(st.tool) + '</div>';
   else if (e && st.sel.length === 1) {
     const I = mepmPartInfo(Y, e, st.sel[0]);

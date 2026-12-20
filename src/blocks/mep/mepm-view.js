@@ -412,6 +412,25 @@ function mepmOverlay() {
       const pt = e.parts.find(p => p.id === id);
       if (pt) body(pt, 'rgba(37,99,235,.3)', 3);
     }
+    // the command «Выставить»: the parts the solver may change (green), the locked ones that hold the chain (red), the first port (a ring)
+    const T = st.tool;
+    if (T && T.k === 'align' && !MEPM.ro) {
+      const of = id => e.parts.find(p => p.id === id);
+      if (T.chain && !T.plan) for (const id of T.chain.parts) if (of(id)) body(of(id), 'rgba(16,185,129,.42)', 5);
+      if (T.chain && !T.plan) for (const id of T.chain.locked || []) if (of(id)) body(of(id), 'rgba(226,60,60,.4)', 5);
+      const qa = T.A ? st.ports.find(q => q.part === T.A.part && q.port === T.A.port) : null;
+      const s = qa ? P2(qa.p) : null;
+      if (s && s.ok) {
+        g.save();
+        g.strokeStyle = '#10b981';
+        g.lineWidth = 3;
+        g.beginPath();
+        g.arc(s.x, s.y, 10, 0, Math.PI * 2);
+        g.stroke();
+        g.restore();
+        label(s, '1');
+      }
+    }
     // the arrow of the flow on the selected piece
     if (st.sel.length === 1) {
       const pt = e.parts.find(p => p.id === st.sel[0]);
