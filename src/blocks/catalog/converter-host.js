@@ -8,6 +8,7 @@
  *   the catalogue (name, category, tags, parameters) and the elements deleted in the catalogue since the last time;
  * - «Открыть в конверторе» on a catalogue card opens that element in the converter for editing.
  */
+import { plural } from '../../core/geom.js';
 import { openCatalog } from '../../ui/catalog.js';
 import { exportLibrary, packAsset, unpackAsset } from '../io/index.js';
 import { log, openWindow } from '../uikit/index.js';
@@ -84,7 +85,7 @@ function onMessage(e) {
     idb.putMany('assets', list);
     if (catalogShown()) openCatalog();
     if (n === 1) log(`Каталог: «${list[0].name}» — из конвертора (общая библиотека)`);
-    else if (n) log(`Каталог: общая библиотека с конвертором — ${n} элементов`);
+    else if (n) log(`Каталог: общая библиотека с конвертором — ${n} ${plural(n, 'элемент', 'элемента', 'элементов')}`);
     return;
   }
   if (m.op === 'saveLib') {

@@ -1,6 +1,6 @@
 // HTML template lint (third layer against markup from someone else's file, SEC-7): in a template literal that builds
 // markup (its text has a tag or ends inside an attribute), every ${…} must be safe:
-//   esc(…) / safeCol(…) / escNum(…) / safeImg(…) / safeThumb(…) / fmt(…) / fmtMoney(…) / Math.*(…) / Number(…) / parseInt / parseFloat
+//   esc(…) / safeCol(…) / escNum(…) / safeImg(…) / safeThumb(…) / fmt(…) / fmtMoney(…) / fmtNum(…) / plural(…) / Math.*(…) / Number(…) / parseInt / parseFloat
 //   / encodeURIComponent / a call of a function that returns ready HTML (HTML_FN below) / a literal / a nested template
 //   (checked by itself) / arithmetic (- * / %, unary + -) / x.toFixed(n) / cond ? safe : safe / a && safe / safe || safe
 //   / list.map(x => safe).join(…) / an identifier from SAFE_ID.
@@ -12,7 +12,7 @@ const fs = require('fs'), path = require('path'), acorn = require('acorn');
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
 const BASE = path.join(__dirname, 'html-lint-baseline.json');
-const SAFE_CALL = new Set(['esc', 'safeCol', 'escNum', 'safeImg', 'safeThumb', 'fmt', 'fmtMoney', 'Number', 'albMm', 'parseInt', 'parseFloat', 'encodeURIComponent', 'isFinite']);
+const SAFE_CALL = new Set(['esc', 'safeCol', 'escNum', 'safeImg', 'safeThumb', 'fmt', 'fmtMoney', 'fmtNum', 'plural', 'Number', 'albMm', 'parseInt', 'parseFloat', 'encodeURIComponent', 'isFinite']);
 // functions that return ready, escaped HTML (their own templates are checked where they are written)
 const HTML_FN = new Set([
   'qrNum', 'qrRaw', 'hlpRaw', 'hlpMark', 'hlpSel', 'uiHooks.helpBadge',

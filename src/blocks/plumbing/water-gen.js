@@ -13,7 +13,7 @@
  * Generated pipes carry gen: 'water' — running the command again replaces them.
  */
 import { S, visible } from '../../core/document.js';
-import { P, dist, inPoly } from '../../core/geom.js';
+import { P, dist, fmtNum, inPoly } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { entsPush, entsSplice, newId } from '../../core/model-api.js';
 import { asmAutoBlock } from '../assembly/index.js';
@@ -475,7 +475,7 @@ function waterGenCmd() {
   if (r.err) return log(r.err, true);
   const len = r.pipes.reduce((s, e) => s + e.pts.reduce((a, p, i) => (i ? a + dist(e.pts[i - 1], p) : 0), 0), 0);
   log(
-    `Водоснабжение: от коллектора проложено линий ${r.pipes.length}, по плану ${(len / 1000).toFixed(1)} м (PEX в полу, линии рядом — в общих коридорах, обход стен, приборов и мебели).` +
+    `Водоснабжение: от коллектора проложено линий ${r.pipes.length}, по плану ${fmtNum(len / 1000, 1)} м (PEX в полу, линии рядом — в общих коридорах, обход стен, приборов и мебели).` +
       (r.warn.length ? ` Замечаний: ${r.warn.length}.` : '') +
       ' Повторный запуск перекладывает трассы заново.'
   );

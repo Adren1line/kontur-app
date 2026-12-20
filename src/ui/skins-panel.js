@@ -24,6 +24,7 @@ import { FIXK, MFC, sanAll } from '../blocks/plumbing/index.js';
 import { esc, log, openWindow } from '../blocks/uikit/index.js';
 import { render } from '../blocks/view2d/index.js';
 import { req3, sync3DSoon } from '../blocks/view3d/index.js';
+import { plural } from '../core/geom.js';
 import { safeThumb } from './command-line.js';
 
 const SK_ANCH = {
@@ -70,7 +71,7 @@ export function skinSlotsInit() {
   for (let n = 1; n <= 5; n++)
     skinSlot('el.frame.' + n, {
       grp: 'Электрика · рамки',
-      n: `Рамка на ${n} ${n === 1 ? 'пост' : n < 5 ? 'поста' : 'постов'}`,
+      n: `Рамка на ${n} ${plural(n, 'пост', 'поста', 'постов')}`,
       env: [85 + 71 * (n - 1), 12, 85],
       hint: 'Модель горизонтальной рамки: задняя грань к стене, окна постов с шагом 71 мм. В вертикальном блоке рамка поворачивается сама.'
     });

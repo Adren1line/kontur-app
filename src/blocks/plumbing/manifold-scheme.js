@@ -5,6 +5,7 @@
  * the collector tab, the list of the parts and the bill of materials, the rows of the property panel of the node.
  */
 import { $ } from '../../core/env.js';
+import { plural } from '../../core/geom.js';
 import { esc } from '../uikit/index.js';
 import { mpCabBox, mpKind, mpLay, mpNoArt, mpPorts } from './manifold-parts.js';
 import { MFT, manifoldState, mfCfg, mfItems, mfNodes, mfPowerHTML } from './manifold.js';
@@ -133,7 +134,7 @@ export function mpSchemeTab(el, e) {
   const nodes = mfNodes();
   const c = mfCfg(e);
   const items = mfItems(e);
-  el.innerHTML = `<div class="mfx-bar mfx-schbar">${nodes.length > 1 ? `<select id="mfNode" aria-label="Узел">${nodes.map((n, i) => `<option value="${esc(n.id)}" ${n.id === e.id ? 'selected' : ''}>Узел ${i + 1}: ${esc(MFT[mfCfg(n).type] || '')}</option>`).join('')}</select>` : ''}<span class="mfx-sum">${(c.parts || []).length} деталей · ${(c.links || []).length} соединений · ${items.length} поз. в составе</span><span class="mfx-fill"></span><button class="btn" data-mfsheet="asm" title="Выходная графика узла на лист: изометрия, сборка">На лист: сборка</button><button class="btn" data-mfsheet="exp" title="Выходная графика узла на лист: счётчики, краны защиты и контроллер вынесены в сторону">С выносом</button><button class="btn" id="mfGo" title="Показать узел в сцене">В сцене</button></div>
+  el.innerHTML = `<div class="mfx-bar mfx-schbar">${nodes.length > 1 ? `<select id="mfNode" aria-label="Узел">${nodes.map((n, i) => `<option value="${esc(n.id)}" ${n.id === e.id ? 'selected' : ''}>Узел ${i + 1}: ${esc(MFT[mfCfg(n).type] || '')}</option>`).join('')}</select>` : ''}<span class="mfx-sum">${(c.parts || []).length} ${plural((c.parts || []).length, 'деталь', 'детали', 'деталей')} · ${(c.links || []).length} ${plural((c.links || []).length, 'соединение', 'соединения', 'соединений')} · ${items.length} поз. в составе</span><span class="mfx-fill"></span><button class="btn" data-mfsheet="asm" title="Выходная графика узла на лист: изометрия, сборка">На лист: сборка</button><button class="btn" data-mfsheet="exp" title="Выходная графика узла на лист: счётчики, краны защиты и контроллер вынесены в сторону">С выносом</button><button class="btn" id="mfGo" title="Показать узел в сцене">В сцене</button></div>
    <p class="hint mfx-sum">${mfPowerHTML(e)}</p>
    <div class="mfx-scheme"><div class="pnsvg mfschem">${mpSvg(e)}</div><div class="mfx-side"><div class="mfx-h">Состав узла</div><div class="tblwrap"><table class="mtbl"><thead><tr><th>Позиция</th><th class="n">Кол-во</th></tr></thead><tbody>${items.map(([n, q]) => `<tr><td>${esc(mpNoArt(n))}</td><td class="n">${q}</td></tr>`).join('')}</tbody></table></div><p class="hint">Правка узла — на вкладке «Конструктор».</p></div></div>`;
   const nsel = el.querySelector('#mfNode');

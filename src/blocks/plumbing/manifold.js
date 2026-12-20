@@ -5,7 +5,7 @@
  */
 import { S, ensureLayer, visible } from '../../core/document.js';
 import { $, D2R, TAU } from '../../core/env.js';
-import { clamp, dist } from '../../core/geom.js';
+import { clamp, dist, plural } from '../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../core/history.js';
 import { sanPipe } from '../../core/loft.js';
 import { MB, segQ } from '../../core/mesh.js';
@@ -2114,7 +2114,7 @@ export function mfItems(e) {
   const grp = new Map();
   for (const L of c.lines) {
     add(
-      `Коллектор ${PSYS[L.sys].n} ${L.dn} на ${L.outs.length} выходов ${L.out}${c.type === 'ufh' ? ' (гребёнка ТП)' : ''}`
+      `Коллектор ${PSYS[L.sys].n} ${L.dn} на ${L.outs.length} ${plural(L.outs.length, 'выход', 'выхода', 'выходов')} ${L.out}${c.type === 'ufh' ? ' (гребёнка ТП)' : ''}`
     );
     for (const k of L.inlet)
       if (k.k === 'tgrp' && mfGrpRec(k)) grp.set(mfGrpRec(k), (grp.get(mfGrpRec(k)) || 0) + 1);

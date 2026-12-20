@@ -182,7 +182,8 @@
     ok(!/value="cond"/.test(XT.pipe.panel(pp50)), 'panel: no collector for pp');
     XT.pipe.onSet(rv, 'sser', 'pp');
     ok(rv.d === 110, 'back to pp: DN90 → 110');
-    ok(SEW_MIN[90] === 0.02, 'min slope for DN90');
+    // the least slope is the rule 1/D of СП 30.13330.2020, 19.1 for every DN (the table SEW_MIN with 0,02 for DN90 is gone: the owner's decision)
+    ok(Math.abs(sewSlopeMin(90) - 1 / 90) < 1e-12, 'min slope for DN90: 1/90');
     // --- 4. the long socket (compensation) on a long run
     S.ents.length = 0;
     bump();

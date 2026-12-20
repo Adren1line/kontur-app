@@ -17,6 +17,7 @@ import {
   dot,
   filletPoly,
   fmt,
+  fmtNum,
   inPoly,
   mul,
   nrm,
@@ -535,10 +536,10 @@ XT.opening = {
     rows.push(['Отделка откосов', 'reveal', 's', Object.entries(OPREVEAL)], ['Наличник по контуру', 'casing', 'b']);
     if (e.casing) rows.push(['Ширина наличника, мм', 'casingW', 'n']);
     rows.push(
-      ['Площадь проёма', `${opArea(e).toFixed(2)} м²`, 'r'],
+      ['Площадь проёма', `${fmtNum(opArea(e), 2)} м²`, 'r'],
       [
         'Откосы (периметр)',
-        `${(R.L / 1000).toFixed(2)} м${R.curved ? `, из них криволинейно ${(R.curved / 1000).toFixed(2)} м` : ''}`,
+        `${fmtNum(R.L / 1000, 2)} м${R.curved ? `, из них криволинейно ${fmtNum(R.curved / 1000, 2)} м` : ''}`,
         'r'
       ]
     );

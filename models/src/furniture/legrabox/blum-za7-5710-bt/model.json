@@ -1,0 +1,39 @@
+{
+  "id": "blum-za7-5710-bt",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "LEGRABOX",
+  "art": "ZA7.5710.BT",
+  "name": "Заглушка LEGRABOX внутренняя, высота N, прямоугольная, с углублением ZA7.5710.BT",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum ZA7.5710.BT Заглушка LEGRABOX внутренняя, высота N, прямоугольная, с углублением",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      3.3,
+      23,
+      60.5
+    ],
+    "kind": "cap",
+    "descEn": "LEGRABOX cover cap, internal, height N, rectangular, non-handed, indented (blum)",
+    "tris": 1457,
+    "src": "https://3dwarehouse.sketchup.com/model/1f244464-ebc3-4a9a-8c56-ccf46c4dbff0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "nonHanded": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "LEGRABOX cover cap, internal, height N, rectangular, non-handed, indented (blum)"
+}

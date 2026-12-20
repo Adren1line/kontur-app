@@ -7,6 +7,7 @@
  * правила: что является узлом, источником и приёмником.
  */
 import { S, visible } from '../../core/document.js';
+import { plural } from '../../core/geom.js';
 import { flowAxisFit, flowInfoProvider, flowPathOf, flowPlen, flowProvider, flowSolve } from '../routing/index.js';
 import { FIXK } from './fixtures.js';
 import { VMAX, pipeHyd } from './pipe-network.js';
@@ -63,7 +64,7 @@ function pipeFlowPath(e) {
   const rootFix = k => {
     const I = info.get(k);
     if (!I || !I.f) return false;
-    return sewer ? I.f.kind === 'riserK' : !I.mf && isSrc(I.f, sys);
+    return sewer ? I.f.kind === 'riserK' || I.f.view === 'riser' : !I.mf && isSrc(I.f, sys);
   };
   const rootMf = k => {
     const I = info.get(k);
@@ -108,7 +109,7 @@ function pipeFlowPath(e) {
       (ds.length ? `, Ø${Math.min(...ds)}–${Math.max(...ds)}` : ''),
     rev
       ? sewer
-        ? `Стоков: ${consumers} приборов → стояк`
+        ? `Стоков: ${consumers} ${plural(consumers, 'прибор', 'прибора', 'приборов')} → стояк`
         : `Приборов: ${consumers} → к коллектору / котлу`
       : `К приборам: ${consumers}`
   ];

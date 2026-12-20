@@ -5,7 +5,7 @@
  */
 import { S, ensureLayer, view } from '../../../core/document.js';
 import { C, D2R, TAU, TFONT, ctx } from '../../../core/env.js';
-import { P, add, clamp, dist, dot, fmt, inPoly, mul, segPt, sub } from '../../../core/geom.js';
+import { P, add, clamp, dist, dot, fmt, fmtNum, inPoly, mul, segPt, sub } from '../../../core/geom.js';
 import { changed, pushUndo } from '../../../core/history.js';
 import { MB } from '../../../core/mesh.js';
 import { entsPush, newId, selSet } from '../../../core/model-api.js';
@@ -582,7 +582,7 @@ XT.reinf = {
       changed();
       const c = loadCheck(L);
       log(
-        `Нагрузка на консоль: ${L.kg} кг (столешница + 50 кг облокачивания, динамика ×2) → ${c.verdict} (${Math.round(c.u * 100)}%)`,
+        `Нагрузка на консоль: ${L.kg} кг (столешница + 50 кг облокачивания, динамика ×2) → ${c.verdict} (${Math.round(c.u * 100)} %)`,
         c.u > 1
       );
     }
@@ -649,7 +649,7 @@ XT.reinf = {
         put(
           S_,
           'tb' + e.size,
-          { name: `Труба профильная ${tubeName(e.size)} (≈${tp.kg.toFixed(2)} кг/м)`, u: 'м' },
+          { name: `Труба профильная ${tubeName(e.size)} (≈${fmtNum(tp.kg, 2)} кг/м)`, u: 'м' },
           r => {
             r.q += L / 1000;
             r.ids.push(e.id);
@@ -684,7 +684,7 @@ XT.reinf = {
       put(
         S_,
         'ps' + e.kind + e.th,
-        { name: `${PANEL_M[e.kind].n} ${e.th} мм, листов 2500×1250 (запас 15%)`, u: 'шт' },
+        { name: `${PANEL_M[e.kind].n} ${e.th} мм, листов 2500×1250 (запас 15 %)`, u: 'шт' },
         r => {
           r.A = (r.A || 0) + A;
           r.q = Math.ceil((r.A * 1.15) / 3.125);
@@ -753,9 +753,9 @@ export function loadCheck(L) {
     T1 = M / s / nt + Fh / n;
   out.lines.push([
     '',
-    `Расчётная сила: ${L.kg} кг × g × ${k} = ${(F / 1000).toFixed(2)} кН (верт. ${(Fv / 1000).toFixed(2)}, от стены ${(Fh / 1000).toFixed(2)})`
+    `Расчётная сила: ${L.kg} кг × g × ${k} = ${fmtNum(F / 1000, 2)} кН (верт. ${fmtNum(Fv / 1000, 2)}, от стены ${fmtNum(Fh / 1000, 2)})`
   ]);
-  if (ec) out.lines.push(['', `Момент от выноса ${ec} мм: ${(M / 1e6).toFixed(3)} кН·м → вырыв верхнего ряда`]);
+  if (ec) out.lines.push(['', `Момент от выноса ${ec} мм: ${fmtNum(M / 1e6, 3)} кН·м → вырыв верхнего ряда`]);
   out.lines.push(['', `На один крепёж: срез ${V1.toFixed(0)} Н, вырыв ${T1.toFixed(0)} Н (${n} шт, плечо ${s} мм)`]);
   const us = [];
   const W = H.w;
@@ -844,7 +844,7 @@ export function loadCheck(L) {
     const Mr = Fv1 * a;
     out.lines.push([
       '',
-      `На одну консоль: ${(Fv1 / 1000).toFixed(2)} кН на плече ${Math.round(a)} мм → момент в заделке ${(Mr / 1e6).toFixed(3)} кН·м`
+      `На одну консоль: ${fmtNum(Fv1 / 1000, 2)} кН на плече ${Math.round(a)} мм → момент в заделке ${fmtNum(Mr / 1e6, 3)} кН·м`
     ]);
     chk('Изгиб консоли σ, МПа', Mr / tp.W, R_STEEL);
     const f = (Fv1 * a * a * (3 * r.out - a)) / (6 * E_STEEL * tp.I);
@@ -1062,7 +1062,7 @@ XT.load = {
           ]
         ]
       ]) +
-      `<div class="verd ${c.u > 1 ? 'bad' : c.u > 0.8 ? 'warn' : 'ok'}"><b>${esc(c.verdict)}</b><span>${Math.round(c.u * 100)}% · опора: ${esc(c.support)}</span></div><ul class="calc">${c.lines.map(([k, t]) => `<li class="${k}">${esc(t)}</li>`).join('')}</ul>`
+      `<div class="verd ${c.u > 1 ? 'bad' : c.u > 0.8 ? 'warn' : 'ok'}"><b>${esc(c.verdict)}</b><span>${Math.round(c.u * 100)} % · опора: ${esc(c.support)}</span></div><ul class="calc">${c.lines.map(([k, t]) => `<li class="${k}">${esc(t)}</li>`).join('')}</ul>`
     );
   },
   onSet(e, p, v) {

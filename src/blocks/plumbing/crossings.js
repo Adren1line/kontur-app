@@ -5,7 +5,7 @@
  */
 import { S, documentState, view, visible } from '../../core/document.js';
 import { C, TAU, ctx } from '../../core/env.js';
-import { P, add, dist, fmt, mul, nrm, segPt, sub } from '../../core/geom.js';
+import { P, add, dist, fmt, mul, nrm, plural, segPt, sub } from '../../core/geom.js';
 import { byId, lvCur, scrMinAll } from '../building/index.js';
 import { segX2 } from '../electrical/index.js';
 import { pathPoly, seg } from '../view2d/index.js';
@@ -275,7 +275,7 @@ export function pipeCrossIssues(add_) {
         e,
         'info',
         c.n > 1
-          ? `Переход через ${c.n} трубы (${c.ots.map(who).join(', ')}): четыре угольника 45° ${c.dz > 0 ? 'над' : 'под'} ними, длина ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`
+          ? `Переход через ${c.n} ${plural(c.n, 'трубу', 'трубы', 'труб')} (${c.ots.map(who).join(', ')}): четыре угольника 45° ${c.dz > 0 ? 'над' : 'под'} ними, длина ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`
           : `Пересечение с трубой №${c.ot} (Ø${o.d}): переход четырьмя угольниками 45° ${c.dz > 0 ? 'над' : 'под'} ней, длина ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`,
         c.p
       );
@@ -284,7 +284,7 @@ export function pipeCrossIssues(add_) {
         e,
         'info',
         c.n > 1
-          ? `Переход через ${c.n} трубы (${c.ots.map(who).join(', ')}): один ${c.flex ? 'обход изгибом' : 'обвод'} ${c.dz > 0 ? 'над' : 'под'} ними длиной ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`
+          ? `Переход через ${c.n} ${plural(c.n, 'трубу', 'трубы', 'труб')} (${c.ots.map(who).join(', ')}): один ${c.flex ? 'обход изгибом' : 'обвод'} ${c.dz > 0 ? 'над' : 'под'} ними длиной ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`
           : `Пересечение с трубой №${c.ot} (Ø${o.d}): ${c.flex ? 'обход изгибом' : 'обвод'} ${c.dz > 0 ? 'над' : 'под'} ней, Δ${Math.round(Math.abs(c.dz))} мм.`,
         c.p
       );

@@ -66,7 +66,7 @@ setTimeout(() => {
     }
     ok(XT.ac.build3(ac).raw.some(m => /Камера подачи/.test(m.tag)), 'AC chambers');
     ok(/Midea MTI-24HW1FNXP/.test(ventLabel(ac)) && /L=1229/.test(ventLabel(ac)), 'AC label');
-    ok(ventLabel(parts[0]) === 'ø250', 'duct label');
+    ok(ventLabel(parts[0]) === 'Ø250', 'duct label');
     // leaders: one per element, none twice, the text from the model
     const nl = labelSystems(null);
     ok(nl >= 6, 'leaders ' + nl);

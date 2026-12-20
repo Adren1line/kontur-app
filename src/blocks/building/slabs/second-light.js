@@ -9,7 +9,7 @@
  */
 import { csgSubtract, prismSolid } from '../../../core/csg.js';
 import { S } from '../../../core/document.js';
-import { P, add, dist, dot, inPoly, mul, polyCentroid, sub } from '../../../core/geom.js';
+import { P, add, dist, dot, inPoly, mul, plural, polyCentroid, sub } from '../../../core/geom.js';
 import { changed, pushUndo } from '../../../core/history.js';
 import { MB } from '../../../core/mesh.js';
 import { entsPush, entsSplice, newId } from '../../../core/model-api.js';
@@ -214,7 +214,9 @@ export function secondLight(ws) {
   changed();
   log(
     `Второй свет: стен ${ws.length} до отметки ${Math.round(topAbs)} (высота ${Math.round(ws[0].h)} мм)` +
-      (removed || trimmed ? `; на этаже «${up.n}» убрано ${removed}, укорочено ${trimmed} стен` : '') +
+      (removed || trimmed
+        ? `; на этаже «${up.n}» убрано ${removed}, укорочено ${trimmed} ${plural(trimmed, 'стена', 'стены', 'стен')}`
+        : '') +
       '. Перекрытие над комнатой — «Отверстие в плите», окна теперь можно делать выше перекрытия.'
   );
 }

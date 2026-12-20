@@ -95,7 +95,7 @@ const hcross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], 
  * p (the point of the axis; of a double — the middle between the two axes), U (along the pipe), N (across), W (from the axis to the base),
  * d, pitch (double), wL / wR (half-widths of a PEX section), first / last (ends of the strip), single (a clamp place, not a bundle) }].
  */
-function pipeHolders(e) {
+export function pipeHolders(e) {
   const kind = holderKind(e);
   if (!kind) return [];
   const out = [];
@@ -387,6 +387,38 @@ function pexSection(mb, h, r, A, col) {
     out.push(o);
   }
   bandExtrude(mb, h, col, out, inn, A);
+}
+/**
+ * The distance from the axis of a pipe Ø d to the base of its holder (the face that stands on the wall or the slab), mm: the single PPR clip (PPR_CLIP),
+ * the section of the PE comb (the bottom of pexSection).
+ * @param {'ppr'|'pex'} kind
+ * @param {number} d
+ */
+export const holderTop = (kind, d) => (kind === 'ppr' ? pprSingle(d).a : d / 2 + 4.2);
+/**
+ * One holder set by hand (a fastener of an assembly of the MEP mode, asm-water-mep.js): the single PPR clip or one section of the PE comb, drawn by the
+ * same profiles as the holders of the auto route.
+ * @param {object} mb the mesh builder
+ * @param {'ppr'|'pex'} kind
+ * @param {number} d the diameter of the pipe
+ * @param {number[]} p the point of the axis
+ * @param {number[]} U the unit direction along the pipe
+ * @param {number[]} W the unit direction from the axis to the base
+ */
+export function holderDrawOne(mb, kind, d, p, U, W) {
+  const half = d / 2 + PEX_HOLD.gap / 2;
+  const h = { p, U, W, N: hcross(U, W), d, wL: half, wR: half, first: true, last: true };
+  if (kind === 'ppr') {
+    const c = pprSingle(d),
+      w = Math.max(14, Math.min(20, d * 0.7));
+    mb.tag('Опоры-клипсы PPR');
+    pprBase(mb, h, -c.L / 2, c.L / 2, c.a, w);
+    pprCradle(mb, h, 0, d / 2, c.a, w);
+  } else {
+    mb.tag('Держатели-гребёнки PE');
+    pexSection(mb, h, d / 2, PEX_HOLD.A, PEX_HOLD.col);
+  }
+  mb.tag('');
 }
 /** Draws the holders of the pipe e; at(p) → { p } brings a clamp point onto the real 3D path (or null). */
 export function drawHolders(mb, e, at) {

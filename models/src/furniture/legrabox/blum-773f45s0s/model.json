@@ -1,0 +1,185 @@
+{
+  "id": "blum-773f45s0s",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "LEGRABOX",
+  "art": "773F45S0S",
+  "name": "Набор выдвижного ящика LEGRABOX pure BLUMOTION (глубокий), высота F (241 мм), 70 кг, NL 450 мм 773F45S0S",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum 773F45S0S Набор выдвижного ящика LEGRABOX pure BLUMOTION (глубокий), высота F (241 мм), 70 кг, NL 450 мм",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [
+    {
+      "id": "side1",
+      "tag": "Blum 773F45S0S Боковой профиль ящика (по геометрии)",
+      "select": {
+        "box": [
+          -68.8,
+          -2.4,
+          75.7,
+          318.4,
+          -574.2,
+          -129.7
+        ]
+      }
+    },
+    {
+      "id": "frontfix1",
+      "tag": "Blum 773F45S0S Передний фиксатор фасада (по геометрии, название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          -4.6,
+          6.2,
+          71.8,
+          210.6,
+          -43.1,
+          -12.7
+        ]
+      }
+    },
+    {
+      "id": "runner1",
+      "tag": "Blum 773F45S0S Направляющая (рельс, по геометрии)",
+      "select": {
+        "box": [
+          -0.9,
+          62.5,
+          -0.5,
+          49.5,
+          -549.2,
+          -0.2
+        ]
+      }
+    },
+    {
+      "id": "frontfix2",
+      "tag": "Blum 773F45S0S Передний фиксатор фасада (по геометрии, название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          -0.9,
+          9.9,
+          21.7,
+          64.5,
+          61.4,
+          91.9
+        ]
+      }
+    },
+    {
+      "id": "frontfix3",
+      "tag": "Blum 773F45S0S Передний фиксатор фасада (по геометрии, название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          -0.9,
+          9.9,
+          99.5,
+          238.3,
+          9,
+          39.5
+        ]
+      }
+    },
+    {
+      "id": "frontfix4",
+      "tag": "Blum 773F45S0S Передний фиксатор фасада (по геометрии, название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          0.8,
+          11.6,
+          -0.5,
+          42.3,
+          18.5,
+          49
+        ]
+      }
+    },
+    {
+      "id": "rearfix1",
+      "tag": "Blum 773F45S0S Задний крюк / фиксатор (по геометрии, название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          82.2,
+          100.1,
+          -0.5,
+          210.6,
+          -585.1,
+          -567.3
+        ]
+      }
+    },
+    {
+      "id": "rearfix2",
+      "tag": "Blum 773F45S0S Задний крюк / фиксатор (по геометрии, название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          133.3,
+          151.2,
+          -0.5,
+          210.6,
+          -636.5,
+          -618.7
+        ]
+      }
+    },
+    {
+      "id": "runner2",
+      "tag": "Blum 773F45S0S Направляющая (рельс, по геометрии)",
+      "select": {
+        "box": [
+          188.6,
+          252,
+          -0.5,
+          49.5,
+          -585.7,
+          -36.7
+        ]
+      }
+    },
+    {
+      "id": "side2",
+      "tag": "Blum 773F45S0S Боковой профиль ящика (по геометрии)",
+      "select": {
+        "box": [
+          442,
+          508.4,
+          -0.5,
+          242.2,
+          -614.3,
+          -169.8
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      576.2,
+      317.9,
+      727.3
+    ],
+    "kind": "drawer-set",
+    "heightLetter": "F",
+    "height": 241,
+    "load": 70,
+    "nl": 450,
+    "deep": true,
+    "descEn": "LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 70 kg, NL=450 mm",
+    "tris": 51590,
+    "src": "https://3dwarehouse.sketchup.com/model/7f20a581-c195-4945-87ad-7aa4725d8bee (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "tipOn": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height F (241 mm), 70 kg, NL=450 mm"
+}

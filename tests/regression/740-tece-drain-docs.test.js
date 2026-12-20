@@ -85,9 +85,9 @@
     ok(rule().some(x => x[0] === 'warn' && /до 164 мм/.test(x[1])), 'floor 200 mm: above the travel of the supports');
     fz.ffl = top + 100 + drop;
     fz.slope = { ...(fz.slope || {}), i: 0.5 };
-    ok(rule().some(x => /не менее 1%/.test(x[1])), 'slope 0.5 %: less than 1 %');
+    ok(rule().some(x => /не менее 1 %/.test(x[1])), 'slope 0.5 %: less than 1 %');
     fz.slope = { ...(fz.slope || {}), i: 3 };
-    ok(rule().some(x => /не более 2%/.test(x[1])), 'slope 3 %: more than 2 % for the profile');
+    ok(rule().some(x => /не более 2 %/.test(x[1])), 'slope 3 %: more than 2 % for the profile');
     fz.slope = { ...(fz.slope || {}), i: 1.5 };
     ok(rule().length === 0, 'slope 1.5 %: fine');
     console.log('ALL OK');

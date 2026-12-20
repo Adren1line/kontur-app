@@ -155,7 +155,7 @@ Source of ведомостей «Слаботочка и сеть»: сетев�
 
 Объявлений верхнего уровня нет.
 
-### src/blocks/network/wifi-calc.js (548 строк)
+### src/blocks/network/wifi-calc.js (551 строк)
 
 Wi-Fi coverage calculation (type 'wcalc', a zone over a room or the whole floor, like the lighting calculation): a grid of ~250 mm, for every cell the best sig…
 
@@ -179,10 +179,10 @@ Wi-Fi coverage calculation (type 'wcalc', a zone over a room or the whole floor,
 | `dbm` | 243 | — | Level text with a true minus sign, rounded to dBm |
 | `drawLegend` | 245 | — | Draws the legend box of a zone at the top right of its bbox on screen |
 | `XT.wcalc` | 270 | — |  |
-| `mkWcalc` | 464 | — | Command ПОКРЫТИЕ: a click in a room — a zone over its outline; [Прямоугольник] — by two corners; [Этаж] — over the whole floor |
-| `zonesSet` | 515 | — | Sets one property of all the zones in one undo step |
-| `runCmd` | 520 | — | Starts the command, switching the plan to the electrical section |
-| `defineTools: wcalc` | 528 | — | Покрытие Wi-Fi: карта сигнала с учётом стен и перекрытий |
+| `mkWcalc` | 467 | — | Command ПОКРЫТИЕ: a click in a room — a zone over its outline; [Прямоугольник] — by two corners; [Этаж] — over the whole floor |
+| `zonesSet` | 518 | — | Sets one property of all the zones in one undo step |
+| `runCmd` | 523 | — | Starts the command, switching the plan to the electrical section |
+| `defineTools: wcalc` | 531 | — | Покрытие Wi-Fi: карта сигнала с учётом стен и перекрытий |
 
 ### src/blocks/network/wifi-model.js (437 строк)
 

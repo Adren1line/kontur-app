@@ -15,7 +15,7 @@
     // --- 1. records
     const of = t => LIBMODELS.filter(m => m.type === t && m.brand === 'Blum');
     ok(of('damper').length >= 9, 'dampers ' + of('damper').length);
-    ok(of('tipon').length === 11, 'tipon ' + of('tipon').length);
+    ok(of('tipon').length === 12, 'tipon ' + of('tipon').length); // 11 of fm3 + T60L7340 of 3D Warehouse (bl3)
     ok(of('servo').length === 20, 'servo ' + of('servo').length);
     ok(of('plate').some(m => m.art === '956A1201') || of('plate').some(m => /^956/.test(m.art)), 'TIP-ON adapters in plate');
     for (const m of of('tipon').concat(of('servo'), of('damper'))) ok(m.art, 'art of ' + m.id);

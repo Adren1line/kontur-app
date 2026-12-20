@@ -9,7 +9,7 @@
  */
 import { S } from '../../core/document.js';
 import { $ } from '../../core/env.js';
-import { add, mul } from '../../core/geom.js';
+import { add, fmtNum, mul, plural } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { byId, wallInfo } from '../building/index.js';
 import { esc, log, openWindow } from '../uikit/index.js';
@@ -546,7 +546,7 @@ function mleApply() {
   changed();
   const L = mlLayout(e);
   log(
-    `Молдинги: ${mlFrames(L)} рамок, ${L.filter(x => x.rail).length} линий и кривых, декор ${L.filter(x => x.decor).length} шт, ${(L.reduce((a, x) => a + x.len, 0) / 1000).toFixed(2)} м`
+    `Молдинги: ${mlFrames(L)} ${plural(mlFrames(L), 'рамка', 'рамки', 'рамок')}, линии и кривые ${L.filter(x => x.rail).length} шт, декор ${L.filter(x => x.decor).length} шт, ${fmtNum(L.reduce((a, x) => a + x.len, 0) / 1000, 2)} м`
   );
 }
 
@@ -1009,7 +1009,7 @@ function mleSelPanel() {
       two(num('msOx', 'Центр: от края', it.x), num('msOz', 'от пола', it.z)) +
       two(num('msOw', 'Ширина', it.w), num('msOh', 'Высота', it.h));
   else if (it.k === 's')
-    el.innerHTML = `<p class="hint">Сплайн: ${it.pts.length} точек, длина ${Math.round(mlSpline(it.pts).reduce((a, p, i, A) => (i ? a + Math.hypot(p[0] - A[i - 1][0], p[1] - A[i - 1][1]) : 0), 0))} мм. Тяните точки ручками.</p><button class="btn" id="msSpAdd">+ точка в середине</button>`;
+    el.innerHTML = `<p class="hint">Сплайн: ${it.pts.length} ${plural(it.pts.length, 'точка', 'точки', 'точек')}, длина ${Math.round(mlSpline(it.pts).reduce((a, p, i, A) => (i ? a + Math.hypot(p[0] - A[i - 1][0], p[1] - A[i - 1][1]) : 0), 0))} мм. Тяните точки ручками.</p><button class="btn" id="msSpAdd">+ точка в середине</button>`;
   else if (it.k === 'a')
     el.innerHTML =
       two(num('msAx', 'Начало: от края', it.a[0]), num('msAz', 'от пола', it.a[1])) +

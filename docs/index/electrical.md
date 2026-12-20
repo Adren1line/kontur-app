@@ -169,34 +169,34 @@ Modular wiring devices: mechanisms, back boxes, the block panel, keys of switche
 | `drawBlkPosts` | 182 | э | (view2d 1) |
 | `migrate.step(order 62)` | 293 | — |  |
 
-### src/blocks/electrical/din-modules.js (665 строк)
+### src/blocks/electrical/din-modules.js (666 строк)
 
 Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of real ones: - the common body of a module: a rear block 90 mm high, the terminal sh…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `modPoles` | 23 | в | Number of poles (for the levers and the screws) |
-| `railSeat` | 51 | — | The seat of a library model on the rail (`meta.rail`, measured on the geometry by tools/din-rail.js): `z` — the axis of the rail in the ite… |
-| `dinModelOf` | 56 | — | The library record of the model that draws a module kind (library `electrical` / `din`, `meta.kinds`), or null |
-| `dinModelKinds` | 60 | — | Kinds of modules that a library model draws (the same list as `meta.kinds` of the records) |
-| `dinModelsKey` | 64 | в | Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel) |
-| `modelModule3D` | 76 | — | A device with a library model in 3D: the model is stretched across so that its width is exactly the width of the module place (less a seam… |
-| `dinTerminals` | 109 | в | The wire windows of a module whose library model is loaded, in the coordinates of the panel 3D (x across, y depth, z up): [{ t, b }] per po… |
-| `busModels` | 133 | — | Records of the bus bar models of a kind (`nbus` / `pebus`: library `electrical` / `din`, `meta.bus`), by the number of screws |
-| `busNeed` | 143 | — | The number of screws a bus bar of the kind has to have in a panel (the wires of the automatic scheme): PE — the input and a line per group… |
-| `busPick` | 150 | в | The model of a bus bar for the panel: the smallest of the kind with enough screws (the largest when none has), null without models |
-| `busVertical` | 166 | — | True for a bar model that stands upright across the rail: the groove of its insulator is across the bar (`meta.rail.axis === 'z'`: ШНИ, TDM… |
-| `busModules` | 174 | в | Width of the place of a bus bar model, modules of 17.5 mm: the model keeps its size and stands inside its place (less the seam of 0.2 mm) |
-| `busReach` | 183 | в | How far an upright bar reaches above and below the axis of the rail, mm: the groove of the insulator is on the axis, the screws run from th… |
-| `busScrews` | 191 | в | The screws of a bus bar model in the coordinates of the panel 3D (x across, y depth from the front plane of the modules, z up from the axis… |
-| `busModel3D` | 211 | — | A bus bar N / PE from the library model (the model of `busPick`): at its true size; the rail seat at y = yM + 70. A bar with the groove acr… |
-| `modelSpecTail` | 242 | в | The tail of the specification name of a module that has a library model with an article of the maker: ', IEK ШНИ-6х9-12-Д-С (12 винтов)' (a… |
-| `module3D` | 249 | в | A module in 3D: the body, the screws, the front by kind |
-| `combModelOf` | 513 | — | Library record of the comb bus (library `electrical` / `din`, `meta.kinds` has `comb`) or null |
-| `comb3D` | 524 | в | A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles; the model (a comb… |
-| `duct3D` | 545 | в | The cable duct between rows: the channel with fingers (on the back plate) |
-| `esc_` | 558 | — |  |
-| `moduleSvg` | 563 | в | Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code |
+| `modPoles` | 24 | в | Number of poles (for the levers and the screws) |
+| `railSeat` | 52 | — | The seat of a library model on the rail (`meta.rail`, measured on the geometry by tools/din-rail.js): `z` — the axis of the rail in the ite… |
+| `dinModelOf` | 57 | — | The library record of the model that draws a module kind (library `electrical` / `din`, `meta.kinds`), or null |
+| `dinModelKinds` | 61 | — | Kinds of modules that a library model draws (the same list as `meta.kinds` of the records) |
+| `dinModelsKey` | 65 | в | Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel) |
+| `modelModule3D` | 77 | — | A device with a library model in 3D: the model is stretched across so that its width is exactly the width of the module place (less a seam… |
+| `dinTerminals` | 110 | в | The wire windows of a module whose library model is loaded, in the coordinates of the panel 3D (x across, y depth, z up): [{ t, b }] per po… |
+| `busModels` | 134 | — | Records of the bus bar models of a kind (`nbus` / `pebus`: library `electrical` / `din`, `meta.bus`), by the number of screws |
+| `busNeed` | 144 | — | The number of screws a bus bar of the kind has to have in a panel (the wires of the automatic scheme): PE — the input and a line per group… |
+| `busPick` | 151 | в | The model of a bus bar for the panel: the smallest of the kind with enough screws (the largest when none has), null without models |
+| `busVertical` | 167 | — | True for a bar model that stands upright across the rail: the groove of its insulator is across the bar (`meta.rail.axis === 'z'`: ШНИ, TDM… |
+| `busModules` | 175 | в | Width of the place of a bus bar model, modules of 17.5 mm: the model keeps its size and stands inside its place (less the seam of 0.2 mm) |
+| `busReach` | 184 | в | How far an upright bar reaches above and below the axis of the rail, mm: the groove of the insulator is on the axis, the screws run from th… |
+| `busScrews` | 192 | в | The screws of a bus bar model in the coordinates of the panel 3D (x across, y depth from the front plane of the modules, z up from the axis… |
+| `busModel3D` | 212 | — | A bus bar N / PE from the library model (the model of `busPick`): at its true size; the rail seat at y = yM + 70. A bar with the groove acr… |
+| `modelSpecTail` | 243 | в | The tail of the specification name of a module that has a library model with an article of the maker: ', IEK ШНИ-6х9-12-Д-С (12 винтов)' (a… |
+| `module3D` | 250 | в | A module in 3D: the body, the screws, the front by kind |
+| `combModelOf` | 514 | — | Library record of the comb bus (library `electrical` / `din`, `meta.kinds` has `comb`) or null |
+| `comb3D` | 525 | в | A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles; the model (a comb… |
+| `duct3D` | 546 | в | The cable duct between rows: the channel with fingers (on the back plate) |
+| `esc_` | 559 | — |  |
+| `moduleSvg` | 564 | в | Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code |
 
 ### src/blocks/electrical/elec-api.js (73 строк)
 
@@ -228,7 +228,7 @@ Writes into the key S.elec that the block `electrical` owns, as functions: other
 | `furnConsumers` | 28 | в | The consumers of furniture and their sockets (cached per version of the document) |
 | `furnSocketW` | 54 | э | Power of the furniture that a socket feeds, W (0 for any other device): added to the load of the group of that socket (shell 1) |
 
-### src/blocks/electrical/junction-boxes.js (669 строк)
+### src/blocks/electrical/junction-boxes.js (670 строк)
 
 Junction boxes of the wiring: the size from the number of cables coming in, what is joined to what inside, the load
 
@@ -250,16 +250,16 @@ Junction boxes of the wiring: the size from the number of cables coming in, what
 | `build` | 142 | — |  |
 | `jbSig` | 370 | в | Signature of a box for the 3D cache |
 | `jbPanelHTML` | 381 | — | The connection table of a box for its panel |
-| `jbBind` | 429 | — | Panel bindings: reassigning an outgoing cable to another incoming one |
-| `jbIssues` | 446 | в | Issues of all boxes |
-| `jbSpec` | 468 | в | Specification rows: boxes by size and the clamps |
-| `jbFrame` | 500 | в | The frame of a box in plan coordinates: c — the centre of the lid face, u / v — along the sides, w — the lid normal (outwards); the body go… |
-| `jbEntries` | 537 | в | The entries of a box: all the slots of the series ({a, b, sa, sb} — position and outward direction) and the slot of each cable (by the side… |
-| `jbEntryPt` | 593 | в | The point of the entry of a cable (outside the cone), plan coordinates |
-| `jbPorts` | 600 | э | The entries of a box device for snapping and routing: [{k, p (plan), z}] — the point outside each entry (view2d 1) |
-| `jbPortAt` | 612 | э | The entry of a box under the point p (plan), if any: {dev, k, p, z} (commands 1) |
-| `jbWireKey` | 624 | в | 3D cache key part of a wire: the boxes it comes into (their contents change its conduit ends and the boxes it draws) |
-| `initJunctionBoxes` | 638 | э | The box devices get the model with their contents and the connection table (shell 1) |
+| `jbBind` | 430 | — | Panel bindings: reassigning an outgoing cable to another incoming one |
+| `jbIssues` | 447 | в | Issues of all boxes |
+| `jbSpec` | 469 | в | Specification rows: boxes by size and the clamps |
+| `jbFrame` | 501 | в | The frame of a box in plan coordinates: c — the centre of the lid face, u / v — along the sides, w — the lid normal (outwards); the body go… |
+| `jbEntries` | 538 | в | The entries of a box: all the slots of the series ({a, b, sa, sb} — position and outward direction) and the slot of each cable (by the side… |
+| `jbEntryPt` | 594 | в | The point of the entry of a cable (outside the cone), plan coordinates |
+| `jbPorts` | 601 | э | The entries of a box device for snapping and routing: [{k, p (plan), z}] — the point outside each entry (view2d 1) |
+| `jbPortAt` | 613 | э | The entry of a box under the point p (plan), if any: {dev, k, p, z} (commands 1) |
+| `jbWireKey` | 625 | в | 3D cache key part of a wire: the boxes it comes into (their contents change its conduit ends and the boxes it draws) |
+| `initJunctionBoxes` | 639 | э | The box devices get the model with their contents and the connection table (shell 1) |
 
 ### src/blocks/electrical/led-lines.js (827 строк)
 
@@ -351,7 +351,7 @@ Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and 
 | `panelWireClash` | 1059 | в | The check of the wires of the panel in 3D (the rule R14): the axes of the wires (the rounded routes of `wires3D`, with the radius of the wi… |
 | `pathsClash` | 1069 | — | The pairs that touch among the routes of `wirePaths3D` (the check of `panelWireClash` for given routes): the wires against each other outsi… |
 
-### src/blocks/electrical/panel.js (1115 строк)
+### src/blocks/electrical/panel.js (1120 строк)
 
 Electrical panel: enclosure, DIN modules layout, drawing and 3D
 
@@ -373,11 +373,11 @@ Electrical panel: enclosure, DIN modules layout, drawing and 3D
 | `renderPanelAsm` | 369 | — |  |
 | `renderPanelTab` | 664 | э | Draws the «Щит» tab into `el`: the second row of tabs (.wtabs.sub) and the chosen section (assembly, 3D, scheme, checks, list) (shell 1) |
 | `panelChecks` | 690 | — | The checks of the panel: what is wrong, why and what to do (with the rule it comes from) |
-| `checksHTML` | 836 | — |  |
-| `listHTML` | 845 | — |  |
-| `renderPanel3D` | 866 | — |  |
-| `bus.on('libmodel')` | 923 | — |  |
-| `panelMeshes` | 951 | э | panel 3D in device-local coords: x across, -y out of the wall, z up; centre at e.z; e.meshes — an array that receives the meshes (tests) (view3d 1) |
+| `checksHTML` | 841 | — |  |
+| `listHTML` | 850 | — |  |
+| `renderPanel3D` | 871 | — |  |
+| `bus.on('libmodel')` | 928 | — |  |
+| `panelMeshes` | 956 | э | panel 3D in device-local coords: x across, -y out of the wall, z up; centre at e.z; e.meshes — an array that receives the meshes (tests) (view3d 1) |
 
 ### src/blocks/electrical/pendants-3d.js (839 строк)
 
@@ -411,7 +411,7 @@ Height checks of the pendant lights of the new model: the lowest point over a pa
 | `pendSurfaces` | 14 | — | Surfaces of the furniture: [{ poly, top }] from the hook XT[type].surf of every visible element |
 | `pendIssues` | 28 | в | Issues of the pendants: add(e, level, text, point) |
 
-### src/blocks/electrical/pendants.js (735 строк)
+### src/blocks/electrical/pendants.js (736 строк)
 
 Pendant lights and chandeliers: the catalogue of shades (forms), suspensions and canopies, the layout of a fixture (where the shades hang, how deep it reaches)…
 
@@ -434,16 +434,16 @@ Pendant lights and chandeliers: the catalogue of shades (forms), suspensions and
 | `pendLamps` | 361 | в | Number of lamps of a fixture (the shades, the arms, the rings) |
 | `pendLampW` | 365 | — | Power of one lamp, W: as set or by the base (0 for built-in LED) |
 | `pendName` | 371 | в | Name of a new-model fixture for the specification: the kind, the form, the number of shades, the suspension and its length |
-| `pendSpec` | 392 | в | The lamps of a fixture for the specification: put(section key, { name, u }, row => …) |
-| `pendOnSet` | 405 | в | After a field of a new-model light changed: the power of the light follows the lamps (lamp power × number of lamps) |
-| `pendLampColor` | 413 | в | Colour of the light of the lamps by the colour temperature |
-| `pendFoot` | 418 | э | The outline of the fixture in the local plan coordinates: [{ t: 'c', x, y, r } \| { t: 'p', pts }]; empty for old lights |
-| `pendPlan` | 455 | в | Draws the outline of a new-model light on the plan: dashed, at the real size (called from drawDev through DEVK[kind].planX) |
-| `pendRows` | 469 | в | Rows of the properties panel of a pendant for the xRows form: [label, path, type, options] |
-| `pendCmdOptions` | 627 | в | The words and values of the options of the command СВЕТИЛЬНИК: the forms (kind + patch of lc), the suspensions, the arrangements |
-| `pendBox` | 712 | в | The bounding box of the outline of a new-model fixture in local coordinates [x0, x1, y0, y1] when it is wider than a plain board (360 mm);… |
+| `pendSpec` | 393 | в | The lamps of a fixture for the specification: put(section key, { name, u }, row => …) |
+| `pendOnSet` | 406 | в | After a field of a new-model light changed: the power of the light follows the lamps (lamp power × number of lamps) |
+| `pendLampColor` | 414 | в | Colour of the light of the lamps by the colour temperature |
+| `pendFoot` | 419 | э | The outline of the fixture in the local plan coordinates: [{ t: 'c', x, y, r } \| { t: 'p', pts }]; empty for old lights |
+| `pendPlan` | 456 | в | Draws the outline of a new-model light on the plan: dashed, at the real size (called from drawDev through DEVK[kind].planX) |
+| `pendRows` | 470 | в | Rows of the properties panel of a pendant for the xRows form: [label, path, type, options] |
+| `pendCmdOptions` | 628 | в | The words and values of the options of the command СВЕТИЛЬНИК: the forms (kind + patch of lc), the suspensions, the arrangements |
+| `pendBox` | 713 | в | The bounding box of the outline of a new-model fixture in local coordinates [x0, x1, y0, y1] when it is wider than a plain board (360 mm);… |
 
-### src/blocks/electrical/photometry.js (678 строк)
+### src/blocks/electrical/photometry.js (681 строк)
 
 Lighting calculation
 
@@ -464,109 +464,109 @@ Lighting calculation
 | `distToPolyEdge` | 330 | — |  |
 | `heatCol` | 336 | — | False colour for E relative to the norm: blue (0) → green (norm) → red (2× norm) |
 | `XT.lcalc` | 353 | — |  |
-| `legendHTML` | 451 | — |  |
-| `lcalcChecks` | 455 | в |  |
-| `photometryRows` | 468 | в |  |
-| `kssSVG` | 484 | — | Polar intensity curve (C0 plane), cd/klm |
-| `mkLcalc` | 508 | — |  |
-| `defineTools: lcalc` | 550 | — | Светорасчёт помещения (тепловая карта, нормы) |
-| `lcalcMenu` | 558 | — | Header button «Светорасчёт»: new zones, list of zones with results, heat maps on/off, IES for selected lights |
-| `pickIES` | 647 | — | File picker: loads an IES file into the project and assigns it to the given lights |
-| `initPhotometry` | 670 | э | Wires the «Загрузить IES…» buttons of the light panel (shell 1) |
+| `legendHTML` | 454 | — |  |
+| `lcalcChecks` | 458 | в |  |
+| `photometryRows` | 471 | в |  |
+| `kssSVG` | 487 | — | Polar intensity curve (C0 plane), cd/klm |
+| `mkLcalc` | 511 | — |  |
+| `defineTools: lcalc` | 553 | — | Светорасчёт помещения (тепловая карта, нормы) |
+| `lcalcMenu` | 561 | — | Header button «Светорасчёт»: new zones, list of zones with results, heat maps on/off, IES for selected lights |
+| `pickIES` | 650 | — | File picker: loads an IES file into the project and assigns it to the given lights |
+| `initPhotometry` | 673 | э | Wires the «Загрузить IES…» buttons of the light panel (shell 1) |
 
-### src/blocks/electrical/power-supplies.js (557 строк)
+### src/blocks/electrical/power-supplies.js (558 строк)
 
 Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-voltage power supply system: consumers on 24/48 V are fed from power supplies placed in the a…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `eoOf` | 61 | — |  |
-| `isLV` | 65 | э | (shell 1) |
-| `eoutKind` | 68 | — |  |
-| `pbOf` | 108 | — |  |
-| `PSU_EFF` | 115 | в | Efficiency of a power supply (input power = load / PSU_EFF): the one number of the plan of power supplies and of the group load of a LED st… |
-| `consumers` | 117 | — |  |
-| `devZ` | 153 | — |  |
-| `targetPos` | 154 | — |  |
-| `seriesFor` | 163 | — |  |
-| `lvCable` | 166 | — | Cross-section for a two-core low-voltage line: voltage drop ≤ du % and current ≤ ampacity |
-| `psuPlan` | 175 | э | (shell 1) |
-| `panelPsuModules` | 269 | в | DIN modules of power supplies that go into the apartment panel (used by buildPanel) |
-| `psuboxLayout` | 279 | — |  |
-| `psuboxSvg` | 325 | — |  |
-| `targetOptions` | 349 | в |  |
-| `eoutPanel` | 353 | — |  |
-| `psuboxPanel` | 381 | — |  |
-| `drawEout` | 398 | — |  |
-| `drawPsuBox` | 414 | — |  |
-| `eoutMesh` | 428 | — |  |
-| `psuboxMesh` | 448 | — |  |
-| `psuSpec` | 485 | в |  |
-| `psuIssues` | 529 | в |  |
-| `defineTools: eout` | 551 | — | Электровывод 230 / 24 / 48 В |
+| `eoOf` | 62 | — |  |
+| `isLV` | 66 | э | (shell 1) |
+| `eoutKind` | 69 | — |  |
+| `pbOf` | 109 | — |  |
+| `PSU_EFF` | 116 | в | Efficiency of a power supply (input power = load / PSU_EFF): the one number of the plan of power supplies and of the group load of a LED st… |
+| `consumers` | 118 | — |  |
+| `devZ` | 154 | — |  |
+| `targetPos` | 155 | — |  |
+| `seriesFor` | 164 | — |  |
+| `lvCable` | 167 | — | Cross-section for a two-core low-voltage line: voltage drop ≤ du % and current ≤ ampacity |
+| `psuPlan` | 176 | э | (shell 1) |
+| `panelPsuModules` | 270 | в | DIN modules of power supplies that go into the apartment panel (used by buildPanel) |
+| `psuboxLayout` | 280 | — |  |
+| `psuboxSvg` | 326 | — |  |
+| `targetOptions` | 350 | в |  |
+| `eoutPanel` | 354 | — |  |
+| `psuboxPanel` | 382 | — |  |
+| `drawEout` | 399 | — |  |
+| `drawPsuBox` | 415 | — |  |
+| `eoutMesh` | 429 | — |  |
+| `psuboxMesh` | 449 | — |  |
+| `psuSpec` | 486 | в |  |
+| `psuIssues` | 530 | в |  |
+| `defineTools: eout` | 552 | — | Электровывод 230 / 24 / 48 В |
 
-### src/blocks/electrical/routing.js (1803 строк)
+### src/blocks/electrical/routing.js (1804 строк)
 
 Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `WPEN` | 81 | — |  |
-| `routeGrid` | 88 | — |  |
-| `gridCost` | 231 | — |  |
-| `astarGrid` | 262 | — |  |
-| `hostWallOf` | 348 | — |  |
-| `sideInfo` | 365 | — |  |
-| `chaseFor` | 402 | — |  |
-| `ceilAir` | 443 | — | Cells under a void of the level above (the slab of the next level is missing there or opened by a large hole — a second light, a stair well… |
-| `RTE` | 462 | в |  |
-| `routeZDef` | 464 | — | Default axis height of a route by its method (mm); `under` is the underside of the slab over it (`slabUnder`) |
-| `wireZRange` | 482 | э | The heights of the axis of a cable route (the «Отметка трассы» field): `def` — by the method and the room (behind the ceiling: the slab und… (shell 1) |
-| `routeZ` | 493 | э | The axis height a route is drawn at: the typed one held between `lo` and `hi`, else the default |
-| `rasterPath` | 498 | — |  |
-| `rtZSig` | 513 | — | The part of the cache key of a route for its height: empty while the height is the default and the slab is the room's |
-| `rtSig` | 517 | — |  |
-| `rtPack` | 536 | — |  |
-| `rtUnpack` | 573 | — |  |
-| `rerouteAll` | 581 | э | (shell 2) |
-| `rtInputSig` | 600 | — |  |
-| `routeAllWires` | 614 | — |  |
-| `wireRoute` | 684 | э | (shell 1) |
-| `filletPath` | 693 | — |  |
-| `assembleRoute` | 718 | — |  |
-| `segPolyT` | 744 | — |  |
-| `zProfile` | 769 | — | vertical profile: plan route first, then Z — the gofra hugs the slab, goes straight down the beam face, along its soffit and back up |
-| `measureRoute` | 850 | в |  |
-| `assignLanes` | 862 | — |  |
-| `computeRoute` | 999 | — |  |
-| `wireEngCaption` | 1294 | в | The caption of a cable in the engineering view (kind, corrugation, cable, length) on the longest segment of its plan route: text, screen po… |
-| `drawWireEng` | 1326 | э | (view2d 1) |
-| `wireRouteKey` | 1430 | в | Key of the 3D mesh of a wire: changes when its route changes |
-| `ceilBoxLight` | 1444 | — | Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not) |
-| `hSegs` | 1456 | — |  |
-| `drawConduitClips` | 1483 | — | Conduit holders of one wire: the snap-in holders (conduit-clips.js), or with the setting off the former dowel clamp on a single conduit and… |
-| `wireEngPaths` | 1529 | — | The drawn axes of a cable route in the engineering view: the route without repeated points, the ends stopped at the boxes (wall box, ceilin… |
-| `wireAxis3` | 1659 | э | The axes (pieces of 3D polylines, mm) the cable route is drawn along in the engineering view, or null when the route has no 3D points (the… (shell 1) |
-| `wireEng3D` | 1663 | э | (view3d 1, views 1) |
-| `wireRouteIssues` | 1686 | в |  |
-| `elecRouteSpec` | 1708 | — |  |
-| `routeAll` | 1784 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
-| `elecEngSpec` | 1799 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
+| `WPEN` | 82 | — |  |
+| `routeGrid` | 89 | — |  |
+| `gridCost` | 232 | — |  |
+| `astarGrid` | 263 | — |  |
+| `hostWallOf` | 349 | — |  |
+| `sideInfo` | 366 | — |  |
+| `chaseFor` | 403 | — |  |
+| `ceilAir` | 444 | — | Cells under a void of the level above (the slab of the next level is missing there or opened by a large hole — a second light, a stair well… |
+| `RTE` | 463 | в |  |
+| `routeZDef` | 465 | — | Default axis height of a route by its method (mm); `under` is the underside of the slab over it (`slabUnder`) |
+| `wireZRange` | 483 | э | The heights of the axis of a cable route (the «Отметка трассы» field): `def` — by the method and the room (behind the ceiling: the slab und… (shell 1) |
+| `routeZ` | 494 | э | The axis height a route is drawn at: the typed one held between `lo` and `hi`, else the default |
+| `rasterPath` | 499 | — |  |
+| `rtZSig` | 514 | — | The part of the cache key of a route for its height: empty while the height is the default and the slab is the room's |
+| `rtSig` | 518 | — |  |
+| `rtPack` | 537 | — |  |
+| `rtUnpack` | 574 | — |  |
+| `rerouteAll` | 582 | э | (shell 2) |
+| `rtInputSig` | 601 | — |  |
+| `routeAllWires` | 615 | — |  |
+| `wireRoute` | 685 | э | (shell 1) |
+| `filletPath` | 694 | — |  |
+| `assembleRoute` | 719 | — |  |
+| `segPolyT` | 745 | — |  |
+| `zProfile` | 770 | — | vertical profile: plan route first, then Z — the gofra hugs the slab, goes straight down the beam face, along its soffit and back up |
+| `measureRoute` | 851 | в |  |
+| `assignLanes` | 863 | — |  |
+| `computeRoute` | 1000 | — |  |
+| `wireEngCaption` | 1295 | в | The caption of a cable in the engineering view (kind, corrugation, cable, length) on the longest segment of its plan route: text, screen po… |
+| `drawWireEng` | 1327 | э | (view2d 1) |
+| `wireRouteKey` | 1431 | в | Key of the 3D mesh of a wire: changes when its route changes |
+| `ceilBoxLight` | 1445 | — | Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not) |
+| `hSegs` | 1457 | — |  |
+| `drawConduitClips` | 1484 | — | Conduit holders of one wire: the snap-in holders (conduit-clips.js), or with the setting off the former dowel clamp on a single conduit and… |
+| `wireEngPaths` | 1530 | — | The drawn axes of a cable route in the engineering view: the route without repeated points, the ends stopped at the boxes (wall box, ceilin… |
+| `wireAxis3` | 1660 | э | The axes (pieces of 3D polylines, mm) the cable route is drawn along in the engineering view, or null when the route has no 3D points (the… (shell 1) |
+| `wireEng3D` | 1664 | э | (view3d 1, views 1) |
+| `wireRouteIssues` | 1687 | в |  |
+| `elecRouteSpec` | 1709 | — |  |
+| `routeAll` | 1785 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
+| `elecEngSpec` | 1800 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
 
-### src/blocks/electrical/spec-electrical.js (124 строк)
+### src/blocks/electrical/spec-electrical.js (130 строк)
 
 Specification sections of the electrical block: the «Электрика» table (devices, junction / mounting boxes, cables) and the tables that are filled through put()…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `cableToBuy` | 24 | — | Length of a cable to buy, mm: along the real route with the drops to the devices plus the reserve at both ends (the only figure for the cab… |
-| `collectElectrical` | 34 | — | Devices, boxes and cables of the visible elements, in the order of the elements |
-| `specSection('electrical')` | 69 | — | порядок 70, «Электрика» |
-| `specSection('electrical-joints')` | 81 | — | порядок 100, «Электрика: соединения и перемычки» |
-| `specSection('electrical-psu')` | 87 | — | the following tables have no fixed position: they come after the tables of the element types, in the order of their rows |
-| `specSection('electrical-routes')` | 88 | — | порядок 102 |
-| `specSection('electrical-fittings')` | 99 | — | the table is filled by the device types (devices-3d.js) |
-| `specSection('panel')` | 100 | — | порядок 180, «Щит (по составу из вкладки «Щит»)» |
+| `cableToBuy` | 25 | — | Length of a cable to buy, mm: along the real route with the drops to the devices plus the reserve at both ends (the only figure for the cab… |
+| `collectElectrical` | 35 | — | Devices, boxes and cables of the visible elements, in the order of the elements |
+| `specSection('electrical')` | 70 | — | порядок 70, «Электрика» |
+| `specSection('electrical-joints')` | 82 | — | порядок 100, «Электрика: соединения и перемычки» |
+| `specSection('electrical-psu')` | 88 | — | the following tables have no fixed position: they come after the tables of the element types, in the order of their rows |
+| `specSection('electrical-routes')` | 89 | — | порядок 102 |
+| `specSection('electrical-fittings')` | 100 | — | the table is filled by the device types (devices-3d.js) |
+| `specSection('panel')` | 101 | — | порядок 180, «Щит (по составу из вкладки «Щит»)» |
 
 ### src/blocks/electrical/tracks.js (1053 строк)
 

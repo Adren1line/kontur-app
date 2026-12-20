@@ -102,10 +102,14 @@ export function asmVariantSet(key, which, o = {}) {
 /**
  * For a generator of the auto route of the key: the reason it must not lay the route now ('' — it may). While the manual variant is active the route is
  * assembled by hand and the generator does nothing.
+ * @param {string} key the key of the variants
+ * @param {{convert?: boolean}} [o] convert — the call comes from the MEP mode itself (the auto route is laid again before it is opened)
+ * @returns {string}
  */
-export function asmAutoBlock(key) {
-  // the MEP mode (blocks/mep) is a manual one: no generator runs while it is on
-  const mep = uiHooks.mepOn ? uiHooks.mepOn() : '';
+export function asmAutoBlock(key, o = {}) {
+  // the MEP mode (blocks/mep) is a manual one: no generator runs while it is on — except the one the mode itself asks for, to lay the auto
+  // route again of the series of the assembly before it is opened (o.convert)
+  const mep = !o.convert && uiHooks.mepOn ? uiHooks.mepOn() : '';
   if (mep) return mep;
   if (asmVariantOf(key) !== 'man') return '';
   const K = ASM_VARS.get(key);

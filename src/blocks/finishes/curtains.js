@@ -9,7 +9,7 @@
  */
 import { S, ensureLayer, view } from '../../core/document.js';
 import { TFONT, ctx } from '../../core/env.js';
-import { P, add, ang, dist, dot, fmt, mid, mul, nrm, segPt, sub } from '../../core/geom.js';
+import { P, add, ang, dist, dot, fmt, fmtNum, mid, mul, nrm, segPt, sub } from '../../core/geom.js';
 import { addEnt } from '../../core/history.js';
 import { MB, extrude } from '../../core/mesh.js';
 import { XT } from '../../core/xt.js';
@@ -149,7 +149,7 @@ function crCaption(e) {
   if (an > Math.PI / 2) an -= Math.PI;
   if (an < -Math.PI / 2) an += Math.PI;
   return {
-    t: `Карниз ${K.n.split(' ')[0].toLowerCase()}, ${rr.length} ряд. · ${(L / 1000).toFixed(2)} м`,
+    t: `Карниз ${K.n.split(' ')[0].toLowerCase()}, ${rr.length} ряд. · ${fmtNum(L / 1000, 2)} м`,
     s: w2s(add(mid(e.a, e.b), mul(n, rr[rr.length - 1] + 40))),
     an,
     font: `10px ${TFONT}`
@@ -610,7 +610,7 @@ XT.curtain = {
               ]
             : []),
           ['Цвет', 'rcol', 'c'],
-          ['Длина', `${(L / 1000).toFixed(2)} м · ${B.txt}`, 'r'],
+          ['Длина', `${fmtNum(L / 1000, 2)} м · ${B.txt}`, 'r'],
           ['Крепёж', `${crFix(e)} ${K.wall ? 'кронштейна' : 'точек'}`, 'r']
         ]
       ],
@@ -787,7 +787,7 @@ function mkCurtain() {
         const c = curtainAtWindow(p, kind);
         if (c && c.win != null) {
           addEnt({ ...c, layer: ensureLayer('Отделка') });
-          log(`Карниз над окном: ${(dist(c.a, c.b) / 1000).toFixed(2)} м`);
+          log(`Карниз над окном: ${fmtNum(dist(c.a, c.b) / 1000, 2)} м`);
           return;
         }
         first = p;

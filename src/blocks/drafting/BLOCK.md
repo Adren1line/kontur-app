@@ -99,7 +99,7 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 15 / 160 | ок |
+| geometry | 0 | 15 / 162 | ок |
 | kernel | 0 | 14 / 50 | ок |
 | model | 1 | 17 / 112 | ок |
 | commands | 2 | 10 / 25 | ок |
@@ -144,7 +144,7 @@
 | `src/blocks/drafting/entities.js` | 600 | Drafting entity types: ellipse, spline, xline/ray, point, hatch, aligned/radial dimensions |
 | `src/blocks/drafting/inquiry-commands.js` | 143 | Inquiry commands: distance, area, point coordinates |
 | `src/blocks/drafting/modify-commands.js` | 506 | Modify commands: mirror, scale, stretch, lengthen, match properties |
-| `src/blocks/drafting/modify.js` | 1221 | Modify toolkit: offset, arrays, trim/extend, fillet/chamfer, break/explode/join |
+| `src/blocks/drafting/modify.js` | 1225 | Modify toolkit: offset, arrays, trim/extend, fillet/chamfer, break/explode/join |
 | `src/blocks/drafting/path-objects.js` | 158 | The drafting tools on objects drawn through points (wires, pipes, ducts, profiles, railings, tracks, AC lines, underfloor heating loops): trim, extend, break,… |
 | `src/blocks/drafting/phases.js` | 233 | Фазы элементов и упрощённое отображение |
 | `src/blocks/drafting/polyline.js` | 290 | Polylines with arc segments (bulges): geometry, sub-paths, the PLINE command |
@@ -154,7 +154,7 @@
 | `src/blocks/drafting/text.js` | 258 | Text: fonts, annotative height, multi-line layout, in-place editor, the TEXT command |
 | `src/blocks/drafting/vertex-edit.js` | 204 | Editing the vertices of anything drawn through points (polylines, splines, pipes, wires, ducts, tracks, slabs, ceilings, roofs, railings…), as with the multifu… |
 
-Итого: 18 модулей, 6198 строк.
+Итого: 18 модулей, 6202 строк.
 <!-- auto:end -->
 
 ## Инварианты

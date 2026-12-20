@@ -6,7 +6,7 @@
 import { migrate } from '../../app/migrate.js';
 import { S, documentState, ensureLayer, ovDraw, overlayVis, view, visible } from '../../core/document.js';
 import { $, C, D2R, TAU, cin, ctx } from '../../core/env.js';
-import { P, add, ang, clamp, cross, dist, dot, fmt, len, mid, mul, nrm, segPt, sub } from '../../core/geom.js';
+import { P, add, ang, clamp, cross, dist, dot, fmt, fmtNum, len, mid, mul, nrm, segPt, sub } from '../../core/geom.js';
 import { MB, roundPath } from '../../core/mesh.js';
 import { XT } from '../../core/xt.js';
 import { hideMenus, placePop } from '../../ui/toolbar.js';
@@ -14,9 +14,10 @@ import { byId, floorAt, lvCur, slabUnder } from '../building/index.js';
 import { hex2rgb, skinAnchors, skinGet, skinsState } from '../catalog/index.js';
 import { defineTools, mkPipe, pipeLen3, startCmd } from '../commands/index.js';
 import { LP, allInstPorts, plen, portHooks, rgbHex } from '../routing/index.js';
-import { cR, esc, log, xGroups } from '../uikit/index.js';
+import { cR, esc, escNum, log, xGroups } from '../uikit/index.js';
 import { blend, captionBox, captionBoxRot, hexA, pathPoly, seg, snapHooks, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
+import { sewSlopeMin } from './asm-sewer-sim.js';
 import { clampCfg, clampRodRows, clampToggle, clampTop, drawClampRod } from './clamp-fix.js';
 import { addCrossoverHumps, crossOf, crossoverFittings, drawPipeCrossings } from './crossings.js';
 import { pipeInWallZone, pipeScreedZ } from './drains.js';
@@ -105,8 +106,6 @@ migrate.step(() => {
   for (const e of S.ents) if (e.mat === MAT_PEX_OLD) e.mat = 'PE-Xc (PEX) сшитый полиэтилен';
 }, 55);
 export const PD = { water: [16, 20, 25, 32, 40], sewer: [32, 40, 50, 75, 110], heat: [16, 20, 25, 32] };
-// minimal slopes, typical values (SNiP 2.04.01-85 п.18.2 / СП 30.13330): Ø40–50 — 0,03; Ø85–110 — 0,02
-export const SEW_MIN = { 32: 0.03, 40: 0.03, 50: 0.03, 75: 0.02, 90: 0.02, 110: 0.02 };
 export const pkind = e => (PSYS[e.sys] || PSYS.hvs).kind;
 export function pipeZ(e) {
   if (e.lay === 'screed' && pkind(e) !== 'sewer' && typeof floorAt === 'function')
@@ -122,6 +121,14 @@ export function pipeZ(e) {
    out its whole assembly for that (15 ms a frame on the test house). The points are kept per fixture until the
    document changes or the fixture itself does (a drag changes it without a document change). Callers get copies. */
 const portsMemo = new WeakMap();
+/**
+ * The suppliers of the connection points of the elements that are not fixtures, in the format of the fixtures (portsOf): the view of an assembly →
+ * fn(e) → [{ s, d, p, z, n, fix: e, rk? }]. The sewer riser assembly (asm-riser.js, view 'riser') gives the branches of its tees: the auto route, the
+ * snaps of the pipe command and the end of a pipe at the riser read them as they read the ports of a fixture.
+ */
+export const portsBy = new Map();
+/** Does the element give connection points in the format of the fixtures: a fixture or an assembly with a supplier of its view (portsBy). */
+const hasFixPorts = f => !!f && (f.type === 'fix' || (!!f.parts && portsBy.has(f.view)));
 export function portsOf(f) {
   const key = documentState.docVer + '|' + skinsState.ver + '|' + JSON.stringify(f);
   const m = portsMemo.get(f);
@@ -131,6 +138,10 @@ export function portsOf(f) {
   return ps.map(q => ({ ...q }));
 }
 function portsOf0(f) {
+  if (f.parts && f.view) {
+    const fn = portsBy.get(f.view);
+    return fn ? fn(f) : [];
+  }
   const K = FIXK[f.kind];
   if (!K) return [];
   // a user model of the fixture brings its own connection anchors: the pipes go to them
@@ -157,7 +168,7 @@ function portsOf0(f) {
 snapHooks.ports = (w, R) => {
   const out = [];
   for (const f of S.ents) {
-    if (f.type !== 'fix' || !visible(f) || dist(f.p, w) > R + 3000) continue;
+    if (!hasFixPorts(f) || !visible(f) || dist(f.p, w) > R + 3000) continue;
     for (const q of portsOf(f)) if (dist(q.p, w) <= R) out.push(q);
   }
   for (const q of allInstPorts()) if (dist(q.p, w) <= R) out.push(q);
@@ -184,7 +195,7 @@ export function portAt(p, tol, g) {
     }
   };
   for (const f of S.ents) {
-    if (f.type !== 'fix' || !visible(f)) continue;
+    if (!hasFixPorts(f) || !visible(f)) continue;
     for (const q of portsOf(f)) {
       if (g && (PSYS[q.s] || {}).g !== g) continue;
       take(q);
@@ -855,7 +866,7 @@ function drawPipePlan(e, color, o, ghost, col0) {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'bottom';
       ctx.fillText(
-        `${sy.n} Ø${e.d}${sy.kind === 'sewer' ? ` i=${(e.slope || 0).toFixed(3).replace('.', ',')}` : ''} · ${((plen(e.pts) - pipeBendSave(e)) / 1000).toFixed(1)} м`,
+        `${sy.n} Ø${e.d}${sy.kind === 'sewer' ? ` i=${(e.slope || 0).toFixed(3).replace('.', ',')}` : ''} · ${fmtNum((plen(e.pts) - pipeBendSave(e)) / 1000, 1)} м`,
         0,
         -Math.max(3, (e.d * view.k) / 2 + 2)
       );
@@ -946,7 +957,7 @@ function pipeLabelBoxes(e) {
     if (an < -Math.PI / 2) an += Math.PI;
     out.push(
       captionBoxRot(
-        `${sy.n} Ø${e.d}${sy.kind === 'sewer' ? ` i=${(e.slope || 0).toFixed(3).replace('.', ',')}` : ''} · ${((plen(e.pts) - pipeBendSave(e)) / 1000).toFixed(1)} м`,
+        `${sy.n} Ø${e.d}${sy.kind === 'sewer' ? ` i=${(e.slope || 0).toFixed(3).replace('.', ',')}` : ''} · ${fmtNum((plen(e.pts) - pipeBendSave(e)) / 1000, 1)} м`,
         w2s(mid(a, b)),
         '10.5px "IBM Plex Mono", monospace',
         an,
@@ -1418,7 +1429,7 @@ XT.pipe = {
                     : [])
                 ]
               : []),
-            ['Длина', (pipeBendLen(e) / 1000).toFixed(2) + ' м', 'r'],
+            ['Длина', fmtNum(pipeBendLen(e) / 1000, 2) + ' м', 'r'],
             ['Отметка в конце', fmt(zs[zs.length - 1]), 'r']
           ]
         ],
@@ -1453,11 +1464,11 @@ XT.pipe = {
                 : [])
             );
           if (pkind(e) === 'sewer') {
-            const mn = SEW_MIN[e.d] || 0.02;
+            const mn = sewSlopeMin(e.d) || 0;
             rows.push(
               cR(
-                'Мин. уклон',
-                String(mn).replace('.', ',') +
+                'Мин. уклон (1/D)',
+                String(Math.round(mn * 10000) / 10000).replace('.', ',') +
                   ((e.slope || 0) + 1e-9 < mn ? ' <span class="bad">— меньше нормы</span>' : ' ✓')
               )
             );
@@ -1516,7 +1527,7 @@ XT.pipe = {
       const k = pkind(e);
       if (!PMAT[k].includes(e.mat)) e.mat = PMAT[k][0];
       if (!PD[k].includes(e.d)) e.d = k === 'sewer' ? 50 : 20;
-      if (k === 'sewer' && !e.slope) e.slope = SEW_MIN[e.d] || 0.02;
+      if (k === 'sewer' && !e.slope) e.slope = sewSlopeMin(e.d);
       e.layer = ensureLayer(k === 'sewer' ? 'Канализация' : k === 'heat' ? 'Отопление' : 'Водоснабжение');
     }
     // «Отметка оси в начале»: the points carry their own heights (pipeZ reads the first one), so the typed mark moves the start and the points
@@ -1572,7 +1583,7 @@ XT.pipe = {
       put(
         S_,
         'pc' + e.mat + e.d,
-        { name: `Труба ${e.mat} Ø${e.d} — палок по ${M.lib.stick / 1000} м (запас 5%)`, u: 'шт' },
+        { name: `Труба ${e.mat} Ø${e.d} — палок по ${M.lib.stick / 1000} м (запас 5 %)`, u: 'шт' },
         r => {
           r.L = (r.L || 0) + L;
           r.q = Math.ceil((r.L * 1.05) / M.lib.stick);
@@ -1580,7 +1591,7 @@ XT.pipe = {
         }
       );
     else
-      put(S_, 'pc' + e.mat + e.d, { name: `Труба ${e.mat} Ø${e.d} — бухта, с запасом 10%`, u: 'м' }, r => {
+      put(S_, 'pc' + e.mat + e.d, { name: `Труба ${e.mat} Ø${e.d} — бухта, с запасом 10 %`, u: 'м' }, r => {
         r.L = (r.L || 0) + L;
         r.q = (r.L * 1.1) / 1000;
         r.ids.push(e.id);
@@ -1647,7 +1658,7 @@ XT.pipe = {
 /* ---------- pipe system picker: choose what you draw before drawing ---------- */
 function pipePicker() {
   const m = $('#pipemenu');
-  const cur = { sys: mkPipe.sys || 'hvs', mat: mkPipe.mat, d: mkPipe.d, z: mkPipe.z ?? 300, slope: mkPipe.sl ?? 0.03 };
+  const cur = { sys: mkPipe.sys || 'hvs', mat: mkPipe.mat, d: mkPipe.d, z: mkPipe.z ?? 300, slope: mkPipe.sl ?? null }; // the slope typed by the user; untouched — 1/D of the diameter (sewSlopeMin)
   const per = pipePicker.per || (pipePicker.per = {});
   const K = s => PSYS[s].kind;
   const fix = () => {
@@ -1665,7 +1676,7 @@ function pipePicker() {
     m.hidden = true;
     startCmd(
       'pipe',
-      mkPipe({ sys: cur.sys, mat: cur.mat, d: cur.d, z: cur.z, slope: K(cur.sys) === 'sewer' ? cur.slope : 0 })
+      mkPipe({ sys: cur.sys, mat: cur.mat, d: cur.d, z: cur.z, slope: K(cur.sys) === 'sewer' ? cur.slope : null })
     );
     cin.focus({ preventScroll: true });
   };
@@ -1680,7 +1691,7 @@ function pipePicker() {
       )
       .join('')}</div>
     <div class="pform"><label>Материал<select id="ppMat">${PMAT[k].map(x => `<option ${x === cur.mat ? 'selected' : ''}>${x}</option>`).join('')}</select></label><label>Диаметр<select id="ppD">${PD[k].map(x => `<option value="${x}" ${x === cur.d ? 'selected' : ''}>Ø${x}</option>`).join('')}</select></label>
-    <label>Отметка оси, мм<input type="number" id="ppZ" value="${fmt(cur.z)}"></label>${k === 'sewer' ? `<label>Уклон (доля)<input type="number" step="0.005" id="ppI" value="${cur.slope}"></label>` : ''}</div>
+    <label>Отметка оси, мм<input type="number" id="ppZ" value="${fmt(cur.z)}"></label>${k === 'sewer' ? `<label>Уклон (доля)<input type="number" step="0.005" id="ppI" value="${escNum(cur.slope ?? Math.round(sewSlopeMin(cur.d) * 10000) / 10000)}"></label>` : ''}</div>
     <div class="hint">${lib.t === 'flex' ? `Гибкая труба: ${K(cur.sys) === 'water' && /PEX|Металлопластик/.test(cur.mat) ? (/^PE-(Xc|MDXc)/.test(cur.mat) ? 'повороты — дугой радиуса не меньше 5×D (где не помещается — уголок TECE; режим «Повороты» — в свойствах трубы)' : 'повороты 90° — уголками TECE (в свойствах трубы можно выбрать изгиб), прочие') : 'повороты'}${/^PE-(Xc|MDXc)/.test(cur.mat) ? '' : ` — гибом, радиус ≥ ${lib.R}×D`}` : `Повороты из отводов: ${(lib.ang || []).map(a => String(a).replace('.', ',') + '°').join(', ')}`}. Начинать удобно от точки подключения прибора своей системы.</div>
     <div class="btnrow"><button class="btn pri" id="ppGo">Рисовать ${PSYS[cur.sys].n} Ø${cur.d}</button><button class="btn" id="ppX">Отмена</button></div>`;
     m.querySelectorAll('[data-ps]').forEach(b => {

@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (1277 строк)
+### src/app/boot.js (1301 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 525 | — |  |
-| `uiHooks.redraw` | 1096 | — |  |
+| `xBoot` | 535 | — |  |
+| `uiHooks.redraw` | 1120 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -80,7 +80,7 @@ Command line: log, prompt, input parsing, history
 | `cmdDialog` | 288 | в | The command line of a phone is not on the screen: it opens as a dialog («Командная строка…» of the burger and of «⋮», the ⌨ of the bottom p… |
 | `initCmdDialog` | 301 | в | Builds the header (title, ✕) and the backdrop of the command-line dialog; shown by the CSS of the phone only |
 
-### src/ui/context-menu.js (271 строк)
+### src/ui/context-menu.js (286 строк)
 
 Context menu and clipboard (copy/paste/duplicate/select similar)
 
@@ -96,9 +96,9 @@ Context menu and clipboard (copy/paste/duplicate/select similar)
 | `cmdOptions` | 125 | — |  |
 | `sendInput` | 134 | в |  |
 | `showCtx` | 139 | э | (view3d 1) |
-| `CTX` | 259 | в |  |
-| `cmdTitle` | 260 | — |  |
-| `initContextMenu` | 267 | в | Wires this module to the page (DOM events, initial UI state) |
+| `CTX` | 274 | в |  |
+| `cmdTitle` | 275 | — |  |
+| `initContextMenu` | 282 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/forms.js (118 строк)
 
@@ -394,7 +394,7 @@ The base palette of the project: 120 RAL Classic colours with the nearest NCS an
 | `initPalette` | 279 | в | Wires the palette to every colour field of the page |
 | `palUsed` | 304 | в | Colours used in the project: hex → [elements]; scans the element, its cfg and their nested objects |
 
-### src/ui/pointer.js (568 строк)
+### src/ui/pointer.js (569 строк)
 
 Pointer input on the plan: pan, zoom, pinch, selection, grips
 
@@ -584,26 +584,26 @@ Side panel: tools of the workspace, help, issues
 | `renderIssues` | 493 | э | (checks 1) |
 | `afterChange(order 20)` | 525 | — |  |
 
-### src/ui/skins-panel.js (375 строк)
+### src/ui/skins-panel.js (376 строк)
 
 «Свои модели изделий»: the list of factory parts whose graphics can be replaced by a catalogue model (slots of core/skins.js), the assignment of a model to a p…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `skMixSlots` | 40 | — | Mixer models come from the sanitary library of the project and the browser: declared when the project is there |
-| `skinSlotsInit` | 69 | в | Declares the slots of every module that can draw a user model |
-| `skEnsure` | 163 | — | Builds the «Свои модели изделий» window once (hidden): the list of parts on the left, the seating of the chosen part in the main pane |
-| `openSkins` | 188 | в | Opens the dialog; slot — the part to show, asset — a catalogue model to offer for it |
-| `skList` | 198 | — |  |
-| `skNum` | 224 | — |  |
-| `skBody` | 225 | — |  |
-| `skRedraw` | 281 | — |  |
-| `skAssign` | 292 | — |  |
-| `skClick` | 304 | — |  |
-| `skChange` | 329 | — |  |
-| `initSkins` | 347 | в |  |
-| `skinsCount` | 365 | — | How many parts use their own models now (for the catalogue card) |
-| `defineTools: skins` | 368 | — | Свои модели изделий: своя графика розеток, рамок, смесителей, деталей коллектора, ручек и петель |
+| `skMixSlots` | 41 | — | Mixer models come from the sanitary library of the project and the browser: declared when the project is there |
+| `skinSlotsInit` | 70 | в | Declares the slots of every module that can draw a user model |
+| `skEnsure` | 164 | — | Builds the «Свои модели изделий» window once (hidden): the list of parts on the left, the seating of the chosen part in the main pane |
+| `openSkins` | 189 | в | Opens the dialog; slot — the part to show, asset — a catalogue model to offer for it |
+| `skList` | 199 | — |  |
+| `skNum` | 225 | — |  |
+| `skBody` | 226 | — |  |
+| `skRedraw` | 282 | — |  |
+| `skAssign` | 293 | — |  |
+| `skClick` | 305 | — |  |
+| `skChange` | 330 | — |  |
+| `initSkins` | 348 | в |  |
+| `skinsCount` | 366 | — | How many parts use their own models now (for the catalogue card) |
+| `defineTools: skins` | 369 | — | Свои модели изделий: своя графика розеток, рамок, смесителей, деталей коллектора, ручек и петель |
 
 ### src/ui/solid-editor.js (1937 строк)
 

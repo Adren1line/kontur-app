@@ -1,0 +1,38 @@
+{
+  "id": "blum-zc7u10f0",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "AMBIA-LINE",
+  "art": "ZC7U10F0",
+  "name": "Боковой разделитель AMBIA-LINE для поперечного рейлинга LEGRABOX ZC7U10F0",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum ZC7U10F0 Боковой разделитель AMBIA-LINE для поперечного рейлинга LEGRABOX",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      17,
+      23.6,
+      84.1
+    ],
+    "kind": "divider",
+    "descEn": "AMBIA-LINE lateral divider for cross gallery, for LEGRABOX",
+    "tris": 1638,
+    "src": "https://3dwarehouse.sketchup.com/model/d14e037d-d0c9-4752-89bc-b0cd714e00d9 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AMBIA-LINE lateral divider for cross gallery, for LEGRABOX"
+}

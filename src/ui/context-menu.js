@@ -6,7 +6,7 @@
 import { WALL_PRESETS, WLOC, byId, presetLabel } from '../blocks/building/index.js';
 import { CMDS, commandsState, endCmd, eraseSel, lastCmd, selEnts, wantsPoint } from '../blocks/commands/index.js';
 import { canRemoveVertex, edgeIsArc, gripEdge, gripVertex, hasArcEdges } from '../blocks/drafting/index.js';
-import { mepmCanOpen } from '../blocks/mep/index.js';
+import { mepmCanOpen, mepmCtxItems } from '../blocks/mep/index.js';
 import { snapPipes } from '../blocks/plumbing/index.js';
 import { esc, log } from '../blocks/uikit/index.js';
 import { dirty, renderState, selChanged } from '../blocks/view2d/index.js';
@@ -147,6 +147,21 @@ export function showCtx(x, y, at) {
   }
   const m = $('#ctxmenu');
   const it = [];
+  // the MEP mode has its own menu over the 3D window: the part under the cursor (lock, turns, the end a pipe keeps)
+  const mi = mepmCtxItems(x, y);
+  if (mi) {
+    m.innerHTML = mi
+      .map(o =>
+        o.a
+          ? `<button data-x="mep:${esc(o.a)}"><span>${esc(o.n)}</span>${o.k ? `<kbd>${esc(o.k)}</kbd>` : ''}</button>`
+          : o.h
+            ? `<div class="mh">${esc(o.h)}</div>`
+            : '<hr>'
+      )
+      .join('');
+    placePop(m, x, y);
+    return;
+  }
   const B = (a, label, key, dis) =>
     it.push(
       `<button data-x="${a}" ${dis ? 'disabled' : ''}><span>${label}</span>${key ? `<kbd>${key}</kbd>` : ''}</button>`

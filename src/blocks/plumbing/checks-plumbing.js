@@ -12,12 +12,14 @@
  */
 import { S, visible } from '../../core/document.js';
 import { closedSegs, segCrossPoly } from '../../core/entity-geometry.js';
-import { dist, inPoly, mid, segPt } from '../../core/geom.js';
+import { dist, inPoly, mid, plural, segPt } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { floorAt, isRC, lvCur, slabUnder, wallInfo, wallSnd } from '../building/index.js';
 import { checkRule } from '../checks/index.js';
 import { DEVK } from '../routing/index.js';
 import { wmBehind, wmShort } from './appliances.js';
+import { SEW_SLOPE_TOL } from './asm-sewer-mep.js';
+import { SEW_SLOPE_SRC, sewSlopeMin } from './asm-sewer-sim.js';
 import { pipeCrossIssues } from './crossings.js';
 import { drainFacts, drainName, screedIssues } from './drains.js';
 import { FIXK, fixHull, fixScreed } from './fixtures.js';
@@ -27,10 +29,10 @@ import { mfCabOf, mfClash, mfInletGroups, mfLay, mfPower, mfSock } from './manif
 import { fitPortIssues } from './pipe-fit.js';
 import { pwIssues } from './pipe-inwall.js';
 import { VMAX, insTh, pipeHyd, sewerChecks } from './pipe-network.js';
-import { PSYS, SEW_MIN, decompose, pipeEnds, pipeModules, pipeZ, pipeZRoom, pkind, portsOf } from './pipes.js';
+import { PSYS, decompose, pipeEnds, pipeModules, pipeZ, pipeZRoom, pkind, portsOf } from './pipes.js';
 import { rkChecks, rkTees } from './riser-sewer.js';
 import { SAN_RETIRED, instGeo } from './sanitary-lib.js';
-import { pipeFloorHits } from './sewer-gen.js';
+import { SEW_FAIL, pipeFloorHits } from './sewer-gen.js';
 import { vtGeo, vtOf, vtThin } from './viega-traps.js';
 import { woutFeeds } from './water-outlet.js';
 
@@ -120,13 +122,31 @@ checkRule('pipe', {
   each(e, { add: add_ }) {
     const k = pkind(e);
     if (k === 'sewer') {
-      const mn = SEW_MIN[e.d] || 0.02;
-      if ((e.slope || 0) + 1e-9 < mn)
+      // by the real heights of the points (a point may carry its own height): the flow goes from the first point; every horizontal segment falls
+      // along it by not less than 1/D (the checks of an assembly allow the same SEW_SLOPE_TOL for the fittings)
+      const mn = sewSlopeMin(e.d) || 0;
+      const zs = pipeZ(e);
+      let worst = null;
+      for (let i = 0; i + 1 < e.pts.length; i++) {
+        const L = dist(e.pts[i], e.pts[i + 1]);
+        if (L < 1 || Math.abs(zs[i] - zs[i + 1]) > L) continue;
+        const s = (zs[i] - zs[i + 1]) / L;
+        if (!worst || s < worst.s) worst = { s, i };
+      }
+      const fmtS = v => String(Math.round(v * 10000) / 10000).replace('.', ',');
+      if (worst && worst.s < -SEW_SLOPE_TOL)
+        add_(
+          e,
+          'bad',
+          `Контруклон канализации Ø${e.d}: участок ${worst.i + 1} поднимается по ходу стока (${fmtS(-worst.s)}) — вода встанет в трубе.`,
+          e.pts[worst.i]
+        );
+      else if (worst && worst.s < mn - SEW_SLOPE_TOL)
         add_(
           e,
           'warn',
-          `Уклон канализации Ø${e.d} ${(e.slope || 0).toFixed(3).replace('.', ',')} меньше минимального ${String(mn).replace('.', ',')} (типовые значения СНиП 2.04.01 / СП 30.13330).`,
-          e.pts[0]
+          `Уклон канализации Ø${e.d} ${worst.s.toFixed(3).replace('.', ',')} меньше минимального ${fmtS(mn)} (1/D; ${SEW_SLOPE_SRC.split(';')[0]}).`,
+          e.pts[worst.i]
         );
     }
     {
@@ -168,7 +188,7 @@ checkRule('pipe', {
         add_(
           e,
           'warn',
-          `Скорость воды ${H.v.toFixed(2).replace('.', ',')} м/с > ${VMAX} м/с (${H.n} приборов, Q=${H.Q.toFixed(2).replace('.', ',')} л/с, упрощённо по DIN 1988-300) — увеличьте диаметр${H.need ? ' до Ø' + H.need : ''}.`,
+          `Скорость воды ${H.v.toFixed(2).replace('.', ',')} м/с > ${VMAX} м/с (${H.n} ${plural(H.n, 'прибор', 'прибора', 'приборов')}, Q=${H.Q.toFixed(2).replace('.', ',')} л/с, упрощённо по DIN 1988-300) — увеличьте диаметр${H.need ? ' до Ø' + H.need : ''}.`,
           e.pts[0]
         );
     }
@@ -238,6 +258,28 @@ checkRule('fix-screed', {
           `Трап/лоток требует ~${need} мм над плитой, в проекте стяжка ${have} мм: поднимите пол или выберите поддон / низкий трап.`,
           e.p
         );
+    }
+  }
+});
+checkRule('sewer-fail', {
+  order: 47,
+  sweep: 'ents',
+  types: ['fix'],
+  visible: true,
+  // an outlet the auto route of the sewer could not lay by gravity (sewer-gen.js: SEW_FAIL), while it stays free
+  each(e, { add: add_ }) {
+    for (const f of SEW_FAIL) {
+      if (f.fid !== e.id || f.lv !== lvCur().id) continue;
+      const free = !S.ents.some(
+        x =>
+          x.type === 'pipe' &&
+          pkind(x) === 'sewer' &&
+          x.pts.length &&
+          [x.pts[0], x.pts[x.pts.length - 1]].some(p => dist(p, f.p) < 40)
+      );
+      // (or an assembly of the MEP mode docked with the fixture)
+      const docked = S.ents.some(x => Array.isArray(x.ext) && x.ext.some(d => d.to && d.to.ent === e.id));
+      if (free && !docked) add_(e, 'bad', f.msg, f.p);
     }
   }
 });
@@ -401,6 +443,13 @@ checkRule('fix-riserk', {
   visible: true,
   each(e, { add: add_ }) {
     if (e.kind !== 'riserK' || !e.cfg) return;
+    // the old riser that could not become the riser assembly when the project was opened (asm-riser.js: rsMigrate)
+    add_(
+      e,
+      'warn',
+      `Старый стояк — замените инструментом «Стояк» MEP-режима${e.cfg.old ? ' (не переведён: ' + e.cfg.old + ')' : ''}.`,
+      e.p
+    );
     for (const m of rkChecks(e, rkTees(e))) add_(e, 'warn', m, e.p);
   }
 });
@@ -429,9 +478,9 @@ checkRule('fix-drain-tece', {
       );
     const sl = +(F.zone.slope || {}).i;
     if (sl && sl < FA.iMin)
-      add_(e, 'warn', `Трап ${drainName(e)}: уклон пола ${sl}% — TECE требует не менее ${FA.iMin}% к трапу.`, e.p);
+      add_(e, 'warn', `Трап ${drainName(e)}: уклон пола ${sl} % — TECE требует не менее ${FA.iMin} % к трапу.`, e.p);
     if (sl && FA.iMax && sl > FA.iMax)
-      add_(e, 'warn', `Трап ${drainName(e)}: уклон пола ${sl}% — TECE рекомендует не более ${FA.iMax}%.`, e.p);
+      add_(e, 'warn', `Трап ${drainName(e)}: уклон пола ${sl} % — TECE рекомендует не более ${FA.iMax} %.`, e.p);
   }
 });
 

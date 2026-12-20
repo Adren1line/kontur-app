@@ -24,7 +24,7 @@
 | Имя | Модуль | Используют |
 |---|---|---|
 | `esc` | `src/blocks/uikit/dom.js` | shell (25), views (15), building (13), plumbing (12), furniture (11), electrical (9), finishes (8), hvac (8), drafting (5), io (3), mep (2), network (2), agent (1), assembly (1), checks (1), heating (1), routing (1), spec (1), view3d (1) |
-| `escNum` | `src/blocks/uikit/dom.js` | views (8), shell (7), building (3), furniture (3), mep (2), agent (1), drafting (1), electrical (1), hvac (1), plumbing (1), spec (1) |
+| `escNum` | `src/blocks/uikit/dom.js` | views (8), shell (7), building (3), furniture (3), mep (2), plumbing (2), agent (1), drafting (1), electrical (1), hvac (1), spec (1) |
 | `hexOk` | `src/blocks/uikit/dom.js` | plumbing (3), building (2), finishes (2), shell (2), views (1) |
 | `cB` | `src/blocks/uikit/forms.js` | building (1) |
 | `cC` | `src/blocks/uikit/forms.js` | building (1) |

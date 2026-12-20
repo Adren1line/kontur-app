@@ -15,13 +15,14 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/mep/index.js` (43 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (24 из 67) используются только внутри блока.
+Точка входа блока — `src/blocks/mep/index.js` (54 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (30 из 84) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
 | `MEPM` | `src/blocks/mep/mepm-core.js` | shell (1) |
 | `mepmAsm` | `src/blocks/mep/mepm-core.js` | shell (1) |
 | `mepmInsert` | `src/blocks/mep/mepm-core.js` | shell (1) |
+| `mepmLenKeep` | `src/blocks/mep/mepm-core.js` | shell (1) |
 | `mepmPartInfo` | `src/blocks/mep/mepm-core.js` | shell (1) |
 | `mepmPorts` | `src/blocks/mep/mepm-core.js` | shell (1) |
 | `mepmRun` | `src/blocks/mep/mepm-core.js` | shell (1) |
@@ -29,16 +30,25 @@
 | `mepmStartAt` | `src/blocks/mep/mepm-core.js` | shell (1) |
 | `mepmSys` | `src/blocks/mep/mepm-core.js` | shell (1) |
 | `mepmTurn` | `src/blocks/mep/mepm-core.js` | shell (1) |
+| `mepmXPorts` | `src/blocks/mep/mepm-core.js` | shell (1) |
 | `MEPC` | `src/blocks/mep/mepm-ed.js` | shell (1) |
 | `MEPED` | `src/blocks/mep/mepm-ed.js` | shell (1) |
 | `mepmArm` | `src/blocks/mep/mepm-ed.js` | shell (1) |
 | `mepmCmd` | `src/blocks/mep/mepm-ed.js` | shell (1) |
+| `mepmCtxItems` | `src/blocks/mep/mepm-ed.js` | shell (1) |
+| `mepmCtxRun` | `src/blocks/mep/mepm-ed.js` | shell (1) |
 | `mepmLineTool` | `src/blocks/mep/mepm-ed.js` | shell (1) |
+| `mepmPartHold` | `src/blocks/mep/mepm-ed.js` | shell (1) |
 | `mepmPartLen` | `src/blocks/mep/mepm-ed.js` | shell (1) |
+| `mepmPartLock` | `src/blocks/mep/mepm-ed.js` | shell (1) |
 | `mepmPartSlope` | `src/blocks/mep/mepm-ed.js` | shell (1) |
 | `mepmPartSwap` | `src/blocks/mep/mepm-ed.js` | shell (1) |
 | `mepmPartTurn` | `src/blocks/mep/mepm-ed.js` | shell (1) |
+| `mepmPlane` | `src/blocks/mep/mepm-ed.js` | shell (1) |
 | `mepmRefresh` | `src/blocks/mep/mepm-ed.js` | shell (1) |
+| `mepmRiserAt` | `src/blocks/mep/mepm-ed.js` | shell (1) |
+| `mepmRiserSpan` | `src/blocks/mep/mepm-ed.js` | shell (1) |
+| `mepmLevelLinks` | `src/blocks/mep/mepm-levels.js` | shell (1) |
 | `initMepMode` | `src/blocks/mep/mepm-mode.js` | shell (1) |
 | `mepmCanOpen` | `src/blocks/mep/mepm-mode.js` | shell (2) |
 | `mepmEnter` | `src/blocks/mep/mepm-mode.js` | shell (1) |
@@ -47,6 +57,7 @@
 | `mepmFromAuto` | `src/blocks/mep/mepm-mode.js` | shell (1) |
 | `mepmScope` | `src/blocks/mep/mepm-mode.js` | shell (1) |
 | `mepmShow` | `src/blocks/mep/mepm-mode.js` | shell (1) |
+| `mepmSystem` | `src/blocks/mep/mepm-mode.js` | shell (1) |
 | `mepmVariant` | `src/blocks/mep/mepm-mode.js` | shell (1) |
 | `mepmProjW` | `src/blocks/mep/mepm-view.js` | shell (1) |
 | `mepmW` | `src/blocks/mep/mepm-view.js` | shell (1) |
@@ -71,13 +82,13 @@
 |---|---|---|---|
 | geometry | 0 | 4 / 4 | ок |
 | kernel | 0 | 2 / 3 | ок |
-| model | 1 | 6 / 24 | ок |
-| assembly | 2 | 6 / 44 | ок |
-| commands | 2 | 1 / 1 | ок |
+| model | 1 | 7 / 30 | ок |
+| assembly | 2 | 7 / 56 | ок |
+| commands | 2 | 2 / 2 | ок |
 | routing | 2 | 2 / 2 | ок |
 | uikit | 2 | 4 / 7 | ок |
 | view3d | 2 | 6 / 21 | ок |
-| building | 3a | 3 / 4 | ок |
+| building | 3a | 6 / 18 | ок |
 
 ## Нарушения границ
 
@@ -93,17 +104,18 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/mep/index.js` | 40 | Публичный API блока mep; генерируется tools/imports.js — не править вручную |
-| `src/blocks/mep/mepm-core.js` | 407 | The state of the MEP mode and its operations over the assembly being edited (no DOM, no 3D): the mode is a state of the main 3D scene, not a part of the docume… |
-| `src/blocks/mep/mepm-ed.js` | 823 | The editor of the MEP mode: the common editor of an assembly (blocks/assembly/asm-ed.js — the same one the constructor of the collector works on) over the adap… |
-| `src/blocks/mep/mepm-mode.js` | 400 | The MEP mode as a state of the main 3D scene: the entry (the command «МЕП», «Открыть в MEP» of an assembly, «Собрать отсюда» of a fixture or a riser) and the e… |
-| `src/blocks/mep/mepm-ui.js` | 463 | The panels of the MEP mode over the main 3D window: the mepmBarDraw of the mode (the switch «Архитектура / Инженерия (MEP)», the system, what is shown, the cut… |
-| `src/blocks/mep/mepm-view.js` | 420 | The view of the MEP mode in the main 3D scene (three.js): the projection of a point and the ray of the cursor in the axes of the assembly being edited, the par… |
+| `src/blocks/mep/index.js` | 51 | Публичный API блока mep; генерируется tools/imports.js — не править вручную |
+| `src/blocks/mep/mepm-core.js` | 527 | The state of the MEP mode and its operations over the assembly being edited (no DOM, no 3D): the mode is a state of the main 3D scene, not a part of the docume… |
+| `src/blocks/mep/mepm-ed.js` | 1349 | The editor of the MEP mode: the common editor of an assembly (blocks/assembly/asm-ed.js — the same one the constructor of the collector works on) over the adap… |
+| `src/blocks/mep/mepm-levels.js` | 185 | An assembly through the slab: a riser drawn by a vertical line leaves its level, and the assembly of the neighbouring level goes on from its end |
+| `src/blocks/mep/mepm-mode.js` | 486 | The MEP mode as a state of the main 3D scene: the entry (the command «МЕП», «Открыть в MEP» of an assembly, «Собрать отсюда» of a fixture or a riser) and the e… |
+| `src/blocks/mep/mepm-ui.js` | 572 | The panels of the MEP mode over the main 3D window: the mepmBarDraw of the mode (the switch «Архитектура / Инженерия (MEP)», the system, what is shown, the cut… |
+| `src/blocks/mep/mepm-view.js` | 461 | The view of the MEP mode in the main 3D scene (three.js): the projection of a point and the ray of the cursor in the axes of the assembly being edited, the par… |
 | `src/blocks/mep/mepsim-core.js` | 1191 | The calculation of the simulation of a gravity sewer of the MEP mode (no DOM, no 3D) |
 | `src/blocks/mep/mepsim-ui.js` | 457 | The panel of the simulation of the MEP mode: the button «Симуляция» of the bar of the mode, the scenario (the fixtures docked with the assemblies, the switch «… |
 | `src/blocks/mep/mepsim-view.js` | 109 | The simulation of the MEP mode in the 3D scene: the state of the run (MEPSIM — not a part of the document), the start and the stop, the picture of the result —… |
 
-Итого: 9 модулей, 4310 строк.
+Итого: 10 модулей, 5388 строк.
 <!-- auto:end -->
 
 ## Назначение

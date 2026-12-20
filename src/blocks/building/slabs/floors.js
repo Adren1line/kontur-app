@@ -14,6 +14,7 @@ import {
   dist,
   dot,
   fmt,
+  fmtNum,
   inPoly,
   len,
   mid,
@@ -775,7 +776,7 @@ function floorChecks0(z) {
   if (St.surf.mode !== 'none')
     out.push([
       'info',
-      `Уклон ${(z.slope || {}).i ?? 1.5}%: перепад ${Math.round(St.surf.drop)} мм, решётка трапа на ${lvMark(+z.ffl - St.surf.drop)}`
+      `Уклон ${(z.slope || {}).i ?? 1.5} %: перепад ${Math.round(St.surf.drop)} мм, решётка трапа на ${lvMark(+z.ffl - St.surf.drop)}`
     ]);
   return out;
 }
@@ -1016,7 +1017,7 @@ XT.floorz = {
     return xGroups(e, [
       [
         'Пол',
-        `${lvMark(+e.ffl || 0)} · ${A.toFixed(2)} м²`,
+        `${lvMark(+e.ffl || 0)} · ${fmtNum(A, 2)} м²`,
         [
           ['Название', 'name', 't'],
           ['Отметка чистого пола, мм', 'ffl', 'n'],
@@ -1368,7 +1369,7 @@ export function addFloorZ(poly, pre, p, op) {
     slope: { mode: 'auto', i: 1.5 },
     layer: ensureLayer('Полы')
   });
-  log(`Пол: ${Math.abs(polyArea(poly) / 1e6).toFixed(2)} м², ${FLPRE[pre][0]}`);
+  log(`Пол: ${fmtNum(Math.abs(polyArea(poly) / 1e6), 2)} м², ${FLPRE[pre][0]}`);
   return e;
 }
 /* room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces */

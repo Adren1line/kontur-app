@@ -11,7 +11,7 @@ import { hexA } from '../blocks/view2d/index.js';
 import { safeCol } from '../core/doc-sanitize.js';
 import { S, uiHooks } from '../core/document.js';
 import { $, TAU } from '../core/env.js';
-import { fmt } from '../core/geom.js';
+import { fmt, plural } from '../core/geom.js';
 import { changed, pushUndo } from '../core/history.js';
 import { query } from '../core/query.js';
 
@@ -257,7 +257,7 @@ function renderProfiles() {
     .join('');
   $('#prlist').insertAdjacentHTML(
     'beforeend',
-    `<div class="grp">Европласт · ${EVR_PROFILES.length} сечений</div><input type="search" id="prFind" placeholder="Поиск по артикулу…" aria-label="Поиск по артикулу" value="${esc(prFind)}" style="width:calc(100% - 12px);margin:2px 6px"><div id="prLib">` +
+    `<div class="grp">Европласт · ${EVR_PROFILES.length} ${plural(EVR_PROFILES.length, 'сечение', 'сечения', 'сечений')}</div><input type="search" id="prFind" placeholder="Поиск по артикулу…" aria-label="Поиск по артикулу" value="${esc(prFind)}" style="width:calc(100% - 12px);margin:2px 6px"><div id="prLib">` +
       prLibList() +
       `</div>`
   );
@@ -578,7 +578,7 @@ export function initProfilesDialog() {
       renderProfiles();
       const need = PK[p.kind].an.map(a => a[0]).filter(a => !p.an[a]);
       log(
-        `DXF: контур из ${r.pts.length} вершин${r.loops > 1 ? ` (взят наибольший из ${r.loops})` : ''}, точек ${r.points.length}${need.length ? `. Укажите точки: ${need.join(', ')}` : '. Точки стыковки назначены по подписям'}`
+        `DXF: контур из ${r.pts.length} ${plural(r.pts.length, 'вершины', 'вершин', 'вершин')}${r.loops > 1 ? ` (взят наибольший из ${r.loops})` : ''}, точек ${r.points.length}${need.length ? `. Укажите точки: ${need.join(', ')}` : '. Точки стыковки назначены по подписям'}`
       );
     } catch (err) {
       log('DXF не прочитан: ' + (err.message || err), true);

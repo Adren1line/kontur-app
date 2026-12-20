@@ -109,7 +109,9 @@ setTimeout(() => {
     {
       const { c, p1, el, p2 } = chain();
       const fam = Y.family(asmPart(c, el));
-      ok(fam.length === 5 && fam.every(f => /Отвод DN50/.test(f.n)), 'the family of an elbow DN50: the five angles: ' + fam.map(f => f.n).join('; '));
+      const same = fam.filter(f => !f.other);
+      ok(same.length === 5 && same.every(f => /Отвод DN50/.test(f.n)), 'the family of an elbow DN50: the five angles: ' + same.map(f => f.n).join('; '));
+      ok(fam.indexOf(same[4]) === 4 && fam.slice(5).every(f => f.other && /Отвод DN(40|90|110)/.test(f.n)), 'then the elbows of the other DN');
       const a0 = pos(c, el, 'a'),
         d0 = asmAxisOf(kit, asmPart(c, p2));
       ok(Math.abs(d0[0] - Math.SQRT1_2) < 1e-3, 'the pipe behind the elbow 45° goes at 45°');

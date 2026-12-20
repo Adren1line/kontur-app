@@ -5,7 +5,7 @@
  */
 import { S, ensureLayer, view, visible } from '../../../core/document.js';
 import { C, ctx } from '../../../core/env.js';
-import { P, add, dist, inPoly, mul, nrm, polyArea, segPt, sub } from '../../../core/geom.js';
+import { P, add, dist, fmtNum, inPoly, mul, nrm, polyArea, segPt, sub } from '../../../core/geom.js';
 import { addEnt } from '../../../core/history.js';
 import { MB } from '../../../core/mesh.js';
 import { XT } from '../../../core/xt.js';
@@ -73,7 +73,7 @@ XT.rail = {
           ['Тип', 'kind', 's', Object.entries(RLT)],
           ['Высота, мм', 'h', 'n'],
           ['Отметка низа', 'z', 'n'],
-          ['Длина', (plen(e.pts) / 1000).toFixed(2) + ' м', 'r'],
+          ['Длина', fmtNum(plen(e.pts) / 1000, 2) + ' м', 'r'],
           ...(e.h < 1000 ? [['Норма', 'Для балконов, галерей и перепадов ≥ 1 м — не ниже 1000–1200 мм', 'r']] : [])
         ]
       ]

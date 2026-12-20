@@ -99,7 +99,7 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 17 / 85 | ок |
+| geometry | 0 | 17 / 92 | ок |
 | kernel | 0 | 6 / 21 | ок |
 | model | 1 | 17 / 103 | ок |
 | catalog | 2 | 2 / 9 | ок |
@@ -139,8 +139,8 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/hvac/ac-lines.js` | 697 | Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liquid / gas) in insulation, optionally with the inter-unit cable, any vertex can… |
-| `src/blocks/hvac/air-calc.js` | 1262 | Design calculations for ventilation and air conditioning (simplified engineering models): - air exchange per room by the norms (per person for living rooms, fi… |
+| `src/blocks/hvac/ac-lines.js` | 701 | Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liquid / gas) in insulation, optionally with the inter-unit cable, any vertex can… |
+| `src/blocks/hvac/air-calc.js` | 1277 | Design calculations for ventilation and air conditioning (simplified engineering models): - air exchange per room by the norms (per person for living rooms, fi… |
 | `src/blocks/hvac/air-conditioners.js` | 1331 | Air conditioners: split, ducted, cassette; routes, grilles, checks |
 | `src/blocks/hvac/air-flow.js` | 249 | Aerodynamic formulas of the duct networks: section area, equivalent diameter, velocity, friction by Altshul, local loss coefficients, recommended velocities an… |
 | `src/blocks/hvac/air-panel.js` | 346 | Window «Расчёт климата»: air exchange by rooms, cooling loads and air conditioners, duct networks (flows, sections, pressure, dampers), noise, collisions, quan… |
@@ -166,7 +166,7 @@
 | `src/blocks/hvac/vent-shafts.js` | 872 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
 | `src/blocks/hvac/vent-terminals.js` | 260 | Shaped ventilation devices: round ceiling diffuser (stepped cones), ceiling and wall grilles with angled louvres, supply valve with a round grille, air handlin… |
 
-Итого: 26 модулей, 14470 строк.
+Итого: 26 модулей, 14489 строк.
 <!-- auto:end -->
 
 ## Инварианты

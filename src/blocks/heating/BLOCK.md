@@ -50,7 +50,7 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 2 / 14 | ок |
+| geometry | 0 | 2 / 16 | ок |
 | kernel | 0 | 1 / 2 | ок |
 | model | 1 | 1 / 15 | ок |
 | catalog | 2 | 2 / 8 | ок |
@@ -87,11 +87,11 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/heating/conv-model.js` | 112 | The in-floor convector from the models of the library (Aquilo FMK, `heating/conv`, tools/gen-aquilo-fmk.js): the model of the nearest size is stretched to the… |
-| `src/blocks/heating/heating.js` | 1528 | Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / cast iron, tubular, vertical design, in-floor convectors with or without fan, l… |
+| `src/blocks/heating/heating.js` | 1543 | Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / cast iron, tubular, vertical design, in-floor convectors with or without fan, l… |
 | `src/blocks/heating/rad-hookup.js` | 286 | Hook-up fittings of a radiator from the models of TECE (section «heating», type «radconn» of the model library): the schemes of the connection (side valves, bo… |
 | `src/blocks/heating/ved-heating.js` | 78 | Sources of ведомостей «Отопление»: радиаторы и конвекторы (тип, размер, мощность, помещение) и тёплый пол (registry blocks/spec/ved-model) |
 
-Итого: 4 модулей, 2004 строк.
+Итого: 4 модулей, 2019 строк.
 <!-- auto:end -->
 
 ## Инварианты

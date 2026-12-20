@@ -1,0 +1,44 @@
+{
+  "id": "blum-zc7f400rsp",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "AMBIA-LINE",
+  "art": "ZC7F400RSP",
+  "name": "Рамка-разделитель AMBIA-LINE для ящика LEGRABOX, сталь, NL 400 мм, ширина 218 мм ZC7F400RSP",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "Material-2": {
+      "tag": "Blum ZC7F400RSP Рамка-разделитель AMBIA-LINE для ящика LEGRABOX, сталь, NL 400 мм, ширина 218 мм",
+      "col": "#808080"
+    },
+    "Material-3": {
+      "tag": "Blum ZC7F400RSP Рамка-разделитель AMBIA-LINE для ящика LEGRABOX, сталь, NL 400 мм, ширина 218 мм",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      217.7,
+      111,
+      369.8
+    ],
+    "kind": "insert",
+    "nl": 400,
+    "width": 218,
+    "descEn": "AMBIA-LINE divider insert for LEGRABOX drawer, steel, NL=400 mm, width=218 mm",
+    "tris": 1279,
+    "src": "https://3dwarehouse.sketchup.com/model/344840a4-8a0b-4565-bd44-d5a33dd92555 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AMBIA-LINE divider insert for LEGRABOX drawer, steel, NL=400 mm, width=218 mm"
+}

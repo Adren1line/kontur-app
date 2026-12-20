@@ -40,7 +40,7 @@ setTimeout(() => {
     ok(r && r.d === 250 && r.d2 === 160, 'reducer ' + (r && r.d + '/' + r.d2));
     const pp = parts();
     ok(pp.length === 3 && pp[1].d === 250 && pp[2].d === 160, 'the tail in the smaller Ø: ' + pp.map(x => x.d));
-    ok(hvLabel(r) === 'Переход ø250/ø160' && hvLabel(t) === 'Тройник ø250/ø160', 'labels');
+    ok(hvLabel(r) === 'Переход Ø250/Ø160' && hvLabel(t) === 'Тройник Ø250/Ø160', 'labels');
     t.cross = true;
     ok(hvSpigots(t).length === 4 && /Крестовина/.test(hvLabel(t)), 'cross');
     t.ang = 45;
@@ -54,7 +54,7 @@ setTimeout(() => {
     }
     const rows = [];
     for (const e of S.ents) if (XT[e.type] && XT[e.type].spec) XT[e.type].spec(e, (s_, k, init) => rows.push(init.name));
-    ok(rows.some(x => /Переход ø250\/ø160/.test(x)) && rows.some(x => /Тройник ø250\/ø160/.test(x)), 'spec');
+    ok(rows.some(x => /Переход Ø250\/Ø160/.test(x)) && rows.some(x => /Тройник Ø250\/Ø160/.test(x)), 'spec');
     // by hand only: the duct command from the branch spigot to an adapter's spigot
     t.ang = 90;
     const pl = addEnt({ type: 'hvu', kind: 'plen', p: P(3000, 4000), rot: 0, L: 1000, W: 150, H: 250, n: 1, d: 160, conn: 'top', slots: 2, sw: 30, flow: 200, sys: 'П1', layer: lay });

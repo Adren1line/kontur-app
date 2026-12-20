@@ -276,27 +276,36 @@ function rkFits(e, tees) {
   list.sort((p, q) => q.zc0 - p.zc0);
   const out = [];
   let prev = Infinity;
+  // two fittings one under the other: either a piece of a pipe between them at least as long as its socket, or the spigot of the upper one set
+  // straight into the socket of the lower one (the tip of the spigot at the bottom of the socket: the lower one stands by the stop of the spigot
+  // lower than the place where a pipe would start) — the riser assembly of asm-riser.js is made of the parts at these places, its ports meet
+  const gap = rkRunMin();
+  let prevStop = 0;
   for (const it of list) {
     let f = it.make(it.zc0);
-    if (f.zU > prev) {
-      const sh = f.zU - prev;
+    const room = prev - f.zU;
+    if (room < gap) {
+      const direct = room <= prevStop;
+      const sh = direct ? prevStop - room : gap - room;
       f = it.make(it.zc0 - sh);
-      f.shift = Math.round(sh);
+      // set straight into the one above without overlapping it the fitting keeps its place for the checks (the old riser stood so)
+      if (!direct || room < -0.01) f.shift = Math.round(sh);
     }
     prev = f.zD;
+    prevStop = f.nD ? +f.nD.stop || 0 : 0;
     out.push(f);
   }
   // the inspection tee gives way to the branches (their heights are the heights of the pipes): it stands at cfg.rev, or in the nearest free place of the riser
   const rv = +(e.cfg || {}).rev;
   if (rv > 0) {
     const f0 = rkRevFit(e, rv);
-    const clash = (u, d) => out.some(f => u > f.zD && d < f.zU);
+    const clash = (u, d) => out.some(f => u > f.zD - gap && d < f.zU + gap);
     let zm = rv;
     if (clash(f0.zU, f0.zD)) {
       const hu = f0.zU - rv,
         hd = rv - f0.zD;
       const cand = out
-        .flatMap(f => [f.zU + hd, f.zD - hu])
+        .flatMap(f => [f.zU + gap + hd, f.zD - gap - hu])
         .filter(z => !clash(z + hu, z - hd))
         .sort((p, q) => Math.abs(p - rv) - Math.abs(q - rv));
       zm = cand.length ? cand[0] : rv;
@@ -309,6 +318,19 @@ function rkFits(e, tees) {
   return out;
 }
 
+/** The shortest piece of a pipe PKEM DN110 between two fittings of the riser, mm: the length of its socket and the least plain part (sewer-fit.js). */
+function rkRunMin() {
+  const m = pkSockRec(RK_D);
+  return m && m.meta ? (+m.meta.ext || 0) + 5 : 0;
+}
+/**
+ * By how much the fittings of the branches `tees` of the riser e of POLO-KAL NG do not fit under one another, mm (the largest shift of rkFits; 0 — every
+ * branch stands at its height, and for the series pp, whose riser has no layout). The auto route asks it before it adds a branch (sewer-gen.js).
+ */
+export function rkTeeShift(e, tees) {
+  if (rkSer(e) !== 'polokal') return 0;
+  return Math.max(0, ...rkFits(e, tees).map(f => (f.kind === 'rev' ? 0 : f.shift || 0)));
+}
 /**
  * The ports of the sewer branches of the riser of POLO-KAL NG, in the order of cfg.tees: { s, d, x, y, z, n, rk } — the point is the tip of the pipe in the socket of the part
  * (the pipe of the branch ends there), rk = { mm, need, stop } is what the pipe needs at its end (sewer-fit.js: the spigot, the stop of the socket; no cut).
@@ -333,17 +355,20 @@ export function rkPorts(e, tees) {
   return out;
 }
 
-/** The base and the top of the riser in the local frame: the base under the slab, the top at cfg.top (the height of the level by default), mm. */
+/**
+ * The base and the top of the riser in the local frame: the base under the slab (cfg.zb when it is set — the riser assembly of asm-riser.js keeps its own
+ * ends, it may stand on a level that is not open), the top at cfg.top (the height of the level by default), mm.
+ */
 function rkSpan(e) {
   const c = e.cfg;
-  return { zb: -(lvCur().slab || 200) + lvCur().top, zt: c.top || lvCur().h || 3000 };
+  return { zb: c.zb != null ? +c.zb : -(lvCur().slab || 200) + lvCur().top, zt: c.top || lvCur().h || 3000 };
 }
 
 /**
  * The layout of the riser of POLO-KAL NG: { vp (the pipe of the riser), fits, runs, M ({ runs } as pipeModules gives them), clamps (points), shifts (moved fittings), over (messages) }.
  * The runs are the straight pipes between the fittings from the top down (u3 down, the sockets up): { a3, b3, u3, L, pieces, nd0, nd1, vertical }. Null for the series pp.
  */
-function rkLayout(e, tees) {
+export function rkLayout(e, tees) {
   if (rkSer(e) !== 'polokal') return null;
   const vp = rkPipe(e);
   const { zb, zt } = rkSpan(e);

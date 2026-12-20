@@ -106,18 +106,18 @@ setTimeout(() => {
         !S.ents.some(e => e.type === 'asm'),
       'three undo steps: the project as before the opening'
     );
-    // --- 2. a route of another series is not opened
+    // --- 2. a route of another series is not opened without the consent to lay it again of the series of the assembly (test 1546 — the consent)
     scene('');
     const n0 = S.ents.filter(e => e.type === 'pipe').length,
       d0 = documentState.undoS.length;
-    const st2 = mepmFromAuto();
+    const st2 = mepmFromAuto({ convert: false });
     ok(
       !st2 &&
         asmVariantOf('k') === 'auto' &&
         S.ents.filter(e => e.type === 'pipe').length === n0 &&
         documentState.undoS.length === d0 &&
         !S.ents.some(e => e.type === 'asm'),
-      'a route of an unknown series stays as it is, nothing is switched'
+      'a route of another series stays as it is, nothing is switched'
     );
     console.log('ALL OK');
   } catch (err) {

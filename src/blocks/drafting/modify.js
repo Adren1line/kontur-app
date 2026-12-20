@@ -19,6 +19,7 @@ import {
   mul,
   nAng,
   nrm,
+  plural,
   polar,
   rotP,
   segPt,
@@ -408,7 +409,10 @@ export function arrayPopup(es) {
     let cs = arrayCopies(es, cfg);
     const bad = cs.filter(n => entBad({ id: 1, ...n }));
     if (bad.length) {
-      log(`Массив: ${bad.length} копий вышли за пределы ±10 км и не созданы`, true);
+      log(
+        `Массив: ${bad.length} ${plural(bad.length, 'копия вышла', 'копии вышли', 'копий вышли')} за пределы ±10 км и не ${plural(bad.length, 'создана', 'созданы', 'созданы')}`,
+        true
+      );
       cs = cs.filter(n => !bad.includes(n));
     }
     pushUndo();

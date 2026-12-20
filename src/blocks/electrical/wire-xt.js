@@ -10,7 +10,7 @@
  * Entity: { type:'wire', pts, z, from, to, group, cable, method, sw, manual, rt, … } — see wiring.js.
  */
 import { S, overlayVis } from '../../core/document.js';
-import { P, dist, mid, segPt } from '../../core/geom.js';
+import { P, dist, fmtNum, mid, segPt } from '../../core/geom.js';
 import { pushUndo } from '../../core/history.js';
 import { NV, XT } from '../../core/xt.js';
 import { byId } from '../building/index.js';
@@ -208,11 +208,11 @@ function wirePanel(e) {
   const ro = (k, v) => (h += `<dt>${k}</dt><dd>${v}</dd>`);
   const L = wireLen(e);
   h += `<div class="hd">Длина кабеля</div>`;
-  ro('В плане', (L.plan / 1000).toFixed(2) + ' м');
-  ro('Опуски к устройствам', (L.drops / 1000).toFixed(2) + ' м');
-  ro('Запас на подключение', (L.reserve / 1000).toFixed(2) + ' м');
-  if (L.extra) ro('Возврат до светильника', (L.extra / 1000).toFixed(2) + ' м');
-  ro('Итого', `<b>${(L.total / 1000).toFixed(2)} м</b>`);
+  ro('В плане', fmtNum(L.plan / 1000, 2) + ' м');
+  ro('Опуски к устройствам', fmtNum(L.drops / 1000, 2) + ' м');
+  ro('Запас на подключение', fmtNum(L.reserve / 1000, 2) + ' м');
+  if (L.extra) ro('Возврат до светильника', fmtNum(L.extra / 1000, 2) + ' м');
+  ro('Итого', `<b>${fmtNum(L.total / 1000, 2)} м</b>`);
   const a = e.from != null ? byId(e.from) : null,
     b = e.to != null ? byId(e.to) : null;
   ro('Откуда', a ? esc(DEVK[a.kind].n) : '—');

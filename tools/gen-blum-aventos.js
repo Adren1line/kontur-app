@@ -1,4 +1,4 @@
-// Models of Blum from 3D Warehouse (BlumUSA), batch 1 (task bl1): AVENTOS lift systems (98) and LEGRABOX (2) → models/src/furniture/{lift,liftfix,legrabox}/blum-<art>/.
+// Models of Blum from 3D Warehouse (BlumUSA), batch 1 (task bl1): AVENTOS lift systems (98) and LEGRABOX (2); batch 2 (bl2, bl3): LEGRABOX drawer sets, accessories, a TIP-ON BLUMOTION set → models/src/furniture/{lift,liftfix,legrabox,tipon}/blum-<art>/.
 // The source is the folder written by tools/glb-to-obj.js (<art>/{model.obj, model.mtl, NAME.txt}: metres, Y up, colours of the glb materials); the OBJ stays as downloaded,
 // the file is packed as model.obj.gz. model.json is written from the geometry (the size, the triangles) and from NAME.txt (the article, the description of Blum, the link);
 // the type and the kind of the item come from the description by the rules KINDS below (nothing is guessed from the shape).
@@ -14,11 +14,26 @@ const fs = require('fs'),
   zlib = require('zlib');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'models', 'src', 'furniture');
-const TYPES = ['lift', 'liftfix', 'legrabox'];
+const TYPES = ['lift', 'liftfix', 'legrabox', 'tipon'];
 
 /** Rules of the type and the kind by the article / the description of Blum (first match wins): [regexp, type, kind, Russian title]. */
 const KINDS = [
   [/^(ZI7|ZS4)/, 'legrabox', null, null], // kind and title by the article, see LEG
+  // batch 2, the tail of the list (bl3): accessories of LEGRABOX by the article; the title is the base below + the numbers of the description (accTitle)
+  [/^ZA7/, 'legrabox', 'cap', 'Заглушка LEGRABOX внутренняя, высота N, прямоугольная, с углублением'],
+  [/^ZV7/, 'legrabox', 'front-piece', 'Передняя панель LEGRABOX для внутреннего ящика / внутреннего выдвижного элемента с поперечным рейлингом, под распил'],
+  [/^ZS7/, 'legrabox', 'stabilizer-set', 'Набор бокового стабилизатора LEGRABOX, полное выдвижение, под распил'],
+  [/^ZC7U10F0$/, 'legrabox', 'divider', 'Боковой разделитель AMBIA-LINE для поперечного рейлинга LEGRABOX'],
+  [/^ZC7U10E0$/, 'legrabox', 'gallery-connector', 'Соединитель поперечного рейлинга AMBIA-LINE для LEGRABOX'],
+  [/^ZC7S\d{3}RS1$/, 'legrabox', 'insert', 'Лоток AMBIA-LINE для кухонных принадлежностей (узкий) для ящика LEGRABOX, сталь'],
+  [/^ZC7S\d{3}RS2$/, 'legrabox', 'insert', 'Лоток AMBIA-LINE для кухонных принадлежностей (широкий) для ящика LEGRABOX, сталь'],
+  [/^ZC7S\d{3}BS3$/, 'legrabox', 'insert', 'Лоток AMBIA-LINE для столовых приборов для ящика LEGRABOX, нейлон / сталь'],
+  [/^ZC7Q020SS$/, 'legrabox', 'divider', 'Поперечный разделитель AMBIA-LINE широкий для ящика LEGRABOX'],
+  [/^ZC7Q010SS$/, 'legrabox', 'divider', 'Поперечный разделитель AMBIA-LINE узкий для ящика LEGRABOX'],
+  [/^ZC7Q0P0FS$/, 'legrabox', 'divider', 'Поперечный разделитель AMBIA-LINE регулируемый для глубокого ящика LEGRABOX (к ZC7F400RSP)'],
+  [/^ZC7F\d{3}RSP$/, 'legrabox', 'insert', 'Рамка-разделитель AMBIA-LINE для ящика LEGRABOX, сталь'],
+  [/^ZC7A0P0C$/, 'legrabox', 'adapter-plate', 'Адаптерная пластина AMBIA-LINE для глубокого ящика LEGRABOX высоты C, сталь'],
+  [/^T60L7340$/, 'tipon', 'tipon-set', 'Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для LEGRABOX / MOVENTO, тип L1, правый + левый'],
   [/^LEGRABOX pure .*drawer/i, 'legrabox', 'drawer-set', null], // batch 2 (bl2): the hardware set of a drawer, the title is made from the description, see legTitle
   [/SERVO-DRIVE switch/i, 'lift', 'servo-switch', 'Выключатель SERVO-DRIVE'],
   [/SERVO-DRIVE for AVENTOS drive unit/i, 'lift', 'servo-drive', 'Привод SERVO-DRIVE для AVENTOS'],
@@ -53,6 +68,39 @@ function legTitle(desc) {
     meta: { ...(h ? { heightLetter: h[1], height: +h[2] } : {}), ...(kg ? { load: +kg[1] } : {}), ...(nl ? { nl: +nl[1] } : {}), ...(deep ? { deep: true } : {}) }
   };
 }
+/**
+ * Title and numbers of an accessory of LEGRABOX (bl3) by the description of Blum: NL, the range of NL, the width, CW, the compartments of a flatware insert, the weight of a drawer.
+ * @param {string} base Russian title of the rule (KINDS)
+ * @param {string} desc description of Blum ('AMBIA-LINE utensil insert (narrow) for LEGRABOX drawer, steel, NL=550 mm, width=100 mm')
+ * @returns {{title:string,meta:object}} title with the numbers and meta fields (`nl` or `nlRange`, `width`, `cw`, `compartments`, `weight`)
+ */
+function accTitle(base, desc) {
+  const nl = desc.match(/NL=(\d+)(?:-(\d+))?/),
+    w = desc.match(/width=(\d+)/),
+    cw = desc.match(/CW=(\d+)/),
+    cc = desc.match(/(\d+) cutlery compartments/),
+    kg = desc.match(/weight of the drawer=(\d+)-(\d+) kg/);
+  const meta = {
+    ...(nl && !nl[2] ? { nl: +nl[1] } : {}),
+    ...(nl && nl[2] ? { nlRange: [+nl[1], +nl[2]] } : {}),
+    ...(w ? { width: +w[1] } : {}),
+    ...(cw ? { cw: +cw[1] } : {}),
+    ...(cc ? { compartments: +cc[1] } : {}),
+    ...(kg ? { weight: [+kg[1], +kg[2]] } : {})
+  };
+  const add = [
+    cc ? cc[1] + ' отделений' : '',
+    nl ? 'NL ' + (nl[2] ? nl[1] + '–' + nl[2] : nl[1]) + ' мм' : '',
+    w ? 'ширина ' + w[1] + ' мм' : '',
+    cw ? 'CW ' + cw[1] + ' мм' : '',
+    kg ? 'вес ящика ' + kg[1] + '–' + kg[2] + ' кг' : ''
+  ].filter(Boolean);
+  return { title: base + (add.length ? ', ' + add.join(', ') : ''), meta };
+}
+/** Articles not taken from the folder of the batch: the file of 3D Warehouse is another item (checked by the geometry, bl3). */
+const SKIP = {
+  '770K40S0S': 'файл 3D Warehouse — другой набор: боковой профиль 177,7 × 263,5 мм (высота C, NL 270; те же 38 916 треугольников, что у 770C27S0S), а по описанию K (128,5 мм), NL 400'
+};
 /** Reads a text file; model.obj may be packed as model.obj.gz. */
 const readText = f => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : zlib.gunzipSync(fs.readFileSync(f + '.gz')).toString('utf8'));
 /** Id of the model by the article: lower case, dots to dashes (as blum-z10a3000-04). */
@@ -160,7 +208,12 @@ function nameOf(art, g) {
   if (/^77[03][A-Z]\d{2}S0[SI]$/.test(art)) {
     // LEGRABOX drawer set exported as exploded pieces (file axes: X across, Y up, Z depth): 2 side profiles, 2 runners, 2 rear fixings, 2 (or 3) front fixings; names by size
     const [x, y, z] = [0, 1, 2].map(i => g.hi[i] - g.lo[i]);
-    if (g.n > 4000 && z > 250) return y < 55 ? ['runner', 'Направляющая (рельс, по геометрии)'] : ['side', 'Боковой профиль ящика (по геометрии)'];
+    if (g.n > 4000 && z > 250) {
+      if (y < 55) return ['runner', 'Направляющая (рельс, по геометрии)'];
+      // bl3: in 773C50S0S / 773C50S0I the rear fixing touches the runner (their boxes overlap, the 6 mm rule makes one group): the runner (62.4 wide) with the fixing is one part
+      if (x < 64) return ['runnerfix', 'Направляющая с задним фиксатором (в файле касаются — одна часть, по геометрии)'];
+      return ['side', 'Боковой профиль ящика (по геометрии)'];
+    }
     if (x <= 12 && z <= 35) return ['frontfix', 'Передний фиксатор фасада (по геометрии, название по каталогу — уточнить)'];
     if (x <= 20 && z <= 20) return ['rearfix', 'Задний крюк / фиксатор (по геометрии, название по каталогу — уточнить)'];
     return null;
@@ -227,7 +280,8 @@ function build(dir, art) {
   let [, type, kind, title] = rule;
   let legMeta = {};
   if (type === 'legrabox' && !kind) [kind, title] = LEG[art];
-  else if (type === 'legrabox') ({ title, meta: legMeta } = legTitle(desc));
+  else if (kind === 'drawer-set') ({ title, meta: legMeta } = legTitle(desc));
+  else if (/^(ZA7|ZC7|ZV7|ZS7|T60)/.test(art)) ({ title, meta: legMeta } = accTitle(title, desc));
   const g0 = geom(readText(path.join(dir, 'model.obj')));
   // the file of 20K5501 is 28 × 47 × 49 «metres»: a plate of the size of a mm drawing (the 20K5101 family is ≈ 30–50 mm) — its numbers are millimetres
   const fix = Math.max(...g0.size) > 5000,
@@ -267,7 +321,7 @@ function build(dir, art) {
     section: 'furniture',
     type,
     brand: 'Blum',
-    series: type === 'legrabox' ? 'LEGRABOX' : seriesOf(desc),
+    series: type === 'tipon' ? 'TIP-ON BLUMOTION' : /^AMBIA-LINE/.test(desc) ? 'AMBIA-LINE' : type === 'legrabox' ? 'LEGRABOX' : seriesOf(desc),
     art,
     name: `${title} ${art}`,
     default: false,
@@ -364,10 +418,15 @@ function doImport(src) {
   for (const art of fs.readdirSync(src).sort()) {
     const s = path.join(src, art);
     if (!fs.existsSync(path.join(s, 'NAME.txt'))) continue;
+    if (SKIP[art]) {
+      console.log('skip', art + ':', SKIP[art]);
+      continue;
+    }
     const name = fs.readFileSync(path.join(s, 'NAME.txt'), 'utf8');
     const rule = ruleOf(art, name.split('\n')[0] === art ? name.split('\n')[1] : name.split('\n')[0]);
     if (!rule) throw new Error('no rule for ' + art);
     const d = path.join(OUT, rule[1], idOf(art));
+    if (fs.existsSync(path.join(d, 'model.obj.gz'))) continue; // «не заменяй, а добавь»: a model already in the library is not touched
     fs.mkdirSync(d, { recursive: true });
     fs.writeFileSync(path.join(d, 'source.txt'), name);
     fs.writeFileSync(path.join(d, 'model.mtl'), fs.readFileSync(path.join(s, 'model.mtl')));

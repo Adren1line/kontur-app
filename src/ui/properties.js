@@ -47,7 +47,7 @@ import { cGrp, cR, esc, log, xBindForm, xRows, zHold } from '../blocks/uikit/ind
 import { safeCol } from '../core/doc-sanitize.js';
 import { S, documentState, uiHooks, uid } from '../core/document.js';
 import { $, D2R } from '../core/env.js';
-import { P, add, dist, fmt, mul, nAng, nrm, sub } from '../core/geom.js';
+import { P, add, dist, fmt, fmtNum, mul, nAng, nrm, sub } from '../core/geom.js';
 import { changed, pushUndo, undoSame } from '../core/history.js';
 import { MB } from '../core/mesh.js';
 import { query } from '../core/query.js';
@@ -608,7 +608,7 @@ export function updateProps() {
         if (i.EI) ro('Огнестойкость', `EI ${i.EI}`);
         if (i.mass) ro('Масса', `≈${i.mass} кг/м²`);
         const opA = hosted(e.id).reduce((a, o) => a + opArea(o), 0);
-        ro('Площадь (за вычетом проёмов)', Math.max(0, (dist(e.a, e.b) * e.h) / 1e6 - opA).toFixed(2) + ' м²');
+        ro('Площадь (за вычетом проёмов)', fmtNum(Math.max(0, (dist(e.a, e.b) * e.h) / 1e6 - opA), 2) + ' м²');
         ro('Проёмов', hosted(e.id).length);
       }
       after += `<div class="btnrow"><button class="btn" id="bWTopen">Типы стен…</button></div>`;

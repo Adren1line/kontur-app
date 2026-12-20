@@ -12,7 +12,10 @@
  * their cross product], prm: { host (the id of the pipe), s (mm from the end a of the pipe), d, clip ('m8' | 'm10' | 'hs'), rec, kind ('wall' | 'ceil' | 'far'
  * | 'floor'), t (the axis → the surface, mm), rod, direct, thr, man (the direction is set by hand) }. Its two points are p and p + r[1] · t.
  */
+import { visible } from '../../core/document.js';
+import { query } from '../../core/query.js';
 import { asmDockNear, asmJointOf, asmLibAxes, asmLinkOf, asmPart, asmPortsW, asmW } from '../assembly/index.js';
+import { wallAxisHit } from '../building/index.js';
 import { libModelReady } from '../catalog/index.js';
 import { LP } from '../routing/index.js';
 import { SEW_SLOPE_SRC, sewSlopeMin } from './asm-sewer-sim.js';
@@ -240,6 +243,8 @@ export const pkmRodRows = e => clampRodRows(e.parts.filter(pkmIsClamp).map(pkmIt
 /* ---- the flow and the checks of a gravity sewer ---- */
 /** The flow in a piece of a pipe: it enters at the socket and leaves at the plain end (the socket looks against the flow): [from, to] port ids. */
 export const pkmFlow = pt => (pt.k === 'run' ? ['b', 'a'] : null);
+/** What a piece may fall by less than the least slope (a fraction): the play of the fittings of the series, the same in the checks of the pipes. */
+export const SEW_SLOPE_TOL = 0.0005;
 /** The least slope of a horizontal pipe of DN d: the rule 1/d of СП 30.13330.2020, 19.1 (sewSlopeMin — the same one the simulation takes). */
 export const pkmSlopeMin = d => sewSlopeMin(d) || 0;
 /** The caption of a piece of a pipe on the plan: «Ø110 · i 0,02» (the slope of a horizontal piece along the flow), «Ø110» for a vertical one. */
@@ -281,14 +286,14 @@ export function pkmChecks(kit, e) {
     }
     const i = dz / hl,
       mn = pkmSlopeMin(pt.prm.d);
-    if (i < -0.0005) {
+    if (i < -SEW_SLOPE_TOL) {
       out.push({
         sev: 'bad',
         msg: `${nm}: контруклон ${pkmMm(-i)} мм/м — участок поднимается по ходу стока (раструб ниже гладкого конца)`,
         part: pt.id
       });
       seen.add(pt.id);
-    } else if (i < mn - 0.0005)
+    } else if (i < mn - SEW_SLOPE_TOL)
       out.push({
         sev: 'warn',
         msg: `${nm}: уклон ${pkmMm(i)} мм/м меньше наименьшего ${pkmMm(mn)} мм/м (1/D; ${SEW_SLOPE_SRC.split(';')[0]})`,
@@ -335,7 +340,8 @@ export function pkmChecks(kit, e) {
 /** The kind and the direction of a sewer port of another element the assembly docks with: a riser takes a plain end into its socket, a fixture gives its outlet. */
 export function pkmXPort(w) {
   const f = w.fix;
-  const riser = !!f && f.kind === 'riserK';
+  // the old riser (a fixture) or the riser assembly (asm-riser.js): the line flows into it
+  const riser = (!!f && f.kind === 'riserK') || (!!w.inst && w.inst.view === 'riser');
   let dir = w.dirW || (w.inst ? w.dir : null);
   if ((!dir || Math.hypot(...dir) < 1e-6) && f && f.p) {
     const v = [w.p.x - f.p.x, w.p.y - f.p.y, 0];
@@ -349,6 +355,8 @@ export function pkmXPort(w) {
 }
 
 /* ---- the auto route as an assembly ---- */
+/** By how much a fitting of the auto route is pushed home into the fitting it is joined with directly, mm (the play of a socket joint of the route). */
+const PKM_PUSH = 12;
 /**
  * Fills the assembly a (new, its place is set) with the parts of the auto route — the pipes `pipes` of the series (sfitAsmParts): every piece and every
  * fitting becomes a part at its place, the ports that meet are linked, the ends that stand on the ports of the fixtures and of the riser are docked.
@@ -356,42 +364,97 @@ export function pkmXPort(w) {
  */
 export function pkmFromAuto(kit, a, pipes) {
   const W = asmW(a);
-  for (const e of pipes)
-    for (const x of sfitAsmParts(e)) {
-      if (x.rec) {
-        const p = W.inv(x.xf(0, 0, 0));
-        const ax = v => {
-          const q = W.inv(x.xf(...v));
-          return pkmU([q[0] - p[0], q[1] - p[1], q[2] - p[2]]);
-        };
-        a.parts.push({
-          id: kit.id(),
-          k: 'lib',
-          p,
-          r: [ax([1, 0, 0]), ax([0, 1, 0]), ax([0, 0, 1])],
-          prm: { sys: 'k', rec: x.rec }
-        });
-      } else {
-        const z = pkmInvVec(W, x.run.z);
-        const side = Math.abs(z[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
-        const r0 = pkmU(pkmX(side, z));
-        const sk = x.run.sock ? pkSockRec(e.d) : null;
-        a.parts.push({
-          id: kit.id(),
-          k: 'run',
-          p: W.inv(x.run.a),
-          r: [r0, pkmX(z, r0), z],
-          prm: {
-            sys: 'k',
-            d: e.d,
-            len: Math.round(x.run.len * 10) / 10,
-            ...(sk ? { sock: sk.id } : {}),
-            stock: x.run.stock || undefined,
-            cut: x.run.cut
-          }
-        });
-      }
+  for (const e of pipes) pkmPutItems(kit, a, sfitAsmParts(e), e.d, W);
+  pkmSeat(kit, a);
+  return pkmFromAutoEnd(kit, a, pipes, W);
+}
+/**
+ * Puts the items of a layout as parts of the assembly a: a fitting { rec, xf (model → level) } becomes a part 'lib', a piece { run: { a, z, len, sock,
+ * stock, cut } } — a part 'run' of DN d. W — the map of the axes of the assembly (asmW; null — the items are already in its axes); an item with `id`
+ * keeps it (the riser gives its parts the ids of its tees: the dockings of the branches survive a rebuild).
+ * @param {object} kit  the kit of the series
+ * @param {object} a  the assembly
+ * @param {Array<object>} items  the items (sfitAsmParts, the layout of the riser)
+ * @param {number} d  the DN of the pieces
+ * @param {object|null} W  the map of the axes (asmW) or null
+ */
+export function pkmPutItems(kit, a, items, d, W) {
+  const inv = W ? W.inv : q => q.slice();
+  const invV = W ? v => pkmInvVec(W, v) : v => v.slice();
+  for (const x of items) {
+    if (x.rec) {
+      const p = inv(x.xf(0, 0, 0));
+      const ax = v => {
+        const q = inv(x.xf(...v));
+        return pkmU([q[0] - p[0], q[1] - p[1], q[2] - p[2]]);
+      };
+      a.parts.push({
+        id: x.id || kit.id(),
+        k: 'lib',
+        p,
+        r: [ax([1, 0, 0]), ax([0, 1, 0]), ax([0, 0, 1])],
+        prm: { sys: 'k', rec: x.rec }
+      });
+    } else {
+      const z = invV(x.run.z);
+      const side = Math.abs(z[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+      const r0 = pkmU(pkmX(side, z));
+      const sk = x.run.sock ? pkSockRec(d) : null;
+      a.parts.push({
+        id: x.id || kit.id(),
+        k: 'run',
+        p: inv(x.run.a),
+        r: [r0, pkmX(z, r0), z],
+        prm: {
+          sys: 'k',
+          d,
+          len: Math.round(x.run.len * 10) / 10,
+          ...(sk ? { sock: sk.id } : {}),
+          stock: x.run.stock || undefined,
+          cut: x.run.cut
+        }
+      });
     }
+  }
+}
+/**
+ * Brings the parts of the assembly a laid out by pkmPutItems together as they are mounted: a fitting joined to another one directly is pushed home, the
+ * end of a pipe is taken to the port it meets, the ports that meet head to head are linked.
+ */
+export function pkmSeat(kit, a) {
+  // Two fittings the auto route joins directly (a run shorter than a socket holds no pipe: sfitRunPieces) stand a few millimetres apart or into one
+  // another — the legs of the route are not cut to the fittings: the fitting with fewer ports is pushed home along the joint, as it is mounted. A
+  // fitting that already stands exactly in another one (the elbows of one bend) stays.
+  {
+    const fp = a.parts.filter(pt => pt.k !== 'run').flatMap(pt => kit.ports(pt).map(q => ({ pt, q })));
+    const gapOf = (A, B) => Math.hypot(A.q.p[0] - B.q.p[0], A.q.p[1] - B.q.p[1], A.q.p[2] - B.q.p[2]);
+    const face = (A, B) => A.q.d[0] * B.q.d[0] + A.q.d[1] * B.q.d[1] + A.q.d[2] * B.q.d[2] < -0.97;
+    const seated = pt => fp.some(A => A.pt === pt && fp.some(B => B.pt !== pt && face(A, B) && gapOf(A, B) < 0.05));
+    const cand = [];
+    for (let x = 0; x < fp.length; x++)
+      for (let y = x + 1; y < fp.length; y++) {
+        const A = fp[x],
+          B = fp[y];
+        if (A.pt === B.pt || !face(A, B) || A.q.kind === B.q.kind) continue;
+        const g = gapOf(A, B);
+        if (g >= 0.05 && g <= PKM_PUSH) cand.push({ A, B, g });
+      }
+    cand.sort((p, q) => p.g - q.g);
+    const done = new Set();
+    for (const { A, B } of cand) {
+      if (done.has(A.pt) || done.has(B.pt)) continue;
+      const na = kit.ports(A.pt).length,
+        nb = kit.ports(B.pt).length;
+      const [M, F] = na <= nb ? [A, B] : [B, A];
+      if (seated(M.pt)) continue;
+      // the ports as they stand now (an earlier push may have moved the part)
+      const pm = kit.ports(M.pt).find(q => q.id === M.q.id).p,
+        pf = kit.ports(F.pt).find(q => q.id === F.q.id).p;
+      M.pt.p = [0, 1, 2].map(k => M.pt.p[k] + pf[k] - pm[k]);
+      done.add(M.pt);
+      done.add(F.pt);
+    }
+  }
   // Two ports of a joint do not stand exactly on one another (the auto route draws a socket over a plain end by another depth, an elbow of 87,5° on
   // an outlet leaves a few millimetres aside): the pipe of the joint is taken longer or shorter and aimed so that its end stands on the other port,
   // as it is mounted. The nearest pairs first; an end of a pipe is moved once.
@@ -459,6 +522,9 @@ export function pkmFromAuto(kit, a, pipes) {
       break;
     }
   }
+}
+/** The end of pkmFromAuto: the clamps of the auto route and the dockings. */
+function pkmFromAutoEnd(kit, a, pipes, W) {
   // the clamps of the auto route become fasteners on the pipes they stand on (the same fixing: clampSurface)
   let clamps = 0;
   for (const e of pipes) {
@@ -497,6 +563,50 @@ export function pkmFromAuto(kit, a, pipes) {
   let docks = 0;
   for (const q of asmPortsW(a)) if (q.free && asmDockNear(a, { part: q.part, port: q.id }, 40).ok) docks++;
   return { parts: a.parts.length, links: a.links.length, docks, clamps, open: asmPortsW(a).filter(q => q.free).length };
+}
+/** The hole in a wall is this much larger than a pipe of an assembly, mm on the diameter (as for a pipe of the auto route: pipe-wall-pass.js). */
+const PKM_PASS_GAP = 10;
+/**
+ * The passes of the pipes of the assembly e through the walls of the level (the format of XT.wallPass, core/xt.js): one for every crossing of the axis
+ * of a piece of a pipe with the centre surface of a wall within its height; a vertical piece makes none (it goes along the wall).
+ * @param {object} kit the kit of the series
+ * @param {object} e assembly
+ * @returns {Array<{wall:object, p:number[], d:number[], n:number[], r:number}>}
+ */
+export function pkmWallPasses(kit, e) {
+  const out = [];
+  const W = asmW(e);
+  const runs = [];
+  for (const pt of e.parts || []) {
+    if (pt.k !== 'run') continue;
+    for (const x of asmLibAxes(kit, pt)) runs.push({ a: W.pt(x.a), b: W.pt(x.b), d: x.d });
+  }
+  if (!runs.length) return out;
+  for (const w of query('wall')) {
+    if (!visible(w) || !w.a || !w.b) continue;
+    const w0 = +w.z || 0,
+      w1 = w0 + (+w.h || 0);
+    for (const s of runs) {
+      const A = s.a,
+        B = s.b;
+      const lh = Math.hypot(B[0] - A[0], B[1] - A[1]);
+      if (lh < 1 || Math.abs(B[2] - A[2]) > lh * 1.75) continue;
+      const hit = wallAxisHit(w, A, B);
+      if (!hit || hit.z <= w0 || hit.z >= w1) continue;
+      const r = (s.d + PKM_PASS_GAP) / 2;
+      if (out.some(x => x.wall === w && Math.hypot(x.p[0] - hit.p.x, x.p[1] - hit.p.y, x.p[2] - hit.z) < 2 * r))
+        continue;
+      const l = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]);
+      out.push({
+        wall: w,
+        p: [hit.p.x, hit.p.y, hit.z],
+        d: [(B[0] - A[0]) / l, (B[1] - A[1]) / l, (B[2] - A[2]) / l],
+        n: hit.n,
+        r
+      });
+    }
+  }
+  return out;
 }
 /** The axes of a part for the plan and the bodies: a fastener has none. */
 export const pkmAxes = (kit, pt) => (pkmIsClamp(pt) ? [] : asmLibAxes(kit, pt));

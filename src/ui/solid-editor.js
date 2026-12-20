@@ -32,7 +32,7 @@ import { csgFrame, prismSolid } from '../core/csg.js';
 import { safeCol } from '../core/doc-sanitize.js';
 import { S } from '../core/document.js';
 import { $ } from '../core/env.js';
-import { fmt } from '../core/geom.js';
+import { fmt, fmtNum } from '../core/geom.js';
 import { changed, pushUndo, undo } from '../core/history.js';
 import { query } from '../core/query.js';
 
@@ -1548,7 +1548,7 @@ function solRenderSide() {
     const L = SFIN[sf.fin.k] && SFIN[sf.fin.k].grid ? faceLayout(e, sf, 'fin') : null;
     h += `<div class="sh">Грань ${esc(sf.tag)}</div>
       <div class="kv"><span>Материал</span><b>${esc(SMAT[sf.mat].n)}</b></div>
-      <div class="kv"><span>Площадь</span><b>${(sf.area / 1e6).toFixed(3)} м²</b></div>
+      <div class="kv"><span>Площадь</span><b>${fmtNum(sf.area / 1e6, 3)} м²</b></div>
       <div class="kv"><span>Примыкание</span><b>${sf.contact || '—'}</b></div>
       <div class="kv"><span>Отделка</span><b>${esc((SFIN[sf.fin.k] || {}).n || '')}</b></div>
       ${L ? `<div class="kv"><span>Элементов</span><b>${L.n} (подрезка ${L.cut})</b></div>` : ''}`;
@@ -1556,14 +1556,14 @@ function solRenderSide() {
   // totals
   h += `<div class="sh">Состав и масса</div>`;
   for (const p of Q.parts)
-    h += `<div class="kv"><span>${p.ins ? '↳ ' : ''}${esc(p.n)}</span><b>${esc(p.A != null ? p.A.toFixed(2) + ' м², ' + p.sheets + ' л., ' : '')}${p.V.toFixed(3)} м³ · ${Math.round(p.kg)} кг</b></div>`;
+    h += `<div class="kv"><span>${p.ins ? '↳ ' : ''}${esc(p.n)}</span><b>${esc(p.A != null ? fmtNum(p.A, 2) + ' м², ' + p.sheets + ' л., ' : '')}${fmtNum(p.V, 3)} м³ · ${Math.round(p.kg)} кг</b></div>`;
   for (const f of Q.fins)
-    h += `<div class="kv"><span>${esc(f.n)}${esc(f.tw ? ' ' + f.tw + '×' + f.th : '')}</span><b>${f.A.toFixed(2)} м²${esc(f.pcs ? ' · ' + f.pcs + ' шт' : '')} · ${Math.round(f.kg)} кг</b></div>`;
+    h += `<div class="kv"><span>${esc(f.n)}${esc(f.tw ? ' ' + f.tw + '×' + f.th : '')}</span><b>${fmtNum(f.A, 2)} м²${esc(f.pcs ? ' · ' + f.pcs + ' шт' : '')} · ${Math.round(f.kg)} кг</b></div>`;
   for (const p of Q.parts)
     if (p.frame)
-      h += `<div class="kv"><span>↳ каркас ${esc(p.frame.P.n)}, шаг ${esc(p.frame.step)}</span><b>${(p.frame.total / 1000).toFixed(1)} м · стоек ${esc(p.frame.nStud)}</b></div>`;
+      h += `<div class="kv"><span>↳ каркас ${esc(p.frame.P.n)}, шаг ${esc(p.frame.step)}</span><b>${fmtNum(p.frame.total / 1000, 1)} м · стоек ${esc(p.frame.nStud)}</b></div>`;
   if (Q.miter > 1)
-    h += `<div class="kv"><span>Запил 45° на наружных рёбрах</span><b>${(Q.miter / 1000).toFixed(2)} м</b></div>`;
+    h += `<div class="kv"><span>Запил 45° на наружных рёбрах</span><b>${fmtNum(Q.miter / 1000, 2)} м</b></div>`;
   if ((e.pts || []).length) h += `<div class="kv"><span>Электроточки</span><b>${e.pts.length}</b></div>`;
   h += `<div class="kv tot"><span>Итого масса</span><b>${Math.round(Q.mass)} кг</b></div>`;
   // history

@@ -12,6 +12,7 @@ import {
   ang,
   dist,
   fmt,
+  fmtNum,
   inPoly,
   mid,
   mul,
@@ -776,7 +777,7 @@ XT.ceil = {
     const r = ceilLayout(e);
     const bq = ceilBoardQ(e),
       grp = ceilGroup(e);
-    const info = `<dl class="props">${cR('Площадь', r.A.toFixed(2) + ' м²')}${cR('Периметр', r.Pm.toFixed(2) + ' м')}${bq.A > 0.005 ? cR('Короба и перепады', `${bq.A.toFixed(2)} м² · ${bq.L.toFixed(2)} м`) : ''}${r.frame.length ? cR('Ниша карниза', `кромка ${r.frameL.toFixed(2)} м · бортик ${bq.nA.toFixed(2)} м²${e.kind === 'gkl' ? ` · подвесов ${r.hangTrack} шт` : ''}`) : ''}${grp.length > 1 ? cR('Единый каркас', `с ${grp.length - 1} потол. (общий раскрой, без ПН на стыке)`) : ''}${e.kind === 'gkl' ? cR('Листов (раскрой)', r.sheets + ' шт') + cR('Подвесов', r.hang.length + ' шт') + cR('ПП 60/27', (r.bearL + r.baseL).toFixed(1) + ' м') : ''}${e.kind === 'stretch' ? cR('Закладных под светильники', stretchLights(e) + ' шт') : ''}</dl>`;
+    const info = `<dl class="props">${cR('Площадь', fmtNum(r.A, 2) + ' м²')}${cR('Периметр', fmtNum(r.Pm, 2) + ' м')}${bq.A > 0.005 ? cR('Короба и перепады', `${fmtNum(bq.A, 2)} м² · ${fmtNum(bq.L, 2)} м`) : ''}${r.frame.length ? cR('Ниша карниза', `кромка ${fmtNum(r.frameL, 2)} м · бортик ${fmtNum(bq.nA, 2)} м²${e.kind === 'gkl' ? ` · подвесов ${r.hangTrack} шт` : ''}`) : ''}${grp.length > 1 ? cR('Единый каркас', `с ${grp.length - 1} потол. (общий раскрой, без ПН на стыке)`) : ''}${e.kind === 'gkl' ? cR('Листов (раскрой)', r.sheets + ' шт') + cR('Подвесов', r.hang.length + ' шт') + cR('ПП 60/27', fmtNum(r.bearL + r.baseL, 1) + ' м') : ''}${e.kind === 'stretch' ? cR('Закладных под светильники', stretchLights(e) + ' шт') : ''}</dl>`;
     const G = [
       [
         'Общее',

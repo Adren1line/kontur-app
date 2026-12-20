@@ -32,7 +32,7 @@ import { ascaleSet, openViews, viewsList, vwOf } from '../blocks/views/index.js'
 import { S, uiHooks, view } from '../core/document.js';
 import { samplePts } from '../core/entity-geometry.js';
 import { $ } from '../core/env.js';
-import { clamp, fmt, polyCentroid } from '../core/geom.js';
+import { clamp, fmt, plural, polyCentroid } from '../core/geom.js';
 import { afterChange, changed, pushUndo, save } from '../core/history.js';
 import { selSet } from '../core/model-api.js';
 import { NV, NVN } from '../core/xt.js';
@@ -502,7 +502,7 @@ export function renderIssues() {
   const el = $('#issues');
   if (!el || $('#secIss').hidden) return;
   el.innerHTML = L.length
-    ? `<div class="hint">${esc(n.bad)} ошибок · ${esc(n.warn)} предупреждений · ${esc(n.info)} подсказок</div><label class="fl"><input type="checkbox" id="issShow" ${networkViewState.showIss ? 'checked' : ''}>Метки на плане</label>` +
+    ? `<div class="hint">${esc(n.bad)} ${plural(n.bad, 'ошибка', 'ошибки', 'ошибок')} · ${esc(n.warn)} ${plural(n.warn, 'предупреждение', 'предупреждения', 'предупреждений')} · ${esc(n.info)} ${plural(n.info, 'подсказка', 'подсказки', 'подсказок')}</div><label class="fl"><input type="checkbox" id="issShow" ${networkViewState.showIss ? 'checked' : ''}>Метки на плане</label>` +
       ['bad', 'warn', 'info']
         .flatMap(l => L.filter(i => i.lvl === l))
         .map(i => {

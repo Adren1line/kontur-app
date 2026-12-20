@@ -681,7 +681,7 @@ function bathFinSpec(e) {
   const r = [
     [
       'bft' + F.k + W + 'x' + H,
-      `${F.k === 'stone' ? 'Керамогранит' : 'Плитка'} ${W}×${H} на ${nm} (с запасом ${F.tile.waste}%)`,
+      `${F.k === 'stone' ? 'Керамогранит' : 'Плитка'} ${W}×${H} на ${nm} (с запасом ${F.tile.waste} %)`,
       n,
       'шт'
     ],

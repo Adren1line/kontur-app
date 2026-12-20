@@ -8,7 +8,7 @@
  */
 import { S } from '../../core/document.js';
 import { $, TAU } from '../../core/env.js';
-import { P, dot, sub } from '../../core/geom.js';
+import { P, dot, plural, sub } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { meshState } from '../../core/mesh.js';
 import { byId } from '../building/index.js';
@@ -582,7 +582,7 @@ function renderCasework() {
     if (CWD.win)
       CWD.win.setTitle(
         'Конструктор корпусной мебели',
-        `${CW_PR[c.product] || ''} · ${G.secs.length} секций · правка деталей секции С${selS.gi}`
+        `${CW_PR[c.product] || ''} · ${G.secs.length} ${plural(G.secs.length, 'секция', 'секции', 'секций')} · правка деталей секции С${selS.gi}`
       );
     cwDraw2();
     return;
@@ -594,7 +594,7 @@ function renderCasework() {
   if (CWD.win)
     CWD.win.setTitle(
       'Конструктор корпусной мебели',
-      `${CW_PR[c.product] || ''} · ${G.secs.length} секций · В ${Math.round(G.zt)} · Г ${c.D} · до потолка ${Math.round(G.ceil - G.zt)} мм`
+      `${CW_PR[c.product] || ''} · ${G.secs.length} ${plural(G.secs.length, 'секция', 'секции', 'секций')} · В ${Math.round(G.zt)} · Г ${c.D} · до потолка ${Math.round(G.ceil - G.zt)} мм`
     );
   cwDraw2();
 }

@@ -15,7 +15,7 @@
  */
 import { S, visible } from '../../core/document.js';
 import { segCrossPoly } from '../../core/entity-geometry.js';
-import { dist, dot, inPoly, mid, nrm, sub } from '../../core/geom.js';
+import { dist, dot, fmtNum, inPoly, mid, nrm, sub } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { XT } from '../../core/xt.js';
 import { byId, isKnauf, isRC, wallInfo } from '../building/index.js';
@@ -159,7 +159,7 @@ checkRule('wire-branch', {
         add_(
           b.w,
           'info',
-          `Ответвление посреди трассы: при правиле «разрыв в светильнике» кабель идёт обратно до точки (+${(Math.min(b.s, b.L - b.s) / 1000).toFixed(1)} м). В режиме «Wago» здесь будет клеммник.`,
+          `Ответвление посреди трассы: при правиле «разрыв в светильнике» кабель идёт обратно до точки (+${fmtNum(Math.min(b.s, b.L - b.s) / 1000, 1)} м). В режиме «Wago» здесь будет клеммник.`,
           b.p
         );
   }

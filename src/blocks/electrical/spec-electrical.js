@@ -7,6 +7,7 @@
  * The vent terminals (dev of the kind vterm) are counted by the hvac block (blocks/hvac/spec-hvac).
  */
 import { S } from '../../core/document.js';
+import { plural } from '../../core/geom.js';
 import { DEVK, sizeWH, wireLen } from '../routing/index.js';
 import { specSection } from '../spec/index.js';
 import { modelSpecTail } from './din-modules.js';
@@ -105,9 +106,14 @@ specSection('panel', {
     if (S.x.panel.mods.length && S.ents.some(e => e.type === 'dev')) {
       const S_ = 'Щит (по составу из вкладки «Щит»)';
       const sz = panelSize();
-      put(S_, 'box', { name: `Корпус щита на ${sz.box} модулей`, u: 'шт' }, r => {
-        r.q = 1;
-      });
+      put(
+        S_,
+        'box',
+        { name: `Корпус щита на ${sz.box} ${plural(sz.box, 'модуль', 'модуля', 'модулей')}`, u: 'шт' },
+        r => {
+          r.q = 1;
+        }
+      );
       for (const m of S.x.panel.mods)
         put(
           S_,

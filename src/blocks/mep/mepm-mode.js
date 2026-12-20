@@ -12,7 +12,7 @@ import { bus } from '../../core/bus.js';
 import { S, documentState, uiHooks } from '../../core/document.js';
 import { $ } from '../../core/env.js';
 import { P } from '../../core/geom.js';
-import { afterChange, afterRestore } from '../../core/history.js';
+import { afterChange, afterRestore, undoBack, undoJoin } from '../../core/history.js';
 import { selSet } from '../../core/model-api.js';
 import { query } from '../../core/query.js';
 import { NV, XT } from '../../core/xt.js';
@@ -23,7 +23,7 @@ import { entPorts } from '../routing/index.js';
 import { log } from '../uikit/index.js';
 import { V3, applyClip, applySel3D, req3, sceneState, setNV, setView, sync3D } from '../view3d/index.js';
 import { MEPM, mepmAsm, mepmSys } from './mepm-core.js';
-import { MEPC, MEPED, mepmRefresh } from './mepm-ed.js';
+import { MEPC, MEPED, mepmCmd, mepmPlanePick, mepmRefresh } from './mepm-ed.js';
 import { MEPACT, mepmUIOff, mepmUIOn } from './mepm-ui.js';
 import { MEPV, mepmDraw, mepmOverlayOff, mepmOverlayOn, mepmXPortAt } from './mepm-view.js';
 
@@ -204,37 +204,96 @@ export function mepmVariant(v) {
 /**
  * «Открыть автотрассу в MEP»: the auto route of the system on the level becomes an assembly — its pieces and fittings become parts at their places — and
  * the manual variant becomes active; the auto route is kept aside in the project (one undo step, asmVariantSet).
+ * An auto route of another series than the series of the assembly (the old projects and the demo projects keep the typical parts «ПП») is first laid
+ * again of the series of the assembly — after a question (o.convert: true answers it, false refuses); the change of the series, the new route and the
+ * opening are one undo step, the route kept aside is the new one.
+ * @param {{convert?: boolean}} [o]
+ * @returns {{parts:number, links:number, docks:number, clamps:number, open:number, converted?:boolean}|null|undefined}
  */
-export function mepmFromAuto() {
+export function mepmFromAuto(o = {}) {
   const Y = mepmSys();
   if (!Y || !Y.var || !Y.fromAuto || MEPM.ro) return null;
   if (asmVariantOf(Y.var) !== 'auto')
     return log('Активен ручной вариант: автотрасса уже убрана в память проекта', true);
-  const pipes = Y.autoEnts();
+  let pipes = Y.autoEnts();
   if (!pipes.length) return log('На этом этаже нет автотрассы этой системы', true);
-  // the parts are made while the auto route is still in the document; a route of another series gives none and stays as it is
+  const depth = documentState.undoS.length;
+  const foreign = Y.autoForeign ? Y.autoForeign(pipes) : null;
+  if (foreign) {
+    if (!Y.autoConvert)
+      return log(
+        `Автотрасса этажа не из серии «${Y.ser || Y.n}» — её детали программа не знает. Соберите узел вручную`,
+        true
+      );
+    const yes =
+      o.convert != null
+        ? !!o.convert
+        : typeof confirm !== 'function' ||
+          confirm(
+            `Автотрасса этажа — серия «${foreign.n}», а сборка в MEP — «${Y.ser || Y.n}».\n\n` +
+              'Перевести трассу на серию сборки и открыть её? Стояк этажа получит эту серию, трасса будет проложена заново её деталями ' +
+              '(длины труб и фитинги изменятся). Всё вместе отменяется одним шагом (Ctrl+Z).'
+          );
+    if (!yes) return log('Автотрасса не открыта: перевод серии отменён', true);
+    const c = Y.autoConvert();
+    if (!c.ok) {
+      undoBack(depth);
+      mepmRefresh();
+      return log(`Автотрасса не переведена на серию «${Y.ser || Y.n}»: ${c.msg}`, true);
+    }
+    pipes = Y.autoEnts();
+  }
+  // the parts are made while the auto route is still in the document
   const p0 = pipes[0].pts ? pipes[0].pts[0] : P(0, 0);
   const a = asmNew(MEPM.sysId, { name: `${Y.n.split(' ')[0]} · из автотрассы`, p: P(p0.x, p0.y), z: 0 });
   const st = Y.fromAuto(a, pipes);
+  const fail = msg => {
+    undoBack(depth);
+    mepmRefresh();
+    return log(msg, true);
+  };
   if (!a.parts.length)
-    return log(
-      `Автотрасса этажа не из серии «${Y.ser || Y.n}» — её детали программа не знает. Смените серию труб на серию стояка или соберите узел вручную`,
-      true
+    return fail(
+      `Автотрасса этажа не из серии «${Y.ser || Y.n}» — её детали программа не знает. Смените серию труб на серию стояка или соберите узел вручную`
     );
   if (Y.settle) Y.settle(a);
-  const r = asmVariantSet(Y.var, 'man', { make: () => [a] });
-  if (!r.ok) return log(r.msg || 'Автотрасса не открыта', true);
+  // a system of several media (the water: ХВС, ГВС, recirculation) gives the assemblies of the other media of the route too (st.more)
+  const r = asmVariantSet(Y.var, 'man', { make: () => [a, ...((st && st.more) || [])] });
+  if (!r.ok) return fail(r.msg || 'Автотрасса не открыта');
+  undoJoin(depth);
   MEPM.asm = a && a.id != null ? a.id : null;
   MEPM.ed.sel = [];
   mepmRefresh();
   log(
-    `Автотрасса открыта в MEP: деталей ${st.parts}, соединений ${st.links}, стыковок ${st.docks}` +
+    (foreign ? `Трасса переведена на серию «${Y.ser || Y.n}» и открыта в MEP` : 'Автотрасса открыта в MEP') +
+      `: деталей ${st.parts}, соединений ${st.links}, стыковок ${st.docks}` +
       (st.open ? `; открытых портов ${st.open} — проверьте их` : '') +
       '. Автотрасса хранится в проекте: переключатель «Авто / Вручную»'
   );
-  return st;
+  return foreign ? { ...st, converted: true } : st;
+}
+/**
+ * Switches the system the mode assembles (the choice in the bar: «Канализация», «ХВС TECEflex», «ГВС PPR» …): the assembly of that system on the level is
+ * opened (the only one), or the first part starts a new one; the DN of the palette becomes one the series has.
+ * @param {string} id the id of a registered system (asmSys)
+ */
+export function mepmSystem(id) {
+  const Y = asmSys(id);
+  if (!Y || !MEPM.on || id === MEPM.sysId) return;
+  MEPM.sysId = id;
+  const all = asmsOf(id);
+  MEPM.asm = all.length === 1 ? all[0].id : null;
+  MEPM.name = `${Y.n.split(' ')[0]} · сборка ${all.length + (all.length === 1 ? 0 : 1)}`;
+  MEPM.port = null;
+  MEPM.offer = null;
+  Object.assign(MEPM.ed, { sel: [], tool: null, lock: null, hov: null, cur: null, ghost: null, tab: 0 });
+  mepmUIOn();
+  mepmRefresh();
+  applySel3D();
+  log(`MEP-режим: система «${Y.n}»`);
 }
 Object.assign(MEPACT, {
+  system: mepmSystem,
   exit: mepmExit,
   show: mepmShow,
   scope: mepmScope,
@@ -278,6 +337,8 @@ uiHooks.mepOn = () =>
 uiHooks.v3Tap = ev => {
   if (!MEPM.on) return false;
   const st = MEPM.ed;
+  // the working plane being picked takes the click (a wall, two points on the floor)
+  if (!MEPM.ro && mepmPlanePick(ev)) return true;
   if (!st.tool) {
     // a click on a free port makes it the active one; on a port of a fixture — a hint how to start from it
     const q = MEPED.portAt(ev);
@@ -354,8 +415,14 @@ function mepmKey(ev) {
     }
     return;
   }
+  // П — the next working plane (the floor, a wall, the axis of the riser, two points)
+  if (/^[pPзЗ]$/.test(ev.key)) {
+    eat();
+    mepmCmd('wp');
+    return;
+  }
   if (!st.tool && !st.sel.length) return;
-  if (/^(Tab|Delete|Backspace|Enter|[rRкКxXчЧyYнНzZяЯ0-9.,-])$/.test(ev.key)) {
+  if (/^(Tab|Delete|Backspace|Enter|[rRкКxXчЧyYнНzZяЯqQйЙwWцЦfFаАlLдД0-9.,-])$/.test(ev.key)) {
     eat();
     MEPED.key(K);
   }
@@ -382,8 +449,27 @@ defineTools({
       },
       a: ['mep', 'мэп', 'инженерка', 'сборка']
     }
+  },
+  mepriser: {
+    command: {
+      t: 'СТОЯК',
+      m: () => {
+        mepmRiserStart();
+        return null;
+      },
+      a: ['riser', 'стояк', 'стояккан', 'стоякканализации', 'riserk']
+    },
+    title: 'Стояк канализации POLO-KAL NG через этажи: тройники, ревизии, отверстия, связи этажей · СТОЯК',
+    icon: '<path d="M10 2v16"/><circle cx="10" cy="10" r="3"/><path d="M10 7h4M10 13h-4"/>',
+    help: 'Стояк канализации: MEP-режим, точка на полу, затем этажи «с … по …» или отметки низа и верха (Enter — этот этаж). Тройники, ревизии, хомуты, отверстия в плитах и связи этажей ставятся сами.'
   }
 });
+/** The command «Стояк»: the MEP mode of the sewer (entered when it is off) with the command «riser» armed. */
+function mepmRiserStart() {
+  if (!MEPM.on) mepmEnter({ sys: 'polokal' });
+  if (!MEPM.on || MEPM.ro) return;
+  mepmCmd('riser');
+}
 
 /** Wires the mode to the page: the keys and the switch «Архитектура / Инженерия (MEP)» of the header. Called once by app/boot.js. */
 export function initMepMode() {

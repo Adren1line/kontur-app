@@ -10,13 +10,13 @@ Demo house 14 × 10 m on two levels with a double-height living room («втор
 |---|---|---|---|
 | `sampleHouse` | 38 | в |  |
 
-### src/samples/modern.js (1540 строк)
+### src/samples/modern.js (1545 строк)
 
 Demo project «Дом со вторым светом»: a two-storey house 15,6 × 10,8 m by the axes (≈ 250 m² of rooms)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `sampleModern` | 63 | в | Builds the demo house with the second light («Дом со вторым светом») with the element factory E(layer, fields) |
+| `sampleModern` | 64 | в | Builds the demo house with the second light («Дом со вторым светом») with the element factory E(layer, fields) |
 
 ### src/samples/sample.js (77 строк)
 
@@ -28,18 +28,18 @@ The demo project (a two-storey house, samples/studio.js) and the default layer s
 | `emptyDocument` | 37 | э | Puts the empty document: the default layers, wall types, engineering data and settings, no elements, no levels, sheets or stages (shell 1) |
 | `sample` | 57 | э | Builds a demo project: the house with the second light (default), the two-level flat ('flat'), the modern house with all the disciplines on… (shell 2) |
 
-### src/samples/studio.js (850 строк)
+### src/samples/studio.js (872 строк)
 
 Demo project (samples/studio.js keeps its file name): a two-level apartment 12 × 7,2 m (≈ 86 м² на этаж)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `sampleDuplex` | 51 | в | построение одного уровня — стены, проёмы, полы, потолки, приборы — повторяет приёмы прежней студии: инструменты и проверки работают на этих… |
+| `sampleDuplex` | 52 | в | построение одного уровня — стены, проёмы, полы, потолки, приборы — повторяет приёмы прежней студии: инструменты и проверки работают на этих… |
 
-### src/samples/villa.js (1134 строк)
+### src/samples/villa.js (1139 строк)
 
 Test project «all the functions»: a one-storey house 12,6 × 11 m inside the walls (≈ 139 m²)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `sampleVilla` | 62 | в |  |
+| `sampleVilla` | 63 | в |  |

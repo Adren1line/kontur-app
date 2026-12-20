@@ -1,0 +1,59 @@
+{
+  "id": "blum-t60l7340",
+  "section": "furniture",
+  "type": "tipon",
+  "brand": "Blum",
+  "series": "TIP-ON BLUMOTION",
+  "art": "T60L7340",
+  "name": "Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для LEGRABOX / MOVENTO, тип L1, правый + левый, NL 350–750 мм, вес ящика 0–20 кг T60L7340",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum T60L7340 Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для LEGRABOX / MOVENTO, тип L1, правый + левый, NL 350–750 мм, вес ящика 0–20 кг",
+      "col": "#cccccc"
+    },
+    "_auto_2": {
+      "tag": "Blum T60L7340 Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для LEGRABOX / MOVENTO, тип L1, правый + левый, NL 350–750 мм, вес ящика 0–20 кг",
+      "col": "#808080"
+    },
+    "_auto_5": {
+      "tag": "Blum T60L7340 Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для LEGRABOX / MOVENTO, тип L1, правый + левый, NL 350–750 мм, вес ящика 0–20 кг",
+      "col": "#ff4609"
+    },
+    "_auto_6": {
+      "tag": "Blum T60L7340 Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для LEGRABOX / MOVENTO, тип L1, правый + левый, NL 350–750 мм, вес ящика 0–20 кг",
+      "col": "#bfbfbf"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      118.2,
+      114.7,
+      184.1
+    ],
+    "kind": "tipon-set",
+    "nlRange": [
+      350,
+      750
+    ],
+    "weight": [
+      0,
+      20
+    ],
+    "descEn": "TIP-ON BLUMOTION set (Unit + trigger + Adapter) for LEGRABOX/MOVENTO, Type L1, NL=350-750 mm, Total weight of the drawer=0-20 kg, right+left",
+    "tris": 1515,
+    "src": "https://3dwarehouse.sketchup.com/model/91d85e21-2a0f-4325-9940-ad894bc58f18 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "tipOn": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TIP-ON BLUMOTION set (Unit + trigger + Adapter) for LEGRABOX/MOVENTO, Type L1, NL=350-750 mm, Total weight of the drawer=0-20 kg, right+left"
+}

@@ -5,7 +5,7 @@
  */
 import { S, documentState, ensureLayer, ovDraw, view, visible } from '../../core/document.js';
 import { TFONT, ctx } from '../../core/env.js';
-import { ang, dist, fmt, mid, segPt, sub } from '../../core/geom.js';
+import { ang, dist, fmt, fmtNum, mid, segPt, sub } from '../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { entsSplice, newId, selDel } from '../../core/model-api.js';
@@ -819,7 +819,7 @@ XT.trim = {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'bottom';
         ctx.fillStyle = col;
-        ctx.fillText(`${(TRIMK[e.kind] || {}).n || ''} · ${(trimLen(e) / 1000).toFixed(2)} м`, 0, -4);
+        ctx.fillText(`${(TRIMK[e.kind] || {}).n || ''} · ${fmtNum(trimLen(e) / 1000, 2)} м`, 0, -4);
         ctx.restore();
       });
   },
@@ -889,7 +889,7 @@ XT.trim = {
               ]
             : [['Замкнутый контур', 'closed', 'b']]),
           ['Цвет', 'color', 'c'],
-          ['Длина', (trimLen(e) / 1000).toFixed(2) + ' м', 'r']
+          ['Длина', fmtNum(trimLen(e) / 1000, 2) + ' м', 'r']
         ]
       ]
     ]) +
@@ -966,7 +966,7 @@ XT.trim = {
       put(
         'Переходные элементы',
         'tb' + e.prof + (bent ? 'f' : '') + rk,
-        { name: `${pr.name}${fx}${rc} — ${pr.lib ? 'планок' : 'хлыстов'} по ${fmt(bar)} мм (запас 8%)`, u: 'шт' },
+        { name: `${pr.name}${fx}${rc} — ${pr.lib ? 'планок' : 'хлыстов'} по ${fmt(bar)} мм (запас 8 %)`, u: 'шт' },
         r => {
           r.L = (r.L || 0) + L;
           r.q = Math.ceil((r.L * 1.08) / bar);

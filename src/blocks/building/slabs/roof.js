@@ -8,7 +8,7 @@
  */
 import { S, ensureLayer } from '../../../core/document.js';
 import { D2R, TFONT, ctx } from '../../../core/env.js';
-import { P, add, dist, fmt, inPoly, mul, polyCentroid } from '../../../core/geom.js';
+import { P, add, dist, fmt, fmtNum, inPoly, mul, polyCentroid } from '../../../core/geom.js';
 import { addEnt, changed } from '../../../core/history.js';
 import { MB } from '../../../core/mesh.js';
 import { XT } from '../../../core/xt.js';
@@ -277,7 +277,7 @@ XT.roof = {
       ['Отметка низа (верх стен), мм', 'z', 'n'],
       ['Цвет кровли', 'col', 'c'],
       ...(e.kind === 'gable' || e.kind === 'shed' ? [['Цвет фронтонов', 'gcol', 'c']] : []),
-      ['Площадь скатов', `${roofArea(e).toFixed(1)} м² (визуальная модель)`, 'r']
+      ['Площадь скатов', `${fmtNum(roofArea(e), 1)} м² (визуальная модель)`, 'r']
     ]),
   spec(e, put) {
     put(
@@ -309,7 +309,7 @@ function mkRoof() {
       layer: ensureLayer('Кровля')
     });
     log(
-      `Крыша ${ROOFK[kind].toLowerCase()}: скаты ${roofArea(e).toFixed(1)} м², низ на ${Math.round(e.z)} — уклон, свес и конёк в свойствах`
+      `Крыша ${ROOFK[kind].toLowerCase()}: скаты ${fmtNum(roofArea(e), 1)} м², низ на ${Math.round(e.z)} — уклон, свес и конёк в свойствах`
     );
     changed();
     return 'end';

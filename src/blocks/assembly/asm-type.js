@@ -12,7 +12,7 @@
  * routing block), not by coordinates: a docking whose port has gone away is reported by the checks.
  */
 import { bus } from '../../core/bus.js';
-import { S, ensureLayer, view, visible } from '../../core/document.js';
+import { S, ensureLayer, uiHooks, view, visible } from '../../core/document.js';
 import { TAU, ctx } from '../../core/env.js';
 import { P, dist, segPt } from '../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../core/history.js';
@@ -31,6 +31,16 @@ TN.asm = 'Сборка';
 
 /** The system record of an assembly (asmSys), or null when the system is not registered (a project of a newer version). */
 const asmSysOf = e => asmSys(e.sys);
+/**
+ * The view of an assembly — what the system of the assembly gives for the kind of assembly it is (`e.view`, the record `views[e.view]` of asmSystem):
+ * { n (the name of the kind), draw(e, color, o, ghost) (drawn over the parts on the plan), panel(e) (the HTML of its own properties, over the common
+ * ones), onSet(e, path, v, old), action(e, a), checks(e) → [{ sev, msg }], keys(e) }; null for a plain assembly. The sewer riser of plumbing is one
+ * (asm-riser.js, view 'riser').
+ */
+export const asmViewOf = e => {
+  const Y = e && e.view ? asmSys(e.sys) : null;
+  return (Y && Y.views && Y.views[e.view]) || null;
+};
 /** The kit of the system of an assembly (a kit without parts when the system is unknown). */
 const asmKitOf = e => (asmSysOf(e) || { kit: { ports: () => [], make: () => null } }).kit;
 /**
@@ -127,6 +137,8 @@ function asmExtPorts(e) {
       dir: q.d,
       inst: e,
       port: true,
+      // the bottom of a socket (where the end that goes into it stops): a docking is measured along the seat of either port
+      seat: q.p.slice(),
       id: asmKey(q.part, q.id),
       conn: q.port.conn
     }));
@@ -140,9 +152,13 @@ portHooks.ent.push(e => (e.type === 'asm' ? asmExtPorts(e) : null));
  * its mouth (the end of an outlet stands somewhere inside a socket; for a plain end the segment is its tip).
  */
 function asmDockGap(q, w) {
-  const a = q.p,
-    b = q.tip,
-    c = [w.p.x, w.p.y, w.z || 0];
+  const c = [w.p.x, w.p.y, w.z || 0];
+  const g = asmPtGap(q.p, q.tip, c);
+  // the port of another assembly has a seat of its own (a socket of the riser assembly): the end of this one may stand anywhere in it
+  return w.seat ? Math.min(g, asmPtGap(w.seat, c, q.tip), asmPtGap(w.seat, c, q.p)) : g;
+}
+/** The distance from the point c to the segment [a, b], mm. */
+function asmPtGap(a, b, c) {
   const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
     l2 = ab[0] * ab[0] + ab[1] * ab[1] + ab[2] * ab[2];
   const t =
@@ -199,10 +215,63 @@ export function asmDocks(e) {
   const ps = asmPortsW(e);
   return (e.ext || []).map(x => {
     const mine = ps.find(q => q.part === x.part && q.id === x.port);
-    const port = entPortAt(x.to.ent, x.to.port);
+    // a docking through the slab (to.lv — the level of the other assembly) is resolved by the owner of the links of the levels (blocks/mep)
+    const port = x.to.lv != null ? asmLevelPeer(e, x) : entPortAt(x.to.ent, x.to.port);
     const gap = mine && port ? asmDockGap(mine, port) : Infinity;
-    return { x, mine, port, gap };
+    return { x, mine, port, gap, ...(x.to.lv != null ? { level: true } : {}) };
   });
+}
+/**
+ * The port of the assembly of another level the record x of e is docked with through the slab, in the coordinates of the level of e:
+ * { p: {x, y}, z } or null (the assembly or its port is gone). The levels belong to the building block: the answer comes by the hook
+ * uiHooks.asmLevelPort(e, x.to, tip) (blocks/mep/mepm-levels.js; tip — the end of the own port: the point of the other port nearest to it is
+ * given, a plain end stands somewhere in the seat of a socket); without the hook the record is taken as it is written.
+ */
+function asmLevelPeer(e, x) {
+  const mine = asmPortsW(e).find(q => q.part === x.part && q.id === x.port);
+  if (!uiHooks.asmLevelPort) return mine ? { p: P(mine.tip[0], mine.tip[1]), z: mine.tip[2] } : null;
+  return uiHooks.asmLevelPort(e, x.to, mine ? mine.tip : null);
+}
+/** The gap of the hole in a slab round a pipe of an assembly, mm on a side (as the riser of plumbing makes it: risers.js). */
+const ASM_HOLE_GAP = 20;
+/**
+ * The holes the assembly e makes itself in the slabs: every vertical piece of a pipe that leaves the room of its level `lv` — goes under the top of
+ * the slab of the floor or over the room height — gives a round contour Ø(pipe + 2 gaps) at its axis; { polys, z0, z1 } with the height range of
+ * those pieces from the floor of the level (the slab the range crosses takes the holes: building/slabs/slab-pass.js), or null. A system may set
+ * the gap by `holeGap`.
+ */
+function asmSlabHole(e, lv) {
+  const Y = asmSysOf(e);
+  if (!Y || !lv) return null;
+  const g = Y.holeGap >= 0 ? +Y.holeGap : ASM_HOLE_GAP;
+  const lo = (lv.top ?? -80) - 1,
+    hi = (lv.h || 3000) - (lv.slab || 200);
+  const polys = [],
+    seen = [];
+  let z0 = Infinity,
+    z1 = -Infinity;
+  for (const x of asmAxes(e)) {
+    const dz = x.b[2] - x.a[2];
+    const l = Math.hypot(x.b[0] - x.a[0], x.b[1] - x.a[1], dz);
+    if (l < 1 || Math.abs(dz) / l < 0.999) continue;
+    const a = Math.min(x.a[2], x.b[2]),
+      b = Math.max(x.a[2], x.b[2]);
+    if (a >= lo && b <= hi) continue;
+    z0 = Math.min(z0, a);
+    z1 = Math.max(z1, b);
+    // the pieces of one riser stand on one axis: one contour for them, by the pipe itself (the axis of a socket is wider than its pipe)
+    if (x.sock) continue;
+    const have = seen.find(q => Math.hypot(q.x - x.a[0], q.y - x.a[1]) < 1);
+    if (have) have.d = Math.max(have.d, x.d);
+    else seen.push({ x: x.a[0], y: x.a[1], d: x.d });
+  }
+  for (const q of seen) {
+    const r = Math.ceil((q.d + 2 * g) / 10) * 5;
+    polys.push(
+      Array.from({ length: 32 }, (_, i) => P(q.x + Math.cos((i / 32) * TAU) * r, q.y + Math.sin((i / 32) * TAU) * r))
+    );
+  }
+  return polys.length ? { polys, z0, z1 } : null;
 }
 
 /* ---- bodies and checks ---- */
@@ -391,7 +460,13 @@ export function asmChecks(e) {
     const who = pt ? nm(pt) : '?';
     if (!d.mine) out.push({ sev: 'warn', msg: `Стыковка без порта: деталь удалена`, part: d.x.part });
     else if (!d.port)
-      out.push({ sev: 'warn', msg: `${who}: стыковка разорвана — элемент или его порт удалён`, part: d.x.part });
+      out.push({
+        sev: 'warn',
+        msg: d.level
+          ? `${who}: связь со сборкой соседнего этажа разорвана — сборка или её деталь удалена`
+          : `${who}: стыковка разорвана — элемент или его порт удалён`,
+        part: d.x.part
+      });
     else if (d.gap > 5)
       out.push({
         sev: 'warn',
@@ -403,7 +478,9 @@ export function asmChecks(e) {
   if (Y.checks) for (const c of Y.checks(e)) out.push(c);
   for (const c of asmClash(e)) out.push({ sev: 'bad', msg: c.msg, part: c.a });
   for (const c of asmClashOthers(e)) out.push({ sev: 'bad', msg: c.msg, part: c.part });
-  return out;
+  // the view of the assembly judges the list (a riser: the branches of its tees wait open for the lines, its own checks are added)
+  const V = asmViewOf(e);
+  return V && V.checks ? V.checks(e, out) : out;
 }
 checkRule('assembly', {
   order: 79,
@@ -600,6 +677,8 @@ XT.asm = {
       }
     }
     ctx.restore();
+    const V = asmViewOf(e);
+    if (V && V.draw) V.draw(e, color, o, ghost);
   },
   k3: e => {
     const Y = asmSysOf(e);
@@ -623,10 +702,22 @@ XT.asm = {
   ifc: () => ['IFCPIPESEGMENT', 'NOTDEFINED', null],
   /** The bodies of the assembly for the intersection checks (see asmBodies). */
   bodies: e => asmBodies(e),
+  /** The holes in the slabs under the vertical pipes that leave the level (see asmSlabHole). */
+  slabHole: asmSlabHole,
+  /** The holes in the walls the pipes of the assembly pass: the system of the assembly gives them (`wallPass(e)`, the format of XT.wallPass). */
+  wallPass: e => {
+    const Y = asmSysOf(e);
+    return Y && Y.wallPass ? Y.wallPass(e) : [];
+  },
   /** The checks of the assembly for its panel and the check rule «assembly» (see asmChecks). */
   checks: e => asmChecks(e).map(c => [c.sev, c.msg]),
-  group: e => `Сборка · ${(asmSysOf(e) || { n: e.sys }).n}`,
-  name: e => 'Сборка: ' + (e.name || (asmSysOf(e) || { n: e.sys }).n),
+  group: e => `${(asmViewOf(e) || { n: 'Сборка' }).n} · ${(asmSysOf(e) || { n: e.sys }).n}`,
+  name: e => (asmViewOf(e) || { n: 'Сборка' }).n + ': ' + (e.name || (asmSysOf(e) || { n: e.sys }).n),
+  /** A field of the panel changed: the view of the assembly takes it (the riser lays its parts out again by its parameters). */
+  onSet(e, path, v, old) {
+    const V = asmViewOf(e);
+    if (V && V.onSet) V.onSet(e, path, v, old);
+  },
   panel(e) {
     const Y = asmSysOf(e),
       M = asmSummary(e),
@@ -637,8 +728,10 @@ XT.asm = {
       `, фитингов ${M.fits}` +
       (M.ds.length ? ` · Ø ${M.ds.join(', ')}` : '');
     const mep = `<div class="btnrow"><button class="btn pri" data-xa="mep" title="Открыть сборку в MEP-режиме: выбор и настройка каждой детали · МЕП">Открыть в MEP</button></div>`;
+    const V = asmViewOf(e);
     return (
       mep +
+      (V && V.panel ? V.panel(e) : '') +
       xGroups(e, [
         [
           'Сборка',
@@ -669,7 +762,9 @@ XT.asm = {
   },
   /** The button «Открыть в MEP» of the panel: the MEP mode (blocks/mep) listens to the event. */
   action(e, a) {
-    if (a === 'mep') bus.emit('mep:open', { asm: e.id });
+    if (a === 'mep') return bus.emit('mep:open', { asm: e.id });
+    const V = asmViewOf(e);
+    if (V && V.action) V.action(e, a);
   },
   spec(e, put) {
     for (const r of asmSpecRows(e))

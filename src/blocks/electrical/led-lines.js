@@ -13,7 +13,7 @@
  */
 import { S, documentState, ovDraw, overlayVis, view, visible } from '../../core/document.js';
 import { ctx } from '../../core/env.js';
-import { P, dist, fmt, segPt } from '../../core/geom.js';
+import { P, dist, fmt, fmtNum, segPt } from '../../core/geom.js';
 import { afterChange, changed, pushUndo } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { entsPush, newId } from '../../core/model-api.js';
@@ -29,7 +29,7 @@ import { PSU_EFF, targetOptions } from './power-supplies.js';
 
 const LED_W = [4.8, 9.6, 14.4, 19.2];
 const LED_PROF = { surf: 'накладной', rec: 'врезной (в паз)', corner: 'угловой 45°', none: 'без профиля' };
-const LED_CT = { 2700: '2700 K тёплый', 3000: '3000 K', 4000: '4000 K нейтральный' };
+const LED_CT = { 2700: '2700 К тёплый', 3000: '3000 К', 4000: '4000 К нейтральный' };
 /** Where on a niche the lines go. */
 const LED_MODE = {
   top: 'под верхом (вдоль фронта)',
@@ -592,7 +592,7 @@ XT.ledline = {
         mb.tag(`Профиль ${LED_PROF[C.prof]}`);
         mb.obox(a, b, 17, 8, '#c9ced4');
       }
-      mb.tag(`LED-лента ${C.U} В ${C.W} Вт/м, ${C.ct} K`);
+      mb.tag(`LED-лента ${C.U} В ${String(C.W).replace('.', ',')} Вт/м, ${C.ct} К`);
       mb.obox([a[0], a[1], a[2] - 4.5], [b[0], b[1], b[2] - 4.5], 11, 1.5, glow);
     }
     // the feed point: a small bright marker on the strip
@@ -603,7 +603,7 @@ XT.ledline = {
     }
     return meshGroup(mb.meshes(), { edges: false });
   },
-  group: e => `Подсветка ${(ledLen(e) / 1000).toFixed(2)} м`,
+  group: e => `Подсветка ${fmtNum(ledLen(e) / 1000, 2)} м`,
   panel(e) {
     const C = ledCfg(e);
     const L = ledLen(e) / 1000;
@@ -612,7 +612,7 @@ XT.ledline = {
       xGroups(e, [
         [
           'Подсветка',
-          `${L.toFixed(2)} м · ${Math.round(L * C.W)} Вт`,
+          `${fmtNum(L, 2)} м · ${Math.round(L * C.W)} Вт`,
           [
             ...(o && XT[o.type] && XT[o.type].ledSegs ? [['Где', 'mode', 's', Object.entries(LED_MODE)]] : []),
             ['Мощность ленты, Вт/м', 'wpm', 's', LED_W.map(v => [v, String(v).replace('.', ',')])],
@@ -643,7 +643,7 @@ XT.ledline = {
             ]
           ]
         ]
-      ]) + cR('Длина и мощность', `${L.toFixed(2)} м · ${(L * C.W).toFixed(1)} Вт · ${C.U} В`)
+      ]) + cR('Длина и мощность', `${fmtNum(L, 2)} м · ${fmtNum(L * C.W, 1)} Вт · ${C.U} В`)
     );
   },
   /** load for the low-voltage plan (power-supplies.js): a power supply in the panel / a PSU box / next to the strip */
@@ -675,7 +675,7 @@ XT.ledline = {
     const n = ledSegs(e).length;
     row(
       `led${C.U}-${C.W}-${C.ct}`,
-      `Лента светодиодная ${C.U} В, ${String(C.W).replace('.', ',')} Вт/м, ${C.ct} K, IP20 (катушка 5 м)`,
+      `Лента светодиодная ${C.U} В, ${String(C.W).replace('.', ',')} Вт/м, ${C.ct} К, IP20 (катушка 5 м)`,
       'шт',
       Math.ceil((L * 1.05) / 5000)
     );
@@ -754,7 +754,7 @@ function mkLedLine() {
     };
     entsPush(e);
     changed();
-    log(`Подсветка: ${(ledLen(e) / 1000).toFixed(2)} м, ${Math.round((ledLen(e) / 1000) * e.wpm)} Вт`);
+    log(`Подсветка: ${fmtNum(ledLen(e) / 1000, 2)} м, ${Math.round((ledLen(e) / 1000) * e.wpm)} Вт`);
     return e;
   };
   return {

@@ -9,6 +9,7 @@
  */
 import { MB } from '../../core/mesh.js';
 import { asmBodies, asmW } from '../assembly/index.js';
+import { lvCur } from '../building/index.js';
 import { V3, disposeObj, hit3, meshGroup, req3 } from '../view3d/index.js';
 import { MEPM, mepmAsm, mepmPorts, mepmRun, mepmSys, mepmXPorts } from './mepm-core.js';
 
@@ -235,6 +236,32 @@ export function mepmOverlayOff() {
   mepmGhost3(null);
   if (MEPV.cv && MEPV.cv.parentNode) MEPV.cv.parentNode.removeChild(MEPV.cv);
 }
+/** The middle of a part in the axes of the assembly: the middle of its axes (Y.axes), else of its ports, else its place. */
+function mepmMid(Y, pt) {
+  const ax = Y.axes ? Y.axes(pt) : [];
+  const pts = ax.length ? ax.flatMap(s => [s.a, s.b]) : Y.kit.ports(pt).map(q => q.p);
+  if (!pts.length) return pt.p;
+  return [0, 1, 2].map(i => pts.reduce((s, p) => s + p[i], 0) / pts.length);
+}
+/** Draws a padlock (the sign of a locked part, `part.lock`) at the screen point q of the overlay context g. */
+function mepmLockIcon(g, q) {
+  if (!q || !q.ok) return;
+  g.save();
+  g.translate(q.x, q.y - 14);
+  g.fillStyle = 'rgba(24,28,34,.9)';
+  g.beginPath();
+  if (g.roundRect) g.roundRect(-11, -11, 22, 22, 5);
+  else g.rect(-11, -11, 22, 22);
+  g.fill();
+  g.strokeStyle = '#ffd34d';
+  g.fillStyle = '#ffd34d';
+  g.lineWidth = 2;
+  g.beginPath();
+  g.arc(0, -2, 4.2, Math.PI, 0);
+  g.stroke();
+  g.fillRect(-6, -2, 12, 9);
+  g.restore();
+}
 /** Draws the overlay (see the header). */
 function mepmOverlay() {
   const cv = MEPV.cv,
@@ -317,6 +344,8 @@ function mepmOverlay() {
       const sev = MEPV.bad.get(pt.id);
       if (sev === 'bad') body(pt, 'rgba(226,60,60,.55)', 4);
     }
+    // the locked parts: a padlock at the middle of the part
+    for (const pt of e.parts) if (pt.lock) mepmLockIcon(g, P2(mepmMid(Y, pt)));
     const hov = st.hov && !st.sel.includes(st.hov.part) ? e.parts.find(p => p.id === st.hov.part) : null;
     if (hov && !MEPM.ro) body(hov, 'rgba(60,130,246,.28)', 3);
     for (const id of st.sel) {
@@ -361,6 +390,18 @@ function mepmOverlay() {
     for (const pt of st.ghost.meshes) if (pt.prm.host) body(pt, 'rgba(37,99,235,.6)', 1, null);
   // the fasteners offered by the step
   if (MEPM.offer) for (const pt of MEPM.offer.parts) body(pt, 'rgba(234,120,20,.85)', 0, [5, 4]);
+  // the vertical working plane (a wall, the axis of a riser, two points): its frame 3 m wide over the height of the level about its point
+  const wp = MEPM.wp;
+  if (wp && wp.n) {
+    const W = mepmW(),
+      u = [-wp.n[1], wp.n[0]];
+    const c = (s, z) => W.inv([wp.o[0] + u[0] * s, wp.o[1] + u[1] * s, z]);
+    const H = lvCur().h || 3000;
+    const fr = [c(-1500, 0), c(1500, 0), c(1500, H), c(-1500, H)];
+    for (let i = 0; i < 4; i++) seg(fr[i], fr[(i + 1) % 4], 1.2, 'rgba(147,51,234,.75)', [8, 5]);
+    for (let s0 = -1000; s0 <= 1000; s0 += 500) seg(c(s0, 0), c(s0, H), 0.6, 'rgba(147,51,234,.3)', [2, 6]);
+    label(fr[3], 'Плоскость: ' + ({ wall: 'стена', riser: 'ось стояка', free: 'две точки' }[wp.k] || ''));
+  }
   // the line being drawn
   if (MEPV.line) {
     seg(MEPV.line.a, MEPV.line.b, Math.max(3, pxAt(MEPV.line.a, MEPV.line.d)), 'rgba(37,99,235,.45)');

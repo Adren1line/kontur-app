@@ -8,7 +8,7 @@
  */
 import { S, ensureLayer, view, visible } from '../../core/document.js';
 import { C, TAU, TFONT, ctx } from '../../core/env.js';
-import { P, add, dist, dot, fmt, mul, segPt, sub } from '../../core/geom.js';
+import { P, add, dist, dot, fmt, mul, plural, segPt, sub } from '../../core/geom.js';
 import { tx } from '../../core/history.js';
 import { query } from '../../core/query.js';
 import { TN, XT } from '../../core/xt.js';
@@ -191,7 +191,7 @@ function infoRows(e) {
     if (pl)
       h += cR(
         'PoE',
-        `<b class="${pl.w > pl.budget ? 'bad' : 'ok'}">${pl.w} из ${pl.budget} Вт</b> · устройств ${pl.n} из ${pl.ports} портов`
+        `<b class="${pl.w > pl.budget ? 'bad' : 'ok'}">${pl.w} из ${pl.budget} Вт</b> · устройств ${pl.n} из ${pl.ports} ${plural(pl.ports, 'порта', 'портов', 'портов')}`
       );
   }
   if (netPoeDraw(e)) h += cR('Потребляет по PoE', `${netPoeDraw(e)} Вт`);

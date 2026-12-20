@@ -38,6 +38,7 @@ import { MRPRE } from '../blocks/finishes/index.js';
 import { cbDefaults, cwCreate, kitAutofill, kitDefaults } from '../blocks/furniture/index.js';
 import { radDefaults, radFit } from '../blocks/heating/index.js';
 import { acPorts } from '../blocks/hvac/index.js';
+import { rsDemo } from '../blocks/plumbing/asm-riser.js';
 import { FIXK, riserNodeDef } from '../blocks/plumbing/index.js';
 import { DEVK, FAMS } from '../blocks/routing/index.js';
 import { addImg, addSheet, addStarterSet, proj } from '../blocks/views/index.js';
@@ -221,14 +222,15 @@ export function sampleDuplex(E) {
       ops: [],
       against: [0, 1]
     });
-    FX('riserK', BX - 220, BY + 230, 0, null, { y: 0 });
+    // the sewer riser: the riser assembly of POLO-KAL NG (plumbing/asm-riser.js) in the box, one number on both levels
+    rsDemo(E, { p: P(BX, BY + 230), rot: -Math.PI / 2, y: 220, num: 1 });
     const rw = FX('riserW', BX - 220, BY + 390, 0, null, { y: 0, gap: 90 });
     rw.cfg.nodes = [
       { ...riserNodeDef('hvs', -45), dir: 'left', z: 700 },
       { ...riserNodeDef('gvs', 45), dir: 'left', z: 850 }
     ];
+    // the sewer riser makes the hole in the slab itself (XT.asm.slabHole): the sleeves of the water risers only
     for (const [x, y, d] of [
-      [BX - 220, BY + 230, 160],
       [BX - 265, BY + 390, 50],
       [BX - 175, BY + 390, 50]
     ])
@@ -330,7 +332,25 @@ export function sampleDuplex(E) {
     ]
   });
   // guest bathroom: shower, WC on the installation, sink with a mirror, riser box with a hatch
-  FX('shower', 450, Y, 0, L1.wT, { w: 900, d: 900, base: 'tray', glass: 'corner' });
+  // the tray stands on a podium 120 mm: its outlet (−40 under the tray) falls to the lowest tee of the riser over the slab with the slope 1/D only
+  // from +80 (the auto route: 101 mm short at the floor, then 6 mm short beside the line of the floor outlet of the island — rounded up to 10 mm)
+  const tray1 = FX('shower', 450, Y, 0, L1.wT, { w: 900, d: 900, base: 'tray', glass: 'corner' });
+  tray1.z = 120;
+  E('Конструкции', {
+    type: 'gbody',
+    name: 'Подиум поддона',
+    pts: [P(0, Y - 900), P(900, Y - 900), P(900, Y), P(0, Y)],
+    z0: 0,
+    z1: 120,
+    mount: 'floor',
+    ly: 1,
+    sheet: 'ГКЛВ',
+    step: 400,
+    top: true,
+    bot: false,
+    ops: [],
+    against: []
+  });
   FX('wcinst', 0, 5700, Math.PI / 2, L1.wL, { mount: 'wall' });
   FX('sink', BX, 6650, -Math.PI / 2, B1.b1, { w: 500 });
   FX('towel', BX, 5600, -Math.PI / 2, B1.b1, { kind: 'el', w: 500, h: 1000, z: 600 });
@@ -544,7 +564,9 @@ export function sampleDuplex(E) {
     kind: 'floorout',
     p: P(9100, 5450),
     rot: 0,
-    z: 0,
+    // in the plinth of the island 270 mm over the floor: the outlet (−60) falls to the lowest tee of the riser over the slab with the slope 1/D
+    // (the auto route: 250 mm short at the floor, then 15 mm short beside the line of the tray — rounded up to 10 mm)
+    z: 270,
     cfg: { hvs: true, gvs: true, k: true, dw: 16, dk: 50, h: 200, ins: true }
   });
   DV('flcab', 8400, 5450, { z: 0, group: 3, fo: { use: 'island', cable: 'ВВГнг(А)-LS 3×2,5', len: 1000 } });

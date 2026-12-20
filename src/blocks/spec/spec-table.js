@@ -7,6 +7,7 @@
  */
 import { S, uiHooks } from '../../core/document.js';
 import { $ } from '../../core/env.js';
+import { plural } from '../../core/geom.js';
 import { esc, escNum, log, openWindow } from '../uikit/index.js';
 import {
   priceAddFile,
@@ -43,11 +44,7 @@ function fmtPrice(n, cur) {
 /** Quantity as the table prints it. */
 const fmtQ = r => (PIECE.includes(r.u) ? String(Math.round(r.q)) : rnd2(r.q).toFixed(2));
 /** «1 позиция», «2 позиции», «5 позиций». */
-function plPos(n) {
-  const a = n % 100,
-    b = n % 10;
-  return `${n} ${a >= 11 && a <= 14 ? 'позиций' : b === 1 ? 'позиция' : b >= 2 && b <= 4 ? 'позиции' : 'позиций'}`;
-}
+const plPos = n => `${n} ${plural(n, 'позиция', 'позиции', 'позиций')}`;
 /** Sums by currency as text: «1 000 ₸ · 5 $». */
 const sumsText = sums =>
   Object.entries(sums)

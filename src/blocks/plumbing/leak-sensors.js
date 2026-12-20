@@ -13,7 +13,7 @@
  */
 import { documentState, visible } from '../../core/document.js';
 import { TAU, ctx } from '../../core/env.js';
-import { dist, fmt, inPoly } from '../../core/geom.js';
+import { dist, fmt, inPoly, plural } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { floorAt, roomPolyAt } from '../building/index.js';
 import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
@@ -587,7 +587,7 @@ checkRule('leak-sensors', {
         add(
           list[LEAK.PER_MODULE],
           'warn',
-          `К модулю узла №${id} привязано ${list.length} датчиков, предел — ${LEAK.PER_MODULE}.`,
+          `К модулю узла №${id} привязано ${list.length} ${plural(list.length, 'датчик', 'датчика', 'датчиков')}, предел — ${LEAK.PER_MODULE}.`,
           list[LEAK.PER_MODULE].p
         );
     // water fixtures with no sensor that covers them (only when the project has the leak protection)

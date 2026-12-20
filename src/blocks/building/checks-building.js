@@ -264,10 +264,10 @@ checkRule('load', {
       add_(
         e,
         'bad',
-        `Нагрузка ${e.kg} кг: ${c.verdict.toLowerCase()} (${Math.round(c.u * 100)}%). Опора: ${c.support}.`,
+        `Нагрузка ${e.kg} кг: ${c.verdict.toLowerCase()} (${Math.round(c.u * 100)} %). Опора: ${c.support}.`,
         XT.load.pt(e)
       );
-    else if (c.u > 0.8) add_(e, 'warn', `Нагрузка ${e.kg} кг на пределе (${Math.round(c.u * 100)}%).`, XT.load.pt(e));
+    else if (c.u > 0.8) add_(e, 'warn', `Нагрузка ${e.kg} кг на пределе (${Math.round(c.u * 100)} %).`, XT.load.pt(e));
   }
 });
 checkRule('reinf', {

@@ -348,7 +348,7 @@ export function pipeHyd(e) {
     }
   return { src: up, n: cons.size, sum, Q, di, v, need };
 }
-const isRiserF = f => !!f && (/^riser/.test(f.kind) || !!(FIXK[f.kind] || {}).src);
+const isRiserF = f => !!f && (f.view === 'riser' || /^riser/.test(f.kind) || !!(FIXK[f.kind] || {}).src);
 export function sewerChecks(e) {
   if (pkind(e) !== 'sewer') return [];
   const out = [],

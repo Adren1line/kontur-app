@@ -14,7 +14,7 @@
     ok(T.length === 100, 'summary has 100 articles');
     const baker = require(path.join(ROOT, 'tools', 'models.js'));
     const built = baker.buildAll(); // throws when a model is over the limit of the baker (0.6 MB) or out of the ±1638 mm range
-    ok(built.recs.filter(r => /^(lift|liftfix|legrabox)$/.test(r.type) && r.brand === 'Blum' && !/^77[03]/.test(r.art)).length === 100, 'baked 100');
+    ok(built.recs.filter(r => /^(lift|liftfix|legrabox)$/.test(r.type) && r.brand === 'Blum' && !/^(77[03]|Z[ACVS]7)/.test(r.art)).length === 100, 'baked 100'); // bl3: the LEGRABOX accessories of batch 2 (ZA7, ZC7, ZV7, ZS7) are not of batch 1
     const of = t => LIBMODELS.filter(m => m.type === t && m.brand === 'Blum');
     ok(of('lift').length === 70, 'lift ' + of('lift').length);
     ok(of('liftfix').length === 28, 'liftfix ' + of('liftfix').length);

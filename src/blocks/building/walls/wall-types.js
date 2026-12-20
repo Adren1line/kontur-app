@@ -12,7 +12,7 @@ import { sndWallSys } from '../sound-systems.js';
 
 /* wall types: Knauf systems & layered walls */
 export const SHEETS = {
-  ГКЛ: { n: 'ГКЛ (тип A)', col: '#d6d3cc' },
+  ГКЛ: { n: 'ГКЛ (тип А)', col: '#d6d3cc' },
   ГКЛВ: { n: 'ГКЛВ влагостойкий (H2)', col: '#b9d4b2' },
   ГКЛО: { n: 'ГКЛО огнестойкий (DF)', col: '#e2bcb7' },
   ГКЛВО: { n: 'ГКЛВО влаго-огнестойкий (DFH2)', col: '#c8c0d8' }

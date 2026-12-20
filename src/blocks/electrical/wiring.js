@@ -5,7 +5,7 @@
  */
 import { migrate } from '../../app/migrate.js';
 import { S, documentState, ensureLayer, visible } from '../../core/document.js';
-import { P, dist, inPoly, segPt, segSeg } from '../../core/geom.js';
+import { P, dist, fmtNum, inPoly, plural, segPt, segSeg } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { entsSet } from '../../core/model-api.js';
 import { query } from '../../core/query.js';
@@ -264,7 +264,7 @@ export function optimizeWiring() {
     if (moved) changed();
   }
   log(
-    `Проводка пересоздана: ${made} участков, по плану ${(lenA / 1000).toFixed(1)} м (было ${before.length} участков, ${(lenB / 1000).toFixed(1)} м). Освещение — щит → выключатель → светильники шлейфом${bound ? ` (клавиши назначены ${bound} светильникам)` : ''}${moved ? `, ${moved} линий — в штробе по стене: над ними нет потолка` : ''}, розетки — отдельными линиями ${METHODS[sockM].n}. Ctrl+Z — вернуть.`
+    `Проводка пересоздана: ${made} ${plural(made, 'участок', 'участка', 'участков')}, по плану ${fmtNum(lenA / 1000, 1)} м (было ${before.length} ${plural(before.length, 'участок', 'участка', 'участков')}, ${fmtNum(lenB / 1000, 1)} м). Освещение — щит → выключатель → светильники шлейфом${bound ? ` (клавиши назначены ${bound} ${plural(bound, 'светильнику', 'светильникам', 'светильникам')})` : ''}${moved ? `, ${moved} ${plural(moved, 'линия', 'линии', 'линий')} — в штробе по стене: над ними нет потолка` : ''}, розетки — отдельными линиями ${METHODS[sockM].n}. Ctrl+Z — вернуть.`
   );
 }
 /**

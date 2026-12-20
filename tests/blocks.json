@@ -2411,6 +2411,9 @@
   "1270-batch-browser.test.js": [
     "view3d"
   ],
+  "1665-batch-uuid-collision-browser.test.js": [
+    "view3d"
+  ],
   "1271-lod-screen-size-browser.test.js": [
     "view3d",
     "furniture"
@@ -2532,6 +2535,10 @@
     "catalog"
   ],
   "1448-furniture-blum-legrabox-3dw.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1449-furniture-blum-legrabox-3dw-tail.test.js": [
     "furniture",
     "catalog"
   ],
@@ -2813,5 +2820,107 @@
   "1611-mepsim-phone-browser.test.js": [
     "mep",
     "view3d"
+  ],
+  "1545-sewer-gen-legs.test.js": [
+    "plumbing"
+  ],
+  "1546-mep-auto-convert.test.js": [
+    "mep",
+    "plumbing"
+  ],
+  "1547-asm-swap-dn.test.js": [
+    "assembly",
+    "plumbing"
+  ],
+  "1548-asm-through-slab.test.js": [
+    "mep",
+    "assembly",
+    "building"
+  ],
+  "1549-mep4-browser.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1550-sewer-slope-1d.test.js": [
+    "plumbing",
+    "commands",
+    "mep"
+  ],
+  "1551-sewer-auto-no-backslope.test.js": [
+    "plumbing",
+    "mep"
+  ],
+  "1660-plural-fmtnum.test.js": [
+    "core",
+    "spec"
+  ],
+  "1640-mep-water-core.test.js": [
+    "plumbing",
+    "assembly",
+    "mep"
+  ],
+  "1641-mep-water-auto-open.test.js": [
+    "plumbing",
+    "mep",
+    "assembly"
+  ],
+  "1642-mep-water-browser.test.js": [
+    "mep",
+    "plumbing",
+    "assembly"
+  ],
+  "1643-mep-water-chain.test.js": [
+    "plumbing",
+    "mep",
+    "assembly"
+  ],
+  "1620-mlk1-pipe-len-anchor.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1621-mlk1-turn-45-90-180.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1622-mlk1-part-lock.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1623-mlk1-browser.test.js": [
+    "mep",
+    "assembly",
+    "plumbing",
+    "shell"
+  ],
+  "1670-riser-tool-levels.test.js": [
+    "plumbing",
+    "assembly",
+    "mep",
+    "building"
+  ],
+  "1671-riser-old-project.test.js": [
+    "plumbing",
+    "assembly"
+  ],
+  "1672-riser-mep-browser.test.js": [
+    "mep",
+    "plumbing",
+    "assembly"
+  ],
+  "1673-riser-active-object.test.js": [
+    "plumbing",
+    "assembly"
+  ],
+  "1674-riser-demos.test.js": [
+    "plumbing",
+    "samples"
+  ],
+  "1675-mep-vertical-plane.test.js": [
+    "mep",
+    "assembly"
   ]
 }

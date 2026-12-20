@@ -5,7 +5,7 @@
  */
 import { S, ensureLayer, view } from '../../core/document.js';
 import { $, C, TAU, ctx } from '../../core/env.js';
-import { P, add, dist, dot, inPoly, mid, mul, nrm, segPt, sub } from '../../core/geom.js';
+import { P, add, dist, dot, fmtNum, inPoly, mid, mul, nrm, plural, segPt, sub } from '../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { query, queryAny } from '../../core/query.js';
@@ -2151,7 +2151,7 @@ export function kitChecks(e) {
       return P(q[0], q[1]);
     })();
     if (ws.length && Math.min(...ws.map(f => dist(f.p, sp))) > 4000)
-      out.push(['info', 'Мойка далеко от стояка (> 4 м): канализацию тянуть с уклоном ≥ 2–3% — проверьте высоту.']);
+      out.push(['info', 'Мойка далеко от стояка (> 4 м): канализацию тянуть с уклоном ≥ 2–3 % — проверьте высоту.']);
   }
   // the AVENTOS lift chosen by hand (aventos.js avChecks — the same as in the casework): a mismatch with the catalogue is a warning
   const seenLift = new Set();
@@ -2183,7 +2183,7 @@ function kitchenPanelForm(e) {
     ],
     [
       'Кухня',
-      `${e.runs.length} ${e.runs.length === 1 ? 'стена' : 'стены'} · ${e.mods.length} мод.`,
+      `${e.runs.length} ${plural(e.runs.length, 'стена', 'стены', 'стен')} · ${e.mods.length} мод.`,
       `<dt></dt><dd><button class="btn pri" data-xa="kitopen">Открыть конструктор кухни</button></dd><dt></dt><dd>${oa3Btns()}</dd>` +
         L.runs
           .map(r =>
@@ -2260,7 +2260,7 @@ XT.kitchen = {
     kitBuild(e, mb, A);
     return oa3Attach(e, meshGroup(mb.meshes(), { edges: true }), A.moves, false);
   },
-  group: e => `Кухня · ${e.mods.length} модулей`,
+  group: e => `Кухня · ${e.mods.length} ${plural(e.mods.length, 'модуль', 'модуля', 'модулей')}`,
   panel(e) {
     return (
       kitchenPanelForm(e) +
@@ -2712,7 +2712,7 @@ export function renderKitchen() {
       isl ? 'Конструктор острова' : 'Конструктор кухни',
       isl
         ? `${R[KD.run].i ? 'Задняя' : 'Рабочая'} сторона: ${used(R[KD.run])} мм модулей`
-        : `Стена ${KD.run + 1}: ${Math.round(R[KD.run].L)} мм · занято низом ${used(R[KD.run])} · столешница ${(kitWorktopLen(e) / 1000).toFixed(2)} м`
+        : `Стена ${KD.run + 1}: ${Math.round(R[KD.run].L)} мм · занято низом ${used(R[KD.run])} · столешница ${fmtNum(kitWorktopLen(e) / 1000, 2)} м`
     );
   const ch = () => {
     changed();

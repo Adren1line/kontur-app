@@ -10,7 +10,7 @@
 import { S, documentState, ensureLayer, layerOn, ovW, view, visible } from '../../core/document.js';
 import { areaPickDist, closedSegs } from '../../core/entity-geometry.js';
 import { $, C, TFONT, cin, ctx } from '../../core/env.js';
-import { P, clamp, dist, fmt, inPoly, polyArea, polyCentroid, segPt } from '../../core/geom.js';
+import { P, clamp, dist, fmt, fmtNum, inPoly, plural, polyArea, polyCentroid, segPt } from '../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../core/history.js';
 import { entsSet, selDel } from '../../core/model-api.js';
 import { XT } from '../../core/xt.js';
@@ -392,7 +392,7 @@ XT.lcalc = {
       const g = w2s(polyCentroid(e.pts));
       ctx.font = `600 12px ${TFONT}`;
       ctx.textAlign = 'center';
-      const txt = `Eср ${Math.round(R.Eavg)} лк ${R.ok ? '≥' : '<'} ${En} · Emin ${Math.round(R.Emin)} · U0 ${R.U0.toFixed(2)}`;
+      const txt = `Eср ${Math.round(R.Eavg)} лк ${R.ok ? '≥' : '<'} ${En} · Emin ${Math.round(R.Emin)} · U0 ${fmtNum(R.U0, 2)}`;
       const tw = ctx.measureText(txt).width + 12;
       ctx.fillStyle = 'rgba(15,17,20,.75)';
       ctx.fillRect(g.x - tw / 2, g.y - 24, tw, 18);
@@ -418,11 +418,14 @@ XT.lcalc = {
         `<b class="${R.ok ? 'ok' : 'bad'}">${Math.round(R.Eavg)} лк</b> ${R.ok ? '— норма выполнена' : '— ниже нормы'}`
       ) +
       cR('Emin / Emax', `${Math.round(R.Emin)} / ${Math.round(R.Emax)} лк`) +
-      cR('Равномерность U0 = Emin/Eср', R.U0.toFixed(2)) +
+      cR('Равномерность U0 = Emin/Eср', fmtNum(R.U0, 2)) +
       cR('Отражённая составляющая', `${Math.round(R.Eind)} лк`) +
       cR('Светильников / поток', `${R.srcs} шт · ${Math.round(R.Phi)} лм`) +
-      cR('Удельная мощность', `${R.wm2.toFixed(1)} Вт/м² (${R.W} Вт на ${R.A.toFixed(1)} м²)`) +
-      cR('Сетка', `${fmt(Math.round(R.sx))}×${fmt(Math.round(R.sy))} мм · ${R.pts.length} точек`) +
+      cR('Удельная мощность', `${fmtNum(R.wm2, 1)} Вт/м² (${R.W} Вт на ${fmtNum(R.A, 1)} м²)`) +
+      cR(
+        'Сетка',
+        `${fmt(Math.round(R.sx))}×${fmt(Math.round(R.sy))} мм · ${R.pts.length} ${plural(R.pts.length, 'точка', 'точки', 'точек')}`
+      ) +
       (R.stepNote ? `<dt></dt><dd class="hint">${esc(R.stepNote)}</dd>` : '') +
       `<dt></dt><dd class="hint">Норма — средняя освещённость на условной рабочей поверхности по СП 52.13330.2016 / СанПиН 1.2.3685-21; расчёт с коэффициентом запаса Кз. Шаг сетки — ГОСТ Р 55710-2013. Отражённая составляющая — по методу коэффициента использования (равномерно по помещению). Проверьте значения по действующей редакции норм.</dd>` +
       legendHTML(N.E);

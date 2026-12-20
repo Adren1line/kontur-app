@@ -10,7 +10,7 @@
  */
 import { S } from '../../core/document.js';
 import { primDist, prims } from '../../core/entity-geometry.js';
-import { P, mid } from '../../core/geom.js';
+import { P, fmtNum, mid } from '../../core/geom.js';
 import { XT } from '../../core/xt.js';
 import { byId, slabUnder } from '../building/index.js';
 import {
@@ -271,12 +271,12 @@ function ductPanel(e) {
     `<div class="hd">Расчёт</div>` +
     ro(
       'Скорость воздуха',
-      `<span class="${bad ? 'bad' : 'ok'}">${v.toFixed(2)} м/с${bad ? ' — выше ' + lim : ' (рекомендуется до ' + lim + ')'}</span>`
+      `<span class="${bad ? 'bad' : 'ok'}">${fmtNum(v, 2)} м/с${bad ? ' — выше ' + lim : ' (рекомендуется до ' + lim + ')'}</span>`
     ) +
     ro('Пропускная способность', c ? Math.round(3600 * lim * ductArea(e)) + ' м³/ч при ' + lim + ' м/с' : '—') +
-    ro('Площадь сечения', (ductArea(e) * 1e4).toFixed(1) + ' см²') +
-    ro('Длина', (L / 1000).toFixed(2) + ' м') +
-    ro('Площадь поверхности', ((ductPerim(e) * L) / 1000).toFixed(2) + ' м²') +
+    ro('Площадь сечения', fmtNum(ductArea(e) * 1e4, 1) + ' см²') +
+    ro('Длина', fmtNum(L / 1000, 2) + ' м') +
+    ro('Площадь поверхности', fmtNum((ductPerim(e) * L) / 1000, 2) + ' м²') +
     ro('Отводов', ductBends(e).length) +
     ventLinkInfo(e)
   );

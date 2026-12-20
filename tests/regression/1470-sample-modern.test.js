@@ -81,7 +81,10 @@ setTimeout(() => {
       [8300, 7200]
     ])
       ok(doorAt(L.list[1].id, x, y), 'floor 2: a door at ' + x + ', ' + y);
-    const knownWarn = /несущую|несущей стене|наружную стену/; // holes of ducts, cables and pipes through bearing and outer walls, doors in the bearing wall
+    // holes of ducts, cables and pipes through bearing and outer walls, doors in the bearing wall; + the sewer of the shower tray of level 2: the floor
+    // build-up of 150 mm has no height for the slope of its line and of the line it joins — the auto route lays them with the slope that is left and
+    // the checks report it (before, the line of the tray hung 91 mm under its tee unreported)
+    const knownWarn = /несущую|несущей стене|наружную стену|Уклон канализации Ø\d+ 0,0\d+ меньше минимального/;
     const lv1 = L.list[0],
       lv2 = L.list[1];
     let area = 0;

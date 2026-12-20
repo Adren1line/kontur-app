@@ -211,7 +211,7 @@ let fitMemo = { ver: -1, S: null };
  * endJob [job|null, job|null], own (the jobs the pipe draws and counts) }. A job: { kind, m (record), owner, P (the point), xf
  * (the map of the model), sleeves: [{ m, P, dir }], trims: [{ id, i, t }], cuts: [{ id, P, a, c }], rows }.
  */
-function fitSites() {
+export function fitSites() {
   if (fitMemo.S && fitMemo.ver === documentState.docVer) return fitMemo.S;
   const S_ = new Map();
   const site = id => {
@@ -927,7 +927,7 @@ function fitModelsOf(e) {
   return s ? s.jobs.map(j => j.m.id) : [];
 }
 /** Cuts a polyline (3D points) at the ends and at the cuts: returns the list of the remaining polylines. */
-function fitCutPath(pts, t0, t1, cuts) {
+export function fitCutPath(pts, t0, t1, cuts) {
   const Ls = [0];
   for (let i = 1; i < pts.length; i++) Ls.push(Ls[i - 1] + Math.hypot(...fv.sub(pts[i], pts[i - 1])));
   const L = Ls[Ls.length - 1];
@@ -1019,7 +1019,7 @@ function fitBlendEnd(pts, Q, D) {
   return [...out, ...pts.filter((p, i) => Ls[i] > W + 0.01)];
 }
 /** The swept paths of a pipe with their ends brought onto the axes of the ports of the jobs (see fitBlendEnd). */
-function fitAlignPaths(paths, jobs) {
+export function fitAlignPaths(paths, jobs) {
   const ports = jobs.flatMap(fitJobPorts);
   const ends = [];
   paths.forEach((p, k) => {
@@ -1199,7 +1199,7 @@ export function fitFixKey(e) {
 
 /* ---------- PPR pipes: elbows, tees, couplings, reducers, the threaded elbow of the models of the owner's pack ---------- */
 /** The model with the PPR parts painted in the colour col (the brass parts keep their own): the tag «PPR» of the materials in model.json. */
-function pprPaint(m, col) {
+export function pprPaint(m, col) {
   return col
     ? { ...m, parts: { ...m.parts, body: (m.parts.body || []).map(c => (c.tag === 'PPR' ? { ...c, col } : c)) } }
     : m;

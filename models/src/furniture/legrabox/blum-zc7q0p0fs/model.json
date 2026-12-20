@@ -1,0 +1,38 @@
+{
+  "id": "blum-zc7q0p0fs",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "AMBIA-LINE",
+  "art": "ZC7Q0P0FS",
+  "name": "Поперечный разделитель AMBIA-LINE регулируемый для глубокого ящика LEGRABOX (к ZC7F400RSP) ZC7Q0P0FS",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "Material-1": {
+      "tag": "Blum ZC7Q0P0FS Поперечный разделитель AMBIA-LINE регулируемый для глубокого ящика LEGRABOX (к ZC7F400RSP)",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      210.6,
+      100,
+      6.5
+    ],
+    "kind": "divider",
+    "descEn": "AMBIA-LINE adjustable cross divider for LEGRABOX deep drawer (ZC7F400RSP)",
+    "tris": 860,
+    "src": "https://3dwarehouse.sketchup.com/model/8982b83d-c8ab-49e5-b7f0-0533f66922f4 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AMBIA-LINE adjustable cross divider for LEGRABOX deep drawer (ZC7F400RSP)"
+}

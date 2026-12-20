@@ -218,6 +218,27 @@ export function pushUndo() {
   documentState.redoS = [];
   undoPrune();
 }
+/**
+ * Joins the undo steps taken after the stack had `depth` entries into one: the first of them (the state before the whole action) stays, so one
+ * Ctrl+Z takes back an action made of several operations that each take their own step (a generator followed by a conversion).
+ * @param {number} depth documentState.undoS.length before the action
+ */
+export function undoJoin(depth) {
+  if (documentState.undoS.length > depth + 1) documentState.undoS.length = depth + 1;
+}
+/**
+ * Takes back everything done after the undo stack had `depth` entries and forgets it (an action of several steps that failed midway).
+ * @param {number} depth documentState.undoS.length before the action
+ */
+export function undoBack(depth) {
+  if (documentState.undoS.length <= depth) return;
+  const redo = documentState.redoS.slice();
+  const first = documentState.undoS[depth];
+  documentState.undoS.length = depth;
+  documentState.docVer++;
+  restore(undoJSON(first), true);
+  documentState.redoS = redo;
+}
 export function undo() {
   if (!documentState.undoS.length) {
     say('Нечего отменять');

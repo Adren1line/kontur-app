@@ -10,6 +10,7 @@
  */
 import { safeImg } from '../../core/doc-sanitize.js';
 import { S, uiHooks } from '../../core/document.js';
+import { fmtNum } from '../../core/geom.js';
 import { dirty } from '../view2d/index.js';
 import { proj } from './sheet-model.js';
 
@@ -319,7 +320,7 @@ export const picOf = it => {
 };
 /** The size of the store in a readable form (МБ / КБ). */
 export const picSizeText = b =>
-  b >= 1048576 ? (b / 1048576).toFixed(1) + ' МБ' : Math.max(1, Math.round(b / 1024)) + ' КБ';
+  b >= 1048576 ? fmtNum(b / 1048576, 1) + ' МБ' : Math.max(1, Math.round(b / 1024)) + ' КБ';
 /** Reads the store through the sheets of the project: how many items use the picture. */
 function picUses(ref) {
   let n = 0;

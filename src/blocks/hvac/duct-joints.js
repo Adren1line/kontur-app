@@ -212,7 +212,7 @@ export function flexBuild(e, mb, col) {
       rs.push(over ? r + 4 : k++ % 2 ? r - rib : r);
     }
   }
-  mb.tag(`Гибкий воздуховод ø${ductW(e)}${e.ins ? ' в изоляции' : ''}`);
+  mb.tag(`Гибкий воздуховод Ø${ductW(e)}${e.ins ? ' в изоляции' : ''}`);
   mb.smooth(true);
   mb.ribbed(true);
   mb.sweep(pts, rs, col, meshState.lite ? 12 : 18);

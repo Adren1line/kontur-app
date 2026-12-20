@@ -11,7 +11,7 @@ Connection anchors of catalogue elements made in the converter (modelling: water
 | `assetPortsOf` | 28 | — | Ports of an instance in the model: [{k, n, s, d, p, z, dir, inst}] |
 | `portHooks` | 52 | э | Providers of connection ports of other element types (a block adds `() => [{ k, n, s, d, p, z, dir, inst, port }]`): the pipe command and t… (assembly 1, heating 1, hvac 1, plumbing 1) |
 | `entPorts` | 58 | э | The connection ports of one element with stable names: [{ id, k, n, s, d, p: {x, y}, z, dir, … }] (mep 2, assembly 1, shell 1) |
-| `entPortAt` | 89 | э | The port named `name` of the element with the id entId (see entPorts), or null when the element or the port is gone (assembly 1) |
+| `entPortAt` | 89 | э | The port named `name` of the element with the id entId (see entPorts), or null when the element or the port is gone (assembly 1, plumbing 1) |
 | `allInstPorts` | 94 | э | Ports of all visible instances (for the pipe snapping), then those the blocks bring through `portHooks.ext` (plumbing 1) |
 | `drawInstPorts` | 105 | э | (view2d 1) |
 
@@ -71,7 +71,7 @@ Engineering reference data: cables, breakers, laying methods, device kinds, grou
 | `docDefaults.elec` | 315 | — | → defaultElec |
 | `docDefaults.vent` | 316 | — | → defaultVent |
 
-### src/blocks/routing/floor-outlets.js (592 строк)
+### src/blocks/routing/floor-outlets.js (598 строк)
 
 Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes for 2…4 posts with any inserts (230 V sockets, RJ45, USB, TV, HDMI), pop-up so…
 
@@ -83,14 +83,14 @@ Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes
 | `foCount` | 101 | — |  |
 | `foPw` | 102 | — |  |
 | `foChecks` | 106 | — |  |
-| `foDraw` | 142 | — |  |
-| `foMesh` | 181 | — |  |
-| `foPanel` | 254 | — |  |
-| `foSpec` | 383 | — |  |
-| `foKind` | 405 | — |  |
-| `foBind` | 440 | — | Binds the per-post selects of the floor box (called from the properties binder) |
-| `flOf` | 455 | — |  |
-| `defineTools: fout` | 572 | — | Напольная розетка / лючок / вывод |
+| `foDraw` | 145 | — |  |
+| `foMesh` | 184 | — |  |
+| `foPanel` | 257 | — |  |
+| `foSpec` | 386 | — |  |
+| `foKind` | 411 | — |  |
+| `foBind` | 446 | — | Binds the per-post selects of the floor box (called from the properties binder) |
+| `flOf` | 461 | — |  |
+| `defineTools: fout` | 578 | — | Напольная розетка / лючок / вывод |
 
 ### src/blocks/routing/index.js (58 строк)
 

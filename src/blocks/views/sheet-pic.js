@@ -7,7 +7,7 @@
  * The data of the pictures live in the store of the project (pic-store.js); the item keeps the reference and the frame (fit, zoom, centre, turn).
  */
 import { uiHooks } from '../../core/document.js';
-import { fmt } from '../../core/geom.js';
+import { fmt, fmtNum } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { esc, log, progressStart } from '../uikit/index.js';
 import { V3 } from '../view3d/index.js';
@@ -612,7 +612,7 @@ export function picPanelHTML(it) {
   h += `<div class="sech" style="margin-top:6px">Кадр</div><div class="btnrow">${FIT.map(([k, n]) => `<button class="btn ${(L ? L.mode : 'fit') === k ? 'pri' : ''}" data-pic="fit:${esc(k)}">${esc(n)}</button>`).join('')}</div>`;
   if (L && L.mode !== 'fit') {
     if (L.mode === 'crop')
-      h += `<label class="fl">Масштаб картинки ×${(+it.cz || 1).toFixed(2)}<input type="range" min="1" max="8" step="0.05" value="${+it.cz || 1}" data-ip="cz" data-ipt="n"></label>`;
+      h += `<label class="fl">Масштаб картинки ×${fmtNum(+it.cz || 1, 2)}<input type="range" min="1" max="8" step="0.05" value="${+it.cz || 1}" data-ip="cz" data-ipt="n"></label>`;
     h += `<label class="fl">Сдвиг по горизонтали<input type="range" min="0" max="1" step="0.01" value="${L.u.toFixed(3)}" data-ip="cu" data-ipt="n"></label>`;
     h += `<label class="fl">Сдвиг по вертикали<input type="range" min="0" max="1" step="0.01" value="${L.v.toFixed(3)}" data-ip="cv" data-ipt="n"></label>`;
     h += `<p class="hint">Alt + перетаскивание по картинке на листе — сдвинуть в кадре.</p>`;

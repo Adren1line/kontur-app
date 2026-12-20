@@ -43,7 +43,7 @@
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `wall` | shell 19, electrical 14, plumbing 12, finishes 10, furniture 10, views 9, view2d 5, view3d 5, hvac 4, commands 3, drafting 3, network 3, agent 2, io 2, heating 1 |
+| `wall` | shell 19, electrical 14, plumbing 13, finishes 10, furniture 10, views 9, view2d 5, view3d 5, hvac 4, commands 3, drafting 3, network 3, agent 2, io 2, heating 1 |
 | `door` | drafting 9, shell 8, finishes 7, commands 6, io 5, view3d 3, hvac 2, view2d 2, agent 1, furniture 1, heating 1, model 1, network 1, views 1 |
 | `window` | drafting 9, commands 6, shell 6, heating 4, hvac 4, io 3, view2d 3, agent 2, view3d 2, finishes 1, model 1, network 1, views 1 |
 | `opening` | hvac 3, io 2, agent 1, finishes 1, network 1 |
@@ -150,32 +150,32 @@
 | `scrMinAll` | `src/blocks/building/slabs/floors.js` | electrical (2), plumbing (1) |
 | `wallsFootprint` | `src/blocks/building/slabs/floors.js` | commands (1), network (1) |
 | `zoneSurf` | `src/blocks/building/slabs/floors.js` | finishes (1) |
-| `lvEntsOf` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
+| `lvEntsOf` | `src/blocks/building/slabs/level-links.js` | hvac (1), mep (1) |
 | `lvErase` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
-| `lvFind` | `src/blocks/building/slabs/level-links.js` | hvac (1), shell (1) |
-| `lvLocalZ` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
-| `lvNeighbour` | `src/blocks/building/slabs/level-links.js` | electrical (1), hvac (1), plumbing (1) |
+| `lvFind` | `src/blocks/building/slabs/level-links.js` | hvac (1), mep (1), shell (1) |
+| `lvLocalZ` | `src/blocks/building/slabs/level-links.js` | hvac (1), mep (1) |
+| `lvNeighbour` | `src/blocks/building/slabs/level-links.js` | electrical (1), hvac (1), mep (1), plumbing (1) |
 | `lvPush` | `src/blocks/building/slabs/level-links.js` | hvac (1), shell (1) |
-| `RL_TOL` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
-| `rlinkAdd` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
+| `RL_TOL` | `src/blocks/building/slabs/level-links.js` | hvac (1), mep (1) |
+| `rlinkAdd` | `src/blocks/building/slabs/level-links.js` | hvac (1), mep (1) |
 | `rlinkAt` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
 | `rlinkAxial` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
-| `rlinkDel` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
+| `rlinkDel` | `src/blocks/building/slabs/level-links.js` | hvac (1), mep (1) |
 | `rlinkEnd` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
 | `rlinkGet` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
 | `rlinkLevels` | `src/blocks/building/slabs/level-links.js` | hvac (1), plumbing (1) |
-| `rlinkList` | `src/blocks/building/slabs/level-links.js` | hvac (1), shell (1) |
+| `rlinkList` | `src/blocks/building/slabs/level-links.js` | hvac (1), mep (1), shell (1) |
 | `rlinkPierce` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
 | `rlinkPlan` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
-| `rlinkProvider` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
+| `rlinkProvider` | `src/blocks/building/slabs/level-links.js` | hvac (1), mep (1) |
 | `addLevel` | `src/blocks/building/slabs/levels.js` | shell (1) |
 | `drawLvOverlay` | `src/blocks/building/slabs/levels.js` | view2d (1) |
 | `drawLvUnderlay` | `src/blocks/building/slabs/levels.js` | view2d (1) |
 | `initLevels` | `src/blocks/building/slabs/levels.js` | shell (1) |
 | `levelsState` | `src/blocks/building/slabs/levels.js` | samples (3), io (1) |
-| `LV` | `src/blocks/building/slabs/levels.js` | views (6), io (3), samples (3), electrical (2), hvac (2), shell (1) |
+| `LV` | `src/blocks/building/slabs/levels.js` | views (6), io (3), samples (3), electrical (2), hvac (2), mep (2), shell (1) |
 | `lvById` | `src/blocks/building/slabs/levels.js` | — |
-| `lvCur` | `src/blocks/building/slabs/levels.js` | plumbing (7), hvac (6), samples (4), electrical (3), commands (2), io (2), shell (2), views (2), heating (1), view3d (1) |
+| `lvCur` | `src/blocks/building/slabs/levels.js` | plumbing (7), hvac (6), samples (4), electrical (3), mep (3), commands (2), io (2), shell (2), views (2), heating (1), view3d (1) |
 | `lvEntById` | `src/blocks/building/slabs/levels.js` | view3d (1) |
 | `lvMark` | `src/blocks/building/slabs/levels.js` | plumbing (1) |
 | `openLevels` | `src/blocks/building/slabs/levels.js` | shell (2) |
@@ -276,7 +276,7 @@
 | `passPlanPoly` | `src/blocks/building/walls/wall-passes.js` | hvac (1) |
 | `passRing` | `src/blocks/building/walls/wall-passes.js` | hvac (1) |
 | `passSpan` | `src/blocks/building/walls/wall-passes.js` | hvac (1) |
-| `wallAxisHit` | `src/blocks/building/walls/wall-passes.js` | hvac (1), plumbing (1) |
+| `wallAxisHit` | `src/blocks/building/walls/wall-passes.js` | plumbing (2), hvac (1) |
 | `wallPassCuts` | `src/blocks/building/walls/wall-passes.js` | finishes (1), views (1) |
 | `wallPasses` | `src/blocks/building/walls/wall-passes.js` | — |
 | `wallPassGeom` | `src/blocks/building/walls/wall-passes.js` | hvac (1) |
@@ -342,7 +342,7 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 44 / 303 | ок |
+| geometry | 0 | 46 / 324 | ок |
 | kernel | 0 | 25 / 61 | ок |
 | model | 1 | 43 / 211 | ок |
 | catalog | 2 | 6 / 9 | мимо depends |
@@ -389,37 +389,37 @@
 | `src/blocks/building/checks-building.js` | 332 | Checks of the building block (docs/validation.js runs them): niches deeper than the wall, wall height and brackets, sheet joints, door leaves, openings in load… |
 | `src/blocks/building/doc-api.js` | 35 | Writes into the keys of the document S that the block `building` owns (S.wtypes, S.curWt, S.ceil, S.x.screed, S.x.wbtn), as functions: other blocks call these… |
 | `src/blocks/building/openings/curtain-walls.js` | 878 | Aluminium glazing (витражи): stick curtain walls (стоечно-ригельные: стойки, ригели, прижимная планка, декоративная крышка) and frame systems (рамные витражи,… |
-| `src/blocks/building/openings/door-drawings.js` | 2885 | Drawing set (A3) of a door, like the one of case furniture: general view with the plan section, the leaf with its filling and every milling on its edges, the f… |
+| `src/blocks/building/openings/door-drawings.js` | 2886 | Drawing set (A3) of a door, like the one of case furniture: general view with the plan section, the leaf with its filling and every milling on its edges, the f… |
 | `src/blocks/building/openings/door-hw.js` | 724 | Shaped parts of an interior door in 3D: the leaf by its style (flat, panelled, ribbed, grooved, glazed with beads and a glazing grid, aluminium edges), hinges,… |
 | `src/blocks/building/openings/door-models.js` | 389 | Manufacturer models of the hardware of an interior door (hinges, mortise locks, euro cylinders with a thumb-turn) placed by their data: which models serve the… |
 | `src/blocks/building/openings/doors.js` | 538 | Door configurator model (leaves, frames, hardware), entry doors |
 | `src/blocks/building/openings/glass-3d.js` | 581 | The 3D model of glass constructions (shower screens, glass partitions): glass with a polished edge, hinges (wall–glass, glass–glass at any angle, butt hinges o… |
-| `src/blocks/building/openings/glass-hw.js` | 676 | Glass for bathrooms (shower screens and doors) and interior glass partitions: the catalogue (glass, systems, profiles, hinges, clamps, bars, seals, thresholds,… |
+| `src/blocks/building/openings/glass-hw.js` | 681 | Glass for bathrooms (shower screens and doors) and interior glass partitions: the catalogue (glass, systems, profiles, hinges, clamps, bars, seals, thresholds,… |
 | `src/blocks/building/openings/glass-view.js` | 278 | «Чертёж стекла» — the order drawing of a glass construction: the plan of the run, every panel with its size, the holes and cut-outs with their distances from t… |
 | `src/blocks/building/openings/glass.js` | 495 | Glass constructions as one element type `glass`: shower screens and doors (use 'shower') and interior glass partitions (use 'part'), each as a frameless system… |
 | `src/blocks/building/openings/opening-panels.js` | 584 | Properties panels of doors and windows (XT.door / XT.window panel and bind) |
 | `src/blocks/building/openings/opening-place.js` | 124 | Placing a door, a window or an opening on a wall: the wall under a point, a free place beside the neighbours, and the re-hosting of an opening that is moved or… |
-| `src/blocks/building/openings/opening-xt.js` | 229 | XT.door and XT.window — the element types «door» and «window» in the registry of element types |
-| `src/blocks/building/openings/openings.js` | 716 | Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round… |
+| `src/blocks/building/openings/opening-xt.js` | 237 | XT.door and XT.window — the element types «door» and «window» in the registry of element types |
+| `src/blocks/building/openings/openings.js` | 717 | Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round… |
 | `src/blocks/building/openings/window-parts.js` | 376 | Shaped parts of a PVC window, in the local frame of the window model (s — along the wall, d — across it, + into the room, z — up; see buildWin3 in view3d/build… |
 | `src/blocks/building/openings/windows.js` | 251 | Window configurator model |
-| `src/blocks/building/slabs/ceilings.js` | 1190 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
+| `src/blocks/building/slabs/ceilings.js` | 1191 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
 | `src/blocks/building/slabs/floor-parts-ui.js` | 645 | «Конструктор пола»: what the floor zone does with its parts (floor-parts.js) — the joints between the regions (kinds by the difference of heights and coverings… |
 | `src/blocks/building/slabs/floor-parts.js` | 532 | Parts of a floor zone (floorz.parts, «Конструктор пола»): the dividing lines and closed outlines drawn inside a zone (polylines with arc segments, the same dat… |
-| `src/blocks/building/slabs/floors.js` | 1687 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
+| `src/blocks/building/slabs/floors.js` | 1688 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
 | `src/blocks/building/slabs/level-links.js` | 399 | Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or… |
-| `src/blocks/building/slabs/levels.js` | 540 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
+| `src/blocks/building/slabs/levels.js` | 542 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
 | `src/blocks/building/slabs/plan-cutters.js` | 371 | Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите |
 | `src/blocks/building/slabs/railings.js` | 337 | Railings as standalone elements (galleries, openings) and slab holes |
 | `src/blocks/building/slabs/roof.js` | 378 | Roof — a visual element (no layers, no structure): over an outline (by points or the outline of the level's walls) |
-| `src/blocks/building/slabs/second-light.js` | 260 | «Второй свет» (a double-height room) |
+| `src/blocks/building/slabs/second-light.js` | 262 | «Второй свет» (a double-height room) |
 | `src/blocks/building/slabs/slab-openings.js` | 834 | Openings in slabs (penetrations) and checks of pipes passing through slabs |
 | `src/blocks/building/slabs/slab-xt.js` | 141 | XT.slab — the element type «slab» (floor slab, ceiling slab) in the registry of element types: plan primitives, snap points, grips, mapping (move / rotate / mi… |
 | `src/blocks/building/sound-checks.js` | 43 | Checks of the soundproofing systems (sound-systems.js): sockets and switches in a soundproofed wall, pipes through it, the space of an acoustic ceiling |
 | `src/blocks/building/sound-systems.js` | 164 | Soundproofing systems of the manufacturer (task 14 of the roadmap) as DATA over the existing machinery: wall systems are templates of the wall-type constructor… |
 | `src/blocks/building/spec-building.js` | 545 | Specification sections of the building block: the walls (types, GKL / Knauf layout, masonry, finishes, rounded corners), the openings (door and window buckets,… |
-| `src/blocks/building/stairs/stairs.js` | 1935 | Stairs: geometry, solids, treads/finishes, railings on stairs, plan, checks, walls under stairs |
-| `src/blocks/building/structure/gkl-bodies.js` | 435 | Modelled GKL bodies: boxes, suspended fireplaces, niches |
+| `src/blocks/building/stairs/stairs.js` | 1950 | Stairs: geometry, solids, treads/finishes, railings on stairs, plan, checks, walls under stairs |
+| `src/blocks/building/structure/gkl-bodies.js` | 436 | Modelled GKL bodies: boxes, suspended fireplaces, niches |
 | `src/blocks/building/structure/reinforcement.js` | 1072 | Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a simple verdict |
 | `src/blocks/building/structure/revision-hatches.js` | 896 | Revision (access) hatches: frames, reach of hatches, which elements need access, hatch views and specification |
 | `src/blocks/building/structure/solid-body.js` | 828 | Universal solid bodies («Тело»): boxes, podiums, niches, fireplaces, columns casings, furniture-like built-ins |
@@ -442,7 +442,7 @@
 | `src/blocks/building/walls/walls.js` | 2137 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 56 модулей, 31357 строк.
+Итого: 56 модулей, 31394 строк.
 <!-- auto:end -->
 
 ## Инварианты

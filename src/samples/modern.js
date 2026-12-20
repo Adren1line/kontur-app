@@ -51,6 +51,7 @@ import {
   ventAlbum,
   ventLinkAuto
 } from '../blocks/hvac/index.js';
+import { rsDemo } from '../blocks/plumbing/asm-riser.js';
 import { FIXK, mfDefault, riserNodeDef, sewerGenerate, waterGenerate } from '../blocks/plumbing/index.js';
 import { DEVK, FAMS } from '../blocks/routing/index.js';
 import { addImg, addPlanVp, addSheet, addSpec, addStarterSet, addViewVp, proj } from '../blocks/views/index.js';
@@ -294,10 +295,10 @@ export function sampleModern(E) {
   };
   const riserHoles = () =>
     step('riser holes', () => {
-      for (const f of query('fix', e => e.kind === 'riserK' || e.kind === 'riserW'))
+      for (const f of query('fix', e => e.kind === 'riserW'))
         E('Отверстия и проходки', {
           type: 'shole',
-          shape: f.kind === 'riserK' ? 'round' : 'rect',
+          shape: 'rect',
           d: 200,
           w: 260,
           h: 160,
@@ -515,7 +516,11 @@ export function sampleModern(E) {
         { ...riserNodeDef('gvs', 45), dir: 'left', z: 850 }
       ];
     });
-    FX('riserK', 2750, Y - he, { y: 0 });
+    // the sewer riser: the riser assembly of POLO-KAL NG (plumbing/asm-riser.js), the axis 90 mm off the wall (the clamp POLO-CLIP DN110)
+    step('sewer riser', () => {
+      const pk = placeOnWall(P(2750, Y - he), 'wall');
+      rsDemo(E, { p: pk.p, rot: pk.rot, y: 90, num: 1, tees: [{ z: 300, dn: 110, ang: 45, dir: 'left' }] });
+    });
     riserHoles();
   };
   risers();

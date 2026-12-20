@@ -78,10 +78,10 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 17 / 52 | ок |
+| geometry | 0 | 18 / 61 | ок |
 | kernel | 0 | 32 / 72 | ок |
 | model | 1 | 32 / 229 | ок |
-| assembly | 2 | 1 / 33 | ок |
+| assembly | 2 | 1 / 34 | ок |
 | catalog | 2 | 12 / 64 | ок |
 | checks | 2 | 4 / 7 | ок |
 | commands | 2 | 24 / 76 | ок |
@@ -98,7 +98,7 @@
 | furniture | 3b | 1 / 28 | ок |
 | heating | 3b | 1 / 2 | ок |
 | hvac | 3b | 3 / 31 | ок |
-| mep | 3b | 3 / 44 | ок |
+| mep | 3b | 3 / 55 | ок |
 | plumbing | 3b | 8 / 58 | ок |
 | views | 3b | 9 / 118 | ок |
 | agent | 4 | 3 / 15 | мимо depends |
@@ -125,12 +125,12 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 1277 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 1301 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 327 | Command line: log, prompt, input parsing, history |
 | `src/ui/compact.js` | 73 | Compact mode of the interface: one button («Компактно» in the first row, then the small round button in the corner), the key F4 and the command КОМПАКТ hide ev… |
-| `src/ui/context-menu.js` | 271 | Context menu and clipboard (copy/paste/duplicate/select similar) |
+| `src/ui/context-menu.js` | 286 | Context menu and clipboard (copy/paste/duplicate/select similar) |
 | `src/ui/dialog-grid.js` | 72 | The grid of the rows «label — field» in the inner windows (docs/UI-LAYOUT.md, «Сетка диалогов») |
 | `src/ui/forms.js` | 118 | Generic property forms bound to paths in an element; notes and attached data |
 | `src/ui/help-ui.js` | 888 | The help of an element or a position (task 13): the section «Справка» in the properties of an element, the mark in a row of the specification, the viewer windo… |
@@ -146,7 +146,7 @@
 | `src/ui/motion.js` | 134 | Small movements of the frame (docs/UI-LAYOUT.md, «Движение и материал»): the caption plaque beside a button of the tool column (it replaces the system `title`… |
 | `src/ui/object-dialog.js` | 591 | Object settings dialog: form + 3D / exploded preview |
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
-| `src/ui/pointer.js` | 568 | Pointer input on the plan: pan, zoom, pinch, selection, grips |
+| `src/ui/pointer.js` | 569 | Pointer input on the plan: pan, zoom, pinch, selection, grips |
 | `src/ui/profiles-dialog.js` | 589 | Profiles dialog |
 | `src/ui/properties.js` | 828 | Properties panel of the selection |
 | `src/ui/recovery-ui.js` | 145 | Questions about the saved project: what to do after a start that did not finish (a hang while drawing the first frame), what to do when the same project is ope… |
@@ -157,7 +157,7 @@
 | `src/ui/screen-rotate.js` | 128 | Screen rotation of the 2D plan: the command ПОВОРОТЭКРАНА (angle by number, [Линия] — a wall or a line becomes horizontal, [+90], [−90], [Сброс]), the item of… |
 | `src/ui/short-labels.js` | 282 | Short labels for the interface |
 | `src/ui/side-panel.js` | 536 | Side panel: tools of the workspace, help, issues |
-| `src/ui/skins-panel.js` | 375 | «Свои модели изделий»: the list of factory parts whose graphics can be replaced by a catalogue model (slots of core/skins.js), the assignment of a model to a p… |
+| `src/ui/skins-panel.js` | 376 | «Свои модели изделий»: the list of factory parts whose graphics can be replaced by a catalogue model (slots of core/skins.js), the assignment of a model to a p… |
 | `src/ui/solid-editor.js` | 1937 | Editor of solid bodies («Тело»), modelled on SketchUp: - draw on any face (or on the floor / a wall around the body): rectangle, line (polygon), circle; - Push… |
 | `src/ui/spec-catalog.js` | 38 | Specification section «Мебель и оборудование из каталога»: the catalog instances (type inst) with article and price; docs/spec.js sorts the rows by layer and t… |
 | `src/ui/spec-colors.js` | 61 | Specification section «Цвета и покрытия (RAL Classic / NCS)»: the colours of the elements (RAL Classic and NCS for paint colours, the name for metals), summed… |
@@ -170,7 +170,7 @@
 | `src/ui/wall-types-dialog.js` | 983 | Wall types dialog |
 | `src/ui/workspaces.js` | 538 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 44 модулей, 17773 строк.
+Итого: 44 модулей, 17814 строк.
 <!-- auto:end -->
 
 ## Инварианты

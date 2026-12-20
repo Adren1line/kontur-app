@@ -1,0 +1,49 @@
+{
+  "id": "blum-zv7-1043c01",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "LEGRABOX",
+  "art": "ZV7.1043C01",
+  "name": "Передняя панель LEGRABOX для внутреннего ящика / внутреннего выдвижного элемента с поперечным рейлингом, под распил, CW 1200 мм ZV7.1043C01",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "origin": [
+    -521.6,
+    -35.7,
+    28.78
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum ZV7.1043C01 Передняя панель LEGRABOX для внутреннего ящика / внутреннего выдвижного элемента с поперечным рейлингом, под распил, CW 1200 мм",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      1043.2,
+      98.3,
+      19.4
+    ],
+    "kind": "front-piece",
+    "cw": 1200,
+    "descEn": "LEGRABOX front piece, for interior drawer and interior roll-out with cross gallery, CW=1200 mm, for cutting to size",
+    "tris": 230,
+    "src": "https://3dwarehouse.sketchup.com/model/fb0c5d3e-d57f-4d2c-9069-c46ae00ddea8 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "originFile": [
+      -521.6,
+      -35.7,
+      28.78
+    ],
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "LEGRABOX front piece, for interior drawer and interior roll-out with cross gallery, CW=1200 mm, for cutting to size"
+}

@@ -9,6 +9,7 @@
  */
 import { S, docView, phaseMode, stageById, textStyle, view, visible } from '../../core/document.js';
 import { ctx, swapCtx } from '../../core/env.js';
+import { plural } from '../../core/geom.js';
 import { NV, XT } from '../../core/xt.js';
 import { byId } from '../building/index.js';
 import { panelSvgMM } from '../electrical/index.js';
@@ -1154,9 +1155,16 @@ function drawVed(it) {
   else if (Ly.empty)
     T(it.x + 1, it.y + 1.5, 'Часть пуста: удалите её или уменьшите таблицу', 2, 'left', { col: '#a33' });
   else if (Ly.rest > 0 && sizes.length - 1 === part)
-    T(it.x + 1, it.y + 1.5, `… ещё ${Ly.rest} строк: «Продолжить…» в свойствах таблицы`, 2, 'left', {
-      col: '#a33'
-    });
+    T(
+      it.x + 1,
+      it.y + 1.5,
+      `… ещё ${Ly.rest} ${plural(Ly.rest, 'строка', 'строки', 'строк')}: «Продолжить…» в свойствах таблицы`,
+      2,
+      'left',
+      {
+        col: '#a33'
+      }
+    );
 }
 function drawSpec(it) {
   if (it.src && it.src.vid) return drawVed(it);
@@ -1180,7 +1188,7 @@ function drawSpec(it) {
       T(
         it.x + it.w / 2,
         it.y + 1.5,
-        `… ещё ${rows.length} строк — увеличьте таблицу или выберите раздел`,
+        `… ещё ${rows.length} ${plural(rows.length, 'строка', 'строки', 'строк')} — увеличьте таблицу или выберите раздел`,
         2,
         'center',
         { col: '#a33' }

@@ -39,6 +39,34 @@ export const fmt = n => {
   return (Object.is(r, -0) ? 0 : r).toString();
 };
 export const fmtMoney = n => Math.round(n).toLocaleString('ru-RU') + ' ₸';
+/**
+ * The form of a Russian noun agreeing with a number: 1, 21, 101 … → one; 2–4, 22–24 … → few; 0, 5–20, 11–14, 25 … → many;
+ * a fractional number takes few («2,5 метра»). Only the word is returned: `${n} ${plural(n, 'труба', 'трубы', 'труб')}`.
+ * @param {number} n the number
+ * @param {string} one the form for 1 («труба»)
+ * @param {string} few the form for 2 («трубы»)
+ * @param {string} many the form for 5 («труб»)
+ * @returns {string}
+ */
+export const plural = (n, one, few, many) => {
+  const a = Math.abs(n);
+  if (!Number.isInteger(a)) return few;
+  const d = a % 10,
+    h = a % 100;
+  return h >= 11 && h <= 14 ? many : d === 1 ? one : d >= 2 && d <= 4 ? few : many;
+};
+/**
+ * A number for people: fixed digits after a decimal comma («2,5»); a value that rounds to zero loses its minus.
+ * Only for texts (hints, labels, remarks) — not for input fields and data.
+ * @param {number} x the number
+ * @param {number} [digits=1] digits after the comma, as toFixed
+ * @returns {string}
+ */
+export const fmtNum = (x, digits = 1) => {
+  let s = Number(x).toFixed(digits);
+  if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+  return s.replace('.', ',');
+};
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export function segPt(a, b, p) {
   const d = sub(b, a),

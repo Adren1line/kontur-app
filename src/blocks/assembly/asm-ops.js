@@ -287,7 +287,8 @@ function asmLine0(sys, c, A, B, d, o) {
  * The length of a piece of a pipe: sets the length len (mm) of the part id — the stock length of the series is taken for it (the shortest that is not shorter)
  * and the piece is a cut of it. The end o.anchor ('a' by default) stays, the other end moves, and everything that hangs on it moves with it (the chain is not
  * torn). o.to — a port { part, port }: the length is taken so that the moving end reaches it («до порта»), and the two are linked when they meet.
- * Returns { ok, len, msgs }.
+ * A locked piece or a locked part in the moving tail (`part.lock`) refuses the change with the reason (which end to keep is chosen by the caller:
+ * the MEP mode — mepmLenKeep). Returns { ok, len, msgs }.
  */
 export function asmSetLen(sys, c, id, len, o = {}) {
   return asmSafe(c, () => asmSetLen0(sys, c, id, len, o));
@@ -322,6 +323,13 @@ function asmSetLen0(sys, c, id, len, o) {
   // the tail on the moving end: it moves with the end unless it comes back to the part by a loop
   const tail = asmTail(c, { part: id, port: go });
   const loop = asmLoops(kit, c, id, go, tail);
+  // a locked part (`part.lock`) is moved by no operation: the change of the length that would move it is refused
+  if (pt.lock) return fail('Труба закреплена: длину не изменить');
+  const held = loop ? null : tail.map(t => asmPart(c, t)).find(p => p && p.lock);
+  if (held)
+    return fail(
+      `За концом ${go} закреплённая деталь «${kit.name ? kit.name(c, held) : held.k}»: её не сдвинуть — держите другой конец`
+    );
   Object.assign(pt.prm, spec.prm, { len });
   const q1 = kit.ports(pt);
   const K1 = q1.find(q => q.id === keep);
@@ -416,10 +424,12 @@ function asmBranch0(sys, c, id, t, tee, o) {
   return { ok: true, tee: T, piece: N, msgs };
 }
 /**
- * The replacement of a part within its family: the part id becomes the part repl ({ kind, prm }: an elbow 45° instead of 30°, a tee of another angle) in the
- * same place — the port o.anchor (the first joined one by default) stays where it was, and what hangs on the other ports moves with them, so the chain is
- * not torn. A link is cut (with a message) only where the new part has no such port or the rule of the joint forbids it; where the rule names a transition part
- * (via.part) the part is put between.
+ * The replacement of a part within its family: the part id becomes the part repl ({ kind, prm }: an elbow 45° instead of 30°, a tee of another angle, the
+ * same fitting of another DN) in the same place — the port o.anchor (the first joined one by default) stays where it was, and what hangs on the other
+ * ports moves with them, so the chain is not torn. Where the rule of a joint names a transition part (via.part: a reducer between two DN, a coupling
+ * between two plain ends) the part is put between (o.via: false — not put); at the anchor the neighbour stays and the new part moves off by the
+ * transition. A link is cut (with a message) where the new part has no such port or the rule of the joint forbids it; with o.keep such a replacement
+ * is refused instead — nothing changes and msgs give the reason.
  * Returns { ok, part, msgs }.
  */
 export function asmSwap(sys, c, id, repl, o = {}) {
@@ -436,53 +446,82 @@ function asmSwap0(sys, c, id, repl, o) {
   const anchor = o.anchor || (joined[0] || oldPorts[0] || {}).id;
   const N = kit.make(repl.kind, { sys: old.prm.sys, p: old.p, r: old.r, prm: repl.prm });
   N.id = old.id;
-  const newIds = new Set(kit.ports(N).map(q => q.id));
-  // the links of the ports the new part does not have are cut
-  for (const q of joined)
-    if (!newIds.has(q.id)) {
-      asmDisconnect(c, { part: id, port: q.id });
-      msgs.push(`У новой детали нет порта «${q.id}»: связь разорвана`);
-    }
-  c.parts[c.parts.indexOf(old)] = N;
-  // the anchor port back to its place and direction
-  const A0 = oldPorts.find(q => q.id === anchor);
-  if (A0 && newIds.has(anchor)) asmPlace(kit, N, anchor, A0.p, A0.d);
-  // the tails of the other ports follow their ports
+  const newPorts = kit.ports(N);
+  const newIds = new Set(newPorts.map(q => q.id));
+  const nameOf = v => (v ? [v.art, v.name].filter(Boolean).join(' ') : '');
+  // every joint of the old part is judged for the new one before anything moves: what joins it, what hangs on it, the verdict of the rule
+  const recs = [],
+    why = [];
   for (const q of joined) {
-    if (q.id === anchor || !newIds.has(q.id)) continue;
-    const ref = { part: id, port: q.id },
-      mate = asmMate(c, ref);
-    if (!mate) continue;
-    const nq = asmPortAt(kit, c, ref),
-      mq = asmPortAt(kit, c, mate);
-    const j = asmJointOf(nq, mq);
-    const tail = asmTail(c, ref),
-      loop = asmLoops(kit, c, id, q.id, tail);
-    asmDisconnect(c, ref);
-    if (j.st === 'bad' || (j.st === 'via' && !(j.via && j.via.part && o.via !== false))) {
-      msgs.push(
-        j.st === 'via'
-          ? `Нужен переход: ${j.via ? [j.via.art, j.via.name].filter(Boolean).join(' ') : ''}`.trim()
-          : `Соединение разорвано: ${j.why || 'детали не подходят'}`
-      );
+    const ref = { part: id, port: q.id };
+    if (!newIds.has(q.id)) {
+      why.push(`у новой детали нет порта «${q.id}»`);
+      recs.push({ q, ref, gone: true });
       continue;
     }
-    let target = ref;
-    if (j.st === 'via') {
+    const mate = asmMate(c, ref);
+    if (!mate) continue;
+    const tail = asmTail(c, ref),
+      loop = asmLoops(kit, c, id, q.id, tail);
+    const j = asmJointOf(
+      newPorts.find(x => x.id === q.id),
+      asmPortAt(kit, c, mate)
+    );
+    const via = j.st === 'via' && j.via && j.via.part && o.via !== false ? j.via.part : null;
+    const cut = j.st === 'bad' || (j.st === 'via' && !via);
+    if (cut) why.push(j.st === 'via' ? `нужен переход: ${nameOf(j.via)}`.trim() : j.why || 'детали не подходят');
+    recs.push({ q, ref, mate, tail, loop, j, via, cut });
+  }
+  if (o.keep && why.length) return { ok: false, part: null, msgs: [`Замена не выполнена: ${why.join('; ')}`] };
+  for (const r of recs) {
+    asmDisconnect(c, r.ref);
+    if (r.gone) msgs.push(`У новой детали нет порта «${r.q.id}»: связь разорвана`);
+    else if (r.cut)
+      msgs.push(
+        r.j.st === 'via'
+          ? `Нужен переход: ${nameOf(r.j.via)}`.trim()
+          : `Соединение разорвано: ${r.j.why || 'детали не подходят'}`
+      );
+  }
+  c.parts[c.parts.indexOf(old)] = N;
+  // the anchor port back to its place and direction; through a transition part the neighbour stays and the new part stands off by the transition
+  const A0 = oldPorts.find(q => q.id === anchor);
+  if (A0 && newIds.has(anchor)) asmPlace(kit, N, anchor, A0.p, A0.d);
+  const ra = recs.find(r => r.q.id === anchor && !r.gone && !r.cut);
+  if (ra) {
+    let target = ra.mate;
+    if (ra.via) {
+      const V = asmInsertPort(kit, c, ra.via.kind, ra.mate, ra.via.b || 'b', ra.via.prm);
+      if (V) {
+        target = { part: V.id, port: ra.via.a || 'a' };
+        msgs.push(`Поставлен переход: ${nameOf(ra.j.via)}`);
+      } else {
+        target = null;
+        msgs.push('Переход не встал: связь разорвана');
+      }
+    }
+    if (target) msgs.push(...asmConnect(kit, c, { part: id, port: anchor }, target, []).msgs);
+  }
+  // the tails of the other ports follow their ports
+  for (const r of recs) {
+    if (r.gone || r.cut || r.q.id === anchor) continue;
+    let target = r.ref;
+    if (r.via) {
       // the transition part of the rule between the new part and the tail
-      const vp = j.via.part;
-      const V = asmInsertPort(kit, c, vp.kind, ref, vp.a || 'a', vp.prm);
+      const V = asmInsertPort(kit, c, r.via.kind, r.ref, r.via.a || 'a', r.via.prm);
       if (!V) {
         msgs.push('Переход не встал: связь разорвана');
         continue;
       }
-      target = { part: V.id, port: vp.b || 'b' };
-      msgs.push(`Поставлен переход: ${[j.via.art, j.via.name].filter(Boolean).join(' ')}`);
+      target = { part: V.id, port: r.via.b || 'b' };
+      msgs.push(`Поставлен переход: ${nameOf(r.j.via)}`);
     }
     // a tail that comes back to the part by a loop stays (its links are checked below)
-    const carry = loop ? [] : tail.filter(x => x !== mate.part);
-    msgs.push(...asmConnect(kit, c, mate, target, carry).msgs);
+    const carry = r.loop ? [] : r.tail.filter(x => x !== r.mate.part);
+    msgs.push(...asmConnect(kit, c, r.mate, target, carry).msgs);
   }
   msgs.push(...asmFixLinks(kit, c));
+  if (o.keep && recs.some(r => !r.gone && !r.cut && !asmLinkOf(c, r.mate)))
+    return { ok: false, part: null, msgs: ['Замена не выполнена: цепочка не сошлась с новой деталью', ...msgs] };
   return { ok: true, part: N, msgs };
 }

@@ -5,7 +5,7 @@
  */
 import { S, documentState, ensureLayer, layerOf } from '../../../core/document.js';
 import { $, C, cin, ctx } from '../../../core/env.js';
-import { P, fmt } from '../../../core/geom.js';
+import { P, fmt, plural } from '../../../core/geom.js';
 import { afterRestore, changed, pushUndo } from '../../../core/history.js';
 import { entsPush, entsSet, newId, selAssign, selClear, selSet } from '../../../core/model-api.js';
 import { saveUI, themeState } from '../../../ui/theme.js';
@@ -164,7 +164,9 @@ export function addLevel(o = {}) {
         layer: ensureLayer('Перекрытия')
       });
   }
-  log(`Добавлен ${lv.n}: отметка ${lvMark(lv.z)}${arr.length ? `, скопировано ${arr.length} объектов` : ''}`);
+  log(
+    `Добавлен ${lv.n}: отметка ${lvMark(lv.z)}${arr.length ? `, скопировано ${arr.length} ${plural(arr.length, 'объект', 'объекта', 'объектов')}` : ''}`
+  );
   return lv;
 }
 function delLevel(id) {

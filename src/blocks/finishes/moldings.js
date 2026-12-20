@@ -10,7 +10,7 @@
 import { migrate } from '../../app/migrate.js';
 import { S, documentState, ensureLayer, view } from '../../core/document.js';
 import { TFONT, ctx } from '../../core/env.js';
-import { P, add, ang, dot, fmt, mul, sub } from '../../core/geom.js';
+import { P, add, ang, dot, fmt, fmtNum, mul, plural, sub } from '../../core/geom.js';
 import { addEnt } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { prism3 } from '../../core/solids.js';
@@ -586,7 +586,7 @@ function mlCaption(e, M, pr, dep, s0, s1) {
   if (an < -Math.PI / 2) an += Math.PI;
   const L = mlLayout(e);
   return {
-    t: `Молдинги: ${mlFrames(L)} рамок${L.some(x => x.rail) ? (e.mode === 'custom' ? ` + ${L.filter(x => x.rail).length} лин.` : ' + поясок') : ''} · ${pr.name}`,
+    t: `Молдинги: ${mlFrames(L)} ${plural(mlFrames(L), 'рамка', 'рамки', 'рамок')}${L.some(x => x.rail) ? (e.mode === 'custom' ? ` + ${L.filter(x => x.rail).length} лин.` : ' + поясок') : ''} · ${pr.name}`,
     s: w2s(mlAt(M, (s0 + s1) / 2, Math.max(40, dep + 40), 1000)),
     an,
     font: `10px ${TFONT}`
@@ -742,7 +742,7 @@ XT.molding = {
             'Итого',
             (() => {
               const L = mlLayout(e);
-              return `${mlFrames(L)} рамок${L.some(x => x.decor) ? ` · декор ${L.filter(x => x.decor).length} шт` : ''} · ${(L.reduce((a, x) => a + x.len, 0) / 1000).toFixed(2)} м`;
+              return `${mlFrames(L)} ${plural(mlFrames(L), 'рамка', 'рамки', 'рамок')}${L.some(x => x.decor) ? ` · декор ${L.filter(x => x.decor).length} шт` : ''} · ${fmtNum(L.reduce((a, x) => a + x.len, 0) / 1000, 2)} м`;
             })(),
             'r'
           ]
@@ -791,7 +791,7 @@ XT.molding = {
         put(
           S_,
           'mlb' + pr.id + (fx ? 'f' : ''),
-          { name: `${pr.name}${fx} — планок по ${fmt(pr.len)} мм (запас 8%)`, u: 'шт' },
+          { name: `${pr.name}${fx} — планок по ${fmt(pr.len)} мм (запас 8 %)`, u: 'шт' },
           r => {
             r.L = (r.L || 0) + len;
             r.q = Math.ceil((r.L * 1.08) / pr.len);
@@ -941,7 +941,7 @@ function mkMolding() {
       }
       const L = mlLayout(e);
       log(
-        `Молдинги: ${L.filter(x => x.frame).length} рамок, ${(L.reduce((a, x) => a + x.len, 0) / 1000).toFixed(1)} м — размеры и сечение в свойствах`
+        `Молдинги: ${L.filter(x => x.frame).length} ${plural(L.filter(x => x.frame).length, 'рамка', 'рамки', 'рамок')}, ${fmtNum(L.reduce((a, x) => a + x.len, 0) / 1000, 1)} м — размеры и сечение в свойствах`
       );
     },
     onEnter() {

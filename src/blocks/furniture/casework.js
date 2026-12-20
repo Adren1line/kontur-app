@@ -14,7 +14,7 @@
  */
 import { S, ensureLayer, view, visible } from '../../core/document.js';
 import { C, ctx } from '../../core/env.js';
-import { P, add, dist, inPoly, mul, nrm, segPt, sub } from '../../core/geom.js';
+import { P, add, dist, fmtNum, inPoly, mul, nrm, segPt, sub } from '../../core/geom.js';
 import { addEnt, changed } from '../../core/history.js';
 import { MB, roundPath } from '../../core/mesh.js';
 import { query, queryAny } from '../../core/query.js';
@@ -1456,7 +1456,7 @@ export function cwChecks(e, G = cwGeom(e)) {
       if (kg > 22)
         W(
           'warn',
-          `С${S_.gi}: фасад ${kg.toFixed(1)} кг — проверьте нагрузку на петли по таблице Blum (${cwHinges(f)} шт).`
+          `С${S_.gi}: фасад ${fmtNum(kg, 1)} кг — проверьте нагрузку на петли по таблице Blum (${cwHinges(f)} шт).`
         );
       // opening next to a wall: the hinge side needs room for the door thickness (and for inner drawers > 90°)
       const R = f.R;

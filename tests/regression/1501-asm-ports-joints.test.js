@@ -40,7 +40,17 @@ setTimeout(() => {
     const red = pkFind('reducer', mt => mt.dn.a === 110 && mt.dn.b === 50);
     ok(j.st === 'via' && j.via.art === red.art && /DN110/.test(j.why) && /DN50/.test(j.why), 'another DN: through the reducer of the series, with its article: ' + JSON.stringify(j.via));
     j = asmJointOf(port('sock', 110), port('spig', 40));
-    ok(j.st === 'bad' && /перехода в серии нет/.test(j.why), 'no reducer for the pair: ' + j.why);
+    ok(j.st === 'bad' && /перехода DN110×DN40 в серии нет/.test(j.why), 'no reducer for the pair: ' + j.why);
+    // the verdict names the part an operation puts between by itself: the plain end `a` of the reducer stands in the socket, its socket `b` takes the pipe
+    j = asmJointOf(port('sock', 110), port('spig', 50));
+    ok(j.via.part.prm.rec === red.id && j.via.part.a === 'a' && j.via.part.b === 'b', 'the reducer as a part: ' + JSON.stringify(j.via.part));
+    j = asmJointOf(port('spig', 50), port('sock', 110));
+    ok(j.st === 'via' && j.via.part.a === 'b' && j.via.part.b === 'a', 'for the other order of the pair its ports are swapped');
+    // a larger plain end does not go into a smaller socket: the reducers of the series do not narrow the line along the flow
+    j = asmJointOf(port('sock', 50), port('spig', 110));
+    ok(j.st === 'bad' && /не входит в раструб DN50/.test(j.why) && /сужение/.test(j.why), 'no narrowing: ' + j.why);
+    j = asmJointOf(port('sock', 110), port('spig', 90));
+    ok(j.st === 'via' && /PKRK/.test(j.via.name), 'DN110 × DN90: the short reducer: ' + j.via.name);
     j = asmJointOf(port('spig', 50), port('spig', 50));
     const cp = pkFind('coupling', mt => mt.dn.a === 50);
     ok(j.st === 'via' && j.via.art === cp.art && j.via.part.kind === 'lib' && j.via.part.prm.rec === cp.id, 'two plain ends: through the coupling: ' + JSON.stringify(j.via));

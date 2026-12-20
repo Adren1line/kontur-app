@@ -10,7 +10,7 @@
  */
 import { S, ensureLayer, ovDraw, uiHooks, view } from '../../../core/document.js';
 import { C, ctx } from '../../../core/env.js';
-import { dist, segPt } from '../../../core/geom.js';
+import { dist, fmtNum, segPt } from '../../../core/geom.js';
 import { addEnt } from '../../../core/history.js';
 import { TN, XT } from '../../../core/xt.js';
 import { defineTools, kw } from '../../commands/index.js';
@@ -233,7 +233,7 @@ function glassPanelHtml(e) {
         : [])
     );
   }
-  const st = `<dt></dt><dd class="hint">Панелей ${R.panels.length}, стекло ${R.area.toFixed(2)} м² · ${R.mass.toFixed(0)} кг (${glassKgM2(c.t)} кг/м²) · кромка ${R.edges.toFixed(1)} м</dd>`;
+  const st = `<dt></dt><dd class="hint">Панелей ${R.panels.length}, стекло ${fmtNum(R.area, 2)} м² · ${R.mass.toFixed(0)} кг (${glassKgM2(c.t)} кг/м²) · кромка ${fmtNum(R.edges, 1)} м</dd>`;
   const loads = R.loads.map(([a, b]) => cR(a, b)).join('');
   const iss = R.issues
     .filter(([l]) => l !== 'info')

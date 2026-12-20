@@ -22,6 +22,8 @@
     "src/blocks/plumbing/asm-sewer-mep.js",
     "src/blocks/plumbing/asm-sewer-sim.js",
     "src/blocks/plumbing/asm-sewer.js",
+    "src/blocks/plumbing/asm-water-mep.js",
+    "src/blocks/plumbing/asm-water.js",
     "src/blocks/plumbing/baths.js",
     "src/blocks/plumbing/checks-plumbing.js",
     "src/blocks/plumbing/clamp-fix.js",

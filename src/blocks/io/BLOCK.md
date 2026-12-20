@@ -66,7 +66,7 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 7 / 37 | ок |
+| geometry | 0 | 9 / 41 | ок |
 | kernel | 0 | 6 / 12 | ок |
 | model | 1 | 10 / 54 | ок |
 | catalog | 2 | 6 / 17 | мимо depends |
@@ -103,7 +103,7 @@
 |---|---|---|
 | `src/blocks/io/asset-intake.js` | 56 | Models and attached files that come with a project file (.kontur, .json): they are checked (assetSanitize) and become models of the project only — not the cata… |
 | `src/blocks/io/cad-doc.js` | 376 | Neutral CAD document — the exchange model between Контур and DXF/DWG |
-| `src/blocks/io/cad-export.js` | 970 | Export to DWG (AutoCAD 2000) and DXF: the plan of a level or of all levels, the sheets, the furniture drawings, the drilling of the parts for CNC machines, the… |
+| `src/blocks/io/cad-export.js` | 971 | Export to DWG (AutoCAD 2000) and DXF: the plan of a level or of all levels, the sheets, the furniture drawings, the drilling of the parts for CNC machines, the… |
 | `src/blocks/io/cad-graph.js` | 123 | Object graph of a drawing database built from a neutral CAD document (io/cad-doc.js): every table, record, dictionary, layout and entity gets a handle and an o… |
 | `src/blocks/io/cad-import.js` | 756 | Import of DWG and DXF drawings onto the plan |
 | `src/blocks/io/cad-record.js` | 678 | A stand-in for CanvasRenderingContext2D that records vector geometry into a CAD document |
@@ -120,12 +120,12 @@
 | `src/blocks/io/import.js` | 329 | Import dialog and file reading (IFC, glTF/GLB, OBJ) |
 | `src/blocks/io/index.js` | 10 | Публичный API блока io; генерируется tools/imports.js — не править вручную |
 | `src/blocks/io/inflate-limit.js` | 39 | Decompression with a limit (SEC-15): a file that unpacks into more than the limit or more than it declares is refused while it is being read, before the memory… |
-| `src/blocks/io/kontur-format.js` | 416 | Native .kontur file: chunked binary container with optional deflate |
-| `src/blocks/io/library.js` | 185 | The library as a whole: one file with every element of the catalogue (with models, anchors and parameters) — saved, loaded (added to the catalogue or replacing… |
+| `src/blocks/io/kontur-format.js` | 417 | Native .kontur file: chunked binary container with optional deflate |
+| `src/blocks/io/library.js` | 188 | The library as a whole: one file with every element of the catalogue (with models, anchors and parameters) — saved, loaded (added to the catalogue or replacing… |
 | `src/blocks/io/save-contents.js` | 94 | What goes into a project file beyond what is seen on the plan (SEC-13): before «Сохранить проект…» and «Экспорт проекта в JSON…» a window lists it — AR notes w… |
 | `src/blocks/io/svg-cad.js` | 546 | SVG drawings (furniture sheets, drilling maps, cutting maps — all drawn in sheet millimetres) → CAD document |
 
-Итого: 23 модулей, 10471 строк.
+Итого: 23 модулей, 10476 строк.
 <!-- auto:end -->
 
 ## Инварианты

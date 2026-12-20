@@ -12,7 +12,7 @@
  */
 import { S, ensureLayer, ovDraw, view } from '../../core/document.js';
 import { C, TAU, ctx } from '../../core/env.js';
-import { P, add, dist, fmt, mid, mul, nrm, segPt, segSeg, sub } from '../../core/geom.js';
+import { P, add, dist, fmt, fmtNum, mid, mul, nrm, plural, segPt, segSeg, sub } from '../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../core/history.js';
 import { MB, roundPath } from '../../core/mesh.js';
 import { query } from '../../core/query.js';
@@ -194,7 +194,7 @@ function aclChecks(e) {
       L = aclLen(e) / 1000,
       max = cap >= 5 ? 30 : 15,
       hmax = cap >= 5 ? 15 : 10;
-    if (L > max) out.push(['bad', `Длина ${L.toFixed(1)} м больше допустимой ${max} м для ${cap} кВт.`]);
+    if (L > max) out.push(['bad', `Длина ${fmtNum(L, 1)} м больше допустимой ${max} м для ${cap} кВт.`]);
     if (L < 3) out.push(['warn', 'Трасса короче 3 м — шум и плохая работа компрессора; сделайте петлю до 3 м.']);
     if (L > 5)
       out.push([
@@ -202,17 +202,21 @@ function aclChecks(e) {
         `Дозаправка хладагентом ≈ ${Math.round((L - 5) * (cap >= 5 ? 30 : 20))} г (сверх 5 м заводской заправки).`
       ]);
     const H = Math.max(...zs) - Math.min(...zs);
-    if (H > hmax * 1000) out.push(['bad', `Перепад высот ${(H / 1000).toFixed(1)} м больше допустимых ${hmax} м.`]);
+    if (H > hmax * 1000) out.push(['bad', `Перепад высот ${fmtNum(H / 1000, 1)} м больше допустимых ${hmax} м.`]);
     if (ac && ac.out) {
       const rise = zs[zs.length - 1] - zs[0];
       if (rise > 5000)
         out.push([
           'warn',
-          `Наружный блок выше внутреннего на ${(rise / 1000).toFixed(1)} м — маслоподъёмная петля на газовой трубе каждые 5 м (${Math.floor(rise / 5000)} шт).`
+          `Наружный блок выше внутреннего на ${fmtNum(rise / 1000, 1)} м — маслоподъёмная петля на газовой трубе каждые 5 м (${Math.floor(rise / 5000)} шт).`
         ]);
     }
     const b = bends(e);
-    if (b > 10) out.push(['warn', `${b} поворотов — много: потери давления; радиус гиба меди ≥ 3,5 D.`]);
+    if (b > 10)
+      out.push([
+        'warn',
+        `${b} ${plural(b, 'поворот', 'поворота', 'поворотов')} — много: потери давления; радиус гиба меди ≥ 3,5 D.`
+      ]);
   }
   const wc = wallsCrossed(e);
   if (wc) out.push(['info', `Проход через стены: ${wc} — гильзы в спецификации.`]);

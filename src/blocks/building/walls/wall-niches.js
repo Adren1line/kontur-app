@@ -14,7 +14,7 @@
  */
 import { S, view } from '../../../core/document.js';
 import { ctx } from '../../../core/env.js';
-import { add, clamp, dot, fmt, mul, sub } from '../../../core/geom.js';
+import { add, clamp, dot, fmt, fmtNum, mul, sub } from '../../../core/geom.js';
 import { changed, pushUndo } from '../../../core/history.js';
 import { MB } from '../../../core/mesh.js';
 import { entsPush, newId } from '../../../core/model-api.js';
@@ -333,7 +333,7 @@ XT.wniche = {
       ]) +
       cR(
         'Площадь внутри',
-        `${(A.all / 1e6).toFixed(2)} м² (дно ${(A.back / 1e6).toFixed(2)}, откосы ${(A.rev / 1e6).toFixed(2)})`
+        `${fmtNum(A.all / 1e6, 2)} м² (дно ${fmtNum(A.back / 1e6, 2)}, откосы ${fmtNum(A.rev / 1e6, 2)})`
       ) +
       cR('Каркас', framed ? 'обрамление ниши — в каркасе стены (стойки, перемычки ПН)' : 'вырез в кладке') +
       warn +

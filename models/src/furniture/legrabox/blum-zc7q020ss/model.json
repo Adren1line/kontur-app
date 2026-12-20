@@ -1,0 +1,38 @@
+{
+  "id": "blum-zc7q020ss",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "AMBIA-LINE",
+  "art": "ZC7Q020SS",
+  "name": "Поперечный разделитель AMBIA-LINE широкий для ящика LEGRABOX ZC7Q020SS",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "Material-2": {
+      "tag": "Blum ZC7Q020SS Поперечный разделитель AMBIA-LINE широкий для ящика LEGRABOX",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      192.7,
+      45,
+      6.5
+    ],
+    "kind": "divider",
+    "descEn": "AMBIA-LINE wide cross divider for LEGRABOX drawer",
+    "tris": 1164,
+    "src": "https://3dwarehouse.sketchup.com/model/521d329c-8c29-495b-956a-4fdf3def4829 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AMBIA-LINE wide cross divider for LEGRABOX drawer"
+}

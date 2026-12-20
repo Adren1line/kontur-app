@@ -45,9 +45,10 @@ const ASM_JOINTS = [];
 /**
  * Registers a rule of the joint of the port kinds a and b (conn of asmPort; the order of the pair does not matter; the same pair of the same medium
  * replaces the earlier rule). med — the rule holds only between two ports of this medium ('k' — sewer); without it the rule is common.
- * @param {{a:string,b:string,med?:string,n?:string,test:(pa:object,pb:object)=>({st:'ok'|'via'|'bad',why?:string,via?:{art:string,name:string,id?:string},seat?:number})}} rule
- *   test gets the ports in the order (a, b) of the rule; why — the reason («Не совпадает резьба»), via — the transition part that makes the joint possible,
- *   seat — how deep the port b goes into the port a, mm.
+ * @param {{a:string,b:string,med?:string,n?:string,test:(pa:object,pb:object)=>({st:'ok'|'via'|'bad',why?:string,via?:{art:string,name:string,id?:string,part?:{kind:string,prm:object,a?:string,b?:string}},seat?:number})}} rule
+ *   test gets the ports in the order (a, b) of the rule; why — the reason («Не совпадает резьба»), via — the transition part that makes the joint possible
+ *   (via.part — the part an operation may put between by itself: its port `a` joins the port a of the rule, its port `b` the port b; asmJointOf gives it
+ *   for the order of its own arguments), seat — how deep the port b goes into the port a, mm.
  */
 export function asmJoint(rule) {
   const same = r =>
@@ -67,7 +68,11 @@ export function asmJointOf(qa, qb) {
   const med = pa.med === pb.med ? pa.med : null;
   const r = ASM_JOINTS.find(x => pair(x) && x.med && x.med === med) || ASM_JOINTS.find(x => pair(x) && !x.med);
   if (!r) return { st: 'free', rule: null };
-  const res = r.a === pa.conn && r.b === pb.conn ? r.test(pa, pb) : r.test(pb, pa);
+  const fwd = r.a === pa.conn && r.b === pb.conn;
+  const res = fwd ? r.test(pa, pb) : r.test(pb, pa);
+  // the transition part of the verdict is given for the order (qa, qb) of this call: its port `a` joins qa, its port `b` joins qb
+  if (!fwd && res.via && res.via.part)
+    res.via = { ...res.via, part: { ...res.via.part, a: res.via.part.b || 'b', b: res.via.part.a || 'a' } };
   return { seat: 0, ...res, rule: r };
 }
 /** The registered joint rules as [{ a, b, n }] (for the help and the tests). */

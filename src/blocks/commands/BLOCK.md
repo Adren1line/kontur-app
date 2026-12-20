@@ -42,7 +42,7 @@
 | `mkGrip` | `src/blocks/commands/commands.js` | shell (1) |
 | `mkInsert` | `src/blocks/commands/commands.js` | shell (2), io (1) |
 | `mkWall` | `src/blocks/commands/commands.js` | io (1), view3d (1) |
-| `placeOnWall` | `src/blocks/commands/commands.js` | hvac (4), samples (4), furniture (3), plumbing (2), agent (1), electrical (1), heating (1), shell (1) |
+| `placeOnWall` | `src/blocks/commands/commands.js` | hvac (4), samples (4), furniture (3), plumbing (2), agent (1), electrical (1), heating (1), mep (1), shell (1) |
 | `resolveCmd` | `src/blocks/commands/commands.js` | shell (2) |
 | `selEnts` | `src/blocks/commands/commands.js` | shell (8), drafting (5), plumbing (4), view2d (1), view3d (1) |
 | `startCmd` | `src/blocks/commands/commands.js` | shell (11), drafting (4), building (2), finishes (2), views (2), electrical (1), hvac (1), io (1), network (1), plumbing (1) |
@@ -103,11 +103,11 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/commands/commands.js` | 2242 | Command engine: the command table CMDS of the core tools, command start/finish, point input, core commands (line, rect, wall, device, wire, duct, opening, slab… |
-| `src/blocks/commands/element-commands.js` | 1592 | Commands that create BIM elements: ceilings, columns, beams, GKL bodies, reinforcement, loads, pipes, fixtures, trims, notes, sections, nodes; 3D picking helpe… |
+| `src/blocks/commands/element-commands.js` | 1590 | Commands that create BIM elements: ceilings, columns, beams, GKL bodies, reinforcement, loads, pipes, fixtures, trims, notes, sections, nodes; 3D picking helpe… |
 | `src/blocks/commands/index.js` | 27 | Публичный API блока commands; генерируется tools/imports.js — не править вручную |
 | `src/blocks/commands/tools.js` | 34 | Tool catalog API: defineTools() registers command, icon, tooltip, help and flyout of a tool in one place |
 
-Итого: 4 модулей, 3895 строк.
+Итого: 4 модулей, 3893 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -39,37 +39,37 @@ Neutral CAD document — the exchange model between Контур and DXF/DWG
 | `un1251` | 356 | в | Decodes Windows-1251 bytes |
 | `cadSym` | 372 | в | Ø/°/± in AutoCAD notation for TEXT |
 
-### src/blocks/io/cad-export.js (970 строк)
+### src/blocks/io/cad-export.js (971 строк)
 
 Export to DWG (AutoCAD 2000) and DXF: the plan of a level or of all levels, the sheets, the furniture drawings, the drilling of the parts for CNC machines, the…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `planBox` | 42 | — | Bounding box of the visible plan entities of the current level |
-| `recordInto` | 70 | — | Runs `draw` with the shared 2D context replaced by a recorder into `cad` |
-| `entLayer` | 106 | — |  |
-| `projLayers` | 113 | — | Layers of the project into a CAD document (paper colours: the ink the plan is printed with) |
-| `planCad` | 118 | — | The plan of the current level → CAD document (world mm) |
-| `levelsCad` | 134 | — | All levels side by side (layers prefixed with the level name) |
-| `sheetsCad` | 161 | — | Sheets of the project → CAD document in paper mm, side by side |
-| `furnLayer` | 200 | — | Layer of an SVG element of a furniture sheet: holes by their kind, texts, the rest |
-| `furnCad` | 211 | э | Furniture drawings (all sheets, or one) → CAD document in sheet mm (furniture 1) |
-| `cadDim` | 234 | — | A linear dimension: extension lines, dimension line with 45° ticks, the value above it |
-| `T11` | 274 | — |  |
-| `furnCad11` | 279 | э | Furniture drawings in real size (1:1, mm) for work in CAD: module fronts, every part with its edging, holes and sizes, and the cutting maps… (furniture 1) |
-| `DR_LAYER` | 607 | — |  |
-| `cncCad` | 617 | — | Drilling of the parts for CNC: every part with holes as a contour L × W from (0,0), the holes of face A as circles (layer DRILL_A_D<Ø>_Z<de… |
-| `model3dCad` | 680 | — | 3D model (all levels at their elevations) → 3D faces, layers of the project, colours of the materials |
-| `trisToFaces` | 709 | — | Triangles (xyz × 3 each) → 3DFACE corner lists: two neighbouring coplanar triangles sharing an edge (a quad of the mesh builder) become one… |
-| `cadBlob` | 753 | — | CAD document → Blob of the format ('dwg' \| 'dxf') |
-| `safeName` | 757 | — |  |
-| `saveCad` | 762 | э | (furniture 1) |
-| `zipStore` | 767 | э | ZIP (stored, UTF-8 names) of [name, Uint8Array] pairs (furniture 1) |
-| `cadBytes` | 858 | — |  |
-| `saveCnc` | 860 | э | CNC files of a furniture item: one layout file, or a ZIP with one file per part (furniture 1) |
-| `openCadExport` | 872 | э | Opens the «Экспорт в DWG / DXF» window: what to export, the format and the annotation scale; «Сохранить» builds and downloads the file (shell 1) |
-| `cadxGo` | 895 | — | Reads the options of the export window, closes it and saves the chosen drawing as DWG or DXF |
-| `openCadImport` | 925 | в |  |
+| `planBox` | 43 | — | Bounding box of the visible plan entities of the current level |
+| `recordInto` | 71 | — | Runs `draw` with the shared 2D context replaced by a recorder into `cad` |
+| `entLayer` | 107 | — |  |
+| `projLayers` | 114 | — | Layers of the project into a CAD document (paper colours: the ink the plan is printed with) |
+| `planCad` | 119 | — | The plan of the current level → CAD document (world mm) |
+| `levelsCad` | 135 | — | All levels side by side (layers prefixed with the level name) |
+| `sheetsCad` | 162 | — | Sheets of the project → CAD document in paper mm, side by side |
+| `furnLayer` | 201 | — | Layer of an SVG element of a furniture sheet: holes by their kind, texts, the rest |
+| `furnCad` | 212 | э | Furniture drawings (all sheets, or one) → CAD document in sheet mm (furniture 1) |
+| `cadDim` | 235 | — | A linear dimension: extension lines, dimension line with 45° ticks, the value above it |
+| `T11` | 275 | — |  |
+| `furnCad11` | 280 | э | Furniture drawings in real size (1:1, mm) for work in CAD: module fronts, every part with its edging, holes and sizes, and the cutting maps… (furniture 1) |
+| `DR_LAYER` | 608 | — |  |
+| `cncCad` | 618 | — | Drilling of the parts for CNC: every part with holes as a contour L × W from (0,0), the holes of face A as circles (layer DRILL_A_D<Ø>_Z<de… |
+| `model3dCad` | 681 | — | 3D model (all levels at their elevations) → 3D faces, layers of the project, colours of the materials |
+| `trisToFaces` | 710 | — | Triangles (xyz × 3 each) → 3DFACE corner lists: two neighbouring coplanar triangles sharing an edge (a quad of the mesh builder) become one… |
+| `cadBlob` | 754 | — | CAD document → Blob of the format ('dwg' \| 'dxf') |
+| `safeName` | 758 | — |  |
+| `saveCad` | 763 | э | (furniture 1) |
+| `zipStore` | 768 | э | ZIP (stored, UTF-8 names) of [name, Uint8Array] pairs (furniture 1) |
+| `cadBytes` | 859 | — |  |
+| `saveCnc` | 861 | э | CNC files of a furniture item: one layout file, or a ZIP with one file per part (furniture 1) |
+| `openCadExport` | 873 | э | Opens the «Экспорт в DWG / DXF» window: what to export, the format and the annotation scale; «Сохранить» builds and downloads the file (shell 1) |
+| `cadxGo` | 896 | — | Reads the options of the export window, closes it and saves the chosen drawing as DWG or DXF |
+| `openCadImport` | 926 | в |  |
 
 ### src/blocks/io/cad-graph.js (123 строк)
 
@@ -290,48 +290,48 @@ Decompression with a limit (SEC-15): a file that unpacks into more than the limi
 |---|---|---|---|
 | `inflateLimited` | 13 | в | Unpacks u8 ('deflate-raw' by default) by streaming: throws when the output passes `max` or the declared length `want` (when given, the outp… |
 
-### src/blocks/io/kontur-format.js (416 строк)
+### src/blocks/io/kontur-format.js (417 строк)
 
 Native .kontur file: chunked binary container with optional deflate
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `KON_SIG` | 27 | в | native project file .kontur — own binary container (not zip/gzip: archivers do not open it) layout: 12-byte signature, u16 major, u16 minor… |
-| `konCrc` | 38 | — |  |
-| `konPipe` | 43 | — |  |
-| `konCanZip` | 47 | — |  |
-| `konDeflate` | 48 | — |  |
-| `konInflate` | 56 | — | A compressed chunk → its bytes, at most the declared raw length and 200 MB (inflateLimited) |
-| `konChunk` | 61 | — |  |
-| `konAssetBytes` | 86 | — |  |
-| `konAssetParse` | 101 | — |  |
-| `konThumb` | 114 | — |  |
-| `konBuild` | 127 | э | (shell 1) |
-| `konSigHead` | 155 | — |  |
-| `konRead` | 164 | э | (shell 1) |
-| `askUnsaved` | 204 | э | Before a project is replaced (new, open, example): when there are changes not saved to a file asks «Сохранить / Не сохранять / Отмена» in t… (shell 1) |
-| `saveKontur` | 236 | э | Saves the project to a «.kontur» file (asks what goes into it unless `opt` is given); marks the project as saved to a file when the file is… (shell 3) |
-| `openKontur` | 293 | в |  |
-| `projTitle` | 333 | — |  |
-| `projectTextError` | 337 | — | Why a project text cannot be opened (a message) or null: not JSON, wrong form (ents is not an array, an element without id/type…) |
-| `openProjectText` | 348 | — | Replaces the document by a project text as one undo step; if the text cannot be loaded the document stays as it was |
-| `checkAssets` | 359 | — | Checks the assets of a file and unpacks them; throws a readable message for a broken one (nothing is stored before the check) |
-| `openJson` | 376 | в |  |
+| `KON_SIG` | 28 | в | native project file .kontur — own binary container (not zip/gzip: archivers do not open it) layout: 12-byte signature, u16 major, u16 minor… |
+| `konCrc` | 39 | — |  |
+| `konPipe` | 44 | — |  |
+| `konCanZip` | 48 | — |  |
+| `konDeflate` | 49 | — |  |
+| `konInflate` | 57 | — | A compressed chunk → its bytes, at most the declared raw length and 200 MB (inflateLimited) |
+| `konChunk` | 62 | — |  |
+| `konAssetBytes` | 87 | — |  |
+| `konAssetParse` | 102 | — |  |
+| `konThumb` | 115 | — |  |
+| `konBuild` | 128 | э | (shell 1) |
+| `konSigHead` | 156 | — |  |
+| `konRead` | 165 | э | (shell 1) |
+| `askUnsaved` | 205 | э | Before a project is replaced (new, open, example): when there are changes not saved to a file asks «Сохранить / Не сохранять / Отмена» in t… (shell 1) |
+| `saveKontur` | 237 | э | Saves the project to a «.kontur» file (asks what goes into it unless `opt` is given); marks the project as saved to a file when the file is… (shell 3) |
+| `openKontur` | 294 | в |  |
+| `projTitle` | 334 | — |  |
+| `projectTextError` | 338 | — | Why a project text cannot be opened (a message) or null: not JSON, wrong form (ents is not an array, an element without id/type…) |
+| `openProjectText` | 349 | — | Replaces the document by a project text as one undo step; if the text cannot be loaded the document stays as it was |
+| `checkAssets` | 360 | — | Checks the assets of a file and unpacks them; throws a readable message for a broken one (nothing is stored before the check) |
+| `openJson` | 377 | в |  |
 
-### src/blocks/io/library.js (185 строк)
+### src/blocks/io/library.js (188 строк)
 
 The library as a whole: one file with every element of the catalogue (with models, anchors and parameters) — saved, loaded (added to the catalogue or replacing…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `libAssets` | 21 | — | The catalogue's own elements (not built-in) |
-| `exportLibrary` | 25 | э | Saves the whole library to one file; the message «в файл N» only after a real save (catalog 1, shell 1) |
-| `loadLibrary` | 42 | — | Adds a library (parsed file) to the catalogue; replace — the elements of the current library that are not used in the project are removed f… |
-| `pickLibrary` | 72 | э | «Загрузить библиотеку…»: a file chooser, then add or replace (shell 1) |
-| `starterLibrary` | 106 | — | The starter library built into the program (null when there is none) |
-| `loadStarter` | 118 | э | Adds the starter library once (on the first start, or again on request) (shell 1) |
-| `initLibrary` | 140 | э | Wires the library menu of the catalogue window (shell 1) |
-| `libMenu` | 150 | — | Opens (or closes) the menu of the library under the button `b` |
+| `libAssets` | 22 | — | The catalogue's own elements (not built-in) |
+| `exportLibrary` | 26 | э | Saves the whole library to one file; the message «в файл N» only after a real save (catalog 1, shell 1) |
+| `loadLibrary` | 43 | — | Adds a library (parsed file) to the catalogue; replace — the elements of the current library that are not used in the project are removed f… |
+| `pickLibrary` | 73 | э | «Загрузить библиотеку…»: a file chooser, then add or replace (shell 1) |
+| `starterLibrary` | 109 | — | The starter library built into the program (null when there is none) |
+| `loadStarter` | 121 | э | Adds the starter library once (on the first start, or again on request) (shell 1) |
+| `initLibrary` | 143 | э | Wires the library menu of the catalogue window (shell 1) |
+| `libMenu` | 153 | — | Opens (or closes) the menu of the library under the button `b` |
 
 ### src/blocks/io/save-contents.js (94 строк)
 

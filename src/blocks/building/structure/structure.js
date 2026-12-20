@@ -478,7 +478,7 @@ function steelSpec(e, sec, Lmm, put, what) {
       r.ids.push(e.id);
     });
   if (fire === 'conc')
-    put(S_, 'stfc', { name: 'Бетон B25 — обетонирование стальных конструкций 50 мм', u: 'м³' }, r => {
+    put(S_, 'stfc', { name: 'Бетон В25 — обетонирование стальных конструкций 50 мм', u: 'м³' }, r => {
       r.q = Math.round((r.q + (((sec.b + 100) * (sec.h + 100) - sec.b * sec.h) * Lmm) / 1e9) * 1000) / 1000;
       r.ids.push(e.id);
     });

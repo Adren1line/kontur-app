@@ -1,4 +1,6 @@
 // Публичный API блока plumbing; генерируется tools/imports.js — не править вручную.
+export { pkmClampAt, pkmPutItems, pkmSeat } from './asm-sewer-mep.js';
+export { sewSlopeMin } from './asm-sewer-sim.js';
 export { pipeAxisZ, pipeCross } from './crossings.js';
 export { drainH, drainName, drainY, pipeInWallZone } from './drains.js';
 export { FIXK } from './fixtures.js';
@@ -13,11 +15,26 @@ export { hygGeo, initMixers, mixerGeo, shsGeo } from './mixers.js';
 export { bundleSnap, snapPipes } from './pipe-bundles.js';
 export { pwRuns } from './pipe-inwall.js';
 export { initPipeNetwork, insTh } from './pipe-network.js';
-export { PD, PLIB, PMAT, PSYS, SEW_MIN, decompose, pipeZ, plib, portAt, portsOf, sAng, snapTurn } from './pipes.js';
+export {
+  PD,
+  PLIB,
+  PMAT,
+  PSYS,
+  V3m,
+  decompose,
+  pipeZ,
+  plib,
+  portAt,
+  portsBy,
+  portsOf,
+  sAng,
+  snapTurn
+} from './pipes.js';
 export { PLUMB_CATS, plumbShow, plumbShowSet } from './plumb-cat.js';
+export { rkChecks, rkLayout, rkPorts, rkTees } from './riser-sewer.js';
 export { riserNodeDef } from './risers.js';
 export { finTh, initSanitaryLib, instGeo, openSanLib, sanAll } from './sanitary-lib.js';
-export { pkFind } from './sewer-fit.js';
+export { pkElbowRec, pkFind } from './sewer-fit.js';
 export { sewObstacles, sewerGenerate } from './sewer-gen.js';
 export { teceModuleAt } from './tece-modules.js';
 export { vtOf } from './viega-traps.js';

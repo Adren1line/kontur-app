@@ -50,7 +50,7 @@ import { selChanged } from '../blocks/view2d/index.js';
 import { safeCol } from '../core/doc-sanitize.js';
 import { S, visible } from '../core/document.js';
 import { $ } from '../core/env.js';
-import { fmt } from '../core/geom.js';
+import { fmt, fmtNum } from '../core/geom.js';
 import { changed, pushUndo } from '../core/history.js';
 import { selSet } from '../core/model-api.js';
 import { query } from '../core/query.js';
@@ -133,8 +133,8 @@ function groupCheck(gr, s) {
       'bad',
       `автомат ${A} А больше допустимого для ${String(mm).replace('.', ',')} мм² (${CABLE_MAXA[mm]} А)`
     ]);
-  if (A && I > A) out.push(['bad', `ток ${I.toFixed(1)} А больше номинала`]);
-  else if (A && I > A * 0.8) out.push(['warn', `загрузка ${Math.round((I / A) * 100)}%`]);
+  if (A && I > A) out.push(['bad', `ток ${fmtNum(I, 1)} А больше номинала`]);
+  else if (A && I > A * 0.8) out.push(['warn', `загрузка ${Math.round((I / A) * 100)} %`]);
   if (!out.length) out.push(['ok', 'в норме']);
   return out;
 }
@@ -175,7 +175,7 @@ export function renderMEP() {
     <div class="tblwrap"><table class="mtbl"><thead><tr><th>№</th><th>Название</th><th>Автомат</th><th>Кабель</th><th>Цвет</th><th title="Цвет проводов группы: на плане, в 3D, в потоке, на схеме щита и в ведомостях">Провода</th><th class="n">Устр.</th><th class="n">P, Вт</th><th class="n">I, А</th><th class="n">Кабель, м</th><th>Проверка</th><th></th></tr></thead><tbody>${S.elec.groups
       .map(gr => {
         const s = st.get(gr.n) || { P: 0, n: 0, L: 0, ids: [] };
-        return `<tr data-g="${esc(gr.n)}"><td class="n">${esc(gr.n)}</td><td><input data-k="name" value="${esc(gr.name)}" aria-label="Название группы"></td><td><select data-k="brk">${BREAKERS.map(b => `<option ${b === gr.brk ? 'selected' : ''}>${b}</option>`).join('')}</select></td><td><select data-k="cable">${CABLES.map(c => `<option ${c === gr.cable ? 'selected' : ''}>${c}</option>`).join('')}</select></td><td><input type="color" data-nopal data-k="col" value="${safeCol(gr.col, '#888888')}" aria-label="Цвет группы"></td><td>${wcCell(gr)}</td><td class="n">${esc(s.n)}</td><td class="n">${Math.round(s.P)}</td><td class="n">${(s.P / 230).toFixed(1)}</td><td class="n">${(s.L / 1000).toFixed(1)}</td><td>${groupCheck(
+        return `<tr data-g="${esc(gr.n)}"><td class="n">${esc(gr.n)}</td><td><input data-k="name" value="${esc(gr.name)}" aria-label="Название группы"></td><td><select data-k="brk">${BREAKERS.map(b => `<option ${b === gr.brk ? 'selected' : ''}>${b}</option>`).join('')}</select></td><td><select data-k="cable">${CABLES.map(c => `<option ${c === gr.cable ? 'selected' : ''}>${c}</option>`).join('')}</select></td><td><input type="color" data-nopal data-k="col" value="${safeCol(gr.col, '#888888')}" aria-label="Цвет группы"></td><td>${wcCell(gr)}</td><td class="n">${esc(s.n)}</td><td class="n">${Math.round(s.P)}</td><td class="n">${fmtNum(s.P / 230, 1)}</td><td class="n">${fmtNum(s.L / 1000, 1)}</td><td>${groupCheck(
           gr,
           s
         )
@@ -263,11 +263,11 @@ export function renderMEP() {
           .map(k => `<option value="${esc(k)}" ${k === s.tight ? 'selected' : ''}>${esc(nvTightName(k))}</option>`)
           .join(
             ''
-          )}</select></td><td class="n">${esc(r.n)}</td><td class="n">${Math.round(r.q)}</td><td class="n">${(r.L / 1000).toFixed(1)}</td><td><button class="btn" data-del="${i}" ${r.n || r.L ? 'disabled title="Система используется"' : ''} aria-label="Удалить систему">×</button></td></tr>`;
+          )}</select></td><td class="n">${esc(r.n)}</td><td class="n">${Math.round(r.q)}</td><td class="n">${fmtNum(r.L / 1000, 1)}</td><td><button class="btn" data-del="${i}" ${r.n || r.L ? 'disabled title="Система используется"' : ''} aria-label="Удалить систему">×</button></td></tr>`;
       })
       .join('')}</tbody></table></div>
     <div class="btnrow mep-row"><button class="btn" id="mepAddS">+ Система</button><button class="btn" id="mepStdCol" title="Приток — синий, вытяжка — красный, подача кондиционера — малиновый, забор — голубой">Цвета по стандарту</button><label class="fl mep-fl" title="Длиннее — замечание в проверках">Гибкая подводка до, мм <input type="number" step="100" id="mepFlex" class="mep-num" value="${escNum(S.vent.flexMax, 3000) || 3000}"></label><label class="fl mep-fl">Предельная скорость, м/с <input type="number" step="0.5" id="mepV" class="mep-num" value="${escNum(S.vent.vmax, '')}"></label></div>
-    ${fast.length ? `<div><div class="sech mep-sech">Скорость выше предела</div><div class="tblwrap"><table class="mtbl"><tbody>${fast.map(e => `<tr data-sel="${escNum(e.id)}"><td>${esc(e.sys)} · ${secTxt(e)}</td><td class="n">${fmt(e.flow)} м³/ч</td><td class="n bad">${ductVel(e).toFixed(2)} м/с</td><td>увеличьте сечение</td></tr>`).join('')}</tbody></table></div></div>` : '<div class="ok">Скорость во всех воздуховодах в пределе.</div>'}`;
+    ${fast.length ? `<div><div class="sech mep-sech">Скорость выше предела</div><div class="tblwrap"><table class="mtbl"><tbody>${fast.map(e => `<tr data-sel="${escNum(e.id)}"><td>${esc(e.sys)} · ${secTxt(e)}</td><td class="n">${fmt(e.flow)} м³/ч</td><td class="n bad">${fmtNum(ductVel(e), 2)} м/с</td><td>увеличьте сечение</td></tr>`).join('')}</tbody></table></div></div>` : '<div class="ok">Скорость во всех воздуховодах в пределе.</div>'}`;
     el.querySelectorAll('tr[data-s] [data-k]').forEach(
       inp =>
         (inp.onchange = () => {

@@ -14,7 +14,7 @@
  */
 import { S, documentState, ensureLayer, hasLeader, ovDraw, view, visible } from '../../core/document.js';
 import { C, TAU, ctx } from '../../core/env.js';
-import { P, add, dist, dot, fmt, mul, nrm, segPt, sub } from '../../core/geom.js';
+import { P, add, dist, dot, fmt, mul, nrm, plural, segPt, sub } from '../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { query, queryAny, queryFirst } from '../../core/query.js';
@@ -420,17 +420,17 @@ export function hvLabel(e, short) {
     return `${e.name ? e.name + ' · ' : ''}${a.n}\n${q}`;
   }
   if (e.kind === 'sil') return silName(e);
-  if (e.kind === 'red') return `Переход ø${+e.d || 200}/ø${+e.d2 || 160}${e.one ? ' односторонний' : ''}`;
+  if (e.kind === 'red') return `Переход Ø${+e.d || 200}/Ø${+e.d2 || 160}${e.one ? ' односторонний' : ''}`;
   if (e.kind === 'tee')
     return e.pants
-      ? `Тройник «штаны» ø${+e.d || 200}/ø${+e.d2 || 160}/ø${+e.d2 || 160}`
-      : `${e.cross ? 'Крестовина' : 'Тройник'} ø${+e.d || 200}/ø${+e.d2 || 160}${+e.ang === 45 ? ' 45°' : ''}`;
+      ? `Тройник «штаны» Ø${+e.d || 200}/Ø${+e.d2 || 160}/Ø${+e.d2 || 160}`
+      : `${e.cross ? 'Крестовина' : 'Тройник'} Ø${+e.d || 200}/Ø${+e.d2 || 160}${+e.ang === 45 ? ' 45°' : ''}`;
   const s = plenSlot(e);
   const [L, W] = hvDim(e);
   const wall = e.mount === 'wall';
   const tail = `L=${e.flowTxt || fmt(+e.flow || 0)} м³/ч\nV=${n1(s.v)} м/с`;
   if (short) return `${e.sys ? e.sys + ' · ' : ''}${wall ? 'Решётка' : 'Адаптер'} ${fmt(L)}×${fmt(W)}\n${tail}`;
-  return `${wall ? 'Решётка настенная с адаптером' : 'Адаптер'} ${fmt(L)}×${fmt(W)}, ${Math.round(+e.n || 2)}×ø${+e.d || 125}\n${fmt(s.L)} мм, ${s.ns} щел${s.ns === 1 ? 'ь' : s.ns < 5 ? 'и' : 'ей'} ${s.sw} мм\n${tail}`;
+  return `${wall ? 'Решётка настенная с адаптером' : 'Адаптер'} ${fmt(L)}×${fmt(W)}, ${Math.round(+e.n || 2)}×Ø${+e.d || 125}\n${fmt(s.L)} мм, ${s.ns} ${plural(s.ns, 'щель', 'щели', 'щелей')} ${s.sw} мм\n${tail}`;
 }
 
 /* ---------- 3D ---------- */
@@ -1003,9 +1003,9 @@ function hvDraw(e, color, o, ghost) {
           : e.kind === 'sil'
             ? silName(e).replace('Шумоглушитель ', '')
             : e.kind === 'red'
-              ? `ø${+e.d || 200}/ø${+e.d2 || 160}`
+              ? `Ø${+e.d || 200}/Ø${+e.d2 || 160}`
               : e.kind === 'tee'
-                ? `${e.pants ? 'Y' : e.cross ? '✚' : 'T'} ø${+e.d || 200}/ø${+e.d2 || 160}`
+                ? `${e.pants ? 'Y' : e.cross ? '✚' : 'T'} Ø${+e.d || 200}/Ø${+e.d2 || 160}`
                 : e.kind === 'dbox'
                   ? `${e.sys ? e.sys + ' · ' : ''}${fmt(L)}×${fmt(W)}×${fmt(hvDim(e)[2])}`
                   : `${fmt(L)}×${fmt(W)}`;
@@ -1137,7 +1137,7 @@ export function flexChecks(e) {
     ]);
   const r = flexMinR(e),
     d = ductW(e);
-  if (r < d * 0.9) out.push(['warn', `Гибкая подводка ø${d}: изгиб круче радиуса ${fmt(Math.round(d))} мм — пережим.`]);
+  if (r < d * 0.9) out.push(['warn', `Гибкая подводка Ø${d}: изгиб круче радиуса ${fmt(Math.round(d))} мм — пережим.`]);
   return out;
 }
 
@@ -1240,8 +1240,8 @@ XT.hvu = {
           ]
         : e.kind === 'red' || e.kind === 'tee'
           ? [
-              [e.kind === 'red' ? 'Больший Ø' : 'Ø магистрали', 'd', 's', FIT_D.map(d => [d, 'ø' + d])],
-              [e.kind === 'red' ? 'Меньший Ø' : 'Ø ответвления', 'd2', 's', FIT_D.map(d => [d, 'ø' + d])],
+              [e.kind === 'red' ? 'Больший Ø' : 'Ø магистрали', 'd', 's', FIT_D.map(d => [d, 'Ø' + d])],
+              [e.kind === 'red' ? 'Меньший Ø' : 'Ø ответвления', 'd2', 's', FIT_D.map(d => [d, 'Ø' + d])],
               ...(e.kind === 'tee'
                 ? [
                     [
@@ -1276,7 +1276,7 @@ XT.hvu = {
             ]
           : e.kind === 'sil'
             ? [
-                ['Ø подключения', 'd', 's', SIL_D.map(d => [d, 'ø' + d])],
+                ['Ø подключения', 'd', 's', SIL_D.map(d => [d, 'Ø' + d])],
                 ['Длина, мм', 'L', 's', SIL_L.map(l => [l, String(l)])],
                 ['Система', 'sys', 's', sysOpts],
                 ['Отметка оси, мм', 'z', 'n'],
@@ -1296,7 +1296,7 @@ XT.hvu = {
                 [e.mount === 'wall' ? 'Высота короба, мм' : 'Ширина, мм', 'W', 'n'],
                 [e.mount === 'wall' ? 'Глубина короба, мм' : 'Высота, мм', 'H', 'n'],
                 ['Патрубков', 'n', 'n'],
-                ['Ø патрубков', 'd', 's', [100, 125, 160, 200].map(d => [d, 'ø' + d])],
+                ['Ø патрубков', 'd', 's', [100, 125, 160, 200].map(d => [d, 'Ø' + d])],
                 [
                   'Подвод',
                   'conn',
@@ -1336,7 +1336,7 @@ XT.hvu = {
           .map(q =>
             cR(
               q.n,
-              `${q.shape === 'rect' ? `${q.w}×${q.hh}` : 'ø' + q.d}${q.sys ? ' · ' + esc(q.sys) : ''}${q.sys !== null && !spigotLinked(q) ? ' · свободен' : ''}`
+              `${q.shape === 'rect' ? `${q.w}×${q.hh}` : 'Ø' + q.d}${q.sys ? ' · ' + esc(q.sys) : ''}${q.sys !== null && !spigotLinked(q) ? ' · свободен' : ''}`
             )
           )
           .join('')
@@ -1390,8 +1390,8 @@ XT.hvu = {
       one('hvahdr', 'Сифон дренажный Ø32 для конденсата рекуператора, комплект', 'компл');
       if (a.mount !== 'floor') one('hvahang', 'Подвес установки: шпилька М8 + виброизолятор, комплект', 'компл');
       for (const q of hvSpigotsL(e)) {
-        const t = q.shape === 'rect' ? `${q.w}×${q.hh}` : `ø${q.d}`;
-        one(t === `ø${a.d}` ? 'hvavib' : 'hvavib' + t, `Вставка гибкая (антивибрационная) ${t}`);
+        const t = q.shape === 'rect' ? `${q.w}×${q.hh}` : `Ø${q.d}`;
+        one(t === `Ø${a.d}` ? 'hvavib' : 'hvavib' + t, `Вставка гибкая (антивибрационная) ${t}`);
       }
     } else if (isRF(e.kind)) {
       const r = rfSpec(e);
@@ -1420,7 +1420,7 @@ XT.hvu = {
       const [L, W, H] = hvDim(e);
       one(
         `hvpl${L}-${W}-${H}-${e.n}-${e.d}`,
-        `Адаптер решётки (камера) ${fmt(L)}×${fmt(W)}×${fmt(H)}, ${Math.round(+e.n || 2)} патр. ø${+e.d || 125}`
+        `Адаптер решётки (камера) ${fmt(L)}×${fmt(W)}×${fmt(H)}, ${Math.round(+e.n || 2)} патр. Ø${+e.d || 125}`
       );
       one(
         `hvsl${e.mount === 'wall' ? 'w' : ''}${s.L}-${s.ns}-${s.sw}`,
@@ -2201,7 +2201,7 @@ export function spigotAt(p, r, skip) {
 /** The label text of a ventilation element, or null. */
 export function ventLabel(t, short) {
   if (!t) return null;
-  if (t.type === 'duct') return t.shape === 'rect' ? `${fmt(t.w)}×${fmt(t.hh)}` : `ø${fmt(t.d)}`;
+  if (t.type === 'duct') return t.shape === 'rect' ? `${fmt(t.w)}×${fmt(t.hh)}` : `Ø${fmt(t.d)}`;
   if (t.type === 'hvu') return hvLabel(t, short);
   if (t.type === 'ac' && hvHooks.acLabel) return hvHooks.acLabel(t, short);
   return null;
@@ -2366,7 +2366,7 @@ export function mkHvu(kind0) {
     base: () => null,
     prompt: () =>
       kind === 'red' || kind === 'tee'
-        ? `${kind === 'red' ? 'Переход' : 'Тройник'} ø${o.d || 200}/ø${o.d2 || 160}: щелчок по воздуховоду — встанет в разрыв (Ø магистрали — от воздуховода), или свободное место [Ø/Второй Ø/Повернуть/Зеркально]:`
+        ? `${kind === 'red' ? 'Переход' : 'Тройник'} Ø${o.d || 200}/Ø${o.d2 || 160}: щелчок по воздуховоду — встанет в разрыв (Ø магистрали — от воздуховода), или свободное место [Ø/Второй Ø/Повернуть/Зеркально]:`
         : isRF(kind)
           ? `${HV_KIND[kind]}: щелчок по концу или по прямоугольному воздуховоду — встанет на него (сечение берётся с воздуховода), или свободное место [Ширина/Высота/Смещение/Повернуть/Зеркально]:`
           : kind === 'sil'

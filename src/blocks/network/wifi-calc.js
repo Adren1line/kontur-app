@@ -9,7 +9,7 @@
 import { ensureLayer, layerOn, ovW, view } from '../../core/document.js';
 import { areaPickDist, closedSegs } from '../../core/entity-geometry.js';
 import { C, TFONT, ctx } from '../../core/env.js';
-import { P, dist, fmt, inPoly, polyArea, polyCentroid, segPt } from '../../core/geom.js';
+import { P, dist, fmt, inPoly, plural, polyArea, polyCentroid, segPt } from '../../core/geom.js';
 import { tx } from '../../core/history.js';
 import { query } from '../../core/query.js';
 import { TN, XT } from '../../core/xt.js';
@@ -401,7 +401,10 @@ XT.wcalc = {
           )
         : '') +
       cls +
-      cR('Сетка', `${fmt(Math.round(R.step))} мм · ${R.pts.length} точек`) +
+      cR(
+        'Сетка',
+        `${fmt(Math.round(R.step))} мм · ${R.pts.length} ${plural(R.pts.length, 'точка', 'точки', 'точек')}`
+      ) +
       rooms
         .map(rm =>
           cR(

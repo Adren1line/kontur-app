@@ -963,7 +963,6 @@
   "a": 1,
   "b": 1,
   "cur.d": 1,
-  "cur.slope": 1,
   "id": 1,
   "x": 3
  },
@@ -1169,7 +1168,6 @@
  },
  "src/ui/command-line.js": {
   "OSN[commandsState.ovr]": 1,
-  "i": 1,
   "w": 2
  },
  "src/ui/context-menu.js": {

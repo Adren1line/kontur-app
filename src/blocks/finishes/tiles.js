@@ -4,7 +4,7 @@
  * Tile/porcelain layout generator: formats, joints, patterns, cuts, grout and glue.
  */
 import { S } from '../../core/document.js';
-import { fmt } from '../../core/geom.js';
+import { fmt, fmtNum } from '../../core/geom.js';
 import { FIN_MODES, surfDesc, surfHash } from '../../core/surface.js';
 import { rectSub, wallInfo } from '../building/index.js';
 import { hex2rgb } from '../catalog/index.js';
@@ -447,5 +447,5 @@ export function tilePanel(w, z, i) {
     )}
     ${num('kerf', 'пропил, мм', 0.5)}${num('waste', 'запас, %', 1)}${num('minCut', 'мин. подрезка', 5)}</div>${tileSVG(w, z)}
     <div class="btnrow"><button class="btn" data-lay="view:wall:${esc(w.id)}:${i}" title="Контур, схема с размерами и раскрой каждой плитки: откуда взята деталь и что уходит в выброс">Раскладка детально</button><button class="btn" data-lay="org:wall:${esc(w.id)}:${i}" title="Указать точку начала раскладки на плане (с привязками)">Начало…</button></div>
-    <div class="zc">Плитка ${L.W}×${L.H}: целых ${L.full}, подрезок ${L.cutN} → на подрезки ${L.tilesCut} шт · итого ${L.total}, с запасом ${esc(c.waste)}% — <b>${L.order} шт</b> (${((L.order * L.W * L.H) / 1e6).toFixed(2)} м²) · площадь ${L.net.toFixed(2)} м² · в выброс ${L.wasteA.toFixed(2)} м² (${(L.waste * 100).toFixed(1)}%)${L.mitLen ? ` · запил 45° ${(L.mitLen / 1000).toFixed(2)} м` : ''} · резов ${L.nCuts}, пропил ${L.kerfLoss.toFixed(0)} мм${L.slivers ? ` · <b class="bad">узких подрезок (< ${esc(c.minCut)} мм): ${L.slivers}</b>` : ''} · мин. подрезка ${isFinite(L.minCut) ? Math.round(L.minCut) : '—'} мм · затирка ≈${tileGrout(L).toFixed(1)} кг · клей ≈${tileGlue(L).toFixed(0)} кг</div>`;
+    <div class="zc">Плитка ${L.W}×${L.H}: целых ${L.full}, подрезок ${L.cutN} → на подрезки ${L.tilesCut} шт · итого ${L.total}, с запасом ${esc(c.waste)} % — <b>${L.order} шт</b> (${fmtNum((L.order * L.W * L.H) / 1e6, 2)} м²) · площадь ${fmtNum(L.net, 2)} м² · в выброс ${fmtNum(L.wasteA, 2)} м² (${fmtNum(L.waste * 100, 1)} %)${L.mitLen ? ` · запил 45° ${fmtNum(L.mitLen / 1000, 2)} м` : ''} · резов ${L.nCuts}, пропил ${L.kerfLoss.toFixed(0)} мм${L.slivers ? ` · <b class="bad">узких подрезок (< ${esc(c.minCut)} мм): ${L.slivers}</b>` : ''} · мин. подрезка ${isFinite(L.minCut) ? Math.round(L.minCut) : '—'} мм · затирка ≈${fmtNum(tileGrout(L), 1)} кг · клей ≈${tileGlue(L).toFixed(0)} кг</div>`;
 }

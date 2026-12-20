@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/hvac/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/hvac/ac-lines.js (697 строк)
+### src/blocks/hvac/ac-lines.js (701 строк)
 
 Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liquid / gas) in insulation, optionally with the inter-unit cable, any vertex can…
 
@@ -20,63 +20,63 @@ Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liq
 | `wallsCrossed` | 109 | — |  |
 | `bends` | 115 | — |  |
 | `aclChecks` | 130 | — |  |
-| `acSplitLines` | 223 | в | Converts the built-in route of a unit into two separate lines (freon at the route height, drain with slope) |
-| `offPts` | 264 | — |  |
-| `arrowAt` | 272 | — |  |
-| `aclDraw` | 286 | — |  |
-| `aclBuild` | 359 | — |  |
-| `XT.acl` | 413 | — |  |
-| `nearAC` | 565 | — |  |
-| `mkAcl` | 578 | — |  |
-| `defineTools: acfreon` | 685 | — | Трасса фреона |
-| `defineTools: acdrain` | 691 | — | Дренаж конденсата |
+| `acSplitLines` | 227 | в | Converts the built-in route of a unit into two separate lines (freon at the route height, drain with slope) |
+| `offPts` | 268 | — |  |
+| `arrowAt` | 276 | — |  |
+| `aclDraw` | 290 | — |  |
+| `aclBuild` | 363 | — |  |
+| `XT.acl` | 417 | — |  |
+| `nearAC` | 569 | — |  |
+| `mkAcl` | 582 | — |  |
+| `defineTools: acfreon` | 689 | — | Трасса фреона |
+| `defineTools: acdrain` | 695 | — | Дренаж конденсата |
 
-### src/blocks/hvac/air-calc.js (1262 строк)
+### src/blocks/hvac/air-calc.js (1277 строк)
 
 Design calculations for ventilation and air conditioning (simplified engineering models): - air exchange per room by the norms (per person for living rooms, fi…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `avNorm` | 83 | в |  |
-| `avTSum` | 87 | в |  |
-| `avCity` | 92 | в |  |
-| `AV_KIND` | 95 | в |  |
-| `avKind` | 108 | в | Kind of a room by its name (or z.airT) |
-| `avLiving` | 121 | — |  |
-| `avPeople` | 123 | в | People in a room: set in the room, else by its kind |
-| `avArea` | 133 | — |  |
-| `avSlabU` | 135 | в | Underside of the slab above the level, mm from the finished floor |
-| `partZeta` | 141 | — | ζ of an inline part (a silencer, an adapter, a rectangular fitting by its kind and sizes) |
-| `hvHooksAv` | 144 | в |  |
-| `avMachine` | 146 | — | Machine of a network source: { q, pa, qmax, curve, setQ } — nominal point from the catalogue, the set flow |
-| `avFcDrawn` | 153 | в | Drawn false ceiling under a point, mm; null when no drawn ceiling covers it (over a wall, an open space) |
-| `avFc` | 163 | в | False ceiling level over a point: a drawn ceiling, else the slab underside minus the default drop, mm |
-| `avCeil` | 173 | в | Height of the room air: false ceiling over its centre, else the level ceiling, mm |
-| `avRooms` | 182 | в |  |
-| `avCenter` | 183 | — |  |
-| `avRole` | 193 | в | Air terminals: supply / exhaust / recirculation by the kind of their system |
-| `avTerms` | 200 | — | Air terminals; grille adapters with slot grilles count as terminals of their system |
-| `avRoomAir` | 208 | в | Required and placed air of every room + the flat balance |
-| `avApplyRoomFlows` | 246 | э | Puts the norm flows on the terminals of each room (equal shares); returns the number of terminals changed (agent 1) |
-| `avSun` | 271 | — | Peak solar gain through glazing, W/m², by the azimuth of the window's outward normal (0 — north, clockwise) |
-| `avAz` | 277 | — |  |
-| `avOutside` | 285 | — | Exterior wall pieces of a room with their openings and outward normals |
-| `avLoad` | 326 | в | Cooling load of a room, W, with its parts |
-| `avCapFor` | 376 | — | Nominal AC size (kW) that covers Q (W) with a 10 % margin, or null when one unit is not enough |
-| `avAcRooms` | 381 | в | Rooms an air conditioner serves: its own room, plus rooms reached by its ducts |
-| `avCooling` | 396 | в | Loads of all rooms and the check of the placed air conditioners |
-| `pz_` | 415 | — | Height of a duct point: its own, else the height of the duct, mm |
-| `avKey` | 416 | — |  |
-| `avNet` | 421 | — | The network of one system: pieces of ducts between joints, the source, terminals, flows, pressure |
-| `nearNode` | 939 | — | The node of the network nearest to a point (plan distance up to 60 mm, the height within 100 mm where the node has one) |
-| `avDuctCalc` | 956 | в | Calculated state of a duct for the plan and the properties: { flow, v, vmax, ratio, sys } of its busiest piece (cached by document version)… |
-| `avSystems` | 980 | в | All systems that have ducts or terminals |
-| `avVoid` | 988 | — | Ceiling void available for ducts over a point, mm (slab underside − false ceiling − 50 mm clearance) |
-| `avApplyNet` | 997 | э | Writes the network flows to the ducts and (sizes=true) selects sections: a duct whose pieces carry different flows is cut at its tees first… (agent 1) |
-| `avNoise` | 1062 | в | Sound level near a terminal, dB(A), by its face velocity (empirical, ±3 dB) |
-| `avIssues` | 1076 | в | Issues of the climate design: [{id, lvl, msg, p}] (cached by document version) |
-| `avSeparate` | 1221 | э | Resolves duct-to-duct clashes by height: of two crossing ducts the smaller one moves up or down until the gap is 50 mm, staying between the… (agent 1) |
-| `migrate.step(order 50)` | 1256 | — | v59.4: the standard colours of the air systems changed; a system that had a standard colour follows |
+| `avNorm` | 98 | в |  |
+| `avTSum` | 102 | в |  |
+| `avCity` | 107 | в |  |
+| `AV_KIND` | 110 | в |  |
+| `avKind` | 123 | в | Kind of a room by its name (or z.airT) |
+| `avLiving` | 136 | — |  |
+| `avPeople` | 138 | в | People in a room: set in the room, else by its kind |
+| `avArea` | 148 | — |  |
+| `avSlabU` | 150 | в | Underside of the slab above the level, mm from the finished floor |
+| `partZeta` | 156 | — | ζ of an inline part (a silencer, an adapter, a rectangular fitting by its kind and sizes) |
+| `hvHooksAv` | 159 | в |  |
+| `avMachine` | 161 | — | Machine of a network source: { q, pa, qmax, curve, setQ } — nominal point from the catalogue, the set flow |
+| `avFcDrawn` | 168 | в | Drawn false ceiling under a point, mm; null when no drawn ceiling covers it (over a wall, an open space) |
+| `avFc` | 178 | в | False ceiling level over a point: a drawn ceiling, else the slab underside minus the default drop, mm |
+| `avCeil` | 188 | в | Height of the room air: false ceiling over its centre, else the level ceiling, mm |
+| `avRooms` | 197 | в |  |
+| `avCenter` | 198 | — |  |
+| `avRole` | 208 | в | Air terminals: supply / exhaust / recirculation by the kind of their system |
+| `avTerms` | 215 | — | Air terminals; grille adapters with slot grilles count as terminals of their system |
+| `avRoomAir` | 223 | в | Required and placed air of every room + the flat balance |
+| `avApplyRoomFlows` | 261 | э | Puts the norm flows on the terminals of each room (equal shares); returns the number of terminals changed (agent 1) |
+| `avSun` | 286 | — | Peak solar gain through glazing, W/m², by the azimuth of the window's outward normal (0 — north, clockwise) |
+| `avAz` | 292 | — |  |
+| `avOutside` | 300 | — | Exterior wall pieces of a room with their openings and outward normals |
+| `avLoad` | 341 | в | Cooling load of a room, W, with its parts |
+| `avCapFor` | 391 | — | Nominal AC size (kW) that covers Q (W) with a 10 % margin, or null when one unit is not enough |
+| `avAcRooms` | 396 | в | Rooms an air conditioner serves: its own room, plus rooms reached by its ducts |
+| `avCooling` | 411 | в | Loads of all rooms and the check of the placed air conditioners |
+| `pz_` | 430 | — | Height of a duct point: its own, else the height of the duct, mm |
+| `avKey` | 431 | — |  |
+| `avNet` | 436 | — | The network of one system: pieces of ducts between joints, the source, terminals, flows, pressure |
+| `nearNode` | 954 | — | The node of the network nearest to a point (plan distance up to 60 mm, the height within 100 mm where the node has one) |
+| `avDuctCalc` | 971 | в | Calculated state of a duct for the plan and the properties: { flow, v, vmax, ratio, sys } of its busiest piece (cached by document version)… |
+| `avSystems` | 995 | в | All systems that have ducts or terminals |
+| `avVoid` | 1003 | — | Ceiling void available for ducts over a point, mm (slab underside − false ceiling − 50 mm clearance) |
+| `avApplyNet` | 1012 | э | Writes the network flows to the ducts and (sizes=true) selects sections: a duct whose pieces carry different flows is cut at its tees first… (agent 1) |
+| `avNoise` | 1077 | в | Sound level near a terminal, dB(A), by its face velocity (empirical, ±3 dB) |
+| `avIssues` | 1091 | в | Issues of the climate design: [{id, lvl, msg, p}] (cached by document version) |
+| `avSeparate` | 1236 | э | Resolves duct-to-duct clashes by height: of two crossing ducts the smaller one moves up or down until the gap is 50 mm, staying between the… (agent 1) |
+| `migrate.step(order 50)` | 1271 | — | v59.4: the standard colours of the air systems changed; a system that had a standard colour follows |
 
 ### src/blocks/hvac/air-conditioners.js (1331 строк)
 

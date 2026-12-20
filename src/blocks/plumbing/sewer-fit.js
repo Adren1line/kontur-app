@@ -139,6 +139,8 @@ function sfitPieces(L, one, stock) {
   return asmCutLens(L, one ? [all[0]] : all);
 }
 
+/** The least plain part of a piece of a pipe with a socket, mm: a run that leaves less holds no pipe (sfitRunPieces). */
+const SF_PIECE_MIN = 5;
 /**
  * Pieces of a run of POLO-KAL NG pipes of length L between the places where the two ends stop (the fitting stops of the pipe), with the sockets PKEM: every piece has a socket on one end;
  * the sockets look against the flow (the socket at the start of the run, the spigot of the neighbour goes into it), the run is turned over (the sockets at the downstream ends of the pieces)
@@ -146,7 +148,8 @@ function sfitPieces(L, one, stock) {
  * The pitch of the pieces is L + ext − stop of the socket of the pipe (the spigot of the next piece stands on the bottom of the socket), so the run is filled to its ends.
  * A piece: { L (the length of the pipe, mm), stock, cut, at (the start of its socket along the run), mouth (the mouth of the socket), bj (the junction of the socket and the pipe),
  * sd (the direction from the pipe to the mouth along the run: -1 or 1), ext, nosock (the socket would stand on a socket of a fitting: not drawn) }.
- * Without records for the DN (DN32 / DN75 and other series) it is sfitPieces as before. Returns { pieces, joints, rev, mdl }.
+ * A run shorter than the socket of a pipe has no pieces (direct: the fittings of its ends are joined to one another).
+ * Without records for the DN (DN32 / DN75 and other series) it is sfitPieces as before. Returns { pieces, joints, rev, mdl, direct? }.
  */
 export function sfitRunPieces(e, L, one, n0, n1, lens) {
   const sk = sfitSer(e) === 'polokal' ? pkSockRec(e.d) : null;
@@ -159,8 +162,24 @@ export function sfitRunPieces(e, L, one, n0, n1, lens) {
     one,
     stocks.map(x => x + dl)
   );
+  // a run shorter than the socket of a pipe holds no pipe (a piece of 1 mm would be a socket alone): the fittings of its two ends stand on one
+  // another — the spigot of the one in the socket of the other
+  if (L < ext + SF_PIECE_MIN) return { pieces: [], joints: [], rev: false, mdl: true, direct: true };
   let pcs = R.pieces.map(p => ({ L: Math.max(1, p.L - dl), stock: p.stock - dl, cut: p.cut }));
   if (!pcs.length && L > 5) pcs = [{ L: Math.max(1, L - ext), stock: stocks[stocks.length - 1], cut: true }];
+  // the cut that is left after the whole pipes is shorter than a socket (1500 + 2 mm): it would be a socket alone standing in the socket before it —
+  // the last whole pipe and the rest become one pipe cut from a longer stock, or two equal cut pipes where no stock is long enough
+  if (pcs.length >= 2 && pcs[pcs.length - 1].L < ext + SF_PIECE_MIN) {
+    const b = pcs.pop(),
+      a = pcs.pop();
+    const tot = a.L + b.L + dl;
+    const st = stocks.filter(x => x >= tot).sort((p, q) => p - q)[0];
+    if (st) pcs.push({ L: tot, stock: st, cut: tot < st - 0.5 });
+    else {
+      const h = (a.L + b.L) / 2;
+      pcs.push({ L: h, stock: a.stock, cut: true }, { L: h, stock: a.stock, cut: true });
+    }
+  }
   const h0 = n0 && !n0.soft ? n0 : null,
     h1 = n1 && !n1.soft ? n1 : null;
   const rev = !!(h0 && h0.need === 'spig') || (!(h0 && h0.need === 'sock') && !!(h1 && h1.need === 'sock'));
@@ -332,6 +351,44 @@ function pkCross180(legs, p1, p2, c) {
   return { ...job, order, nd: ['t', 'a', 'x', 'y'].map(i => pkLeg(m, i)) };
 }
 /**
+ * The direction the branch of a fitting is laid along when its run axis is t (unit) and its branch makes the angle A (degrees, of the model) with t:
+ * the one of the cone of such directions nearest to the branch leg br (unit) that falls as the leg falls — the fitting is turned about its run so that
+ * the branch keeps the slope of its leg (the run and the branch of a leg that falls by another slope than the run cannot both be exact: the few
+ * tenths of a degree left are in the plan, where they move no height).
+ * @param {number[]} t  the run axis (unit), as the model's first vector is laid
+ * @param {number[]} br  the branch leg (unit)
+ * @param {number} A  the angle between t and the branch of the model, degrees
+ * @returns {number[]} unit vector — the second world vector for fitXf
+ */
+function pkAim(t, br, A) {
+  const k = V3d(br, t);
+  const w = [br[0] - t[0] * k, br[1] - t[1] * k, br[2] - t[2] * k];
+  if (V3l(w) < 1e-9) return br;
+  const n1 = V3n(w),
+    n2 = v3x(t, n1);
+  const ca = Math.cos(A * D2R),
+    sa = Math.sin(A * D2R);
+  const dirOf = f => {
+    const m = [0, 1, 2].map(q => n1[q] * Math.cos(f) + n2[q] * Math.sin(f));
+    return V3n([0, 1, 2].map(q => t[q] * ca + m[q] * sa));
+  };
+  const slope = v => v[2] / (Math.hypot(v[0], v[1]) || 1e-9);
+  // a vertical branch or run: the cone has no slope to match
+  if (Math.hypot(br[0], br[1]) < 0.3 || Math.hypot(t[0], t[1]) < 0.3) return br;
+  const want = slope(br),
+    g = f => slope(dirOf(f)) - want;
+  let lo = -0.35,
+    hi = 0.35;
+  if (g(lo) * g(hi) > 0) return br;
+  for (let it = 0; it < 50; it++) {
+    const mid = (lo + hi) / 2;
+    if (g(lo) * g(mid) <= 0) hi = mid;
+    else lo = mid;
+  }
+  // of the two roots the one near the branch leg (φ about 0)
+  return dirOf((lo + hi) / 2);
+}
+/**
  * Tee PKEA at the meeting of the run (the legs i, j) and the branch k at the angle ang: t — the run leg at the acute angle to the branch (the branch comes with the flow),
  * a — the other one. Null when the library has no tee for these DN and this angle.
  */
@@ -345,7 +402,10 @@ function pkTee(legs, i, j, k, c, ang) {
     a = legs[ai];
   const m = pkFind('tee', mt => mt.ang === ang && mt.dn.a === a.d && mt.dn.t === t.d && mt.dn.b === br.d);
   if (!m) return null;
-  const job = pkJob(m, 't', c, pkPort(m, 't').dir, pkPort(m, 'b').dir, t.dir, br.dir);
+  const mt = pkPort(m, 't').dir,
+    mb = pkPort(m, 'b').dir;
+  const A = Math.acos(Math.max(-1, Math.min(1, V3d(V3n(mt), V3n(mb))))) / D2R;
+  const job = pkJob(m, 't', c, mt, mb, t.dir, pkAim(t.dir, br.dir, A));
   return { ...job, ti, ai, k, nd: { t: pkLeg(m, 't'), a: pkLeg(m, 'a'), b: pkLeg(m, 'b') } };
 }
 /**
@@ -413,7 +473,9 @@ export function sfitChain(d, els, t, ins, e) {
   const as = els.map(a => (a * t) / sum);
   const recs = e && sfitSer(e) === 'polokal' ? els.map(a => pkElbowRec(d, a)) : null;
   const mdl = !!recs && recs.every(Boolean);
-  let th = 0;
+  // the elbows of the models turn by their own angles, and the chain is turned so that its exit looks exactly along the outgoing leg: the piece
+  // after it then lies on the leg with the slope of the leg (87,5° under a drop: the entry leans off the vertical by the few degrees instead)
+  let th = mdl ? t - sum : 0;
   let pos = [0, 0];
   const parts = [];
   for (let i = 0; i < els.length; i++) {
@@ -422,11 +484,11 @@ export function sfitChain(d, els, t, ins, e) {
     const zi = rc ? pkTrim(rc, 'b') : z,
       zo = rc ? pkTrim(rc, 'a') : z;
     const wi = [Math.cos(th * D2R), Math.sin(th * D2R)];
-    th += as[i];
+    th += rc ? els[i] : as[i];
     const wo = [Math.cos(th * D2R), Math.sin(th * D2R)];
     const V = [pos[0] + wi[0] * zi, pos[1] + wi[1] * zi];
     const X = [V[0] + wo[0] * zo, V[1] + wo[1] * zo];
-    parts.push({ k: 'e', E: pos, V, X, wi, wo, ang: as[i], ...(rc ? { m: rc } : {}) });
+    parts.push({ k: 'e', E: pos, V, X, wi, wo, ang: rc ? els[i] : as[i], ...(rc ? { m: rc } : {}) });
     pos = X;
     if (i < els.length - 1 && (rc || ins > 0)) {
       const gap = rc ? pkPort(rc, 'a').stop : ins;
@@ -451,6 +513,40 @@ export function sfitChain(d, els, t, ins, e) {
     mdl,
     ...(mdl ? { kin: { need: 'spig', stop: pkPort(recs[0], 'b').stop }, kout: { need: 'sock', stop: 0 } } : {})
   };
+}
+/**
+ * The least length of a straight leg of the route of the sewer pipe e, mm between its two corner points: the leg holds the fittings of its two ends and
+ * a piece of a pipe between them (the auto route keeps its legs not shorter: sewer-gen.js). a — the start of the leg, b — its end; an end is 'turn'
+ * (an elbow 45°), 'drop' (the elbow 87,5° under a vertical piece), { tee: DN of the line joined } (the branch of a tee 45°) or null (a port, a free
+ * end). POLO-KAL NG: the piece is a socket and the spigot that stands in the next socket up to its stop; the other series ask for no piece.
+ */
+export function sfitLegMin(e, a, b) {
+  const polo = sfitSer(e) === 'polokal';
+  const sk = polo ? pkSockRec(e.d) : null;
+  const occ = (x, out) => {
+    if (!x) return 0;
+    if (x.tee) {
+      const m = polo ? pkFind('tee', mt => mt.dn.a === x.tee && mt.dn.b === e.d && mt.ang === 45) : null;
+      return m ? pkTrim(m, 'b') : sfitTeeDims(x.tee, e.d, 45).Lb;
+    }
+    const ch = sfitChain(e.d, [x === 'drop' ? 87.5 : 45], x === 'drop' ? 90 : 45, 0, e);
+    return out ? ch.occO : ch.occI;
+  };
+  return occ(a, true) + occ(b, false) + (sk ? sk.meta.ext + pkPort(sk, 'b').stop : 0);
+}
+/**
+ * The room a tee 45° for a branch of DN db takes on a straight leg of the sewer pipe e, mm from the two corner points of the leg to the point of the
+ * tee: { up (from the start of the leg, against the flow), down (to its end) } — the bend of the corner, the arm of the tee and a piece of a pipe
+ * between them (POLO-KAL NG; the other series ask for no piece). The auto route joins a line not nearer to its corners (sewer-gen.js).
+ */
+export function sfitTeeRoom(e, db) {
+  const polo = sfitSer(e) === 'polokal';
+  const sk = polo ? pkSockRec(e.d) : null;
+  const piece = sk ? sk.meta.ext + pkPort(sk, 'b').stop : 0;
+  const m = polo ? pkFind('tee', mt => mt.dn.a === e.d && mt.dn.b === db && mt.ang === 45) : null;
+  const T = sfitTeeDims(e.d, db, 45);
+  const ch = sfitChain(e.d, [45], 45, 0, e);
+  return { up: ch.occO + (m ? pkTrim(m, 't') : T.Lh) + piece, down: (m ? pkTrim(m, 'a') : T.Lh) + piece + ch.occI };
 }
 /** World point of a chain point c (planar frame) for the corner q, incoming unit direction u and the unit side n. */
 const sfW = (q, u, n, c) => [

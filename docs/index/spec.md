@@ -47,48 +47,48 @@ Prices of the specification outside the program code: price files (.xlsx / .csv)
 | `priceSnapshotSave` | 441 | в | Writes the snapshot of the prices of the rows that took them from a list into the project (S.x.prices = { at, items: { key: {price, cur, sr… |
 | `priceTemplate` | 458 | в | The template of a price file for the rows of the specification: .xlsx with the columns Артикул, Название, Ед., Количество (for reference),… |
 
-### src/blocks/spec/spec-table.js (601 строк)
+### src/blocks/spec/spec-table.js (598 строк)
 
 The table of the «Спецификация» view and what hangs on it: columns miniature · name · article · quantity · unit · price · sum, foldable sections with totals, t…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `rnd2` | 25 | — | Rounds to hundredths |
-| `fmtPrice` | 36 | — | Money with the currency: «389 000 ₸», «12,50 $» (no kopecks for a whole sum) |
-| `fmtQ` | 44 | — | Quantity as the table prints it |
-| `plPos` | 46 | — | «1 позиция», «2 позиции», «5 позиций» |
-| `sumsText` | 52 | — | Sums by currency as text: «1 000 ₸ · 5 $» |
-| `thumbLevels` | 69 | — | Runs a function inside the pass over all levels (set by spec.js): the elements of the other levels are found by id only there |
-| `specThumbProvider` | 71 | э | Registers the source of the miniatures of the rows (ui/spec-thumbs.js) (shell 1) |
-| `specThumbLevels` | 75 | в | Sets the runner of a function over all levels of the project (specAllLevels), used while a miniature of an object of another level is drawn |
-| `THUMB_TABLE` | 79 | в | Edge of a miniature in the table, pixels, and of a miniature for the printed album |
-| `THUMB_PRINT` | 80 | э | (views 1) |
-| `thumbOk` | 83 | — | True for a PNG / JPEG / WebP data URL (anything else from a file is not shown) |
-| `hasThumb` | 85 | в | Does the row have anything to draw a miniature from |
-| `specThumbPlans` | 90 | в | Puts the plans of the miniatures into the rows (the field `tplan`, not enumerable: it never reaches a file) |
-| `specThumbKey` | 104 | — | The cache key of a miniature of the size: the plan (model or view + parameters + colour) and the edge |
-| `specThumb` | 109 | э | The miniature of a row (cached by the plan key and the size, in memory only): a data URL, null (nothing to draw), undefined (the model is s… (shell 1) |
-| `specThumbsForget` | 127 | э | Forgets the drawn miniatures (the tests; a changed library) (shell 1) |
-| `specThumbPrepare` | 131 | — | Loads the geometry the rows need for their miniatures (library models); resolves when it is done |
-| `specThumbsBatch` | 144 | э | Draws the miniatures of many rows for the printed album or the file: the geometry first (with the progress), then the pictures in slices th… (shell 1, views 1) |
-| `fillThumbs` | 192 | — | Draws the miniatures of the visible rows one after another (a few per frame): nothing is rendered for rows outside the screen |
-| `sectionHtml` | 250 | — | HTML of one section (title, table, totals) |
-| `specTableHtml` | 282 | в | HTML of the whole view: the bar, the sections of the priced rows, the grand total |
-| `specTableAfter` | 308 | в | After the view is put into the page: the miniatures are drawn lazily |
-| `today` | 315 | — | Today as YYYY-MM-DD (the date in the names of the files) |
-| `downloadBytes` | 317 | — | Hands the bytes to the browser as a file to save |
-| `specXlsx` | 341 | — | The specification as a sheet of .xlsx: header, sections with their positions (numbers are numbers) and totals by currency, the grand total… |
-| `specCsv` | 378 | — | The specification as the text of .csv: one line per position with the section, the totals by currency at the end |
-| `vedSave` | 399 | э | Saves a ведомость as a file: kind 'xlsx' or 'csv' (the name of the file is the name of the ведомость) (views 1) |
-| `specSave` | 411 | э | Saves the specification of the whole project as a file: kind 'xlsx' (Excel) or 'csv' (shell 1) |
-| `fmtDate` | 431 | — | The date part of an ISO time |
-| `pricesHtml` | 434 | — | HTML of the window of the price files: the bar, the lists in the order of priority, the unmatched positions |
-| `refreshWin` | 473 | — | Redraws the window of the prices when it is open |
-| `openPrices` | 477 | э | Opens the window of the price lists: load, order, delete, unmatched positions, the snapshot in the project (shell 1) |
-| `priceAction` | 498 | — | Action of a button of the window of the prices: load, template, save in the project, move, delete |
-| `downloadTemplate` | 516 | — | Saves the template of a price file for the positions of the specification |
-| `onPriceFile` | 522 | — | Reads the chosen price file(s) |
-| `initSpecTable` | 541 | в | Wires the bar and the sections of the view (a click on a section title folds it, the search) and the price file input |
+| `rnd2` | 26 | — | Rounds to hundredths |
+| `fmtPrice` | 37 | — | Money with the currency: «389 000 ₸», «12,50 $» (no kopecks for a whole sum) |
+| `fmtQ` | 45 | — | Quantity as the table prints it |
+| `plPos` | 47 | — | «1 позиция», «2 позиции», «5 позиций» |
+| `sumsText` | 49 | — | Sums by currency as text: «1 000 ₸ · 5 $» |
+| `thumbLevels` | 66 | — | Runs a function inside the pass over all levels (set by spec.js): the elements of the other levels are found by id only there |
+| `specThumbProvider` | 68 | э | Registers the source of the miniatures of the rows (ui/spec-thumbs.js) (shell 1) |
+| `specThumbLevels` | 72 | в | Sets the runner of a function over all levels of the project (specAllLevels), used while a miniature of an object of another level is drawn |
+| `THUMB_TABLE` | 76 | в | Edge of a miniature in the table, pixels, and of a miniature for the printed album |
+| `THUMB_PRINT` | 77 | э | (views 1) |
+| `thumbOk` | 80 | — | True for a PNG / JPEG / WebP data URL (anything else from a file is not shown) |
+| `hasThumb` | 82 | в | Does the row have anything to draw a miniature from |
+| `specThumbPlans` | 87 | в | Puts the plans of the miniatures into the rows (the field `tplan`, not enumerable: it never reaches a file) |
+| `specThumbKey` | 101 | — | The cache key of a miniature of the size: the plan (model or view + parameters + colour) and the edge |
+| `specThumb` | 106 | э | The miniature of a row (cached by the plan key and the size, in memory only): a data URL, null (nothing to draw), undefined (the model is s… (shell 1) |
+| `specThumbsForget` | 124 | э | Forgets the drawn miniatures (the tests; a changed library) (shell 1) |
+| `specThumbPrepare` | 128 | — | Loads the geometry the rows need for their miniatures (library models); resolves when it is done |
+| `specThumbsBatch` | 141 | э | Draws the miniatures of many rows for the printed album or the file: the geometry first (with the progress), then the pictures in slices th… (shell 1, views 1) |
+| `fillThumbs` | 189 | — | Draws the miniatures of the visible rows one after another (a few per frame): nothing is rendered for rows outside the screen |
+| `sectionHtml` | 247 | — | HTML of one section (title, table, totals) |
+| `specTableHtml` | 279 | в | HTML of the whole view: the bar, the sections of the priced rows, the grand total |
+| `specTableAfter` | 305 | в | After the view is put into the page: the miniatures are drawn lazily |
+| `today` | 312 | — | Today as YYYY-MM-DD (the date in the names of the files) |
+| `downloadBytes` | 314 | — | Hands the bytes to the browser as a file to save |
+| `specXlsx` | 338 | — | The specification as a sheet of .xlsx: header, sections with their positions (numbers are numbers) and totals by currency, the grand total… |
+| `specCsv` | 375 | — | The specification as the text of .csv: one line per position with the section, the totals by currency at the end |
+| `vedSave` | 396 | э | Saves a ведомость as a file: kind 'xlsx' or 'csv' (the name of the file is the name of the ведомость) (views 1) |
+| `specSave` | 408 | э | Saves the specification of the whole project as a file: kind 'xlsx' (Excel) or 'csv' (shell 1) |
+| `fmtDate` | 428 | — | The date part of an ISO time |
+| `pricesHtml` | 431 | — | HTML of the window of the price files: the bar, the lists in the order of priority, the unmatched positions |
+| `refreshWin` | 470 | — | Redraws the window of the prices when it is open |
+| `openPrices` | 474 | э | Opens the window of the price lists: load, order, delete, unmatched positions, the snapshot in the project (shell 1) |
+| `priceAction` | 495 | — | Action of a button of the window of the prices: load, template, save in the project, move, delete |
+| `downloadTemplate` | 513 | — | Saves the template of a price file for the positions of the specification |
+| `onPriceFile` | 519 | — | Reads the chosen price file(s) |
+| `initSpecTable` | 538 | в | Wires the bar and the sections of the view (a click on a section title folds it, the search) and the price file input |
 
 ### src/blocks/spec/spec-xlsx.js (401 строк)
 

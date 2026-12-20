@@ -104,12 +104,27 @@ function why(ck, live) {
 }
 /** Is a chunk still as it was built? */
 const valid = (ck, live) => !why(ck, live);
+/** Own numbers of the materials (the identity of the object, not its `uuid`: two materials may get the same uuid from a weak `Math.random`). */
+const MAT_ID = new WeakMap();
+let matSeq = 0;
+/**
+ * The key of a material in the merge: a number given to the very object. The `uuid` is not used: with a seeded or weak
+ * `Math.random` (the visual tests) two different materials can share it, and then pieces of one colour were merged under the
+ * material of another — the colour of some ducts changed from run to run.
+ * @param {object} mat a three.js material
+ * @returns {string} key, unique per material object
+ */
+function matKey(mat) {
+  let k = MAT_ID.get(mat);
+  if (!k) MAT_ID.set(mat, (k = ++matSeq));
+  return 'M' + k;
+}
 /** Merges the candidates of a chunk into meshes (world coordinates, normals carried over from each piece). */
 function mergeChunk(cands) {
   const by = new Map();
   for (const c of cands) {
     const m = c.m,
-      k = m.material.uuid + (m.isMesh ? 'm' + (m.castShadow ? 1 : 0) + (m.receiveShadow ? 1 : 0) : 'l');
+      k = matKey(m.material) + (m.isMesh ? 'm' + (m.castShadow ? 1 : 0) + (m.receiveShadow ? 1 : 0) : 'l');
     let a = by.get(k);
     if (!a)
       by.set(k, (a = { mat: m.material, line: !m.isMesh, cast: m.castShadow, recv: m.receiveShadow, list: [], n: 0 }));

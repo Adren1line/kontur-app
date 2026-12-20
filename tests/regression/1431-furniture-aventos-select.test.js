@@ -219,7 +219,8 @@
     }
     ok(Object.keys(T).length === 100, 'the table has 100 rows: ' + Object.keys(T).length);
     let compared = 0;
-    for (const r of built.recs.filter(q => /^(lift|liftfix|legrabox)$/.test(q.type) && q.brand === 'Blum')) {
+    // batch 1 only: the LEGRABOX models of batch 2 (bl2, bl3: drawer sets 77x, accessories ZA7 / ZC7 / ZV7 / ZS7) are not in the table of av1, their check is tests 1448 / 1449
+    for (const r of built.recs.filter(q => /^(lift|liftfix|legrabox)$/.test(q.type) && q.brand === 'Blum' && !/^(77[03]|Z[ACVS]7)/.test(q.art))) {
       const c = T[r.art];
       ok(c, 'row of ' + r.art);
       ok(c[2] === r.type, 'type of ' + r.art);

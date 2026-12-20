@@ -80,7 +80,7 @@ export function elecSchemeSvg() {
     y += 8;
   }
   if (P_.uzoF) {
-    s += rcd(xi, y, '100мА') + t(xi + 5, y + 5, `${D.kind.uzoF || 'QD1'} УЗО противопож.`, 2.2, 'start');
+    s += rcd(xi, y, '100 мА') + t(xi + 5, y + 5, `${D.kind.uzoF || 'QD1'} УЗО противопож.`, 2.2, 'start');
     y += 10;
   }
   s += l(xi, y, xi, 66, 0.5);
@@ -99,11 +99,11 @@ export function elecSchemeSvg() {
       s += qf(x, yy) + r(x - 3.5, yy + 1, 7, 8, 0.2);
       s +=
         t(x + 4.5, yy + 4, (D.byGroup.get(g.n) || {}).qfd || `QFD${g.n}`, 2, 'start') +
-        t(x + 4.5, yy + 7, `C${A} 30мА`, 1.8, 'start');
+        t(x + 4.5, yy + 7, `C${A} 30 мА`, 1.8, 'start');
       yy += 10;
     } else {
       if (/УЗО/i.test(b)) {
-        s += rcd(x, yy, '30мА') + t(x + 4.5, yy + 4, (D.byGroup.get(g.n) || {}).qd || 'QD', 2, 'start');
+        s += rcd(x, yy, '30 мА') + t(x + 4.5, yy + 4, (D.byGroup.get(g.n) || {}).qd || 'QD', 2, 'start');
         yy += 10;
       }
       s += qf(x, yy) + t(x + 4, yy + 6, `${(D.byGroup.get(g.n) || {}).qf || 'QF'} C${A}`, 2, 'start');

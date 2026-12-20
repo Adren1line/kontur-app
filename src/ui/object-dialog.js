@@ -21,7 +21,7 @@ import { cR, esc, openGroups, openWindow, xBindForm } from '../blocks/uikit/inde
 import { hexA } from '../blocks/view2d/index.js';
 import { build3, disposeObj, glCreate, meshGroup } from '../blocks/view3d/index.js';
 import { $, D2R, HAS3 } from '../core/env.js';
-import { fmt, mul } from '../core/geom.js';
+import { fmt, fmtNum, mul, plural } from '../core/geom.js';
 import { changed, pushUndo } from '../core/history.js';
 import { XT } from '../core/xt.js';
 import { groupName } from './browser-panel.js';
@@ -365,14 +365,14 @@ function odFormHtml(e) {
         for (const l of sd.layers)
           h += cR(
             `Сторона ${sd.side > 0 ? 'А' : 'Б'}, слой ${esc(l.k + 1)}`,
-            `${l.count} л. ${esc((SHEETS[l.sheet] || { n: l.sheet }).n)} (${l.pieces.length} кусков)`
+            `${l.count} л. ${esc((SHEETS[l.sheet] || { n: l.sheet }).n)} (${l.pieces.length} ${plural(l.pieces.length, 'кусок', 'куска', 'кусков')})`
           );
       h +=
         cR(
           'Стойки ' + G.studName,
           `${G.studs.length * G.fr} шт → ${G.psCount} × L${G.psStock}${G.psPlan.spl ? ` + ${G.psPlan.spl} нарощ. (соединитель)` : ''}`
         ) +
-        cR('Направляющие ' + G.trackName, `${(G.pnLen / 1000).toFixed(1)} м → ${G.pnCount} × L${G.pnStock}`) +
+        cR('Направляющие ' + G.trackName, `${fmtNum(G.pnLen / 1000, 1)} м → ${G.pnCount} × L${G.pnStock}`) +
         // a build-up that works as a partition (the gap to the base is larger than 120 mm): its part of the frame
         (G.free || [])
           .map(z =>

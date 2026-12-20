@@ -16,6 +16,8 @@
  * A panel that cannot be tempered (too small or too narrow) is marked: it needs a safety (armour) film or laminated
  * glass instead.
  */
+import { fmtNum, plural } from '../../../core/geom.js';
+
 /** Glass kinds. op — 3D opacity, col — tint. */
 export const GL_KIND = {
   clear: { n: 'Прозрачное', col: '#a9d6ef', op: 0.28 },
@@ -136,7 +138,7 @@ function temperCheck(w, h, t, processed) {
   if (b / Math.max(1, a) > ASPECT_MAX) {
     film = true;
     out.push(
-      `узкая панель 1:${(b / Math.max(1, a)).toFixed(1)} (больше 1:${ASPECT_MAX}) — при закалке поведёт или не возьмут в печь, нужна бронеплёнка`
+      `узкая панель 1:${fmtNum(b / Math.max(1, a), 1)} (больше 1:${ASPECT_MAX}) — при закалке поведёт или не возьмут в печь, нужна бронеплёнка`
     );
   }
   let over = false;
@@ -442,7 +444,10 @@ export function glassCalc(e, ceil, wallAt) {
       if (c.fixB === 'free' && c.fixW === 'clamp' && (p.edgeL === 'wall' || p.edgeR === 'wall')) {
         const n = (p.edgeL === 'wall' ? nEdge(p.h) : 0) + (p.edgeR === 'wall' ? nEdge(p.h) : 0);
         const per = p.m / Math.max(1, n);
-        loads.push([`Панель ${p.i + 1}`, `${p.m.toFixed(1)} кг на ${n} коннектора: ${per.toFixed(1)} кг на коннектор`]);
+        loads.push([
+          `Панель ${p.i + 1}`,
+          `${fmtNum(p.m, 1)} кг на ${n} ${plural(n, 'коннектор', 'коннектора', 'коннекторов')}: ${fmtNum(per, 1)} кг на коннектор`
+        ]);
         if (per > 25)
           issues.push([
             'warn',
@@ -499,7 +504,7 @@ export function glassCalc(e, ceil, wallAt) {
         const F = M / Math.max(0.3, dd / 1000);
         loads.push([
           `Дверь ${p.i + 1}`,
-          `${Math.round(p.w)}×${Math.round(p.h)} мм, ${p.m.toFixed(1)} кг на ${n} петлях; вырывающее усилие верхней петли ≈ ${Math.round(F)} Н (${(F / 9.81).toFixed(0)} кгс)`
+          `${Math.round(p.w)}×${Math.round(p.h)} мм, ${fmtNum(p.m, 1)} кг на ${n} петлях; вырывающее усилие верхней петли ≈ ${Math.round(F)} Н (${(F / 9.81).toFixed(0)} кгс)`
         ]);
         if (n === 4)
           issues.push([
@@ -539,7 +544,7 @@ export function glassCalc(e, ceil, wallAt) {
         }
       } else if (dt === 'pivot') {
         add('piv', `Ось маятниковая пол–потолок (до 80 кг), ${fin}`, 1);
-        loads.push([`Дверь ${p.i + 1}`, `${p.m.toFixed(1)} кг на маятниковой оси`]);
+        loads.push([`Дверь ${p.i + 1}`, `${fmtNum(p.m, 1)} кг на маятниковой оси`]);
         if (p.m > 80) issues.push(['bad', `Дверь ${p.i + 1}: ${p.m.toFixed(0)} кг — больше 80 кг для оси`]);
         p.hs = 'L';
         p.notches.push(
@@ -551,7 +556,7 @@ export function glassCalc(e, ceil, wallAt) {
         add('rail', `Штанга-направляющая Ø25 с роликами, ${fin}`, (p.segL || p.w * 2) / 1000, 'м');
         add('roll', 'Ролик раздвижной двери (пара)', 1);
         add('guide', 'Направляющая нижняя (флажок)', 1);
-        loads.push([`Дверь ${p.i + 1}`, `${p.m.toFixed(1)} кг на 2 роликах: ${(p.m / 2).toFixed(1)} кг на ролик`]);
+        loads.push([`Дверь ${p.i + 1}`, `${fmtNum(p.m, 1)} кг на 2 роликах: ${fmtNum(p.m / 2, 1)} кг на ролик`]);
         if (p.m > 60)
           issues.push([
             'warn',

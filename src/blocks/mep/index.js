@@ -3,26 +3,36 @@ export {
   MEPM,
   mepmAsm,
   mepmInsert,
+  mepmLenKeep,
   mepmPartInfo,
   mepmPorts,
   mepmRun,
   mepmSetSlope,
   mepmStartAt,
   mepmSys,
-  mepmTurn
+  mepmTurn,
+  mepmXPorts
 } from './mepm-core.js';
 export {
   MEPC,
   MEPED,
   mepmArm,
   mepmCmd,
+  mepmCtxItems,
+  mepmCtxRun,
   mepmLineTool,
+  mepmPartHold,
   mepmPartLen,
+  mepmPartLock,
   mepmPartSlope,
   mepmPartSwap,
   mepmPartTurn,
-  mepmRefresh
+  mepmPlane,
+  mepmRefresh,
+  mepmRiserAt,
+  mepmRiserSpan
 } from './mepm-ed.js';
+export { mepmLevelLinks } from './mepm-levels.js';
 export {
   initMepMode,
   mepmCanOpen,
@@ -32,6 +42,7 @@ export {
   mepmFromAuto,
   mepmScope,
   mepmShow,
+  mepmSystem,
   mepmVariant
 } from './mepm-mode.js';
 export { MEPV, mepmProjW, mepmW } from './mepm-view.js';

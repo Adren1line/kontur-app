@@ -16,7 +16,8 @@ setTimeout(()=>{try{const out={};const dump=(k,ms)=>{out[k]=ms.map(m=>({pos:Arra
  // risers
  const rw=S.ents.find(e=>e.type==='fix'&&e.kind==='riserW');riserNodes(rw)[0].tap='angle';riserNodes(rw)[0].drop=-200;riserNodes(rw)[0].reducer=true;riserNodes(rw)[1].dir='left';riserNodes(rw)[1].evalve=true;documentState.docVer++;
  console.log('riserW ports',JSON.stringify(portsOf(rw).map(q=>[q.n,Math.round(q.z)])),'spec',FIXK.riserW.spec(rw).length);{const mb=MB(xfLocal(rw,0));FIXK.riserW.build(mb,rw);dump('riserW',mb.meshes())}
- const rk=S.ents.find(e=>e.type==='fix'&&e.kind==='riserK');XT.fix.action(rk,'rkadd');console.log('riserK ports',portsOf(rk).map(q=>q.n).join(','));{const mb=MB(xfLocal(rk,0));FIXK.riserK.build(mb,rk);dump('riserK',mb.meshes())}
+ // the sewer riser of the project is the riser assembly since v59.246 (plumbing/asm-riser.js): «+ Тройник» adds a tee part and a port
+ const rk=S.ents.find(e=>e.type==='asm'&&e.view==='riser');const n0=portsOf(rk).length;XT.asm.action(rk,'rsadd');if(portsOf(rk).length!==n0+1)throw new Error('rsadd: no port');console.log('riser ports',portsOf(rk).map(q=>q.n).join(','));dump('riserK',XT.asm.build3(rk))
  // vent shafts
  for(const k of Object.keys(VSK)){const e={type:'vshaft',...vsDefaults(k),p:P(0,0),rot:0,id:-1};const ms=XT.vshaft.build3(e);let t=0;ms.forEach(m=>t+=m.pos.length/9);console.log('vshaft',k,'tris',t,vsLayout(e).W+'x'+vsLayout(e).D);if(k==='mkd'||k==='brick')dump('vs_'+k,ms)}
  const vs=addEnt({type:'vshaft',...vsDefaults('brick'),p:P(0,0),rot:0,layer:'Вентиляция'});const sp=xSpec().find(x=>x[0].startsWith('Вентиляция: каналы'));console.log('vshaft spec',sp&&sp[1].map(r=>r.name+' '+r.q).join(' | '));

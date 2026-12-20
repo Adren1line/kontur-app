@@ -10,6 +10,7 @@
  *   the shared library. It is collected in the converter and saved with «Выгрузить всю библиотеку».
  */
 import { S } from '../../core/document.js';
+import { plural } from '../../core/geom.js';
 import { openCatalog } from '../../ui/catalog.js';
 import { ASSETS, idb } from '../catalog/index.js';
 import { esc, log } from '../uikit/index.js';
@@ -33,7 +34,7 @@ export async function exportLibrary(name) {
     created: Date.now(),
     assets
   });
-  if (saved) log(`Библиотека: в файл ${assets.length} элементов`);
+  if (saved) log(`Библиотека: в файл ${assets.length} ${plural(assets.length, 'элемент', 'элемента', 'элементов')}`);
 }
 /**
  * Adds a library (parsed file) to the catalogue; replace — the elements of the current library that are not used
@@ -93,7 +94,9 @@ export function pickLibrary(replace) {
         throw new Error('нужен файл каталога .json');
       }
       const n = await loadLibrary(o, replace);
-      log(`Библиотека «${o.name || f.name}»: ${replace ? 'заменена' : 'добавлено'} — ${n} элементов`);
+      log(
+        `Библиотека «${o.name || f.name}»: ${replace ? 'заменена' : 'добавлено'} — ${n} ${plural(n, 'элемент', 'элемента', 'элементов')}`
+      );
       openCatalog();
     } catch (e) {
       log('Не удалось загрузить библиотеку: ' + (e.message || e), true);

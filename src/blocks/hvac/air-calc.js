@@ -14,7 +14,22 @@
  */
 import { migrate } from '../../app/migrate.js';
 import { S, documentState, visible } from '../../core/document.js';
-import { P, add, cross, dist, dot, inPoly, mid, mul, nrm, polyArea, segPt, sub } from '../../core/geom.js';
+import {
+  P,
+  add,
+  cross,
+  dist,
+  dot,
+  fmtNum,
+  inPoly,
+  mid,
+  mul,
+  nrm,
+  plural,
+  polyArea,
+  segPt,
+  sub
+} from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { entsSplice, newId } from '../../core/model-api.js';
 import { query, queryAny } from '../../core/query.js';
@@ -1110,7 +1125,7 @@ export function avIssues() {
               out.push({
                 id: t.id,
                 lvl: 'warn',
-                msg: `Шум у решётки ≈ ${nz.L} дБ(А) > ${lim}: скорость на решётке ${nz.vf.toFixed(1)} м/с — увеличьте размер или поставьте две.`,
+                msg: `Шум у решётки ≈ ${nz.L} дБ(А) > ${lim}: скорость на решётке ${fmtNum(nz.vf, 1)} м/с — увеличьте размер или поставьте две.`,
                 p: t.p
               });
           }
@@ -1135,7 +1150,7 @@ export function avIssues() {
           out.push({
             id: a.ac.id,
             lvl: 'warn',
-            msg: `Кондиционер ${a.cap} кВт меньше теплопритоков ${(a.Q / 1000).toFixed(1)} кВт (${a.rooms.map(z => z.name).join(', ')}) — нужен ${a.fit ? a.fit + ' кВт' : 'второй блок'}.`,
+            msg: `Кондиционер ${a.cap} кВт меньше теплопритоков ${fmtNum(a.Q / 1000, 1)} кВт (${a.rooms.map(z => z.name).join(', ')}) — нужен ${a.fit ? a.fit + ' кВт' : 'второй блок'}.`,
             p: a.ac.p
           });
       if (C.acs.length)
@@ -1144,7 +1159,7 @@ export function avIssues() {
             out.push({
               id: z.id,
               lvl: 'info',
-              msg: `${z.name || 'Помещение'}: теплопритоки ${(l.Q / 1000).toFixed(1)} кВт, кондиционер его не обслуживает.`,
+              msg: `${z.name || 'Помещение'}: теплопритоки ${fmtNum(l.Q / 1000, 1)} кВт, кондиционер его не обслуживает.`,
               p: avCenter(z)
             });
       for (const net of avSystems()) {
@@ -1158,7 +1173,7 @@ export function avIssues() {
             out.push({
               id: pc.d.id,
               lvl: 'warn',
-              msg: `${net.sys}: скорость ${pc.v.toFixed(1)} м/с > ${pc.vmax} на участке ${Math.round(pc.flow)} м³/ч — увеличьте сечение до ${sgT} (Подобрать сечения).`,
+              msg: `${net.sys}: скорость ${fmtNum(pc.v, 1)} м/с > ${pc.vmax} на участке ${Math.round(pc.flow)} м³/ч — увеличьте сечение до ${sgT} (Подобрать сечения).`,
               p: pc.pts[0]
             });
           }
@@ -1201,7 +1216,7 @@ export function avIssues() {
           out.push({
             id: (net.pieces.find(p => !p.up && p.d) || net.pieces.find(p => p.d)).d.id,
             lvl: 'warn',
-            msg: `${net.sys}: ${net.loose} участков не связаны с сетью — проверьте стыки.`,
+            msg: `${net.sys}: ${net.loose} ${plural(net.loose, 'участок не связан', 'участка не связаны', 'участков не связаны')} с сетью — проверьте стыки.`,
             p: (net.pieces.find(p => !p.up && p.d) || net.pieces[0]).pts[0]
           });
       }

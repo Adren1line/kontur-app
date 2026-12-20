@@ -14,7 +14,7 @@
  * (−T street face … 0 room face), z from the floor of the level.
  */
 import { ctx } from '../../../core/env.js';
-import { P, add, ang, cross, dot, fmt, mul, sub } from '../../../core/geom.js';
+import { P, add, ang, cross, dot, fmt, fmtNum, mul, sub } from '../../../core/geom.js';
 import { MB } from '../../../core/mesh.js';
 import { defineTools } from '../../commands/index.js';
 import { cGrp, esc, openGroups } from '../../uikit/index.js';
@@ -691,7 +691,7 @@ export function aluChecks(e) {
       if (k.t === 'glass' && (A > 7 || A * M.gl.kg > 250))
         W(
           'warn',
-          `${nm}: стеклопакет ${Math.round(w)}×${Math.round(h)} (${A.toFixed(1)} м², ≈ ${Math.round(A * M.gl.kg)} кг) — крупноформат: монтаж вакуумными присосками, проверьте предельный размер у производителя.`
+          `${nm}: стеклопакет ${Math.round(w)}×${Math.round(h)} (${fmtNum(A, 1)} м², ≈ ${Math.round(A * M.gl.kg)} кг) — крупноформат: монтаж вакуумными присосками, проверьте предельный размер у производителя.`
         );
       if (Math.max(w, h) > 6000)
         W('bad', `${nm}: сторона ${Math.round(Math.max(w, h))} мм больше максимального формата стекла (6000).`);

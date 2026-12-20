@@ -6,6 +6,7 @@
  * separate parts (cfg.parts) and the explicit connections between their ports (cfg.links); nothing is joined by itself. The operations on the set are in
  * manifold-ops.js, the editor in manifold-ed.js.
  */
+import { plural } from '../../core/geom.js';
 import {
   asmClashBoxes,
   asmDot,
@@ -1058,7 +1059,7 @@ export function mpSpec(e) {
       switch (K.fam) {
         case 'bar':
           add(
-            `Коллектор ${PSYS[pr.sys].n} ${pr.dn} на ${Math.max(1, +pr.n || 1)} выходов ${pr.out}${pr.ufh ? ' (гребёнка ТП)' : ''}`
+            `Коллектор ${PSYS[pr.sys].n} ${pr.dn} на ${Math.max(1, +pr.n || 1)} ${plural(Math.max(1, +pr.n || 1), 'выход', 'выхода', 'выходов')} ${pr.out}${pr.ufh ? ' (гребёнка ТП)' : ''}`
           );
           add('Кронштейн крепления коллектора', 2);
           break;

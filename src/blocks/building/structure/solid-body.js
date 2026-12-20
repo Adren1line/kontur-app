@@ -15,7 +15,7 @@
 import { csgFrame, csgPolyArea, csgSubtract, csgUnion, prismSolid, solidBBox, solidVolume } from '../../../core/csg.js';
 import { S, ensureLayer, view } from '../../../core/document.js';
 import { TFONT, ctx } from '../../../core/env.js';
-import { P, inPoly } from '../../../core/geom.js';
+import { P, fmtNum, inPoly } from '../../../core/geom.js';
 import { MB } from '../../../core/mesh.js';
 import { XT } from '../../../core/xt.js';
 import { cR, esc, xGroups } from '../../uikit/index.js';
@@ -629,7 +629,7 @@ XT.solid = {
     const Q = solidCalc(e);
     const rows = Q.parts.map(p => [
       p.ins ? '↳ ' + p.n : p.n,
-      `${p.A != null ? p.A.toFixed(2) + ' м² · ' : ''}${p.V.toFixed(3)} м³ · ${Math.round(p.kg)} кг`,
+      `${p.A != null ? fmtNum(p.A, 2) + ' м² · ' : ''}${fmtNum(p.V, 3)} м³ · ${Math.round(p.kg)} кг`,
       'r'
     ]);
     return (
@@ -656,13 +656,13 @@ XT.solid = {
               .filter(p => p.frame)
               .map(p => [
                 'Каркас: ' + p.frame.P.n,
-                `${(p.frame.total / 1000).toFixed(1)} м · стоек ${p.frame.nStud} · по основанию ${(p.frame.base / 1000).toFixed(1)} м`,
+                `${fmtNum(p.frame.total / 1000, 1)} м · стоек ${p.frame.nStud} · по основанию ${fmtNum(p.frame.base / 1000, 1)} м`,
                 'r'
               ]),
             ...rows,
             ...Q.fins.map(f => [
               f.n + (f.tw ? ` ${f.tw}×${f.th}` : ''),
-              `${f.A.toFixed(2)} м²${f.pcs ? ' · ' + f.pcs + ' шт' : ''}`,
+              `${fmtNum(f.A, 2)} м²${f.pcs ? ' · ' + f.pcs + ' шт' : ''}`,
               'r'
             ]),
             ['Масса конструкции и отделки', `${Math.round(Q.mass)} кг`, 'r']

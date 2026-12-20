@@ -5,6 +5,7 @@
  */
 import { S, documentState, hideReset } from '../../core/document.js';
 import { cv } from '../../core/env.js';
+import { plural } from '../../core/geom.js';
 import { changed, fileMarkSaved, fileUnsaved, pushUndo, restore } from '../../core/history.js';
 import { xInit } from '../../core/model-api.js';
 import { docShapeError } from '../../core/sanity.js';
@@ -322,7 +323,7 @@ export async function openKontur(f) {
     fileMarkSaved();
     zoomExtents();
     log(
-      `Проект открыт: ${S.ents.length} объектов${o.meta && o.meta.saved ? ' · сохранён ' + new Date(o.meta.saved).toLocaleString('ru-RU') : ''}`
+      `Проект открыт: ${S.ents.length} ${plural(S.ents.length, 'объект', 'объекта', 'объектов')}${o.meta && o.meta.saved ? ' · сохранён ' + new Date(o.meta.saved).toLocaleString('ru-RU') : ''}`
     );
   } catch (e) {
     log('Не удалось открыть: ' + (e.message || e), true);
@@ -399,7 +400,7 @@ export async function openJson(f) {
       changed();
       fileMarkSaved();
       zoomExtents();
-      log(`Проект открыт: ${S.ents.length} объектов`);
+      log(`Проект открыт: ${S.ents.length} ${plural(S.ents.length, 'объект', 'объекта', 'объектов')}`);
     } else if (o.format === 'kontur-catalog') {
       // a catalogue file adds to the catalogue, never over a built-in model (SEC-9)
       const assets = checkAssets(o.assets || []).filter(a => !(ASSETS.get(a.id) || {}).builtin);

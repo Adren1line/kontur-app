@@ -8,6 +8,7 @@
  */
 import { S, documentState, view, visible } from '../../core/document.js';
 import { TFONT, ctx } from '../../core/env.js';
+import { fmtNum, plural } from '../../core/geom.js';
 import { MB } from '../../core/mesh.js';
 import { XT } from '../../core/xt.js';
 import { byId } from '../building/index.js';
@@ -199,7 +200,7 @@ export function psuPlan() {
           lvl: n > 1 ? 'warn' : 'bad',
           msg:
             n > 1
-              ? `Мощность ${c.P} Вт больше, чем у одного БП серии (${series[series.length - 1].m}) с запасом 20 % — потребитель разделён на ${n} участка, каждый со своим БП и линией.`
+              ? `Мощность ${c.P} Вт больше, чем у одного БП серии (${series[series.length - 1].m}) с запасом 20 % — потребитель разделён на ${n} ${plural(n, 'участок', 'участка', 'участков')}, каждый со своим БП и линией.`
               : `Мощность ${c.P} Вт больше, чем у самого мощного БП (${series[series.length - 1].m}) с запасом 20 % — разделите нагрузку или питайте из щитка БП.`
         });
         continue;
@@ -245,7 +246,7 @@ export function psuPlan() {
         issues.push({
           id: c.id,
           lvl: 'bad',
-          msg: `Линия ${c.U} В ${Math.round(Pl)} Вт, ${Lm.toFixed(1)} м: падение напряжения ${cab.dU.toFixed(1)} % даже при сечении ${cab.S} мм² — перенесите БП ближе (щиток БП / рядом с потребителем) или поднимите напряжение до 48 В.`
+          msg: `Линия ${c.U} В ${Math.round(Pl)} Вт, ${fmtNum(Lm, 1)} м: падение напряжения ${fmtNum(cab.dU, 1)} % даже при сечении ${cab.S} мм² — перенесите БП ближе (щиток БП / рядом с потребителем) или поднимите напряжение до 48 В.`
         });
       if (T.local)
         issues.push({
@@ -367,7 +368,7 @@ function eoutPanel(e) {
     if (ln)
       info += cR(
         'Линия',
-        `ПВС 2×${String(ln.S).replace('.', ',')} · ${ln.L.toFixed(1)} м · ${ln.I.toFixed(2)} А · ΔU ${ln.dU.toFixed(1)} %`
+        `ПВС 2×${String(ln.S).replace('.', ',')} · ${fmtNum(ln.L, 1)} м · ${fmtNum(ln.I, 2)} А · ΔU ${fmtNum(ln.dU, 1)} %`
       );
     if (ps)
       info += cR(
@@ -459,7 +460,7 @@ function psuboxMesh(e) {
       x += it.w + 30;
     }
   } else {
-    mb.tag(`Щиток DIN на ${L.box} модулей`);
+    mb.tag(`Щиток DIN на ${L.box} ${plural(L.box, 'модуль', 'модуля', 'модулей')}`);
     mb.box(-L.W / 2, -L.D, z - L.H / 2, L.W / 2, 0, z + L.H / 2, '#eceae6');
     mb.tag('Дверца (прозрачная)');
     mb.box(-L.W / 2 + 5, -L.D - 3, z - L.H / 2 + 5, L.W / 2 - 5, -L.D, z + L.H / 2 - 5, '#cfe0ee', 0.35);

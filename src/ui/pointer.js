@@ -23,7 +23,7 @@ import {
   removeVertex,
   straightenEdge
 } from '../blocks/drafting/index.js';
-import { mepmEnterFor } from '../blocks/mep/index.js';
+import { mepmCtxRun, mepmEnterFor } from '../blocks/mep/index.js';
 import {
   acquire,
   cur,
@@ -547,6 +547,7 @@ function initPointerRest() {
     else if (['move', 'copy', 'rotate', 'array', 'matchprop'].includes(a)) startCmd(a);
     else if (a === 'similar') selectSimilar();
     else if (a === 'mepopen') mepmEnterFor(selEnts()[0]);
+    else if (a.startsWith('mep:')) mepmCtxRun(a.slice(4));
     else if (a === 'props') {
       const x = selEnts()[0];
       if (x) openObj(x);

@@ -29,7 +29,7 @@ floor-outlets.js: напольные выходы — электрические
 |---|---|---|
 | `allInstPorts` | `src/blocks/routing/asset-ports.js` | plumbing (1) |
 | `drawInstPorts` | `src/blocks/routing/asset-ports.js` | view2d (1) |
-| `entPortAt` | `src/blocks/routing/asset-ports.js` | assembly (1) |
+| `entPortAt` | `src/blocks/routing/asset-ports.js` | assembly (1), plumbing (1) |
 | `entPorts` | `src/blocks/routing/asset-ports.js` | mep (2), assembly (1), shell (1) |
 | `portHooks` | `src/blocks/routing/asset-ports.js` | assembly (1), heating (1), hvac (1), plumbing (1) |
 | `ACL_STD` | `src/blocks/routing/engineering-data.js` | hvac (1) |
@@ -91,7 +91,7 @@ floor-outlets.js: напольные выходы — электрические
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 3 / 12 | ок |
+| geometry | 0 | 3 / 13 | ок |
 | kernel | 0 | 4 / 8 | ок |
 | model | 1 | 5 / 14 | ок |
 | catalog | 2 | 1 / 1 | мимо depends |
@@ -128,12 +128,12 @@ floor-outlets.js: напольные выходы — электрические
 |---|---|---|
 | `src/blocks/routing/asset-ports.js` | 126 | Connection anchors of catalogue elements made in the converter (modelling: water, drain, heating, gas, power, low-current, ventilation, condensate) |
 | `src/blocks/routing/engineering-data.js` | 316 | Engineering reference data: cables, breakers, laying methods, device kinds, groups, ventilation systems and ducts |
-| `src/blocks/routing/floor-outlets.js` | 592 | Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes for 2…4 posts with any inserts (230 V sockets, RJ45, USB, TV, HDMI), pop-up so… |
+| `src/blocks/routing/floor-outlets.js` | 598 | Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes for 2…4 posts with any inserts (230 V sockets, RJ45, USB, TV, HDMI), pop-up so… |
 | `src/blocks/routing/flow-path.js` | 434 | «Путь и направление» сети: по выделенной трубе или проводу находит всю связную линию (трасса) и ориентирует её по топологии от источника к потребителям (или на… |
 | `src/blocks/routing/index.js` | 58 | Публичный API блока routing; генерируется tools/imports.js — не править вручную |
 | `src/blocks/routing/panel-designations.js` | 103 | Position designations of the panel apparatus (ГОСТ 2.710, through numbering over the panel): one source for the single-line diagram and the list of the apparat… |
 
-Итого: 6 модулей, 1629 строк.
+Итого: 6 модулей, 1635 строк.
 <!-- auto:end -->
 
 ## Инварианты

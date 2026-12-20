@@ -25,7 +25,7 @@ const PK_DI = {
  * The least slope of a horizontal sewer pipe of the outer diameter d, mm — the one rule of the program for the checks of an assembly of the MEP mode
  * (pkmChecks, the system record `slopeMin`) and for the simulation (mepsim-core.js): СП 30.13330.2020, 19.1 — a piece whose self-cleaning is not shown by
  * calculation is laid at the slope 1/d (СП 40-107-2003, 4.14: «не менее 1/D»; D — the outer diameter in mm, СП 30.13330.2016, 8.4.2). The knowledge base:
- * «20 Монтаж и нормы/Нормы MEP — канализация (для симуляции).md», section 4. The table SEW_MIN (pipes.js) stays for the auto route only.
+ * «20 Монтаж и нормы/Нормы MEP — канализация (для симуляции).md», section 4. The same rule lays the auto route and checks the pipes (the old table SEW_MIN is gone).
  * @param {number} d  the outer diameter (DN of the series), mm
  * @returns {number|null}  the slope (a fraction), null without a diameter
  */

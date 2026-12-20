@@ -16,6 +16,7 @@ export {
   asmLinkEnds,
   asmLinkOf,
   asmLinked,
+  asmMate,
   asmMirror,
   asmMove,
   asmPart,
@@ -45,6 +46,7 @@ export {
   asmSpecRows,
   asmSummary,
   asmUndock,
+  asmViewOf,
   asmW
 } from './asm-type.js';
 export {

@@ -83,7 +83,7 @@ export const WSDEF = [
     ab: 'Сант.',
     g: [
       ['Трубы', ['pipe', 'sewergen', 'watergen']],
-      ['Стояки и ввод', ['riserw', 'riserk', 'manifold', 'wout']],
+      ['Стояки и ввод', ['riserw', 'mepriser', 'manifold', 'wout']],
       ['Инсталляции', ['inst']],
       ['Канализация', ['drain', 'vtrap', 'clamps']],
       ['Чистовая', ['wcfloor', 'sink', 'bath', 'mixer', 'towel', 'gshower']],
@@ -258,7 +258,7 @@ export const TLBL = {
   wheater: 'Проточный',
   drain: 'Трап',
   riserw: 'Стояк воды',
-  riserk: 'Стояк канализ.',
+  mepriser: 'Стояк канализ.',
   inst: 'Инсталляция',
   gshower: 'Душ. стекло',
   rad: 'Радиатор',

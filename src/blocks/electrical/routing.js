@@ -14,6 +14,7 @@ import {
   dist,
   dot,
   fmt,
+  fmtNum,
   inPoly,
   mid,
   mul,
@@ -1315,7 +1316,7 @@ export function wireEngCaption(e, R = wireRoute(e), pts) {
   if (an > Math.PI / 2) an -= Math.PI;
   if (an < -Math.PI / 2) an += Math.PI;
   return {
-    t: `${WKN[wireKind(e)]} · гофра Ø${R.gof} · ${String(e.cable).replace('ВВГнг(А)-LS ', '')} · ${(R.len / 1000).toFixed(1)} м`,
+    t: `${WKN[wireKind(e)]} · гофра Ø${R.gof} · ${String(e.cable).replace('ВВГнг(А)-LS ', '')} · ${fmtNum(R.len / 1000, 1)} м`,
     s: w2s(mid(a, b)),
     an,
     font: '11px "IBM Plex Mono", monospace',

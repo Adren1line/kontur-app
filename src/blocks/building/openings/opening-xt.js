@@ -10,7 +10,7 @@
  * Entity: { type:'door'|'window', host (wall id), t, w, h, sill, flip, hand, cfg, … } — see doors.js, windows.js.
  */
 import { closedSegs } from '../../../core/entity-geometry.js';
-import { dot, fmt, inPoly, mid, sub } from '../../../core/geom.js';
+import { dot, fmt, inPoly, mid, plural, sub } from '../../../core/geom.js';
 import { XT } from '../../../core/xt.js';
 import { drawOpening } from '../../view2d/index.js';
 import { buildDoor3, buildWin3 } from '../../view3d/index.js';
@@ -159,10 +159,18 @@ XT.door = {
     if (e.cfg && e.cfg.mode === 'entry') {
       const en = e.cfg.entry || defEntry();
       const S_ = 'Входные двери';
-      put(S_, 'ed', { name: `Дверь входная металлическая, ${en.insul}, ${en.seal} контура уплотнения`, u: 'шт' }, r => {
-        r.q++;
-        r.ids.push(e.id);
-      });
+      put(
+        S_,
+        'ed',
+        {
+          name: `Дверь входная металлическая, ${en.insul}, ${en.seal} ${plural(en.seal, 'контур', 'контура', 'контуров')} уплотнения`,
+          u: 'шт'
+        },
+        r => {
+          r.q++;
+          r.ids.push(e.id);
+        }
+      );
       put(S_, 'el' + en.locks, { name: 'Замок (основной + дополнительный)', u: 'шт' }, r => {
         r.q += en.locks;
         r.ids.push(e.id);

@@ -6,7 +6,7 @@
 import { S, ensureLayer, ovDraw, view } from '../../core/document.js';
 import { closedSegs } from '../../core/entity-geometry.js';
 import { C, D2R, TAU, ctx } from '../../core/env.js';
-import { P, add, dist, fmt, inPoly, mid, mul } from '../../core/geom.js';
+import { P, add, dist, fmt, fmtNum, inPoly, mid, mul } from '../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../core/history.js';
 import { MB, roundPath } from '../../core/mesh.js';
 import { query, queryAny } from '../../core/query.js';
@@ -620,11 +620,11 @@ export function acChecks(e) {
       'Фанкойл: подача и обратка теплоносителя / холодоносителя от чиллера или котла, узел обвязки с клапаном и балансировкой, дренаж.'
     ]);
   else {
-    if (L > max) out.push(['bad', `Трасса ${L.toFixed(1)} м длиннее допустимой ${max} м для ${cap} кВт.`]);
+    if (L > max) out.push(['bad', `Трасса ${fmtNum(L, 1)} м длиннее допустимой ${max} м для ${cap} кВт.`]);
     if (L > 5)
       out.push([
         'info',
-        `Трасса ${L.toFixed(1)} м: дозаправка хладагентом ≈${Math.round((L - 5) * 20)} г (сверх 5 м заводской заправки).`
+        `Трасса ${fmtNum(L, 1)} м: дозаправка хладагентом ≈${Math.round((L - 5) * 20)} г (сверх 5 м заводской заправки).`
       ]);
     if (L < 3) out.push(['info', 'Трасса короче 3 м — шумно и плохо для компрессора; сделайте петлю или 3 м.']);
   }
@@ -819,7 +819,7 @@ XT.ac = {
         ctx.font = '10px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(
-          `${e.name || 'К'} ${String(acCap(e)).replace('.', ',')} кВт${e.out ? ` · трасса ${(acLen(e) / 1000).toFixed(1)} м` : ''}`,
+          `${e.name || 'К'} ${String(acCap(e)).replace('.', ',')} кВт${e.out ? ` · трасса ${fmtNum(acLen(e) / 1000, 1)} м` : ''}`,
           s.x,
           s.y
         );
@@ -945,7 +945,7 @@ XT.ac = {
                 ...(acSup(e) === 'cam'
                   ? [
                       ['· патрубков', 'cn', 'n'],
-                      ['· Ø патрубков', 'cd', 's', [100, 125, 160, 200, 250, 315].map(d => [d, 'ø' + d])],
+                      ['· Ø патрубков', 'cd', 's', [100, 125, 160, 200, 250, 315].map(d => [d, 'Ø' + d])],
                       ['· глубина камеры, мм', 'ch', 'n']
                     ]
                   : acSup(e) === 'rect'
@@ -962,7 +962,7 @@ XT.ac = {
                 ...(acRet(e) === 'cam'
                   ? [
                       ['· патрубков ', 'rn', 'n'],
-                      ['· Ø патрубков ', 'rd', 's', [100, 125, 160, 200, 250, 315].map(d => [d, 'ø' + d])],
+                      ['· Ø патрубков ', 'rd', 's', [100, 125, 160, 200, 250, 315].map(d => [d, 'Ø' + d])],
                       ['· глубина камеры, мм ', 'rch', 'n']
                     ]
                   : acRet(e) === 'rect'
@@ -1019,13 +1019,13 @@ XT.ac = {
       ],
       [
         'Трасса',
-        `${(acLen(e) / 1000).toFixed(1)} м`,
+        `${fmtNum(acLen(e) / 1000, 1)} м`,
         `${cR('Медь', `${ACP[acCap(e)][0]} + ${ACP[acCap(e)][1]}`)}${cR('Точек поворота', (e.route || []).length)}${S.ents
           .filter(l => l.type === 'acl' && l.ac === e.id)
           .map(l =>
             cR(
               l.kind === 'drain' ? 'Дренаж отдельно' : 'Фреон отдельно',
-              `${(l.kind === 'drain' ? aclLen(l) : aclLen(l)) / 1000 > 0 ? (aclLen(l) / 1000).toFixed(1) + ' м' : '—'}${l.kind === 'drain' ? ' · мин. i ' + (aclMinSlope(l) * 100).toFixed(1).replace('.', ',') + ' %' : ''}`
+              `${(l.kind === 'drain' ? aclLen(l) : aclLen(l)) / 1000 > 0 ? fmtNum(aclLen(l) / 1000, 1) + ' м' : '—'}${l.kind === 'drain' ? ' · мин. i ' + (aclMinSlope(l) * 100).toFixed(1).replace('.', ',') + ' %' : ''}`
             )
           )
           .join(
@@ -1160,7 +1160,7 @@ XT.ac = {
       const n = Math.round(+e.cn || 3),
         rn = Math.round(+e.rn || 2);
       if (acSup(e) === 'cam')
-        put(S_, `accs${n}-${e.cd}`, { name: `Камера подачи с ${n} патрубками ø${+e.cd || 160}`, u: 'шт' }, r => {
+        put(S_, `accs${n}-${e.cd}`, { name: `Камера подачи с ${n} патрубками Ø${+e.cd || 160}`, u: 'шт' }, r => {
           r.q++;
           r.ids.push(e.id);
         });
@@ -1180,7 +1180,7 @@ XT.ac = {
         r.ids.push(e.id);
       });
       if (acRet(e) === 'cam')
-        put(S_, `accr${rn}-${e.rd}`, { name: `Камера забора с ${rn} патрубками ø${+e.rd || 200}`, u: 'шт' }, r => {
+        put(S_, `accr${rn}-${e.rd}`, { name: `Камера забора с ${rn} патрубками Ø${+e.rd || 200}`, u: 'шт' }, r => {
           r.q++;
           r.ids.push(e.id);
         });

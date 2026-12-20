@@ -6,7 +6,7 @@
  * The link graph is built from the ends of the cables (netline) and from devices standing next to each other (patch cord). Orders of the rules: 110, 111.
  */
 import { S, visible } from '../../core/document.js';
-import { P, dist, polyCentroid } from '../../core/geom.js';
+import { P, dist, plural, polyCentroid } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { checkRule } from '../checks/index.js';
 import { DEVK } from '../routing/index.js';
@@ -111,7 +111,7 @@ checkRule('net-devices', {
           e,
           'warn',
           netPorts(e)
-            ? `${nm}: занято ${used} портов, а их ${netPorts(e)} — добавьте коммутатор или возьмите модель с большим числом портов.`
+            ? `${nm}: занято ${used} ${plural(used, 'порт', 'порта', 'портов')}, а их ${netPorts(e)} — добавьте коммутатор или возьмите модель с большим числом портов.`
             : `${nm}: у устройства нет LAN-порта, а к нему подведён кабель.`,
           e.p
         );
@@ -161,7 +161,7 @@ checkRule('net-devices', {
           add(
             e,
             'info',
-            `${nm}: цепочка из ${rl.hops} звеньев — скорость за ним ≈ ${Math.round(rl.cap)} Мбит/с, лучше соединить кабелем.`,
+            `${nm}: цепочка из ${rl.hops} ${plural(rl.hops, 'звена', 'звеньев', 'звеньев')} — скорость за ним ≈ ${Math.round(rl.cap)} Мбит/с, лучше соединить кабелем.`,
             e.p
           );
       }

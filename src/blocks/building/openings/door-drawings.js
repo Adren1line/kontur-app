@@ -10,6 +10,7 @@
  * the swing side, into the wall negative), z — up from the clean floor.
  */
 import { S, uiHooks } from '../../../core/document.js';
+import { plural } from '../../../core/geom.js';
 import { dimS, fdFrame, fdScale, niceK, svgL, svgR, svgT } from '../../furniture/index.js';
 import { esc, escNum } from '../../uikit/index.js';
 import { getProf } from '../walls/profiles.js';
@@ -549,7 +550,7 @@ export function sealCalc(e, M) {
         : thr === 'profile'
           ? 'низ — порог с уплотнителем'
           : 'низ — без уплотнения (зазор ' + (c.leaf.gapFloor || 0) + ' мм)',
-    name: `Уплотнитель ${SEAL_T[st] ? SEAL_T[st].toLowerCase() : ''}${contours > 1 ? `, ${contours} контура` : ''}`
+    name: `Уплотнитель ${SEAL_T[st] ? SEAL_T[st].toLowerCase() : ''}${contours > 1 ? `, ${contours} ${plural(contours, 'контур', 'контура', 'контуров')}` : ''}`
   };
 }
 
@@ -1146,7 +1147,7 @@ function ddLeaf(D, li) {
   s += svgT(
     32,
     14,
-    `${D.parts.find(p => p.leaf === l).name}: вид спереди  М ${fdScale(k)}`,
+    `${D.parts.find(p => p.leaf === l).name}: вид спереди М ${fdScale(k)}`,
     3.4,
     'start',
     'font-weight="600"'
@@ -1289,7 +1290,7 @@ function ddLeaf(D, li) {
   const k3 = niceK(Math.min(60 / th, 1));
   const sx0 = 272,
     sy0 = 40;
-  s += svgT(sx0 - 10, 22, `Разрез по толщине  М ${fdScale(k3)}`, 3.2, 'start', 'font-weight="600"');
+  s += svgT(sx0 - 10, 22, `Разрез по толщине М ${fdScale(k3)}`, 3.2, 'start', 'font-weight="600"');
   const sw = Math.min(w / 2, 55 / k3);
   let yy = sy0;
   for (const [name, t] of B.layers) {
@@ -1373,7 +1374,7 @@ function ddFrame(D) {
   let s = HATCH;
   const k = niceK(Math.min(330 / (D.parts.find(p => p.key === 'post-h').L + 50), 1));
   const ox = 40;
-  s += svgT(32, 14, `Коробка: детали, вид на четверть  М ${fdScale(k)}`, 3.4, 'start', 'font-weight="600"');
+  s += svgT(32, 14, `Коробка: детали, вид на четверть М ${fdScale(k)}`, 3.4, 'start', 'font-weight="600"');
   const bar = (p, y, list) => {
     let t = svgT(ox, y - 3, `Поз. ${p.no}. ${p.name} — ${p.qty} шт, рез ${p.cut}`, 2.8, 'start', 'font-weight="600"');
     const Lk = p.L * k,
@@ -1432,7 +1433,7 @@ function ddFrame(D) {
   const k2 = niceK(Math.min(60 / D.frD, 90 / D.frW, 2));
   const sx = 60,
     sy = 150;
-  s += svgT(sx - 20, sy - 6, `Сечение коробки  М ${fdScale(k2)}`, 3.2, 'start', 'font-weight="600"');
+  s += svgT(sx - 20, sy - 6, `Сечение коробки М ${fdScale(k2)}`, 3.2, 'start', 'font-weight="600"');
   const pts = M.fr.pts.map(p => [sx + p[0] * k2, sy - p[1] * k2]);
   s += poly(pts, 0.45, 'url(#ddH)');
   s += dimS(sx, sy - 0 * k2 - 3, sx + D.frW * k2, sy - 3, 5, D.frW, 2.6);
@@ -1462,7 +1463,7 @@ function ddTrim(D) {
     const k = niceK(Math.min(70 / Math.max(pd, 1), 70 / Math.max(pw, 1), 2));
     const x0 = Math.min(...pts.map(p => p[0])),
       y0 = Math.max(...pts.map(p => p[1]));
-    let t = svgT(x - 10, 26, `${title}  М ${fdScale(k)}`, 3, 'start', 'font-weight="600"');
+    let t = svgT(x - 10, 26, `${title} М ${fdScale(k)}`, 3, 'start', 'font-weight="600"');
     t += poly(
       pts.map(p => [x + (p[0] - x0) * k, 40 + (y0 - p[1]) * k]),
       0.45,
@@ -1528,7 +1529,7 @@ function ddTrim(D) {
 /* ---------- sheet 5: milling details ---------- */
 function ddMills(D, page = 0) {
   let s = HATCH;
-  s += svgT(32, 14, 'Узлы врезки фурнитуры  М 1:2', 3.4, 'start', 'font-weight="600"');
+  s += svgT(32, 14, 'Узлы врезки фурнитуры М 1:2', 3.4, 'start', 'font-weight="600"');
   const k = 0.5;
   const seen = new Set();
   const cells = [];

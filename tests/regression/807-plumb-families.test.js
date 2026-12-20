@@ -17,7 +17,7 @@ setTimeout(() => {
     const ws = WSDEF.find(w => w.id === 'plumb');
     const grp = Object.fromEntries(ws.g);
     ok(grp['Инсталляции'].join() === 'inst', 'the installation frames have their own group');
-    ok(grp['Стояки и ввод'].includes('riserw') && grp['Стояки и ввод'].includes('riserk') && !grp['Стояки и ввод'].includes('inst'), 'the risers are apart');
+    ok(grp['Стояки и ввод'].includes('riserw') && grp['Стояки и ввод'].includes('mepriser') && !grp['Стояки и ввод'].includes('inst'), 'the risers are apart');
     const all = ws.g.flatMap(g => g[1]);
     ok(!all.includes('fix'), 'no «any fixture» button on the palette');
     ok(new Set(all).size === all.length, 'a tool stands in one group');
@@ -41,7 +41,7 @@ setTimeout(() => {
     ok(/Гигиенический/.test(c3.prompt()) && c3.onInput('гигиенический') === true, 'the mixer tool takes the hygienic shower');
     // the typed command without a kind still knows every word
     const c0 = mkFix();
-    ok(c0.onInput('ванна') === true && c0.onInput('стояк') === true, 'САНТЕХПРИБОР takes any kind');
+    ok(c0.onInput('ванна') === true && c0.onInput('стоякв') === true, 'САНТЕХПРИБОР takes any kind');
     mkFix.k = undefined;
     console.log('ALL OK');
   } catch (err) {

@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/view3d/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/view3d/batch.js (390 строк)
+### src/blocks/view3d/batch.js (405 строк)
 
 Static merge of small meshes for the main 3D view (lod2): many small objects of the same material in one area are drawn as ONE mesh, so that a villa costs hund…
 
@@ -15,15 +15,16 @@ Static merge of small meshes for the main 3D view (lod2): many small objects of 
 | `visibleUp` | 94 | — | Visible with every parent |
 | `why` | 99 | — | Why a chunk is not as it was built ('' — it is): 'obj' an object left the scene, 'node' a node is hidden or moved, 'mat' a material or a pa… |
 | `valid` | 106 | — | Is a chunk still as it was built? |
-| `mergeChunk` | 108 | — | Merges the candidates of a chunk into meshes (world coordinates, normals carried over from each piece) |
-| `dropChunk` | 190 | — | Frees the merged copies of a chunk |
-| `collect` | 200 | — | Gathers the candidates of the whole scene by chunk (a Map chunk key → [candidate]) |
-| `buildPass` | 250 | — | Builds (or rebuilds) the chunks that differ from the scene; one pass from a timer |
-| `batchStats` | 311 | — | Numbers of the merge for the tests and the diagnostics |
-| `batchCheck` | 323 | — | For the diagnostics: [chunk key, items, reason it is not used ('' — used)] of every chunk |
-| `batchClear` | 328 | — | Forgets everything built (the merged copies are freed) |
-| `batchBegin` | 342 | в | Starts the merged drawing for one frame: the chunks that are still as they were built are shown, their single meshes are put on a layer the… |
-| `batchItems` | 383 | — | The single meshes that are drawn by the merged copies now (a Set), for the tests |
+| `matKey` | 117 | — | The key of a material in the merge: a number given to the very object |
+| `mergeChunk` | 123 | — | Merges the candidates of a chunk into meshes (world coordinates, normals carried over from each piece) |
+| `dropChunk` | 205 | — | Frees the merged copies of a chunk |
+| `collect` | 215 | — | Gathers the candidates of the whole scene by chunk (a Map chunk key → [candidate]) |
+| `buildPass` | 265 | — | Builds (or rebuilds) the chunks that differ from the scene; one pass from a timer |
+| `batchStats` | 326 | — | Numbers of the merge for the tests and the diagnostics |
+| `batchCheck` | 338 | — | For the diagnostics: [chunk key, items, reason it is not used ('' — used)] of every chunk |
+| `batchClear` | 343 | — | Forgets everything built (the merged copies are freed) |
+| `batchBegin` | 357 | в | Starts the merged drawing for one frame: the chunks that are still as they were built are shown, their single meshes are put on a layer the… |
+| `batchItems` | 398 | — | The single meshes that are drawn by the merged copies now (a Set), for the tests |
 
 ### src/blocks/view3d/build.js (1382 строк)
 

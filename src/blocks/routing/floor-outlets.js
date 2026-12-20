@@ -12,7 +12,7 @@
  */
 import { view } from '../../core/document.js';
 import { TAU, TFONT, ctx } from '../../core/env.js';
-import { fmt } from '../../core/geom.js';
+import { fmt, plural } from '../../core/geom.js';
 import { pushUndo } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { CUTK, floorAt } from '../building/index.js';
@@ -121,7 +121,10 @@ function foChecks(e) {
     foMods(e).forEach((p, i) => {
       const m = p.reduce((a, k) => a + ((FLM[k] || {}).m || 1), 0);
       if (m > 2)
-        out.push(['bad', `Пост ${i + 1}: ${m} модуля — в пост помещается 2 модуля (одна розетка или две вставки).`]);
+        out.push([
+          'bad',
+          `Пост ${i + 1}: ${m} ${plural(m, 'модуль', 'модуля', 'модулей')} — в пост помещается 2 модуля (одна розетка или две вставки).`
+        ]);
     });
     if (foCount(e, 'sock') + foCount(e, 'sockR') && foMods(e).some(p => p.some(k => FLM[k] && FLM[k].weak)))
       out.push([
@@ -389,7 +392,10 @@ function foSpec(e, put) {
       r.ids.push(e.id);
     });
   if (e.kind === 'flbox') {
-    one('flbb' + fo.posts, `Коробка монтажная для лючка на ${fo.posts} поста, глубина ${D.dep} мм`);
+    one(
+      'flbb' + fo.posts,
+      `Коробка монтажная для лючка на ${fo.posts} ${plural(fo.posts, 'пост', 'поста', 'постов')}, глубина ${D.dep} мм`
+    );
     for (const [k, m] of Object.entries(FLM)) {
       const n = foCount(e, k);
       if (n && k !== 'blank') one('flm' + k, `Вставка в лючок: ${m.n}`, n);
@@ -412,7 +418,7 @@ const foKind = (n, kw, extra) => ({
   box: 0,
   specName: e =>
     e.kind === 'flbox'
-      ? `${n} на ${foOf(e).posts} поста, ${(FL_FIN[foOf(e).fin] || {}).n || ''}, ${foOf(e).ip}`
+      ? `${n} на ${foOf(e).posts} ${plural(foOf(e).posts, 'пост', 'поста', 'постов')}, ${(FL_FIN[foOf(e).fin] || {}).n || ''}, ${foOf(e).ip}`
       : e.kind === 'flpop'
         ? `${n}: ${foOf(e).n} роз.${foOf(e).usb ? ' + USB' : ''}, ${foOf(e).shape === 'round' ? 'круглый' : 'прямоугольный'}`
         : e.kind === 'flround'

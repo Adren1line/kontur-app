@@ -258,7 +258,7 @@ function ledRows(ctx) {
       out.push({
         ...base,
         kind: 'Лента, длина',
-        type: L ? `${L.U} В · ${String(L.W).replace('.', ',')} Вт/м · ${L.ct} K` : '10 Вт/м, в профиле',
+        type: L ? `${L.U} В · ${String(L.W).replace('.', ',')} Вт/м · ${L.ct} К` : '10 Вт/м, в профиле',
         tapeM: r.q,
         feed: L ? L.feed : '',
         pw: Math.round(r.q * W),
@@ -281,7 +281,7 @@ function ledRows(ctx) {
       out.push({
         ...base,
         kind: 'Лента, катушки 5 м',
-        type: L ? `${L.U} В · ${String(L.W).replace('.', ',')} Вт/м · ${L.ct} K` : ''
+        type: L ? `${L.U} В · ${String(L.W).replace('.', ',')} Вт/м · ${L.ct} К` : ''
       });
     else if (r.key.startsWith('ledp'))
       out.push({

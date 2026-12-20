@@ -4,7 +4,7 @@
  * Wire to a light as soon as it is assigned to a switch key, merged into the existing line of that key.
  */
 import { S, ensureLayer, visible } from '../../core/document.js';
-import { P, add, dist, dot, mul, nrm, segPt, sub } from '../../core/geom.js';
+import { P, add, dist, dot, fmtNum, mul, nrm, segPt, sub } from '../../core/geom.js';
 import { entsSet } from '../../core/model-api.js';
 import { byId } from '../building/index.js';
 import { addEntNoUndo } from '../drafting/index.js';
@@ -154,7 +154,7 @@ export function autoKeyWire(l, quiet) {
   for (const o of orphans) if (o.swk && o !== l) autoKeyWire(o, true);
   if (!quiet)
     log(
-      `Провод к светильнику №${l.id} проложен от ${best.tap ? 'ответвления линии №' + best.tap : best.from === sw.id ? 'выключателя №' + sw.id : 'светильника №' + best.from} (${keyName(sw, key)}), ${(plen(pts) / 1000).toFixed(2)} м по потолку.`
+      `Провод к светильнику №${l.id} проложен от ${best.tap ? 'ответвления линии №' + best.tap : best.from === sw.id ? 'выключателя №' + sw.id : 'светильника №' + best.from} (${keyName(sw, key)}), ${fmtNum(plen(pts) / 1000, 2)} м по потолку.`
     );
   return w;
 }

@@ -35,6 +35,7 @@ import {
   dist,
   dot,
   fmt,
+  fmtNum,
   mid,
   mul,
   nAng,
@@ -971,7 +972,7 @@ export function wireCaption(e) {
   if (an < -Math.PI / 2) an += Math.PI;
   const L = wireLen(e);
   return {
-    t: `${wireTopo().jumpers.has(e.id) ? 'перемычка · ' : ''}гр.${e.group}${e.sw ? ' · кл.' + keyLabel(e.sw) : ''} · ${String(e.cable).replace('ВВГнг(А)-LS ', '')} · ${(L.total / 1000).toFixed(1)} м`,
+    t: `${wireTopo().jumpers.has(e.id) ? 'перемычка · ' : ''}гр.${e.group}${e.sw ? ' · кл.' + keyLabel(e.sw) : ''} · ${String(e.cable).replace('ВВГнг(А)-LS ', '')} · ${fmtNum(L.total / 1000, 1)} м`,
     s: w2s(mid(a, b)),
     an,
     font: '11px "IBM Plex Mono", monospace',
@@ -1276,7 +1277,7 @@ export function drawDuct(e, color, o = {}) {
       ctx.fillText(
         e.flex
           ? `${secTxt(e)} гибк.`
-          : `${e.sys} · ${secTxt(e)} · ${fmt(Math.round(cd ? cd.flow : 0))} м³/ч · ${v.toFixed(1)} м/с`,
+          : `${e.sys} · ${secTxt(e)} · ${fmt(Math.round(cd ? cd.flow : 0))} м³/ч · ${fmtNum(v, 1)} м/с`,
         0,
         0
       );

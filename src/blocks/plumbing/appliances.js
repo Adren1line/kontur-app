@@ -11,7 +11,7 @@
  * free wall), never behind it: wmSpots (points, hose stubs), wmShort (a hose that does not reach), wmBehind (a point in the projection of the body, for the check «fix-wm-access»).
  */
 import { documentState } from '../../core/document.js';
-import { dot, inPoly, sub } from '../../core/geom.js';
+import { dot, fmtNum, inPoly, sub } from '../../core/geom.js';
 import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
 import { defineTools, mkFix } from '../commands/index.js';
 import { LP, devF, devS } from '../routing/index.js';
@@ -804,7 +804,7 @@ Object.assign(FIXK.boiler, {
     return [
       'Расчёт',
       `${c.vol} л`,
-      `<p class="hint">Корпус ≈ ${S_.D ? 'Ø' + S_.D : S_.W + '×' + S_.T} × ${S_.H} мм. Масса с водой ≈ ${kg} кг — крепление на анкеры в несущую стену или закладную в ГКЛ. Нагрев с 10 до 55 °C ≈ ${t} мин. Ток ${I.toFixed(1)} А: розетка с заземлением IP44 или отдельная линия 3×2,5, автомат 16 А, УЗО 30 мА. На входе ХВС — группа безопасности, слив клапана — в канализацию. Снизу — ≥ 300 мм свободно для обслуживания, сбоку — доступ к анодному узлу.</p>`
+      `<p class="hint">Корпус ≈ ${S_.D ? 'Ø' + S_.D : S_.W + '×' + S_.T} × ${S_.H} мм. Масса с водой ≈ ${kg} кг — крепление на анкеры в несущую стену или закладную в ГКЛ. Нагрев с 10 до 55 °C ≈ ${t} мин. Ток ${fmtNum(I, 1)} А: розетка с заземлением IP44 или отдельная линия 3×2,5, автомат 16 А, УЗО 30 мА. На входе ХВС — группа безопасности, слив клапана — в канализацию. Снизу — ≥ 300 мм свободно для обслуживания, сбоку — доступ к анодному узлу.</p>`
     ];
   },
   spec: e => {
@@ -812,7 +812,7 @@ Object.assign(FIXK.boiler, {
     return [
       [
         'blr' + c.type + c.vol,
-        `Водонагреватель накопительный ${BL_K[c.type] || ''} ${c.vol} л, ${(c.pw / 1000).toFixed(1)} кВт`
+        `Водонагреватель накопительный ${BL_K[c.type] || ''} ${c.vol} л, ${fmtNum(c.pw / 1000, 1)} кВт`
       ],
       ['blrv', 'Группа безопасности водонагревателя (клапан 8 бар, кран, тройник)'],
       ['blra', 'Анкеры / кронштейн крепления водонагревателя (комплект)']
@@ -899,7 +899,7 @@ FIXK.wheater = {
     const flow = (c.pw / 1000 / (4.19 * 25)) * 60; // l/min with Δt 25 °C
     return [
       'Расчёт',
-      `${(c.pw / 1000).toFixed(1)} кВт`,
+      `${fmtNum(c.pw / 1000, 1)} кВт`,
       `<p class="hint">Производительность ≈ ${flow.toFixed(1).replace('.', ',')} л/мин при нагреве на 25 °C${flow < 4 ? ' — хватит на кухонную мойку или раковину, не на душ' : flow < 7 ? ' — одна точка (душ или мойка)' : ' — две точки одновременно'}. Ток ${L.I.toFixed(1).replace('.', ',')} А: отдельная линия от щита ${esc(L.cable)}, автомат ${L.brk} А, УЗО/дифавтомат 30 мА${K.ph === 3 ? '; нужен трёхфазный ввод' : c.pw > 7000 ? '; проверьте разрешённую мощность ввода' : ''}. Розетка не применяется — только стационарное подключение.</p>`
     ];
   },
@@ -908,7 +908,7 @@ FIXK.wheater = {
     const K = WH_K[c.type] || WH_K.one;
     const L = wheaterLine(c.pw, K.ph);
     return [
-      ['wh' + c.type + c.pw, `Водонагреватель проточный ${K.n}, ${(c.pw / 1000).toFixed(1)} кВт`],
+      ['wh' + c.type + c.pw, `Водонагреватель проточный ${K.n}, ${fmtNum(c.pw / 1000, 1)} кВт`],
       [
         'whb' + L.brk + K.ph,
         `Автомат ${K.ph === 3 ? '3P' : '1P'} ${L.brk} А + УЗО 30 мА для проточного водонагревателя`

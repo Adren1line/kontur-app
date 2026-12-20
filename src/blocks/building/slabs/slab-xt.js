@@ -10,7 +10,7 @@
  */
 import { closedSegs } from '../../../core/entity-geometry.js';
 import { $, ctx } from '../../../core/env.js';
-import { fmt, mid } from '../../../core/geom.js';
+import { fmt, fmtNum, mid } from '../../../core/geom.js';
 import { pushUndo } from '../../../core/history.js';
 import { XT } from '../../../core/xt.js';
 import { startCmd } from '../../commands/index.js';
@@ -103,11 +103,11 @@ function slabPassMarks(e) {
 function slabPanel(e) {
   const A = slabArea(e);
   return (
-    `<dt>Площадь</dt><dd>${(A.net / 1e6).toFixed(2)} м²` +
+    `<dt>Площадь</dt><dd>${fmtNum(A.net / 1e6, 2)} м²` +
     (A.n
-      ? ` <span class="hint">контур ${(A.gross / 1e6).toFixed(2)} − отверстия ${(A.holes / 1e6).toFixed(2)} (${escNum(A.n)} шт)</span>`
+      ? ` <span class="hint">контур ${fmtNum(A.gross / 1e6, 2)} − отверстия ${fmtNum(A.holes / 1e6, 2)} (${escNum(A.n)} шт)</span>`
       : '') +
-    `</dd><dt>Объём</dt><dd>${((A.net / 1e6) * ((e.th || 0) / 1000)).toFixed(2)} м³</dd>`
+    `</dd><dt>Объём</dt><dd>${fmtNum((A.net / 1e6) * ((e.th || 0) / 1000), 2)} м³</dd>`
   );
 }
 /** Button row of a slab under the properties table (XT.slab.panelAfter). */

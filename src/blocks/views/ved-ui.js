@@ -6,6 +6,7 @@
  * decimals), «Отбор», «Группировка и итоги», «Сортировка», «Вид». Actions: из шаблона, дублировать, переименовать, удалить, сбросить, «На лист…», CSV / XLSX.
  * The data and the rules are blocks/spec/ved-model; the placement on a sheet is sheet-ui (vedToSheet).
  */
+import { plural } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { defineTools } from '../commands/index.js';
 import {
@@ -112,7 +113,7 @@ function vuPreviewHtml(v) {
   }
   h += '</tbody></table>';
   if (R.lines.length > N)
-    h += `<p class="hint">Показано ${Number(N)} из ${Number(R.lines.length)} строк; в лист и в файл попадают все.</p>`;
+    h += `<p class="hint">Показано ${Number(N)} из ${Number(R.lines.length)} ${plural(R.lines.length, 'строки', 'строк', 'строк')}; в лист и в файл попадают все.</p>`;
   return h + '</div>';
 }
 

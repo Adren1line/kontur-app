@@ -20,6 +20,7 @@ import {
   asmDocks,
   asmJointOf,
   asmLinkOf,
+  asmMate,
   asmPart,
   asmPortsW,
   asmRecOf,
@@ -51,6 +52,16 @@ export const MEPM = {
   slope: 20,
   /** the DN of the palette */
   dn: 50,
+  /**
+   * the working plane of the editor: 'floor' (horizontal through the point of the base, the floor at first) or a vertical plane in the level —
+   * { k: 'wall' | 'riser' | 'free', n: [nx, ny, 0] (the unit normal), o: [x, y, z] (a point of it), n0 (its name) }; wpPick — the plane being
+   * picked ('wall' — a click on a wall, 'free' — two clicks on the floor: wpA is the first one)
+   */
+  wp: 'floor',
+  wpPick: null,
+  wpA: null,
+  /** the options of a new riser of the command «Стояк» (blocks/plumbing/asm-riser.js: rsAddLevels) */
+  rs: { foot: '', head: '', rev: 1000, tees: [{ z: 300, dn: 110, ang: 45, dir: 'front' }] },
   /** the fasteners offered by the step (ghosts until confirmed) */
   offer: null,
   /** what the view was before the mode (restored on exit) */
@@ -283,10 +294,116 @@ function mepmAnchor(Y, e, id) {
   if (!pt) return null;
   const ps = Y.kit.ports(pt);
   const docked = new Set((e.ext || []).map(x => x.part));
+  const locked = mepmLocked(e);
   const dk = ps.find(q => (e.ext || []).some(x => x.part === id && x.port === q.id));
   if (dk) return dk;
   const ln = ps.filter(q => asmLinkOf(e, { part: id, port: q.id }));
-  return ln.find(q => asmTail(e, { part: id, port: q.id }).some(x => docked.has(x))) || ln[0] || null;
+  const tails = new Map(ln.map(q => [q.id, asmTail(e, { part: id, port: q.id })]));
+  return (
+    ln.find(q => tails.get(q.id).some(x => locked.has(x))) ||
+    ln.find(q => tails.get(q.id).some(x => docked.has(x))) ||
+    ln[0] ||
+    null
+  );
+}
+/** The ids of the parts of the assembly e that are locked (`part.lock`: no operation moves them). */
+function mepmLocked(e) {
+  return new Set(((e && e.parts) || []).filter(p => p.lock).map(p => p.id));
+}
+/**
+ * The number of links from the port port of the part id to the nearest docked part (the outlet of a fixture, a riser, a link through a slab) along the
+ * chain that hangs on the port: 0 — the port itself is docked; Infinity — no docking behind the port. The part id itself is not passed through.
+ */
+function mepmDockDist(e, id, port) {
+  const ext = e.ext || [];
+  if (ext.some(x => x.part === id && x.port === port)) return 0;
+  const m = asmMate(e, { part: id, port });
+  if (!m) return Infinity;
+  const docked = new Set(ext.map(x => x.part));
+  let front = [m.part],
+    d = 1;
+  const seen = new Set([id, m.part]);
+  while (front.length) {
+    if (front.some(x => docked.has(x))) return d;
+    const next = [];
+    for (const l of e.links || [])
+      for (const [u, v] of [
+        [l.a.part, l.b.part],
+        [l.b.part, l.a.part]
+      ])
+        if (front.includes(u) && !seen.has(v)) {
+          seen.add(v);
+          next.push(v);
+        }
+    front = next;
+    d++;
+  }
+  return Infinity;
+}
+/**
+ * Which end of the straight piece id stays when its length changes: { keep: 'a' | 'b', why } or { err } (the change is refused with the reason).
+ * An end is fixed when it is docked itself (the outlet of a fixture, the riser — they never move) or a locked part hangs behind it; the fixed end stays,
+ * both ends fixed — refused; a locked piece is not changed. Else the end the user chose (`part.hold`); else the end nearer to a docking by the graph
+ * (the start of the chain: what is behind the other end moves, a docking there tears and is shown by the checks); else the linked end (a before b).
+ */
+export function mepmLenKeep(Y, e, id) {
+  const pt = asmPart(e, id);
+  if (!pt) return { err: 'Деталь не найдена' };
+  if (pt.lock) return { err: 'Труба закреплена: длину не изменить (сначала «Открепить»)' };
+  const locked = mepmLocked(e);
+  const fixed = s =>
+    mepmDockDist(e, id, s) === 0
+      ? 'выпуск / стояк'
+      : asmTail(e, { part: id, port: s }).some(x => locked.has(x) && x !== id)
+        ? 'закреплённая деталь'
+        : '';
+  const fa = fixed('a'),
+    fb = fixed('b');
+  if (fa && fb)
+    return {
+      err: `Оба конца трубы неподвижны (a — ${fa}, b — ${fb}): длину не изменить, не сдвинув одну из сторон (откройте замок или отстыкуйте)`
+    };
+  if (fa || fb) {
+    const keep = fa ? 'a' : 'b';
+    if (pt.hold && pt.hold !== keep)
+      return {
+        err: `Выбрано держать конец ${pt.hold}, но конец ${keep} неподвижен (${fa || fb}): переключите «Держать конец» на ${keep} или «авто»`
+      };
+    return { keep, why: fa || fb };
+  }
+  if (pt.hold === 'a' || pt.hold === 'b') return { keep: pt.hold, why: 'выбрано вручную' };
+  const da = mepmDockDist(e, id, 'a'),
+    db = mepmDockDist(e, id, 'b');
+  if (da !== db) return { keep: da < db ? 'a' : 'b', why: 'сторона выпуска / стояка' };
+  const keep = asmLinkOf(e, { part: id, port: 'a' }) || !asmLinkOf(e, { part: id, port: 'b' }) ? 'a' : 'b';
+  return { keep, why: '' };
+}
+/**
+ * The reason to refuse a change of the assembly from `before` to `after` when it moved, changed or removed a part that was locked in `before`
+ * ('' — the change keeps every locked part as it was). The lock itself and `hold` are not the geometry: they may change.
+ */
+export function mepmLockGuard(Y, before, after) {
+  const sig = p => JSON.stringify([p.k, p.p, p.r, p.prm]);
+  for (const p of before.parts || []) {
+    if (!p.lock) continue;
+    const q = asmPart(after, p.id);
+    const nm = Y && Y.kit.name ? Y.kit.name(before, p) : p.k;
+    if (!q) return `Деталь «${nm}» закреплена: её не удалить и не заменить (сначала «Открепить»)`;
+    if (sig(p) !== sig(q)) return `Деталь «${nm}» закреплена: операция сдвинула бы её — отменено (сначала «Открепить»)`;
+  }
+  return '';
+}
+/** Locks (on true) or unlocks the parts ids of the assembly e; returns the number of the parts changed. */
+export function mepmLockSet(e, ids, on) {
+  let n = 0;
+  for (const id of ids || []) {
+    const p = asmPart(e, id);
+    if (!p || !!p.lock === !!on) continue;
+    if (on) p.lock = true;
+    else delete p.lock;
+    n++;
+  }
+  return n;
 }
 /** Turns the part id by deg degrees about the axis of its joined port (what hangs on its other ports turns with it); a free part turns about its own axis z. */
 export function mepmTurn(Y, c, id, deg) {
@@ -402,6 +519,9 @@ export function mepmPartInfo(Y, e, id) {
     run: mepmRun(Y, pt),
     family: Y.family ? Y.family(pt) : [],
     ports,
-    fix: pt.prm.host ? pt.prm : null
+    fix: pt.prm.host ? pt.prm : null,
+    lock: !!pt.lock,
+    hold: pt.hold || null,
+    keep: pt.prm.len != null ? mepmLenKeep(Y, e, id) : null
   };
 }

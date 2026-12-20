@@ -15,6 +15,7 @@
  * 3D: local panel coordinates — x across, y depth (the front of the modules at yM, the rail at yM + 70), z up.
  * 2D: millimetres, the module's top-left corner at (X, Y), 90 mm high.
  */
+import { plural } from '../../core/geom.js';
 import { extrude } from '../../core/mesh.js';
 import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
 import { lugModelsKey } from './wire-lugs.js';
@@ -243,7 +244,7 @@ export function modelSpecTail(k, mods) {
   const rec = k === 'nbus' || k === 'pebus' ? busPick(k, mods) : k === 'cross' ? dinModelOf(k) : null;
   if (!rec || !rec.art || rec.art === 'уточнить') return '';
   const brand = rec.brand && rec.brand !== 'уточнить' ? rec.brand + ' ' : '';
-  return `, ${brand}${rec.art}${rec.meta.bus ? ` (${rec.meta.bus.n} винтов)` : ''}`;
+  return `, ${brand}${rec.art}${rec.meta.bus ? ` (${rec.meta.bus.n} ${plural(rec.meta.bus.n, 'винт', 'винта', 'винтов')})` : ''}`;
 }
 /** A module in 3D: the body, the screws, the front by kind. hc — the colour of the lever / the accent; rec — the library record of a bus bar (busPick). */
 export function module3D(mb, k, x0, w, zr, yM, hc, name, rec) {

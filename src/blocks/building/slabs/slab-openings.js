@@ -10,7 +10,7 @@
 import { S, ensureLayer, uiHooks, view } from '../../../core/document.js';
 import { closedSegs } from '../../../core/entity-geometry.js';
 import { C, D2R, TAU, ctx } from '../../../core/env.js';
-import { P, add, dist, fmt, inPoly, mul, polyArea, polyCentroid, sub } from '../../../core/geom.js';
+import { P, add, dist, fmt, inPoly, mul, plural, polyArea, polyCentroid, sub } from '../../../core/geom.js';
 import { addEnt } from '../../../core/history.js';
 import { MB } from '../../../core/mesh.js';
 import { query } from '../../../core/query.js';
@@ -437,7 +437,7 @@ XT.shole = {
                   [
                     'Контур',
                     g
-                      ? `${e.pts.length} вершин${g.arcs ? `, дуг: ${g.arcs}` : ''}${g.cross ? ' — <b>пересекает сам себя</b>' : ''}`
+                      ? `${e.pts.length} ${plural(e.pts.length, 'вершина', 'вершины', 'вершин')}${g.arcs ? `, дуг: ${g.arcs}` : ''}${g.cross ? ' — <b>пересекает сам себя</b>' : ''}`
                       : 'не задан',
                     'r'
                   ],

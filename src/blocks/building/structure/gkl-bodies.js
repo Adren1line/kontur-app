@@ -12,6 +12,7 @@ import {
   dist,
   dot,
   fmt,
+  fmtNum,
   inPoly,
   mid,
   mul,
@@ -327,7 +328,7 @@ XT.gbody = {
           `<div class="colrow colrow-gkl muted"><span>№</span><span>Грань</span><span>Ширина</span><span>Низ</span><span>Верх</span><span>Место</span><span></span></div>${ops}<div class="btnrow"><button class="btn" data-xa="addop">+ Проём (портал камина, ниша)</button></div>`
         ]
       ]) +
-      `<dl class="props">${cR('Листов ГКЛ (раскрой)', R.sheets + ' шт')}${cR('Площадь обшивки', R.area.toFixed(2) + ' м²')}${cR('Стоек ПС', R.psCount + ' шт')}${cR('Масса тела, ≈', Math.round(R.mass) + ' кг')}${cR('Точек крепления', R.fixN)}</dl>` +
+      `<dl class="props">${cR('Листов ГКЛ (раскрой)', R.sheets + ' шт')}${cR('Площадь обшивки', fmtNum(R.area, 2) + ' м²')}${cR('Стоек ПС', R.psCount + ' шт')}${cR('Масса тела, ≈', Math.round(R.mass) + ' кг')}${cR('Точек крепления', R.fixN)}</dl>` +
       (e.mount !== 'floor'
         ? `<div class="btnrow"><button class="btn pri" data-xa="gbload">Проверить крепление: нагрузка ${Math.round(R.mass)} кг на стену</button></div>`
         : '')

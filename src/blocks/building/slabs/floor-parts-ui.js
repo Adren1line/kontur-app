@@ -11,7 +11,7 @@
  */
 import { S, uiHooks, view } from '../../../core/document.js';
 import { ctx } from '../../../core/env.js';
-import { P, dist, inPoly, mid, polyArea } from '../../../core/geom.js';
+import { P, dist, fmtNum, inPoly, mid, polyArea } from '../../../core/geom.js';
 import { changed, pushUndo } from '../../../core/history.js';
 import { commandsState, endCmd, startCmd } from '../../commands/index.js';
 import { esc, log, openWindow } from '../../uikit/index.js';
@@ -225,7 +225,7 @@ export function fpSpec(e, put) {
       const bar = +j.j.bar > 0 ? +j.j.bar : 0;
       row(
         'fj' + j.kind + (j.j.mat || '') + bar,
-        `${nm}${bar ? `, хлыст ${bar} мм (запас 8% на подрезку)` : ', длина хлыста — уточнить'}, м`,
+        `${nm}${bar ? `, хлыст ${bar} мм (запас 8 % на подрезку)` : ', длина хлыста — уточнить'}, м`,
         L,
         'м'
       );
@@ -233,7 +233,7 @@ export function fpSpec(e, put) {
         put(
           S_,
           'fjb' + j.kind + (j.j.mat || '') + bar,
-          { name: `${nm} — хлыстов по ${bar} мм (запас 8%)`, u: 'шт' },
+          { name: `${nm} — хлыстов по ${bar} мм (запас 8 %)`, u: 'шт' },
           r => {
             r.len = (r.len || 0) + j.len;
             r.q = fpBars(r.len, bar);
@@ -300,7 +300,7 @@ export function fpChecks(e) {
 export function fpPanelRows(e) {
   const I = fpInfo(e);
   const sum = I
-    ? `Участков ${I.R.regs.length}, линий ${e.parts.cuts.length}, стыков ${I.joints.filter(j => j.kind !== 'none').length}, длина стыков ${(I.joints.reduce((s, j) => s + j.len, 0) / 1000).toFixed(2)} м`
+    ? `Участков ${I.R.regs.length}, линий ${e.parts.cuts.length}, стыков ${I.joints.filter(j => j.kind !== 'none').length}, длина стыков ${fmtNum(I.joints.reduce((s, j) => s + j.len, 0) / 1000, 2)} м`
     : 'Зона не разбита на участки';
   return `<div class="pgfull"><p class="hint">${esc(sum)}</p><div class="btnrow"><button class="btn pri" data-xa="fpopen">Конструктор пола…</button></div></div>`;
 }
@@ -421,13 +421,13 @@ function fpHtml(e) {
   let h = `<div class="fp-row"><button class="btn pri" data-fa="line" title="Линия раздела: полилиния с дугами, концы — к стене или к другой линии">+ Линия раздела</button><button class="btn" data-fa="loop" title="Замкнутый контур внутри зоны — отдельный участок">+ Замкнутый контур</button><button class="btn" data-fa="pick" title="Щёлкнуть по участку на плане">Выбрать участок</button></div>`;
   h += `<div class="hint">Чертится на плане теми же командами и привязками, что ПЛИНИЯ. ${regs.length ? `Участков: ${regs.length}.` : 'Начертите линию от стены до стены — зона разделится.'}</div>`;
   if (!regs.length) {
-    h += `<div class="fp-row"><b>Участок 1</b> — вся зона (${(Math.abs(polyArea(e.pts)) / 1e6).toFixed(2)} м²)</div>`;
+    h += `<div class="fp-row"><b>Участок 1</b> — вся зона (${fmtNum(Math.abs(polyArea(e.pts)) / 1e6, 2)} м²)</div>`;
     return h + fpChecksHtml(e);
   }
   h += `<h4>Участки</h4><div class="fp-regs">${regs
     .map(
       r =>
-        `<button class="btn ${r.n === fpState.sel ? 'pri' : ''}" data-fa="reg" data-n="${Number(r.n)}">${Number(r.n)} · ${(r.area / 1e6).toFixed(2)} м²</button>`
+        `<button class="btn ${r.n === fpState.sel ? 'pri' : ''}" data-fa="reg" data-n="${Number(r.n)}">${Number(r.n)} · ${fmtNum(r.area / 1e6, 2)} м²</button>`
     )
     .join('')}</div>`;
   const rg = regs.find(r => r.n === fpState.sel) || regs[0];
@@ -468,7 +468,7 @@ function fpHtml(e) {
     const kind = js.length ? js[0].kind : null;
     const j0 = ct.j || {};
     const K = FP_JOINT[kind || (j0.kind && j0.kind !== 'auto' ? j0.kind : 'none')] || {};
-    h += `<div class="fp-cut ${ci === fpState.cut ? 'sel' : ''}" data-ci="${Number(ci)}"><div class="fp-row"><button class="btn ${ci === fpState.cut ? 'pri' : ''}" data-fa="cut" data-ci="${Number(ci)}">${Number(ci) + 1}</button><span class="hint">${(fpCutLen(ct) / 1000).toFixed(2)} м${ct.closed ? ', замкнутая' : ''}${esc(js.length ? ', участки ' + js.map(j => j.a + '|' + j.b).join(', ') + (js[0].dz > 0.5 ? `, перепад ${Math.round(js[0].dz)} мм` : '') : ', не делит')}</span><button class="btn danger" data-fa="delcut" data-ci="${Number(ci)}" aria-label="Удалить линию">×</button></div>
+    h += `<div class="fp-cut ${ci === fpState.cut ? 'sel' : ''}" data-ci="${Number(ci)}"><div class="fp-row"><button class="btn ${ci === fpState.cut ? 'pri' : ''}" data-fa="cut" data-ci="${Number(ci)}">${Number(ci) + 1}</button><span class="hint">${fmtNum(fpCutLen(ct) / 1000, 2)} м${ct.closed ? ', замкнутая' : ''}${esc(js.length ? ', участки ' + js.map(j => j.a + '|' + j.b).join(', ') + (js[0].dz > 0.5 ? `, перепад ${Math.round(js[0].dz)} мм` : '') : ', не делит')}</span><button class="btn danger" data-fa="delcut" data-ci="${Number(ci)}" aria-label="Удалить линию">×</button></div>
     <div class="fp-row">${fpSel(
       'j.kind.' + ci,
       Object.entries(FP_JOINT).map(([k, v]) => [k, v.n + (k === 'auto' && kind ? ' → ' + FP_JOINT[kind].n : '')]),

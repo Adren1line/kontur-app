@@ -176,7 +176,7 @@ export function dbChecks(e) {
     if (o.v > vmax)
       out.push(['warn', `Выход ${o.i + 1} ${o.txt}: скорость ${dbN1(o.v)} м/с — больше ${dbN1(vmax)} м/с.`]);
   if (F.outs.length && F.sumA < F.Ain * 0.8)
-    out.push(['warn', 'Сумма сечений выходов меньше 80% входа — короб дросселирует поток, растут потери и шум.']);
+    out.push(['warn', 'Сумма сечений выходов меньше 80 % входа — короб дросселирует поток, растут потери и шум.']);
   if (F.vbox > Math.max(1.5, F.vin * 0.5))
     out.push([
       'warn',

@@ -139,7 +139,7 @@ Windows of the album design: the editor «Оформление альбома…
 | `renderList` | 337 | — |  |
 | `uiHooks.openArNotes` | 425 | — | → openArNotes |
 
-### src/blocks/views/ar/ar.js (1755 строк)
+### src/blocks/views/ar/ar.js (1760 строк)
 
 Дополненная реальность в браузере телефона, без приложений и сервера
 
@@ -177,46 +177,46 @@ Windows of the album design: the editor «Оформление альбома…
 | `status` | 753 | — | The state of the camera and the sensors, shown in the corner |
 | `askSensors` | 782 | — | Asks the sensors again inside a tap; then waits for the first reading |
 | `sensorProbe` | 814 | — | What the browser gives this page: secure context, frame, policy, permissions, a live reading |
-| `openSensorCheck` | 910 | — | The check dialog (from the AR screen or the menu): a window on the common frame (openWindow, over the AR view), its rules are in zz-windows… |
-| `oriQuat` | 949 | — | Camera quaternion of the phone's back camera from alpha / beta / gamma (Y up, heading arbitrary) |
-| `onMotion` | 966 | — |  |
-| `moveCam` | 982 | — | Moves the camera in the floor plane: right, forward (metres) by the current heading |
-| `startFree` | 999 | — | Starts the free view: the camera stands in the model at the eye height, the joystick walks; picking, notes and the flow work |
-| `cancelCalib` | 1022 | — | Leaves the binding without finishing it: back to the previous binding or to the free view |
-| `startCalib` | 1037 | — |  |
-| `calibText` | 1047 | — |  |
-| `floorAtCenter` | 1054 | — | Floor point under the crosshair: WebXR hit, or the ray from the camera to the floor at the eye height |
-| `markPoint` | 1061 | — |  |
-| `solveCalib` | 1079 | — |  |
-| `setWorld` | 1128 | — |  |
-| `relocate` | 1136 | — | Quick fix of the position by one anchor (keeps the turn): aim at it and press |
-| `startXR` | 1154 | — |  |
-| `toggleGps` | 1204 | — |  |
-| `arLoop` | 1241 | — |  |
-| `arGroups` | 1300 | в | Groups of layers [id, name, layers] the AR and VR panels switch |
-| `arGrpOf` | 1301 | — |  |
-| `applyLayerOps` | 1306 | в | Applies the transparency of the layer groups (`arCfg().layerOp`) to the materials of the model; shared by the AR and VR views |
-| `restoreLayerOps` | 1347 | в | Puts the materials changed by applyLayerOps back |
-| `layersPanel` | 1357 | — |  |
-| `morePanel` | 1374 | — |  |
-| `infoCard` | 1390 | — |  |
-| `showPanel` | 1416 | — |  |
-| `isFx` | 1434 | — | True for the objects of the path / hover effects (they are not part of the model, a ray passes through) |
-| `arPickAt` | 1438 | — |  |
-| `arPick` | 1472 | — | Selects the element under the crosshair (nothing there — clears the selection), then shows its path and refreshes the layers |
-| `arNoteHere` | 1483 | — | Starts a note at the surface point under the crosshair: the object, the point and the camera frame go into the form |
-| `arShot` | 1494 | — | Snapshot of the camera and the model (JPEG, ≤ 720 px) for a note |
-| `arState` | 1515 | э | The live AR session object (tests and the focus module read it; nothing outside the block writes to it) (shell 1) |
-| `bindUi` | 1518 | — |  |
-| `toggle` | 1678 | — |  |
-| `uiHooks.arRefreshPanel` | 1687 | — |  |
-| `uiHooks.arShowPanel` | 1692 | — |  |
-| `uiHooks.arMsg` | 1696 | — | → msg |
-| `uiHooks.arSensorCheck` | 1697 | — |  |
-| `defineTools: flow` | 1701 | — | Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) |
-| `defineTools: flowhl` | 1713 | — | Подсветка трасс: путь выбранной трубы или провода светится, остальное приглушено (вкл / выкл) |
-| `defineTools: arpt` | 1725 | — | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру |
-| `defineTools: ar` | 1730 | — | Дополненная реальность: модель поверх камеры телефона |
+| `openSensorCheck` | 915 | — | The check dialog (from the AR screen or the menu): a window on the common frame (openWindow, over the AR view), its rules are in zz-windows… |
+| `oriQuat` | 954 | — | Camera quaternion of the phone's back camera from alpha / beta / gamma (Y up, heading arbitrary) |
+| `onMotion` | 971 | — |  |
+| `moveCam` | 987 | — | Moves the camera in the floor plane: right, forward (metres) by the current heading |
+| `startFree` | 1004 | — | Starts the free view: the camera stands in the model at the eye height, the joystick walks; picking, notes and the flow work |
+| `cancelCalib` | 1027 | — | Leaves the binding without finishing it: back to the previous binding or to the free view |
+| `startCalib` | 1042 | — |  |
+| `calibText` | 1052 | — |  |
+| `floorAtCenter` | 1059 | — | Floor point under the crosshair: WebXR hit, or the ray from the camera to the floor at the eye height |
+| `markPoint` | 1066 | — |  |
+| `solveCalib` | 1084 | — |  |
+| `setWorld` | 1133 | — |  |
+| `relocate` | 1141 | — | Quick fix of the position by one anchor (keeps the turn): aim at it and press |
+| `startXR` | 1159 | — |  |
+| `toggleGps` | 1209 | — |  |
+| `arLoop` | 1246 | — |  |
+| `arGroups` | 1305 | в | Groups of layers [id, name, layers] the AR and VR panels switch |
+| `arGrpOf` | 1306 | — |  |
+| `applyLayerOps` | 1311 | в | Applies the transparency of the layer groups (`arCfg().layerOp`) to the materials of the model; shared by the AR and VR views |
+| `restoreLayerOps` | 1352 | в | Puts the materials changed by applyLayerOps back |
+| `layersPanel` | 1362 | — |  |
+| `morePanel` | 1379 | — |  |
+| `infoCard` | 1395 | — |  |
+| `showPanel` | 1421 | — |  |
+| `isFx` | 1439 | — | True for the objects of the path / hover effects (they are not part of the model, a ray passes through) |
+| `arPickAt` | 1443 | — |  |
+| `arPick` | 1477 | — | Selects the element under the crosshair (nothing there — clears the selection), then shows its path and refreshes the layers |
+| `arNoteHere` | 1488 | — | Starts a note at the surface point under the crosshair: the object, the point and the camera frame go into the form |
+| `arShot` | 1499 | — | Snapshot of the camera and the model (JPEG, ≤ 720 px) for a note |
+| `arState` | 1520 | э | The live AR session object (tests and the focus module read it; nothing outside the block writes to it) (shell 1) |
+| `bindUi` | 1523 | — |  |
+| `toggle` | 1683 | — |  |
+| `uiHooks.arRefreshPanel` | 1692 | — |  |
+| `uiHooks.arShowPanel` | 1697 | — |  |
+| `uiHooks.arMsg` | 1701 | — | → msg |
+| `uiHooks.arSensorCheck` | 1702 | — |  |
+| `defineTools: flow` | 1706 | — | Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) |
+| `defineTools: flowhl` | 1718 | — | Подсветка трасс: путь выбранной трубы или провода светится, остальное приглушено (вкл / выкл) |
+| `defineTools: arpt` | 1730 | — | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру |
+| `defineTools: ar` | 1735 | — | Дополненная реальность: модель поверх камеры телефона |
 
 ### src/blocks/views/ar/vr.js (742 строк)
 
@@ -369,42 +369,42 @@ Node views: wall build-up at large scale
 | `defineTools: elev` | 123 | — | Развёртка стены |
 | `nodeState` | 130 | э | Mutable state of this module that other modules read or change (view2d 1) |
 
-### src/blocks/views/pic-store.js (328 строк)
+### src/blocks/views/pic-store.js (329 строк)
 
 Pictures of the project for the sheets (item `t: 'pic'`): the one store of the document `S.x.pics` and the geometry of a picture in its frame
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `PIC_LIMITS` | 17 | в | Limits of the pictures: file size, side in px, the stored data URL (the document limit of an image is 12 000 000 characters) |
-| `FILE_LIMIT` | 19 | в | Limit of a PDF of the help (bytes of the file; the stored data URL is a third bigger and stays under the document limit of 12 000 000 chara… |
-| `picRefOk` | 23 | — | True for a plain reference of the store (what a sheet item may hold in `src.ref`) |
-| `picsOf` | 25 | — | The store of the pictures of the project: { ref: { image, w, h, n } }; created on demand |
-| `picGet` | 31 | э | The record of a picture by its reference or null (shell 2) |
-| `uiHooks.picGet` | 36 | — | The 3D view reads own pictures of tiles through this hook (view3d does not import views) |
-| `picHash` | 38 | — | The content hash of a string (53 bit, 'cyrb53') with its length: the key of a picture in the store |
-| `picSniff` | 51 | в | The type of an image by its first bytes ('png' \| 'jpeg' \| 'webp' \| 'svg' \| null); the file name and the declared type are not trusted |
-| `picAdd` | 75 | э | Adds a picture (data URL png / jpeg / webp) to the store: the same content is stored once (shell 1) |
-| `filesOf` | 90 | — | The store of the binary files of the project (PDF of the help): { ref: { pdf (data:application/pdf;base64), n (name), size (bytes) } }; cre… |
-| `fileGet` | 96 | э | The record of a file of the store or null (shell 1) |
-| `fileAdd` | 104 | в | Adds a PDF (data URL application/pdf) to the store of the files: the same content is stored once (the key is the hash of the content, as fo… |
-| `helpRefs` | 121 | — | The references of the pictures and files that the items of the help use: { pics: Set, files: Set } |
-| `picRefs` | 130 | — | The references that the sheets use (all sheets, all items with `src.ref`) and the help |
-| `picUnused` | 144 | — | Pictures of the store that no item uses: [ref] |
-| `picPruneDoc` | 149 | — | Removes the unused pictures from the document x (a copy for a file, or the live document); returns the number removed |
-| `uiHooks.docPrune` | 179 | — | The save of a project (io/save-contents) drops the unused pictures from its copy of the document through this hook |
-| `picPurge` | 181 | э | «Очистить неиспользуемые»: drops the unused pictures from the live project (not an undo step by itself: the caller pushes it) (shell 1) |
-| `picStats` | 185 | э | Size of the store in bytes of the data (about 3/4 of the base64 text): { n, bytes, unused, unusedBytes } (shell 1) |
-| `picImage` | 207 | — | The loaded image of a picture of the store, or null while it loads (the sheet is redrawn when it arrives) |
-| `picReady` | 233 | в | Resolves when the pictures of all the sheets are loaded (or after 6 s): the export draws the sheets only after it |
-| `pClamp` | 246 | — | v limited to [a, b] |
-| `picRot` | 248 | — | The turn of a picture item as a number of quarter turns (0..3) |
-| `picLayout` | 254 | в | Where a picture of iw × ih px sits in the frame of the item (mm): the displayed size rw × rh (px, after the turn), s — mm per px, the mode… |
-| `picPanBy` | 273 | в | Shifts the picture in its frame by (dx, dy) mm of the paper (y up) from the state o = { cu, cv }; only in 'fill' and 'crop' |
-| `picZoomAt` | 286 | в | Zooms the picture of an item by the factor f about the paper point p = { x, y } (mm, y up) — the wheel / the pinch over the picture: the po… |
-| `picBox` | 306 | в | The frame of a new picture of the aspect ar = w / h on the sheet: the largest that fits 60 % of the drawable area (mm, rounded) |
-| `picOf` | 316 | в | The picture of an item: { d (the record of the store), im (the loaded image or null while it loads) } or null when the store has no such pi… |
-| `picSizeText` | 321 | в | The size of the store in a readable form (МБ / КБ) |
-| `picUses` | 324 | — | Reads the store through the sheets of the project: how many items use the picture |
+| `PIC_LIMITS` | 18 | в | Limits of the pictures: file size, side in px, the stored data URL (the document limit of an image is 12 000 000 characters) |
+| `FILE_LIMIT` | 20 | в | Limit of a PDF of the help (bytes of the file; the stored data URL is a third bigger and stays under the document limit of 12 000 000 chara… |
+| `picRefOk` | 24 | — | True for a plain reference of the store (what a sheet item may hold in `src.ref`) |
+| `picsOf` | 26 | — | The store of the pictures of the project: { ref: { image, w, h, n } }; created on demand |
+| `picGet` | 32 | э | The record of a picture by its reference or null (shell 2) |
+| `uiHooks.picGet` | 37 | — | The 3D view reads own pictures of tiles through this hook (view3d does not import views) |
+| `picHash` | 39 | — | The content hash of a string (53 bit, 'cyrb53') with its length: the key of a picture in the store |
+| `picSniff` | 52 | в | The type of an image by its first bytes ('png' \| 'jpeg' \| 'webp' \| 'svg' \| null); the file name and the declared type are not trusted |
+| `picAdd` | 76 | э | Adds a picture (data URL png / jpeg / webp) to the store: the same content is stored once (shell 1) |
+| `filesOf` | 91 | — | The store of the binary files of the project (PDF of the help): { ref: { pdf (data:application/pdf;base64), n (name), size (bytes) } }; cre… |
+| `fileGet` | 97 | э | The record of a file of the store or null (shell 1) |
+| `fileAdd` | 105 | в | Adds a PDF (data URL application/pdf) to the store of the files: the same content is stored once (the key is the hash of the content, as fo… |
+| `helpRefs` | 122 | — | The references of the pictures and files that the items of the help use: { pics: Set, files: Set } |
+| `picRefs` | 131 | — | The references that the sheets use (all sheets, all items with `src.ref`) and the help |
+| `picUnused` | 145 | — | Pictures of the store that no item uses: [ref] |
+| `picPruneDoc` | 150 | — | Removes the unused pictures from the document x (a copy for a file, or the live document); returns the number removed |
+| `uiHooks.docPrune` | 180 | — | The save of a project (io/save-contents) drops the unused pictures from its copy of the document through this hook |
+| `picPurge` | 182 | э | «Очистить неиспользуемые»: drops the unused pictures from the live project (not an undo step by itself: the caller pushes it) (shell 1) |
+| `picStats` | 186 | э | Size of the store in bytes of the data (about 3/4 of the base64 text): { n, bytes, unused, unusedBytes } (shell 1) |
+| `picImage` | 208 | — | The loaded image of a picture of the store, or null while it loads (the sheet is redrawn when it arrives) |
+| `picReady` | 234 | в | Resolves when the pictures of all the sheets are loaded (or after 6 s): the export draws the sheets only after it |
+| `pClamp` | 247 | — | v limited to [a, b] |
+| `picRot` | 249 | — | The turn of a picture item as a number of quarter turns (0..3) |
+| `picLayout` | 255 | в | Where a picture of iw × ih px sits in the frame of the item (mm): the displayed size rw × rh (px, after the turn), s — mm per px, the mode… |
+| `picPanBy` | 274 | в | Shifts the picture in its frame by (dx, dy) mm of the paper (y up) from the state o = { cu, cv }; only in 'fill' and 'crop' |
+| `picZoomAt` | 287 | в | Zooms the picture of an item by the factor f about the paper point p = { x, y } (mm, y up) — the wheel / the pinch over the picture: the po… |
+| `picBox` | 307 | в | The frame of a new picture of the aspect ar = w / h on the sheet: the largest that fits 60 % of the drawable area (mm, rounded) |
+| `picOf` | 317 | в | The picture of an item: { d (the record of the store), im (the loaded image or null while it loads) } or null when the store has no such pi… |
+| `picSizeText` | 322 | в | The size of the store in a readable form (МБ / КБ) |
+| `picUses` | 325 | — | Reads the store through the sheets of the project: how many items use the picture |
 
 ### src/blocks/views/pie3d.js (588 строк)
 
@@ -422,35 +422,35 @@ Wall "pie" in 3D and layered walls for views
 | `partsOf` | 543 | в |  |
 | `clipKeep` | 569 | — | Clips a polygon (array points) by half-planes { q, n }: keeps the side n points to, for all of them |
 
-### src/blocks/views/qr.js (562 строк)
+### src/blocks/views/qr.js (563 строк)
 
 QR code of the help page of an element (task 13): the encoder of the standard ISO/IEC 18004 (byte mode, UTF-8, error correction L / M / Q / H, versions 1–10, t…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `qrRawModules` | 35 | — | Number of modules of a version that carry data and correction codewords (without the function patterns) |
-| `qrDataWords` | 45 | — | Data codewords of a version at a level |
-| `qrAlignPos` | 50 | — | Centres of the alignment patterns of a version (ascending) |
-| `qrMul` | 59 | — | Multiplication in GF(256) with the polynomial 0x11D |
-| `qrGen` | 68 | — | The generator polynomial of the degree d (without the leading 1) |
-| `qrRs` | 82 | — | The Reed–Solomon correction codewords of a block of data |
-| `qrBytes` | 92 | — | UTF-8 bytes of a string |
-| `qrBit` | 96 | — | Bit i of a number |
-| `qrCapacity` | 103 | — | The capacity in bytes of the byte mode: how long a text fits into the version at the level |
-| `qrEncode` | 114 | — | Encodes a text into a QR matrix (byte mode, UTF-8) |
-| `qrPenalty` | 281 | — | The penalty of the standard for a matrix (runs, 2×2 blocks, finder-like patterns, balance): the lower the better |
-| `qrRows` | 317 | — | The matrix as rows of '0' / '1' (for tests and for comparing with the reference vectors) |
-| `QR_DESIGN` | 322 | э | The defaults of the design of a QR picture (what the settings window shows first) (shell 1) |
-| `qrNum` | 339 | — | A number for markup, rounded to thousandths |
-| `qrRaw` | 341 | — | Marks a string that is ready markup (built of numbers, checked colours and escaped text above): for the HTML lint |
-| `qrEsc` | 343 | — | XML-safe text |
-| `qrDesignNorm` | 349 | э | The design with its fields brought to the allowed ranges (the same for the screen, the file and the check) (shell 1) |
-| `qrLum` | 369 | — | Relative luminance of #rgb / #rrggbb (the standard of web contrast); 1 for what is not read |
-| `qrContrast` | 380 | — | Contrast ratio of two colours (1–21) |
-| `qrWarnings` | 392 | — | What in the design may make the code unreadable: warnings (texts) — a quiet zone under 4 modules, low contrast (under 3 : 1 — scanners need… |
-| `qrPicture` | 417 | э | The QR picture of a text with the design: { ok, svg, w, h (px), version, ec, warnings } or { ok: false, msg } (shell 1) |
-| `qrPngUrl` | 493 | э | PNG of an SVG picture through the canvas of the browser: resolves with a data URL image/png, or null when the browser cannot draw it (shell 1) |
-| `qrStickers` | 530 | э | A sheet of stickers A4 (210 × 297 mm) as SVG: a grid of QR codes with captions (shell 1) |
+| `qrRawModules` | 36 | — | Number of modules of a version that carry data and correction codewords (without the function patterns) |
+| `qrDataWords` | 46 | — | Data codewords of a version at a level |
+| `qrAlignPos` | 51 | — | Centres of the alignment patterns of a version (ascending) |
+| `qrMul` | 60 | — | Multiplication in GF(256) with the polynomial 0x11D |
+| `qrGen` | 69 | — | The generator polynomial of the degree d (without the leading 1) |
+| `qrRs` | 83 | — | The Reed–Solomon correction codewords of a block of data |
+| `qrBytes` | 93 | — | UTF-8 bytes of a string |
+| `qrBit` | 97 | — | Bit i of a number |
+| `qrCapacity` | 104 | — | The capacity in bytes of the byte mode: how long a text fits into the version at the level |
+| `qrEncode` | 115 | — | Encodes a text into a QR matrix (byte mode, UTF-8) |
+| `qrPenalty` | 282 | — | The penalty of the standard for a matrix (runs, 2×2 blocks, finder-like patterns, balance): the lower the better |
+| `qrRows` | 318 | — | The matrix as rows of '0' / '1' (for tests and for comparing with the reference vectors) |
+| `QR_DESIGN` | 323 | э | The defaults of the design of a QR picture (what the settings window shows first) (shell 1) |
+| `qrNum` | 340 | — | A number for markup, rounded to thousandths |
+| `qrRaw` | 342 | — | Marks a string that is ready markup (built of numbers, checked colours and escaped text above): for the HTML lint |
+| `qrEsc` | 344 | — | XML-safe text |
+| `qrDesignNorm` | 350 | э | The design with its fields brought to the allowed ranges (the same for the screen, the file and the check) (shell 1) |
+| `qrLum` | 370 | — | Relative luminance of #rgb / #rrggbb (the standard of web contrast); 1 for what is not read |
+| `qrContrast` | 381 | — | Contrast ratio of two colours (1–21) |
+| `qrWarnings` | 393 | — | What in the design may make the code unreadable: warnings (texts) — a quiet zone under 4 modules, low contrast (under 3 : 1 — scanners need… |
+| `qrPicture` | 418 | э | The QR picture of a text with the design: { ok, svg, w, h (px), version, ec, warnings } or { ok: false, msg } (shell 1) |
+| `qrPngUrl` | 494 | э | PNG of an SVG picture through the canvas of the browser: resolves with a data URL image/png, or null when the browser cannot draw it (shell 1) |
+| `qrStickers` | 531 | э | A sheet of stickers A4 (210 × 297 mm) as SVG: a grid of QR codes with captions (shell 1) |
 
 ### src/blocks/views/sbox-view.js (361 строк)
 
@@ -572,64 +572,64 @@ The item «Изображение» of a sheet (`t: 'pic'`, not the drawing `img
 | `picOnPaste` | 733 | э | The browser event `paste` with an image (Ctrl+V on the sheet): the picture goes to the current sheet (shell 1) |
 | `picOnDrop` | 744 | э | The events `dragover` / `drop` of a file over the sheet: the picture is put where it was dropped (shell 1) |
 
-### src/blocks/views/sheet-render.js (1278 строк)
+### src/blocks/views/sheet-render.js (1286 строк)
 
 Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `SHT` | 51 | э | Sheet runtime state (not saved): on, the paper view, the active viewport (model space of a plan: ms; any window entered by a double click:… (io 1, shell 1) |
-| `sp` | 63 | — |  |
-| `px` | 64 | — |  |
-| `L` | 65 | — |  |
-| `R` | 74 | — |  |
-| `sheetFontCss` | 86 | — | The CSS font of a sheet text: one weight (bold wins over the weight of the text style), the style, the size in px and the family of the tex… |
-| `T` | 89 | — |  |
-| `drawFrame` | 114 | — |  |
-| `albumPic` | 160 | — | The loaded image of a picture of the design, or null while it loads (the sheet is redrawn when it arrives) |
-| `albumPicWait` | 173 | в | Resolves when the logo of the album design is loaded (or after 3 s): the export draws the sheets only after it |
-| `drawAlbumFrame` | 184 | — | Draws the frame of the «Альбом» template: the top band (album type and object, studio or logo), the row of the stamp labels, the bottom ban… |
-| `drawCustomStamp` | 234 | — | User-made title block (blocks/views/stamp-editor) |
-| `gost3` | 247 | — |  |
-| `gost3short` | 298 | — |  |
-| `studio` | 319 | — |  |
-| `scalesOf` | 333 | — |  |
-| `vpTitle` | 339 | в |  |
-| `drawTitle` | 346 | — |  |
-| `polyPath` | 363 | — | Path of a closed contour of paper points (mm) in the current context |
-| `screenRect` | 372 | — |  |
-| `layKey` | 377 | — |  |
-| `drawPlanVp` | 389 | — | Draws a plan viewport directly into the current context (clip to its rectangle) |
-| `zoomBusy` | 439 | — | While the paper is being zoomed the cached images are only scaled; they are redrawn after a pause |
-| `planRaster` | 442 | — | Plan viewport cached as an image (null — too big at this zoom: draw directly) |
-| `camFill` | 491 | в | Fill of the section caps of a camera viewport ('black' \| 'mat'): its own setting, else the rule of the source view kind |
-| `camClip` | 500 | в | camera viewports |
-| `camGeo` | 546 | э | (shell 1) |
-| `fitGeo` | 567 | — | What to fit the camera to: the box of a view3 region (not the whole model), else the geometry |
-| `fitExtents` | 590 | — | What an orthographic view cut by planes (a section) really shows: { tgt, ex, ey } of the cut geometry, to fit the camera to it and not to t… |
-| `camFor` | 598 | в | The camera of a camera viewport (fitted to the geometry G first when it is not yet or «fit» is asked) |
-| `camContentSize` | 628 | в | Model size (mm) the camera viewport must show: the width and height of the fitted geometry in the view plane (null for a perspective one) |
-| `camRasterX` | 641 | э | (shell 1) |
-| `camRaster` | 642 | — |  |
-| `turnedBox` | 680 | — | Size [w, h] (mm) of the box that covers the window of a viewport turned by its angle |
-| `camToPaper` | 687 | в | Projects a world point of a camera viewport to paper coords (the window angle of the viewport is applied) |
-| `dim3Geo` | 695 | в | Geometry of a 3D dimension: points of the dimension line and the value |
-| `drawDims3` | 715 | — |  |
-| `vent3Anchor` | 762 | — | Leaders of the ventilation elements on a 3D / axonometric viewport (it.src.tags): from a point of the element to a shelf with the text take… |
-| `drawVentTags` | 782 | — |  |
-| `drawCamVp` | 834 | — |  |
-| `camSnaps` | 896 | э | Snap points of a camera viewport in paper coords: [{p, w (world), k}] (shell 1) |
-| `imgSvg` | 909 | в |  |
-| `imgOf` | 947 | в | The picture of an inserted drawing (cached by its source and the document version): { w, h, img, ok, .. |
-| `imgWin` | 971 | в | Where an inserted drawing sits in its window: z — paper mm per drawing mm, (cx, cy) — the drawing point (mm, y down) at the window centre |
-| `drawImgItem` | 979 | — |  |
-| `drawPicItem` | 1010 | — | The item «Изображение»: the picture of the store in its frame (fit / fill / crop, turn); the DXF gets only the frame and the title (the pic… |
-| `specRows` | 1039 | — |  |
-| `drawSymBox` | 1064 | — | The symbol of a legend column (views/ved-symbol) centred at (cx, cy) of a sheet, fitted into w × h mm: paths on the canvas (DXF gets them a… |
-| `drawVed` | 1092 | — | Draws a ведомость item of a sheet: the table with the symbols (shared with DXF export) |
-| `drawSpec` | 1161 | — |  |
-| `drawSheet` | 1211 | э | Draws the sheet into the current context with the current view as the paper view (io 1) |
-| `drawSheet0` | 1221 | — | The sheet drawing itself (drawSheet wraps it so that the paper is drawn without the angle of an active window) |
+| `SHT` | 52 | э | Sheet runtime state (not saved): on, the paper view, the active viewport (model space of a plan: ms; any window entered by a double click:… (io 1, shell 1) |
+| `sp` | 64 | — |  |
+| `px` | 65 | — |  |
+| `L` | 66 | — |  |
+| `R` | 75 | — |  |
+| `sheetFontCss` | 87 | — | The CSS font of a sheet text: one weight (bold wins over the weight of the text style), the style, the size in px and the family of the tex… |
+| `T` | 90 | — |  |
+| `drawFrame` | 115 | — |  |
+| `albumPic` | 161 | — | The loaded image of a picture of the design, or null while it loads (the sheet is redrawn when it arrives) |
+| `albumPicWait` | 174 | в | Resolves when the logo of the album design is loaded (or after 3 s): the export draws the sheets only after it |
+| `drawAlbumFrame` | 185 | — | Draws the frame of the «Альбом» template: the top band (album type and object, studio or logo), the row of the stamp labels, the bottom ban… |
+| `drawCustomStamp` | 235 | — | User-made title block (blocks/views/stamp-editor) |
+| `gost3` | 248 | — |  |
+| `gost3short` | 299 | — |  |
+| `studio` | 320 | — |  |
+| `scalesOf` | 334 | — |  |
+| `vpTitle` | 340 | в |  |
+| `drawTitle` | 347 | — |  |
+| `polyPath` | 364 | — | Path of a closed contour of paper points (mm) in the current context |
+| `screenRect` | 373 | — |  |
+| `layKey` | 378 | — |  |
+| `drawPlanVp` | 390 | — | Draws a plan viewport directly into the current context (clip to its rectangle) |
+| `zoomBusy` | 440 | — | While the paper is being zoomed the cached images are only scaled; they are redrawn after a pause |
+| `planRaster` | 443 | — | Plan viewport cached as an image (null — too big at this zoom: draw directly) |
+| `camFill` | 492 | в | Fill of the section caps of a camera viewport ('black' \| 'mat'): its own setting, else the rule of the source view kind |
+| `camClip` | 501 | в | camera viewports |
+| `camGeo` | 547 | э | (shell 1) |
+| `fitGeo` | 568 | — | What to fit the camera to: the box of a view3 region (not the whole model), else the geometry |
+| `fitExtents` | 591 | — | What an orthographic view cut by planes (a section) really shows: { tgt, ex, ey } of the cut geometry, to fit the camera to it and not to t… |
+| `camFor` | 599 | в | The camera of a camera viewport (fitted to the geometry G first when it is not yet or «fit» is asked) |
+| `camContentSize` | 629 | в | Model size (mm) the camera viewport must show: the width and height of the fitted geometry in the view plane (null for a perspective one) |
+| `camRasterX` | 642 | э | (shell 1) |
+| `camRaster` | 643 | — |  |
+| `turnedBox` | 681 | — | Size [w, h] (mm) of the box that covers the window of a viewport turned by its angle |
+| `camToPaper` | 688 | в | Projects a world point of a camera viewport to paper coords (the window angle of the viewport is applied) |
+| `dim3Geo` | 696 | в | Geometry of a 3D dimension: points of the dimension line and the value |
+| `drawDims3` | 716 | — |  |
+| `vent3Anchor` | 763 | — | Leaders of the ventilation elements on a 3D / axonometric viewport (it.src.tags): from a point of the element to a shelf with the text take… |
+| `drawVentTags` | 783 | — |  |
+| `drawCamVp` | 835 | — |  |
+| `camSnaps` | 897 | э | Snap points of a camera viewport in paper coords: [{p, w (world), k}] (shell 1) |
+| `imgSvg` | 910 | в |  |
+| `imgOf` | 948 | в | The picture of an inserted drawing (cached by its source and the document version): { w, h, img, ok, .. |
+| `imgWin` | 972 | в | Where an inserted drawing sits in its window: z — paper mm per drawing mm, (cx, cy) — the drawing point (mm, y down) at the window centre |
+| `drawImgItem` | 980 | — |  |
+| `drawPicItem` | 1011 | — | The item «Изображение»: the picture of the store in its frame (fit / fill / crop, turn); the DXF gets only the frame and the title (the pic… |
+| `specRows` | 1040 | — |  |
+| `drawSymBox` | 1065 | — | The symbol of a legend column (views/ved-symbol) centred at (cx, cy) of a sheet, fitted into w × h mm: paths on the canvas (DXF gets them a… |
+| `drawVed` | 1093 | — | Draws a ведомость item of a sheet: the table with the symbols (shared with DXF export) |
+| `drawSpec` | 1169 | — |  |
+| `drawSheet` | 1219 | э | Draws the sheet into the current context with the current view as the paper view (io 1) |
+| `drawSheet0` | 1229 | — | The sheet drawing itself (drawSheet wraps it so that the paper is drawn without the angle of an active window) |
 
 ### src/blocks/views/sheet-ui.js (2783 строк)
 
@@ -835,31 +835,31 @@ User-made title block (штамп): a set of cells {x, y, w, h, t, sz, al, b, lw
 | `stampSvg` | 121 | — |  |
 | `openStampEditor` | 142 | в |  |
 
-### src/blocks/views/ved-ui.js (475 строк)
+### src/blocks/views/ved-ui.js (476 строк)
 
 The window «Ведомости» (command ВЕДОМОСТИ): on the left the tree of the categories with the search (the ready tables of the project and the templates of the so…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `vuIsTpl` | 43 | — | Is the id the one of a template (not stored) |
-| `vuCur` | 45 | — | The selected ведомость: a stored one or the draft of a template (null when nothing is selected) |
-| `vuSrcOf` | 47 | — | The source of a ведомость |
-| `vuSel` | 49 | — | HTML of a list: attr — attributes, opts — [[value, title]], val — chosen |
-| `vuTreeHtml` | 64 | — | HTML of the tree: categories with their ведомостями and templates; the search filters by the name and the hint |
-| `vuPreviewHtml` | 91 | — | HTML of the preview: the table of the lines (at most 1000 are drawn) with the header, groups and totals |
-| `vuSettingsHtml` | 120 | — | HTML of the settings of the chosen section |
-| `vuRefresh` | 203 | — | Redraws the three panes (the scroll of the lists stays) |
-| `vuMaterialize` | 221 | — | Makes a stored ведомость of the selected template (the first edit of a template) |
-| `vuEdit` | 231 | — | One undo step: the change of the settings of the selected ведомость (a template becomes a ведомость first) |
-| `vuMoveCol` | 240 | — | Moves the column key before the column `before` (null — to the end) |
-| `vuOnChange` | 252 | — | A change of a field of the settings (columns, filter, group, sort, style): one undo step through vuEdit |
-| `vuOnClick` | 305 | — | Clicks of the window: choice in the tree, section of the settings, the button «Категории», ↑ ↓ of a column |
-| `vuOnDrag` | 332 | — | Dragging of a column in the list of the columns (HTML drag and drop) |
-| `vuPick` | 353 | — | «На лист…»: when a sheet is open the ведомость goes to it at once (no check of the place); when the model is open the list of the sheets an… |
-| `vuAct` | 371 | — | An action of the header / menu of the window |
-| `openVed` | 416 | э | Opens the window «Ведомости» (shell 2) |
-| `vedUiState` | 459 | э | State of the window for the tests: { sel, tab, q } (shell 1) |
-| `defineTools: ved` | 462 | — | Ведомости: настраиваемые таблицы проекта |
+| `vuIsTpl` | 44 | — | Is the id the one of a template (not stored) |
+| `vuCur` | 46 | — | The selected ведомость: a stored one or the draft of a template (null when nothing is selected) |
+| `vuSrcOf` | 48 | — | The source of a ведомость |
+| `vuSel` | 50 | — | HTML of a list: attr — attributes, opts — [[value, title]], val — chosen |
+| `vuTreeHtml` | 65 | — | HTML of the tree: categories with their ведомостями and templates; the search filters by the name and the hint |
+| `vuPreviewHtml` | 92 | — | HTML of the preview: the table of the lines (at most 1000 are drawn) with the header, groups and totals |
+| `vuSettingsHtml` | 121 | — | HTML of the settings of the chosen section |
+| `vuRefresh` | 204 | — | Redraws the three panes (the scroll of the lists stays) |
+| `vuMaterialize` | 222 | — | Makes a stored ведомость of the selected template (the first edit of a template) |
+| `vuEdit` | 232 | — | One undo step: the change of the settings of the selected ведомость (a template becomes a ведомость first) |
+| `vuMoveCol` | 241 | — | Moves the column key before the column `before` (null — to the end) |
+| `vuOnChange` | 253 | — | A change of a field of the settings (columns, filter, group, sort, style): one undo step through vuEdit |
+| `vuOnClick` | 306 | — | Clicks of the window: choice in the tree, section of the settings, the button «Категории», ↑ ↓ of a column |
+| `vuOnDrag` | 333 | — | Dragging of a column in the list of the columns (HTML drag and drop) |
+| `vuPick` | 354 | — | «На лист…»: when a sheet is open the ведомость goes to it at once (no check of the place); when the model is open the list of the sheets an… |
+| `vuAct` | 372 | — | An action of the header / menu of the window |
+| `openVed` | 417 | э | Opens the window «Ведомости» (shell 2) |
+| `vedUiState` | 460 | э | State of the window for the tests: { sel, tab, q } (shell 1) |
+| `defineTools: ved` | 463 | — | Ведомости: настраиваемые таблицы проекта |
 
 ### src/blocks/views/view3-entities.js (367 строк)
 

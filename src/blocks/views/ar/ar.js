@@ -18,7 +18,7 @@
  */
 import { S, ensureLayer, phaseMode, uiHooks, view } from '../../../core/document.js';
 import { TFONT, ctx } from '../../../core/env.js';
-import { P, dist, fmt } from '../../../core/geom.js';
+import { P, dist, fmt, plural } from '../../../core/geom.js';
 import { changed, pushUndo } from '../../../core/history.js';
 import { entsPush, entsSet, newId } from '../../../core/model-api.js';
 import { query } from '../../../core/query.js';
@@ -878,7 +878,12 @@ async function sensorProbe(ask) {
       res(n);
     }, 1500);
   });
-  add(got > 0, got > 0 ? `Гироскоп отвечает (${got} сигналов за 1,5 с)` : 'Гироскоп не прислал ни одного сигнала');
+  add(
+    got > 0,
+    got > 0
+      ? `Гироскоп отвечает (${got} ${plural(got, 'сигнал', 'сигнала', 'сигналов')} за 1,5 с)`
+      : 'Гироскоп не прислал ни одного сигнала'
+  );
   add(
     !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
     navigator.mediaDevices ? 'Камера: доступ к устройствам есть' : 'Камера: браузер не даёт доступ к устройствам'
@@ -1369,7 +1374,7 @@ function layersPanel() {
     .map(([k, n]) => `<option value="${k}" ${ph === k ? 'selected' : ''}>${n}</option>`)
     .join(
       ''
-    )}</select></label><div class="row"><button class="arbtn" data-lall="0">Скрыть всё</button><button class="arbtn" data-lall="1">Показать всё</button><button class="arbtn" data-lall="0.4">Всё 40%</button></div>`;
+    )}</select></label><div class="row"><button class="arbtn" data-lall="0">Скрыть всё</button><button class="arbtn" data-lall="1">Показать всё</button><button class="arbtn" data-lall="0.4">Всё 40 %</button></div>`;
 }
 function morePanel() {
   const C = arCfg();

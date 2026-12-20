@@ -19,7 +19,7 @@
  *   incoming cable is checked against its permissible current (ПУЭ 1.3.4, copper, in a conduit) and the clamp (32 А).
  */
 import { S, documentState, visible } from '../../core/document.js';
-import { P } from '../../core/geom.js';
+import { P, fmtNum, plural } from '../../core/geom.js';
 import { MB } from '../../core/mesh.js';
 import { byId, isKnauf } from '../building/index.js';
 import { DEVK, cableMm } from '../routing/index.js';
@@ -288,22 +288,22 @@ function build() {
       if (g.I > g.Idop)
         issues.push({
           lvl: 'bad',
-          msg: `Коробка: за вводом ${nm} нагрузка ${(g.P / 1000).toFixed(2)} кВт ≈ ${g.I.toFixed(1)} А — больше допустимого тока ${g.Idop} А для ${g.inp.mm} мм². Разделите линии или возьмите ввод толще.`
+          msg: `Коробка: за вводом ${nm} нагрузка ${fmtNum(g.P / 1000, 2)} кВт ≈ ${fmtNum(g.I, 1)} А — больше допустимого тока ${g.Idop} А для ${g.inp.mm} мм². Разделите линии или возьмите ввод толще.`
         });
       else if (g.I > 0.8 * g.Idop)
         issues.push({
           lvl: 'warn',
-          msg: `Коробка: за вводом ${nm} нагрузка ${g.I.toFixed(1)} А — больше 80 % допустимого (${g.Idop} А). Запаса почти нет.`
+          msg: `Коробка: за вводом ${nm} нагрузка ${fmtNum(g.I, 1)} А — больше 80 % допустимого (${g.Idop} А). Запаса почти нет.`
         });
       if (g.I > CLAMP_I)
         issues.push({
           lvl: 'bad',
-          msg: `Коробка: ток ${g.I.toFixed(1)} А больше допустимого для клеммы Wago 221 (${CLAMP_I} А).`
+          msg: `Коробка: ток ${fmtNum(g.I, 1)} А больше допустимого для клеммы Wago 221 (${CLAMP_I} А).`
         });
       if (wires > 5)
         issues.push({
           lvl: 'warn',
-          msg: `Коробка: на вводе №${g.inp.w.id} сращиваются ${wires} кабеля — в одну клемму Wago входит до 5 проводов, нужны две клеммы с перемычкой.`
+          msg: `Коробка: на вводе №${g.inp.w.id} сращиваются ${wires} ${plural(wires, 'кабель', 'кабеля', 'кабелей')} — в одну клемму Wago входит до 5 проводов, нужны две клеммы с перемычкой.`
         });
       const gset = [...new Set([g.inp.w, ...g.outs.map(o => o.w)].map(w => w.group).filter(n => n != null))];
       if (gset.length > 1)
@@ -323,7 +323,7 @@ function build() {
     if (inc.length > ser.ent)
       issues.push({
         lvl: 'bad',
-        msg: `В коробку ${ser.n} входит ${inc.length} кабелей, а вводов у неё ${ser.ent}. Возьмите коробку с большим числом вводов (открытого монтажа — до 12) или разнесите соединения на две.`
+        msg: `В коробку ${ser.n} входит ${inc.length} ${plural(inc.length, 'кабель', 'кабеля', 'кабелей')}, а вводов у неё ${ser.ent}. Возьмите коробку с большим числом вводов (открытого монтажа — до 12) или разнесите соединения на две.`
       });
     else if (inc.some(x => x.gof > ser.dmax))
       issues.push({
@@ -393,13 +393,14 @@ function jbPanelHTML(e) {
   )}</label>`;
   if (T.series.length > 1)
     h += `<label class="fl">Вводов${sel('jsz', [['auto', `по числу кабелей (сейчас ${jbSeries(e).ent})`], ...T.series.map(x => [x.k, `${x.ent} — ${x.n} мм, гофра до Ø${x.dmax} (${x.art})`])], e.jsz || 'auto')}</label>`;
-  else h += `<div class="hint">${T.series[0].ent} ввода, ${T.series[0].n} мм — одна модель этого вида.</div>`;
+  else
+    h += `<div class="hint">${T.series[0].ent} ${plural(T.series[0].ent, 'ввод', 'ввода', 'вводов')}, ${T.series[0].n} мм — одна модель этого вида.</div>`;
   if (!B || !B.inc.length)
     return (
       h +
       '<div class="hint">К коробке не подключены кабели. Ведите провод к вводу коробки — точка привязки на её стороне.</div>'
     );
-  h += `<div class="sech">Коробка ${B.series.n}, ${B.series.ent} вводов${B.over ? ' — <b style="color:var(--bad,#c0392b)">не хватает вводов</b>' : ''}</div>`;
+  h += `<div class="sech">Коробка ${B.series.n}, ${B.series.ent} ${plural(B.series.ent, 'ввод', 'ввода', 'вводов')}${B.over ? ' — <b style="color:var(--bad,#c0392b)">не хватает вводов</b>' : ''}</div>`;
   h += `<div class="hint">Занято вводов: ${B.inc.length} из ${B.series.ent} (${esc(B.series.art)}). Провод, приведённый к вводу, держит его; остальные занимают свободный ввод со своей стороны.</div>`;
   B.groups.forEach((g, gi) => {
     h += `<div class="jbg" style="border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:6px 0">`;
@@ -412,13 +413,13 @@ function jbPanelHTML(e) {
         B.groups.length > 1
           ? ` <select data-jmap="${esc(o.w.id)}">${B.groups.map(q => `<option value="${q.inp.w.id}" ${q === g ? 'selected' : ''}>к вводу №${q.inp.w.id}</option>`).join('')}</select>`
           : '';
-      h += `<div>→ №${esc(o.w.id)} ${esc(o.w.cable)}: ${o.devs.length} потреб., ${(o.P / 1000).toFixed(2)} кВт${sel}</div>`;
+      h += `<div>→ №${esc(o.w.id)} ${esc(o.w.cable)}: ${o.devs.length} потреб., ${fmtNum(o.P / 1000, 2)} кВт${sel}</div>`;
     }
     if (!g.outs.length) h += '<div class="hint">отходящих кабелей нет</div>';
     h += '</div>';
     const pc = Math.round((100 * g.I) / g.Idop);
     const col = g.I > g.Idop ? '#c0392b' : g.I > 0.8 * g.Idop ? '#d68910' : 'inherit';
-    h += `<div style="color:${col}">Нагрузка: ${(g.P / 1000).toFixed(2)} кВт ≈ ${g.I.toFixed(1)} А из ${esc(g.Idop)} А (${pc} %)</div>`;
+    h += `<div style="color:${col}">Нагрузка: ${fmtNum(g.P / 1000, 2)} кВт ≈ ${fmtNum(g.I, 1)} А из ${esc(g.Idop)} А (${pc} %)</div>`;
     h += '</div>';
   });
   for (const it of B.issues)
@@ -476,7 +477,7 @@ export function jbSpec(put) {
       S_,
       'jb' + B.series.k + where,
       {
-        name: `Коробка распаячная ${T.n.toLowerCase()} ${B.series.n}, ${B.series.ent} вводов (${B.series.art}) — ${where}`,
+        name: `Коробка распаячная ${T.n.toLowerCase()} ${B.series.n}, ${B.series.ent} ${plural(B.series.ent, 'ввод', 'ввода', 'вводов')} (${B.series.art}) — ${where}`,
         u: 'шт'
       },
       r => {

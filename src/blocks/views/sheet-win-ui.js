@@ -8,7 +8,7 @@
 import { S } from '../../core/document.js';
 import { samplePts } from '../../core/entity-geometry.js';
 import { D2R, ctx } from '../../core/env.js';
-import { fmt } from '../../core/geom.js';
+import { fmt, plural } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { entsSet } from '../../core/model-api.js';
 import { defineTools } from '../commands/index.js';
@@ -125,7 +125,7 @@ function mkVpClip(first) {
     SHT.ras.delete(it.id);
     changed();
     log(
-      `Контур вида «${it.title || '#' + it.id}»: ${poly.length} вершин; правятся ручками, «Прямоугольник» возвращает рамку`
+      `Контур вида «${it.title || '#' + it.id}»: ${poly.length} ${plural(poly.length, 'вершина', 'вершины', 'вершин')}; правятся ручками, «Прямоугольник» возвращает рамку`
     );
     if (winUi.panel) winUi.panel();
     return 'end';

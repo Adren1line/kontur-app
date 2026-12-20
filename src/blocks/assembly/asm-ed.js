@@ -17,7 +17,9 @@
  * @property {() => {left:number, top:number}} rect  the rectangle of the view on the page
  * @property {(ev:object, P0:number[], d:number[]) => (number|null)} axisT  the parameter along the line P0 + t·d nearest to the ray of the cursor
  * @property {(ev:object) => (string|null)} pick  the id of the part under the cursor
- * @property {(ref:(number[]|null)) => {a:number, v0:number}} plane  the working plane: the axis a (0, 1, 2) it is normal to and its coordinate v0
+ * @property {(ref:(number[]|null)) => ({a:number, v0:number}|{n:number[], c:number, o:number[], u:number[], v:number[]})} plane  the working plane: the axis
+ *   a (0, 1, 2) it is normal to and its coordinate v0; or any plane — its unit normal n, n·p = c, a point o of it and two unit directions u, v in it (the
+ *   grid of the snaps and the orthogonal mode go along u and v: a vertical plane of a wall in the MEP mode)
  * @property {(fn:(c:object) => (string[]|void)) => (string[]|undefined)} op  runs an operation as one undo step and rebuilds the view; returns the messages
  * @property {() => void} draw  redraws the view
  * @property {() => void} refresh  rebuilds everything after the configuration changed
@@ -41,6 +43,8 @@
  * @property {(ids:string[]) => void} [onSelect]  the selection has changed
  * @property {(name:string) => void} cmd  a command of the command bar by its name (undo, redo, all, tab, rot90, del)
  * @property {(ev:object) => void} rotKey  the key R with a selection and without a command
+ * @property {(ev:object) => boolean} [selKey]  another key with a selection and without a command (the MEP mode: Q / W / F — the turn by 45 / 90 / 180°,
+ *   L — the lock); true — the key is taken
  * @property {(ch:string) => void} dynOpen  opens the field of the typed number with the first character
  * @property {Object<string, object>} [tools]  the commands of the system: { click(ev, T), move(ev, T), key(ev, T) → handled, esc(T) → handled, wants(T), typed(nums, dir, T) }
  */
@@ -54,6 +58,13 @@ const edMul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
 const ED_AX = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
 /** The value rounded to the step s (as is when s is 0). */
 const edRnd = (v, s) => (s > 0 ? Math.round(v / s) * s : v);
+/** The dot product of two 3D vectors. */
+const edDot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/** The point p of the plane pl (a plane with u, v) rounded to the grid of the step s along u and v from its point o. */
+function edPlaneRnd(p, pl, s) {
+  const q = edSub(p, pl.o);
+  return edAdd(edAdd(pl.o, edMul(pl.u, edRnd(edDot(q, pl.u), s))), edMul(pl.v, edRnd(edDot(q, pl.v), s)));
+}
 /** The value rounded to 0.1. */
 const edRnd1 = v => Math.round(v * 10) / 10;
 
@@ -98,7 +109,14 @@ export function asmEditor(st, V) {
     /** The point of the ray of the event on the working plane (null when the ray is parallel to it or looks away). */
     planePt(ev, ref) {
       const { o, d } = V.ray(ev);
-      const { a, v0 } = V.plane(ref);
+      const pl = V.plane(ref);
+      if (pl.n) {
+        const dn = edDot(d, pl.n);
+        if (Math.abs(dn) < 1e-4) return null;
+        const t = (pl.c - edDot(o, pl.n)) / dn;
+        return t < 0 ? null : edAdd(o, edMul(d, t));
+      }
+      const { a, v0 } = pl;
       if (Math.abs(d[a]) < 1e-4) return null;
       const t = (v0 - o[a]) / d[a];
       if (t < 0) return null;
@@ -169,8 +187,8 @@ export function asmEditor(st, V) {
       } else {
         p = ED.planePt(ev, ref);
         if (p) {
-          const a = V.plane(ref).a;
-          p = p.map((v, i) => (i !== a ? edRnd(v, st.snap) : v));
+          const pl = V.plane(ref);
+          p = pl.n ? edPlaneRnd(p, pl, st.snap) : p.map((v, i) => (i !== pl.a ? edRnd(v, st.snap) : v));
         }
       }
       return p ? { p, kind: 'plane' } : null;
@@ -178,7 +196,13 @@ export function asmEditor(st, V) {
     /** The direction and the length of the move from the base to the point p: the dominant axis when the orthogonal mode is on; { p, d (unit), len }. */
     ortho(base, p) {
       let v = edSub(p, base);
-      if (st.ortho && !st.lock) {
+      const pl = st.ortho && !st.lock ? V.plane(base) : null;
+      if (pl && pl.n && pl.u) {
+        // a plane of its own (a wall): the legs go along its directions u and v
+        const a = edDot(v, pl.u),
+          b = edDot(v, pl.v);
+        v = Math.abs(a) >= Math.abs(b) ? edMul(pl.u, a) : edMul(pl.v, b);
+      } else if (pl) {
         const k = [0, 1, 2].reduce((m, i) => (Math.abs(v[i]) > Math.abs(v[m]) ? i : m), 0);
         v = v.map((x, i) => (i === k ? x : 0));
       }
@@ -569,7 +593,7 @@ export function asmEditor(st, V) {
       } else if (/^[rRкК]$/.test(k) && st.sel.length) {
         ev.preventDefault();
         V.rotKey(ev);
-      }
+      } else if (!T && st.sel.length && V.selKey && V.selKey(ev)) ev.preventDefault();
     }
   };
   return ED;

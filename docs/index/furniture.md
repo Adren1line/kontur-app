@@ -160,53 +160,53 @@ Drilling (присадка) of case furniture from the geometry of its parts
 | `drConfFace` | 469 | — | Numbers of the confirmat bore in the face the head sits in: the data of the model `meta.drill.face` (tools/gen-confirmat.js), the table whe… |
 | `drBores` | 485 | э | The 3D bores of the parts of a drilled unit (after drillUnit): the same holes as the drawing and the CSV, as `mb.bores` items in the coordi… |
 
-### src/blocks/furniture/furniture-drawings.js (1433 строк)
+### src/blocks/furniture/furniture-drawings.js (1444 строк)
 
 Drawing set (A3) for case furniture and the kitchen: general view, part drawings, cutting maps, assembly scheme, specification
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `FD_SHEET` | 26 | э | корпусная мебель и кухня: комплект чертежей (A3) — общий вид с размерами, деталировка с кромкой и присадкой, карты раскроя ЛДСП / ХДФ / МДФ… (io 1) |
-| `FD_KERF` | 31 | э | (io 1) |
-| `FD_TRIM` | 32 | э | (io 1) |
-| `edgeInfo` | 33 | э | (io 1) |
-| `cabFurnUnit` | 45 | — |  |
-| `kitFurnUnits` | 50 | в | Units of the drawing model of a kitchen (or of the pseudo kitchen of an island): modules with fronts and drawer boxes, and the decorative e… |
-| `furnModel` | 87 | э | (views 2, io 1, shell 1) |
-| `furnPackSheets` | 177 | — |  |
-| `svgT` | 255 | э | (building 1) |
-| `svgL` | 258 | э | (building 1) |
-| `svgR` | 261 | э | (building 1) |
-| `arrowHead` | 264 | — |  |
-| `dimS` | 270 | э | dimension between (x1,y1)-(x2,y2) offset perpendicular by off (sheet mm), value in real mm (building 1) |
-| `balloon` | 294 | — |  |
-| `balloonCol` | 301 | — |  |
-| `fdStampLines` | 320 | — | Text of the title block: one line at y1, or two lines (from y2) of the same size when it is longer than n characters — wrapped on spaces, n… |
-| `fdFrame` | 337 | э | frame and title block (simplified ГОСТ 2.104, form 1) (building 1) |
-| `fdScale` | 376 | э | (building 1) |
-| `niceK` | 381 | э | (building 1) |
-| `fdGeneralCab` | 388 | — |  |
-| `fdGeneralKit` | 493 | — |  |
-| `fdPartCell` | 567 | — |  |
-| `fdDetails` | 611 | — |  |
-| `drHolesSvg` | 633 | — | SVG of the holes of a part: X(x), Y(y) map part mm to sheet mm, k — scale; numbers — label each hole (the labels are spread so that none li… |
-| `drLegend` | 694 | — |  |
-| `fdDrill` | 711 | — | Sheet: drilling map of one part — the part to scale with all holes numbered, ordinate sizes and the hole table |
-| `fdCut` | 802 | — |  |
-| `fdHwCalc` | 888 | — |  |
-| `fdSpec` | 1001 | — |  |
-| `furnSheets` | 1096 | э | (views 2, io 1) |
-| `planSheets` | 1142 | — | The sheets of an item that is only a top on supports (no cabinets): the plan sheet, framed like the others |
-| `openFurnDraw` | 1154 | э | (shell 1) |
-| `uiHooks.openFurnDraw` | 1205 | — | the door panel (building) opens the drawings through the hook, not through an import of furniture |
-| `fdCur` | 1206 | — |  |
-| `renderFurnDraw` | 1217 | — |  |
-| `fdBlobSave` | 1285 | э | (io 2, views 1) |
-| `fdHTML` | 1328 | — |  |
-| `fdFit` | 1350 | — | A sheet of any paper fitted to the window of the drawings (its own size in mm goes, the view box stays) |
-| `fdSave` | 1353 | — |  |
-| `fdCadMenu` | 1370 | — | Small menu of the CAD exports of the furniture item |
-| `fdPrint` | 1411 | — |  |
+| `FD_SHEET` | 27 | э | корпусная мебель и кухня: комплект чертежей (A3) — общий вид с размерами, деталировка с кромкой и присадкой, карты раскроя ЛДСП / ХДФ / МДФ… (io 1) |
+| `FD_KERF` | 32 | э | (io 1) |
+| `FD_TRIM` | 33 | э | (io 1) |
+| `edgeInfo` | 34 | э | (io 1) |
+| `cabFurnUnit` | 51 | — |  |
+| `kitFurnUnits` | 56 | в | Units of the drawing model of a kitchen (or of the pseudo kitchen of an island): modules with fronts and drawer boxes, and the decorative e… |
+| `furnModel` | 93 | э | (views 2, io 1, shell 1) |
+| `furnPackSheets` | 183 | — |  |
+| `svgT` | 261 | э | (building 1) |
+| `svgL` | 264 | э | (building 1) |
+| `svgR` | 267 | э | (building 1) |
+| `arrowHead` | 270 | — |  |
+| `dimS` | 276 | э | dimension between (x1,y1)-(x2,y2) offset perpendicular by off (sheet mm), value in real mm (building 1) |
+| `balloon` | 300 | — |  |
+| `balloonCol` | 307 | — |  |
+| `fdStampLines` | 326 | — | Text of the title block: one line at y1, or two lines (from y2) of the same size when it is longer than n characters — wrapped on spaces, n… |
+| `fdFrame` | 343 | э | frame and title block (simplified ГОСТ 2.104, form 1) (building 1) |
+| `fdScale` | 382 | э | (building 1) |
+| `niceK` | 387 | э | (building 1) |
+| `fdGeneralCab` | 394 | — |  |
+| `fdGeneralKit` | 499 | — |  |
+| `fdPartCell` | 573 | — |  |
+| `fdDetails` | 617 | — |  |
+| `drHolesSvg` | 639 | — | SVG of the holes of a part: X(x), Y(y) map part mm to sheet mm, k — scale; numbers — label each hole (the labels are spread so that none li… |
+| `drLegend` | 700 | — |  |
+| `fdDrill` | 717 | — | Sheet: drilling map of one part — the part to scale with all holes numbered, ordinate sizes and the hole table |
+| `fdCut` | 808 | — |  |
+| `fdHwCalc` | 894 | — |  |
+| `fdSpec` | 1012 | — |  |
+| `furnSheets` | 1107 | э | (views 2, io 1) |
+| `planSheets` | 1153 | — | The sheets of an item that is only a top on supports (no cabinets): the plan sheet, framed like the others |
+| `openFurnDraw` | 1165 | э | (shell 1) |
+| `uiHooks.openFurnDraw` | 1216 | — | the door panel (building) opens the drawings through the hook, not through an import of furniture |
+| `fdCur` | 1217 | — |  |
+| `renderFurnDraw` | 1228 | — |  |
+| `fdBlobSave` | 1296 | э | (io 2, views 1) |
+| `fdHTML` | 1339 | — |  |
+| `fdFit` | 1361 | — | A sheet of any paper fitted to the window of the drawings (its own size in mm goes, the view box stays) |
+| `fdSave` | 1364 | — |  |
+| `fdCadMenu` | 1381 | — | Small menu of the CAD exports of the furniture item |
+| `fdPrint` | 1422 | — |  |
 
 ### src/blocks/furniture/hw-blanks.js (534 строк)
 

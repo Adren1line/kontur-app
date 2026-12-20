@@ -159,47 +159,47 @@ Modify commands: mirror, scale, stretch, lengthen, match properties
 | `defineTools: stretch` | 494 | — | Растянуть |
 | `defineTools: lengthen` | 500 | — | Увеличить (изменить длину) |
 
-### src/blocks/drafting/modify.js (1221 строк)
+### src/blocks/drafting/modify.js (1225 строк)
 
 Modify toolkit: offset, arrays, trim/extend, fillet/chamfer, break/explode/join
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `offsetEnt` | 49 | — |  |
-| `offsetSide` | 79 | — |  |
-| `offsetDist` | 102 | — |  |
-| `mkOffset` | 109 | — |  |
-| `arrayCopies` | 177 | — |  |
-| `arrayPopup` | 249 | э | The array parameters panel: a floating window on the common frame (openWindow float; a bottom sheet on a phone), built on each call (shell 1) |
-| `mkArray` | 432 | э | (shell 2) |
-| `drawArrayPreview` | 456 | э | (view3d 1) |
-| `cutPrims` | 479 | — |  |
-| `hitsOn` | 495 | — |  |
-| `trimAt` | 500 | — |  |
-| `sg_near` | 609 | — |  |
-| `extendAt` | 613 | — |  |
-| `pickDraft` | 672 | — | Picking for the drafting commands: a wire / pipe / duct… comes as its polyline stand-in |
-| `modifyState` | 677 | э | Mutable state of this module that other modules read or change (shell 1) |
-| `mkCut` | 680 | — |  |
-| `lineOf` | 740 | — |  |
-| `cornerOf` | 757 | — |  |
-| `mkFillet` | 775 | — |  |
-| `addEntNoUndo` | 956 | э | (electrical 2, io 2, building 1) |
-| `mkBreak` | 964 | — |  |
-| `explodeEnts` | 1029 | — |  |
-| `mkExplode` | 1056 | — |  |
-| `asPath` | 1071 | — |  |
-| `joinEnts` | 1081 | — |  |
-| `mkJoin` | 1158 | — |  |
-| `defineTools: offset` | 1176 | — | Подобие: копия объекта со смещением на расстояние или через точку |
-| `defineTools: array` | 1181 | — | Массив: прямоугольный, круговой, по траектории |
-| `defineTools: trimx` | 1186 | — | Обрезать (Shift — удлинить) |
-| `defineTools: extend` | 1191 | — | Удлинить (Shift — обрезать) |
-| `defineTools: fillet` | 1196 | — | Сопряжение (скругление) |
-| `defineTools: chamfer` | 1201 | — | Фаска |
-| `defineTools: break` | 1206 | — | Разорвать в точке |
-| `defineTools: explode` | 1211 | — | Расчленить |
-| `defineTools: join` | 1216 | — | Соединить в полилинию |
+| `offsetEnt` | 50 | — |  |
+| `offsetSide` | 80 | — |  |
+| `offsetDist` | 103 | — |  |
+| `mkOffset` | 110 | — |  |
+| `arrayCopies` | 178 | — |  |
+| `arrayPopup` | 250 | э | The array parameters panel: a floating window on the common frame (openWindow float; a bottom sheet on a phone), built on each call (shell 1) |
+| `mkArray` | 436 | э | (shell 2) |
+| `drawArrayPreview` | 460 | э | (view3d 1) |
+| `cutPrims` | 483 | — |  |
+| `hitsOn` | 499 | — |  |
+| `trimAt` | 504 | — |  |
+| `sg_near` | 613 | — |  |
+| `extendAt` | 617 | — |  |
+| `pickDraft` | 676 | — | Picking for the drafting commands: a wire / pipe / duct… comes as its polyline stand-in |
+| `modifyState` | 681 | э | Mutable state of this module that other modules read or change (shell 1) |
+| `mkCut` | 684 | — |  |
+| `lineOf` | 744 | — |  |
+| `cornerOf` | 761 | — |  |
+| `mkFillet` | 779 | — |  |
+| `addEntNoUndo` | 960 | э | (electrical 2, io 2, building 1) |
+| `mkBreak` | 968 | — |  |
+| `explodeEnts` | 1033 | — |  |
+| `mkExplode` | 1060 | — |  |
+| `asPath` | 1075 | — |  |
+| `joinEnts` | 1085 | — |  |
+| `mkJoin` | 1162 | — |  |
+| `defineTools: offset` | 1180 | — | Подобие: копия объекта со смещением на расстояние или через точку |
+| `defineTools: array` | 1185 | — | Массив: прямоугольный, круговой, по траектории |
+| `defineTools: trimx` | 1190 | — | Обрезать (Shift — удлинить) |
+| `defineTools: extend` | 1195 | — | Удлинить (Shift — обрезать) |
+| `defineTools: fillet` | 1200 | — | Сопряжение (скругление) |
+| `defineTools: chamfer` | 1205 | — | Фаска |
+| `defineTools: break` | 1210 | — | Разорвать в точке |
+| `defineTools: explode` | 1215 | — | Расчленить |
+| `defineTools: join` | 1220 | — | Соединить в полилинию |
 
 ### src/blocks/drafting/path-objects.js (158 строк)
 

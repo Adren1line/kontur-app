@@ -6,7 +6,7 @@
  */
 import { S, documentState, layerOf, visible } from '../../core/document.js';
 import { APP_VER } from '../../core/env.js';
-import { add, mul, sub } from '../../core/geom.js';
+import { add, fmtNum, mul, sub } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { XT } from '../../core/xt.js';
 import { LV, computeType, hosted, opInfo, typeOf } from '../building/index.js';
@@ -902,7 +902,7 @@ export function saveIFC(zipped = false) {
       const { text, stats } = r;
       if (!stats.elements) return log('Нечего выгружать: в модели нет элементов с 3D-геометрией', true);
       const info = size =>
-        `IFC4: элементов ${stats.elements}, этажей ${stats.storeys}, проёмов ${stats.openings}${stats.spaces ? `, помещений ${stats.spaces}` : ''}${stats.solids ? `, телами ${stats.solids}` : ''}${stats.reused ? `, повторов ${stats.reused}` : ''}${small ? ', без мелких деталей' : ''} · ${(size / 1048576).toFixed(1)} МБ`;
+        `IFC4: элементов ${stats.elements}, этажей ${stats.storeys}, проёмов ${stats.openings}${stats.spaces ? `, помещений ${stats.spaces}` : ''}${stats.solids ? `, телами ${stats.solids}` : ''}${stats.reused ? `, повторов ${stats.reused}` : ''}${small ? ', без мелких деталей' : ''} · ${fmtNum(size / 1048576, 1)} МБ`;
       if (zipped) {
         busy('Сжимаю IFC…');
         const z = await zipIFC(`${base}.ifc`, text);

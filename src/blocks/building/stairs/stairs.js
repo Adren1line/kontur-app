@@ -6,7 +6,22 @@
 import { S, ensureLayer, view, visible } from '../../../core/document.js';
 import { closedSegs } from '../../../core/entity-geometry.js';
 import { C, D2R, TAU, ctx } from '../../../core/env.js';
-import { P, add, ang, convexHull, dist, dot, inPoly, mid, mul, nrm, polyArea, segPt, sub } from '../../../core/geom.js';
+import {
+  P,
+  add,
+  ang,
+  convexHull,
+  dist,
+  dot,
+  fmtNum,
+  inPoly,
+  mid,
+  mul,
+  nrm,
+  polyArea,
+  segPt,
+  sub
+} from '../../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../../core/history.js';
 import { MB, roundPath } from '../../../core/mesh.js';
 import { prism3, prismPoly, roundTread, slabXY } from '../../../core/solids.js';
@@ -1146,7 +1161,7 @@ export function stairChecks(e) {
   if (rh > 200) out.push(['bad', `Высота ступени ${Math.round(rh)} мм — больше 200 мм. Добавьте ступеней.`]);
   if (e.kind !== 'spiral' && g < 250) out.push(['warn', `Проступь ${g} мм — меньше 250 мм.`]);
   if (e.kind !== 'spiral' && rh / g > 0.8)
-    out.push(['bad', `Уклон марша 1:${(g / rh).toFixed(2)} — круче 1:1,25 (СП 54.13330).`]);
+    out.push(['bad', `Уклон марша 1:${fmtNum(g / rh, 2)} — круче 1:1,25 (СП 54.13330).`]);
   if (e.w < 900 && e.kind !== 'spiral') out.push(['warn', `Ширина марша ${e.w} мм — меньше 900 мм.`]);
   const b = 2 * rh + g;
   if (e.kind !== 'spiral' && (b < 580 || b > 660))

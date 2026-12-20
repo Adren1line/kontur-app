@@ -8,9 +8,9 @@
  * into a cut) or free; «line» — a pipe by a line from a port or a point to a point, cut into the pipes of the series; «clamp» — a fastener at a point of a
  * pipe; «wallpt» — the point of a fastener on the wall. Every change is one undo step of the document (asmDo / asmAdd).
  */
-import { documentState } from '../../core/document.js';
+import { S, documentState } from '../../core/document.js';
 import { P } from '../../core/geom.js';
-import { redo, undo } from '../../core/history.js';
+import { changed, pushUndo, redo, undo } from '../../core/history.js';
 import {
   asmAdd,
   asmBranch,
@@ -19,6 +19,7 @@ import {
   asmCopy,
   asmDisconnect,
   asmDo,
+  asmDocks,
   asmEditor,
   asmGroup,
   asmInsertFree,
@@ -28,9 +29,14 @@ import {
   asmPart,
   asmSetLen,
   asmSwap,
+  asmSys,
   asmUndock,
+  asmViewOf,
+  asmW,
   asmXf
 } from '../assembly/index.js';
+import { LV, lvCur } from '../building/index.js';
+import { placeOnWall } from '../commands/index.js';
 import { log } from '../uikit/index.js';
 import { V3, req3 } from '../view3d/index.js';
 import {
@@ -40,12 +46,16 @@ import {
   mepmDelete,
   mepmDockAll,
   mepmInsert,
+  mepmLenKeep,
+  mepmLockGuard,
+  mepmLockSet,
   mepmSetSlope,
   mepmStartAt,
   mepmSub,
   mepmSys,
   mepmTurn
 } from './mepm-core.js';
+import { mepmLevelLinks, mepmLevelSync } from './mepm-levels.js';
 import {
   MEPV,
   mepmAxisT,
@@ -65,8 +75,8 @@ export const MEPUI = { side() {}, toolbar() {}, hint() {}, dyn() {} };
 export const MEPC = { list: [], ver: -1 };
 
 const MEP_HINT = {
-  none: 'Щелчок по детали — выбрать её (Shift — добавить, двойной щелчок — всё соединённое); по порту — сделать его активным. Деталь в палитре слева — вставить. Esc — выйти из режима.',
-  ins: 'Вставка: щелчок по свободному порту (кольцо), по выпуску прибора или стояку (квадрат), по трубе (тройник встанет в разрыв) или в любом месте — деталь встанет в активный порт. Tab — другой порт детали, R — повернуть на 15° (Shift — обратно), число — угол поворота.',
+  none: 'Щелчок по детали — выбрать её (Shift — добавить, двойной щелчок — всё соединённое); по порту — сделать его активным. Деталь в палитре слева — вставить. Поворот выбранной: R 15°, Q 45°, W 90°, F 180° (Shift — обратно); L — закрепить / открепить. Esc — выйти из режима.',
+  ins: 'Вставка: щелчок по свободному порту (кольцо), по выпуску прибора или стояку (квадрат), по трубе (тройник встанет в разрыв) или в любом месте — деталь встанет в активный порт. Tab — другой порт детали; поворот вокруг оси порта: R — 15°, Q — 45°, W — 90°, F — 180° (Shift — обратно); число — угол поворота.',
   line: 'Труба линией: первая точка — порт, выпуск прибора или точка; вторая — точка, порт или число (длина, мм). Программа нарежет линию на трубы серии. X / Y / Z — вести по оси, Esc — закончить.',
   move1: 'Перенести: выберите детали, затем команду.',
   moveB: 'Перенести: укажите базовую точку (порты, центры, концы).',
@@ -78,9 +88,26 @@ const MEP_HINT = {
   pipe: '',
   clamp:
     'Крепление: укажите точку на трубе — хомут серии встанет на неё и дотянется шпилькой до ближайшей стены или плиты.',
-  wallpt: 'Точка крепления на стене: укажите новую точку на стене или плите.'
+  wallpt: 'Точка крепления на стене: укажите новую точку на стене или плите.',
+  riser:
+    'Стояк: укажите точку на полу — у стены стояк встанет к ней с зазором под хомут; затем Enter (этот этаж) или этажи «с … по …» / отметки низа и верха.',
+  riser2:
+    'Стояк: Enter — на этом этаже; два числа — этажи «с … по …» (1 — нижний) или отметки низа и верха, мм от пола этажа. Esc — другая точка.',
+  wpwall: 'Рабочая плоскость: щёлкните по стене.',
+  wpfree: 'Рабочая плоскость по двум точкам: первая точка на полу.',
+  wpset:
+    'Вертикальная рабочая плоскость: «Труба» и вставка детали ведутся в ней (привязка к сетке и ортогональ — вдоль плоскости и вверх), «По нормали» — вид поперёк неё. П — следующая плоскость.'
 };
 
+/**
+ * The turn step of a key of the mode, degrees (0 — not a turn key): R — 15°, Q — 45°, W — 90°, F — 180°; Shift — the other way (the Russian layout:
+ * К, Й, Ц, А). The same keys turn the part being inserted about the axis of its port and the selected part about its joined port.
+ */
+function mepmTurnStep(ev) {
+  const k = String(ev.key || '').toLowerCase();
+  const deg = { r: 15, к: 15, q: 45, й: 45, w: 90, ц: 90, f: 180, а: 180 }[k] || 0;
+  return deg && deg !== 180 && ev.shiftKey ? -deg : deg;
+}
 /** The kit of the system of the mode. */
 const mepmKit = () => (mepmSys() || { kit: { ports: () => [] } }).kit;
 /** The point a moved along d by s. */
@@ -128,19 +155,42 @@ function mepmOp(fn, dock) {
   const e = mepmAsm(),
     Y = mepmSys();
   if (!e || MEPM.ro) return [];
+  // the parts of a riser are laid out by its parameters (plumbing/asm-riser.js): they are not edited one by one
+  if (asmViewOf(e)) {
+    log(
+      'Детали стояка раскладываются по его параметрам: высоты тройников, верх и низ — кнопками ▲ ▼ у детали или в свойствах',
+      true
+    );
+    return [];
+  }
   let msgs = [];
   const sig = a => JSON.stringify([a.parts, a.links, a.ext]);
   try {
     const a2 = mepmClone(e);
     const r = fn(a2);
+    // a locked part is moved by no operation: the change that would move it is refused with the reason, no undo step
+    const lk = sig(a2) === sig(e) ? '' : mepmLockGuard(Y, e, a2);
+    if (lk) {
+      log(lk, true);
+      mepmRefresh();
+      return [lk];
+    }
     if (sig(a2) === sig(e)) msgs = r || [];
     else
       msgs =
         asmDo(e, a => {
           const r1 = fn(a);
           if (dock) mepmDockAll(a, 12);
+          // a riser that came to the riser of the assembly of the level above or below is linked with it through the slab; a link whose end
+          // was deleted or undocked goes
+          const up = dock ? mepmLevelLinks(a) : (mepmLevelSync(), []);
           if (Y.settle) Y.settle(a);
-          return r1;
+          return up.length
+            ? [
+                ...(Array.isArray(r1) ? r1 : []),
+                ...up.map(u => `Стояк связан через перекрытие со сборкой «${u.peer.name || 'Сборка'}» (${u.level.n})`)
+              ]
+            : r1;
         }) || [];
   } catch (err) {
     console.error('mep operation', err);
@@ -302,11 +352,12 @@ const MEP_INS = {
     if (k === 'Tab') {
       ev.preventDefault();
       MEPM.ed.tab++;
-    } else if (/^[rRкК]$/.test(k)) MEPM.ang = (((MEPM.ang + (ev.shiftKey ? -15 : 15)) % 360) + 360) % 360;
+    } else if (mepmTurnStep(ev)) MEPM.ang = (((MEPM.ang + mepmTurnStep(ev)) % 360) + 360) % 360;
     else return false;
     if (T.ev) MEP_INS.move(T.ev, T);
     mepmDraw();
     MEPUI.hint(`${MEP_HINT.ins} Поворот: ${MEPM.ang}°.`);
+    MEPUI.side();
     return true;
   },
   wants: () => true,
@@ -315,9 +366,19 @@ const MEP_INS = {
     if (T.ev) MEP_INS.move(T.ev, T);
     mepmDraw();
     MEPUI.hint(`${MEP_HINT.ins} Поворот: ${MEPM.ang}°.`);
+    MEPUI.side();
   }
 };
 
+/**
+ * Where the sockets of a free line from a to b look (asmLine: rev — to the first point): to the first point, but on a vertical line — up (the flow of a
+ * sewer goes down, the sockets look against it).
+ */
+function mepmRevVert(a, b) {
+  const v = mepmSub(b, a),
+    l = Math.hypot(...v);
+  return l > 1 && Math.abs(v[2]) / l > 0.99 ? v[2] < 0 : true;
+}
 /* ---- the command «line»: a pipe by a line, cut into the pipes of the series ---- */
 const MEP_LINE = {
   /** The start of the run: { p, d (along the port, or null for a free point), ref, kind, xp }. */
@@ -374,9 +435,14 @@ const MEP_LINE = {
       const sn = MEPED.snap(ev, S0.p);
       if (!sn) return { msg: '', p: null, len: 0 };
       p = sn.p.slice();
-      // a free horizontal run goes down by the slope of the mode from its first point to the second
+      // a free horizontal run goes down by the slope of the mode from its first point to the second; from the port of a riser (the line flows
+      // into it) — up
       const hl = Math.hypot(p[0] - S0.p[0], p[1] - S0.p[1]);
-      if (st.lock !== 'z' && hl > 1 && Math.abs(p[2] - S0.p[2]) < 0.5) p[2] = S0.p[2] - (hl * (MEPM.slope || 0)) / 1000;
+      // (a system without the least slope — the water — runs level; from a riser tee the line rises: the waste flows into the riser)
+      const Ys = mepmSys();
+      const sg = S0.xp && S0.xp.sink ? -1 : 1;
+      if (st.lock !== 'z' && hl > 1 && Math.abs(p[2] - S0.p[2]) < 0.5 && Ys && Ys.slopeMin)
+        p[2] = S0.p[2] - (sg * hl * (MEPM.slope || 0)) / 1000;
     }
     return {
       p,
@@ -428,8 +494,9 @@ const MEP_LINE = {
         res = asmLine(Y, a, null, null, T.d, { from: S0.ref, len: E.len, to: E.to || undefined });
       else if (S0.d) res = asmLine(Y, a, E.p, S0.p, T.d, { to: S0.ref });
       else {
-        // the sockets look against the flow: to the first point, unless a socket of a riser is there (or an outlet of a fixture is at the end)
-        const rev = S0.xp ? S0.xp.conn !== 'sock' : E.xp ? E.xp.conn === 'sock' : true;
+        // the sockets look against the flow: to the first point, unless a socket of a riser is there (or an outlet of a fixture is at the end);
+        // a vertical line between two free points (drawn in a vertical working plane) — the sockets up, the flow goes down
+        const rev = S0.xp ? S0.xp.conn !== 'sock' : E.xp ? E.xp.conn === 'sock' : mepmRevVert(S0.p, E.p);
         res = asmLine(Y, a, S0.p, E.p, T.d, { rev, to: E.to || undefined });
       }
       return res.msgs;
@@ -445,7 +512,7 @@ const MEP_LINE = {
         p: P(W0[0], W0[1]),
         z: W0[2],
         fill(a) {
-          const rev = S1.xp ? S1.xp.conn !== 'sock' : E1.xp ? E1.xp.conn === 'sock' : true;
+          const rev = S1.xp ? S1.xp.conn !== 'sock' : E1.xp ? E1.xp.conn === 'sock' : mepmRevVert(S1.p, E1.p);
           res = asmLine(Y, a, S1.p, E1.p, T.d, { rev });
           if (res.ok) mepmDockAll(a, 12);
         }
@@ -607,12 +674,327 @@ const MEP_WALLPT = {
     MEPED.tool(null);
   }
 };
+/* ---- the command «riser»: a riser by a vertical line through the levels ---- */
+/** The levels of the project bottom up. */
+const mepmLevels = () =>
+  LV()
+    .list.slice()
+    .sort((a, b) => a.z - b.z);
+/**
+ * The place of a riser at the level point w ([x, y]): at the face of the nearest wall (within its reach, placeOnWall) the riser stands in its axes with
+ * y = the distance from the face to the axis; { p, rot, y, wall } — rot of the riser assembly (its y looks from the wall into the room).
+ */
+export function mepmRiserAt(w) {
+  const pt = P(w[0], w[1]);
+  const pl = placeOnWall(pt, 'wall');
+  if (!pl.host) return { p: pt, rot: 0, y: 0, wall: false };
+  const nOut = [Math.sin(pl.rot), -Math.cos(pl.rot)];
+  const y = (pt.x - pl.p.x) * nOut[0] + (pt.y - pl.p.y) * nOut[1];
+  if (y < 0 || y > 400) return { p: pt, rot: 0, y: 0, wall: false };
+  return { p: pl.p, rot: pl.rot + Math.PI, y: Math.round(y), wall: true };
+}
+/**
+ * The levels and the ends of a riser by the numbers typed after its point: two whole numbers not over the number of the levels — the levels «с … по …»
+ * (1 — the lowest); otherwise the heights of the bottom and the top, mm from the floor of the open level (the riser may cross several levels).
+ * Returns { a, b, zb, top } (level ids; zb / top in the levels a / b) or { err }.
+ */
+export function mepmRiserSpan(nums) {
+  const ls = mepmLevels(),
+    cur = lvCur();
+  if (!nums.length) return { a: cur.id, b: cur.id };
+  const ints = nums.every(v => Number.isInteger(v) && v >= 1 && v <= ls.length);
+  if (ints && nums.length <= 2) {
+    const i = nums[0] - 1,
+      j = (nums.length > 1 ? nums[1] : nums[0]) - 1;
+    return { a: ls[Math.min(i, j)].id, b: ls[Math.max(i, j)].id };
+  }
+  if (nums.length < 2) return { err: 'Стояк: два числа — этажи «с … по …» или отметки низа и верха, мм' };
+  const Zb = cur.z + Math.min(nums[0], nums[1]),
+    Zt = cur.z + Math.max(nums[0], nums[1]);
+  const of = Z => ls.filter(l => l.z <= Z + 0.5).pop() || ls[0];
+  const la = of(Zb),
+    lb = ls.filter(l => l.z < Zt - 0.5).pop() || ls[0];
+  return { a: la.id, b: lb.id, zb: Zb - la.z, top: Zt - lb.z };
+}
+const MEP_RISER = {
+  /** The place of the riser under the cursor: a point of the floor of the level. */
+  at(ev) {
+    const R = mepmRayLevel(ev);
+    if (Math.abs(R.d[2]) < 1e-4) return null;
+    const t = -R.o[2] / R.d[2];
+    if (t < 0) return null;
+    return mepmRiserAt([R.o[0] + R.d[0] * t, R.o[1] + R.d[1] * t]);
+  },
+  move(ev, T) {
+    T.ev = { clientX: ev.clientX, clientY: ev.clientY };
+    const A = T.A || MEP_RISER.at(ev);
+    MEPV.line = null;
+    if (!A) return;
+    const W = mepmW(),
+      ax = asmAxisW(A);
+    const cur = lvCur();
+    MEPV.line = {
+      a: W.inv([ax[0], ax[1], (cur.top ?? -80) - (cur.slab || 200)]),
+      b: W.inv([ax[0], ax[1], cur.h || 3000]),
+      d: 110,
+      text: T.A
+        ? 'Стояк: Enter — этот этаж; числа — этажи «с … по …» или отметки низа и верха, мм'
+        : `Стояк К1 DN110${A.wall ? ` · ${A.y} мм от стены` : ''}`
+    };
+    MEPM.ed.cur = { p: MEPV.line.a, kind: 'plane' };
+  },
+  click(ev, T) {
+    if (T.A) return MEP_RISER.make(T, []);
+    const A = MEP_RISER.at(ev);
+    if (!A) return;
+    T.A = A;
+    MEPUI.hint(MEP_HINT.riser2);
+    mepmDraw();
+  },
+  key(ev, T) {
+    if (ev.key === 'Enter' && T.A) {
+      MEP_RISER.make(T, []);
+      return true;
+    }
+    return false;
+  },
+  wants: T => !!T.A,
+  typed(nums, dir, T) {
+    if (T.A) MEP_RISER.make(T, nums);
+  },
+  esc(T) {
+    if (!T.A) return false;
+    T.A = null;
+    MEPUI.hint(MEP_HINT.riser);
+    mepmDraw();
+    return true;
+  },
+  /** Puts the riser at the point T.A through the levels by the typed numbers (one undo step); the riser of the open level is opened in the mode. */
+  make(T, nums) {
+    const Y = asmSys(MEPM.sysId) || mepmSys();
+    if (!Y || !Y.riser) return log('Серия режима не умеет стояк', true);
+    const sp = mepmRiserSpan(nums);
+    if (sp.err) return log(sp.err, true);
+    const A = T.A;
+    pushUndo();
+    const r = Y.riser.add({
+      a: sp.a,
+      b: sp.b,
+      zb: sp.zb,
+      top: sp.top,
+      p: A.p,
+      wall: { p: A.p, rot: A.rot, y: A.y },
+      ...MEPM.rs
+    });
+    changed();
+    T.A = null;
+    MEPV.line = null;
+    for (const m of r.msgs) log(m);
+    const mine = r.list.find(x => x.lv.id === lvCur().id) || r.list[0];
+    if (!mine) return log('Стояк не поставлен', true);
+    log(`${mine.e.name}: этажей ${r.list.length}, деталей на этаже ${mine.e.parts.length}`);
+    // the riser is an object of its own: the branches start from the ports of its tees as from the outlet of a fixture (a new assembly docked
+    // with it); the assembly being edited stays, a riser being edited gives way
+    const ed = mepmAsm();
+    if (ed && ed.view === 'riser') MEPM.asm = null;
+    MEPM.ed.sel = [];
+    MEPED.tool(null);
+    mepmRefresh();
+  }
+};
+/** The point of the axis of a riser place (mepmRiserAt) in the level: [x, y]. */
+function asmAxisW(A) {
+  const c = Math.cos(A.rot),
+    s = Math.sin(A.rot);
+  return [A.p.x - s * A.y, A.p.y + c * A.y];
+}
+/** The ray of the cursor in the level. */
+function mepmRayLevel(ev) {
+  const W = mepmW(),
+    R = mepmRay(ev);
+  const o = W.pt(R.o),
+    q = W.pt([R.o[0] + R.d[0], R.o[1] + R.d[1], R.o[2] + R.d[2]]);
+  return { o, d: [q[0] - o[0], q[1] - o[1], q[2] - o[2]] };
+}
+
+/* ---- the working plane: the floor or a vertical plane (a wall, the axis of a riser, two points) ---- */
+/** The names of the working planes. */
+export const MEP_WP = [
+  ['floor', 'пол / отметка'],
+  ['wall', 'стена'],
+  ['riser', 'ось стояка'],
+  ['free', 'две точки']
+];
+/**
+ * The working plane of the editor in the axes of the assembly (AsmEdView.plane): the horizontal plane through ref (the floor at first), or the vertical
+ * plane MEPM.wp — { n, c, o, u (horizontal in the plane), v (up) }.
+ */
+export function mepmPlane(ref) {
+  const P0 = MEPM.wp;
+  if (!P0 || P0 === 'floor' || !P0.n) return { a: 2, v0: ref ? ref[2] : -((mepmAsm() || {}).z || 0) };
+  const W = mepmW();
+  const o0 = W.inv(W.pt([0, 0, 0]));
+  const nq = W.inv([P0.o[0] + P0.n[0], P0.o[1] + P0.n[1], P0.o[2]]),
+    oq = W.inv(P0.o);
+  const n = [nq[0] - oq[0], nq[1] - oq[1], 0];
+  const l = Math.hypot(n[0], n[1]) || 1;
+  n[0] /= l;
+  n[1] /= l;
+  void o0;
+  const o = ref
+    ? [
+        ref[0] - n[0] * ((ref[0] - oq[0]) * n[0] + (ref[1] - oq[1]) * n[1]),
+        ref[1] - n[1] * ((ref[0] - oq[0]) * n[0] + (ref[1] - oq[1]) * n[1]),
+        ref[2]
+      ]
+    : oq;
+  return { n, c: o[0] * n[0] + o[1] * n[1], o, u: [-n[1], n[0], 0], v: [0, 0, 1] };
+}
+/** Sets the vertical working plane through the level point o with the horizontal normal n (level), named k; null — the floor. */
+function mepmPlaneSet(k, o, n) {
+  MEPM.wpPick = null;
+  MEPM.wpA = null;
+  if (!k || k === 'floor') MEPM.wp = 'floor';
+  else {
+    const l = Math.hypot(n[0], n[1]) || 1;
+    MEPM.wp = { k, n: [n[0] / l, n[1] / l, 0], o: o.slice() };
+  }
+  MEPV.wp = MEPM.wp;
+  MEPUI.side();
+  MEPUI.toolbar();
+  mepmDraw();
+  return MEPM.wp;
+}
+/**
+ * Chooses the working plane by its kind: 'floor'; 'riser' — through the axis of the riser assembly being edited (or the nearest one of the level),
+ * parallel to its wall; 'wall' — the next click on a wall; 'free' — two clicks on the floor. Returns the message.
+ */
+function mepmPlaneMode(k) {
+  if (k === 'floor') {
+    mepmPlaneSet('floor');
+    return 'Рабочая плоскость: пол';
+  }
+  if (k === 'riser') {
+    const e = mepmAsm();
+    const rs = e && e.view === 'riser' ? e : S.ents.find(x => x.view === 'riser' && x.parts);
+    if (!rs) return 'На этаже нет стояка';
+    const W = asmW(rs);
+    const o = W.pt([0, rs.cfg.y || 0, 0]),
+      n = W.vec([0, 1, 0]);
+    mepmPlaneSet('riser', o, n);
+    return `Рабочая плоскость: через ось стояка ${rs.name}`;
+  }
+  MEPM.wpPick = k;
+  MEPM.wpA = null;
+  MEPUI.toolbar();
+  return k === 'wall' ? MEP_HINT.wpwall : MEP_HINT.wpfree;
+}
+/** The click while a plane is being picked: the wall under the cursor, or the two points on the floor. Returns true when the click was taken. */
+export function mepmPlanePick(ev) {
+  const k = MEPM.wpPick;
+  if (!k) return false;
+  if (k === 'wall') {
+    const h = mepmSurfAt(ev);
+    if (!h) {
+      log('Укажите стену', true);
+      return true;
+    }
+    const w = mepmW().pt(h);
+    const pl = placeOnWall(P(w[0], w[1]), 'wall');
+    if (!pl.host) {
+      log('Рядом нет стены', true);
+      return true;
+    }
+    mepmPlaneSet('wall', [pl.p.x, pl.p.y, w[2]], [Math.sin(pl.rot), -Math.cos(pl.rot)]);
+    log('Рабочая плоскость: стена');
+    MEPUI.hint(MEP_HINT.wpset);
+    return true;
+  }
+  const R = mepmRayLevel(ev);
+  if (Math.abs(R.d[2]) < 1e-4) return true;
+  const t = -R.o[2] / R.d[2];
+  const p = [R.o[0] + R.d[0] * t, R.o[1] + R.d[1] * t, 0];
+  if (!MEPM.wpA) {
+    MEPM.wpA = p;
+    MEPUI.hint('Плоскость по двум точкам: вторая точка на полу');
+    return true;
+  }
+  const a = MEPM.wpA;
+  const d = [p[0] - a[0], p[1] - a[1]];
+  if (Math.hypot(d[0], d[1]) < 10) return true;
+  mepmPlaneSet('free', a, [-d[1], d[0]]);
+  log('Рабочая плоскость: вертикальная по двум точкам');
+  MEPUI.hint(MEP_HINT.wpset);
+  return true;
+}
+/** The camera looks along the normal of the working plane at its point (the view for an exact assembly of a node on a wall); the floor — from above. */
+function mepmPlaneLook() {
+  const P0 = MEPM.wp;
+  const e = mepmAsm();
+  const tgt = P0 && P0.n ? [P0.o[0], P0.o[1], 1200] : null;
+  const c = tgt || (e ? mepmW().pt([0, 0, 0]) : [0, 0, 0]);
+  const n = P0 && P0.n ? P0.n : [0, -0.001, 1];
+  const dist0 = V3.cam.position.distanceTo(V3.ctl.target) || 4000;
+  const dd = Math.max(2500, Math.min(dist0, 6000));
+  V3.ctl.target.set(c[0], c[1], c[2]);
+  V3.cam.position.set(c[0] + n[0] * dd, c[1] + n[1] * dd, c[2] + n[2] * dd);
+  V3.cam.up.set(0, 0, 1);
+  V3.ctl.update();
+  req3();
+}
+
+/**
+ * The handle of a riser being edited in the mode: the part id of the riser (a tee — its height, the highest pipe — the head, the lowest — the foot)
+ * goes up or down by dz mm; the riser lays its parts out again (one undo step). Returns what was changed: 'tee' | 'top' | 'zb' | ''.
+ */
+export function mepmRiserNudge(id, dz) {
+  const e = mepmAsm();
+  const V = e ? asmViewOf(e) : null;
+  const k = e && V ? mepmRiserGrip(e, id) : null;
+  if (!k) return '';
+  pushUndo();
+  let path;
+  if (k.tee != null) {
+    e.cfg.tees[k.tee].z = Math.round((+e.cfg.tees[k.tee].z || 0) + dz);
+    path = `cfg.tees.${k.tee}.z`;
+  } else {
+    e.cfg[k.k] = Math.round((+e.cfg[k.k] || 0) + dz);
+    path = 'cfg.' + k.k;
+  }
+  if (V.onSet) V.onSet(e, path);
+  changed();
+  MEPM.ed.sel = asmPart(e, id) ? [id] : [];
+  mepmRefresh();
+  return k.tee != null ? 'tee' : k.k;
+}
+/** What the part id of the riser e is a handle of: { tee (the index in cfg.tees), z } | { k: 'top' | 'zb', z } | null. */
+export function mepmRiserGrip(e, id) {
+  const m = /^T(\d+)e?$/.exec(id || '');
+  if (m) {
+    const i = (e.cfg.tees || []).findIndex(t => String(t.id) === m[1]);
+    return i >= 0 ? { tee: i, z: +e.cfg.tees[i].z || 0 } : null;
+  }
+  const pt = asmPart(e, id);
+  if (!pt || pt.k !== 'run') return null;
+  const runs = e.parts.filter(x => x.k === 'run');
+  const hi = x => Math.max(x.p[2], x.p[2] + x.r[2][2] * x.prm.len);
+  if (hi(pt) >= Math.max(...runs.map(hi)) - 0.5) return { k: 'top', z: +e.cfg.top || 0 };
+  const lo = x => Math.min(x.p[2], x.p[2] + x.r[2][2] * x.prm.len);
+  if (lo(pt) <= Math.min(...runs.map(lo)) + 0.5) return { k: 'zb', z: +e.cfg.zb || 0 };
+  return null;
+}
+
 /** The fixing of a fastener in words: «Хомут DN50 → стена, шпилька 120 мм». */
 export function mepmFixText(prm) {
   const where =
-    { wall: 'стена', ceil: 'плита', far: 'опора далеко', floor: 'труба в полу или в стене', none: 'нет опоры' }[
-      prm.kind
-    ] || '';
+    {
+      wall: 'стена',
+      ceil: 'плита',
+      slab: 'пол',
+      far: 'опора далеко',
+      floor: 'труба в полу или в стене',
+      none: 'нет опоры'
+    }[prm.kind] || '';
   const rod =
     prm.kind === 'wall' || prm.kind === 'ceil'
       ? prm.direct
@@ -632,7 +1014,7 @@ const MEP_VIEW = {
   rect: () => V3.r.domElement.getBoundingClientRect(),
   axisT: (ev, P0, d) => mepmAxisT(ev, P0, d),
   pick: ev => (mepmPickAt(ev) || {}).part || null,
-  plane: ref => ({ a: 2, v0: ref ? ref[2] : -((mepmAsm() || {}).z || 0) }),
+  plane: ref => mepmPlane(ref),
   op: fn => mepmOp(fn),
   draw: () => mepmDraw(),
   refresh: () => mepmRefresh(),
@@ -657,9 +1039,20 @@ const MEP_VIEW = {
     MEPV.tip = '';
   },
   cmd: name => mepmCmd(name),
-  rotKey: ev => mepmPartTurn(MEPM.ed.sel[0], ev.shiftKey ? -15 : 15),
+  rotKey: ev => mepmPartTurn(MEPM.ed.sel[0], mepmTurnStep(ev) || (ev.shiftKey ? -15 : 15)),
+  selKey: ev => {
+    const st = MEPM.ed;
+    if (/^[lLдД]$/.test(ev.key) && st.sel.length) {
+      mepmCmd('locktog');
+      return true;
+    }
+    const d = mepmTurnStep(ev);
+    if (!d || st.sel.length !== 1) return false;
+    mepmPartTurn(st.sel[0], d);
+    return true;
+  },
   dynOpen: ch => MEPUI.dyn(ch),
-  tools: { ins: MEP_INS, line: MEP_LINE, clamp: MEP_CLAMP, wallpt: MEP_WALLPT }
+  tools: { ins: MEP_INS, line: MEP_LINE, clamp: MEP_CLAMP, wallpt: MEP_WALLPT, riser: MEP_RISER }
 };
 /** The common editor of an assembly over the main 3D scene. */
 export const MEPED = asmEditor(MEPM.ed, MEP_VIEW);
@@ -702,12 +1095,15 @@ export function mepmPartTurn(id, deg) {
   if (!pt) return;
   mepmOp(a => (pt.prm.host && Y.clampTurn ? (Y.clampTurn(a, id, deg), []) : mepmTurn(Y, a, id, deg)));
 }
-/** Replaces the part id by the part repl of its family ({ kind, prm }). */
+/**
+ * Replaces the part id by the part repl of its family ({ kind, prm }); a part of another DN brings the reducers of the series with it. The chain is
+ * never torn by a replacement: where a joint cannot be kept (no reducer of the series for it) the replacement is refused with the reason.
+ */
 export function mepmPartSwap(id, repl) {
   const Y = mepmSys();
   let res = null;
   mepmOp(a => {
-    res = asmSwap(Y, a, id, { kind: repl.kind, prm: { ...repl.prm } });
+    res = asmSwap(Y, a, id, { kind: repl.kind, prm: { ...repl.prm } }, { keep: true });
     return res.msgs;
   });
   if (res && !res.ok) log((res.msgs || []).join(' ') || 'Замена не выполнена', true);
@@ -716,19 +1112,59 @@ export function mepmPartSwap(id, repl) {
     mepmRefresh();
   }
 }
-/** Sets the length of the piece id, mm (the end joined first stays, what hangs on the other end moves with it). */
+/**
+ * Sets the length of the piece id, mm: the end on the side of the start of the chain stays (a locked part, the end chosen by hand, the outlet of a fixture
+ * or the riser — mepmLenKeep), the other end moves along the axis of the piece with everything that hangs on it. Returns { ok, keep, msgs }.
+ */
 export function mepmPartLen(id, len) {
   const Y = mepmSys(),
     e = mepmAsm();
   const pt = e ? asmPart(e, id) : null;
-  if (!pt || !(len > 0)) return;
-  const anchor = asmLinkOf(e, { part: id, port: 'a' }) || !asmLinkOf(e, { part: id, port: 'b' }) ? 'a' : 'b';
+  if (!pt || !(len > 0)) return { ok: false, msgs: [] };
+  const K = mepmLenKeep(Y, e, id);
+  if (K.err) {
+    log(K.err, true);
+    mepmRefresh();
+    return { ok: false, msgs: [K.err] };
+  }
   let res = null;
+  const held = new Set(
+    asmDocks(e)
+      .filter(d => d.gap <= 5)
+      .map(d => d.x.part + ':' + d.x.port)
+  );
   mepmOp(a => {
-    res = asmSetLen(Y, a, id, len, { anchor });
+    res = asmSetLen(Y, a, id, len, { anchor: K.keep });
     return res.msgs;
   });
   if (res && !res.ok) log((res.msgs || []).join(' ') || 'Длина не изменена', true);
+  // a docking behind the moving end (a branch to another fixture) parts: said at once, the checks show it too
+  const e2 = mepmAsm();
+  const torn = res && res.ok && e2 ? asmDocks(e2).filter(d => d.gap > 5 && held.has(d.x.part + ':' + d.x.port)) : [];
+  for (const d of torn)
+    log(`Стыковка разошлась на ${Math.round(d.gap)} мм: поправьте ветку или состыкуйте заново`, true);
+  return { ok: !!(res && res.ok), keep: K.keep, msgs: (res && res.msgs) || [], torn: torn.length };
+}
+/** Chooses the end of the piece id that stays when its length changes: 'a' | 'b', or null — by the chain (mepmLenKeep). One undo step. */
+export function mepmPartHold(id, end) {
+  mepmOp(a => {
+    const p = asmPart(a, id);
+    if (!p) return [];
+    if (end === 'a' || end === 'b') p.hold = end;
+    else delete p.hold;
+    return [];
+  });
+}
+/** Locks (on true) or unlocks the parts ids: a locked part is moved by no operation of the mode. One undo step. */
+export function mepmPartLock(ids, on) {
+  const list = (ids || []).filter(Boolean);
+  if (!list.length) return log('Закрепить: выберите детали');
+  let n = 0;
+  mepmOp(a => {
+    n = mepmLockSet(a, list, on);
+    return [];
+  });
+  if (n) log(on ? `Закреплено деталей: ${n}` : `Откреплено деталей: ${n}`);
 }
 /** Sets the slope of the horizontal piece id: v in the unit ('mm' — mm per m, 'pc' — per cent). */
 export function mepmPartSlope(id, v, unit) {
@@ -761,6 +1197,19 @@ export function mepmCmd(name, arg) {
       return MEPED.tool({ k: 'clamp', clip: MEPM.clip || 'm8' });
     case 'wallpt':
       return MEPED.tool({ k: 'wallpt', id: arg });
+    case 'riser':
+      return MEPED.tool({ k: 'riser', A: null });
+    case 'wp': {
+      // the next working plane (the key П), or the one named
+      const ks = MEP_WP.map(x => x[0]);
+      const now = MEPM.wpPick || (MEPM.wp && MEPM.wp.k) || 'floor';
+      const k = arg || ks[(ks.indexOf(now) + 1) % ks.length];
+      const m = mepmPlaneMode(k);
+      MEPUI.hint(m);
+      return log(m);
+    }
+    case 'wpview':
+      return mepmPlaneLook();
     case 'del':
       if (!e || !st.sel.length) return log('Удалить: выберите детали');
       {
@@ -779,6 +1228,26 @@ export function mepmCmd(name, arg) {
     case 'rot90':
       MEPM.ang = (MEPM.ang + 90) % 360;
       return mepmDraw();
+    case 'iturn': {
+      // the turn of the part being inserted by a button of the panel (arg — degrees)
+      MEPM.ang = (((MEPM.ang + (+arg || 0)) % 360) + 360) % 360;
+      const T = st.tool;
+      if (T && T.k === 'ins' && T.ev) MEP_INS.move(T.ev, T);
+      MEPUI.hint(`${MEP_HINT.ins} Поворот: ${MEPM.ang}°.`);
+      MEPUI.side();
+      return mepmDraw();
+    }
+    case 'lock':
+    case 'unlock':
+      return mepmPartLock(arg || st.sel, name === 'lock');
+    case 'locktog': {
+      const ids = arg || st.sel;
+      if (!e || !ids.length) return log('Закрепить: выберите детали');
+      const all = ids.every(id => (asmPart(e, id) || {}).lock);
+      return mepmPartLock(ids, !all);
+    }
+    case 'hold':
+      return st.sel.length === 1 && mepmPartHold(st.sel[0], arg);
     case 'undock':
       return mepmOp(a => {
         asmUndock(a, arg);
@@ -820,4 +1289,61 @@ export function mepmCmd(name, arg) {
         Y.clampWall(a, arg, null);
       });
   }
+}
+
+/**
+ * The items of the menu of the right button over the 3D window in the MEP mode (null — the mode is off: the menu of the program): the part under the
+ * cursor x, y (screen) is selected when it is not; then «Закрепить / Открепить», the turns by 15 / 45 / 90 / 180°, the end a pipe keeps, «Удалить».
+ * Items: { h } — a heading, { a, n, k } — an action for mepmCtxRun, its name and its key.
+ */
+export function mepmCtxItems(x, y) {
+  if (!MEPM.on || MEPM.ro) return null;
+  // only over the 3D window (the plan beside it keeps the menu of the program)
+  if (x != null && V3.r) {
+    const R = V3.r.domElement.getBoundingClientRect();
+    if (x < R.left || x > R.right || y < R.top || y > R.bottom) return null;
+  }
+  const e = mepmAsm(),
+    st = MEPM.ed;
+  const pk = e && x != null ? mepmPickAt({ clientX: x, clientY: y }) : null;
+  if (pk && pk.part && !st.sel.includes(pk.part)) MEPED.select([pk.part]);
+  const out = [];
+  if (!e || !st.sel.length) {
+    out.push({ h: 'MEP-режим' }, { a: 'undo', n: 'Отменить', k: 'Ctrl+Z' }, { a: 'redo', n: 'Вернуть', k: 'Ctrl+Y' });
+    return out;
+  }
+  const Y = mepmSys();
+  const one = st.sel.length === 1 ? asmPart(e, st.sel[0]) : null;
+  const all = st.sel.every(id => (asmPart(e, id) || {}).lock);
+  out.push({ h: one ? (Y.kit.name ? Y.kit.name(e, one) : one.k) : `Выбрано деталей: ${st.sel.length}` });
+  out.push({ a: all ? 'unlock' : 'lock', n: all ? 'Открепить' : 'Закрепить', k: 'L' });
+  if (one) {
+    out.push({ h: 'Повернуть вокруг оси порта' });
+    for (const [d, k] of [
+      [15, 'R'],
+      [-15, 'Shift+R'],
+      [45, 'Q'],
+      [90, 'W'],
+      [180, 'F']
+    ])
+      out.push({ a: 'turn:' + d, n: (d < 0 ? '↺ ' : '↻ ') + Math.abs(d) + '°', k });
+    if (one.prm.len != null) {
+      out.push({ h: 'При изменении длины держать' });
+      for (const [v, n] of [
+        ['', 'авто (сторона выпуска / стояка)'],
+        ['a', 'конец a'],
+        ['b', 'конец b']
+      ])
+        out.push({ a: 'hold:' + v, n: ((one.hold || '') === v ? '● ' : '○ ') + n, k: '' });
+    }
+  }
+  out.push({ h: '' }, { a: 'del', n: 'Удалить', k: 'Del' });
+  return out;
+}
+/** Runs an item of the menu of the right button of the MEP mode (mepmCtxItems). */
+export function mepmCtxRun(a) {
+  const st = MEPM.ed;
+  if (a.startsWith('turn:')) return st.sel.length === 1 && mepmPartTurn(st.sel[0], +a.slice(5));
+  if (a.startsWith('hold:')) return mepmCmd('hold', a.slice(5) || null);
+  return mepmCmd(a);
 }

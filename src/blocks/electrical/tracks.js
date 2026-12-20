@@ -5,7 +5,7 @@
  */
 import { S, ensureLayer, view } from '../../core/document.js';
 import { C, D2R, TAU, ctx } from '../../core/env.js';
-import { P, add, clamp, dist, dot, mul, nrm, segPt, sub } from '../../core/geom.js';
+import { P, add, clamp, dist, dot, fmtNum, mul, nrm, segPt, sub } from '../../core/geom.js';
 import { addEnt } from '../../core/history.js';
 import { sanLoft, seRing } from '../../core/loft.js';
 import { MB } from '../../core/mesh.js';
@@ -302,7 +302,7 @@ XT.track = {
         ctx.font = '10px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(
-          `Трек ${(T.L / 1000).toFixed(2)} м · ${Object.entries(C_.buy)
+          `Трек ${fmtNum(T.L / 1000, 2)} м · ${Object.entries(C_.buy)
             .map(([k, v]) => v + '×' + k / 1000 + 'м')
             .join('+')}`,
           s.x,
@@ -321,7 +321,7 @@ XT.track = {
     return xGroups(e, [
       [
         'Трек',
-        `${(C_.L / 1000).toFixed(2)} м`,
+        `${fmtNum(C_.L / 1000, 2)} м`,
         [
           ['Система', 'kind', 's', Object.entries(TRK).map(([k, v]) => [k, v.n])],
           ['Монтаж', 'mount', 's', Object.entries(TRM)],
@@ -367,7 +367,7 @@ XT.track = {
               b.parts.map(p => Math.round(p.L)).join(' + ') + ` · остаток ${Math.round(b.size - b.used)}`
             )
           )
-          .join('') + cR('Отходы', `${Math.round(C_.waste)} мм (${((C_.waste / C_.total) * 100).toFixed(1)}%)`)
+          .join('') + cR('Отходы', `${Math.round(C_.waste)} мм (${fmtNum((C_.waste / C_.total) * 100, 1)} %)`)
       ],
       [
         'Комплектация',
@@ -770,7 +770,7 @@ XT.tmod = {
           ],
           ...(e.kind === 'spot' || e.kind === 'spot2' ? [['Наклон спота, °', 'tilt', 'n']] : []),
           ...(e.kind === 'pend' ? [['Длина подвеса', 'drop', 'n']] : []),
-          ['Трек', q ? `№${q.tr.id} · ${(trackPath(q.tr).L / 1000).toFixed(2)} м` : 'не найден', 'r']
+          ['Трек', q ? `№${q.tr.id} · ${fmtNum(trackPath(q.tr).L / 1000, 2)} м` : 'не найден', 'r']
         ]
       ]
     ]);

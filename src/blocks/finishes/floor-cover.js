@@ -13,7 +13,7 @@
  */
 import { documentState, uiHooks, view } from '../../core/document.js';
 import { ctx } from '../../core/env.js';
-import { P, add, dist, inPoly, mul, polyArea, polyCentroid, triPolyXY } from '../../core/geom.js';
+import { P, add, dist, fmtNum, inPoly, mul, plural, polyArea, polyCentroid, triPolyXY } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { FIN_MODES, surfDesc, surfHash } from '../../core/surface.js';
 import { CANV_LIGHT } from '../../ui/theme.js';
@@ -1631,7 +1631,7 @@ export function coverPanel(z) {
         ]
       : [])
   ];
-  const info = `<dt></dt><dd class="hint">${R.tooMany ? 'Слишком мелкий формат для такой площади — раскладка не строится' : `Целых ${st.full}, подрезанных ${st.cut}${st.cutPieces !== st.cut ? ` (деталей на схеме ${st.cutPieces})` : ''}; укладка ${st.net.toFixed(2)} м², плиток по раскрою ${st.tiles} шт, в выброс ${st.wasteA.toFixed(2)} м² (${(st.wastePct * 100).toFixed(1)}%)${st.slopeLen ? `, подрезка под уклон ${(st.slopeLen / 1000).toFixed(2)} м` : ''}; закупка ≈ ${st.buy.toFixed(2)} м² (запас ${st.wasteP}%)${st.packs ? `, ≈ ${st.packs} уп.` : ''}${st.grout ? `; затирка ≈ ${st.grout} кг` : ''}${st.glue ? `; клей ≈ ${st.glue} кг` : ''}${st.pglue ? `; клей для паркета ≈ ${st.pglue} кг` : ''}${st.plySheets ? `; фанера ${st.plySheets} л. 1525×1525 (${st.plyQuarters} квадратов), дюбели ≈ ${st.plyDowels}` : ''}`}</dd>`;
+  const info = `<dt></dt><dd class="hint">${R.tooMany ? 'Слишком мелкий формат для такой площади — раскладка не строится' : `Целых ${st.full}, подрезанных ${st.cut}${st.cutPieces !== st.cut ? ` (деталей на схеме ${st.cutPieces})` : ''}; укладка ${fmtNum(st.net, 2)} м², плиток по раскрою ${st.tiles} шт, в выброс ${fmtNum(st.wasteA, 2)} м² (${fmtNum(st.wastePct * 100, 1)} %)${st.slopeLen ? `, подрезка под уклон ${fmtNum(st.slopeLen / 1000, 2)} м` : ''}; закупка ≈ ${fmtNum(st.buy, 2)} м² (запас ${st.wasteP} %)${st.packs ? `, ≈ ${st.packs} уп.` : ''}${st.grout ? `; затирка ≈ ${st.grout} кг` : ''}${st.glue ? `; клей ≈ ${st.glue} кг` : ''}${st.pglue ? `; клей для паркета ≈ ${st.pglue} кг` : ''}${st.plySheets ? `; фанера ${st.plySheets} л. 1525×1525 (${st.plyQuarters} ${plural(st.plyQuarters, 'квадрат', 'квадрата', 'квадратов')}), дюбели ≈ ${st.plyDowels}` : ''}`}</dd>`;
   const T = R.trans;
   const tr = T.length
     ? T.map(
@@ -1700,8 +1700,8 @@ export function coverSpec(z, put) {
     P_(
       'cv' + c.mat + c.size + c.pat,
       st.roll
-        ? `${M.n}, рулон ${Math.round(st.roll.W)} мм: ${st.roll.n} полос${st.roll.n === 1 ? 'а' : st.roll.n < 5 ? 'ы' : ''} по ${Math.round(st.roll.L)} мм`
-        : `${M.n} ${c.size.replace('x', '×')} мм, ${COVER_PAT[c.pat].toLowerCase()} (с запасом ${st.realP}%)`,
+        ? `${M.n}, рулон ${Math.round(st.roll.W)} мм: ${st.roll.n} ${plural(st.roll.n, 'полоса', 'полосы', 'полос')} по ${Math.round(st.roll.L)} мм`
+        : `${M.n} ${c.size.replace('x', '×')} мм, ${COVER_PAT[c.pat].toLowerCase()} (с запасом ${st.realP} %)`,
       st.buy,
       'м²'
     );

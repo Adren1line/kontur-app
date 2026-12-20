@@ -9,6 +9,7 @@
  * The picture is plain SVG text built from the matrix; colours pass `safeCol`, the logo is a data:image png / jpeg / webp (`safeImg`), the caption is escaped.
  */
 import { safeCol, safeImg } from '../../core/doc-sanitize.js';
+import { fmtNum } from '../../core/geom.js';
 
 /** Error correction levels in the order of the tables. */
 const QR_LEVELS = ['L', 'M', 'Q', 'H'];
@@ -399,7 +400,7 @@ function qrWarnings(d) {
   const c = qrContrast(d.fg, d.bg);
   if (c < 3)
     w.push(
-      `Низкий контраст модулей и фона (${c.toFixed(1)} : 1, нужно не меньше 3 : 1) — выберите темнее модули или светлее фон`
+      `Низкий контраст модулей и фона (${fmtNum(c, 1)} : 1, нужно не меньше 3 : 1) — выберите темнее модули или светлее фон`
     );
   else if (qrLum(d.fg) > qrLum(d.bg))
     w.push('Светлые модули на тёмном фоне (инверсия): часть сканеров такой код не читает');

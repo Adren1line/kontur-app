@@ -1,0 +1,157 @@
+{
+  "id": "blum-770c35s0s",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "LEGRABOX",
+  "art": "770C35S0S",
+  "name": "Набор выдвижного ящика LEGRABOX pure BLUMOTION (глубокий), высота C (177 мм), 40 кг, NL 350 мм 770C35S0S",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum 770C35S0S Набор выдвижного ящика LEGRABOX pure BLUMOTION (глубокий), высота C (177 мм), 40 кг, NL 350 мм",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [
+    {
+      "id": "frontfix1",
+      "tag": "Blum 770C35S0S Передний фиксатор фасада (по геометрии, название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          -249.1,
+          -238.3,
+          -0.5,
+          138.3,
+          -140,
+          -109.6
+        ]
+      }
+    },
+    {
+      "id": "side1",
+      "tag": "Blum 770C35S0S Боковой профиль ящика (по геометрии)",
+      "select": {
+        "box": [
+          -71.8,
+          -5.4,
+          144.1,
+          322.8,
+          -499.1,
+          -154.5
+        ]
+      }
+    },
+    {
+      "id": "frontfix2",
+      "tag": "Blum 770C35S0S Передний фиксатор фасада (по геометрии, название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          -69.1,
+          -58.3,
+          53.5,
+          192.3,
+          -93.7,
+          -63.3
+        ]
+      }
+    },
+    {
+      "id": "runner1",
+      "tag": "Blum 770C35S0S Направляющая (рельс, по геометрии)",
+      "select": {
+        "box": [
+          13.4,
+          76.9,
+          -0.5,
+          49.5,
+          -375.9,
+          -26.9
+        ]
+      }
+    },
+    {
+      "id": "rearfix1",
+      "tag": "Blum 770C35S0S Задний крюк / фиксатор (по геометрии, название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          136.8,
+          154.7,
+          18.6,
+          165.6,
+          -511.4,
+          -493.6
+        ]
+      }
+    },
+    {
+      "id": "rearfix2",
+      "tag": "Blum 770C35S0S Задний крюк / фиксатор (по геометрии, название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          188.8,
+          206.7,
+          103,
+          250.1,
+          -308.9,
+          -291.1
+        ]
+      }
+    },
+    {
+      "id": "runner2",
+      "tag": "Blum 770C35S0S Направляющая (рельс, по геометрии)",
+      "select": {
+        "box": [
+          202,
+          265.5,
+          -0.5,
+          49.5,
+          -395.3,
+          -46.3
+        ]
+      }
+    },
+    {
+      "id": "side2",
+      "tag": "Blum 770C35S0S Боковой профиль ящика (по геометрии)",
+      "select": {
+        "box": [
+          360.9,
+          427.3,
+          -0.5,
+          178.2,
+          -577.5,
+          -233
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      675.4,
+      322.3,
+      549.6
+    ],
+    "kind": "drawer-set",
+    "heightLetter": "C",
+    "height": 177,
+    "load": 40,
+    "nl": 350,
+    "deep": true,
+    "descEn": "LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 40 kg, NL=350 mm",
+    "tris": 40776,
+    "src": "https://3dwarehouse.sketchup.com/model/bf864bda-ab14-4cee-b162-c19f26058878 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "tipOn": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "LEGRABOX pure with BLUMOTION/for TIP-ON BLUMOTION, deep drawer, height C (177 mm), 40 kg, NL=350 mm"
+}

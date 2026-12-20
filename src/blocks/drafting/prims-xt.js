@@ -10,7 +10,7 @@
  */
 import { layerOf } from '../../core/document.js';
 import { D2R, TAU, ctx } from '../../core/env.js';
-import { ang, angIn, dist, fmt, mid, nAng, polar, polyArea, sub, sweepOf } from '../../core/geom.js';
+import { ang, angIn, dist, fmt, fmtNum, mid, nAng, polar, polyArea, sub, sweepOf } from '../../core/geom.js';
 import { XT } from '../../core/xt.js';
 import { pathPoly, strokePrims } from '../view2d/index.js';
 import { edgeGrips } from './dynamic-input.js';
@@ -139,7 +139,7 @@ XT.pline = {
     const L = XT.pline.prims(e).reduce((a, q) => a + primLen(q), 0);
     let h = ro('Вершин', e.pts.length) + ro('Длина', fmt(L));
     if (hasB(e)) h += ro('Дуговых сегментов', e.b.filter(x => Math.abs(x || 0) > 1e-9).length);
-    if (e.closed) h += ro('Площадь', (Math.abs(hasB(e) ? plineArea(e) : polyArea(e.pts)) / 1e6).toFixed(2) + ' м²');
+    if (e.closed) h += ro('Площадь', fmtNum(Math.abs(hasB(e) ? plineArea(e) : polyArea(e.pts)) / 1e6, 2) + ' м²');
     return h;
   }
 };
@@ -167,7 +167,7 @@ XT.circle = {
   k3: k3Lines,
   build3: lineModel3,
   fields: () => [{ l: 'Радиус', k: 'r', num: true }],
-  panel: e => ro('Площадь', ((Math.PI * e.r * e.r) / 1e6).toFixed(3) + ' м²')
+  panel: e => ro('Площадь', fmtNum((Math.PI * e.r * e.r) / 1e6, 3) + ' м²')
 };
 
 XT.arc = {

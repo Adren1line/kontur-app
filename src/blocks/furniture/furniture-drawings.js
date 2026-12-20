@@ -7,6 +7,7 @@
 import { S, uiHooks } from '../../core/document.js';
 import { $ } from '../../core/env.js';
 import { ensureFont, fontFaceCss } from '../../core/fonts.js';
+import { fmtNum, plural } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { XT } from '../../core/xt.js';
 import { byId, doorDrawModel, doorSheets, glassSheets } from '../building/index.js';
@@ -39,7 +40,12 @@ export function edgeInfo(edge, L, W) {
     return { sides: ['b', 't', 'l', 'r'], len: { [t]: 2 * L + 2 * W }, label: `${t} мм по периметру`, t };
   const n = +((s.match(/Д(\d)/) || [])[1] || 1);
   const sides = n >= 2 ? ['b', 't'] : ['b'];
-  return { sides, len: { [t]: L * sides.length }, label: `${t} мм, ${n} дл. сторона${n > 1 ? 'ы' : ''}`, t };
+  return {
+    sides,
+    len: { [t]: L * sides.length },
+    label: `${t} мм, ${n} дл. ${plural(n, 'сторона', 'стороны', 'сторон')}`,
+    t
+  };
 }
 /* ---------- model: units → parts ---------- */
 function cabFurnUnit(c, name) {
@@ -102,7 +108,7 @@ export function furnModel(kind, id) {
     plan = F.plan || null;
   } else {
     units = kitFurnUnits(e);
-    title = `Кухня: ${e.runs.length} ${e.runs.length === 1 ? 'стена' : 'стены'}, ${units.length} модулей`;
+    title = `Кухня: ${e.runs.length} ${plural(e.runs.length, 'стена', 'стены', 'стен')}, ${units.length} ${plural(units.length, 'модуль', 'модуля', 'модулей')}`;
     hw = kitHardware(e).map(h => [h.n, h.q, h.u]);
   }
   // drilling from the part geometry: connectors at the joints, shelf pins, hinges, runners, handles
@@ -821,7 +827,7 @@ function fdCut(M, mat, from) {
       svgT(
         ox,
         oy - 2,
-        `использование ${(S_.util * 100).toFixed(0)}% · пропил ${FD_KERF} мм · обзол ${FD_TRIM} мм`,
+        `использование ${(S_.util * 100).toFixed(0)} % · пропил ${FD_KERF} мм · обзол ${FD_TRIM} мм`,
         2.6
       );
     s += `<defs><pattern id="hw${mat}${from + i}" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="#bbb" stroke-width="0.3"/></pattern></defs>`;
@@ -913,7 +919,12 @@ function fdHwCalc(M) {
       y += 3.9;
     }
     if (rows.length > maxRows) {
-      s += svgT(25, y, `… ещё ${rows.length - maxRows} строк`, 2.3);
+      s += svgT(
+        25,
+        y,
+        `… ещё ${rows.length - maxRows} ${plural(rows.length - maxRows, 'строка', 'строки', 'строк')}`,
+        2.3
+      );
       y += 3.9;
     }
     y += 4;
@@ -1064,14 +1075,14 @@ function fdSpec(M, page) {
         x0,
         y,
         FD_SHEET[m]
-          ? `${FD_SHEET[m].n}: деталей ${a.toFixed(2).replace('.', ',')} м² · листов ${C ? C.sheets.length : 0} × ${FD_SHEET[m].W}×${FD_SHEET[m].H} (средн. использование ${C && C.sheets.length ? ((C.sheets.reduce((q, s_) => q + s_.util, 0) / C.sheets.length) * 100).toFixed(0) : 0}%)`
+          ? `${FD_SHEET[m].n}: деталей ${a.toFixed(2).replace('.', ',')} м² · листов ${C ? C.sheets.length : 0} × ${FD_SHEET[m].W}×${FD_SHEET[m].H} (средн. использование ${C && C.sheets.length ? ((C.sheets.reduce((q, s_) => q + s_.util, 0) / C.sheets.length) * 100).toFixed(0) : 0} %)`
           : `${m}: ${a.toFixed(2).replace('.', ',')} м² — заказ по размерам`,
         2.8
       );
       y += 4.5;
     }
     for (const [t, l] of Object.entries(M.edges)) {
-      s += svgT(x0, y, `Кромка ПВХ ${t} мм: ${(l * 1.1).toFixed(1).replace('.', ',')} м (с запасом 10%)`, 2.8);
+      s += svgT(x0, y, `Кромка ПВХ ${t} мм: ${(l * 1.1).toFixed(1).replace('.', ',')} м (с запасом 10 %)`, 2.8);
       y += 4.5;
     }
     if (y < 226 && M.hw.length) {
@@ -1263,7 +1274,7 @@ function renderFurnDraw() {
     )
       .map(([m, C]) => `${FD_SHEET[m].n}: ${C.sheets.length} л.`)
       .join('<br>')}<br>${Object.entries(M.edges)
-      .map(([t, l]) => `Кромка ${t} мм: ${l.toFixed(1)} м`)
+      .map(([t, l]) => `Кромка ${t} мм: ${fmtNum(l, 1)} м`)
       .join(
         '<br>'
       )}</div><p class="hint">Размеры деталей ориентировочные: проверьте формулы ящиков по каталогу Blum и толщину кромки перед заказом распила.</p>`;

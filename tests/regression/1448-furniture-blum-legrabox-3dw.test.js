@@ -12,7 +12,7 @@
     const T = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'blum-3dw-batch2.json'), 'utf8'));
     ok(T.length >= 28 && T.every(t => t[1] === 'LEGRABOX'), 'summary: ' + T.length);
     const sets = LIBMODELS.filter(m => m.type === 'legrabox' && m.brand === 'Blum' && m.meta.kind === 'drawer-set');
-    ok(sets.length === T.length, `drawer sets ${sets.length} vs ${T.length}`);
+    ok(sets.length >= T.length, `drawer sets ${sets.length} vs ${T.length}`);
     for (const [art, , tris, f] of T) {
       const r = sets.find(m => m.art === art);
       ok(r, 'record of ' + art);
@@ -26,7 +26,7 @@
       ok(r.parts && r.parts.length === 8, `${art} parts ${r.parts && r.parts.length}`);
       ok(fs.existsSync(path.join(ROOT, 'dist', 'models', r.id + '.kmb')) && fs.statSync(path.join(ROOT, 'dist', 'models', r.id + '.kmb')).size < 600000, 'kmb of ' + art);
     }
-    ok(LIBMODELS.filter(m => m.type === 'legrabox').length === 2 + T.length, 'batch 1 legrabox kept');
+    ok(LIBMODELS.filter(m => m.type === 'legrabox').length >= 2 + T.length, 'batch 1 legrabox kept'); // bl3 adds the rest of batch 2 (test 1449 counts them)
     console.log('ALL OK');
   } catch (e) {
     console.log('FAIL: ' + e.message);

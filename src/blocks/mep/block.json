@@ -16,6 +16,7 @@
   "files": [
     "src/blocks/mep/mepm-core.js",
     "src/blocks/mep/mepm-ed.js",
+    "src/blocks/mep/mepm-levels.js",
     "src/blocks/mep/mepm-mode.js",
     "src/blocks/mep/mepm-ui.js",
     "src/blocks/mep/mepm-view.js",
@@ -36,5 +37,5 @@
   "listens": [
     "mep:open"
   ],
-  "notes": "Среда MEP-режима (этап 2, проект work/mep/MEP-design.md): режим — состояние основной 3D-сцены, в документ не пишется. assembly — ядро сборки, общий редактор asmEditor, тип asm и варианты «авто / вручную»; view3d — сцена, хуки uiHooks.v3Look / v3Clip / v3Tap / v3Hover / v3Dbl; routing — порты приборов и стояков entPorts; building — byId, контур помещения roomAt; commands — команда МЕП. Дисциплины блок не импортирует: серия спрашивается у записи системы asmSys (палитра, семейство, поток, крепления, автотрасса). Симуляция канализации (mepsim-core / view / ui): запуск только вручную, расчёт чистый (simSolve), числа норм — таблица SIMK с источниками, сценарии — S.x.sim (результат в документ не пишется), картинка — слой flowFxSim блока view3d; виды приборов и внутренние диаметры — asmSys(id).sim блока дисциплины."
+  "notes": "Среда MEP-режима (этап 2, проект work/mep/MEP-design.md): режим — состояние основной 3D-сцены, в документ не пишется. assembly — ядро сборки, общий редактор asmEditor, тип asm и варианты «авто / вручную»; view3d — сцена, хуки uiHooks.v3Look / v3Clip / v3Tap / v3Hover / v3Dbl; routing — порты приборов и стояков entPorts; building — byId, контур помещения roomAt; commands — команда МЕП. Дисциплины блок не импортирует: серия спрашивается у записи системы asmSys (палитра, семейство, поток, крепления, автотрасса). Симуляция канализации (mepsim-core / view / ui): запуск только вручную, расчёт чистый (simSolve), числа норм — таблица SIMK с источниками, сценарии — S.x.sim (результат в документ не пишется), картинка — слой flowFxSim блока view3d; виды приборов и внутренние диаметры — asmSys(id).sim блока дисциплины. mepm-levels.js — сборка через перекрытие: связи сборок соседних этажей общим механизмом связей стояков блока building (S.x.rl, система «asm»; ключ принадлежит building, пишется его функциями rlinkAdd / rlinkDel)."
 }

@@ -1,0 +1,48 @@
+{
+  "id": "blum-zs7m400lu",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "LEGRABOX",
+  "art": "ZS7M400LU",
+  "name": "Набор бокового стабилизатора LEGRABOX, полное выдвижение, под распил, NL 400 мм, CW 1400 мм ZS7M400LU",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum ZS7M400LU Набор бокового стабилизатора LEGRABOX, полное выдвижение, под распил, NL 400 мм, CW 1400 мм",
+      "col": "#cccccc"
+    },
+    "_auto_2": {
+      "tag": "Blum ZS7M400LU Набор бокового стабилизатора LEGRABOX, полное выдвижение, под распил, NL 400 мм, CW 1400 мм",
+      "col": "#808080"
+    },
+    "_auto_4": {
+      "tag": "Blum ZS7M400LU Набор бокового стабилизатора LEGRABOX, полное выдвижение, под распил, NL 400 мм, CW 1400 мм",
+      "col": "#828282"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      387.3,
+      195.6,
+      400.6
+    ],
+    "kind": "stabilizer-set",
+    "nl": 400,
+    "cw": 1400,
+    "descEn": "LEGRABOX lateral stabilizer set, NL=400 mm, CW=1400 mm, full ext., for cutting to size",
+    "tris": 2056,
+    "src": "https://3dwarehouse.sketchup.com/model/fdfdc585-13cf-47e6-b97b-4bf40ce88443 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "LEGRABOX lateral stabilizer set, NL=400 mm, CW=1400 mm, full ext., for cutting to size"
+}

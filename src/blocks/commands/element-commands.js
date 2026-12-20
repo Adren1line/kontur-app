@@ -60,7 +60,6 @@ import {
   PLIB,
   PMAT,
   PSYS,
-  SEW_MIN,
   bundleSnap,
   decompose,
   pipeZ,
@@ -68,6 +67,7 @@ import {
   portAt,
   portsOf,
   sAng,
+  sewSlopeMin,
   snapTurn
 } from '../plumbing/index.js';
 import { log, metaOf } from '../uikit/index.js';
@@ -636,7 +636,7 @@ function mkLoad() {
         });
         const c = loadCheck(e);
         log(
-          `Вердикт: ${c.verdict} (${Math.round(c.u * 100)}%), опора — ${c.support}. Высота точки и детали — в свойствах.`,
+          `Вердикт: ${c.verdict} (${Math.round(c.u * 100)} %), опора — ${c.support}. Высота точки и детали — в свойствах.`,
           c.u > 1
         );
         selSet([e.id]);
@@ -790,7 +790,8 @@ export function mkPipe(cfg) {
   let sys = mkPipe.sys || 'hvs',
     d = mkPipe.d || 20,
     z = mkPipe.z ?? 300,
-    slope = mkPipe.sl ?? 0.03,
+    // the slope typed by the user, else the least one of the diameter: 1/D (СП 30.13330.2020, 19.1)
+    slope = mkPipe.sl ?? sewSlopeMin(mkPipe.d || 50),
     mat = mkPipe.mat || null,
     ask = null,
     pd = null,
@@ -917,6 +918,8 @@ export function mkPipe(cfg) {
           log(`Переход Ø${d}→Ø${v}: переходник добавится автоматически`);
         }
         d = mkPipe.d = v;
+        // a slope the user did not type follows the diameter: 1/D
+        if (mkPipe.sl == null) slope = sewSlopeMin(d);
       }
       if (ask === 'z' && v - d / 2 < lvCur().top - 0.5 && !(pts.length && slabHoleAt(pts[pts.length - 1], d))) {
         log(
@@ -1006,7 +1009,7 @@ export function mkPipe(cfg) {
         if (q && !p.port) {
           if (q.s === 'k' && sys === 'k') {
             d = q.d;
-            slope = SEW_MIN[d] || slope;
+            slope = sewSlopeMin(d) || slope;
           }
           st = P(q.p.x, q.p.y);
           z = Math.min(q.z, 300);
@@ -1179,7 +1182,6 @@ export function mkFix(kind0) {
     boiler: 'Бойлер',
     wheater: 'Проточный',
     towel: 'Сушитель',
-    riserK: 'СтоякК',
     riserW: 'СтоякВ',
     manifold: 'Коллектор',
     vtrap: 'Гидрозатвор',
@@ -1243,8 +1245,6 @@ export function mkFix(kind0) {
         бойлер: 'boiler',
         проточный: 'wheater',
         сушитель: 'towel',
-        стояк: 'riserK',
-        стоякк: 'riserK',
         стояквв: 'riserW',
         стоякв: 'riserW'
       };
@@ -1263,9 +1263,7 @@ export function mkFix(kind0) {
     },
     onPoint(p) {
       if (ask) return;
-      const e = addEnt({ ...mk(p), layer: ensureLayer('Сантехника') });
-      if (e.kind === 'riserK') {
-      }
+      addEnt({ ...mk(p), layer: ensureLayer('Сантехника') });
     },
     onEnter() {
       if (ask) {

@@ -7,7 +7,7 @@
  */
 import { S, ensureLayer, view } from '../../core/document.js';
 import { C, ctx } from '../../core/env.js';
-import { P, dist } from '../../core/geom.js';
+import { P, dist, fmtNum } from '../../core/geom.js';
 import { tx } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { query } from '../../core/query.js';
@@ -101,12 +101,12 @@ XT.netline = {
     }
     return meshGroup(mb.meshes(), { edges: false });
   },
-  group: e => `Кабель ${(netLineLen(e) / 1000).toFixed(1)} м`,
+  group: e => `Кабель ${fmtNum(netLineLen(e) / 1000, 1)} м`,
   panel: e =>
     xGroups(e, [
       [
         'Кабель',
-        `${(netLineLen(e) / 1000).toFixed(1)} м`,
+        `${fmtNum(netLineLen(e) / 1000, 1)} м`,
         [
           ['Тип', 'cable', 's', Object.entries(NET_CABLES)],
           ['Высота трассы, мм', 'z', 'n']
@@ -179,7 +179,7 @@ function mkNetLine() {
         ensureLayer('Слаботочка');
         const e = { type: 'netline', pts: pts.slice(), cable: D.cable, z: D.z, layer: 'Слаботочка' };
         tx('Сетевой кабель', t => t.add(e));
-        log(`Кабель: ${(netLineLen(e) / 1000).toFixed(1)} м`);
+        log(`Кабель: ${fmtNum(netLineLen(e) / 1000, 1)} м`);
       }
       return 'end';
     },

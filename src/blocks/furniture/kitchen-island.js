@@ -13,7 +13,7 @@
  */
 import { S, ensureLayer, view } from '../../core/document.js';
 import { C, D2R, TAU, ctx } from '../../core/env.js';
-import { P, add, dist, fmt, inPoly, mul, nrm, polyArea, segPt, sub } from '../../core/geom.js';
+import { P, add, dist, fmt, inPoly, mul, nrm, plural, polyArea, segPt, sub } from '../../core/geom.js';
 import { addEnt, pushUndo } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { query, queryAny } from '../../core/query.js';
@@ -1085,7 +1085,7 @@ function virtKits(e) {
 function islandCaption(e, M) {
   const c = M.c;
   return {
-    t: `${ISK[e.kind].g === 'b' ? 'Стойка' : 'Остров'} h=${fmt(c.raised ? c.barH : c.H)}${M.seats.length ? ` · ${M.seats.length} мест` : ''}`,
+    t: `${ISK[e.kind].g === 'b' ? 'Стойка' : 'Остров'} h=${fmt(c.raised ? c.barH : c.H)}${M.seats.length ? ` · ${M.seats.length} ${plural(M.seats.length, 'место', 'места', 'мест')}` : ''}`,
     s: w2s(
       W2(
         e,
@@ -1624,7 +1624,7 @@ XT.kisland = {
       };
     return {
       units: kitFurnUnits(K),
-      title: `${(ISK[e.kind] || ISK.island).n}: ${K.mods.length} модулей`,
+      title: `${(ISK[e.kind] || ISK.island).n}: ${K.mods.length} ${plural(K.mods.length, 'модуль', 'модуля', 'модулей')}`,
       hw: kitHardware(K).map(h => [h.n, h.q, h.u]),
       kit: K
     };

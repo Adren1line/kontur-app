@@ -18,7 +18,10 @@ setTimeout(() => {
     const bad = iss.filter(i => i.lvl === 'bad');
     ok(!bad.length, 'no errors: ' + bad.map(i => i.msg).join(' | '));
     // what is left are notes of the drawing: generated water lines, a bend of the sewer, holes in the outer wall
-    const known = /трубы короче|отводом 87,5|наружную стену|меньше \d+·D|хомут не помещается/; // the clamp note: the generated sewer trunk runs 55 mm from the wall (to be fixed by the sewer generator) // + the jogs of the generated water lines (a turn below 5·D, plumbing/pipe-bend.js)
+    // + the sewer of the shower tray and of the bath: the floor build-up of 150 mm has no height for the slope of their lines to the riser — the auto
+    // route lays them with the slope that is left and the checks report it (before, such a line hung under its tee unreported); the line of the far
+    // sink comes to its own tee of the riser over the floor, away from the walls
+    const known = /трубы короче|отводом 87,5|наружную стену|меньше \d+·D|хомут не помещается|Уклон канализации Ø\d+ 0,0\d+ меньше минимального|далеко до опоры/; // the clamp note: the generated sewer trunk runs 55 mm from the wall (to be fixed by the sewer generator) // + the jogs of the generated water lines (a turn below 5·D, plumbing/pipe-bend.js)
     const warn = iss.filter(i => i.lvl === 'warn' && !known.test(i.msg));
     ok(!warn.length, 'no other warnings: ' + warn.map(i => i.msg).join(' | '));
     // every ventilation and air-conditioning system is one network from its unit

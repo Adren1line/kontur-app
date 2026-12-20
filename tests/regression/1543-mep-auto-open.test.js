@@ -1,5 +1,5 @@
 // «Открыть автотрассу в MEP» on three auto routes of the sewer POLO-KAL NG (plumbing/asm-sewer-mep.js: pkmFromAuto over sfitAsmParts): a toilet and a
-// sink to a riser, the bathroom of the demo flat, level 2 of the demo house. After the opening the assembly has no open port at a joint of two of its
+// sink to a riser, the bathroom of the demo flat, the two levels of the demo house. After the opening the assembly has no open port at a joint of two of its
 // parts, its parts do not intersect, the rows of pipes and fittings are those of the auto route, and the clamps of the auto route are fasteners of the
 // assembly.
 setTimeout(() => {
@@ -18,41 +18,44 @@ setTimeout(() => {
       return m;
     };
     const own = n => /POLO-KAL NG/.test(n) && !/ASV/.test(n);
-    const open = (label, maxStubs, maxLost = 0, maxClash = 0) => {
+    // the distance from the free port A of the assembly a (in its axes) to the port w of another element (in the level)
+    const asmEndNear = (a, A, w) => {
+      const p = asmW(a).pt(A.q.p);
+      return Math.hypot(p[0] - w.p.x, p[1] - w.p.y, p[2] - (w.z || 0));
+    };
+    const open = (label, known = { lost: 0, ends: 0, clash: 0 }) => {
       const pipes = S.ents.filter(e => e.type === 'pipe' && e.gen === 'sewer' && e.sser === 'polokal');
       ok(pipes.length >= 2, label + ': the auto route is there: ' + pipes.length);
+      // the auto route holds no piece of a pipe that is a socket alone (a run shorter than the socket: the fittings are joined directly)
+      for (const e of pipes)
+        for (const run of pipeModules(e).runs)
+          for (const pc of run.pieces) ok(pc.L >= 5, label + ': no piece of a pipe shorter than 5 mm: ' + pc.L);
       const sp0 = new Map();
       for (const e of S.ents.filter(x => x.type === 'pipe' && x.gen === 'sewer'))
         for (const [n, q] of names(put => XT.pipe.spec(e, put))) sp0.set(n, (sp0.get(n) || 0) + q);
       const depth = documentState.undoS.length;
       MEPM.sysId = 'polokal';
       const st = mepmFromAuto();
-      const as = S.ents.filter(e => e.type === 'asm');
+      const as = S.ents.filter(e => e.type === 'asm' && e.view !== 'riser');
       ok(st && as.length === 1 && documentState.undoS.length === depth + 1, label + ': opened by one undo step');
       const a = as[0],
         Y = asmSys('polokal'),
         kit = Y.kit;
       const ch = asmChecks(a);
-      // an open port is allowed only where the auto route itself ends free; a port that faces a port of another part nearby is a joint that was not made
-      const ports = [];
-      for (const pt of a.parts) for (const q of kit.ports(pt)) ports.push({ pt, q });
+      // a joint that was not made: two free ports of two parts stand near one another (a free port alone is an end the auto route itself leaves free)
+      const free = [];
       const freeK = new Set(
         asmPortsW(a)
           .filter(q => q.free)
           .map(q => q.part + ':' + q.id)
       );
+      for (const pt of a.parts) for (const q of kit.ports(pt)) if (freeK.has(pt.id + ':' + q.id)) free.push({ pt, q });
       const lost = [];
-      let stubs = 0;
-      for (const A of ports) {
-        if (!freeK.has(A.pt.id + ':' + A.q.id)) continue;
-        // known and reported (MISSING-mep3): a stub of the auto route shorter than its own socket and the plug at it are left open
-        if ((A.pt.k === 'run' && A.pt.prm.len < 5) || /Заглушка/.test(kit.name(a, A.pt))) {
-          stubs++;
-          continue;
-        }
-        const near = ports.find(
-          B => B.pt !== A.pt && Math.hypot(A.q.p[0] - B.q.p[0], A.q.p[1] - B.q.p[1], A.q.p[2] - B.q.p[2]) < 150
-        );
+      for (const A of free) {
+        // every such pair is counted once
+        const near = free
+          .slice(free.indexOf(A) + 1)
+          .find(B => B.pt !== A.pt && Math.hypot(A.q.p[0] - B.q.p[0], A.q.p[1] - B.q.p[1], A.q.p[2] - B.q.p[2]) < 150);
         if (near)
           lost.push(
             kit.name(a, A.pt) +
@@ -67,16 +70,26 @@ setTimeout(() => {
               ' мм'
           );
       }
-      // the plug of such a stub stands in the bodies around it (the same known defect of the auto route)
-      const clash = ch.filter(c => /Пересечение/.test(c.msg) && !(maxStubs && /Заглушка/.test(c.msg))).map(c => c.msg);
+      // an end that did not reach its port: a free port of the assembly within 150 mm of a sewer port of a fixture or of the riser nothing is docked to
+      const taken = new Set(asmDocks(a).map(d => d.x.to.ent + ':' + d.x.to.port));
+      const others = S.ents
+        .filter(e => e.type === 'fix')
+        .flatMap(e => entPorts(e).filter(w => w.s === 'k' && !taken.has(e.id + ':' + w.id)));
+      const ends = free.filter(A => others.some(w => asmEndNear(a, A, w) < 150));
+      const clash = ch.filter(c => /Пересечение/.test(c.msg)).map(c => c.msg);
+      // no plug hangs on a stub: every plug of the assembly stands in a socket
+      ok(!ch.some(c => /Заглушка.*открыт/.test(c.msg)), label + ': no plug with an open port');
       const sp1 = names(put => XT.asm.spec(a, put));
       const want = [...sp0].filter(([n]) => own(n)).sort(),
         got = [...sp1].filter(([n]) => own(n)).sort();
       console.log(label, JSON.stringify(st), 'free', freeK.size, 'lost', lost.length, 'clash', clash.length);
-      ok(stubs <= maxStubs, label + ': the open ends of the stubs of the auto route: ' + stubs);
-      // known and reported (MISSING-mep3): the elbows of a bend of the auto route of the demo house stand apart from one another
-      ok(lost.length <= maxLost, label + ': no joint is left open: ' + lost.join(' ; '));
-      ok(clash.length <= maxClash, label + ': the parts do not intersect: ' + clash.join(' ; '));
+      console.log(lost.join(' ; '), clash.join(' ; '));
+      ok(lost.length === known.lost, label + ': no joint is left open: ' + lost.join(' ; '));
+      ok(
+        ends.length === (known.ends || 0),
+        label + ': every end reached its port: ' + ends.map(A => kit.name(a, A.pt) + '.' + A.q.id).join(' ; ')
+      );
+      ok(clash.length === known.clash, label + ': the parts do not intersect: ' + clash.join(' ; '));
       ok(
         JSON.stringify(want) === JSON.stringify(got),
         label +
@@ -91,7 +104,7 @@ setTimeout(() => {
       );
       undo();
       ok(
-        !S.ents.some(e => e.type === 'asm') && asmVariantOf('k') === 'auto',
+        !S.ents.some(e => e.type === 'asm' && e.view !== 'riser') && asmVariantOf('k') === 'auto',
         label + ': undo brings the auto route back'
       );
     };
@@ -114,7 +127,7 @@ setTimeout(() => {
     documentState.docVer++;
     ok(!sewerGenerate().err, 'the auto route is laid');
     documentState.docVer++;
-    open('wc + sink', 0);
+    open('wc + sink');
     // the demo projects keep the old series of their risers: the riser is switched to POLO-KAL NG and the auto route is laid again
     const relay = label => {
       for (const e of S.ents) if (e.type === 'fix' && e.kind === 'riserK') e.cfg.sser = 'polokal';
@@ -122,16 +135,29 @@ setTimeout(() => {
       const g = sewerGenerate();
       ok(g && !g.err, label + ': the auto route is laid: ' + JSON.stringify(g && g.err));
       documentState.docVer++;
+      // a line whose outlet is too low still ends on its tee: every end of a pipe of the auto route stands on a port or on another pipe
+      for (const e of S.ents.filter(x => x.type === 'pipe' && x.gen === 'sewer'))
+        ok(
+          !sfitRows(e).some(r => /Заглушка/.test(r.name)),
+          label + ': no line of the auto route ends free with a plug'
+        );
     };
-    // --- 2. the bathroom of the demo flat
+    // --- 2. the bathroom of the demo flat (the outlets in the floor are too low for the slope: the lines come to their tees with the slope left)
     sample('flat');
     relay('flat');
-    open('flat', 5);
-    // --- 3. the demo house «modern» (the level with the bathrooms)
+    open('flat');
+    // --- 3. the demo house «modern», level 1
     sample('modern');
     relay('modern');
-    // the demo house: at the branch of the sink the elbows of the bend and the tee of the auto route do not meet one another (reported, not solved)
-    open('modern', 8, 4, 12);
+    open('modern');
+    // --- 4. the demo house «modern», level 2 (the bathrooms)
+    switchLevel(LV().list.find(l => l.id !== LV().cur).id, true);
+    documentState.docVer++;
+    relay('modern 2');
+    // the wall-hung toilet 250 mm from the riser and the washbasin 140 mm from the line it joins: the route with the full legs is taken however much
+    // longer (sewer-gen.js: sewHolds) — no open joint, no intersection, no tolerance; the tray in the floor (outlet −40) cannot run to the riser by
+    // gravity and is not laid (its error is the generator's)
+    open('modern 2');
     console.log('ALL OK');
   } catch (err) {
     console.log('ERR', err.stack || err);

@@ -52,6 +52,7 @@ import {
   insertSilencer,
   ventAlbum
 } from '../blocks/hvac/index.js';
+import { rsDemo } from '../blocks/plumbing/asm-riser.js';
 import { FIXK, mfDefault, riserNodeDef, sewerGenerate, waterGenerate } from '../blocks/plumbing/index.js';
 import { DEVK, FAMS } from '../blocks/routing/index.js';
 import { addImg, addSheet, addStarterSet, proj } from '../blocks/views/index.js';
@@ -399,12 +400,16 @@ export function sampleVilla(E) {
       { ...riserNodeDef('gvs', 45), dir: 'right', z: 850 }
     ];
   });
-  FX('riserK', 250, YT - tp - 200, { y: 0 });
+  // the sewer riser: the riser assembly of POLO-KAL NG (plumbing/asm-riser.js), the axis 90 mm off the wall (the clamp POLO-CLIP DN110)
+  {
+    const pk = placeOnWall(P(250, YT - tp - 200), 'wall');
+    rsDemo(E, { p: pk.p, rot: pk.rot, y: 90, num: 1 });
+  }
   step('riser holes', () => {
-    for (const f of S.ents.filter(e => e.type === 'fix' && (e.kind === 'riserK' || e.kind === 'riserW')))
+    for (const f of S.ents.filter(e => e.type === 'fix' && e.kind === 'riserW'))
       E('Отверстия и проходки', {
         type: 'shole',
-        shape: f.kind === 'riserK' ? 'round' : 'rect',
+        shape: 'rect',
         d: 200,
         w: 260,
         h: 160,

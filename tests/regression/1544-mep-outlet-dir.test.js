@@ -24,6 +24,7 @@ setTimeout(() => {
     const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 1e-6;
     const rots = [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2, (37 * Math.PI) / 180];
     let n = 0;
+    const base = new Map();
     for (const kind of ['wcfloor', 'wcinst', 'sink', 'ksink', 'bath', 'shower', 'washer', 'riserK'])
       for (const rot of rots) {
         const f = F(kind, rot);
@@ -56,16 +57,21 @@ setTimeout(() => {
             k.sink === (kind === 'riserK'),
           kind + ': the kind of the joint'
         );
-        // the same outlet of the same fixture turned by the angle is the outlet of the unturned one turned by the angle
-        if (rot && ['wcfloor', 'sink', 'bath', 'shower', 'riserK'].includes(kind)) {
-          const f0 = { ...f, rot: 0 };
-          const w0 = portsOf(f0).find(q => q.s === 'k');
-          const k0 = Y.xport({ ...w0, fix: f0 });
+        // the same outlet of the same fixture turned by the angle is the outlet of the unturned one turned by the angle. The unturned one is measured
+        // as a fixture of its own (the angle 0 comes first): a copy of the turned fixture put beside it would not do for a washer — the side of its
+        // connections is the side with more free wall (wmSides0), and the copy would see the turned fixture itself as an obstacle (at 270° it does)
+        if (!rot) base.set(kind, { dir: k.dir.slice(), off: [w.p.x - f.p.x, w.p.y - f.p.y] });
+        else {
+          const k0 = base.get(kind);
           const c = Math.cos(rot),
             s = Math.sin(rot);
           ok(
             near(k.dir, [k0.dir[0] * c - k0.dir[1] * s, k0.dir[0] * s + k0.dir[1] * c, k0.dir[2]]),
             `${kind}: the direction turns with the fixture (${Math.round((rot * 180) / Math.PI)}°)`
+          );
+          ok(
+            Math.hypot(off[0] - (k0.off[0] * c - k0.off[1] * s), off[1] - (k0.off[0] * s + k0.off[1] * c)) < 1e-6,
+            `${kind}: the outlet itself turns with the fixture (${Math.round((rot * 180) / Math.PI)}°)`
           );
         }
         n++;

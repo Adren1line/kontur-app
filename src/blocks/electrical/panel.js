@@ -5,7 +5,7 @@
  */
 import { bus } from '../../core/bus.js';
 import { S, uid } from '../../core/document.js';
-import { clamp } from '../../core/geom.js';
+import { clamp, fmtNum, plural } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { groupStats, renderMEP } from '../../ui/mep-dialog.js';
@@ -698,9 +698,14 @@ function panelChecks() {
     put(
       'bad',
       `Ряд ${over.join(', ')}: аппараты не помещаются на DIN-рейку`,
-      `В ряду ${L.per} модулей. Перенесите аппараты в другой ряд или возьмите корпус больше.`
+      `В ряду ${L.per} ${plural(L.per, 'модуль', 'модуля', 'модулей')}. Перенесите аппараты в другой ряд или возьмите корпус больше.`
     );
-  else put('ok', 'Аппараты помещаются в ряды', `${sz.used} модулей из ${L.box}.`);
+  else
+    put(
+      'ok',
+      'Аппараты помещаются в ряды',
+      `${sz.used} ${plural(sz.used, 'модуль', 'модуля', 'модулей')} из ${L.box}.`
+    );
   const free = L.box - sz.used;
   if (free < L.box * 0.2)
     put(
@@ -745,7 +750,7 @@ function panelChecks() {
     if (A && P / 230 > A)
       put(
         'warn',
-        `Гр. ${g.n}: расчётный ток ${(P / 230).toFixed(1)} А больше номинала автомата ${A} А`,
+        `Гр. ${g.n}: расчётный ток ${fmtNum(P / 230, 1)} А больше номинала автомата ${A} А`,
         'Разделите группу или увеличьте номинал вместе с сечением кабеля.'
       );
     const socket = S.ents.some(d => d.type === 'dev' && d.group === g.n && DEVK[d.kind] && DEVK[d.kind].f === 'socket');
@@ -764,7 +769,7 @@ function panelChecks() {
     if (Ip > In)
       put(
         'bad',
-        `УЗО ${m.r}: нагрузка групп ${Ip.toFixed(1)} А больше его номинала`,
+        `УЗО ${m.r}: нагрузка групп ${fmtNum(Ip, 1)} А больше его номинала`,
         'Номинал УЗО — не меньше расчётного тока групп за ним. Возьмите УЗО больше или разделите группы.'
       );
     else if (sumA > In * 1.6)
@@ -789,7 +794,7 @@ function panelChecks() {
     if (lines > cap)
       put(
         'warn',
-        `Шина PE: ${Math.floor(cap)} мест на ${lines} линий`,
+        `Шина PE: ${Math.floor(cap)} ${plural(Math.floor(cap), 'место', 'места', 'мест')} на ${lines} ${plural(lines, 'линию', 'линии', 'линий')}`,
         'Каждому защитному проводнику — свой зажим. Добавьте шину или возьмите длиннее.'
       );
     else put('ok', 'Шины N и PE есть', `Мест на шине PE: ${Math.floor(cap)}, линий: ${lines}.`);
@@ -855,9 +860,9 @@ function listHTML() {
   return `<p class="hint">Перечень аппаратов щита в порядке установки, с позиционными обозначениями по ГОСТ 2.710 — для схемы и для сборщика.</p>
   <table class="pntbl"><thead><tr><th>№</th><th>Поз.</th><th>Аппарат</th><th>Номинал</th><th>Полюсов</th><th>Модулей</th><th>Назначение</th></tr></thead><tbody>${rows.join('')}</tbody></table>
   <table class="pntbl mep-mt10"><thead><tr><th colspan="2">Корпус и комплектующие</th></tr></thead><tbody>
-  <tr><td>Корпус ${esc(PMOUNT[P_.mount || 'surface'])}, ${escNum(L.box)} модулей (${escNum(L.rows)}×${escNum(L.per)})</td><td>${L.W}×${L.H}×${L.D} мм</td></tr>
+  <tr><td>Корпус ${esc(PMOUNT[P_.mount || 'surface'])}, ${escNum(L.box)} ${plural(L.box, 'модуль', 'модуля', 'модулей')} (${escNum(L.rows)}×${escNum(L.per)})</td><td>${L.W}×${L.H}×${L.D} мм</td></tr>
   <tr><td>DIN-рейка TS35</td><td>${L.rows} × ${escNum(railLength(L.W))} мм</td></tr>
-  <tr><td>Шина-гребёнка (по рядам автоматов)</td><td>${runs} полюсных мест</td></tr>
+  <tr><td>Шина-гребёнка (по рядам автоматов)</td><td>${runs} ${plural(runs, 'полюсное место', 'полюсных места', 'полюсных мест')}</td></tr>
   <tr><td>Кабель-канал перфорированный 25×40</td><td>${Math.max(0, L.rows - 1)} × ${Math.round(L.per * MOD_W + 28)} мм</td></tr>
   </tbody></table>`;
 }

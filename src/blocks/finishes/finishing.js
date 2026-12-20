@@ -5,7 +5,7 @@
  */
 import { S, documentState, view, visible } from '../../core/document.js';
 import { $, ctx } from '../../core/env.js';
-import { add, clamp, dist, dot, fmt, mul, segPt, sub } from '../../core/geom.js';
+import { add, clamp, dist, dot, fmt, fmtNum, mul, segPt, sub } from '../../core/geom.js';
 import { changed, pushUndo, save } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { query } from '../../core/query.js';
@@ -651,7 +651,7 @@ export function zonesSpec(w, put, fins) {
         fins,
         `tl|${z.k}|${L.W}x${L.H}|${L.c.t}|${z.ral || z.col}`,
         {
-          name: `${z.k === 'stone' ? 'Керамогранит' : 'Плитка'} ${L.W}×${L.H}×${L.c.t} · ${ral} (с запасом ${L.c.waste}%)`,
+          name: `${z.k === 'stone' ? 'Керамогранит' : 'Плитка'} ${L.W}×${L.H}×${L.c.t} · ${ral} (с запасом ${L.c.waste} %)`,
           u: 'шт'
         },
         r => {
@@ -1088,7 +1088,7 @@ export function zonesPanel(w) {
           : C.M.panel
             ? `Накладная: чистовая плоскость +${fmt(C.P)} мм от стены`
             : `Слой ${fmt(C.P)} мм`;
-      return `<div class="zone"><div class="zh"><b>${i + 1}. ${esc(C.M.n)}</b> · сторона ${z.side > 0 ? 'А' : 'Б'} · ${fmt(z.x1 - z.x0)}×${fmt(z.z1 - z.z0)} · ${zoneArea(w, z).toFixed(2)} м²<button class="x" data-zn="${i}:del" title="Удалить зону">×</button></div>
+      return `<div class="zone"><div class="zh"><b>${i + 1}. ${esc(C.M.n)}</b> · сторона ${z.side > 0 ? 'А' : 'Б'} · ${fmt(z.x1 - z.x0)}×${fmt(z.z1 - z.z0)} · ${fmtNum(zoneArea(w, z), 2)} м²<button class="x" data-zn="${i}:del" title="Удалить зону">×</button></div>
       <div class="zg">${sel(
         'k',
         Object.entries(FINM).map(([k, v]) => [k, v.n]),

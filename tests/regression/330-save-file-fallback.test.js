@@ -17,7 +17,7 @@ setTimeout(async()=>{try{
  filesState.downloads=null;
  // 3) the library: «в файл N элементов» only when saved
  ASSETS.set('t330',{id:'t330',name:'t',inCatalog:true,meshes:[{color:'#fff',op:1,pos:new Float32Array(9),tag:''}]});
- hist.length=0;made.length=0;await exportLibrary('t');ok(made.some(x=>/^kontur-library-.*\.json$/.test(x.download||'')&&x.clicked)&&hist.some(x=>/в файл 1 элементов/.test(x.t)),'library saved by download');
+ hist.length=0;made.length=0;await exportLibrary('t');ok(made.some(x=>/^kontur-library-.*\.json$/.test(x.download||'')&&x.clicked)&&hist.some(x=>/в файл 1 элемент(?![а-я])/.test(x.t)),'library saved by download');
  filesState.downloads={save:async()=>{throw new Error('x')}};hist.length=0;await exportLibrary('t');ok(!hist.some(x=>/в файл/.test(x.t)),'no «в файл» after a failed save');filesState.downloads=null;ASSETS.delete('t330');
  // 4) a .kmb in «Загрузить библиотеку…»
  const fi={files:null,click(){},set hidden(v){}};document.getElementById=id=>id==='libIn'?fi:null;

@@ -8,7 +8,9 @@
  * (sewer-fit.js), so the rows add up. The variants «auto / manual» of the sewer and of the water supply are registered here too: the auto route of a system
  * is the pipes its generator has laid (gen: 'sewer' / 'water').
  */
-import { S } from '../../core/document.js';
+import { migrate } from '../../app/migrate.js';
+import { S, documentState } from '../../core/document.js';
+import { pushUndo } from '../../core/history.js';
 import {
   asmJoint,
   asmLibBuild,
@@ -20,6 +22,7 @@ import {
   asmVariantKind
 } from '../assembly/index.js';
 import { libModelsOf } from '../catalog/index.js';
+import { RS_VIEW_REC, rsAddLevels, rsIs, rsLinkAll, rsMigrate, rsSpans } from './asm-riser.js';
 import {
   pkmAxes,
   pkmCaption,
@@ -37,11 +40,13 @@ import {
   pkmRodRows,
   pkmSettle,
   pkmSlopeMin,
+  pkmWallPasses,
   pkmXPort
 } from './asm-sewer-mep.js';
 import { PK_SIM } from './asm-sewer-sim.js';
 import { PSYS } from './pipes.js';
-import { pkFind, pkRow, pkSockRec, sfitCols, sfitCutName, sfitLens, sfitPipeName } from './sewer-fit.js';
+import { pkFind, pkRow, pkSockRec, sfitCols, sfitCutName, sfitLens, sfitPipeName, sfitSer } from './sewer-fit.js';
+import { sewerGenerate } from './sewer-gen.js';
 
 /** The id of the system. */
 const PKA_SYS = 'polokal';
@@ -53,9 +58,15 @@ const PKA_MAT = 'ПП серый (внутренняя)';
 const pkaRecs = () => libModelsOf('plumbing', 'sfit', 'Poloplast').filter(m => m.meta && m.ports && m.ports.length);
 /** The stock lengths of the pipes PKEM of DN d that the library has, longest first. */
 const pkaStock = d => sfitLens(pkaPipe(d), []).filter(x => pkFind('pipe', mt => mt.dn.b === d && mt.len === x));
-/** The transition part between the DN a and b (a reducer of the series whose two ports have these DN), or null. */
-const pkaReducer = (a, b) =>
-  pkFind('reducer', mt => (mt.dn.a === a && mt.dn.b === b) || (mt.dn.a === b && mt.dn.b === a)) || null;
+/**
+ * The transition part that brings a plain end of DN `spig` into a socket of DN `sock`: a reducer of the series (PKR / PKRK) — its plain end `a` has the
+ * larger DN (it stands in the socket), its socket `b` the smaller one (it takes the plain end); the short one first. Null where the series has none
+ * (a larger plain end does not go into a smaller socket: the sewer does not narrow along the flow).
+ */
+const pkaReducer = (sock, spig) =>
+  pkaRecs()
+    .filter(m => m.meta.fit === 'reducer' && m.meta.dn.a === sock && m.meta.dn.b === spig)
+    .sort((x, y) => /PKRK/.test(y.name) - /PKRK/.test(x.name))[0] || null;
 /** The kit of the series: the library parts in the medium «k». */
 const PKA_LIB = asmLibKit({
   med: 'k',
@@ -74,8 +85,18 @@ asmJoint({
     if (s.pd === p.pd) return { st: 'ok', seat: s.stop };
     const m = pkaReducer(s.pd, p.pd);
     return m
-      ? { st: 'via', why: `Разные диаметры: DN${s.pd} и DN${p.pd}`, via: { art: m.art, name: m.name, id: m.id } }
-      : { st: 'bad', why: `Разные диаметры: DN${s.pd} и DN${p.pd}, перехода в серии нет` };
+      ? {
+          st: 'via',
+          why: `Разные диаметры: DN${s.pd} и DN${p.pd}`,
+          via: { art: m.art, name: m.name, id: m.id, part: { kind: 'lib', prm: { rec: m.id }, a: 'a', b: 'b' } }
+        }
+      : {
+          st: 'bad',
+          why:
+            s.pd < p.pd
+              ? `гладкий конец DN${p.pd} не входит в раструб DN${s.pd}: перехода на сужение по ходу стока в серии нет`
+              : `раструб DN${s.pd} и гладкий конец DN${p.pd}: перехода DN${s.pd}×DN${p.pd} в серии нет`
+        };
   }
 });
 // two plain ends are joined by a double-socket coupling, two sockets — by a piece of a pipe
@@ -132,6 +153,8 @@ asmSystem(PKA_SYS, {
   flow: pkmFlow,
   slopeMin: pkmSlopeMin,
   checks: e => pkmChecks(PKA_KIT, e),
+  /** The holes in the walls the pipes of the assembly pass (XT.asm.wallPass). */
+  wallPass: e => pkmWallPasses(PKA_KIT, e),
   xport: pkmXPort,
   /** What the simulation of the MEP mode asks of the series (asm-sewer-sim.js): the inner diameters and the rows of the fixtures. */
   sim: PK_SIM,
@@ -151,7 +174,28 @@ asmSystem(PKA_SYS, {
   /** The auto route of the level (the pipes the generator has laid) as the parts of the new assembly a. */
   autoEnts: () => S.ents.filter(e => e.type === 'pipe' && e.gen === 'sewer'),
   fromAuto: (a, pipes) => pkmFromAuto(PKA_KIT, a, pipes),
+  /** The auto route of the level is of another series (the parts of this one cannot stand for it): { n — the name of that series }, or null. */
+  autoForeign: pipes => (pipes.some(e => sfitSer(e) !== 'polokal') ? { n: 'ПП (типовые детали)' } : null),
+  /**
+   * Lays the auto route of the level again of this series: the sewer risers of the level take the series and the generator lays the route (the pipes
+   * take the series of the riser). The steps of undo it takes are joined by the caller (the MEP mode). Returns { ok, msg?, warn? }.
+   */
+  autoConvert() {
+    const risers = S.ents.filter(e => (e.type === 'fix' && e.kind === 'riserK') || rsIs(e));
+    if (!risers.length) return { ok: false, msg: 'На этаже нет стояка канализации' };
+    pushUndo();
+    for (const f of risers) if (f.type === 'fix') f.cfg.sser = 'polokal';
+    documentState.docVer++;
+    const g = sewerGenerate({ convert: true });
+    if (!g || g.err) return { ok: false, msg: (g && g.err) || 'Трасса не проложена' };
+    documentState.docVer++;
+    return { ok: true, warn: g.warn || [] };
+  },
   kit: PKA_KIT,
+  /** The kinds of the assemblies of the series with their own view (assembly/asm-type.js asmViewOf): the sewer riser (asm-riser.js). */
+  views: { riser: RS_VIEW_REC },
+  /** The riser of the series by the command «Стояк» of the MEP mode: through the levels, one assembly a level (asm-riser.js: rsAddLevels). */
+  riser: { add: o => rsAddLevels(o), is: rsIs, levels: rsSpans },
   layer: 'Канализация',
   sec: 'Канализация',
   med: 'k',
@@ -184,14 +228,26 @@ asmSystem(PKA_SYS, {
     const m = pkFind('coupling', mt => mt.dn.a === d);
     return m ? { kind: 'lib', prm: { rec: m.id }, a: 'a', b: 'b' } : null;
   },
-  /** The parts a fitting may be replaced with: the same kind and the same DN of the ports (an elbow of another angle, a tee of another angle). */
+  /**
+   * The parts a fitting may be replaced with: the same kind — first of the same DN of the ports (an elbow of another angle, a tee of another angle),
+   * then of the other DN (other: true; the replacement puts the reducers of the series by itself, asmSwap).
+   */
   family: pt => {
     const m = asmRecOf(pt);
     if (!m || pt.k !== 'lib') return [];
     const dn = JSON.stringify(m.meta.dn);
-    return pkaRecs()
-      .filter(x => x.meta.fit === m.meta.fit && JSON.stringify(x.meta.dn) === dn)
-      .map(x => ({ kind: 'lib', prm: { rec: x.id }, n: x.name, art: x.art }));
+    const all = pkaRecs().filter(x => x.meta.fit === m.meta.fit);
+    const item = (x, other) => ({
+      kind: 'lib',
+      prm: { rec: x.id },
+      n: x.name,
+      art: x.art,
+      ...(other ? { other: true } : {})
+    });
+    return [
+      ...all.filter(x => JSON.stringify(x.meta.dn) === dn).map(x => item(x, false)),
+      ...all.filter(x => JSON.stringify(x.meta.dn) !== dn).map(x => item(x, true))
+    ];
   },
   /** The specification rows of a part: the rows of the auto route (sfitPipeName / sfitCutName, «Poloplast POLO-KAL NG <art> <name>»). */
   spec: pt => {
@@ -220,3 +276,9 @@ asmSystem(PKA_SYS, {
 
 asmVariantKind('k', { n: 'Канализация', auto: e => e.type === 'pipe' && e.gen === 'sewer' });
 asmVariantKind('water', { n: 'Водоснабжение', auto: e => e.type === 'pipe' && e.gen === 'water' });
+
+// a project of an older version: its sewer risers (fixtures riserK) become the riser assemblies of the series (asm-riser.js)
+migrate.step(() => {
+  rsMigrate();
+  rsLinkAll();
+}, 57);

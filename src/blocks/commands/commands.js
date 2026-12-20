@@ -1613,7 +1613,7 @@ export function mkDuct(opt = {}) {
             put(q, z);
           } else z = zs;
           log(
-            `От патрубка «${sp.n}»: ${sp.shape === 'rect' ? sp.w + '×' + sp.hh : 'ø' + sp.d}${sp.sys ? ', ' + sp.sys : ''}, ${vert ? `вертикально до отметки ${Math.round(z)}` : 'ось ' + zs}`
+            `От патрубка «${sp.n}»: ${sp.shape === 'rect' ? sp.w + '×' + sp.hh : 'Ø' + sp.d}${sp.sys ? ', ' + sp.sys : ''}, ${vert ? `вертикально до отметки ${Math.round(z)}` : 'ось ' + zs}`
           );
           return;
         }

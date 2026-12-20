@@ -469,7 +469,7 @@ FIXK.fdrain = {
     const ch = floorChecks(z).filter(([l, m]) => /Трап/.test(m));
     return [
       'Пол',
-      `${z.name || 'зона'} · уклон ${(z.slope || {}).i ?? 1.5}%`,
+      `${z.name || 'зона'} · уклон ${(z.slope || {}).i ?? 1.5} %`,
       ch.map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`).join('') || cR('Высота под корпус', '✓')
     ];
   },

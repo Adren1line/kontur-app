@@ -10,7 +10,7 @@
  */
 import { S } from '../../core/document.js';
 import { TAU } from '../../core/env.js';
-import { clamp } from '../../core/geom.js';
+import { clamp, plural } from '../../core/geom.js';
 
 /** The kinds of lights that hang on a suspension. */
 export const PEND_KINDS = ['lpend', 'lchand', 'lpendL', 'lring'];
@@ -376,9 +376,10 @@ export function pendName(e, base) {
     parts = [fn || base];
   if (L.k === 'lpend' && L.n > 1)
     parts.push(
-      `${L.n} плафона${L.n > 4 ? 'ов' : ''}${L.arr === 'bar' ? ' на планке' : L.arr === 'cluster' ? ' (кластер)' : ' в ряд'}`
+      `${L.n} ${plural(L.n, 'плафон', 'плафона', 'плафонов')}${L.arr === 'bar' ? ' на планке' : L.arr === 'cluster' ? ' (кластер)' : ' в ряд'}`
     );
-  if (L.k === 'lchand' && (L.form === 'sputnik' || L.form === 'spider')) parts.push(`${L.n} рожков`);
+  if (L.k === 'lchand' && (L.form === 'sputnik' || L.form === 'spider'))
+    parts.push(`${L.n} ${plural(L.n, 'рожок', 'рожка', 'рожков')}`);
   const sn = pendSuspName(c.susp);
   parts.push(
     'подвес' +

@@ -67,7 +67,7 @@ setTimeout(() => {
       'the socket took the outlet, the plain end looks level: ' + q1.d.map(v => v.toFixed(2))
     );
     ok(asmDocks(e)[0].gap < 1, 'the outlet stands in the socket');
-    // --- 3. a joint the rules forbid: the reason and the transition part
+    // --- 3. a joint the rules forbid: the reason
     const bad = mepmInsert(
       Y,
       e,
@@ -76,11 +76,10 @@ setTimeout(() => {
       0,
       0
     );
+    // (a DN50 elbow after a DN110 plain end would narrow the line along the flow: the series has no reducer for that, neither of its ports fits)
     ok(
-      !bad.part &&
-        /Разные диаметры: DN110 и DN50|Разные диаметры: DN50 и DN110/.test(bad.msg) &&
-        /нужен переход: \d{5} /.test(bad.msg),
-      'a DN50 elbow on a DN110 end: the reason and the reducer: ' + bad.msg
+      !bad.part && /Два гладких конца|не входит в раструб DN50/.test(bad.msg),
+      'a DN50 elbow on a DN110 end: refused with the reason: ' + bad.msg
     );
     ok(e.parts.length === 1, 'a refused part is not left in the assembly');
     const two = mepmFit(

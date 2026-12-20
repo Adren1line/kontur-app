@@ -348,7 +348,7 @@ function cuttingHtml(D) {
         const pc = D.pieces.find(q => q.grp === gi && q.no === it.piece.no && !q.full);
         return pc ? pc.lbl : it.piece.no;
       });
-      h += `<div class="lvcard" data-card="${gi}:${esc(sh.n)}"><div class="lvct">Плитка ${esc(g.pre || '')}${esc(sh.n)} · дет. ${nos.join(', ')}</div>${sheetSvg(D, g, gi, sh)}<div class="hint">в выброс ${waT} м² · ${((sh.wasteA / (sh.wasteA + sh.usedA || 1)) * 100).toFixed(0)}%${sh.items.some(it => it.rot) ? ' · деталь повёрнута' : ''}</div></div>`;
+      h += `<div class="lvcard" data-card="${gi}:${esc(sh.n)}"><div class="lvct">Плитка ${esc(g.pre || '')}${esc(sh.n)} · дет. ${nos.join(', ')}</div>${sheetSvg(D, g, gi, sh)}<div class="hint">в выброс ${waT} м² · ${((sh.wasteA / (sh.wasteA + sh.usedA || 1)) * 100).toFixed(0)} %${sh.items.some(it => it.rot) ? ' · деталь повёрнута' : ''}</div></div>`;
     }
     h += '</div>';
   });

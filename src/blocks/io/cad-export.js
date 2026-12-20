@@ -9,6 +9,7 @@
 import { S, docView, hideState, in2d, layerOf, ovState, view, visible, wsHide } from '../../core/document.js';
 import { samplePts } from '../../core/entity-geometry.js';
 import { $, C, swapCtx } from '../../core/env.js';
+import { plural } from '../../core/geom.js';
 import { selAssign, selSet } from '../../core/model-api.js';
 import { OV_DIM } from '../../core/overlays.js';
 import { NV } from '../../core/xt.js';
@@ -568,7 +569,7 @@ export function furnCad11(kind, id) {
       T11(
         cad,
         [o[0], o[1] + C.SH + 60],
-        `Лист ${i + 1} из ${C.sheets.length} · использование ${(S_.util * 100).toFixed(0)}%`,
+        `Лист ${i + 1} из ${C.sheets.length} · использование ${(S_.util * 100).toFixed(0)} %`,
         60
       );
       for (const q of S_.placed) {
@@ -957,7 +958,7 @@ export async function openCadImport(f) {
         const r = cadToPlan(cad, { prefix, move: move === 'auto' ? null : move });
         zoomExtents();
         log(
-          `Импорт ${f.name} (${cad.via || ''}): ${r.n} элементов на ${r.layers} слоях${r.shift[0] || r.shift[1] ? (move === 'view' ? ', поставлен в центр экрана' : ', сдвинут к началу координат') : ''}`
+          `Импорт ${f.name} (${cad.via || ''}): ${r.n} ${plural(r.n, 'элемент', 'элемента', 'элементов')} на ${r.layers} ${plural(r.layers, 'слое', 'слоях', 'слоях')}${r.shift[0] || r.shift[1] ? (move === 'view' ? ', поставлен в центр экрана' : ', сдвинут к началу координат') : ''}`
         );
       } catch (err) {
         console.error(err);

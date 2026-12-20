@@ -19,7 +19,7 @@ import {
 import { camTo, is3D } from '../blocks/view3d/index.js';
 import { OSN, docView, documentState, modes, osTypes, uiHooks } from '../core/document.js';
 import { $, cin, cv } from '../core/env.js';
-import { clamp } from '../core/geom.js';
+import { clamp, fmtNum } from '../core/geom.js';
 import { changed, fileMarkSaved, pushUndo, redo, snapshot, undo } from '../core/history.js';
 import { emptyDocument, sample } from '../samples/sample.js';
 import { openCatalog } from './catalog.js';
@@ -140,7 +140,7 @@ function renderOsPop() {
     Object.keys(OSN)
       .map(
         k =>
-          `<label><input type="checkbox" id="os_${k}" data-k="${k}" ${osTypes[k] ? 'checked' : ''}><svg class="gl" viewBox="0 0 16 16">${GLY[k]}</svg>${OSN[k]}</label><input type="range" min="0" max="100" step="5" data-sk="${k}" value="${snappingState.SNAPK[k] ?? 50}" title="Сила: радиус захвата ${Math.round(snapCap(k))} пикс, приоритет ${snapW(k).toFixed(2)}">`
+          `<label><input type="checkbox" id="os_${k}" data-k="${k}" ${osTypes[k] ? 'checked' : ''}><svg class="gl" viewBox="0 0 16 16">${GLY[k]}</svg>${OSN[k]}</label><input type="range" min="0" max="100" step="5" data-sk="${k}" value="${snappingState.SNAPK[k] ?? 50}" title="Сила: радиус захвата ${Math.round(snapCap(k))} пикс, приоритет ${fmtNum(snapW(k), 2)}">`
       )
       .join('') +
     `<div class="osfoot"><label style="gap:6px">Усилие отрыва <input type="range" min="0" max="12" step="1" id="osRel" value="${snappingState.SNAPREL}"><span id="osRelV">${snappingState.SNAPREL} пикс</span></label><button class="btn" id="osReset">По умолчанию</button><span class="hint">Больше сила — точка ловится издалека и выигрывает у соседних. Отрыв — на сколько пикселей нужно увести курсор дальше радиуса захвата, чтобы отпустить точку.</span></div>`;
@@ -261,7 +261,7 @@ export function initToolbar() {
     const t = e.target;
     if (t.dataset.sk) {
       snappingState.SNAPK[t.dataset.sk] = +t.value;
-      t.title = `Сила: радиус захвата ${Math.round(snapCap(t.dataset.sk))} пикс, приоритет ${snapW(t.dataset.sk).toFixed(2)}`;
+      t.title = `Сила: радиус захвата ${Math.round(snapCap(t.dataset.sk))} пикс, приоритет ${fmtNum(snapW(t.dataset.sk), 2)}`;
       saveSnapK();
     }
     if (t.id === 'osRel') {

@@ -13,7 +13,22 @@
 import { S, ensureLayer, ovDraw, view, visible } from '../../core/document.js';
 import { areaPickDist, closedSegs } from '../../core/entity-geometry.js';
 import { C, ctx } from '../../core/env.js';
-import { P, add, cross, dist, dot, inPoly, mid, mul, nrm, polyArea, polyCentroid, sub } from '../../core/geom.js';
+import {
+  P,
+  add,
+  cross,
+  dist,
+  dot,
+  fmtNum,
+  inPoly,
+  mid,
+  mul,
+  nrm,
+  plural,
+  polyArea,
+  polyCentroid,
+  sub
+} from '../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { xInit } from '../../core/model-api.js';
@@ -853,7 +868,7 @@ XT.ufh = {
     return xGroups(e, [
       [
         'Тёплый пол',
-        `${A.toFixed(2)} м² · ${Math.round(q)} Вт/м²`,
+        `${fmtNum(A, 2)} м² · ${Math.round(q)} Вт/м²`,
         [
           ['Тип', 'kind', 's', Object.entries(UFHK).map(([k, v]) => [k, v.n])],
           ...(e.kind === 'water'
@@ -882,10 +897,10 @@ XT.ufh = {
       [
         'Расчёт',
         '',
-        cR('Площадь зоны', A.toFixed(2) + ' м²') +
+        cR('Площадь зоны', fmtNum(A, 2) + ' м²') +
           cR(
             e.kind === 'water' ? 'Длина трубы' : e.kind === 'cable' ? 'Длина кабеля' : 'Площадь мата / плёнки',
-            e.kind === 'water' || e.kind === 'cable' ? (R.L / 1000).toFixed(1) + ' м' : A.toFixed(2) + ' м²'
+            e.kind === 'water' || e.kind === 'cable' ? fmtNum(R.L / 1000, 1) + ' м' : fmtNum(A, 2) + ' м²'
           ) +
           (e.kind === 'water'
             ? cR('Петель (до 90 м)', String(R.loops))
@@ -961,7 +976,7 @@ function ufhChecks(e) {
   if (e.kind === 'water' && R.loops > 1)
     out.push([
       'info',
-      `Длина трубы ${(R.L / 1000).toFixed(0)} м — разбить на ${R.loops} петли по ≤ 90 м (одинаковой длины).`
+      `Длина трубы ${(R.L / 1000).toFixed(0)} м — разбить на ${R.loops} ${plural(R.loops, 'петлю', 'петли', 'петель')} по ≤ 90 м (одинаковой длины).`
     ]);
   // stationary furniture over the heating
   for (const f of S.ents)
