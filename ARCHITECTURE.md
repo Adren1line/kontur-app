@@ -1147,6 +1147,11 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.249 — MEP-режим без зависаний
+
+- mpf1: сборка по деталям (`asmBuild3`, `asmPartMeshes`, `meshGroup` с `key` / `matrix`, `geoRelease`), подпись этажа `lvSig3`, `lvShow3D`, `key3At` / `key3Q`, `uiHooks.tqHold`, `lazyApply` порциями по 40 мс, `entPortsMany`, память `mfClash`; бенч `tools/mep-perf.js`; тесты 1630, 1631.
+- Не проверено: 30 кадров/с анимации на видеокарте (тестовый браузер рисует программно).
+
 ## v59.248 — гребёнка 3P, 2D-схема щита
 
 - cb1: `models/src/electrical/din/comb-3p-bus` (head / mid / tail, tooth1–3), `tools/sc-comb3p.py`; `combPhases`, `comb3pD`, `comb3Spec`, `panelCombRuns`; тесты 1700, 1701; база знаний — размеры шины (EKF, КЭАЗ, ABB BS9).

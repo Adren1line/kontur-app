@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-Bi1ueFkwOjT2YadYMEmQZEoDyOZiq4RJ0vNcnxYHWsc=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-R6NodKjwj34L6PO4thEfLTKf8xi/CrBGDOpZ5NXKdSw=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14829,7 +14829,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.248</div>
+  <div class="kl-ver">v59.249</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21996,7 +21996,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.248';
+const APP_VER = '59.249';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -41599,6 +41599,8 @@ function lodApply(extra) {
   if (!V3.inited || !V3.objs) return;
   const cp = V3.cam.position;
   const F = lodFrame();
+  lazyEnd = performance.now() + LAZY_BUDGET;
+  lazyLeft = false;
   const roots = [...V3.objs.values()].map(o => o.obj);
   // the detailed replacements of the engineering view (walls by layers, frames, wires) are objects too
   if (extra && extra.children) roots.push(...extra.children);
@@ -41639,14 +41641,37 @@ function lodApply(extra) {
       }
     }
   }
+  lazyExtra = extra;
+  lazyMore();
 }
 /** Lazy near-only parts (ribs of a long conduit): built the first time the camera comes close to their piece. */
 const LAZY_NEAR = 3000;
+/** The time one lodApply may spend on building the lazy parts that came near, ms; the rest are built by the next calls (lazyMore). */
+const LAZY_BUDGET = 40;
+let lazyEnd = 0,
+  lazyLeft = false,
+  lazyT = 0,
+  lazyExtra = null;
+/** After a lodApply that left lazy parts unbuilt (the budget ran out): the next portion after a frame. */
+function lazyMore() {
+  if (!lazyLeft || lazyT) return;
+  lazyT = setTimeout(() => {
+    lazyT = 0;
+    lodApply(lazyExtra);
+    req3();
+  }, 16);
+}
 function lazyApply(gg, cp) {
   for (const m of gg.children) {
     const z = m.userData.lz;
     if (!z) continue;
     const near = Math.hypot(cp.x - z.c[0], cp.y - z.c[1], cp.z - z.c[2]) - z.r < LAZY_NEAR;
+    // a zoom into a kitchen or a bathroom brings hundreds of lazy parts near at once: they are built portion by portion, a frame between
+    if (near && !z.done && performance.now() > lazyEnd) {
+      lazyLeft = true;
+      m.visible = false;
+      continue;
+    }
     if (near && !z.done) {
       z.done = true;
       try {
@@ -41730,7 +41755,10 @@ function dedupGeometry(m) {
  */
 function geoRelease(geo) {
   const ud = geo.userData;
-  if (ud && ud.dk) {
+  if (ud && ud.kk) {
+    if (--ud.refs > 0) return;
+    if (KEYED.get(ud.kk) === geo) KEYED.delete(ud.kk);
+  } else if (ud && ud.dk) {
     if (--ud.refs > 0) return;
     const list = DEDUP.get(ud.dk);
     if (list) {
@@ -41765,18 +41793,84 @@ function xrayMat(rgb) {
     0.18
   );
 }
+/** Geometries shared by a key of the caller (meshGroup opts.key): key → geometry, use count in geometry.userData.refs, freed by geoRelease. */
+const KEYED = new Map();
+/**
+ * The geometry of key k: the one built before while a mesh still uses it (use count raised), else make() (count 1).
+ * @param {string} k the key (equal keys must mean equal content)
+ * @param {Function} make () => THREE.BufferGeometry
+ * @returns {object} THREE.BufferGeometry (give it back with geoRelease)
+ */
+function keyedGeometry(k, make) {
+  let geo = KEYED.get(k);
+  if (geo) {
+    geo.userData.refs++;
+    return geo;
+  }
+  geo = make();
+  geo.userData.kk = k;
+  geo.userData.refs = 1;
+  KEYED.set(k, geo);
+  return geo;
+}
+/**
+ * Number of the geometries shared by key and of their uses (the tests of the incremental 3D of the assemblies).
+ * @returns {{geos:number, uses:number}}
+ */
+function keyedStats() {
+  let uses = 0;
+  for (const g of KEYED.values()) uses += g.userData.refs;
+  return { geos: KEYED.size, uses };
+}
+/** A raw mesh moved by the column-major 4×4 matrix a (a rotation and a shift: the winding stays). */
+function rawMoved(m, a) {
+  const p = m.pos,
+    q = new Float32Array(p.length);
+  for (let i = 0; i < p.length; i += 3) {
+    const x = p[i],
+      y = p[i + 1],
+      z = p[i + 2];
+    q[i] = a[0] * x + a[4] * y + a[8] * z + a[12];
+    q[i + 1] = a[1] * x + a[5] * y + a[9] * z + a[13];
+    q[i + 2] = a[2] * x + a[6] * y + a[10] * z + a[14];
+  }
+  return { ...m, pos: q };
+}
+/**
+ * THREE group of raw meshes (MB().meshes()): one THREE.Mesh per raw mesh, the feature edges with opts.edges.
+ * opts.shared — a Map raw mesh → geometry of the caller (kept by it, never freed by disposeObj); opts.key(m, i) — a key of the content of
+ * raw mesh i: the geometry is shared with the meshes of the same key still in the scene (built once, freed with the last of them — the
+ * parts of an assembly that did not change are not built again); opts.matrix — the column-major 4×4 placement of the group (a rotation and
+ * a shift), for meshes built in local axes.
+ */
 function meshGroup(meshes, opts = {}) {
-  if (sceneState.raw) return rawGroup(meshes);
+  if (sceneState.raw) return rawGroup(opts.matrix ? meshes.map(m => rawMoved(m, opts.matrix)) : meshes);
   const g = new THREE.Group();
-  for (const m of meshes) {
+  if (opts.matrix) {
+    // a group without matrices (a stand-in of the library in a test): the meshes are moved themselves, nothing is shared
+    if (!g.matrix || !g.quaternion)
+      return meshGroup(
+        meshes.map(m => rawMoved(m, opts.matrix)),
+        { ...opts, matrix: null, key: null }
+      );
+    g.matrix.fromArray(opts.matrix);
+    g.matrix.decompose(g.position, g.quaternion, g.scale);
+  }
+  meshes.forEach((m, i) => {
+    const kk = opts.key ? opts.key(m, i) : null;
     let geo = opts.shared ? opts.shared.get(m) : null;
-    if (!geo && meshState.lite && !opts.shared && !m.uv && m.pos.length <= DEDUP_MAX) geo = dedupGeometry(m);
+    if (!geo && !kk && meshState.lite && !opts.shared && !m.uv && m.pos.length <= DEDUP_MAX) geo = dedupGeometry(m);
+    const make = () => {
+      const gm = new THREE.BufferGeometry();
+      gm.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
+      if (m.smooth) gm.setAttribute('normal', new THREE.BufferAttribute(smoothNormals(m.pos, m.crease || m.seam), 3));
+      else gm.computeVertexNormals();
+      if (m.uv) gm.setAttribute('uv', new THREE.BufferAttribute(m.uv, 2));
+      return gm;
+    };
+    if (!geo && kk) geo = keyedGeometry(kk, make);
     if (!geo) {
-      geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
-      if (m.smooth) geo.setAttribute('normal', new THREE.BufferAttribute(smoothNormals(m.pos, m.crease || m.seam), 3));
-      else geo.computeVertexNormals();
-      if (m.uv) geo.setAttribute('uv', new THREE.BufferAttribute(m.uv, 2));
+      geo = make();
       if (opts.shared) opts.shared.set(m, geo);
     }
     const mesh = new THREE.Mesh(geo, m.surf ? surfMat(m.color, m.op, m.surf, matFor) : matFor(m.color, m.op));
@@ -41802,9 +41896,14 @@ function meshGroup(meshes, opts = {}) {
     g.add(mesh);
     if (opts.edges && m.op >= 1 && m.pos.length < 9 * 20000) {
       let eg = (opts.shared && opts.shared.get('e' + m.pos.length + '_' + m.pos[0])) || null;
+      const makeE = () => {
+        const ge = new THREE.BufferGeometry();
+        ge.setAttribute('position', new THREE.BufferAttribute(featureEdges(m.pos, 28), 3));
+        return ge;
+      };
+      if (!eg && kk) eg = keyedGeometry(kk + '|e', makeE);
       if (!eg) {
-        eg = new THREE.BufferGeometry();
-        eg.setAttribute('position', new THREE.BufferAttribute(featureEdges(m.pos, 28), 3));
+        eg = makeE();
         if (opts.shared) opts.shared.set('e' + m.pos.length + '_' + m.pos[0], eg);
       }
       const l = new THREE.LineSegments(eg, edgeMat());
@@ -41820,7 +41919,7 @@ function meshGroup(meshes, opts = {}) {
       l.visible = V3.edges;
       g.add(l);
     }
-  }
+  });
   return g;
 }
 /**
@@ -43465,8 +43564,25 @@ function s3ProgEnd() {
 }
 /** Elements whose 3D model failed, by id → the cache key it failed with (so a broken element is not rebuilt every pass). */
 const s3Failed = new Map();
+/** The cache keys of the elements within one build (key3 of every element is read by every slice of a sliced pass): element → { at, k }. */
+const s3Keys = new WeakMap();
+/**
+ * key3 of an element, read once per build: the slices of one sliced pass (the same tok, the same docVer) take it from the cache; a new
+ * sync3D or a change of the document reads it again.
+ * @param {object} e the element
+ * @param {string} at the stamp of the build (tok and docVer)
+ * @returns {string|null}
+ */
+function key3At(e, at) {
+  const c = s3Keys.get(e);
+  if (c && c.at === at) return c.k;
+  const k = key3(e);
+  s3Keys.set(e, { at, k });
+  return k;
+}
 /** One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass). */
 function sync3DPass0(budget, tok, t0) {
+  const at = tok + '|' + documentState.docVer;
   const seen = new Set();
   let more = false,
     idx = -1,
@@ -43475,12 +43591,9 @@ function sync3DPass0(budget, tok, t0) {
     idx++;
     const L = layerOf(e);
     if (!L) continue;
-    const k0 = key3(e);
+    const k0 = key3At(e, at);
     if (k0 === null) continue;
-    const k =
-      e.type === 'wall' || e.type === 'inst' || e.type === 'slab'
-        ? k0
-        : k0 + '|q' + meshState.TQK + '|s' + skinsState.ver;
+    const k = key3Q(e, k0);
     seen.add(e.id);
     let o = V3.objs.get(e.id);
     if (!o || o.key !== k) {
@@ -43489,14 +43602,21 @@ function sync3DPass0(budget, tok, t0) {
         if (miss < 0) miss = idx;
         if (!o) continue;
       } else {
-        if (o) {
-          if (V3.tc.object === o.obj) V3.tc.detach();
-          V3.root.remove(o.obj);
-          disposeObj(o.obj);
-        }
+        // the old object goes after the new one is built: the geometries shared by key (the parts of an assembly that did not change)
+        // pass from the old object to the new one instead of being freed and built again
+        const old = o;
+        const drop = () => {
+          if (!old) return;
+          if (V3.tc.object === old.obj) V3.tc.detach();
+          V3.root.remove(old.obj);
+          disposeObj(old.obj);
+        };
         let obj = null;
         // one broken element is skipped with a warning: it must not stop the build of the rest (C9)
-        if (s3Failed.get(e.id) === k) continue;
+        if (s3Failed.get(e.id) === k) {
+          drop();
+          continue;
+        }
         const tb = performance.now();
         try {
           obj = build3(e);
@@ -43504,9 +43624,11 @@ function sync3DPass0(budget, tok, t0) {
         } catch (err) {
           s3Failed.set(e.id, k);
           console.warn('3D: element ' + e.id + ' (' + e.type + ') is skipped: ' + (err && err.message));
+          drop();
           V3.objs.delete(e.id);
           continue;
         }
+        drop();
         const bt = s3Stat.byType || (s3Stat.byType = {});
         bt[e.type] = (bt[e.type] || 0) + (performance.now() - tb);
         if (!obj) {
@@ -43783,6 +43905,20 @@ function devMeshes(e) {
   return devMeshesGeneric(e);
 }
 
+/**
+ * The key a built 3D object is kept under: key3 and, for the elements with curved surfaces or textures, the surface quality and the version of the
+ * skins (a change of either builds them again). k0 — key3(e) when already known.
+ * @param {object} e the element
+ * @param {string|null} [k0]
+ * @returns {string|null}
+ */
+function key3Q(e, k0) {
+  const k = k0 === undefined ? key3(e) : k0;
+  if (k === null) return null;
+  return e.type === 'wall' || e.type === 'inst' || e.type === 'slab'
+    ? k
+    : k + '|q' + meshState.TQK + '|s' + skinsState.ver;
+}
 /** Cache key of the 3D model of an element (null = no 3D). */
 function key3(e) {
   const k = key3Base(e);
@@ -49016,6 +49152,8 @@ defineTools({
 
 
 
+
+
 /* levels (этажи). The model of the current level lives in S.ents (all tools work as before);
    other levels are kept in S.x.lv.ents[id] and are swapped in on switch. 3D shows all levels stacked by elevation.
    level: {id, n, z: отметка ±0.000 этажа (чистый пол) в проекте, h: высота этажа (пол–пол), top: отметка верха плиты от ±0.000, slab: толщина плиты} */
@@ -49216,6 +49354,58 @@ function lvEntById(lvId, id) {
   const a = LV().ents[lvId];
   return a ? a.find(e => e.id === id) : null;
 }
+/**
+ * After V3.lvMode changed: the objects of the levels are shown or hidden by the mode without building anything. Returns false when a level has
+ * not been built yet (the caller then runs sync3D).
+ * @returns {boolean}
+ */
+function lvShow3D() {
+  if (!S.x.lv) return true;
+  const L = LV(),
+    cur = lvCur(),
+    on = lvShow3(cur);
+  for (const lv of L.list) {
+    if (lv.id === L.cur) continue;
+    const arr = L.ents[lv.id] || [];
+    if (!V3.lvBuilt || V3.lvBuilt[lv.id] !== levelsState.LVGEN + '|' + arr.length) return false;
+  }
+  for (const lv of L.list) {
+    const mine = lv.id === L.cur;
+    const show = mine ? on : lvShow3(lv);
+    for (const e of mine ? S.ents : L.ents[lv.id] || []) {
+      const o = V3.objs.get(e.id);
+      if (!o) continue;
+      if (mine) {
+        if (!show) o.obj.visible = false;
+        continue;
+      }
+      const Ly = layerOf(e);
+      o.obj.visible = !!(Ly && Ly.on) && show;
+    }
+  }
+  return true;
+}
+/** Model files of the library loaded since the start (the event «libmodel»): a level built before a file came is built again with it. */
+let lvLibLoads = 0;
+bus.on('libmodel', () => lvLibLoads++);
+/**
+ * The signature of another level for its 3D: two hashes and the length of the text of its elements, of the levels, the layers, the wall types, the
+ * surface quality and the count of the loaded model files. An undo or a redo gives the levels new arrays (LVGEN changes) but mostly the same
+ * content: the 3D of a level with the same signature stays.
+ * @param {object[]} arr the elements of the level
+ * @returns {string}
+ */
+function lvSig3(arr) {
+  const t = JSON.stringify([arr, LV().list, S.layers, S.wtypes, S.profiles, meshState.TQK, lvLibLoads]);
+  let h1 = 2166136261,
+    h2 = 5381;
+  for (let i = 0; i < t.length; i++) {
+    const c = t.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 16777619);
+    h2 = (Math.imul(h2, 33) + c) | 0;
+  }
+  return t.length + ':' + (h1 >>> 0).toString(36) + ':' + (h2 >>> 0).toString(36);
+}
 function sync3DLevels(seen) {
   if (!S.x.lv) return;
   const L = LV(),
@@ -49235,6 +49425,12 @@ function sync3DLevels(seen) {
     if (lv.id === L.cur) continue;
     const arr = L.ents[lv.id] || [];
     const stamp = levelsState.LVGEN + '|' + arr.length;
+    // the stamp changed (an undo, a redo, a change of the levels): the level is built again only when its content changed
+    let sig = null;
+    if (V3.lvBuilt[lv.id] !== stamp && V3.lvSig && V3.lvSig[lv.id]) {
+      sig = lvSig3(arr);
+      if (sig === V3.lvSig[lv.id]) V3.lvBuilt[lv.id] = stamp;
+    }
     if (V3.lvBuilt[lv.id] !== stamp) {
       for (const e of arr) {
         const o = V3.objs.get(e.id);
@@ -49262,6 +49458,7 @@ function sync3DLevels(seen) {
         }
       });
       V3.lvBuilt[lv.id] = stamp;
+      (V3.lvSig || (V3.lvSig = {}))[lv.id] = sig || lvSig3(arr);
     }
     for (const e of arr) {
       const o = V3.objs.get(e.id);
@@ -59455,8 +59652,10 @@ const portHooks = { ext: [], ent: [] };
  * The connection ports of one element with stable names: [{ id, k, n, s, d, p: {x, y}, z, dir, … }]. The ports come from the catalogue anchors of an
  * instance, from the providers `portHooks.ent`, then from `portHooks.ext` (the ports whose `inst` is the element). A port without a name of its own (`id`)
  * is named by its system and its number among the ports of that system: «k», «k2», «hvs».
+ * @param {object} e the element
+ * @param {Map<object, object[]>} [ext] the ports of `portHooks.ext` gathered by element (entPortsMany), instead of asking the hooks
  */
-function entPorts(e) {
+function entPorts(e, ext) {
   let ps = null;
   if (e.type === 'inst') ps = assetPortsOf(e);
   for (const f of portHooks.ent) {
@@ -59470,12 +59669,14 @@ function entPorts(e) {
   }
   if (!ps || !ps.length) {
     ps = [];
-    for (const f of portHooks.ext)
-      try {
-        ps.push(...f().filter(q => q.inst === e));
-      } catch (err) {
-        console.warn('portHooks', err);
-      }
+    if (ext instanceof Map) ps.push(...(ext.get(e) || []));
+    else
+      for (const f of portHooks.ext)
+        try {
+          ps.push(...f().filter(q => q.inst === e));
+        } catch (err) {
+          console.warn('portHooks', err);
+        }
   }
   const seen = new Map();
   return ps.map(q => {
@@ -59485,6 +59686,38 @@ function entPorts(e) {
     seen.set(base, n);
     return { ...q, id: n > 1 ? base + n : base };
   });
+}
+/**
+ * The ports of many elements at once (see entPorts): the ports the blocks bring through `portHooks.ext` are gathered once for all of them —
+ * entPorts of each element alone asks every hook for the ports of the whole project (the MEP mode reads the ports of every element of the level
+ * after each operation).
+ * @param {object[]} ents the elements
+ * @returns {Map<object, object[]>} element → its ports
+ */
+function entPortsMany(ents) {
+  const ext = new Map();
+  for (const f of portHooks.ext)
+    try {
+      for (const q of f()) {
+        if (!q.inst) continue;
+        const a = ext.get(q.inst);
+        if (a) a.push(q);
+        else ext.set(q.inst, [q]);
+      }
+    } catch (err) {
+      console.warn('portHooks', err);
+    }
+  const out = new Map();
+  for (const e of ents) {
+    let ps;
+    try {
+      ps = entPorts(e, ext);
+    } catch (err) {
+      ps = [];
+    }
+    out.set(e, ps);
+  }
+  return out;
 }
 /** The port named `name` of the element with the id entId (see entPorts), or null when the element or the port is gone. */
 function entPortAt(entId, name) {
@@ -70120,15 +70353,18 @@ function mfBoxes(e) {
 }
 /* The clash check builds the node's 3D (50–100 ms on a big node), and the project checks ask for it after every edit
    of anything. The node's geometry depends only on its own record, so the answer is kept per node and reused
-   until the record changes (any field: position, lines, outlets, fittings). */
-const mfClashMemo = new WeakMap();
+   until the record changes (any field: position, lines, outlets, fittings). The answer is kept by the text of the record, not by the object:
+   an undo or a redo gives every element a new object with the same record (MEP mode: the checks after each undo built every node again). */
+const mfClashMemo = new Map();
+const MF_CLASH_MEMO = 64;
 function mfClash(e) {
   mfCfg(e);
   const sig = JSON.stringify(e);
-  const m = mfClashMemo.get(e);
-  if (m && m.sig === sig) return m.out.slice();
+  const m = mfClashMemo.get(sig);
+  if (m) return m.slice();
   const out = e.cfg.v === 2 ? mpClash(e) : mfClash0(e);
-  mfClashMemo.set(e, { sig, out });
+  mfClashMemo.set(sig, out);
+  if (mfClashMemo.size > MF_CLASH_MEMO) mfClashMemo.delete(mfClashMemo.keys().next().value);
   return out.slice();
 }
 function mfClash0(e) {
@@ -84801,6 +85037,7 @@ function noteRun(name, inst) {
 
 
 
+
 /* 3D surface quality: auto by camera distance, or fixed */
 const TQ_LV = { fast: 1, high: 1.6, max: 2.4 };
 const TQ_N = { auto: 'авто', high: 'высокая', max: 'макс.', fast: 'быстро' };
@@ -84818,8 +85055,14 @@ function tqWant() {
   return d < 2200 ? 2.4 : d < 7500 ? 1.6 : 1;
 }
 let tqT = null;
+/**
+ * After the camera moved: in «авто» the quality follows the distance (a change rebuilds the curved parts of the whole level). A mode that keeps
+ * the quality while the user works close and far (uiHooks.tqHold() — the MEP mode: zooming to a fitting must not rebuild the house) defers it:
+ * the mode calls tqWatch again when it ends.
+ */
 function tqWatch() {
   clearTimeout(tqT);
+  if (uiHooks.tqHold && uiHooks.tqHold()) return;
   tqT = setTimeout(() => {
     const q = tqWant();
     if (q !== meshState.TQK) {
@@ -156726,14 +156969,8 @@ function mepmXPorts(e, Y) {
   if (!Y) return out;
   const used = new Set();
   for (const o of query('asm')) for (const x of o.ext || []) used.add(x.to.ent + ':' + x.to.port);
-  for (const o of S.ents) {
-    if (o === e || !visible(o)) continue;
-    let ps;
-    try {
-      ps = entPorts(o);
-    } catch (err) {
-      ps = [];
-    }
+  const all = entPortsMany(S.ents.filter(o => o !== e && visible(o)));
+  for (const [o, ps] of all) {
     for (const w of ps) {
       if ((w.s || w.k) !== Y.med) continue;
       out.push({
@@ -158073,7 +158310,9 @@ function mepmScope(v) {
   const lm = v === 'house' ? 'all' : 'cur';
   if (V3.lvMode !== lm) {
     V3.lvMode = lm;
-    sync3D(true);
+    // the levels are built: only shown or hidden (a forced build of the whole scene was a pause of seconds on a house)
+    if (!lvShow3D()) sync3D();
+    applySel3D();
   }
   applyClip();
   req3();
@@ -158147,13 +158386,15 @@ function mepmExit() {
   const sv = MEPM.saved || {};
   if (V3.lvMode !== sv.lvMode) {
     V3.lvMode = sv.lvMode;
-    sync3D(true);
+    if (!lvShow3D()) sync3D();
   }
   if (NV.on !== !!sv.nv) setNV(!!sv.nv);
   selSet(e ? [e.id] : []);
   applyClip();
   applySel3D();
   if (uiHooks.redraw) uiHooks.redraw();
+  // the quality the camera asks for now (held while the mode was on)
+  tqWatch();
   req3();
   bus.emit('mep:mode', { on: false });
   if (e) log(`MEP-режим закрыт: «${e.name}» — единая сборка (${e.parts.length} деталей)`);
@@ -158303,6 +158544,8 @@ uiHooks.v3Clip = () => {
       ]
     : [];
 };
+/** The quality of the curved surfaces stays while the mode is on (view3d/quality.js tqWatch): a zoom to a part must not rebuild the whole level. */
+uiHooks.tqHold = () => MEPM.on;
 /** The generators of the auto routes ask it: the reason they do not run while the mode is on. */
 uiHooks.mepOn = () =>
   MEPM.on
@@ -160206,12 +160449,14 @@ const ASM_SYS = new Map();
  *   plan?:(pt:object)=>object[], spec?:(pt:object)=>Array<{key:string,name:string,u:string,q:number}>,
  *   label?:(pt:object)=>string, ready?:(pt:object)=>any, stock?:(d:number)=>number[],
  *   pipeOf?:(d:number,len:number)=>({kind:string,prm:object,len:number}|null), joinOf?:(d:number)=>({kind:string,prm:object}|null),
- *   family?:(pt:object)=>Array<{kind:string,prm:object,n:string}>}} o
+ *   family?:(pt:object)=>Array<{kind:string,prm:object,n:string}>, local?:(pt:object)=>boolean}} o
  *   kit — the supplier of the kinds (ports, make, name …); build — the 3D of a part into the mesh builder; bodies — the bodies of a part for the
  *   intersection checks ({ a, b, r } capsules or { mn, mx } boxes, in the axes of the assembly); plan — the plan symbols of a part; spec — its specification
  *   rows; ready — the key of the readiness of the model files the part draws; stock — the stock lengths of the pipes of DN d, mm (longest first);
  *   pipeOf — the pipe part of DN d and of the stock length len; joinOf — the part that joins two plain pipe ends of DN d (a coupling);
- *   family — the parts a part may be replaced with.
+ *   family — the parts a part may be replaced with; local — true when the 3D of the part (build) depends only on its kind and prm in its own
+ *   axes p / r (the default without build: the library parts of asmLibBuild): such a part is built once per kind and placed, a change of the
+ *   assembly builds again only the parts that changed (XT.asm.build3).
  */
 function asmSystem(id, o) {
   ASM_SYS.set(id, { id, ...o });
@@ -176371,6 +176616,87 @@ function asmDo(e, fn) {
   changed();
   return r === undefined ? [] : r;
 }
+/** The raw meshes of the parts by the key of their content (asmPartMeshes): the last ASM_MESH_MAX kinds, the oldest goes first. */
+const ASM_MESH = new Map();
+const ASM_MESH_MAX = 400;
+/** The determinant of the axes r of a part (negative — a mirrored part). */
+const asmDet3 = r =>
+  r[0][0] * (r[1][1] * r[2][2] - r[1][2] * r[2][1]) -
+  r[0][1] * (r[1][0] * r[2][2] - r[1][2] * r[2][0]) +
+  r[0][2] * (r[1][0] * r[2][1] - r[1][1] * r[2][0]);
+/**
+ * The raw meshes of the part pt of the assembly of the system Y and the key of their content: a local part (Y.local, or every part without
+ * Y.build) is built in its own axes — at the origin, the axes r replaced by the unit ones (the third one turned over for a mirrored part, so the
+ * model keeps its winding), any other part in the axes of the assembly. Built once per key; the 3D of the next change of the assembly takes the
+ * meshes and their geometries (meshGroup opts.key) of the parts that did not change.
+ * @param {object} Y the system
+ * @param {object} pt the part
+ * @param {boolean} loc built in its own axes
+ * @returns {{key:string, meshes:object[]}}
+ */
+function asmPartMeshes(Y, pt, loc) {
+  const flip = loc && asmDet3(pt.r) < 0;
+  const q = loc
+    ? {
+        ...pt,
+        id: '',
+        p: [0, 0, 0],
+        r: [
+          [1, 0, 0],
+          [0, 1, 0],
+          [0, 0, flip ? -1 : 1]
+        ]
+      }
+    : { ...pt, id: '' };
+  const key = JSON.stringify([Y.id, q, Y.ready ? Y.ready(pt) : asmLibReady(pt), meshState.TQK, Y.col || null]);
+  let meshes = ASM_MESH.get(key);
+  if (meshes) {
+    ASM_MESH.delete(key);
+    ASM_MESH.set(key, meshes);
+    return { key, meshes };
+  }
+  const mb = MB();
+  const o = { ...(Y.col || {}), tag: '' };
+  if (Y.build) Y.build(q, mb, o);
+  else asmLibBuild(Y.kit, q, mb, o);
+  meshes = mb.meshes();
+  ASM_MESH.set(key, meshes);
+  if (ASM_MESH.size > ASM_MESH_MAX) ASM_MESH.delete(ASM_MESH.keys().next().value);
+  return { key, meshes };
+}
+/**
+ * The 3D of an assembly (XT.asm.build3): a group of the groups of its parts. Each part is the shared geometry of its kind (asmPartMeshes) placed
+ * by its axes and by the axes of the assembly, so a change of one part (a length, a turn, an insert) builds only that part: the rest take the
+ * geometries already in the scene.
+ * @param {object} e the assembly
+ * @returns {object|null} THREE group
+ */
+function asmBuild3(e) {
+  const Y = asmSysOf(e);
+  if (!Y) return null;
+  const c = Math.cos(e.rot || 0),
+    s = Math.sin(e.rot || 0),
+    W = asmW(e);
+  const g = meshGroup([]);
+  for (const pt of e.parts || []) {
+    const loc = Y.build ? !!(Y.local && Y.local(pt)) : true;
+    const { key, meshes } = asmPartMeshes(Y, pt, loc);
+    // the placement: the axes of the assembly (turned by rot about z, shifted to p, z) times the axes of the part (column-major 4×4)
+    let m;
+    if (loc) {
+      const f = asmDet3(pt.r) < 0 ? -1 : 1;
+      const col = (v, k) => [c * v[0] * k - s * v[1] * k, s * v[0] * k + c * v[1] * k, v[2] * k, 0];
+      m = [...col(pt.r[0], 1), ...col(pt.r[1], 1), ...col(pt.r[2], f), ...W.pt(pt.p), 1];
+    } else m = [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, e.p.x, e.p.y, e.z || 0, 1];
+    const pg = meshGroup(meshes, { edges: true, key: (x, i) => key + '#' + i, matrix: m });
+    const tag = `${Y.kit.name ? Y.kit.name(e, pt) : pt.k}@${pt.id}`;
+    if (pg.traverse) pg.traverse(x => x !== pg && (x.userData.part = tag));
+    else for (const x of pg.raw || []) x.tag = tag;
+    if (pg.isRaw) for (const x of pg.raw) g.raw.push(x);
+    else g.add(pg);
+  }
+  return g;
+}
 /** The map of the axes of an assembly to the level: { pt (point [x, y, z] → [X, Y, Z]), vec (direction), inv (a level point → the axes of the assembly) }. */
 function asmW(e) {
   const c = Math.cos(e.rot || 0),
@@ -176978,18 +177304,7 @@ XT.asm = {
     const Y = asmSysOf(e);
     return (e.parts || []).map(pt => (Y && Y.ready ? Y.ready(pt) : asmLibReady(pt)));
   },
-  build3(e) {
-    const Y = asmSysOf(e);
-    if (!Y) return null;
-    const W = asmW(e);
-    const mb = MB((x, y, z) => W.pt([x, y, z]));
-    for (const pt of e.parts || []) {
-      const o = { ...(Y.col || {}), tag: `${Y.kit.name ? Y.kit.name(e, pt) : pt.k}@${pt.id}` };
-      if (Y.build) Y.build(pt, mb, o);
-      else asmLibBuild(Y.kit, pt, mb, o);
-    }
-    return meshGroup(mb.meshes(), { edges: true });
-  },
+  build3: e => asmBuild3(e),
   /** The screen boxes of the captions of the pipes on the plan (the callouts of other types keep off them). */
   labelBox: e => asmCaptions(e).map(c => captionBoxRot(c.t, c.s, ASM_CAP_FONT, c.rot, 'center', 'bottom', c.dy)),
   /** IFC export: an assembly of pipes and fittings goes as a pipe segment (the parts are not exported one by one). */
@@ -278042,7 +278357,7 @@ const MEP_VIEW = {
   part: (c, id) => asmPart(c, id),
   ray: ev => mepmRay(ev),
   proj: p => mepmProjW(mepmW().pt(p)),
-  rect: () => V3.r.domElement.getBoundingClientRect(),
+  rect: () => mepmRect(),
   axisT: (ev, P0, d) => mepmAxisT(ev, P0, d),
   pick: ev => (mepmPickAt(ev) || {}).part || null,
   plane: ref => mepmPlane(ref),
@@ -278591,15 +278906,30 @@ function mepmW() {
   const e = mepmAsm();
   return e ? asmW(e) : { pt: q => q.slice(), vec: v => v.slice(), inv: w => w.slice() };
 }
+let rc0 = null,
+  rcT = -1e9;
+/**
+ * The rectangle of the 3D window on the page, read once per frame: the overlay projects hundreds of points per drawing, and a read of the
+ * layout after a change of the page (a panel, a hint) makes the browser lay it out again each time.
+ * @returns {{left:number, top:number, width:number, height:number}}
+ */
+function mepmRect() {
+  const t = performance.now();
+  if (!rc0 || t - rcT > 30) {
+    rc0 = V3.r.domElement.getBoundingClientRect();
+    rcT = t;
+  }
+  return rc0;
+}
 /** The screen image of a level point: { x, y (px from the corner of the 3D window), ok }. */
 function mepmProjW(pw) {
   const v = new THREE.Vector3(pw[0], pw[1], pw[2]).project(V3.cam);
-  const r = V3.r.domElement.getBoundingClientRect();
+  const r = mepmRect();
   return { x: ((v.x + 1) / 2) * r.width, y: ((1 - v.y) / 2) * r.height, ok: v.z > -1 && v.z < 1 };
 }
 /** The ray of the cursor in the level: { o, d }. */
 function mepmRayW(ev) {
-  const r = V3.r.domElement.getBoundingClientRect();
+  const r = mepmRect();
   const m = new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, (-(ev.clientY - r.top) / r.height) * 2 + 1);
   const rc = new THREE.Raycaster();
   rc.setFromCamera(m, V3.cam);
@@ -287597,6 +287927,8 @@ asmSystem(PKA_SYS, {
   ],
   /** The 3D of a part: a fastener — the clamp of the library with its rod, the rest — the library part. */
   build: (pt, mb, o) => (pkmIsClamp(pt) ? pkmClampBuild(pt, mb, o) : asmLibBuild(PKA_KIT, pt, mb, o)),
+  // the pipes and the fittings are models of the library in their own axes; a fastener reaches its wall in the axes of the assembly
+  local: pt => !pkmIsClamp(pt),
   axes: pt => pkmAxes(PKA_KIT, pt),
   bodies: pt => pkmAxes(PKA_KIT, pt).map(x => ({ a: x.a, b: x.b, r: x.d / 2 })),
   ready: pt => (pkmIsClamp(pt) ? pkmClampReady(pt) : asmLibReady(pt)),

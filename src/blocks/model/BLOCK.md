@@ -19,12 +19,12 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.ents` | building 95, electrical 88, plumbing 63, hvac 45, shell 25, views 23, samples 22, drafting 19, io 14, view3d 12, view2d 11, agent 9, assembly 7, commands 7, finishes 7, furniture 7, heating 4, spec 3, mep 2, routing 2, checks 1, network 1 | — |
-| `S.layers` | shell 17, views 9, drafting 7, io 3, samples 2 | — |
+| `S.ents` | building 96, electrical 88, plumbing 63, hvac 45, shell 25, views 23, samples 22, drafting 19, io 14, view3d 12, view2d 11, agent 9, assembly 7, commands 7, finishes 7, furniture 7, heating 4, spec 3, mep 2, routing 2, checks 1, network 1 | — |
+| `S.layers` | shell 17, views 9, drafting 7, io 3, samples 2, building 1 | — |
 | `S.cur` | shell 5, drafting 2 | — |
 | `S.sel` | shell 20, drafting 13, views 11, commands 9, view3d 7, view2d 6, building 5, electrical 3, io 2, mep 2, assembly 1 | — |
 | `S.nextId` | shell 1 | — |
-| `S.x.lv` | building 9, view3d 8, network 7, spec 4, assembly 3, hvac 2, electrical 1, view2d 1 | — |
+| `S.x.lv` | building 10, view3d 8, network 7, spec 4, assembly 3, hvac 2, electrical 1, view2d 1 | — |
 | `S.x.stages` | views 7, drafting 2 | — |
 | `S.x.vrot` | view2d 4 | — |
 | `S.x` | views 18, building 8, io 8, shell 5, spec 5, view2d 5, drafting 4, plumbing 4, assembly 2, mep 2, network 2, view3d 2, commands 1, electrical 1, hvac 1 | — |
@@ -84,7 +84,7 @@
 | `stageById` | `src/core/document.js` | views (3), drafting (2) |
 | `textStyle` | `src/core/document.js` | shell (2), views (2), drafting (1) |
 | `uid` | `src/core/document.js` | shell (2), electrical (1), io (1) |
-| `uiHooks` | `src/core/document.js` | shell (18), views (13), building (10), view3d (5), drafting (4), furniture (4), view2d (3), assembly (2), finishes (2), mep (2), spec (2), agent (1), checks (1), electrical (1), io (1), routing (1) |
+| `uiHooks` | `src/core/document.js` | shell (18), views (13), building (10), view3d (6), drafting (4), furniture (4), view2d (3), assembly (2), finishes (2), mep (2), spec (2), agent (1), checks (1), electrical (1), io (1), routing (1) |
 | `view` | `src/core/document.js` | building (16), views (8), electrical (7), hvac (7), finishes (6), drafting (5), furniture (5), plumbing (4), view2d (4), network (3), routing (3), shell (3), commands (2), io (2), assembly (1), heating (1) |
 | `visible` | `src/core/document.js` | electrical (16), plumbing (16), building (7), hvac (7), views (5), drafting (4), network (4), view3d (4), finishes (3), view2d (3), commands (2), io (2), mep (2), routing (2), shell (2), assembly (1), checks (1), furniture (1), heating (1), spec (1) |
 | `wsHide` | `src/core/document.js` | io (1), shell (1) |

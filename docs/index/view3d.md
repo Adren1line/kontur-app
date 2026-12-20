@@ -26,7 +26,7 @@ Static merge of small meshes for the main 3D view (lod2): many small objects of 
 | `batchBegin` | 357 | в | Starts the merged drawing for one frame: the chunks that are still as they were built are shown, their single meshes are put on a layer the… |
 | `batchItems` | 398 | — | The single meshes that are drawn by the merged copies now (a Set), for the tests |
 
-### src/blocks/view3d/build.js (1382 строк)
+### src/blocks/view3d/build.js (1419 строк)
 
 Builds three.js objects for entities and keeps the 3D scene in sync with the model
 
@@ -58,19 +58,21 @@ Builds three.js objects for entities and keeps the 3D scene in sync with the mod
 | `sync3DPass` | 872 | — |  |
 | `s3Prog` | 896 | — | Shows the share of the elements of the project passed by the sliced build (the plate appears only when the build lasts) |
 | `s3ProgEnd` | 901 | — | Ends the plate of the 3D build |
-| `sync3DPass0` | 908 | — | One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass) |
-| `applySel3D` | 1024 | э | Materials of the 3D objects by selection, dimmed layers and the on-screen visibility buttons: the selected ones in the selection material,… (views 3, drafting 1, mep 1, view2d 1) |
-| `setXray3` | 1094 | э | Switches the «Рентген» view of the furniture in the main 3D: the carcass, the fronts and the shelves translucent with thin edges, the hardw… (furniture 1, views 1) |
-| `hide3Pause` | 1101 | э | Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material (views 1) |
-| `hide3Resume` | 1111 | э | Ends hide3Pause: the on-screen visibility buttons act again (views 1) |
-| `sceneBox` | 1115 | — |  |
-| `fitShadow` | 1121 | — |  |
-| `camTo` | 1136 | э | (shell 2, io 1) |
-| `setView` | 1172 | э | (shell 3, commands 1, drafting 1, electrical 1, hvac 1, mep 1, network 1, spec 1, views 1) |
-| `devMeshes` | 1212 | — | 3D model of a device: socket/switch blocks, detailed light fittings, otherwise the generic symbol model |
-| `key3` | 1226 | э | Cache key of the 3D model of an element (null = no 3D) (building 1, view2d 1, views 1) |
-| `initBuild` | 1233 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
-| `afterChange(order 40)` | 1382 | — |  |
+| `key3At` | 916 | — | key3 of an element, read once per build: the slices of one sliced pass (the same tok, the same docVer) take it from the cache; a new sync3D… |
+| `sync3DPass0` | 924 | — | One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass) |
+| `applySel3D` | 1047 | э | Materials of the 3D objects by selection, dimmed layers and the on-screen visibility buttons: the selected ones in the selection material,… (views 3, drafting 1, mep 1, view2d 1) |
+| `setXray3` | 1117 | э | Switches the «Рентген» view of the furniture in the main 3D: the carcass, the fronts and the shelves translucent with thin edges, the hardw… (furniture 1, views 1) |
+| `hide3Pause` | 1124 | э | Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material (views 1) |
+| `hide3Resume` | 1134 | э | Ends hide3Pause: the on-screen visibility buttons act again (views 1) |
+| `sceneBox` | 1138 | — |  |
+| `fitShadow` | 1144 | — |  |
+| `camTo` | 1159 | э | (shell 2, io 1) |
+| `setView` | 1195 | э | (shell 3, commands 1, drafting 1, electrical 1, hvac 1, mep 1, network 1, spec 1, views 1) |
+| `devMeshes` | 1235 | — | 3D model of a device: socket/switch blocks, detailed light fittings, otherwise the generic symbol model |
+| `key3Q` | 1255 | — | The key a built 3D object is kept under: key3 and, for the elements with curved surfaces or textures, the surface quality and the version o… |
+| `key3` | 1263 | э | Cache key of the 3D model of an element (null = no 3D) (building 1, view2d 1, views 1) |
+| `initBuild` | 1270 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `afterChange(order 40)` | 1419 | — |  |
 
 ### src/blocks/view3d/cutaway.js (385 строк)
 
@@ -171,19 +173,19 @@ Drawing and placing in 3D: points from surfaces or the work plane
 | `gen3Click` | 343 | в |  |
 | `clearMarks3` | 360 | э | (commands 1) |
 
-### src/blocks/view3d/quality.js (61 строк)
+### src/blocks/view3d/quality.js (68 строк)
 
 3D surface quality: automatic by camera distance or fixed
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `tqWant` | 21 | в | The surface quality factor wanted now: fixed by the setting, or by the camera distance in «авто» |
-| `tqWatch` | 30 | в |  |
-| `tqLabel` | 40 | — |  |
-| `tqCycle` | 48 | в |  |
-| `initQuality` | 59 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `tqWant` | 22 | в | The surface quality factor wanted now: fixed by the setting, or by the camera distance in «авто» |
+| `tqWatch` | 36 | э | After the camera moved: in «авто» the quality follows the distance (a change rebuilds the curved parts of the whole level) (mep 1) |
+| `tqLabel` | 47 | — |  |
+| `tqCycle` | 55 | в |  |
+| `initQuality` | 66 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/view3d/scene.js (984 строк)
+### src/blocks/view3d/scene.js (1083 строк)
 
 three.js scene, materials, mesh groups, 3D view state
 
@@ -206,24 +208,28 @@ three.js scene, materials, mesh groups, 3D view state
 | `lodOk` | 304 | э | False for a near-only / far-only part hidden at the current distance (edges toggles keep it hidden) (furniture 1) |
 | `lodSphere` | 315 | — | World sphere {p, r} of a mesh cell of a group (cached; the objects are rebuilt when they move) |
 | `lodApply` | 334 | в | Shows the near or the far parts of every object by their size on the screen (LOD_PX, see above) |
-| `lazyApply` | 381 | — |  |
-| `lazyPart` | 406 | э | Adds a lazy part to a group from meshGroup: gen() returns the positions (smooth shading), c / r — the centre and the radius of the piece (electrical 1) |
-| `groupAddMesh` | 423 | э | Adds the result of meshGroup to a THREE group (building 2, electrical 1) |
-| `dedupGeometry` | 436 | — | A geometry for the positions of a mesh, shared with the earlier meshes of the same content (a phone: the sockets, spots and fittings of one… |
-| `geoRelease` | 467 | в | Gives a geometry back: a shared one is freed when the last mesh using it goes, a plain one at once |
-| `dedupStats` | 483 | э | Number of distinct shared geometries and the uses saved by sharing (for the diagnostics and the tests) (shell 1) |
-| `xrayMat` | 497 | в | The translucent material of the «Рентген» view for a mesh of colour rgb (0..1): a cold tint of its colour at 0.18, no depth write |
-| `meshGroup` | 504 | э | (building 16, electrical 8, furniture 6, hvac 6, finishes 5, network 2, plumbing 2, shell 2, assembly 1, commands 1, heating 1, mep 1, routing 1, views 1) |
-| `fitPixelRatio` | 567 | в | Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn with a lower ratio,… |
-| `v3NavHintOff` | 581 | — | Hides the hint of the navigation of the 3D window (#v3msg) once the user acted with the mouse there; a message of the 3D (an error) stays |
-| `init3D` | 585 | э | (views 4) |
-| `fitCamProj` | 810 | — | The projection of the 3D window: the aspect of the window and, in the view from a camera of the project (`V3.camView`), its lens — the fiel… |
-| `setCamView` | 879 | э | Switches the 3D window to the view from a camera of the project or back (null) (views 1) |
-| `camLocked` | 897 | в | Is the 3D window in the view from a camera that is locked («Зафиксировать камеру»): the gestures do not move the view |
-| `camNavDone` | 906 | — | The end of a gesture that moved the 3D window: in the view from a camera that is not locked, `V3.camView.onNav` (views/camera.js) writes th… |
-| `camShot` | 924 | э | A picture of the view from a camera exactly `w` × `h` px (PNG data URL): the drawing buffer is set to that size for one frame, the lens is… (views 1) |
-| `req3` | 963 | э | (mep 4, shell 3, views 3, commands 1, furniture 1) |
-| `cats3` | 978 | в |  |
+| `lazyMore` | 392 | — | After a lodApply that left lazy parts unbuilt (the budget ran out): the next portion after a frame |
+| `lazyApply` | 400 | — |  |
+| `lazyPart` | 431 | э | Adds a lazy part to a group from meshGroup: gen() returns the positions (smooth shading), c / r — the centre and the radius of the piece (electrical 1) |
+| `groupAddMesh` | 448 | э | Adds the result of meshGroup to a THREE group (building 2, electrical 1) |
+| `dedupGeometry` | 461 | — | A geometry for the positions of a mesh, shared with the earlier meshes of the same content (a phone: the sockets, spots and fittings of one… |
+| `geoRelease` | 492 | в | Gives a geometry back: a shared one is freed when the last mesh using it goes, a plain one at once |
+| `dedupStats` | 511 | э | Number of distinct shared geometries and the uses saved by sharing (for the diagnostics and the tests) (shell 1) |
+| `xrayMat` | 525 | в | The translucent material of the «Рентген» view for a mesh of colour rgb (0..1): a cold tint of its colour at 0.18, no depth write |
+| `keyedGeometry` | 540 | — | The geometry of key k: the one built before while a mesh still uses it (use count raised), else make() (count 1) |
+| `keyedStats` | 556 | — | Number of the geometries shared by key and of their uses (the tests of the incremental 3D of the assemblies) |
+| `rawMoved` | 562 | — | A raw mesh moved by the column-major 4×4 matrix a (a rotation and a shift: the winding stays) |
+| `meshGroup` | 582 | э | THREE group of raw meshes (MB().meshes()): one THREE.Mesh per raw mesh, the feature edges with opts.edges (building 16, electrical 8, furniture 6, hvac 6, finishes 5, network 2, plumbing 2, shell 2, assembly 1, commands 1, heating 1, mep 1, routing 1, views 1) |
+| `fitPixelRatio` | 666 | в | Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn with a lower ratio,… |
+| `v3NavHintOff` | 680 | — | Hides the hint of the navigation of the 3D window (#v3msg) once the user acted with the mouse there; a message of the 3D (an error) stays |
+| `init3D` | 684 | э | (views 4) |
+| `fitCamProj` | 909 | — | The projection of the 3D window: the aspect of the window and, in the view from a camera of the project (`V3.camView`), its lens — the fiel… |
+| `setCamView` | 978 | э | Switches the 3D window to the view from a camera of the project or back (null) (views 1) |
+| `camLocked` | 996 | в | Is the 3D window in the view from a camera that is locked («Зафиксировать камеру»): the gestures do not move the view |
+| `camNavDone` | 1005 | — | The end of a gesture that moved the 3D window: in the view from a camera that is not locked, `V3.camView.onNav` (views/camera.js) writes th… |
+| `camShot` | 1023 | э | A picture of the view from a camera exactly `w` × `h` px (PNG data URL): the drawing buffer is set to that size for one frame, the lens is… (views 1) |
+| `req3` | 1062 | э | (mep 4, shell 3, views 3, commands 1, furniture 1) |
+| `cats3` | 1077 | в |  |
 
 ### src/blocks/view3d/surface.js (283 строк)
 

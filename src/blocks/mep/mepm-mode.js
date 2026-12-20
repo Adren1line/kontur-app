@@ -17,11 +17,11 @@ import { selSet } from '../../core/model-api.js';
 import { query } from '../../core/query.js';
 import { NV, XT } from '../../core/xt.js';
 import { asmNew, asmSys, asmVariantOf, asmVariantSet } from '../assembly/index.js';
-import { byId, roomAt } from '../building/index.js';
+import { byId, lvShow3D, roomAt } from '../building/index.js';
 import { defineTools } from '../commands/index.js';
 import { entPorts } from '../routing/index.js';
 import { log } from '../uikit/index.js';
-import { V3, applyClip, applySel3D, req3, sceneState, setNV, setView, sync3D } from '../view3d/index.js';
+import { V3, applyClip, applySel3D, req3, sceneState, setNV, setView, sync3D, tqWatch } from '../view3d/index.js';
 import { MEPM, mepmAsm, mepmSys } from './mepm-core.js';
 import { MEPC, MEPED, mepmCmd, mepmPlanePick, mepmRefresh } from './mepm-ed.js';
 import { MEPACT, mepmPalToggle, mepmUIOff, mepmUIOn } from './mepm-ui.js';
@@ -99,7 +99,9 @@ export function mepmScope(v) {
   const lm = v === 'house' ? 'all' : 'cur';
   if (V3.lvMode !== lm) {
     V3.lvMode = lm;
-    sync3D(true);
+    // the levels are built: only shown or hidden (a forced build of the whole scene was a pause of seconds on a house)
+    if (!lvShow3D()) sync3D();
+    applySel3D();
   }
   applyClip();
   req3();
@@ -173,13 +175,15 @@ export function mepmExit() {
   const sv = MEPM.saved || {};
   if (V3.lvMode !== sv.lvMode) {
     V3.lvMode = sv.lvMode;
-    sync3D(true);
+    if (!lvShow3D()) sync3D();
   }
   if (NV.on !== !!sv.nv) setNV(!!sv.nv);
   selSet(e ? [e.id] : []);
   applyClip();
   applySel3D();
   if (uiHooks.redraw) uiHooks.redraw();
+  // the quality the camera asks for now (held while the mode was on)
+  tqWatch();
   req3();
   bus.emit('mep:mode', { on: false });
   if (e) log(`MEP-режим закрыт: «${e.name}» — единая сборка (${e.parts.length} деталей)`);
@@ -329,6 +333,8 @@ uiHooks.v3Clip = () => {
       ]
     : [];
 };
+/** The quality of the curved surfaces stays while the mode is on (view3d/quality.js tqWatch): a zoom to a part must not rebuild the whole level. */
+uiHooks.tqHold = () => MEPM.on;
 /** The generators of the auto routes ask it: the reason they do not run while the mode is on. */
 uiHooks.mepOn = () =>
   MEPM.on

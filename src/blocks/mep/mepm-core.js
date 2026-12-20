@@ -30,7 +30,7 @@ import {
   asmW
 } from '../assembly/index.js';
 import { byId } from '../building/index.js';
-import { entPorts } from '../routing/index.js';
+import { entPortsMany } from '../routing/index.js';
 
 /** The state of the MEP mode (not a part of the document). */
 export const MEPM = {
@@ -135,14 +135,8 @@ export function mepmXPorts(e, Y) {
   if (!Y) return out;
   const used = new Set();
   for (const o of query('asm')) for (const x of o.ext || []) used.add(x.to.ent + ':' + x.to.port);
-  for (const o of S.ents) {
-    if (o === e || !visible(o)) continue;
-    let ps;
-    try {
-      ps = entPorts(o);
-    } catch (err) {
-      ps = [];
-    }
+  const all = entPortsMany(S.ents.filter(o => o !== e && visible(o)));
+  for (const [o, ps] of all) {
     for (const w of ps) {
       if ((w.s || w.k) !== Y.med) continue;
       out.push({

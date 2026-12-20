@@ -3,6 +3,7 @@
  *
  * 3D surface quality: automatic by camera distance or fixed.
  */
+import { uiHooks } from '../../core/document.js';
 import { $ } from '../../core/env.js';
 import { meshState } from '../../core/mesh.js';
 import { saveUI, themeState } from '../../ui/theme.js';
@@ -27,8 +28,14 @@ export function tqWant() {
   return d < 2200 ? 2.4 : d < 7500 ? 1.6 : 1;
 }
 let tqT = null;
+/**
+ * After the camera moved: in «авто» the quality follows the distance (a change rebuilds the curved parts of the whole level). A mode that keeps
+ * the quality while the user works close and far (uiHooks.tqHold() — the MEP mode: zooming to a fitting must not rebuild the house) defers it:
+ * the mode calls tqWatch again when it ends.
+ */
 export function tqWatch() {
   clearTimeout(tqT);
+  if (uiHooks.tqHold && uiHooks.tqHold()) return;
   tqT = setTimeout(() => {
     const q = tqWant();
     if (q !== meshState.TQK) {

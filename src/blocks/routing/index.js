@@ -1,5 +1,5 @@
 // Публичный API блока routing; генерируется tools/imports.js — не править вручную.
-export { allInstPorts, drawInstPorts, entPortAt, entPorts, portHooks } from './asset-ports.js';
+export { allInstPorts, drawInstPorts, entPortAt, entPorts, entPortsMany, portHooks } from './asset-ports.js';
 export {
   ACL_STD,
   BREAKERS,

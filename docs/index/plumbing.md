@@ -85,7 +85,7 @@ What the simulation of the sewer of the MEP mode (blocks/mep/mepsim-core.js) ask
 | `pkSimFix` | 45 | — | The row of the table А.1 (СП 30.13330.2020) of the fixture f docked by its sewer port w: { row (the key of the row in the simulation), n (t… |
 | `PK_SIM` | 89 | в | The record of the simulation of the series: di(d) → mm or null, diSrc, fix(f, w) → the row of a fixture, mat — the material of the tables o… |
 
-### src/blocks/plumbing/asm-sewer.js (284 строк)
+### src/blocks/plumbing/asm-sewer.js (286 строк)
 
 The sewer of the series Poloplast POLO-KAL NG as a system of the core of an assembly (blocks/assembly): the supplier of the parts for a manual assembly
 
@@ -95,7 +95,7 @@ The sewer of the series Poloplast POLO-KAL NG as a system of the core of an asse
 | `pkaRecs` | 58 | — | The records of the series that are parts of an assembly (those with ports; the clamps and the plates have none) |
 | `pkaStock` | 60 | — | The stock lengths of the pipes PKEM of DN d that the library has, longest first |
 | `pkaReducer` | 66 | — | The transition part that brings a plain end of DN `spig` into a socket of DN `sock`: a reducer of the series (PKR / PKRK) — its plain end `… |
-| `migrate.step(order 57)` | 281 | — | a project of an older version: its sewer risers (fixtures riserK) become the riser assemblies of the series (asm-riser.js) |
+| `migrate.step(order 57)` | 283 | — | a project of an older version: its sewer risers (fixtures riserK) become the riser assemblies of the series (asm-riser.js) |
 
 ### src/blocks/plumbing/asm-water-mep.js (653 строк)
 
@@ -664,7 +664,7 @@ TECE manufacturer models of the collector node (types mfcab, mfgrp, mfspl, mfend
 | `mfEndLen` | 233 | в | Length of a euro-cone end model (the nut mouth → the pipe side), mm; 21.55 without a record |
 | `mfPutMod` | 242 | в | A TECE model that has its own ports (a collector pair of bars, a ball valve, the air vent): the model is placed by the frame of the part —… |
 
-### src/blocks/plumbing/manifold.js (2363 строк)
+### src/blocks/plumbing/manifold.js (2366 строк)
 
 Manifold node constructor (water / heating / underfloor): components, layout, ports, checks
 
@@ -733,14 +733,14 @@ Manifold node constructor (water / heating / underfloor): components, layout, po
 | `mfPlan` | 1981 | — |  |
 | `mfPipeLen` | 2003 | в |  |
 | `mfBoxes` | 2015 | в |  |
-| `mfClash` | 2037 | в |  |
-| `mfClash0` | 2046 | — |  |
-| `mfItems` | 2104 | в | bill of materials |
-| `mfNodes` | 2231 | в |  |
-| `mfChain` | 2234 | — |  |
-| `mfSvg` | 2243 | э | (views 1) |
-| `mfSchemeTab` | 2304 | в | Draws the scheme mode of the «Коллектор» tab into `el` |
-| `initManifold` | 2325 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `mfClash` | 2039 | в |  |
+| `mfClash0` | 2049 | — |  |
+| `mfItems` | 2107 | в | bill of materials |
+| `mfNodes` | 2234 | в |  |
+| `mfChain` | 2237 | — |  |
+| `mfSvg` | 2246 | э | (views 1) |
+| `mfSchemeTab` | 2307 | в | Draws the scheme mode of the «Коллектор» tab into `el` |
+| `initManifold` | 2328 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
 ### src/blocks/plumbing/mixers-models.js (75 строк)
 

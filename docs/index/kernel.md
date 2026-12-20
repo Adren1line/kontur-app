@@ -8,7 +8,7 @@ bus — the event bus of the kernel: blocks announce what happened (emit) and ot
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `bus` | 15 | э | Event bus of the kernel (mep 2, plumbing 2, assembly 1, catalog 1, electrical 1, furniture 1, model 1, routing 1) |
+| `bus` | 15 | э | Event bus of the kernel (mep 2, plumbing 2, assembly 1, building 1, catalog 1, electrical 1, furniture 1, model 1, routing 1) |
 
 ### src/core/env.js (45 строк)
 

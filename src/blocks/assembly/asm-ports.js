@@ -88,12 +88,14 @@ const ASM_SYS = new Map();
  *   plan?:(pt:object)=>object[], spec?:(pt:object)=>Array<{key:string,name:string,u:string,q:number}>,
  *   label?:(pt:object)=>string, ready?:(pt:object)=>any, stock?:(d:number)=>number[],
  *   pipeOf?:(d:number,len:number)=>({kind:string,prm:object,len:number}|null), joinOf?:(d:number)=>({kind:string,prm:object}|null),
- *   family?:(pt:object)=>Array<{kind:string,prm:object,n:string}>}} o
+ *   family?:(pt:object)=>Array<{kind:string,prm:object,n:string}>, local?:(pt:object)=>boolean}} o
  *   kit — the supplier of the kinds (ports, make, name …); build — the 3D of a part into the mesh builder; bodies — the bodies of a part for the
  *   intersection checks ({ a, b, r } capsules or { mn, mx } boxes, in the axes of the assembly); plan — the plan symbols of a part; spec — its specification
  *   rows; ready — the key of the readiness of the model files the part draws; stock — the stock lengths of the pipes of DN d, mm (longest first);
  *   pipeOf — the pipe part of DN d and of the stock length len; joinOf — the part that joins two plain pipe ends of DN d (a coupling);
- *   family — the parts a part may be replaced with.
+ *   family — the parts a part may be replaced with; local — true when the 3D of the part (build) depends only on its kind and prm in its own
+ *   axes p / r (the default without build: the library parts of asmLibBuild): such a part is built once per kind and placed, a change of the
+ *   assembly builds again only the parts that changed (XT.asm.build3).
  */
 export function asmSystem(id, o) {
   ASM_SYS.set(id, { id, ...o });

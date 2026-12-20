@@ -335,6 +335,8 @@ export function lodApply(extra) {
   if (!V3.inited || !V3.objs) return;
   const cp = V3.cam.position;
   const F = lodFrame();
+  lazyEnd = performance.now() + LAZY_BUDGET;
+  lazyLeft = false;
   const roots = [...V3.objs.values()].map(o => o.obj);
   // the detailed replacements of the engineering view (walls by layers, frames, wires) are objects too
   if (extra && extra.children) roots.push(...extra.children);
@@ -375,14 +377,37 @@ export function lodApply(extra) {
       }
     }
   }
+  lazyExtra = extra;
+  lazyMore();
 }
 /** Lazy near-only parts (ribs of a long conduit): built the first time the camera comes close to their piece. */
 const LAZY_NEAR = 3000;
+/** The time one lodApply may spend on building the lazy parts that came near, ms; the rest are built by the next calls (lazyMore). */
+const LAZY_BUDGET = 40;
+let lazyEnd = 0,
+  lazyLeft = false,
+  lazyT = 0,
+  lazyExtra = null;
+/** After a lodApply that left lazy parts unbuilt (the budget ran out): the next portion after a frame. */
+function lazyMore() {
+  if (!lazyLeft || lazyT) return;
+  lazyT = setTimeout(() => {
+    lazyT = 0;
+    lodApply(lazyExtra);
+    req3();
+  }, 16);
+}
 function lazyApply(gg, cp) {
   for (const m of gg.children) {
     const z = m.userData.lz;
     if (!z) continue;
     const near = Math.hypot(cp.x - z.c[0], cp.y - z.c[1], cp.z - z.c[2]) - z.r < LAZY_NEAR;
+    // a zoom into a kitchen or a bathroom brings hundreds of lazy parts near at once: they are built portion by portion, a frame between
+    if (near && !z.done && performance.now() > lazyEnd) {
+      lazyLeft = true;
+      m.visible = false;
+      continue;
+    }
     if (near && !z.done) {
       z.done = true;
       try {
@@ -466,7 +491,10 @@ function dedupGeometry(m) {
  */
 export function geoRelease(geo) {
   const ud = geo.userData;
-  if (ud && ud.dk) {
+  if (ud && ud.kk) {
+    if (--ud.refs > 0) return;
+    if (KEYED.get(ud.kk) === geo) KEYED.delete(ud.kk);
+  } else if (ud && ud.dk) {
     if (--ud.refs > 0) return;
     const list = DEDUP.get(ud.dk);
     if (list) {
@@ -501,18 +529,84 @@ export function xrayMat(rgb) {
     0.18
   );
 }
+/** Geometries shared by a key of the caller (meshGroup opts.key): key → geometry, use count in geometry.userData.refs, freed by geoRelease. */
+const KEYED = new Map();
+/**
+ * The geometry of key k: the one built before while a mesh still uses it (use count raised), else make() (count 1).
+ * @param {string} k the key (equal keys must mean equal content)
+ * @param {Function} make () => THREE.BufferGeometry
+ * @returns {object} THREE.BufferGeometry (give it back with geoRelease)
+ */
+function keyedGeometry(k, make) {
+  let geo = KEYED.get(k);
+  if (geo) {
+    geo.userData.refs++;
+    return geo;
+  }
+  geo = make();
+  geo.userData.kk = k;
+  geo.userData.refs = 1;
+  KEYED.set(k, geo);
+  return geo;
+}
+/**
+ * Number of the geometries shared by key and of their uses (the tests of the incremental 3D of the assemblies).
+ * @returns {{geos:number, uses:number}}
+ */
+function keyedStats() {
+  let uses = 0;
+  for (const g of KEYED.values()) uses += g.userData.refs;
+  return { geos: KEYED.size, uses };
+}
+/** A raw mesh moved by the column-major 4×4 matrix a (a rotation and a shift: the winding stays). */
+function rawMoved(m, a) {
+  const p = m.pos,
+    q = new Float32Array(p.length);
+  for (let i = 0; i < p.length; i += 3) {
+    const x = p[i],
+      y = p[i + 1],
+      z = p[i + 2];
+    q[i] = a[0] * x + a[4] * y + a[8] * z + a[12];
+    q[i + 1] = a[1] * x + a[5] * y + a[9] * z + a[13];
+    q[i + 2] = a[2] * x + a[6] * y + a[10] * z + a[14];
+  }
+  return { ...m, pos: q };
+}
+/**
+ * THREE group of raw meshes (MB().meshes()): one THREE.Mesh per raw mesh, the feature edges with opts.edges.
+ * opts.shared — a Map raw mesh → geometry of the caller (kept by it, never freed by disposeObj); opts.key(m, i) — a key of the content of
+ * raw mesh i: the geometry is shared with the meshes of the same key still in the scene (built once, freed with the last of them — the
+ * parts of an assembly that did not change are not built again); opts.matrix — the column-major 4×4 placement of the group (a rotation and
+ * a shift), for meshes built in local axes.
+ */
 export function meshGroup(meshes, opts = {}) {
-  if (sceneState.raw) return rawGroup(meshes);
+  if (sceneState.raw) return rawGroup(opts.matrix ? meshes.map(m => rawMoved(m, opts.matrix)) : meshes);
   const g = new THREE.Group();
-  for (const m of meshes) {
+  if (opts.matrix) {
+    // a group without matrices (a stand-in of the library in a test): the meshes are moved themselves, nothing is shared
+    if (!g.matrix || !g.quaternion)
+      return meshGroup(
+        meshes.map(m => rawMoved(m, opts.matrix)),
+        { ...opts, matrix: null, key: null }
+      );
+    g.matrix.fromArray(opts.matrix);
+    g.matrix.decompose(g.position, g.quaternion, g.scale);
+  }
+  meshes.forEach((m, i) => {
+    const kk = opts.key ? opts.key(m, i) : null;
     let geo = opts.shared ? opts.shared.get(m) : null;
-    if (!geo && meshState.lite && !opts.shared && !m.uv && m.pos.length <= DEDUP_MAX) geo = dedupGeometry(m);
+    if (!geo && !kk && meshState.lite && !opts.shared && !m.uv && m.pos.length <= DEDUP_MAX) geo = dedupGeometry(m);
+    const make = () => {
+      const gm = new THREE.BufferGeometry();
+      gm.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
+      if (m.smooth) gm.setAttribute('normal', new THREE.BufferAttribute(smoothNormals(m.pos, m.crease || m.seam), 3));
+      else gm.computeVertexNormals();
+      if (m.uv) gm.setAttribute('uv', new THREE.BufferAttribute(m.uv, 2));
+      return gm;
+    };
+    if (!geo && kk) geo = keyedGeometry(kk, make);
     if (!geo) {
-      geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
-      if (m.smooth) geo.setAttribute('normal', new THREE.BufferAttribute(smoothNormals(m.pos, m.crease || m.seam), 3));
-      else geo.computeVertexNormals();
-      if (m.uv) geo.setAttribute('uv', new THREE.BufferAttribute(m.uv, 2));
+      geo = make();
       if (opts.shared) opts.shared.set(m, geo);
     }
     const mesh = new THREE.Mesh(geo, m.surf ? surfMat(m.color, m.op, m.surf, matFor) : matFor(m.color, m.op));
@@ -538,9 +632,14 @@ export function meshGroup(meshes, opts = {}) {
     g.add(mesh);
     if (opts.edges && m.op >= 1 && m.pos.length < 9 * 20000) {
       let eg = (opts.shared && opts.shared.get('e' + m.pos.length + '_' + m.pos[0])) || null;
+      const makeE = () => {
+        const ge = new THREE.BufferGeometry();
+        ge.setAttribute('position', new THREE.BufferAttribute(featureEdges(m.pos, 28), 3));
+        return ge;
+      };
+      if (!eg && kk) eg = keyedGeometry(kk + '|e', makeE);
       if (!eg) {
-        eg = new THREE.BufferGeometry();
-        eg.setAttribute('position', new THREE.BufferAttribute(featureEdges(m.pos, 28), 3));
+        eg = makeE();
         if (opts.shared) opts.shared.set('e' + m.pos.length + '_' + m.pos[0], eg);
       }
       const l = new THREE.LineSegments(eg, edgeMat());
@@ -556,7 +655,7 @@ export function meshGroup(meshes, opts = {}) {
       l.visible = V3.edges;
       g.add(l);
     }
-  }
+  });
   return g;
 }
 /**

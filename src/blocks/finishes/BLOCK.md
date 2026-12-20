@@ -19,7 +19,7 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.profiles` | shell 7, building 3 | — |
+| `S.profiles` | shell 7, building 4 | — |
 | `S.x.brush` | — | — |
 
 Типы объектов (`owns.types`); в колонке — другие блоки, проверяющие литерал типа (`X.type === '…'`, `switch`, `includes`), и число проверок:

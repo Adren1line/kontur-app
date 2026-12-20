@@ -99,7 +99,7 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 1 / 4 | ок |
+| geometry | 0 | 1 / 5 | ок |
 | kernel | 0 | 2 / 4 | ок |
 | model | 1 | 2 / 18 | ок |
 | catalog | 2 | 1 / 4 | ок |
@@ -127,12 +127,12 @@
 | `src/blocks/assembly/asm-ed.js` | 600 | The editor of an assembly without drawing: the logic of the interaction that the constructor of the collector node had (plumbing/manifold-ed.js) — the command… |
 | `src/blocks/assembly/asm-lib.js` | 229 | The kit of the parts that come from the library of models (blocks/catalog, model.json) — the common supplier of the kinds for the systems whose parts are manuf… |
 | `src/blocks/assembly/asm-ops.js` | 527 | The operations of the core of an assembly that the collector constructor did not have: the chain (insert and go on from the free port of the new part), the bra… |
-| `src/blocks/assembly/asm-ports.js` | 105 | The port of an assembly part, the registry of the joint rules and the registry of the systems |
-| `src/blocks/assembly/asm-type.js` | 776 | The element type «asm» — an assembly: parts and the links between their ports inside one element of the level (the format of a collector node of version 2): {… |
+| `src/blocks/assembly/asm-ports.js` | 107 | The port of an assembly part, the registry of the joint rules and the registry of the systems |
+| `src/blocks/assembly/asm-type.js` | 846 | The element type «asm» — an assembly: parts and the links between their ports inside one element of the level (the format of a collector node of version 2): {… |
 | `src/blocks/assembly/asm-variants.js` | 117 | The variants «auto / manual» of a system (decision of the owner, 2026-12-18): the project keeps both the auto route of a system (the elements a generator lays:… |
 | `src/blocks/assembly/index.js` | 59 | Публичный API блока assembly; генерируется tools/imports.js — не править вручную |
 
-Итого: 8 модулей, 2817 строк.
+Итого: 8 модулей, 2889 строк.
 <!-- auto:end -->
 
 ## Назначение

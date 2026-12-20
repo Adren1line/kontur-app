@@ -54,8 +54,10 @@ export const portHooks = { ext: [], ent: [] };
  * The connection ports of one element with stable names: [{ id, k, n, s, d, p: {x, y}, z, dir, … }]. The ports come from the catalogue anchors of an
  * instance, from the providers `portHooks.ent`, then from `portHooks.ext` (the ports whose `inst` is the element). A port without a name of its own (`id`)
  * is named by its system and its number among the ports of that system: «k», «k2», «hvs».
+ * @param {object} e the element
+ * @param {Map<object, object[]>} [ext] the ports of `portHooks.ext` gathered by element (entPortsMany), instead of asking the hooks
  */
-export function entPorts(e) {
+export function entPorts(e, ext) {
   let ps = null;
   if (e.type === 'inst') ps = assetPortsOf(e);
   for (const f of portHooks.ent) {
@@ -69,12 +71,14 @@ export function entPorts(e) {
   }
   if (!ps || !ps.length) {
     ps = [];
-    for (const f of portHooks.ext)
-      try {
-        ps.push(...f().filter(q => q.inst === e));
-      } catch (err) {
-        console.warn('portHooks', err);
-      }
+    if (ext instanceof Map) ps.push(...(ext.get(e) || []));
+    else
+      for (const f of portHooks.ext)
+        try {
+          ps.push(...f().filter(q => q.inst === e));
+        } catch (err) {
+          console.warn('portHooks', err);
+        }
   }
   const seen = new Map();
   return ps.map(q => {
@@ -84,6 +88,38 @@ export function entPorts(e) {
     seen.set(base, n);
     return { ...q, id: n > 1 ? base + n : base };
   });
+}
+/**
+ * The ports of many elements at once (see entPorts): the ports the blocks bring through `portHooks.ext` are gathered once for all of them —
+ * entPorts of each element alone asks every hook for the ports of the whole project (the MEP mode reads the ports of every element of the level
+ * after each operation).
+ * @param {object[]} ents the elements
+ * @returns {Map<object, object[]>} element → its ports
+ */
+export function entPortsMany(ents) {
+  const ext = new Map();
+  for (const f of portHooks.ext)
+    try {
+      for (const q of f()) {
+        if (!q.inst) continue;
+        const a = ext.get(q.inst);
+        if (a) a.push(q);
+        else ext.set(q.inst, [q]);
+      }
+    } catch (err) {
+      console.warn('portHooks', err);
+    }
+  const out = new Map();
+  for (const e of ents) {
+    let ps;
+    try {
+      ps = entPorts(e, ext);
+    } catch (err) {
+      ps = [];
+    }
+    out.set(e, ps);
+  }
+  return out;
 }
 /** The port named `name` of the element with the id entId (see entPorts), or null when the element or the port is gone. */
 export function entPortAt(entId, name) {

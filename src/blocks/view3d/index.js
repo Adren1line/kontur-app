@@ -45,7 +45,7 @@ export { glCreate, glRatio, glRegister, glRelease, glStats, glSweep, glTouch } f
 export { hoverFxSet } from './hover-fx.js';
 export { applyClip, isNetEnt, netShown, networkViewState, setNV, xHatch, xRenderOverlay } from './network-view.js';
 export { W3, clear3pick, clearMarks3 } from './placing.js';
-export { initQuality } from './quality.js';
+export { initQuality, tqWatch } from './quality.js';
 export {
   V3,
   camShot,

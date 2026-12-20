@@ -4,7 +4,7 @@
 
 | Команда | Псевдонимы | id | Название | Палитра: раздел → группа → «подпись» | Конструктор | Объявление | Блок | Регистрация |
 |---|---|---|---|---|---|---|---|---|
-| `3D` | 3d, 3д | v3d |  | — | `setView()` | src/blocks/view3d/build.js:1172 | view3d | src/blocks/commands/commands.js:2006 |
+| `3D` | 3d, 3д | v3d |  | — | `setView()` | src/blocks/view3d/build.js:1195 | view3d | src/blocks/commands/commands.js:2006 |
 | `3D-КУБ` | vbox, куб, 3dкуб | vbox | 3D-вид в кубе сечения + составные части объекта | Виды → 3D и инженерные → «3D-куб» | `mkVbox` | src/blocks/views/view3-entities.js:187 | views | src/blocks/views/view3-entities.js:358 |
 | `AR` | ar, ар, дополненная | ar | Дополненная реальность: модель поверх камеры телефона | — | `arStart()` | src/blocks/views/ar/ar.js:394 | views | src/blocks/views/ar/ar.js:1736 |
 | `AR-ТОЧКИ` | arpt, арточки | arpt | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру | Виды → Объект (AR) → «AR-точки» | `mkArPts` | src/blocks/views/ar/ar.js:108 | views | src/blocks/views/ar/ar.js:1731 |
@@ -66,7 +66,7 @@
 | `МАССИВ` | array, мас, массив | array | Массив: прямоугольный, круговой, по траектории | Черчение → Изменение → «Массив» | `mkArray()` | src/blocks/drafting/modify.js:436 | drafting | src/blocks/drafting/modify.js:1186 |
 | `МАСШТАБ` | sc, scale, масш, масштаб | scale | Масштаб | Черчение → Изменение → «Масштаб» | `mkScale` | src/blocks/drafting/modify-commands.js:166 | drafting | src/blocks/drafting/modify-commands.js:489 |
 | `МЕБЕЛЬ` | casework, мебель, шкафкупе, гардероб | casework | Корпусная мебель по стенам (генератор) | Интерьер → Мебель → «Мебель по стенам» | `mkCasework` | src/blocks/furniture/casework.js:2821 | furniture | src/blocks/furniture/casework.js:2902 |
-| `МЕП` | mep, мэп, инженерка, сборка | mep |  | — | `mepmExit()` | src/blocks/mep/mepm-mode.js:162 | mep | src/blocks/mep/mepm-mode.js:449 |
+| `МЕП` | mep, мэп, инженерка, сборка | mep |  | — | `mepmExit()` | src/blocks/mep/mepm-mode.js:164 | mep | src/blocks/mep/mepm-mode.js:455 |
 | `МН-УГОЛ` | pol, polygon, мн, мнугол, многоугольник | polygon | Многоугольник | — | `mkPolygon` | src/blocks/drafting/draw-commands.js:22 | drafting | src/blocks/drafting/draw-commands.js:540 |
 | `МОДУЛЬ ТРЕКА` | tmod, модуль, трекмодуль | tmod | Модуль трека | Электрика → Свет → «Модуль» | `mkTMod` | src/blocks/electrical/tracks.js:803 | electrical | src/blocks/electrical/tracks.js:1048 |
 | `МОЛДИНГ` | molding, молдинг, молдинги, рамки, буазери | molding | Молдинги на стене: рамки, поясок — профиль выдавливается по раскладке | Интерьер → Отделка → «Молдинги» | `mkMolding` | src/blocks/finishes/moldings.js:884 | finishes | src/blocks/finishes/moldings.js:958 |
@@ -94,7 +94,7 @@
 | `ПЕРЕХОДКРУГ` | переходкруг, прямоугольникккругу, rectround | rrc | Переход прямоугольник–круг | Климат → Прямоугольные детали → «Пер. круг» | `mkHvu()` | src/blocks/hvac/air-units.js:2290 | hvac | src/blocks/hvac/rect-parts.js:20 |
 | `ПЕРЕХОДНИК` | переходник, редуктор, reducer | reducer | Переход диаметров | Климат → Детали → «Переход» | `mkHvu()` | src/blocks/hvac/air-units.js:2290 | hvac | src/blocks/hvac/air-units.js:2752 |
 | `ПЕРЕХОДПРЯМ` | переходпрямоугольный, переходпрям, rectreducer | rred | Переход прямоугольный | Климат → Прямоугольные детали → «Пер. прям.» | `mkHvu()` | src/blocks/hvac/air-units.js:2290 | hvac | src/blocks/hvac/rect-parts.js:14 |
-| `ПЛАН` | plan, план | vplan |  | — | `setView()` | src/blocks/view3d/build.js:1172 | view3d | src/blocks/commands/commands.js:2014 |
+| `ПЛАН` | plan, план | vplan |  | — | `setView()` | src/blocks/view3d/build.js:1195 | view3d | src/blocks/commands/commands.js:2014 |
 | `ПЛИНИЯ` | pl, pline, пл, плиния, полилиния | pline | Полилиния: отрезки, дуги, скругление | Черчение → Рисование → «Полилиния» | `mkPline` | src/blocks/drafting/polyline.js:166 | drafting | src/blocks/commands/commands.js:1953 |
 | `ПЛИТАПОТОЛКА` | ceilslab, плитапотолка, плита потолка, перекрытие сверху, потолочная плита | ceilslab | Плита потолка над этажом | Архитектура → Этажи и плиты → «Плита потолка» | `mkSlab()` | src/blocks/commands/commands.js:1802 | commands | src/blocks/commands/commands.js:1993 |
 | `ПЛОЩАДЬ` | aa, area, площадь, пл2 | area |  | — | `mkArea` | src/blocks/drafting/inquiry-commands.js:36 | drafting | src/blocks/drafting/inquiry-commands.js:112 |
@@ -152,14 +152,14 @@
 | `СОЕДИНИТЬСТОЯКИ` | ventlink, соединитьстояки, связьэтажей, стояксвязь | ventlink | Связь вентиляционных стояков соседних этажей | Климат → Вентиляция → «Связь этажей» | `mkVentLink` | src/blocks/hvac/vent-links.js:471 | hvac | src/blocks/hvac/vent-links.js:548 |
 | `СОПРЯЖЕНИЕ` | f, fillet, сопр, сопряжение, скругл | fillet | Сопряжение (скругление) | Черчение → Изменение → «Сопряжение» | `mkFillet()` | src/blocks/drafting/modify.js:779 | drafting | src/blocks/drafting/modify.js:1201 |
 | `СОСТЫКОВАТЬ` | joinwalls, состыковать, стыковка, соединить стены | joinwalls | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) | Архитектура → Стены и проёмы → «Стыковка» | `joinWallsCmd()` | src/blocks/building/walls/wall-autojoin.js:127 | building | src/blocks/building/walls/wall-autojoin.js:138 |
-| `СПЕЦИФИКАЦИЯ` | spec, спец, спецификация | vspec |  | — | `setView()` | src/blocks/view3d/build.js:1172 | view3d | src/blocks/commands/commands.js:2022 |
+| `СПЕЦИФИКАЦИЯ` | spec, спец, спецификация | vspec |  | — | `setView()` | src/blocks/view3d/build.js:1195 | view3d | src/blocks/commands/commands.js:2022 |
 | `СПЛАЙН` | spl, spline, спл, сплайн | spline | Сплайн | — | `mkSpline` | src/blocks/drafting/draw-commands.js:256 | drafting | src/blocks/drafting/draw-commands.js:552 |
 | `СТАДИЯ` | stage, стадия | stage | Новая стадия черчения: своя видимость, размеры и тексты | — | `stageAdd()` | src/blocks/drafting/stages.js:126 | drafting | src/blocks/drafting/stages.js:472 |
 | `СТЕНА` | wa, wall, ст, стена | wall | Стена | Архитектура → Стены и проёмы → «Стена» | `mkWall` | src/blocks/commands/commands.js:518 | commands | src/blocks/commands/commands.js:1988 |
 | `СТЕРЕТЬ` | e, erase, сотри, стереть | erase | Стереть | — | `mkErase` | src/blocks/commands/commands.js:440 | commands | src/blocks/commands/commands.js:1962 |
 | `СТИРАЛКА` | washer, стиралка, стиральная | washer | Стиральная и сушильная машины (в т. ч. колонна), подвод ХВС или ХВС + ГВС | Сантехника → Оборудование → «Стиралка» | `mkFix()` | src/blocks/commands/element-commands.js:1160 | plumbing | src/blocks/plumbing/appliances.js:1108 |
 | `СТОЙКА` | стойка, барная, бар, bar | barcounter | Барная стойка | Интерьер → Мебель → «Бар» | `mkIsland()` | src/blocks/furniture/kitchen-island.js:1728 | furniture | src/blocks/furniture/kitchen-island.js:1823 |
-| `СТОЯК` | riser, стояк, стояккан, стоякканализации, riserk | mepriser | Стояк канализации POLO-KAL NG через этажи: тройники, ревизии, отверстия, связи этажей | Сантехника → Стояки и ввод → «Стояк канализ.» | `mepmRiserStart()` | src/blocks/mep/mepm-mode.js:474 | mep | src/blocks/mep/mepm-mode.js:460 |
+| `СТОЯК` | riser, стояк, стояккан, стоякканализации, riserk | mepriser | Стояк канализации POLO-KAL NG через этажи: тройники, ревизии, отверстия, связи этажей | Сантехника → Стояки и ввод → «Стояк канализ.» | `mepmRiserStart()` | src/blocks/mep/mepm-mode.js:480 | mep | src/blocks/mep/mepm-mode.js:466 |
 | `СТОЯКВОДЫ` | riserw, стояквод, стояквв, стоякводы | riserw | Стояки ХВС/ГВС с узлами ввода | Сантехника → Стояки и ввод → «Стояк воды» | `mkFix()` | src/blocks/commands/element-commands.js:1160 | plumbing | src/blocks/plumbing/risers.js:626 |
 | `СУШИТЕЛЬ` | towel, сушитель, полотенцесушитель | towel | Полотенцесушитель водяной или электрический | Сантехника → Чистовая → «Сушитель» | `mkFix()` | src/blocks/commands/element-commands.js:1160 | plumbing | src/blocks/plumbing/appliances.js:1118 |
 | `СУШКАБ` | drycab, сушкаб, сушильныйшкаф | drycab | Сушильный шкаф для одежды: слив конденсата, питание | Сантехника → Оборудование → «Сушкаб» | `mkFix()` | src/blocks/commands/element-commands.js:1160 | plumbing | src/blocks/plumbing/appliances.js:1113 |
@@ -192,6 +192,6 @@
 | `ЩИТСБОР` | щитсбор, panelb | panel | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов | — | `openMEP()` | src/ui/mep-dialog.js:88 | shell | src/ui/mep-dialog.js:376 |
 | `ЭЛЕКТРОВЫВОД` | eout, вывод, электровывод | eout | Электровывод 230 / 24 / 48 В | Электрика → Устройства → «Вывод» | `mkDevice()` | src/blocks/commands/commands.js:1001 | electrical | src/blocks/electrical/power-supplies.js:553 |
 | `ЭЛЛИПС` | el, ellipse, эл, эллипс | ellipse | Эллипс | — | `mkEllipse` | src/blocks/drafting/draw-commands.js:95 | drafting | src/blocks/drafting/draw-commands.js:546 |
-| `ЭТАЖИ` | level, lv, этаж, этажи | level | Этажи: отметки, добавить, переключить | Архитектура → Этажи и плиты → «Этажи» | `openLevels()` | src/blocks/building/slabs/levels.js:393 | building | src/blocks/building/slabs/levels.js:486 |
+| `ЭТАЖИ` | level, lv, этаж, этажи | level | Этажи: отметки, добавить, переключить | Архитектура → Этажи и плиты → «Этажи» | `openLevels()` | src/blocks/building/slabs/levels.js:454 | building | src/blocks/building/slabs/levels.js:547 |
 
 Кнопки палитры без своей команды (11): `cctv`, `inquiry`, `lvpanel`, `mesh`, `netsw`, `nvr`, `ont`, `repeater`, `router`, `sheetdraw`, `wap`.

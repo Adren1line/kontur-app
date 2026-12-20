@@ -2032,15 +2032,18 @@ export function mfBoxes(e) {
 }
 /* The clash check builds the node's 3D (50–100 ms on a big node), and the project checks ask for it after every edit
    of anything. The node's geometry depends only on its own record, so the answer is kept per node and reused
-   until the record changes (any field: position, lines, outlets, fittings). */
-const mfClashMemo = new WeakMap();
+   until the record changes (any field: position, lines, outlets, fittings). The answer is kept by the text of the record, not by the object:
+   an undo or a redo gives every element a new object with the same record (MEP mode: the checks after each undo built every node again). */
+const mfClashMemo = new Map();
+const MF_CLASH_MEMO = 64;
 export function mfClash(e) {
   mfCfg(e);
   const sig = JSON.stringify(e);
-  const m = mfClashMemo.get(e);
-  if (m && m.sig === sig) return m.out.slice();
+  const m = mfClashMemo.get(sig);
+  if (m) return m.slice();
   const out = e.cfg.v === 2 ? mpClash(e) : mfClash0(e);
-  mfClashMemo.set(e, { sig, out });
+  mfClashMemo.set(sig, out);
+  if (mfClashMemo.size > MF_CLASH_MEMO) mfClashMemo.delete(mfClashMemo.keys().next().value);
   return out.slice();
 }
 function mfClash0(e) {

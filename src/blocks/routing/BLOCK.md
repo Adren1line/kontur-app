@@ -23,14 +23,15 @@ floor-outlets.js: напольные выходы — электрические
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/routing/index.js` (57 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 57) используются только внутри блока.
+Точка входа блока — `src/blocks/routing/index.js` (58 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 58) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
 | `allInstPorts` | `src/blocks/routing/asset-ports.js` | plumbing (1) |
 | `drawInstPorts` | `src/blocks/routing/asset-ports.js` | view2d (1) |
 | `entPortAt` | `src/blocks/routing/asset-ports.js` | assembly (1), plumbing (1) |
-| `entPorts` | `src/blocks/routing/asset-ports.js` | mep (2), assembly (1), shell (1) |
+| `entPorts` | `src/blocks/routing/asset-ports.js` | assembly (1), mep (1), shell (1) |
+| `entPortsMany` | `src/blocks/routing/asset-ports.js` | mep (1) |
 | `portHooks` | `src/blocks/routing/asset-ports.js` | assembly (1), heating (1), hvac (1), plumbing (1) |
 | `ACL_STD` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `BREAKERS` | `src/blocks/routing/engineering-data.js` | shell (1) |
@@ -126,14 +127,14 @@ floor-outlets.js: напольные выходы — электрические
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/routing/asset-ports.js` | 126 | Connection anchors of catalogue elements made in the converter (modelling: water, drain, heating, gas, power, low-current, ventilation, condensate) |
+| `src/blocks/routing/asset-ports.js` | 162 | Connection anchors of catalogue elements made in the converter (modelling: water, drain, heating, gas, power, low-current, ventilation, condensate) |
 | `src/blocks/routing/engineering-data.js` | 316 | Engineering reference data: cables, breakers, laying methods, device kinds, groups, ventilation systems and ducts |
 | `src/blocks/routing/floor-outlets.js` | 598 | Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes for 2…4 posts with any inserts (230 V sockets, RJ45, USB, TV, HDMI), pop-up so… |
 | `src/blocks/routing/flow-path.js` | 434 | «Путь и направление» сети: по выделенной трубе или проводу находит всю связную линию (трасса) и ориентирует её по топологии от источника к потребителям (или на… |
 | `src/blocks/routing/index.js` | 58 | Публичный API блока routing; генерируется tools/imports.js — не править вручную |
 | `src/blocks/routing/panel-designations.js` | 103 | Position designations of the panel apparatus (ГОСТ 2.710, through numbering over the panel): one source for the single-line diagram and the list of the apparat… |
 
-Итого: 6 модулей, 1635 строк.
+Итого: 6 модулей, 1671 строк.
 <!-- auto:end -->
 
 ## Инварианты

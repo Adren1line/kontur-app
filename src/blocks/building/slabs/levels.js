@@ -3,10 +3,12 @@
  *
  * Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog.
  */
+import { bus } from '../../../core/bus.js';
 import { S, documentState, ensureLayer, layerOf } from '../../../core/document.js';
 import { $, C, cin, ctx } from '../../../core/env.js';
 import { P, fmt, plural } from '../../../core/geom.js';
 import { afterRestore, changed, pushUndo } from '../../../core/history.js';
+import { meshState } from '../../../core/mesh.js';
 import { entsPush, entsSet, newId, selAssign, selClear, selSet } from '../../../core/model-api.js';
 import { saveUI, themeState } from '../../../ui/theme.js';
 import { hideMenus, placePop } from '../../../ui/toolbar.js';
@@ -219,6 +221,58 @@ export function lvEntById(lvId, id) {
   const a = LV().ents[lvId];
   return a ? a.find(e => e.id === id) : null;
 }
+/**
+ * After V3.lvMode changed: the objects of the levels are shown or hidden by the mode without building anything. Returns false when a level has
+ * not been built yet (the caller then runs sync3D).
+ * @returns {boolean}
+ */
+export function lvShow3D() {
+  if (!S.x.lv) return true;
+  const L = LV(),
+    cur = lvCur(),
+    on = lvShow3(cur);
+  for (const lv of L.list) {
+    if (lv.id === L.cur) continue;
+    const arr = L.ents[lv.id] || [];
+    if (!V3.lvBuilt || V3.lvBuilt[lv.id] !== levelsState.LVGEN + '|' + arr.length) return false;
+  }
+  for (const lv of L.list) {
+    const mine = lv.id === L.cur;
+    const show = mine ? on : lvShow3(lv);
+    for (const e of mine ? S.ents : L.ents[lv.id] || []) {
+      const o = V3.objs.get(e.id);
+      if (!o) continue;
+      if (mine) {
+        if (!show) o.obj.visible = false;
+        continue;
+      }
+      const Ly = layerOf(e);
+      o.obj.visible = !!(Ly && Ly.on) && show;
+    }
+  }
+  return true;
+}
+/** Model files of the library loaded since the start (the event «libmodel»): a level built before a file came is built again with it. */
+let lvLibLoads = 0;
+bus.on('libmodel', () => lvLibLoads++);
+/**
+ * The signature of another level for its 3D: two hashes and the length of the text of its elements, of the levels, the layers, the wall types, the
+ * surface quality and the count of the loaded model files. An undo or a redo gives the levels new arrays (LVGEN changes) but mostly the same
+ * content: the 3D of a level with the same signature stays.
+ * @param {object[]} arr the elements of the level
+ * @returns {string}
+ */
+function lvSig3(arr) {
+  const t = JSON.stringify([arr, LV().list, S.layers, S.wtypes, S.profiles, meshState.TQK, lvLibLoads]);
+  let h1 = 2166136261,
+    h2 = 5381;
+  for (let i = 0; i < t.length; i++) {
+    const c = t.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 16777619);
+    h2 = (Math.imul(h2, 33) + c) | 0;
+  }
+  return t.length + ':' + (h1 >>> 0).toString(36) + ':' + (h2 >>> 0).toString(36);
+}
 export function sync3DLevels(seen) {
   if (!S.x.lv) return;
   const L = LV(),
@@ -238,6 +292,12 @@ export function sync3DLevels(seen) {
     if (lv.id === L.cur) continue;
     const arr = L.ents[lv.id] || [];
     const stamp = levelsState.LVGEN + '|' + arr.length;
+    // the stamp changed (an undo, a redo, a change of the levels): the level is built again only when its content changed
+    let sig = null;
+    if (V3.lvBuilt[lv.id] !== stamp && V3.lvSig && V3.lvSig[lv.id]) {
+      sig = lvSig3(arr);
+      if (sig === V3.lvSig[lv.id]) V3.lvBuilt[lv.id] = stamp;
+    }
     if (V3.lvBuilt[lv.id] !== stamp) {
       for (const e of arr) {
         const o = V3.objs.get(e.id);
@@ -265,6 +325,7 @@ export function sync3DLevels(seen) {
         }
       });
       V3.lvBuilt[lv.id] = stamp;
+      (V3.lvSig || (V3.lvSig = {}))[lv.id] = sig || lvSig3(arr);
     }
     for (const e of arr) {
       const o = V3.objs.get(e.id);

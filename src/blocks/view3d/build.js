@@ -904,8 +904,25 @@ function s3ProgEnd() {
 }
 /** Elements whose 3D model failed, by id → the cache key it failed with (so a broken element is not rebuilt every pass). */
 const s3Failed = new Map();
+/** The cache keys of the elements within one build (key3 of every element is read by every slice of a sliced pass): element → { at, k }. */
+const s3Keys = new WeakMap();
+/**
+ * key3 of an element, read once per build: the slices of one sliced pass (the same tok, the same docVer) take it from the cache; a new
+ * sync3D or a change of the document reads it again.
+ * @param {object} e the element
+ * @param {string} at the stamp of the build (tok and docVer)
+ * @returns {string|null}
+ */
+function key3At(e, at) {
+  const c = s3Keys.get(e);
+  if (c && c.at === at) return c.k;
+  const k = key3(e);
+  s3Keys.set(e, { at, k });
+  return k;
+}
 /** One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass). */
 function sync3DPass0(budget, tok, t0) {
+  const at = tok + '|' + documentState.docVer;
   const seen = new Set();
   let more = false,
     idx = -1,
@@ -914,12 +931,9 @@ function sync3DPass0(budget, tok, t0) {
     idx++;
     const L = layerOf(e);
     if (!L) continue;
-    const k0 = key3(e);
+    const k0 = key3At(e, at);
     if (k0 === null) continue;
-    const k =
-      e.type === 'wall' || e.type === 'inst' || e.type === 'slab'
-        ? k0
-        : k0 + '|q' + meshState.TQK + '|s' + skinsState.ver;
+    const k = key3Q(e, k0);
     seen.add(e.id);
     let o = V3.objs.get(e.id);
     if (!o || o.key !== k) {
@@ -928,14 +942,21 @@ function sync3DPass0(budget, tok, t0) {
         if (miss < 0) miss = idx;
         if (!o) continue;
       } else {
-        if (o) {
-          if (V3.tc.object === o.obj) V3.tc.detach();
-          V3.root.remove(o.obj);
-          disposeObj(o.obj);
-        }
+        // the old object goes after the new one is built: the geometries shared by key (the parts of an assembly that did not change)
+        // pass from the old object to the new one instead of being freed and built again
+        const old = o;
+        const drop = () => {
+          if (!old) return;
+          if (V3.tc.object === old.obj) V3.tc.detach();
+          V3.root.remove(old.obj);
+          disposeObj(old.obj);
+        };
         let obj = null;
         // one broken element is skipped with a warning: it must not stop the build of the rest (C9)
-        if (s3Failed.get(e.id) === k) continue;
+        if (s3Failed.get(e.id) === k) {
+          drop();
+          continue;
+        }
         const tb = performance.now();
         try {
           obj = build3(e);
@@ -943,9 +964,11 @@ function sync3DPass0(budget, tok, t0) {
         } catch (err) {
           s3Failed.set(e.id, k);
           console.warn('3D: element ' + e.id + ' (' + e.type + ') is skipped: ' + (err && err.message));
+          drop();
           V3.objs.delete(e.id);
           continue;
         }
+        drop();
         const bt = s3Stat.byType || (s3Stat.byType = {});
         bt[e.type] = (bt[e.type] || 0) + (performance.now() - tb);
         if (!obj) {
@@ -1222,6 +1245,20 @@ function devMeshes(e) {
   return devMeshesGeneric(e);
 }
 
+/**
+ * The key a built 3D object is kept under: key3 and, for the elements with curved surfaces or textures, the surface quality and the version of the
+ * skins (a change of either builds them again). k0 — key3(e) when already known.
+ * @param {object} e the element
+ * @param {string|null} [k0]
+ * @returns {string|null}
+ */
+function key3Q(e, k0) {
+  const k = k0 === undefined ? key3(e) : k0;
+  if (k === null) return null;
+  return e.type === 'wall' || e.type === 'inst' || e.type === 'slab'
+    ? k
+    : k + '|q' + meshState.TQK + '|s' + skinsState.ver;
+}
 /** Cache key of the 3D model of an element (null = no 3D). */
 export function key3(e) {
   const k = key3Base(e);

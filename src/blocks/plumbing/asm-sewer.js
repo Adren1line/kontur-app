@@ -145,6 +145,8 @@ asmSystem(PKA_SYS, {
   ],
   /** The 3D of a part: a fastener — the clamp of the library with its rod, the rest — the library part. */
   build: (pt, mb, o) => (pkmIsClamp(pt) ? pkmClampBuild(pt, mb, o) : asmLibBuild(PKA_KIT, pt, mb, o)),
+  // the pipes and the fittings are models of the library in their own axes; a fastener reaches its wall in the axes of the assembly
+  local: pt => !pkmIsClamp(pt),
   axes: pt => pkmAxes(PKA_KIT, pt),
   bodies: pt => pkmAxes(PKA_KIT, pt).map(x => ({ a: x.a, b: x.b, r: x.d / 2 })),
   ready: pt => (pkmIsClamp(pt) ? pkmClampReady(pt) : asmLibReady(pt)),

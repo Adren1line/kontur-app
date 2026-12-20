@@ -114,7 +114,7 @@ The operations of the core of an assembly that the collector constructor did not
 | `asmSwap` | 435 | э | The replacement of a part within its family: the part id becomes the part repl ({ kind, prm }: an elbow 45° instead of 30°, a tee of anothe… (mep 1, shell 1) |
 | `asmSwap0` | 439 | — | The work of asmSwap (the configuration may be left half-changed when it fails: asmSwap restores it) |
 
-### src/blocks/assembly/asm-ports.js (105 строк)
+### src/blocks/assembly/asm-ports.js (107 строк)
 
 The port of an assembly part, the registry of the joint rules and the registry of the systems
 
@@ -124,11 +124,11 @@ The port of an assembly part, the registry of the joint rules and the registry o
 | `asmJoint` | 53 | э | Registers a rule of the joint of the port kinds a and b (conn of asmPort; the order of the pair does not matter; the same pair of the same… (plumbing 3) |
 | `asmJointOf` | 64 | э | The verdict of the joint of two ports: { st: 'ok' \| 'via' \| 'bad' \| 'free', why, via, seat, rule } (plumbing 3, mep 2, shell 1) |
 | `asmJoints` | 79 | э | The registered joint rules as [{ a, b, n }] (for the help and the tests) (shell 1) |
-| `asmSystem` | 98 | э | Registers a system of assembly parts (the same id replaces the earlier record) (plumbing 3) |
-| `asmSys` | 103 | э | The record of a system by id (or null) (mep 5, plumbing 1, shell 1) |
-| `asmSystems` | 105 | э | The ids of the registered systems, in the order of registration (mep 1, shell 1) |
+| `asmSystem` | 100 | э | Registers a system of assembly parts (the same id replaces the earlier record) (plumbing 3) |
+| `asmSys` | 105 | э | The record of a system by id (or null) (mep 5, plumbing 1, shell 1) |
+| `asmSystems` | 107 | э | The ids of the registered systems, in the order of registration (mep 1, shell 1) |
 
-### src/blocks/assembly/asm-type.js (776 строк)
+### src/blocks/assembly/asm-type.js (846 строк)
 
 The element type «asm» — an assembly: parts and the links between their ports inside one element of the level (the format of a collector node of version 2): {…
 
@@ -141,31 +141,34 @@ The element type «asm» — an assembly: parts and the links between their port
 | `asmNew` | 50 | э | A new assembly of the system sysId (not yet in the document): o: { name, p, z, rot, layer } (mep 1, plumbing 1, shell 1) |
 | `asmAdd` | 67 | э | Puts a new assembly of the system into the document (one undo step) and returns it; o as in asmNew, o.fill(e) fills its parts before it is… (mep 2, shell 1) |
 | `asmDo` | 74 | э | One undo step over an assembly: pushUndo(), the change fn(e) of its parts and links, changed() (mep 1, shell 1) |
-| `asmW` | 81 | э | The map of the axes of an assembly to the level: { pt (point [x, y, z] → [X, Y, Z]), vec (direction), inv (a level point → the axes of the… (mep 4, plumbing 2, shell 1) |
-| `asmAxes` | 96 | — | The axes of the parts of an assembly in the level: [{ part, a, b, d, sock }] (see asmLibAxes; a system may give its own by `axes`) |
-| `asmPortsW` | 107 | э | The ports of an assembly in the level: [{ part, id, p: [x, y, z], d, tip, free, port (the common record, asmPort) }] (mep 2, plumbing 1, shell 1) |
-| `asmExtPorts` | 127 | — | The free ports of an assembly as connection points of the pipe command and of other assemblies (the format of portHooks: { k, n, s, d, p, z… |
-| `asmDockGap` | 154 | — | How far the port w of another element ({ p: {x, y}, z }) is from the port q of an assembly, mm: the distance to the segment from the seat o… |
-| `asmPtGap` | 161 | — | The distance from the point c to the segment [a, b], mm |
-| `asmDockOf` | 171 | — | The docking record of the port ref { part, port } of an assembly, or undefined |
-| `asmDock` | 176 | э | Docks the free port ref { part, port } of an assembly with the port portName of the element entId (a fixture, a riser, another assembly): t… (shell 1) |
-| `asmUndock` | 185 | э | Removes the docking of the port ref; returns true when there was one (mep 1, shell 1) |
-| `asmDockNear` | 194 | э | Docks the free port ref with the nearest port of another element within tol mm of it (asmDockGap; the ports of fixtures, risers, radiators,… (plumbing 2, mep 1, shell 1) |
-| `asmDocks` | 214 | э | The state of the dockings of an assembly: [{ x (the record), port (the port of the other element or null), gap (mm between the two ports) }] (mep 3, shell 1) |
-| `asmLevelPeer` | 230 | — | The port of the assembly of another level the record x of e is docked with through the slab, in the coordinates of the level of e: { p: {x,… |
-| `asmSlabHole` | 243 | — | The holes the assembly e makes itself in the slabs: every vertical piece of a pipe that leaves the room of its level `lv` — goes under the… |
-| `asmBodies` | 282 | э | The bodies of an assembly for the intersection checks, in the level: capsules { a, b, r, part } — the axis of every pipe and of every arm o… (mep 1, shell 1) |
-| `asmSegGap` | 305 | — | The smallest distance between two segments [a1, b1] and [a2, b2] in 3D |
-| `asmBodyHit` | 340 | — | How deep two bodies (capsules { a, b, r } or boxes { mn, mx }) go into each other, mm (≤ 0 — they do not meet) |
-| `asmClash` | 358 | э | The intersections of the parts of an assembly between themselves: two parts whose bodies go into each other by more than 3 mm (shell 1) |
-| `asmClashOthers` | 397 | — | The intersections of an assembly with the other elements that give their bodies (the hook `bodies` of the type): [{ e (the other element),… |
-| `asmChecks` | 430 | э | The checks of an assembly: an open port (not joined, not docked, not plugged), a joint the rules forbid or allow only through a transition… (mep 1, shell 1) |
-| `checkRule('assembly')` | 485 | — | порядок 79 |
-| `asmSummary` | 496 | э | The composition of an assembly in short: { parts, pipes, fits, fixes (fasteners), len (mm of pipes), ds (the diameters), free (open ports),… (mep 1, shell 1) |
-| `asmSpecRows` | 517 | э | The specification rows of an assembly, part by part: [{ sec, key, name, u, q }] (the rows of the system, or one row by the label of a part) (shell 1) |
-| `asmPlanSegs` | 535 | — | The plan segments of an assembly: [{ a: {x, y}, b: {x, y}, d, sock, vert (a vertical piece: a point in the plan) }] |
-| `asmCaptions` | 549 | — | The captions of the pipes of an assembly on the plan (Ø and what the system adds: the slope of a sewer piece): [{ t, s (the screen point),… |
-| `XT.asm` | 569 | — |  |
+| `asmDet3` | 84 | — | The determinant of the axes r of a part (negative — a mirrored part) |
+| `asmPartMeshes` | 98 | — | The raw meshes of the part pt of the assembly of the system Y and the key of their content: a local part (Y.local, or every part without Y.… |
+| `asmBuild3` | 135 | — | The 3D of an assembly (XT.asm.build3): a group of the groups of its parts |
+| `asmW` | 162 | э | The map of the axes of an assembly to the level: { pt (point [x, y, z] → [X, Y, Z]), vec (direction), inv (a level point → the axes of the… (mep 4, plumbing 2, shell 1) |
+| `asmAxes` | 177 | — | The axes of the parts of an assembly in the level: [{ part, a, b, d, sock }] (see asmLibAxes; a system may give its own by `axes`) |
+| `asmPortsW` | 188 | э | The ports of an assembly in the level: [{ part, id, p: [x, y, z], d, tip, free, port (the common record, asmPort) }] (mep 2, plumbing 1, shell 1) |
+| `asmExtPorts` | 208 | — | The free ports of an assembly as connection points of the pipe command and of other assemblies (the format of portHooks: { k, n, s, d, p, z… |
+| `asmDockGap` | 235 | — | How far the port w of another element ({ p: {x, y}, z }) is from the port q of an assembly, mm: the distance to the segment from the seat o… |
+| `asmPtGap` | 242 | — | The distance from the point c to the segment [a, b], mm |
+| `asmDockOf` | 252 | — | The docking record of the port ref { part, port } of an assembly, or undefined |
+| `asmDock` | 257 | э | Docks the free port ref { part, port } of an assembly with the port portName of the element entId (a fixture, a riser, another assembly): t… (shell 1) |
+| `asmUndock` | 266 | э | Removes the docking of the port ref; returns true when there was one (mep 1, shell 1) |
+| `asmDockNear` | 275 | э | Docks the free port ref with the nearest port of another element within tol mm of it (asmDockGap; the ports of fixtures, risers, radiators,… (plumbing 2, mep 1, shell 1) |
+| `asmDocks` | 295 | э | The state of the dockings of an assembly: [{ x (the record), port (the port of the other element or null), gap (mm between the two ports) }] (mep 3, shell 1) |
+| `asmLevelPeer` | 311 | — | The port of the assembly of another level the record x of e is docked with through the slab, in the coordinates of the level of e: { p: {x,… |
+| `asmSlabHole` | 324 | — | The holes the assembly e makes itself in the slabs: every vertical piece of a pipe that leaves the room of its level `lv` — goes under the… |
+| `asmBodies` | 363 | э | The bodies of an assembly for the intersection checks, in the level: capsules { a, b, r, part } — the axis of every pipe and of every arm o… (mep 1, shell 1) |
+| `asmSegGap` | 386 | — | The smallest distance between two segments [a1, b1] and [a2, b2] in 3D |
+| `asmBodyHit` | 421 | — | How deep two bodies (capsules { a, b, r } or boxes { mn, mx }) go into each other, mm (≤ 0 — they do not meet) |
+| `asmClash` | 439 | э | The intersections of the parts of an assembly between themselves: two parts whose bodies go into each other by more than 3 mm (shell 1) |
+| `asmClashOthers` | 478 | — | The intersections of an assembly with the other elements that give their bodies (the hook `bodies` of the type): [{ e (the other element),… |
+| `asmChecks` | 511 | э | The checks of an assembly: an open port (not joined, not docked, not plugged), a joint the rules forbid or allow only through a transition… (mep 1, shell 1) |
+| `checkRule('assembly')` | 566 | — | порядок 79 |
+| `asmSummary` | 577 | э | The composition of an assembly in short: { parts, pipes, fits, fixes (fasteners), len (mm of pipes), ds (the diameters), free (open ports),… (mep 1, shell 1) |
+| `asmSpecRows` | 598 | э | The specification rows of an assembly, part by part: [{ sec, key, name, u, q }] (the rows of the system, or one row by the label of a part) (shell 1) |
+| `asmPlanSegs` | 616 | — | The plan segments of an assembly: [{ a: {x, y}, b: {x, y}, d, sock, vert (a vertical piece: a point in the plan) }] |
+| `asmCaptions` | 630 | — | The captions of the pipes of an assembly on the plan (Ø and what the system adds: the slope of a sewer piece): [{ t, s (the screen point),… |
+| `XT.asm` | 650 | — |  |
 
 ### src/blocks/assembly/asm-variants.js (117 строк)
 

@@ -186,7 +186,14 @@
       const K = window.__kontur;
       const o = K.V3.objs.get(id);
       if (!o) return null;
-      const bb = new THREE.Box3().setFromObject(o.obj);
+      // the box of the vertices in the world (the parts of an assembly are placed groups: the box of a geometry turned with its group would be larger)
+      o.obj.updateMatrixWorld(true);
+      const bb = new THREE.Box3(),
+        v = new THREE.Vector3();
+      o.obj.traverse(m => {
+        const a = m.isMesh && m.geometry && m.geometry.attributes.position;
+        if (a) for (let i = 0; i < a.count; i++) bb.expandByPoint(v.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld));
+      });
       let tris = 0;
       o.obj.traverse(m => {
         if (m.isMesh && m.geometry) tris += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;

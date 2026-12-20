@@ -74,6 +74,7 @@ export {
   lvCur,
   lvEntById,
   lvMark,
+  lvShow3D,
   openLevels,
   specAllLevels,
   switchLevel,

@@ -34,15 +34,30 @@ export function mepmW() {
   const e = mepmAsm();
   return e ? asmW(e) : { pt: q => q.slice(), vec: v => v.slice(), inv: w => w.slice() };
 }
+let rc0 = null,
+  rcT = -1e9;
+/**
+ * The rectangle of the 3D window on the page, read once per frame: the overlay projects hundreds of points per drawing, and a read of the
+ * layout after a change of the page (a panel, a hint) makes the browser lay it out again each time.
+ * @returns {{left:number, top:number, width:number, height:number}}
+ */
+export function mepmRect() {
+  const t = performance.now();
+  if (!rc0 || t - rcT > 30) {
+    rc0 = V3.r.domElement.getBoundingClientRect();
+    rcT = t;
+  }
+  return rc0;
+}
 /** The screen image of a level point: { x, y (px from the corner of the 3D window), ok }. */
 export function mepmProjW(pw) {
   const v = new THREE.Vector3(pw[0], pw[1], pw[2]).project(V3.cam);
-  const r = V3.r.domElement.getBoundingClientRect();
+  const r = mepmRect();
   return { x: ((v.x + 1) / 2) * r.width, y: ((1 - v.y) / 2) * r.height, ok: v.z > -1 && v.z < 1 };
 }
 /** The ray of the cursor in the level: { o, d }. */
 function mepmRayW(ev) {
-  const r = V3.r.domElement.getBoundingClientRect();
+  const r = mepmRect();
   const m = new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, (-(ev.clientY - r.top) / r.height) * 2 + 1);
   const rc = new THREE.Raycaster();
   rc.setFromCamera(m, V3.cam);

@@ -33,7 +33,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/view3d/index.js` (79 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (30 из 109) используются только внутри блока.
+Точка входа блока — `src/blocks/view3d/index.js` (80 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (29 из 109) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -95,6 +95,7 @@
 | `clearMarks3` | `src/blocks/view3d/placing.js` | commands (1) |
 | `W3` | `src/blocks/view3d/placing.js` | building (1), commands (1), electrical (1), finishes (1) |
 | `initQuality` | `src/blocks/view3d/quality.js` | shell (1) |
+| `tqWatch` | `src/blocks/view3d/quality.js` | mep (1) |
 | `camShot` | `src/blocks/view3d/scene.js` | views (1) |
 | `dedupStats` | `src/blocks/view3d/scene.js` | shell (1) |
 | `edgeMat` | `src/blocks/view3d/scene.js` | building (2) |
@@ -125,7 +126,7 @@
 |---|---|---|---|
 | geometry | 0 | 7 / 19 | ок |
 | kernel | 0 | 8 / 15 | ок |
-| model | 1 | 8 / 47 | ок |
+| model | 1 | 9 / 48 | ок |
 | catalog | 2 | 2 / 4 | мимо depends |
 | checks | 2 | 1 / 3 | мимо depends |
 | commands | 2 | 4 / 15 | мимо depends |
@@ -162,7 +163,7 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/view3d/batch.js` | 405 | Static merge of small meshes for the main 3D view (lod2): many small objects of the same material in one area are drawn as ONE mesh, so that a villa costs hund… |
-| `src/blocks/view3d/build.js` | 1382 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
+| `src/blocks/view3d/build.js` | 1419 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
 | `src/blocks/view3d/cutaway.js` | 385 | 3D cutaway (walls between camera and view centre drop to a low stub; columns and beams across the cut are clipped and capped, a beam wholly above the cut is hi… |
 | `src/blocks/view3d/flow-fx.js` | 1028 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
 | `src/blocks/view3d/gl-pool.js` | 195 | Registry of the WebGL renderers of the page |
@@ -170,12 +171,12 @@
 | `src/blocks/view3d/index.js` | 69 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
 | `src/blocks/view3d/network-view.js` | 172 | Network view: highlight engineering networks, x-ray other elements, clipping |
 | `src/blocks/view3d/placing.js` | 365 | Drawing and placing in 3D: points from surfaces or the work plane |
-| `src/blocks/view3d/quality.js` | 61 | 3D surface quality: automatic by camera distance or fixed |
-| `src/blocks/view3d/scene.js` | 984 | three.js scene, materials, mesh groups, 3D view state |
+| `src/blocks/view3d/quality.js` | 68 | 3D surface quality: automatic by camera distance or fixed |
+| `src/blocks/view3d/scene.js` | 1083 | three.js scene, materials, mesh groups, 3D view state |
 | `src/blocks/view3d/section-caps.js` | 674 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
 | `src/blocks/view3d/surface.js` | 283 | Materials of the surfaces with a texture: procedural pictures drawn on a canvas (no files, cached by key, light), the finish (matt / semi-matt / gloss — roughn… |
 
-Итого: 13 модулей, 6072 строк.
+Итого: 13 модулей, 6215 строк.
 <!-- auto:end -->
 
 ## Инварианты

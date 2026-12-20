@@ -591,45 +591,48 @@ Links of the risers of neighbouring levels (floors) through the slab: a riser of
 | `rlinkProblems` | 355 | — | Problems of the records: an element of a link is gone, the levels are not neighbours any more, the ends do not exist for the provider |
 | `checkRule('level-links')` | 389 | — | порядок 83 |
 
-### src/blocks/building/slabs/levels.js (542 строк)
+### src/blocks/building/slabs/levels.js (603 строк)
 
 Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `LV` | 25 | э | levels (этажи) (views 6, io 3, samples 3, electrical 2, hvac 2, mep 2, shell 1) |
-| `lvCur` | 38 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (plumbing 7, hvac 6, samples 4, electrical 3, mep 3, commands 2, io 2, shell 2, views 2, heating 1, view3d 1) |
-| `lvById` | 43 | э |  |
-| `lvSorted` | 46 | — |  |
-| `lvBelow` | 51 | в |  |
-| `lvMulti` | 56 | — |  |
-| `lvEnts` | 59 | — |  |
-| `WLV` | 64 | э | run fn with another level swapped into S.ents (caches keyed by docVer are invalidated around) |
-| `WLVKEEP` | 65 | э |  |
-| `withLevel` | 67 | э | Runs fn with the entities of level id as the current ones (no history, no events) (electrical 1, io 1) |
-| `withLevelView` | 90 | э | Like withLevel, but for looking only: fields that the code of the views fills in lazily (defaults, route caches) on the way are not left in… (views 1) |
-| `levelsState` | 101 | э | Mutable state of this module that other modules read or change (samples 3, io 1) |
-| `switchLevel` | 105 | э | (views 4, shell 1) |
-| `lvMark` | 121 | э | (plumbing 1) |
-| `addLevel` | 125 | э | Adds a level above the top one (o: n, z, h, top, slab, copyFrom — a level whose walls and columns are copied) and switches to it; returns t… (shell 1) |
-| `delLevel` | 172 | — |  |
-| `eachLevel` | 194 | — |  |
-| `allEnts` | 197 | в |  |
-| `lvShow3` | 208 | — |  |
-| `lvEntById` | 218 | э | An element of another level by id (for the 3D of other levels) (view3d 1) |
-| `sync3DLevels` | 222 | э | (view3d 1) |
-| `lvUnderlay` | 280 | — |  |
-| `drawLvUnderlay` | 297 | э | (view2d 1) |
-| `drawLvOverlay` | 311 | э | (view2d 1) |
-| `lvBtn` | 318 | — |  |
-| `lvMenu` | 348 | — |  |
-| `openLevels` | 393 | э | Opens the «Этажи» window (id lvlsdlg — «Раскладка» of the finishes block owns lvdlg): the table of floors with marks, heights and slab; «+… (shell 2) |
-| `renderLevels` | 414 | — | Fills the floors table of the «Этажи» window and wires its fields and buttons |
-| `specAllLevels` | 458 | э | multi-level spec: concatenate levels (wall joins stay within their level) (spec 1) |
-| `defineTools: level` | 485 | — | Этажи: отметки, добавить, переключить |
-| `stepLevel` | 501 | — | Switches to the neighbouring level: dir = +1 above, −1 below |
-| `initLevels` | 510 | э | Floor switcher in the header (▼ name ▲) and PgUp / PgDn (shell 1) |
-| `afterRestore` | 536 | — |  |
+| `LV` | 27 | э | levels (этажи) (views 6, io 3, samples 3, electrical 2, hvac 2, mep 2, shell 1) |
+| `lvCur` | 40 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (plumbing 7, hvac 6, samples 4, electrical 3, mep 3, commands 2, io 2, shell 2, views 2, heating 1, view3d 1) |
+| `lvById` | 45 | э |  |
+| `lvSorted` | 48 | — |  |
+| `lvBelow` | 53 | в |  |
+| `lvMulti` | 58 | — |  |
+| `lvEnts` | 61 | — |  |
+| `WLV` | 66 | э | run fn with another level swapped into S.ents (caches keyed by docVer are invalidated around) |
+| `WLVKEEP` | 67 | э |  |
+| `withLevel` | 69 | э | Runs fn with the entities of level id as the current ones (no history, no events) (electrical 1, io 1) |
+| `withLevelView` | 92 | э | Like withLevel, but for looking only: fields that the code of the views fills in lazily (defaults, route caches) on the way are not left in… (views 1) |
+| `levelsState` | 103 | э | Mutable state of this module that other modules read or change (samples 3, io 1) |
+| `switchLevel` | 107 | э | (views 4, shell 1) |
+| `lvMark` | 123 | э | (plumbing 1) |
+| `addLevel` | 127 | э | Adds a level above the top one (o: n, z, h, top, slab, copyFrom — a level whose walls and columns are copied) and switches to it; returns t… (shell 1) |
+| `delLevel` | 174 | — |  |
+| `eachLevel` | 196 | — |  |
+| `allEnts` | 199 | в |  |
+| `lvShow3` | 210 | — |  |
+| `lvEntById` | 220 | э | An element of another level by id (for the 3D of other levels) (view3d 1) |
+| `lvShow3D` | 229 | э | After V3.lvMode changed: the objects of the levels are shown or hidden by the mode without building anything (mep 1) |
+| `bus.on('libmodel')` | 257 | — |  |
+| `lvSig3` | 265 | — | The signature of another level for its 3D: two hashes and the length of the text of its elements, of the levels, the layers, the wall types… |
+| `sync3DLevels` | 276 | э | (view3d 1) |
+| `lvUnderlay` | 341 | — |  |
+| `drawLvUnderlay` | 358 | э | (view2d 1) |
+| `drawLvOverlay` | 372 | э | (view2d 1) |
+| `lvBtn` | 379 | — |  |
+| `lvMenu` | 409 | — |  |
+| `openLevels` | 454 | э | Opens the «Этажи» window (id lvlsdlg — «Раскладка» of the finishes block owns lvdlg): the table of floors with marks, heights and slab; «+… (shell 2) |
+| `renderLevels` | 475 | — | Fills the floors table of the «Этажи» window and wires its fields and buttons |
+| `specAllLevels` | 519 | э | multi-level spec: concatenate levels (wall joins stay within their level) (spec 1) |
+| `defineTools: level` | 546 | — | Этажи: отметки, добавить, переключить |
+| `stepLevel` | 562 | — | Switches to the neighbouring level: dir = +1 above, −1 below |
+| `initLevels` | 571 | э | Floor switcher in the header (▼ name ▲) and PgUp / PgDn (shell 1) |
+| `afterRestore` | 597 | — |  |
 
 ### src/blocks/building/slabs/plan-cutters.js (371 строк)
 

@@ -12,9 +12,9 @@
 | 10 | (встроена) | src/blocks/view2d/render.js:2568 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:525 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
-| 40 | (встроена) | src/blocks/view3d/build.js:1382 | view3d |
+| 40 | (встроена) | src/blocks/view3d/build.js:1419 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
-| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:437) | src/blocks/mep/mepm-mode.js:443 | mep |
+| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:443) | src/blocks/mep/mepm-mode.js:449 | mep |
 | 95 | again | src/blocks/mep/mepsim-ui.js:454 | mep |
 
 ## guardChange
@@ -42,11 +42,11 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 50 (по умолчанию) | (встроена) | src/blocks/building/slabs/levels.js:536 | building |
+| 50 (по умолчанию) | (встроена) | src/blocks/building/slabs/levels.js:597 | building |
 | 50 (по умолчанию) | (встроена) | src/blocks/building/slabs/wall-cap.js:302 | null |
 | 50 (по умолчанию) | (встроена) | src/blocks/view2d/viewport.js:165 | view2d |
 | 50 (по умолчанию) | (встроена) | src/blocks/views/sheet-win.js:164 | views |
-| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:437) | src/blocks/mep/mepm-mode.js:444 | mep |
+| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:443) | src/blocks/mep/mepm-mode.js:450 | mep |
 | 95 | again | src/blocks/mep/mepsim-ui.js:455 | mep |
 
 ## docDefaults
@@ -108,7 +108,7 @@
 | `uiHooks.lastWt` | lastWt (src/blocks/building/walls/wall-current.js:28) | src/blocks/building/walls/wall-current.js:64 | building | model 1 |
 | `uiHooks.layerChip` | renderLayerChip (src/ui/layout.js:43) | src/ui/layout.js:63 | shell | shell 1 |
 | `uiHooks.log` | log (src/blocks/uikit/messages.js:11) | src/ui/command-line.js:281 | shell | model 1, view2d 1, view3d 1 |
-| `uiHooks.mepOn` | (встроена) | src/blocks/mep/mepm-mode.js:333 | mep | assembly 1 |
+| `uiHooks.mepOn` | (встроена) | src/blocks/mep/mepm-mode.js:339 | mep | assembly 1 |
 | `uiHooks.mkPline` | mkPline (src/blocks/drafting/polyline.js:166) | src/blocks/drafting/polyline.js:290 | drafting | building 2 |
 | `uiHooks.onChanged` | (встроена) | src/blocks/electrical/dev-host.js:127 | electrical | model 1, shell 1 |
 | `uiHooks.openArNotes` | openArNotes (src/blocks/views/ar/ar-notes.js:298) | src/blocks/views/ar/ar-notes.js:425 | views | shell 1 |
@@ -150,13 +150,14 @@
 | `uiHooks.stageHtml` | stageHtml (src/blocks/drafting/stages.js:207) | src/blocks/drafting/stages.js:327 | drafting | shell 1 |
 | `uiHooks.tabConflict` | (встроена) | src/ui/recovery-ui.js:72 | shell | model 1 |
 | `uiHooks.textStyles` | openTextStyles (src/ui/text-styles-dialog.js:180) | src/ui/text-styles-dialog.js:264 | shell | shell 1 |
+| `uiHooks.tqHold` | (встроена) | src/blocks/mep/mepm-mode.js:337 | mep | view3d 1 |
 | `uiHooks.tz` | (встроена) | src/blocks/furniture/tz-sheet.js:649 | furniture | building 2 |
-| `uiHooks.v3Clip` | (встроена) | src/blocks/mep/mepm-mode.js:321 | mep | view3d 1 |
-| `uiHooks.v3Dbl` | (встроена) | src/blocks/mep/mepm-mode.js:375 | mep | view3d 1 |
-| `uiHooks.v3Hover` | (встроена) | src/blocks/mep/mepm-mode.js:360 | mep | view3d 1 |
+| `uiHooks.v3Clip` | (встроена) | src/blocks/mep/mepm-mode.js:325 | mep | view3d 1 |
+| `uiHooks.v3Dbl` | (встроена) | src/blocks/mep/mepm-mode.js:381 | mep | view3d 1 |
+| `uiHooks.v3Hover` | (встроена) | src/blocks/mep/mepm-mode.js:366 | mep | view3d 1 |
 | `uiHooks.v3Init` | (встроена) | src/blocks/views/viewcube3d.js:52 | views | view3d 1 |
-| `uiHooks.v3Look` | (встроена) | src/blocks/mep/mepm-mode.js:308 | mep | view3d 1 |
-| `uiHooks.v3Tap` | (встроена) | src/blocks/mep/mepm-mode.js:337 | mep | view3d 1 |
+| `uiHooks.v3Look` | (встроена) | src/blocks/mep/mepm-mode.js:312 | mep | view3d 1 |
+| `uiHooks.v3Tap` | (встроена) | src/blocks/mep/mepm-mode.js:343 | mep | view3d 1 |
 | `uiHooks.validateSoon` | (встроена) | src/blocks/checks/validation.js:112 | checks | view3d 1 |
 | `uiHooks.vaultLocked` | (встроена) | src/agent/panel.js:282 | agent | shell 1 |
 | `uiHooks.viewToSheet` | (встроена) | src/blocks/views/sheet-ui.js:1155 | views | drafting 1, views 1 |
@@ -188,7 +189,7 @@
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:272 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:416 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/tece-modules.js:224 | plumbing |
-| 57 | (встроена) | src/blocks/plumbing/asm-sewer.js:281 | plumbing |
+| 57 | (встроена) | src/blocks/plumbing/asm-sewer.js:283 | plumbing |
 | 60 | (встроена) | src/blocks/furniture/cabinets.js:1054 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:536 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
@@ -204,9 +205,9 @@
 
 | Событие | Излучают | Слушают |
 |---|---|---|
-| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/electrical/panel.js:1050; src/blocks/furniture/mini3d.js:540; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
-| `mep:mode` | src/blocks/mep/mepm-mode.js:153; src/blocks/mep/mepm-mode.js:184 | src/blocks/mep/mepm-mode.js:485; src/blocks/mep/mepsim-ui.js:433 |
-| `mep:open` | src/blocks/assembly/asm-type.js:765 | src/blocks/mep/mepm-mode.js:445 |
+| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/building/slabs/levels.js:257; src/blocks/electrical/panel.js:1050; src/blocks/furniture/mini3d.js:540; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
+| `mep:mode` | src/blocks/mep/mepm-mode.js:155; src/blocks/mep/mepm-mode.js:188 | src/blocks/mep/mepm-mode.js:491; src/blocks/mep/mepsim-ui.js:433 |
+| `mep:open` | src/blocks/assembly/asm-type.js:835 | src/blocks/mep/mepm-mode.js:451 |
 | `model:ents-changed` | src/core/history.js:441 | — |
 
 ## specSection
@@ -289,7 +290,7 @@
 | 76 | `struct-clash` |  | src/blocks/building/checks-building.js:304 | building |
 | 77 | `sound-socket` |  | src/blocks/building/sound-checks.js:19 | building |
 | 78 | `hvac-clash` | да | src/blocks/hvac/checks-hvac.js:17 | hvac |
-| 79 | `assembly` |  | src/blocks/assembly/asm-type.js:485 | assembly |
+| 79 | `assembly` |  | src/blocks/assembly/asm-type.js:566 | assembly |
 | 79 | `sound-ceil` |  | src/blocks/building/sound-checks.js:38 | building |
 | 80 | `hatches` |  | src/blocks/building/checks-building.js:305 | building |
 | 81 | `sound-pipe-wall` |  | src/blocks/plumbing/checks-plumbing.js:488 | plumbing |

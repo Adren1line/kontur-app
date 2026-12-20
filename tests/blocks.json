@@ -2944,5 +2944,18 @@
   "1711-pv1-panel-front-browser.test.js": [
     "electrical",
     "views"
+  ],
+  "1630-mep-perf-browser.test.js": [
+    "mep",
+    "assembly",
+    "view3d",
+    "building"
+  ],
+  "1631-mep-perf-incremental.test.js": [
+    "mep",
+    "assembly",
+    "routing",
+    "building",
+    "plumbing"
   ]
 }

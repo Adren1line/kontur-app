@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/routing/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/routing/asset-ports.js (126 строк)
+### src/blocks/routing/asset-ports.js (162 строк)
 
 Connection anchors of catalogue elements made in the converter (modelling: water, drain, heating, gas, power, low-current, ventilation, condensate)
 
@@ -10,10 +10,11 @@ Connection anchors of catalogue elements made in the converter (modelling: water
 |---|---|---|---|
 | `assetPortsOf` | 28 | — | Ports of an instance in the model: [{k, n, s, d, p, z, dir, inst}] |
 | `portHooks` | 52 | э | Providers of connection ports of other element types (a block adds `() => [{ k, n, s, d, p, z, dir, inst, port }]`): the pipe command and t… (assembly 1, heating 1, hvac 1, plumbing 1) |
-| `entPorts` | 58 | э | The connection ports of one element with stable names: [{ id, k, n, s, d, p: {x, y}, z, dir, … }] (mep 2, assembly 1, shell 1) |
-| `entPortAt` | 89 | э | The port named `name` of the element with the id entId (see entPorts), or null when the element or the port is gone (assembly 1, plumbing 1) |
-| `allInstPorts` | 94 | э | Ports of all visible instances (for the pipe snapping), then those the blocks bring through `portHooks.ext` (plumbing 1) |
-| `drawInstPorts` | 105 | э | (view2d 1) |
+| `entPorts` | 60 | э | The connection ports of one element with stable names: [{ id, k, n, s, d, p: {x, y}, z, dir, … }] (assembly 1, mep 1, shell 1) |
+| `entPortsMany` | 99 | э | The ports of many elements at once (see entPorts): the ports the blocks bring through `portHooks.ext` are gathered once for all of them — e… (mep 1) |
+| `entPortAt` | 125 | э | The port named `name` of the element with the id entId (see entPorts), or null when the element or the port is gone (assembly 1, plumbing 1) |
+| `allInstPorts` | 130 | э | Ports of all visible instances (for the pipe snapping), then those the blocks bring through `portHooks.ext` (plumbing 1) |
+| `drawInstPorts` | 141 | э | (view2d 1) |
 
 ### src/blocks/routing/engineering-data.js (316 строк)
 

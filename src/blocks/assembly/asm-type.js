@@ -16,7 +16,7 @@ import { S, ensureLayer, uiHooks, view, visible } from '../../core/document.js';
 import { TAU, ctx } from '../../core/env.js';
 import { P, dist, segPt } from '../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../core/history.js';
-import { MB } from '../../core/mesh.js';
+import { MB, meshState } from '../../core/mesh.js';
 import { TN, XT } from '../../core/xt.js';
 import { checkRule } from '../checks/index.js';
 import { entPortAt, entPorts, portHooks } from '../routing/index.js';
@@ -76,6 +76,87 @@ export function asmDo(e, fn) {
   const r = fn(e);
   changed();
   return r === undefined ? [] : r;
+}
+/** The raw meshes of the parts by the key of their content (asmPartMeshes): the last ASM_MESH_MAX kinds, the oldest goes first. */
+const ASM_MESH = new Map();
+const ASM_MESH_MAX = 400;
+/** The determinant of the axes r of a part (negative — a mirrored part). */
+const asmDet3 = r =>
+  r[0][0] * (r[1][1] * r[2][2] - r[1][2] * r[2][1]) -
+  r[0][1] * (r[1][0] * r[2][2] - r[1][2] * r[2][0]) +
+  r[0][2] * (r[1][0] * r[2][1] - r[1][1] * r[2][0]);
+/**
+ * The raw meshes of the part pt of the assembly of the system Y and the key of their content: a local part (Y.local, or every part without
+ * Y.build) is built in its own axes — at the origin, the axes r replaced by the unit ones (the third one turned over for a mirrored part, so the
+ * model keeps its winding), any other part in the axes of the assembly. Built once per key; the 3D of the next change of the assembly takes the
+ * meshes and their geometries (meshGroup opts.key) of the parts that did not change.
+ * @param {object} Y the system
+ * @param {object} pt the part
+ * @param {boolean} loc built in its own axes
+ * @returns {{key:string, meshes:object[]}}
+ */
+function asmPartMeshes(Y, pt, loc) {
+  const flip = loc && asmDet3(pt.r) < 0;
+  const q = loc
+    ? {
+        ...pt,
+        id: '',
+        p: [0, 0, 0],
+        r: [
+          [1, 0, 0],
+          [0, 1, 0],
+          [0, 0, flip ? -1 : 1]
+        ]
+      }
+    : { ...pt, id: '' };
+  const key = JSON.stringify([Y.id, q, Y.ready ? Y.ready(pt) : asmLibReady(pt), meshState.TQK, Y.col || null]);
+  let meshes = ASM_MESH.get(key);
+  if (meshes) {
+    ASM_MESH.delete(key);
+    ASM_MESH.set(key, meshes);
+    return { key, meshes };
+  }
+  const mb = MB();
+  const o = { ...(Y.col || {}), tag: '' };
+  if (Y.build) Y.build(q, mb, o);
+  else asmLibBuild(Y.kit, q, mb, o);
+  meshes = mb.meshes();
+  ASM_MESH.set(key, meshes);
+  if (ASM_MESH.size > ASM_MESH_MAX) ASM_MESH.delete(ASM_MESH.keys().next().value);
+  return { key, meshes };
+}
+/**
+ * The 3D of an assembly (XT.asm.build3): a group of the groups of its parts. Each part is the shared geometry of its kind (asmPartMeshes) placed
+ * by its axes and by the axes of the assembly, so a change of one part (a length, a turn, an insert) builds only that part: the rest take the
+ * geometries already in the scene.
+ * @param {object} e the assembly
+ * @returns {object|null} THREE group
+ */
+function asmBuild3(e) {
+  const Y = asmSysOf(e);
+  if (!Y) return null;
+  const c = Math.cos(e.rot || 0),
+    s = Math.sin(e.rot || 0),
+    W = asmW(e);
+  const g = meshGroup([]);
+  for (const pt of e.parts || []) {
+    const loc = Y.build ? !!(Y.local && Y.local(pt)) : true;
+    const { key, meshes } = asmPartMeshes(Y, pt, loc);
+    // the placement: the axes of the assembly (turned by rot about z, shifted to p, z) times the axes of the part (column-major 4×4)
+    let m;
+    if (loc) {
+      const f = asmDet3(pt.r) < 0 ? -1 : 1;
+      const col = (v, k) => [c * v[0] * k - s * v[1] * k, s * v[0] * k + c * v[1] * k, v[2] * k, 0];
+      m = [...col(pt.r[0], 1), ...col(pt.r[1], 1), ...col(pt.r[2], f), ...W.pt(pt.p), 1];
+    } else m = [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, e.p.x, e.p.y, e.z || 0, 1];
+    const pg = meshGroup(meshes, { edges: true, key: (x, i) => key + '#' + i, matrix: m });
+    const tag = `${Y.kit.name ? Y.kit.name(e, pt) : pt.k}@${pt.id}`;
+    if (pg.traverse) pg.traverse(x => x !== pg && (x.userData.part = tag));
+    else for (const x of pg.raw || []) x.tag = tag;
+    if (pg.isRaw) for (const x of pg.raw) g.raw.push(x);
+    else g.add(pg);
+  }
+  return g;
 }
 /** The map of the axes of an assembly to the level: { pt (point [x, y, z] → [X, Y, Z]), vec (direction), inv (a level point → the axes of the assembly) }. */
 export function asmW(e) {
@@ -684,18 +765,7 @@ XT.asm = {
     const Y = asmSysOf(e);
     return (e.parts || []).map(pt => (Y && Y.ready ? Y.ready(pt) : asmLibReady(pt)));
   },
-  build3(e) {
-    const Y = asmSysOf(e);
-    if (!Y) return null;
-    const W = asmW(e);
-    const mb = MB((x, y, z) => W.pt([x, y, z]));
-    for (const pt of e.parts || []) {
-      const o = { ...(Y.col || {}), tag: `${Y.kit.name ? Y.kit.name(e, pt) : pt.k}@${pt.id}` };
-      if (Y.build) Y.build(pt, mb, o);
-      else asmLibBuild(Y.kit, pt, mb, o);
-    }
-    return meshGroup(mb.meshes(), { edges: true });
-  },
+  build3: e => asmBuild3(e),
   /** The screen boxes of the captions of the pipes on the plan (the callouts of other types keep off them). */
   labelBox: e => asmCaptions(e).map(c => captionBoxRot(c.t, c.s, ASM_CAP_FONT, c.rot, 'center', 'bottom', c.dy)),
   /** IFC export: an assembly of pipes and fittings goes as a pipe segment (the parts are not exported one by one). */

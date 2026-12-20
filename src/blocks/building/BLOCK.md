@@ -66,7 +66,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (265 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (166 из 431) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (266 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (166 из 432) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -178,6 +178,7 @@
 | `lvCur` | `src/blocks/building/slabs/levels.js` | plumbing (7), hvac (6), samples (4), electrical (3), mep (3), commands (2), io (2), shell (2), views (2), heating (1), view3d (1) |
 | `lvEntById` | `src/blocks/building/slabs/levels.js` | view3d (1) |
 | `lvMark` | `src/blocks/building/slabs/levels.js` | plumbing (1) |
+| `lvShow3D` | `src/blocks/building/slabs/levels.js` | mep (1) |
 | `openLevels` | `src/blocks/building/slabs/levels.js` | shell (2) |
 | `specAllLevels` | `src/blocks/building/slabs/levels.js` | spec (1) |
 | `switchLevel` | `src/blocks/building/slabs/levels.js` | views (4), shell (1) |
@@ -342,8 +343,8 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 46 / 324 | ок |
-| kernel | 0 | 25 / 61 | ок |
+| geometry | 0 | 46 / 325 | ок |
+| kernel | 0 | 25 / 62 | ок |
 | model | 1 | 43 / 211 | ок |
 | catalog | 2 | 6 / 9 | мимо depends |
 | checks | 2 | 3 / 3 | ок |
@@ -408,7 +409,7 @@
 | `src/blocks/building/slabs/floor-parts.js` | 532 | Parts of a floor zone (floorz.parts, «Конструктор пола»): the dividing lines and closed outlines drawn inside a zone (polylines with arc segments, the same dat… |
 | `src/blocks/building/slabs/floors.js` | 1688 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
 | `src/blocks/building/slabs/level-links.js` | 399 | Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or… |
-| `src/blocks/building/slabs/levels.js` | 542 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
+| `src/blocks/building/slabs/levels.js` | 603 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
 | `src/blocks/building/slabs/plan-cutters.js` | 371 | Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите |
 | `src/blocks/building/slabs/railings.js` | 337 | Railings as standalone elements (galleries, openings) and slab holes |
 | `src/blocks/building/slabs/roof.js` | 378 | Roof — a visual element (no layers, no structure): over an outline (by points or the outline of the level's walls) |
@@ -442,7 +443,7 @@
 | `src/blocks/building/walls/walls.js` | 2137 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 56 модулей, 31394 строк.
+Итого: 56 модулей, 31455 строк.
 <!-- auto:end -->
 
 ## Инварианты
