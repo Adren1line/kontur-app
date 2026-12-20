@@ -1147,6 +1147,11 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.250 — аппараты на 2D-схеме щита
+
+- pv2: `electrical/din-modules.js` — `moduleSvg` и помощники, `DIN_LOOK` (цвета бренда из модели); центры клемм прежние (Y + 9 / Y + 81); тест 1720.
+- Тесты 960, 980: модель гребёнки 3P (`comb3`) исключена из счёта аппаратов.
+
 ## v59.249 — MEP-режим без зависаний
 
 - mpf1: сборка по деталям (`asmBuild3`, `asmPartMeshes`, `meshGroup` с `key` / `matrix`, `geoRelease`), подпись этажа `lvSig3`, `lvShow3D`, `key3At` / `key3Q`, `uiHooks.tqHold`, `lazyApply` порциями по 40 мс, `entPortsMany`, память `mfClash`; бенч `tools/mep-perf.js`; тесты 1630, 1631.

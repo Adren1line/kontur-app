@@ -645,35 +645,64 @@ export function duct3D(mb, xa, xb, zc, yB) {
   mb.lod('');
 }
 /**
- * Colours of the front of the devices of a maker on the drawing (2D): the face, the sides, the lever, the accent (the strip with the
- * name). The colours are the ones of the materials of the maker's models in the library (model.mtl, Kd: the face 1 1 1, the body
- * 0.82, the lever 0.137, the accent 1 0.506 0.075 — Merlin Gerin Multi 9). A device without a model — the plain look (`DIN_LOOK0`).
+ * Colours of the front of the devices of a maker on the drawing (2D): the face (the body), the sides (the windows of the clamps), the
+ * lever, the accent (the plate with the name). The colours are the ones of the materials of the maker's models in the library
+ * (model.mtl, Kd: the face 1 1 1, the body 0.82, the lever 0.137, the accent 1 0.506 0.075 — Merlin Gerin Multi 9). A device without
+ * a model — the plain look (`DIN_LOOK0`): a white body, a blue lever, a grey plate with the short name of the kind (`DIN_PLATE`).
  */
 const DIN_LOOK = {
   'Merlin Gerin': { face: '#ffffff', side: '#d1d1d1', lever: '#232323', acc: '#ff8113' }
 };
-const DIN_LOOK0 = { face: '#fbfbf9', side: '#e4e6e8', lever: null, acc: '#5d656f' };
+const DIN_LOOK0 = { face: '#ffffff', side: '#dfe2e6', lever: '#2a62c9', acc: '#6f7780' };
+/** The short name on the plate of a device without a maker (the plain look), by the kind: [pattern, name]. */
+const DIN_PLATE = [
+  [/^rcbo$/, 'АВДТ'],
+  [/^uzo/, 'УЗО'],
+  [/^(mcb|main2)/, 'АВ'],
+  [/^(relay|vrel)$/, 'РН'],
+  [/^surge/, 'УЗИП'],
+  [/^meter/, 'Счётчик'],
+  [/^cont/, 'КМ'],
+  [/^(imp|irel)$/, 'Реле'],
+  [/^timer$/, 'Таймер'],
+  [/^dinsock$/, 'Розетка'],
+  [/^ind$/, 'ЛС'],
+  [/^psu/, 'БП'],
+  [/^dim$/, 'Диммер'],
+  [/^(smart|gw|rgb)$/, 'Контроллер'],
+  [/^cross$/, 'Кросс']
+];
 /**
- * The maker of a module kind for the drawing: the library record that draws the kind (`dinModelOf`) — brand, series and its colours.
+ * The maker of a module kind for the drawing: the library record that draws the kind (`dinModelOf`) — brand, series and its colours;
+ * `plate` — the text of the plate (the brand, or the short name of the kind for the plain look).
  * @param {string} k kind of the module
- * @returns {{brand: string, series: string, face: string, side: string, lever: string|null, acc: string}}
+ * @returns {{brand: string, series: string, plate: string, face: string, side: string, lever: string, acc: string}}
  */
 function dinLook(k) {
   const rec = dinModelOf(k);
   const lk = (rec && DIN_LOOK[rec.brand]) || DIN_LOOK0;
-  return { brand: (rec && rec.brand) || '', series: (rec && rec.series) || '', ...lk };
+  const brand = (rec && rec.brand) || '';
+  const pl = DIN_PLATE.find(([re]) => re.test(k));
+  return { brand, series: (rec && rec.series) || '', plate: brand || (pl ? pl[1] : ''), ...lk };
 }
-/** A clamp screw of the front view: the head with a cross slot (Pozidriv), r — the radius, mm. */
-function screwSvg(x, y, r) {
-  const a = r * 0.62,
-    b = r * 0.4;
+/**
+ * A clamp of the front view, like on the device: the square window of the clamp and the big screw head with a cross slot (Pozidriv)
+ * in it; (x, y) — the centre of the screw, s — the side of the window, mm; win — the colour of the window.
+ */
+function screwSvg(x, y, s, win = '#dfe2e6') {
+  const r = s * 0.4,
+    a = r * 0.66,
+    b = r * 0.42;
+  const X = Number(x),
+    Y = Number(y);
   return (
-    `<circle cx="${Number(x)}" cy="${Number(y)}" r="${Number(r)}" fill="#f4f5f6" stroke="#6f7780" stroke-width="0.45"/><circle cx="${Number(x)}" cy="${Number(y)}" r="${+(r * 0.72).toFixed(2)}" fill="#d9dde1" stroke="#9aa1a9" stroke-width="0.3"/>` +
-    `<path d="M${Number(x - a)} ${Number(y)}H${Number(x + a)}M${Number(x)} ${Number(y - a)}V${Number(y + a)}M${Number(x - b)} ${Number(y - b)}L${Number(x + b)} ${Number(y + b)}M${Number(x - b)} ${Number(y + b)}L${Number(x + b)} ${Number(y - b)}" stroke="#4a5058" stroke-width="0.45"/>`
+    `<rect class="dinclamp" x="${+(X - s / 2).toFixed(2)}" y="${+(Y - s / 2).toFixed(2)}" width="${+s.toFixed(2)}" height="${+s.toFixed(2)}" rx="0.8" fill="${safeCol(win)}" stroke="#7b838c" stroke-width="0.35"/>` +
+    `<circle cx="${Number(X)}" cy="${Number(Y)}" r="${+r.toFixed(2)}" fill="#f4f5f6" stroke="#59616a" stroke-width="0.45"/><circle cx="${Number(X)}" cy="${Number(Y)}" r="${+(r * 0.74).toFixed(2)}" fill="#cfd4d9" stroke="#9aa1a9" stroke-width="0.3"/>` +
+    `<path d="M${+(X - a).toFixed(2)} ${Number(Y)}H${+(X + a).toFixed(2)}M${Number(X)} ${+(Y - a).toFixed(2)}V${+(Y + a).toFixed(2)}M${+(X - b).toFixed(2)} ${+(Y - b).toFixed(2)}L${+(X + b).toFixed(2)} ${+(Y + b).toFixed(2)}M${+(X - b).toFixed(2)} ${+(Y + b).toFixed(2)}L${+(X + b).toFixed(2)} ${+(Y - b).toFixed(2)}" stroke="#3f454c" stroke-width="0.5"/>`
   );
 }
-/** A text that keeps inside the width wd (squeezed by `textLength` when the estimate is wider). */
-function fitText(x, y, txt, fs, wd, attrs) {
+/** A text that keeps inside the width wd (squeezed by `textLength` when the estimate is wider); anchor — 'middle' (x — the centre) or 'start' (x — the left end). */
+function fitText(x, y, txt, fs, wd, attrs, anchor = 'middle') {
   const est = String(txt).length * fs * 0.56;
   const fit = est > wd ? ' textLength="' + Number(wd.toFixed(2)) + '" lengthAdjust="spacingAndGlyphs"' : '';
   return (
@@ -683,7 +712,9 @@ function fitText(x, y, txt, fs, wd, attrs) {
     Number(y) +
     '" font-size="' +
     Number(fs) +
-    '" text-anchor="middle"' +
+    '" text-anchor="' +
+    (anchor === 'start' ? 'start' : 'middle') +
+    '"' +
     fit +
     ' ' +
     attrs +
@@ -750,50 +781,101 @@ export function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
       `<rect x="${Number(X + 0.4)}" y="${Number(Y + 18)}" width="${Number(w - 0.8)}" height="54" rx="2" fill="#d8dbdf" stroke="${on ? '#3b78e7' : '#8b939d'}" stroke-width="${on ? 2 : 0.6}"/>` +
       `<text x="${Number(xm)}" y="${Number(Y + 47)}" font-size="3" fill="#5d656f" text-anchor="middle">резерв</text>`
     );
+  const brk = /^(mcb|main2)/.test(k) || k === 'rcbo' || /^uzo/.test(k);
+  const rcd = /^uzo/.test(k) || k === 'rcbo';
+  // the poles of the face: a narrow device with two poles (rcbo in one module) has one lever and one plate
+  const fp = pw < 12 ? 1 : poles,
+    fw = w / fp;
+  // the body: a soft shadow, the white body with a thin dark outline, the clamp zones top and bottom
   let s =
-    `<rect x="${Number(X + 0.3)}" y="${Number(Y)}" width="${Number(w - 0.6)}" height="90" rx="2.5" fill="${safeCol(lk.side)}" stroke="${on ? '#3b78e7' : '#6f7780'}" stroke-width="${on ? 2 : 0.6}"/>` +
-    `<rect x="${Number(X + 1.2)}" y="${Number(Y + 18)}" width="${Number(w - 2.4)}" height="54" rx="1.2" fill="${safeCol(lk.face)}" stroke="#aab0b7" stroke-width="0.3"/>`;
+    `<rect x="${Number(X + 1)}" y="${Number(Y + 1)}" width="${Number(w - 0.6)}" height="90" rx="2.2" fill="#000000" opacity="0.13"/>` +
+    `<rect class="dinbody" x="${Number(X + 0.3)}" y="${Number(Y)}" width="${Number(w - 0.6)}" height="90" rx="2.2" fill="${safeCol(lk.face)}" stroke="${on ? '#3b78e7' : '#3f454c'}" stroke-width="${on ? 2 : 0.5}"/>` +
+    `<path d="M${Number(X + 0.6)} ${Number(Y + 18)}H${Number(X + w - 0.6)}M${Number(X + 0.6)} ${Number(Y + 72)}H${Number(X + w - 0.6)}" stroke="#aab0b7" stroke-width="0.35"/>`;
+  for (let i = 1; i < poles && k !== 'term' && fp > 1; i++)
+    s += `<path d="M${Number(X + pw * i)} ${Number(Y + 1)}V${Number(Y + 89)}" stroke="#c3c8ce" stroke-width="0.3"/>`;
+  // the clamps: one big screw in a square window per pole (the centres — Y + 9 and Y + 81, where the wires come)
   if (k !== 'term')
     for (let i = 0; i < poles; i++) {
-      const xc = X + pw * (i + 0.5);
-      s += screwSvg(xc, Y + 9, Math.min(3.6, pw / 2 - 1.2)) + screwSvg(xc, Y + 81, Math.min(3.6, pw / 2 - 1.2));
+      const xc = X + pw * (i + 0.5),
+        sq = Math.min(13, pw < 12 ? pw - 1.4 : pw - 3.2);
+      s += screwSvg(xc, Y + 9, sq, lk.side) + screwSvg(xc, Y + 81, sq, lk.side);
     }
-  // the strip with the maker's name, the series
-  if (lk.brand && k !== 'term') {
-    s += `<rect x="${Number(X + 1.2)}" y="${Number(Y + 18.6)}" width="${Number(w - 2.4)}" height="5.2" fill="${safeCol(lk.acc)}"/>`;
-    s += fitText(xm, Y + 22.4, lk.brand, 3, w - 3.4, 'font-weight="700" fill="#ffffff"');
-    if (lk.series) s += fitText(xm, Y + 27.6, lk.series, 2.4, w - 3.4, 'fill="#3a4049"');
+  // the plate with the maker's name (the colour of the brand): on the first pole of a breaker, across the face of the others
+  const plW = brk ? fw : w;
+  if (lk.plate && k !== 'term') {
+    s += `<rect class="dinplate" x="${Number(X + 1.1)}" y="${Number(Y + 19.2)}" width="${Number(plW - 2.2)}" height="5.4" rx="0.5" fill="${safeCol(lk.acc)}"/>`;
+    if (plW < w - 1)
+      s += `<rect x="${Number(X + plW)}" y="${Number(Y + 19.2)}" width="${Number(w - plW - 1.1)}" height="1.1" fill="${safeCol(lk.acc)}"/>`;
+    s += fitText(X + 2, Y + 23.2, lk.plate, 3.1, plW - 4, 'font-weight="700" fill="#ffffff"', 'start');
   }
-  // the controls by kind (Y + 37 … Y + 64)
-  const lev = (x0, x1, col) => {
+  // the lever: big, on the whole width of the pole, the colour of the brand; the poles of one device joined by the common bar
+  const lev = (x0, x1, col, n0) => {
     let v = '';
-    const n = Math.max(1, Math.round((x1 - x0) / pw));
-    const lw = Math.min(8, pw * 0.55);
+    const n = n0 || Math.max(1, Math.round((x1 - x0) / pw));
+    const sp = (x1 - x0) / n,
+      lw = Math.max(4, Math.min(14, sp - 4.2));
     for (let i = 0; i < n; i++) {
-      const xc = x0 + ((x1 - x0) / n) * (i + 0.5);
-      v += `<rect x="${Number(xc - lw / 2 - 0.8)}" y="${Number(Y + 39)}" width="${Number(lw + 1.6)}" height="24" rx="1.2" fill="#c3c8ce" stroke="#8b939d" stroke-width="0.3"/><rect x="${Number(xc - lw / 2)}" y="${Number(Y + 40)}" width="${Number(lw)}" height="12" rx="1" fill="${safeCol(col)}"/><rect x="${Number(xc - lw / 2 + 0.6)}" y="${Number(Y + 40.6)}" width="${Number(lw - 1.2)}" height="2.2" rx="0.6" fill="#ffffff" opacity="0.55"/>`;
+      const xc = x0 + sp * (i + 0.5);
+      v +=
+        `<rect x="${Number(xc - lw / 2 - 0.8)}" y="${Number(Y + 41)}" width="${Number(lw + 1.6)}" height="23.4" rx="1" fill="#cfd4d9" stroke="#7b838c" stroke-width="0.35"/>` +
+        `<rect class="dinlever" x="${Number(xc - lw / 2)}" y="${Number(Y + 47.4)}" width="${Number(lw)}" height="16.2" rx="1" fill="${safeCol(col)}" stroke="#1f2328" stroke-width="0.3"/>` +
+        `<rect x="${Number(xc - lw / 2 + 0.5)}" y="${Number(Y + 52.2)}" width="${Number(lw - 1)}" height="10.8" rx="0.7" fill="#ffffff" opacity="0.14"/>`;
     }
     if (n > 1)
-      v += `<rect x="${Number(x0 + (x1 - x0) / n / 2 - 1)}" y="${Number(Y + 45)}" width="${Number(((x1 - x0) * (n - 1)) / n + 2)}" height="3.2" rx="1" fill="${safeCol(col)}"/>`;
+      v += `<rect x="${Number(x0 + sp / 2 - lw / 2)}" y="${Number(Y + 47.4)}" width="${Number(sp * (n - 1) + lw)}" height="4.4" rx="1" fill="${safeCol(col)}" stroke="#1f2328" stroke-width="0.3"/>`;
     return v;
   };
-  if (/^(mcb|main2)/.test(k) || k === 'rcbo' || /^uzo/.test(k)) {
-    s += lev(X, X + w, lever);
-    if (/^uzo/.test(k) || k === 'rcbo') {
-      s += `<rect x="${Number(X + w - 6.4)}" y="${Number(Y + 30.5)}" width="4.6" height="4.6" rx="0.6" fill="#f28c1e" stroke="#8a4b08" stroke-width="0.3"/><text x="${Number(X + w - 4.1)}" y="${Number(Y + 34)}" font-size="3.2" font-weight="700" text-anchor="middle" fill="#ffffff">T</text>`;
-      const ma = String(m.r || '').split('/')[1];
-      if (ma && w > 20) s += fitText(xm, Y + 68 - 3.6, ma.trim(), 2.4, w - 4, 'fill="#3a4049"');
+  const r = String(m.r || '').split(' ')[0];
+  // the rating: the generic place (the middle of the face); a kind with its own place sets rY (null — no rating)
+  let rY = Y + 34.6;
+  if (brk) {
+    rY = null;
+    s += lev(X, X + w, lever, fp);
+    // the series, the rating and the characteristic line on the first pole (left), the indicator window of every pole over the lever
+    const tw = fw - 3.6;
+    if (lk.series) s += fitText(X + 2, Y + 28.6, lk.series, 2.3, tw, 'fill="#3a4049"', 'start');
+    if (r) s += fitText(X + 2, Y + 34, r, 4.6, Math.min(tw, fw - 8), 'font-weight="700" fill="#1f2328"', 'start');
+    const ma = rcd ? String(m.r || '').split('/')[1] : '';
+    const ch = ma ? 'IΔn ' + ma.trim() : poles >= 3 && !/^(mcb1n|rcbo)$/.test(k) ? '400 V~' : '230 V~';
+    s += fitText(X + 2, Y + 38.4, ch, 1.9, fw - (rcd && fp === 1 ? 9.6 : 3.6), 'fill="#3a4049"', 'start');
+    for (let i = 0; i < fp; i++)
+      s += `<rect class="dinind" x="${Number(X + fw * (i + 1) - 5.2)}" y="${Number(Y + 31.4)}" width="3.4" height="2.4" rx="0.4" fill="#3fbf6a" stroke="#2b2f35" stroke-width="0.25"/>`;
+    if (rcd) {
+      // the test button «T» (orange) and «Test regularly»: on the last pole; on a one-place device — at the right of the characteristic line
+      const one = fp === 1,
+        tx = one ? X + w - 6.6 : X + w - fw / 2 - 2.6,
+        ty = one ? Y + 35 : Y + 26.4;
+      s += `<rect class="dintest" x="${Number(tx)}" y="${Number(ty)}" width="5.2" height="5.2" rx="0.6" fill="#f28c1e" stroke="#8a4b08" stroke-width="0.3"/><text x="${Number(tx + 2.6)}" y="${Number(ty + 4)}" font-size="3.6" font-weight="700" text-anchor="middle" fill="#ffffff">T</text>`;
+      if (!one) s += fitText(X + w - fw + 1.6, Y + 38.4, 'Test regularly', 1.6, fw - 3.2, 'fill="#3a4049"', 'start');
+      s += fitText(X + fw / 2, Y + 45.2, 'O-OFF', 1.7, fw - 4, 'font-weight="700" fill="#3a4049"');
     }
   } else if (/^surge/.test(k)) {
-    for (let i = 0; i < poles; i++)
-      s += `<rect x="${Number(X + pw * i + 1.2)}" y="${Number(Y + 37)}" width="${Number(pw - 2.4)}" height="26" rx="1.5" fill="#d84a3a"/><rect x="${Number(X + pw * (i + 0.5) - 3)}" y="${Number(Y + 40)}" width="6" height="4" fill="#3fbf6a"/>`;
+    // a cartridge per pole with the lamp of its phase (L1 yellow, L2 green, L3 red, N — the last pole of 2P / 4P — blue)
+    const ph = ['#f2d230', '#3fbf6a', '#e44b3c'];
+    const hasN = poles === 2 || poles === 4;
+    for (let i = 0; i < poles; i++) {
+      const c = hasN && i === poles - 1 ? '#2f6fd6' : ph[i % 3],
+        ls = Math.max(3, Math.min(9, pw - 6));
+      s +=
+        `<rect x="${Number(X + pw * i + 1.6)}" y="${Number(Y + 28)}" width="${Number(pw - 3.2)}" height="36" rx="1.2" fill="#f4f5f6" stroke="#7b838c" stroke-width="0.35"/>` +
+        `<rect class="dinlamp" x="${Number(X + pw * (i + 0.5) - ls / 2)}" y="${Number(Y + 42)}" width="${Number(ls)}" height="${Number(ls * 1.1)}" rx="0.6" fill="${safeCol(c)}" stroke="#2b2f35" stroke-width="0.3"/>`;
+    }
+    rY = r ? Y + 34 : null;
   } else if (/^meter/.test(k)) {
     s += `<rect x="${Number(X + 4)}" y="${Number(Y + 38)}" width="${Number(w - 8)}" height="13" rx="1" fill="#3b4a3f"/><text x="${Number(xm)}" y="${Number(Y + 47)}" font-size="6.5" fill="#c8e0c0" text-anchor="middle" font-family="monospace">00123.7</text><circle cx="${Number(X + 8)}" cy="${Number(Y + 57)}" r="1.6" fill="#e44b3c"/>`;
-  } else if (/relay|vrel|timer|smart|gw|rgb/.test(k)) {
+  } else if (k === 'relay' || k === 'vrel') {
+    // the voltage relay: the display «230» and the buttons T + ≡ −
+    s += `<rect x="${Number(X + 2.4)}" y="${Number(Y + 29)}" width="${Number(w - 4.8)}" height="13" rx="0.8" fill="#dfe5d8" stroke="#7b838c" stroke-width="0.35"/><text x="${Number(xm)}" y="${Number(Y + 39.4)}" font-size="9" fill="#59606a" text-anchor="middle" font-family="monospace">230</text>`;
+    const bl = ['T', '+', '≡', '−'],
+      nb = Math.max(2, Math.min(4, Math.floor((w - 3) / 7)));
+    for (let i = 0; i < nb; i++) {
+      const xc = X + ((i + 0.5) * w) / nb;
+      s += `<rect x="${Number(xc - 2.4)}" y="${Number(Y + 46)}" width="4.8" height="4.8" rx="0.6" fill="#f4f5f6" stroke="#59616a" stroke-width="0.35"/><text x="${Number(xc)}" y="${Number(Y + 49.6)}" font-size="3.4" font-weight="700" text-anchor="middle" fill="#2b2f35">${esc(bl[i])}</text>`;
+    }
+    rY = r ? Y + 58 : null;
+  } else if (/timer|smart|gw|rgb/.test(k)) {
     const scr = k === 'smart' || k === 'gw' ? '#2d5fa8' : k === 'timer' ? '#5b7fa0' : '#2b2f35';
     s += `<rect x="${Number(X + 3)}" y="${Number(Y + 38)}" width="${Number(w - 6)}" height="11" rx="1" fill="${safeCol(scr)}"/>`;
-    if (k === 'relay' || k === 'vrel')
-      s += `<text x="${Number(xm)}" y="${Number(Y + 46.5)}" font-size="7" fill="#ff6b5b" text-anchor="middle" font-family="monospace">230</text>`;
     const nb = Math.max(2, Math.min(4, Math.round(w / 9)));
     for (let i = 0; i < nb; i++)
       s += `<circle cx="${Number(X + ((i + 0.5) * w) / nb)}" cy="${Number(Y + 57)}" r="2.3" fill="${k === 'rgb' ? '#3fbf6a' : '#2b2f35'}"/>`;
@@ -801,14 +883,18 @@ export function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
     s += `<rect x="${Number(X + 2.5)}" y="${Number(Y + 37)}" width="${Number(w - 5)}" height="24" rx="2" fill="#a8b6c4"/><rect x="${Number(xm - 3)}" y="${Number(Y + 52)}" width="6" height="7" fill="#2b2f35"/>`;
   else if (k === 'dim')
     s += `<circle cx="${Number(xm)}" cy="${Number(Y + 50)}" r="7.5" fill="#2b2f35"/><line x1="${Number(xm)}" y1="${Number(Y + 43.5)}" x2="${Number(xm)}" y2="${Number(Y + 47.5)}" stroke="#f7f7f5" stroke-width="1"/>`;
-  else if (k === 'imp' || k === 'irel') s += lev(xm - pw / 2, xm + pw / 2, lever);
+  else if (k === 'imp' || k === 'irel') s += lev(xm - pw / 2, xm + pw / 2, lever, 1);
   else if (k === 'dinsock')
-    s += `<circle cx="${Number(xm)}" cy="${Number(Y + 50)}" r="12" fill="#e4e6e2" stroke="#8b939d" stroke-width="0.6"/><circle cx="${Number(xm - 7.5)}" cy="${Number(Y + 50)}" r="2" fill="#2b2f35"/><circle cx="${Number(xm + 7.5)}" cy="${Number(Y + 50)}" r="2" fill="#2b2f35"/>`;
-  else if (k === 'ind')
-    ['#3fbf6a', '#f2d15e', '#e44b3c'].forEach(
-      (c, i) => (s += `<circle cx="${Number(xm)}" cy="${Number(Y + 41 + i * 8)}" r="2.5" fill="${safeCol(c)}"/>`)
+    s += `<circle cx="${Number(xm)}" cy="${Number(Y + 50)}" r="12" fill="#f4f5f6" stroke="#59616a" stroke-width="0.6"/><circle cx="${Number(xm - 7.5)}" cy="${Number(Y + 50)}" r="2" fill="#2b2f35"/><circle cx="${Number(xm + 7.5)}" cy="${Number(Y + 50)}" r="2" fill="#2b2f35"/>`;
+  else if (k === 'ind') {
+    // the phase lamps: yellow, green, red
+    const ls = Math.max(4, Math.min(9, w - 6));
+    ['#f2d230', '#3fbf6a', '#e44b3c'].forEach(
+      (c, i) =>
+        (s += `<rect class="dinlamp" x="${Number(xm - ls / 2)}" y="${Number(Y + 38 + i * 8.4)}" width="${Number(ls)}" height="6.4" rx="0.6" fill="${safeCol(c)}" stroke="#2b2f35" stroke-width="0.3"/>`)
     );
-  else if (/^psu/.test(k)) {
+    rY = null;
+  } else if (/^psu/.test(k)) {
     for (let y = Y + 38; y < Y + 62; y += 4)
       s += `<rect x="${Number(X + 3)}" y="${Number(y)}" width="${Number(w - 6)}" height="1.6" fill="#b9bec4"/>`;
     s += `<circle cx="${Number(X + w - 5)}" cy="${Number(Y + 34)}" r="1.6" fill="#3fbf6a"/>`;
@@ -820,10 +906,11 @@ export function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
   else if (k === 'term')
     for (let i = 0; i < 3; i++)
       s += `<rect x="${Number(X + 0.6 + i * 5.8)}" y="${Number(Y + 4)}" width="5" height="82" rx="1" fill="${i === 2 ? '#b9c22e' : '#aeb3b8'}"/>`;
-  // the rating, the designation and the groups
-  const r = String(m.r || '').split(' ')[0];
-  if (r && k !== 'term') s += fitText(xm, Y + 34.6, r, w < 20 ? 4.4 : 5.2, w - 3, 'font-weight="700" fill="#1f2328"');
-  if (des && k !== 'term') s += fitText(xm, Y + 67.6, des, 3, w - 2.6, 'font-weight="700" fill="#1f2328"');
-  if (grp && k !== 'term') s += fitText(xm, Y + 71.4, grp, 2.6, w - 2.6, 'fill="#3a4049"');
+  // the series (other kinds), the rating, the designation and the groups
+  if (!brk && lk.series && k !== 'term' && !/^(relay|vrel)$/.test(k))
+    s += fitText(xm, Y + 28.6, lk.series, 2.3, w - 3.4, 'fill="#3a4049"');
+  if (r && rY && k !== 'term') s += fitText(xm, rY, r, w < 20 ? 4.4 : 5.2, w - 3, 'font-weight="700" fill="#1f2328"');
+  if (des && k !== 'term') s += fitText(xm, Y + 67.8, des, 3, w - 2.6, 'font-weight="700" fill="#1f2328"');
+  if (grp && k !== 'term') s += fitText(xm, Y + 71.2, grp, 2.4, w - 2.6, 'fill="#3a4049"');
   return s;
 }

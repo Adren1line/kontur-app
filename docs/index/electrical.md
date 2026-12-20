@@ -169,7 +169,7 @@ Modular wiring devices: mechanisms, back boxes, the block panel, keys of switche
 | `drawBlkPosts` | 182 | э | (view2d 1) |
 | `migrate.step(order 62)` | 293 | — |  |
 
-### src/blocks/electrical/din-modules.js (829 строк)
+### src/blocks/electrical/din-modules.js (916 строк)
 
 Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of real ones: - the common body of a module: a rear block 90 mm high, the terminal sh…
 
@@ -198,10 +198,10 @@ Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of rea
 | `comb3Spec` | 575 | в | The 3P comb bus in the list of parts: the pieces (poles of every run) are cut from bars of 1 m (`meta.comb.perBar` poles a bar, by EKF pin-… |
 | `comb3D` | 609 | в | A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles |
 | `duct3D` | 634 | в | The cable duct between rows: the channel with fingers (on the back plate) |
-| `dinLook` | 661 | — | The maker of a module kind for the drawing: the library record that draws the kind (`dinModelOf`) — brand, series and its colours |
-| `screwSvg` | 667 | — | A clamp screw of the front view: the head with a cross slot (Pozidriv), r — the radius, mm |
-| `fitText` | 676 | — | A text that keeps inside the width wd (squeezed by `textLength` when the estimate is wider) |
-| `moduleSvg` | 712 | в | Front view of a module for the drawing (mm), like the front of the real device: the clamp zones top and bottom with the cross screws (one p… |
+| `dinLook` | 681 | — | The maker of a module kind for the drawing: the library record that draws the kind (`dinModelOf`) — brand, series and its colours; `plate`… |
+| `screwSvg` | 692 | — | A clamp of the front view, like on the device: the square window of the clamp and the big screw head with a cross slot (Pozidriv) in it; (x… |
+| `fitText` | 705 | — | A text that keeps inside the width wd (squeezed by `textLength` when the estimate is wider); anchor — 'middle' (x — the centre) or 'start'… |
+| `moduleSvg` | 743 | в | Front view of a module for the drawing (mm), like the front of the real device: the clamp zones top and bottom with the cross screws (one p… |
 
 ### src/blocks/electrical/elec-api.js (73 строк)
 

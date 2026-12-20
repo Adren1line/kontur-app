@@ -2957,5 +2957,8 @@
     "routing",
     "building",
     "plumbing"
+  ],
+  "1720-pv2-din-front-look.test.js": [
+    "electrical"
   ]
 }

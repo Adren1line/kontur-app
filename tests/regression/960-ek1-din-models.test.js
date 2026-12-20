@@ -20,7 +20,7 @@
     // records of the database
     const all = libModelsOf('electrical', 'din');
     // the buses, the comb and the cross module are the models of the batch ek3 (tests 1161–1163)
-    const recs = all.filter(r => !r.meta.bus && !r.meta.kinds.some(k => k === 'comb' || k === 'cross'));
+    const recs = all.filter(r => !r.meta.bus && !r.meta.kinds.some(k => k === 'comb' || k === 'comb3' || k === 'cross'));
     ok(recs.length === 11, 'eleven models of the devices: ' + recs.length);
     for (const r of recs) {
       if (r.meta.conditional) continue;
@@ -31,7 +31,7 @@
     }
     const WANT = { mcb1: 'merlin-gerin-mcb-1p', mcb2: 'merlin-gerin-mcb-2p-c32n', mcb1n: 'merlin-gerin-mcb-2p-c32n', main2: 'merlin-gerin-mcb-2p-c60n', mcb4: 'merlin-gerin-mcb-4p-c60n', rcbo: 'merlin-gerin-rcbo-dpn-vigi', imp: 'merlin-gerin-tl-relay', irel: 'merlin-gerin-ri-relay', ind: 'merlin-gerin-indicator' };
     for (const [k, id] of Object.entries(WANT)) ok((dinModelOf(k) || {}).id === id, `kind ${k} → ${id}`);
-    ok([...new Set(dinModelKinds())].sort().join() === [...Object.keys(WANT), 'wifi', 'uzo', 'uzoA', 'uzoF', 'meter6', 'nbus', 'pebus', 'comb', 'cross'].sort().join(), 'the kinds of the models: ' + dinModelKinds().join());
+    ok([...new Set(dinModelKinds())].sort().join() === [...Object.keys(WANT), 'wifi', 'uzo', 'uzoA', 'uzoF', 'meter6', 'nbus', 'pebus', 'comb', 'comb3', 'cross'].sort().join(), 'the kinds of the models: ' + dinModelKinds().join());
     // kinds without a model of the same family stay drawn by the program
     for (const k of ['mcb3', 'uzo4', 'cont', 'cont4', 'dinsock', 'meter', 'meter3', 'surge', 'timer', 'blank', 'term'])
       ok(!dinModelOf(k), 'no model for ' + k);
