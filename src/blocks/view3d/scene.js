@@ -577,6 +577,11 @@ export function fitPixelRatio() {
   if (Math.abs(V3.r.getPixelRatio() - want) > 1e-6) V3.r.setPixelRatio(want);
   return tris;
 }
+/** Hides the hint of the navigation of the 3D window (#v3msg) once the user acted with the mouse there; a message of the 3D (an error) stays. */
+function v3NavHintOff() {
+  const m = $('#v3msg');
+  if (m && !V3.lost && /вращать/.test(m.textContent)) m.classList.add('seen');
+}
 export function init3D() {
   if (V3.inited) return true;
   if (!HAS3() || !THREE.OrbitControls) {
@@ -673,7 +678,10 @@ export function init3D() {
     onLost: () => {
       V3.lost = true;
       const m = $('#v3msg');
-      if (m) m.textContent = '3D: видеопамять сброшена браузером — восстанавливаю…';
+      if (m) {
+        m.textContent = '3D: видеопамять сброшена браузером — восстанавливаю…';
+        m.classList.remove('seen');
+      }
     },
     onRestored: () => {
       V3.lost = false;
@@ -683,6 +691,10 @@ export function init3D() {
     }
   });
   if (uiHooks.v3Init) uiHooks.v3Init();
+  // the hint of the navigation (a small line in the corner) goes away after the first action of the mouse in the 3D window; the messages of the 3D
+  // itself (no WebGL, the video memory dropped) are shown again by their own code (v3NavHintOff)
+  for (const t of ['pointerdown', 'wheel'])
+    r.domElement.addEventListener(t, v3NavHintOff, { once: true, passive: true });
   // camera: Ctrl+LMB orbit, Ctrl+RMB (or RMB / MMB) pan; OrbitControls swaps rotate/pan when Ctrl is held, hence the inverted map
   host.addEventListener(
     'pointerdown',

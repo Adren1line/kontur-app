@@ -171,11 +171,11 @@
 | `src/blocks/view3d/network-view.js` | 172 | Network view: highlight engineering networks, x-ray other elements, clipping |
 | `src/blocks/view3d/placing.js` | 365 | Drawing and placing in 3D: points from surfaces or the work plane |
 | `src/blocks/view3d/quality.js` | 61 | 3D surface quality: automatic by camera distance or fixed |
-| `src/blocks/view3d/scene.js` | 972 | three.js scene, materials, mesh groups, 3D view state |
+| `src/blocks/view3d/scene.js` | 984 | three.js scene, materials, mesh groups, 3D view state |
 | `src/blocks/view3d/section-caps.js` | 674 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
 | `src/blocks/view3d/surface.js` | 283 | Materials of the surfaces with a texture: procedural pictures drawn on a canvas (no files, cached by key, light), the finish (matt / semi-matt / gloss — roughn… |
 
-Итого: 13 модулей, 6060 строк.
+Итого: 13 модулей, 6072 строк.
 <!-- auto:end -->
 
 ## Инварианты

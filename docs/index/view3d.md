@@ -183,7 +183,7 @@ Drawing and placing in 3D: points from surfaces or the work plane
 | `tqCycle` | 48 | в |  |
 | `initQuality` | 59 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/view3d/scene.js (972 строк)
+### src/blocks/view3d/scene.js (984 строк)
 
 three.js scene, materials, mesh groups, 3D view state
 
@@ -215,14 +215,15 @@ three.js scene, materials, mesh groups, 3D view state
 | `xrayMat` | 497 | в | The translucent material of the «Рентген» view for a mesh of colour rgb (0..1): a cold tint of its colour at 0.18, no depth write |
 | `meshGroup` | 504 | э | (building 16, electrical 8, furniture 6, hvac 6, finishes 5, network 2, plumbing 2, shell 2, assembly 1, commands 1, heating 1, mep 1, routing 1, views 1) |
 | `fitPixelRatio` | 567 | в | Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn with a lower ratio,… |
-| `init3D` | 580 | э | (views 4) |
-| `fitCamProj` | 798 | — | The projection of the 3D window: the aspect of the window and, in the view from a camera of the project (`V3.camView`), its lens — the fiel… |
-| `setCamView` | 867 | э | Switches the 3D window to the view from a camera of the project or back (null) (views 1) |
-| `camLocked` | 885 | в | Is the 3D window in the view from a camera that is locked («Зафиксировать камеру»): the gestures do not move the view |
-| `camNavDone` | 894 | — | The end of a gesture that moved the 3D window: in the view from a camera that is not locked, `V3.camView.onNav` (views/camera.js) writes th… |
-| `camShot` | 912 | э | A picture of the view from a camera exactly `w` × `h` px (PNG data URL): the drawing buffer is set to that size for one frame, the lens is… (views 1) |
-| `req3` | 951 | э | (mep 4, shell 3, views 3, commands 1, furniture 1) |
-| `cats3` | 966 | в |  |
+| `v3NavHintOff` | 581 | — | Hides the hint of the navigation of the 3D window (#v3msg) once the user acted with the mouse there; a message of the 3D (an error) stays |
+| `init3D` | 585 | э | (views 4) |
+| `fitCamProj` | 810 | — | The projection of the 3D window: the aspect of the window and, in the view from a camera of the project (`V3.camView`), its lens — the fiel… |
+| `setCamView` | 879 | э | Switches the 3D window to the view from a camera of the project or back (null) (views 1) |
+| `camLocked` | 897 | в | Is the 3D window in the view from a camera that is locked («Зафиксировать камеру»): the gestures do not move the view |
+| `camNavDone` | 906 | — | The end of a gesture that moved the 3D window: in the view from a camera that is not locked, `V3.camView.onNav` (views/camera.js) writes th… |
+| `camShot` | 924 | э | A picture of the view from a camera exactly `w` × `h` px (PNG data URL): the drawing buffer is set to that size for one frame, the lens is… (views 1) |
+| `req3` | 963 | э | (mep 4, shell 3, views 3, commands 1, furniture 1) |
+| `cats3` | 978 | в |  |
 
 ### src/blocks/view3d/surface.js (283 строк)
 

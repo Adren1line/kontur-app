@@ -352,6 +352,9 @@
     await frame();
     await shot('node-assembled');
     // --- 8. the fasteners: offered by the step (ghosts), confirmed; one set by hand and turned
+    // the block of the assembly is folded (TASK-mui1): its line unfolds it, then «Предложить по шагу»
+    ok(!(await pg.isVisible('#mepmSide [data-c="offer"]')), 'the block of the assembly is folded by default');
+    await pg.click('#mepmAsm > summary');
     await pg.click('#mepmSide [data-c="offer"]');
     await pg.waitForTimeout(350);
     const offer = await pg.evaluate(() => {
@@ -400,8 +403,9 @@
       /Хомут DN110 → (стена|плита)/.test(await pg.textContent('#mepmPart')),
       'the panel of the fastener: its two points and the surface'
     );
-    await pg.click('#mepmPart [data-turn="15"]');
-    await pg.click('#mepmPart [data-turn="15"]');
+    // the turn of the fastener — on the panel at the part (TASK-mui1)
+    await pg.click('#mepmFloat [data-turn="15"]');
+    await pg.click('#mepmFloat [data-turn="15"]');
     await pg.waitForTimeout(350);
     const cl2 = await pg.evaluate(() => {
       const M = window.__kontur.mep,

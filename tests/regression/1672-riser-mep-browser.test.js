@@ -213,7 +213,7 @@
       wp && wp.k === 'wall' && Math.abs(Math.abs(wp.n[1]) - 1) < 1e-6 && Math.abs(wp.o[1] - 100) < 1,
       'the plane of the wall face: ' + JSON.stringify(wp)
     );
-    await pg.click('#mepmTools [data-c="wpview"]');
+    await pg.click('#mepmBar [data-c="wpview"]');
     await pg.waitForTimeout(600);
     const look = await pg.evaluate(() => {
       const V3 = window.__kontur.V3;

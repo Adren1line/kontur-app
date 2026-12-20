@@ -14,7 +14,7 @@
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
 | 40 | (встроена) | src/blocks/view3d/build.js:1382 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
-| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:431) | src/blocks/mep/mepm-mode.js:437 | mep |
+| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:437) | src/blocks/mep/mepm-mode.js:443 | mep |
 | 95 | again | src/blocks/mep/mepsim-ui.js:454 | mep |
 
 ## guardChange
@@ -46,7 +46,7 @@
 | 50 (по умолчанию) | (встроена) | src/blocks/building/slabs/wall-cap.js:302 | null |
 | 50 (по умолчанию) | (встроена) | src/blocks/view2d/viewport.js:165 | view2d |
 | 50 (по умолчанию) | (встроена) | src/blocks/views/sheet-win.js:164 | views |
-| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:431) | src/blocks/mep/mepm-mode.js:438 | mep |
+| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:437) | src/blocks/mep/mepm-mode.js:444 | mep |
 | 95 | again | src/blocks/mep/mepsim-ui.js:455 | mep |
 
 ## docDefaults
@@ -205,8 +205,8 @@
 | Событие | Излучают | Слушают |
 |---|---|---|
 | `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/electrical/panel.js:928; src/blocks/furniture/mini3d.js:540; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
-| `mep:mode` | src/blocks/mep/mepm-mode.js:153; src/blocks/mep/mepm-mode.js:184 | src/blocks/mep/mepm-mode.js:479; src/blocks/mep/mepsim-ui.js:433 |
-| `mep:open` | src/blocks/assembly/asm-type.js:765 | src/blocks/mep/mepm-mode.js:439 |
+| `mep:mode` | src/blocks/mep/mepm-mode.js:153; src/blocks/mep/mepm-mode.js:184 | src/blocks/mep/mepm-mode.js:485; src/blocks/mep/mepsim-ui.js:433 |
+| `mep:open` | src/blocks/assembly/asm-type.js:765 | src/blocks/mep/mepm-mode.js:445 |
 | `model:ents-changed` | src/core/history.js:441 | — |
 
 ## specSection

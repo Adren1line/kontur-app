@@ -317,7 +317,12 @@
       (await pg.evaluate(tee => !!window.__kontur.mep.mepmAsm().parts.find(p => p.id === tee).lock, tee)) && (await undoN()) === u5 + 1,
       'the tee is locked by one undo step'
     );
-    ok(/Открепить/.test(await pg.textContent('#mepmPart')), 'the panel of the locked tee: «Открепить»');
+    // the lock is on the panel at the part (TASK-mui1): pressed, «Открепить»; the card of the part says it is locked
+    ok(
+      (await pg.getAttribute('#mepmFloat [data-c="unlock"]', 'aria-label')) === 'Открепить деталь (L)' &&
+        /Закреплена/.test(await pg.textContent('#mepmPart')),
+      'the panel of the locked tee: «Открепить»'
+    );
     await cam(...(await partW(tee)), 900, Math.PI + 0.35, 0.55);
     await pg.waitForTimeout(400);
     await close('06-tee-locked-icon');

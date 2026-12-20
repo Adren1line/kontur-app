@@ -24,7 +24,7 @@ import { log } from '../uikit/index.js';
 import { V3, applyClip, applySel3D, req3, sceneState, setNV, setView, sync3D } from '../view3d/index.js';
 import { MEPM, mepmAsm, mepmSys } from './mepm-core.js';
 import { MEPC, MEPED, mepmCmd, mepmPlanePick, mepmRefresh } from './mepm-ed.js';
-import { MEPACT, mepmUIOff, mepmUIOn } from './mepm-ui.js';
+import { MEPACT, mepmPalToggle, mepmUIOff, mepmUIOn } from './mepm-ui.js';
 import { MEPV, mepmDraw, mepmOverlayOff, mepmOverlayOn, mepmXPortAt } from './mepm-view.js';
 
 /** The layers of the structures the preset «С конструкциями» shows denser (the layer of the type record). */
@@ -380,7 +380,7 @@ uiHooks.v3Dbl = ev => {
   if (id && e) MEPED.select(MEPED.V.group(e, id));
   return true;
 };
-/** The keys of the mode from the whole page (capture): Esc steps the command back, then leaves the mode; the keys of the editor do not reach the command line. */
+/** The keys of the mode from the whole page (capture): Esc steps the command back, then leaves the mode; B folds the palette; the keys of the editor do not reach the command line. */
 function mepmKey(ev) {
   if (!MEPM.on) return;
   const t = ev.target || {};
@@ -419,6 +419,12 @@ function mepmKey(ev) {
   if (/^[pPзЗ]$/.test(ev.key)) {
     eat();
     mepmCmd('wp');
+    return;
+  }
+  // B — fold / unfold the palette of the series («библиотека»; the Russian layout: И)
+  if (/^[bBиИ]$/.test(ev.key) && !ev.altKey) {
+    eat();
+    mepmPalToggle();
     return;
   }
   if (!st.tool && !st.sel.length) return;

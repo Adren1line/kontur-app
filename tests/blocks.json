@@ -2922,5 +2922,10 @@
   "1675-mep-vertical-plane.test.js": [
     "mep",
     "assembly"
+  ],
+  "1690-mep-ui-simple-browser.test.js": [
+    "mep",
+    "view3d",
+    "shell"
   ]
 }

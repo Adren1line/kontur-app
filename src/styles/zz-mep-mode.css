@@ -41,9 +41,19 @@
   right: 8px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 8px;
-  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
+  white-space: nowrap;
+}
+.mepm-slot:empty {
+  display: none;
+}
+.mepm-slot {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
 }
 .mepm-grow {
   flex: 1;
@@ -57,8 +67,12 @@
 .mepm-seg button {
   border: 0;
   background: transparent;
-  padding: 5px 10px;
+  padding: 4px 9px;
   cursor: pointer;
+}
+.mepm-seg.mepm-sm button {
+  padding: 4px 7px;
+  font-size: 12px;
 }
 .mepm-seg button.on {
   background: var(--accent);
@@ -66,17 +80,30 @@
   font-weight: 600;
 }
 .mepm-sys {
-  padding: 4px 10px;
+  padding: 2px 4px;
   border-radius: 9px;
   background: var(--c);
   color: #fff;
   font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mepm-sys select {
+  border-color: transparent !important;
+  min-height: 24px !important;
 }
 .mepm-bar label {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   color: var(--muted);
+  font-size: 12px;
+}
+.mepm-bar label select {
+  min-height: 24px;
+  padding: 2px 4px;
+  color: var(--fg);
 }
 .mepm select,
 .mepm input[type='number'],
@@ -89,12 +116,12 @@
   min-height: 26px;
 }
 .mepm-bar > button,
-.mepm-tools button,
-.mepm-btns button {
+.mepm-btns button,
+.mepm-float button {
   border: 1px solid var(--line);
   background: var(--panel2);
   border-radius: 8px;
-  padding: 5px 10px;
+  padding: 4px 9px;
   cursor: pointer;
 }
 .mepm button.pri {
@@ -108,44 +135,272 @@
 }
 .mepm-tools {
   position: absolute;
-  top: 56px;
+  top: 52px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 4px;
-  padding: 5px;
-  max-width: calc(100% - 560px);
-  flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
 }
-.mepm-tools button.on {
+.mepm-tg {
+  display: flex;
+  gap: 2px;
+}
+.mepm-tb {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+.mepm-tb:hover {
+  background: var(--panel2);
+}
+.mepm-tb.on {
   background: var(--accent);
-  border-color: var(--accent);
   color: #fff;
 }
-.mepm-tools i {
+.mepm-tb .mepm-tn {
+  font-size: 12px;
+}
+/* the name of a command as a quick tip under its icon */
+.mepm-tb[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgb(24 28 34 / 92%);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+}
+#mepmMoreB {
+  font-size: 18px;
+  line-height: 1;
+}
+#mepmMoreB.dot::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e8a020;
+}
+.mepm-tools > i,
+.mepm-float i {
+  align-self: stretch;
   width: 1px;
   background: var(--line);
-  margin: 2px 3px;
+  margin: 4px 3px;
+}
+.mepm-morew {
+  position: relative;
+}
+.mepm-more {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  padding: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 6px 22px rgb(0 0 0 / 16%);
+}
+.mepm-more[hidden],
+.mepm-more button[hidden] {
+  display: none;
+}
+.mepm-more button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  border-radius: 7px;
+  padding: 6px 8px;
+  text-align: left;
+  cursor: pointer;
+}
+.mepm-more button:hover {
+  background: var(--panel2);
+}
+.mepm-more button.on {
+  background: var(--accent);
+  color: #fff;
+}
+.mepm-ico {
+  flex: none;
+}
+/* the panel of the actions at the selected part */
+.mepm-float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+  white-space: nowrap;
+}
+.mepm-float[hidden] {
+  display: none;
+}
+.mepm-float button {
+  padding: 3px 6px;
+  font-size: 12px;
+  min-height: 26px;
+}
+.mepm-float .mepm-ib {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  background: transparent;
+  border-color: transparent;
+}
+.mepm-float .mepm-ib:hover {
+  background: var(--panel2);
+}
+.mepm-float .mepm-ib.on {
+  background: #ffd34d;
+  border-color: #e0b22a;
+  color: #1b1f25;
+}
+.mepm-flen {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-right: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.mepm .mepm-flen input {
+  width: 64px;
+}
+.mepm-fn {
+  color: var(--muted);
+  padding: 0 4px;
 }
 .mepm-pal,
 .mepm-side {
   position: absolute;
-  top: 56px;
+  top: 52px;
   bottom: 36px;
-  width: 262px;
+  width: 240px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   scrollbar-width: thin;
 }
 .mepm-pal {
   left: 8px;
 }
+/* folded: one button */
+.mepm.palshut .mepm-pal {
+  bottom: auto;
+  width: auto;
+  overflow: visible;
+}
+.mepm-palopen {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 6px 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 12%);
+}
+.mepm-palh {
+  display: flex;
+  gap: 4px;
+}
+.mepm-palh .mepm-q {
+  flex: 1;
+  min-width: 0;
+}
+.mepm-palx {
+  flex: none;
+  width: 30px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.mepm-sercard {
+  padding: 6px 8px;
+}
+/* the settings: only as tall as their content (a part selected — its card, else the folded block of the assembly) */
 .mepm-side {
   right: 8px;
-  width: 286px;
+  width: 276px;
+  bottom: auto;
+  max-height: calc(100% - 96px);
+}
+.mepm-asm > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+}
+.mepm-asm > summary::-webkit-details-marker {
+  display: none;
+}
+.mepm-asm > summary b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mepm-card .mepm-btns button {
+  padding: 3px 7px;
+}
+.mepm-asm > summary b::before {
+  content: '▸ ';
+  color: var(--muted);
+}
+.mepm-asm[open] > summary b::before {
+  content: '▾ ';
+}
+.mepm-asm[open] > summary {
+  margin-bottom: 5px;
+}
+.mepm-badge {
+  font-style: normal;
+  font-size: 11.5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--panel2);
+  color: #1e9e6a;
+}
+.mepm-badge.warn {
+  color: #a86a00;
+}
+.mepm-badge.bad {
+  color: var(--danger, #e23c3c);
 }
 .mepm-card {
   padding: 9px 10px;
@@ -156,21 +411,23 @@
   margin-bottom: 5px;
 }
 .mepm-ser {
-  background: var(--panel2);
-  border-radius: 8px;
-  padding: 5px 8px;
-  margin-bottom: 7px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .mepm-dns {
   display: flex;
-  gap: 5px;
+  gap: 3px;
   flex-wrap: wrap;
 }
 .mepm-dns button {
   border: 1px solid var(--line);
   background: var(--panel2);
   border-radius: 999px;
-  padding: 3px 9px;
+  padding: 2px 7px;
+  font-size: 12px;
   cursor: pointer;
 }
 .mepm-dns button.on {
@@ -336,18 +593,65 @@
 }
 .mepm-hint {
   position: absolute;
-  left: 278px;
-  right: 302px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 600px);
   bottom: 180px;
-  padding: 7px 11px;
+  padding: 3px 4px 3px 11px;
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
   color: var(--muted);
-  min-height: 20px;
+  font-size: 12px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 .mepm-hint > span {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mepm-hint > span:empty + label[hidden] + .mepm-helpb {
+  margin-left: -8px;
+}
+.mepm-helpb {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 0;
+}
+.mepm-help {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 216px;
+  width: min(560px, calc(100% - 600px));
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 6px 22px rgb(0 0 0 / 16%);
+}
+.mepm-help[hidden] {
+  display: none;
+}
+.mepm-help p {
+  margin: 5px 0 0;
+}
+.mepm-helpx {
+  float: right;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--muted);
 }
 .mepm-hint label {
   display: inline-flex;
@@ -371,8 +675,23 @@
   width: auto;
   max-height: 38%;
 }
-.mepm.ro .mepm-bar label {
+.mepm.ro .mepm-bar label,
+.mepm.ro .mepm-bar .mepm-seg {
   display: none;
+}
+.mepm.ro .mepm-bar {
+  gap: 5px;
+}
+.mepm.ro .mepm-sys {
+  padding: 4px 8px;
+  max-width: 46%;
+}
+.mepm.ro .mepm-roinfo {
+  font-size: 11px;
+}
+.mepm.ro .mepm-bar > button,
+.mepm.ro #mepsimBtn {
+  padding: 4px 8px;
 }
 /* the mode has its own bars: the bar over the 3D window, the side panel and its switch are put away while it is on */
 html[data-mep] #v3bar,

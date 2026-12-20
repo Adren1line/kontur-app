@@ -24,7 +24,9 @@ export const MEPV = {
   sig: '',
   raf: 0,
   line: null,
-  tip: ''
+  tip: '',
+  /** Called after each redraw of the overlay (the camera moved or the data changed): the panel at the selected part follows it (mepm-ui.js). */
+  after: null
 };
 
 /** The map of the axes of the assembly being edited to the level (the identity while there is no assembly). */
@@ -222,6 +224,7 @@ export function mepmOverlayOn() {
       MEPV.dirty = false;
       try {
         mepmOverlay();
+        if (MEPV.after) MEPV.after();
       } catch (err) {
         console.error('mep overlay', err);
       }
@@ -242,6 +245,48 @@ function mepmMid(Y, pt) {
   const pts = ax.length ? ax.flatMap(s => [s.a, s.b]) : Y.kit.ports(pt).map(q => q.p);
   if (!pts.length) return pt.p;
   return [0, 1, 2].map(i => pts.reduce((s, p) => s + p[i], 0) / pts.length);
+}
+/**
+ * The screen place of the parts ids of the assembly being edited (px from the corner of the 3D window): { x, y — the middle, x0, y0, x1, y1 — the box
+ * of their ports and middles, ok — all in front of the camera }, or null when there is no assembly or no such part. The panel of the actions at the
+ * selected part stands by it (over the box, so that it covers neither the part nor its neighbours along it).
+ */
+export function mepmPartScreen(ids) {
+  const e = mepmAsm(),
+    Y = mepmSys();
+  if (!e || !Y || !ids || !ids.length) return null;
+  const W = mepmW();
+  const pts = ids.map(id => e.parts.find(p => p.id === id)).filter(Boolean);
+  if (!pts.length) return null;
+  const mids = pts.map(pt => mepmProjW(W.pt(mepmMid(Y, pt))));
+  const all = mids.concat(pts.flatMap(pt => Y.kit.ports(pt).map(q => mepmProjW(W.pt(q.p)))));
+  return {
+    x: mids.reduce((s, q) => s + q.x, 0) / mids.length,
+    y: mids.reduce((s, q) => s + q.y, 0) / mids.length,
+    x0: Math.min(...all.map(q => q.x)),
+    x1: Math.max(...all.map(q => q.x)),
+    y0: Math.min(...all.map(q => q.y)),
+    y1: Math.max(...all.map(q => q.y)),
+    ok: mids.every(q => q.ok)
+  };
+}
+/**
+ * The screen points of the whole assembly being edited (px from the corner of the 3D window): of each part its ports, its middle and the points between
+ * them — the panel at the selected part looks for the place that covers the fewest of them.
+ */
+export function mepmScreenPts() {
+  const e = mepmAsm(),
+    Y = mepmSys();
+  if (!e || !Y) return [];
+  const W = mepmW();
+  const out = [];
+  for (const pt of e.parts) {
+    const m = mepmMid(Y, pt);
+    out.push(mepmProjW(W.pt(m)));
+    for (const q of Y.kit.ports(pt))
+      for (const t of [0.25, 0.5, 0.75, 1]) out.push(mepmProjW(W.pt([0, 1, 2].map(i => m[i] + (q.p[i] - m[i]) * t))));
+  }
+  return out.filter(q => q.ok);
 }
 /** Draws a padlock (the sign of a locked part, `part.lock`) at the screen point q of the overlay context g. */
 function mepmLockIcon(g, q) {

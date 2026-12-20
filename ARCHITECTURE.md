@@ -1147,6 +1147,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.247 — упрощённый интерфейс MEP-режима
+
+- mui1: `mep/mepm-ui.js` (верхняя строка `#mepmBar`, `#mepmBarSlot`, значки команд и «⋯», компактная палитра, `#mepmFloat` — панель у детали), `mepm-view.js` (`MEPV.after`, `mepmPartScreen`, `mepmScreenPts`), клавиша B; `view3d/scene.js` (`v3NavHintOff`); тест 1690, обновлены 1560, 1623, 1672.
+
 ## v59.246 — MEP: вода, стояк, вертикальная плоскость, замок
 
 - mep4: автотрасса POLO-KAL NG, `sewSlopeMin` (1/D) везде, `SEW_MIN` удалена, `sfitChain`, `pkAim`, `checks-plumbing` по фактическим высотам, `asmSwap` с переходом, `mepm-levels.js`; тесты 1545–1551.

@@ -1,11 +1,15 @@
 /**
  * blocks/mep/mepm-ui
  *
- * The panels of the MEP mode over the main 3D window: the mepmBarDraw of the mode (the switch «Архитектура / Инженерия (MEP)», the system, what is shown, the
- * cut of the view, the variants «авто / вручную», «Готово»), the mepmBarDraw of the commands, the palette of the series on the left (the families, the DN, the
- * search), the settings of the selected part on the right (the article, DN, the angle, the length, the turn, the slope, the flow, the ports, a fastener),
- * the composition and the remarks of the assembly, the fasteners offered by the step, the hint with the field of the typed number. On a phone the mode is
- * view only: the palette, the commands and the fields are not built.
+ * The panels of the MEP mode over the main 3D window (TASK-mui1 — the simple layout): one compact row of the mode at the top (the switch «Архитектура /
+ * MEP», the system, what is shown, the cut of the view, the variants «авто / вручную», a free slot for the tools of other tasks, «Симуляция», «Готово»);
+ * the compact bar of the commands by icons with their names as tips — the frequent ones are seen, the rare ones are in «⋯» (the group «Инструменты»
+ * takes new commands, MEP_TOOLS); the palette of the series on the left — folded by its button or the key B, compact by default (the families closed,
+ * the search on the top); the small panel of the actions at the selected part itself (the length, the turn 15 / 45 / 90 / 180°, the lock, delete —
+ * mepmFloatHTML, it follows the camera); the settings of the selected part on the right only while a part is selected (the article, DN, the angle, the
+ * length, the slope, the flow, the ports, a fastener); the composition and the remarks of the assembly as a folded block; one short line of the hint at
+ * the bottom with the field of the typed number and «?» for the whole help. On a phone the mode is view only: the palette, the commands and the fields
+ * are not built.
  */
 import { asmPart, asmSummary, asmSys, asmSystems, asmVariantInfo } from '../assembly/index.js';
 import { esc, escNum } from '../uikit/index.js';
@@ -26,11 +30,16 @@ import {
   mepmRiserGrip,
   mepmRiserNudge
 } from './mepm-ed.js';
-import { mepmDraw } from './mepm-view.js';
+import { MEPV, mepmDraw, mepmPartScreen, mepmScreenPts } from './mepm-view.js';
 
 /** What the mode asks of its owner (mepm-mode.js fills it): exit(), show(v), scope(v), variant(v), fromAuto(). */
 export const MEPACT = { exit() {}, show() {}, scope() {}, variant() {}, fromAuto() {}, system() {} };
-const MEPUIS = { root: null, q: '', fam: 'elbow', hint: '' };
+/**
+ * The state of the panels (not a part of the document): q — the search text, fam — the open family of the palette ('' — all closed, the compact
+ * palette), hint — the whole text of the hint, palShut — the palette is folded, asmOpen — the block of the assembly is unfolded, more — the menu «⋯» is
+ * open, help — the whole help is shown.
+ */
+const MEPUIS = { root: null, q: '', fam: '', hint: '', palShut: false, asmOpen: false, more: false, help: false };
 /** Marks a string that is ready markup (its pieces are escaped where it is built), for the HTML lint. */
 const mepmHtml = s => s;
 /** A number with the decimal comma. */
@@ -47,22 +56,104 @@ const MEP_SCOPE = [
   ['level', 'этаж'],
   ['house', 'дом']
 ];
+/**
+ * The commands of the bar of the mode: [command of mepmCmd, name, tip, rare]. The frequent ones are seen as icons, the rare ones (rare = true) are in the
+ * menu «⋯» with their names. A new command of the mode (a tool of another task) is one more row; without its icon in MEP_ICO it shows its name.
+ */
 const MEP_TOOLS = [
   ['sel', 'Выбор', 'Выбор деталей и активного порта'],
   ['line', 'Труба', 'Труба линией: от порта или точки до точки, программа нарежет трубы серии'],
   ['conn', 'Соединить', 'Соединить порт одной детали с портом другой'],
-  ['disc', 'Разъединить', 'Разъединить соединённый порт'],
   ['move', 'Перенести', 'Перенести выбранные детали'],
-  ['copy', 'Копировать', 'Копировать выбранные детали'],
   [
     'riser',
     'Стояк',
     'Стояк канализации через этажи: точка на полу, затем этажи «с … по …» или отметки (Enter — этот этаж) · СТОЯК'
   ],
   ['clamp', 'Крепление', 'Хомут на трубу: точка на трубе, шпилька до ближайшей стены или плиты'],
-  ['dock', 'Состыковать', 'Состыковать свободные порты с выпусками приборов и стояком рядом (до 40 мм)'],
-  ['del', 'Удалить', 'Удалить выбранные детали (Delete)']
+  ['del', 'Удалить', 'Удалить выбранные детали (Delete)'],
+  ['disc', 'Разъединить', 'Разъединить соединённый порт', true],
+  ['copy', 'Копировать', 'Копировать выбранные детали', true],
+  ['dock', 'Состыковать', 'Состыковать свободные порты с выпусками приборов и стояком рядом (до 40 мм)', true]
 ];
+/** The icons of the commands and the actions (inline SVG 20×20, stroke — the colour of the text): static markup, no data in it. */
+const MEP_ICO = {
+  sel: '<path d="M5 3l11 6.5-5 1.3L8.6 16z"/>',
+  line: '<path d="M3 13L13 3M7 17L17 7"/>',
+  conn: '<circle cx="4.5" cy="10" r="2.5"/><circle cx="15.5" cy="10" r="2.5"/><path d="M7 10h6"/>',
+  disc: '<circle cx="4" cy="10" r="2.5"/><circle cx="16" cy="10" r="2.5"/><path d="M6.5 10h2M11.5 10h2"/>',
+  move: '<path d="M10 2v16M2 10h16M7.5 4.5L10 2l2.5 2.5M7.5 15.5L10 18l2.5-2.5M4.5 7.5L2 10l2.5 2.5M15.5 7.5L18 10l-2.5 2.5"/>',
+  copy: '<rect x="3" y="3" width="10" height="10" rx="1.5"/><path d="M7 15.5V17h10V7h-1.5"/>',
+  clamp: '<circle cx="10" cy="13" r="4"/><path d="M10 9V2.5M6.5 2.5h7"/>',
+  dock: '<rect x="12" y="4.5" width="5.5" height="11" rx="1"/><path d="M2 10h7.5M7 7.5L9.5 10 7 12.5"/>',
+  del: '<path d="M4 6h12M8 6V4h4v2M6 6l1 10.5h6L14 6"/>',
+  undo: '<path d="M7.5 4.5L4 8l3.5 3.5M4 8h8.5a4 4 0 010 8H10"/>',
+  redo: '<path d="M12.5 4.5L16 8l-3.5 3.5M16 8H7.5a4 4 0 000 8H10"/>',
+  lock: '<rect x="5" y="9" width="10" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 016 0V9"/>',
+  unlock: '<rect x="5" y="9" width="10" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 015.8-1"/>',
+  riser: '<path d="M10 2v16"/><circle cx="10" cy="10" r="3"/><path d="M10 7h4M10 13h-4"/>',
+  wpview:
+    '<rect x="4" y="4" width="12" height="12" rx="1"/><circle cx="10" cy="10" r="1.6"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2"/>',
+  group:
+    '<circle cx="5" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="15" cy="15" r="2"/><path d="M7 5h6M6.4 6.4l7.2 7.2"/>'
+};
+/** The icon k as markup (a command without an icon — none: its name is shown instead). */
+function mepmIco(k) {
+  const d = MEP_ICO[k];
+  return d
+    ? mepmHtml(
+        '<svg class="mepm-ico" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          d +
+          '</svg>'
+      )
+    : '';
+}
+/** A button of the bar of the commands: the icon with the name as a tip (no icon — the name itself). */
+function mepmToolBtn(c, n, t) {
+  const ico = mepmIco(c);
+  return mepmHtml(
+    '<button data-c="' +
+      esc(c) +
+      '" class="mepm-tb" aria-label="' +
+      esc(n) +
+      '" data-tip="' +
+      esc(n) +
+      '" title="' +
+      esc(t) +
+      '">' +
+      (ico || '<span class="mepm-tn">' + esc(n) + '</span>') +
+      '</button>'
+  );
+}
+/** A row of the menu «⋯»: the icon and the name. */
+function mepmMoreBtn(c, n, t) {
+  return mepmHtml(
+    '<button data-c="' + esc(c) + '" title="' + esc(t) + '">' + mepmIco(c) + '<span>' + esc(n) + '</span></button>'
+  );
+}
+/**
+ * The short line of the hint for the whole text t (the hints of the editor, mepm-ed.js MEP_HINT): by the start of the text; the angle of an insert and
+ * the axis of a line are kept. Another text — its first sentence.
+ */
+function mepmHintShort(t) {
+  const s = String(t || '');
+  if (!s) return '';
+  const tail = (s.match(/\s(Поворот: [^.]*\.|Ось: [^.]*\.)$/) || [])[1] || '';
+  const map = [
+    [/^Щелчок по детали/, 'Щелчок — выбрать деталь или порт · деталь в палитре — вставить · Esc — выйти'],
+    [/^Вставка:/, 'Вставка: щелчок — поставить · Tab — другой порт · R / Q / W / F — поворот'],
+    [/^Труба линией/, 'Труба: точка → точка или длина числом · X / Y / Z — по оси · Esc — закончить'],
+    [/^Крепление:/, 'Крепление: укажите точку на трубе'],
+    [/^Стояк: укажите/, 'Стояк: точка на полу, затем Enter (этот этаж) или этажи «с … по …»'],
+    [/^Стояк: Enter/, 'Стояк: Enter — этот этаж · два числа — этажи «с … по …» или отметки, мм'],
+    [/^Вертикальная рабочая/, 'Вертикальная плоскость: «Труба» и вставка — в ней · П — следующая плоскость'],
+    [/^Соединить: щелчок/, 'Соединить: порт первой детали, затем второй'],
+    [/^Перенести: вторая/, 'Перенести: вторая точка или число · X / Y / Z — ось · Esc — отмена']
+  ];
+  const hit = map.find(([re]) => re.test(s));
+  const short = hit ? hit[1] : s.split(/(?<=[.!?])\s/)[0];
+  return tail && !short.includes(tail) ? short + ' · ' + tail.replace(/\.$/, '') : short;
+}
 
 /** The DN of a palette item: the diameters of its ports. */
 const mepmDnOf = it => [...new Set(Object.values(it.dn || {}))];
@@ -77,8 +168,15 @@ function palItems(Y) {
   }
   return by;
 }
-/** The palette (left): the series, the DN chips, the search, the families with their parts. */
+/**
+ * The palette (left): the search on the top with the button that folds the palette, the series and its DN chips, the families (all closed by default —
+ * the compact palette; a click opens one) with their parts. Folded (MEPUIS.palShut, the key B) — one button that unfolds it.
+ */
 function palHTML(Y) {
+  if (MEPUIS.palShut)
+    return mepmHtml(
+      `<button class="mepm-palopen" data-pal="1" title="Показать палитру деталей (B)" aria-label="Показать палитру деталей">Палитра ›</button>`
+    );
   const all = Y.palette ? Y.palette() : [];
   // the DN of the series: those it has pipes of
   const dns = [...new Set(all.filter(it => it.fit === 'pipe').flatMap(mepmDnOf))].sort((a, b) => a - b);
@@ -87,16 +185,20 @@ function palHTML(Y) {
   const by = palItems(Y);
   const T = MEPM.ed.tool;
   const fams = (Y.fams || [...by.keys()].map(k => [k, k])).filter(([k]) => by.has(k));
-  if (!fams.some(([k]) => k === MEPUIS.fam) && fams.length) MEPUIS.fam = fams[0][0];
+  if (MEPUIS.fam && !fams.some(([k]) => k === MEPUIS.fam)) MEPUIS.fam = '';
+  // the part being inserted: its family is open while nothing else is (the compact palette shows what is armed)
+  const armed = T && T.k === 'ins' ? all.find(it => it.n === T.n) : null;
+  const openFam = MEPUIS.fam || (armed ? armed.fit : '');
   return mepmHtml(
-    `<div class="mepm-card"><div class="mepm-h">${esc(Y.n.split(' ')[0])} · серия</div><div class="mepm-ser">${esc(Y.ser || Y.n)}</div>` +
+    `<div class="mepm-palh"><input type="search" class="mepm-q" id="mepmQ" placeholder="Поиск: название или артикул" value="${esc(MEPUIS.q)}" aria-label="Поиск детали">` +
+      `<button data-pal="0" class="mepm-palx" title="Свернуть палитру (B)" aria-label="Свернуть палитру">‹</button></div>` +
+      `<div class="mepm-card mepm-sercard"><div class="mepm-ser" title="${esc(Y.ser || Y.n)}">${esc(Y.n.split(' ')[0])} · ${esc((Y.ser || Y.n).replace(/^Poloplast /, ''))}</div>` +
       `<div class="mepm-dns">${dns.map(d => `<button data-dn="${escNum(d)}" class="${d === MEPM.dn ? 'on' : ''}">DN${escNum(d)}</button>`).join('')}</div></div>` +
-      `<input type="search" class="mepm-q" id="mepmQ" placeholder="название или артикул" value="${esc(MEPUIS.q)}" aria-label="Поиск детали">` +
       `<div class="mepm-fams">` +
       fams
         .map(([k, n]) => {
           const its = by.get(k),
-            open = k === MEPUIS.fam || !!MEPUIS.q;
+            open = k === openFam || !!MEPUIS.q;
           return (
             `<div class="mepm-fam ${open ? 'open' : ''}"><button class="mepm-fh" data-fam="${esc(k)}"><span>${open ? '▾' : '▸'} ${esc(n)}</span><i>${its.length}</i></button>` +
             (open
@@ -139,21 +241,21 @@ function partHTML(Y, e, I) {
   const ro = MEPM.ro;
   const h = [];
   h.push(`<div class="mepm-h">${I.lock ? '[замок] ' : ''}${esc(I.name)}</div>`);
-  if (I.lock) h.push(`<div class="mepm-note">Закреплена: никакая операция её не сдвинет</div>`);
+  if (I.lock)
+    h.push(`<div class="mepm-note">Закреплена: никакая операция её не сдвинет${ro ? '' : ' (L — открепить)'}</div>`);
   if (I.fix) {
     h.push(mepmRow('Крепление', esc(mepmFixText(I.fix))));
     if (I.fix.kind === 'wall' || I.fix.kind === 'ceil')
       h.push(mepmRow('От оси трубы до опоры', `${mepmNum(I.fix.t, 0)} мм`));
     h.push(mepmRow('Точки', 'на трубе и на ' + (I.fix.kind === 'ceil' ? 'плите' : 'стене')));
+    // the turn, the lock and delete — on the panel at the part (mepmFloatHTML)
     if (!ro)
       h.push(
-        `<div class="mepm-btns"><button data-turn="-15" title="Повернуть хомут вокруг трубы">↺ 15°</button><button data-turn="15" title="Повернуть хомут вокруг трубы">↻ 15°</button>` +
-          `<button data-c="wallpt" title="Указать точку крепления на стене или плите">Точка на стене…</button>` +
+        `<div class="mepm-btns"><button data-c="wallpt" title="Указать точку крепления на стене или плите">Точка на стене…</button>` +
           (I.fix.man
             ? `<button data-c="fixauto" title="Вернуть к ближайшей стене или плите">К ближайшей опоре</button>`
             : '') +
-          mepmLockBtn(I) +
-          `<button data-c="del">Удалить</button></div>`
+          `</div>`
       );
     return mepmHtml(h.join(''));
   }
@@ -227,16 +329,114 @@ function partHTML(Y, e, I) {
   }
   const mine = MEPC.list.filter(c => c.part === I.id && c.sev !== 'info');
   for (const c of mine) h.push(`<div class="mepm-note ${esc(c.sev)}">${esc(c.msg)}</div>`);
+  // the turn by the steps, the lock, the connected parts and delete — on the panel at the part (mepmFloatHTML); here the turn by a typed angle
   if (!ro)
     h.push(
-      '<div class="mepm-btns">' +
-        mepmTurnBtns('turn', 'Повернуть вокруг оси соединённого порта') +
-        `<input type="number" data-f="turn" step="1" placeholder="угол°" aria-label="Поворот на угол, градусы"></div>` +
-        '<div class="mepm-btns">' +
-        mepmLockBtn(I) +
-        `<button data-c="group" title="Выбрать всё соединённое">Связанное</button><button data-c="del">Удалить</button></div>`
+      `<div class="mepm-row"><span>Поворот на угол</span><input type="number" data-f="turn" step="1" placeholder="угол°" aria-label="Поворот на угол, градусы" title="Повернуть вокруг оси соединённого порта"></div>`
     );
   return mepmHtml(h.join(''));
+}
+/**
+ * The small panel of the actions at the selected part itself (it follows the camera, mepmFloatPlace): a pipe — its length; the turn by 15° both ways,
+ * 45°, 90°, 180° (a fastener — 15° about the pipe); the lock; the connected parts; delete. Several parts — move, the lock, delete. Not built in the
+ * view-only mode and while a command is on.
+ */
+function mepmFloatHTML(Y, e, st) {
+  if (MEPM.ro || !e || st.tool || !st.sel.length) return '';
+  /** An icon button: command c, its name n (the tip), the icon ico, on — pressed. */
+  const IB = (c, n, ico, on) =>
+    '<button data-c="' +
+    esc(c) +
+    '" class="mepm-ib' +
+    (on ? ' on' : '') +
+    '" aria-label="' +
+    esc(n) +
+    '" title="' +
+    esc(n) +
+    '">' +
+    mepmIco(ico || c) +
+    '</button>';
+  if (st.sel.length > 1)
+    return mepmHtml(
+      `<span class="mepm-fn">${escNum(st.sel.length)} дет.</span>` +
+        IB('move', 'Перенести выбранные') +
+        IB('locktog', 'Закрепить / открепить выбранные (L)', 'lock') +
+        IB('del', 'Удалить выбранные (Delete)')
+    );
+  const I = mepmPartInfo(Y, e, st.sel[0]);
+  if (!I) return '';
+  const h = [];
+  if (I.len != null && !I.fix)
+    h.push(
+      `<label class="mepm-flen" title="Длина трубы, мм"><input type="number" data-f="len" min="30" step="5" value="${Math.round(I.len)}" aria-label="Длина трубы, мм"><span>мм</span></label>`
+    );
+  if (I.fix)
+    h.push(
+      `<button data-turn="-15" title="Повернуть хомут вокруг трубы (Shift+R)">↺15°</button><button data-turn="15" title="Повернуть хомут вокруг трубы (R)">↻15°</button>`
+    );
+  else h.push(mepmTurnBtns('turn', 'Повернуть вокруг оси соединённого порта'));
+  h.push('<i></i>');
+  h.push(
+    I.lock
+      ? IB('unlock', 'Открепить деталь (L)', 'lock', true)
+      : IB('lock', 'Закрепить деталь: ни длина соседней трубы, ни перенос, ни поворот её не сдвинут (L)')
+  );
+  if (!I.fix) h.push(IB('group', 'Выбрать всё соединённое'));
+  h.push(IB('del', 'Удалить (Delete)'));
+  return mepmHtml(h.join(''));
+}
+/** Puts the panel of the actions at the selected part: over, under, left or right of the box of the part on the screen — where it covers the fewest points of the assembly; hidden when off screen. */
+function mepmFloatPlace() {
+  const f = MEPUIS.root && MEPUIS.root.querySelector('#mepmFloat');
+  if (!f) return;
+  if (!f.innerHTML) {
+    f.hidden = true;
+    return;
+  }
+  const q = mepmPartScreen(MEPM.ed.sel);
+  const host = V3.host;
+  if (!q || !q.ok || !host) {
+    f.hidden = true;
+    return;
+  }
+  f.hidden = false;
+  const W = host.clientWidth,
+    H = host.clientHeight;
+  const w = f.offsetWidth || 260,
+    h = f.offsetHeight || 34;
+  // not under the palette, the side panel and the bars
+  const pal = MEPUIS.root.querySelector('#mepmPal'),
+    side = MEPUIS.root.querySelector('#mepmSide');
+  const x0 = pal && !MEPUIS.palShut ? pal.offsetLeft + pal.offsetWidth + 8 : 8;
+  const x1 = side ? side.offsetLeft - 8 : W - 8;
+  // over the box of the part (its ports), under it, to the left or to the right: the first place inside the window that covers the fewest points of
+  // the assembly (the panel must not hide the neighbours the user clicks next)
+  const gap = 16,
+    cx = (q.x0 + q.x1) / 2 - w / 2,
+    cy = (q.y0 + q.y1) / 2 - h / 2;
+  // not over the line of the hint at the bottom either
+  const hn = MEPUIS.root.querySelector('#mepmHint');
+  const yMax = hn && hn.offsetTop > 0 ? hn.offsetTop - h - 8 : H - h - 60;
+  const fit = (x, y) => [Math.max(x0, Math.min(x, x1 - w)), Math.max(96, Math.min(y, yMax))];
+  const cand = [fit(cx, q.y0 - h - gap), fit(cx, q.y1 + gap), fit(q.x0 - w - gap, cy), fit(q.x1 + gap, cy)];
+  const pts = mepmScreenPts();
+  const pad = 6;
+  const cover = ([x, y]) =>
+    pts.filter(p => p.x > x - pad && p.x < x + w + pad && p.y > y - pad && p.y < y + h + pad).length +
+    // the selected part itself must stay seen
+    (q.x > x - pad && q.x < x + w + pad && q.y > y - pad && q.y < y + h + pad ? 1000 : 0);
+  let best = cand[0],
+    bc = cover(best);
+  for (const c of cand.slice(1)) {
+    const n = cover(c);
+    if (n < bc) {
+      best = c;
+      bc = n;
+    }
+  }
+  const [x, y] = best;
+  f.style.left = Math.round(x) + 'px';
+  f.style.top = Math.round(y) + 'px';
 }
 /** The buttons of the turn by 15° both ways, 45°, 90° and 180° (attr — the data attribute: 'turn' — the selected part, 'iturn' — the part being inserted). */
 function mepmTurnBtns(attr, title) {
@@ -245,12 +445,6 @@ function mepmTurnBtns(attr, title) {
     (attr === 'iturn' ? 'iturn' : 'turn') +
     `="${escNum(d)}" title="${esc(title)} (${esc(k)})">${esc(n)}</button>`;
   return B(-15, '↺ 15°', 'Shift+R') + B(15, '↻ 15°', 'R') + B(45, '45°', 'Q') + B(90, '90°', 'W') + B(180, '180°', 'F');
-}
-/** The button «Закрепить / Открепить» of the selected part (L). */
-function mepmLockBtn(I) {
-  return I.lock
-    ? `<button data-c="unlock" class="on" title="Открепить деталь (L)">Открепить</button>`
-    : `<button data-c="lock" title="Закрепить деталь: ни длина соседней трубы, ни перенос, ни поворот её не сдвинут (L)">Закрепить</button>`;
 }
 /** The choice of the end of a pipe that stays when its length changes: by the chain (the outlet of a fixture, the riser, a locked part) or by hand. */
 function mepmHoldHTML(I) {
@@ -278,18 +472,28 @@ function mepmInsHTML(T) {
     '</div>'
   );
 }
-/** The panel of the assembly: the composition, the dockings, the fasteners by the step, the remarks. */
+/**
+ * The block of the assembly, folded (details; the click on its line unfolds it): the line — the name and the count of the remarks; inside — the
+ * composition, the dockings, the fasteners by the step, the remarks.
+ */
 function asmHTML(Y, e) {
   const h = [];
+  const ch0 = e ? MEPC.list.filter(c => c.sev !== 'info') : [];
+  const bad = ch0.some(c => c.sev === 'bad') ? 'bad' : ch0.length ? 'warn' : 'ok';
+  h.push(
+    `<summary class="mepm-asmh"><b>${e ? `Сборка «${esc(e.name || Y.n)}»` : 'Сборки пока нет'}</b>` +
+      (e
+        ? `<i class="mepm-badge ${esc(bad)}">${ch0.length ? 'замечаний ' + escNum(ch0.length) : 'замечаний нет'}</i>`
+        : '') +
+      `</summary>`
+  );
   if (!e) {
-    h.push(`<div class="mepm-h">Сборки пока нет</div>`);
     h.push(
       `<div class="mepm-note">${MEPM.ro ? 'На этом этаже нет сборки этой системы.' : 'Выберите деталь в палитре и щёлкните по выпуску прибора (квадрат), по стояку или по полу — сборка начнётся с неё. «Труба» — нарисовать участок линией.'}</div>`
     );
     return mepmHtml(h.join(''));
   }
   const M = asmSummary(e);
-  h.push(`<div class="mepm-h">Сборка «${esc(e.name || Y.n)}»</div>`);
   h.push(
     mepmRow(
       'Состав',
@@ -339,6 +543,10 @@ function mepmSideDraw() {
     e = mepmAsm(),
     st = MEPM.ed;
   if (!Y) return;
+  // the block of the assembly keeps its fold over the redraws; the fasteners offered wait for «Поставить» — it is unfolded then
+  const was = el.querySelector('#mepmAsm');
+  if (was) MEPUIS.asmOpen = was.open;
+  if (MEPM.offer && MEPM.offer.parts && MEPM.offer.parts.length) MEPUIS.asmOpen = true;
   let top = '';
   if (st.tool && st.tool.k === 'ins' && !MEPM.ro)
     top = '<div class="mepm-card" id="mepmIns">' + mepmInsHTML(st.tool) + '</div>';
@@ -346,8 +554,19 @@ function mepmSideDraw() {
     const I = mepmPartInfo(Y, e, st.sel[0]);
     if (I) top = '<div class="mepm-card" id="mepmPart">' + partHTML(Y, e, I) + '</div>';
   } else if (e && st.sel.length > 1)
-    top = `<div class="mepm-card"><div class="mepm-h">Выбрано деталей: ${st.sel.length}</div>${MEPM.ro ? '' : '<div class="mepm-btns"><button data-c="move">Перенести</button><button data-c="locktog" title="Закрепить / открепить выбранные (L)">Замок</button><button data-c="del">Удалить</button></div>'}</div>`;
-  el.innerHTML = mepmHtml(top + '<div class="mepm-card" id="mepmAsm">' + asmHTML(Y, e) + '</div>');
+    top = `<div class="mepm-card"><div class="mepm-h">Выбрано деталей: ${st.sel.length}</div></div>`;
+  el.classList.toggle('has-part', !!top);
+  el.innerHTML = mepmHtml(
+    top +
+      `<details class="mepm-card mepm-asm" id="mepmAsm" ${MEPUIS.asmOpen ? 'open' : ''}>` +
+      asmHTML(Y, e) +
+      '</details>'
+  );
+  const fl = MEPUIS.root.querySelector('#mepmFloat');
+  if (fl) {
+    fl.innerHTML = mepmFloatHTML(Y, e, st);
+    mepmFloatPlace();
+  }
   mepmBarDraw();
 }
 /** Refreshes the mepmBarDraw of the mode (the variants, the auto route button) and marks the active command; redraws the palette marks. */
@@ -356,7 +575,9 @@ function mepmBarDraw() {
   if (!r) return;
   const Y = mepmSys();
   const T = MEPM.ed.tool;
-  r.querySelectorAll('#mepmTools [data-c]').forEach(b => b.classList.toggle('on', (T ? T.k : 'sel') === b.dataset.c));
+  const tk = T ? T.k : 'sel';
+  r.querySelectorAll('#mepmTools [data-c]').forEach(b => b.classList.toggle('on', tk === b.dataset.c));
+  // a rare command that is on: «⋯» shows it
   const vi = Y && Y.var ? asmVariantInfo(Y.var) : null;
   const vb = r.querySelector('#mepmVar');
   if (vb) {
@@ -372,6 +593,18 @@ function mepmBarDraw() {
   if (wp) wp.value = MEPM.wpPick || (MEPM.wp && MEPM.wp.k) || 'floor';
   const ab = r.querySelector('#mepmAuto');
   if (ab) ab.hidden = MEPM.ro || !(vi && vi.on === 'auto' && Y.autoEnts && Y.autoEnts().length && Y.fromAuto);
+  const mb = r.querySelector('#mepmMoreB');
+  if (mb) {
+    mb.classList.toggle('on', !!r.querySelector('#mepmMore [data-c].on'));
+    // the auto route of the level can be opened in the mode: the mark on «⋯»
+    mb.classList.toggle('dot', !!ab && !ab.hidden);
+    mb.setAttribute('aria-expanded', MEPUIS.more ? 'true' : 'false');
+    const mm = r.querySelector('#mepmMore');
+    if (mm) mm.hidden = !MEPUIS.more;
+  }
+  const ph = r.querySelector('#mepmHelp');
+  if (ph) ph.hidden = !MEPUIS.help;
+  if (r.querySelector('#mepmPal')) r.classList.toggle('palshut', MEPUIS.palShut);
   const pal = r.querySelector('#mepmPal');
   if (pal && !MEPM.ro && Y) {
     const y = pal.scrollTop,
@@ -389,7 +622,19 @@ function mepmBarDraw() {
 function mepmHintSet(t) {
   MEPUIS.hint = t || '';
   const el = MEPUIS.root && MEPUIS.root.querySelector('#mepmHintT');
-  if (el) el.textContent = MEPUIS.hint;
+  if (el) {
+    el.textContent = mepmHintShort(MEPUIS.hint);
+    el.title = MEPUIS.hint;
+  }
+  const hp = MEPUIS.root && MEPUIS.root.querySelector('#mepmHelpT');
+  if (hp) hp.textContent = MEPUIS.hint;
+}
+/** Folds or unfolds the palette of the series (the button of the palette, the key B); on — unfold, omitted — the other way. */
+export function mepmPalToggle(on) {
+  if (MEPM.ro) return;
+  MEPUIS.palShut = on == null ? !MEPUIS.palShut : !on;
+  mepmBarDraw();
+  mepmFloatPlace();
 }
 /** Opens the field of the typed number with the first character (the length of a line, the angle of the turn of a part). */
 function mepmDynOpen(ch) {
@@ -433,6 +678,19 @@ function mepmBind(root) {
     if (!b || !root.contains(b)) return;
     const d = b.dataset;
     const Y = mepmSys();
+    // the menu «⋯» closes after any of its commands or a click elsewhere on the panels
+    if (b.id === 'mepmMoreB') {
+      MEPUIS.more = !MEPUIS.more;
+      return mepmBarDraw();
+    }
+    if (MEPUIS.more) {
+      MEPUIS.more = false;
+      mepmBarDraw();
+    }
+    if (b.id === 'mepmHelpB' || d.help != null) {
+      MEPUIS.help = b.id === 'mepmHelpB' ? !MEPUIS.help : false;
+      return mepmBarDraw();
+    }
     if (d.m === 'arch' || d.c === 'exit') return MEPACT.exit();
     if (d.v) return MEPACT.variant(d.v);
     if (b.id === 'mepmAuto') return MEPACT.fromAuto();
@@ -441,12 +699,14 @@ function mepmBind(root) {
       return;
     }
     if (MEPM.ro) return;
+    if (d.pal != null) return mepmPalToggle(d.pal === '1');
     if (d.dn) {
       MEPM.dn = +d.dn;
       return mepmBarDraw();
     }
     if (d.fam) {
-      MEPUIS.fam = d.fam;
+      // a click on the open family closes it: the palette is compact again
+      MEPUIS.fam = b.parentNode.classList.contains('open') && !MEPUIS.q ? '' : d.fam;
       return mepmBarDraw();
     }
     if (d.it) {
@@ -515,7 +775,7 @@ function mepmSysSel() {
     .map(asmSys)
     .filter(Y => Y && Y.palette && Y.var);
   return mepmHtml(
-    `<select id="mepmSysSel" style="max-width:11em" aria-label="Система сборки" title="Система: канализация, ХВС, ГВС, рециркуляция — и серия деталей">` +
+    `<select id="mepmSysSel" style="max-width:15em" aria-label="Система сборки" title="Система: канализация, ХВС, ГВС, рециркуляция — и серия деталей">` +
       opts
         .map(Y => `<option value="${esc(Y.id)}" ${Y.id === MEPM.sysId ? 'selected' : ''}>${esc(Y.n)}</option>`)
         .join('') +
@@ -534,33 +794,65 @@ export function mepmUIOn() {
   MEPUIS.root.className = 'mepm' + (ro ? ' ro' : '');
   MEPUIS.root.innerHTML = mepmHtml(
     `<div class="mepm-bar" id="mepmBar" role="toolbar" aria-label="Режим MEP">` +
-      `<div class="mepm-seg" role="group" aria-label="Режим"><button data-m="arch" title="Вернуться в архитектурный режим: система останется единой сборкой">Архитектура</button><button class="on" aria-pressed="true">Инженерия (MEP)</button></div>` +
-      `<span class="mepm-sys" style="--c:${esc((Y && Y.col && Y.col.port) || '#a08060')}">` +
+      `<div class="mepm-seg" role="group" aria-label="Режим"><button data-m="arch" title="Вернуться в архитектурный режим: система останется единой сборкой">Архитектура</button><button class="on" aria-pressed="true" title="Инженерия (MEP): ручная сборка системы">MEP</button></div>` +
+      `<span class="mepm-sys" style="--c:${esc((Y && Y.col && Y.col.port) || '#a08060')}" title="${esc(Y ? Y.n : '')}">` +
       (ro ? esc(Y ? Y.n : '') : mepmSysSel()) +
       `</span>` +
-      `<label>Показ <select id="mepmShow">${MEP_SHOW.map(([k, n]) => `<option value="${esc(k)}" ${k === MEPM.show ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>` +
-      `<label>Отсечение <select id="mepmScope">${MEP_SCOPE.map(([k, n]) => `<option value="${esc(k)}" ${k === MEPM.scope ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>` +
-      `<div class="mepm-seg" id="mepmVar" role="group" aria-label="Вариант системы"><button data-v="auto" title="Автотрасса: ручная сборка убирается в память проекта">Авто</button><button data-v="man" title="Ручная сборка: автотрасса убирается в память проекта">Вручную</button></div>` +
-      `<button id="mepmAuto" hidden title="Автотрасса этажа станет сборкой (один шаг отмены); автотрасса останется в памяти проекта">Открыть автотрассу в MEP</button>` +
+      `<label class="mepm-lab" title="Что показано">Показ <select id="mepmShow">${MEP_SHOW.map(([k, n]) => `<option value="${esc(k)}" ${k === MEPM.show ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>` +
+      `<label class="mepm-lab" title="Отсечение вида">Отсечение <select id="mepmScope">${MEP_SCOPE.map(([k, n]) => `<option value="${esc(k)}" ${k === MEPM.scope ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>` +
+      `<div class="mepm-seg mepm-sm" id="mepmVar" role="group" aria-label="Вариант системы"><button data-v="auto" title="Автотрасса: ручная сборка убирается в память проекта">Авто</button><button data-v="man" title="Ручная сборка: автотрасса убирается в память проекта">Вручную</button></div>` +
+      // the place of the switches of other tasks (the plane of the work, …) in the row of the mode
+      // the working plane (mrs1): the floor or a vertical one, the camera along its normal — the slot of the switches of the view of the work
+      `<span class="mepm-slot" id="mepmBarSlot" role="group" aria-label="Плоскость и вид">` +
+      (ro
+        ? ''
+        : `<label class="mepm-lab mepm-wp" title="Рабочая плоскость: пол или вертикальная — стена, ось стояка, две точки (клавиша П)">Плоскость <select id="mepmWp" aria-label="Рабочая плоскость">${MEP_WP.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join('')}</select></label>` +
+          `<button data-c="wpview" class="mepm-tb mepm-wpv" aria-label="По нормали" data-tip="По нормали" title="Камера по нормали к рабочей плоскости: точная сборка узла на стене">` +
+          mepmIco('wpview') +
+          `</button>`) +
+      `</span>` +
       `<span class="mepm-grow"></span>` +
       (ro ? `<span class="mepm-roinfo">только просмотр</span>` : '') +
       `<button data-c="exit" class="pri" title="Выйти из режима (Esc): сборка — единый объект проекта">Готово</button></div>` +
       (ro
         ? ''
-        : `<div class="mepm-tools" id="mepmTools" role="toolbar" aria-label="Команды сборки">${MEP_TOOLS.map(([c, n, t]) => `<button data-c="${esc(c)}" title="${esc(t)}">${esc(n)}</button>`).join('')}<i></i><button data-c="undo" title="Отменить (Ctrl+Z)" aria-label="Отменить">↶</button><button data-c="redo" title="Вернуть (Ctrl+Y)" aria-label="Вернуть">↷</button><i></i>` +
-          `<label class="mepm-wp" title="Рабочая плоскость: пол или вертикальная — стена, ось стояка, две точки (клавиша П)">Плоскость <select id="mepmWp" aria-label="Рабочая плоскость">${MEP_WP.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join('')}</select></label>` +
-          `<button data-c="wpview" title="Камера по нормали к рабочей плоскости: точная сборка узла на стене">По нормали</button></div>` +
-          `<div class="mepm-pal" id="mepmPal"></div>`) +
+        : `<div class="mepm-tools" id="mepmTools" role="toolbar" aria-label="Команды сборки">` +
+          `<div class="mepm-tg" id="mepmToolG" role="group" aria-label="Инструменты">` +
+          MEP_TOOLS.filter(r => !r[3])
+            .map(([c, n, t]) => mepmToolBtn(c, n, t))
+            .join('') +
+          `</div><i></i>` +
+          `<button data-c="undo" class="mepm-tb" title="Отменить (Ctrl+Z)" aria-label="Отменить" data-tip="Отменить">` +
+          mepmIco('undo') +
+          `</button><button data-c="redo" class="mepm-tb" title="Вернуть (Ctrl+Y)" aria-label="Вернуть" data-tip="Вернуть">` +
+          mepmIco('redo') +
+          `</button><i></i>` +
+          `<span class="mepm-morew"><button id="mepmMoreB" class="mepm-tb" aria-haspopup="true" aria-expanded="false" aria-label="Ещё команды" data-tip="Ещё" title="Ещё команды: разъединить, копировать, состыковать, автотрасса">⋯</button>` +
+          `<span class="mepm-more" id="mepmMore" role="menu" hidden>` +
+          MEP_TOOLS.filter(r => r[3])
+            .map(([c, n, t]) => mepmMoreBtn(c, n, t))
+            .join('') +
+          `<button data-c="group" title="Выбрать всё соединённое с выбранной деталью">` +
+          mepmIco('group') +
+          `<span>Выбрать соединённое</span></button>` +
+          `<button id="mepmAuto" hidden title="Автотрасса этажа станет сборкой (один шаг отмены); автотрасса останется в памяти проекта"><span>Открыть автотрассу в MEP</span></button></span></span></div>` +
+          `<div class="mepm-pal" id="mepmPal"></div>` +
+          `<div class="mepm-float" id="mepmFloat" role="toolbar" aria-label="Действия с выбранной деталью" hidden></div>`) +
       `<div class="mepm-side" id="mepmSide"></div>` +
       (ro
         ? ''
-        : `<div class="mepm-hint" id="mepmHint"><span id="mepmHintT"></span><label id="mepmDynW" hidden><span></span><input type="text" inputmode="decimal" aria-label="Число"></label></div>`)
+        : `<div class="mepm-hint" id="mepmHint"><span id="mepmHintT"></span><label id="mepmDynW" hidden><span></span><input type="text" inputmode="decimal" aria-label="Число"></label>` +
+          `<button id="mepmHelpB" class="mepm-helpb" title="Полная справка по режиму" aria-label="Справка по режиму">?</button></div>` +
+          `<div class="mepm-help" id="mepmHelp" hidden><button data-help class="mepm-helpx" aria-label="Закрыть справку">×</button><div class="mepm-h">Справка MEP-режима</div><p id="mepmHelpT"></p>` +
+          `<p>Клавиши: R — 15°, Q — 45°, W — 90°, F — 180° (Shift — обратно); L — закрепить / открепить; Tab — другой порт; X / Y / Z — по оси; число — длина или угол; Delete — удалить; Ctrl+Z / Ctrl+Y — отмена / возврат; B — свернуть палитру; П — рабочая плоскость; Esc — шаг назад, затем выход.</p>` +
+          `<p>Правая кнопка мыши по детали — меню действий. Действия с выбранной деталью — на панели рядом с ней.</p></div>`)
   );
   if (MEPUIS.root.parentNode !== V3.host) V3.host.appendChild(MEPUIS.root);
   MEPUI.side = mepmSideDraw;
   MEPUI.toolbar = mepmBarDraw;
   MEPUI.hint = mepmHintSet;
   MEPUI.dyn = mepmDynOpen;
+  MEPV.after = mepmFloatPlace;
   mepmSideDraw();
   mepmHintSet(MEPUIS.hint);
   mepmDraw();
@@ -569,4 +861,6 @@ export function mepmUIOn() {
 export function mepmUIOff() {
   if (MEPUIS.root && MEPUIS.root.parentNode) MEPUIS.root.parentNode.removeChild(MEPUIS.root);
   MEPUI.side = MEPUI.toolbar = MEPUI.hint = MEPUI.dyn = () => {};
+  MEPV.after = null;
+  MEPUIS.more = MEPUIS.help = false;
 }

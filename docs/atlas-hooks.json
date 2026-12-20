@@ -5583,6 +5583,23 @@
       ],
       "nav": true,
       "from": "TASK-mrs1"
+    },
+    {
+      "id": "nav-mep-ui-1",
+      "target": {
+        "kind": "block",
+        "name": "mep"
+      },
+      "title": "Кнопка или переключатель в упрощённом экране MEP-режима",
+      "when": "Новая команда MEP-режима (кнопка-значок), действие у выбранной детали, переключатель в верхней строке режима",
+      "where": "src/blocks/mep/mepm-ui.js; src/styles/zz-mep-mode.css",
+      "how": "Команда — строка `MEP_TOOLS` (`[команда mepmCmd, имя, подсказка, rare]`; `rare: true` — в меню «⋯»), значок — `MEP_ICO[команда]` (без значка видно имя). Действие у детали — `mepmFloatHTML` (панель `#mepmFloat`, место — `mepmFloatPlace`, идёт за камерой через `MEPV.after`). Переключатель вида работы — в слот `#mepmBarSlot` строки режима (сейчас «Плоскость» и «По нормали»). Панель настроек справа — только при выборе (`partHTML`), сборка — свёрнутый `details#mepmAsm`. Короткая подсказка — `mepmHintShort`. Тест 1690",
+      "tests": [
+        "1690-mep-ui-simple-browser.test.js"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "TASK-mui1"
     }
   ]
 }

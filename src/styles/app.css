@@ -582,6 +582,10 @@ select {
   color: var(--muted);
   pointer-events: none;
 }
+/* the hint of the navigation is gone after the first action of the mouse in the 3D window (view3d/scene.js) */
+#v3msg.seen {
+  display: none;
+}
 #tabs {
   position: absolute;
   left: 0;
