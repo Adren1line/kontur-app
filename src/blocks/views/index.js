@@ -74,7 +74,7 @@ export {
   picReplace,
   picTiles
 } from './sheet-pic.js';
-export { SHT, camGeo, camRasterX, camSnaps, drawSheet } from './sheet-render.js';
+export { SHT, camGeo, camRasterX, camSnaps, drawSheet, imgsReady } from './sheet-render.js';
 export {
   addCamVp,
   addImg,

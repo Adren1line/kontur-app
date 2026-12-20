@@ -67,7 +67,7 @@
 | Ключ | Значение | Регистрация | Блок | Вызывают |
 |---|---|---|---|---|
 | `uiHooks.afterEdit` | (встроена) | src/blocks/building/walls/wall-autojoin.js:120 | building | model 1, shell 1 |
-| `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1644 | views | model 1 |
+| `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1645 | views | model 1 |
 | `uiHooks.arLayout` | arLayout (src/blocks/views/ar/ar.js:687) | src/blocks/views/ar/ar.js:703 | views | views 1 |
 | `uiHooks.arMsg` | msg (src/blocks/views/ar/ar.js:349) | src/blocks/views/ar/ar.js:1701 | views | views 1 |
 | `uiHooks.arNoteForm` | (встроена) | src/blocks/views/ar/ar-notes.js:132 | views | views 1 |
@@ -127,22 +127,22 @@
 | `uiHooks.picFromFile` | picFromFile (src/blocks/views/sheet-pic.js:128) | src/blocks/views/sheet-pic.js:201 | views | finishes 1 |
 | `uiHooks.picGet` | picGet (src/blocks/views/pic-store.js:32) | src/blocks/views/pic-store.js:37 | views | view3d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:1120 | shell | mep 1, shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:1122 | shell | mep 1, shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:88 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
-| `uiHooks.sheetClip` | sheetClip (src/blocks/views/sheet-ui.js:927) | src/blocks/views/sheet-ui.js:945 | views | shell 1 |
-| `uiHooks.sheetClipHas` | sheetClipHas (src/blocks/views/sheet-ui.js:756) | src/blocks/views/sheet-ui.js:763 | views | shell 1 |
-| `uiHooks.sheetCtx` | (встроена) | src/blocks/views/sheet-ui.js:471 | views | shell 1 |
+| `uiHooks.sheetClip` | sheetClip (src/blocks/views/sheet-ui.js:928) | src/blocks/views/sheet-ui.js:946 | views | shell 1 |
+| `uiHooks.sheetClipHas` | sheetClipHas (src/blocks/views/sheet-ui.js:757) | src/blocks/views/sheet-ui.js:764 | views | shell 1 |
+| `uiHooks.sheetCtx` | (встроена) | src/blocks/views/sheet-ui.js:472 | views | shell 1 |
 | `uiHooks.sheetCube` | (встроена) | src/blocks/views/sbox-view.js:361 | views | views 1 |
-| `uiHooks.sheetDbl` | (встроена) | src/blocks/views/sheet-ui.js:686 | views | shell 1 |
-| `uiHooks.sheetDel` | (встроена) | src/blocks/views/sheet-ui.js:726 | views | shell 1 |
-| `uiHooks.sheetDown` | (встроена) | src/blocks/views/sheet-ui.js:529 | views | shell 1 |
-| `uiHooks.sheetEsc` | (встроена) | src/blocks/views/sheet-ui.js:706 | views | shell 1 |
-| `uiHooks.sheetMove` | (встроена) | src/blocks/views/sheet-ui.js:603 | views | shell 1 |
-| `uiHooks.sheetSel` | (встроена) | src/blocks/views/sheet-ui.js:758 | views | shell 1 |
-| `uiHooks.sheetUp` | (встроена) | src/blocks/views/sheet-ui.js:676 | views | shell 1 |
-| `uiHooks.sheetZoom` | (встроена) | src/blocks/views/sheet-ui.js:450 | views | shell 1 |
+| `uiHooks.sheetDbl` | (встроена) | src/blocks/views/sheet-ui.js:687 | views | shell 1 |
+| `uiHooks.sheetDel` | (встроена) | src/blocks/views/sheet-ui.js:727 | views | shell 1 |
+| `uiHooks.sheetDown` | (встроена) | src/blocks/views/sheet-ui.js:530 | views | shell 1 |
+| `uiHooks.sheetEsc` | (встроена) | src/blocks/views/sheet-ui.js:707 | views | shell 1 |
+| `uiHooks.sheetMove` | (встроена) | src/blocks/views/sheet-ui.js:604 | views | shell 1 |
+| `uiHooks.sheetSel` | (встроена) | src/blocks/views/sheet-ui.js:759 | views | shell 1 |
+| `uiHooks.sheetUp` | (встроена) | src/blocks/views/sheet-ui.js:677 | views | shell 1 |
+| `uiHooks.sheetZoom` | (встроена) | src/blocks/views/sheet-ui.js:451 | views | shell 1 |
 | `uiHooks.specAlbum` | openSpecAlbum (src/blocks/views/album-ui.js:411) | src/blocks/views/album-ui.js:435 | views | spec 1 |
 | `uiHooks.stageBind` | stageBind (src/blocks/drafting/stages.js:241) | src/blocks/drafting/stages.js:328 | drafting | shell 1 |
 | `uiHooks.stageBtn` | stageBtn (src/blocks/drafting/stages.js:331) | src/blocks/drafting/stages.js:467 | drafting | shell 1 |
@@ -159,13 +159,13 @@
 | `uiHooks.v3Tap` | (встроена) | src/blocks/mep/mepm-mode.js:337 | mep | view3d 1 |
 | `uiHooks.validateSoon` | (встроена) | src/blocks/checks/validation.js:112 | checks | view3d 1 |
 | `uiHooks.vaultLocked` | (встроена) | src/agent/panel.js:282 | agent | shell 1 |
-| `uiHooks.viewToSheet` | (встроена) | src/blocks/views/sheet-ui.js:1154 | views | drafting 1, views 1 |
+| `uiHooks.viewToSheet` | (встроена) | src/blocks/views/sheet-ui.js:1155 | views | drafting 1, views 1 |
 | `uiHooks.vpActive` | (встроена) | src/blocks/views/sheet-win.js:282 | views | shell 1 |
 | `uiHooks.vpFit` | winFitHook (src/blocks/views/sheet-win.js:268) | src/blocks/views/sheet-win.js:281 | views | view2d 1 |
 | `uiHooks.vpView` | winSync (src/blocks/views/sheet-win.js:172) | src/blocks/views/sheet-win.js:280 | views | view2d 1 |
 | `uiHooks.vrOn` | (встроена) | src/blocks/views/ar/vr.js:83 | views | views 1 |
-| `uiHooks.wsPanel` | (встроена) | src/blocks/views/sheet-ui.js:2649 | views | shell 1 |
-| `uiHooks.wsSet` | (встроена) | src/blocks/views/sheet-ui.js:2725 | views | shell 1 |
+| `uiHooks.wsPanel` | (встроена) | src/blocks/views/sheet-ui.js:2650 | views | shell 1 |
+| `uiHooks.wsSet` | (встроена) | src/blocks/views/sheet-ui.js:2726 | views | shell 1 |
 | `uiHooks.zoneOps` | ZONE_OP (src/blocks/building/walls/zone-tools.js:21) | src/blocks/building/walls/zone-tools.js:110 | building | building 1, furniture 1 |
 | `uiHooks.zoneOutlineAt` | zoneOutlineAt (src/blocks/building/walls/zone-tools.js:79) | src/blocks/building/walls/zone-tools.js:109 | building | building 1, furniture 1 |
 
@@ -204,7 +204,7 @@
 
 | Событие | Излучают | Слушают |
 |---|---|---|
-| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/electrical/panel.js:928; src/blocks/furniture/mini3d.js:540; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
+| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/electrical/panel.js:1050; src/blocks/furniture/mini3d.js:540; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
 | `mep:mode` | src/blocks/mep/mepm-mode.js:153; src/blocks/mep/mepm-mode.js:184 | src/blocks/mep/mepm-mode.js:485; src/blocks/mep/mepsim-ui.js:433 |
 | `mep:open` | src/blocks/assembly/asm-type.js:765 | src/blocks/mep/mepm-mode.js:445 |
 | `model:ents-changed` | src/core/history.js:441 | — |

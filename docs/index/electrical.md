@@ -169,34 +169,39 @@ Modular wiring devices: mechanisms, back boxes, the block panel, keys of switche
 | `drawBlkPosts` | 182 | э | (view2d 1) |
 | `migrate.step(order 62)` | 293 | — |  |
 
-### src/blocks/electrical/din-modules.js (666 строк)
+### src/blocks/electrical/din-modules.js (829 строк)
 
 Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of real ones: - the common body of a module: a rear block 90 mm high, the terminal sh…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `modPoles` | 24 | в | Number of poles (for the levers and the screws) |
-| `railSeat` | 52 | — | The seat of a library model on the rail (`meta.rail`, measured on the geometry by tools/din-rail.js): `z` — the axis of the rail in the ite… |
-| `dinModelOf` | 57 | — | The library record of the model that draws a module kind (library `electrical` / `din`, `meta.kinds`), or null |
-| `dinModelKinds` | 61 | — | Kinds of modules that a library model draws (the same list as `meta.kinds` of the records) |
-| `dinModelsKey` | 65 | в | Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel) |
-| `modelModule3D` | 77 | — | A device with a library model in 3D: the model is stretched across so that its width is exactly the width of the module place (less a seam… |
-| `dinTerminals` | 110 | в | The wire windows of a module whose library model is loaded, in the coordinates of the panel 3D (x across, y depth, z up): [{ t, b }] per po… |
-| `busModels` | 134 | — | Records of the bus bar models of a kind (`nbus` / `pebus`: library `electrical` / `din`, `meta.bus`), by the number of screws |
-| `busNeed` | 144 | — | The number of screws a bus bar of the kind has to have in a panel (the wires of the automatic scheme): PE — the input and a line per group… |
-| `busPick` | 151 | в | The model of a bus bar for the panel: the smallest of the kind with enough screws (the largest when none has), null without models |
-| `busVertical` | 167 | — | True for a bar model that stands upright across the rail: the groove of its insulator is across the bar (`meta.rail.axis === 'z'`: ШНИ, TDM… |
-| `busModules` | 175 | в | Width of the place of a bus bar model, modules of 17.5 mm: the model keeps its size and stands inside its place (less the seam of 0.2 mm) |
-| `busReach` | 184 | в | How far an upright bar reaches above and below the axis of the rail, mm: the groove of the insulator is on the axis, the screws run from th… |
-| `busScrews` | 192 | в | The screws of a bus bar model in the coordinates of the panel 3D (x across, y depth from the front plane of the modules, z up from the axis… |
-| `busModel3D` | 212 | — | A bus bar N / PE from the library model (the model of `busPick`): at its true size; the rail seat at y = yM + 70. A bar with the groove acr… |
-| `modelSpecTail` | 243 | в | The tail of the specification name of a module that has a library model with an article of the maker: ', IEK ШНИ-6х9-12-Д-С (12 винтов)' (a… |
-| `module3D` | 250 | в | A module in 3D: the body, the screws, the front by kind |
-| `combModelOf` | 514 | — | Library record of the comb bus (library `electrical` / `din`, `meta.kinds` has `comb`) or null |
-| `comb3D` | 525 | в | A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles; the model (a comb… |
-| `duct3D` | 546 | в | The cable duct between rows: the channel with fingers (on the back plate) |
-| `esc_` | 559 | — |  |
-| `moduleSvg` | 564 | в | Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code |
+| `modPoles` | 26 | в | Number of poles (for the levers and the screws) |
+| `railSeat` | 54 | — | The seat of a library model on the rail (`meta.rail`, measured on the geometry by tools/din-rail.js): `z` — the axis of the rail in the ite… |
+| `dinModelOf` | 59 | — | The library record of the model that draws a module kind (library `electrical` / `din`, `meta.kinds`), or null |
+| `dinModelKinds` | 63 | — | Kinds of modules that a library model draws (the same list as `meta.kinds` of the records) |
+| `dinModelsKey` | 67 | в | Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel) |
+| `modelModule3D` | 79 | — | A device with a library model in 3D: the model is stretched across so that its width is exactly the width of the module place (less a seam… |
+| `dinTerminals` | 112 | в | The wire windows of a module whose library model is loaded, in the coordinates of the panel 3D (x across, y depth, z up): [{ t, b }] per po… |
+| `busModels` | 136 | — | Records of the bus bar models of a kind (`nbus` / `pebus`: library `electrical` / `din`, `meta.bus`), by the number of screws |
+| `busNeed` | 146 | — | The number of screws a bus bar of the kind has to have in a panel (the wires of the automatic scheme): PE — the input and a line per group… |
+| `busPick` | 153 | в | The model of a bus bar for the panel: the smallest of the kind with enough screws (the largest when none has), null without models |
+| `busVertical` | 169 | — | True for a bar model that stands upright across the rail: the groove of its insulator is across the bar (`meta.rail.axis === 'z'`: ШНИ, TDM… |
+| `busModules` | 177 | в | Width of the place of a bus bar model, modules of 17.5 mm: the model keeps its size and stands inside its place (less the seam of 0.2 mm) |
+| `busReach` | 186 | в | How far an upright bar reaches above and below the axis of the rail, mm: the groove of the insulator is on the axis, the screws run from th… |
+| `busScrews` | 194 | в | The screws of a bus bar model in the coordinates of the panel 3D (x across, y depth from the front plane of the modules, z up from the axis… |
+| `busModel3D` | 214 | — | A bus bar N / PE from the library model (the model of `busPick`): at its true size; the rail seat at y = yM + 70. A bar with the groove acr… |
+| `modelSpecTail` | 245 | в | The tail of the specification name of a module that has a library model with an article of the maker: ', IEK ШНИ-6х9-12-Д-С (12 винтов)' (a… |
+| `module3D` | 252 | в | A module in 3D: the body, the screws, the front by kind |
+| `combModelOf` | 516 | — | Library record of the comb bus (library `electrical` / `din`, `meta.kinds` has `comb`) or null |
+| `combPhases` | 528 | в | Phases of the comb bus over a run of breakers: the choice of the row (`S.x.panel.comb[row]`: '1p' / '3p'), else «авто» — 3 when the run has… |
+| `comb3pD` | 543 | — | The 3P comb bus (PIN, a pitch of 17.8 mm) over xa…xb: the record of the library `meta.kinds` ['comb3'] (comb-3p-bus, built in SolidCraft, t… |
+| `comb3Spec` | 575 | в | The 3P comb bus in the list of parts: the pieces (poles of every run) are cut from bars of 1 m (`meta.comb.perBar` poles a bar, by EKF pin-… |
+| `comb3D` | 609 | в | A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles |
+| `duct3D` | 634 | в | The cable duct between rows: the channel with fingers (on the back plate) |
+| `dinLook` | 661 | — | The maker of a module kind for the drawing: the library record that draws the kind (`dinModelOf`) — brand, series and its colours |
+| `screwSvg` | 667 | — | A clamp screw of the front view: the head with a cross slot (Pozidriv), r — the radius, mm |
+| `fitText` | 676 | — | A text that keeps inside the width wd (squeezed by `textLength` when the estimate is wider) |
+| `moduleSvg` | 712 | в | Front view of a module for the drawing (mm), like the front of the real device: the clamp zones top and bottom with the cross screws (one p… |
 
 ### src/blocks/electrical/elec-api.js (73 строк)
 
@@ -311,73 +316,93 @@ Light fittings: kinds, parameters, 3D models, light settings panel
 | `lightMesh` | 126 | э | (view3d 1) |
 | `devCfgPanel` | 767 | э | light options panel (shell 1) |
 
-### src/blocks/electrical/panel-wiring.js (1088 строк)
+### src/blocks/electrical/panel-front.js (653 строк)
+
+The front drawing of the panel (the «Сборка» tab of the panel and the inserted drawing «Щит» of a sheet), drawn like a wiring diagram of a fitter (the sample o…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `PF_COMB` | 52 | в | Room above the modules for the comb bus strip, mm |
+| `pfSw` | 63 | — | Width of the line of a wire on the drawing by its section, mm: half the outer diameter (`wireDia`), 1.2…2.6 |
+| `pfPhase` | 73 | — | The phase of a wire L: 1…3 — the pole of a three-phase device that one of its ends sits on (poles 1–3 → L1–L3), else 1 (a single-phase pane… |
+| `pfMark` | 92 | — | The marking of a wire (the same on both ends): the outgoing line of a group — «4», «N4», «PE4»; the other wires — the phase («L1»…«L3»), «N… |
+| `pfCells` | 102 | — | The cells of a marker sleeve: every digit is a cell coloured by the code, the letters together are one cell («PE», «N», «MC») |
+| `pfStyle` | 106 | — | The style of a wire: colour, width, dash (PE) |
+| `pfPlan` | 123 | в | The layout of the wires on the front drawing of the panel |
+| `pfPathD` | 582 | — | The path of a polyline with rounded bends (radius r, never more than half of a segment), SVG `d` |
+| `pfTagW` | 604 | — | The width of a marker sleeve across the wire, mm |
+| `pfTagSvg` | 606 | — | A marker sleeve: the cells along the wire from the anchor (x, y) in the direction (ux, uy), read top-down / left-right |
+| `pfWiresSvg` | 636 | в | The wires of the front drawing (SVG fragment, coordinates of the drawing): a dark casing, the colour (PE — with green dashes), the marker s… |
+
+### src/blocks/electrical/panel-wiring.js (1086 строк)
 
 Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and in 3D: - terminals: the clamps of every pole of a module, top and bottom (the h…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `PWNAME` | 27 | в |  |
-| `wireDia` | 47 | — | Outer diameter (mm) of the wire of the section mm2: the nearest larger row of WIRE_DIA (the largest row above the table) |
-| `busLevelDepth` | 57 | — | Depth of the wire of an upright bar in front of the plane of its lug (a bar between neighbours, no loops): every wire of the bar runs in it… |
-| `panelTerms` | 62 | — | All terminals of the panel: key → {x, y (the hole / the screw), g (gutter side: −1 up, +1 down), row, kind} |
-| `autoWires` | 133 | — | Automatic wiring: [{a, b, c}] — keys of terminals, or {exit\|input: {x}} for the outgoing lines and the input |
-| `panelWires` | 212 | — | All wires: the automatic ones (unless switched off) and the ones drawn by hand |
-| `farEnd` | 221 | — | Where the far end of a wire is: { gi (the gutter of its side), x (mm, 2D), toward (true: the wire goes from the gutter on to a clamp, towar… |
-| `loopDir` | 231 | — | The side of a bar's loops the wire to the far end leaves to: −1 up (the gutter above the row), +1 down |
-| `loopDepth` | 233 | — | How many gutters the loop passes beyond the one next to the row on its side (0 — the gutter next to the row) |
-| `nestBusScrews` | 240 | — | The automatic wires take the screws of an upright bar in the order that keeps the loops from crossing (the loops of a bar nest by the order… |
-| `legacyBars` | 280 | — | A bar without a free side (no loops): its screws send the wire to the side of the far end (up / down), not by the parity of the screw; the… |
-| `busLoops` | 318 | — | The loops of the wires of the upright bars (the ones that have free room at an end of the row): key of the screw → { dir (−1 up, +1 down),… |
-| `chanPlan` | 423 | — | The wires that cross from one gutter to another through the side channel (the chain of the devices, the lines of the bars to the input), ne… |
-| `routeCtx` | 450 | — | What the routes of the wires of a panel share: the terminals, the gutters, the loops of the upright bars and the plan of the side channel |
-| `gutters` | 458 | — | The gutters of the panel: above / between / below the rows (2D y) and the side gutter (2D x) |
-| `wireRoute2D` | 499 | — | The route of a wire in 2D: [[x, y, extra?], …] (first and last — at the terminals / outside the box) |
-| `wiresSvg` | 554 | в | The wires in the assembly drawing (SVG fragment) |
-| `termsSvg` | 570 | в | Hit circles over the terminals for drawing wires by hand |
-| `modSection` | 585 | — | Section of the wire at a module, mm²: the cable of its groups, else by the rating (PW_IDOP); 0 — unknown (a bus bar, a terminal block) |
-| `wireSection` | 593 | — | Section of a wire, mm²: the larger of the two ends; 2.5 (assumption) when neither end tells |
-| `termEnds3D` | 604 | — | The ends of the wires at the terminals in 3D (coordinates of panelMeshes less z0 and yM: z from the bottom of the panel, y from the front p… |
-| `busLugPlan` | 629 | — | The screw lugs of the bus bars: key of the screw → { kind: 'ring'\|'fork', k (the number of the screw along the bar), row } |
-| `panelLugs` | 653 | в | Lugs of the wire ends of the panel: [{ kind, mm2, row, key }] — a ferrule on a wire into a clamp, a ring lug on a bus screw |
-| `panelChannels` | 677 | в | The cable channels of a panel (one layout for the drawing of the ducts in `panelMeshes` and for the wires): `ys` — the axes of the gutters… |
-| `wirePaths3D` | 696 | — | The wires of the panel in 3D (coordinates of panelMeshes less nothing: z0 — the bottom of the panel, yM — the front plane of the modules, y… |
-| `wires3D` | 832 | в | The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends |
-| `segDist3` | 865 | — | The closest points of two segments in 3D: { d, p (on the first), q (on the second) } (Ericson, «Real-Time Collision Detection», 5.1.9) |
-| `segBox` | 904 | — | True when the segment a–b passes through the box [lo, hi] (the slab method) |
-| `wireTouch` | 928 | — | Two wires touch: the closest points of their axes are nearer than the sum of the radii (not within 30 mm of a terminal that the wires share) |
-| `panelBoxes` | 960 | — | The boxes a wire must not pass through: upright / lying bus bars (in front of the face of the lugs), the core of a device (between the clam… |
-| `boxHits` | 1035 | — | The boxes a wire passes through: [{ kind, n, at }] |
-| `panelWireClash` | 1059 | в | The check of the wires of the panel in 3D (the rule R14): the axes of the wires (the rounded routes of `wires3D`, with the radius of the wi… |
-| `pathsClash` | 1069 | — | The pairs that touch among the routes of `wirePaths3D` (the check of `panelWireClash` for given routes): the wires against each other outsi… |
+| `PWNAME` | 26 | в |  |
+| `wireDia` | 46 | в | Outer diameter (mm) of the wire of the section mm2: the nearest larger row of WIRE_DIA (the largest row above the table) |
+| `busLevelDepth` | 56 | — | Depth of the wire of an upright bar in front of the plane of its lug (a bar between neighbours, no loops): every wire of the bar runs in it… |
+| `panelTerms` | 61 | — | All terminals of the panel: key → {x, y (the hole / the screw), g (gutter side: −1 up, +1 down), row, kind} |
+| `autoWires` | 132 | — | Automatic wiring: [{a, b, c}] — keys of terminals, or {exit\|input: {x}} for the outgoing lines and the input |
+| `panelWires` | 214 | в | All wires: the automatic ones (unless switched off) and the ones drawn by hand |
+| `farEnd` | 223 | — | Where the far end of a wire is: { gi (the gutter of its side), x (mm, 2D), toward (true: the wire goes from the gutter on to a clamp, towar… |
+| `loopDir` | 233 | — | The side of a bar's loops the wire to the far end leaves to: −1 up (the gutter above the row), +1 down |
+| `loopDepth` | 235 | — | How many gutters the loop passes beyond the one next to the row on its side (0 — the gutter next to the row) |
+| `nestBusScrews` | 242 | — | The automatic wires take the screws of an upright bar in the order that keeps the loops from crossing (the loops of a bar nest by the order… |
+| `legacyBars` | 282 | — | A bar without a free side (no loops): its screws send the wire to the side of the far end (up / down), not by the parity of the screw; the… |
+| `busLoops` | 320 | — | The loops of the wires of the upright bars (the ones that have free room at an end of the row): key of the screw → { dir (−1 up, +1 down),… |
+| `chanPlan` | 425 | — | The wires that cross from one gutter to another through the side channel (the chain of the devices, the lines of the bars to the input), ne… |
+| `routeCtx` | 452 | в | What the routes of the wires of a panel share: the terminals, the gutters, the loops of the upright bars and the plan of the side channel |
+| `gutters` | 460 | — | The gutters of the panel: above / between / below the rows (2D y) and the side gutter (2D x) |
+| `wireRoute2D` | 501 | — | The route of a wire in 2D: [[x, y, extra?], …] (first and last — at the terminals / outside the box) |
+| `termsSvg` | 562 | в | Hit circles over the terminals for drawing wires by hand |
+| `modSection` | 579 | — | Section of the wire at a module, mm²: the cable of its groups, else by the rating (PW_IDOP); 0 — unknown (a bus bar, a terminal block) |
+| `wireSection` | 587 | в | Section of a wire, mm²: the larger of the two ends; 2.5 (assumption) when neither end tells |
+| `termEnds3D` | 598 | — | The ends of the wires at the terminals in 3D (coordinates of panelMeshes less z0 and yM: z from the bottom of the panel, y from the front p… |
+| `busLugPlan` | 623 | — | The screw lugs of the bus bars: key of the screw → { kind: 'ring'\|'fork', k (the number of the screw along the bar), row } |
+| `panelLugs` | 647 | в | Lugs of the wire ends of the panel: [{ kind, mm2, row, key }] — a ferrule on a wire into a clamp, a ring lug on a bus screw |
+| `panelChannels` | 671 | в | The cable channels of a panel (one layout for the drawing of the ducts in `panelMeshes` and for the wires): `ys` — the axes of the gutters… |
+| `wirePaths3D` | 690 | — | The wires of the panel in 3D (coordinates of panelMeshes less nothing: z0 — the bottom of the panel, yM — the front plane of the modules, y… |
+| `wires3D` | 826 | в | The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends |
+| `segDist3` | 859 | — | The closest points of two segments in 3D: { d, p (on the first), q (on the second) } (Ericson, «Real-Time Collision Detection», 5.1.9) |
+| `segBox` | 898 | — | True when the segment a–b passes through the box [lo, hi] (the slab method) |
+| `wireTouch` | 922 | — | Two wires touch: the closest points of their axes are nearer than the sum of the radii (not within 30 mm of a terminal that the wires share) |
+| `panelBoxes` | 954 | — | The boxes a wire must not pass through: upright / lying bus bars (in front of the face of the lugs), the core of a device (between the clam… |
+| `boxHits` | 1033 | — | The boxes a wire passes through: [{ kind, n, at }] |
+| `panelWireClash` | 1057 | в | The check of the wires of the panel in 3D (the rule R14): the axes of the wires (the rounded routes of `wires3D`, with the radius of the wi… |
+| `pathsClash` | 1067 | — | The pairs that touch among the routes of `wirePaths3D` (the check of `panelWireClash` for given routes): the wires against each other outsi… |
 
-### src/blocks/electrical/panel.js (1120 строк)
+### src/blocks/electrical/panel.js (1232 строк)
 
 Electrical panel: enclosure, DIN modules layout, drawing and 3D
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `MODL` | 39 | в | Kinds of the modules of the panel: n — the name, w — the width in modules of 17.5 mm by default (the standard one of the kind), wv — the wi… |
-| `modW` | 68 | в | Width of a device of the panel in modules: its own `m.wd` when the kind has that choice (`MODL[k].wv`), else the width of the kind |
-| `buildPanel` | 77 | — |  |
-| `panelSize` | 122 | в |  |
-| `panelDepths` | 191 | в | The planes of a panel in the depth (y of the panel 3D, −y out of the wall; box — the plane of the mounting side of the box): the face of th… |
-| `railLength` | 198 | — | Length of the DIN rail of a panel, mm: the width of the box less 2 × 10 mm (the same number in the 3D and in the list of parts) |
-| `panelDims` | 203 | э | (view2d 1) |
-| `panelLayout` | 224 | э | (building 1) |
-| `freezeRows` | 247 | — |  |
-| `MODCOL` | 255 | — |  |
-| `panelDes` | 276 | — | Designations of the modules in the order of the panel: QF1, QF2…, QD1…, FV1… (the same ones as in the diagram) |
-| `BRK_RUN` | 277 | — |  |
-| `panelSvgMM` | 278 | э | (views 1) |
-| `renderPanelAsm` | 369 | — |  |
-| `renderPanelTab` | 664 | э | Draws the «Щит» tab into `el`: the second row of tabs (.wtabs.sub) and the chosen section (assembly, 3D, scheme, checks, list) (shell 1) |
-| `panelChecks` | 690 | — | The checks of the panel: what is wrong, why and what to do (with the rule it comes from) |
-| `checksHTML` | 841 | — |  |
-| `listHTML` | 850 | — |  |
-| `renderPanel3D` | 871 | — |  |
-| `bus.on('libmodel')` | 928 | — |  |
-| `panelMeshes` | 956 | э | panel 3D in device-local coords: x across, -y out of the wall, z up; centre at e.z; e.meshes — an array that receives the meshes (tests) (view3d 1) |
+| `MODL` | 41 | в | Kinds of the modules of the panel: n — the name, w — the width in modules of 17.5 mm by default (the standard one of the kind), wv — the wi… |
+| `modW` | 70 | в | Width of a device of the panel in modules: its own `m.wd` when the kind has that choice (`MODL[k].wv`), else the width of the kind |
+| `buildPanel` | 79 | — |  |
+| `panelSize` | 124 | в |  |
+| `panelDepths` | 193 | в | The planes of a panel in the depth (y of the panel 3D, −y out of the wall; box — the plane of the mounting side of the box): the face of th… |
+| `railLength` | 200 | — | Length of the DIN rail of a panel, mm: the width of the box less 2 × 10 mm (the same number in the 3D and in the list of parts) |
+| `panelDims` | 205 | э | (view2d 1) |
+| `panelLayout` | 226 | э | (building 1) |
+| `freezeRows` | 249 | — |  |
+| `panelCombRuns` | 264 | в | The comb buses of the panel: every run of neighbouring breakers (mcb…, rcbo; not the main switch) of two and more modules in a row gets one… |
+| `MODCOL` | 299 | — |  |
+| `panelDes` | 320 | — | Designations of the modules in the order of the panel: QF1, QF2…, QD1…, FV1… (the same ones as in the diagram) |
+| `BRK_RUN` | 321 | — |  |
+| `panelSvgMM` | 332 | э | The front drawing of the panel (the «Сборка» tab and the inserted drawing of a sheet), mm of the panel; the gaps between the rows and the s… (views 1) |
+| `combRowsHTML` | 451 | — | Choice of the comb bus per row (rows that have a run of breakers): «авто» (by the poles of the run, `combPhases`), 1P or 3P |
+| `renderPanelAsm` | 471 | — |  |
+| `renderPanelTab` | 777 | э | Draws the «Щит» tab into `el`: the second row of tabs (.wtabs.sub) and the chosen section (assembly, 3D, scheme, checks, list) (shell 1) |
+| `panelChecks` | 803 | — | The checks of the panel: what is wrong, why and what to do (with the rule it comes from) |
+| `checksHTML` | 954 | — |  |
+| `comb3RowHTML` | 964 | — | The line of the 3P comb buses in the list of parts of the panel (rows and poles), or '' without them |
+| `listHTML` | 970 | — |  |
+| `renderPanel3D` | 993 | — |  |
+| `bus.on('libmodel')` | 1050 | — |  |
+| `panelMeshes` | 1078 | э | panel 3D in device-local coords: x across, -y out of the wall, z up; centre at e.z; e.meshes — an array that receives the meshes (tests) (view3d 1) |
 
 ### src/blocks/electrical/pendants-3d.js (839 строк)
 
@@ -553,7 +578,7 @@ Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and 
 | `routeAll` | 1785 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
 | `elecEngSpec` | 1800 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
 
-### src/blocks/electrical/spec-electrical.js (130 строк)
+### src/blocks/electrical/spec-electrical.js (144 строк)
 
 Specification sections of the electrical block: the «Электрика» table (devices, junction / mounting boxes, cables) and the tables that are filled through put()…
 

@@ -1,0 +1,224 @@
+{
+  "id": "comb-3p-bus",
+  "section": "electrical",
+  "type": "din",
+  "brand": "уточнить",
+  "series": "Шина соединительная PIN 3P 63 А, шаг 17,8 мм",
+  "art": "уточнить",
+  "name": "Шина-гребёнка 3P типа PIN (штырь), 63 А, шаг 17,8 мм",
+  "source": "SolidCraft model (cb1, 2026-12-20, tools/sc-comb3p.py, source.sc): owner drawing (L 1000, pitch 17.8, pin 4 wide, plate 1.4, pin 11.5 below the housing), EKF PROxima catalogue sheet 520-521 pin-03-63 (L1 17.8, L2 948, L3 4, B 25, B1 11.5; section 3P 15.5 x 13.5), KEAZ manual GZhIK.641200.294RE table 9 (A 1.4, B 7 plate height, D 4, E 11.5); walls and the pin axis measured on the EKF section (not to scale); by the owner photo (acceptance cb1): the ribs reach the open face, the plates stand on a lip and are hidden, the tooth is a flat strap on the open face (a saddle across the slot of its plate with a leg into the slot) and one smooth bend into the pin; end cap 2 mm estimated by the photo. 12 poles (as ABB BS9 3/12 of the owner scheme), pole i at X = 8.9 + 17.8 i, phase (i mod 3) + 1. Item frame: x along the row (left end of the housing = 0), y = 0 the axis of the pins (+y to the rail; the housing in front of the pins, y -13.5…2), z = 0 the open face of the housing (the pins go down to z = -11.5).",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "Korpus": {
+      "tag": "Шина-гребёнка 3P"
+    },
+    "ZaglL": {
+      "tag": "Шина-гребёнка 3P"
+    },
+    "ZaglR": {
+      "tag": "Шина-гребёнка 3P"
+    },
+    "Plast1": {
+      "tag": "Шина-гребёнка 3P"
+    },
+    "Plast2": {
+      "tag": "Шина-гребёнка 3P"
+    },
+    "Plast3": {
+      "tag": "Шина-гребёнка 3P"
+    },
+    "Zub00": {
+      "tag": "Шина-гребёнка 3P (зуб)"
+    },
+    "Zub01": {
+      "tag": "Шина-гребёнка 3P (зуб)"
+    },
+    "Zub02": {
+      "tag": "Шина-гребёнка 3P (зуб)"
+    },
+    "Zub03": {
+      "tag": "Шина-гребёнка 3P (зуб)"
+    },
+    "Zub04": {
+      "tag": "Шина-гребёнка 3P (зуб)"
+    },
+    "Zub05": {
+      "tag": "Шина-гребёнка 3P (зуб)"
+    },
+    "Zub06": {
+      "tag": "Шина-гребёнка 3P (зуб)"
+    },
+    "Zub07": {
+      "tag": "Шина-гребёнка 3P (зуб)"
+    },
+    "Zub08": {
+      "tag": "Шина-гребёнка 3P (зуб)"
+    },
+    "Zub09": {
+      "tag": "Шина-гребёнка 3P (зуб)"
+    },
+    "Zub10": {
+      "tag": "Шина-гребёнка 3P (зуб)"
+    },
+    "Zub11": {
+      "tag": "Шина-гребёнка 3P (зуб)"
+    }
+  },
+  "parts": [
+    {
+      "id": "tooth1",
+      "select": {
+        "mat": [
+          "Zub03"
+        ]
+      }
+    },
+    {
+      "id": "tooth2",
+      "select": {
+        "mat": [
+          "Zub04"
+        ]
+      }
+    },
+    {
+      "id": "tooth3",
+      "select": {
+        "mat": [
+          "Zub05"
+        ]
+      }
+    },
+    {
+      "id": "dropT",
+      "drop": true,
+      "select": {
+        "mat": [
+          "Zub00",
+          "Zub01",
+          "Zub02",
+          "Zub06",
+          "Zub07",
+          "Zub08",
+          "Zub09",
+          "Zub10",
+          "Zub11"
+        ]
+      }
+    },
+    {
+      "id": "head",
+      "select": {
+        "mat": [
+          "Korpus",
+          "ZaglL",
+          "ZaglR",
+          "Plast1",
+          "Plast2",
+          "Plast3"
+        ]
+      },
+      "band": {
+        "axis": "x",
+        "lo": -2,
+        "hi": 17.8
+      }
+    },
+    {
+      "id": "mid",
+      "select": {
+        "mat": [
+          "Korpus",
+          "ZaglL",
+          "ZaglR",
+          "Plast1",
+          "Plast2",
+          "Plast3"
+        ]
+      },
+      "band": {
+        "axis": "x",
+        "lo": 89.0,
+        "hi": 106.80000000000001
+      }
+    },
+    {
+      "id": "tail",
+      "select": {
+        "mat": [
+          "Korpus",
+          "ZaglL",
+          "ZaglR",
+          "Plast1",
+          "Plast2",
+          "Plast3"
+        ]
+      },
+      "band": {
+        "axis": "x",
+        "lo": 195.8,
+        "hi": 215.60000000000002
+      }
+    }
+  ],
+  "meta": {
+    "kinds": [
+      "comb3"
+    ],
+    "comb": {
+      "pitch": 17.8,
+      "poles": 12,
+      "phases": 3,
+      "headW": 17.8,
+      "tailW": 17.8,
+      "head": [
+        -2,
+        17.8
+      ],
+      "mid": [
+        89.0,
+        106.80000000000001
+      ],
+      "tail": [
+        195.8,
+        215.60000000000002
+      ],
+      "teeth": {
+        "tooth1": 62.300000000000004,
+        "tooth2": 80.10000000000001,
+        "tooth3": 97.9
+      },
+      "pinW": 4,
+      "pinL": 11.5,
+      "t": 1.4,
+      "w": 15.5,
+      "h": 13.5,
+      "y": [
+        -13.5,
+        2
+      ],
+      "cap": 2,
+      "len": 1000,
+      "amp": 63,
+      "perBar": 54,
+      "perBarSrc": "EKF PROxima pin-03-63: max. 54 devices per 1 m bar"
+    },
+    "spec": {
+      "name": "Шина соединительная PIN 3P 63 А, 1 м (шаг 17,8 мм)",
+      "len": 1000,
+      "cap": "Заглушка торцевая для шины 3P"
+    },
+    "src": "EKF PROxima pin-03-63; КЭАЗ ГЖИК.641200.294РЭ; ABB BS9 3/12 (схема владельца)"
+  },
+  "ports": []
+}

@@ -953,17 +953,38 @@ export function imgOf(it) {
   if (!d || typeof Image === 'undefined') return null;
   const im = new Image();
   c = { key, img: im, ok: false, loading: true, t: Date.now(), w: d.w, h: d.h, svg: d.svg };
-  im.onload = () => {
-    c.ok = true;
-    c.loading = false;
-    dirty();
-  };
-  im.onerror = () => {
-    c.loading = false;
-  };
+  c.wait = new Promise(res => {
+    im.onload = () => {
+      c.ok = true;
+      c.loading = false;
+      dirty();
+      res();
+    };
+    im.onerror = () => {
+      c.loading = false;
+      res();
+    };
+  });
   im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(d.svg);
   SHT.imgs.set(it.id, c);
   return c;
+}
+/**
+ * Waits until the inserted drawings of all sheets (the panel, the diagrams, the furniture drawings: `imgOf`) are loaded — the print,
+ * PDF, PNG and the set HTML would show «Загрузка…» instead of a drawing whose picture is not ready yet (the picture is remade
+ * after every change of the document). At most 6 s.
+ * @returns {Promise<void>}
+ */
+export function imgsReady() {
+  const w = [];
+  for (const sh of proj().sheets)
+    for (const it of sh.items || [])
+      if (it.t === 'img') {
+        const c = imgOf(it);
+        if (c && !c.ok && c.loading && c.wait) w.push(c.wait);
+      }
+  if (!w.length) return Promise.resolve();
+  return Promise.race([Promise.all(w), new Promise(res => setTimeout(res, 6000))]);
 }
 /**
  * Where an inserted drawing sits in its window: z — paper mm per drawing mm, (cx, cy) — the drawing point (mm, y down)

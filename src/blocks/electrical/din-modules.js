@@ -15,9 +15,11 @@
  * 3D: local panel coordinates — x across, y depth (the front of the modules at yM, the rail at yM + 70), z up.
  * 2D: millimetres, the module's top-left corner at (X, Y), 90 mm high.
  */
+import { safeCol } from '../../core/doc-sanitize.js';
 import { plural } from '../../core/geom.js';
 import { extrude } from '../../core/mesh.js';
 import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
+import { esc } from '../uikit/index.js';
 import { lugModelsKey } from './wire-lugs.js';
 
 /** Number of poles (for the levers and the screws). */
@@ -514,20 +516,106 @@ export function module3D(mb, k, x0, w, zr, yM, hc, name, rec) {
 function combModelOf() {
   return dinModelOf('comb');
 }
+/** Kinds of modules whose run gets the three-phase comb (3P) when the row is left on «авто». */
+const COMB3_K = /^(mcb3|mcb4)$/;
 /**
- * A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles; the model
- * (a comb of 12 poles at a pitch of 18 mm) is cut into the head, one period and the tail (parts `head`, `mid`, `tail`), so that the bar is
- * built as head + periods + tail and a tooth `tooth` stands in every pole (the owner: the bar may be cut or extended). The model is
- * squeezed along the row from 18 to 17.5 mm per pole; the teeth keep their size. The teeth stand over the top terminal windows of
- * the breaker of the run (kind — the kind of its first module: the window gives the depth y and the face z; without a loaded model of
- * the breaker — the common values 45.9 and 38.5 mm); the bar lies on the face. Until the model is loaded a plain bar stands in its place.
+ * Phases of the comb bus over a run of breakers: the choice of the row (`S.x.panel.comb[row]`: '1p' / '3p'), else «авто» —
+ * 3 when the run has a three-pole breaker (mcb3, mcb4), 1 otherwise.
+ * @param {string[]} ks kinds of the modules of the run
+ * @param {string} [choice] the choice of the row: '1p', '3p' or nothing (авто)
+ * @returns {1|3}
  */
-export function comb3D(mb, xa, xb, zr, yM, kind) {
-  const rec = combModelOf();
+export function combPhases(ks, choice) {
+  if (choice === '1p') return 1;
+  if (choice === '3p') return 3;
+  return ks.some(k => COMB3_K.test(k)) ? 3 : 1;
+}
+/**
+ * The 3P comb bus (PIN, a pitch of 17.8 mm) over xa…xb: the record of the library `meta.kinds` ['comb3'] (comb-3p-bus, built in
+ * SolidCraft, tools/sc-comb3p.py) — the housing with the three phase plates cut into the head, one period and the tail (parts
+ * `head`, `mid`, `tail`, bands of `meta.comb`), and the teeth `tooth1`…`tooth3` of the phases L1, L2, L3: pole i gets the tooth of
+ * the phase (i mod 3) + 1. Along the row the housing is squeezed from 17.8 to 17.5 mm per pole, the teeth keep their size; the pins
+ * (y = 0 of the model) stand in the windows wy, the open face of the housing at wz + 0.4, the housing in front of the pins (−y, to the
+ * face of the breaker: behind the window the body of a breaker is higher). Until the model is loaded — a plain white bar of the size
+ * of the housing (15.5 × 13.5 mm).
+ * @returns {number} the number of poles
+ */
+function comb3pD(mb, xa, n, wy, wz) {
+  const rec = dinModelOf('comb3');
+  const m = rec ? libModel(rec.id) : null;
+  if (!m) {
+    mb.tag('Шина-гребёнка 3P (по габариту)');
+    mb.box(xa + 1, wy - 13.5, wz + 0.4, xa + 17.5 * n - 1, wy + 2, wz + 13.9, '#efefeb');
+    return n;
+  }
+  const C = rec.meta.comb;
+  const kx = 17.5 / C.pitch;
+  const at = (X, i, x1) => xa + 17.5 * i + (X - x1) * kx;
+  const put = (id, map) => libModelPut(mb, m, [id], map);
+  const z0 = wz + 0.4;
+  put('head', (x, y, z) => [at(x, 0, 0), wy + y, z0 + z]);
+  // the bands of the period and of the tail begin at a pole boundary of the model (5 · 17.8 and 11 · 17.8 mm)
+  const m0 = C.mid[0],
+    t0 = C.tail[0];
+  for (let i = 1; i < n - 1; i++) put('mid', (x, y, z) => [at(x, i, m0), wy + y, z0 + z]);
+  put('tail', (x, y, z) => [at(x, n - 1, t0), wy + y, z0 + z]);
+  for (let i = 0; i < n; i++) {
+    const id = 'tooth' + ((i % 3) + 1),
+      xc = C.teeth[id];
+    put(id, (x, y, z) => [xa + 17.5 * (i + 0.5) + (x - xc), wy + y, z0 + z]);
+  }
+  return n;
+}
+/**
+ * The 3P comb bus in the list of parts: the pieces (poles of every run) are cut from bars of 1 m (`meta.comb.perBar` poles a bar, by
+ * EKF pin-03-63 — 54; first fit, the longest piece first); every piece gets two end caps.
+ * @param {number[]} pieces poles of the 3P runs of the panel
+ * @returns {{bars: number, caps: number, name: string, cap: string}|null} null without pieces
+ */
+export function comb3Spec(pieces) {
+  if (!pieces.length) return null;
+  const rec = dinModelOf('comb3');
+  const C = (rec && rec.meta.comb) || { perBar: 54 };
+  const sp = (rec && rec.meta.spec) || {};
+  const per = C.perBar || 54;
+  const bars = [];
+  for (const p of [...pieces].sort((a, b) => b - a)) {
+    let left = p;
+    while (left > 0) {
+      const take = Math.min(left, per);
+      const b = bars.findIndex(x => x + take <= per);
+      if (b >= 0) bars[b] += take;
+      else bars.push(take);
+      left -= take;
+    }
+  }
+  return {
+    bars: bars.length,
+    caps: 2 * pieces.length,
+    name: `${sp.name || 'Шина соединительная PIN 3P 63 А, 1 м'}, отрезки ${pieces.join(' + ')} полюс.`,
+    cap: sp.cap || 'Заглушка торцевая для шины 3P'
+  };
+}
+/**
+ * A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles. ph = 1 —
+ * the single-phase comb: the model (a comb of 12 poles at a pitch of 18 mm) is cut into the head, one period and the tail (parts
+ * `head`, `mid`, `tail`), so that the bar is built as head + periods + tail and a tooth `tooth` stands in every pole (the owner: the
+ * bar may be cut or extended); the model is squeezed along the row from 18 to 17.5 mm per pole, the teeth keep their size.
+ * ph = 3 — the three-phase PIN comb (`comb3pD`). The teeth stand over the top terminal windows of the breaker of the run (kind — the
+ * kind of its first module: the window gives the depth y and the face z; without a loaded model of the breaker — the common values
+ * 45.9 and 38.5 mm); the bar lies on the face. Until the model is loaded a plain bar stands in its place.
+ * @param {number} [ph] phases of the comb: 1 (default) or 3 (`combPhases`)
+ */
+export function comb3D(mb, xa, xb, zr, yM, kind, ph = 1) {
   const n = Math.max(2, Math.round((xb - xa) / 17.5));
   const win = kind ? dinTerminals(kind, xa, 17.5, zr, yM) : null;
+  // the 3P comb over a breaker drawn by the programme (no model): the window of the drawing — y 15.5…22.5 from the front, the shoulder
+  // face 37 mm above the axis of the rail (module3D)
+  if (ph === 3)
+    return void comb3pD(mb, xa, n, win && win[0] ? win[0].t.y : yM + 19, win && win[0] ? win[0].t.z : zr + 37);
   const wy = win && win[0] ? win[0].t.y : yM + DIN_D - 24.1,
     wz = win && win[0] ? win[0].t.z : zr + 38.5;
+  const rec = combModelOf();
   const m = rec ? libModel(rec.id) : null;
   if (!m) {
     mb.tag('Шина-гребёнка (по габариту)');
@@ -556,111 +644,186 @@ export function duct3D(mb, xa, xb, zc, yB) {
   mb.box(xa, yB - 44, zc - 14.5, xb, yB - 42, zc + 14.5, '#d5d8dc');
   mb.lod('');
 }
-const esc_ = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 /**
- * Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code. rec — the library record
- * of a bus bar (`busPick`): an upright bar (`busVertical`) is drawn standing across the rail, with the screws of the model.
+ * Colours of the front of the devices of a maker on the drawing (2D): the face, the sides, the lever, the accent (the strip with the
+ * name). The colours are the ones of the materials of the maker's models in the library (model.mtl, Kd: the face 1 1 1, the body
+ * 0.82, the lever 0.137, the accent 1 0.506 0.075 — Merlin Gerin Multi 9). A device without a model — the plain look (`DIN_LOOK0`).
  */
-export function moduleSvg(m, k, X, Y, w, hc, on, des, rec) {
+const DIN_LOOK = {
+  'Merlin Gerin': { face: '#ffffff', side: '#d1d1d1', lever: '#232323', acc: '#ff8113' }
+};
+const DIN_LOOK0 = { face: '#fbfbf9', side: '#e4e6e8', lever: null, acc: '#5d656f' };
+/**
+ * The maker of a module kind for the drawing: the library record that draws the kind (`dinModelOf`) — brand, series and its colours.
+ * @param {string} k kind of the module
+ * @returns {{brand: string, series: string, face: string, side: string, lever: string|null, acc: string}}
+ */
+function dinLook(k) {
+  const rec = dinModelOf(k);
+  const lk = (rec && DIN_LOOK[rec.brand]) || DIN_LOOK0;
+  return { brand: (rec && rec.brand) || '', series: (rec && rec.series) || '', ...lk };
+}
+/** A clamp screw of the front view: the head with a cross slot (Pozidriv), r — the radius, mm. */
+function screwSvg(x, y, r) {
+  const a = r * 0.62,
+    b = r * 0.4;
+  return (
+    `<circle cx="${Number(x)}" cy="${Number(y)}" r="${Number(r)}" fill="#f4f5f6" stroke="#6f7780" stroke-width="0.45"/><circle cx="${Number(x)}" cy="${Number(y)}" r="${+(r * 0.72).toFixed(2)}" fill="#d9dde1" stroke="#9aa1a9" stroke-width="0.3"/>` +
+    `<path d="M${Number(x - a)} ${Number(y)}H${Number(x + a)}M${Number(x)} ${Number(y - a)}V${Number(y + a)}M${Number(x - b)} ${Number(y - b)}L${Number(x + b)} ${Number(y + b)}M${Number(x - b)} ${Number(y + b)}L${Number(x + b)} ${Number(y - b)}" stroke="#4a5058" stroke-width="0.45"/>`
+  );
+}
+/** A text that keeps inside the width wd (squeezed by `textLength` when the estimate is wider). */
+function fitText(x, y, txt, fs, wd, attrs) {
+  const est = String(txt).length * fs * 0.56;
+  const fit = est > wd ? ' textLength="' + Number(wd.toFixed(2)) + '" lengthAdjust="spacingAndGlyphs"' : '';
+  return (
+    '<text x="' +
+    Number(x) +
+    '" y="' +
+    Number(y) +
+    '" font-size="' +
+    Number(fs) +
+    '" text-anchor="middle"' +
+    fit +
+    ' ' +
+    attrs +
+    '>' +
+    esc(txt) +
+    '</text>'
+  );
+}
+/**
+ * Front view of a module for the drawing (mm), like the front of the real device: the clamp zones top and bottom with the cross screws
+ * (one per pole), the strip with the maker's name (`dinLook`), the series, the rating, the controls by kind (the levers joined on a
+ * multi-pole device, the test button of an RCD, cartridges, displays…), the designation and the groups. rec — the library record of
+ * a bus bar (`busPick`): an upright bar (`busVertical`) is drawn standing across the rail, with the screws of the model.
+ * @param {object} m device of the panel
+ * @param {string} k kind
+ * @param {number} X left edge, mm of the drawing
+ * @param {number} Y top edge (the module is 90 mm high)
+ * @param {number} w width, mm
+ * @param {string} hc the colour of the kind (the lever of a device without a model)
+ * @param {boolean} on selected
+ * @param {string} des designation (QF1…)
+ * @param {object|null} rec library record of a bus bar
+ * @param {string} [grp] the groups («гр. 1, 2»)
+ * @returns {string}
+ */
+export function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
   const poles = modPoles(k, Math.round(w / 17.5)),
     pw = w / poles,
     xm = X + w / 2;
   if (k === 'nbus' || k === 'pebus') {
-    const col = BUS_COL[k];
+    const col = BUS_COL[k],
+      dk = k === 'nbus' ? '#17468f' : '#7c8418';
+    const st = on ? '#3b78e7' : dk,
+      sw = on ? 2 : 0.6;
+    const scr = (x, y) =>
+      `<circle cx="${Number(+x.toFixed(2))}" cy="${Number(+y.toFixed(2))}" r="2.2" fill="#e9c869" stroke="#7a5c14" stroke-width="0.4"/><line x1="${+(x - 1.3).toFixed(2)}" y1="${Number(+y.toFixed(2))}" x2="${+(x + 1.3).toFixed(2)}" y2="${Number(+y.toFixed(2))}" stroke="#7a5c14" stroke-width="0.5"/>`;
     if (busVertical(rec)) {
-      const rc = busReach(rec),
-        st = on ? '#5b8def' : '#5d656f';
-      // (strings, not a template: every number is the model's, the colours are constants)
+      const rc = busReach(rec);
+      const x0 = Number(xm - rec.meta.bh / 2),
+        y0 = Number(Y + 45 - rc.up),
+        bw = Number(rec.meta.bh),
+        bl = Number(rec.meta.w);
+      // (numbers of the model, colours — constants)
       let v =
-        '<rect x="' +
-        Number(xm - rec.meta.bh / 2) +
-        '" y="' +
-        Number(Y + 45 - rc.up) +
-        '" width="' +
-        Number(rec.meta.bh) +
-        '" height="' +
-        Number(rec.meta.w) +
-        '" rx="2" fill="' +
-        col +
-        '" stroke="' +
-        st +
-        '" stroke-width="' +
-        (on ? 2 : 0.6) +
-        '"/>';
-      for (const q of busScrews(rec, X, 0, 0))
-        v +=
-          '<circle cx="' +
-          Number(q.x) +
-          '" cy="' +
-          Number(Y + 45 - q.z) +
-          '" r="2.3" fill="#c9ced3" stroke="#5d656f" stroke-width="0.4"/>';
+        `<rect x="${Number(x0)}" y="${Number(y0)}" width="${Number(bw)}" height="${Number(bl)}" rx="2" fill="${safeCol(col)}" stroke="${safeCol(st)}" stroke-width="${Number(sw)}"/>` +
+        `<rect x="${Number(xm - 2.6)}" y="${Number(y0 + 2)}" width="5.2" height="${Number(bl - 4)}" rx="1" fill="#d4a93a" stroke="#7a5c14" stroke-width="0.3"/>`;
+      for (const q of busScrews(rec, X, 0, 0)) v += scr(q.x, Y + 45 - q.z);
       return (
         v +
-        `<text x="${Number(xm)}" y="${Number(Y + 45 - rc.up - 3)}" font-size="7" fill="#2b2f35" text-anchor="middle">${k === 'nbus' ? 'N' : 'PE'}</text>`
+        `<text x="${Number(xm)}" y="${Number(y0 - 2)}" font-size="5" font-weight="700" fill="${safeCol(dk)}" text-anchor="middle">${k === 'nbus' ? 'N' : 'PE'}</text>`
       );
     }
-    let s = `<rect x="${X + 1}" y="${Y + 36}" width="${w - 2}" height="18" rx="3" fill="${col}" stroke="${on ? '#5b8def' : '#5d656f'}" stroke-width="${on ? 2 : 0.6}"/>`;
-    for (let x = X + 5; x < X + w - 2; x += 7)
-      s += `<circle cx="${x}" cy="${Y + 45}" r="2.3" fill="#c9ced3" stroke="#5d656f" stroke-width="0.4"/>`;
+    let s = `<rect x="${Number(X + 1)}" y="${Number(Y + 36)}" width="${Number(w - 2)}" height="18" rx="3" fill="${safeCol(col)}" stroke="${safeCol(st)}" stroke-width="${Number(sw)}"/><rect x="${Number(X + 2.5)}" y="${Number(Y + 42.4)}" width="${Number(w - 5)}" height="5.2" rx="1" fill="#d4a93a" stroke="#7a5c14" stroke-width="0.3"/>`;
+    for (let x = X + 5; x < X + w - 2; x += 7) s += scr(x, Y + 45);
     return (
       s +
-      `<text x="${xm}" y="${Y + 30}" font-size="7" fill="#2b2f35" text-anchor="middle">${k === 'nbus' ? 'N' : 'PE'}</text>`
+      `<text x="${Number(xm)}" y="${Number(Y + 33)}" font-size="5" font-weight="700" fill="${safeCol(dk)}" text-anchor="middle">${k === 'nbus' ? 'N' : 'PE'}</text>`
     );
   }
-  let s = `<rect x="${X + 0.4}" y="${Y}" width="${w - 0.8}" height="90" rx="2.5" fill="${k === 'blank' ? '#d8dbdf' : '#f7f7f5'}" stroke="${on ? '#3b78e7' : '#8b939d'}" stroke-width="${on ? 2 : 0.7}"/>`;
-  s += `<line x1="${X + 0.6}" y1="${Y + 22.5}" x2="${X + w - 0.6}" y2="${Y + 22.5}" stroke="#c3c8ce" stroke-width="0.6"/><line x1="${X + 0.6}" y1="${Y + 67.5}" x2="${X + w - 0.6}" y2="${Y + 67.5}" stroke="#c3c8ce" stroke-width="0.6"/>`;
-  if (k !== 'blank')
+  const lk = dinLook(k);
+  const lever = lk.lever || hc;
+  if (k === 'blank')
+    return (
+      `<rect x="${Number(X + 0.4)}" y="${Number(Y + 18)}" width="${Number(w - 0.8)}" height="54" rx="2" fill="#d8dbdf" stroke="${on ? '#3b78e7' : '#8b939d'}" stroke-width="${on ? 2 : 0.6}"/>` +
+      `<text x="${Number(xm)}" y="${Number(Y + 47)}" font-size="3" fill="#5d656f" text-anchor="middle">резерв</text>`
+    );
+  let s =
+    `<rect x="${Number(X + 0.3)}" y="${Number(Y)}" width="${Number(w - 0.6)}" height="90" rx="2.5" fill="${safeCol(lk.side)}" stroke="${on ? '#3b78e7' : '#6f7780'}" stroke-width="${on ? 2 : 0.6}"/>` +
+    `<rect x="${Number(X + 1.2)}" y="${Number(Y + 18)}" width="${Number(w - 2.4)}" height="54" rx="1.2" fill="${safeCol(lk.face)}" stroke="#aab0b7" stroke-width="0.3"/>`;
+  if (k !== 'term')
     for (let i = 0; i < poles; i++) {
       const xc = X + pw * (i + 0.5);
-      for (const yy of [Y + 10, Y + 80])
-        s += `<circle cx="${xc}" cy="${yy}" r="3.2" fill="#dfe2e5" stroke="#8b939d" stroke-width="0.5"/><line x1="${xc - 2}" y1="${yy}" x2="${xc + 2}" y2="${yy}" stroke="#5d656f" stroke-width="0.7"/>`;
+      s += screwSvg(xc, Y + 9, Math.min(3.6, pw / 2 - 1.2)) + screwSvg(xc, Y + 81, Math.min(3.6, pw / 2 - 1.2));
     }
-  const lev = (x0, x1) =>
-    `<rect x="${x0}" y="${Y + 34}" width="${x1 - x0}" height="21" rx="2" fill="#dadcd8"/><rect x="${x0 + 1}" y="${Y + 34}" width="${x1 - x0 - 2}" height="9" rx="1.5" fill="${hc}"/>`;
+  // the strip with the maker's name, the series
+  if (lk.brand && k !== 'term') {
+    s += `<rect x="${Number(X + 1.2)}" y="${Number(Y + 18.6)}" width="${Number(w - 2.4)}" height="5.2" fill="${safeCol(lk.acc)}"/>`;
+    s += fitText(xm, Y + 22.4, lk.brand, 3, w - 3.4, 'font-weight="700" fill="#ffffff"');
+    if (lk.series) s += fitText(xm, Y + 27.6, lk.series, 2.4, w - 3.4, 'fill="#3a4049"');
+  }
+  // the controls by kind (Y + 37 … Y + 64)
+  const lev = (x0, x1, col) => {
+    let v = '';
+    const n = Math.max(1, Math.round((x1 - x0) / pw));
+    const lw = Math.min(8, pw * 0.55);
+    for (let i = 0; i < n; i++) {
+      const xc = x0 + ((x1 - x0) / n) * (i + 0.5);
+      v += `<rect x="${Number(xc - lw / 2 - 0.8)}" y="${Number(Y + 39)}" width="${Number(lw + 1.6)}" height="24" rx="1.2" fill="#c3c8ce" stroke="#8b939d" stroke-width="0.3"/><rect x="${Number(xc - lw / 2)}" y="${Number(Y + 40)}" width="${Number(lw)}" height="12" rx="1" fill="${safeCol(col)}"/><rect x="${Number(xc - lw / 2 + 0.6)}" y="${Number(Y + 40.6)}" width="${Number(lw - 1.2)}" height="2.2" rx="0.6" fill="#ffffff" opacity="0.55"/>`;
+    }
+    if (n > 1)
+      v += `<rect x="${Number(x0 + (x1 - x0) / n / 2 - 1)}" y="${Number(Y + 45)}" width="${Number(((x1 - x0) * (n - 1)) / n + 2)}" height="3.2" rx="1" fill="${safeCol(col)}"/>`;
+    return v;
+  };
   if (/^(mcb|main2)/.test(k) || k === 'rcbo' || /^uzo/.test(k)) {
-    s += poles > 1 && w > 20 ? lev(X + 3, X + w - 3) : lev(xm - 5, xm + 5);
-    if (/^uzo/.test(k) || k === 'rcbo')
-      s += `<circle cx="${X + w - 6}" cy="${Y + 61}" r="2.8" fill="#f2d15e" stroke="#8b939d" stroke-width="0.4"/><text x="${X + w - 6}" y="${Y + 62.3}" font-size="3.4" text-anchor="middle" fill="#2b2f35">T</text>`;
+    s += lev(X, X + w, lever);
+    if (/^uzo/.test(k) || k === 'rcbo') {
+      s += `<rect x="${Number(X + w - 6.4)}" y="${Number(Y + 30.5)}" width="4.6" height="4.6" rx="0.6" fill="#f28c1e" stroke="#8a4b08" stroke-width="0.3"/><text x="${Number(X + w - 4.1)}" y="${Number(Y + 34)}" font-size="3.2" font-weight="700" text-anchor="middle" fill="#ffffff">T</text>`;
+      const ma = String(m.r || '').split('/')[1];
+      if (ma && w > 20) s += fitText(xm, Y + 68 - 3.6, ma.trim(), 2.4, w - 4, 'fill="#3a4049"');
+    }
   } else if (/^surge/.test(k)) {
     for (let i = 0; i < poles; i++)
-      s += `<rect x="${X + pw * i + 1}" y="${Y + 24}" width="${pw - 2}" height="42" rx="2" fill="#d84a3a"/><rect x="${X + pw * (i + 0.5) - 3}" y="${Y + 29}" width="6" height="4" fill="#3fbf6a"/>`;
+      s += `<rect x="${Number(X + pw * i + 1.2)}" y="${Number(Y + 37)}" width="${Number(pw - 2.4)}" height="26" rx="1.5" fill="#d84a3a"/><rect x="${Number(X + pw * (i + 0.5) - 3)}" y="${Number(Y + 40)}" width="6" height="4" fill="#3fbf6a"/>`;
   } else if (/^meter/.test(k)) {
-    s += `<rect x="${X + 4}" y="${Y + 34}" width="${w - 8}" height="14" rx="1" fill="#3b4a3f"/><text x="${xm}" y="${Y + 44}" font-size="7" fill="#c8e0c0" text-anchor="middle" font-family="monospace">00123.7</text>`;
+    s += `<rect x="${Number(X + 4)}" y="${Number(Y + 38)}" width="${Number(w - 8)}" height="13" rx="1" fill="#3b4a3f"/><text x="${Number(xm)}" y="${Number(Y + 47)}" font-size="6.5" fill="#c8e0c0" text-anchor="middle" font-family="monospace">00123.7</text><circle cx="${Number(X + 8)}" cy="${Number(Y + 57)}" r="1.6" fill="#e44b3c"/>`;
   } else if (/relay|vrel|timer|smart|gw|rgb/.test(k)) {
     const scr = k === 'smart' || k === 'gw' ? '#2d5fa8' : k === 'timer' ? '#5b7fa0' : '#2b2f35';
-    s += `<rect x="${X + 3}" y="${Y + 34}" width="${w - 6}" height="12" rx="1" fill="${scr}"/>`;
+    s += `<rect x="${Number(X + 3)}" y="${Number(Y + 38)}" width="${Number(w - 6)}" height="11" rx="1" fill="${safeCol(scr)}"/>`;
     if (k === 'relay' || k === 'vrel')
-      s += `<text x="${xm}" y="${Y + 43}" font-size="7" fill="#ff6b5b" text-anchor="middle" font-family="monospace">230</text>`;
+      s += `<text x="${Number(xm)}" y="${Number(Y + 46.5)}" font-size="7" fill="#ff6b5b" text-anchor="middle" font-family="monospace">230</text>`;
     const nb = Math.max(2, Math.min(4, Math.round(w / 9)));
     for (let i = 0; i < nb; i++)
-      s += `<circle cx="${X + ((i + 0.5) * w) / nb}" cy="${Y + 58}" r="2.4" fill="${k === 'rgb' ? '#3fbf6a' : '#2b2f35'}"/>`;
+      s += `<circle cx="${Number(X + ((i + 0.5) * w) / nb)}" cy="${Number(Y + 57)}" r="2.3" fill="${k === 'rgb' ? '#3fbf6a' : '#2b2f35'}"/>`;
   } else if (/cont/.test(k))
-    s += `<rect x="${X + 2.5}" y="${Y + 30}" width="${w - 5}" height="26" rx="2" fill="#a8b6c4"/><rect x="${xm - 3}" y="${Y + 48}" width="6" height="7" fill="#2b2f35"/>`;
+    s += `<rect x="${Number(X + 2.5)}" y="${Number(Y + 37)}" width="${Number(w - 5)}" height="24" rx="2" fill="#a8b6c4"/><rect x="${Number(xm - 3)}" y="${Number(Y + 52)}" width="6" height="7" fill="#2b2f35"/>`;
   else if (k === 'dim')
-    s += `<circle cx="${xm}" cy="${Y + 43}" r="8" fill="#2b2f35"/><line x1="${xm}" y1="${Y + 36}" x2="${xm}" y2="${Y + 40}" stroke="#f7f7f5" stroke-width="1"/>`;
-  else if (k === 'imp' || k === 'irel') s += lev(xm - 3.5, xm + 3.5);
+    s += `<circle cx="${Number(xm)}" cy="${Number(Y + 50)}" r="7.5" fill="#2b2f35"/><line x1="${Number(xm)}" y1="${Number(Y + 43.5)}" x2="${Number(xm)}" y2="${Number(Y + 47.5)}" stroke="#f7f7f5" stroke-width="1"/>`;
+  else if (k === 'imp' || k === 'irel') s += lev(xm - pw / 2, xm + pw / 2, lever);
   else if (k === 'dinsock')
-    s += `<circle cx="${xm}" cy="${Y + 45}" r="15" fill="#e4e6e2" stroke="#8b939d" stroke-width="0.6"/><circle cx="${xm - 9.5}" cy="${Y + 45}" r="2.2" fill="#2b2f35"/><circle cx="${xm + 9.5}" cy="${Y + 45}" r="2.2" fill="#2b2f35"/>`;
+    s += `<circle cx="${Number(xm)}" cy="${Number(Y + 50)}" r="12" fill="#e4e6e2" stroke="#8b939d" stroke-width="0.6"/><circle cx="${Number(xm - 7.5)}" cy="${Number(Y + 50)}" r="2" fill="#2b2f35"/><circle cx="${Number(xm + 7.5)}" cy="${Number(Y + 50)}" r="2" fill="#2b2f35"/>`;
   else if (k === 'ind')
     ['#3fbf6a', '#f2d15e', '#e44b3c'].forEach(
-      (c, i) => (s += `<circle cx="${xm}" cy="${Y + 35 + i * 9}" r="2.6" fill="${c}"/>`)
+      (c, i) => (s += `<circle cx="${Number(xm)}" cy="${Number(Y + 41 + i * 8)}" r="2.5" fill="${safeCol(c)}"/>`)
     );
   else if (/^psu/.test(k)) {
-    for (let y = Y + 30; y < Y + 56; y += 4)
-      s += `<rect x="${X + 3}" y="${y}" width="${w - 6}" height="1.6" fill="#b9bec4"/>`;
-    s += `<circle cx="${X + w - 5}" cy="${Y + 26}" r="1.6" fill="#3fbf6a"/>`;
+    for (let y = Y + 38; y < Y + 62; y += 4)
+      s += `<rect x="${Number(X + 3)}" y="${Number(y)}" width="${Number(w - 6)}" height="1.6" fill="#b9bec4"/>`;
+    s += `<circle cx="${Number(X + w - 5)}" cy="${Number(Y + 34)}" r="1.6" fill="#3fbf6a"/>`;
   } else if (k === 'cross')
     ['#7a4a24', '#1e1f22', '#8c9095', '#2f6fd6'].forEach(
-      (c, i) => (s += `<rect x="${X + 2}" y="${Y + 28 + i * 9}" width="${w - 4}" height="5" rx="1" fill="${c}"/>`)
+      (c, i) =>
+        (s += `<rect x="${Number(X + 2)}" y="${Number(Y + 37 + i * 6.8)}" width="${Number(w - 4)}" height="4.6" rx="1" fill="${safeCol(c)}"/>`)
     );
   else if (k === 'term')
     for (let i = 0; i < 3; i++)
-      s += `<rect x="${X + 0.6 + i * 5.8}" y="${Y + 4}" width="5" height="82" rx="1" fill="${i === 2 ? '#b9c22e' : '#aeb3b8'}"/>`;
-  // the rating on the label window and the designation above the module
+      s += `<rect x="${Number(X + 0.6 + i * 5.8)}" y="${Number(Y + 4)}" width="5" height="82" rx="1" fill="${i === 2 ? '#b9c22e' : '#aeb3b8'}"/>`;
+  // the rating, the designation and the groups
   const r = String(m.r || '').split(' ')[0];
-  if (r && k !== 'term')
-    s += `<text x="${xm}" y="${Y + 30.5}" font-size="${w < 20 ? 6 : 7}" font-weight="600" fill="#1f2328" text-anchor="middle">${esc_(r)}</text>`;
-  if (des)
-    s += `<text x="${xm}" y="${Y - 3}" font-size="7" font-weight="600" fill="#1f2328" text-anchor="middle">${esc_(des)}</text>`;
+  if (r && k !== 'term') s += fitText(xm, Y + 34.6, r, w < 20 ? 4.4 : 5.2, w - 3, 'font-weight="700" fill="#1f2328"');
+  if (des && k !== 'term') s += fitText(xm, Y + 67.6, des, 3, w - 2.6, 'font-weight="700" fill="#1f2328"');
+  if (grp && k !== 'term') s += fitText(xm, Y + 71.4, grp, 2.6, w - 2.6, 'fill="#3a4049"');
   return s;
 }

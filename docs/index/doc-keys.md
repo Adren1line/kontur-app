@@ -22,7 +22,7 @@
 | `S.x.agRuns` | agent | — | agRuns (src/agent/flow.js:65) | — | agent 2 |
 | `S.x.ar` | views | — | arCfg (src/blocks/views/ar/ar.js:54) | — | views 6 |
 | `S.x.arNotes` | views | — | arNotes (src/blocks/views/ar/ar-notes.js:34); arNoteDel (src/blocks/views/ar/ar-notes.js:85) | — | views 2 |
-| `S.x.ascale` | views | ascaleSet (src/blocks/views/views-api.js:10) | drawPlanVp (src/blocks/views/sheet-render.js:390); (код модуля) (src/blocks/views/sheet-ui.js:1612); enterMS (src/blocks/views/sheet-ui.js:189); exitMS (src/blocks/views/sheet-ui.js:222) | drafting: stageBind (src/blocks/drafting/stages.js:241); drafting: stageOpen (src/blocks/drafting/stages.js:67) | drafting 7, shell 5, views 3, io 2 |
+| `S.x.ascale` | views | ascaleSet (src/blocks/views/views-api.js:10) | drawPlanVp (src/blocks/views/sheet-render.js:390); (код модуля) (src/blocks/views/sheet-ui.js:1613); enterMS (src/blocks/views/sheet-ui.js:190); exitMS (src/blocks/views/sheet-ui.js:223) | drafting: stageBind (src/blocks/drafting/stages.js:241); drafting: stageOpen (src/blocks/drafting/stages.js:67) | drafting 7, shell 5, views 3, io 2 |
 | `S.x.asmVar` | assembly | — | asmVarRec (src/blocks/assembly/asm-variants.js:34) | — | — |
 | `S.x.brush` | finishes | — | brush (src/blocks/finishes/finishing.js:774) | — | finishes 2 |
 | `S.x.cats3` | view3d | — | renderCats3 (src/blocks/view3d/build.js:161) | — | view3d 4 |
@@ -42,7 +42,7 @@
 | `S.x.lib` | catalog | — | — | building: lib (src/blocks/building/build-catalog.js:210) | building 2 |
 | `S.x.lv` | model | — | — | — | building 9, view3d 8, network 7, spec 4, assembly 3, ? 3, hvac 2, electrical 1, view2d 1 |
 | `S.x.ovl` | — | — | — | — | shell 4, views 1 |
-| `S.x.panel` | electrical | — | — | — | electrical 25, views 5, routing 4 |
+| `S.x.panel` | electrical | — | — | — | electrical 32, views 5, routing 4 |
 | `S.x.phaseMode` | drafting | — | setPhaseMode (src/blocks/drafting/phases.js:125) | — | — |
 | `S.x.pics` | views | — | — | — | views 2 |
 | `S.x.pipeLook` | plumbing | — | initPipeNetwork (src/blocks/plumbing/pipe-network.js:424) | — | plumbing 3 |

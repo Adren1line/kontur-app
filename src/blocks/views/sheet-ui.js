@@ -99,6 +99,7 @@ import {
   dim3Geo,
   drawSheet,
   imgSvg,
+  imgsReady,
   vpTitle
 } from './sheet-render.js';
 import { mkVpClipFor, winPanelBind, winPanelHTML, winUi } from './sheet-win-ui.js';
@@ -1936,7 +1937,7 @@ function sheetFileName(sh, ext) {
   return `${(T.code || T.object || 'Проект').replace(/[\\/:*?"<>|]+/g, ' ')} — ${proj().sheets.indexOf(sh) + 1} ${sh.name.replace(/[\\/:*?"<>|]+/g, ' ')}.${ext}`;
 }
 async function sheetPNG(sh) {
-  await picReady();
+  await Promise.all([picReady(), imgsReady()]);
   const c = sheetCanvas(sh, 8);
   c.toBlob(b => b && fdBlobSave(sheetFileName(sh, 'png'), b), 'image/png');
 }
@@ -2026,7 +2027,7 @@ function sheetsPrint() {
   return withProgress(
     'Комплект листов',
     async job => {
-      await picReady();
+      await Promise.all([picReady(), imgsReady()]);
       const html = await setHTMLSteps(6, job, () => stop);
       if (html == null) return log('Печать листов отменена');
       let f = $('#shPrintFrame');
@@ -2055,7 +2056,7 @@ export async function sheetsHTML() {
   return withProgress(
     'Комплект листов',
     async job => {
-      await picReady();
+      await Promise.all([picReady(), imgsReady()]);
       const html = await setHTMLSteps(8, job, () => stop);
       if (html == null) return log('Комплект листов отменён');
       fdBlobSave(

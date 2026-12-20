@@ -17,9 +17,9 @@
 | `ВЕНТ. УСТРОЙСТВО` | vt, vent, вент, диффузор, решетка, решётка | vterm | Диффузор, решётка, клапан | Климат → Вентиляция → «Решётка» | `mkDevice()` | src/blocks/commands/commands.js:1001 | commands | src/blocks/commands/commands.js:2045 |
 | `ВЕНТКАНАЛ` | vshaft, вентканал, шахта, вентблок | vshaft | Вентканал / шахта | Климат → Вентиляция → «Вентканал» | `mkVShaft` | src/blocks/hvac/vent-shafts.js:544 | hvac | src/blocks/hvac/vent-shafts.js:596 |
 | `ВЕРНУТЬ` | redo, вернуть | redo |  | — | `redo()` | src/core/history.js:252 | model | src/blocks/commands/commands.js:1980 |
-| `ВИД3DЛИСТ` | вид3d, 3dлист | sh3d | 3D-вид / разрез на лист | Листы → На лист → «3D-вид» | `mkVpRect()` | src/blocks/views/sheet-ui.js:1821 | views | src/blocks/views/sheet-ui.js:1875 |
+| `ВИД3DЛИСТ` | вид3d, 3dлист | sh3d | 3D-вид / разрез на лист | Листы → На лист → «3D-вид» | `mkVpRect()` | src/blocks/views/sheet-ui.js:1822 | views | src/blocks/views/sheet-ui.js:1876 |
 | `ВИДКОНТУР` | видконтур, vpclip, контурвида | shclip | Контур вида: окно сложной формы по замкнутой полилинии листа или по точкам | Листы → На лист → «Контур» | `log()` | src/blocks/uikit/messages.js:11 | views | src/blocks/views/sheet-win-ui.js:199 |
-| `ВИДЛИСТ` | видлист, mview, видовой | shvp | План на лист (рамкой) | Листы → На лист → «План» | `mkVpRect()` | src/blocks/views/sheet-ui.js:1821 | views | src/blocks/views/sheet-ui.js:1865 |
+| `ВИДЛИСТ` | видлист, mview, видовой | shvp | План на лист (рамкой) | Листы → На лист → «План» | `mkVpRect()` | src/blocks/views/sheet-ui.js:1822 | views | src/blocks/views/sheet-ui.js:1866 |
 | `ВИДЫ` | views, виды | views | Менеджер проектных видов | Виды → Все виды → «Все виды» | `openViews()` | src/blocks/views/views.js:72 | views | src/blocks/views/views.js:1050 |
 | `ВИТРАЖ` | vitrage, curtainwall, витраж | vitrage | Витраж алюминиевый | Архитектура → Стены и проёмы → «Витраж» | `mkOpening()` | src/blocks/commands/commands.js:1684 | commands | src/blocks/commands/commands.js:1991 |
 | `ВОДОСНАБЖЕНИЕ` | watergen, водоснабжение, развести воду, развести водоснабжение | watergen | Развести водоснабжение: линии ХВС и ГВС от коллектора к каждому прибору в полу, в обход стен, приборов и мебели, рядом идущие — в общих коридорах | Сантехника → Трубы → «Водоснабжение авто» | `waterGenCmd()` | src/blocks/plumbing/water-gen.js:472 | plumbing | src/blocks/plumbing/water-gen.js:486 |
@@ -121,7 +121,7 @@
 | `ПРЯМОУГ` | rec, rect, rectang, пря, прямоуг | rect | Прямоугольник | Черчение → Рисование → «Прямоугольник» | `mkRect` | src/blocks/commands/commands.js:160 | commands | src/blocks/commands/commands.js:1954 |
 | `РАДИАТОР` | rad, радиатор, конвектор, батарея | rad | Радиатор / конвектор | Климат → Отопление → «Радиатор» | `mkRad` | src/blocks/heating/heating.js:1464 | heating | src/blocks/heating/heating.js:1516 |
 | `РАЗВЁРТКА` | elev, развертка, развёртка | elev | Развёртка стены | Виды → Разрезы и узлы → «Развёртка» | `mkElev` | src/blocks/views/node.js:83 | views | src/blocks/views/node.js:124 |
-| `РАЗМЕР3D` | размер3d, dim3d, 3dразмер | dim3 | Размер в 3D-виде | Листы → На лист → «Размер 3D» | `mkDim3()` | src/blocks/views/sheet-ui.js:1679 | views | src/blocks/views/sheet-ui.js:1885 |
+| `РАЗМЕР3D` | размер3d, dim3d, 3dразмер | dim3 | Размер в 3D-виде | Листы → На лист → «Размер 3D» | `mkDim3()` | src/blocks/views/sheet-ui.js:1680 | views | src/blocks/views/sheet-ui.js:1886 |
 | `РАЗМЕТИТЬ` | me, measure, разметить | measure |  | — | `mkDivide()` | src/blocks/drafting/draw-commands.js:472 | drafting | src/blocks/drafting/draw-commands.js:599 |
 | `РАЗОРВАТЬ` | br, break, разорв, разорвать | break | Разорвать в точке | Черчение → Изменение → «Разорвать» | `mkBreak` | src/blocks/drafting/modify.js:968 | drafting | src/blocks/drafting/modify.js:1211 |
 | `РАЗРЕЗ` | sect, section, разрез | sect | Разрез | Виды → Разрезы и узлы → «Разрез» | `mkSect` | src/blocks/commands/element-commands.js:1460 | commands | src/blocks/commands/element-commands.js:1575 |

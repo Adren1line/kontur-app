@@ -10,9 +10,9 @@ import { S } from '../../core/document.js';
 import { plural } from '../../core/geom.js';
 import { DEVK, sizeWH, wireLen } from '../routing/index.js';
 import { specSection } from '../spec/index.js';
-import { modelSpecTail } from './din-modules.js';
+import { comb3Spec, modelSpecTail } from './din-modules.js';
 import { panelLugs } from './panel-wiring.js';
-import { MODL, panelSize } from './panel.js';
+import { MODL, panelCombRuns, panelSize } from './panel.js';
 import { psuSpec } from './power-supplies.js';
 import { elecEngSpec, wireRoute } from './routing.js';
 import { lugsSpec } from './wire-lugs.js';
@@ -124,6 +124,20 @@ specSection('panel', {
       put(S_, 'bus', { name: 'Шины N и PE, гребёнка (комплект)', u: 'шт' }, r => {
         r.q = 1;
       });
+      // the 3P comb bus: bars of 1 m for the pieces of the rows and the end caps (din-modules.js comb3Spec)
+      const c3 = comb3Spec(
+        panelCombRuns()
+          .filter(c => c.ph === 3)
+          .map(c => c.poles)
+      );
+      if (c3) {
+        put(S_, 'comb3', { name: c3.name, u: 'шт' }, r => {
+          r.q = c3.bars;
+        });
+        put(S_, 'comb3cap', { name: c3.cap, u: 'шт' }, r => {
+          r.q = c3.caps;
+        });
+      }
       lugsSpec(put, S_, panelLugs());
     }
   }

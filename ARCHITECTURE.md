@@ -1147,6 +1147,12 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.248 — гребёнка 3P, 2D-схема щита
+
+- cb1: `models/src/electrical/din/comb-3p-bus` (head / mid / tail, tooth1–3), `tools/sc-comb3p.py`; `combPhases`, `comb3pD`, `comb3Spec`, `panelCombRuns`; тесты 1700, 1701; база знаний — размеры шины (EKF, КЭАЗ, ABB BS9).
+- pv1: `electrical/panel-front.js` (`pfPlan` — раскладка, цвета, бирки), вид аппаратов спереди в `din-modules.js`, `imgsReady` (печать ждёт чертежи); тесты 1710, 1711.
+- Не сделано: синяя шина N и вводные клеммы; распределение групп по фазам (разводка однофазная — фазные провода в демо жёлтые); цвета проводов в 3D прежние.
+
 ## v59.247 — упрощённый интерфейс MEP-режима
 
 - mui1: `mep/mepm-ui.js` (верхняя строка `#mepmBar`, `#mepmBarSlot`, значки команд и «⋯», компактная палитра, `#mepmFloat` — панель у детали), `mepm-view.js` (`MEPV.after`, `mepmPartScreen`, `mepmScreenPts`), клавиша B; `view3d/scene.js` (`v3NavHintOff`); тест 1690, обновлены 1560, 1623, 1672.

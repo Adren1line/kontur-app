@@ -2927,5 +2927,22 @@
     "mep",
     "view3d",
     "shell"
+  ],
+  "1700-cb1-comb-3p.test.js": [
+    "electrical",
+    "catalog",
+    "spec"
+  ],
+  "1701-cb1-comb-3p-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
+  ],
+  "1710-pv1-panel-front-wires.test.js": [
+    "electrical"
+  ],
+  "1711-pv1-panel-front-browser.test.js": [
+    "electrical",
+    "views"
   ]
 }

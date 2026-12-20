@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-6jyxJ82I38bi18gCt9TZJDDi2yEcUp522C5tniZUOUg=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-Bi1ueFkwOjT2YadYMEmQZEoDyOZiq4RJ0vNcnxYHWsc=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14829,7 +14829,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.247</div>
+  <div class="kl-ver">v59.248</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21996,7 +21996,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.247';
+const APP_VER = '59.248';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -72090,6 +72090,7 @@ migrate.step(() => {
 
 
 
+
 // the 3D of the panel depends on which library models of the devices are loaded (a loaded model replaces the stub)
 DEVK.panel.k3 = () => dinModelsKey();
 
@@ -72315,6 +72316,48 @@ function freezeRows() {
     })
   );
 }
+/**
+ * The comb buses of the panel: every run of neighbouring breakers (mcb…, rcbo; not the main switch) of two and more modules in a row
+ * gets one comb. ph — its phases (`combPhases`: the choice of the row `S.x.panel.comb[row]` '1p' / '3p', else 3 for a run with a
+ * three-pole breaker); poles — its teeth (one per 17.5 mm module of the run).
+ * @param {object} [L] panelLayout()
+ * @returns {{ri: number, x: number, w: number, poles: number, ph: 1|3, ids: string[], ks: string[]}[]} x, w — in modules of the row
+ */
+function panelCombRuns(L = panelLayout()) {
+  const out = [],
+    ch = S.x.panel.comb || {};
+  L.rowsL.forEach((R, ri) => {
+    let run = null;
+    const flush = () => {
+      if (run && run.n > 1)
+        out.push({
+          ri,
+          x: run.x,
+          w: run.w,
+          poles: Math.max(2, Math.round(run.w)),
+          ph: combPhases(run.ks, ch[ri]),
+          ids: run.ids,
+          ks: run.ks
+        });
+      run = null;
+    };
+    for (const it of R.items) {
+      if (BRK_RUN(it.m.k) && it.m.k !== 'main2') {
+        if (run && Math.abs(run.x + run.w - it.x) < 0.01) {
+          run.w += it.w;
+          run.n++;
+          run.ids.push(it.m.id);
+          run.ks.push(it.m.k);
+        } else {
+          flush();
+          run = { x: it.x, w: it.w, n: 1, ids: [it.m.id], ks: [it.m.k] };
+        }
+      } else flush();
+    }
+    flush();
+  });
+  return out;
+}
 const MODCOL = k =>
   /^uzo|rcbo/.test(k)
     ? '#3a6fd8'
@@ -72338,40 +72381,63 @@ const MODCOL = k =>
 /** Designations of the modules in the order of the panel: QF1, QF2…, QD1…, FV1… (the same ones as in the diagram). */
 const panelDes = () => panelDesignations().byMod;
 const BRK_RUN = k => /^(mcb|main2|rcbo)/.test(k);
+/** The plan of the last front drawing (`pfPlan`): the drawing may widen the gaps of the panel, the drag of a device maps back by it. */
+let PFP = null;
+/**
+ * The front drawing of the panel (the «Сборка» tab and the inserted drawing of a sheet), mm of the panel; the gaps between the rows and
+ * the side channels grow when the wires need more lanes (`pfPlan`): the devices keep their widths. Devices — front view with the maker's
+ * name and colours (`moduleSvg`), DIN rails with the end stops, comb buses with «1P» / «2P» / «3P», the input terminal block, wires by
+ * phase with the marker sleeves (`pfWiresSvg`).
+ * @param {string|null} selId the selected device
+ * @returns {string} SVG
+ */
 function panelSvgMM(selId) {
   const L = panelLayout();
   const des = panelDes();
+  const FP = pfPlan(L);
+  PFP = FP;
   const pad = 34,
-    W = L.W,
-    H = L.H;
+    W = FP.Wd,
+    H = FP.Hd,
+    dx = FP.dx;
   const vb = [-pad, -pad, W + 2 * pad + 40, H + 2 * pad + 40];
-  let s = `<svg id="pnSvg" viewBox="${vb.join(' ')}" role="img" aria-label="Сборка щита в масштабе">`;
+  let s = `<svg id="pnSvg" viewBox="${vb.join(' ')}" role="img" aria-label="Сборка щита: аппараты, провода и бирки" font-family="Arial, Helvetica, sans-serif">`;
   if (L.fl)
-    s += `<rect x="${(W - L.frame.W) / 2}" y="${(H - L.frame.H) / 2}" width="${L.frame.W}" height="${L.frame.H}" rx="6" fill="#d9dde1" stroke="#8b939d" stroke-width="1"/>`;
-  s += `<rect x="0" y="0" width="${W}" height="${H}" rx="5" fill="#eef0f2" stroke="#5d656f" stroke-width="1.4"/><rect x="9" y="9" width="${W - 18}" height="${H - 18}" rx="2" fill="#e1e4e8"/>`;
-  // cable ducts between the rows
+    s += `<rect x="${Number((W - L.frame.W - (W - L.W)) / 2)}" y="${Number((H - L.frame.H - (H - L.H)) / 2)}" width="${Number(L.frame.W + W - L.W)}" height="${Number(L.frame.H + H - L.H)}" rx="6" fill="#d9dde1" stroke="#8b939d" stroke-width="1"/>`;
+  s += `<rect x="0" y="0" width="${Number(W)}" height="${Number(H)}" rx="5" fill="#f4f5f6" stroke="#5d656f" stroke-width="1.4"/><rect x="9" y="9" width="${Number(W - 18)}" height="${Number(H - 18)}" rx="2" fill="#ffffff" stroke="#c9ced3" stroke-width="0.6"/>`;
+  const xa = L.x0 + dx,
+    xb = L.x0 + L.per * MOD_W + dx;
+  // cable ducts between the rows (the gutters with the bundles)
   L.rowsL.forEach((R, i) => {
-    const nx = L.rowsL[i + 1];
-    if (!nx) return;
-    const y = (R.y + nx.y) / 2;
-    s += `<rect x="${L.x0 - 14}" y="${y - 13}" width="${L.per * MOD_W + 28}" height="26" fill="#c9cdd1"/>`;
-    for (let x = L.x0 - 10; x < L.x0 + L.per * MOD_W + 10; x += 8)
-      s += `<rect x="${x}" y="${y - 13}" width="4.5" height="26" fill="#d8dbde"/>`;
+    if (!L.rowsL[i + 1]) return;
+    const y1 = FP.rowY[i] + 45 + 3,
+      y2 = FP.rowY[i + 1] - 45 - PF_COMB - 3;
+    if (y2 - y1 > 4)
+      s += `<rect x="${Number(xa - 10)}" y="${Number(y1)}" width="${Number(xb - xa + 20)}" height="${Number(y2 - y1)}" rx="1.5" fill="#eef0f2" stroke="#d3d7dc" stroke-width="0.4"/>`;
   });
-  s += wiresSvg(L, PW.sel);
   L.rowsL.forEach((R, i) => {
-    const x1 = L.x0 - 12,
-      x2 = L.x0 + L.per * MOD_W + 12;
-    s += `<rect x="${x1}" y="${R.y - 17.5}" width="${x2 - x1}" height="35" fill="#a9b0b8"/>`;
+    const Ry = FP.rowY[i];
+    const x1 = xa - 12,
+      x2 = xb + 12;
+    // the DIN rail
+    s += `<rect x="${Number(x1)}" y="${Number(Ry - 17.5)}" width="${Number(x2 - x1)}" height="35" fill="#b9bfc6" stroke="#8b939d" stroke-width="0.4"/><rect x="${Number(x1)}" y="${Number(Ry - 12.5)}" width="${Number(x2 - x1)}" height="25" fill="#c9ced4"/>`;
     for (let x = x1 + 6; x < x2 - 6; x += 12.5)
-      s += `<rect x="${x}" y="${R.y - 3}" width="6" height="6" rx="1" fill="#8b939d"/>`;
-    s += `<text x="${W + 8}" y="${R.y + 4}" font-size="10" font-weight="600" fill="${R.over ? '#d23c3c' : '#5d656f'}">ряд ${i + 1}</text><text x="${W + 8}" y="${R.y + 16}" font-size="9" fill="${R.over ? '#d23c3c' : '#5d656f'}">${R.used}/${L.per} мод.</text>`;
+      s += `<rect x="${Number(x)}" y="${Number(Ry - 2.5)}" width="7" height="5" rx="2.5" fill="#9aa1a9"/>`;
+    s += `<text x="${Number(W + 8)}" y="${Number(Ry + 4)}" font-size="10" font-weight="600" fill="${R.over ? '#d23c3c' : '#5d656f'}">ряд ${Number(i + 1)}</text><text x="${Number(W + 8)}" y="${Number(Ry + 16)}" font-size="9" fill="${R.over ? '#d23c3c' : '#5d656f'}">${Number(R.used)}/${Number(L.per)} мод.</text>`;
     if (R.over)
-      s += `<rect x="${x1 - 3}" y="${R.y - 50}" width="${x2 - x1 + 6}" height="100" fill="none" stroke="#d23c3c" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+      s += `<rect x="${Number(x1 - 3)}" y="${Number(Ry - 50)}" width="${Number(x2 - x1 + 6)}" height="100" fill="none" stroke="#d23c3c" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    // the end stops of the rail at both ends of the devices
+    const its = R.items.filter(it => it.m.k !== 'blank' || R.items.length === 1);
+    if (its.length) {
+      const sa = xa + its[0].x * MOD_W,
+        sb = xa + (its[its.length - 1].x + its[its.length - 1].w) * MOD_W;
+      for (const xs of [sa - 7.5, sb + 0.5])
+        s += `<g class="pnstop"><rect x="${Number(xs)}" y="${Number(Ry - 16)}" width="7" height="32" rx="1.2" fill="#f2c230" stroke="#9c7a12" stroke-width="0.5"/><circle cx="${Number(xs + 3.5)}" cy="${Number(Ry)}" r="2.2" fill="#d9a514" stroke="#6b540c" stroke-width="0.4"/><circle cx="${Number(xs + 3.5)}" cy="${Number(Ry)}" r="0.9" fill="#6b540c"/></g>`;
+    }
     for (const it of R.items) {
       const m = it.m,
-        X = L.x0 + it.x * MOD_W,
-        Y = R.y - MOD_H / 2,
+        X = xa + it.x * MOD_W,
+        Y = Ry - MOD_H / 2,
         w = it.w * MOD_W;
       const on = m.id === selId;
       const grp = m.g && m.g.length ? 'гр. ' + m.g.join(', ') : m.k === 'main2' ? 'ввод' : '';
@@ -72386,37 +72452,51 @@ function panelSvgMM(selId) {
           MODCOL(m.k),
           on,
           des.get(m.id) || '',
-          /bus$/.test(m.k) ? busPick(m.k, S.x.panel.mods) : null
+          /bus$/.test(m.k) ? busPick(m.k, S.x.panel.mods) : null,
+          grp
         ) +
-        (grp
-          ? `<text x="${X + w / 2}" y="${Y + MOD_H + 9}" font-size="7" fill="#3a4049" text-anchor="middle">${esc(grp)}</text>`
-          : '') +
         '</g>';
     }
-    // the comb bus over every run of breakers
+    // the comb bus over every run of breakers: a strip with the number of poles
     let run = null;
     const flush = () => {
-      if (run && run.n > 1)
-        s += `<rect x="${esc(run.a + 1)}" y="${R.y - 45 + 2}" width="${run.b - run.a - 2}" height="4" rx="1.5" fill="#e8b84a" stroke="#b38a2e" stroke-width="0.4"/>`;
+      if (run && run.n > 1) {
+        const pl = run.p.size === 1 ? [...run.p][0] : 0;
+        s += `<g class="pncomb"><rect x="${Number(run.a + 0.6)}" y="${Number(Ry - 45 - 4.4)}" width="${Number(run.b - run.a - 1.2)}" height="3.8" rx="0.8" fill="#fbfbf8" stroke="#6f7780" stroke-width="0.4"/>`;
+        for (const xc of run.xs)
+          s += `<line x1="${Number(xc)}" y1="${Number(Ry - 45 - 0.6)}" x2="${Number(xc)}" y2="${Number(Ry - 45 + 2.5)}" stroke="#6f7780" stroke-width="0.8"/>`;
+        if (pl)
+          s += `<text x="${Number(run.a + 1.6)}" y="${Number(Ry - 45 - 1.4)}" font-size="2.8" font-weight="700" fill="#2b2f35">${Number(pl)}P</text>`;
+        s += '</g>';
+      }
       run = null;
     };
     for (const it of R.items) {
-      const X = L.x0 + it.x * MOD_W;
+      const X = xa + it.x * MOD_W;
       if (BRK_RUN(it.m.k) && it.m.k !== 'main2') {
+        const np = /^(mcb1n|rcbo)$/.test(it.m.k) ? 1 : modPoles(it.m.k, it.w),
+          pw = (it.w * MOD_W) / modPoles(it.m.k, it.w);
+        const xs = Array.from({ length: modPoles(it.m.k, it.w) }, (_, k) => X + pw * (k + 0.5));
         if (run && Math.abs(run.b - X) < 0.5) {
           run.b = X + it.w * MOD_W;
           run.n++;
+          run.p.add(np);
+          run.xs.push(...xs);
         } else {
           flush();
-          run = { a: X, b: X + it.w * MOD_W, n: 1 };
+          run = { a: X, b: X + it.w * MOD_W, n: 1, p: new Set([np]), xs };
         }
       } else flush();
     }
     flush();
   });
-  if (PW.mode) s += termsSvg(L, PW.pick);
+  s += pfWiresSvg(FP, PW.sel);
+  if (FP.input)
+    s += `<g class="pnin" pointer-events="none"><rect x="${Number(FP.input.x1)}" y="${Number(FP.input.y1)}" width="${Number(FP.input.x2 - FP.input.x1)}" height="${Number(FP.input.y2 - FP.input.y1)}" rx="1" fill="#ffffff" stroke="#3a4049" stroke-width="0.6"/><text x="${Number((FP.input.x1 + FP.input.x2) / 2)}" y="${Number(FP.input.y1 + 7.2)}" font-size="4.2" text-anchor="middle" fill="#1f2328">Ввод</text></g>`;
+  if (PW.mode) s += termsSvg(L, PW.pick, FP.map);
   const sb = 100;
-  s += `<g transform="translate(0,${H + 24})"><rect x="0" y="0" width="${sb}" height="4" fill="#5d656f"/><text x="${sb + 6}" y="5" font-size="10" fill="#3a4049">100 мм</text><text x="${W}" y="5" font-size="10" fill="#3a4049" text-anchor="end">${W}×${H}×${L.D} мм${L.fl ? ` · ниша ${L.niche.W}×${L.niche.H}×${L.niche.D}` : ''}</text></g>`;
+  const str = FP.Hd > L.H + 0.5 || FP.Wd > L.W + 0.5;
+  s += `<g transform="translate(0,${Number(H + 24)})"><rect x="0" y="0" width="${Number(sb)}" height="4" fill="#5d656f"/><text x="${Number(sb + 6)}" y="5" font-size="10" fill="#3a4049">100 мм</text><text x="${Number(W)}" y="5" font-size="10" fill="#3a4049" text-anchor="end">${Number(L.W)}×${Number(L.H)}×${Number(L.D)} мм${L.fl ? ` · ниша ${Number(L.niche.W)}×${Number(L.niche.H)}×${Number(L.niche.D)}` : ''}</text>${str ? `<text x="0" y="18" font-size="8" fill="#5d656f">аппараты в масштабе; промежутки для проводов на схеме раздвинуты</text>` : ''}</g>`;
   return s + '</svg>';
 }
 let PSEL = null;
@@ -72429,6 +72509,27 @@ const PPAL = [
   ['Умный дом', ['smart', 'gw', 'rgb', 'wifi', 'psu2', 'psu4']],
   ['Распределение', ['cross', 'nbus', 'pebus', 'term', 'blank']]
 ];
+/** Choice of the comb bus per row (rows that have a run of breakers): «авто» (by the poles of the run, `combPhases`), 1P or 3P. */
+function combRowsHTML(L) {
+  const runs = panelCombRuns(L);
+  const rows = [...new Set(runs.map(c => c.ri))];
+  if (!rows.length) return '';
+  const ch = S.x.panel.comb || {};
+  return (
+    '<div class="sech mep-mt10">Шина-гребёнка по рядам</div>' +
+    rows
+      .map(ri => {
+        const auto = combPhases(runs.filter(c => c.ri === ri).flatMap(c => c.ks));
+        const opts = [
+          ['', `авто (${auto}P)`],
+          ['1p', '1P — одна фаза'],
+          ['3p', '3P — фазы L1, L2, L3 по очереди']
+        ];
+        return `<label class="fl mep-fl">Ряд ${escNum(ri + 1)} <select data-comb="${escNum(ri)}">${opts.map(([v, t]) => `<option value="${esc(v)}" ${(ch[ri] || '') === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+      })
+      .join('')
+  );
+}
 function renderPanelAsm(el) {
   const P_ = S.x.panel;
   P_.mount = P_.mount || 'surface';
@@ -72440,7 +72541,7 @@ function renderPanelAsm(el) {
   const pd = S.ents.filter(e => e.type === 'dev' && e.kind === 'panel');
   const ck = (id, k, t) =>
     `<label class="fl mep-fl"><input type="checkbox" id="${id}" ${P_.head[k] ? 'checked' : ''}>${t}</label>`;
-  el.innerHTML = `<p class="hint">Щит в масштабе 1:1 по модулю 17,5 мм: перетаскивайте аппараты мышью между местами и рядами, щёлкните — чтобы изменить. Палитра слева добавляет аппарат в выбранный ряд. Та же модель стоит в сцене у устройства «Щит»${pd.length ? '' : ' (сейчас в проекте его нет — поставьте инструментом «Щит» в разделе Инженерия)'}. Размеры корпусов ориентировочные.</p>
+  el.innerHTML = `<p class="hint">Аппараты в масштабе 1:1 по модулю 17,5 мм (промежутки между рядами и боковые каналы для проводов на схеме раздвигаются): перетаскивайте аппараты мышью между местами и рядами, щёлкните — чтобы изменить. Палитра слева добавляет аппарат в выбранный ряд. Та же модель стоит в сцене у устройства «Щит»${pd.length ? '' : ' (сейчас в проекте его нет — поставьте инструментом «Щит» в разделе Инженерия)'}. Размеры корпусов ориентировочные.</p>
   <div class="kpis"><div class="kpi"><b>${sz.used}</b><span>модулей занято</span></div><div class="kpi"><b>${escNum(L.box)}</b><span>модулей в корпусе</span></div><div class="kpi"><b>${L.W}×${L.H}×${L.D}</b><span>${PMOUNT[P_.mount]}, мм</span></div><div class="kpi"><b class="${over.length ? 'bad' : ''}">${over.length ? 'ряд ' + over.join(', ') : 'нет'}</b><span>перегрузка рядов</span></div></div>
   <div class="btnrow mep-row"><label class="fl mep-fl">Тип <select id="pnMount">${Object.entries(PMOUNT)
     .map(([k, v]) => `<option value="${k}" ${P_.mount === k ? 'selected' : ''}>${v}</option>`)
@@ -72465,6 +72566,7 @@ function renderPanelAsm(el) {
    }
      <div class="sech mep-mt8">Вводные аппараты <span class="hint">(пересоберут щит)</span></div>${ck('pnRelay', 'relay', 'Реле напряжения')}${ck('pnUzoF', 'uzoF', 'УЗО 100 мА')}${ck('pnSurge', 'surge', 'УЗИП')}${ck('pnMeter', 'meter', 'Счётчик в щите')}
      <div class="btnrow"><button class="btn pri" id="pnAuto">Собрать заново по группам</button></div>
+     ${combRowsHTML(L)}
      <div class="sech mep-mt10">Провода в щите</div>
      <label class="fl mep-fl"><input type="checkbox" id="pnAutoW" ${P_.autoW === false ? '' : 'checked'}>Разводка автоматически (по схеме щита)</label>
      <label class="fl">Цвет жилы<select id="pnWc">${Object.entries(PWNAME)
@@ -72516,6 +72618,16 @@ function renderPanelAsm(el) {
     P_.autoW = ev.target.checked;
     re();
   };
+  el.querySelectorAll('[data-comb]').forEach(
+    sl =>
+      (sl.onchange = () => {
+        pushUndo();
+        const c = (P_.comb = P_.comb || {});
+        if (sl.value) c[sl.dataset.comb] = sl.value;
+        else delete c[sl.dataset.comb];
+        re();
+      })
+  );
   q('#pnCover').onchange = ev => {
     pushUndo();
     P_.cover = ev.target.checked;
@@ -72686,13 +72798,13 @@ function renderPanelAsm(el) {
         let ri = 0,
           bd = 1e9;
         Ld.rowsL.forEach((R, i) => {
-          const d = Math.abs(R.y - p.y);
+          const d = Math.abs((PFP && PFP.rowY[i] != null ? PFP.rowY[i] : R.y) - p.y);
           if (d < bd) {
             bd = d;
             ri = i;
           }
         });
-        const slot = (p.x - Ld.x0) / MOD_W;
+        const slot = (p.x - Ld.x0 - (PFP ? PFP.dx : 0)) / MOD_W;
         P_.mods.splice(P_.mods.indexOf(m), 1);
         m.row = ri;
         const L2 = panelLayout();
@@ -72910,6 +73022,13 @@ function checksHTML(ck) {
     )
     .join('')}</div>`;
 }
+/** The line of the 3P comb buses in the list of parts of the panel (rows and poles), or '' without them. */
+function comb3RowHTML(L) {
+  const c3 = panelCombRuns(L).filter(c => c.ph === 3);
+  return c3.length
+    ? `<tr><td>Шина-гребёнка 3P PIN, шаг 17,8 мм (L1, L2, L3 по очереди), заглушки торцевые</td><td>${esc(c3.map(c => `ряд ${c.ri + 1}: ${c.poles} полюс.`).join('; '))}</td></tr>`
+    : '';
+}
 function listHTML() {
   const P_ = S.x.panel,
     L = panelLayout(),
@@ -72920,12 +73039,14 @@ function listHTML() {
     return `<tr><td>${i + 1}</td><td><b>${esc(des.get(m.id) || '')}</b></td><td>${esc(M.n)}</td><td>${esc(m.r || '')}</td><td>${escNum(modPoles(m.k, modW(m)))}</td><td>${escNum(modW(m))}</td><td>${esc([g, m.label].filter(Boolean).join(' · '))}</td></tr>`;
   });
   const runs = L.rowsL.reduce((a, R) => a + R.items.filter(it => BRK_RUN(it.m.k) && it.m.k !== 'main2').length, 0);
+
   return `<p class="hint">Перечень аппаратов щита в порядке установки, с позиционными обозначениями по ГОСТ 2.710 — для схемы и для сборщика.</p>
   <table class="pntbl"><thead><tr><th>№</th><th>Поз.</th><th>Аппарат</th><th>Номинал</th><th>Полюсов</th><th>Модулей</th><th>Назначение</th></tr></thead><tbody>${rows.join('')}</tbody></table>
   <table class="pntbl mep-mt10"><thead><tr><th colspan="2">Корпус и комплектующие</th></tr></thead><tbody>
   <tr><td>Корпус ${esc(PMOUNT[P_.mount || 'surface'])}, ${escNum(L.box)} ${plural(L.box, 'модуль', 'модуля', 'модулей')} (${escNum(L.rows)}×${escNum(L.per)})</td><td>${L.W}×${L.H}×${L.D} мм</td></tr>
   <tr><td>DIN-рейка TS35</td><td>${L.rows} × ${escNum(railLength(L.W))} мм</td></tr>
   <tr><td>Шина-гребёнка (по рядам автоматов)</td><td>${runs} ${plural(runs, 'полюсное место', 'полюсных места', 'полюсных мест')}</td></tr>
+  ${comb3RowHTML(L)}
   <tr><td>Кабель-канал перфорированный 25×40</td><td>${Math.max(0, L.rows - 1)} × ${Math.round(L.per * MOD_W + 28)} мм</td></tr>
   </tbody></table>`;
 }
@@ -73095,11 +73216,6 @@ function panelMeshes(e) {
   for (const y of panelChannels(L).ducts) duct3D(mb, xa, xb, z0 + H - y, yp + 1);
   for (const R of L.rowsL) {
     const zr = z0 + H - R.y;
-    let run = null;
-    const flush = () => {
-      if (run && run.n > 1) comb3D(mb, run.a, run.b, zr, yM, run.k);
-      run = null;
-    };
     for (const it of R.items) {
       const m = it.m,
         x0 = L.x0 - W / 2 + it.x * MOD_W,
@@ -73115,17 +73231,12 @@ function panelMeshes(e) {
         (MODL[m.k] || {}).n,
         /bus$/.test(m.k) ? busPick(m.k, P_.mods) : null
       );
-      if (BRK_RUN(m.k) && m.k !== 'main2') {
-        if (run && Math.abs(run.b - x0) < 0.5) {
-          run.b = x0 + w;
-          run.n++;
-        } else {
-          flush();
-          run = { a: x0, b: x0 + w, n: 1, k: m.k };
-        }
-      } else flush();
     }
-    flush();
+  }
+  // the comb bus over every run of breakers: 1P or 3P by the choice of the row (panelCombRuns)
+  for (const c of panelCombRuns(L)) {
+    const x0 = L.x0 - W / 2 + c.x * MOD_W;
+    comb3D(mb, x0, x0 + c.w * MOD_W, z0 + H - L.rowsL[c.ri].y, yM, c.ks[0], c.ph);
   }
   // the wires inside
   wires3D(mb, L, z0, yM, yB - t);
@@ -133777,17 +133888,38 @@ function imgOf(it) {
   if (!d || typeof Image === 'undefined') return null;
   const im = new Image();
   c = { key, img: im, ok: false, loading: true, t: Date.now(), w: d.w, h: d.h, svg: d.svg };
-  im.onload = () => {
-    c.ok = true;
-    c.loading = false;
-    dirty();
-  };
-  im.onerror = () => {
-    c.loading = false;
-  };
+  c.wait = new Promise(res => {
+    im.onload = () => {
+      c.ok = true;
+      c.loading = false;
+      dirty();
+      res();
+    };
+    im.onerror = () => {
+      c.loading = false;
+      res();
+    };
+  });
   im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(d.svg);
   SHT.imgs.set(it.id, c);
   return c;
+}
+/**
+ * Waits until the inserted drawings of all sheets (the panel, the diagrams, the furniture drawings: `imgOf`) are loaded — the print,
+ * PDF, PNG and the set HTML would show «Загрузка…» instead of a drawing whose picture is not ready yet (the picture is remade
+ * after every change of the document). At most 6 s.
+ * @returns {Promise<void>}
+ */
+function imgsReady() {
+  const w = [];
+  for (const sh of proj().sheets)
+    for (const it of sh.items || [])
+      if (it.t === 'img') {
+        const c = imgOf(it);
+        if (c && !c.ok && c.loading && c.wait) w.push(c.wait);
+      }
+  if (!w.length) return Promise.resolve();
+  return Promise.race([Promise.all(w), new Promise(res => setTimeout(res, 6000))]);
 }
 /**
  * Where an inserted drawing sits in its window: z — paper mm per drawing mm, (cx, cy) — the drawing point (mm, y down)
@@ -137316,7 +137448,7 @@ function sheetFileName(sh, ext) {
   return `${(T.code || T.object || 'Проект').replace(/[\\/:*?"<>|]+/g, ' ')} — ${proj().sheets.indexOf(sh) + 1} ${sh.name.replace(/[\\/:*?"<>|]+/g, ' ')}.${ext}`;
 }
 async function sheetPNG(sh) {
-  await picReady();
+  await Promise.all([picReady(), imgsReady()]);
   const c = sheetCanvas(sh, 8);
   c.toBlob(b => b && fdBlobSave(sheetFileName(sh, 'png'), b), 'image/png');
 }
@@ -137406,7 +137538,7 @@ function sheetsPrint() {
   return withProgress(
     'Комплект листов',
     async job => {
-      await picReady();
+      await Promise.all([picReady(), imgsReady()]);
       const html = await setHTMLSteps(6, job, () => stop);
       if (html == null) return log('Печать листов отменена');
       let f = $('#shPrintFrame');
@@ -137435,7 +137567,7 @@ async function sheetsHTML() {
   return withProgress(
     'Комплект листов',
     async job => {
-      await picReady();
+      await Promise.all([picReady(), imgsReady()]);
       const html = await setHTMLSteps(8, job, () => stop);
       if (html == null) return log('Комплект листов отменён');
       fdBlobSave(
@@ -174298,6 +174430,7 @@ function xBoot() {
     vedXlsx,
     vedCsv,
     setHTML,
+    imgsReady,
     addStarterSet,
     addViewVp,
     TOOL_SVG,
@@ -207285,6 +207418,59 @@ const LIBMODELS = [
     pk: 'electrical-din-5',
     o: 366328,
     n: 15048
+  },
+  {
+    id: 'comb-3p-bus',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: 'Шина соединительная PIN 3P 63 А, шаг 17,8 мм',
+    art: 'уточнить',
+    name: 'Шина-гребёнка 3P типа PIN (штырь), 63 А, шаг 17,8 мм',
+    def: false,
+    file: 'comb-3p-bus.kmb',
+    bbox: [-2, -13.5, -11.5, 215.6, 2, 13.5],
+    tris: 1116,
+    parts: ['tooth1', 'tooth2', 'tooth3', 'head', 'mid', 'tail'],
+    meta: {
+      kinds: ['comb3'],
+      comb: {
+        pitch: 17.8,
+        poles: 12,
+        phases: 3,
+        headW: 17.8,
+        tailW: 17.8,
+        head: [-2, 17.8],
+        mid: [89, 106.80000000000001],
+        tail: [195.8, 215.60000000000002],
+        teeth: {
+          tooth1: 62.300000000000004,
+          tooth2: 80.10000000000001,
+          tooth3: 97.9
+        },
+        pinW: 4,
+        pinL: 11.5,
+        t: 1.4,
+        w: 15.5,
+        h: 13.5,
+        y: [-13.5, 2],
+        cap: 2,
+        len: 1000,
+        amp: 63,
+        perBar: 54,
+        perBarSrc: 'EKF PROxima pin-03-63: max. 54 devices per 1 m bar'
+      },
+      spec: {
+        name: 'Шина соединительная PIN 3P 63 А, 1 м (шаг 17,8 мм)',
+        len: 1000,
+        cap: 'Заглушка торцевая для шины 3P'
+      },
+      src: 'EKF PROxima pin-03-63; КЭАЗ ГЖИК.641200.294РЭ; ABB BS9 3/12 (схема владельца)'
+    },
+    ports: [],
+    pk: 'electrical-din-5',
+    o: 381376,
+    n: 14344
   },
   {
     id: 'conditional-wifi-controller',
@@ -244574,8 +244760,8 @@ const LIBPACKS = {
     h: '1d57fa02c2285d71'
   },
   'electrical-din-5': {
-    n: 381376,
-    h: '240d495c2f29ab90'
+    n: 395720,
+    h: '8cab5eab72751907'
   },
   'electrical-lug': {
     n: 334700,
@@ -247634,6 +247820,8 @@ function blkSeriesRows(e) {
 
 
 
+
+
 /** Number of poles (for the levers and the screws). */
 function modPoles(k, w) {
   if (/^mcb1n$|^rcbo$/.test(k)) return 2;
@@ -248128,20 +248316,106 @@ function module3D(mb, k, x0, w, zr, yM, hc, name, rec) {
 function combModelOf() {
   return dinModelOf('comb');
 }
+/** Kinds of modules whose run gets the three-phase comb (3P) when the row is left on «авто». */
+const COMB3_K = /^(mcb3|mcb4)$/;
 /**
- * A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles; the model
- * (a comb of 12 poles at a pitch of 18 mm) is cut into the head, one period and the tail (parts `head`, `mid`, `tail`), so that the bar is
- * built as head + periods + tail and a tooth `tooth` stands in every pole (the owner: the bar may be cut or extended). The model is
- * squeezed along the row from 18 to 17.5 mm per pole; the teeth keep their size. The teeth stand over the top terminal windows of
- * the breaker of the run (kind — the kind of its first module: the window gives the depth y and the face z; without a loaded model of
- * the breaker — the common values 45.9 and 38.5 mm); the bar lies on the face. Until the model is loaded a plain bar stands in its place.
+ * Phases of the comb bus over a run of breakers: the choice of the row (`S.x.panel.comb[row]`: '1p' / '3p'), else «авто» —
+ * 3 when the run has a three-pole breaker (mcb3, mcb4), 1 otherwise.
+ * @param {string[]} ks kinds of the modules of the run
+ * @param {string} [choice] the choice of the row: '1p', '3p' or nothing (авто)
+ * @returns {1|3}
  */
-function comb3D(mb, xa, xb, zr, yM, kind) {
-  const rec = combModelOf();
+function combPhases(ks, choice) {
+  if (choice === '1p') return 1;
+  if (choice === '3p') return 3;
+  return ks.some(k => COMB3_K.test(k)) ? 3 : 1;
+}
+/**
+ * The 3P comb bus (PIN, a pitch of 17.8 mm) over xa…xb: the record of the library `meta.kinds` ['comb3'] (comb-3p-bus, built in
+ * SolidCraft, tools/sc-comb3p.py) — the housing with the three phase plates cut into the head, one period and the tail (parts
+ * `head`, `mid`, `tail`, bands of `meta.comb`), and the teeth `tooth1`…`tooth3` of the phases L1, L2, L3: pole i gets the tooth of
+ * the phase (i mod 3) + 1. Along the row the housing is squeezed from 17.8 to 17.5 mm per pole, the teeth keep their size; the pins
+ * (y = 0 of the model) stand in the windows wy, the open face of the housing at wz + 0.4, the housing in front of the pins (−y, to the
+ * face of the breaker: behind the window the body of a breaker is higher). Until the model is loaded — a plain white bar of the size
+ * of the housing (15.5 × 13.5 mm).
+ * @returns {number} the number of poles
+ */
+function comb3pD(mb, xa, n, wy, wz) {
+  const rec = dinModelOf('comb3');
+  const m = rec ? libModel(rec.id) : null;
+  if (!m) {
+    mb.tag('Шина-гребёнка 3P (по габариту)');
+    mb.box(xa + 1, wy - 13.5, wz + 0.4, xa + 17.5 * n - 1, wy + 2, wz + 13.9, '#efefeb');
+    return n;
+  }
+  const C = rec.meta.comb;
+  const kx = 17.5 / C.pitch;
+  const at = (X, i, x1) => xa + 17.5 * i + (X - x1) * kx;
+  const put = (id, map) => libModelPut(mb, m, [id], map);
+  const z0 = wz + 0.4;
+  put('head', (x, y, z) => [at(x, 0, 0), wy + y, z0 + z]);
+  // the bands of the period and of the tail begin at a pole boundary of the model (5 · 17.8 and 11 · 17.8 mm)
+  const m0 = C.mid[0],
+    t0 = C.tail[0];
+  for (let i = 1; i < n - 1; i++) put('mid', (x, y, z) => [at(x, i, m0), wy + y, z0 + z]);
+  put('tail', (x, y, z) => [at(x, n - 1, t0), wy + y, z0 + z]);
+  for (let i = 0; i < n; i++) {
+    const id = 'tooth' + ((i % 3) + 1),
+      xc = C.teeth[id];
+    put(id, (x, y, z) => [xa + 17.5 * (i + 0.5) + (x - xc), wy + y, z0 + z]);
+  }
+  return n;
+}
+/**
+ * The 3P comb bus in the list of parts: the pieces (poles of every run) are cut from bars of 1 m (`meta.comb.perBar` poles a bar, by
+ * EKF pin-03-63 — 54; first fit, the longest piece first); every piece gets two end caps.
+ * @param {number[]} pieces poles of the 3P runs of the panel
+ * @returns {{bars: number, caps: number, name: string, cap: string}|null} null without pieces
+ */
+function comb3Spec(pieces) {
+  if (!pieces.length) return null;
+  const rec = dinModelOf('comb3');
+  const C = (rec && rec.meta.comb) || { perBar: 54 };
+  const sp = (rec && rec.meta.spec) || {};
+  const per = C.perBar || 54;
+  const bars = [];
+  for (const p of [...pieces].sort((a, b) => b - a)) {
+    let left = p;
+    while (left > 0) {
+      const take = Math.min(left, per);
+      const b = bars.findIndex(x => x + take <= per);
+      if (b >= 0) bars[b] += take;
+      else bars.push(take);
+      left -= take;
+    }
+  }
+  return {
+    bars: bars.length,
+    caps: 2 * pieces.length,
+    name: `${sp.name || 'Шина соединительная PIN 3P 63 А, 1 м'}, отрезки ${pieces.join(' + ')} полюс.`,
+    cap: sp.cap || 'Заглушка торцевая для шины 3P'
+  };
+}
+/**
+ * A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles. ph = 1 —
+ * the single-phase comb: the model (a comb of 12 poles at a pitch of 18 mm) is cut into the head, one period and the tail (parts
+ * `head`, `mid`, `tail`), so that the bar is built as head + periods + tail and a tooth `tooth` stands in every pole (the owner: the
+ * bar may be cut or extended); the model is squeezed along the row from 18 to 17.5 mm per pole, the teeth keep their size.
+ * ph = 3 — the three-phase PIN comb (`comb3pD`). The teeth stand over the top terminal windows of the breaker of the run (kind — the
+ * kind of its first module: the window gives the depth y and the face z; without a loaded model of the breaker — the common values
+ * 45.9 and 38.5 mm); the bar lies on the face. Until the model is loaded a plain bar stands in its place.
+ * @param {number} [ph] phases of the comb: 1 (default) or 3 (`combPhases`)
+ */
+function comb3D(mb, xa, xb, zr, yM, kind, ph = 1) {
   const n = Math.max(2, Math.round((xb - xa) / 17.5));
   const win = kind ? dinTerminals(kind, xa, 17.5, zr, yM) : null;
+  // the 3P comb over a breaker drawn by the programme (no model): the window of the drawing — y 15.5…22.5 from the front, the shoulder
+  // face 37 mm above the axis of the rail (module3D)
+  if (ph === 3)
+    return void comb3pD(mb, xa, n, win && win[0] ? win[0].t.y : yM + 19, win && win[0] ? win[0].t.z : zr + 37);
   const wy = win && win[0] ? win[0].t.y : yM + DIN_D - 24.1,
     wz = win && win[0] ? win[0].t.z : zr + 38.5;
+  const rec = combModelOf();
   const m = rec ? libModel(rec.id) : null;
   if (!m) {
     mb.tag('Шина-гребёнка (по габариту)');
@@ -248170,112 +248444,187 @@ function duct3D(mb, xa, xb, zc, yB) {
   mb.box(xa, yB - 44, zc - 14.5, xb, yB - 42, zc + 14.5, '#d5d8dc');
   mb.lod('');
 }
-const esc_ = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 /**
- * Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code. rec — the library record
- * of a bus bar (`busPick`): an upright bar (`busVertical`) is drawn standing across the rail, with the screws of the model.
+ * Colours of the front of the devices of a maker on the drawing (2D): the face, the sides, the lever, the accent (the strip with the
+ * name). The colours are the ones of the materials of the maker's models in the library (model.mtl, Kd: the face 1 1 1, the body
+ * 0.82, the lever 0.137, the accent 1 0.506 0.075 — Merlin Gerin Multi 9). A device without a model — the plain look (`DIN_LOOK0`).
  */
-function moduleSvg(m, k, X, Y, w, hc, on, des, rec) {
+const DIN_LOOK = {
+  'Merlin Gerin': { face: '#ffffff', side: '#d1d1d1', lever: '#232323', acc: '#ff8113' }
+};
+const DIN_LOOK0 = { face: '#fbfbf9', side: '#e4e6e8', lever: null, acc: '#5d656f' };
+/**
+ * The maker of a module kind for the drawing: the library record that draws the kind (`dinModelOf`) — brand, series and its colours.
+ * @param {string} k kind of the module
+ * @returns {{brand: string, series: string, face: string, side: string, lever: string|null, acc: string}}
+ */
+function dinLook(k) {
+  const rec = dinModelOf(k);
+  const lk = (rec && DIN_LOOK[rec.brand]) || DIN_LOOK0;
+  return { brand: (rec && rec.brand) || '', series: (rec && rec.series) || '', ...lk };
+}
+/** A clamp screw of the front view: the head with a cross slot (Pozidriv), r — the radius, mm. */
+function screwSvg(x, y, r) {
+  const a = r * 0.62,
+    b = r * 0.4;
+  return (
+    `<circle cx="${Number(x)}" cy="${Number(y)}" r="${Number(r)}" fill="#f4f5f6" stroke="#6f7780" stroke-width="0.45"/><circle cx="${Number(x)}" cy="${Number(y)}" r="${+(r * 0.72).toFixed(2)}" fill="#d9dde1" stroke="#9aa1a9" stroke-width="0.3"/>` +
+    `<path d="M${Number(x - a)} ${Number(y)}H${Number(x + a)}M${Number(x)} ${Number(y - a)}V${Number(y + a)}M${Number(x - b)} ${Number(y - b)}L${Number(x + b)} ${Number(y + b)}M${Number(x - b)} ${Number(y + b)}L${Number(x + b)} ${Number(y - b)}" stroke="#4a5058" stroke-width="0.45"/>`
+  );
+}
+/** A text that keeps inside the width wd (squeezed by `textLength` when the estimate is wider). */
+function fitText(x, y, txt, fs, wd, attrs) {
+  const est = String(txt).length * fs * 0.56;
+  const fit = est > wd ? ' textLength="' + Number(wd.toFixed(2)) + '" lengthAdjust="spacingAndGlyphs"' : '';
+  return (
+    '<text x="' +
+    Number(x) +
+    '" y="' +
+    Number(y) +
+    '" font-size="' +
+    Number(fs) +
+    '" text-anchor="middle"' +
+    fit +
+    ' ' +
+    attrs +
+    '>' +
+    esc(txt) +
+    '</text>'
+  );
+}
+/**
+ * Front view of a module for the drawing (mm), like the front of the real device: the clamp zones top and bottom with the cross screws
+ * (one per pole), the strip with the maker's name (`dinLook`), the series, the rating, the controls by kind (the levers joined on a
+ * multi-pole device, the test button of an RCD, cartridges, displays…), the designation and the groups. rec — the library record of
+ * a bus bar (`busPick`): an upright bar (`busVertical`) is drawn standing across the rail, with the screws of the model.
+ * @param {object} m device of the panel
+ * @param {string} k kind
+ * @param {number} X left edge, mm of the drawing
+ * @param {number} Y top edge (the module is 90 mm high)
+ * @param {number} w width, mm
+ * @param {string} hc the colour of the kind (the lever of a device without a model)
+ * @param {boolean} on selected
+ * @param {string} des designation (QF1…)
+ * @param {object|null} rec library record of a bus bar
+ * @param {string} [grp] the groups («гр. 1, 2»)
+ * @returns {string}
+ */
+function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
   const poles = modPoles(k, Math.round(w / 17.5)),
     pw = w / poles,
     xm = X + w / 2;
   if (k === 'nbus' || k === 'pebus') {
-    const col = BUS_COL[k];
+    const col = BUS_COL[k],
+      dk = k === 'nbus' ? '#17468f' : '#7c8418';
+    const st = on ? '#3b78e7' : dk,
+      sw = on ? 2 : 0.6;
+    const scr = (x, y) =>
+      `<circle cx="${Number(+x.toFixed(2))}" cy="${Number(+y.toFixed(2))}" r="2.2" fill="#e9c869" stroke="#7a5c14" stroke-width="0.4"/><line x1="${+(x - 1.3).toFixed(2)}" y1="${Number(+y.toFixed(2))}" x2="${+(x + 1.3).toFixed(2)}" y2="${Number(+y.toFixed(2))}" stroke="#7a5c14" stroke-width="0.5"/>`;
     if (busVertical(rec)) {
-      const rc = busReach(rec),
-        st = on ? '#5b8def' : '#5d656f';
-      // (strings, not a template: every number is the model's, the colours are constants)
+      const rc = busReach(rec);
+      const x0 = Number(xm - rec.meta.bh / 2),
+        y0 = Number(Y + 45 - rc.up),
+        bw = Number(rec.meta.bh),
+        bl = Number(rec.meta.w);
+      // (numbers of the model, colours — constants)
       let v =
-        '<rect x="' +
-        Number(xm - rec.meta.bh / 2) +
-        '" y="' +
-        Number(Y + 45 - rc.up) +
-        '" width="' +
-        Number(rec.meta.bh) +
-        '" height="' +
-        Number(rec.meta.w) +
-        '" rx="2" fill="' +
-        col +
-        '" stroke="' +
-        st +
-        '" stroke-width="' +
-        (on ? 2 : 0.6) +
-        '"/>';
-      for (const q of busScrews(rec, X, 0, 0))
-        v +=
-          '<circle cx="' +
-          Number(q.x) +
-          '" cy="' +
-          Number(Y + 45 - q.z) +
-          '" r="2.3" fill="#c9ced3" stroke="#5d656f" stroke-width="0.4"/>';
+        `<rect x="${Number(x0)}" y="${Number(y0)}" width="${Number(bw)}" height="${Number(bl)}" rx="2" fill="${safeCol(col)}" stroke="${safeCol(st)}" stroke-width="${Number(sw)}"/>` +
+        `<rect x="${Number(xm - 2.6)}" y="${Number(y0 + 2)}" width="5.2" height="${Number(bl - 4)}" rx="1" fill="#d4a93a" stroke="#7a5c14" stroke-width="0.3"/>`;
+      for (const q of busScrews(rec, X, 0, 0)) v += scr(q.x, Y + 45 - q.z);
       return (
         v +
-        `<text x="${Number(xm)}" y="${Number(Y + 45 - rc.up - 3)}" font-size="7" fill="#2b2f35" text-anchor="middle">${k === 'nbus' ? 'N' : 'PE'}</text>`
+        `<text x="${Number(xm)}" y="${Number(y0 - 2)}" font-size="5" font-weight="700" fill="${safeCol(dk)}" text-anchor="middle">${k === 'nbus' ? 'N' : 'PE'}</text>`
       );
     }
-    let s = `<rect x="${X + 1}" y="${Y + 36}" width="${w - 2}" height="18" rx="3" fill="${col}" stroke="${on ? '#5b8def' : '#5d656f'}" stroke-width="${on ? 2 : 0.6}"/>`;
-    for (let x = X + 5; x < X + w - 2; x += 7)
-      s += `<circle cx="${x}" cy="${Y + 45}" r="2.3" fill="#c9ced3" stroke="#5d656f" stroke-width="0.4"/>`;
+    let s = `<rect x="${Number(X + 1)}" y="${Number(Y + 36)}" width="${Number(w - 2)}" height="18" rx="3" fill="${safeCol(col)}" stroke="${safeCol(st)}" stroke-width="${Number(sw)}"/><rect x="${Number(X + 2.5)}" y="${Number(Y + 42.4)}" width="${Number(w - 5)}" height="5.2" rx="1" fill="#d4a93a" stroke="#7a5c14" stroke-width="0.3"/>`;
+    for (let x = X + 5; x < X + w - 2; x += 7) s += scr(x, Y + 45);
     return (
       s +
-      `<text x="${xm}" y="${Y + 30}" font-size="7" fill="#2b2f35" text-anchor="middle">${k === 'nbus' ? 'N' : 'PE'}</text>`
+      `<text x="${Number(xm)}" y="${Number(Y + 33)}" font-size="5" font-weight="700" fill="${safeCol(dk)}" text-anchor="middle">${k === 'nbus' ? 'N' : 'PE'}</text>`
     );
   }
-  let s = `<rect x="${X + 0.4}" y="${Y}" width="${w - 0.8}" height="90" rx="2.5" fill="${k === 'blank' ? '#d8dbdf' : '#f7f7f5'}" stroke="${on ? '#3b78e7' : '#8b939d'}" stroke-width="${on ? 2 : 0.7}"/>`;
-  s += `<line x1="${X + 0.6}" y1="${Y + 22.5}" x2="${X + w - 0.6}" y2="${Y + 22.5}" stroke="#c3c8ce" stroke-width="0.6"/><line x1="${X + 0.6}" y1="${Y + 67.5}" x2="${X + w - 0.6}" y2="${Y + 67.5}" stroke="#c3c8ce" stroke-width="0.6"/>`;
-  if (k !== 'blank')
+  const lk = dinLook(k);
+  const lever = lk.lever || hc;
+  if (k === 'blank')
+    return (
+      `<rect x="${Number(X + 0.4)}" y="${Number(Y + 18)}" width="${Number(w - 0.8)}" height="54" rx="2" fill="#d8dbdf" stroke="${on ? '#3b78e7' : '#8b939d'}" stroke-width="${on ? 2 : 0.6}"/>` +
+      `<text x="${Number(xm)}" y="${Number(Y + 47)}" font-size="3" fill="#5d656f" text-anchor="middle">резерв</text>`
+    );
+  let s =
+    `<rect x="${Number(X + 0.3)}" y="${Number(Y)}" width="${Number(w - 0.6)}" height="90" rx="2.5" fill="${safeCol(lk.side)}" stroke="${on ? '#3b78e7' : '#6f7780'}" stroke-width="${on ? 2 : 0.6}"/>` +
+    `<rect x="${Number(X + 1.2)}" y="${Number(Y + 18)}" width="${Number(w - 2.4)}" height="54" rx="1.2" fill="${safeCol(lk.face)}" stroke="#aab0b7" stroke-width="0.3"/>`;
+  if (k !== 'term')
     for (let i = 0; i < poles; i++) {
       const xc = X + pw * (i + 0.5);
-      for (const yy of [Y + 10, Y + 80])
-        s += `<circle cx="${xc}" cy="${yy}" r="3.2" fill="#dfe2e5" stroke="#8b939d" stroke-width="0.5"/><line x1="${xc - 2}" y1="${yy}" x2="${xc + 2}" y2="${yy}" stroke="#5d656f" stroke-width="0.7"/>`;
+      s += screwSvg(xc, Y + 9, Math.min(3.6, pw / 2 - 1.2)) + screwSvg(xc, Y + 81, Math.min(3.6, pw / 2 - 1.2));
     }
-  const lev = (x0, x1) =>
-    `<rect x="${x0}" y="${Y + 34}" width="${x1 - x0}" height="21" rx="2" fill="#dadcd8"/><rect x="${x0 + 1}" y="${Y + 34}" width="${x1 - x0 - 2}" height="9" rx="1.5" fill="${hc}"/>`;
+  // the strip with the maker's name, the series
+  if (lk.brand && k !== 'term') {
+    s += `<rect x="${Number(X + 1.2)}" y="${Number(Y + 18.6)}" width="${Number(w - 2.4)}" height="5.2" fill="${safeCol(lk.acc)}"/>`;
+    s += fitText(xm, Y + 22.4, lk.brand, 3, w - 3.4, 'font-weight="700" fill="#ffffff"');
+    if (lk.series) s += fitText(xm, Y + 27.6, lk.series, 2.4, w - 3.4, 'fill="#3a4049"');
+  }
+  // the controls by kind (Y + 37 … Y + 64)
+  const lev = (x0, x1, col) => {
+    let v = '';
+    const n = Math.max(1, Math.round((x1 - x0) / pw));
+    const lw = Math.min(8, pw * 0.55);
+    for (let i = 0; i < n; i++) {
+      const xc = x0 + ((x1 - x0) / n) * (i + 0.5);
+      v += `<rect x="${Number(xc - lw / 2 - 0.8)}" y="${Number(Y + 39)}" width="${Number(lw + 1.6)}" height="24" rx="1.2" fill="#c3c8ce" stroke="#8b939d" stroke-width="0.3"/><rect x="${Number(xc - lw / 2)}" y="${Number(Y + 40)}" width="${Number(lw)}" height="12" rx="1" fill="${safeCol(col)}"/><rect x="${Number(xc - lw / 2 + 0.6)}" y="${Number(Y + 40.6)}" width="${Number(lw - 1.2)}" height="2.2" rx="0.6" fill="#ffffff" opacity="0.55"/>`;
+    }
+    if (n > 1)
+      v += `<rect x="${Number(x0 + (x1 - x0) / n / 2 - 1)}" y="${Number(Y + 45)}" width="${Number(((x1 - x0) * (n - 1)) / n + 2)}" height="3.2" rx="1" fill="${safeCol(col)}"/>`;
+    return v;
+  };
   if (/^(mcb|main2)/.test(k) || k === 'rcbo' || /^uzo/.test(k)) {
-    s += poles > 1 && w > 20 ? lev(X + 3, X + w - 3) : lev(xm - 5, xm + 5);
-    if (/^uzo/.test(k) || k === 'rcbo')
-      s += `<circle cx="${X + w - 6}" cy="${Y + 61}" r="2.8" fill="#f2d15e" stroke="#8b939d" stroke-width="0.4"/><text x="${X + w - 6}" y="${Y + 62.3}" font-size="3.4" text-anchor="middle" fill="#2b2f35">T</text>`;
+    s += lev(X, X + w, lever);
+    if (/^uzo/.test(k) || k === 'rcbo') {
+      s += `<rect x="${Number(X + w - 6.4)}" y="${Number(Y + 30.5)}" width="4.6" height="4.6" rx="0.6" fill="#f28c1e" stroke="#8a4b08" stroke-width="0.3"/><text x="${Number(X + w - 4.1)}" y="${Number(Y + 34)}" font-size="3.2" font-weight="700" text-anchor="middle" fill="#ffffff">T</text>`;
+      const ma = String(m.r || '').split('/')[1];
+      if (ma && w > 20) s += fitText(xm, Y + 68 - 3.6, ma.trim(), 2.4, w - 4, 'fill="#3a4049"');
+    }
   } else if (/^surge/.test(k)) {
     for (let i = 0; i < poles; i++)
-      s += `<rect x="${X + pw * i + 1}" y="${Y + 24}" width="${pw - 2}" height="42" rx="2" fill="#d84a3a"/><rect x="${X + pw * (i + 0.5) - 3}" y="${Y + 29}" width="6" height="4" fill="#3fbf6a"/>`;
+      s += `<rect x="${Number(X + pw * i + 1.2)}" y="${Number(Y + 37)}" width="${Number(pw - 2.4)}" height="26" rx="1.5" fill="#d84a3a"/><rect x="${Number(X + pw * (i + 0.5) - 3)}" y="${Number(Y + 40)}" width="6" height="4" fill="#3fbf6a"/>`;
   } else if (/^meter/.test(k)) {
-    s += `<rect x="${X + 4}" y="${Y + 34}" width="${w - 8}" height="14" rx="1" fill="#3b4a3f"/><text x="${xm}" y="${Y + 44}" font-size="7" fill="#c8e0c0" text-anchor="middle" font-family="monospace">00123.7</text>`;
+    s += `<rect x="${Number(X + 4)}" y="${Number(Y + 38)}" width="${Number(w - 8)}" height="13" rx="1" fill="#3b4a3f"/><text x="${Number(xm)}" y="${Number(Y + 47)}" font-size="6.5" fill="#c8e0c0" text-anchor="middle" font-family="monospace">00123.7</text><circle cx="${Number(X + 8)}" cy="${Number(Y + 57)}" r="1.6" fill="#e44b3c"/>`;
   } else if (/relay|vrel|timer|smart|gw|rgb/.test(k)) {
     const scr = k === 'smart' || k === 'gw' ? '#2d5fa8' : k === 'timer' ? '#5b7fa0' : '#2b2f35';
-    s += `<rect x="${X + 3}" y="${Y + 34}" width="${w - 6}" height="12" rx="1" fill="${scr}"/>`;
+    s += `<rect x="${Number(X + 3)}" y="${Number(Y + 38)}" width="${Number(w - 6)}" height="11" rx="1" fill="${safeCol(scr)}"/>`;
     if (k === 'relay' || k === 'vrel')
-      s += `<text x="${xm}" y="${Y + 43}" font-size="7" fill="#ff6b5b" text-anchor="middle" font-family="monospace">230</text>`;
+      s += `<text x="${Number(xm)}" y="${Number(Y + 46.5)}" font-size="7" fill="#ff6b5b" text-anchor="middle" font-family="monospace">230</text>`;
     const nb = Math.max(2, Math.min(4, Math.round(w / 9)));
     for (let i = 0; i < nb; i++)
-      s += `<circle cx="${X + ((i + 0.5) * w) / nb}" cy="${Y + 58}" r="2.4" fill="${k === 'rgb' ? '#3fbf6a' : '#2b2f35'}"/>`;
+      s += `<circle cx="${Number(X + ((i + 0.5) * w) / nb)}" cy="${Number(Y + 57)}" r="2.3" fill="${k === 'rgb' ? '#3fbf6a' : '#2b2f35'}"/>`;
   } else if (/cont/.test(k))
-    s += `<rect x="${X + 2.5}" y="${Y + 30}" width="${w - 5}" height="26" rx="2" fill="#a8b6c4"/><rect x="${xm - 3}" y="${Y + 48}" width="6" height="7" fill="#2b2f35"/>`;
+    s += `<rect x="${Number(X + 2.5)}" y="${Number(Y + 37)}" width="${Number(w - 5)}" height="24" rx="2" fill="#a8b6c4"/><rect x="${Number(xm - 3)}" y="${Number(Y + 52)}" width="6" height="7" fill="#2b2f35"/>`;
   else if (k === 'dim')
-    s += `<circle cx="${xm}" cy="${Y + 43}" r="8" fill="#2b2f35"/><line x1="${xm}" y1="${Y + 36}" x2="${xm}" y2="${Y + 40}" stroke="#f7f7f5" stroke-width="1"/>`;
-  else if (k === 'imp' || k === 'irel') s += lev(xm - 3.5, xm + 3.5);
+    s += `<circle cx="${Number(xm)}" cy="${Number(Y + 50)}" r="7.5" fill="#2b2f35"/><line x1="${Number(xm)}" y1="${Number(Y + 43.5)}" x2="${Number(xm)}" y2="${Number(Y + 47.5)}" stroke="#f7f7f5" stroke-width="1"/>`;
+  else if (k === 'imp' || k === 'irel') s += lev(xm - pw / 2, xm + pw / 2, lever);
   else if (k === 'dinsock')
-    s += `<circle cx="${xm}" cy="${Y + 45}" r="15" fill="#e4e6e2" stroke="#8b939d" stroke-width="0.6"/><circle cx="${xm - 9.5}" cy="${Y + 45}" r="2.2" fill="#2b2f35"/><circle cx="${xm + 9.5}" cy="${Y + 45}" r="2.2" fill="#2b2f35"/>`;
+    s += `<circle cx="${Number(xm)}" cy="${Number(Y + 50)}" r="12" fill="#e4e6e2" stroke="#8b939d" stroke-width="0.6"/><circle cx="${Number(xm - 7.5)}" cy="${Number(Y + 50)}" r="2" fill="#2b2f35"/><circle cx="${Number(xm + 7.5)}" cy="${Number(Y + 50)}" r="2" fill="#2b2f35"/>`;
   else if (k === 'ind')
     ['#3fbf6a', '#f2d15e', '#e44b3c'].forEach(
-      (c, i) => (s += `<circle cx="${xm}" cy="${Y + 35 + i * 9}" r="2.6" fill="${c}"/>`)
+      (c, i) => (s += `<circle cx="${Number(xm)}" cy="${Number(Y + 41 + i * 8)}" r="2.5" fill="${safeCol(c)}"/>`)
     );
   else if (/^psu/.test(k)) {
-    for (let y = Y + 30; y < Y + 56; y += 4)
-      s += `<rect x="${X + 3}" y="${y}" width="${w - 6}" height="1.6" fill="#b9bec4"/>`;
-    s += `<circle cx="${X + w - 5}" cy="${Y + 26}" r="1.6" fill="#3fbf6a"/>`;
+    for (let y = Y + 38; y < Y + 62; y += 4)
+      s += `<rect x="${Number(X + 3)}" y="${Number(y)}" width="${Number(w - 6)}" height="1.6" fill="#b9bec4"/>`;
+    s += `<circle cx="${Number(X + w - 5)}" cy="${Number(Y + 34)}" r="1.6" fill="#3fbf6a"/>`;
   } else if (k === 'cross')
     ['#7a4a24', '#1e1f22', '#8c9095', '#2f6fd6'].forEach(
-      (c, i) => (s += `<rect x="${X + 2}" y="${Y + 28 + i * 9}" width="${w - 4}" height="5" rx="1" fill="${c}"/>`)
+      (c, i) =>
+        (s += `<rect x="${Number(X + 2)}" y="${Number(Y + 37 + i * 6.8)}" width="${Number(w - 4)}" height="4.6" rx="1" fill="${safeCol(c)}"/>`)
     );
   else if (k === 'term')
     for (let i = 0; i < 3; i++)
-      s += `<rect x="${X + 0.6 + i * 5.8}" y="${Y + 4}" width="5" height="82" rx="1" fill="${i === 2 ? '#b9c22e' : '#aeb3b8'}"/>`;
-  // the rating on the label window and the designation above the module
+      s += `<rect x="${Number(X + 0.6 + i * 5.8)}" y="${Number(Y + 4)}" width="5" height="82" rx="1" fill="${i === 2 ? '#b9c22e' : '#aeb3b8'}"/>`;
+  // the rating, the designation and the groups
   const r = String(m.r || '').split(' ')[0];
-  if (r && k !== 'term')
-    s += `<text x="${xm}" y="${Y + 30.5}" font-size="${w < 20 ? 6 : 7}" font-weight="600" fill="#1f2328" text-anchor="middle">${esc_(r)}</text>`;
-  if (des)
-    s += `<text x="${xm}" y="${Y - 3}" font-size="7" font-weight="600" fill="#1f2328" text-anchor="middle">${esc_(des)}</text>`;
+  if (r && k !== 'term') s += fitText(xm, Y + 34.6, r, w < 20 ? 4.4 : 5.2, w - 3, 'font-weight="700" fill="#1f2328"');
+  if (des && k !== 'term') s += fitText(xm, Y + 67.6, des, 3, w - 2.6, 'font-weight="700" fill="#1f2328"');
+  if (grp && k !== 'term') s += fitText(xm, Y + 71.4, grp, 2.6, w - 2.6, 'fill="#3a4049"');
   return s;
 }
 
@@ -248858,6 +249207,661 @@ function segKeys(segs) {
   return r;
 }
 
+// ===== blocks/electrical/panel-front.js =====
+/**
+ * blocks/electrical/panel-front
+ *
+ * The front drawing of the panel (the «Сборка» tab of the panel and the inserted drawing «Щит» of a sheet), drawn like a wiring
+ * diagram of a fitter (the sample of the owner 2026-12-20): thick coloured wires with rounded bends, laid in bundles along the
+ * gutters above / between / below the rows and along the side channels; parallel wires keep their own lanes and never lie on each
+ * other, a wire crosses another only at a right angle; at both ends of a wire — the same coloured marker sleeve at the clamp
+ * («4», «N4», «PE4», «L1», «MC1»).
+ * - the wires and their ends are those of the panel (`panelWires`, `routeCtx`: the terminals, the loops of the upright bars), only the
+ *   drawing lays them out: the 3D routes (`wireRoute2D`, `wirePaths3D`) and the clash check are not touched;
+ * - colours by the phase: L1 yellow, L2 black, L3 red, N blue, PE yellow with green dashes, the other (control) wires brown; the width of
+ *   the line by the section of the wire (`wireSection` → `wireDia`);
+ * - the lanes: in a gutter the wires that come from the row above take the upper lanes, then the ones that come from above and go to
+ *   a side channel, the ones that join the two rows, the ones from below to a channel, the ones from below (so the drops of the wires
+ *   meet the lanes of others only across); inside a class the shorter run is nearer to its row (nested, fewer crossings); in a side
+ *   channel the longer run is outer. Lanes that do not fit into the real gap widen the drawing (the gaps between the rows and the side
+ *   channels grow; the widths of the devices stay at scale) — `pfPlan` returns the mapping of the panel millimetres to the drawing.
+ */
+
+
+
+
+
+
+
+/** Colours of the wires on the drawing: the phases L1 / L2 / L3, N, PE (yellow with green dashes), the other wires (control). */
+const PF_COL = {
+  L1: '#f2b705',
+  L2: '#1d1d1f',
+  L3: '#e02020',
+  N: '#1f6fd1',
+  PE: '#f2cf3a',
+  PEg: '#2e9e44',
+  X: '#8b5a2b'
+};
+/** Colours of the digits of the marker sleeves (the colour code of IEC 60062: 0 black … 9 white). */
+const PF_DIGIT = [
+  '#1d1d1f',
+  '#8b4513',
+  '#e02020',
+  '#f28c1e',
+  '#f2d21e',
+  '#2e9e44',
+  '#1f6fd1',
+  '#8a4fbf',
+  '#9aa1a9',
+  '#ffffff'
+];
+/** Length of one cell of a marker sleeve along the wire, mm of the drawing. */
+const PF_CELL = 4;
+/** Room above the modules for the comb bus strip, mm. */
+const PF_COMB = 5;
+/** Clear gap between the neighbour lanes of a bundle, mm (the bundle is tight: a lane is its thickest wire and this gap). */
+const PF_GAP = 0.5;
+/** Kinds of devices whose first three poles are the phases L1, L2, L3. */
+const PF_3PH = /^(mcb3|mcb4|uzo4|cont4|surge4)$/;
+
+/**
+ * Width of the line of a wire on the drawing by its section, mm: half the outer diameter (`wireDia`), 1.2…2.6.
+ * @param {number} mm2 section of the wire
+ * @returns {number}
+ */
+function pfSw(mm2) {
+  return Math.max(1.2, Math.min(2.6, wireDia(mm2) / 2));
+}
+/**
+ * The phase of a wire L: 1…3 — the pole of a three-phase device that one of its ends sits on (poles 1–3 → L1–L3), else 1 (a
+ * single-phase panel feeds every line from L1); 0 for N, PE and the other wires.
+ * @param {{a: *, b: *, c: string}} w wire of the panel
+ * @param {Map} T terminals (`panelTerms`)
+ * @returns {number}
+ */
+function pfPhase(w, T) {
+  if (w.c !== 'L') return 0;
+  for (const e of [w.a, w.b]) {
+    if (typeof e !== 'string') continue;
+    const t = T.get(e);
+    if (!t || t.bus || !t.m) continue;
+    const p = +e.split('|')[1];
+    if (PF_3PH.test(t.m.k) && p < 3) return p + 1;
+  }
+  return 1;
+}
+/**
+ * The marking of a wire (the same on both ends): the outgoing line of a group — «4», «N4», «PE4»; the other wires — the phase
+ * («L1»…«L3»), «N», «PE»; a control wire drawn by hand — «MC1», «MC2»…
+ * @param {object} w wire of the panel (`g` — the group of an outgoing line)
+ * @param {number} ph phase (`pfPhase`)
+ * @param {number} xn the number of the control wire (1…)
+ * @returns {string}
+ */
+function pfMark(w, ph, xn) {
+  if (w.c === 'X') return 'MC' + xn;
+  if (w.g != null && /^\d+$/.test(String(w.g))) return (w.c === 'L' ? '' : w.c) + w.g;
+  return w.c === 'L' ? 'L' + (ph || 1) : w.c;
+}
+/**
+ * The cells of a marker sleeve: every digit is a cell coloured by the code, the letters together are one cell («PE», «N», «MC»).
+ * @param {string} mark marking (`pfMark`)
+ * @returns {{t: string, d: boolean}[]}
+ */
+function pfCells(mark) {
+  return (String(mark).match(/[A-Za-zА-Яа-я]+|\d/g) || []).map(t => ({ t, d: /\d/.test(t) }));
+}
+/** The style of a wire: colour, width, dash (PE). */
+function pfStyle(w, ph, mm2) {
+  const sw = pfSw(mm2);
+  if (w.c === 'N') return { col: PF_COL.N, sw };
+  if (w.c === 'PE') return { col: PF_COL.PE, sw, dash: PF_COL.PEg };
+  if (w.c === 'L') return { col: PF_COL['L' + (ph || 1)], sw };
+  return { col: PF_COL.X, sw };
+}
+const PF_CLS = { aa: 0, as: 1, sa: 1, ab: 2, ba: 2, bs: 3, sb: 3, bb: 4 };
+/**
+ * The layout of the wires on the front drawing of the panel.
+ * @param {object} [L] the layout of the panel (`panelLayout`)
+ * @returns {{dx: number, Wd: number, Hd: number, rowY: number[], P: number, tag: number, map: function(number, number, number): number[],
+ *   wires: object[], bands: object[], chans: {l: number, r: number}, input: object|null}} dx — the shift of the panel to the right
+ *   (the left channel widened), Wd × Hd — the size of the box on the drawing, rowY — the axes of the rows on the drawing, map(x, y, row) —
+ *   a point of the panel (mm; row −1 — the top of the box, row n — the bottom) on the drawing; wires — [{ w, i, pts, col, sw, dash, mark,
+ *   cells, tags: [{ x, y, ux, uy }] }]
+ */
+function pfPlan(L = panelLayout()) {
+  const W = panelWires(L),
+    ctx = routeCtx(L, W),
+    T = ctx.T,
+    loops = ctx.loops;
+  const R = L.rowsL,
+    n = R.length;
+  // how far a row reaches up / down from its axis: the modules, the comb strip, the upright bars
+  const reach = R.map(Rw => {
+    let up = 45 + PF_COMB,
+      dn = 45;
+    for (const it of Rw.items)
+      if (/bus$/.test(it.m.k)) {
+        const rc = busReach(busPick(it.m.k, S.x.panel.mods));
+        if (rc) {
+          up = Math.max(up, rc.up + 1);
+          dn = Math.max(dn, rc.down + 1);
+        }
+      }
+    return { up, dn };
+  });
+  // styles, markings
+  let xn = 0;
+  const info = W.map(w => {
+    const ph = pfPhase(w, T),
+      st = pfStyle(w, ph, wireSection(w, T)),
+      mark = pfMark(w, ph, w.c === 'X' ? ++xn : 0);
+    return { ...st, ph, mark, cells: pfCells(mark) };
+  });
+  const P = Math.max(1.2, ...info.map(q => q.sw)) + PF_GAP;
+  const TAG = Math.max(2, ...info.map(q => q.cells.length)) * PF_CELL;
+  // the wires of the upright bars without loops: a column of their own across the place of the bar (the up ones left of the middle,
+  // the top screw innermost; the down ones right, the bottom screw innermost)
+  const legacyCol = new Map();
+  {
+    const bars = new Map();
+    for (const w of W)
+      for (const e of [w.a, w.b]) {
+        const t = typeof e === 'string' ? T.get(e) : null;
+        if (!t || !t.vb || loops.has(e)) continue;
+        const B = bars.get(t.vb.bar) || bars.set(t.vb.bar, { up: [], dn: [], t }).get(t.vb.bar);
+        (t.g < 0 ? B.up : B.dn).push(e);
+      }
+    for (const B of bars.values()) {
+      const rec = busPick(B.t.bus, S.x.panel.mods);
+      const bh = rec ? rec.meta.bh : 12;
+      const up = [...new Set(B.up)].sort((p, q) => T.get(p).sk - T.get(q).sk),
+        dn = [...new Set(B.dn)].sort((p, q) => T.get(q).sk - T.get(p).sk);
+      const xc = B.t.x,
+        side = B.t.vb.side;
+      if (side) {
+        // a free side: the columns stand beside the bar at the full pitch; the sleeve lies on the stub from the screw (the screws are
+        // farther apart than a sleeve is wide), the column starts beyond it; the up wires sit on the top screws, the down ones on the
+        // bottom screws (`nestBusScrews`), so the two groups do not meet in height and share the lanes
+        const x0 = bh / 2 + 2 + TAG;
+        up.forEach((e, i) => legacyCol.set(e, xc + side * (x0 + P * (i + 0.5))));
+        dn.forEach((e, i) => legacyCol.set(e, xc + side * (x0 + P * (i + 0.5))));
+      } else {
+        // between neighbours: the columns across the place of the bar, from the middle outwards, left and right in turn; the up and the
+        // down group share the lanes (they do not meet in height). More wires than lanes (the place is 17.5 mm) squeeze the pitch: such a
+        // bar is better put at an end of a row (a free side), see MISSING-pv1.md
+        const wd = Math.max(bh, 17.5) - 1.2;
+        const pit = Math.min(P, wd / Math.max(up.length, dn.length, 1));
+        const off = i => (i % 2 ? 1 : -1) * pit * (Math.floor(i / 2) + 0.5);
+        up.forEach((e, i) => legacyCol.set(e, xc + off(i)));
+        dn.forEach((e, i) => legacyCol.set(e, xc + off(i)));
+      }
+    }
+  }
+  // the wires that share a clamp stand side by side
+  const share = new Map();
+  W.forEach(w => [w.a, w.b].forEach(e => typeof e === 'string' && share.set(e, (share.get(e) || 0) + 1)));
+  const shareUsed = new Map();
+  // the lines out of the box (and the input) of different rows may start at one x: on the drawing each gets a column of its own
+  const ioX = new Map();
+  {
+    const used = [];
+    for (const w of W)
+      for (const e of [w.a, w.b]) {
+        const o = e && typeof e === 'object' ? e.exit || e.input : null;
+        if (!o || ioX.has(o)) continue;
+        let x = o.x;
+        while (used.some(u => u.k === !!e.exit && Math.abs(u.x - x) < P - 1e-6)) x += P;
+        used.push({ x, k: !!e.exit });
+        ioX.set(o, x);
+      }
+  }
+  // the ends: the band (gutter) they reach, from above ('a') or from below ('b'), the column x, the points from the terminal (panel mm, row)
+  const end = (e, sw) => {
+    if (typeof e !== 'string') {
+      const xo = ioX.get(e.input || e.exit);
+      if (e.input)
+        return {
+          gi: 0,
+          att: 'a',
+          x: xo,
+          stub: [[xo, -12, -1]],
+          tag: [xo, 23, -1, 0, 1],
+          io: 'in'
+        };
+      if (e.exit)
+        return {
+          gi: n,
+          att: 'b',
+          x: xo,
+          stub: [[xo, L.H + 12, n]],
+          tag: [xo, L.H - 10, n, 0, -1],
+          io: 'out'
+        };
+      return null;
+    }
+    const t = T.get(e);
+    if (!t) return null;
+    const row = t.row,
+      Ry = R[row].y;
+    const lp = loops.get(e);
+    if (lp) {
+      const rec = busPick(t.bus, S.x.panel.mods);
+      const bh = rec ? rec.meta.bh : 12;
+      return {
+        gi: lp.gi,
+        att: lp.dir < 0 ? 'b' : 'a',
+        x: lp.xl,
+        stub: [
+          [t.x, t.y, row],
+          [lp.xl, t.y, row]
+        ],
+        tag: [t.x + lp.side * (bh / 2 + 1), t.y, row, lp.side, 0],
+        key: e
+      };
+    }
+    const up = t.g < 0;
+    if (t.vb) {
+      const xc = legacyCol.has(e) ? legacyCol.get(e) : t.x;
+      if (t.vb.side) {
+        const rec = busPick(t.bus, S.x.panel.mods);
+        const bh = rec ? rec.meta.bh : 12;
+        return {
+          gi: up ? row : row + 1,
+          att: up ? 'b' : 'a',
+          x: xc,
+          stub: [
+            [t.x, t.y, row],
+            [xc, t.y, row]
+          ],
+          tag: [t.x + t.vb.side * (bh / 2 + 1), t.y, row, t.vb.side, 0],
+          key: e
+        };
+      }
+      return {
+        gi: up ? row : row + 1,
+        att: up ? 'b' : 'a',
+        x: xc,
+        stub: [
+          [t.x, t.y, row],
+          [xc, t.y, row]
+        ],
+        tag: [xc, up ? Ry - reach[row].up + PF_COMB - 1 : Ry + reach[row].dn + 1, row, 0, up ? -1 : 1],
+        key: e
+      };
+    }
+    // a clamp of a module (or a screw of a bar along the row): wires that share it stand side by side
+    const ns = share.get(e) || 1,
+      k = shareUsed.get(e) || 0;
+    shareUsed.set(e, k + 1);
+    const x = t.x + (ns > 1 ? (k - (ns - 1) / 2) * P : 0);
+    const edge = t.bus ? 10 : up ? 45 + PF_COMB : 46.2;
+    return {
+      gi: up ? row : row + 1,
+      att: up ? 'b' : 'a',
+      x,
+      stub: [[x, t.y, row]],
+      tag: [x, up ? Ry - edge : Ry + edge, row, 0, up ? -1 : 1],
+      key: e
+    };
+  };
+  const ends = W.map((w, i) => [end(w.a, info[i].sw), end(w.b, info[i].sw)]);
+  // the inner edges of the side channels: beside the rows, and beside the columns of the bars that stand out of a row (loops, free sides)
+  let xL = L.x0 - 9,
+    xR = L.x0 + L.per * 17.5 + 9;
+  for (const [A, B] of ends)
+    for (const E of [A, B])
+      if (E && !E.io)
+        for (const p of [...E.stub, [E.x]]) {
+          if (p[0] < L.x0 - 1) xL = Math.min(xL, p[0] - P);
+          if (p[0] > L.x0 + L.per * 17.5 + 1) xR = Math.max(xR, p[0] + P);
+        }
+  // the free places of every row (no device, no end stop, no column of a bar): a wire from one gutter to another crosses the rows
+  // between them there, the side channel is taken only when the rows have no common free place
+  const xa0 = L.x0 + 2,
+    xb0 = L.x0 + L.per * 17.5 - 2;
+  const busCols = [];
+  for (const [A, B] of ends) for (const E of [A, B]) if (E && E.key && E.stub.length > 1) busCols.push(E.x);
+  const freeRow = R.map(Rw => {
+    const occ = Rw.items.map(it => [L.x0 + it.x * 17.5 - 8, L.x0 + (it.x + it.w) * 17.5 + 8]);
+    for (const x of busCols) occ.push([x - P, x + P]);
+    occ.sort((p, q) => p[0] - q[0]);
+    const fr = [];
+    let x = xa0;
+    for (const [o0, o1] of occ) {
+      if (o0 > x) fr.push([x, Math.min(o0, xb0)]);
+      x = Math.max(x, o1);
+    }
+    if (x < xb0) fr.push([x, xb0]);
+    return fr.filter(f => f[1] - f[0] > 0.5);
+  });
+  const freeAcross = (g1, g2) => {
+    let fr = [[xa0, xb0]];
+    for (let r = g1; r < g2; r++) {
+      const nx = [];
+      for (const f of fr)
+        for (const q of freeRow[r]) {
+          const lo = Math.max(f[0], q[0]),
+            hi = Math.min(f[1], q[1]);
+          if (hi - lo > 0.5) nx.push([lo, hi]);
+        }
+      fr = nx;
+    }
+    return fr;
+  };
+  // the vertical pieces already placed across the rows (and the columns of the wires in and out): no two at one x
+  const verts = [];
+  ends.forEach(([A, B], i) => {
+    for (const E of [A, B]) if (E && E.io) verts.push({ x: E.x, g1: E.gi, g2: E.gi, sw: info[i].sw, i });
+  });
+  const vClash = (x, g1, g2, sw, i) =>
+    verts.some(o => o.i !== i && g1 <= o.g2 && o.g1 <= g2 && Math.abs(o.x - x) < (o.sw + sw) / 2 + 0.5);
+  // the runs of every wire in the gutters, across the rows and in the side channels
+  const runs = [];
+  const bandSegs = Array.from({ length: n + 1 }, () => []);
+  const chanSegs = { l: [], r: [] };
+  const seg = (gi, x1, x2, cls, i, sw) => {
+    if (Math.abs(x1 - x2) < 0.01) return null;
+    const q = { gi, x1: Math.min(x1, x2), x2: Math.max(x1, x2), cls, i, sw };
+    bandSegs[gi].push(q);
+    return q;
+  };
+  // the shorter runs first: they keep the straight ways
+  const order = ends
+    .map((e, i) => i)
+    .sort((p, q) => {
+      const d = e => (e[0] && e[1] ? Math.abs(e[0].gi - e[1].gi) * 1000 + Math.abs(e[0].x - e[1].x) : 0);
+      return d(ends[p]) - d(ends[q]);
+    });
+  const runOf = [];
+  for (const i of order) {
+    const [A, B] = ends[i];
+    const sw = info[i].sw;
+    if (!A || !B) continue;
+    const run = { A, B, i };
+    runOf[i] = run;
+    if (A.gi === B.gi) {
+      run.s1 = seg(A.gi, A.x, B.x, PF_CLS[A.att + B.att], i, sw);
+      continue;
+    }
+    const g1 = Math.min(A.gi, B.gi),
+      g2 = Math.max(A.gi, B.gi);
+    // across the rows: the nearest free x to the run between the two ends, the end out of the box keeps its own column
+    const lo = Math.min(A.x, B.x),
+      hi = Math.max(A.x, B.x);
+    const cand = [];
+    for (const f of freeAcross(g1, g2)) {
+      const pref = [
+        B.io ? B.x : null,
+        A.io ? A.x : null,
+        B.x,
+        A.x,
+        Math.max(f[0], Math.min(f[1], lo)),
+        Math.max(f[0], Math.min(f[1], hi))
+      ];
+      for (const x0 of pref) {
+        if (x0 == null || x0 < f[0] - 1e-6 || x0 > f[1] + 1e-6) continue;
+        for (let k = 0; k < 40; k++)
+          for (const sg of [1, -1]) {
+            const x = x0 + sg * k * (sw + 0.5);
+            if (x >= f[0] - 1e-6 && x <= f[1] + 1e-6) cand.push(x);
+          }
+      }
+    }
+    const cost = x => Math.abs(A.x - x) + Math.abs(B.x - x);
+    let best = null;
+    for (const x of cand) if (!vClash(x, g1, g2, sw, i) && (best == null || cost(x) < cost(best) - 1e-6)) best = x;
+    const side = Math.abs(A.x - xL) + Math.abs(B.x - xL) <= Math.abs(A.x - xR) + Math.abs(B.x - xR) ? 'l' : 'r';
+    const xe = side === 'l' ? xL : xR;
+    if (best != null && cost(best) <= cost(xe) + 1e-6) {
+      run.th = best;
+      verts.push({ x: best, g1, g2, sw, i });
+      const down = B.gi > A.gi;
+      run.s1 = seg(A.gi, A.x, best, PF_CLS[A.att + (down ? 'b' : 'a')], i, sw);
+      run.s2 = seg(B.gi, B.x, best, PF_CLS[B.att + (down ? 'a' : 'b')], i, sw);
+      continue;
+    }
+    run.side = side;
+    run.s1 = seg(A.gi, A.x, xe, PF_CLS[A.att + 's'], i, sw);
+    run.s2 = seg(B.gi, B.x, xe, PF_CLS[B.att + 's'], i, sw);
+    run.ch = { g1, g2, i, sw };
+    chanSegs[side].push(run.ch);
+  }
+  W.forEach((w, i) => runs.push(runOf[i] || null));
+  // lanes of the gutters: by class (top → bottom), inside a class nested, first fit; a lane is as thick as its thickest wire
+  const bandLanes = bandSegs.map(list => {
+    list.sort((p, q) => {
+      if (p.cls !== q.cls) return p.cls - q.cls;
+      const sp = p.x2 - p.x1,
+        sq = q.x2 - q.x1;
+      if (p.cls < 2) return sp - sq || p.x1 - q.x1;
+      if (p.cls > 2) return sq - sp || p.x1 - q.x1;
+      return p.x1 - q.x1;
+    });
+    const lanes = [];
+    let c0 = 0,
+      cls = -1;
+    for (const s of list) {
+      if (s.cls !== cls) {
+        cls = s.cls;
+        c0 = lanes.length;
+      }
+      let k = c0;
+      while (k < lanes.length && lanes[k].some(o => s.x1 < o.x2 + 2 && o.x1 < s.x2 + 2)) k++;
+      if (k === lanes.length) lanes.push([]);
+      lanes[k].push(s);
+      s.lane = k;
+    }
+    return lanes.map(l => Math.max(...l.map(q => q.sw)) + PF_GAP);
+  });
+  // lanes of the side channels: the longer run outer (nearer to the wall)
+  const chanLanes = {};
+  for (const side of ['l', 'r']) {
+    const list = chanSegs[side].sort((p, q) => q.g2 - q.g1 - (p.g2 - p.g1) || p.g1 - q.g1);
+    const lanes = [];
+    for (const s of list) {
+      let k = 0;
+      while (k < lanes.length && lanes[k].some(o => s.g1 <= o.g2 && o.g1 <= s.g2)) k++;
+      if (k === lanes.length) lanes.push([]);
+      lanes[k].push(s);
+      s.lane = k;
+    }
+    chanLanes[side] = lanes.map(l => Math.max(...l.map(q => q.sw)) + PF_GAP);
+  }
+  const sum = a => a.reduce((x, v) => x + v, 0);
+  // offsets of the lanes: the middle of the lane k from the start of the bundle
+  const offs = hs => hs.map((h, k) => sum(hs.slice(0, k)) + h / 2);
+  // the drawing grows where the lanes do not fit: the side channels, the gutters
+  const needL = chanLanes.l.length ? sum(chanLanes.l) + 2 : 0,
+    needR = chanLanes.r.length ? sum(chanLanes.r) + 2 : 0;
+  const dx = Math.max(0, needL - (xL - 9)),
+    dxR = Math.max(0, needR - (L.W - 9 - xR));
+  const Wd = L.W + dx + dxR;
+  const extra = [],
+    nat = [];
+  for (let g = 0; g <= n; g++) {
+    const top = g === 0 ? 23 + TAG + 1.5 : R[g - 1].y + reach[g - 1].dn + 1.2 + TAG + 1.5;
+    const bot = g === n ? L.H - 10 - TAG - 1.5 : R[g].y - reach[g].up - TAG - 1.5;
+    nat.push([top, bot]);
+    extra.push(Math.max(0, sum(bandLanes[g]) - (bot - top)));
+  }
+  const shift = [];
+  extra.reduce((a, v, g) => (g < n ? (shift[g] = a + v) : 0, a + v), 0);
+  const total = extra.reduce((a, v) => a + v, 0);
+  const Hd = L.H + total;
+  const map = (x, y, row) => [x + dx, y + (row < 0 ? 0 : row >= n ? total : shift[row])];
+  const bandOff = bandLanes.map(offs);
+  const laneY = (gi, k) => {
+    const s0 = gi === 0 ? 0 : shift[gi - 1];
+    const top = nat[gi][0] + s0,
+      bot = nat[gi][1] + s0 + extra[gi];
+    return (top + bot) / 2 - sum(bandLanes[gi]) / 2 + bandOff[gi][k];
+  };
+  const chOff = { l: offs(chanLanes.l), r: offs(chanLanes.r) };
+  const chanX = (side, k) => (side === 'l' ? 10 + chOff.l[k] : Wd - 10 - chOff.r[k]);
+  // the polylines
+  const wires = [];
+  runs.forEach((run, i) => {
+    if (!run) return;
+    const { A, B } = run;
+    const pa = A.stub.map(p => map(...p)),
+      pb = B.stub.map(p => map(...p));
+    const ca = pa[pa.length - 1][0],
+      cb = pb[pb.length - 1][0];
+    const pts = [...pa];
+    if (run.ch) {
+      const ya = laneY(A.gi, run.s1.lane),
+        yb = laneY(B.gi, run.s2.lane);
+      const xs = chanX(run.side, run.ch.lane);
+      pts.push([ca, ya], [xs, ya], [xs, yb], [cb, yb]);
+    } else if (run.th != null) {
+      const xs = run.th + dx;
+      if (run.s1) {
+        const ya = laneY(A.gi, run.s1.lane);
+        pts.push([ca, ya], [xs, ya]);
+      }
+      if (run.s2) {
+        const yb = laneY(B.gi, run.s2.lane);
+        pts.push([xs, yb], [cb, yb]);
+      }
+    } else if (run.s1) {
+      const ya = laneY(A.gi, run.s1.lane);
+      pts.push([ca, ya], [cb, ya]);
+    }
+    pts.push(...pb.reverse());
+    const clean = [];
+    for (const p of pts) {
+      const q = clean[clean.length - 1];
+      if (q && Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.05) continue;
+      const r = clean[clean.length - 2];
+      // drop the middle of three points on one line
+      if (q && r && Math.abs((q[0] - r[0]) * (p[1] - q[1]) - (q[1] - r[1]) * (p[0] - q[0])) < 1e-6) clean.pop();
+      clean.push(p);
+    }
+    const tags = [A, B].map(E => {
+      const [x, y] = map(E.tag[0], E.tag[1], E.tag[2]);
+      return { x, y, ux: E.tag[3], uy: E.tag[4], io: E.io || '' };
+    });
+    wires.push({ w: W[i], i, pts: clean, ...info[i], tags, a: A.key || A.io, b: B.key || B.io });
+  });
+  // the sleeves that stand side by side (wires sharing a clamp, the columns of a bar, the lines out) get narrower, never overlap
+  const all = [];
+  for (const q of wires)
+    for (const t of q.tags) {
+      t.w = pfTagW(q.sw);
+      t.len = q.cells.length * PF_CELL;
+      all.push(t);
+    }
+  const span = t => {
+    const a0 = t.ux ? t.x : t.y,
+      a1 = a0 + (t.ux || t.uy) * t.len;
+    return [Math.min(a0, a1), Math.max(a0, a1)];
+  };
+  for (const t of all)
+    for (const o of all) {
+      if (o === t || !!t.ux !== !!o.ux) continue;
+      const [a0, a1] = span(t),
+        [b0, b1] = span(o);
+      if (a1 <= b0 || b1 <= a0) continue;
+      const d = t.ux ? Math.abs(t.y - o.y) : Math.abs(t.x - o.x);
+      if (d < (t.w + o.w) / 2) t.w = o.w = Math.max(1.6, Math.min(t.w, o.w, d - 0.3));
+    }
+  const inW = W.filter(w => w.a && w.a.input).map(w => ioX.get(w.a.input));
+  return {
+    dx,
+    Wd,
+    Hd,
+    rowY: R.map((Rw, r) => Rw.y + shift[r]),
+    P,
+    tag: TAG,
+    map,
+    wires,
+    bands: bandLanes.map(l => l.length),
+    laneH: bandLanes,
+    chans: { l: chanLanes.l.length, r: chanLanes.r.length },
+    input: inW.length ? { x1: Math.min(...inW) + dx - 5, x2: Math.max(...inW) + dx + 5, y1: 11, y2: 22 } : null
+  };
+}
+/**
+ * The path of a polyline with rounded bends (radius r, never more than half of a segment), SVG `d`.
+ * @param {number[][]} P points [[x, y], …]
+ * @param {number} r radius of the bends, mm
+ * @returns {string}
+ */
+function pfPathD(P, r) {
+  const f = v => +v.toFixed(2);
+  let d = `M${f(P[0][0])} ${f(P[0][1])}`;
+  for (let i = 1; i + 1 < P.length; i++) {
+    const a = P[i - 1],
+      b = P[i],
+      c = P[i + 1];
+    const l1 = Math.hypot(b[0] - a[0], b[1] - a[1]),
+      l2 = Math.hypot(c[0] - b[0], c[1] - b[1]);
+    const k = Math.min(r, i === 1 ? l1 : l1 / 2, i + 2 === P.length ? l2 : l2 / 2);
+    if (k < 0.05 || !l1 || !l2) {
+      d += ` L${f(b[0])} ${f(b[1])}`;
+      continue;
+    }
+    const p1 = [b[0] + ((a[0] - b[0]) / l1) * k, b[1] + ((a[1] - b[1]) / l1) * k],
+      p2 = [b[0] + ((c[0] - b[0]) / l2) * k, b[1] + ((c[1] - b[1]) / l2) * k];
+    d += ` L${f(p1[0])} ${f(p1[1])} Q${f(b[0])} ${f(b[1])} ${f(p2[0])} ${f(p2[1])}`;
+  }
+  const z = P[P.length - 1];
+  return d + ` L${f(z[0])} ${f(z[1])}`;
+}
+/** The width of a marker sleeve across the wire, mm. */
+const pfTagW = sw => Math.max(4.2, sw + 2.2);
+/** A marker sleeve: the cells along the wire from the anchor (x, y) in the direction (ux, uy), read top-down / left-right. */
+function pfTagSvg(t, cells, sw) {
+  const across = t.w || pfTagW(sw);
+  const list = cells;
+  const nC = list.length;
+  // the cell j is the j-th from the top / left
+  const x0 = t.ux < 0 ? t.x - nC * PF_CELL : t.x,
+    y0 = t.uy < 0 ? t.y - nC * PF_CELL : t.y;
+  let s = '';
+  list.forEach((c, j) => {
+    const horiz = t.ux !== 0;
+    const cx = horiz ? x0 + (j + 0.5) * PF_CELL : t.x,
+      cy = horiz ? t.y : y0 + (j + 0.5) * PF_CELL;
+    const w = horiz ? PF_CELL - 0.2 : across,
+      h = horiz ? across : PF_CELL - 0.2;
+    const fill = c.d ? PF_DIGIT[+c.t] : '#ffe066';
+    const dark = c.d && [0, 1, 2, 5, 6, 7].includes(+c.t);
+    const fs = Math.min(c.t.length > 1 ? 2.4 : 3, across * (c.t.length > 1 ? 0.55 : 0.72));
+    s +=
+      `<rect x="${Number(+(cx - w / 2).toFixed(2))}" y="${Number(+(cy - h / 2).toFixed(2))}" width="${Number(+w.toFixed(2))}" height="${Number(+h.toFixed(2))}" rx="0.5" fill="${safeCol(fill)}" stroke="#3a3a3a" stroke-width="0.25"/>` +
+      `<text x="${Number(+cx.toFixed(2))}" y="${Number(+(cy + fs * 0.36).toFixed(2))}" font-size="${Number(fs)}" font-weight="700" text-anchor="middle" fill="${dark ? '#fff' : '#111'}">${esc(c.t)}</text>`;
+  });
+  return '<g class="pftag">' + s + '</g>';
+}
+/**
+ * The wires of the front drawing (SVG fragment, coordinates of the drawing): a dark casing, the colour (PE — with green dashes), the
+ * marker sleeves at both ends. Wires drawn by hand carry `data-wi` (pick), the selected one has a halo.
+ * @param {object} plan `pfPlan`
+ * @param {number|null} sel the index of the selected wire drawn by hand
+ * @returns {string}
+ */
+function pfWiresSvg(plan, sel) {
+  let s = '',
+    tags = '';
+  for (const q of plan.wires) {
+    const d = pfPathD(q.pts, 2.6);
+    const man = q.w.man != null;
+    s += `<g class="pfwire" data-c="${esc(q.w.c)}" data-ph="${Number(q.ph)}"${man ? '' : ' pointer-events="none"'}>`;
+    if (man && sel === q.w.man)
+      s += `<path d="${esc(d)}" fill="none" stroke="#3b78e7" stroke-width="${Number(q.sw + 3)}" opacity="0.35" stroke-linejoin="round"/>`;
+    s += `<path d="${esc(d)}" fill="none" stroke="#2b2b2b" stroke-width="${Number(+(q.sw + 0.7).toFixed(2))}" stroke-linejoin="round" stroke-linecap="round" opacity="0.6"/>`;
+    s += `<path d="${esc(d)}" fill="none" stroke="${safeCol(q.col)}" stroke-width="${Number(q.sw)}" stroke-linejoin="round" stroke-linecap="round"${man ? ` data-wi="${Number(+q.w.man)}" style="cursor:pointer"` : ''}/>`;
+    if (q.dash)
+      s += `<path d="${esc(d)}" fill="none" stroke="${safeCol(q.dash)}" stroke-width="${Number(+(q.sw * 0.9).toFixed(2))}" stroke-dasharray="3 3" pointer-events="none"/>`;
+    s += '</g>';
+    for (const t of q.tags) tags += pfTagSvg(t, q.cells, q.sw);
+  }
+  return s + '<g pointer-events="none">' + tags + '</g>';
+}
+
 // ===== blocks/electrical/panel-wiring.js =====
 /**
  * blocks/electrical/panel-wiring
@@ -248874,9 +249878,8 @@ function segKeys(segs) {
  * - an upright bus bar (ШНИ, TDM): the wires of its screws are loops in the front view — out of the lug sideways (the lug lies along the row,
  *   `ringLug3D` horiz), past the end of the bar, along the bar to the gutter and into it; the loops are nested by the order of the screws
  *   (`busLoops`), so they cross neither each other nor the bar; `panelWireClash` checks the result in 3D.
- * Colours: L — brown, N — blue, PE — yellow-green, other — black.
+ * Colours (3D): L — brown, N — blue, PE — yellow-green, other — black; the front drawing (wires by phase, bundles, marker sleeves) — panel-front.js.
  */
-
 
 
 
@@ -248997,8 +250000,10 @@ function autoWires(L = panelLayout()) {
   const out = [];
   const T = panelTerms(L);
   const has = k => T.has(k);
-  const W_ = (a, b, c) => {
-    if ((typeof a !== 'string' || has(a)) && (typeof b !== 'string' || has(b))) out.push({ a, b, c, auto: true });
+  // g — the group of an outgoing line (the marking of the wire on the drawing, panel-front.js)
+  const W_ = (a, b, c, g) => {
+    if ((typeof a !== 'string' || has(a)) && (typeof b !== 'string' || has(b)))
+      out.push(g == null ? { a, b, c, auto: true } : { a, b, c, auto: true, g });
   };
   const busFree = { nbus: [], pebus: [] };
   for (const [k, t] of T) if (t.bus) busFree[t.bus].push(k);
@@ -249057,14 +250062,15 @@ function autoWires(L = panelLayout()) {
     if ((m.g || []).length) {
       const t = at.get(m);
       const ex = L.x0 + (t ? t.x * PW_MODW + 8 : 0);
-      W_(`${m.id}|0|b`, { exit: { x: ex } }, 'L');
-      if (poles(m) > 1) W_(`${m.id}|${poles(m) - 1}|b`, { exit: { x: ex + 4 } }, 'N');
+      const gn = m.g[0];
+      W_(`${m.id}|0|b`, { exit: { x: ex } }, 'L', gn);
+      if (poles(m) > 1) W_(`${m.id}|${poles(m) - 1}|b`, { exit: { x: ex + 4 } }, 'N', gn);
       else {
         const nb = bus('nbus');
-        if (nb) W_(nb, { exit: { x: ex + 4 } }, 'N');
+        if (nb) W_(nb, { exit: { x: ex + 4 } }, 'N', gn);
       }
       const pb = bus('pebus');
-      if (pb) W_(pb, { exit: { x: ex + 8 } }, 'PE');
+      if (pb) W_(pb, { exit: { x: ex + 8 } }, 'PE', gn);
     }
   }
   return out;
@@ -249411,27 +250417,19 @@ function wireRoute2D(L, w, lane = 0, ctx = routeCtx(L)) {
   pts.push(...pb);
   return pts.filter((p, i) => !i || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 0.1);
 }
-/** The wires in the assembly drawing (SVG fragment). */
-function wiresSvg(L, sel) {
+/**
+ * Hit circles over the terminals for drawing wires by hand.
+ * @param {object} L layout of the panel
+ * @param {string|null} pick the terminal picked first
+ * @param {function(number, number, number): number[]} [map] panel mm → the drawing (`pfPlan().map`; the drawing may widen the gaps)
+ * @returns {string}
+ */
+function termsSvg(L, pick, map = (x, y) => [x, y]) {
   let s = '';
-  const W_ = panelWires(L),
-    ctx = routeCtx(L, W_);
-  W_.forEach((w, i) => {
-    const P = wireRoute2D(L, w, i, ctx);
-    if (!P) return;
-    const d = 'M' + P.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L');
-    const c = PWCOL[w.c] || PWCOL.X;
-    s += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w.man != null ? 2.2 : 1.5}" stroke-linejoin="round" stroke-linecap="round" opacity="${w.man != null ? 1 : 0.8}" ${w.man != null ? `data-wi="${esc(w.man)}" style="cursor:pointer"` : ''}/>`;
-    if (w.man != null && sel === w.man)
-      s += `<path d="${d}" fill="none" stroke="#3b78e7" stroke-width="4" opacity="0.35"/>`;
-  });
-  return s;
-}
-/** Hit circles over the terminals for drawing wires by hand. */
-function termsSvg(L, pick) {
-  let s = '';
-  for (const [k, t] of panelTerms(L))
-    s += `<circle class="pnterm${pick === k ? ' on' : ''}" data-term="${k}" cx="${t.x}" cy="${t.y}" r="4.2"/>`;
+  for (const [k, t] of panelTerms(L)) {
+    const [cx, cy] = map(t.x, t.y, t.row);
+    s += `<circle class="pnterm${pick === k ? ' on' : ''}" data-term="${k}" cx="${Number(cx)}" cy="${Number(cy)}" r="4.2"/>`;
+  }
   return s;
 }
 /** Smallest section (mm²) of the table of the permissible current of the programme (checks of the panel) for the current A; the largest of the table above it. */
@@ -249823,19 +250821,22 @@ function panelBoxes(L, yM, z0 = 0) {
     H = L.H,
     mods = S.x.panel.mods || [];
   const boxes = [];
-  for (const R of L.rowsL) {
+  const combCh = S.x.panel.comb || {};
+  L.rowsL.forEach((R, ri) => {
     const zr = z0 + H - R.y;
     let run = null;
     const flush = () => {
       if (run && run.n > 1) {
-        // the common place of the teeth (the checks do not depend on the loaded models)
+        // the common place of the teeth (the checks do not depend on the loaded models); the 3P comb — its housing 15.5 × 13.5 mm
+        // in front of the pins (din-modules.js comb3pD)
         const wy = yM + 70 - 24.1,
           wz = zr + 38.5;
+        const p3 = combPhases(run.ks, combCh[ri]) === 3;
         boxes.push({
           kind: 'comb',
-          n: 'шина-гребёнка',
-          lo: [run.a + 1, wy - 7.1, wz],
-          hi: [run.b - 1, wy + 7.1, wz + 4.3],
+          n: p3 ? 'шина-гребёнка 3P' : 'шина-гребёнка',
+          lo: p3 ? [run.a + 1, wy - 13.5, wz] : [run.a + 1, wy - 7.1, wz],
+          hi: p3 ? [run.b - 1, wy + 2, wz + 13.9] : [run.b - 1, wy + 7.1, wz + 4.3],
           mods: run.ids
         });
       }
@@ -249850,9 +250851,10 @@ function panelBoxes(L, yM, z0 = 0) {
           run.b = X0 + w;
           run.n++;
           run.ids.push(m.id);
+          run.ks.push(m.k);
         } else {
           flush();
-          run = { a: X0, b: X0 + w, n: 1, k: m.k, ids: [m.id] };
+          run = { a: X0, b: X0 + w, n: 1, k: m.k, ids: [m.id], ks: [m.k] };
         }
       } else flush();
       if (m.k === 'blank') continue;
@@ -249889,7 +250891,7 @@ function panelBoxes(L, yM, z0 = 0) {
       });
     }
     flush();
-  }
+  });
   return boxes;
 }
 /** The boxes a wire passes through: [{ kind, n, at }]. */
@@ -251561,6 +252563,20 @@ specSection('panel', {
       put(S_, 'bus', { name: 'Шины N и PE, гребёнка (комплект)', u: 'шт' }, r => {
         r.q = 1;
       });
+      // the 3P comb bus: bars of 1 m for the pieces of the rows and the end caps (din-modules.js comb3Spec)
+      const c3 = comb3Spec(
+        panelCombRuns()
+          .filter(c => c.ph === 3)
+          .map(c => c.poles)
+      );
+      if (c3) {
+        put(S_, 'comb3', { name: c3.name, u: 'шт' }, r => {
+          r.q = c3.bars;
+        });
+        put(S_, 'comb3cap', { name: c3.cap, u: 'шт' }, r => {
+          r.q = c3.caps;
+        });
+      }
       lugsSpec(put, S_, panelLugs());
     }
   }

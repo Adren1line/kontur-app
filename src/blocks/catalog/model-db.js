@@ -14737,6 +14737,59 @@ export const LIBMODELS = [
     n: 15048
   },
   {
+    id: 'comb-3p-bus',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: 'Шина соединительная PIN 3P 63 А, шаг 17,8 мм',
+    art: 'уточнить',
+    name: 'Шина-гребёнка 3P типа PIN (штырь), 63 А, шаг 17,8 мм',
+    def: false,
+    file: 'comb-3p-bus.kmb',
+    bbox: [-2, -13.5, -11.5, 215.6, 2, 13.5],
+    tris: 1116,
+    parts: ['tooth1', 'tooth2', 'tooth3', 'head', 'mid', 'tail'],
+    meta: {
+      kinds: ['comb3'],
+      comb: {
+        pitch: 17.8,
+        poles: 12,
+        phases: 3,
+        headW: 17.8,
+        tailW: 17.8,
+        head: [-2, 17.8],
+        mid: [89, 106.80000000000001],
+        tail: [195.8, 215.60000000000002],
+        teeth: {
+          tooth1: 62.300000000000004,
+          tooth2: 80.10000000000001,
+          tooth3: 97.9
+        },
+        pinW: 4,
+        pinL: 11.5,
+        t: 1.4,
+        w: 15.5,
+        h: 13.5,
+        y: [-13.5, 2],
+        cap: 2,
+        len: 1000,
+        amp: 63,
+        perBar: 54,
+        perBarSrc: 'EKF PROxima pin-03-63: max. 54 devices per 1 m bar'
+      },
+      spec: {
+        name: 'Шина соединительная PIN 3P 63 А, 1 м (шаг 17,8 мм)',
+        len: 1000,
+        cap: 'Заглушка торцевая для шины 3P'
+      },
+      src: 'EKF PROxima pin-03-63; КЭАЗ ГЖИК.641200.294РЭ; ABB BS9 3/12 (схема владельца)'
+    },
+    ports: [],
+    pk: 'electrical-din-5',
+    o: 381376,
+    n: 14344
+  },
+  {
     id: 'conditional-wifi-controller',
     section: 'electrical',
     type: 'din',
@@ -52024,8 +52077,8 @@ export const LIBPACKS = {
     h: '1d57fa02c2285d71'
   },
   'electrical-din-5': {
-    n: 381376,
-    h: '240d495c2f29ab90'
+    n: 395720,
+    h: '8cab5eab72751907'
   },
   'electrical-lug': {
     n: 334700,

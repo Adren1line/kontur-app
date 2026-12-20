@@ -572,7 +572,7 @@ The item «Изображение» of a sheet (`t: 'pic'`, not the drawing `img
 | `picOnPaste` | 733 | э | The browser event `paste` with an image (Ctrl+V on the sheet): the picture goes to the current sheet (shell 1) |
 | `picOnDrop` | 744 | э | The events `dragover` / `drop` of a file over the sheet: the picture is put where it was dropped (shell 1) |
 
-### src/blocks/views/sheet-render.js (1286 строк)
+### src/blocks/views/sheet-render.js (1307 строк)
 
 Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod…
 
@@ -621,112 +621,113 @@ Drawing of a sheet into the current 2D context, paper coordinates through the pl
 | `camSnaps` | 897 | э | Snap points of a camera viewport in paper coords: [{p, w (world), k}] (shell 1) |
 | `imgSvg` | 910 | в |  |
 | `imgOf` | 948 | в | The picture of an inserted drawing (cached by its source and the document version): { w, h, img, ok, .. |
-| `imgWin` | 972 | в | Where an inserted drawing sits in its window: z — paper mm per drawing mm, (cx, cy) — the drawing point (mm, y down) at the window centre |
-| `drawImgItem` | 980 | — |  |
-| `drawPicItem` | 1011 | — | The item «Изображение»: the picture of the store in its frame (fit / fill / crop, turn); the DXF gets only the frame and the title (the pic… |
-| `specRows` | 1040 | — |  |
-| `drawSymBox` | 1065 | — | The symbol of a legend column (views/ved-symbol) centred at (cx, cy) of a sheet, fitted into w × h mm: paths on the canvas (DXF gets them a… |
-| `drawVed` | 1093 | — | Draws a ведомость item of a sheet: the table with the symbols (shared with DXF export) |
-| `drawSpec` | 1169 | — |  |
-| `drawSheet` | 1219 | э | Draws the sheet into the current context with the current view as the paper view (io 1) |
-| `drawSheet0` | 1229 | — | The sheet drawing itself (drawSheet wraps it so that the paper is drawn without the angle of an active window) |
+| `imgsReady` | 978 | э | Waits until the inserted drawings of all sheets (the panel, the diagrams, the furniture drawings: `imgOf`) are loaded — the print, PDF, PNG… (shell 1) |
+| `imgWin` | 993 | в | Where an inserted drawing sits in its window: z — paper mm per drawing mm, (cx, cy) — the drawing point (mm, y down) at the window centre |
+| `drawImgItem` | 1001 | — |  |
+| `drawPicItem` | 1032 | — | The item «Изображение»: the picture of the store in its frame (fit / fill / crop, turn); the DXF gets only the frame and the title (the pic… |
+| `specRows` | 1061 | — |  |
+| `drawSymBox` | 1086 | — | The symbol of a legend column (views/ved-symbol) centred at (cx, cy) of a sheet, fitted into w × h mm: paths on the canvas (DXF gets them a… |
+| `drawVed` | 1114 | — | Draws a ведомость item of a sheet: the table with the symbols (shared with DXF export) |
+| `drawSpec` | 1190 | — |  |
+| `drawSheet` | 1240 | э | Draws the sheet into the current context with the current view as the paper view (io 1) |
+| `drawSheet0` | 1250 | — | The sheet drawing itself (drawSheet wraps it so that the paper is drawn without the angle of an active window) |
 
-### src/blocks/views/sheet-ui.js (2783 строк)
+### src/blocks/views/sheet-ui.js (2784 строк)
 
 Раздел «Проект»: sheet mode in the main canvas
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `sheetMode` | 135 | — |  |
-| `fitSheet` | 166 | — |  |
-| `goSheet` | 175 | э | (shell 1) |
-| `enterMS` | 189 | э | Enters the window of a viewport (a double click): a plan — its model space (the model is edited and dimensioned through the viewport); a ca… (shell 1) |
-| `exitMS` | 222 | э | Leaves the active window (the paper view is where it was; the new place of the content is kept in the viewport) (shell 1) |
-| `paperView` | 247 | — |  |
-| `renderTabs` | 254 | — |  |
-| `winPath` | 386 | — | The path of the window of a viewport (its contour or rectangle) in screen px, for strokes and for dimming the rest |
-| `lockMark` | 403 | — | The lock icon of a locked view at its corner s (screen px; it is not printed) |
-| `vpDirOf` | 418 | — | View direction of a camera viewport |
-| `handles` | 420 | — | Handles of a viewport on the paper: the corners and sides of the frame, or the vertices of a contour: [x, y, key] |
-| `itemAt` | 434 | — |  |
-| `uiHooks.sheetZoom` | 450 | — |  |
-| `uiHooks.sheetCtx` | 471 | — | The context menu of a ведомость on a sheet: «Настроить…», «Дополнить части», «Продолжить на этом листе колонкой», «Продолжить на новом лист… |
-| `uiHooks.sheetDown` | 529 | — |  |
-| `uiHooks.sheetMove` | 603 | — |  |
-| `uiHooks.sheetUp` | 676 | — |  |
-| `uiHooks.sheetDbl` | 686 | — |  |
-| `uiHooks.sheetEsc` | 706 | — |  |
-| `uiHooks.sheetDel` | 726 | — |  |
-| `itemBox` | 747 | — | The box [x0, y0, x1, y1] of an item of the sheet on the paper (mm) |
-| `clone` | 752 | — | A deep copy of plain data |
-| `paperSel` | 754 | — | Selected paper annotations of the current sheet (S.sel ∩ 'P<id>') |
-| `sheetClipHas` | 756 | — | True when the sheets have something in the clipboard |
-| `uiHooks.sheetSel` | 758 | — | The number of selected things on the paper of the current sheet (the item and the annotations); 0 outside the paper of a sheet |
-| `uiHooks.sheetClipHas` | 763 | — | → sheetClipHas |
-| `sclipBox` | 765 | — | The bounding box [x0, y0, x1, y1] of the clipboard set on the paper |
-| `sheetClipCopy` | 784 | — | Ctrl+C / Ctrl+X on the paper of a sheet: copies (cuts) the selected item and the selected annotations into the clipboard of the sheets |
-| `sheetClipPlace` | 826 | — | Puts the clipboard of the sheets on the current sheet so that the top left corner of the set is at `at` (paper mm) |
-| `sheetClipPaste` | 884 | — | Ctrl+V on the sheet: waits for the click that sets the top left corner of the set (Esc — cancel) |
-| `sheetClipGhost` | 902 | — | The preview of the pasting: the dashed frames of the items and the box of the annotations at the pointer |
-| `sheetClip` | 927 | — | The entrance of the common clipboard commands (ui/context-menu.js, keyboard, menus) for the sheets: op 'copy' \| 'cut' \| 'paste' \| 'dup' |
-| `uiHooks.sheetClip` | 945 | — | → sheetClip |
-| `freeSpot` | 959 | — |  |
-| `levelBox` | 969 | — | Box { x0, y0, x1, y1 } of the building elements of a level (a default box when it has none) |
-| `addPlanVp` | 988 | э | (hvac 1, samples 1, shell 1) |
-| `arrangePlans` | 1025 | — | Plans of a sheet (not locked) in a row or a column at the largest common standard scale that fits |
-| `fitCamFrame` | 1078 | — | Sizes the frame of a camera viewport by its content: the smallest standard scale (not below `minN`) at which the whole view fits the sheet,… |
-| `addCamVp` | 1100 | э | (hvac 1, shell 1) |
-| `uiHooks.viewToSheet` | 1154 | — | «На лист» from the views dialog: onto the current sheet (a new one if there are none), then show it |
-| `addViewVp` | 1180 | э | Any project view (менеджер «Проектные виды») onto the sheet: the plan with its scale and layers, a node in a round frame with the wall laye… (samples 1, shell 1) |
-| `addImg` | 1220 | э | (samples 3, shell 1) |
-| `addMfIsoSheet` | 1250 | э | A new sheet «Коллекторный узел — изометрия» (A3, landscape) with the output graphic of the collector node id: mode 'asm' (assembly) or 'exp… (shell 1) |
-| `mfIsoToSheet` | 1265 | э | «На лист» of a collector node: one undo step (the node must be of version 2: the caller migrates it); goes to the new sheet (shell 1) |
-| `addSpec` | 1279 | э | (samples 1, shell 1) |
-| `vedStampRect` | 1298 | — | The place the stamp of a sheet takes: [x, y, x2, y2] (paper mm, y up), null when there is none |
-| `vedObstacles` | 1313 | — | The boxes on a sheet that a table must not cover: the stamp and every object of the sheet (except `skip`), as [x, y, x2, y2] |
-| `vedFreeSlot` | 1331 | — | A free place for a column of the width w on a sheet: the frame minus the stamp and the margins minus the boxes of all the objects (never ov… |
-| `addVedItem` | 1364 | э | A part of a ведомость on a sheet: a table item (`t: 'spec'`, src.vid, src.part) (shell 1) |
-| `vedSheetSync` | 1419 | э | Adds the parts of a ведомость that its lines need: the next column goes to the right of the previous one in the free place of the same shee… (shell 1) |
-| `vedContinue` | 1451 | — | One more part of a ведомость after the last one: mode 'col' — a column to the right of the last part on its sheet (the free place; null whe… |
-| `vedSheetOpen` | 1463 | в | True when a sheet is open for editing now (the sheets workspace with a current sheet) |
-| `vedToSheet` | 1473 | э | «На лист» of a ведомость: puts the first part on the sheet and nothing else is checked: target — a sheet id, 'new' (a new sheet) or none (t… (shell 1) |
-| `addFurnSet` | 1499 | — | Furniture / kitchen drawing set: one sheet per page (the pages carry their own frame) |
-| `addStarterSet` | 1519 | э | A starter set: general plan, furniture, electrics, plumbing, heating, 3D (samples 4, shell 1) |
-| `dim3Plane` | 1537 | — |  |
-| `dim3Off` | 1551 | — |  |
-| `dim3Make` | 1570 | — | A 3D dimension from two model points; the measuring mode follows the axis when the points are aligned |
-| `camSnapsCached` | 1586 | — |  |
-| `uiHooks.annAdd` | 1644 | — | Dimensions drawn on paper over a viewport belong to it: plan — in model coordinates, 3D — as a 3D dimension |
-| `vpAnn` | 1677 | — | annotation scale of a viewport (its own or the viewport scale) |
-| `mkDim3` | 1679 | э | (shell 1) |
-| `mkVpRect` | 1821 | — |  |
-| `defineTools: shvp` | 1864 | — | План на лист (рамкой) |
-| `defineTools: sh3d` | 1874 | — | 3D-вид / разрез на лист |
-| `defineTools: dim3` | 1884 | — | Размер в 3D-виде |
-| `sheetCanvas` | 1898 | э | Renders a sheet to a canvas, px per mm (shell 1) |
-| `sheetFileName` | 1934 | — |  |
-| `sheetPNG` | 1938 | — |  |
-| `vedSheetHtml` | 1947 | э | HTML of the ведомости of a sheet as text over the picture of the sheet (the print document: the text is real text, not a picture) (shell 1) |
-| `setHTML` | 1983 | э | HTML of all sheets for printing and the set file: the picture of the sheet and the ведомости as text over it (shell 1) |
-| `setPage` | 1990 | — | One page of the set: the picture of the sheet (px per mm) and what the document needs to place it; `cv` — the canvas of the sheet already d… |
-| `setDocHTML` | 1995 | — | The document of the set from its pages (setPage): one @page per sheet size, the ведомости as text over the pictures |
-| `setHTMLSteps` | 2006 | — | The same document as setHTML, sheet by sheet under the indicator of heavy operations: `job.step` gets the share of the sheets drawn, the pa… |
-| `sheetsPrint` | 2022 | — |  |
-| `sheetsHTML` | 2053 | э | (shell 1) |
-| `selS` | 2071 | — |  |
-| `fl` | 2073 | — |  |
-| `drawingSources` | 2074 | — |  |
-| `camSources` | 2089 | — |  |
-| `itemPanel` | 2095 | — |  |
-| `specSections` | 2219 | — |  |
-| `sheetPanel` | 2222 | — |  |
-| `bindPanel` | 2288 | — |  |
-| `renderPanel` | 2642 | — |  |
-| `uiHooks.wsPanel` | 2649 | — |  |
-| `openTpl` | 2655 | — |  |
-| `uiHooks.wsSet` | 2725 | — | Workspace switch: sheet mode follows the «Проект» workspace |
-| `shortHead` | 2764 | — |  |
-| `sheetShort` | 2770 | — |  |
+| `sheetMode` | 136 | — |  |
+| `fitSheet` | 167 | — |  |
+| `goSheet` | 176 | э | (shell 1) |
+| `enterMS` | 190 | э | Enters the window of a viewport (a double click): a plan — its model space (the model is edited and dimensioned through the viewport); a ca… (shell 1) |
+| `exitMS` | 223 | э | Leaves the active window (the paper view is where it was; the new place of the content is kept in the viewport) (shell 1) |
+| `paperView` | 248 | — |  |
+| `renderTabs` | 255 | — |  |
+| `winPath` | 387 | — | The path of the window of a viewport (its contour or rectangle) in screen px, for strokes and for dimming the rest |
+| `lockMark` | 404 | — | The lock icon of a locked view at its corner s (screen px; it is not printed) |
+| `vpDirOf` | 419 | — | View direction of a camera viewport |
+| `handles` | 421 | — | Handles of a viewport on the paper: the corners and sides of the frame, or the vertices of a contour: [x, y, key] |
+| `itemAt` | 435 | — |  |
+| `uiHooks.sheetZoom` | 451 | — |  |
+| `uiHooks.sheetCtx` | 472 | — | The context menu of a ведомость on a sheet: «Настроить…», «Дополнить части», «Продолжить на этом листе колонкой», «Продолжить на новом лист… |
+| `uiHooks.sheetDown` | 530 | — |  |
+| `uiHooks.sheetMove` | 604 | — |  |
+| `uiHooks.sheetUp` | 677 | — |  |
+| `uiHooks.sheetDbl` | 687 | — |  |
+| `uiHooks.sheetEsc` | 707 | — |  |
+| `uiHooks.sheetDel` | 727 | — |  |
+| `itemBox` | 748 | — | The box [x0, y0, x1, y1] of an item of the sheet on the paper (mm) |
+| `clone` | 753 | — | A deep copy of plain data |
+| `paperSel` | 755 | — | Selected paper annotations of the current sheet (S.sel ∩ 'P<id>') |
+| `sheetClipHas` | 757 | — | True when the sheets have something in the clipboard |
+| `uiHooks.sheetSel` | 759 | — | The number of selected things on the paper of the current sheet (the item and the annotations); 0 outside the paper of a sheet |
+| `uiHooks.sheetClipHas` | 764 | — | → sheetClipHas |
+| `sclipBox` | 766 | — | The bounding box [x0, y0, x1, y1] of the clipboard set on the paper |
+| `sheetClipCopy` | 785 | — | Ctrl+C / Ctrl+X on the paper of a sheet: copies (cuts) the selected item and the selected annotations into the clipboard of the sheets |
+| `sheetClipPlace` | 827 | — | Puts the clipboard of the sheets on the current sheet so that the top left corner of the set is at `at` (paper mm) |
+| `sheetClipPaste` | 885 | — | Ctrl+V on the sheet: waits for the click that sets the top left corner of the set (Esc — cancel) |
+| `sheetClipGhost` | 903 | — | The preview of the pasting: the dashed frames of the items and the box of the annotations at the pointer |
+| `sheetClip` | 928 | — | The entrance of the common clipboard commands (ui/context-menu.js, keyboard, menus) for the sheets: op 'copy' \| 'cut' \| 'paste' \| 'dup' |
+| `uiHooks.sheetClip` | 946 | — | → sheetClip |
+| `freeSpot` | 960 | — |  |
+| `levelBox` | 970 | — | Box { x0, y0, x1, y1 } of the building elements of a level (a default box when it has none) |
+| `addPlanVp` | 989 | э | (hvac 1, samples 1, shell 1) |
+| `arrangePlans` | 1026 | — | Plans of a sheet (not locked) in a row or a column at the largest common standard scale that fits |
+| `fitCamFrame` | 1079 | — | Sizes the frame of a camera viewport by its content: the smallest standard scale (not below `minN`) at which the whole view fits the sheet,… |
+| `addCamVp` | 1101 | э | (hvac 1, shell 1) |
+| `uiHooks.viewToSheet` | 1155 | — | «На лист» from the views dialog: onto the current sheet (a new one if there are none), then show it |
+| `addViewVp` | 1181 | э | Any project view (менеджер «Проектные виды») onto the sheet: the plan with its scale and layers, a node in a round frame with the wall laye… (samples 1, shell 1) |
+| `addImg` | 1221 | э | (samples 3, shell 1) |
+| `addMfIsoSheet` | 1251 | э | A new sheet «Коллекторный узел — изометрия» (A3, landscape) with the output graphic of the collector node id: mode 'asm' (assembly) or 'exp… (shell 1) |
+| `mfIsoToSheet` | 1266 | э | «На лист» of a collector node: one undo step (the node must be of version 2: the caller migrates it); goes to the new sheet (shell 1) |
+| `addSpec` | 1280 | э | (samples 1, shell 1) |
+| `vedStampRect` | 1299 | — | The place the stamp of a sheet takes: [x, y, x2, y2] (paper mm, y up), null when there is none |
+| `vedObstacles` | 1314 | — | The boxes on a sheet that a table must not cover: the stamp and every object of the sheet (except `skip`), as [x, y, x2, y2] |
+| `vedFreeSlot` | 1332 | — | A free place for a column of the width w on a sheet: the frame minus the stamp and the margins minus the boxes of all the objects (never ov… |
+| `addVedItem` | 1365 | э | A part of a ведомость on a sheet: a table item (`t: 'spec'`, src.vid, src.part) (shell 1) |
+| `vedSheetSync` | 1420 | э | Adds the parts of a ведомость that its lines need: the next column goes to the right of the previous one in the free place of the same shee… (shell 1) |
+| `vedContinue` | 1452 | — | One more part of a ведомость after the last one: mode 'col' — a column to the right of the last part on its sheet (the free place; null whe… |
+| `vedSheetOpen` | 1464 | в | True when a sheet is open for editing now (the sheets workspace with a current sheet) |
+| `vedToSheet` | 1474 | э | «На лист» of a ведомость: puts the first part on the sheet and nothing else is checked: target — a sheet id, 'new' (a new sheet) or none (t… (shell 1) |
+| `addFurnSet` | 1500 | — | Furniture / kitchen drawing set: one sheet per page (the pages carry their own frame) |
+| `addStarterSet` | 1520 | э | A starter set: general plan, furniture, electrics, plumbing, heating, 3D (samples 4, shell 1) |
+| `dim3Plane` | 1538 | — |  |
+| `dim3Off` | 1552 | — |  |
+| `dim3Make` | 1571 | — | A 3D dimension from two model points; the measuring mode follows the axis when the points are aligned |
+| `camSnapsCached` | 1587 | — |  |
+| `uiHooks.annAdd` | 1645 | — | Dimensions drawn on paper over a viewport belong to it: plan — in model coordinates, 3D — as a 3D dimension |
+| `vpAnn` | 1678 | — | annotation scale of a viewport (its own or the viewport scale) |
+| `mkDim3` | 1680 | э | (shell 1) |
+| `mkVpRect` | 1822 | — |  |
+| `defineTools: shvp` | 1865 | — | План на лист (рамкой) |
+| `defineTools: sh3d` | 1875 | — | 3D-вид / разрез на лист |
+| `defineTools: dim3` | 1885 | — | Размер в 3D-виде |
+| `sheetCanvas` | 1899 | э | Renders a sheet to a canvas, px per mm (shell 1) |
+| `sheetFileName` | 1935 | — |  |
+| `sheetPNG` | 1939 | — |  |
+| `vedSheetHtml` | 1948 | э | HTML of the ведомости of a sheet as text over the picture of the sheet (the print document: the text is real text, not a picture) (shell 1) |
+| `setHTML` | 1984 | э | HTML of all sheets for printing and the set file: the picture of the sheet and the ведомости as text over it (shell 1) |
+| `setPage` | 1991 | — | One page of the set: the picture of the sheet (px per mm) and what the document needs to place it; `cv` — the canvas of the sheet already d… |
+| `setDocHTML` | 1996 | — | The document of the set from its pages (setPage): one @page per sheet size, the ведомости as text over the pictures |
+| `setHTMLSteps` | 2007 | — | The same document as setHTML, sheet by sheet under the indicator of heavy operations: `job.step` gets the share of the sheets drawn, the pa… |
+| `sheetsPrint` | 2023 | — |  |
+| `sheetsHTML` | 2054 | э | (shell 1) |
+| `selS` | 2072 | — |  |
+| `fl` | 2074 | — |  |
+| `drawingSources` | 2075 | — |  |
+| `camSources` | 2090 | — |  |
+| `itemPanel` | 2096 | — |  |
+| `specSections` | 2220 | — |  |
+| `sheetPanel` | 2223 | — |  |
+| `bindPanel` | 2289 | — |  |
+| `renderPanel` | 2643 | — |  |
+| `uiHooks.wsPanel` | 2650 | — |  |
+| `openTpl` | 2656 | — |  |
+| `uiHooks.wsSet` | 2726 | — | Workspace switch: sheet mode follows the «Проект» workspace |
+| `shortHead` | 2765 | — |  |
+| `sheetShort` | 2771 | — |  |
 
 ### src/blocks/views/sheet-win-ui.js (212 строк)
 

@@ -33,6 +33,7 @@
     "src/blocks/electrical/junction-boxes.js",
     "src/blocks/electrical/led-lines.js",
     "src/blocks/electrical/lights.js",
+    "src/blocks/electrical/panel-front.js",
     "src/blocks/electrical/panel-wiring.js",
     "src/blocks/electrical/panel.js",
     "src/blocks/electrical/pendants-3d.js",
