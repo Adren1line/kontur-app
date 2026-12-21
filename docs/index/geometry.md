@@ -35,9 +35,9 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `P` | 9 | э | geometry (building 25, drafting 13, electrical 11, hvac 11, plumbing 6, finishes 5, furniture 5, io 5, shell 5, views 5, network 4, samples 4, view2d 4, mep 3, view3d 3, commands 2, routing 2, agent 1, assembly 1, catalog 1, checks 1, heating 1, model 1) |
-| `add` | 10 | э | (building 23, drafting 10, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, view2d 3, commands 2, views 2, agent 1, heating 1, model 1, network 1, routing 1) |
+| `add` | 10 | э | (building 24, drafting 10, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, view2d 3, commands 2, views 2, agent 1, heating 1, model 1, network 1, routing 1) |
 | `sub` | 11 | э | (building 22, drafting 12, plumbing 11, furniture 8, finishes 7, electrical 6, hvac 4, shell 4, views 4, io 3, samples 3, view2d 3, commands 2, agent 1, heating 1, model 1, network 1, routing 1, view3d 1) |
-| `mul` | 12 | э | (building 24, drafting 9, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, views 3, commands 2, view2d 2, agent 1, heating 1, model 1, network 1, routing 1) |
+| `mul` | 12 | э | (building 25, drafting 9, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, views 3, commands 2, view2d 2, agent 1, heating 1, model 1, network 1, routing 1) |
 | `dot` | 13 | э | (building 15, plumbing 10, drafting 8, finishes 6, electrical 5, furniture 4, samples 3, views 3, commands 2, hvac 2, view2d 2, agent 1, heating 1, io 1, model 1, network 1, routing 1) |
 | `cross` | 14 | э | (drafting 4, building 2, io 2, view2d 2, commands 1, heating 1, hvac 1, plumbing 1) |
 | `len` | 15 | э | (drafting 4, building 2, commands 2, io 1, model 1, plumbing 1) |

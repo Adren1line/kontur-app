@@ -135,6 +135,7 @@ export {
 export { autoJoinEnd, joinWallsCmd } from './walls/wall-autojoin.js';
 export { arcR, cornerArcs, mortarFill, stripChords, wallFaceRounds } from './walls/wall-corners.js';
 export { setCurWt, wtQuickMenu } from './walls/wall-current.js';
+export { wallLining, wallLiningPolys } from './walls/wall-lining.js';
 export {
   passOutline,
   passPlanPoly,

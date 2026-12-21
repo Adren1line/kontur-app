@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-fxl9Ao0O5VgyGRJyQ7Y0iQv9vbSPvxriDqPrgYDsIug=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-Z6UaSh8gmroG0lx/9zDAyTlqbroDmCRKuhTRfsxiFrs=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14829,7 +14829,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.251</div>
+  <div class="kl-ver">v59.252</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21996,7 +21996,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.251';
+const APP_VER = '59.252';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -58593,6 +58593,7 @@ function gbodyLoad(e) {
 
 
 
+
 /* ---------- reinforcements inside walls: steel tubes, OSB / plywood ---------- */
 const TUBES = [
   '40x20x2',
@@ -58641,6 +58642,21 @@ function tubeProps(s) {
   const I = (b * h ** 3 - (b - 2 * t) * (h - 2 * t) ** 3) / 12;
   const Ib = (h * b ** 3 - (h - 2 * t) * (b - 2 * t) ** 3) / 12;
   return { h, b, t, I, W: (2 * I) / h, Ib, Wb: (2 * Ib) / b, kg: (2 * (h + b) - 4 * t) * t * 7.85e-3 };
+}
+/**
+ * The depth of the frame a reinforcement tube of the wall w stands in, mm: the frame band of its lining (wallLining — the tube stands in its
+ * plane, wallFrameMid), else the profile of the framed type (cavityOf); 0 — not a framed wall.
+ * @param {object} w the wall
+ * @returns {number}
+ */
+function reinfCavity(w) {
+  const Ln = wallLining(w);
+  if (Ln) {
+    const m = wallFrameMid(w);
+    const l = Ln.linings.find(x => Math.abs((x.frame.y0 + x.frame.y1) / 2 - m) < 0.01) || Ln.linings[0];
+    return Math.round((l.frame.y1 - l.frame.y0) * 10) / 10;
+  }
+  return cavityOf(w);
 }
 function hostPt(e) {
   const w = byId(e.host);
@@ -58707,12 +58723,13 @@ XT.reinf = {
     const H = hostPt(e);
     if (!H) return [];
     if (e.kind === 'tube') {
-      if (e.orient === 'v') return [[H.p(e.t, 0), H.p(e.t, 0)]];
+      const m = wallFrameMid(H.w);
+      if (e.orient === 'v') return [[H.p(e.t, m), H.p(e.t, m)]];
       if (e.orient === 'c') {
         const f = (e.side * H.w.th) / 2;
-        return [[H.p(e.t, e.fix === 'post' ? 0 : f), H.p(e.t, f + e.side * e.out)]];
+        return [[H.p(e.t, e.fix === 'post' ? m : f), H.p(e.t, f + e.side * e.out)]];
       }
-      return [[H.p(e.t0, 0), H.p(e.t1, 0)]];
+      return [[H.p(e.t0, m), H.p(e.t1, m)]];
     }
     const d = e.side * (H.w.th / 2 - SH_T * Math.max(1, sheetLayers(H.w, e.side)) - (e.th || 18) / 2);
     return [[H.p(e.t0, d), H.p(e.t1, d)]];
@@ -58797,10 +58814,10 @@ XT.reinf = {
           ctx.fill();
         }
       };
-      if (e.orient === 'v') sq(H.p(e.t, 0));
+      if (e.orient === 'v') sq(H.p(e.t, wallFrameMid(H.w)));
       else if (e.orient === 'c') {
         const [a, b] = XT.reinf.segs(e)[0];
-        if (e.fix === 'post') sq(H.p(e.t, 0));
+        if (e.fix === 'post') sq(H.p(e.t, wallFrameMid(H.w)));
         ctx.lineWidth = Math.max(2.5, ts.b * view.k);
         ctx.lineCap = 'butt';
         seg(a, b);
@@ -58822,7 +58839,7 @@ XT.reinf = {
       } else {
         ctx.lineWidth = Math.max(2, ts.h * view.k * 0.4);
         ctx.setLineDash([6, 3]);
-        seg(H.p(e.t0), H.p(e.t1));
+        seg(H.p(e.t0, wallFrameMid(H.w)), H.p(e.t1, wallFrameMid(H.w)));
         ctx.setLineDash([]);
       }
     } else {
@@ -58846,7 +58863,9 @@ XT.reinf = {
   },
   k3: e => {
     const w = byId(e.host);
-    return w ? [w.a, w.b, w.th, w.z, profileReady(profileId()), profileReady(angleId()), teceJoints(e)] : 0;
+    return w
+      ? [w.a, w.b, w.th, w.z, wallFrameMid(w), profileReady(profileId()), profileReady(angleId()), teceJoints(e)]
+      : 0;
   },
   build3(e) {
     const H = hostPt(e);
@@ -58859,22 +58878,23 @@ XT.reinf = {
       const tcol = isTece(e.size) ? '#b9c0c7' : '#5e6670';
       const tece = isTece(e.size),
         pid = profileId(),
-        J = teceJoints(e);
+        J = teceJoints(e),
+        fm = wallFrameMid(H.w); // the plane of the frame (a lining with a gap: off the axis)
       if (e.orient === 'v') {
         if (
           !(
             tece &&
-            profileExtrude(mb, pid, (s, x, y) => [e.t + x, y, Math.min(e.z0, e.z1) + s], 0, Math.abs(e.z1 - e.z0))
+            profileExtrude(mb, pid, (s, x, y) => [e.t + x, fm + y, Math.min(e.z0, e.z1) + s], 0, Math.abs(e.z1 - e.z0))
           )
         ) {
           mb.tag((tece ? 'Профиль ' : 'Труба профильная ') + nm);
-          mb.box(e.t - ts.b / 2, -ts.h / 2, e.z0, e.t + ts.b / 2, ts.h / 2, e.z1, tcol);
+          mb.box(e.t - ts.b / 2, fm - ts.h / 2, e.z0, e.t + ts.b / 2, fm + ts.h / 2, e.z1, tcol);
         }
       } else if (e.orient === 'c') {
         const f = (e.side * H.w.th) / 2,
-          y0 = e.fix === 'post' ? 0 : f,
+          y0 = e.fix === 'post' ? fm : f,
           y1 = f + e.side * e.out;
-        const yA = e.fix === 'post' && tece ? e.side * (ts.h / 2) : y0; // a console on a post starts at the face of the post
+        const yA = e.fix === 'post' && tece ? fm + e.side * (ts.h / 2) : y0; // a console on a post starts at the face of the post
         if (
           !(
             tece &&
@@ -58888,16 +58908,22 @@ XT.reinf = {
           if (
             !(
               tece &&
-              profileExtrude(mb, pid, (s, x, y) => [e.t + x, y, Math.min(e.z0, e.z1) + s], 0, Math.abs(e.z1 - e.z0))
+              profileExtrude(
+                mb,
+                pid,
+                (s, x, y) => [e.t + x, fm + y, Math.min(e.z0, e.z1) + s],
+                0,
+                Math.abs(e.z1 - e.z0)
+              )
             )
           ) {
             mb.tag('Стойка в стене ' + nm);
             mb.box(
               e.t - ts.b / 2,
-              -ts.h / 2,
+              fm - ts.h / 2,
               Math.min(e.z0, e.z1),
               e.t + ts.b / 2,
-              ts.h / 2,
+              fm + ts.h / 2,
               Math.max(e.z0, e.z1),
               tcol
             );
@@ -58931,20 +58957,20 @@ XT.reinf = {
         }
       } else {
         const ta = Math.min(J.t0, J.t1);
-        if (!(tece && profileExtrude(mb, pid, (s, x, y) => [ta + s, x, e.z + y], 0, Math.abs(J.t1 - J.t0)))) {
+        if (!(tece && profileExtrude(mb, pid, (s, x, y) => [ta + s, fm + x, e.z + y], 0, Math.abs(J.t1 - J.t0)))) {
           mb.tag((tece ? 'Профиль ' : 'Труба профильная ') + nm);
           mb.box(
             Math.min(e.t0, e.t1),
-            -ts.h / 2,
+            fm - ts.h / 2,
             e.z - ts.b / 2,
             Math.max(e.t0, e.t1),
-            ts.h / 2,
+            fm + ts.h / 2,
             e.z + ts.b / 2,
             '#5e6670'
           );
         }
       }
-      if (tece) for (const a of J.a) profileAngle(mb, angleId(), a.P, a.ey, a.ez);
+      if (tece) for (const a of J.a) profileAngle(mb, angleId(), [a.P[0], a.P[1] + fm, a.P[2]], a.ey, a.ez);
     } else {
       const lyr = Math.max(1, sheetLayers(H.w, e.side));
       const y1 = e.side * (H.w.th / 2 - SH_T * lyr),
@@ -58970,7 +58996,7 @@ XT.reinf = {
       : `Усиление: ${PANEL_M[e.kind].n} ${e.th} мм`,
   panel(e) {
     const H = hostPt(e);
-    const cav = H ? cavityOf(H.w) : 0;
+    const cav = H ? reinfCavity(H.w) : 0;
     const ts = tubeSec(e.size);
     const C_ = isCons(e);
     const G = [
@@ -159244,17 +159270,30 @@ function slabUnderside(x, y) {
   if (up) return rlinkLevels(lv, up).slabBot;
   return (lv.h || (S.ceil || 2700) + 300) + (lv.top ?? -80) - (lv.slab || 200);
 }
-/** The plan outlines of all walls of the current level (the faces a clamp may be fixed to). */
+/**
+ * The plan outlines of all walls of the current level (the faces a clamp may be fixed to). A wall with a lining (wallLiningPolys: a frame
+ * standing off its base with a free gap — Knauf С625 / С623, a build-up) is split into its base and its linings; its free gaps are kept
+ * apart: a pipe there is not «in the wall», it is fixed to the base. { polys: [poly] (all bodies), lined: [{ gaps: [poly], linings: [poly] }] }.
+ */
 const wallPolys = () => {
-  const out = [];
+  const polys = [],
+    lined = [];
   for (const w of query('wall')) {
     const I = wallInfo(w);
-    if (I && I.poly && I.poly.length > 2) out.push(I.poly);
+    if (!I || !I.poly || I.poly.length < 3) continue;
+    const LP = wallLiningPolys(w);
+    if (!LP) {
+      polys.push(I.poly);
+      continue;
+    }
+    for (const p of LP.solid) polys.push(p);
+    for (const l of LP.linings) polys.push(l.poly);
+    lined.push({ gaps: LP.gaps, linings: LP.linings.map(l => l.poly) });
   }
-  return out;
+  return { polys, lined };
 };
 let WMEMO = null;
-/** The polygons of the walls of the open level (memo by the version of the document). */
+/** The outlines of the walls of the open level (wallPolys; memo by the version of the document). */
 function walls() {
   const k = documentState.docVer + '|' + (S.ents && S.ents.length);
   if (!WMEMO || WMEMO.k !== k) WMEMO = { k, v: wallPolys() };
@@ -159295,8 +159334,11 @@ function nearestWall(x, y, polys) {
     }
   return best;
 }
-/** Is the point in the body of a wall (a pipe in a chase: not clamped). */
-const inWallBody = (x, y) => walls().some(poly => inPoly({ x, y }, poly));
+/**
+ * The linings whose free gap holds the point (x, y): a clamp of a pipe there is not fixed to them — they stand off the base, the clamp goes
+ * to the base behind the gap. [poly].
+ */
+const gapLinings = (x, y) => walls().lined.flatMap(L => (L.gaps.some(g => inPoly({ x, y }, g)) ? L.linings : []));
 
 /** Below this distance from the socket to the surface a clamp is screwed straight on, without a rod, mm. */
 const DIRECT_MAX = 20;
@@ -159313,26 +159355,31 @@ function clampSurface(p, u, d, o) {
     r = d / 2;
   const res = { kind: 'none', dir: [0, 0, 1], t: 0, rod: 0, direct: false, side: Infinity };
   if (mode === 'none') return res;
-  const polys = walls();
+  const W = walls(),
+    polys = W.polys;
   const vertical = Math.abs(u[2]) >= 0.7;
   if (polys.some(poly => inPoly({ x: p[0], y: p[1] }, poly)) && mode === 'auto') return { ...res, kind: 'floor' };
   if (mode === 'auto' && !vertical && p[2] - r <= cfg.floorTol) return { ...res, kind: 'floor' };
+  // a pipe in the free gap of a lining: the lining is not a support (the ring still must clear it), the clamp goes to the base
+  const skip = gapLinings(p[0], p[1]);
+  const fixPolys = skip.length ? polys.filter(q => !skip.includes(q)) : polys;
   /** @type {{kind:string,dir:number[],t:number}[]} */
   const cand = [];
   if (vertical) {
-    const nw = nearestWall(p[0], p[1], polys);
-    if (nw) {
-      cand.push({ kind: 'wall', dir: [nw.v[0], nw.v[1], 0], t: nw.t });
-      res.side = nw.t;
-    }
+    const nw = nearestWall(p[0], p[1], fixPolys);
+    if (nw) cand.push({ kind: 'wall', dir: [nw.v[0], nw.v[1], 0], t: nw.t });
+    const ns = skip.length ? nearestWall(p[0], p[1], polys) : nw;
+    if (ns) res.side = ns.t;
   } else {
     const l = Math.hypot(u[0], u[1]) || 1;
     const n = [-u[1] / l, u[0] / l];
     for (const sg of [1, -1]) {
       const t = wallRayHit(p[0], p[1], n[0] * sg, n[1] * sg, polys);
       if (t < Infinity) {
-        cand.push({ kind: 'wall', dir: [n[0] * sg, n[1] * sg, 0], t });
         res.side = Math.min(res.side, t);
+        // the first face along the ray belongs to a lining of the gap: no support on this side
+        const tf = skip.length ? wallRayHit(p[0], p[1], n[0] * sg, n[1] * sg, fixPolys) : t;
+        if (tf <= t + 0.01) cand.push({ kind: 'wall', dir: [n[0] * sg, n[1] * sg, 0], t });
       }
     }
     const sb = slabUnderside(p[0], p[1]);
@@ -159369,7 +159416,7 @@ function clampRay(p, dir) {
   }
   const l = Math.hypot(dir[0], dir[1]);
   if (l < 0.3) return { t: Infinity, kind: 'far' };
-  const t = wallRayHit(p[0], p[1], dir[0] / l, dir[1] / l, walls());
+  const t = wallRayHit(p[0], p[1], dir[0] / l, dir[1] / l, walls().polys);
   return t < Infinity ? { t: t / l, kind: 'wall' } : { t: Infinity, kind: 'far' };
 }
 
@@ -178603,7 +178650,7 @@ checkRule('reinf', {
   each(e, { add: add_ }) {
     const H = hostPt(e);
     if (H && e.kind === 'tube' && !(isCons(e) && e.fix === 'anchor')) {
-      const cav = cavityOf(H.w);
+      const cav = reinfCavity(H.w);
       if (cav && tubeSec(e.size).h > cav)
         add_(e, 'bad', `Труба ${e.size.replace(/x/g, '×')} глубже каркаса (${cav} мм).`, XT.reinf.segs(e)[0][0]);
     }
@@ -190845,6 +190892,149 @@ function islandSet(w, p, v) {
   const I = islandOf(w);
   if (!I) return;
   for (const e of S.ents) if (e.type === 'wall' && I.ids.includes(e.id)) e.finUnder = !!v;
+}
+
+// ===== blocks/building/walls/wall-lining.js =====
+/**
+ * blocks/building/walls/wall-lining.js
+ *
+ * Linings (облицовки) of a wall: a frame with boards that stands off its base (a masonry / concrete layer of the same wall, or the face
+ * of the wall next to the base wall — Knauf С623 / С625) with a free air gap between them. Where the layers of the lining and the gap are
+ * across the wall (offsets from the location line along wallInfo(w).n, the first layer of the type is at +th/2), and their outlines in the
+ * plan. Used by the clamps of the sewer (a pipe in the gap is fixed to the base, not «in the wall»), by the check «труба пересекает
+ * каркас облицовки» and by the reinforcements of a framed wall (they stand in the plane of the frame).
+ */
+
+
+
+
+
+/** Is a layer a free gap of a lining: air, no frame, some thickness. */
+const isGapLayer = l => l && l.cls === 'air' && !l.frame && l.th > 0.5;
+const LMEMO = new Map();
+/**
+ * The linings of the wall w: null when the type has none; else { gaps: [{ y0, y1 }], linings: [{ y0, y1, frame: { y0, y1 }, gap }] } —
+ * offsets across the wall (y0 < y1) of the free gaps and of the linings standing off them (boards + frame; frame — the band of its frame
+ * layers, gap — the index of its gap). A gap is free when one of its neighbours is the base (a masonry layer or the face of the wall) and
+ * the other is a lining with a frame: the middle space of a double frame (С115 / С116) and the glue of С631 are not linings.
+ * @param {object} w the wall
+ * @returns {{gaps:{y0:number,y1:number}[], linings:{y0:number,y1:number,frame:{y0:number,y1:number},gap:number}[]}|null}
+ */
+function wallLining(w) {
+  const t = typeOf(w);
+  if (!t || wallTaper(w)) return null; // a wedge wall: its layers change along it
+  const ct = computeType(t);
+  const key = t.id + '|' + w.th + '|' + JSON.stringify(t);
+  const m = LMEMO.get(key);
+  if (m) return m.v;
+  const L = ct.layers;
+  let y = w.th / 2;
+  const sec = L.map(l => {
+    const r = { l, y1: y, y0: y - l.th };
+    y -= l.th;
+    return r;
+  });
+  const base = j => j < 0 || j >= L.length || isMasonryCls(L[j].cls);
+  const gaps = [],
+    linings = [];
+  for (let i = 0; i < L.length; i++) {
+    if (!isGapLayer(L[i])) continue;
+    for (const dir of [-1, 1]) {
+      // the base on the side -dir, the lining on the side dir
+      if (!base(i - dir) || base(i + dir)) continue;
+      const part = [];
+      for (let j = i + dir; j >= 0 && j < L.length && !base(j) && !isGapLayer(L[j]); j += dir) part.push(sec[j]);
+      const fr = part.filter(s => s.l.frame);
+      if (!fr.length) continue;
+      gaps.push({ y0: sec[i].y0, y1: sec[i].y1 });
+      linings.push({
+        y0: Math.min(...part.map(s => s.y0)),
+        y1: Math.max(...part.map(s => s.y1)),
+        frame: { y0: Math.min(...fr.map(s => s.y0)), y1: Math.max(...fr.map(s => s.y1)) },
+        gap: gaps.length - 1
+      });
+    }
+  }
+  const v = linings.length ? { gaps, linings } : null;
+  if (LMEMO.size > 500) LMEMO.clear();
+  LMEMO.set(key, { v });
+  return v;
+}
+/**
+ * The offset across the wall of the middle of the frame of its lining (the plane where a reinforcement of the frame stands), mm; 0 when
+ * the wall has no lining (a partition: the frame is on the axis). Of two linings — the one nearer to the axis.
+ * @param {object} w the wall
+ * @returns {number}
+ */
+function wallFrameMid(w) {
+  const Ln = wallLining(w);
+  if (!Ln) return 0;
+  const mids = Ln.linings.map(l => (l.frame.y0 + l.frame.y1) / 2);
+  return mids.reduce((a, b) => (Math.abs(b) < Math.abs(a) ? b : a));
+}
+/**
+ * The plan outline of the band of the wall w between the offsets y0 < y1 across it (the outline of the wall cut by two lines parallel to
+ * its location line), or null for a curved wall or an empty band.
+ * @param {object} w the wall
+ * @param {number} y0
+ * @param {number} y1
+ * @returns {{x:number,y:number}[]|null}
+ */
+function wallBandPoly(w, y0, y1) {
+  const I = wallInfo(w);
+  if (!I || I.arc || !I.lp || I.lp.length < 3) return null;
+  const clip = (pts, k, s) => {
+    // keeps the part with s·(y − k) ≥ 0
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i],
+        b = pts[(i + 1) % pts.length];
+      const da = s * (a[1] - k),
+        db = s * (b[1] - k);
+      if (da >= 0) out.push(a);
+      if (da * db < 0) {
+        const f = da / (da - db);
+        out.push([a[0] + (b[0] - a[0]) * f, k]);
+      }
+    }
+    return out;
+  };
+  const lp = clip(clip(I.lp, y0, 1), y1, -1);
+  if (lp.length < 3) return null;
+  return lp.map(([x, yy]) => add(add(w.a, mul(I.u, x)), mul(I.n, yy)));
+}
+/**
+ * The plan outlines of a wall with a lining for the clamps and the clashes: { gaps: [poly] (the free gaps), linings: [{ poly, frame }]
+ * (boards + frame of a lining; frame — the outline of the frame band), solid: [poly] (the rest of the wall: the base layers) }, or null when
+ * the wall has no lining or is curved.
+ * @param {object} w the wall
+ */
+function wallLiningPolys(w) {
+  const Ln = wallLining(w);
+  if (!Ln) return null;
+  const gaps = Ln.gaps.map(g => wallBandPoly(w, g.y0, g.y1));
+  if (gaps.some(g => !g)) return null;
+  const linings = Ln.linings.map(l => ({
+    poly: wallBandPoly(w, l.y0, l.y1),
+    frame: wallBandPoly(w, l.frame.y0, l.frame.y1),
+    band: l
+  }));
+  // the rest: the wall between the gaps and the linings (sorted bands across the wall)
+  const used = [...Ln.gaps, ...Ln.linings].map(b => [b.y0, b.y1]).sort((a, b) => a[0] - b[0]);
+  const solid = [];
+  let y = -w.th / 2 - 1;
+  for (const [a, b] of used) {
+    if (a - y > 0.5) {
+      const p = wallBandPoly(w, y, a);
+      if (p) solid.push(p);
+    }
+    y = Math.max(y, b);
+  }
+  if (w.th / 2 + 1 - y > 0.5) {
+    const p = wallBandPoly(w, y, w.th / 2 + 1);
+    if (p) solid.push(p);
+  }
+  return { gaps, linings: linings.filter(l => l.poly), solid };
 }
 
 // ===== blocks/building/walls/wall-niches.js =====
@@ -291461,6 +291651,7 @@ checkRule('pipe', {
           e.pts[0]
         );
     }
+    for (const c of pipeLiningHits(e)) add_(e, 'bad', c.msg, c.p);
     for (const w of query('wall')) {
       if (!visible(w) || !isRC(w)) continue;
       const poly = wallInfo(w).poly;
@@ -291477,6 +291668,85 @@ checkRule('pipe', {
     }
   }
 });
+/**
+ * A pipe that goes into the frame of a lining (wallLining: С625 / С623, a build-up — the frame stands off its base with a free gap): the body of
+ * the pipe with its insulation along a stretch parallel to the wall (within 45°) or of a vertical stretch reaches the band of the frame layers —
+ * the studs and the tracks will not stand on their designed place, the boards move off it. [{ msg, p, mm (how deep into the frame), w }], one per
+ * wall (the deepest place). Only the geometry: a clearance between a pipe and a profile has no norm in the knowledge base (MISSING-fx1). Not judged:
+ * a stretch that crosses the lining (an outlet through the boards between the studs), a pipe laid in the wall to a port of this wall (pipe-inwall).
+ * @param {object} e the pipe
+ */
+function pipeLiningHits(e) {
+  if (!e.pts || e.pts.length < 2) return [];
+  const out = [];
+  const R = e.d / 2 + insTh(e);
+  const zs = pipeZ(e);
+  const own = new Set(
+    pwRuns(e)
+      .filter(r => r.inWall && r.host)
+      .map(r => r.host.w && r.host.w.id)
+  );
+  const name = `Труба ${(PSYS[e.sys] || {}).n || ''} Ø${e.d}`.replace('  ', ' ');
+  for (const w of query('wall')) {
+    if (!visible(w) || own.has(w.id)) continue;
+    const Ln = wallLining(w);
+    if (!Ln) continue;
+    const I = wallInfo(w);
+    if (!I || I.arc) continue;
+    const z0 = +w.z || 0,
+      z1 = z0 + (+w.h || 2700);
+    const loc = p => [(p.x - w.a.x) * I.u.x + (p.y - w.a.y) * I.u.y, (p.x - w.a.x) * I.n.x + (p.y - w.a.y) * I.n.y];
+    let best = null;
+    for (let i = 0; i + 1 < e.pts.length; i++) {
+      const A = loc(e.pts[i]),
+        B = loc(e.pts[i + 1]);
+      const za = zs[i],
+        zb = zs[i + 1];
+      const dx = B[0] - A[0],
+        dy = B[1] - A[1],
+        Lp = Math.hypot(dx, dy);
+      // the stretches of the segment along the wall to judge: [s] parameters of its ends
+      let ss;
+      if (Lp < 1) {
+        if (A[0] < 0 || A[0] > I.L) continue;
+        if (Math.max(za, zb) + R <= z0 || Math.min(za, zb) - R >= z1) continue;
+        ss = [0];
+      } else {
+        if (Math.abs(dx) / Lp < Math.SQRT1_2) continue;
+        let s0 = (0 - A[0]) / dx,
+          s1 = (I.L - A[0]) / dx;
+        if (s0 > s1) [s0, s1] = [s1, s0];
+        s0 = Math.max(0, s0);
+        s1 = Math.min(1, s1);
+        if (s1 <= s0) continue;
+        ss = [s0, s1];
+      }
+      for (const s of ss) {
+        const y = A[1] + dy * s,
+          z = za + (zb - za) * s;
+        if (Lp >= 1 && (z + R <= z0 || z - R >= z1)) continue;
+        for (const l of Ln.linings) {
+          const ov = Math.min(l.frame.y1, y + R) - Math.max(l.frame.y0, y - R);
+          if (ov > 0.5 && (!best || ov > best.mm))
+            best = {
+              mm: ov,
+              p: {
+                x: e.pts[i].x + (e.pts[i + 1].x - e.pts[i].x) * s,
+                y: e.pts[i].y + (e.pts[i + 1].y - e.pts[i].y) * s
+              }
+            };
+        }
+      }
+    }
+    if (best)
+      out.push({
+        ...best,
+        w,
+        msg: `${name} заходит в каркас облицовки на ${Math.round(best.mm)} мм (стена №${w.id}): стойки и направляющие не встанут на проектное место — сдвиньте трубу или каркас.`
+      });
+  }
+  return out;
+}
 /** A pipe whose axis (with the insulation) goes into the slab over it or under it (a riser through the slab and a pipe «в стяжке» are not judged). */
 function pipeZIssue(e, add_) {
   if (!pipeZRoom(e)) return;

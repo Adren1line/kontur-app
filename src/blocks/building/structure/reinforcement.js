@@ -25,6 +25,7 @@ import { esc, log, xGroups } from '../../uikit/index.js';
 import { hexA, pathPoly, seg, w2s } from '../../view2d/index.js';
 import { meshGroup } from '../../view3d/index.js';
 import { SH_T } from '../walls/gkl-sheets.js';
+import { wallFrameMid, wallLining } from '../walls/wall-lining.js';
 import { cavityOf, coreOf, isKnauf, sheetLayers } from '../walls/wall-types.js';
 import { byId, wallFrame, wallInfo } from '../walls/walls.js';
 
@@ -76,6 +77,21 @@ function tubeProps(s) {
   const I = (b * h ** 3 - (b - 2 * t) * (h - 2 * t) ** 3) / 12;
   const Ib = (h * b ** 3 - (h - 2 * t) * (b - 2 * t) ** 3) / 12;
   return { h, b, t, I, W: (2 * I) / h, Ib, Wb: (2 * Ib) / b, kg: (2 * (h + b) - 4 * t) * t * 7.85e-3 };
+}
+/**
+ * The depth of the frame a reinforcement tube of the wall w stands in, mm: the frame band of its lining (wallLining — the tube stands in its
+ * plane, wallFrameMid), else the profile of the framed type (cavityOf); 0 — not a framed wall.
+ * @param {object} w the wall
+ * @returns {number}
+ */
+export function reinfCavity(w) {
+  const Ln = wallLining(w);
+  if (Ln) {
+    const m = wallFrameMid(w);
+    const l = Ln.linings.find(x => Math.abs((x.frame.y0 + x.frame.y1) / 2 - m) < 0.01) || Ln.linings[0];
+    return Math.round((l.frame.y1 - l.frame.y0) * 10) / 10;
+  }
+  return cavityOf(w);
 }
 export function hostPt(e) {
   const w = byId(e.host);
@@ -142,12 +158,13 @@ XT.reinf = {
     const H = hostPt(e);
     if (!H) return [];
     if (e.kind === 'tube') {
-      if (e.orient === 'v') return [[H.p(e.t, 0), H.p(e.t, 0)]];
+      const m = wallFrameMid(H.w);
+      if (e.orient === 'v') return [[H.p(e.t, m), H.p(e.t, m)]];
       if (e.orient === 'c') {
         const f = (e.side * H.w.th) / 2;
-        return [[H.p(e.t, e.fix === 'post' ? 0 : f), H.p(e.t, f + e.side * e.out)]];
+        return [[H.p(e.t, e.fix === 'post' ? m : f), H.p(e.t, f + e.side * e.out)]];
       }
-      return [[H.p(e.t0, 0), H.p(e.t1, 0)]];
+      return [[H.p(e.t0, m), H.p(e.t1, m)]];
     }
     const d = e.side * (H.w.th / 2 - SH_T * Math.max(1, sheetLayers(H.w, e.side)) - (e.th || 18) / 2);
     return [[H.p(e.t0, d), H.p(e.t1, d)]];
@@ -232,10 +249,10 @@ XT.reinf = {
           ctx.fill();
         }
       };
-      if (e.orient === 'v') sq(H.p(e.t, 0));
+      if (e.orient === 'v') sq(H.p(e.t, wallFrameMid(H.w)));
       else if (e.orient === 'c') {
         const [a, b] = XT.reinf.segs(e)[0];
-        if (e.fix === 'post') sq(H.p(e.t, 0));
+        if (e.fix === 'post') sq(H.p(e.t, wallFrameMid(H.w)));
         ctx.lineWidth = Math.max(2.5, ts.b * view.k);
         ctx.lineCap = 'butt';
         seg(a, b);
@@ -257,7 +274,7 @@ XT.reinf = {
       } else {
         ctx.lineWidth = Math.max(2, ts.h * view.k * 0.4);
         ctx.setLineDash([6, 3]);
-        seg(H.p(e.t0), H.p(e.t1));
+        seg(H.p(e.t0, wallFrameMid(H.w)), H.p(e.t1, wallFrameMid(H.w)));
         ctx.setLineDash([]);
       }
     } else {
@@ -281,7 +298,9 @@ XT.reinf = {
   },
   k3: e => {
     const w = byId(e.host);
-    return w ? [w.a, w.b, w.th, w.z, profileReady(profileId()), profileReady(angleId()), teceJoints(e)] : 0;
+    return w
+      ? [w.a, w.b, w.th, w.z, wallFrameMid(w), profileReady(profileId()), profileReady(angleId()), teceJoints(e)]
+      : 0;
   },
   build3(e) {
     const H = hostPt(e);
@@ -294,22 +313,23 @@ XT.reinf = {
       const tcol = isTece(e.size) ? '#b9c0c7' : '#5e6670';
       const tece = isTece(e.size),
         pid = profileId(),
-        J = teceJoints(e);
+        J = teceJoints(e),
+        fm = wallFrameMid(H.w); // the plane of the frame (a lining with a gap: off the axis)
       if (e.orient === 'v') {
         if (
           !(
             tece &&
-            profileExtrude(mb, pid, (s, x, y) => [e.t + x, y, Math.min(e.z0, e.z1) + s], 0, Math.abs(e.z1 - e.z0))
+            profileExtrude(mb, pid, (s, x, y) => [e.t + x, fm + y, Math.min(e.z0, e.z1) + s], 0, Math.abs(e.z1 - e.z0))
           )
         ) {
           mb.tag((tece ? 'Профиль ' : 'Труба профильная ') + nm);
-          mb.box(e.t - ts.b / 2, -ts.h / 2, e.z0, e.t + ts.b / 2, ts.h / 2, e.z1, tcol);
+          mb.box(e.t - ts.b / 2, fm - ts.h / 2, e.z0, e.t + ts.b / 2, fm + ts.h / 2, e.z1, tcol);
         }
       } else if (e.orient === 'c') {
         const f = (e.side * H.w.th) / 2,
-          y0 = e.fix === 'post' ? 0 : f,
+          y0 = e.fix === 'post' ? fm : f,
           y1 = f + e.side * e.out;
-        const yA = e.fix === 'post' && tece ? e.side * (ts.h / 2) : y0; // a console on a post starts at the face of the post
+        const yA = e.fix === 'post' && tece ? fm + e.side * (ts.h / 2) : y0; // a console on a post starts at the face of the post
         if (
           !(
             tece &&
@@ -323,16 +343,22 @@ XT.reinf = {
           if (
             !(
               tece &&
-              profileExtrude(mb, pid, (s, x, y) => [e.t + x, y, Math.min(e.z0, e.z1) + s], 0, Math.abs(e.z1 - e.z0))
+              profileExtrude(
+                mb,
+                pid,
+                (s, x, y) => [e.t + x, fm + y, Math.min(e.z0, e.z1) + s],
+                0,
+                Math.abs(e.z1 - e.z0)
+              )
             )
           ) {
             mb.tag('Стойка в стене ' + nm);
             mb.box(
               e.t - ts.b / 2,
-              -ts.h / 2,
+              fm - ts.h / 2,
               Math.min(e.z0, e.z1),
               e.t + ts.b / 2,
-              ts.h / 2,
+              fm + ts.h / 2,
               Math.max(e.z0, e.z1),
               tcol
             );
@@ -366,20 +392,20 @@ XT.reinf = {
         }
       } else {
         const ta = Math.min(J.t0, J.t1);
-        if (!(tece && profileExtrude(mb, pid, (s, x, y) => [ta + s, x, e.z + y], 0, Math.abs(J.t1 - J.t0)))) {
+        if (!(tece && profileExtrude(mb, pid, (s, x, y) => [ta + s, fm + x, e.z + y], 0, Math.abs(J.t1 - J.t0)))) {
           mb.tag((tece ? 'Профиль ' : 'Труба профильная ') + nm);
           mb.box(
             Math.min(e.t0, e.t1),
-            -ts.h / 2,
+            fm - ts.h / 2,
             e.z - ts.b / 2,
             Math.max(e.t0, e.t1),
-            ts.h / 2,
+            fm + ts.h / 2,
             e.z + ts.b / 2,
             '#5e6670'
           );
         }
       }
-      if (tece) for (const a of J.a) profileAngle(mb, angleId(), a.P, a.ey, a.ez);
+      if (tece) for (const a of J.a) profileAngle(mb, angleId(), [a.P[0], a.P[1] + fm, a.P[2]], a.ey, a.ez);
     } else {
       const lyr = Math.max(1, sheetLayers(H.w, e.side));
       const y1 = e.side * (H.w.th / 2 - SH_T * lyr),
@@ -405,7 +431,7 @@ XT.reinf = {
       : `Усиление: ${PANEL_M[e.kind].n} ${e.th} мм`,
   panel(e) {
     const H = hostPt(e);
-    const cav = H ? cavityOf(H.w) : 0;
+    const cav = H ? reinfCavity(H.w) : 0;
     const ts = tubeSec(e.size);
     const C_ = isCons(e);
     const G = [

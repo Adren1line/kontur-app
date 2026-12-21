@@ -9,7 +9,7 @@ import { inPoly } from '../../core/geom.js';
 import { changed } from '../../core/history.js';
 import { xInit } from '../../core/model-api.js';
 import { query } from '../../core/query.js';
-import { lvCur, lvNeighbour, rlinkLevels, wallInfo } from '../building/index.js';
+import { lvCur, lvNeighbour, rlinkLevels, wallInfo, wallLiningPolys } from '../building/index.js';
 
 /* ---- settings: S.x.clamps = { on, gap, maxRod, floorTol, stock, rod } ---- */
 /** Defaults of the settings of the clamps (the document keeps only what differs). */
@@ -83,17 +83,30 @@ function slabUnderside(x, y) {
   if (up) return rlinkLevels(lv, up).slabBot;
   return (lv.h || (S.ceil || 2700) + 300) + (lv.top ?? -80) - (lv.slab || 200);
 }
-/** The plan outlines of all walls of the current level (the faces a clamp may be fixed to). */
+/**
+ * The plan outlines of all walls of the current level (the faces a clamp may be fixed to). A wall with a lining (wallLiningPolys: a frame
+ * standing off its base with a free gap — Knauf С625 / С623, a build-up) is split into its base and its linings; its free gaps are kept
+ * apart: a pipe there is not «in the wall», it is fixed to the base. { polys: [poly] (all bodies), lined: [{ gaps: [poly], linings: [poly] }] }.
+ */
 const wallPolys = () => {
-  const out = [];
+  const polys = [],
+    lined = [];
   for (const w of query('wall')) {
     const I = wallInfo(w);
-    if (I && I.poly && I.poly.length > 2) out.push(I.poly);
+    if (!I || !I.poly || I.poly.length < 3) continue;
+    const LP = wallLiningPolys(w);
+    if (!LP) {
+      polys.push(I.poly);
+      continue;
+    }
+    for (const p of LP.solid) polys.push(p);
+    for (const l of LP.linings) polys.push(l.poly);
+    lined.push({ gaps: LP.gaps, linings: LP.linings.map(l => l.poly) });
   }
-  return out;
+  return { polys, lined };
 };
 let WMEMO = null;
-/** The polygons of the walls of the open level (memo by the version of the document). */
+/** The outlines of the walls of the open level (wallPolys; memo by the version of the document). */
 function walls() {
   const k = documentState.docVer + '|' + (S.ents && S.ents.length);
   if (!WMEMO || WMEMO.k !== k) WMEMO = { k, v: wallPolys() };
@@ -134,8 +147,11 @@ function nearestWall(x, y, polys) {
     }
   return best;
 }
-/** Is the point in the body of a wall (a pipe in a chase: not clamped). */
-const inWallBody = (x, y) => walls().some(poly => inPoly({ x, y }, poly));
+/**
+ * The linings whose free gap holds the point (x, y): a clamp of a pipe there is not fixed to them — they stand off the base, the clamp goes
+ * to the base behind the gap. [poly].
+ */
+const gapLinings = (x, y) => walls().lined.flatMap(L => (L.gaps.some(g => inPoly({ x, y }, g)) ? L.linings : []));
 
 /** Below this distance from the socket to the surface a clamp is screwed straight on, without a rod, mm. */
 export const DIRECT_MAX = 20;
@@ -152,26 +168,31 @@ export function clampSurface(p, u, d, o) {
     r = d / 2;
   const res = { kind: 'none', dir: [0, 0, 1], t: 0, rod: 0, direct: false, side: Infinity };
   if (mode === 'none') return res;
-  const polys = walls();
+  const W = walls(),
+    polys = W.polys;
   const vertical = Math.abs(u[2]) >= 0.7;
   if (polys.some(poly => inPoly({ x: p[0], y: p[1] }, poly)) && mode === 'auto') return { ...res, kind: 'floor' };
   if (mode === 'auto' && !vertical && p[2] - r <= cfg.floorTol) return { ...res, kind: 'floor' };
+  // a pipe in the free gap of a lining: the lining is not a support (the ring still must clear it), the clamp goes to the base
+  const skip = gapLinings(p[0], p[1]);
+  const fixPolys = skip.length ? polys.filter(q => !skip.includes(q)) : polys;
   /** @type {{kind:string,dir:number[],t:number}[]} */
   const cand = [];
   if (vertical) {
-    const nw = nearestWall(p[0], p[1], polys);
-    if (nw) {
-      cand.push({ kind: 'wall', dir: [nw.v[0], nw.v[1], 0], t: nw.t });
-      res.side = nw.t;
-    }
+    const nw = nearestWall(p[0], p[1], fixPolys);
+    if (nw) cand.push({ kind: 'wall', dir: [nw.v[0], nw.v[1], 0], t: nw.t });
+    const ns = skip.length ? nearestWall(p[0], p[1], polys) : nw;
+    if (ns) res.side = ns.t;
   } else {
     const l = Math.hypot(u[0], u[1]) || 1;
     const n = [-u[1] / l, u[0] / l];
     for (const sg of [1, -1]) {
       const t = wallRayHit(p[0], p[1], n[0] * sg, n[1] * sg, polys);
       if (t < Infinity) {
-        cand.push({ kind: 'wall', dir: [n[0] * sg, n[1] * sg, 0], t });
         res.side = Math.min(res.side, t);
+        // the first face along the ray belongs to a lining of the gap: no support on this side
+        const tf = skip.length ? wallRayHit(p[0], p[1], n[0] * sg, n[1] * sg, fixPolys) : t;
+        if (tf <= t + 0.01) cand.push({ kind: 'wall', dir: [n[0] * sg, n[1] * sg, 0], t });
       }
     }
     const sb = slabUnderside(p[0], p[1]);
@@ -208,7 +229,7 @@ export function clampRay(p, dir) {
   }
   const l = Math.hypot(dir[0], dir[1]);
   if (l < 0.3) return { t: Infinity, kind: 'far' };
-  const t = wallRayHit(p[0], p[1], dir[0] / l, dir[1] / l, walls());
+  const t = wallRayHit(p[0], p[1], dir[0] / l, dir[1] / l, walls().polys);
   return t < Infinity ? { t: t / l, kind: 'wall' } : { t: Infinity, kind: 'far' };
 }
 

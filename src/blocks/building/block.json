@@ -64,6 +64,7 @@
     "src/blocks/building/walls/wall-autojoin.js",
     "src/blocks/building/walls/wall-corners.js",
     "src/blocks/building/walls/wall-current.js",
+    "src/blocks/building/walls/wall-lining.js",
     "src/blocks/building/walls/wall-niches.js",
     "src/blocks/building/walls/wall-passes.js",
     "src/blocks/building/walls/wall-tie.js",

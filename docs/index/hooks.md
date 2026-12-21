@@ -261,17 +261,17 @@
 | 39 | `openings-overlap` |  | src/blocks/building/checks-building.js:108 | building |
 | 40 | `fix-manifold` |  | src/blocks/plumbing/checks-plumbing.js:67 | plumbing |
 | 42 | `pipe` |  | src/blocks/plumbing/checks-plumbing.js:117 | plumbing |
-| 43 | `pipe-z` |  | src/blocks/plumbing/checks-plumbing.js:237 | plumbing |
-| 44 | `fix-migrated` |  | src/blocks/plumbing/checks-plumbing.js:386 | plumbing |
-| 44 | `fix-screed` |  | src/blocks/plumbing/checks-plumbing.js:244 | plumbing |
-| 45 | `fix-drain-tece` |  | src/blocks/plumbing/checks-plumbing.js:460 | plumbing |
-| 46 | `fix-riserk` |  | src/blocks/plumbing/checks-plumbing.js:439 | plumbing |
+| 43 | `pipe-z` |  | src/blocks/plumbing/checks-plumbing.js:317 | plumbing |
+| 44 | `fix-migrated` |  | src/blocks/plumbing/checks-plumbing.js:466 | plumbing |
+| 44 | `fix-screed` |  | src/blocks/plumbing/checks-plumbing.js:324 | plumbing |
+| 45 | `fix-drain-tece` |  | src/blocks/plumbing/checks-plumbing.js:540 | plumbing |
+| 46 | `fix-riserk` |  | src/blocks/plumbing/checks-plumbing.js:519 | plumbing |
 | 46 | `fix-socket` |  | src/blocks/electrical/checks-electrical.js:114 | electrical |
-| 47 | `fix-vtrap` |  | src/blocks/plumbing/checks-plumbing.js:410 | plumbing |
+| 47 | `fix-vtrap` |  | src/blocks/plumbing/checks-plumbing.js:490 | plumbing |
 | 47 | `furn-socket` |  | src/blocks/electrical/checks-electrical.js:129 | electrical |
-| 47 | `sewer-fail` |  | src/blocks/plumbing/checks-plumbing.js:264 | plumbing |
-| 48 | `fix-ports` |  | src/blocks/plumbing/checks-plumbing.js:286 | plumbing |
-| 49 | `fix-wm-access` |  | src/blocks/plumbing/checks-plumbing.js:350 | plumbing |
+| 47 | `sewer-fail` |  | src/blocks/plumbing/checks-plumbing.js:344 | plumbing |
+| 48 | `fix-ports` |  | src/blocks/plumbing/checks-plumbing.js:366 | plumbing |
+| 49 | `fix-wm-access` |  | src/blocks/plumbing/checks-plumbing.js:430 | plumbing |
 | 50 | `wall` |  | src/blocks/building/checks-building.js:149 | building |
 | 52 | `load` |  | src/blocks/building/checks-building.js:256 | building |
 | 54 | `reinf` |  | src/blocks/building/checks-building.js:273 | building |
@@ -282,8 +282,8 @@
 | 64 | `dev-host` |  | src/blocks/electrical/checks-electrical.js:168 | electrical |
 | 66 | `wire-routes` | да | src/blocks/electrical/checks-electrical.js:169 | electrical |
 | 68 | `level-risers` |  | src/blocks/electrical/checks-electrical.js:170 | electrical |
-| 70 | `screeds` |  | src/blocks/plumbing/checks-plumbing.js:456 | plumbing |
-| 72 | `pipe-crossings` |  | src/blocks/plumbing/checks-plumbing.js:457 | plumbing |
+| 70 | `screeds` |  | src/blocks/plumbing/checks-plumbing.js:536 | plumbing |
+| 72 | `pipe-crossings` |  | src/blocks/plumbing/checks-plumbing.js:537 | plumbing |
 | 73 | `leak-sensors` |  | src/blocks/plumbing/leak-sensors.js:537 | plumbing |
 | 74 | `power-supplies` |  | src/blocks/electrical/checks-electrical.js:171 | electrical |
 | 75 | `led-connected` |  | src/blocks/electrical/checks-electrical.js:172 | electrical |
@@ -293,7 +293,7 @@
 | 79 | `assembly` |  | src/blocks/assembly/asm-type.js:566 | assembly |
 | 79 | `sound-ceil` |  | src/blocks/building/sound-checks.js:38 | building |
 | 80 | `hatches` |  | src/blocks/building/checks-building.js:305 | building |
-| 81 | `sound-pipe-wall` |  | src/blocks/plumbing/checks-plumbing.js:488 | plumbing |
+| 81 | `sound-pipe-wall` |  | src/blocks/plumbing/checks-plumbing.js:568 | plumbing |
 | 82 | `slab-passages` |  | src/blocks/building/checks-building.js:306 | building |
 | 83 | `level-links` |  | src/blocks/building/slabs/level-links.js:389 | building |
 | 84 | `ceiling-lights` |  | src/blocks/electrical/checks-electrical.js:174 | electrical |

@@ -147,7 +147,7 @@
 | uikit | 2 | 14 / 33 | ок |
 | view2d | 2 | 6 / 17 | ок |
 | view3d | 2 | 4 / 4 | ок |
-| building | 3a | 20 / 61 | ок |
+| building | 3a | 20 / 63 | ок |
 | electrical | 3b | 2 / 3 | мимо depends, между 3b |
 | finishes | 3b | 2 / 11 | мимо depends, между 3b |
 | shell | 4 | 3 / 7 | мимо depends, выше слоем |
@@ -182,8 +182,8 @@
 | `src/blocks/plumbing/asm-water-mep.js` | 653 | What the water supply gives to the MEP mode besides its parts (asm-water.js): the bend of the PE-Xc pipe (a part 'bend': an arc of the radius R, the angle ang;… |
 | `src/blocks/plumbing/asm-water.js` | 592 | The water supply as systems of the core of an assembly (blocks/assembly): the suppliers of the parts for a manual assembly of the MEP mode, by the pattern of t… |
 | `src/blocks/plumbing/baths.js` | 1243 | Baths: built-in (screen/podium) and freestanding |
-| `src/blocks/plumbing/checks-plumbing.js` | 509 | Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa… |
-| `src/blocks/plumbing/clamp-fix.js` | 305 | Fixing of the sewer pipes: to what surface a clamp is fixed (a wall / the slab over the pipe / nothing), where the nut socket of the clamp looks, the threaded… |
+| `src/blocks/plumbing/checks-plumbing.js` | 589 | Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa… |
+| `src/blocks/plumbing/clamp-fix.js` | 326 | Fixing of the sewer pipes: to what surface a clamp is fixed (a wall / the slab over the pipe / nothing), where the nut socket of the clamp looks, the threaded… |
 | `src/blocks/plumbing/collector-legacy.js` | 66 | Simple water collector (older collector tab, still used by the specification) |
 | `src/blocks/plumbing/crossings.js` | 396 | Pipe × pipe crossings: crossover fittings or bends, 3D humps, plan symbols, checks |
 | `src/blocks/plumbing/drain-tece.js` | 429 | TECE shower drains in the floor drain fixture (FIXK.fdrain): the sets TECEdrainline (channel 700–1500 + the tile base plate II + a siphon + supports), TECEdrai… |
@@ -228,7 +228,7 @@
 | `src/blocks/plumbing/water-gen.js` | 498 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 | `src/blocks/plumbing/water-outlet.js` | 492 | The wall outlet «Вывод воды» (fixture kind `wout`): the place on a wall where the water pipes come out for a washbasin, a sink, a washing machine, a bidet or a… |
 
-Итого: 52 модулей, 32152 строк.
+Итого: 52 модулей, 32253 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -247,7 +247,8 @@
 
 ## Типовые задачи → куда смотреть
 
-- **крепление канализации: к какой поверхности хомут, куда смотрит гнездо, шпилька, габарит хомута, выключатель «Хомуты»** → src/blocks/plumbing/clamp-fix.js (`clampSurface`, `sewClampGap`, `clampRodRows`, `drawClampRod`, `clampToggle`, настройки `S.x.clamps`), выбор хомутов трубы — `pipeClampFix` / `clampChecks` в pipe-network.js, рисование — `sfitDrawClamps` (sewer-fit.js), стояк — `rkLayout` (`clampFx`) в riser-sewer.js; тесты 796, 797
+- **крепление канализации: к какой поверхности хомут, куда смотрит гнездо, шпилька, габарит хомута, выключатель «Хомуты»** → src/blocks/plumbing/clamp-fix.js (`clampSurface`, `sewClampGap`, `clampRodRows`, `drawClampRod`, `clampToggle`, настройки `S.x.clamps`), выбор хомутов трубы — `pipeClampFix` / `clampChecks` в pipe-network.js, рисование — `sfitDrawClamps` (sewer-fit.js), стояк — `rkLayout` (`clampFx`) в riser-sewer.js; тесты 796, 797; труба в зазоре облицовки (С625 / С623, нарост) — не «в стене»: хомут к основе за зазором (`gapLinings`, `wallLiningPolys`), тест 1750
+- **труба заходит в каркас облицовки (стойки и направляющие облицовки с зазором до основы)** → `pipeLiningHits` в checks-plumbing.js (правило «pipe»), полосы слоёв — `wallLining` блока building; тесты 1751, 1753
 - **категория вида сантехприбора** (1 закладная, 2 канализация, 3 чистовая, 4 оборудование) → одна строка `cat: N,` в записи вида `FIXK.<вид>` (рядом с `n:`); вид без `cat` считается чистовым (3); `cat` может быть функцией элемента. Читает `plumbCat(e)`, показ по категориям — `plumbShowSet` (src/blocks/plumbing/plumb-cat.js); разделы спецификации «Сантехника: …» строит `XT.fix.spec` по `PLUMB_CATS[cat].sec`; тесты 600, 601
 - каталог конструктора коллектора по категориям (12 категорий владельца, производитель — метка и фильтр, артикул не в названии) → src/blocks/plumbing/manifold-parts.js (`MP_CATS`, `mpCatOf`, `mpCatalog`), рисует аккордеон `mfeCatalogHTML` (manifold-ed.js); новая деталь получает категорию в `MP_CAT_OF`; тесты 760, 763
 - интерфейс конструктора (вкладки «Конструктор / Схема» `mfModeBar`, одна панель команд, меню «⋮» `mfeMenu`, секции свойств `mfeSec`) → src/blocks/plumbing/manifold-ed.js (`mfeRender`), стили — секция «07 collector constructor» в src/styles/zz-windows-engineering.css; тесты 208, 272, 763

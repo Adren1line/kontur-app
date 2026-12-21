@@ -848,26 +848,27 @@ Modelled GKL bodies: boxes, suspended fireplaces, niches
 | `XT.gbody` | 109 | — |  |
 | `gbodyLoad` | 387 | — |  |
 
-### src/blocks/building/structure/reinforcement.js (1072 строк)
+### src/blocks/building/structure/reinforcement.js (1098 строк)
 
 Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a simple verdict
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `isTece` | 48 | — |  |
-| `tubeName` | 50 | — | Display name of a tube size |
-| `PANEL_M` | 55 | э | (commands 1) |
-| `tubeSec` | 61 | в | Section of a tube size: { h, b, t } in mm (TECEprofil — from the model 9000000) |
-| `tubeProps` | 70 | — |  |
-| `hostPt` | 80 | в |  |
-| `isCons` | 92 | в |  |
-| `teceJoints` | 99 | — | Joints of a TECEprofil tube with the other TECEprofil tubes of the same wall: { a: connecting angles [{ P, ey, ez }] in the wall frame (t,… |
-| `topMass` | 131 | — |  |
-| `XT.reinf` | 136 | — |  |
-| `consTop` | 697 | — |  |
-| `DYNK` | 713 | э | (commands 1) |
-| `loadCheck` | 734 | э | (commands 1) |
-| `XT.load` | 933 | — |  |
+| `isTece` | 49 | — |  |
+| `tubeName` | 51 | — | Display name of a tube size |
+| `PANEL_M` | 56 | э | (commands 1) |
+| `tubeSec` | 62 | в | Section of a tube size: { h, b, t } in mm (TECEprofil — from the model 9000000) |
+| `tubeProps` | 71 | — |  |
+| `reinfCavity` | 87 | в | The depth of the frame a reinforcement tube of the wall w stands in, mm: the frame band of its lining (wallLining — the tube stands in its… |
+| `hostPt` | 96 | в |  |
+| `isCons` | 108 | в |  |
+| `teceJoints` | 115 | — | Joints of a TECEprofil tube with the other TECEprofil tubes of the same wall: { a: connecting angles [{ P, ey, ez }] in the wall frame (t,… |
+| `topMass` | 147 | — |  |
+| `XT.reinf` | 152 | — |  |
+| `consTop` | 723 | — |  |
+| `DYNK` | 739 | э | (commands 1) |
+| `loadCheck` | 760 | э | (commands 1) |
+| `XT.load` | 959 | — |  |
 
 ### src/blocks/building/structure/revision-hatches.js (896 строк)
 
@@ -1119,6 +1120,18 @@ The wall type new walls are drawn with: it follows the last type chosen anywhere
 | `lastWt` | 28 | — | The remembered type, if this project has it |
 | `wtQuickMenu` | 42 | э | Quick list of wall types at a screen point (the [Тип] option of the wall command, «Другой тип…» of its bar) (commands 1) |
 | `uiHooks.lastWt` | 64 | — | → lastWt |
+
+### src/blocks/building/walls/wall-lining.js (141 строк)
+
+Linings (облицовки) of a wall: a frame with boards that stands off its base (a masonry / concrete layer of the same wall, or the face of the wall next to the b…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `isGapLayer` | 16 | — | Is a layer a free gap of a lining: air, no frame, some thickness |
+| `wallLining` | 26 | э | The linings of the wall w: null when the type has none; else { gaps: [{ y0, y1 }], linings: [{ y0, y1, frame: { y0, y1 }, gap }] } — offset… (plumbing 1) |
+| `wallFrameMid` | 72 | в | The offset across the wall of the middle of the frame of its lining (the plane where a reinforcement of the frame stands), mm; 0 when the w… |
+| `wallBandPoly` | 86 | — | The plan outline of the band of the wall w between the offsets y0 < y1 across it (the outline of the wall cut by two lines parallel to its… |
+| `wallLiningPolys` | 115 | э | The plan outlines of a wall with a lining for the clamps and the clashes: { gaps: [poly] (the free gaps), linings: [{ poly, frame }] (board… (plumbing 1) |
 
 ### src/blocks/building/walls/wall-niches.js (549 строк)
 

@@ -201,7 +201,7 @@ Baths: built-in (screen/podium) and freestanding
 | `bathFinFields` | 1148 | — | Properties of the finish of a screen / podium: material, colour, tile format, joint, layout, mitre |
 | `bathMigrate` | 1211 | — |  |
 
-### src/blocks/plumbing/checks-plumbing.js (509 строк)
+### src/blocks/plumbing/checks-plumbing.js (589 строк)
 
 Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa…
 
@@ -210,21 +210,22 @@ Checks of the plumbing block (docs/validation.js runs them): a socket close to a
 | `checkRule('dev-socket-bath')` | 40 | — | the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) |
 | `checkRule('fix-manifold')` | 67 | — | порядок 40 |
 | `checkRule('pipe')` | 117 | — | порядок 42 |
-| `pipeZIssue` | 212 | — | A pipe whose axis (with the insulation) goes into the slab over it or under it (a riser through the slab and a pipe «в стяжке» are not judg… |
-| `checkRule('pipe-z')` | 237 | — | порядок 43 |
-| `checkRule('fix-screed')` | 244 | — | порядок 44 |
-| `checkRule('sewer-fail')` | 264 | — | порядок 47 |
-| `checkRule('fix-ports')` | 286 | — | порядок 48 |
-| `checkRule('fix-wm-access')` | 350 | — | Access to the water and drain points of a washer / dryer / drying cabinet (order 49): a point behind the body (its width + 30 mm and up to… |
-| `checkRule('fix-migrated')` | 386 | — | A TECE module that left the catalog (order 44): the project had an installation or a module that the program drew itself (no model of the m… |
-| `checkRule('fix-vtrap')` | 410 | — | The sleeve of a built-in trap Viega (order 47): its length is 20–60 mm, so the finish in front of the structural face of the host wall must… |
-| `checkRule('fix-riserk')` | 439 | — | The sewer riser of POLO-KAL NG (order 46): the fittings that do not fit under one another at the given heights are moved down by the layout… |
-| `checkRule('screeds')` | 456 | — | порядок 70 |
-| `checkRule('pipe-crossings')` | 457 | — | порядок 72 |
-| `checkRule('fix-drain-tece')` | 460 | — | a TECE shower drain: the travel of its supports and the slope of the floor to it (TG 2020 of TECEdrainline 2-28 / 2-9, TECEdrainprofile 1-2… |
-| `checkRule('sound-pipe-wall')` | 488 | — | a pipe through a soundproofed wall (soundproofing systems of the building block): the node with a sleeve and a sealed gap |
+| `pipeLiningHits` | 220 | — | A pipe that goes into the frame of a lining (wallLining: С625 / С623, a build-up — the frame stands off its base with a free gap): the body… |
+| `pipeZIssue` | 292 | — | A pipe whose axis (with the insulation) goes into the slab over it or under it (a riser through the slab and a pipe «в стяжке» are not judg… |
+| `checkRule('pipe-z')` | 317 | — | порядок 43 |
+| `checkRule('fix-screed')` | 324 | — | порядок 44 |
+| `checkRule('sewer-fail')` | 344 | — | порядок 47 |
+| `checkRule('fix-ports')` | 366 | — | порядок 48 |
+| `checkRule('fix-wm-access')` | 430 | — | Access to the water and drain points of a washer / dryer / drying cabinet (order 49): a point behind the body (its width + 30 mm and up to… |
+| `checkRule('fix-migrated')` | 466 | — | A TECE module that left the catalog (order 44): the project had an installation or a module that the program drew itself (no model of the m… |
+| `checkRule('fix-vtrap')` | 490 | — | The sleeve of a built-in trap Viega (order 47): its length is 20–60 mm, so the finish in front of the structural face of the host wall must… |
+| `checkRule('fix-riserk')` | 519 | — | The sewer riser of POLO-KAL NG (order 46): the fittings that do not fit under one another at the given heights are moved down by the layout… |
+| `checkRule('screeds')` | 536 | — | порядок 70 |
+| `checkRule('pipe-crossings')` | 537 | — | порядок 72 |
+| `checkRule('fix-drain-tece')` | 540 | — | a TECE shower drain: the travel of its supports and the slope of the floor to it (TG 2020 of TECEdrainline 2-28 / 2-9, TECEdrainprofile 1-2… |
+| `checkRule('sound-pipe-wall')` | 568 | — | a pipe through a soundproofed wall (soundproofing systems of the building block): the node with a sleeve and a sealed gap |
 
-### src/blocks/plumbing/clamp-fix.js (305 строк)
+### src/blocks/plumbing/clamp-fix.js (326 строк)
 
 Fixing of the sewer pipes: to what surface a clamp is fixed (a wall / the slab over the pipe / nothing), where the nut socket of the clamp looks, the threaded…
 
@@ -238,18 +239,18 @@ Fixing of the sewer pipes: to what surface a clamp is fixed (a wall / the slab o
 | `sewClampGap` | 65 | в | The least distance from the axis of a pipe Ø d to the surface (a wall, the slab) at which the clamp with its nut socket does not go into th… |
 | `clampRingGap` | 69 | в | The least distance from the axis to a wall beside the pipe at which the ring of the clamp (the socket is turned away) does not touch the wa… |
 | `slabUnderside` | 76 | — | The underside of the slab over the current level in its coordinates (the floor of the level is 0), mm: the slab of the upper level, or by t… |
-| `wallPolys` | 87 | — | The plan outlines of all walls of the current level (the faces a clamp may be fixed to) |
-| `walls` | 97 | — | The polygons of the walls of the open level (memo by the version of the document) |
-| `wallRayHit` | 103 | — | Distance along the ray from (x, y) in the direction (dx, dy) (a unit vector) to the first edge of the polygons, or Infinity |
-| `nearestWall` | 120 | — | Distance to the nearest wall in the plan and the unit direction to it: { t, v: [dx, dy] } or null |
-| `inWallBody` | 138 | — | Is the point in the body of a wall (a pipe in a chase: not clamped) |
-| `DIRECT_MAX` | 141 | в | Below this distance from the socket to the surface a clamp is screwed straight on, without a rod, mm |
-| `clampSurface` | 148 | в | The fixing of one clamp: the point p = [x, y, z] of the axis, the unit direction u of the pipe, d the diameter, o: top (the end of the sock… |
-| `clampRay` | 204 | в | The distance from the point p = [x, y, z] of the level along the unit direction dir to the surface a clamp set by hand is fixed to: the fir… |
-| `rodLen` | 219 | в | The length of the rod for a distance socket → surface, mm (up to 10 mm) |
-| `rodStocks` | 223 | — | Cutting of rods of the given lengths from stock rods of the length stock (first fit, longest first): the number of stock rods |
-| `drawClampRod` | 244 | в | Draws what joins a clamp to the surface (item of pipeClampFix: dir — to the surface, t — the axis → surface, direct): the threaded rod (M8… |
-| `clampRodRows` | 274 | в | The specification rows of the rods of the clamps of items fx (pipeClampFix): rods cut from stock rods (the rows «Шпилька резьбовая M8, оцин… |
+| `wallPolys` | 91 | — | The plan outlines of all walls of the current level (the faces a clamp may be fixed to) |
+| `walls` | 110 | — | The outlines of the walls of the open level (wallPolys; memo by the version of the document) |
+| `wallRayHit` | 116 | — | Distance along the ray from (x, y) in the direction (dx, dy) (a unit vector) to the first edge of the polygons, or Infinity |
+| `nearestWall` | 133 | — | Distance to the nearest wall in the plan and the unit direction to it: { t, v: [dx, dy] } or null |
+| `gapLinings` | 154 | — | The linings whose free gap holds the point (x, y): a clamp of a pipe there is not fixed to them — they stand off the base, the clamp goes t… |
+| `DIRECT_MAX` | 157 | в | Below this distance from the socket to the surface a clamp is screwed straight on, without a rod, mm |
+| `clampSurface` | 164 | в | The fixing of one clamp: the point p = [x, y, z] of the axis, the unit direction u of the pipe, d the diameter, o: top (the end of the sock… |
+| `clampRay` | 225 | в | The distance from the point p = [x, y, z] of the level along the unit direction dir to the surface a clamp set by hand is fixed to: the fir… |
+| `rodLen` | 240 | в | The length of the rod for a distance socket → surface, mm (up to 10 mm) |
+| `rodStocks` | 244 | — | Cutting of rods of the given lengths from stock rods of the length stock (first fit, longest first): the number of stock rods |
+| `drawClampRod` | 265 | в | Draws what joins a clamp to the surface (item of pipeClampFix: dir — to the surface, t — the axis → surface, direct): the threaded rod (M8… |
+| `clampRodRows` | 295 | в | The specification rows of the rods of the clamps of items fx (pipeClampFix): rods cut from stock rods (the rows «Шпилька резьбовая M8, оцин… |
 
 ### src/blocks/plumbing/collector-legacy.js (66 строк)
 

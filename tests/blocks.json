@@ -3016,5 +3016,22 @@
   "1734-ph1-panel-3pn-browser.test.js": [
     "electrical",
     "views"
+  ],
+  "1750-fx1-lining-clamps.test.js": [
+    "plumbing",
+    "building"
+  ],
+  "1751-fx1-lining-frame-pipe.test.js": [
+    "plumbing",
+    "building",
+    "checks"
+  ],
+  "1752-fx1-lining-reinf.test.js": [
+    "building"
+  ],
+  "1753-fx1-lining-browser.test.js": [
+    "plumbing",
+    "building",
+    "view3d"
   ]
 }

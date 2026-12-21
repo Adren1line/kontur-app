@@ -17,11 +17,11 @@ import { openingChecks } from './openings/openings.js';
 import { slabPassIssues } from './slabs/slab-openings.js';
 import { stairChecks } from './stairs/stairs.js';
 import { gbodyCalc } from './structure/gkl-bodies.js';
-import { hostPt, isCons, loadCheck, tubeSec } from './structure/reinforcement.js';
+import { hostPt, isCons, loadCheck, reinfCavity, tubeSec } from './structure/reinforcement.js';
 import { hatchIssues } from './structure/revision-hatches.js';
 import { structClashIssues } from './structure/struct-clash.js';
 import { ARC_BUILDUP_NO, LEVEL_PLASTER, levelPlaster } from './walls/wall-taper.js';
-import { BUILDUP_FREE_GAP, buildupOf, cavityOf, computeType, isFramedType, isRC, typeOf } from './walls/wall-types.js';
+import { BUILDUP_FREE_GAP, buildupOf, computeType, isFramedType, isRC, typeOf } from './walls/wall-types.js';
 import { RFK, byId, gklWall, opInfo, wallNiches } from './walls/walls.js';
 
 /** Names of the opening types for the messages. */
@@ -278,7 +278,7 @@ checkRule('reinf', {
   each(e, { add: add_ }) {
     const H = hostPt(e);
     if (H && e.kind === 'tube' && !(isCons(e) && e.fix === 'anchor')) {
-      const cav = cavityOf(H.w);
+      const cav = reinfCavity(H.w);
       if (cav && tubeSec(e.size).h > cav)
         add_(e, 'bad', `Труба ${e.size.replace(/x/g, '×')} глубже каркаса (${cav} мм).`, XT.reinf.segs(e)[0][0]);
     }

@@ -43,7 +43,7 @@
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `wall` | shell 19, electrical 14, plumbing 13, finishes 10, furniture 10, views 9, view2d 5, view3d 5, hvac 4, commands 3, drafting 3, network 3, agent 2, io 2, heating 1 |
+| `wall` | shell 19, electrical 14, plumbing 14, finishes 10, furniture 10, views 9, view2d 5, view3d 5, hvac 4, commands 3, drafting 3, network 3, agent 2, io 2, heating 1 |
 | `door` | drafting 9, shell 8, finishes 7, commands 6, io 5, view3d 3, hvac 2, view2d 2, agent 1, furniture 1, heating 1, model 1, network 1, views 1 |
 | `window` | drafting 9, commands 6, shell 6, heating 4, hvac 4, io 3, view2d 3, agent 2, view3d 2, finishes 1, model 1, network 1, views 1 |
 | `opening` | hvac 3, io 2, agent 1, finishes 1, network 1 |
@@ -66,7 +66,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (266 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (166 из 432) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (268 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (168 из 436) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -273,6 +273,8 @@
 | `wallFaceRounds` | `src/blocks/building/walls/wall-corners.js` | finishes (1) |
 | `setCurWt` | `src/blocks/building/walls/wall-current.js` | shell (3), commands (1) |
 | `wtQuickMenu` | `src/blocks/building/walls/wall-current.js` | commands (1) |
+| `wallLining` | `src/blocks/building/walls/wall-lining.js` | plumbing (1) |
+| `wallLiningPolys` | `src/blocks/building/walls/wall-lining.js` | plumbing (1) |
 | `passOutline` | `src/blocks/building/walls/wall-passes.js` | hvac (1) |
 | `passPlanPoly` | `src/blocks/building/walls/wall-passes.js` | hvac (1) |
 | `passRing` | `src/blocks/building/walls/wall-passes.js` | hvac (1) |
@@ -343,7 +345,7 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 46 / 325 | ок |
+| geometry | 0 | 47 / 327 | ок |
 | kernel | 0 | 25 / 62 | ок |
 | model | 1 | 43 / 211 | ок |
 | catalog | 2 | 6 / 9 | мимо depends |
@@ -421,7 +423,7 @@
 | `src/blocks/building/spec-building.js` | 545 | Specification sections of the building block: the walls (types, GKL / Knauf layout, masonry, finishes, rounded corners), the openings (door and window buckets,… |
 | `src/blocks/building/stairs/stairs.js` | 1950 | Stairs: geometry, solids, treads/finishes, railings on stairs, plan, checks, walls under stairs |
 | `src/blocks/building/structure/gkl-bodies.js` | 436 | Modelled GKL bodies: boxes, suspended fireplaces, niches |
-| `src/blocks/building/structure/reinforcement.js` | 1072 | Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a simple verdict |
+| `src/blocks/building/structure/reinforcement.js` | 1098 | Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a simple verdict |
 | `src/blocks/building/structure/revision-hatches.js` | 896 | Revision (access) hatches: frames, reach of hatches, which elements need access, hatch views and specification |
 | `src/blocks/building/structure/solid-body.js` | 828 | Universal solid bodies («Тело»): boxes, podiums, niches, fireplaces, columns casings, furniture-like built-ins |
 | `src/blocks/building/structure/steel-profiles.js` | 269 | Catalogue of rolled and welded steel sections for columns and beams, timber and masonry presets, and section geometry |
@@ -435,6 +437,7 @@
 | `src/blocks/building/walls/wall-autojoin.js` | 147 | Walls join (L mitre / butt, T, X) only where their axis ends meet exactly |
 | `src/blocks/building/walls/wall-corners.js` | 346 | Rounded wall corners |
 | `src/blocks/building/walls/wall-current.js` | 70 | The wall type new walls are drawn with: it follows the last type chosen anywhere — in the wall command, in its right-click menu, in the properties of a wall, i… |
+| `src/blocks/building/walls/wall-lining.js` | 141 | Linings (облицовки) of a wall: a frame with boards that stands off its base (a masonry / concrete layer of the same wall, or the face of the wall next to the b… |
 | `src/blocks/building/walls/wall-niches.js` | 549 | Niches in walls and partitions («Ниша», НИША): a recess pushed into a wall side — like push/pull of the converter: the outline on the face (two points along th… |
 | `src/blocks/building/walls/wall-passes.js` | 683 | Holes that engineering routes make in the walls they pass (a duct, a pipe) |
 | `src/blocks/building/walls/wall-tie.js` | 89 | How a wall meets the slabs |
@@ -443,7 +446,7 @@
 | `src/blocks/building/walls/walls.js` | 2137 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 56 модулей, 31455 строк.
+Итого: 57 модулей, 31622 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -461,6 +464,7 @@
 
 ## Типовые задачи → куда смотреть
 
+- облицовка на каркасе с зазором до основы (С625, С623, нарост): где по толщине стены зазор и каркас, контуры в плане, плоскость каркаса для усиления → src/blocks/building/walls/wall-lining.js (`wallLining`, `wallFrameMid`, `wallBandPoly`, `wallLiningPolys`); усиление в плоскости каркаса и глубина каркаса — `XT.reinf.segs` / `build3`, `reinfCavity` (structure/reinforcement.js); тесты 1750–1753
 - отверстие в плите: формы (круглое, прямоугольное, свободный контур `pts` + `b`), рисование и правка контура, кто его читает, площадь плиты за вычетом отверстий → src/blocks/building/slabs/slab-openings.js (`sholePoly`, `sholeArea`, `sholeCen`, `sholeBad`, `sholeNear`, `sholeFits`, `mkSHole`, `sholeFreeIssues`), src/blocks/building/slabs/railings.js (`slabOpenings`, `slabHoles`, `slabArea`); правка вершин и дуг — src/blocks/drafting/vertex-edit.js (хук `arcEdges`)
 - связь стояков соседних этажей (общий механизм для вентиляции и канализации: записи `S.x.rl`, поставщики стояков `rlinkProvider`, планировщик пути перехода `rlinkPlan`, проходка `rlinkPierce`, метки на плане, `lvPush`/`lvErase` для элементов любого этажа) → src/blocks/building/slabs/level-links; системная часть (вентиляция) — src/blocks/hvac/vent-links
 - состав стены, слои, стыки, отверстия → src/blocks/building/walls/walls.js, src/blocks/building/walls/wall-types.js, src/blocks/building/build-catalog.js
