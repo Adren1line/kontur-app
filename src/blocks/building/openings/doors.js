@@ -10,7 +10,7 @@ import { add, mul } from '../../../core/geom.js';
 import { getProf } from '../walls/profiles.js';
 import { computeType, typeOf } from '../walls/wall-types.js';
 import { coreRangeT, opInfo } from '../walls/walls.js';
-import { frameForHinges } from './hinge-mill.js';
+import { frameForHinges, hingeClear } from './hinge-mill.js';
 
 /* door configurator */
 export const HINGE_T = {
@@ -203,7 +203,9 @@ export function doorModel(e) {
       Wn = cp.an.W || [0, 0];
     casB = { prof: cp, pts: cp.pts.map(p => [p[0] - Wn[0] + bx, -T - (p[1] - Wn[1])]) };
   }
-  const span = W - 2 * Lx,
+  // concealed hinges: the leaf stands further from the jamb on their side (each leaf of a double door from its own jamb)
+  const hc = hingeClear(c, frPts, Lx);
+  const span = W - 2 * Lx - hc * (c.leaf.count === 2 ? 2 : 1),
     th = c.leaf.th,
     hS0 = !e.hand;
   const zb = c.leaf.gapFloor,
@@ -217,13 +219,14 @@ export function doorModel(e) {
     const wa = span * c.leaf.split - 1.5,
       wb = span - wa - 3;
     if (hS0) {
-      leaves.push({ sa: Lx, sb: Lx + wa, hs: Lx, dir: 1, act: true });
-      leaves.push({ sa: W - Lx - wb, sb: W - Lx, hs: W - Lx, dir: -1, act: false });
+      leaves.push({ sa: Lx + hc, sb: Lx + hc + wa, hs: Lx + hc, dir: 1, act: true });
+      leaves.push({ sa: W - Lx - hc - wb, sb: W - Lx - hc, hs: W - Lx - hc, dir: -1, act: false });
     } else {
-      leaves.push({ sa: W - Lx - wa, sb: W - Lx, hs: W - Lx, dir: -1, act: true });
-      leaves.push({ sa: Lx, sb: Lx + wb, hs: Lx, dir: 1, act: false });
+      leaves.push({ sa: W - Lx - hc - wa, sb: W - Lx - hc, hs: W - Lx - hc, dir: -1, act: true });
+      leaves.push({ sa: Lx + hc, sb: Lx + hc + wb, hs: Lx + hc, dir: 1, act: false });
     }
-  } else leaves.push({ sa: Lx, sb: W - Lx, hs: hS0 ? Lx : W - Lx, dir: hS0 ? 1 : -1, act: true });
+  } else if (hS0) leaves.push({ sa: Lx + hc, sb: W - Lx, hs: Lx + hc, dir: 1, act: true });
+  else leaves.push({ sa: Lx, sb: W - Lx - hc, hs: W - Lx - hc, dir: -1, act: true });
   leaves.forEach(l => {
     l.w = l.sb - l.sa;
     l.dlo = dlo;
@@ -287,8 +290,9 @@ function frameRebate(frPts, Lx, Ly) {
  */
 function leafStep(l, rb, m) {
   const lip = Math.max(2, rb.depth - ENTRY_GAP.seal);
-  const atA = Math.abs(l.sa - m.Lx) < 0.5,
-    atB = Math.abs(l.sb - (m.W - m.Lx)) < 0.5;
+  // at the jamb: the usual edge of the leaf or the edge moved by the gap of concealed hinges (hingeClear)
+  const atA = l.sa - m.Lx < 5,
+    atB = m.W - m.Lx - l.sb < 5;
   let ba = atA ? rb.x + ENTRY_GAP.body : l.sa,
     bb = atB ? m.W - rb.x - ENTRY_GAP.body : l.sb;
   const dFar = m.Dm(m.Ly - m.th),
@@ -352,8 +356,8 @@ export function leafFree(l) {
   return { s: l.dir > 0 ? st.bb : st.ba, mid: (dF + st.d1) / 2 };
 }
 /**
- * A point (s, d) of a leaf turned by its angle a° round the hinge edge; in 3D a leaf on concealed hinges of links also goes by the
- * shift of their four-bar (`l.hw.shiftAt(a)`, door-models.js doorHwPlan) — every part of the leaf, its hardware and its closer alike.
+ * A point (s, d) of a leaf turned by its angle a° round the hinge edge; in 3D a leaf on concealed hinges also goes by the
+ * shift of their scissor (`l.hw.shiftAt(a)`, door-models.js doorHwPlan) — every part of the leaf, its hardware and its closer alike.
  */
 export function leafRot(l, s, d, a) {
   const r = a * l.dir * D2R,
@@ -370,7 +374,7 @@ export const leafSize = e => {
 export function setLeafSize(e, lw, lh) {
   const M = doorModel(e);
   if (!M) return;
-  if (lw > 0) e.w = Math.round(lw + 2 * M.Lx);
+  if (lw > 0) e.w = Math.round(lw + e.w - M.span);
   if (lh > 0) e.h = Math.round(lh + M.zb + M.Lx);
 }
 

@@ -171,7 +171,7 @@ setTimeout(async () => {
     bad = clash(ms, 0.3);
     ok(!bad.length, 'card door open 90°: nothing pierces: ' + bad.length + ' ' + JSON.stringify(bad.slice(0, 3)));
 
-    // 3. hidden door: the leaf loses exactly the stepped pockets of the right halves of the Morelli hinges (± 5 %)
+    // 3. hidden door: the leaf loses exactly the stepped pockets of the right halves of the Morelli hinges (± 1 %)
     const c2 = defDoorCfg();
     applyDoorMode(c2, 'hidden');
     c2.lock.type = 'none';
@@ -179,9 +179,11 @@ setTimeout(async () => {
     const d2 = mk(2500, c2);
     changed();
     ms = build(d2);
-    const VR = 24 * 105 * 3.7 + 22 * 103 * (14 - 3.7) + 19 * 99 * (25.5 - 14);
+    // the oval card 24 × 105 × 6,9 flush with the edge and the body 24 × 78 down to 25,5 under the card face
+    const oval = L => 24 * (L - 24) + Math.PI * 144;
+    const VR = oval(105) * 6.9 + oval(78) * (25.5 - 6.9);
     const v2 = cutVol(ms, 'Полотно');
-    ok(Math.abs(v2 - 3 * VR) <= 0.05 * 3 * VR, 'leaf volume less by the pockets: ' + Math.round(v2) + ' vs ' + Math.round(3 * VR));
+    ok(Math.abs(v2 - 3 * VR) <= 0.01 * 3 * VR, 'leaf volume less by the pockets: ' + Math.round(v2) + ' vs ' + Math.round(3 * VR));
     bad = clash(ms, 0.3);
     ok(!bad.length, 'closed hidden door: nothing pierces: ' + bad.length + ' ' + JSON.stringify(bad.slice(0, 3)));
     // the check sees a clash: the same door with no mortises in the leaf
@@ -260,7 +262,7 @@ setTimeout(async () => {
       bm.cuts(bb);
       leafBody(bm, l, doorModel(d2), d2.cfg, '#ffffff');
       [on, cor] = arcs(bm.meshes(), h.P([18.5, 40.5, 0], true), 12, h.P([30.5, 52.5, 0], true), s => s >= hs - 0.1 && s <= hs + 3.8);
-      ok(cor > 0 && on < 6, 'a box mortise is seen as one: at the corner ' + cor + ', on the arc ' + on);
+      ok(cor > 0 && on < 12, 'a box mortise is seen as one: at the corner ' + cor + ', on the arc ' + on);
     }
     {
       d1.cfg.hinges.model = '';

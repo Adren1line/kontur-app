@@ -1,13 +1,10 @@
-// mh3 (2026-12-14): the concealed hinge Morelli HH in a door — which half goes where, the frame under it, its links and their folding.
-// The deeper half (the plate 110, the body 26, the holes A) is in the frame, the thinner one (105, 25,5, the ovals B) in the leaf (the
-// instruction of the maker HH-2 and the owner); the jamb of the hidden frame is as thick as the pocket of the frame (HINGE_MILL, the
-// scheme of the mortise of the maker: 27) + 3 at the least (frameForHinges), in the plan and in 3D alike; the links are drawn in an
-// open door, each turned round its axis in the frame to its axis on the moving half (the four-bar of `meta.kin.links`: the lengths
-// kept), from 10° on (mz5, the owner 2026-12-15: the axes of the links lie deep in the bodies — `meta.kin.showFrom`; folded, not drawn,
-// below it); nothing pierces the leaf or the frame at 0 … 110°, the leaf does not go into the frame, the links go through no other part
-// of the hinge at 0, 5, 10 … 110° (mz4: by the vertices and by the volume of the links against the closed solids of the parts,
-// tests/fixtures/morelli-hh-solids.json — the meshes of the model itself are open, their hidden faces are not built), the four-bar does
-// not jam (the angle between the links is not less than `meta.kin.minLinkAngle` at 10 … 110°), the hump of the links is 9,7; the drawing set takes the numbers of HINGE_MILL (the scheme of the maker), not the `meta.cut` of the model.
+// The concealed hinge Morelli HH in a door (hh6, 2026-12-22): which half goes where (the plate 110 and the body 26 in the frame, 105 / 25,5
+// in the leaf), the jamb under it, the scissor of its links (`meta.kin`, type 'scissor': two links joined by a common axis, each with a fixed
+// axis in one half and a slider in the slot of the other): the solution is exact at 0 … 180°, the gap of the closed door is within the
+// 1,6 … 4,6 of the maker, the links go through no other part of the hinge (by the closed solids tests/fixtures/morelli-hh-solids.json — the
+// meshes of the model are open, their hidden faces are not built) and are drawn at every angle, the leaf moves with no jump. The gap of the
+// door on the side of the hinges is the gap of the hinge, 3 mm (the owner, 2026-12-22): the cards are flush with the wood, the corner of the
+// leaf passes the corner of the jamb with 1,0 mm at the least at 0 … 110°. The drawing set takes the numbers of HINGE_MILL (the scheme of the maker), not `meta.cut`.
 setTimeout(async () => {
   try {
     const path = require('path');
@@ -137,7 +134,7 @@ setTimeout(async () => {
     ok(Math.abs(depL - 26) < 0.05 && Math.abs(depR - 25.5) < 0.05 && depL > depR, 'bodies 26 / 25,5: the left half is the deeper one');
     const mov = new Set(rec.meta.kin.moving);
     ok(!mov.has('plateL') && !mov.has('bodyLD') && mov.has('plateR') && mov.has('bodyRD'), 'the deeper half is the fixed one (the frame)');
-    ok(rec.meta.cut.filter(c => c.host === 'frame').every(c => /\((plateL|bodyL[UD])\)$/.test(c.n)) && rec.meta.cut.filter(c => c.host === 'leaf').every(c => /\((plateR|bodyR[UD])\)$/.test(c.n)), 'the frame is milled for the left half, the leaf for the right one');
+    ok(rec.meta.cut.filter(c => c.host === 'frame').every(c => /plateL|bodyLU/.test(c.n)) && rec.meta.cut.filter(c => c.host === 'leaf').every(c => /plateR|bodyRU/.test(c.n)) && rec.meta.cut.length === 4, 'the frame is milled for the left half, the leaf for the right one');
     const ch = defDoorCfg();
     applyDoorMode(ch, 'hidden');
     ch.lock.type = 'none';
@@ -163,7 +160,8 @@ setTimeout(async () => {
     }
     const inB = (b, id) => putLog.some(q => q[0] === b && q.includes(id));
     ok(inB('frame', 'plateL') && inB('frame', 'bodyLD') && inB('leaf', 'plateR') && inB('leaf', 'bodyRD'), 'in the door: 110 / 26 in the frame, 105 / 25,5 in the leaf ' + JSON.stringify(putLog.map(q => q.slice(0, 3))));
-    ok(!inB('frame', 'link1') && !inB('frame', 'link2') && !inB('leaf', 'link1'), 'closed: the links folded (not drawn)');
+    ok(['link1', 'link2', 'pinC', 'pin1R', 'pin2L'].every(id => inB('frame', id) && !inB('leaf', id)), 'closed: the links and the sliders are drawn too');
+    ok(putLog.flatMap(q => q.slice(1)).sort().join() === Object.keys(morelli.parts).sort().join(), 'every part is drawn once');
 
     // 2. the frame under the hidden hinges: the jamb = the pocket of the frame + 3 at the least, the same in the plan (frPts) and in 3D
     const M = plan0.M;
@@ -184,196 +182,161 @@ setTimeout(async () => {
     ok(frameForHinges(getProf('fr_hid', 'frame'), cardHid).an.C[0] === 13, 'a hidden frame on other hinges keeps its 13');
     S.ents.splice(S.ents.indexOf(dn), 1);
 
-    // 3. the links by the four-bar: drawn when open, the lengths kept, their ends on the axes of the moving half, turned by the angle
-    const links = rec.meta.kin.links;
-    ok(links && links.length === 2 && links[0].L === 27.94 && links[1].L === 27.704, 'meta.kin.links: 27,94 and 27,704');
-    // mz5: the axes lie deep in the bodies (z −3 … −10, inside the bodies 22 wide), the length of a link is the distance of its axes
-    for (const lk of links) {
-      ok(Math.abs(Math.hypot(lk.b[0] - lk.a[0], lk.b[2] - lk.a[2]) - lk.L) < 0.001, lk.part + ': L is the distance of its axes');
-      ok(lk.a[2] <= -3 && lk.a[2] >= -10 && lk.b[2] <= -3 && lk.b[2] >= -10, lk.part + ': the axes are deep in the bodies: ' + lk.a[2] + ' / ' + lk.b[2]);
-      ok(lk.a[0] > -29.5 + 2.7 && lk.a[0] < -7.5 - 2.7 && lk.b[0] > 7.5 + 2.7 && lk.b[0] < 29.5 - 2.7, lk.part + ': the eyes are inside the bodies');
+    // 3. the scissor: exact at 0 … 180°, the gap of the closed door by the maker, no jumps
+    const K = rec.meta.kin;
+    const kq = a => hingeKinOf(rec, a);
+    const near = (a, b, t, m) => ok(Math.abs(a - b) <= t, m + ': ' + a + ' vs ' + b);
+    const turnBy = (q, i, x, z) => {
+      const u = x - K.c[0], v = z - K.c[1], cs = Math.cos(q.t[i]), sn = Math.sin(q.t[i]);
+      return [q.c[0] + u * cs - v * sn, q.c[1] + u * sn + v * cs];
+    };
+    ok(K.type === 'scissor' && K.gap >= 1.6 && K.gap <= 4.6, 'the gap of the hinge within 1,6 … 4,6: ' + K.gap);
+    near(Math.hypot(K.p[0], K.c[1] - K.p[1]), K.arms[0], 0.001, 'the arm axis — common axis');
+    near(Math.hypot(K.s[0], K.c[1] - K.s[1]), K.arms[1], 0.001, 'the arm slider — common axis');
+    let prev = null, off = 0;
+    for (let a = 0; a <= 180; a += 1) {
+      const q = kq(a);
+      near(q.turn, ((180 - a) * Math.PI) / 180, 1e-6, a + '°: the turn of the right half');
+      // link 1: its axis stands still in the left half, its slider is in the slot of the right half; link 2 — the other way round
+      const p1 = turnBy(q, 0, -K.p[0], K.p[1]), s1 = turnBy(q, 0, K.s[0], K.s[1]), p2 = turnBy(q, 1, K.p[0], K.p[1]), s2 = turnBy(q, 1, -K.s[0], K.s[1]);
+      near(Math.hypot(p1[0] + K.p[0], p1[1] - K.p[1]), 0, 1e-6, a + '°: the axis of link 1');
+      const r2 = q.right(K.p[0], K.p[1]);
+      near(Math.hypot(p2[0] - r2[0], p2[1] - r2[1]), 0, 1e-6, a + '°: the axis of link 2');
+      near(s2[0], -K.s[0], 1e-6, a + '°: the slider of link 2 in its slot');
+      const e = [q.right(K.s[0], 0), q.right(K.s[0], -10)];
+      const d1 = Math.abs((e[1][0] - e[0][0]) * (s1[1] - e[0][1]) - (e[1][1] - e[0][1]) * (s1[0] - e[0][0])) / 10;
+      off = Math.max(off, d1);
+      const dep = Math.hypot(s1[0] - e[0][0], s1[1] - e[0][1]);
+      ok(q.slide <= -10.5 && q.slide >= -21 && Math.abs(dep + q.slide) < 0.002, a + '°: both sliders at one depth inside the slots: ' + q.slide + ' / ' + dep);
+      const now = [...q.right(18.5, 0), ...q.c, q.slide];
+      if (prev) ok(now.every((v, i) => Math.abs(v - prev[i]) < 0.5), a + '°: no jump between 1° steps: ' + now.map((v, i) => (v - prev[i]).toFixed(2)));
+      prev = now;
     }
-    const SHOW = rec.meta.kin.showFrom, GMIN = rec.meta.kin.minLinkAngle;
-    ok(SHOW === 10 && GMIN >= 20, 'the links are drawn from 10°, the margin of the four-bar ' + GMIN + '°');
-    // the look of the drawing is kept: the hump of the links 9,7 over the face, the pocket of the links 9,5 deep, the links 16 wide
-    {
-      const b1 = pbox(['link1']), b2 = pbox(['link2']), bu = pbox(['bodyLU', 'bodyRU']);
-      ok(Math.abs(b1[1][2] - 9.7) < 0.01 && Math.abs(b2[1][2] - 9.7) < 0.01 && rec.meta.humpH === 9.7, 'the hump of the links 9,7: ' + b1[1][2] + ' / ' + b2[1][2]);
-      ok(Math.abs(b1[1][1] - b1[0][1] - 16) < 0.01 && Math.abs(b2[1][1] - b2[0][1] - 16) < 0.01, 'the links 16 wide');
-      ok(b1[0][2] > -9.5 && b2[0][2] > -9.5 && Math.abs(bu[0][2] + 14) < 0.01, 'the links lie in the pocket as it was (no deeper cavity)');
-    }
+    ok(off < 0.001, 'the slider of link 1 keeps to the slot of the right half: ' + off);
+    const z0 = kq(0).right(18.5, 0);
+    near(z0[0], -18.5, 0.002, 'closed: card against card');
+    near(z0[1], K.gap, 0.002, 'closed: the gap between the cards');
     const kinAt = a => {
       d.cfg.open = a;
       changed();
       const M = doorModel(d), l = M.leaves[0];
-      const plan = XT.door.hwPlan(l, M, d.cfg, [1000]);
+      const plan = XT.door.hwPlan(l, M, d.cfg, [1000, 1500]);
       l.hw = plan;
       return { M, l, plan };
     };
-    const turns = {};
-    for (const a of [0, 45, 90]) {
-      const { l, plan } = kinAt(a);
-      if (!a) {
-        ok(!plan.kin || !plan.kin.show, 'closed: the links are folded');
-        continue;
-      }
-      ok(plan.kin && plan.kin.show, a + '°: the links are drawn');
-      const k = plan.kin.per[0], pl = plan.hinges[0];
-      links.forEach((lk, i) => {
-        const len = Math.hypot(k.E[i][0] - k.A[i][0], k.E[i][1] - k.A[i][1]);
-        ok(Math.abs(len - lk.L) < 0.01, a + '°: the link ' + lk.part + ' keeps its length: ' + len.toFixed(3));
-        const pin = leafRot(l, ...pl.P(lk.b, true).slice(0, 2), a);
-        ok(Math.hypot(pin[0] - k.E[i][0], pin[1] - k.E[i][1]) < 0.01, a + '°: the end of ' + lk.part + ' is on its axis in the leaf');
-        turns[a + lk.part] = Math.atan2(k.E[i][1] - k.A[i][1], k.E[i][0] - k.A[i][0]) - Math.atan2(k.R[i][1] - k.A[i][1], k.R[i][0] - k.A[i][0]);
-      });
-    }
-    for (const lk of links) ok(Math.abs(turns['45' + lk.part] - turns['90' + lk.part]) > 0.1, lk.part + ' turns with the leaf: ' + (turns['45' + lk.part] * 57.3).toFixed(1) + '° / ' + (turns['90' + lk.part] * 57.3).toFixed(1) + '°');
-    // the drawn links: the mesh of 90° holds the link vertices where the four-bar puts them
     {
-      const { plan } = kinAt(90);
-      const f2 = MB(), l2 = MB(), log2 = [];
-      libModelPut = (b, m, ids, ...r) => {
-        log2.push([b === f2 ? 'frame' : 'leaf', ...ids]);
-        return lmp(b, m, ids, ...r);
-      };
-      try {
-        doorHingesPut(plan, f2, l2);
-      } finally {
-        libModelPut = lmp;
+      // the seat: the cards 4 from the face of the opening side, sunk alike under the wood; the closed leaf in its place
+      const { l, plan, M } = kinAt(0);
+      const sh = plan.shiftAt(0);
+      ok(Math.hypot(...sh) < 0.003, 'closed: the leaf stays in its place: ' + sh);
+      near(plan.kin.seat.clear, 3, 1e-6, 'the gap between the leaf and the jamb');
+      ok(HINGE_MILL.hidden.clear === K.gap, 'the gap of the door is the gap of the hinge');
+      near(plan.kin.seat.sink, 0, 1e-6, 'the cards are not sunk');
+      const pl = plan.hinges[0];
+      near(l.dp - pl.P([-6.5, 0, 0], false)[1], 4, 1e-6, 'the card of the frame 4 from the face');
+      near(l.dp - pl.P([6.5, 0, 0], true)[1], 4, 1e-6, 'the card of the leaf 4 from the face');
+      near((pl.P([18.5, 0, 0], true)[0] - l.hs) * l.dir, 0, 1e-6, 'the card of the leaf flush with its edge');
+      near((l.hs - l.dir * 3 - pl.P([-18.5, 0, 0], false)[0]) * l.dir, 0, 1e-6, 'the card of the frame flush with the jamb');
+      void M;
+      // a left and a right door, both halves by the scissor: every hinge of the leaf alike
+      for (const hand of [0, 1]) {
+        d.hand = hand;
+        for (const a of [20, 90]) {
+          const { l, plan } = kinAt(a);
+          const q = plan.kin;
+          for (const pl of plan.hinges) {
+            const w = q.right(K.p[0], K.p[1]), A = pl.P([w[0], 0, w[1]], false), B = pl.P([K.p[0], 0, K.p[1]], true), C = leafRot(l, B[0], B[1], a);
+            ok(Math.hypot(A[0] - C[0], A[1] - C[1]) < 1e-6, 'hand ' + hand + ', ' + a + '°: the leaf holds the axis of link 2');
+            const w2 = q.right(28, -20), A2 = pl.P([w2[0], 0, w2[1]], false), B2 = pl.P([28, 0, -20], true), C2 = leafRot(l, B2[0], B2[1], a);
+            ok(Math.hypot(A2[0] - C2[0], A2[1] - C2[1]) < 0.003, 'hand ' + hand + ', ' + a + '°: the leaf turns with the right half');
+          }
+        }
       }
-      ok(log2.filter(q => q[0] === 'frame' && (q.includes('link1') || q.includes('link2'))).length === 2, '90°: both links into the frame builder (one hinge)');
-      ok(log2.some(q => q[0] === 'leaf' && q.includes('pin1R')) && log2.some(q => q[0] === 'frame' && q.includes('pin2L')), '90°: their axes drawn');
+      d.hand = 0;
     }
 
-    // 4. nothing pierces: the hardware in the leaf or the frame, the links in the other parts of the hinge, the leaf in the frame
-    const partTris = (ids, f) => {
-      const T = [];
-      for (const id of ids) for (const c of morelli.parts[id]) for (let t = 0; t < c.i.length; t += 3) {
-        const a = f(c.v.slice(c.i[t] * 3, c.i[t] * 3 + 3)), b = f(c.v.slice(c.i[t + 1] * 3, c.i[t + 1] * 3 + 3)), e = f(c.v.slice(c.i[t + 2] * 3, c.i[t + 2] * 3 + 3));
-        T.push({ pos: [...a, ...b, ...e] });
-      }
-      return T;
-    };
+    // 4. nothing pierces: the links in the parts of the hinge (0 … 180°), the hardware in the wood, the leaf in the frame (0 … 110°)
     const parts = Object.keys(morelli.parts);
-    // the closed solids of the parts (all the faces; the model keeps only the visible ones): written with the model by install_morelli.py
     const SOL = JSON.parse(require('fs').readFileSync(path.join(ROOT, 'tests', 'fixtures', 'morelli-hh-solids.json'), 'utf8')).parts;
-    const solTris = (id, f) => {
+    ok(parts.every(id => SOL[id]) && Object.keys(SOL).length === parts.length, 'the closed solids hold the parts of the model');
+    const solTris = id => {
       const { v, t } = SOL[id], T = [];
-      for (let i = 0; i < t.length; i += 3) T.push({ pos: [0, 1, 2].flatMap(k => f(v.slice(t[i + k] * 3, t[i + k] * 3 + 3))) });
+      for (let i = 0; i < t.length; i += 3) T.push({ pos: [0, 1, 2].flatMap(k => v.slice(t[i + k] * 3, t[i + k] * 3 + 3)) });
       return T;
     };
-    ok(parts.every(id => SOL[id]) && Object.keys(SOL).length === parts.length, 'the closed solids hold the parts of the model');
     for (const id of parts) {
-      // the solids are the model: the same box of every part, each edge shared by two triangles
-      const b = pbox([id]), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
-      for (let i = 0; i < SOL[id].v.length; i++) { lo[i % 3] = Math.min(lo[i % 3], SOL[id].v[i]); hi[i % 3] = Math.max(hi[i % 3], SOL[id].v[i]); }
-      // the stems of the bolts are in the solids only (hidden in the model): the box may go deeper along z
-      const stem = /^bolt[LED]/.test(id);
-      ok([0, 1, 2].every(k => (stem && k === 2 ? lo[k] <= b[0][k] + 0.05 : Math.abs(lo[k] - b[0][k]) < 0.05) && Math.abs(hi[k] - b[1][k]) < 0.05), 'the solid of ' + id + ' has the box of the part: ' + JSON.stringify([lo, hi, b]));
-    }
-    const linkIdsAll = links.map(q => q.part);
-    for (const id of linkIdsAll) {
       const E = new Map(), t = SOL[id].t;
       for (let i = 0; i < t.length; i += 3) for (let k = 0; k < 3; k++) { const p = t[i + k], q = t[i + ((k + 1) % 3)], key = Math.min(p, q) + '_' + Math.max(p, q); E.set(key, (E.get(key) || 0) + 1); }
       ok([...E.values()].every(n => n === 2), 'the solid of ' + id + ' is closed');
+      const b = pbox([id]), s = solidOf(solTris(id));
+      ok([0, 1, 2].every(k => s.lo[k] <= b[0][k] + 0.05 && s.hi[k] >= b[1][k] - 0.05), 'the model of ' + id + ' lies in its solid');
     }
-    // the points of a link: its vertices (the model and the solid) and the points of its volume (a grid of 0,8 mm inside the closed solid)
+    const solid = Object.fromEntries(parts.map(id => [id, solidOf(solTris(id))]));
+    const linkOf = {};
+    K.links.forEach((k, i) => k.parts.forEach(id => (linkOf[id] = i)));
+    const fixed = parts.filter(id => linkOf[id] == null && !mov.has(id)), moving = parts.filter(id => mov.has(id));
+    ok(fixed.length === K.fixed.length && moving.length === K.moving.length, 'the lists of the halves hold the parts');
+    // the points of a link: its vertices and the points of its volume (a grid of 1 mm)
     const linkPts = {};
-    for (const id of linkIdsAll) {
+    for (const id of ['link1', 'link2']) {
       const P = [];
-      for (const c of morelli.parts[id]) for (let j = 0; j < c.v.length; j += 3) P.push(Array.from(c.v.slice(j, j + 3)));
-      const nv = P.length;
-      const S0 = solidOf(solTris(id, p => p));
-      for (let x = S0.lo[0] + 0.4; x < S0.hi[0]; x += 0.8) for (let y = S0.lo[1] + 0.4; y < S0.hi[1]; y += 0.8) for (let z = S0.lo[2] + 0.4; z < S0.hi[2]; z += 0.8) if (S0.deep([x, y, z], 0.05)) P.push([x, y, z]);
-      ok(nv > 100 && P.length - nv > 2000, id + ': the vertices and the points of the volume: ' + nv + ' + ' + (P.length - nv));
+      for (let j = 0; j < SOL[id].v.length; j += 3) P.push(SOL[id].v.slice(j, j + 3));
+      const S0 = solid[id];
+      for (let x = S0.lo[0] + 0.4; x < S0.hi[0]; x += 1) for (let y = S0.lo[1] + 0.1; y < S0.hi[1]; y += 1.5) for (let z = S0.lo[2] + 0.4; z < S0.hi[2]; z += 1) if (S0.deep([x, y, z], 0.05)) P.push([x, y, z]);
+      ok(P.length > 1500, id + ': the points ' + P.length);
       linkPts[id] = P;
     }
-    // how many points of a link (turned by `extra` more, for the control) lie deeper than 0,05 mm in the solids of the other parts
-    const linkIn = (a, l, plan, lk, i, extra) => {
-      const pl = plan.hinges[0], k = plan.kin.per[0];
-      const fixP = p => pl.P(p, false);
-      const movP = p => {
-        const q = pl.P(p, true);
-        const r = leafRot(l, q[0], q[1], a);
-        return [r[0], r[1], q[2]];
-      };
-      const A = k.A[i], r = Math.atan2(k.R[i][1] - A[1], k.R[i][0] - A[0]), e = Math.atan2(k.E[i][1] - A[1], k.E[i][0] - A[0]) + (extra || 0);
-      const cs = Math.cos(e - r), sn = Math.sin(e - r);
-      const linkP = p => {
-        const q = pl.P(p, false), u = q[0] - A[0], v = q[1] - A[1];
-        return [A[0] + u * cs - v * sn, A[1] + u * sn + v * cs, q[2]];
-      };
-      const others = parts.filter(id => id !== lk.part && !lk.pins.includes(id) && !linkIdsAll.includes(id));
-      const sol = others.map(id => [id, solidOf(solTris(id, mov.has(id) ? movP : fixP))]);
-      const hit = {};
+    // a point of the left half → the drawing pose of the right half
+    const back = q => {
+      const o = q.right(0, 0), cs = Math.cos(q.turn), sn = Math.sin(q.turn);
+      return (x, z) => [(x - o[0]) * cs + (z - o[1]) * sn, -(x - o[0]) * sn + (z - o[1]) * cs];
+    };
+    const linkIn = (id, a, extra) => {
+      const q0 = kq(a), i = linkOf[id], q = { ...q0, t: q0.t.map((v, k) => (k === i ? v + (extra || 0) : v)) }, bk = back(q0), hit = {};
       let n = 0;
-      for (const p0 of linkPts[lk.part]) {
-        const p = linkP(p0);
-        for (const [id, s] of sol) if (s.deep(p, 0.05)) { n++; hit[id] = (hit[id] || 0) + 1; }
+      for (const p of linkPts[id]) {
+        const w = turnBy(q, i, p[0], p[2]), L = [w[0], p[1], w[1]], r = bk(w[0], w[1]), R = [r[0], p[1], r[1]];
+        for (const [ids, x] of [[fixed, L], [moving, R]])
+          for (const o of ids) if (!/^pin/.test(o) && solid[o].deep(x, 0.04)) (n++, (hit[o] = (hit[o] || 0) + 1));
       }
       return [n, hit];
     };
-    let gMin = 1e9, gAt = 0;
+    for (let a = 0; a <= 180; a += 5)
+      for (const id of ['link1', 'link2']) {
+        const [n, hit] = linkIn(id, a, 0);
+        ok(!n, a + '°: ' + id + ' goes through no part of the halves: ' + n + ' ' + JSON.stringify(hit));
+      }
+    {
+      const [n, hit] = linkIn('link1', 90, 0.5);
+      ok(n > 50, 'the control: a link turned 0,5 rad further is caught: ' + n + ' ' + JSON.stringify(hit));
+    }
+    let into = 1e9, intoAt = 0;
     for (let a = 0; a <= 110; a += 5) {
-      const { l, plan } = kinAt(a);
+      const { l } = kinAt(a);
       const ms = build(d);
       const bad = clash(ms, 0.3);
       ok(!bad.length, a + '°: nothing pierces the leaf or the frame: ' + bad.length + ' ' + JSON.stringify(bad.slice(0, 3)));
-      // the leaf in the frame
+      ok(['Звено петли', 'Ось шарнира звена'].every(t => ms.some(m => m.hw && m.tag === t)), a + '°: the links and their axes are drawn');
       const F = solidOf(ms.filter(m => m.tag === 'Коробка' && m.lod !== 'f'));
       let lf = 0;
       for (const m of ms.filter(m => m.tag === 'Полотно' && m.lod !== 'f'))
         for (let i = 0; i < m.pos.length; i += 3) if (F.deep([m.pos[i], m.pos[i + 1], m.pos[i + 2]], 0.3)) lf++;
       ok(!lf, a + '°: the leaf does not go into the frame: ' + lf);
-      ok(a < SHOW || (plan.kin && plan.kin.show), a + '°: the links are drawn');
-      if (a < SHOW) {
-        // folded: the links and their axes are not in the door at all — nothing of them can go through the bodies or the plates
-        ok(!plan.kin || !plan.kin.show, a + '°: the links are folded (not drawn)');
-        ok(!ms.some(m => m.hw && /Звено петли|Ось шарнира звена/.test(m.tag)), a + '°: no mesh of a link or of its axis in the door');
-        continue;
-      }
-      // the drawn links: no vertex and no point of the volume in the bodies, the plates, the blocks, the bolts or the axes of the other link
-      links.forEach((lk, i) => {
-        const [n, hit] = linkIn(a, l, plan, lk, i, 0);
-        ok(!n, a + '°: ' + lk.part + ' goes through no other part of the hinge: ' + n + ' ' + JSON.stringify(hit));
-      });
-      ok(ms.some(m => m.hw && /Звено петли/.test(m.tag)), a + '°: the meshes of the links are in the door');
-      // the margin of the four-bar: the angle between the lines of the links (parallel links — the dead point of a leaf-driven four-bar)
-      const k = plan.kin.per[0];
-      const u = [0, 1].map(i => [k.E[i][0] - k.A[i][0], k.E[i][1] - k.A[i][1]]);
-      const g = (Math.asin(Math.min(1, Math.abs(u[0][0] * u[1][1] - u[0][1] * u[1][0]) / (links[0].L * links[1].L))) * 180) / Math.PI;
-      if (g < gMin) (gMin = g), (gAt = a);
-      ok(g >= GMIN, a + '°: the four-bar is far from jamming: the links ' + g.toFixed(1) + '° apart (not less than ' + GMIN + '°)');
-      if (a === 10) {
-        // the shift of the leaf where the links appear: along the wall from the hinge jamb and across it
-        const T = plan.kin.shift;
-        ok(Math.abs(T[0] - 16.43) < 0.05 && Math.abs(T[1] + 0.7) < 0.05, '10°: the shift of the leaf 16,43 / −0,70: ' + T.map(v => v.toFixed(2)));
-      }
-      // the leaf goes no further out of the wall and along it than before mz5 (13,05 and 20,45)
-      ok(plan.kin.shift[1] <= 1.3 && plan.kin.shift[0] <= 16.5, a + '°: the shift of the leaf is within its limits: ' + plan.kin.shift.map(v => v.toFixed(2)));
+      // the corners at the face of the opening side: the corner of the jamb in the axes of the turned leaf (the hinge edge s ≥ 0, the face d ≤ 0)
+      const jamb = [l.hs - 3 * l.dir, l.dp], o = leafRot(l, l.hs, l.dp, a), sx = leafRot(l, l.hs + l.dir, l.dp, a), dx = leafRot(l, l.hs, l.dp - 1, a);
+      const u = (jamb[0] - o[0]) * (sx[0] - o[0]) + (jamb[1] - o[1]) * (sx[1] - o[1]), v = (jamb[0] - o[0]) * (dx[0] - o[0]) + (jamb[1] - o[1]) * (dx[1] - o[1]);
+      // the same of the corner of the leaf in the axes of the jamb: the nearest of the two is the gap between the corners
+      const u2 = (jamb[0] - o[0]) * l.dir, v2 = jamb[1] - o[1];
+      const gapOf = (x, y) => (x >= 0 && y >= 0 ? -Math.min(x, y) : Math.hypot(Math.min(x, 0), Math.min(y, 0)));
+      const sep = Math.min(gapOf(u, v), gapOf(u2, v2));
+      if (sep < into) (into = sep), (intoAt = a);
     }
-    ok(gMin >= GMIN && gMin < GMIN + 0.2, 'the least angle between the links ' + gMin.toFixed(2) + '° at ' + gAt + '° is the margin of the data');
-    {
-      // the threshold itself: 9,9° — folded, 10° — drawn; a model without `showFrom` keeps 30°
-      ok(!kinAt(9.9).plan.kin.show && kinAt(10).plan.kin.show, 'the links appear at 10°');
-      const sf = rec.meta.kin.showFrom;
-      delete rec.meta.kin.showFrom;
-      try {
-        ok(!kinAt(29).plan.kin.show && kinAt(30).plan.kin.show, 'a model without showFrom: from 30°');
-      } finally {
-        rec.meta.kin.showFrom = sf;
-      }
-    }
-    {
-      // the control of the check itself: a link turned 3 rad further (back into its own half) goes through the bodies and is caught
-      const { l, plan } = kinAt(90);
-      const [n, hit] = linkIn(90, l, plan, links[0], 0, 3);
-      ok(n > 500 && hit.bodyLU > 100 && hit.bodyLD > 100, 'the control: a link turned into the body is caught: ' + n + ' ' + JSON.stringify(hit));
-    }
+    ok(into > 0.95 && into < 1.1, 'the least gap between the corners of the leaf and of the jamb: ' + into.toFixed(2) + ' at ' + intoAt + '°');
+    console.log('least gap of the corners', into.toFixed(3), 'at', intoAt);
     d.cfg.open = 0;
 
     // 4a. lf1: the light build of a phone (meshState.lite) keeps the leaf and the frame of the hidden door — plain solids at any distance,
-    // where the usual build puts its plain leaf afar (the shift of the four-bar too); v59.218–v59.220 lost them near the camera
+    // where the usual build puts its plain leaf afar (the shift of the hinge too); v59.218–v59.220 lost them near the camera
     {
       const grab = () => {
         const ms = [],
@@ -422,8 +385,8 @@ setTimeout(async () => {
     const dims = ns => ns.prim.filter(p => p.k === 'dim').map(p => p.val);
     for (const v of [110, 92, 78, 24, 12, 27]) ok(dims(fr).includes(v) && dims(lf).includes(v), 'the node: ' + v + ' (HINGE_MILL)');
     ok(dims(fr).includes(5) && dims(lf).includes(7), 'the plate pocket 5 in the frame, 7 in the leaf');
-    // the numbers of meta.cut that are not on the drawing of the maker (the steps of the bodies 22 / 19, 14, 3,7, 103, 99) are not on the sheet
-    for (const v of [22, 19, 14, 3.7, 103, 99, 108, 104]) ok(!dims(fr).includes(v) && !dims(lf).includes(v), 'no number of meta.cut: ' + v);
+    // the numbers of the model that are not on the scheme of the mortise (the thickness of the cards 4,9 / 6,9) are not on the sheet
+    for (const v of [4.9, 6.9, 22, 19]) ok(!dims(fr).includes(v) && !dims(lf).includes(v), 'no number of meta.cut: ' + v);
     const DD = doorDrawModel(d);
     const hl = DD.mills.find(m => m.kind === 'hinge' && m.part === 'leaf'), hf = DD.mills.find(m => m.kind === 'hinge' && m.part === 'post-h');
     ok(hl.d.steps[0].L === 110 && hl.d.steps[0].D === 7 && hl.d.steps[1].L === 78 && hl.d.steps[1].D === 27, 'the leaf milling by HINGE_MILL: 110 × 24 × 7 + 78 × 24 × 27');

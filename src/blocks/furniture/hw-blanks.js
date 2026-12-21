@@ -347,7 +347,7 @@ function nodeHinge(d, ctx) {
         prim,
         notes: [
           `Ø${tzN(g.hd)} под шурупы, шаг ${g.pitch}; карта ${tzN(W)}×${tzN(L)}×${tzN(pd)}, корпус ${tzN(W)}×${tzN(bl)}×${tzN(g.D)}`,
-          `${side === 'frame' ? 'в коробку' : 'в полотно'}; ниша в ${tzN(g.face)} мм от пласти, зазор ${tzN(g.gap[0])}…${tzN(g.gap[1])}`
+          `${side === 'frame' ? 'в коробку' : 'в полотно'}; ниша в ${tzN(g.face)} мм от пласти, зазор ${tzN(d.clear)} (${tzN(g.gap[0])}…${tzN(g.gap[1])})`
         ]
       });
     }

@@ -2,6 +2,7 @@
 // the lock under a cylinder 85 — the backset 50, the axis spacing 85, the euro profile 17 / 33 / R5; the card hinge (Punto) — holes Ø6 with the step 27; the magnetic lock — Ø18 holes; the entry door keeps its own typical record.
 (async () => {
   try {
+    await new Promise(r => setTimeout(r, 300)); // the program finishes its start (the levels of the document) after the first timers
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };

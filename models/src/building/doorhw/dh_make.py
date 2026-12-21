@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Сборка всех изделий dh1: построение (build_*.py) -> OBJ + MTL (tools/sc-obj.js) -> model.json -> снимки.
-Запуск (из корня репозитория):  python3 -I models/src/building/doorhw/dh_make.py [punto|morelli|locks|cyl ...]
+Запуск (из корня репозитория):  python3 -I models/src/building/doorhw/dh_make.py [punto|locks|cyl ...]; Morelli — install_morelli.py
 Выходы: models/src/building/<тип>/<id>/ {model.obj, model.mtl, model.json, source.sc, model.step}; снимки — scratchpad/dh1/shots/."""
 import sys, os, json, shutil, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -120,4 +120,4 @@ def run(which):
 
 
 if __name__ == '__main__':
-    run(sys.argv[1:] or ['punto', 'morelli', 'locks', 'cyl'])
+    run(sys.argv[1:] or ['punto', 'locks', 'cyl'])

@@ -4,7 +4,7 @@
  * Manufacturer models of the hardware of an interior door (hinges, mortise locks, euro cylinders with a thumb-turn) placed by their data:
  * which models serve the choice of the door (`meta.use` 'door-interior', `meta.door.key` = the key of HINGE_T / LOCK_T, a cylinder for the
  * lock 'cyl'), where the model stands in the door (`meta.door`: origin, axes, which parts go to the frame, the pose of the moving parts of a
- * closed door, the parts hidden in a closed door, the parts that slide when the door is open) and what it mills out of the leaf and the
+ * closed door, the parts not drawn, the parts that slide when the door is open), how it moves (`meta.kin`: the scissor of a concealed hinge) and what it mills out of the leaf and the
  * frame (`meta.cut`: boxes, round holes, profile holes in the coordinates of the model). A new model of the same type is a new choice with no
  * change of the code (docs/MODELS.md, section «Дверная фурнитура»). The entry door is not touched. While a model is not loaded the door
  * keeps its parametric graphics (door-hw.js).
@@ -15,6 +15,7 @@
 import { libModel, libModelPut, libModelReady, libModelsOf } from '../../catalog/index.js';
 import { lockMill } from './door-drawings.js';
 import { leafRot } from './doors.js';
+import { jambFace } from './hinge-mill.js';
 
 /** The use of the models of an interior door (model.json «use»). */
 const DOOR_USE = 'door-interior';
@@ -22,21 +23,6 @@ const DOOR_USE = 'door-interior';
 const CUT_OVER = 0.05;
 /** How far a through hole goes along its axis each way, mm (it cuts only the leaf or the frame it belongs to). */
 const CUT_THRU = 400;
-/**
- * The angle of the leaf, °, from which the leaf of a door with a concealed hinge of links (`meta.kin.links`) goes as the coupler
- * of the four-bar and the links are drawn; below it the leaf comes to the four-bar smoothly from its closed place and the
- * links stay folded in the bodies (not drawn): the simplified four-bar of a model does not close. The default for a model that
- * does not give its own angle `meta.kin.showFrom` (Morelli HH: 10 — its axes lie deep in the bodies, mz5).
- */
-const KIN_IN = 30;
-/** The angle of the leaf, °, from which the links of a hinge model are drawn: `meta.kin.showFrom` of the record, else KIN_IN. */
-const kinInOf = rec => {
-  const v = rec && rec.meta && rec.meta.kin && +rec.meta.kin.showFrom;
-  return v > 0 ? v : KIN_IN;
-};
-/** Smooth step 0 → 1 with flat ends (t in 0..1). */
-const smoother = t => t * t * t * (t * (t * 6 - 15) + 10);
-
 /**
  * The interior door models of a type ('doorhinge', 'doorlock', 'doorcyl') that serve the key of the choice of the door (HINGE_T / LOCK_T key;
  * no key — all of the type), sorted by id.
@@ -94,8 +80,11 @@ function axisVec(name, ns) {
  * @param {object} D meta.door of the record
  * @param {number} ns the sign of `n` along s (+1: into the leaf towards +s)
  * @param {number[]} O the door point of the origin
+ * @param {number} [apart] how far along `n` the moving half stands from the fixed one in a closed door (the gap between the cards of a
+ * concealed hinge, `meta.kin.gap`)
+ * @param {number} [over] how far the pockets open to a face go past the item, mm (the cards sunk under the wood: seatOf)
  */
-function placeOf(D, ns, O) {
+function placeOf(D, ns, O, apart = 0, over = CUT_OVER) {
   const ax = D.axes || { x: 'n', y: 't', z: 'z' };
   const B = [axisVec(ax.x, ns), axisVec(ax.y, ns), axisVec(ax.z, ns)];
   const o = D.o || [0, 0, 0],
@@ -107,15 +96,15 @@ function placeOf(D, ns, O) {
   const P = (p, mv) => {
     const q = mv ? [p[0] * R[0], p[1] * R[1], p[2] * R[2]] : p;
     const v = [q[0] - o[0], q[1] - o[1], q[2] - o[2]];
-    return [0, 1, 2].map(i => O[i] + v[0] * B[0][i] + v[1] * B[1][i] + v[2] * B[2][i]);
+    return [0, 1, 2].map(i => O[i] + v[0] * B[0][i] + v[1] * B[1][i] + v[2] * B[2][i] + (mv && !i ? apart * ns : 0));
   };
   /** The door axis (0 s, 1 d, 2 z) of a model axis. */
   const A = i => B[i].findIndex(x => x !== 0);
-  return { B, O, o, R, det, P, A };
+  return { B, O, o, R, det, P, A, over };
 }
 /**
  * The cuts of a model (`meta.cut`) of one host ('leaf' | 'frame') in the coordinates of the door, for MB.cuts: a box — by two corners
- * (`open`: the faces that the pocket opens to are moved out by CUT_OVER), a round hole `cyl` and an outline `poly` (the outline of the item
+ * (`open`: the faces that the pocket opens to are moved out by `pl.over`), a round hole `cyl` and an outline `poly` (the outline of the item
  * with its rounded ends: the cards, the faceplate, the strike; `open` along its axis) — prisms along their axis (`thru`: through the host). `mv` — the cuts belong to the moving parts (turned by `closed`).
  * @param {object[]} cuts meta.cut
  * @param {string} host
@@ -132,8 +121,8 @@ function doorCutsOf(cuts, host, pl, mv) {
         hi = c.box.slice(3, 6);
       for (const f of [].concat(c.open || [])) {
         const i = AX[f.replace(/[+-]/, '')];
-        if (f[0] === '-') lo[i] -= CUT_OVER;
-        else hi[i] += CUT_OVER;
+        if (f[0] === '-') lo[i] -= pl.over;
+        else hi[i] += pl.over;
       }
       const a = pl.P(lo, mv),
         b = pl.P(hi, mv);
@@ -148,8 +137,8 @@ function doorCutsOf(cuts, host, pl, mv) {
     // a prism open to the face across its axis goes past it as a box does
     for (const f of [].concat(c.open || []))
       if (AX[f.replace(/[+-]/, '')] === ia) {
-        if (f[0] === '-') t0 -= CUT_OVER;
-        else t1 += CUT_OVER;
+        if (f[0] === '-') t0 -= pl.over;
+        else t1 += pl.over;
       }
     // the outline in the model plane (ib, ic) at the axis value 0 → door points; the door axis of the prism and its range
     const pt = (u, v, t) => {
@@ -178,59 +167,85 @@ function doorCutsOf(cuts, host, pl, mv) {
   return out;
 }
 /**
- * The four-bar of a concealed hinge (`meta.kin.links`: the axis `a` of each link in the fixed half, `b` in the moving one, the
- * length L) in a door open by `a`°, in the plane of the door (s, d): the leaf turns by its angle (leafRot) and the four-bar gives
- * where the moving half must stand — the shift T of the leaf (the branch on the side of the leaf: the larger along `n`), the
- * axes A of the links in the frame and their ends E on the moving half. Null when the model has no links or no solution.
+ * The seat of a concealed hinge between the leaf and the frame: the gap of the hinge between its cards in a closed door (`meta.kin.gap`,
+ * the maker: 1.6 … 4.6) against the gap of the door (HINGE_MILL `clear`, hingeClear): when they are equal the cards are flush with the
+ * wood; a hinge with a wider gap has both its cards sunk alike by the half of the difference, the closed leaf stays in its place.
  * @param {object} rec the record of the hinge model
- * @param {object} pl placeOf of one hinge
  * @param {object} l the leaf
- * @param {number} a the angle of the leaf, °
- * @returns {{T:number[], A:number[][], E:number[][], R:number[][], links:object[]}|null} R — the ends of the links in the drawing (rest) pose
+ * @param {object} M doorModel
+ * @returns {{gap:number, clear:number, sink:number}} the gap of the hinge, the gap leaf — jamb, how deep a card is under the wood, mm
  */
-function hingeKinOf(rec, pl, l, a) {
-  const links = rec && rec.meta && rec.meta.kin && rec.meta.kin.links;
-  if (!links || links.length < 2) return null;
-  const l0 = { ...l, hw: null };
-  const A = links.map(k => pl.P(k.a, false)),
-    R = links.map(k => pl.P(k.b, false)),
-    Q = links.map(k => leafRot(l0, ...pl.P(k.b, true).slice(0, 2), a));
-  // T lies on the circle of the radius L_i round A_i − Q_i for both links
-  const c1 = [A[0][0] - Q[0][0], A[0][1] - Q[0][1]],
-    c2 = [A[1][0] - Q[1][0], A[1][1] - Q[1][1]],
-    r1 = links[0].L,
-    r2 = links[1].L;
-  const dx = c2[0] - c1[0],
-    dy = c2[1] - c1[1],
-    dd = Math.hypot(dx, dy);
-  if (dd < 1e-9 || dd > r1 + r2 || dd < Math.abs(r1 - r2)) return null;
-  const f = (r1 * r1 - r2 * r2 + dd * dd) / (2 * dd),
-    h = Math.sqrt(Math.max(0, r1 * r1 - f * f));
-  const mx = c1[0] + (f * dx) / dd,
-    my = c1[1] + (f * dy) / dd;
-  const sols = [
-    [mx - (h * dy) / dd, my + (h * dx) / dd],
-    [mx + (h * dy) / dd, my - (h * dx) / dd]
-  ];
-  const n = [pl.B[2][0], pl.B[2][1]];
-  const T = sols.sort((p, q) => q[0] * n[0] + q[1] * n[1] - (p[0] * n[0] + p[1] * n[1]))[0];
-  return { T, A, R, E: Q.map(q => [q[0] + T[0], q[1] + T[1]]), links };
+function seatOf(rec, l, M) {
+  const gap = (rec.meta.kin && +rec.meta.kin.gap) || 0;
+  if (!gap) return { gap: 0, clear: 0, sink: 0 };
+  const e = l.dir > 0 ? l.hs : M.W - l.hs;
+  const clear = e - jambFace(M.frPts, e);
+  return { gap, clear, sink: (gap - clear) / 2 };
+}
+/** The pose of a scissor by the angle `ph` of the arm «axis of link 1 — common axis» in the plane (x, z) of the model (see hingeKinOf). */
+function scissorPose(k, ph) {
+  const [px, pz] = k.p,
+    [sx, sz] = k.s,
+    cz = k.c[1];
+  const a = Math.hypot(px, cz - pz),
+    b = Math.hypot(sx, cz - sz);
+  const c = [-px + a * Math.cos(ph), pz + a * Math.sin(ph)];
+  // the slider of link 2 stays in the slot x = −sx of the left half, link 2 is rigid
+  const z2 = c[1] - Math.sqrt(Math.max(0, b * b - (c[0] + sx) ** 2));
+  const t1 = ph - Math.atan2(cz - pz, px);
+  let t2 = Math.atan2(z2 - c[1], -sx - c[0]) - Math.atan2(sz - cz, -sx);
+  t2 -= 2 * Math.PI * Math.round(t2 / (2 * Math.PI));
+  return { c, t: [t1, t2], slide: z2, turn: t1 + t2 };
 }
 /**
- * The kinematics of the hinges of a leaf open by `a`° for the plan of its models: { show — the links are drawn, w — how far the
- * leaf follows the four-bar, shift [s, d] — the shift of the leaf (leafRot adds it), k — hingeKinOf }; null without links.
+ * The scissor of a concealed hinge (`meta.kin` with `type: 'scissor'`) in a door open by `a`°. Two links are joined by a common axis `c`
+ * in their middle; link 1 has its fixed axis in the left half (−p) and a slider in the slot of the right one (+s, the slot runs along
+ * z), link 2 — the other way round. The halves mirror each other about the bisector through `c`, one degree of freedom; the solution is
+ * exact from the closed door (0°) to the flat pose of the drawing (180°). In the plane (x, z) of the model, the left half stands still.
+ * @param {object} rec the record of the hinge model
+ * @param {number} a the angle of the leaf, °
+ * @returns {{c:number[], t:number[], slide:number, turn:number, right:Function}|null} c — the common axis, t — the turns of the links,
+ *   slide — the depth of the sliders in the slots, turn — the turn of the right half, right(x, z) — a point of it; null — no scissor
+ */
+function hingeKinOf(rec, a) {
+  const k = rec && rec.meta && rec.meta.kin;
+  if (!k || k.type !== 'scissor') return null;
+  const flat = Math.atan2(k.c[1] - k.p[1], k.p[0]);
+  let lo = flat,
+    hi = flat + 2.6;
+  const want = ((180 - a) * Math.PI) / 180;
+  for (let i = 0; i < 50; i++) {
+    const m = (lo + hi) / 2;
+    if (scissorPose(k, m).turn < want) lo = m;
+    else hi = m;
+  }
+  const q = scissorPose(k, (lo + hi) / 2);
+  const rot = (x, z, t) => [x * Math.cos(t) - z * Math.sin(t), x * Math.sin(t) + z * Math.cos(t)];
+  // the fixed axis of link 2 carries the right half
+  const u = rot(k.p[0], k.p[1] - k.c[1], q.t[1]),
+    v = rot(k.p[0], k.p[1], q.turn);
+  const T = [q.c[0] + u[0] - v[0], q.c[1] + u[1] - v[1]];
+  const right = (x, z) => {
+    const w = rot(x, z, q.turn);
+    return [w[0] + T[0], w[1] + T[1]];
+  };
+  return { ...q, right };
+}
+/**
+ * The shift [s, d] of the leaf on a scissor (leafRot adds it to the turn round the hinge edge): the axis of link 2 in the leaf goes where
+ * the scissor holds it. Zero in a closed door.
  * @param {object} rec the record of the hinge model
  * @param {object} pl placeOf of one hinge
  * @param {object} l the leaf
  * @param {number} a the angle of the leaf, °
+ * @param {object} q hingeKinOf at the same angle
  */
-function hingeKinAt(rec, pl, l, a) {
-  if (!(a > 0)) return null;
-  const k = hingeKinOf(rec, pl, l, a);
-  if (!k) return null;
-  const from = kinInOf(rec);
-  const w = a >= from ? 1 : smoother(a / from);
-  return { show: a >= from, w, shift: [k.T[0] * w, k.T[1] * w], k };
+function hingeShift(rec, pl, l, a, q) {
+  const [x, z] = rec.meta.kin.p;
+  const w = q.right(x, z),
+    to = pl.P([w[0], 0, w[1]], false),
+    from = leafRot({ ...l, hw: null }, ...pl.P([x, 0, z], true).slice(0, 2), a);
+  return [to[0] - from[0], to[1] - from[1]];
 }
 /**
  * The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame,
@@ -252,18 +267,23 @@ export function doorHwPlan(l, M, c, hz, hp) {
   if (hm) {
     const D = pk.hinge.meta.door;
     plan.hinge = { rec: pk.hinge, m: hm };
+    const seat = seatOf(pk.hinge, l, M);
+    const s0 = l.hs - l.dir * (seat.clear + seat.sink);
     for (const z of hz) {
-      const pl = placeOf(D, l.dir, [l.hs, D.at === 'mid' ? dm : l.dp, z]);
+      const at = [seat.gap ? s0 : l.hs, D.at === 'mid' ? dm : l.dp, z];
+      const pl = placeOf(D, l.dir, at, seat.gap, CUT_OVER + Math.max(0, seat.sink));
       plan.hinges.push(pl);
       plan.leafCuts.push(...doorCutsOf(pk.hinge.meta.cut, 'leaf', pl, true));
       plan.frameCuts.push(...doorCutsOf(pk.hinge.meta.cut, 'frame', pl, false));
     }
-    // the links of a concealed hinge: the leaf goes as the coupler of the four-bar (the same shift for every hinge of the leaf)
+    // a concealed hinge: the leaf goes as the scissor leads it (the same shift for every hinge of the leaf)
     const open = Math.max(0, Math.min(110, +c.open || 0));
-    const kin = plan.hinges.length ? hingeKinAt(pk.hinge, plan.hinges[0], l, open) : null;
+    const kin = plan.hinges.length ? hingeKinOf(pk.hinge, open) : null;
     if (kin) {
-      plan.kin = { ...kin, a: open, per: plan.hinges.map(pl => hingeKinOf(pk.hinge, pl, l, open)) };
-      plan.shiftAt = ang => (Math.abs(ang - open) < 1e-9 ? plan.kin.shift : null);
+      plan.kin = { ...kin, a: open, seat };
+      const shift = hingeShift(pk.hinge, plan.hinges[0], l, open, kin);
+      plan.shiftAt = a =>
+        Math.abs(a - open) < 1e-9 ? shift : hingeShift(pk.hinge, plan.hinges[0], l, a, hingeKinOf(pk.hinge, a));
     }
   }
   const lm_ = l.act ? ld(pk.lock) : null;
@@ -297,9 +317,8 @@ export function doorHwPlan(l, M, c, hz, hp) {
 const partIds = (m, D, keep) => Object.keys(m.parts).filter(id => !(D.hide || []).includes(id) && keep(id));
 /**
  * Draws the hinge models of a plan: the fixed parts into the frame builder `mb`, the moving parts (`meta.kin.moving`) turned to the closed
- * door into the leaf builder `lm` (they turn with the leaf); the parts of `meta.door.hide` (links folded inside the bodies) are not drawn
- * in a closed door; in a door open by `meta.kin.showFrom`° (else KIN_IN°) and more the links of `meta.kin.links` are drawn into the frame builder, each turned
- * round its axis to its end on the moving half (the four-bar, hingeKinOf), with their axes.
+ * door into the leaf builder `lm` (they turn with the leaf); the parts of the links of a scissor (`meta.kin.links[i].parts`: the link, its
+ * slider, the common axis) — into the frame builder, turned round the common axis as the scissor holds them at the angle of the leaf.
  * @param {object} plan doorHwPlan
  * @param {object} mb the frame builder
  * @param {object} lm the leaf builder
@@ -309,56 +328,34 @@ export function doorHingesPut(plan, mb, lm, col) {
   if (!plan || !plan.hinge) return;
   const { rec, m } = plan.hinge,
     D = rec.meta.door,
-    mov = new Set((rec.meta.kin && rec.meta.kin.moving) || []);
-  const kin = plan.kin && plan.kin.show ? plan.kin : null;
-  const links = (kin && rec.meta.kin.links) || [];
-  const linkIds = new Set(links.map(k => k.part));
-  // an open door shows the links and the axes of its four-bar (hidden while they are folded in a closed one)
-  const D2 = kin
-    ? { ...D, hide: (D.hide || []).filter(id => !linkIds.has(id) && !links.some(k => k.pins.includes(id))) }
-    : D;
-  plan.hinges.forEach((pl, hi) => {
+    K = rec.meta.kin || {},
+    mov = new Set(K.moving || []);
+  const links = (plan.kin && K.links) || [],
+    linked = new Set(links.flatMap(k => k.parts));
+  for (const pl of plan.hinges) {
     for (const [b, mv] of [
       [mb, false],
       [lm, true]
     ]) {
+      const ids = partIds(m, D, id => !linked.has(id) && mov.has(id) === mv);
       b.hw(true);
-      libModelPut(
-        b,
-        m,
-        partIds(m, D2, id => !linkIds.has(id) && mov.has(id) === mv),
-        (x, y, z) => pl.P([x, y, z], mv),
-        pl.det < 0,
-        col
-      );
+      libModelPut(b, m, ids, (x, y, z) => pl.P([x, y, z], mv), pl.det < 0, col);
       b.hw(false);
     }
-    const k = kin && kin.per[hi];
-    if (!k) return;
-    // each link turns round its axis in the frame from its rest pose (the drawing: along the cards) to its end on the moving half
     mb.hw(true);
-    links.forEach((lk, i) => {
-      const A = k.A[i],
-        r = Math.atan2(k.R[i][1] - A[1], k.R[i][0] - A[0]),
-        e = Math.atan2(k.E[i][1] - A[1], k.E[i][0] - A[0]),
-        cs = Math.cos(e - r),
-        sn = Math.sin(e - r);
-      libModelPut(
-        mb,
-        m,
-        [lk.part],
-        (x, y, z) => {
-          const p = pl.P([x, y, z], false),
-            u = p[0] - A[0],
-            v = p[1] - A[1];
-          return [A[0] + u * cs - v * sn, A[1] + u * sn + v * cs, p[2]];
-        },
-        pl.det < 0,
-        col
-      );
+    links.forEach((k, i) => {
+      const { c, t } = plan.kin,
+        cs = Math.cos(t[i]),
+        sn = Math.sin(t[i]);
+      const at = (x, y, z) => {
+        const u = x - K.c[0],
+          v = z - K.c[1];
+        return pl.P([c[0] + u * cs - v * sn, y, c[1] + u * sn + v * cs], false);
+      };
+      libModelPut(mb, m, k.parts, at, pl.det < 0, col);
     });
     mb.hw(false);
-  });
+  }
 }
 /**
  * Draws the lock and the cylinder of a plan: the lock into the leaf (the parts of `meta.door.frame` — the strike — into the frame builder),

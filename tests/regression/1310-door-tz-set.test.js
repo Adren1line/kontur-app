@@ -4,6 +4,7 @@
 // no colours of the interface, the draughting type; every sheet goes to DXF at its own size.
 (async () => {
   try {
+    await new Promise(r => setTimeout(r, 300)); // the program finishes its start (the levels of the document) after the first timers
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };

@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-Z6UaSh8gmroG0lx/9zDAyTlqbroDmCRKuhTRfsxiFrs=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-sk9MFmh8X/4s03qa44X6rvWpqwMZUsh2rCl783Gl0BU=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14829,7 +14829,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.252</div>
+  <div class="kl-ver">v59.253</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21996,7 +21996,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.252';
+const APP_VER = '59.253';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -25756,7 +25756,9 @@ function doorModel(e) {
       Wn = cp.an.W || [0, 0];
     casB = { prof: cp, pts: cp.pts.map(p => [p[0] - Wn[0] + bx, -T - (p[1] - Wn[1])]) };
   }
-  const span = W - 2 * Lx,
+  // concealed hinges: the leaf stands further from the jamb on their side (each leaf of a double door from its own jamb)
+  const hc = hingeClear(c, frPts, Lx);
+  const span = W - 2 * Lx - hc * (c.leaf.count === 2 ? 2 : 1),
     th = c.leaf.th,
     hS0 = !e.hand;
   const zb = c.leaf.gapFloor,
@@ -25770,13 +25772,14 @@ function doorModel(e) {
     const wa = span * c.leaf.split - 1.5,
       wb = span - wa - 3;
     if (hS0) {
-      leaves.push({ sa: Lx, sb: Lx + wa, hs: Lx, dir: 1, act: true });
-      leaves.push({ sa: W - Lx - wb, sb: W - Lx, hs: W - Lx, dir: -1, act: false });
+      leaves.push({ sa: Lx + hc, sb: Lx + hc + wa, hs: Lx + hc, dir: 1, act: true });
+      leaves.push({ sa: W - Lx - hc - wb, sb: W - Lx - hc, hs: W - Lx - hc, dir: -1, act: false });
     } else {
-      leaves.push({ sa: W - Lx - wa, sb: W - Lx, hs: W - Lx, dir: -1, act: true });
-      leaves.push({ sa: Lx, sb: Lx + wb, hs: Lx, dir: 1, act: false });
+      leaves.push({ sa: W - Lx - hc - wa, sb: W - Lx - hc, hs: W - Lx - hc, dir: -1, act: true });
+      leaves.push({ sa: Lx + hc, sb: Lx + hc + wb, hs: Lx + hc, dir: 1, act: false });
     }
-  } else leaves.push({ sa: Lx, sb: W - Lx, hs: hS0 ? Lx : W - Lx, dir: hS0 ? 1 : -1, act: true });
+  } else if (hS0) leaves.push({ sa: Lx + hc, sb: W - Lx, hs: Lx + hc, dir: 1, act: true });
+  else leaves.push({ sa: Lx, sb: W - Lx - hc, hs: W - Lx - hc, dir: -1, act: true });
   leaves.forEach(l => {
     l.w = l.sb - l.sa;
     l.dlo = dlo;
@@ -25840,8 +25843,9 @@ function frameRebate(frPts, Lx, Ly) {
  */
 function leafStep(l, rb, m) {
   const lip = Math.max(2, rb.depth - ENTRY_GAP.seal);
-  const atA = Math.abs(l.sa - m.Lx) < 0.5,
-    atB = Math.abs(l.sb - (m.W - m.Lx)) < 0.5;
+  // at the jamb: the usual edge of the leaf or the edge moved by the gap of concealed hinges (hingeClear)
+  const atA = l.sa - m.Lx < 5,
+    atB = m.W - m.Lx - l.sb < 5;
   let ba = atA ? rb.x + ENTRY_GAP.body : l.sa,
     bb = atB ? m.W - rb.x - ENTRY_GAP.body : l.sb;
   const dFar = m.Dm(m.Ly - m.th),
@@ -25905,8 +25909,8 @@ function leafFree(l) {
   return { s: l.dir > 0 ? st.bb : st.ba, mid: (dF + st.d1) / 2 };
 }
 /**
- * A point (s, d) of a leaf turned by its angle a° round the hinge edge; in 3D a leaf on concealed hinges of links also goes by the
- * shift of their four-bar (`l.hw.shiftAt(a)`, door-models.js doorHwPlan) — every part of the leaf, its hardware and its closer alike.
+ * A point (s, d) of a leaf turned by its angle a° round the hinge edge; in 3D a leaf on concealed hinges also goes by the
+ * shift of their scissor (`l.hw.shiftAt(a)`, door-models.js doorHwPlan) — every part of the leaf, its hardware and its closer alike.
  */
 function leafRot(l, s, d, a) {
   const r = a * l.dir * D2R,
@@ -25923,7 +25927,7 @@ const leafSize = e => {
 function setLeafSize(e, lw, lh) {
   const M = doorModel(e);
   if (!M) return;
-  if (lw > 0) e.w = Math.round(lw + 2 * M.Lx);
+  if (lw > 0) e.w = Math.round(lw + e.w - M.span);
   if (lh > 0) e.h = Math.round(lh + M.zb + M.Lx);
 }
 
@@ -182310,7 +182314,7 @@ function closerSet(mb, lm, l, M, c, open) {
  * Manufacturer models of the hardware of an interior door (hinges, mortise locks, euro cylinders with a thumb-turn) placed by their data:
  * which models serve the choice of the door (`meta.use` 'door-interior', `meta.door.key` = the key of HINGE_T / LOCK_T, a cylinder for the
  * lock 'cyl'), where the model stands in the door (`meta.door`: origin, axes, which parts go to the frame, the pose of the moving parts of a
- * closed door, the parts hidden in a closed door, the parts that slide when the door is open) and what it mills out of the leaf and the
+ * closed door, the parts not drawn, the parts that slide when the door is open), how it moves (`meta.kin`: the scissor of a concealed hinge) and what it mills out of the leaf and the
  * frame (`meta.cut`: boxes, round holes, profile holes in the coordinates of the model). A new model of the same type is a new choice with no
  * change of the code (docs/MODELS.md, section «Дверная фурнитура»). The entry door is not touched. While a model is not loaded the door
  * keeps its parametric graphics (door-hw.js).
@@ -182322,27 +182326,13 @@ function closerSet(mb, lm, l, M, c, open) {
 
 
 
+
 /** The use of the models of an interior door (model.json «use»). */
 const DOOR_USE = 'door-interior';
 /** How far a cut open to a face goes past it, mm: a pocket open to the edge of the leaf has no face left in the plane of the edge. */
 const CUT_OVER = 0.05;
 /** How far a through hole goes along its axis each way, mm (it cuts only the leaf or the frame it belongs to). */
 const CUT_THRU = 400;
-/**
- * The angle of the leaf, °, from which the leaf of a door with a concealed hinge of links (`meta.kin.links`) goes as the coupler
- * of the four-bar and the links are drawn; below it the leaf comes to the four-bar smoothly from its closed place and the
- * links stay folded in the bodies (not drawn): the simplified four-bar of a model does not close. The default for a model that
- * does not give its own angle `meta.kin.showFrom` (Morelli HH: 10 — its axes lie deep in the bodies, mz5).
- */
-const KIN_IN = 30;
-/** The angle of the leaf, °, from which the links of a hinge model are drawn: `meta.kin.showFrom` of the record, else KIN_IN. */
-const kinInOf = rec => {
-  const v = rec && rec.meta && rec.meta.kin && +rec.meta.kin.showFrom;
-  return v > 0 ? v : KIN_IN;
-};
-/** Smooth step 0 → 1 with flat ends (t in 0..1). */
-const smoother = t => t * t * t * (t * (t * 6 - 15) + 10);
-
 /**
  * The interior door models of a type ('doorhinge', 'doorlock', 'doorcyl') that serve the key of the choice of the door (HINGE_T / LOCK_T key;
  * no key — all of the type), sorted by id.
@@ -182400,8 +182390,11 @@ function axisVec(name, ns) {
  * @param {object} D meta.door of the record
  * @param {number} ns the sign of `n` along s (+1: into the leaf towards +s)
  * @param {number[]} O the door point of the origin
+ * @param {number} [apart] how far along `n` the moving half stands from the fixed one in a closed door (the gap between the cards of a
+ * concealed hinge, `meta.kin.gap`)
+ * @param {number} [over] how far the pockets open to a face go past the item, mm (the cards sunk under the wood: seatOf)
  */
-function placeOf(D, ns, O) {
+function placeOf(D, ns, O, apart = 0, over = CUT_OVER) {
   const ax = D.axes || { x: 'n', y: 't', z: 'z' };
   const B = [axisVec(ax.x, ns), axisVec(ax.y, ns), axisVec(ax.z, ns)];
   const o = D.o || [0, 0, 0],
@@ -182413,15 +182406,15 @@ function placeOf(D, ns, O) {
   const P = (p, mv) => {
     const q = mv ? [p[0] * R[0], p[1] * R[1], p[2] * R[2]] : p;
     const v = [q[0] - o[0], q[1] - o[1], q[2] - o[2]];
-    return [0, 1, 2].map(i => O[i] + v[0] * B[0][i] + v[1] * B[1][i] + v[2] * B[2][i]);
+    return [0, 1, 2].map(i => O[i] + v[0] * B[0][i] + v[1] * B[1][i] + v[2] * B[2][i] + (mv && !i ? apart * ns : 0));
   };
   /** The door axis (0 s, 1 d, 2 z) of a model axis. */
   const A = i => B[i].findIndex(x => x !== 0);
-  return { B, O, o, R, det, P, A };
+  return { B, O, o, R, det, P, A, over };
 }
 /**
  * The cuts of a model (`meta.cut`) of one host ('leaf' | 'frame') in the coordinates of the door, for MB.cuts: a box — by two corners
- * (`open`: the faces that the pocket opens to are moved out by CUT_OVER), a round hole `cyl` and an outline `poly` (the outline of the item
+ * (`open`: the faces that the pocket opens to are moved out by `pl.over`), a round hole `cyl` and an outline `poly` (the outline of the item
  * with its rounded ends: the cards, the faceplate, the strike; `open` along its axis) — prisms along their axis (`thru`: through the host). `mv` — the cuts belong to the moving parts (turned by `closed`).
  * @param {object[]} cuts meta.cut
  * @param {string} host
@@ -182438,8 +182431,8 @@ function doorCutsOf(cuts, host, pl, mv) {
         hi = c.box.slice(3, 6);
       for (const f of [].concat(c.open || [])) {
         const i = AX[f.replace(/[+-]/, '')];
-        if (f[0] === '-') lo[i] -= CUT_OVER;
-        else hi[i] += CUT_OVER;
+        if (f[0] === '-') lo[i] -= pl.over;
+        else hi[i] += pl.over;
       }
       const a = pl.P(lo, mv),
         b = pl.P(hi, mv);
@@ -182454,8 +182447,8 @@ function doorCutsOf(cuts, host, pl, mv) {
     // a prism open to the face across its axis goes past it as a box does
     for (const f of [].concat(c.open || []))
       if (AX[f.replace(/[+-]/, '')] === ia) {
-        if (f[0] === '-') t0 -= CUT_OVER;
-        else t1 += CUT_OVER;
+        if (f[0] === '-') t0 -= pl.over;
+        else t1 += pl.over;
       }
     // the outline in the model plane (ib, ic) at the axis value 0 → door points; the door axis of the prism and its range
     const pt = (u, v, t) => {
@@ -182484,59 +182477,85 @@ function doorCutsOf(cuts, host, pl, mv) {
   return out;
 }
 /**
- * The four-bar of a concealed hinge (`meta.kin.links`: the axis `a` of each link in the fixed half, `b` in the moving one, the
- * length L) in a door open by `a`°, in the plane of the door (s, d): the leaf turns by its angle (leafRot) and the four-bar gives
- * where the moving half must stand — the shift T of the leaf (the branch on the side of the leaf: the larger along `n`), the
- * axes A of the links in the frame and their ends E on the moving half. Null when the model has no links or no solution.
+ * The seat of a concealed hinge between the leaf and the frame: the gap of the hinge between its cards in a closed door (`meta.kin.gap`,
+ * the maker: 1.6 … 4.6) against the gap of the door (HINGE_MILL `clear`, hingeClear): when they are equal the cards are flush with the
+ * wood; a hinge with a wider gap has both its cards sunk alike by the half of the difference, the closed leaf stays in its place.
  * @param {object} rec the record of the hinge model
- * @param {object} pl placeOf of one hinge
  * @param {object} l the leaf
- * @param {number} a the angle of the leaf, °
- * @returns {{T:number[], A:number[][], E:number[][], R:number[][], links:object[]}|null} R — the ends of the links in the drawing (rest) pose
+ * @param {object} M doorModel
+ * @returns {{gap:number, clear:number, sink:number}} the gap of the hinge, the gap leaf — jamb, how deep a card is under the wood, mm
  */
-function hingeKinOf(rec, pl, l, a) {
-  const links = rec && rec.meta && rec.meta.kin && rec.meta.kin.links;
-  if (!links || links.length < 2) return null;
-  const l0 = { ...l, hw: null };
-  const A = links.map(k => pl.P(k.a, false)),
-    R = links.map(k => pl.P(k.b, false)),
-    Q = links.map(k => leafRot(l0, ...pl.P(k.b, true).slice(0, 2), a));
-  // T lies on the circle of the radius L_i round A_i − Q_i for both links
-  const c1 = [A[0][0] - Q[0][0], A[0][1] - Q[0][1]],
-    c2 = [A[1][0] - Q[1][0], A[1][1] - Q[1][1]],
-    r1 = links[0].L,
-    r2 = links[1].L;
-  const dx = c2[0] - c1[0],
-    dy = c2[1] - c1[1],
-    dd = Math.hypot(dx, dy);
-  if (dd < 1e-9 || dd > r1 + r2 || dd < Math.abs(r1 - r2)) return null;
-  const f = (r1 * r1 - r2 * r2 + dd * dd) / (2 * dd),
-    h = Math.sqrt(Math.max(0, r1 * r1 - f * f));
-  const mx = c1[0] + (f * dx) / dd,
-    my = c1[1] + (f * dy) / dd;
-  const sols = [
-    [mx - (h * dy) / dd, my + (h * dx) / dd],
-    [mx + (h * dy) / dd, my - (h * dx) / dd]
-  ];
-  const n = [pl.B[2][0], pl.B[2][1]];
-  const T = sols.sort((p, q) => q[0] * n[0] + q[1] * n[1] - (p[0] * n[0] + p[1] * n[1]))[0];
-  return { T, A, R, E: Q.map(q => [q[0] + T[0], q[1] + T[1]]), links };
+function seatOf(rec, l, M) {
+  const gap = (rec.meta.kin && +rec.meta.kin.gap) || 0;
+  if (!gap) return { gap: 0, clear: 0, sink: 0 };
+  const e = l.dir > 0 ? l.hs : M.W - l.hs;
+  const clear = e - jambFace(M.frPts, e);
+  return { gap, clear, sink: (gap - clear) / 2 };
+}
+/** The pose of a scissor by the angle `ph` of the arm «axis of link 1 — common axis» in the plane (x, z) of the model (see hingeKinOf). */
+function scissorPose(k, ph) {
+  const [px, pz] = k.p,
+    [sx, sz] = k.s,
+    cz = k.c[1];
+  const a = Math.hypot(px, cz - pz),
+    b = Math.hypot(sx, cz - sz);
+  const c = [-px + a * Math.cos(ph), pz + a * Math.sin(ph)];
+  // the slider of link 2 stays in the slot x = −sx of the left half, link 2 is rigid
+  const z2 = c[1] - Math.sqrt(Math.max(0, b * b - (c[0] + sx) ** 2));
+  const t1 = ph - Math.atan2(cz - pz, px);
+  let t2 = Math.atan2(z2 - c[1], -sx - c[0]) - Math.atan2(sz - cz, -sx);
+  t2 -= 2 * Math.PI * Math.round(t2 / (2 * Math.PI));
+  return { c, t: [t1, t2], slide: z2, turn: t1 + t2 };
 }
 /**
- * The kinematics of the hinges of a leaf open by `a`° for the plan of its models: { show — the links are drawn, w — how far the
- * leaf follows the four-bar, shift [s, d] — the shift of the leaf (leafRot adds it), k — hingeKinOf }; null without links.
+ * The scissor of a concealed hinge (`meta.kin` with `type: 'scissor'`) in a door open by `a`°. Two links are joined by a common axis `c`
+ * in their middle; link 1 has its fixed axis in the left half (−p) and a slider in the slot of the right one (+s, the slot runs along
+ * z), link 2 — the other way round. The halves mirror each other about the bisector through `c`, one degree of freedom; the solution is
+ * exact from the closed door (0°) to the flat pose of the drawing (180°). In the plane (x, z) of the model, the left half stands still.
+ * @param {object} rec the record of the hinge model
+ * @param {number} a the angle of the leaf, °
+ * @returns {{c:number[], t:number[], slide:number, turn:number, right:Function}|null} c — the common axis, t — the turns of the links,
+ *   slide — the depth of the sliders in the slots, turn — the turn of the right half, right(x, z) — a point of it; null — no scissor
+ */
+function hingeKinOf(rec, a) {
+  const k = rec && rec.meta && rec.meta.kin;
+  if (!k || k.type !== 'scissor') return null;
+  const flat = Math.atan2(k.c[1] - k.p[1], k.p[0]);
+  let lo = flat,
+    hi = flat + 2.6;
+  const want = ((180 - a) * Math.PI) / 180;
+  for (let i = 0; i < 50; i++) {
+    const m = (lo + hi) / 2;
+    if (scissorPose(k, m).turn < want) lo = m;
+    else hi = m;
+  }
+  const q = scissorPose(k, (lo + hi) / 2);
+  const rot = (x, z, t) => [x * Math.cos(t) - z * Math.sin(t), x * Math.sin(t) + z * Math.cos(t)];
+  // the fixed axis of link 2 carries the right half
+  const u = rot(k.p[0], k.p[1] - k.c[1], q.t[1]),
+    v = rot(k.p[0], k.p[1], q.turn);
+  const T = [q.c[0] + u[0] - v[0], q.c[1] + u[1] - v[1]];
+  const right = (x, z) => {
+    const w = rot(x, z, q.turn);
+    return [w[0] + T[0], w[1] + T[1]];
+  };
+  return { ...q, right };
+}
+/**
+ * The shift [s, d] of the leaf on a scissor (leafRot adds it to the turn round the hinge edge): the axis of link 2 in the leaf goes where
+ * the scissor holds it. Zero in a closed door.
  * @param {object} rec the record of the hinge model
  * @param {object} pl placeOf of one hinge
  * @param {object} l the leaf
  * @param {number} a the angle of the leaf, °
+ * @param {object} q hingeKinOf at the same angle
  */
-function hingeKinAt(rec, pl, l, a) {
-  if (!(a > 0)) return null;
-  const k = hingeKinOf(rec, pl, l, a);
-  if (!k) return null;
-  const from = kinInOf(rec);
-  const w = a >= from ? 1 : smoother(a / from);
-  return { show: a >= from, w, shift: [k.T[0] * w, k.T[1] * w], k };
+function hingeShift(rec, pl, l, a, q) {
+  const [x, z] = rec.meta.kin.p;
+  const w = q.right(x, z),
+    to = pl.P([w[0], 0, w[1]], false),
+    from = leafRot({ ...l, hw: null }, ...pl.P([x, 0, z], true).slice(0, 2), a);
+  return [to[0] - from[0], to[1] - from[1]];
 }
 /**
  * The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame,
@@ -182558,18 +182577,23 @@ function doorHwPlan(l, M, c, hz, hp) {
   if (hm) {
     const D = pk.hinge.meta.door;
     plan.hinge = { rec: pk.hinge, m: hm };
+    const seat = seatOf(pk.hinge, l, M);
+    const s0 = l.hs - l.dir * (seat.clear + seat.sink);
     for (const z of hz) {
-      const pl = placeOf(D, l.dir, [l.hs, D.at === 'mid' ? dm : l.dp, z]);
+      const at = [seat.gap ? s0 : l.hs, D.at === 'mid' ? dm : l.dp, z];
+      const pl = placeOf(D, l.dir, at, seat.gap, CUT_OVER + Math.max(0, seat.sink));
       plan.hinges.push(pl);
       plan.leafCuts.push(...doorCutsOf(pk.hinge.meta.cut, 'leaf', pl, true));
       plan.frameCuts.push(...doorCutsOf(pk.hinge.meta.cut, 'frame', pl, false));
     }
-    // the links of a concealed hinge: the leaf goes as the coupler of the four-bar (the same shift for every hinge of the leaf)
+    // a concealed hinge: the leaf goes as the scissor leads it (the same shift for every hinge of the leaf)
     const open = Math.max(0, Math.min(110, +c.open || 0));
-    const kin = plan.hinges.length ? hingeKinAt(pk.hinge, plan.hinges[0], l, open) : null;
+    const kin = plan.hinges.length ? hingeKinOf(pk.hinge, open) : null;
     if (kin) {
-      plan.kin = { ...kin, a: open, per: plan.hinges.map(pl => hingeKinOf(pk.hinge, pl, l, open)) };
-      plan.shiftAt = ang => (Math.abs(ang - open) < 1e-9 ? plan.kin.shift : null);
+      plan.kin = { ...kin, a: open, seat };
+      const shift = hingeShift(pk.hinge, plan.hinges[0], l, open, kin);
+      plan.shiftAt = a =>
+        Math.abs(a - open) < 1e-9 ? shift : hingeShift(pk.hinge, plan.hinges[0], l, a, hingeKinOf(pk.hinge, a));
     }
   }
   const lm_ = l.act ? ld(pk.lock) : null;
@@ -182603,9 +182627,8 @@ function doorHwPlan(l, M, c, hz, hp) {
 const partIds = (m, D, keep) => Object.keys(m.parts).filter(id => !(D.hide || []).includes(id) && keep(id));
 /**
  * Draws the hinge models of a plan: the fixed parts into the frame builder `mb`, the moving parts (`meta.kin.moving`) turned to the closed
- * door into the leaf builder `lm` (they turn with the leaf); the parts of `meta.door.hide` (links folded inside the bodies) are not drawn
- * in a closed door; in a door open by `meta.kin.showFrom`° (else KIN_IN°) and more the links of `meta.kin.links` are drawn into the frame builder, each turned
- * round its axis to its end on the moving half (the four-bar, hingeKinOf), with their axes.
+ * door into the leaf builder `lm` (they turn with the leaf); the parts of the links of a scissor (`meta.kin.links[i].parts`: the link, its
+ * slider, the common axis) — into the frame builder, turned round the common axis as the scissor holds them at the angle of the leaf.
  * @param {object} plan doorHwPlan
  * @param {object} mb the frame builder
  * @param {object} lm the leaf builder
@@ -182615,56 +182638,34 @@ function doorHingesPut(plan, mb, lm, col) {
   if (!plan || !plan.hinge) return;
   const { rec, m } = plan.hinge,
     D = rec.meta.door,
-    mov = new Set((rec.meta.kin && rec.meta.kin.moving) || []);
-  const kin = plan.kin && plan.kin.show ? plan.kin : null;
-  const links = (kin && rec.meta.kin.links) || [];
-  const linkIds = new Set(links.map(k => k.part));
-  // an open door shows the links and the axes of its four-bar (hidden while they are folded in a closed one)
-  const D2 = kin
-    ? { ...D, hide: (D.hide || []).filter(id => !linkIds.has(id) && !links.some(k => k.pins.includes(id))) }
-    : D;
-  plan.hinges.forEach((pl, hi) => {
+    K = rec.meta.kin || {},
+    mov = new Set(K.moving || []);
+  const links = (plan.kin && K.links) || [],
+    linked = new Set(links.flatMap(k => k.parts));
+  for (const pl of plan.hinges) {
     for (const [b, mv] of [
       [mb, false],
       [lm, true]
     ]) {
+      const ids = partIds(m, D, id => !linked.has(id) && mov.has(id) === mv);
       b.hw(true);
-      libModelPut(
-        b,
-        m,
-        partIds(m, D2, id => !linkIds.has(id) && mov.has(id) === mv),
-        (x, y, z) => pl.P([x, y, z], mv),
-        pl.det < 0,
-        col
-      );
+      libModelPut(b, m, ids, (x, y, z) => pl.P([x, y, z], mv), pl.det < 0, col);
       b.hw(false);
     }
-    const k = kin && kin.per[hi];
-    if (!k) return;
-    // each link turns round its axis in the frame from its rest pose (the drawing: along the cards) to its end on the moving half
     mb.hw(true);
-    links.forEach((lk, i) => {
-      const A = k.A[i],
-        r = Math.atan2(k.R[i][1] - A[1], k.R[i][0] - A[0]),
-        e = Math.atan2(k.E[i][1] - A[1], k.E[i][0] - A[0]),
-        cs = Math.cos(e - r),
-        sn = Math.sin(e - r);
-      libModelPut(
-        mb,
-        m,
-        [lk.part],
-        (x, y, z) => {
-          const p = pl.P([x, y, z], false),
-            u = p[0] - A[0],
-            v = p[1] - A[1];
-          return [A[0] + u * cs - v * sn, A[1] + u * sn + v * cs, p[2]];
-        },
-        pl.det < 0,
-        col
-      );
+    links.forEach((k, i) => {
+      const { c, t } = plan.kin,
+        cs = Math.cos(t[i]),
+        sn = Math.sin(t[i]);
+      const at = (x, y, z) => {
+        const u = x - K.c[0],
+          v = z - K.c[1];
+        return pl.P([c[0] + u * cs - v * sn, y, c[1] + u * sn + v * cs], false);
+      };
+      libModelPut(mb, m, k.parts, at, pl.det < 0, col);
     });
     mb.hw(false);
-  });
+  }
 }
 /**
  * Draws the lock and the cylinder of a plan: the lock into the leaf (the parts of `meta.door.frame` — the strike — into the frame builder),
@@ -184735,7 +184736,8 @@ function glassSheets(e) {
  * Hinge mortises, mm: in the leaf edge and the frame. card — two cards mortised flush (card 100 × 30 × 2.5);
  * butterfly — surface mounted, no mortise; barrel — two threaded pins in drilled holes; hidden — a 3D concealed hinge
  * (plate and body in a two-step pocket; `frameSteps` — the pocket of the frame where it differs from the leaf one,
- * `frameDepth` — how deep the pocket goes into the jamb, the jamb is thickened under it: frameForHinges).
+ * `frameDepth` — how deep the pocket goes into the jamb, the jamb is thickened under it: frameForHinges; `clear` — the gap between
+ * the leaf and the jamb on the side of the hinges: hingeClear).
  */
 const HINGE_MILL = {
   card: {
@@ -184764,7 +184766,7 @@ const HINGE_MILL = {
     n: 'Скрытая петля 3D',
     // Morelli HH-1 / HH-2, the scheme of the mortise of the maker (the instruction of HH-2, «Схема врезки (совпадает с HH-1)»,
     // «Коробка» / «Дверь»): the plate pocket 110 × 24 (12 + 12 from the axis), 5 deep in the frame and 7 in the leaf; the body
-    // pocket 78 long, 27 deep; the screws at 92; the pocket 4 from the face; the gap 1.5 … 4.5. The deeper half of the hinge
+    // pocket 78 long, 27 deep; the screws at 92; the pocket 4 from the face; the gap 1.6 … 4.6. The deeper half of the hinge
     // (the plate 110 with the holes A, the body 26) goes into the frame, the half with the oval holes B and the holes F «для
     // крепления двери» (the plate 105, the body 25.5) — into the leaf.
     steps: [
@@ -184776,6 +184778,8 @@ const HINGE_MILL = {
       { L: 78, W: 24, D: 27, nm: 'корпус' }
     ],
     frameDepth: 27,
+    // the gap between the leaf and the jamb on the side of the hinges, mm (the owner, 2026-12-22; the maker: 1.6 … 4.6)
+    clear: 3,
     screws: 6,
     sd: 5,
     dwg: {
@@ -184788,7 +184792,7 @@ const HINGE_MILL = {
       card: { frame: 110, leaf: 105 },
       depth: { frame: 26, leaf: 25.5 },
       face: 4,
-      gap: [1.5, 4.5],
+      gap: [1.6, 4.6],
       pitch: 92,
       hd: 5
     }
@@ -184820,6 +184824,22 @@ function frameForHinges(fr, c) {
   for (const k of Object.keys(fr.an)) an[k] = k === 'B' ? fr.an[k] : mv(fr.an[k]);
   return { ...fr, pts: fr.pts.map(mv), an, jamb: need, base: fr.id };
 }
+
+/**
+ * How much further than usual the leaf stands from the jamb on the side of its hinges, mm: a concealed hinge needs its own gap
+ * (`HINGE_MILL[type].clear`), the other sides of the leaf and the doors on other hinges keep the gap of the frame profile.
+ * @param {object} c the configuration of the door (e.cfg)
+ * @param {number[][]} frPts the frame section [s, depth], s from the edge of the opening
+ * @param {number} Lx the usual edge of the leaf (s)
+ * @returns {number}
+ */
+function hingeClear(c, frPts, Lx) {
+  const HM = c && c.hinges && HINGE_MILL[c.hinges.type];
+  if (!HM || !HM.clear || c.mode === 'entry') return 0;
+  return Math.max(0, HM.clear - (Lx - jambFace(frPts, Lx)));
+}
+/** The face of the jamb (s) that the edge `x` of a leaf looks at: the nearest point of the frame section before it. */
+const jambFace = (frPts, x) => Math.max(...frPts.map(p => p[0]).filter(s => s < x));
 
 // ===== blocks/building/openings/opening-panels.js =====
 /**
@@ -212534,7 +212554,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'building-doorcyl',
-    o: 217504,
+    o: 216688,
     n: 42632
   },
   {
@@ -212848,7 +212868,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'building-doorcyl',
-    o: 260136,
+    o: 259320,
     n: 39044
   },
   {
@@ -213162,7 +213182,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'building-doorcyl',
-    o: 299180,
+    o: 298364,
     n: 39044
   },
   {
@@ -213476,7 +213496,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'building-doorcyl',
-    o: 338224,
+    o: 337408,
     n: 39044
   },
   {
@@ -224282,8 +224302,8 @@ const LIBMODELS = [
     name: 'Петля скрытая Morelli HH-1/HH-2',
     def: false,
     file: 'morelli-hh.kmb',
-    bbox: [-30.5, -55, -26, 30.5, 55, 9.7],
-    tris: 5985,
+    bbox: [-30.5, -55, -26, 30.5, 55, 9.8],
+    tris: 5709,
     parts: [
       'plateL',
       'plateR',
@@ -224303,27 +224323,29 @@ const LIBMODELS = [
       'boltD',
       'link1',
       'link2',
+      'pinC',
       'pin1L',
       'pin1R',
       'pin2L',
-      'pin2R'
+      'pin2R',
+      'rodL',
+      'rodR'
     ],
     meta: {
       kind: 'hidden-hinge',
       door: {
         key: 'hidden',
-        at: 'mid',
+        at: 'face',
         axes: {
           x: 't',
           y: 'z',
           z: 'n'
         },
-        o: [-18.5, 0, 0],
+        o: [-2.5, 0, 0],
         closed: [-1, 1, -1],
-        hide: ['link1', 'link2', 'pin1L', 'pin1R', 'pin2L', 'pin2R'],
-        note: 'левая карта (110, корпус 26 — более глубокая, отверстия A «для крепежа») — в коробке, правая (105, корпус 25,5, овалы B и отверстия F «для крепления двери», meta.kin.moving) — в кромке полотна: инструкция Morelli HH-2 («Схема петли», «Схема врезки — Коробка / Дверь»), правило владельца 2026-12-14; чертёж — петля раскрыта на 180° (карты в одной плоскости), закрытая дверь — правая половина повёрнута на 180° вокруг оси Y (карты лицом к лицу, по центру толщины полотна); звенья и щёки осей в закрытой двери сложены в корпусах — не рисуются, в открытой — по четырёхзвеннику meta.kin.links'
+        note: 'левая карта (110, корпус 26 — более глубокая, отверстия A «для крепежа») — в коробке, правая (105, корпус 25,5, овалы B и отверстия F «для крепления двери», meta.kin.moving) — в кромке полотна: инструкция Morelli HH-2, правило владельца 2026-12-14; кромка карты — в 4 мм от пласти со стороны открывания (разрез закрытой двери: «4» от общей пласти коробки и полотна, у которой стоят оси; -6,5 + 4 = -2,5); чертёж — петля раскрыта на 180°, закрытая дверь — правая половина повёрнута на 180° вокруг оси Y, лица карт на расстоянии meta.kin.gap; звенья рисуются при любом угле двери'
       },
-      pose: 'как на чертеже: дверь закрыта, карты рядом в одной плоскости (лицевая z = 0, корпуса вниз), звенья над планками',
+      pose: 'как на чертеже: петля раскрыта на 180°, карты рядом в одной плоскости (лицевая z = 0, корпуса вниз), звенья над планками',
       cardW: 24,
       gap: 13,
       cardL: {
@@ -224336,32 +224358,38 @@ const LIBMODELS = [
         left: 26,
         right: 25.5
       },
-      faceT: 3.7,
-      humpH: 9.7,
-      dimsFromDrawing: ['24', '13', '110', '105', '92', 'Ø5', '26', '25,5', 'F Ø3,5 (текст чертежа)'],
+      faceT: {
+        left: 4.9,
+        right: 6.9
+      },
+      humpH: 9.9,
+      dimsFromDrawing: [
+        '24',
+        '13',
+        '110',
+        '105',
+        '92',
+        'Ø5',
+        '26',
+        '25,5',
+        '78 (корпус, схема врезки)',
+        '4 (от пласти до карты)',
+        '1,6…4,6 (зазор коробка — полотно)',
+        'F Ø3,5 (текст чертежа)'
+      ],
       dimsMeasured: [
-        'промер чертежа 1,25 px/мм, точность ±0,5 мм',
-        'фланец (планка) 3,7; корпус под фланцем 22 на глубину 14, ниже 19 до полной глубины 26 / 25,5 (как в первой версии)',
-        'средний вырез фланца (карман звеньев): по длине ±18,5 от середины, открыт к зазору, перемычка у дальней кромки 2',
-        'левая карта: отверстия A Ø5 с зенковкой Ø10 (конус 90°); болты C в колодцах Ø10,5 — 3,3 от оси карты к наружной кромке, ±30,4; блок эксцентрика E в вырезе, эксцентрик 3,3 от оси, +9,7; окна защёлок накладок 2,4 × 3,2 на ±9,5 от оси, ±37,5',
-        'правая карта: овалы B 4,5 × 7,5 с фаской 1 на оси отверстий (92); окна 9 × 9 с ползуном и отверстием F Ø3,5 на ±27,1; блок болта D в вырезе, болт 3,0 от оси, −10; окна защёлок 1,8 × 5 на ±9,5, ±37,5',
-        'звенья: ширина 16, проушины R2,7 вокруг осей Ø3,5 в кармане корпусов (оси — вычислено, mz5); горб над лицевой плоскостью 9,7 (вид сбоку: 9,6–10,4), толщина под площадкой горба 6'
+        'карты: толщина 4,9 и 6,9 (вид сбоку); корпуса 78 × 24, левый со ступенью 10,9 и носками под болты C, правый — 12',
+        'окно левой карты: вырез звеньев ±24,2 от середины, вырезы болтов C ±34,9; правой — ±24,2 и гнёзда F ±31,5; овалы B с цековкой, открытой на торец',
+        'звенья: ширина 15,3 и 15,8, горб 9,9 над лицом карт; проушина R3,8 у неподвижной оси, конец R2,5 у ползуна',
+        'крестовина (разрез закрытой двери, 8,6…9 px/мм, точность ±0,4 мм): неподвижные оси — 4,2 от кромки карты, 9,8 между собой; плечо ось — общая ось 14,2; ползуны 21 от лица карты'
       ],
       shape: {
-        note: 'форма не с размерных линий (оценка по схеме петли и фото семейства): фаска фланца 0,5; дно корпуса со скруглением R2, фаска ступени 0,6; головки болтов C, D, E — с внутренним шестигранником (на чертеже HH-4 того же семейства шестигранники видны; на чертеже HH-1/HH-2 — кружки); глубина кармана звеньев 9,5; звенья — литой профиль-арка (mz5): проушина в кармане, шейка 3,3–3,5, стойка, горб с площадкой и выборка снизу, радиусы 1–3, фаски торцов 0,6 — контур вписан в область, свободную при 10…110°; опорные щёки осей — условные',
-        flangeChamfer: 0.5,
-        bodyBottomFillet: 2,
-        stepChamfer: 0.6,
-        pocketDepth: 9.5,
-        linkT: 6
+        note: 'оценка (на чертеже не видно): глубина карманов 24,9, стенки блоков, пазы ползунов, стержни у дна карманов, фаски 0,3 × 0,6, шестигранники винтов'
       },
       notes: [
-        'читаемость чертежа: на размерных линиях длины карт видно «110» и «105» (отношение 1 : 0,956 подтверждено по пикселям); в задании владельца — «110 / 116»: принято 110 и 105, значение 116 не подтверждено — уточнить',
-        'схема петли показывает изделие без декоративных накладок (на общем виде накладки со стрелками закрывают фланцы): модель — без накладок, как схема; надписи и стрелки не смоделированы',
-        'кинематика модели — упрощённый плоский четырёхзвенник (mz5: оси звеньев в кармане корпусов, z = −3,0…−5,4, длины 27,94 и 27,7 — вычислено): у изделия звеньев больше; опорные щёки осей в модели условные (части pin*)',
-        'теги частей прежние: bolt* — «Винт регулировки» (boltL1 / boltL2 — болты C, boltE — эксцентрик E, boltD — болт D, boltR1 / boltR2 — втулки отверстий F Ø3,5 с зенковкой), block* — «Блок регулировки» (blockR1 / blockR2 — ползуны окон F)',
-        'схема врезки (коробка / полотно) на чертеже читается плохо: ширина паза 12 + 12 = 24 (вычислено по двум размерным линиям 12), длины и глубины — по габариту корпусов 110 / 105 и 26 / 25,5; остальные числа схемы — «уточнить»',
-        'фото для сверки формы: Morelli HH-4 (то же семейство: 24 | 13 | 24, 110 / 105 / 92), 21vek.by, карточка hh4b_morelli, фото и чертёж DIMENSIONI (просмотрено 2026-12-14); фото именно HH-1 / HH-2 найти не удалось — уточнить'
+        'читаемость чертежа: длины карт «110» и «105»; в задании владельца — «110 / 116»: значение 116 не подтверждено — уточнить',
+        'схема петли показывает изделие без декоративных накладок: модель — без накладок',
+        'теги частей: bolt* — «Винт регулировки» (boltL1 / boltL2 — болты C, boltE — эксцентрик E, boltD — болт D, boltR1 / boltR2 — винты F Ø3,5), block* и rod* — «Блок регулировки»'
       ],
       mortise: {
         width: 24,
@@ -224369,60 +224397,47 @@ const LIBMODELS = [
           left: 110,
           right: 105
         },
+        body: 78,
         depth: {
           left: 26,
           right: 25.5
         },
-        note: 'вычислено по габариту корпусов; числа схемы врезки нечитаемы — уточнить'
+        note: 'выборки 3D — по телам модели; чертёж двери — по схеме врезки производителя (HINGE_MILL: 110 × 24 на 5 / 7, корпус 78 × 24 на 27)'
       },
       kin: {
-        axis: {
-          p: [10.6, 0, -5.4],
-          dir: [0, 1, 0]
-        },
-        fixed: ['plateL', 'bodyLU', 'bodyLD', 'blockL', 'boltL1', 'boltL2', 'boltE', 'link2', 'pin1L', 'pin2L'],
+        type: 'scissor',
+        gap: 3,
+        p: [10.5, -3.4],
+        s: [16.5, -10.647],
+        c: [0, 6.2],
+        arms: [14.227, 23.581],
+        links: [
+          {
+            part: 'link1',
+            parts: ['link1', 'pin1R', 'pinC']
+          },
+          {
+            part: 'link2',
+            parts: ['link2', 'pin2L']
+          }
+        ],
+        fixed: ['plateL', 'bodyLU', 'bodyLD', 'blockL', 'boltL1', 'boltL2', 'boltE', 'rodL', 'pin1L'],
         moving: [
           'plateR',
           'bodyRU',
           'bodyRD',
+          'blockD',
           'blockR1',
           'blockR2',
-          'blockD',
           'boltR1',
           'boltR2',
           'boltD',
-          'pin1R',
+          'rodR',
           'pin2R'
         ],
-        rotate: {
-          about: [-1.21, 0, 1.33],
-          dir: [0, 1, 0],
-          deg: -90,
-          shift: [0, 0, 0]
-        },
-        note: 'открытие 90°: правая карта с корпусом повёрнута на 90° вокруг полюса `rotate.about` (ось Y; x → z) — так, что оба звена, повёрнутые вокруг своих осей в левой карте, сходятся на осях правой карты (четырёхзвенник в плоскости XZ, длины между осями 27,94 и 27,7 сохранены; решение вычислено по двери: ребро полотна — ось поворота, сдвиг полотна по четырёхзвеннику); корпуса стоят под прямым углом',
-        links: [
-          {
-            part: 'link1',
-            pins: ['pin1L', 'pin1R'],
-            a: [-10.6, 0, -4.5],
-            b: [17.3, 0, -3],
-            L: 27.94
-          },
-          {
-            part: 'link2',
-            pins: ['pin2L', 'pin2R'],
-            a: [-17, 0, -3],
-            b: [10.6, 0, -5.4],
-            L: 27.704
-          }
-        ],
-        linksNote:
-          'звенья четырёхзвенника (mz5, 2026-12-15, правило владельца: оси в глубине корпусов, звенья видны с 10°): центры осей — в кармане звеньев корпусов (x = −10,6 / 17,3 и −17 / 10,6; z = −4,5 / −3,0 и −3,0 / −5,4; длины 27,94 и 27,7 — вычислено подбором, scratchpad/mz5/work); ось `a` — в неподвижной половине (коробка), `b` — в подвижной (полотно); в двери звенья поворачиваются вокруг `a` по углу полотна (door-models.js hingeKinOf) и рисуются с угла `showFrom` = 10°, ниже — сложены (не рисуются, meta.door.hide), полотно плавно приходит к четырёхзвеннику; запас от заклинивания `minLinkAngle` — наименьший угол между звеньями на ходе 10…110°: 22,1° (при 110°; звенья параллельны — мёртвая точка); сдвиг полотна при 10° — 16,43 мм вдоль стены от петлевой стойки и 0,7 мм поперёк; звенья-арки (ушко в кармане, шейка, стойка, горб 9,7) при 10…110° не ближе 0,3 мм к корпусам, картам, блокам, болтам и дереву коробки и полотна (контуры — morelli_links.py, проверка — тест 1320 по замкнутым телам); карман звеньев (дно −9,5) и корпуса не менялись',
-        closeNote:
-          'замыкание четырёхзвенника в закрытой двери (расчёт mz4): при осях звеньев внутри корпусов и ребре полотна в 1 мм от коробки полотно на ходе 0…110° входит в коробку — у изделия звеньев больше; mz5: оси в кармане корпусов, четырёхзвенник в закрытой двери не замкнут на 19,11 мм (сдвиг полотна в начале хода, при 10° — 16,45 мм; раньше — 20,4 мм к 30°), от 0 до 10° полотно плавно приходит к четырёхзвеннику; наибольший сдвиг полотна поперёк стены наружу — 1,21 мм (раньше 13,1), полотно в коробку не входит (кромка полотна не ближе 0,88 мм к лицу коробки)',
-        showFrom: 10,
-        minLinkAngle: 22.1
+        note: 'крестовина («ножницы») по разрезу закрытой двери: звенья link1 и link2 скреплены общей осью c; звено 1 — неподвижная ось p в левой половине (−x) и ползун s в пазу правой, звено 2 — зеркально; половины зеркальны относительно биссектрисы через c; p, s, c — (x, z) в позе чертежа (180°), arms — плечи p–c и s–c; замыкание точное при 0…180° (morelli_kin.py, door-models.js hingeKinOf, тест 1320)',
+        gapNote:
+          'зазор между лицами карт закрытой двери: чертёж 1,6…4,6 (регулировка ±1,5), рабочий 3 (правило владельца 2026-12-22); зазор двери со стороны петель — тот же (HINGE_MILL.hidden.clear), карты заподлицо с кромкой полотна и лицом коробки; просвет между углами полотна и коробки на ходе 0…110° — не меньше 1,0 мм (расчёт; при 1,6 — 0,05, при 1 — заход 0,38)'
       },
       doorRange: 'межкомнатные двери (не входные)',
       use: ['door-interior'],
@@ -224431,19 +224446,6 @@ const LIBMODELS = [
           id: 'cardR',
           host: 'leaf',
           poly: [
-            [6.5, -40.5],
-            [6.909, -43.606],
-            [8.108, -46.5],
-            [10.015, -48.985],
-            [12.5, -50.892],
-            [15.394, -52.091],
-            [18.5, -52.5],
-            [21.606, -52.091],
-            [24.5, -50.892],
-            [26.985, -48.985],
-            [28.892, -46.5],
-            [30.091, -43.606],
-            [30.5, -40.5],
             [30.5, 40.5],
             [30.091, 43.606],
             [28.892, 46.5],
@@ -224456,100 +224458,65 @@ const LIBMODELS = [
             [10.015, 48.985],
             [8.108, 46.5],
             [6.909, 43.606],
-            [6.5, 40.5]
+            [6.5, 40.5],
+            [6.5, -40.5],
+            [6.909, -43.606],
+            [8.108, -46.5],
+            [10.015, -48.985],
+            [12.5, -50.892],
+            [15.394, -52.091],
+            [18.5, -52.5],
+            [21.606, -52.091],
+            [24.5, -50.892],
+            [26.985, -48.985],
+            [28.892, -46.5],
+            [30.091, -43.606],
+            [30.5, -40.5]
           ],
           a: 'z',
-          t: [-3.7, 0],
+          t: [-6.9, 0],
           open: '+z',
-          n: 'выборка карты 24 × 105 × 3,7 (plateR)'
+          n: 'выборка карты 24 × 105 × 6,9 (plateR)'
         },
         {
-          id: 'bodyRU',
+          id: 'bodyR',
           host: 'leaf',
           poly: [
-            [7.5, -40.5],
-            [7.875, -43.347],
-            [8.974, -46],
-            [10.722, -48.278],
-            [13, -50.026],
-            [15.653, -51.125],
-            [18.5, -51.5],
-            [21.347, -51.125],
-            [24, -50.026],
-            [26.278, -48.278],
-            [28.026, -46],
-            [29.125, -43.347],
-            [29.5, -40.5],
-            [29.5, 40.5],
-            [29.125, 43.347],
-            [28.026, 46],
-            [26.278, 48.278],
-            [24, 50.026],
-            [21.347, 51.125],
-            [18.5, 51.5],
-            [15.653, 51.125],
-            [13, 50.026],
-            [10.722, 48.278],
-            [8.974, 46],
-            [7.875, 43.347],
-            [7.5, 40.5]
+            [30.5, 27],
+            [30.091, 30.106],
+            [28.892, 33],
+            [26.985, 35.485],
+            [24.5, 37.392],
+            [21.606, 38.591],
+            [18.5, 39],
+            [15.394, 38.591],
+            [12.5, 37.392],
+            [10.015, 35.485],
+            [8.108, 33],
+            [6.909, 30.106],
+            [6.5, 27],
+            [6.5, -27],
+            [6.909, -30.106],
+            [8.108, -33],
+            [10.015, -35.485],
+            [12.5, -37.392],
+            [15.394, -38.591],
+            [18.5, -39],
+            [21.606, -38.591],
+            [24.5, -37.392],
+            [26.985, -35.485],
+            [28.892, -33],
+            [30.091, -30.106],
+            [30.5, -27]
           ],
           a: 'z',
-          t: [-14, -3.7],
-          n: 'корпус, верх 22 × 103 до глубины 14 (bodyRU)'
-        },
-        {
-          id: 'bodyRD',
-          host: 'leaf',
-          poly: [
-            [9, -40],
-            [9.324, -42.459],
-            [10.273, -44.75],
-            [11.783, -46.718],
-            [13.75, -48.227],
-            [16.041, -49.176],
-            [18.5, -49.5],
-            [20.959, -49.176],
-            [23.25, -48.227],
-            [25.218, -46.718],
-            [26.727, -44.75],
-            [27.676, -42.459],
-            [28, -40],
-            [28, 40],
-            [27.676, 42.459],
-            [26.727, 44.75],
-            [25.218, 46.718],
-            [23.25, 48.227],
-            [20.959, 49.176],
-            [18.5, 49.5],
-            [16.041, 49.176],
-            [13.75, 48.227],
-            [11.783, 46.718],
-            [10.273, 44.75],
-            [9.324, 42.459],
-            [9, 40]
-          ],
-          a: 'z',
-          t: [-25.5, -14],
-          n: 'корпус, низ 19 × 99 до глубины 25,5 (bodyRD)'
+          t: [-25.5, -6.9],
+          n: 'гнездо корпуса 24 × 78 до глубины 25,5 (bodyRU, bodyRD)'
         },
         {
           id: 'cardL',
           host: 'frame',
           poly: [
-            [-30.5, -43],
-            [-30.091, -46.106],
-            [-28.892, -49],
-            [-26.985, -51.485],
-            [-24.5, -53.392],
-            [-21.606, -54.591],
-            [-18.5, -55],
-            [-15.394, -54.591],
-            [-12.5, -53.392],
-            [-10.015, -51.485],
-            [-8.108, -49],
-            [-6.909, -46.106],
-            [-6.5, -43],
             [-6.5, 43],
             [-6.909, 46.106],
             [-8.108, 49],
@@ -224562,82 +224529,60 @@ const LIBMODELS = [
             [-26.985, 51.485],
             [-28.892, 49],
             [-30.091, 46.106],
-            [-30.5, 43]
+            [-30.5, 43],
+            [-30.5, -43],
+            [-30.091, -46.106],
+            [-28.892, -49],
+            [-26.985, -51.485],
+            [-24.5, -53.392],
+            [-21.606, -54.591],
+            [-18.5, -55],
+            [-15.394, -54.591],
+            [-12.5, -53.392],
+            [-10.015, -51.485],
+            [-8.108, -49],
+            [-6.909, -46.106],
+            [-6.5, -43]
           ],
           a: 'z',
-          t: [-3.7, 0],
+          t: [-4.9, 0],
           open: '+z',
-          n: 'выборка карты 24 × 110 × 3,7 (plateL)'
+          n: 'выборка карты 24 × 110 × 4,9 (plateL)'
         },
         {
-          id: 'bodyLU',
+          id: 'bodyL',
           host: 'frame',
           poly: [
-            [-29.5, -43],
-            [-29.125, -45.847],
-            [-28.026, -48.5],
-            [-26.278, -50.778],
-            [-24, -52.526],
-            [-21.347, -53.625],
-            [-18.5, -54],
-            [-15.653, -53.625],
-            [-13, -52.526],
-            [-10.722, -50.778],
-            [-8.974, -48.5],
-            [-7.875, -45.847],
-            [-7.5, -43],
-            [-7.5, 43],
-            [-7.875, 45.847],
-            [-8.974, 48.5],
-            [-10.722, 50.778],
-            [-13, 52.526],
-            [-15.653, 53.625],
-            [-18.5, 54],
-            [-21.347, 53.625],
-            [-24, 52.526],
-            [-26.278, 50.778],
-            [-28.026, 48.5],
-            [-29.125, 45.847],
-            [-29.5, 43]
+            [-6.5, 27],
+            [-6.909, 30.106],
+            [-8.108, 33],
+            [-10.015, 35.485],
+            [-12.5, 37.392],
+            [-15.394, 38.591],
+            [-18.5, 39],
+            [-21.606, 38.591],
+            [-24.5, 37.392],
+            [-26.985, 35.485],
+            [-28.892, 33],
+            [-30.091, 30.106],
+            [-30.5, 27],
+            [-30.5, -27],
+            [-30.091, -30.106],
+            [-28.892, -33],
+            [-26.985, -35.485],
+            [-24.5, -37.392],
+            [-21.606, -38.591],
+            [-18.5, -39],
+            [-15.394, -38.591],
+            [-12.5, -37.392],
+            [-10.015, -35.485],
+            [-8.108, -33],
+            [-6.909, -30.106],
+            [-6.5, -27]
           ],
           a: 'z',
-          t: [-14, -3.7],
-          n: 'корпус, верх 22 × 108 до глубины 14 (bodyLU)'
-        },
-        {
-          id: 'bodyLD',
-          host: 'frame',
-          poly: [
-            [-28, -42.5],
-            [-27.676, -44.959],
-            [-26.727, -47.25],
-            [-25.218, -49.218],
-            [-23.25, -50.727],
-            [-20.959, -51.676],
-            [-18.5, -52],
-            [-16.041, -51.676],
-            [-13.75, -50.727],
-            [-11.783, -49.218],
-            [-10.273, -47.25],
-            [-9.324, -44.959],
-            [-9, -42.5],
-            [-9, 42.5],
-            [-9.324, 44.959],
-            [-10.273, 47.25],
-            [-11.783, 49.218],
-            [-13.75, 50.727],
-            [-16.041, 51.676],
-            [-18.5, 52],
-            [-20.959, 51.676],
-            [-23.25, 50.727],
-            [-25.218, 49.218],
-            [-26.727, 47.25],
-            [-27.676, 44.959],
-            [-28, 42.5]
-          ],
-          a: 'z',
-          t: [-26, -14],
-          n: 'корпус, низ 19 × 104 до глубины 26 (bodyLD)'
+          t: [-26, -4.9],
+          n: 'гнездо корпуса 24 × 78 до глубины 26 (bodyLU, bodyLD)'
         }
       ]
     },
@@ -224663,16 +224608,16 @@ const LIBMODELS = [
       {
         id: 'axis',
         s: '',
-        p: [10.6, 0, -5.4],
+        p: [0, 0, 6.2],
         dir: [0, 1, 0],
         align: false,
         mirrorX: false,
-        n: 'ось шарнира звена 2 у правой карты (ось поворота двери в модели открытия), вдоль карт'
+        n: 'общая ось звеньев (раскрыта на 180°), вдоль карт'
       }
     ],
     pk: 'building-doorcyl',
     o: 105120,
-    n: 61900
+    n: 61084
   },
   {
     id: 'neptun-base-ctrl',
@@ -233009,7 +232954,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'building-doorcyl',
-    o: 167020,
+    o: 166204,
     n: 50484
   },
   {
@@ -245695,8 +245640,8 @@ const LIBMODELS = [
 /** The packs of the geometry files (dist/models/<name>.pak, gzip of the raw KMB1 files one after another): raw length n and sha256 prefix h; a record's place in its pack is pk, o (offset), n (length). */
 const LIBPACKS = {
   'building-doorcyl': {
-    n: 377268,
-    h: '8eb9221544d78dbe'
+    n: 376452,
+    h: '88eb69bbfbbb545a'
   },
   'building-hanger': {
     n: 226072,
@@ -260659,7 +260604,7 @@ function nodeHinge(d, ctx) {
         prim,
         notes: [
           `Ø${tzN(g.hd)} под шурупы, шаг ${g.pitch}; карта ${tzN(W)}×${tzN(L)}×${tzN(pd)}, корпус ${tzN(W)}×${tzN(bl)}×${tzN(g.D)}`,
-          `${side === 'frame' ? 'в коробку' : 'в полотно'}; ниша в ${tzN(g.face)} мм от пласти, зазор ${tzN(g.gap[0])}…${tzN(g.gap[1])}`
+          `${side === 'frame' ? 'в коробку' : 'в полотно'}; ниша в ${tzN(g.face)} мм от пласти, зазор ${tzN(d.clear)} (${tzN(g.gap[0])}…${tzN(g.gap[1])})`
         ]
       });
     }

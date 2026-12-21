@@ -174,22 +174,7 @@ for cid, part in (('cardB', 'plateB'), ('cardA', 'plateA')):
     setcut(d, cid, poly=R(densify(face_loop(V, T, part, 1, -1))), a='y', t=[-4.5, 0], open='+y')
 save(p, d)
 
-# Morelli: the cards are ovals R12, the bodies rounded — convex hulls of the parts along Z
-p, d = load('doorhinge/morelli-hh')
-V, T = readobj(os.path.join(os.path.dirname(p), 'model.obj'))
-for cid, part, t, op in (
-    ('cardR', 'plateR', [-3.7, 0], '+z'),
-    ('bodyRU', 'bodyRU', [-14, -3.7], None),
-    ('bodyRD', 'bodyRD', [-25.5, -14], None),
-    ('cardL', 'plateL', [-3.7, 0], '+z'),
-    ('bodyLU', 'bodyLU', [-14, -3.7], None),
-    ('bodyLD', 'bodyLD', [-26, -14], None),
-):
-    kw = dict(poly=R(densify(part_hull(V, T, [part], 2))), a='z', t=t)
-    if op:
-        kw['open'] = op
-    setcut(d, cid, **kw)
-save(p, d)
+# Morelli HH: its mortises (the oval of the card, the 24 × 78 of the body) are written by install_morelli.py (cuts)
 
 # the locks: the faceplate R9 ends (hull along X), the strike by its back face (the tab of the strike under a cylinder), the cup of the
 # magnetic strike (hull of the box and its insert)

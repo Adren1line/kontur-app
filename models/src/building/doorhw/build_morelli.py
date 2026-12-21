@@ -1,148 +1,243 @@
 #!/usr/bin/env python3
-"""Скрытая петля Morelli HH-1/HH-2 (чертёж владельца 2026-12-14, 1-morelli-hh.jpg) — SolidCraft. Переделка fh1; mz5 — оси звеньев в глубине корпусов.
-Положение на чертеже — дверь закрыта: карты рядом в одной плоскости (24 | 13 | 24), звенья сверху.
-Оси: X поперёк (начало — середина зазора 13), Y вдоль карт (начало — середина длины), Z вверх: лицевая плоскость карт z = 0, корпуса вниз (−Z).
-Размерные линии чертежа: 24, 13, 26, 25,5, 92, 110, 105, Ø5. Остальное — промер чертежа (1,25 px/мм, точность ±0,5 мм) и форма по фото изделия
-того же семейства (Morelli HH-4: те же 24 | 13 | 24, 110 / 105 / 92) — помечено «промер» / «фото, оценка» здесь и в model.json.
-Что видно на схеме петли (вид без декоративных накладок): фланцы корпусов с отверстиями A (Ø5 с зенковкой) и овалами B, окна защёлок накладок,
-болты C в колодцах, средний вырез фланца (карман звеньев) с блоком эксцентрика E (левая карта) и блоком болта D (правая), отверстия F Ø3,5 в окнах.
-Кинематика модели — упрощённый плоский четырёхзвенник; mz5 (2026-12-15, правило владельца «глубокие оси, звенья видны с 10°»): оси звеньев — в кармане
-корпусов (z = −3,0…−5,4), длины 27,94 и 27,70, контуры звеньев — арка с горбом 9,7 (morelli_links.py); карман и корпуса не менялись.
-Проверка звеньев — по замкнутым телам (closed.obj — все торцы, из него tests/fixtures/morelli-hh-solids.json для теста 1320): в двери 10…110° звенья
-не ближе 0,3 мм к корпусам, картам, блокам, болтам и дереву (mz4: прежние сетки открытые, чётность луча по ним врёт).
-Библиотека — общий dhlib.py (собран заново в dhf1; вызовы fh1 поддерживает Ctx2.slab).
-Запуск: python3 -I -B build_morelli.py <папка-выхода>"""
-import sys, os
-sys.dont_write_bytecode = True
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from dhlib import *
-import morelli_links as ML
+"""Скрытая петля Morelli HH-1/HH-2 (модель hh6), раскрыта на 180°. Единицы — мм.
+Оси: X поперёк карт, Y вдоль, Z вверх, лицо карт z=0.
+[Ч] — размер с чертежа, [П] — промер чертежа, [О] — оценка.
+Запуск: python3 build_morelli.py <папка вывода> — source.sc, model.step, mesh.obj; ставит в библиотеку install_morelli.py."""
+import math, os, sys
+import solidcraft as sc
 
-W, GAP = 24.0, 13.0                  # чертёж
-LL, LR = 110.0, 105.0                # чертёж
-HS = 92.0                            # чертёж
-DL, DR = 26.0, 25.5                  # чертёж
-PT = 3.7                             # толщина фланца (промер вида сбоку: линия на 4–5 мм от верха)
-XL, XR = -(GAP / 2 + W / 2), GAP / 2 + W / 2
-HOUS_W, LOW_W = 22.0, 19.0           # корпус под фланцем и его нижняя часть (вычислено / промер, как в первой версии)
-Z_STEP = -PT - 10.3                  # ступень корпуса на 14 от лицевой плоскости (промер вида сбоку, как в первой версии)
-Z_POCK = -9.5                        # дно кармана звеньев (оценка: на чертеже не видно)
-NY = 18.5                            # полувысота среднего выреза фланца (промер: вырез 35,6 ± 1)
-RIM = 2.0                            # перемычка фланца у дальней кромки (промер ~1–2)
-CH = 0.5                             # фаска фланца по контуру (фото, оценка)
-A_D, A_CS = 5.0, 10.0                # чертёж Ø5; зенковка Ø10 (промер: наружная окружность 12,5 px)
-C_X, C_Y, C_HOLE = -3.3, 30.4, 10.5  # болты C: смещение от оси карты и от середины (промер), колодец Ø10,5
-E_X, E_Y = -3.3, 9.7                 # эксцентрик E (промер)
-D_X, D_Y = 3.0, -10.0                # болт D (промер)
-F_Y, F_D = 27.1, 3.5                 # отверстия F Ø3,5 (текст чертежа), ±27,1 (промер)
-CLIP_X, CLIP_Y = 9.5, 37.5           # окна защёлок накладок (промер)
-LINK_W = 16.0                        # звенья: ширина 16 (промер 16,4–17,2)
-PIN_D = ML.PIN_D                     # оси звеньев Ø3,5, проушина R2,7; положение осей — morelli_links.AX (mz5: в глубине кармана, вычислено)
-OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/sc/mz5/morelli'
-os.makedirs(OUT, exist_ok=True)
+HERE = os.path.abspath(sys.argv[1])
+os.makedirs(HERE, exist_ok=True)
+d = sc.headless(allow_paths=[HERE])
+K, S = d.cmd.sketch, d.cmd.solid
 
-ctx = Ctx2(OUT)
-TOPC = ('c', CH)
-UNDER = 1.2                           # низ фланца — полоса 1,4 под свесом (корпус уже фланца на 1 мм); полный нижний торец под корпусом не строится
-NS = [24, None, None, 24, 24] + [None] * 4    # дуги R12 контура и колодцы C — 24 сегмента на круг, остальное — по радиусу
+PLANES = {  # начало, ось x эскиза, ось y эскиза; выдавливание вдоль их нормали
+    'XY': lambda t: dict(origin=[0, 0, t], x_dir=[1, 0, 0], y_dir=[0, 1, 0]),
+    'XZ': lambda t: dict(origin=[0, t, 0], x_dir=[-1, 0, 0], y_dir=[0, 0, 1]),  # нормаль +Y
+}
 
+def rounded(pts):
+    """Контур из вершин (x, y[, r]): отрезки и дуги сопряжений."""
+    n, segs, ends = len(pts), [], []
+    for i in range(n):
+        x, y, r = (*pts[i], 0)[:3]
+        if not r:
+            ends.append(((x, y), None, (x, y))); continue
+        a, b = pts[i - 1][:2], pts[(i + 1) % n][:2]
+        ua = (a[0] - x, a[1] - y); ub = (b[0] - x, b[1] - y)
+        la, lb = math.hypot(*ua), math.hypot(*ub)
+        ua = (ua[0] / la, ua[1] / la); ub = (ub[0] / lb, ub[1] / lb)
+        half = math.acos(max(-1, min(1, ua[0] * ub[0] + ua[1] * ub[1]))) / 2
+        t = r / math.tan(half)
+        bis = (ua[0] + ub[0], ua[1] + ub[1]); lbis = math.hypot(*bis)
+        k = (r / math.sin(half) - r) / lbis
+        ends.append(((x + ua[0] * t, y + ua[1] * t), (x + bis[0] * k, y + bis[1] * k),
+                     (x + ub[0] * t, y + ub[1] * t)))
+    for i in range(n):
+        p, m, q = ends[i]
+        if m: segs.append(('arc', p, m, q))
+        nx = ends[(i + 1) % n][0]
+        if math.dist(q, nx) > 1e-6: segs.append(('line', q, nx))
+    return segs
 
-def notch_plate(xc, L_, w, side, xn, r_end=None):
-    """Контур «таблетка с вырезом»: ширина w, длина L_, вырез со стороны зазора (side = +1 — вырез у правой кромки) до x = xn, по высоте ±NY."""
-    x0, x1 = xc - w / 2, xc + w / 2
-    r = w / 2
-    if side > 0:
-        pts = [(x0, -L_ / 2), (x1, -L_ / 2), (x1, -NY), (xn, -NY), (xn, NY), (x1, NY), (x1, L_ / 2), (x0, L_ / 2)]
-        rad = [r, r, 1.0, 1.5, 1.5, 1.0, r, r]
+def sketch(plane, t, shape):
+    K.create(plane=PLANES[plane](t))
+    fx = (lambda p: [-p[0], p[1]]) if plane == 'XZ' else (lambda p: [p[0], p[1]])
+    if shape[0] == 'circle':
+        K.circle.center(center=fx(shape[1:3]), radius=shape[3])
     else:
-        pts = [(x0, -L_ / 2), (x1, -L_ / 2), (x1, L_ / 2), (x0, L_ / 2), (x0, NY), (xn, NY), (xn, -NY), (x0, -NY)]
-        rad = [r, r, r, r, 1.0, 1.5, 1.5, 1.0]
-    return rpoly(pts, rad)
+        for s in (shape[1] if shape[0] == 'segs' else rounded(shape)):
+            if s[0] == 'line': K.line(points=[fx(s[1]), fx(s[2])])
+            else: K.arc.three_point(start=fx(s[1]), through=fx(s[2]), end=fx(s[3]))
+    K.finish()
 
+def ext(plane, a, b, shape, name=None, op='new', target=None):
+    """Эскиз на плоскости в координате a, выдавливание до b."""
+    a, b = min(a, b), max(a, b)
+    sketch(plane, a, shape)
+    kw = dict(distance=b - a, operation=op)
+    if name: kw['body_name'] = name
+    if target: kw['targets'] = [target]
+    return S.extrude(**kw)
 
-def hexa(cx, cy, af):
-    r = af / math.sqrt(3)
-    return poly([(cx + r * math.cos(math.pi / 3 * k), cy + r * math.sin(math.pi / 3 * k)) for k in range(6)])
+new = lambda name, pl, a, b, sh: ext(pl, a, b, sh, name=name)
+cut = lambda tg, pl, a, b, sh: ext(pl, a, b, sh, op='cut', target=tg)
+add = lambda tg, pl, a, b, sh: ext(pl, a, b, sh, op='join', target=tg)
+circ = lambda x, y, r: ('circle', x, y, r)
+rect = lambda x0, x1, y0, y1, r=0: [(x0, y0, r), (x1, y0, r), (x1, y1, r), (x0, y1, r)]
+def slot(x, y0, y1, r):
+    return ('segs', [('line', (x + r, y0), (x + r, y1)), ('arc', (x + r, y1), (x, y1 + r), (x - r, y1)),
+                     ('line', (x - r, y1), (x - r, y0)), ('arc', (x - r, y0), (x, y0 - r), (x + r, y0))])
+def hexa(x, y, af):
+    R = af / math.sqrt(3)
+    return [(x + R * math.cos(math.radians(60 * i)), y + R * math.sin(math.radians(60 * i))) for i in range(6)]
+def turn(x, y, prof, name=None, target=None):
+    """Тело вращения вокруг вертикали (x, y): профиль [(r, z), …]."""
+    K.create(plane=PLANES['XZ'](y))
+    q = [[-(x + r), z] for r, z in prof]
+    for i in range(len(q)): K.line(points=[q[i], q[(i + 1) % len(q)]])
+    K.finish()
+    kw = dict(axis=dict(origin=[x, y, 0], dir=[0, 0, 1]), operation='cut' if target else 'new')
+    if name: kw['body_name'] = name
+    if target: kw['targets'] = [target]
+    S.revolve(**kw)
+def sg(s, pts):  # отражение контура по Y
+    return [(p[0], s * p[1], *p[2:]) for p in pts]
 
+XL, XR = -18.5, 18.5            # оси карт [Ч]: 24 + 13 + 24
+HOLE = 46.0                     # 92 / 2 [Ч]
+ZL, ZR = -4.9, -6.9             # толщина карт [П, вид сбоку]
+FL = -24.9                      # дно карманов [О]
 
-def bolt(name, cx, cy, zt, dia, af, sd=1.6):
-    """Головка болта с внутренним шестигранником: диск Ø dia с фаской, гнездо под ключ af глубиной sd; ниже — стержень (только в SolidCraft)."""
-    ctx.slab(name, '+Z', circ((cx, cy), dia), [hexa(cx, cy, af)], [edge_prof(zt - sd, zt, None, ('c', 0.35), guard=0), edge_prof(zt - sd, zt, guard=0)],
-             caps=(False, True), edges=[(0, 'top', ('c', 0.35))])
-    ctx.slab(name, '+Z', circ((cx, cy), dia), (), w=(zt - sd - 1.2, zt - sd), op='join', mesh=False)
-    ctx.slab(name, '+Z', hexa(cx, cy, af), (), w=(zt - sd - 0.3, zt - sd), caps=(False, True), sc=False)     # дно гнезда
+# ---- звенья: крестовина («ножницы») по разрезу закрытой двери -------------------
+# Замыкание при 0…180° — точное (docs: база знаний «Петля скрытая Morelli HH-1 HH-2», «Модель hh6»; тест 1320).
+PIV = (10.5, -3.4)              # неподвижная ось: 4 от кромки, 4,9 от середины зазора закрытой двери (зазор 3) [П]
+SLD = (-16.5, -10.647)          # ползун в вертикальном пазу [расчёт: замыкание при зазоре 3,0]
+CEN = (0.0, 6.2)                # средняя ось скрещивания: 14,2 от осей [П], в закрытой двери — в середине зазора
+R_EYE, R_TIP = 3.8, 2.5
+def tangent(p, c, r, side):
+    """Точка касания окружности (c, r) из точки p."""
+    dx, dy = p[0] - c[0], p[1] - c[1]
+    a = math.atan2(dy, dx) + side * math.acos(r / math.hypot(dx, dy))
+    return (c[0] + r * math.cos(a), c[1] + r * math.sin(a))
+def link_segs():
+    """Профиль звена 2 (ось справа, ползун слева), вид сбоку [П]."""
+    up0, lo0 = (12.7, 0.0), (6.6, 1.2)
+    t1, t2 = tangent(up0, PIV, R_EYE, -1), tangent(lo0, PIV, R_EYE, 1)
+    e1, e2 = (-18.6, -6.6), (-13.9, -8.0)
+    s1, s2 = tangent(e1, SLD, R_TIP, 1), tangent(e2, SLD, R_TIP, -1)
+    body = [t1, (*up0, 1.0), (7.5, 8.6, 1.5), (-2.4, 9.9, 2.0), (-18.2, 0.8, 1.5), (-20.9, -2.2, 1.0),
+            (*e1, 6.0), s1, s2, (*e2, 3.0), (-12.6, -1.6, 3.0), (-9.1, 1.3, 2.0), (*lo0, 1.5), t2]
+    segs = [s for s in rounded(body) if not (s[0] == 'line' and
+            {tuple(s[1]), tuple(s[2])} in ({s1, s2}, {t2, t1}))]
+    far = lambda c, r, p: (lambda v: (c[0] + r * v[0] / math.hypot(*v), c[1] + r * v[1] / math.hypot(*v)))(
+        (c[0] - p[0], c[1] - p[1]))
+    segs.append(('arc', s1, far(SLD, R_TIP, ((s1[0] + s2[0]) / 2, (s1[1] + s2[1]) / 2)), s2))
+    segs.append(('arc', t2, far(PIV, R_EYE, ((t1[0] + t2[0]) / 2, (t1[1] + t2[1]) / 2)), t1))
+    return segs
+def mirx(segs): return [(s[0], *[(-p[0], p[1]) for p in s[1:]]) for s in segs]
+for n, k in ((2, 1), (1, -1)):
+    body = f'link{n}'
+    y0, y1 = (-16.1, -0.8) if n == 2 else (0.4, 16.2)                       # [П]
+    segs = link_segs() if n == 2 else mirx(link_segs())
+    new(body, 'XZ', y0, y1, ('segs', segs))
+    cut(body, 'XZ', y0 - 1, y1 + 1, circ(k * PIV[0], PIV[1], 1.8))
+    cut(body, 'XZ', y0 - 1, y1 + 1, circ(k * SLD[0], SLD[1], 1.5))
+    a, b = (-13, 0) if n == 2 else (0, 13)
+    cut(body, 'XZ', a, b, circ(*CEN, 2.0))                                  # глухое гнездо [О]
+new('pinC', 'XZ', -13, 13, circ(*CEN, 2.0))
+new('pin1L', 'XZ', 0.4, 21, circ(-PIV[0], PIV[1], 1.8))
+new('pin2R', 'XZ', -21, -0.8, circ(PIV[0], PIV[1], 1.8))
+new('pin2L', 'XZ', -21, 3.4, circ(*SLD, 1.5))
+new('pin1R', 'XZ', -3.4, 21, circ(-SLD[0], SLD[1], 1.5))
 
+# ---- левая карта ---------------------------------------------------------------
+def plate(name, xc, half, z):
+    new(name, 'XY', z, 0, slot(xc, -(half - 12), half - 12, 12))
+plate('plateL', XL, 55.0, ZL)                                               # 110 [Ч]
+S.chamfer(edges=[[XL, 55, 0]], distance=0.3, distance2=0.6)             # [О]
+cut('plateL', 'XY', ZL - 1, 1, [                                           # окно с вырезами под C [П]
+    (-29.1, -34.9, 5.5), (-14.1, -34.9, 5.5), (-14.1, -24.2, 0.6), (-5, -24.2), (-5, 24.2),
+    (-14.1, 24.2, 0.6), (-14.1, 34.9, 5.5), (-29.1, 34.9, 5.5)])
+for s in (1, -1):
+    turn(XL, s * HOLE, [(0, 1), (5.2, 1), (5.2, -.2), (2.5, -2.9), (2.5, -7), (0, -7)], target='plateL')
+    for x in (-28.1, -8.9 - 0.8):
+        cut('plateL', 'XY', ZL - 1, 1, slot(x, s * 37.9 - 0.65, s * 37.9 + 0.65, 1.15))
 
-# ================= левая карта (коробка, 110): отверстия A, окна защёлок, колодцы болтов C, средний вырез
-XNL, XNR = XL - W / 2 + RIM, XR + W / 2 - RIM
-oL = notch_plate(XL, LL, W, +1, XNL)
-hL = [circ((XL, s * HS / 2), A_D) for s in (-1, 1)]
-hL += [circ((XL + C_X, s * C_Y), C_HOLE) for s in (-1, 1)]
-hL += [rect(XL + dx - 1.2, s * CLIP_Y - 1.6, XL + dx + 1.2, s * CLIP_Y + 1.6) for s in (-1, 1) for dx in (-CLIP_X, CLIP_X)]
-A_CONE = (A_CS - A_D) / 2
-pl = edge_prof(-PT, 0, None, None, guard=0)
-ctx.slab('plateL', '+Z', oL, hL, [edge_prof(-PT, 0, None, TOPC)] + [edge_prof(-PT, 0, None, ('c', A_CONE, A_CONE))] * 2 + [pl] * 6,
-         under=UNDER, n=NS, edges=[(0, 'top', TOPC), (1, 'top', ('c', A_CONE)), (2, 'top', ('c', A_CONE))])
-# ================= правая карта (полотно, 105): овалы B, окна защёлок (узкие), окна F, средний вырез
-oR = notch_plate(XR, LR, W, -1, XNR)
-hR = [slot_v(XR, s * HS / 2, 4.5, 7.5) for s in (-1, 1)]
-hR += [rrect(XR - 4.5, s * F_Y - 4.5, XR + 4.5, s * F_Y + 4.5, 1.0) for s in (-1, 1)]
-hR += [slot_v(XR + dx, s * CLIP_Y, 1.8, 5.0) for s in (-1, 1) for dx in (-CLIP_X, CLIP_X)]
-ctx.slab('plateR', '+Z', oR, hR, [edge_prof(-PT, 0, None, TOPC)] + [edge_prof(-PT, 0, None, ('c', 1.0, 1.0))] * 2 + [pl] * 6,
-         under=UNDER, n=[24] + [None] * 4 + [8] * 4, edges=[(0, 'top', TOPC), (1, 'top', ('c', 1.0)), (2, 'top', ('c', 1.0))])
+# ---- правая карта --------------------------------------------------------------
+plate('plateR', XR, 52.5, ZR)                                               # 105 [Ч]
+S.chamfer(edges=[[XR, 52.5, 0]], distance=0.3, distance2=0.6)
+cut('plateR', 'XY', ZR - 1, 1, [
+    (5, -24.2), (11.6, -24.2), (11.6, -31.5, 0.6), (24.2, -31.5, 0.6), (24.2, -24.2), (27.9, -24.2),
+    (28.9, -23.0), (28.9, 23.0), (27.9, 24.2), (24.2, 24.2), (24.2, 31.5, 0.6), (11.6, 31.5, 0.6),
+    (11.6, 24.2), (5, 24.2)])
+for s in (1, -1):
+    # цековка открыта на торец (вырез виден на виде сбоку) и овал B
+    c, r = s * 43.4, 4.7
+    cut('plateR', 'XY', -4.0, 1, ('segs', [
+        ('line', (XR + r, c), (XR + r, s * 56)), ('line', (XR + r, s * 56), (XR - r, s * 56)),
+        ('line', (XR - r, s * 56), (XR - r, c)), ('arc', (XR - r, c), (XR, c - s * r), (XR + r, c))]))
+    cut('plateR', 'XY', ZR - 1, 1, slot(XR, s * HOLE - 2.7, s * HOLE + 2.7, 2.6))
+    for x in (8.9, 27.1):
+        cut('plateR', 'XY', ZR - 1, 1, slot(x, s * 37.9 - 2.3, s * 37.9 + 2.3, 1.15))
 
-# ================= корпуса: литое тело под фланцем (22) с карманом звеньев, ниже — узкая часть (19) со скруглённым дном
-for nm, xc, L_, D_, side, xn in (('bodyL', XL, LL, DL, +1, XNL), ('bodyR', XR, LR, DR, -1, XNR)):
-    ctx.slab(nm + 'U', '+Z', notch_plate(xc, L_ - 2, HOUS_W, side, xn), (), w=(Z_POCK, -PT), caps=(False, True), n=24)
-    ctx.slab(nm + 'U', '+Z', stadium_v(xc, -(L_ - 2) / 2, (L_ - 2) / 2, HOUS_W), (), [edge_prof(Z_STEP, Z_POCK, ('c', 0.6), None, guard=0)], caps=(True, True), op='join', n=24,
-             edges=[(0, 'bot', ('c', 0.6))])
-    ctx.slab(nm + 'D', '+Z', stadium_v(xc, -(L_ - 6) / 2, (L_ - 6) / 2, LOW_W), (), [edge_prof(-D_, Z_STEP, ('f', 2.0, 2), None)], caps=(True, False), n=24,
-             edges=[(0, 'bot', ('f', 2.0))])
+# ---- корпуса -------------------------------------------------------------------
+new('bodyLU', 'XY', -10.9, ZL, slot(XL, -27, 27, 12))                       # врезка 78 [Ч]
+half = [(-30.5, 25.8, 2.0), (-26.4, 25.8, 1.8), (-26.4, 34.4, 4.45), (-17.4, 34.4, 4.45),
+        (-17.4, 25.8, 3.0), (-6.5, 25.8, 3.5)]
+new('bodyLD', 'XY', -26.0, -10.9, half + [(x, -y, r) for x, y, r in half[::-1]])   # носки под C [П]
+new('bodyRU', 'XY', -12.0, ZR, slot(XR, -27, 27, 12))
+new('bodyRD', 'XY', -25.5, -12.0, slot(XR, -27, 27, 12))
+for b, x0, x1 in (('bodyLU', -29.1, -7.7), ('bodyLD', -29.1, -7.7), ('bodyRU', 7.7, 29.1), ('bodyRD', 7.7, 29.1)):
+    cut(b, 'XY', FL, 0, rect(x0, x1, -24.4, 24.4, 1.0))
+cut('bodyLU', 'XY', -9.3, 0, rect(-8.5, -5, 0.1, 16.6))                     # выход проушины звена 1
+cut('bodyRU', 'XY', -9.3, 0, rect(5, 8.5, -16.6, -0.1))
 
-# ================= блоки регулировки в среднем вырезе и болты
-ZB = -0.4                                   # верх блоков чуть ниже лицевой плоскости
-bx0, bx1 = XNL + 0.4, -15.4
-ctx.slab('blockL', '+Z', rrect(bx0, 1.2, bx1, NY - 0.4, 1.0), [circ((XL + E_X, E_Y), 7.6)], [edge_prof(Z_POCK, ZB, None, ('c', 0.4)), edge_prof(Z_POCK, ZB, guard=0)],
-         caps=(False, True), edges=[(0, 'top', ('c', 0.4))])
-bolt('boltE', XL + E_X, E_Y, ZB - 0.2, 7.0, 4.0)
-dx0, dx1 = 16.2, XNR - 0.4
-ctx.slab('blockD', '+Z', rrect(dx0, -(NY - 0.4), dx1, -1.2, 1.0), [circ((XR + D_X, D_Y), 8.6)], [edge_prof(Z_POCK, ZB, None, ('c', 0.4)), edge_prof(Z_POCK, ZB, guard=0)],
-         caps=(False, True), edges=[(0, 'top', ('c', 0.4))])
-bolt('boltD', XR + D_X, D_Y, ZB - 0.2, 8.0, 5.0)
-for s in (-1, 1):
-    k = 1 if s < 0 else 2
-    bolt('boltL%d' % k, XL + C_X, s * C_Y, -0.9, 8.0, 4.0)                                   # болты C в колодцах
-    # окно F: ползун с втулкой отверстия Ø3,5 (зенковка 90° до Ø6,4)
-    ctx.slab('blockR%d' % k, '+Z', rrect(XR - 4.1, s * F_Y - 4.1, XR + 4.1, s * F_Y + 4.1, 0.8), [circ((XR, s * F_Y), 6.4)], w=(-PT, -1.0), caps=(False, True))
-    r0, r1, zt = F_D / 2, 3.2, -1.0
-    ctx.turn('boltR%d' % k, 'Z', (XR, s * F_Y, 0), poly([(r0, -PT), (r1, -PT), (r1, zt), (r0 + 1.45, zt), (r0, zt - 1.45)]), segs=24, skip=[0, 1])
+# ---- левый блок регулировки: щёки, проушины C, блок E ---------------------------
+TOP, BLK = -1.0, -9.4           # верх щёк [О]; верх блоков E/D — по огибающей звена [расчёт]
+new('blockL', 'XY', FL, -9.4, rect(-28.8, -12.5, -0.2, 17.1))               # блок E
+for s in (1, -1):
+    add('blockL', 'XY', FL, ZL, sg(s, [(-28.8, 17.0), (-8.0, 17.0), (-8.0, 24.1, .8), (-28.8, 24.1, .8)]))
+    add('blockL', 'XY', ZL, TOP, sg(s, [(-28.8, 17.0), (-15.1, 17.0), (-15.1, 31.6, 4.6), (-28.8, 31.6, 4.6)]))
+    add('blockL', 'XY', ZL, TOP, circ(-22.1, s * 29.7, 4.9))
+    add('blockL', 'XY', ZL, -2.0, sg(s, [(-15.2, 17.0), (-7.7, 17.0), (-7.7, 24.1), (-15.2, 24.1)]))
+add('blockL', 'XY', FL, -1.0, rect(-28.8, -28.3, -17.05, 17.05))            # стенка-перемычка, 0,5 — мимо спинки звена [О]
+add('blockL', 'XY', FL, -22.6, rect(-27.8, -25.2, -17.05, 0))               # полка у дна
+cut('blockL', 'XZ', -21.1, 3.5, slot(SLD[0], -22.3, SLD[1] + .1, 1.6))  # пазы ползуна, зазор 0,1 [О]
+cut('blockL', 'XZ', 16, 21, circ(-PIV[0], PIV[1], 1.8))
+cut('blockL', 'XY', -10.6, 0, rect(-20.6, -15.1, -1, 2.6))                  # уступ у блока E [П]
+cut('blockL', 'XY', -9.7, 0, [(-27.4, 5.3), (-26.0, 6.2), (-26.0, 5.55), (-22.2, 5.55), (-22.2, 6.2),
+                             (-20.8, 5.3), (-22.2, 4.4), (-22.2, 5.05), (-26.0, 5.05), (-26.0, 4.4)])
 
-# ================= звенья (mz5): оси в глубине кармана, контуры — morelli_links.py (арка: ушко в кармане, шейка, стойка, горб с площадкой 9,7); фаски по торцам
-def link(name, y0, y1):
-    """Контур morelli_links.OUT[name] в (x, z); в эскиз идёт как (u, v) = (z, x) — обход меняет знак."""
-    P = Path()
-    sw = lambda p: (p[1], p[0])
-    for s in ML.outline(name):
-        if s[0] == 'L':
-            P.line(sw(s[1]), sw(s[2]))
-        else:
-            _, c, r, a0, a1, ccw = s
-            P.arc_c(sw(c), sw((c[0] + r * math.cos(a0), c[1] + r * math.sin(a0))), sw((c[0] + r * math.cos(a1), c[1] + r * math.sin(a1))), not ccw)
-    e = ('c', 0.6)
-    ctx.slab(name, '+Y', P, (), [edge_prof(y0, y1, e, e, guard=0)], edges=[(0, 'bot', e), (0, 'top', e)])
+# ---- правая сторона: блок D и блоки F -------------------------------------------
+new('blockD', 'XY', FL, BLK, rect(12.5, 28.8, -16.9, 0.2))
+add('blockD', 'XY', FL, -1.0, rect(28.3, 28.8, -16.9, 16.9))
+add('blockD', 'XY', FL, -22.6, rect(24.7, 27.8, 0, 16.9))
+cut('blockD', 'XZ', -3.5, 1, slot(-SLD[0], -22.3, SLD[1] + .1, 1.6))
+cut('blockD', 'XY', -10.6, 0, rect(13.6, 19.2, -2.6, 1))
+arc = lambda r, a: (20.7 + r * math.cos(math.radians(a)), -10.4 + r * math.sin(math.radians(a)))
+cut('blockD', 'XY', -9.7, 0, ('segs', [                                     # дуга-указатель
+    ('arc', arc(5.6, -48), arc(5.6, 0), arc(5.6, 48)), ('line', arc(5.6, 48), arc(4.9, 48)),
+    ('arc', arc(4.9, 48), arc(4.9, 0), arc(4.9, -48)), ('line', arc(4.9, -48), arc(5.6, -48))]))
+for n, s in ((1, 1), (2, -1)):
+    b = f'blockR{n}'
+    new(b, 'XY', ZR, TOP, sg(s, [(6.6, 17.0), (28.6, 17.0), (28.6, 23.0), (27.7, 24.1), (23.9, 24.1),
+                                 (23.9, 31.2, .4), (11.9, 31.2, .4), (11.9, 24.1), (6.6, 24.1)]))
+    add(b, 'XY', FL, ZR, sg(s, [(8.0, 17.0), (28.6, 17.0), (28.6, 24.1, .8), (8.0, 24.1, .8)]))
+    add(b, 'XY', -3, -0.4, circ(XR, s * 25.6, 3.5))                         # бобышка F
+cut('blockR1', 'XZ', 16, 21.1, slot(-SLD[0], -22.3, SLD[1] + .1, 1.6))
+cut('blockR2', 'XZ', -21, -16, circ(PIV[0], PIV[1], 1.8))
 
+# упорные стержни у дна карманов: полоса 3 мм на плане [П], глубина [О]; ход звеньев не задевают
+new('rodL', 'XZ', -18, 1, circ(-23.4, -23.3, 1.4)); cut('blockL', 'XZ', -18, 1, circ(-23.4, -23.3, 1.4))
+new('rodR', 'XZ', -1, 18, circ(23.4, -23.3, 1.4))
+for b in ('blockD', 'blockR1'): cut(b, 'XZ', -1, 18, circ(23.4, -23.3, 1.4))
 
-link('link1', 0.5, 0.5 + LINK_W)
-link('link2', -0.5 - LINK_W, -0.5)
-# ================= оси шарниров Ø3,5 с опорной щекой у наружного торца звена (щека стоит на дне кармана)
-for nm, (x, pz), sg in (('pin1L', ML.AX['a1'], 1), ('pin1R', ML.AX['b1'], 1), ('pin2L', ML.AX['a2'], -1), ('pin2R', ML.AX['b2'], -1)):
-    ya, yb = (0.05, NY - 0.3) if sg > 0 else (-(NY - 0.3), -0.05)
-    r = PIN_D / 2
-    ctx.turn(nm, 'Y', (x, 0, pz), poly([(0, ya), (r, ya), (r, yb), (0, yb)]), segs=24, skip=[0] if sg > 0 else [2])     # торец оси в шве между звеньями не виден
-    ca, cb = (0.5 + LINK_W + 0.3, NY - 0.5) if sg > 0 else (-(NY - 0.5), -(0.5 + LINK_W + 0.3))
-    cheek = rpoly([(Z_POCK, x - 3.0), (Z_POCK, x + 3.0), (pz + 3.0, x + 3.0), (pz + 3.0, x - 3.0)], [0, 0, 3.0, 3.0])     # (u, v) = (z, x)
-    ctx.slab(nm, '+Y', cheek, (), w=(ca, cb), op='join', caps=(True, True))
-ctx.check()
-ctx.save(os.path.join(OUT, 'morelli'))
-ctx.Q.write(os.path.join(OUT, 'closed.obj'))          # замкнутые тела (все торцы) — для проверки пересечений (тест 1320)
-print('tris', ctx.M.tris(), {n: len(T) for n, (V, T) in ctx.M.bodies.items()})
+# ---- винты: тела вращения с шестигранным гнездом ---------------------------------
+def bolt(name, x, y, top, rh, hh, rs, bottom, af, deep, hosts, cone=False):
+    neck = top - hh
+    prof = [(0, bottom), (rs - .4, bottom), (rs, bottom + .4), (rs, neck),
+            *([] if cone else [(rh, neck)]), (rh, top - .5), (rh - .25, top), (0, top)]
+    for h in hosts:
+        turn(x, y, [(0, bottom), (rs, bottom), (rs, neck), *([] if cone else [(rh, neck)]), (rh, top - .5),
+                    (rh, 2), (0, 2)], target=h)
+    turn(x, y, prof, name=name)
+    cut(name, 'XY', top - deep, top + 1, hexa(x, y, af))
+for n, s in ((1, 1), (2, -1)):
+    bolt(f'boltL{n}', -22.1, s * 29.7, -0.6, 4.1, 2.2, 2.5, -20, 4.0, 1.7, ['blockL', 'bodyLU', 'bodyLD'])   # C
+    bolt(f'boltR{n}', XR, s * 25.6, -0.6, 2.7, 1.8, 1.75, -18, 2.0, 1.3, [f'blockR{n}', 'bodyRU', 'bodyRD'], cone=True)  # F Ø3,5 [Ч]
+bolt('boltE', -22.5, 11.0, -9.2, 3.5, 2.2, 2.5, -19, 3.0, 1.7, ['blockL'])
+bolt('boltD', 20.7, -10.4, -9.2, 3.5, 2.2, 2.5, -19, 3.0, 1.7, ['blockD'])
+
+# ---- цвет, проверка, выгрузка ----------------------------------------------------
+want = ('plateL plateR bodyLU bodyLD bodyRU bodyRD blockL blockD blockR1 blockR2 boltL1 boltL2 boltR1 boltR2 '
+        'boltE boltD link1 link2 pin1L pin1R pin2L pin2R pinC rodL rodR').split()
+for pat, col in (('plate', '#c9ccd0'), ('body', '#8d9298'), ('block', '#aeb3b8'), ('link', '#d9dbde'),
+                 ('bolt', '#5c6066'), ('pin', '#6f747a'), ('rod', '#6f747a')):
+    d.cmd.appearance.assign(bodies=[w for w in want if w.startswith(pat)], color=col, name=pat)
+d.cmd.file.save(path=HERE + '/source.sc')
+print(d.cmd.file.export_step(path=HERE + '/model.step'))
+CHORD = float(sys.argv[2]) if len(sys.argv) > 2 else 0.12
+print(d.cmd.file.export_obj(path=HERE + '/mesh.obj', chord=CHORD, curved_faces='chord', flat_faces='compact'))
+print(d.cmd.inspect.interference())
+d.close()

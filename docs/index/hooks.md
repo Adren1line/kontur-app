@@ -179,7 +179,7 @@
 | 10 | (встроена) | src/blocks/building/walls/wall-types.js:826 | building |
 | 11 | (встроена) | src/blocks/building/walls/wall-types.js:812 | building |
 | 20 | (встроена) | src/blocks/finishes/moldings.js:997 | finishes |
-| 30 | (встроена) | src/blocks/building/openings/doors.js:533 | building |
+| 30 | (встроена) | src/blocks/building/openings/doors.js:537 | building |
 | 31 | (встроена) | src/blocks/building/openings/windows.js:246 | building |
 | 35 | (встроена) | src/blocks/drafting/text-styles.js:14 | drafting |
 | 40 | (встроена) | src/app/migrate.js:26 | model |
@@ -191,7 +191,7 @@
 | 56 | (встроена) | src/blocks/plumbing/tece-modules.js:224 | plumbing |
 | 57 | (встроена) | src/blocks/plumbing/asm-sewer.js:283 | plumbing |
 | 60 | (встроена) | src/blocks/furniture/cabinets.js:1054 | furniture |
-| 61 | (встроена) | src/blocks/building/openings/doors.js:536 | building |
+| 61 | (встроена) | src/blocks/building/openings/doors.js:540 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:31 | model |
 | 89 | (встроена) | src/blocks/building/walls/walls.js:2120 | building |

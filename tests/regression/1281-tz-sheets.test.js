@@ -2,6 +2,7 @@
 // the sheets go to the DXF (furnCad) with the sizes and the texts.
 (async () => {
   try {
+    await new Promise(r => setTimeout(r, 300)); // the program finishes its start (the levels of the document) after the first timers
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };

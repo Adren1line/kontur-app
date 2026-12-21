@@ -2468,6 +2468,10 @@
     "building",
     "view3d"
   ],
+  "1760-hidden-hinge-gap.test.js": [
+    "building",
+    "furniture"
+  ],
   "1320-morelli-hinge-kin.test.js": [
     "building",
     "furniture",

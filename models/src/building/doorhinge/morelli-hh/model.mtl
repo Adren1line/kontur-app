@@ -33,8 +33,13 @@ Kd 0.529 0.541 0.549
 Ka 0 0 0
 d 1
 
-newmtl boltE
-Kd 0.353 0.369 0.384
+newmtl blockR1
+Kd 0.529 0.541 0.549
+Ka 0 0 0
+d 1
+
+newmtl blockR2
+Kd 0.529 0.541 0.549
 Ka 0 0 0
 d 1
 
@@ -43,22 +48,7 @@ Kd 0.529 0.541 0.549
 Ka 0 0 0
 d 1
 
-newmtl boltD
-Kd 0.353 0.369 0.384
-Ka 0 0 0
-d 1
-
 newmtl boltL1
-Kd 0.353 0.369 0.384
-Ka 0 0 0
-d 1
-
-newmtl blockR1
-Kd 0.529 0.541 0.549
-Ka 0 0 0
-d 1
-
-newmtl boltR1
 Kd 0.353 0.369 0.384
 Ka 0 0 0
 d 1
@@ -68,8 +58,8 @@ Kd 0.353 0.369 0.384
 Ka 0 0 0
 d 1
 
-newmtl blockR2
-Kd 0.529 0.541 0.549
+newmtl boltR1
+Kd 0.353 0.369 0.384
 Ka 0 0 0
 d 1
 
@@ -78,13 +68,28 @@ Kd 0.353 0.369 0.384
 Ka 0 0 0
 d 1
 
+newmtl boltE
+Kd 0.353 0.369 0.384
+Ka 0 0 0
+d 1
+
+newmtl boltD
+Kd 0.353 0.369 0.384
+Ka 0 0 0
+d 1
+
 newmtl link1
-Kd 0.498 0.514 0.529
+Kd 0.635 0.651 0.663
 Ka 0 0 0
 d 1
 
 newmtl link2
-Kd 0.498 0.514 0.529
+Kd 0.635 0.651 0.663
+Ka 0 0 0
+d 1
+
+newmtl pinC
+Kd 0.353 0.369 0.384
 Ka 0 0 0
 d 1
 
@@ -104,6 +109,16 @@ Ka 0 0 0
 d 1
 
 newmtl pin2R
+Kd 0.353 0.369 0.384
+Ka 0 0 0
+d 1
+
+newmtl rodL
+Kd 0.353 0.369 0.384
+Ka 0 0 0
+d 1
+
+newmtl rodR
 Kd 0.353 0.369 0.384
 Ka 0 0 0
 d 1

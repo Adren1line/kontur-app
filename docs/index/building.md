@@ -164,29 +164,29 @@ Shaped parts of an interior door in 3D: the leaf by its style (flat, panelled, r
 | `doorSeal3` | 657 | э | The rabbet seal of the frame round the leaves (stays with the frame) (view3d 1) |
 | `closerSet` | 681 | э | (view3d 1) |
 
-### src/blocks/building/openings/door-models.js (389 строк)
+### src/blocks/building/openings/door-models.js (386 строк)
 
 Manufacturer models of the hardware of an interior door (hinges, mortise locks, euro cylinders with a thumb-turn) placed by their data: which models serve the…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `kinInOf` | 33 | — | The angle of the leaf, °, from which the links of a hinge model are drawn: `meta.kin.showFrom` of the record, else KIN_IN |
-| `smoother` | 38 | — | Smooth step 0 → 1 with flat ends (t in 0..1) |
-| `doorModelsOf` | 46 | в | The interior door models of a type ('doorhinge', 'doorlock', 'doorcyl') that serve the key of the choice of the door (HINGE_T / LOCK_T key;… |
-| `pickOf` | 52 | — | The model of a list asked by id, else the default one (`def`), else the first one; null for an empty list |
-| `doorHwPick` | 61 | — | The records of the hardware models of a door by its choice: { hinge, lock, cyl } (null where no model serves the choice, and for the entry… |
-| `doorModelsReady` | 78 | в | Key for the 3D cache of the doors: how many door models are loaded (the door is rebuilt when a file arrives) |
-| `axisVec` | 85 | — | A unit vector of the door (s, d, z) for an axis name of the data ('n', '-t', 'z' …) at a door edge whose `n` is ns |
-| `placeOf` | 98 | — | The placement of a model in the door: { B: rows — the door vector of each model axis, O: the door point of the model origin `meta.door.o`,… |
-| `doorCutsOf` | 125 | — | The cuts of a model (`meta.cut`) of one host ('leaf' \| 'frame') in the coordinates of the door, for MB.cuts: a box — by two corners (`open`… |
-| `hingeKinOf` | 191 | — | The four-bar of a concealed hinge (`meta.kin.links`: the axis `a` of each link in the fixed half, `b` in the moving one, the length L) in a… |
-| `hingeKinAt` | 227 | — | The kinematics of the hinges of a leaf open by `a`° for the plan of its models: { show — the links are drawn, w — how far the leaf follows… |
-| `doorHwPlan` | 244 | в | The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame, and… |
-| `partIds` | 297 | — | The part ids of a model minus the hidden ones |
-| `doorHingesPut` | 308 | в | Draws the hinge models of a plan: the fixed parts into the frame builder `mb`, the moving parts (`meta.kin.moving`) turned to the closed do… |
-| `doorLockPut` | 371 | в | Draws the lock and the cylinder of a plan: the lock into the leaf (the parts of `meta.door.frame` — the strike — into the frame builder), t… |
+| `doorModelsOf` | 32 | в | The interior door models of a type ('doorhinge', 'doorlock', 'doorcyl') that serve the key of the choice of the door (HINGE_T / LOCK_T key;… |
+| `pickOf` | 38 | — | The model of a list asked by id, else the default one (`def`), else the first one; null for an empty list |
+| `doorHwPick` | 47 | — | The records of the hardware models of a door by its choice: { hinge, lock, cyl } (null where no model serves the choice, and for the entry… |
+| `doorModelsReady` | 64 | в | Key for the 3D cache of the doors: how many door models are loaded (the door is rebuilt when a file arrives) |
+| `axisVec` | 71 | — | A unit vector of the door (s, d, z) for an axis name of the data ('n', '-t', 'z' …) at a door edge whose `n` is ns |
+| `placeOf` | 87 | — | The placement of a model in the door: { B: rows — the door vector of each model axis, O: the door point of the model origin `meta.door.o`,… |
+| `doorCutsOf` | 114 | — | The cuts of a model (`meta.cut`) of one host ('leaf' \| 'frame') in the coordinates of the door, for MB.cuts: a box — by two corners (`open`… |
+| `seatOf` | 178 | — | The seat of a concealed hinge between the leaf and the frame: the gap of the hinge between its cards in a closed door (`meta.kin.gap`, the… |
+| `scissorPose` | 186 | — | The pose of a scissor by the angle `ph` of the arm «axis of link 1 — common axis» in the plane (x, z) of the model (see hingeKinOf) |
+| `hingeKinOf` | 210 | — | The scissor of a concealed hinge (`meta.kin` with `type: 'scissor'`) in a door open by `a`° |
+| `hingeShift` | 243 | — | The shift [s, d] of the leaf on a scissor (leafRot adds it to the turn round the hinge edge): the axis of link 2 in the leaf goes where the… |
+| `doorHwPlan` | 259 | в | The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame, and… |
+| `partIds` | 317 | — | The part ids of a model minus the hidden ones |
+| `doorHingesPut` | 327 | в | Draws the hinge models of a plan: the fixed parts into the frame builder `mb`, the moving parts (`meta.kin.moving`) turned to the closed do… |
+| `doorLockPut` | 368 | в | Draws the lock and the cylinder of a plan: the lock into the leaf (the parts of `meta.door.frame` — the strike — into the frame builder), t… |
 
-### src/blocks/building/openings/doors.js (538 строк)
+### src/blocks/building/openings/doors.js (542 строк)
 
 Door configurator model (leaves, frames, hardware), entry doors
 
@@ -202,23 +202,23 @@ Door configurator model (leaves, frames, hardware), entry doors
 | `defDoorCfg` | 60 | э | (samples 4, agent 1, commands 1, io 1) |
 | `applyDoorMode` | 92 | э | (samples 4) |
 | `doorModel` | 138 | э | (view2d 1, view3d 1) |
-| `doorSeat` | 251 | — | Where the frame of a door sits across its wall: the depths of the build-ups in front of the frame (`a` — on the side the door opens to) and… |
-| `ENTRY_GAP` | 264 | в | Clearances of a stepped (entry) leaf in the rabbet of a steel frame, mm: the lip back to the stop face (the seal contour is squeezed there)… |
-| `frameRebate` | 272 | — | The rabbet of a frame from its section (frame points already shifted by the installation gap): the inner corner of the stop — the vertex be… |
-| `leafStep` | 288 | — | A leaf thicker than the rabbet (steel entry leaf 80 in a rabbet 24): the lip (притвор) of the leaf lies in the rabbet, the body stands in t… |
-| `leafOutline` | 311 | в | Plan section of a leaf, closed outline [[s, d], …] in door coordinates: a rectangle, or the step of the lip |
-| `leafSpanAt` | 336 | в | Width of the leaf at a depth: the whole leaf in the lip, the body behind it |
-| `leafFree` | 348 | в | The free edge of a leaf where the lock face plate stands (the body edge of a stepped leaf) and the middle depth of the lock there |
-| `leafRot` | 358 | э | A point (s, d) of a leaf turned by its angle a° round the hinge edge; in 3D a leaf on concealed hinges of links also goes by the shift of t… (view2d 1, view3d 1) |
-| `leafSize` | 366 | в |  |
-| `setLeafSize` | 370 | в |  |
-| `setTimeout0` | 378 | э | (electrical 1) |
-| `defEntry` | 385 | в |  |
-| `entryLeaf` | 398 | э | (view3d 1) |
-| `entryFrame` | 507 | э | (view3d 1) |
-| `frSteel` | 515 | в |  |
-| `migrate.step(order 30)` | 533 | — |  |
-| `migrate.step(order 61)` | 536 | — |  |
+| `doorSeat` | 254 | — | Where the frame of a door sits across its wall: the depths of the build-ups in front of the frame (`a` — on the side the door opens to) and… |
+| `ENTRY_GAP` | 267 | в | Clearances of a stepped (entry) leaf in the rabbet of a steel frame, mm: the lip back to the stop face (the seal contour is squeezed there)… |
+| `frameRebate` | 275 | — | The rabbet of a frame from its section (frame points already shifted by the installation gap): the inner corner of the stop — the vertex be… |
+| `leafStep` | 291 | — | A leaf thicker than the rabbet (steel entry leaf 80 in a rabbet 24): the lip (притвор) of the leaf lies in the rabbet, the body stands in t… |
+| `leafOutline` | 315 | в | Plan section of a leaf, closed outline [[s, d], …] in door coordinates: a rectangle, or the step of the lip |
+| `leafSpanAt` | 340 | в | Width of the leaf at a depth: the whole leaf in the lip, the body behind it |
+| `leafFree` | 352 | в | The free edge of a leaf where the lock face plate stands (the body edge of a stepped leaf) and the middle depth of the lock there |
+| `leafRot` | 362 | э | A point (s, d) of a leaf turned by its angle a° round the hinge edge; in 3D a leaf on concealed hinges also goes by the shift of their scis… (view2d 1, view3d 1) |
+| `leafSize` | 370 | в |  |
+| `setLeafSize` | 374 | в |  |
+| `setTimeout0` | 382 | э | (electrical 1) |
+| `defEntry` | 389 | в |  |
+| `entryLeaf` | 402 | э | (view3d 1) |
+| `entryFrame` | 511 | э | (view3d 1) |
+| `frSteel` | 519 | в |  |
+| `migrate.step(order 30)` | 537 | — |  |
+| `migrate.step(order 61)` | 540 | — |  |
 
 ### src/blocks/building/openings/glass-3d.js (581 строк)
 
