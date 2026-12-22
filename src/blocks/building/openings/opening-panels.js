@@ -4,12 +4,12 @@
  * Properties panels of doors and windows (XT.door / XT.window panel and bind).
  */
 import { uiHooks } from '../../../core/document.js';
-import { fmt } from '../../../core/geom.js';
+import { fmt, fmtNum } from '../../../core/geom.js';
 import { changed, pushUndo } from '../../../core/history.js';
 import { cB, cC, cGrp, cN, cR, cS, esc, log, openGroups } from '../../uikit/index.js';
 import { oa3Btns } from '../../view3d/index.js';
 import { profOpts } from '../walls/profiles.js';
-import { aluDefaults, aluPanel } from './curtain-walls.js';
+import { aluArchFit, aluDefaults, aluPanel } from './curtain-walls.js';
 import { SEAL_T, THR_T, sealCalc } from './door-drawings.js';
 import { CLOSER_T, GLASS_GRID, GLASS_K, HANDLE_SER, LEAF_ST } from './door-hw.js';
 import { doorModelsOf } from './door-models.js';
@@ -27,6 +27,8 @@ import {
   leafSize,
   setLeafSize
 } from './doors.js';
+import { MUNT_KIND, MUNT_TOP, muntDefaults } from './glazing-bars.js';
+import { archLenOf, areaXZ, isRectOutline } from './opening-outline.js';
 import {
   SASH_T,
   SILL_M,
@@ -34,10 +36,13 @@ import {
   WCOL,
   WDOOR_PANEL,
   WGLASS,
+  WIN_ARCH_T,
   WPRE,
   WSYS,
+  winArchTr,
   winDoorDefaults,
   winDoorToggle,
+  winGlassOf,
   winModel
 } from './windows.js';
 
@@ -328,7 +333,7 @@ export function winPanel(e) {
       )
     )
   );
-  if (c.kind === 'alu') return kindRow + aluPanel(e);
+  if (c.kind === 'alu') return kindRow + aluPanel(e) + muntPanel(e);
   if (!c.door) c.door = winDoorDefaults();
   const M = winModel(e);
   if (!M) return '';
@@ -336,43 +341,47 @@ export function winPanel(e) {
     gl = M.gl,
     over = gl.t > sy.gmax;
   const D = c.door;
+  const A = M.arch;
   let h =
     kindRow +
-    cGrp(
-      'Балконная дверь',
-      D.on ? `${D.side === 'L' ? 'слева' : 'справа'}, ${D.w} мм` : 'нет',
-      cR('Дверь в окне (балконный блок)', cB('door.on', !!D.on)) +
-        (D.on
-          ? cR(
-              'Сторона (вид изнутри)',
-              cS(
-                'door.side',
-                [
-                  ['L', 'слева'],
-                  ['R', 'справа']
-                ],
-                D.side
-              )
-            ) +
-            cR('Ширина двери по раме', cN('door.w', D.w)) +
-            cR('Низ оконной части от пола', cN('door.ws', D.ws)) +
-            cR(
-              'Открывание двери',
-              cS(
-                'door.t',
-                [
-                  ['tt', 'поворотно-откидная'],
-                  ['turn', 'поворотная']
-                ],
-                D.t
-              )
-            ) +
-            cR('Заполнение', cS('door.panel', Object.entries(WDOOR_PANEL), D.panel)) +
-            cR('Балконная защёлка', cB('door.latch', !!D.latch)) +
-            cR('Москитная сетка', cB('door.net', !!D.net)) +
-            `<dt></dt><dd class="hint">Проём доходит до пола; под оконной частью остаётся стена, подоконник и отлив — только под окном.</dd>`
-          : '')
-    ) +
+    (A ? archPanel(M) : '') +
+    (A
+      ? ''
+      : cGrp(
+          'Балконная дверь',
+          D.on ? `${D.side === 'L' ? 'слева' : 'справа'}, ${D.w} мм` : 'нет',
+          cR('Дверь в окне (балконный блок)', cB('door.on', !!D.on)) +
+            (D.on
+              ? cR(
+                  'Сторона (вид изнутри)',
+                  cS(
+                    'door.side',
+                    [
+                      ['L', 'слева'],
+                      ['R', 'справа']
+                    ],
+                    D.side
+                  )
+                ) +
+                cR('Ширина двери по раме', cN('door.w', D.w)) +
+                cR('Низ оконной части от пола', cN('door.ws', D.ws)) +
+                cR(
+                  'Открывание двери',
+                  cS(
+                    'door.t',
+                    [
+                      ['tt', 'поворотно-откидная'],
+                      ['turn', 'поворотная']
+                    ],
+                    D.t
+                  )
+                ) +
+                cR('Заполнение', cS('door.panel', Object.entries(WDOOR_PANEL), D.panel)) +
+                cR('Балконная защёлка', cB('door.latch', !!D.latch)) +
+                cR('Москитная сетка', cB('door.net', !!D.net)) +
+                `<dt></dt><dd class="hint">Проём доходит до пола; под оконной частью остаётся стена, подоконник и отлив — только под окном.</dd>`
+              : '')
+        )) +
     cGrp(
       'Профиль и стеклопакет',
       sy.n,
@@ -421,8 +430,8 @@ export function winPanel(e) {
     ) +
       cols +
       `<div class="btnrow"><button class="btn" id="bAddCol">+ Створка</button></div>` +
-      cR('Фрамуга сверху, мм', cN('transom', c.transom)) +
-      (c.transom > 0
+      (A ? '' : cR('Фрамуга сверху, мм', cN('transom', c.transom))) +
+      (!A && c.transom > 0
         ? cR(
             'Фрамуга',
             cS(
@@ -436,6 +445,7 @@ export function winPanel(e) {
           )
         : '')
   );
+  h += muntPanel(e);
   h += cGrp(
     'Цвет и фурнитура',
     '',
@@ -471,8 +481,56 @@ export function winPanel(e) {
   );
   return h;
 }
+/** The group «Арка» of an arched PVC window: how it is divided, the place of the transom, the lengths and areas by the curve. */
+function archPanel(M) {
+  const c = M.c,
+    A = M.arch;
+  const tr = winArchTr(c);
+  const glass = M.secs.reduce((a, s) => {
+    const g = winGlassOf(s);
+    return a + (g.poly ? areaXZ(g.poly) : (g.x1 - g.x0) * (g.z1 - g.z0));
+  }, 0);
+  return cGrp(
+    'Арка',
+    A.rTxt,
+    cR('Деление', cS('arch.t', Object.entries(WIN_ARCH_T), tr ? 'tr' : 'whole')) +
+      (tr ? cR('Импост ниже пяты', cN('arch.dn', Math.round(A.low ? 0 : A.zs - A.trZ))) : '') +
+      (A.low ? `<dt></dt><dd class="bad">Под импостом не остаётся высоты для створок — поля идут до арки</dd>` : '') +
+      (A.trZ == null && c.cols.some(k => k.t !== 'fixed')
+        ? `<dt></dt><dd class="hint">Створки — по контуру арки: возможность и размеры подтвердите у производителя профиля.</dd>`
+        : '') +
+      cR('Рама по дуге', `${fmtNum(archLenOf(A.out, A.zs) / 1000, 2)} м`) +
+      cR('Остекление в свету', `${fmtNum(glass / 1e6, 2)} м²`)
+  );
+}
+/** The group «Раскладка (шпросы)» of a window and a curtain wall. */
+function muntPanel(e) {
+  const m = { ...muntDefaults(), ...(e.cfg.munt || {}) },
+    A = !isRectOutline(e);
+  const rays = A && m.top === 'rays';
+  return cGrp(
+    'Раскладка (шпросы)',
+    m.on ? `${m.nx}×${m.nz}${rays ? ` + лучи ${m.rays}` : ''}` : 'нет',
+    cR('Раскладка', cB('munt.on', !!m.on)) +
+      (m.on
+        ? cR('Вид', cS('munt.kind', Object.entries(MUNT_KIND), m.kind)) +
+          cR('Ширина планки, мм', cN('munt.w', m.w)) +
+          cR('Полей по ширине стекла', cN('munt.nx', m.nx)) +
+          cR(A && m.top !== 'grid' ? 'Полей по высоте до пяты' : 'Полей по высоте стекла', cN('munt.nz', m.nz)) +
+          (A ? cR('В арке', cS('munt.top', Object.entries(MUNT_TOP), m.top)) : '') +
+          (rays
+            ? cR('Число лучей', cN('munt.rays', m.rays)) +
+              cR('Угол крайнего луча, ° (0 — поровну)', cN('munt.ray0', m.ray0)) +
+              cR('Внутренняя дуга', cB('munt.ring', !!m.ring)) +
+              (m.ring ? cR('Радиус дуги, % арки', cN('munt.ringK', m.ringK)) : '')
+            : '')
+        : '')
+  );
+}
 function setPath(o, path, v) {
   const ks = path.split('.');
+  if (ks[0] === 'munt' && !o.munt) o.munt = muntDefaults();
+  if (ks[0] === 'arch' && !o.arch) o.arch = {};
   if (ks[0] === 'thr' && !o.thr) o.thr = { type: 'none' };
   if (ks[0] === 'seal' && !o.seal) o.seal = {};
   let t = o;
@@ -501,7 +559,10 @@ export function bindCfg(el, e) {
         }
         if (e.type === 'window' && p === 'kind') {
           e.cfg.kind = v;
-          if (v === 'alu' && !e.cfg.alu) e.cfg.alu = aluDefaults(e.w, e.h);
+          if (v === 'alu' && !e.cfg.alu) {
+            e.cfg.alu = aluDefaults(e.w, e.h);
+            aluArchFit(e);
+          }
           changed();
           return;
         }

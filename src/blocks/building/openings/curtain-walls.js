@@ -21,6 +21,22 @@ import { cGrp, esc, openGroups } from '../../uikit/index.js';
 import { fillPoly, hexA, seg, strokePrims } from '../../view2d/index.js';
 import { meshGroup } from '../../view3d/index.js';
 import { opInfo } from '../walls/walls.js';
+import { MUNT_KIND, muntDefaults, muntLayout, muntLen, muntMesh, platePoly } from './glazing-bars.js';
+import {
+  archLenOf,
+  archOf,
+  areaXZ,
+  boxXZ,
+  clipBox,
+  insetXZ,
+  isRectOutline,
+  opOutline,
+  perimXZ,
+  rectXZ,
+  topAtXZ,
+  winTopTxt
+} from './opening-outline.js';
+import { profileRing } from './window-parts.js';
 import { defWinCfg } from './windows.js';
 
 /* ---------- catalogues (typical published values; check against the system catalogue before ordering) ---------- */
@@ -147,9 +163,11 @@ export function aluDefaults(w, h) {
     hcol: '#c8cbcc'
   };
 }
-/** Window config of a new aluminium glazing. */
-export function winAluCfg(w, h) {
-  return { ...defWinCfg(w), kind: 'alu', alu: aluDefaults(w, h) };
+/** Window config of a new aluminium glazing; top — the shape of an arched one (its grid gets a transom on the springing line). */
+export function winAluCfg(w, h, top) {
+  const cfg = { ...defWinCfg(w), kind: 'alu', alu: aluDefaults(w, h) };
+  if (top) aluArchFit({ w, h, shape: top, cfg });
+  return cfg;
 }
 const aluList = (s, total, n0) => {
   const v = String(s ?? '')
@@ -232,6 +250,17 @@ function aluModel(e) {
         z1 = zs[j + 1] - (j === nr - 1 ? face / 2 : imp / 2);
       cells.push({ i, j, t, x0, x1, z0, z1, hg: k.hg === 'R' ? 'R' : 'L', open: k.open === 'in' ? 'in' : 'out', door });
     }
+  // an arched top: the outer profile is bent along the arch, the fields are cut by it; only glass and panels take a shape that is not a rectangle
+  const arch = isRectOutline(e) ? null : aluArch(e, g, face);
+  if (arch)
+    for (const k of cells) {
+      const poly = clipBox(arch.inn, { x0: k.x0, x1: k.x1, z0: k.z0, z1: k.z1 });
+      if (!poly.length) k.off = true;
+      else if (areaXZ(poly) < (k.x1 - k.x0) * (k.z1 - k.z0) - 100) {
+        if (k.t !== 'glass' && k.t !== 'spandrel') ((k.was = k.t), (k.t = 'glass'), (k.door = false));
+        Object.assign(k, boxXZ(poly), { poly });
+      }
+    }
   // profile pieces: mullions full height (stick) / outer frame + imposts (frame systems); transoms between mullions
   const mulls = xs.map((x, i) => ({ x, i, w: i === 0 || i === nc ? face : imp, z0: zb + g, z1: zb + H - g }));
   const trans = [];
@@ -242,8 +271,23 @@ function aluModel(e) {
         hr = mulls[i + 1].w / 2;
       trans.push({ z: zs[j], j, i, x0: xs[i] + hl, x1: xs[i + 1] - hr, w: j === 0 || j === nr ? face : imp });
     }
+  if (arch) {
+    // straight pieces up to the arch; the piece `bow` stands for the bent profile (drawn as one ring with the side mullions)
+    mulls.forEach((m, i) => {
+      m.ring = i === 0 || i === nc;
+      m.z1 = m.ring ? arch.zs : topAtXZ(arch.inn, m.x);
+    });
+    for (let i = trans.length - 1; i >= 0; i--) {
+      const t = trans[i];
+      const q =
+        t.j === nr ? [] : clipBox(arch.inn, { x0: t.x0, x1: t.x1, z0: t.z - (t.j ? t.w / 2 : 0), z1: t.z + t.w / 2 });
+      if (t.j > 0 && !q.length) trans.splice(i, 1);
+      else if (t.j > 0) Object.assign(t, { x0: boxXZ(q).x0, x1: boxXZ(q).x1 });
+    }
+  }
   const Wp = (s, d) => add(add(O, mul(u, s)), mul(nI, T / 2 + d));
   return {
+    arch,
     I,
     c,
     A,
@@ -281,6 +325,43 @@ function aluModel(e) {
     O
   };
 }
+/** The arch of a curtain wall in the coordinates of its model: outlines of the opening, of the frame outside and inside, the springing line. */
+function aluArch(e, g, face) {
+  const hole = opOutline(e).map(([x, z]) => [x + e.w / 2, z]);
+  const A = archOf(e);
+  return {
+    ...A,
+    hole,
+    out: insetXZ(hole, g),
+    inn: insetXZ(hole, g + face),
+    zs: (+e.sill || 0) + A.straight,
+    cx: e.w / 2
+  };
+}
+/** The rows of the grid with a transom on the springing line of the arch, as text («1510, 0»); '0' — no height under it. */
+export function aluArchRows(e) {
+  const A = archOf(e),
+    al = (e.cfg && e.cfg.alu) || {};
+  if (!A) return '';
+  const r = Math.round(A.straight - (+al.gap || 15) - (ALU_SYS[al.sys] || ALU_SYS.alt_f50).face / 2);
+  return r > 400 ? `${r}, 0` : '0';
+}
+/**
+ * The grid of a curtain wall that got an arched top: a transom on the springing line instead of the default rows (rows typed by the user are kept); the
+ * default door that no longer fits its row becomes glass.
+ * @param {object} e window element with cfg.alu and an arched top
+ * @param {string} [was] the rows made for the arch before the change (aluArchRows): they follow it
+ */
+export function aluArchFit(e, was) {
+  const A = archOf(e),
+    al = e.cfg && e.cfg.alu;
+  if (!A || !al) return;
+  const D = aluDefaults(e.w, e.h);
+  if (al.rows !== D.rows && al.rows !== '0' && al.rows !== was) return;
+  const r = parseFloat(aluArchRows(e)) || 0;
+  al.rows = aluArchRows(e);
+  if (JSON.stringify(al.cells) === JSON.stringify(D.cells) && r < 2000) al.cells = {};
+}
 const aluHingeHigh = (M, k) => (k.hg === 'L' ? M.leftAtS1 : !M.leftAtS1);
 /** Door closer size by leaf width (EN 1154). */
 const aluCloser = w => (w <= 950 ? 'EN 3' : w <= 1100 ? 'EN 4' : w <= 1250 ? 'EN 5' : 'EN 6');
@@ -316,19 +397,60 @@ export function buildAlu3(e) {
   const lines = [];
   // mullions and transoms (room side), pressure plates with caps (street side)
   mb.tag(M.stick ? 'Стойки' : 'Рама и импосты');
-  for (const m of M.mulls) {
-    mb.box(m.x - m.w / 2, M.dM0, m.z0, m.x + m.w / 2, M.dIn, m.z1, cI);
-    if (!M.stick) mb.box(m.x - m.w / 2, M.dOut, m.z0, m.x + m.w / 2, M.dM0 + 2, m.z1, cO);
+  // a straight profile of an arched curtain wall ends in the bent one
+  const zf = M.zb + M.g,
+    zi = M.arch && Math.min(...M.arch.inn.map(p => p[1]));
+  // down to the bottom of the frame: there are the lower transoms
+  const body = M.arch && M.arch.inn.map(([x, z]) => [x, z < zi + 0.5 ? zf : z]);
+  const bar = (x0, d0, z0_, x1, d1, z1, col) => {
+    if (!M.arch) return mb.box(x0, d0, z0_, x1, d1, z1, col);
+    const q = clipBox(body, { x0, x1, z0: z0_, z1: z1 + (x1 - x0 < z1 - z0_ ? 1e4 : 0) });
+    if (q.length) platePoly(mb, q, d0, d1, col);
+  };
+  if (M.arch) {
+    const F = M.arch,
+      zb = Math.min(...F.out.map(p => p[1]));
+    // the ring of the outer profile without its bottom: there — the lower transoms and the doors
+    const po = F.out.map(([x, z]) => [x, z < zb + 0.5 ? zb - M.face : z]);
+    const ringOf = (d0, d1, col) =>
+      profileRing(
+        mb,
+        0,
+        0,
+        0,
+        0,
+        [
+          [0, d0],
+          [M.face, d0],
+          [M.face, d1],
+          [0, d1]
+        ],
+        col,
+        po,
+        (p, q) => p[1] < zb && q[1] < zb
+      );
+    ringOf(M.dM0, M.dIn, cI);
+    if (!M.stick) ringOf(M.dOut, M.dM0 + 2, cO);
+    else {
+      mb.tag('Прижимная планка и декоративная крышка');
+      ringOf(M.dOut, M.dG0 - 2, cO);
+      mb.tag('Стойки');
+    }
+  }
+  const inner = M.arch ? M.mulls.filter(m => !m.ring) : M.mulls;
+  for (const m of inner) {
+    bar(m.x - m.w / 2, M.dM0, m.z0, m.x + m.w / 2, M.dIn, m.z1, cI);
+    if (!M.stick) bar(m.x - m.w / 2, M.dOut, m.z0, m.x + m.w / 2, M.dM0 + 2, m.z1, cO);
   }
   mb.tag(M.stick ? 'Ригели' : 'Рама и импосты');
   for (const t of M.trans) {
-    mb.box(t.x0, M.dM0, t.z - t.w / 2, t.x1, M.stick ? M.dM0 + M.Dt : M.dIn, t.z + t.w / 2, cI);
-    if (!M.stick) mb.box(t.x0, M.dOut, t.z - t.w / 2, t.x1, M.dM0 + 2, t.z + t.w / 2, cO);
+    bar(t.x0, M.dM0, t.z - t.w / 2, t.x1, M.stick ? M.dM0 + M.Dt : M.dIn, t.z + t.w / 2, cI);
+    if (!M.stick) bar(t.x0, M.dOut, t.z - t.w / 2, t.x1, M.dM0 + 2, t.z + t.w / 2, cO);
   }
   if (M.stick) {
     mb.tag('Прижимная планка и декоративная крышка');
-    for (const m of M.mulls) mb.box(m.x - m.w / 2, M.dOut, m.z0, m.x + m.w / 2, M.dG0 - 2, m.z1, cO);
-    for (const t of M.trans) mb.box(t.x0, M.dOut + 4, t.z - t.w / 2, t.x1, M.dG0 - 2, t.z + t.w / 2, cO);
+    for (const m of inner) bar(m.x - m.w / 2, M.dOut, m.z0, m.x + m.w / 2, M.dG0 - 2, m.z1, cO);
+    for (const t of M.trans) bar(t.x0, M.dOut + 4, t.z - t.w / 2, t.x1, M.dG0 - 2, t.z + t.w / 2, cO);
   }
   const ring = (a0, a1, b0, b1, w_, da, db, col, bot) => {
     mb.box(a0, da, b0, a1, db, b0 + (bot || w_), col);
@@ -348,6 +470,20 @@ export function buildAlu3(e) {
   };
   for (const k of M.cells) {
     const bite = 12;
+    if (k.off) continue;
+    if (k.t === 'glass') {
+      const m = M.c.munt;
+      const bars =
+        m && m.on ? muntLayout(k.poly || rectXZ(k.x0, k.x1, k.z0, k.z1), { ...muntDefaults(), ...m }, M.arch) : [];
+      muntMesh(mb, bars, m, M.dG0, M.dG1, cO, cI);
+    }
+    if (k.poly) {
+      mb.tag(k.t === 'spandrel' ? 'Непрозрачные вставки' : 'Стеклопакеты');
+      const q = insetXZ(k.poly, -bite);
+      if (k.t === 'spandrel') platePoly(mb, q, M.dG0, M.dG1, A.spCol);
+      else platePoly(mb, q, M.dG0, M.dG1, GC, 0.3);
+      continue;
+    }
     if (k.t === 'glass') glass(k.x0 - bite, k.x1 + bite, k.z0 - bite, k.z1 + bite);
     else if (k.t === 'spandrel') {
       mb.tag('Непрозрачные вставки');
@@ -460,7 +596,7 @@ export function drawAluPlan(o, col, ghost) {
   // fields at the cut height (≈ 1 m above the floor)
   const zc = M.zb + Math.min(1000, M.H / 2);
   for (const k of M.cells) {
-    if (!(zc >= k.z0 - 40 && zc <= k.z1 + 40)) continue;
+    if (k.off || !(zc >= k.z0 - 40 && zc <= k.z1 + 40)) continue;
     if (k.t === 'spandrel') {
       fillPoly(R(k.x0, k.x1, M.dG0, M.dG1), ghost ? null : hexA(M.A.spCol, 0.6), col, 0.8);
       continue;
@@ -508,28 +644,47 @@ export function aluSpec(e, put, opens, wkit) {
   P_(
     opens,
     'alu' + id,
-    `Витраж ${sy.n.split(' — ')[0]} ${fmt(M.W - 2 * M.g)}×${fmt(M.H - 2 * M.g)}, ${M.nc}×${M.nr} полей (№${id})`,
+    `Витраж ${sy.n.split(' — ')[0]} ${M.arch ? 'арочный ' : ''}${fmt(M.W - 2 * M.g)}×${fmt(M.H - 2 * M.g)}, ${M.arch ? winTopTxt(e) + ', ' : ''}${M.nc}×${M.nr} полей (№${id})`,
     1,
     'шт'
   );
   const kit = wkit;
   const Lm = M.mulls.reduce((a, m) => a + (m.z1 - m.z0), 0) / 1000,
     Lt = M.trans.reduce((a, t) => a + (t.x1 - t.x0), 0) / 1000;
+  // the bent profile: along the outer edge of the frame
+  const Lb = M.arch ? archLenOf(M.arch.out, M.arch.zs) / 1000 : 0;
+  P_(
+    kit,
+    'bow' + A.sys + M.arch?.rTxt,
+    `Профиль ${sy.n.split(' — ')[0]} гнутый по арке ${M.arch?.rTxt} (по раме), м`,
+    Lb,
+    'м'
+  );
   if (M.stick) {
     P_(kit, 'm' + A.sys + M.Dm, `Стойка ${sy.n.split(' — ')[0]} 50×${M.Dm}, м (≈ ${aluKgm(M.Dm)} кг/м)`, Lm, 'м');
     P_(kit, 't' + A.sys + M.Dt, `Ригель ${sy.n.split(' — ')[0]} 50×${M.Dt}, м (≈ ${aluKgm(M.Dt)} кг/м)`, Lt, 'м');
-    P_(kit, 'pp' + A.sys, 'Прижимной профиль (прижимная планка), м', Lm + Lt, 'м');
-    P_(kit, 'cap' + A.sys, `Декоративная крышка, цвет снаружи, м`, Lm + Lt, 'м');
-    P_(kit, 'iso' + A.sys, 'Термоизолятор (термовставка) под прижимную планку, м', Lm + Lt, 'м');
+    P_(kit, 'pp' + A.sys, 'Прижимной профиль (прижимная планка), м', Lm + Lt + Lb, 'м');
+    P_(kit, 'cap' + A.sys, `Декоративная крышка, цвет снаружи, м`, Lm + Lt + Lb, 'м');
+    P_(kit, 'iso' + A.sys, 'Термоизолятор (термовставка) под прижимную планку, м', Lm + Lt + Lb, 'м');
     P_(kit, 'con' + A.sys, 'Соединитель ригель — стойка (Т-образный) с крепежом', M.trans.length * 2, 'шт');
-    P_(kit, 'scr', 'Саморез крепления прижимной планки (шаг 250 мм)', Math.ceil(((Lm + Lt) * 1000) / 250), 'шт');
+    P_(kit, 'scr', 'Саморез крепления прижимной планки (шаг 250 мм)', Math.ceil(((Lm + Lt + Lb) * 1000) / 250), 'шт');
   } else {
-    P_(kit, 'fr' + A.sys, `Профиль рамы ${sy.n.split(' — ')[0]}, м`, (2 * (M.W + M.H)) / 1000, 'м');
+    P_(
+      kit,
+      'fr' + A.sys,
+      `Профиль рамы ${sy.n.split(' — ')[0]}, м`,
+      M.arch ? (2 * (M.arch.zs - M.zb) + M.W) / 1000 : (2 * (M.W + M.H)) / 1000,
+      'м'
+    );
     P_(
       kit,
       'imp' + A.sys,
       `Импост ${sy.n.split(' — ')[0]}, м`,
-      Math.max(0, Lm - (2 * (M.H - 2 * M.g)) / 1000) + Math.max(0, Lt - (2 * (M.W - 2 * M.g)) / 1000),
+      M.arch
+        ? (M.mulls.filter(m => !m.ring).reduce((a, m) => a + m.z1 - m.z0, 0) +
+            M.trans.filter(t => t.j > 0).reduce((a, t) => a + t.x1 - t.x0, 0)) /
+            1000
+        : Math.max(0, Lm - (2 * (M.H - 2 * M.g)) / 1000) + Math.max(0, Lt - (2 * (M.W - 2 * M.g)) / 1000),
       'м'
     );
     P_(kit, 'imc' + A.sys, 'Импостное соединение (механическое) с крепежом', M.trans.length * 2, 'шт');
@@ -542,7 +697,31 @@ export function aluSpec(e, put, opens, wkit) {
     sArea = 0,
     gasket = 0;
   for (const k of M.cells) {
+    if (k.off) continue;
     const bite = 12;
+    if (k.poly) {
+      // a field cut by the arch: the unit is made by a template, the size — of its bounding box
+      const q = insetXZ(k.poly, -bite),
+        b = boxXZ(q),
+        a = areaXZ(q) / 1e6;
+      gasket += perimXZ(q) / 1000;
+      if (k.t === 'spandrel') {
+        sArea += a;
+        continue;
+      }
+      const sz = `${Math.round(b.x1 - b.x0)}×${Math.round(b.z1 - b.z0)}`;
+      P_(
+        kit,
+        'gua' + A.glass + sz,
+        `Стеклопакет ${M.gl.n.split(',')[0]} по шаблону (под арку), габарит ${sz} мм`,
+        1,
+        'шт'
+      );
+      gArea += a;
+      gKg += a * M.gl.kg;
+      nGl++;
+      continue;
+    }
     let w = k.x1 - k.x0 + 2 * bite,
       h = k.z1 - k.z0 + 2 * bite;
     if (k.t === 'tt' || k.t === 'turn' || k.t === 'top') {
@@ -593,6 +772,18 @@ export function aluSpec(e, put, opens, wkit) {
   );
   P_(kit, 'sp', 'Непрозрачная вставка: сэндвич-панель 32 мм / спандрельное стекло, м²', sArea, 'м²');
   P_(kit, 'gk', 'Уплотнитель EPDM наружный + внутренний, м', gasket * 2, 'м');
+  const mu = c => (c.munt && c.munt.on ? { ...muntDefaults(), ...c.munt } : null);
+  const mc = mu(M.c);
+  if (mc)
+    P_(
+      kit,
+      'munt' + mc.kind + mc.w,
+      `Раскладка ${mc.w} мм, ${MUNT_KIND[mc.kind].toLowerCase()}, м`,
+      M.cells
+        .filter(k => !k.off && k.t === 'glass')
+        .reduce((a, k) => a + muntLen(muntLayout(k.poly || rectXZ(k.x0, k.x1, k.z0, k.z1), mc, M.arch)), 0),
+      'м'
+    );
   P_(kit, 'gb', 'Подкладки под стеклопакет: опорные (2) + дистанционные (4)', nGl * 6, 'шт');
   // sashes and doors
   for (const k of M.cells) {
@@ -651,7 +842,7 @@ export function aluSpec(e, put, opens, wkit) {
     }
   }
   // mounting
-  const per = (2 * (M.W + M.H)) / 1000;
+  const per = M.arch ? perimXZ(M.arch.hole) / 1000 : (2 * (M.W + M.H)) / 1000;
   const nM = M.mulls.length;
   if (M.stick) {
     P_(kit, 'br', 'Кронштейн крепления стойки к основанию (неподвижный / подвижный)', nM * 2, 'шт');
@@ -683,10 +874,16 @@ export function aluChecks(e) {
   if (M.gl.t > M.sy.gmax) W('bad', `Стеклопакет ${M.gl.t} мм толще, чем принимает система (до ${M.sy.gmax} мм).`);
   if (M.sy.cold && M.gl.t > 24) W('info', 'Холодная система: тёплые стеклопакеты в ней не дают теплового эффекта.');
   for (const k of M.cells) {
+    if (k.off) continue;
     const w = k.x1 - k.x0,
       h = k.z1 - k.z0,
-      A = (w * h) / 1e6;
+      A = k.poly ? areaXZ(k.poly) / 1e6 : (w * h) / 1e6;
     const nm = `Поле ${k.i + 1}×${k.j + 1}`;
+    if (k.was)
+      W(
+        'warn',
+        `${nm}: заходит на арку — створка и дверь бывают только в прямоугольном поле, построено глухое остекление. Поставьте ригель на пяте арки.`
+      );
     if (k.t === 'glass' || k.t === 'spandrel') {
       if (k.t === 'glass' && (A > 7 || A * M.gl.kg > 250))
         W(
@@ -874,5 +1071,15 @@ defineTools({
     title: 'Витраж алюминиевый · ВИТРАЖ',
     icon: '<path d="M2.5 3h15v14h-15z"/><path d="M7.5 3v14M12.5 3v14M2.5 11h15"/><path d="M9 17v-5.5h2V17" opacity=".7"/>',
     help: 'Витраж: щелчок на стене — проём в пол на ширину [Ширина]; в свойствах — система, сетка полей, двери, створки, стеклопакет.'
+  },
+  winarch: {
+    title: 'Окно арочное · ОКНОАРКА',
+    icon: '<path d="M4 17.5V10a6 6 0 0 1 12 0v7.5z"/><path d="M4 10h12M10 10v7.5M10 10L5.8 5.8M10 10l4.2-4.2"/>',
+    help: 'Окно с арочным верхом: щелчок на стене. Форма (полуциркульная, лучковая, трёхцентровая, эллиптическая, стрельчатая), стрела, импост на пяте и раскладка — в свойствах.'
+  },
+  vitrarch: {
+    title: 'Витраж арочный · ВИТРАЖАРКА',
+    icon: '<path d="M2.5 17.5V10a7.5 7.5 0 0 1 15 0v7.5z"/><path d="M2.5 10h15M7.5 3v14.5M12.5 3v14.5"/>',
+    help: 'Алюминиевый витраж с арочным верхом: щелчок на стене. Форма и стрела, сетка полей и раскладка — в свойствах.'
   }
 });

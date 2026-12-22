@@ -5736,6 +5736,27 @@
         "зазор > 120 мм (BUILDUP_FREE_GAP) — каркас не крепится к основе: правило владельца «Стены как в Revit…»"
       ],
       "nav": true
+    },
+    {
+      "id": "aw1-arch-window",
+      "target": {
+        "kind": "block",
+        "name": "building"
+      },
+      "title": "Арочный верх окна, витража и проёма: контур, слои стены над аркой, поля окна, раскладка",
+      "when": "Новая форма верха окна или проёма; слой, отделка или облицовка стены должны обойти арку; правка полей, створок, раскладки арочного окна; размеры арки на развёртке",
+      "where": "building/openings/opening-outline.js: opOutline (контур по shape / rise), archHold (пределы), archOf (R, пята, длина), insetXZ / insetRun (вложенный контур рамы, створки, стекла), clipBox; openings.js: openingFills, openingCorners, cornerPieces (углы над аркой в ячейках); windows.js: winArchModel, winGlassOf, winBars, winArchChecks; window-parts.js: profileRing (кольцо профиля по контуру); window-3d.js: buildWin3; curtain-walls.js: aluArch, aluArchFit; glazing-bars.js: muntLayout; opening-xt.js: winTopSet; opening-dims.js: archSheetDims; finishes/finishing.js: zoneArchPolys; finishes/tiles.js: cutByArch",
+      "how": "Новая форма — ветка opOutline + OPSHAPE + WIN_TOP + archHold / archOf (контур выпуклый, против часовой, ключ арки — вершина). Слой стены: прямоугольники по габариту проёма (wi.ops) + cornerPieces(wi.ops, ячейки) через prismXZ. Поле окна: s.poly есть только у арочных полей, прямые идут прежним кодом. opInfo(e).outline / .area — контур и площадь для других блоков без импорта",
+      "tests": [
+        "1780-aw1-arch-outline",
+        "1781-aw1-arch-window-model",
+        "1788-aw1-arch-window-browser",
+        "1789-aw1-arch-finish-sheet-browser"
+      ],
+      "rules": [
+        "Радиусы гиба профиля и ширины шпросов без источника не вписывать (MISSING-aw1.md)"
+      ],
+      "nav": true
     }
   ]
 }

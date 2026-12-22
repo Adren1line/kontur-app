@@ -1,24 +1,28 @@
 // Публичный API блока building; генерируется tools/imports.js — не править вручную.
 export { BRK, CTPL, MAT_CLS, boardsAll, insAll, lib, profsAll, registerLib } from './build-catalog.js';
 export { ceilSet, curWtSet, screedSet, wallBtnSet, wtypesPush, wtypesSet } from './doc-api.js';
-export { ALU_SYS, buildAlu3, drawAluPlan, winAluCfg } from './openings/curtain-walls.js';
+export { ALU_SYS, drawAluPlan, winAluCfg } from './openings/curtain-walls.js';
 export { doorDrawModel, doorSheets } from './openings/door-drawings.js';
 export { closerSet, doorInner3, doorSeal3, handleSet, hingeSet, leafBody, stopSet } from './openings/door-hw.js';
 export { applyDoorMode, defDoorCfg, doorModel, entryFrame, entryLeaf, leafRot, setTimeout0 } from './openings/doors.js';
 export { GL_HANDLE } from './openings/glass-hw.js';
 export { glassSheets } from './openings/glass-view.js';
-export { bindCfg } from './openings/opening-panels.js';
-export { opArea, opDefaults } from './openings/openings.js';
+export { archInView, archSheetDims } from './openings/opening-dims.js';
 export {
-  winBar,
-  winDrip,
-  winFixedBead,
-  winFrameRing,
-  winHandle,
-  winHinges,
-  winSashRing,
-  winSill
-} from './openings/window-parts.js';
+  apexXZ,
+  archOf,
+  areaXZ,
+  boxXZ,
+  clipBox,
+  insetXZ,
+  isArched,
+  isRectOutline,
+  opOutline,
+  sideXZ,
+  topAtXZ
+} from './openings/opening-outline.js';
+export { bindCfg } from './openings/opening-panels.js';
+export { cornerPieces, opArea, opDefaults, openingFills, prismXZ } from './openings/openings.js';
 export { SILL_M, WSYS, defWinCfg, hingeAtHigh, winDoorToggle, winModel, winOpRects } from './openings/windows.js';
 export { CEILK, ceilFrameEdges, ceilLayout, ceilOutline } from './slabs/ceilings.js';
 export { fpInfo, fpOpen, fpState } from './slabs/floor-parts-ui.js';

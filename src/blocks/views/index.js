@@ -94,7 +94,8 @@ export {
   sheetsHTML,
   vedSheetHtml,
   vedSheetSync,
-  vedToSheet
+  vedToSheet,
+  vpArchDims
 } from './sheet-ui.js';
 export { winRotGet, winRotSet } from './sheet-win.js';
 export { entTris, geoVer } from './soft3d.js';

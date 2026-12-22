@@ -3045,5 +3045,24 @@
     "plumbing",
     "building",
     "view3d"
+  ],
+  "1780-aw1-arch-outline.test.js": [
+    "building"
+  ],
+  "1781-aw1-arch-window-model.test.js": [
+    "building",
+    "finishes",
+    "spec",
+    "commands"
+  ],
+  "1788-aw1-arch-window-browser.test.js": [
+    "building",
+    "view3d"
+  ],
+  "1789-aw1-arch-finish-sheet-browser.test.js": [
+    "building",
+    "finishes",
+    "views",
+    "shell"
   ]
 }

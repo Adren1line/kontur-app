@@ -14,16 +14,43 @@
  */
 import { extrude, mitreRing } from '../../../core/mesh.js';
 import { skinPut } from '../../catalog/index.js';
+import { insetRun } from './opening-outline.js';
 
 const ID = (x, d, z) => [x, d, z];
+/**
+ * A closed frame from a section with mitred corners (points [w, d]: w inwards, d — depth): the rectangle x0..x1 × z0..z1, or along the convex outline
+ * `poly` (counter-clockwise, an arched frame, sash or bead). skip(a, b) leaves out a side of the outline.
+ */
+export function profileRing(mb, x0, x1, z0, z1, sec, col, poly, skip) {
+  if (!poly) return mitreRing(mb, ID, x0, x1, z0, z1, sec, col);
+  const runs = new Map();
+  const at = w => runs.get(w) || runs.set(w, insetRun(poly, w)).get(w);
+  const n = poly.length;
+  for (let k = 0; k < sec.length; k++) {
+    const [wa, da] = sec[k],
+      [wb, db] = sec[(k + 1) % sec.length];
+    const A = at(wa),
+      B = at(wb);
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      if (skip && skip(poly[i], poly[j])) continue;
+      const A0 = [A[i][0], da, A[i][1]],
+        A1 = [A[j][0], da, A[j][1]],
+        B0 = [B[i][0], db, B[i][1]],
+        B1 = [B[j][0], db, B[j][1]];
+      const far = (p, q) => Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) + Math.abs(p[2] - q[2]) > 1e-3;
+      if (far(A0, B0) && far(B0, B1)) mb.tri3(col, A0, B0, B1);
+      if (far(A0, A1) && far(B1, A1)) mb.tri3(col, A0, B1, A1);
+    }
+  }
+}
 const GASKET = '#2a2d31';
 
 /** The frame ring: two halves of depth (outside / inside colour), chamfers on both faces, the gasket at the rebate. */
-export function winFrameRing(mb, x0, x1, z0, z1, fw, dOut, dIn, colOut, colIn) {
+export function winFrameRing(mb, x0, x1, z0, z1, fw, dOut, dIn, colOut, colIn, poly) {
   const half = (dOut + dIn) / 2;
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     x0,
     x1,
     z0,
@@ -36,11 +63,11 @@ export function winFrameRing(mb, x0, x1, z0, z1, fw, dOut, dIn, colOut, colIn) {
       [fw, half],
       [0, half]
     ],
-    colOut
+    colOut,
+    poly
   );
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     x0,
     x1,
     z0,
@@ -53,12 +80,12 @@ export function winFrameRing(mb, x0, x1, z0, z1, fw, dOut, dIn, colOut, colIn) {
       [3, dIn],
       [0, dIn - 3]
     ],
-    colIn
+    colIn,
+    poly
   );
   mb.lod('n');
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     x0,
     x1,
     z0,
@@ -69,7 +96,8 @@ export function winFrameRing(mb, x0, x1, z0, z1, fw, dOut, dIn, colOut, colIn) {
       [fw + 1.5, dIn - 7],
       [fw - 1, dIn - 7]
     ],
-    GASKET
+    GASKET,
+    poly
   );
   mb.lod('');
 }
@@ -77,14 +105,13 @@ export function winFrameRing(mb, x0, x1, z0, z1, fw, dOut, dIn, colOut, colIn) {
  * The sash ring: proud of the frame towards the room, a rounded edge, the sloped glazing bead on the room side and
  * gaskets on both sides of the glass. gl — the glass thickness.
  */
-export function winSashRing(mb, a0, a1, b0, b1, sw, dOut, dIn, gl, colOut, colIn) {
+export function winSashRing(mb, a0, a1, b0, b1, sw, dOut, dIn, gl, colOut, colIn, poly) {
   const half = (dOut + dIn) / 2,
     bw = 18,
     gIn = half + gl / 2,
     gOut = half - gl / 2;
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     a0,
     a1,
     b0,
@@ -96,11 +123,11 @@ export function winSashRing(mb, a0, a1, b0, b1, sw, dOut, dIn, gl, colOut, colIn
       [sw, half],
       [0, half]
     ],
-    colOut
+    colOut,
+    poly
   );
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     a0,
     a1,
     b0,
@@ -114,12 +141,12 @@ export function winSashRing(mb, a0, a1, b0, b1, sw, dOut, dIn, gl, colOut, colIn
       [1, dIn + 3],
       [0, dIn]
     ],
-    colIn
+    colIn,
+    poly
   );
   // the glazing bead: its face slopes down to the glass
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     a0,
     a1,
     b0,
@@ -131,13 +158,13 @@ export function winSashRing(mb, a0, a1, b0, b1, sw, dOut, dIn, gl, colOut, colIn
       [sw - 5, dIn + 2],
       [sw - bw, dIn + 5]
     ],
-    colIn
+    colIn,
+    poly
   );
   mb.lod('n');
   for (const d of [gIn + 1.5, gOut - 1.5])
-    mitreRing(
+    profileRing(
       mb,
-      ID,
       a0,
       a1,
       b0,
@@ -148,17 +175,17 @@ export function winSashRing(mb, a0, a1, b0, b1, sw, dOut, dIn, gl, colOut, colIn
         [sw + 2, d + 1.5],
         [sw - 1.5, d + 1.5]
       ],
-      GASKET
+      GASKET,
+      poly
     );
   mb.lod('');
 }
 /** The glazing bead of a fixed field (in the frame opening). */
-export function winFixedBead(mb, x0, x1, z0, z1, dOut, dIn, gl, colIn) {
+export function winFixedBead(mb, x0, x1, z0, z1, dOut, dIn, gl, colIn, poly) {
   const half = (dOut + dIn) / 2,
     gIn = half + gl / 2;
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     x0,
     x1,
     z0,
@@ -170,12 +197,12 @@ export function winFixedBead(mb, x0, x1, z0, z1, dOut, dIn, gl, colIn) {
       [5, dIn - 6],
       [0, dIn - 3]
     ],
-    colIn
+    colIn,
+    poly
   );
   mb.lod('n');
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     x0,
     x1,
     z0,
@@ -186,12 +213,15 @@ export function winFixedBead(mb, x0, x1, z0, z1, dOut, dIn, gl, colIn) {
       [20, gIn + 3],
       [17, gIn + 3]
     ],
-    GASKET
+    GASKET,
+    poly
   );
   mb.lod('');
 }
-/** A mullion (vertical, s0..s1 × z0..z1) or a transom (horizontal) with chamfered faces. */
-export function winBar(mb, a0, a1, b0, b1, dOut, dIn, colOut, colIn, vertical) {
+/**
+ * A mullion (vertical, s0..s1 × z0..z1) or a transom (horizontal) with chamfered faces; topAt(s) — the top of a mullion that ends in an arch.
+ */
+export function winBar(mb, a0, a1, b0, b1, dOut, dIn, colOut, colIn, vertical, topAt) {
   const half = (dOut + dIn) / 2;
   const w = vertical ? a1 - a0 : b1 - b0;
   const secOut = [
@@ -210,7 +240,7 @@ export function winBar(mb, a0, a1, b0, b1, dOut, dIn, colOut, colIn, vertical) {
     [3, dIn],
     [0, dIn - 3]
   ];
-  const map = vertical ? (z, x, d) => [a0 + x, d, z] : (s, x, d) => [s, d, b0 + x];
+  const map = vertical ? (z, x, d) => [a0 + x, d, topAt && z === b1 ? topAt(a0 + x) : z] : (s, x, d) => [s, d, b0 + x];
   extrude(mb, map, secOut, vertical ? b0 : a0, vertical ? b1 : a1, colOut);
   extrude(mb, map, secIn, vertical ? b0 : a0, vertical ? b1 : a1, colIn);
 }

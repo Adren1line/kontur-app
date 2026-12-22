@@ -14,12 +14,12 @@ import { uiHooks } from '../../core/document.js';
 import { inPoly } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { query, queryFirst } from '../../core/query.js';
-import { byId, wallInfo } from '../building/index.js';
+import { byId, clipBox, wallInfo } from '../building/index.js';
 import { defineTools, kw, startCmd } from '../commands/index.js';
 import { esc, log, openWindow, paperCss } from '../uikit/index.js';
 import { wallSideAt, zoneCuts, zoneRects } from './finishing.js';
 import { COVER_MAT, COVER_PAT, coverCfg, coverLayout, coverSize, coverStats } from './floor-cover.js';
-import { tileCfg, tileGlue, tileGrout, tileLayout } from './tiles.js';
+import { holeOutline, tileCfg, tileGlue, tileGrout, tileLayout } from './tiles.js';
 
 const LYV = { kind: null, id: null, i: 0, hl: null, pick: false };
 const lvPct = v => (v * 100).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + '%';
@@ -46,7 +46,8 @@ function layoutData() {
         x0: Math.max(o.x0, z.x0),
         x1: Math.min(o.x1, z.x1),
         z0: Math.max(o.z0, z.z0),
-        z1: Math.min(o.z1, z.z1)
+        z1: Math.min(o.z1, z.z1),
+        ...(o.arch ? { arch: o.arch } : {})
       }))
       .filter(o => o.x1 > o.x0 && o.z1 > o.z0);
     const rq = r => [
@@ -56,7 +57,7 @@ function layoutData() {
       [r.x0, r.z1]
     ];
     const pieces = L.pieces.map(p => ({
-      poly: rq(p),
+      poly: p.poly || rq(p),
       no: p.no,
       lbl: p.full ? '' : String(p.no),
       full: p.full,
@@ -75,7 +76,7 @@ function layoutData() {
     return {
       title: `${mat} ${L.W}×${L.H}×${c.t} — стена №${w.id}, сторона ${z.side > 0 ? 'А' : 'Б'}, зона ${LYV.i + 1}`,
       outline: [rq({ x0: z.x0, x1: z.x1, z0: z.z0, z1: z.z1 })],
-      holes: ops.map(rq),
+      holes: ops.map(o => (o.arch ? clipBox(holeOutline(o), z) : rq(o))),
       area: R,
       pieces,
       groups: [

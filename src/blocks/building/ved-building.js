@@ -8,6 +8,9 @@ import { S } from '../../core/document.js';
 import { polyArea } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { vedHost, vedSource, vedSymMark } from '../spec/index.js';
+import { ALU_SYS } from './openings/curtain-walls.js';
+import { archOf, isRectOutline, winTopTxt } from './openings/opening-outline.js';
+import { opArea } from './openings/openings.js';
 import { WSYS } from './openings/windows.js';
 import { LV } from './slabs/levels.js';
 import { wallSpecArea } from './spec-building.js';
@@ -66,6 +69,9 @@ vedSource('arch-openings', {
     { key: 'w', title: 'Ширина, мм', kind: 'n', dec: 0, w: 12, def: false },
     { key: 'h', title: 'Высота, мм', kind: 'n', dec: 0, w: 12, def: false },
     { key: 'sill', title: 'Подоконник / порог, мм', kind: 'n', dec: 0, w: 16 },
+    { key: 'top', title: 'Форма верха', kind: 't', w: 26, def: false },
+    { key: 'spring', title: 'Высота до пяты, мм', kind: 'n', dec: 0, w: 14, def: false },
+    { key: 'area', title: 'Площадь проёма, м²', kind: 'n', dec: 2, w: 14, agg: 'sum', def: false },
     { key: 'wall', title: 'Стена (тип)', kind: 't', w: 40 },
     { key: 'sys', title: 'Система окна', kind: 't', w: 18 },
     { key: 'note', title: 'Примечание', kind: 't', w: 16, def: false },
@@ -84,16 +90,34 @@ vedSource('arch-openings', {
         } catch (err) {
           wall = '';
         }
+        const A = t === 'door' || isRectOutline(e) ? null : archOf(e);
         const ws = t === 'window' && e.cfg ? WSYS.find(s => s.id === e.cfg.sys) : null;
         out.push({
           sym: vedSymMark(t === 'door' ? 'Д' : t === 'window' ? 'О' : 'П'),
-          kind: t === 'door' ? 'Дверь' : t === 'window' ? 'Окно' : 'Проём',
-          size: `${Math.round(e.w)}×${Math.round(e.h)}`,
+          kind:
+            t === 'door'
+              ? 'Дверь'
+              : t === 'window'
+                ? A
+                  ? e.cfg && e.cfg.kind === 'alu'
+                    ? 'Витраж арочный'
+                    : 'Окно арочное'
+                  : 'Окно'
+                : 'Проём',
+          size: `${Math.round(e.w)}×${Math.round(e.h)}${A && t === 'window' ? `, ${A.rTxt}` : ''}`,
+          top: A ? winTopTxt(e) : 'прямой',
+          spring: A ? A.straight : e.h,
+          area: opArea(e),
           w: e.w,
           h: e.h,
           sill: e.sill || 0,
           wall,
-          sys: ws ? ws.n : '',
+          sys:
+            A && e.cfg && e.cfg.kind === 'alu'
+              ? (ALU_SYS[(e.cfg.alu || {}).sys] || { n: '' }).n.split(' — ')[0]
+              : ws
+                ? ws.n
+                : '',
           note: t === 'door' && e.cfg && e.cfg.mode === 'entry' ? 'входная' : '',
           q: 1,
           lv: ctx.lvOf(e),

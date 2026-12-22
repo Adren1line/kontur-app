@@ -16,7 +16,7 @@
 import { ctx } from '../../../core/env.js';
 import { add, mul } from '../../../core/geom.js';
 import { pathPoly } from '../../view2d/index.js';
-import { SHEETS, isMasonryCls, passSpan, wallPasses } from '../index.js';
+import { SHEETS, archOf, isMasonryCls, opOutline, passSpan, wallPasses } from '../index.js';
 import { wallTaper } from './wall-taper.js';
 
 /** The frame goes round a pass with this clearance, mm (as the framed opening of hvac/duct-penetrations.js: 20 mm larger). */
@@ -160,9 +160,18 @@ export function buildupReveals(B, ops, ends, Hh) {
         bot = o.z0 > 1;
       const za = bot ? o.z0 - tb : 0,
         zb = top ? o.z1 + tb : Hh;
-      board('jamb', o.x0 - tb, o.x0, za, zb, o.id);
-      board('jamb', o.x1, o.x1 + tb, za, zb, o.id);
-      if (top) board('head', o.x0, o.x1, o.z1, o.z1 + tb, o.id);
+      // an arched top: the jambs go to the springing line, a bent strip follows the curve
+      const A = top ? archOf(o.d) : null,
+        zj = A ? o.z1 - A.rise : zb;
+      board('jamb', o.x0 - tb, o.x0, za, zj, o.id);
+      board('jamb', o.x1, o.x1 + tb, za, zj, o.id);
+      if (A) {
+        const xc = (o.x0 + o.x1) / 2;
+        const pts = opOutline(o.d)
+          .slice(2)
+          .map(([x, z]) => [x + xc, z]);
+        if (board('head', o.x0, o.x1, zj, zb, o.id)) Object.assign(boards[boards.length - 1], { pts, tb, h: A.len });
+      } else if (top) board('head', o.x0, o.x1, o.z1, o.z1 + tb, o.id);
       if (bot) board('sill', o.x0, o.x1, o.z0 - tb, o.z0, o.id);
       if (!s.base) continue;
       studs.push(

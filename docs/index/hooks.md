@@ -12,7 +12,7 @@
 | 10 | (встроена) | src/blocks/view2d/render.js:2568 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:525 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
-| 40 | (встроена) | src/blocks/view3d/build.js:1456 | view3d |
+| 40 | (встроена) | src/blocks/view3d/build.js:1276 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
 | 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:449) | src/blocks/mep/mepm-mode.js:455 | mep |
 | 95 | again | src/blocks/mep/mepsim-ui.js:454 | mep |
@@ -31,7 +31,7 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 5 | (встроена) | src/blocks/building/walls/walls.js:2132 | building |
+| 5 | (встроена) | src/blocks/building/walls/walls.js:2149 | building |
 | 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:149) | src/blocks/checks/validation.js:158 | checks |
 | 60 | (встроена) | src/blocks/hvac/vent-links.js:447 | hvac |
 | 62 | (встроена) | src/blocks/electrical/level-risers.js:215 | null |
@@ -67,7 +67,7 @@
 | Ключ | Значение | Регистрация | Блок | Вызывают |
 |---|---|---|---|---|
 | `uiHooks.afterEdit` | (встроена) | src/blocks/building/walls/wall-autojoin.js:120 | building | model 1, shell 1 |
-| `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1645 | views | model 1 |
+| `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1663 | views | model 1 |
 | `uiHooks.arLayout` | arLayout (src/blocks/views/ar/ar.js:687) | src/blocks/views/ar/ar.js:703 | views | views 1 |
 | `uiHooks.arMsg` | msg (src/blocks/views/ar/ar.js:349) | src/blocks/views/ar/ar.js:1701 | views | views 1 |
 | `uiHooks.arNoteForm` | (встроена) | src/blocks/views/ar/ar-notes.js:132 | views | views 1 |
@@ -85,7 +85,7 @@
 | `uiHooks.dimStyle` | (встроена) | src/ui/text-styles-dialog.js:263 | shell | shell 2, views 1 |
 | `uiHooks.docPrune` | picPruneDoc (src/blocks/views/pic-store.js:150) | src/blocks/views/pic-store.js:180 | views | io 1 |
 | `uiHooks.edgeGrips` | edgeGrips (src/blocks/drafting/dynamic-input.js:139) | src/blocks/drafting/dynamic-input.js:172 | drafting | building 1 |
-| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:445 | shell | model 1 |
+| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:447 | shell | model 1 |
 | `uiHooks.fileStatus` | (встроена) | src/ui/recovery-ui.js:120 | shell | model 1 |
 | `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:99) | src/ui/layout.js:117 | shell | view2d 1 |
 | `uiHooks.floorCover` | (встроена) | src/blocks/finishes/floor-cover.js:1787 | finishes | building 1 |
@@ -127,7 +127,7 @@
 | `uiHooks.picFromFile` | picFromFile (src/blocks/views/sheet-pic.js:128) | src/blocks/views/sheet-pic.js:201 | views | finishes 1 |
 | `uiHooks.picGet` | picGet (src/blocks/views/pic-store.js:32) | src/blocks/views/pic-store.js:37 | views | view3d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:1129 | shell | mep 1, shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:1131 | shell | mep 1, shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:88 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -165,8 +165,8 @@
 | `uiHooks.vpFit` | winFitHook (src/blocks/views/sheet-win.js:268) | src/blocks/views/sheet-win.js:281 | views | view2d 1 |
 | `uiHooks.vpView` | winSync (src/blocks/views/sheet-win.js:172) | src/blocks/views/sheet-win.js:280 | views | view2d 1 |
 | `uiHooks.vrOn` | (встроена) | src/blocks/views/ar/vr.js:83 | views | views 1 |
-| `uiHooks.wsPanel` | (встроена) | src/blocks/views/sheet-ui.js:2650 | views | shell 1 |
-| `uiHooks.wsSet` | (встроена) | src/blocks/views/sheet-ui.js:2726 | views | shell 1 |
+| `uiHooks.wsPanel` | (встроена) | src/blocks/views/sheet-ui.js:2672 | views | shell 1 |
+| `uiHooks.wsSet` | (встроена) | src/blocks/views/sheet-ui.js:2748 | views | shell 1 |
 | `uiHooks.zoneOps` | ZONE_OP (src/blocks/building/walls/zone-tools.js:21) | src/blocks/building/walls/zone-tools.js:110 | building | building 1, furniture 1 |
 | `uiHooks.zoneOutlineAt` | zoneOutlineAt (src/blocks/building/walls/zone-tools.js:79) | src/blocks/building/walls/zone-tools.js:109 | building | building 1, furniture 1 |
 
@@ -180,11 +180,11 @@
 | 11 | (встроена) | src/blocks/building/walls/wall-types.js:812 | building |
 | 20 | (встроена) | src/blocks/finishes/moldings.js:997 | finishes |
 | 30 | (встроена) | src/blocks/building/openings/doors.js:537 | building |
-| 31 | (встроена) | src/blocks/building/openings/windows.js:246 | building |
+| 31 | (встроена) | src/blocks/building/openings/windows.js:356 | building |
 | 35 | (встроена) | src/blocks/drafting/text-styles.js:14 | drafting |
 | 40 | (встроена) | src/app/migrate.js:26 | model |
 | 41 | (встроена) | src/blocks/electrical/wiring.js:754 | electrical |
-| 50 | (встроена) | src/blocks/hvac/air-calc.js:1271 | hvac |
+| 50 | (встроена) | src/blocks/hvac/air-calc.js:1283 | hvac |
 | 55 | (встроена) | src/blocks/plumbing/pipes.js:105 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:272 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:416 | plumbing |
@@ -194,8 +194,8 @@
 | 61 | (встроена) | src/blocks/building/openings/doors.js:540 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:31 | model |
-| 89 | (встроена) | src/blocks/building/walls/walls.js:2120 | building |
-| 90 | syncWalls (src/blocks/building/walls/walls.js:590) | src/blocks/building/walls/walls.js:2130 | building |
+| 89 | (встроена) | src/blocks/building/walls/walls.js:2137 | building |
+| 90 | syncWalls (src/blocks/building/walls/walls.js:591) | src/blocks/building/walls/walls.js:2147 | building |
 | 95 | (встроена) | src/app/migrate.js:52 | model |
 | 96 | (встроена) | src/blocks/electrical/lights.js:81 | electrical |
 
@@ -216,23 +216,23 @@
 
 | order | id | Заголовок | Регистрация | Блок |
 |---|---|---|---|---|
-| 10 | `constructions` | Конструкции | src/blocks/building/spec-building.js:367 | building |
-| 20 | `door-kit` | Комплектация дверей | src/blocks/building/spec-building.js:375 | building |
-| 30 | `window-kit` | Комплектация окон | src/blocks/building/spec-building.js:380 | building |
+| 10 | `constructions` | Конструкции | src/blocks/building/spec-building.js:432 | building |
+| 20 | `door-kit` | Комплектация дверей | src/blocks/building/spec-building.js:440 | building |
+| 30 | `window-kit` | Комплектация окон | src/blocks/building/spec-building.js:445 | building |
 | 40 | `wall-finish` | Отделка стен | src/blocks/finishes/spec-finishes.js:12 | finishes |
-| 50 | `knauf` | Материалы Кнауф (по расходу на 1 м² из техлиста С11) | src/blocks/building/spec-building.js:385 | building |
-| 60 | `masonry` | Кладка, бетон, штукатурка | src/blocks/building/spec-building.js:390 | building |
+| 50 | `knauf` | Материалы Кнауф (по расходу на 1 м² из техлиста С11) | src/blocks/building/spec-building.js:450 | building |
+| 60 | `masonry` | Кладка, бетон, штукатурка | src/blocks/building/spec-building.js:455 | building |
 | 70 | `electrical` | Электрика | src/blocks/electrical/spec-electrical.js:71 | electrical |
 | 80 | `hvac` | Вентиляция | src/blocks/hvac/spec-hvac.js:13 | hvac |
 | 100 | `electrical-joints` | Электрика: соединения и перемычки | src/blocks/electrical/spec-electrical.js:83 | electrical |
 | 101 | `electrical-psu` |  | src/blocks/electrical/spec-electrical.js:89 | electrical |
 | 102 | `electrical-routes` |  | src/blocks/electrical/spec-electrical.js:90 | electrical |
-| 110 | `bearing` | Несущие конструкции | src/blocks/building/spec-building.js:397 | building |
-| 120 | `ceilings` | Потолки | src/blocks/building/spec-building.js:398 | building |
-| 130 | `trims` | Переходные элементы | src/blocks/building/spec-building.js:399 | building |
-| 140 | `gkl-layout` | ГКЛ: раскрой и каркас (шт) | src/blocks/building/spec-building.js:400 | building |
-| 150 | `reinforcement` | Усиления | src/blocks/building/spec-building.js:401 | building |
-| 160 | `entry-doors` | Входные двери | src/blocks/building/spec-building.js:402 | building |
+| 110 | `bearing` | Несущие конструкции | src/blocks/building/spec-building.js:462 | building |
+| 120 | `ceilings` | Потолки | src/blocks/building/spec-building.js:463 | building |
+| 130 | `trims` | Переходные элементы | src/blocks/building/spec-building.js:464 | building |
+| 140 | `gkl-layout` | ГКЛ: раскрой и каркас (шт) | src/blocks/building/spec-building.js:465 | building |
+| 150 | `reinforcement` | Усиления | src/blocks/building/spec-building.js:466 | building |
+| 160 | `entry-doors` | Входные двери | src/blocks/building/spec-building.js:467 | building |
 | 170 | `electrical-fittings` | Электроустановочные изделия (модульно) | src/blocks/electrical/spec-electrical.js:101 | electrical |
 | 172 | `network` | Сеть и Wi-Fi | src/blocks/network/spec-network.js:8 | network |
 | 180 | `panel` | Щит (по составу из вкладки «Щит») | src/blocks/electrical/spec-electrical.js:102 | electrical |
@@ -252,13 +252,13 @@
 | order | id | stage | Регистрация | Блок |
 |---|---|---|---|---|
 | 10 | `finish-zones` |  | src/blocks/finishes/checks-finishes.js:19 | finishes |
-| 20 | `wall-niches` |  | src/blocks/building/checks-building.js:50 | building |
+| 20 | `wall-niches` |  | src/blocks/building/checks-building.js:52 | building |
 | 30 | `dev-box` |  | src/blocks/electrical/checks-electrical.js:37 | electrical |
 | 32 | `dev-socket-bath` |  | src/blocks/plumbing/checks-plumbing.js:40 | plumbing |
 | 34 | `dev-beam` |  | src/blocks/electrical/checks-electrical.js:74 | electrical |
 | 36 | `wire-bearing-wall` |  | src/blocks/electrical/checks-electrical.js:87 | electrical |
-| 38 | `door-window` |  | src/blocks/building/checks-building.js:87 | building |
-| 39 | `openings-overlap` |  | src/blocks/building/checks-building.js:108 | building |
+| 38 | `door-window` |  | src/blocks/building/checks-building.js:89 | building |
+| 39 | `openings-overlap` |  | src/blocks/building/checks-building.js:114 | building |
 | 40 | `fix-manifold` |  | src/blocks/plumbing/checks-plumbing.js:67 | plumbing |
 | 42 | `pipe` |  | src/blocks/plumbing/checks-plumbing.js:117 | plumbing |
 | 43 | `pipe-z` |  | src/blocks/plumbing/checks-plumbing.js:317 | plumbing |
@@ -272,11 +272,11 @@
 | 47 | `sewer-fail` |  | src/blocks/plumbing/checks-plumbing.js:344 | plumbing |
 | 48 | `fix-ports` |  | src/blocks/plumbing/checks-plumbing.js:366 | plumbing |
 | 49 | `fix-wm-access` |  | src/blocks/plumbing/checks-plumbing.js:430 | plumbing |
-| 50 | `wall` |  | src/blocks/building/checks-building.js:149 | building |
-| 52 | `load` |  | src/blocks/building/checks-building.js:256 | building |
-| 54 | `reinf` |  | src/blocks/building/checks-building.js:273 | building |
-| 56 | `gbody` |  | src/blocks/building/checks-building.js:287 | building |
-| 57 | `wall-on-wall` |  | src/blocks/building/checks-building.js:132 | building |
+| 50 | `wall` |  | src/blocks/building/checks-building.js:155 | building |
+| 52 | `load` |  | src/blocks/building/checks-building.js:262 | building |
+| 54 | `reinf` |  | src/blocks/building/checks-building.js:279 | building |
+| 56 | `gbody` |  | src/blocks/building/checks-building.js:293 | building |
+| 57 | `wall-on-wall` |  | src/blocks/building/checks-building.js:138 | building |
 | 60 | `wire-branch` |  | src/blocks/electrical/checks-electrical.js:153 | electrical |
 | 62 | `switches` |  | src/blocks/electrical/checks-electrical.js:167 | electrical |
 | 64 | `dev-host` |  | src/blocks/electrical/checks-electrical.js:168 | electrical |
@@ -287,14 +287,14 @@
 | 73 | `leak-sensors` |  | src/blocks/plumbing/leak-sensors.js:537 | plumbing |
 | 74 | `power-supplies` |  | src/blocks/electrical/checks-electrical.js:171 | electrical |
 | 75 | `led-connected` |  | src/blocks/electrical/checks-electrical.js:172 | electrical |
-| 76 | `struct-clash` |  | src/blocks/building/checks-building.js:304 | building |
+| 76 | `struct-clash` |  | src/blocks/building/checks-building.js:310 | building |
 | 77 | `sound-socket` |  | src/blocks/building/sound-checks.js:19 | building |
 | 78 | `hvac-clash` | да | src/blocks/hvac/checks-hvac.js:17 | hvac |
 | 79 | `assembly` |  | src/blocks/assembly/asm-type.js:566 | assembly |
 | 79 | `sound-ceil` |  | src/blocks/building/sound-checks.js:38 | building |
-| 80 | `hatches` |  | src/blocks/building/checks-building.js:305 | building |
+| 80 | `hatches` |  | src/blocks/building/checks-building.js:311 | building |
 | 81 | `sound-pipe-wall` |  | src/blocks/plumbing/checks-plumbing.js:568 | plumbing |
-| 82 | `slab-passages` |  | src/blocks/building/checks-building.js:306 | building |
+| 82 | `slab-passages` |  | src/blocks/building/checks-building.js:312 | building |
 | 83 | `level-links` |  | src/blocks/building/slabs/level-links.js:389 | building |
 | 84 | `ceiling-lights` |  | src/blocks/electrical/checks-electrical.js:174 | electrical |
 | 85 | `pendant-height` |  | src/blocks/electrical/checks-electrical.js:173 | electrical |
@@ -304,12 +304,12 @@
 | 89 | `trim-recessed` |  | src/blocks/finishes/checks-finishes.js:132 | finishes |
 | 89 | `tv` |  | src/blocks/furniture/checks-furniture.js:11 | furniture |
 | 90 | `kitchen` |  | src/blocks/furniture/checks-furniture.js:19 | furniture |
-| 91 | `opening` |  | src/blocks/building/checks-building.js:309 | building |
+| 91 | `opening` |  | src/blocks/building/checks-building.js:315 | building |
 | 92 | `lcalc` |  | src/blocks/electrical/checks-electrical.js:175 | electrical |
-| 93 | `glass` |  | src/blocks/building/checks-building.js:317 | building |
+| 93 | `glass` |  | src/blocks/building/checks-building.js:323 | building |
 | 94 | `air-conditioners` |  | src/blocks/hvac/checks-hvac.js:25 | hvac |
 | 96 | `hvu-ducts` |  | src/blocks/hvac/checks-hvac.js:32 | hvac |
-| 98 | `stairs` |  | src/blocks/building/checks-building.js:326 | building |
+| 98 | `stairs` |  | src/blocks/building/checks-building.js:332 | building |
 | 110 | `net-coverage` | да | src/blocks/network/checks-network.js:33 | network |
 | 111 | `net-devices` |  | src/blocks/network/checks-network.js:70 | network |
 | 112 | `net-cameras` |  | src/blocks/network/checks-network.js:181 | network |
@@ -348,13 +348,13 @@
 | `ifc` | 7 | да | IFC export: [class, predefined type, property set] |
 | `parts3` | 7 | да | exploded / "parts" model for the object dialog and views |
 | `bind` | 6 | да | binds the controls of the panel after it was rendered (buttons, selects of its own) |
+| `get` | 6 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `hosted` | 6 | да | lives on a host element (e.host): moved/copied/deleted with it |
 | `name` | 6 | да | name of the element in the «Выбрано» line of the properties panel (default: TN[type]) |
+| `set` | 6 | да | a simple field with its own rule (fieldSet asks the type first): true = handled here, the generic code does not write it |
 | `floorFin` | 5 | да | the element has the property «Чистовой пол под элементом» (`e.finUnder`, true / false; `def` is the value of an element that has none): the… |
-| `get` | 5 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `ifcSolids` | 5 | да | IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline… |
 | `panelAfter` | 5 | да | HTML under the properties table (button rows): after «Параметры объекта…», before the issues |
-| `set` | 5 | да | a simple field with its own rule (fieldSet asks the type first): true = handled here, the generic code does not write it |
 | `floorFinFoot` | 4 | да | with `floorFin`: the `cut(e,'floor')` (or CUTK) of the element is its footprint, and the generic code turns it from a cutter of the whole f… |
 | `snapOnly` | 4 | да | the snaps of this element are only its keys: no «Ближайшая» / «Нормаль» / «Пересечение» by its prims and no snaps to the edges of its 3D (l… |
 | `checks` | 3 | да | the checks of the element that its own panel and the check rules read: [['bad'\|'warn'\|'info', text]] |

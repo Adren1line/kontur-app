@@ -1681,12 +1681,24 @@ export function mkDuct(opt = {}) {
     }
   };
 }
-function mkOpening(kind) {
+/**
+ * The command of a door, a window and a curtain wall: a click on a wall puts it into the nearest free place.
+ * @param {string} kind 'door' | 'window' | 'vitrage'
+ * @param {string} [top] shape of the top of a window: 'arch' — an arched one (openings/opening-outline.js WIN_TOP)
+ */
+function mkOpening(kind, top) {
   // «vitrage» — an aluminium glazing: a window element with cfg.kind 'alu', floor to almost ceiling by default
   const V = kind === 'vitrage';
   if (V) kind = 'window';
   const D = kind === 'door';
-  let w = D ? mkOpening.dw || 866 : V ? mkOpening.vw || 3000 : mkOpening.ww || 1500,
+  // the arched top: the key of the element, the sizes of a new one fit a semicircle
+  let shape = D ? '' : top || '';
+  const form = () => (shape ? { shape } : {});
+  const mkCfg = () => {
+    if (D) return defDoorCfg();
+    return V ? winAluCfg(w, h, shape) : defWinCfg(w);
+  };
+  let w = D ? mkOpening.dw || 866 : V ? mkOpening.vw || (shape ? 2400 : 3000) : mkOpening.ww || 1500,
     h = D ? 2041 : V ? Math.min(2600, (S.ceil || 2700) - 100) : 1500;
   const sill = D || V ? 0 : 900;
   let ask = null;
@@ -1725,7 +1737,7 @@ function mkOpening(kind) {
     prompt: () =>
       ask
         ? `${ask === 'w' ? 'Ширина' : 'Высота'} <${ask === 'w' ? w : h}>:`
-        : `Укажите место на стене (${w}×${h}) или [Ширина/Высота]:`,
+        : `Укажите место на стене (${shape ? 'арка ' : ''}${w}×${h}) или [Ширина/Высота${D ? '' : shape ? '/Прямой верх' : '/Арка'}]:`,
     hasValue: () => !!ask,
     onValue(v) {
       if (v > 0) {
@@ -1747,10 +1759,16 @@ function mkOpening(kind) {
         ask = 'h';
         return true;
       }
+      if (!D && kw(s, 'а', 'арка', 'arch')) return ((shape = 'arch'), true);
+      if (!D && kw(s, 'п', 'прямой', 'rect')) return ((shape = ''), true);
       return false;
     },
     onPoint(p) {
       if (ask) return;
+      if (shape && h < w / 2) {
+        h = Math.ceil(w / 2);
+        log(`Высота арочного окна не меньше половины ширины — принято ${h} мм`, true);
+      }
       const f0 = find(p);
       find.warned = null;
       const f = said(f0);
@@ -1768,7 +1786,8 @@ function mkOpening(kind) {
         sill,
         flip: D ? !f.side : false,
         hand: false,
-        cfg: D ? defDoorCfg() : V ? winAluCfg(w, h) : defWinCfg(w),
+        ...form(),
+        cfg: mkCfg(),
         layer: ensureLayer(D ? 'Двери' : 'Окна')
       });
     },
@@ -1792,7 +1811,8 @@ function mkOpening(kind) {
             sill,
             flip: !f.side,
             hand: false,
-            ...(V ? { cfg: winAluCfg(w, h) } : {})
+            ...form(),
+            ...(V ? { cfg: mkCfg() } : {})
           },
           'ghost'
         );
@@ -1989,6 +2009,12 @@ export const CMDS = {
   door: { t: 'ДВЕРЬ', m: () => mkOpening('door'), a: ['dr', 'door', 'дв', 'дверь'] },
   window: { t: 'ОКНО', m: () => mkOpening('window'), a: ['win', 'window', 'ок', 'окно'] },
   vitrage: { t: 'ВИТРАЖ', m: () => mkOpening('vitrage'), a: ['vitrage', 'curtainwall', 'витраж'] },
+  winarch: {
+    t: 'ОКНОАРКА',
+    m: () => mkOpening('window', 'arch'),
+    a: ['winarch', 'окноарка', 'арочноеокно', 'окно арочное']
+  },
+  vitrarch: { t: 'ВИТРАЖАРКА', m: () => mkOpening('vitrage', 'arch'), a: ['vitrarch', 'витражарка', 'витраж арочный'] },
   slab: { t: 'ПЕРЕКРЫТИЕ', m: () => mkSlab(false), a: ['sl', 'slab', 'перекр', 'перекрытие', 'плита'] },
   ceilslab: {
     t: 'ПЛИТАПОТОЛКА',

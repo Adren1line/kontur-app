@@ -19,27 +19,27 @@ Catalogue for custom wall and lining types («Конструктор»): sheet b
 | `frameMaxH` | 236 | в | Max height of a frame: catalogue value for step 600 and one board per side, corrected for step and boards |
 | `CTPL` | 243 | э | Ready-made stacks for the constructor (templates) (shell 1) |
 
-### src/blocks/building/checks-building.js (332 строк)
+### src/blocks/building/checks-building.js (338 строк)
 
 Checks of the building block (docs/validation.js runs them): niches deeper than the wall, wall height and brackets, sheet joints, door leaves, openings in load…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `wallsOverlapLen` | 30 | — | Length (mm) of the stretch two straight walls share when they lie one on another (axes within half the thinner wall, parallel, same heights… |
-| `checkRule('wall-niches')` | 50 | — | порядок 20 |
-| `checkRule('door-window')` | 87 | — | the walk over the visible elements (sweep 'ents'): one branch per element type, see the other checks-*.js for the rest |
-| `checkRule('openings-overlap')` | 108 | — | two openings of one wall that overlap (the placing commands never do it; the properties and the grips can) |
-| `checkRule('wall-on-wall')` | 132 | — | one wall on top of another: they run along one line and share a stretch longer than 50 mm |
-| `checkRule('wall')` | 149 | — | порядок 50 |
-| `checkRule('load')` | 256 | — | порядок 52 |
-| `checkRule('reinf')` | 273 | — | порядок 54 |
-| `checkRule('gbody')` | 287 | — | порядок 56 |
-| `checkRule('struct-clash')` | 304 | — | порядок 76 |
-| `checkRule('hatches')` | 305 | — | порядок 80 |
-| `checkRule('slab-passages')` | 306 | — | порядок 82 |
-| `checkRule('opening')` | 309 | — | the walk over all elements (sweep 'misc'): the checklists of the opening, glass and the other types, see checks-electrical.js etc. |
-| `checkRule('glass')` | 317 | — | порядок 93 |
-| `checkRule('stairs')` | 326 | — | порядок 98 |
+| `wallsOverlapLen` | 32 | — | Length (mm) of the stretch two straight walls share when they lie one on another (axes within half the thinner wall, parallel, same heights… |
+| `checkRule('wall-niches')` | 52 | — | порядок 20 |
+| `checkRule('door-window')` | 89 | — | the walk over the visible elements (sweep 'ents'): one branch per element type, see the other checks-*.js for the rest |
+| `checkRule('openings-overlap')` | 114 | — | two openings of one wall that overlap (the placing commands never do it; the properties and the grips can) |
+| `checkRule('wall-on-wall')` | 138 | — | one wall on top of another: they run along one line and share a stretch longer than 50 mm |
+| `checkRule('wall')` | 155 | — | порядок 50 |
+| `checkRule('load')` | 262 | — | порядок 52 |
+| `checkRule('reinf')` | 279 | — | порядок 54 |
+| `checkRule('gbody')` | 293 | — | порядок 56 |
+| `checkRule('struct-clash')` | 310 | — | порядок 76 |
+| `checkRule('hatches')` | 311 | — | порядок 80 |
+| `checkRule('slab-passages')` | 312 | — | порядок 82 |
+| `checkRule('opening')` | 315 | — | the walk over all elements (sweep 'misc'): the checklists of the opening, glass and the other types, see checks-electrical.js etc. |
+| `checkRule('glass')` | 323 | — | порядок 93 |
+| `checkRule('stairs')` | 332 | — | порядок 98 |
 
 ### src/blocks/building/doc-api.js (35 строк)
 
@@ -54,28 +54,33 @@ Writes into the keys of the document S that the block `building` owns (S.wtypes,
 | `ceilSet` | 29 | э | S.ceil = h: the ceiling height, mm (samples 3, agent 1, shell 1) |
 | `screedSet` | 33 | э | S.x.screed = v: the screed thickness, mm (samples 2, shell 1) |
 
-### src/blocks/building/openings/curtain-walls.js (878 строк)
+### src/blocks/building/openings/curtain-walls.js (1085 строк)
 
 Aluminium glazing (витражи): stick curtain walls (стоечно-ригельные: стойки, ригели, прижимная планка, декоративная крышка) and frame systems (рамные витражи,…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ALU_SYS` | 27 | э | (heating 1) |
-| `aluDefaults` | 125 | в |  |
-| `winAluCfg` | 151 | э | Window config of a new aluminium glazing (samples 3, commands 1) |
-| `aluList` | 154 | — |  |
-| `aluCell` | 167 | — |  |
-| `aluModel` | 171 | — | Geometry of an aluminium glazing in the model coordinates of windows.js |
-| `aluHingeHigh` | 284 | — |  |
-| `aluCloser` | 286 | — | Door closer size by leaf width (EN 1154) |
-| `aluLeaves` | 288 | — | Leaves of a door cell: [{ x0, x1, hg }] (a double door splits in the middle, hinges outside) |
-| `buildAlu3` | 303 | э | (view3d 1) |
-| `drawAluPlan` | 450 | э | (view2d 1) |
-| `aluKgm` | 494 | — |  |
-| `aluSpec` | 495 | в |  |
-| `aluChecks` | 668 | в |  |
-| `aluPanel` | 737 | в |  |
-| `defineTools: vitrage` | 873 | — | Витраж алюминиевый |
+| `ALU_SYS` | 43 | э | (heating 1) |
+| `aluDefaults` | 141 | в |  |
+| `winAluCfg` | 167 | э | Window config of a new aluminium glazing; top — the shape of an arched one (its grid gets a transom on the springing line) (samples 3, commands 1) |
+| `aluList` | 172 | — |  |
+| `aluCell` | 185 | — |  |
+| `aluModel` | 189 | — | Geometry of an aluminium glazing in the model coordinates of windows.js |
+| `aluArch` | 329 | — | The arch of a curtain wall in the coordinates of its model: outlines of the opening, of the frame outside and inside, the springing line |
+| `aluArchRows` | 342 | в | The rows of the grid with a transom on the springing line of the arch, as text («1510, 0»); '0' — no height under it |
+| `aluArchFit` | 355 | в | The grid of a curtain wall that got an arched top: a transom on the springing line instead of the default rows (rows typed by the user are… |
+| `aluHingeHigh` | 365 | — |  |
+| `aluCloser` | 367 | — | Door closer size by leaf width (EN 1154) |
+| `aluLeaves` | 369 | — | Leaves of a door cell: [{ x0, x1, hg }] (a double door splits in the middle, hinges outside) |
+| `buildAlu3` | 384 | в |  |
+| `drawAluPlan` | 586 | э | (view2d 1) |
+| `aluKgm` | 630 | — |  |
+| `aluSpec` | 631 | в |  |
+| `aluChecks` | 859 | в |  |
+| `aluPanel` | 934 | в |  |
+| `defineTools: vitrage` | 1070 | — | Витраж алюминиевый |
+| `defineTools: winarch` | 1075 | — | Окно арочное |
+| `defineTools: vitrarch` | 1080 | — | Витраж арочный |
 
 ### src/blocks/building/openings/door-drawings.js (2886 строк)
 
@@ -317,17 +322,19 @@ Glass constructions as one element type `glass`: shower screens and doors (use '
 | `defineTools: gshower` | 483 | — | Душевое ограждение из стекла: глухие панели и двери, ЦС или профильная система |
 | `defineTools: gpart` | 489 | — | Стеклянная перегородка интерьерная: ЦС или профильная, двери, нащельники, уплотнители |
 
-### src/blocks/building/openings/opening-panels.js (585 строк)
+### src/blocks/building/openings/opening-panels.js (646 строк)
 
 Properties panels of doors and windows (XT.door / XT.window panel and bind)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `hwModelRow` | 48 | — | The row of the choice of a hardware model of an interior door (door-models.js): '' — the automatic one (`auto` names the rule), then the mo… |
-| `doorPanel` | 52 | в |  |
-| `winPanel` | 314 | в |  |
-| `setPath` | 474 | — |  |
-| `bindCfg` | 482 | э | (shell 1) |
+| `hwModelRow` | 53 | — | The row of the choice of a hardware model of an interior door (door-models.js): '' — the automatic one (`auto` names the rule), then the mo… |
+| `doorPanel` | 57 | в |  |
+| `winPanel` | 319 | в |  |
+| `archPanel` | 485 | — | The group «Арка» of an arched PVC window: how it is divided, the place of the transom, the lengths and areas by the curve |
+| `muntPanel` | 507 | — | The group «Раскладка (шпросы)» of a window and a curtain wall |
+| `setPath` | 530 | — |  |
+| `bindCfg` | 540 | э | (shell 1) |
 
 ### src/blocks/building/openings/opening-place.js (124 строк)
 
@@ -348,77 +355,155 @@ Placing a door, a window or an opening on a wall: the wall under a point, a free
 | `openingOff` | 98 | в | True when the copy n made by mapEnt cannot stand: it has no wall, or its place is taken (the openings in `except` are leaving) |
 | `openingOffGroup` | 108 | в | The openings of a group (pairs [original, copy made by map]) that cannot stand, judged by the final places of the whole group: first every… |
 
-### src/blocks/building/openings/opening-xt.js (241 строк)
+### src/blocks/building/openings/opening-xt.js (304 строк)
 
 XT.door and XT.window — the element types «door» and «window» in the registry of element types
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.door` | 127 | — |  |
-| `XT.window` | 214 | — |  |
+| `XT.door` | 132 | — |  |
+| `winTopFields` | 220 | — | The fields of the top of a window: its shape, the rise of an arch and what follows from them; a window with a balcony door has a straight t… |
+| `winTopSet` | 234 | — | The set hook of a window: the shape of the top, the rise, and the width and the height of an arched window — held inside the limits of the… |
+| `winTopTake` | 252 | — | Writes the sizes of an arched window held inside its limits; when the arch does not fit under the top of the wall — a refusal in the log |
+| `XT.window` | 270 | — |  |
 
-### src/blocks/building/openings/openings.js (717 строк)
+### src/blocks/building/openings/opening-outline.js (452 строк)
+
+The outline of an opening in a wall — one function for the empty opening («Проём») and for a window or a curtain wall with an arched top (the same keys of the…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `OPSHAPE` | 12 | в | Shapes of an opening |
+| `WIN_TOP` | 24 | в | Tops of a window: the straight one and the arches of the opening |
+| `isArched` | 34 | э | True for an opening or a window with an arched top (finishes 1, hvac 1, shell 1, views 1) |
+| `hasRise` | 36 | в | The arches whose rise is typed (a semicircular one takes half of the width) |
+| `threeRadii` | 42 | — | Radii of a three-centred arch with the half-span a and the rise b (the classical construction: the perpendicular through the middle of the… |
+| `threeArc` | 48 | — | Points of a three-centred arch from the right springing point to the left one, the springing line at z = 0. |
+| `opOutline` | 74 | э | Outline of the opening in wall-local coordinates: x along the wall from −w/2 to +w/2 (centre at o.t), z from the floor (finishes 2, shell 1) |
+| `parsePolyStr` | 208 | — | Points [x, z] of a typed outline «x,z; x,z …» |
+| `isRectOutline` | 216 | э | True for an opening without an arch, a slope or rounded corners: its outline is its bounding box (finishes 2) |
+| `archHold` | 230 | в | The sizes of an arched top inside their limits: the rise of a segmental, three-centred and elliptic arch — up to half of the width, of a po… |
+| `archOf` | 274 | э | The arch of an opening or a window: the rise and the height of the straight part as drawn, the radii, the length of the curve (finishes 1) |
+| `archLenOf` | 298 | в | Length of the curved part of an outline above the springing line zs, mm |
+| `winTopTxt` | 311 | в | The top of an arched window in words: «арка полуциркульная R1250», «арка лучковая, стрела 300, R1067» |
+| `areaXZ` | 320 | э | Area of a polygon [[x, z], …], mm² (without the sign) (finishes 2) |
+| `perimXZ` | 322 | в | Perimeter of a closed polygon, mm |
+| `rectXZ` | 328 | в | A rectangle as an outline |
+| `boxXZ` | 335 | э | Bounding box of a polygon (finishes 1) |
+| `clipHalfXZ` | 341 | в | The part of a polygon where nx·x + nz·z ≥ d (Sutherland–Hodgman; repeated points are dropped) |
+| `clipBox` | 367 | э | The part of a polygon inside a rectangle { x0, x1, z0, z1 } (a missing side does not cut); [] — nothing left (finishes 2) |
+| `inNormals` | 376 | — | Inward normals of the edges of a counter-clockwise polygon |
+| `insetXZ` | 383 | э | A convex counter-clockwise outline moved inside by d (outside when d < 0); [] — nothing left (finishes 1) |
+| `insetRun` | 404 | в | The vertices of a convex outline moved inside by d, one for one (a sweep of a section along the outline): the corner of the moved outline t… |
+| `sideXZ` | 427 | э | The vertical side of a convex outline at its left (hi = false) or right (hi = true) end: { x, z0, z1 } (finishes 1) |
+| `topAtXZ` | 434 | э | The upper edge of a convex outline over x (finishes 1) |
+| `apexXZ` | 448 | э | The highest point of an outline (the middle one of several) (finishes 1) |
+
+### src/blocks/building/openings/glazing-bars.js (211 строк)
+
+Glazing bars of a window («раскладка», шпросы): a grid of bars in every glass, cut by the arch, and rays in the arched part with an inner arc
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `MUNT_KIND` | 13 | в | Where the bars are |
+| `MUNT_TOP` | 15 | в | What fills the arched part |
+| `muntDefaults` | 20 | в | Settings of the bars: kind, w — visible width, nx × nz — fields of one glass (in an arched one — under the springing line), top — the arche… |
+| `clipConvexXZ` | 35 | — | The part of a polygon inside a convex counter-clockwise outline |
+| `rayOut` | 49 | — | Distance from c along the unit vector (dx, dz) to the convex outline |
+| `rayAngles` | 65 | — | Angles of the rays, radians from the right horizon: n rays from ray0 to 180° − ray0, or evenly over the half-turn when ray0 is 0. |
+| `muntLayout` | 80 | в | The bars of one glass |
+| `muntMesh` | 191 | в | The bars in 3D: inside the glass unit — one layer between the panes, laid on — a bar on both faces |
+| `platePoly` | 207 | в | A flat convex plate: the outline [[s, z], …] (counter-clockwise) between the depths d0 and d1 |
+| `muntLen` | 211 | в | Total length of the bars, m |
+
+### src/blocks/building/openings/opening-dims.js (70 строк)
+
+Dimensions of an arched window or opening for a 3D view on a sheet (an elevation, a facade, a section): the width, the whole height, the height to the springin…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `seenAlong` | 12 | — | True when the wall of the opening is seen from the front by a view looking along the unit vector f |
+| `archInView` | 19 | э | True when the opening stands in the depth of a section or an elevation and between its ends (views 1) |
+| `archSheetDims` | 34 | э | The dimensions of an arched window or opening on the face of its wall that looks at the view (views 1) |
+
+### src/blocks/building/openings/openings.js (646 строк)
 
 Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `opDefaults` | 67 | э | (agent 1) |
-| `opShapeName` | 85 | — |  |
-| `opOutline` | 91 | в | Outline of the opening in wall-local coordinates: x along the wall from −w/2 to +w/2 (centre at o.t), z from the floor |
-| `parsePolyStr` | 212 | — |  |
-| `isRectOutline` | 219 | — |  |
-| `opArea` | 222 | э | Area of the opening, m² (real outline) (shell 1) |
-| `opReveal` | 227 | — | Perimeter of the opening except the bottom on the floor (= length of reveals), mm; and the curved part of it |
-| `openingFills` | 246 | в | Parts of the bounding box of the opening that are wall again (above an arch, beside rounded corners…): polygons in wall-local (x, z), x mea… |
-| `opChains` | 276 | — | Upper chain (right → left) and lower chain (left → right) of the outline, centred local x, z from the floor |
-| `opFrame` | 306 | в | Frame of a shaped opening in a framed partition (centred local x, z): - runs: parts of the outline that are not on the lintel / sill line —… |
-| `prismXZ` | 355 | в | Extrudes a polygon given in wall-local (x, z) across the wall thickness y0…y1 (for the 3D wall) |
-| `XT.opening` | 372 | — |  |
-| `openingZLim` | 621 | в | The limit of the typed height `h` / the bottom `sill` of an opening (`XT.<type>.zLim` of an opening, a window, a door): the top (bottom + h… |
-| `openingChecks` | 631 | в | Checks of openings: fits into the wall, arch rise vs. width, reveals on GKL |
-| `mkPortal` | 651 | — |  |
-| `defineTools: portal` | 711 | — | Проём (прямоугольный, арка, фигурный) |
+| `opDefaults` | 68 | э | (agent 1) |
+| `opShapeName` | 86 | — |  |
+| `isShaped` | 89 | — | True for an empty opening or a window whose outline is not a rectangle |
+| `opArea` | 91 | э | Area of the opening, m² (real outline) (heating 1, hvac 1, shell 1) |
+| `opReveal` | 96 | — | Perimeter of the opening except the bottom on the floor (= length of reveals), mm; and the curved part of it |
+| `openingFills` | 115 | э | Parts of the bounding box of the opening that are wall again (above an arch, beside rounded corners…): polygons in wall-local (x, z), x mea… (views 1) |
+| `openingCorners` | 151 | — | The corners of the bounding box of a shaped opening that are wall again, in pieces that a clip by a rectangle never tears apart: over the a… |
+| `cornerPieces` | 181 | э | The corners over the arches of the openings of a wall inside the given rectangles (finishes 1) |
+| `opChains` | 195 | — | Upper chain (right → left) and lower chain (left → right) of the outline, centred local x, z from the floor |
+| `opFrame` | 225 | в | Frame of a shaped opening in a framed partition (centred local x, z): - runs: parts of the outline that are not on the lintel / sill line —… |
+| `prismXZ` | 274 | э | Extrudes a polygon given in wall-local (x, z) across the wall thickness y0…y1 (for the 3D wall) (finishes 2, views 1) |
+| `XT.opening` | 293 | — |  |
+| `openingZLim` | 550 | в | The limit of the typed height `h` / the bottom `sill` of an opening (`XT.<type>.zLim` of an opening, a window, a door): the top (bottom + h… |
+| `openingChecks` | 560 | в | Checks of openings: fits into the wall, arch rise vs. width, reveals on GKL |
+| `mkPortal` | 580 | — |  |
+| `defineTools: portal` | 640 | — | Проём (прямоугольный, арка, фигурный) |
 
-### src/blocks/building/openings/window-parts.js (376 строк)
+### src/blocks/building/openings/window-3d.js (264 строк)
+
+The 3D model of a window (XT.window.build3): the frame, the mullions and the transom, the sashes with the handles, hinges and insect screens, the glass units w…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `buildWin3` | 27 | в | The meshes of a window or a curtain wall in the world frame |
+
+### src/blocks/building/openings/window-parts.js (406 строк)
 
 Shaped parts of a PVC window, in the local frame of the window model (s — along the wall, d — across it, + into the room, z — up; see buildWin3 in view3d/build…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ID` | 18 | — |  |
-| `winFrameRing` | 22 | э | The frame ring: two halves of depth (outside / inside colour), chamfers on both faces, the gasket at the rebate (view3d 1) |
-| `winSashRing` | 80 | э | The sash ring: proud of the frame towards the room, a rounded edge, the sloped glazing bead on the room side and gaskets on both sides of t… (view3d 1) |
-| `winFixedBead` | 156 | э | The glazing bead of a fixed field (in the frame opening) (view3d 1) |
-| `winBar` | 194 | э | A mullion (vertical, s0..s1 × z0..z1) or a transom (horizontal) with chamfered faces (view3d 1) |
-| `winHandle` | 221 | э | Window handle on the room face d of a sash at (s, z): a rounded rosette with a cap and the neck, the lever bent off the face and tapering,… (view3d 1) |
-| `winHinges` | 287 | э | Hinge covers on the room face of a sash: bottom hinge and top scissors at the hinge edge hx (view3d 1) |
-| `winSill` | 299 | э | Window sill under the frame: s0..s1 along the wall, from d0 (under the frame) to the nose at d1, top at z (view3d 1) |
-| `winDrip` | 336 | э | Steel drip outside: the plate goes under the frame at d0, slopes out to the face of the wall plus the overhang (d1, outwards is −d), bends… (view3d 1) |
+| `ID` | 19 | — |  |
+| `profileRing` | 24 | в | A closed frame from a section with mitred corners (points [w, d]: w inwards, d — depth): the rectangle x0..x1 × z0..z1, or along the convex… |
+| `winFrameRing` | 50 | в | The frame ring: two halves of depth (outside / inside colour), chamfers on both faces, the gasket at the rebate |
+| `winSashRing` | 108 | в | The sash ring: proud of the frame towards the room, a rounded edge, the sloped glazing bead on the room side and gaskets on both sides of t… |
+| `winFixedBead` | 184 | в | The glazing bead of a fixed field (in the frame opening) |
+| `winBar` | 224 | в | A mullion (vertical, s0..s1 × z0..z1) or a transom (horizontal) with chamfered faces; topAt(s) — the top of a mullion that ends in an arch |
+| `winHandle` | 251 | в | Window handle on the room face d of a sash at (s, z): a rounded rosette with a cap and the neck, the lever bent off the face and tapering,… |
+| `winHinges` | 317 | в | Hinge covers on the room face of a sash: bottom hinge and top scissors at the hinge edge hx |
+| `winSill` | 329 | в | Window sill under the frame: s0..s1 along the wall, from d0 (under the frame) to the nose at d1, top at z |
+| `winDrip` | 366 | в | Steel drip outside: the plate goes under the frame at d0, slopes out to the face of the wall plus the overhang (d1, outwards is −d), bends… |
 
-### src/blocks/building/openings/windows.js (251 строк)
+### src/blocks/building/openings/windows.js (361 строк)
 
 Window configurator model
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `WSYS` | 12 | э | window configurator (heating 1) |
-| `WGLASS` | 22 | в |  |
-| `WCOL` | 30 | в |  |
-| `SASH_T` | 38 | в |  |
-| `WPRE` | 39 | в |  |
-| `SILL_M` | 65 | э | (view2d 1, view3d 1) |
-| `SLOPE_T` | 70 | в |  |
-| `defWinCfg` | 71 | э | (samples 4, agent 1, commands 1, io 1, shell 1) |
-| `winDoorDefaults` | 92 | в | Balcony door in a window (балконный блок): the door goes down to the floor, the window part keeps its sill |
-| `WDOOR_PANEL` | 95 | в |  |
-| `winDoorToggle` | 97 | э | Turns the balcony door on / off keeping the window part where it is: the opening grows down to the floor (samples 1) |
-| `winOpRects` | 114 | э | Rectangles of the opening in wall-local x, z (two for a balcony block: the door part and the window part) (finishes 1) |
-| `wsys` | 127 | — |  |
-| `wglass` | 128 | — |  |
-| `winModel` | 129 | э | (view2d 1, view3d 1) |
-| `hingeAtHigh` | 244 | э | (view2d 1, view3d 1) |
-| `migrate.step(order 31)` | 246 | — |  |
+| `WSYS` | 14 | э | window configurator (heating 1) |
+| `WGLASS` | 24 | в |  |
+| `WCOL` | 32 | в |  |
+| `SASH_T` | 40 | в |  |
+| `WPRE` | 41 | в |  |
+| `SILL_M` | 67 | э | (view2d 1) |
+| `SLOPE_T` | 72 | в |  |
+| `defWinCfg` | 73 | э | (samples 4, agent 1, commands 1, io 1, shell 1) |
+| `winDoorDefaults` | 94 | в | Balcony door in a window (балконный блок): the door goes down to the floor, the window part keeps its sill |
+| `WDOOR_PANEL` | 97 | в |  |
+| `winDoorToggle` | 99 | э | Turns the balcony door on / off keeping the window part where it is: the opening grows down to the floor (samples 1) |
+| `WIN_ARCH_T` | 118 | в | The ways to divide an arched window |
+| `winArchTr` | 123 | в | True when an arched window is divided by a transom at the springing line: chosen, or by default for a window with sashes |
+| `winArchDn` | 131 | — | How far the axis of the transom is under the springing line, mm: typed, or enough for an arched light of ARCH_LIGHT_MIN; under a segmental… |
+| `winArchModel` | 140 | — | The arched top in the model of a window (s along the wall from the start of the opening, z from the floor): the outline of the opening, of… |
+| `winOpRects` | 156 | э | Rectangles of the opening in wall-local x, z (two for a balcony block: the door part and the window part) (finishes 1) |
+| `wsys` | 169 | — |  |
+| `wglass` | 170 | — |  |
+| `winModel` | 171 | э | (view2d 1) |
+| `winGlassOf` | 305 | в | The visible glass of a field: inside the frame of a fixed one, inside the sash of an opening one |
+| `winBars` | 315 | в | The glazing bars of a field of a window (glazing-bars.js muntLayout); [] — none |
+| `winArchChecks` | 327 | в | Checks of an arched window: height for the sashes under the transom, the straight side of an arched sash for its hinges |
+| `hingeAtHigh` | 354 | э | (view2d 1) |
+| `migrate.step(order 31)` | 356 | — |  |
 
 ### src/blocks/building/slabs/ceilings.js (1191 строк)
 
@@ -783,27 +868,28 @@ Soundproofing systems of the manufacturer (task 14 of the roadmap) as DATA over 
 | `sndCeilInfo` | 152 | в | Rating line of a ceiling with `ac` for the properties and the spec: Rw / ΔLw hold for ONE layer of ГКЛ only |
 | `sndWallLine` | 164 | — | One-line description of a wall system for the properties: «Rw 58 дБ · 62,5 мм (по документу)» |
 
-### src/blocks/building/spec-building.js (545 строк)
+### src/blocks/building/spec-building.js (610 строк)
 
 Specification sections of the building block: the walls (types, GKL / Knauf layout, masonry, finishes, rounded corners), the openings (door and window buckets,…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `wallSpecArea` | 30 | э | Type, computed type, length (mm) and net area (m², without the openings) of a wall; shared with the finishes table (finishes 1) |
-| `taperSpec` | 51 | — | The rows of a wedge wall / of a levelling build-up by the real geometry (ws3): the base — the volume of the wedge on top of the thickness o… |
-| `collectBuilding` | 78 | — | One pass over the visible walls, doors and windows: the buckets of all base tables of the building |
-| `specSection('constructions')` | 367 | — | порядок 10, «Конструкции» |
-| `specSection('door-kit')` | 375 | — | порядок 20, «Комплектация дверей» |
-| `specSection('window-kit')` | 380 | — | порядок 30, «Комплектация окон» |
-| `specSection('knauf')` | 385 | — | порядок 50, «Материалы Кнауф (по расходу на 1 м² из техлиста С11)» |
-| `specSection('masonry')` | 390 | — | порядок 60, «Кладка, бетон, штукатурка» |
-| `specSection('bearing')` | 397 | — | positions of the tables that the element types fill through XT[type].spec (the rows come from the types themselves) |
-| `specSection('ceilings')` | 398 | — | порядок 120, «Потолки» |
-| `specSection('trims')` | 399 | — | порядок 130, «Переходные элементы» |
-| `specSection('gkl-layout')` | 400 | — | порядок 140, «ГКЛ: раскрой и каркас (шт)» |
-| `specSection('reinforcement')` | 401 | — | порядок 150, «Усиления» |
-| `specSection('entry-doors')` | 402 | — | порядок 160, «Входные двери» |
-| `customSpec` | 409 | — | Materials of a custom wall type per its area A (m²): boards (+5 %), screws by layer (outer 29 / inner 13 per m²), frame studs and tracks by… |
+| `wallSpecArea` | 32 | э | Type, computed type, length (mm) and net area (m², without the openings) of a wall; shared with the finishes table (finishes 1) |
+| `taperSpec` | 53 | — | The rows of a wedge wall / of a levelling build-up by the real geometry (ws3): the base — the volume of the wedge on top of the thickness o… |
+| `collectBuilding` | 80 | — | One pass over the visible walls, doors and windows: the buckets of all base tables of the building |
+| `winShapeSpec` | 389 | — | The rows of a window that a straight one without glazing bars does not have: the bent profile and bead, the units made by a template and th… |
+| `specSection('constructions')` | 432 | — | порядок 10, «Конструкции» |
+| `specSection('door-kit')` | 440 | — | порядок 20, «Комплектация дверей» |
+| `specSection('window-kit')` | 445 | — | порядок 30, «Комплектация окон» |
+| `specSection('knauf')` | 450 | — | порядок 50, «Материалы Кнауф (по расходу на 1 м² из техлиста С11)» |
+| `specSection('masonry')` | 455 | — | порядок 60, «Кладка, бетон, штукатурка» |
+| `specSection('bearing')` | 462 | — | positions of the tables that the element types fill through XT[type].spec (the rows come from the types themselves) |
+| `specSection('ceilings')` | 463 | — | порядок 120, «Потолки» |
+| `specSection('trims')` | 464 | — | порядок 130, «Переходные элементы» |
+| `specSection('gkl-layout')` | 465 | — | порядок 140, «ГКЛ: раскрой и каркас (шт)» |
+| `specSection('reinforcement')` | 466 | — | порядок 150, «Усиления» |
+| `specSection('entry-doors')` | 467 | — | порядок 160, «Входные двери» |
+| `customSpec` | 474 | — | Materials of a custom wall type per its area A (m²): boards (+5 %), screws by layer (outer 29 / inner 13 per m²), frame studs and tracks by… |
 
 ### src/blocks/building/stairs/stairs.js (1950 строк)
 
@@ -997,14 +1083,14 @@ Load-bearing structure: columns and beams
 | `structSpan` | 685 | — | Height range { z0, z1 } of a column or beam: what the cutaway of the 3D view compares with the cut height (XT.<type>.cutSpan) |
 | `structBox` | 690 | э | Plan footprint and height range of a structural element (for clash checks) (commands 1, hvac 1) |
 
-### src/blocks/building/ved-building.js (202 строк)
+### src/blocks/building/ved-building.js (226 строк)
 
 Sources of ведомостей of the building block (registry blocks/spec/ved-model): экспликация помещений, ведомость проёмов (окна, двери), стены по типам, потолки,…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `perim` | 21 | — | Perimeter of a polygon, m |
-| `vedRoomRows` | 25 | э | Rooms of the project: one row per floor zone — shared by the explication and the finishes statement (finishes/ved-finishes) (finishes 1) |
+| `perim` | 24 | — | Perimeter of a polygon, m |
+| `vedRoomRows` | 28 | э | Rooms of the project: one row per floor zone — shared by the explication and the finishes statement (finishes/ved-finishes) (finishes 1) |
 
 ### src/blocks/building/walls/frame-parts.js (175 строк)
 
@@ -1241,71 +1327,72 @@ Wall types: Knauf systems and layered walls, materials, finishes
 | `migrate.step(order 11)` | 812 | — | names by the full thickness (v59.238): the types of an old project whose name was automatic get the new name; the walls do not move |
 | `migrate.step(order 10)` | 826 | — | migration of older projects: every wall has a type and finishes of both sides |
 
-### src/blocks/building/walls/wall-xt.js (531 строк)
+### src/blocks/building/walls/wall-xt.js (532 строк)
 
 XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.wall` | 54 | — |  |
-| `wallCoreSurf` | 518 | — | The 3D surface of the core layer of a wall type (core/surface.js): reinforced concrete — pores and seams of the pour, ceramic and silicate… |
-| `wallCoreCol` | 524 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
+| `XT.wall` | 55 | — |  |
+| `wallCoreSurf` | 519 | — | The 3D surface of the core layer of a wall type (core/surface.js): reinforced concrete — pores and seams of the pour, ceramic and silicate… |
+| `wallCoreCol` | 525 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
 
-### src/blocks/building/walls/walls.js (2137 строк)
+### src/blocks/building/walls/walls.js (2154 строк)
 
 Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `rebuildW` | 67 | — |  |
-| `byId` | 80 | э | (electrical 16, shell 8, plumbing 7, views 6, furniture 5, hvac 5, view3d 5, finishes 4, mep 3, drafting 2, commands 1, heating 1, routing 1) |
-| `hosted` | 90 | э | (shell 2, heating 1, hvac 1, io 1) |
-| `JMODES` | 96 | в | wall joins (L / T / X / multi), location line, real profiles, door-opening reinforcement (timber / steel UA / double stud) |
-| `WLOC` | 109 | э | The location line of a wall — the six of Revit (Location Line), Russian names of Revit (shell 2, commands 1) |
-| `WLOC_SHORT` | 118 | э | Short names of the location lines for the narrow places (the bar of the wall command, the prompt) (commands 1) |
-| `RFK` | 126 | э | (shell 1) |
-| `RFLIM` | 132 | э | (shell 1) |
-| `coreRangeT` | 142 | э | The core (the bearing layer, «основа») of a wall type across its thickness, in the frame of the wall (y from the axis, + to the side А) |
-| `locOffT` | 164 | э | (commands 1, shell 1, view3d 1) |
-| `wEndDir` | 184 | — | Direction from the end `end` (0 — a, 1 — b) into the wall: along its axis, the tangent for a curved wall |
-| `wBasis` | 193 | — |  |
-| `lineX` | 199 | э | (commands 1, drafting 1, heating 1) |
-| `joinsAll` | 208 | э | (finishes 2, view2d 1, views 1) |
-| `endCut` | 270 | — |  |
-| `wallPolyLocal` | 364 | — |  |
-| `clipHP` | 387 | — |  |
-| `clipX` | 402 | э | (view3d 1, views 1) |
-| `clipY` | 407 | э | (views 1) |
-| `xRangeAt` | 412 | — |  |
-| `xLineAt` | 419 | — | The x range of an outline `lp` (wall-local) on the line y: where the line crosses its edges; null — it does not |
-| `prismL` | 429 | э | (finishes 1, view3d 1, views 1) |
-| `wallPieces` | 478 | э | (view3d 1, views 1) |
-| `wallInfo` | 492 | э | (finishes 12, plumbing 10, furniture 4, electrical 3, samples 3, commands 2, hvac 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
-| `flipWall` | 530 | — | Flips a wall round its location line, as Revit does: the outer side (А) goes to the other side of the line, the line itself stays |
-| `flipWalls` | 563 | — | Flips the walls of the list (flipWall each) and puts them on their location lines (syncWalls) |
-| `flipSelWalls` | 580 | э | Flips the selected walls round their location lines (flipWalls: Revit — the arrows of a selected wall, the space bar with walls selected),… (shell 3) |
-| `syncWalls` | 590 | э | (shell 5) |
-| `doorMass` | 655 | э | (shell 1) |
-| `rfOf` | 659 | — |  |
-| `rectSub` | 666 | э | rectangle minus holes → list of rectangles (wall-local x/z) (finishes 2, plumbing 2, view3d 1, views 1) |
-| `wallOpeningNiches` | 687 | — | embedded objects that need a niche in a wall: flush panel, concealed bodies of mixers / shower sets |
-| `nicheBands` | 844 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
-| `nicheHoles` | 857 | э | (view3d 1, views 1) |
-| `gklWall` | 866 | э | (shell 2, views 2, plumbing 1) |
-| `frameSwAt` | 1488 | — | The part of a build-up built of another profile than the type asks for (gklWall `free` with `sw`: the frame works as a partition, the ceili… |
-| `profC` | 1494 | — |  |
-| `profU` | 1507 | — |  |
-| `bandXZ` | 1516 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
-| `gklFrame3D` | 1548 | э | The frame of a framed wall with its sheets as a 3D group: studs, tracks, brackets, reinforcement of the door openings, the sheets by the la… (shell 2, views 1) |
-| `gklFaceGroup` | 1839 | в | The sheets of a plasterboard wall on a bare face (no finishing): the outer layer as thin sheets with the texture of its kind (grey / green… |
-| `drawStudsPlan` | 1907 | э | drawBuildupPlan) — they are drawn as soon as the layers are readable, the studs only close up (view2d 1) |
-| `opInfo` | 2026 | э | (hvac 3, finishes 2, furniture 2, shell 2, heating 1, io 1, view2d 1) |
-| `wallNiches` | 2080 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
-| `userNiches` | 2084 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
-| `wallFrame` | 2104 | э | (view3d 1, views 1) |
-| `migrate.step(order 89)` | 2120 | — | the core of a composite wall is its masonry alone (ws2, v59.241): a wall of an older project whose location line was counted by the former… |
-| `migrate.step(order 90)` | 2130 | — | → syncWalls |
-| `afterAdd(order 5)` | 2132 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
+| `rebuildW` | 68 | — |  |
+| `byId` | 81 | э | (electrical 16, shell 8, plumbing 7, views 6, furniture 5, hvac 5, view3d 5, finishes 4, mep 3, drafting 2, commands 1, heating 1, routing 1) |
+| `hosted` | 91 | э | (shell 2, heating 1, hvac 1, io 1) |
+| `JMODES` | 97 | в | wall joins (L / T / X / multi), location line, real profiles, door-opening reinforcement (timber / steel UA / double stud) |
+| `WLOC` | 110 | э | The location line of a wall — the six of Revit (Location Line), Russian names of Revit (shell 2, commands 1) |
+| `WLOC_SHORT` | 119 | э | Short names of the location lines for the narrow places (the bar of the wall command, the prompt) (commands 1) |
+| `RFK` | 127 | э | (shell 1) |
+| `RFLIM` | 133 | э | (shell 1) |
+| `coreRangeT` | 143 | э | The core (the bearing layer, «основа») of a wall type across its thickness, in the frame of the wall (y from the axis, + to the side А) |
+| `locOffT` | 165 | э | (commands 1, shell 1, view3d 1) |
+| `wEndDir` | 185 | — | Direction from the end `end` (0 — a, 1 — b) into the wall: along its axis, the tangent for a curved wall |
+| `wBasis` | 194 | — |  |
+| `lineX` | 200 | э | (commands 1, drafting 1, heating 1) |
+| `joinsAll` | 209 | э | (finishes 2, view2d 1, views 1) |
+| `endCut` | 271 | — |  |
+| `wallPolyLocal` | 365 | — |  |
+| `clipHP` | 388 | — |  |
+| `clipX` | 403 | э | (view3d 1, views 1) |
+| `clipY` | 408 | э | (views 1) |
+| `xRangeAt` | 413 | — |  |
+| `xLineAt` | 420 | — | The x range of an outline `lp` (wall-local) on the line y: where the line crosses its edges; null — it does not |
+| `prismL` | 430 | э | (finishes 1, view3d 1, views 1) |
+| `wallPieces` | 479 | э | (view3d 1, views 1) |
+| `wallInfo` | 493 | э | (finishes 12, plumbing 10, furniture 4, electrical 3, samples 3, commands 2, hvac 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
+| `flipWall` | 531 | — | Flips a wall round its location line, as Revit does: the outer side (А) goes to the other side of the line, the line itself stays |
+| `flipWalls` | 564 | — | Flips the walls of the list (flipWall each) and puts them on their location lines (syncWalls) |
+| `flipSelWalls` | 581 | э | Flips the selected walls round their location lines (flipWalls: Revit — the arrows of a selected wall, the space bar with walls selected),… (shell 3) |
+| `syncWalls` | 591 | э | (shell 5) |
+| `doorMass` | 656 | э | (shell 1) |
+| `rfOf` | 660 | — |  |
+| `rectSub` | 667 | э | rectangle minus holes → list of rectangles (wall-local x/z) (finishes 2, plumbing 2, view3d 1, views 1) |
+| `wallOpeningNiches` | 688 | — | embedded objects that need a niche in a wall: flush panel, concealed bodies of mixers / shower sets |
+| `nicheBands` | 845 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
+| `nicheHoles` | 858 | э | (view3d 1, views 1) |
+| `gklWall` | 867 | э | (shell 2, views 2, plumbing 1) |
+| `frameSwAt` | 1491 | — | The part of a build-up built of another profile than the type asks for (gklWall `free` with `sw`: the frame works as a partition, the ceili… |
+| `profC` | 1497 | — |  |
+| `profU` | 1510 | — |  |
+| `bandXZ` | 1519 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
+| `gklFrame3D` | 1551 | э | The frame of a framed wall with its sheets as a 3D group: studs, tracks, brackets, reinforcement of the door openings, the sheets by the la… (shell 2, views 1) |
+| `gklFaceGroup` | 1851 | в | The sheets of a plasterboard wall on a bare face (no finishing): the outer layer as thin sheets with the texture of its kind (grey / green… |
+| `drawStudsPlan` | 1920 | э | drawBuildupPlan) — they are drawn as soon as the layers are readable, the studs only close up (view2d 1) |
+| `shapeInfo` | 2040 | — | What opInfo tells of an arched window or opening: `outline` — [[x from the centre, z from the floor], …], counter-clockwise; `area` — of th… |
+| `opInfo` | 2041 | э | (hvac 3, finishes 2, furniture 2, shell 2, heating 1, io 1, view2d 1) |
+| `wallNiches` | 2097 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
+| `userNiches` | 2101 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
+| `wallFrame` | 2121 | э | (view3d 1, views 1) |
+| `migrate.step(order 89)` | 2137 | — | the core of a composite wall is its masonry alone (ws2, v59.241): a wall of an older project whose location line was counted by the former… |
+| `migrate.step(order 90)` | 2147 | — | → syncWalls |
+| `afterAdd(order 5)` | 2149 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
 
 ### src/blocks/building/walls/zone-tools.js (300 строк)
 

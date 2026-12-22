@@ -406,21 +406,21 @@ Pictures of the project for the sheets (item `t: 'pic'`): the one store of the d
 | `picSizeText` | 322 | в | The size of the store in a readable form (МБ / КБ) |
 | `picUses` | 325 | — | Reads the store through the sheets of the project: how many items use the picture |
 
-### src/blocks/views/pie3d.js (588 строк)
+### src/blocks/views/pie3d.js (593 строк)
 
 Wall "pie" in 3D and layered walls for views
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `make3View` | 60 | в | A small orbit 3D view in `host` (wall pie, section box) on its own renderer taken from the GL pool: when the host is hidden for long the co… |
-| `partsList` | 156 | в |  |
-| `explodeGroup` | 171 | — |  |
-| `wallPie3D` | 190 | — |  |
-| `renderPie3D` | 333 | э | (shell 1) |
-| `pieVis` | 370 | — |  |
-| `wallLayers3D` | 407 | э | (shell 1) |
-| `partsOf` | 543 | в |  |
-| `clipKeep` | 569 | — | Clips a polygon (array points) by half-planes { q, n }: keeps the side n points to, for all of them |
+| `make3View` | 62 | в | A small orbit 3D view in `host` (wall pie, section box) on its own renderer taken from the GL pool: when the host is hidden for long the co… |
+| `partsList` | 158 | в |  |
+| `explodeGroup` | 173 | — |  |
+| `wallPie3D` | 192 | — |  |
+| `renderPie3D` | 335 | э | (shell 1) |
+| `pieVis` | 372 | — |  |
+| `wallLayers3D` | 409 | э | (shell 1) |
+| `partsOf` | 548 | в |  |
+| `clipKeep` | 574 | — | Clips a polygon (array points) by half-planes { q, n }: keeps the side n points to, for all of them |
 
 ### src/blocks/views/qr.js (563 строк)
 
@@ -632,7 +632,7 @@ Drawing of a sheet into the current 2D context, paper coordinates through the pl
 | `drawSheet` | 1240 | э | Draws the sheet into the current context with the current view as the paper view (io 1) |
 | `drawSheet0` | 1250 | — | The sheet drawing itself (drawSheet wraps it so that the paper is drawn without the angle of an active window) |
 
-### src/blocks/views/sheet-ui.js (2784 строк)
+### src/blocks/views/sheet-ui.js (2806 строк)
 
 Раздел «Проект»: sheet mode in the main canvas
 
@@ -693,41 +693,42 @@ Drawing of a sheet into the current 2D context, paper coordinates through the pl
 | `vedToSheet` | 1474 | э | «На лист» of a ведомость: puts the first part on the sheet and nothing else is checked: target — a sheet id, 'new' (a new sheet) or none (t… (shell 1) |
 | `addFurnSet` | 1500 | — | Furniture / kitchen drawing set: one sheet per page (the pages carry their own frame) |
 | `addStarterSet` | 1520 | э | A starter set: general plan, furniture, electrics, plumbing, heating, 3D (samples 4, shell 1) |
-| `dim3Plane` | 1538 | — |  |
-| `dim3Off` | 1552 | — |  |
-| `dim3Make` | 1571 | — | A 3D dimension from two model points; the measuring mode follows the axis when the points are aligned |
-| `camSnapsCached` | 1587 | — |  |
-| `uiHooks.annAdd` | 1645 | — | Dimensions drawn on paper over a viewport belong to it: plan — in model coordinates, 3D — as a 3D dimension |
-| `vpAnn` | 1678 | — | annotation scale of a viewport (its own or the viewport scale) |
-| `mkDim3` | 1680 | э | (shell 1) |
-| `mkVpRect` | 1822 | — |  |
-| `defineTools: shvp` | 1865 | — | План на лист (рамкой) |
-| `defineTools: sh3d` | 1875 | — | 3D-вид / разрез на лист |
-| `defineTools: dim3` | 1885 | — | Размер в 3D-виде |
-| `sheetCanvas` | 1899 | э | Renders a sheet to a canvas, px per mm (shell 1) |
-| `sheetFileName` | 1935 | — |  |
-| `sheetPNG` | 1939 | — |  |
-| `vedSheetHtml` | 1948 | э | HTML of the ведомости of a sheet as text over the picture of the sheet (the print document: the text is real text, not a picture) (shell 1) |
-| `setHTML` | 1984 | э | HTML of all sheets for printing and the set file: the picture of the sheet and the ведомости as text over it (shell 1) |
-| `setPage` | 1991 | — | One page of the set: the picture of the sheet (px per mm) and what the document needs to place it; `cv` — the canvas of the sheet already d… |
-| `setDocHTML` | 1996 | — | The document of the set from its pages (setPage): one @page per sheet size, the ведомости as text over the pictures |
-| `setHTMLSteps` | 2007 | — | The same document as setHTML, sheet by sheet under the indicator of heavy operations: `job.step` gets the share of the sheets drawn, the pa… |
-| `sheetsPrint` | 2023 | — |  |
-| `sheetsHTML` | 2054 | э | (shell 1) |
-| `selS` | 2072 | — |  |
-| `fl` | 2074 | — |  |
-| `drawingSources` | 2075 | — |  |
-| `camSources` | 2090 | — |  |
-| `itemPanel` | 2096 | — |  |
-| `specSections` | 2220 | — |  |
-| `sheetPanel` | 2223 | — |  |
-| `bindPanel` | 2289 | — |  |
-| `renderPanel` | 2643 | — |  |
-| `uiHooks.wsPanel` | 2650 | — |  |
-| `openTpl` | 2656 | — |  |
-| `uiHooks.wsSet` | 2726 | — | Workspace switch: sheet mode follows the «Проект» workspace |
-| `shortHead` | 2765 | — |  |
-| `sheetShort` | 2771 | — |  |
+| `vpArchDims` | 1535 | э | Puts the dimensions of the arched windows and openings seen by a 3D viewport into it (the old ones are replaced); returns their number (shell 1) |
+| `dim3Plane` | 1556 | — |  |
+| `dim3Off` | 1570 | — |  |
+| `dim3Make` | 1589 | — | A 3D dimension from two model points; the measuring mode follows the axis when the points are aligned |
+| `camSnapsCached` | 1605 | — |  |
+| `uiHooks.annAdd` | 1663 | — | Dimensions drawn on paper over a viewport belong to it: plan — in model coordinates, 3D — as a 3D dimension |
+| `vpAnn` | 1696 | — | annotation scale of a viewport (its own or the viewport scale) |
+| `mkDim3` | 1698 | э | (shell 1) |
+| `mkVpRect` | 1840 | — |  |
+| `defineTools: shvp` | 1883 | — | План на лист (рамкой) |
+| `defineTools: sh3d` | 1893 | — | 3D-вид / разрез на лист |
+| `defineTools: dim3` | 1903 | — | Размер в 3D-виде |
+| `sheetCanvas` | 1917 | э | Renders a sheet to a canvas, px per mm (shell 1) |
+| `sheetFileName` | 1953 | — |  |
+| `sheetPNG` | 1957 | — |  |
+| `vedSheetHtml` | 1966 | э | HTML of the ведомости of a sheet as text over the picture of the sheet (the print document: the text is real text, not a picture) (shell 1) |
+| `setHTML` | 2002 | э | HTML of all sheets for printing and the set file: the picture of the sheet and the ведомости as text over it (shell 1) |
+| `setPage` | 2009 | — | One page of the set: the picture of the sheet (px per mm) and what the document needs to place it; `cv` — the canvas of the sheet already d… |
+| `setDocHTML` | 2014 | — | The document of the set from its pages (setPage): one @page per sheet size, the ведомости as text over the pictures |
+| `setHTMLSteps` | 2025 | — | The same document as setHTML, sheet by sheet under the indicator of heavy operations: `job.step` gets the share of the sheets drawn, the pa… |
+| `sheetsPrint` | 2041 | — |  |
+| `sheetsHTML` | 2072 | э | (shell 1) |
+| `selS` | 2090 | — |  |
+| `fl` | 2092 | — |  |
+| `drawingSources` | 2093 | — |  |
+| `camSources` | 2108 | — |  |
+| `itemPanel` | 2114 | — |  |
+| `specSections` | 2238 | — |  |
+| `sheetPanel` | 2241 | — |  |
+| `bindPanel` | 2307 | — |  |
+| `renderPanel` | 2665 | — |  |
+| `uiHooks.wsPanel` | 2672 | — |  |
+| `openTpl` | 2678 | — |  |
+| `uiHooks.wsSet` | 2748 | — | Workspace switch: sheet mode follows the «Проект» workspace |
+| `shortHead` | 2787 | — |  |
+| `sheetShort` | 2793 | — |  |
 
 ### src/blocks/views/sheet-win-ui.js (212 строк)
 

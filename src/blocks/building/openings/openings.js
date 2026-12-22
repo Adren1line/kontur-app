@@ -15,7 +15,6 @@ import {
   clamp,
   dist,
   dot,
-  filletPoly,
   fmt,
   fmtNum,
   inPoly,
@@ -39,6 +38,18 @@ import { floorLo } from '../slabs/z-limit.js';
 import { isKnauf } from '../walls/wall-types.js';
 import { opInfo, wallInfo } from '../walls/walls.js';
 import {
+  OPSHAPE,
+  archHold,
+  archOf,
+  areaXZ,
+  boxXZ,
+  clipBox,
+  hasRise,
+  isArched,
+  isRectOutline,
+  opOutline
+} from './opening-outline.js';
+import {
   OPENING_BUSY_MSG,
   OPENING_OFF_MSG,
   openingOff,
@@ -48,16 +59,6 @@ import {
 } from './opening-place.js';
 import { winOpRects } from './windows.js';
 
-const OPSHAPE = {
-  rect: 'Прямоугольный',
-  arch: 'Арка полуциркульная',
-  segment: 'Арка лучковая (сегментная)',
-  ellipse: 'Арка эллиптическая',
-  gothic: 'Арка стрельчатая',
-  slope: 'Скошенный верх',
-  trap: 'Трапеция (сужение кверху)',
-  poly: 'Произвольный контур'
-};
 const OPREVEAL = {
   plaster: 'Откосы: штукатурка + арочный уголок',
   gkl: 'Откосы: ГКЛ (гнутый на арке)',
@@ -84,144 +85,12 @@ export function opDefaults() {
 }
 const opShapeName = o => OPSHAPE[o.shape] || OPSHAPE.rect;
 
-/**
- * Outline of the opening in wall-local coordinates: x along the wall from −w/2 to +w/2 (centre at o.t),
- * z from the floor. Counter-clockwise, starting at the bottom left. Bounding box: w × h above sill.
- */
-export function opOutline(o, segs = 10) {
-  const w = +o.w,
-    h = +o.h,
-    s = +o.sill || 0,
-    x0 = -w / 2,
-    x1 = w / 2,
-    top = s + h;
-  const f = clamp(+o.rise || 0, 1, h - 1);
-  let pts;
-  const arcTop = (cx, cz, R, aFrom, aTo) => {
-    const k = Math.max(4, Math.ceil((Math.abs(aTo - aFrom) / Math.PI) * segs * 2));
-    return Array.from({ length: k + 1 }, (_, i) => {
-      const a = aFrom + ((aTo - aFrom) * i) / k;
-      return [cx + R * Math.cos(a), cz + R * Math.sin(a)];
-    });
-  };
-  switch (o.shape) {
-    case 'arch': {
-      const R = w / 2,
-        zs = Math.max(s + 1, top - R);
-      pts = [[x0, s], [x1, s], ...arcTop(0, zs, R, 0, Math.PI)];
-      break;
-    }
-    case 'segment': {
-      const ff = Math.min(f, w / 2),
-        R = (ff * ff + (w * w) / 4) / (2 * ff),
-        zc = top - R,
-        a = Math.asin(clamp(w / 2 / R, -1, 1));
-      pts = [[x0, s], [x1, s], ...arcTop(0, zc, R, Math.PI / 2 - a, Math.PI / 2 + a)];
-      pts[2][1] = Math.max(pts[2][1], s + 1);
-      pts[pts.length - 1][1] = Math.max(pts[pts.length - 1][1], s + 1);
-      break;
-    }
-    case 'ellipse': {
-      const zs = Math.max(s + 1, top - f),
-        k = segs * 2;
-      pts = [
-        [x0, s],
-        [x1, s]
-      ];
-      for (let i = 0; i <= k; i++) {
-        const a = (Math.PI * i) / k;
-        pts.push([(w / 2) * Math.cos(a), zs + f * Math.sin(a)]);
-      }
-      break;
-    }
-    case 'gothic': {
-      const ff = Math.max(f, w / 2 + 1),
-        c = (ff * ff - (w * w) / 4) / w,
-        R = w / 2 + c,
-        zs = Math.max(s + 1, top - ff);
-      const aR = Math.atan2(ff, c); // arc of the right half: centre (−c, zs), from angle 0 to aR
-      const right = arcTop(-c, zs, R, 0, aR),
-        left = arcTop(c, zs, R, Math.PI - aR, Math.PI);
-      pts = [[x0, s], [x1, s], ...right, ...left.slice(1)];
-      break;
-    }
-    case 'slope':
-      pts = [
-        [x0, s],
-        [x1, s],
-        [x1, s + clamp(+o.hR || h, 10, h)],
-        [x0, s + clamp(+o.hL || h, 10, h)]
-      ];
-      break;
-    case 'trap': {
-      const wt = clamp(+o.wt || w, 10, w);
-      pts = [
-        [x0, s],
-        [x1, s],
-        [wt / 2, top],
-        [-wt / 2, top]
-      ];
-      break;
-    }
-    case 'poly': {
-      const q = parsePolyStr(o.poly);
-      if (q.length >= 3) {
-        const xs = q.map(p => p[0]),
-          zs = q.map(p => p[1]);
-        const mx = Math.min(...xs),
-          Mx = Math.max(...xs),
-          mz = Math.min(...zs),
-          Mz = Math.max(...zs);
-        const sx = w / Math.max(1, Mx - mx),
-          sz = h / Math.max(1, Mz - mz);
-        pts = q.map(([x, z]) => [x0 + (x - mx) * sx, s + (z - mz) * sz]);
-        if (polyArea(pts.map(([x, z]) => P(x, z))) < 0) pts.reverse();
-        break;
-      }
-    }
-    // falls through to a rectangle for an invalid polygon
-    default:
-      pts = [
-        [x0, s],
-        [x1, s],
-        [x1, top],
-        [x0, top]
-      ];
-  }
-  // rounded corners: upper corners get r, corners on the bottom line get rb (only above the floor)
-  if ((+o.r || 0) > 0 || ((+o.rb || 0) > 0 && s > 0)) {
-    const P2 = pts.map(([x, z]) => P(x, z));
-    const R = filletPoly(
-      P2,
-      i => {
-        const onBottom = Math.abs(pts[i][1] - s) < 0.5;
-        if (onBottom) return s > 0 ? +o.rb || 0 : 0;
-        // vertices that are already part of an arc are not rounded again
-        const a = pts[(i - 1 + pts.length) % pts.length],
-          b = pts[(i + 1) % pts.length];
-        const da = Math.hypot(a[0] - pts[i][0], a[1] - pts[i][1]),
-          db = Math.hypot(b[0] - pts[i][0], b[1] - pts[i][1]);
-        return Math.min(da, db) < Math.min(w, h) / (segs * 1.5) ? 0 : +o.r || 0;
-      },
-      Math.max(4, segs / 2)
-    );
-    pts = R.map(p => [p.x, p.y]);
-  }
-  return pts;
-}
-function parsePolyStr(s) {
-  return String(s || '')
-    .split(/[;\n]/)
-    .map(t => t.split(/[, ]+/).filter(Boolean).map(Number))
-    .filter(a => a.length >= 2 && a.every(isFinite))
-    .map(a => [a[0], a[1]]);
-}
-const isRectOutline = o =>
-  (o.shape || 'rect') === 'rect' && !((+o.r || 0) > 0) && !((+o.rb || 0) > 0 && (+o.sill || 0) > 0);
-/** Area of the opening, m² (real outline). Works for doors and windows too (rectangles). */
+/** True for an empty opening or a window whose outline is not a rectangle. */
+const isShaped = o => (o.type === 'opening' || o.type === 'window') && !isRectOutline(o);
+/** Area of the opening, m² (real outline). Works for doors and windows too. */
 export function opArea(o) {
-  if (o.type !== 'opening' || isRectOutline(o)) return (o.w * o.h) / 1e6;
-  return Math.abs(polyArea(opOutline(o).map(([x, z]) => P(x, z)))) / 1e6;
+  if (!isShaped(o)) return (o.w * o.h) / 1e6;
+  return areaXZ(o.type === 'window' ? opOutline(o, 48) : opOutline(o)) / 1e6;
 }
 /** Perimeter of the opening except the bottom on the floor (= length of reveals), mm; and the curved part of it. */
 function opReveal(o) {
@@ -244,7 +113,7 @@ function opReveal(o) {
  * polygons in wall-local (x, z), x measured from the wall start. Used by the 3D wall.
  */
 export function openingFills(o, t) {
-  if (o.type === 'window') {
+  if (o.type === 'window' && !isShaped(o)) {
     // balcony block: the wall under the window part stays
     const R = winOpRects(o, -o.w / 2, o.w / 2);
     if (R.length < 2) return [];
@@ -259,7 +128,7 @@ export function openingFills(o, t) {
       ]
     ];
   }
-  if (o.type !== 'opening' || isRectOutline(o)) return [];
+  if (!isShaped(o)) return [];
   const { upper, lower, s, top } = opChains(o);
   const X0 = -o.w / 2,
     X1 = o.w / 2;
@@ -271,6 +140,56 @@ export function openingFills(o, t) {
     if (Math.abs(polyArea(lo.map(([x, z]) => P(x, z)))) > 50) out.push(lo);
   }
   return out.map(poly => poly.map(([x, z]) => [x + t, z]));
+}
+/**
+ * The corners of the bounding box of a shaped opening that are wall again, in pieces that a clip by a rectangle never tears apart: over the arch — the
+ * left and the right half, under the rounded lower corners — the same. Used by everything that covers the wall: finish, tiles, plasterboard, layers.
+ * @param {object} o opening or window
+ * @param {number} t centre of the opening along the wall
+ * @returns {number[][][]} polygons in wall-local (x, z); [] — a rectangular opening
+ */
+function openingCorners(o, t) {
+  if (!isShaped(o)) return [];
+  const { upper, lower, s, top } = opChains(o);
+  const X = o.w / 2,
+    out = [];
+  const halves = (ch, zf, hi) => {
+    let m = 0;
+    ch.forEach((p, i) => {
+      if (hi ? p[1] > ch[m][1] : p[1] < ch[m][1]) m = i;
+    });
+    for (const part of [ch.slice(0, m + 1), ch.slice(m)]) {
+      if (part.length < 2) continue;
+      const a = part[0],
+        b = part[part.length - 1];
+      const q = [...part.map(p => p.slice()), [b[0], zf], [a[0], zf]];
+      if (areaXZ(q) > 50) out.push(q);
+    }
+  };
+  halves(upper, top, true);
+  if (s > 0) halves(lower, s, false);
+  // a side that leans in (a trapezoid, a free outline) leaves a strip beside it: the whole filling is taken as it is
+  if (Math.abs(upper[0][0] - X) > 0.5 || Math.abs(upper[upper.length - 1][0] + X) > 0.5) return openingFills(o, t);
+  return out.map(poly => poly.map(([x, z]) => [x + t, z]));
+}
+/**
+ * The corners over the arches of the openings of a wall inside the given rectangles.
+ * @param {object[]} ops openings of wallInfo(w): { o, s0, s1 }
+ * @param {{x0:number,x1:number,z0:number,z1:number}[]} rects cells (sheets, panels, the zone itself)
+ * @returns {{poly:number[][], r:object, o:object}[]} pieces: the polygon (x, z), its cell and its opening
+ */
+export function cornerPieces(ops, rects) {
+  const out = [];
+  for (const { o, s0, s1 } of ops)
+    for (const c of openingCorners(o, (s0 + s1) / 2)) {
+      const B = boxXZ(c);
+      for (const r of rects) {
+        if (r.x1 <= B.x0 || r.x0 >= B.x1 || r.z1 <= B.z0 || r.z0 >= B.z1) continue;
+        const poly = clipBox(c, r);
+        if (poly.length) out.push({ poly, r, o });
+      }
+    }
+  return out;
 }
 /** Upper chain (right → left) and lower chain (left → right) of the outline, centred local x, z from the floor. */
 function opChains(o) {
@@ -304,7 +223,7 @@ function opChains(o) {
  *  - L: total length of the bent ПН, mm.
  */
 export function opFrame(o, step = 200) {
-  if (o.type !== 'opening' || isRectOutline(o)) return null;
+  if (!isShaped(o)) return null;
   const { upper, lower, s, top } = opChains(o);
   const runsOf = (ch, zFlat) => {
     const runs = [];
@@ -356,14 +275,16 @@ export function prismXZ(mb, poly, y0, y1, colFace0, colFace1, colSide) {
   if (poly.length < 3) return;
   for (const t of triPolyXY(poly)) {
     const [a, b, c] = t.map(i => poly[i]);
-    mb.tri3(colFace0, [a[0], y0, a[1]], [c[0], y0, c[1]], [b[0], y0, b[1]]);
-    mb.tri3(colFace1, [a[0], y1, a[1]], [b[0], y1, b[1]], [c[0], y1, c[1]]);
+    mb.tri3(colFace0, [a[0], y0, a[1]], [b[0], y0, b[1]], [c[0], y0, c[1]]);
+    mb.tri3(colFace1, [a[0], y1, a[1]], [c[0], y1, c[1]], [b[0], y1, b[1]]);
   }
-  for (let i = 0; i < poly.length; i++) {
-    const a = poly[i],
-      b = poly[(i + 1) % poly.length];
-    mb.tri3(colSide, [a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]]);
-    mb.tri3(colSide, [a[0], y0, a[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]);
+  // the sides look out of the outline whichever way it goes
+  const ring = polyArea(poly.map(([x, z]) => P(x, z))) < 0 ? poly.slice().reverse() : poly;
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i],
+      b = ring[(i + 1) % ring.length];
+    mb.tri3(colSide, [a[0], y0, a[1]], [b[0], y1, b[1]], [b[0], y0, b[1]]);
+    mb.tri3(colSide, [a[0], y0, a[1]], [a[0], y1, a[1]], [b[0], y1, b[1]]);
   }
 }
 
@@ -527,7 +448,9 @@ XT.opening = {
       ['Высота (до верха), мм', 'h', 'n'],
       ['Низ от пола, мм', 'sill', 'n']
     ];
-    if (['segment', 'ellipse', 'gothic'].includes(e.shape)) rows.push(['Стрела арки, мм', 'rise', 'n']);
+    if (hasRise(e)) rows.push(['Стрела арки, мм', 'rise', 'n']);
+    const AR = archOf(e);
+    if (AR) rows.push(['Высота до пяты', `${fmt(Math.round(AR.straight))} мм, ${AR.rTxt}`, 'r']);
     if (e.shape === 'slope') rows.push(['Высота слева, мм', 'hL', 'n'], ['Высота справа, мм', 'hR', 'n']);
     if (e.shape === 'trap') rows.push(['Ширина вверху, мм', 'wt', 'n']);
     if (e.shape === 'poly') rows.push(['Контур x,z; x,z … (мм)', 'poly', 't']);
@@ -559,6 +482,12 @@ XT.opening = {
   },
   onSet(e, p) {
     if (p === 'shape' && e.shape === 'arch') e.h = Math.max(e.h, e.w / 2 + 200);
+    if (isArched(e) && ['shape', 'w', 'h', 'rise'].includes(p)) {
+      const q = archHold(e);
+      e.h = q.h;
+      if (hasRise(e)) e.rise = q.rise;
+      if (q.notes.length) log(q.notes.join('; '), true);
+    }
     if (p === 'shape' && e.shape === 'slope') e.h = Math.max(+e.hL || 0, +e.hR || 0) || e.h;
     if (p === 'hL' || p === 'hR') e.h = Math.max(+e.hL || 0, +e.hR || 0);
   },

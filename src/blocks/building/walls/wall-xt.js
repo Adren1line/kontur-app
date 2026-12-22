@@ -17,7 +17,8 @@ import { withZones } from '../../finishes/index.js';
 import { hexOk, log } from '../../uikit/index.js';
 import { pathPoly, seg } from '../../view2d/index.js';
 import { boxesGroup } from '../../view3d/index.js';
-import { opOutline, openingFills, prismXZ } from '../openings/openings.js';
+import { isArched, opOutline } from '../openings/opening-outline.js';
+import { openingFills, prismXZ } from '../openings/openings.js';
 import { wallCapSig, wallCapSplit, wallSetH } from '../slabs/wall-cap.js';
 import { stairClampXF, stairSig, stairSplit } from '../stairs/stairs.js';
 import { STOCK_MAX, profMass } from './profile-stock.js';
@@ -164,7 +165,7 @@ XT.wall = {
         x.s1,
         x.o.h,
         x.o.sill,
-        x.o.type === 'opening' ? opOutline(x.o, 6) : 0,
+        x.o.type === 'opening' || isArched(x.o) ? opOutline(x.o, 6) : 0,
         x.o.cfg && x.o.cfg.door && x.o.cfg.door.on ? [x.o.cfg.door.side, x.o.cfg.door.w, x.o.cfg.door.ws, x.o.flip] : 0
       ]),
       wi.fills || 0

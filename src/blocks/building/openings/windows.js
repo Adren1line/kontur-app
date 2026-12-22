@@ -7,6 +7,8 @@ import { migrate } from '../../../app/migrate.js';
 import { S } from '../../../core/document.js';
 import { P, add, dot, mul } from '../../../core/geom.js';
 import { opInfo } from '../walls/walls.js';
+import { muntDefaults, muntLayout } from './glazing-bars.js';
+import { archOf, boxXZ, clipBox, insetXZ, isRectOutline, opOutline, rectXZ, sideXZ } from './opening-outline.js';
 
 /* window configurator */
 export const WSYS = [
@@ -110,6 +112,46 @@ export function winDoorToggle(e, on) {
     D.on = false;
   }
 }
+/** The smallest height of the arched light over the transom of a window with sashes, mm (a design default: the transom goes under the springing line). */
+const ARCH_LIGHT_MIN = 300;
+/** The ways to divide an arched window. */
+export const WIN_ARCH_T = {
+  tr: 'Импост на пяте, сверху глухая арочная фрамуга',
+  whole: 'Целиком: поля и створки по контуру арки'
+};
+/** True when an arched window is divided by a transom at the springing line: chosen, or by default for a window with sashes. */
+export function winArchTr(c) {
+  const t = c.arch && c.arch.t;
+  return t === 'tr' || (t !== 'whole' && c.cols.some(k => k.t !== 'fixed'));
+}
+/**
+ * How far the axis of the transom is under the springing line, mm: typed, or enough for an arched light of ARCH_LIGHT_MIN; under a segmental arch the
+ * whole transom goes below the inner corner of the frame.
+ */
+function winArchDn(c, A, zs, inn, mw) {
+  if (c.arch && c.arch.dn != null) return Math.max(0, +c.arch.dn || 0);
+  const drop = zs - sideXZ(inn, true).z1;
+  return Math.max(0, Math.ceil(ARCH_LIGHT_MIN - A.rise), drop > 5 ? Math.ceil(drop + mw / 2) : 0);
+}
+/**
+ * The arched top in the model of a window (s along the wall from the start of the opening, z from the floor): the outline of the opening, of the frame
+ * outside and inside, the springing line and the axis of the transom (null — the fields go up to the arch).
+ */
+function winArchModel(e, c, g, fw, mw) {
+  if (isRectOutline(e)) return null;
+  const A = archOf(e);
+  const hole = opOutline(e).map(([x, z]) => [x + e.w / 2, z]);
+  const out = insetXZ(hole, g),
+    inn = insetXZ(hole, g + fw);
+  if (!out.length || !inn.length) return null;
+  const zs = (+e.sill || 0) + A.straight;
+  const want = winArchTr(c);
+  let trZ = want ? zs - winArchDn(c, A, zs, inn, mw) : null,
+    low = false;
+  // no height for the sashes under the transom: the fields go up to the arch
+  if (want && trZ - mw / 2 - ((+e.sill || 0) + g + fw) < 200) ((trZ = null), (low = true));
+  return { ...A, hole, out, inn, zs, trZ, low, cx: e.w / 2 };
+}
 /** Rectangles of the opening in wall-local x, z (two for a balcony block: the door part and the window part). */
 export function winOpRects(o, s0, s1) {
   const z0 = +o.sill || 0,
@@ -170,24 +212,37 @@ export function winModel(e) {
     x1 = wx1 < W ? wx1 : W - g,
     z0 = e.sill + ws + g,
     z1 = e.sill + H - g;
-  const tr = c.transom > 0 ? Math.min(c.transom, (z1 - z0) * 0.6) : 0;
+  const A = D ? null : winArchModel(e, c, g, fw, mw);
+  const tr = A ? 0 : c.transom > 0 ? Math.min(c.transom, (z1 - z0) * 0.6) : 0;
   const ix0 = x0 + fw,
     ix1 = x1 - fw,
     iz0 = z0 + fw,
     iz1 = z1 - fw;
-  const mainTop = tr ? iz1 - tr - mw / 2 : iz1;
+  const mainTop = A && A.trZ != null ? A.trZ - mw / 2 : tr ? iz1 - tr - mw / 2 : iz1;
   const sum = c.cols.reduce((a, k) => a + (+k.r || 1), 0) || 1;
   const avail = ix1 - ix0 - mw * (c.cols.length - 1);
-  const secs = [];
+  const secs = [],
+    mulls = [];
   let x = ix0;
   c.cols.forEach((k, i) => {
     const cw = (avail * (+k.r || 1)) / sum;
     secs.push({ x0: x, x1: x + cw, z0: iz0, z1: mainTop, t: k.t, hg: k.hg, net: k.net, i });
+    if (i < c.cols.length - 1) mulls.push([x + cw, x + cw + mw]);
     x += cw + mw;
   });
-  const mulls = secs.slice(0, -1).map(s => [s.x1, s.x1 + mw]);
+  if (A) {
+    // the fields of an arched window: over the transom one light by the arch; without it every column is cut by the arch
+    if (A.trZ != null) {
+      const poly = clipBox(A.inn, { z0: A.trZ + mw / 2 });
+      if (poly.length) secs.push({ ...boxXZ(poly), poly, t: 'fixed', hg: 'B', net: false, i: -1 });
+    } else
+      for (const s of secs) {
+        const poly = clipBox(A.inn, { x0: s.x0, x1: s.x1 });
+        if (poly.length) Object.assign(s, boxXZ(poly), { poly });
+      }
+  }
   if (tr) secs.push({ x0: ix0, x1: ix1, z0: mainTop + mw, z1: iz1, t: c.transomT, hg: 'B', net: false, i: -1 });
-  const frames = [{ x0, x1, z0, z1, part: 'win' }];
+  const frames = [{ x0, x1, z0, z1, part: 'win', ...(A ? { poly: A.out } : {}) }];
   if (door) {
     // door leaf: frame on three sides, a low threshold below
     door.sec = {
@@ -236,10 +291,65 @@ export function winModel(e) {
     gl: wglass(c),
     frames,
     door,
+    arch: A,
     ws,
     wx0,
     wx1
   };
+}
+/**
+ * The visible glass of a field: inside the frame of a fixed one, inside the sash of an opening one.
+ * @returns {{x0:number,x1:number,z0:number,z1:number,poly:(number[][]|undefined),sash:(object|null)}} poly — an arched glass; sash — the outer sizes
+ *   of the sash and the width of its profile
+ */
+export function winGlassOf(s) {
+  if (s.t === 'fixed') return { x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1, poly: s.poly, sash: null };
+  const o = 8,
+    sw = s.door ? 95 : 70;
+  const sash = { x0: s.x0 - o, x1: s.x1 + o, z0: s.z0 - o, z1: s.z1 + o, sw, poly: s.poly && insetXZ(s.poly, -o) };
+  const poly = sash.poly && insetXZ(sash.poly, sw);
+  if (poly && poly.length) return { ...boxXZ(poly), poly, sash };
+  return { x0: sash.x0 + sw, x1: sash.x1 - sw, z0: sash.z0 + sw, z1: sash.z1 - sw, sash };
+}
+/** The glazing bars of a field of a window (glazing-bars.js muntLayout); [] — none. */
+export function winBars(M, s) {
+  const m = M.c.munt;
+  if (!m || !m.on) return [];
+  const g = winGlassOf(s);
+  const z0 = s.door && s.panel === 'half' ? g.z0 + Math.min(700, (g.z1 - g.z0) * 0.38) + 30 : g.z0;
+  const poly = g.poly || rectXZ(g.x0, g.x1, z0, g.z1);
+  return muntLayout(poly, { ...muntDefaults(), ...m }, M.arch);
+}
+/**
+ * Checks of an arched window: height for the sashes under the transom, the straight side of an arched sash for its hinges.
+ * @returns {[string,string][]} [level, text]
+ */
+export function winArchChecks(e) {
+  const M = winModel(e),
+    out = [];
+  if (!M || !M.arch) return out;
+  if (M.arch.low)
+    out.push([
+      'warn',
+      'Под импостом на пяте не остаётся высоты для створок: увеличьте высоту окна или выберите деление «Целиком».'
+    ]);
+  for (const s of M.secs) {
+    if (!s.poly || s.t === 'fixed' || s.t === 'tilt') continue;
+    const b = sideXZ(s.poly, hingeAtHigh(M, s)),
+      L = Math.round(b.z1 - b.z0);
+    // the covers of the lower hinge and of the upper one with their gaps (window-parts.js winHinges)
+    if (L < 150)
+      out.push([
+        'bad',
+        `Створка ${s.i + 1}: прямая часть со стороны петель ${L} мм — петли не помещаются. Поставьте импост на пяте арки.`
+      ]);
+    else
+      out.push([
+        'info',
+        `Створка ${s.i + 1} по контуру арки: возможность, радиус гиба и размеры подтвердите у производителя профиля.`
+      ]);
+  }
+  return out;
 }
 export const hingeAtHigh = (M, s) => (s.hg === 'L' ? M.leftAtS1 : !M.leftAtS1);
 

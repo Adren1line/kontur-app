@@ -20,7 +20,8 @@ import { log } from '../../uikit/index.js';
 import { pathPoly } from '../../view2d/index.js';
 import { meshGroup } from '../../view3d/index.js';
 import { BRK, frameMaxH } from '../build-catalog.js';
-import { opFrame, prismXZ } from '../openings/openings.js';
+import { archOf, isArched, isRectOutline, opOutline } from '../openings/opening-outline.js';
+import { cornerPieces, opArea, opFrame, prismXZ } from '../openings/openings.js';
 import { hatchWallNiches } from '../structure/revision-hatches.js';
 import { HANGER_H, HANGER_W, hangerPut, studPut, trackPut } from './frame-parts.js';
 import { SH_W, chooseOff, gklSheetsState, pack1D, packSheets, sheetLen, studStock, surfPieces } from './gkl-sheets.js';
@@ -1308,7 +1309,9 @@ export function gklWall(w) {
           count: 0,
           area: 0
         };
-      const ops2 = [...ops, ...nicheHoles(w, nich, l.y0, l.y1)].map(o => ({ ...o, x0: o.x0 - sx0, x1: o.x1 - sx0 }));
+      // over an arch the sheet is cut from a whole piece: for the layout the opening ends at the springing line
+      const opsA = ops.map(o => (isArched(o.d) ? { ...o, z1: Math.max(o.z0 + 1, o.z1 - archOf(o.d).rise) } : o));
+      const ops2 = [...opsA, ...nicheHoles(w, nich, l.y0, l.y1)].map(o => ({ ...o, x0: o.x0 - sx0, x1: o.x1 - sx0 }));
       const base = (sd > 0 ? 0 : SH_W / 2) + (k % 2 ? SH_W / 2 : 0);
       const co = chooseOff(Wd, ops2, base);
       const pieces = surfPieces(Wd, Hh, ops2, co.off, Ls, k + (sd > 0 ? 0 : 1)).map(p => ({
@@ -1626,7 +1629,9 @@ export function gklFrame3D(w, exp = 0, cuts) {
     for (const b of G.rev.boards) {
       mb.tag(`Откос нароста · ${(SHEETS[b.sheet] || SHEETS['ГКЛ']).n}`);
       const off = b.side * exp;
-      mb.box(b.x0, b.y0 + off, b.z0, b.x1, b.y1 + off, b.z1, (SHEETS[b.sheet] || SHEETS['ГКЛ']).col);
+      const bc = (SHEETS[b.sheet] || SHEETS['ГКЛ']).col;
+      if (b.pts) prismXZ(mb, bandXZ(b.pts, b.tb), b.y0 + off, b.y1 + off, bc, bc, bc);
+      else mb.box(b.x0, b.y0 + off, b.z0, b.x1, b.y1 + off, b.z1, bc);
     }
     mb.cuts();
   }
@@ -1820,6 +1825,13 @@ export function gklFrame3D(w, exp = 0, cuts) {
           else if (q.length >= 3) prismL(mb, q, p.z0 + 2, p.z1 - 2, col, off);
           else mb.box(p.x0 + 3, ly.y0 + off, p.z0 + 3, p.x1 - 3, ly.y1 + off, p.z1 - 3, col);
         }
+        // the part of the sheet over an arch, cut along it
+        const cell = { x0: p0.x0 + 2, x1: p0.x1 - 2, z0: p0.z0 + 2, z1: p0.z1 - 2 };
+        for (const q of cornerPieces(wallInfo(w).ops, [cell])) {
+          const put = () => prismXZ(mb, q.poly, ly.y0 + off, ly.y1 + off, col, col, col);
+          if (cut) mb.solid(put);
+          else put();
+        }
       }
     }
   if (cut) mb.cuts();
@@ -1869,6 +1881,7 @@ export function gklFaceGroup(w, sides, cuts) {
           mb.box(q.x0, s0, q.z0, q.x1, s1, q.z1, col);
           any = true;
         }
+      for (const q of cornerPieces(wallInfo(w).ops, [p])) prismXZ(mb, q.poly, s0, s1, col, col, col);
       // joints: tape 100 mm wide along the left and the lower edge of the sheet (inner edges of the layout only)
       mb.tag('Серпянка и шпаклёвка на стыке');
       mb.surf(surfDesc('tape'));
@@ -2023,6 +2036,8 @@ export function drawStudsPlan(w, revealsOnly) {
   ctx.restore();
 }
 
+/** What opInfo tells of an arched window or opening: `outline` — [[x from the centre, z from the floor], …], counter-clockwise; `area` — of the hole, mm². */
+const shapeInfo = o => (isArched(o) && !isRectOutline(o) ? { outline: opOutline(o), area: opArea(o) * 1e6 } : null);
 export function opInfo(o) {
   const w = byId(o.host);
   if (!w || w.type !== 'wall') return null;
@@ -2058,7 +2073,8 @@ export function opInfo(o) {
       s0: q0,
       s1: q1,
       h: hv,
-      rect: [fp(x0, TW.yA(x0)), fp(x1, TW.yA(x1)), fp(x1, TW.yB(x1)), fp(x0, TW.yB(x0))]
+      rect: [fp(x0, TW.yA(x0)), fp(x1, TW.yA(x1)), fp(x1, TW.yB(x1)), fp(x0, TW.yB(x0))],
+      ...shapeInfo(o)
     };
   }
   const s0 = add(w.a, mul(wi.u, t - o.w / 2)),
@@ -2072,7 +2088,8 @@ export function opInfo(o) {
     s0,
     s1,
     h,
-    rect: [add(s0, mul(n, h)), add(s1, mul(n, h)), sub(s1, mul(n, h)), sub(s0, mul(n, h))]
+    rect: [add(s0, mul(n, h)), add(s1, mul(n, h)), sub(s1, mul(n, h)), sub(s0, mul(n, h))],
+    ...shapeInfo(o)
   };
 }
 

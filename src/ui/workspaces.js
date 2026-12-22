@@ -39,7 +39,7 @@ export const WSDEF = [
     n: 'Архитектура',
     ab: 'Арх.',
     g: [
-      ['Стены и проёмы', ['wall', 'joinwalls', 'portal', 'door', 'window', 'vitrage', 'gpart']],
+      ['Стены и проёмы', ['wall', 'joinwalls', 'portal', 'door', 'window', 'winarch', 'vitrage', 'vitrarch', 'gpart']],
       ['Этажи и плиты', ['level', 'slab', 'ceilslab', 'shole', 'roof']],
       ['Лестницы', ['stair', 'rail']]
     ]
@@ -185,6 +185,8 @@ export const TLBL = {
   door: 'Дверь',
   window: 'Окно',
   vitrage: 'Витраж',
+  winarch: 'Окно арочное',
+  vitrarch: 'Витраж арочный',
   gpart: 'Стекло',
   level: 'Этажи',
   slab: 'Перекрытие',

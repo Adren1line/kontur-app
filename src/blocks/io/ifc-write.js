@@ -461,6 +461,26 @@ function* ifcGen(o = {}) {
     F.forEach((f, i) => f.forEach((k, j) => pos.set(v[k], i * 9 + j * 3)));
     return pos;
   };
+  // the void of an arched opening: its outline (convex, counter-clockwise in x — along the wall, z — up) through the wall
+  const archTris = (I, zw, outl) => {
+    const ext = I.w.th / 2 + 20,
+      v = [];
+    const at = ([x, z], s) => {
+      const p = add(add(I.c, mul(I.wi.u, x)), mul(I.wi.n, s * ext));
+      return [p.x, p.y, zw + z];
+    };
+    const n = outl.length;
+    for (let i = 1; i + 1 < n; i++) {
+      v.push(at(outl[0], -1), at(outl[i], -1), at(outl[i + 1], -1));
+      v.push(at(outl[0], 1), at(outl[i + 1], 1), at(outl[i], 1));
+    }
+    for (let i = 0; i < n; i++) {
+      const a = outl[i],
+        b = outl[(i + 1) % n];
+      v.push(at(a, -1), at(b, 1), at(b, -1), at(a, -1), at(a, 1), at(b, 1));
+    }
+    return new Float32Array(v.flat());
+  };
   const LVs = LV()
     .list.slice()
     .sort((a, b) => (a.z || 0) - (b.z || 0));
@@ -629,7 +649,7 @@ function* ifcGen(o = {}) {
           el
         );
         let open = 0;
-        for (const h of hosted(e.id)) open += (+h.w || 0) * (+h.h || 0);
+        for (const h of hosted(e.id)) open += opInfo(h)?.area || (+h.w || 0) * (+h.h || 0);
         qto(
           key,
           'Qto_WallBaseQuantities',
@@ -702,7 +722,13 @@ function* ifcGen(o = {}) {
         const q = [add(I.rect[0], ext), add(I.rect[1], ext), sub(I.rect[2], ext), sub(I.rect[3], ext)];
         const z0 = (I.w.z || 0) + (+e.sill || 0),
           z1 = z0 + (+e.h || 0); // the niche the wall model cuts
-        const rep = bodyRep([{ pos: boxTris(q, z0, z1), color: [1, 1, 1], op: 1 }]);
+        const rep = bodyRep([
+          {
+            pos: I.outline ? archTris(I, z0 - (+e.sill || 0), I.outline) : boxTris(q, z0, z1),
+            color: [1, 1, 1],
+            op: 1
+          }
+        ]);
         if (!rep) continue;
         const key = lv.id + '|' + e.id + '|op';
         const op = put(

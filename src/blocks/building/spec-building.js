@@ -16,8 +16,10 @@ import { aluSpec } from './openings/curtain-walls.js';
 import { SEAL_T, sealCalc } from './openings/door-drawings.js';
 import { CLOSER_T, HANDLE_SER } from './openings/door-hw.js';
 import { DCOL, GLASS_T, HANDLE_T, HINGE_T, LOCK_T, STOP_T, doorModel, leafSize } from './openings/doors.js';
+import { MUNT_KIND, muntDefaults, muntLen } from './openings/glazing-bars.js';
+import { archLenOf, areaXZ, winTopTxt } from './openings/opening-outline.js';
 import { opArea } from './openings/openings.js';
-import { SASH_T, SILL_M, SLOPE_T, winModel } from './openings/windows.js';
+import { SASH_T, SILL_M, SLOPE_T, winBars, winGlassOf, winModel } from './openings/windows.js';
 import { SND_PLATE } from './sound-systems.js';
 import { getProf } from './walls/profiles.js';
 import { arcOf } from './walls/wall-arc.js';
@@ -313,9 +315,16 @@ function collectBuilding(ctx) {
       const opn = c.cols.filter(k => k.t !== 'fixed').length;
       put(
         opens,
-        'w' + c.sys + c.glass + e.w + 'x' + e.h + JSON.stringify(c.cols.map(k => k.t)),
+        'w' +
+          c.sys +
+          c.glass +
+          e.w +
+          'x' +
+          e.h +
+          JSON.stringify(c.cols.map(k => k.t)) +
+          (M.arch ? e.shape + M.arch.rise + (M.arch.trZ != null) : ''),
         {
-          name: `${M.door ? 'Оконная часть балконного блока' : 'Окно'} ${M.sy.n} ${fmt(M.x1 - M.x0)}×${fmt(M.z1 - M.z0)}, ${c.glass}, ${c.cols.map(k => SASH_T[k.t].toLowerCase()).join(' + ')}${c.transom ? ' + фрамуга' : ''}`,
+          name: `${M.door ? 'Оконная часть балконного блока' : M.arch ? 'Окно арочное' : 'Окно'} ${M.sy.n} ${fmt(M.x1 - M.x0)}×${fmt(M.z1 - M.z0)}, ${M.arch ? winTopTxt(e) + ', ' : ''}${c.glass}, ${c.cols.map(k => SASH_T[k.t].toLowerCase()).join(' + ')}${M.arch ? (M.arch.trZ != null ? ' + глухая арочная фрамуга' : '') : c.transom ? ' + фрамуга' : ''}`,
           u: 'шт'
         },
         r => {
@@ -343,6 +352,13 @@ function collectBuilding(ctx) {
             r.ids.push(id);
           }
         );
+      winShapeSpec(M, (k, name, q, u) => {
+        if (q > 0)
+          put(wkit, k, { name, u }, r => {
+            r.q = Math.round((r.q + q) * 100) / 100;
+            r.ids.push(id);
+          });
+      });
       const nets = c.cols.filter(k => k.t !== 'fixed' && k.net).length;
       if (nets)
         put(wkit, 'net', { name: 'Москитная сетка', u: 'шт' }, r => {
@@ -351,7 +367,7 @@ function collectBuilding(ctx) {
         });
       if (c.slopes !== 'none')
         put(wkit, 'sl' + c.slopes, { name: `Откосы: ${SLOPE_T[c.slopes].toLowerCase()}`, u: 'м²' }, r => {
-          r.q += ((2 * e.h + e.w) * -M.dIn) / 1e6;
+          r.q += ((M.arch ? 2 * M.arch.straight + M.arch.len : 2 * e.h + e.w) * -M.dIn) / 1e6;
           r.ids.push(id);
         });
       if (opn)
@@ -362,6 +378,55 @@ function collectBuilding(ctx) {
     }
   }
   return { dkit, wkit, walls, opens, kn, mas };
+}
+
+/**
+ * The rows of a window that a straight one without glazing bars does not have: the bent profile and bead, the units made by a template and the glazing
+ * area of an arched window, the glazing bars.
+ * @param {object} M winModel
+ * @param {(k:string,name:string,q:number,u:string)=>void} row adds to a row of the window kit
+ */
+function winShapeSpec(M, row) {
+  const A = M.arch,
+    c = M.c,
+    m = c.munt && c.munt.on ? { ...muntDefaults(), ...c.munt } : null;
+  if (m)
+    row(
+      'munt' + m.kind + m.w,
+      `Раскладка ${m.w} мм, ${MUNT_KIND[m.kind].toLowerCase()}`,
+      M.secs.reduce((a, s) => a + muntLen(winBars(M, s)), 0),
+      'м'
+    );
+  if (!A) return;
+  row(
+    'bow' + c.sys + A.rTxt,
+    `Профиль рамы ${M.sy.n} гнутый по арке ${A.rTxt}, по наружной кромке`,
+    archLenOf(A.out, A.zs) / 1000,
+    'м'
+  );
+  let bead = 0,
+    area = 0;
+  for (const s of M.secs) {
+    const g = winGlassOf(s);
+    area += (g.poly ? areaXZ(g.poly) : (g.x1 - g.x0) * (g.z1 - g.z0)) / 1e6;
+    if (!g.poly) continue;
+    bead += archLenOf(g.poly, A.zs) / 1000;
+    if (g.sash)
+      row(
+        'bsash' + c.sys + A.rTxt,
+        `Створка ${M.sy.n} по контуру арки ${A.rTxt}: гнутый профиль`,
+        archLenOf(g.sash.poly, A.zs) / 1000,
+        'м'
+      );
+    row(
+      'gshape' + c.glass + Math.round(g.x1 - g.x0) + 'x' + Math.round(g.z1 - g.z0),
+      `Стеклопакет ${c.glass} по шаблону (под арку), в свету ${Math.round(g.x1 - g.x0)}×${Math.round(g.z1 - g.z0)} мм`,
+      1,
+      'шт'
+    );
+  }
+  row('bead' + A.rTxt, `Штапик гнутый по арке ${A.rTxt}`, bead, 'м');
+  row('garea' + c.glass, `Остекление арочных окон ${c.glass}, площадь стекла в свету`, area, 'м²');
 }
 
 specSection('constructions', {

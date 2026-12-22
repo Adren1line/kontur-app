@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (1310 строк)
+### src/app/boot.js (1312 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 539 | — |  |
-| `uiHooks.redraw` | 1129 | — |  |
+| `xBoot` | 540 | — |  |
+| `uiHooks.redraw` | 1131 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -351,32 +351,32 @@ Engineering dialog (groups, panel, collector)
 | `defineTools: coll` | 415 | — |  |
 | `initMepDialog` | 428 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
 
-### src/ui/object-dialog.js (591 строк)
+### src/ui/object-dialog.js (604 строк)
 
 Object settings dialog: form + 3D / exploded preview
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `OD` | 44 | в |  |
-| `odSupports` | 55 | в |  |
-| `odViews` | 58 | — |  |
-| `odWindow` | 87 | — | The object settings window on the common frame (openWindow), built on the first opening: sections list on the left, the form in the middle,… |
-| `openObj` | 123 | э | Opens the object settings window for element e (electrical 1, hvac 1) |
-| `odInit` | 132 | — |  |
-| `odAxisDefault` | 179 | — |  |
-| `odBuildObj` | 197 | — |  |
-| `odExplode` | 224 | — |  |
-| `odRefresh` | 272 | в |  |
-| `odFit` | 322 | — |  |
-| `odRender` | 342 | — |  |
-| `odFormHtml` | 357 | — |  |
-| `odBindForm` | 398 | — |  |
-| `odBarHtml` | 415 | — |  |
-| `odBindBar` | 431 | — |  |
-| `od2d` | 460 | — |  |
-| `bindXA` | 551 | в |  |
-| `labelsApart` | 574 | э | Labels of the parts over a 3D view, moved apart: a label that would cover another drops a row lower (approximate box: 6.5 px a letter at 11… (views 1) |
-| `odAxis` | 589 | э | Axis along which the parts of an element are exploded in the object dialog (views 1) |
+| `OD` | 46 | в |  |
+| `odSupports` | 57 | в |  |
+| `odViews` | 60 | — |  |
+| `odWindow` | 89 | — | The object settings window on the common frame (openWindow), built on the first opening: sections list on the left, the form in the middle,… |
+| `openObj` | 125 | э | Opens the object settings window for element e (electrical 1, hvac 1) |
+| `odInit` | 134 | — |  |
+| `odAxisDefault` | 181 | — |  |
+| `odBuildObj` | 199 | — |  |
+| `odExplode` | 226 | — |  |
+| `odRefresh` | 274 | в |  |
+| `odFit` | 324 | — |  |
+| `odRender` | 344 | — |  |
+| `odFormHtml` | 359 | — |  |
+| `odBindForm` | 400 | — |  |
+| `odBarHtml` | 417 | — |  |
+| `odBindBar` | 433 | — |  |
+| `od2d` | 462 | — |  |
+| `bindXA` | 564 | в |  |
+| `labelsApart` | 587 | э | Labels of the parts over a 3D view, moved apart: a label that would cover another drops a row lower (approximate box: 6.5 px a letter at 11… (views 1) |
+| `odAxis` | 602 | э | Axis along which the parts of an element are exploded in the object dialog (views 1) |
 
 ### src/ui/palette.js (319 строк)
 
@@ -840,7 +840,7 @@ Wall types dialog
 | `ctConsHTML` | 807 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
 | `ctBind` | 838 | — |  |
 
-### src/ui/workspaces.js (538 строк)
+### src/ui/workspaces.js (540 строк)
 
 Workspaces (which tools are shown), tooltips, help texts, flyouts
 
@@ -851,17 +851,17 @@ Workspaces (which tools are shown), tooltips, help texts, flyouts
 | `WS` | 139 | в | Workspaces with the flat tool list (`\|` between groups) kept for older callers |
 | `DRAW_ROW` | 148 | в | The always-visible row of the status bar (drawing and editing tools): groups `[caption, tools]` |
 | `TLBL` | 160 | в | Short names of the toolbar buttons (shown next to the icons) |
-| `HELP` | 319 | в |  |
-| `CMDHELP` | 333 | э | (commands 1) |
-| `curWS` | 414 | э | (views 1) |
-| `setWS` | 420 | э | (electrical 1, hvac 1, views 1) |
-| `wsApply` | 435 | — | The plan shows the engineering section of the workspace: hidden elements leave the selection, the plan redraws |
-| `uiHooks.entAdded` | 445 | — |  |
-| `initWsView` | 451 | в | «Все разделы»: every engineering section on the plan at once (slower on a full house) |
-| `toolBtn` | 466 | в |  |
-| `FLY` | 488 | э | (commands 1) |
-| `flyMenu` | 503 | — |  |
-| `defineTools: finish` | 524 | — | Отделка стен: покраска, плитка, панели — на сторону стены или зоной |
-| `defineTools: joinwalls` | 528 | — | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) |
-| `defineTools: pline` | 532 | — | Полилиния: отрезки, дуги, скругление |
-| `defineTools: arc` | 535 | — | Дуга (варианты построения) |
+| `HELP` | 321 | в |  |
+| `CMDHELP` | 335 | э | (commands 1) |
+| `curWS` | 416 | э | (views 1) |
+| `setWS` | 422 | э | (electrical 1, hvac 1, views 1) |
+| `wsApply` | 437 | — | The plan shows the engineering section of the workspace: hidden elements leave the selection, the plan redraws |
+| `uiHooks.entAdded` | 447 | — |  |
+| `initWsView` | 453 | в | «Все разделы»: every engineering section on the plan at once (slower on a full house) |
+| `toolBtn` | 468 | в |  |
+| `FLY` | 490 | э | (commands 1) |
+| `flyMenu` | 505 | — |  |
+| `defineTools: finish` | 526 | — | Отделка стен: покраска, плитка, панели — на сторону стены или зоной |
+| `defineTools: joinwalls` | 530 | — | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) |
+| `defineTools: pline` | 534 | — | Полилиния: отрезки, дуги, скругление |
+| `defineTools: arc` | 537 | — | Дуга (варианты построения) |

@@ -110,7 +110,7 @@
 | uikit | 2 | 9 / 31 | ок |
 | view2d | 2 | 7 / 19 | ок |
 | view3d | 2 | 8 / 9 | ок |
-| building | 3a | 10 / 51 | ок |
+| building | 3a | 10 / 53 | ок |
 | heating | 3b | 2 / 5 | мимо depends, между 3b |
 | plumbing | 3b | 2 / 4 | мимо depends, между 3b |
 | views | 3b | 1 / 4 | мимо depends, между 3b |
@@ -140,7 +140,7 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/hvac/ac-lines.js` | 701 | Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liquid / gas) in insulation, optionally with the inter-unit cable, any vertex can… |
-| `src/blocks/hvac/air-calc.js` | 1277 | Design calculations for ventilation and air conditioning (simplified engineering models): - air exchange per room by the norms (per person for living rooms, fi… |
+| `src/blocks/hvac/air-calc.js` | 1289 | Design calculations for ventilation and air conditioning (simplified engineering models): - air exchange per room by the norms (per person for living rooms, fi… |
 | `src/blocks/hvac/air-conditioners.js` | 1331 | Air conditioners: split, ducted, cassette; routes, grilles, checks |
 | `src/blocks/hvac/air-flow.js` | 249 | Aerodynamic formulas of the duct networks: section area, equivalent diameter, velocity, friction by Altshul, local loss coefficients, recommended velocities an… |
 | `src/blocks/hvac/air-panel.js` | 346 | Window «Расчёт климата»: air exchange by rooms, cooling loads and air conditioners, duct networks (flows, sections, pressure, dampers), noise, collisions, quan… |
@@ -166,7 +166,7 @@
 | `src/blocks/hvac/vent-shafts.js` | 872 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
 | `src/blocks/hvac/vent-terminals.js` | 260 | Shaped ventilation devices: round ceiling diffuser (stepped cones), ceiling and wall grilles with angled louvres, supply valve with a round grille, air handlin… |
 
-Итого: 26 модулей, 14489 строк.
+Итого: 26 модулей, 14501 строк.
 <!-- auto:end -->
 
 ## Инварианты

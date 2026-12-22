@@ -11,7 +11,7 @@ import { S } from '../../core/document.js';
 import { $ } from '../../core/env.js';
 import { add, fmtNum, mul, plural } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
-import { byId, wallInfo } from '../building/index.js';
+import { apexXZ, byId, insetXZ, isArched, isRectOutline, opOutline, sideXZ, wallInfo } from '../building/index.js';
 import { esc, log, openWindow } from '../uikit/index.js';
 import {
   ML_CE,
@@ -42,7 +42,17 @@ function mleFace(e) {
     const z0 = o.o.type === 'door' ? 0 : +o.o.sill || 0;
     const a = X(o.s0),
       b = X(o.s1);
-    return { x0: Math.min(a, b), x1: Math.max(a, b), z0, z1: z0 + (+o.o.h || 2100), door: o.o.type === 'door', o: o.o };
+    const r = {
+      x0: Math.min(a, b),
+      x1: Math.max(a, b),
+      z0,
+      z1: z0 + (+o.o.h || 2100),
+      door: o.o.type === 'door',
+      o: o.o
+    };
+    // an arched opening: its outline in the frame of the face (the arches are symmetric)
+    if (!isRectOutline(o.o) && isArched(o.o)) r.outline = opOutline(o.o).map(([x, z]) => [x + (r.x0 + r.x1) / 2, z]);
+    return r;
   });
   return { w, wi, L, H, side, X, ops };
 }
@@ -262,7 +272,8 @@ function mleGenerate(F, g, pw) {
       const x0 = o.x0 - d,
         x1 = o.x1 + d,
         z1 = o.z1 + d;
-      if (o.door || o.z0 - d < 20)
+      if (o.outline) out.push(...mleArchFrame(o, d));
+      else if (o.door || o.z0 - d < 20)
         out.push(
           { k: 'l', a: [x0, 0], b: [x0, z1] },
           { k: 'l', a: [x0, z1], b: [x1, z1] },
@@ -270,6 +281,41 @@ function mleGenerate(F, g, pw) {
         );
       else out.push({ k: 'f', x0, x1, z0: o.z0 - d, z1, c: 'miter', R: 0 });
     }
+  return out;
+}
+
+/**
+ * The molding round an arched opening at the distance d from its edge: the straight sides, the curve (one arc, two arcs of a pointed arch, a spline
+ * for the others) and the bottom, if the opening does not stand on the floor.
+ */
+function mleArchFrame(o, d) {
+  const q = insetXZ(o.outline, -d),
+    L = sideXZ(q, false),
+    R = sideXZ(q, true),
+    top = apexXZ(q);
+  const zb = o.z0 - d < 20 ? 0 : o.z0 - d;
+  const out = [
+    { k: 'l', a: [L.x, zb], b: [L.x, L.z1] },
+    { k: 'l', a: [R.x, L.z1], b: [R.x, zb] }
+  ];
+  const s = o.o.shape;
+  if (s === 'arch' || s === 'segment') out.push({ k: 'a', a: [L.x, L.z1], m: top, b: [R.x, R.z1] });
+  else {
+    // the curve from left to right
+    const pts = q.filter(p => p[1] > L.z1 + 0.5).sort((a, b) => a[0] - b[0]);
+    const half = pts.filter(p => p[0] < top[0] - 1);
+    if (s === 'gothic' && half.length) {
+      const m = half[half.length >> 1];
+      out.push({ k: 'a', a: [L.x, L.z1], m, b: top }, { k: 'a', a: top, m: [2 * top[0] - m[0], m[1]], b: [R.x, R.z1] });
+    } else {
+      const st = Math.max(1, Math.floor(pts.length / 10));
+      out.push({
+        k: 's',
+        pts: [[L.x, L.z1], ...pts.filter((p, i) => i % st === st - 1 && i < pts.length - 1), [R.x, R.z1]]
+      });
+    }
+  }
+  if (zb > 0) out.push({ k: 'l', a: [L.x, zb], b: [R.x, zb] });
   return out;
 }
 
@@ -631,7 +677,7 @@ function mleRender() {
     s += `<path d="${g}" class="mle-grid"/>`;
   }
   for (const o of F.ops)
-    s += `<rect x="${sx(o.x0)}" y="${sy(o.z1)}" width="${(o.x1 - o.x0) * k}" height="${(o.z1 - o.z0) * k}" class="mle-op"/><text x="${sx((o.x0 + o.x1) / 2)}" y="${sy((o.z0 + o.z1) / 2)}" class="mle-opt">${o.door ? 'дверь' : 'окно'} ${Math.round(o.x1 - o.x0)}×${Math.round(o.z1 - o.z0)}</text>`;
+    s += `${o.outline ? `<polygon points="${o.outline.map(([x, z]) => sx(x).toFixed(1) + ',' + sy(z).toFixed(1)).join(' ')}" class="mle-op"/>` : `<rect x="${sx(o.x0)}" y="${sy(o.z1)}" width="${(o.x1 - o.x0) * k}" height="${(o.z1 - o.z0) * k}" class="mle-op"/>`}<text x="${sx((o.x0 + o.x1) / 2)}" y="${sy((o.z0 + o.z1) / 2)}" class="mle-opt">${o.door ? 'дверь' : 'окно'} ${Math.round(o.x1 - o.x0)}×${Math.round(o.z1 - o.z0)}</text>`;
   const pwk = Math.max(2, MLE.pw * k);
   MLE.items.forEach((it, i) => {
     const on = i === MLE.sel;

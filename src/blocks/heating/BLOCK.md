@@ -60,7 +60,7 @@
 | uikit | 2 | 1 / 5 | ок |
 | view2d | 2 | 1 / 4 | ок |
 | view3d | 2 | 1 / 1 | ок |
-| building | 3a | 1 / 13 | ок |
+| building | 3a | 1 / 14 | ок |
 | drafting | 3a | 1 / 1 | мимо depends |
 | finishes | 3b | 1 / 2 | мимо depends, между 3b |
 
@@ -87,11 +87,11 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/heating/conv-model.js` | 112 | The in-floor convector from the models of the library (Aquilo FMK, `heating/conv`, tools/gen-aquilo-fmk.js): the model of the nearest size is stretched to the… |
-| `src/blocks/heating/heating.js` | 1543 | Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / cast iron, tubular, vertical design, in-floor convectors with or without fan, l… |
+| `src/blocks/heating/heating.js` | 1544 | Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / cast iron, tubular, vertical design, in-floor convectors with or without fan, l… |
 | `src/blocks/heating/rad-hookup.js` | 286 | Hook-up fittings of a radiator from the models of TECE (section «heating», type «radconn» of the model library): the schemes of the connection (side valves, bo… |
 | `src/blocks/heating/ved-heating.js` | 78 | Sources of ведомостей «Отопление»: радиаторы и конвекторы (тип, размер, мощность, помещение) и тёплый пол (registry blocks/spec/ved-model) |
 
-Итого: 4 модулей, 2019 строк.
+Итого: 4 модулей, 2020 строк.
 <!-- auto:end -->
 
 ## Инварианты

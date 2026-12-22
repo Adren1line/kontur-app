@@ -12,7 +12,21 @@ import { query } from '../../core/query.js';
 import { FIN_MODES, surfDesc, surfFin } from '../../core/surface.js';
 import { XT } from '../../core/xt.js';
 import { refreshPrompt } from '../../ui/command-line.js';
-import { FIN, RAL, computeType, rectSub, typeOf, wallInfo, wallPassCuts, winOpRects } from '../building/index.js';
+import {
+  FIN,
+  RAL,
+  archOf,
+  areaXZ,
+  computeType,
+  cornerPieces,
+  isRectOutline,
+  prismXZ,
+  rectSub,
+  typeOf,
+  wallInfo,
+  wallPassCuts,
+  winOpRects
+} from '../building/index.js';
 import { commandsState, endCmd } from '../commands/index.js';
 import { finTh } from '../plumbing/index.js';
 import { esc, hexOk, log, openWindow } from '../uikit/index.js';
@@ -156,8 +170,38 @@ export function zoneCalc(w, z) {
 }
 export function zoneOpsRects(w) {
   const wi = wallInfo(w);
-  return wi.ops.flatMap(o => winOpRects(o.o, o.s0, o.s1));
+  return wi.ops.flatMap(o => {
+    const R = winOpRects(o.o, o.s0, o.s1),
+      A = isRectOutline(o.o) ? null : archOf(o.o);
+    // an arched opening: its springing line and the opening itself (the tiles over the arch are cut along it)
+    return A ? R.map(r => ({ ...r, arch: { zs: r.z1 - A.rise, op: o } })) : R;
+  });
 }
+/**
+ * The finish over the arches of the openings: the corners of their bounding boxes inside a zone, cut by its cells (panels) and by what covers the wall.
+ * @param {object} w wall
+ * @param {object} z zone
+ * @param {object[]} [cells] rectangles of the panels; without them — the whole zone
+ * @returns {number[][][]} polygons in wall-local (x, z)
+ */
+export function zoneArchPolys(w, z, cells) {
+  const ops = wallInfo(w).ops.filter(o => !isRectOutline(o.o));
+  if (!ops.length) return [];
+  const [x0, x1] = zoneX(w, z),
+    all = { x0, x1, z0: z.z0, z1: z.z1 };
+  const rs = (cells || [all])
+    .map(c => ({
+      x0: Math.max(c.x0, x0),
+      x1: Math.min(c.x1, x1),
+      z0: Math.max(c.z0, z.z0),
+      z1: Math.min(c.z1, z.z1)
+    }))
+    .filter(c => c.x1 > c.x0 && c.z1 > c.z0)
+    .flatMap(c => rectSub(c, sideObstacles(w, z.side)));
+  return cornerPieces(ops, rs).map(q => q.poly);
+}
+/** Area of the finish over the arches in a zone, mm². */
+const zoneArchArea = (w, z) => zoneArchPolys(w, z).reduce((a, q) => a + areaXZ(q), 0);
 /**
  * Elements that stand against a wall face and close part of it, by type:kind → (e) => { poly: world outline,
  * z0, z1 (absolute heights) } | null. A built-in bath registers itself (blocks/plumbing/baths): no finish behind it
@@ -322,7 +366,7 @@ export function zoneRects(w, z) {
   return rectSub({ x0, x1, z0: z.z0, z1: z.z1 }, zoneCuts(w, z.side));
 }
 function zoneArea(w, z) {
-  return zoneRects(w, z).reduce((a, r) => a + (r.x1 - r.x0) * (r.z1 - r.z0), 0) / 1e6;
+  return (zoneRects(w, z).reduce((a, r) => a + (r.x1 - r.x0) * (r.z1 - r.z0), 0) + zoneArchArea(w, z)) / 1e6;
 }
 export function zonesArea(w, side) {
   return (w.zones || []).filter(z => z.side === side).reduce((a, z) => a + zoneArea(w, z), 0);
@@ -433,7 +477,20 @@ function zonesGroup(w) {
     mb2.surf(sd);
     // the face path: curved walls, rounded corners and panel layouts are built along it, in world coordinates
     const FP = zoneFollows(w, z);
+    // over an arched opening: the same layer cut along the arch (the panels keep their joints)
+    const overArch = (a, b, c, tag, panels) => {
+      let cells = null;
+      if (panels && C.M.panel && FP) {
+        const G = panelGrid(z, FP.sa, FP.sb, w.h);
+        cells = G.cols.flatMap(([x0, x1]) => G.rows.map(([z0, z1]) => ({ x0, x1, z0, z1 })));
+      }
+      const [y0, y1] = Y(a, b);
+      const qs = zoneArchPolys(w, z, cells);
+      if (qs.length) mb.tag(tag);
+      for (const q of qs) prismXZ(mb, q, y0, y1, c, c, c);
+    };
     const slab = (a, b, c, tag, panels) => {
+      overArch(a, b, c, tag, panels);
       if (FP) {
         mb2.tag(tag);
         const seg = zoneBend(z) === 'seg';
@@ -641,7 +698,8 @@ export function zonesSpec(w, put, fins) {
       FP = zoneFollows(w, z),
       // along the face: with the rounded corners it wraps
       A = FP
-        ? zonePieces(w, z, FP, false).reduce((a, r) => a + (r.x1 - r.x0) * (r.z1 - r.z0), 0) / 1e6
+        ? (zonePieces(w, z, FP, false).reduce((a, r) => a + (r.x1 - r.x0) * (r.z1 - r.z0), 0) + zoneArchArea(w, z)) /
+          1e6
         : zoneArea(w, z);
     if (A <= 0) continue;
     const ral = z.ral ? z.ral + ' ' + ((RAL.find(r => r[0] === z.ral) || [])[1] || '') : z.col || '';

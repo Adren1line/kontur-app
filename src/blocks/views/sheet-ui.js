@@ -19,7 +19,7 @@ import { query, queryAny } from '../../core/query.js';
 import { LSW_GROUPS, lswRender } from '../../ui/layer-switch.js';
 import { paperColors } from '../../ui/theme.js';
 import { curWS, setWS } from '../../ui/workspaces.js';
-import { LV, byId, switchLevel } from '../building/index.js';
+import { LV, archInView, archSheetDims, byId, isArched, switchLevel } from '../building/index.js';
 import { commandsState, defineTools, endCmd, kw, startCmd, wantsPoint } from '../commands/index.js';
 import { SCALES } from '../drafting/index.js';
 import { mlFacing, mlSheetDims } from '../finishes/index.js';
@@ -1531,6 +1531,24 @@ export function addStarterSet() {
   const s3 = addSheet('Аксонометрия');
   addCamVp(s3, { view: 'iso', w: 250, h: 170, style: 'revit', title: 'Общий вид' });
 }
+/** Puts the dimensions of the arched windows and openings seen by a 3D viewport into it (the old ones are replaced); returns their number. */
+export function vpArchDims(it) {
+  const f = vpDirOf(it),
+    l = Math.hypot(...f) || 1,
+    fn = f.map(v => v / l);
+  it.dims3 = (it.dims3 || []).filter(d => !d.ow);
+  let n = 0;
+  // an elevation / a section shows its own depth: the walls behind it get no dimensions
+  const s = it.src.from != null ? byId(it.src.from) : null,
+    cut = s && s.a && s.b ? { a: s.a, b: s.b, depth: +it.src.depth || +(s.vw || {}).depth || 4000 } : null;
+  for (const e of query(['window', 'opening']))
+    if (visible(e) && (!cut || archInView(e, fn, cut))) {
+      const ds = archSheetDims(e, fn);
+      it.dims3.push(...ds);
+      n += ds.length;
+    }
+  return n;
+}
 
 /* ---------- 3D dimension command ---------- */
 const AXP = { xy: [0, 0, 1], xz: [0, 1, 0], yz: [1, 0, 0] };
@@ -2174,9 +2192,9 @@ function itemPanel(sh, it) {
     h += `<label class="fl fx">${ip('src.allLv', 'b', it.src.allLv === false ? '' : 'checked')} все этажи</label>`;
     h += fl('Горизонтальный разрез на высоте, мм (0 — нет)', ip('src.cutZ'));
     if (it.src.ids) h += `<p class="hint">Только объекты: ${it.src.ids.length} шт.</p>`;
-    h += `<div class="btnrow"><button class="btn pri" data-ia="dim3">Размер 3D</button>${queryAny('molding') ? `<button class="btn" data-ia="mldim" title="Цепочки отступов молдингов на стенах, обращённых к виду, и размеры из редактора раскладки">${(it.dims3 || []).some(d => d.ml) ? 'Обновить размеры молдингов' : 'Размеры молдингов'}</button>` : ''}</div>`;
+    h += `<div class="btnrow"><button class="btn pri" data-ia="dim3">Размер 3D</button>${queryAny('molding') ? `<button class="btn" data-ia="mldim" title="Цепочки отступов молдингов на стенах, обращённых к виду, и размеры из редактора раскладки">${(it.dims3 || []).some(d => d.ml) ? 'Обновить размеры молдингов' : 'Размеры молдингов'}</button>` : ''}${queryAny('window', isArched) || queryAny('opening', isArched) ? `<button class="btn" data-ia="owdim" title="Арочные окна, витражи и проёмы стен, обращённых к виду: ширина, высота, высота до пяты, радиус">${(it.dims3 || []).some(d => d.ow) ? 'Обновить размеры арочных окон' : 'Размеры арочных окон'}</button>` : ''}</div>`;
     if ((it.dims3 || []).length)
-      h += `<div class="shdims">${it.dims3.map((d, i) => `<div>${Math.round(dim3Geo(d).val)} мм · ${esc(d.pl.toUpperCase())}${esc(d.m !== 'al' ? ' · ось ' + d.m.toUpperCase() : '')}<button class="x" data-idel="${i}" aria-label="Удалить размер">×</button></div>`).join('')}</div>`;
+      h += `<div class="shdims">${it.dims3.map((d, i) => `<div>${d.txt ? esc(d.txt) : Math.round(dim3Geo(d).val) + ' мм'} · ${esc(d.pl.toUpperCase())}${esc(d.m !== 'al' ? ' · ось ' + d.m.toUpperCase() : '')}<button class="x" data-idel="${i}" aria-label="Удалить размер">×</button></div>`).join('')}</div>`;
   }
   if (it.t === 'img') {
     const cur =
@@ -2595,6 +2613,10 @@ function bindPanel(el) {
               n += ds.length;
             }
           log(n ? `Размеры молдингов: ${n} на виде` : 'Нет молдингов на стенах, обращённых к этому виду', !n);
+        }
+        if (a === 'owdim') {
+          const n = vpArchDims(it);
+          log(n ? `Размеры арочных окон: ${n} на виде` : 'Нет арочных окон на стенах, обращённых к этому виду', !n);
         }
         if (a === 'fit') winFit(it);
         if (a === 'del') {

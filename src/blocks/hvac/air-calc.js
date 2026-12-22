@@ -33,7 +33,19 @@ import {
 import { changed, pushUndo } from '../../core/history.js';
 import { entsSplice, newId } from '../../core/model-api.js';
 import { query, queryAny } from '../../core/query.js';
-import { LV, byId, ceilOutline, hosted, lvCur, lvEntsOf, opInfo, rlinkList, wallInfo } from '../building/index.js';
+import {
+  LV,
+  byId,
+  ceilOutline,
+  hosted,
+  isArched,
+  lvCur,
+  lvEntsOf,
+  opArea,
+  opInfo,
+  rlinkList,
+  wallInfo
+} from '../building/index.js';
 import { HEAT_CITY, heatCfg, wallU, winU } from '../heating/index.js';
 import { DEVK, VKCOL, VKCOL_OLD, ductArea, ductBends, flowHooks, plen, sizeWH, sysOf } from '../routing/index.js';
 import { acCap, acDim, acMachine } from './air-conditioners.js';
@@ -354,7 +366,7 @@ export function avLoad(z, R) {
     let Aop = 0;
     const az = avAz(o.n);
     for (const op of o.ops) {
-      const Ao = ((+op.w || 0) * (+op.h || 0)) / 1e6;
+      const Ao = isArched(op) ? opArea(op) : ((+op.w || 0) * (+op.h || 0)) / 1e6;
       Aop += Ao;
       if (op.type === 'window' || op.type === 'opening') {
         const I = avSun(az);

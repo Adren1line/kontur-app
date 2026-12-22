@@ -22,7 +22,7 @@ Building blocks of property panels: rows and groups, forms bound to paths in an 
 | `xGroups` | 66 | э | (building 13, furniture 5, hvac 5, electrical 4, finishes 4, network 3, drafting 2, plumbing 2, assembly 1, heating 1, views 1) |
 | `getPath` | 69 | э | (plumbing 1, shell 1) |
 | `bindSearch` | 74 | — | Wires the search fields (kind «sf») of a form: the list under the field shows only the options that contain the text; Enter picks the only… |
-| `zHold` | 104 | э | A typed height held inside the limit of the type (`XT.<type>.zLim(e, key, value)` → `{lo, hi, why}`): the part over / under the limit is cu… (shell 1) |
+| `zHold` | 104 | э | A typed height held inside the limit of the type (`XT.<type>.zLim(e, key, value)` → `{lo, hi, why}`): the part over / under the limit is cu… (building 1, shell 1) |
 | `xBindForm` | 120 | э | (shell 2) |
 | `writeFormField` | 153 | э | Writes one field of a path form into an element the way its panel does: the value into the path, connected things follow the ports of the e… (shell 1) |
 | `setPathX` | 169 | э | (building 1, plumbing 1) |
@@ -51,7 +51,7 @@ Messages to the user: the command-line log (last three lines)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `log` | 11 | э | (shell 25, building 21, views 10, drafting 9, electrical 7, finishes 7, io 7, plumbing 6, furniture 5, hvac 5, mep 3, network 3, view3d 3, commands 2, spec 2, catalog 1, checks 1, heating 1, view2d 1) |
+| `log` | 11 | э | (shell 25, building 22, views 10, drafting 9, electrical 7, finishes 7, io 7, plumbing 6, furniture 5, hvac 5, mep 3, network 3, view3d 3, commands 2, spec 2, catalog 1, checks 1, heating 1, view2d 1) |
 
 ### src/blocks/uikit/popfit.js (67 строк)
 

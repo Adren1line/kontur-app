@@ -7,7 +7,6 @@ export {
   buildDoor3,
   buildDuct3,
   buildSlab3,
-  buildWin3,
   buildWire3,
   camTo,
   disposeObj,

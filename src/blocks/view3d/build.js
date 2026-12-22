@@ -23,8 +23,6 @@ import { selAdd, selClear, selDel } from '../../core/model-api.js';
 import { NV, XT } from '../../core/xt.js';
 import { run } from '../../ui/menubar.js';
 import {
-  SILL_M,
-  buildAlu3,
   byId,
   closerSet,
   doorInner3,
@@ -33,7 +31,6 @@ import {
   entryFrame,
   entryLeaf,
   handleSet,
-  hingeAtHigh,
   hingeSet,
   leafBody,
   leafRot,
@@ -43,16 +40,7 @@ import {
   slabOutline,
   slabPierce,
   stopSet,
-  sync3DLevels,
-  winBar,
-  winDrip,
-  winFixedBead,
-  winFrameRing,
-  winHandle,
-  winHinges,
-  winModel,
-  winSashRing,
-  winSill
+  sync3DLevels
 } from '../building/index.js';
 import { ASSETS, hex2rgb, skinsState } from '../catalog/index.js';
 import { commandsState, finishIf, selEnts } from '../commands/index.js';
@@ -582,174 +570,6 @@ function doorMove(l, P3, open, subs) {
     local: u => (s, d, z) => [...leafRot(l, s, d, ang(u)), z],
     sub: subs.map(q => ({ grp: q.grp, local: u => q.at(ang(u)) }))
   };
-}
-export function buildWin3(e) {
-  if (e.cfg && e.cfg.kind === 'alu') return buildAlu3(e);
-  const M = winModel(e);
-  if (!M) return null;
-  const c = M.c,
-    z0 = M.I.w.z || 0;
-  const P3 = (s, d, z) => {
-    const p = M.Wp(s, d);
-    return [p.x, p.y, z + z0];
-  };
-  const mb = MB(P3);
-  const { dOut, dIn, x0, x1, z0: fz0, z1: fz1, fw, mw } = M;
-  const half = (dOut + dIn) / 2;
-  const ring = (a0, a1, b0, b1, w_, da, db, col) => {
-    mb.box(a0, da, b0, a1, db, b0 + w_, col);
-    mb.box(a0, da, b1 - w_, a1, db, b1, col);
-    mb.box(a0, da, b0 + w_, a0 + w_, db, b1 - w_, col);
-    mb.box(a1 - w_, da, b0 + w_, a1, db, b1 - w_, col);
-  };
-  const twoTone = fn => {
-    fn(dOut, half, c.colOut);
-    fn(half, dIn, c.colIn);
-  };
-  mb.tag('Рама');
-  winFrameRing(mb, x0, x1, fz0, fz1, fw, dOut, dIn, c.colOut, c.colIn);
-  if (M.door) {
-    const F = M.door;
-    mb.tag('Рама балконной двери');
-    twoTone((da, db, col) => {
-      mb.box(F.fx0, da, F.fz0 + 30, F.fx0 + fw, db, F.fz1, col);
-      mb.box(F.fx1 - fw, da, F.fz0 + 30, F.fx1, db, F.fz1, col);
-      mb.box(F.fx0 + fw, da, F.fz1 - fw, F.fx1 - fw, db, F.fz1, col);
-    });
-    mb.tag('Порог');
-    mb.box(F.fx0, dOut, F.fz0, F.fx1, dIn, F.fz0 + 30, '#b9bec4');
-  }
-  mb.tag('Импосты');
-  for (const [a, b] of M.mulls) winBar(mb, a, b, fz0 + fw, M.mainTop, dOut, dIn, c.colOut, c.colIn, true);
-  if (M.tr) winBar(mb, x0 + fw, x1 - fw, M.mainTop, M.mainTop + mw, dOut, dIn, c.colOut, c.colIn, false);
-  const lines = [];
-  const gl = M.gl.t;
-  for (const s of M.secs) {
-    let gx0 = s.x0,
-      gx1 = s.x1,
-      gz0 = s.z0,
-      gz1 = s.z1;
-    mb.tag('Створки');
-    if (s.t !== 'fixed') {
-      const o = 8,
-        sw_ = s.door ? 95 : 70;
-      const a0 = s.x0 - o,
-        a1 = s.x1 + o,
-        b0 = s.z0 - o,
-        b1 = s.z1 + o;
-      winSashRing(mb, a0, a1, b0, b1, sw_, dOut, dIn, gl, c.colOut, c.colIn);
-      gx0 = a0 + sw_;
-      gx1 = a1 - sw_;
-      gz0 = b0 + sw_;
-      gz1 = b1 - sw_;
-      const hi = hingeAtHigh(M, s);
-      const fs = hi ? a0 + sw_ / 2 : a1 - sw_ / 2;
-      if (s.t === 'tilt') winHandle(mb, (a0 + a1) / 2, dIn + 6, b1 - sw_ / 2, c.handleCol, true);
-      else {
-        const hz = s.door ? e.sill + 1050 : (b0 + b1) / 2;
-        winHandle(mb, fs, dIn + 6, hz, c.handleCol, false);
-        if (s.door) {
-          // outer pull handle («ракушка») and the balcony latch
-          mb.tag('Ручка-ракушка');
-          mb.rbox(fs - 14, dOut - 6, hz - 60, fs + 14, dOut + 6, hz + 60, 6, c.handleCol, 3);
-          if (c.door && c.door.latch)
-            mb.rbox(fs - 10, dIn + 6, b1 - sw_ - 60, fs + 10, dIn + 18, b1 - sw_ - 20, 4, '#c7ccd2', 2);
-        }
-      }
-      if (s.t === 'turn' || s.t === 'tt')
-        winHinges(mb, hi ? a1 - 6 : a0 + 6, dIn + 6, b0, b1, c.colIn === '#f4f5f3' ? '#eef0ef' : c.colIn, s.t === 'tt');
-      if (s.t === 'tilt') {
-        winHinges(mb, a0 + 40, dIn + 6, b0 - 60, b0 + 40, '#eef0ef', false);
-        winHinges(mb, a1 - 40, dIn + 6, b0 - 60, b0 + 40, '#eef0ef', false);
-      }
-      mb.tag('Створки');
-      if (s.door && s.panel === 'half') {
-        const pz = gz0 + Math.min(700, (gz1 - gz0) * 0.38);
-        mb.tag('Сэндвич-панель');
-        mb.box(gx0, half - 12, gz0, gx1, half + 12, pz, c.colIn);
-        mb.box(gx0, dIn - 2, pz - 30, gx1, dIn + 4, pz + 30, c.colIn);
-        gz0 = pz + 30;
-      }
-      if (s.net) {
-        mb.tag('Москитная сетка');
-        mb.box(gx0 - 20, dOut - 12, gz0 - 20, gx1 + 20, dOut - 2, gz0 - 4, '#e9ebec');
-        mb.box(gx0 - 20, dOut - 12, gz1 + 4, gx1 + 20, dOut - 2, gz1 + 20, '#e9ebec');
-        mb.box(gx0 - 20, dOut - 12, gz0 - 4, gx0 - 4, dOut - 2, gz1 + 4, '#e9ebec');
-        mb.box(gx1 + 4, dOut - 12, gz0 - 4, gx1 + 20, dOut - 2, gz1 + 4, '#e9ebec');
-        mb.box(gx0, dOut - 8, gz0, gx1, dOut - 7, gz1, '#5b6068', 0.45);
-      }
-      const dl = dIn + 7;
-      const hingeSide = hi ? gx1 : gx0,
-        handleSide = hi ? gx0 : gx1;
-      if (s.t === 'turn' || s.t === 'tt') {
-        lines.push(
-          [handleSide, dl, gz1, hingeSide, dl, (gz0 + gz1) / 2],
-          [handleSide, dl, gz0, hingeSide, dl, (gz0 + gz1) / 2]
-        );
-      }
-      if (s.t === 'tilt' || s.t === 'tt') {
-        lines.push([gx0, dl, gz1, (gx0 + gx1) / 2, dl, gz0], [gx1, dl, gz1, (gx0 + gx1) / 2, dl, gz0]);
-      }
-    } else {
-      mb.tag('Штапик');
-      winFixedBead(mb, s.x0, s.x1, s.z0, s.z1, dOut, dIn, gl, c.colIn);
-    }
-    mb.tag('Стеклопакет');
-    mb.box(gx0, half - gl / 2, gz0, gx1, half + gl / 2, gz1, '#a9d6ef', 0.3);
-    mb.lod('n');
-    // the spacer frame of the double glazing (seen through the glass)
-    mb.tag('Дистанционная рамка');
-    const sp = 9;
-    mb.box(gx0, half - gl / 2 + 4, gz0, gx1, half + gl / 2 - 4, gz0 + sp, '#9aa0a6');
-    mb.box(gx0, half - gl / 2 + 4, gz1 - sp, gx1, half + gl / 2 - 4, gz1, '#9aa0a6');
-    mb.box(gx0, half - gl / 2 + 4, gz0 + sp, gx0 + sp, half + gl / 2 - 4, gz1 - sp, '#9aa0a6');
-    mb.box(gx1 - sp, half - gl / 2 + 4, gz0 + sp, gx1, half + gl / 2 - 4, gz1 - sp, '#9aa0a6');
-    mb.lod('');
-  }
-  // sill and drip only under the window part (a balcony door has a threshold instead)
-  const sx0 = M.wx0 > 0 ? M.wx0 : -c.sill.side,
-    sx1 = M.wx1 < M.W ? M.wx1 : M.W + c.sill.side;
-  if (c.sill.on) {
-    const sm = SILL_M[c.sill.mat] || SILL_M.pvc;
-    winSill(mb, sx0, sx1, dIn - 20, c.sill.over, fz0, c.sill.th, sm[1], c.sill.mat || 'pvc');
-  }
-  if (c.drip.on)
-    winDrip(
-      mb,
-      M.wx0 > 0 ? M.wx0 : -20,
-      M.wx1 < M.W ? M.wx1 : M.W + 20,
-      dOut + 20,
-      -M.T - c.drip.over,
-      fz0 - c.sill.th,
-      c.colOut === '#f4f5f3' ? '#e6e8ea' : c.colOut
-    );
-  mb.tag('Откосы');
-  if (c.slopes !== 'none') {
-    const host = M.I.w;
-    const inA = (e.flip ? -1 : 1) > 0;
-    const f = inA ? host.fa : host.fb;
-    const sc = c.slopes === 'plaster' && f && f.k !== 'none' ? f.col : '#f1f2f4';
-    const zb = e.sill,
-      zt = e.sill + M.H;
-    mb.box(0, dIn, zb, 10, 0, zt, sc);
-    mb.box(M.W - 10, dIn, zb, M.W, 0, zt, sc);
-    mb.box(0, dIn, zt - 10, M.W, 0, zt, sc);
-  }
-  const g = meshGroup(mb.meshes(), { edges: true });
-  if (lines.length && g && g.add) {
-    const arr = [];
-    for (const L of lines) {
-      const a = P3(L[0], L[1], L[2]),
-        b = P3(L[3], L[4], L[5]);
-      arr.push(...a, ...b);
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
-    const ls = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x3a3f45 }));
-    ls.userData.edge = true;
-    g.add(ls);
-  }
-  return g;
 }
 function devMeshesGeneric(e) {
   if (e.blk && DEVK[e.kind] && (DEVK[e.kind].f === 'socket' || DEVK[e.kind].f === 'switch')) return blkMeshes(e);

@@ -752,7 +752,7 @@ function drawDims3(it, cam) {
     if (ang > Math.PI / 2) ang -= Math.PI;
     if (ang < -Math.PI / 2) ang += Math.PI;
     const m = { x: (P1.x + P2.x) / 2 - Math.sin(ang) * 0.8, y: (P1.y + P2.y) / 2 + Math.cos(ang) * 0.8 };
-    T(m.x, m.y, String(Math.round(g.val)), d.h || 2.5, 'center', { rot: -ang });
+    T(m.x, m.y, d.txt || String(Math.round(g.val)), d.h || 2.5, 'center', { rot: -ang });
   }
   ctx.restore();
 }

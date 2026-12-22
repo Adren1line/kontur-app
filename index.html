@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-iRxiGJQJVqy6fBJH0Fd+8B40vcF3QxJtOCDIZbD9cSk=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-NbJLIF1OW9jvDPWFnyQqD8LX/MROjPY0CT69i2Pjnwo=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14829,7 +14829,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.254</div>
+  <div class="kl-ver">v59.255</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21996,7 +21996,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.254';
+const APP_VER = '59.255';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -26105,6 +26105,8 @@ migrate.step(() => {
 
 
 
+
+
 /* window configurator */
 const WSYS = [
   { id: 'rehau_blitz', n: 'REHAU Blitz New', d: 60, ch: 3, gmax: 32 },
@@ -26207,6 +26209,46 @@ function winDoorToggle(e, on) {
     D.on = false;
   }
 }
+/** The smallest height of the arched light over the transom of a window with sashes, mm (a design default: the transom goes under the springing line). */
+const ARCH_LIGHT_MIN = 300;
+/** The ways to divide an arched window. */
+const WIN_ARCH_T = {
+  tr: 'Импост на пяте, сверху глухая арочная фрамуга',
+  whole: 'Целиком: поля и створки по контуру арки'
+};
+/** True when an arched window is divided by a transom at the springing line: chosen, or by default for a window with sashes. */
+function winArchTr(c) {
+  const t = c.arch && c.arch.t;
+  return t === 'tr' || (t !== 'whole' && c.cols.some(k => k.t !== 'fixed'));
+}
+/**
+ * How far the axis of the transom is under the springing line, mm: typed, or enough for an arched light of ARCH_LIGHT_MIN; under a segmental arch the
+ * whole transom goes below the inner corner of the frame.
+ */
+function winArchDn(c, A, zs, inn, mw) {
+  if (c.arch && c.arch.dn != null) return Math.max(0, +c.arch.dn || 0);
+  const drop = zs - sideXZ(inn, true).z1;
+  return Math.max(0, Math.ceil(ARCH_LIGHT_MIN - A.rise), drop > 5 ? Math.ceil(drop + mw / 2) : 0);
+}
+/**
+ * The arched top in the model of a window (s along the wall from the start of the opening, z from the floor): the outline of the opening, of the frame
+ * outside and inside, the springing line and the axis of the transom (null — the fields go up to the arch).
+ */
+function winArchModel(e, c, g, fw, mw) {
+  if (isRectOutline(e)) return null;
+  const A = archOf(e);
+  const hole = opOutline(e).map(([x, z]) => [x + e.w / 2, z]);
+  const out = insetXZ(hole, g),
+    inn = insetXZ(hole, g + fw);
+  if (!out.length || !inn.length) return null;
+  const zs = (+e.sill || 0) + A.straight;
+  const want = winArchTr(c);
+  let trZ = want ? zs - winArchDn(c, A, zs, inn, mw) : null,
+    low = false;
+  // no height for the sashes under the transom: the fields go up to the arch
+  if (want && trZ - mw / 2 - ((+e.sill || 0) + g + fw) < 200) ((trZ = null), (low = true));
+  return { ...A, hole, out, inn, zs, trZ, low, cx: e.w / 2 };
+}
 /** Rectangles of the opening in wall-local x, z (two for a balcony block: the door part and the window part). */
 function winOpRects(o, s0, s1) {
   const z0 = +o.sill || 0,
@@ -26267,24 +26309,37 @@ function winModel(e) {
     x1 = wx1 < W ? wx1 : W - g,
     z0 = e.sill + ws + g,
     z1 = e.sill + H - g;
-  const tr = c.transom > 0 ? Math.min(c.transom, (z1 - z0) * 0.6) : 0;
+  const A = D ? null : winArchModel(e, c, g, fw, mw);
+  const tr = A ? 0 : c.transom > 0 ? Math.min(c.transom, (z1 - z0) * 0.6) : 0;
   const ix0 = x0 + fw,
     ix1 = x1 - fw,
     iz0 = z0 + fw,
     iz1 = z1 - fw;
-  const mainTop = tr ? iz1 - tr - mw / 2 : iz1;
+  const mainTop = A && A.trZ != null ? A.trZ - mw / 2 : tr ? iz1 - tr - mw / 2 : iz1;
   const sum = c.cols.reduce((a, k) => a + (+k.r || 1), 0) || 1;
   const avail = ix1 - ix0 - mw * (c.cols.length - 1);
-  const secs = [];
+  const secs = [],
+    mulls = [];
   let x = ix0;
   c.cols.forEach((k, i) => {
     const cw = (avail * (+k.r || 1)) / sum;
     secs.push({ x0: x, x1: x + cw, z0: iz0, z1: mainTop, t: k.t, hg: k.hg, net: k.net, i });
+    if (i < c.cols.length - 1) mulls.push([x + cw, x + cw + mw]);
     x += cw + mw;
   });
-  const mulls = secs.slice(0, -1).map(s => [s.x1, s.x1 + mw]);
+  if (A) {
+    // the fields of an arched window: over the transom one light by the arch; without it every column is cut by the arch
+    if (A.trZ != null) {
+      const poly = clipBox(A.inn, { z0: A.trZ + mw / 2 });
+      if (poly.length) secs.push({ ...boxXZ(poly), poly, t: 'fixed', hg: 'B', net: false, i: -1 });
+    } else
+      for (const s of secs) {
+        const poly = clipBox(A.inn, { x0: s.x0, x1: s.x1 });
+        if (poly.length) Object.assign(s, boxXZ(poly), { poly });
+      }
+  }
   if (tr) secs.push({ x0: ix0, x1: ix1, z0: mainTop + mw, z1: iz1, t: c.transomT, hg: 'B', net: false, i: -1 });
-  const frames = [{ x0, x1, z0, z1, part: 'win' }];
+  const frames = [{ x0, x1, z0, z1, part: 'win', ...(A ? { poly: A.out } : {}) }];
   if (door) {
     // door leaf: frame on three sides, a low threshold below
     door.sec = {
@@ -26333,10 +26388,65 @@ function winModel(e) {
     gl: wglass(c),
     frames,
     door,
+    arch: A,
     ws,
     wx0,
     wx1
   };
+}
+/**
+ * The visible glass of a field: inside the frame of a fixed one, inside the sash of an opening one.
+ * @returns {{x0:number,x1:number,z0:number,z1:number,poly:(number[][]|undefined),sash:(object|null)}} poly — an arched glass; sash — the outer sizes
+ *   of the sash and the width of its profile
+ */
+function winGlassOf(s) {
+  if (s.t === 'fixed') return { x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1, poly: s.poly, sash: null };
+  const o = 8,
+    sw = s.door ? 95 : 70;
+  const sash = { x0: s.x0 - o, x1: s.x1 + o, z0: s.z0 - o, z1: s.z1 + o, sw, poly: s.poly && insetXZ(s.poly, -o) };
+  const poly = sash.poly && insetXZ(sash.poly, sw);
+  if (poly && poly.length) return { ...boxXZ(poly), poly, sash };
+  return { x0: sash.x0 + sw, x1: sash.x1 - sw, z0: sash.z0 + sw, z1: sash.z1 - sw, sash };
+}
+/** The glazing bars of a field of a window (glazing-bars.js muntLayout); [] — none. */
+function winBars(M, s) {
+  const m = M.c.munt;
+  if (!m || !m.on) return [];
+  const g = winGlassOf(s);
+  const z0 = s.door && s.panel === 'half' ? g.z0 + Math.min(700, (g.z1 - g.z0) * 0.38) + 30 : g.z0;
+  const poly = g.poly || rectXZ(g.x0, g.x1, z0, g.z1);
+  return muntLayout(poly, { ...muntDefaults(), ...m }, M.arch);
+}
+/**
+ * Checks of an arched window: height for the sashes under the transom, the straight side of an arched sash for its hinges.
+ * @returns {[string,string][]} [level, text]
+ */
+function winArchChecks(e) {
+  const M = winModel(e),
+    out = [];
+  if (!M || !M.arch) return out;
+  if (M.arch.low)
+    out.push([
+      'warn',
+      'Под импостом на пяте не остаётся высоты для створок: увеличьте высоту окна или выберите деление «Целиком».'
+    ]);
+  for (const s of M.secs) {
+    if (!s.poly || s.t === 'fixed' || s.t === 'tilt') continue;
+    const b = sideXZ(s.poly, hingeAtHigh(M, s)),
+      L = Math.round(b.z1 - b.z0);
+    // the covers of the lower hinge and of the upper one with their gaps (window-parts.js winHinges)
+    if (L < 150)
+      out.push([
+        'bad',
+        `Створка ${s.i + 1}: прямая часть со стороны петель ${L} мм — петли не помещаются. Поставьте импост на пяте арки.`
+      ]);
+    else
+      out.push([
+        'info',
+        `Створка ${s.i + 1} по контуру арки: возможность, радиус гиба и размеры подтвердите у производителя профиля.`
+      ]);
+  }
+  return out;
 }
 const hingeAtHigh = (M, s) => (s.hg === 'L' ? M.leftAtS1 : !M.leftAtS1);
 
@@ -31547,6 +31657,7 @@ function cafeAssets() {
 
 
 
+
 /* BIM element geometry */
 let wcache = new Map(),
   wcVer = -1,
@@ -32795,7 +32906,9 @@ function gklWall(w) {
           count: 0,
           area: 0
         };
-      const ops2 = [...ops, ...nicheHoles(w, nich, l.y0, l.y1)].map(o => ({ ...o, x0: o.x0 - sx0, x1: o.x1 - sx0 }));
+      // over an arch the sheet is cut from a whole piece: for the layout the opening ends at the springing line
+      const opsA = ops.map(o => (isArched(o.d) ? { ...o, z1: Math.max(o.z0 + 1, o.z1 - archOf(o.d).rise) } : o));
+      const ops2 = [...opsA, ...nicheHoles(w, nich, l.y0, l.y1)].map(o => ({ ...o, x0: o.x0 - sx0, x1: o.x1 - sx0 }));
       const base = (sd > 0 ? 0 : SH_W / 2) + (k % 2 ? SH_W / 2 : 0);
       const co = chooseOff(Wd, ops2, base);
       const pieces = surfPieces(Wd, Hh, ops2, co.off, Ls, k + (sd > 0 ? 0 : 1)).map(p => ({
@@ -33113,7 +33226,9 @@ function gklFrame3D(w, exp = 0, cuts) {
     for (const b of G.rev.boards) {
       mb.tag(`Откос нароста · ${(SHEETS[b.sheet] || SHEETS['ГКЛ']).n}`);
       const off = b.side * exp;
-      mb.box(b.x0, b.y0 + off, b.z0, b.x1, b.y1 + off, b.z1, (SHEETS[b.sheet] || SHEETS['ГКЛ']).col);
+      const bc = (SHEETS[b.sheet] || SHEETS['ГКЛ']).col;
+      if (b.pts) prismXZ(mb, bandXZ(b.pts, b.tb), b.y0 + off, b.y1 + off, bc, bc, bc);
+      else mb.box(b.x0, b.y0 + off, b.z0, b.x1, b.y1 + off, b.z1, bc);
     }
     mb.cuts();
   }
@@ -33307,6 +33422,13 @@ function gklFrame3D(w, exp = 0, cuts) {
           else if (q.length >= 3) prismL(mb, q, p.z0 + 2, p.z1 - 2, col, off);
           else mb.box(p.x0 + 3, ly.y0 + off, p.z0 + 3, p.x1 - 3, ly.y1 + off, p.z1 - 3, col);
         }
+        // the part of the sheet over an arch, cut along it
+        const cell = { x0: p0.x0 + 2, x1: p0.x1 - 2, z0: p0.z0 + 2, z1: p0.z1 - 2 };
+        for (const q of cornerPieces(wallInfo(w).ops, [cell])) {
+          const put = () => prismXZ(mb, q.poly, ly.y0 + off, ly.y1 + off, col, col, col);
+          if (cut) mb.solid(put);
+          else put();
+        }
       }
     }
   if (cut) mb.cuts();
@@ -33356,6 +33478,7 @@ function gklFaceGroup(w, sides, cuts) {
           mb.box(q.x0, s0, q.z0, q.x1, s1, q.z1, col);
           any = true;
         }
+      for (const q of cornerPieces(wallInfo(w).ops, [p])) prismXZ(mb, q.poly, s0, s1, col, col, col);
       // joints: tape 100 mm wide along the left and the lower edge of the sheet (inner edges of the layout only)
       mb.tag('Серпянка и шпаклёвка на стыке');
       mb.surf(surfDesc('tape'));
@@ -33510,6 +33633,8 @@ function drawStudsPlan(w, revealsOnly) {
   ctx.restore();
 }
 
+/** What opInfo tells of an arched window or opening: `outline` — [[x from the centre, z from the floor], …], counter-clockwise; `area` — of the hole, mm². */
+const shapeInfo = o => (isArched(o) && !isRectOutline(o) ? { outline: opOutline(o), area: opArea(o) * 1e6 } : null);
 function opInfo(o) {
   const w = byId(o.host);
   if (!w || w.type !== 'wall') return null;
@@ -33545,7 +33670,8 @@ function opInfo(o) {
       s0: q0,
       s1: q1,
       h: hv,
-      rect: [fp(x0, TW.yA(x0)), fp(x1, TW.yA(x1)), fp(x1, TW.yB(x1)), fp(x0, TW.yB(x0))]
+      rect: [fp(x0, TW.yA(x0)), fp(x1, TW.yA(x1)), fp(x1, TW.yB(x1)), fp(x0, TW.yB(x0))],
+      ...shapeInfo(o)
     };
   }
   const s0 = add(w.a, mul(wi.u, t - o.w / 2)),
@@ -33559,7 +33685,8 @@ function opInfo(o) {
     s0,
     s1,
     h,
-    rect: [add(s0, mul(n, h)), add(s1, mul(n, h)), sub(s1, mul(n, h)), sub(s0, mul(n, h))]
+    rect: [add(s0, mul(n, h)), add(s1, mul(n, h)), sub(s1, mul(n, h)), sub(s0, mul(n, h))],
+    ...shapeInfo(o)
   };
 }
 
@@ -36886,12 +37013,24 @@ function mkDuct(opt = {}) {
     }
   };
 }
-function mkOpening(kind) {
+/**
+ * The command of a door, a window and a curtain wall: a click on a wall puts it into the nearest free place.
+ * @param {string} kind 'door' | 'window' | 'vitrage'
+ * @param {string} [top] shape of the top of a window: 'arch' — an arched one (openings/opening-outline.js WIN_TOP)
+ */
+function mkOpening(kind, top) {
   // «vitrage» — an aluminium glazing: a window element with cfg.kind 'alu', floor to almost ceiling by default
   const V = kind === 'vitrage';
   if (V) kind = 'window';
   const D = kind === 'door';
-  let w = D ? mkOpening.dw || 866 : V ? mkOpening.vw || 3000 : mkOpening.ww || 1500,
+  // the arched top: the key of the element, the sizes of a new one fit a semicircle
+  let shape = D ? '' : top || '';
+  const form = () => (shape ? { shape } : {});
+  const mkCfg = () => {
+    if (D) return defDoorCfg();
+    return V ? winAluCfg(w, h, shape) : defWinCfg(w);
+  };
+  let w = D ? mkOpening.dw || 866 : V ? mkOpening.vw || (shape ? 2400 : 3000) : mkOpening.ww || 1500,
     h = D ? 2041 : V ? Math.min(2600, (S.ceil || 2700) - 100) : 1500;
   const sill = D || V ? 0 : 900;
   let ask = null;
@@ -36930,7 +37069,7 @@ function mkOpening(kind) {
     prompt: () =>
       ask
         ? `${ask === 'w' ? 'Ширина' : 'Высота'} <${ask === 'w' ? w : h}>:`
-        : `Укажите место на стене (${w}×${h}) или [Ширина/Высота]:`,
+        : `Укажите место на стене (${shape ? 'арка ' : ''}${w}×${h}) или [Ширина/Высота${D ? '' : shape ? '/Прямой верх' : '/Арка'}]:`,
     hasValue: () => !!ask,
     onValue(v) {
       if (v > 0) {
@@ -36952,10 +37091,16 @@ function mkOpening(kind) {
         ask = 'h';
         return true;
       }
+      if (!D && kw(s, 'а', 'арка', 'arch')) return ((shape = 'arch'), true);
+      if (!D && kw(s, 'п', 'прямой', 'rect')) return ((shape = ''), true);
       return false;
     },
     onPoint(p) {
       if (ask) return;
+      if (shape && h < w / 2) {
+        h = Math.ceil(w / 2);
+        log(`Высота арочного окна не меньше половины ширины — принято ${h} мм`, true);
+      }
       const f0 = find(p);
       find.warned = null;
       const f = said(f0);
@@ -36973,7 +37118,8 @@ function mkOpening(kind) {
         sill,
         flip: D ? !f.side : false,
         hand: false,
-        cfg: D ? defDoorCfg() : V ? winAluCfg(w, h) : defWinCfg(w),
+        ...form(),
+        cfg: mkCfg(),
         layer: ensureLayer(D ? 'Двери' : 'Окна')
       });
     },
@@ -36997,7 +37143,8 @@ function mkOpening(kind) {
             sill,
             flip: !f.side,
             hand: false,
-            ...(V ? { cfg: winAluCfg(w, h) } : {})
+            ...form(),
+            ...(V ? { cfg: mkCfg() } : {})
           },
           'ghost'
         );
@@ -37194,6 +37341,12 @@ const CMDS = {
   door: { t: 'ДВЕРЬ', m: () => mkOpening('door'), a: ['dr', 'door', 'дв', 'дверь'] },
   window: { t: 'ОКНО', m: () => mkOpening('window'), a: ['win', 'window', 'ок', 'окно'] },
   vitrage: { t: 'ВИТРАЖ', m: () => mkOpening('vitrage'), a: ['vitrage', 'curtainwall', 'витраж'] },
+  winarch: {
+    t: 'ОКНОАРКА',
+    m: () => mkOpening('window', 'arch'),
+    a: ['winarch', 'окноарка', 'арочноеокно', 'окно арочное']
+  },
+  vitrarch: { t: 'ВИТРАЖАРКА', m: () => mkOpening('vitrage', 'arch'), a: ['vitrarch', 'витражарка', 'витраж арочный'] },
   slab: { t: 'ПЕРЕКРЫТИЕ', m: () => mkSlab(false), a: ['sl', 'slab', 'перекр', 'перекрытие', 'плита'] },
   ceilslab: {
     t: 'ПЛИТАПОТОЛКА',
@@ -43304,174 +43457,6 @@ function doorMove(l, P3, open, subs) {
     sub: subs.map(q => ({ grp: q.grp, local: u => q.at(ang(u)) }))
   };
 }
-function buildWin3(e) {
-  if (e.cfg && e.cfg.kind === 'alu') return buildAlu3(e);
-  const M = winModel(e);
-  if (!M) return null;
-  const c = M.c,
-    z0 = M.I.w.z || 0;
-  const P3 = (s, d, z) => {
-    const p = M.Wp(s, d);
-    return [p.x, p.y, z + z0];
-  };
-  const mb = MB(P3);
-  const { dOut, dIn, x0, x1, z0: fz0, z1: fz1, fw, mw } = M;
-  const half = (dOut + dIn) / 2;
-  const ring = (a0, a1, b0, b1, w_, da, db, col) => {
-    mb.box(a0, da, b0, a1, db, b0 + w_, col);
-    mb.box(a0, da, b1 - w_, a1, db, b1, col);
-    mb.box(a0, da, b0 + w_, a0 + w_, db, b1 - w_, col);
-    mb.box(a1 - w_, da, b0 + w_, a1, db, b1 - w_, col);
-  };
-  const twoTone = fn => {
-    fn(dOut, half, c.colOut);
-    fn(half, dIn, c.colIn);
-  };
-  mb.tag('Рама');
-  winFrameRing(mb, x0, x1, fz0, fz1, fw, dOut, dIn, c.colOut, c.colIn);
-  if (M.door) {
-    const F = M.door;
-    mb.tag('Рама балконной двери');
-    twoTone((da, db, col) => {
-      mb.box(F.fx0, da, F.fz0 + 30, F.fx0 + fw, db, F.fz1, col);
-      mb.box(F.fx1 - fw, da, F.fz0 + 30, F.fx1, db, F.fz1, col);
-      mb.box(F.fx0 + fw, da, F.fz1 - fw, F.fx1 - fw, db, F.fz1, col);
-    });
-    mb.tag('Порог');
-    mb.box(F.fx0, dOut, F.fz0, F.fx1, dIn, F.fz0 + 30, '#b9bec4');
-  }
-  mb.tag('Импосты');
-  for (const [a, b] of M.mulls) winBar(mb, a, b, fz0 + fw, M.mainTop, dOut, dIn, c.colOut, c.colIn, true);
-  if (M.tr) winBar(mb, x0 + fw, x1 - fw, M.mainTop, M.mainTop + mw, dOut, dIn, c.colOut, c.colIn, false);
-  const lines = [];
-  const gl = M.gl.t;
-  for (const s of M.secs) {
-    let gx0 = s.x0,
-      gx1 = s.x1,
-      gz0 = s.z0,
-      gz1 = s.z1;
-    mb.tag('Створки');
-    if (s.t !== 'fixed') {
-      const o = 8,
-        sw_ = s.door ? 95 : 70;
-      const a0 = s.x0 - o,
-        a1 = s.x1 + o,
-        b0 = s.z0 - o,
-        b1 = s.z1 + o;
-      winSashRing(mb, a0, a1, b0, b1, sw_, dOut, dIn, gl, c.colOut, c.colIn);
-      gx0 = a0 + sw_;
-      gx1 = a1 - sw_;
-      gz0 = b0 + sw_;
-      gz1 = b1 - sw_;
-      const hi = hingeAtHigh(M, s);
-      const fs = hi ? a0 + sw_ / 2 : a1 - sw_ / 2;
-      if (s.t === 'tilt') winHandle(mb, (a0 + a1) / 2, dIn + 6, b1 - sw_ / 2, c.handleCol, true);
-      else {
-        const hz = s.door ? e.sill + 1050 : (b0 + b1) / 2;
-        winHandle(mb, fs, dIn + 6, hz, c.handleCol, false);
-        if (s.door) {
-          // outer pull handle («ракушка») and the balcony latch
-          mb.tag('Ручка-ракушка');
-          mb.rbox(fs - 14, dOut - 6, hz - 60, fs + 14, dOut + 6, hz + 60, 6, c.handleCol, 3);
-          if (c.door && c.door.latch)
-            mb.rbox(fs - 10, dIn + 6, b1 - sw_ - 60, fs + 10, dIn + 18, b1 - sw_ - 20, 4, '#c7ccd2', 2);
-        }
-      }
-      if (s.t === 'turn' || s.t === 'tt')
-        winHinges(mb, hi ? a1 - 6 : a0 + 6, dIn + 6, b0, b1, c.colIn === '#f4f5f3' ? '#eef0ef' : c.colIn, s.t === 'tt');
-      if (s.t === 'tilt') {
-        winHinges(mb, a0 + 40, dIn + 6, b0 - 60, b0 + 40, '#eef0ef', false);
-        winHinges(mb, a1 - 40, dIn + 6, b0 - 60, b0 + 40, '#eef0ef', false);
-      }
-      mb.tag('Створки');
-      if (s.door && s.panel === 'half') {
-        const pz = gz0 + Math.min(700, (gz1 - gz0) * 0.38);
-        mb.tag('Сэндвич-панель');
-        mb.box(gx0, half - 12, gz0, gx1, half + 12, pz, c.colIn);
-        mb.box(gx0, dIn - 2, pz - 30, gx1, dIn + 4, pz + 30, c.colIn);
-        gz0 = pz + 30;
-      }
-      if (s.net) {
-        mb.tag('Москитная сетка');
-        mb.box(gx0 - 20, dOut - 12, gz0 - 20, gx1 + 20, dOut - 2, gz0 - 4, '#e9ebec');
-        mb.box(gx0 - 20, dOut - 12, gz1 + 4, gx1 + 20, dOut - 2, gz1 + 20, '#e9ebec');
-        mb.box(gx0 - 20, dOut - 12, gz0 - 4, gx0 - 4, dOut - 2, gz1 + 4, '#e9ebec');
-        mb.box(gx1 + 4, dOut - 12, gz0 - 4, gx1 + 20, dOut - 2, gz1 + 4, '#e9ebec');
-        mb.box(gx0, dOut - 8, gz0, gx1, dOut - 7, gz1, '#5b6068', 0.45);
-      }
-      const dl = dIn + 7;
-      const hingeSide = hi ? gx1 : gx0,
-        handleSide = hi ? gx0 : gx1;
-      if (s.t === 'turn' || s.t === 'tt') {
-        lines.push(
-          [handleSide, dl, gz1, hingeSide, dl, (gz0 + gz1) / 2],
-          [handleSide, dl, gz0, hingeSide, dl, (gz0 + gz1) / 2]
-        );
-      }
-      if (s.t === 'tilt' || s.t === 'tt') {
-        lines.push([gx0, dl, gz1, (gx0 + gx1) / 2, dl, gz0], [gx1, dl, gz1, (gx0 + gx1) / 2, dl, gz0]);
-      }
-    } else {
-      mb.tag('Штапик');
-      winFixedBead(mb, s.x0, s.x1, s.z0, s.z1, dOut, dIn, gl, c.colIn);
-    }
-    mb.tag('Стеклопакет');
-    mb.box(gx0, half - gl / 2, gz0, gx1, half + gl / 2, gz1, '#a9d6ef', 0.3);
-    mb.lod('n');
-    // the spacer frame of the double glazing (seen through the glass)
-    mb.tag('Дистанционная рамка');
-    const sp = 9;
-    mb.box(gx0, half - gl / 2 + 4, gz0, gx1, half + gl / 2 - 4, gz0 + sp, '#9aa0a6');
-    mb.box(gx0, half - gl / 2 + 4, gz1 - sp, gx1, half + gl / 2 - 4, gz1, '#9aa0a6');
-    mb.box(gx0, half - gl / 2 + 4, gz0 + sp, gx0 + sp, half + gl / 2 - 4, gz1 - sp, '#9aa0a6');
-    mb.box(gx1 - sp, half - gl / 2 + 4, gz0 + sp, gx1, half + gl / 2 - 4, gz1 - sp, '#9aa0a6');
-    mb.lod('');
-  }
-  // sill and drip only under the window part (a balcony door has a threshold instead)
-  const sx0 = M.wx0 > 0 ? M.wx0 : -c.sill.side,
-    sx1 = M.wx1 < M.W ? M.wx1 : M.W + c.sill.side;
-  if (c.sill.on) {
-    const sm = SILL_M[c.sill.mat] || SILL_M.pvc;
-    winSill(mb, sx0, sx1, dIn - 20, c.sill.over, fz0, c.sill.th, sm[1], c.sill.mat || 'pvc');
-  }
-  if (c.drip.on)
-    winDrip(
-      mb,
-      M.wx0 > 0 ? M.wx0 : -20,
-      M.wx1 < M.W ? M.wx1 : M.W + 20,
-      dOut + 20,
-      -M.T - c.drip.over,
-      fz0 - c.sill.th,
-      c.colOut === '#f4f5f3' ? '#e6e8ea' : c.colOut
-    );
-  mb.tag('Откосы');
-  if (c.slopes !== 'none') {
-    const host = M.I.w;
-    const inA = (e.flip ? -1 : 1) > 0;
-    const f = inA ? host.fa : host.fb;
-    const sc = c.slopes === 'plaster' && f && f.k !== 'none' ? f.col : '#f1f2f4';
-    const zb = e.sill,
-      zt = e.sill + M.H;
-    mb.box(0, dIn, zb, 10, 0, zt, sc);
-    mb.box(M.W - 10, dIn, zb, M.W, 0, zt, sc);
-    mb.box(0, dIn, zt - 10, M.W, 0, zt, sc);
-  }
-  const g = meshGroup(mb.meshes(), { edges: true });
-  if (lines.length && g && g.add) {
-    const arr = [];
-    for (const L of lines) {
-      const a = P3(L[0], L[1], L[2]),
-        b = P3(L[3], L[4], L[5]);
-      arr.push(...a, ...b);
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
-    const ls = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x3a3f45 }));
-    ls.userData.edge = true;
-    g.add(ls);
-  }
-  return g;
-}
 function devMeshesGeneric(e) {
   if (e.blk && DEVK[e.kind] && (DEVK[e.kind].f === 'socket' || DEVK[e.kind].f === 'switch')) return blkMeshes(e);
   const d = DEVK[e.kind] || {};
@@ -48730,7 +48715,7 @@ const WSDEF = [
     n: 'Архитектура',
     ab: 'Арх.',
     g: [
-      ['Стены и проёмы', ['wall', 'joinwalls', 'portal', 'door', 'window', 'vitrage', 'gpart']],
+      ['Стены и проёмы', ['wall', 'joinwalls', 'portal', 'door', 'window', 'winarch', 'vitrage', 'vitrarch', 'gpart']],
       ['Этажи и плиты', ['level', 'slab', 'ceilslab', 'shole', 'roof']],
       ['Лестницы', ['stair', 'rail']]
     ]
@@ -48876,6 +48861,8 @@ const TLBL = {
   door: 'Дверь',
   window: 'Окно',
   vitrage: 'Витраж',
+  winarch: 'Окно арочное',
+  vitrarch: 'Витраж арочный',
   gpart: 'Стекло',
   level: 'Этажи',
   slab: 'Перекрытие',
@@ -66894,8 +66881,38 @@ function zoneCalc(w, z) {
 }
 function zoneOpsRects(w) {
   const wi = wallInfo(w);
-  return wi.ops.flatMap(o => winOpRects(o.o, o.s0, o.s1));
+  return wi.ops.flatMap(o => {
+    const R = winOpRects(o.o, o.s0, o.s1),
+      A = isRectOutline(o.o) ? null : archOf(o.o);
+    // an arched opening: its springing line and the opening itself (the tiles over the arch are cut along it)
+    return A ? R.map(r => ({ ...r, arch: { zs: r.z1 - A.rise, op: o } })) : R;
+  });
 }
+/**
+ * The finish over the arches of the openings: the corners of their bounding boxes inside a zone, cut by its cells (panels) and by what covers the wall.
+ * @param {object} w wall
+ * @param {object} z zone
+ * @param {object[]} [cells] rectangles of the panels; without them — the whole zone
+ * @returns {number[][][]} polygons in wall-local (x, z)
+ */
+function zoneArchPolys(w, z, cells) {
+  const ops = wallInfo(w).ops.filter(o => !isRectOutline(o.o));
+  if (!ops.length) return [];
+  const [x0, x1] = zoneX(w, z),
+    all = { x0, x1, z0: z.z0, z1: z.z1 };
+  const rs = (cells || [all])
+    .map(c => ({
+      x0: Math.max(c.x0, x0),
+      x1: Math.min(c.x1, x1),
+      z0: Math.max(c.z0, z.z0),
+      z1: Math.min(c.z1, z.z1)
+    }))
+    .filter(c => c.x1 > c.x0 && c.z1 > c.z0)
+    .flatMap(c => rectSub(c, sideObstacles(w, z.side)));
+  return cornerPieces(ops, rs).map(q => q.poly);
+}
+/** Area of the finish over the arches in a zone, mm². */
+const zoneArchArea = (w, z) => zoneArchPolys(w, z).reduce((a, q) => a + areaXZ(q), 0);
 /**
  * Elements that stand against a wall face and close part of it, by type:kind → (e) => { poly: world outline,
  * z0, z1 (absolute heights) } | null. A built-in bath registers itself (blocks/plumbing/baths): no finish behind it
@@ -67060,7 +67077,7 @@ function zoneRects(w, z) {
   return rectSub({ x0, x1, z0: z.z0, z1: z.z1 }, zoneCuts(w, z.side));
 }
 function zoneArea(w, z) {
-  return zoneRects(w, z).reduce((a, r) => a + (r.x1 - r.x0) * (r.z1 - r.z0), 0) / 1e6;
+  return (zoneRects(w, z).reduce((a, r) => a + (r.x1 - r.x0) * (r.z1 - r.z0), 0) + zoneArchArea(w, z)) / 1e6;
 }
 function zonesArea(w, side) {
   return (w.zones || []).filter(z => z.side === side).reduce((a, z) => a + zoneArea(w, z), 0);
@@ -67171,7 +67188,20 @@ function zonesGroup(w) {
     mb2.surf(sd);
     // the face path: curved walls, rounded corners and panel layouts are built along it, in world coordinates
     const FP = zoneFollows(w, z);
+    // over an arched opening: the same layer cut along the arch (the panels keep their joints)
+    const overArch = (a, b, c, tag, panels) => {
+      let cells = null;
+      if (panels && C.M.panel && FP) {
+        const G = panelGrid(z, FP.sa, FP.sb, w.h);
+        cells = G.cols.flatMap(([x0, x1]) => G.rows.map(([z0, z1]) => ({ x0, x1, z0, z1 })));
+      }
+      const [y0, y1] = Y(a, b);
+      const qs = zoneArchPolys(w, z, cells);
+      if (qs.length) mb.tag(tag);
+      for (const q of qs) prismXZ(mb, q, y0, y1, c, c, c);
+    };
     const slab = (a, b, c, tag, panels) => {
+      overArch(a, b, c, tag, panels);
       if (FP) {
         mb2.tag(tag);
         const seg = zoneBend(z) === 'seg';
@@ -67379,7 +67409,8 @@ function zonesSpec(w, put, fins) {
       FP = zoneFollows(w, z),
       // along the face: with the rounded corners it wraps
       A = FP
-        ? zonePieces(w, z, FP, false).reduce((a, r) => a + (r.x1 - r.x0) * (r.z1 - r.z0), 0) / 1e6
+        ? (zonePieces(w, z, FP, false).reduce((a, r) => a + (r.x1 - r.x0) * (r.z1 - r.z0), 0) + zoneArchArea(w, z)) /
+          1e6
         : zoneArea(w, z);
     if (A <= 0) continue;
     const ral = z.ral ? z.ral + ' ' + ((RAL.find(r => r[0] === z.ral) || [])[1] || '') : z.col || '';
@@ -68115,8 +68146,51 @@ function tileLayoutAt(w, z, c, ox, oz) {
     px = W + j,
     pz = H + j;
   const sh = c.pat === 'half' ? px / 2 : c.pat === 'third' ? px / 3 : 0;
-  const ops = z._cuts || zoneCuts(w, z.side);
+  const all = z._cuts || zoneCuts(w, z.side),
+    ops = all.filter(o => !o.arch),
+    arcs = all.filter(o => o.arch);
   const out = [];
+  // a tile over an arch stays one piece: its outline goes along the curve
+  const overArch = (q, tx, tz) => {
+    let part = [{ q, poly: null }];
+    for (const a of arcs)
+      part = part.flatMap(p => {
+        if (p.poly || p.q.x1 <= a.x0 || p.q.x0 >= a.x1 || p.q.z1 <= a.arch.zs || p.q.z0 >= a.z1)
+          return p.poly ? [p] : rectSub(p.q, [a]).map(r => ({ q: r, poly: null }));
+        const low = p.q.z0 < a.z0 ? rectSub({ ...p.q, z1: a.z0 }, []).map(r => ({ q: r, poly: null })) : [];
+        return [
+          ...low,
+          ...cutByArch({ ...p.q, z0: Math.max(p.q.z0, a.z0) }, a).map(poly => ({ q: { ...p.q, ...boxXZ(poly) }, poly }))
+        ];
+      });
+    for (const { q: r, poly } of part) put(r, tx, tz, poly);
+  };
+  const put = (q, tx, tz, poly) => {
+    const pw = q.x1 - q.x0,
+      ph = q.z1 - q.z0;
+    out.push({
+      ...q,
+      w: pw,
+      h: ph,
+      full: !poly && pw >= W - 0.5 && ph >= H - 0.5,
+      cx: pw < W - 0.5,
+      cz: ph < H - 0.5,
+      tx,
+      tz,
+      orig: Math.round(tx) + ':' + Math.round(tz),
+      // the piece in the frame of its tile
+      loc: poly
+        ? poly.map(([x, y]) => [x - tx, y - tz])
+        : [
+            [q.x0 - tx, q.z0 - tz],
+            [q.x1 - tx, q.z0 - tz],
+            [q.x1 - tx, q.z1 - tz],
+            [q.x0 - tx, q.z1 - tz]
+          ],
+      A: poly ? areaXZ(poly) : pw * ph,
+      ...(poly ? { poly } : {})
+    });
+  };
   const r0 = Math.floor((z.z0 - oz) / pz) - 1,
     r1 = Math.ceil((z.z1 - oz) / pz) + 1;
   for (let r = r0; r <= r1; r++) {
@@ -68135,32 +68209,64 @@ function tileLayoutAt(w, z, c, ox, oz) {
         z1: Math.min(tz + H, z.z1)
       };
       if (p.x1 - p.x0 < 0.5 || p.z1 - p.z0 < 0.5) continue;
-      for (const q of rectSub(p, ops)) {
-        const pw = q.x1 - q.x0,
-          ph = q.z1 - q.z0;
-        out.push({
-          ...q,
-          w: pw,
-          h: ph,
-          full: pw >= W - 0.5 && ph >= H - 0.5,
-          cx: pw < W - 0.5,
-          cz: ph < H - 0.5,
-          tx,
-          tz,
-          orig: Math.round(tx) + ':' + Math.round(tz),
-          // the piece in the frame of its tile
-          loc: [
-            [q.x0 - tx, q.z0 - tz],
-            [q.x1 - tx, q.z0 - tz],
-            [q.x1 - tx, q.z1 - tz],
-            [q.x0 - tx, q.z1 - tz]
-          ],
-          A: pw * ph
-        });
-      }
+      for (const q of rectSub(p, ops))
+        if (arcs.length) overArch(q, tx, tz);
+        else put(q, tx, tz);
     }
   }
   return out;
+}
+/**
+ * A rectangle without an arched opening: what is left over the curve and beside the jambs (above the sill of the opening).
+ * @param {{x0:number,x1:number,z0:number,z1:number}} q rectangle not lower than the sill
+ * @param {object} a hole of zoneOpsRects with `arch`
+ * @returns {number[][][]} polygons [[x, z], …] — one, or two when the arch cuts the rectangle through
+ */
+function cutByArch(q, a) {
+  const { o, s0, s1 } = a.arch.op,
+    xc = (s0 + s1) / 2;
+  const arc = opOutline(o)
+    .slice(2)
+    .map(([x, z]) => [x + xc, z])
+    .reverse(); // left → right
+  // the lower edge of the rest: the bottom of the rectangle outside the jambs, the curve between them
+  const lo = [];
+  const at = x => topAtXZ([...arc, [a.x1, a.z0], [a.x0, a.z0]].reverse(), x);
+  if (q.x0 < a.x0) lo.push([q.x0, q.z0], [a.x0, q.z0]);
+  const xa = Math.max(q.x0, a.x0),
+    xb = Math.min(q.x1, a.x1);
+  lo.push([xa, at(xa)], ...arc.filter(p => p[0] > xa + 0.01 && p[0] < xb - 0.01), [xb, at(xb)]);
+  if (q.x1 > a.x1) lo.push([a.x1, q.z0], [q.x1, q.z0]);
+  const runs = [];
+  let cur = null;
+  const add = p => {
+    if (!cur) runs.push((cur = []));
+    const l = cur[cur.length - 1];
+    if (!l || Math.abs(l[0] - p[0]) > 0.01 || Math.abs(l[1] - p[1]) > 0.01) cur.push(p);
+  };
+  for (let i = 0; i < lo.length; i++) {
+    const p = [lo[i][0], Math.max(q.z0, lo[i][1])],
+      n = lo[i + 1];
+    if (p[1] < q.z1) add(p);
+    if (!n) break;
+    const m = [n[0], Math.max(q.z0, n[1])];
+    // the curve crosses the top of the rectangle: the rest is torn there
+    if (p[1] < q.z1 !== m[1] < q.z1) {
+      const k = (q.z1 - p[1]) / (m[1] - p[1]);
+      add([p[0] + (m[0] - p[0]) * k, q.z1]);
+      if (m[1] >= q.z1) cur = null;
+    }
+  }
+  return runs
+    .filter(r => r.length > 1)
+    .map(r => {
+      const e = r[r.length - 1],
+        poly = r.slice();
+      if (e[1] < q.z1 - 0.01) poly.push([e[0], q.z1]);
+      if (r[0][1] < q.z1 - 0.01) poly.push([r[0][0], q.z1]);
+      return poly;
+    })
+    .filter(p => p.length > 2 && areaXZ(p) > 100);
 }
 /** Tile start for a manual point: the joint, the tile centre or the tile corner lies at v. */
 function tileAnchor(v, size, j, anc) {
@@ -68194,7 +68300,15 @@ function tileLayout(w, z) {
     j = +c.j || 0;
   const mit = z._mit || tileMiterLines(w, z, c);
   const cuts = z._cuts || zoneCuts(w, z.side);
-  const key = JSON.stringify([c, z.x0, z.x1, z.z0, z.z1, cuts.map(r => [r.x0, r.x1, r.z0, r.z1]), mit]);
+  const key = JSON.stringify([
+    c,
+    z.x0,
+    z.x1,
+    z.z0,
+    z.z1,
+    cuts.map(r => [r.x0, r.x1, r.z0, r.z1, ...(r.arch ? [r.arch.op.o.shape, r.arch.zs] : [])]),
+    mit
+  ]);
   if (z._tl && z._tlk === key) return z._tl;
   let best = null;
   for (const ox of tileOrigins(z.x0, z.x1, W, j, c.ax, c.px, c.anc))
@@ -68274,7 +68388,7 @@ function tileMiterLines(w, z, c = tileCfg(z)) {
   if (mode === 'auto')
     for (const r of zoneOpsRects(w)) {
       const a = Math.max(r.z0, z.z0),
-        b = Math.min(r.z1, z.z1);
+        b = Math.min(r.arch ? r.arch.zs : r.z1, z.z1);
       if (b > a) {
         if (r.x0 > z.x0 + 1 && r.x0 < z.x1) out.push({ v: true, x: r.x0, a, b, rev: true });
         if (r.x1 < z.x1 - 1 && r.x1 > z.x0) out.push({ v: true, x: r.x1, a, b, rev: true });
@@ -68282,7 +68396,7 @@ function tileMiterLines(w, z, c = tileCfg(z)) {
       const xa = Math.max(r.x0, z.x0),
         xb = Math.min(r.x1, z.x1);
       if (xb > xa) {
-        if (r.z1 > z.z0 && r.z1 < z.z1 - 1) out.push({ v: false, z: r.z1, a: xa, b: xb, rev: true });
+        if (!r.arch && r.z1 > z.z0 && r.z1 < z.z1 - 1) out.push({ v: false, z: r.z1, a: xa, b: xb, rev: true });
         if (r.z0 > z.z0 + 1 && r.z0 < z.z1) out.push({ v: false, z: r.z0, a: xa, b: xb, rev: true });
       }
     }
@@ -68338,16 +68452,20 @@ function tileMeshes(mb, w, z, face, s, col) {
     g = +c.glue || 0,
     t = +c.t || 8;
   const Y = (a, b) => [face + s * a, face + s * b].sort((p, q) => p - q);
-  const rs = zoneRects(w, z);
+  const rs = zoneRects(w, z),
+    over = zoneArchPolys(w, z);
   mb.tag('Клеевой слой');
   {
     const [y0, y1] = Y(0, g);
     for (const r of rs) mb.box(r.x0, y0, r.z0, r.x1, y1, r.z1, '#9aa0a6');
+    for (const q of over) prismXZ(mb, q, y0, y1, '#9aa0a6', '#9aa0a6', '#9aa0a6');
   }
   mb.tag('Затирка швов');
   {
     const [y0, y1] = Y(g, g + t - 1);
-    for (const r of rs) mb.box(r.x0, y0, r.z0, r.x1, y1, r.z1, hexOk(c.jcol) ? c.jcol : '#cfd0cc');
+    const jc = hexOk(c.jcol) ? c.jcol : '#cfd0cc';
+    for (const r of rs) mb.box(r.x0, y0, r.z0, r.x1, y1, r.z1, jc);
+    for (const q of over) prismXZ(mb, q, y0, y1, jc, jc, jc);
   }
   mb.tag(z.k === 'stone' ? 'Керамогранит' : 'Плитка');
   const [y0, y1] = Y(g, g + t);
@@ -68361,15 +68479,9 @@ function tileMeshes(mb, w, z, face, s, col) {
     // seen from side A the wall's x runs to the left: an own picture is turned back and starts at the far edge of its tile
     mb.surf(surfDesc('tile', { fin: c.fin, pic, sz: pic ? [tW, tH] : null, flip: !!pic && s > 0 }));
     mb.surfAt(p.tx + (pic && s > 0 ? tW : 0), 0, p.tz);
-    mb.box(
-      p.x0,
-      y0,
-      p.z0,
-      p.x1,
-      y1,
-      p.z1,
-      bad ? rgbHex(hex2rgb(col).map((v, i) => (i === 0 ? Math.min(1, v * 1.15) : v * 0.85))) : col
-    );
+    const tc = bad ? rgbHex(hex2rgb(col).map((v, i) => (i === 0 ? Math.min(1, v * 1.15) : v * 0.85))) : col;
+    if (p.poly) prismXZ(mb, p.poly, y0, y1, tc, tc, tc);
+    else mb.box(p.x0, y0, p.z0, p.x1, y1, p.z1, tc);
   }
   mb.surf(null);
 }
@@ -68377,6 +68489,8 @@ function tileMeshes(mb, w, z, face, s, col) {
 function tilePics(c) {
   return Array.isArray(c.pics) ? c.pics.filter(r => typeof r === 'string' && r).slice(0, 6) : [];
 }
+/** The outline of an arched hole of zoneOpsRects in the frame of the wall. */
+const holeOutline = o => opOutline(o.arch.op.o).map(([x, z]) => [x + (o.arch.op.s0 + o.arch.op.s1) / 2, z]);
 function tileSVG(w, z) {
   const L = tileLayout(w, z),
     Wd = 290,
@@ -68391,14 +68505,20 @@ function tileSVG(w, z) {
   let h = `<svg viewBox="0 0 ${Wd} ${Hd}" width="100%" class="tilesvg" style="background:${hexOk(L.c.jcol) ? L.c.jcol : '#cfd0cc'}">`;
   for (const p of L.pieces) {
     const bad = (p.cx && p.w < mc) || (p.cz && p.h < mc);
-    h += `<rect x="${X(p.x0).toFixed(1)}" y="${Yv(p.z1).toFixed(1)}" width="${Math.max(0.5, (p.x1 - p.x0) * kx).toFixed(1)}" height="${Math.max(0.5, (p.z1 - p.z0) * k).toFixed(1)}" fill="${bad ? '#e5655c' : p.full ? col : col}" ${p.full ? '' : `stroke="${bad ? '#a32' : '#e0902f'}" stroke-width="1"`}/>`;
+    if (p.poly)
+      h += `<polygon points="${p.poly.map(([x, v]) => X(x).toFixed(1) + ',' + Yv(v).toFixed(1)).join(' ')}" fill="${esc(bad ? '#e5655c' : col)}" stroke="${bad ? '#a32' : '#e0902f'}" stroke-width="1"/>`;
+    else
+      h += `<rect x="${X(p.x0).toFixed(1)}" y="${Yv(p.z1).toFixed(1)}" width="${Math.max(0.5, (p.x1 - p.x0) * kx).toFixed(1)}" height="${Math.max(0.5, (p.z1 - p.z0) * k).toFixed(1)}" fill="${bad ? '#e5655c' : p.full ? col : col}" ${p.full ? '' : `stroke="${bad ? '#a32' : '#e0902f'}" stroke-width="1"`}/>`;
   }
   for (const o of z._cuts || zoneCuts(w, z.side)) {
     const a = Math.max(o.x0, z.x0),
       b = Math.min(o.x1, z.x1),
       c0 = Math.max(o.z0, z.z0),
       c1 = Math.min(o.z1, z.z1);
-    if (b > a && c1 > c0)
+    if (o.arch) {
+      const q = clipBox(holeOutline(o), { x0: z.x0, x1: z.x1, z0: z.z0, z1: z.z1 });
+      h += `<polygon points="${q.map(([x, v]) => X(x).toFixed(1) + ',' + Yv(v).toFixed(1)).join(' ')}" fill="#1b1e22"/>`;
+    } else if (b > a && c1 > c0)
       h += `<rect x="${X(a)}" y="${Yv(c1)}" width="${(b - a) * kx}" height="${(c1 - c0) * k}" fill="#1b1e22"/>`;
   }
   return h + '</svg>';
@@ -79774,6 +79894,9 @@ function wallLayers3D(w, exp = 0) {
           if (pcs.length) mb.solid(() => prismL(mb, q, pc.z0, pc.z1, col, dy));
           else prismL(mb, q, pc.z0, pc.z1, col, dy);
         }
+      // the layer over an arched opening
+      for (const op of wi.ops)
+        for (const poly of openingFills(op.o, (op.s0 + op.s1) / 2)) prismXZ(mb, poly, y0 + dy, y1 + dy, col, col, col);
     }
   };
   let k = 0;
@@ -97302,7 +97425,7 @@ function avLoad(z, R) {
     let Aop = 0;
     const az = avAz(o.n);
     for (const op of o.ops) {
-      const Ao = ((+op.w || 0) * (+op.h || 0)) / 1e6;
+      const Ao = isArched(op) ? opArea(op) : ((+op.w || 0) * (+op.h || 0)) / 1e6;
       Aop += Ao;
       if (op.type === 'window' || op.type === 'opening') {
         const I = avSun(az);
@@ -105085,7 +105208,7 @@ function heatLoss(z) {
         );
       });
       if (!inside) continue;
-      const Ao = (o.w * o.h) / 1e6;
+      const Ao = opArea(o);
       Aop += Ao;
       const U = o.type === 'window' ? winU(o) : o.type === 'door' ? (o.cfg && o.cfg.mode === 'entry' ? 1.5 : 2.0) : 2.0;
       Qo += Ao * U * dT;
@@ -112270,6 +112393,9 @@ function lightCeilIssues(add_) {
 
 
 
+
+
+
 /* ---------- catalogues (typical published values; check against the system catalogue before ordering) ---------- */
 const ALU_SYS = {
   alt_f50: {
@@ -112394,9 +112520,11 @@ function aluDefaults(w, h) {
     hcol: '#c8cbcc'
   };
 }
-/** Window config of a new aluminium glazing. */
-function winAluCfg(w, h) {
-  return { ...defWinCfg(w), kind: 'alu', alu: aluDefaults(w, h) };
+/** Window config of a new aluminium glazing; top — the shape of an arched one (its grid gets a transom on the springing line). */
+function winAluCfg(w, h, top) {
+  const cfg = { ...defWinCfg(w), kind: 'alu', alu: aluDefaults(w, h) };
+  if (top) aluArchFit({ w, h, shape: top, cfg });
+  return cfg;
 }
 const aluList = (s, total, n0) => {
   const v = String(s ?? '')
@@ -112479,6 +112607,17 @@ function aluModel(e) {
         z1 = zs[j + 1] - (j === nr - 1 ? face / 2 : imp / 2);
       cells.push({ i, j, t, x0, x1, z0, z1, hg: k.hg === 'R' ? 'R' : 'L', open: k.open === 'in' ? 'in' : 'out', door });
     }
+  // an arched top: the outer profile is bent along the arch, the fields are cut by it; only glass and panels take a shape that is not a rectangle
+  const arch = isRectOutline(e) ? null : aluArch(e, g, face);
+  if (arch)
+    for (const k of cells) {
+      const poly = clipBox(arch.inn, { x0: k.x0, x1: k.x1, z0: k.z0, z1: k.z1 });
+      if (!poly.length) k.off = true;
+      else if (areaXZ(poly) < (k.x1 - k.x0) * (k.z1 - k.z0) - 100) {
+        if (k.t !== 'glass' && k.t !== 'spandrel') ((k.was = k.t), (k.t = 'glass'), (k.door = false));
+        Object.assign(k, boxXZ(poly), { poly });
+      }
+    }
   // profile pieces: mullions full height (stick) / outer frame + imposts (frame systems); transoms between mullions
   const mulls = xs.map((x, i) => ({ x, i, w: i === 0 || i === nc ? face : imp, z0: zb + g, z1: zb + H - g }));
   const trans = [];
@@ -112489,8 +112628,23 @@ function aluModel(e) {
         hr = mulls[i + 1].w / 2;
       trans.push({ z: zs[j], j, i, x0: xs[i] + hl, x1: xs[i + 1] - hr, w: j === 0 || j === nr ? face : imp });
     }
+  if (arch) {
+    // straight pieces up to the arch; the piece `bow` stands for the bent profile (drawn as one ring with the side mullions)
+    mulls.forEach((m, i) => {
+      m.ring = i === 0 || i === nc;
+      m.z1 = m.ring ? arch.zs : topAtXZ(arch.inn, m.x);
+    });
+    for (let i = trans.length - 1; i >= 0; i--) {
+      const t = trans[i];
+      const q =
+        t.j === nr ? [] : clipBox(arch.inn, { x0: t.x0, x1: t.x1, z0: t.z - (t.j ? t.w / 2 : 0), z1: t.z + t.w / 2 });
+      if (t.j > 0 && !q.length) trans.splice(i, 1);
+      else if (t.j > 0) Object.assign(t, { x0: boxXZ(q).x0, x1: boxXZ(q).x1 });
+    }
+  }
   const Wp = (s, d) => add(add(O, mul(u, s)), mul(nI, T / 2 + d));
   return {
+    arch,
     I,
     c,
     A,
@@ -112528,6 +112682,43 @@ function aluModel(e) {
     O
   };
 }
+/** The arch of a curtain wall in the coordinates of its model: outlines of the opening, of the frame outside and inside, the springing line. */
+function aluArch(e, g, face) {
+  const hole = opOutline(e).map(([x, z]) => [x + e.w / 2, z]);
+  const A = archOf(e);
+  return {
+    ...A,
+    hole,
+    out: insetXZ(hole, g),
+    inn: insetXZ(hole, g + face),
+    zs: (+e.sill || 0) + A.straight,
+    cx: e.w / 2
+  };
+}
+/** The rows of the grid with a transom on the springing line of the arch, as text («1510, 0»); '0' — no height under it. */
+function aluArchRows(e) {
+  const A = archOf(e),
+    al = (e.cfg && e.cfg.alu) || {};
+  if (!A) return '';
+  const r = Math.round(A.straight - (+al.gap || 15) - (ALU_SYS[al.sys] || ALU_SYS.alt_f50).face / 2);
+  return r > 400 ? `${r}, 0` : '0';
+}
+/**
+ * The grid of a curtain wall that got an arched top: a transom on the springing line instead of the default rows (rows typed by the user are kept); the
+ * default door that no longer fits its row becomes glass.
+ * @param {object} e window element with cfg.alu and an arched top
+ * @param {string} [was] the rows made for the arch before the change (aluArchRows): they follow it
+ */
+function aluArchFit(e, was) {
+  const A = archOf(e),
+    al = e.cfg && e.cfg.alu;
+  if (!A || !al) return;
+  const D = aluDefaults(e.w, e.h);
+  if (al.rows !== D.rows && al.rows !== '0' && al.rows !== was) return;
+  const r = parseFloat(aluArchRows(e)) || 0;
+  al.rows = aluArchRows(e);
+  if (JSON.stringify(al.cells) === JSON.stringify(D.cells) && r < 2000) al.cells = {};
+}
 const aluHingeHigh = (M, k) => (k.hg === 'L' ? M.leftAtS1 : !M.leftAtS1);
 /** Door closer size by leaf width (EN 1154). */
 const aluCloser = w => (w <= 950 ? 'EN 3' : w <= 1100 ? 'EN 4' : w <= 1250 ? 'EN 5' : 'EN 6');
@@ -112563,19 +112754,60 @@ function buildAlu3(e) {
   const lines = [];
   // mullions and transoms (room side), pressure plates with caps (street side)
   mb.tag(M.stick ? 'Стойки' : 'Рама и импосты');
-  for (const m of M.mulls) {
-    mb.box(m.x - m.w / 2, M.dM0, m.z0, m.x + m.w / 2, M.dIn, m.z1, cI);
-    if (!M.stick) mb.box(m.x - m.w / 2, M.dOut, m.z0, m.x + m.w / 2, M.dM0 + 2, m.z1, cO);
+  // a straight profile of an arched curtain wall ends in the bent one
+  const zf = M.zb + M.g,
+    zi = M.arch && Math.min(...M.arch.inn.map(p => p[1]));
+  // down to the bottom of the frame: there are the lower transoms
+  const body = M.arch && M.arch.inn.map(([x, z]) => [x, z < zi + 0.5 ? zf : z]);
+  const bar = (x0, d0, z0_, x1, d1, z1, col) => {
+    if (!M.arch) return mb.box(x0, d0, z0_, x1, d1, z1, col);
+    const q = clipBox(body, { x0, x1, z0: z0_, z1: z1 + (x1 - x0 < z1 - z0_ ? 1e4 : 0) });
+    if (q.length) platePoly(mb, q, d0, d1, col);
+  };
+  if (M.arch) {
+    const F = M.arch,
+      zb = Math.min(...F.out.map(p => p[1]));
+    // the ring of the outer profile without its bottom: there — the lower transoms and the doors
+    const po = F.out.map(([x, z]) => [x, z < zb + 0.5 ? zb - M.face : z]);
+    const ringOf = (d0, d1, col) =>
+      profileRing(
+        mb,
+        0,
+        0,
+        0,
+        0,
+        [
+          [0, d0],
+          [M.face, d0],
+          [M.face, d1],
+          [0, d1]
+        ],
+        col,
+        po,
+        (p, q) => p[1] < zb && q[1] < zb
+      );
+    ringOf(M.dM0, M.dIn, cI);
+    if (!M.stick) ringOf(M.dOut, M.dM0 + 2, cO);
+    else {
+      mb.tag('Прижимная планка и декоративная крышка');
+      ringOf(M.dOut, M.dG0 - 2, cO);
+      mb.tag('Стойки');
+    }
+  }
+  const inner = M.arch ? M.mulls.filter(m => !m.ring) : M.mulls;
+  for (const m of inner) {
+    bar(m.x - m.w / 2, M.dM0, m.z0, m.x + m.w / 2, M.dIn, m.z1, cI);
+    if (!M.stick) bar(m.x - m.w / 2, M.dOut, m.z0, m.x + m.w / 2, M.dM0 + 2, m.z1, cO);
   }
   mb.tag(M.stick ? 'Ригели' : 'Рама и импосты');
   for (const t of M.trans) {
-    mb.box(t.x0, M.dM0, t.z - t.w / 2, t.x1, M.stick ? M.dM0 + M.Dt : M.dIn, t.z + t.w / 2, cI);
-    if (!M.stick) mb.box(t.x0, M.dOut, t.z - t.w / 2, t.x1, M.dM0 + 2, t.z + t.w / 2, cO);
+    bar(t.x0, M.dM0, t.z - t.w / 2, t.x1, M.stick ? M.dM0 + M.Dt : M.dIn, t.z + t.w / 2, cI);
+    if (!M.stick) bar(t.x0, M.dOut, t.z - t.w / 2, t.x1, M.dM0 + 2, t.z + t.w / 2, cO);
   }
   if (M.stick) {
     mb.tag('Прижимная планка и декоративная крышка');
-    for (const m of M.mulls) mb.box(m.x - m.w / 2, M.dOut, m.z0, m.x + m.w / 2, M.dG0 - 2, m.z1, cO);
-    for (const t of M.trans) mb.box(t.x0, M.dOut + 4, t.z - t.w / 2, t.x1, M.dG0 - 2, t.z + t.w / 2, cO);
+    for (const m of inner) bar(m.x - m.w / 2, M.dOut, m.z0, m.x + m.w / 2, M.dG0 - 2, m.z1, cO);
+    for (const t of M.trans) bar(t.x0, M.dOut + 4, t.z - t.w / 2, t.x1, M.dG0 - 2, t.z + t.w / 2, cO);
   }
   const ring = (a0, a1, b0, b1, w_, da, db, col, bot) => {
     mb.box(a0, da, b0, a1, db, b0 + (bot || w_), col);
@@ -112595,6 +112827,20 @@ function buildAlu3(e) {
   };
   for (const k of M.cells) {
     const bite = 12;
+    if (k.off) continue;
+    if (k.t === 'glass') {
+      const m = M.c.munt;
+      const bars =
+        m && m.on ? muntLayout(k.poly || rectXZ(k.x0, k.x1, k.z0, k.z1), { ...muntDefaults(), ...m }, M.arch) : [];
+      muntMesh(mb, bars, m, M.dG0, M.dG1, cO, cI);
+    }
+    if (k.poly) {
+      mb.tag(k.t === 'spandrel' ? 'Непрозрачные вставки' : 'Стеклопакеты');
+      const q = insetXZ(k.poly, -bite);
+      if (k.t === 'spandrel') platePoly(mb, q, M.dG0, M.dG1, A.spCol);
+      else platePoly(mb, q, M.dG0, M.dG1, GC, 0.3);
+      continue;
+    }
     if (k.t === 'glass') glass(k.x0 - bite, k.x1 + bite, k.z0 - bite, k.z1 + bite);
     else if (k.t === 'spandrel') {
       mb.tag('Непрозрачные вставки');
@@ -112707,7 +112953,7 @@ function drawAluPlan(o, col, ghost) {
   // fields at the cut height (≈ 1 m above the floor)
   const zc = M.zb + Math.min(1000, M.H / 2);
   for (const k of M.cells) {
-    if (!(zc >= k.z0 - 40 && zc <= k.z1 + 40)) continue;
+    if (k.off || !(zc >= k.z0 - 40 && zc <= k.z1 + 40)) continue;
     if (k.t === 'spandrel') {
       fillPoly(R(k.x0, k.x1, M.dG0, M.dG1), ghost ? null : hexA(M.A.spCol, 0.6), col, 0.8);
       continue;
@@ -112755,28 +113001,47 @@ function aluSpec(e, put, opens, wkit) {
   P_(
     opens,
     'alu' + id,
-    `Витраж ${sy.n.split(' — ')[0]} ${fmt(M.W - 2 * M.g)}×${fmt(M.H - 2 * M.g)}, ${M.nc}×${M.nr} полей (№${id})`,
+    `Витраж ${sy.n.split(' — ')[0]} ${M.arch ? 'арочный ' : ''}${fmt(M.W - 2 * M.g)}×${fmt(M.H - 2 * M.g)}, ${M.arch ? winTopTxt(e) + ', ' : ''}${M.nc}×${M.nr} полей (№${id})`,
     1,
     'шт'
   );
   const kit = wkit;
   const Lm = M.mulls.reduce((a, m) => a + (m.z1 - m.z0), 0) / 1000,
     Lt = M.trans.reduce((a, t) => a + (t.x1 - t.x0), 0) / 1000;
+  // the bent profile: along the outer edge of the frame
+  const Lb = M.arch ? archLenOf(M.arch.out, M.arch.zs) / 1000 : 0;
+  P_(
+    kit,
+    'bow' + A.sys + M.arch?.rTxt,
+    `Профиль ${sy.n.split(' — ')[0]} гнутый по арке ${M.arch?.rTxt} (по раме), м`,
+    Lb,
+    'м'
+  );
   if (M.stick) {
     P_(kit, 'm' + A.sys + M.Dm, `Стойка ${sy.n.split(' — ')[0]} 50×${M.Dm}, м (≈ ${aluKgm(M.Dm)} кг/м)`, Lm, 'м');
     P_(kit, 't' + A.sys + M.Dt, `Ригель ${sy.n.split(' — ')[0]} 50×${M.Dt}, м (≈ ${aluKgm(M.Dt)} кг/м)`, Lt, 'м');
-    P_(kit, 'pp' + A.sys, 'Прижимной профиль (прижимная планка), м', Lm + Lt, 'м');
-    P_(kit, 'cap' + A.sys, `Декоративная крышка, цвет снаружи, м`, Lm + Lt, 'м');
-    P_(kit, 'iso' + A.sys, 'Термоизолятор (термовставка) под прижимную планку, м', Lm + Lt, 'м');
+    P_(kit, 'pp' + A.sys, 'Прижимной профиль (прижимная планка), м', Lm + Lt + Lb, 'м');
+    P_(kit, 'cap' + A.sys, `Декоративная крышка, цвет снаружи, м`, Lm + Lt + Lb, 'м');
+    P_(kit, 'iso' + A.sys, 'Термоизолятор (термовставка) под прижимную планку, м', Lm + Lt + Lb, 'м');
     P_(kit, 'con' + A.sys, 'Соединитель ригель — стойка (Т-образный) с крепежом', M.trans.length * 2, 'шт');
-    P_(kit, 'scr', 'Саморез крепления прижимной планки (шаг 250 мм)', Math.ceil(((Lm + Lt) * 1000) / 250), 'шт');
+    P_(kit, 'scr', 'Саморез крепления прижимной планки (шаг 250 мм)', Math.ceil(((Lm + Lt + Lb) * 1000) / 250), 'шт');
   } else {
-    P_(kit, 'fr' + A.sys, `Профиль рамы ${sy.n.split(' — ')[0]}, м`, (2 * (M.W + M.H)) / 1000, 'м');
+    P_(
+      kit,
+      'fr' + A.sys,
+      `Профиль рамы ${sy.n.split(' — ')[0]}, м`,
+      M.arch ? (2 * (M.arch.zs - M.zb) + M.W) / 1000 : (2 * (M.W + M.H)) / 1000,
+      'м'
+    );
     P_(
       kit,
       'imp' + A.sys,
       `Импост ${sy.n.split(' — ')[0]}, м`,
-      Math.max(0, Lm - (2 * (M.H - 2 * M.g)) / 1000) + Math.max(0, Lt - (2 * (M.W - 2 * M.g)) / 1000),
+      M.arch
+        ? (M.mulls.filter(m => !m.ring).reduce((a, m) => a + m.z1 - m.z0, 0) +
+            M.trans.filter(t => t.j > 0).reduce((a, t) => a + t.x1 - t.x0, 0)) /
+            1000
+        : Math.max(0, Lm - (2 * (M.H - 2 * M.g)) / 1000) + Math.max(0, Lt - (2 * (M.W - 2 * M.g)) / 1000),
       'м'
     );
     P_(kit, 'imc' + A.sys, 'Импостное соединение (механическое) с крепежом', M.trans.length * 2, 'шт');
@@ -112789,7 +113054,31 @@ function aluSpec(e, put, opens, wkit) {
     sArea = 0,
     gasket = 0;
   for (const k of M.cells) {
+    if (k.off) continue;
     const bite = 12;
+    if (k.poly) {
+      // a field cut by the arch: the unit is made by a template, the size — of its bounding box
+      const q = insetXZ(k.poly, -bite),
+        b = boxXZ(q),
+        a = areaXZ(q) / 1e6;
+      gasket += perimXZ(q) / 1000;
+      if (k.t === 'spandrel') {
+        sArea += a;
+        continue;
+      }
+      const sz = `${Math.round(b.x1 - b.x0)}×${Math.round(b.z1 - b.z0)}`;
+      P_(
+        kit,
+        'gua' + A.glass + sz,
+        `Стеклопакет ${M.gl.n.split(',')[0]} по шаблону (под арку), габарит ${sz} мм`,
+        1,
+        'шт'
+      );
+      gArea += a;
+      gKg += a * M.gl.kg;
+      nGl++;
+      continue;
+    }
     let w = k.x1 - k.x0 + 2 * bite,
       h = k.z1 - k.z0 + 2 * bite;
     if (k.t === 'tt' || k.t === 'turn' || k.t === 'top') {
@@ -112840,6 +113129,18 @@ function aluSpec(e, put, opens, wkit) {
   );
   P_(kit, 'sp', 'Непрозрачная вставка: сэндвич-панель 32 мм / спандрельное стекло, м²', sArea, 'м²');
   P_(kit, 'gk', 'Уплотнитель EPDM наружный + внутренний, м', gasket * 2, 'м');
+  const mu = c => (c.munt && c.munt.on ? { ...muntDefaults(), ...c.munt } : null);
+  const mc = mu(M.c);
+  if (mc)
+    P_(
+      kit,
+      'munt' + mc.kind + mc.w,
+      `Раскладка ${mc.w} мм, ${MUNT_KIND[mc.kind].toLowerCase()}, м`,
+      M.cells
+        .filter(k => !k.off && k.t === 'glass')
+        .reduce((a, k) => a + muntLen(muntLayout(k.poly || rectXZ(k.x0, k.x1, k.z0, k.z1), mc, M.arch)), 0),
+      'м'
+    );
   P_(kit, 'gb', 'Подкладки под стеклопакет: опорные (2) + дистанционные (4)', nGl * 6, 'шт');
   // sashes and doors
   for (const k of M.cells) {
@@ -112898,7 +113199,7 @@ function aluSpec(e, put, opens, wkit) {
     }
   }
   // mounting
-  const per = (2 * (M.W + M.H)) / 1000;
+  const per = M.arch ? perimXZ(M.arch.hole) / 1000 : (2 * (M.W + M.H)) / 1000;
   const nM = M.mulls.length;
   if (M.stick) {
     P_(kit, 'br', 'Кронштейн крепления стойки к основанию (неподвижный / подвижный)', nM * 2, 'шт');
@@ -112930,10 +113231,16 @@ function aluChecks(e) {
   if (M.gl.t > M.sy.gmax) W('bad', `Стеклопакет ${M.gl.t} мм толще, чем принимает система (до ${M.sy.gmax} мм).`);
   if (M.sy.cold && M.gl.t > 24) W('info', 'Холодная система: тёплые стеклопакеты в ней не дают теплового эффекта.');
   for (const k of M.cells) {
+    if (k.off) continue;
     const w = k.x1 - k.x0,
       h = k.z1 - k.z0,
-      A = (w * h) / 1e6;
+      A = k.poly ? areaXZ(k.poly) / 1e6 : (w * h) / 1e6;
     const nm = `Поле ${k.i + 1}×${k.j + 1}`;
+    if (k.was)
+      W(
+        'warn',
+        `${nm}: заходит на арку — створка и дверь бывают только в прямоугольном поле, построено глухое остекление. Поставьте ригель на пяте арки.`
+      );
     if (k.t === 'glass' || k.t === 'spandrel') {
       if (k.t === 'glass' && (A > 7 || A * M.gl.kg > 250))
         W(
@@ -113121,6 +113428,16 @@ defineTools({
     title: 'Витраж алюминиевый · ВИТРАЖ',
     icon: '<path d="M2.5 3h15v14h-15z"/><path d="M7.5 3v14M12.5 3v14M2.5 11h15"/><path d="M9 17v-5.5h2V17" opacity=".7"/>',
     help: 'Витраж: щелчок на стене — проём в пол на ширину [Ширина]; в свойствах — система, сетка полей, двери, створки, стеклопакет.'
+  },
+  winarch: {
+    title: 'Окно арочное · ОКНОАРКА',
+    icon: '<path d="M4 17.5V10a6 6 0 0 1 12 0v7.5z"/><path d="M4 10h12M10 10v7.5M10 10L5.8 5.8M10 10l4.2-4.2"/>',
+    help: 'Окно с арочным верхом: щелчок на стене. Форма (полуциркульная, лучковая, трёхцентровая, эллиптическая, стрельчатая), стрела, импост на пяте и раскладка — в свойствах.'
+  },
+  vitrarch: {
+    title: 'Витраж арочный · ВИТРАЖАРКА',
+    icon: '<path d="M2.5 17.5V10a7.5 7.5 0 0 1 15 0v7.5z"/><path d="M2.5 10h15M7.5 3v14.5M12.5 3v14.5"/>',
+    help: 'Алюминиевый витраж с арочным верхом: щелчок на стене. Форма и стрела, сетка полей и раскладка — в свойствах.'
   }
 });
 
@@ -134438,7 +134755,7 @@ function drawDims3(it, cam) {
     if (ang > Math.PI / 2) ang -= Math.PI;
     if (ang < -Math.PI / 2) ang += Math.PI;
     const m = { x: (P1.x + P2.x) / 2 - Math.sin(ang) * 0.8, y: (P1.y + P2.y) / 2 + Math.cos(ang) * 0.8 };
-    T(m.x, m.y, String(Math.round(g.val)), d.h || 2.5, 'center', { rot: -ang });
+    T(m.x, m.y, d.txt || String(Math.round(g.val)), d.h || 2.5, 'center', { rot: -ang });
   }
   ctx.restore();
 }
@@ -137793,6 +138110,24 @@ function addStarterSet() {
   const s3 = addSheet('Аксонометрия');
   addCamVp(s3, { view: 'iso', w: 250, h: 170, style: 'revit', title: 'Общий вид' });
 }
+/** Puts the dimensions of the arched windows and openings seen by a 3D viewport into it (the old ones are replaced); returns their number. */
+function vpArchDims(it) {
+  const f = vpDirOf(it),
+    l = Math.hypot(...f) || 1,
+    fn = f.map(v => v / l);
+  it.dims3 = (it.dims3 || []).filter(d => !d.ow);
+  let n = 0;
+  // an elevation / a section shows its own depth: the walls behind it get no dimensions
+  const s = it.src.from != null ? byId(it.src.from) : null,
+    cut = s && s.a && s.b ? { a: s.a, b: s.b, depth: +it.src.depth || +(s.vw || {}).depth || 4000 } : null;
+  for (const e of query(['window', 'opening']))
+    if (visible(e) && (!cut || archInView(e, fn, cut))) {
+      const ds = archSheetDims(e, fn);
+      it.dims3.push(...ds);
+      n += ds.length;
+    }
+  return n;
+}
 
 /* ---------- 3D dimension command ---------- */
 const AXP = { xy: [0, 0, 1], xz: [0, 1, 0], yz: [1, 0, 0] };
@@ -138436,9 +138771,9 @@ function itemPanel(sh, it) {
     h += `<label class="fl fx">${ip('src.allLv', 'b', it.src.allLv === false ? '' : 'checked')} все этажи</label>`;
     h += fl('Горизонтальный разрез на высоте, мм (0 — нет)', ip('src.cutZ'));
     if (it.src.ids) h += `<p class="hint">Только объекты: ${it.src.ids.length} шт.</p>`;
-    h += `<div class="btnrow"><button class="btn pri" data-ia="dim3">Размер 3D</button>${queryAny('molding') ? `<button class="btn" data-ia="mldim" title="Цепочки отступов молдингов на стенах, обращённых к виду, и размеры из редактора раскладки">${(it.dims3 || []).some(d => d.ml) ? 'Обновить размеры молдингов' : 'Размеры молдингов'}</button>` : ''}</div>`;
+    h += `<div class="btnrow"><button class="btn pri" data-ia="dim3">Размер 3D</button>${queryAny('molding') ? `<button class="btn" data-ia="mldim" title="Цепочки отступов молдингов на стенах, обращённых к виду, и размеры из редактора раскладки">${(it.dims3 || []).some(d => d.ml) ? 'Обновить размеры молдингов' : 'Размеры молдингов'}</button>` : ''}${queryAny('window', isArched) || queryAny('opening', isArched) ? `<button class="btn" data-ia="owdim" title="Арочные окна, витражи и проёмы стен, обращённых к виду: ширина, высота, высота до пяты, радиус">${(it.dims3 || []).some(d => d.ow) ? 'Обновить размеры арочных окон' : 'Размеры арочных окон'}</button>` : ''}</div>`;
     if ((it.dims3 || []).length)
-      h += `<div class="shdims">${it.dims3.map((d, i) => `<div>${Math.round(dim3Geo(d).val)} мм · ${esc(d.pl.toUpperCase())}${esc(d.m !== 'al' ? ' · ось ' + d.m.toUpperCase() : '')}<button class="x" data-idel="${i}" aria-label="Удалить размер">×</button></div>`).join('')}</div>`;
+      h += `<div class="shdims">${it.dims3.map((d, i) => `<div>${d.txt ? esc(d.txt) : Math.round(dim3Geo(d).val) + ' мм'} · ${esc(d.pl.toUpperCase())}${esc(d.m !== 'al' ? ' · ось ' + d.m.toUpperCase() : '')}<button class="x" data-idel="${i}" aria-label="Удалить размер">×</button></div>`).join('')}</div>`;
   }
   if (it.t === 'img') {
     const cur =
@@ -138857,6 +139192,10 @@ function bindPanel(el) {
               n += ds.length;
             }
           log(n ? `Размеры молдингов: ${n} на виде` : 'Нет молдингов на стенах, обращённых к этому виду', !n);
+        }
+        if (a === 'owdim') {
+          const n = vpArchDims(it);
+          log(n ? `Размеры арочных окон: ${n} на виде` : 'Нет арочных окон на стенах, обращённых к этому виду', !n);
         }
         if (a === 'fit') winFit(it);
         if (a === 'del') {
@@ -140639,8 +140978,19 @@ function od2d() {
     const x0 = X(o.x0),
       x1 = X(o.x1);
     c.fillStyle = '#14171b';
-    c.fillRect(Math.min(x0, x1), Y(o.z1), Math.abs(x1 - x0), (o.z1 - o.z0) * k);
     c.strokeStyle = '#f0b45e';
+    if (isArched(o.d)) {
+      // an arched opening: its own outline
+      c.beginPath();
+      opOutline(o.d).forEach(([x, z], i) => c[i ? 'lineTo' : 'moveTo'](X((o.x0 + o.x1) / 2 + x), Y(z)));
+      c.closePath();
+      c.fill();
+      c.setLineDash([5, 3]);
+      c.stroke();
+      c.setLineDash([]);
+      continue;
+    }
+    c.fillRect(Math.min(x0, x1), Y(o.z1), Math.abs(x1 - x0), (o.z1 - o.z0) * k);
     c.setLineDash([5, 3]);
     c.strokeRect(Math.min(x0, x1), Y(o.z1), Math.abs(x1 - x0), (o.z1 - o.z0) * k);
     c.setLineDash([]);
@@ -150359,16 +150709,7 @@ function initAgent() {
 
 
 
-const OPSHAPE = {
-  rect: 'Прямоугольный',
-  arch: 'Арка полуциркульная',
-  segment: 'Арка лучковая (сегментная)',
-  ellipse: 'Арка эллиптическая',
-  gothic: 'Арка стрельчатая',
-  slope: 'Скошенный верх',
-  trap: 'Трапеция (сужение кверху)',
-  poly: 'Произвольный контур'
-};
+
 const OPREVEAL = {
   plaster: 'Откосы: штукатурка + арочный уголок',
   gkl: 'Откосы: ГКЛ (гнутый на арке)',
@@ -150395,144 +150736,12 @@ function opDefaults() {
 }
 const opShapeName = o => OPSHAPE[o.shape] || OPSHAPE.rect;
 
-/**
- * Outline of the opening in wall-local coordinates: x along the wall from −w/2 to +w/2 (centre at o.t),
- * z from the floor. Counter-clockwise, starting at the bottom left. Bounding box: w × h above sill.
- */
-function opOutline(o, segs = 10) {
-  const w = +o.w,
-    h = +o.h,
-    s = +o.sill || 0,
-    x0 = -w / 2,
-    x1 = w / 2,
-    top = s + h;
-  const f = clamp(+o.rise || 0, 1, h - 1);
-  let pts;
-  const arcTop = (cx, cz, R, aFrom, aTo) => {
-    const k = Math.max(4, Math.ceil((Math.abs(aTo - aFrom) / Math.PI) * segs * 2));
-    return Array.from({ length: k + 1 }, (_, i) => {
-      const a = aFrom + ((aTo - aFrom) * i) / k;
-      return [cx + R * Math.cos(a), cz + R * Math.sin(a)];
-    });
-  };
-  switch (o.shape) {
-    case 'arch': {
-      const R = w / 2,
-        zs = Math.max(s + 1, top - R);
-      pts = [[x0, s], [x1, s], ...arcTop(0, zs, R, 0, Math.PI)];
-      break;
-    }
-    case 'segment': {
-      const ff = Math.min(f, w / 2),
-        R = (ff * ff + (w * w) / 4) / (2 * ff),
-        zc = top - R,
-        a = Math.asin(clamp(w / 2 / R, -1, 1));
-      pts = [[x0, s], [x1, s], ...arcTop(0, zc, R, Math.PI / 2 - a, Math.PI / 2 + a)];
-      pts[2][1] = Math.max(pts[2][1], s + 1);
-      pts[pts.length - 1][1] = Math.max(pts[pts.length - 1][1], s + 1);
-      break;
-    }
-    case 'ellipse': {
-      const zs = Math.max(s + 1, top - f),
-        k = segs * 2;
-      pts = [
-        [x0, s],
-        [x1, s]
-      ];
-      for (let i = 0; i <= k; i++) {
-        const a = (Math.PI * i) / k;
-        pts.push([(w / 2) * Math.cos(a), zs + f * Math.sin(a)]);
-      }
-      break;
-    }
-    case 'gothic': {
-      const ff = Math.max(f, w / 2 + 1),
-        c = (ff * ff - (w * w) / 4) / w,
-        R = w / 2 + c,
-        zs = Math.max(s + 1, top - ff);
-      const aR = Math.atan2(ff, c); // arc of the right half: centre (−c, zs), from angle 0 to aR
-      const right = arcTop(-c, zs, R, 0, aR),
-        left = arcTop(c, zs, R, Math.PI - aR, Math.PI);
-      pts = [[x0, s], [x1, s], ...right, ...left.slice(1)];
-      break;
-    }
-    case 'slope':
-      pts = [
-        [x0, s],
-        [x1, s],
-        [x1, s + clamp(+o.hR || h, 10, h)],
-        [x0, s + clamp(+o.hL || h, 10, h)]
-      ];
-      break;
-    case 'trap': {
-      const wt = clamp(+o.wt || w, 10, w);
-      pts = [
-        [x0, s],
-        [x1, s],
-        [wt / 2, top],
-        [-wt / 2, top]
-      ];
-      break;
-    }
-    case 'poly': {
-      const q = parsePolyStr(o.poly);
-      if (q.length >= 3) {
-        const xs = q.map(p => p[0]),
-          zs = q.map(p => p[1]);
-        const mx = Math.min(...xs),
-          Mx = Math.max(...xs),
-          mz = Math.min(...zs),
-          Mz = Math.max(...zs);
-        const sx = w / Math.max(1, Mx - mx),
-          sz = h / Math.max(1, Mz - mz);
-        pts = q.map(([x, z]) => [x0 + (x - mx) * sx, s + (z - mz) * sz]);
-        if (polyArea(pts.map(([x, z]) => P(x, z))) < 0) pts.reverse();
-        break;
-      }
-    }
-    // falls through to a rectangle for an invalid polygon
-    default:
-      pts = [
-        [x0, s],
-        [x1, s],
-        [x1, top],
-        [x0, top]
-      ];
-  }
-  // rounded corners: upper corners get r, corners on the bottom line get rb (only above the floor)
-  if ((+o.r || 0) > 0 || ((+o.rb || 0) > 0 && s > 0)) {
-    const P2 = pts.map(([x, z]) => P(x, z));
-    const R = filletPoly(
-      P2,
-      i => {
-        const onBottom = Math.abs(pts[i][1] - s) < 0.5;
-        if (onBottom) return s > 0 ? +o.rb || 0 : 0;
-        // vertices that are already part of an arc are not rounded again
-        const a = pts[(i - 1 + pts.length) % pts.length],
-          b = pts[(i + 1) % pts.length];
-        const da = Math.hypot(a[0] - pts[i][0], a[1] - pts[i][1]),
-          db = Math.hypot(b[0] - pts[i][0], b[1] - pts[i][1]);
-        return Math.min(da, db) < Math.min(w, h) / (segs * 1.5) ? 0 : +o.r || 0;
-      },
-      Math.max(4, segs / 2)
-    );
-    pts = R.map(p => [p.x, p.y]);
-  }
-  return pts;
-}
-function parsePolyStr(s) {
-  return String(s || '')
-    .split(/[;\n]/)
-    .map(t => t.split(/[, ]+/).filter(Boolean).map(Number))
-    .filter(a => a.length >= 2 && a.every(isFinite))
-    .map(a => [a[0], a[1]]);
-}
-const isRectOutline = o =>
-  (o.shape || 'rect') === 'rect' && !((+o.r || 0) > 0) && !((+o.rb || 0) > 0 && (+o.sill || 0) > 0);
-/** Area of the opening, m² (real outline). Works for doors and windows too (rectangles). */
+/** True for an empty opening or a window whose outline is not a rectangle. */
+const isShaped = o => (o.type === 'opening' || o.type === 'window') && !isRectOutline(o);
+/** Area of the opening, m² (real outline). Works for doors and windows too. */
 function opArea(o) {
-  if (o.type !== 'opening' || isRectOutline(o)) return (o.w * o.h) / 1e6;
-  return Math.abs(polyArea(opOutline(o).map(([x, z]) => P(x, z)))) / 1e6;
+  if (!isShaped(o)) return (o.w * o.h) / 1e6;
+  return areaXZ(o.type === 'window' ? opOutline(o, 48) : opOutline(o)) / 1e6;
 }
 /** Perimeter of the opening except the bottom on the floor (= length of reveals), mm; and the curved part of it. */
 function opReveal(o) {
@@ -150555,7 +150764,7 @@ function opReveal(o) {
  * polygons in wall-local (x, z), x measured from the wall start. Used by the 3D wall.
  */
 function openingFills(o, t) {
-  if (o.type === 'window') {
+  if (o.type === 'window' && !isShaped(o)) {
     // balcony block: the wall under the window part stays
     const R = winOpRects(o, -o.w / 2, o.w / 2);
     if (R.length < 2) return [];
@@ -150570,7 +150779,7 @@ function openingFills(o, t) {
       ]
     ];
   }
-  if (o.type !== 'opening' || isRectOutline(o)) return [];
+  if (!isShaped(o)) return [];
   const { upper, lower, s, top } = opChains(o);
   const X0 = -o.w / 2,
     X1 = o.w / 2;
@@ -150582,6 +150791,56 @@ function openingFills(o, t) {
     if (Math.abs(polyArea(lo.map(([x, z]) => P(x, z)))) > 50) out.push(lo);
   }
   return out.map(poly => poly.map(([x, z]) => [x + t, z]));
+}
+/**
+ * The corners of the bounding box of a shaped opening that are wall again, in pieces that a clip by a rectangle never tears apart: over the arch — the
+ * left and the right half, under the rounded lower corners — the same. Used by everything that covers the wall: finish, tiles, plasterboard, layers.
+ * @param {object} o opening or window
+ * @param {number} t centre of the opening along the wall
+ * @returns {number[][][]} polygons in wall-local (x, z); [] — a rectangular opening
+ */
+function openingCorners(o, t) {
+  if (!isShaped(o)) return [];
+  const { upper, lower, s, top } = opChains(o);
+  const X = o.w / 2,
+    out = [];
+  const halves = (ch, zf, hi) => {
+    let m = 0;
+    ch.forEach((p, i) => {
+      if (hi ? p[1] > ch[m][1] : p[1] < ch[m][1]) m = i;
+    });
+    for (const part of [ch.slice(0, m + 1), ch.slice(m)]) {
+      if (part.length < 2) continue;
+      const a = part[0],
+        b = part[part.length - 1];
+      const q = [...part.map(p => p.slice()), [b[0], zf], [a[0], zf]];
+      if (areaXZ(q) > 50) out.push(q);
+    }
+  };
+  halves(upper, top, true);
+  if (s > 0) halves(lower, s, false);
+  // a side that leans in (a trapezoid, a free outline) leaves a strip beside it: the whole filling is taken as it is
+  if (Math.abs(upper[0][0] - X) > 0.5 || Math.abs(upper[upper.length - 1][0] + X) > 0.5) return openingFills(o, t);
+  return out.map(poly => poly.map(([x, z]) => [x + t, z]));
+}
+/**
+ * The corners over the arches of the openings of a wall inside the given rectangles.
+ * @param {object[]} ops openings of wallInfo(w): { o, s0, s1 }
+ * @param {{x0:number,x1:number,z0:number,z1:number}[]} rects cells (sheets, panels, the zone itself)
+ * @returns {{poly:number[][], r:object, o:object}[]} pieces: the polygon (x, z), its cell and its opening
+ */
+function cornerPieces(ops, rects) {
+  const out = [];
+  for (const { o, s0, s1 } of ops)
+    for (const c of openingCorners(o, (s0 + s1) / 2)) {
+      const B = boxXZ(c);
+      for (const r of rects) {
+        if (r.x1 <= B.x0 || r.x0 >= B.x1 || r.z1 <= B.z0 || r.z0 >= B.z1) continue;
+        const poly = clipBox(c, r);
+        if (poly.length) out.push({ poly, r, o });
+      }
+    }
+  return out;
 }
 /** Upper chain (right → left) and lower chain (left → right) of the outline, centred local x, z from the floor. */
 function opChains(o) {
@@ -150615,7 +150874,7 @@ function opChains(o) {
  *  - L: total length of the bent ПН, mm.
  */
 function opFrame(o, step = 200) {
-  if (o.type !== 'opening' || isRectOutline(o)) return null;
+  if (!isShaped(o)) return null;
   const { upper, lower, s, top } = opChains(o);
   const runsOf = (ch, zFlat) => {
     const runs = [];
@@ -150667,14 +150926,16 @@ function prismXZ(mb, poly, y0, y1, colFace0, colFace1, colSide) {
   if (poly.length < 3) return;
   for (const t of triPolyXY(poly)) {
     const [a, b, c] = t.map(i => poly[i]);
-    mb.tri3(colFace0, [a[0], y0, a[1]], [c[0], y0, c[1]], [b[0], y0, b[1]]);
-    mb.tri3(colFace1, [a[0], y1, a[1]], [b[0], y1, b[1]], [c[0], y1, c[1]]);
+    mb.tri3(colFace0, [a[0], y0, a[1]], [b[0], y0, b[1]], [c[0], y0, c[1]]);
+    mb.tri3(colFace1, [a[0], y1, a[1]], [c[0], y1, c[1]], [b[0], y1, b[1]]);
   }
-  for (let i = 0; i < poly.length; i++) {
-    const a = poly[i],
-      b = poly[(i + 1) % poly.length];
-    mb.tri3(colSide, [a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]]);
-    mb.tri3(colSide, [a[0], y0, a[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]);
+  // the sides look out of the outline whichever way it goes
+  const ring = polyArea(poly.map(([x, z]) => P(x, z))) < 0 ? poly.slice().reverse() : poly;
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i],
+      b = ring[(i + 1) % ring.length];
+    mb.tri3(colSide, [a[0], y0, a[1]], [b[0], y1, b[1]], [b[0], y0, b[1]]);
+    mb.tri3(colSide, [a[0], y0, a[1]], [a[0], y1, a[1]], [b[0], y1, b[1]]);
   }
 }
 
@@ -150838,7 +151099,9 @@ XT.opening = {
       ['Высота (до верха), мм', 'h', 'n'],
       ['Низ от пола, мм', 'sill', 'n']
     ];
-    if (['segment', 'ellipse', 'gothic'].includes(e.shape)) rows.push(['Стрела арки, мм', 'rise', 'n']);
+    if (hasRise(e)) rows.push(['Стрела арки, мм', 'rise', 'n']);
+    const AR = archOf(e);
+    if (AR) rows.push(['Высота до пяты', `${fmt(Math.round(AR.straight))} мм, ${AR.rTxt}`, 'r']);
     if (e.shape === 'slope') rows.push(['Высота слева, мм', 'hL', 'n'], ['Высота справа, мм', 'hR', 'n']);
     if (e.shape === 'trap') rows.push(['Ширина вверху, мм', 'wt', 'n']);
     if (e.shape === 'poly') rows.push(['Контур x,z; x,z … (мм)', 'poly', 't']);
@@ -150870,6 +151133,12 @@ XT.opening = {
   },
   onSet(e, p) {
     if (p === 'shape' && e.shape === 'arch') e.h = Math.max(e.h, e.w / 2 + 200);
+    if (isArched(e) && ['shape', 'w', 'h', 'rise'].includes(p)) {
+      const q = archHold(e);
+      e.h = q.h;
+      if (hasRise(e)) e.rise = q.rise;
+      if (q.notes.length) log(q.notes.join('; '), true);
+    }
     if (p === 'shape' && e.shape === 'slope') e.h = Math.max(+e.hL || 0, +e.hR || 0) || e.h;
     if (p === 'hL' || p === 'hR') e.h = Math.max(+e.hL || 0, +e.hR || 0);
   },
@@ -154953,7 +155222,8 @@ function layoutData() {
         x0: Math.max(o.x0, z.x0),
         x1: Math.min(o.x1, z.x1),
         z0: Math.max(o.z0, z.z0),
-        z1: Math.min(o.z1, z.z1)
+        z1: Math.min(o.z1, z.z1),
+        ...(o.arch ? { arch: o.arch } : {})
       }))
       .filter(o => o.x1 > o.x0 && o.z1 > o.z0);
     const rq = r => [
@@ -154963,7 +155233,7 @@ function layoutData() {
       [r.x0, r.z1]
     ];
     const pieces = L.pieces.map(p => ({
-      poly: rq(p),
+      poly: p.poly || rq(p),
       no: p.no,
       lbl: p.full ? '' : String(p.no),
       full: p.full,
@@ -154982,7 +155252,7 @@ function layoutData() {
     return {
       title: `${mat} ${L.W}×${L.H}×${c.t} — стена №${w.id}, сторона ${z.side > 0 ? 'А' : 'Б'}, зона ${LYV.i + 1}`,
       outline: [rq({ x0: z.x0, x1: z.x1, z0: z.z0, z1: z.z1 })],
-      holes: ops.map(rq),
+      holes: ops.map(o => (o.arch ? clipBox(holeOutline(o), z) : rq(o))),
       area: R,
       pieces,
       groups: [
@@ -175201,6 +175471,7 @@ function xBoot() {
     sheetCanvas,
     addPlanVp,
     addCamVp,
+    vpArchDims,
     addImg,
     addSpec,
     openVed,
@@ -178482,6 +178753,8 @@ for (const [id, v] of Object.entries(SND_WALLS)) CTPL[id] = { n: v.n, ac: id, la
 
 
 
+
+
 /** Names of the opening types for the messages. */
 const OPN_NAME = { door: 'дверь', window: 'окно', opening: 'проём' };
 /** Length (mm) of the stretch two straight walls share when they lie one on another (axes within half the thinner wall, parallel, same heights); 0 otherwise. */
@@ -178551,6 +178824,10 @@ checkRule('door-window', {
     if (e.type === 'window' && e.cfg && e.cfg.kind === 'alu') {
       const I = opInfo(e);
       for (const [l, m] of aluChecks(e)) add_(e, l, 'Витраж: ' + m, I ? I.c : null);
+    }
+    if (e.type === 'window' && isArched(e) && !(e.cfg && e.cfg.kind === 'alu')) {
+      const I = opInfo(e);
+      for (const [l, m] of winArchChecks(e)) add_(e, l, 'Арочное окно: ' + m, I ? I.c : null);
     }
     const w = byId(e.host);
     if (w && (w.bearing || isRC(w)) && !(e.meta && /усилен|проект/i.test(e.meta.note || '')))
@@ -184884,6 +185161,219 @@ function glassSheets(e) {
   };
 }
 
+// ===== blocks/building/openings/glazing-bars.js =====
+/**
+ * blocks/building/openings/glazing-bars.js
+ *
+ * Glazing bars of a window («раскладка», шпросы): a grid of bars in every glass, cut by the arch, and rays in the arched part with an inner arc. The
+ * layout is plain geometry (muntLayout: flat polygons in the plane of the glass), the 3D parts are laid from it (muntMesh); the specification takes the
+ * lengths from the same layout. The settings live in the window, `cfg.munt` (muntDefaults); no settings — no bars, as in the old projects.
+ */
+
+
+
+
+/** Where the bars are. */
+const MUNT_KIND = { in: 'Внутри стеклопакета', over: 'Накладная с двух сторон' };
+/** What fills the arched part. */
+const MUNT_TOP = { rays: 'Лучи', grid: 'Сетка, подрезанная аркой', none: 'Без раскладки' };
+/**
+ * Settings of the bars: kind, w — visible width, nx × nz — fields of one glass (in an arched one — under the springing line), top — the arched part, rays —
+ * their number, ray0 — the angle of the first ray from the horizon (0 — evenly), ring — the inner arc, ringK — its radius in % of the arch.
+ */
+function muntDefaults() {
+  return {
+    on: false,
+    kind: 'in',
+    w: 26,
+    nx: 2,
+    nz: 3,
+    top: 'rays',
+    rays: 2,
+    ray0: 45,
+    ring: false,
+    ringK: 40
+  };
+}
+/** The part of a polygon inside a convex counter-clockwise outline. */
+function clipConvexXZ(pts, by) {
+  let q = pts;
+  for (let i = 0; i < by.length && q.length; i++) {
+    const a = by[i],
+      b = by[(i + 1) % by.length],
+      l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (l < 1e-6) continue;
+    const nx = -(b[1] - a[1]) / l,
+      nz = (b[0] - a[0]) / l;
+    q = clipHalfXZ(q, nx, nz, nx * a[0] + nz * a[1]);
+  }
+  return areaXZ(q) < 1 ? [] : q;
+}
+/** Distance from c along the unit vector (dx, dz) to the convex outline. */
+function rayOut(c, dx, dz, by) {
+  let r = Infinity;
+  for (let i = 0; i < by.length; i++) {
+    const a = by[i],
+      b = by[(i + 1) % by.length];
+    const ex = b[0] - a[0],
+      ez = b[1] - a[1],
+      k = dx * ez - dz * ex;
+    if (Math.abs(k) < 1e-9) continue;
+    const t = ((a[0] - c[0]) * ez - (a[1] - c[1]) * ex) / k,
+      s = ((a[0] - c[0]) * dz - (a[1] - c[1]) * dx) / k;
+    if (t > 1e-6 && s >= -1e-6 && s <= 1 + 1e-6) r = Math.min(r, t);
+  }
+  return isFinite(r) ? r : 0;
+}
+/** Angles of the rays, radians from the right horizon: n rays from ray0 to 180° − ray0, or evenly over the half-turn when ray0 is 0. */
+function rayAngles(n, ray0) {
+  const k = clamp(Math.round(+n || 0), 0, 24);
+  if (!k) return [];
+  if (k === 1) return [Math.PI / 2];
+  const f = clamp(+ray0 || 0, 0, 85);
+  const a0 = f > 0 ? f : 180 / (k + 1);
+  return Array.from({ length: k }, (_, i) => ((a0 + ((180 - 2 * a0) * i) / (k - 1)) * Math.PI) / 180);
+}
+/**
+ * The bars of one glass.
+ * @param {number[][]} glass outline of the visible glass, convex, counter-clockwise [[x, z], …]
+ * @param {object} m settings (muntDefaults)
+ * @param {{cx:number, zs:number}|null} arch axis of the window and the height of the springing line; null — a straight window
+ * @returns {{poly:number[][], len:number, t:'v'|'h'|'ray'|'ring'}[]} flat pieces (joints without overlaps) and their lengths, mm
+ */
+function muntLayout(glass, m, arch) {
+  if (!m || !m.on || !glass || glass.length < 3) return [];
+  const w = Math.max(5, +m.w || 26),
+    h = w / 2,
+    B = boxXZ(glass),
+    out = [];
+  const nx = clamp(Math.round(+m.nx || 1), 1, 20),
+    nz = clamp(Math.round(+m.nz || 1), 1, 20);
+  const put = (q, len, t) => {
+    const poly = clipConvexXZ(q, glass);
+    if (poly.length) out.push({ poly, len, t });
+  };
+  const box = (x0, x1, z0, z1) => [
+    [x0, z0],
+    [x1, z0],
+    [x1, z1],
+    [x0, z1]
+  ];
+  // real length of a straight bar: of what is left of it
+  const lenOf = (q, vert) => {
+    const poly = clipConvexXZ(q, glass);
+    if (!poly.length) return 0;
+    const b = boxXZ(poly);
+    return vert ? b.z1 - b.z0 : b.x1 - b.x0;
+  };
+  const grid = (z0, z1) => {
+    const xs = [];
+    for (let i = 1; i < nx; i++) xs.push(B.x0 + ((B.x1 - B.x0) * i) / nx);
+    for (const x of xs) {
+      const q = box(x - h, x + h, z0, z1);
+      put(q, lenOf(q, true), 'v');
+    }
+    for (let j = 1; j < nz; j++) {
+      const z = z0 + ((z1 - z0) * j) / nz;
+      const e = [B.x0, ...xs.flatMap(x => [x - h, x + h]), B.x1];
+      for (let i = 0; i + 1 < e.length; i += 2) {
+        const q = box(e[i], e[i + 1], z - h, z + h);
+        put(q, lenOf(q, false), 'h');
+      }
+    }
+  };
+  const top = m.top in MUNT_TOP ? m.top : 'rays';
+  if (!arch || B.z1 <= arch.zs + 1 || top === 'grid') {
+    grid(B.z0, B.z1);
+    return out;
+  }
+  // the glass goes under the springing line: the grid there and a bar on the line
+  let hub = Math.max(arch.zs, B.z0);
+  if (B.z0 < arch.zs - 2 * w) {
+    grid(B.z0, arch.zs - h);
+    const q = box(B.x0, B.x1, arch.zs - h, arch.zs + h);
+    put(q, lenOf(q, false), 'h');
+    hub = arch.zs + h;
+  }
+  if (top === 'none') return out;
+  const c = [arch.cx, hub];
+  const kR = m.ring ? clamp((+m.ringK || 40) / 100, 0.1, 0.9) : 0;
+  const A = rayAngles(m.rays, m.ray0);
+  const up = clipBox(glass, { z0: hub });
+  if (!up.length) return out;
+  A.forEach((a, i) => {
+    const d = [Math.cos(a), Math.sin(a)],
+      n = [-d[1], d[0]];
+    const r1 = rayOut(c, d[0], d[1], up);
+    if (!(r1 > 0)) return;
+    const r0 = kR ? kR * r1 + h : 0;
+    let q = [
+      [c[0] + d[0] * r0 - n[0] * h, c[1] + d[1] * r0 - n[1] * h],
+      [c[0] + d[0] * (r1 + w) - n[0] * h, c[1] + d[1] * (r1 + w) - n[1] * h],
+      [c[0] + d[0] * (r1 + w) + n[0] * h, c[1] + d[1] * (r1 + w) + n[1] * h],
+      [c[0] + d[0] * r0 + n[0] * h, c[1] + d[1] * r0 + n[1] * h]
+    ];
+    q = clipHalfXZ(q, 0, 1, hub);
+    // neighbouring rays meet on their bisector
+    for (const [b, s] of [
+      [A[i - 1], 1],
+      [A[i + 1], -1]
+    ]) {
+      if (b == null) continue;
+      const g = (a + b) / 2;
+      const nx1 = -Math.sin(g) * s,
+        nz1 = Math.cos(g) * s;
+      q = clipHalfXZ(q, nx1, nz1, nx1 * c[0] + nz1 * c[1]);
+    }
+    if (q.length) put(q, r1 - r0, 'ray');
+  });
+  if (kR) {
+    const N = 32,
+      R = Array.from({ length: N + 1 }, (_, i) => {
+        const a = (Math.PI * i) / N,
+          d = [Math.cos(a), Math.sin(a)];
+        return [d, kR * rayOut(c, d[0], Math.max(d[1], 1e-6), up)];
+      });
+    const at = (i, dr) => [c[0] + R[i][0][0] * (R[i][1] + dr), c[1] + R[i][0][1] * (R[i][1] + dr)];
+    for (let i = 0; i < N; i++) {
+      const [a, b] = [at(i, 0), at(i + 1, 0)];
+      put([at(i, -h), at(i, h), at(i + 1, h), at(i + 1, -h)], Math.hypot(b[0] - a[0], b[1] - a[1]), 'ring');
+    }
+  }
+  return out;
+}
+/**
+ * The bars in 3D: inside the glass unit — one layer between the panes, laid on — a bar on both faces.
+ * @param {object} mb mesh builder in the frame (s, d, z) of the window
+ * @param {object[]} bars muntLayout
+ * @param {object} m settings
+ * @param {number} g0 outer face of the glass unit (d)
+ * @param {number} g1 inner face of the glass unit (d)
+ * @param {string} colOut colour outside
+ * @param {string} colIn colour inside
+ */
+function muntMesh(mb, bars, m, g0, g1, colOut, colIn) {
+  if (!bars.length) return;
+  mb.tag('Раскладка');
+  const lay =
+    m.kind === 'over'
+      ? [
+          [g0 - 8, g0, colOut],
+          [g1, g1 + 8, colIn]
+        ]
+      : [
+          [g0 + 5, (g0 + g1) / 2, colOut],
+          [(g0 + g1) / 2, g1 - 5, colIn]
+        ];
+  for (const [a, b, col] of lay) if (b - a > 0.5) for (const q of bars) platePoly(mb, q.poly, a, b, col);
+}
+/** A flat convex plate: the outline [[s, z], …] (counter-clockwise) between the depths d0 and d1. */
+function platePoly(mb, poly, d0, d1, col, op) {
+  extrude(mb, (d, s, z) => [s, d, z], poly.slice().reverse(), d0, d1, col, true, op);
+}
+/** Total length of the bars, m. */
+const muntLen = bars => bars.reduce((t, b) => t + b.len, 0) / 1000;
+
 // ===== blocks/building/openings/hinge-mill.js =====
 /**
  * blocks/building/openings/hinge-mill.js
@@ -185002,12 +185492,540 @@ function hingeClear(c, frPts, Lx) {
 /** The face of the jamb (s) that the edge `x` of a leaf looks at: the nearest point of the frame section before it. */
 const jambFace = (frPts, x) => Math.max(...frPts.map(p => p[0]).filter(s => s < x));
 
+// ===== blocks/building/openings/opening-dims.js =====
+/**
+ * blocks/building/openings/opening-dims.js
+ *
+ * Dimensions of an arched window or opening for a 3D view on a sheet (an elevation, a facade, a section): the width, the whole height, the height to
+ * the springing line and the rise with the radius — 3D dimensions of the viewport (views/sheet-render.js dim3Geo), marked `ow` with the id of the opening.
+ */
+
+
+
+
+/** True when the wall of the opening is seen from the front by a view looking along the unit vector f. */
+const seenAlong = (I, f) => Math.abs(I.wi.n.x * f[0] + I.wi.n.y * f[1]) > 0.7;
+/**
+ * True when the opening stands in the depth of a section or an elevation and between its ends.
+ * @param {object} e window or opening
+ * @param {number[]} f unit direction of the view
+ * @param {{a:{x:number,y:number},b:{x:number,y:number},depth:number}} cut the line of the view and its depth, mm
+ */
+function archInView(e, f, cut) {
+  const I = opInfo(e);
+  if (!I) return false;
+  const d = (I.c.x - cut.a.x) * f[0] + (I.c.y - cut.a.y) * f[1];
+  if (d < 0 || d > cut.depth + I.w.th) return false;
+  const L = Math.hypot(cut.b.x - cut.a.x, cut.b.y - cut.a.y) || 1,
+    k = ((I.c.x - cut.a.x) * (cut.b.x - cut.a.x) + (I.c.y - cut.a.y) * (cut.b.y - cut.a.y)) / L;
+  return k >= 0 && k <= L;
+}
+/**
+ * The dimensions of an arched window or opening on the face of its wall that looks at the view.
+ * @param {object} e window or opening
+ * @param {number[]} f unit direction of the view [x, y, z]
+ * @returns {{a:number[],b:number[],pl:string,m:string,off:number,h:number,ow:*,txt:(string|undefined)}[]} [] — a straight top or a wall seen from the side
+ */
+function archSheetDims(e, f) {
+  const A = isRectOutline(e) ? null : archOf(e),
+    I = opInfo(e);
+  if (!A || !I || !seenAlong(I, f)) return [];
+  const s = I.wi.n.x * f[0] + I.wi.n.y * f[1] < 0 ? 1 : -1;
+  const o = add(I.c, mul(I.wi.n, s * (I.w.th / 2 + 5)));
+  const at = (x, z) => {
+    const p = add(o, mul(I.wi.u, x));
+    return [p.x, p.y, z + (+I.w.z || 0)];
+  };
+  const pl = Math.abs(I.wi.u.x) >= Math.abs(I.wi.u.y) ? 'xz' : 'yz',
+    N = pl === 'xz' ? [0, 1, 0] : [1, 0, 0];
+  const out = [],
+    h2 = e.w / 2,
+    z0 = +e.sill || 0,
+    zs = z0 + A.straight,
+    zt = zs + A.rise;
+  /** A dimension between two points, moved by `want` (a world vector). */
+  const put = (a, b, want, txt) => {
+    const D = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
+      k = D[0] * N[0] + D[1] * N[1] + D[2] * N[2];
+    let d = [D[0] - N[0] * k, D[1] - N[1] * k, D[2] - N[2] * k];
+    const l = Math.hypot(...d);
+    if (l < 1) return;
+    d = d.map(v => v / l);
+    const oo = [N[1] * d[2] - N[2] * d[1], N[2] * d[0] - N[0] * d[2], N[0] * d[1] - N[1] * d[0]],
+      lo = Math.hypot(...oo) || 1;
+    const off = Math.round((want[0] * oo[0] + want[1] * oo[1] + want[2] * oo[2]) / lo);
+    out.push({ a, b, pl, m: 'al', off, h: 2.5, ow: e.id, ...(txt ? { txt } : {}) });
+  };
+  const side = k => [I.wi.u.x * k, I.wi.u.y * k, 0];
+  put(at(-h2, z0), at(h2, z0), [0, 0, -200]);
+  if (A.straight > 1) put(at(-h2, z0), at(-h2, zs), side(-200));
+  put(at(h2, z0), at(h2, zt), side(200));
+  put(at(0, zs), at(0, zt), [0, 0, 0], A.shape === 'arch' ? A.rTxt : `${Math.round(A.rise)} (${A.rTxt})`);
+  return out;
+}
+
+// ===== blocks/building/openings/opening-outline.js =====
+/**
+ * blocks/building/openings/opening-outline.js
+ *
+ * The outline of an opening in a wall — one function for the empty opening («Проём») and for a window or a curtain wall with an arched top (the same
+ * keys of the element: `shape`, `rise`) — and the plain geometry built on it: the limits of the sizes of an arch, its radii, the inset of a convex
+ * outline (frame, sash, glass), the parts of the bounding box outside the outline (the corners over an arch), the clipping by a rectangle and the
+ * glazing bars («раскладка»). Pure functions without the document and the drawing; coordinates — (x along the wall, z up), mm.
+ */
+
+
+/** Shapes of an opening. */
+const OPSHAPE = {
+  rect: 'Прямоугольный',
+  arch: 'Арка полуциркульная',
+  segment: 'Арка лучковая (сегментная)',
+  three: 'Арка трёхцентровая (коробовая)',
+  ellipse: 'Арка эллиптическая',
+  gothic: 'Арка стрельчатая',
+  slope: 'Скошенный верх',
+  trap: 'Трапеция (сужение кверху)',
+  poly: 'Произвольный контур'
+};
+/** Tops of a window: the straight one and the arches of the opening. */
+const WIN_TOP = {
+  rect: 'Прямой',
+  arch: 'Полуциркульный',
+  segment: 'Лучковый',
+  three: 'Трёхцентровый',
+  ellipse: 'Эллиптический',
+  gothic: 'Стрельчатый'
+};
+const ARCH_SHAPES = ['arch', 'segment', 'three', 'ellipse', 'gothic'];
+/** True for an opening or a window with an arched top. */
+const isArched = o => !!o && ARCH_SHAPES.includes(o.shape);
+/** The arches whose rise is typed (a semicircular one takes half of the width). */
+const hasRise = o => isArched(o) && o.shape !== 'arch';
+
+/**
+ * Radii of a three-centred arch with the half-span a and the rise b (the classical construction: the perpendicular through the middle of the
+ * remainder of the chord): r — the side arcs, R — the middle one.
+ */
+function threeRadii(a, b) {
+  const c = Math.hypot(a, b);
+  const r = (((c - (a - b)) / 2) * c) / a;
+  return { r, R: (a * a + b * b - 2 * a * r) / (2 * (b - r)) };
+}
+/** Points of a three-centred arch from the right springing point to the left one, the springing line at z = 0. */
+function threeArc(a, b, segs) {
+  const n = segs * 2;
+  if (b > a - 1)
+    return Array.from({ length: n + 1 }, (_, i) => [a * Math.cos((Math.PI * i) / n), b * Math.sin((Math.PI * i) / n)]);
+  const { r, R } = threeRadii(a, b);
+  const t = Math.atan2(R - b, a - r); // the arcs meet on the line through both centres
+  const k1 = Math.max(3, Math.round(segs * 0.6)),
+    k2 = Math.max(2, Math.round(segs * 0.6));
+  const right = [];
+  for (let i = 0; i <= k1; i++) right.push([a - r + r * Math.cos((t * i) / k1), r * Math.sin((t * i) / k1)]);
+  for (let i = 1; i <= k2; i++) {
+    const q = t + ((Math.PI / 2 - t) * i) / k2;
+    right.push([R * Math.cos(q), b - R + R * Math.sin(q)]);
+  }
+  right[right.length - 1][0] = 0;
+  const left = right
+    .slice(0, -1)
+    .reverse()
+    .map(([x, z]) => [-x, z]);
+  return [...right, ...left];
+}
+
+/**
+ * Outline of the opening in wall-local coordinates: x along the wall from −w/2 to +w/2 (centre at o.t),
+ * z from the floor. Counter-clockwise, starting at the bottom left. Bounding box: w × h above sill.
+ */
+function opOutline(o, segs = o.type === 'window' ? 16 : 10) {
+  if (o.type === 'window') {
+    // a window keeps to the limits of an arch whatever is written in it; lower than a semicircle — a segmental top
+    if (isRectOutline(o)) o = { ...o, shape: 'rect', r: 0, rb: 0 };
+    else if (o.shape === 'arch' && +o.h < o.w / 2) o = { ...o, shape: 'segment', rise: +o.h - 1 };
+    else o = { ...o, rise: Math.min(archHold(o).rise, +o.h - 1) };
+  }
+  const w = +o.w,
+    h = +o.h,
+    s = +o.sill || 0,
+    x0 = -w / 2,
+    x1 = w / 2,
+    top = s + h;
+  const f = clamp(+o.rise || 0, 1, h - 1);
+  let pts;
+  const arcTop = (cx, cz, R, aFrom, aTo) => {
+    // an even number of parts: the crown of the arch is a vertex
+    const k = 2 * Math.max(2, Math.ceil((Math.abs(aTo - aFrom) / Math.PI) * segs));
+    return Array.from({ length: k + 1 }, (_, i) => {
+      const a = aFrom + ((aTo - aFrom) * i) / k;
+      return [cx + R * Math.cos(a), cz + R * Math.sin(a)];
+    });
+  };
+  switch (o.shape) {
+    case 'arch': {
+      const R = w / 2,
+        zs = Math.max(s + 1, top - R);
+      pts = [[x0, s], [x1, s], ...arcTop(0, zs, R, 0, Math.PI)];
+      break;
+    }
+    case 'segment': {
+      const ff = Math.min(f, w / 2),
+        R = (ff * ff + (w * w) / 4) / (2 * ff),
+        zc = top - R,
+        a = Math.asin(clamp(w / 2 / R, -1, 1));
+      pts = [[x0, s], [x1, s], ...arcTop(0, zc, R, Math.PI / 2 - a, Math.PI / 2 + a)];
+      pts[2][1] = Math.max(pts[2][1], s + 1);
+      pts[pts.length - 1][1] = Math.max(pts[pts.length - 1][1], s + 1);
+      break;
+    }
+    case 'three': {
+      const zs = Math.max(s + 1, top - f);
+      pts = [[x0, s], [x1, s], ...threeArc(w / 2, f, segs).map(([x, z]) => [x, zs + z])];
+      break;
+    }
+    case 'ellipse': {
+      const zs = Math.max(s + 1, top - f),
+        k = segs * 2;
+      pts = [
+        [x0, s],
+        [x1, s]
+      ];
+      for (let i = 0; i <= k; i++) {
+        const a = (Math.PI * i) / k;
+        pts.push([(w / 2) * Math.cos(a), zs + f * Math.sin(a)]);
+      }
+      break;
+    }
+    case 'gothic': {
+      const ff = Math.max(f, w / 2 + 1),
+        c = (ff * ff - (w * w) / 4) / w,
+        R = w / 2 + c,
+        zs = Math.max(s + 1, top - ff);
+      const aR = Math.atan2(ff, c); // arc of the right half: centre (−c, zs), from angle 0 to aR
+      const right = arcTop(-c, zs, R, 0, aR),
+        left = arcTop(c, zs, R, Math.PI - aR, Math.PI);
+      pts = [[x0, s], [x1, s], ...right, ...left.slice(1)];
+      break;
+    }
+    case 'slope':
+      pts = [
+        [x0, s],
+        [x1, s],
+        [x1, s + clamp(+o.hR || h, 10, h)],
+        [x0, s + clamp(+o.hL || h, 10, h)]
+      ];
+      break;
+    case 'trap': {
+      const wt = clamp(+o.wt || w, 10, w);
+      pts = [
+        [x0, s],
+        [x1, s],
+        [wt / 2, top],
+        [-wt / 2, top]
+      ];
+      break;
+    }
+    case 'poly': {
+      const q = parsePolyStr(o.poly);
+      if (q.length >= 3) {
+        const xs = q.map(p => p[0]),
+          zs = q.map(p => p[1]);
+        const mx = Math.min(...xs),
+          Mx = Math.max(...xs),
+          mz = Math.min(...zs),
+          Mz = Math.max(...zs);
+        const sx = w / Math.max(1, Mx - mx),
+          sz = h / Math.max(1, Mz - mz);
+        pts = q.map(([x, z]) => [x0 + (x - mx) * sx, s + (z - mz) * sz]);
+        if (polyArea(pts.map(([x, z]) => P(x, z))) < 0) pts.reverse();
+        break;
+      }
+    }
+    // falls through to a rectangle for an invalid polygon
+    default:
+      pts = [
+        [x0, s],
+        [x1, s],
+        [x1, top],
+        [x0, top]
+      ];
+  }
+  // rounded corners: upper corners get r, corners on the bottom line get rb (only above the floor)
+  if ((+o.r || 0) > 0 || ((+o.rb || 0) > 0 && s > 0)) {
+    const P2 = pts.map(([x, z]) => P(x, z));
+    const R = filletPoly(
+      P2,
+      i => {
+        const onBottom = Math.abs(pts[i][1] - s) < 0.5;
+        if (onBottom) return s > 0 ? +o.rb || 0 : 0;
+        // vertices that are already part of an arc are not rounded again
+        const a = pts[(i - 1 + pts.length) % pts.length],
+          b = pts[(i + 1) % pts.length];
+        const da = Math.hypot(a[0] - pts[i][0], a[1] - pts[i][1]),
+          db = Math.hypot(b[0] - pts[i][0], b[1] - pts[i][1]);
+        return Math.min(da, db) < Math.min(w, h) / (segs * 1.5) ? 0 : +o.r || 0;
+      },
+      Math.max(4, segs / 2)
+    );
+    pts = R.map(p => [p.x, p.y]);
+  }
+  return pts;
+}
+/** Points [x, z] of a typed outline «x,z; x,z …». */
+function parsePolyStr(s) {
+  return String(s || '')
+    .split(/[;\n]/)
+    .map(t => t.split(/[, ]+/).filter(Boolean).map(Number))
+    .filter(a => a.length >= 2 && a.every(isFinite))
+    .map(a => [a[0], a[1]]);
+}
+/** True for an opening without an arch, a slope or rounded corners: its outline is its bounding box. */
+const isRectOutline = o =>
+  o.type === 'window'
+    ? !isArched(o) || !!(o.cfg && o.cfg.door && o.cfg.door.on && o.cfg.kind !== 'alu')
+    : (o.shape || 'rect') === 'rect' && !((+o.r || 0) > 0) && !((+o.rb || 0) > 0 && (+o.sill || 0) > 0);
+
+/* ---------- arched top ---------- */
+/** The smallest rise of an arch, mm (a flatter one is a straight top). */
+const RISE_MIN = 20;
+/**
+ * The sizes of an arched top inside their limits: the rise of a segmental, three-centred and elliptic arch — up to half of the width, of a pointed one —
+ * more than half of the width; the height — not less than the rise. Nothing is written into o.
+ * @param {object} o opening or window: w, h, shape, rise
+ * @returns {{h:number, rise:number, notes:string[]}} the sizes to take and what was changed (Russian text for the log)
+ */
+function archHold(o) {
+  const w = +o.w || 0,
+    notes = [];
+  let h = +o.h || 0,
+    rise = Math.round(+o.rise || 0);
+  if (!isArched(o)) return { h, rise, notes };
+  const half = w / 2;
+  if (o.shape === 'arch') rise = half;
+  else if (o.shape === 'gothic') {
+    const lo = Math.ceil(half + 1);
+    if (rise < lo) {
+      notes.push(`Стрельчатая арка: стрела больше половины ширины — принято ${lo} мм`);
+      rise = lo;
+    }
+    if (rise > h) {
+      const v = Math.max(lo, Math.floor(h));
+      notes.push(`Стрела арки не больше высоты — принято ${v} мм`);
+      rise = v;
+    }
+  } else {
+    const hi = Math.floor(Math.min(half, h));
+    if (rise > hi) {
+      notes.push(
+        hi < Math.floor(half)
+          ? `Стрела арки не больше высоты — принято ${hi} мм`
+          : `Стрела арки не больше половины ширины — принято ${hi} мм`
+      );
+      rise = hi;
+    } else if (rise < RISE_MIN) {
+      notes.push(`Стрела арки не меньше ${RISE_MIN} мм`);
+      rise = RISE_MIN;
+    }
+  }
+  if (h < rise) {
+    h = Math.ceil(rise);
+    notes.push(`Высота до верха арки не меньше её стрелы — принято ${h} мм`);
+  }
+  return { h, rise, notes };
+}
+/**
+ * The arch of an opening or a window: the rise and the height of the straight part as drawn, the radii, the length of the curve.
+ * @returns {{shape:string, rise:number, straight:number, R:number[], len:number, rTxt:string}|null} null — a straight top; len — of the curve
+ *   only, mm; rTxt — «R1250», «R2100 / R480», for an ellipse — its half-axes
+ */
+function archOf(o) {
+  if (!isArched(o)) return null;
+  const { rise, h } = archHold(o),
+    w = +o.w,
+    a = w / 2;
+  let R;
+  if (o.shape === 'arch') R = [a];
+  else if (o.shape === 'segment') R = [(rise * rise + a * a) / (2 * rise)];
+  else if (o.shape === 'gothic') R = [a + (rise * rise - a * a) / w];
+  else if (o.shape === 'three' && rise <= a - 1) {
+    const q = threeRadii(a, rise);
+    R = [q.R, q.r];
+  } else R = o.shape === 'three' ? [a] : [a, rise];
+  const pts = opOutline({ ...o, h, rise, r: 0, rb: 0 }, 48).slice(2);
+  let len = 0;
+  for (let i = 0; i + 1 < pts.length; i++) len += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+  const rTxt =
+    o.shape === 'ellipse'
+      ? `полуоси ${Math.round(a)} и ${Math.round(rise)}`
+      : R.map(v => 'R' + Math.round(v)).join(' / ');
+  return { shape: o.shape, rise, straight: Math.max(0, h - rise), R, len, rTxt };
+}
+
+/** Length of the curved part of an outline above the springing line zs, mm. */
+function archLenOf(pts, zs) {
+  const zb = boxXZ(pts).z0 + 0.5;
+  let l = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i],
+      b = pts[(i + 1) % pts.length];
+    if (a[1] < zb && b[1] < zb) continue;
+    if (Math.min(a[1], b[1]) >= zs - 1.5 && Math.abs(a[1] - b[1]) + Math.abs(a[0] - b[0]) > 0.01)
+      l += Math.hypot(b[0] - a[0], b[1] - a[1]);
+  }
+  return l;
+}
+/** The top of an arched window in words: «арка полуциркульная R1250», «арка лучковая, стрела 300, R1067». */
+function winTopTxt(o) {
+  const A = archOf(o);
+  if (!A) return '';
+  const n = OPSHAPE[A.shape].toLowerCase().replace(/ \(.*\)/, '');
+  return A.shape === 'arch' ? `${n} ${A.rTxt}` : `${n}, стрела ${Math.round(A.rise)}, ${A.rTxt}`;
+}
+
+/* ---------- polygons ---------- */
+/** Area of a polygon [[x, z], …], mm² (without the sign). */
+const areaXZ = pts => (pts.length < 3 ? 0 : Math.abs(polyArea(pts.map(([x, z]) => P(x, z)))));
+/** Perimeter of a closed polygon, mm. */
+const perimXZ = pts =>
+  pts.reduce((t, p, i) => {
+    const q = pts[(i + 1) % pts.length];
+    return t + Math.hypot(q[0] - p[0], q[1] - p[1]);
+  }, 0);
+/** A rectangle as an outline. */
+const rectXZ = (x0, x1, z0, z1) => [
+  [x0, z0],
+  [x1, z0],
+  [x1, z1],
+  [x0, z1]
+];
+/** Bounding box of a polygon. */
+function boxXZ(pts) {
+  const xs = pts.map(p => p[0]),
+    zs = pts.map(p => p[1]);
+  return { x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) };
+}
+/** The part of a polygon where nx·x + nz·z ≥ d (Sutherland–Hodgman; repeated points are dropped). */
+function clipHalfXZ(pts, nx, nz, d) {
+  const out = [];
+  const put = p => {
+    const q = out[out.length - 1];
+    if (!q || Math.abs(q[0] - p[0]) > 1e-3 || Math.abs(q[1] - p[1]) > 1e-3) out.push(p);
+  };
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i],
+      b = pts[(i + 1) % pts.length];
+    const da = nx * a[0] + nz * a[1] - d,
+      db = nx * b[0] + nz * b[1] - d;
+    if (da >= 0) put(a);
+    if (da >= 0 !== db >= 0) {
+      const k = da / (da - db);
+      put([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]);
+    }
+  }
+  while (
+    out.length > 1 &&
+    Math.abs(out[0][0] - out[out.length - 1][0]) <= 1e-3 &&
+    Math.abs(out[0][1] - out[out.length - 1][1]) <= 1e-3
+  )
+    out.pop();
+  return out.length < 3 ? [] : out;
+}
+/** The part of a polygon inside a rectangle { x0, x1, z0, z1 } (a missing side does not cut); [] — nothing left. */
+function clipBox(pts, r) {
+  let q = pts;
+  if (r.x0 != null) q = clipHalfXZ(q, 1, 0, r.x0);
+  if (r.x1 != null) q = clipHalfXZ(q, -1, 0, -r.x1);
+  if (r.z0 != null) q = clipHalfXZ(q, 0, 1, r.z0);
+  if (r.z1 != null) q = clipHalfXZ(q, 0, -1, -r.z1);
+  return areaXZ(q) < 1 ? [] : q;
+}
+/** Inward normals of the edges of a counter-clockwise polygon. */
+const inNormals = pts =>
+  pts.map((a, i) => {
+    const b = pts[(i + 1) % pts.length],
+      l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l];
+  });
+/** A convex counter-clockwise outline moved inside by d (outside when d < 0); [] — nothing left. */
+function insetXZ(pts, d) {
+  if (Math.abs(d) < 1e-6) return pts.map(p => p.slice());
+  const B = boxXZ(pts),
+    m = Math.abs(d) * 2 + 10;
+  let q = [
+    [B.x0 - m, B.z0 - m],
+    [B.x1 + m, B.z0 - m],
+    [B.x1 + m, B.z1 + m],
+    [B.x0 - m, B.z1 + m]
+  ];
+  const N = inNormals(pts);
+  pts.forEach((p, i) => {
+    if (q.length) q = clipHalfXZ(q, N[i][0], N[i][1], N[i][0] * p[0] + N[i][1] * p[1] + d);
+  });
+  return areaXZ(q) < 1 ? [] : q;
+}
+/**
+ * The vertices of a convex outline moved inside by d, one for one (a sweep of a section along the outline): the corner of the moved outline takes the
+ * points of a curve that ends in it.
+ * @returns {number[][]} as many points as in pts
+ */
+function insetRun(pts, d) {
+  if (Math.abs(d) < 1e-6) return pts.map(p => p.slice());
+  const Q = insetXZ(pts, d),
+    N = inNormals(pts),
+    n = pts.length;
+  return pts.map((p, i) => {
+    const a = N[(i + n - 1) % n],
+      b = N[i],
+      k = d / Math.max(0.05, 1 + a[0] * b[0] + a[1] * b[1]);
+    const m = [p[0] + (a[0] + b[0]) * k, p[1] + (a[1] + b[1]) * k];
+    if (!Q.length) return m;
+    let near = Q[0],
+      nd = Infinity;
+    for (const q of Q) {
+      const l = Math.hypot(q[0] - m[0], q[1] - m[1]);
+      if (l < nd) ((nd = l), (near = q));
+    }
+    // a point outside the moved outline belongs to a cut-off piece of the curve: it goes to the corner
+    const out = pts.some((q, j) => N[j][0] * (m[0] - q[0]) + N[j][1] * (m[1] - q[1]) < d - 0.02);
+    return out ? near.slice() : m;
+  });
+}
+/** The vertical side of a convex outline at its left (hi = false) or right (hi = true) end: { x, z0, z1 }. */
+function sideXZ(pts, hi) {
+  const B = boxXZ(pts),
+    x = hi ? B.x1 : B.x0;
+  const zs = pts.filter(p => Math.abs(p[0] - x) < 1).map(p => p[1]);
+  return { x, z0: Math.min(...zs), z1: Math.max(...zs) };
+}
+/** The upper edge of a convex outline over x. */
+function topAtXZ(pts, x) {
+  let z = -Infinity;
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i],
+      b = pts[(i + 1) % pts.length];
+    if ((x - a[0]) * (x - b[0]) > 1e-6) continue;
+    z = Math.max(
+      z,
+      Math.abs(b[0] - a[0]) < 1e-6 ? Math.max(a[1], b[1]) : a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0])
+    );
+  }
+  return z;
+}
+/** The highest point of an outline (the middle one of several). */
+function apexXZ(pts) {
+  const z = Math.max(...pts.map(p => p[1]));
+  const xs = pts.filter(p => p[1] > z - 0.01).map(p => p[0]);
+  return [(Math.min(...xs) + Math.max(...xs)) / 2, z];
+}
+
 // ===== blocks/building/openings/opening-panels.js =====
 /**
  * blocks/building/openings/opening-panels.js
  *
  * Properties panels of doors and windows (XT.door / XT.window panel and bind).
  */
+
+
 
 
 
@@ -185308,7 +186326,7 @@ function winPanel(e) {
       )
     )
   );
-  if (c.kind === 'alu') return kindRow + aluPanel(e);
+  if (c.kind === 'alu') return kindRow + aluPanel(e) + muntPanel(e);
   if (!c.door) c.door = winDoorDefaults();
   const M = winModel(e);
   if (!M) return '';
@@ -185316,43 +186334,47 @@ function winPanel(e) {
     gl = M.gl,
     over = gl.t > sy.gmax;
   const D = c.door;
+  const A = M.arch;
   let h =
     kindRow +
-    cGrp(
-      'Балконная дверь',
-      D.on ? `${D.side === 'L' ? 'слева' : 'справа'}, ${D.w} мм` : 'нет',
-      cR('Дверь в окне (балконный блок)', cB('door.on', !!D.on)) +
-        (D.on
-          ? cR(
-              'Сторона (вид изнутри)',
-              cS(
-                'door.side',
-                [
-                  ['L', 'слева'],
-                  ['R', 'справа']
-                ],
-                D.side
-              )
-            ) +
-            cR('Ширина двери по раме', cN('door.w', D.w)) +
-            cR('Низ оконной части от пола', cN('door.ws', D.ws)) +
-            cR(
-              'Открывание двери',
-              cS(
-                'door.t',
-                [
-                  ['tt', 'поворотно-откидная'],
-                  ['turn', 'поворотная']
-                ],
-                D.t
-              )
-            ) +
-            cR('Заполнение', cS('door.panel', Object.entries(WDOOR_PANEL), D.panel)) +
-            cR('Балконная защёлка', cB('door.latch', !!D.latch)) +
-            cR('Москитная сетка', cB('door.net', !!D.net)) +
-            `<dt></dt><dd class="hint">Проём доходит до пола; под оконной частью остаётся стена, подоконник и отлив — только под окном.</dd>`
-          : '')
-    ) +
+    (A ? archPanel(M) : '') +
+    (A
+      ? ''
+      : cGrp(
+          'Балконная дверь',
+          D.on ? `${D.side === 'L' ? 'слева' : 'справа'}, ${D.w} мм` : 'нет',
+          cR('Дверь в окне (балконный блок)', cB('door.on', !!D.on)) +
+            (D.on
+              ? cR(
+                  'Сторона (вид изнутри)',
+                  cS(
+                    'door.side',
+                    [
+                      ['L', 'слева'],
+                      ['R', 'справа']
+                    ],
+                    D.side
+                  )
+                ) +
+                cR('Ширина двери по раме', cN('door.w', D.w)) +
+                cR('Низ оконной части от пола', cN('door.ws', D.ws)) +
+                cR(
+                  'Открывание двери',
+                  cS(
+                    'door.t',
+                    [
+                      ['tt', 'поворотно-откидная'],
+                      ['turn', 'поворотная']
+                    ],
+                    D.t
+                  )
+                ) +
+                cR('Заполнение', cS('door.panel', Object.entries(WDOOR_PANEL), D.panel)) +
+                cR('Балконная защёлка', cB('door.latch', !!D.latch)) +
+                cR('Москитная сетка', cB('door.net', !!D.net)) +
+                `<dt></dt><dd class="hint">Проём доходит до пола; под оконной частью остаётся стена, подоконник и отлив — только под окном.</dd>`
+              : '')
+        )) +
     cGrp(
       'Профиль и стеклопакет',
       sy.n,
@@ -185401,8 +186423,8 @@ function winPanel(e) {
     ) +
       cols +
       `<div class="btnrow"><button class="btn" id="bAddCol">+ Створка</button></div>` +
-      cR('Фрамуга сверху, мм', cN('transom', c.transom)) +
-      (c.transom > 0
+      (A ? '' : cR('Фрамуга сверху, мм', cN('transom', c.transom))) +
+      (!A && c.transom > 0
         ? cR(
             'Фрамуга',
             cS(
@@ -185416,6 +186438,7 @@ function winPanel(e) {
           )
         : '')
   );
+  h += muntPanel(e);
   h += cGrp(
     'Цвет и фурнитура',
     '',
@@ -185451,8 +186474,56 @@ function winPanel(e) {
   );
   return h;
 }
+/** The group «Арка» of an arched PVC window: how it is divided, the place of the transom, the lengths and areas by the curve. */
+function archPanel(M) {
+  const c = M.c,
+    A = M.arch;
+  const tr = winArchTr(c);
+  const glass = M.secs.reduce((a, s) => {
+    const g = winGlassOf(s);
+    return a + (g.poly ? areaXZ(g.poly) : (g.x1 - g.x0) * (g.z1 - g.z0));
+  }, 0);
+  return cGrp(
+    'Арка',
+    A.rTxt,
+    cR('Деление', cS('arch.t', Object.entries(WIN_ARCH_T), tr ? 'tr' : 'whole')) +
+      (tr ? cR('Импост ниже пяты', cN('arch.dn', Math.round(A.low ? 0 : A.zs - A.trZ))) : '') +
+      (A.low ? `<dt></dt><dd class="bad">Под импостом не остаётся высоты для створок — поля идут до арки</dd>` : '') +
+      (A.trZ == null && c.cols.some(k => k.t !== 'fixed')
+        ? `<dt></dt><dd class="hint">Створки — по контуру арки: возможность и размеры подтвердите у производителя профиля.</dd>`
+        : '') +
+      cR('Рама по дуге', `${fmtNum(archLenOf(A.out, A.zs) / 1000, 2)} м`) +
+      cR('Остекление в свету', `${fmtNum(glass / 1e6, 2)} м²`)
+  );
+}
+/** The group «Раскладка (шпросы)» of a window and a curtain wall. */
+function muntPanel(e) {
+  const m = { ...muntDefaults(), ...(e.cfg.munt || {}) },
+    A = !isRectOutline(e);
+  const rays = A && m.top === 'rays';
+  return cGrp(
+    'Раскладка (шпросы)',
+    m.on ? `${m.nx}×${m.nz}${rays ? ` + лучи ${m.rays}` : ''}` : 'нет',
+    cR('Раскладка', cB('munt.on', !!m.on)) +
+      (m.on
+        ? cR('Вид', cS('munt.kind', Object.entries(MUNT_KIND), m.kind)) +
+          cR('Ширина планки, мм', cN('munt.w', m.w)) +
+          cR('Полей по ширине стекла', cN('munt.nx', m.nx)) +
+          cR(A && m.top !== 'grid' ? 'Полей по высоте до пяты' : 'Полей по высоте стекла', cN('munt.nz', m.nz)) +
+          (A ? cR('В арке', cS('munt.top', Object.entries(MUNT_TOP), m.top)) : '') +
+          (rays
+            ? cR('Число лучей', cN('munt.rays', m.rays)) +
+              cR('Угол крайнего луча, ° (0 — поровну)', cN('munt.ray0', m.ray0)) +
+              cR('Внутренняя дуга', cB('munt.ring', !!m.ring)) +
+              (m.ring ? cR('Радиус дуги, % арки', cN('munt.ringK', m.ringK)) : '')
+            : '')
+        : '')
+  );
+}
 function setPath(o, path, v) {
   const ks = path.split('.');
+  if (ks[0] === 'munt' && !o.munt) o.munt = muntDefaults();
+  if (ks[0] === 'arch' && !o.arch) o.arch = {};
   if (ks[0] === 'thr' && !o.thr) o.thr = { type: 'none' };
   if (ks[0] === 'seal' && !o.seal) o.seal = {};
   let t = o;
@@ -185481,7 +186552,10 @@ function bindCfg(el, e) {
         }
         if (e.type === 'window' && p === 'kind') {
           e.cfg.kind = v;
-          if (v === 'alu' && !e.cfg.alu) e.cfg.alu = aluDefaults(e.w, e.h);
+          if (v === 'alu' && !e.cfg.alu) {
+            e.cfg.alu = aluDefaults(e.w, e.h);
+            aluArchFit(e);
+          }
           changed();
           return;
         }
@@ -185717,6 +186791,10 @@ function openingOffGroup(pairs, leaving) {
 
 
 
+
+
+
+
 /** Hooks shared by a door and a window: the opening in the wall. */
 const hostedOpening = {
   hosted: true,
@@ -185804,7 +186882,8 @@ const hostedOpening = {
       pr,
       w.fa,
       w.fb,
-      e.type === 'door' ? doorModelsReady() : 0
+      e.type === 'door' ? doorModelsReady() : 0,
+      ...(isArched(e) ? [e.shape, e.rise] : [])
     ];
   },
   bind: (el, e) => bindCfg(el, e)
@@ -185897,20 +186976,74 @@ XT.door = {
   ]
 };
 
+/** The fields of the top of a window: its shape, the rise of an arch and what follows from them; a window with a balcony door has a straight top. */
+function winTopFields(e) {
+  const c = e.cfg || {};
+  if (c.kind !== 'alu' && c.door && c.door.on) return [];
+  const A = archOf(e);
+  return [
+    { l: 'Верх окна', k: 'shape', sel: Object.entries(WIN_TOP), adv: false },
+    ...(hasRise(e) ? [{ l: 'Стрела арки', k: 'rise', num: true, adv: false }] : []),
+    ...(A ? [{ l: 'Прямая часть (до пяты)', ro: `${fmt(Math.round(A.straight))} мм, ${A.rTxt}`, adv: false }] : [])
+  ];
+}
+/**
+ * The set hook of a window: the shape of the top, the rise, and the width and the height of an arched window — held inside the limits of the arch
+ * (archHold) with a note in the log. true — handled here.
+ */
+function winTopSet(e, k, raw) {
+  if (k === 'shape') {
+    if (!(raw in WIN_TOP)) return true;
+    if (raw === 'rect') {
+      delete e.shape;
+      delete e.rise;
+      return true;
+    }
+    // the first value of the rise: a flat segment, a third of the width, an equilateral pointed arch
+    const rise = { segment: Math.min(300, e.w / 4), three: e.w / 3, ellipse: e.w / 3, gothic: e.w * 0.866 }[raw];
+    return winTopTake(e, { shape: raw, rise: Math.round(rise || 0) });
+  }
+  if (!isArched(e) || !['w', 'h', 'rise'].includes(k)) return false;
+  const v = typeof raw === 'string' ? parseFloat(raw.replace(',', '.')) : raw;
+  if (!isFinite(v) || v <= 0) return true;
+  return winTopTake(e, { [k]: k === 'h' ? zHold(e, k, v) : v });
+}
+/** Writes the sizes of an arched window held inside its limits; when the arch does not fit under the top of the wall — a refusal in the log. */
+function winTopTake(e, d) {
+  const n = { ...e, ...d },
+    q = archHold(n);
+  const L = openingZLim(e, 'h');
+  if (L && q.h > L.hi + 0.5 && q.h > +n.h) {
+    log(`Арка не помещается: нужна высота окна ${fmt(q.h)} мм, до верха стены — ${fmt(Math.round(L.hi))} мм`, true);
+    return true;
+  }
+  const alu = e.cfg && e.cfg.kind === 'alu',
+    was = alu ? aluArchRows(e) : '';
+  Object.assign(e, d, { h: q.h });
+  if (hasRise(e)) e.rise = q.rise;
+  else delete e.rise;
+  if (q.notes.length) log(q.notes.join('; '), true);
+  if (alu) aluArchFit(e, was || null);
+  return true;
+}
+
 XT.window = {
   /** Miniature of a row: the window itself for the rows «Окно …» / «Витраж …» (the sill, the fittings, the slopes are its parts). */
   specThumb: (e, row) => /^(Окно|Витраж|Балконная дверь)/.test(row.name || ''),
   ...hostedOpening,
   build3: e => buildWin3(e),
   group: e =>
-    `${e.cfg && e.cfg.kind === 'alu' ? 'Витраж' : e.cfg && e.cfg.door && e.cfg.door.on ? 'Балконный блок' : 'Окно'} ${fmt(e.w)}×${fmt(e.h)}`,
+    `${e.cfg && e.cfg.kind === 'alu' ? 'Витраж' : e.cfg && e.cfg.door && e.cfg.door.on ? 'Балконный блок' : 'Окно'}${isArched(e) ? (e.cfg && e.cfg.kind === 'alu' ? ' арочный' : ' арочное') : ''} ${fmt(e.w)}×${fmt(e.h)}`,
   panel: e => {
     if (!e.cfg) e.cfg = defWinCfg(e.w);
     return winPanel(e);
   },
-  fields: () => [
+  set: (e, k, raw) => winTopSet(e, k, raw),
+  get: (e, k) => (k === 'shape' ? e.shape || 'rect' : undefined),
+  fields: e => [
     { l: 'Проём, ширина', k: 'w', num: true },
-    { l: 'Проём, высота', k: 'h', num: true },
+    { l: isArched(e) ? 'Проём, высота (до верха арки)' : 'Проём, высота', k: 'h', num: true },
+    ...winTopFields(e),
     { l: 'Низ проёма от пола', k: 'sill', num: true },
     { l: 'Положение по стене', k: 't', num: true }
   ],
@@ -185921,10 +187054,270 @@ XT.window = {
       k: 'cfg',
       l: 'Конфигурация окна',
       g: 'type',
-      put: dst => (dst.cfg = JSON.parse(JSON.stringify(e.cfg || defWinCfg(e.w))))
+      put: dst => {
+        dst.cfg = JSON.parse(JSON.stringify(e.cfg || defWinCfg(e.w)));
+        winTopSet(dst, 'shape', e.shape || 'rect');
+        if (hasRise(e)) winTopSet(dst, 'rise', e.rise);
+      }
     }
   ]
 };
+
+// ===== blocks/building/openings/window-3d.js =====
+/**
+ * blocks/building/openings/window-3d.js
+ *
+ * The 3D model of a window (XT.window.build3): the frame, the mullions and the transom, the sashes with the handles, hinges and insect screens, the glass
+ * units with the glazing bars, the sill, the drip and the reveals — from the model of windows.js and the shaped parts of window-parts.js. An arched window
+ * (M.arch) is built along its outline: the ring of the frame, the fields, the sashes and the reveals go by the curve. A curtain wall — buildAlu3.
+ */
+
+
+
+
+
+
+
+
+/** The meshes of a window or a curtain wall in the world frame. */
+function buildWin3(e) {
+  if (e.cfg && e.cfg.kind === 'alu') return buildAlu3(e);
+  const M = winModel(e);
+  if (!M) return null;
+  const c = M.c,
+    z0 = M.I.w.z || 0;
+  const P3 = (s, d, z) => {
+    const p = M.Wp(s, d);
+    return [p.x, p.y, z + z0];
+  };
+  const mb = MB(P3);
+  const { dOut, dIn, x0, x1, z0: fz0, z1: fz1, fw, mw } = M;
+  const half = (dOut + dIn) / 2;
+  const ring = (a0, a1, b0, b1, w_, da, db, col) => {
+    mb.box(a0, da, b0, a1, db, b0 + w_, col);
+    mb.box(a0, da, b1 - w_, a1, db, b1, col);
+    mb.box(a0, da, b0 + w_, a0 + w_, db, b1 - w_, col);
+    mb.box(a1 - w_, da, b0 + w_, a1, db, b1 - w_, col);
+  };
+  const twoTone = fn => {
+    fn(dOut, half, c.colOut);
+    fn(half, dIn, c.colIn);
+  };
+  mb.tag('Рама');
+  const A = M.arch;
+  winFrameRing(mb, x0, x1, fz0, fz1, fw, dOut, dIn, c.colOut, c.colIn, A && A.out);
+  if (M.door) {
+    const F = M.door;
+    mb.tag('Рама балконной двери');
+    twoTone((da, db, col) => {
+      mb.box(F.fx0, da, F.fz0 + 30, F.fx0 + fw, db, F.fz1, col);
+      mb.box(F.fx1 - fw, da, F.fz0 + 30, F.fx1, db, F.fz1, col);
+      mb.box(F.fx0 + fw, da, F.fz1 - fw, F.fx1 - fw, db, F.fz1, col);
+    });
+    mb.tag('Порог');
+    mb.box(F.fx0, dOut, F.fz0, F.fx1, dIn, F.fz0 + 30, '#b9bec4');
+  }
+  mb.tag('Импосты');
+  // in an arched window without a transom the mullions end in the arch
+  const topAt = A && A.trZ == null ? x => topAtXZ(A.inn, x) : null;
+  for (const [a, b] of M.mulls) winBar(mb, a, b, fz0 + fw, M.mainTop, dOut, dIn, c.colOut, c.colIn, true, topAt);
+  if (M.tr || (A && A.trZ != null))
+    winBar(mb, x0 + fw, x1 - fw, M.mainTop, M.mainTop + mw, dOut, dIn, c.colOut, c.colIn, false);
+  const lines = [];
+  const gl = M.gl.t;
+  for (const s of M.secs) {
+    const GL = winGlassOf(s);
+    let gx0 = s.x0,
+      gx1 = s.x1,
+      gz0 = s.z0,
+      gz1 = s.z1;
+    const bars = winBars(M, s);
+    mb.tag('Створки');
+    if (s.t !== 'fixed') {
+      const o = 8,
+        sw_ = s.door ? 95 : 70;
+      const a0 = s.x0 - o,
+        a1 = s.x1 + o,
+        b0 = s.z0 - o,
+        b1 = s.z1 + o;
+      winSashRing(mb, a0, a1, b0, b1, sw_, dOut, dIn, gl, c.colOut, c.colIn, GL.poly && GL.sash.poly);
+      gx0 = a0 + sw_;
+      gx1 = a1 - sw_;
+      gz0 = b0 + sw_;
+      gz1 = b1 - sw_;
+      const hi = hingeAtHigh(M, s);
+      const fs = hi ? a0 + sw_ / 2 : a1 - sw_ / 2;
+      // the straight sides of an arched sash: the hinges, the handle and the marks of the opening stand on them
+      const hSide = GL.poly ? sideXZ(GL.sash.poly, hi) : { z0: b0, z1: b1 },
+        fSide = GL.poly ? sideXZ(GL.sash.poly, !hi) : { z0: b0, z1: b1 };
+      const apex = GL.poly ? apexXZ(GL.sash.poly) : [(a0 + a1) / 2, b1];
+      if (s.t === 'tilt') winHandle(mb, apex[0], dIn + 6, apex[1] - sw_ / 2, c.handleCol, true);
+      else {
+        const hz = s.door ? e.sill + 1050 : (fSide.z0 + fSide.z1) / 2;
+        winHandle(mb, fs, dIn + 6, hz, c.handleCol, false);
+        if (s.door) {
+          // outer pull handle («ракушка») and the balcony latch
+          mb.tag('Ручка-ракушка');
+          mb.rbox(fs - 14, dOut - 6, hz - 60, fs + 14, dOut + 6, hz + 60, 6, c.handleCol, 3);
+          if (c.door && c.door.latch)
+            mb.rbox(fs - 10, dIn + 6, b1 - sw_ - 60, fs + 10, dIn + 18, b1 - sw_ - 20, 4, '#c7ccd2', 2);
+        }
+      }
+      if (s.t === 'turn' || s.t === 'tt')
+        winHinges(
+          mb,
+          hi ? a1 - 6 : a0 + 6,
+          dIn + 6,
+          hSide.z0,
+          hSide.z1,
+          c.colIn === '#f4f5f3' ? '#eef0ef' : c.colIn,
+          s.t === 'tt'
+        );
+      if (s.t === 'tilt') {
+        winHinges(mb, a0 + 40, dIn + 6, b0 - 60, b0 + 40, '#eef0ef', false);
+        winHinges(mb, a1 - 40, dIn + 6, b0 - 60, b0 + 40, '#eef0ef', false);
+      }
+      mb.tag('Створки');
+      if (s.door && s.panel === 'half') {
+        const pz = gz0 + Math.min(700, (gz1 - gz0) * 0.38);
+        mb.tag('Сэндвич-панель');
+        mb.box(gx0, half - 12, gz0, gx1, half + 12, pz, c.colIn);
+        mb.box(gx0, dIn - 2, pz - 30, gx1, dIn + 4, pz + 30, c.colIn);
+        gz0 = pz + 30;
+      }
+      if (s.net && GL.poly) {
+        mb.tag('Москитная сетка');
+        const d0 = dOut - 12,
+          d1 = dOut - 2;
+        const sec = [
+          [0, d0],
+          [16, d0],
+          [16, d1],
+          [0, d1]
+        ];
+        profileRing(mb, 0, 0, 0, 0, sec, '#e9ebec', insetXZ(GL.poly, -20));
+        platePoly(mb, GL.poly, dOut - 8, dOut - 7, '#5b6068', 0.45);
+      } else if (s.net) {
+        mb.tag('Москитная сетка');
+        mb.box(gx0 - 20, dOut - 12, gz0 - 20, gx1 + 20, dOut - 2, gz0 - 4, '#e9ebec');
+        mb.box(gx0 - 20, dOut - 12, gz1 + 4, gx1 + 20, dOut - 2, gz1 + 20, '#e9ebec');
+        mb.box(gx0 - 20, dOut - 12, gz0 - 4, gx0 - 4, dOut - 2, gz1 + 4, '#e9ebec');
+        mb.box(gx1 + 4, dOut - 12, gz0 - 4, gx1 + 20, dOut - 2, gz1 + 4, '#e9ebec');
+        mb.box(gx0, dOut - 8, gz0, gx1, dOut - 7, gz1, '#5b6068', 0.45);
+      }
+      const dl = dIn + 7;
+      const hingeSide = hi ? gx1 : gx0,
+        handleSide = hi ? gx0 : gx1;
+      // an arched sash: the mark goes to the ends of the straight sides of the glass
+      if (GL.poly) {
+        const f = sideXZ(GL.poly, !hi),
+          h = sideXZ(GL.poly, hi),
+          xm = (gx0 + gx1) / 2;
+        if (s.t !== 'tilt')
+          lines.push(
+            [handleSide, dl, f.z1, hingeSide, dl, (h.z0 + h.z1) / 2],
+            [handleSide, dl, f.z0, hingeSide, dl, (h.z0 + h.z1) / 2]
+          );
+        if (s.t !== 'turn') lines.push([handleSide, dl, f.z1, xm, dl, gz0], [hingeSide, dl, h.z1, xm, dl, gz0]);
+      } else if (s.t === 'turn' || s.t === 'tt') {
+        lines.push(
+          [handleSide, dl, gz1, hingeSide, dl, (gz0 + gz1) / 2],
+          [handleSide, dl, gz0, hingeSide, dl, (gz0 + gz1) / 2]
+        );
+      }
+      if (!GL.poly && (s.t === 'tilt' || s.t === 'tt')) {
+        lines.push([gx0, dl, gz1, (gx0 + gx1) / 2, dl, gz0], [gx1, dl, gz1, (gx0 + gx1) / 2, dl, gz0]);
+      }
+    } else {
+      mb.tag('Штапик');
+      winFixedBead(mb, s.x0, s.x1, s.z0, s.z1, dOut, dIn, gl, c.colIn, s.poly);
+    }
+    if (bars.length) muntMesh(mb, bars, c.munt, half - gl / 2, half + gl / 2, c.colOut, c.colIn);
+    mb.tag('Стеклопакет');
+    if (GL.poly) {
+      platePoly(mb, GL.poly, half - gl / 2, half + gl / 2, '#a9d6ef', 0.3);
+      mb.lod('n');
+      mb.tag('Дистанционная рамка');
+      const a = half - gl / 2 + 4,
+        b = half + gl / 2 - 4;
+      const sec = [
+        [0, a],
+        [9, a],
+        [9, b],
+        [0, b]
+      ];
+      profileRing(mb, 0, 0, 0, 0, sec, '#9aa0a6', GL.poly);
+      mb.lod('');
+      continue;
+    }
+    mb.box(gx0, half - gl / 2, gz0, gx1, half + gl / 2, gz1, '#a9d6ef', 0.3);
+    mb.lod('n');
+    // the spacer frame of the double glazing (seen through the glass)
+    mb.tag('Дистанционная рамка');
+    const sp = 9;
+    mb.box(gx0, half - gl / 2 + 4, gz0, gx1, half + gl / 2 - 4, gz0 + sp, '#9aa0a6');
+    mb.box(gx0, half - gl / 2 + 4, gz1 - sp, gx1, half + gl / 2 - 4, gz1, '#9aa0a6');
+    mb.box(gx0, half - gl / 2 + 4, gz0 + sp, gx0 + sp, half + gl / 2 - 4, gz1 - sp, '#9aa0a6');
+    mb.box(gx1 - sp, half - gl / 2 + 4, gz0 + sp, gx1, half + gl / 2 - 4, gz1 - sp, '#9aa0a6');
+    mb.lod('');
+  }
+  // sill and drip only under the window part (a balcony door has a threshold instead)
+  const sx0 = M.wx0 > 0 ? M.wx0 : -c.sill.side,
+    sx1 = M.wx1 < M.W ? M.wx1 : M.W + c.sill.side;
+  if (c.sill.on) {
+    const sm = SILL_M[c.sill.mat] || SILL_M.pvc;
+    winSill(mb, sx0, sx1, dIn - 20, c.sill.over, fz0, c.sill.th, sm[1], c.sill.mat || 'pvc');
+  }
+  if (c.drip.on)
+    winDrip(
+      mb,
+      M.wx0 > 0 ? M.wx0 : -20,
+      M.wx1 < M.W ? M.wx1 : M.W + 20,
+      dOut + 20,
+      -M.T - c.drip.over,
+      fz0 - c.sill.th,
+      c.colOut === '#f4f5f3' ? '#e6e8ea' : c.colOut
+    );
+  mb.tag('Откосы');
+  if (c.slopes !== 'none') {
+    const host = M.I.w;
+    const inA = (e.flip ? -1 : 1) > 0;
+    const f = inA ? host.fa : host.fb;
+    const sc = c.slopes === 'plaster' && f && f.k !== 'none' ? f.col : '#f1f2f4';
+    const zb = e.sill,
+      zt = e.sill + M.H;
+    if (A) {
+      // the reveals follow the arch; the sill takes the bottom
+      const hole = A.hole.map(([x, z]) => [x, z < zb + 0.5 ? zb - 10 : z]);
+      const sec = [
+        [0, dIn],
+        [10, dIn],
+        [10, 0],
+        [0, 0]
+      ];
+      profileRing(mb, 0, 0, 0, 0, sec, sc, hole, (p, q) => p[1] < zb && q[1] < zb);
+    } else {
+      mb.box(0, dIn, zb, 10, 0, zt, sc);
+      mb.box(M.W - 10, dIn, zb, M.W, 0, zt, sc);
+      mb.box(0, dIn, zt - 10, M.W, 0, zt, sc);
+    }
+  }
+  const g = meshGroup(mb.meshes(), { edges: true });
+  if (lines.length && g && g.add) {
+    const arr = [];
+    for (const L of lines) {
+      const a = P3(L[0], L[1], L[2]),
+        b = P3(L[3], L[4], L[5]);
+      arr.push(...a, ...b);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+    const ls = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x3a3f45 }));
+    ls.userData.edge = true;
+    g.add(ls);
+  }
+  return g;
+}
 
 // ===== blocks/building/openings/window-parts.js =====
 /**
@@ -185944,15 +187337,42 @@ XT.window = {
 
 
 
+
 const ID = (x, d, z) => [x, d, z];
+/**
+ * A closed frame from a section with mitred corners (points [w, d]: w inwards, d — depth): the rectangle x0..x1 × z0..z1, or along the convex outline
+ * `poly` (counter-clockwise, an arched frame, sash or bead). skip(a, b) leaves out a side of the outline.
+ */
+function profileRing(mb, x0, x1, z0, z1, sec, col, poly, skip) {
+  if (!poly) return mitreRing(mb, ID, x0, x1, z0, z1, sec, col);
+  const runs = new Map();
+  const at = w => runs.get(w) || runs.set(w, insetRun(poly, w)).get(w);
+  const n = poly.length;
+  for (let k = 0; k < sec.length; k++) {
+    const [wa, da] = sec[k],
+      [wb, db] = sec[(k + 1) % sec.length];
+    const A = at(wa),
+      B = at(wb);
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      if (skip && skip(poly[i], poly[j])) continue;
+      const A0 = [A[i][0], da, A[i][1]],
+        A1 = [A[j][0], da, A[j][1]],
+        B0 = [B[i][0], db, B[i][1]],
+        B1 = [B[j][0], db, B[j][1]];
+      const far = (p, q) => Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) + Math.abs(p[2] - q[2]) > 1e-3;
+      if (far(A0, B0) && far(B0, B1)) mb.tri3(col, A0, B0, B1);
+      if (far(A0, A1) && far(B1, A1)) mb.tri3(col, A0, B1, A1);
+    }
+  }
+}
 const GASKET = '#2a2d31';
 
 /** The frame ring: two halves of depth (outside / inside colour), chamfers on both faces, the gasket at the rebate. */
-function winFrameRing(mb, x0, x1, z0, z1, fw, dOut, dIn, colOut, colIn) {
+function winFrameRing(mb, x0, x1, z0, z1, fw, dOut, dIn, colOut, colIn, poly) {
   const half = (dOut + dIn) / 2;
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     x0,
     x1,
     z0,
@@ -185965,11 +187385,11 @@ function winFrameRing(mb, x0, x1, z0, z1, fw, dOut, dIn, colOut, colIn) {
       [fw, half],
       [0, half]
     ],
-    colOut
+    colOut,
+    poly
   );
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     x0,
     x1,
     z0,
@@ -185982,12 +187402,12 @@ function winFrameRing(mb, x0, x1, z0, z1, fw, dOut, dIn, colOut, colIn) {
       [3, dIn],
       [0, dIn - 3]
     ],
-    colIn
+    colIn,
+    poly
   );
   mb.lod('n');
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     x0,
     x1,
     z0,
@@ -185998,7 +187418,8 @@ function winFrameRing(mb, x0, x1, z0, z1, fw, dOut, dIn, colOut, colIn) {
       [fw + 1.5, dIn - 7],
       [fw - 1, dIn - 7]
     ],
-    GASKET
+    GASKET,
+    poly
   );
   mb.lod('');
 }
@@ -186006,14 +187427,13 @@ function winFrameRing(mb, x0, x1, z0, z1, fw, dOut, dIn, colOut, colIn) {
  * The sash ring: proud of the frame towards the room, a rounded edge, the sloped glazing bead on the room side and
  * gaskets on both sides of the glass. gl — the glass thickness.
  */
-function winSashRing(mb, a0, a1, b0, b1, sw, dOut, dIn, gl, colOut, colIn) {
+function winSashRing(mb, a0, a1, b0, b1, sw, dOut, dIn, gl, colOut, colIn, poly) {
   const half = (dOut + dIn) / 2,
     bw = 18,
     gIn = half + gl / 2,
     gOut = half - gl / 2;
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     a0,
     a1,
     b0,
@@ -186025,11 +187445,11 @@ function winSashRing(mb, a0, a1, b0, b1, sw, dOut, dIn, gl, colOut, colIn) {
       [sw, half],
       [0, half]
     ],
-    colOut
+    colOut,
+    poly
   );
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     a0,
     a1,
     b0,
@@ -186043,12 +187463,12 @@ function winSashRing(mb, a0, a1, b0, b1, sw, dOut, dIn, gl, colOut, colIn) {
       [1, dIn + 3],
       [0, dIn]
     ],
-    colIn
+    colIn,
+    poly
   );
   // the glazing bead: its face slopes down to the glass
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     a0,
     a1,
     b0,
@@ -186060,13 +187480,13 @@ function winSashRing(mb, a0, a1, b0, b1, sw, dOut, dIn, gl, colOut, colIn) {
       [sw - 5, dIn + 2],
       [sw - bw, dIn + 5]
     ],
-    colIn
+    colIn,
+    poly
   );
   mb.lod('n');
   for (const d of [gIn + 1.5, gOut - 1.5])
-    mitreRing(
+    profileRing(
       mb,
-      ID,
       a0,
       a1,
       b0,
@@ -186077,17 +187497,17 @@ function winSashRing(mb, a0, a1, b0, b1, sw, dOut, dIn, gl, colOut, colIn) {
         [sw + 2, d + 1.5],
         [sw - 1.5, d + 1.5]
       ],
-      GASKET
+      GASKET,
+      poly
     );
   mb.lod('');
 }
 /** The glazing bead of a fixed field (in the frame opening). */
-function winFixedBead(mb, x0, x1, z0, z1, dOut, dIn, gl, colIn) {
+function winFixedBead(mb, x0, x1, z0, z1, dOut, dIn, gl, colIn, poly) {
   const half = (dOut + dIn) / 2,
     gIn = half + gl / 2;
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     x0,
     x1,
     z0,
@@ -186099,12 +187519,12 @@ function winFixedBead(mb, x0, x1, z0, z1, dOut, dIn, gl, colIn) {
       [5, dIn - 6],
       [0, dIn - 3]
     ],
-    colIn
+    colIn,
+    poly
   );
   mb.lod('n');
-  mitreRing(
+  profileRing(
     mb,
-    ID,
     x0,
     x1,
     z0,
@@ -186115,12 +187535,15 @@ function winFixedBead(mb, x0, x1, z0, z1, dOut, dIn, gl, colIn) {
       [20, gIn + 3],
       [17, gIn + 3]
     ],
-    GASKET
+    GASKET,
+    poly
   );
   mb.lod('');
 }
-/** A mullion (vertical, s0..s1 × z0..z1) or a transom (horizontal) with chamfered faces. */
-function winBar(mb, a0, a1, b0, b1, dOut, dIn, colOut, colIn, vertical) {
+/**
+ * A mullion (vertical, s0..s1 × z0..z1) or a transom (horizontal) with chamfered faces; topAt(s) — the top of a mullion that ends in an arch.
+ */
+function winBar(mb, a0, a1, b0, b1, dOut, dIn, colOut, colIn, vertical, topAt) {
   const half = (dOut + dIn) / 2;
   const w = vertical ? a1 - a0 : b1 - b0;
   const secOut = [
@@ -186139,7 +187562,7 @@ function winBar(mb, a0, a1, b0, b1, dOut, dIn, colOut, colIn, vertical) {
     [3, dIn],
     [0, dIn - 3]
   ];
-  const map = vertical ? (z, x, d) => [a0 + x, d, z] : (s, x, d) => [s, d, b0 + x];
+  const map = vertical ? (z, x, d) => [a0 + x, d, topAt && z === b1 ? topAt(a0 + x) : z] : (s, x, d) => [s, d, b0 + x];
   extrude(mb, map, secOut, vertical ? b0 : a0, vertical ? b1 : a1, colOut);
   extrude(mb, map, secIn, vertical ? b0 : a0, vertical ? b1 : a1, colIn);
 }
@@ -187676,6 +189099,8 @@ checkRule('sound-ceil', {
 
 
 
+
+
 /** Type, computed type, length (mm) and net area (m², without the openings) of a wall; shared with the finishes table. */
 function wallSpecArea(e) {
   const ty = typeOf(e),
@@ -187963,9 +189388,16 @@ function collectBuilding(ctx) {
       const opn = c.cols.filter(k => k.t !== 'fixed').length;
       put(
         opens,
-        'w' + c.sys + c.glass + e.w + 'x' + e.h + JSON.stringify(c.cols.map(k => k.t)),
+        'w' +
+          c.sys +
+          c.glass +
+          e.w +
+          'x' +
+          e.h +
+          JSON.stringify(c.cols.map(k => k.t)) +
+          (M.arch ? e.shape + M.arch.rise + (M.arch.trZ != null) : ''),
         {
-          name: `${M.door ? 'Оконная часть балконного блока' : 'Окно'} ${M.sy.n} ${fmt(M.x1 - M.x0)}×${fmt(M.z1 - M.z0)}, ${c.glass}, ${c.cols.map(k => SASH_T[k.t].toLowerCase()).join(' + ')}${c.transom ? ' + фрамуга' : ''}`,
+          name: `${M.door ? 'Оконная часть балконного блока' : M.arch ? 'Окно арочное' : 'Окно'} ${M.sy.n} ${fmt(M.x1 - M.x0)}×${fmt(M.z1 - M.z0)}, ${M.arch ? winTopTxt(e) + ', ' : ''}${c.glass}, ${c.cols.map(k => SASH_T[k.t].toLowerCase()).join(' + ')}${M.arch ? (M.arch.trZ != null ? ' + глухая арочная фрамуга' : '') : c.transom ? ' + фрамуга' : ''}`,
           u: 'шт'
         },
         r => {
@@ -187993,6 +189425,13 @@ function collectBuilding(ctx) {
             r.ids.push(id);
           }
         );
+      winShapeSpec(M, (k, name, q, u) => {
+        if (q > 0)
+          put(wkit, k, { name, u }, r => {
+            r.q = Math.round((r.q + q) * 100) / 100;
+            r.ids.push(id);
+          });
+      });
       const nets = c.cols.filter(k => k.t !== 'fixed' && k.net).length;
       if (nets)
         put(wkit, 'net', { name: 'Москитная сетка', u: 'шт' }, r => {
@@ -188001,7 +189440,7 @@ function collectBuilding(ctx) {
         });
       if (c.slopes !== 'none')
         put(wkit, 'sl' + c.slopes, { name: `Откосы: ${SLOPE_T[c.slopes].toLowerCase()}`, u: 'м²' }, r => {
-          r.q += ((2 * e.h + e.w) * -M.dIn) / 1e6;
+          r.q += ((M.arch ? 2 * M.arch.straight + M.arch.len : 2 * e.h + e.w) * -M.dIn) / 1e6;
           r.ids.push(id);
         });
       if (opn)
@@ -188012,6 +189451,55 @@ function collectBuilding(ctx) {
     }
   }
   return { dkit, wkit, walls, opens, kn, mas };
+}
+
+/**
+ * The rows of a window that a straight one without glazing bars does not have: the bent profile and bead, the units made by a template and the glazing
+ * area of an arched window, the glazing bars.
+ * @param {object} M winModel
+ * @param {(k:string,name:string,q:number,u:string)=>void} row adds to a row of the window kit
+ */
+function winShapeSpec(M, row) {
+  const A = M.arch,
+    c = M.c,
+    m = c.munt && c.munt.on ? { ...muntDefaults(), ...c.munt } : null;
+  if (m)
+    row(
+      'munt' + m.kind + m.w,
+      `Раскладка ${m.w} мм, ${MUNT_KIND[m.kind].toLowerCase()}`,
+      M.secs.reduce((a, s) => a + muntLen(winBars(M, s)), 0),
+      'м'
+    );
+  if (!A) return;
+  row(
+    'bow' + c.sys + A.rTxt,
+    `Профиль рамы ${M.sy.n} гнутый по арке ${A.rTxt}, по наружной кромке`,
+    archLenOf(A.out, A.zs) / 1000,
+    'м'
+  );
+  let bead = 0,
+    area = 0;
+  for (const s of M.secs) {
+    const g = winGlassOf(s);
+    area += (g.poly ? areaXZ(g.poly) : (g.x1 - g.x0) * (g.z1 - g.z0)) / 1e6;
+    if (!g.poly) continue;
+    bead += archLenOf(g.poly, A.zs) / 1000;
+    if (g.sash)
+      row(
+        'bsash' + c.sys + A.rTxt,
+        `Створка ${M.sy.n} по контуру арки ${A.rTxt}: гнутый профиль`,
+        archLenOf(g.sash.poly, A.zs) / 1000,
+        'м'
+      );
+    row(
+      'gshape' + c.glass + Math.round(g.x1 - g.x0) + 'x' + Math.round(g.z1 - g.z0),
+      `Стеклопакет ${c.glass} по шаблону (под арку), в свету ${Math.round(g.x1 - g.x0)}×${Math.round(g.z1 - g.z0)} мм`,
+      1,
+      'шт'
+    );
+  }
+  row('bead' + A.rTxt, `Штапик гнутый по арке ${A.rTxt}`, bead, 'м');
+  row('garea' + c.glass, `Остекление арочных окон ${c.glass}, площадь стекла в свету`, area, 'м²');
 }
 
 specSection('constructions', {
@@ -189455,6 +190943,9 @@ guardChange(structGuard);
 
 
 
+
+
+
 vedHost({
   rooms: () =>
     query('floorz', null, S.ents).map(x => ({ n: x.name || '', lv: x.__lv != null ? x.__lv : LV().cur, pts: x.pts }))
@@ -189508,6 +190999,9 @@ vedSource('arch-openings', {
     { key: 'w', title: 'Ширина, мм', kind: 'n', dec: 0, w: 12, def: false },
     { key: 'h', title: 'Высота, мм', kind: 'n', dec: 0, w: 12, def: false },
     { key: 'sill', title: 'Подоконник / порог, мм', kind: 'n', dec: 0, w: 16 },
+    { key: 'top', title: 'Форма верха', kind: 't', w: 26, def: false },
+    { key: 'spring', title: 'Высота до пяты, мм', kind: 'n', dec: 0, w: 14, def: false },
+    { key: 'area', title: 'Площадь проёма, м²', kind: 'n', dec: 2, w: 14, agg: 'sum', def: false },
     { key: 'wall', title: 'Стена (тип)', kind: 't', w: 40 },
     { key: 'sys', title: 'Система окна', kind: 't', w: 18 },
     { key: 'note', title: 'Примечание', kind: 't', w: 16, def: false },
@@ -189526,16 +191020,34 @@ vedSource('arch-openings', {
         } catch (err) {
           wall = '';
         }
+        const A = t === 'door' || isRectOutline(e) ? null : archOf(e);
         const ws = t === 'window' && e.cfg ? WSYS.find(s => s.id === e.cfg.sys) : null;
         out.push({
           sym: vedSymMark(t === 'door' ? 'Д' : t === 'window' ? 'О' : 'П'),
-          kind: t === 'door' ? 'Дверь' : t === 'window' ? 'Окно' : 'Проём',
-          size: `${Math.round(e.w)}×${Math.round(e.h)}`,
+          kind:
+            t === 'door'
+              ? 'Дверь'
+              : t === 'window'
+                ? A
+                  ? e.cfg && e.cfg.kind === 'alu'
+                    ? 'Витраж арочный'
+                    : 'Окно арочное'
+                  : 'Окно'
+                : 'Проём',
+          size: `${Math.round(e.w)}×${Math.round(e.h)}${A && t === 'window' ? `, ${A.rTxt}` : ''}`,
+          top: A ? winTopTxt(e) : 'прямой',
+          spring: A ? A.straight : e.h,
+          area: opArea(e),
           w: e.w,
           h: e.h,
           sill: e.sill || 0,
           wall,
-          sys: ws ? ws.n : '',
+          sys:
+            A && e.cfg && e.cfg.kind === 'alu'
+              ? (ALU_SYS[(e.cfg.alu || {}).sys] || { n: '' }).n.split(' — ')[0]
+              : ws
+                ? ws.n
+                : '',
           note: t === 'door' && e.cfg && e.cfg.mode === 'entry' ? 'входная' : '',
           q: 1,
           lv: ctx.lvOf(e),
@@ -190424,9 +191936,18 @@ function buildupReveals(B, ops, ends, Hh) {
         bot = o.z0 > 1;
       const za = bot ? o.z0 - tb : 0,
         zb = top ? o.z1 + tb : Hh;
-      board('jamb', o.x0 - tb, o.x0, za, zb, o.id);
-      board('jamb', o.x1, o.x1 + tb, za, zb, o.id);
-      if (top) board('head', o.x0, o.x1, o.z1, o.z1 + tb, o.id);
+      // an arched top: the jambs go to the springing line, a bent strip follows the curve
+      const A = top ? archOf(o.d) : null,
+        zj = A ? o.z1 - A.rise : zb;
+      board('jamb', o.x0 - tb, o.x0, za, zj, o.id);
+      board('jamb', o.x1, o.x1 + tb, za, zj, o.id);
+      if (A) {
+        const xc = (o.x0 + o.x1) / 2;
+        const pts = opOutline(o.d)
+          .slice(2)
+          .map(([x, z]) => [x + xc, z]);
+        if (board('head', o.x0, o.x1, zj, zb, o.id)) Object.assign(boards[boards.length - 1], { pts, tb, h: A.len });
+      } else if (top) board('head', o.x0, o.x1, o.z1, o.z1 + tb, o.id);
       if (bot) board('sill', o.x0, o.x1, o.z0 - tb, o.z0, o.id);
       if (!s.base) continue;
       studs.push(
@@ -193194,6 +194715,7 @@ function wallTie(e) {
 
 
 
+
 XT.wall = {
   layer: 'Стены',
   /** What the wall cuts out of the floor: its body minus the openings down to the floor (several convex pieces) — the covering never lies in a wall. */
@@ -193307,7 +194829,7 @@ XT.wall = {
         x.s1,
         x.o.h,
         x.o.sill,
-        x.o.type === 'opening' ? opOutline(x.o, 6) : 0,
+        x.o.type === 'opening' || isArched(x.o) ? opOutline(x.o, 6) : 0,
         x.o.cfg && x.o.cfg.door && x.o.cfg.door.on ? [x.o.cfg.door.side, x.o.cfg.door.w, x.o.cfg.door.ws, x.o.flip] : 0
       ]),
       wi.fills || 0
@@ -256703,7 +258225,17 @@ function mleFace(e) {
     const z0 = o.o.type === 'door' ? 0 : +o.o.sill || 0;
     const a = X(o.s0),
       b = X(o.s1);
-    return { x0: Math.min(a, b), x1: Math.max(a, b), z0, z1: z0 + (+o.o.h || 2100), door: o.o.type === 'door', o: o.o };
+    const r = {
+      x0: Math.min(a, b),
+      x1: Math.max(a, b),
+      z0,
+      z1: z0 + (+o.o.h || 2100),
+      door: o.o.type === 'door',
+      o: o.o
+    };
+    // an arched opening: its outline in the frame of the face (the arches are symmetric)
+    if (!isRectOutline(o.o) && isArched(o.o)) r.outline = opOutline(o.o).map(([x, z]) => [x + (r.x0 + r.x1) / 2, z]);
+    return r;
   });
   return { w, wi, L, H, side, X, ops };
 }
@@ -256923,7 +258455,8 @@ function mleGenerate(F, g, pw) {
       const x0 = o.x0 - d,
         x1 = o.x1 + d,
         z1 = o.z1 + d;
-      if (o.door || o.z0 - d < 20)
+      if (o.outline) out.push(...mleArchFrame(o, d));
+      else if (o.door || o.z0 - d < 20)
         out.push(
           { k: 'l', a: [x0, 0], b: [x0, z1] },
           { k: 'l', a: [x0, z1], b: [x1, z1] },
@@ -256931,6 +258464,41 @@ function mleGenerate(F, g, pw) {
         );
       else out.push({ k: 'f', x0, x1, z0: o.z0 - d, z1, c: 'miter', R: 0 });
     }
+  return out;
+}
+
+/**
+ * The molding round an arched opening at the distance d from its edge: the straight sides, the curve (one arc, two arcs of a pointed arch, a spline
+ * for the others) and the bottom, if the opening does not stand on the floor.
+ */
+function mleArchFrame(o, d) {
+  const q = insetXZ(o.outline, -d),
+    L = sideXZ(q, false),
+    R = sideXZ(q, true),
+    top = apexXZ(q);
+  const zb = o.z0 - d < 20 ? 0 : o.z0 - d;
+  const out = [
+    { k: 'l', a: [L.x, zb], b: [L.x, L.z1] },
+    { k: 'l', a: [R.x, L.z1], b: [R.x, zb] }
+  ];
+  const s = o.o.shape;
+  if (s === 'arch' || s === 'segment') out.push({ k: 'a', a: [L.x, L.z1], m: top, b: [R.x, R.z1] });
+  else {
+    // the curve from left to right
+    const pts = q.filter(p => p[1] > L.z1 + 0.5).sort((a, b) => a[0] - b[0]);
+    const half = pts.filter(p => p[0] < top[0] - 1);
+    if (s === 'gothic' && half.length) {
+      const m = half[half.length >> 1];
+      out.push({ k: 'a', a: [L.x, L.z1], m, b: top }, { k: 'a', a: top, m: [2 * top[0] - m[0], m[1]], b: [R.x, R.z1] });
+    } else {
+      const st = Math.max(1, Math.floor(pts.length / 10));
+      out.push({
+        k: 's',
+        pts: [[L.x, L.z1], ...pts.filter((p, i) => i % st === st - 1 && i < pts.length - 1), [R.x, R.z1]]
+      });
+    }
+  }
+  if (zb > 0) out.push({ k: 'l', a: [L.x, zb], b: [R.x, zb] });
   return out;
 }
 
@@ -257292,7 +258860,7 @@ function mleRender() {
     s += `<path d="${g}" class="mle-grid"/>`;
   }
   for (const o of F.ops)
-    s += `<rect x="${sx(o.x0)}" y="${sy(o.z1)}" width="${(o.x1 - o.x0) * k}" height="${(o.z1 - o.z0) * k}" class="mle-op"/><text x="${sx((o.x0 + o.x1) / 2)}" y="${sy((o.z0 + o.z1) / 2)}" class="mle-opt">${o.door ? 'дверь' : 'окно'} ${Math.round(o.x1 - o.x0)}×${Math.round(o.z1 - o.z0)}</text>`;
+    s += `${o.outline ? `<polygon points="${o.outline.map(([x, z]) => sx(x).toFixed(1) + ',' + sy(z).toFixed(1)).join(' ')}" class="mle-op"/>` : `<rect x="${sx(o.x0)}" y="${sy(o.z1)}" width="${(o.x1 - o.x0) * k}" height="${(o.z1 - o.z0) * k}" class="mle-op"/>`}<text x="${sx((o.x0 + o.x1) / 2)}" y="${sy((o.z0 + o.z1) / 2)}" class="mle-opt">${o.door ? 'дверь' : 'окно'} ${Math.round(o.x1 - o.x0)}×${Math.round(o.z1 - o.z0)}</text>`;
   const pwk = Math.max(2, MLE.pw * k);
   MLE.items.forEach((it, i) => {
     const on = i === MLE.sel;
@@ -277257,6 +278825,26 @@ function* ifcGen(o = {}) {
     F.forEach((f, i) => f.forEach((k, j) => pos.set(v[k], i * 9 + j * 3)));
     return pos;
   };
+  // the void of an arched opening: its outline (convex, counter-clockwise in x — along the wall, z — up) through the wall
+  const archTris = (I, zw, outl) => {
+    const ext = I.w.th / 2 + 20,
+      v = [];
+    const at = ([x, z], s) => {
+      const p = add(add(I.c, mul(I.wi.u, x)), mul(I.wi.n, s * ext));
+      return [p.x, p.y, zw + z];
+    };
+    const n = outl.length;
+    for (let i = 1; i + 1 < n; i++) {
+      v.push(at(outl[0], -1), at(outl[i], -1), at(outl[i + 1], -1));
+      v.push(at(outl[0], 1), at(outl[i + 1], 1), at(outl[i], 1));
+    }
+    for (let i = 0; i < n; i++) {
+      const a = outl[i],
+        b = outl[(i + 1) % n];
+      v.push(at(a, -1), at(b, 1), at(b, -1), at(a, -1), at(a, 1), at(b, 1));
+    }
+    return new Float32Array(v.flat());
+  };
   const LVs = LV()
     .list.slice()
     .sort((a, b) => (a.z || 0) - (b.z || 0));
@@ -277425,7 +279013,7 @@ function* ifcGen(o = {}) {
           el
         );
         let open = 0;
-        for (const h of hosted(e.id)) open += (+h.w || 0) * (+h.h || 0);
+        for (const h of hosted(e.id)) open += opInfo(h)?.area || (+h.w || 0) * (+h.h || 0);
         qto(
           key,
           'Qto_WallBaseQuantities',
@@ -277498,7 +279086,13 @@ function* ifcGen(o = {}) {
         const q = [add(I.rect[0], ext), add(I.rect[1], ext), sub(I.rect[2], ext), sub(I.rect[3], ext)];
         const z0 = (I.w.z || 0) + (+e.sill || 0),
           z1 = z0 + (+e.h || 0); // the niche the wall model cuts
-        const rep = bodyRep([{ pos: boxTris(q, z0, z1), color: [1, 1, 1], op: 1 }]);
+        const rep = bodyRep([
+          {
+            pos: I.outline ? archTris(I, z0 - (+e.sill || 0), I.outline) : boxTris(q, z0, z1),
+            color: [1, 1, 1],
+            op: 1
+          }
+        ]);
         if (!rep) continue;
         const key = lv.id + '|' + e.id + '|op';
         const op = put(

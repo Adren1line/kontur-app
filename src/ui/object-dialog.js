@@ -11,7 +11,9 @@ import {
   gklWall,
   hatchAxis,
   hosted,
+  isArched,
   opInfo,
+  opOutline,
   syncWalls
 } from '../blocks/building/index.js';
 import { issuesPanel } from '../blocks/checks/index.js';
@@ -512,8 +514,19 @@ function od2d() {
     const x0 = X(o.x0),
       x1 = X(o.x1);
     c.fillStyle = '#14171b';
-    c.fillRect(Math.min(x0, x1), Y(o.z1), Math.abs(x1 - x0), (o.z1 - o.z0) * k);
     c.strokeStyle = '#f0b45e';
+    if (isArched(o.d)) {
+      // an arched opening: its own outline
+      c.beginPath();
+      opOutline(o.d).forEach(([x, z], i) => c[i ? 'lineTo' : 'moveTo'](X((o.x0 + o.x1) / 2 + x), Y(z)));
+      c.closePath();
+      c.fill();
+      c.setLineDash([5, 3]);
+      c.stroke();
+      c.setLineDash([]);
+      continue;
+    }
+    c.fillRect(Math.min(x0, x1), Y(o.z1), Math.abs(x1 - x0), (o.z1 - o.z0) * k);
     c.setLineDash([5, 3]);
     c.strokeRect(Math.min(x0, x1), Y(o.z1), Math.abs(x1 - x0), (o.z1 - o.z0) * k);
     c.setLineDash([]);

@@ -30,7 +30,9 @@ import {
   mortarFill,
   nicheBands,
   nicheHoles,
+  openingFills,
   prismL,
+  prismXZ,
   rectSub,
   studPut,
   trackPut,
@@ -486,6 +488,9 @@ export function wallLayers3D(w, exp = 0) {
           if (pcs.length) mb.solid(() => prismL(mb, q, pc.z0, pc.z1, col, dy));
           else prismL(mb, q, pc.z0, pc.z1, col, dy);
         }
+      // the layer over an arched opening
+      for (const op of wi.ops)
+        for (const poly of openingFills(op.o, (op.s0 + op.s1) / 2)) prismXZ(mb, poly, y0 + dy, y1 + dy, col, col, col);
     }
   };
   let k = 0;

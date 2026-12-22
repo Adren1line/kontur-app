@@ -44,6 +44,7 @@ import {
   hosted,
   lineX,
   lvCur,
+  opArea,
   opInfo,
   roomAt,
   typeOf,
@@ -510,7 +511,7 @@ export function heatLoss(z) {
         );
       });
       if (!inside) continue;
-      const Ao = (o.w * o.h) / 1e6;
+      const Ao = opArea(o);
       Aop += Ao;
       const U = o.type === 'window' ? winU(o) : o.type === 'door' ? (o.cfg && o.cfg.mode === 'entry' ? 1.5 : 2.0) : 2.0;
       Qo += Ao * U * dT;

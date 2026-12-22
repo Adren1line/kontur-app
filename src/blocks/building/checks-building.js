@@ -12,8 +12,10 @@ import { XT } from '../../core/xt.js';
 import { checkRule } from '../checks/index.js';
 import { aluChecks } from './openings/curtain-walls.js';
 import { glassChecks } from './openings/glass.js';
+import { isArched } from './openings/opening-outline.js';
 import { isWallOpening, openingsOverlap } from './openings/opening-place.js';
 import { openingChecks } from './openings/openings.js';
+import { winArchChecks } from './openings/windows.js';
 import { slabPassIssues } from './slabs/slab-openings.js';
 import { stairChecks } from './stairs/stairs.js';
 import { gbodyCalc } from './structure/gkl-bodies.js';
@@ -93,6 +95,10 @@ checkRule('door-window', {
     if (e.type === 'window' && e.cfg && e.cfg.kind === 'alu') {
       const I = opInfo(e);
       for (const [l, m] of aluChecks(e)) add_(e, l, 'Витраж: ' + m, I ? I.c : null);
+    }
+    if (e.type === 'window' && isArched(e) && !(e.cfg && e.cfg.kind === 'alu')) {
+      const I = opInfo(e);
+      for (const [l, m] of winArchChecks(e)) add_(e, l, 'Арочное окно: ' + m, I ? I.c : null);
     }
     const w = byId(e.host);
     if (w && (w.bearing || isRC(w)) && !(e.meta && /усилен|проект/i.test(e.meta.note || '')))
