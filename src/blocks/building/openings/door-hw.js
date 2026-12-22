@@ -678,29 +678,11 @@ export function doorSeal3(mb, M, c) {
 }
 
 /* ---------- overhead closer with a working arm ---------- */
-export function closerSet(mb, lm, l, M, c, open) {
-  const t = c.closer && c.closer.type;
-  if (t !== 'arm' || !l.act) return;
-  const { hs, dir, dhi } = l,
-    zt = M.zt,
-    col = c.closer.color || '#a9adb0';
-  lm.tag('Доводчик');
-  const s0 = hs + dir * 70,
-    s1 = hs + dir * 300;
-  bx(lm, s0, dhi, zt - 78, s1, dhi + 46, zt - 22, col, 6, 3);
-  lm.lod('n');
-  bx(lm, s0 - dir * 3, dhi + 2, zt - 76, s0, dhi + 44, zt - 24, '#8f9396', 3, 2);
-  bx(lm, s1, dhi + 2, zt - 76, s1 + dir * 3, dhi + 44, zt - 24, '#8f9396', 3, 2);
-  lm.lod('');
-  // spindle on the body, the bracket on the frame head; the arm folds as the leaf turns
-  const sp = hs + dir * 110,
-    dP = dhi + 23,
-    zA = zt - 6;
-  lm.cyl(sp, dP, zt - 22, zA, 7, '#8f9396', 16);
-  const P = leafRot(l, sp, dP, open),
+/** The arm of the overhead closer at the angle a of the leaf, in the plan of the door: P — the spindle, E — the joint, B — the bracket of the frame. */
+function closerArm(l, a) {
+  const { hs, dir, dhi } = l;
+  const P = leafRot(l, hs + dir * 110, dhi + 23, a),
     B = [hs + dir * 430, dhi + 12];
-  mb.tag('Доводчик');
-  bx(mb, B[0] - 22, dhi + 2, zt + 4, B[0] + 22, dhi + 26, zt + 40, col, 3, 2);
   const L1 = 240,
     L2 = 250,
     dx = B[0] - P[0],
@@ -717,8 +699,52 @@ export function closerSet(mb, lm, l, M, c, open) {
       E2 = [mx + (dy / D) * h, my - (dx / D) * h];
     E = E1[1] > E2[1] ? E1 : E2;
   }
+  return { P, E, B };
+}
+/** The frame of a bar from A to B of the plan: x — along it (1 = its length: the second bar stretches a little near 110°), y — across, z — up. */
+const barAt = (A, B) => {
+  const u = [B[0] - A[0], B[1] - A[1]],
+    L = Math.hypot(u[0], u[1]) || 1;
+  return (x, y, z) => [A[0] + u[0] * x - (u[1] / L) * y, A[1] + u[1] * x + (u[0] / L) * y, z];
+};
+/**
+ * Draws the overhead closer: the body on the leaf, the arm folded at the angle `open`. Returns the moving parts of the arm for the opening
+ * animation: [{ grp, at(a) }] (view3d buildDoor3 doorMove) — the two bars and the joint between them.
+ */
+export function closerSet(mb, lm, l, M, c, open) {
+  const t = c.closer && c.closer.type;
+  if (t !== 'arm' || !l.act) return [];
+  const { hs, dir, dhi } = l,
+    zt = M.zt,
+    col = c.closer.color || '#a9adb0';
+  lm.tag('Доводчик');
+  const s0 = hs + dir * 70,
+    s1 = hs + dir * 300;
+  bx(lm, s0, dhi, zt - 78, s1, dhi + 46, zt - 22, col, 6, 3);
+  lm.lod('n');
+  bx(lm, s0 - dir * 3, dhi + 2, zt - 76, s0, dhi + 44, zt - 24, '#8f9396', 3, 2);
+  bx(lm, s1, dhi + 2, zt - 76, s1 + dir * 3, dhi + 44, zt - 24, '#8f9396', 3, 2);
+  lm.lod('');
+  // spindle on the body, the bracket on the frame head; the arm folds as the leaf turns
+  const zA = zt - 6,
+    gid = l.gid || '';
+  lm.cyl(hs + dir * 110, dhi + 23, zt - 22, zA, 7, '#8f9396', 16);
+  const { P, E, B } = closerArm(l, open);
+  const grp = k => gid && mb.grp(k && gid + k);
+  mb.tag('Доводчик');
+  bx(mb, B[0] - 22, dhi + 2, zt + 4, B[0] + 22, dhi + 26, zt + 40, col, 3, 2);
+  grp('c1');
   mb.obox([P[0], P[1], zA + 6], [E[0], E[1], zA + 6], 20, 10, col);
+  grp('c2');
   mb.obox([E[0], E[1], zA + 15], [B[0], B[1], zA + 15], 15, 8, col);
+  grp('c0');
   mb.cyl(E[0], E[1], zA + 1, zA + 20, 9, '#8f9396', 16);
+  grp('');
   mb.cyl(B[0], B[1], zA + 10, zt + 4, 7, '#8f9396', 16);
+  const part = (k, f) => ({ grp: gid + k, at: a => f(closerArm(l, a)) });
+  return [
+    part('c1', q => barAt(q.P, q.E)),
+    part('c2', q => barAt(q.E, q.B)),
+    part('c0', q => (x, y, z) => [q.E[0] + x, q.E[1] + y, z])
+  ];
 }

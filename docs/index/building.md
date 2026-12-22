@@ -135,7 +135,7 @@ Drawing set (A3) of a door, like the one of case furniture: general view with th
 | `doorSheets` | 2793 | э | Sheets of the door drawing set (the same dialog as the furniture drawings); every sheet knows its paper (`w`, `h`, mm) (furniture 1) |
 | `ddInk` | 2870 | — | The ink of a drawing: every line black; a fill of colour — white (it still hides what is behind it in a scheme) or black where it was dark… |
 
-### src/blocks/building/openings/door-hw.js (724 строк)
+### src/blocks/building/openings/door-hw.js (750 строк)
 
 Shaped parts of an interior door in 3D: the leaf by its style (flat, panelled, ribbed, grooved, glazed with beads and a glazing grid, aluminium edges), hinges,…
 
@@ -162,9 +162,11 @@ Shaped parts of an interior door in 3D: the leaf by its style (flat, panelled, r
 | `stopSet` | 576 | э | (view3d 1) |
 | `doorInner3` | 612 | э | Concealed parts of a door: the lock body in its mortise, the rabbet seal in the frame, an automatic drop threshold in the leaf bottom and t… (view3d 1) |
 | `doorSeal3` | 657 | э | The rabbet seal of the frame round the leaves (stays with the frame) (view3d 1) |
-| `closerSet` | 681 | э | (view3d 1) |
+| `closerArm` | 682 | — | The arm of the overhead closer at the angle a of the leaf, in the plan of the door: P — the spindle, E — the joint, B — the bracket of the… |
+| `barAt` | 705 | — | The frame of a bar from A to B of the plan: x — along it (1 = its length: the second bar stretches a little near 110°), y — across, z — up |
+| `closerSet` | 714 | э | Draws the overhead closer: the body on the leaf, the arm folded at the angle `open` (view3d 1) |
 
-### src/blocks/building/openings/door-models.js (386 строк)
+### src/blocks/building/openings/door-models.js (439 строк)
 
 Manufacturer models of the hardware of an interior door (hinges, mortise locks, euro cylinders with a thumb-turn) placed by their data: which models serve the…
 
@@ -180,11 +182,13 @@ Manufacturer models of the hardware of an interior door (hinges, mortise locks, 
 | `seatOf` | 178 | — | The seat of a concealed hinge between the leaf and the frame: the gap of the hinge between its cards in a closed door (`meta.kin.gap`, the… |
 | `scissorPose` | 186 | — | The pose of a scissor by the angle `ph` of the arm «axis of link 1 — common axis» in the plane (x, z) of the model (see hingeKinOf) |
 | `hingeKinOf` | 210 | — | The scissor of a concealed hinge (`meta.kin` with `type: 'scissor'`) in a door open by `a`° |
-| `hingeShift` | 243 | — | The shift [s, d] of the leaf on a scissor (leafRot adds it to the turn round the hinge edge): the axis of link 2 in the leaf goes where the… |
-| `doorHwPlan` | 259 | в | The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame, and… |
-| `partIds` | 317 | — | The part ids of a model minus the hidden ones |
-| `doorHingesPut` | 327 | в | Draws the hinge models of a plan: the fixed parts into the frame builder `mb`, the moving parts (`meta.kin.moving`) turned to the closed do… |
-| `doorLockPut` | 368 | в | Draws the lock and the cylinder of a plan: the lock into the leaf (the parts of `meta.door.frame` — the strike — into the frame builder), t… |
+| `linkAt` | 243 | — | The map of the model points of link i of a scissor (`meta.kin.links[i].parts`) to the door at the pose q (hingeKinOf): the link turns round… |
+| `slideOf` | 254 | — | How far a part of the lock (`meta.door.slide`) is moved in the model at the angle a of the leaf, mm |
+| `hingeShift` | 264 | — | The shift [s, d] of the leaf on a scissor (leafRot adds it to the turn round the hinge edge): the axis of link 2 in the leaf goes where the… |
+| `doorHwPlan` | 282 | в | The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame, and… |
+| `partIds` | 373 | — | The part ids of a model minus the hidden ones |
+| `doorHingesPut` | 383 | в | Draws the hinge models of a plan: the fixed parts into the frame builder `mb`, the moving parts (`meta.kin.moving`) turned to the closed do… |
+| `doorLockPut` | 418 | в | Draws the lock and the cylinder of a plan: the lock into the leaf (the parts of `meta.door.frame` — the strike — into the frame builder), t… |
 
 ### src/blocks/building/openings/doors.js (542 строк)
 
@@ -313,17 +317,17 @@ Glass constructions as one element type `glass`: shower screens and doors (use '
 | `defineTools: gshower` | 483 | — | Душевое ограждение из стекла: глухие панели и двери, ЦС или профильная система |
 | `defineTools: gpart` | 489 | — | Стеклянная перегородка интерьерная: ЦС или профильная, двери, нащельники, уплотнители |
 
-### src/blocks/building/openings/opening-panels.js (584 строк)
+### src/blocks/building/openings/opening-panels.js (585 строк)
 
 Properties panels of doors and windows (XT.door / XT.window panel and bind)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `hwModelRow` | 47 | — | The row of the choice of a hardware model of an interior door (door-models.js): '' — the automatic one (`auto` names the rule), then the mo… |
-| `doorPanel` | 51 | в |  |
-| `winPanel` | 313 | в |  |
-| `setPath` | 473 | — |  |
-| `bindCfg` | 481 | э | (shell 1) |
+| `hwModelRow` | 48 | — | The row of the choice of a hardware model of an interior door (door-models.js): '' — the automatic one (`auto` names the rule), then the mo… |
+| `doorPanel` | 52 | в |  |
+| `winPanel` | 314 | в |  |
+| `setPath` | 474 | — |  |
+| `bindCfg` | 482 | э | (shell 1) |
 
 ### src/blocks/building/openings/opening-place.js (124 строк)
 
@@ -344,14 +348,14 @@ Placing a door, a window or an opening on a wall: the wall under a point, a free
 | `openingOff` | 98 | в | True when the copy n made by mapEnt cannot stand: it has no wall, or its place is taken (the openings in `except` are leaving) |
 | `openingOffGroup` | 108 | в | The openings of a group (pairs [original, copy made by map]) that cannot stand, judged by the final places of the whole group: first every… |
 
-### src/blocks/building/openings/opening-xt.js (237 строк)
+### src/blocks/building/openings/opening-xt.js (241 строк)
 
 XT.door and XT.window — the element types «door» and «window» in the registry of element types
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `XT.door` | 127 | — |  |
-| `XT.window` | 210 | — |  |
+| `XT.window` | 214 | — |  |
 
 ### src/blocks/building/openings/openings.js (717 строк)
 

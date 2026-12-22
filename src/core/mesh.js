@@ -391,6 +391,8 @@ export function MB(xf) {
     HW = false,
     DET = false,
     GRP = '',
+    /** mb.grpRuns: the moving groups do not split the meshes, each mesh carries the runs of its triangles by group */
+    RUNS = false,
     /** surface descriptor of the groups that follow (core/surface.js) or a function colour → descriptor, and the origin of its UV */
     SURF = null,
     SURFO = [0, 0, 0];
@@ -411,7 +413,7 @@ export function MB(xf) {
       (LOD || DET ? '|L' + (LOD || 'n') : '') +
       (DET ? '|D' : '') +
       (HW ? '|H' : '') +
-      (GRP ? '|G' + GRP : '') +
+      (GRP && !RUNS ? '|G' + GRP : '') +
       (SD ? '|S' + surfKey(SD) : '');
     if (!G.has(k))
       G.set(k, {
@@ -427,9 +429,12 @@ export function MB(xf) {
         rib: RIB,
         seam: SEAM,
         hw: HW,
-        grp: GRP
+        grp: RUNS ? '' : GRP,
+        runs: []
       });
     const grp = G.get(k);
+    if (RUNS && (grp.runs.length ? grp.runs[grp.runs.length - 1][0] : '') !== GRP)
+      grp.runs.push([GRP, grp.p.length / 9]);
     if (grp.uv) UVOF.set(grp.p, grp);
     return grp.p;
   };
@@ -1187,9 +1192,17 @@ export function MB(xf) {
     hw(v) {
       HW = !!v;
     },
-    /** Moving group of what follows (the id of a front, blocks/furniture/open-anim): the meshes carry `grp`; '' — static. */
+    /** Moving group of what follows (the id of a front, blocks/view3d/open-anim): the meshes carry `grp`; '' — static. */
     grp(v) {
       GRP = v || '';
+    },
+    /**
+     * The moving groups (`grp`) of what follows do not split the meshes: the meshes are the same as without groups, and a mesh that holds
+     * triangles of a group carries `runs` — [[group, first triangle, count], …] over all its triangles ('' — static). For products that
+     * stand still most of the time (a door): one mesh of a colour, taken apart by its runs only when it moves (blocks/view3d/open-anim-3d).
+     */
+    grpRuns(v) {
+      RUNS = !!v;
     },
     box(x0, y0, z0, x1, y1, z1, col, op) {
       if (x1 - x0 < 1e-6 || y1 - y0 < 1e-6 || z1 - z0 < 1e-6) return;
@@ -1500,8 +1513,10 @@ export function MB(xf) {
         const lod = v.lod || (v.hw ? 'n' : '');
         if (!v.p.length || (meshState.lite && lod === 'n' && !v.hw && !v.det)) continue;
         // hardware and small model details are cut into cells: each cell is drawn by its own distance to the camera
-        const parts = lod === 'n' && (v.hw || v.det) && !v.sd ? lodCells(v.p) : [v.p];
-        for (const p of parts) {
+        const tg = v.runs.length ? runTags(v.runs, v.p.length / 9) : null,
+          cellTags = [];
+        const parts = lod === 'n' && (v.hw || v.det) && !v.sd ? lodCells(v.p, tg, cellTags) : [v.p];
+        for (const [ip, p] of parts.entries()) {
           const m = { pos: new Float32Array(p), color: v.c, op: v.op };
           if (v.tag) m.tag = v.tag;
           if (v.sm) m.smooth = true;
@@ -1515,6 +1530,10 @@ export function MB(xf) {
           if (v.hw) m.hw = true;
           if (v.det) m.det = true;
           if (v.grp) m.grp = v.grp;
+          if (tg) {
+            const runs = tagRuns(cellTags[ip] || tg);
+            if (runs.length > 1 || runs[0][0]) m.runs = runs;
+          }
           if (v.sd) {
             m.surf = v.sd;
             m.uv = new Float32Array(v.uv);
@@ -1543,16 +1562,35 @@ function detailSize(p) {
   }
   return n ? Math.round((s / n) * 10) / 10 : 0;
 }
+/** The group of each of n triangles by the starts [[group, first triangle], …] ('' before the first one). */
+function runTags(starts, n) {
+  const r = new Array(n).fill('');
+  starts.forEach(([g, a], i) => r.fill(g, a, i + 1 < starts.length ? starts[i + 1][1] : n));
+  return r;
+}
+/** The runs [[group, first triangle, count], …] of the triangles by their groups. */
+function tagRuns(tags) {
+  const r = [];
+  tags.forEach((g, t) => {
+    const q = r[r.length - 1];
+    if (q && q[0] === g) q[2]++;
+    else r.push([g, t, 1]);
+  });
+  return r;
+}
 /** Side of a cell (mm) of the level-of-detail split: hardware and model details are drawn cell by cell by their own distance. */
 const LOD_CELL = 1500;
 /**
  * Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL.
  * @param {number[]} p positions
+ * @param {string[]|null} [tg] the moving group of every triangle (mb.grpRuns)
+ * @param {string[][]} [out] gets the groups of the triangles of every cell (with tg)
  * @returns {number[][]} one array when everything lies in one cell
  */
-function lodCells(p) {
+function lodCells(p, tg, out) {
   const n = p.length / 9;
-  const M = new Map();
+  const M = new Map(),
+    T = new Map();
   for (let t = 0; t < n; t++) {
     const o = t * 9;
     const k =
@@ -1562,8 +1600,13 @@ function lodCells(p) {
       ',' +
       Math.floor((p[o + 2] + p[o + 5] + p[o + 8]) / (3 * LOD_CELL));
     let a = M.get(k);
-    if (!a) M.set(k, (a = []));
+    if (!a) {
+      M.set(k, (a = []));
+      T.set(k, []);
+    }
     for (let i = 0; i < 9; i++) a.push(p[o + i]);
+    if (tg) T.get(k).push(tg[t]);
   }
+  if (tg) out.push(...T.values());
   return [...M.values()];
 }

@@ -90,12 +90,12 @@
 | spec | 2 | 8 / 23 | ок |
 | uikit | 2 | 32 / 94 | ок |
 | view2d | 2 | 24 / 79 | ок |
-| view3d | 2 | 13 / 60 | ок |
+| view3d | 2 | 13 / 67 | ок |
 | building | 3a | 16 / 123 | ок |
 | drafting | 3a | 11 / 38 | ок |
 | electrical | 3b | 7 / 58 | ок |
 | finishes | 3b | 3 / 12 | ок |
-| furniture | 3b | 1 / 28 | ок |
+| furniture | 3b | 1 / 21 | ок |
 | heating | 3b | 1 / 2 | ок |
 | hvac | 3b | 3 / 31 | ок |
 | mep | 3b | 3 / 58 | ок |

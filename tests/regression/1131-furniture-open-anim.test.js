@@ -1,4 +1,4 @@
-// fa4: the opening animation of the fronts (blocks/furniture/open-anim.js; show only). Checks: the time law (0.7 s, ease-in-out: 0 / half / end),
+// fa4: the opening animation of the fronts (blocks/view3d/open-anim.js; show only). Checks: the time law (0.7 s, ease-in-out: 0 / half / end),
 // the poses of a door at the start / middle / end equal hwDoorMotion at the angles (the door follows the cup), the doors of the animation at the end
 // equal the old static open picture, a drawer comes out by 0.9·NL together with the model of the box, a flap and a sliding door move, the product is
 // built closed (the same size as the plain build) with the hardware marked (mesh.hw) and the moving parts in groups (mesh.grp), the kitchen fronts

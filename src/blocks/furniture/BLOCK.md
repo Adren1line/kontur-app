@@ -33,7 +33,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/furniture/index.js` (46 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (145 из 191) используются только внутри блока.
+Точка входа блока — `src/blocks/furniture/index.js` (39 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (129 из 168) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -73,13 +73,6 @@
 | `openKitchen` | `src/blocks/furniture/kitchen.js` | shell (1) |
 | `renderKitchen` | `src/blocks/furniture/kitchen.js` | shell (1) |
 | `K3` | `src/blocks/furniture/kitchen-3d.js` | shell (1) |
-| `OA3` | `src/blocks/furniture/open-anim-3d.js` | shell (1) |
-| `oa3Groups` | `src/blocks/furniture/open-anim-3d.js` | shell (1) |
-| `oa3IsOpen` | `src/blocks/furniture/open-anim-3d.js` | shell (1) |
-| `oa3One` | `src/blocks/furniture/open-anim-3d.js` | shell (1) |
-| `oa3Pose` | `src/blocks/furniture/open-anim-3d.js` | shell (1) |
-| `oa3Toggle` | `src/blocks/furniture/open-anim-3d.js` | shell (1) |
-| `oa3Xray` | `src/blocks/furniture/open-anim-3d.js` | shell (1) |
 | `hiddenDoorFor` | `src/blocks/furniture/sheet-furniture.js` | building (1), shell (1) |
 | `openSheetEditor` | `src/blocks/furniture/sheet-furniture.js` | shell (1) |
 | `sheetPreset` | `src/blocks/furniture/sheet-furniture.js` | shell (1) |
@@ -92,7 +85,7 @@
 |---|---|---|---|
 | geometry | 0 | 13 / 81 | ок |
 | kernel | 0 | 9 / 24 | ок |
-| model | 1 | 13 / 65 | ок |
+| model | 1 | 12 / 63 | ок |
 | catalog | 2 | 4 / 14 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 6 / 11 | ок |
@@ -100,7 +93,7 @@
 | routing | 2 | 4 / 9 | мимо depends |
 | uikit | 2 | 12 / 35 | ок |
 | view2d | 2 | 6 / 18 | ок |
-| view3d | 2 | 7 / 12 | ок |
+| view3d | 2 | 6 / 37 | ок |
 | building | 3a | 8 / 20 | ок |
 | finishes | 3b | 2 / 5 | мимо depends, между 3b |
 | plumbing | 3b | 2 / 3 | мимо depends, между 3b |
@@ -127,9 +120,9 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/furniture/cabinets.js` | 1062 | Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D |
+| `src/blocks/furniture/cabinets.js` | 1060 | Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D |
 | `src/blocks/furniture/casework-ui.js` | 1074 | Constructor of the case furniture generator: product templates, sizes and gaps, carcass, opening and fronts, handles; per section — width, leaves, hinge side,… |
-| `src/blocks/furniture/casework.js` | 2907 | Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish… |
+| `src/blocks/furniture/casework.js` | 2915 | Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish… |
 | `src/blocks/furniture/checks-furniture.js` | 26 | Checks of the furniture block (docs/validation.js runs them): the checklists of the TV and the kitchen |
 | `src/blocks/furniture/drilling.js` | 535 | Drilling (присадка) of case furniture from the geometry of its parts |
 | `src/blocks/furniture/furniture-drawings.js` | 1444 | Drawing set (A3) for case furniture and the kitchen: general view, part drawings, cutting maps, assembly scheme, specification |
@@ -138,10 +131,8 @@
 | `src/blocks/furniture/kitchen-3d.js` | 104 | 3D view of the kitchen constructor (the shared mini 3D viewer with kitchen picking and selection) |
 | `src/blocks/furniture/kitchen-fronts.js` | 276 | Shaped kitchen fronts and handles: front styles (flat with rounded edges, shaker, slim shaker, ribbed), handles (bar on posts, edge profile, knob), the Gola ch… |
 | `src/blocks/furniture/kitchen-island.js` | 1828 | Kitchen islands and bar counters (type 'kisland'): islands — rectangular, with a seating overhang, two-level (work + raised bar), island-table, T-shaped, L-sha… |
-| `src/blocks/furniture/kitchen.js` | 2994 | Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the constructor dialog |
-| `src/blocks/furniture/mini3d.js` | 545 | Small WebGL viewer for furniture constructors (kitchen, case furniture): orbit, zoom, pan, picking, translucent walls behind the runs, a floor grid and a selec… |
-| `src/blocks/furniture/open-anim-3d.js` | 191 | The opening animation of furniture in the main 3D view (three.js): the meshes of the moving groups (userData.grp) get a matrix per frame (open-anim.js), the li… |
-| `src/blocks/furniture/open-anim.js` | 247 | Opening animation of the fronts of case furniture and kitchens (show only: nothing is written into the document) |
+| `src/blocks/furniture/kitchen.js` | 3002 | Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the constructor dialog |
+| `src/blocks/furniture/mini3d.js` | 554 | Small WebGL viewer for furniture constructors (kitchen, case furniture): orbit, zoom, pan, picking, translucent walls behind the runs, a floor grid and a selec… |
 | `src/blocks/furniture/parts-editor.js` | 386 | Own parts of furniture: a module of a kitchen or island, or a section of a wardrobe, can be built (or rebuilt) from separate parts — sides, bottom, top, shelve… |
 | `src/blocks/furniture/room-fill.js` | 288 | Отделка помещения одним щелчком (команда ПОМЕЩЕНИЕ): внутри помещения создаются пол с пирогом, потолок, отделка сторон стен, обращённых в помещение, и плинтус… |
 | `src/blocks/furniture/sheet-furniture.js` | 468 | Own furniture from sheets: a corpus item (cab) whose parts are edited one by one — panels of LDSP, MDF, plywood, HDF, doors with their hinges, drawer fronts, d… |
@@ -150,7 +141,7 @@
 | `src/blocks/furniture/tz-front.js` | 92 | Sheets of the technical task for the fronts of case furniture and the kitchen: the front with the blanks of its hinges and handle put where the drilling (`dril… |
 | `src/blocks/furniture/tz-sheet.js` | 661 | The common sheet of the technical task (A3) for a part with hardware — a door leaf, a glass panel, a furniture front: the view of the part with sizes, the blan… |
 
-Итого: 22 модулей, 17293 строк.
+Итого: 20 модулей, 16878 строк.
 <!-- auto:end -->
 
 ## Инварианты

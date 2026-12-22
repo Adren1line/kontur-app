@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-sk9MFmh8X/4s03qa44X6rvWpqwMZUsh2rCl783Gl0BU=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-iRxiGJQJVqy6fBJH0Fd+8B40vcF3QxJtOCDIZbD9cSk=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14829,7 +14829,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.253</div>
+  <div class="kl-ver">v59.254</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21996,7 +21996,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.253';
+const APP_VER = '59.254';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -22469,7 +22469,7 @@ function ovResolve(id, vp, x) {
  * @property {(e)=>Array<{wall:object,p:number[],d:number[],n?:number[],r?:number,w?:number,h?:number}>} wallPass  the holes the element makes itself in the walls it passes (a duct, a pipe): for every pass the wall entity, the point [x, y, z] of the axis on the centre surface of the wall (mm, z from the floor of the level), the 3D direction of the axis and the size of the hole — the radius `r` of a round one or `w` × `h` of a rectangular one. The wall cuts a straight channel along that axis through its build-up and its finish (blocks/building/walls/wall-passes.js: `wallPasses`, `wallPassCuts` → `mb.cuts`; the cache key of the 3D of the wall follows the passes). Types: duct, pipe, asm (given by the system of the assembly: `wallPass` of asmSystem)
  * @property {(e,w)=>Array<{x0:number,x1:number,z0:number,z1:number,side:number,depth:number,raw?:number,n:string,id:number,noFrame?:boolean}>} wallNiches  the niches the element cuts into the build-up of the wall `w` (wall frame: x along the axis from w.a, z from the wall bottom, depth from the structural face of the side ±1): the layers and the sheets of the wall are cut there (walls.js wallNiches → wallOpeningNiches: 3D, sections, the sheet layout). Type: trim (a recessed profile whose section goes deeper than the finish)
  * @property {(e,w,side:number)=>({x0:number,x1:number,z0:number,z1:number}|null)} faceCut  the part of the face of the wall `w` (side ±1) where the element takes the place of the finish — the finish of the zones ends at it (finishing.js sideObstacles; x along the axis, z absolute height, mm). Type: trim (a recessed profile: the groove in the finish)
- * @property {(l,M,c,hz:number[])=>object|null} hwPlan  the hardware models of a door leaf and their mortises (shaped cuts of MB.cuts in the leaf and the frame): `buildDoor3` asks it before it sweeps the frame and builds the leaf. Type: door (blocks/building/openings/door-models.js doorHwPlan)
+ * @property {(l,M,c,hz:number[])=>object|null} hwPlan  the hardware models of a door leaf and their mortises (shaped cuts of MB.cuts in the leaf and the frame): `buildDoor3` asks it before it sweeps the frame and builds the leaf; `subs` of the plan — the parts with a motion of their own for the opening animation, [{ grp, at(angle) → (x, y, z) → point of the door }]. Type: door (blocks/building/openings/door-models.js doorHwPlan)
  * @property {(e)=>({pts:Point[],z0:number,z1:number}|null)} cutSpan  the height range { z0, z1 } (mm) and the plan points of a body that the 3D cutaway cuts like a column: the part above the cut height is clipped and capped, a body wholly above the cut is hidden. Read by blocks/view3d/cutaway.js (the same hook decides which entities the cut of walls skips). Types: col, beam
  * Ports (things that follow the element)
  * @property {(e)=>Link[]} portsOf        the connections that stand on the element before it changes: [{ d: connected entity, i: point index, … }] (duct ends at the spigots of a unit: { d, i, key, old }; taps on a main duct: { d, i, seg, u }). Read together with `followPorts` by blocks/commands/commands.js (move/rotate/copy of a selection and the grip stretch) and uikit/forms.js (a field typed in the panel); the plumbing function `portsOf(f)` of plumbing/pipes.js is another thing (connection points of a fixture, it is not this hook). Types: hvu, ac, duct
@@ -27653,6 +27653,8 @@ function MB(xf) {
     HW = false,
     DET = false,
     GRP = '',
+    /** mb.grpRuns: the moving groups do not split the meshes, each mesh carries the runs of its triangles by group */
+    RUNS = false,
     /** surface descriptor of the groups that follow (core/surface.js) or a function colour → descriptor, and the origin of its UV */
     SURF = null,
     SURFO = [0, 0, 0];
@@ -27673,7 +27675,7 @@ function MB(xf) {
       (LOD || DET ? '|L' + (LOD || 'n') : '') +
       (DET ? '|D' : '') +
       (HW ? '|H' : '') +
-      (GRP ? '|G' + GRP : '') +
+      (GRP && !RUNS ? '|G' + GRP : '') +
       (SD ? '|S' + surfKey(SD) : '');
     if (!G.has(k))
       G.set(k, {
@@ -27689,9 +27691,12 @@ function MB(xf) {
         rib: RIB,
         seam: SEAM,
         hw: HW,
-        grp: GRP
+        grp: RUNS ? '' : GRP,
+        runs: []
       });
     const grp = G.get(k);
+    if (RUNS && (grp.runs.length ? grp.runs[grp.runs.length - 1][0] : '') !== GRP)
+      grp.runs.push([GRP, grp.p.length / 9]);
     if (grp.uv) UVOF.set(grp.p, grp);
     return grp.p;
   };
@@ -28449,9 +28454,17 @@ function MB(xf) {
     hw(v) {
       HW = !!v;
     },
-    /** Moving group of what follows (the id of a front, blocks/furniture/open-anim): the meshes carry `grp`; '' — static. */
+    /** Moving group of what follows (the id of a front, blocks/view3d/open-anim): the meshes carry `grp`; '' — static. */
     grp(v) {
       GRP = v || '';
+    },
+    /**
+     * The moving groups (`grp`) of what follows do not split the meshes: the meshes are the same as without groups, and a mesh that holds
+     * triangles of a group carries `runs` — [[group, first triangle, count], …] over all its triangles ('' — static). For products that
+     * stand still most of the time (a door): one mesh of a colour, taken apart by its runs only when it moves (blocks/view3d/open-anim-3d).
+     */
+    grpRuns(v) {
+      RUNS = !!v;
     },
     box(x0, y0, z0, x1, y1, z1, col, op) {
       if (x1 - x0 < 1e-6 || y1 - y0 < 1e-6 || z1 - z0 < 1e-6) return;
@@ -28762,8 +28775,10 @@ function MB(xf) {
         const lod = v.lod || (v.hw ? 'n' : '');
         if (!v.p.length || (meshState.lite && lod === 'n' && !v.hw && !v.det)) continue;
         // hardware and small model details are cut into cells: each cell is drawn by its own distance to the camera
-        const parts = lod === 'n' && (v.hw || v.det) && !v.sd ? lodCells(v.p) : [v.p];
-        for (const p of parts) {
+        const tg = v.runs.length ? runTags(v.runs, v.p.length / 9) : null,
+          cellTags = [];
+        const parts = lod === 'n' && (v.hw || v.det) && !v.sd ? lodCells(v.p, tg, cellTags) : [v.p];
+        for (const [ip, p] of parts.entries()) {
           const m = { pos: new Float32Array(p), color: v.c, op: v.op };
           if (v.tag) m.tag = v.tag;
           if (v.sm) m.smooth = true;
@@ -28777,6 +28792,10 @@ function MB(xf) {
           if (v.hw) m.hw = true;
           if (v.det) m.det = true;
           if (v.grp) m.grp = v.grp;
+          if (tg) {
+            const runs = tagRuns(cellTags[ip] || tg);
+            if (runs.length > 1 || runs[0][0]) m.runs = runs;
+          }
           if (v.sd) {
             m.surf = v.sd;
             m.uv = new Float32Array(v.uv);
@@ -28805,16 +28824,35 @@ function detailSize(p) {
   }
   return n ? Math.round((s / n) * 10) / 10 : 0;
 }
+/** The group of each of n triangles by the starts [[group, first triangle], …] ('' before the first one). */
+function runTags(starts, n) {
+  const r = new Array(n).fill('');
+  starts.forEach(([g, a], i) => r.fill(g, a, i + 1 < starts.length ? starts[i + 1][1] : n));
+  return r;
+}
+/** The runs [[group, first triangle, count], …] of the triangles by their groups. */
+function tagRuns(tags) {
+  const r = [];
+  tags.forEach((g, t) => {
+    const q = r[r.length - 1];
+    if (q && q[0] === g) q[2]++;
+    else r.push([g, t, 1]);
+  });
+  return r;
+}
 /** Side of a cell (mm) of the level-of-detail split: hardware and model details are drawn cell by cell by their own distance. */
 const LOD_CELL = 1500;
 /**
  * Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL.
  * @param {number[]} p positions
+ * @param {string[]|null} [tg] the moving group of every triangle (mb.grpRuns)
+ * @param {string[][]} [out] gets the groups of the triangles of every cell (with tg)
  * @returns {number[][]} one array when everything lies in one cell
  */
-function lodCells(p) {
+function lodCells(p, tg, out) {
   const n = p.length / 9;
-  const M = new Map();
+  const M = new Map(),
+    T = new Map();
   for (let t = 0; t < n; t++) {
     const o = t * 9;
     const k =
@@ -28824,9 +28862,14 @@ function lodCells(p) {
       ',' +
       Math.floor((p[o + 2] + p[o + 5] + p[o + 8]) / (3 * LOD_CELL));
     let a = M.get(k);
-    if (!a) M.set(k, (a = []));
+    if (!a) {
+      M.set(k, (a = []));
+      T.set(k, []);
+    }
     for (let i = 0; i < 9; i++) a.push(p[o + i]);
+    if (tg) T.get(k).push(tg[t]);
   }
+  if (tg) out.push(...T.values());
   return [...M.values()];
 }
 
@@ -41898,6 +41941,7 @@ function meshGroup(meshes, opts = {}) {
       g.userData.hasHw = true;
     }
     if (m.grp) mesh.userData.grp = m.grp;
+    if (m.runs) mesh.userData.runs = m.runs;
     if (m.lod) {
       mesh.userData.lod = m.lod;
       if (m.lodC) {
@@ -42764,6 +42808,7 @@ function cutLabels() {
 
 
 
+
 const M3X = { key: null, X: null };
 /** Does the view leave the scene as it is (no x-ray, cutaway, section, categories): then batch.js may draw the merged copies. «Потолок» (hidden roof, ceilings) only hides objects: the chunks with them fall back and are built again without them. */
 function batchPlain(cats) {
@@ -42880,7 +42925,7 @@ function hit3(e, anyMesh) {
     while (o && o.userData.id === undefined) o = o.parent;
     if (o && o.visible) {
       const e = byId(o.userData.id);
-      if (e && pickable(e)) return { e, point: h.point, grp: h.object.userData.grp };
+      if (e && pickable(e)) return { e, point: h.point, grp: oaHitGrp(h) };
     }
   }
   return null;
@@ -42910,7 +42955,7 @@ function pick3(ev) {
     uiHooks.frontTap &&
     uiHooks.frontTap(h.e, h.grp)
   ) {
-    // a tap on a front of the selected furniture opens / closes it (blocks/furniture/open-anim-3d), the selection stays
+    // a tap on a front of the selected furniture or on the leaf of the selected door opens / closes it (open-anim-3d), the selection stays
     return;
   } else if (ev.shiftKey) {
     S.sel.has(h.e.id) ? selDel(h.e.id) : selAdd(h.e.id);
@@ -43159,6 +43204,9 @@ function buildDoor3(e) {
     return [p.x, p.y, z + z0];
   };
   const mb = MB(P3);
+  // the moving groups of the leaves (open-anim-3d) do not split the meshes: a closed door is drawn as before
+  mb.grpRuns(true);
+  const moves = [];
   const U = [P(0, 0), P(0, M.H), P(M.W, M.H), P(M.W, 0)];
   const sw = (pts, col, dfn) => sweepProfile(mb, pts, col, U, dfn);
   // hinges positions
@@ -43170,6 +43218,7 @@ function buildDoor3(e) {
     hz.push(n === 3 && c.hinges.count === 3 && i === 1 ? zt - 500 : zt - ((zt - zb_) * i) / (n - 1));
   if (n === 3) hz.sort((a, b) => b - a);
   // the hardware models of the leaves and their mortises in the leaf and the frame (door-models.js)
+  M.leaves.forEach((l, i) => (l.gid = 'd' + i));
   for (const l of M.leaves) l.hw = XT.door && XT.door.hwPlan ? XT.door.hwPlan(l, M, c, hz) : null;
   mb.tag('Коробка');
   mb.cuts(M.leaves.flatMap(l => (l.hw ? l.hw.frameCuts : [])));
@@ -43203,9 +43252,11 @@ function buildDoor3(e) {
       if (c.handle.type !== 'none' || c.lock.type !== 'none') handleSet(lm, mb, l, M, c);
       stopSet(mb, l, M, c, c.stop.type === 'floor' ? stopPos(M, l) : null);
     }
-    closerSet(mb, lm, l, M, c, open);
+    const arms = closerSet(mb, lm, l, M, c, open);
     doorInner3(mb, lm, l, M, c);
+    moves.push(doorMove(l, P3, open, [...((l.hw && l.hw.subs) || []), ...(arms || [])]));
     lm.meshes().forEach(m => {
+      mb.grp(m.grp || l.gid);
       mb.tag(m.tag);
       mb.lod(m.lod);
       mb.hw(!!m.hw);
@@ -43213,6 +43264,7 @@ function buildDoor3(e) {
       mb.smooth(!!m.smooth);
       mb.raw(m.color, m.op, m.pos);
     });
+    mb.grp('');
     mb.hw(false);
     mb.det(false);
     mb.lod('');
@@ -43221,7 +43273,36 @@ function buildDoor3(e) {
   }
   if (c.mode === 'entry') entryFrame(mb, M, c);
   doorSeal3(mb, M, c);
-  return meshGroup(mb.meshes(), { edges: true });
+  return oa3Attach(e, meshGroup(mb.meshes(), { edges: true }), moves, open, { shell: false });
+}
+/** Angle of a door opened by the animation when its field «Открыть в 3D, °» is 0, °. */
+const DOOR_OPEN = 90;
+/** Time of the door for 90°, ms (a front of furniture — 700, open-anim.js). */
+const DOOR_MS = 1000;
+/**
+ * The motion of a leaf for the opening animation (open-anim.js): the leaf with everything on it (group l.gid) goes by leafRot, the same
+ * function that builds the door at a given angle; the parts with a motion of their own (`subs`: the links of a concealed hinge, a magnetic
+ * tongue, the arm of a closer) — by the functions that draw them. A door built open (the field «Открыть в 3D, °») has its static pose at
+ * the progress 1 (`ref`), a closed one — at 0.
+ * @param {object} l the leaf (doors.js doorModel)
+ * @param {Function} P3 (s, d, z) of the door → the point of the level
+ * @param {number} open the angle the door is built at, °
+ * @param {Array<{grp:string, at:function(number):Function}>} subs `at(a)` — the affine frame → door map of the part at the angle a
+ * @returns {object} the move
+ */
+function doorMove(l, P3, open, subs) {
+  const full = open || DOOR_OPEN,
+    ang = u => full * u;
+  return {
+    gid: l.gid,
+    kind: 'leaf',
+    name: 'Полотно',
+    base: P3,
+    ref: open ? 1 : 0,
+    ms: (DOOR_MS * full) / 90,
+    local: u => (s, d, z) => [...leafRot(l, s, d, ang(u)), z],
+    sub: subs.map(q => ({ grp: q.grp, local: u => q.at(ang(u)) }))
+  };
 }
 function buildWin3(e) {
   if (e.cfg && e.cfg.kind === 'alu') return buildAlu3(e);
@@ -113748,8 +113829,6 @@ holdBuild(XT.mirror, ['z']);
 
 
 
-
-
 /* корпусная мебель: корпус из ЛДСП (боковины, крыша/дно, перегородки, полки, задняя стенка, цоколь), фасады, ящики;
    деталировка с размерами и кромкой — основа для будущего раскроя; фурнитура Blum (CLIP top, TIP-ON, LEGRABOX/TANDEMBOX) и Häfele
    local: x вдоль ширины (0…w), y от стены (0) к фасаду (d), z вверх */
@@ -115189,7 +115268,6 @@ holdBuild(XT.tv, ['zc']);
 
 
 
-
 /** Opacity of the translucent shell (carcass, fronts, shelves) in the x-ray view. */
 const XR_OP = 0.15;
 
@@ -115719,8 +115797,6 @@ function mini3D(A) {
  *
  * Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the constructor dialog.
  */
-
-
 
 
 
@@ -116464,7 +116540,7 @@ function kitTopHoles(e, it) {
   return [];
 }
 /**
- * Records the motion of one front of a module for the opening animation (blocks/furniture/open-anim): a door turns about its hinge
+ * Records the motion of one front of a module for the opening animation (blocks/view3d/open-anim): a door turns about its hinge
  * edge (95°), a drawer comes out by 0.9·NL, a flap of a lift goes up and out by the kind of the lift `lift` (cfg.lift, aventos.js avMove; none — as HK),
  * a dishwasher door folds down. `xf` takes the run to the world.
  */
@@ -118206,7 +118282,7 @@ function openKitchen(id) {
     const mode = m => () => {
       if (m === 'dw') openFurnDraw('kitchen', KD.id);
       else if (m === 'open' || m === 'xray') {
-        // only a show: nothing is written into the document (blocks/furniture/open-anim)
+        // only a show: nothing is written into the document (blocks/view3d/open-anim)
         K3.mode = '3d';
         kdDraw();
         if (m === 'open') K3.toggleAll();
@@ -119870,8 +119946,6 @@ function avHalves(kind, z0, z1, gap = 0) {
  * Run-local coordinates: x along the wall from the run start, y from the wall face into the room, z up from the
  * floor. Every carcass part carries its box, so the 3D model, the drawings and the cutting list are the same data.
  */
-
-
 
 
 
@@ -121767,7 +121841,7 @@ function cwHandleMesh(mb, c, f, y0, kind, spots = []) {
 /** Meshes of the whole product in world coordinates. */
 /**
  * Meshes of the product. With `o.anim` the product is built closed with its moving parts in groups (mesh.grp = 'f' + the index of the
- * front in G.fronts; the links of a hinge are 'f…L') and `o.moves` gets the motions of the groups (blocks/furniture/open-anim);
+ * front in G.fronts; the links of a hinge are 'f…L') and `o.moves` gets the motions of the groups (blocks/view3d/open-anim);
  * `o.initOpen` tells whether the document shows the doors open (cfg.showOpen). Without it the old static picture (cfg.showOpen).
  * @param {object} e casework element
  * @param {{anim?:boolean, moves?:object[], initOpen?:boolean}} [o]
@@ -125288,9 +125362,9 @@ function devHostIssues(add_) {
   }
 }
 
-// ===== blocks/furniture/open-anim.js =====
+// ===== blocks/view3d/open-anim.js =====
 /**
- * blocks/furniture/open-anim
+ * blocks/view3d/open-anim
  *
  * Opening animation of the fronts of case furniture and kitchens (show only: nothing is written into the document).
  * A product is built once in the closed state with its moving parts tagged by a group (mesh.grp = the id of a front);
@@ -125302,7 +125376,9 @@ function devHostIssues(add_) {
  *   - the state of a group (progress 0…1 towards its target) and the full travel of a drawer.
  * A move is { gid, kind, name, base, local(u) → (x, y, z) → [x, y, z], links? }, `base` takes the frame of the front (the run of
  * the product) to the world, `local` is the motion in that frame for the eased progress u; `links` = { grp, step(u), build(u) → meshes }
- * for the links of a hinge (they change shape with the angle: rebuilt when step(u) changes, a few degrees).
+ * for the links of a hinge (they change shape with the angle: rebuilt when step(u) changes, a few degrees). `ref` — the progress the
+ * static model is built at (0 by default; a door built open — 1): the pose of `ref` is the identity. `ms` — the duration of the full way
+ * when it is not OA_MS.
  */
 /** Duration of a full opening or closing, ms. */
 const OA_MS = 700;
@@ -125441,14 +125517,15 @@ const oaShift =
   (x, y, z) => [x + dx, y + dy, z + dz];
 
 /**
- * The world motion matrix of a move for the eased progress u: base · local(u) · local(0)⁻¹ · base⁻¹ (the closed pose is the
- * identity, whatever local(0) is). Returns the identity matrix at u = 0.
+ * The world motion matrix of a move for the eased progress u: base · local(u) · local(ref)⁻¹ · base⁻¹ (the pose the model is built at —
+ * `mv.ref`, the closed one by default — is the identity, whatever local(ref) is).
  */
 function oaMatrix(mv, u) {
+  if (u === (mv.ref || 0)) return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
   if (!mv._B) {
     mv._B = oaProbe(mv.base);
     mv._Bi = oaInv(mv._B);
-    const L0 = oaProbe(mv.local(0));
+    const L0 = oaProbe(mv.local(mv.ref || 0));
     mv._L0i = oaInv(L0);
   }
   if (!mv._Bi || !mv._L0i) return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
@@ -125464,7 +125541,8 @@ function oaMatrix(mv, u) {
 function oaSubs(moves) {
   const r = [];
   for (const m of moves)
-    for (const s of m.sub || []) r.push({ owner: m.gid, grp: s.grp, mv: { gid: s.grp, base: m.base, local: s.local } });
+    for (const s of m.sub || [])
+      r.push({ owner: m.gid, grp: s.grp, mv: { gid: s.grp, base: m.base, local: s.local, ref: m.ref } });
   return r;
 }
 
@@ -125475,7 +125553,7 @@ function oaSubs(moves) {
 function oaState() {
   const G = new Map();
   const rec = gid => {
-    if (!G.has(gid)) G.set(gid, { from: 0, to: 0, t0: 0, dur: 1 });
+    if (!G.has(gid)) G.set(gid, { from: 0, to: 0, t0: 0, dur: 1, ms: OA_MS });
     return G.get(gid);
   };
   const S = {
@@ -125497,7 +125575,11 @@ function oaState() {
       g.from = cur;
       g.to = to;
       g.t0 = now;
-      g.dur = Math.max(OA_MIN, OA_MS * Math.abs(to - cur));
+      g.dur = Math.max(OA_MIN, g.ms * Math.abs(to - cur));
+    },
+    /** The duration of the full way of gid, ms (a move with its own `ms`). */
+    setMs(gid, ms) {
+      rec(gid).ms = ms || OA_MS;
     },
     setAll(gids, to, now) {
       for (const gid of gids) S.set(gid, to, now);
@@ -129539,7 +129621,7 @@ function openCasework(id) {
       const e = cwE();
       if (m === 'dw') return openFurnDraw('casework', CWD.id);
       if (m === 'open' || m === 'xray') {
-        // the opening and the x-ray are only a show: nothing is written into the document (blocks/furniture/open-anim)
+        // the opening and the x-ray are only a show: nothing is written into the document (blocks/view3d/open-anim)
         if (CW3.mode !== '3d') CW3.mode = '3d';
         renderCasework();
         if (m === 'open') CW3.toggleAll();
@@ -182262,29 +182344,11 @@ function doorSeal3(mb, M, c) {
 }
 
 /* ---------- overhead closer with a working arm ---------- */
-function closerSet(mb, lm, l, M, c, open) {
-  const t = c.closer && c.closer.type;
-  if (t !== 'arm' || !l.act) return;
-  const { hs, dir, dhi } = l,
-    zt = M.zt,
-    col = c.closer.color || '#a9adb0';
-  lm.tag('Доводчик');
-  const s0 = hs + dir * 70,
-    s1 = hs + dir * 300;
-  bx(lm, s0, dhi, zt - 78, s1, dhi + 46, zt - 22, col, 6, 3);
-  lm.lod('n');
-  bx(lm, s0 - dir * 3, dhi + 2, zt - 76, s0, dhi + 44, zt - 24, '#8f9396', 3, 2);
-  bx(lm, s1, dhi + 2, zt - 76, s1 + dir * 3, dhi + 44, zt - 24, '#8f9396', 3, 2);
-  lm.lod('');
-  // spindle on the body, the bracket on the frame head; the arm folds as the leaf turns
-  const sp = hs + dir * 110,
-    dP = dhi + 23,
-    zA = zt - 6;
-  lm.cyl(sp, dP, zt - 22, zA, 7, '#8f9396', 16);
-  const P = leafRot(l, sp, dP, open),
+/** The arm of the overhead closer at the angle a of the leaf, in the plan of the door: P — the spindle, E — the joint, B — the bracket of the frame. */
+function closerArm(l, a) {
+  const { hs, dir, dhi } = l;
+  const P = leafRot(l, hs + dir * 110, dhi + 23, a),
     B = [hs + dir * 430, dhi + 12];
-  mb.tag('Доводчик');
-  bx(mb, B[0] - 22, dhi + 2, zt + 4, B[0] + 22, dhi + 26, zt + 40, col, 3, 2);
   const L1 = 240,
     L2 = 250,
     dx = B[0] - P[0],
@@ -182301,10 +182365,54 @@ function closerSet(mb, lm, l, M, c, open) {
       E2 = [mx + (dy / D) * h, my - (dx / D) * h];
     E = E1[1] > E2[1] ? E1 : E2;
   }
+  return { P, E, B };
+}
+/** The frame of a bar from A to B of the plan: x — along it (1 = its length: the second bar stretches a little near 110°), y — across, z — up. */
+const barAt = (A, B) => {
+  const u = [B[0] - A[0], B[1] - A[1]],
+    L = Math.hypot(u[0], u[1]) || 1;
+  return (x, y, z) => [A[0] + u[0] * x - (u[1] / L) * y, A[1] + u[1] * x + (u[0] / L) * y, z];
+};
+/**
+ * Draws the overhead closer: the body on the leaf, the arm folded at the angle `open`. Returns the moving parts of the arm for the opening
+ * animation: [{ grp, at(a) }] (view3d buildDoor3 doorMove) — the two bars and the joint between them.
+ */
+function closerSet(mb, lm, l, M, c, open) {
+  const t = c.closer && c.closer.type;
+  if (t !== 'arm' || !l.act) return [];
+  const { hs, dir, dhi } = l,
+    zt = M.zt,
+    col = c.closer.color || '#a9adb0';
+  lm.tag('Доводчик');
+  const s0 = hs + dir * 70,
+    s1 = hs + dir * 300;
+  bx(lm, s0, dhi, zt - 78, s1, dhi + 46, zt - 22, col, 6, 3);
+  lm.lod('n');
+  bx(lm, s0 - dir * 3, dhi + 2, zt - 76, s0, dhi + 44, zt - 24, '#8f9396', 3, 2);
+  bx(lm, s1, dhi + 2, zt - 76, s1 + dir * 3, dhi + 44, zt - 24, '#8f9396', 3, 2);
+  lm.lod('');
+  // spindle on the body, the bracket on the frame head; the arm folds as the leaf turns
+  const zA = zt - 6,
+    gid = l.gid || '';
+  lm.cyl(hs + dir * 110, dhi + 23, zt - 22, zA, 7, '#8f9396', 16);
+  const { P, E, B } = closerArm(l, open);
+  const grp = k => gid && mb.grp(k && gid + k);
+  mb.tag('Доводчик');
+  bx(mb, B[0] - 22, dhi + 2, zt + 4, B[0] + 22, dhi + 26, zt + 40, col, 3, 2);
+  grp('c1');
   mb.obox([P[0], P[1], zA + 6], [E[0], E[1], zA + 6], 20, 10, col);
+  grp('c2');
   mb.obox([E[0], E[1], zA + 15], [B[0], B[1], zA + 15], 15, 8, col);
+  grp('c0');
   mb.cyl(E[0], E[1], zA + 1, zA + 20, 9, '#8f9396', 16);
+  grp('');
   mb.cyl(B[0], B[1], zA + 10, zt + 4, 7, '#8f9396', 16);
+  const part = (k, f) => ({ grp: gid + k, at: a => f(closerArm(l, a)) });
+  return [
+    part('c1', q => barAt(q.P, q.E)),
+    part('c2', q => barAt(q.E, q.B)),
+    part('c0', q => (x, y, z) => [q.E[0] + x, q.E[1] + y, z])
+  ];
 }
 
 // ===== blocks/building/openings/door-models.js =====
@@ -182542,6 +182650,27 @@ function hingeKinOf(rec, a) {
   return { ...q, right };
 }
 /**
+ * The map of the model points of link i of a scissor (`meta.kin.links[i].parts`) to the door at the pose q (hingeKinOf): the link turns round
+ * the common axis. One function for the built hinge (doorHingesPut) and for every frame of the opening animation (plan.subs).
+ * @param {object} rec the record of the hinge model
+ * @param {object} pl placeOf of the hinge
+ * @param {object} q the pose
+ * @param {number} i
+ * @returns {function(number, number, number): number[]}
+ */
+function linkAt(rec, pl, q, i) {
+  const k = rec.meta.kin,
+    cs = Math.cos(q.t[i]),
+    sn = Math.sin(q.t[i]);
+  return (x, y, z) => {
+    const u = x - k.c[0],
+      v = z - k.c[1];
+    return pl.P([q.c[0] + u * cs - v * sn, y, q.c[1] + u * sn + v * cs], false);
+  };
+}
+/** How far a part of the lock (`meta.door.slide`) is moved in the model at the angle a of the leaf, mm. */
+const slideOf = (q, a) => ((q.if === 'open' ? a > 0 : a <= 0) ? q.d : [0, 0, 0]);
+/**
  * The shift [s, d] of the leaf on a scissor (leafRot adds it to the turn round the hinge edge): the axis of link 2 in the leaf goes where
  * the scissor holds it. Zero in a closed door.
  * @param {object} rec the record of the hinge model
@@ -182559,7 +182688,9 @@ function hingeShift(rec, pl, l, a, q) {
 }
 /**
  * The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame,
- * and the door point of the handle axis of the lock (`hx`, `hz`). Null for the entry door or when no model of the choice is loaded.
+ * and the door point of the handle axis of the lock (`hx`, `hz`); `subs` — the parts that do not go with the leaf as one body (the links of a
+ * scissor, the sliding parts of the lock): their moving groups and their maps to the door at any angle (view3d buildDoor3 doorMove).
+ * Null for the entry door or when no model of the choice is loaded.
  * @param {object} l the leaf (doors.js doorModel)
  * @param {object} M doorModel
  * @param {object} c the configuration
@@ -182571,7 +182702,16 @@ function doorHwPlan(l, M, c, hz, hp) {
   if (hp == null) hp = c.handle.h - ((lockMill(c) || {}).sp || 0);
   const pk = doorHwPick(c);
   const ld = r => (r ? libModel(r.id) : null);
-  const plan = { hinge: null, lock: null, cyl: null, leafCuts: [], frameCuts: [], hinges: [] };
+  const plan = {
+    hinge: null,
+    lock: null,
+    cyl: null,
+    leafCuts: [],
+    frameCuts: [],
+    hinges: [],
+    subs: [],
+    gid: l.gid || ''
+  };
   const dm = (l.dlo + l.dhi) / 2;
   const hm = ld(pk.hinge);
   if (hm) {
@@ -182592,8 +182732,20 @@ function doorHwPlan(l, M, c, hz, hp) {
     if (kin) {
       plan.kin = { ...kin, a: open, seat };
       const shift = hingeShift(pk.hinge, plan.hinges[0], l, open, kin);
-      plan.shiftAt = a =>
-        Math.abs(a - open) < 1e-9 ? shift : hingeShift(pk.hinge, plan.hinges[0], l, a, hingeKinOf(pk.hinge, a));
+      // the pose at another angle (a frame of the animation) is asked for several points in a row
+      let was = { a: open, kin, shift };
+      const poseAt = a => {
+        if (Math.abs(a - was.a) > 1e-9) {
+          const q = hingeKinOf(pk.hinge, a);
+          was = { a, kin: q, shift: hingeShift(pk.hinge, plan.hinges[0], l, a, q) };
+        }
+        return was;
+      };
+      plan.shiftAt = a => poseAt(a).shift;
+      // the hinges of a leaf differ by the height only: their links go by one motion
+      (pk.hinge.meta.kin.links || []).forEach((_, i) =>
+        plan.subs.push({ grp: plan.gid + 'k' + i, at: a => linkAt(pk.hinge, plan.hinges[0], poseAt(a).kin, i) })
+      );
     }
   }
   const lm_ = l.act ? ld(pk.lock) : null;
@@ -182607,6 +182759,18 @@ function doorHwPlan(l, M, c, hz, hp) {
     plan.lock = { rec: pk.lock, m: lm_, pl };
     plan.leafCuts.push(...doorCutsOf(pk.lock.meta.cut, 'leaf', pl, false));
     if (M.leaves.length === 1) plan.frameCuts.push(...doorCutsOf(pk.lock.meta.cut, 'frame', pl, false));
+    const inFrame = new Set(D.frame || []);
+    (D.slide || []).forEach((q, i) => {
+      if (inFrame.has(q.part)) return;
+      const at = a => {
+        const d = slideOf(q, a);
+        return (x, y, z) => {
+          const v = pl.P([x + d[0], y + d[1], z + d[2]]);
+          return [...leafRot(l, v[0], v[1], a), v[2]];
+        };
+      };
+      plan.subs.push({ grp: plan.gid + 't' + i, part: q.part, at });
+    });
     if (hpo) {
       const q = pl.P(hpo.p);
       plan.hx = q[0];
@@ -182654,16 +182818,10 @@ function doorHingesPut(plan, mb, lm, col) {
     }
     mb.hw(true);
     links.forEach((k, i) => {
-      const { c, t } = plan.kin,
-        cs = Math.cos(t[i]),
-        sn = Math.sin(t[i]);
-      const at = (x, y, z) => {
-        const u = x - K.c[0],
-          v = z - K.c[1];
-        return pl.P([c[0] + u * cs - v * sn, y, c[1] + u * sn + v * cs], false);
-      };
-      libModelPut(mb, m, k.parts, at, pl.det < 0, col);
+      if (plan.gid) mb.grp(plan.gid + 'k' + i);
+      libModelPut(mb, m, k.parts, linkAt(rec, pl, plan.kin, i), pl.det < 0, col);
     });
+    if (plan.gid) mb.grp('');
     mb.hw(false);
   }
 }
@@ -182680,12 +182838,15 @@ function doorLockPut(plan, mb, lm, open) {
   const { rec, m, pl } = plan.lock,
     D = rec.meta.door,
     fr = new Set(D.frame || []);
-  const slide = new Map((D.slide || []).filter(s => (s.if === 'open' ? open > 0 : open <= 0)).map(s => [s.part, s.d]));
+  const slide = new Map((D.slide || []).map(s => [s.part, slideOf(s, open)]));
   lm.hw(true);
   mb.hw(true);
   for (const id of partIds(m, D, () => true)) {
-    const d = slide.get(id) || [0, 0, 0];
+    const d = slide.get(id) || [0, 0, 0],
+      sub = plan.gid && plan.subs.find(q => q.part === id);
+    if (sub) lm.grp(sub.grp);
     libModelPut(fr.has(id) ? mb : lm, m, [id], (x, y, z) => pl.P([x + d[0], y + d[1], z + d[2]]), pl.det < 0);
+    if (sub) lm.grp('');
   }
   if (plan.cyl) {
     const { m: cm, pl: pc } = plan.cyl;
@@ -184859,6 +185020,7 @@ const jambFace = (frPts, x) => Math.max(...frPts.map(p => p[0]).filter(s => s < 
 
 
 
+
 /**
  * The row of the choice of a hardware model of an interior door (door-models.js): '' — the automatic one (`auto` names the rule), then the
  * models of the library that serve the choice (a new model.json of the type is a new option with no change of the code); no models — no row.
@@ -184873,7 +185035,7 @@ function doorPanel(e) {
   if (!M) return '';
   const ls = leafSize(e);
   const H = c.mode === 'hidden';
-  let h = `<div class="mode2 m3" role="group" aria-label="Тип двери"><button data-dmode="normal" class="${c.mode === 'normal' ? 'on' : ''}">Обычная</button><button data-dmode="hidden" class="${H ? 'on' : ''}">Скрытая</button><button data-dmode="entry" class="${c.mode === 'entry' ? 'on' : ''}">Входная</button></div>`;
+  let h = `<div class="mode2 m3" role="group" aria-label="Тип двери"><button data-dmode="normal" class="${c.mode === 'normal' ? 'on' : ''}">Обычная</button><button data-dmode="hidden" class="${H ? 'on' : ''}">Скрытая</button><button data-dmode="entry" class="${c.mode === 'entry' ? 'on' : ''}">Входная</button></div><div class="btnrow">${oa3Btns('door')}</div>`;
   h += cGrp(
     'Общее',
     '',
@@ -185659,6 +185821,10 @@ XT.door = {
   panel: e => {
     if (!e.cfg) e.cfg = defDoorCfg();
     return doorPanel(e);
+  },
+  /** The buttons «Открыть / Закрыть» and «Рентген» of the panel (view3d open-anim-3d: only a show, the document is not changed). */
+  action: (e, a) => {
+    oa3Action(e, a);
   },
   fields: e => {
     const F = [
@@ -262619,199 +262785,6 @@ function kitApplianceShape(F, f, cd, hcol) {
   F.rbox(x0 + 55, cd + 50, hz - 8, x1 - 55, cd + 62, hz + 8, 5, hcol || ST, 3);
 }
 
-// ===== blocks/furniture/open-anim-3d.js =====
-/**
- * blocks/furniture/open-anim-3d
- *
- * The opening animation of furniture in the main 3D view (three.js): the meshes of the moving groups (userData.grp) get a matrix per
- * frame (open-anim.js), the links of the hinges are rebuilt when their angle moves by a step. Show only: the state lives here (by the id of
- * the element), not in the document; a rebuilt model (build3) gets its pose back from it. The button «Открыть / Закрыть» in the properties
- * of the product, a tap on a front of the selected product, and the «Рентген» switch (view3d: setXray3) are the ways in.
- */
-
-
-
-
-/** Clock of the animation, ms (the tests replace it to freeze the frames). */
-const OA3 = { now: () => (typeof performance !== 'undefined' ? performance.now() : Date.now()) };
-/** id of the element → { st, mv: Map(gid → move), group, last: Map, raf } */
-const ENTS = new Map();
-
-/** The matrix (three.js, row-major set) of a 3×4 affine one. */
-function setMat(o, M) {
-  o.matrixAutoUpdate = false;
-  o.matrix.set(M[0], M[1], M[2], M[3], M[4], M[5], M[6], M[7], M[8], M[9], M[10], M[11], 0, 0, 0, 1);
-  o.matrixWorldNeedsUpdate = true;
-}
-/** Moves the groups of element `id` to the poses of `now` (force — also the unchanged ones). */
-function pose(id, now, force) {
-  const E = ENTS.get(id);
-  if (!E || !E.group) return;
-  const todo = [...E.mv].map(([g, m]) => [g, m, g]);
-  for (const q of E.subs || []) todo.push([q.grp, q.mv, q.owner]);
-  for (const [gid, mv, own] of todo) {
-    const u = E.st.eased(own, now);
-    if (force || E.last.get(gid) !== u) {
-      E.last.set(gid, u);
-      const M = oaMatrix(mv, u);
-      const idn = oaIsId(M);
-      E.group.traverse(o => {
-        if (o.userData.grp === gid && (o.isMesh || o.isLine) && o.matrix) {
-          if (idn) {
-            o.matrixAutoUpdate = true;
-            o.matrix.identity();
-            o.matrixWorldNeedsUpdate = true;
-          } else setMat(o, M);
-        }
-      });
-    }
-    if (mv.links && own === gid) {
-      const k = mv.links.step(u);
-      if (force || E.last.get(gid + 'L') !== k) {
-        E.last.set(gid + 'L', k);
-        const old = E.dyn.get(gid);
-        if (old) {
-          E.group.remove(old);
-          old.traverse(o => o.geometry && o.geometry.dispose());
-        }
-        E.dyn.delete(gid);
-        // closed: the links of the static build; otherwise the links of the pose in a group of their own
-        E.group.traverse(o => {
-          if (o.userData.grp === mv.links.grp && !o.userData.dyn) {
-            // the links of the closed state are hidden while the group of the pose is shown; the level of detail must not show them again
-            o.userData.animHide = k !== 0;
-            o.visible = k === 0 && lodOk(o);
-          }
-        });
-        if (k !== 0) {
-          const g = meshGroup(mv.links.build(u), {});
-          g.traverse(o => (o.userData.dyn = true));
-          E.group.add(g);
-          E.dyn.set(gid, g);
-        }
-      }
-    }
-  }
-}
-/**
- * Registers the model of element e just built (build3) and gives it the state of its animation: a product shown open by the document
- * (cfg.showOpen) starts open. Returns the group.
- * @param {object} e element
- * @param {object} group the THREE.Group of build3
- * @param {object[]} moves the moves of the builder (open-anim.js)
- * @param {boolean} initOpen the document shows the fronts open
- */
-function oa3Attach(e, group, moves, initOpen) {
-  // only a three.js group animates; plain objects (the generator called outside the 3D view, tests) are returned as they are
-  if (!group || typeof group.traverse !== 'function') return group;
-  let E = ENTS.get(e.id);
-  if (!E) {
-    E = { st: oaState(), mv: new Map(), group: null, last: new Map(), raf: 0, dyn: new Map() };
-    ENTS.set(e.id, E);
-    E.init = !!initOpen;
-    if (initOpen) for (const m of moves) if (!m.inner) E.st.snap(m.gid, 1);
-  } else if (E.init !== !!initOpen) {
-    // the document's «doors open» (cfg.showOpen) was switched: the fronts follow it
-    E.init = !!initOpen;
-    for (const m of moves) E.st.snap(m.gid, initOpen && !m.inner ? 1 : 0);
-  }
-  E.mv = new Map(moves.map(m => [m.gid, m]));
-  E.subs = oaSubs(moves);
-  E.group = group;
-  E.last = new Map();
-  E.dyn = new Map();
-  group.userData.oa = e.id;
-  group.userData.hasHw = true; // a product with fronts takes part in the «Рентген» view even when it shows no hardware model yet
-  pose(e.id, OA3.now(), true);
-  return group;
-}
-let running = false;
-/** Starts the frame loop (requestAnimationFrame) while some front moves. */
-const kick = () => {
-  if (running || typeof requestAnimationFrame !== 'function') return;
-  running = true;
-  const loop = () => {
-    const now = OA3.now();
-    let busy = false;
-    for (const [id, E] of ENTS) {
-      if (!E.group) continue;
-      pose(id, now);
-      if (E.st.busy(now)) busy = true;
-    }
-    req3();
-    if (busy) requestAnimationFrame(loop);
-    else running = false;
-  };
-  requestAnimationFrame(loop);
-};
-/** The ids (groups) of the fronts of element id that open. */
-function oa3Groups(id) {
-  const E = ENTS.get(id);
-  return E ? [...E.mv.keys()] : [];
-}
-/** Whether some front of element id is open (or opening). */
-function oa3IsOpen(id) {
-  const E = ENTS.get(id);
-  return !!E && E.st.anyOpen([...E.mv.keys()]);
-}
-/** Sends the groups gids of element id to `to` (0 / 1): animated, at once with prefers-reduced-motion. */
-function setTo(id, gids, to) {
-  const E = ENTS.get(id);
-  if (!E || !gids.length) return false;
-  const now = OA3.now();
-  if (oaReduced()) {
-    for (const g of gids) E.st.snap(g, to);
-    pose(id, now, true);
-    req3();
-  } else {
-    E.st.setAll(gids, to, now);
-    kick();
-  }
-  return true;
-}
-/** «Открыть / Закрыть»: all the fronts of element id open, or (all open) close. Returns false when the model has no moving fronts. */
-function oa3Toggle(id) {
-  const g = oa3Groups(id);
-  const E = ENTS.get(id);
-  return setTo(id, g, E && E.st.allOpen(g) ? 0 : 1);
-}
-/** Opens / closes one front (group gid) of element id. */
-function oa3One(id, gid) {
-  const E = ENTS.get(id);
-  if (!E || !E.mv.has(gid)) return false;
-  return setTo(id, [gid], E.st.target(gid) >= 0.5 ? 0 : 1);
-}
-/** Forgets the state of the animation of elements that are gone. */
-function oa3Sweep() {
-  const ids = new Set(S.ents.map(e => e.id));
-  for (const id of [...ENTS.keys()]) if (!ids.has(id)) ENTS.delete(id);
-}
-/** Poses the model of id at the time `now` at once (tests). */
-function oa3Pose(id, now) {
-  pose(id, now, true);
-  req3();
-}
-// a tap on a front of the selected product (view3d: pick3) opens or closes it alone
-uiHooks.frontTap = (e, grp) => {
-  const gid = grp && /[LM]$/.test(grp) && !(ENTS.get(e.id) && ENTS.get(e.id).mv.has(grp)) ? grp.slice(0, -1) : grp;
-  return oa3One(e.id, gid);
-};
-/** «Рентген» of the furniture of the main 3D (the same switch as in «Показ ▾»). */
-function oa3Xray(on) {
-  setXray3(on === undefined ? !V3.xray : on);
-}
-
-/** Buttons of the properties of a product: «Открыть / Закрыть» (all fronts) and «Рентген» (data-xa = oatoggle / oaxray, see oa3Action). */
-const oa3Btns = () =>
-  '<button class="btn" data-xa="oatoggle" title="Открыть или закрыть все фасады в 3D (только показ, в документ не пишется). Щелчок по фасаду выделенной мебели открывает его одного">Открыть / Закрыть</button><button class="btn" data-xa="oaxray" title="Рентген: корпус и фасады полупрозрачные, фурнитура видна поверх (то же — в «Показ» 3D)">Рентген</button>';
-/** Action of the buttons oa3Btns() for element e; true when it was one of them. */
-function oa3Action(e, a) {
-  if (a === 'oatoggle') oa3Toggle(e.id);
-  else if (a === 'oaxray') oa3Xray();
-  else return false;
-  return true;
-}
-
 // ===== blocks/furniture/parts-editor.js =====
 /**
  * blocks/furniture/parts-editor
@@ -302111,6 +302084,8 @@ function collect(objs) {
 /** Builds (or rebuilds) the chunks that differ from the scene; one pass from a timer. */
 function buildPass() {
   B.timer = 0;
+  // nothing is merged while a front or a door moves (open-anim-3d): the frames of the motion stay short
+  if (V3.oaBusy) return void (B.timer = setTimeout(buildPass, REBUILD_MS));
   if (!B.plain || B.busy || V3.batch === false || !V3.inited) return;
   const objs = new Set([...V3.objs.values()].map(o => o.obj));
   const live = objs;
@@ -302241,6 +302216,10 @@ function batchBegin(st) {
     B.group.visible = false;
   };
 }
+/** The meshes of the object of an element are again as they were built (a door closed by the animation): the next frame asks for a build of its chunk. */
+function batchTouch(obj) {
+  B.seen.delete(obj);
+}
 /** The single meshes that are drawn by the merged copies now (a Set), for the tests. */
 function batchItems() {
   const r = new Set();
@@ -302250,6 +302229,311 @@ function batchItems() {
 V3.batchInfo = batchStats;
 V3.batchCheck = batchCheck;
 V3.batchItems = batchItems;
+
+// ===== blocks/view3d/open-anim-3d.js =====
+/**
+ * blocks/view3d/open-anim-3d
+ *
+ * The opening animation in the main 3D view (three.js) of the furniture and of the doors: the meshes of the moving groups (userData.grp) get
+ * a matrix per frame (open-anim.js), the links of the furniture hinges are rebuilt when their angle moves by a step. Show only: the state
+ * lives here (by the id of the element), not in the document; a rebuilt model (build3) gets its pose back from it. The button «Открыть /
+ * Закрыть» in the properties of the product, a tap on a front (a leaf) of the selected product, and the «Рентген» switch (setXray3) are the
+ * ways in.
+ *
+ * A product built with `mb.grpRuns` (a door) keeps one mesh for its moving and static triangles of one colour, so that while it stands as built
+ * it is the usual object for the draw calls, the merge (batch.js) and the level of detail. When it leaves that pose its meshes are taken
+ * apart by `userData.runs` into meshes of single groups (nothing is computed anew but the edge lines), the whole ones are hidden; back in the pose the pieces are freed.
+ */
+
+
+
+
+
+
+/** Clock of the animation, ms (the tests replace it to freeze the frames). */
+const OA3 = { now: () => (typeof performance !== 'undefined' ? performance.now() : Date.now()) };
+/** id of the element → { st, mv: Map(gid → move), subs, init, group: the model built last } */
+const ENTS = new Map();
+/** A built model → what is posed in it: { id, last: Map(group → progress shown), dyn: Map(gid → links of the pose), runs: has whole meshes, pieces } */
+const RECS = new WeakMap();
+
+/** The model of the element id in the main 3D: the one of the scene (a dialog or a picture builds others of the same element), else the last built. */
+function mainGroup(id, E) {
+  const o = V3.objs && V3.objs.get(id);
+  return o && RECS.has(o.obj) ? o.obj : E.group;
+}
+/** The matrix (three.js, row-major set) of a 3×4 affine one; the identity — the object as built. */
+function setMat(o, M) {
+  if (oaIsId(M)) {
+    o.matrixAutoUpdate = true;
+    o.matrix.identity();
+  } else {
+    o.matrixAutoUpdate = false;
+    o.matrix.set(M[0], M[1], M[2], M[3], M[4], M[5], M[6], M[7], M[8], M[9], M[10], M[11], 0, 0, 0, 1);
+  }
+  o.matrixWorldNeedsUpdate = true;
+}
+/** The moving group under a hit of a ray (hit3): of the mesh, or of the triangle of a whole mesh (userData.runs). */
+function oaHitGrp(h) {
+  const u = h.object.userData;
+  if (!u.runs || h.faceIndex == null) return u.grp;
+  const q = u.runs.find(q => h.faceIndex >= q[1] && h.faceIndex < q[1] + q[2]);
+  return (q && q[0]) || undefined;
+}
+/** The pieces of a whole mesh by its runs: a mesh for every moving group and one for the static triangles ('' ), with their edge lines. */
+function piecesOf(m, edge) {
+  const A = m.geometry.attributes,
+    by = new Map(),
+    out = [];
+  for (const q of m.userData.runs) by.set(q[0], [...(by.get(q[0]) || []), q]);
+  for (const [grp, runs] of by) {
+    const n = runs.reduce((s, q) => s + q[2], 0);
+    const geo = new THREE.BufferGeometry();
+    for (const k of Object.keys(A)) {
+      const w = A[k].itemSize * 3,
+        a = new Float32Array(n * w);
+      let o = 0;
+      for (const [, t, c] of runs) {
+        a.set(A[k].array.subarray(t * w, (t + c) * w), o);
+        o += c * w;
+      }
+      geo.setAttribute(k, new THREE.BufferAttribute(a, A[k].itemSize));
+    }
+    const { runs: _r, animHide: _h, ...ud } = m.userData;
+    const p = new THREE.Mesh(geo, m.material);
+    p.userData = { ...ud, grp };
+    p.castShadow = m.castShadow;
+    p.receiveShadow = m.receiveShadow;
+    out.push(p);
+    if (!edge) continue;
+    const eg = new THREE.BufferGeometry();
+    eg.setAttribute('position', new THREE.BufferAttribute(featureEdges(geo.attributes.position.array, 28), 3));
+    const l = new THREE.LineSegments(eg, edgeMat());
+    const { animHide: _e, ...ue } = edge.userData;
+    l.userData = { ...ue, grp };
+    out.push(l);
+  }
+  return out;
+}
+/** Takes the whole meshes of a model apart (on) or puts them back; the visibility and the materials follow the usual rules of the scene. */
+function takeApart(group, R, on) {
+  if (!R.runs || on === !!R.pieces) return false;
+  if (on) {
+    R.pieces = [];
+    group.children.slice().forEach((m, i, all) => {
+      if (!m.userData.runs) return;
+      const e = all[i + 1] && all[i + 1].userData.edge ? all[i + 1] : null;
+      R.pieces.push(...piecesOf(m, e));
+      for (const o of [m, e]) if (o) ((o.userData.animHide = true), (o.visible = false));
+    });
+    for (const p of R.pieces) {
+      group.add(p);
+      p.visible = lodOk(p) && (!p.userData.edge || V3.edges);
+    }
+  } else {
+    for (const p of R.pieces) {
+      group.remove(p);
+      p.geometry.dispose();
+    }
+    R.pieces = null;
+    for (const o of group.children)
+      if (o.userData.animHide) {
+        o.userData.animHide = false;
+        o.visible = lodOk(o) && (!o.userData.edge || V3.edges);
+      }
+    batchTouch(group);
+  }
+  R.last.clear();
+  return true;
+}
+/** Moves the groups of a built model of element `id` to the poses of `now` (force — also the unchanged ones). */
+function poseGroup(id, E, group, now, force) {
+  const R = RECS.get(group);
+  if (!R) return;
+  const todo = [...E.mv].map(([g, m]) => [g, m, g]);
+  for (const q of E.subs || []) todo.push([q.grp, q.mv, q.owner]);
+  if (
+    R.runs &&
+    takeApart(
+      group,
+      R,
+      todo.some(([, mv, own]) => E.st.eased(own, now) !== (mv.ref || 0))
+    )
+  ) {
+    // the usual materials, edges and hardware of the scene for the changed meshes (a model just built gets them from its build pass)
+    if (group.parent) applySel3D();
+  }
+  for (const [gid, mv, own] of todo) {
+    const u = E.st.eased(own, now);
+    if (force || R.last.get(gid) !== u) {
+      R.last.set(gid, u);
+      const M = oaMatrix(mv, u);
+      group.traverse(o => {
+        if (o.userData.grp === gid && (o.isMesh || o.isLine) && o.matrix) setMat(o, M);
+      });
+    }
+    if (mv.links && own === gid) {
+      const k = mv.links.step(u);
+      if (force || R.last.get(gid + 'L') !== k) {
+        R.last.set(gid + 'L', k);
+        const old = R.dyn.get(gid);
+        if (old) {
+          group.remove(old);
+          old.traverse(o => o.geometry && o.geometry.dispose());
+        }
+        R.dyn.delete(gid);
+        // closed: the links of the static build; otherwise the links of the pose in a group of their own
+        group.traverse(o => {
+          if (o.userData.grp === mv.links.grp && !o.userData.dyn) {
+            // the links of the closed state are hidden while the group of the pose is shown; the level of detail must not show them again
+            o.userData.animHide = k !== 0;
+            o.visible = k === 0 && lodOk(o);
+          }
+        });
+        if (k !== 0) {
+          const g = meshGroup(mv.links.build(u), {});
+          g.traverse(o => (o.userData.dyn = true));
+          group.add(g);
+          R.dyn.set(gid, g);
+        }
+      }
+    }
+  }
+}
+/** Moves the groups of element `id` in the main 3D to the poses of `now` (force — also the unchanged ones). */
+function pose(id, now, force) {
+  const E = ENTS.get(id),
+    g = E && mainGroup(id, E);
+  if (g) poseGroup(id, E, g, now, force);
+}
+/**
+ * Registers the model of element e just built (build3) and gives it the state of its animation: a product shown open by the document
+ * (cfg.showOpen of furniture, the angle cfg.open of a door) starts open. Returns the group.
+ * @param {object} e element
+ * @param {object} group the THREE.Group of build3
+ * @param {object[]} moves the moves of the builder (open-anim.js)
+ * @param {boolean|number} initOpen the document shows the fronts open (a number — how far: a changed one is followed too)
+ * @param {{shell?:boolean}} [opts] shell: false — without hardware models the product keeps out of the «Рентген» view
+ */
+function oa3Attach(e, group, moves, initOpen, opts) {
+  // only a three.js group animates; plain objects (the generator called outside the 3D view, tests) are returned as they are
+  if (!group || typeof group.traverse !== 'function') return group;
+  const init = +initOpen || 0,
+    snap = m => E.st.snap(m.gid, init && !m.inner ? 1 : 0);
+  let E = ENTS.get(e.id);
+  if (!E) {
+    E = { st: oaState(), mv: new Map(), init };
+    ENTS.set(e.id, E);
+    if (init) moves.forEach(snap);
+  } else if (E.init !== init) {
+    // the document's «doors open» (cfg.showOpen, cfg.open) was switched: the fronts follow it
+    E.init = init;
+    moves.forEach(snap);
+  } else if (init) for (const m of moves) if (!E.mv.has(m.gid)) snap(m); // a front that was not there (a door made double)
+  E.mv = new Map(moves.map(m => [m.gid, m]));
+  for (const m of moves) E.st.setMs(m.gid, m.ms);
+  E.subs = oaSubs(moves);
+  E.group = group;
+  RECS.set(group, { last: new Map(), dyn: new Map(), runs: group.children.some(o => o.userData.runs), pieces: null });
+  group.userData.oa = e.id;
+  if (!opts || opts.shell !== false) group.userData.hasHw = true; // a product with fronts takes part in the «Рентген» view even when it shows no hardware model yet
+  poseGroup(e.id, E, group, OA3.now(), true);
+  return group;
+}
+let running = false;
+/** Starts the frame loop (requestAnimationFrame) while some front moves. */
+const kick = () => {
+  if (running || typeof requestAnimationFrame !== 'function') return;
+  running = true;
+  const loop = () => {
+    const now = OA3.now();
+    let busy = false;
+    for (const [id, E] of ENTS) {
+      pose(id, now);
+      if (E.st.busy(now)) busy = true;
+    }
+    req3();
+    V3.oaBusy = busy; // batch.js does not build its merged copies while something moves
+    if (busy) requestAnimationFrame(loop);
+    else running = false;
+  };
+  requestAnimationFrame(loop);
+};
+/** The ids (groups) of the fronts of element id that open. */
+function oa3Groups(id) {
+  const E = ENTS.get(id);
+  return E ? [...E.mv.keys()] : [];
+}
+/** Whether some front of element id is open (or opening). */
+function oa3IsOpen(id) {
+  const E = ENTS.get(id);
+  return !!E && E.st.anyOpen([...E.mv.keys()]);
+}
+/** Sends the groups gids of element id to `to` (0 / 1): animated, at once with prefers-reduced-motion. */
+function setTo(id, gids, to) {
+  const E = ENTS.get(id);
+  if (!E || !gids.length) return false;
+  const now = OA3.now();
+  if (oaReduced()) {
+    for (const g of gids) E.st.snap(g, to);
+    pose(id, now, true);
+    req3();
+  } else {
+    E.st.setAll(gids, to, now);
+    kick();
+  }
+  return true;
+}
+/** «Открыть / Закрыть»: all the fronts of element id open, or (all open) close. Returns false when the model has no moving fronts. */
+function oa3Toggle(id) {
+  const g = oa3Groups(id);
+  const E = ENTS.get(id);
+  return setTo(id, g, E && E.st.allOpen(g) ? 0 : 1);
+}
+/** Opens / closes one front (group gid) of element id. */
+function oa3One(id, gid) {
+  const E = ENTS.get(id);
+  if (!E || !E.mv.has(gid)) return false;
+  return setTo(id, [gid], E.st.target(gid) >= 0.5 ? 0 : 1);
+}
+/** Forgets the state of the animation of elements that are gone. */
+function oa3Sweep() {
+  const ids = new Set(S.ents.map(e => e.id));
+  for (const id of [...ENTS.keys()]) if (!ids.has(id)) ENTS.delete(id);
+}
+/** Poses the model of id at the time `now` at once (tests). */
+function oa3Pose(id, now) {
+  pose(id, now, true);
+  req3();
+}
+// a tap on a front of the selected product (view3d: pick3) opens or closes it alone
+uiHooks.frontTap = (e, grp) => {
+  const E = ENTS.get(e.id);
+  if (!E || E.mv.has(grp)) return oa3One(e.id, grp);
+  // a part with a motion of its own (a middle rail, a link of a hinge, the arm of a closer) belongs to its front
+  const sub = E.subs.find(q => q.grp === grp);
+  return oa3One(e.id, sub ? sub.owner : grp.replace(/[LM]$/, ''));
+};
+/** «Рентген» of the main 3D (the same switch as in «Показ ▾»). */
+function oa3Xray(on) {
+  setXray3(on === undefined ? !V3.xray : on);
+}
+
+/**
+ * Buttons of the properties of a product: «Открыть / Закрыть» (all fronts) and «Рентген» (data-xa = oatoggle / oaxray, see oa3Action).
+ * @param {string} [what] 'door' — the words of a door, else of furniture
+ */
+const oa3Btns = what =>
+  what === 'door'
+    ? '<button class="btn" data-xa="oatoggle" title="Плавно открыть или закрыть дверь в 3D (только показ, в документ не пишется). Щелчок по полотну выделенной двери открывает его одного">Открыть / Закрыть</button><button class="btn" data-xa="oaxray" title="Рентген: полотно и коробка полупрозрачные, фурнитура видна поверх (то же — в «Показ» 3D)">Рентген</button>'
+    : '<button class="btn" data-xa="oatoggle" title="Открыть или закрыть все фасады в 3D (только показ, в документ не пишется). Щелчок по фасаду выделенной мебели открывает его одного">Открыть / Закрыть</button><button class="btn" data-xa="oaxray" title="Рентген: корпус и фасады полупрозрачные, фурнитура видна поверх (то же — в «Показ» 3D)">Рентген</button>';
+/** Action of the buttons oa3Btns() for element e; true when it was one of them. */
+function oa3Action(e, a) {
+  if (a === 'oatoggle') oa3Toggle(e.id);
+  else if (a === 'oaxray') oa3Xray();
+  else return false;
+  return true;
+}
 
 // ===== blocks/view3d/section-caps.js =====
 /**

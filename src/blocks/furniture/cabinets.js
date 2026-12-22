@@ -16,7 +16,7 @@ import { defineTools, placeOnWall } from '../commands/index.js';
 import { LP, devF, xfLocal } from '../routing/index.js';
 import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
 import { captionBox, drawEnt, pathPoly, w2s } from '../view2d/index.js';
-import { meshGroup } from '../view3d/index.js';
+import { meshGroup, oa3Action, oa3Attach, oa3Btns, oaRotZ, oaShift, oaStep, oaTravel } from '../view3d/index.js';
 import { dr3Box, dr3Cut, dr3FrontBores, dr3Handle, dr3HandleSpots, dr3Screws } from './drill-3d.js';
 import { drBores, drRows, drillUnit } from './drilling.js';
 import { openFurnDraw } from './furniture-drawings.js';
@@ -57,8 +57,6 @@ import {
   hwTipOnPose,
   hwTipPos
 } from './hw-models.js';
-import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
-import { oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
 import { partsMesh } from './parts-editor.js';
 import { openSheetEditor, sheetChecks, sheetHardware, sheetParts, sheetPreset } from './sheet-furniture.js';
 import { SF_FIX, sfFix, sfPut, sfRows, sfThickNote } from './shelf-ecc.js';

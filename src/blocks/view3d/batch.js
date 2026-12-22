@@ -264,6 +264,8 @@ function collect(objs) {
 /** Builds (or rebuilds) the chunks that differ from the scene; one pass from a timer. */
 function buildPass() {
   B.timer = 0;
+  // nothing is merged while a front or a door moves (open-anim-3d): the frames of the motion stay short
+  if (V3.oaBusy) return void (B.timer = setTimeout(buildPass, REBUILD_MS));
   if (!B.plain || B.busy || V3.batch === false || !V3.inited) return;
   const objs = new Set([...V3.objs.values()].map(o => o.obj));
   const live = objs;
@@ -393,6 +395,10 @@ export function batchBegin(st) {
     }
     B.group.visible = false;
   };
+}
+/** The meshes of the object of an element are again as they were built (a door closed by the animation): the next frame asks for a build of its chunk. */
+export function batchTouch(obj) {
+  B.seen.delete(obj);
 }
 /** The single meshes that are drawn by the merged copies now (a Set), for the tests. */
 function batchItems() {

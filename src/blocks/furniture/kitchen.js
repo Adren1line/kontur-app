@@ -19,7 +19,17 @@ import { pipeInWallZone } from '../plumbing/index.js';
 import { DEVK } from '../routing/index.js';
 import { cR, esc, openWindow, xGroups } from '../uikit/index.js';
 import { captionBox, pathPoly, w2s } from '../view2d/index.js';
-import { meshGroup } from '../view3d/index.js';
+import {
+  meshGroup,
+  oa3Action,
+  oa3Attach,
+  oa3Btns,
+  oaRotX,
+  oaRotZ,
+  oaShift,
+  oaStep,
+  oaTravel
+} from '../view3d/index.js';
 import {
   avArms,
   avBill,
@@ -61,8 +71,6 @@ import {
 } from './hw-models.js';
 import { K3, drawKitchen3D, k3Btns, k3Draw } from './kitchen-3d.js';
 import { KFS, KHC, kitApplianceShape, kitFrontPanel, kitGola, kitHandleShape, kitSub } from './kitchen-fronts.js';
-import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
-import { oaRotX, oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
 import { partCarcass, partCol, partsEditor, partsMesh, partsToCut } from './parts-editor.js';
 
 /* кухня: зона по стенам (прямая, Г, П), модули в отдельном конструкторе — нижние, навесные, пеналы, техника;
@@ -781,7 +789,7 @@ export function kitTopHoles(e, it) {
   return [];
 }
 /**
- * Records the motion of one front of a module for the opening animation (blocks/furniture/open-anim): a door turns about its hinge
+ * Records the motion of one front of a module for the opening animation (blocks/view3d/open-anim): a door turns about its hinge
  * edge (95°), a drawer comes out by 0.9·NL, a flap of a lift goes up and out by the kind of the lift `lift` (cfg.lift, aventos.js avMove; none — as HK),
  * a dishwasher door folds down. `xf` takes the run to the world.
  */
@@ -2523,7 +2531,7 @@ export function openKitchen(id) {
     const mode = m => () => {
       if (m === 'dw') openFurnDraw('kitchen', KD.id);
       else if (m === 'open' || m === 'xray') {
-        // only a show: nothing is written into the document (blocks/furniture/open-anim)
+        // only a show: nothing is written into the document (blocks/view3d/open-anim)
         K3.mode = '3d';
         kdDraw();
         if (m === 'open') K3.toggleAll();

@@ -232,6 +232,27 @@ function hingeKinOf(rec, a) {
   return { ...q, right };
 }
 /**
+ * The map of the model points of link i of a scissor (`meta.kin.links[i].parts`) to the door at the pose q (hingeKinOf): the link turns round
+ * the common axis. One function for the built hinge (doorHingesPut) and for every frame of the opening animation (plan.subs).
+ * @param {object} rec the record of the hinge model
+ * @param {object} pl placeOf of the hinge
+ * @param {object} q the pose
+ * @param {number} i
+ * @returns {function(number, number, number): number[]}
+ */
+function linkAt(rec, pl, q, i) {
+  const k = rec.meta.kin,
+    cs = Math.cos(q.t[i]),
+    sn = Math.sin(q.t[i]);
+  return (x, y, z) => {
+    const u = x - k.c[0],
+      v = z - k.c[1];
+    return pl.P([q.c[0] + u * cs - v * sn, y, q.c[1] + u * sn + v * cs], false);
+  };
+}
+/** How far a part of the lock (`meta.door.slide`) is moved in the model at the angle a of the leaf, mm. */
+const slideOf = (q, a) => ((q.if === 'open' ? a > 0 : a <= 0) ? q.d : [0, 0, 0]);
+/**
  * The shift [s, d] of the leaf on a scissor (leafRot adds it to the turn round the hinge edge): the axis of link 2 in the leaf goes where
  * the scissor holds it. Zero in a closed door.
  * @param {object} rec the record of the hinge model
@@ -249,7 +270,9 @@ function hingeShift(rec, pl, l, a, q) {
 }
 /**
  * The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame,
- * and the door point of the handle axis of the lock (`hx`, `hz`). Null for the entry door or when no model of the choice is loaded.
+ * and the door point of the handle axis of the lock (`hx`, `hz`); `subs` — the parts that do not go with the leaf as one body (the links of a
+ * scissor, the sliding parts of the lock): their moving groups and their maps to the door at any angle (view3d buildDoor3 doorMove).
+ * Null for the entry door or when no model of the choice is loaded.
  * @param {object} l the leaf (doors.js doorModel)
  * @param {object} M doorModel
  * @param {object} c the configuration
@@ -261,7 +284,16 @@ export function doorHwPlan(l, M, c, hz, hp) {
   if (hp == null) hp = c.handle.h - ((lockMill(c) || {}).sp || 0);
   const pk = doorHwPick(c);
   const ld = r => (r ? libModel(r.id) : null);
-  const plan = { hinge: null, lock: null, cyl: null, leafCuts: [], frameCuts: [], hinges: [] };
+  const plan = {
+    hinge: null,
+    lock: null,
+    cyl: null,
+    leafCuts: [],
+    frameCuts: [],
+    hinges: [],
+    subs: [],
+    gid: l.gid || ''
+  };
   const dm = (l.dlo + l.dhi) / 2;
   const hm = ld(pk.hinge);
   if (hm) {
@@ -282,8 +314,20 @@ export function doorHwPlan(l, M, c, hz, hp) {
     if (kin) {
       plan.kin = { ...kin, a: open, seat };
       const shift = hingeShift(pk.hinge, plan.hinges[0], l, open, kin);
-      plan.shiftAt = a =>
-        Math.abs(a - open) < 1e-9 ? shift : hingeShift(pk.hinge, plan.hinges[0], l, a, hingeKinOf(pk.hinge, a));
+      // the pose at another angle (a frame of the animation) is asked for several points in a row
+      let was = { a: open, kin, shift };
+      const poseAt = a => {
+        if (Math.abs(a - was.a) > 1e-9) {
+          const q = hingeKinOf(pk.hinge, a);
+          was = { a, kin: q, shift: hingeShift(pk.hinge, plan.hinges[0], l, a, q) };
+        }
+        return was;
+      };
+      plan.shiftAt = a => poseAt(a).shift;
+      // the hinges of a leaf differ by the height only: their links go by one motion
+      (pk.hinge.meta.kin.links || []).forEach((_, i) =>
+        plan.subs.push({ grp: plan.gid + 'k' + i, at: a => linkAt(pk.hinge, plan.hinges[0], poseAt(a).kin, i) })
+      );
     }
   }
   const lm_ = l.act ? ld(pk.lock) : null;
@@ -297,6 +341,18 @@ export function doorHwPlan(l, M, c, hz, hp) {
     plan.lock = { rec: pk.lock, m: lm_, pl };
     plan.leafCuts.push(...doorCutsOf(pk.lock.meta.cut, 'leaf', pl, false));
     if (M.leaves.length === 1) plan.frameCuts.push(...doorCutsOf(pk.lock.meta.cut, 'frame', pl, false));
+    const inFrame = new Set(D.frame || []);
+    (D.slide || []).forEach((q, i) => {
+      if (inFrame.has(q.part)) return;
+      const at = a => {
+        const d = slideOf(q, a);
+        return (x, y, z) => {
+          const v = pl.P([x + d[0], y + d[1], z + d[2]]);
+          return [...leafRot(l, v[0], v[1], a), v[2]];
+        };
+      };
+      plan.subs.push({ grp: plan.gid + 't' + i, part: q.part, at });
+    });
     if (hpo) {
       const q = pl.P(hpo.p);
       plan.hx = q[0];
@@ -344,16 +400,10 @@ export function doorHingesPut(plan, mb, lm, col) {
     }
     mb.hw(true);
     links.forEach((k, i) => {
-      const { c, t } = plan.kin,
-        cs = Math.cos(t[i]),
-        sn = Math.sin(t[i]);
-      const at = (x, y, z) => {
-        const u = x - K.c[0],
-          v = z - K.c[1];
-        return pl.P([c[0] + u * cs - v * sn, y, c[1] + u * sn + v * cs], false);
-      };
-      libModelPut(mb, m, k.parts, at, pl.det < 0, col);
+      if (plan.gid) mb.grp(plan.gid + 'k' + i);
+      libModelPut(mb, m, k.parts, linkAt(rec, pl, plan.kin, i), pl.det < 0, col);
     });
+    if (plan.gid) mb.grp('');
     mb.hw(false);
   }
 }
@@ -370,12 +420,15 @@ export function doorLockPut(plan, mb, lm, open) {
   const { rec, m, pl } = plan.lock,
     D = rec.meta.door,
     fr = new Set(D.frame || []);
-  const slide = new Map((D.slide || []).filter(s => (s.if === 'open' ? open > 0 : open <= 0)).map(s => [s.part, s.d]));
+  const slide = new Map((D.slide || []).map(s => [s.part, slideOf(s, open)]));
   lm.hw(true);
   mb.hw(true);
   for (const id of partIds(m, D, () => true)) {
-    const d = slide.get(id) || [0, 0, 0];
+    const d = slide.get(id) || [0, 0, 0],
+      sub = plan.gid && plan.subs.find(q => q.part === id);
+    if (sub) lm.grp(sub.grp);
     libModelPut(fr.has(id) ? mb : lm, m, [id], (x, y, z) => pl.P([x + d[0], y + d[1], z + d[2]]), pl.det < 0);
+    if (sub) lm.grp('');
   }
   if (plan.cyl) {
     const { m: cm, pl: pc } = plan.cyl;

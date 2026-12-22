@@ -139,7 +139,6 @@ import { facePath, initLayoutView, openMoldingEditor, trimWallPath } from '../bl
 import {
   K3,
   KD,
-  OA3,
   cbDefaults,
   cwCreate,
   cwGeom,
@@ -153,12 +152,6 @@ import {
   kitChecks,
   kitDefaults,
   kitLayout,
-  oa3Groups,
-  oa3IsOpen,
-  oa3One,
-  oa3Pose,
-  oa3Toggle,
-  oa3Xray,
   openCasework,
   openFurnDraw,
   openKitchen,
@@ -346,6 +339,7 @@ import {
   zoomToEnts
 } from '../blocks/view2d/index.js';
 import {
+  OA3,
   V3,
   build3,
   cull3Stat,
@@ -364,6 +358,12 @@ import {
   glSweep,
   initBuild,
   initQuality,
+  oa3Groups,
+  oa3IsOpen,
+  oa3One,
+  oa3Pose,
+  oa3Toggle,
+  oa3Xray,
   req3,
   s3Stat,
   setNV,

@@ -44,6 +44,33 @@ export {
 export { glCreate, glRatio, glRegister, glRelease, glStats, glSweep, glTouch } from './gl-pool.js';
 export { hoverFxSet } from './hover-fx.js';
 export { applyClip, isNetEnt, netShown, networkViewState, setNV, xHatch, xRenderOverlay } from './network-view.js';
+export {
+  OA3,
+  oa3Action,
+  oa3Attach,
+  oa3Btns,
+  oa3Groups,
+  oa3IsOpen,
+  oa3One,
+  oa3Pose,
+  oa3Toggle,
+  oa3Xray
+} from './open-anim-3d.js';
+export {
+  oaApply,
+  oaApplyDir,
+  oaInnerShare,
+  oaIsId,
+  oaMatrix,
+  oaReduced,
+  oaRotX,
+  oaRotZ,
+  oaShift,
+  oaState,
+  oaStep,
+  oaSubs,
+  oaTravel
+} from './open-anim.js';
 export { W3, clear3pick, clearMarks3 } from './placing.js';
 export { initQuality, tqWatch } from './quality.js';
 export {
@@ -57,7 +84,6 @@ export {
   init3D,
   is3D,
   lazyPart,
-  lodOk,
   matFor,
   meshGroup,
   req3,

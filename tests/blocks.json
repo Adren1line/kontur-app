@@ -2468,6 +2468,14 @@
     "building",
     "view3d"
   ],
+  "1770-door-open-anim.test.js": [
+    "building",
+    "view3d"
+  ],
+  "1771-door-open-browser.test.js": [
+    "building",
+    "view3d"
+  ],
   "1760-hidden-hinge-gap.test.js": [
     "building",
     "furniture"

@@ -33,7 +33,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/view3d/index.js` (80 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (29 из 109) используются только внутри блока.
+Точка входа блока — `src/blocks/view3d/index.js` (102 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (32 из 134) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -55,7 +55,7 @@
 | `key3` | `src/blocks/view3d/build.js` | building (1), view2d (1), views (1) |
 | `s3Stat` | `src/blocks/view3d/build.js` | shell (1) |
 | `setView` | `src/blocks/view3d/build.js` | shell (3), commands (1), drafting (1), electrical (1), hvac (1), mep (1), network (1), spec (1), views (1) |
-| `setXray3` | `src/blocks/view3d/build.js` | furniture (1), views (1) |
+| `setXray3` | `src/blocks/view3d/build.js` | views (1) |
 | `sweepProfile` | `src/blocks/view3d/build.js` | finishes (2) |
 | `sync3D` | `src/blocks/view3d/build.js` | shell (4), views (3), building (1), drafting (1), mep (1), plumbing (1) |
 | `sync3DBusy` | `src/blocks/view3d/build.js` | shell (1) |
@@ -91,6 +91,29 @@
 | `setNV` | `src/blocks/view3d/network-view.js` | shell (3), mep (1), views (1) |
 | `xHatch` | `src/blocks/view3d/network-view.js` | view2d (1) |
 | `xRenderOverlay` | `src/blocks/view3d/network-view.js` | view2d (1) |
+| `oaApply` | `src/blocks/view3d/open-anim.js` | furniture (1) |
+| `oaApplyDir` | `src/blocks/view3d/open-anim.js` | furniture (1) |
+| `oaInnerShare` | `src/blocks/view3d/open-anim.js` | furniture (1) |
+| `oaIsId` | `src/blocks/view3d/open-anim.js` | furniture (1) |
+| `oaMatrix` | `src/blocks/view3d/open-anim.js` | furniture (1) |
+| `oaReduced` | `src/blocks/view3d/open-anim.js` | furniture (1) |
+| `oaRotX` | `src/blocks/view3d/open-anim.js` | furniture (1) |
+| `oaRotZ` | `src/blocks/view3d/open-anim.js` | furniture (3) |
+| `oaShift` | `src/blocks/view3d/open-anim.js` | furniture (3) |
+| `oaState` | `src/blocks/view3d/open-anim.js` | furniture (1) |
+| `oaStep` | `src/blocks/view3d/open-anim.js` | furniture (3) |
+| `oaSubs` | `src/blocks/view3d/open-anim.js` | furniture (1) |
+| `oaTravel` | `src/blocks/view3d/open-anim.js` | furniture (3) |
+| `OA3` | `src/blocks/view3d/open-anim-3d.js` | shell (1) |
+| `oa3Action` | `src/blocks/view3d/open-anim-3d.js` | furniture (3), building (1) |
+| `oa3Attach` | `src/blocks/view3d/open-anim-3d.js` | furniture (3) |
+| `oa3Btns` | `src/blocks/view3d/open-anim-3d.js` | furniture (3), building (1) |
+| `oa3Groups` | `src/blocks/view3d/open-anim-3d.js` | shell (1) |
+| `oa3IsOpen` | `src/blocks/view3d/open-anim-3d.js` | shell (1) |
+| `oa3One` | `src/blocks/view3d/open-anim-3d.js` | shell (1) |
+| `oa3Pose` | `src/blocks/view3d/open-anim-3d.js` | shell (1) |
+| `oa3Toggle` | `src/blocks/view3d/open-anim-3d.js` | shell (1) |
+| `oa3Xray` | `src/blocks/view3d/open-anim-3d.js` | shell (1) |
 | `clear3pick` | `src/blocks/view3d/placing.js` | commands (1) |
 | `clearMarks3` | `src/blocks/view3d/placing.js` | commands (1) |
 | `W3` | `src/blocks/view3d/placing.js` | building (1), commands (1), electrical (1), finishes (1) |
@@ -105,14 +128,13 @@
 | `init3D` | `src/blocks/view3d/scene.js` | views (4) |
 | `is3D` | `src/blocks/view3d/scene.js` | shell (2), io (1) |
 | `lazyPart` | `src/blocks/view3d/scene.js` | electrical (1) |
-| `lodOk` | `src/blocks/view3d/scene.js` | furniture (1) |
 | `matFor` | `src/blocks/view3d/scene.js` | building (2) |
-| `meshGroup` | `src/blocks/view3d/scene.js` | building (16), electrical (8), furniture (6), hvac (6), finishes (5), network (2), plumbing (2), shell (2), assembly (1), commands (1), heating (1), mep (1), routing (1), views (1) |
-| `req3` | `src/blocks/view3d/scene.js` | mep (4), shell (3), views (3), commands (1), furniture (1) |
+| `meshGroup` | `src/blocks/view3d/scene.js` | building (16), electrical (8), hvac (6), finishes (5), furniture (5), network (2), plumbing (2), shell (2), assembly (1), commands (1), heating (1), mep (1), routing (1), views (1) |
+| `req3` | `src/blocks/view3d/scene.js` | mep (4), shell (3), views (3), commands (1) |
 | `sceneState` | `src/blocks/view3d/scene.js` | shell (6), views (2), commands (1), drafting (1), electrical (1), hvac (1), mep (1), network (1), view2d (1) |
 | `setCamView` | `src/blocks/view3d/scene.js` | views (1) |
 | `smoothNormals` | `src/blocks/view3d/scene.js` | furniture (1), plumbing (1) |
-| `V3` | `src/blocks/view3d/scene.js` | mep (6), shell (6), views (6), building (3), commands (2), drafting (1), furniture (1) |
+| `V3` | `src/blocks/view3d/scene.js` | mep (6), shell (6), views (6), building (3), commands (2), drafting (1) |
 | `vertGroups` | `src/blocks/view3d/scene.js` | view2d (1) |
 | `capFillRule` | `src/blocks/view3d/section-caps.js` | views (2) |
 | `cull3Stat` | `src/blocks/view3d/section-caps.js` | shell (1) |
@@ -126,7 +148,7 @@
 |---|---|---|---|
 | geometry | 0 | 7 / 19 | ок |
 | kernel | 0 | 8 / 15 | ок |
-| model | 1 | 9 / 48 | ок |
+| model | 1 | 10 / 50 | ок |
 | catalog | 2 | 2 / 4 | мимо depends |
 | checks | 2 | 1 / 3 | мимо depends |
 | commands | 2 | 4 / 15 | мимо depends |
@@ -162,21 +184,23 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/view3d/batch.js` | 405 | Static merge of small meshes for the main 3D view (lod2): many small objects of the same material in one area are drawn as ONE mesh, so that a villa costs hund… |
-| `src/blocks/view3d/build.js` | 1419 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
+| `src/blocks/view3d/batch.js` | 411 | Static merge of small meshes for the main 3D view (lod2): many small objects of the same material in one area are drawn as ONE mesh, so that a villa costs hund… |
+| `src/blocks/view3d/build.js` | 1456 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
 | `src/blocks/view3d/cutaway.js` | 385 | 3D cutaway (walls between camera and view centre drop to a low stub; columns and beams across the cut are clipped and capped, a beam wholly above the cut is hi… |
 | `src/blocks/view3d/flow-fx.js` | 1028 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
 | `src/blocks/view3d/gl-pool.js` | 195 | Registry of the WebGL renderers of the page |
 | `src/blocks/view3d/hover-fx.js` | 69 | Подсветка объекта «под прицелом» (перекрестие AR): материал объекта заменяется светящимся, поверх контура рисуются рёбра без проверки глубины |
-| `src/blocks/view3d/index.js` | 69 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
+| `src/blocks/view3d/index.js` | 95 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
 | `src/blocks/view3d/network-view.js` | 172 | Network view: highlight engineering networks, x-ray other elements, clipping |
+| `src/blocks/view3d/open-anim-3d.js` | 303 | The opening animation in the main 3D view (three.js) of the furniture and of the doors: the meshes of the moving groups (userData.grp) get a matrix per frame (… |
+| `src/blocks/view3d/open-anim.js` | 255 | Opening animation of the fronts of case furniture and kitchens (show only: nothing is written into the document) |
 | `src/blocks/view3d/placing.js` | 365 | Drawing and placing in 3D: points from surfaces or the work plane |
 | `src/blocks/view3d/quality.js` | 68 | 3D surface quality: automatic by camera distance or fixed |
-| `src/blocks/view3d/scene.js` | 1083 | three.js scene, materials, mesh groups, 3D view state |
+| `src/blocks/view3d/scene.js` | 1084 | three.js scene, materials, mesh groups, 3D view state |
 | `src/blocks/view3d/section-caps.js` | 674 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
 | `src/blocks/view3d/surface.js` | 283 | Materials of the surfaces with a texture: procedural pictures drawn on a canvas (no files, cached by key, light), the finish (matt / semi-matt / gloss — roughn… |
 
-Итого: 13 модулей, 6215 строк.
+Итого: 15 модулей, 6843 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -187,6 +211,7 @@
 - Подрезка 3D (clippingPlanes у рендерера) всегда рисуется через renderScene / renderCapped (section-caps.js): места разреза закрыты заглушками (stencil: обратные грани +1, лицевые −1, плоскость рисуется где счётчик ≠ 0; нужен `stencil: true`). Заглушка считает только замкнутые тела элемента (capSolidInfo), поэтому генератор 3D элемента строит объём с толщиной, а не одиночный полигон. Правило заливки — capFillRule(вид, настройка): обычный 3D — чёрная, инженерные виды — по материалам слоёв.
 - Тела конструкций замкнуты и без открытых рёбер (колонны всех материалов и стальных профилей, ригели, лестницы, тела `solid`, перекрытия): заглушка считает каждый замкнутый меш по его обходу (наружный или вывернутый), открытые меши — только вместе. Контур-профиль для `prismPoly` любой намотки. Тест: 185-cut-columns-beams.
 - Срез стен по высоте (cutaway.js, `renderCut`): стены закрываются послойными заглушками (`cutCaps`), остальные подрезанные элементы (колонны, ригели) — теми же stencil-заглушками `renderScene` (цвет материала; крышку получают типы с хуком `XT.<тип>.cutSpan` — колонна, ригель; стены и прочее пропускаются через `skip`). Ригель целиком выше среза скрыт (в зоне среза и всегда, пока камера над ним), ригель через плоскость среза подрезан, как колонна; потолок и перекрытие над этажом скрыты, пока камера выше них.
+- Анимация открывания (open-anim-3d.js: мебель, двери) — состояние показа: в документ, отмену и ключ кэша 3D не пишется; во время движения сцена не перестраивается, меняются только матрицы групп. Изделие с `mb.grpRuns` (дверь) в построенном положении остаётся целыми мешами (те же вызовы отрисовки, слияние batch, LOD), на части по `userData.runs` делится только на время движения и пока открыто. Кадр двери равен двери, построенной под тем же углом (тест 1770).
 - Качество поверхности автоматическое по расстоянию или фиксированное (view3d/quality.js).
 - В проекте сосуществуют два 3D-подхода: three.js для основной сцены и собственный WebGL для редакторов коллектора и кухни (ARCHITECTURE, раздел 9). Блок относится к первому.
 - Эффект пути живёт в группе `V3.root` с пометкой `userData.fx` (и рёбра подсветки hover-fx): выбор лучом такие объекты пропускает. Приглушение остальных — через `applySel3D` (хуки `uiHooks.flowFxDims`, `uiHooks.flowFxSync`), путь берётся из `uiHooks.flowPathOf` (routing); свой цикл кадров эффект гасит, если свечение двигает AR (`flowFxState.external`).
@@ -194,6 +219,7 @@
 ## Типовые задачи → куда смотреть
 
 - сборка 3D-объекта элемента, синхронизация со сценой → src/blocks/view3d/build.js
+- плавное открывание фасадов, ящиков и дверей → src/blocks/view3d/open-anim-3d.js (общая 3D: состояние, кадры, щелчок, кнопки `oa3Btns` / `oa3Action`), src/blocks/view3d/open-anim.js (закон времени, матрицы, движения — и для окон мебели); движение створки двери — `doorMove` в build.js
 - экранное скрытие и приглушение объектов в 3D без перестройки (visible и призрачный материал) → applySel3D в src/blocks/view3d/build.js; hide3Pause / hide3Resume — на время 3D-видов листов; камера на выделенное → camTo('sel')
 - разрез и стены, опускаемые к камере → src/blocks/view3d/cutaway.js
 - заглушки сечений при подрезке 3D, правило заливки (чёрная / по материалам) → src/blocks/view3d/section-caps.js (renderScene, capFillRule, capsPlan)

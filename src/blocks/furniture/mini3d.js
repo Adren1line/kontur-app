@@ -18,8 +18,17 @@ import { bus } from '../../core/bus.js';
 import { S } from '../../core/document.js';
 import { add, clamp, mul } from '../../core/geom.js';
 import { mf3GL, mf3Normals } from '../plumbing/index.js';
-import { featureEdges, smoothNormals } from '../view3d/index.js';
-import { oaApply, oaApplyDir, oaIsId, oaMatrix, oaReduced, oaState, oaSubs } from './open-anim.js';
+import {
+  featureEdges,
+  oaApply,
+  oaApplyDir,
+  oaIsId,
+  oaMatrix,
+  oaReduced,
+  oaState,
+  oaSubs,
+  smoothNormals
+} from '../view3d/index.js';
 
 /** Opacity of the translucent shell (carcass, fronts, shelves) in the x-ray view. */
 const XR_OP = 0.15;

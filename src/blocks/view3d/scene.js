@@ -617,6 +617,7 @@ export function meshGroup(meshes, opts = {}) {
       g.userData.hasHw = true;
     }
     if (m.grp) mesh.userData.grp = m.grp;
+    if (m.runs) mesh.userData.runs = m.runs;
     if (m.lod) {
       mesh.userData.lod = m.lod;
       if (m.lodC) {

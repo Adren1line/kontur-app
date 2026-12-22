@@ -13,7 +13,7 @@ import { closedSegs } from '../../../core/entity-geometry.js';
 import { dot, fmt, inPoly, mid, plural, sub } from '../../../core/geom.js';
 import { XT } from '../../../core/xt.js';
 import { drawOpening } from '../../view2d/index.js';
-import { buildDoor3, buildWin3 } from '../../view3d/index.js';
+import { buildDoor3, buildWin3, oa3Action } from '../../view3d/index.js';
 import { getProf } from '../walls/profiles.js';
 import { isFramedType, typeOf } from '../walls/wall-types.js';
 import { RFK, byId, opInfo } from '../walls/walls.js';
@@ -135,6 +135,10 @@ XT.door = {
   panel: e => {
     if (!e.cfg) e.cfg = defDoorCfg();
     return doorPanel(e);
+  },
+  /** The buttons «Открыть / Закрыть» and «Рентген» of the panel (view3d open-anim-3d: only a show, the document is not changed). */
+  action: (e, a) => {
+    oa3Action(e, a);
   },
   fields: e => {
     const F = [

@@ -355,7 +355,7 @@
 | spec | 2 | 2 / 4 | ок |
 | uikit | 2 | 27 / 77 | ок |
 | view2d | 2 | 24 / 67 | ок |
-| view3d | 2 | 20 / 35 | ок |
+| view3d | 2 | 21 / 37 | ок |
 | drafting | 3a | 3 / 4 | мимо depends |
 | electrical | 3b | 3 / 6 | мимо depends, выше слоем |
 | finishes | 3b | 6 / 24 | мимо depends, выше слоем |
@@ -393,16 +393,16 @@
 | `src/blocks/building/doc-api.js` | 35 | Writes into the keys of the document S that the block `building` owns (S.wtypes, S.curWt, S.ceil, S.x.screed, S.x.wbtn), as functions: other blocks call these… |
 | `src/blocks/building/openings/curtain-walls.js` | 878 | Aluminium glazing (витражи): stick curtain walls (стоечно-ригельные: стойки, ригели, прижимная планка, декоративная крышка) and frame systems (рамные витражи,… |
 | `src/blocks/building/openings/door-drawings.js` | 2886 | Drawing set (A3) of a door, like the one of case furniture: general view with the plan section, the leaf with its filling and every milling on its edges, the f… |
-| `src/blocks/building/openings/door-hw.js` | 724 | Shaped parts of an interior door in 3D: the leaf by its style (flat, panelled, ribbed, grooved, glazed with beads and a glazing grid, aluminium edges), hinges,… |
-| `src/blocks/building/openings/door-models.js` | 386 | Manufacturer models of the hardware of an interior door (hinges, mortise locks, euro cylinders with a thumb-turn) placed by their data: which models serve the… |
+| `src/blocks/building/openings/door-hw.js` | 750 | Shaped parts of an interior door in 3D: the leaf by its style (flat, panelled, ribbed, grooved, glazed with beads and a glazing grid, aluminium edges), hinges,… |
+| `src/blocks/building/openings/door-models.js` | 439 | Manufacturer models of the hardware of an interior door (hinges, mortise locks, euro cylinders with a thumb-turn) placed by their data: which models serve the… |
 | `src/blocks/building/openings/doors.js` | 542 | Door configurator model (leaves, frames, hardware), entry doors |
 | `src/blocks/building/openings/glass-3d.js` | 581 | The 3D model of glass constructions (shower screens, glass partitions): glass with a polished edge, hinges (wall–glass, glass–glass at any angle, butt hinges o… |
 | `src/blocks/building/openings/glass-hw.js` | 681 | Glass for bathrooms (shower screens and doors) and interior glass partitions: the catalogue (glass, systems, profiles, hinges, clamps, bars, seals, thresholds,… |
 | `src/blocks/building/openings/glass-view.js` | 278 | «Чертёж стекла» — the order drawing of a glass construction: the plan of the run, every panel with its size, the holes and cut-outs with their distances from t… |
 | `src/blocks/building/openings/glass.js` | 495 | Glass constructions as one element type `glass`: shower screens and doors (use 'shower') and interior glass partitions (use 'part'), each as a frameless system… |
-| `src/blocks/building/openings/opening-panels.js` | 584 | Properties panels of doors and windows (XT.door / XT.window panel and bind) |
+| `src/blocks/building/openings/opening-panels.js` | 585 | Properties panels of doors and windows (XT.door / XT.window panel and bind) |
 | `src/blocks/building/openings/opening-place.js` | 124 | Placing a door, a window or an opening on a wall: the wall under a point, a free place beside the neighbours, and the re-hosting of an opening that is moved or… |
-| `src/blocks/building/openings/opening-xt.js` | 237 | XT.door and XT.window — the element types «door» and «window» in the registry of element types |
+| `src/blocks/building/openings/opening-xt.js` | 241 | XT.door and XT.window — the element types «door» and «window» in the registry of element types |
 | `src/blocks/building/openings/openings.js` | 717 | Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round… |
 | `src/blocks/building/openings/window-parts.js` | 376 | Shaped parts of a PVC window, in the local frame of the window model (s — along the wall, d — across it, + into the room, z — up; see buildWin3 in view3d/build… |
 | `src/blocks/building/openings/windows.js` | 251 | Window configurator model |
@@ -446,7 +446,7 @@
 | `src/blocks/building/walls/walls.js` | 2137 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 57 модулей, 31623 строк.
+Итого: 57 модулей, 31707 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -469,6 +469,7 @@
 - связь стояков соседних этажей (общий механизм для вентиляции и канализации: записи `S.x.rl`, поставщики стояков `rlinkProvider`, планировщик пути перехода `rlinkPlan`, проходка `rlinkPierce`, метки на плане, `lvPush`/`lvErase` для элементов любого этажа) → src/blocks/building/slabs/level-links; системная часть (вентиляция) — src/blocks/hvac/vent-links
 - состав стены, слои, стыки, отверстия → src/blocks/building/walls/walls.js, src/blocks/building/walls/wall-types.js, src/blocks/building/build-catalog.js
 - дверь и окно: модель, фурнитура, чертежи → src/blocks/building/openings/doors.js, src/blocks/building/openings/door-hw.js, src/blocks/building/openings/door-drawings.js, src/blocks/building/openings/windows.js, src/blocks/building/openings/window-parts.js
+- плавное открывание двери в 3D: части со своим законом движения (звенья скрытой петли, язычок, рычаги доводчика) → `plan.subs` в src/blocks/building/openings/door-models.js, `closerSet` в door-hw.js; створка — `doorMove` в view3d/build.js; кнопки — `XT.door.action`
 - конструктор пола (участки зоны пола, стыки, профили, швы, окно, команда ПОЛКОНСТР) → src/blocks/building/slabs/floor-parts.js (геометрия), src/blocks/building/slabs/floor-parts-ui.js (стыки, 3D, спецификация, проверки, окно), хуки `XT.floorz` в floors.js
 - полы и потолки, контуры помещений → src/blocks/building/slabs/floors.js, src/blocks/building/slabs/ceilings.js, src/blocks/building/walls/zone-tools.js
 - что вырезает потолок (колонна, шахта, ниша карниза), каркас у выреза → src/blocks/building/slabs/plan-cutters.js, src/blocks/building/slabs/ceilings.js (`ceilFrameEdges`, `ceilLayout`)

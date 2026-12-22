@@ -1,5 +1,5 @@
 /**
- * blocks/furniture/open-anim
+ * blocks/view3d/open-anim
  *
  * Opening animation of the fronts of case furniture and kitchens (show only: nothing is written into the document).
  * A product is built once in the closed state with its moving parts tagged by a group (mesh.grp = the id of a front);
@@ -11,7 +11,9 @@
  *   - the state of a group (progress 0…1 towards its target) and the full travel of a drawer.
  * A move is { gid, kind, name, base, local(u) → (x, y, z) → [x, y, z], links? }, `base` takes the frame of the front (the run of
  * the product) to the world, `local` is the motion in that frame for the eased progress u; `links` = { grp, step(u), build(u) → meshes }
- * for the links of a hinge (they change shape with the angle: rebuilt when step(u) changes, a few degrees).
+ * for the links of a hinge (they change shape with the angle: rebuilt when step(u) changes, a few degrees). `ref` — the progress the
+ * static model is built at (0 by default; a door built open — 1): the pose of `ref` is the identity. `ms` — the duration of the full way
+ * when it is not OA_MS.
  */
 /** Duration of a full opening or closing, ms. */
 const OA_MS = 700;
@@ -150,14 +152,15 @@ export const oaShift =
   (x, y, z) => [x + dx, y + dy, z + dz];
 
 /**
- * The world motion matrix of a move for the eased progress u: base · local(u) · local(0)⁻¹ · base⁻¹ (the closed pose is the
- * identity, whatever local(0) is). Returns the identity matrix at u = 0.
+ * The world motion matrix of a move for the eased progress u: base · local(u) · local(ref)⁻¹ · base⁻¹ (the pose the model is built at —
+ * `mv.ref`, the closed one by default — is the identity, whatever local(ref) is).
  */
 export function oaMatrix(mv, u) {
+  if (u === (mv.ref || 0)) return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
   if (!mv._B) {
     mv._B = oaProbe(mv.base);
     mv._Bi = oaInv(mv._B);
-    const L0 = oaProbe(mv.local(0));
+    const L0 = oaProbe(mv.local(mv.ref || 0));
     mv._L0i = oaInv(L0);
   }
   if (!mv._Bi || !mv._L0i) return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
@@ -173,7 +176,8 @@ export function oaMatrix(mv, u) {
 export function oaSubs(moves) {
   const r = [];
   for (const m of moves)
-    for (const s of m.sub || []) r.push({ owner: m.gid, grp: s.grp, mv: { gid: s.grp, base: m.base, local: s.local } });
+    for (const s of m.sub || [])
+      r.push({ owner: m.gid, grp: s.grp, mv: { gid: s.grp, base: m.base, local: s.local, ref: m.ref } });
   return r;
 }
 
@@ -184,7 +188,7 @@ export function oaSubs(moves) {
 export function oaState() {
   const G = new Map();
   const rec = gid => {
-    if (!G.has(gid)) G.set(gid, { from: 0, to: 0, t0: 0, dur: 1 });
+    if (!G.has(gid)) G.set(gid, { from: 0, to: 0, t0: 0, dur: 1, ms: OA_MS });
     return G.get(gid);
   };
   const S = {
@@ -206,7 +210,11 @@ export function oaState() {
       g.from = cur;
       g.to = to;
       g.t0 = now;
-      g.dur = Math.max(OA_MIN, OA_MS * Math.abs(to - cur));
+      g.dur = Math.max(OA_MIN, g.ms * Math.abs(to - cur));
+    },
+    /** The duration of the full way of gid, ms (a move with its own `ms`). */
+    setMs(gid, ms) {
+      rec(gid).ms = ms || OA_MS;
     },
     setAll(gids, to, now) {
       for (const gid of gids) S.set(gid, to, now);

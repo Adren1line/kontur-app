@@ -7,6 +7,7 @@ import { uiHooks } from '../../../core/document.js';
 import { fmt } from '../../../core/geom.js';
 import { changed, pushUndo } from '../../../core/history.js';
 import { cB, cC, cGrp, cN, cR, cS, esc, log, openGroups } from '../../uikit/index.js';
+import { oa3Btns } from '../../view3d/index.js';
 import { profOpts } from '../walls/profiles.js';
 import { aluDefaults, aluPanel } from './curtain-walls.js';
 import { SEAL_T, THR_T, sealCalc } from './door-drawings.js';
@@ -54,7 +55,7 @@ export function doorPanel(e) {
   if (!M) return '';
   const ls = leafSize(e);
   const H = c.mode === 'hidden';
-  let h = `<div class="mode2 m3" role="group" aria-label="Тип двери"><button data-dmode="normal" class="${c.mode === 'normal' ? 'on' : ''}">Обычная</button><button data-dmode="hidden" class="${H ? 'on' : ''}">Скрытая</button><button data-dmode="entry" class="${c.mode === 'entry' ? 'on' : ''}">Входная</button></div>`;
+  let h = `<div class="mode2 m3" role="group" aria-label="Тип двери"><button data-dmode="normal" class="${c.mode === 'normal' ? 'on' : ''}">Обычная</button><button data-dmode="hidden" class="${H ? 'on' : ''}">Скрытая</button><button data-dmode="entry" class="${c.mode === 'entry' ? 'on' : ''}">Входная</button></div><div class="btnrow">${oa3Btns('door')}</div>`;
   h += cGrp(
     'Общее',
     '',

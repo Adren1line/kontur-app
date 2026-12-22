@@ -115,7 +115,7 @@ export function openCasework(id) {
       const e = cwE();
       if (m === 'dw') return openFurnDraw('casework', CWD.id);
       if (m === 'open' || m === 'xray') {
-        // the opening and the x-ray are only a show: nothing is written into the document (blocks/furniture/open-anim)
+        // the opening and the x-ray are only a show: nothing is written into the document (blocks/view3d/open-anim)
         if (CW3.mode !== '3d') CW3.mode = '3d';
         renderCasework();
         if (m === 'open') CW3.toggleAll();

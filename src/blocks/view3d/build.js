@@ -66,6 +66,7 @@ import { bindCats, catsUI, sceneVis, vwExtra } from '../views/index.js';
 import { batchBegin } from './batch.js';
 import { CUTH, CUTM, TOPK, applyCut, cutAbove, cutCfg, cutLabels, renderCut, topCfg, topLabels } from './cutaway.js';
 import { applyClip, ghostMat, isNetEnt, netShown } from './network-view.js';
+import { oa3Attach, oaHitGrp } from './open-anim-3d.js';
 import { W3 } from './placing.js';
 import { tqCycle } from './quality.js';
 import {
@@ -203,7 +204,7 @@ export function hit3(e, anyMesh) {
     while (o && o.userData.id === undefined) o = o.parent;
     if (o && o.visible) {
       const e = byId(o.userData.id);
-      if (e && pickable(e)) return { e, point: h.point, grp: h.object.userData.grp };
+      if (e && pickable(e)) return { e, point: h.point, grp: oaHitGrp(h) };
     }
   }
   return null;
@@ -233,7 +234,7 @@ export function pick3(ev) {
     uiHooks.frontTap &&
     uiHooks.frontTap(h.e, h.grp)
   ) {
-    // a tap on a front of the selected furniture opens / closes it (blocks/furniture/open-anim-3d), the selection stays
+    // a tap on a front of the selected furniture or on the leaf of the selected door opens / closes it (open-anim-3d), the selection stays
     return;
   } else if (ev.shiftKey) {
     S.sel.has(h.e.id) ? selDel(h.e.id) : selAdd(h.e.id);
@@ -482,6 +483,9 @@ export function buildDoor3(e) {
     return [p.x, p.y, z + z0];
   };
   const mb = MB(P3);
+  // the moving groups of the leaves (open-anim-3d) do not split the meshes: a closed door is drawn as before
+  mb.grpRuns(true);
+  const moves = [];
   const U = [P(0, 0), P(0, M.H), P(M.W, M.H), P(M.W, 0)];
   const sw = (pts, col, dfn) => sweepProfile(mb, pts, col, U, dfn);
   // hinges positions
@@ -493,6 +497,7 @@ export function buildDoor3(e) {
     hz.push(n === 3 && c.hinges.count === 3 && i === 1 ? zt - 500 : zt - ((zt - zb_) * i) / (n - 1));
   if (n === 3) hz.sort((a, b) => b - a);
   // the hardware models of the leaves and their mortises in the leaf and the frame (door-models.js)
+  M.leaves.forEach((l, i) => (l.gid = 'd' + i));
   for (const l of M.leaves) l.hw = XT.door && XT.door.hwPlan ? XT.door.hwPlan(l, M, c, hz) : null;
   mb.tag('Коробка');
   mb.cuts(M.leaves.flatMap(l => (l.hw ? l.hw.frameCuts : [])));
@@ -526,9 +531,11 @@ export function buildDoor3(e) {
       if (c.handle.type !== 'none' || c.lock.type !== 'none') handleSet(lm, mb, l, M, c);
       stopSet(mb, l, M, c, c.stop.type === 'floor' ? stopPos(M, l) : null);
     }
-    closerSet(mb, lm, l, M, c, open);
+    const arms = closerSet(mb, lm, l, M, c, open);
     doorInner3(mb, lm, l, M, c);
+    moves.push(doorMove(l, P3, open, [...((l.hw && l.hw.subs) || []), ...(arms || [])]));
     lm.meshes().forEach(m => {
+      mb.grp(m.grp || l.gid);
       mb.tag(m.tag);
       mb.lod(m.lod);
       mb.hw(!!m.hw);
@@ -536,6 +543,7 @@ export function buildDoor3(e) {
       mb.smooth(!!m.smooth);
       mb.raw(m.color, m.op, m.pos);
     });
+    mb.grp('');
     mb.hw(false);
     mb.det(false);
     mb.lod('');
@@ -544,7 +552,36 @@ export function buildDoor3(e) {
   }
   if (c.mode === 'entry') entryFrame(mb, M, c);
   doorSeal3(mb, M, c);
-  return meshGroup(mb.meshes(), { edges: true });
+  return oa3Attach(e, meshGroup(mb.meshes(), { edges: true }), moves, open, { shell: false });
+}
+/** Angle of a door opened by the animation when its field «Открыть в 3D, °» is 0, °. */
+const DOOR_OPEN = 90;
+/** Time of the door for 90°, ms (a front of furniture — 700, open-anim.js). */
+const DOOR_MS = 1000;
+/**
+ * The motion of a leaf for the opening animation (open-anim.js): the leaf with everything on it (group l.gid) goes by leafRot, the same
+ * function that builds the door at a given angle; the parts with a motion of their own (`subs`: the links of a concealed hinge, a magnetic
+ * tongue, the arm of a closer) — by the functions that draw them. A door built open (the field «Открыть в 3D, °») has its static pose at
+ * the progress 1 (`ref`), a closed one — at 0.
+ * @param {object} l the leaf (doors.js doorModel)
+ * @param {Function} P3 (s, d, z) of the door → the point of the level
+ * @param {number} open the angle the door is built at, °
+ * @param {Array<{grp:string, at:function(number):Function}>} subs `at(a)` — the affine frame → door map of the part at the angle a
+ * @returns {object} the move
+ */
+function doorMove(l, P3, open, subs) {
+  const full = open || DOOR_OPEN,
+    ang = u => full * u;
+  return {
+    gid: l.gid,
+    kind: 'leaf',
+    name: 'Полотно',
+    base: P3,
+    ref: open ? 1 : 0,
+    ms: (DOOR_MS * full) / 90,
+    local: u => (s, d, z) => [...leafRot(l, s, d, ang(u)), z],
+    sub: subs.map(q => ({ grp: q.grp, local: u => q.at(ang(u)) }))
+  };
 }
 export function buildWin3(e) {
   if (e.cfg && e.cfg.kind === 'alu') return buildAlu3(e);

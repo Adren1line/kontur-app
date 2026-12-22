@@ -24,7 +24,17 @@ import { spanTop } from '../building/slabs/z-limit.js';
 import { defineTools } from '../commands/index.js';
 import { cR, esc, escNum, log, xGroups } from '../uikit/index.js';
 import { captionBox, pathPoly, w2s } from '../view2d/index.js';
-import { meshGroup } from '../view3d/index.js';
+import {
+  meshGroup,
+  oa3Action,
+  oa3Attach,
+  oa3Btns,
+  oaInnerShare,
+  oaRotZ,
+  oaShift,
+  oaStep,
+  oaTravel
+} from '../view3d/index.js';
 import {
   AV_MDF_KG,
   avArms,
@@ -88,8 +98,6 @@ import {
   hwTipPos
 } from './hw-models.js';
 import { kitNormal } from './kitchen.js';
-import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
-import { oaInnerShare, oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
 import { partCol, partsToCut } from './parts-editor.js';
 import { sfFix, sfPut, sfRows, sfThickNote } from './shelf-ecc.js';
 
@@ -1964,7 +1972,7 @@ function cwHandleMesh(mb, c, f, y0, kind, spots = []) {
 /** Meshes of the whole product in world coordinates. */
 /**
  * Meshes of the product. With `o.anim` the product is built closed with its moving parts in groups (mesh.grp = 'f' + the index of the
- * front in G.fronts; the links of a hinge are 'f…L') and `o.moves` gets the motions of the groups (blocks/furniture/open-anim);
+ * front in G.fronts; the links of a hinge are 'f…L') and `o.moves` gets the motions of the groups (blocks/view3d/open-anim);
  * `o.initOpen` tells whether the document shows the doors open (cfg.showOpen). Without it the old static picture (cfg.showOpen).
  * @param {object} e casework element
  * @param {{anim?:boolean, moves?:object[], initOpen?:boolean}} [o]

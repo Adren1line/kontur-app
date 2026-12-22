@@ -32,5 +32,4 @@ export {
   openKitchen,
   renderKitchen
 } from './kitchen.js';
-export { OA3, oa3Groups, oa3IsOpen, oa3One, oa3Pose, oa3Toggle, oa3Xray } from './open-anim-3d.js';
 export { hiddenDoorFor, openSheetEditor, sheetPreset } from './sheet-furniture.js';

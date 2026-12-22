@@ -12,7 +12,7 @@
 | 10 | (встроена) | src/blocks/view2d/render.js:2568 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:525 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
-| 40 | (встроена) | src/blocks/view3d/build.js:1419 | view3d |
+| 40 | (встроена) | src/blocks/view3d/build.js:1456 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
 | 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:449) | src/blocks/mep/mepm-mode.js:455 | mep |
 | 95 | again | src/blocks/mep/mepsim-ui.js:454 | mep |
@@ -96,7 +96,7 @@
 | `uiHooks.flowFxSync` | flowFxSync (src/blocks/view3d/flow-fx.js:669) | src/blocks/view3d/flow-fx.js:1028 | view3d | routing 1, view3d 1 |
 | `uiHooks.flowInfoOf` | flowInfoOf (src/blocks/routing/flow-path.js:204) | src/blocks/routing/flow-path.js:221 | routing | view3d 1, views 1 |
 | `uiHooks.flowPathOf` | flowPathOf (src/blocks/routing/flow-path.js:163) | src/blocks/routing/flow-path.js:180 | routing | view3d 1, views 1 |
-| `uiHooks.frontTap` | (встроена) | src/blocks/furniture/open-anim-3d.js:173 | furniture | view3d 1 |
+| `uiHooks.frontTap` | (встроена) | src/blocks/view3d/open-anim-3d.js:277 | view3d | view3d 1 |
 | `uiHooks.helpAfter` | hlpRefresh (src/ui/help-ui.js:416) | src/ui/help-ui.js:879 | shell | — |
 | `uiHooks.helpBadge` | (встроена) | src/ui/help-ui.js:801 | shell | spec 1 |
 | `uiHooks.helpBind` | (встроена) | src/ui/help-ui.js:771 | shell | shell 1 |
@@ -190,7 +190,7 @@
 | 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:416 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/tece-modules.js:224 | plumbing |
 | 57 | (встроена) | src/blocks/plumbing/asm-sewer.js:283 | plumbing |
-| 60 | (встроена) | src/blocks/furniture/cabinets.js:1054 | furniture |
+| 60 | (встроена) | src/blocks/furniture/cabinets.js:1052 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:540 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:31 | model |
@@ -205,7 +205,7 @@
 
 | Событие | Излучают | Слушают |
 |---|---|---|
-| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/building/slabs/levels.js:257; src/blocks/electrical/panel.js:1285; src/blocks/furniture/mini3d.js:540; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
+| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/building/slabs/levels.js:257; src/blocks/electrical/panel.js:1285; src/blocks/furniture/mini3d.js:549; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
 | `mep:mode` | src/blocks/mep/mepm-mode.js:155; src/blocks/mep/mepm-mode.js:188 | src/blocks/mep/mepm-mode.js:497; src/blocks/mep/mepsim-ui.js:433 |
 | `mep:open` | src/blocks/assembly/asm-type.js:835 | src/blocks/mep/mepm-mode.js:457 |
 | `model:ents-changed` | src/core/history.js:441 | — |
@@ -335,7 +335,7 @@
 | `build3` | 50 | да | 3D model (usually MB → meshGroup) |
 | `onSet` | 36 | да | called after a form field changed (derived values, normalisation); `old` — the value of the field before the change |
 | `fields` | 35 | да | simple fields for the generic properties table |
-| `action` | 25 | да | buttons with data-xa="action" in the panel |
+| `action` | 26 | да | buttons with data-xa="action" in the panel |
 | `labelBox` | 17 | да | the screen box(es) of the caption the element draws on the plan (px; the same text, font and point as the draw, via view2d captionBox); nul… |
 | `net` | 15 | да | engineering network for the network view ('el', 'water', …) |
 | `specThumb` | 15 | да | miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of th… |
