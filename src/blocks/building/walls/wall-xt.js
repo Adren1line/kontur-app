@@ -22,7 +22,7 @@ import { isArched, opOutline } from '../openings/opening-outline.js';
 import { openingFills, prismXZ } from '../openings/openings.js';
 import { wallCapSig, wallCapSplit, wallSetH } from '../slabs/wall-cap.js';
 import { stairClampXF, stairSig, stairSplit } from '../stairs/stairs.js';
-import { studFitText, wallBodySig } from './frame-bodies.js';
+import { studFitRow, wallBodySig } from './frame-bodies.js';
 import { layoutShiftSet } from './frame-shift.js';
 import { STOCK_MAX, profMass } from './profile-stock.js';
 import { arcOf, arcPrism, arcPt, sagittaThrough } from './wall-arc.js';
@@ -357,12 +357,11 @@ XT.wall = {
           tip: 'Рядовые стойки и листы сдвинуты вместе вдоль стены (от начала к концу — плюс). 0 — раскладка от начала стены.'
         });
     }
-    const fit = isFramedType(ty) ? studFitText(e) : '';
+    const fit = isFramedType(ty) ? studFitRow(e) : null;
     if (fit)
       F.push({
-        l: 'Стойки подвинуты под трубы',
-        ro: fit,
-        tip: 'Программа сдвигает рядовые стойки от труб и добавляет стойку, если шаг стал больше проектного. Уберёте трубу — стойки вернутся на место.'
+        ...fit,
+        tip: 'Программа сдвигает рядовые стойки от труб, подрозетников и трасс и добавляет стойку, если шаг стал больше проектного. Уберёте их — стойки вернутся на место.'
       });
     F.push(
       { l: 'Высота', k: 'h', num: true },

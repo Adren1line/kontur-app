@@ -77,10 +77,10 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/samples/house.js` | 486 | Demo house 14 × 10 m on two levels with a double-height living room («второй свет»): Этаж 1 — прихожая, прачечная (колонна стиральная + сушильная, вторая машин… |
-| `src/samples/modern.js` | 1545 | Demo project «Дом со вторым светом»: a two-storey house 15,6 × 10,8 m by the axes (≈ 250 m² of rooms) |
-| `src/samples/sample.js` | 77 | The demo project (a two-storey house, samples/studio.js) and the default layer set |
+| `src/samples/modern.js` | 1547 | Demo project «Дом со вторым светом»: a two-storey house 15,6 × 10,8 m by the axes (≈ 250 m² of rooms) |
+| `src/samples/sample.js` | 79 | The demo project (a two-storey house, samples/studio.js) and the default layer set |
 | `src/samples/studio.js` | 872 | Demo project (samples/studio.js keeps its file name): a two-level apartment 12 × 7,2 m (≈ 86 м² на этаж) |
 | `src/samples/villa.js` | 1139 | Test project «all the functions»: a one-storey house 12,6 × 11 m inside the walls (≈ 139 m²) |
 
-Итого: 5 модулей, 4119 строк.
+Итого: 5 модулей, 4123 строк.
 <!-- auto:end -->

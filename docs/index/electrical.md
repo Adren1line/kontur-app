@@ -15,32 +15,51 @@ Wire to a light as soon as it is assigned to a switch key, merged into the exist
 | `autoKeyWire` | 46 | э | attach light l to the switched line of its key: nearest point of the key's existing tree (switch, lights, any point on their wires) (samples 1, shell 1) |
 | `unKeyWire` | 161 | э | (shell 1) |
 
-### src/blocks/electrical/backboxes.js (419 строк)
+### src/blocks/electrical/backboxes.js (571 строк)
 
 The backboxes behind sockets, switches and wall panels: the models of the library (catalog/backbox.js) put together into a block of posts, the knock-outs opene…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `boxMarkOf` | 27 | в | The new value of an old `blk.box` ('auto' for a kind that named only the material of the wall) |
-| `boxWall` | 30 | — | The wall a device stands on, or null (a column, no host) |
-| `inHollow` | 32 | — | Does the device stand in a hollow wall (plasterboard on a frame) |
-| `devBackbox` | 42 | в | The record of the backbox of a device: the mark chosen in the block or the usual one for its wall; null — no box (a surface mounted block,… |
-| `devBoxCount` | 49 | — | Number of the boxes of a device (posts of the block, else the number of the kind) |
-| `boxLayout` | 57 | в | The boxes of a device in its frame |
-| `boxSlots` | 87 | — | Free knock-outs of the walls of the boxes that look up (or down): { post, id, x (of the conduit), kx, kz, y, dir, d, dMax (the whole plate… |
-| `slotGap` | 113 | — | The least distance between the axes of two conduits that come into the knock-outs a and b (the entry at 45° and the drop over it), mm: the… |
-| `boxEntries` | 133 | — | Which knock-out every conduit of a device comes into |
-| `boxChase3D` | 172 | в | The chase of a drop to a box in 3D: it goes along the conduit (its shift along the wall and its arcs) from the box up to the height of the… |
-| `boxConduitEnd` | 221 | в | The end of a conduit at a device with boxes: the drop is moved along the wall over its knock-out, goes to the depth of the knock-out in fro… |
-| `putBackboxes` | 269 | в | Puts the boxes of a device into a mesh builder in the frame of the device: joined sides with their locks and tunnels, open knock-outs where… |
-| `backboxGroup` | 297 | в | The boxes of a device as a group of its 3D (null — a device without boxes or one that does not stand on a wall) |
-| `backboxKey` | 304 | в | What the 3D of the boxes depends on besides the device: the wall (the choice of the box), the loaded model, the open knock-outs |
-| `boxWallHoles` | 322 | в | The holes of the boxes in the host wall (XT.dev.wallPass): a row of blind round holes by the niche of the maker, with slots between the joi… |
-| `farSkin` | 345 | — | Thickness of what closes the far side of a wall behind a box (plaster, boards), mm: a box must not reach it |
-| `boxDepthIssues` | 363 | в | Checks of the depth of the boxes: the niche deeper than the wall; the box of another device behind this one, back to back |
-| `boxEntryIssues` | 406 | в | Checks of the conduits of a device: a conduit larger than any knock-out of its box, more conduits than free knock-outs on that side |
+| `boxMarkOf` | 29 | в | The new value of an old `blk.box` ('auto' for a kind that named only the material of the wall) |
+| `boxWall` | 32 | — | The wall a device stands on, or null (a column, no host) |
+| `inHollow` | 34 | — | Does the device stand in a hollow wall (plasterboard on a frame) |
+| `devBackbox` | 44 | в | The record of the backbox of a device: the mark chosen in the block or the usual one for its wall; null — no box (a surface mounted block,… |
+| `devBoxCount` | 51 | — | Number of the boxes of a device (posts of the block, else the number of the kind) |
+| `boxLayout` | 59 | в | The boxes of a device in its frame |
+| `boxSlots` | 89 | — | Free knock-outs of the walls of the boxes that look up (or down): { post, id, x (of the conduit), kx, kz, y, dir, d, dMax (the whole plate… |
+| `wrapPts` | 113 | — | The points of the axis of a conduit that goes past the box and comes into it from the other side, in the plane of the wall [x, z]: the knoc… |
+| `slotGap` | 130 | — | The least distance between the axes of two conduits that come into the knock-outs a and b (the entry at 45° and the drop over it), mm: the… |
+| `besideFree` | 161 | — | May the conduit of a device drop beside its box, x mm from the axis along the wall: inside the wall, clear of its openings, of the studs th… |
+| `wrapSlots` | 196 | — | The oblique knock-outs of the other side of the boxes that a conduit may come into past them, its drop beside all the boxes of the block |
+| `boxEntries` | 213 | — | Which knock-out every conduit of a device comes into |
+| `boxRoom` | 256 | в | How many conduits Ø16 a device takes from above without their touching one another: a tree of cables brings no more to one device while the… |
+| `boxEndsLen` | 268 | в | What the entries of the cable w into the boxes at its ends change in its length, mm |
+| `entryOf` | 280 | — | The device at an end of the cable (st — the start) and its entry there (boxEntries): { d, E } |
+| `boxEndKey` | 286 | в | The part of the key of the 3D of a cable that follows its entries into the boxes: the knock-outs at its ends |
+| `boxBareEnd` | 292 | в | The length of the cable w without its conduit at its start (st) or end, mm: from the knock-out to the straight drop; 0 — the conduit comes… |
+| `boxChase3D` | 306 | в | The chase of a drop to a box in 3D: it goes along the conduit (its shift along the wall and its arcs) from the box up to the height of the… |
+| `boxConduitEnd` | 355 | в | The end of a conduit at a device with boxes: the drop is moved along the wall over its knock-out, goes to the depth of the knock-out in fro… |
+| `putBackboxes` | 421 | в | Puts the boxes of a device into a mesh builder in the frame of the device: joined sides with their locks and tunnels, open knock-outs where… |
+| `backboxGroup` | 449 | в | The boxes of a device as a group of its 3D (null — a device without boxes or one that does not stand on a wall) |
+| `backboxKey` | 456 | в | What the 3D of the boxes depends on besides the device: the wall (the choice of the box), the loaded model, the open knock-outs |
+| `boxWallHoles` | 474 | в | The holes of the boxes in the host wall (XT.dev.wallPass): a row of blind round holes by the niche of the maker, with slots between the joi… |
+| `farSkin` | 497 | — | Thickness of what closes the far side of a wall behind a box (plaster, boards), mm: a box must not reach it |
+| `boxDepthIssues` | 515 | в | Checks of the depth of the boxes: the niche deeper than the wall; the box of another device behind this one, back to back |
+| `boxEntryIssues` | 558 | в | Checks of the conduits of a device: a cable larger than any knock-out of its box, more conduits than free knock-outs on both sides |
 
-### src/blocks/electrical/cable-hops.js (516 строк)
+### src/blocks/electrical/box-frame.js (152 строк)
+
+The boxes of the devices and the frame of the framed walls: the niches the studs are fitted to (XT.dev.frameBodies — building/walls/frame-bodies.js) and the re…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `boxNiche` | 26 | — | What a device takes in its wall and on its face |
+| `framedHost` | 88 | — | The framed wall a device stands on, or null |
+| `devFrameBodies` | 97 | в | The niche of a device for the frame of its wall (XT.dev.frameBodies): a box from the face into the wall |
+| `devFrameIssues` | 124 | в | The remarks about the boxes on the studs that must stay (the rule «dev-frame») |
+
+### src/blocks/electrical/cable-hops.js (517 строк)
 
 Cables crossing other cables or pipes hop over/under them (3D route, specification)
 
@@ -51,9 +70,9 @@ Cables crossing other cables or pipes hop over/under them (3D route, specificati
 | `hopFits` | 39 | — | A crossing of the run sg with the run p that is far from the ends of both (at least two conduit diameters): wireHopPass makes a hop there (… |
 | `stackAside` | 57 | — | Moves the run sg of the route R sideways so that it lies beside the run p (the pitch is the sum of the half-widths of the holders of the tw… |
 | `wireStackPass` | 94 | в | Routes that share a run only partly, or pass a wall in the same cell, came out on one line: in 3D one cable went through another |
-| `wireHopPass` | 301 | в |  |
-| `wireHopSpec` | 491 | в |  |
-| `wireHopsKey` | 508 | в | Part of the 3D cache key of a wire: its hops (so the tube is rebuilt when a crossing appears/disappears) |
+| `wireHopPass` | 302 | в |  |
+| `wireHopSpec` | 492 | в |  |
+| `wireHopsKey` | 509 | в | Part of the 3D cache key of a wire: its hops (so the tube is rebuilt when a crossing appears/disappears) |
 
 ### src/blocks/electrical/cables.js (137 строк)
 
@@ -102,27 +121,28 @@ Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and 
 | `drawCeilLightsOverlay` | 206 | э | Plan overlay: GKL profile layout, spot collisions with profiles, stretch-ceiling platforms (called from XT.ceil.draw) (building 1) |
 | `lightCeilIssues` | 262 | в |  |
 
-### src/blocks/electrical/checks-electrical.js (185 строк)
+### src/blocks/electrical/checks-electrical.js (196 строк)
 
 Checks of the electrical block (docs/validation.js runs them): flush boxes in columns and load-bearing / RC / plasterboard walls, devices under a beam, wall ch…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `checkRule('dev-box')` | 37 | — | the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) |
-| `checkRule('dev-beam')` | 77 | — | порядок 34 |
-| `checkRule('wire-bearing-wall')` | 90 | — | порядок 36 |
-| `checkRule('fix-socket')` | 117 | — | the fixture is plumbing, the data scanned is the sockets: see the header |
-| `checkRule('furn-socket')` | 132 | — | furniture with a 230 V consumer (SERVO-DRIVE power supply): the socket next to it and its group (furn-load.js) |
-| `checkRule('wire-branch')` | 156 | — | порядок 60 |
-| `checkRule('switches')` | 170 | — | порядок 62 |
-| `checkRule('dev-host')` | 171 | — | порядок 64 |
-| `checkRule('wire-routes')` | 172 | — | порядок 66, есть stage |
-| `checkRule('level-risers')` | 173 | — | порядок 68 |
-| `checkRule('power-supplies')` | 174 | — | порядок 74 |
-| `checkRule('led-connected')` | 175 | — | порядок 75 |
-| `checkRule('pendant-height')` | 176 | — | порядок 85 |
-| `checkRule('ceiling-lights')` | 177 | — | порядок 84 |
-| `checkRule('lcalc')` | 178 | — | порядок 92 |
+| `checkRule('dev-box')` | 38 | — | the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) |
+| `checkRule('dev-frame')` | 79 | — | A box or a flush panel on a stud of a framed wall that must stay (box-frame.js); the remark carries its buttons (`acts`) |
+| `checkRule('dev-beam')` | 88 | — | порядок 34 |
+| `checkRule('wire-bearing-wall')` | 101 | — | порядок 36 |
+| `checkRule('fix-socket')` | 128 | — | the fixture is plumbing, the data scanned is the sockets: see the header |
+| `checkRule('furn-socket')` | 143 | — | furniture with a 230 V consumer (SERVO-DRIVE power supply): the socket next to it and its group (furn-load.js) |
+| `checkRule('wire-branch')` | 167 | — | порядок 60 |
+| `checkRule('switches')` | 181 | — | порядок 62 |
+| `checkRule('dev-host')` | 182 | — | порядок 64 |
+| `checkRule('wire-routes')` | 183 | — | порядок 66, есть stage |
+| `checkRule('level-risers')` | 184 | — | порядок 68 |
+| `checkRule('power-supplies')` | 185 | — | порядок 74 |
+| `checkRule('led-connected')` | 186 | — | порядок 75 |
+| `checkRule('pendant-height')` | 187 | — | порядок 85 |
+| `checkRule('ceiling-lights')` | 188 | — | порядок 84 |
+| `checkRule('lcalc')` | 189 | — | порядок 92 |
 
 ### src/blocks/electrical/dev-host.js (156 строк)
 
@@ -139,16 +159,16 @@ Wall-mounted devices (sockets, switches, panels, data outlets…) stay on the fa
 | `wallGap` | 135 | — | The gap, mm, between a point and the surface of the nearest straight wall (Infinity when there is none) |
 | `devHostIssues` | 140 | в | Issues: wall devices that are not on a wall: no wall at their place (the gap to the surface is told) |
 
-### src/blocks/electrical/dev-xt.js (233 строк)
+### src/blocks/electrical/dev-xt.js (236 строк)
 
 XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.dev` | 36 | — |  |
-| `devFields` | 160 | — | Simple fields of a device for the properties table (XT.dev.fields) |
-| `devPanel` | 212 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
-| `devPanelAfter` | 230 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
+| `XT.dev` | 37 | — |  |
+| `devFields` | 163 | — | Simple fields of a device for the properties table (XT.dev.fields) |
+| `devPanel` | 215 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
+| `devPanelAfter` | 233 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
 
 ### src/blocks/electrical/device-series.js (141 строк)
 
@@ -276,7 +296,7 @@ Writes into the key S.elec that the block `electrical` owns, as functions: other
 | `furnConsumers` | 28 | в | The consumers of furniture and their sockets (cached per version of the document) |
 | `furnSocketW` | 54 | э | Power of the furniture that a socket feeds, W (0 for any other device): added to the load of the group of that socket (shell 1) |
 
-### src/blocks/electrical/junction-boxes.js (670 строк)
+### src/blocks/electrical/junction-boxes.js (672 строк)
 
 Junction boxes of the wiring: the size from the number of cables coming in, what is joined to what inside, the load
 
@@ -285,29 +305,30 @@ Junction boxes of the wiring: the size from the number of cables coming in, what
 | `jbType` | 83 | — | The kind of a box device: set by hand, else by the place (plasterboard wall — for hollow walls) |
 | `wiresAt` | 90 | — | Cables fixed to a box device (no routes needed) |
 | `jbSeries` | 93 | э | The size of a box device: by hand, else the smallest with enough entries (view2d 1) |
-| `idop` | 103 | — |  |
-| `coresOf` | 105 | — |  |
-| `devPw` | 109 | — |  |
-| `isBoxDev` | 111 | — |  |
-| `wn` | 112 | — |  |
-| `jbPick` | 115 | — | The smallest box of the series for n cables with conduits up to gmax |
-| `jbAll` | 121 | э | All boxes with their contents and checks (cached by the document version) (shell 1) |
-| `jbOfDev` | 134 | в |  |
-| `jbAtPoint` | 136 | в | The box at a free end of a wire (a joint on the route), if any |
-| `pk` | 140 | — |  |
-| `build` | 142 | — |  |
-| `jbSig` | 370 | в | Signature of a box for the 3D cache |
-| `jbPanelHTML` | 381 | — | The connection table of a box for its panel |
-| `jbBind` | 430 | — | Panel bindings: reassigning an outgoing cable to another incoming one |
-| `jbIssues` | 447 | в | Issues of all boxes |
-| `jbSpec` | 469 | в | Specification rows: boxes by size and the clamps |
-| `jbFrame` | 501 | в | The frame of a box in plan coordinates: c — the centre of the lid face, u / v — along the sides, w — the lid normal (outwards); the body go… |
-| `jbEntries` | 538 | в | The entries of a box: all the slots of the series ({a, b, sa, sb} — position and outward direction) and the slot of each cable (by the side… |
-| `jbEntryPt` | 594 | в | The point of the entry of a cable (outside the cone), plan coordinates |
-| `jbPorts` | 601 | э | The entries of a box device for snapping and routing: [{k, p (plan), z}] — the point outside each entry (view2d 1) |
-| `jbPortAt` | 613 | э | The entry of a box under the point p (plan), if any: {dev, k, p, z} (commands 1) |
-| `jbWireKey` | 625 | в | 3D cache key part of a wire: the boxes it comes into (their contents change its conduit ends and the boxes it draws) |
-| `initJunctionBoxes` | 639 | э | The box devices get the model with their contents and the connection table (shell 1) |
+| `jbFlush` | 102 | в | The size of a wall box that is sunk into the wall; null — a surface one |
+| `idop` | 105 | — |  |
+| `coresOf` | 107 | — |  |
+| `devPw` | 111 | — |  |
+| `isBoxDev` | 113 | — |  |
+| `wn` | 114 | — |  |
+| `jbPick` | 117 | — | The smallest box of the series for n cables with conduits up to gmax |
+| `jbAll` | 123 | э | All boxes with their contents and checks (cached by the document version) (shell 1) |
+| `jbOfDev` | 136 | в |  |
+| `jbAtPoint` | 138 | в | The box at a free end of a wire (a joint on the route), if any |
+| `pk` | 142 | — |  |
+| `build` | 144 | — |  |
+| `jbSig` | 372 | в | Signature of a box for the 3D cache |
+| `jbPanelHTML` | 383 | — | The connection table of a box for its panel |
+| `jbBind` | 432 | — | Panel bindings: reassigning an outgoing cable to another incoming one |
+| `jbIssues` | 449 | в | Issues of all boxes |
+| `jbSpec` | 471 | в | Specification rows: boxes by size and the clamps |
+| `jbFrame` | 503 | в | The frame of a box in plan coordinates: c — the centre of the lid face, u / v — along the sides, w — the lid normal (outwards); the body go… |
+| `jbEntries` | 540 | в | The entries of a box: all the slots of the series ({a, b, sa, sb} — position and outward direction) and the slot of each cable (by the side… |
+| `jbEntryPt` | 596 | в | The point of the entry of a cable (outside the cone), plan coordinates |
+| `jbPorts` | 603 | э | The entries of a box device for snapping and routing: [{k, p (plan), z}] — the point outside each entry (view2d 1) |
+| `jbPortAt` | 615 | э | The entry of a box under the point p (plan), if any: {dev, k, p, z} (commands 1) |
+| `jbWireKey` | 627 | в | 3D cache key part of a wire: the boxes it comes into (their contents change its conduit ends and the boxes it draws) |
+| `initJunctionBoxes` | 641 | э | The box devices get the model with their contents and the connection table (shell 1) |
 
 ### src/blocks/electrical/led-lines.js (827 строк)
 
@@ -584,54 +605,54 @@ Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-v
 | `psuIssues` | 530 | в |  |
 | `defineTools: eout` | 552 | — | Электровывод 230 / 24 / 48 В |
 
-### src/blocks/electrical/routing.js (1808 строк)
+### src/blocks/electrical/routing.js (1826 строк)
 
 Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `WPEN` | 82 | — |  |
-| `routeGrid` | 89 | — |  |
-| `gridCost` | 232 | — |  |
-| `astarGrid` | 263 | — |  |
-| `hostWallOf` | 349 | — |  |
-| `sideInfo` | 366 | — |  |
-| `chaseFor` | 403 | — |  |
-| `ceilAir` | 444 | — | Cells under a void of the level above (the slab of the next level is missing there or opened by a large hole — a second light, a stair well… |
-| `RTE` | 463 | в |  |
-| `routeZDef` | 465 | — | Default axis height of a route by its method (mm); `under` is the underside of the slab over it (`slabUnder`) |
-| `wireZRange` | 483 | э | The heights of the axis of a cable route (the «Отметка трассы» field): `def` — by the method and the room (behind the ceiling: the slab und… (shell 1) |
-| `routeZ` | 494 | э | The axis height a route is drawn at: the typed one held between `lo` and `hi`, else the default |
-| `rasterPath` | 499 | — |  |
-| `rtZSig` | 514 | — | The part of the cache key of a route for its height: empty while the height is the default and the slab is the room's |
-| `rtSig` | 518 | — |  |
-| `rtPack` | 537 | — |  |
-| `rtUnpack` | 574 | — |  |
-| `rerouteAll` | 582 | э | (shell 2) |
-| `rtInputSig` | 601 | — |  |
-| `routeAllWires` | 615 | — |  |
-| `wireRoute` | 685 | э | (shell 1) |
-| `filletPath` | 694 | — |  |
-| `assembleRoute` | 719 | — |  |
-| `segPolyT` | 745 | — |  |
-| `zProfile` | 770 | — | vertical profile: plan route first, then Z — the gofra hugs the slab, goes straight down the beam face, along its soffit and back up |
-| `measureRoute` | 851 | в |  |
-| `assignLanes` | 863 | — |  |
-| `wireBendR` | 1001 | в | Radius of a bend of a conduit by its outer diameter, mm |
-| `computeRoute` | 1002 | — |  |
-| `wireEngCaption` | 1298 | в | The caption of a cable in the engineering view (kind, corrugation, cable, length) on the longest segment of its plan route: text, screen po… |
-| `drawWireEng` | 1330 | э | (view2d 1) |
-| `wireRouteKey` | 1439 | в | Key of the 3D mesh of a wire: changes when its route changes |
-| `ceilBoxLight` | 1453 | — | Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not) |
-| `hSegs` | 1465 | — |  |
-| `drawConduitClips` | 1492 | — | Conduit holders of one wire: the snap-in holders (conduit-clips.js), or with the setting off the former dowel clamp on a single conduit and… |
-| `wireEngPaths` | 1538 | — | The drawn axes of a cable route in the engineering view: the route without repeated points, the ends stopped at the boxes (wall box, ceilin… |
-| `wireAxis3` | 1661 | э | The axes (pieces of 3D polylines, mm) the cable route is drawn along in the engineering view, or null when the route has no 3D points (the… (shell 1) |
-| `wireEng3D` | 1665 | э | (view3d 1, views 1) |
-| `wireRouteIssues` | 1691 | в |  |
-| `elecRouteSpec` | 1713 | — |  |
-| `routeAll` | 1789 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
-| `elecEngSpec` | 1804 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
+| `WPEN` | 83 | — |  |
+| `routeGrid` | 90 | — |  |
+| `gridCost` | 233 | — |  |
+| `astarGrid` | 264 | — |  |
+| `hostWallOf` | 350 | — |  |
+| `sideInfo` | 367 | — |  |
+| `chaseFor` | 404 | — |  |
+| `ceilAir` | 445 | — | Cells under a void of the level above (the slab of the next level is missing there or opened by a large hole — a second light, a stair well… |
+| `RTE` | 464 | в |  |
+| `routeZDef` | 466 | — | Default axis height of a route by its method (mm); `under` is the underside of the slab over it (`slabUnder`) |
+| `wireZRange` | 484 | э | The heights of the axis of a cable route (the «Отметка трассы» field): `def` — by the method and the room (behind the ceiling: the slab und… (shell 1) |
+| `routeZ` | 495 | э | The axis height a route is drawn at: the typed one held between `lo` and `hi`, else the default |
+| `rasterPath` | 500 | — |  |
+| `rtZSig` | 515 | — | The part of the cache key of a route for its height: empty while the height is the default and the slab is the room's |
+| `rtSig` | 519 | — |  |
+| `rtPack` | 538 | — |  |
+| `rtUnpack` | 575 | — |  |
+| `rerouteAll` | 583 | э | (shell 2) |
+| `rtInputSig` | 602 | — |  |
+| `routeAllWires` | 616 | — |  |
+| `wireRoute` | 686 | э | (shell 1) |
+| `filletPath` | 695 | — |  |
+| `assembleRoute` | 720 | — |  |
+| `segPolyT` | 746 | — |  |
+| `zProfile` | 771 | — | vertical profile: plan route first, then Z — the gofra hugs the slab, goes straight down the beam face, along its soffit and back up |
+| `measureRoute` | 852 | в |  |
+| `assignLanes` | 864 | — |  |
+| `wireBendR` | 1002 | в | Radius of a bend of a conduit by its outer diameter, mm |
+| `computeRoute` | 1003 | — |  |
+| `wireEngCaption` | 1299 | в | The caption of a cable in the engineering view (kind, corrugation, cable, length) on the longest segment of its plan route: text, screen po… |
+| `drawWireEng` | 1331 | э | (view2d 1) |
+| `wireRouteKey` | 1440 | в | Key of the 3D mesh of a wire: changes when its route changes |
+| `ceilBoxLight` | 1455 | — | Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not) |
+| `hSegs` | 1467 | — |  |
+| `drawConduitClips` | 1494 | — | Conduit holders of one wire: the snap-in holders (conduit-clips.js), or with the setting off the former dowel clamp on a single conduit and… |
+| `wireEngPaths` | 1540 | — | The drawn axes of a cable route in the engineering view: the route without repeated points, the ends stopped at the boxes (wall box, ceilin… |
+| `wireAxis3` | 1663 | э | The axes (pieces of 3D polylines, mm) the cable route is drawn along in the engineering view, or null when the route has no 3D points (the… (shell 1) |
+| `wireEng3D` | 1667 | э | (view3d 1, views 1) |
+| `wireRouteIssues` | 1708 | в |  |
+| `elecRouteSpec` | 1730 | — |  |
+| `routeAll` | 1807 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
+| `elecEngSpec` | 1822 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
 
 ### src/blocks/electrical/spec-electrical.js (154 строк)
 
@@ -725,7 +746,7 @@ Wire colours by purpose, shaded by the load the wire carries: - sockets (230 V) 
 | `wfx` | 134 | — | Decimal with a comma, as the program writes numbers |
 | `wireFlowInfo` | 139 | — | Data of a cable piece for the card in AR: the cable mark and cross-section, the voltage (230 V mains lines), the load of the group (the pow… |
 
-### src/blocks/electrical/wire-parts.js (310 строк)
+### src/blocks/electrical/wire-parts.js (333 строк)
 
 Shaped parts of the hidden wiring in 3D: - corrugated PVC conduit (smooth from afar, ribbed near the camera); - fixing of the conduit on the slab: a dowel clam…
 
@@ -736,11 +757,12 @@ Shaped parts of the hidden wiring in 3D: - corrugated PVC conduit (smooth from a
 | `conduit` | 56 | в | The conduit along a 3D path: a smooth core always (the stand-in from afar), the ribs — in pieces of about a metre, built only when the came… |
 | `conduitRibs` | 103 | в | Positions of the ribs of one piece (smooth rounded corrugation, pitch about a third of the diameter) |
 | `trimEnd` | 111 | в | Moves the end of a path back along its last piece by len (the conduit stops at the wall of a box) |
-| `dowelClamp` | 128 | в | A clamp at point c on a horizontal conduit along u; up: +1 — the conduit hangs under the slab (the base is above), -1 — it lies on the slab… |
-| `combHolder` | 155 | в | A comb holder across a pack of conduits: lanes — offsets along n from c, r — the largest conduit radius |
-| `ceilBackbox` | 174 | в | Ceiling backbox for a luminaire: open downwards, the rim at the finished ceiling zc |
-| `coreCols` | 187 | — |  |
-| `drawJunctionBox` | 193 | в | A junction box of the series with what is inside: the body, a see-through lid on four screws, membrane entries on the sides (as many as the… |
+| `splitPath` | 130 | в | Cuts a path len mm from its start |
+| `dowelClamp` | 151 | в | A clamp at point c on a horizontal conduit along u; up: +1 — the conduit hangs under the slab (the base is above), -1 — it lies on the slab… |
+| `combHolder` | 178 | в | A comb holder across a pack of conduits: lanes — offsets along n from c, r — the largest conduit radius |
+| `ceilBackbox` | 197 | в | Ceiling backbox for a luminaire: open downwards, the rim at the finished ceiling zc |
+| `coreCols` | 210 | — |  |
+| `drawJunctionBox` | 216 | в | A junction box of the series with what is inside: the body, a see-through lid on four screws, membrane entries on the sides (as many as the… |
 
 ### src/blocks/electrical/wire-xt.js (228 строк)
 
@@ -754,37 +776,38 @@ XT.wire — the element type «wire» (a cable route between devices, the panel 
 | `wirePanel` | 206 | — | Properties panel of a cable route (XT.wire.panel): the cable length and its ends |
 | `wirePanelAfter` | 223 | — | Button rows of a cable route under the properties table (XT.wire.panelAfter) |
 
-### src/blocks/electrical/wiring.js (754 строк)
+### src/blocks/electrical/wiring.js (795 строк)
 
 Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `wireClass` | 22 | в |  |
-| `lightKeyOf` | 32 | э | (shell 2) |
-| `isJboxDev` | 41 | — | A junction box device (it owns no group of its own) |
-| `wireGroupIssues` | 47 | в | Check «the group of a cable is not the group of its consumer»: a cable of group N leads to a light / socket of group M (a hand-drawn cable… |
-| `polyDist` | 63 | — | Distance from a point to a closed polygon (0 inside) |
-| `bindLightsToKeys` | 75 | — | Gives a key to the lights that have none: the nearest switch of the same room (a switch stands in the wall, so «the same room» is a contour… |
-| `optimizeWiring` | 152 | э | Rebuilds all the wiring: lights get their switch keys, then the feed, switched lines, light chains and socket lines are drawn (samples 2, shell 2) |
-| `groupTree` | 280 | — | Draws the missing lines of one group from `root` (the panel, or the riser on another floor) to the devices `devs`: the shortest orthogonal… |
-| `groupDevs` | 346 | — | The consumers of group `n` of the open level that the panel feeds (a light on a switch key takes its power through the switch) |
-| `treeDist` | 352 | — | «Distance» for the tree on the open level: orthogonal length plus every wall the straight line crosses (a pass costs a hole, a sleeve and a… |
-| `wireOtherLevels` | 370 | — | The groups of the panel that have consumers on the other floors: the line goes from the panel to the riser (the channel between the floors,… |
-| `autoWirePanel` | 420 | э | Draws the missing lines from the panel to the devices of the groups (only the groups of `only` — a set of group numbers — when it is given) (shell 3, samples 1) |
-| `JOINTS` | 467 | э | (shell 1) |
-| `onRoute` | 471 | — |  |
-| `wireTopo` | 488 | э | (view2d 1, view3d 1) |
-| `wireExtra` | 547 | э | (routing 1) |
-| `wireJointsSpec` | 555 | в |  |
-| `isSwitch` | 595 | э | (commands 1, shell 1) |
-| `switchKeys` | 607 | э | (samples 3, commands 1) |
-| `keyLabel` | 628 | э | (view2d 1) |
-| `allKeys` | 631 | в |  |
-| `isLight` | 638 | э | (commands 1, shell 1) |
-| `keyConnected` | 639 | э | (commands 1) |
-| `nearestSwitch` | 650 | э | (commands 1) |
-| `wireKeyOptions` | 668 | э | (commands 1) |
-| `migrateKeys` | 686 | — |  |
-| `switchIssues` | 718 | в |  |
-| `migrate.step(order 41)` | 754 | — |  |
+| `wireClass` | 23 | в |  |
+| `lightKeyOf` | 33 | э | (shell 2) |
+| `isJboxDev` | 42 | — | A junction box device (it owns no group of its own) |
+| `wireGroupIssues` | 48 | в | Check «the group of a cable is not the group of its consumer»: a cable of group N leads to a light / socket of group M (a hand-drawn cable… |
+| `polyDist` | 64 | — | Distance from a point to a closed polygon (0 inside) |
+| `bindLightsToKeys` | 76 | — | Gives a key to the lights that have none: the nearest switch of the same room (a switch stands in the wall, so «the same room» is a contour… |
+| `boxPlaces` | 160 | — | The places in the boxes of the devices for the cables of a tree: a device takes the cables by the knock-outs of its box (boxRoom, backboxes… |
+| `optimizeWiring` | 176 | э | Rebuilds all the wiring: lights get their switch keys, then the feed, switched lines, light chains and socket lines are drawn (samples 2, shell 2) |
+| `groupTree` | 318 | — | Draws the missing lines of one group from `root` (the panel, or the riser on another floor) to the devices `devs`: the shortest orthogonal… |
+| `groupDevs` | 387 | — | The consumers of group `n` of the open level that the panel feeds (a light on a switch key takes its power through the switch) |
+| `treeDist` | 393 | — | «Distance» for the tree on the open level: orthogonal length plus every wall the straight line crosses (a pass costs a hole, a sleeve and a… |
+| `wireOtherLevels` | 411 | — | The groups of the panel that have consumers on the other floors: the line goes from the panel to the riser (the channel between the floors,… |
+| `autoWirePanel` | 461 | э | Draws the missing lines from the panel to the devices of the groups (only the groups of `only` — a set of group numbers — when it is given) (shell 3, samples 1) |
+| `JOINTS` | 508 | э | (shell 1) |
+| `onRoute` | 512 | — |  |
+| `wireTopo` | 529 | э | (view2d 1, view3d 1) |
+| `wireExtra` | 588 | э | (routing 1) |
+| `wireJointsSpec` | 596 | в |  |
+| `isSwitch` | 636 | э | (commands 1, shell 1) |
+| `switchKeys` | 648 | э | (samples 3, commands 1) |
+| `keyLabel` | 669 | э | (view2d 1) |
+| `allKeys` | 672 | в |  |
+| `isLight` | 679 | э | (commands 1, shell 1) |
+| `keyConnected` | 680 | э | (commands 1) |
+| `nearestSwitch` | 691 | э | (commands 1) |
+| `wireKeyOptions` | 709 | э | (commands 1) |
+| `migrateKeys` | 727 | — |  |
+| `switchIssues` | 759 | в |  |
+| `migrate.step(order 41)` | 795 | — |  |

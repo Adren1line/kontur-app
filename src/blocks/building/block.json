@@ -65,6 +65,7 @@
     "src/blocks/building/walls/frame-bodies.js",
     "src/blocks/building/walls/frame-parts.js",
     "src/blocks/building/walls/frame-shift.js",
+    "src/blocks/building/walls/frame-slide.js",
     "src/blocks/building/walls/gkl-sheets.js",
     "src/blocks/building/walls/profiles.js",
     "src/blocks/building/walls/wall-arc.js",

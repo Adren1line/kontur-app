@@ -365,6 +365,7 @@ export function sampleModern(E) {
   // a lining in front of the bearing wall: the sockets and the pipes of the kitchen stay out of the monolith
   const YK = YB - hb - tl; // the face of the lining
   const wLin = Wt(0, YK + tl / 2, 5800, YK + tl / 2, 'wt_c623', WHITE, WARM);
+  wLin.gko = -130; // the frame and the sheets go along the lining: the block of sockets over the worktop stands between the studs
   const wT = g100(XT, YB, XT, Y, WHITE, WHITE), // tech room | hall, guest bathroom
     wG1 = wet(XT, YG, XS, YG, TILE, WHITE), // guest bathroom | hall
     wG2 = wet(XS, YG, XS, Y, TILE, WHITE), // guest bathroom | hall
@@ -1038,8 +1039,9 @@ export function sampleModern(E) {
     uMK = g100(XS, 0, XS, YM, SAGE, WARM), // master bedroom | kids room 1
     uKG = g100(XD, 0, XD, YM, WHITE, SAGE), // kids room 1 | gallery
     uWH = g100(XT, YM, XT, YB, WHITE, WHITE), // wardrobe | hall
-    uBW = wet(XT, YB, XT, Y, TILE, TILE), // master bathroom | kids bathroom
-    uKL = wet(XS, YB, XS, Y, TILE, TILE), // kids bathroom | laundry
+    // drawn from the outer wall: the studs and the joints of the sheets are counted from there and leave the ducts free
+    uBW = wet(XT, Y, XT, YB, TILE, TILE), // master bathroom | kids bathroom
+    uKL = wet(XS, Y, XS, YB, TILE, TILE), // kids bathroom | laundry
     uLK = wet(XL, YB, XL, Y, TILE, SAGE); // laundry | kids room 2
   // the box of the ventilation risers in the master bathroom
   const XBX = XR - 180,
@@ -1257,7 +1259,7 @@ export function sampleModern(E) {
     ward: DV('sw1', 2000, YM - tg, { group: 2, z: 900 }),
     mbath: DV('sw1', XT - tg, 6500, { group: 2, z: 900 }),
     kwc: DV('sw1', XT + tg, 6800, { group: 2, z: 900 }),
-    laundry: DV('sw1', XS + tp, 7600, { group: 2, z: 900 }),
+    laundry: DV('sw1', XS + tp, 7500, { group: 2, z: 900 }),
     kids2: DV('sw1', XL + tp, 7700, { group: 2, z: 900 }),
     hall: DV('sw2', 5000, YM + tg, { group: 2, z: 900 })
   };
@@ -1330,7 +1332,7 @@ export function sampleModern(E) {
     [7700, he, 'rj45', 300, 7],
     [XD + tg, 4200, 'sock2', 300, 3],
     [he, 6100, 'sock1', 300, 3],
-    [XT - tp, 8700, 'sockIP', 1050, 5],
+    [XT - tp, 9450, 'sockIP', 1050, 5], // between the sink and the WC, clear of the box of the risers
     [5350, Y - he, 'sockIP', 1000, 5],
     [XS - tp, 7800, 'sockIP', 1050, 5],
     [XL - tp, 8800, 'sockIP', 1000, 5],

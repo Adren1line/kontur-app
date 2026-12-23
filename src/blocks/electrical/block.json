@@ -19,6 +19,7 @@
   "files": [
     "src/blocks/electrical/auto-wiring.js",
     "src/blocks/electrical/backboxes.js",
+    "src/blocks/electrical/box-frame.js",
     "src/blocks/electrical/cable-hops.js",
     "src/blocks/electrical/cables.js",
     "src/blocks/electrical/comb-n.js",

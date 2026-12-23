@@ -92,17 +92,17 @@
           for (const [a, b] of low(L)) for (const [c, d] of low(ax[j])) ok(segD(a, b, c, d) >= 19.5, `${n}${orient}: conduits ${i} and ${j}: ${segD(a, b, c, d)}`);
       });
     }
-    // more conduits than knock-outs, a conduit larger than any of them
+    // more conduits than the knock-outs above and those a conduit can reach round the box (dm1); a conduit larger than any of them
     {
       S.ents.length = 0;
       const e = dev(wall(0, 200, 'wt_sb1a'), 2000, 1, 'h');
-      const all = Array.from({ length: 4 }, (_, i) => wire(e, [600 + i * 700, 1800]));
+      const all = Array.from({ length: 6 }, (_, i) => wire(e, [600 + i * 600, 1800]));
       const msg = () => (bump(), validate().filter(i => i.id === e.id && /[Гг]офр/.test(i.msg) && /подрозетник/i.test(i.msg)));
-      ok(msg().length === 1 && /больше гофр/.test(msg()[0].msg), 'four conduits from above, three knock-outs');
+      ok(msg().length === 1 && /больше гофр/.test(msg()[0].msg), 'six conduits from above: three knock-outs above, two round the box');
       eraseIds(all.slice(1).map(q => q.id));
       ok(!msg().length, 'one conduit is fine');
       all[0].cable = 'ВВГнг(А)-LS ' + Object.keys(CAB_OD).find(k => gofraFor(k) > 20);
-      ok(gofraFor(all[0].cable) > 20 && /Гофра Ø\d+ не входит/.test((msg()[0] || {}).msg || ''), 'a conduit over 20 does not fit');
+      ok(gofraFor(all[0].cable) > 20 && !msg().length && boxEntries(e)[0].bare, 'a conduit over 20 stops before the box, the cable goes in alone');
     }
     // the niches in the wall: blind holes by the step 71, the volume of the wall is less by them
     const holesOf = w => wallPasses(w).filter(c => c.dep);

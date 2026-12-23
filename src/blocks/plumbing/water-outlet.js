@@ -6,7 +6,8 @@
  * (washbasin 9310000 + kit 9020033 / 9020034, bidet 9330000, WC modules 9300000 / 9300001 / 9300040 / 9300079). The supply is PEX Ø16 / 20 (TECE elbows 768516 / 768520, the bar
  * plate 720528 of the library) or PPR Ø20 / 25 (the standard wall elbows, parametric graphics); the drain stub K1 DN32 / 40 / 50 comes out of the wall below the outlets; an angle
  * valve Schell Comfort (library type `angv`) can stand on every outlet. A new outlet on a bar stands on a TECE mounting plate (`cfg.fix`: 'auto' or the article, mount-plates.js; an outlet
- * of an older project has no such field and keeps its bar); a third outlet (`cfg.sys` 'hgc' / 'hgh'), the Seal System (`cfg.seal`), the insulation under the elbows (`cfg.snd`). The ports are those of any fixture (the water pipes go to them by «Подключение», the auto layout sees them as
+ * of an older project has no such field and keeps its bar), with the elbow `cfg.elb` ('auto', 'std' or the article of a longer one), the plate sunk by hand (`cfg.sink`), the thread cut flush (`cfg.trim`)
+ * and the backing in a frame (`cfg.bar`: 'ply' by default, 'pn', 'wood'; pipe-inwall.js); a third outlet (`cfg.sys` 'hgc' / 'hgh'), the Seal System (`cfg.seal`), the insulation under the elbows (`cfg.snd`). The ports are those of any fixture (the water pipes go to them by «Подключение», the auto layout sees them as
  * consumers, the drain port is an ordinary `k` port with `d` and `dir`). An appliance placed in front of an outlet takes it as its connection (woutFeeds, the button in its properties).
  */
 import { S } from '../../core/document.js';
@@ -20,6 +21,9 @@ import {
   MTP_SND,
   mtpBuild,
   mtpBuildSeal,
+  mtpElbOptions,
+  mtpElbRec,
+  mtpExt,
   mtpIssues,
   mtpKey,
   mtpKit,
@@ -65,8 +69,10 @@ const WOUT_PPR = '#d5dadd',
 const WOUT_WY = 20; // the axes of the wall elbows from the wall surface, mm (as of the module outlets)
 const WOUT_SEWY = 70; // the end of the drain stub from the wall surface, mm
 
-/** Normalised parameters of an outlet: the version, the heights, the outlets (system, x), the pipe, the drain. */
-function woutGeo(e) {
+/** The backing of a TECE plate between the studs of a frame: the sheet of plywood (the decision of the owner 2026-12-23) or a cross-piece. */
+export const WOUT_BAR = { ply: 'фанера 18 мм, лист между стойками', pn: 'профиль ПН 28/27', wood: 'брус 50×50' };
+/** Normalised parameters of an outlet: the version, the heights, the outlets (system, x), the pipe, the drain. base — its plate as it is before the program sinks it (for the outlet on the other side of the wall). */
+function woutGeo(e, base = false) {
   const c = e.cfg || {},
     U = WOUT_USE[c.use] || WOUT_USE.basin;
   const mode = c.mode === 'mod' && U.mods.length ? 'mod' : c.mode === 'bare' ? 'bare' : 'bar';
@@ -115,9 +121,26 @@ function woutGeo(e) {
   // the TECE plate of an outlet with the field cfg.fix (the outlets of the older projects have none: their bar stays as it was)
   const seatQ =
     c.fix && mode === 'bar' && !ppr
-      ? { e, fix: c.fix, n: outs.length, pitch, d, fin, snd: c.snd || 'pad', seal }
+      ? {
+          e,
+          fix: c.fix,
+          n: outs.length,
+          pitch,
+          d,
+          fin,
+          snd: c.snd || 'pad',
+          seal,
+          elb: c.elb,
+          sinkA: !base && !!c.sinkA,
+          sink: c.sinkA ? 0 : Math.max(0, +c.sink || 0),
+          trim: !c.sinkA && !!c.trim,
+          z: h + (e.z || 0),
+          opp: base ? null : () => woutOpp(e)
+        }
       : null;
   const seat = seatQ && woutElbowRec(d) ? mtpSeat(seatQ) : null;
+  // the port is the mouth of the thread itself (or of the extension), not the finished face
+  if (seat && seat.elb) for (const o of outs) o.y = seat.port;
   return {
     c,
     U,
@@ -140,11 +163,21 @@ function woutGeo(e) {
     seat
   };
 }
+/** The outlets with a TECE plate near the outlet e on the same wall: [{ st (the seat before it is sunk by the program), z, auto (it looks for its depth too) }] — mount-plates.js mtpRoom takes those of the other side. */
+function woutOpp(e) {
+  const out = [];
+  for (const f of S.ents) {
+    if (f === e || f.type !== 'fix' || f.kind !== 'wout' || !(f.cfg || {}).fix || dist(f.p, e.p) > 1200) continue;
+    const g = woutGeo(f, true);
+    if (g.seat && g.seat.W) out.push({ st: g.seat, z: g.h + (f.z || 0), auto: !!f.cfg.sinkA });
+  }
+  return out;
+}
 /** The seat of the TECE mounting plate of the outlet f (mount-plates.js mtpSeat) with its finished face `fin`, or null (another kind, an old bar, no plate): the chase, the niche and the cross-piece are cut by it (pipe-inwall.js). */
 export function woutSeat(f) {
   if (!f || f.kind !== 'wout' || !(f.cfg || {}).fix) return null;
   const g = woutGeo(f);
-  return g.seat ? { ...g.seat, fin: g.fin } : null;
+  return g.seat ? { ...g.seat, fin: g.fin, bar: g.c.bar || '', xs: g.outs.map(o => o.x) } : null;
 }
 /** The remarks of the mounting plate of the outlet f: [{ lvl, msg }] (mount-plates.js); an outlet of an older project has none. */
 export function woutIssues(f) {
@@ -182,7 +215,7 @@ FIXK.wout = {
     off: 150
   }),
   // a new outlet (the command, the button of an appliance): the plate is chosen by the program; the samples and the older projects have no field and keep their bar
-  cfgNew: () => ({ fix: 'auto', snd: 'pad', seal: false }),
+  cfgNew: () => ({ fix: 'auto', snd: 'pad', seal: false, elb: 'auto', bar: 'ply', sinkA: true, sink: 0, trim: false }),
   fitOwn: true,
   ports(e) {
     const g = woutGeo(e);
@@ -356,7 +389,10 @@ FIXK.wout = {
       `${WOUT_MODE[g.mode]}, ${g.ppr ? 'PPR' : 'PEX'} Ø${g.d}`,
       `<p class="hint">${esc(woutSummary(g))}</p>` +
         woutIssues(e)
-          .map(i => `<p class="hint" style="color:var(--${i.lvl === 'bad' ? 'bad' : 'warn'})">${esc(i.msg)}</p>`)
+          .map(
+            i =>
+              `<p class="hint"${i.lvl === 'info' ? '' : ` style="color:var(--${i.lvl === 'bad' ? 'bad' : 'warn'})"`}>${esc(i.msg)}</p>`
+          )
           .join('')
     ];
   },
@@ -370,6 +406,9 @@ FIXK.wout = {
       if (!U.mods.length && c.mode === 'mod') c.mode = 'bar';
       c.vart = 'auto';
     }
+    // from the automatic depth to a manual one: the plate stays where the program put it
+    if (p === 'cfg.sinkA' && !v)
+      c.sink = Math.round((woutGeo({ ...e, cfg: { ...c, sinkA: true } }).seat || {}).rec || 0);
     if (p === 'cfg.pipe') c.d = v === 'ppr' ? 20 : 16;
     // three outlets stand 75 mm apart (the holes of the plate 721005); back to two — the usual 150
     if (p === 'cfg.sys' && c.fix) {
@@ -389,7 +428,7 @@ FIXK.wout = {
     // the sound element and the sleeve of the Seal System do not go together (the note of the catalogue, p. 22): the box 718031 is for the sleeve
     if (p === 'cfg.seal' && v && c.snd === 'foam') c.snd = 'box';
     if (p === 'cfg.snd' && v === 'foam') c.seal = false;
-    for (const k of ['d', 'sew', 'pitch', 'h', 'sewDz', 'off']) if (p === 'cfg.' + k) c[k] = +c[k];
+    for (const k of ['d', 'sew', 'pitch', 'h', 'sewDz', 'off', 'sink']) if (p === 'cfg.' + k) c[k] = +c[k];
   },
   spec: e => woutRows(woutGeo(e))
 };
@@ -400,7 +439,11 @@ function woutSummary(g) {
   if (g.seat)
     parts.push(
       `${g.seat.kit ? 'комплект' : 'пластина'} TECE ${g.seat.art}${g.c.fix === 'auto' ? ' (авто)' : ''}, глубина ${g.seat.P.L[3]} мм`,
-      `торец резьбы уголка ${g.seat.ext > 0.5 ? `на ${Math.round(g.seat.ext)} мм глубже чистовой поверхности` : 'на чистовой поверхности'}`,
+      ...(g.seat.elb && g.seat.elb.art
+        ? [`уголок TECE ${g.seat.elb.art} (${g.seat.elb.len} мм)${g.c.elb === 'auto' ? ' — авто' : ''}`]
+        : []),
+      `торец резьбы уголка ${g.seat.ext > 0.5 ? `на ${Math.round(g.seat.ext)} мм глубже чистовой поверхности${mtpExt(g.seat) ? ' (удлинитель ½″)' : ''}` : g.seat.over > 0.5 ? `на ${Math.round(g.seat.over)} мм выступает из чистовой поверхности` : 'на чистовой поверхности'}`,
+      ...(g.seat.cut > 0.5 ? [`уголок подрезан на ${Math.round(g.seat.cut)} мм`] : []),
       ...(g.seat.rec > 0.5 ? [`полки утоплены на ${Math.round(g.seat.rec)} мм`] : [])
     );
   else if (g.mode === 'bar')
@@ -414,14 +457,21 @@ function woutSummary(g) {
 /** The elbow of one outlet: the TECE wall elbow (PEX) or the parametric one (PPR / models not loaded); the pipe comes from below. A bar / bare outlet sinks it into the wall: the end of its thread is on the port (the finished face). */
 function woutElbow(mb, g, o0) {
   const o = g.mode === 'mod' ? o0 : { ...o0, y: o0.y - WV_ELB };
-  const rec = woutPex(g) ? woutElbowRec(g.d) : null,
+  const rec = woutPex(g) ? mtpElbRec(g.seat) || woutElbowRec(g.d) : null,
     M = rec ? libModel(rec.id) : null;
   if (rec && M) {
+    const X = fitXf([o.x, o.y, o.z], rec.meta.c, fitPort(rec, 'a').dir, fitPort(rec, 'b').dir, [0, 0, -1], [0, 1, 0]);
+    const cut = g.seat && g.seat.cut ? g.seat.yT : null; // the thread is cut flush with the finish
     libModelPut(
       mb,
       M,
       ['body'],
-      fitXf([o.x, o.y, o.z], rec.meta.c, fitPort(rec, 'a').dir, fitPort(rec, 'b').dir, [0, 0, -1], [0, 1, 0])
+      cut == null
+        ? X
+        : (a, b, c) => {
+            const p = X(a, b, c);
+            return [p[0], Math.min(p[1], cut), p[2]];
+          }
     );
     return;
   }
@@ -441,7 +491,32 @@ function woutFixRows(g) {
   if (g.ppr) return [];
   return [
     ['Крепление', 'cfg.fix', 's', [...(g.c.fix ? [] : [['', 'планка (как в старом проекте)']]), ...mtpOptions()]],
-    ...(g.c.fix && !mtpKit(g.c.fix) ? [['Под уголком', 'cfg.snd', 's', Object.entries(MTP_SND)]] : [])
+    ...(g.c.fix && !mtpKit(g.c.fix)
+      ? [
+          ['Под уголком', 'cfg.snd', 's', Object.entries(MTP_SND)],
+          [
+            'Уголок',
+            'cfg.elb',
+            's',
+            [...(g.c.elb ? [] : [['', 'обычный с удлинителем (как в старом проекте)']]), ...mtpElbOptions(g.d)]
+          ]
+        ]
+      : []),
+    ...(g.c.elb ? [['Утопить пластину автоматически (торец резьбы — на чистовую)', 'cfg.sinkA', 'b']] : []),
+    ...(g.c.elb && !g.c.sinkA ? [['Утопить пластину, мм', 'cfg.sink', 'n']] : []),
+    ...(!g.c.sinkA && g.seat && g.seat.elb && g.seat.elb.art
+      ? [['Подрезать по чистовой (фреза TECE 740131)', 'cfg.trim', 'b']]
+      : []),
+    ...(g.c.fix && g.seat && g.seat.W && g.seat.W.frame
+      ? [
+          [
+            'Закладная в каркасе',
+            'cfg.bar',
+            's',
+            [...(g.c.bar ? [] : [['', 'профиль ПН 28/27 (как в старом проекте)']]), ...Object.entries(WOUT_BAR)]
+          ]
+        ]
+      : [])
   ];
 }
 /** An outlet on a TECE plate: the plate (or the whole kit), the elbows on it, the extension from a thread to the finished face, the Seal System. */
@@ -450,9 +525,19 @@ function woutBuildSeat(mb, g) {
     xs = g.outs.map(o => o.x);
   const done = mtpBuild(mb, st, xs, g.h);
   for (const o of g.outs) {
-    if (!done) woutElbow(mb, g, { ...o, y: st.yT });
+    if (!done) woutElbow(mb, g, { ...o, y: st.axis + WV_ELB });
+    if (st.elb && !mtpExt(st)) {
+      // the thread comes to the finish itself: the hole in the tile with the real mouth in it (thin rings over the face: the finish is drawn without holes)
+      if (st.over > 0.5) continue;
+      mb.tag('Отверстие в отделке под уголок');
+      mb.tube([o.x, g.fin + 0.2, o.z], [o.x, g.fin + 0.7, o.z], 16, '#3a3226', 28);
+      mb.tag('Резьба ½″ (латунь)');
+      mb.tube([o.x, g.fin + 0.2, o.z], [o.x, g.fin + 1, o.z], 13.2, WOUT_BRASS, 28);
+      mb.tube([o.x, g.fin + 0.2, o.z], [o.x, g.fin + 1.3, o.z], 10.2, '#3a3226', 24);
+      continue;
+    }
     // the mouth of the thread at the finished face: the extension, or the end of the elbow itself; 1 mm over the face — in front of the picture of the cut in the board (pipe-inwall.js)
-    mb.tag(st.ext > 5 ? 'Удлинитель ½″' : 'Резьба ½″ (латунь)');
+    mb.tag(mtpExt(st) ? 'Удлинитель ½″' : 'Резьба ½″ (латунь)');
     mb.tube([o.x, st.yT, o.z], [o.x, g.fin + 1.1, o.z], 12, WOUT_BRASS, 20);
     mb.tube([o.x, g.fin, o.z], [o.x, g.fin + 1.3, o.z], 9.3, '#3a3226', 20);
   }
@@ -484,8 +569,10 @@ function woutStub(mb, s) {
 }
 /** The angle valve Schell on an outlet: the rosette against the finished face (the stop of the thread), the hand wheel outside, the hose outlet looks down (wvValve). */
 function woutValve(mb, g, o) {
-  wvValve(mb, g.vart, [o.x, o.y, o.z]);
+  wvValve(mb, g.vart, woutValveAt(g, o));
 }
+/** Where the rosette of the valve of an outlet stands: on the finished face, its tail in the thread; a thread that stands out of the face carries the rosette. */
+const woutValveAt = (g, o) => [o.x, Math.max(g.fin, o.y), o.z];
 /** The module of the TECEprofil version: the frame (and its kit parts), the other kit, the fitting plate with the elbows, the WC module with its parts. */
 function woutBuildMod(mb, g) {
   const M = libModel(woutId(g.mod)),
@@ -538,7 +625,7 @@ function woutRows(g) {
   if (g.c.use === 'wc' && g.mode === 'mod') {
     // the inlet of the module is a thread R ½″: the elbow is chosen by the pipe at its end
   } else if (!g.ppr && wallPex) {
-    if (!(g.seat && g.seat.kit)) tece(woutElbowRec(g.d), n); // the elbows of a kit are in its row
+    if (!(g.seat && g.seat.kit)) tece(mtpElbRec(g.seat) || woutElbowRec(g.d), n); // the elbows of a kit are in its row
     if (g.mode === 'mod') {
       const sl = fitSleeve('PE-Xc (PEX) сшитый полиэтилен', g.d);
       if (sl) tece(sl, n);
@@ -586,7 +673,7 @@ export function woutValveFor(e, q) {
     if (!g.valve) continue;
     for (const o of g.outs) {
       if ((PSYS[o.s] || {}).g !== gq) continue;
-      const W = LP(w, o.x, o.y),
+      const W = LP(w, o.x, woutValveAt(g, o)[1]),
         d = sub(W, e.p);
       const P = [dot(d, s), dot(d, f), (w.z || 0) + o.z - (e.z || 0)];
       const dd = Math.hypot(P[0] - q.x, P[2] - q.z);

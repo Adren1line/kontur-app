@@ -11,7 +11,7 @@ import { plural } from '../../core/geom.js';
 import { backboxRow } from '../catalog/index.js';
 import { DEVK, sizeWH, wireLen } from '../routing/index.js';
 import { specSection } from '../spec/index.js';
-import { devBackbox } from './backboxes.js';
+import { boxEndsLen, devBackbox } from './backboxes.js';
 import { combNSpec } from './comb-n.js';
 import { comb3Spec, modelSpecTail } from './din-modules.js';
 import { feedInPoints, panelLugs } from './panel-wiring.js';
@@ -28,7 +28,7 @@ import { wireJointsSpec } from './wiring.js';
 function cableToBuy(e) {
   try {
     const R = wireRoute(e);
-    if (R && R.pts3 && R.pts3.length) return R.len + 2 * (S.elec.reserve || 0);
+    if (R && R.pts3 && R.pts3.length) return R.len + boxEndsLen(e).loop + 2 * (S.elec.reserve || 0);
   } catch (err) {
     console.error(err);
   }

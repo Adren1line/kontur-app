@@ -23,6 +23,7 @@ import { esc, grpOpts, sysOpts } from '../uikit/index.js';
 import { captionBox, devTagSpec, drawDev } from '../view2d/index.js';
 import { buildDev3 } from '../view3d/index.js';
 import { backboxGroup, backboxKey, boxWallHoles } from './backboxes.js';
+import { devFrameBodies } from './box-frame.js';
 import { devSetZ, devZEff } from './dev-height.js';
 import { devHostFlip } from './dev-host.js';
 import { blkSpec } from './devices-3d.js';
@@ -103,6 +104,8 @@ XT.dev = {
   k3tail: e => (e.kind === 'jbox' || e.kind === 'jboxc' ? jbSig(jbOfDev(e)) : backboxKey(e)),
   /** The niches of the backboxes in the wall. */
   wallPass: e => boxWallHoles(e),
+  /** The niches of the boxes and of the flush panel for the frame of the wall: the studs give way to them. */
+  frameBodies: e => devFrameBodies(e),
   build3: e => {
     const z = devZEff(e);
     const d = z === e.z ? e : { ...e, z };

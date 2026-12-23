@@ -25,6 +25,7 @@ import { avSlabU, hvHooksAv } from './air-calc.js';
 import { addPower, flexConnect, hvFollow, hvHooks, hvPorts, powerNear, powerRows, unitPower } from './air-units.js';
 import { acDetail, acOutDetail } from './clim-detail.js';
 import { climChecks, climCtlRows, climCtlSummary, climDrawPorts, climSpec, climSync } from './clim-ports.js';
+import { acFrameBodies } from './hvac-frame.js';
 
 /* кондиционеры: настенный сплит, канальный (с камерой статического давления, щелевыми решётками, возвратом с фильтром, помпой), кассетный;
    наружный блок (фасад/балкон/корзина), трасса: фреон (медь в изоляции), дренаж, межблочный кабель */
@@ -423,6 +424,28 @@ function acChambers(e, mb, box, L_, z, w, d, h) {
     mb.tri3(cs, a, c, b);
   }
 }
+/**
+ * The line set a unit draws itself (no separate lines, ac-lines.js): the axis moved across and up.
+ * @param {object} e air conditioner
+ * @returns {{off:(dx:number,dz:number)=>number[][], sepF:boolean, sepD:boolean}|null} sepF / sepD — the freon / the drain has its own line; null — nothing is drawn
+ */
+export function acLineSet(e) {
+  const R = acRoute(e),
+    sepF = acHasLine(e, 'freon'),
+    sepD = acHasLine(e, 'drain');
+  if (R.length < 2 || (sepF && sepD)) return null;
+  const pts = R.map(r => [r.p.x, r.p.y, r.z]);
+  const off = (dx, dz) =>
+    pts.map((p, i) => {
+      const a = pts[Math.max(0, i - 1)],
+        b = pts[Math.min(pts.length - 1, i + 1)];
+      const ux = b[0] - a[0],
+        uy = b[1] - a[1],
+        l = Math.hypot(ux, uy) || 1;
+      return [p[0] - (uy / l) * dx, p[1] + (ux / l) * dx, p[2] + dz];
+    });
+  return { off, sepF, sepD };
+}
 function acBuild(e, mb) {
   const D = acDim(e),
     z = acZ(e),
@@ -575,34 +598,23 @@ function acBuild(e, mb) {
   }
   if (O) acOutDetail(e, mb, ob_);
   // line set
-  const R = acRoute(e);
-  const sepF = acHasLine(e, 'freon'),
-    sepD = acHasLine(e, 'drain');
-  if (R.length > 1 && !(sepF && sepD)) {
-    const pp = ACP[cap];
-    const pts = R.map(r => [r.p.x, r.p.y, r.z]);
-    const off = (pts, dx, dz) =>
-      pts.map((p, i) => {
-        const a = pts[Math.max(0, i - 1)],
-          b = pts[Math.min(pts.length - 1, i + 1)];
-        const ux = b[0] - a[0],
-          uy = b[1] - a[1],
-          l = Math.hypot(ux, uy) || 1;
-        return [p[0] - (uy / l) * dx, p[1] + (ux / l) * dx, p[2] + dz];
-      });
-    const rp = roundPath(off(pts, -14, 0), 120).pts,
-      rg = roundPath(off(pts, 14, 0), 120).pts;
+  const LS = acLineSet(e);
+  if (LS) {
+    const pp = ACP[cap],
+      { off, sepF, sepD } = LS;
+    const rp = roundPath(off(-14, 0), 120).pts,
+      rg = roundPath(off(14, 0), 120).pts;
     if (!sepF) {
       mb.tag(`Медь ${pp[0]} (жидкость) в изоляции 9 мм`);
       mb.sweep(rp, pp[2] / 2 + 9, '#2e9d4a', 14);
       mb.tag(`Медь ${pp[1]} (газ) в изоляции 9 мм`);
       mb.sweep(rg, pp[3] / 2 + 9, '#2e9d4a', 14);
       mb.tag('Кабель межблочный');
-      mb.sweep(roundPath(off(pts, 0, 28), 120).pts, 5, '#3d4248', 10);
+      mb.sweep(roundPath(off(0, 28), 120).pts, 5, '#3d4248', 10);
     }
     if (!sepD) {
       mb.tag('Дренаж Ø16');
-      mb.sweep(roundPath(off(pts, 0, -38), 120).pts, 8, '#e6b800', 12);
+      mb.sweep(roundPath(off(0, -38), 120).pts, 8, '#e6b800', 12);
     }
   }
   return st;
@@ -655,6 +667,8 @@ export function acChecks(e) {
   return out;
 }
 XT.ac = {
+  /** The line set the unit draws itself, for the studs of the framed walls. */
+  frameBodies: acFrameBodies,
   /** The height of the bottom of the unit (`z`): the top of the body not above the top of the wall (a wall unit) / the underside of the slab (the others). */
   zLim: (e, k) => {
     if (k !== 'z' || (e.kind !== 'split' && e.kind !== 'duct')) return null;

@@ -144,7 +144,8 @@ export function wireStackPass() {
                 p.a[1] + p.uy
               ]) <
                 (p.gof + (R.gof || 20)) / 2 &&
-              !placedH.some(q => q.e === p.e && hopFits(sg, q, L)) &&
+              // in a wall there are no hops (wireHopPass): the later run goes lower
+              (R.method === 'wall' || !placedH.some(q => q.e === p.e && hopFits(sg, q, L))) &&
               (sg.zp = [p.e, p.a.map(Math.round), Math.round(p.ux), Math.round(p.uy), Math.round(p.L)])
           );
         if (hit || cross) {

@@ -3102,6 +3102,25 @@
     "view3d",
     "shell"
   ],
+  "1835-pc2-boxes-studs.test.js": [
+    "building",
+    "electrical",
+    "checks"
+  ],
+  "1836-pc2-lines-ducts-studs.test.js": [
+    "building",
+    "hvac",
+    "electrical",
+    "checks"
+  ],
+  "1839-pc2-boxes-browser.test.js": [
+    "building",
+    "electrical",
+    "hvac",
+    "checks",
+    "view3d",
+    "shell"
+  ],
   "1810-sb1-backbox-library.test.js": [
     "electrical",
     "catalog"
@@ -3114,6 +3133,54 @@
   "1812-sb1-backbox-browser.test.js": [
     "electrical",
     "view3d",
+    "building"
+  ],
+  "1830-mp2-long-elbow-data.test.js": [
+    "plumbing",
+    "building",
+    "checks"
+  ],
+  "1831-mp2-elbow-choice.test.js": [
+    "plumbing",
+    "building",
+    "checks"
+  ],
+  "1832-mp2-plywood-backing.test.js": [
+    "plumbing",
+    "building",
+    "checks"
+  ],
+  "1833-mp2-old-outlets.test.js": [
+    "plumbing",
+    "building",
+    "checks"
+  ],
+  "1834-mp2-browser.test.js": [
+    "plumbing",
+    "building",
+    "checks"
+  ],
+  "1860-dm1-water-between-studs.test.js": [
+    "plumbing",
+    "building",
+    "samples"
+  ],
+  "1861-dm1-conduits-round-box.test.js": [
+    "electrical",
+    "building"
+  ],
+  "1862-dm1-wiring-box-room.test.js": [
+    "electrical"
+  ],
+  "1863-dm1-demos-clean.test.js": [
+    "samples",
+    "building",
+    "electrical",
+    "plumbing"
+  ],
+  "1864-dm1-browser.test.js": [
+    "electrical",
+    "plumbing",
     "building"
   ]
 }

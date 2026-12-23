@@ -4,7 +4,7 @@
  * Checks of the electrical block (docs/validation.js runs them): flush boxes in columns and load-bearing / RC / plasterboard walls,
  * devices under a beam, wall chases in load-bearing walls, the branch in the middle of a wire, switches, device hosts, wire routes,
  * power supplies, ceiling lights, lighting calculations (lcalc), a socket near the washer / boiler / electric towel rail.
- * Orders of the rules: 30, 34, 36, 46, 60–66, 74, 84, 92 (one list for all blocks, see docs/validation.js).
+ * Orders of the rules: 30, 30.5, 34, 36, 46, 60–66, 74, 84, 92 (one list for all blocks, see docs/validation.js).
  *
  * Cross-discipline reads, kept in the block whose data the rule inspects:
  *  • «fix-socket» (order 46) reports a plumbing fixture (washer, boiler, electric towel rail) that has no socket nearby; it scans the
@@ -22,6 +22,7 @@ import { byId, isKnauf, isRC, wallInfo } from '../building/index.js';
 import { checkRule } from '../checks/index.js';
 import { DEVK } from '../routing/index.js';
 import { boxDepthIssues, boxEntryIssues, devBackbox } from './backboxes.js';
+import { devFrameIssues } from './box-frame.js';
 import { lightCeilIssues } from './ceiling-lights.js';
 import { devHostIssues } from './dev-host.js';
 import { FURN_SOCKET_REACH, furnConsumers } from './furn-load.js';
@@ -72,6 +73,16 @@ checkRule('dev-box', {
       boxDepthIssues(e, add_);
       boxEntryIssues(e, add_);
     }
+  }
+});
+/* A box or a flush panel on a stud of a framed wall that must stay (box-frame.js); the remark carries its buttons (`acts`). */
+checkRule('dev-frame', {
+  order: 30.5,
+  sweep: 'ents',
+  types: ['dev'],
+  visible: true,
+  each(e, { add: add_ }) {
+    for (const c of devFrameIssues(e)) add_(e, c.lvl, c.msg, c.p, c.acts);
   }
 });
 checkRule('dev-beam', {

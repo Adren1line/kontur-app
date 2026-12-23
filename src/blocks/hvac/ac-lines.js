@@ -24,6 +24,7 @@ import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
 import { drawEnt, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { ACD, ACK, ACP, acCap, acDim, acOutF, acZ } from './air-conditioners.js';
+import { aclFrameBodies } from './hvac-frame.js';
 
 const ACL_DRAIN = {
   hose16: { n: 'Дренажный шланг гофрированный Ø16', d: 16, col: '#e9ecef' },
@@ -38,7 +39,7 @@ const ACL_DEST = {
   pump: 'дренажная помпа → канализация'
 };
 /** recommended / minimal slope of the condensate drain (manufacturers: ≥ 1 %, better 2–3 %) */
-const ACL_IMIN = 0.01,
+export const ACL_IMIN = 0.01,
   ACL_IREC = 0.02;
 const ACL_COL = ACL_STD;
 
@@ -72,7 +73,7 @@ const capOf = e => {
     ? acCap(a)
     : [2.5, 3.5, 5, 7].reduce((b, c) => (Math.abs(c - (e.cap || 3.5)) < Math.abs(b - (e.cap || 3.5)) ? c : b), 3.5);
 };
-const drainOf = e => ACL_DRAIN[e.mat] || ACL_DRAIN.hose16;
+export const drainOf = e => ACL_DRAIN[e.mat] || ACL_DRAIN.hose16;
 export const aclD = e => (e.kind === 'drain' ? drainOf(e).d : ACP[capOf(e)][3]);
 
 /** Elevations of the vertices (axis). Freon: explicit z or the previous one; drain: previous minus slope × run. */
@@ -359,6 +360,43 @@ function aclDraw(e, color, o, ghost) {
   ctx.restore();
 }
 
+/**
+ * The two tubes of a freon line side by side: across the line on its level runs; on an upright piece they stay as on the level run next to it (a line that
+ * only goes up inside a wall — along the wall, else the pair would come out of it).
+ * @param {object} e freon line
+ * @returns {{pp:Array, ins:number, g:number, side:(dx:number,dz:number)=>number[][]}} pp — the tubes (ACP), ins — the insulation, g — half the distance between
+ *   the axes, side — the points of the axis moved by dx across the line and by dz up
+ */
+export function aclPair(e) {
+  const pp = ACP[capOf(e)],
+    ins = +e.ins || 9,
+    zs = aclZ(e),
+    pts = e.pts.map((p, i) => [p.x, p.y, zs[i]]);
+  const dir = (a, b) => {
+    const x = b[0] - a[0],
+      y = b[1] - a[1],
+      l = Math.hypot(x, y);
+    return l < 1 ? null : [x / l, y / l];
+  };
+  const near = i => {
+    for (let k = 1; k < pts.length; k++) {
+      const u =
+        (i - k >= 0 && dir(pts[i - k], pts[i - k + 1])) || (i + k < pts.length && dir(pts[i + k - 1], pts[i + k]));
+      if (u) return u;
+    }
+    const w = query('wall').find(q => q.a && q.b && dist(segPt(q.a, q.b, e.pts[i]), e.pts[i]) <= q.th / 2);
+    const u = w ? nrm(sub(w.b, w.a)) : null;
+    return u ? [u.y, -u.x] : [1, 0];
+  };
+  const D = pts.map((p, i) => dir(pts[Math.max(0, i - 1)], pts[Math.min(pts.length - 1, i + 1)]) || near(i));
+  return {
+    pp,
+    ins,
+    g: pp[3] / 2 + ins + 3,
+    side: (dx, dz) => pts.map((p, i) => [p[0] - D[i][1] * dx, p[1] + D[i][0] * dx, p[2] + dz])
+  };
+}
+
 /* ---------- 3D ---------- */
 function aclBuild(e) {
   const mb = MB();
@@ -366,25 +404,7 @@ function aclBuild(e) {
   const pts = e.pts.map((p, i) => [p.x, p.y, zs[i]]);
   if (pts.length < 2) return [];
   if (e.kind === 'freon') {
-    const pp = ACP[capOf(e)];
-    const ins = +e.ins || 9;
-    const side = (dx, dz) =>
-      pts.map((p, i) => {
-        const a = pts[Math.max(0, i - 1)],
-          b = pts[Math.min(pts.length - 1, i + 1)];
-        let ux = b[0] - a[0],
-          uy = b[1] - a[1];
-        const l = Math.hypot(ux, uy);
-        if (l < 1) {
-          ux = 1;
-          uy = 0;
-        } else {
-          ux /= l;
-          uy /= l;
-        }
-        return [p[0] - uy * dx, p[1] + ux * dx, p[2] + dz];
-      });
-    const g = pp[3] / 2 + ins + 3;
+    const { pp, ins, g, side } = aclPair(e);
     mb.tag(`Медь ${pp[0]} (жидкость) в изоляции ${ins} мм`);
     mb.sweep(roundPath(side(-g, 0), 110).pts, pp[2] / 2 + ins, ACL_STD.freon, 14);
     mb.tag(`Медь ${pp[1]} (газ) в изоляции ${ins} мм`);
@@ -452,6 +472,8 @@ XT.acl = {
   draw: aclDraw,
   k3: e => [aclZ(e), e.kind === 'freon' ? capOf(e) : 0],
   build3: aclBuild,
+  /** The tubes / the drain for the studs of the framed walls. */
+  frameBodies: aclFrameBodies,
   group: e => (e.kind === 'drain' ? 'Дренаж кондиционера' : 'Фреонопровод'),
   panel(e) {
     const zs = aclZ(e);

@@ -9,7 +9,8 @@ import { dot, mul, plural } from '../../../core/geom.js';
 import { changed, pushUndo } from '../../../core/history.js';
 import { log } from '../../uikit/index.js';
 import { profsAll } from '../build-catalog.js';
-import { FRAME_GAP } from './frame-bodies.js';
+import { FRAME_GAP, PIPE_WORD, frameClash } from './frame-bodies.js';
+import { layoutShiftAct } from './frame-shift.js';
 import { KN, computeType, findOrMakeType, isMasonryCls, typeOf } from './wall-types.js';
 import { byId, shiftWalls, syncWalls, wallInfo } from './walls.js';
 
@@ -29,7 +30,7 @@ export function planWay(w, sg) {
 /** How far the wall must go across itself (along its normal, mm, signed) for the pipe of the clash h to get clear; null — a shift does not help. */
 function wallShiftOf(h) {
   const { b, y } = h,
-    R = b.r,
+    R = b.ry,
     K = FRAME_GAP.keep;
   if (h.k === 'lining') return h.frame.y0 >= h.gap.y1 - 0.1 ? y + R + K - h.frame.y0 : y - R - K - h.frame.y1;
   let lo, hi, r;
@@ -47,7 +48,7 @@ function widerType(h) {
   const t = typeOf(h.w);
   if (!t || (h.k !== 'board' && h.k !== 'hole')) return null;
   const board = h.k === 'board';
-  const need = board ? 2 * h.b.r + 2 * FRAME_GAP.min : 2 * h.r;
+  const need = board ? 2 * h.b.ry + 2 * FRAME_GAP.min : 2 * h.r;
   const room = board ? h.r1 - h.r0 : h.y1 - h.y0;
   if (!(room < need) || room > 1e6) return null; // wide enough: a shift of the wall solves it
   const nt = JSON.parse(JSON.stringify(t));
@@ -113,7 +114,7 @@ function wallShiftBy(id, s) {
     shiftWalls(new Map([[w.id, mul(n, base - baseAt(w))]]));
   } else shiftWalls(new Map([[w.id, mul(n, s)]]));
   changed();
-  log(`Стена №${w.id}: ${base != null ? 'облицовка сдвинута' : 'сдвинута'} на ${mmTxt(Math.abs(s))} мм от трубы`);
+  log(`Стена №${w.id}: ${base != null ? 'облицовка сдвинута' : 'сдвинута'} на ${mmTxt(Math.abs(s))} мм`);
   return true;
 }
 /** Gives the wall another type (a wider profile), its location line stays. One step of undo. */
@@ -131,9 +132,10 @@ function wallTypeSet(id, t, name) {
  * @param {object} h a clash of frameClash
  * @returns {{l:string, t:string, run:()=>void}[]} l — the caption of the button, t — its tip
  */
-export function frameActs(h) {
+function frameActs(h) {
   const out = [];
   const w = h.w;
+  const W = h.b.src.word || PIPE_WORD;
   const s0 = wallShiftOf(h);
   if (s0 != null && Math.abs(s0) > 0.05) {
     const s = Math.sign(s0) * Math.ceil(Math.abs(s0) - 0.01);
@@ -141,8 +143,8 @@ export function frameActs(h) {
     out.push({
       l: `Сдвинуть ${lin ? 'облицовку' : 'стену'} на ${Math.abs(s)} мм`,
       t: lin
-        ? 'Облицовка отходит от трубы; примыкающие стены и проёмы — вместе с ней. Размер помещения изменится.'
-        : 'Стена смещается так, чтобы труба встала в полость; примыкающие стены и проёмы — вместе с ней. Размер помещения изменится.',
+        ? `Облицовка отходит от ${W.gen}; примыкающие стены и проёмы — вместе с ней. Размер помещения изменится.`
+        : `Стена смещается так, чтобы принять ${W.acc} в полость; примыкающие стены и проёмы — вместе с ней. Размер помещения изменится.`,
       run: () => wallShiftBy(w.id, s)
     });
   }
@@ -162,29 +164,38 @@ export function frameActs(h) {
  */
 export function frameClashText(h) {
   const { b, w } = h,
+    W = b.src.word || PIPE_WORD,
     n = b.src.label || 'Труба',
     at = `стена №${w.id}`;
   if (h.k === 'lining')
-    return `${n} заходит в каркас облицовки на ${Math.round(h.mm)} мм (${at}): стойки и направляющие не встанут на проектное место — сдвиньте трубу или облицовку.`;
+    return `${n} заходит в каркас облицовки на ${Math.round(h.mm)} мм (${at}): стойки и направляющие не встанут на проектное место — сдвиньте ${W.acc} или облицовку.`;
   if (h.k === 'board') {
     const room = h.r1 - h.r0,
-      thick = 2 * b.r + 2 * FRAME_GAP.min > room;
+      thick = 2 * b.ry + 2 * FRAME_GAP.min > room;
     return (
       `${n} выходит из полости каркаса в листы на ${mmTxt(h.mm)} мм (${at}): ` +
       (thick
-        ? `с изоляцией ${mmTxt(2 * b.r)} мм, в полости ${mmTxt(room)} мм — нужен профиль шире, двойной раздвинутый каркас (С116) или облицовка с зазором.`
-        : 'сдвиньте трубу или стену.')
+        ? `с изоляцией ${mmTxt(2 * b.ry)} мм, в полости ${mmTxt(room)} мм — нужен профиль шире, двойной раздвинутый каркас (С116) или облицовка с зазором.`
+        : `сдвиньте ${W.acc} или стену.`)
     );
   }
   if (h.k === 'hole')
-    return `${n} вдоль стены (${at}): отверстие Ø${mmTxt(2 * h.r)} не умещается в стенку профиля ${mmTxt(h.y1 - h.y0)} мм — ведите трубу по оси профиля или возьмите профиль шире.`;
+    return `${n} вдоль стены (${at}): отверстие Ø${mmTxt(2 * h.r)} не умещается в стенку профиля ${mmTxt(h.y1 - h.y0)} мм — ведите ${W.acc} по оси профиля или возьмите профиль шире.`;
+  if (h.k === 'slope') {
+    const N = h.xs.size;
+    return (
+      `${n} идёт вдоль стены сквозь стойки каркаса (${N} ${plural(N, 'стойка', 'стойки', 'стоек')}, ${at}): отверстия в стойках идут ` +
+      (h.fall > 1e-4 ? `с уклоном ${mmTxt(h.fall * 100)} %` : h.fall < -1e-4 ? 'с подъёмом' : 'без уклона') +
+      `, а нужно не меньше ${mmTxt(b.src.fall * 100)} % — вода встанет. Задайте уклон трассы: каждое следующее отверстие ниже предыдущего.`
+    );
+  }
   if (h.k === 'along') {
     const N = h.xs.size;
     return (
       `${n} идёт вдоль стены сквозь стойки каркаса (${N} ${plural(N, 'стойка', 'стойки', 'стоек')}, ${at}): ` +
       (b.src.sewer
         ? 'канализацию сквозь стойки не ведут'
-        : 'сквозь стойки проходит только водоснабжение и отопление Ø16–20 в гофре') +
+        : b.src.no || 'сквозь стойки проходит только водоснабжение и отопление Ø16–20 в гофре') +
       ' — измените трассу, возьмите двойной раздвинутый каркас (С116) или облицовку с зазором.'
     );
   }
@@ -193,8 +204,37 @@ export function frameClashText(h) {
     h.plus ? `на ${h.plus} мм ${planWay(w, 1)}` : ''
   ].filter(Boolean);
   if (h.minus && h.plus && h.plus < h.minus) go.reverse();
+  if (h.big)
+    return (
+      `${n} шириной ${mmTxt(h.big)} мм не помещается между стойками каркаса (${at}): в свету ${mmTxt(h.room)} мм, с зазором ${FRAME_GAP.min} мм на сторону нужно ${mmTxt(h.big + 2 * FRAME_GAP.min)} мм — ` +
+      `разделите ${W.acc} на два или выберите тип стены с большим шагом стоек${go.length ? `; место без стойки, которую нельзя подвинуть, — ${go.join(' или ')}` : ''}.`
+    );
   return (
     `${n} ${h.mm > 0.5 ? 'попадает на стойку каркаса' : `ближе ${FRAME_GAP.min} мм к стойке каркаса`} (${at}): ${h.why}, её не сдвинуть — ` +
-    (go.length ? `сдвиньте трубу ${go.join(' или ')}.` : 'перенесите трубу в другой пролёт между стойками.')
+    (go.length ? `сдвиньте ${W.acc} ${go.join(' или ')}.` : `перенесите ${W.acc} в другой пролёт между стойками.`)
   );
+}
+/**
+ * The remarks about the clashes of an element (a pipe, a device, a duct…) with the frames of the walls, with the buttons of both sides: the element moved
+ * (its owner gives that), the layout of the wall moved, the wall moved or its profile wider.
+ * @param {object} e the element whose type gives `frameBodies`
+ * @param {(h:object)=>({h?:object,acts?:object[],tail?:string})} [side] what the owner of the element adds to a clash of frameClash: `h` — the clash with its
+ *   own ways (minus / plus), acts — its buttons (they go first), tail — words after the text
+ * @returns {{lvl:string,msg:string,p:object,acts:object[]}[]}
+ */
+export function frameIssues(e, side) {
+  return (frameClash().get(e.id) || []).map(h => {
+    const s = (side && side(h)) || {};
+    // a stud under a joint of the sheets: the element goes, or the whole layout of the wall does
+    const lay = layoutShiftAct(h);
+    return {
+      lvl: 'bad',
+      msg:
+        frameClashText(s.h || h) +
+        (s.tail || '') +
+        (lay.why ? ` Раскладку стоек и листов не сдвинуть: ${lay.why}.` : ''),
+      p: h.p,
+      acts: [...(s.acts || []), ...(lay.act ? [lay.act] : []), ...frameActs(h)]
+    };
+  });
 }

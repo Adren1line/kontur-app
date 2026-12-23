@@ -37,7 +37,8 @@
         rot: 0,
         host: w.id,
         z: 0,
-        cfg: { ...FIXK.wout.cfg(), ...FIXK.wout.cfgNew(), sew: 0, ...cfg },
+        // the outlets as v59.256 made them (the elbow and the backing of the new ones — tests 1831–1833)
+        cfg: { ...FIXK.wout.cfg(), ...FIXK.wout.cfgNew(), elb: undefined, bar: undefined, sew: 0, ...cfg },
         layer: 'Сантехника'
       });
       documentState.docVer++;

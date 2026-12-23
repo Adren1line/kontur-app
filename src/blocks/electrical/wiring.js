@@ -13,6 +13,7 @@ import { LV, byId, lvCur, lvNeighbour, roomAt, setTimeout0, withLevel } from '..
 import { addEntNoUndo } from '../drafting/index.js';
 import { DEVK, METHODS, methodZ, plen, wireLen } from '../routing/index.js';
 import { log } from '../uikit/index.js';
+import { boxRoom } from './backboxes.js';
 import { wireKind } from './cables.js';
 import { MODK, hasSock } from './devices.js';
 import { criseChannel, criseEnsure, criseExtra, crisePair } from './level-risers.js';
@@ -148,6 +149,29 @@ function bindLightsToKeys() {
   }
   return bound;
 }
+/** What a cable that goes past a full box to its lower knock-outs costs in the choice of a tree, mm of cable: a longer way is better than one more loop round the box. */
+const LOOP_COST = 1500;
+/**
+ * The places in the boxes of the devices for the cables of a tree: a device takes the cables by the knock-outs of its box (boxRoom, backboxes.js), a cable
+ * that has to go round the box costs LOOP_COST, a full device is passed by while another one is left.
+ * @param {object[]} wires the cables that are laid already
+ * @returns {{take:(d:object, n?:number)=>void, cost:(d:object)=>number}} take — n cables more come to the device, cost — of one more cable at it, mm
+ */
+function boxPlaces(wires) {
+  const room = new Map(),
+    used = new Map();
+  const take = (d, n = 1) => used.set(d.id, (used.get(d.id) || 0) + n);
+  for (const w of wires) for (const id of [w.from, w.to]) if (id != null) take({ id });
+  return {
+    take,
+    cost(d) {
+      if (!room.has(d.id)) room.set(d.id, boxRoom(d));
+      const n = used.get(d.id) || 0,
+        q = room.get(d.id);
+      return n < q.up ? 0 : n < q.all ? LOOP_COST : 1e7;
+    }
+  };
+}
 /** Rebuilds all the wiring: lights get their switch keys, then the feed, switched lines, light chains and socket lines are drawn. */
 export function optimizeWiring() {
   const pd = S.ents.find(e => e.type === 'dev' && e.kind === 'panel' && visible(e));
@@ -208,17 +232,21 @@ export function optimizeWiring() {
     made++;
     lenA += plen(pts);
   };
+  const places = boxPlaces(S.ents.filter(w => w.type === 'wire'));
   const prim = (roots, nodes, cb, one) => {
     let conn = roots.slice();
+    for (const d of nodes) if (!conn.includes(d)) places.take(d); // the cable it gets its power by
     let rest = nodes.filter(n => !conn.includes(n));
     while (rest.length) {
       let best = null;
+      const from = conn.map(c => [c, places.cost(c)]);
       for (const d of rest)
-        for (const c of conn) {
-          const v = md(c, d);
+        for (const [c, k] of from) {
+          const v = md(c, d) + k;
           if (!best || v < best.v) best = { c, d, v };
         }
       cb(best.c, best.d);
+      places.take(best.c);
       if (one && roots.includes(best.c)) conn = conn.filter(x => !roots.includes(x));
       conn.push(best.d);
       rest = rest.filter(x => x !== best.d);
@@ -233,13 +261,23 @@ export function optimizeWiring() {
     const keyed = gl.filter(l => l.swk);
     const sws = [...new Set(keyed.map(l => +l.swk.split('|')[0]))].map(byId).filter(Boolean);
     for (const s_ of devs.filter(isSwitch)) if (!sws.includes(s_) && !hasSock(s_)) sws.push(s_);
+    // every key with lights has a cable of its own from the switch: its place is kept
+    const keyL = new Map(
+      sws.map(s_ => [
+        s_,
+        switchKeys(s_)
+          .map(k => [k, keyed.filter(l => l.swk === s_.id + '|' + k.id)])
+          .filter(q => q[1].length)
+      ])
+    );
+    for (const [s_, q] of keyL) places.take(s_, q.length);
     // 1) feed: panel → switches (through switch boxes, shortest tree)
     if (sws.length) prim([pd], sws, (a, b) => mk(a, b, g, lightM, null, 'lfeed'), true);
     // 2) switched lines: per key, lights chained from the switch
     for (const s_ of sws) {
-      for (const k of switchKeys(s_)) {
-        const L = keyed.filter(l => l.swk === s_.id + '|' + k.id);
-        if (L.length) prim([s_], L, (a, b) => mk(a, b, g, lightM, { dev: s_.id, key: k.id }));
+      for (const [k, L] of keyL.get(s_)) {
+        places.take(s_, -1);
+        prim([s_], L, (a, b) => mk(a, b, g, lightM, { dev: s_.id, key: k.id }));
       }
     }
     // 3) lights without a switch — permanent supply, chained to the nearest powered point of this group
@@ -301,12 +339,13 @@ function groupTree(root, g, devs, md, o) {
   }
   let rest = devs.filter(d => !conn.has(d.id));
   let made = 0;
+  const places = boxPlaces(S.ents.filter(w => w.type === 'wire'));
   while (rest.length) {
     let best = null;
+    const from = [...conn].map(id => [byId(id), places.cost(byId(id))]);
     for (const d of rest)
-      for (const cid of conn) {
-        const c = byId(cid);
-        const v = md(c, d);
+      for (const [c, k] of from) {
+        const v = md(c, d) + k;
         if (!best || v < best.v) best = { d, c, v };
       }
     const a = best.c,
@@ -337,6 +376,8 @@ function groupTree(root, g, devs, md, o) {
       layer: ensureLayer('Электрика')
     });
     made++;
+    places.take(a);
+    places.take(b);
     conn.add(b.id);
     rest = rest.filter(x => x !== b);
   }

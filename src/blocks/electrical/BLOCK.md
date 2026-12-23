@@ -39,7 +39,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/electrical/index.js` (89 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (150 из 239) используются только внутри блока.
+Точка входа блока — `src/blocks/electrical/index.js` (89 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (158 из 247) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -139,18 +139,18 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 26 / 144 | ок |
+| geometry | 0 | 27 / 147 | ок |
 | kernel | 0 | 12 / 27 | ок |
-| model | 1 | 31 / 129 | ок |
+| model | 1 | 32 / 132 | ок |
 | catalog | 2 | 6 / 15 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 6 / 9 | ок |
-| routing | 2 | 22 / 69 | ок |
+| routing | 2 | 23 / 72 | ок |
 | spec | 2 | 2 / 5 | ок |
 | uikit | 2 | 16 / 40 | ок |
 | view2d | 2 | 10 / 30 | ок |
 | view3d | 2 | 13 / 18 | ок |
-| building | 3a | 19 / 55 | ок |
+| building | 3a | 20 / 63 | ок |
 | drafting | 3a | 2 / 2 | мимо depends |
 | plumbing | 3b | 2 / 4 | мимо depends, между 3b |
 | views | 3b | 1 / 1 | мимо depends, между 3b |
@@ -180,21 +180,22 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/electrical/auto-wiring.js` | 175 | Wire to a light as soon as it is assigned to a switch key, merged into the existing line of that key |
-| `src/blocks/electrical/backboxes.js` | 419 | The backboxes behind sockets, switches and wall panels: the models of the library (catalog/backbox.js) put together into a block of posts, the knock-outs opene… |
-| `src/blocks/electrical/cable-hops.js` | 516 | Cables crossing other cables or pipes hop over/under them (3D route, specification) |
+| `src/blocks/electrical/backboxes.js` | 571 | The backboxes behind sockets, switches and wall panels: the models of the library (catalog/backbox.js) put together into a block of posts, the knock-outs opene… |
+| `src/blocks/electrical/box-frame.js` | 152 | The boxes of the devices and the frame of the framed walls: the niches the studs are fitted to (XT.dev.frameBodies — building/walls/frame-bodies.js) and the re… |
+| `src/blocks/electrical/cable-hops.js` | 517 | Cables crossing other cables or pipes hop over/under them (3D route, specification) |
 | `src/blocks/electrical/cables.js` | 137 | Cables, corrugated conduits, colours by purpose |
 | `src/blocks/electrical/ceiling-lights.js` | 284 | Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and reinforcement |
-| `src/blocks/electrical/checks-electrical.js` | 185 | Checks of the electrical block (docs/validation.js runs them): flush boxes in columns and load-bearing / RC / plasterboard walls, devices under a beam, wall ch… |
+| `src/blocks/electrical/checks-electrical.js` | 196 | Checks of the electrical block (docs/validation.js runs them): flush boxes in columns and load-bearing / RC / plasterboard walls, devices under a beam, wall ch… |
 | `src/blocks/electrical/comb-n.js` | 190 | The blue comb bus N and the feed-in terminals of the combs (TASK-ph1, the sample of the owner `use-3pn.jpg`: «Системы 3P+N» — the white comb BS9 3/12 of the ph… |
 | `src/blocks/electrical/dev-host.js` | 156 | Wall-mounted devices (sockets, switches, panels, data outlets…) stay on the face of their wall |
-| `src/blocks/electrical/dev-xt.js` | 233 | XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry… |
+| `src/blocks/electrical/dev-xt.js` | 236 | XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry… |
 | `src/blocks/electrical/device-series.js` | 141 | Wiring-device series (Schneider AtlasDesign / ArtGallery / flush): palettes, frame materials, block defaults and panel rows |
 | `src/blocks/electrical/devices-3d.js` | 381 | 3D models of socket/switch blocks: frames with a window per post, mechanisms (Schuko, RJ45, TV, keys) |
 | `src/blocks/electrical/devices.js` | 287 | Modular wiring devices: mechanisms, back boxes, the block panel, keys of switches |
 | `src/blocks/electrical/din-modules.js` | 919 | Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of real ones: - the common body of a module: a rear block 90 mm high, the terminal sh… |
 | `src/blocks/electrical/elec-api.js` | 86 | Writes into the key S.elec that the block `electrical` owns, as functions: other blocks call these instead of assigning S.elec themselves |
 | `src/blocks/electrical/furn-load.js` | 58 | 230 V consumers that furniture carries (hook `XT.<type>.elecLoad`: furniture with SERVO-DRIVE — the Blum power supply, 72 W) and the socket that feeds them |
-| `src/blocks/electrical/junction-boxes.js` | 670 | Junction boxes of the wiring: the size from the number of cables coming in, what is joined to what inside, the load |
+| `src/blocks/electrical/junction-boxes.js` | 672 | Junction boxes of the wiring: the size from the number of cables coming in, what is joined to what inside, the load |
 | `src/blocks/electrical/led-lines.js` | 827 | Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — one tool: a click on a niche (or on anything that offers lighting lines: XT[type].ledSegs(e, mode) —… |
 | `src/blocks/electrical/lights.js` | 959 | Light fittings: kinds, parameters, 3D models, light settings panel |
 | `src/blocks/electrical/panel-front.js` | 653 | The front drawing of the panel (the «Сборка» tab of the panel and the inserted drawing «Щит» of a sheet), drawn like a wiring diagram of a fitter (the sample o… |
@@ -205,17 +206,17 @@
 | `src/blocks/electrical/pendants.js` | 736 | Pendant lights and chandeliers: the catalogue of shades (forms), suspensions and canopies, the layout of a fixture (where the shades hang, how deep it reaches)… |
 | `src/blocks/electrical/photometry.js` | 681 | Lighting calculation |
 | `src/blocks/electrical/power-supplies.js` | 558 | Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-voltage power supply system: consumers on 24/48 V are fed from power supplies placed in the a… |
-| `src/blocks/electrical/routing.js` | 1808 | Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification |
+| `src/blocks/electrical/routing.js` | 1826 | Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification |
 | `src/blocks/electrical/spec-electrical.js` | 154 | Specification sections of the electrical block: the «Электрика» table (devices, junction / mounting boxes, cables) and the tables that are filled through put()… |
 | `src/blocks/electrical/tracks.js` | 1053 | Track lighting: track geometry, stock cutting, connectors, drivers, track modules |
 | `src/blocks/electrical/ved-electrical.js` | 389 | Sources of ведомостей of the electrical block: ведомость групп щита, кабельный журнал, розетки и выключатели, светильники, щитовое оборудование и коробки (regi… |
 | `src/blocks/electrical/wire-colors.js` | 245 | Wire colours by purpose, shaded by the load the wire carries: - sockets (230 V) — orange, pale → deep as the load grows; - lighting (230 V) — yellow, the same… |
 | `src/blocks/electrical/wire-flow.js` | 162 | Путь и направление тока кабельной трассы: вся линия группы от щита через коробки и выключатели до устройств |
-| `src/blocks/electrical/wire-parts.js` | 310 | Shaped parts of the hidden wiring in 3D: - corrugated PVC conduit (smooth from afar, ribbed near the camera); - fixing of the conduit on the slab: a dowel clam… |
+| `src/blocks/electrical/wire-parts.js` | 333 | Shaped parts of the hidden wiring in 3D: - corrugated PVC conduit (smooth from afar, ribbed near the camera); - fixing of the conduit on the slab: a dowel clam… |
 | `src/blocks/electrical/wire-xt.js` | 228 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
-| `src/blocks/electrical/wiring.js` | 754 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
+| `src/blocks/electrical/wiring.js` | 795 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 35 модулей, 18007 строк.
+Итого: 36 модулей, 18410 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -229,10 +230,13 @@
 - Подвесной светильник без новых параметров `lc` (`pendIsNew` ложь) строится прежней моделью и не попадает в проверку высоты `pendant-height`: старые проекты не меняются. Новые ключи `lc`: `arr`, `step`, `dh`, `susp`, `scol`, `nsus`, `swag`, `by`, `low`, `canopy`, `rings`, `base`, `lampW`, `pcol`, `pmat`, `over`, `topz`.
 - Типы dev и wire — встроенные (switch), в XT не зарегистрированы (block.json, notes).
 
+- Каждая гофра входит в свой ввод подрозетника: сначала вводы со стороны трассы, лишние идут рядом с коробкой к нижним (верхним) косым вводам, если сбоку нет проёма, соседнего блока и несдвигаемой стойки; гофра больше любого ввода кончается перед коробкой, внутрь входит кабель (backboxes.js `boxEntries`; тест 1861). Дерево проводки не сводит в коробку больше кабелей, чем она принимает, пока есть другой путь (wiring.js `boxPlaces`; тест 1862).
+
 ## Типовые задачи → куда смотреть
 
 - провод, его трасса, ключ выключателя → src/blocks/electrical/wiring, src/blocks/electrical/routing
-- подрозетник: марка, сцепка постов, ввод гофры, ниша в стене → src/blocks/electrical/backboxes (данные — src/blocks/catalog/backbox)
+- подрозетник: марка, сцепка постов, ввод гофры, обход лишних гофр к вводам с другой стороны (`wrapSlots`, `besideFree`), кабель без гофры (`boxBareEnd`), ниша в стене → src/blocks/electrical/backboxes (данные — src/blocks/catalog/backbox)
+- подрозетник, распаячная коробка, встраиваемый щит на стойке каркаса ГКЛ: ниша для подгонки стоек и замечание с кнопками → src/blocks/electrical/box-frame.js (`devFrameBodies`, `devFrameIssues`; правило «dev-frame»); тесты 1835, 1839
 - розетка или выключатель на стене → src/blocks/electrical/devices, src/blocks/electrical/dev-host
 - щит: модули, схема, проводка внутри → src/blocks/electrical/panel, src/blocks/electrical/din-modules, src/blocks/electrical/panel-wiring; вкладка «Щит» окна «Инженерные системы» (`renderPanelTab`) — внутренние вкладки `.wtabs.sub` (стили — src/styles/zz-windows-engineering.css)
 - светильник, светорасчёт, подсветка полок и ниш → src/blocks/electrical/lights, src/blocks/electrical/photometry, src/blocks/electrical/led-lines

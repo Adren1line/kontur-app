@@ -36,6 +36,7 @@ import { NV_TIGHT, nvBarRect, nvOffCatalog, nvTightName, nvTightOf } from './duc
 import { ductElbows, ductLib, ductSysRows, ductTurns, rectJoinName } from './duct-fittings.js';
 import { ductJointsKey } from './duct-joints.js';
 import { ductWallCrossings, ductWallPasses } from './duct-penetrations.js';
+import { ductFrameBodies } from './hvac-frame.js';
 import { PVC_MAT, PVC_SIZES, isPvc, pvcSpec } from './pvc-ducts.js';
 import { ventLinkInfo } from './vent-links.js';
 
@@ -145,6 +146,8 @@ XT.duct = {
   build3: e => buildDuct3(e, ductTransitions(e)),
   /** The holes the duct makes in the walls it passes: the wall cuts a channel along the axis of every pass (building/walls/wall-passes.js). */
   wallPass: ductWallPasses,
+  /** The duct with its insulation for the studs of the framed walls. */
+  frameBodies: ductFrameBodies,
   /**
    * IFC export: the duct as solids — a disk swept along the axis (round or flexible) or a bar per segment (rectangular).
    * @param {object} e the duct

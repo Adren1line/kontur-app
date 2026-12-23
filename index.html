@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-wdCFT/ZYPlNWIS8BWVYn1UqqYXWzXeNLz9aSdWAdMxw=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-EDMA7SuwDx9IQHduxZGimf6nSaELFHar6Ew3JFU5bMk=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14840,7 +14840,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.256</div>
+  <div class="kl-ver">v59.257</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -22007,7 +22007,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.256';
+const APP_VER = '59.257';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -22459,6 +22459,7 @@ function ovResolve(id, vp, x) {
  * @property {(e)=>{p,k,area?}[]} keys   snap key points (k: 'end' | 'mid' | 'ins' | 'cen' | 'quad' | …; area — capture radius of a 'cen' around the point, mm)
  * @property {string} ovl              the calculation overlay this element is (id of core/overlays.js): in the state «нет» it is not drawn, not picked, gives no snaps (it is still calculated); «тускло» — drawn paler
  * @property {(e)=>boolean} snapOnly      the snaps of this element are only its keys: no «Ближайшая» / «Нормаль» / «Пересечение» by its prims and no snaps to the edges of its 3D (lights)
+ * @property {(e)=>Point[]} dimPts         the measured points of a dimension on the plan: an element on one of them is placed by it (blocks/building/walls/frame-slide.js tells about it before a shift). Type: dim
  * @property {(e)=>Point[]} sample        points that represent the element (zoom extents, box selection)
  * @property {(n,e,f,dA)=>void} map       copy geometry of e into n mapped by f (move/rotate/mirror/scale), dA = rotation
  * @property {(n,e,f,th)=>void} mirror    called after map when the element is mirrored (f = reflection, th = mirror angle): fixes what a plain map cannot (a wall swaps its ends)
@@ -22477,7 +22478,7 @@ function ovResolve(id, vp, x) {
  * @property {boolean} floorFinFoot  with `floorFin`: the `cut(e,'floor')` (or CUTK) of the element is its footprint, and the generic code turns it from a cutter of the whole floor into a cutter of the finish only (planCutters: no cutter for 'floor', the footprint for 'cover' when the property is off). Without it the type gives the cutters itself (a wall: its body for 'floor', the inside of an island for 'cover'). Types: col, gbody, solid, fix
  * @property {(e,where:'floor'|'ceil')=>({depth:number,kind:string}|null)} cutFrame  the cut of this element has its own frame (a curtain niche: edge track, hangers, a board of `depth` mm); null — no frame. Read by blocks/building/slabs/ceilings.js (frameEdgesOf: the edges of the ceiling cut that run along a framed cutter) and blocks/finishes/checks-finishes.js. Type: curtain (needs `cut`)
  * @property {(e,level)=>({polys:Point[][],z0:number,z1:number}|null)} slabHole  the hole the element makes itself in the slabs it crosses (a riser, a vent shaft): contours in the plan and the height range from the floor of `level`, mm; null — no hole. Read by blocks/building/slabs/slab-pass.js for every element of every level that crosses a slab by height. Types: fix (passes to FIXK[kind].slabHole: the riser kinds of plumbing/risers.js), vshaft, asm (the vertical pipes of an assembly that leave their level: assembly/asm-type.js)
- * @property {(e)=>Array<{a:number[],b:number[],r:number,rh?:number,d?:number,i?:number,sewer?:boolean,thru?:boolean,own?:number[],label?:string}>} frameBodies  the bodies of an engineering route the studs of the framed walls are fitted to (blocks/building/walls/frame-bodies.js; unlike `bodies` they are not checked against each other): capsules a–b ([x, y, z], z from the floor of the level, mm) of the radius r with the insulation; rh — the radius with the sleeve (the hole in a stud), d — the nominal size, sewer — the sewage (never through the studs along the wall), thru — may pass through the studs, own — ids of the walls it is laid in on purpose, i — the run of the element, label — the name for the remarks. Types: pipe, fix (passes to FIXK[kind].frameBodies: the risers), asm
+ * @property {(e)=>Array<{a:number[],b:number[],r?:number,sec?:number[][],rh?:number,d?:number,i?:number,sewer?:boolean,thru?:boolean,own?:number[],label?:string,wall?:number,trim?:boolean,noTrim?:boolean,no?:string,fall?:number,word?:{nom:string,acc:string,gen:string}}>} frameBodies  what the studs of the framed walls are fitted to: the runs of an engineering route or a box sunk into the wall (blocks/building/walls/frame-bodies.js; unlike `bodies` they are not checked against each other). A run a–b ([x, y, z], z from the floor of the level, mm) — a capsule of the radius r with the insulation, or with `sec` (two half-vectors of a rectangular section) a bar with square ends; rh — the radius with the sleeve (the hole in a stud), d — the nominal size, sewer — the sewage (never through the studs along the wall), thru — may pass through the studs, fall — the least slope from a to b its holes must keep, no — the words why it may not pass, own — ids of the walls it is laid in on purpose, wall — the only wall it is judged in (a niche), trim — wider than a bay it gets a framed opening, noTrim — the frame of a build-up makes no trimmers round it, i — the run of the element, label — the name for the remarks, word — the words for the buttons. The element puts the remarks itself by its check rule (frameIssues of building). Types: pipe, fix (passes to FIXK[kind].frameBodies: the risers), asm, dev (the backboxes, the flush panel), duct, acl, ac
  * @property {(e)=>Array<{wall:object,p:number[],d:number[],n?:number[],r?:number,w?:number,h?:number,depth?:number,row?:object}>} wallPass  the holes the element makes itself in the walls it passes (a duct, a pipe): for every pass the wall entity, the point [x, y, z] of the axis on the centre surface of the wall (mm, z from the floor of the level), the 3D direction of the axis and the size of the hole — the radius `r` of a round one or `w` × `h` of a rectangular one; `depth` — a blind hole of this depth from the face the axis goes in by (the niche of a backbox), `row` — { n, pitch, r, a, vert }: such holes in a row, the bridges between them cut `2a` wide. The wall cuts a straight channel along that axis through its build-up and its finish (blocks/building/walls/wall-passes.js: `wallPasses`, `wallPassCuts` → `mb.cuts`; the cache key of the 3D of the wall follows the passes). Types: duct, pipe, dev (the backboxes), asm (given by the system of the assembly: `wallPass` of asmSystem)
  * @property {(e,w)=>Array<{x0:number,x1:number,z0:number,z1:number,side:number,depth:number,raw?:number,n:string,id:number,noFrame?:boolean}>} wallNiches  the niches the element cuts into the build-up of the wall `w` (wall frame: x along the axis from w.a, z from the wall bottom, depth from the structural face of the side ±1): the layers and the sheets of the wall are cut there (walls.js wallNiches → wallOpeningNiches: 3D, sections, the sheet layout). Type: trim (a recessed profile whose section goes deeper than the finish)
  * @property {(e,w,side:number)=>({x0:number,x1:number,z0:number,z1:number}|null)} faceCut  the part of the face of the wall `w` (side ±1) where the element takes the place of the finish — the finish of the zones ends at it (finishing.js sideObstacles; x along the axis, z absolute height, mm). Type: trim (a recessed profile: the groove in the finish)
@@ -32534,8 +32535,8 @@ function nicheHoles(w, nich, y0, y1) {
 }
 /** Flange of a stud, mm: two studs nearer than that overlap. */
 const STUD_FL = 50;
-/** What is known of a stud fitted to a pipe (frame-bodies.js fitStuds): `mv` — its designed place, `add` — it is an added one. */
-const fitted = c => (c.mv != null ? { mv: c.mv } : c.add ? { add: true } : {});
+/** What is known of a stud fitted to a pipe (frame-bodies.js fitStuds): `mv` — its designed place, `add` — it is an added one, `by` — what it gives way to (the words). */
+const fitted = c => (c.mv != null ? { mv: c.mv, by: c.by } : c.add ? { add: true, by: c.by } : {});
 /**
  * The frame of a framed wall, its sheet layout and its stock: the studs and the tracks (wall-local x along the axis, z from the bottom), the
  * boards of the sides, the brackets, the reinforcement of the openings, the bars. The studs are fitted to the pipes in the wall
@@ -32892,13 +32893,15 @@ function gklLayout(w, shift) {
         rf: c => rfOf(c.o.d, t),
         trims: BU ? BUILDUP_PASS_MORE : 0
       });
+    // a duct or a flush panel wider than the bay: a framed opening, the ordinary studs are cut there as at the passes of a build-up
+    if (fit) pops.push(...fit.wide);
     for (const c of xs) {
       const o = fops.find(o => c.x > o.x0 + 20 && c.x < o.x1 - 20);
       const rf = c.k === 'door' ? rfOf(c.o.d, t) : null;
       // a pass of a route (a duct, a pipe) in the way of the stud: the stud is cut, trimmers close the frame (below)
       const xa = Math.min(c.x, c.x + 50 * c.dir),
         xb = Math.max(c.x, c.x + 50 * c.dir);
-      const hit = o ? [] : pops.filter(q => xa < q.x1 && xb > q.x0);
+      const hit = o ? [] : pops.filter(q => xa < q.x1 && xb > q.x0 && (!q.wide || c.k === 'reg'));
       if (hit.length) {
         for (const q of hit) q.cut = true;
         for (const g of rectSub(
@@ -33312,7 +33315,7 @@ function gklFrame3D(w, exp = 0, cuts) {
       }
       const stTag =
         (st.kind === 'join' ? `Стойки примыкания ${studName}` : `Стойки ${studName}`) +
-        (st.mv != null ? ' — подвинуты под трубу' : st.add ? ' — добавлены у трубы' : '');
+        (st.mv != null ? ` — подвинуты под ${st.by.acc}` : st.add ? ` — добавлены у ${st.by.gen}` : '');
       mb.tag(stTag);
       // the holes of the pipes that go along the wall through the webs (frame-bodies.js)
       const ph = G.pholes.filter(h => h.x === st.x && h.z > st.z0 && h.z < st.z1 && h.y > y0 && h.y < y1);
@@ -34565,6 +34568,8 @@ function emptyDocument(fv = 2) {
   layersSet(defaultLayers());
   curSet('Стены');
   entsSet([]);
+  // the ids start anew: what is kept by the document version (wallInfo, the frames…) belongs to the walls of the previous project
+  documentState.docVer++;
   setNextId(1);
   selClear();
   wtypesSet(defaultWallTypes());
@@ -60214,22 +60219,14 @@ function pipeActs(e, h) {
  */
 function pipeWallIssues(e) {
   const out = e.type === 'pipe' ? pwIssues(e) : [];
-  for (const h of frameClash().get(e.id) || []) {
-    const mine = pipeActs(e, h);
-    // a way for the pipe there is, but its end is held: the thing that holds it goes with it
-    const tail =
-      e.type === 'pipe' && h.k === 'stud' && (h.minus || h.plus) && !mine.length
-        ? ' Трубу держит прибор или врезка: переносите их вместе.'
-        : '';
-    // a stud under a joint of the sheets: the pipe goes, or the whole layout of the wall does
-    const lay = layoutShiftAct(h);
-    out.push({
-      lvl: 'bad',
-      msg: frameClashText(h) + tail + (lay.why ? ` Раскладку стоек и листов не сдвинуть: ${lay.why}.` : ''),
-      p: h.p,
-      acts: [...mine, ...(lay.act ? [lay.act] : []), ...frameActs(h)]
-    });
-  }
+  out.push(
+    ...frameIssues(e, h => {
+      const acts = pipeActs(e, h);
+      // a way for the pipe there is, but its end is held: the thing that holds it goes with it
+      const held_ = e.type === 'pipe' && h.k === 'stud' && (h.minus || h.plus) && !acts.length;
+      return { acts, tail: held_ ? ' Трубу держит прибор или врезка: переносите их вместе.' : '' };
+    })
+  );
   return out;
 }
 /**
@@ -76011,7 +76008,8 @@ function wireRouteKey(e) {
     Math.round(R.len || 0),
     a.map(Math.round).join(','),
     b.map(Math.round).join(','),
-    R.drops.length
+    R.drops.length,
+    boxEndKey(e)
   ].join('|');
 }
 /** Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not). */
@@ -76235,7 +76233,22 @@ function wireEng3D(e) {
   mb.tag(`Гофра ПВХ Ø${R.gof}`);
   // the conduit takes the wire's colour (purpose and load), as on the plan
   const gcol = wireColor(e) || GOF_COL;
-  const pieces = paths.flatMap(L => conduit(mb, L, R.gof, gcol));
+  // the conduit stops before a box it does not fit into: the cable goes in alone
+  const cut = paths.slice(),
+    bare = [];
+  for (const st of [true, false]) {
+    const len = boxBareEnd(e, st);
+    if (!len) continue;
+    const k = st ? 0 : cut.length - 1;
+    const [a, rest] = splitPath(st ? cut[k] : cut[k].slice().reverse(), len);
+    bare.push(a);
+    cut[k] = st ? rest : rest.reverse();
+  }
+  const pieces = cut.flatMap(L => conduit(mb, L, R.gof, gcol));
+  if (bare.length) {
+    mb.tag(`Кабель без гофры Ø${fmtNum(R.od, 1)}`);
+    for (const L of bare) mb.sweep(L, R.od / 2, gcol, 12);
+  }
   drawConduitClips(mb, e, R);
   for (const d of R.drops) {
     if (d.ch && d.ch.mode !== 'cavity' && d.f) {
@@ -76283,7 +76296,8 @@ function elecRouteSpec(put) {
     const R = wireRoute(e);
     if (!R.pts3.length) continue;
     // the cable itself is counted once, in the table «Электрика» (by this route, with the drops and the reserve)
-    const gl = (R.len - R.nogofra) / 1000;
+    const Q = boxEndsLen(e),
+      gl = (R.len - R.nogofra + Q.loop - Q.bare) / 1000;
     if (gl > 0)
       put(S_, 'gf' + R.gof, { name: `Труба гофрированная ПВХ Ø${R.gof} с протяжкой`, u: 'м' }, r => {
         r.q = Math.round((r.q + gl * 1.05) * 10) / 10;
@@ -76547,6 +76561,7 @@ flowInfoProvider('wire', wireFlowInfo);
 
 
 
+
 function wireClass(e) {
   const k = wireKind(e);
   return k === 'rj45' || k === 'tv'
@@ -76676,6 +76691,29 @@ function bindLightsToKeys() {
   }
   return bound;
 }
+/** What a cable that goes past a full box to its lower knock-outs costs in the choice of a tree, mm of cable: a longer way is better than one more loop round the box. */
+const LOOP_COST = 1500;
+/**
+ * The places in the boxes of the devices for the cables of a tree: a device takes the cables by the knock-outs of its box (boxRoom, backboxes.js), a cable
+ * that has to go round the box costs LOOP_COST, a full device is passed by while another one is left.
+ * @param {object[]} wires the cables that are laid already
+ * @returns {{take:(d:object, n?:number)=>void, cost:(d:object)=>number}} take — n cables more come to the device, cost — of one more cable at it, mm
+ */
+function boxPlaces(wires) {
+  const room = new Map(),
+    used = new Map();
+  const take = (d, n = 1) => used.set(d.id, (used.get(d.id) || 0) + n);
+  for (const w of wires) for (const id of [w.from, w.to]) if (id != null) take({ id });
+  return {
+    take,
+    cost(d) {
+      if (!room.has(d.id)) room.set(d.id, boxRoom(d));
+      const n = used.get(d.id) || 0,
+        q = room.get(d.id);
+      return n < q.up ? 0 : n < q.all ? LOOP_COST : 1e7;
+    }
+  };
+}
 /** Rebuilds all the wiring: lights get their switch keys, then the feed, switched lines, light chains and socket lines are drawn. */
 function optimizeWiring() {
   const pd = S.ents.find(e => e.type === 'dev' && e.kind === 'panel' && visible(e));
@@ -76736,17 +76774,21 @@ function optimizeWiring() {
     made++;
     lenA += plen(pts);
   };
+  const places = boxPlaces(S.ents.filter(w => w.type === 'wire'));
   const prim = (roots, nodes, cb, one) => {
     let conn = roots.slice();
+    for (const d of nodes) if (!conn.includes(d)) places.take(d); // the cable it gets its power by
     let rest = nodes.filter(n => !conn.includes(n));
     while (rest.length) {
       let best = null;
+      const from = conn.map(c => [c, places.cost(c)]);
       for (const d of rest)
-        for (const c of conn) {
-          const v = md(c, d);
+        for (const [c, k] of from) {
+          const v = md(c, d) + k;
           if (!best || v < best.v) best = { c, d, v };
         }
       cb(best.c, best.d);
+      places.take(best.c);
       if (one && roots.includes(best.c)) conn = conn.filter(x => !roots.includes(x));
       conn.push(best.d);
       rest = rest.filter(x => x !== best.d);
@@ -76761,13 +76803,23 @@ function optimizeWiring() {
     const keyed = gl.filter(l => l.swk);
     const sws = [...new Set(keyed.map(l => +l.swk.split('|')[0]))].map(byId).filter(Boolean);
     for (const s_ of devs.filter(isSwitch)) if (!sws.includes(s_) && !hasSock(s_)) sws.push(s_);
+    // every key with lights has a cable of its own from the switch: its place is kept
+    const keyL = new Map(
+      sws.map(s_ => [
+        s_,
+        switchKeys(s_)
+          .map(k => [k, keyed.filter(l => l.swk === s_.id + '|' + k.id)])
+          .filter(q => q[1].length)
+      ])
+    );
+    for (const [s_, q] of keyL) places.take(s_, q.length);
     // 1) feed: panel → switches (through switch boxes, shortest tree)
     if (sws.length) prim([pd], sws, (a, b) => mk(a, b, g, lightM, null, 'lfeed'), true);
     // 2) switched lines: per key, lights chained from the switch
     for (const s_ of sws) {
-      for (const k of switchKeys(s_)) {
-        const L = keyed.filter(l => l.swk === s_.id + '|' + k.id);
-        if (L.length) prim([s_], L, (a, b) => mk(a, b, g, lightM, { dev: s_.id, key: k.id }));
+      for (const [k, L] of keyL.get(s_)) {
+        places.take(s_, -1);
+        prim([s_], L, (a, b) => mk(a, b, g, lightM, { dev: s_.id, key: k.id }));
       }
     }
     // 3) lights without a switch — permanent supply, chained to the nearest powered point of this group
@@ -76829,12 +76881,13 @@ function groupTree(root, g, devs, md, o) {
   }
   let rest = devs.filter(d => !conn.has(d.id));
   let made = 0;
+  const places = boxPlaces(S.ents.filter(w => w.type === 'wire'));
   while (rest.length) {
     let best = null;
+    const from = [...conn].map(id => [byId(id), places.cost(byId(id))]);
     for (const d of rest)
-      for (const cid of conn) {
-        const c = byId(cid);
-        const v = md(c, d);
+      for (const [c, k] of from) {
+        const v = md(c, d) + k;
         if (!best || v < best.v) best = { d, c, v };
       }
     const a = best.c,
@@ -76865,6 +76918,8 @@ function groupTree(root, g, devs, md, o) {
       layer: ensureLayer('Электрика')
     });
     made++;
+    places.take(a);
+    places.take(b);
     conn.add(b.id);
     rest = rest.filter(x => x !== b);
   }
@@ -103078,12 +103133,120 @@ defineTools({
   }
 });
 
+// ===== blocks/hvac/hvac-frame.js =====
+/**
+ * blocks/hvac/hvac-frame.js
+ *
+ * The ducts and the lines of the air conditioners against the frame of the framed walls (XT.duct / acl / ac.frameBodies — building/walls/frame-bodies.js) and
+ * their remarks. The rule of the owner of 2026-12-23: across the wall — between the studs (an ordinary stud gives way), a duct wider than the bay gets a
+ * framed opening; along the wall through the studs — only a drain up to Ø20 whose holes keep the slope, a freon pair in its insulation and a duct never;
+ * upright inside the wall — as the pipes.
+ */
+
+
+
+
+
+
+/** The largest drain that may go through the studs, mm (the rule of the pipes of water and heating: plumbing/pipe-frame.js). */
+const DRAIN_THRU = 20;
+const LINE = { nom: 'трасса', acc: 'трассу', gen: 'трассы' };
+const DUCT = { nom: 'воздуховод', acc: 'воздуховод', gen: 'воздуховода' };
+/** Why the freon pair does not go through the studs (after «… сквозь стойки каркаса:»). */
+const NO_FREON = 'фреоновую пару в изоляции сквозь стойки не ведут';
+
+/** A capsule per run of the points, with the common data. */
+const lineRuns = (pts, r, o) =>
+  pts
+    .slice(1)
+    .map((b, i) => ({ a: pts[i], b, r, i, ...o }))
+    .filter(q => Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1], q.b[2] - q.a[2]) >= 1);
+/** The two tubes of a freon pair: `side(dx)` — the axis moved across, g — half the distance between them. */
+const freonPair = (side, g, pp, ins) =>
+  [
+    [-g, pp[2]],
+    [g, pp[3]]
+  ].flatMap(([dx, d]) =>
+    lineRuns(side(dx, 0), d / 2 + ins, { d, label: 'Фреоновая трасса', word: LINE, no: NO_FREON, noTrim: true })
+  );
+/** A drain of the outer diameter d; fall — the least slope (none — a pump lifts the water). */
+const drainRuns = (pts, d, fall) =>
+  lineRuns(pts, d / 2, {
+    rh: d / 2,
+    d,
+    thru: d <= DRAIN_THRU,
+    label: `Дренаж кондиционера Ø${d}`,
+    word: { nom: 'дренаж', acc: 'дренаж', gen: 'дренажа' },
+    no: `сквозь стойки проходит только дренаж до Ø${DRAIN_THRU}`,
+    noTrim: true,
+    ...(fall ? { fall } : {})
+  });
+/**
+ * The bodies of a line of an air conditioner (XT.acl.frameBodies).
+ * @param {object} e line
+ * @returns {object[]}
+ */
+function aclFrameBodies(e) {
+  if (!e.pts || e.pts.length < 2) return [];
+  if (e.kind === 'freon') {
+    const { pp, ins, g, side } = aclPair(e);
+    return freonPair(side, g, pp, ins);
+  }
+  const zs = aclZ(e);
+  return drainRuns(
+    e.pts.map((p, i) => [p.x, p.y, zs[i]]),
+    drainOf(e).d,
+    e.dest === 'pump' ? 0 : ACL_IMIN
+  );
+}
+/**
+ * The bodies of the line set a unit draws itself (XT.ac.frameBodies). It is drawn level, with one height for the whole route: the slope is not judged.
+ * @param {object} e air conditioner
+ * @returns {object[]}
+ */
+function acFrameBodies(e) {
+  const L = acLineSet(e);
+  if (!L) return [];
+  return [
+    ...(L.sepF ? [] : freonPair(L.off, 14, ACP[acCap(e)], 9)),
+    ...(L.sepD ? [] : drainRuns(L.off(0, -38), 16, 0))
+  ];
+}
+/**
+ * The bodies of a duct with its insulation (XT.duct.frameBodies): a capsule per run of a round one, a box — of a rectangular one.
+ * @param {object} e duct
+ * @returns {object[]}
+ */
+function ductFrameBodies(e) {
+  if (!e.pts || e.pts.length < 2) return [];
+  const q = ductPath3(e),
+    ins = +e.ins || 0;
+  const o = { word: DUCT, no: 'воздуховод сквозь стойки не ведут', trim: true };
+  if (e.shape !== 'rect')
+    return +e.d > 0
+      ? lineRuns(q, e.d / 2 + ins, { ...o, d: +e.d, label: `${e.flex ? 'Гибкий воздуховод' : 'Воздуховод'} Ø${e.d}` })
+      : [];
+  if (!(+e.w > 0 && +e.hh > 0)) return [];
+  const mul3 = (v, k) => v.map(c => c * k);
+  return rectDuctRuns(q).map((g, i) => ({
+    ...o,
+    a: g.a,
+    b: g.b,
+    i,
+    sec: [mul3(g.s, e.w / 2 + ins), mul3(g.u, e.hh / 2 + ins)],
+    label: `Воздуховод ${e.w}×${e.hh}`
+  }));
+}
+/** The remarks about a duct or a line on the frame of a wall (the rule «hvac-frame»); [] — none. */
+const hvacFrameIssues = e => (frameClash().has(e.id) ? frameIssues(e) : []);
+
 // ===== blocks/hvac/air-conditioners.js =====
 /**
  * blocks/hvac/air-conditioners
  *
  * Air conditioners: split, ducted, cassette; routes, grilles, checks.
  */
+
 
 
 
@@ -103504,6 +103667,28 @@ function acChambers(e, mb, box, L_, z, w, d, h) {
     mb.tri3(cs, a, c, b);
   }
 }
+/**
+ * The line set a unit draws itself (no separate lines, ac-lines.js): the axis moved across and up.
+ * @param {object} e air conditioner
+ * @returns {{off:(dx:number,dz:number)=>number[][], sepF:boolean, sepD:boolean}|null} sepF / sepD — the freon / the drain has its own line; null — nothing is drawn
+ */
+function acLineSet(e) {
+  const R = acRoute(e),
+    sepF = acHasLine(e, 'freon'),
+    sepD = acHasLine(e, 'drain');
+  if (R.length < 2 || (sepF && sepD)) return null;
+  const pts = R.map(r => [r.p.x, r.p.y, r.z]);
+  const off = (dx, dz) =>
+    pts.map((p, i) => {
+      const a = pts[Math.max(0, i - 1)],
+        b = pts[Math.min(pts.length - 1, i + 1)];
+      const ux = b[0] - a[0],
+        uy = b[1] - a[1],
+        l = Math.hypot(ux, uy) || 1;
+      return [p[0] - (uy / l) * dx, p[1] + (ux / l) * dx, p[2] + dz];
+    });
+  return { off, sepF, sepD };
+}
 function acBuild(e, mb) {
   const D = acDim(e),
     z = acZ(e),
@@ -103656,34 +103841,23 @@ function acBuild(e, mb) {
   }
   if (O) acOutDetail(e, mb, ob_);
   // line set
-  const R = acRoute(e);
-  const sepF = acHasLine(e, 'freon'),
-    sepD = acHasLine(e, 'drain');
-  if (R.length > 1 && !(sepF && sepD)) {
-    const pp = ACP[cap];
-    const pts = R.map(r => [r.p.x, r.p.y, r.z]);
-    const off = (pts, dx, dz) =>
-      pts.map((p, i) => {
-        const a = pts[Math.max(0, i - 1)],
-          b = pts[Math.min(pts.length - 1, i + 1)];
-        const ux = b[0] - a[0],
-          uy = b[1] - a[1],
-          l = Math.hypot(ux, uy) || 1;
-        return [p[0] - (uy / l) * dx, p[1] + (ux / l) * dx, p[2] + dz];
-      });
-    const rp = roundPath(off(pts, -14, 0), 120).pts,
-      rg = roundPath(off(pts, 14, 0), 120).pts;
+  const LS = acLineSet(e);
+  if (LS) {
+    const pp = ACP[cap],
+      { off, sepF, sepD } = LS;
+    const rp = roundPath(off(-14, 0), 120).pts,
+      rg = roundPath(off(14, 0), 120).pts;
     if (!sepF) {
       mb.tag(`Медь ${pp[0]} (жидкость) в изоляции 9 мм`);
       mb.sweep(rp, pp[2] / 2 + 9, '#2e9d4a', 14);
       mb.tag(`Медь ${pp[1]} (газ) в изоляции 9 мм`);
       mb.sweep(rg, pp[3] / 2 + 9, '#2e9d4a', 14);
       mb.tag('Кабель межблочный');
-      mb.sweep(roundPath(off(pts, 0, 28), 120).pts, 5, '#3d4248', 10);
+      mb.sweep(roundPath(off(0, 28), 120).pts, 5, '#3d4248', 10);
     }
     if (!sepD) {
       mb.tag('Дренаж Ø16');
-      mb.sweep(roundPath(off(pts, 0, -38), 120).pts, 8, '#e6b800', 12);
+      mb.sweep(roundPath(off(0, -38), 120).pts, 8, '#e6b800', 12);
     }
   }
   return st;
@@ -103736,6 +103910,8 @@ function acChecks(e) {
   return out;
 }
 XT.ac = {
+  /** The line set the unit draws itself, for the studs of the framed walls. */
+  frameBodies: acFrameBodies,
   /** The height of the bottom of the unit (`z`): the top of the body not above the top of the wall (a wall unit) / the underside of the slab (the others). */
   zLim: (e, k) => {
     if (k !== 'z' || (e.kind !== 'split' && e.kind !== 'duct')) return null;
@@ -104439,6 +104615,7 @@ defineTools({
 
 
 
+
 const ACL_DRAIN = {
   hose16: { n: 'Дренажный шланг гофрированный Ø16', d: 16, col: '#e9ecef' },
   pvc16: { n: 'Трубка ПВХ жёсткая Ø16', d: 16, col: '#f2f3f4' },
@@ -104773,6 +104950,43 @@ function aclDraw(e, color, o, ghost) {
   ctx.restore();
 }
 
+/**
+ * The two tubes of a freon line side by side: across the line on its level runs; on an upright piece they stay as on the level run next to it (a line that
+ * only goes up inside a wall — along the wall, else the pair would come out of it).
+ * @param {object} e freon line
+ * @returns {{pp:Array, ins:number, g:number, side:(dx:number,dz:number)=>number[][]}} pp — the tubes (ACP), ins — the insulation, g — half the distance between
+ *   the axes, side — the points of the axis moved by dx across the line and by dz up
+ */
+function aclPair(e) {
+  const pp = ACP[capOf(e)],
+    ins = +e.ins || 9,
+    zs = aclZ(e),
+    pts = e.pts.map((p, i) => [p.x, p.y, zs[i]]);
+  const dir = (a, b) => {
+    const x = b[0] - a[0],
+      y = b[1] - a[1],
+      l = Math.hypot(x, y);
+    return l < 1 ? null : [x / l, y / l];
+  };
+  const near = i => {
+    for (let k = 1; k < pts.length; k++) {
+      const u =
+        (i - k >= 0 && dir(pts[i - k], pts[i - k + 1])) || (i + k < pts.length && dir(pts[i + k - 1], pts[i + k]));
+      if (u) return u;
+    }
+    const w = query('wall').find(q => q.a && q.b && dist(segPt(q.a, q.b, e.pts[i]), e.pts[i]) <= q.th / 2);
+    const u = w ? nrm(sub(w.b, w.a)) : null;
+    return u ? [u.y, -u.x] : [1, 0];
+  };
+  const D = pts.map((p, i) => dir(pts[Math.max(0, i - 1)], pts[Math.min(pts.length - 1, i + 1)]) || near(i));
+  return {
+    pp,
+    ins,
+    g: pp[3] / 2 + ins + 3,
+    side: (dx, dz) => pts.map((p, i) => [p[0] - D[i][1] * dx, p[1] + D[i][0] * dx, p[2] + dz])
+  };
+}
+
 /* ---------- 3D ---------- */
 function aclBuild(e) {
   const mb = MB();
@@ -104780,25 +104994,7 @@ function aclBuild(e) {
   const pts = e.pts.map((p, i) => [p.x, p.y, zs[i]]);
   if (pts.length < 2) return [];
   if (e.kind === 'freon') {
-    const pp = ACP[capOf(e)];
-    const ins = +e.ins || 9;
-    const side = (dx, dz) =>
-      pts.map((p, i) => {
-        const a = pts[Math.max(0, i - 1)],
-          b = pts[Math.min(pts.length - 1, i + 1)];
-        let ux = b[0] - a[0],
-          uy = b[1] - a[1];
-        const l = Math.hypot(ux, uy);
-        if (l < 1) {
-          ux = 1;
-          uy = 0;
-        } else {
-          ux /= l;
-          uy /= l;
-        }
-        return [p[0] - uy * dx, p[1] + ux * dx, p[2] + dz];
-      });
-    const g = pp[3] / 2 + ins + 3;
+    const { pp, ins, g, side } = aclPair(e);
     mb.tag(`Медь ${pp[0]} (жидкость) в изоляции ${ins} мм`);
     mb.sweep(roundPath(side(-g, 0), 110).pts, pp[2] / 2 + ins, ACL_STD.freon, 14);
     mb.tag(`Медь ${pp[1]} (газ) в изоляции ${ins} мм`);
@@ -104866,6 +105062,8 @@ XT.acl = {
   draw: aclDraw,
   k3: e => [aclZ(e), e.kind === 'freon' ? capOf(e) : 0],
   build3: aclBuild,
+  /** The tubes / the drain for the studs of the framed walls. */
+  frameBodies: aclFrameBodies,
   group: e => (e.kind === 'drain' ? 'Дренаж кондиционера' : 'Фреонопровод'),
   panel(e) {
     const zs = aclZ(e);
@@ -125555,7 +125753,8 @@ function wireStackPass() {
                 p.a[1] + p.uy
               ]) <
                 (p.gof + (R.gof || 20)) / 2 &&
-              !placedH.some(q => q.e === p.e && hopFits(sg, q, L)) &&
+              // in a wall there are no hops (wireHopPass): the later run goes lower
+              (R.method === 'wall' || !placedH.some(q => q.e === p.e && hopFits(sg, q, L))) &&
               (sg.zp = [p.e, p.a.map(Math.round), Math.round(p.ux), Math.round(p.uy), Math.round(p.L)])
           );
         if (hit || cross) {
@@ -153176,6 +153375,8 @@ function jbSeries(e) {
   const g = Math.max(16, ...ws.map(w => gofraFor(w.cable)));
   return jbPick(ws.length, g, T.series) || T.series[T.series.length - 1];
 }
+/** The size of a wall box that is sunk into the wall; null — a surface one. */
+const jbFlush = e => (JB_T[jbType(e)].flush ? jbSeries(e) : null);
 /** Permissible current of a copper cable in a conduit, А (ПУЭ табл. 1.3.4, три жилы в трубе). */
 const IDOP = { 1: 14, 1.5: 17, 2.5: 25, 4: 35, 6: 42, 10: 60, 16: 80 };
 const idop = mm => IDOP[mm] || (mm ? Math.round(17 * Math.pow(mm / 1.5, 0.62)) : 17);
@@ -155382,6 +155583,29 @@ function trimEnd(pts, atStart, len) {
   const t = Math.min(len, L - 1) / L;
   P[i] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   return P;
+}
+/**
+ * Cuts a path len mm from its start.
+ * @param {number[][]} pts
+ * @param {number} len
+ * @returns {number[][][]} [the first piece, the rest]; at least a short end of the path is left for the rest
+ */
+function splitPath(pts, len) {
+  let s = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1],
+      b = pts[i],
+      l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    if (s + l > len) {
+      const q = [0, 1, 2].map(k => a[k] + ((b[k] - a[k]) * (len - s)) / l);
+      return [
+        [...pts.slice(0, i), q],
+        [q, ...pts.slice(i)]
+      ];
+    }
+    s += l;
+  }
+  return [pts.slice(0, -1), pts.slice(-2)];
 }
 /**
  * A clamp at point c on a horizontal conduit along u; up: +1 — the conduit hangs under the slab (the base is above),
@@ -167628,6 +167852,7 @@ function sampleModern(E) {
   // a lining in front of the bearing wall: the sockets and the pipes of the kitchen stay out of the monolith
   const YK = YB - hb - tl; // the face of the lining
   const wLin = Wt(0, YK + tl / 2, 5800, YK + tl / 2, 'wt_c623', WHITE, WARM);
+  wLin.gko = -130; // the frame and the sheets go along the lining: the block of sockets over the worktop stands between the studs
   const wT = g100(XT, YB, XT, Y, WHITE, WHITE), // tech room | hall, guest bathroom
     wG1 = wet(XT, YG, XS, YG, TILE, WHITE), // guest bathroom | hall
     wG2 = wet(XS, YG, XS, Y, TILE, WHITE), // guest bathroom | hall
@@ -168301,8 +168526,9 @@ function sampleModern(E) {
     uMK = g100(XS, 0, XS, YM, SAGE, WARM), // master bedroom | kids room 1
     uKG = g100(XD, 0, XD, YM, WHITE, SAGE), // kids room 1 | gallery
     uWH = g100(XT, YM, XT, YB, WHITE, WHITE), // wardrobe | hall
-    uBW = wet(XT, YB, XT, Y, TILE, TILE), // master bathroom | kids bathroom
-    uKL = wet(XS, YB, XS, Y, TILE, TILE), // kids bathroom | laundry
+    // drawn from the outer wall: the studs and the joints of the sheets are counted from there and leave the ducts free
+    uBW = wet(XT, Y, XT, YB, TILE, TILE), // master bathroom | kids bathroom
+    uKL = wet(XS, Y, XS, YB, TILE, TILE), // kids bathroom | laundry
     uLK = wet(XL, YB, XL, Y, TILE, SAGE); // laundry | kids room 2
   // the box of the ventilation risers in the master bathroom
   const XBX = XR - 180,
@@ -168520,7 +168746,7 @@ function sampleModern(E) {
     ward: DV('sw1', 2000, YM - tg, { group: 2, z: 900 }),
     mbath: DV('sw1', XT - tg, 6500, { group: 2, z: 900 }),
     kwc: DV('sw1', XT + tg, 6800, { group: 2, z: 900 }),
-    laundry: DV('sw1', XS + tp, 7600, { group: 2, z: 900 }),
+    laundry: DV('sw1', XS + tp, 7500, { group: 2, z: 900 }),
     kids2: DV('sw1', XL + tp, 7700, { group: 2, z: 900 }),
     hall: DV('sw2', 5000, YM + tg, { group: 2, z: 900 })
   };
@@ -168593,7 +168819,7 @@ function sampleModern(E) {
     [7700, he, 'rj45', 300, 7],
     [XD + tg, 4200, 'sock2', 300, 3],
     [he, 6100, 'sock1', 300, 3],
-    [XT - tp, 8700, 'sockIP', 1050, 5],
+    [XT - tp, 9450, 'sockIP', 1050, 5], // between the sink and the WC, clear of the box of the risers
     [5350, Y - he, 'sockIP', 1000, 5],
     [XS - tp, 7800, 'sockIP', 1050, 5],
     [XL - tp, 8800, 'sockIP', 1000, 5],
@@ -169038,7 +169264,7 @@ function sampleVilla(E) {
   const wW2 = wet(XW, YT, XW, Y, TILE, WHITE); // bathrooms | corridor, bedroom
   const wHT = g100(0, YH, XW, YH); // hall | tech room
   const wTB = wet(0, YT, XW, YT, WHITE, TILE); // tech room | guest bathroom
-  const wBB = wet(0, YB, XW, YB); // guest bathroom | master bathroom
+  const wBB = wet(XW, YB, 0, YB); // guest bathroom | master bathroom; from the corridor: the studs leave the pipe of the towel warmer free
   const wC0 = g100(XW, YC0, X, YC0, WARM, WHITE); // living, wardrobe | corridor
   const wC1 = g100(XW, YC1, X, YC1); // corridor | bedrooms
   const wE = g100(XE, 0, XE, YC0, WARM, SAGE); // living | kids room, wardrobe
@@ -169222,7 +169448,7 @@ function sampleVilla(E) {
     })
   );
   FX('wcinst', 0, 5850, { mount: 'wall' });
-  const sk1 = FX('sink', XW - tp, 6050, { w: 500 });
+  const sk1 = FX('sink', XW - tp, 5890, { w: 500 }); // its drain and pipes clear of the stud of the adjoining wall
   FX('towel', 1900, YT + tp, { kind: 'el', shape: 'ladder', w: 500, h: 800, z: 800, pw: 250 });
   const mirror = (wall, x, y, towards) =>
     step('mirror', () => {
@@ -169239,7 +169465,7 @@ function sampleVilla(E) {
         ...MRPRE.bath[1]
       });
     });
-  mirror(wW2, XW, 6050, P(1500, 6050));
+  mirror(wW2, XW, 5890, P(1500, 5890));
   E('Тёплый пол', {
     type: 'ufh',
     kind: 'mat',
@@ -169735,8 +169961,8 @@ function sampleVilla(E) {
       'В1',
       125,
       [
-        [1500, 9000],
-        [3250, 9000],
+        [1500, 9030], // between the jamb of the door and the next stud
+        [3250, 9030],
         [3250, 6400]
       ],
       ZE,
@@ -169763,7 +169989,7 @@ function sampleVilla(E) {
       20
     );
     DV('vdiff', 1500, 6400, { sys: 'В1', flow: 100, size: '160', layer: VL });
-    DV('vdiff', 1500, 9000, { sys: 'В1', flow: 100, size: '160', layer: VL });
+    DV('vdiff', 1500, 9030, { sys: 'В1', flow: 100, size: '160', layer: VL });
     DV('vdiff', 2800, 3700, { sys: 'В1', flow: 20, size: '100', layer: VL });
     DV('vdiff', 9800, 5500, { sys: 'В1', flow: 20, size: '100', layer: VL });
     // slot adapters: supply in the living room, the bedrooms, the office and the kids room; extract over the kitchen
@@ -191580,6 +191806,7 @@ vedSource('sum-levels', {
 
 
 
+
 /** A size in mm for a text: one decimal at most, the comma. */
 const mmTxt = v => String(Math.round(v * 10) / 10).replace('.', ',');
 /**
@@ -191596,7 +191823,7 @@ function planWay(w, sg) {
 /** How far the wall must go across itself (along its normal, mm, signed) for the pipe of the clash h to get clear; null — a shift does not help. */
 function wallShiftOf(h) {
   const { b, y } = h,
-    R = b.r,
+    R = b.ry,
     K = FRAME_GAP.keep;
   if (h.k === 'lining') return h.frame.y0 >= h.gap.y1 - 0.1 ? y + R + K - h.frame.y0 : y - R - K - h.frame.y1;
   let lo, hi, r;
@@ -191614,7 +191841,7 @@ function widerType(h) {
   const t = typeOf(h.w);
   if (!t || (h.k !== 'board' && h.k !== 'hole')) return null;
   const board = h.k === 'board';
-  const need = board ? 2 * h.b.r + 2 * FRAME_GAP.min : 2 * h.r;
+  const need = board ? 2 * h.b.ry + 2 * FRAME_GAP.min : 2 * h.r;
   const room = board ? h.r1 - h.r0 : h.y1 - h.y0;
   if (!(room < need) || room > 1e6) return null; // wide enough: a shift of the wall solves it
   const nt = JSON.parse(JSON.stringify(t));
@@ -191680,7 +191907,7 @@ function wallShiftBy(id, s) {
     shiftWalls(new Map([[w.id, mul(n, base - baseAt(w))]]));
   } else shiftWalls(new Map([[w.id, mul(n, s)]]));
   changed();
-  log(`Стена №${w.id}: ${base != null ? 'облицовка сдвинута' : 'сдвинута'} на ${mmTxt(Math.abs(s))} мм от трубы`);
+  log(`Стена №${w.id}: ${base != null ? 'облицовка сдвинута' : 'сдвинута'} на ${mmTxt(Math.abs(s))} мм`);
   return true;
 }
 /** Gives the wall another type (a wider profile), its location line stays. One step of undo. */
@@ -191701,6 +191928,7 @@ function wallTypeSet(id, t, name) {
 function frameActs(h) {
   const out = [];
   const w = h.w;
+  const W = h.b.src.word || PIPE_WORD;
   const s0 = wallShiftOf(h);
   if (s0 != null && Math.abs(s0) > 0.05) {
     const s = Math.sign(s0) * Math.ceil(Math.abs(s0) - 0.01);
@@ -191708,8 +191936,8 @@ function frameActs(h) {
     out.push({
       l: `Сдвинуть ${lin ? 'облицовку' : 'стену'} на ${Math.abs(s)} мм`,
       t: lin
-        ? 'Облицовка отходит от трубы; примыкающие стены и проёмы — вместе с ней. Размер помещения изменится.'
-        : 'Стена смещается так, чтобы труба встала в полость; примыкающие стены и проёмы — вместе с ней. Размер помещения изменится.',
+        ? `Облицовка отходит от ${W.gen}; примыкающие стены и проёмы — вместе с ней. Размер помещения изменится.`
+        : `Стена смещается так, чтобы принять ${W.acc} в полость; примыкающие стены и проёмы — вместе с ней. Размер помещения изменится.`,
       run: () => wallShiftBy(w.id, s)
     });
   }
@@ -191729,29 +191957,38 @@ function frameActs(h) {
  */
 function frameClashText(h) {
   const { b, w } = h,
+    W = b.src.word || PIPE_WORD,
     n = b.src.label || 'Труба',
     at = `стена №${w.id}`;
   if (h.k === 'lining')
-    return `${n} заходит в каркас облицовки на ${Math.round(h.mm)} мм (${at}): стойки и направляющие не встанут на проектное место — сдвиньте трубу или облицовку.`;
+    return `${n} заходит в каркас облицовки на ${Math.round(h.mm)} мм (${at}): стойки и направляющие не встанут на проектное место — сдвиньте ${W.acc} или облицовку.`;
   if (h.k === 'board') {
     const room = h.r1 - h.r0,
-      thick = 2 * b.r + 2 * FRAME_GAP.min > room;
+      thick = 2 * b.ry + 2 * FRAME_GAP.min > room;
     return (
       `${n} выходит из полости каркаса в листы на ${mmTxt(h.mm)} мм (${at}): ` +
       (thick
-        ? `с изоляцией ${mmTxt(2 * b.r)} мм, в полости ${mmTxt(room)} мм — нужен профиль шире, двойной раздвинутый каркас (С116) или облицовка с зазором.`
-        : 'сдвиньте трубу или стену.')
+        ? `с изоляцией ${mmTxt(2 * b.ry)} мм, в полости ${mmTxt(room)} мм — нужен профиль шире, двойной раздвинутый каркас (С116) или облицовка с зазором.`
+        : `сдвиньте ${W.acc} или стену.`)
     );
   }
   if (h.k === 'hole')
-    return `${n} вдоль стены (${at}): отверстие Ø${mmTxt(2 * h.r)} не умещается в стенку профиля ${mmTxt(h.y1 - h.y0)} мм — ведите трубу по оси профиля или возьмите профиль шире.`;
+    return `${n} вдоль стены (${at}): отверстие Ø${mmTxt(2 * h.r)} не умещается в стенку профиля ${mmTxt(h.y1 - h.y0)} мм — ведите ${W.acc} по оси профиля или возьмите профиль шире.`;
+  if (h.k === 'slope') {
+    const N = h.xs.size;
+    return (
+      `${n} идёт вдоль стены сквозь стойки каркаса (${N} ${plural(N, 'стойка', 'стойки', 'стоек')}, ${at}): отверстия в стойках идут ` +
+      (h.fall > 1e-4 ? `с уклоном ${mmTxt(h.fall * 100)} %` : h.fall < -1e-4 ? 'с подъёмом' : 'без уклона') +
+      `, а нужно не меньше ${mmTxt(b.src.fall * 100)} % — вода встанет. Задайте уклон трассы: каждое следующее отверстие ниже предыдущего.`
+    );
+  }
   if (h.k === 'along') {
     const N = h.xs.size;
     return (
       `${n} идёт вдоль стены сквозь стойки каркаса (${N} ${plural(N, 'стойка', 'стойки', 'стоек')}, ${at}): ` +
       (b.src.sewer
         ? 'канализацию сквозь стойки не ведут'
-        : 'сквозь стойки проходит только водоснабжение и отопление Ø16–20 в гофре') +
+        : b.src.no || 'сквозь стойки проходит только водоснабжение и отопление Ø16–20 в гофре') +
       ' — измените трассу, возьмите двойной раздвинутый каркас (С116) или облицовку с зазором.'
     );
   }
@@ -191760,17 +191997,46 @@ function frameClashText(h) {
     h.plus ? `на ${h.plus} мм ${planWay(w, 1)}` : ''
   ].filter(Boolean);
   if (h.minus && h.plus && h.plus < h.minus) go.reverse();
+  if (h.big)
+    return (
+      `${n} шириной ${mmTxt(h.big)} мм не помещается между стойками каркаса (${at}): в свету ${mmTxt(h.room)} мм, с зазором ${FRAME_GAP.min} мм на сторону нужно ${mmTxt(h.big + 2 * FRAME_GAP.min)} мм — ` +
+      `разделите ${W.acc} на два или выберите тип стены с большим шагом стоек${go.length ? `; место без стойки, которую нельзя подвинуть, — ${go.join(' или ')}` : ''}.`
+    );
   return (
     `${n} ${h.mm > 0.5 ? 'попадает на стойку каркаса' : `ближе ${FRAME_GAP.min} мм к стойке каркаса`} (${at}): ${h.why}, её не сдвинуть — ` +
-    (go.length ? `сдвиньте трубу ${go.join(' или ')}.` : 'перенесите трубу в другой пролёт между стойками.')
+    (go.length ? `сдвиньте ${W.acc} ${go.join(' или ')}.` : `перенесите ${W.acc} в другой пролёт между стойками.`)
   );
+}
+/**
+ * The remarks about the clashes of an element (a pipe, a device, a duct…) with the frames of the walls, with the buttons of both sides: the element moved
+ * (its owner gives that), the layout of the wall moved, the wall moved or its profile wider.
+ * @param {object} e the element whose type gives `frameBodies`
+ * @param {(h:object)=>({h?:object,acts?:object[],tail?:string})} [side] what the owner of the element adds to a clash of frameClash: `h` — the clash with its
+ *   own ways (minus / plus), acts — its buttons (they go first), tail — words after the text
+ * @returns {{lvl:string,msg:string,p:object,acts:object[]}[]}
+ */
+function frameIssues(e, side) {
+  return (frameClash().get(e.id) || []).map(h => {
+    const s = (side && side(h)) || {};
+    // a stud under a joint of the sheets: the element goes, or the whole layout of the wall does
+    const lay = layoutShiftAct(h);
+    return {
+      lvl: 'bad',
+      msg:
+        frameClashText(s.h || h) +
+        (s.tail || '') +
+        (lay.why ? ` Раскладку стоек и листов не сдвинуть: ${lay.why}.` : ''),
+      p: h.p,
+      acts: [...(s.acts || []), ...(lay.act ? [lay.act] : []), ...frameActs(h)]
+    };
+  });
 }
 
 // ===== blocks/building/walls/frame-bodies.js =====
 /**
  * blocks/building/walls/frame-bodies.js
  *
- * The bodies of the engineering routes (pipes, assemblies, risers) against the frame of a framed wall: when the program adapts the frame to
+ * The bodies of the engineering routes (pipes, assemblies, risers, ducts, lines of air conditioners) and of the boxes in the wall against the frame of a framed wall: when the program adapts the frame to
  * the pipe itself, and when it reports an error and the pipe (or the wall) has to be moved — the rule of the owner of 2026-12-23
  * («База знаний Контур/00 Правила владельца/Трубы и каркас ГКЛ — правило владельца.md»).
  *
@@ -191786,6 +192052,10 @@ function frameClashText(h) {
  *    hole fits into the web, else a clash `hole`; any other body — a clash `along`.
  * A body up / along that leaves the cavity into the boards — a clash `board`; one that reaches the frame of a lining standing off its base
  * (wall-lining.js) without being wholly inside that frame — a clash `lining`.
+ * The backboxes, the flush panels, the ducts and the lines of the air conditioners go the same way (the decision of the owner of the same day, pc2): a body
+ * may have a rectangular section (`sec`), belong to one wall only (`wall`), and one that is wider than a bay of the studs and may be framed (`trim`: a duct,
+ * a flush panel) cuts the ordinary studs — trimmers close the frame round it (`fit.wide`, walls.js), as at the passes of a build-up. All bodies of a wall
+ * are fitted together: a stud moved from one stands clear of the others.
  * Not judged: a curved wall and a wedge wall (their layers change along the wall), the floor and ceiling tracks.
  */
 
@@ -191810,6 +192080,9 @@ const STEEP = 1.75;
 const EPS = 0.01;
 /** A route farther than that from the framed walls is not asked for its bodies, mm (its radius with the insulation and the way of a rise into the wall are less). */
 const NEAR = 300;
+
+/** The words for a body that names none itself: nominative, accusative («сдвиньте …»), genitive («отходит от …»). */
+const PIPE_WORD = { nom: 'труба', acc: 'трубу', gen: 'трубы' };
 
 const FB_MEMO = { ver: -1, all: [], by: new Map(), clash: null };
 /** Starts the memo of a new document version. */
@@ -191851,15 +192124,19 @@ function fbMemo() {
     const X = XT[e.type];
     if (!X || !X.frameBodies || !visible(e) || !nearWall(e)) continue;
     try {
-      for (const b of X.frameBodies(e) || [])
+      for (const b of X.frameBodies(e) || []) {
+        // a rectangular section: the radius of the circle round it bounds the body
+        const r = b.sec ? Math.hypot(...b.sec[0]) + Math.hypot(...b.sec[1]) : b.r;
         all.push({
           ...b,
+          r,
           id: e.id,
-          x0: Math.min(b.a[0], b.b[0]) - b.r,
-          x1: Math.max(b.a[0], b.b[0]) + b.r,
-          y0: Math.min(b.a[1], b.b[1]) - b.r,
-          y1: Math.max(b.a[1], b.b[1]) + b.r
+          x0: Math.min(b.a[0], b.b[0]) - r,
+          x1: Math.max(b.a[0], b.b[0]) + r,
+          y0: Math.min(b.a[1], b.b[1]) - r,
+          y1: Math.max(b.a[1], b.b[1]) + r
         });
+      }
     } catch (err) {
       console.error(err);
     }
@@ -191871,7 +192148,8 @@ function fbMemo() {
 /**
  * The bodies of the routes near the wall w in its frame (x along the axis from w.a, y across it, z from the bottom of the wall).
  * @param {object} w wall
- * @returns {{id:number,src:object,A:number[],B:number[],r:number,up:boolean,across:boolean}[]} [] — none, or a wall that is not judged
+ * @returns {{id:number,src:object,A:number[],B:number[],r:number,rx:number,ry:number,rz:number,flat:boolean,up:boolean,across:boolean}[]} [] — none, or a
+ *   wall that is not judged; rx, ry, rz — half the size of the section along the wall, across it and in height, flat — square ends (a rectangular section)
  */
 function wallBodies(w) {
   const M = fbMemo();
@@ -191894,6 +192172,7 @@ function wallBodies(w) {
     return [dx * wi.u.x + dy * wi.u.y, dx * wi.n.x + dy * wi.n.y, p[2] - z0];
   };
   for (const b of M.all) {
+    if (b.wall != null && b.wall !== w.id) continue;
     if (b.x1 < X0 || b.x0 > X1 || b.y1 < Y0 || b.y0 > Y1) continue;
     const A = loc(b.a),
       B = loc(b.b);
@@ -191902,7 +192181,20 @@ function wallBodies(w) {
     if (Math.max(A[0], B[0]) + b.r < -m || Math.min(A[0], B[0]) - b.r > wi.L + m) continue;
     const lp = Math.hypot(B[0] - A[0], B[1] - A[1]);
     const up = Math.abs(B[2] - A[2]) > lp * STEEP || lp < 1;
-    out.push({ id: b.id, src: b, A, B, r: b.r, up, across: !up && Math.abs(B[0] - A[0]) / lp < ALONG });
+    const half = f => (b.sec ? Math.abs(f(b.sec[0])) + Math.abs(f(b.sec[1])) : b.r);
+    out.push({
+      id: b.id,
+      src: b,
+      A,
+      B,
+      r: b.r,
+      rx: half(q => q[0] * wi.u.x + q[1] * wi.u.y),
+      ry: half(q => q[0] * wi.n.x + q[1] * wi.n.y),
+      rz: half(q => q[2]),
+      flat: !!b.sec,
+      up,
+      across: !up && Math.abs(B[0] - A[0]) / lp < ALONG
+    });
   }
   return out;
 }
@@ -191913,7 +192205,7 @@ function wallBodies(w) {
  */
 function wallBodySig(w) {
   const L = wallBodies(w);
-  return L.length ? L.map(b => [...b.A, ...b.B, b.r].map(v => Math.round(v))) : 0;
+  return L.length ? L.map(b => [...b.A, ...b.B, b.rx, b.ry, b.rz].map(v => Math.round(v))) : 0;
 }
 /** The part [s0, s1] of the parameter of A–B where the coordinate k lies in [lo, hi]; null — nowhere. */
 function clipK(b, k, lo, hi, s0 = 0, s1 = 1) {
@@ -191932,17 +192224,18 @@ const at = (b, k, s) => b.A[k] + (b.B[k] - b.A[k]) * s;
  * @returns {{x0:number,x1:number,z0:number,z1:number}|null} null — it does not come that close to the band
  */
 function takes(b, y0, y1, g, Hh) {
-  const R = b.r + g;
+  const R = b.ry + (b.flat ? 0 : g);
   let s = clipK(b, 1, y0 - R, y1 + R);
-  s = s && clipK(b, 2, -b.r, Hh + b.r, s[0], s[1]);
+  s = s && clipK(b, 2, -b.rz, Hh + b.rz, s[0], s[1]);
   if (!s) return null;
   const ya = at(b, 1, s[0]),
     yb = at(b, 1, s[1]);
   const lo = Math.min(ya, yb),
     hi = Math.max(ya, yb);
   const d = Math.max(0, lo - y1, y0 - hi);
-  if (d >= R - EPS) return null;
-  const half = Math.sqrt(R * R - d * d);
+  // square ends: the body only touches the band
+  if (b.flat ? hi + R < y0 + EPS || lo - R > y1 - EPS : d >= R - EPS) return null;
+  const half = b.flat ? b.rx + g : Math.sqrt(R * R - d * d);
   const xa = at(b, 0, s[0]),
     xb = at(b, 0, s[1]),
     za = at(b, 2, s[0]),
@@ -191950,8 +192243,8 @@ function takes(b, y0, y1, g, Hh) {
   return {
     x0: Math.min(xa, xb) - half,
     x1: Math.max(xa, xb) + half,
-    z0: Math.min(za, zb) - b.r,
-    z1: Math.max(za, zb) + b.r
+    z0: Math.min(za, zb) - b.rz,
+    z1: Math.max(za, zb) + b.rz
   };
 }
 /** The lining (wall-lining.js) whose frame the body reaches without being wholly inside it: { l, mm, s } or null. Of the ends of the stretch the deeper one. */
@@ -191959,14 +192252,14 @@ function liningHit(w, b, L, Hh) {
   const Ln = wallLining(w);
   if (!Ln || b.across || (b.src.own || []).includes(w.id)) return null;
   let s = clipK(b, 0, 0, L);
-  s = s && clipK(b, 2, -b.r, Hh + b.r, s[0], s[1]);
+  s = s && clipK(b, 2, -b.rz, Hh + b.rz, s[0], s[1]);
   if (!s) return null;
   let best = null;
   for (const l of Ln.linings)
     for (const q of s) {
       const y = at(b, 1, q);
-      const mm = Math.min(l.frame.y1, y + b.r) - Math.max(l.frame.y0, y - b.r);
-      if (mm <= 0.5 || (y - b.r >= l.frame.y0 - EPS && y + b.r <= l.frame.y1 + EPS)) continue;
+      const mm = Math.min(l.frame.y1, y + b.ry) - Math.max(l.frame.y0, y - b.ry);
+      if (mm <= 0.5 || (y - b.ry >= l.frame.y0 - EPS && y + b.ry <= l.frame.y1 + EPS)) continue;
       if (!best || mm > best.mm) best = { l, gap: Ln.gaps[l.gap], mm, s: q };
     }
   return best;
@@ -191991,8 +192284,8 @@ function boardHit(w, b, sec, L, Hh) {
     if (!cav.some(c => c.y0 >= r0 - EPS && c.y1 <= r1 + EPS)) continue;
     const gkl = l => l && l.cls === 'gkl';
     const mm = Math.max(
-      hard.some(l => gkl(l) && Math.abs(l.y1 - r0) < EPS) ? r0 - (y - b.r) : 0,
-      hard.some(l => gkl(l) && Math.abs(l.y0 - r1) < EPS) ? y + b.r - r1 : 0
+      hard.some(l => gkl(l) && Math.abs(l.y1 - r0) < EPS) ? r0 - (y - b.ry) : 0,
+      hard.some(l => gkl(l) && Math.abs(l.y0 - r1) < EPS) ? y + b.ry - r1 : 0
     );
     if (mm > 0.5 && (!best || mm > best.mm)) best = { mm, s: q, r0, r1, y };
   }
@@ -192028,15 +192321,18 @@ function staysWhy(c, joint) {
  * @param {object} o { step, fx0, fx1, Hh, L, sec (layers with y0, y1), bands: x => [[y0, y1]…] (the cavities of the frame there), sides (the sheet
  *   layout), trims — a frame that cuts a stud at a pass and closes it with trimmers itself:
  *   how much farther from the pass it stands, mm (0 — an ordinary frame), ops (the openings), rf (the reinforcement of a door stud) }
- * @returns {{moved:number,added:number,clash:object[],along:object[]}} clash — see frameClash; along — the bodies that go through the studs
+ * @returns {{moved:number,added:number,clash:object[],along:object[],wide:object[],by:string[]}} clash — see frameClash; along — the bodies that go through
+ *   the studs; wide — the framed openings of the bodies wider than a bay ({ x0, x1, z0, z1, pass, wide }), by — what the studs gave way to
  */
 function fitStuds(w, xs, o) {
-  const fit = { moved: 0, added: 0, clash: [], along: [], tight: false };
+  const fit = { moved: 0, added: 0, clash: [], along: [], wide: [], by: [], tight: false };
   const bodies = wallBodies(w);
   if (!bodies.length) return fit;
   const { step, fx0, fx1, Hh } = o;
   const push = [];
   for (const b of bodies) {
+    // a duct across a build-up: its frame has a framed pass of its own there (wall-buildup.js buildupPasses)
+    if (o.trims && b.across && b.src.trim && !b.src.noTrim) continue;
     const li = liningHit(w, b, o.L, Hh);
     if (li) {
       fit.clash.push({ k: 'lining', b, mm: li.mm, s: li.s, y: at(b, 1, li.s), frame: li.l.frame, gap: li.gap });
@@ -192051,21 +192347,43 @@ function fitStuds(w, xs, o) {
   // the joints of the sheets: a stud stands under a joint by its place, or by the same distance from the start of its row
   const joints = sheetJoints(o.sides, fx0);
   const joint = x => joints.some(q => underJoint(q, x));
+  /** Does the frame of a build-up close the cut studs round this pass with trimmers itself. */
+  const own = b => !!o.trims && b.across && !b.src.noTrim;
   const zones = push.map(b => {
     const m = new Map();
     return {
       b,
+      /** wider than a bay and may be framed: the ordinary studs are cut there */
+      wide: false,
       /** The place the body takes at x with the clearance g, over all cavities of the frame. */
       take(x, g) {
         const bs = o.bands(x),
           key = g + '|' + JSON.stringify(bs);
         // a frame with trimmers goes round the hole of a pass itself: farther from it (wall-buildup.js buildupPasses)
-        if (b.across) g += o.trims || 0;
+        if (own(b)) g += o.trims || 0;
         if (!m.has(key)) m.set(key, bs.map(([y0, y1]) => takes(b, y0, y1, g, Hh)).filter(Boolean));
         return m.get(key);
       }
     };
   });
+  // a body wider than the bay between two studs: a duct or a flush panel gets a framed opening, anything else is told so
+  for (const z of zones) {
+    if (!z.b.across || own(z.b)) continue;
+    const T = z.take((at(z.b, 0, 0) + at(z.b, 0, 1)) / 2, FRAME_GAP.min);
+    if (!T.length || !T.some(t => t.x1 - t.x0 > step - STUD_W)) continue;
+    z.big = Math.max(...T.map(t => t.x1 - t.x0)) - 2 * FRAME_GAP.min;
+    if (!z.b.src.trim) continue;
+    z.wide = true;
+    const K = FRAME_GAP.keep - FRAME_GAP.min;
+    fit.wide.push({
+      x0: Math.min(...T.map(t => t.x0)) - K,
+      x1: Math.max(...T.map(t => t.x1)) + K,
+      z0: Math.min(...T.map(t => t.z0)) - FRAME_GAP.keep,
+      z1: Math.max(...T.map(t => t.z1)) + FRAME_GAP.keep,
+      pass: true,
+      wide: true
+    });
+  }
   /** The heights of a stud: whole, or the parts over and under the opening it stands in. */
   const parts = c => {
     const q = (o.ops || []).find(p => c.x > p.x0 + 20 && c.x < p.x1 - 20);
@@ -192079,10 +192397,12 @@ function fitStuds(w, xs, o) {
   const width = c => (c.k === 'door' && o.rf && o.rf(c) === 'ps2' ? STUD_W2 : STUD_W);
   /** The bodies nearer than g to the stud c placed at x. */
   const near = (c, x, g) =>
-    zones.filter(z =>
-      z
-        .take(x + c.dir * 25, g)
-        .some(t => hits(span(x, c.dir, width(c)), [t.x0, t.x1]) && parts(c).some(p => p[0] < t.z1 && p[1] > t.z0))
+    zones.filter(
+      z =>
+        !(z.wide && c.k === 'reg') &&
+        z
+          .take(x + c.dir * 25, g)
+          .some(t => hits(span(x, c.dir, width(c)), [t.x0, t.x1]) && parts(c).some(p => p[0] < t.z1 && p[1] > t.z0))
     );
   const clear = (c, x) => !near(c, x, FRAME_GAP.keep).length;
   const apart = (c, x) =>
@@ -192125,6 +192445,17 @@ function fitStuds(w, xs, o) {
           break;
         }
       if (best != null) {
+        // what the stud gives way to: the word for the names of the parts and the row of the properties
+        const by = near(c, c.x, FRAME_GAP.keep)[0].b.src.word || PIPE_WORD;
+        for (const [q, n] of [
+          [c, 0],
+          [plus, 1]
+        ])
+          if (q) {
+            q.by = by;
+            fit.by.push(by.nom);
+            if (n) q.add = true;
+          }
         c.mv = c.x;
         c.x = best;
         fit.moved++;
@@ -192137,7 +192468,7 @@ function fitStuds(w, xs, o) {
     }
     for (const z of bad) {
       // a frame that closes the cut stud with trimmers (a build-up) is whole round the pass: no clash
-      if (z.b.across && o.trims) continue;
+      if (own(z.b)) continue;
       const t = z.take(c.x + c.dir * 25, 0).concat(z.take(c.x + c.dir * 25, FRAME_GAP.min))[0];
       const s = span(c.x, c.dir, width(c));
       fit.clash.push({
@@ -192148,7 +192479,8 @@ function fitStuds(w, xs, o) {
         z,
         x: c.x,
         t,
-        mm: Math.min(s[1] - t.x0, t.x1 - s[0])
+        mm: Math.min(s[1] - t.x0, t.x1 - s[0]),
+        ...(z.big && !z.wide ? { big: z.big, room: step - STUD_W } : {})
       });
     }
   }
@@ -192156,18 +192488,36 @@ function fitStuds(w, xs, o) {
   const still = xs.filter(c => staysWhy(c, joint));
   for (const h of fit.clash)
     if (h.k === 'stud') {
-      const t = h.z.take(h.c.x + h.c.dir * 25, FRAME_GAP.keep)[0];
-      const go = sg => {
+      const hc = h.c,
+        hz = h.z;
+      const t = hz.take(hc.x + hc.dir * 25, FRAME_GAP.keep)[0];
+      const go = (sg, ok) => {
         let d = 0;
-        for (let i = 0; i < 12; i++) {
+        for (let i = 0, n = ok ? 200 : 12; i < n; i++) {
           const p = [t.x0 + d, t.x1 + d];
-          const st = (i ? still : [h.c, ...still]).find(
+          const st = (i ? still : [hc, ...still]).find(
             c => hits(p, span(c.x, c.dir, width(c))) && parts(c).some(q => q[0] < t.z1 && q[1] > t.z0)
           );
-          if (!st) break;
-          const s = span(st.x, st.dir, width(st));
-          d += sg > 0 ? s[1] - p[0] : s[0] - p[1];
-          if (i === 11) return null;
+          if (st) {
+            const s = span(st.x, st.dir, width(st));
+            d += sg > 0 ? s[1] - p[0] : s[0] - p[1];
+          } else {
+            if (!ok) break;
+            // past the other bodies in the wall, then on by 5 mm to the place that suits the element itself
+            const o_ = zones
+              .filter(q => q !== hz && q.b.id !== hz.b.id)
+              .flatMap(q => q.take(hc.x + hc.dir * 25, 0))
+              .find(q => hits(p, [q.x0, q.x1]) && q.z0 < t.z1 && q.z1 > t.z0);
+            if (o_) d += sg > 0 ? o_.x1 - p[0] : o_.x0 - p[1];
+            else {
+              const free = ok(sg * Math.ceil(Math.abs(d) - EPS));
+              if (free) break;
+              if (free === null) return null;
+              d += sg * 5;
+            }
+            if (t.x1 + d < fx0 || t.x0 + d > fx1) return null;
+          }
+          if (i === n - 1) return null;
         }
         const x = [t.x0 + d, t.x1 + d];
         if (x[0] < fx0 || x[1] > fx1) return null; // out of the frame
@@ -192176,15 +192526,16 @@ function fitStuds(w, xs, o) {
       };
       h.minus = go(-1);
       h.plus = go(1);
+      h.way = go;
       delete h.z;
       delete h.c;
     }
   xs.sort((a, b) => a.x - b.x);
-  // for the shift of the whole layout (frame-shift.js): is a stud nearer than the clearance the program keeps, the places the bodies take
-  const own = z => !(z.b.across && o.trims);
-  fit.tight = xs.some(c => near(c, c.x, FRAME_GAP.keep).some(own));
+  // for the shift of the whole layout (frame-shift.js): is an ordinary stud nearer than the clearance the program keeps, the places the bodies take
+  const judged = z => !own(z.b) && !z.wide;
+  fit.tight = xs.some(c => c.k === 'reg' && near(c, c.x, FRAME_GAP.keep).some(judged));
   fit.zones = g =>
-    zones.filter(own).flatMap(z => z.take((at(z.b, 0, 0) + at(z.b, 0, 1)) / 2, g).map(q => [q.x0, q.x1]));
+    zones.filter(judged).flatMap(z => z.take((at(z.b, 0, 0) + at(z.b, 0, 1)) / 2, g).map(q => [q.x0, q.x1]));
   fit.jointX = xs.filter(c => c.k === 'reg' && joint(c.x)).map(c => c.x);
   return fit;
 }
@@ -192218,17 +192569,23 @@ function studHoles(wid, fit, studs, bands) {
       if (s < 0 || s > 1) {
         // a body that ends inside the stud: only what may not pass
         const sp = span(st.x, st.dir);
-        const [xa, xb] = [Math.min(b.A[0], b.B[0]) - b.r, Math.max(b.A[0], b.B[0]) + b.r];
+        const [xa, xb] = [Math.min(b.A[0], b.B[0]) - b.rx, Math.max(b.A[0], b.B[0]) + b.rx];
         if (b.src.thru || !hits([xa, xb], sp)) continue;
       }
       const q = Math.max(0, Math.min(1, s));
       const y = at(b, 1, q),
         z = at(b, 2, q);
-      if (z + b.r <= st.z0 || z - b.r >= st.z1) continue;
+      if (z + b.rz <= st.z0 || z - b.rz >= st.z1) continue;
       for (const [y0, y1] of bands(st.x + st.dir * 25)) {
-        if (Math.max(0, y0 - y, y - y1) >= b.r + FRAME_GAP.min - EPS) continue;
+        if (Math.max(0, y0 - y, y - y1) >= b.ry + FRAME_GAP.min - EPS) continue;
         if (!b.src.thru) {
-          say('along', b, st, { s: q, y, y0, y1, mm: Math.min(y1, y + b.r) - Math.max(y0, y - b.r) });
+          say('along', b, st, { s: q, y, y0, y1, mm: Math.min(y1, y + b.ry) - Math.max(y0, y - b.ry) });
+          continue;
+        }
+        // a pipe that drains by itself: the holes go down from stud to stud with its slope, less than the least one — the water stays in it
+        const fall = (b.A[2] - b.B[2]) / Math.hypot(d, b.B[1] - b.A[1]);
+        if (b.src.fall && fall < b.src.fall - 1e-4) {
+          say('slope', b, st, { s: q, y, fall, mm: b.src.fall - fall });
           continue;
         }
         const r = (b.src.rh || b.r) + FRAME_GAP.min;
@@ -192257,9 +192614,9 @@ function studHoles(wid, fit, studs, bands) {
 }
 /**
  * The clashes of the routes with the frames of the walls of the level that the program does not solve itself, by the element of the route.
- * @returns {Map<number, object[]>} id of the element → [{ w, k: 'stud' | 'along' | 'hole' | 'lining' | 'board', p (the place on the plan), mm (how deep), b
+ * @returns {Map<number, object[]>} id of the element → [{ w, k: 'stud' | 'along' | 'hole' | 'slope' | 'lining' | 'board', p (the place on the plan), mm (how deep), b
  *   (the body, `b.src` — as the element gave it), … }]: stud — why (the stud must stay), x (its place), minus / plus (the way of the pipe along the
- *   axis of the wall back / forth, mm; null — nowhere); along / hole — xs (the studs), r (the radius of the hole), y0…y1 (the web); lining — frame, gap
+ *   axis of the wall back / forth, mm; null — nowhere), way (sg, ok) — the same way past the other bodies of the wall to a place where ok(signed mm) holds (null — the end of the way), big / room (wider than the bay); along / hole — xs (the studs), r (the radius of the hole), y0…y1 (the web); lining — frame, gap
  *   (bands across the wall); board — r0…r1 (the room between the boards); y — the axis of the pipe across the wall
  */
 function frameClash() {
@@ -192291,12 +192648,40 @@ function frameClash() {
   }
   return by;
 }
-/** The remark about the fitted studs for the properties of the wall: «2», «2, добавлено 1»; '' — nothing was fitted. */
-function studFitText(w) {
-  if (!wallBodies(w).length) return '';
+/**
+ * The studs of a framed wall that never give way to a route (under a joint of the sheets, at the ends, at the openings, at the adjoining walls): an auto route
+ * crosses the wall between them. The ordinary studs are not here — they move themselves (fitStuds).
+ * @param {object} w wall
+ * @returns {{x0:number,x1:number,z0:number,z1:number}[]} along the axis from w.a and in height from the bottom of the wall; [] — not a framed wall, a curved or a wedge one
+ */
+function stayStuds(w) {
   const G = gklWall(w);
-  if (!G || !G.fit || !G.fit.moved) return '';
-  return `${G.fit.moved}${G.fit.added ? `, добавлено ${G.fit.added}` : ''}`;
+  if (!G || !G.fit) return [];
+  const J = sheetJoints(G.sides, G.fx0);
+  return G.studs
+    .filter(
+      s => !s.add && (!['reg', 'short'].includes(s.kind) || J.some(q => underJoint(q, s.dir > 0 ? s.x : s.x - STUD_W)))
+    )
+    .map(s => {
+      const [x0, x1] = span(s.x, s.dir, s.rf === 'ps2' ? STUD_W2 : STUD_W);
+      return { x0, x1, z0: s.z0, z1: s.z1 };
+    });
+}
+/**
+ * The remark about the fitted studs for the properties of the wall.
+ * @param {object} w wall
+ * @returns {{l:string, ro:string}|null} l — the caption, ro — «2», «2, добавлено 1», «1 (подрозетник, труба)»; null — nothing was fitted
+ */
+function studFitRow(w) {
+  if (!wallBodies(w).length) return null;
+  const G = gklWall(w);
+  if (!G || !G.fit || !G.fit.moved) return null;
+  const by = [...new Set(G.fit.by)];
+  const pipes = by.every(q => q === PIPE_WORD.nom);
+  return {
+    l: pipes ? 'Стойки подвинуты под трубы' : 'Стойки подвинуты',
+    ro: `${G.fit.moved}${G.fit.added ? `, добавлено ${G.fit.added}` : ''}${pipes ? '' : ` (${by.join(', ')})`}`
+  };
 }
 
 // ===== blocks/building/walls/frame-parts.js =====
@@ -192491,11 +192876,7 @@ function rodPut(mb, x, y, zTop, zLow) {
 
 
 
-
-/**
- * The narrowest strip of a sheet at the end of a row the search may leave, mm. The program had no such rule: taken as its least distance from a joint to an
- * edge of an opening (gkl-sheets.js), MISSING-pc1.md. A row that is narrower already may stay as it is.
- */
+/** The narrowest strip of a sheet at the end of a row the search may leave, mm — the rule of the owner of 2026-12-23. A row that is narrower already may stay as it is. */
 const STRIP_MIN = 150;
 /** A shift within one sheet: more repeats the same layout. */
 const shiftNorm = v => {
@@ -192539,29 +192920,61 @@ function layoutMeasure(G) {
     bay: xs.reduce((m, x, i) => (i ? Math.max(m, x - xs[i - 1]) : m), 0)
   };
 }
-const shiftMemo = { ver: -1, by: new Map() };
+const shiftMemo = new Map();
+/** What the search depends on: the studs, the rows of the sheets, the openings of the wall and the bodies in it. */
+const shiftKey = (w, G) =>
+  JSON.stringify([
+    w.gko || 0,
+    G.fx0,
+    G.fx1,
+    G.Hh,
+    G.step,
+    G.studs.map(s => [s.x, s.dir, s.z0, s.z1, s.kind]),
+    G.sides.map(s => s.layers.map(l => [l.sx0, l.sx1, l.off, l.y0])),
+    G.ops.map(o => [o.x0, o.x1, o.z0, o.z1]),
+    wallBodySig(w)
+  ]);
+/** The narrower of the strips at the two ends of the rows of the sheets when the layout goes by s more (gkl-sheets.js surfPieces), without building it. */
+function endStrip(G, s) {
+  let m = SH_W;
+  for (const sd of G.sides)
+    for (const l of sd.layers) {
+      if (!l.pieces.length) continue;
+      const W = l.sx1 - l.sx0,
+        off = (((l.off - s) % SH_W) + SH_W) % SH_W;
+      const a = Math.min(W, SH_W - off),
+        b = (W + off) % SH_W;
+      if (a > 1) m = Math.min(m, a);
+      if (b > 1 && W > a) m = Math.min(m, b);
+    }
+  return m;
+}
+/** A clash of a stud the layout does not move: it stays the same whatever the shift is. */
+const stuck = h => h.k === 'stud' && /крайняя|проём|ниши|примыкания/.test(h.why);
 /**
  * The least shift of the layout of the wall (from the one it has) with which every pipe of the wall passes between its studs: with the clearance the
  * program keeps, else with the least one; the pitch is not over the design one, the joints of all sides and layers stay on the studs, no strip of a
- * sheet is narrower than STRIP_MIN. Kept for the document version.
+ * sheet is narrower than STRIP_MIN. A thing on a stud the layout does not move (at an opening, at the end) does not hinder the shift for the others:
+ * `left` — how many such are left. Kept while the frame and the bodies in it are the same.
  * @param {object} w wall
- * @returns {{s:number, sheets:number[], cut:number[]}|{why:string}} s — the shift, mm; sheets, cut — [before, after] the sheets and the pieces that are
+ * @returns {{s:number, sheets:number[], cut:number[], left:number}|{why:string}} s — the shift, mm; sheets, cut — [before, after] the sheets and the pieces that are
  *   cut; why — there is no such shift
  */
 function layoutShiftFor(w) {
-  if (shiftMemo.ver !== documentState.docVer) {
-    shiftMemo.ver = documentState.docVer;
-    shiftMemo.by = new Map();
-  }
-  if (!shiftMemo.by.has(w.id)) shiftMemo.by.set(w.id, findShift(w));
-  return shiftMemo.by.get(w.id);
+  const G = gklWall(w),
+    k = shiftKey(w, G),
+    was = shiftMemo.get(w.id);
+  if (was && was.k === k) return was.r;
+  if (shiftMemo.size > 200) shiftMemo.clear();
+  const r = findShift(w, G);
+  shiftMemo.set(w.id, { k, r });
+  return r;
 }
 /** The search of layoutShiftFor. */
-function findShift(w) {
-  const G = gklWall(w),
-    was = +w.gko || 0;
-  const stays = G.fit.clash.find(h => h.k === 'stud' && !/стык/.test(h.why));
-  if (stays) return { why: `одна из труб стены стоит в стойке, которая остаётся на месте (${stays.why})` };
+function findShift(w, G) {
+  const was = +w.gko || 0,
+    left = new Set(G.fit.clash.filter(stuck).map(h => h.b.id)).size,
+    built = new Map();
   const M = layoutMeasure(G);
   let tried = false;
   for (const g of [FRAME_GAP.keep, FRAME_GAP.min]) {
@@ -192581,18 +192994,20 @@ function findShift(w) {
       for (const s of [n, -n]) {
         if (!free(s)) continue;
         tried = true;
-        const N = gklLayout(w, was + s);
-        if (N.fit.clash.some(h => h.k === 'stud') || (g === FRAME_GAP.keep && N.fit.tight)) continue;
+        if (endStrip(G, s) < Math.min(STRIP_MIN, M.strip) - 0.5) continue;
+        const N = built.get(s) || gklLayout(w, was + s);
+        built.set(s, N);
+        if (N.fit.clash.some(h => h.k === 'stud' && !stuck(h)) || (g === FRAME_GAP.keep && N.fit.tight)) continue;
         const m = layoutMeasure(N);
         if (m.loose > M.loose || m.strip < Math.min(STRIP_MIN, M.strip) - 0.5 || m.bay > Math.max(G.step, M.bay) + 1)
           continue;
-        return { s, sheets: [M.sheets, m.sheets], cut: [M.cut, m.cut] };
+        return { s, sheets: [M.sheets, m.sheets], cut: [M.cut, m.cut], left };
       }
   }
   return {
     why: tried
       ? `при подходящем сдвиге стык листов сходит со стойки или остаётся полоса уже ${STRIP_MIN} мм`
-      : 'при любом сдвиге стойка под стыком попадает на одну из труб этой стены'
+      : 'при любом сдвиге стойка под стыком попадает на трубу, подрозетник или трассу этой стены'
   };
 }
 /** The price of a shift in words: the sheets and the pieces that are cut. */
@@ -192620,8 +193035,8 @@ function layoutShiftAct(h) {
     act: {
       l: `Сдвинуть раскладку на ${Math.abs(r.s)} мм (${p})`,
       t:
-        `Рядовые стойки и листы обеих сторон сдвигаются вместе ${r.s > 0 ? 'от начала к концу стены' : 'к началу стены'}, трубы остаются на месте; стойки у проёмов и крайние стоят. ` +
-        `Листов: было ${r.sheets[0]}, станет ${r.sheets[1]}; кусков с подрезкой: было ${r.cut[0]}, станет ${r.cut[1]}. Сбросить — в свойствах стены.`,
+        `Рядовые стойки и листы обеих сторон сдвигаются вместе ${r.s > 0 ? 'от начала к концу стены' : 'к началу стены'}, трубы, подрозетники и трассы остаются на месте; стойки у проёмов и крайние стоят. ` +
+        `Листов: было ${r.sheets[0]}, станет ${r.sheets[1]}; кусков с подрезкой: было ${r.cut[0]}, станет ${r.cut[1]}. ${r.left ? 'То, что стоит на крайней стойке, у проёма или примыкания, раскладка не освободит. ' : ''}Сбросить — в свойствах стены.`,
       run: () => {
         const w = byId(id);
         if (!w) return;
@@ -192632,6 +193047,147 @@ function layoutShiftAct(h) {
       }
     }
   };
+}
+
+// ===== blocks/building/walls/frame-slide.js =====
+/**
+ * blocks/building/walls/frame-slide.js
+ *
+ * The way of a thing that stands on the face of a framed wall (a block of sockets, a panel) off a stud that must stay (frame-bodies.js): how far it goes
+ * along the wall back and forth, and the buttons «Сдвинуть блок на N мм …». The new place is never in an opening, over a corner or behind another wall or a
+ * column, on another block, over another body in the wall, behind furniture it was not behind before; nowhere to go — no button. What the shift touches (a
+ * dimension to the block, the furniture at it) is told in words.
+ */
+
+
+
+
+
+
+
+
+
+
+/** What may stand before a wall and close a block (the height is not asked: the same thing stays the same, a new one is not entered). */
+const SLIDE_FURN = ['cab', 'casework', 'kitchen', 'kisland', 'tv', 'fix', 'rad'];
+/** The way that is still beside the old place, mm (the design pitch of the studs). */
+const FAR = 600;
+/** The farthest way that is looked for, mm. */
+const WAY = 1200;
+/** How far from its sample points a body of furniture may come, mm (a kitchen gives the line of its back only). */
+const DEEP = 800;
+/** A dimension measures the block when its end is on the axis of the block, mm along the wall. */
+const DIM_ON = 2;
+
+/**
+ * The ways and the buttons of a clash for a thing on the face of the wall (the `side` of frameIssues, frame-acts.js).
+ * @param {object} h clash of frameClash
+ * @param {object} o the thing: e (the entity with `p` on the face), out (the unit vector out of the wall), hw (half its plate along the wall, mm), z0, z1 (the
+ *   plate, over the floor of the level), acc (accusative: «блок розеток»), others — [{ x0, x1, z0, z1 }] the places of the other things on the wall, along it
+ * @returns {{h?:object, acts?:object[], tail?:string}}
+ */
+function slideSide(h, o) {
+  if (h.k !== 'stud' || !h.way) return {};
+  const { e, out, hw, z0, z1 } = o,
+    w = h.w,
+    wi = wallInfo(w),
+    u = wi.u,
+    t0 = dot(sub(e.p, w.a), u);
+  const over = (a0, a1, b0, b1) => a0 < b1 - 0.01 && a1 > b0 + 0.01;
+  /** The points before the plate moved by d, `off` mm out of the face (minus — into the wall). */
+  const pts = (d, off) => {
+    const n = Math.max(2, Math.ceil((2 * hw) / 30));
+    const r = [];
+    for (let i = 0; i <= n; i++) r.push(add(add(e.p, mul(u, d - hw + (2 * hw * i) / n)), mul(out, off)));
+    return r;
+  };
+  const blocks = [
+    ...query('wall', q => q !== w && visible(q) && over(z0, z1, q.z || 0, (q.z || 0) + q.h)).map(q => wallInfo(q).poly),
+    ...query('col', q => visible(q))
+      .map(structBox)
+      .filter(b => b && over(z0, z1, b.z0, b.z1))
+      .map(b => b.poly)
+  ].filter(q => q && q.length > 2);
+  // only what comes to the strip the block may go along (its shape is dear to ask)
+  const strip = [-1, 1].map(sg => add(add(e.p, mul(u, sg * (WAY + hw))), mul(out, sg > 0 ? 60 : 0)));
+  const lo = k => Math.min(strip[0][k], strip[1][k]) - DEEP,
+    hi = k => Math.max(strip[0][k], strip[1][k]) + DEEP;
+  const furn = [];
+  for (const t of SLIDE_FURN) {
+    const X = XT[t];
+    if (!X || !X.dist) continue;
+    for (const q of query(t, visible)) {
+      const Q = (X.sample && X.sample(q)) || [];
+      const far = k => Math.min(...Q.map(p => p[k])) > hi(k) || Math.max(...Q.map(p => p[k])) < lo(k);
+      if (Q.length && (far('x') || far('y'))) continue;
+      // the outline of a fixture is its sample: `dist` would build it anew for every point
+      furn.push({ q, has: t === 'fix' ? p => Q.length > 2 && inPoly(p, Q) : p => (X.dist(q, p) ?? 1) <= 0 });
+    }
+  }
+  const behind = d => {
+    const L = pts(d, 30);
+    return furn.filter(f => [L[0], L[L.length >> 1], L[L.length - 1]].some(f.has)).map(f => f.q);
+  };
+  const was = behind(0);
+  /** What ends the way at the shift d: the end of the face of its own wall, an opening, a wall or a column before the wall. */
+  const ends = (d, x0, x1) => [
+    ...(pts(d, -1).some(p => !inPoly(p, wi.poly)) ? [w] : []),
+    ...wi.ops
+      .filter(q => over(x0, x1, q.s0, q.s1) && over(z0, z1, q.o.sill || 0, (q.o.sill || 0) + q.o.h))
+      .map(q => q.o),
+    ...blocks.filter(q => pts(d, 5).some(p => inPoly(p, q)))
+  ];
+  // what it stands in already does not hold it: it goes out of there
+  const stands = ends(0, t0 - hw, t0 + hw);
+  /** true — a place for it, false — taken (farther there may be one), null — the end of the way: an opening, a corner, a column. */
+  const ok = d => {
+    if (Math.abs(d) > WAY) return null;
+    const x0 = t0 + d - hw,
+      x1 = t0 + d + hw;
+    if (ends(d, x0, x1).some(q => !stands.includes(q))) return null;
+    if (o.others.some(q => over(x0, x1, q.x0, q.x1) && over(z0, z1, q.z0, q.z1))) return false;
+    return behind(d).every(q => was.includes(q));
+  };
+  let minus = h.way(-1, ok),
+    plus = h.way(1, ok);
+  // farther than a bay is another place of the room: told only when there is nothing nearer
+  if (minus && plus && Math.max(minus, plus) > FAR) {
+    if (minus < plus) plus = null;
+    else minus = null;
+  }
+  const acts = [
+    [-1, minus],
+    [1, plus]
+  ]
+    .filter(q => q[1])
+    .sort((a, b) => a[1] - b[1])
+    .map(([sg, mm]) => ({
+      l: `Сдвинуть ${o.acc} на ${mm} мм ${planWay(w, sg)}`,
+      t: 'Смещается вдоль стены на своей высоте, кабели переложатся сами.',
+      run: () => {
+        const n = byId(e.id);
+        if (!n) return;
+        pushUndo();
+        const q = P(n.p.x + u.x * sg * mm, n.p.y + u.y * sg * mm);
+        if (n.p.z != null) q.z = n.p.z;
+        n.p = q;
+        changed();
+        log(`№${e.id}: ${o.acc} — сдвиг на ${mm} мм ${planWay(w, sg)}`);
+      }
+    }));
+  let tail = '';
+  if (!acts.length) tail += ' Рядом свободного места нет: мешают проём, угол, мебель или другой блок.';
+  else {
+    const at = q => Math.abs(dot(sub(q, e.p), u)) < DIM_ON && Math.abs(dot(sub(q, e.p), out)) < w.th + 400;
+    if (S.ents.some(q => XT[q.type] && XT[q.type].dimPts && visible(q) && XT[q.type].dimPts(q).some(at)))
+      tail += ' К блоку поставлен размер: после сдвига его нужно поправить.';
+    if (was.length) {
+      const X = XT[was[0].type];
+      const n = X.name ? X.name(was[0]) : X.group ? X.group(was[0]) : '';
+      tail += ` Блок стоит у мебели или прибора${n ? ` («${n}»)` : ''}: проверьте место после сдвига.`;
+    }
+  }
+  return { h: { ...h, minus, plus }, acts, tail };
 }
 
 // ===== blocks/building/walls/profile-stock.js =====
@@ -196597,12 +197153,11 @@ XT.wall = {
           tip: 'Рядовые стойки и листы сдвинуты вместе вдоль стены (от начала к концу — плюс). 0 — раскладка от начала стены.'
         });
     }
-    const fit = isFramedType(ty) ? studFitText(e) : '';
+    const fit = isFramedType(ty) ? studFitRow(e) : null;
     if (fit)
       F.push({
-        l: 'Стойки подвинуты под трубы',
-        ro: fit,
-        tip: 'Программа сдвигает рядовые стойки от труб и добавляет стойку, если шаг стал больше проектного. Уберёте трубу — стойки вернутся на место.'
+        ...fit,
+        tip: 'Программа сдвигает рядовые стойки от труб, подрозетников и трасс и добавляет стойку, если шаг стал больше проектного. Уберёте их — стойки вернутся на место.'
       });
     F.push(
       { l: 'Высота', k: 'h', num: true },
@@ -242031,6 +242586,60 @@ const LIBMODELS = [
     n: 4880
   },
   {
+    id: 'tece-708614',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '708614',
+    name: 'Уголок с настенным креплением удлинённый 16 × Rp ½″, 82 мм, кремнистая бронза',
+    def: false,
+    file: 'tece-708614.kmb',
+    bbox: [-25, 0, -40, 25, 82, 25],
+    tris: 5448,
+    parts: ['body'],
+    meta: {
+      fit: 'walle2',
+      thr: '1/2',
+      c: [0, 15, 0],
+      d: [16],
+      len: 82,
+      thrd: 42,
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 25
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 15, -40],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [0, 82, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба Rp ½″'
+      }
+    ],
+    pk: 'plumbing-fit',
+    o: 0,
+    n: 49680
+  },
+  {
     id: 'tece-712540',
     section: 'plumbing',
     type: 'mfcomb',
@@ -244962,8 +245571,8 @@ const LIBMODELS = [
         n: 'труба Ø16, вертикальный выход'
       }
     ],
-    pk: 'plumbing-drsif-2',
-    o: 490708,
+    pk: 'plumbing-fit',
+    o: 49680,
     n: 23880
   },
   {
@@ -244987,7 +245596,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'plumbing-fit',
-    o: 0,
+    o: 73560,
     n: 15612
   },
   {
@@ -245011,7 +245620,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'plumbing-fit',
-    o: 15612,
+    o: 89172,
     n: 9116
   },
   {
@@ -245034,7 +245643,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'plumbing-fit',
-    o: 24728,
+    o: 98288,
     n: 6568
   },
   {
@@ -245065,7 +245674,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'plumbing-fit',
-    o: 31296,
+    o: 104856,
     n: 8004
   },
   {
@@ -245102,7 +245711,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'plumbing-fit',
-    o: 39300,
+    o: 112860,
     n: 54004
   },
   {
@@ -245197,7 +245806,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit',
-    o: 93304,
+    o: 166864,
     n: 162080
   },
   {
@@ -245293,8 +245902,8 @@ const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit',
-    o: 255384,
+    pk: 'plumbing-fit-2',
+    o: 0,
     n: 204104
   },
   {
@@ -245327,8 +245936,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'plumbing-fit',
-    o: 459488,
+    pk: 'plumbing-fit-2',
+    o: 204104,
     n: 44836
   },
   {
@@ -245425,7 +246034,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-2',
-    o: 0,
+    o: 248940,
     n: 217212
   },
   {
@@ -245599,7 +246208,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-2',
-    o: 217212,
+    o: 466152,
     n: 8076
   },
   {
@@ -245635,7 +246244,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-2',
-    o: 225288,
+    o: 474228,
     n: 8084
   },
   {
@@ -245671,7 +246280,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-2',
-    o: 233372,
+    o: 482312,
     n: 8112
   },
   {
@@ -245742,8 +246351,8 @@ const LIBMODELS = [
         n: 'труба Ø16, проход'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 241484,
+    pk: 'plumbing-fit-3',
+    o: 0,
     n: 51940
   },
   {
@@ -245814,8 +246423,8 @@ const LIBMODELS = [
         n: 'труба Ø20, проход'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 293424,
+    pk: 'plumbing-fit-3',
+    o: 51940,
     n: 49420
   },
   {
@@ -245886,8 +246495,8 @@ const LIBMODELS = [
         n: 'труба Ø25, проход'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 342844,
+    pk: 'plumbing-fit-3',
+    o: 101360,
     n: 46896
   },
   {
@@ -245958,8 +246567,8 @@ const LIBMODELS = [
         n: 'труба Ø16, проход'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 389740,
+    pk: 'plumbing-fit-3',
+    o: 148256,
     n: 52632
   },
   {
@@ -246030,8 +246639,8 @@ const LIBMODELS = [
         n: 'труба Ø16, проход'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 442372,
+    pk: 'plumbing-fit-3',
+    o: 200888,
     n: 51556
   },
   {
@@ -246103,7 +246712,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-3',
-    o: 0,
+    o: 252444,
     n: 50188
   },
   {
@@ -246175,7 +246784,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-3',
-    o: 50188,
+    o: 302632,
     n: 50620
   },
   {
@@ -246247,7 +246856,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-3',
-    o: 100808,
+    o: 353252,
     n: 46512
   },
   {
@@ -246319,7 +246928,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-3',
-    o: 147320,
+    o: 399764,
     n: 45576
   },
   {
@@ -246391,7 +247000,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-3',
-    o: 192896,
+    o: 445340,
     n: 49280
   },
   {
@@ -246462,8 +247071,8 @@ const LIBMODELS = [
         n: 'труба Ø20, проход'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 242176,
+    pk: 'plumbing-fit-4',
+    o: 0,
     n: 49700
   },
   {
@@ -246534,8 +247143,8 @@ const LIBMODELS = [
         n: 'труба Ø20, проход'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 291876,
+    pk: 'plumbing-fit-4',
+    o: 49700,
     n: 47868
   },
   {
@@ -246606,8 +247215,8 @@ const LIBMODELS = [
         n: 'труба Ø20, проход'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 339744,
+    pk: 'plumbing-fit-4',
+    o: 97568,
     n: 48416
   },
   {
@@ -246659,8 +247268,8 @@ const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 388160,
+    pk: 'plumbing-fit-4',
+    o: 145984,
     n: 47708
   },
   {
@@ -246712,8 +247321,8 @@ const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 435868,
+    pk: 'plumbing-fit-4',
+    o: 193692,
     n: 46412
   },
   {
@@ -246765,8 +247374,8 @@ const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 482280,
+    pk: 'plumbing-fit-4',
+    o: 240104,
     n: 35372
   },
   {
@@ -246819,7 +247428,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-4',
-    o: 0,
+    o: 275476,
     n: 34076
   },
   {
@@ -246915,8 +247524,8 @@ const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 34076,
+    pk: 'plumbing-fit-5',
+    o: 0,
     n: 222812
   },
   {
@@ -246968,8 +247577,8 @@ const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 256888,
+    pk: 'plumbing-fit-5',
+    o: 222812,
     n: 39920
   },
   {
@@ -247021,8 +247630,8 @@ const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 296808,
+    pk: 'plumbing-fit-5',
+    o: 262732,
     n: 38620
   },
   {
@@ -247078,8 +247687,8 @@ const LIBMODELS = [
         n: 'труба Ø16'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 335428,
+    pk: 'plumbing-fit-5',
+    o: 301352,
     n: 38160
   },
   {
@@ -247135,8 +247744,8 @@ const LIBMODELS = [
         n: 'труба Ø20'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 373588,
+    pk: 'plumbing-fit-5',
+    o: 339512,
     n: 35568
   },
   {
@@ -247192,8 +247801,8 @@ const LIBMODELS = [
         n: 'труба Ø25'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 409156,
+    pk: 'plumbing-fit-5',
+    o: 375080,
     n: 32968
   },
   {
@@ -247249,8 +247858,8 @@ const LIBMODELS = [
         n: 'труба Ø16'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 442124,
+    pk: 'plumbing-fit-5',
+    o: 408048,
     n: 35600
   },
   {
@@ -247306,8 +247915,8 @@ const LIBMODELS = [
         n: 'труба Ø16'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 477724,
+    pk: 'plumbing-fit-5',
+    o: 443648,
     n: 34296
   },
   {
@@ -247364,7 +247973,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-5',
-    o: 0,
+    o: 477944,
     n: 33000
   },
   {
@@ -247420,8 +248029,8 @@ const LIBMODELS = [
         n: 'труба Ø16'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 33000,
+    pk: 'plumbing-fit-6',
+    o: 0,
     n: 54652
   },
   {
@@ -247477,8 +248086,8 @@ const LIBMODELS = [
         n: 'труба Ø20'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 87652,
+    pk: 'plumbing-fit-6',
+    o: 54652,
     n: 53656
   },
   {
@@ -247534,8 +248143,8 @@ const LIBMODELS = [
         n: 'труба Ø25'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 141308,
+    pk: 'plumbing-fit-6',
+    o: 108308,
     n: 50304
   },
   {
@@ -247587,8 +248196,8 @@ const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 191612,
+    pk: 'plumbing-fit-6',
+    o: 158612,
     n: 54984
   },
   {
@@ -247640,8 +248249,8 @@ const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 246596,
+    pk: 'plumbing-fit-6',
+    o: 213596,
     n: 53948
   },
   {
@@ -247693,8 +248302,8 @@ const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 300544,
+    pk: 'plumbing-fit-6',
+    o: 267544,
     n: 36176
   },
   {
@@ -247746,8 +248355,8 @@ const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 336720,
+    pk: 'plumbing-fit-6',
+    o: 303720,
     n: 37352
   },
   {
@@ -247799,8 +248408,8 @@ const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 374072,
+    pk: 'plumbing-fit-6',
+    o: 341072,
     n: 60656
   },
   {
@@ -247852,8 +248461,8 @@ const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 434728,
+    pk: 'plumbing-fit-6',
+    o: 401728,
     n: 60152
   },
   {
@@ -247906,8 +248515,116 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-6',
-    o: 0,
+    o: 461880,
     n: 52668
+  },
+  {
+    id: 'tece-768502',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '768502',
+    name: 'Уголок с настенным креплением удлинённый 16 × Rp ½″, 82 мм, латунь',
+    def: false,
+    file: 'tece-768502.kmb',
+    bbox: [-25, 0, -40, 25, 82, 25],
+    tris: 5448,
+    parts: ['body'],
+    meta: {
+      fit: 'walle2',
+      thr: '1/2',
+      c: [0, 15, 0],
+      d: [16],
+      len: 82,
+      thrd: 42,
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 25
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 15, -40],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [0, 82, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба Rp ½″'
+      }
+    ],
+    pk: 'plumbing-fit-7',
+    o: 0,
+    n: 49660
+  },
+  {
+    id: 'tece-768503',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '768503',
+    name: 'Уголок с настенным креплением 16 × Rp ½″, длина 54 мм, латунь',
+    def: false,
+    file: 'tece-768503.kmb',
+    bbox: [-25.7, 0, -41, 25.7, 54, 25.7],
+    tris: 3664,
+    parts: ['body'],
+    meta: {
+      fit: 'walle2',
+      thr: '1/2',
+      c: [0, 15, 0],
+      d: [16],
+      len: 54,
+      thrd: 14,
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 25
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 15, -41],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [0, 54, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба Rp ½″'
+      }
+    ],
+    pk: 'plumbing-fit-7',
+    o: 49660,
+    n: 33604
   },
   {
     id: 'tece-768516',
@@ -247958,8 +248675,8 @@ const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-6',
-    o: 52668,
+    pk: 'plumbing-fit-7',
+    o: 83264,
     n: 60000
   },
   {
@@ -248011,8 +248728,8 @@ const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-6',
-    o: 112668,
+    pk: 'plumbing-fit-7',
+    o: 143264,
     n: 58912
   },
   {
@@ -248064,8 +248781,8 @@ const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-6',
-    o: 171580,
+    pk: 'plumbing-fit-7',
+    o: 202176,
     n: 60224
   },
   {
@@ -248117,8 +248834,8 @@ const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-6',
-    o: 231804,
+    pk: 'plumbing-fit-7',
+    o: 262400,
     n: 58868
   },
   {
@@ -248436,8 +249153,8 @@ const LIBMODELS = [
       src: '77910010 Фиксатор поворота трубы_ 16мм'
     },
     ports: [],
-    pk: 'plumbing-fit-6',
-    o: 290672,
+    pk: 'plumbing-fit-7',
+    o: 321268,
     n: 14736
   },
   {
@@ -248471,8 +249188,8 @@ const LIBMODELS = [
       src: '77910011 Фиксатор поворота трубы_ 20мм'
     },
     ports: [],
-    pk: 'plumbing-fit-6',
-    o: 305408,
+    pk: 'plumbing-fit-7',
+    o: 336004,
     n: 14736
   },
   {
@@ -250661,32 +251378,36 @@ const LIBPACKS = {
     h: '6f1950df92a709b9'
   },
   'plumbing-drsif-2': {
-    n: 514588,
-    h: '9f3b727582ea5a3e'
+    n: 490708,
+    h: 'fe3e21d90bde7336'
   },
   'plumbing-fit': {
-    n: 504324,
-    h: '0aedc3520a1cb7a6'
+    n: 328944,
+    h: '1fa411aec723c9f4'
   },
   'plumbing-fit-2': {
-    n: 493928,
-    h: '2e38cc14eb3abf7b'
+    n: 490424,
+    h: 'd61525d4503f013e'
   },
   'plumbing-fit-3': {
-    n: 517652,
-    h: '69c318e9146c69b8'
+    n: 494620,
+    h: 'f1a7516061a6084b'
   },
   'plumbing-fit-4': {
-    n: 512020,
-    h: '0b545fa060fa46b1'
+    n: 309552,
+    h: '04532ab85f67e7b4'
   },
   'plumbing-fit-5': {
-    n: 494880,
-    h: '1e3740633e7464de'
+    n: 510944,
+    h: 'f418cf038f7583ab'
   },
   'plumbing-fit-6': {
-    n: 320144,
-    h: '5bf22ad274d152fa'
+    n: 514548,
+    h: 'b5d2cc70074e31e3'
+  },
+  'plumbing-fit-7': {
+    n: 350740,
+    h: 'e1b25e89efcce3be'
   },
   'plumbing-hyg': {
     n: 260448,
@@ -251592,6 +252313,8 @@ XT.dim = {
     const g = dimGeom(e);
     return g.segs.concat(g.ticks).map(([a, b]) => ({ t: 's', a, b }));
   },
+  /** The measured points: what stands on one of them is placed by the dimension. */
+  dimPts: e => [e.a, e.b],
   // the measured points and the dimension line itself (its two ends and the middle): a new dimension snaps to the
   // line of another one, so chains and parallel rows line up
   keys: e => {
@@ -252230,6 +252953,8 @@ function projectFontSet(v) {
  *   niche of the box (Ø64), so at the free sides of a block they are cut off; the round knock-out behind a cut tunnel stays.
  * - A conduit comes into a real knock-out: straight into the free end of the joint axis (Ø17,6 — conduit 16) or at 45° into the wall of the box
  *   (20 × 24 — conduit up to 20). Every conduit of a device gets its own one; its drop stands over that knock-out.
+ * - More conduits on a side than free knock-outs there: the rest go past the box, beside it, and come into its oblique knock-outs from the other
+ *   side. A conduit larger than any knock-out ends before the box, the cable itself goes in.
  * Frame of a device: x along the wall, y into the wall (the face at 0), z up. Frame of the model: z along the joint axis, −y into the wall.
  */
 
@@ -252327,29 +253052,107 @@ const BEND = 36;
 /** The piece of a conduit over which its depth in the wall changes to the depth of the knock-out, mm. */
 const DIVE = 60;
 
+/** The points of the axis of a conduit that goes past the box and comes into it from the other side, in the plane of the wall [x, z]: the knock-out, the foot of
+ * the entry at 45°, the turn upright beside the box (sg = 1 — the drop goes up). */
+const wrapPts = (s, sg) => {
+  const z = s.kz + s.dir[2] * BEND;
+  return [
+    [s.kx, s.kz],
+    [s.kx + s.dir[0] * BEND, z],
+    [s.x, z],
+    [s.x, z + sg * 2 * (Math.abs(z - s.kz) + 200)]
+  ];
+};
 /**
  * The least distance between the axes of two conduits that come into the knock-outs a and b (the entry at 45° and the drop over it), mm: the
  * conduits of two boxes side by side that lean towards each other would cross.
+ * @param {object} a knock-out (boxSlots); `wrap` — its conduit goes past the box from the other side
+ * @param {object} b
+ * @param {boolean} upA does the drop of a go up
+ * @param {boolean} upB the same for b
  */
-function slotGap(a, b, up) {
-  const line = s => {
+function slotGap(a, b, upA, upB) {
+  const line = (s, up) => {
+    const sg = up ? 1 : -1;
+    if (s.wrap) {
+      const q = wrapPts(s, sg),
+        out = [];
+      for (let k = 0; k + 1 < q.length; k++) {
+        const n = Math.ceil(Math.hypot(q[k + 1][0] - q[k][0], q[k + 1][1] - q[k][1]) / 5);
+        for (let i = 0; i <= n; i++) out.push([0, 1].map(c => q[k][c] + ((q[k + 1][c] - q[k][c]) * i) / n));
+      }
+      return out;
+    }
     const z = s.kz + s.dir[2] * BEND,
       out = [];
     for (let i = 0; i <= 12; i++) out.push([s.kx + ((s.x - s.kx) * i) / 12, s.kz + ((z - s.kz) * i) / 12]);
-    for (let i = 1; i <= 24; i++) out.push([s.x, z + (up ? 1 : -1) * i * 6]);
+    for (let i = 1; i <= 24; i++) out.push([s.x, z + sg * i * 6]);
     return out;
   };
-  const A = line(a),
-    B = line(b);
+  const A = line(a, upA),
+    B = line(b, upB);
   return Math.min(...A.map(p => Math.min(...B.map(q => Math.hypot(p[0] - q[0], p[1] - q[1])))));
+}
+/**
+ * May the conduit of a device drop beside its box, x mm from the axis along the wall: inside the wall, clear of its openings, of the studs that
+ * must stay and of the boxes of the other devices on the same face.
+ * @param {object} d device
+ * @param {number} x the axis of the drop, mm along the wall (the frame of the device)
+ * @param {number} g outer diameter of the conduit, mm
+ * @param {number} zf the foot of the turn under (over) the box, mm
+ * @param {number} zR height of the route, mm
+ */
+function besideFree(d, x, g, zf, zR) {
+  const w = boxWall(d);
+  if (!w || w.arc) return false;
+  const wi = wallInfo(w),
+    s = devS(d),
+    t = dot(sub(P(d.p.x + s.x * x, d.p.y + s.y * x), w.a), wi.u),
+    m = g / 2 + 10,
+    z0 = Math.min(zf, zR) - m,
+    z1 = Math.max(zf, zR) + m,
+    base = +w.z || 0;
+  if (t < m || t > wi.L - m) return false;
+  if (
+    wi.ops.some(o => t > o.s0 - m && t < o.s1 + m && z1 > base + (o.o.sill || 0) && z0 < base + (o.o.sill || 0) + o.o.h)
+  )
+    return false;
+  if (stayStuds(w).some(q => t > q.x0 - g / 2 && t < q.x1 + g / 2)) return false;
+  return !query('dev', o => o !== d && o.host === d.host && dist(o.p, d.p) < 1000 && dot(devF(o), devF(d)) > 0).some(
+    o => {
+      const L = boxLayout(o);
+      if (!L) return false;
+      const xo = dot(sub(o.p, d.p), s),
+        half = Math.max(...L.posts.map(q => Math.abs(q.x))) + L.rec.meta.niche / 2;
+      return Math.abs(xo - x) < half + m && L.posts.some(q => q.z > z0 - half && q.z < z1 + half);
+    }
+  );
+}
+/**
+ * The oblique knock-outs of the other side of the boxes that a conduit may come into past them, its drop beside all the boxes of the block.
+ * @param {object} d device
+ * @param {object} L its boxes (boxLayout)
+ * @param {boolean} up does the conduit come from above
+ * @param {number} gof its outer diameter, mm
+ * @param {number} zR height of its route, mm
+ * @returns {object[]} as boxSlots, x — the axis of the drop, `wrap`
+ */
+function wrapSlots(d, L, up, gof, zR) {
+  const far = Math.max(...L.posts.map(p => Math.abs(p.x))),
+    reach = Math.ceil((1 + Math.tan(Math.PI / 8)) * wireBendR(gof)) + 4;
+  return boxSlots(L, !up)
+    .filter(s => Math.abs(s.dir[0]) > 0.3 && s.dMax >= gof && Math.sign(s.dir[0]) * s.kx > far)
+    .map(s => ({ ...s, x: s.kx + s.dir[0] * BEND + Math.sign(s.dir[0]) * reach, wrap: true }))
+    .filter(s => besideFree(d, s.x, gof, s.kz - (up ? BEND : -BEND), zR));
 }
 const BXE = { ver: -1, by: new Map() };
 /**
  * Which knock-out every conduit of a device comes into. The conduits are taken in the order of their numbers, each gets the free knock-out
- * nearest to the axis of the device, large enough for it, so that the conduits do not touch one another. More conduits than knock-outs: the
- * rest share the nearest one (`over`).
+ * nearest to the axis of the device, large enough for it, so that the conduits do not touch one another. More conduits than knock-outs on
+ * a side: the rest go past the box to the oblique knock-outs of the other side (`slot.wrap`); no place there either — they share the nearest one
+ * (`over`). A conduit larger than any knock-out stops before the box and its cable goes in alone (`bare`).
  * @param {object} d device
- * @returns {{w: object, st: boolean, slot: object, up: boolean, gof: number, over: boolean}[]} st — the start of the cable is at the device
+ * @returns {{w: object, st: boolean, slot: object, up: boolean, gof: number, over: boolean, bare?: boolean}[]} st — the start of the cable is at the device
  */
 function boxEntries(d) {
   if (BXE.ver !== documentState.docVer) {
@@ -252362,7 +253165,9 @@ function boxEntries(d) {
   const L = boxLayout(d);
   if (!L || (DEVK[d.kind] || {}).mount === 'ceil') return out;
   const ws = query('wire', w => w.from === d.id || w.to === d.id).sort((a, b) => a.id - b.id);
-  const z0 = +d.z || 0;
+  const z0 = +d.z || 0,
+    rest = [];
+  const clear = (s, up, gof) => out.every(o => slotGap(o.slot, s, o.up, up) >= (o.gof + gof) / 2 + 1);
   for (const w of ws)
     for (const st of [true, false]) {
       if ((st ? w.from : w.to) !== d.id) continue;
@@ -252370,13 +253175,65 @@ function boxEntries(d) {
       if (!R || !R.pts3.length) continue;
       const up = R.zR > z0;
       const all = boxSlots(L, up);
-      const fit = all.filter(s => s.d >= R.gof).concat(all.filter(s => s.d < R.gof && s.dMax >= R.gof));
-      const free = fit.find(s => out.every(o => o.up !== up || slotGap(o.slot, s, up) >= (o.gof + R.gof) / 2 + 1));
-      const slot = free || fit[0] || all[0];
-      if (slot) out.push({ w, st, slot, up, gof: R.gof, over: !free });
+      const fits = g => all.filter(s => s.d >= g).concat(all.filter(s => s.d < g && s.dMax >= g));
+      let fit = fits(R.gof);
+      // a conduit larger than any knock-out: only its cable goes in
+      const bare = !fit.length && all.some(s => s.d >= R.od);
+      if (bare) fit = all.filter(s => s.d >= R.od);
+      const free = fit.find(s => clear(s, up, R.gof));
+      const q = { w, st, up, gof: R.gof, ...(bare ? { bare } : {}) };
+      if (free) out.push({ ...q, slot: free, over: false });
+      else if (all.length) rest.push({ ...q, slot: fit[0] || all[0], over: true, fits: !!fit.length, zR: R.zR });
     }
+  for (const { fits, zR, ...q } of rest) {
+    const slot = fits && !q.bare && wrapSlots(d, L, q.up, q.gof, zR).find(s => clear(s, q.up, q.gof));
+    out.push(slot ? { ...q, slot, over: false } : q);
+  }
   return out;
 }
+/**
+ * How many conduits Ø16 a device takes from above without their touching one another: a tree of cables brings no more to one device while there is another
+ * way (wiring.js boxPlaces).
+ * @param {object} d device
+ * @returns {{up:number, all:number}} up — straight into the upper knock-outs, all — with those that go past the box to the lower ones; Infinity — no box
+ */
+function boxRoom(d) {
+  const L = (DEVK[d.kind] || {}).mount === 'ceil' ? null : boxLayout(d);
+  if (!L) return { up: Infinity, all: Infinity };
+  const took = [];
+  for (const s of boxSlots(L, true)) if (s.dMax >= 16 && took.every(o => slotGap(o, s, true, true) >= 17)) took.push(s);
+  return { up: took.length, all: took.length + wrapSlots(d, L, true, 16, S.ceil).length };
+}
+/**
+ * What the entries of the cable w into the boxes at its ends change in its length, mm.
+ * @param {object} w cable
+ * @returns {{loop:number, bare:number}} loop — more cable and conduit for the way round the boxes, bare — the cable without its conduit in front of the boxes
+ */
+function boxEndsLen(w) {
+  const out = { loop: 0, bare: boxBareEnd(w, true) + boxBareEnd(w, false) };
+  for (const st of [true, false]) {
+    const { d, E } = entryOf(w, st);
+    if (!E || !E.slot.wrap) continue;
+    // along the wall over the box and back under it, down past it
+    const q = wrapPts(E.slot, E.up ? 1 : -1);
+    out.loop += Math.abs(E.slot.x) + BEND + Math.abs(q[2][0] - q[1][0]) + Math.abs(q[2][1] - (+d.z || 0));
+  }
+  return out;
+}
+/** The device at an end of the cable (st — the start) and its entry there (boxEntries): { d, E }. */
+function entryOf(w, st) {
+  const id = st ? w.from : w.to,
+    d = id != null ? queryFirst('dev', x => x.id === id) : null;
+  return { d, E: d ? boxEntries(d).find(x => x.w === w && x.st === st) : null };
+}
+/** The part of the key of the 3D of a cable that follows its entries into the boxes: the knock-outs at its ends. */
+const boxEndKey = w =>
+  [true, false]
+    .map(st => entryOf(w, st).E)
+    .map(E => (E ? `${E.slot.post}${E.slot.id}${E.slot.wrap ? 'w' : ''}${E.bare ? 'b' : ''}` : ''))
+    .join();
+/** The length of the cable w without its conduit at its start (st) or end, mm: from the knock-out to the straight drop; 0 — the conduit comes into the box. */
+const boxBareEnd = (w, st) => ((entryOf(w, st).E || {}).bare ? BEND + DIVE : 0);
 /**
  * The chase of a drop to a box in 3D: it goes along the conduit (its shift along the wall and its arcs) from the box up to the height of the route,
  * a trough from the face of the wall to the axis of the conduit.
@@ -252461,7 +253318,26 @@ function boxConduitEnd(pts, d, w, st) {
   const at = (x, y, z) => [d.p.x + s.x * x - f.x * y, d.p.y + s.y * x - f.y * y, z];
   const y0 = -((L[0][0] - d.p.x) * f.x + (L[0][1] - d.p.y) * f.y);
   const zo = K.kz + K.dir[2] * BEND,
-    top = L[1][2];
+    top = L[1][2],
+    R = wireBendR(E.gof);
+  if (K.wrap) {
+    // past the box: under it (over it), up beside it, then the depth of the route
+    const [q0, q1, q2] = wrapPts(K, sg),
+      zu = q2[1] + sg * (R / 0.6 + 4);
+    const V = [at(q0[0] - K.dir[0] * 4, K.y, q0[1] - K.dir[2] * 4), at(q1[0], K.y, q1[1]), at(q2[0], K.y, q2[1])];
+    V.push(at(K.x, K.y, zu), at(K.x, y0, zu + sg * DIVE), L[1]);
+    const r = roundPath(
+      V,
+      (i, deg, l1, l2) =>
+        Math.min(
+          R * Math.tan((deg * Math.PI) / 360),
+          l1 * [0, 0.9, 0.7, 0.35, 0.35][i],
+          l2 * [0, 0.29, 0.62, 0.6, 0.9][i]
+        ),
+      true
+    ).pts.concat(L.slice(2));
+    return st ? r : r.reverse();
+  }
   const zd = sg * (top - zo) > DIVE + 20 ? zo + sg * DIVE : (zo + top) / 2;
   const out = [
     [K.kx - K.dir[0] * 4, K.y, K.kz - K.dir[2] * 4],
@@ -252470,8 +253346,7 @@ function boxConduitEnd(pts, d, w, st) {
   if (sg * (top - zo) > 4) out.push(at(K.x, y0, zd));
   // the arcs: at 45° into the box and at both ends of the piece where the depth changes, of the radius the routes keep (wireBendR); a short leg
   // makes it the largest one that fits, so the legs between two arcs are shared
-  const R = wireBendR(E.gof),
-    m = out.length;
+  const m = out.length;
   const arc = roundPath(
     out.concat([L[1]]),
     (i, deg, l1, l2) =>
@@ -252620,7 +253495,7 @@ function boxDepthIssues(e, add) {
   }
 }
 /**
- * Checks of the conduits of a device: a conduit larger than any knock-out of its box, more conduits than free knock-outs on that side.
+ * Checks of the conduits of a device: a cable larger than any knock-out of its box, more conduits than free knock-outs on both sides.
  * @param {object} e device
  * @param {Function} add add(element, level, text, point)
  */
@@ -252628,14 +253503,168 @@ function boxEntryIssues(e, add) {
   const O = boxEntries(e).filter(o => o.over);
   if (!O.length) return;
   const top = Math.max(...devBackbox(e).meta.ko.map(k => k.d)),
-    big = O.find(o => o.gof > top);
+    big = O.find(o => o.gof > top && !o.bare);
   add(
     e,
     'warn',
     big
-      ? `Гофра Ø${big.gof} не входит в подрозетник: вводы — под трубу до Ø${top}. Кабель заведите без гофры на последнем участке или поставьте распаячную коробку.`
-      : `В подрозетник ${O[0].up ? 'сверху' : 'снизу'} заходит больше гофр, чем у него свободных вводов (лишних: ${O.length}). Заведите часть с другой стороны, добавьте пост или распаячную коробку.`,
+      ? `Гофра Ø${big.gof} не входит в подрозетник: вводы — под трубу до Ø${top}. Кабель толще ввода — поставьте распаячную коробку.`
+      : `В подрозетник ${O[0].up ? 'сверху' : 'снизу'} заходит больше гофр, чем у него свободных вводов (лишних: ${O.length}), места для обхода к вводам с другой стороны нет. Добавьте пост или распаячную коробку.`,
     e.p
+  );
+}
+
+// ===== blocks/electrical/box-frame.js =====
+/**
+ * blocks/electrical/box-frame.js
+ *
+ * The boxes of the devices and the frame of the framed walls: the niches the studs are fitted to (XT.dev.frameBodies — building/walls/frame-bodies.js) and
+ * the remarks with their buttons about a niche on a stud that must stay. The boxes: the backboxes (a block of 1–5 posts, across or upright, on either side of
+ * the wall; the panel of the air conditioner), the flush junction box, the flush panel board. The rule of the owner of 2026-12-23: «если стойку можно
+ * сместить — то пусть автоматом смещает», if not — an error with the buttons.
+ */
+
+
+
+
+
+
+
+
+/** The plate of a post over its box, mm (blkSize: a frame 85 mm wide, 71 mm more for every next post). */
+const PLATE = 85;
+
+/**
+ * What a device takes in its wall and on its face.
+ * @param {object} e device
+ * @returns {{hw:number,hh:number,dep:number,zc:number,pw:number,ph:number,label:string,word:object,trim?:boolean}|null} the niche: half the width along the wall
+ *   and half the height, the depth from the face, its middle in height; pw, ph — the same halves of the plate; null — nothing in the wall
+ */
+function boxNiche(e) {
+  const K = DEVK[e.kind] || {};
+  if (K.mount !== 'wall') return null;
+  if (e.kind === 'panel') {
+    const D = panelDims();
+    if (!D.fl) return null;
+    return {
+      hw: D.niche.W / 2,
+      hh: D.niche.H / 2,
+      dep: D.niche.D,
+      zc: e.z || 1700,
+      pw: D.frame.W / 2,
+      ph: D.frame.H / 2,
+      label: 'Щит встраиваемый',
+      word: { nom: 'щит', acc: 'щит', gen: 'щита' },
+      trim: true
+    };
+  }
+  if (e.kind === 'jbox') {
+    const s = jbFlush(e);
+    if (!s) return null;
+    return {
+      hw: s.a / 2,
+      hh: s.b / 2,
+      dep: s.h,
+      zc: +e.z || 0,
+      pw: s.a / 2 + 5,
+      ph: s.b / 2 + 5,
+      label: 'Распаячная коробка',
+      word: { nom: 'коробка', acc: 'коробку', gen: 'коробки' }
+    };
+  }
+  const L = boxLayout(e);
+  if (!L) return null;
+  const M = L.rec.meta,
+    n = L.posts.length,
+    long = ((n - 1) * M.pitch) / 2;
+  // the words: one post — a socket, a switch; more — a block; the panel of a climate unit, a thermostat — its box
+  const W = {
+    socket: ['Розетка', 'розетку', 'розетки', 'Блок розеток', 'блок розеток', 'блока розеток'],
+    switch: [
+      'Выключатель',
+      'выключатель',
+      'выключателя',
+      'Блок выключателей',
+      'блок выключателей',
+      'блока выключателей'
+    ]
+  }[K.f] || [K.n || 'Коробка', 'коробку', 'коробки', K.n || 'Коробка', 'коробку', 'коробки'];
+  const [nom, acc, gen] = n > 1 ? W.slice(3) : W;
+  return {
+    hw: M.niche / 2 + (L.vert ? 0 : long),
+    hh: M.niche / 2 + (L.vert ? long : 0),
+    dep: M.nicheDep,
+    zc: +e.z || 0,
+    pw: PLATE / 2 + (L.vert ? 0 : long),
+    ph: PLATE / 2 + (L.vert ? long : 0),
+    label: n > 1 ? `${nom} (${n} ${plural(n, 'пост', 'поста', 'постов')})` : nom,
+    word: { nom: 'подрозетник', acc, gen }
+  };
+}
+/** The framed wall a device stands on, or null. */
+function framedHost(e) {
+  const w = e.host != null ? byId(e.host) : null;
+  return w && w.a && w.b && w.th && isFramedType(typeOf(w)) ? w : null;
+}
+/**
+ * The niche of a device for the frame of its wall (XT.dev.frameBodies): a box from the face into the wall.
+ * @param {object} e device
+ * @returns {object[]} [] — nothing in a framed wall
+ */
+function devFrameBodies(e) {
+  const w = framedHost(e),
+    N = w && boxNiche(e);
+  if (!N) return [];
+  const f = devF(e),
+    s = devS(e);
+  return [
+    {
+      a: [e.p.x, e.p.y, N.zc],
+      b: [e.p.x - f.x * N.dep, e.p.y - f.y * N.dep, N.zc],
+      sec: [
+        [s.x * N.hw, s.y * N.hw, 0],
+        [0, 0, N.hh]
+      ],
+      wall: w.id,
+      noTrim: true,
+      ...(N.trim ? { trim: true } : {}),
+      label: N.label,
+      word: N.word
+    }
+  ];
+}
+/**
+ * The remarks about the boxes on the studs that must stay (the rule «dev-frame»).
+ * @param {object} e device
+ * @returns {{lvl:string,msg:string,p:object,acts:object[]}[]}
+ */
+function devFrameIssues(e) {
+  if (!frameClash().has(e.id)) return [];
+  const w = framedHost(e),
+    N = boxNiche(e),
+    u = wallInfo(w).u,
+    f = devF(e);
+  const place = (d, q) => {
+    const t = dot(sub(d.p, w.a), u);
+    return { x0: t - q.pw, x1: t + q.pw, z0: q.zc - q.ph, z1: q.zc + q.ph };
+  };
+  const others = [];
+  for (const d of S.ents) {
+    if (d === e || d.type !== 'dev' || d.host !== w.id || !visible(d)) continue;
+    // on the other side only the niches that do not fit back to back
+    const q = boxNiche(d) || { pw: PLATE / 2, ph: PLATE / 2, dep: 0, zc: +d.z || 0 };
+    if (dot(devF(d), f) > 0 || q.dep + N.dep > w.th) others.push(place(d, q));
+  }
+  return frameIssues(e, h =>
+    slideSide(h, {
+      e,
+      out: f,
+      hw: N.pw,
+      z0: N.zc - N.ph,
+      z1: N.zc + N.ph,
+      acc: N.word.acc,
+      others
+    })
   );
 }
 
@@ -252646,7 +253675,7 @@ function boxEntryIssues(e, add) {
  * Checks of the electrical block (docs/validation.js runs them): flush boxes in columns and load-bearing / RC / plasterboard walls,
  * devices under a beam, wall chases in load-bearing walls, the branch in the middle of a wire, switches, device hosts, wire routes,
  * power supplies, ceiling lights, lighting calculations (lcalc), a socket near the washer / boiler / electric towel rail.
- * Orders of the rules: 30, 34, 36, 46, 60–66, 74, 84, 92 (one list for all blocks, see docs/validation.js).
+ * Orders of the rules: 30, 30.5, 34, 36, 46, 60–66, 74, 84, 92 (one list for all blocks, see docs/validation.js).
  *
  * Cross-discipline reads, kept in the block whose data the rule inspects:
  *  • «fix-socket» (order 46) reports a plumbing fixture (washer, boiler, electric towel rail) that has no socket nearby; it scans the
@@ -252655,6 +253684,7 @@ function boxEntryIssues(e, add) {
  *  • «dev-box» reads the host (a column or a wall of the building block) and «wire-bearing-wall» the walls; the elements they
  *    report are electrical, so they stay here.
  */
+
 
 
 
@@ -252714,6 +253744,16 @@ checkRule('dev-box', {
       boxDepthIssues(e, add_);
       boxEntryIssues(e, add_);
     }
+  }
+});
+/* A box or a flush panel on a stud of a framed wall that must stay (box-frame.js); the remark carries its buttons (`acts`). */
+checkRule('dev-frame', {
+  order: 30.5,
+  sweep: 'ents',
+  types: ['dev'],
+  visible: true,
+  each(e, { add: add_ }) {
+    for (const c of devFrameIssues(e)) add_(e, c.lvl, c.msg, c.p, c.acts);
   }
 });
 checkRule('dev-beam', {
@@ -253503,6 +254543,7 @@ function clipSpec(put, routes, section) {
 
 
 
+
 XT.dev = {
   /** The wall was flipped (flipWall): a wall device stays on the same face of the room (devHostFlip). */
   hostFlip: (e, w, L) => devHostFlip(e, w, L),
@@ -253573,6 +254614,8 @@ XT.dev = {
   k3tail: e => (e.kind === 'jbox' || e.kind === 'jboxc' ? jbSig(jbOfDev(e)) : backboxKey(e)),
   /** The niches of the backboxes in the wall. */
   wallPass: e => boxWallHoles(e),
+  /** The niches of the boxes and of the flush panel for the frame of the wall: the studs give way to them. */
+  frameBodies: e => devFrameBodies(e),
   build3: e => {
     const z = devZEff(e);
     const d = z === e.z ? e : { ...e, z };
@@ -258758,7 +259801,7 @@ defineTools({
 function cableToBuy(e) {
   try {
     const R = wireRoute(e);
-    if (R && R.pts3 && R.pts3.length) return R.len + 2 * (S.elec.reserve || 0);
+    if (R && R.pts3 && R.pts3.length) return R.len + boxEndsLen(e).loop + 2 * (S.elec.reserve || 0);
   } catch (err) {
     console.error(err);
   }
@@ -270879,7 +271922,7 @@ function afBalance({ order, terms, src, pieceDp, termDp, intakeDp, curve, target
  *
  * Checks of the hvac block (docs/validation.js runs them): clashes of the ducts with the structure, air exchange and the climate design
  * (avIssues), air conditioners, ventilation units, flexible ducts, a duct under a beam and bends that the elbows do not make.
- * Orders of the rules: 78, 86, 94, 96 (one list for all blocks, see docs/validation.js).
+ * Orders of the rules: 78, 78.5, 86, 94, 96 (one list for all blocks, see docs/validation.js).
  */
 
 
@@ -270890,7 +271933,18 @@ function afBalance({ order, terms, src, pieceDp, termDp, intakeDp, curve, target
 
 
 
+
 checkRule('hvac-clash', { order: 78, stage: () => hvacClashes(), run: ({ add }) => hvacClashIssues(add) });
+/* The ducts and the lines of the air conditioners on the studs of the framed walls (hvac-frame.js). */
+checkRule('hvac-frame', {
+  order: 78.5,
+  sweep: 'ents',
+  types: ['duct', 'acl', 'ac'],
+  visible: true,
+  each(e, { add: add_ }) {
+    for (const c of hvacFrameIssues(e)) add_(e, c.lvl, c.msg, c.p, c.acts);
+  }
+});
 // climate design: air exchange, loads, network, noise
 checkRule('air-exchange', {
   order: 86,
@@ -272266,19 +273320,18 @@ function planarFace(mb, col, pts, n) {
   if (P.length === 3 && Math.abs(cr(P[0], P[1], P[2])) > 1e-6) mb.tri3(col, P[0], P[1], P[2]);
 }
 /**
- * A rectangular duct body along a 3D polyline with mitred corners: the section (width across the run, height up
- * on a level run) is carried along the path, so at a level turn the width turns with it and at a turn up or down the
- * duct turns over its narrow side; each corner of the section runs straight to the bisector plane of the turn —
- * nothing sticks out past the elbow.
+ * The runs of a rectangular duct along a 3D polyline with the directions of its section, carried along the path.
+ * @param {number[][]} q the points of the axis
+ * @returns {{a:number[],b:number[],d:number[],s:number[],u:number[]}[]} a, b — the ends, d — the direction, s — along the width, u — along the height
  */
-function rectDuctBody(mb, q, W, H, col) {
+function rectDuctRuns(q) {
   const segs = [];
   for (let i = 1; i < q.length; i++) {
     const d = dv3.sub(q[i], q[i - 1]),
       L = Math.hypot(d[0], d[1], d[2]);
     if (L > 0.5) segs.push({ a: q[i - 1], b: q[i], d: dv3.mul(d, 1 / L) });
   }
-  if (!segs.length) return;
+  if (!segs.length) return segs;
   // the first frame: on a level run width horizontal and height up; a vertical first leg takes the next level run's
   let s0, u0;
   const lvl = segs.find(s => Math.abs(s.d[2]) < 0.7);
@@ -272291,11 +273344,25 @@ function rectDuctBody(mb, q, W, H, col) {
     s0 = dv3.nrm([-h[1], h[0], 0]);
     u0 = dv3.nrm(dv3.cross(segs[0].d, s0));
   }
-  const fr = [{ s: s0, u: u0 }];
+  segs[0].s = s0;
+  segs[0].u = u0;
   for (let i = 1; i < segs.length; i++) {
-    const p = fr[i - 1];
-    fr.push({ s: dv3.nrm(rotAB(p.s, segs[i - 1].d, segs[i].d)), u: dv3.nrm(rotAB(p.u, segs[i - 1].d, segs[i].d)) });
+    const p = segs[i - 1];
+    segs[i].s = dv3.nrm(rotAB(p.s, p.d, segs[i].d));
+    segs[i].u = dv3.nrm(rotAB(p.u, p.d, segs[i].d));
   }
+  return segs;
+}
+/**
+ * A rectangular duct body along a 3D polyline with mitred corners: the section (width across the run, height up
+ * on a level run) is carried along the path, so at a level turn the width turns with it and at a turn up or down the
+ * duct turns over its narrow side; each corner of the section runs straight to the bisector plane of the turn —
+ * nothing sticks out past the elbow.
+ */
+function rectDuctBody(mb, q, W, H, col) {
+  const segs = rectDuctRuns(q),
+    fr = segs;
+  if (!segs.length) return;
   const offs = [
     [-1, -1],
     [1, -1],
@@ -273106,6 +274173,7 @@ function penetrationMesh(mb, e) {
 
 
 
+
 /**
  * The outline of a duct in plan: the left and the right side (offset by half the width plus insulation) and the two
  * end faces. Shared by the snaps and the cutting edges.
@@ -273212,6 +274280,8 @@ XT.duct = {
   build3: e => buildDuct3(e, ductTransitions(e)),
   /** The holes the duct makes in the walls it passes: the wall cuts a channel along the axis of every pass (building/walls/wall-passes.js). */
   wallPass: ductWallPasses,
+  /** The duct with its insulation for the studs of the framed walls. */
+  frameBodies: ductFrameBodies,
   /**
    * IFC export: the duct as solids — a disk swept along the axis (round or flexible) or a bar per segment (rectangular).
    * @param {object} e the duct
@@ -295705,7 +296775,7 @@ const WTR_SER = {
       ['tee', 'Тройники'],
       ['coupling', 'Соединения труба — труба'],
       ['reducer', 'Переходы редукционные'],
-      ['walle', 'Уголки настенные (водорозетки)'],
+      ['walle', 'Уголки настенные (водорозетки)', ['walle', 'walle2']],
       ['elbowf', 'Уголки с внутренней резьбой'],
       ['elbowm', 'Уголки с ниппелем'],
       ['thrf', 'Соединения с внутренней резьбой'],
@@ -295754,6 +296824,7 @@ const wtrThr = (m, q) =>
 /** How a threaded port of a record of the kind fit is made: 'thrf' — a female thread, 'thrm' — a male one (a nipple), 'nut' — a union nut, 'euro' — the nut of a eurocone. */
 const WTR_THR = {
   walle: 'thrf',
+  walle2: 'thrf',
   elbowf: 'thrf',
   thrf: 'thrf',
   pwalle: 'thrf',
@@ -298709,8 +299780,10 @@ function mixLibPut(mb, M, map) {
  * z — the height range from the axis of the elbows, mid / wings — the ranges of the deep part and of the fixing shelves, seat 'mid' — the plate is fixed by its middle (720550),
  * turn / dz — the frame of the maker's model 720528. Nothing about the sizes is written in the code.
  * The seat (mtpSeat): the shelves lie on the bearing face (the studs / the cross-piece of a frame, the masonry under the plaster), the part with the elbows goes L4 deep into the wall; the thread
- * of an elbow ends 42 mm from its flange. The finished face is the port of the outlet as before: what is missing up to it is an extension piece ½″; a thread that would stand out of the finished
- * face sinks the whole plate.
+ * of an elbow ends 42 mm from its flange. What is missing up to the finished face is an extension piece ½″; a thread of the ordinary elbow that would stand out of the finished face sinks the plate.
+ * An outlet with the field `cfg.elb` (a new one; the decision of the owner 2026-12-23: a longer elbow, not an extension) takes the shortest elbow whose thread comes to the finished face or stays
+ * at most MTP_SUNK under it: 42 mm, 768503 (54), 768502 / 708614 (82) — the kind `walle2` of the library, `meta.len`, `meta.thrd` (the depth of the thread). Its port is the real mouth of the thread;
+ * its shelves are flush with the studs of a frame (the board lies flat over them) and the backing is a plywood sheet with a window (mtpPly). An outlet without the field stays as it was.
  */
 
 
@@ -298747,6 +299820,10 @@ const MTP_SND = {
 };
 const MTP_SEAL_L = 80; // the length of the sleeve 704801 (the model; no number in the catalogue), mm
 const MTP_FREE = 5; // the free depth behind the plate in a niche (the tips of the screws), mm
+/** The mouth of a thread may stay this deep under the finished face, mm: the tail of the angle valve is 12.6 mm long (the maker's model), 7.6 mm = 4 turns stay in the thread (conditional: MISSING-mp2.md). */
+const MTP_SUNK = 5;
+/** The depth of the thread of the ordinary elbow (L2 − Z2 = 27 − 12, the table p. 55), mm: a longer elbow may be cut by the milling cutter 740131 as long as this much is left. */
+const MTP_THR = 15;
 
 /** The library record of a TECE article (or undefined). */
 const mtpRec = art => libModelInfo('tece-' + art);
@@ -298757,6 +299834,33 @@ const mtpOptions = () => [
 ];
 /** The kit data of an article (meta.kit of its record: plate, pitch, under, stand, tilt) or null for a loose plate. */
 const mtpKit = art => (MTP_ART[art] && MTP_ART[art].kit && mtpRec(art) && mtpRec(art).meta.kit) || null;
+
+/** The longer wall elbows for the pipe Ø d with the thread ½″, the shortest first, brass before bronze. */
+const mtpLong = d =>
+  libModelsOf('plumbing', 'fit')
+    .filter(m => m.meta && m.meta.fit === 'walle2' && m.meta.d[0] === d && m.meta.thr === '1/2')
+    .sort((a, b) => a.meta.len - b.meta.len || (a.art < b.art ? 1 : -1));
+/** The options of the field «Уголок» of an outlet for the pipe Ø d: [[value, name]…]. */
+const mtpElbOptions = d => [
+  ['auto', 'авто (по расстоянию до чистовой поверхности)'],
+  ['std', `обычный, ${MTP_ELB} мм`],
+  ...mtpLong(d).map(m => [
+    m.art,
+    `TECE ${m.art} — ${m.meta.len} мм${m.art[0] === '7' && m.art[1] === '0' ? ', бронза' : ''}`
+  ])
+];
+/**
+ * The elbow of the seat: { art (null — the ordinary one), len, thrd } — by hand, or the shortest whose length covers `need` (from the flange to the finished face) less MTP_SUNK; nothing does —
+ * the longest one, the rest is an extension. A kit has its own elbows.
+ */
+function mtpElbow(q, kit, need) {
+  const std = { art: null, len: MTP_ELB, thrd: MTP_THR };
+  if (kit || !q.elb || q.elb === 'std') return std;
+  const L = mtpLong(q.d).map(m => ({ art: m.art, len: m.meta.len, thrd: m.meta.thrd }));
+  if (q.elb !== 'auto') return L.find(x => x.art === q.elb) || std;
+  const A = [std, ...L];
+  return A.find(x => x.len >= need - MTP_SUNK) || A.find(x => x.len === A[A.length - 1].len);
+}
 
 const mtpMemo = new WeakMap();
 /**
@@ -298801,6 +299905,39 @@ function mtpWall(e) {
   return v;
 }
 
+/** How far the tips of the screws 720524 (16 mm) stand out behind the sheet of the seat, mm: less the ear of the elbow (4 / 5), the insulation and the sheet. */
+const mtpTail = (P, stand, long) => Math.max(0, 16 - (long ? 4 : 5) - stand - P.t);
+/** How far the tips of the screws of the seat st go into the board of the other side of a frame, mm (<= 0 — they stay in the cavity; masonry — never). */
+const mtpProud = st =>
+  st && st.W && st.W.frame ? mtpTail(st.P, st.stand, !!(st.elb && st.elb.art)) - st.y0 - st.W.skin - st.W.cav : 0;
+/** The span [a, b] of a seat (its deep part) along its wall. */
+const mtpSpan = st => st.mid.map(x => st.W.t + st.W.sgn * x).sort((a, b) => a - b);
+/**
+ * How much deeper the plate of the seat st may go, mm, and what stops it: { mm (< 0 — it is over the limit already), why }. A frame: the tips of the screws stay 1 mm off the board of the other side;
+ * masonry: the niche is not deeper than half of the wall (the rule of the chases, pwIssues); an outlet on the other side of the wall behind it: the free depth between the two plates, in halves when
+ * the other one looks for its place too.
+ */
+function mtpRoom(st, q) {
+  const { W, P } = st;
+  if (!W) return { mm: 0, why: 'нет стены' };
+  const long = !!(st.elb && st.elb.art),
+    tail = mtpTail(P, st.stand, long),
+    dep = -st.y0;
+  let r = W.frame
+    ? { mm: W.skin + W.cav - dep - tail - 1, why: 'мешает лист с другой стороны' }
+    : { mm: W.th / 2 - dep - Math.max(MTP_FREE, tail + 1), why: 'ниша — не глубже половины стены' };
+  const [a, b] = mtpSpan(st);
+  for (const o of q.opp ? q.opp() : []) {
+    if (o.st.W.w !== W.w || o.st.W.sgn === W.sgn) continue;
+    const [c, d] = mtpSpan(o.st);
+    if (c > b || d < a || o.z + o.st.P.z[0] > q.z + P.z[1] || o.z + o.st.P.z[1] < q.z + P.z[0]) continue;
+    const free = W.th - dep - tail + o.st.y0 - mtpTail(o.st.P, o.st.stand, !!(o.st.elb && o.st.elb.art)) - 1;
+    const mm = o.auto && free > 0 ? free / 2 : free;
+    if (mm < r.mm) r = { mm, why: 'мешает вывод с другой стороны стены', opp: true };
+  }
+  return r;
+}
+
 /** The places of n elbows with the given pitch on the plate P: the coordinate along the plate of the middle of the group, or null when the plate has no such places (the most central group wins). */
 function mtpPlace(art, P, n, pitch) {
   const A = MTP_ART[art];
@@ -298834,8 +299971,9 @@ function mtpWhy(art, q, W) {
     return `нет мест под шаг ${q.pitch} мм (есть ${mtpPitches(art, q.n).join(' / ')})`;
   if (q.seal && K && (K.under === 'foam' || K.under === 'cover'))
     return 'шумопоглощающие элементы (чехлы) комплекта несовместимы с муфтой Seal System';
-  const L4 = P.L[3];
-  if (W && W.frame && L4 > W.cav) return `глубина ${L4} мм больше полости каркаса ${Math.round(W.cav)} мм`;
+  const L4 = P.L[3] + (+q.sink || 0);
+  if (W && W.frame && L4 > W.cav)
+    return `глубина ${L4} мм${q.sink ? ` (с утапливанием ${q.sink} мм)` : ''} больше полости каркаса ${Math.round(W.cav)} мм`;
   if (W && !W.frame && W.skin + L4 - P.t + MTP_FREE > W.th / 2)
     return `ниша ${Math.round(W.skin + L4 - P.t + MTP_FREE)} мм глубже половины стены ${Math.round(W.th)} мм`;
   return '';
@@ -298849,18 +299987,22 @@ function mtpFits(q, W) {
 }
 
 /**
- * The seat of the plate of an outlet. q: { e (the fixture), fix ('auto' or an article), n, pitch, d, fin (the finished face from the wall surface), snd (MTP_SND), seal }.
+ * The seat of the plate of an outlet. q: { e (the fixture), fix ('auto' or an article), n, pitch, d, fin (the finished face from the wall surface), snd (MTP_SND), seal, elb (the elbow; undefined —
+ * an outlet of an older project), sinkA (the plate is sunk by the program: exactly as far as the thread stands out, while there is room — mtpRoom; what is left is cut off when the thread allows it),
+ * sink (by hand, mm), trim (by hand: the thread that stands out is cut flush with the finish), opp() (the outlets of the other side of the wall: [{ st, z, auto }]), z (the height of the axes) }.
  * Returns { art, kit, P (meta.plate), why (what is wrong, '' — nothing), fits (the articles that suit), W, dx (the place of the plate's zero from the middle of the outlets, local), y0 (the back
  * of the sheet with the elbows), yT (the end of the threads), axis (the axis of the pipes), ext (the extension up to the finished face), rec (how deep the shelves are sunk), under, stand,
- * tilt, mid / wings (local ranges along the wall), deep (the depth of the plate from the wall surface) } or null when no plate of TECE has such places at all.
+ * tilt, mid / wings (local ranges along the wall), deep (the depth of the plate from the wall surface), elb (mtpElbow; null — an outlet without the field), over (how far the thread stands out of the
+ * finished face), cut (how much of it is cut off), front (the front of the shelves), port (the mouth: the end of the thread or of the extension) } or null when no plate of TECE has such places at all.
  */
 function mtpSeat(q) {
   const W = mtpWall(q.e);
   const fits = mtpFits(q, W);
   let art = q.fix;
   if (!MTP_ART[art]) {
-    // automatic: the first loose plate that suits; nothing suits — the shallowest one with such places (the check tells what is wrong)
-    art = fits.find(a => MTP_ART[a].auto);
+    // automatic: the first loose plate that suits, with room for the tips of the screws behind it (an outlet of an older project — without that rule); nothing suits — the shallowest one with such places (the check tells what is wrong)
+    const loose = fits.filter(a => MTP_ART[a].auto);
+    art = (q.elb && loose.find(a => mtpProud(mtpSeat({ ...q, fix: a })) <= 0)) || loose[0];
     if (!art)
       art = Object.keys(MTP_ART)
         .filter(a => MTP_ART[a].auto && mtpRec(a) && mtpPlace(a, mtpRec(a).meta.plate, q.n, q.pitch) != null)
@@ -298879,14 +300021,29 @@ function mtpSeat(q) {
       : (fitFind(under === 'foam' ? 'foam' : 'pad', () => true) || { meta: {} }).meta.stand || 0;
   const skin = W ? W.skin : 0,
     L4 = P.L[3];
-  let y0 = P.t - skin - L4,
-    yT = y0 + P.t + stand + MTP_ELB;
-  const rec = Math.max(0, yT - q.fin);
-  y0 -= rec;
-  yT -= rec;
-  // the model looks into the room with its +x to the left, the local frame of a fixture has it to the right
+  // the older outlets: the back of the shelves on the bearing face; now in a frame their front is flush with it, the board does not rest on the plate
+  const flush = !!q.elb && !!W && W.frame;
+  let y0 = (flush ? 0 : P.t) - skin - L4 - (+q.sink || 0);
+  const elb = mtpElbow(q, kit, q.fin - (y0 + P.t + stand));
+  let yT = y0 + P.t + stand + elb.len;
+  // the local frame of the model: it looks into the room with its +x to the left, a fixture has it to the right
   const dx = c || 0,
     neg = r => [dx - r[1], dx - r[0]];
+  const mid = neg(P.mid);
+  let rec = 0,
+    room = null;
+  if (!q.elb) rec = Math.max(0, yT - q.fin);
+  else if (q.sinkA && yT > q.fin) {
+    room = mtpRoom({ W, P, y0, stand, elb, mid }, q);
+    rec = yT - q.fin <= room.mm ? yT - q.fin : Math.max(0, Math.floor(room.mm));
+  }
+  y0 -= rec;
+  yT -= rec;
+  const axis = y0 + P.t + stand + MTP_ELB - WV_ELB,
+    out = Math.max(0, yT - q.fin),
+    cut = (q.trim || q.sinkA) && out <= mtpCut(elb) ? out : 0;
+  yT -= cut;
+  const ext = q.fin - yT;
   return {
     art,
     kit,
@@ -298897,17 +300054,32 @@ function mtpSeat(q) {
     dx,
     y0,
     yT,
-    axis: yT - WV_ELB,
-    ext: q.fin - yT,
-    rec,
+    axis,
+    ext,
+    rec: rec + (+q.sink || 0),
+    elb: q.elb ? elb : null,
+    over: Math.max(0, -ext),
+    cut,
+    front: y0 + L4,
+    port: !q.elb || ext > MTP_SUNK ? q.fin : yT,
     under,
     stand,
     tilt: kit ? kit.tilt || 0 : 0,
-    mid: neg(P.mid),
+    mid,
+    room,
     wings: P.wings.map(neg),
-    deep: -y0 + MTP_FREE
+    deep: -y0 + (q.elb ? Math.max(MTP_FREE, mtpTail(P, stand, !!elb.art) + 1) : MTP_FREE)
   };
 }
+
+/** The plywood backing: the thickness and the height of the strip as the program has always had them for this backing («Фанера 18 мм, полоса 150 мм»), mm. */
+const MTP_PLY = { th: 18, h: 150 };
+/** How much of the thread of the elbow may be cut off after the finish (the cutter 740131): the depth of the thread over that of the ordinary elbow, mm. */
+const mtpCut = elb => (elb.art ? Math.max(0, elb.thrd - MTP_THR) : 0);
+/** True when the thread of the seat is brought to the finished face by an extension piece. */
+const mtpExt = st => st.ext > MTP_SUNK;
+/** The library record of the longer elbow of the seat, or null for the ordinary one / a kit. */
+const mtpElbRec = st => (st && st.elb && st.elb.art && mtpRec(st.elb.art)) || null;
 
 /** The key of the readiness of the models of a seat (part of the 3D key of the outlet). */
 const mtpKey = (st, seal) =>
@@ -298916,7 +300088,8 @@ const mtpKey = (st, seal) =>
     ...[...mtpParts(st), ...(seal ? ['704801', '704803'] : [])].map(a => !!libModel('tece-' + a)),
     Math.round(st.y0 * 10),
     Math.round(st.dx),
-    st.under
+    st.under,
+    ...(st.elb ? [st.elb.art, mtpElbRec(st) && !!libModel(mtpElbRec(st).id), Math.round(st.cut * 10), st.port] : [])
   ];
 /** The articles of the models a seat is drawn of (the elbows are drawn by the outlet). */
 const mtpParts = st => [
@@ -298972,7 +300145,7 @@ function mtpBuild(mb, st, xs, h) {
       [0, MTP_EAR],
       [-MTP_EAR, 0]
     ])
-      mtpPut(mb, '720524', [x + a, yF + st.stand + 5, h + b]);
+      mtpPut(mb, '720524', [x + a, yF + st.stand + (mtpElbRec(st) ? 4 : 5), h + b]);
   }
   return false;
 }
@@ -298993,12 +300166,24 @@ function mtpRows(st, n) {
   const rows = [mtpRow(st.art, 1)];
   if (!st.kit) {
     if (st.under === 'pad') rows.push(mtpRow('718026', n));
-    if (st.under === 'foam') rows.push(mtpRow('718017', n));
+    if (st.under === 'foam')
+      rows.push(
+        st.elb && st.elb.art
+          ? ['tece718022', 'TECE 718022 Шумопоглощающий элемент для настенного уголка, удлинённого ½″', n, 'шт']
+          : mtpRow('718017', n)
+      );
     if (st.under === 'box')
       rows.push(['tece718031', 'TECE 718031 Звукоизолирующий короб для настенных уголков 16–20 × Rp ½″', n, 'шт']);
     rows.push(mtpRow('720524', 3 * n));
   }
-  if (st.ext > 5)
+  if (st.cut > 0.5)
+    rows.push([
+      'wocut' + Math.round(st.cut),
+      `Подрезка уголка ½″ по чистовой поверхности фрезой TECE 740131, ${Math.round(st.cut)} мм`,
+      n,
+      'шт'
+    ]);
+  if (mtpExt(st))
     rows.push([
       'woext' + Math.round(st.ext),
       `Удлинитель ½″ от уголка до чистовой поверхности, ${Math.round(st.ext)} мм (артикул уточнить)`,
@@ -299025,6 +300210,29 @@ const mtpNiche = st => ({
   dep: st.deep
 });
 
+/**
+ * The plywood backing of a seat in a frame: one sheet between two studs with a window for each deep part of the plate and a slot down for each pipe that runs through its thickness; the shelves are
+ * fixed to it. Returns { h (height), th, z0 (its bottom from the axis of the elbows), y (its front from the wall surface: behind the shelves, so that they stay flush with the studs),
+ * holes: [[x0, z0, x1, z1]…] (local along the wall, from the axis) }; od — the outer Ø of a pipe in its sleeve, xs — the outlets.
+ */
+function mtpPly(st, xs, od) {
+  const zc = (st.P.z[0] + st.P.z[1]) / 2,
+    z0 = zc - MTP_PLY.h / 2,
+    y = st.front - st.P.t;
+  const deep =
+    st.P.seat === 'mid'
+      ? [
+          [st.mid[0], st.wings[0][0]],
+          [st.wings[0][1], st.mid[1]]
+        ]
+      : [st.mid];
+  const holes = deep.map(r => [r[0] - 2, st.P.z[0] - 2, r[1] + 2, st.P.z[1] + 2]);
+  const r = Math.max(od, st.under === 'foam' || st.under === 'cover' ? 31 : 0) / 2 + 3;
+  // the sleeve of the pipe is in the thickness of the sheet
+  if (st.axis + r > y - MTP_PLY.th) for (const x of xs) holes.push([x - r, z0, x + r, st.P.z[0]]);
+  return { ...MTP_PLY, z0, y, holes };
+}
+
 /** The remarks of a seat: [{ lvl, msg }] — an unsuitable article with the ones that suit, a stud of the frame in the deep part of the plate, the thread deeper than the sleeve reaches. */
 function mtpIssues(st, q, h) {
   const out = [];
@@ -299042,6 +300250,7 @@ function mtpIssues(st, q, h) {
       lvl: 'warn',
       msg: `Муфта Seal System (${MTP_SEAL_L} мм) не доходит до чистовой поверхности: резьба уголка на ${Math.round(st.ext)} мм глубже.`
     });
+  if (q.elb) out.push(...mtpElbIssues(st, q));
   const W = st.W;
   if (W && W.frame) {
     const G = gklWall(W.w);
@@ -299056,6 +300265,11 @@ function mtpIssues(st, q, h) {
     const hit = ((G && G.studs) || []).some(s => {
       if (s.z0 > h || s.z1 < h) return false;
       const x = (s.x - W.t) * W.sgn;
+      if (q.elb) {
+        // the real body of the stud: the web on its plane, the flanges 50 mm to one side
+        const x2 = (s.x + (s.dir || 1) * 50 - W.t) * W.sgn;
+        return zones.some(r => Math.max(x, x2) > r[0] && Math.min(x, x2) < r[1]);
+      }
       return zones.some(r => x > r[0] - 25 && x < r[1] + 25);
     });
     if (hit)
@@ -299063,6 +300277,67 @@ function mtpIssues(st, q, h) {
         lvl: 'warn',
         msg: `Стойка каркаса попадает в утопленную часть пластины TECE ${st.art} (${Math.round(st.mid[1] - st.mid[0])} мм): сдвиньте вывод между стойками.`
       });
+  }
+  return out;
+}
+/** The remarks of the elbow of a seat: the thread stands out of the finished face (how far and what to do), or an extension stays (why no longer elbow). */
+function mtpElbIssues(st, q) {
+  const out = [],
+    W = st.W,
+    mm = Math.round(st.over),
+    name = st.elb.art ? `Уголок TECE ${st.elb.art} (${st.elb.len} мм)` : `Уголок ${MTP_ELB} мм`;
+  const sunk = st.rec > 0.5 ? `, пластина утоплена на ${Math.round(st.rec)} мм` : '',
+    lim = st.room || mtpRoom(st, q);
+  if (st.cut > 0.5 && !q.trim)
+    out.push({
+      lvl: 'info',
+      msg: `${name}${sunk} (глубже нельзя: ${lim.why}): подрезать по плитке на ${Math.round(st.cut)} мм (фреза TECE 740131).`
+    });
+  if (st.over > 1) {
+    const how = [];
+    if (lim.mm >= st.over && !q.sinkA)
+      how.push(
+        `утопите пластину ещё на ${Math.ceil(st.over)} мм${W && W.frame ? '' : ' (ниша глубже)'} — поле «Утопить пластину» или «Утопить автоматически»`
+      );
+    const oth = st.fits.filter(a => {
+      const s = a !== st.art && mtpSeat({ ...q, fix: a });
+      return s && !s.why && s.over <= 1 && !mtpExt(s);
+    });
+    if (oth.length) how.push(`другая пластина: TECE ${oth.join(', ')}`);
+    if (st.over <= mtpCut(st.elb))
+      how.push('подрежьте уголок после отделки фрезой TECE 740131 — поле «Подрезать по чистовой»');
+    out.push({
+      lvl: 'warn',
+      msg: `${name}${sunk}${q.sinkA ? ` (глубже нельзя: ${lim.why})` : ''} торчит из чистовой поверхности на ${mm} мм. ${how.length ? 'Что сделать: ' + how.join('; ') + '.' : 'Возьмите уголок короче: остаток закроет удлинитель ½″.'}`
+    });
+  }
+  const proud = st.why ? 0 : mtpProud(st);
+  if (proud > 0.05) {
+    const oth = st.fits.filter(a => a !== st.art && mtpProud(mtpSeat({ ...q, fix: a })) <= 0);
+    out.push({
+      lvl: 'warn',
+      msg: `Пластина TECE ${st.art}: саморезы заходят в лист с другой стороны на ${Math.max(1, Math.round(proud))} мм; ${oth.length ? `возьмите ${oth.join(' / ')}` : 'возьмите профиль шире или саморез короче'}.`
+    });
+  }
+  const gap = mtpRoom(st, q);
+  if (gap.opp && gap.mm < -1)
+    out.push({
+      lvl: 'warn',
+      msg: `Пластина TECE ${st.art} упирается в пластину вывода с другой стороны стены: сдвиньте один из выводов или возьмите стену толще.`
+    });
+  if (mtpExt(st)) {
+    const L = mtpLong(q.d);
+    const why = st.kit
+      ? `в комплекте TECE ${st.art} уголки ${MTP_ELB} мм, удлинённые ставятся на отдельную пластину`
+      : !L.length
+        ? `удлинённого уголка под трубу Ø${q.d} у TECE нет (только Ø16)`
+        : st.elb.len < L[L.length - 1].meta.len
+          ? 'выберите уголок «авто» или длиннее'
+          : 'длиннее уголка у TECE нет';
+    out.push({
+      lvl: 'info',
+      msg: `Резьба уголка на ${Math.round(st.ext)} мм глубже чистовой поверхности: остаток закрывает удлинитель ½″ (${why}).`
+    });
   }
   return out;
 }
@@ -302089,6 +303364,7 @@ function drawHolders(mb, e, at) {
  *   of a partition (error).
  * - A framed wall (plasterboard on a frame): the pipe runs in the cavity behind the sheets; a cross-piece (profile PN 28/27 by default, or a timber / plywood) is set between the studs at the height of the
  *   outlets, and every outlet gets a cut in the board.
+ *   A TECE plate of a new outlet (`cfg.bar`) has a sheet of plywood between the studs with a window for the deep part of the plate (mtpPly); the property of the pipe `wlb` overrides the outlet.
  * - An outlet on a TECE mounting plate (woutSeat): the axis of the pipe, the niche and the window of the cross-piece follow the sizes of the plate (mount-plates.js).
  * The module only reads the walls of the building block and the ports of the fixtures; the pipe data are not changed (the 3D path of the riser is shifted into the wall by pwPath, the plan,
  * the specification and the checks read the runs from pwRuns). Hooks of the pipe type (pipes.js): pipePath3 → pwPath, build3 → pwBuild3, draw → pwDraw, spec → pwSpec, panel → pwRows, k3 → pwKey.
@@ -302115,6 +303391,8 @@ const PW_BAR_N = {
 };
 const PW_FADE = 200; // the length along the pipe over which the shift into the wall fades out, mm
 const PW_HOLE = 50; // the cut in the board for a wall outlet, mm
+/** How the plywood sheet is held (conditional: MISSING-mp2.md): a steel angle L × L × t as high as the sheet at each end, `scr` screws in each of its legs; in a stud that is open to the bay — a wooden block (across × along the wall) between the flanges, screwed to the web. */
+const PW_PLY = { ang: 25, t: 2, scr: 3, blk: [40, 50] };
 const PW_INSIDE = 8; // a port deeper than this under the face of the wall counts as inside the wall, mm
 /** Rounds a size up to a multiple of 5 mm (the chase is called 40×40, not 36×36). */
 const pwUp5 = v => Math.ceil(v / 5 - 1e-9) * 5;
@@ -302220,9 +303498,10 @@ function pwRuns(e) {
         ax = s.fin + s.sheets + od / 2 + 10;
       }
       const seat = woutSeat(q.fix); // the TECE mounting plate of the outlet: the elbow stands where the plate holds it
+      if (seat && seat.elb) host.off = seat.port; // the port is the mouth of the thread: a little under or over the finished face
       // an outlet of the wall (bar / bare): the pipe enters the elbow that is sunk by its length behind the finished face (wall-valve.js)
       if (q.fix.kind === 'wout' && (q.fix.cfg || {}).mode !== 'mod')
-        ax = Math.max((seat ? seat.fin - seat.axis : WV_ELB) - host.off, od / 2 + 2);
+        ax = Math.max((seat ? (seat.elb ? seat.port : seat.fin) - seat.axis : WV_ELB) - host.off, od / 2 + 2);
       runs.push({
         i: en.i,
         E: en.p,
@@ -302249,6 +303528,12 @@ function pwRuns(e) {
 /** Whether the pipe has a riser to a wall port (the property «Прокладка у стены» makes sense for it). */
 const pwHas = e => pwRuns(e).length > 0;
 
+/** The backing of the run r of the pipe e: the property of the pipe, then the outlet (`cfg.bar`), then the profile. 'sheet' — the plywood sheet of a new outlet on a TECE plate. */
+function pwBarKind(e, r) {
+  const own = r.seat && r.seat.bar,
+    k = e.wlb || own || 'pn';
+  return k === 'ply' && own ? 'sheet' : k;
+}
 /** The key of the 3D build of a pipe for the cache: the in-wall runs and the property. */
 const pwKey = e =>
   pwRuns(e)
@@ -302261,7 +303546,14 @@ const pwKey = e =>
       r.zTop,
       e.wl || '',
       e.wlb || '',
-      ...(r.seat ? [r.seat.art, Math.round(r.seat.y0), Math.round(r.seat.dx)] : [])
+      ...(r.seat
+        ? [
+            r.seat.art,
+            Math.round(r.seat.y0),
+            Math.round(r.seat.dx),
+            ...(r.seat.elb ? [pwBarKind(e, r), r.seat.port] : [])
+          ]
+        : [])
     ]);
 
 /** The rows of the pipe panel: «Прокладка у стены» (and «Закладная» in a framed wall) — empty when the pipe has no riser to a wall port. */
@@ -302285,7 +303577,12 @@ function pwRows(e) {
             'wlb',
             's',
             [
-              ['', 'профиль ПН 28/27'],
+              ...(R.some(r => r.seat && r.seat.bar)
+                ? [
+                    ['', `по выводу: ${WOUT_BAR[(R.find(r => r.seat && r.seat.bar) || {}).seat.bar] || ''}`],
+                    ['pn', 'профиль ПН 28/27']
+                  ]
+                : [['', 'профиль ПН 28/27']]),
               ['wood', 'брус 50×50'],
               ['ply', 'фанера 18 мм']
             ]
@@ -302375,17 +303672,14 @@ function pwGroup(r) {
   return { f, t0: Math.min(...ts, r.host.t), t1: Math.max(...ts, r.host.t) };
 }
 
-/** The studs of a framed wall around the span [t0, t1] at the height z: { a, b } — the positions of the stud on the left and on the right (null at the end of the wall). */
+/** The studs of a framed wall around the span [t0, t1] at the height z: { a, b, da, db } — the web planes of the stud on the left and on the right and the sides their flanges go to (null at the end of the wall). */
 function pwStuds(w, t0, t1, z) {
   const G = gklWall(w);
   if (!G || !G.studs) return null;
-  const xs = G.studs
-    .filter(s => s.kind !== 'short' && s.z0 <= z && s.z1 >= z)
-    .map(s => s.x)
-    .sort((a, b) => a - b);
-  const a = xs.filter(x => x <= t0 - 25).pop(),
-    b = xs.find(x => x >= t1 + 25);
-  return a == null || b == null ? null : { a, b };
+  const xs = G.studs.filter(s => s.kind !== 'short' && s.z0 <= z && s.z1 >= z).sort((a, b) => a.x - b.x);
+  const a = xs.filter(s => s.x <= t0 - 25).pop(),
+    b = xs.find(s => s.x >= t1 + 25);
+  return a == null || b == null ? null : { a: a.x, b: b.x, da: a.dir || -1, db: b.dir || 1 };
 }
 
 /** The cross-piece of a framed wall for a run: { a, b (positions along the wall), z, len } or null when no studs are found around it. */
@@ -302393,7 +303687,7 @@ function pwBar(r) {
   const g = pwGroup(r);
   const S_ = pwStuds(r.host.w, g.t0, g.t1, r.zTop);
   if (!S_) return null;
-  return { a: S_.a, b: S_.b, z: r.zTop, len: S_.b - S_.a, fix: g.f };
+  return { ...S_, z: r.zTop, len: S_.b - S_.a, fix: g.f };
 }
 
 /** The plan point at the position t along the wall and the depth from the finished face of the port side. */
@@ -302404,11 +303698,97 @@ const pwPt = (r, t, depth) => ({
 
 /** The sizes of a niche in words: «240×50×62 мм» (rounded up to 5 mm). */
 const pwNicheN = N => `${pwUp5(N.x1 - N.x0)}×${pwUp5(N.z1 - N.z0)}×${pwUp5(N.dep)} мм`;
+/**
+ * The ends of the plywood sheet of the cross-piece b: { t0, t1 (the clear bay: from the web of a stud or from the edges of the flanges of one that is open to it), open: [the open studs: { x (the web), dir }] }.
+ */
+function pwSheetEnds(b) {
+  const FL = 50; // the flange of a stud ПС, mm (frame-parts.js: ПС 50×50 … 100×50)
+  return {
+    t0: b.a + (b.da > 0 ? FL : 0),
+    t1: b.b - (b.db < 0 ? FL : 0),
+    open: [...(b.da > 0 ? [{ x: b.a, dir: 1 }] : []), ...(b.db < 0 ? [{ x: b.b, dir: -1 }] : [])]
+  };
+}
+/**
+ * The sheet of plywood between two studs under a TECE plate: mtpPly with the windows and the slots of the pipes, one piece (the strips are its parts between the edges of the openings), and what holds
+ * it: an angle at each end (one leg on the back of the sheet, the other on the web of the stud), in a stud open to the bay — on a block between its flanges.
+ */
+function pwSheet(mb, r, b) {
+  const Q = mtpPly(r.seat, r.seat.xs, r.od);
+  const H = Q.holes.map(h => [...pwSpan(r, h[0], h[2]), h[1], h[3]]); // [t0, t1, z0, z1]
+  const N = pwSheetEnds(b);
+  const xs = [...new Set([N.t0, N.t1, ...H.flatMap(h => [h[0], h[1]]).filter(x => x > N.t0 && x < N.t1)])].sort(
+    (x, y) => x - y
+  );
+  const cols = [];
+  for (let i = 1; i < xs.length; i++) {
+    const m = (xs[i - 1] + xs[i]) / 2;
+    let free = [[Q.z0, Q.z0 + Q.h]];
+    for (const h of H)
+      if (m > h[0] && m < h[1])
+        free = free
+          .flatMap(([z0, z1]) => [
+            [z0, Math.min(z1, h[2])],
+            [Math.max(z0, h[3]), z1]
+          ])
+          .filter(z => z[1] - z[0] > 0.5);
+    const key = JSON.stringify(free),
+      l = cols[cols.length - 1];
+    if (l && l.key === key) l.t1 = xs[i];
+    else cols.push({ t0: xs[i - 1], t1: xs[i], free, key });
+  }
+  mb.tag(
+    `Закладная: фанера ${Q.th} мм, лист ${Math.round(N.t1 - N.t0)}×${Q.h} между стойками (окно под пластину TECE ${r.seat.art})`
+  );
+  const dep = Q.th / 2 - Q.y;
+  for (const c of cols)
+    for (const [z0, z1] of c.free) {
+      const o0 = pwPt(r, c.t0, dep),
+        o1 = pwPt(r, c.t1, dep);
+      mb.obox(
+        [o0.x, o0.y, b.z + (z0 + z1) / 2],
+        [o1.x, o1.y, b.z + (z0 + z1) / 2],
+        z1 - z0,
+        Q.th,
+        '#d8b98a',
+        1,
+        [0, 0, 1]
+      );
+    }
+  // the fixing: along the wall [ta, tb], the depth [d0, d1] from the face of the wall, the height of the sheet
+  const part = (ta, tb, d0, d1, col) => {
+    const o0 = pwPt(r, ta, (d0 + d1) / 2),
+      o1 = pwPt(r, tb, (d0 + d1) / 2),
+      z = b.z + Q.z0 + Q.h / 2;
+    mb.obox([o0.x, o0.y, z], [o1.x, o1.y, z], Q.h, d1 - d0, col, 1, [0, 0, 1]);
+  };
+  const back = Q.th - Q.y,
+    W = r.seat.W,
+    leg = Math.min(PW_PLY.ang, W.skin + W.cav - back - 1);
+  mb.tag(`Уголок ${PW_PLY.ang}×${PW_PLY.ang}×${PW_PLY.t}, ${Q.h} мм (крепление фанерной закладной к стойке)`);
+  for (const [t, k] of [
+    [N.t0, 1],
+    [N.t1, -1]
+  ]) {
+    part(...[t, t + k * PW_PLY.ang].sort((x, y) => x - y), back, back + PW_PLY.t, '#b7bcc2');
+    if (leg > PW_PLY.t) part(...[t, t + k * PW_PLY.t].sort((x, y) => x - y), back + PW_PLY.t, back + leg, '#b7bcc2');
+  }
+  mb.tag(`Брусок ${PW_PLY.blk.join('×')}, ${Q.h} мм (в открытой стойке, под уголок закладной)`);
+  for (const o of N.open) {
+    const d0 = Math.max(W.skin + 1, Math.min(back + leg - PW_PLY.blk[0], W.skin + W.cav - PW_PLY.blk[0] - 1));
+    part(...[o.x + o.dir, o.x + o.dir * PW_PLY.blk[1]].sort((x, y) => x - y), d0, d0 + PW_PLY.blk[0], '#c99a5b');
+  }
+}
 /** The cross-piece of a framed wall under the shelves of a TECE plate: flush with the studs, with a window for the deep part of the plate; the kit 720550 is fixed by its middle — an upright from the floor. */
 function pwSeatBar(e, mb, r, b) {
   const st = r.seat,
-    s = pwSide(r.host.w, r.host.sd),
-    dep = s.fin + s.sheets + st.rec + 14;
+    kind = pwBarKind(e, r);
+  if (kind === 'sheet') {
+    pwSheet(mb, r, b);
+    return;
+  }
+  const s = pwSide(r.host.w, r.host.sd),
+    dep = st.elb ? 14 - (st.front - st.P.t) : s.fin + s.sheets + st.rec + 14;
   const put = (a, c, z, h, up) => {
     const o0 = pwPt(r, a, dep),
       o1 = pwPt(r, c, dep);
@@ -302416,16 +303796,16 @@ function pwSeatBar(e, mb, r, b) {
       [o0.x, o0.y, up ? 0 : z],
       [o1.x, o1.y, z],
       h,
-      e.wlb === 'ply' ? 18 : 27,
-      e.wlb ? '#c99a5b' : '#b7bcc2',
+      kind === 'ply' ? 18 : 27,
+      kind !== 'pn' ? '#c99a5b' : '#b7bcc2',
       1,
       up ? [r.host.u.x, r.host.u.y, 0] : [0, 0, 1]
     );
   };
   mb.tag(
-    `Закладная: ${e.wlb === 'wood' ? 'брус' : e.wlb === 'ply' ? 'фанера' : 'профиль ПН 28/27'} (окно под пластину TECE ${st.art})`
+    `Закладная: ${kind === 'wood' ? 'брус' : kind === 'ply' ? 'фанера' : 'профиль ПН 28/27'} (окно под пластину TECE ${st.art})`
   );
-  const h = e.wlb === 'wood' ? 50 : e.wlb === 'ply' ? 150 : 28;
+  const h = kind === 'wood' ? 50 : kind === 'ply' ? 150 : 28;
   const zc = b.z + (st.P.z[0] + st.P.z[1]) / 2;
   if (st.P.seat === 'mid') {
     const [t0, t1] = pwSpan(r, st.wings[0][0], st.wings[0][1]);
@@ -302581,6 +303961,42 @@ function pwDraw(e, col) {
   ctx.restore();
 }
 
+/** The specification of the plywood sheet of an outlet: its area (m², the blank with the cut-outs) and the screws that hold it at two studs; once per outlet, whatever pipes come to it. */
+function pwSheetSpec(e, put, S_, r, b) {
+  const Q = mtpPly(r.seat, r.seat.xs, r.od),
+    N = b ? pwSheetEnds(b) : null,
+    open = N ? N.open.length : 1, // an ordinary bay has the web of one stud and the open side of the other
+    f = r.q.fix;
+  const row = (key, name, u, q) =>
+    put(S_, key, { name, u }, x => {
+      x.fx = x.fx || new Set();
+      if (!x.fx.has(f.id)) {
+        x.fx.add(f.id);
+        x.q = Math.round((x.q + q) * 1000) / 1000;
+      }
+      x.ids.push(e.id);
+    });
+  row(
+    'pwbsheet' + Q.th,
+    `Фанера ФСФ ${Q.th} мм (закладная под пластину TECE, лист между стойками высотой ${Q.h} мм)`,
+    'м²',
+    ((N ? N.t1 - N.t0 : 550) * Q.h) / 1e6
+  );
+  row(
+    'pwbang',
+    `Уголок стальной ${PW_PLY.ang}×${PW_PLY.ang}×${PW_PLY.t}, ${Q.h} мм (крепление фанерной закладной к стойкам)`,
+    'шт',
+    2
+  );
+  if (open)
+    row('pwbblk', `Брусок ${PW_PLY.blk.join('×')}, ${Q.h} мм (в открытую стойку под фанерную закладную)`, 'шт', open);
+  row(
+    'pwbscr',
+    'Саморез для крепления фанерной закладной: уголки к фанере и к стойкам, брусок к стойке (вид уточнить)',
+    'шт',
+    PW_PLY.scr * (4 + open)
+  );
+}
 /** Specification rows of the in-wall parts of a pipe: chase and its filling (m), a niche (pcs) for a solid wall; a cross-piece (m) and the cuts in the board (pcs) for a framed one. */
 function pwSpec(e, put, S_) {
   const seen = new Set();
@@ -302618,8 +304034,13 @@ function pwSpec(e, put, S_) {
       if (!seen.has('b' + f.id)) {
         seen.add('b' + f.id);
         const b = pwBar(r);
-        const L = pwBarLen(r, b);
-        put(S_, 'pwb' + (e.wlb || 'pn'), { name: PW_BAR_N[e.wlb] || PW_BAR_N.pn, u: 'м' }, x => {
+        const L = pwBarLen(r, b),
+          kind = pwBarKind(e, r);
+        if (kind === 'sheet') {
+          pwSheetSpec(e, put, S_, r, b);
+          continue;
+        }
+        put(S_, 'pwb' + kind, { name: PW_BAR_N[kind] || PW_BAR_N.pn, u: 'м' }, x => {
           x.fx = x.fx || new Set();
           if (!x.fx.has(f.id)) {
             x.fx.add(f.id);
@@ -304520,8 +305941,10 @@ vedLegend('plumb', 'Водоснабжение и канализация', ctx =
 
 /** The distance from the axis of the pipe in a wall elbow to the end of its thread, mm: the elbow stands this deep behind the finished face. */
 const WV_ELB = 27;
-/** The outlet (¾″ thread) of the angle valve relative to its rosette point: 40 mm out of the wall, 27 mm lower (the model Schell Comfort: `out` at [27, 0, 40], the branch looks down). */
-const WV_OUT = [0, 40, -27];
+/** The threaded tail of the angle valve Schell from its end to the back of the rosette, mm: the origin of the model is the end of the tail, not the rosette. */
+const WV_TAIL = 12.6;
+/** The outlet (¾″ thread) of the angle valve relative to its rosette point: 27.4 mm out of the wall, 27 mm lower (the model Schell Comfort: `out` at [27, 0, 40] from the end of the tail, the branch looks down). */
+const WV_OUT = [0, 40 - WV_TAIL, -27];
 const wvMemo = new WeakMap();
 
 /** The finish in front of the structural face of the host wall at the height z of the fixture e (mm; 0 without a host): where the finished face stands, measured from the face. */
@@ -304541,21 +305964,21 @@ function wvFace(e, z) {
 /** The hose outlet of the angle valve whose rosette stands at P = [x, y, z] (the local frame of a fixture): [x, y, z]. */
 const wvOut = P => [P[0] + WV_OUT[0], P[1] + WV_OUT[1], P[2] + WV_OUT[2]];
 /**
- * Puts the angle valve Schell (the library model of the article art, or a simple body until it is loaded) with its rosette on the point P = [x, y, z]: the axis goes out of the wall (+y),
+ * Puts the angle valve Schell (the library model of the article art, or a simple body until it is loaded) with its rosette on the point P = [x, y, z]: the axis goes out of the wall (+y), the tail — WV_TAIL behind P in the thread,
  * the outlet looks down. Returns the outlet point (wvOut).
  */
 function wvValve(mb, art, P) {
   const M = art ? libModel('tece-' + art) : null;
   if (M) {
-    libModelPut(mb, M, ['body'], fitXf(P, [0, 0, 0], [0, 0, 1], [1, 0, 0], [0, 1, 0], [0, 0, -1]));
+    libModelPut(mb, M, ['body'], fitXf(P, [0, 0, WV_TAIL], [0, 0, 1], [1, 0, 0], [0, 1, 0], [0, 0, -1]));
     return wvOut(P);
   }
   const [x, y, z] = P;
   mb.tag('Угловой вентиль Schell');
   mb.tube([x, y, z], [x, y + 6, z], 27, '#f2f3f4', 20);
-  mb.tube([x, y, z], [x, y + 40, z], 10, CHR, 12);
-  mb.tube([x, y + 40, z], [x, y + 40, z - 40], 9, CHR, 12);
-  mb.tube([x, y + 55, z], [x, y + 80, z], 13, '#f2f3f4', 12);
+  mb.tube([x, y, z], [x, y + 27.4, z], 10, CHR, 12);
+  mb.tube([x, y + 27.4, z], [x, y + 27.4, z - 27], 9, CHR, 12);
+  mb.tube([x, y + 42, z], [x, y + 70, z], 13, '#f2f3f4', 12);
   return wvOut(P);
 }
 
@@ -304569,6 +305992,8 @@ function wvValve(mb, art, P) {
  * - The route is searched on a 50 mm grid (A*, straights and 90° turns, a turn costs extra): walls are crossed only
  *   where needed and at right angles, floor-standing fixtures, baths, trays, installations are not crossed, furniture
  *   and wall-hung fixtures are avoided, the runs keep to the walls.
+ * - A framed wall (plasterboard) is crossed between the studs that must stay — under a joint of the sheets, at an opening, at an
+ *   adjoining wall (building stayStuds); an ordinary stud gives way itself. The rise to a connection stays right under it.
  * - Lines laid before are not crossed or overlapped; running next to them is cheaper — lines go side by side in
  *   corridors (and get modular clips), which is tidy and shorter in total than separate detours.
  * - Pipe: PE-Xc (PEX) Ø16 (Ø20 for outlets marked 20) — bent at the turns, no fittings in the floor.
@@ -304589,6 +306014,16 @@ function wvValve(mb, art, P) {
 
 const WG_CELL = 50,
   WG_Z = 40;
+/** Insulation of the generated lines, mm a side. */
+const WG_INS = { hvs: 4, gvs: 9 };
+/** The cost of a cell of a framed wall where the line would come on a stud that must stay (an ordinary cell of a wall — 30). */
+const WG_STUD = 300;
+/** What a cell costs more where the line would lie on another one, along it. */
+const WG_ON = 200;
+/** What a turn costs more when it is too near to another one or to an end of the line. */
+const WG_TIGHT = 3000;
+/** The outer diameter of the line from the outlet o. */
+const wgDia = o => (o.d >= 20 ? 20 : 16);
 const DIR4 = [
   [1, 0],
   [0, 1],
@@ -304685,7 +306120,43 @@ function wgOutside(obs) {
   }
   return { ox, oy, nx, ny, C, out };
 }
-function wgGrid(obs, pts, keep, OUT) {
+/**
+ * The places along the framed walls a line may not cross at: the studs that must stay with the line and its clearance round them.
+ * @param {object[]} obs obstacles (sewObstacles)
+ * @returns {Map<number, {u:object, a:object, b:object, xs:number[][]}>} id of the wall → its axis and the stretches [x0, x1] of the studs at the height of the lines
+ */
+function wgStuds(obs) {
+  const out = new Map();
+  for (const o of obs) {
+    if (o.cls !== 'wall') continue;
+    const z = WG_Z - (+o.e.z || 0);
+    const xs = stayStuds(o.e)
+      .filter(s => s.z0 < z && s.z1 > z)
+      .map(s => [s.x0, s.x1]);
+    if (xs.length) out.set(o.e.id, { u: wallInfo(o.e).u, a: o.e.a, b: o.e.b, xs });
+  }
+  return out;
+}
+/** Does the run a–b with its half width cross a framed wall on a stud that must stay (studs — wgStuds). */
+function wgOnStud(studs, a, b, half) {
+  for (const s of studs.values()) {
+    const X = segSeg(a, b, s.a, s.b);
+    if (!X) continue;
+    const x = dot(sub(X, s.a), s.u);
+    if (s.xs.some(q => x > q[0] - half && x < q[1] + half)) return true;
+  }
+  return false;
+}
+/**
+ * The grid of one search.
+ * @param {object[]} obs obstacles
+ * @param {object[]} pts the ends of the line: its first and last runs go exactly through them
+ * @param {{a:object,b:object}[]} keep the runs laid before
+ * @param {object|null} OUT the cells outside the building (wgOutside)
+ * @param {Map} studs the studs that must stay (wgStuds)
+ * @param {number} half half the line with its insulation and the clearance to a stud, mm
+ */
+function wgGrid(obs, pts, keep, OUT, studs, half) {
   let x0 = Infinity,
     y0 = Infinity,
     x1 = -Infinity,
@@ -304704,10 +306175,15 @@ function wgGrid(obs, pts, keep, OUT) {
   const N = nx * ny;
   const cost = new Float32Array(N).fill(1.8),
     block = new Uint8Array(N),
-    wall = new Uint8Array(N);
+    wall = new Uint8Array(N),
+    stud = new Uint8Array(N);
   const cx = i => ox + i * WG_CELL,
     cy = j => oy + j * WG_CELL;
+  // the rows and the columns of the ends: the runs there are moved onto the exact points (wgSearch)
+  const ex = new Map(pts.map(p => [Math.round((p.x - ox) / WG_CELL), p.x])),
+    ey = new Map(pts.map(p => [Math.round((p.y - oy) / WG_CELL), p.y]));
   for (const o of obs) {
+    const st = o.cls === 'wall' && studs.get(o.e.id);
     let bx0 = Infinity,
       by0 = Infinity,
       bx1 = -Infinity,
@@ -304730,8 +306206,13 @@ function wgGrid(obs, pts, keep, OUT) {
         const ins = inPoly(p, o.poly),
           d = ins ? 0 : distToPoly(p, o.poly);
         if (o.cls === 'wall') {
-          if (ins || d < 15) wall[k] = 1;
-          else if (d < 200 && cost[k] > 1) cost[k] = 1; // along a wall
+          if (ins || d < 15) {
+            wall[k] = 1;
+            if (st) {
+              const x = dot(sub(P(ex.get(i) ?? p.x, ey.get(j) ?? p.y), st.a), st.u);
+              if (st.xs.some(q => x > q[0] - half && x < q[1] + half)) stud[k] = 1;
+            }
+          } else if (d < 200 && cost[k] > 1) cost[k] = 1; // along a wall
         } else if (ins || d < 20) {
           if (o.cls === 'hard') block[k] = 1;
           else cost[k] = Math.max(cost[k], 6);
@@ -304770,7 +306251,8 @@ function wgGrid(obs, pts, keep, OUT) {
       const i = Math.round((s.a.x + ((s.b.x - s.a.x) * t) / n - ox) / WG_CELL),
         j = Math.round((s.a.y + ((s.b.y - s.a.y) * t) / n - oy) / WG_CELL);
       if (i < 1 || j < 1 || i >= nx - 1 || j >= ny - 1) continue;
-      taken[j * nx + i] = 1;
+      // which way the line goes there: 1 — along x, 2 — along y (both bits — a turn)
+      taken[j * nx + i] |= Math.abs(s.b.x - s.a.x) >= Math.abs(s.b.y - s.a.y) ? 1 : 2;
     }
   }
   for (let k = 0; k < N; k++)
@@ -304787,7 +306269,7 @@ function wgGrid(obs, pts, keep, OUT) {
       )
         cost[k] = Math.min(cost[k], 0.75);
     }
-  return { ox, oy, nx, ny, cost, block, wall, taken, cx, cy };
+  return { ox, oy, nx, ny, cost, block, wall, stud, taken, cx, cy };
 }
 function wgClear(G, p, R) {
   const i0 = Math.max(0, Math.floor((p.x - R - G.ox) / WG_CELL)),
@@ -304803,26 +306285,70 @@ function wgClear(G, p, R) {
       }
 }
 /**
+ * The length of a jog that holds the arcs of both its turns of a pipe of the diameter d, mm: 2 × 5·D (BEND_K, pipe-bend.js) and between them the straight
+ * stretch of the clip of a bend (pipe-fit.js); a run is up to half a cell shorter after the search.
+ */
+const wgJog = d => 10 * d + 60;
+/**
  * Removes the short jog at the start of a route (a leg shorter than 120 mm between the port and the first turn, followed by a leg across it and a third one
  * along the first): the second leg is moved onto the line of the port, so the pipe has no two turns closer than an elbow needs (PE-Xc turns, pipe-bend.js).
+ * Where that line comes on a stud that must stay or on another line, the jog is made longer instead, so that its turns fit.
+ * @param {object[]} v the points of the route
+ * @param {(a:object,b:object)=>boolean} onStud would a run cross a framed wall on a stud that must stay
+ * @param {(v:object[])=>number} near how much the route gets in the way of the other lines (the price of a place)
+ * @param {number} jog the least length of a jog with two arcs, mm (wgJog)
  */
-function wgDejog(v) {
+function wgDejog(v, onStud, near, jog) {
   if (v.length < 4) return v;
   const [a, b, c, d] = v;
-  const t1 = { x: b.x - a.x, y: b.y - a.y },
-    t2 = { x: c.x - b.x, y: c.y - b.y },
-    t3 = { x: d.x - c.x, y: d.y - c.y };
+  const t1 = sub(b, a),
+    t2 = sub(c, b),
+    t3 = sub(d, c);
   const l1 = Math.hypot(t1.x, t1.y);
-  if (l1 < 1 || l1 >= 120 || Math.abs(t1.x * t2.x + t1.y * t2.y) > 1e-6) return v;
+  if (l1 < 1 || l1 >= jog || Math.abs(dot(t1, t2)) > 1e-6) return v;
   const l3 = Math.hypot(t3.x, t3.y);
   if (l3 < 1 || Math.abs(t1.x * t3.y - t1.y * t3.x) > 1e-6) return v;
-  const sg = Math.sign(t1.x * t3.x + t1.y * t3.y);
-  if (l3 + sg * l1 < 60) return v; // the third leg would become too short (or turn back)
-  return [a, P(c.x - t1.x, c.y - t1.y), ...v.slice(3)];
+  const u = P(t1.x / l1, t1.y / l1),
+    sg = Math.sign(dot(t1, t3));
+  /** The route with the second leg k mm from the port along the first one. */
+  const at = k => [
+    a,
+    ...(k ? [P(a.x + u.x * k, a.y + u.y * k)] : []),
+    P(c.x + u.x * (k - l1), c.y + u.y * (k - l1)),
+    ...v.slice(3)
+  ];
+  // the third leg would become too short (or turn back)
+  const long = k => l3 + sg * (l1 - k) >= 60;
+  const straight = !onStud(a, at(0)[1]),
+    was = near(v);
+  if (straight && (l1 >= 120 || !long(0))) return v;
+  if (straight && near(at(0)) <= was) return at(0);
+  for (let k = jog - 60; k <= 3 * jog; k += 10)
+    for (const q of [k, -k]) {
+      const n = at(q);
+      if (long(q) && !onStud(n[1], n[2]) && near(n) <= was) return n;
+    }
+  return straight ? at(0) : v;
 }
-/** A* with 4 directions and a turn cost; wall cells cost a lot and only straight through. */
-function wgSearch(G, a, b) {
-  const { nx, ny, cost, block, wall } = G;
+/** How much the route v gets in the way of the lines laid beside it: a crossing — 1, a run closer than the step of the grid along another one — 10. */
+function wgNear(v, others) {
+  let n = 0;
+  for (let i = 0; i + 1 < v.length; i++)
+    for (const o of others)
+      for (let j = 0; j + 1 < o.length; j++) {
+        const [a, b, c, d] = [v[i], v[i + 1], o[j], o[j + 1]];
+        if (segSeg(a, b, c, d)) n++;
+        else if (
+          Math.min(...[a, b].map(p => dist(segPt(c, d, p), p)), ...[c, d].map(p => dist(segPt(a, b, p), p))) <
+          WG_CELL - 5
+        )
+          n += 10;
+      }
+  return n;
+}
+/** A* with 4 directions and a turn cost (jog — nearer to another turn or to an end a turn is dear, wgJog); wall cells cost a lot and only straight through. */
+function wgSearch(G, a, b, jog) {
+  const { nx, ny, cost, block, wall, stud } = G;
   const si = Math.round((a.x - G.ox) / WG_CELL),
     sj = Math.round((a.y - G.oy) / WG_CELL),
     gi = Math.round((b.x - G.ox) / WG_CELL),
@@ -304860,6 +306386,17 @@ function wgSearch(G, a, b) {
     }
     return top;
   };
+  /** Is a turn in the state s (the cell i, j) nearer than the jog to the turn before it or to an end of the line: the arcs of both do not fit. */
+  const N = Math.ceil(jog / WG_CELL);
+  const tight = (s, i, j) => {
+    if (Math.abs(i - gi) + Math.abs(j - gj) < N) return true;
+    for (let k = 0; k < N; k++) {
+      const q = from[s];
+      if (q < 0 || (q & 3) !== (s & 3)) return true;
+      s = q;
+    }
+    return false;
+  };
   const h = (i, j) => (Math.abs(i - gi) + Math.abs(j - gj)) * WG_CELL * 0.75;
   const c0 = sj * nx + si;
   for (let d = 0; d < 4; d++) {
@@ -304888,7 +306425,11 @@ function wgSearch(G, a, b) {
       if (ni < 0 || nj < 0 || ni >= nx || nj >= ny) continue;
       const nc = nj * nx + ni;
       if (block[nc] && !(ni === gi && nj === gj)) continue;
-      const step = WG_CELL * (wall[nc] ? 30 : cost[nc]) + (nd !== d ? 260 : 0);
+      // along a line laid before, on it — not a crossing: dearer than a long way round
+      const on = G.taken[nc] & (nd % 2 ? 2 : 1);
+      const step =
+        WG_CELL * ((stud[nc] ? WG_STUD : wall[nc] ? 30 : cost[nc]) + (on ? WG_ON : 0)) +
+        (nd !== d ? 260 + (tight(s, i, j) ? WG_TIGHT : 0) : 0);
       const ns = nc * 4 + nd,
         ng = g[s] + step;
       if (ng < g[ns]) {
@@ -304959,7 +306500,8 @@ function waterGenerate(opts = {}) {
     };
   if (!pts.length) return { err: 'Нет приборов с неподключёнными точками ХВС / ГВС' };
   const obs = sewObstacles().filter(o => visible(o.e));
-  const OUT = wgOutside(obs);
+  const OUT = wgOutside(obs),
+    studs = wgStuds(obs);
   const free = { hvs: outs.filter(o => o.sys === 'hvs'), gvs: outs.filter(o => o.sys === 'gvs') };
   const lines = [],
     warn = [];
@@ -304981,11 +306523,13 @@ function waterGenerate(opts = {}) {
       obs.filter(x => x.e !== w.fix && x.e !== o.mf),
       [o.p, w.q.p],
       keep,
-      OUT
+      OUT,
+      studs,
+      wgDia(o) / 2 + WG_INS[o.sys] + FRAME_GAP.keep
     );
     wgClear(G, o.p, 120);
     wgClear(G, w.q.p, 120);
-    const v = wgSearch(G, o.p, w.q.p);
+    const v = wgSearch(G, o.p, w.q.p, wgJog(wgDia(o)));
     if (!v) {
       warn.push(`${FIXK[w.fix.kind].n}: трасса не найдена — проверьте, не закрыт ли прибор со всех сторон`);
       continue;
@@ -304994,8 +306538,11 @@ function waterGenerate(opts = {}) {
   }
   const pipes = [];
   for (const L of lines) {
-    L.v = wgDejog(wgDejog(L.v.slice()).reverse()).reverse();
-    const d = L.o.d >= 20 ? 20 : 16;
+    const d = wgDia(L.o);
+    const onStud = (a, b) => wgOnStud(studs, a, b, d / 2 + WG_INS[L.o.sys] + FRAME_GAP.keep);
+    const others = lines.filter(q => q !== L).map(q => q.v),
+      near = v => wgNear(v, others);
+    L.v = wgDejog(wgDejog(L.v.slice(), onStud, near, wgJog(d)).reverse(), onStud, near, wgJog(d)).reverse();
     const a0 = P(L.v[0].x, L.v[0].y),
       a1 = P(L.v[0].x, L.v[0].y),
       b1 = P(L.v[L.v.length - 1].x, L.v[L.v.length - 1].y),
@@ -305003,7 +306550,9 @@ function waterGenerate(opts = {}) {
     a0.z = L.o.z;
     a1.z = WG_Z;
     const mid = L.v.slice(1, -1).map(p => {
-      const q = P(Math.round(p.x), Math.round(p.y));
+      // whole millimetres, but the runs from the ends stay on the lines of their ports: a leg out of square does not lie in the clip of its bend
+      const on = k => [a0, b0].map(e => e[k]).find(v => Math.abs(v - p[k]) < 0.5) ?? Math.round(p[k]);
+      const q = P(on('x'), on('y'));
       q.z = WG_Z;
       return q;
     });
@@ -305017,7 +306566,7 @@ function waterGenerate(opts = {}) {
       pts: [a0, a1, ...mid, b1, b0],
       z: a0.z,
       slope: 0,
-      ins: L.o.sys === 'gvs' ? 9 : 4,
+      ins: WG_INS[L.o.sys],
       gen: 'water',
       turns: 'auto',
       wl: 'in', // the riser to the wall port goes inside the wall (chase / frame cavity)
@@ -305068,7 +306617,8 @@ defineTools({
  * (washbasin 9310000 + kit 9020033 / 9020034, bidet 9330000, WC modules 9300000 / 9300001 / 9300040 / 9300079). The supply is PEX Ø16 / 20 (TECE elbows 768516 / 768520, the bar
  * plate 720528 of the library) or PPR Ø20 / 25 (the standard wall elbows, parametric graphics); the drain stub K1 DN32 / 40 / 50 comes out of the wall below the outlets; an angle
  * valve Schell Comfort (library type `angv`) can stand on every outlet. A new outlet on a bar stands on a TECE mounting plate (`cfg.fix`: 'auto' or the article, mount-plates.js; an outlet
- * of an older project has no such field and keeps its bar); a third outlet (`cfg.sys` 'hgc' / 'hgh'), the Seal System (`cfg.seal`), the insulation under the elbows (`cfg.snd`). The ports are those of any fixture (the water pipes go to them by «Подключение», the auto layout sees them as
+ * of an older project has no such field and keeps its bar), with the elbow `cfg.elb` ('auto', 'std' or the article of a longer one), the plate sunk by hand (`cfg.sink`), the thread cut flush (`cfg.trim`)
+ * and the backing in a frame (`cfg.bar`: 'ply' by default, 'pn', 'wood'; pipe-inwall.js); a third outlet (`cfg.sys` 'hgc' / 'hgh'), the Seal System (`cfg.seal`), the insulation under the elbows (`cfg.snd`). The ports are those of any fixture (the water pipes go to them by «Подключение», the auto layout sees them as
  * consumers, the drain port is an ordinary `k` port with `d` and `dir`). An appliance placed in front of an outlet takes it as its connection (woutFeeds, the button in its properties).
  */
 
@@ -305115,8 +306665,10 @@ const WOUT_PPR = '#d5dadd',
 const WOUT_WY = 20; // the axes of the wall elbows from the wall surface, mm (as of the module outlets)
 const WOUT_SEWY = 70; // the end of the drain stub from the wall surface, mm
 
-/** Normalised parameters of an outlet: the version, the heights, the outlets (system, x), the pipe, the drain. */
-function woutGeo(e) {
+/** The backing of a TECE plate between the studs of a frame: the sheet of plywood (the decision of the owner 2026-12-23) or a cross-piece. */
+const WOUT_BAR = { ply: 'фанера 18 мм, лист между стойками', pn: 'профиль ПН 28/27', wood: 'брус 50×50' };
+/** Normalised parameters of an outlet: the version, the heights, the outlets (system, x), the pipe, the drain. base — its plate as it is before the program sinks it (for the outlet on the other side of the wall). */
+function woutGeo(e, base = false) {
   const c = e.cfg || {},
     U = WOUT_USE[c.use] || WOUT_USE.basin;
   const mode = c.mode === 'mod' && U.mods.length ? 'mod' : c.mode === 'bare' ? 'bare' : 'bar';
@@ -305165,9 +306717,26 @@ function woutGeo(e) {
   // the TECE plate of an outlet with the field cfg.fix (the outlets of the older projects have none: their bar stays as it was)
   const seatQ =
     c.fix && mode === 'bar' && !ppr
-      ? { e, fix: c.fix, n: outs.length, pitch, d, fin, snd: c.snd || 'pad', seal }
+      ? {
+          e,
+          fix: c.fix,
+          n: outs.length,
+          pitch,
+          d,
+          fin,
+          snd: c.snd || 'pad',
+          seal,
+          elb: c.elb,
+          sinkA: !base && !!c.sinkA,
+          sink: c.sinkA ? 0 : Math.max(0, +c.sink || 0),
+          trim: !c.sinkA && !!c.trim,
+          z: h + (e.z || 0),
+          opp: base ? null : () => woutOpp(e)
+        }
       : null;
   const seat = seatQ && woutElbowRec(d) ? mtpSeat(seatQ) : null;
+  // the port is the mouth of the thread itself (or of the extension), not the finished face
+  if (seat && seat.elb) for (const o of outs) o.y = seat.port;
   return {
     c,
     U,
@@ -305190,11 +306759,21 @@ function woutGeo(e) {
     seat
   };
 }
+/** The outlets with a TECE plate near the outlet e on the same wall: [{ st (the seat before it is sunk by the program), z, auto (it looks for its depth too) }] — mount-plates.js mtpRoom takes those of the other side. */
+function woutOpp(e) {
+  const out = [];
+  for (const f of S.ents) {
+    if (f === e || f.type !== 'fix' || f.kind !== 'wout' || !(f.cfg || {}).fix || dist(f.p, e.p) > 1200) continue;
+    const g = woutGeo(f, true);
+    if (g.seat && g.seat.W) out.push({ st: g.seat, z: g.h + (f.z || 0), auto: !!f.cfg.sinkA });
+  }
+  return out;
+}
 /** The seat of the TECE mounting plate of the outlet f (mount-plates.js mtpSeat) with its finished face `fin`, or null (another kind, an old bar, no plate): the chase, the niche and the cross-piece are cut by it (pipe-inwall.js). */
 function woutSeat(f) {
   if (!f || f.kind !== 'wout' || !(f.cfg || {}).fix) return null;
   const g = woutGeo(f);
-  return g.seat ? { ...g.seat, fin: g.fin } : null;
+  return g.seat ? { ...g.seat, fin: g.fin, bar: g.c.bar || '', xs: g.outs.map(o => o.x) } : null;
 }
 /** The remarks of the mounting plate of the outlet f: [{ lvl, msg }] (mount-plates.js); an outlet of an older project has none. */
 function woutIssues(f) {
@@ -305232,7 +306811,7 @@ FIXK.wout = {
     off: 150
   }),
   // a new outlet (the command, the button of an appliance): the plate is chosen by the program; the samples and the older projects have no field and keep their bar
-  cfgNew: () => ({ fix: 'auto', snd: 'pad', seal: false }),
+  cfgNew: () => ({ fix: 'auto', snd: 'pad', seal: false, elb: 'auto', bar: 'ply', sinkA: true, sink: 0, trim: false }),
   fitOwn: true,
   ports(e) {
     const g = woutGeo(e);
@@ -305406,7 +306985,10 @@ FIXK.wout = {
       `${WOUT_MODE[g.mode]}, ${g.ppr ? 'PPR' : 'PEX'} Ø${g.d}`,
       `<p class="hint">${esc(woutSummary(g))}</p>` +
         woutIssues(e)
-          .map(i => `<p class="hint" style="color:var(--${i.lvl === 'bad' ? 'bad' : 'warn'})">${esc(i.msg)}</p>`)
+          .map(
+            i =>
+              `<p class="hint"${i.lvl === 'info' ? '' : ` style="color:var(--${i.lvl === 'bad' ? 'bad' : 'warn'})"`}>${esc(i.msg)}</p>`
+          )
           .join('')
     ];
   },
@@ -305420,6 +307002,9 @@ FIXK.wout = {
       if (!U.mods.length && c.mode === 'mod') c.mode = 'bar';
       c.vart = 'auto';
     }
+    // from the automatic depth to a manual one: the plate stays where the program put it
+    if (p === 'cfg.sinkA' && !v)
+      c.sink = Math.round((woutGeo({ ...e, cfg: { ...c, sinkA: true } }).seat || {}).rec || 0);
     if (p === 'cfg.pipe') c.d = v === 'ppr' ? 20 : 16;
     // three outlets stand 75 mm apart (the holes of the plate 721005); back to two — the usual 150
     if (p === 'cfg.sys' && c.fix) {
@@ -305439,7 +307024,7 @@ FIXK.wout = {
     // the sound element and the sleeve of the Seal System do not go together (the note of the catalogue, p. 22): the box 718031 is for the sleeve
     if (p === 'cfg.seal' && v && c.snd === 'foam') c.snd = 'box';
     if (p === 'cfg.snd' && v === 'foam') c.seal = false;
-    for (const k of ['d', 'sew', 'pitch', 'h', 'sewDz', 'off']) if (p === 'cfg.' + k) c[k] = +c[k];
+    for (const k of ['d', 'sew', 'pitch', 'h', 'sewDz', 'off', 'sink']) if (p === 'cfg.' + k) c[k] = +c[k];
   },
   spec: e => woutRows(woutGeo(e))
 };
@@ -305450,7 +307035,11 @@ function woutSummary(g) {
   if (g.seat)
     parts.push(
       `${g.seat.kit ? 'комплект' : 'пластина'} TECE ${g.seat.art}${g.c.fix === 'auto' ? ' (авто)' : ''}, глубина ${g.seat.P.L[3]} мм`,
-      `торец резьбы уголка ${g.seat.ext > 0.5 ? `на ${Math.round(g.seat.ext)} мм глубже чистовой поверхности` : 'на чистовой поверхности'}`,
+      ...(g.seat.elb && g.seat.elb.art
+        ? [`уголок TECE ${g.seat.elb.art} (${g.seat.elb.len} мм)${g.c.elb === 'auto' ? ' — авто' : ''}`]
+        : []),
+      `торец резьбы уголка ${g.seat.ext > 0.5 ? `на ${Math.round(g.seat.ext)} мм глубже чистовой поверхности${mtpExt(g.seat) ? ' (удлинитель ½″)' : ''}` : g.seat.over > 0.5 ? `на ${Math.round(g.seat.over)} мм выступает из чистовой поверхности` : 'на чистовой поверхности'}`,
+      ...(g.seat.cut > 0.5 ? [`уголок подрезан на ${Math.round(g.seat.cut)} мм`] : []),
       ...(g.seat.rec > 0.5 ? [`полки утоплены на ${Math.round(g.seat.rec)} мм`] : [])
     );
   else if (g.mode === 'bar')
@@ -305464,14 +307053,21 @@ function woutSummary(g) {
 /** The elbow of one outlet: the TECE wall elbow (PEX) or the parametric one (PPR / models not loaded); the pipe comes from below. A bar / bare outlet sinks it into the wall: the end of its thread is on the port (the finished face). */
 function woutElbow(mb, g, o0) {
   const o = g.mode === 'mod' ? o0 : { ...o0, y: o0.y - WV_ELB };
-  const rec = woutPex(g) ? woutElbowRec(g.d) : null,
+  const rec = woutPex(g) ? mtpElbRec(g.seat) || woutElbowRec(g.d) : null,
     M = rec ? libModel(rec.id) : null;
   if (rec && M) {
+    const X = fitXf([o.x, o.y, o.z], rec.meta.c, fitPort(rec, 'a').dir, fitPort(rec, 'b').dir, [0, 0, -1], [0, 1, 0]);
+    const cut = g.seat && g.seat.cut ? g.seat.yT : null; // the thread is cut flush with the finish
     libModelPut(
       mb,
       M,
       ['body'],
-      fitXf([o.x, o.y, o.z], rec.meta.c, fitPort(rec, 'a').dir, fitPort(rec, 'b').dir, [0, 0, -1], [0, 1, 0])
+      cut == null
+        ? X
+        : (a, b, c) => {
+            const p = X(a, b, c);
+            return [p[0], Math.min(p[1], cut), p[2]];
+          }
     );
     return;
   }
@@ -305491,7 +307087,32 @@ function woutFixRows(g) {
   if (g.ppr) return [];
   return [
     ['Крепление', 'cfg.fix', 's', [...(g.c.fix ? [] : [['', 'планка (как в старом проекте)']]), ...mtpOptions()]],
-    ...(g.c.fix && !mtpKit(g.c.fix) ? [['Под уголком', 'cfg.snd', 's', Object.entries(MTP_SND)]] : [])
+    ...(g.c.fix && !mtpKit(g.c.fix)
+      ? [
+          ['Под уголком', 'cfg.snd', 's', Object.entries(MTP_SND)],
+          [
+            'Уголок',
+            'cfg.elb',
+            's',
+            [...(g.c.elb ? [] : [['', 'обычный с удлинителем (как в старом проекте)']]), ...mtpElbOptions(g.d)]
+          ]
+        ]
+      : []),
+    ...(g.c.elb ? [['Утопить пластину автоматически (торец резьбы — на чистовую)', 'cfg.sinkA', 'b']] : []),
+    ...(g.c.elb && !g.c.sinkA ? [['Утопить пластину, мм', 'cfg.sink', 'n']] : []),
+    ...(!g.c.sinkA && g.seat && g.seat.elb && g.seat.elb.art
+      ? [['Подрезать по чистовой (фреза TECE 740131)', 'cfg.trim', 'b']]
+      : []),
+    ...(g.c.fix && g.seat && g.seat.W && g.seat.W.frame
+      ? [
+          [
+            'Закладная в каркасе',
+            'cfg.bar',
+            's',
+            [...(g.c.bar ? [] : [['', 'профиль ПН 28/27 (как в старом проекте)']]), ...Object.entries(WOUT_BAR)]
+          ]
+        ]
+      : [])
   ];
 }
 /** An outlet on a TECE plate: the plate (or the whole kit), the elbows on it, the extension from a thread to the finished face, the Seal System. */
@@ -305500,9 +307121,19 @@ function woutBuildSeat(mb, g) {
     xs = g.outs.map(o => o.x);
   const done = mtpBuild(mb, st, xs, g.h);
   for (const o of g.outs) {
-    if (!done) woutElbow(mb, g, { ...o, y: st.yT });
+    if (!done) woutElbow(mb, g, { ...o, y: st.axis + WV_ELB });
+    if (st.elb && !mtpExt(st)) {
+      // the thread comes to the finish itself: the hole in the tile with the real mouth in it (thin rings over the face: the finish is drawn without holes)
+      if (st.over > 0.5) continue;
+      mb.tag('Отверстие в отделке под уголок');
+      mb.tube([o.x, g.fin + 0.2, o.z], [o.x, g.fin + 0.7, o.z], 16, '#3a3226', 28);
+      mb.tag('Резьба ½″ (латунь)');
+      mb.tube([o.x, g.fin + 0.2, o.z], [o.x, g.fin + 1, o.z], 13.2, WOUT_BRASS, 28);
+      mb.tube([o.x, g.fin + 0.2, o.z], [o.x, g.fin + 1.3, o.z], 10.2, '#3a3226', 24);
+      continue;
+    }
     // the mouth of the thread at the finished face: the extension, or the end of the elbow itself; 1 mm over the face — in front of the picture of the cut in the board (pipe-inwall.js)
-    mb.tag(st.ext > 5 ? 'Удлинитель ½″' : 'Резьба ½″ (латунь)');
+    mb.tag(mtpExt(st) ? 'Удлинитель ½″' : 'Резьба ½″ (латунь)');
     mb.tube([o.x, st.yT, o.z], [o.x, g.fin + 1.1, o.z], 12, WOUT_BRASS, 20);
     mb.tube([o.x, g.fin, o.z], [o.x, g.fin + 1.3, o.z], 9.3, '#3a3226', 20);
   }
@@ -305534,8 +307165,10 @@ function woutStub(mb, s) {
 }
 /** The angle valve Schell on an outlet: the rosette against the finished face (the stop of the thread), the hand wheel outside, the hose outlet looks down (wvValve). */
 function woutValve(mb, g, o) {
-  wvValve(mb, g.vart, [o.x, o.y, o.z]);
+  wvValve(mb, g.vart, woutValveAt(g, o));
 }
+/** Where the rosette of the valve of an outlet stands: on the finished face, its tail in the thread; a thread that stands out of the face carries the rosette. */
+const woutValveAt = (g, o) => [o.x, Math.max(g.fin, o.y), o.z];
 /** The module of the TECEprofil version: the frame (and its kit parts), the other kit, the fitting plate with the elbows, the WC module with its parts. */
 function woutBuildMod(mb, g) {
   const M = libModel(woutId(g.mod)),
@@ -305588,7 +307221,7 @@ function woutRows(g) {
   if (g.c.use === 'wc' && g.mode === 'mod') {
     // the inlet of the module is a thread R ½″: the elbow is chosen by the pipe at its end
   } else if (!g.ppr && wallPex) {
-    if (!(g.seat && g.seat.kit)) tece(woutElbowRec(g.d), n); // the elbows of a kit are in its row
+    if (!(g.seat && g.seat.kit)) tece(mtpElbRec(g.seat) || woutElbowRec(g.d), n); // the elbows of a kit are in its row
     if (g.mode === 'mod') {
       const sl = fitSleeve('PE-Xc (PEX) сшитый полиэтилен', g.d);
       if (sl) tece(sl, n);
@@ -305636,7 +307269,7 @@ function woutValveFor(e, q) {
     if (!g.valve) continue;
     for (const o of g.outs) {
       if ((PSYS[o.s] || {}).g !== gq) continue;
-      const W = LP(w, o.x, o.y),
+      const W = LP(w, o.x, woutValveAt(g, o)[1]),
         d = sub(W, e.p);
       const P = [dot(d, s), dot(d, f), (w.z || 0) + o.z - (e.z || 0)];
       const dd = Math.hypot(P[0] - q.x, P[2] - q.z);

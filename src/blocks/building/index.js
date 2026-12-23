@@ -114,8 +114,8 @@ export { BRICK_COL, GLULAM_BEAM, GLULAM_COL, STEEL, sizesOf, steelSection } from
 export { clashOfNew } from './structure/struct-clash.js';
 export { colPoly, placeOnCol, structBox } from './structure/structure.js';
 export { vedRoomRows } from './ved-building.js';
-export { frameActs, frameClashText, planWay } from './walls/frame-acts.js';
-export { frameClash } from './walls/frame-bodies.js';
+export { frameClashText, frameIssues, planWay } from './walls/frame-acts.js';
+export { FRAME_GAP, frameClash, stayStuds } from './walls/frame-bodies.js';
 export {
   HANGER_H,
   HANGER_W,
@@ -125,7 +125,7 @@ export {
   studPut,
   trackPut
 } from './walls/frame-parts.js';
-export { layoutShiftAct } from './walls/frame-shift.js';
+export { slideSide } from './walls/frame-slide.js';
 export { SH_T, packSheets } from './walls/gkl-sheets.js';
 export { PK, defaultProfiles, getProf, profLibAdd, profLibGet, profOpts, profReady } from './walls/profiles.js';
 export {

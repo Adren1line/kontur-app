@@ -122,6 +122,29 @@ export function trimEnd(pts, atStart, len) {
   return P;
 }
 /**
+ * Cuts a path len mm from its start.
+ * @param {number[][]} pts
+ * @param {number} len
+ * @returns {number[][][]} [the first piece, the rest]; at least a short end of the path is left for the rest
+ */
+export function splitPath(pts, len) {
+  let s = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1],
+      b = pts[i],
+      l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    if (s + l > len) {
+      const q = [0, 1, 2].map(k => a[k] + ((b[k] - a[k]) * (len - s)) / l);
+      return [
+        [...pts.slice(0, i), q],
+        [q, ...pts.slice(i)]
+      ];
+    }
+    s += l;
+  }
+  return [pts.slice(0, -1), pts.slice(-2)];
+}
+/**
  * A clamp at point c on a horizontal conduit along u; up: +1 — the conduit hangs under the slab (the base is above),
  * -1 — it lies on the slab (the base is below).
  */

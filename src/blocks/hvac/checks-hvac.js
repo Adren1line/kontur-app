@@ -3,7 +3,7 @@
  *
  * Checks of the hvac block (docs/validation.js runs them): clashes of the ducts with the structure, air exchange and the climate design
  * (avIssues), air conditioners, ventilation units, flexible ducts, a duct under a beam and bends that the elbows do not make.
- * Orders of the rules: 78, 86, 94, 96 (one list for all blocks, see docs/validation.js).
+ * Orders of the rules: 78, 78.5, 86, 94, 96 (one list for all blocks, see docs/validation.js).
  */
 import { S, visible } from '../../core/document.js';
 import { P } from '../../core/geom.js';
@@ -13,8 +13,19 @@ import { acChecks } from './air-conditioners.js';
 import { ductPath3, ductPath3raw, ductTransitions, flexChecks, hvChecks, trLabel, trName } from './air-units.js';
 import { ductBadTurns, ductLib } from './duct-fittings.js';
 import { hvacClashIssues, hvacClashes } from './hvac-clash.js';
+import { hvacFrameIssues } from './hvac-frame.js';
 
 checkRule('hvac-clash', { order: 78, stage: () => hvacClashes(), run: ({ add }) => hvacClashIssues(add) });
+/* The ducts and the lines of the air conditioners on the studs of the framed walls (hvac-frame.js). */
+checkRule('hvac-frame', {
+  order: 78.5,
+  sweep: 'ents',
+  types: ['duct', 'acl', 'ac'],
+  visible: true,
+  each(e, { add: add_ }) {
+    for (const c of hvacFrameIssues(e)) add_(e, c.lvl, c.msg, c.p, c.acts);
+  }
+});
 // climate design: air exchange, loads, network, noise
 checkRule('air-exchange', {
   order: 86,

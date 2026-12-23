@@ -7,14 +7,16 @@
  * z — the height range from the axis of the elbows, mid / wings — the ranges of the deep part and of the fixing shelves, seat 'mid' — the plate is fixed by its middle (720550),
  * turn / dz — the frame of the maker's model 720528. Nothing about the sizes is written in the code.
  * The seat (mtpSeat): the shelves lie on the bearing face (the studs / the cross-piece of a frame, the masonry under the plaster), the part with the elbows goes L4 deep into the wall; the thread
- * of an elbow ends 42 mm from its flange. The finished face is the port of the outlet as before: what is missing up to it is an extension piece ½″; a thread that would stand out of the finished
- * face sinks the whole plate.
+ * of an elbow ends 42 mm from its flange. What is missing up to the finished face is an extension piece ½″; a thread of the ordinary elbow that would stand out of the finished face sinks the plate.
+ * An outlet with the field `cfg.elb` (a new one; the decision of the owner 2026-12-23: a longer elbow, not an extension) takes the shortest elbow whose thread comes to the finished face or stays
+ * at most MTP_SUNK under it: 42 mm, 768503 (54), 768502 / 708614 (82) — the kind `walle2` of the library, `meta.len`, `meta.thrd` (the depth of the thread). Its port is the real mouth of the thread;
+ * its shelves are flush with the studs of a frame (the board lies flat over them) and the backing is a plywood sheet with a window (mtpPly). An outlet without the field stays as it was.
  */
 import { documentState } from '../../core/document.js';
 import { dot } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { computeType, gklWall, isKnauf, typeOf, wallInfo } from '../building/index.js';
-import { libModel, libModelInfo, libModelPut } from '../catalog/index.js';
+import { libModel, libModelInfo, libModelPut, libModelsOf } from '../catalog/index.js';
 import { devF, devS } from '../routing/index.js';
 import { fitFind } from './pipe-fit.js';
 import { pwHost, pwSide } from './pipe-inwall.js';
@@ -45,6 +47,10 @@ export const MTP_SND = {
 };
 const MTP_SEAL_L = 80; // the length of the sleeve 704801 (the model; no number in the catalogue), mm
 const MTP_FREE = 5; // the free depth behind the plate in a niche (the tips of the screws), mm
+/** The mouth of a thread may stay this deep under the finished face, mm: the tail of the angle valve is 12.6 mm long (the maker's model), 7.6 mm = 4 turns stay in the thread (conditional: MISSING-mp2.md). */
+const MTP_SUNK = 5;
+/** The depth of the thread of the ordinary elbow (L2 − Z2 = 27 − 12, the table p. 55), mm: a longer elbow may be cut by the milling cutter 740131 as long as this much is left. */
+const MTP_THR = 15;
 
 /** The library record of a TECE article (or undefined). */
 const mtpRec = art => libModelInfo('tece-' + art);
@@ -55,6 +61,33 @@ export const mtpOptions = () => [
 ];
 /** The kit data of an article (meta.kit of its record: plate, pitch, under, stand, tilt) or null for a loose plate. */
 export const mtpKit = art => (MTP_ART[art] && MTP_ART[art].kit && mtpRec(art) && mtpRec(art).meta.kit) || null;
+
+/** The longer wall elbows for the pipe Ø d with the thread ½″, the shortest first, brass before bronze. */
+const mtpLong = d =>
+  libModelsOf('plumbing', 'fit')
+    .filter(m => m.meta && m.meta.fit === 'walle2' && m.meta.d[0] === d && m.meta.thr === '1/2')
+    .sort((a, b) => a.meta.len - b.meta.len || (a.art < b.art ? 1 : -1));
+/** The options of the field «Уголок» of an outlet for the pipe Ø d: [[value, name]…]. */
+export const mtpElbOptions = d => [
+  ['auto', 'авто (по расстоянию до чистовой поверхности)'],
+  ['std', `обычный, ${MTP_ELB} мм`],
+  ...mtpLong(d).map(m => [
+    m.art,
+    `TECE ${m.art} — ${m.meta.len} мм${m.art[0] === '7' && m.art[1] === '0' ? ', бронза' : ''}`
+  ])
+];
+/**
+ * The elbow of the seat: { art (null — the ordinary one), len, thrd } — by hand, or the shortest whose length covers `need` (from the flange to the finished face) less MTP_SUNK; nothing does —
+ * the longest one, the rest is an extension. A kit has its own elbows.
+ */
+function mtpElbow(q, kit, need) {
+  const std = { art: null, len: MTP_ELB, thrd: MTP_THR };
+  if (kit || !q.elb || q.elb === 'std') return std;
+  const L = mtpLong(q.d).map(m => ({ art: m.art, len: m.meta.len, thrd: m.meta.thrd }));
+  if (q.elb !== 'auto') return L.find(x => x.art === q.elb) || std;
+  const A = [std, ...L];
+  return A.find(x => x.len >= need - MTP_SUNK) || A.find(x => x.len === A[A.length - 1].len);
+}
 
 const mtpMemo = new WeakMap();
 /**
@@ -99,6 +132,39 @@ function mtpWall(e) {
   return v;
 }
 
+/** How far the tips of the screws 720524 (16 mm) stand out behind the sheet of the seat, mm: less the ear of the elbow (4 / 5), the insulation and the sheet. */
+const mtpTail = (P, stand, long) => Math.max(0, 16 - (long ? 4 : 5) - stand - P.t);
+/** How far the tips of the screws of the seat st go into the board of the other side of a frame, mm (<= 0 — they stay in the cavity; masonry — never). */
+const mtpProud = st =>
+  st && st.W && st.W.frame ? mtpTail(st.P, st.stand, !!(st.elb && st.elb.art)) - st.y0 - st.W.skin - st.W.cav : 0;
+/** The span [a, b] of a seat (its deep part) along its wall. */
+const mtpSpan = st => st.mid.map(x => st.W.t + st.W.sgn * x).sort((a, b) => a - b);
+/**
+ * How much deeper the plate of the seat st may go, mm, and what stops it: { mm (< 0 — it is over the limit already), why }. A frame: the tips of the screws stay 1 mm off the board of the other side;
+ * masonry: the niche is not deeper than half of the wall (the rule of the chases, pwIssues); an outlet on the other side of the wall behind it: the free depth between the two plates, in halves when
+ * the other one looks for its place too.
+ */
+function mtpRoom(st, q) {
+  const { W, P } = st;
+  if (!W) return { mm: 0, why: 'нет стены' };
+  const long = !!(st.elb && st.elb.art),
+    tail = mtpTail(P, st.stand, long),
+    dep = -st.y0;
+  let r = W.frame
+    ? { mm: W.skin + W.cav - dep - tail - 1, why: 'мешает лист с другой стороны' }
+    : { mm: W.th / 2 - dep - Math.max(MTP_FREE, tail + 1), why: 'ниша — не глубже половины стены' };
+  const [a, b] = mtpSpan(st);
+  for (const o of q.opp ? q.opp() : []) {
+    if (o.st.W.w !== W.w || o.st.W.sgn === W.sgn) continue;
+    const [c, d] = mtpSpan(o.st);
+    if (c > b || d < a || o.z + o.st.P.z[0] > q.z + P.z[1] || o.z + o.st.P.z[1] < q.z + P.z[0]) continue;
+    const free = W.th - dep - tail + o.st.y0 - mtpTail(o.st.P, o.st.stand, !!(o.st.elb && o.st.elb.art)) - 1;
+    const mm = o.auto && free > 0 ? free / 2 : free;
+    if (mm < r.mm) r = { mm, why: 'мешает вывод с другой стороны стены', opp: true };
+  }
+  return r;
+}
+
 /** The places of n elbows with the given pitch on the plate P: the coordinate along the plate of the middle of the group, or null when the plate has no such places (the most central group wins). */
 function mtpPlace(art, P, n, pitch) {
   const A = MTP_ART[art];
@@ -132,8 +198,9 @@ function mtpWhy(art, q, W) {
     return `нет мест под шаг ${q.pitch} мм (есть ${mtpPitches(art, q.n).join(' / ')})`;
   if (q.seal && K && (K.under === 'foam' || K.under === 'cover'))
     return 'шумопоглощающие элементы (чехлы) комплекта несовместимы с муфтой Seal System';
-  const L4 = P.L[3];
-  if (W && W.frame && L4 > W.cav) return `глубина ${L4} мм больше полости каркаса ${Math.round(W.cav)} мм`;
+  const L4 = P.L[3] + (+q.sink || 0);
+  if (W && W.frame && L4 > W.cav)
+    return `глубина ${L4} мм${q.sink ? ` (с утапливанием ${q.sink} мм)` : ''} больше полости каркаса ${Math.round(W.cav)} мм`;
   if (W && !W.frame && W.skin + L4 - P.t + MTP_FREE > W.th / 2)
     return `ниша ${Math.round(W.skin + L4 - P.t + MTP_FREE)} мм глубже половины стены ${Math.round(W.th)} мм`;
   return '';
@@ -147,18 +214,22 @@ function mtpFits(q, W) {
 }
 
 /**
- * The seat of the plate of an outlet. q: { e (the fixture), fix ('auto' or an article), n, pitch, d, fin (the finished face from the wall surface), snd (MTP_SND), seal }.
+ * The seat of the plate of an outlet. q: { e (the fixture), fix ('auto' or an article), n, pitch, d, fin (the finished face from the wall surface), snd (MTP_SND), seal, elb (the elbow; undefined —
+ * an outlet of an older project), sinkA (the plate is sunk by the program: exactly as far as the thread stands out, while there is room — mtpRoom; what is left is cut off when the thread allows it),
+ * sink (by hand, mm), trim (by hand: the thread that stands out is cut flush with the finish), opp() (the outlets of the other side of the wall: [{ st, z, auto }]), z (the height of the axes) }.
  * Returns { art, kit, P (meta.plate), why (what is wrong, '' — nothing), fits (the articles that suit), W, dx (the place of the plate's zero from the middle of the outlets, local), y0 (the back
  * of the sheet with the elbows), yT (the end of the threads), axis (the axis of the pipes), ext (the extension up to the finished face), rec (how deep the shelves are sunk), under, stand,
- * tilt, mid / wings (local ranges along the wall), deep (the depth of the plate from the wall surface) } or null when no plate of TECE has such places at all.
+ * tilt, mid / wings (local ranges along the wall), deep (the depth of the plate from the wall surface), elb (mtpElbow; null — an outlet without the field), over (how far the thread stands out of the
+ * finished face), cut (how much of it is cut off), front (the front of the shelves), port (the mouth: the end of the thread or of the extension) } or null when no plate of TECE has such places at all.
  */
 export function mtpSeat(q) {
   const W = mtpWall(q.e);
   const fits = mtpFits(q, W);
   let art = q.fix;
   if (!MTP_ART[art]) {
-    // automatic: the first loose plate that suits; nothing suits — the shallowest one with such places (the check tells what is wrong)
-    art = fits.find(a => MTP_ART[a].auto);
+    // automatic: the first loose plate that suits, with room for the tips of the screws behind it (an outlet of an older project — without that rule); nothing suits — the shallowest one with such places (the check tells what is wrong)
+    const loose = fits.filter(a => MTP_ART[a].auto);
+    art = (q.elb && loose.find(a => mtpProud(mtpSeat({ ...q, fix: a })) <= 0)) || loose[0];
     if (!art)
       art = Object.keys(MTP_ART)
         .filter(a => MTP_ART[a].auto && mtpRec(a) && mtpPlace(a, mtpRec(a).meta.plate, q.n, q.pitch) != null)
@@ -177,14 +248,29 @@ export function mtpSeat(q) {
       : (fitFind(under === 'foam' ? 'foam' : 'pad', () => true) || { meta: {} }).meta.stand || 0;
   const skin = W ? W.skin : 0,
     L4 = P.L[3];
-  let y0 = P.t - skin - L4,
-    yT = y0 + P.t + stand + MTP_ELB;
-  const rec = Math.max(0, yT - q.fin);
-  y0 -= rec;
-  yT -= rec;
-  // the model looks into the room with its +x to the left, the local frame of a fixture has it to the right
+  // the older outlets: the back of the shelves on the bearing face; now in a frame their front is flush with it, the board does not rest on the plate
+  const flush = !!q.elb && !!W && W.frame;
+  let y0 = (flush ? 0 : P.t) - skin - L4 - (+q.sink || 0);
+  const elb = mtpElbow(q, kit, q.fin - (y0 + P.t + stand));
+  let yT = y0 + P.t + stand + elb.len;
+  // the local frame of the model: it looks into the room with its +x to the left, a fixture has it to the right
   const dx = c || 0,
     neg = r => [dx - r[1], dx - r[0]];
+  const mid = neg(P.mid);
+  let rec = 0,
+    room = null;
+  if (!q.elb) rec = Math.max(0, yT - q.fin);
+  else if (q.sinkA && yT > q.fin) {
+    room = mtpRoom({ W, P, y0, stand, elb, mid }, q);
+    rec = yT - q.fin <= room.mm ? yT - q.fin : Math.max(0, Math.floor(room.mm));
+  }
+  y0 -= rec;
+  yT -= rec;
+  const axis = y0 + P.t + stand + MTP_ELB - WV_ELB,
+    out = Math.max(0, yT - q.fin),
+    cut = (q.trim || q.sinkA) && out <= mtpCut(elb) ? out : 0;
+  yT -= cut;
+  const ext = q.fin - yT;
   return {
     art,
     kit,
@@ -195,17 +281,32 @@ export function mtpSeat(q) {
     dx,
     y0,
     yT,
-    axis: yT - WV_ELB,
-    ext: q.fin - yT,
-    rec,
+    axis,
+    ext,
+    rec: rec + (+q.sink || 0),
+    elb: q.elb ? elb : null,
+    over: Math.max(0, -ext),
+    cut,
+    front: y0 + L4,
+    port: !q.elb || ext > MTP_SUNK ? q.fin : yT,
     under,
     stand,
     tilt: kit ? kit.tilt || 0 : 0,
-    mid: neg(P.mid),
+    mid,
+    room,
     wings: P.wings.map(neg),
-    deep: -y0 + MTP_FREE
+    deep: -y0 + (q.elb ? Math.max(MTP_FREE, mtpTail(P, stand, !!elb.art) + 1) : MTP_FREE)
   };
 }
+
+/** The plywood backing: the thickness and the height of the strip as the program has always had them for this backing («Фанера 18 мм, полоса 150 мм»), mm. */
+const MTP_PLY = { th: 18, h: 150 };
+/** How much of the thread of the elbow may be cut off after the finish (the cutter 740131): the depth of the thread over that of the ordinary elbow, mm. */
+const mtpCut = elb => (elb.art ? Math.max(0, elb.thrd - MTP_THR) : 0);
+/** True when the thread of the seat is brought to the finished face by an extension piece. */
+export const mtpExt = st => st.ext > MTP_SUNK;
+/** The library record of the longer elbow of the seat, or null for the ordinary one / a kit. */
+export const mtpElbRec = st => (st && st.elb && st.elb.art && mtpRec(st.elb.art)) || null;
 
 /** The key of the readiness of the models of a seat (part of the 3D key of the outlet). */
 export const mtpKey = (st, seal) =>
@@ -214,7 +315,8 @@ export const mtpKey = (st, seal) =>
     ...[...mtpParts(st), ...(seal ? ['704801', '704803'] : [])].map(a => !!libModel('tece-' + a)),
     Math.round(st.y0 * 10),
     Math.round(st.dx),
-    st.under
+    st.under,
+    ...(st.elb ? [st.elb.art, mtpElbRec(st) && !!libModel(mtpElbRec(st).id), Math.round(st.cut * 10), st.port] : [])
   ];
 /** The articles of the models a seat is drawn of (the elbows are drawn by the outlet). */
 const mtpParts = st => [
@@ -270,7 +372,7 @@ export function mtpBuild(mb, st, xs, h) {
       [0, MTP_EAR],
       [-MTP_EAR, 0]
     ])
-      mtpPut(mb, '720524', [x + a, yF + st.stand + 5, h + b]);
+      mtpPut(mb, '720524', [x + a, yF + st.stand + (mtpElbRec(st) ? 4 : 5), h + b]);
   }
   return false;
 }
@@ -291,12 +393,24 @@ export function mtpRows(st, n) {
   const rows = [mtpRow(st.art, 1)];
   if (!st.kit) {
     if (st.under === 'pad') rows.push(mtpRow('718026', n));
-    if (st.under === 'foam') rows.push(mtpRow('718017', n));
+    if (st.under === 'foam')
+      rows.push(
+        st.elb && st.elb.art
+          ? ['tece718022', 'TECE 718022 Шумопоглощающий элемент для настенного уголка, удлинённого ½″', n, 'шт']
+          : mtpRow('718017', n)
+      );
     if (st.under === 'box')
       rows.push(['tece718031', 'TECE 718031 Звукоизолирующий короб для настенных уголков 16–20 × Rp ½″', n, 'шт']);
     rows.push(mtpRow('720524', 3 * n));
   }
-  if (st.ext > 5)
+  if (st.cut > 0.5)
+    rows.push([
+      'wocut' + Math.round(st.cut),
+      `Подрезка уголка ½″ по чистовой поверхности фрезой TECE 740131, ${Math.round(st.cut)} мм`,
+      n,
+      'шт'
+    ]);
+  if (mtpExt(st))
     rows.push([
       'woext' + Math.round(st.ext),
       `Удлинитель ½″ от уголка до чистовой поверхности, ${Math.round(st.ext)} мм (артикул уточнить)`,
@@ -323,6 +437,29 @@ export const mtpNiche = st => ({
   dep: st.deep
 });
 
+/**
+ * The plywood backing of a seat in a frame: one sheet between two studs with a window for each deep part of the plate and a slot down for each pipe that runs through its thickness; the shelves are
+ * fixed to it. Returns { h (height), th, z0 (its bottom from the axis of the elbows), y (its front from the wall surface: behind the shelves, so that they stay flush with the studs),
+ * holes: [[x0, z0, x1, z1]…] (local along the wall, from the axis) }; od — the outer Ø of a pipe in its sleeve, xs — the outlets.
+ */
+export function mtpPly(st, xs, od) {
+  const zc = (st.P.z[0] + st.P.z[1]) / 2,
+    z0 = zc - MTP_PLY.h / 2,
+    y = st.front - st.P.t;
+  const deep =
+    st.P.seat === 'mid'
+      ? [
+          [st.mid[0], st.wings[0][0]],
+          [st.wings[0][1], st.mid[1]]
+        ]
+      : [st.mid];
+  const holes = deep.map(r => [r[0] - 2, st.P.z[0] - 2, r[1] + 2, st.P.z[1] + 2]);
+  const r = Math.max(od, st.under === 'foam' || st.under === 'cover' ? 31 : 0) / 2 + 3;
+  // the sleeve of the pipe is in the thickness of the sheet
+  if (st.axis + r > y - MTP_PLY.th) for (const x of xs) holes.push([x - r, z0, x + r, st.P.z[0]]);
+  return { ...MTP_PLY, z0, y, holes };
+}
+
 /** The remarks of a seat: [{ lvl, msg }] — an unsuitable article with the ones that suit, a stud of the frame in the deep part of the plate, the thread deeper than the sleeve reaches. */
 export function mtpIssues(st, q, h) {
   const out = [];
@@ -340,6 +477,7 @@ export function mtpIssues(st, q, h) {
       lvl: 'warn',
       msg: `Муфта Seal System (${MTP_SEAL_L} мм) не доходит до чистовой поверхности: резьба уголка на ${Math.round(st.ext)} мм глубже.`
     });
+  if (q.elb) out.push(...mtpElbIssues(st, q));
   const W = st.W;
   if (W && W.frame) {
     const G = gklWall(W.w);
@@ -354,6 +492,11 @@ export function mtpIssues(st, q, h) {
     const hit = ((G && G.studs) || []).some(s => {
       if (s.z0 > h || s.z1 < h) return false;
       const x = (s.x - W.t) * W.sgn;
+      if (q.elb) {
+        // the real body of the stud: the web on its plane, the flanges 50 mm to one side
+        const x2 = (s.x + (s.dir || 1) * 50 - W.t) * W.sgn;
+        return zones.some(r => Math.max(x, x2) > r[0] && Math.min(x, x2) < r[1]);
+      }
       return zones.some(r => x > r[0] - 25 && x < r[1] + 25);
     });
     if (hit)
@@ -361,6 +504,67 @@ export function mtpIssues(st, q, h) {
         lvl: 'warn',
         msg: `Стойка каркаса попадает в утопленную часть пластины TECE ${st.art} (${Math.round(st.mid[1] - st.mid[0])} мм): сдвиньте вывод между стойками.`
       });
+  }
+  return out;
+}
+/** The remarks of the elbow of a seat: the thread stands out of the finished face (how far and what to do), or an extension stays (why no longer elbow). */
+function mtpElbIssues(st, q) {
+  const out = [],
+    W = st.W,
+    mm = Math.round(st.over),
+    name = st.elb.art ? `Уголок TECE ${st.elb.art} (${st.elb.len} мм)` : `Уголок ${MTP_ELB} мм`;
+  const sunk = st.rec > 0.5 ? `, пластина утоплена на ${Math.round(st.rec)} мм` : '',
+    lim = st.room || mtpRoom(st, q);
+  if (st.cut > 0.5 && !q.trim)
+    out.push({
+      lvl: 'info',
+      msg: `${name}${sunk} (глубже нельзя: ${lim.why}): подрезать по плитке на ${Math.round(st.cut)} мм (фреза TECE 740131).`
+    });
+  if (st.over > 1) {
+    const how = [];
+    if (lim.mm >= st.over && !q.sinkA)
+      how.push(
+        `утопите пластину ещё на ${Math.ceil(st.over)} мм${W && W.frame ? '' : ' (ниша глубже)'} — поле «Утопить пластину» или «Утопить автоматически»`
+      );
+    const oth = st.fits.filter(a => {
+      const s = a !== st.art && mtpSeat({ ...q, fix: a });
+      return s && !s.why && s.over <= 1 && !mtpExt(s);
+    });
+    if (oth.length) how.push(`другая пластина: TECE ${oth.join(', ')}`);
+    if (st.over <= mtpCut(st.elb))
+      how.push('подрежьте уголок после отделки фрезой TECE 740131 — поле «Подрезать по чистовой»');
+    out.push({
+      lvl: 'warn',
+      msg: `${name}${sunk}${q.sinkA ? ` (глубже нельзя: ${lim.why})` : ''} торчит из чистовой поверхности на ${mm} мм. ${how.length ? 'Что сделать: ' + how.join('; ') + '.' : 'Возьмите уголок короче: остаток закроет удлинитель ½″.'}`
+    });
+  }
+  const proud = st.why ? 0 : mtpProud(st);
+  if (proud > 0.05) {
+    const oth = st.fits.filter(a => a !== st.art && mtpProud(mtpSeat({ ...q, fix: a })) <= 0);
+    out.push({
+      lvl: 'warn',
+      msg: `Пластина TECE ${st.art}: саморезы заходят в лист с другой стороны на ${Math.max(1, Math.round(proud))} мм; ${oth.length ? `возьмите ${oth.join(' / ')}` : 'возьмите профиль шире или саморез короче'}.`
+    });
+  }
+  const gap = mtpRoom(st, q);
+  if (gap.opp && gap.mm < -1)
+    out.push({
+      lvl: 'warn',
+      msg: `Пластина TECE ${st.art} упирается в пластину вывода с другой стороны стены: сдвиньте один из выводов или возьмите стену толще.`
+    });
+  if (mtpExt(st)) {
+    const L = mtpLong(q.d);
+    const why = st.kit
+      ? `в комплекте TECE ${st.art} уголки ${MTP_ELB} мм, удлинённые ставятся на отдельную пластину`
+      : !L.length
+        ? `удлинённого уголка под трубу Ø${q.d} у TECE нет (только Ø16)`
+        : st.elb.len < L[L.length - 1].meta.len
+          ? 'выберите уголок «авто» или длиннее'
+          : 'длиннее уголка у TECE нет';
+    out.push({
+      lvl: 'info',
+      msg: `Резьба уголка на ${Math.round(st.ext)} мм глубже чистовой поверхности: остаток закрывает удлинитель ½″ (${why}).`
+    });
   }
   return out;
 }

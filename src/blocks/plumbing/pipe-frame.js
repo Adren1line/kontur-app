@@ -9,7 +9,7 @@
 import { S } from '../../core/document.js';
 import { P, dist, segPt } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
-import { byId, frameActs, frameClash, frameClashText, layoutShiftAct, planWay, wallInfo } from '../building/index.js';
+import { byId, frameClash, frameClashText, frameIssues, planWay, wallInfo } from '../building/index.js';
 import { log } from '../uikit/index.js';
 import { PW_FADE, pwIssues, pwRuns } from './pipe-inwall.js';
 import { insTh } from './pipe-network.js';
@@ -154,22 +154,14 @@ function pipeActs(e, h) {
  */
 export function pipeWallIssues(e) {
   const out = e.type === 'pipe' ? pwIssues(e) : [];
-  for (const h of frameClash().get(e.id) || []) {
-    const mine = pipeActs(e, h);
-    // a way for the pipe there is, but its end is held: the thing that holds it goes with it
-    const tail =
-      e.type === 'pipe' && h.k === 'stud' && (h.minus || h.plus) && !mine.length
-        ? ' Трубу держит прибор или врезка: переносите их вместе.'
-        : '';
-    // a stud under a joint of the sheets: the pipe goes, or the whole layout of the wall does
-    const lay = layoutShiftAct(h);
-    out.push({
-      lvl: 'bad',
-      msg: frameClashText(h) + tail + (lay.why ? ` Раскладку стоек и листов не сдвинуть: ${lay.why}.` : ''),
-      p: h.p,
-      acts: [...mine, ...(lay.act ? [lay.act] : []), ...frameActs(h)]
-    });
-  }
+  out.push(
+    ...frameIssues(e, h => {
+      const acts = pipeActs(e, h);
+      // a way for the pipe there is, but its end is held: the thing that holds it goes with it
+      const held_ = e.type === 'pipe' && h.k === 'stud' && (h.minus || h.plus) && !acts.length;
+      return { acts, tail: held_ ? ' Трубу держит прибор или врезка: переносите их вместе.' : '' };
+    })
+  );
   return out;
 }
 /**

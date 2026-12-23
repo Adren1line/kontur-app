@@ -34,6 +34,7 @@
     "src/blocks/hvac/duct-penetrations.js",
     "src/blocks/hvac/duct-xt.js",
     "src/blocks/hvac/hvac-clash.js",
+    "src/blocks/hvac/hvac-frame.js",
     "src/blocks/hvac/pvc-ducts.js",
     "src/blocks/hvac/rect-fittings.js",
     "src/blocks/hvac/rect-parts.js",

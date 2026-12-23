@@ -7,17 +7,19 @@
  * - The route is searched on a 50 mm grid (A*, straights and 90° turns, a turn costs extra): walls are crossed only
  *   where needed and at right angles, floor-standing fixtures, baths, trays, installations are not crossed, furniture
  *   and wall-hung fixtures are avoided, the runs keep to the walls.
+ * - A framed wall (plasterboard) is crossed between the studs that must stay — under a joint of the sheets, at an opening, at an
+ *   adjoining wall (building stayStuds); an ordinary stud gives way itself. The rise to a connection stays right under it.
  * - Lines laid before are not crossed or overlapped; running next to them is cheaper — lines go side by side in
  *   corridors (and get modular clips), which is tidy and shorter in total than separate detours.
  * - Pipe: PE-Xc (PEX) Ø16 (Ø20 for outlets marked 20) — bent at the turns, no fittings in the floor.
  * Generated pipes carry gen: 'water' — running the command again replaces them.
  */
 import { S, visible } from '../../core/document.js';
-import { P, dist, fmtNum, inPoly } from '../../core/geom.js';
+import { P, dist, dot, fmtNum, inPoly, segPt, segSeg, sub } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { entsPush, entsSplice, newId } from '../../core/model-api.js';
 import { asmAutoBlock } from '../assembly/index.js';
-import { distToPoly } from '../building/index.js';
+import { FRAME_GAP, distToPoly, stayStuds, wallInfo } from '../building/index.js';
 import { defineTools, selEnts } from '../commands/index.js';
 import { log } from '../uikit/index.js';
 import { FIXK } from './fixtures.js';
@@ -27,6 +29,16 @@ import { sewObstacles } from './sewer-gen.js';
 
 const WG_CELL = 50,
   WG_Z = 40;
+/** Insulation of the generated lines, mm a side. */
+const WG_INS = { hvs: 4, gvs: 9 };
+/** The cost of a cell of a framed wall where the line would come on a stud that must stay (an ordinary cell of a wall — 30). */
+const WG_STUD = 300;
+/** What a cell costs more where the line would lie on another one, along it. */
+const WG_ON = 200;
+/** What a turn costs more when it is too near to another one or to an end of the line. */
+const WG_TIGHT = 3000;
+/** The outer diameter of the line from the outlet o. */
+const wgDia = o => (o.d >= 20 ? 20 : 16);
 const DIR4 = [
   [1, 0],
   [0, 1],
@@ -123,7 +135,43 @@ function wgOutside(obs) {
   }
   return { ox, oy, nx, ny, C, out };
 }
-function wgGrid(obs, pts, keep, OUT) {
+/**
+ * The places along the framed walls a line may not cross at: the studs that must stay with the line and its clearance round them.
+ * @param {object[]} obs obstacles (sewObstacles)
+ * @returns {Map<number, {u:object, a:object, b:object, xs:number[][]}>} id of the wall → its axis and the stretches [x0, x1] of the studs at the height of the lines
+ */
+function wgStuds(obs) {
+  const out = new Map();
+  for (const o of obs) {
+    if (o.cls !== 'wall') continue;
+    const z = WG_Z - (+o.e.z || 0);
+    const xs = stayStuds(o.e)
+      .filter(s => s.z0 < z && s.z1 > z)
+      .map(s => [s.x0, s.x1]);
+    if (xs.length) out.set(o.e.id, { u: wallInfo(o.e).u, a: o.e.a, b: o.e.b, xs });
+  }
+  return out;
+}
+/** Does the run a–b with its half width cross a framed wall on a stud that must stay (studs — wgStuds). */
+function wgOnStud(studs, a, b, half) {
+  for (const s of studs.values()) {
+    const X = segSeg(a, b, s.a, s.b);
+    if (!X) continue;
+    const x = dot(sub(X, s.a), s.u);
+    if (s.xs.some(q => x > q[0] - half && x < q[1] + half)) return true;
+  }
+  return false;
+}
+/**
+ * The grid of one search.
+ * @param {object[]} obs obstacles
+ * @param {object[]} pts the ends of the line: its first and last runs go exactly through them
+ * @param {{a:object,b:object}[]} keep the runs laid before
+ * @param {object|null} OUT the cells outside the building (wgOutside)
+ * @param {Map} studs the studs that must stay (wgStuds)
+ * @param {number} half half the line with its insulation and the clearance to a stud, mm
+ */
+function wgGrid(obs, pts, keep, OUT, studs, half) {
   let x0 = Infinity,
     y0 = Infinity,
     x1 = -Infinity,
@@ -142,10 +190,15 @@ function wgGrid(obs, pts, keep, OUT) {
   const N = nx * ny;
   const cost = new Float32Array(N).fill(1.8),
     block = new Uint8Array(N),
-    wall = new Uint8Array(N);
+    wall = new Uint8Array(N),
+    stud = new Uint8Array(N);
   const cx = i => ox + i * WG_CELL,
     cy = j => oy + j * WG_CELL;
+  // the rows and the columns of the ends: the runs there are moved onto the exact points (wgSearch)
+  const ex = new Map(pts.map(p => [Math.round((p.x - ox) / WG_CELL), p.x])),
+    ey = new Map(pts.map(p => [Math.round((p.y - oy) / WG_CELL), p.y]));
   for (const o of obs) {
+    const st = o.cls === 'wall' && studs.get(o.e.id);
     let bx0 = Infinity,
       by0 = Infinity,
       bx1 = -Infinity,
@@ -168,8 +221,13 @@ function wgGrid(obs, pts, keep, OUT) {
         const ins = inPoly(p, o.poly),
           d = ins ? 0 : distToPoly(p, o.poly);
         if (o.cls === 'wall') {
-          if (ins || d < 15) wall[k] = 1;
-          else if (d < 200 && cost[k] > 1) cost[k] = 1; // along a wall
+          if (ins || d < 15) {
+            wall[k] = 1;
+            if (st) {
+              const x = dot(sub(P(ex.get(i) ?? p.x, ey.get(j) ?? p.y), st.a), st.u);
+              if (st.xs.some(q => x > q[0] - half && x < q[1] + half)) stud[k] = 1;
+            }
+          } else if (d < 200 && cost[k] > 1) cost[k] = 1; // along a wall
         } else if (ins || d < 20) {
           if (o.cls === 'hard') block[k] = 1;
           else cost[k] = Math.max(cost[k], 6);
@@ -208,7 +266,8 @@ function wgGrid(obs, pts, keep, OUT) {
       const i = Math.round((s.a.x + ((s.b.x - s.a.x) * t) / n - ox) / WG_CELL),
         j = Math.round((s.a.y + ((s.b.y - s.a.y) * t) / n - oy) / WG_CELL);
       if (i < 1 || j < 1 || i >= nx - 1 || j >= ny - 1) continue;
-      taken[j * nx + i] = 1;
+      // which way the line goes there: 1 — along x, 2 — along y (both bits — a turn)
+      taken[j * nx + i] |= Math.abs(s.b.x - s.a.x) >= Math.abs(s.b.y - s.a.y) ? 1 : 2;
     }
   }
   for (let k = 0; k < N; k++)
@@ -225,7 +284,7 @@ function wgGrid(obs, pts, keep, OUT) {
       )
         cost[k] = Math.min(cost[k], 0.75);
     }
-  return { ox, oy, nx, ny, cost, block, wall, taken, cx, cy };
+  return { ox, oy, nx, ny, cost, block, wall, stud, taken, cx, cy };
 }
 function wgClear(G, p, R) {
   const i0 = Math.max(0, Math.floor((p.x - R - G.ox) / WG_CELL)),
@@ -241,26 +300,70 @@ function wgClear(G, p, R) {
       }
 }
 /**
+ * The length of a jog that holds the arcs of both its turns of a pipe of the diameter d, mm: 2 × 5·D (BEND_K, pipe-bend.js) and between them the straight
+ * stretch of the clip of a bend (pipe-fit.js); a run is up to half a cell shorter after the search.
+ */
+const wgJog = d => 10 * d + 60;
+/**
  * Removes the short jog at the start of a route (a leg shorter than 120 mm between the port and the first turn, followed by a leg across it and a third one
  * along the first): the second leg is moved onto the line of the port, so the pipe has no two turns closer than an elbow needs (PE-Xc turns, pipe-bend.js).
+ * Where that line comes on a stud that must stay or on another line, the jog is made longer instead, so that its turns fit.
+ * @param {object[]} v the points of the route
+ * @param {(a:object,b:object)=>boolean} onStud would a run cross a framed wall on a stud that must stay
+ * @param {(v:object[])=>number} near how much the route gets in the way of the other lines (the price of a place)
+ * @param {number} jog the least length of a jog with two arcs, mm (wgJog)
  */
-function wgDejog(v) {
+function wgDejog(v, onStud, near, jog) {
   if (v.length < 4) return v;
   const [a, b, c, d] = v;
-  const t1 = { x: b.x - a.x, y: b.y - a.y },
-    t2 = { x: c.x - b.x, y: c.y - b.y },
-    t3 = { x: d.x - c.x, y: d.y - c.y };
+  const t1 = sub(b, a),
+    t2 = sub(c, b),
+    t3 = sub(d, c);
   const l1 = Math.hypot(t1.x, t1.y);
-  if (l1 < 1 || l1 >= 120 || Math.abs(t1.x * t2.x + t1.y * t2.y) > 1e-6) return v;
+  if (l1 < 1 || l1 >= jog || Math.abs(dot(t1, t2)) > 1e-6) return v;
   const l3 = Math.hypot(t3.x, t3.y);
   if (l3 < 1 || Math.abs(t1.x * t3.y - t1.y * t3.x) > 1e-6) return v;
-  const sg = Math.sign(t1.x * t3.x + t1.y * t3.y);
-  if (l3 + sg * l1 < 60) return v; // the third leg would become too short (or turn back)
-  return [a, P(c.x - t1.x, c.y - t1.y), ...v.slice(3)];
+  const u = P(t1.x / l1, t1.y / l1),
+    sg = Math.sign(dot(t1, t3));
+  /** The route with the second leg k mm from the port along the first one. */
+  const at = k => [
+    a,
+    ...(k ? [P(a.x + u.x * k, a.y + u.y * k)] : []),
+    P(c.x + u.x * (k - l1), c.y + u.y * (k - l1)),
+    ...v.slice(3)
+  ];
+  // the third leg would become too short (or turn back)
+  const long = k => l3 + sg * (l1 - k) >= 60;
+  const straight = !onStud(a, at(0)[1]),
+    was = near(v);
+  if (straight && (l1 >= 120 || !long(0))) return v;
+  if (straight && near(at(0)) <= was) return at(0);
+  for (let k = jog - 60; k <= 3 * jog; k += 10)
+    for (const q of [k, -k]) {
+      const n = at(q);
+      if (long(q) && !onStud(n[1], n[2]) && near(n) <= was) return n;
+    }
+  return straight ? at(0) : v;
 }
-/** A* with 4 directions and a turn cost; wall cells cost a lot and only straight through. */
-function wgSearch(G, a, b) {
-  const { nx, ny, cost, block, wall } = G;
+/** How much the route v gets in the way of the lines laid beside it: a crossing — 1, a run closer than the step of the grid along another one — 10. */
+function wgNear(v, others) {
+  let n = 0;
+  for (let i = 0; i + 1 < v.length; i++)
+    for (const o of others)
+      for (let j = 0; j + 1 < o.length; j++) {
+        const [a, b, c, d] = [v[i], v[i + 1], o[j], o[j + 1]];
+        if (segSeg(a, b, c, d)) n++;
+        else if (
+          Math.min(...[a, b].map(p => dist(segPt(c, d, p), p)), ...[c, d].map(p => dist(segPt(a, b, p), p))) <
+          WG_CELL - 5
+        )
+          n += 10;
+      }
+  return n;
+}
+/** A* with 4 directions and a turn cost (jog — nearer to another turn or to an end a turn is dear, wgJog); wall cells cost a lot and only straight through. */
+function wgSearch(G, a, b, jog) {
+  const { nx, ny, cost, block, wall, stud } = G;
   const si = Math.round((a.x - G.ox) / WG_CELL),
     sj = Math.round((a.y - G.oy) / WG_CELL),
     gi = Math.round((b.x - G.ox) / WG_CELL),
@@ -298,6 +401,17 @@ function wgSearch(G, a, b) {
     }
     return top;
   };
+  /** Is a turn in the state s (the cell i, j) nearer than the jog to the turn before it or to an end of the line: the arcs of both do not fit. */
+  const N = Math.ceil(jog / WG_CELL);
+  const tight = (s, i, j) => {
+    if (Math.abs(i - gi) + Math.abs(j - gj) < N) return true;
+    for (let k = 0; k < N; k++) {
+      const q = from[s];
+      if (q < 0 || (q & 3) !== (s & 3)) return true;
+      s = q;
+    }
+    return false;
+  };
   const h = (i, j) => (Math.abs(i - gi) + Math.abs(j - gj)) * WG_CELL * 0.75;
   const c0 = sj * nx + si;
   for (let d = 0; d < 4; d++) {
@@ -326,7 +440,11 @@ function wgSearch(G, a, b) {
       if (ni < 0 || nj < 0 || ni >= nx || nj >= ny) continue;
       const nc = nj * nx + ni;
       if (block[nc] && !(ni === gi && nj === gj)) continue;
-      const step = WG_CELL * (wall[nc] ? 30 : cost[nc]) + (nd !== d ? 260 : 0);
+      // along a line laid before, on it — not a crossing: dearer than a long way round
+      const on = G.taken[nc] & (nd % 2 ? 2 : 1);
+      const step =
+        WG_CELL * ((stud[nc] ? WG_STUD : wall[nc] ? 30 : cost[nc]) + (on ? WG_ON : 0)) +
+        (nd !== d ? 260 + (tight(s, i, j) ? WG_TIGHT : 0) : 0);
       const ns = nc * 4 + nd,
         ng = g[s] + step;
       if (ng < g[ns]) {
@@ -397,7 +515,8 @@ export function waterGenerate(opts = {}) {
     };
   if (!pts.length) return { err: 'Нет приборов с неподключёнными точками ХВС / ГВС' };
   const obs = sewObstacles().filter(o => visible(o.e));
-  const OUT = wgOutside(obs);
+  const OUT = wgOutside(obs),
+    studs = wgStuds(obs);
   const free = { hvs: outs.filter(o => o.sys === 'hvs'), gvs: outs.filter(o => o.sys === 'gvs') };
   const lines = [],
     warn = [];
@@ -419,11 +538,13 @@ export function waterGenerate(opts = {}) {
       obs.filter(x => x.e !== w.fix && x.e !== o.mf),
       [o.p, w.q.p],
       keep,
-      OUT
+      OUT,
+      studs,
+      wgDia(o) / 2 + WG_INS[o.sys] + FRAME_GAP.keep
     );
     wgClear(G, o.p, 120);
     wgClear(G, w.q.p, 120);
-    const v = wgSearch(G, o.p, w.q.p);
+    const v = wgSearch(G, o.p, w.q.p, wgJog(wgDia(o)));
     if (!v) {
       warn.push(`${FIXK[w.fix.kind].n}: трасса не найдена — проверьте, не закрыт ли прибор со всех сторон`);
       continue;
@@ -432,8 +553,11 @@ export function waterGenerate(opts = {}) {
   }
   const pipes = [];
   for (const L of lines) {
-    L.v = wgDejog(wgDejog(L.v.slice()).reverse()).reverse();
-    const d = L.o.d >= 20 ? 20 : 16;
+    const d = wgDia(L.o);
+    const onStud = (a, b) => wgOnStud(studs, a, b, d / 2 + WG_INS[L.o.sys] + FRAME_GAP.keep);
+    const others = lines.filter(q => q !== L).map(q => q.v),
+      near = v => wgNear(v, others);
+    L.v = wgDejog(wgDejog(L.v.slice(), onStud, near, wgJog(d)).reverse(), onStud, near, wgJog(d)).reverse();
     const a0 = P(L.v[0].x, L.v[0].y),
       a1 = P(L.v[0].x, L.v[0].y),
       b1 = P(L.v[L.v.length - 1].x, L.v[L.v.length - 1].y),
@@ -441,7 +565,9 @@ export function waterGenerate(opts = {}) {
     a0.z = L.o.z;
     a1.z = WG_Z;
     const mid = L.v.slice(1, -1).map(p => {
-      const q = P(Math.round(p.x), Math.round(p.y));
+      // whole millimetres, but the runs from the ends stay on the lines of their ports: a leg out of square does not lie in the clip of its bend
+      const on = k => [a0, b0].map(e => e[k]).find(v => Math.abs(v - p[k]) < 0.5) ?? Math.round(p[k]);
+      const q = P(on('x'), on('y'));
       q.z = WG_Z;
       return q;
     });
@@ -455,7 +581,7 @@ export function waterGenerate(opts = {}) {
       pts: [a0, a1, ...mid, b1, b0],
       z: a0.z,
       slope: 0,
-      ins: L.o.sys === 'gvs' ? 9 : 4,
+      ins: WG_INS[L.o.sys],
       gen: 'water',
       turns: 'auto',
       wl: 'in', // the riser to the wall port goes inside the wall (chase / frame cavity)

@@ -1092,46 +1092,49 @@ Sources of ведомостей of the building block (registry blocks/spec/ved-
 | `perim` | 24 | — | Perimeter of a polygon, m |
 | `vedRoomRows` | 28 | э | Rooms of the project: one row per floor zone — shared by the explication and the finishes statement (finishes/ved-finishes) (finishes 1) |
 
-### src/blocks/building/walls/frame-acts.js (200 строк)
+### src/blocks/building/walls/frame-acts.js (240 строк)
 
 What to say and what to offer about a clash of a route with the frame of a wall (frame-bodies.js frameClash): the text of the remark and the actions on the sid…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `mmTxt` | 17 | — | A size in mm for a text: one decimal at most, the comma |
-| `planWay` | 24 | э | The word for a way along the axis of a wall as it is seen on the plan (plumbing 1) |
-| `wallShiftOf` | 30 | — | How far the wall must go across itself (along its normal, mm, signed) for the pipe of the clash h to get clear; null — a shift does not help |
-| `widerType` | 46 | — | The type of the wall with the least wider profile that holds the pipe of the clash h: { t, name } or null |
-| `baseAt` | 76 | — | The place of the masonry of a composite wall across it on the plan (a number along the normal), to keep it where it is |
-| `wallShiftBy` | 92 | — | Moves the wall across itself with the walls joined to it (shiftWalls, the same as a change of the thickness does) |
-| `wallTypeSet` | 120 | — | Gives the wall another type (a wider profile), its location line stays |
-| `frameActs` | 134 | э | The actions of a clash on the side of the wall: «Сдвинуть стену / облицовку на N мм», «Профиль шире: ПС 75» (plumbing 1) |
-| `frameClashText` | 163 | э | The text of a clash (plumbing 1) |
+| `mmTxt` | 18 | — | A size in mm for a text: one decimal at most, the comma |
+| `planWay` | 25 | э | The word for a way along the axis of a wall as it is seen on the plan (plumbing 1) |
+| `wallShiftOf` | 31 | — | How far the wall must go across itself (along its normal, mm, signed) for the pipe of the clash h to get clear; null — a shift does not help |
+| `widerType` | 47 | — | The type of the wall with the least wider profile that holds the pipe of the clash h: { t, name } or null |
+| `baseAt` | 77 | — | The place of the masonry of a composite wall across it on the plan (a number along the normal), to keep it where it is |
+| `wallShiftBy` | 93 | — | Moves the wall across itself with the walls joined to it (shiftWalls, the same as a change of the thickness does) |
+| `wallTypeSet` | 121 | — | Gives the wall another type (a wider profile), its location line stays |
+| `frameActs` | 135 | — | The actions of a clash on the side of the wall: «Сдвинуть стену / облицовку на N мм», «Профиль шире: ПС 75» |
+| `frameClashText` | 165 | э | The text of a clash (plumbing 1) |
+| `frameIssues` | 225 | э | The remarks about the clashes of an element (a pipe, a device, a duct…) with the frames of the walls, with the buttons of both sides: the e… (electrical 1, hvac 1, plumbing 1) |
 
-### src/blocks/building/walls/frame-bodies.js (531 строк)
+### src/blocks/building/walls/frame-bodies.js (650 строк)
 
-The bodies of the engineering routes (pipes, assemblies, risers) against the frame of a framed wall: when the program adapts the frame to the pipe itself, and…
+The bodies of the engineering routes (pipes, assemblies, risers, ducts, lines of air conditioners) and of the boxes in the wall against the frame of a framed w…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `FRAME_GAP` | 32 | в | The clearance from a pipe with its insulation / corrugation to a profile, mm (the owner: «10 мм норм, можно вообще 2–3 мм»): `keep` — what… |
-| `fbMemo` | 47 | — | Starts the memo of a new document version |
-| `wallBodies` | 107 | — | The bodies of the routes near the wall w in its frame (x along the axis from w.a, y across it, z from the bottom of the wall) |
-| `wallBodySig` | 145 | в | The part of the cache key of the 3D of the wall that follows the routes in it (XT.wall.k3): the screws of the bare sheets stand on the studs |
-| `clipK` | 150 | — | The part [s0, s1] of the parameter of A–B where the coordinate k lies in [lo, hi]; null — nowhere |
-| `at` | 160 | — | The coordinate k of the axis of the body b at the parameter s |
-| `takes` | 165 | — | The place a body (up or across) takes along the wall in a band of the frame, with the clearance g round it |
-| `liningHit` | 189 | — | The lining (wall-lining.js) whose frame the body reaches without being wholly inside it: { l, mm, s } or null |
-| `boardHit` | 206 | — | How deep the body goes from the cavity into the boards of the wall, mm (its axis is inside the wall): { mm, s, r0, r1 } (r0…r1 — the room b… |
-| `span` | 233 | — | The body of a stud along the wall: [x0, x1] |
-| `hits` | 235 | — | Do two stretches along the wall overlap (a touch does not count) |
-| `sheetJoints` | 237 | в | The joints of the sheets of all sides and layers: [the place along the wall, the place by the distance from the start of the row, counted f… |
-| `underJoint` | 245 | в | Is the stud at x (its flange to +x) under the joint q of sheetJoints |
-| `staysWhy` | 247 | — | Why a stud must stay where it is: '' — it may move |
-| `fitStuds` | 264 | в | Fits the studs of a frame to the bodies of the routes: moves the ordinary ones, adds a stud where the pitch gets over the design one, repor… |
-| `studHoles` | 430 | в | The holes the bodies along the wall make in the webs of the studs, and the bodies that may not go through them (put into `fit.clash`) |
-| `frameClash` | 496 | э | The clashes of the routes with the frames of the walls of the level that the program does not solve itself, by the element of the route (plumbing 1) |
-| `studFitText` | 526 | в | The remark about the fitted studs for the properties of the wall: «2», «2, добавлено 1»; '' — nothing was fitted |
+| `FRAME_GAP` | 36 | э | The clearance from a pipe with its insulation / corrugation to a profile, mm (the owner: «10 мм норм, можно вообще 2–3 мм»): `keep` — what… (plumbing 1) |
+| `PIPE_WORD` | 50 | в | The words for a body that names none itself: nominative, accusative («сдвиньте …»), genitive («отходит от …») |
+| `fbMemo` | 54 | — | Starts the memo of a new document version |
+| `wallBodies` | 119 | — | The bodies of the routes near the wall w in its frame (x along the axis from w.a, y across it, z from the bottom of the wall) |
+| `wallBodySig` | 171 | в | The part of the cache key of the 3D of the wall that follows the routes in it (XT.wall.k3): the screws of the bare sheets stand on the studs |
+| `clipK` | 176 | — | The part [s0, s1] of the parameter of A–B where the coordinate k lies in [lo, hi]; null — nowhere |
+| `at` | 186 | — | The coordinate k of the axis of the body b at the parameter s |
+| `takes` | 191 | — | The place a body (up or across) takes along the wall in a band of the frame, with the clearance g round it |
+| `liningHit` | 216 | — | The lining (wall-lining.js) whose frame the body reaches without being wholly inside it: { l, mm, s } or null |
+| `boardHit` | 233 | — | How deep the body goes from the cavity into the boards of the wall, mm (its axis is inside the wall): { mm, s, r0, r1 } (r0…r1 — the room b… |
+| `span` | 260 | — | The body of a stud along the wall: [x0, x1] |
+| `hits` | 262 | — | Do two stretches along the wall overlap (a touch does not count) |
+| `sheetJoints` | 264 | в | The joints of the sheets of all sides and layers: [the place along the wall, the place by the distance from the start of the row, counted f… |
+| `underJoint` | 272 | в | Is the stud at x (its flange to +x) under the joint q of sheetJoints |
+| `staysWhy` | 274 | — | Why a stud must stay where it is: '' — it may move |
+| `fitStuds` | 292 | в | Fits the studs of a frame to the bodies of the routes: moves the ordinary ones, adds a stud where the pitch gets over the design one, repor… |
+| `studHoles` | 515 | в | The holes the bodies along the wall make in the webs of the studs, and the bodies that may not go through them (put into `fit.clash`) |
+| `frameClash` | 587 | э | The clashes of the routes with the frames of the walls of the level that the program does not solve itself, by the element of the route (electrical 1, hvac 1, plumbing 1) |
+| `stayStuds` | 622 | э | The studs of a framed wall that never give way to a route (under a joint of the sheets, at the ends, at the openings, at the adjoining wall… (electrical 1, plumbing 1) |
+| `studFitRow` | 640 | в | The remark about the fitted studs for the properties of the wall |
 
 ### src/blocks/building/walls/frame-parts.js (175 строк)
 
@@ -1156,19 +1159,30 @@ Knauf frame parts from manufacturer models: the sections of the profiles ПС / 
 | `clampPut` | 160 | в | Hanger with a clamp for ПП 60×27 (the model computed by the scheme of the table): the bottom of the hook on the plane z (the web of the pro… |
 | `rodPut` | 169 | в | Rod Ø4 with an eye from the slab (the top of the eye at zTop) down to the clamp (z of the hole zLow): the model gives the eye and a 50 mm s… |
 
-### src/blocks/building/walls/frame-shift.js (156 строк)
+### src/blocks/building/walls/frame-shift.js (186 строк)
 
 The shift of the layout of a framed wall: the ordinary studs TOGETHER with the sheets go along the wall, the pipe stays (the decision of the owner of 2026-12-2…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `shiftNorm` | 22 | — | A shift within one sheet: more repeats the same layout |
-| `layoutShiftSet` | 33 | в | The field «Сдвиг раскладки стоек и листов» of the wall (XT.wall.set): any number is brought to −600…600 mm, 0 takes the property away |
-| `layoutMeasure` | 41 | — | What the search compares: the joints that are not on a stud, the narrowest strip, the widest bay, the sheets, the pieces that are cut |
-| `layoutShiftFor` | 72 | — | The least shift of the layout of the wall (from the one it has) with which every pipe of the wall passes between its studs: with the cleara… |
-| `findShift` | 81 | — | The search of layoutShiftFor |
-| `shiftPrice` | 120 | — | The price of a shift in words: the sheets and the pieces that are cut |
-| `layoutShiftAct` | 134 | э | The second way out of a clash with a stud under a joint of the sheets: the button «Сдвинуть раскладку на N мм», or the reason why there is… (plumbing 1) |
+| `shiftNorm` | 18 | — | A shift within one sheet: more repeats the same layout |
+| `layoutShiftSet` | 29 | в | The field «Сдвиг раскладки стоек и листов» of the wall (XT.wall.set): any number is brought to −600…600 mm, 0 takes the property away |
+| `layoutMeasure` | 37 | — | What the search compares: the joints that are not on a stud, the narrowest strip, the widest bay, the sheets, the pieces that are cut |
+| `shiftKey` | 61 | — | What the search depends on: the studs, the rows of the sheets, the openings of the wall and the bodies in it |
+| `endStrip` | 74 | — | The narrower of the strips at the two ends of the rows of the sheets when the layout goes by s more (gkl-sheets.js surfPieces), without bui… |
+| `stuck` | 89 | — | A clash of a stud the layout does not move: it stays the same whatever the shift is |
+| `layoutShiftFor` | 99 | — | The least shift of the layout of the wall (from the one it has) with which every pipe of the wall passes between its studs: with the cleara… |
+| `findShift` | 110 | — | The search of layoutShiftFor |
+| `shiftPrice` | 150 | — | The price of a shift in words: the sheets and the pieces that are cut |
+| `layoutShiftAct` | 164 | в | The second way out of a clash with a stud under a joint of the sheets: the button «Сдвинуть раскладку на N мм», or the reason why there is… |
+
+### src/blocks/building/walls/frame-slide.js (139 строк)
+
+The way of a thing that stands on the face of a framed wall (a block of sockets, a panel) off a stud that must stay (frame-bodies.js): how far it goes along th…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `slideSide` | 37 | э | The ways and the buttons of a clash for a thing on the face of the wall (the `side` of frameIssues, frame-acts.js) (electrical 1) |
 
 ### src/blocks/building/walls/gkl-sheets.js (131 строк)
 
@@ -1364,7 +1378,7 @@ Wall types: Knauf systems and layered walls, materials, finishes
 | `WALL_PRESETS` | 411 | э | The three buttons of the wall command (like the presets of Revit): the kind, the word of the button and the type of the base set behind it;… (shell 2, commands 1) |
 | `presetType` | 422 | э | The type behind the button `k` of the wall command; a type of the base set that the project does not have yet (an old project) is added fro… (commands 1) |
 | `presetLabel` | 435 | э | The caption of the button `k`: its word and the full thickness of its type («Наружная 400») (commands 1, shell 1) |
-| `typeOf` | 441 | э | (plumbing 3, views 3, electrical 2, hvac 2, agent 1, finishes 1, heating 1, io 1, network 1, shell 1, view2d 1, view3d 1) |
+| `typeOf` | 441 | э | (electrical 3, plumbing 3, views 3, hvac 2, agent 1, finishes 1, heating 1, io 1, network 1, shell 1, view2d 1, view3d 1) |
 | `findOrMakeType` | 442 | э | (io 2, shell 2) |
 | `customLayers` | 459 | — | Layers of a custom («Конструктор») type in the common layer format of computeType: boards → cls 'gkl' (sheet layout, screws), frames → fram… |
 | `boardWord` | 562 | — | The short word of a board for the name of a build-up: «ГКЛ», «ГКЛВ», «ГВЛ», «Аквапанель» |
@@ -1379,7 +1393,7 @@ Wall types: Knauf systems and layered walls, materials, finishes
 | `setBuildup` | 743 | э | Sets, changes or removes the build-up of a side of a wall type in place: the base and the other side stay (shell 1) |
 | `knaufToCustom` | 760 | э | A custom type from a Knauf system type (to continue editing it freely) (shell 1) |
 | `coreOf` | 780 | э | (electrical 1, plumbing 1) |
-| `isFramedType` | 785 | э | Framed (dry) construction: a Knauf system or a custom type with a frame layer (views 2, plumbing 1) |
+| `isFramedType` | 785 | э | Framed (dry) construction: a Knauf system or a custom type with a frame layer (views 2, electrical 1, plumbing 1) |
 | `isKnauf` | 787 | э | (electrical 5, plumbing 2, commands 1, finishes 1, furniture 1, network 1, view2d 1) |
 | `isRC` | 788 | э | (electrical 2, plumbing 2, view3d 1) |
 | `cavityOf` | 789 | э | (commands 1) |
@@ -1388,24 +1402,24 @@ Wall types: Knauf systems and layered walls, materials, finishes
 | `migrate.step(order 11)` | 812 | — | names by the full thickness (v59.238): the types of an old project whose name was automatic get the new name; the walls do not move |
 | `migrate.step(order 10)` | 826 | — | migration of older projects: every wall has a type and finishes of both sides |
 
-### src/blocks/building/walls/wall-xt.js (579 строк)
+### src/blocks/building/walls/wall-xt.js (578 строк)
 
 XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `XT.wall` | 58 | — |  |
-| `wallCoreSurf` | 566 | — | The 3D surface of the core layer of a wall type (core/surface.js): reinforced concrete — pores and seams of the pour, ceramic and silicate… |
-| `wallCoreCol` | 572 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
+| `wallCoreSurf` | 565 | — | The 3D surface of the core layer of a wall type (core/surface.js): reinforced concrete — pores and seams of the pour, ceramic and silicate… |
+| `wallCoreCol` | 571 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
 
-### src/blocks/building/walls/walls.js (2258 строк)
+### src/blocks/building/walls/walls.js (2260 строк)
 
 Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `rebuildW` | 79 | — |  |
-| `byId` | 92 | э | (electrical 16, plumbing 8, shell 8, views 6, furniture 5, hvac 5, view3d 5, finishes 4, mep 3, drafting 2, commands 1, heating 1, routing 1) |
+| `byId` | 92 | э | (electrical 17, plumbing 8, shell 8, views 6, furniture 5, hvac 5, view3d 5, finishes 4, mep 3, drafting 2, commands 1, heating 1, routing 1) |
 | `hosted` | 102 | э | (shell 2, heating 1, hvac 1, io 1) |
 | `JMODES` | 108 | в | wall joins (L / T / X / multi), location line, real profiles, door-opening reinforcement (timber / steel UA / double stud) |
 | `WLOC` | 121 | э | The location line of a wall — the six of Revit (Location Line), Russian names of Revit (shell 2, commands 1) |
@@ -1427,7 +1441,7 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | `xLineAt` | 431 | — | The x range of an outline `lp` (wall-local) on the line y: where the line crosses its edges; null — it does not |
 | `prismL` | 441 | э | (finishes 1, view3d 1, views 1) |
 | `wallPieces` | 490 | э | (view3d 1, views 1) |
-| `wallInfo` | 504 | э | (finishes 12, plumbing 12, electrical 4, furniture 4, samples 3, commands 2, hvac 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
+| `wallInfo` | 504 | э | (plumbing 13, finishes 12, electrical 5, furniture 4, samples 3, commands 2, hvac 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
 | `flipWall` | 542 | — | Flips a wall round its location line, as Revit does: the outer side (А) goes to the other side of the line, the line itself stays |
 | `flipWalls` | 575 | — | Flips the walls of the list (flipWall each) and puts them on their location lines (syncWalls) |
 | `flipSelWalls` | 592 | э | Flips the selected walls round their location lines (flipWalls: Revit — the arrows of a selected wall, the space bar with walls selected),… (shell 3) |
@@ -1439,24 +1453,24 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | `wallOpeningNiches` | 708 | — | embedded objects that need a niche in a wall: flush panel, concealed bodies of mixers / shower sets |
 | `nicheBands` | 865 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
 | `nicheHoles` | 878 | э | (view3d 1, views 1) |
-| `fitted` | 890 | — | What is known of a stud fitted to a pipe (frame-bodies.js fitStuds): `mv` — its designed place, `add` — it is an added one |
+| `fitted` | 890 | — | What is known of a stud fitted to a pipe (frame-bodies.js fitStuds): `mv` — its designed place, `add` — it is an added one, `by` — what it… |
 | `gklWall` | 898 | э | The frame of a framed wall, its sheet layout and its stock: the studs and the tracks (wall-local x along the axis, z from the bottom), the… (plumbing 2, shell 2, views 2) |
 | `gklLayout` | 916 | в | The frame of gklWall with the layout (the ordinary studs and the sheets together) moved along the wall; nothing is kept: the search of a sh… |
-| `frameSwAt` | 1576 | — | The part of a build-up built of another profile than the type asks for (gklWall `free` with `sw`: the frame works as a partition, the ceili… |
-| `profC` | 1582 | — |  |
-| `profU` | 1595 | — |  |
-| `bandXZ` | 1604 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
-| `gklFrame3D` | 1636 | э | The frame of a framed wall with its sheets as a 3D group: studs, tracks, brackets, reinforcement of the door openings, the sheets by the la… (shell 2, views 1) |
-| `gklFaceGroup` | 1955 | в | The sheets of a plasterboard wall on a bare face (no finishing): the outer layer as thin sheets with the texture of its kind (grey / green… |
-| `drawStudsPlan` | 2024 | э | drawBuildupPlan) — they are drawn as soon as the layers are readable, the studs only close up (view2d 1) |
-| `shapeInfo` | 2144 | — | What opInfo tells of an arched window or opening: `outline` — [[x from the centre, z from the floor], …], counter-clockwise; `area` — of th… |
-| `opInfo` | 2145 | э | (hvac 3, finishes 2, furniture 2, shell 2, heating 1, io 1, view2d 1) |
-| `wallNiches` | 2201 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
-| `userNiches` | 2205 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
-| `wallFrame` | 2225 | э | (view3d 1, views 1) |
-| `migrate.step(order 89)` | 2241 | — | the core of a composite wall is its masonry alone (ws2, v59.241): a wall of an older project whose location line was counted by the former… |
-| `migrate.step(order 90)` | 2251 | — | → syncWalls |
-| `afterAdd(order 5)` | 2253 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
+| `frameSwAt` | 1578 | — | The part of a build-up built of another profile than the type asks for (gklWall `free` with `sw`: the frame works as a partition, the ceili… |
+| `profC` | 1584 | — |  |
+| `profU` | 1597 | — |  |
+| `bandXZ` | 1606 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
+| `gklFrame3D` | 1638 | э | The frame of a framed wall with its sheets as a 3D group: studs, tracks, brackets, reinforcement of the door openings, the sheets by the la… (shell 2, views 1) |
+| `gklFaceGroup` | 1957 | в | The sheets of a plasterboard wall on a bare face (no finishing): the outer layer as thin sheets with the texture of its kind (grey / green… |
+| `drawStudsPlan` | 2026 | э | drawBuildupPlan) — they are drawn as soon as the layers are readable, the studs only close up (view2d 1) |
+| `shapeInfo` | 2146 | — | What opInfo tells of an arched window or opening: `outline` — [[x from the centre, z from the floor], …], counter-clockwise; `area` — of th… |
+| `opInfo` | 2147 | э | (hvac 3, finishes 2, furniture 2, shell 2, heating 1, io 1, view2d 1) |
+| `wallNiches` | 2203 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
+| `userNiches` | 2207 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
+| `wallFrame` | 2227 | э | (view3d 1, views 1) |
+| `migrate.step(order 89)` | 2243 | — | the core of a composite wall is its masonry alone (ws2, v59.241): a wall of an older project whose location line was counted by the former… |
+| `migrate.step(order 90)` | 2253 | — | → syncWalls |
+| `afterAdd(order 5)` | 2255 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
 
 ### src/blocks/building/walls/zone-tools.js (300 строк)
 

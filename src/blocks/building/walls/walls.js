@@ -886,8 +886,8 @@ export function nicheHoles(w, nich, y0, y1) {
 }
 /** Flange of a stud, mm: two studs nearer than that overlap. */
 const STUD_FL = 50;
-/** What is known of a stud fitted to a pipe (frame-bodies.js fitStuds): `mv` — its designed place, `add` — it is an added one. */
-const fitted = c => (c.mv != null ? { mv: c.mv } : c.add ? { add: true } : {});
+/** What is known of a stud fitted to a pipe (frame-bodies.js fitStuds): `mv` — its designed place, `add` — it is an added one, `by` — what it gives way to (the words). */
+const fitted = c => (c.mv != null ? { mv: c.mv, by: c.by } : c.add ? { add: true, by: c.by } : {});
 /**
  * The frame of a framed wall, its sheet layout and its stock: the studs and the tracks (wall-local x along the axis, z from the bottom), the
  * boards of the sides, the brackets, the reinforcement of the openings, the bars. The studs are fitted to the pipes in the wall
@@ -1244,13 +1244,15 @@ export function gklLayout(w, shift) {
         rf: c => rfOf(c.o.d, t),
         trims: BU ? BUILDUP_PASS_MORE : 0
       });
+    // a duct or a flush panel wider than the bay: a framed opening, the ordinary studs are cut there as at the passes of a build-up
+    if (fit) pops.push(...fit.wide);
     for (const c of xs) {
       const o = fops.find(o => c.x > o.x0 + 20 && c.x < o.x1 - 20);
       const rf = c.k === 'door' ? rfOf(c.o.d, t) : null;
       // a pass of a route (a duct, a pipe) in the way of the stud: the stud is cut, trimmers close the frame (below)
       const xa = Math.min(c.x, c.x + 50 * c.dir),
         xb = Math.max(c.x, c.x + 50 * c.dir);
-      const hit = o ? [] : pops.filter(q => xa < q.x1 && xb > q.x0);
+      const hit = o ? [] : pops.filter(q => xa < q.x1 && xb > q.x0 && (!q.wide || c.k === 'reg'));
       if (hit.length) {
         for (const q of hit) q.cut = true;
         for (const g of rectSub(
@@ -1664,7 +1666,7 @@ export function gklFrame3D(w, exp = 0, cuts) {
       }
       const stTag =
         (st.kind === 'join' ? `Стойки примыкания ${studName}` : `Стойки ${studName}`) +
-        (st.mv != null ? ' — подвинуты под трубу' : st.add ? ' — добавлены у трубы' : '');
+        (st.mv != null ? ` — подвинуты под ${st.by.acc}` : st.add ? ` — добавлены у ${st.by.gen}` : '');
       mb.tag(stTag);
       // the holes of the pipes that go along the wall through the webs (frame-bodies.js)
       const ph = G.pholes.filter(h => h.x === st.x && h.z > st.z0 && h.z < st.z1 && h.y > y0 && h.y < y1);

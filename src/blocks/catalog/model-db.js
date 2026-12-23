@@ -45014,6 +45014,60 @@ export const LIBMODELS = [
     n: 4880
   },
   {
+    id: 'tece-708614',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '708614',
+    name: 'Уголок с настенным креплением удлинённый 16 × Rp ½″, 82 мм, кремнистая бронза',
+    def: false,
+    file: 'tece-708614.kmb',
+    bbox: [-25, 0, -40, 25, 82, 25],
+    tris: 5448,
+    parts: ['body'],
+    meta: {
+      fit: 'walle2',
+      thr: '1/2',
+      c: [0, 15, 0],
+      d: [16],
+      len: 82,
+      thrd: 42,
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 25
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 15, -40],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [0, 82, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба Rp ½″'
+      }
+    ],
+    pk: 'plumbing-fit',
+    o: 0,
+    n: 49680
+  },
+  {
     id: 'tece-712540',
     section: 'plumbing',
     type: 'mfcomb',
@@ -47945,8 +47999,8 @@ export const LIBMODELS = [
         n: 'труба Ø16, вертикальный выход'
       }
     ],
-    pk: 'plumbing-drsif-2',
-    o: 490708,
+    pk: 'plumbing-fit',
+    o: 49680,
     n: 23880
   },
   {
@@ -47970,7 +48024,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'plumbing-fit',
-    o: 0,
+    o: 73560,
     n: 15612
   },
   {
@@ -47994,7 +48048,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'plumbing-fit',
-    o: 15612,
+    o: 89172,
     n: 9116
   },
   {
@@ -48017,7 +48071,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'plumbing-fit',
-    o: 24728,
+    o: 98288,
     n: 6568
   },
   {
@@ -48048,7 +48102,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'plumbing-fit',
-    o: 31296,
+    o: 104856,
     n: 8004
   },
   {
@@ -48085,7 +48139,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'plumbing-fit',
-    o: 39300,
+    o: 112860,
     n: 54004
   },
   {
@@ -48180,7 +48234,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit',
-    o: 93304,
+    o: 166864,
     n: 162080
   },
   {
@@ -48276,8 +48330,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit',
-    o: 255384,
+    pk: 'plumbing-fit-2',
+    o: 0,
     n: 204104
   },
   {
@@ -48310,8 +48364,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'plumbing-fit',
-    o: 459488,
+    pk: 'plumbing-fit-2',
+    o: 204104,
     n: 44836
   },
   {
@@ -48408,7 +48462,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-2',
-    o: 0,
+    o: 248940,
     n: 217212
   },
   {
@@ -48582,7 +48636,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-2',
-    o: 217212,
+    o: 466152,
     n: 8076
   },
   {
@@ -48618,7 +48672,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-2',
-    o: 225288,
+    o: 474228,
     n: 8084
   },
   {
@@ -48654,7 +48708,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-2',
-    o: 233372,
+    o: 482312,
     n: 8112
   },
   {
@@ -48725,8 +48779,8 @@ export const LIBMODELS = [
         n: 'труба Ø16, проход'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 241484,
+    pk: 'plumbing-fit-3',
+    o: 0,
     n: 51940
   },
   {
@@ -48797,8 +48851,8 @@ export const LIBMODELS = [
         n: 'труба Ø20, проход'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 293424,
+    pk: 'plumbing-fit-3',
+    o: 51940,
     n: 49420
   },
   {
@@ -48869,8 +48923,8 @@ export const LIBMODELS = [
         n: 'труба Ø25, проход'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 342844,
+    pk: 'plumbing-fit-3',
+    o: 101360,
     n: 46896
   },
   {
@@ -48941,8 +48995,8 @@ export const LIBMODELS = [
         n: 'труба Ø16, проход'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 389740,
+    pk: 'plumbing-fit-3',
+    o: 148256,
     n: 52632
   },
   {
@@ -49013,8 +49067,8 @@ export const LIBMODELS = [
         n: 'труба Ø16, проход'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 442372,
+    pk: 'plumbing-fit-3',
+    o: 200888,
     n: 51556
   },
   {
@@ -49086,7 +49140,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-3',
-    o: 0,
+    o: 252444,
     n: 50188
   },
   {
@@ -49158,7 +49212,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-3',
-    o: 50188,
+    o: 302632,
     n: 50620
   },
   {
@@ -49230,7 +49284,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-3',
-    o: 100808,
+    o: 353252,
     n: 46512
   },
   {
@@ -49302,7 +49356,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-3',
-    o: 147320,
+    o: 399764,
     n: 45576
   },
   {
@@ -49374,7 +49428,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-3',
-    o: 192896,
+    o: 445340,
     n: 49280
   },
   {
@@ -49445,8 +49499,8 @@ export const LIBMODELS = [
         n: 'труба Ø20, проход'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 242176,
+    pk: 'plumbing-fit-4',
+    o: 0,
     n: 49700
   },
   {
@@ -49517,8 +49571,8 @@ export const LIBMODELS = [
         n: 'труба Ø20, проход'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 291876,
+    pk: 'plumbing-fit-4',
+    o: 49700,
     n: 47868
   },
   {
@@ -49589,8 +49643,8 @@ export const LIBMODELS = [
         n: 'труба Ø20, проход'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 339744,
+    pk: 'plumbing-fit-4',
+    o: 97568,
     n: 48416
   },
   {
@@ -49642,8 +49696,8 @@ export const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 388160,
+    pk: 'plumbing-fit-4',
+    o: 145984,
     n: 47708
   },
   {
@@ -49695,8 +49749,8 @@ export const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 435868,
+    pk: 'plumbing-fit-4',
+    o: 193692,
     n: 46412
   },
   {
@@ -49748,8 +49802,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 482280,
+    pk: 'plumbing-fit-4',
+    o: 240104,
     n: 35372
   },
   {
@@ -49802,7 +49856,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-4',
-    o: 0,
+    o: 275476,
     n: 34076
   },
   {
@@ -49898,8 +49952,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 34076,
+    pk: 'plumbing-fit-5',
+    o: 0,
     n: 222812
   },
   {
@@ -49951,8 +50005,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 256888,
+    pk: 'plumbing-fit-5',
+    o: 222812,
     n: 39920
   },
   {
@@ -50004,8 +50058,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 296808,
+    pk: 'plumbing-fit-5',
+    o: 262732,
     n: 38620
   },
   {
@@ -50061,8 +50115,8 @@ export const LIBMODELS = [
         n: 'труба Ø16'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 335428,
+    pk: 'plumbing-fit-5',
+    o: 301352,
     n: 38160
   },
   {
@@ -50118,8 +50172,8 @@ export const LIBMODELS = [
         n: 'труба Ø20'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 373588,
+    pk: 'plumbing-fit-5',
+    o: 339512,
     n: 35568
   },
   {
@@ -50175,8 +50229,8 @@ export const LIBMODELS = [
         n: 'труба Ø25'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 409156,
+    pk: 'plumbing-fit-5',
+    o: 375080,
     n: 32968
   },
   {
@@ -50232,8 +50286,8 @@ export const LIBMODELS = [
         n: 'труба Ø16'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 442124,
+    pk: 'plumbing-fit-5',
+    o: 408048,
     n: 35600
   },
   {
@@ -50289,8 +50343,8 @@ export const LIBMODELS = [
         n: 'труба Ø16'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 477724,
+    pk: 'plumbing-fit-5',
+    o: 443648,
     n: 34296
   },
   {
@@ -50347,7 +50401,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-5',
-    o: 0,
+    o: 477944,
     n: 33000
   },
   {
@@ -50403,8 +50457,8 @@ export const LIBMODELS = [
         n: 'труба Ø16'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 33000,
+    pk: 'plumbing-fit-6',
+    o: 0,
     n: 54652
   },
   {
@@ -50460,8 +50514,8 @@ export const LIBMODELS = [
         n: 'труба Ø20'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 87652,
+    pk: 'plumbing-fit-6',
+    o: 54652,
     n: 53656
   },
   {
@@ -50517,8 +50571,8 @@ export const LIBMODELS = [
         n: 'труба Ø25'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 141308,
+    pk: 'plumbing-fit-6',
+    o: 108308,
     n: 50304
   },
   {
@@ -50570,8 +50624,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 191612,
+    pk: 'plumbing-fit-6',
+    o: 158612,
     n: 54984
   },
   {
@@ -50623,8 +50677,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 246596,
+    pk: 'plumbing-fit-6',
+    o: 213596,
     n: 53948
   },
   {
@@ -50676,8 +50730,8 @@ export const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 300544,
+    pk: 'plumbing-fit-6',
+    o: 267544,
     n: 36176
   },
   {
@@ -50729,8 +50783,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 336720,
+    pk: 'plumbing-fit-6',
+    o: 303720,
     n: 37352
   },
   {
@@ -50782,8 +50836,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 374072,
+    pk: 'plumbing-fit-6',
+    o: 341072,
     n: 60656
   },
   {
@@ -50835,8 +50889,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-5',
-    o: 434728,
+    pk: 'plumbing-fit-6',
+    o: 401728,
     n: 60152
   },
   {
@@ -50889,8 +50943,116 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-fit-6',
-    o: 0,
+    o: 461880,
     n: 52668
+  },
+  {
+    id: 'tece-768502',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '768502',
+    name: 'Уголок с настенным креплением удлинённый 16 × Rp ½″, 82 мм, латунь',
+    def: false,
+    file: 'tece-768502.kmb',
+    bbox: [-25, 0, -40, 25, 82, 25],
+    tris: 5448,
+    parts: ['body'],
+    meta: {
+      fit: 'walle2',
+      thr: '1/2',
+      c: [0, 15, 0],
+      d: [16],
+      len: 82,
+      thrd: 42,
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 25
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 15, -40],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [0, 82, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба Rp ½″'
+      }
+    ],
+    pk: 'plumbing-fit-7',
+    o: 0,
+    n: 49660
+  },
+  {
+    id: 'tece-768503',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '768503',
+    name: 'Уголок с настенным креплением 16 × Rp ½″, длина 54 мм, латунь',
+    def: false,
+    file: 'tece-768503.kmb',
+    bbox: [-25.7, 0, -41, 25.7, 54, 25.7],
+    tris: 3664,
+    parts: ['body'],
+    meta: {
+      fit: 'walle2',
+      thr: '1/2',
+      c: [0, 15, 0],
+      d: [16],
+      len: 54,
+      thrd: 14,
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 25
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 15, -41],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [0, 54, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба Rp ½″'
+      }
+    ],
+    pk: 'plumbing-fit-7',
+    o: 49660,
+    n: 33604
   },
   {
     id: 'tece-768516',
@@ -50941,8 +51103,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-6',
-    o: 52668,
+    pk: 'plumbing-fit-7',
+    o: 83264,
     n: 60000
   },
   {
@@ -50994,8 +51156,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-6',
-    o: 112668,
+    pk: 'plumbing-fit-7',
+    o: 143264,
     n: 58912
   },
   {
@@ -51047,8 +51209,8 @@ export const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-6',
-    o: 171580,
+    pk: 'plumbing-fit-7',
+    o: 202176,
     n: 60224
   },
   {
@@ -51100,8 +51262,8 @@ export const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-6',
-    o: 231804,
+    pk: 'plumbing-fit-7',
+    o: 262400,
     n: 58868
   },
   {
@@ -51419,8 +51581,8 @@ export const LIBMODELS = [
       src: '77910010 Фиксатор поворота трубы_ 16мм'
     },
     ports: [],
-    pk: 'plumbing-fit-6',
-    o: 290672,
+    pk: 'plumbing-fit-7',
+    o: 321268,
     n: 14736
   },
   {
@@ -51454,8 +51616,8 @@ export const LIBMODELS = [
       src: '77910011 Фиксатор поворота трубы_ 20мм'
     },
     ports: [],
-    pk: 'plumbing-fit-6',
-    o: 305408,
+    pk: 'plumbing-fit-7',
+    o: 336004,
     n: 14736
   },
   {
@@ -53644,32 +53806,36 @@ export const LIBPACKS = {
     h: '6f1950df92a709b9'
   },
   'plumbing-drsif-2': {
-    n: 514588,
-    h: '9f3b727582ea5a3e'
+    n: 490708,
+    h: 'fe3e21d90bde7336'
   },
   'plumbing-fit': {
-    n: 504324,
-    h: '0aedc3520a1cb7a6'
+    n: 328944,
+    h: '1fa411aec723c9f4'
   },
   'plumbing-fit-2': {
-    n: 493928,
-    h: '2e38cc14eb3abf7b'
+    n: 490424,
+    h: 'd61525d4503f013e'
   },
   'plumbing-fit-3': {
-    n: 517652,
-    h: '69c318e9146c69b8'
+    n: 494620,
+    h: 'f1a7516061a6084b'
   },
   'plumbing-fit-4': {
-    n: 512020,
-    h: '0b545fa060fa46b1'
+    n: 309552,
+    h: '04532ab85f67e7b4'
   },
   'plumbing-fit-5': {
-    n: 494880,
-    h: '1e3740633e7464de'
+    n: 510944,
+    h: 'f418cf038f7583ab'
   },
   'plumbing-fit-6': {
-    n: 320144,
-    h: '5bf22ad274d152fa'
+    n: 514548,
+    h: 'b5d2cc70074e31e3'
+  },
+  'plumbing-fit-7': {
+    n: 350740,
+    h: 'e1b25e89efcce3be'
   },
   'plumbing-hyg': {
     n: 260448,

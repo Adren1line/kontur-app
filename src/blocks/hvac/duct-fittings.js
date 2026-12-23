@@ -505,19 +505,18 @@ function planarFace(mb, col, pts, n) {
   if (P.length === 3 && Math.abs(cr(P[0], P[1], P[2])) > 1e-6) mb.tri3(col, P[0], P[1], P[2]);
 }
 /**
- * A rectangular duct body along a 3D polyline with mitred corners: the section (width across the run, height up
- * on a level run) is carried along the path, so at a level turn the width turns with it and at a turn up or down the
- * duct turns over its narrow side; each corner of the section runs straight to the bisector plane of the turn —
- * nothing sticks out past the elbow.
+ * The runs of a rectangular duct along a 3D polyline with the directions of its section, carried along the path.
+ * @param {number[][]} q the points of the axis
+ * @returns {{a:number[],b:number[],d:number[],s:number[],u:number[]}[]} a, b — the ends, d — the direction, s — along the width, u — along the height
  */
-export function rectDuctBody(mb, q, W, H, col) {
+export function rectDuctRuns(q) {
   const segs = [];
   for (let i = 1; i < q.length; i++) {
     const d = dv3.sub(q[i], q[i - 1]),
       L = Math.hypot(d[0], d[1], d[2]);
     if (L > 0.5) segs.push({ a: q[i - 1], b: q[i], d: dv3.mul(d, 1 / L) });
   }
-  if (!segs.length) return;
+  if (!segs.length) return segs;
   // the first frame: on a level run width horizontal and height up; a vertical first leg takes the next level run's
   let s0, u0;
   const lvl = segs.find(s => Math.abs(s.d[2]) < 0.7);
@@ -530,11 +529,25 @@ export function rectDuctBody(mb, q, W, H, col) {
     s0 = dv3.nrm([-h[1], h[0], 0]);
     u0 = dv3.nrm(dv3.cross(segs[0].d, s0));
   }
-  const fr = [{ s: s0, u: u0 }];
+  segs[0].s = s0;
+  segs[0].u = u0;
   for (let i = 1; i < segs.length; i++) {
-    const p = fr[i - 1];
-    fr.push({ s: dv3.nrm(rotAB(p.s, segs[i - 1].d, segs[i].d)), u: dv3.nrm(rotAB(p.u, segs[i - 1].d, segs[i].d)) });
+    const p = segs[i - 1];
+    segs[i].s = dv3.nrm(rotAB(p.s, p.d, segs[i].d));
+    segs[i].u = dv3.nrm(rotAB(p.u, p.d, segs[i].d));
   }
+  return segs;
+}
+/**
+ * A rectangular duct body along a 3D polyline with mitred corners: the section (width across the run, height up
+ * on a level run) is carried along the path, so at a level turn the width turns with it and at a turn up or down the
+ * duct turns over its narrow side; each corner of the section runs straight to the bisector plane of the turn —
+ * nothing sticks out past the elbow.
+ */
+export function rectDuctBody(mb, q, W, H, col) {
+  const segs = rectDuctRuns(q),
+    fr = segs;
+  if (!segs.length) return;
   const offs = [
     [-1, -1],
     [1, -1],

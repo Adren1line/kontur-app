@@ -42,6 +42,8 @@ XT.dim = {
     const g = dimGeom(e);
     return g.segs.concat(g.ticks).map(([a, b]) => ({ t: 's', a, b }));
   },
+  /** The measured points: what stands on one of them is placed by the dimension. */
+  dimPts: e => [e.a, e.b],
   // the measured points and the dimension line itself (its two ends and the middle): a new dimension snaps to the
   // line of another one, so chains and parallel rows line up
   keys: e => {

@@ -49,7 +49,7 @@ import { DEVK, METHODS, devF } from '../routing/index.js';
 import { log } from '../uikit/index.js';
 import { hexA, pathPoly, w2s } from '../view2d/index.js';
 import { lazyPart, meshGroup } from '../view3d/index.js';
-import { boxChase3D, boxConduitEnd, boxLayout } from './backboxes.js';
+import { boxBareEnd, boxChase3D, boxConduitEnd, boxEndKey, boxEndsLen, boxLayout } from './backboxes.js';
 import { wireHopPass, wireHopSpec, wireStackPass } from './cable-hops.js';
 import { WKN, cableOD, gofraFor, wireColor, wireKind } from './cables.js';
 import {
@@ -73,6 +73,7 @@ import {
   conduitRibs,
   dowelClamp,
   drawJunctionBox,
+  splitPath,
   trimEnd
 } from './wire-parts.js';
 import { wireClass, wireGroupIssues } from './wiring.js';
@@ -1446,7 +1447,8 @@ export function wireRouteKey(e) {
     Math.round(R.len || 0),
     a.map(Math.round).join(','),
     b.map(Math.round).join(','),
-    R.drops.length
+    R.drops.length,
+    boxEndKey(e)
   ].join('|');
 }
 /** Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not). */
@@ -1670,7 +1672,22 @@ export function wireEng3D(e) {
   mb.tag(`Гофра ПВХ Ø${R.gof}`);
   // the conduit takes the wire's colour (purpose and load), as on the plan
   const gcol = wireColor(e) || GOF_COL;
-  const pieces = paths.flatMap(L => conduit(mb, L, R.gof, gcol));
+  // the conduit stops before a box it does not fit into: the cable goes in alone
+  const cut = paths.slice(),
+    bare = [];
+  for (const st of [true, false]) {
+    const len = boxBareEnd(e, st);
+    if (!len) continue;
+    const k = st ? 0 : cut.length - 1;
+    const [a, rest] = splitPath(st ? cut[k] : cut[k].slice().reverse(), len);
+    bare.push(a);
+    cut[k] = st ? rest : rest.reverse();
+  }
+  const pieces = cut.flatMap(L => conduit(mb, L, R.gof, gcol));
+  if (bare.length) {
+    mb.tag(`Кабель без гофры Ø${fmtNum(R.od, 1)}`);
+    for (const L of bare) mb.sweep(L, R.od / 2, gcol, 12);
+  }
   drawConduitClips(mb, e, R);
   for (const d of R.drops) {
     if (d.ch && d.ch.mode !== 'cavity' && d.f) {
@@ -1718,7 +1735,8 @@ function elecRouteSpec(put) {
     const R = wireRoute(e);
     if (!R.pts3.length) continue;
     // the cable itself is counted once, in the table «Электрика» (by this route, with the drops and the reserve)
-    const gl = (R.len - R.nogofra) / 1000;
+    const Q = boxEndsLen(e),
+      gl = (R.len - R.nogofra + Q.loop - Q.bare) / 1000;
     if (gl > 0)
       put(S_, 'gf' + R.gof, { name: `Труба гофрированная ПВХ Ø${R.gof} с протяжкой`, u: 'м' }, r => {
         r.q = Math.round((r.q + gl * 1.05) * 10) / 10;

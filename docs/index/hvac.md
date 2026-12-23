@@ -2,34 +2,37 @@
 
 Паспорт блока: `src/blocks/hvac/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/hvac/ac-lines.js (701 строк)
+### src/blocks/hvac/ac-lines.js (723 строк)
 
 Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liquid / gas) in insulation, optionally with the inter-unit cable, any vertex can…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `acPorts` | 46 | э | Ports of a unit: where the line set and the drain leave it, and the outdoor valves (samples 3) |
-| `aclAC` | 68 | — |  |
-| `capOf` | 69 | — |  |
-| `drainOf` | 75 | — |  |
-| `aclD` | 76 | в |  |
-| `aclZ` | 79 | в | Elevations of the vertices (axis) |
-| `aclLen` | 88 | в |  |
-| `aclRuns` | 95 | — | Runs of the line: horizontal length, drop (positive = goes down), slope |
-| `aclMinSlope` | 105 | в |  |
-| `wallsCrossed` | 109 | — |  |
-| `bends` | 115 | — |  |
-| `aclChecks` | 130 | — |  |
-| `acSplitLines` | 227 | в | Converts the built-in route of a unit into two separate lines (freon at the route height, drain with slope) |
-| `offPts` | 268 | — |  |
-| `arrowAt` | 276 | — |  |
-| `aclDraw` | 290 | — |  |
-| `aclBuild` | 363 | — |  |
-| `XT.acl` | 417 | — |  |
-| `nearAC` | 569 | — |  |
-| `mkAcl` | 582 | — |  |
-| `defineTools: acfreon` | 689 | — | Трасса фреона |
-| `defineTools: acdrain` | 695 | — | Дренаж конденсата |
+| `ACL_IMIN` | 42 | в | recommended / minimal slope of the condensate drain (manufacturers: ≥ 1 %, better 2–3 %) |
+| `ACL_IREC` | 43 | в |  |
+| `acPorts` | 47 | э | Ports of a unit: where the line set and the drain leave it, and the outdoor valves (samples 3) |
+| `aclAC` | 69 | — |  |
+| `capOf` | 70 | — |  |
+| `drainOf` | 76 | в |  |
+| `aclD` | 77 | в |  |
+| `aclZ` | 80 | в | Elevations of the vertices (axis) |
+| `aclLen` | 89 | в |  |
+| `aclRuns` | 96 | — | Runs of the line: horizontal length, drop (positive = goes down), slope |
+| `aclMinSlope` | 106 | в |  |
+| `wallsCrossed` | 110 | — |  |
+| `bends` | 116 | — |  |
+| `aclChecks` | 131 | — |  |
+| `acSplitLines` | 228 | в | Converts the built-in route of a unit into two separate lines (freon at the route height, drain with slope) |
+| `offPts` | 269 | — |  |
+| `arrowAt` | 277 | — |  |
+| `aclDraw` | 291 | — |  |
+| `aclPair` | 370 | в | The two tubes of a freon line side by side: across the line on its level runs; on an upright piece they stay as on the level run next to it… |
+| `aclBuild` | 401 | — |  |
+| `XT.acl` | 437 | — |  |
+| `nearAC` | 591 | — |  |
+| `mkAcl` | 604 | — |  |
+| `defineTools: acfreon` | 711 | — | Трасса фреона |
+| `defineTools: acdrain` | 717 | — | Дренаж конденсата |
 
 ### src/blocks/hvac/air-calc.js (1289 строк)
 
@@ -78,45 +81,46 @@ Design calculations for ventilation and air conditioning (simplified engineering
 | `avSeparate` | 1248 | э | Resolves duct-to-duct clashes by height: of two crossing ducts the smaller one moves up or down until the gap is 50 mm, staying between the… (agent 1) |
 | `migrate.step(order 50)` | 1283 | — | v59.4: the standard colours of the air systems changed; a system that had a standard colour follows |
 
-### src/blocks/hvac/air-conditioners.js (1331 строк)
+### src/blocks/hvac/air-conditioners.js (1345 строк)
 
 Air conditioners: split, ducted, cassette; routes, grilles, checks
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ACK` | 31 | в | кондиционеры: настенный сплит, канальный (с камерой статического давления, щелевыми решётками, возвратом с фильтром, помпой), кассетный; на… |
-| `ACD` | 37 | в |  |
-| `acSplitRec` | 46 | — | The model of the split indoor unit (the database record) or null |
-| `acCasRec` | 48 | — | The model of the one-way cassette of the unit (record by the length of the casing) or null |
-| `acModelReady` | 51 | — | Whether the geometry of the model of the unit (split, one-way cassette) is loaded: part of the 3D cache key |
-| `ACP` | 55 | в |  |
-| `acModel` | 195 | — |  |
-| `acCap` | 196 | в |  |
-| `acMachine` | 202 | в | Characteristic of a ducted unit: { q, pa, qmax, curve, setQ } — flow and external static pressure of the model (at least 20 Pa: a unit with… |
-| `acDim` | 207 | э | (views 1) |
-| `acYRange` | 214 | в | Range of the unit along its depth [y0, y1] in the local frame: a four-way cassette is centred on its square, the others stand on y = 0. |
-| `acCams` | 230 | — | The unit was set up with chambers (their count, Ø or depth is in the project): it keeps them; a new unit has none |
-| `acSup` | 232 | — | The spigot of a side: the flange of the unit as the model has it (rect) unless chambers were chosen or set up |
-| `acRet` | 233 | — |  |
-| `acSysOf` | 235 | — | The system of a side of the unit: its own, else the project's system of that kind (made when the project has none) |
-| `acCH` | 250 | — | Depth of the chamber of a side |
-| `acFlange` | 252 | — | Size of the rectangular flange of a side, mm [W, H]: set in the project, else the model's catalogue figure, else by the body |
-| `acSpigotsL` | 260 | в |  |
-| `acSpigots` | 301 | э | (shell 1) |
-| `acLabel` | 317 | — | `short` is the drawing form: the mark and the figures; the catalogue model stays in the properties |
-| `acZ` | 329 | э | (views 1) |
-| `acRoute` | 337 | — | route: indoor exit → user points → outdoor unit, all at the route height |
-| `acLen` | 349 | — |  |
-| `acOutF` | 355 | в |  |
-| `acHasLine` | 366 | — | Separate freon / drain lines drawn for this unit (blocks/hvac/ac-lines) replace the built-in line set |
-| `acChambers` | 368 | — | Supply and return chambers with spigots or flanges, a flow arrow on the body |
-| `acBuild` | 426 | — |  |
-| `acChecks` | 610 | в |  |
-| `XT.ac` | 657 | — |  |
-| `acPoly` | 1229 | — |  |
-| `acName` | 1239 | — |  |
-| `mkAC` | 1245 | — |  |
-| `defineTools: ac` | 1325 | — | Кондиционер |
+| `ACK` | 32 | в | кондиционеры: настенный сплит, канальный (с камерой статического давления, щелевыми решётками, возвратом с фильтром, помпой), кассетный; на… |
+| `ACD` | 38 | в |  |
+| `acSplitRec` | 47 | — | The model of the split indoor unit (the database record) or null |
+| `acCasRec` | 49 | — | The model of the one-way cassette of the unit (record by the length of the casing) or null |
+| `acModelReady` | 52 | — | Whether the geometry of the model of the unit (split, one-way cassette) is loaded: part of the 3D cache key |
+| `ACP` | 56 | в |  |
+| `acModel` | 196 | — |  |
+| `acCap` | 197 | в |  |
+| `acMachine` | 203 | в | Characteristic of a ducted unit: { q, pa, qmax, curve, setQ } — flow and external static pressure of the model (at least 20 Pa: a unit with… |
+| `acDim` | 208 | э | (views 1) |
+| `acYRange` | 215 | в | Range of the unit along its depth [y0, y1] in the local frame: a four-way cassette is centred on its square, the others stand on y = 0. |
+| `acCams` | 231 | — | The unit was set up with chambers (their count, Ø or depth is in the project): it keeps them; a new unit has none |
+| `acSup` | 233 | — | The spigot of a side: the flange of the unit as the model has it (rect) unless chambers were chosen or set up |
+| `acRet` | 234 | — |  |
+| `acSysOf` | 236 | — | The system of a side of the unit: its own, else the project's system of that kind (made when the project has none) |
+| `acCH` | 251 | — | Depth of the chamber of a side |
+| `acFlange` | 253 | — | Size of the rectangular flange of a side, mm [W, H]: set in the project, else the model's catalogue figure, else by the body |
+| `acSpigotsL` | 261 | в |  |
+| `acSpigots` | 302 | э | (shell 1) |
+| `acLabel` | 318 | — | `short` is the drawing form: the mark and the figures; the catalogue model stays in the properties |
+| `acZ` | 330 | э | (views 1) |
+| `acRoute` | 338 | — | route: indoor exit → user points → outdoor unit, all at the route height |
+| `acLen` | 350 | — |  |
+| `acOutF` | 356 | в |  |
+| `acHasLine` | 367 | — | Separate freon / drain lines drawn for this unit (blocks/hvac/ac-lines) replace the built-in line set |
+| `acChambers` | 369 | — | Supply and return chambers with spigots or flanges, a flow arrow on the body |
+| `acLineSet` | 432 | в | The line set a unit draws itself (no separate lines, ac-lines.js): the axis moved across and up |
+| `acBuild` | 449 | — |  |
+| `acChecks` | 622 | в |  |
+| `XT.ac` | 669 | — |  |
+| `acPoly` | 1243 | — |  |
+| `acName` | 1253 | — |  |
+| `mkAC` | 1259 | — |  |
+| `defineTools: ac` | 1339 | — | Кондиционер |
 
 ### src/blocks/hvac/air-flow.js (249 строк)
 
@@ -307,16 +311,17 @@ Ventilation equipment and its connection (type 'hvu'): - ahu — heat-recovery a
 | `defineTools: flexconn` | 2763 | — | Гибкая подводка вручную |
 | `defineTools: ventlabel` | 2773 | — | Подписать системы |
 
-### src/blocks/hvac/checks-hvac.js (78 строк)
+### src/blocks/hvac/checks-hvac.js (89 строк)
 
 Checks of the hvac block (docs/validation.js runs them): clashes of the ducts with the structure, air exchange and the climate design (avIssues), air condition…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `checkRule('hvac-clash')` | 17 | — | порядок 78, есть stage |
-| `checkRule('air-exchange')` | 19 | — | climate design: air exchange, loads, network, noise |
-| `checkRule('air-conditioners')` | 25 | — | порядок 94 |
-| `checkRule('hvu-ducts')` | 32 | — | порядок 96 |
+| `checkRule('hvac-clash')` | 18 | — | порядок 78, есть stage |
+| `checkRule('hvac-frame')` | 20 | — | The ducts and the lines of the air conditioners on the studs of the framed walls (hvac-frame.js) |
+| `checkRule('air-exchange')` | 30 | — | climate design: air exchange, loads, network, noise |
+| `checkRule('air-conditioners')` | 36 | — | порядок 94 |
+| `checkRule('hvu-ducts')` | 43 | — | порядок 96 |
 
 ### src/blocks/hvac/clim-detail.js (262 строк)
 
@@ -434,7 +439,7 @@ Distribution box (распределительный короб): a rectangular 
 | `nvClampThread` | 350 | — | Хомут STALMAX LC-A круглого (паспорт 2025): резьба гайки M8 для Ø100…400, M10 для Ø450…1000; больше — нет в источнике |
 | `nvHangRows` | 359 | в | Состав подвеса одного воздуховода: [{ k, name, u, q }] на `n` подвесов |
 
-### src/blocks/hvac/duct-fittings.js (751 строк)
+### src/blocks/hvac/duct-fittings.js (764 строк)
 
 Real duct fittings: every material has its catalogue of elbows, and a turn of a duct is made only of them (like the sewer pipes): the duct command snaps the ne…
 
@@ -458,9 +463,10 @@ Real duct fittings: every material has its catalogue of elbows, and a turn of a 
 | `ductTransition3` | 364 | в | A transition between two sections (round or rectangular) along the straight a→b: a loft whose rings are cut at the same angles (the corners… |
 | `ductBody3` | 423 | э | The body of a duct along a 3D polyline: rectangular — mitred corners (`rectDuctBody`); round (`W` = 0 and the outer radius `rr`, the wall `… (view3d 1) |
 | `planarFace` | 465 | — | A planar polygon (points in order, `n` the outward normal) as triangles by ear clipping: repeated points and collinear vertices are dropped… |
-| `rectDuctBody` | 513 | в | A rectangular duct body along a 3D polyline with mitred corners: the section (width across the run, height up on a level run) is carried al… |
-| `ductDetails3` | 606 | э | Details of a rigid duct: the joints between the straight bars (nipple rings, flanges, PVC sleeves) and the ends of the elbows (the fitting'… (view3d 1) |
-| `roundJoints3` | 665 | — | A rolled joint of a spiral-wound round duct, as it is seen outside: the ends of the two pipes with a 3 mm dark slit over the stop bead of t… |
+| `rectDuctRuns` | 512 | в | The runs of a rectangular duct along a 3D polyline with the directions of its section, carried along the path |
+| `rectDuctBody` | 547 | в | A rectangular duct body along a 3D polyline with mitred corners: the section (width across the run, height up on a level run) is carried al… |
+| `ductDetails3` | 619 | э | Details of a rigid duct: the joints between the straight bars (nipple rings, flanges, PVC sleeves) and the ends of the elbows (the fitting'… (view3d 1) |
+| `roundJoints3` | 678 | — | A rolled joint of a spiral-wound round duct, as it is seen outside: the ends of the two pipes with a 3 mm dark slit over the stop bead of t… |
 
 ### src/blocks/hvac/duct-joints.js (260 строк)
 
@@ -499,21 +505,21 @@ Where a duct passes a wall
 | `ductHoleMarks` | 241 | э | The plan symbols of the passes of duct e: for every pass the strip of the channel between the faces of the wall — a parallelogram along the… (view2d 1) |
 | `penetrationMesh` | 290 | э | 3D of the passes: the mounting foam — a ring between the hole and the duct along the axis of the pass, its ends in the faces of the wall (n… (view3d 1) |
 
-### src/blocks/hvac/duct-xt.js (353 строк)
+### src/blocks/hvac/duct-xt.js (356 строк)
 
 XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in the registry of element types: plan primitives with the sides of the duct, picking…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ductSides` | 46 | — | The outline of a duct in plan: the left and the right side (offset by half the width plus insulation) and the two end faces |
-| `offsetPts` | 55 | — | A polyline offset by d to the left (mitred joins) |
-| `XT.duct` | 76 | — |  |
-| `ductPanel` | 263 | — | Properties panel of a duct (XT.duct.panel): the air velocity and the calculated sizes |
-| `ductPanelAfter` | 285 | — | Button row of a duct under the properties table (XT.duct.panelAfter) |
-| `secOptions` | 289 | — | Options of the standard section row for a duct, with its own section in front when it is not in the row: [[value, label]] |
-| `ductFlowTxt` | 298 | — | The calculated flow of a duct as text for the properties: «120 · рассчитан» |
-| `tightTxt` | 305 | — | Tightness class of a duct as text: the class of its system, else what its joint gives (TDC — C, rail — A, round with EPDM — D) |
-| `ductFields` | 312 | — | Simple fields of a duct for the properties table (XT.duct.fields) |
+| `ductSides` | 47 | — | The outline of a duct in plan: the left and the right side (offset by half the width plus insulation) and the two end faces |
+| `offsetPts` | 56 | — | A polyline offset by d to the left (mitred joins) |
+| `XT.duct` | 77 | — |  |
+| `ductPanel` | 266 | — | Properties panel of a duct (XT.duct.panel): the air velocity and the calculated sizes |
+| `ductPanelAfter` | 288 | — | Button row of a duct under the properties table (XT.duct.panelAfter) |
+| `secOptions` | 292 | — | Options of the standard section row for a duct, with its own section in front when it is not in the row: [[value, label]] |
+| `ductFlowTxt` | 301 | — | The calculated flow of a duct as text for the properties: «120 · рассчитан» |
+| `tightTxt` | 308 | — | Tightness class of a duct as text: the class of its system, else what its joint gives (TDC — C, rail — A, round with EPDM — D) |
+| `ductFields` | 315 | — | Simple fields of a duct for the properties table (XT.duct.fields) |
 
 ### src/blocks/hvac/hvac-clash.js (600 строк)
 
@@ -548,6 +554,20 @@ Collisions of air ducts (with insulation) with other ducts, pipes, AC lines and 
 | `hcSizeTxt` | 501 | — |  |
 | `hvacQty` | 509 | в | Ventilation quantities of the current level beyond duct length and bends: [{ grp, name, u, q, ids }] |
 | `hcUnitNear` | 590 | — | A terminal or a ducted indoor unit at the plan point p: the duct end there is a connection, not a free end |
+
+### src/blocks/hvac/hvac-frame.js (105 строк)
+
+The ducts and the lines of the air conditioners against the frame of the framed walls (XT.duct / acl / ac.frameBodies — building/walls/frame-bodies.js) and the…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `lineRuns` | 23 | — | A capsule per run of the points, with the common data |
+| `freonPair` | 29 | — | The two tubes of a freon pair: `side(dx)` — the axis moved across, g — half the distance between them |
+| `drainRuns` | 37 | — | A drain of the outer diameter d; fall — the least slope (none — a pump lifts the water) |
+| `aclFrameBodies` | 53 | в | The bodies of a line of an air conditioner (XT.acl.frameBodies) |
+| `acFrameBodies` | 71 | в | The bodies of the line set a unit draws itself (XT.ac.frameBodies) |
+| `ductFrameBodies` | 84 | в | The bodies of a duct with its insulation (XT.duct.frameBodies): a capsule per run of a round one, a box — of a rectangular one |
+| `hvacFrameIssues` | 105 | в | The remarks about a duct or a line on the frame of a wall (the rule «hvac-frame»); [] — none |
 
 ### src/blocks/hvac/pvc-ducts.js (142 строк)
 

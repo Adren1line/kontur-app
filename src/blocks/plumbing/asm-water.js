@@ -62,7 +62,7 @@ const WTR_SER = {
       ['tee', 'Тройники'],
       ['coupling', 'Соединения труба — труба'],
       ['reducer', 'Переходы редукционные'],
-      ['walle', 'Уголки настенные (водорозетки)'],
+      ['walle', 'Уголки настенные (водорозетки)', ['walle', 'walle2']],
       ['elbowf', 'Уголки с внутренней резьбой'],
       ['elbowm', 'Уголки с ниппелем'],
       ['thrf', 'Соединения с внутренней резьбой'],
@@ -111,6 +111,7 @@ const wtrThr = (m, q) =>
 /** How a threaded port of a record of the kind fit is made: 'thrf' — a female thread, 'thrm' — a male one (a nipple), 'nut' — a union nut, 'euro' — the nut of a eurocone. */
 const WTR_THR = {
   walle: 'thrf',
+  walle2: 'thrf',
   elbowf: 'thrf',
   thrf: 'thrf',
   pwalle: 'thrf',

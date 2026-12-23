@@ -259,7 +259,7 @@ export function sampleVilla(E) {
   const wW2 = wet(XW, YT, XW, Y, TILE, WHITE); // bathrooms | corridor, bedroom
   const wHT = g100(0, YH, XW, YH); // hall | tech room
   const wTB = wet(0, YT, XW, YT, WHITE, TILE); // tech room | guest bathroom
-  const wBB = wet(0, YB, XW, YB); // guest bathroom | master bathroom
+  const wBB = wet(XW, YB, 0, YB); // guest bathroom | master bathroom; from the corridor: the studs leave the pipe of the towel warmer free
   const wC0 = g100(XW, YC0, X, YC0, WARM, WHITE); // living, wardrobe | corridor
   const wC1 = g100(XW, YC1, X, YC1); // corridor | bedrooms
   const wE = g100(XE, 0, XE, YC0, WARM, SAGE); // living | kids room, wardrobe
@@ -443,7 +443,7 @@ export function sampleVilla(E) {
     })
   );
   FX('wcinst', 0, 5850, { mount: 'wall' });
-  const sk1 = FX('sink', XW - tp, 6050, { w: 500 });
+  const sk1 = FX('sink', XW - tp, 5890, { w: 500 }); // its drain and pipes clear of the stud of the adjoining wall
   FX('towel', 1900, YT + tp, { kind: 'el', shape: 'ladder', w: 500, h: 800, z: 800, pw: 250 });
   const mirror = (wall, x, y, towards) =>
     step('mirror', () => {
@@ -460,7 +460,7 @@ export function sampleVilla(E) {
         ...MRPRE.bath[1]
       });
     });
-  mirror(wW2, XW, 6050, P(1500, 6050));
+  mirror(wW2, XW, 5890, P(1500, 5890));
   E('Тёплый пол', {
     type: 'ufh',
     kind: 'mat',
@@ -956,8 +956,8 @@ export function sampleVilla(E) {
       'В1',
       125,
       [
-        [1500, 9000],
-        [3250, 9000],
+        [1500, 9030], // between the jamb of the door and the next stud
+        [3250, 9030],
         [3250, 6400]
       ],
       ZE,
@@ -984,7 +984,7 @@ export function sampleVilla(E) {
       20
     );
     DV('vdiff', 1500, 6400, { sys: 'В1', flow: 100, size: '160', layer: VL });
-    DV('vdiff', 1500, 9000, { sys: 'В1', flow: 100, size: '160', layer: VL });
+    DV('vdiff', 1500, 9030, { sys: 'В1', flow: 100, size: '160', layer: VL });
     DV('vdiff', 2800, 3700, { sys: 'В1', flow: 20, size: '100', layer: VL });
     DV('vdiff', 9800, 5500, { sys: 'В1', flow: 20, size: '100', layer: VL });
     // slot adapters: supply in the living room, the bedrooms, the office and the kids room; extract over the kitchen

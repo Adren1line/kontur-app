@@ -1,0 +1,94 @@
+{
+  "id": "tece-768503",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "768503",
+  "name": "Уголок с настенным креплением 16 × Rp ½″, длина 54 мм, латунь",
+  "default": false,
+  "source": "SolidCraft model (mp2, 2026-12-23, tools/sc-tece-elbows.py): TECE pipe systems catalogue 01/2026. Table p. 55 (L1 41, L2 39, L3 54, Z1 25, Z2 25); the drawing p. 55 repeats the ordinary elbow, the outline is that of the maker model 768516 with the neck 12 mm longer (photo p. 18).",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "Body": {
+      "tag": "TECE 768503: Уголок с настенным креплением 16 × Rp ½″, длина 54 мм, латунь",
+      "col": "#c8a24a"
+    }
+  },
+  "parts": [
+    {
+      "id": "body",
+      "select": {
+        "mat": [
+          "Body"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "fit": "walle2",
+    "thr": "1/2",
+    "c": [
+      0,
+      15.0,
+      0
+    ],
+    "d": [
+      16
+    ],
+    "len": 54.0,
+    "thrd": 14.0,
+    "pipe": [
+      {
+        "id": "a",
+        "d": 16,
+        "stop": 25.0
+      }
+    ]
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "",
+      "d": 16,
+      "p": [
+        0,
+        15.0,
+        -41.0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "труба Ø16"
+    },
+    {
+      "id": "b",
+      "s": "",
+      "d": 15,
+      "p": [
+        0,
+        54.0,
+        0
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "n": "резьба Rp ½″",
+      "thr": "1/2"
+    }
+  ]
+}

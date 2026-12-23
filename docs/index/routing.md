@@ -29,7 +29,7 @@ Engineering reference data: cables, breakers, laying methods, device kinds, grou
 | `brkA` | 44 | э | (electrical 3, shell 1, views 1) |
 | `METHODS` | 48 | э | (electrical 5, commands 1, shell 1) |
 | `methodZ` | 53 | э | (electrical 3, shell 3, commands 1) |
-| `DEVK` | 54 | э | (electrical 20, hvac 9, samples 4, shell 3, agent 2, building 2, furniture 2, network 2, plumbing 2, commands 1, view2d 1, view3d 1) |
+| `DEVK` | 54 | э | (electrical 21, hvac 9, samples 4, shell 3, agent 2, building 2, furniture 2, network 2, plumbing 2, commands 1, view2d 1, view3d 1) |
 | `FAMS` | 106 | э | (samples 4, hvac 2, agent 1, commands 1, electrical 1, plumbing 1, shell 1) |
 | `DUCT_MATS` | 113 | э | (hvac 2, agent 1, commands 1) |
 | `DUCT_INS` | 120 | э | (hvac 1) |
@@ -59,8 +59,8 @@ Engineering reference data: cables, breakers, laying methods, device kinds, grou
 | `ductLen` | 241 | э | (hvac 2, shell 1) |
 | `ductBends` | 245 | э | (hvac 2) |
 | `devAt` | 255 | э | (agent 1, commands 1) |
-| `devF` | 265 | э | (plumbing 8, building 2, electrical 2, furniture 2, hvac 2, shell 1, view2d 1, view3d 1) |
-| `devS` | 266 | э | (plumbing 7, hvac 2, building 1, electrical 1, shell 1, view2d 1) |
+| `devF` | 265 | э | (plumbing 8, electrical 3, building 2, furniture 2, hvac 2, shell 1, view2d 1, view3d 1) |
+| `devS` | 266 | э | (plumbing 7, electrical 2, hvac 2, building 1, shell 1, view2d 1) |
 | `devR` | 267 | э | (electrical 1, view2d 1) |
 | `devCenter` | 268 | э | (electrical 1) |
 | `sizeWH` | 273 | э | (hvac 4, electrical 1, view2d 1, view3d 1) |

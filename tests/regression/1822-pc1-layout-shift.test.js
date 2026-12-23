@@ -117,9 +117,11 @@
     I = es.flatMap(iss);
     ok(I.length && I.every(i => !caps(i).some(c => /раскладку/.test(c)) && /Раскладку стоек и листов не сдвинуть: при любом сдвиге/.test(i.msg)), 'no shift: ' + JSON.stringify(I.map(i => [i.msg, caps(i)])));
     ok(I.some(i => caps(i).some(c => /^Сдвинуть трубу/.test(c))), 'the pipe can still be moved');
-    // a pipe in the end stud: it stays whatever the shift is
+    // a pipe in the end stud: it stays whatever the shift is, the others get their button (pc2: sockets stand at such studs often)
     es = scene([20, 1210]);
-    ok(/остаётся на месте \(крайняя стойка\)/.test(iss(es[1])[0].msg), 'the reason: the end stud ' + iss(es[1])[0].msg);
+    const left = iss(es[1])[0].acts.find(a => /раскладку/.test(a.l));
+    ok(left && /крайней стойке, у проёма или примыкания, раскладка не освободит/.test(left.t), 'the button and what is left');
+    ok(!caps(iss(es[0])[0]).some(c => /раскладку/.test(c)), 'the pipe in the end stud has no such button');
 
     // ---------- 5. the field: any number, 0 takes it away; the pitch is kept for every value
     scene([]);

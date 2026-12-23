@@ -23,8 +23,8 @@
         cfg: { ...FIXK[kind].cfg(), ...cfg },
         layer: 'Сантехника'
       });
-    // --- 1. one depth: the port of an outlet is on the finished face, the valve outlet is 40 mm out of the wall and 27 mm lower than the rosette
-    ok(WV_ELB === 27 && WV_OUT[1] === 40 && WV_OUT[2] === -27, 'constants of the valve');
+    // --- 1. one depth: the port of an outlet is on the finished face, the valve outlet is 27.4 mm out of the wall (40 from the end of its tail, 12.6 mm of which is in the thread) and 27 mm lower than the rosette
+    ok(WV_ELB === 27 && Math.abs(WV_OUT[1] - 27.4) < 1e-9 && WV_OUT[2] === -27, 'constants of the valve');
     const wo = fix('wout', 1000, -100, { use: 'washer', mode: 'bar', sys: 'hg', pitch: 150, h: 1000, valve: true, sewDz: 450 });
     ok(wvFace(wo, 1000) === 0, 'no finish: the finished face is the face of the wall: ' + wvFace(wo, 1000));
     const g = woutGeo(wo);

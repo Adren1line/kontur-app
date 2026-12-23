@@ -9,13 +9,15 @@
  *   niche of the box (Ø64), so at the free sides of a block they are cut off; the round knock-out behind a cut tunnel stays.
  * - A conduit comes into a real knock-out: straight into the free end of the joint axis (Ø17,6 — conduit 16) or at 45° into the wall of the box
  *   (20 × 24 — conduit up to 20). Every conduit of a device gets its own one; its drop stands over that knock-out.
+ * - More conduits on a side than free knock-outs there: the rest go past the box, beside it, and come into its oblique knock-outs from the other
+ *   side. A conduit larger than any knock-out ends before the box, the cable itself goes in.
  * Frame of a device: x along the wall, y into the wall (the face at 0), z up. Frame of the model: z along the joint axis, −y into the wall.
  */
-import { documentState } from '../../core/document.js';
+import { S, documentState } from '../../core/document.js';
 import { P, dist, dot, sub } from '../../core/geom.js';
 import { MB, roundPath } from '../../core/mesh.js';
 import { query, queryFirst } from '../../core/query.js';
-import { computeType, isKnauf, typeOf, wallInfo } from '../building/index.js';
+import { computeType, isKnauf, stayStuds, typeOf, wallInfo } from '../building/index.js';
 import { backboxAuto, backboxRec, libModel, libModelPut, libModelReady } from '../catalog/index.js';
 import { DEVK, devF, devS } from '../routing/index.js';
 import { meshGroup } from '../view3d/index.js';
@@ -106,29 +108,107 @@ const BEND = 36;
 /** The piece of a conduit over which its depth in the wall changes to the depth of the knock-out, mm. */
 const DIVE = 60;
 
+/** The points of the axis of a conduit that goes past the box and comes into it from the other side, in the plane of the wall [x, z]: the knock-out, the foot of
+ * the entry at 45°, the turn upright beside the box (sg = 1 — the drop goes up). */
+const wrapPts = (s, sg) => {
+  const z = s.kz + s.dir[2] * BEND;
+  return [
+    [s.kx, s.kz],
+    [s.kx + s.dir[0] * BEND, z],
+    [s.x, z],
+    [s.x, z + sg * 2 * (Math.abs(z - s.kz) + 200)]
+  ];
+};
 /**
  * The least distance between the axes of two conduits that come into the knock-outs a and b (the entry at 45° and the drop over it), mm: the
  * conduits of two boxes side by side that lean towards each other would cross.
+ * @param {object} a knock-out (boxSlots); `wrap` — its conduit goes past the box from the other side
+ * @param {object} b
+ * @param {boolean} upA does the drop of a go up
+ * @param {boolean} upB the same for b
  */
-function slotGap(a, b, up) {
-  const line = s => {
+function slotGap(a, b, upA, upB) {
+  const line = (s, up) => {
+    const sg = up ? 1 : -1;
+    if (s.wrap) {
+      const q = wrapPts(s, sg),
+        out = [];
+      for (let k = 0; k + 1 < q.length; k++) {
+        const n = Math.ceil(Math.hypot(q[k + 1][0] - q[k][0], q[k + 1][1] - q[k][1]) / 5);
+        for (let i = 0; i <= n; i++) out.push([0, 1].map(c => q[k][c] + ((q[k + 1][c] - q[k][c]) * i) / n));
+      }
+      return out;
+    }
     const z = s.kz + s.dir[2] * BEND,
       out = [];
     for (let i = 0; i <= 12; i++) out.push([s.kx + ((s.x - s.kx) * i) / 12, s.kz + ((z - s.kz) * i) / 12]);
-    for (let i = 1; i <= 24; i++) out.push([s.x, z + (up ? 1 : -1) * i * 6]);
+    for (let i = 1; i <= 24; i++) out.push([s.x, z + sg * i * 6]);
     return out;
   };
-  const A = line(a),
-    B = line(b);
+  const A = line(a, upA),
+    B = line(b, upB);
   return Math.min(...A.map(p => Math.min(...B.map(q => Math.hypot(p[0] - q[0], p[1] - q[1])))));
+}
+/**
+ * May the conduit of a device drop beside its box, x mm from the axis along the wall: inside the wall, clear of its openings, of the studs that
+ * must stay and of the boxes of the other devices on the same face.
+ * @param {object} d device
+ * @param {number} x the axis of the drop, mm along the wall (the frame of the device)
+ * @param {number} g outer diameter of the conduit, mm
+ * @param {number} zf the foot of the turn under (over) the box, mm
+ * @param {number} zR height of the route, mm
+ */
+function besideFree(d, x, g, zf, zR) {
+  const w = boxWall(d);
+  if (!w || w.arc) return false;
+  const wi = wallInfo(w),
+    s = devS(d),
+    t = dot(sub(P(d.p.x + s.x * x, d.p.y + s.y * x), w.a), wi.u),
+    m = g / 2 + 10,
+    z0 = Math.min(zf, zR) - m,
+    z1 = Math.max(zf, zR) + m,
+    base = +w.z || 0;
+  if (t < m || t > wi.L - m) return false;
+  if (
+    wi.ops.some(o => t > o.s0 - m && t < o.s1 + m && z1 > base + (o.o.sill || 0) && z0 < base + (o.o.sill || 0) + o.o.h)
+  )
+    return false;
+  if (stayStuds(w).some(q => t > q.x0 - g / 2 && t < q.x1 + g / 2)) return false;
+  return !query('dev', o => o !== d && o.host === d.host && dist(o.p, d.p) < 1000 && dot(devF(o), devF(d)) > 0).some(
+    o => {
+      const L = boxLayout(o);
+      if (!L) return false;
+      const xo = dot(sub(o.p, d.p), s),
+        half = Math.max(...L.posts.map(q => Math.abs(q.x))) + L.rec.meta.niche / 2;
+      return Math.abs(xo - x) < half + m && L.posts.some(q => q.z > z0 - half && q.z < z1 + half);
+    }
+  );
+}
+/**
+ * The oblique knock-outs of the other side of the boxes that a conduit may come into past them, its drop beside all the boxes of the block.
+ * @param {object} d device
+ * @param {object} L its boxes (boxLayout)
+ * @param {boolean} up does the conduit come from above
+ * @param {number} gof its outer diameter, mm
+ * @param {number} zR height of its route, mm
+ * @returns {object[]} as boxSlots, x — the axis of the drop, `wrap`
+ */
+function wrapSlots(d, L, up, gof, zR) {
+  const far = Math.max(...L.posts.map(p => Math.abs(p.x))),
+    reach = Math.ceil((1 + Math.tan(Math.PI / 8)) * wireBendR(gof)) + 4;
+  return boxSlots(L, !up)
+    .filter(s => Math.abs(s.dir[0]) > 0.3 && s.dMax >= gof && Math.sign(s.dir[0]) * s.kx > far)
+    .map(s => ({ ...s, x: s.kx + s.dir[0] * BEND + Math.sign(s.dir[0]) * reach, wrap: true }))
+    .filter(s => besideFree(d, s.x, gof, s.kz - (up ? BEND : -BEND), zR));
 }
 const BXE = { ver: -1, by: new Map() };
 /**
  * Which knock-out every conduit of a device comes into. The conduits are taken in the order of their numbers, each gets the free knock-out
- * nearest to the axis of the device, large enough for it, so that the conduits do not touch one another. More conduits than knock-outs: the
- * rest share the nearest one (`over`).
+ * nearest to the axis of the device, large enough for it, so that the conduits do not touch one another. More conduits than knock-outs on
+ * a side: the rest go past the box to the oblique knock-outs of the other side (`slot.wrap`); no place there either — they share the nearest one
+ * (`over`). A conduit larger than any knock-out stops before the box and its cable goes in alone (`bare`).
  * @param {object} d device
- * @returns {{w: object, st: boolean, slot: object, up: boolean, gof: number, over: boolean}[]} st — the start of the cable is at the device
+ * @returns {{w: object, st: boolean, slot: object, up: boolean, gof: number, over: boolean, bare?: boolean}[]} st — the start of the cable is at the device
  */
 function boxEntries(d) {
   if (BXE.ver !== documentState.docVer) {
@@ -141,7 +221,9 @@ function boxEntries(d) {
   const L = boxLayout(d);
   if (!L || (DEVK[d.kind] || {}).mount === 'ceil') return out;
   const ws = query('wire', w => w.from === d.id || w.to === d.id).sort((a, b) => a.id - b.id);
-  const z0 = +d.z || 0;
+  const z0 = +d.z || 0,
+    rest = [];
+  const clear = (s, up, gof) => out.every(o => slotGap(o.slot, s, o.up, up) >= (o.gof + gof) / 2 + 1);
   for (const w of ws)
     for (const st of [true, false]) {
       if ((st ? w.from : w.to) !== d.id) continue;
@@ -149,13 +231,65 @@ function boxEntries(d) {
       if (!R || !R.pts3.length) continue;
       const up = R.zR > z0;
       const all = boxSlots(L, up);
-      const fit = all.filter(s => s.d >= R.gof).concat(all.filter(s => s.d < R.gof && s.dMax >= R.gof));
-      const free = fit.find(s => out.every(o => o.up !== up || slotGap(o.slot, s, up) >= (o.gof + R.gof) / 2 + 1));
-      const slot = free || fit[0] || all[0];
-      if (slot) out.push({ w, st, slot, up, gof: R.gof, over: !free });
+      const fits = g => all.filter(s => s.d >= g).concat(all.filter(s => s.d < g && s.dMax >= g));
+      let fit = fits(R.gof);
+      // a conduit larger than any knock-out: only its cable goes in
+      const bare = !fit.length && all.some(s => s.d >= R.od);
+      if (bare) fit = all.filter(s => s.d >= R.od);
+      const free = fit.find(s => clear(s, up, R.gof));
+      const q = { w, st, up, gof: R.gof, ...(bare ? { bare } : {}) };
+      if (free) out.push({ ...q, slot: free, over: false });
+      else if (all.length) rest.push({ ...q, slot: fit[0] || all[0], over: true, fits: !!fit.length, zR: R.zR });
     }
+  for (const { fits, zR, ...q } of rest) {
+    const slot = fits && !q.bare && wrapSlots(d, L, q.up, q.gof, zR).find(s => clear(s, q.up, q.gof));
+    out.push(slot ? { ...q, slot, over: false } : q);
+  }
   return out;
 }
+/**
+ * How many conduits Ø16 a device takes from above without their touching one another: a tree of cables brings no more to one device while there is another
+ * way (wiring.js boxPlaces).
+ * @param {object} d device
+ * @returns {{up:number, all:number}} up — straight into the upper knock-outs, all — with those that go past the box to the lower ones; Infinity — no box
+ */
+export function boxRoom(d) {
+  const L = (DEVK[d.kind] || {}).mount === 'ceil' ? null : boxLayout(d);
+  if (!L) return { up: Infinity, all: Infinity };
+  const took = [];
+  for (const s of boxSlots(L, true)) if (s.dMax >= 16 && took.every(o => slotGap(o, s, true, true) >= 17)) took.push(s);
+  return { up: took.length, all: took.length + wrapSlots(d, L, true, 16, S.ceil).length };
+}
+/**
+ * What the entries of the cable w into the boxes at its ends change in its length, mm.
+ * @param {object} w cable
+ * @returns {{loop:number, bare:number}} loop — more cable and conduit for the way round the boxes, bare — the cable without its conduit in front of the boxes
+ */
+export function boxEndsLen(w) {
+  const out = { loop: 0, bare: boxBareEnd(w, true) + boxBareEnd(w, false) };
+  for (const st of [true, false]) {
+    const { d, E } = entryOf(w, st);
+    if (!E || !E.slot.wrap) continue;
+    // along the wall over the box and back under it, down past it
+    const q = wrapPts(E.slot, E.up ? 1 : -1);
+    out.loop += Math.abs(E.slot.x) + BEND + Math.abs(q[2][0] - q[1][0]) + Math.abs(q[2][1] - (+d.z || 0));
+  }
+  return out;
+}
+/** The device at an end of the cable (st — the start) and its entry there (boxEntries): { d, E }. */
+function entryOf(w, st) {
+  const id = st ? w.from : w.to,
+    d = id != null ? queryFirst('dev', x => x.id === id) : null;
+  return { d, E: d ? boxEntries(d).find(x => x.w === w && x.st === st) : null };
+}
+/** The part of the key of the 3D of a cable that follows its entries into the boxes: the knock-outs at its ends. */
+export const boxEndKey = w =>
+  [true, false]
+    .map(st => entryOf(w, st).E)
+    .map(E => (E ? `${E.slot.post}${E.slot.id}${E.slot.wrap ? 'w' : ''}${E.bare ? 'b' : ''}` : ''))
+    .join();
+/** The length of the cable w without its conduit at its start (st) or end, mm: from the knock-out to the straight drop; 0 — the conduit comes into the box. */
+export const boxBareEnd = (w, st) => ((entryOf(w, st).E || {}).bare ? BEND + DIVE : 0);
 /**
  * The chase of a drop to a box in 3D: it goes along the conduit (its shift along the wall and its arcs) from the box up to the height of the route,
  * a trough from the face of the wall to the axis of the conduit.
@@ -240,7 +374,26 @@ export function boxConduitEnd(pts, d, w, st) {
   const at = (x, y, z) => [d.p.x + s.x * x - f.x * y, d.p.y + s.y * x - f.y * y, z];
   const y0 = -((L[0][0] - d.p.x) * f.x + (L[0][1] - d.p.y) * f.y);
   const zo = K.kz + K.dir[2] * BEND,
-    top = L[1][2];
+    top = L[1][2],
+    R = wireBendR(E.gof);
+  if (K.wrap) {
+    // past the box: under it (over it), up beside it, then the depth of the route
+    const [q0, q1, q2] = wrapPts(K, sg),
+      zu = q2[1] + sg * (R / 0.6 + 4);
+    const V = [at(q0[0] - K.dir[0] * 4, K.y, q0[1] - K.dir[2] * 4), at(q1[0], K.y, q1[1]), at(q2[0], K.y, q2[1])];
+    V.push(at(K.x, K.y, zu), at(K.x, y0, zu + sg * DIVE), L[1]);
+    const r = roundPath(
+      V,
+      (i, deg, l1, l2) =>
+        Math.min(
+          R * Math.tan((deg * Math.PI) / 360),
+          l1 * [0, 0.9, 0.7, 0.35, 0.35][i],
+          l2 * [0, 0.29, 0.62, 0.6, 0.9][i]
+        ),
+      true
+    ).pts.concat(L.slice(2));
+    return st ? r : r.reverse();
+  }
   const zd = sg * (top - zo) > DIVE + 20 ? zo + sg * DIVE : (zo + top) / 2;
   const out = [
     [K.kx - K.dir[0] * 4, K.y, K.kz - K.dir[2] * 4],
@@ -249,8 +402,7 @@ export function boxConduitEnd(pts, d, w, st) {
   if (sg * (top - zo) > 4) out.push(at(K.x, y0, zd));
   // the arcs: at 45° into the box and at both ends of the piece where the depth changes, of the radius the routes keep (wireBendR); a short leg
   // makes it the largest one that fits, so the legs between two arcs are shared
-  const R = wireBendR(E.gof),
-    m = out.length;
+  const m = out.length;
   const arc = roundPath(
     out.concat([L[1]]),
     (i, deg, l1, l2) =>
@@ -399,7 +551,7 @@ export function boxDepthIssues(e, add) {
   }
 }
 /**
- * Checks of the conduits of a device: a conduit larger than any knock-out of its box, more conduits than free knock-outs on that side.
+ * Checks of the conduits of a device: a cable larger than any knock-out of its box, more conduits than free knock-outs on both sides.
  * @param {object} e device
  * @param {Function} add add(element, level, text, point)
  */
@@ -407,13 +559,13 @@ export function boxEntryIssues(e, add) {
   const O = boxEntries(e).filter(o => o.over);
   if (!O.length) return;
   const top = Math.max(...devBackbox(e).meta.ko.map(k => k.d)),
-    big = O.find(o => o.gof > top);
+    big = O.find(o => o.gof > top && !o.bare);
   add(
     e,
     'warn',
     big
-      ? `Гофра Ø${big.gof} не входит в подрозетник: вводы — под трубу до Ø${top}. Кабель заведите без гофры на последнем участке или поставьте распаячную коробку.`
-      : `В подрозетник ${O[0].up ? 'сверху' : 'снизу'} заходит больше гофр, чем у него свободных вводов (лишних: ${O.length}). Заведите часть с другой стороны, добавьте пост или распаячную коробку.`,
+      ? `Гофра Ø${big.gof} не входит в подрозетник: вводы — под трубу до Ø${top}. Кабель толще ввода — поставьте распаячную коробку.`
+      : `В подрозетник ${O[0].up ? 'сверху' : 'снизу'} заходит больше гофр, чем у него свободных вводов (лишних: ${O.length}), места для обхода к вводам с другой стороны нет. Добавьте пост или распаячную коробку.`,
     e.p
   );
 }

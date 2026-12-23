@@ -5,18 +5,14 @@
  * 2026-12-23 «Нужны оба варианта»: a pipe at a stud under a joint of the sheets is moved, or the layout is). The property of the wall is `gko` (mm from
  * its start to its end, none — 0); the program never sets it itself, only the button of the remark or the user does. gklWall (walls.js) builds by it.
  */
-import { documentState } from '../../../core/document.js';
 import { plural } from '../../../core/geom.js';
 import { changed, pushUndo } from '../../../core/history.js';
 import { log } from '../../uikit/index.js';
-import { FRAME_GAP, sheetJoints, underJoint } from './frame-bodies.js';
+import { FRAME_GAP, sheetJoints, underJoint, wallBodySig } from './frame-bodies.js';
 import { SH_W } from './gkl-sheets.js';
 import { byId, gklLayout, gklWall } from './walls.js';
 
-/**
- * The narrowest strip of a sheet at the end of a row the search may leave, mm. The program had no such rule: taken as its least distance from a joint to an
- * edge of an opening (gkl-sheets.js), MISSING-pc1.md. A row that is narrower already may stay as it is.
- */
+/** The narrowest strip of a sheet at the end of a row the search may leave, mm — the rule of the owner of 2026-12-23. A row that is narrower already may stay as it is. */
 const STRIP_MIN = 150;
 /** A shift within one sheet: more repeats the same layout. */
 const shiftNorm = v => {
@@ -60,29 +56,61 @@ function layoutMeasure(G) {
     bay: xs.reduce((m, x, i) => (i ? Math.max(m, x - xs[i - 1]) : m), 0)
   };
 }
-const shiftMemo = { ver: -1, by: new Map() };
+const shiftMemo = new Map();
+/** What the search depends on: the studs, the rows of the sheets, the openings of the wall and the bodies in it. */
+const shiftKey = (w, G) =>
+  JSON.stringify([
+    w.gko || 0,
+    G.fx0,
+    G.fx1,
+    G.Hh,
+    G.step,
+    G.studs.map(s => [s.x, s.dir, s.z0, s.z1, s.kind]),
+    G.sides.map(s => s.layers.map(l => [l.sx0, l.sx1, l.off, l.y0])),
+    G.ops.map(o => [o.x0, o.x1, o.z0, o.z1]),
+    wallBodySig(w)
+  ]);
+/** The narrower of the strips at the two ends of the rows of the sheets when the layout goes by s more (gkl-sheets.js surfPieces), without building it. */
+function endStrip(G, s) {
+  let m = SH_W;
+  for (const sd of G.sides)
+    for (const l of sd.layers) {
+      if (!l.pieces.length) continue;
+      const W = l.sx1 - l.sx0,
+        off = (((l.off - s) % SH_W) + SH_W) % SH_W;
+      const a = Math.min(W, SH_W - off),
+        b = (W + off) % SH_W;
+      if (a > 1) m = Math.min(m, a);
+      if (b > 1 && W > a) m = Math.min(m, b);
+    }
+  return m;
+}
+/** A clash of a stud the layout does not move: it stays the same whatever the shift is. */
+const stuck = h => h.k === 'stud' && /крайняя|проём|ниши|примыкания/.test(h.why);
 /**
  * The least shift of the layout of the wall (from the one it has) with which every pipe of the wall passes between its studs: with the clearance the
  * program keeps, else with the least one; the pitch is not over the design one, the joints of all sides and layers stay on the studs, no strip of a
- * sheet is narrower than STRIP_MIN. Kept for the document version.
+ * sheet is narrower than STRIP_MIN. A thing on a stud the layout does not move (at an opening, at the end) does not hinder the shift for the others:
+ * `left` — how many such are left. Kept while the frame and the bodies in it are the same.
  * @param {object} w wall
- * @returns {{s:number, sheets:number[], cut:number[]}|{why:string}} s — the shift, mm; sheets, cut — [before, after] the sheets and the pieces that are
+ * @returns {{s:number, sheets:number[], cut:number[], left:number}|{why:string}} s — the shift, mm; sheets, cut — [before, after] the sheets and the pieces that are
  *   cut; why — there is no such shift
  */
 function layoutShiftFor(w) {
-  if (shiftMemo.ver !== documentState.docVer) {
-    shiftMemo.ver = documentState.docVer;
-    shiftMemo.by = new Map();
-  }
-  if (!shiftMemo.by.has(w.id)) shiftMemo.by.set(w.id, findShift(w));
-  return shiftMemo.by.get(w.id);
+  const G = gklWall(w),
+    k = shiftKey(w, G),
+    was = shiftMemo.get(w.id);
+  if (was && was.k === k) return was.r;
+  if (shiftMemo.size > 200) shiftMemo.clear();
+  const r = findShift(w, G);
+  shiftMemo.set(w.id, { k, r });
+  return r;
 }
 /** The search of layoutShiftFor. */
-function findShift(w) {
-  const G = gklWall(w),
-    was = +w.gko || 0;
-  const stays = G.fit.clash.find(h => h.k === 'stud' && !/стык/.test(h.why));
-  if (stays) return { why: `одна из труб стены стоит в стойке, которая остаётся на месте (${stays.why})` };
+function findShift(w, G) {
+  const was = +w.gko || 0,
+    left = new Set(G.fit.clash.filter(stuck).map(h => h.b.id)).size,
+    built = new Map();
   const M = layoutMeasure(G);
   let tried = false;
   for (const g of [FRAME_GAP.keep, FRAME_GAP.min]) {
@@ -102,18 +130,20 @@ function findShift(w) {
       for (const s of [n, -n]) {
         if (!free(s)) continue;
         tried = true;
-        const N = gklLayout(w, was + s);
-        if (N.fit.clash.some(h => h.k === 'stud') || (g === FRAME_GAP.keep && N.fit.tight)) continue;
+        if (endStrip(G, s) < Math.min(STRIP_MIN, M.strip) - 0.5) continue;
+        const N = built.get(s) || gklLayout(w, was + s);
+        built.set(s, N);
+        if (N.fit.clash.some(h => h.k === 'stud' && !stuck(h)) || (g === FRAME_GAP.keep && N.fit.tight)) continue;
         const m = layoutMeasure(N);
         if (m.loose > M.loose || m.strip < Math.min(STRIP_MIN, M.strip) - 0.5 || m.bay > Math.max(G.step, M.bay) + 1)
           continue;
-        return { s, sheets: [M.sheets, m.sheets], cut: [M.cut, m.cut] };
+        return { s, sheets: [M.sheets, m.sheets], cut: [M.cut, m.cut], left };
       }
   }
   return {
     why: tried
       ? `при подходящем сдвиге стык листов сходит со стойки или остаётся полоса уже ${STRIP_MIN} мм`
-      : 'при любом сдвиге стойка под стыком попадает на одну из труб этой стены'
+      : 'при любом сдвиге стойка под стыком попадает на трубу, подрозетник или трассу этой стены'
   };
 }
 /** The price of a shift in words: the sheets and the pieces that are cut. */
@@ -141,8 +171,8 @@ export function layoutShiftAct(h) {
     act: {
       l: `Сдвинуть раскладку на ${Math.abs(r.s)} мм (${p})`,
       t:
-        `Рядовые стойки и листы обеих сторон сдвигаются вместе ${r.s > 0 ? 'от начала к концу стены' : 'к началу стены'}, трубы остаются на месте; стойки у проёмов и крайние стоят. ` +
-        `Листов: было ${r.sheets[0]}, станет ${r.sheets[1]}; кусков с подрезкой: было ${r.cut[0]}, станет ${r.cut[1]}. Сбросить — в свойствах стены.`,
+        `Рядовые стойки и листы обеих сторон сдвигаются вместе ${r.s > 0 ? 'от начала к концу стены' : 'к началу стены'}, трубы, подрозетники и трассы остаются на месте; стойки у проёмов и крайние стоят. ` +
+        `Листов: было ${r.sheets[0]}, станет ${r.sheets[1]}; кусков с подрезкой: было ${r.cut[0]}, станет ${r.cut[1]}. ${r.left ? 'То, что стоит на крайней стойке, у проёма или примыкания, раскладка не освободит. ' : ''}Сбросить — в свойствах стены.`,
       run: () => {
         const w = byId(id);
         if (!w) return;

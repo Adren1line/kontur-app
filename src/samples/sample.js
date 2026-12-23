@@ -39,6 +39,8 @@ export function emptyDocument(fv = 2) {
   layersSet(defaultLayers());
   curSet('Стены');
   entsSet([]);
+  // the ids start anew: what is kept by the document version (wallInfo, the frames…) belongs to the walls of the previous project
+  documentState.docVer++;
   setNextId(1);
   selClear();
   wtypesSet(defaultWallTypes());

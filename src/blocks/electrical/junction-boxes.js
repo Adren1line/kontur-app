@@ -98,6 +98,8 @@ export function jbSeries(e) {
   const g = Math.max(16, ...ws.map(w => gofraFor(w.cable)));
   return jbPick(ws.length, g, T.series) || T.series[T.series.length - 1];
 }
+/** The size of a wall box that is sunk into the wall; null — a surface one. */
+export const jbFlush = e => (JB_T[jbType(e)].flush ? jbSeries(e) : null);
 /** Permissible current of a copper cable in a conduit, А (ПУЭ табл. 1.3.4, три жилы в трубе). */
 const IDOP = { 1: 14, 1.5: 17, 2.5: 25, 4: 35, 6: 42, 10: 60, 16: 80 };
 const idop = mm => IDOP[mm] || (mm ? Math.round(17 * Math.pow(mm / 1.5, 0.62)) : 17);
