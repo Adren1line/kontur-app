@@ -6,7 +6,7 @@
 import { S } from '../../core/document.js';
 import { byId } from '../building/index.js';
 import { DEVK, cableMm, groupOf } from '../routing/index.js';
-import { hasSock, modF } from './devices.js';
+import { MODK, hasSock, modF } from './devices.js';
 import { isLV } from './power-supplies.js';
 import { KIND_CAT, WCAT, isDedicated, wcatColor, wireLoad } from './wire-colors.js';
 import { switchKeys } from './wiring.js';
@@ -39,6 +39,7 @@ const WIRECOL = {
   sockPow: '#9b6cf2',
   rj45: '#62d0a0',
   tv: '#a6d36a',
+  av: '#8fd0a8',
   lv: '#c9a6f2',
   feed: '#e86a5a'
 };
@@ -53,6 +54,7 @@ export const WKN = {
   sockPow: 'Силовые розетки (≥4 мм² / 32 А)',
   rj45: 'Интернет UTP',
   tv: 'ТВ коаксиальный',
+  av: 'HDMI и аудио',
   lv: 'Подсветка 12–48 В',
   feed: 'Питание от щита'
 };
@@ -61,6 +63,7 @@ export function wireKind(e) {
   const c = String(e.cable || '');
   if (/UTP/.test(c)) return 'rj45';
   if (/RG/.test(c)) return 'tv';
+  if (/HDMI|акуст/i.test(c)) return 'av';
   const mm = cableMm(c) || 0;
   const ends = [e.from, e.to].map(id => (id != null ? byId(id) : null)).filter(d => d && d.type === 'dev');
   if (ends.some(d => isLV(d))) return 'lv';
@@ -78,7 +81,7 @@ export function wireKind(e) {
     if (ms.some(m => /^swx/.test(m))) return 'swx';
     if (ms.some(m => /^swp/.test(m))) return 'swp';
     if (ms.includes('dim')) return 'dim';
-    if (ms.some(m => m === 'sw1' || m === 'sw2')) return 'sw';
+    if (ms.some(m => ['sw1', 'sw2', 'sw3', 'btn2', 'card'].includes(m))) return 'sw';
   }
   // power lines first, whichever end is «from»: a 32 A socket, a thick cable or a dedicated group
   const allM = ends.flatMap(d => (d.blk ? (d.blk.mods || []).slice(0, d.blk.posts || 1) : [d.kind]));
@@ -105,6 +108,10 @@ export function wireKind(e) {
     if (ms.some(m => m === 'rj45' || m === 'rj' || m === 'rj2') && !ms.some(m => m === 's' || m === 'su'))
       return 'rj45';
     if (ms.includes('tv') && ms.length === 1) return 'tv';
+    // the rest of the low-current posts, when no post of the block takes 230 V: by the first port
+    const pt = ms.flatMap(m => (MODK[m] || {}).port || []);
+    if (pt.length && ms.every(m => (MODK[m] || {}).weak || modF(m) === 'any'))
+      return { lan: 'rj45', tel: 'rj45', tv: 'tv' }[pt[0]] || 'av';
     if (ms.some(m => modF(m) === 'socket')) return 'sock';
     if (ms.some(m => (DEVK[m] || {}).f === 'light')) return 'light';
   }

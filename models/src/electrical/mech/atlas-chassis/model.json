@@ -1,0 +1,98 @@
+{
+  "id": "atlas-chassis",
+  "section": "electrical",
+  "type": "mech-part",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign",
+  "art": "",
+  "name": "AtlasDesign: общий суппорт □71 с лапками",
+  "source": "модель построена в SolidCraft (../build_atlas.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "support",
+      "tag": "Суппорт механизма",
+      "select": {
+        "mat": "support"
+      }
+    },
+    {
+      "id": "mscrew",
+      "tag": "Винты крепления к подрозетнику",
+      "select": {
+        "mat": "mscrew"
+      }
+    },
+    {
+      "id": "tray",
+      "tag": "Шасси: кольцо",
+      "select": {
+        "mat": "tray"
+      }
+    },
+    {
+      "id": "claw",
+      "tag": "Распорные лапки",
+      "select": {
+        "mat": "claw"
+      }
+    },
+    {
+      "id": "cscrew",
+      "tag": "Винты лапок",
+      "select": {
+        "mat": "cscrew"
+      }
+    },
+    {
+      "id": "clawS",
+      "tag": "Распорные лапки выключателя",
+      "select": {
+        "mat": "clawS"
+      }
+    },
+    {
+      "id": "cscrewS",
+      "tag": "Винты лапок выключателя",
+      "select": {
+        "mat": "cscrewS"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 55.5,
+    "coverR": 1.2,
+    "front": 5,
+    "back": 24,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "plate": [
+        "support",
+        "mscrew"
+      ],
+      "back": [
+        "tray",
+        "claw",
+        "cscrew",
+        "clawS",
+        "cscrewS"
+      ]
+    }
+  },
+  "ports": []
+}

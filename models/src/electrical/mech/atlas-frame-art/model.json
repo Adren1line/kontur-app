@@ -1,0 +1,109 @@
+{
+  "id": "atlas-frame-art",
+  "section": "electrical",
+  "type": "mech-frame",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign Art",
+  "art": "ATN20010n",
+  "name": "Рамка AtlasDesign Art",
+  "source": "модель построена в SolidCraft (../build_frames.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "frameL",
+      "tag": "Рамка: левый край",
+      "select": {
+        "mat": "frameL"
+      }
+    },
+    {
+      "id": "frameM",
+      "tag": "Рамка: средний кусок",
+      "select": {
+        "mat": "frameM"
+      }
+    },
+    {
+      "id": "frameR",
+      "tag": "Рамка: правый край",
+      "select": {
+        "mat": "frameR"
+      }
+    },
+    {
+      "id": "insertL",
+      "tag": "Место под шаблон Art: левый край",
+      "select": {
+        "mat": "insertL"
+      }
+    },
+    {
+      "id": "insertM",
+      "tag": "Место под шаблон Art: средний кусок",
+      "select": {
+        "mat": "insertM"
+      }
+    },
+    {
+      "id": "insertR",
+      "tag": "Место под шаблон Art: правый край",
+      "select": {
+        "mat": "insertR"
+      }
+    }
+  ],
+  "meta": {
+    "key": "art",
+    "pitch": 71,
+    "front": 11.8,
+    "win": 56.4,
+    "winR": 1.6,
+    "h": 83,
+    "posts": [
+      1,
+      2
+    ],
+    "size": {
+      "1": 83,
+      "2": 154
+    },
+    "seg": {
+      "L": [
+        "frameL",
+        "insertL"
+      ],
+      "M": [
+        "frameM",
+        "insertM"
+      ],
+      "R": [
+        "frameR",
+        "insertR"
+      ]
+    },
+    "cols": [
+      {
+        "n": "белый",
+        "art": "ATN20010n",
+        "frame": "#f4f4f2",
+        "insert": "#eceeec"
+      }
+    ],
+    "insert": [
+      77.2,
+      148.4
+    ]
+  },
+  "ports": []
+}

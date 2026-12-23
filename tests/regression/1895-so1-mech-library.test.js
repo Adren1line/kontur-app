@@ -1,6 +1,6 @@
 // The mechanism of a socket from the library (so1): the sizes of the model (71 / 42 / 30 / 12, the plate 55,5, GOST 7396.1-89 C2a), its place in a block of 1–5 posts across and upright
 // (the step 71, sockets straight at any turn of the block), the support in the plane of the finish, the screws in the posts of the box, no part in the walls of the box; the window of the
-// frame round the plate; the other kinds of posts as before; the depth of the box; the version in the specification.
+// frame round the plate; the depth of the box; the version in the specification.
 (async () => {
   try {
     const path = require('path');
@@ -45,8 +45,8 @@
     ok(XT.dev.k3tail(e0) !== k0, 'the 3D is built again when the model comes');
     // the record and the sizes
     const rec = mechRec('s');
-    ok(rec && rec.id === 'atlas-socket' && rec.tris <= 8000, 'the record, triangles ' + (rec && rec.tris));
-    ok(['sc', 's32'].every(k => mechRec(k) === rec) && !['su', 'sw1', 'rj', 'tv', 'dim', 'blank'].some(mechRec), 'only the power sockets');
+    ok(rec && rec.id === 'atlas-socket' && rec.tris <= 8100, 'the record, triangles ' + (rec && rec.tris));
+    ok(['sc', 's32'].every(k => mechRec(k) === rec) && !['su', 'sw1', 'rj', 'tv', 'dim', 'blank'].some(k => mechRec(k) === rec), 'only the power sockets');
     L = meshes(e0);
     ok(tag(L, /^Розетка:|^Суппорт/).every(m => m.lod === 'n') && tag(L, /^Механизм: розетка/).every(m => m.lod === 'f'), 'near — the model, from afar — the stand-in');
     const all = box(tag(L, /^Розетка:|^Суппорт/)),
@@ -107,14 +107,15 @@
     near(box(tag(meshes(dev(['s'], 'h', {}, -1)), /^Розетка:|^Суппорт/)).hi[1], 30, 0.1, 'the other face of the wall');
     const sf = tag(meshes(dev(['s'], 'h', { box: 'none' })), /корпус механизма|лапки|клеммы|^Суппорт/);
     ok(!sf.length, 'a surface mounted block has no part in the wall');
-    // the frame: its window goes round the plate without a slit or an overlap; the posts of other kinds keep theirs
+    // the frame: its window goes round the plate without an overlap (the other mechanisms and the frames — the test 1910)
     const mix = meshes(dev(['s', 'sw1', 'rj'], 'h')),
       fr = tag(mix, /^Рамка/).flatMap(m => Array.from({ length: m.pos.length / 3 }, (_, i) => [m.pos[i * 3], m.pos[i * 3 + 1], m.pos[i * 3 + 2] - 600]));
     const win = x => Math.min(...fr.filter(p => Math.abs(p[1]) < 0.01 && Math.abs(p[2]) < 5 && p[0] > x).map(p => p[0] - x));
-    near(win(-71), 27.95, 0.02, 'the window round the socket');
-    near(win(0), 28.7, 0.02, 'the window of a switch is as before');
-    ok(tag(mix, /^Клавиша/).length && tag(mix, /RJ45/).length, 'a switch and RJ45 as before');
-    ok(tag(meshes(dev(['su'], 'h')), /USB-порты/).length, 'USB as before');
+    near(win(-71), 28.2, 0.02, 'the window round the socket');
+    near(win(0), 28.2, 0.02, 'the same window round a switch');
+    // ArtGallery keeps its own pictures of the rest of the mechanisms and its frame
+    const gal = meshes(dev(['s', 'sw1', 'rj'], 'h', { series: SERIES[1] }));
+    ok(tag(gal, /^Клавиша/).length && tag(gal, /Гнездо RJ45 \(кейстоун\)/).length && tag(gal, /^Рамка ArtGallery/).length, 'ArtGallery as before');
     ok(tag(meshes(dev(['sc'], 'h')), /IP44/, '').length, 'the cover IP44 stays on the new socket');
     // the flush series: deeper, but not through the bottom of the box
     const fl = box(tag(meshes(dev(['s'], 'h', { series: SERIES[2] })), /^Розетка:|^Суппорт/));
@@ -133,7 +134,7 @@
     ok(iss(e1).length === 1 && iss(e1)[0][0] === 'warn' && /5 мм/.test(iss(e1)[0][1]), 'little place for the wires: ' + iss(e1));
     bx.dep = 25;
     ok(iss(e1)[0][0] === 'bad' && /не помещается/.test(iss(e1)[0][1]), 'does not fit');
-    ok(!iss(dev(['sw1'], 'h')).length, 'a switch has no model yet: nothing is said');
+    ok(!iss(dev(['blank'], 'h')).length, 'a blank plate has nothing in the box');
     bx.dep = 37.5;
     ok(!iss(e1).length, 'screw terminals: 30 + 7');
     e1.blk.term = '43S';

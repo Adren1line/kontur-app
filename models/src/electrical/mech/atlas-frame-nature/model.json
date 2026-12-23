@@ -1,0 +1,188 @@
+{
+  "id": "atlas-frame-nature",
+  "section": "electrical",
+  "type": "mech-frame",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign Nature",
+  "art": "ATN31210n",
+  "name": "Рамка AtlasDesign Nature",
+  "source": "модель построена в SolidCraft (../build_frames.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "baseL",
+      "tag": "Основание: левый край",
+      "select": {
+        "mat": "baseL"
+      }
+    },
+    {
+      "id": "baseM",
+      "tag": "Основание: средний кусок",
+      "select": {
+        "mat": "baseM"
+      }
+    },
+    {
+      "id": "baseR",
+      "tag": "Основание: правый край",
+      "select": {
+        "mat": "baseR"
+      }
+    },
+    {
+      "id": "plateL",
+      "tag": "Плита из натурального материала: левый край",
+      "select": {
+        "mat": "plateL"
+      }
+    },
+    {
+      "id": "plateM",
+      "tag": "Плита из натурального материала: средний кусок",
+      "select": {
+        "mat": "plateM"
+      }
+    },
+    {
+      "id": "plateR",
+      "tag": "Плита из натурального материала: правый край",
+      "select": {
+        "mat": "plateR"
+      }
+    }
+  ],
+  "meta": {
+    "key": "nature",
+    "pitch": 71,
+    "front": 11.8,
+    "win": 56.4,
+    "winR": 1.6,
+    "h": 85.4,
+    "posts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "size": {
+      "1": 85.4,
+      "2": 156.5,
+      "3": 227.6,
+      "4": 298.7
+    },
+    "seg": {
+      "L": [
+        "baseL",
+        "plateL"
+      ],
+      "M": [
+        "baseM",
+        "plateM"
+      ],
+      "R": [
+        "baseR",
+        "plateR"
+      ]
+    },
+    "cols": [
+      {
+        "n": "металл серебро",
+        "art": "ATN31210n",
+        "plate": "#d0d6da",
+        "base": "#232527"
+      },
+      {
+        "n": "металл латунь",
+        "art": "ATN31220n",
+        "plate": "#aaa090",
+        "base": "#232527"
+      },
+      {
+        "n": "металл оникс",
+        "art": "ATN31230n",
+        "plate": "#404347",
+        "base": "#232527"
+      },
+      {
+        "n": "дерево бамбук",
+        "art": "ATN35320n",
+        "plate": "#976a48",
+        "base": "#232527"
+      },
+      {
+        "n": "оргстекло белое",
+        "art": "ATN32010n",
+        "plate": "#d8dce1",
+        "base": "#eceff1"
+      },
+      {
+        "n": "оргстекло алюминий",
+        "art": "ATN32030n",
+        "plate": "#bcc5cb",
+        "base": "#232527"
+      },
+      {
+        "n": "оргстекло шампань",
+        "art": "ATN32050n",
+        "plate": "#a9a39d",
+        "base": "#232527"
+      },
+      {
+        "n": "оргстекло мокко",
+        "art": "ATN32060n",
+        "plate": "#565454",
+        "base": "#232527"
+      },
+      {
+        "n": "оргстекло чёрное",
+        "art": "ATN32100n",
+        "plate": "#0d1012",
+        "base": "#232527"
+      },
+      {
+        "n": "матовое оргстекло белое",
+        "art": "ATN33010n",
+        "plate": "#cbd1d8",
+        "base": "#eceff1"
+      },
+      {
+        "n": "матовое оргстекло чёрное",
+        "art": "ATN33100n",
+        "plate": "#2c2f31",
+        "base": "#232527"
+      },
+      {
+        "n": "стекло белое",
+        "art": "ATN36010n",
+        "plate": "#d5dadf",
+        "base": "#eceff1"
+      },
+      {
+        "n": "стекло грифель",
+        "art": "ATN36070n",
+        "plate": "#3c5769",
+        "base": "#232527"
+      },
+      {
+        "n": "стекло чёрное",
+        "art": "ATN36100n",
+        "plate": "#0b0e12",
+        "base": "#232527"
+      }
+    ]
+  },
+  "ports": []
+}

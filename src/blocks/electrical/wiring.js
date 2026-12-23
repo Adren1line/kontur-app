@@ -22,7 +22,7 @@ import { wireRoute } from './routing.js';
 
 export function wireClass(e) {
   const k = wireKind(e);
-  return k === 'rj45' || k === 'tv'
+  return k === 'rj45' || k === 'tv' || k === 'av'
     ? 'low'
     : k === 'lv'
       ? 'lv'
@@ -632,7 +632,7 @@ export function wireJointsSpec(put) {
   }
 }
 /* ---------- switch keys: one line per key, empty / unconnected detection ---------- */
-const KEYS_N = { sw1: 1, sw2: 2, swp: 1, swp2: 2, swx: 1, swx2: 2, dim: 1, btn: 1 };
+const KEYS_N = { sw1: 1, sw2: 2, swp: 1, swp2: 2, swx: 1, swx2: 2, dim: 1, btn: 1, sw3: 3, btn2: 2, card: 1 };
 export const isSwitch = d =>
   !!(
     d &&

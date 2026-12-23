@@ -1,0 +1,201 @@
+{
+  "id": "atlas-frame-air",
+  "section": "electrical",
+  "type": "mech-frame",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign Air",
+  "art": "ATN22010n",
+  "name": "Рамка AtlasDesign Air",
+  "source": "модель построена в SolidCraft (../build_frames.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "baseL",
+      "tag": "Основание: левый край",
+      "select": {
+        "mat": "baseL"
+      }
+    },
+    {
+      "id": "baseM",
+      "tag": "Основание: средний кусок",
+      "select": {
+        "mat": "baseM"
+      }
+    },
+    {
+      "id": "baseR",
+      "tag": "Основание: правый край",
+      "select": {
+        "mat": "baseR"
+      }
+    },
+    {
+      "id": "frameL",
+      "tag": "Рамка: левый край",
+      "select": {
+        "mat": "frameL"
+      }
+    },
+    {
+      "id": "frameM",
+      "tag": "Рамка: средний кусок",
+      "select": {
+        "mat": "frameM"
+      }
+    },
+    {
+      "id": "frameR",
+      "tag": "Рамка: правый край",
+      "select": {
+        "mat": "frameR"
+      }
+    }
+  ],
+  "meta": {
+    "key": "air",
+    "pitch": 71,
+    "front": 11.8,
+    "win": 56.4,
+    "winR": 1.6,
+    "h": 83,
+    "posts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "size": {
+      "1": 83,
+      "2": 154,
+      "3": 225,
+      "4": 296,
+      "5": 367
+    },
+    "seg": {
+      "L": [
+        "baseL",
+        "frameL"
+      ],
+      "M": [
+        "baseM",
+        "frameM"
+      ],
+      "R": [
+        "baseR",
+        "frameR"
+      ]
+    },
+    "cols": [
+      {
+        "n": "белый / дымчатый белый",
+        "art": "ATN22010n",
+        "frame": "#f4f4f2",
+        "base": "#dfe3e6"
+      },
+      {
+        "n": "бежевый / дымчатый белый",
+        "art": "ATN22020n",
+        "frame": "#d1c1b7",
+        "base": "#dfe3e6"
+      },
+      {
+        "n": "алюминий / дымчатый чёрный",
+        "art": "ATN22030n",
+        "frame": "#95999d",
+        "base": "#3a3d40"
+      },
+      {
+        "n": "жемчуг / дымчатый белый",
+        "art": "ATN22040n",
+        "frame": "#dcd9d4",
+        "base": "#dfe3e6"
+      },
+      {
+        "n": "шампань / дымчатый чёрный",
+        "art": "ATN22050n",
+        "frame": "#766b5b",
+        "base": "#3a3d40"
+      },
+      {
+        "n": "мокко / дымчатый чёрный",
+        "art": "ATN22060n",
+        "frame": "#3a3b3a",
+        "base": "#3a3d40"
+      },
+      {
+        "n": "грифель / дымчатый чёрный",
+        "art": "ATN22070n",
+        "frame": "#566469",
+        "base": "#3a3d40"
+      },
+      {
+        "n": "изумруд / дымчатый чёрный",
+        "art": "ATN22080n",
+        "frame": "#2d434b",
+        "base": "#3a3d40"
+      },
+      {
+        "n": "сталь / дымчатый чёрный",
+        "art": "ATN22090n",
+        "frame": "#bbbdbf",
+        "base": "#3a3d40"
+      },
+      {
+        "n": "карбон / дымчатый чёрный",
+        "art": "ATN22100n",
+        "frame": "#34383b",
+        "base": "#3a3d40"
+      },
+      {
+        "n": "аквамарин / дымчатый чёрный",
+        "art": "ATN22110n",
+        "frame": "#0f466e",
+        "base": "#3a3d40"
+      },
+      {
+        "n": "песочный / дымчатый белый",
+        "art": "ATN22120n",
+        "frame": "#cec5b9",
+        "base": "#dfe3e6"
+      },
+      {
+        "n": "лотос / дымчатый белый",
+        "art": "ATN22130n",
+        "frame": "#ecefef",
+        "base": "#dfe3e6"
+      },
+      {
+        "n": "базальт / дымчатый чёрный",
+        "art": "ATN22140n",
+        "frame": "#3d454a",
+        "base": "#3a3d40"
+      },
+      {
+        "n": "белый / дымчатый чёрный",
+        "art": "ATN22510n",
+        "frame": "#f4f4f2",
+        "base": "#3a3d40"
+      },
+      {
+        "n": "шампань / дымчатый белый",
+        "art": "ATN22550n",
+        "frame": "#766b5b",
+        "base": "#dfe3e6"
+      }
+    ]
+  },
+  "ports": []
+}

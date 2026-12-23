@@ -1,0 +1,218 @@
+{
+  "id": "atlas-switch3",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign",
+  "art": "ATN00••31",
+  "name": "Выключатель 3-клавишный AtlasDesign",
+  "source": "модель построена в SolidCraft (../build_atlas.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf и паспорту 988513.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "key1",
+      "tag": "Клавиша 1",
+      "select": {
+        "mat": "key1"
+      }
+    },
+    {
+      "id": "key2",
+      "tag": "Клавиша 2",
+      "select": {
+        "mat": "key2"
+      }
+    },
+    {
+      "id": "key3",
+      "tag": "Клавиша 3",
+      "select": {
+        "mat": "key3"
+      }
+    },
+    {
+      "id": "base",
+      "tag": "Основание под клавишей",
+      "select": {
+        "mat": "base"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Корпус механизма",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "cav",
+      "tag": "Тёмные полости",
+      "select": {
+        "mat": "cav"
+      }
+    },
+    {
+      "id": "lever",
+      "tag": "Клавиши быстрых зажимов",
+      "select": {
+        "mat": "lever"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "sw3"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 55.5,
+    "coverR": 1.2,
+    "front": 18,
+    "back": 24,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "key1",
+        "key2",
+        "key3"
+      ],
+      "inner": [
+        "base",
+        "cav"
+      ],
+      "back": [
+        "body",
+        "lever"
+      ]
+    },
+    "total": 42,
+    "dia": 55,
+    "use": [
+      {
+        "id": "atlas-chassis",
+        "parts": [
+          "support",
+          "mscrew",
+          "clawS",
+          "cscrewS"
+        ]
+      }
+    ],
+    "move": [
+      {
+        "parts": [
+          "key1"
+        ],
+        "kind": "rock",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "at": [
+          0,
+          9,
+          0
+        ],
+        "deg": [
+          0,
+          8.54
+        ]
+      },
+      {
+        "parts": [
+          "key2"
+        ],
+        "kind": "rock",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "at": [
+          0,
+          9,
+          0
+        ],
+        "deg": [
+          0,
+          8.54
+        ]
+      },
+      {
+        "parts": [
+          "key3"
+        ],
+        "kind": "rock",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "at": [
+          0,
+          9,
+          0
+        ],
+        "deg": [
+          0,
+          8.54
+        ]
+      }
+    ],
+    "far": [
+      [
+        -9.7,
+        -27,
+        -8.9,
+        27,
+        "#9a9c9d"
+      ],
+      [
+        8.9,
+        -27,
+        9.7,
+        27,
+        "#9a9c9d"
+      ]
+    ],
+    "arts": [
+      {
+        "k": "31",
+        "art": "ATN00••31",
+        "name": "Выключатель 3-клавишный",
+        "mod": "sw3",
+        "sch": "1+1+1"
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "бежевый": "02",
+      "алюминий": "03",
+      "жемчуг": "04",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "изумруд": "08",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

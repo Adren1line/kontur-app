@@ -1,0 +1,29 @@
+newmtl frameL
+Kd 0.957 0.957 0.949
+Ka 0 0 0
+d 1
+
+newmtl frameM
+Kd 0.957 0.957 0.949
+Ka 0 0 0
+d 1
+
+newmtl frameR
+Kd 0.957 0.957 0.949
+Ka 0 0 0
+d 1
+
+newmtl sealL
+Kd 0.765 0.784 0.796
+Ka 0 0 0
+d 1
+
+newmtl sealM
+Kd 0.765 0.784 0.796
+Ka 0 0 0
+d 1
+
+newmtl sealR
+Kd 0.765 0.784 0.796
+Ka 0 0 0
+d 1

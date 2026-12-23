@@ -1,0 +1,229 @@
+{
+  "id": "atlas-net1",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign",
+  "art": "ATN00••83",
+  "name": "Розетка информационная 1-местная AtlasDesign",
+  "source": "модель построена в SolidCraft (../build_atlas.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover",
+      "tag": "Накладка",
+      "select": {
+        "mat": "cover"
+      }
+    },
+    {
+      "id": "jack",
+      "tag": "Модуль keystone",
+      "select": {
+        "mat": "jack"
+      }
+    },
+    {
+      "id": "port8",
+      "tag": "Гнездо RJ45",
+      "select": {
+        "mat": "port8"
+      }
+    },
+    {
+      "id": "cav8",
+      "tag": "Гнездо RJ45: дно",
+      "select": {
+        "mat": "cav8"
+      }
+    },
+    {
+      "id": "pin8",
+      "tag": "Контакты RJ45",
+      "select": {
+        "mat": "pin8"
+      }
+    },
+    {
+      "id": "port6",
+      "tag": "Гнездо RJ11",
+      "select": {
+        "mat": "port6"
+      }
+    },
+    {
+      "id": "cav6",
+      "tag": "Гнездо RJ11: дно",
+      "select": {
+        "mat": "cav6"
+      }
+    },
+    {
+      "id": "pin6",
+      "tag": "Контакты RJ11",
+      "select": {
+        "mat": "pin6"
+      }
+    },
+    {
+      "id": "hold",
+      "tag": "Держатель",
+      "select": {
+        "mat": "hold"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "ks1",
+      "rj",
+      "tel"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 55.5,
+    "coverR": 1.2,
+    "front": 12,
+    "back": 26,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover"
+      ],
+      "inner": [
+        "jack",
+        "port8",
+        "cav8",
+        "pin8",
+        "port6",
+        "cav6",
+        "pin6"
+      ],
+      "back": [
+        "hold"
+      ]
+    },
+    "total": 38,
+    "dia": 55,
+    "use": [
+      {
+        "id": "atlas-chassis",
+        "parts": [
+          "support",
+          "mscrew",
+          "tray",
+          "claw",
+          "cscrew"
+        ]
+      }
+    ],
+    "opt": [
+      "jack",
+      "port8",
+      "cav8",
+      "pin8",
+      "port6",
+      "cav6",
+      "pin6"
+    ],
+    "far": [
+      [
+        -8.8,
+        -16.5,
+        8.8,
+        3,
+        "#8d9296"
+      ]
+    ],
+    "arts": [
+      {
+        "k": "83",
+        "art": "ATN00••83",
+        "name": "Розетка RJ45 кат. 5e",
+        "mod": "rj",
+        "parts": [
+          "jack",
+          "port8",
+          "cav8",
+          "pin8"
+        ]
+      },
+      {
+        "k": "86",
+        "art": "ATN00••86",
+        "name": "Розетка RJ45 кат. 6A экранированная",
+        "mod": "rj",
+        "parts": [
+          "jack",
+          "port8",
+          "cav8",
+          "pin8"
+        ],
+        "noCol": [
+          "08",
+          "11"
+        ],
+        "tint": {
+          "jack": "#b9bfc5",
+          "port8": "#b9bfc5"
+        }
+      },
+      {
+        "k": "81",
+        "art": "ATN00••81",
+        "name": "Розетка телефонная RJ11",
+        "mod": "tel",
+        "parts": [
+          "jack",
+          "port6",
+          "cav6",
+          "pin6"
+        ],
+        "noCol": [
+          "08",
+          "11"
+        ]
+      },
+      {
+        "k": "84",
+        "art": "ATN00••84",
+        "name": "Накладка Keystone 1-местная",
+        "mod": "ks1",
+        "noCol": [
+          "08",
+          "11"
+        ],
+        "back": 22
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "бежевый": "02",
+      "алюминий": "03",
+      "жемчуг": "04",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "изумруд": "08",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

@@ -1,0 +1,257 @@
+{
+  "id": "atlas-usbpd",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign",
+  "art": "ATN00••29",
+  "name": "Розетка USB PD AtlasDesign",
+  "source": "модель построена в SolidCraft (../build_atlas.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover",
+      "tag": "Накладка",
+      "select": {
+        "mat": "cover"
+      }
+    },
+    {
+      "id": "mark",
+      "tag": "Маркировка",
+      "select": {
+        "mat": "mark"
+      }
+    },
+    {
+      "id": "bezCR",
+      "tag": "USB C, правый: обойма",
+      "select": {
+        "mat": "bezCR"
+      }
+    },
+    {
+      "id": "shellCR",
+      "tag": "USB C, правый: оболочка",
+      "select": {
+        "mat": "shellCR"
+      }
+    },
+    {
+      "id": "tongueCR",
+      "tag": "USB C, правый: язычок",
+      "select": {
+        "mat": "tongueCR"
+      }
+    },
+    {
+      "id": "pinCR",
+      "tag": "USB C, правый: контакты",
+      "select": {
+        "mat": "pinCR"
+      }
+    },
+    {
+      "id": "mark45",
+      "tag": "Маркировка 1,5 A / 3 A 45 W",
+      "select": {
+        "mat": "mark45"
+      }
+    },
+    {
+      "id": "bezAL",
+      "tag": "USB A, левый: обойма",
+      "select": {
+        "mat": "bezAL"
+      }
+    },
+    {
+      "id": "shellAL",
+      "tag": "USB A, левый: оболочка",
+      "select": {
+        "mat": "shellAL"
+      }
+    },
+    {
+      "id": "tongueAL",
+      "tag": "USB A, левый: язычок",
+      "select": {
+        "mat": "tongueAL"
+      }
+    },
+    {
+      "id": "pinAL",
+      "tag": "USB A, левый: контакты",
+      "select": {
+        "mat": "pinAL"
+      }
+    },
+    {
+      "id": "mark65",
+      "tag": "Маркировка 3,25 A",
+      "select": {
+        "mat": "mark65"
+      }
+    },
+    {
+      "id": "plate65",
+      "tag": "Плашка 65W",
+      "select": {
+        "mat": "plate65"
+      }
+    },
+    {
+      "id": "num65",
+      "tag": "Надпись 65W",
+      "select": {
+        "mat": "num65"
+      }
+    },
+    {
+      "id": "hold",
+      "tag": "Держатель",
+      "select": {
+        "mat": "hold"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Корпус механизма",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "term",
+      "tag": "Зажимы",
+      "select": {
+        "mat": "term"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "usb"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 55.3,
+    "coverR": 1.2,
+    "front": 10.5,
+    "back": 30.2,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover"
+      ],
+      "inner": [
+        "mark",
+        "bezCR",
+        "shellCR",
+        "tongueCR",
+        "pinCR",
+        "mark45",
+        "bezAL",
+        "shellAL",
+        "tongueAL",
+        "pinAL",
+        "mark65",
+        "plate65",
+        "num65"
+      ],
+      "back": [
+        "hold",
+        "body",
+        "term"
+      ]
+    },
+    "total": 40.7,
+    "box": [
+      51,
+      51
+    ],
+    "use": [
+      {
+        "id": "atlas-chassis",
+        "parts": [
+          "support",
+          "mscrew"
+        ]
+      }
+    ],
+    "opt": [
+      "mark45",
+      "mark65",
+      "plate65",
+      "num65",
+      "bezAL",
+      "shellAL",
+      "tongueAL",
+      "pinAL"
+    ],
+    "far": [
+      [
+        -15.7,
+        -15.4,
+        15.7,
+        -7.4,
+        "#33383c"
+      ]
+    ],
+    "arts": [
+      {
+        "k": "29",
+        "art": "ATN00••29",
+        "name": "Розетка USB A+C 45 Вт",
+        "mod": "usb",
+        "parts": [
+          "mark45",
+          "bezAL",
+          "shellAL",
+          "tongueAL",
+          "pinAL"
+        ]
+      },
+      {
+        "k": "27",
+        "art": "ATN00••27",
+        "name": "Розетка USB C 65 Вт",
+        "mod": "usb",
+        "parts": [
+          "mark65",
+          "plate65",
+          "num65"
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "бежевый": "02",
+      "алюминий": "03",
+      "жемчуг": "04",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "изумруд": "08",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

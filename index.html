@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-YFyz+RUEz+476YcCToR0JwrJbJV+ED7Mm+Ld9GlTG4E=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-ArqjGeOhxnlF8YIxbR5VuGW47SO+LhvgMTSV38my/rg=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14867,7 +14867,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.262</div>
+  <div class="kl-ver">v59.263</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -22034,7 +22034,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.262';
+const APP_VER = '59.263';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -72875,26 +72875,56 @@ function mf3AxisT(ev, P0, d) {
 
 
 
+
 /* ---------- modular wiring devices: frame + mechanisms + back boxes ---------- */
+/** What a post is connected to: the name and the cable (the row «Подключение» of the panel). */
+const PORTS = {
+  pw: '230 В: L, N, PE',
+  sw: '230 В: L и линии к светильникам',
+  mot: '230 В: L, N и линии «вверх» / «вниз» к приводу',
+  lan: 'витая пара (UTP), 8 жил',
+  tel: 'телефон (UTP), 4 жилы',
+  tv: 'коаксиальный кабель 75 Ом',
+  hdmi: 'кабель HDMI (разъёмы А-А)',
+  audio: 'акустический кабель, 2 жилы'
+};
+/** Kinds of posts: n — the name, f — socket / switch / any, weak — no 230 V in it, port — what it is connected to (PORTS). */
 const MODK = {
-  s: { n: 'Розетка 2К+З', f: 'socket' },
-  su: { n: 'Розетка 2К+З с USB', f: 'socket' },
-  sc: { n: 'Розетка 2К+З с крышкой IP44', f: 'socket' },
-  s32: { n: 'Розетка силовая 32 А', f: 'socket' },
-  tv: { n: 'Розетка ТВ', f: 'socket', weak: 1 },
-  rj: { n: 'Розетка RJ45', f: 'socket', weak: 1 },
-  rj2: { n: 'Розетка 2×RJ45', f: 'socket', weak: 1 },
-  sw1: { n: 'Выключатель 1-клавишный', f: 'switch' },
-  sw2: { n: 'Выключатель 2-клавишный', f: 'switch' },
-  swp: { n: 'Переключатель проходной', f: 'switch' },
-  swx: { n: 'Переключатель перекрёстный', f: 'switch' },
-  swp2: { n: 'Переключатель проходной 2-клавишный', f: 'switch' },
-  swx2: { n: 'Переключатель перекрёстный 2-клавишный', f: 'switch' },
-  dim: { n: 'Светорегулятор', f: 'switch' },
-  btn: { n: 'Кнопка (звонок / импульсное реле)', f: 'switch' },
-  therm: { n: 'Терморегулятор тёплого пола', f: 'switch' },
+  s: { n: 'Розетка 2К+З', f: 'socket', port: ['pw'] },
+  su: { n: 'Розетка 2К+З с USB', f: 'socket', port: ['pw'] },
+  sc: { n: 'Розетка 2К+З с крышкой IP44', f: 'socket', port: ['pw'] },
+  s32: { n: 'Розетка силовая 32 А', f: 'socket', port: ['pw'] },
+  usb: { n: 'Розетка USB (зарядная)', f: 'socket', port: ['pw'] },
+  tv: { n: 'Розетка ТВ', f: 'socket', weak: 1, port: ['tv'] },
+  rj: { n: 'Розетка RJ45', f: 'socket', weak: 1, port: ['lan'] },
+  rj2: { n: 'Розетка 2×RJ45', f: 'socket', weak: 1, port: ['lan', 'lan'] },
+  tvrj: { n: 'Розетка ТВ + RJ45', f: 'socket', weak: 1, port: ['tv', 'lan'] },
+  tel: { n: 'Розетка телефонная RJ11', f: 'socket', weak: 1, port: ['tel'] },
+  hdmi: { n: 'Розетка HDMI', f: 'socket', weak: 1, port: ['hdmi'] },
+  rjh: { n: 'Розетка RJ45 + HDMI', f: 'socket', weak: 1, port: ['lan', 'hdmi'] },
+  audio: { n: 'Аудиорозетка', f: 'socket', weak: 1, port: ['audio'] },
+  ks1: { n: 'Накладка Keystone, 1 место', f: 'socket', weak: 1, port: ['lan'] },
+  ks2: { n: 'Накладка Keystone, 2 места', f: 'socket', weak: 1, port: ['lan', 'lan'] },
+  sw1: { n: 'Выключатель 1-клавишный', f: 'switch', port: ['sw'] },
+  sw2: { n: 'Выключатель 2-клавишный', f: 'switch', port: ['sw'] },
+  sw3: { n: 'Выключатель 3-клавишный', f: 'switch', port: ['sw'] },
+  swp: { n: 'Переключатель проходной', f: 'switch', port: ['sw'] },
+  swx: { n: 'Переключатель перекрёстный', f: 'switch', port: ['sw'] },
+  swp2: { n: 'Переключатель проходной 2-клавишный', f: 'switch', port: ['sw'] },
+  swx2: { n: 'Переключатель перекрёстный 2-клавишный', f: 'switch', port: ['sw'] },
+  dim: { n: 'Светорегулятор', f: 'switch', port: ['sw'] },
+  btn: { n: 'Кнопка (звонок / импульсное реле)', f: 'switch', port: ['sw'] },
+  btn2: { n: 'Кнопка 2-клавишная', f: 'switch', port: ['sw'] },
+  shut: { n: 'Выключатель жалюзи', f: 'switch', port: ['mot'] },
+  card: { n: 'Выключатель карточный', f: 'switch', port: ['sw'] },
+  therm: { n: 'Терморегулятор тёплого пола', f: 'switch', port: ['pw'] },
+  cable: { n: 'Вывод кабеля', f: 'any' },
+  adap: { n: 'Адаптер 45 × 45', f: 'any' },
   blank: { n: 'Заглушка', f: 'any' }
 };
+/** Groups of the list of the posts. */
+const MOD_GRP = v =>
+  v.f === 'switch' ? 'Выключатели и управление' : v.f === 'any' ? 'Прочее' : v.weak ? 'Слаботочные' : 'Розетки 230 В';
 const DEF_MODS = {
   sock1: ['s'],
   sock2: ['s', 's'],
@@ -72926,13 +72956,17 @@ function mechRows(e, b) {
 function blkPanel(e) {
   const b = blkNorm(e.blk);
   const n = Math.max(1, b.posts | 0);
-  const allowed = Object.entries(MODK).filter(([k, v]) => v.f === 'any' || v.f === (DEVK[e.kind] || {}).f || true);
+  const kinds = Object.entries(MODK).map(([k, v]) => [k, v.n, MOD_GRP(v)]);
   let rows = '';
-  for (let i = 0; i < n; i++)
-    rows += cR(
-      `Пост ${i + 1}`,
-      `<select data-x="blk.mods.${i}">${allowed.map(([k, v]) => `<option value="${k}" ${b.mods[i] === k ? 'selected' : ''}>${esc(v.n)}</option>`).join('')}</select>`
-    );
+  for (let i = 0; i < n; i++) {
+    const V = postVersions(b, i),
+      port = (MODK[b.mods[i]] || {}).port || [],
+      ip = mech44Art(b, b.mods[i]);
+    rows += xRows(e, [[`Пост ${i + 1}`, 'blk.mods.' + i, 's', kinds]]);
+    if (ip != null) rows += cR('↳ артикул IP44', ip || 'нет: механизмы IP20 в эту рамку не ставятся');
+    else if (V.length) rows += xRows(e, [['↳ артикул', 'blk.vers.' + i, 's', [['', 'не указан'], ...V]]]);
+    if (port.length) rows += cR('↳ подключение', [...new Set(port)].map(p => PORTS[p]).join('; '));
+  }
   const ks = switchKeys(e);
   if (ks.length) {
     const lights = S.ents.filter(l => isLight(l) && visible(l));
@@ -72995,9 +73029,23 @@ function onBlockFieldSet(e, p, v) {
   if (p === 'blk.posts') {
     const n = +v;
     b.posts = n;
-    while (b.mods.length < n) b.mods.push(b.mods[b.mods.length - 1] || 'blank');
+    // a new post repeats the last one with its version
+    for (let i = b.mods.length; i < n; i++) {
+      b.mods.push(b.mods[i - 1] || 'blank');
+      if (b.vers && b.vers[i - 1]) b.vers[i] = b.vers[i - 1];
+    }
     b.mods.length = n;
+    for (const i of Object.keys(b.vers || {})) if (+i >= n) delete b.vers[i];
   }
+  if (p.startsWith('blk.mods.')) {
+    // another mechanism — its first article
+    const i = p.slice(9),
+      d = defVers([v])[0];
+    b.vers = { ...b.vers };
+    if (d) b.vers[i] = d;
+    else delete b.vers[i];
+  }
+  if (p === 'blk.frame') b.fcol = 'как механизм';
   if (p === 'blk.series') {
     b.fcol = 'как механизм';
     if (serKey(b) !== 'gal') b.fmat = 'plastic';
@@ -73022,6 +73070,20 @@ const MOD2K = {
   swp2: 'swp2',
   swx: 'swx',
   swx2: 'swx2',
+  usb: 'usb',
+  tvrj: 'tvrj',
+  tel: 'tel',
+  hdmi: 'hdmi',
+  rjh: 'rjh',
+  audio: 'audio',
+  ks1: 'rj45',
+  ks2: 'rj45',
+  sw3: 'sw3',
+  btn2: 'sw2',
+  shut: 'shut',
+  card: 'card',
+  cable: 'cable',
+  adap: 'adap',
   dim: 'dim',
   btn: 'sw1',
   therm: 'dim',
@@ -73090,25 +73152,77 @@ function drawBlkPosts(e, G_) {
       seg(L(-0.6 * r, 0), L(0.6 * r, 0));
       const st = k === 'sock32' ? [-0.35, 0, 0.35] : [0];
       for (const uu of st) seg(L(uu * r, 0.6 * r), L(uu * r, 1.25 * r));
-      if (!(MODK[m] || {}).weak && k !== 'sockUSB') seg(L(-0.42 * r, 1.25 * r), L(0.42 * r, 1.25 * r));
+      if (!(MODK[m] || {}).weak && k !== 'sockUSB' && k !== 'usb') seg(L(-0.42 * r, 1.25 * r), L(0.42 * r, 1.25 * r));
+      if (k === 'usb') {
+        // charging sockets only: the port without the bar of an outlet, crossed inside
+        pathPoly([L(-0.2 * r, 1.25 * r), L(0.2 * r, 1.25 * r), L(0.2 * r, 1.65 * r), L(-0.2 * r, 1.65 * r)]);
+        ctx.stroke();
+        seg(L(-0.1 * r, 1.45 * r), L(0.1 * r, 1.45 * r));
+      }
       if (k === 'sockUSB') {
         pathPoly([L(-0.2 * r, 1.25 * r), L(0.2 * r, 1.25 * r), L(0.2 * r, 1.6 * r), L(-0.2 * r, 1.6 * r)]);
         ctx.stroke();
       }
-      if (k === 'tv') circ(L(0, 1.45 * r), 0.2 * r);
-      if (k === 'rj45') {
-        pathPoly([L(-0.24 * r, 1.25 * r), L(0.24 * r, 1.25 * r), L(0, 1.7 * r)]);
+      // the low-current ports: a circle — TV, a triangle — RJ45, a small square — RJ11, a trapezium — HDMI, two circles — audio
+      const tri = u => {
+        pathPoly([L((u - 0.24) * r, 1.25 * r), L((u + 0.24) * r, 1.25 * r), L(u * r, 1.7 * r)]);
         ctx.stroke();
+      };
+      const trap = u => {
+        pathPoly([
+          L((u - 0.3) * r, 1.25 * r),
+          L((u + 0.3) * r, 1.25 * r),
+          L((u + 0.17) * r, 1.55 * r),
+          L((u - 0.17) * r, 1.55 * r)
+        ]);
+        ctx.stroke();
+      };
+      if (k === 'tv') circ(L(0, 1.45 * r), 0.2 * r);
+      if (k === 'rj45') tri(0);
+      if (k === 'hdmi') trap(0);
+      if (k === 'tel') {
+        pathPoly([L(-0.18 * r, 1.25 * r), L(0.18 * r, 1.25 * r), L(0.18 * r, 1.6 * r), L(-0.18 * r, 1.6 * r)]);
+        ctx.fill();
+      }
+      if (k === 'tvrj' || k === 'rjh') {
+        seg(L(-0.36 * r, 1.25 * r), L(0.36 * r, 1.25 * r));
+        tri(-0.36);
+        if (k === 'rjh') trap(0.36);
+        else circ(L(0.36 * r, 1.45 * r), 0.2 * r);
+      }
+      if (k === 'audio') {
+        circ(L(-0.2 * r, 1.42 * r), 0.16 * r);
+        circ(L(0.2 * r, 1.42 * r), 0.16 * r);
       }
     } else if (F === 'switch') {
       const ks = keysBy.filter(x => x.post === i + 1);
       const used = ks.some(x => lightsOf.get(x.id));
       const c = L(0, 0.75 * r);
       circ(c, 0.26 * r, used);
-      if (k === 'sw1' || k === 'dim') stem(c, Math.PI / 4, 0.95 * r, 1);
+      if (k === 'sw1' || k === 'dim' || k === 'card' || k === 'sw3') stem(c, Math.PI / 4, 0.95 * r, 1);
       if (k === 'sw2') {
         stem(c, Math.PI / 4, 0.95 * r, 1);
         stem(c, (Math.PI * 3) / 4, 0.95 * r, -1);
+      }
+      if (k === 'sw3') {
+        stem(c, Math.PI / 2, 0.95 * r, 1);
+        stem(c, (Math.PI * 3) / 4, 0.95 * r, -1);
+      }
+      if (k === 'shut') {
+        // the arrows «up» and «down»
+        for (const [u, d] of [
+          [-0.45, 1],
+          [0.45, -1]
+        ]) {
+          const v = 1.3;
+          seg(L(u * r, (v - 0.3) * r), L(u * r, (v + 0.3) * r));
+          seg(L(u * r, (v + d * 0.3) * r), L((u - 0.13) * r, (v + d * 0.08) * r));
+          seg(L(u * r, (v + d * 0.3) * r), L((u + 0.13) * r, (v + d * 0.08) * r));
+        }
+      }
+      if (k === 'card') {
+        pathPoly([L(-0.5 * r, 1.15 * r), L(-0.1 * r, 1.15 * r), L(-0.1 * r, 1.75 * r), L(-0.5 * r, 1.75 * r)]);
+        ctx.stroke();
       }
       if (k === 'swp') {
         stem(c, Math.PI / 4, 0.95 * r, 1);
@@ -73129,6 +73243,14 @@ function drawBlkPosts(e, G_) {
       }
       if (k === 'dim') seg(L(-0.45 * r, 0.35 * r), L(0.45 * r, 1.15 * r));
       seg(L(0, 0.05 * r), L(0, 0.49 * r));
+    } else if (k === 'cable') {
+      // an outlet of a cable: a circle on the wall and the free end
+      circ(L(0, 0.35 * r), 0.3 * r);
+      seg(L(0, 0.65 * r), L(0, 1.45 * r));
+      circ(L(0, 1.55 * r), 0.1 * r, true);
+    } else if (k === 'adap') {
+      pathPoly([L(-0.35 * r, 0.2 * r), L(0.35 * r, 0.2 * r), L(0.35 * r, 0.9 * r), L(-0.35 * r, 0.9 * r)]);
+      ctx.stroke();
     } else {
       seg(L(-0.3 * r, 0.3 * r), L(0.3 * r, 0.9 * r));
       seg(L(0.3 * r, 0.3 * r), L(-0.3 * r, 0.9 * r));
@@ -74746,6 +74868,7 @@ const WIRECOL = {
   sockPow: '#9b6cf2',
   rj45: '#62d0a0',
   tv: '#a6d36a',
+  av: '#8fd0a8',
   lv: '#c9a6f2',
   feed: '#e86a5a'
 };
@@ -74760,6 +74883,7 @@ const WKN = {
   sockPow: 'Силовые розетки (≥4 мм² / 32 А)',
   rj45: 'Интернет UTP',
   tv: 'ТВ коаксиальный',
+  av: 'HDMI и аудио',
   lv: 'Подсветка 12–48 В',
   feed: 'Питание от щита'
 };
@@ -74768,6 +74892,7 @@ function wireKind(e) {
   const c = String(e.cable || '');
   if (/UTP/.test(c)) return 'rj45';
   if (/RG/.test(c)) return 'tv';
+  if (/HDMI|акуст/i.test(c)) return 'av';
   const mm = cableMm(c) || 0;
   const ends = [e.from, e.to].map(id => (id != null ? byId(id) : null)).filter(d => d && d.type === 'dev');
   if (ends.some(d => isLV(d))) return 'lv';
@@ -74785,7 +74910,7 @@ function wireKind(e) {
     if (ms.some(m => /^swx/.test(m))) return 'swx';
     if (ms.some(m => /^swp/.test(m))) return 'swp';
     if (ms.includes('dim')) return 'dim';
-    if (ms.some(m => m === 'sw1' || m === 'sw2')) return 'sw';
+    if (ms.some(m => ['sw1', 'sw2', 'sw3', 'btn2', 'card'].includes(m))) return 'sw';
   }
   // power lines first, whichever end is «from»: a 32 A socket, a thick cable or a dedicated group
   const allM = ends.flatMap(d => (d.blk ? (d.blk.mods || []).slice(0, d.blk.posts || 1) : [d.kind]));
@@ -74812,6 +74937,10 @@ function wireKind(e) {
     if (ms.some(m => m === 'rj45' || m === 'rj' || m === 'rj2') && !ms.some(m => m === 's' || m === 'su'))
       return 'rj45';
     if (ms.includes('tv') && ms.length === 1) return 'tv';
+    // the rest of the low-current posts, when no post of the block takes 230 V: by the first port
+    const pt = ms.flatMap(m => (MODK[m] || {}).port || []);
+    if (pt.length && ms.every(m => (MODK[m] || {}).weak || modF(m) === 'any'))
+      return { lan: 'rj45', tel: 'rj45', tv: 'tv' }[pt[0]] || 'av';
     if (ms.some(m => modF(m) === 'socket')) return 'sock';
     if (ms.some(m => (DEVK[m] || {}).f === 'light')) return 'light';
   }
@@ -76757,7 +76886,7 @@ function wireFlowInfo(w) {
   const mm = cableMm(String(cable || ''));
   if (mm) rows.push(['Сечение', `${wfx(mm)} мм²`]);
   const k = wireKind(w);
-  if (k !== 'lv' && k !== 'rj45' && k !== 'tv') rows.push(['Напряжение', '230 В']);
+  if (k !== 'lv' && k !== 'rj45' && k !== 'tv' && k !== 'av') rows.push(['Напряжение', '230 В']);
   const P = flowPathOf(w);
   const L = P && P.load;
   if (L) {
@@ -76799,7 +76928,7 @@ flowInfoProvider('wire', wireFlowInfo);
 
 function wireClass(e) {
   const k = wireKind(e);
-  return k === 'rj45' || k === 'tv'
+  return k === 'rj45' || k === 'tv' || k === 'av'
     ? 'low'
     : k === 'lv'
       ? 'lv'
@@ -77409,7 +77538,7 @@ function wireJointsSpec(put) {
   }
 }
 /* ---------- switch keys: one line per key, empty / unconnected detection ---------- */
-const KEYS_N = { sw1: 1, sw2: 2, swp: 1, swp2: 2, swx: 1, swx2: 2, dim: 1, btn: 1 };
+const KEYS_N = { sw1: 1, sw2: 2, swp: 1, swp2: 2, swx: 1, swx2: 2, dim: 1, btn: 1, sw3: 3, btn2: 2, card: 1 };
 const isSwitch = d =>
   !!(
     d &&
@@ -110261,8 +110390,11 @@ defineTools({
 /**
  * blocks/electrical/devices-3d
  *
- * 3D models of socket/switch blocks: frames with a window per post, mechanisms (Schuko, RJ45, TV, keys).
+ * 3D models of socket/switch blocks. AtlasDesign (and what the user's own series has no model for): the frames and mechanisms of the library (frame-models.js,
+ * mech-models.js) near the camera, plain stand-ins of the same sizes from afar and while the files are loading. ArtGallery and the flush series: a frame with a
+ * window per post and mechanisms (RJ45, TV, keys) made here.
  */
+
 
 
 
@@ -110330,7 +110462,7 @@ function fRing(F_cx, F_cz, P) {
   return P.map(([u, v, w]) => [u, -w, v]);
 }
 const MSTY = {
-  atlas: { base: 8, top: 13.6, rr: 2.4, r: 7, kt: 1.2, fTop: 10.6 },
+  atlas: { base: 0.1, top: 12, rr: 0.4, r: 1.2, kt: 0, fTop: 11.8 },
   gal: { base: 7.2, top: 9.6, rr: 0.5, r: 2.2, kt: 0, fTop: 8.6 },
   flush: { base: -2, top: 1.6, rr: 0.4, r: 2, kt: 0, fTop: 0 }
 };
@@ -110396,27 +110528,39 @@ function lidIP44(mb, cx, cz, T) {
   mb.smooth(false);
 }
 /**
- * A post with a mechanism of the library (mech-models.js): the model near the camera, its plain stand-in (mechSocket2 with the sizes of the model) from
- * afar and while the file is loading. The part behind the finish — only with a backbox in the wall; on a phone (meshState.lite) — the face alone, always.
+ * A post with a mechanism of the library (mech-models.js): the model near the camera, its plain stand-in with the sizes of the model from afar and while
+ * the file is loading. The part behind the finish — only with a backbox in the wall; on a phone (meshState.lite) — the face alone, always.
  * @param {object} mb mesh builder
  * @param {number} cx middle of the post
  * @param {number} cz
- * @param {object} rec record of the mechanism
- * @param {{k:string, mc:string, sink:number, back:boolean}} o k — kind of the post, mc — the colour, sink — the shift into the wall, back — the part behind the finish
+ * @param {{k:string, rec:object, a:object}} q the mechanism of the post (postMech)
+ * @param {{mc:string, sink:number, back:boolean}} o mc — the colour, sink — the shift into the wall, back — the part behind the finish
  */
-function mechModel(mb, cx, cz, rec, o) {
-  const M = rec.meta,
-    red = o.k === 's32',
+function mechModel(mb, cx, cz, q, o) {
+  const { k, rec, a } = q,
+    M = rec.meta,
+    red = k === 's32',
     lite = meshState.lite,
-    ready = libModelReady(rec.id);
+    ready = mechReady(rec);
   const col = id => (M.groups.face.includes(id) ? (red ? (id === 'cover' ? '#c94a3a' : '#b33f31') : o.mc) : null);
   const groups = o.back && !lite ? ['face', 'inner', 'plate', 'back'] : ['face', 'inner'];
   if (!lite) mb.lod('n');
-  mechPut(mb, rec, cx, cz, { groups, sink: o.sink, col });
+  mechPut(mb, rec, cx, cz, { groups, a, sink: o.sink, col });
   if (!ready || !lite) {
     mb.lod(ready ? 'f' : '');
-    const T = M.front - o.sink - 0.1;
-    mechSocket2(mb, cx, cz, { base: 0.1, top: T, rr: 0.4, r: M.coverR, a: M.cover / 2 - 0.05 }, o.mc, o.k);
+    // a slanted key: the middle of its face
+    const T = M.front - o.sink - (M.move && M.move[0].kind === 'rock' ? 2 : 0.1);
+    const st = { base: 0.1, top: T, rr: 0.4, r: M.coverR, a: Math.min(M.cover, 55.5) / 2 - 0.05 };
+    if (MODK[k].f === 'socket' && !MODK[k].weak && k !== 'usb') mechSocket2(mb, cx, cz, st, o.mc, k);
+    else {
+      mb.smooth(true);
+      mb.tag('Механизм: ' + (a.name || MODK[k].n));
+      const top = insPlate(mb, cx, cz, st, o.mc);
+      mb.smooth(false);
+      sanCap(mb, top, o.mc);
+      const F = faceMB(mb, cx, cz);
+      for (const [u0, v0, u1, v1, c] of M.far || []) F.box(u0, v0, T, u1, v1, T + 0.2, c);
+    }
   }
   mb.lod('');
 }
@@ -110430,12 +110574,12 @@ function mechKey2(mb, cx, cz, st, mc, n, ind, kind) {
   const kw = n === 2 ? 13.4 : 27.2;
   for (const u of us) {
     mb.tag(n === 2 ? 'Клавиша (2 шт)' : 'Клавиша');
-    const kr = serKeyR(st);
+    const kr = 1.6;
     const R0 = rrRing2(cx + u, cz, kw, 27.2, kr, T - 1.6),
       R1 = rrRing2(cx + u, cz, kw, 27.2, kr, T - 0.4),
       R2 = rrRing2(cx + u, cz, kw - 0.6, 26.6, Math.max(0, kr - 0.6), T + st.kt * 0.6),
       R3 = rrRing2(cx + u, cz, kw - 1.4, 25.8, Math.max(0, kr - 1.4), T + st.kt);
-    // AtlasDesign: мягкая выпуклая клавиша-качель; ArtGallery: плоская клавиша заподлицо
+    // ArtGallery: плоская клавиша заподлицо
     for (const R of [R2, R3])
       R.forEach(p => {
         p[2] += st.kt * 0.5 * ((p[1] - cz) / 27);
@@ -110462,7 +110606,6 @@ function mechKey2(mb, cx, cz, st, mc, n, ind, kind) {
   }
   mb.smooth(false);
 }
-const serKeyR = st => (st === MSTY.atlas ? 6 : 1.6);
 function mechRJ2(mb, cx, cz, st, mc, dual) {
   const F = faceMB(mb, cx, cz);
   const dark = '#1f2327';
@@ -110528,29 +110671,21 @@ function mechBlank2(mb, cx, cz, st, mc, k) {
   }
   mb.smooth(false);
 }
-/* frame: outer soft (AtlasDesign) or thin flat (ArtGallery) profile, one window per post; recs — the records of the mechanisms with a model of their own
-   (the window goes by their face plate) */
-function frameS(mb, cx, cz, W, H, n, orient, fc, sk, recs = []) {
+/* frame: a thin flat profile, one window per post (ArtGallery; the stand-in of a frame of the library — with its thickness and window, `win`);
+   recs — the records of the mechanisms with a model of their own (the window of ArtGallery goes by their face plate) */
+function frameS(mb, cx, cz, W, H, n, orient, fc, sk, recs = [], win = 0) {
   const st = MSTY[sk] || MSTY.atlas;
   const T = st.fTop;
+  const R = sk === 'gal' ? 3 : 1.5;
   const ring = (a, b, r, w) => fRing(cx, cz, rrRing2(cx, cz, a, b, r, w));
   mb.smooth(true);
   mb.tag(sk === 'gal' ? 'Рамка ArtGallery' : 'Рамка AtlasDesign');
-  const outer =
-    sk === 'gal'
-      ? [
-          ring(W / 2, H / 2, 3, 0),
-          ring(W / 2, H / 2, 3, T - 0.6),
-          ring(W / 2 - 0.35, H / 2 - 0.35, 2.65, T - 0.12),
-          ring(W / 2 - 0.7, H / 2 - 0.7, 2.3, T)
-        ]
-      : [
-          ring(W / 2, H / 2, 13, 0),
-          ring(W / 2 - 0.3, H / 2 - 0.3, 12.7, 5.5),
-          ring(W / 2 - 1.2, H / 2 - 1.2, 11.8, 8.6),
-          ring(W / 2 - 2.8, H / 2 - 2.8, 10.2, 10.1),
-          ring(W / 2 - 4.8, H / 2 - 4.8, 8.2, T)
-        ];
+  const outer = [
+    ring(W / 2, H / 2, R, 0),
+    ring(W / 2, H / 2, R, T - 0.6),
+    ring(W / 2 - 0.35, H / 2 - 0.35, R - 0.35, T - 0.12),
+    ring(W / 2 - 0.7, H / 2 - 0.7, R - 0.7, T)
+  ];
   sanLoft(mb, outer, fc, false, false);
   const bw = orient === 'v' ? 35.5 : n * 35.5,
     bh = orient === 'v' ? n * 35.5 : 35.5;
@@ -110559,19 +110694,33 @@ function frameS(mb, cx, cz, W, H, n, orient, fc, sk, recs = []) {
   for (let i = 0; i < n; i++) {
     const o = (i - (n - 1) / 2) * 71;
     const M = recs[i] && recs[i].meta,
-      wa = M ? M.cover / 2 + WIN_GAP : 28.7,
+      wa = win ? win / 2 : M ? M.cover / 2 + WIN_GAP : 28.7,
       wr = M ? M.coverR + WIN_GAP : st.r + 0.6;
     const ux = orient === 'v' ? 0 : o,
       vz = orient === 'v' ? -o : 0;
     const rg = (a, b, r, w) => fRing(cx, cz, rrRing2(cx + ux, cz + vz, a, b, r, w));
     const cell = rg(35.5, 35.5, 0, T),
-      w0 = rg(wa + (sk === 'gal' ? 0.3 : 1.1), wa + (sk === 'gal' ? 0.3 : 1.1), wr + (sk === 'gal' ? 0.3 : 1.1), T),
-      w1 = rg(wa, wa, wr, T - (sk === 'gal' ? 0.3 : 1.2)),
+      w0 = rg(wa + 0.3, wa + 0.3, wr + 0.3, T),
+      w1 = rg(wa, wa, wr, T - 0.3),
       w2 = rg(wa, wa, wr, 0);
     sanStrip(mb, cell, w0, fc);
     sanLoft(mb, [w0, w1, w2], fc, false, false);
   }
   mb.smooth(false);
+}
+/** The frame of the library (frame-models.js) near the camera, a flat frame of the same outline from afar and while the file is loading. */
+function frameModel(mb, rec, b, n, z, fc) {
+  const lite = meshState.lite,
+    ready = libModelReady(rec.id),
+    [L, H] = frameDims(rec, n);
+  if (!lite) mb.lod('n');
+  framePut(mb, rec, b, z, fc);
+  if (!ready || !lite) {
+    mb.lod(ready ? 'f' : '');
+    const v = b.orient === 'v';
+    frameS(mb, 0, z, v ? H : L, v ? L : H, n, v ? 'v' : 'h', fc, 'atlas', [], rec.meta.win);
+  }
+  mb.lod('');
 }
 function blkMeshes(e) {
   const b = blkNorm(e.blk),
@@ -110587,7 +110736,8 @@ function blkMeshes(e) {
   const mc = mechHex(b);
   const box = devBackbox(e);
   const skinned = k => own && !!skinGet('el.mech.' + k);
-  const recs = Array.from({ length: n }, (_, i) => (skinned(b.mods[i]) ? null : mechRec(b.mods[i])));
+  const mechs = Array.from({ length: n }, (_, i) => (skinned(b.mods[i]) ? null : postMech(b, i)));
+  const recs = mechs.map(q => q && q.rec);
   // the user's own frame model: made horizontal, a vertical block turns it
   const ownFrame =
     own &&
@@ -110598,7 +110748,9 @@ function blkMeshes(e) {
       'Рамка · ' + skinsName(),
       fc
     );
-  if (sk !== 'flush' && !ownFrame) {
+  const lib = frameRec(b);
+  if (lib && !ownFrame) frameModel(mb, lib, b, n, z, fc);
+  else if (sk !== 'flush' && !ownFrame) {
     if (b.orient === 'v') frameS(mb, 0, z, 85, Wd, n, 'v', fc, own ? 'atlas' : sk, recs);
     else frameS(mb, 0, z, Wd, 85, n, 'h', fc, own ? 'atlas' : sk, recs);
   }
@@ -110615,7 +110767,7 @@ function blkMeshes(e) {
       continue;
     if (recs[i]) {
       const sink = mechSink(b, recs[i], st.top, box);
-      mechModel(mb, cx, cz, recs[i], { k, mc, sink, back: !!box && (e.host != null || !e.id) });
+      mechModel(mb, cx, cz, mechs[i], { mc, sink, back: !!box && (e.host != null || !e.id) });
       if (k === 'sc') lidIP44(mb, cx, cz, recs[i].meta.front - sink);
       continue;
     }
@@ -110656,13 +110808,16 @@ function blkSpec(e, put) {
   const S_ = 'Электроустановочные изделия (модульно)';
   const sk = serKey(b);
   const serN = sk === 'own' ? skinsName() : b.series;
-  const fr = b.fcol === 'как механизм' ? b.col : b.fcol === 'свой' ? 'по образцу' : b.fcol;
+  const row = sk === 'atlas' ? frameColRow(b) : null,
+    fart = frameArt(b),
+    ser = sk === 'atlas' && b.frame && b.frame !== 'std' ? 'Schneider ' + frameRec(b).series : serN;
+  const fr = row ? row.n : b.fcol === 'как механизм' ? b.col : b.fcol === 'свой' ? 'по образцу' : b.fcol;
   if (sk !== 'flush')
     put(
       S_,
-      'fr' + n + b.orient + b.series + fr + b.fmat,
+      'fr' + n + b.orient + b.series + fr + b.fmat + (b.frame && b.frame !== 'std' ? b.frame : ''),
       {
-        name: `Рамка ${n}-постовая${n > 1 ? (b.orient === 'v' ? ' вертикальная' : ' горизонтальная') : ''} ${blkSize(b)} · ${serN}${sk === 'gal' && b.fmat !== 'plastic' ? ' · ' + GAL_FMAT[b.fmat].n : ''}, ${fr}`,
+        name: `Рамка ${n}-постовая${n > 1 ? (b.orient === 'v' ? ' вертикальная' : ' горизонтальная') : ''} ${blkSize(b)} · ${ser}${sk === 'gal' && b.fmat !== 'plastic' ? ' · ' + GAL_FMAT[b.fmat].n : ''}, ${fr}${fart ? ', ' + fart : ''}`,
         u: 'шт'
       },
       r => {
@@ -110670,18 +110825,22 @@ function blkSpec(e, put) {
         r.ids.push(e.id);
       }
     );
-  for (const k of b.mods.slice(0, n)) {
-    const art = mechArt(b, k);
+  b.mods.slice(0, n).forEach((k, i) => {
+    const art = mechArt(b, i),
+      q = art ? postMech(b, i) : null,
+      ip = art && mech44Art(b, k);
+    // a chosen version is called as in the catalogue («Выключатель 1-клавишный с подсветкой»)
+    const name = q && q.a.mod && !ip ? q.a.name : (MODK[k] || {}).n + (ip && !/IP44/.test(MODK[k].n) ? ' IP44' : '');
     put(
       S_,
       'm' + k + b.series + b.col + art,
-      { name: `${(MODK[k] || {}).n} · ${serN}, ${b.col}${art ? ', ' + art : ''}`, u: 'шт' },
+      { name: `${name} · ${serN}, ${b.col}${art ? ', ' + art : ''}`, u: 'шт' },
       r => {
         r.q++;
         r.ids.push(e.id);
       }
     );
-  }
+  });
   if (sk === 'flush')
     put(S_, 'flush' + n, { name: 'Монтажная коробка скрытого монтажа под шпаклёвку (на пост)', u: 'шт' }, r => {
       r.q += n;
@@ -205212,6 +205371,1403 @@ const LIBMODELS = [
     n: 32252
   },
   {
+    id: 'atlas-adapter',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••08',
+    name: 'Адаптер 45 × 45 AtlasDesign',
+    def: false,
+    file: 'atlas-adapter.kmb',
+    bbox: [-27.95, 1.2, -27.95, 27.95, 12, 27.95],
+    tris: 720,
+    parts: ['cover'],
+    meta: {
+      mods: ['adap'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 12,
+      back: 0,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover']
+      },
+      total: 12,
+      hole: 45,
+      use: [
+        {
+          id: 'atlas-ears',
+          parts: ['support', 'mscrew', 'tray']
+        }
+      ],
+      far: [[-22.5, -22.5, 22.5, 22.5, '#3a3d40']],
+      arts: [
+        {
+          k: '08',
+          art: 'ATN00••08',
+          name: 'Адаптер 45 × 45',
+          mod: 'adap',
+          noCol: ['04', '05', '06', '07', '08', '09', '11', '12', '13', '14']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 332676,
+    n: 6848
+  },
+  {
+    id: 'atlas-audio',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••87',
+    name: 'Аудиорозетка AtlasDesign',
+    def: false,
+    file: 'atlas-audio.kmb',
+    bbox: [-27.95, -13, -27.95, 27.95, 29, 27.95],
+    tris: 3441,
+    parts: ['cover', 'hold', 'post', 'ringR', 'cav', 'ringB'],
+    meta: {
+      mods: ['audio'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 29,
+      back: 22,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        back: ['hold'],
+        inner: ['post', 'ringR', 'cav', 'ringB']
+      },
+      total: 42,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      far: [
+        [-17, -5, -7, 5, '#d9a336'],
+        [7, -5, 17, 5, '#d9a336']
+      ],
+      arts: [
+        {
+          k: '87',
+          art: 'ATN00••87',
+          name: 'Аудиорозетка',
+          mod: 'audio',
+          noCol: ['08', '11']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 339524,
+    n: 32368
+  },
+  {
+    id: 'atlas-cable',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••99',
+    name: 'Вывод кабеля AtlasDesign',
+    def: false,
+    file: 'atlas-cable.kmb',
+    bbox: [-27.95, -3.2, -27.95, 27.95, 27, 27.95],
+    tris: 840,
+    parts: ['cover', 'hold', 'clamp', 'term'],
+    meta: {
+      mods: ['cable'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 27,
+      back: 22,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        back: ['hold', 'term'],
+        inner: ['clamp']
+      },
+      total: 49,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      arts: [
+        {
+          k: '99',
+          art: 'ATN00••99',
+          name: 'Вывод кабеля',
+          mod: 'cable'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 371892,
+    n: 8448
+  },
+  {
+    id: 'atlas-cap',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••09',
+    name: 'Заглушка без суппорта AtlasDesign',
+    def: false,
+    file: 'atlas-cap.kmb',
+    bbox: [-28.1, 2.9, -28.1, 28.1, 12, 28.1],
+    tris: 412,
+    parts: ['cover'],
+    meta: {
+      mods: ['blank'],
+      plate: 71,
+      pitch: 71,
+      cover: 56.2,
+      coverR: 1.2,
+      front: 12,
+      back: 0,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover']
+      },
+      total: 9.1,
+      arts: [
+        {
+          k: '09',
+          art: 'ATN00••09',
+          name: 'Заглушка без суппорта',
+          mod: 'blank'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 380340,
+    n: 4076
+  },
+  {
+    id: 'atlas-card',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••14',
+    name: 'Выключатель карточный AtlasDesign',
+    def: false,
+    file: 'atlas-card.kmb',
+    bbox: [-27.75, -22.2, -27.75, 27.75, 17.8, 27.75],
+    tris: 1788,
+    parts: ['cover', 'cav', 'led1', 'mark', 'body'],
+    meta: {
+      mods: ['card'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 17.8,
+      back: 22.2,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: ['cav', 'led1', 'mark'],
+        back: ['body']
+      },
+      total: 40,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'clawS', 'cscrewS']
+        }
+      ],
+      far: [[-24, 13, 24, 15, '#2f3236']],
+      arts: [
+        {
+          k: '14',
+          art: 'ATN00••14',
+          name: 'Выключатель карточный',
+          mod: 'card',
+          sch: '1'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 384416,
+    n: 17196
+  },
+  {
+    id: 'atlas-chassis',
+    section: 'electrical',
+    type: 'mech-part',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: '',
+    name: 'AtlasDesign: общий суппорт □71 с лапками',
+    def: false,
+    file: 'atlas-chassis.kmb',
+    bbox: [-35.5, -24, -35.5, 35.5, 5, 35.5],
+    tris: 2900,
+    parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew', 'clawS', 'cscrewS'],
+    meta: {
+      mods: [],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 5,
+      back: 24,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        plate: ['support', 'mscrew'],
+        back: ['tray', 'claw', 'cscrew', 'clawS', 'cscrewS']
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-part',
+    o: 0,
+    n: 27712
+  },
+  {
+    id: 'atlas-dimmer',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••23',
+    name: 'Светорегулятор поворотно-нажимной AtlasDesign',
+    def: false,
+    file: 'atlas-dimmer.kmb',
+    bbox: [-35.5, -30.5, -35.5, 35.5, 21.6, 35.5],
+    tris: 3912,
+    parts: ['supportD', 'cover', 'knob', 'dot', 'shaft', 'body', 'term'],
+    meta: {
+      mods: ['dim'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 21.5,
+      back: 30.5,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        plate: ['supportD'],
+        face: ['cover', 'knob'],
+        inner: ['dot', 'shaft'],
+        back: ['body', 'term']
+      },
+      total: 52,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['mscrew']
+        }
+      ],
+      move: [
+        {
+          parts: ['knob', 'dot'],
+          kind: 'turn',
+          axis: [0, 1, 0],
+          at: [0, 0, 0],
+          deg: [0, 270]
+        },
+        {
+          parts: ['knob', 'dot'],
+          kind: 'push',
+          axis: [0, -1, 0],
+          mm: 1
+        }
+      ],
+      arts: [
+        {
+          k: '23',
+          art: 'ATN00••23',
+          name: 'Светорегулятор 400 Вт',
+          mod: 'dim'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 401612,
+    n: 36580
+  },
+  {
+    id: 'atlas-ears',
+    section: 'electrical',
+    type: 'mech-part',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: '',
+    name: 'AtlasDesign: общий суппорт с четырьмя ушками',
+    def: false,
+    file: 'atlas-ears.kmb',
+    bbox: [-35.5, -10.2, -35.5, 35.5, 4.3, 35.5],
+    tris: 2424,
+    parts: ['support', 'mscrew', 'tray', 'hook'],
+    meta: {
+      mods: [],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 4.3,
+      back: 10.2,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        plate: ['support', 'mscrew'],
+        back: ['tray', 'hook']
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-part',
+    o: 27712,
+    n: 22716
+  },
+  {
+    id: 'atlas-frame',
+    section: 'electrical',
+    type: 'mech-frame',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00010n',
+    name: 'Рамка универсальная AtlasDesign',
+    def: false,
+    file: 'atlas-frame.kmb',
+    bbox: [-71, 0, -41.5, 41.5, 11.8, 41.5],
+    tris: 1372,
+    parts: ['frameL', 'frameM', 'frameR'],
+    meta: {
+      key: 'std',
+      pitch: 71,
+      front: 11.8,
+      win: 56.4,
+      winR: 1.6,
+      h: 83,
+      posts: [1, 2, 3, 4, 5],
+      size: {
+        1: 83,
+        2: 154,
+        3: 225,
+        4: 296,
+        5: 367
+      },
+      seg: {
+        L: ['frameL'],
+        M: ['frameM'],
+        R: ['frameR']
+      },
+      cols: [
+        {
+          n: 'белый',
+          art: 'ATN00010n',
+          frame: '#f4f4f2'
+        },
+        {
+          n: 'бежевый',
+          art: 'ATN00020n',
+          frame: '#d1c1b7'
+        },
+        {
+          n: 'алюминий',
+          art: 'ATN00030n',
+          frame: '#95999d'
+        },
+        {
+          n: 'жемчуг',
+          art: 'ATN00040n',
+          frame: '#dcd9d4'
+        },
+        {
+          n: 'шампань',
+          art: 'ATN00050n',
+          frame: '#766b5b'
+        },
+        {
+          n: 'мокко',
+          art: 'ATN00060n',
+          frame: '#3a3b3a'
+        },
+        {
+          n: 'грифель',
+          art: 'ATN00070n',
+          frame: '#566469'
+        },
+        {
+          n: 'изумруд',
+          art: 'ATN00080n',
+          frame: '#2d434b'
+        },
+        {
+          n: 'сталь',
+          art: 'ATN00090n',
+          frame: '#bbbdbf'
+        },
+        {
+          n: 'карбон',
+          art: 'ATN00100n',
+          frame: '#34383b'
+        },
+        {
+          n: 'аквамарин',
+          art: 'ATN00110n',
+          frame: '#0f466e'
+        },
+        {
+          n: 'песочный',
+          art: 'ATN00120n',
+          frame: '#cec5b9'
+        },
+        {
+          n: 'лотос',
+          art: 'ATN00130n',
+          frame: '#ecefef'
+        },
+        {
+          n: 'базальт',
+          art: 'ATN00140n',
+          frame: '#3d454a'
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 373664,
+    n: 13576
+  },
+  {
+    id: 'atlas-frame-air',
+    section: 'electrical',
+    type: 'mech-frame',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign Air',
+    art: 'ATN22010n',
+    name: 'Рамка AtlasDesign Air',
+    def: false,
+    file: 'atlas-frame-air.kmb',
+    bbox: [-71, 0, -41.5, 41.5, 11.8, 41.5],
+    tris: 2048,
+    parts: ['baseL', 'baseM', 'baseR', 'frameL', 'frameM', 'frameR'],
+    meta: {
+      key: 'air',
+      pitch: 71,
+      front: 11.8,
+      win: 56.4,
+      winR: 1.6,
+      h: 83,
+      posts: [1, 2, 3, 4, 5],
+      size: {
+        1: 83,
+        2: 154,
+        3: 225,
+        4: 296,
+        5: 367
+      },
+      seg: {
+        L: ['baseL', 'frameL'],
+        M: ['baseM', 'frameM'],
+        R: ['baseR', 'frameR']
+      },
+      cols: [
+        {
+          n: 'белый / дымчатый белый',
+          art: 'ATN22010n',
+          frame: '#f4f4f2',
+          base: '#dfe3e6'
+        },
+        {
+          n: 'бежевый / дымчатый белый',
+          art: 'ATN22020n',
+          frame: '#d1c1b7',
+          base: '#dfe3e6'
+        },
+        {
+          n: 'алюминий / дымчатый чёрный',
+          art: 'ATN22030n',
+          frame: '#95999d',
+          base: '#3a3d40'
+        },
+        {
+          n: 'жемчуг / дымчатый белый',
+          art: 'ATN22040n',
+          frame: '#dcd9d4',
+          base: '#dfe3e6'
+        },
+        {
+          n: 'шампань / дымчатый чёрный',
+          art: 'ATN22050n',
+          frame: '#766b5b',
+          base: '#3a3d40'
+        },
+        {
+          n: 'мокко / дымчатый чёрный',
+          art: 'ATN22060n',
+          frame: '#3a3b3a',
+          base: '#3a3d40'
+        },
+        {
+          n: 'грифель / дымчатый чёрный',
+          art: 'ATN22070n',
+          frame: '#566469',
+          base: '#3a3d40'
+        },
+        {
+          n: 'изумруд / дымчатый чёрный',
+          art: 'ATN22080n',
+          frame: '#2d434b',
+          base: '#3a3d40'
+        },
+        {
+          n: 'сталь / дымчатый чёрный',
+          art: 'ATN22090n',
+          frame: '#bbbdbf',
+          base: '#3a3d40'
+        },
+        {
+          n: 'карбон / дымчатый чёрный',
+          art: 'ATN22100n',
+          frame: '#34383b',
+          base: '#3a3d40'
+        },
+        {
+          n: 'аквамарин / дымчатый чёрный',
+          art: 'ATN22110n',
+          frame: '#0f466e',
+          base: '#3a3d40'
+        },
+        {
+          n: 'песочный / дымчатый белый',
+          art: 'ATN22120n',
+          frame: '#cec5b9',
+          base: '#dfe3e6'
+        },
+        {
+          n: 'лотос / дымчатый белый',
+          art: 'ATN22130n',
+          frame: '#ecefef',
+          base: '#dfe3e6'
+        },
+        {
+          n: 'базальт / дымчатый чёрный',
+          art: 'ATN22140n',
+          frame: '#3d454a',
+          base: '#3a3d40'
+        },
+        {
+          n: 'белый / дымчатый чёрный',
+          art: 'ATN22510n',
+          frame: '#f4f4f2',
+          base: '#3a3d40'
+        },
+        {
+          n: 'шампань / дымчатый белый',
+          art: 'ATN22550n',
+          frame: '#766b5b',
+          base: '#dfe3e6'
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 387240,
+    n: 20660
+  },
+  {
+    id: 'atlas-frame-antique',
+    section: 'electrical',
+    type: 'mech-frame',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign Antique',
+    art: 'ATN10010n',
+    name: 'Рамка AtlasDesign Antique',
+    def: false,
+    file: 'atlas-frame-antique.kmb',
+    bbox: [-71, 0, -41.5, 41.5, 11.8, 41.5],
+    tris: 1764,
+    parts: ['frameL', 'frameM', 'frameR'],
+    meta: {
+      key: 'antique',
+      pitch: 71,
+      front: 11.8,
+      win: 56.4,
+      winR: 1.6,
+      h: 83,
+      posts: [1, 2, 3, 4, 5],
+      size: {
+        1: 83,
+        2: 154,
+        3: 225,
+        4: 296,
+        5: 367
+      },
+      seg: {
+        L: ['frameL'],
+        M: ['frameM'],
+        R: ['frameR']
+      },
+      cols: [
+        {
+          n: 'белый',
+          art: 'ATN10010n',
+          frame: '#f4f4f2'
+        },
+        {
+          n: 'бежевый',
+          art: 'ATN10020n',
+          frame: '#d1c1b7'
+        },
+        {
+          n: 'алюминий',
+          art: 'ATN10030n',
+          frame: '#95999d'
+        },
+        {
+          n: 'жемчуг',
+          art: 'ATN10040n',
+          frame: '#dcd9d4'
+        },
+        {
+          n: 'шампань',
+          art: 'ATN10050n',
+          frame: '#766b5b'
+        },
+        {
+          n: 'мокко',
+          art: 'ATN10060n',
+          frame: '#3a3b3a'
+        },
+        {
+          n: 'грифель',
+          art: 'ATN10070n',
+          frame: '#566469'
+        },
+        {
+          n: 'изумруд',
+          art: 'ATN10080n',
+          frame: '#2d434b'
+        },
+        {
+          n: 'сталь',
+          art: 'ATN10090n',
+          frame: '#bbbdbf'
+        },
+        {
+          n: 'карбон',
+          art: 'ATN10100n',
+          frame: '#34383b'
+        },
+        {
+          n: 'аквамарин',
+          art: 'ATN10110n',
+          frame: '#0f466e'
+        },
+        {
+          n: 'песочный',
+          art: 'ATN10120n',
+          frame: '#cec5b9'
+        },
+        {
+          n: 'лотос',
+          art: 'ATN10130n',
+          frame: '#ecefef'
+        },
+        {
+          n: 'базальт',
+          art: 'ATN10140n',
+          frame: '#3d454a'
+        },
+        {
+          n: 'золото',
+          art: 'ATN10160n',
+          frame: '#8f8350'
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 407900,
+    n: 17616
+  },
+  {
+    id: 'atlas-frame-aqua',
+    section: 'electrical',
+    type: 'mech-frame',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign Aqua',
+    art: 'ATN44010n',
+    name: 'Рамка AtlasDesign Aqua IP44',
+    def: false,
+    file: 'atlas-frame-aqua.kmb',
+    bbox: [-71, 0, -41.5, 41.5, 11.8, 41.5],
+    tris: 2236,
+    parts: ['frameL', 'frameM', 'frameR', 'sealL', 'sealM', 'sealR'],
+    meta: {
+      key: 'aqua',
+      pitch: 71,
+      front: 11.8,
+      win: 56.4,
+      winR: 1.6,
+      h: 83,
+      posts: [1, 2, 3],
+      size: {
+        1: 83,
+        2: 154,
+        3: 225
+      },
+      seg: {
+        L: ['frameL', 'sealL'],
+        M: ['frameM', 'sealM'],
+        R: ['frameR', 'sealR']
+      },
+      cols: [
+        {
+          n: 'белый',
+          art: 'ATN44010n',
+          frame: '#f4f4f2',
+          seal: '#c3c8cb'
+        },
+        {
+          n: 'карбон',
+          art: 'ATN44100n',
+          frame: '#34383b',
+          seal: '#3a3d40'
+        },
+        {
+          n: 'алюминий',
+          art: 'ATN44030n',
+          frame: '#95999d',
+          seal: '#a6abaf'
+        }
+      ],
+      sizeTable: {
+        3: 224
+      },
+      ip: 44,
+      mech44: {
+        sc: 'ATN44••46',
+        swp: 'ATN44••61',
+        sw2: 'ATN44••51'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 425516,
+    n: 22584
+  },
+  {
+    id: 'atlas-frame-art',
+    section: 'electrical',
+    type: 'mech-frame',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign Art',
+    art: 'ATN20010n',
+    name: 'Рамка AtlasDesign Art',
+    def: false,
+    file: 'atlas-frame-art.kmb',
+    bbox: [-71, 0, -41.5, 41.5, 11.8, 41.5],
+    tris: 1968,
+    parts: ['frameL', 'frameM', 'frameR', 'insertL', 'insertM', 'insertR'],
+    meta: {
+      key: 'art',
+      pitch: 71,
+      front: 11.8,
+      win: 56.4,
+      winR: 1.6,
+      h: 83,
+      posts: [1, 2],
+      size: {
+        1: 83,
+        2: 154
+      },
+      seg: {
+        L: ['frameL', 'insertL'],
+        M: ['frameM', 'insertM'],
+        R: ['frameR', 'insertR']
+      },
+      cols: [
+        {
+          n: 'белый',
+          art: 'ATN20010n',
+          frame: '#f4f4f2',
+          insert: '#eceeec'
+        }
+      ],
+      insert: [77.2, 148.4]
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 448100,
+    n: 20056
+  },
+  {
+    id: 'atlas-frame-nature',
+    section: 'electrical',
+    type: 'mech-frame',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign Nature',
+    art: 'ATN31210n',
+    name: 'Рамка AtlasDesign Nature',
+    def: false,
+    file: 'atlas-frame-nature.kmb',
+    bbox: [-71, 0, -42.7, 42.7, 11.8, 42.7],
+    tris: 1732,
+    parts: ['baseL', 'baseM', 'baseR', 'plateL', 'plateM', 'plateR'],
+    meta: {
+      key: 'nature',
+      pitch: 71,
+      front: 11.8,
+      win: 56.4,
+      winR: 1.6,
+      h: 85.4,
+      posts: [1, 2, 3, 4, 5],
+      size: {
+        1: 85.4,
+        2: 156.5,
+        3: 227.6,
+        4: 298.7
+      },
+      seg: {
+        L: ['baseL', 'plateL'],
+        M: ['baseM', 'plateM'],
+        R: ['baseR', 'plateR']
+      },
+      cols: [
+        {
+          n: 'металл серебро',
+          art: 'ATN31210n',
+          plate: '#d0d6da',
+          base: '#232527'
+        },
+        {
+          n: 'металл латунь',
+          art: 'ATN31220n',
+          plate: '#aaa090',
+          base: '#232527'
+        },
+        {
+          n: 'металл оникс',
+          art: 'ATN31230n',
+          plate: '#404347',
+          base: '#232527'
+        },
+        {
+          n: 'дерево бамбук',
+          art: 'ATN35320n',
+          plate: '#976a48',
+          base: '#232527'
+        },
+        {
+          n: 'оргстекло белое',
+          art: 'ATN32010n',
+          plate: '#d8dce1',
+          base: '#eceff1'
+        },
+        {
+          n: 'оргстекло алюминий',
+          art: 'ATN32030n',
+          plate: '#bcc5cb',
+          base: '#232527'
+        },
+        {
+          n: 'оргстекло шампань',
+          art: 'ATN32050n',
+          plate: '#a9a39d',
+          base: '#232527'
+        },
+        {
+          n: 'оргстекло мокко',
+          art: 'ATN32060n',
+          plate: '#565454',
+          base: '#232527'
+        },
+        {
+          n: 'оргстекло чёрное',
+          art: 'ATN32100n',
+          plate: '#0d1012',
+          base: '#232527'
+        },
+        {
+          n: 'матовое оргстекло белое',
+          art: 'ATN33010n',
+          plate: '#cbd1d8',
+          base: '#eceff1'
+        },
+        {
+          n: 'матовое оргстекло чёрное',
+          art: 'ATN33100n',
+          plate: '#2c2f31',
+          base: '#232527'
+        },
+        {
+          n: 'стекло белое',
+          art: 'ATN36010n',
+          plate: '#d5dadf',
+          base: '#eceff1'
+        },
+        {
+          n: 'стекло грифель',
+          art: 'ATN36070n',
+          plate: '#3c5769',
+          base: '#232527'
+        },
+        {
+          n: 'стекло чёрное',
+          art: 'ATN36100n',
+          plate: '#0b0e12',
+          base: '#232527'
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 468156,
+    n: 17776
+  },
+  {
+    id: 'atlas-hdmi',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••80',
+    name: 'Розетка HDMI AtlasDesign',
+    def: false,
+    file: 'atlas-hdmi.kmb',
+    bbox: [-27.95, -20.5, -27.95, 27.95, 11.5, 27.95],
+    tris: 1288,
+    parts: ['cover', 'hold', 'jackH', 'shellH', 'tongue', 'pinH'],
+    meta: {
+      mods: ['hdmi'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 11.5,
+      back: 20.5,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        back: ['hold'],
+        inner: ['jackH', 'shellH', 'tongue', 'pinH']
+      },
+      total: 32,
+      use: [
+        {
+          id: 'atlas-ears',
+          parts: ['support', 'mscrew', 'tray', 'hook']
+        }
+      ],
+      far: [[-7.4, -8.1, 7.4, 8.1, '#8d9296']],
+      arts: [
+        {
+          k: '80',
+          art: 'ATN00••80',
+          name: 'Розетка HDMI',
+          mod: 'hdmi',
+          noCol: ['02', '04', '05', '06', '07', '08', '09', '11', '12', '13', '14']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 438192,
+    n: 12976
+  },
+  {
+    id: 'atlas-hdminet',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••82',
+    name: 'Розетка RJ45 + HDMI AtlasDesign',
+    def: false,
+    file: 'atlas-hdminet.kmb',
+    bbox: [-27.95, -22, -27.95, 27.95, 12, 27.95],
+    tris: 1990,
+    parts: ['cover', 'hold', 'jackH', 'shellH', 'tongue', 'pinH', 'jack', 'port8', 'cav8', 'pin8'],
+    meta: {
+      mods: ['rjh'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 12,
+      back: 22,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        back: ['hold'],
+        inner: ['jackH', 'shellH', 'tongue', 'pinH', 'jack', 'port8', 'cav8', 'pin8']
+      },
+      total: 34,
+      use: [
+        {
+          id: 'atlas-ears',
+          parts: ['support', 'mscrew', 'tray', 'hook']
+        }
+      ],
+      far: [
+        [-18.7, -8.1, -3.9, 8.1, '#8d9296'],
+        [3.9, -8.1, 18.7, 8.1, '#8d9296']
+      ],
+      arts: [
+        {
+          k: '82',
+          art: 'ATN00••82',
+          name: 'Розетка RJ45 + HDMI',
+          mod: 'rjh',
+          noCol: ['02', '04', '05', '06', '07', '08', '09', '11', '12', '13', '14']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 451168,
+    n: 20100
+  },
+  {
+    id: 'atlas-net1',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••83',
+    name: 'Розетка информационная 1-местная AtlasDesign',
+    def: false,
+    file: 'atlas-net1.kmb',
+    bbox: [-27.95, -26, -27.95, 27.95, 12, 27.95],
+    tris: 1392,
+    parts: ['cover', 'jack', 'port8', 'cav8', 'pin8', 'port6', 'cav6', 'pin6', 'hold'],
+    meta: {
+      mods: ['ks1', 'rj', 'tel'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 12,
+      back: 26,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: ['jack', 'port8', 'cav8', 'pin8', 'port6', 'cav6', 'pin6'],
+        back: ['hold']
+      },
+      total: 38,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      opt: ['jack', 'port8', 'cav8', 'pin8', 'port6', 'cav6', 'pin6'],
+      far: [[-8.8, -16.5, 8.8, 3, '#8d9296']],
+      arts: [
+        {
+          k: '83',
+          art: 'ATN00••83',
+          name: 'Розетка RJ45 кат. 5e',
+          mod: 'rj',
+          parts: ['jack', 'port8', 'cav8', 'pin8']
+        },
+        {
+          k: '86',
+          art: 'ATN00••86',
+          name: 'Розетка RJ45 кат. 6A экранированная',
+          mod: 'rj',
+          parts: ['jack', 'port8', 'cav8', 'pin8'],
+          noCol: ['08', '11'],
+          tint: {
+            jack: '#b9bfc5',
+            port8: '#b9bfc5'
+          }
+        },
+        {
+          k: '81',
+          art: 'ATN00••81',
+          name: 'Розетка телефонная RJ11',
+          mod: 'tel',
+          parts: ['jack', 'port6', 'cav6', 'pin6'],
+          noCol: ['08', '11']
+        },
+        {
+          k: '84',
+          art: 'ATN00••84',
+          name: 'Накладка Keystone 1-местная',
+          mod: 'ks1',
+          noCol: ['08', '11'],
+          back: 22
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 471268,
+    n: 14440
+  },
+  {
+    id: 'atlas-net2',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••85',
+    name: 'Розетка информационная 2-местная AtlasDesign',
+    def: false,
+    file: 'atlas-net2.kmb',
+    bbox: [-27.95, -26, -27.95, 27.95, 12, 27.95],
+    tris: 1840,
+    parts: ['cover', 'jack', 'port8', 'cav8', 'pin8', 'hold'],
+    meta: {
+      mods: ['ks2', 'rj2'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 12,
+      back: 26,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: ['jack', 'port8', 'cav8', 'pin8'],
+        back: ['hold']
+      },
+      total: 38,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      opt: ['jack', 'port8', 'cav8', 'pin8'],
+      far: [[-19, -16.5, 19, 3, '#8d9296']],
+      arts: [
+        {
+          k: '85',
+          art: 'ATN00••85',
+          name: 'Розетка 2×RJ45 кат. 5e',
+          mod: 'rj2',
+          parts: ['jack', 'port8', 'cav8', 'pin8']
+        },
+        {
+          k: '88',
+          art: 'ATN00••88',
+          name: 'Розетка 2×RJ45 кат. 6A экранированная',
+          mod: 'rj2',
+          parts: ['jack', 'port8', 'cav8', 'pin8'],
+          noCol: ['02', '04', '06', '08', '11', '12', '13', '14'],
+          tint: {
+            jack: '#b9bfc5',
+            port8: '#b9bfc5'
+          }
+        },
+        {
+          k: '90',
+          art: 'ATN00••90',
+          name: 'Накладка Keystone 2-местная',
+          mod: 'ks2',
+          noCol: ['08', '11'],
+          back: 22
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 485708,
+    n: 18020
+  },
+  {
     id: 'atlas-socket',
     section: 'electrical',
     type: 'mech',
@@ -205222,7 +206778,7 @@ const LIBMODELS = [
     def: false,
     file: 'atlas-socket.kmb',
     bbox: [-35.5, -30, -35.5, 35.5, 12, 35.5],
-    tris: 7892,
+    tris: 8020,
     parts: ['cover', 'well', 'cav', 'sleeve', 'earth', 'screw', 'support', 'body', 'term', 'claw', 'cscrew', 'mscrew'],
     meta: {
       mods: ['s', 'sc', 's32'],
@@ -205252,7 +206808,8 @@ const LIBMODELS = [
           k: '43S',
           label: 'быстрозажимные клеммы, без шторок',
           art: 'ATN00••43S',
-          back: 31
+          back: 31,
+          noCol: ['13', '14']
         },
         {
           k: '45',
@@ -205265,15 +206822,1026 @@ const LIBMODELS = [
         белый: '01',
         бежевый: '02',
         алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
         мокко: '06',
+        грифель: '07',
+        изумруд: '08',
         сталь: '09',
-        карбон: '10'
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 332676,
-    n: 73624
+    pk: 'electrical-mech',
+    o: 0,
+    n: 74776
+  },
+  {
+    id: 'atlas-socketusb',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••30',
+    name: 'Розетка 2К+З с USB AtlasDesign',
+    def: false,
+    file: 'atlas-socketusb.kmb',
+    bbox: [-35.5, -27.3, -35.5, 35.5, 11.3, 35.5],
+    tris: 5388,
+    parts: [
+      'supportS',
+      'cover',
+      'well',
+      'shutter',
+      'earth',
+      'screw',
+      'bezAL',
+      'shellAL',
+      'tongueAL',
+      'pinAL',
+      'bezAR',
+      'shellAR',
+      'tongueAR',
+      'pinAR',
+      'bezCR',
+      'shellCR',
+      'tongueCR',
+      'pinCR',
+      'hold',
+      'body',
+      'cav'
+    ],
+    meta: {
+      mods: ['su'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 11.3,
+      back: 27.3,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        plate: ['supportS'],
+        face: ['cover', 'well'],
+        inner: [
+          'shutter',
+          'earth',
+          'screw',
+          'bezAL',
+          'shellAL',
+          'tongueAL',
+          'pinAL',
+          'bezAR',
+          'shellAR',
+          'tongueAR',
+          'pinAR',
+          'bezCR',
+          'shellCR',
+          'tongueCR',
+          'pinCR',
+          'cav'
+        ],
+        back: ['hold', 'body']
+      },
+      total: 38.6,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['mscrew']
+        }
+      ],
+      opt: ['bezAR', 'shellAR', 'tongueAR', 'pinAR', 'bezCR', 'shellCR', 'tongueCR', 'pinCR'],
+      far: [
+        [-20, 18, -6.6, 24, '#4a5055'],
+        [6.6, 18, 20, 24, '#4a5055']
+      ],
+      arts: [
+        {
+          k: '30',
+          art: 'ATN00••30',
+          name: 'Розетка с зарядкой USB A+A',
+          mod: 'su',
+          parts: ['bezAR', 'shellAR', 'tongueAR', 'pinAR']
+        },
+        {
+          k: '32',
+          art: 'ATN00••32',
+          name: 'Розетка с зарядкой USB A+C',
+          mod: 'su',
+          parts: ['bezCR', 'shellCR', 'tongueCR', 'pinCR'],
+          tint: {
+            bezCR: '#d9dbdc'
+          }
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 74776,
+    n: 52620
+  },
+  {
+    id: 'atlas-switch1',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••11',
+    name: 'Выключатель 1-клавишный AtlasDesign',
+    def: false,
+    file: 'atlas-switch1.kmb',
+    bbox: [-27.75, -22.95, -27.75, 27.75, 18, 27.9],
+    tris: 2156,
+    parts: ['key1', 'led1', 'base', 'body', 'cav', 'lever'],
+    meta: {
+      mods: ['btn', 'sw1', 'swp', 'swx'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 18,
+      back: 24,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['key1'],
+        inner: ['led1', 'base', 'cav'],
+        back: ['body', 'lever']
+      },
+      total: 42,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'clawS', 'cscrewS']
+        }
+      ],
+      opt: ['led1'],
+      move: [
+        {
+          parts: ['key1', 'led1'],
+          kind: 'rock',
+          axis: [1, 0, 0],
+          at: [0, 9, 0],
+          deg: [0, 8.54]
+        }
+      ],
+      arts: [
+        {
+          k: '11',
+          art: 'ATN00••11',
+          name: 'Выключатель 1-клавишный',
+          mod: 'sw1',
+          quick: {
+            art: 'ATN00••11S',
+            noCol: ['13', '14']
+          },
+          sch: '1'
+        },
+        {
+          k: '13',
+          art: 'ATN00••13',
+          name: 'Выключатель 1-клавишный с подсветкой',
+          mod: 'sw1',
+          parts: ['led1'],
+          quick: {
+            art: 'ATN00••13S',
+            noCol: ['13', '14']
+          },
+          sch: '1а'
+        },
+        {
+          k: '15',
+          art: 'ATN00••15',
+          name: 'Выключатель кнопочный 1-клавишный',
+          mod: 'btn',
+          quick: {
+            art: 'ATN00••15S',
+            noCol: ['13', '14']
+          },
+          sch: '1',
+          spring: true
+        },
+        {
+          k: '21',
+          art: 'ATN00••21',
+          name: 'Выключатель 2-полюсный 1-клавишный',
+          mod: 'sw1',
+          noCol: ['13', '14'],
+          sch: '2'
+        },
+        {
+          k: '61',
+          art: 'ATN00••61',
+          name: 'Переключатель 1-клавишный',
+          mod: 'swp',
+          quick: {
+            art: 'ATN00••61S',
+            noCol: ['13', '14']
+          },
+          sch: '6'
+        },
+        {
+          k: '63',
+          art: 'ATN00••63',
+          name: 'Переключатель 1-клавишный с подсветкой',
+          mod: 'swp',
+          parts: ['led1'],
+          quick: {
+            art: 'ATN00••63S',
+            noCol: ['12', '13', '14']
+          },
+          sch: '6а'
+        },
+        {
+          k: '71',
+          art: 'ATN00••71',
+          name: 'Переключатель перекрёстный 1-клавишный',
+          mod: 'swx',
+          quick: {
+            art: 'ATN00••71S',
+            noCol: ['13', '14']
+          },
+          sch: '7'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 127396,
+    n: 20784
+  },
+  {
+    id: 'atlas-switch2',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••51',
+    name: 'Выключатель 2-клавишный AtlasDesign',
+    def: false,
+    file: 'atlas-switch2.kmb',
+    bbox: [-27.75, -22.95, -27.75, 27.75, 18, 27.9],
+    tris: 2048,
+    parts: ['key1', 'key2', 'led1', 'led2', 'arrow1', 'arrow2', 'base', 'body', 'cav', 'lever'],
+    meta: {
+      mods: ['btn2', 'shut', 'sw2', 'swp2', 'swx2'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 18,
+      back: 24,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['key1', 'key2'],
+        inner: ['led1', 'led2', 'arrow1', 'arrow2', 'base', 'cav'],
+        back: ['body', 'lever']
+      },
+      total: 42,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'clawS', 'cscrewS']
+        }
+      ],
+      opt: ['led1', 'led2', 'arrow1', 'arrow2'],
+      move: [
+        {
+          parts: ['key1', 'led1', 'arrow1'],
+          kind: 'rock',
+          axis: [1, 0, 0],
+          at: [0, 9, 0],
+          deg: [0, 8.54]
+        },
+        {
+          parts: ['key2', 'led2', 'arrow2'],
+          kind: 'rock',
+          axis: [1, 0, 0],
+          at: [0, 9, 0],
+          deg: [0, 8.54]
+        }
+      ],
+      far: [[-0.4, -27, 0.4, 27, '#9a9c9d']],
+      arts: [
+        {
+          k: '51',
+          art: 'ATN00••51',
+          name: 'Выключатель 2-клавишный',
+          mod: 'sw2',
+          quick: {
+            art: 'ATN00••51S',
+            noCol: ['13', '14']
+          },
+          sch: '5'
+        },
+        {
+          k: '53',
+          art: 'ATN00••53',
+          name: 'Выключатель 2-клавишный с подсветкой',
+          mod: 'sw2',
+          parts: ['led1', 'led2'],
+          quick: {
+            art: 'ATN00••53S',
+            noCol: ['13', '14']
+          },
+          sch: '5а'
+        },
+        {
+          k: '17',
+          art: 'ATN00••17',
+          name: 'Выключатель кнопочный 2-клавишный',
+          mod: 'btn2',
+          sch: '5',
+          spring: true
+        },
+        {
+          k: '19',
+          art: 'ATN00••19',
+          name: 'Выключатель жалюзи',
+          mod: 'shut',
+          parts: ['arrow1', 'arrow2']
+        },
+        {
+          k: '65',
+          art: 'ATN00••65',
+          name: 'Переключатель 2-клавишный',
+          mod: 'swp2',
+          quick: {
+            art: 'ATN00••65S',
+            noCol: ['13', '14']
+          },
+          sch: '6+6'
+        },
+        {
+          k: '73',
+          art: 'ATN00••73',
+          name: 'Переключатель перекрёстный 2-клавишный',
+          mod: 'swx2',
+          sch: '7+7'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 148180,
+    n: 20568
+  },
+  {
+    id: 'atlas-switch3',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••31',
+    name: 'Выключатель 3-клавишный AtlasDesign',
+    def: false,
+    file: 'atlas-switch3.kmb',
+    bbox: [-27.75, -22.95, -27.75, 27.75, 18, 27.9],
+    tris: 2020,
+    parts: ['key1', 'key2', 'key3', 'base', 'body', 'cav', 'lever'],
+    meta: {
+      mods: ['sw3'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 18,
+      back: 24,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['key1', 'key2', 'key3'],
+        inner: ['base', 'cav'],
+        back: ['body', 'lever']
+      },
+      total: 42,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'clawS', 'cscrewS']
+        }
+      ],
+      move: [
+        {
+          parts: ['key1'],
+          kind: 'rock',
+          axis: [1, 0, 0],
+          at: [0, 9, 0],
+          deg: [0, 8.54]
+        },
+        {
+          parts: ['key2'],
+          kind: 'rock',
+          axis: [1, 0, 0],
+          at: [0, 9, 0],
+          deg: [0, 8.54]
+        },
+        {
+          parts: ['key3'],
+          kind: 'rock',
+          axis: [1, 0, 0],
+          at: [0, 9, 0],
+          deg: [0, 8.54]
+        }
+      ],
+      far: [
+        [-9.7, -27, -8.9, 27, '#9a9c9d'],
+        [8.9, -27, 9.7, 27, '#9a9c9d']
+      ],
+      arts: [
+        {
+          k: '31',
+          art: 'ATN00••31',
+          name: 'Выключатель 3-клавишный',
+          mod: 'sw3',
+          sch: '1+1+1'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 168748,
+    n: 19708
+  },
+  {
+    id: 'atlas-thermo',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••35',
+    name: 'Термостат тёплого пола 10 А AtlasDesign',
+    def: false,
+    file: 'atlas-thermo.kmb',
+    bbox: [-27.95, -33.6, -27.95, 27.95, 18, 27.95],
+    tris: 4784,
+    parts: ['cover', 'knob', 'dot', 'mark', 'ledA', 'ledB', 'body', 'term'],
+    meta: {
+      mods: ['therm'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 17.9,
+      back: 33.6,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover', 'knob'],
+        inner: ['dot', 'mark', 'ledA', 'ledB'],
+        back: ['body', 'term']
+      },
+      total: 51.5,
+      box: [48, 48],
+      use: [
+        {
+          id: 'atlas-ears',
+          parts: ['support', 'mscrew', 'tray']
+        }
+      ],
+      move: [
+        {
+          parts: ['knob', 'dot'],
+          kind: 'turn',
+          axis: [0, 1, 0],
+          at: [0, 0, 0],
+          deg: [0, 240]
+        }
+      ],
+      arts: [
+        {
+          k: '35',
+          art: 'ATN00••35',
+          name: 'Термостат электронный для тёплого пола',
+          mod: 'therm'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 188456,
+    n: 44912
+  },
+  {
+    id: 'atlas-tv',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••91',
+    name: 'Розетка TV AtlasDesign',
+    def: false,
+    file: 'atlas-tv.kmb',
+    bbox: [-27.95, -20.3, -27.95, 27.95, 12.1, 27.95],
+    tris: 2112,
+    parts: ['cover', 'mark', 'fun', 'conn', 'diel', 'pin', 'hold', 'shield', 'term'],
+    meta: {
+      mods: ['tv'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 12,
+      back: 22,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: ['mark', 'fun', 'conn', 'diel', 'pin'],
+        back: ['hold', 'shield', 'term']
+      },
+      total: 34,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      far: [[-8, -8, 8, 8, '#6f757a']],
+      arts: [
+        {
+          k: '91',
+          art: 'ATN00••91',
+          name: 'Розетка TV оконечная 1 дБ',
+          mod: 'tv'
+        },
+        {
+          k: '92',
+          art: 'ATN00••92',
+          name: 'Розетка TV проходная 4 дБ',
+          mod: 'tv'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 233368,
+    n: 20992
+  },
+  {
+    id: 'atlas-tvc',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••93',
+    name: 'Розетка TV, коннектор AtlasDesign',
+    def: false,
+    file: 'atlas-tvc.kmb',
+    bbox: [-27.95, -11, -27.95, 27.95, 12.1, 27.95],
+    tris: 1708,
+    parts: ['cover', 'mark', 'fun', 'conn', 'diel', 'pin', 'hold', 'shield', 'term'],
+    meta: {
+      mods: ['tv'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 12,
+      back: 23,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: ['mark', 'fun', 'conn', 'diel', 'pin'],
+        back: ['hold', 'shield', 'term']
+      },
+      total: 35,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      far: [[-8, -8, 8, 8, '#6f757a']],
+      arts: [
+        {
+          k: '93',
+          art: 'ATN00••93',
+          name: 'Розетка TV (коннектор)',
+          mod: 'tv'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 254360,
+    n: 17304
+  },
+  {
+    id: 'atlas-tvnet',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••89',
+    name: 'Розетка TV + RJ45 AtlasDesign',
+    def: false,
+    file: 'atlas-tvnet.kmb',
+    bbox: [-27.95, -21.3, -27.95, 27.95, 10.6, 27.95],
+    tris: 2492,
+    parts: ['cover', 'hold', 'jack', 'port8', 'cav8', 'pin8', 'fun', 'conn', 'diel', 'pin', 'shield', 'term'],
+    meta: {
+      mods: ['tvrj'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 10.6,
+      back: 21.3,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        back: ['hold', 'shield', 'term'],
+        inner: ['jack', 'port8', 'cav8', 'pin8', 'fun', 'conn', 'diel', 'pin']
+      },
+      total: 31.9,
+      dia: 48.8,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew']
+        }
+      ],
+      far: [
+        [-17, -8, -2.2, 8, '#8d9296'],
+        [2.5, -8, 18, 8, '#6f757a']
+      ],
+      arts: [
+        {
+          k: '89',
+          art: 'ATN00••89',
+          name: 'Розетка TV + RJ45 кат. 5e',
+          mod: 'tvrj',
+          noCol: ['08', '11']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 271664,
+    n: 24924
+  },
+  {
+    id: 'atlas-usb',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••33',
+    name: 'Розетка USB AtlasDesign',
+    def: false,
+    file: 'atlas-usb.kmb',
+    bbox: [-27.85, -26.9, -27.85, 27.85, 12.2, 27.85],
+    tris: 4180,
+    parts: [
+      'cover',
+      'mark',
+      'bezAL',
+      'shellAL',
+      'tongueAL',
+      'pinAL',
+      'markAA',
+      'markAC',
+      'bezAR',
+      'shellAR',
+      'tongueAR',
+      'pinAR',
+      'bezCR',
+      'shellCR',
+      'tongueCR',
+      'pinCR',
+      'hold',
+      'body',
+      'cav'
+    ],
+    meta: {
+      mods: ['usb'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.3,
+      coverR: 1.2,
+      front: 12.1,
+      back: 26.9,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: [
+          'mark',
+          'bezAL',
+          'shellAL',
+          'tongueAL',
+          'pinAL',
+          'markAA',
+          'markAC',
+          'bezAR',
+          'shellAR',
+          'tongueAR',
+          'pinAR',
+          'bezCR',
+          'shellCR',
+          'tongueCR',
+          'pinCR',
+          'cav'
+        ],
+        back: ['hold', 'body']
+      },
+      total: 39,
+      box: [34, 40],
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew']
+        }
+      ],
+      opt: ['markAA', 'markAC', 'bezAR', 'shellAR', 'tongueAR', 'pinAR', 'bezCR', 'shellCR', 'tongueCR', 'pinCR'],
+      far: [[-15.7, -15.4, 15.7, -7.4, '#4a5055']],
+      arts: [
+        {
+          k: '33',
+          art: 'ATN00••33',
+          name: 'Розетка USB A+A 2,1 A',
+          mod: 'usb',
+          parts: ['markAA', 'bezAR', 'shellAR', 'tongueAR', 'pinAR']
+        },
+        {
+          k: '39',
+          art: 'ATN00••39',
+          name: 'Розетка USB A+C 2,4 A',
+          mod: 'usb',
+          parts: ['markAC', 'bezCR', 'shellCR', 'tongueCR', 'pinCR']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 296588,
+    n: 41864
+  },
+  {
+    id: 'atlas-usbpd',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••29',
+    name: 'Розетка USB PD AtlasDesign',
+    def: false,
+    file: 'atlas-usbpd.kmb',
+    bbox: [-27.85, -30.2, -27.85, 27.85, 10.6, 27.85],
+    tris: 3496,
+    parts: [
+      'cover',
+      'mark',
+      'bezCR',
+      'shellCR',
+      'tongueCR',
+      'pinCR',
+      'mark45',
+      'bezAL',
+      'shellAL',
+      'tongueAL',
+      'pinAL',
+      'mark65',
+      'plate65',
+      'num65',
+      'hold',
+      'body',
+      'term'
+    ],
+    meta: {
+      mods: ['usb'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.3,
+      coverR: 1.2,
+      front: 10.5,
+      back: 30.2,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: [
+          'mark',
+          'bezCR',
+          'shellCR',
+          'tongueCR',
+          'pinCR',
+          'mark45',
+          'bezAL',
+          'shellAL',
+          'tongueAL',
+          'pinAL',
+          'mark65',
+          'plate65',
+          'num65'
+        ],
+        back: ['hold', 'body', 'term']
+      },
+      total: 40.7,
+      box: [51, 51],
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew']
+        }
+      ],
+      opt: ['mark45', 'mark65', 'plate65', 'num65', 'bezAL', 'shellAL', 'tongueAL', 'pinAL'],
+      far: [[-15.7, -15.4, 15.7, -7.4, '#33383c']],
+      arts: [
+        {
+          k: '29',
+          art: 'ATN00••29',
+          name: 'Розетка USB A+C 45 Вт',
+          mod: 'usb',
+          parts: ['mark45', 'bezAL', 'shellAL', 'tongueAL', 'pinAL']
+        },
+        {
+          k: '27',
+          art: 'ATN00••27',
+          name: 'Розетка USB C 65 Вт',
+          mod: 'usb',
+          parts: ['mark65', 'plate65', 'num65']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 338452,
+    n: 35212
   },
   {
     id: 'aux-alld-h12',
@@ -263481,8 +266049,8 @@ const LIBMODELS = [
       note: "Brand and article are not in the file name (GS-inMAG-25 Ver 2). Section: body 26.3 wide, 46.9 high, open side down (Y=0), thin flanges 36 mm each side at 12.5 mm from the open side (72.3 mm in all). Voltage is not in the file: by the owner's decision (2026-12-06) the model is the same for the magnetic 12, 24 and 48 V; in the program it is bound to the system mag48. meta.dim (mm): w, h — body, fl — width with the flanges, flOff — flange height above the open side; the program takes the niche size from it."
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 406300,
+    pk: 'electrical-mech-part',
+    o: 50428,
     n: 2024
   },
   {
@@ -263670,8 +266238,16 @@ const LIBPACKS = {
     h: '51360c67410d712f'
   },
   'electrical-lug': {
-    n: 408324,
-    h: 'ac580c633568b803'
+    n: 503728,
+    h: '8aa969d1bb3d1950'
+  },
+  'electrical-mech': {
+    n: 485932,
+    h: '7900cca75013d40f'
+  },
+  'electrical-mech-part': {
+    n: 52452,
+    h: 'd6abb300e7e08044'
   },
   'furniture-cap': {
     n: 134420,
@@ -266358,7 +268934,7 @@ function boxEntryIssues(e, add) {
 
 
 
-/** The plate of a post over its box, mm (blkSize: a frame 85 mm wide, 71 mm more for every next post). */
+/** The plate of a post over its box, mm (the widest of the frames: Nature 85,4, ArtGallery 85, AtlasDesign 83; 71 mm more for every next post). */
 const PLATE = 85;
 
 /**
@@ -266543,6 +269119,7 @@ checkRule('dev-box', {
     const d = DEVK[e.kind];
     if (!d) return;
     const h = e.host != null ? byId(e.host) : null;
+    mechCatalogIssues(e, add_);
     const bx = devBackbox(e),
       hasBox = !!bx;
     if (h && h.type === 'col' && hasBox)
@@ -267611,9 +270188,11 @@ function devPanelAfter(e) {
 
 
 
-/* электроустановка по мотивам Schneider Electric AtlasDesign и ArtGallery:
-   рамки 85×85 / 156,5×85 / 227×85 … (шаг постов 71 мм), отдельное окно на каждый пост,
-   механизмы-вставки 56×56. Блок теперь центрирован на точке вставки (как и знак на плане). */
+
+
+
+/* электроустановка Schneider Electric AtlasDesign (рамки и механизмы — модели библиотеки, 83×83 / 154×83 / 225×83 …) и по мотивам ArtGallery
+   (рамки 85×85 / 156×85 …); шаг постов 71 мм, отдельное окно на каждый пост. Блок центрирован на точке вставки (как и знак на плане). */
 function shade(hex, d) {
   const n = parseInt(String(hex).slice(1), 16);
   if (isNaN(n)) return hex;
@@ -267628,7 +270207,15 @@ const SER_PAL = {
     алюминий: '#b9bdc1',
     сталь: '#8f949a',
     мокко: '#6b5546',
-    карбон: '#2a2b2d'
+    карбон: '#2a2b2d',
+    жемчуг: '#dcd9d4',
+    шампань: '#a39a8a',
+    грифель: '#566469',
+    изумруд: '#2d5560',
+    аквамарин: '#0f466e',
+    песочный: '#cec5b9',
+    лотос: '#eceeee',
+    базальт: '#3d454a'
   },
   gal: {
     белый: '#f6f6f4',
@@ -267673,6 +270260,15 @@ function blkNorm(b) {
   const pal = SER_PAL[sk === 'gal' ? 'gal' : 'atlas'];
   if (!b.col || !pal[b.col]) b.col = 'белый';
   if (!b.fmat || sk !== 'gal') b.fmat = sk === 'gal' ? b.fmat || 'plastic' : 'plastic';
+  // a frame of the maker that has no colours of the mechanisms (Nature) or not all of them (Art, Aqua) takes its own first one
+  const fr = b.frame && sk === 'atlas' ? frameRec(b) : null;
+  if (
+    fr &&
+    !['std', 'antique', 'air'].includes(fr.meta.key) &&
+    (!b.fcol || b.fcol === 'как механизм') &&
+    !frameColRow(b)
+  )
+    b.fcol = fr.meta.cols[0].n;
   const fp = framePal(b);
   if (!b.fcol || (b.fcol !== 'как механизм' && b.fcol !== 'свой' && !fp[b.fcol])) b.fcol = 'как механизм';
   b.frameCol = b.fcol === 'свой' ? b.frameCol || '#eef0f2' : b.fcol === 'как механизм' ? pal[b.col] : fp[b.fcol];
@@ -267684,6 +270280,8 @@ function framePal(b) {
     const m = GAL_FMAT[b.fmat] || GAL_FMAT.plastic;
     return m.pal || SER_PAL.gal;
   }
+  const rec = sk === 'atlas' && b.frame && b.frame !== 'std' ? frameRec(b) : null;
+  if (rec) return Object.fromEntries(rec.meta.cols.map(c => [c.n, c.frame || c.plate]));
   return SER_PAL.atlas;
 }
 const mechHex = b => SER_PAL[serKey(b) === 'gal' ? 'gal' : 'atlas'][b.col] || '#f4f4f2';
@@ -267698,25 +270296,34 @@ function defBlk(kind) {
     fcol: 'как механизм',
     frameCol: '#f4f4f2',
     mods: m.slice(),
+    vers: defVers(m),
     box: 'auto'
   });
 }
 /* frame / insert outline sizes, as in the catalogue */
 function blkSize(b) {
   const n = Math.max(1, b.posts | 0);
-  const L = Math.round((85 + 71 * (n - 1)) * 10) / 10;
-  return b.orient === 'v' ? `85 × ${L} мм` : `${L} × 85 мм`;
+  const rec = serKey(b) === 'own' && skinGet('el.frame.' + n) ? null : frameRec(b);
+  const [L, H] = (rec ? frameDims(rec, n) : [85 + 71 * (n - 1), 85]).map(v => String(v).replace('.', ','));
+  return b.orient === 'v' ? `${H} × ${L} мм` : `${L} × ${H} мм`;
 }
 
 /** Wiring-device series (frames + mechanisms). Old project values are mapped by LEGACY_SER. */
 const SERIES = ['Schneider AtlasDesign', 'Schneider ArtGallery', 'Безрамочная (скрытого монтажа)', SER_OWN];
 
+/** What a frame of the maker has besides its name: the numbers of posts when not all five, the protection. */
+const frameNote = r =>
+  (r.meta.ip ? ` IP${r.meta.ip}` : '') + (r.meta.posts.length < 5 ? ` (1–${r.meta.posts.length} поста)` : '');
 /** Series-dependent rows of the block panel: mechanism colour, frame material/colour, frame size. */
 function blkSeriesRows(e) {
   const b = blkNorm(e.blk);
   const sk = serKey(b);
   const pal = Object.keys(SER_PAL[sk === 'gal' ? 'gal' : 'atlas']);
-  const fp = ['как механизм', ...Object.keys(framePal(b)), 'свой'];
+  const same =
+    sk !== 'atlas' ||
+    ['std', 'antique', 'air'].includes(b.frame || 'std') ||
+    frameColRow({ ...b, fcol: 'как механизм' });
+  const fp = [...(same ? ['как механизм'] : []), ...Object.keys(framePal(b)), 'свой'];
   return (
     xRows(
       e,
@@ -267726,17 +270333,20 @@ function blkSeriesRows(e) {
           : [
               sk === 'gal'
                 ? ['Материал рамки', 'blk.fmat', 's', Object.entries(GAL_FMAT).map(([k, v]) => [k, v.n])]
-                : null,
+                : sk === 'atlas'
+                  ? ['Серия рамки', 'blk.frame', 's', frameRecs().map(r => [r.meta.key, r.series + frameNote(r)])]
+                  : null,
               ['Цвет рамки', 'blk.fcol', 's', fp.map(c => [c, c])]
             ].filter(Boolean)
       )
     ) +
     (b.fcol === 'свой' ? xRows(e, [['Свой цвет рамки', 'blk.frameCol', 'c']]) : '') +
     cR('Габарит рамки', sk === 'flush' ? 'без рамки — вставки заподлицо со стеной' : blkSize(b)) +
+    (sk === 'atlas' ? cR('Артикул рамки', frameArt(b) || 'нет в каталоге') : '') +
     cR(
       'Серия',
       sk === 'atlas'
-        ? 'AtlasDesign: мягкая скруглённая рамка ~10 мм, выпуклые клавиши'
+        ? 'AtlasDesign: прямая плоская рамка вровень с накладками, 11,8 мм от стены'
         : sk === 'gal'
           ? 'ArtGallery: тонкая плоская рамка ~9 мм, плоские клавиши заподлицо'
           : 'скрытый монтаж под шпаклёвку'
@@ -268665,6 +271275,110 @@ function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
   return s;
 }
 
+// ===== blocks/electrical/frame-models.js =====
+/**
+ * blocks/electrical/frame-models
+ *
+ * The frames of the AtlasDesign series as models of the library (section «electrical», type `mech-frame`): AtlasDesign, Art, Aqua IP44, Nature, Antique,
+ * Air. A record holds one section cut into three pieces, so a frame of any number of posts is put together of them: L (the left edge to the middle of
+ * the first post), M (from the middle of a post to the next one, `pitch`), R (the middle of the last post to the right edge). In `meta`: `key` — the
+ * value of `blk.frame`, `posts` — the numbers of posts the maker has, `h`, `size` — the outline, `win` — the window, `front` — how far the face stands out,
+ * `seg` — the parts of the pieces, `cols` — { n, art, <part>: colour } (the letter «n» at the end of an article stands for the number of posts), `mech44` — the
+ * mechanisms IP44 of the frame Aqua by the kind of the post: ordinary (IP20) mechanisms do not fit it.
+ */
+
+
+
+/** Records of the frames, the universal one first. */
+const frameRecs = () =>
+  libModelsOf('electrical', 'mech-frame').sort((a, b) => (b.meta.key === 'std') - (a.meta.key === 'std'));
+/**
+ * The record of the frame of a block, or null (ArtGallery and the flush series have frames of their own).
+ * @param {object} b block
+ */
+function frameRec(b) {
+  const sk = serKey(b);
+  if (sk !== 'atlas' && sk !== 'own') return null;
+  const R = frameRecs();
+  return (sk === 'atlas' && R.find(r => r.meta.key === b.frame)) || R[0] || null;
+}
+/**
+ * The colour of the frame in the table of the maker; null — there is no such colour («свой», an old colour the maker does not have).
+ * «как механизм» takes the colour of the same name; a frame of two colours (Air: «белый / дымчатый белый») — the first one with it.
+ * @param {object} b block
+ * @returns {{n:string, art:string}|null}
+ */
+function frameColRow(b) {
+  const rec = frameRec(b);
+  if (!rec || b.fcol === 'свой') return null;
+  const same = !b.fcol || b.fcol === 'как механизм',
+    C = rec.meta.cols;
+  return C.find(c => c.n === (same ? b.col : b.fcol)) || (same && C.find(c => c.n.startsWith(b.col + ' / '))) || null;
+}
+/** The article of the frame: 'ATN000103'; '' — the maker has no such colour or number of posts, or the series is not AtlasDesign. */
+function frameArt(b) {
+  const c = serKey(b) === 'atlas' ? frameColRow(b) : null,
+    n = Math.max(1, b.posts | 0);
+  return c && frameRec(b).meta.posts.includes(n) ? c.art.replace(/n$/, n) : '';
+}
+/** The outline of a frame of n posts, mm: [along the row of the posts, across it]. */
+function frameDims(rec, n) {
+  const M = rec.meta;
+  return [M.size[n] || Math.round((M.h + M.pitch * (n - 1)) * 10) / 10, M.h];
+}
+/** Names of the parts of a frame that take the colour of the frame itself; the rest (the base, the seal) keep the colour of the table. */
+const FACE = ['frame', 'plate'];
+/**
+ * Puts the frame of a block into a mesh builder in the frame of the device (x along the wall, y into the wall, z up).
+ * @param {object} mb mesh builder
+ * @param {object} rec record of the frame
+ * @param {object} b block (blkNorm)
+ * @param {number} z height of the middle of the block
+ * @param {string} col colour of the frame
+ * @returns {boolean} false — the model is not loaded yet
+ */
+function framePut(mb, rec, b, z, col) {
+  const m = libModel(rec.id);
+  if (!m) return false;
+  const M = rec.meta,
+    n = Math.max(1, b.posts | 0),
+    row = frameColRow(b) || M.cols[0],
+    vert = b.orient === 'v';
+  const piece = (ids, k) => {
+    // u — along the row from its middle; an upright block: the row goes down
+    const o = (k - (n - 1) / 2) * M.pitch,
+      map = vert ? (x, y, v) => [v, -y, z - (o - x)] : (x, y, v) => [o - x, -y, z + v];
+    for (const id of ids) {
+      const part = id.slice(0, -1);
+      libModelPut(mb, m, [id], map, false, FACE.includes(part) ? col : row[part] || null, false, {
+        ownLod: true,
+        seams: 0.85
+      });
+    }
+  };
+  piece(M.seg.L, 0);
+  for (let k = 0; k < n - 1; k++) piece(M.seg.M, k);
+  piece(M.seg.R, n - 1);
+  return true;
+}
+/** Is the model of the frame of a block loaded: '' — the block has no frame of the library. */
+function frameKey3(b) {
+  const rec = frameRec(b);
+  return rec ? (libModelReady(rec.id) ? '1' : '0') : '';
+}
+/**
+ * The article of a mechanism IP44 for a post of the frame Aqua: null — the frame is an ordinary one, '' — the maker has no such mechanism IP44.
+ * @param {object} b block
+ * @param {string} k kind of the post
+ */
+function mech44Art(b, k) {
+  const rec = frameRec(b),
+    T = rec && rec.meta.mech44;
+  if (!T) return null;
+  const c = rec.meta.cols.find(x => x.n === b.col);
+  return T[k] ? T[k].replace('••', c ? c.art.slice(5, 7) : '••') : '';
+}
+
 // ===== blocks/electrical/furn-load.js =====
 /**
  * blocks/electrical/furn-load
@@ -269253,23 +271967,82 @@ function segKeys(segs) {
  * record: `mods` — the kinds of posts it draws (MODK), `front` / `back` — how far it stands out of the finish and goes into the box, `cover`,
  * `coverR` — the face plate (the window of the frame), `plate`, `pitch`, `screws`, `wireGap` — the free depth behind it for the wires,
  * `groups` — the parts: `face` (in the colour of the mechanism), `inner`, `plate` (the support with its screws) and `back` (behind the support); the
- * last two may serve other mechanisms of the maker later. `arts`, `cols` — the versions by the terminals and the colours in the article.
+ * common parts of several mechanisms are records of the type `mech-part`, taken by `use` ([{ id, parts }]). `arts` — the articles: `mod` — the kind of the
+ * post, `parts` — its parts of `opt` (the versions of the face), `tint`, `back`, `noCol`, `quick` (the version with quick terminals); `cols` — the codes of the
+ * colours; `far` — the rectangles of the face of the plain stand-in.
  * Frame of the model: y = 0 — the plane of the finish (the back of the support), +y into the room, z up; −x of the model is on the right for the viewer.
  */
 
 
 
 
+
+
+/** Kinds of posts that ArtGallery and the flush series draw by their own picture (devices-3d): the models of AtlasDesign take them in AtlasDesign only. */
+const OWN_PIC = ['su', 'sw1', 'sw2', 'swp', 'swx', 'swp2', 'swx2', 'dim', 'btn', 'therm', 'tv', 'rj', 'rj2', 'blank'];
+/** Articles of the kind k: [{ rec, a }]; `a.mod` — the kind an article is of (a record without it has one article for all its kinds). */
+const kindArts = k =>
+  libModelsOf('electrical', 'mech').flatMap(rec =>
+    rec.meta.mods.includes(k) ? rec.meta.arts.filter(a => !a.mod || a.mod === k).map(a => ({ rec, a })) : []
+  );
 /**
  * The record of the model a post is drawn by, or null (the kind has no model and is drawn by devices-3d).
  * @param {string} k kind of the post (MODK)
  * @returns {object|null}
  */
 function mechRec(k) {
-  return libModelsOf('electrical', 'mech').find(r => r.meta.mods.includes(k)) || null;
+  const q = kindArts(k)[0];
+  return q ? q.rec : null;
+}
+/**
+ * The mechanism of a post of a block: the record, the article by the chosen version (`blk.vers`, for the power sockets — `blk.term`) or the first one, and
+ * whether it was chosen; null — the post is drawn without a model.
+ * @param {object} b block
+ * @param {number} i post, from 0
+ * @returns {{k:string, rec:object, a:object, set:boolean, quick:boolean}|null}
+ */
+function postMech(b, i) {
+  const k = b.mods[i],
+    sk = serKey(b);
+  if (!k || (OWN_PIC.includes(k) && sk !== 'atlas' && sk !== 'own')) return null;
+  const L = kindArts(k);
+  if (!L.length) return null;
+  const v = String((k === 's' ? b.term : (b.vers || {})[i]) || ''),
+    q = L.find(x => x.a.k === v),
+    s = !q && L.find(x => x.a.quick && x.a.k + 'S' === v),
+    p = q || s || L[0];
+  return { k, rec: p.rec, a: p.a, set: !!(q || s), quick: !!s };
+}
+/** The mechanisms of the posts of a block (postMech), null at a post without a model. */
+const blkMechs = b => blkPosts(b).map((_, i) => postMech(b, i));
+/**
+ * The versions a post can be given: [value, label] for a select; [] — the kind has one version at most, or the block is of another series.
+ * @param {object} b block
+ * @param {number} i post, from 0
+ */
+function postVersions(b, i) {
+  const k = b.mods[i];
+  if (serKey(b) !== 'atlas' || k === 's') return [];
+  return kindArts(k).flatMap(({ a }) => [
+    [a.k, `${a.art} — ${a.name}`],
+    ...(a.quick ? [[a.k + 'S', `${a.art}S — ${a.name}, быстрозажимные клеммы`]] : [])
+  ]);
+}
+/** The versions a new block gets: the first article of every post ({ post: version }); the power sockets keep «не указано». */
+function defVers(mods) {
+  const V = {};
+  mods.forEach((k, i) => {
+    const q = kindArts(k)[0];
+    if (q && q.a.mod) V[i] = q.a.k;
+  });
+  return V;
 }
 /** Kinds of the posts of a block. */
 const blkPosts = b => b.mods.slice(0, Math.max(1, b.posts | 0));
+/** Ids of the models a mechanism is put together of: its own one and the records with the common parts (`meta.use`). */
+const mechIds = rec => [rec.id, ...(rec.meta.use || []).map(u => u.id)];
+/** Are all the models of a mechanism loaded. */
+const mechReady = rec => mechIds(rec).every(libModelReady);
 
 /**
  * How deep into the wall the mechanism is moved from the plane of the finish, mm: 0 with a frame; without a frame (the flush series) its face goes down
@@ -269285,30 +272058,41 @@ function mechSink(b, rec, top, box) {
   return box ? Math.max(0, Math.min(s, box.meta.dep - rec.meta.back - 0.5)) : s;
 }
 /**
- * Puts the parts of a mechanism into a mesh builder in the frame of the device (x along the wall, y into the wall, z up).
+ * Puts the parts of a mechanism into a mesh builder in the frame of the device (x along the wall, y into the wall, z up): its own ones and the common
+ * parts of `meta.use` (the support, the claws). The parts of `meta.opt` are the versions of the face: only those of the article are put.
  * @param {object} mb mesh builder
  * @param {object} rec record of the mechanism
  * @param {number} cx middle of the post
  * @param {number} cz
- * @param {{groups:string[], sink?:number, col?:function(string):(string|null)}} o groups — which groups of parts; col(id) — the colour of a part (null — of the model)
- * @returns {boolean} false — the model is not loaded yet, nothing is drawn
+ * @param {{groups:string[], a?:object, sink?:number, col?:function(string):(string|null)}} o groups — which groups of parts; a — the article; col(id) — the
+ *   colour of a part (null — of the model)
+ * @returns {boolean} false — a model is not loaded yet, nothing is drawn
  */
 function mechPut(mb, rec, cx, cz, o) {
-  const m = libModel(rec.id);
-  if (!m) return false;
+  // every model is asked for at once: they are loaded together
+  const ms = mechIds(rec).map(libModel);
+  if (ms.some(m => !m)) return false;
   const s = o.sink || 0,
+    a = o.a || {},
     map = (x, y, z) => [cx - x, s - y, cz + z];
-  for (const g of o.groups)
-    for (const id of rec.meta.groups[g])
-      libModelPut(mb, m, [id], map, false, (o.col && o.col(id)) || null, false, { ownLod: true, seams: 0.85 });
+  const put = (m, r, only) => {
+    for (const g of o.groups)
+      for (const id of r.meta.groups[g] || []) {
+        if (only ? !only.includes(id) : (r.meta.opt || []).includes(id) && !(a.parts || []).includes(id)) continue;
+        const col = (o.col && !only && o.col(id)) || (a.tint && a.tint[id]) || null;
+        libModelPut(mb, m, [id], map, false, col, false, { ownLod: true, seams: 0.85 });
+      }
+  };
+  put(ms[0], rec, null);
+  (rec.meta.use || []).forEach((u, i) => put(ms[i + 1], libModelInfo(u.id), u.parts));
   return true;
 }
-/** What the 3D of a device depends on besides itself: are the models of its mechanisms loaded. */
+/** What the 3D of a device depends on besides itself: are the models of its mechanisms and of its frame loaded. */
 function mechKey(e) {
   if (!e.blk && !e.kind) return '';
-  const ks = e.blk ? blkPosts(e.blk) : ['s'];
-  const R = new Set(ks.map(mechRec).filter(Boolean));
-  return R.size ? '|m' + [...R].map(r => (libModelReady(r.id) ? 1 : 0)).join('') : '';
+  const R = new Set((e.blk ? blkMechs(e.blk) : [{ rec: mechRec('s') }]).filter(q => q && q.rec).map(q => q.rec));
+  const f = e.blk ? frameKey3(e.blk) : '';
+  return R.size || f ? '|m' + [...R].map(r => (mechReady(r) ? 1 : 0)).join('') + f : '';
 }
 /** The versions of the socket a block can be given (`blk.term`): [value, label] for a select; [] — the block has no such socket or is of another series. */
 function mechVersions(b) {
@@ -269316,19 +272100,24 @@ function mechVersions(b) {
   return rec ? rec.meta.arts.map(a => [a.k, `${a.art} — ${a.label}`]) : [];
 }
 /**
- * The article of a socket of a block by the chosen version and colour: 'ATN000143'; the dots stay when the colour has no code of the maker;
- * '' — the version is not chosen.
+ * The article of a post by its version and colour: 'ATN000143'; the dots stay when the maker has no such colour; '' — the version is not chosen
+ * or the series is not AtlasDesign. In the frame Aqua — the article of the mechanism IP44, '' — there is none.
  * @param {object} b block
- * @param {string} k kind of the post
+ * @param {number} i post, from 0
  */
-function mechArt(b, k) {
-  const rec = k === 's' && b.term && serKey(b) === 'atlas' ? mechRec(k) : null,
-    a = rec && rec.meta.arts.find(x => x.k === b.term);
-  return a ? a.art.replace('••', rec.meta.cols[b.col] || '••') : '';
+function mechArt(b, i) {
+  if (serKey(b) !== 'atlas') return '';
+  const w = mech44Art(b, b.mods[i]);
+  if (w != null) return w;
+  const q = postMech(b, i);
+  if (!q || !q.set) return '';
+  const c = q.rec.meta.cols[b.col],
+    no = (q.quick ? q.a.quick.noCol : q.a.noCol) || [];
+  return (q.a.art + (q.quick ? 'S' : '')).replace('••', c && !no.includes(c) ? c : '••');
 }
 /**
  * The check of the depth of the backbox: the mechanism itself, and the place for the wires behind it (`wireGap`, GOST 7396.1-89, sheet C2a: at least 7 mm between
- * the base of a socket and the bottom of its box).
+ * the base of a socket and the bottom of its box; the same place is taken for the other mechanisms). One remark for a block.
  * @param {object} e device
  * @param {Function} add add(element, level, text, point)
  */
@@ -269339,23 +272128,63 @@ function mechDepthIssues(e, add) {
   // the flush and the user's own series have mechanisms of their own, of an unknown depth
   if (serKey(b) === 'flush' || serKey(b) === 'own') return;
   const dep = box.meta.dep;
-  for (const k of new Set(blkPosts(b))) {
-    const rec = mechRec(k);
-    if (!rec) continue;
-    const a = k === 's' && rec.meta.arts.find(x => x.k === b.term),
-      back = (a && a.back) || rec.meta.back,
-      gap = dep - back;
-    if (gap >= rec.meta.wireGap) continue;
+  let worst = null;
+  for (const q of blkMechs(b)) {
+    const back = q ? q.a.back || q.rec.meta.back : 0;
+    if (back && (!worst || back > worst.back)) worst = { q, back };
+  }
+  if (!worst || dep - worst.back >= worst.q.rec.meta.wireGap) return;
+  const { q, back } = worst,
+    gap = Math.round((dep - back) * 10) / 10,
+    mm = v => String(v).replace('.', ','),
+    sock = !q.a.mod;
+  add(
+    e,
+    gap < 0 ? 'bad' : 'warn',
+    gap < 0
+      ? `Механизм ${sock ? 'розетки' : `«${q.a.name}»`} не помещается в подрозетник: за суппортом ${mm(back)} мм, глубина коробки ${dep} мм. Возьмите глубокую коробку.`
+      : `В подрозетнике мало места для проводов: за механизмом ${sock ? 'розетки' : `«${q.a.name}»`} ${mm(back)} мм остаётся ${mm(gap)} мм до дна коробки (${dep} мм), нужно не меньше ${q.rec.meta.wireGap} мм (ГОСТ 7396.1-89, лист С2а). Возьмите глубокую коробку.`,
+    e.p
+  );
+}
+/**
+ * What the maker does not have: the number of posts of the chosen frame, the colour of a chosen mechanism, a mechanism IP44 for the frame Aqua
+ * (the ordinary IP20 ones do not fit it, catalogue 4842955 p. 74).
+ * @param {object} e device
+ * @param {Function} add add(element, level, text, point)
+ */
+function mechCatalogIssues(e, add) {
+  if (!e.blk || serKey(e.blk) !== 'atlas') return;
+  const b = blkNorm(e.blk),
+    fr = frameRec(b),
+    n = blkPosts(b).length;
+  if (fr && !fr.meta.posts.includes(n))
     add(
       e,
-      gap < 0 ? 'bad' : 'warn',
-      gap < 0
-        ? `Механизм розетки не помещается в подрозетник: за суппортом ${back} мм, глубина коробки ${dep} мм. Возьмите глубокую коробку.`
-        : `В подрозетнике мало места для проводов: за механизмом розетки ${back} мм остаётся ${gap} мм до дна коробки (${dep} мм), нужно не меньше ${rec.meta.wireGap} мм (ГОСТ 7396.1-89, лист С2а). Возьмите глубокую коробку.`,
+      'warn',
+      `Рамки «${fr.series}» на ${n} поста (постов) у производителя нет: есть на 1–${fr.meta.posts.length}.`,
       e.p
     );
+  const names = L => [...new Set(L)].map(x => `«${x}»`).join(', ');
+  if (fr && fr.meta.mech44) {
+    const bad = blkPosts(b).filter(k => !mech44Art(b, k));
+    if (bad.length)
+      add(
+        e,
+        'warn',
+        `В рамку IP44 «${fr.series}» обычные механизмы (IP20) не ставятся: ${names(bad.map(k => MODK[k].n))}. Своих механизмов IP44 этого вида нет: есть ${names(Object.keys(fr.meta.mech44).map(k => MODK[k].n))}. Смените механизм или рамку.`,
+        e.p
+      );
     return;
   }
+  const no = blkMechs(b).filter((q, i) => q && q.set && /••/.test(mechArt(b, i)));
+  if (no.length && b.col !== 'антрацит')
+    add(
+      e,
+      'info',
+      `Цвет «${b.col}» у производителя не выпускается: ${names(no.map(q => q.a.name || MODK[q.k].n))}.`,
+      e.p
+    );
 }
 
 // ===== blocks/electrical/panel-front.js =====
@@ -273326,6 +276155,7 @@ const KIND_CAT = {
   sockPow: 'pow',
   rj45: 'weak',
   tv: 'weak',
+  av: 'weak',
   lv: 'lv',
   feed: 'feed'
 };

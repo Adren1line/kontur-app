@@ -74,7 +74,7 @@ Cables crossing other cables or pipes hop over/under them (3D route, specificati
 | `wireHopSpec` | 492 | в |  |
 | `wireHopsKey` | 509 | в | Part of the 3D cache key of a wire: its hops (so the tube is rebuilt when a crossing appears/disappears) |
 
-### src/blocks/electrical/cables.js (137 строк)
+### src/blocks/electrical/cables.js (144 строк)
 
 Cables, corrugated conduits, colours by purpose
 
@@ -82,10 +82,10 @@ Cables, corrugated conduits, colours by purpose
 |---|---|---|---|
 | `cableOD` | 16 | э |  |
 | `gofraFor` | 27 | э |  |
-| `WKN` | 45 | в |  |
-| `wireKind` | 59 | в |  |
-| `wireCat` | 127 | — | Colour category of a wire: sock / light / pow / weak / lv / feed |
-| `wireColor` | 128 | э | (view2d 1, view3d 1) |
+| `WKN` | 46 | в |  |
+| `wireKind` | 61 | в |  |
+| `wireCat` | 134 | — | Colour category of a wire: sock / light / pow / weak / lv / feed |
+| `wireColor` | 135 | э | (view2d 1, view3d 1) |
 
 ### src/blocks/electrical/comb-n.js (190 строк)
 
@@ -121,28 +121,28 @@ Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and 
 | `drawCeilLightsOverlay` | 206 | э | Plan overlay: GKL profile layout, spot collisions with profiles, stretch-ceiling platforms (called from XT.ceil.draw) (building 1) |
 | `lightCeilIssues` | 262 | в |  |
 
-### src/blocks/electrical/checks-electrical.js (198 строк)
+### src/blocks/electrical/checks-electrical.js (199 строк)
 
 Checks of the electrical block (docs/validation.js runs them): flush boxes in columns and load-bearing / RC / plasterboard walls, devices under a beam, wall ch…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `checkRule('dev-box')` | 39 | — | the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) |
-| `checkRule('dev-frame')` | 81 | — | A box or a flush panel on a stud of a framed wall that must stay (box-frame.js); the remark carries its buttons (`acts`) |
-| `checkRule('dev-beam')` | 90 | — | порядок 34 |
-| `checkRule('wire-bearing-wall')` | 103 | — | порядок 36 |
-| `checkRule('fix-socket')` | 130 | — | the fixture is plumbing, the data scanned is the sockets: see the header |
-| `checkRule('furn-socket')` | 145 | — | furniture with a 230 V consumer (SERVO-DRIVE power supply): the socket next to it and its group (furn-load.js) |
-| `checkRule('wire-branch')` | 169 | — | порядок 60 |
-| `checkRule('switches')` | 183 | — | порядок 62 |
-| `checkRule('dev-host')` | 184 | — | порядок 64 |
-| `checkRule('wire-routes')` | 185 | — | порядок 66, есть stage |
-| `checkRule('level-risers')` | 186 | — | порядок 68 |
-| `checkRule('power-supplies')` | 187 | — | порядок 74 |
-| `checkRule('led-connected')` | 188 | — | порядок 75 |
-| `checkRule('pendant-height')` | 189 | — | порядок 85 |
-| `checkRule('ceiling-lights')` | 190 | — | порядок 84 |
-| `checkRule('lcalc')` | 191 | — | порядок 92 |
+| `checkRule('dev-frame')` | 82 | — | A box or a flush panel on a stud of a framed wall that must stay (box-frame.js); the remark carries its buttons (`acts`) |
+| `checkRule('dev-beam')` | 91 | — | порядок 34 |
+| `checkRule('wire-bearing-wall')` | 104 | — | порядок 36 |
+| `checkRule('fix-socket')` | 131 | — | the fixture is plumbing, the data scanned is the sockets: see the header |
+| `checkRule('furn-socket')` | 146 | — | furniture with a 230 V consumer (SERVO-DRIVE power supply): the socket next to it and its group (furn-load.js) |
+| `checkRule('wire-branch')` | 170 | — | порядок 60 |
+| `checkRule('switches')` | 184 | — | порядок 62 |
+| `checkRule('dev-host')` | 185 | — | порядок 64 |
+| `checkRule('wire-routes')` | 186 | — | порядок 66, есть stage |
+| `checkRule('level-risers')` | 187 | — | порядок 68 |
+| `checkRule('power-supplies')` | 188 | — | порядок 74 |
+| `checkRule('led-connected')` | 189 | — | порядок 75 |
+| `checkRule('pendant-height')` | 190 | — | порядок 85 |
+| `checkRule('ceiling-lights')` | 191 | — | порядок 84 |
+| `checkRule('lcalc')` | 192 | — | порядок 92 |
 
 ### src/blocks/electrical/dev-host.js (156 строк)
 
@@ -170,69 +170,71 @@ XT.dev — the element type «dev» (a device: socket, switch, light, panel, jun
 | `devPanel` | 216 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
 | `devPanelAfter` | 234 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
 
-### src/blocks/electrical/device-series.js (141 строк)
+### src/blocks/electrical/device-series.js (174 строк)
 
 Wiring-device series (Schneider AtlasDesign / ArtGallery / flush): palettes, frame materials, block defaults and panel rows
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `shade` | 13 | э | электроустановка по мотивам Schneider Electric AtlasDesign и ArtGallery: рамки 85×85 / 156,5×85 / 227×85 … (шаг постов 71 мм), отдельное ок… (building 1) |
-| `GAL_FMAT` | 39 | в |  |
-| `SER_OWN` | 55 | э | The series whose frames and mechanisms are the user's own models (core/skins.js); what has no model is drawn as AtlasDesign (shell 2) |
-| `serKey` | 56 | в |  |
-| `blkNorm` | 58 | в |  |
-| `framePal` | 77 | в |  |
-| `mechHex` | 85 | в |  |
-| `defBlk` | 86 | э | (samples 4, shell 2, commands 1, plumbing 1, view3d 1) |
-| `blkSize` | 101 | в | frame / insert outline sizes, as in the catalogue |
-| `SERIES` | 108 | в | Wiring-device series (frames + mechanisms) |
-| `blkSeriesRows` | 111 | в | Series-dependent rows of the block panel: mechanism colour, frame material/colour, frame size |
+| `shade` | 15 | э | электроустановка Schneider Electric AtlasDesign (рамки и механизмы — модели библиотеки, 83×83 / 154×83 / 225×83 …) и по мотивам ArtGallery… (building 1) |
+| `GAL_FMAT` | 49 | в |  |
+| `SER_OWN` | 65 | э | The series whose frames and mechanisms are the user's own models (core/skins.js); what has no model is drawn as AtlasDesign (shell 2) |
+| `serKey` | 66 | э |  |
+| `blkNorm` | 68 | в |  |
+| `framePal` | 96 | в |  |
+| `mechHex` | 106 | в |  |
+| `defBlk` | 107 | э | (samples 4, shell 2, commands 1, plumbing 1, view3d 1) |
+| `blkSize` | 123 | в | frame / insert outline sizes, as in the catalogue |
+| `SERIES` | 131 | в | Wiring-device series (frames + mechanisms) |
+| `frameNote` | 134 | — | What a frame of the maker has besides its name: the numbers of posts when not all five, the protection |
+| `blkSeriesRows` | 137 | в | Series-dependent rows of the block panel: mechanism colour, frame material/colour, frame size |
 
-### src/blocks/electrical/devices-3d.js (431 строк)
+### src/blocks/electrical/devices-3d.js (461 строк)
 
-3D models of socket/switch blocks: frames with a window per post, mechanisms (Schuko, RJ45, TV, keys)
+3D models of socket/switch blocks
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `faceMB` | 20 | — | детальные электроустановочные изделия: евророзетка (Schuko, заземляющие контакты, шторки), RJ45 (кейстоун, контакты, шторка), ТВ (F-разъём)… |
-| `rrRing2` | 31 | — |  |
-| `circRing` | 60 | — |  |
-| `RRN` | 68 | — |  |
-| `fRing` | 69 | — |  |
-| `insPlate` | 80 | — | insert plate 56×56 |
-| `mechSocket2` | 93 | — |  |
-| `lidIP44` | 128 | — | The hinged transparent cover IP44 over a socket with its face at T |
-| `mechModel` | 147 | — | A post with a mechanism of the library (mech-models.js): the model near the camera, its plain stand-in (mechSocket2 with the sizes of the m… |
-| `mechKey2` | 163 | — |  |
-| `serKeyR` | 205 | — |  |
-| `mechRJ2` | 206 | — |  |
-| `mechTV2` | 241 | — |  |
-| `mechBlank2` | 257 | — |  |
-| `frameS` | 273 | — | frame: outer soft (AtlasDesign) or thin flat (ArtGallery) profile, one window per post; recs — the records of the mechanisms with a model o… |
-| `blkMeshes` | 316 | э | (shell 1, view3d 1, views 1) |
-| `blkBoxes3D` | 387 | э | The backboxes of a block in the frame of the device (the exploded view of the element card) (shell 1) |
-| `blkSpec` | 392 | в |  |
+| `faceMB` | 23 | — | детальные электроустановочные изделия: евророзетка (Schuko, заземляющие контакты, шторки), RJ45 (кейстоун, контакты, шторка), ТВ (F-разъём)… |
+| `rrRing2` | 34 | — |  |
+| `circRing` | 63 | — |  |
+| `RRN` | 71 | — |  |
+| `fRing` | 72 | — |  |
+| `insPlate` | 83 | — | insert plate 56×56 |
+| `mechSocket2` | 96 | — |  |
+| `lidIP44` | 131 | — | The hinged transparent cover IP44 over a socket with its face at T |
+| `mechModel` | 150 | — | A post with a mechanism of the library (mech-models.js): the model near the camera, its plain stand-in with the sizes of the model from afa… |
+| `mechKey2` | 178 | — |  |
+| `mechRJ2` | 220 | — |  |
+| `mechTV2` | 255 | — |  |
+| `mechBlank2` | 271 | — |  |
+| `frameS` | 287 | — | frame: a thin flat profile, one window per post (ArtGallery; the stand-in of a frame of the library — with its thickness and window, `win`)… |
+| `frameModel` | 323 | — | The frame of the library (frame-models.js) near the camera, a flat frame of the same outline from afar and while the file is loading |
+| `blkMeshes` | 336 | э | (shell 1, view3d 1, views 1) |
+| `blkBoxes3D` | 410 | э | The backboxes of a block in the frame of the device (the exploded view of the element card) (shell 1) |
+| `blkSpec` | 415 | в |  |
 
-### src/blocks/electrical/devices.js (296 строк)
+### src/blocks/electrical/devices.js (418 строк)
 
 Modular wiring devices: mechanisms, back boxes, the block panel, keys of switches
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `MODK` | 21 | э | (shell 1) |
-| `DEF_MODS` | 40 | э | (samples 4, commands 1, plumbing 1, shell 1, view3d 1) |
-| `boxChoices` | 56 | — | Choices of the property «Подрозетник»: by the wall, the boxes of the library, a surface mounted block |
-| `mechRows` | 62 | — | Rows of the panel about the mechanism of the sockets: the version (the terminals, the shutters) or the remark that its shape is taken from… |
-| `blkPanel` | 68 | э | (shell 1) |
-| `onBlockFieldSet` | 135 | в | Called by the property forms after a `blk.*` field of a socket/switch block was edited |
-| `MOD2K` | 153 | э | (view2d 1) |
-| `postMods` | 172 | э | (view2d 1) |
-| `modF` | 173 | в |  |
-| `hasSock` | 174 | в |  |
-| `keyName` | 175 | э | (shell 1) |
-| `drawBlkPosts` | 179 | э | (view2d 1) |
-| `migrate.step(order 62)` | 290 | — |  |
-| `migrate.step(order 97)` | 294 | — | the kinds of a box named by the material of the wall → the marks of the library boxes |
+| `MODK` | 34 | э | Kinds of posts: n — the name, f — socket / switch / any, weak — no 230 V in it, port — what it is connected to (PORTS) (shell 1) |
+| `MOD_GRP` | 68 | — | Groups of the list of the posts |
+| `DEF_MODS` | 70 | э | (samples 4, commands 1, plumbing 1, shell 1, view3d 1) |
+| `boxChoices` | 86 | — | Choices of the property «Подрозетник»: by the wall, the boxes of the library, a surface mounted block |
+| `mechRows` | 92 | — | Rows of the panel about the mechanism of the sockets: the version (the terminals, the shutters) or the remark that its shape is taken from… |
+| `blkPanel` | 98 | э | (shell 1) |
+| `onBlockFieldSet` | 169 | в | Called by the property forms after a `blk.*` field of a socket/switch block was edited |
+| `MOD2K` | 201 | э | (view2d 1) |
+| `postMods` | 234 | э | (view2d 1) |
+| `modF` | 235 | в |  |
+| `hasSock` | 236 | в |  |
+| `keyName` | 237 | э | (shell 1) |
+| `drawBlkPosts` | 241 | э | (view2d 1) |
+| `migrate.step(order 62)` | 412 | — |  |
+| `migrate.step(order 97)` | 416 | — | the kinds of a box named by the material of the wall → the marks of the library boxes |
 
 ### src/blocks/electrical/din-modules.js (919 строк)
 
@@ -383,20 +385,28 @@ Light fittings: kinds, parameters, 3D models, light settings panel
 | `lightMesh` | 126 | э | (view3d 1) |
 | `devCfgPanel` | 767 | э | light options panel (shell 1) |
 
-### src/blocks/electrical/mech-models.js (112 строк)
+### src/blocks/electrical/mech-models.js (227 строк)
 
 The mechanisms of the wiring devices as models of the library (section «electrical», type `mech`): which model a post of a block takes, the groups of its parts…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `mechRec` | 21 | в | The record of the model a post is drawn by, or null (the kind has no model and is drawn by devices-3d) |
-| `blkPosts` | 25 | — | Kinds of the posts of a block |
-| `mechSink` | 35 | в | How deep into the wall the mechanism is moved from the plane of the finish, mm: 0 with a frame; without a frame (the flush series) its face… |
-| `mechPut` | 49 | в | Puts the parts of a mechanism into a mesh builder in the frame of the device (x along the wall, y into the wall, z up) |
-| `mechKey` | 60 | в | What the 3D of a device depends on besides itself: are the models of its mechanisms loaded |
-| `mechVersions` | 67 | в | The versions of the socket a block can be given (`blk.term`): [value, label] for a select; [] — the block has no such socket or is of anoth… |
-| `mechArt` | 77 | в | The article of a socket of a block by the chosen version and colour: 'ATN000143'; the dots stay when the colour has no code of the maker; '… |
-| `mechDepthIssues` | 88 | в | The check of the depth of the backbox: the mechanism itself, and the place for the wires behind it (`wireGap`, GOST 7396.1-89, sheet C2a: a… |
+| `kindArts` | 23 | — | Articles of the kind k: [{ rec, a }]; `a.mod` — the kind an article is of (a record without it has one article for all its kinds) |
+| `mechRec` | 32 | в | The record of the model a post is drawn by, or null (the kind has no model and is drawn by devices-3d) |
+| `postMech` | 43 | в | The mechanism of a post of a block: the record, the article by the chosen version (`blk.vers`, for the power sockets — `blk.term`) or the f… |
+| `blkMechs` | 56 | — | The mechanisms of the posts of a block (postMech), null at a post without a model |
+| `postVersions` | 62 | в | The versions a post can be given: [value, label] for a select; [] — the kind has one version at most, or the block is of another series |
+| `defVers` | 71 | в | The versions a new block gets: the first article of every post ({ post: version }); the power sockets keep «не указано» |
+| `blkPosts` | 80 | — | Kinds of the posts of a block |
+| `mechIds` | 82 | — | Ids of the models a mechanism is put together of: its own one and the records with the common parts (`meta.use`) |
+| `mechReady` | 84 | в | Are all the models of a mechanism loaded |
+| `mechSink` | 94 | в | How deep into the wall the mechanism is moved from the plane of the finish, mm: 0 with a frame; without a frame (the flush series) its face… |
+| `mechPut` | 110 | в | Puts the parts of a mechanism into a mesh builder in the frame of the device (x along the wall, y into the wall, z up): its own ones and th… |
+| `mechKey` | 130 | в | What the 3D of a device depends on besides itself: are the models of its mechanisms and of its frame loaded |
+| `mechVersions` | 137 | в | The versions of the socket a block can be given (`blk.term`): [value, label] for a select; [] — the block has no such socket or is of anoth… |
+| `mechArt` | 147 | в | The article of a post by its version and colour: 'ATN000143'; the dots stay when the maker has no such colour; '' — the version is not chos… |
+| `mechDepthIssues` | 163 | в | The check of the depth of the backbox: the mechanism itself, and the place for the wires behind it (`wireGap`, GOST 7396.1-89, sheet C2a: a… |
+| `mechCatalogIssues` | 195 | в | What the maker does not have: the number of posts of the chosen frame, the colour of a chosen mechanism, a mechanism IP44 for the frame Aqu… |
 
 ### src/blocks/electrical/panel-front.js (653 строк)
 
@@ -731,7 +741,7 @@ Sources of ведомостей of the electrical block: ведомость гр
 | `ledRows` | 223 | — | Rows of the strip lighting: strips and profiles of the lines, the strips of the mirrors and the power supplies, with the room |
 | `TRK_KEEP` | 355 | — | Keeps every captured specification row (tracks) |
 
-### src/blocks/electrical/wire-colors.js (245 строк)
+### src/blocks/electrical/wire-colors.js (246 строк)
 
 Wire colours by purpose, shaded by the load the wire carries: - sockets (230 V) — orange, pale → deep as the load grows; - lighting (230 V) — yellow, the same…
 
@@ -739,18 +749,18 @@ Wire colours by purpose, shaded by the load the wire carries: - sockets (230 V) 
 |---|---|---|---|
 | `WCAT` | 19 | э | Colour categories: name, the scale (W at the darkest shade), the two ends of the shade (shell 2) |
 | `KIND_CAT` | 28 | в | Fine wire kinds (wireKind) → colour category |
-| `DEDICATED` | 43 | в | What a dedicated socket feeds (the property «Назначение» of a socket) |
-| `DEDICATED_PW` | 56 | э | Typical power of the appliances, W (set on the socket when chosen) (shell 1) |
-| `isDedicated` | 70 | в | True when a group or socket is a dedicated line for one appliance |
-| `WIRE_PALETTE` | 86 | э | The palette of the wire colours the owner assigns (12–16 distinguishable colours): [name, #rrggbb] (shell 1) |
-| `wireColorWarn` | 109 | э | The warning for a colour that does not show on the plan: nearly white (white sheet, light plan) or nearly the dark screen background; '' wh… (shell 1) |
-| `hsl` | 119 | — | HSL → #rrggbb (canvas, SVG and three.js all take it) |
-| `wcatColor` | 133 | в | The shade of a category for a load P, W (t 0..1 — pale..deep) |
-| `catSwatch` | 139 | э | A gradient swatch of the category for legends (CSS background) (shell 1) |
-| `wcDevPw` | 144 | — |  |
-| `wcPk` | 146 | — |  |
-| `wireLoad` | 150 | в | Power fed through a wire, W (cached per document version) |
-| `buildLoads` | 162 | — |  |
+| `DEDICATED` | 44 | в | What a dedicated socket feeds (the property «Назначение» of a socket) |
+| `DEDICATED_PW` | 57 | э | Typical power of the appliances, W (set on the socket when chosen) (shell 1) |
+| `isDedicated` | 71 | в | True when a group or socket is a dedicated line for one appliance |
+| `WIRE_PALETTE` | 87 | э | The palette of the wire colours the owner assigns (12–16 distinguishable colours): [name, #rrggbb] (shell 1) |
+| `wireColorWarn` | 110 | э | The warning for a colour that does not show on the plan: nearly white (white sheet, light plan) or nearly the dark screen background; '' wh… (shell 1) |
+| `hsl` | 120 | — | HSL → #rrggbb (canvas, SVG and three.js all take it) |
+| `wcatColor` | 134 | в | The shade of a category for a load P, W (t 0..1 — pale..deep) |
+| `catSwatch` | 140 | э | A gradient swatch of the category for legends (CSS background) (shell 1) |
+| `wcDevPw` | 145 | — |  |
+| `wcPk` | 147 | — |  |
+| `wireLoad` | 151 | в | Power fed through a wire, W (cached per document version) |
+| `buildLoads` | 163 | — |  |
 
 ### src/blocks/electrical/wire-flow.js (162 строк)
 

@@ -1,0 +1,107 @@
+{
+  "id": "atlas-adapter",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign",
+  "art": "ATN00••08",
+  "name": "Адаптер 45 × 45 AtlasDesign",
+  "source": "модель построена в SolidCraft (../build_atlas.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover",
+      "tag": "Накладка",
+      "select": {
+        "mat": "cover"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "adap"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 55.5,
+    "coverR": 1.2,
+    "front": 12,
+    "back": 0,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover"
+      ]
+    },
+    "total": 12,
+    "hole": 45,
+    "use": [
+      {
+        "id": "atlas-ears",
+        "parts": [
+          "support",
+          "mscrew",
+          "tray"
+        ]
+      }
+    ],
+    "far": [
+      [
+        -22.5,
+        -22.5,
+        22.5,
+        22.5,
+        "#3a3d40"
+      ]
+    ],
+    "arts": [
+      {
+        "k": "08",
+        "art": "ATN00••08",
+        "name": "Адаптер 45 × 45",
+        "mod": "adap",
+        "noCol": [
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "11",
+          "12",
+          "13",
+          "14"
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "бежевый": "02",
+      "алюминий": "03",
+      "жемчуг": "04",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "изумруд": "08",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

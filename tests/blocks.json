@@ -3152,6 +3152,18 @@
     "catalog",
     "view3d"
   ],
+  "1910-at1-mechanisms-frames.test.js": [
+    "electrical",
+    "catalog",
+    "checks",
+    "spec"
+  ],
+  "1911-at1-mechanisms-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d",
+    "view2d"
+  ],
   "1812-sb1-backbox-browser.test.js": [
     "electrical",
     "view3d",

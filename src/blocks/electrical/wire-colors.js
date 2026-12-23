@@ -36,6 +36,7 @@ export const KIND_CAT = {
   sockPow: 'pow',
   rj45: 'weak',
   tv: 'weak',
+  av: 'weak',
   lv: 'lv',
   feed: 'feed'
 };

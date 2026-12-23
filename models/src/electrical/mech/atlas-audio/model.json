@@ -1,0 +1,152 @@
+{
+  "id": "atlas-audio",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign",
+  "art": "ATN00••87",
+  "name": "Аудиорозетка AtlasDesign",
+  "source": "модель построена в SolidCraft (../build_atlas.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover",
+      "tag": "Накладка",
+      "select": {
+        "mat": "cover"
+      }
+    },
+    {
+      "id": "hold",
+      "tag": "Держатель",
+      "select": {
+        "mat": "hold"
+      }
+    },
+    {
+      "id": "post",
+      "tag": "Винтовой зажим",
+      "select": {
+        "mat": "post"
+      }
+    },
+    {
+      "id": "ringR",
+      "tag": "Кольцо красное",
+      "select": {
+        "mat": "ringR"
+      }
+    },
+    {
+      "id": "cav",
+      "tag": "Тёмные полости",
+      "select": {
+        "mat": "cav"
+      }
+    },
+    {
+      "id": "ringB",
+      "tag": "Кольцо чёрное",
+      "select": {
+        "mat": "ringB"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "audio"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 55.5,
+    "coverR": 1.2,
+    "front": 29,
+    "back": 22,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover"
+      ],
+      "back": [
+        "hold"
+      ],
+      "inner": [
+        "post",
+        "ringR",
+        "cav",
+        "ringB"
+      ]
+    },
+    "total": 42,
+    "dia": 55,
+    "use": [
+      {
+        "id": "atlas-chassis",
+        "parts": [
+          "support",
+          "mscrew",
+          "tray",
+          "claw",
+          "cscrew"
+        ]
+      }
+    ],
+    "far": [
+      [
+        -17,
+        -5,
+        -7,
+        5,
+        "#d9a336"
+      ],
+      [
+        7,
+        -5,
+        17,
+        5,
+        "#d9a336"
+      ]
+    ],
+    "arts": [
+      {
+        "k": "87",
+        "art": "ATN00••87",
+        "name": "Аудиорозетка",
+        "mod": "audio",
+        "noCol": [
+          "08",
+          "11"
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "бежевый": "02",
+      "алюминий": "03",
+      "жемчуг": "04",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "изумруд": "08",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

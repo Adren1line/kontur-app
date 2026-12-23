@@ -1,0 +1,156 @@
+{
+  "id": "atlas-frame-antique",
+  "section": "electrical",
+  "type": "mech-frame",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign Antique",
+  "art": "ATN10010n",
+  "name": "Рамка AtlasDesign Antique",
+  "source": "модель построена в SolidCraft (../build_frames.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "frameL",
+      "tag": "Рамка: левый край",
+      "select": {
+        "mat": "frameL"
+      }
+    },
+    {
+      "id": "frameM",
+      "tag": "Рамка: средний кусок",
+      "select": {
+        "mat": "frameM"
+      }
+    },
+    {
+      "id": "frameR",
+      "tag": "Рамка: правый край",
+      "select": {
+        "mat": "frameR"
+      }
+    }
+  ],
+  "meta": {
+    "key": "antique",
+    "pitch": 71,
+    "front": 11.8,
+    "win": 56.4,
+    "winR": 1.6,
+    "h": 83,
+    "posts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "size": {
+      "1": 83,
+      "2": 154,
+      "3": 225,
+      "4": 296,
+      "5": 367
+    },
+    "seg": {
+      "L": [
+        "frameL"
+      ],
+      "M": [
+        "frameM"
+      ],
+      "R": [
+        "frameR"
+      ]
+    },
+    "cols": [
+      {
+        "n": "белый",
+        "art": "ATN10010n",
+        "frame": "#f4f4f2"
+      },
+      {
+        "n": "бежевый",
+        "art": "ATN10020n",
+        "frame": "#d1c1b7"
+      },
+      {
+        "n": "алюминий",
+        "art": "ATN10030n",
+        "frame": "#95999d"
+      },
+      {
+        "n": "жемчуг",
+        "art": "ATN10040n",
+        "frame": "#dcd9d4"
+      },
+      {
+        "n": "шампань",
+        "art": "ATN10050n",
+        "frame": "#766b5b"
+      },
+      {
+        "n": "мокко",
+        "art": "ATN10060n",
+        "frame": "#3a3b3a"
+      },
+      {
+        "n": "грифель",
+        "art": "ATN10070n",
+        "frame": "#566469"
+      },
+      {
+        "n": "изумруд",
+        "art": "ATN10080n",
+        "frame": "#2d434b"
+      },
+      {
+        "n": "сталь",
+        "art": "ATN10090n",
+        "frame": "#bbbdbf"
+      },
+      {
+        "n": "карбон",
+        "art": "ATN10100n",
+        "frame": "#34383b"
+      },
+      {
+        "n": "аквамарин",
+        "art": "ATN10110n",
+        "frame": "#0f466e"
+      },
+      {
+        "n": "песочный",
+        "art": "ATN10120n",
+        "frame": "#cec5b9"
+      },
+      {
+        "n": "лотос",
+        "art": "ATN10130n",
+        "frame": "#ecefef"
+      },
+      {
+        "n": "базальт",
+        "art": "ATN10140n",
+        "frame": "#3d454a"
+      },
+      {
+        "n": "золото",
+        "art": "ATN10160n",
+        "frame": "#8f8350"
+      }
+    ]
+  },
+  "ports": []
+}

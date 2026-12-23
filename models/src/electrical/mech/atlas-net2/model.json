@@ -1,0 +1,191 @@
+{
+  "id": "atlas-net2",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign",
+  "art": "ATN00••85",
+  "name": "Розетка информационная 2-местная AtlasDesign",
+  "source": "модель построена в SolidCraft (../build_atlas.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover",
+      "tag": "Накладка",
+      "select": {
+        "mat": "cover"
+      }
+    },
+    {
+      "id": "jack",
+      "tag": "Модуль keystone",
+      "select": {
+        "mat": "jack"
+      }
+    },
+    {
+      "id": "port8",
+      "tag": "Гнездо RJ45",
+      "select": {
+        "mat": "port8"
+      }
+    },
+    {
+      "id": "cav8",
+      "tag": "Гнездо RJ45: дно",
+      "select": {
+        "mat": "cav8"
+      }
+    },
+    {
+      "id": "pin8",
+      "tag": "Контакты RJ45",
+      "select": {
+        "mat": "pin8"
+      }
+    },
+    {
+      "id": "hold",
+      "tag": "Держатель",
+      "select": {
+        "mat": "hold"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "ks2",
+      "rj2"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 55.5,
+    "coverR": 1.2,
+    "front": 12,
+    "back": 26,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover"
+      ],
+      "inner": [
+        "jack",
+        "port8",
+        "cav8",
+        "pin8"
+      ],
+      "back": [
+        "hold"
+      ]
+    },
+    "total": 38,
+    "dia": 55,
+    "use": [
+      {
+        "id": "atlas-chassis",
+        "parts": [
+          "support",
+          "mscrew",
+          "tray",
+          "claw",
+          "cscrew"
+        ]
+      }
+    ],
+    "opt": [
+      "jack",
+      "port8",
+      "cav8",
+      "pin8"
+    ],
+    "far": [
+      [
+        -19,
+        -16.5,
+        19,
+        3,
+        "#8d9296"
+      ]
+    ],
+    "arts": [
+      {
+        "k": "85",
+        "art": "ATN00••85",
+        "name": "Розетка 2×RJ45 кат. 5e",
+        "mod": "rj2",
+        "parts": [
+          "jack",
+          "port8",
+          "cav8",
+          "pin8"
+        ]
+      },
+      {
+        "k": "88",
+        "art": "ATN00••88",
+        "name": "Розетка 2×RJ45 кат. 6A экранированная",
+        "mod": "rj2",
+        "parts": [
+          "jack",
+          "port8",
+          "cav8",
+          "pin8"
+        ],
+        "noCol": [
+          "02",
+          "04",
+          "06",
+          "08",
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        "tint": {
+          "jack": "#b9bfc5",
+          "port8": "#b9bfc5"
+        }
+      },
+      {
+        "k": "90",
+        "art": "ATN00••90",
+        "name": "Накладка Keystone 2-местная",
+        "mod": "ks2",
+        "noCol": [
+          "08",
+          "11"
+        ],
+        "back": 22
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "бежевый": "02",
+      "алюминий": "03",
+      "жемчуг": "04",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "изумруд": "08",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

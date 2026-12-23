@@ -28,7 +28,7 @@ import { devHostIssues } from './dev-host.js';
 import { FURN_SOCKET_REACH, furnConsumers } from './furn-load.js';
 import { ledIssues } from './led-lines.js';
 import { criseIssues } from './level-risers.js';
-import { mechDepthIssues } from './mech-models.js';
+import { mechCatalogIssues, mechDepthIssues } from './mech-models.js';
 import { pendIssues } from './pendants-checks.js';
 import { lcalcChecks } from './photometry.js';
 import { psuIssues } from './power-supplies.js';
@@ -45,6 +45,7 @@ checkRule('dev-box', {
     const d = DEVK[e.kind];
     if (!d) return;
     const h = e.host != null ? byId(e.host) : null;
+    mechCatalogIssues(e, add_);
     const bx = devBackbox(e),
       hasBox = !!bx;
     if (h && h.type === 'col' && hasBox)

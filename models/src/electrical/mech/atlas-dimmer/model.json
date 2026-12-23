@@ -1,0 +1,173 @@
+{
+  "id": "atlas-dimmer",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign",
+  "art": "ATN00••23",
+  "name": "Светорегулятор поворотно-нажимной AtlasDesign",
+  "source": "модель построена в SolidCraft (../build_atlas.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "supportD",
+      "tag": "Суппорт диммера",
+      "select": {
+        "mat": "supportD"
+      }
+    },
+    {
+      "id": "cover",
+      "tag": "Накладка",
+      "select": {
+        "mat": "cover"
+      }
+    },
+    {
+      "id": "knob",
+      "tag": "Ручка",
+      "select": {
+        "mat": "knob"
+      }
+    },
+    {
+      "id": "dot",
+      "tag": "Указатель ручки",
+      "select": {
+        "mat": "dot"
+      }
+    },
+    {
+      "id": "shaft",
+      "tag": "Вал ручки",
+      "select": {
+        "mat": "shaft"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Корпус механизма",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "term",
+      "tag": "Зажимы",
+      "select": {
+        "mat": "term"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "dim"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 55.5,
+    "coverR": 1.2,
+    "front": 21.5,
+    "back": 30.5,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "plate": [
+        "supportD"
+      ],
+      "face": [
+        "cover",
+        "knob"
+      ],
+      "inner": [
+        "dot",
+        "shaft"
+      ],
+      "back": [
+        "body",
+        "term"
+      ]
+    },
+    "total": 52,
+    "use": [
+      {
+        "id": "atlas-chassis",
+        "parts": [
+          "mscrew"
+        ]
+      }
+    ],
+    "move": [
+      {
+        "parts": [
+          "knob",
+          "dot"
+        ],
+        "kind": "turn",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "deg": [
+          0,
+          270
+        ]
+      },
+      {
+        "parts": [
+          "knob",
+          "dot"
+        ],
+        "kind": "push",
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "mm": 1
+      }
+    ],
+    "arts": [
+      {
+        "k": "23",
+        "art": "ATN00••23",
+        "name": "Светорегулятор 400 Вт",
+        "mod": "dim"
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "бежевый": "02",
+      "алюминий": "03",
+      "жемчуг": "04",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "изумруд": "08",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

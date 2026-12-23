@@ -1,0 +1,293 @@
+{
+  "id": "atlas-switch2",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign",
+  "art": "ATN00••51",
+  "name": "Выключатель 2-клавишный AtlasDesign",
+  "source": "модель построена в SolidCraft (../build_atlas.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf и паспорту 988513.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "key1",
+      "tag": "Клавиша 1",
+      "select": {
+        "mat": "key1"
+      }
+    },
+    {
+      "id": "key2",
+      "tag": "Клавиша 2",
+      "select": {
+        "mat": "key2"
+      }
+    },
+    {
+      "id": "led1",
+      "tag": "Окошко подсветки",
+      "select": {
+        "mat": "led1"
+      }
+    },
+    {
+      "id": "led2",
+      "tag": "Окошко подсветки, правая половина",
+      "select": {
+        "mat": "led2"
+      }
+    },
+    {
+      "id": "arrow1",
+      "tag": "Стрелка вниз",
+      "select": {
+        "mat": "arrow1"
+      }
+    },
+    {
+      "id": "arrow2",
+      "tag": "Стрелка вверх",
+      "select": {
+        "mat": "arrow2"
+      }
+    },
+    {
+      "id": "base",
+      "tag": "Основание под клавишей",
+      "select": {
+        "mat": "base"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Корпус механизма",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "cav",
+      "tag": "Тёмные полости",
+      "select": {
+        "mat": "cav"
+      }
+    },
+    {
+      "id": "lever",
+      "tag": "Клавиши быстрых зажимов",
+      "select": {
+        "mat": "lever"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "btn2",
+      "shut",
+      "sw2",
+      "swp2",
+      "swx2"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 55.5,
+    "coverR": 1.2,
+    "front": 18,
+    "back": 24,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "key1",
+        "key2"
+      ],
+      "inner": [
+        "led1",
+        "led2",
+        "arrow1",
+        "arrow2",
+        "base",
+        "cav"
+      ],
+      "back": [
+        "body",
+        "lever"
+      ]
+    },
+    "total": 42,
+    "dia": 55,
+    "use": [
+      {
+        "id": "atlas-chassis",
+        "parts": [
+          "support",
+          "mscrew",
+          "clawS",
+          "cscrewS"
+        ]
+      }
+    ],
+    "opt": [
+      "led1",
+      "led2",
+      "arrow1",
+      "arrow2"
+    ],
+    "move": [
+      {
+        "parts": [
+          "key1",
+          "led1",
+          "arrow1"
+        ],
+        "kind": "rock",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "at": [
+          0,
+          9,
+          0
+        ],
+        "deg": [
+          0,
+          8.54
+        ]
+      },
+      {
+        "parts": [
+          "key2",
+          "led2",
+          "arrow2"
+        ],
+        "kind": "rock",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "at": [
+          0,
+          9,
+          0
+        ],
+        "deg": [
+          0,
+          8.54
+        ]
+      }
+    ],
+    "far": [
+      [
+        -0.4,
+        -27,
+        0.4,
+        27,
+        "#9a9c9d"
+      ]
+    ],
+    "arts": [
+      {
+        "k": "51",
+        "art": "ATN00••51",
+        "name": "Выключатель 2-клавишный",
+        "mod": "sw2",
+        "quick": {
+          "art": "ATN00••51S",
+          "noCol": [
+            "13",
+            "14"
+          ]
+        },
+        "sch": "5"
+      },
+      {
+        "k": "53",
+        "art": "ATN00••53",
+        "name": "Выключатель 2-клавишный с подсветкой",
+        "mod": "sw2",
+        "parts": [
+          "led1",
+          "led2"
+        ],
+        "quick": {
+          "art": "ATN00••53S",
+          "noCol": [
+            "13",
+            "14"
+          ]
+        },
+        "sch": "5а"
+      },
+      {
+        "k": "17",
+        "art": "ATN00••17",
+        "name": "Выключатель кнопочный 2-клавишный",
+        "mod": "btn2",
+        "sch": "5",
+        "spring": true
+      },
+      {
+        "k": "19",
+        "art": "ATN00••19",
+        "name": "Выключатель жалюзи",
+        "mod": "shut",
+        "parts": [
+          "arrow1",
+          "arrow2"
+        ]
+      },
+      {
+        "k": "65",
+        "art": "ATN00••65",
+        "name": "Переключатель 2-клавишный",
+        "mod": "swp2",
+        "quick": {
+          "art": "ATN00••65S",
+          "noCol": [
+            "13",
+            "14"
+          ]
+        },
+        "sch": "6+6"
+      },
+      {
+        "k": "73",
+        "art": "ATN00••73",
+        "name": "Переключатель перекрёстный 2-клавишный",
+        "mod": "swx2",
+        "sch": "7+7"
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "бежевый": "02",
+      "алюминий": "03",
+      "жемчуг": "04",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "изумруд": "08",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

@@ -14,7 +14,7 @@ import { boxLayout } from './backboxes.js';
 import { jbFlush } from './junction-boxes.js';
 import { panelDims } from './panel.js';
 
-/** The plate of a post over its box, mm (blkSize: a frame 85 mm wide, 71 mm more for every next post). */
+/** The plate of a post over its box, mm (the widest of the frames: Nature 85,4, ArtGallery 85, AtlasDesign 83; 71 mm more for every next post). */
 const PLATE = 85;
 
 /**

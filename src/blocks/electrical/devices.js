@@ -14,29 +14,59 @@ import { cGrp, cR, esc, xRows } from '../uikit/index.js';
 import { devTag, pathPoly, seg, w2s } from '../view2d/index.js';
 import { boxMarkOf, devBackbox } from './backboxes.js';
 import { SERIES, blkNorm, blkSeriesRows, defBlk, framePal, serKey } from './device-series.js';
-import { mechRec, mechVersions } from './mech-models.js';
+import { mech44Art } from './frame-models.js';
+import { defVers, mechRec, mechVersions, postVersions } from './mech-models.js';
 import { isLight, lightKeyOf, switchKeys } from './wiring.js';
 
 /* ---------- modular wiring devices: frame + mechanisms + back boxes ---------- */
+/** What a post is connected to: the name and the cable (the row «Подключение» of the panel). */
+const PORTS = {
+  pw: '230 В: L, N, PE',
+  sw: '230 В: L и линии к светильникам',
+  mot: '230 В: L, N и линии «вверх» / «вниз» к приводу',
+  lan: 'витая пара (UTP), 8 жил',
+  tel: 'телефон (UTP), 4 жилы',
+  tv: 'коаксиальный кабель 75 Ом',
+  hdmi: 'кабель HDMI (разъёмы А-А)',
+  audio: 'акустический кабель, 2 жилы'
+};
+/** Kinds of posts: n — the name, f — socket / switch / any, weak — no 230 V in it, port — what it is connected to (PORTS). */
 export const MODK = {
-  s: { n: 'Розетка 2К+З', f: 'socket' },
-  su: { n: 'Розетка 2К+З с USB', f: 'socket' },
-  sc: { n: 'Розетка 2К+З с крышкой IP44', f: 'socket' },
-  s32: { n: 'Розетка силовая 32 А', f: 'socket' },
-  tv: { n: 'Розетка ТВ', f: 'socket', weak: 1 },
-  rj: { n: 'Розетка RJ45', f: 'socket', weak: 1 },
-  rj2: { n: 'Розетка 2×RJ45', f: 'socket', weak: 1 },
-  sw1: { n: 'Выключатель 1-клавишный', f: 'switch' },
-  sw2: { n: 'Выключатель 2-клавишный', f: 'switch' },
-  swp: { n: 'Переключатель проходной', f: 'switch' },
-  swx: { n: 'Переключатель перекрёстный', f: 'switch' },
-  swp2: { n: 'Переключатель проходной 2-клавишный', f: 'switch' },
-  swx2: { n: 'Переключатель перекрёстный 2-клавишный', f: 'switch' },
-  dim: { n: 'Светорегулятор', f: 'switch' },
-  btn: { n: 'Кнопка (звонок / импульсное реле)', f: 'switch' },
-  therm: { n: 'Терморегулятор тёплого пола', f: 'switch' },
+  s: { n: 'Розетка 2К+З', f: 'socket', port: ['pw'] },
+  su: { n: 'Розетка 2К+З с USB', f: 'socket', port: ['pw'] },
+  sc: { n: 'Розетка 2К+З с крышкой IP44', f: 'socket', port: ['pw'] },
+  s32: { n: 'Розетка силовая 32 А', f: 'socket', port: ['pw'] },
+  usb: { n: 'Розетка USB (зарядная)', f: 'socket', port: ['pw'] },
+  tv: { n: 'Розетка ТВ', f: 'socket', weak: 1, port: ['tv'] },
+  rj: { n: 'Розетка RJ45', f: 'socket', weak: 1, port: ['lan'] },
+  rj2: { n: 'Розетка 2×RJ45', f: 'socket', weak: 1, port: ['lan', 'lan'] },
+  tvrj: { n: 'Розетка ТВ + RJ45', f: 'socket', weak: 1, port: ['tv', 'lan'] },
+  tel: { n: 'Розетка телефонная RJ11', f: 'socket', weak: 1, port: ['tel'] },
+  hdmi: { n: 'Розетка HDMI', f: 'socket', weak: 1, port: ['hdmi'] },
+  rjh: { n: 'Розетка RJ45 + HDMI', f: 'socket', weak: 1, port: ['lan', 'hdmi'] },
+  audio: { n: 'Аудиорозетка', f: 'socket', weak: 1, port: ['audio'] },
+  ks1: { n: 'Накладка Keystone, 1 место', f: 'socket', weak: 1, port: ['lan'] },
+  ks2: { n: 'Накладка Keystone, 2 места', f: 'socket', weak: 1, port: ['lan', 'lan'] },
+  sw1: { n: 'Выключатель 1-клавишный', f: 'switch', port: ['sw'] },
+  sw2: { n: 'Выключатель 2-клавишный', f: 'switch', port: ['sw'] },
+  sw3: { n: 'Выключатель 3-клавишный', f: 'switch', port: ['sw'] },
+  swp: { n: 'Переключатель проходной', f: 'switch', port: ['sw'] },
+  swx: { n: 'Переключатель перекрёстный', f: 'switch', port: ['sw'] },
+  swp2: { n: 'Переключатель проходной 2-клавишный', f: 'switch', port: ['sw'] },
+  swx2: { n: 'Переключатель перекрёстный 2-клавишный', f: 'switch', port: ['sw'] },
+  dim: { n: 'Светорегулятор', f: 'switch', port: ['sw'] },
+  btn: { n: 'Кнопка (звонок / импульсное реле)', f: 'switch', port: ['sw'] },
+  btn2: { n: 'Кнопка 2-клавишная', f: 'switch', port: ['sw'] },
+  shut: { n: 'Выключатель жалюзи', f: 'switch', port: ['mot'] },
+  card: { n: 'Выключатель карточный', f: 'switch', port: ['sw'] },
+  therm: { n: 'Терморегулятор тёплого пола', f: 'switch', port: ['pw'] },
+  cable: { n: 'Вывод кабеля', f: 'any' },
+  adap: { n: 'Адаптер 45 × 45', f: 'any' },
   blank: { n: 'Заглушка', f: 'any' }
 };
+/** Groups of the list of the posts. */
+const MOD_GRP = v =>
+  v.f === 'switch' ? 'Выключатели и управление' : v.f === 'any' ? 'Прочее' : v.weak ? 'Слаботочные' : 'Розетки 230 В';
 export const DEF_MODS = {
   sock1: ['s'],
   sock2: ['s', 's'],
@@ -68,13 +98,17 @@ function mechRows(e, b) {
 export function blkPanel(e) {
   const b = blkNorm(e.blk);
   const n = Math.max(1, b.posts | 0);
-  const allowed = Object.entries(MODK).filter(([k, v]) => v.f === 'any' || v.f === (DEVK[e.kind] || {}).f || true);
+  const kinds = Object.entries(MODK).map(([k, v]) => [k, v.n, MOD_GRP(v)]);
   let rows = '';
-  for (let i = 0; i < n; i++)
-    rows += cR(
-      `Пост ${i + 1}`,
-      `<select data-x="blk.mods.${i}">${allowed.map(([k, v]) => `<option value="${k}" ${b.mods[i] === k ? 'selected' : ''}>${esc(v.n)}</option>`).join('')}</select>`
-    );
+  for (let i = 0; i < n; i++) {
+    const V = postVersions(b, i),
+      port = (MODK[b.mods[i]] || {}).port || [],
+      ip = mech44Art(b, b.mods[i]);
+    rows += xRows(e, [[`Пост ${i + 1}`, 'blk.mods.' + i, 's', kinds]]);
+    if (ip != null) rows += cR('↳ артикул IP44', ip || 'нет: механизмы IP20 в эту рамку не ставятся');
+    else if (V.length) rows += xRows(e, [['↳ артикул', 'blk.vers.' + i, 's', [['', 'не указан'], ...V]]]);
+    if (port.length) rows += cR('↳ подключение', [...new Set(port)].map(p => PORTS[p]).join('; '));
+  }
   const ks = switchKeys(e);
   if (ks.length) {
     const lights = S.ents.filter(l => isLight(l) && visible(l));
@@ -137,9 +171,23 @@ export function onBlockFieldSet(e, p, v) {
   if (p === 'blk.posts') {
     const n = +v;
     b.posts = n;
-    while (b.mods.length < n) b.mods.push(b.mods[b.mods.length - 1] || 'blank');
+    // a new post repeats the last one with its version
+    for (let i = b.mods.length; i < n; i++) {
+      b.mods.push(b.mods[i - 1] || 'blank');
+      if (b.vers && b.vers[i - 1]) b.vers[i] = b.vers[i - 1];
+    }
     b.mods.length = n;
+    for (const i of Object.keys(b.vers || {})) if (+i >= n) delete b.vers[i];
   }
+  if (p.startsWith('blk.mods.')) {
+    // another mechanism — its first article
+    const i = p.slice(9),
+      d = defVers([v])[0];
+    b.vers = { ...b.vers };
+    if (d) b.vers[i] = d;
+    else delete b.vers[i];
+  }
+  if (p === 'blk.frame') b.fcol = 'как механизм';
   if (p === 'blk.series') {
     b.fcol = 'как механизм';
     if (serKey(b) !== 'gal') b.fmat = 'plastic';
@@ -164,6 +212,20 @@ export const MOD2K = {
   swp2: 'swp2',
   swx: 'swx',
   swx2: 'swx2',
+  usb: 'usb',
+  tvrj: 'tvrj',
+  tel: 'tel',
+  hdmi: 'hdmi',
+  rjh: 'rjh',
+  audio: 'audio',
+  ks1: 'rj45',
+  ks2: 'rj45',
+  sw3: 'sw3',
+  btn2: 'sw2',
+  shut: 'shut',
+  card: 'card',
+  cable: 'cable',
+  adap: 'adap',
   dim: 'dim',
   btn: 'sw1',
   therm: 'dim',
@@ -232,25 +294,77 @@ export function drawBlkPosts(e, G_) {
       seg(L(-0.6 * r, 0), L(0.6 * r, 0));
       const st = k === 'sock32' ? [-0.35, 0, 0.35] : [0];
       for (const uu of st) seg(L(uu * r, 0.6 * r), L(uu * r, 1.25 * r));
-      if (!(MODK[m] || {}).weak && k !== 'sockUSB') seg(L(-0.42 * r, 1.25 * r), L(0.42 * r, 1.25 * r));
+      if (!(MODK[m] || {}).weak && k !== 'sockUSB' && k !== 'usb') seg(L(-0.42 * r, 1.25 * r), L(0.42 * r, 1.25 * r));
+      if (k === 'usb') {
+        // charging sockets only: the port without the bar of an outlet, crossed inside
+        pathPoly([L(-0.2 * r, 1.25 * r), L(0.2 * r, 1.25 * r), L(0.2 * r, 1.65 * r), L(-0.2 * r, 1.65 * r)]);
+        ctx.stroke();
+        seg(L(-0.1 * r, 1.45 * r), L(0.1 * r, 1.45 * r));
+      }
       if (k === 'sockUSB') {
         pathPoly([L(-0.2 * r, 1.25 * r), L(0.2 * r, 1.25 * r), L(0.2 * r, 1.6 * r), L(-0.2 * r, 1.6 * r)]);
         ctx.stroke();
       }
-      if (k === 'tv') circ(L(0, 1.45 * r), 0.2 * r);
-      if (k === 'rj45') {
-        pathPoly([L(-0.24 * r, 1.25 * r), L(0.24 * r, 1.25 * r), L(0, 1.7 * r)]);
+      // the low-current ports: a circle — TV, a triangle — RJ45, a small square — RJ11, a trapezium — HDMI, two circles — audio
+      const tri = u => {
+        pathPoly([L((u - 0.24) * r, 1.25 * r), L((u + 0.24) * r, 1.25 * r), L(u * r, 1.7 * r)]);
         ctx.stroke();
+      };
+      const trap = u => {
+        pathPoly([
+          L((u - 0.3) * r, 1.25 * r),
+          L((u + 0.3) * r, 1.25 * r),
+          L((u + 0.17) * r, 1.55 * r),
+          L((u - 0.17) * r, 1.55 * r)
+        ]);
+        ctx.stroke();
+      };
+      if (k === 'tv') circ(L(0, 1.45 * r), 0.2 * r);
+      if (k === 'rj45') tri(0);
+      if (k === 'hdmi') trap(0);
+      if (k === 'tel') {
+        pathPoly([L(-0.18 * r, 1.25 * r), L(0.18 * r, 1.25 * r), L(0.18 * r, 1.6 * r), L(-0.18 * r, 1.6 * r)]);
+        ctx.fill();
+      }
+      if (k === 'tvrj' || k === 'rjh') {
+        seg(L(-0.36 * r, 1.25 * r), L(0.36 * r, 1.25 * r));
+        tri(-0.36);
+        if (k === 'rjh') trap(0.36);
+        else circ(L(0.36 * r, 1.45 * r), 0.2 * r);
+      }
+      if (k === 'audio') {
+        circ(L(-0.2 * r, 1.42 * r), 0.16 * r);
+        circ(L(0.2 * r, 1.42 * r), 0.16 * r);
       }
     } else if (F === 'switch') {
       const ks = keysBy.filter(x => x.post === i + 1);
       const used = ks.some(x => lightsOf.get(x.id));
       const c = L(0, 0.75 * r);
       circ(c, 0.26 * r, used);
-      if (k === 'sw1' || k === 'dim') stem(c, Math.PI / 4, 0.95 * r, 1);
+      if (k === 'sw1' || k === 'dim' || k === 'card' || k === 'sw3') stem(c, Math.PI / 4, 0.95 * r, 1);
       if (k === 'sw2') {
         stem(c, Math.PI / 4, 0.95 * r, 1);
         stem(c, (Math.PI * 3) / 4, 0.95 * r, -1);
+      }
+      if (k === 'sw3') {
+        stem(c, Math.PI / 2, 0.95 * r, 1);
+        stem(c, (Math.PI * 3) / 4, 0.95 * r, -1);
+      }
+      if (k === 'shut') {
+        // the arrows «up» and «down»
+        for (const [u, d] of [
+          [-0.45, 1],
+          [0.45, -1]
+        ]) {
+          const v = 1.3;
+          seg(L(u * r, (v - 0.3) * r), L(u * r, (v + 0.3) * r));
+          seg(L(u * r, (v + d * 0.3) * r), L((u - 0.13) * r, (v + d * 0.08) * r));
+          seg(L(u * r, (v + d * 0.3) * r), L((u + 0.13) * r, (v + d * 0.08) * r));
+        }
+      }
+      if (k === 'card') {
+        pathPoly([L(-0.5 * r, 1.15 * r), L(-0.1 * r, 1.15 * r), L(-0.1 * r, 1.75 * r), L(-0.5 * r, 1.75 * r)]);
+        ctx.stroke();
       }
       if (k === 'swp') {
         stem(c, Math.PI / 4, 0.95 * r, 1);
@@ -271,6 +385,14 @@ export function drawBlkPosts(e, G_) {
       }
       if (k === 'dim') seg(L(-0.45 * r, 0.35 * r), L(0.45 * r, 1.15 * r));
       seg(L(0, 0.05 * r), L(0, 0.49 * r));
+    } else if (k === 'cable') {
+      // an outlet of a cable: a circle on the wall and the free end
+      circ(L(0, 0.35 * r), 0.3 * r);
+      seg(L(0, 0.65 * r), L(0, 1.45 * r));
+      circ(L(0, 1.55 * r), 0.1 * r, true);
+    } else if (k === 'adap') {
+      pathPoly([L(-0.35 * r, 0.2 * r), L(0.35 * r, 0.2 * r), L(0.35 * r, 0.9 * r), L(-0.35 * r, 0.9 * r)]);
+      ctx.stroke();
     } else {
       seg(L(-0.3 * r, 0.3 * r), L(0.3 * r, 0.9 * r));
       seg(L(0.3 * r, 0.3 * r), L(-0.3 * r, 0.9 * r));

@@ -1,0 +1,128 @@
+{
+  "id": "atlas-frame-aqua",
+  "section": "electrical",
+  "type": "mech-frame",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign Aqua",
+  "art": "ATN44010n",
+  "name": "Рамка AtlasDesign Aqua IP44",
+  "source": "модель построена в SolidCraft (../build_frames.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "frameL",
+      "tag": "Рамка: левый край",
+      "select": {
+        "mat": "frameL"
+      }
+    },
+    {
+      "id": "frameM",
+      "tag": "Рамка: средний кусок",
+      "select": {
+        "mat": "frameM"
+      }
+    },
+    {
+      "id": "frameR",
+      "tag": "Рамка: правый край",
+      "select": {
+        "mat": "frameR"
+      }
+    },
+    {
+      "id": "sealL",
+      "tag": "Уплотнительная вставка IP44: левый край",
+      "select": {
+        "mat": "sealL"
+      }
+    },
+    {
+      "id": "sealM",
+      "tag": "Уплотнительная вставка IP44: средний кусок",
+      "select": {
+        "mat": "sealM"
+      }
+    },
+    {
+      "id": "sealR",
+      "tag": "Уплотнительная вставка IP44: правый край",
+      "select": {
+        "mat": "sealR"
+      }
+    }
+  ],
+  "meta": {
+    "key": "aqua",
+    "pitch": 71,
+    "front": 11.8,
+    "win": 56.4,
+    "winR": 1.6,
+    "h": 83,
+    "posts": [
+      1,
+      2,
+      3
+    ],
+    "size": {
+      "1": 83,
+      "2": 154,
+      "3": 225
+    },
+    "seg": {
+      "L": [
+        "frameL",
+        "sealL"
+      ],
+      "M": [
+        "frameM",
+        "sealM"
+      ],
+      "R": [
+        "frameR",
+        "sealR"
+      ]
+    },
+    "cols": [
+      {
+        "n": "белый",
+        "art": "ATN44010n",
+        "frame": "#f4f4f2",
+        "seal": "#c3c8cb"
+      },
+      {
+        "n": "карбон",
+        "art": "ATN44100n",
+        "frame": "#34383b",
+        "seal": "#3a3d40"
+      },
+      {
+        "n": "алюминий",
+        "art": "ATN44030n",
+        "frame": "#95999d",
+        "seal": "#a6abaf"
+      }
+    ],
+    "sizeTable": {
+      "3": 224
+    },
+    "ip": 44,
+    "mech44": {
+      "sc": "ATN44••46",
+      "swp": "ATN44••61",
+      "sw2": "ATN44••51"
+    }
+  },
+  "ports": []
+}

@@ -9,7 +9,7 @@ export {
   spotHits
 } from './ceiling-lights.js';
 export { nearestWallFace } from './dev-host.js';
-export { SER_OWN, defBlk, shade } from './device-series.js';
+export { SER_OWN, defBlk, serKey, shade } from './device-series.js';
 export { blkBoxes3D, blkMeshes } from './devices-3d.js';
 export { DEF_MODS, MOD2K, MODK, blkPanel, drawBlkPosts, keyName, postMods } from './devices.js';
 export {

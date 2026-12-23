@@ -144,7 +144,7 @@ function wireFlowInfo(w) {
   const mm = cableMm(String(cable || ''));
   if (mm) rows.push(['Сечение', `${wfx(mm)} мм²`]);
   const k = wireKind(w);
-  if (k !== 'lv' && k !== 'rj45' && k !== 'tv') rows.push(['Напряжение', '230 В']);
+  if (k !== 'lv' && k !== 'rj45' && k !== 'tv' && k !== 'av') rows.push(['Напряжение', '230 В']);
   const P = flowPathOf(w);
   const L = P && P.load;
   if (L) {

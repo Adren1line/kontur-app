@@ -1,0 +1,197 @@
+{
+  "id": "atlas-tvnet",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign",
+  "art": "ATN00••89",
+  "name": "Розетка TV + RJ45 AtlasDesign",
+  "source": "модель построена в SolidCraft (../build_atlas.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover",
+      "tag": "Накладка",
+      "select": {
+        "mat": "cover"
+      }
+    },
+    {
+      "id": "hold",
+      "tag": "Держатель",
+      "select": {
+        "mat": "hold"
+      }
+    },
+    {
+      "id": "jack",
+      "tag": "Модуль keystone",
+      "select": {
+        "mat": "jack"
+      }
+    },
+    {
+      "id": "port8",
+      "tag": "Гнездо RJ45",
+      "select": {
+        "mat": "port8"
+      }
+    },
+    {
+      "id": "cav8",
+      "tag": "Гнездо RJ45: дно",
+      "select": {
+        "mat": "cav8"
+      }
+    },
+    {
+      "id": "pin8",
+      "tag": "Контакты RJ45",
+      "select": {
+        "mat": "pin8"
+      }
+    },
+    {
+      "id": "fun",
+      "tag": "Воронка антенного гнезда",
+      "select": {
+        "mat": "fun"
+      }
+    },
+    {
+      "id": "conn",
+      "tag": "Антенное гнездо: кольцо",
+      "select": {
+        "mat": "conn"
+      }
+    },
+    {
+      "id": "diel",
+      "tag": "Антенное гнездо: диэлектрик",
+      "select": {
+        "mat": "diel"
+      }
+    },
+    {
+      "id": "pin",
+      "tag": "Антенное гнездо: контакт",
+      "select": {
+        "mat": "pin"
+      }
+    },
+    {
+      "id": "shield",
+      "tag": "Экран",
+      "select": {
+        "mat": "shield"
+      }
+    },
+    {
+      "id": "term",
+      "tag": "Зажимы",
+      "select": {
+        "mat": "term"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "tvrj"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 55.5,
+    "coverR": 1.2,
+    "front": 10.6,
+    "back": 21.3,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover"
+      ],
+      "back": [
+        "hold",
+        "shield",
+        "term"
+      ],
+      "inner": [
+        "jack",
+        "port8",
+        "cav8",
+        "pin8",
+        "fun",
+        "conn",
+        "diel",
+        "pin"
+      ]
+    },
+    "total": 31.9,
+    "dia": 48.8,
+    "use": [
+      {
+        "id": "atlas-chassis",
+        "parts": [
+          "support",
+          "mscrew"
+        ]
+      }
+    ],
+    "far": [
+      [
+        -17,
+        -8,
+        -2.2,
+        8,
+        "#8d9296"
+      ],
+      [
+        2.5,
+        -8,
+        18,
+        8,
+        "#6f757a"
+      ]
+    ],
+    "arts": [
+      {
+        "k": "89",
+        "art": "ATN00••89",
+        "name": "Розетка TV + RJ45 кат. 5e",
+        "mod": "tvrj",
+        "noCol": [
+          "08",
+          "11"
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "бежевый": "02",
+      "алюминий": "03",
+      "жемчуг": "04",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "изумруд": "08",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

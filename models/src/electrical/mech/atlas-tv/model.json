@@ -1,0 +1,171 @@
+{
+  "id": "atlas-tv",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign",
+  "art": "ATN00••91",
+  "name": "Розетка TV AtlasDesign",
+  "source": "модель построена в SolidCraft (../build_atlas.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf; что принято по фото или условно — ../MISSING-at1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover",
+      "tag": "Накладка",
+      "select": {
+        "mat": "cover"
+      }
+    },
+    {
+      "id": "mark",
+      "tag": "Маркировка",
+      "select": {
+        "mat": "mark"
+      }
+    },
+    {
+      "id": "fun",
+      "tag": "Воронка антенного гнезда",
+      "select": {
+        "mat": "fun"
+      }
+    },
+    {
+      "id": "conn",
+      "tag": "Антенное гнездо: кольцо",
+      "select": {
+        "mat": "conn"
+      }
+    },
+    {
+      "id": "diel",
+      "tag": "Антенное гнездо: диэлектрик",
+      "select": {
+        "mat": "diel"
+      }
+    },
+    {
+      "id": "pin",
+      "tag": "Антенное гнездо: контакт",
+      "select": {
+        "mat": "pin"
+      }
+    },
+    {
+      "id": "hold",
+      "tag": "Держатель",
+      "select": {
+        "mat": "hold"
+      }
+    },
+    {
+      "id": "shield",
+      "tag": "Экран",
+      "select": {
+        "mat": "shield"
+      }
+    },
+    {
+      "id": "term",
+      "tag": "Зажимы",
+      "select": {
+        "mat": "term"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "tv"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 55.5,
+    "coverR": 1.2,
+    "front": 12,
+    "back": 22,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover"
+      ],
+      "inner": [
+        "mark",
+        "fun",
+        "conn",
+        "diel",
+        "pin"
+      ],
+      "back": [
+        "hold",
+        "shield",
+        "term"
+      ]
+    },
+    "total": 34,
+    "dia": 55,
+    "use": [
+      {
+        "id": "atlas-chassis",
+        "parts": [
+          "support",
+          "mscrew",
+          "tray",
+          "claw",
+          "cscrew"
+        ]
+      }
+    ],
+    "far": [
+      [
+        -8,
+        -8,
+        8,
+        8,
+        "#6f757a"
+      ]
+    ],
+    "arts": [
+      {
+        "k": "91",
+        "art": "ATN00••91",
+        "name": "Розетка TV оконечная 1 дБ",
+        "mod": "tv"
+      },
+      {
+        "k": "92",
+        "art": "ATN00••92",
+        "name": "Розетка TV проходная 4 дБ",
+        "mod": "tv"
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "бежевый": "02",
+      "алюминий": "03",
+      "жемчуг": "04",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "изумруд": "08",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

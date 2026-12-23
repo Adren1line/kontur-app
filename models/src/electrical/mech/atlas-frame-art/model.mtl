@@ -1,0 +1,29 @@
+newmtl frameL
+Kd 0.957 0.957 0.949
+Ka 0 0 0
+d 1
+
+newmtl frameM
+Kd 0.957 0.957 0.949
+Ka 0 0 0
+d 1
+
+newmtl frameR
+Kd 0.957 0.957 0.949
+Ka 0 0 0
+d 1
+
+newmtl insertL
+Kd 0.925 0.933 0.925
+Ka 0 0 0
+d 1
+
+newmtl insertM
+Kd 0.925 0.933 0.925
+Ka 0 0 0
+d 1
+
+newmtl insertR
+Kd 0.925 0.933 0.925
+Ka 0 0 0
+d 1

@@ -1233,6 +1233,1403 @@ export const LIBMODELS = [
     n: 32252
   },
   {
+    id: 'atlas-adapter',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••08',
+    name: 'Адаптер 45 × 45 AtlasDesign',
+    def: false,
+    file: 'atlas-adapter.kmb',
+    bbox: [-27.95, 1.2, -27.95, 27.95, 12, 27.95],
+    tris: 720,
+    parts: ['cover'],
+    meta: {
+      mods: ['adap'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 12,
+      back: 0,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover']
+      },
+      total: 12,
+      hole: 45,
+      use: [
+        {
+          id: 'atlas-ears',
+          parts: ['support', 'mscrew', 'tray']
+        }
+      ],
+      far: [[-22.5, -22.5, 22.5, 22.5, '#3a3d40']],
+      arts: [
+        {
+          k: '08',
+          art: 'ATN00••08',
+          name: 'Адаптер 45 × 45',
+          mod: 'adap',
+          noCol: ['04', '05', '06', '07', '08', '09', '11', '12', '13', '14']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 332676,
+    n: 6848
+  },
+  {
+    id: 'atlas-audio',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••87',
+    name: 'Аудиорозетка AtlasDesign',
+    def: false,
+    file: 'atlas-audio.kmb',
+    bbox: [-27.95, -13, -27.95, 27.95, 29, 27.95],
+    tris: 3441,
+    parts: ['cover', 'hold', 'post', 'ringR', 'cav', 'ringB'],
+    meta: {
+      mods: ['audio'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 29,
+      back: 22,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        back: ['hold'],
+        inner: ['post', 'ringR', 'cav', 'ringB']
+      },
+      total: 42,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      far: [
+        [-17, -5, -7, 5, '#d9a336'],
+        [7, -5, 17, 5, '#d9a336']
+      ],
+      arts: [
+        {
+          k: '87',
+          art: 'ATN00••87',
+          name: 'Аудиорозетка',
+          mod: 'audio',
+          noCol: ['08', '11']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 339524,
+    n: 32368
+  },
+  {
+    id: 'atlas-cable',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••99',
+    name: 'Вывод кабеля AtlasDesign',
+    def: false,
+    file: 'atlas-cable.kmb',
+    bbox: [-27.95, -3.2, -27.95, 27.95, 27, 27.95],
+    tris: 840,
+    parts: ['cover', 'hold', 'clamp', 'term'],
+    meta: {
+      mods: ['cable'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 27,
+      back: 22,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        back: ['hold', 'term'],
+        inner: ['clamp']
+      },
+      total: 49,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      arts: [
+        {
+          k: '99',
+          art: 'ATN00••99',
+          name: 'Вывод кабеля',
+          mod: 'cable'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 371892,
+    n: 8448
+  },
+  {
+    id: 'atlas-cap',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••09',
+    name: 'Заглушка без суппорта AtlasDesign',
+    def: false,
+    file: 'atlas-cap.kmb',
+    bbox: [-28.1, 2.9, -28.1, 28.1, 12, 28.1],
+    tris: 412,
+    parts: ['cover'],
+    meta: {
+      mods: ['blank'],
+      plate: 71,
+      pitch: 71,
+      cover: 56.2,
+      coverR: 1.2,
+      front: 12,
+      back: 0,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover']
+      },
+      total: 9.1,
+      arts: [
+        {
+          k: '09',
+          art: 'ATN00••09',
+          name: 'Заглушка без суппорта',
+          mod: 'blank'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 380340,
+    n: 4076
+  },
+  {
+    id: 'atlas-card',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••14',
+    name: 'Выключатель карточный AtlasDesign',
+    def: false,
+    file: 'atlas-card.kmb',
+    bbox: [-27.75, -22.2, -27.75, 27.75, 17.8, 27.75],
+    tris: 1788,
+    parts: ['cover', 'cav', 'led1', 'mark', 'body'],
+    meta: {
+      mods: ['card'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 17.8,
+      back: 22.2,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: ['cav', 'led1', 'mark'],
+        back: ['body']
+      },
+      total: 40,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'clawS', 'cscrewS']
+        }
+      ],
+      far: [[-24, 13, 24, 15, '#2f3236']],
+      arts: [
+        {
+          k: '14',
+          art: 'ATN00••14',
+          name: 'Выключатель карточный',
+          mod: 'card',
+          sch: '1'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 384416,
+    n: 17196
+  },
+  {
+    id: 'atlas-chassis',
+    section: 'electrical',
+    type: 'mech-part',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: '',
+    name: 'AtlasDesign: общий суппорт □71 с лапками',
+    def: false,
+    file: 'atlas-chassis.kmb',
+    bbox: [-35.5, -24, -35.5, 35.5, 5, 35.5],
+    tris: 2900,
+    parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew', 'clawS', 'cscrewS'],
+    meta: {
+      mods: [],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 5,
+      back: 24,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        plate: ['support', 'mscrew'],
+        back: ['tray', 'claw', 'cscrew', 'clawS', 'cscrewS']
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-part',
+    o: 0,
+    n: 27712
+  },
+  {
+    id: 'atlas-dimmer',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••23',
+    name: 'Светорегулятор поворотно-нажимной AtlasDesign',
+    def: false,
+    file: 'atlas-dimmer.kmb',
+    bbox: [-35.5, -30.5, -35.5, 35.5, 21.6, 35.5],
+    tris: 3912,
+    parts: ['supportD', 'cover', 'knob', 'dot', 'shaft', 'body', 'term'],
+    meta: {
+      mods: ['dim'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 21.5,
+      back: 30.5,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        plate: ['supportD'],
+        face: ['cover', 'knob'],
+        inner: ['dot', 'shaft'],
+        back: ['body', 'term']
+      },
+      total: 52,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['mscrew']
+        }
+      ],
+      move: [
+        {
+          parts: ['knob', 'dot'],
+          kind: 'turn',
+          axis: [0, 1, 0],
+          at: [0, 0, 0],
+          deg: [0, 270]
+        },
+        {
+          parts: ['knob', 'dot'],
+          kind: 'push',
+          axis: [0, -1, 0],
+          mm: 1
+        }
+      ],
+      arts: [
+        {
+          k: '23',
+          art: 'ATN00••23',
+          name: 'Светорегулятор 400 Вт',
+          mod: 'dim'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 401612,
+    n: 36580
+  },
+  {
+    id: 'atlas-ears',
+    section: 'electrical',
+    type: 'mech-part',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: '',
+    name: 'AtlasDesign: общий суппорт с четырьмя ушками',
+    def: false,
+    file: 'atlas-ears.kmb',
+    bbox: [-35.5, -10.2, -35.5, 35.5, 4.3, 35.5],
+    tris: 2424,
+    parts: ['support', 'mscrew', 'tray', 'hook'],
+    meta: {
+      mods: [],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 4.3,
+      back: 10.2,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        plate: ['support', 'mscrew'],
+        back: ['tray', 'hook']
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-part',
+    o: 27712,
+    n: 22716
+  },
+  {
+    id: 'atlas-frame',
+    section: 'electrical',
+    type: 'mech-frame',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00010n',
+    name: 'Рамка универсальная AtlasDesign',
+    def: false,
+    file: 'atlas-frame.kmb',
+    bbox: [-71, 0, -41.5, 41.5, 11.8, 41.5],
+    tris: 1372,
+    parts: ['frameL', 'frameM', 'frameR'],
+    meta: {
+      key: 'std',
+      pitch: 71,
+      front: 11.8,
+      win: 56.4,
+      winR: 1.6,
+      h: 83,
+      posts: [1, 2, 3, 4, 5],
+      size: {
+        1: 83,
+        2: 154,
+        3: 225,
+        4: 296,
+        5: 367
+      },
+      seg: {
+        L: ['frameL'],
+        M: ['frameM'],
+        R: ['frameR']
+      },
+      cols: [
+        {
+          n: 'белый',
+          art: 'ATN00010n',
+          frame: '#f4f4f2'
+        },
+        {
+          n: 'бежевый',
+          art: 'ATN00020n',
+          frame: '#d1c1b7'
+        },
+        {
+          n: 'алюминий',
+          art: 'ATN00030n',
+          frame: '#95999d'
+        },
+        {
+          n: 'жемчуг',
+          art: 'ATN00040n',
+          frame: '#dcd9d4'
+        },
+        {
+          n: 'шампань',
+          art: 'ATN00050n',
+          frame: '#766b5b'
+        },
+        {
+          n: 'мокко',
+          art: 'ATN00060n',
+          frame: '#3a3b3a'
+        },
+        {
+          n: 'грифель',
+          art: 'ATN00070n',
+          frame: '#566469'
+        },
+        {
+          n: 'изумруд',
+          art: 'ATN00080n',
+          frame: '#2d434b'
+        },
+        {
+          n: 'сталь',
+          art: 'ATN00090n',
+          frame: '#bbbdbf'
+        },
+        {
+          n: 'карбон',
+          art: 'ATN00100n',
+          frame: '#34383b'
+        },
+        {
+          n: 'аквамарин',
+          art: 'ATN00110n',
+          frame: '#0f466e'
+        },
+        {
+          n: 'песочный',
+          art: 'ATN00120n',
+          frame: '#cec5b9'
+        },
+        {
+          n: 'лотос',
+          art: 'ATN00130n',
+          frame: '#ecefef'
+        },
+        {
+          n: 'базальт',
+          art: 'ATN00140n',
+          frame: '#3d454a'
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 373664,
+    n: 13576
+  },
+  {
+    id: 'atlas-frame-air',
+    section: 'electrical',
+    type: 'mech-frame',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign Air',
+    art: 'ATN22010n',
+    name: 'Рамка AtlasDesign Air',
+    def: false,
+    file: 'atlas-frame-air.kmb',
+    bbox: [-71, 0, -41.5, 41.5, 11.8, 41.5],
+    tris: 2048,
+    parts: ['baseL', 'baseM', 'baseR', 'frameL', 'frameM', 'frameR'],
+    meta: {
+      key: 'air',
+      pitch: 71,
+      front: 11.8,
+      win: 56.4,
+      winR: 1.6,
+      h: 83,
+      posts: [1, 2, 3, 4, 5],
+      size: {
+        1: 83,
+        2: 154,
+        3: 225,
+        4: 296,
+        5: 367
+      },
+      seg: {
+        L: ['baseL', 'frameL'],
+        M: ['baseM', 'frameM'],
+        R: ['baseR', 'frameR']
+      },
+      cols: [
+        {
+          n: 'белый / дымчатый белый',
+          art: 'ATN22010n',
+          frame: '#f4f4f2',
+          base: '#dfe3e6'
+        },
+        {
+          n: 'бежевый / дымчатый белый',
+          art: 'ATN22020n',
+          frame: '#d1c1b7',
+          base: '#dfe3e6'
+        },
+        {
+          n: 'алюминий / дымчатый чёрный',
+          art: 'ATN22030n',
+          frame: '#95999d',
+          base: '#3a3d40'
+        },
+        {
+          n: 'жемчуг / дымчатый белый',
+          art: 'ATN22040n',
+          frame: '#dcd9d4',
+          base: '#dfe3e6'
+        },
+        {
+          n: 'шампань / дымчатый чёрный',
+          art: 'ATN22050n',
+          frame: '#766b5b',
+          base: '#3a3d40'
+        },
+        {
+          n: 'мокко / дымчатый чёрный',
+          art: 'ATN22060n',
+          frame: '#3a3b3a',
+          base: '#3a3d40'
+        },
+        {
+          n: 'грифель / дымчатый чёрный',
+          art: 'ATN22070n',
+          frame: '#566469',
+          base: '#3a3d40'
+        },
+        {
+          n: 'изумруд / дымчатый чёрный',
+          art: 'ATN22080n',
+          frame: '#2d434b',
+          base: '#3a3d40'
+        },
+        {
+          n: 'сталь / дымчатый чёрный',
+          art: 'ATN22090n',
+          frame: '#bbbdbf',
+          base: '#3a3d40'
+        },
+        {
+          n: 'карбон / дымчатый чёрный',
+          art: 'ATN22100n',
+          frame: '#34383b',
+          base: '#3a3d40'
+        },
+        {
+          n: 'аквамарин / дымчатый чёрный',
+          art: 'ATN22110n',
+          frame: '#0f466e',
+          base: '#3a3d40'
+        },
+        {
+          n: 'песочный / дымчатый белый',
+          art: 'ATN22120n',
+          frame: '#cec5b9',
+          base: '#dfe3e6'
+        },
+        {
+          n: 'лотос / дымчатый белый',
+          art: 'ATN22130n',
+          frame: '#ecefef',
+          base: '#dfe3e6'
+        },
+        {
+          n: 'базальт / дымчатый чёрный',
+          art: 'ATN22140n',
+          frame: '#3d454a',
+          base: '#3a3d40'
+        },
+        {
+          n: 'белый / дымчатый чёрный',
+          art: 'ATN22510n',
+          frame: '#f4f4f2',
+          base: '#3a3d40'
+        },
+        {
+          n: 'шампань / дымчатый белый',
+          art: 'ATN22550n',
+          frame: '#766b5b',
+          base: '#dfe3e6'
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 387240,
+    n: 20660
+  },
+  {
+    id: 'atlas-frame-antique',
+    section: 'electrical',
+    type: 'mech-frame',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign Antique',
+    art: 'ATN10010n',
+    name: 'Рамка AtlasDesign Antique',
+    def: false,
+    file: 'atlas-frame-antique.kmb',
+    bbox: [-71, 0, -41.5, 41.5, 11.8, 41.5],
+    tris: 1764,
+    parts: ['frameL', 'frameM', 'frameR'],
+    meta: {
+      key: 'antique',
+      pitch: 71,
+      front: 11.8,
+      win: 56.4,
+      winR: 1.6,
+      h: 83,
+      posts: [1, 2, 3, 4, 5],
+      size: {
+        1: 83,
+        2: 154,
+        3: 225,
+        4: 296,
+        5: 367
+      },
+      seg: {
+        L: ['frameL'],
+        M: ['frameM'],
+        R: ['frameR']
+      },
+      cols: [
+        {
+          n: 'белый',
+          art: 'ATN10010n',
+          frame: '#f4f4f2'
+        },
+        {
+          n: 'бежевый',
+          art: 'ATN10020n',
+          frame: '#d1c1b7'
+        },
+        {
+          n: 'алюминий',
+          art: 'ATN10030n',
+          frame: '#95999d'
+        },
+        {
+          n: 'жемчуг',
+          art: 'ATN10040n',
+          frame: '#dcd9d4'
+        },
+        {
+          n: 'шампань',
+          art: 'ATN10050n',
+          frame: '#766b5b'
+        },
+        {
+          n: 'мокко',
+          art: 'ATN10060n',
+          frame: '#3a3b3a'
+        },
+        {
+          n: 'грифель',
+          art: 'ATN10070n',
+          frame: '#566469'
+        },
+        {
+          n: 'изумруд',
+          art: 'ATN10080n',
+          frame: '#2d434b'
+        },
+        {
+          n: 'сталь',
+          art: 'ATN10090n',
+          frame: '#bbbdbf'
+        },
+        {
+          n: 'карбон',
+          art: 'ATN10100n',
+          frame: '#34383b'
+        },
+        {
+          n: 'аквамарин',
+          art: 'ATN10110n',
+          frame: '#0f466e'
+        },
+        {
+          n: 'песочный',
+          art: 'ATN10120n',
+          frame: '#cec5b9'
+        },
+        {
+          n: 'лотос',
+          art: 'ATN10130n',
+          frame: '#ecefef'
+        },
+        {
+          n: 'базальт',
+          art: 'ATN10140n',
+          frame: '#3d454a'
+        },
+        {
+          n: 'золото',
+          art: 'ATN10160n',
+          frame: '#8f8350'
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 407900,
+    n: 17616
+  },
+  {
+    id: 'atlas-frame-aqua',
+    section: 'electrical',
+    type: 'mech-frame',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign Aqua',
+    art: 'ATN44010n',
+    name: 'Рамка AtlasDesign Aqua IP44',
+    def: false,
+    file: 'atlas-frame-aqua.kmb',
+    bbox: [-71, 0, -41.5, 41.5, 11.8, 41.5],
+    tris: 2236,
+    parts: ['frameL', 'frameM', 'frameR', 'sealL', 'sealM', 'sealR'],
+    meta: {
+      key: 'aqua',
+      pitch: 71,
+      front: 11.8,
+      win: 56.4,
+      winR: 1.6,
+      h: 83,
+      posts: [1, 2, 3],
+      size: {
+        1: 83,
+        2: 154,
+        3: 225
+      },
+      seg: {
+        L: ['frameL', 'sealL'],
+        M: ['frameM', 'sealM'],
+        R: ['frameR', 'sealR']
+      },
+      cols: [
+        {
+          n: 'белый',
+          art: 'ATN44010n',
+          frame: '#f4f4f2',
+          seal: '#c3c8cb'
+        },
+        {
+          n: 'карбон',
+          art: 'ATN44100n',
+          frame: '#34383b',
+          seal: '#3a3d40'
+        },
+        {
+          n: 'алюминий',
+          art: 'ATN44030n',
+          frame: '#95999d',
+          seal: '#a6abaf'
+        }
+      ],
+      sizeTable: {
+        3: 224
+      },
+      ip: 44,
+      mech44: {
+        sc: 'ATN44••46',
+        swp: 'ATN44••61',
+        sw2: 'ATN44••51'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 425516,
+    n: 22584
+  },
+  {
+    id: 'atlas-frame-art',
+    section: 'electrical',
+    type: 'mech-frame',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign Art',
+    art: 'ATN20010n',
+    name: 'Рамка AtlasDesign Art',
+    def: false,
+    file: 'atlas-frame-art.kmb',
+    bbox: [-71, 0, -41.5, 41.5, 11.8, 41.5],
+    tris: 1968,
+    parts: ['frameL', 'frameM', 'frameR', 'insertL', 'insertM', 'insertR'],
+    meta: {
+      key: 'art',
+      pitch: 71,
+      front: 11.8,
+      win: 56.4,
+      winR: 1.6,
+      h: 83,
+      posts: [1, 2],
+      size: {
+        1: 83,
+        2: 154
+      },
+      seg: {
+        L: ['frameL', 'insertL'],
+        M: ['frameM', 'insertM'],
+        R: ['frameR', 'insertR']
+      },
+      cols: [
+        {
+          n: 'белый',
+          art: 'ATN20010n',
+          frame: '#f4f4f2',
+          insert: '#eceeec'
+        }
+      ],
+      insert: [77.2, 148.4]
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 448100,
+    n: 20056
+  },
+  {
+    id: 'atlas-frame-nature',
+    section: 'electrical',
+    type: 'mech-frame',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign Nature',
+    art: 'ATN31210n',
+    name: 'Рамка AtlasDesign Nature',
+    def: false,
+    file: 'atlas-frame-nature.kmb',
+    bbox: [-71, 0, -42.7, 42.7, 11.8, 42.7],
+    tris: 1732,
+    parts: ['baseL', 'baseM', 'baseR', 'plateL', 'plateM', 'plateR'],
+    meta: {
+      key: 'nature',
+      pitch: 71,
+      front: 11.8,
+      win: 56.4,
+      winR: 1.6,
+      h: 85.4,
+      posts: [1, 2, 3, 4, 5],
+      size: {
+        1: 85.4,
+        2: 156.5,
+        3: 227.6,
+        4: 298.7
+      },
+      seg: {
+        L: ['baseL', 'plateL'],
+        M: ['baseM', 'plateM'],
+        R: ['baseR', 'plateR']
+      },
+      cols: [
+        {
+          n: 'металл серебро',
+          art: 'ATN31210n',
+          plate: '#d0d6da',
+          base: '#232527'
+        },
+        {
+          n: 'металл латунь',
+          art: 'ATN31220n',
+          plate: '#aaa090',
+          base: '#232527'
+        },
+        {
+          n: 'металл оникс',
+          art: 'ATN31230n',
+          plate: '#404347',
+          base: '#232527'
+        },
+        {
+          n: 'дерево бамбук',
+          art: 'ATN35320n',
+          plate: '#976a48',
+          base: '#232527'
+        },
+        {
+          n: 'оргстекло белое',
+          art: 'ATN32010n',
+          plate: '#d8dce1',
+          base: '#eceff1'
+        },
+        {
+          n: 'оргстекло алюминий',
+          art: 'ATN32030n',
+          plate: '#bcc5cb',
+          base: '#232527'
+        },
+        {
+          n: 'оргстекло шампань',
+          art: 'ATN32050n',
+          plate: '#a9a39d',
+          base: '#232527'
+        },
+        {
+          n: 'оргстекло мокко',
+          art: 'ATN32060n',
+          plate: '#565454',
+          base: '#232527'
+        },
+        {
+          n: 'оргстекло чёрное',
+          art: 'ATN32100n',
+          plate: '#0d1012',
+          base: '#232527'
+        },
+        {
+          n: 'матовое оргстекло белое',
+          art: 'ATN33010n',
+          plate: '#cbd1d8',
+          base: '#eceff1'
+        },
+        {
+          n: 'матовое оргстекло чёрное',
+          art: 'ATN33100n',
+          plate: '#2c2f31',
+          base: '#232527'
+        },
+        {
+          n: 'стекло белое',
+          art: 'ATN36010n',
+          plate: '#d5dadf',
+          base: '#eceff1'
+        },
+        {
+          n: 'стекло грифель',
+          art: 'ATN36070n',
+          plate: '#3c5769',
+          base: '#232527'
+        },
+        {
+          n: 'стекло чёрное',
+          art: 'ATN36100n',
+          plate: '#0b0e12',
+          base: '#232527'
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 468156,
+    n: 17776
+  },
+  {
+    id: 'atlas-hdmi',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••80',
+    name: 'Розетка HDMI AtlasDesign',
+    def: false,
+    file: 'atlas-hdmi.kmb',
+    bbox: [-27.95, -20.5, -27.95, 27.95, 11.5, 27.95],
+    tris: 1288,
+    parts: ['cover', 'hold', 'jackH', 'shellH', 'tongue', 'pinH'],
+    meta: {
+      mods: ['hdmi'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 11.5,
+      back: 20.5,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        back: ['hold'],
+        inner: ['jackH', 'shellH', 'tongue', 'pinH']
+      },
+      total: 32,
+      use: [
+        {
+          id: 'atlas-ears',
+          parts: ['support', 'mscrew', 'tray', 'hook']
+        }
+      ],
+      far: [[-7.4, -8.1, 7.4, 8.1, '#8d9296']],
+      arts: [
+        {
+          k: '80',
+          art: 'ATN00••80',
+          name: 'Розетка HDMI',
+          mod: 'hdmi',
+          noCol: ['02', '04', '05', '06', '07', '08', '09', '11', '12', '13', '14']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 438192,
+    n: 12976
+  },
+  {
+    id: 'atlas-hdminet',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••82',
+    name: 'Розетка RJ45 + HDMI AtlasDesign',
+    def: false,
+    file: 'atlas-hdminet.kmb',
+    bbox: [-27.95, -22, -27.95, 27.95, 12, 27.95],
+    tris: 1990,
+    parts: ['cover', 'hold', 'jackH', 'shellH', 'tongue', 'pinH', 'jack', 'port8', 'cav8', 'pin8'],
+    meta: {
+      mods: ['rjh'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 12,
+      back: 22,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        back: ['hold'],
+        inner: ['jackH', 'shellH', 'tongue', 'pinH', 'jack', 'port8', 'cav8', 'pin8']
+      },
+      total: 34,
+      use: [
+        {
+          id: 'atlas-ears',
+          parts: ['support', 'mscrew', 'tray', 'hook']
+        }
+      ],
+      far: [
+        [-18.7, -8.1, -3.9, 8.1, '#8d9296'],
+        [3.9, -8.1, 18.7, 8.1, '#8d9296']
+      ],
+      arts: [
+        {
+          k: '82',
+          art: 'ATN00••82',
+          name: 'Розетка RJ45 + HDMI',
+          mod: 'rjh',
+          noCol: ['02', '04', '05', '06', '07', '08', '09', '11', '12', '13', '14']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 451168,
+    n: 20100
+  },
+  {
+    id: 'atlas-net1',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••83',
+    name: 'Розетка информационная 1-местная AtlasDesign',
+    def: false,
+    file: 'atlas-net1.kmb',
+    bbox: [-27.95, -26, -27.95, 27.95, 12, 27.95],
+    tris: 1392,
+    parts: ['cover', 'jack', 'port8', 'cav8', 'pin8', 'port6', 'cav6', 'pin6', 'hold'],
+    meta: {
+      mods: ['ks1', 'rj', 'tel'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 12,
+      back: 26,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: ['jack', 'port8', 'cav8', 'pin8', 'port6', 'cav6', 'pin6'],
+        back: ['hold']
+      },
+      total: 38,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      opt: ['jack', 'port8', 'cav8', 'pin8', 'port6', 'cav6', 'pin6'],
+      far: [[-8.8, -16.5, 8.8, 3, '#8d9296']],
+      arts: [
+        {
+          k: '83',
+          art: 'ATN00••83',
+          name: 'Розетка RJ45 кат. 5e',
+          mod: 'rj',
+          parts: ['jack', 'port8', 'cav8', 'pin8']
+        },
+        {
+          k: '86',
+          art: 'ATN00••86',
+          name: 'Розетка RJ45 кат. 6A экранированная',
+          mod: 'rj',
+          parts: ['jack', 'port8', 'cav8', 'pin8'],
+          noCol: ['08', '11'],
+          tint: {
+            jack: '#b9bfc5',
+            port8: '#b9bfc5'
+          }
+        },
+        {
+          k: '81',
+          art: 'ATN00••81',
+          name: 'Розетка телефонная RJ11',
+          mod: 'tel',
+          parts: ['jack', 'port6', 'cav6', 'pin6'],
+          noCol: ['08', '11']
+        },
+        {
+          k: '84',
+          art: 'ATN00••84',
+          name: 'Накладка Keystone 1-местная',
+          mod: 'ks1',
+          noCol: ['08', '11'],
+          back: 22
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 471268,
+    n: 14440
+  },
+  {
+    id: 'atlas-net2',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••85',
+    name: 'Розетка информационная 2-местная AtlasDesign',
+    def: false,
+    file: 'atlas-net2.kmb',
+    bbox: [-27.95, -26, -27.95, 27.95, 12, 27.95],
+    tris: 1840,
+    parts: ['cover', 'jack', 'port8', 'cav8', 'pin8', 'hold'],
+    meta: {
+      mods: ['ks2', 'rj2'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 12,
+      back: 26,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: ['jack', 'port8', 'cav8', 'pin8'],
+        back: ['hold']
+      },
+      total: 38,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      opt: ['jack', 'port8', 'cav8', 'pin8'],
+      far: [[-19, -16.5, 19, 3, '#8d9296']],
+      arts: [
+        {
+          k: '85',
+          art: 'ATN00••85',
+          name: 'Розетка 2×RJ45 кат. 5e',
+          mod: 'rj2',
+          parts: ['jack', 'port8', 'cav8', 'pin8']
+        },
+        {
+          k: '88',
+          art: 'ATN00••88',
+          name: 'Розетка 2×RJ45 кат. 6A экранированная',
+          mod: 'rj2',
+          parts: ['jack', 'port8', 'cav8', 'pin8'],
+          noCol: ['02', '04', '06', '08', '11', '12', '13', '14'],
+          tint: {
+            jack: '#b9bfc5',
+            port8: '#b9bfc5'
+          }
+        },
+        {
+          k: '90',
+          art: 'ATN00••90',
+          name: 'Накладка Keystone 2-местная',
+          mod: 'ks2',
+          noCol: ['08', '11'],
+          back: 22
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 485708,
+    n: 18020
+  },
+  {
     id: 'atlas-socket',
     section: 'electrical',
     type: 'mech',
@@ -1243,7 +2640,7 @@ export const LIBMODELS = [
     def: false,
     file: 'atlas-socket.kmb',
     bbox: [-35.5, -30, -35.5, 35.5, 12, 35.5],
-    tris: 7892,
+    tris: 8020,
     parts: ['cover', 'well', 'cav', 'sleeve', 'earth', 'screw', 'support', 'body', 'term', 'claw', 'cscrew', 'mscrew'],
     meta: {
       mods: ['s', 'sc', 's32'],
@@ -1273,7 +2670,8 @@ export const LIBMODELS = [
           k: '43S',
           label: 'быстрозажимные клеммы, без шторок',
           art: 'ATN00••43S',
-          back: 31
+          back: 31,
+          noCol: ['13', '14']
         },
         {
           k: '45',
@@ -1286,15 +2684,1026 @@ export const LIBMODELS = [
         белый: '01',
         бежевый: '02',
         алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
         мокко: '06',
+        грифель: '07',
+        изумруд: '08',
         сталь: '09',
-        карбон: '10'
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 332676,
-    n: 73624
+    pk: 'electrical-mech',
+    o: 0,
+    n: 74776
+  },
+  {
+    id: 'atlas-socketusb',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••30',
+    name: 'Розетка 2К+З с USB AtlasDesign',
+    def: false,
+    file: 'atlas-socketusb.kmb',
+    bbox: [-35.5, -27.3, -35.5, 35.5, 11.3, 35.5],
+    tris: 5388,
+    parts: [
+      'supportS',
+      'cover',
+      'well',
+      'shutter',
+      'earth',
+      'screw',
+      'bezAL',
+      'shellAL',
+      'tongueAL',
+      'pinAL',
+      'bezAR',
+      'shellAR',
+      'tongueAR',
+      'pinAR',
+      'bezCR',
+      'shellCR',
+      'tongueCR',
+      'pinCR',
+      'hold',
+      'body',
+      'cav'
+    ],
+    meta: {
+      mods: ['su'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 11.3,
+      back: 27.3,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        plate: ['supportS'],
+        face: ['cover', 'well'],
+        inner: [
+          'shutter',
+          'earth',
+          'screw',
+          'bezAL',
+          'shellAL',
+          'tongueAL',
+          'pinAL',
+          'bezAR',
+          'shellAR',
+          'tongueAR',
+          'pinAR',
+          'bezCR',
+          'shellCR',
+          'tongueCR',
+          'pinCR',
+          'cav'
+        ],
+        back: ['hold', 'body']
+      },
+      total: 38.6,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['mscrew']
+        }
+      ],
+      opt: ['bezAR', 'shellAR', 'tongueAR', 'pinAR', 'bezCR', 'shellCR', 'tongueCR', 'pinCR'],
+      far: [
+        [-20, 18, -6.6, 24, '#4a5055'],
+        [6.6, 18, 20, 24, '#4a5055']
+      ],
+      arts: [
+        {
+          k: '30',
+          art: 'ATN00••30',
+          name: 'Розетка с зарядкой USB A+A',
+          mod: 'su',
+          parts: ['bezAR', 'shellAR', 'tongueAR', 'pinAR']
+        },
+        {
+          k: '32',
+          art: 'ATN00••32',
+          name: 'Розетка с зарядкой USB A+C',
+          mod: 'su',
+          parts: ['bezCR', 'shellCR', 'tongueCR', 'pinCR'],
+          tint: {
+            bezCR: '#d9dbdc'
+          }
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 74776,
+    n: 52620
+  },
+  {
+    id: 'atlas-switch1',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••11',
+    name: 'Выключатель 1-клавишный AtlasDesign',
+    def: false,
+    file: 'atlas-switch1.kmb',
+    bbox: [-27.75, -22.95, -27.75, 27.75, 18, 27.9],
+    tris: 2156,
+    parts: ['key1', 'led1', 'base', 'body', 'cav', 'lever'],
+    meta: {
+      mods: ['btn', 'sw1', 'swp', 'swx'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 18,
+      back: 24,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['key1'],
+        inner: ['led1', 'base', 'cav'],
+        back: ['body', 'lever']
+      },
+      total: 42,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'clawS', 'cscrewS']
+        }
+      ],
+      opt: ['led1'],
+      move: [
+        {
+          parts: ['key1', 'led1'],
+          kind: 'rock',
+          axis: [1, 0, 0],
+          at: [0, 9, 0],
+          deg: [0, 8.54]
+        }
+      ],
+      arts: [
+        {
+          k: '11',
+          art: 'ATN00••11',
+          name: 'Выключатель 1-клавишный',
+          mod: 'sw1',
+          quick: {
+            art: 'ATN00••11S',
+            noCol: ['13', '14']
+          },
+          sch: '1'
+        },
+        {
+          k: '13',
+          art: 'ATN00••13',
+          name: 'Выключатель 1-клавишный с подсветкой',
+          mod: 'sw1',
+          parts: ['led1'],
+          quick: {
+            art: 'ATN00••13S',
+            noCol: ['13', '14']
+          },
+          sch: '1а'
+        },
+        {
+          k: '15',
+          art: 'ATN00••15',
+          name: 'Выключатель кнопочный 1-клавишный',
+          mod: 'btn',
+          quick: {
+            art: 'ATN00••15S',
+            noCol: ['13', '14']
+          },
+          sch: '1',
+          spring: true
+        },
+        {
+          k: '21',
+          art: 'ATN00••21',
+          name: 'Выключатель 2-полюсный 1-клавишный',
+          mod: 'sw1',
+          noCol: ['13', '14'],
+          sch: '2'
+        },
+        {
+          k: '61',
+          art: 'ATN00••61',
+          name: 'Переключатель 1-клавишный',
+          mod: 'swp',
+          quick: {
+            art: 'ATN00••61S',
+            noCol: ['13', '14']
+          },
+          sch: '6'
+        },
+        {
+          k: '63',
+          art: 'ATN00••63',
+          name: 'Переключатель 1-клавишный с подсветкой',
+          mod: 'swp',
+          parts: ['led1'],
+          quick: {
+            art: 'ATN00••63S',
+            noCol: ['12', '13', '14']
+          },
+          sch: '6а'
+        },
+        {
+          k: '71',
+          art: 'ATN00••71',
+          name: 'Переключатель перекрёстный 1-клавишный',
+          mod: 'swx',
+          quick: {
+            art: 'ATN00••71S',
+            noCol: ['13', '14']
+          },
+          sch: '7'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 127396,
+    n: 20784
+  },
+  {
+    id: 'atlas-switch2',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••51',
+    name: 'Выключатель 2-клавишный AtlasDesign',
+    def: false,
+    file: 'atlas-switch2.kmb',
+    bbox: [-27.75, -22.95, -27.75, 27.75, 18, 27.9],
+    tris: 2048,
+    parts: ['key1', 'key2', 'led1', 'led2', 'arrow1', 'arrow2', 'base', 'body', 'cav', 'lever'],
+    meta: {
+      mods: ['btn2', 'shut', 'sw2', 'swp2', 'swx2'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 18,
+      back: 24,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['key1', 'key2'],
+        inner: ['led1', 'led2', 'arrow1', 'arrow2', 'base', 'cav'],
+        back: ['body', 'lever']
+      },
+      total: 42,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'clawS', 'cscrewS']
+        }
+      ],
+      opt: ['led1', 'led2', 'arrow1', 'arrow2'],
+      move: [
+        {
+          parts: ['key1', 'led1', 'arrow1'],
+          kind: 'rock',
+          axis: [1, 0, 0],
+          at: [0, 9, 0],
+          deg: [0, 8.54]
+        },
+        {
+          parts: ['key2', 'led2', 'arrow2'],
+          kind: 'rock',
+          axis: [1, 0, 0],
+          at: [0, 9, 0],
+          deg: [0, 8.54]
+        }
+      ],
+      far: [[-0.4, -27, 0.4, 27, '#9a9c9d']],
+      arts: [
+        {
+          k: '51',
+          art: 'ATN00••51',
+          name: 'Выключатель 2-клавишный',
+          mod: 'sw2',
+          quick: {
+            art: 'ATN00••51S',
+            noCol: ['13', '14']
+          },
+          sch: '5'
+        },
+        {
+          k: '53',
+          art: 'ATN00••53',
+          name: 'Выключатель 2-клавишный с подсветкой',
+          mod: 'sw2',
+          parts: ['led1', 'led2'],
+          quick: {
+            art: 'ATN00••53S',
+            noCol: ['13', '14']
+          },
+          sch: '5а'
+        },
+        {
+          k: '17',
+          art: 'ATN00••17',
+          name: 'Выключатель кнопочный 2-клавишный',
+          mod: 'btn2',
+          sch: '5',
+          spring: true
+        },
+        {
+          k: '19',
+          art: 'ATN00••19',
+          name: 'Выключатель жалюзи',
+          mod: 'shut',
+          parts: ['arrow1', 'arrow2']
+        },
+        {
+          k: '65',
+          art: 'ATN00••65',
+          name: 'Переключатель 2-клавишный',
+          mod: 'swp2',
+          quick: {
+            art: 'ATN00••65S',
+            noCol: ['13', '14']
+          },
+          sch: '6+6'
+        },
+        {
+          k: '73',
+          art: 'ATN00••73',
+          name: 'Переключатель перекрёстный 2-клавишный',
+          mod: 'swx2',
+          sch: '7+7'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 148180,
+    n: 20568
+  },
+  {
+    id: 'atlas-switch3',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••31',
+    name: 'Выключатель 3-клавишный AtlasDesign',
+    def: false,
+    file: 'atlas-switch3.kmb',
+    bbox: [-27.75, -22.95, -27.75, 27.75, 18, 27.9],
+    tris: 2020,
+    parts: ['key1', 'key2', 'key3', 'base', 'body', 'cav', 'lever'],
+    meta: {
+      mods: ['sw3'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 18,
+      back: 24,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['key1', 'key2', 'key3'],
+        inner: ['base', 'cav'],
+        back: ['body', 'lever']
+      },
+      total: 42,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'clawS', 'cscrewS']
+        }
+      ],
+      move: [
+        {
+          parts: ['key1'],
+          kind: 'rock',
+          axis: [1, 0, 0],
+          at: [0, 9, 0],
+          deg: [0, 8.54]
+        },
+        {
+          parts: ['key2'],
+          kind: 'rock',
+          axis: [1, 0, 0],
+          at: [0, 9, 0],
+          deg: [0, 8.54]
+        },
+        {
+          parts: ['key3'],
+          kind: 'rock',
+          axis: [1, 0, 0],
+          at: [0, 9, 0],
+          deg: [0, 8.54]
+        }
+      ],
+      far: [
+        [-9.7, -27, -8.9, 27, '#9a9c9d'],
+        [8.9, -27, 9.7, 27, '#9a9c9d']
+      ],
+      arts: [
+        {
+          k: '31',
+          art: 'ATN00••31',
+          name: 'Выключатель 3-клавишный',
+          mod: 'sw3',
+          sch: '1+1+1'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 168748,
+    n: 19708
+  },
+  {
+    id: 'atlas-thermo',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••35',
+    name: 'Термостат тёплого пола 10 А AtlasDesign',
+    def: false,
+    file: 'atlas-thermo.kmb',
+    bbox: [-27.95, -33.6, -27.95, 27.95, 18, 27.95],
+    tris: 4784,
+    parts: ['cover', 'knob', 'dot', 'mark', 'ledA', 'ledB', 'body', 'term'],
+    meta: {
+      mods: ['therm'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 17.9,
+      back: 33.6,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover', 'knob'],
+        inner: ['dot', 'mark', 'ledA', 'ledB'],
+        back: ['body', 'term']
+      },
+      total: 51.5,
+      box: [48, 48],
+      use: [
+        {
+          id: 'atlas-ears',
+          parts: ['support', 'mscrew', 'tray']
+        }
+      ],
+      move: [
+        {
+          parts: ['knob', 'dot'],
+          kind: 'turn',
+          axis: [0, 1, 0],
+          at: [0, 0, 0],
+          deg: [0, 240]
+        }
+      ],
+      arts: [
+        {
+          k: '35',
+          art: 'ATN00••35',
+          name: 'Термостат электронный для тёплого пола',
+          mod: 'therm'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 188456,
+    n: 44912
+  },
+  {
+    id: 'atlas-tv',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••91',
+    name: 'Розетка TV AtlasDesign',
+    def: false,
+    file: 'atlas-tv.kmb',
+    bbox: [-27.95, -20.3, -27.95, 27.95, 12.1, 27.95],
+    tris: 2112,
+    parts: ['cover', 'mark', 'fun', 'conn', 'diel', 'pin', 'hold', 'shield', 'term'],
+    meta: {
+      mods: ['tv'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 12,
+      back: 22,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: ['mark', 'fun', 'conn', 'diel', 'pin'],
+        back: ['hold', 'shield', 'term']
+      },
+      total: 34,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      far: [[-8, -8, 8, 8, '#6f757a']],
+      arts: [
+        {
+          k: '91',
+          art: 'ATN00••91',
+          name: 'Розетка TV оконечная 1 дБ',
+          mod: 'tv'
+        },
+        {
+          k: '92',
+          art: 'ATN00••92',
+          name: 'Розетка TV проходная 4 дБ',
+          mod: 'tv'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 233368,
+    n: 20992
+  },
+  {
+    id: 'atlas-tvc',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••93',
+    name: 'Розетка TV, коннектор AtlasDesign',
+    def: false,
+    file: 'atlas-tvc.kmb',
+    bbox: [-27.95, -11, -27.95, 27.95, 12.1, 27.95],
+    tris: 1708,
+    parts: ['cover', 'mark', 'fun', 'conn', 'diel', 'pin', 'hold', 'shield', 'term'],
+    meta: {
+      mods: ['tv'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 12,
+      back: 23,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: ['mark', 'fun', 'conn', 'diel', 'pin'],
+        back: ['hold', 'shield', 'term']
+      },
+      total: 35,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      far: [[-8, -8, 8, 8, '#6f757a']],
+      arts: [
+        {
+          k: '93',
+          art: 'ATN00••93',
+          name: 'Розетка TV (коннектор)',
+          mod: 'tv'
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 254360,
+    n: 17304
+  },
+  {
+    id: 'atlas-tvnet',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••89',
+    name: 'Розетка TV + RJ45 AtlasDesign',
+    def: false,
+    file: 'atlas-tvnet.kmb',
+    bbox: [-27.95, -21.3, -27.95, 27.95, 10.6, 27.95],
+    tris: 2492,
+    parts: ['cover', 'hold', 'jack', 'port8', 'cav8', 'pin8', 'fun', 'conn', 'diel', 'pin', 'shield', 'term'],
+    meta: {
+      mods: ['tvrj'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 10.6,
+      back: 21.3,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        back: ['hold', 'shield', 'term'],
+        inner: ['jack', 'port8', 'cav8', 'pin8', 'fun', 'conn', 'diel', 'pin']
+      },
+      total: 31.9,
+      dia: 48.8,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew']
+        }
+      ],
+      far: [
+        [-17, -8, -2.2, 8, '#8d9296'],
+        [2.5, -8, 18, 8, '#6f757a']
+      ],
+      arts: [
+        {
+          k: '89',
+          art: 'ATN00••89',
+          name: 'Розетка TV + RJ45 кат. 5e',
+          mod: 'tvrj',
+          noCol: ['08', '11']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 271664,
+    n: 24924
+  },
+  {
+    id: 'atlas-usb',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••33',
+    name: 'Розетка USB AtlasDesign',
+    def: false,
+    file: 'atlas-usb.kmb',
+    bbox: [-27.85, -26.9, -27.85, 27.85, 12.2, 27.85],
+    tris: 4180,
+    parts: [
+      'cover',
+      'mark',
+      'bezAL',
+      'shellAL',
+      'tongueAL',
+      'pinAL',
+      'markAA',
+      'markAC',
+      'bezAR',
+      'shellAR',
+      'tongueAR',
+      'pinAR',
+      'bezCR',
+      'shellCR',
+      'tongueCR',
+      'pinCR',
+      'hold',
+      'body',
+      'cav'
+    ],
+    meta: {
+      mods: ['usb'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.3,
+      coverR: 1.2,
+      front: 12.1,
+      back: 26.9,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: [
+          'mark',
+          'bezAL',
+          'shellAL',
+          'tongueAL',
+          'pinAL',
+          'markAA',
+          'markAC',
+          'bezAR',
+          'shellAR',
+          'tongueAR',
+          'pinAR',
+          'bezCR',
+          'shellCR',
+          'tongueCR',
+          'pinCR',
+          'cav'
+        ],
+        back: ['hold', 'body']
+      },
+      total: 39,
+      box: [34, 40],
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew']
+        }
+      ],
+      opt: ['markAA', 'markAC', 'bezAR', 'shellAR', 'tongueAR', 'pinAR', 'bezCR', 'shellCR', 'tongueCR', 'pinCR'],
+      far: [[-15.7, -15.4, 15.7, -7.4, '#4a5055']],
+      arts: [
+        {
+          k: '33',
+          art: 'ATN00••33',
+          name: 'Розетка USB A+A 2,1 A',
+          mod: 'usb',
+          parts: ['markAA', 'bezAR', 'shellAR', 'tongueAR', 'pinAR']
+        },
+        {
+          k: '39',
+          art: 'ATN00••39',
+          name: 'Розетка USB A+C 2,4 A',
+          mod: 'usb',
+          parts: ['markAC', 'bezCR', 'shellCR', 'tongueCR', 'pinCR']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 296588,
+    n: 41864
+  },
+  {
+    id: 'atlas-usbpd',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••29',
+    name: 'Розетка USB PD AtlasDesign',
+    def: false,
+    file: 'atlas-usbpd.kmb',
+    bbox: [-27.85, -30.2, -27.85, 27.85, 10.6, 27.85],
+    tris: 3496,
+    parts: [
+      'cover',
+      'mark',
+      'bezCR',
+      'shellCR',
+      'tongueCR',
+      'pinCR',
+      'mark45',
+      'bezAL',
+      'shellAL',
+      'tongueAL',
+      'pinAL',
+      'mark65',
+      'plate65',
+      'num65',
+      'hold',
+      'body',
+      'term'
+    ],
+    meta: {
+      mods: ['usb'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.3,
+      coverR: 1.2,
+      front: 10.5,
+      back: 30.2,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: [
+          'mark',
+          'bezCR',
+          'shellCR',
+          'tongueCR',
+          'pinCR',
+          'mark45',
+          'bezAL',
+          'shellAL',
+          'tongueAL',
+          'pinAL',
+          'mark65',
+          'plate65',
+          'num65'
+        ],
+        back: ['hold', 'body', 'term']
+      },
+      total: 40.7,
+      box: [51, 51],
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew']
+        }
+      ],
+      opt: ['mark45', 'mark65', 'plate65', 'num65', 'bezAL', 'shellAL', 'tongueAL', 'pinAL'],
+      far: [[-15.7, -15.4, 15.7, -7.4, '#33383c']],
+      arts: [
+        {
+          k: '29',
+          art: 'ATN00••29',
+          name: 'Розетка USB A+C 45 Вт',
+          mod: 'usb',
+          parts: ['mark45', 'bezAL', 'shellAL', 'tongueAL', 'pinAL']
+        },
+        {
+          k: '27',
+          art: 'ATN00••27',
+          name: 'Розетка USB C 65 Вт',
+          mod: 'usb',
+          parts: ['mark65', 'plate65', 'num65']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 338452,
+    n: 35212
   },
   {
     id: 'aux-alld-h12',
@@ -59502,8 +61911,8 @@ export const LIBMODELS = [
       note: "Brand and article are not in the file name (GS-inMAG-25 Ver 2). Section: body 26.3 wide, 46.9 high, open side down (Y=0), thin flanges 36 mm each side at 12.5 mm from the open side (72.3 mm in all). Voltage is not in the file: by the owner's decision (2026-12-06) the model is the same for the magnetic 12, 24 and 48 V; in the program it is bound to the system mag48. meta.dim (mm): w, h — body, fl — width with the flanges, flOff — flange height above the open side; the program takes the niche size from it."
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 406300,
+    pk: 'electrical-mech-part',
+    o: 50428,
     n: 2024
   },
   {
@@ -59691,8 +62100,16 @@ export const LIBPACKS = {
     h: '51360c67410d712f'
   },
   'electrical-lug': {
-    n: 408324,
-    h: 'ac580c633568b803'
+    n: 503728,
+    h: '8aa969d1bb3d1950'
+  },
+  'electrical-mech': {
+    n: 485932,
+    h: '7900cca75013d40f'
+  },
+  'electrical-mech-part': {
+    n: 52452,
+    h: 'd6abb300e7e08044'
   },
   'furniture-cap': {
     n: 134420,
