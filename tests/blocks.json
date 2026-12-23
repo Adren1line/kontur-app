@@ -3182,5 +3182,52 @@
     "electrical",
     "plumbing",
     "building"
+  ],
+  "1840-sk1-route-tree.test.js": [
+    "assembly",
+    "plumbing"
+  ],
+  "1841-sk1-route-solve.test.js": [
+    "assembly",
+    "plumbing",
+    "hvac"
+  ],
+  "1842-sk1-random-flat.test.js": [
+    "assembly",
+    "plumbing",
+    "mep"
+  ],
+  "1843-sk1-random-villa.test.js": [
+    "assembly",
+    "plumbing",
+    "mep"
+  ],
+  "1844-sk1-random-modern.test.js": [
+    "assembly",
+    "plumbing",
+    "mep"
+  ],
+  "1845-sk1-build-rebuild.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1846-sk1-sketch-data.test.js": [
+    "mep",
+    "building"
+  ],
+  "1848-sk1-sketch-browser.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1847-sk1-bath-dn50.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1849-sk1-ways-round.test.js": [
+    "assembly",
+    "plumbing"
   ]
 }

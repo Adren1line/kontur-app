@@ -515,6 +515,7 @@ export function mepmPartInfo(Y, e, id) {
     ports,
     fix: pt.prm.host ? pt.prm : null,
     lock: !!pt.lock,
+    hand: !!(pt.sk && pt.man),
     hold: pt.hold || null,
     keep: pt.prm.len != null ? mepmLenKeep(Y, e, id) : null
   };

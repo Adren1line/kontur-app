@@ -154,7 +154,7 @@
 | `src/blocks/hvac/duct-fittings.js` | 764 | Real duct fittings: every material has its catalogue of elbows, and a turn of a duct is made only of them (like the sewer pipes): the duct command snaps the ne… |
 | `src/blocks/hvac/duct-joints.js` | 260 | Joints of a flexible duct (and the saddle of a rigid tap) with what it is joined to, so that nothing is left open: the hose slips over a spigot with an overlap… |
 | `src/blocks/hvac/duct-penetrations.js` | 312 | Where a duct passes a wall |
-| `src/blocks/hvac/duct-xt.js` | 356 | XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in the registry of element types: plan primitives with the sides of the duct, picking… |
+| `src/blocks/hvac/duct-xt.js` | 382 | XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in the registry of element types: plan primitives with the sides of the duct, picking… |
 | `src/blocks/hvac/hvac-clash.js` | 600 | Collisions of air ducts (with insulation) with other ducts, pipes, AC lines and units, ventilation units, beams, columns, the slab, the false ceiling and walls… |
 | `src/blocks/hvac/hvac-frame.js` | 105 | The ducts and the lines of the air conditioners against the frame of the framed walls (XT.duct / acl / ac.frameBodies — building/walls/frame-bodies.js) and the… |
 | `src/blocks/hvac/pvc-ducts.js` | 142 | Flat PVC duct system (plastic rectangular channels): channels of up to 2 m joined by connectors, horizontal and vertical elbows, adapters from rectangular to r… |
@@ -167,7 +167,7 @@
 | `src/blocks/hvac/vent-shafts.js` | 872 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
 | `src/blocks/hvac/vent-terminals.js` | 260 | Shaped ventilation devices: round ceiling diffuser (stepped cones), ceiling and wall grilles with angled louvres, supply valve with a round grille, air handlin… |
 
-Итого: 27 модулей, 14669 строк.
+Итого: 27 модулей, 14695 строк.
 <!-- auto:end -->
 
 ## Инварианты

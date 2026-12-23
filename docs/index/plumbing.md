@@ -74,6 +74,35 @@ What the sewer POLO-KAL NG gives to the MEP mode (blocks/mep) besides its parts 
 | `pkmWallPasses` | 576 | в | The passes of the pipes of the assembly e through the walls of the level (the format of XT.wallPass, core/xt.js): one for every crossing of… |
 | `pkmAxes` | 612 | в | The axes of a part for the plan and the bodies: a fastener has none |
 
+### src/blocks/plumbing/fix-route-bodies.js (72 строк)
+
+What a fixture really takes of the room for a pipe laid by a sketch («Собрать» of the MEP mode): FIXK[kind].routeBodies(e) → the format of the hook XT.<type>.r…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `frbRect` | 15 | — | The rectangle x0…x1, y0…y1 of the axes of the fixture e as a polygon of the plan |
+
+### src/blocks/plumbing/asm-sewer-route.js (355 строк)
+
+The description of the series POLO-KAL NG for the solver of the sketched routes (blocks/assembly/asm-route.js: «Собрать» of the MEP mode): which angles its elb…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `pkrRecs` | 40 | — | The records of a fitting kind of the series as [{ m, dn }] |
+| `pkrItem` | 43 | — | The part of the assembly for a record |
+| `pkrHas` | 45 | — | Has the series pipes of DN d |
+| `pkrDns` | 47 | — | The DNs of the series that have pipes, the smallest first |
+| `PK_ROUTE` | 50 | в | The description of the series for the solver (typedef RouteSeries in assembly/asm-route.js) |
+| `pkrPoly` | 105 | — | The plan polygon as [[x, y], …] |
+| `pkrEnv` | 111 | — | What the solver goes round on the open level: { walls: [{ id, n (the name), a, u, nn (the unit vectors along and across), L, y0, y1 (the fa… |
+| `pkrHull` | 206 | — | The outline of the building on the open level by the outer faces of its walls ([[x, y], …] or null: the walls do not close); kept while the… |
+| `pkrBehind` | 217 | — | The polygon of an obstacle without the free gap behind it (a washer stands off the wall: sewObstacles gives back = { p, f, gap }) |
+| `pkrTapDn` | 240 | — | The settings of the tee of a riser for a branch DN d: the least DN of the tee that takes it (through a reducer where it is not the same) |
+| `pkrFreeTees` | 242 | — | The branches of the riser e that nothing is docked with (but the assembly skip — the one made again): the ids of its tees |
+| `pkrTapFit` | 254 | — | The heights [[lo, hi], …] of the seat of one more tee DN dn on the riser e with the tees `old`, mm: where it fits and every part of the ris… |
+| `pkrTaps` | 309 | — | The tees the axis of the riser ent offers to a line of DN d: [{ id, p (the seat of the branch at the height 0), d, dn, u, t, ts: [[lo, hi]]… |
+| `pkrTapSet` | 343 | — | Sets the tee of pkrTaps on the riser ent (cfg.tees) with its seat at the height z and lays the riser out again; returns the port «part:port… |
+
 ### src/blocks/plumbing/asm-sewer-sim.js (95 строк)
 
 What the simulation of the sewer of the MEP mode (blocks/mep/mepsim-core.js) asks of the series POLO-KAL NG: the inner diameter of a pipe by its DN (the table…
@@ -85,17 +114,17 @@ What the simulation of the sewer of the MEP mode (blocks/mep/mepsim-core.js) ask
 | `pkSimFix` | 45 | — | The row of the table А.1 (СП 30.13330.2020) of the fixture f docked by its sewer port w: { row (the key of the row in the simulation), n (t… |
 | `PK_SIM` | 89 | в | The record of the simulation of the series: di(d) → mm or null, diSrc, fix(f, w) → the row of a fixture, mat — the material of the tables o… |
 
-### src/blocks/plumbing/asm-sewer.js (286 строк)
+### src/blocks/plumbing/asm-sewer.js (289 строк)
 
 The sewer of the series Poloplast POLO-KAL NG as a system of the core of an assembly (blocks/assembly): the supplier of the parts for a manual assembly
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `pkaPipe` | 54 | — | A pipe of the series for the names of the rows: { sser, d } |
-| `pkaRecs` | 58 | — | The records of the series that are parts of an assembly (those with ports; the clamps and the plates have none) |
-| `pkaStock` | 60 | — | The stock lengths of the pipes PKEM of DN d that the library has, longest first |
-| `pkaReducer` | 66 | — | The transition part that brings a plain end of DN `spig` into a socket of DN `sock`: a reducer of the series (PKR / PKRK) — its plain end `… |
-| `migrate.step(order 57)` | 283 | — | a project of an older version: its sewer risers (fixtures riserK) become the riser assemblies of the series (asm-riser.js) |
+| `pkaPipe` | 55 | — | A pipe of the series for the names of the rows: { sser, d } |
+| `pkaRecs` | 59 | — | The records of the series that are parts of an assembly (those with ports; the clamps and the plates have none) |
+| `pkaStock` | 61 | — | The stock lengths of the pipes PKEM of DN d that the library has, longest first |
+| `pkaReducer` | 67 | — | The transition part that brings a plain end of DN `spig` into a socket of DN `sock`: a reducer of the series (PKR / PKRK) — its plain end `… |
+| `migrate.step(order 57)` | 286 | — | a project of an older version: its sewer risers (fixtures riserK) become the riser assemblies of the series (asm-riser.js) |
 
 ### src/blocks/plumbing/asm-water-mep.js (653 строк)
 
@@ -165,7 +194,7 @@ The water supply as systems of the core of an assembly (blocks/assembly): the su
 | `wtrSpec` | 535 | — | The specification rows of a part — the rows of the auto route: a piece of a pipe and a bend in metres («Труба <материал> Ø<d> · В1»), a TEC… |
 | `wtrStockRows` | 594 | — | The rows of the pipe counted over the whole assembly, as the auto route counts them: the coil of PE-Xc with the margin of 10 %, the sticks… |
 
-### src/blocks/plumbing/baths.js (1243 строк)
+### src/blocks/plumbing/baths.js (1247 строк)
 
 Baths: built-in (screen/podium) and freestanding
 
@@ -175,32 +204,33 @@ Baths: built-in (screen/podium) and freestanding
 | `roundCorners` | 78 | — | Rounds the corners of a closed polygon (radius r, k segments per corner) |
 | `bathOutline` | 111 | — | Plan outline of the bath with inset i (0 — outer edge, rim — the inner edge of the rim), z from zf(x, y) |
 | `rimZ` | 180 | — | Rim height at a point: raised head of slipper / clawfoot baths |
-| `bathShell` | 186 | — |  |
-| `bathCarezza` | 282 | — | Puts the library model of the freestanding bath Vasca Free Carezza in place of the generated bowl, stretched to the length, width and heigh… |
-| `bathSiphonRec` | 295 | — | The record of the siphon kit of the bath (library type bsif: Viega Multiplex) or null |
-| `bathSiphonPorts` | 304 | — | Where the parts of the overflow tube of the siphon kit stand for the drain D, the bowl bottom zb, the overflow height zo and the box of the… |
-| `bathSiphonPut` | 370 | — | The drain and overflow kit of a built-in bath from the model of the manufacturer: the siphon with the strainer under the drain D (the top o… |
-| `bathWallX` | 385 | — | The place of the face of the overflow cover on the end wall of a corner or asymmetric bowl: the wall at the height of the cover (the first… |
-| `bathDrain` | 400 | — | Drain and overflow positions (local) |
-| `bathMixDef` | 421 | — | Default place of the mixer: wall and hidden mixers — on the long wall, rim and floor mixers — at the left end |
-| `bathMix` | 427 | — | Where the bath mixer stands (local frame: x along the bath, y from the wall): the point on the wall, rim or floor and the direction of the… |
-| `bathBuild` | 439 | — |  |
-| `bathDep` | 536 | — | Depth of the bowl (rim to bottom) |
-| `bathOutZ` | 540 | — | Height of the drain outlet axis of a built-in bath: under the bowl bottom (the siphon), not lower than 60. |
-| `bathScreenRuns` | 552 | — | Faces of the screen: [{x0, x1, y (the tile face), dir: 1 front / along y, side: 'front'\|'L'\|'R'}] |
-| `bathRunBox` | 563 | — | A box in run coordinates: s along the run (a…b), n into the bath from the finish face (0 — the face), z |
-| `bathFin` | 571 | — |  |
-| `bathFinFaces` | 588 | — | Faces of the finish of a screen / podium, each with its layout zone: [{ R, z: { x0, x1, z0, z1, k, tile, col, _cuts: the hatch openings, _m… |
-| `bathFinDraw` | 643 | — | 3D of one finished face: the tiles of the layout on the glue (joints show), or one slab of the finish |
-| `bathFinSpec` | 659 | — | Specification rows of the finish of a screen / podium |
-| `bathGklScreen` | 701 | — |  |
-| `bathGklSpec` | 749 | — | Materials of the screen (one layer of boards, tiles on both sides of nothing — only the outside) |
-| `bathPolyW` | 1031 | — | a built-in bath closes the walls it stands against up to its rim (no finish behind it, the finish of the wall comes down onto the rim) and,… |
-| `bathWallContacts` | 1060 | — | Where the rim meets the walls: [{ w, side, a, b (world ends on the face), len }] — from the covered parts |
-| `bathSealBuild` | 1087 | — | 3D of the seal along the rim at the walls, in the local frame of the bath |
-| `bathSealSpec` | 1131 | — | Specification rows of the joint bath — walls (silicone tubes 280 ml ≈ 7.5 m of a 6×6 bead, border pieces 1.85 m) |
-| `bathFinFields` | 1148 | — | Properties of the finish of a screen / podium: material, colour, tile format, joint, layout, mitre |
-| `bathMigrate` | 1211 | — |  |
+| `bathDepth` | 187 | в | The depth of the shell of a bath by its settings, mm (from the rim down) |
+| `bathShell` | 188 | — |  |
+| `bathCarezza` | 284 | — | Puts the library model of the freestanding bath Vasca Free Carezza in place of the generated bowl, stretched to the length, width and heigh… |
+| `bathSiphonRec` | 297 | — | The record of the siphon kit of the bath (library type bsif: Viega Multiplex) or null |
+| `bathSiphonPorts` | 306 | — | Where the parts of the overflow tube of the siphon kit stand for the drain D, the bowl bottom zb, the overflow height zo and the box of the… |
+| `bathSiphonPut` | 372 | — | The drain and overflow kit of a built-in bath from the model of the manufacturer: the siphon with the strainer under the drain D (the top o… |
+| `bathWallX` | 387 | — | The place of the face of the overflow cover on the end wall of a corner or asymmetric bowl: the wall at the height of the cover (the first… |
+| `bathDrain` | 402 | — | Drain and overflow positions (local) |
+| `bathMixDef` | 423 | — | Default place of the mixer: wall and hidden mixers — on the long wall, rim and floor mixers — at the left end |
+| `bathMix` | 429 | — | Where the bath mixer stands (local frame: x along the bath, y from the wall): the point on the wall, rim or floor and the direction of the… |
+| `bathBuild` | 441 | — |  |
+| `bathDep` | 538 | — | Depth of the bowl (rim to bottom) |
+| `bathOutZ` | 542 | — | Height of the drain outlet axis of a built-in bath: under the bowl bottom (the siphon), not lower than 60. |
+| `bathScreenRuns` | 554 | — | Faces of the screen: [{x0, x1, y (the tile face), dir: 1 front / along y, side: 'front'\|'L'\|'R'}] |
+| `bathRunBox` | 565 | — | A box in run coordinates: s along the run (a…b), n into the bath from the finish face (0 — the face), z |
+| `bathFin` | 573 | — |  |
+| `bathFinFaces` | 590 | — | Faces of the finish of a screen / podium, each with its layout zone: [{ R, z: { x0, x1, z0, z1, k, tile, col, _cuts: the hatch openings, _m… |
+| `bathFinDraw` | 645 | — | 3D of one finished face: the tiles of the layout on the glue (joints show), or one slab of the finish |
+| `bathFinSpec` | 661 | — | Specification rows of the finish of a screen / podium |
+| `bathGklScreen` | 703 | — |  |
+| `bathGklSpec` | 751 | — | Materials of the screen (one layer of boards, tiles on both sides of nothing — only the outside) |
+| `bathPolyW` | 1035 | — | a built-in bath closes the walls it stands against up to its rim (no finish behind it, the finish of the wall comes down onto the rim) and,… |
+| `bathWallContacts` | 1064 | — | Where the rim meets the walls: [{ w, side, a, b (world ends on the face), len }] — from the covered parts |
+| `bathSealBuild` | 1091 | — | 3D of the seal along the rim at the walls, in the local frame of the bath |
+| `bathSealSpec` | 1135 | — | Specification rows of the joint bath — walls (silicone tubes 280 ml ≈ 7.5 m of a 6×6 bead, border pieces 1.85 m) |
+| `bathFinFields` | 1152 | — | Properties of the finish of a screen / podium: material, colour, tile format, joint, layout, mitre |
+| `bathMigrate` | 1215 | — |  |
 
 ### src/blocks/plumbing/checks-plumbing.js (530 строк)
 
@@ -340,7 +370,7 @@ Floor drains (Viega, MCH, point drains) and pipes in the screed
 | `mkDrain` | 551 | — |  |
 | `defineTools: drain` | 557 | — | Трап (Viega, MCH, TECE, точечный) |
 
-### src/blocks/plumbing/fixtures.js (1222 строк)
+### src/blocks/plumbing/fixtures.js (1227 строк)
 
 Plumbing fixtures registry FIXK and the fixture element type
 
@@ -1186,35 +1216,35 @@ Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with 
 | `uHook` | 520 | в | The plastic U-hook that holds the end of a drain hose on a trap or a standpipe: an inverted U over the pipe at (x, y), the arc springs at z… |
 | `hoseSweep` | 530 | в | A hose given by a dense smooth path (the result of the hose solver): a corrugated one (ribs near the camera) when `rib` is set, else a smoo… |
 
-### src/blocks/plumbing/riser-sewer.js (584 строк)
+### src/blocks/plumbing/riser-sewer.js (593 строк)
 
 The sewer riser Ø110 (fixture kind riserK) of the series Poloplast POLO-KAL NG: the riser is assembled of the real parts of the library — the pipes PKEM with s…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `rkNum` | 47 | — | A number with a decimal comma for the names: 87.5 → «87,5» |
-| `rkTees` | 50 | э | The branches of the sewer riser e (cfg.tees: height of the axis of the pipe, DN of the branch, angle 45 / 90, direction); the default one i… |
-| `rkSer` | 56 | в | Is the riser e of the series POLO-KAL NG: cfg.sser = 'polokal' (the default and the old projects are 'pp') |
-| `P2` | 59 | — | A point of a pipe in the plan |
-| `rkPipe` | 64 | — | The riser as a pipe of the sewer for the functions of sewer-fit.js (the sockets, the clamps, the ASV, the names of the rows): a vertical pi… |
-| `rkStopPt` | 82 | — | The world point of the model point of a port at its stop (where the pipe stands in a socket / the spigot of the neighbour): the tip moved i… |
-| `rkDirOf` | 84 | — | The world direction of a port of a placed model |
-| `rkOut` | 86 | — | Distance of the point q from the axis of the riser A along the direction d of a branch, mm |
-| `rkTee` | 94 | — | The tee (87,5° or 45° with the elbow) of the branch T = { ang, dn, dir, z } with the center at the height zc |
-| `rkCrossFit` | 158 | — | The cross of two branches T1, T2 (87,5°, at one height) with the center at zc: the cross ×180° for two opposite branches DN110, the corner… |
-| `rkRevFit` | 219 | — | The inspection tee PKRE of the riser with the middle of its body at zm (the cleanout looks from the wall), or the parametric one without a… |
-| `rkFits` | 257 | — | The fittings of the riser from the top to the bottom: the tees (each branch of cfg.tees is a tee; two 87,5° branches at one height are a cr… |
-| `rkRunMin` | 322 | — | The shortest piece of a pipe PKEM DN110 between two fittings of the riser, mm: the length of its socket and the least plain part (sewer-fit… |
-| `rkTeeShift` | 330 | в | By how much the fittings of the branches `tees` of the riser e of POLO-KAL NG do not fit under one another, mm (the largest shift of rkFits… |
-| `rkPorts` | 338 | э | The ports of the sewer branches of the riser of POLO-KAL NG, in the order of cfg.tees: { s, d, x, y, z, n, rk } — the point is the tip of t… |
-| `rkSpan` | 362 | — | The base and the top of the riser in the local frame: the base under the slab (cfg.zb when it is set — the riser assembly of asm-riser.js k… |
-| `rkLayout` | 371 | э | The layout of the riser of POLO-KAL NG: { vp (the pipe of the riser), fits, runs, M ({ runs } as pipeModules gives them), clamps (points),… |
-| `rkPurchase` | 446 | в | The pieces of the pipes of the risers of POLO-KAL NG among the entities ents: [{ e (the pipe of the riser), runs }] for the purchase list o… |
-| `rkSpec` | 460 | в | The specification rows of the riser of POLO-KAL NG [key, name, q]: the pipes by the stock length (whole and cut, with the articles), the fi… |
-| `rkChecks` | 484 | э | The messages of the checks of the riser of POLO-KAL NG: the fittings that do not fit under one another (moved down) |
-| `rkKey` | 508 | в | The key of the 3D cache of the riser: the series, the options and which model files of its parts are loaded |
-| `rkDrawParam` | 523 | — | The parametric tee / cross / inspection tee (no record of the library or the file is not loaded yet): the cylinder on the riser and the stu… |
-| `rkBuild` | 552 | в | Builds the riser of POLO-KAL NG into the mesh builder mb (local frame): the pipes with the sockets PKEM, the fittings (the models where the… |
+| `rkNum` | 56 | — | A number with a decimal comma for the names: 87.5 → «87,5» |
+| `rkTees` | 59 | э | The branches of the sewer riser e (cfg.tees: height of the axis of the pipe, DN of the branch, angle 45 / 90, direction); the default one i… |
+| `rkSer` | 65 | в | Is the riser e of the series POLO-KAL NG: cfg.sser = 'polokal' (the default and the old projects are 'pp') |
+| `P2` | 68 | — | A point of a pipe in the plan |
+| `rkPipe` | 73 | — | The riser as a pipe of the sewer for the functions of sewer-fit.js (the sockets, the clamps, the ASV, the names of the rows): a vertical pi… |
+| `rkStopPt` | 91 | — | The world point of the model point of a port at its stop (where the pipe stands in a socket / the spigot of the neighbour): the tip moved i… |
+| `rkDirOf` | 93 | — | The world direction of a port of a placed model |
+| `rkOut` | 95 | — | Distance of the point q from the axis of the riser A along the direction d of a branch, mm |
+| `rkTee` | 103 | — | The tee (87,5° or 45° with the elbow) of the branch T = { ang, dn, dir, z } with the center at the height zc |
+| `rkCrossFit` | 167 | — | The cross of two branches T1, T2 (87,5°, at one height) with the center at zc: the cross ×180° for two opposite branches DN110, the corner… |
+| `rkRevFit` | 228 | — | The inspection tee PKRE of the riser with the middle of its body at zm (the cleanout looks from the wall), or the parametric one without a… |
+| `rkFits` | 266 | — | The fittings of the riser from the top to the bottom: the tees (each branch of cfg.tees is a tee; two 87,5° branches at one height are a cr… |
+| `rkRunMin` | 331 | — | The shortest piece of a pipe PKEM DN110 between two fittings of the riser, mm: the length of its socket and the least plain part (sewer-fit… |
+| `rkTeeShift` | 339 | в | By how much the fittings of the branches `tees` of the riser e of POLO-KAL NG do not fit under one another, mm (the largest shift of rkFits… |
+| `rkPorts` | 347 | э | The ports of the sewer branches of the riser of POLO-KAL NG, in the order of cfg.tees: { s, d, x, y, z, n, rk } — the point is the tip of t… |
+| `rkSpan` | 371 | — | The base and the top of the riser in the local frame: the base under the slab (cfg.zb when it is set — the riser assembly of asm-riser.js k… |
+| `rkLayout` | 380 | э | The layout of the riser of POLO-KAL NG: { vp (the pipe of the riser), fits, runs, M ({ runs } as pipeModules gives them), clamps (points),… |
+| `rkPurchase` | 455 | в | The pieces of the pipes of the risers of POLO-KAL NG among the entities ents: [{ e (the pipe of the riser), runs }] for the purchase list o… |
+| `rkSpec` | 469 | в | The specification rows of the riser of POLO-KAL NG [key, name, q]: the pipes by the stock length (whole and cut, with the articles), the fi… |
+| `rkChecks` | 493 | э | The messages of the checks of the riser of POLO-KAL NG: the fittings that do not fit under one another (moved down) |
+| `rkKey` | 517 | в | The key of the 3D cache of the riser: the series, the options and which model files of its parts are loaded |
+| `rkDrawParam` | 532 | — | The parametric tee / cross / inspection tee (no record of the library or the file is not loaded yet): the cylinder on the riser and the stu… |
+| `rkBuild` | 561 | в | Builds the riser of POLO-KAL NG into the mesh builder mb (local frame): the pipes with the sockets PKEM, the fittings (the models where the… |
 
 ### src/blocks/plumbing/risers.js (665 строк)
 

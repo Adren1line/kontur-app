@@ -38,7 +38,16 @@ import {
 /** DN of the riser. */
 const RK_D = 110;
 /** Directions of the branches in the plan of the riser (local: x along the wall, y from the wall). */
-const RK_DIR = { right: [1, 0], left: [-1, 0], front: [0, 1] };
+const RK_DIR = {
+  right: [1, 0],
+  left: [-1, 0],
+  front: [0, 1],
+  back: [0, -1],
+  frontleft: [-Math.SQRT1_2, Math.SQRT1_2],
+  frontright: [Math.SQRT1_2, Math.SQRT1_2],
+  backleft: [-Math.SQRT1_2, -Math.SQRT1_2],
+  backright: [Math.SQRT1_2, -Math.SQRT1_2]
+};
 /** Two branches stand in one fitting (a cross) when their heights differ by no more than this, mm. */
 const RK_PAIR = 10;
 /** The unit vector to the wall (the nut of the clamps looks at the wall: the wall is at y = 0 of the riser). */

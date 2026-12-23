@@ -166,7 +166,16 @@ function rsEndPort(kit, a, sign) {
   return best;
 }
 /** The directions of a branch in the axes of the riser assembly. */
-const RS_DIR = { front: [0, 1, 0], left: [-1, 0, 0], right: [1, 0, 0] };
+const RS_DIR = {
+  front: [0, 1, 0],
+  back: [0, -1, 0],
+  left: [-1, 0, 0],
+  right: [1, 0, 0],
+  frontleft: [-Math.SQRT1_2, Math.SQRT1_2, 0],
+  frontright: [Math.SQRT1_2, Math.SQRT1_2, 0],
+  backleft: [-Math.SQRT1_2, -Math.SQRT1_2, 0],
+  backright: [Math.SQRT1_2, -Math.SQRT1_2, 0]
+};
 /** Puts the library part rec into the free port ref by its port `mine` and renames it to id; returns the part or null. */
 function rsPutAt(kit, a, rec, ref, mine, id) {
   const m = libModelInfo(rec);
@@ -420,7 +429,14 @@ function rsJoin(list) {
 
 /* ---- the old riser (a fixture riserK) → the riser assembly ---- */
 /** The branches «влево» / «вправо» of the old riser in the right-handed axes of the assembly. */
-const RS_SWAP = { left: 'right', right: 'left' };
+const RS_SWAP = {
+  left: 'right',
+  right: 'left',
+  frontleft: 'frontright',
+  frontright: 'frontleft',
+  backleft: 'backright',
+  backright: 'backleft'
+};
 /**
  * The riser assembly that stands for the old sewer riser f (a fixture riserK of the level lv): the same place, height, branches, inspection tee and
  * hole; the series POLO-KAL NG (a riser of the parametric series pp takes it). Returns { e } or { why } when it cannot be converted (the library has no
@@ -504,7 +520,12 @@ export function rsMigrate() {
 const RS_DIRS = [
   ['front', 'от стены'],
   ['left', 'влево'],
-  ['right', 'вправо']
+  ['right', 'вправо'],
+  ['back', 'к стене, сквозь неё'],
+  ['frontleft', 'от стены влево 45°'],
+  ['frontright', 'от стены вправо 45°'],
+  ['backleft', 'к стене влево 45°'],
+  ['backright', 'к стене вправо 45°']
 ];
 /** The levels (names) a riser stands on: the assemblies of its number on all the levels, bottom up. */
 function rsLevels(e) {

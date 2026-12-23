@@ -183,11 +183,13 @@ function rimZ(c, x) {
   if (sh === 'claw') return c.h + 60 * Math.max(0, -x / (c.w / 2)) ** 2;
   return c.h;
 }
+/** The depth of the shell of a bath by its settings, mm (from the rim down). */
+export const bathDepth = c => Math.min(c.h - 80, c.depth || (c.type === 'free' ? 470 : 430));
 function bathShell(mb, c, col, free) {
   const w = c.w,
     d = c.d,
     h = c.h,
-    dep = Math.min(h - 80, c.depth || (free ? 470 : 430));
+    dep = bathDepth(c);
   const rim = free ? (c.shape === 'claw' ? 45 : 28) : 55;
   const z = (ring, f) => ring.map(p => [p[0], p[1], f(p)]);
   const o2 = bathOutline(c, 0, false),
@@ -826,7 +828,9 @@ FIXK.bath = {
         x: bathDrain(c).x,
         y: bathDrain(c).y,
         z: free ? -40 : bathOutZ(c),
-        n: free ? 'выпуск в пол Ø50' : 'слив-перелив Ø40/50'
+        n: free ? 'выпуск в пол Ø50' : 'слив-перелив Ø40/50',
+        // the siphon has a stepped outlet: a pipe DN50 goes on its larger side (the kind of the branch — asm-sewer-route.js wider)
+        ...(free ? {} : { d2: 50 })
       },
       { s: 'hvs', d: 16, x: M.x + M.uy * 60, y: M.y - M.ux * 60, z: mz, n: 'ХВС' },
       { s: 'gvs', d: 16, x: M.x - M.uy * 60, y: M.y + M.ux * 60, z: mz, n: 'ГВС' }

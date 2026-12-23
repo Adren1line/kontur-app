@@ -26,8 +26,68 @@ export const MEPV = {
   line: null,
   tip: '',
   /** Called after each redraw of the overlay (the camera moved or the data changed): the panel at the selected part follows it (mepm-ui.js). */
-  after: null
+  after: null,
+  /** What other files of the mode draw over the scene, in this order: [(g, { seg, label }) => void] by points of the level (the sketch of a route: mepm-sketch-ed.js). */
+  layers: [],
+  /** The parts seen through the structures (mepmXray): the group in the scene, the object of the 3D view it is a copy of. */
+  xr: null,
+  xrOf: null,
+  /** The simulation shows the water in the pipes (mepsim-view.js). */
+  flow: false
 };
+const xrayM = new Map();
+/**
+ * The assembly being edited seen through the floor, the walls and the fixtures: a copy of its object of the 3D view (the geometries are shared) in the colour of the system, drawn after
+ * everything else over a cleared depth. Follows the object: a new one after a change — a new copy.
+ */
+function mepmXray(on) {
+  const e = on ? mepmAsm() : null,
+    o = e ? V3.objs.get(e.id) : null,
+    src = o && o.obj.traverse ? o.obj : null;
+  if (src === MEPV.xrOf) return;
+  MEPV.xrOf = src;
+  if (MEPV.xr) V3.scene.remove(MEPV.xr);
+  MEPV.xr = null;
+  if (!src || !src.clone) return req3();
+  const Y = mepmSys(),
+    col = (Y && Y.col && Y.col.port) || '#a08060';
+  if (!xrayM.has(col))
+    xrayM.set(
+      col,
+      new THREE.MeshLambertMaterial({
+        // darker than the colour of the lines: the lights of the scene make it pale
+        color: new THREE.Color(col).multiplyScalar(0.62),
+        transparent: true,
+        opacity: 0.96,
+        side: THREE.DoubleSide
+      })
+    );
+  const g = src.clone();
+  let first = true;
+  g.traverse(m => {
+    m.userData = {};
+    if (m.isLineSegments) m.visible = false;
+    if (!m.isMesh) return;
+    m.material = xrayM.get(col);
+    m.castShadow = m.receiveShadow = false;
+    m.renderOrder = first ? 900 : 901;
+    // the depth is cleared once, by the first of them: among themselves the parts hide one another as they should
+    if (first) {
+      m.onBeforeRender = r => {
+        // a translucent thing drawn before may have shut the writing of the depth: the clearing obeys it
+        r.state.buffers.depth.setMask(true);
+        r.clearDepth();
+      };
+      // it is to be drawn even when it is out of the picture
+      m.frustumCulled = false;
+    }
+    first = false;
+  });
+  g.userData.fx = true;
+  MEPV.xr = g;
+  V3.scene.add(g);
+  req3();
+}
 
 /** The map of the axes of the assembly being edited to the level (the identity while there is no assembly). */
 export function mepmW() {
@@ -56,7 +116,7 @@ export function mepmProjW(pw) {
   return { x: ((v.x + 1) / 2) * r.width, y: ((1 - v.y) / 2) * r.height, ok: v.z > -1 && v.z < 1 };
 }
 /** The ray of the cursor in the level: { o, d }. */
-function mepmRayW(ev) {
+export function mepmRayW(ev) {
   const r = mepmRect();
   const m = new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, (-(ev.clientY - r.top) / r.height) * 2 + 1);
   const rc = new THREE.Raycaster();
@@ -234,6 +294,8 @@ export function mepmOverlayOn() {
       V3.host.clientWidth +
       'x' +
       V3.host.clientHeight;
+    // the water of the simulation is drawn inside the pipes themselves
+    mepmXray(!MEPV.flow);
     if (sig !== MEPV.sig || MEPV.dirty) {
       MEPV.sig = sig;
       MEPV.dirty = false;
@@ -252,6 +314,7 @@ export function mepmOverlayOn() {
 export function mepmOverlayOff() {
   cancelAnimationFrame(MEPV.raf);
   mepmGhost3(null);
+  mepmXray(false);
   if (MEPV.cv && MEPV.cv.parentNode) MEPV.cv.parentNode.removeChild(MEPV.cv);
 }
 /** The middle of a part in the axes of the assembly: the middle of its axes (Y.axes), else of its ports, else its place. */
@@ -322,6 +385,66 @@ function mepmLockIcon(g, q) {
   g.fillRect(-6, -2, 12, 9);
   g.restore();
 }
+/** The longest text of a label over the 3D window, characters: the whole text is in the panel. */
+const MEPV_TEXT = 40;
+/** A text for a label: not longer than MEPV_TEXT. */
+const mepmCut = t => (t.length > MEPV_TEXT ? t.slice(0, MEPV_TEXT - 1).trimEnd() + '…' : t);
+/** The rectangles of the panels over the 3D window, px from its corner: no label goes under them. */
+function mepmPanels() {
+  const r = mepmRect();
+  const res = [];
+  for (const el of document.querySelectorAll(
+    '#mepmBar,#mepmTools,#mepmPal,#mepmFloat,#mepmSide>.mepm-card,#mepmHint,#mepsim,#dock,#mepmProg'
+  )) {
+    if (el.hidden) continue;
+    const q = el.getBoundingClientRect();
+    if (q.width > 1 && q.height > 1) res.push([q.left - r.left, q.top - r.top, q.right - r.left, q.bottom - r.top]);
+  }
+  return res;
+}
+/** Draws the labels [{ x, y, text, bg }] (the first ones are the more important): each beside its point where it covers neither a panel nor another label; one that finds no place is left out. */
+function mepmLabels(g, list, w, h) {
+  if (!list.length) return;
+  const busy = mepmPanels();
+  const hit = (a, b) => a[0] < b[2] + 2 && a[2] > b[0] - 2 && a[1] < b[3] + 2 && a[3] > b[1] - 2;
+  g.font = '12px system-ui, sans-serif';
+  for (const q of list) {
+    const tw = g.measureText(q.text).width + 14,
+      th = 20;
+    let at = null;
+    for (const [dx, dy] of [
+      [10, -24],
+      [10, 6],
+      [-10 - tw, -24],
+      [-10 - tw, 6],
+      [-tw / 2, -34],
+      [-tw / 2, 14],
+      [16, -48],
+      [16, 30],
+      [-16 - tw, -48],
+      [-16 - tw, 30],
+      [16, -72],
+      [16, 54]
+    ]) {
+      const x = Math.max(4, Math.min(w - tw - 4, q.x + dx)),
+        y = Math.max(4, Math.min(h - th - 4, q.y + dy));
+      const box = [x, y, x + tw, y + th];
+      if (busy.some(b => hit(box, b))) continue;
+      at = box;
+      break;
+    }
+    if (!at) continue;
+    busy.push(at);
+    g.fillStyle = q.bg || 'rgba(24,28,34,.88)';
+    g.beginPath();
+    if (g.roundRect) g.roundRect(at[0], at[1], tw, th, 6);
+    else g.rect(at[0], at[1], tw, th);
+    g.fill();
+    g.fillStyle = '#fff';
+    g.textBaseline = 'middle';
+    g.fillText(q.text, at[0] + 7, at[1] + 10);
+  }
+}
 /** Draws the overlay (see the header). */
 function mepmOverlay() {
   const cv = MEPV.cv,
@@ -384,19 +507,11 @@ function mepmOverlay() {
       }
     }
   };
+  const labels = [];
+  /** A label at the point p: they are placed together when the picture is ready (mepmLabels). */
   const label = (p, text, bg) => {
     const q = Array.isArray(p) ? P2(p) : p;
-    if (!q.ok) return;
-    g.font = '12px system-ui, sans-serif';
-    const tw = g.measureText(text).width + 14;
-    g.fillStyle = bg || 'rgba(24,28,34,.88)';
-    g.beginPath();
-    if (g.roundRect) g.roundRect(q.x + 10, q.y - 24, tw, 20, 6);
-    else g.rect(q.x + 10, q.y - 24, tw, 20);
-    g.fill();
-    g.fillStyle = '#fff';
-    g.textBaseline = 'middle';
-    g.fillText(text, q.x + 17, q.y - 14);
+    if (q.ok && text) labels.push({ x: q.x, y: q.y, text: mepmCut(text), bg });
   };
   if (e) {
     // the parts with remarks, the hovered and the selected ones
@@ -505,6 +620,11 @@ function mepmOverlay() {
   const act = MEPM.port;
   for (const q of st.ports) {
     if (q.state === 'closed') continue;
+    // a joint that is in order is shown at the part looked at only: the free ends and the remarks are what is to be seen
+    if (q.state !== 'free' && q.state !== 'bad' && !MEPM.ro && (!st.tool || st.tool.k === 'sketch')) {
+      const on = id => st.sel.includes(id) || (st.hov && st.hov.part === id);
+      if (!on(q.part)) continue;
+    }
     const s = P2(q.p);
     if (!s.ok) continue;
     const hot = st.hov && st.hov.part === q.part && st.hov.port === q.port;
@@ -535,6 +655,16 @@ function mepmOverlay() {
     }
     g.restore();
   }
+  if (MEPV.layers.length) {
+    // the other pictures work in the axes of the level
+    const inv = p => W.inv(p);
+    const U = {
+      seg: (a, b, wd, style, dash) => seg(inv(a), inv(b), wd, style, dash),
+      label: (p, text, bg) => label(inv(p), text, bg)
+    };
+    for (const f of MEPV.layers) f(g, U);
+  }
   if (MEPV.tip && st.cur && st.cur.p) label(st.cur.p, MEPV.tip);
   else if (MEPV.tip && MEPV.tipAt) label(MEPV.tipAt, MEPV.tip);
+  mepmLabels(g, labels.reverse(), w, h);
 }

@@ -47,6 +47,44 @@ export function asmRotP(p, A, d, a) {
     A[2] + v[2] * c + x[2] * s + d[2] * k
   ];
 }
+/** The smallest distance between two segments [a1, b1] and [a2, b2] in 3D. */
+export function asmSegGap(a1, b1, a2, b2) {
+  const ux = b1[0] - a1[0],
+    uy = b1[1] - a1[1],
+    uz = b1[2] - a1[2],
+    vx = b2[0] - a2[0],
+    vy = b2[1] - a2[1],
+    vz = b2[2] - a2[2],
+    rx = a1[0] - a2[0],
+    ry = a1[1] - a2[1],
+    rz = a1[2] - a2[2];
+  const A = ux * ux + uy * uy + uz * uz,
+    E = vx * vx + vy * vy + vz * vz,
+    F = vx * rx + vy * ry + vz * rz;
+  let s = 0,
+    t = 0;
+  const cl = v => (v < 0 ? 0 : v > 1 ? 1 : v);
+  if (A <= 1e-9 && E <= 1e-9) return Math.hypot(rx, ry, rz);
+  if (A <= 1e-9) t = cl(F / E);
+  else {
+    const C = ux * rx + uy * ry + uz * rz;
+    if (E <= 1e-9) s = cl(-C / A);
+    else {
+      const B = ux * vx + uy * vy + uz * vz,
+        den = A * E - B * B;
+      s = den > 1e-9 ? cl((B * F - C * E) / den) : 0;
+      t = (B * s + F) / E;
+      if (t < 0) {
+        t = 0;
+        s = cl(-C / A);
+      } else if (t > 1) {
+        t = 1;
+        s = cl((B - C) / A);
+      }
+    }
+  }
+  return Math.hypot(rx + ux * s - vx * t, ry + uy * s - vy * t, rz + uz * s - vz * t);
+}
 /** A point rounded to 0.001 mm. */
 export const asmR3 = p => p.map(v => Math.round(v * 1000) / 1000);
 /** A vector rounded to 6 digits. */

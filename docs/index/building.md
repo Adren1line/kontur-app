@@ -635,12 +635,12 @@ Floor build-up zones (slab → screed → levelling → covering), slopes, room 
 | `fpSetMat` | 1225 | э | Sets the covering of a part of a zone by the material (the finishing layer, the format, the pattern, the joint, the gap and the colour foll… (shell 1) |
 | `mkFloorZ` | 1256 | — |  |
 | `addFloorZ` | 1358 | э | Adds a floor zone with the outline `poly` (shell 1) |
-| `roomAt` | 1376 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, mep 1, network 1) |
+| `roomAt` | 1376 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, mep 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
 | `roomPolyAt` | 1386 | э | The outline of the room at p from the faces of the walls (the raster flood fill on a 20 mm grid, snapped to the faces) (commands 2, plumbing 1, shell 1, views 1) |
 | `roomFloorPolyAt` | 1469 | э | The outline of the room at p for a floor: like roomPolyAt, but only the walls that stand on the floor close the room (a wall hanging over i… (agent 1, furniture 1) |
 | `rasterLoop` | 1476 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
 | `snapRasterLoop` | 1523 | — | A boundary loop of raster cells simplified, each edge moved onto the nearest parallel wall face and the corners rebuilt; null when nothing… |
-| `wallsFootprint` | 1574 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
+| `wallsFootprint` | 1574 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1, plumbing 1) |
 | `distToPoly` | 1641 | э | (plumbing 3, model 1) |
 | `dpSimplify` | 1646 | — |  |
 | `defineTools: floorz` | 1676 | — | Пол: пирог, стяжка, наливной, уклоны |
@@ -680,14 +680,14 @@ Links of the risers of neighbouring levels (floors) through the slab: a riser of
 | `rlinkProblems` | 355 | — | Problems of the records: an element of a link is gone, the levels are not neighbours any more, the ends do not exist for the provider |
 | `checkRule('level-links')` | 389 | — | порядок 83 |
 
-### src/blocks/building/slabs/levels.js (603 строк)
+### src/blocks/building/slabs/levels.js (606 строк)
 
 Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `LV` | 27 | э | levels (этажи) (views 6, io 3, samples 3, electrical 2, hvac 2, mep 2, shell 1) |
-| `lvCur` | 40 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (plumbing 7, hvac 6, samples 4, electrical 3, mep 3, commands 2, io 2, shell 2, views 2, heating 1, view3d 1) |
+| `lvCur` | 40 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (plumbing 8, hvac 6, mep 4, samples 4, electrical 3, commands 2, io 2, shell 2, views 2, heating 1, view3d 1) |
 | `lvById` | 45 | э |  |
 | `lvSorted` | 48 | — |  |
 | `lvBelow` | 53 | в |  |
@@ -701,27 +701,27 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 | `switchLevel` | 107 | э | (views 4, shell 1) |
 | `lvMark` | 123 | э | (plumbing 1) |
 | `addLevel` | 127 | э | Adds a level above the top one (o: n, z, h, top, slab, copyFrom — a level whose walls and columns are copied) and switches to it; returns t… (shell 1) |
-| `delLevel` | 174 | — |  |
-| `eachLevel` | 196 | — |  |
-| `allEnts` | 199 | в |  |
-| `lvShow3` | 210 | — |  |
-| `lvEntById` | 220 | э | An element of another level by id (for the 3D of other levels) (view3d 1) |
-| `lvShow3D` | 229 | э | After V3.lvMode changed: the objects of the levels are shown or hidden by the mode without building anything (mep 1) |
-| `bus.on('libmodel')` | 257 | — |  |
-| `lvSig3` | 265 | — | The signature of another level for its 3D: two hashes and the length of the text of its elements, of the levels, the layers, the wall types… |
-| `sync3DLevels` | 276 | э | (view3d 1) |
-| `lvUnderlay` | 341 | — |  |
-| `drawLvUnderlay` | 358 | э | (view2d 1) |
-| `drawLvOverlay` | 372 | э | (view2d 1) |
-| `lvBtn` | 379 | — |  |
-| `lvMenu` | 409 | — |  |
-| `openLevels` | 454 | э | Opens the «Этажи» window (id lvlsdlg — «Раскладка» of the finishes block owns lvdlg): the table of floors with marks, heights and slab; «+… (shell 2) |
-| `renderLevels` | 475 | — | Fills the floors table of the «Этажи» window and wires its fields and buttons |
-| `specAllLevels` | 519 | э | multi-level spec: concatenate levels (wall joins stay within their level) (spec 1) |
-| `defineTools: level` | 546 | — | Этажи: отметки, добавить, переключить |
-| `stepLevel` | 562 | — | Switches to the neighbouring level: dir = +1 above, −1 below |
-| `initLevels` | 571 | э | Floor switcher in the header (▼ name ▲) and PgUp / PgDn (shell 1) |
-| `afterRestore` | 597 | — |  |
+| `delLevel` | 176 | — |  |
+| `eachLevel` | 199 | — |  |
+| `allEnts` | 202 | в |  |
+| `lvShow3` | 213 | — |  |
+| `lvEntById` | 223 | э | An element of another level by id (for the 3D of other levels) (view3d 1) |
+| `lvShow3D` | 232 | э | After V3.lvMode changed: the objects of the levels are shown or hidden by the mode without building anything (mep 1) |
+| `bus.on('libmodel')` | 260 | — |  |
+| `lvSig3` | 268 | — | The signature of another level for its 3D: two hashes and the length of the text of its elements, of the levels, the layers, the wall types… |
+| `sync3DLevels` | 279 | э | (view3d 1) |
+| `lvUnderlay` | 344 | — |  |
+| `drawLvUnderlay` | 361 | э | (view2d 1) |
+| `drawLvOverlay` | 375 | э | (view2d 1) |
+| `lvBtn` | 382 | — |  |
+| `lvMenu` | 412 | — |  |
+| `openLevels` | 457 | э | Opens the «Этажи» window (id lvlsdlg — «Раскладка» of the finishes block owns lvdlg): the table of floors with marks, heights and slab; «+… (shell 2) |
+| `renderLevels` | 478 | — | Fills the floors table of the «Этажи» window and wires its fields and buttons |
+| `specAllLevels` | 522 | э | multi-level spec: concatenate levels (wall joins stay within their level) (spec 1) |
+| `defineTools: level` | 549 | — | Этажи: отметки, добавить, переключить |
+| `stepLevel` | 565 | — | Switches to the neighbouring level: dir = +1 above, −1 below |
+| `initLevels` | 574 | э | Floor switcher in the header (▼ name ▲) and PgUp / PgDn (shell 1) |
+| `afterRestore` | 600 | — |  |
 
 ### src/blocks/building/slabs/plan-cutters.js (371 строк)
 
@@ -1378,7 +1378,7 @@ Wall types: Knauf systems and layered walls, materials, finishes
 | `WALL_PRESETS` | 411 | э | The three buttons of the wall command (like the presets of Revit): the kind, the word of the button and the type of the base set behind it;… (shell 2, commands 1) |
 | `presetType` | 422 | э | The type behind the button `k` of the wall command; a type of the base set that the project does not have yet (an old project) is added fro… (commands 1) |
 | `presetLabel` | 435 | э | The caption of the button `k`: its word and the full thickness of its type («Наружная 400») (commands 1, shell 1) |
-| `typeOf` | 441 | э | (electrical 3, plumbing 3, views 3, hvac 2, agent 1, finishes 1, heating 1, io 1, network 1, shell 1, view2d 1, view3d 1) |
+| `typeOf` | 441 | э | (plumbing 4, electrical 3, views 3, hvac 2, agent 1, finishes 1, heating 1, io 1, network 1, shell 1, view2d 1, view3d 1) |
 | `findOrMakeType` | 442 | э | (io 2, shell 2) |
 | `customLayers` | 459 | — | Layers of a custom («Конструктор») type in the common layer format of computeType: boards → cls 'gkl' (sheet layout, screws), frames → fram… |
 | `boardWord` | 562 | — | The short word of a board for the name of a build-up: «ГКЛ», «ГКЛВ», «ГВЛ», «Аквапанель» |
@@ -1393,7 +1393,7 @@ Wall types: Knauf systems and layered walls, materials, finishes
 | `setBuildup` | 743 | э | Sets, changes or removes the build-up of a side of a wall type in place: the base and the other side stay (shell 1) |
 | `knaufToCustom` | 760 | э | A custom type from a Knauf system type (to continue editing it freely) (shell 1) |
 | `coreOf` | 780 | э | (electrical 1, plumbing 1) |
-| `isFramedType` | 785 | э | Framed (dry) construction: a Knauf system or a custom type with a frame layer (views 2, electrical 1, plumbing 1) |
+| `isFramedType` | 785 | э | Framed (dry) construction: a Knauf system or a custom type with a frame layer (plumbing 2, views 2, electrical 1) |
 | `isKnauf` | 787 | э | (electrical 5, plumbing 2, commands 1, finishes 1, furniture 1, network 1, view2d 1) |
 | `isRC` | 788 | э | (electrical 2, plumbing 2, view3d 1) |
 | `cavityOf` | 789 | э | (commands 1) |
@@ -1419,7 +1419,7 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `rebuildW` | 79 | — |  |
-| `byId` | 92 | э | (electrical 17, plumbing 8, shell 8, views 6, furniture 5, hvac 5, view3d 5, finishes 4, mep 3, drafting 2, commands 1, heating 1, routing 1) |
+| `byId` | 92 | э | (electrical 17, plumbing 8, shell 8, mep 7, views 6, furniture 5, hvac 5, view3d 5, finishes 4, drafting 2, commands 1, heating 1, routing 1) |
 | `hosted` | 102 | э | (shell 2, heating 1, hvac 1, io 1) |
 | `JMODES` | 108 | в | wall joins (L / T / X / multi), location line, real profiles, door-opening reinforcement (timber / steel UA / double stud) |
 | `WLOC` | 121 | э | The location line of a wall — the six of Revit (Location Line), Russian names of Revit (shell 2, commands 1) |
@@ -1441,7 +1441,7 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | `xLineAt` | 431 | — | The x range of an outline `lp` (wall-local) on the line y: where the line crosses its edges; null — it does not |
 | `prismL` | 441 | э | (finishes 1, view3d 1, views 1) |
 | `wallPieces` | 490 | э | (view3d 1, views 1) |
-| `wallInfo` | 504 | э | (plumbing 13, finishes 12, electrical 5, furniture 4, samples 3, commands 2, hvac 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
+| `wallInfo` | 504 | э | (plumbing 14, finishes 12, electrical 5, furniture 4, samples 3, commands 2, hvac 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
 | `flipWall` | 542 | — | Flips a wall round its location line, as Revit does: the outer side (А) goes to the other side of the line, the line itself stays |
 | `flipWalls` | 575 | — | Flips the walls of the list (flipWall each) and puts them on their location lines (syncWalls) |
 | `flipSelWalls` | 592 | э | Flips the selected walls round their location lines (flipWalls: Revit — the arrows of a selected wall, the space bar with walls selected),… (shell 3) |
@@ -1454,7 +1454,7 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | `nicheBands` | 865 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
 | `nicheHoles` | 878 | э | (view3d 1, views 1) |
 | `fitted` | 890 | — | What is known of a stud fitted to a pipe (frame-bodies.js fitStuds): `mv` — its designed place, `add` — it is an added one, `by` — what it… |
-| `gklWall` | 898 | э | The frame of a framed wall, its sheet layout and its stock: the studs and the tracks (wall-local x along the axis, z from the bottom), the… (plumbing 2, shell 2, views 2) |
+| `gklWall` | 898 | э | The frame of a framed wall, its sheet layout and its stock: the studs and the tracks (wall-local x along the axis, z from the bottom), the… (plumbing 3, shell 2, views 2) |
 | `gklLayout` | 916 | в | The frame of gklWall with the layout (the ordinary studs and the sheets together) moved along the wall; nothing is kept: the search of a sh… |
 | `frameSwAt` | 1578 | — | The part of a build-up built of another profile than the type asks for (gklWall `free` with `sw`: the frame works as a partition, the ceili… |
 | `profC` | 1584 | — |  |

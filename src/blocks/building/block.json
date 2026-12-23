@@ -113,7 +113,10 @@
       "x.wbtn"
     ]
   },
-  "emits": [],
+  "emits": [
+    "level:copy",
+    "level:del"
+  ],
   "listens": [],
   "notes": "Типы wall, door, window, slab зарегистрированы в XT (wall-xt.js, opening-xt.js, slab-xt.js). Типы reinf, load, shole, wniche — новые в таблице ТЗ, в коде есть."
 }

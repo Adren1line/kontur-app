@@ -19,6 +19,12 @@
     "src/blocks/assembly/asm-lib.js",
     "src/blocks/assembly/asm-ops.js",
     "src/blocks/assembly/asm-ports.js",
+    "src/blocks/assembly/asm-route-fit.js",
+    "src/blocks/assembly/asm-route-parts.js",
+    "src/blocks/assembly/asm-route-guide.js",
+    "src/blocks/assembly/asm-route-way.js",
+    "src/blocks/assembly/asm-route-why.js",
+    "src/blocks/assembly/asm-route.js",
     "src/blocks/assembly/asm-type.js",
     "src/blocks/assembly/asm-variants.js",
     "src/blocks/assembly/index.js"

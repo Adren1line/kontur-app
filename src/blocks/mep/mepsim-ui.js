@@ -13,7 +13,8 @@ import { afterChange, afterRestore } from '../../core/history.js';
 import { esc, escNum, log } from '../uikit/index.js';
 import { V3 } from '../view3d/index.js';
 import { MEPM, mepmAsm, mepmSys } from './mepm-core.js';
-import { MEPED } from './mepm-ed.js';
+import { MEPED, mepmWideAt } from './mepm-ed.js';
+import { mepmNarrowAt } from './mepm-widen.js';
 import { SIMK, mepsimNet, mepsimScn, mepsimScnAdd, mepsimScnDo, mepsimStore, simNum, simSolve } from './mepsim-core.js';
 import { MEPSIM, MEPSIM_ERR, mepsimLookAt, mepsimRate, mepsimRun, mepsimStop } from './mepsim-view.js';
 
@@ -203,7 +204,8 @@ function mepsimHTML() {
             '.</b> ' +
             esc(er.msg) +
             (er.hint ? '<em> Что менять: ' + esc(er.hint) + '.</em>' : '') +
-            '</button>'
+            '</button>' +
+            mepsimWideBtn(er)
         )
       );
     } else if (MEPSIMUI.tab === 'seg') {
@@ -258,6 +260,19 @@ function mepsimHTML() {
       '<div class="mepm-note">Симуляция запускается только вручную. Отметьте приборы, которые льют, и нажмите «Запустить».</div>'
     );
   return h.join('');
+}
+/** The button «Заменить на Ø50» at a pipe that runs full on the branch of an outlet that may have a larger pipe (a bath), or ''. */
+function mepsimWideBtn(er) {
+  const e = mepmAsm();
+  if (er.code !== 'over' || MEPM.ro || !e || !String(er.key).startsWith(e.id + ':')) return '';
+  const b = mepmNarrowAt(mepmSys(), e, String(er.key).slice(String(er.key).indexOf(':') + 1));
+  return b
+    ? '<div class="mepm-btns"><button data-s="wide" data-k="' +
+        esc(er.key) +
+        '" title="Вся ветвь от прибора до тройника станет трубой большего диаметра (один шаг отмены)">Заменить на Ø' +
+        escNum(b.dn) +
+        '</button></div>'
+    : '';
 }
 /** Redraws the panel (keeps its scroll). */
 function mepsimDraw() {
@@ -348,6 +363,8 @@ function mepsimBind(root) {
       case 'tab':
         MEPSIMUI.tab = d.v;
         return mepsimDraw();
+      case 'wide':
+        return mepmWideAt(d.k).then(ok => ok && mepsimAgain());
       case 'err': {
         const er = MEPSIM.res && MEPSIM.res.errs[+d.i];
         if (!er) return;

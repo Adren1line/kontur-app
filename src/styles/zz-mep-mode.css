@@ -703,3 +703,30 @@ html[data-mep] #side {
 .mepm.ro #mepmVar {
   display: none;
 }
+
+/* the strip of a long assembling by the sketch */
+.mepm-prog {
+  position: absolute;
+  top: 108px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 12%);
+  pointer-events: auto;
+  z-index: 3;
+}
+.mepm-prog[hidden] {
+  display: none;
+}
+.mepm-prog progress {
+  width: 160px;
+}
+.mepm-far > summary {
+  cursor: pointer;
+}

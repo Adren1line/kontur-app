@@ -29,7 +29,7 @@ floor-outlets.js: напольные выходы — электрические
 |---|---|---|
 | `allInstPorts` | `src/blocks/routing/asset-ports.js` | plumbing (1) |
 | `drawInstPorts` | `src/blocks/routing/asset-ports.js` | view2d (1) |
-| `entPortAt` | `src/blocks/routing/asset-ports.js` | assembly (1), plumbing (1) |
+| `entPortAt` | `src/blocks/routing/asset-ports.js` | assembly (1), mep (1), plumbing (1) |
 | `entPorts` | `src/blocks/routing/asset-ports.js` | assembly (1), mep (1), shell (1) |
 | `entPortsMany` | `src/blocks/routing/asset-ports.js` | mep (1) |
 | `portHooks` | `src/blocks/routing/asset-ports.js` | assembly (1), heating (1), hvac (1), plumbing (1) |
@@ -62,7 +62,7 @@ floor-outlets.js: напольные выходы — электрические
 | `flowHooks` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `GPAL` | `src/blocks/routing/engineering-data.js` | shell (1) |
 | `groupOf` | `src/blocks/routing/engineering-data.js` | electrical (6), commands (1), hvac (1), view2d (1) |
-| `LP` | `src/blocks/routing/engineering-data.js` | plumbing (12), hvac (7), building (4), furniture (3), heating (1) |
+| `LP` | `src/blocks/routing/engineering-data.js` | plumbing (13), hvac (7), building (4), furniture (3), heating (1) |
 | `METHODS` | `src/blocks/routing/engineering-data.js` | electrical (5), commands (1), shell (1) |
 | `methodZ` | `src/blocks/routing/engineering-data.js` | electrical (3), shell (3), commands (1) |
 | `plen` | `src/blocks/routing/engineering-data.js` | building (2), electrical (2), finishes (2), hvac (2), heating (1), plumbing (1) |

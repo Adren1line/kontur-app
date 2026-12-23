@@ -49,7 +49,7 @@
 | `disposeObj` | `src/blocks/view3d/build.js` | shell (3), views (2), building (1), mep (1) |
 | `hide3Pause` | `src/blocks/view3d/build.js` | views (1) |
 | `hide3Resume` | `src/blocks/view3d/build.js` | views (1) |
-| `hit3` | `src/blocks/view3d/build.js` | commands (1), mep (1) |
+| `hit3` | `src/blocks/view3d/build.js` | mep (2), commands (1) |
 | `initBuild` | `src/blocks/view3d/build.js` | shell (1) |
 | `key3` | `src/blocks/view3d/build.js` | building (1), view2d (1), views (1) |
 | `s3Stat` | `src/blocks/view3d/build.js` | shell (1) |
@@ -129,11 +129,11 @@
 | `lazyPart` | `src/blocks/view3d/scene.js` | electrical (1) |
 | `matFor` | `src/blocks/view3d/scene.js` | building (2) |
 | `meshGroup` | `src/blocks/view3d/scene.js` | building (17), electrical (9), hvac (6), finishes (5), furniture (5), network (2), plumbing (2), shell (2), assembly (1), commands (1), heating (1), mep (1), routing (1), views (1) |
-| `req3` | `src/blocks/view3d/scene.js` | mep (4), shell (3), views (3), commands (1) |
+| `req3` | `src/blocks/view3d/scene.js` | mep (5), shell (3), views (3), commands (1) |
 | `sceneState` | `src/blocks/view3d/scene.js` | shell (6), views (2), commands (1), drafting (1), electrical (1), hvac (1), mep (1), network (1), view2d (1) |
 | `setCamView` | `src/blocks/view3d/scene.js` | views (1) |
 | `smoothNormals` | `src/blocks/view3d/scene.js` | furniture (1), plumbing (1) |
-| `V3` | `src/blocks/view3d/scene.js` | mep (6), shell (6), views (6), building (3), commands (2), drafting (1) |
+| `V3` | `src/blocks/view3d/scene.js` | mep (7), shell (6), views (6), building (3), commands (2), drafting (1) |
 | `vertGroups` | `src/blocks/view3d/scene.js` | view2d (1) |
 | `capFillRule` | `src/blocks/view3d/section-caps.js` | views (2) |
 | `cull3Stat` | `src/blocks/view3d/section-caps.js` | shell (1) |
@@ -184,7 +184,7 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/view3d/batch.js` | 411 | Static merge of small meshes for the main 3D view (lod2): many small objects of the same material in one area are drawn as ONE mesh, so that a villa costs hund… |
-| `src/blocks/view3d/build.js` | 1276 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
+| `src/blocks/view3d/build.js` | 1280 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
 | `src/blocks/view3d/cutaway.js` | 385 | 3D cutaway (walls between camera and view centre drop to a low stub; columns and beams across the cut are clipped and capped, a beam wholly above the cut is hi… |
 | `src/blocks/view3d/flow-fx.js` | 1028 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
 | `src/blocks/view3d/gl-pool.js` | 195 | Registry of the WebGL renderers of the page |
@@ -199,7 +199,7 @@
 | `src/blocks/view3d/section-caps.js` | 674 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
 | `src/blocks/view3d/surface.js` | 283 | Materials of the surfaces with a texture: procedural pictures drawn on a canvas (no files, cached by key, light), the finish (matt / semi-matt / gloss — roughn… |
 
-Итого: 15 модулей, 6662 строк.
+Итого: 15 модулей, 6666 строк.
 <!-- auto:end -->
 
 ## Инварианты

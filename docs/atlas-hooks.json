@@ -5856,6 +5856,54 @@
       ],
       "nav": true,
       "from": "TASK-sb1"
+    },
+    {
+      "id": "sk1-sketch-build",
+      "target": {
+        "kind": "block",
+        "name": "mep"
+      },
+      "title": "MEP-режим: эскиз трассы и «Собрать» — данные, привязки, пересборка",
+      "when": "нужно поправить рисование эскиза трассы в 3D (привязки, орто, ввод числа, вершины и отрезки), кнопку «Собрать», карточку итогов и красных причин, пересборку, ручные детали внутри собранного",
+      "where": "src/blocks/mep/mepm-sketch.js: `skOf`, `skAddLine`, `skMove`, `skSplit`, `skDelNode`, `skDelEdge`, `skPorts` (данные `S.x.mepSk`); src/blocks/mep/mepm-sketch-build.js: `skGraph` (эскиз → граф решателя), `skSolve` (расчёт без изменения документа), `skBuild` (один шаг отмены), `skBuildAsync` (то же порциями, полоса `#mepmProg`, Esc — `mepmSkStop`), `dnNotes` (диаметр выпуска); src/blocks/mep/mepm-sketch-ed.js: `MEP_SKETCH` (инструмент), `skSnap` (порядок привязок), `skDragOn` (перетаскивание), `skCmd`, рисунок через `MEPV.layers`; карточка — `mepmSkHTML` в mepm-ui.js; клавиши и двойной щелчок — mepm-mode.js; метка ручной детали — `mepmByHand` в mepm-ed.js; трубы сквозь конструкции — `mepmXray`, подписи — `mepmLabels` (mepm-view.js); «Заменить на Ø50» — mepm-widen.js",
+      "how": "Эскиз — данные проекта `S.x.mepSk[этаж][система]` = { seq, nodes, edges, off, built }, не элемент: в спецификацию, на листы и в проверки не попадает; копия и удаление этажа — события `level:copy` / `level:del` (building/slabs/levels.js). «Собрать»: порты и оси стояков → `routeSolve` (assembly/asm-route.js) → сборка `asm` вариантом «Вручную»; врезку в ось стояка ставит `route.tapSet` системы. Деталь знает свой отрезок (`part.sk`), изменённая вручную — `part.man`, закреплённая — `part.lock`: такие решатель получает как `fixed` и обходит. Ветвь, эскиз которой не менялся, остаётся прежней (подпись цепочки в `built.chains`). После сборки `sk.off = 2`: собранные отрезки скрыты, несобранные видны (`skHidden`); `off = 1` — скрыт весь. Ванна Ø40 получает ветвь Ø50 (`PK_ROUTE.wider`), отказ хранится в вершине эскиза `node.keep`",
+      "tests": [
+        "1845-sk1-build-rebuild",
+        "1846-sk1-sketch-data",
+        "1848-sk1-sketch-browser",
+        "1847-sk1-bath-dn50"
+      ],
+      "rules": [
+        "«Собрать» только исполняет нарисованное: сама трассу не придумывает",
+        "невыполнимая ветвь не собирается и называет причину с числом; остальные ветви собираются"
+      ],
+      "nav": true,
+      "from": "TASK-sk1"
+    },
+    {
+      "id": "sk1-route-solver",
+      "target": {
+        "kind": "block",
+        "name": "assembly"
+      },
+      "title": "Решатель трассы по эскизу: выправление, детали серии, уклон, препятствия, причины отказа",
+      "when": "нужно поправить, как «Собрать» выправляет путь, выбирает отводы, тройники и переходы, обходит препятствия, какую причину называет; подключить к «Собрать» другую систему (вода, отопление, воздух)",
+      "where": "src/blocks/assembly/asm-route.js: `routeSolve`, `routeSteps` (порциями), дерево ветвей, порядок попыток `solveTree` / `lay` (как нарисовано → ветвь отдельной врезкой → шаг улучшения `C.better`), детали `buildParts`, ручные детали `layFixed`; asm-route-way.js: `rwSearch` (перебор одной ветви, цена `judge`, обход `dodge`), `rwTees` (врезка в линию), `rwSources`; asm-route-guide.js `rgGuide` (обход по сетке: другая сторона, другая высота, под мебелью); asm-route-why.js `rwReason` (причины), `rwSoft` (замечания); asm-route-fit.js: `chainTemplates`, `fitChain`, `templateRise`; asm-route-parts.js: `ROUTE` (все числа решателя), `routeTree`, `routeSeries`, `routeHits`; серия — src/blocks/plumbing/asm-sewer-route.js `PK_ROUTE` (углы, допуск раструба, уклоны, фитинги, `env`, `taps`, `tapSet`, `wider`); тела приборов — plumbing/fix-route-bodies.js",
+      "how": "Решатель чистый: без документа, DOM и случайных чисел, один эскиз — один ответ. Серия передаёт себя полем `route` записи `asmSystem`; для напорной системы — `gravity: false`. Концы жёсткие, середина двигается; предела сдвига нет, больше `ROUTE.far` (150 мм) — метка. Порядок: линия как нарисована → обход по сетке → подвижки и ступени → ветвь отдельной врезкой в стояк (8 сторон, любая свободная высота) → улучшение, пока есть бюджет `ROUTE.better`. Препятствия (`pkrEnv`): жёсткие и мягкие (`soft: true`: мебель, поддон, обстройка ванны, прибор без размера) — сквозь мягкое (`ROUTE.cut`) только когда другого пути нет, с замечанием «нужен вырез или короб». Настоящие размеры — хук `XT.<тип>.routeBodies` (у сантехники `FIXK.<вид>.routeBodies`), без него — `frameBodies` или контур с высотой. Путь не выходит за контур здания (`env.hull`). Перебор ограничен `ROUTE.fits` на ветвь и `ROUTE.all` на эскиз",
+      "tests": [
+        "1840-sk1-route-tree",
+        "1841-sk1-route-solve",
+        "1842-sk1-random-flat",
+        "1843-sk1-random-villa",
+        "1844-sk1-random-modern",
+        "1849-sk1-ways-round"
+      ],
+      "rules": [
+        "числа серии — только в описании серии блока дисциплины, решатель серий не знает",
+        "условные числа — MISSING-sk1.md"
+      ],
+      "nav": true,
+      "from": "TASK-sk1"
     }
   ]
 }

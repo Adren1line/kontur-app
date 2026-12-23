@@ -61,7 +61,7 @@ Constructor of the case furniture generator: product templates, sizes and gaps, 
 | `cwGeneral` | 923 | в | General view (A3): fronts of every wall with opening marks and dimensions |
 | `cwGeneralInside` | 998 | в | Interior view (A3): carcass, zones and items of every wall, zone heights |
 
-### src/blocks/furniture/casework.js (2915 строк)
+### src/blocks/furniture/casework.js (2926 строк)
 
 Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish…
 
@@ -119,13 +119,13 @@ Case furniture generator along walls (wardrobes, sliding wardrobes, built-in nic
 | `cwCaptions` | 2560 | — | The captions of the sections on the plan: text, screen point, font, align, baseline |
 | `cwPanelForm` | 2574 | — |  |
 | `XT.casework` | 2631 | — |  |
-| `cwRaySeg` | 2764 | — |  |
-| `cwRay` | 2773 | — |  |
-| `cwNiche` | 2786 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
-| `cwWallAt` | 2814 | — |  |
-| `cwCreate` | 2818 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 4, building 1, shell 1) |
-| `mkCasework` | 2829 | — |  |
-| `defineTools: casework` | 2909 | — | Корпусная мебель по стенам (генератор) |
+| `cwRaySeg` | 2775 | — |  |
+| `cwRay` | 2784 | — |  |
+| `cwNiche` | 2797 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
+| `cwWallAt` | 2825 | — |  |
+| `cwCreate` | 2829 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 4, building 1, shell 1) |
+| `mkCasework` | 2840 | — |  |
+| `defineTools: casework` | 2920 | — | Корпусная мебель по стенам (генератор) |
 
 ### src/blocks/furniture/checks-furniture.js (26 строк)
 
@@ -377,7 +377,7 @@ Kitchen islands and bar counters (type 'kisland'): islands — rectangular, with
 | `defineTools: island` | 1816 | — | Кухонный остров |
 | `defineTools: barcounter` | 1822 | — | Барная стойка |
 
-### src/blocks/furniture/kitchen.js (3002 строк)
+### src/blocks/furniture/kitchen.js (3014 строк)
 
 Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the constructor dialog
 
@@ -438,20 +438,20 @@ Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the
 | `kitChecks` | 2009 | э | (shell 1) |
 | `kitchenPanelForm` | 2175 | — |  |
 | `XT.kitchen` | 2215 | — |  |
-| `kitNormal` | 2397 | в |  |
-| `mkKitchen` | 2406 | — |  |
-| `kitModU` | 2439 | — | The frame of a module for its parts: width, carcass depth, bottom and top heights |
-| `kitModToParts` | 2455 | — | A standard module as separate parts (carcass, fronts, appliance envelopes) — to edit them one by one |
-| `KD` | 2523 | э | (shell 1) |
-| `openKitchen` | 2525 | э | Kitchen constructor dialog: 3D view or 2D elevation of the selected wall, module catalogue and settings (shell 1) |
-| `kdE` | 2583 | в |  |
-| `kitHooks` | 2589 | в | Hooks filled by other modules (the island registers its constructor proxy) |
-| `kitNum` | 2591 | — | A number field of the lift group (the weight of the handle: step 0,05 kg, not negative) |
-| `kitLiftUi` | 2601 | — | The choice of the AVENTOS lift of the wall modules with a flap by hand (cfg.lift…, aventos.js avLiftFields — the same fields and the hint a… |
-| `renderKitchen` | 2608 | э | (shell 1) |
-| `drawKitchenElevation` | 2836 | — | 2D elevation of the current wall with clickable modules |
-| `kdDraw` | 2978 | — | Redraws the view area of the kitchen dialog in the current mode (3D, or the 2D elevation as fallback) |
-| `defineTools: kitchen` | 2996 | — | Кухня (конструктор модулей) |
+| `kitNormal` | 2409 | в |  |
+| `mkKitchen` | 2418 | — |  |
+| `kitModU` | 2451 | — | The frame of a module for its parts: width, carcass depth, bottom and top heights |
+| `kitModToParts` | 2467 | — | A standard module as separate parts (carcass, fronts, appliance envelopes) — to edit them one by one |
+| `KD` | 2535 | э | (shell 1) |
+| `openKitchen` | 2537 | э | Kitchen constructor dialog: 3D view or 2D elevation of the selected wall, module catalogue and settings (shell 1) |
+| `kdE` | 2595 | в |  |
+| `kitHooks` | 2601 | в | Hooks filled by other modules (the island registers its constructor proxy) |
+| `kitNum` | 2603 | — | A number field of the lift group (the weight of the handle: step 0,05 kg, not negative) |
+| `kitLiftUi` | 2613 | — | The choice of the AVENTOS lift of the wall modules with a flap by hand (cfg.lift…, aventos.js avLiftFields — the same fields and the hint a… |
+| `renderKitchen` | 2620 | э | (shell 1) |
+| `drawKitchenElevation` | 2848 | — | 2D elevation of the current wall with clickable modules |
+| `kdDraw` | 2990 | — | Redraws the view area of the kitchen dialog in the current mode (3D, or the 2D elevation as fallback) |
+| `defineTools: kitchen` | 3008 | — | Кухня (конструктор модулей) |
 
 ### src/blocks/furniture/mini3d.js (554 строк)
 

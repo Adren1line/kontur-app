@@ -48,6 +48,9 @@ export {
   mepmSystem,
   mepmVariant
 } from './mepm-mode.js';
+export { skBuild, skSolve } from './mepm-sketch-build.js';
+export { MSK, skCmd, skSelect } from './mepm-sketch-ed.js';
+export { skAddLine, skAt, skMove, skOf, skPorts } from './mepm-sketch.js';
 export { MEPV, mepmProjW, mepmW } from './mepm-view.js';
 export { SIMK, mepsimNet, mepsimScn, mepsimScnDo, simHyd, simSolve } from './mepsim-core.js';
 export { mepsimOpen } from './mepsim-ui.js';

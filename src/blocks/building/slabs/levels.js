@@ -151,6 +151,8 @@ export function addLevel(o = {}) {
       }
     for (const n of arr) if (n.host != null) n.host = map.get(n.host) ?? n.host;
   }
+  // what the blocks above keep by the level (the sketches of the routes of the MEP mode) is copied by them
+  if (o.copyFrom != null) bus.emit('level:copy', { from: o.copyFrom, to: id });
   levelsState.LVGEN++;
   switchLevel(id, true);
   // the slab of the new level over the walls copied from below: along their outer faces
@@ -188,6 +190,7 @@ function delLevel(id) {
   }
   L.list = L.list.filter(l => l.id !== id);
   delete L.ents[id];
+  bus.emit('level:del', { id });
   levelsState.LVGEN++;
   changed();
   lvBtn();

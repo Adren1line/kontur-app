@@ -23,7 +23,7 @@ import { entPortAt, entPorts, portHooks } from '../routing/index.js';
 import { esc, xGroups } from '../uikit/index.js';
 import { captionBoxRot, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
-import { asmFreePorts, asmKey, asmLinkEnds, asmLinked, asmPart } from './asm-core.js';
+import { asmFreePorts, asmKey, asmLinkEnds, asmLinked, asmPart, asmSegGap } from './asm-core.js';
 import { asmLibAxes, asmLibBuild, asmLibLabel, asmLibReady } from './asm-lib.js';
 import { asmJointOf, asmPort, asmSys } from './asm-ports.js';
 
@@ -382,41 +382,6 @@ export function asmBodies(e) {
   }
   return out;
 }
-/** The smallest distance between two segments [a1, b1] and [a2, b2] in 3D. */
-function asmSegGap(a1, b1, a2, b2) {
-  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
-    dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-  const d1 = sub(b1, a1),
-    d2 = sub(b2, a2),
-    r = sub(a1, a2);
-  const A = dot(d1, d1),
-    E = dot(d2, d2),
-    F = dot(d2, r);
-  let s = 0,
-    t = 0;
-  const cl = v => Math.max(0, Math.min(1, v));
-  if (A <= 1e-9 && E <= 1e-9) return Math.hypot(...r);
-  if (A <= 1e-9) t = cl(F / E);
-  else {
-    const C = dot(d1, r);
-    if (E <= 1e-9) s = cl(-C / A);
-    else {
-      const B = dot(d1, d2),
-        den = A * E - B * B;
-      s = den > 1e-9 ? cl((B * F - C * E) / den) : 0;
-      t = (B * s + F) / E;
-      if (t < 0) {
-        t = 0;
-        s = cl(-C / A);
-      } else if (t > 1) {
-        t = 1;
-        s = cl((B - C) / A);
-      }
-    }
-  }
-  const p = [0, 1, 2].map(i => a1[i] + d1[i] * s - (a2[i] + d2[i] * t));
-  return Math.hypot(...p);
-}
 /** How deep two bodies (capsules { a, b, r } or boxes { mn, mx }) go into each other, mm (≤ 0 — they do not meet). A box is taken by its diagonal capsule. */
 function asmBodyHit(A, B) {
   const cap = b =>
@@ -481,6 +446,8 @@ function asmClashOthers(e) {
   const docked = new Set((e.ext || []).map(x => x.to.ent));
   for (const o of S.ents) {
     if (o === e || !visible(o) || docked.has(o.id)) continue;
+    // nor the assembly docked with this one (a branch in the socket of a riser: the record of the docking is on the side of the branch)
+    if ((Array.isArray(o.ext) ? o.ext : []).some(x => x.to && x.to.ent === e.id)) continue;
     const X = XT[o.type];
     if (!X || !X.bodies) continue;
     const theirs = X.bodies(o);

@@ -198,6 +198,7 @@ import {
   MEPM,
   MEPSIM,
   MEPV,
+  MSK,
   SIMK,
   initMepMode,
   mepmAlign,
@@ -246,7 +247,16 @@ import {
   mepsimScnDo,
   mepsimStop,
   simHyd,
-  simSolve
+  simSolve,
+  skAddLine,
+  skAt,
+  skBuild,
+  skCmd,
+  skMove,
+  skOf,
+  skPorts,
+  skSelect,
+  skSolve
 } from '../blocks/mep/index.js';
 import {
   FIXK,
@@ -1050,6 +1060,16 @@ function xBoot() {
       mepmRiserAt,
       mepmRiserSpan,
       /** the depth of the undo stack (the tests count the undo steps of an action) */
+      skOf,
+      skBuild,
+      skSolve,
+      skAddLine,
+      skAt,
+      skMove,
+      skPorts,
+      skCmd,
+      skSelect,
+      MSK,
       MEPUNDO: () => documentState.undoS.length
     },
     // the simulation of the MEP mode (blocks/mep/mepsim-*): the state of the run, the start and the stop, the calculation and the scenarios

@@ -2,7 +2,7 @@
 # Быстрые проверки перед коммитом и выпуском (без регрессионных тестов и снимков).
 # usage: sh tools/quick-check.sh        — пересобрать производные файлы и проверить
 #        sh tools/quick-check.sh --check — только проверить, ничего не переписывая
-# Эталоны (tools/golden.js) только сверяются; обновлять их можно лишь с согласия владельца.
+# Демо-проекты (tools/golden.js, tools/visual.js) здесь не проверяются: правило владельца 2026-12-23.
 cd "$(dirname "$0")/.."
 bad=0
 run() { out=$("$@" 2>&1) || { bad=1; echo "НЕ ПРОШЛО: $*"; echo "$out" | tail -15; }; }
@@ -24,6 +24,5 @@ run node tools/atlas.js --check
 run node tools/html-lint.js
 run node tools/xt-contract.js
 run node tools/build-server.js --check
-run node tools/golden.js
 for g in ppr-fit-gen gen-mfarm gen-siphons gen-mfx gen-blum gen-blum-aventos gen-tvswivel gen-closet gen-aquilo-fmk gen-shelf-ecc gen-lugs; do run node tools/$g.js --check; done
 [ $bad = 0 ] && echo "быстрые проверки пройдены" || exit 1

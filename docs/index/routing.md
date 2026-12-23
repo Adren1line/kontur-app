@@ -12,7 +12,7 @@ Connection anchors of catalogue elements made in the converter (modelling: water
 | `portHooks` | 52 | э | Providers of connection ports of other element types (a block adds `() => [{ k, n, s, d, p, z, dir, inst, port }]`): the pipe command and t… (assembly 1, heating 1, hvac 1, plumbing 1) |
 | `entPorts` | 60 | э | The connection ports of one element with stable names: [{ id, k, n, s, d, p: {x, y}, z, dir, … }] (assembly 1, mep 1, shell 1) |
 | `entPortsMany` | 99 | э | The ports of many elements at once (see entPorts): the ports the blocks bring through `portHooks.ext` are gathered once for all of them — e… (mep 1) |
-| `entPortAt` | 125 | э | The port named `name` of the element with the id entId (see entPorts), or null when the element or the port is gone (assembly 1, plumbing 1) |
+| `entPortAt` | 125 | э | The port named `name` of the element with the id entId (see entPorts), or null when the element or the port is gone (assembly 1, mep 1, plumbing 1) |
 | `allInstPorts` | 130 | э | Ports of all visible instances (for the pipe snapping), then those the blocks bring through `portHooks.ext` (plumbing 1) |
 | `drawInstPorts` | 141 | э | (view2d 1) |
 
@@ -67,7 +67,7 @@ Engineering reference data: cables, breakers, laying methods, device kinds, grou
 | `wireEnd` | 279 | — | The plan point where a wire / duct ends at the element `o`: a device — its point; any other element — the point of its hook `XT.<type>.wire… |
 | `relinkWires` | 287 | э | Puts the ends of the wires and ducts back at the elements they are joined to (devices and the elements with the hook `wirePort`) (commands 1, drafting 1, shell 1) |
 | `rgbHex` | 295 | э | (view3d 2, finishes 1, geometry 1, plumbing 1) |
-| `LP` | 304 | э | (plumbing 12, hvac 7, building 4, furniture 3, heating 1) |
+| `LP` | 304 | э | (plumbing 13, hvac 7, building 4, furniture 3, heating 1) |
 | `xfLocal` | 309 | э | (furniture 2, hvac 2, building 1, heating 1, plumbing 1) |
 | `docDefaults.elec` | 315 | — | → defaultElec |
 | `docDefaults.vent` | 316 | — | → defaultVent |

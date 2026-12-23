@@ -74,6 +74,31 @@ function offsetPts(pts, d) {
   return out;
 }
 
+/**
+ * The bodies of a duct a sketched route goes round (XT.duct.routeBodies): a box per run — the section with the insulation, from the lower to the upper end;
+ * a vertical run is a square of its width.
+ */
+function ductRouteBodies(e) {
+  const q = ductPath3(e),
+    ins = +e.ins || 0,
+    hw = (+(e.shape === 'rect' ? e.w : e.d) || 0) / 2 + ins,
+    hh = (+(e.shape === 'rect' ? e.hh : e.d) || 0) / 2 + ins;
+  if (!(hw > 0)) return [];
+  return q.slice(1).map((b, i) => {
+    const a = q[i],
+      L = Math.hypot(b[0] - a[0], b[1] - a[1]),
+      up = L < 1,
+      u = up ? [1, 0] : [(b[0] - a[0]) / L, (b[1] - a[1]) / L],
+      t = up ? hw : 0;
+    const at = (o, k, s) => [o[0] + u[0] * k - u[1] * s, o[1] + u[1] * k + u[0] * s];
+    return {
+      poly: [at(a, -t, -hw), at(b, t, -hw), at(b, t, hw), at(a, -t, hw)],
+      z0: Math.min(a[2], b[2]) - (up ? 0 : hh),
+      z1: Math.max(a[2], b[2]) + (up ? 0 : hh)
+    };
+  });
+}
+
 XT.duct = {
   layer: 'Вентиляция',
   net: 'vt',
@@ -114,6 +139,7 @@ XT.duct = {
   // a rigid duct joins the taps (flexible or rigid) that stand on its axis: when it moves they go with it
   portsOf: ductPorts,
   followPorts: ductFollow,
+  routeBodies: ductRouteBodies,
   draw: (e, color, o) => drawDuct(e, color, color === 'ghost' ? o : { ...o, trans: ductTransitions(e) }),
   /** The highest axis a duct may lie at: under the slab over its run, less its half-height and the insulation. */
   zMax: e => slabUnder(e.pts) - (e.shape === 'rect' ? +e.hh || 0 : +e.d || 0) / 2 - (+e.ins || 0),

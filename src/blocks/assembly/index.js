@@ -32,6 +32,8 @@ export { asmEdNums, asmEditor } from './asm-ed.js';
 export { asmLibAxes, asmLibBuild, asmLibKit, asmLibLabel, asmLibReady, asmRecOf } from './asm-lib.js';
 export { asmAim, asmBranch, asmChain, asmCutLens, asmLine, asmSetLen, asmSwap } from './asm-ops.js';
 export { asmJoint, asmJointOf, asmJoints, asmSys, asmSystem, asmSystems } from './asm-ports.js';
+export { routePart, routeSeries } from './asm-route-parts.js';
+export { routeSolve, routeSteps } from './asm-route.js';
 export {
   asmAdd,
   asmBodies,

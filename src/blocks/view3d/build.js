@@ -171,7 +171,8 @@ function renderCats3() {
  * The first visible hit of the ray through the pointer: what a clipping plane (section «Подрезать 3D», section plane of the camera) or the cutaway
  * cuts off is skipped (see cutAbove).
  * @param {{clientX:number,clientY:number}} e pointer event
- * @param {boolean} [anyMesh] the first visible mesh of any object (a point for a command); otherwise the first pickable element
+ * @param {boolean|((h:object)=>boolean)} [anyMesh] the first visible mesh of any object (a point for a command), a function — the first mesh hit it
+ *   takes; otherwise the first pickable element
  * @returns {null|{e:object|null,point:object,grp:*}}
  */
 export function hit3(e, anyMesh) {
@@ -186,7 +187,10 @@ export function hit3(e, anyMesh) {
   const hits = rc
     .intersectObjects(V3.root.children, true)
     .filter(h => !h.object.userData.edge && h.object.visible && (!anyMesh || h.object.isMesh) && !cutAbove(h));
-  if (anyMesh) return hits.length ? { e: null, point: hits[0].point, grp: undefined } : null;
+  if (anyMesh) {
+    const h = typeof anyMesh === 'function' ? hits.find(anyMesh) : hits[0];
+    return h ? { e: null, point: h.point, grp: undefined } : null;
+  }
   for (const h of hits) {
     let o = h.object;
     while (o && o.userData.id === undefined) o = o.parent;

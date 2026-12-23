@@ -20,6 +20,8 @@
   "files": [
     "src/blocks/plumbing/appliances.js",
     "src/blocks/plumbing/asm-sewer-mep.js",
+    "src/blocks/plumbing/fix-route-bodies.js",
+    "src/blocks/plumbing/asm-sewer-route.js",
     "src/blocks/plumbing/asm-sewer-sim.js",
     "src/blocks/plumbing/asm-sewer.js",
     "src/blocks/plumbing/asm-water-mep.js",

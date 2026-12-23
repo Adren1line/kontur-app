@@ -174,7 +174,7 @@ Library of manufacturer models (OBJ from SketchUp, baked by tools/models.js into
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `libModelInfo` | 44 | э | The database record of a model (no geometry) or null (plumbing 8, shell 3, assembly 1, furniture 1, heating 1) |
-| `libModelsOf` | 48 | э | Records of a section and type (e.g. 'plumbing', 'inst'), optionally of one brand (plumbing 13, furniture 2, building 1, electrical 1, heating 1, hvac 1, network 1) |
+| `libModelsOf` | 48 | э | Records of a section and type (e.g. 'plumbing', 'inst'), optionally of one brand (plumbing 14, furniture 2, building 1, electrical 1, heating 1, hvac 1, network 1) |
 | `libModelDef` | 52 | э | The default record of a section and type (the one with def, e.g. the kitchen sink 'ksink' or the kitchen mixer 'kmix'), or null (furniture 2, hvac 2, plumbing 1) |
 | `libModelDefault` | 56 | — | The default model of a brand within the section and type (the record with def), or null |
 | `kmbDecode` | 60 | — | Decodes an uncompressed KMB1 buffer: { id, bbox, ports, tris, profile?, parts: { id: [{ v: Float32Array, i: Uint16Array, col, op, tag }] } } |

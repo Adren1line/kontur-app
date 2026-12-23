@@ -9,6 +9,7 @@
 import { documentState } from '../../core/document.js';
 import { V3, flowFxSim, flowFxSimRate, req3 } from '../view3d/index.js';
 import { MEPM, mepmSys } from './mepm-core.js';
+import { MEPV } from './mepm-view.js';
 import { mepsimNet, mepsimScn, simNum, simSolve } from './mepsim-core.js';
 
 /**
@@ -77,6 +78,7 @@ export function mepsimRun(o) {
   MEPSIM.res = res;
   MEPSIM.ver = documentState.docVer;
   MEPSIM.on = true;
+  MEPV.flow = true;
   flowFxSim(mepsimPicture(res));
   flowFxSimRate(MEPSIM.paused ? 0 : MEPSIM.rate);
   req3();
@@ -86,6 +88,7 @@ export function mepsimRun(o) {
 export function mepsimStop() {
   if (!MEPSIM.on && !MEPSIM.res) return;
   MEPSIM.on = false;
+  MEPV.flow = false;
   MEPSIM.res = null;
   MEPSIM.from = null;
   flowFxSim(null);

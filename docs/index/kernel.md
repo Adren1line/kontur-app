@@ -8,7 +8,7 @@ bus — the event bus of the kernel: blocks announce what happened (emit) and ot
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `bus` | 15 | э | Event bus of the kernel (mep 2, plumbing 2, assembly 1, building 1, catalog 1, electrical 1, furniture 1, model 1, routing 1) |
+| `bus` | 15 | э | Event bus of the kernel (mep 3, plumbing 2, assembly 1, building 1, catalog 1, electrical 1, furniture 1, model 1, routing 1) |
 
 ### src/core/env.js (45 строк)
 
@@ -19,7 +19,7 @@ Environment: DOM handles of the main canvas and command input, colour constants,
 | `APP_VER` | 7 | э | Version of the program (shown in «Справка → О программе» and on the logo) (io 1, shell 1) |
 | `INPUT` | 9 | э | Input scale: pick and snap radii in px are multiplied by k (touch screens — larger) (view2d 2, model 1, shell 1) |
 | `TAU` | 10 | э | (plumbing 9, drafting 8, electrical 8, building 6, furniture 4, geometry 4, hvac 4, catalog 2, io 2, routing 2, view2d 2, views 2, assembly 1, finishes 1, network 1, shell 1, view3d 1) |
-| `D2R` | 11 | э | (building 8, drafting 8, plumbing 5, shell 5, furniture 3, commands 2, electrical 2, hvac 2, io 2, view2d 2, view3d 2, views 2, assembly 1, routing 1, uikit 1) |
+| `D2R` | 11 | э | (building 8, drafting 8, plumbing 5, shell 5, assembly 3, furniture 3, commands 2, electrical 2, hvac 2, io 2, view2d 2, view3d 2, views 2, routing 1, uikit 1) |
 | `$` | 12 | э | (shell 29, view3d 7, plumbing 5, building 4, furniture 4, drafting 3, uikit 3, views 3, finishes 2, io 2, spec 2, electrical 1, hvac 1, mep 1) |
 | `cv` | 13 | э | (shell 5, io 1, view2d 1, views 1) |
 | `cin` | 14 | э | (shell 12, building 2, plumbing 2, commands 1, drafting 1, electrical 1, hvac 1, io 1, uikit 1, view2d 1, view3d 1) |

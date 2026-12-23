@@ -34,7 +34,7 @@
 |---|---|---|
 | `S.wtypes` | samples 12, shell 10, agent 5, commands 5, io 2, view3d 2, network 1 | — |
 | `S.curWt` | shell 11, commands 6, view3d 1 | — |
-| `S.ceil` | hvac 28, electrical 21, finishes 20, furniture 20, commands 11, views 10, plumbing 6, agent 5, network 5, view3d 3, routing 2, shell 2, heating 1, io 1, view2d 1 | — |
+| `S.ceil` | hvac 28, electrical 21, finishes 20, furniture 20, commands 11, views 10, plumbing 6, agent 5, network 5, view3d 3, routing 2, shell 2, heating 1, io 1, mep 1, view2d 1 | — |
 | `S.x.screed` | electrical 8, shell 2, io 1, plumbing 1 | — |
 | `S.x.wniche` | — | — |
 | `S.x.wbtn` | commands 2, shell 2 | — |
@@ -43,7 +43,7 @@
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `wall` | shell 19, electrical 14, plumbing 14, finishes 10, furniture 10, views 9, hvac 5, view2d 5, view3d 5, network 4, commands 3, drafting 3, agent 2, io 2, heating 1 |
+| `wall` | shell 19, plumbing 15, electrical 14, finishes 10, furniture 10, views 9, hvac 5, view2d 5, view3d 5, network 4, commands 3, drafting 3, agent 2, io 2, heating 1, mep 1 |
 | `door` | drafting 9, shell 8, finishes 7, commands 6, io 5, view3d 3, hvac 2, view2d 2, agent 1, furniture 1, heating 1, model 1, network 1, views 1 |
 | `window` | drafting 9, commands 6, shell 6, heating 4, hvac 4, io 3, view2d 3, views 3, agent 2, view3d 2, finishes 1, model 1, network 1 |
 | `opening` | hvac 3, io 2, views 2, agent 1, finishes 1, network 1 |
@@ -56,7 +56,7 @@
 | `rail` | io 1, model 1, views 1 |
 | `roof` | hvac 1, view3d 1 |
 | `col` | electrical 3, views 3, shell 2, hvac 1, io 1, plumbing 1 |
-| `beam` | electrical 4, hvac 3, views 2, io 1, shell 1 |
+| `beam` | electrical 4, hvac 3, views 2, io 1, plumbing 1, shell 1 |
 | `solid` | shell 1 |
 | `gbody` | shell 4, views 4, io 1, plumbing 1 |
 | `rhatch` | hvac 1, shell 1, views 1 |
@@ -151,11 +151,11 @@
 | `floorsState` | `src/blocks/building/slabs/floors.js` | shell (1) |
 | `floorZoneAt` | `src/blocks/building/slabs/floors.js` | heating (1), plumbing (1) |
 | `fpSetMat` | `src/blocks/building/slabs/floors.js` | shell (1) |
-| `roomAt` | `src/blocks/building/slabs/floors.js` | electrical (2), drafting (1), furniture (1), heating (1), hvac (1), mep (1), network (1) |
+| `roomAt` | `src/blocks/building/slabs/floors.js` | electrical (2), mep (2), drafting (1), furniture (1), heating (1), hvac (1), network (1) |
 | `roomFloorPolyAt` | `src/blocks/building/slabs/floors.js` | agent (1), furniture (1) |
 | `roomPolyAt` | `src/blocks/building/slabs/floors.js` | commands (2), plumbing (1), shell (1), views (1) |
 | `scrMinAll` | `src/blocks/building/slabs/floors.js` | electrical (2), plumbing (1) |
-| `wallsFootprint` | `src/blocks/building/slabs/floors.js` | commands (1), network (1) |
+| `wallsFootprint` | `src/blocks/building/slabs/floors.js` | commands (1), network (1), plumbing (1) |
 | `zoneSurf` | `src/blocks/building/slabs/floors.js` | finishes (1) |
 | `lvEntsOf` | `src/blocks/building/slabs/level-links.js` | hvac (1), mep (1) |
 | `lvErase` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
@@ -182,7 +182,7 @@
 | `levelsState` | `src/blocks/building/slabs/levels.js` | samples (3), io (1) |
 | `LV` | `src/blocks/building/slabs/levels.js` | views (6), io (3), samples (3), electrical (2), hvac (2), mep (2), shell (1) |
 | `lvById` | `src/blocks/building/slabs/levels.js` | — |
-| `lvCur` | `src/blocks/building/slabs/levels.js` | plumbing (7), hvac (6), samples (4), electrical (3), mep (3), commands (2), io (2), shell (2), views (2), heating (1), view3d (1) |
+| `lvCur` | `src/blocks/building/slabs/levels.js` | plumbing (8), hvac (6), mep (4), samples (4), electrical (3), commands (2), io (2), shell (2), views (2), heating (1), view3d (1) |
 | `lvEntById` | `src/blocks/building/slabs/levels.js` | view3d (1) |
 | `lvMark` | `src/blocks/building/slabs/levels.js` | plumbing (1) |
 | `lvShow3D` | `src/blocks/building/slabs/levels.js` | mep (1) |
@@ -307,7 +307,7 @@
 | `defFin` | `src/blocks/building/walls/wall-types.js` | io (2), commands (1), shell (1) |
 | `FIN` | `src/blocks/building/walls/wall-types.js` | finishes (2), shell (1) |
 | `findOrMakeType` | `src/blocks/building/walls/wall-types.js` | io (2), shell (2) |
-| `isFramedType` | `src/blocks/building/walls/wall-types.js` | views (2), electrical (1), plumbing (1) |
+| `isFramedType` | `src/blocks/building/walls/wall-types.js` | plumbing (2), views (2), electrical (1) |
 | `isKnauf` | `src/blocks/building/walls/wall-types.js` | electrical (5), plumbing (2), commands (1), finishes (1), furniture (1), network (1), view2d (1) |
 | `isMasonryCls` | `src/blocks/building/walls/wall-types.js` | shell (1) |
 | `isRC` | `src/blocks/building/walls/wall-types.js` | electrical (2), plumbing (2), view3d (1) |
@@ -321,10 +321,10 @@
 | `setBuildup` | `src/blocks/building/walls/wall-types.js` | shell (1) |
 | `SHEETS` | `src/blocks/building/walls/wall-types.js` | shell (2), view2d (1), view3d (1), views (1) |
 | `tcache` | `src/blocks/building/walls/wall-types.js` | shell (1) |
-| `typeOf` | `src/blocks/building/walls/wall-types.js` | electrical (3), plumbing (3), views (3), hvac (2), agent (1), finishes (1), heating (1), io (1), network (1), shell (1), view2d (1), view3d (1) |
+| `typeOf` | `src/blocks/building/walls/wall-types.js` | plumbing (4), electrical (3), views (3), hvac (2), agent (1), finishes (1), heating (1), io (1), network (1), shell (1), view2d (1), view3d (1) |
 | `WALL_PRESETS` | `src/blocks/building/walls/wall-types.js` | shell (2), commands (1) |
 | `wallBaseOf` | `src/blocks/building/walls/wall-types.js` | shell (1) |
-| `byId` | `src/blocks/building/walls/walls.js` | electrical (17), plumbing (8), shell (8), views (6), furniture (5), hvac (5), view3d (5), finishes (4), mep (3), drafting (2), commands (1), heating (1), routing (1) |
+| `byId` | `src/blocks/building/walls/walls.js` | electrical (17), plumbing (8), shell (8), mep (7), views (6), furniture (5), hvac (5), view3d (5), finishes (4), drafting (2), commands (1), heating (1), routing (1) |
 | `clipX` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `clipY` | `src/blocks/building/walls/walls.js` | views (1) |
 | `coreRangeT` | `src/blocks/building/walls/walls.js` | — |
@@ -332,7 +332,7 @@
 | `drawStudsPlan` | `src/blocks/building/walls/walls.js` | view2d (1) |
 | `flipSelWalls` | `src/blocks/building/walls/walls.js` | shell (3) |
 | `gklFrame3D` | `src/blocks/building/walls/walls.js` | shell (2), views (1) |
-| `gklWall` | `src/blocks/building/walls/walls.js` | plumbing (2), shell (2), views (2) |
+| `gklWall` | `src/blocks/building/walls/walls.js` | plumbing (3), shell (2), views (2) |
 | `hosted` | `src/blocks/building/walls/walls.js` | shell (2), heating (1), hvac (1), io (1) |
 | `joinsAll` | `src/blocks/building/walls/walls.js` | finishes (2), view2d (1), views (1) |
 | `lineX` | `src/blocks/building/walls/walls.js` | commands (1), drafting (1), heating (1) |
@@ -346,7 +346,7 @@
 | `RFLIM` | `src/blocks/building/walls/walls.js` | shell (1) |
 | `syncWalls` | `src/blocks/building/walls/walls.js` | shell (5) |
 | `wallFrame` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
-| `wallInfo` | `src/blocks/building/walls/walls.js` | plumbing (13), finishes (12), electrical (5), furniture (4), samples (3), commands (2), hvac (2), view3d (2), agent (1), heating (1), io (1), network (1), shell (1), view2d (1), views (1) |
+| `wallInfo` | `src/blocks/building/walls/walls.js` | plumbing (14), finishes (12), electrical (5), furniture (4), samples (3), commands (2), hvac (2), view3d (2), agent (1), heating (1), io (1), network (1), shell (1), view2d (1), views (1) |
 | `wallNiches` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `wallPieces` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `WLOC` | `src/blocks/building/walls/walls.js` | shell (2), commands (1) |
@@ -393,7 +393,7 @@
 
 ## События
 
-Излучает: нет.
+Излучает: `level:copy`, `level:del`.
 
 Слушает: нет.
 
@@ -428,7 +428,7 @@
 | `src/blocks/building/slabs/floor-parts.js` | 532 | Parts of a floor zone (floorz.parts, «Конструктор пола»): the dividing lines and closed outlines drawn inside a zone (polylines with arc segments, the same dat… |
 | `src/blocks/building/slabs/floors.js` | 1688 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
 | `src/blocks/building/slabs/level-links.js` | 399 | Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or… |
-| `src/blocks/building/slabs/levels.js` | 603 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
+| `src/blocks/building/slabs/levels.js` | 606 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
 | `src/blocks/building/slabs/plan-cutters.js` | 371 | Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите |
 | `src/blocks/building/slabs/railings.js` | 337 | Railings as standalone elements (galleries, openings) and slab holes |
 | `src/blocks/building/slabs/roof.js` | 378 | Roof — a visual element (no layers, no structure): over an outline (by points or the outline of the level's walls) |
@@ -467,7 +467,7 @@
 | `src/blocks/building/walls/walls.js` | 2260 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 65 модулей, 34858 строк.
+Итого: 65 модулей, 34861 строк.
 <!-- auto:end -->
 
 ## Инварианты

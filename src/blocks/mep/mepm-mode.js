@@ -23,7 +23,8 @@ import { entPorts } from '../routing/index.js';
 import { log } from '../uikit/index.js';
 import { V3, applyClip, applySel3D, req3, sceneState, setNV, setView, sync3D, tqWatch } from '../view3d/index.js';
 import { MEPM, mepmAsm, mepmSys } from './mepm-core.js';
-import { MEPC, MEPED, mepmCmd, mepmPlanePick, mepmRefresh } from './mepm-ed.js';
+import { MEPC, MEPED, mepmCmd, mepmPlanePick, mepmRefresh, mepmSkStop } from './mepm-ed.js';
+import { MEP_SKETCH, MSK, skCanvas, skDragOn, skReset, skSelect, skTap } from './mepm-sketch-ed.js';
 import { MEPACT, mepmPalToggle, mepmUIOff, mepmUIOn } from './mepm-ui.js';
 import { MEPV, mepmDraw, mepmOverlayOff, mepmOverlayOn, mepmXPortAt } from './mepm-view.js';
 
@@ -84,6 +85,8 @@ function roomBox() {
   const m = 450;
   return { x0: Math.min(...xs) - m, y0: Math.min(...ys) - m, x1: Math.max(...xs) + m, y1: Math.max(...ys) + m };
 }
+/** The dragging of the vertices of a sketch is wired to the 3D window once (skDragOn). */
+let skDragged = false;
 /** Sets what is shown: 'sys' | 'fix' | 'all' | 'str'. */
 export function mepmShow(v) {
   MEPM.show = v;
@@ -146,6 +149,11 @@ export function mepmEnter(o = {}) {
   selSet([]);
   document.documentElement.dataset.mep = MEPM.ro ? 'ro' : '1';
   if (!NV.on) setNV(true);
+  skReset();
+  if (!skDragged && skCanvas()) {
+    skDragged = true;
+    skDragOn(skCanvas());
+  }
   mepmUIOn();
   mepmOverlayOn();
   mepmRefresh();
@@ -291,6 +299,7 @@ export function mepmSystem(id) {
   MEPM.port = null;
   MEPM.offer = null;
   Object.assign(MEPM.ed, { sel: [], tool: null, lock: null, hov: null, cur: null, ghost: null, tab: 0 });
+  skReset();
   mepmUIOn();
   mepmRefresh();
   applySel3D();
@@ -345,6 +354,11 @@ uiHooks.v3Tap = ev => {
   const st = MEPM.ed;
   // the working plane being picked takes the click (a wall, two points on the floor)
   if (!MEPM.ro && mepmPlanePick(ev)) return true;
+  // a vertex or a segment of the sketch (a part of the assembly under the cursor goes before a segment)
+  if (!st.tool && !MEPM.ro && !MEPED.portAt(ev) && skTap(ev, !!MEPED.V.pick(ev))) {
+    if (st.sel.length) MEPED.select([]);
+    return true;
+  }
   if (!st.tool) {
     // a click on a free port makes it the active one; on a port of a fixture — a hint how to start from it
     const q = MEPED.portAt(ev);
@@ -380,7 +394,10 @@ uiHooks.v3Hover = ev => {
 };
 uiHooks.v3Dbl = ev => {
   if (!MEPM.on) return false;
-  if (MEPM.ed.tool) return true;
+  if (MEPM.ed.tool) {
+    if (MEPM.ed.tool.k === 'sketch') MEP_SKETCH.dbl(MEPM.ed.tool);
+    return true;
+  }
   const id = MEPED.V.pick(ev);
   const e = mepmAsm();
   if (id && e) MEPED.select(MEPED.V.group(e, id));
@@ -401,6 +418,8 @@ function mepmKey(ev) {
   };
   if (ev.key === 'Escape') {
     eat();
+    if (mepmSkStop()) return;
+    if (!MEPM.ed.tool && !MEPM.ed.sel.length && MSK.sel) return skSelect(null);
     if (!MEPED.esc()) mepmExit();
     return;
   }
@@ -437,6 +456,11 @@ function mepmKey(ev) {
   if (/^[dDвВ]$/.test(ev.key) && !ev.altKey) {
     eat();
     mepmCmd('align');
+    return;
+  }
+  if (!st.tool && !st.sel.length && MSK.sel && /^(Delete|Backspace)$/.test(ev.key)) {
+    eat();
+    mepmCmd('skdel');
     return;
   }
   if (!st.tool && !st.sel.length) return;

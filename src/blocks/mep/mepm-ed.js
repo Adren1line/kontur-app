@@ -57,6 +57,8 @@ import {
   mepmTurn
 } from './mepm-core.js';
 import { mepmLevelLinks, mepmLevelSync } from './mepm-levels.js';
+import { skBuildAsync } from './mepm-sketch-build.js';
+import { MEP_SKETCH, MSK, MSKV, MSK_HINT, skCmd } from './mepm-sketch-ed.js';
 import {
   MEPV,
   mepmAxisT,
@@ -70,9 +72,11 @@ import {
   mepmW,
   mepmXPortAt
 } from './mepm-view.js';
+import { mepmNarrowAt, mepmSkEnd, mepmWiden } from './mepm-widen.js';
+import { mepsimLookAt } from './mepsim-view.js';
 
 /** What the panels of the mode give to the editor (mepm-ui.js fills it): side(), toolbar(), hint(text), dyn(ch, label). */
-export const MEPUI = { side() {}, toolbar() {}, hint() {}, dyn() {} };
+export const MEPUI = { side() {}, toolbar() {}, hint() {}, dyn() {}, progress() {} };
 /** The remarks of the assembly being edited (asmChecks), refreshed after every change. */
 export const MEPC = { list: [], ver: -1 };
 
@@ -103,6 +107,7 @@ const MEP_HINT = {
     'Выставить: теперь второй порт — свободный порт сборки или выпуск прибора / стояка. Подсвечены детали, которые программа может менять: длины труб, повороты фитингов, уклон; закреплённые не трогаются. Esc — другой первый порт.',
   align3:
     'Выставить: призрак — результат. Enter или «Применить» — применить одним шагом, Esc или «Отмена» — отказаться.',
+  sketch: MSK_HINT,
   wpset:
     'Вертикальная рабочая плоскость: «Труба» и вставка детали ведутся в ней (привязка к сетке и ортогональ — вдоль плоскости и вверх), «По нормали» — вид поперёк неё. П — следующая плоскость.'
 };
@@ -782,6 +787,7 @@ export function mepmAlignApply() {
     a.parts = mepmClone(plan.cfg.parts);
     a.links = mepmClone(plan.cfg.links);
     a.ext = mepmClone(plan.cfg.ext);
+    for (const id of plan.changed) mepmByHand(a, id);
     return [];
   }, true);
   e = mepmAsm();
@@ -1226,10 +1232,88 @@ const MEP_VIEW = {
     return true;
   },
   dynOpen: ch => MEPUI.dyn(ch),
-  tools: { ins: MEP_INS, line: MEP_LINE, clamp: MEP_CLAMP, wallpt: MEP_WALLPT, riser: MEP_RISER, align: MEP_ALIGN }
+  tools: {
+    ins: MEP_INS,
+    line: MEP_LINE,
+    clamp: MEP_CLAMP,
+    wallpt: MEP_WALLPT,
+    riser: MEP_RISER,
+    align: MEP_ALIGN,
+    sketch: MEP_SKETCH
+  }
 };
 /** The common editor of an assembly over the main 3D scene. */
 export const MEPED = asmEditor(MEPM.ed, MEP_VIEW);
+/** The assembling by the sketch that goes on: on — its promise, o — { stop }. */
+const SKJOB = { on: null, o: null };
+/** Stops the assembling by the sketch that goes on (Esc): the document stays as it was. Returns true when there was one. */
+export function mepmSkStop() {
+  if (!SKJOB.on) return false;
+  SKJOB.o.stop = true;
+  return true;
+}
+Object.assign(MSKV, {
+  refresh: () => mepmRefresh(),
+  hint: t => MEPUI.hint(t),
+  side: () => MEPUI.side(),
+  look: p => mepsimLookAt(p, 2200),
+  build: depth => {
+    if (MEPM.ed.tool) MEPED.tool(null);
+    if (SKJOB.on) return SKJOB.on;
+    MSK.focus = null;
+    SKJOB.o = { stop: false, ...(depth != null ? { depth } : {}) };
+    MEPUI.progress({ ok: 0, all: 0 });
+    SKJOB.on = skBuildAsync(MEPM.sysId, s => MEPUI.progress(s), SKJOB.o)
+      .then(r => {
+        if (r.err) log(r.err, !r.stop);
+        return r;
+      })
+      .finally(() => {
+        SKJOB.on = null;
+        MEPUI.progress(null);
+        if (!MEPM.on) return;
+        MEPM.ed.sel = [];
+        mepmRefresh();
+      });
+    return SKJOB.on;
+  }
+});
+/** Marks the part id of the assembly a as changed by hand (`man`): «Собрать» of the sketch does not touch it (only the parts a sketch has made — `sk`). */
+function mepmByHand(a, id, sk) {
+  const p = asmPart(a, id);
+  if (!p) return;
+  if (sk) p.sk = sk;
+  if (p.sk) p.man = 1;
+}
+
+/**
+ * «Заменить на Ø50» at the branch of an outlet that runs full: key — the part of the network of the simulation («<assembly>:<part>»). A branch made by a sketch is assembled by it again, one put
+ * together by hand is laid again by the same way (mepm-widen.js); one undo step. Resolves to true when it is done.
+ */
+export async function mepmWideAt(key) {
+  const Y = mepmSys(),
+    e = mepmAsm(),
+    id = String(key).slice(String(key).indexOf(':') + 1);
+  const b = e && String(key).startsWith(e.id + ':') ? mepmNarrowAt(Y, e, id) : null;
+  if (!b || MEPM.ro) return false;
+  const n = mepmSkEnd(Y, e, b);
+  if (n && n.keep) {
+    await skCmd('skkeep', n.id);
+    return true;
+  }
+  if (n) {
+    // the sketch gives this diameter itself: it is only assembled again
+    await MSKV.build();
+    return true;
+  }
+  let res = null;
+  mepmOp(a => {
+    res = mepmWiden(Y, a, b);
+    return res.msgs;
+  });
+  if (res && !res.ok) log(res.msgs.join(' '), true);
+  return !!(res && res.ok);
+}
 
 /** Arms the insert of a part of the palette: item { kind, prm, n, fit }. */
 export function mepmArm(item) {
@@ -1267,7 +1351,12 @@ export function mepmPartTurn(id, deg) {
     e = mepmAsm();
   const pt = e ? asmPart(e, id) : null;
   if (!pt) return;
-  mepmOp(a => (pt.prm.host && Y.clampTurn ? (Y.clampTurn(a, id, deg), []) : mepmTurn(Y, a, id, deg)));
+  mepmOp(a => {
+    if (pt.prm.host && Y.clampTurn) return (Y.clampTurn(a, id, deg), []);
+    const m = mepmTurn(Y, a, id, deg);
+    mepmByHand(a, id);
+    return m;
+  });
 }
 /**
  * Replaces the part id by the part repl of its family ({ kind, prm }); a part of another DN brings the reducers of the series with it. The chain is
@@ -1277,7 +1366,9 @@ export function mepmPartSwap(id, repl) {
   const Y = mepmSys();
   let res = null;
   mepmOp(a => {
+    const sk = (asmPart(a, id) || {}).sk;
     res = asmSwap(Y, a, id, { kind: repl.kind, prm: { ...repl.prm } }, { keep: true });
+    if (res.ok && res.part) mepmByHand(a, res.part.id, sk);
     return res.msgs;
   });
   if (res && !res.ok) log((res.msgs || []).join(' ') || 'Замена не выполнена', true);
@@ -1309,6 +1400,7 @@ export function mepmPartLen(id, len) {
   );
   mepmOp(a => {
     res = asmSetLen(Y, a, id, len, { anchor: K.keep });
+    if (res.ok) mepmByHand(a, id);
     return res.msgs;
   });
   if (res && !res.ok) log((res.msgs || []).join(' ') || 'Длина не изменена', true);
@@ -1345,7 +1437,11 @@ export function mepmPartSlope(id, v, unit) {
   const Y = mepmSys();
   const i = unit === 'pc' ? v / 100 : v / 1000;
   if (!isFinite(i) || Math.abs(i) > 0.5) return log('Уклон: число в мм/м или в процентах', true);
-  mepmOp(a => mepmSetSlope(Y, a, id, i));
+  mepmOp(a => {
+    const m = mepmSetSlope(Y, a, id, i);
+    mepmByHand(a, id);
+    return m;
+  });
 }
 /** A command of the bar or of a panel by its name. */
 export function mepmCmd(name, arg) {
@@ -1355,11 +1451,14 @@ export function mepmCmd(name, arg) {
   if (name === 'undo') return undo();
   if (name === 'redo') return redo();
   if (MEPM.ro) return;
+  if (/^sk[a-z]+$/.test(name) && name !== 'sketch') return skCmd(name, arg);
   switch (name) {
     case 'sel':
       return MEPED.tool(null);
     case 'line':
       return mepmLineTool(arg);
+    case 'sketch':
+      return MEPED.tool({ k: 'sketch', pts: [], lock: null, cur: null });
     case 'move':
     case 'copy':
       return MEPED.tool({ k: name, ph: st.sel.length ? 'base' : 'sel', base: null });

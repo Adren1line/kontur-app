@@ -2247,6 +2247,18 @@ XT.kitchen = {
       { p: r.b, k: 'end' }
     ]),
   sample: e => e.runs.flatMap(r => [r.a, r.b]),
+  /** For a pipe laid by a sketch: the base units of every run over their legs. */
+  routeBodies: e => {
+    const c = e.cfg,
+      z = +e.z || 0;
+    return kitRuns(e).map(R => ({
+      poly: [R.a, R.b, add(R.b, mul(R.n, c.depth)), add(R.a, mul(R.n, c.depth))].map(p => [p.x, p.y]),
+      z0: z + (+c.legs || 0),
+      z1: z + (+c.legs || 0) + c.baseH,
+      n: 'Кухня',
+      soft: true
+    }));
+  },
   map: (n, e, f) => {
     n.runs = e.runs.map(r => {
       const a = f(r.a),

@@ -11,6 +11,7 @@
  * the bottom with the field of the typed number and «?» for the whole help. On a phone the mode is view only: the palette, the commands and the fields
  * are not built.
  */
+import { plural } from '../../core/geom.js';
 import { asmPart, asmSummary, asmSys, asmSystems, asmVariantInfo } from '../assembly/index.js';
 import { esc, escNum } from '../uikit/index.js';
 import { V3 } from '../view3d/index.js';
@@ -28,8 +29,10 @@ import {
   mepmPartSwap,
   mepmPartTurn,
   mepmRiserGrip,
-  mepmRiserNudge
+  mepmRiserNudge,
+  mepmSkStop
 } from './mepm-ed.js';
+import { skInfo } from './mepm-sketch-ed.js';
 import { MEPV, mepmDraw, mepmPartScreen, mepmScreenPts } from './mepm-view.js';
 
 /** What the mode asks of its owner (mepm-mode.js fills it): exit(), show(v), scope(v), variant(v), fromAuto(). */
@@ -62,6 +65,16 @@ const MEP_SCOPE = [
  */
 const MEP_TOOLS = [
   ['sel', 'Выбор', 'Выбор деталей и активного порта'],
+  [
+    'sketch',
+    'Эскиз',
+    'Эскиз трассы: щелчками в 3D провести тонкую линию от прибора к стояку, на глаз; затем «Собрать» — программа сама поставит трубы и фитинги серии'
+  ],
+  [
+    'skbuild',
+    'Собрать',
+    'Собрать по эскизу: программа выправит путь, даст уклон и поставит трубы, отводы и тройники серии; концы у приборов и стояка не сдвигаются'
+  ],
   ['line', 'Труба', 'Труба линией: от порта или точки до точки, программа нарежет трубы серии'],
   ['conn', 'Соединить', 'Соединить порт одной детали с портом другой'],
   ['move', 'Перенести', 'Перенести выбранные детали'],
@@ -85,6 +98,9 @@ const MEP_TOOLS = [
 const MEP_ICO = {
   sel: '<path d="M5 3l11 6.5-5 1.3L8.6 16z"/>',
   line: '<path d="M3 13L13 3M7 17L17 7"/>',
+  sketch:
+    '<path d="M3.5 16L7 9l5 2.5L16.5 4" stroke-dasharray="2.5 2"/><circle cx="3.5" cy="16" r="1.6"/><circle cx="16.5" cy="4" r="1.6"/>',
+  skbuild: '<path d="M3 15h5a3 3 0 003-3V8a3 3 0 013-3h3"/><path d="M3 12v6M17 2v6M12.5 14.5l2 2 3.5-4"/>',
   conn: '<circle cx="4.5" cy="10" r="2.5"/><circle cx="15.5" cy="10" r="2.5"/><path d="M7 10h6"/>',
   disc: '<circle cx="4" cy="10" r="2.5"/><circle cx="16" cy="10" r="2.5"/><path d="M6.5 10h2M11.5 10h2"/>',
   move: '<path d="M10 2v16M2 10h16M7.5 4.5L10 2l2.5 2.5M7.5 15.5L10 18l2.5-2.5M4.5 7.5L2 10l2.5 2.5M15.5 7.5L18 10l-2.5 2.5"/>',
@@ -314,6 +330,10 @@ function partHTML(Y, e, I) {
     if (R.i < -0.0005 && !R.vert)
       h.push(`<div class="mepm-note bad">Контруклон: участок поднимается по ходу стока</div>`);
   }
+  if (I.hand && !ro)
+    h.push(
+      `<div class="mepm-note">Изменена вручную: сборка по эскизу её не трогает.</div><div class="mepm-btns"><button data-c="skauto" title="При следующей сборке по эскизу деталь снова подберёт программа">Вернуть автоматической</button></div>`
+    );
   if (I.ports.length) {
     h.push(`<div class="mepm-sub">Порты</div>`);
     for (const q of I.ports) {
@@ -581,6 +601,92 @@ function mepmAlignHTML(Y, e, T) {
   }
   return mepmHtml(h.join(''));
 }
+/** The card of the sketch: what is drawn, the actions with the vertex or the segment selected, «Собрать» and its results — the reasons and the shifts, each with «Показать». */
+function mepmSkHTML(K) {
+  const h = [
+    `<div class="mepm-h">Эскиз трассы</div>`,
+    mepmRow('Нарисовано', `отрезков ${K.edges}, привязанных концов ${K.ends}`)
+  ];
+  if (K.sel) {
+    h.push(
+      `<div class="mepm-sub">${K.sel.node ? 'Вершина' : 'Отрезок'}${K.sel.at ? ' · ' + esc(K.sel.at) : ''}</div><div class="mepm-btns">` +
+        (K.sel.node
+          ? ''
+          : `<button data-c="skvert" title="Поставить вершину на отрезке: за неё линию можно согнуть">Добавить вершину</button>`) +
+        (K.sel.at
+          ? `<button data-c="skfree" title="Отпустить конец: он останется на месте и не будет следовать за объектом">Отцепить</button>`
+          : '') +
+        `<button data-c="skdel" title="Удалить (Delete)">Удалить</button></div>`
+    );
+  }
+  if (K.edges) {
+    h.push(
+      K.can
+        ? `<div class="mepm-btns"><button data-c="skbuild" class="pri" title="Собрать по эскизу трубы и фитинги серии (один шаг отмены)">${K.built ? 'Собрать заново' : 'Собрать'}</button></div>`
+        : '<div class="mepm-note">Сборка по эскизу для этой системы пока не сделана.</div>'
+    );
+    h.push(
+      `<label class="mepm-row"><span>Показывать эскиз</span><input type="checkbox" data-f="skshow" ${K.off ? '' : 'checked'}></label>`
+    );
+  }
+  const B = K.built;
+  if (B) {
+    const m = B.sum;
+    h.push(`<div class="mepm-sub">Итог сборки</div>`);
+    h.push(
+      mepmRow(
+        'Собрано',
+        `ветвей ${m.ok} из ${m.all}; труб ${m.pipes} (${mepmNum(m.len / 1000)} м), фитингов ${m.fits}${m.hand ? `; ручных деталей ${m.hand}` : ''}`
+      )
+    );
+    // the diameter chosen by the program: the choice is the user's, it stays with the line
+    for (const n of B.notes.filter(x => x.code === 'dn'))
+      h.push(
+        `<div class="mepm-note ${n.keep && n.over ? 'warn' : ''}">${esc(n.msg)}<div class="mepm-btns"><button data-c="skkeep" data-n="${esc(n.node)}" title="${esc(n.keep ? `Собрать ветвь трубой Ø${n.dn}` : `Собрать ветвь трубой Ø${n.own}, как у выпуска`)}">${n.keep ? 'Вернуть Ø' + esc(n.dn) : 'Оставить Ø' + esc(n.own)}</button></div></div>`
+      );
+    const item = (x, k, bad) =>
+      `<div class="mepm-note ${bad ? 'bad' : 'warn'}">${esc(x.msg)}${x.hint ? `<br><i>${esc(x.hint.charAt(0).toUpperCase() + x.hint.slice(1))}.</i>` : ''}` +
+      `<div class="mepm-btns"><button data-sk="${esc(k)}" class="${K.focus === k ? 'on' : ''}" title="Показать это место в 3D">Показать</button></div></div>`;
+    B.probs.forEach((p, i) => h.push(item(p, 'p' + i, true)));
+    // what has to be done on the site first, then the shifts of the way in one line that opens
+    const notes = B.notes.map((n, i) => ({ n, k: 'n' + i }));
+    const work = notes.filter(x => x.n.code !== 'dn' && x.n.code !== 'far'),
+      far = notes.filter(x => x.n.code === 'far');
+    work.slice(0, 8).forEach(x => h.push(item(x.n, x.k, false)));
+    if (work.length > 8) h.push(`<div class="mepm-note">… ещё ${work.length - 8}</div>`);
+    if (far.length === 1) h.push(item(far[0].n, far[0].k, false));
+    else if (far.length) {
+      const top = Math.max(...far.map(x => x.n.mm || 0));
+      h.push(
+        `<details class="mepm-note warn mepm-far" ${far.some(x => x.k === K.focus) ? 'open' : ''}><summary>Путь сдвинут в ${far.length} ${plural(far.length, 'месте', 'местах', 'местах')}, до ${escNum(top)} мм</summary>` +
+          far
+            .map(
+              x =>
+                `<div class="mepm-row"><span>${esc(x.n.mm)} мм</span><button data-sk="${esc(x.k)}" class="${K.focus === x.k ? 'on' : ''}" title="Показать это место в 3D">Показать</button></div>`
+            )
+            .join('') +
+          `</details>`
+      );
+    }
+    if (!B.probs.length && !B.notes.length) h.push('<div class="mepm-note ok">Замечаний нет</div>');
+  }
+  if (K.edges)
+    h.push(
+      '<div class="mepm-btns"><button data-c="skclear" title="Стереть эскиз; собранные детали останутся">Стереть эскиз</button></div>'
+    );
+  return mepmHtml(h.join(''));
+}
+/** The strip of a long assembling by the sketch: s — { ok, all } (the lines assembled and all of them), null — it is over. */
+function mepmProgress(s) {
+  const el = MEPUIS.root && MEPUIS.root.querySelector('#mepmProg');
+  if (!el) return;
+  el.hidden = !s;
+  if (!s) return;
+  el.querySelector('span').textContent = s.all
+    ? `Собираю… ${Math.min(s.ok, s.all)} из ${s.all} ${plural(s.all, 'ветви', 'ветвей', 'ветвей')}`
+    : 'Собираю…';
+  el.querySelector('progress').value = s.all ? s.ok / s.all : 0;
+}
 /** Refreshes the property panel (right). */
 function mepmSideDraw() {
   const el = MEPUIS.root && MEPUIS.root.querySelector('#mepmSide');
@@ -603,6 +709,8 @@ function mepmSideDraw() {
     if (I) top = '<div class="mepm-card" id="mepmPart">' + partHTML(Y, e, I) + '</div>';
   } else if (e && st.sel.length > 1)
     top = `<div class="mepm-card"><div class="mepm-h">Выбрано деталей: ${st.sel.length}</div></div>`;
+  const K = MEPM.ro ? null : skInfo();
+  if (K) top += '<div class="mepm-card" id="mepmSk">' + mepmSkHTML(K) + '</div>';
   el.classList.toggle('has-part', !!top);
   el.innerHTML = mepmHtml(
     top +
@@ -770,6 +878,10 @@ function mepmBind(root) {
     if (d.iturn) return mepmCmd('iturn', +d.iturn);
     if (d.hold != null) return mepmSelPart() && mepmCmd('hold', d.hold || null);
     if (d.undock) return mepmSelPart() && mepmCmd('undock', { part: mepmSelPart().id, port: d.undock });
+    if (d.sk) return mepmCmd('sklook', d.sk);
+    if (d.c === 'skkeep') return mepmCmd('skkeep', d.n);
+    if (d.c === 'skstop') return mepmSkStop();
+    if (d.c === 'skauto') return mepmSelPart() && mepmCmd('skauto', mepmSelPart().id);
     if (d.c === 'wallpt' || d.c === 'fixauto') return mepmSelPart() && mepmCmd(d.c, mepmSelPart().id);
     if (d.c) return mepmCmd(d.c);
   });
@@ -781,6 +893,7 @@ function mepmBind(root) {
     if (t.id === 'mepmScope') return MEPACT.scope(t.value);
     if (t.id === 'mepmWp' && !MEPM.ro) return mepmCmd('wp', t.value);
     if (!f || MEPM.ro) return;
+    if (f === 'skshow') return mepmCmd('skhide');
     const pt = mepmSelPart(),
       Y = mepmSys();
     if (f === 'clip') {
@@ -886,6 +999,7 @@ export function mepmUIOn() {
           `<button id="mepmAuto" hidden title="Автотрасса этажа станет сборкой (один шаг отмены); автотрасса останется в памяти проекта"><span>Открыть автотрассу в MEP</span></button></span></span></div>` +
           `<div class="mepm-pal" id="mepmPal"></div>` +
           `<div class="mepm-float" id="mepmFloat" role="toolbar" aria-label="Действия с выбранной деталью" hidden></div>`) +
+      `<div class="mepm-prog" id="mepmProg" role="status" hidden><span></span><progress max="1" value="0"></progress><button data-c="skstop" title="Остановить сборку (Esc): ничего не изменится">Отмена</button></div>` +
       `<div class="mepm-side" id="mepmSide"></div>` +
       (ro
         ? ''
@@ -900,6 +1014,7 @@ export function mepmUIOn() {
   MEPUI.toolbar = mepmBarDraw;
   MEPUI.hint = mepmHintSet;
   MEPUI.dyn = mepmDynOpen;
+  MEPUI.progress = mepmProgress;
   MEPV.after = mepmFloatPlace;
   mepmSideDraw();
   mepmHintSet(MEPUIS.hint);
@@ -908,7 +1023,7 @@ export function mepmUIOn() {
 /** Removes the panels of the mode. */
 export function mepmUIOff() {
   if (MEPUIS.root && MEPUIS.root.parentNode) MEPUIS.root.parentNode.removeChild(MEPUIS.root);
-  MEPUI.side = MEPUI.toolbar = MEPUI.hint = MEPUI.dyn = () => {};
+  MEPUI.side = MEPUI.toolbar = MEPUI.hint = MEPUI.dyn = MEPUI.progress = () => {};
   MEPV.after = null;
   MEPUIS.more = MEPUIS.help = false;
 }

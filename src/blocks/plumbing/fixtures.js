@@ -1131,6 +1131,11 @@ XT.fix = {
     const K = FIXK[e.kind];
     return K && K.frameBodies ? K.frameBodies(e) : [];
   },
+  /** The bodies a pipe laid by a sketch goes round: FIXK[kind].routeBodies(e) (fix-route-bodies.js), otherwise null — the hull and the height of the kind are taken. */
+  routeBodies: e => {
+    const K = FIXK[e.kind];
+    return K && K.routeBodies ? K.routeBodies(e) : null;
+  },
   /** The hole in the slabs that the fixture makes itself (risers): FIXK[kind].slabHole(e, level) → { polys, z0, z1 } | null. */
   slabHole: (e, lv) => {
     const K = FIXK[e.kind];

@@ -2660,6 +2660,17 @@ XT.casework = {
       { p: r.b, k: 'end' }
     ]),
   sample: e => cwFoot(e).flat(),
+  /** For a pipe laid by a sketch: the carcass from its bottom (from the floor with a plinth box) to its top; the place under legs is free. */
+  routeBodies: e => {
+    const G = cwGeom(e),
+      z = +e.z || 0;
+    return cwFoot(e).map(F => ({
+      poly: F.map(p => [p.x, p.y]),
+      z0: z + (e.cfg.base === 'plinth' ? 0 : G.zb),
+      z1: z + G.zt,
+      soft: true
+    }));
+  },
   map: (n, e, f) => {
     n.runs = e.runs.map(r => {
       const a = f(r.a),
