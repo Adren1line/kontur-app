@@ -279,8 +279,11 @@ export async function skBuildAsync(sysId, tell, o = {}) {
     if (o.stop || documentState.docVer !== ver) return { err: 'Сборка остановлена: ничего не изменено', stop: true };
   }
 }
-/** Writes the solution s of the sketch (skSolve) to the document by one undo step; depth — the length of the undo list the steps after it are joined into one. */
-function skCommit(sysId, s, depth = documentState.undoS.length) {
+/**
+ * Writes the solution s of the sketch (skSolve) to the document by one undo step; depth — the length of the undo list the steps after it are joined into one. inner — a part of a larger
+ * action (the riser under the branch is edited: mepm-riser.js): the undo step, changed() and the messages are the caller's.
+ */
+export function skCommit(sysId, s, depth = documentState.undoS.length, inner = false) {
   const Y = asmSys(sysId);
   if (autoOn(Y)) {
     // the auto route of the level is put aside: the two would lie in one another
@@ -291,7 +294,7 @@ function skCommit(sysId, s, depth = documentState.undoS.length) {
       );
   }
   const { r, g, kept, sk } = s;
-  pushUndo();
+  if (!inner) pushUndo();
   let a = s.old ? byId(s.old.id) : null;
   // the tees chosen on the axes of the risers
   const at = new Map();
@@ -361,7 +364,8 @@ function skCommit(sysId, s, depth = documentState.undoS.length) {
     const x = [...at].find(([q]) => q.part.startsWith(c.id + '_'));
     if (x) {
       const t = /^T(\d+)/.exec(x[1]);
-      if (t) memo.start = `${x[0].to.tap.dir}:${t[1]}`;
+      const p = x[0].to.tap;
+      if (t) memo.start = `${p.a != null ? 'a' + p.a : p.dir}:${t[1]}`;
     }
     chains[c.id] = { key: c.key, memo };
   }
@@ -411,6 +415,7 @@ function skCommit(sysId, s, depth = documentState.undoS.length) {
   // the pipes are seen now: the lines assembled are hidden, those that are not stay
   if (sk.built.sum.ok) sk.off = 2;
   else delete sk.off;
+  if (inner) return { ok: sk.built.sum.ok > 0, asm: sk.built.asm, sum: sk.built.sum };
   changed();
   undoJoin(depth);
   if (sk.built.asm != null) MEPM.asm = sk.built.asm;

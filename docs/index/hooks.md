@@ -14,7 +14,7 @@
 | 30 | (встроена) | src/blocks/checks/validation.js:199 | checks |
 | 40 | (встроена) | src/blocks/view3d/build.js:1280 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
-| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:473) | src/blocks/mep/mepm-mode.js:479 | mep |
+| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:511) | src/blocks/mep/mepm-mode.js:517 | mep |
 | 95 | again | src/blocks/mep/mepsim-ui.js:471 | mep |
 
 ## guardChange
@@ -46,7 +46,7 @@
 | 50 (по умолчанию) | (встроена) | src/blocks/building/slabs/wall-cap.js:302 | null |
 | 50 (по умолчанию) | (встроена) | src/blocks/view2d/viewport.js:165 | view2d |
 | 50 (по умолчанию) | (встроена) | src/blocks/views/sheet-win.js:164 | views |
-| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:473) | src/blocks/mep/mepm-mode.js:480 | mep |
+| 90 | mepmDocChanged (src/blocks/mep/mepm-mode.js:511) | src/blocks/mep/mepm-mode.js:518 | mep |
 | 95 | again | src/blocks/mep/mepsim-ui.js:472 | mep |
 
 ## docDefaults
@@ -108,7 +108,7 @@
 | `uiHooks.lastWt` | lastWt (src/blocks/building/walls/wall-current.js:28) | src/blocks/building/walls/wall-current.js:64 | building | model 1 |
 | `uiHooks.layerChip` | renderLayerChip (src/ui/layout.js:43) | src/ui/layout.js:63 | shell | shell 1 |
 | `uiHooks.log` | log (src/blocks/uikit/messages.js:11) | src/ui/command-line.js:281 | shell | model 1, view2d 1, view3d 1 |
-| `uiHooks.mepOn` | (встроена) | src/blocks/mep/mepm-mode.js:348 | mep | assembly 1 |
+| `uiHooks.mepOn` | (встроена) | src/blocks/mep/mepm-mode.js:364 | mep | assembly 1 |
 | `uiHooks.mkPline` | mkPline (src/blocks/drafting/polyline.js:166) | src/blocks/drafting/polyline.js:290 | drafting | building 2 |
 | `uiHooks.onChanged` | (встроена) | src/blocks/electrical/dev-host.js:127 | electrical | model 1, shell 1 |
 | `uiHooks.openArNotes` | openArNotes (src/blocks/views/ar/ar-notes.js:298) | src/blocks/views/ar/ar-notes.js:425 | views | shell 1 |
@@ -127,7 +127,7 @@
 | `uiHooks.picFromFile` | picFromFile (src/blocks/views/sheet-pic.js:128) | src/blocks/views/sheet-pic.js:201 | views | finishes 1 |
 | `uiHooks.picGet` | picGet (src/blocks/views/pic-store.js:32) | src/blocks/views/pic-store.js:37 | views | view3d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:1151 | shell | mep 1, shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:1156 | shell | mep 1, shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:88 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -150,14 +150,14 @@
 | `uiHooks.stageHtml` | stageHtml (src/blocks/drafting/stages.js:207) | src/blocks/drafting/stages.js:327 | drafting | shell 1 |
 | `uiHooks.tabConflict` | (встроена) | src/ui/recovery-ui.js:72 | shell | model 1 |
 | `uiHooks.textStyles` | openTextStyles (src/ui/text-styles-dialog.js:180) | src/ui/text-styles-dialog.js:264 | shell | shell 1 |
-| `uiHooks.tqHold` | (встроена) | src/blocks/mep/mepm-mode.js:346 | mep | view3d 1 |
+| `uiHooks.tqHold` | (встроена) | src/blocks/mep/mepm-mode.js:362 | mep | view3d 1 |
 | `uiHooks.tz` | (встроена) | src/blocks/furniture/tz-sheet.js:649 | furniture | building 2 |
-| `uiHooks.v3Clip` | (встроена) | src/blocks/mep/mepm-mode.js:334 | mep | view3d 1 |
-| `uiHooks.v3Dbl` | (встроена) | src/blocks/mep/mepm-mode.js:395 | mep | view3d 1 |
-| `uiHooks.v3Hover` | (встроена) | src/blocks/mep/mepm-mode.js:380 | mep | view3d 1 |
+| `uiHooks.v3Clip` | (встроена) | src/blocks/mep/mepm-mode.js:350 | mep | view3d 1 |
+| `uiHooks.v3Dbl` | (встроена) | src/blocks/mep/mepm-mode.js:416 | mep | view3d 1 |
+| `uiHooks.v3Hover` | (встроена) | src/blocks/mep/mepm-mode.js:401 | mep | view3d 1 |
 | `uiHooks.v3Init` | (встроена) | src/blocks/views/viewcube3d.js:52 | views | view3d 1 |
-| `uiHooks.v3Look` | (встроена) | src/blocks/mep/mepm-mode.js:321 | mep | view3d 1 |
-| `uiHooks.v3Tap` | (встроена) | src/blocks/mep/mepm-mode.js:352 | mep | view3d 1 |
+| `uiHooks.v3Look` | (встроена) | src/blocks/mep/mepm-mode.js:335 | mep | view3d 1 |
+| `uiHooks.v3Tap` | (встроена) | src/blocks/mep/mepm-mode.js:368 | mep | mep 1, view3d 1 |
 | `uiHooks.validateSoon` | (встроена) | src/blocks/checks/validation.js:114 | checks | view3d 1 |
 | `uiHooks.vaultLocked` | (встроена) | src/agent/panel.js:282 | agent | shell 1 |
 | `uiHooks.viewToSheet` | (встроена) | src/blocks/views/sheet-ui.js:1155 | views | drafting 1, views 1 |
@@ -189,7 +189,7 @@
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:272 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:416 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/tece-modules.js:224 | plumbing |
-| 57 | (встроена) | src/blocks/plumbing/asm-sewer.js:286 | plumbing |
+| 57 | (встроена) | src/blocks/plumbing/asm-sewer.js:287 | plumbing |
 | 60 | (встроена) | src/blocks/furniture/cabinets.js:1052 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:540 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:281 | electrical |
@@ -209,8 +209,8 @@
 | `level:copy` | src/blocks/building/slabs/levels.js:155 | src/blocks/mep/mepm-sketch.js:182 |
 | `level:del` | src/blocks/building/slabs/levels.js:193 | src/blocks/mep/mepm-sketch.js:195 |
 | `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/building/slabs/levels.js:260; src/blocks/electrical/panel.js:1285; src/blocks/furniture/mini3d.js:549; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
-| `mep:mode` | src/blocks/mep/mepm-mode.js:163; src/blocks/mep/mepm-mode.js:196 | src/blocks/mep/mepm-mode.js:521; src/blocks/mep/mepsim-ui.js:450 |
-| `mep:open` | src/blocks/assembly/asm-type.js:813 | src/blocks/mep/mepm-mode.js:481 |
+| `mep:mode` | src/blocks/mep/mepm-mode.js:177; src/blocks/mep/mepm-mode.js:210 | src/blocks/mep/mepm-mode.js:559; src/blocks/mep/mepsim-ui.js:450 |
+| `mep:open` | src/blocks/assembly/asm-type.js:813 | src/blocks/mep/mepm-mode.js:519 |
 | `model:ents-changed` | src/core/history.js:441 | — |
 
 ## specSection

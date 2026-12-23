@@ -258,6 +258,7 @@ import {
   skSelect,
   skSolve
 } from '../blocks/mep/index.js';
+import { MEPR, mepmRiserHandles, mepmRiserTorn } from '../blocks/mep/mepm-riser.js';
 import {
   FIXK,
   MF3,
@@ -1070,6 +1071,10 @@ function xBoot() {
       skCmd,
       skSelect,
       MSK,
+      /** the riser taken in the mode: its state, its handles, the branches the last edit has parted (mepm-riser.js) */
+      MEPR,
+      mepmRiserHandles,
+      mepmRiserTorn,
       MEPUNDO: () => documentState.undoS.length
     },
     // the simulation of the MEP mode (blocks/mep/mepsim-*): the state of the run, the start and the stop, the calculation and the scenarios

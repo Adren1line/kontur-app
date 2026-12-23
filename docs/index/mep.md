@@ -25,7 +25,7 @@ The state of the MEP mode and its operations over the assembly being edited (no 
 | `mepmLocked` | 304 | — | The ids of the parts of the assembly e that are locked (`part.lock`: no operation moves them) |
 | `mepmDockDist` | 311 | — | The number of links from the port port of the part id to the nearest docked part (the outlet of a fixture, a riser, a link through a slab)… |
 | `mepmLenKeep` | 343 | э | Which end of the straight piece id stays when its length changes: { keep: 'a' \| 'b', why } or { err } (the change is refused with the reaso… (shell 1) |
-| `mepmLockGuard` | 379 | в | The reason to refuse a change of the assembly from `before` to `after` when it moved, changed or removed a part that was locked in `before`… |
+| `mepmLockGuard` | 379 | э | The reason to refuse a change of the assembly from `before` to `after` when it moved, changed or removed a part that was locked in `before`… |
 | `mepmLockSet` | 391 | в | Locks (on true) or unlocks the parts ids of the assembly e; returns the number of the parts changed |
 | `mepmTurn` | 403 | э | Turns the part id by deg degrees about the axis of its joined port (what hangs on its other ports turns with it); a free part turns about i… (shell 1) |
 | `mepmRun` | 414 | э | The run of a straight piece: { a, b (its ends, the axes of the assembly), len, hl (the horizontal length), i (the slope along the flow: pos… (shell 1) |
@@ -34,58 +34,57 @@ The state of the MEP mode and its operations over the assembly being edited (no 
 | `mepmDockAll` | 457 | в | Docks every free port of the assembly that stands on a port of another element (within tol mm); returns the number of the new dockings |
 | `mepmPartInfo` | 466 | э | The settings of the part id for the panel: { id, k, name, art, dn (text), ang, len, stock, cut, run (mepmRun), family ([{ kind, prm, n, art… (shell 1) |
 
-### src/blocks/mep/mepm-ed.js (1636 строк)
+### src/blocks/mep/mepm-ed.js (1664 строк)
 
 The editor of the MEP mode: the common editor of an assembly (blocks/assembly/asm-ed.js — the same one the constructor of the collector works on) over the adap…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `MEPUI` | 79 | в | What the panels of the mode give to the editor (mepm-ui.js fills it): side(), toolbar(), hint(text), dyn(ch, label) |
-| `MEPC` | 81 | э | The remarks of the assembly being edited (asmChecks), refreshed after every change (shell 1) |
-| `mepmTurnStep` | 119 | — | The turn step of a key of the mode, degrees (0 — not a turn key): R — 15°, Q — 45°, W — 90°, F — 180°; Shift — the other way (the Russian l… |
-| `mepmKit` | 125 | — | The kit of the system of the mode |
-| `mepmAt` | 127 | — | The point a moved along d by s |
-| `mepmClone` | 129 | — | A deep copy of plain data |
-| `mepmRefresh` | 135 | э | Rebuilds the state of the mode after the document changed (an operation, an undo, a redo): the assembly is read again, the ids that are gon… (shell 1) |
-| `mepmOp` | 167 | — | Runs a change of the assembly being edited as one undo step (the fasteners follow their pipes; dock — the free ends that stand on the ports… |
-| `mepmAlong` | 217 | — | The distance from the end a of the pipe pt to the point of a pick (mepmPickAt) along the pipe, mm |
-| `mepmSide` | 224 | — | The direction a branch looks to: across the pipe axis z (to the side in the plan; for a vertical pipe along x), turned about the pipe by an… |
-| `mepmAfterPut` | 234 | — | After a part or a line was put: the selection and the active port are set, the mode is refreshed |
-| `mepmRevVert` | 390 | — | Where the sockets of a free line from a to b look (asmLine: rev — to the first point): to the first point, but on a vertical line — up (the… |
-| `mepmAlignSig` | 638 | — | The signature of the geometry of an assembly: a plan is applied only to the state it was computed for |
-| `mepmAlignRun` | 734 | — | Computes the plan of the command T for the second port B (mepmAlignPlan): the ghost of the result and the lines «что изменится», or the rea… |
-| `mepmAlignDrop` | 758 | — | Drops the plan (or the refusal) of the command T: the second port is chosen again |
-| `mepmAlign` | 770 | э | «Выставить» by the program (the tests, the panel): the command is armed with the first port A and planned for the second port B ({ part, po… (shell 1) |
-| `mepmAlignApply` | 779 | э | Applies the plan of the command «Выставить» as one undo step (the guard of the locked parts of mepmOp stays: a plan that would move a locke… (shell 1) |
-| `mepmLevels` | 859 | — | The levels of the project bottom up |
-| `mepmRiserAt` | 867 | э | The place of a riser at the level point w ([x, y]): at the face of the nearest wall (within its reach, placeOnWall) the riser stands in its… (shell 1) |
-| `mepmRiserSpan` | 881 | э | The levels and the ends of a riser by the numbers typed after its point: two whole numbers not over the number of the levels — the levels «… (shell 1) |
-| `asmAxisW` | 986 | — | The point of the axis of a riser place (mepmRiserAt) in the level: [x, y] |
-| `mepmRayLevel` | 992 | — | The ray of the cursor in the level |
-| `MEP_WP` | 1002 | в | The names of the working planes |
-| `mepmPlane` | 1012 | э | The working plane of the editor in the axes of the assembly (AsmEdView.plane): the horizontal plane through ref (the floor at first), or th… (shell 1) |
-| `mepmPlaneSet` | 1034 | — | Sets the vertical working plane through the level point o with the horizontal normal n (level), named k; null — the floor |
-| `mepmPlaneMode` | 1052 | — | Chooses the working plane by its kind: 'floor'; 'riser' — through the axis of the riser assembly being edited (or the nearest one of the le… |
-| `mepmPlanePick` | 1073 | в | The click while a plane is being picked: the wall under the cursor, or the two points on the floor |
-| `mepmPlaneLook` | 1111 | — | The camera looks along the normal of the working plane at its point (the view for an exact assembly of a node on a wall); the floor — from… |
-| `mepmRiserNudge` | 1130 | в | The handle of a riser being edited in the mode: the part id of the riser (a tee — its height, the highest pipe — the head, the lowest — the… |
-| `mepmRiserGrip` | 1151 | в | What the part id of the riser e is a handle of: { tee (the index in cfg.tees), z } \| { k: 'top' \| 'zb', z } \| null |
-| `mepmFixText` | 1168 | в | The fixing of a fastener in words: «Хомут DN50 → стена, шпилька 120 мм» |
-| `MEPED` | 1246 | э | The common editor of an assembly over the main 3D scene (shell 1) |
-| `mepmSkStop` | 1250 | в | Stops the assembling by the sketch that goes on (Esc): the document stays as it was |
-| `mepmByHand` | 1282 | — | Marks the part id of the assembly a as changed by hand (`man`): «Собрать» of the sketch does not touch it (only the parts a sketch has made… |
-| `mepmWideAt` | 1293 | в | «Заменить на Ø50» at the branch of an outlet that runs full: key — the part of the network of the simulation («<assembly>:<part>») |
-| `mepmArm` | 1319 | э | Arms the insert of a part of the palette: item { kind, prm, n, fit } (shell 1) |
-| `mepmLineTool` | 1335 | э | Starts the command «Труба линией» of DN d (from the active port when there is one) (shell 1) |
-| `mepmPartTurn` | 1349 | э | Turns the part id by deg degrees about its joined port (a fastener — about its pipe) (shell 1) |
-| `mepmPartSwap` | 1365 | э | Replaces the part id by the part repl of its family ({ kind, prm }); a part of another DN brings the reducers of the series with it (shell 1) |
-| `mepmPartLen` | 1384 | э | Sets the length of the piece id, mm: the end on the side of the start of the chain stays (a locked part, the end chosen by hand, the outlet… (shell 1) |
-| `mepmPartHold` | 1415 | э | Chooses the end of the piece id that stays when its length changes: 'a' \| 'b', or null — by the chain (mepmLenKeep) (shell 1) |
-| `mepmPartLock` | 1425 | э | Locks (on true) or unlocks the parts ids: a locked part is moved by no operation of the mode (shell 1) |
-| `mepmPartSlope` | 1436 | э | Sets the slope of the horizontal piece id: v in the unit ('mm' — mm per m, 'pc' — per cent) (shell 1) |
-| `mepmCmd` | 1447 | э | A command of the bar or of a panel by its name (shell 1) |
-| `mepmCtxItems` | 1584 | э | The items of the menu of the right button over the 3D window in the MEP mode (null — the mode is off: the menu of the program): the part un… (shell 1) |
-| `mepmCtxRun` | 1631 | э | Runs an item of the menu of the right button of the MEP mode (mepmCtxItems) (shell 1) |
+| `MEPUI` | 97 | в | What the panels of the mode give to the editor (mepm-ui.js fills it): side(), toolbar(), hint(text), dyn(ch, label) |
+| `MEPC` | 99 | э | The remarks of the assembly being edited (asmChecks), refreshed after every change (shell 1) |
+| `mepmTurnStep` | 138 | — | The turn step of a key of the mode, degrees (0 — not a turn key): R — 15°, Q — 45°, W — 90°, F — 180°; Shift — the other way (the Russian l… |
+| `mepmKit` | 144 | — | The kit of the system of the mode |
+| `mepmAt` | 146 | — | The point a moved along d by s |
+| `mepmClone` | 148 | — | A deep copy of plain data |
+| `mepmRefresh` | 154 | э | Rebuilds the state of the mode after the document changed (an operation, an undo, a redo): the assembly is read again, the ids that are gon… (shell 1) |
+| `mepmOp` | 187 | — | Runs a change of the assembly being edited as one undo step (the fasteners follow their pipes; dock — the free ends that stand on the ports… |
+| `mepmAlong` | 237 | — | The distance from the end a of the pipe pt to the point of a pick (mepmPickAt) along the pipe, mm |
+| `mepmSide` | 244 | — | The direction a branch looks to: across the pipe axis z (to the side in the plan; for a vertical pipe along x), turned about the pipe by an… |
+| `mepmAfterPut` | 254 | — | After a part or a line was put: the selection and the active port are set, the mode is refreshed |
+| `mepmRevVert` | 427 | — | Where the sockets of a free line from a to b look (asmLine: rev — to the first point): to the first point, but on a vertical line — up (the… |
+| `mepmAlignSig` | 675 | — | The signature of the geometry of an assembly: a plan is applied only to the state it was computed for |
+| `mepmAlignRun` | 771 | — | Computes the plan of the command T for the second port B (mepmAlignPlan): the ghost of the result and the lines «что изменится», or the rea… |
+| `mepmAlignDrop` | 795 | — | Drops the plan (or the refusal) of the command T: the second port is chosen again |
+| `mepmAlign` | 807 | э | «Выставить» by the program (the tests, the panel): the command is armed with the first port A and planned for the second port B ({ part, po… (shell 1) |
+| `mepmAlignApply` | 816 | э | Applies the plan of the command «Выставить» as one undo step (the guard of the locked parts of mepmOp stays: a plan that would move a locke… (shell 1) |
+| `mepmLevels` | 896 | — | The levels of the project bottom up |
+| `mepmRiserAt` | 904 | э | The place of a riser at the level point w ([x, y]): at the face of the nearest wall (within its reach, placeOnWall) the riser stands in its… (shell 1) |
+| `mepmRiserSpan` | 918 | э | The levels and the ends of a riser by the numbers typed after its point: two whole numbers not over the number of the levels — the levels «… (shell 1) |
+| `asmAxisW` | 1023 | — | The point of the axis of a riser place (mepmRiserAt) in the level: [x, y] |
+| `mepmRayLevel` | 1029 | — | The ray of the cursor in the level |
+| `MEP_WP` | 1039 | в | The names of the working planes |
+| `mepmPlane` | 1049 | э | The working plane of the editor in the axes of the assembly (AsmEdView.plane): the horizontal plane through ref (the floor at first), or th… (shell 1) |
+| `mepmPlaneSet` | 1071 | — | Sets the vertical working plane through the level point o with the horizontal normal n (level), named k; null — the floor |
+| `mepmPlaneMode` | 1089 | — | Chooses the working plane by its kind: 'floor'; 'riser' — through the axis of the riser assembly being edited (or the nearest one of the le… |
+| `mepmPlanePick` | 1110 | в | The click while a plane is being picked: the wall under the cursor, or the two points on the floor |
+| `mepmPlaneLook` | 1148 | — | The camera looks along the normal of the working plane at its point (the view for an exact assembly of a node on a wall); the floor — from… |
+| `mepmFixText` | 1164 | в | The fixing of a fastener in words: «Хомут DN50 → стена, шпилька 120 мм» |
+| `MEPED` | 1244 | э | The common editor of an assembly over the main 3D scene (shell 1) |
+| `mepmSkStop` | 1255 | в | Stops the assembling by the sketch that goes on (Esc): the document stays as it was |
+| `mepmByHand` | 1287 | — | Marks the part id of the assembly a as changed by hand (`man`): «Собрать» of the sketch does not touch it (only the parts a sketch has made… |
+| `mepmWideAt` | 1298 | в | «Заменить на Ø50» at the branch of an outlet that runs full: key — the part of the network of the simulation («<assembly>:<part>») |
+| `mepmArm` | 1324 | э | Arms the insert of a part of the palette: item { kind, prm, n, fit } (shell 1) |
+| `mepmLineTool` | 1341 | э | Starts the command «Труба линией» of DN d (from the active port when there is one) (shell 1) |
+| `mepmTurnSel` | 1356 | в | Turns what is selected by a step of the keys, of the buttons or of the menu: ↻ of a riser is clockwise seen from above (mepm-riser.js count… |
+| `mepmPartTurn` | 1360 | э | Turns the part id by deg degrees about its joined port (a fastener — about its pipe) (shell 1) |
+| `mepmPartSwap` | 1376 | э | Replaces the part id by the part repl of its family ({ kind, prm }); a part of another DN brings the reducers of the series with it (shell 1) |
+| `mepmPartLen` | 1395 | э | Sets the length of the piece id, mm: the end on the side of the start of the chain stays (a locked part, the end chosen by hand, the outlet… (shell 1) |
+| `mepmPartHold` | 1426 | э | Chooses the end of the piece id that stays when its length changes: 'a' \| 'b', or null — by the chain (mepmLenKeep) (shell 1) |
+| `mepmPartLock` | 1436 | э | Locks (on true) or unlocks the parts ids: a locked part is moved by no operation of the mode (shell 1) |
+| `mepmPartSlope` | 1447 | э | Sets the slope of the horizontal piece id: v in the unit ('mm' — mm per m, 'pc' — per cent) (shell 1) |
+| `mepmCmd` | 1458 | э | A command of the bar or of a panel by its name (shell 1) |
+| `mepmCtxItems` | 1608 | э | The items of the menu of the right button over the 3D window in the MEP mode (null — the mode is off: the menu of the program): the part un… (shell 1) |
+| `mepmCtxRun` | 1659 | э | Runs an item of the menu of the right button of the MEP mode (mepmCtxItems) (shell 1) |
 
 ### src/blocks/mep/mepm-levels.js (185 строк)
 
@@ -104,7 +103,7 @@ An assembly through the slab: a riser drawn by a vertical line leaves its level,
 | `mepmLevelLinks` | 126 | э | Links the free vertical ends of the assembly e of the open level with the assemblies of the neighbouring levels they stand on (see the head… (shell 1) |
 | `uiHooks.asmLevelJoin` | 185 | — | The hook of the riser of plumbing (asm-riser.js): links the assembly e of the level lvId with its neighbours; returns the number of the lin… |
 
-### src/blocks/mep/mepm-align.js (884 строк)
+### src/blocks/mep/mepm-align.js (885 строк)
 
 «Выставить» of the MEP mode (TASK-mal1): two ports are brought together by the parts that are already there — the program sets the lengths of the pipes, the tu…
 
@@ -151,46 +150,46 @@ An assembly through the slab: a riser drawn by a vertical line leaves its level,
 | `alnTry` | 621 | — | One try: the model of the configuration m.c for the ports A, B solved with the kinds of the dofs; on success the configuration is changed b… |
 | `alnLines` | 638 | — | The lines «что изменится» of a solved try: the lengths and the turns that changed, with the names of the parts (the slopes — alnDone) |
 | `alnSlope` | 656 | — | The slope of a horizontal piece id of the configuration c along the flow, mm per m (null — not a horizontal piece: steeper than 200 mm/m) |
-| `mepmAlignPlan` | 669 | в | Plans «Выставить» of the assembly e: the free port A ({ part, port }) of the assembly is brought to the port B — a free port of the assembl… |
-| `alnWhy` | 804 | — | The reason of a refusal and what to do: nothing may change between the ports (locked parts, dockings), the slope of the sewer would be less… |
-| `alnDone` | 849 | — | The plan as the caller gets it: the new configuration, the lines «что изменится» (with the slopes as they come out) and the ids that change |
+| `mepmAlignPlan` | 669 | э | Plans «Выставить» of the assembly e: the free port A ({ part, port }) of the assembly is brought to the port B — a free port of the assembl… |
+| `alnWhy` | 805 | — | The reason of a refusal and what to do: nothing may change between the ports (locked parts, dockings), the slope of the sewer would be less… |
+| `alnDone` | 850 | — | The plan as the caller gets it: the new configuration, the lines «что изменится» (with the slopes as they come out) and the ids that change |
 
-### src/blocks/mep/mepm-mode.js (528 строк)
+### src/blocks/mep/mepm-mode.js (566 строк)
 
 The MEP mode as a state of the main 3D scene: the entry (the command «МЕП», «Открыть в MEP» of an assembly, «Собрать отсюда» of a fixture or a riser) and the e…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `denseMat` | 35 | — | The material of the structures in the preset «С конструкциями»: denser than the ghost of the network view |
-| `asmsOf` | 47 | — | The assemblies of a system on the current level |
-| `mepmCanOpen` | 49 | э | What the mode opens for the element e: 'asm' — an assembly («Открыть в MEP»), 'port' — an element with ports of a system («Собрать отсюда»)… (shell 2) |
-| `mepmEnterFor` | 60 | э | Enters the mode for the element e: its assembly is opened, or the assembly is started from its port (shell 1) |
-| `roomBox` | 69 | — | The box of the cut by the room of the assembly (the level): { x0, y0, x1, y1 } with a margin, or null |
-| `mepmShow` | 91 | э | Sets what is shown: 'sys' \| 'fix' \| 'all' \| 'str' (shell 1) |
-| `mepmScope` | 98 | э | Sets the cut of the view: 'room' \| 'level' \| 'house' (shell 1) |
-| `mepmEnter` | 116 | э | Enters the MEP mode (shell 1) |
-| `mepmExit` | 172 | э | Leaves the MEP mode: the view comes back as it was, the assembly is selected as one object of the project (shell 1) |
-| `mepmVariant` | 200 | э | Switches the variant of the system of the mode on the level: 'auto' — the auto route (the mode is left: it is a manual one), 'man' — the as… (shell 1) |
-| `mepmFromAuto` | 225 | э | «Открыть автотрассу в MEP»: the auto route of the system on the level becomes an assembly — its pieces and fittings become parts at their p… (shell 1) |
-| `mepmSystem` | 292 | э | Switches the system the mode assembles (the choice in the bar: «Канализация», «ХВС TECEflex», «ГВС PPR» …): the assembly of that system on… (shell 1) |
-| `portEnts` | 319 | — | The ids of the elements that have ports of the system (fixtures, risers): shown by the preset «Система + приборы» |
-| `uiHooks.v3Look` | 321 | — |  |
-| `uiHooks.v3Clip` | 334 | — |  |
-| `uiHooks.tqHold` | 346 | — | The quality of the curved surfaces stays while the mode is on (view3d/quality.js tqWatch): a zoom to a part must not rebuild the whole level |
-| `uiHooks.mepOn` | 348 | — | The generators of the auto routes ask it: the reason they do not run while the mode is on |
-| `uiHooks.v3Tap` | 352 | — |  |
-| `uiHooks.v3Hover` | 380 | — |  |
-| `uiHooks.v3Dbl` | 395 | — |  |
-| `mepmKey` | 407 | — | The keys of the mode from the whole page (capture): Esc steps the command back, then leaves the mode; B folds the palette; В (D) — «Выстави… |
-| `mepmDocChanged` | 473 | — | After the document changed by something else than the mode (undo, redo, a change of the level): the mode re-reads its assembly |
-| `afterChange(order 90)` | 479 | — | → mepmDocChanged |
-| `afterRestore(order 90)` | 480 | — | → mepmDocChanged |
-| `bus.on('mep:open')` | 481 | — |  |
-| `defineTools: mep` | 484 | — |  |
-| `defineTools: mepriser` | 495 | — | Стояк канализации POLO-KAL NG через этажи: тройники, ревизии, отверстия, связи этажей |
-| `mepmRiserStart` | 510 | — | The command «Стояк»: the MEP mode of the sewer (entered when it is off) with the command «riser» armed |
-| `initMepMode` | 517 | э | Wires the mode to the page: the keys and the switch «Архитектура / Инженерия (MEP)» of the header (shell 1) |
-| `bus.on('mep:mode') в initMepMode` | 521 | — |  |
+| `denseMat` | 48 | — | The material of the structures in the preset «С конструкциями»: denser than the ghost of the network view |
+| `asmsOf` | 60 | — | The assemblies of a system on the current level |
+| `mepmCanOpen` | 62 | э | What the mode opens for the element e: 'asm' — an assembly («Открыть в MEP»), 'port' — an element with ports of a system («Собрать отсюда»)… (shell 2) |
+| `mepmEnterFor` | 73 | э | Enters the mode for the element e: its assembly is opened, or the assembly is started from its port (shell 1) |
+| `roomBox` | 82 | — | The box of the cut by the room of the assembly (the level): { x0, y0, x1, y1 } with a margin, or null |
+| `mepmShow` | 104 | э | Sets what is shown: 'sys' \| 'fix' \| 'all' \| 'str' (shell 1) |
+| `mepmScope` | 111 | э | Sets the cut of the view: 'room' \| 'level' \| 'house' (shell 1) |
+| `mepmEnter` | 129 | э | Enters the MEP mode (shell 1) |
+| `mepmExit` | 186 | э | Leaves the MEP mode: the view comes back as it was, the assembly is selected as one object of the project (shell 1) |
+| `mepmVariant` | 214 | э | Switches the variant of the system of the mode on the level: 'auto' — the auto route (the mode is left: it is a manual one), 'man' — the as… (shell 1) |
+| `mepmFromAuto` | 239 | э | «Открыть автотрассу в MEP»: the auto route of the system on the level becomes an assembly — its pieces and fittings become parts at their p… (shell 1) |
+| `mepmSystem` | 306 | э | Switches the system the mode assembles (the choice in the bar: «Канализация», «ХВС TECEflex», «ГВС PPR» …): the assembly of that system on… (shell 1) |
+| `portEnts` | 333 | — | The ids of the elements that have ports of the system (fixtures, risers): shown by the preset «Система + приборы» |
+| `uiHooks.v3Look` | 335 | — |  |
+| `uiHooks.v3Clip` | 350 | — |  |
+| `uiHooks.tqHold` | 362 | — | The quality of the curved surfaces stays while the mode is on (view3d/quality.js tqWatch): a zoom to a part must not rebuild the whole level |
+| `uiHooks.mepOn` | 364 | — | The generators of the auto routes ask it: the reason they do not run while the mode is on |
+| `uiHooks.v3Tap` | 368 | — |  |
+| `uiHooks.v3Hover` | 401 | — |  |
+| `uiHooks.v3Dbl` | 416 | — |  |
+| `mepmKey` | 428 | — | The keys of the mode from the whole page (capture): Esc steps the command back, then leaves the mode; B folds the palette; В (D) — «Выстави… |
+| `mepmDocChanged` | 511 | — | After the document changed by something else than the mode (undo, redo, a change of the level): the mode re-reads its assembly |
+| `afterChange(order 90)` | 517 | — | → mepmDocChanged |
+| `afterRestore(order 90)` | 518 | — | → mepmDocChanged |
+| `bus.on('mep:open')` | 519 | — |  |
+| `defineTools: mep` | 522 | — |  |
+| `defineTools: mepriser` | 533 | — | Стояк канализации POLO-KAL NG через этажи: тройники, ревизии, отверстия, связи этажей |
+| `mepmRiserStart` | 548 | — | The command «Стояк»: the MEP mode of the sewer (entered when it is off) with the command «riser» armed |
+| `initMepMode` | 555 | э | Wires the mode to the page: the keys and the switch «Архитектура / Инженерия (MEP)» of the header (shell 1) |
+| `bus.on('mep:mode') в initMepMode` | 559 | — |  |
 
 ### src/blocks/mep/mepm-sketch.js (197 строк)
 
@@ -198,7 +197,7 @@ The sketch of a route of the MEP mode as data of the project: thin lines drawn b
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `skLv` | 18 | — | The key of the open level in the store of the sketches |
+| `skLv` | 18 | — | The key of the level worked on (the open one, or the one put in its place by withLevel) in the store of the sketches |
 | `skOf` | 20 | э | The sketch of the system sysId on the open level, or null; make — an empty one is created (shell 1) |
 | `skHas` | 30 | в | Is there anything drawn in the sketch |
 | `skNode` | 32 | в | The node of the sketch by its id |
@@ -219,7 +218,7 @@ The sketch of a route of the MEP mode as data of the project: thin lines drawn b
 | `bus.on('level:copy')` | 182 | — | the sketches of a level go with its copy (the ends are let go: the fixtures are not copied with a level) and with the level itself |
 | `bus.on('level:del')` | 195 | — |  |
 
-### src/blocks/mep/mepm-sketch-build.js (426 строк)
+### src/blocks/mep/mepm-sketch-build.js (431 строк)
 
 «Собрать»: the sketch of a route (mepm-sketch.js) becomes an assembly of the series
 
@@ -237,7 +236,7 @@ The sketch of a route of the MEP mode as data of the project: thin lines drawn b
 | `skSolve` | 249 | э | skSolveSteps in one go (shell 1) |
 | `skBuild` | 259 | э | «Собрать»: assembles the sketch of the system of the mode on the open level by one undo step (shell 1) |
 | `skBuildAsync` | 269 | в | skBuild by portions, so that the page is not held: tell({ ok, all }) after every portion; o.stop set to true (or a change of the document)… |
-| `skCommit` | 283 | — | Writes the solution s of the sketch (skSolve) to the document by one undo step; depth — the length of the undo list the steps after it are… |
+| `skCommit` | 286 | э | Writes the solution s of the sketch (skSolve) to the document by one undo step; depth — the length of the undo list the steps after it are… |
 
 ### src/blocks/mep/mepm-sketch-ed.js (671 строк)
 
@@ -288,46 +287,46 @@ The tool «Эскиз» of the MEP mode: a route drawn by clicks in 3D as a thin
 | `mepmWiden` | 59 | в | Lays the branch b (mepmNarrow) of the assembly a (the document is changed: the caller owns the undo step) by the larger pipe |
 | `mepmSkEnd` | 146 | в | The node of the sketch whose end stands at the outlet of the branch b, when the assembly e is the one the sketch has made, or null |
 
-### src/blocks/mep/mepm-ui.js (1029 строк)
+### src/blocks/mep/mepm-ui.js (1039 строк)
 
 The panels of the MEP mode over the main 3D window (TASK-mui1 — the simple layout): one compact row of the mode at the top (the switch «Архитектура / MEP», the…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `MEPACT` | 39 | в | What the mode asks of its owner (mepm-mode.js fills it): exit(), show(v), scope(v), variant(v), fromAuto() |
-| `mepmHtml` | 47 | — | Marks a string that is ready markup (its pieces are escaped where it is built), for the HTML lint |
-| `mepmNum` | 49 | — | A number with the decimal comma |
-| `mepmIco` | 124 | — | The icon k as markup (a command without an icon — none: its name is shown instead) |
-| `mepmToolBtn` | 135 | — | A button of the bar of the commands: the icon with the name as a tip (no icon — the name itself) |
-| `mepmMoreBtn` | 152 | — | A row of the menu «⋯»: the icon and the name |
-| `mepmHintShort` | 161 | — | The short line of the hint for the whole text t (the hints of the editor, mepm-ed.js MEP_HINT): by the start of the text; the angle of an i… |
-| `mepmDnOf` | 182 | — | The DN of a palette item: the diameters of its ports |
-| `palItems` | 184 | — | The palette of the system filtered by the DN of the mode and the search text, by families: Map fit → items |
-| `palHTML` | 198 | — | The palette (left): the search on the top with the button that folds the palette, the series and its DN chips, the families (all closed by… |
-| `mepmSwapOpts` | 249 | — | The options of the replacement of a part (I — mepmPartInfo): its family of the same DN, then the parts of another DN in a group of their ow… |
-| `mepmRow` | 261 | — | A row «label : value» of the property panel |
-| `partHTML` | 263 | — | The panel of the selected part: its settings (the fields are not built in the view-only mode) |
-| `mepmFloatHTML` | 371 | — | The small panel of the actions at the selected part itself (it follows the camera, mepmFloatPlace): a pipe — its length; the turn by 15° bo… |
-| `mepmFloatPlace` | 418 | — | Puts the panel of the actions at the selected part: over, under, left or right of the box of the part on the screen — where it covers the f… |
-| `mepmTurnBtns` | 471 | — | The buttons of the turn by 15° both ways, 45°, 90° and 180° (attr — the data attribute: 'turn' — the selected part, 'iturn' — the part bein… |
-| `mepmHoldHTML` | 479 | — | The choice of the end of a pipe that stays when its length changes: by the chain (the outlet of a fixture, the riser, a locked part) or by… |
-| `mepmInsHTML` | 495 | — | The card of the part being inserted: its turn about the axis of the port |
-| `asmHTML` | 508 | — | The block of the assembly, folded (details; the click on its line unfolds it): the line — the name and the count of the remarks; inside — t… |
-| `mepmAlignHTML` | 571 | — | The card of the command «Выставить» (T — the command): the step, the parts that may change, the lines «что изменится» of the plan with «При… |
-| `mepmSkHTML` | 605 | — | The card of the sketch: what is drawn, the actions with the vertex or the segment selected, «Собрать» and its results — the reasons and the… |
-| `mepmProgress` | 680 | — | The strip of a long assembling by the sketch: s — { ok, all } (the lines assembled and all of them), null — it is over |
-| `mepmSideDraw` | 691 | — | Refreshes the property panel (right) |
-| `mepmBarDraw` | 729 | — | Refreshes the mepmBarDraw of the mode (the variants, the auto route button) and marks the active command; redraws the palette marks |
-| `mepmHintSet` | 778 | — | Shows a hint of the command in the line at the bottom |
-| `mepmPalToggle` | 789 | в | Folds or unfolds the palette of the series (the button of the palette, the key B); on — unfold, omitted — the other way |
-| `mepmDynOpen` | 796 | — | Opens the field of the typed number with the first character (the length of a line, the angle of the turn of a part) |
-| `mepmSelPart` | 826 | — | The part of the selection the panel shows (one selected part), or null |
-| `mepmBind` | 831 | — | Wires the panels of the mode (delegation on the root) |
-| `mepmSysSel` | 934 | — | The choice of the system in the bar: the systems of the assemblies (the sewer, the water by medium and series), the current one selected |
-| `mepmUIOn` | 947 | в | Builds the panels of the mode over the 3D window |
-| `mepmUIOff` | 1024 | в | Removes the panels of the mode |
+| `MEPACT` | 41 | в | What the mode asks of its owner (mepm-mode.js fills it): exit(), show(v), scope(v), variant(v), fromAuto() |
+| `mepmHtml` | 49 | — | Marks a string that is ready markup (its pieces are escaped where it is built), for the HTML lint |
+| `mepmNum` | 51 | — | A number with the decimal comma |
+| `mepmIco` | 126 | — | The icon k as markup (a command without an icon — none: its name is shown instead) |
+| `mepmToolBtn` | 137 | — | A button of the bar of the commands: the icon with the name as a tip (no icon — the name itself) |
+| `mepmMoreBtn` | 154 | — | A row of the menu «⋯»: the icon and the name |
+| `mepmHintShort` | 163 | — | The short line of the hint for the whole text t (the hints of the editor, mepm-ed.js MEP_HINT): by the start of the text; the angle of an i… |
+| `mepmDnOf` | 184 | — | The DN of a palette item: the diameters of its ports |
+| `palItems` | 186 | — | The palette of the system filtered by the DN of the mode and the search text, by families: Map fit → items |
+| `palHTML` | 200 | — | The palette (left): the search on the top with the button that folds the palette, the series and its DN chips, the families (all closed by… |
+| `mepmSwapOpts` | 251 | — | The options of the replacement of a part (I — mepmPartInfo): its family of the same DN, then the parts of another DN in a group of their ow… |
+| `mepmRow` | 263 | — | A row «label : value» of the property panel |
+| `partHTML` | 265 | — | The panel of the selected part: its settings (the fields are not built in the view-only mode) |
+| `mepmFloatHTML` | 366 | — | The small panel of the actions at the selected part itself (it follows the camera, mepmFloatPlace): a pipe — its length; the turn by 15° bo… |
+| `mepmFloatPlace` | 414 | — | Puts the panel of the actions at the selected part: over, under, left or right of the box of the part on the screen — where it covers the f… |
+| `mepmTurnBtns` | 476 | — | The buttons of the turn by 15° both ways, 45°, 90° and 180° (attr — the data attribute: 'turn' — the selected part, 'iturn' — the part bein… |
+| `mepmHoldHTML` | 484 | — | The choice of the end of a pipe that stays when its length changes: by the chain (the outlet of a fixture, the riser, a locked part) or by… |
+| `mepmInsHTML` | 500 | — | The card of the part being inserted: its turn about the axis of the port |
+| `asmHTML` | 513 | — | The block of the assembly, folded (details; the click on its line unfolds it): the line — the name and the count of the remarks; inside — t… |
+| `mepmAlignHTML` | 576 | — | The card of the command «Выставить» (T — the command): the step, the parts that may change, the lines «что изменится» of the plan with «При… |
+| `mepmSkHTML` | 610 | — | The card of the sketch: what is drawn, the actions with the vertex or the segment selected, «Собрать» and its results — the reasons and the… |
+| `mepmProgress` | 685 | — | The strip of a long assembling by the sketch: s — { ok, all } (the lines assembled and all of them), null — it is over |
+| `mepmSideDraw` | 696 | — | Refreshes the property panel (right) |
+| `mepmBarDraw` | 737 | — | Refreshes the mepmBarDraw of the mode (the variants, the auto route button) and marks the active command; redraws the palette marks |
+| `mepmHintSet` | 786 | — | Shows a hint of the command in the line at the bottom |
+| `mepmPalToggle` | 797 | в | Folds or unfolds the palette of the series (the button of the palette, the key B); on — unfold, omitted — the other way |
+| `mepmDynOpen` | 804 | — | Opens the field of the typed number with the first character (the length of a line, the angle of the turn of a part) |
+| `mepmSelPart` | 834 | — | The part of the selection the panel shows (one selected part), or null |
+| `mepmBind` | 839 | — | Wires the panels of the mode (delegation on the root) |
+| `mepmSysSel` | 944 | — | The choice of the system in the bar: the systems of the assemblies (the sewer, the water by medium and series), the current one selected |
+| `mepmUIOn` | 957 | в | Builds the panels of the mode over the 3D window |
+| `mepmUIOff` | 1034 | в | Removes the panels of the mode |
 
-### src/blocks/mep/mepm-view.js (670 строк)
+### src/blocks/mep/mepm-view.js (679 строк)
 
 The view of the MEP mode in the main 3D scene (three.js): the projection of a point and the ray of the cursor in the axes of the assembly being edited, the par…
 
@@ -336,18 +335,18 @@ The view of the MEP mode in the main 3D scene (three.js): the projection of a po
 | `MEPV` | 17 | э | The data of the overlay that are rebuilt after every change: the ports of the other elements, the parts with remarks (shell 1) |
 | `mepmXray` | 43 | — | The assembly being edited seen through the floor, the walls and the fixtures: a copy of its object of the 3D view (the geometries are share… |
 | `mepmW` | 93 | э | The map of the axes of the assembly being edited to the level (the identity while there is no assembly) (shell 1) |
-| `mepmRect` | 104 | в | The rectangle of the 3D window on the page, read once per frame: the overlay projects hundreds of points per drawing, and a read of the lay… |
+| `mepmRect` | 104 | э | The rectangle of the 3D window on the page, read once per frame: the overlay projects hundreds of points per drawing, and a read of the lay… |
 | `mepmProjW` | 113 | э | The screen image of a level point: { x, y (px from the corner of the 3D window), ok } (shell 1) |
-| `mepmRayW` | 119 | в | The ray of the cursor in the level: { o, d } |
+| `mepmRayW` | 119 | э | The ray of the cursor in the level: { o, d } |
 | `mepmRay` | 127 | в | The ray of the cursor in the axes of the assembly |
 | `raySeg` | 135 | — | The nearest points of the ray (o, d) and of the segment [a, b]: { t (along the ray), s (0…1 along the segment), gap, over (mm beyond an end… |
-| `mepmAxisT` | 154 | в | The parameter along the line P0 + t·d (the axes of the assembly) nearest to the ray of the cursor (null when the line is along the ray) |
-| `mepmPickAt` | 169 | в | The part of the assembly under the cursor: the nearest body the ray passes through (a pipe, an arm of a fitting, a fastener) |
+| `mepmAxisT` | 154 | э | The parameter along the line P0 + t·d (the axes of the assembly) nearest to the ray of the cursor (null when the line is along the ray) |
+| `mepmPickAt` | 170 | э | The part of the assembly under the cursor: the nearest body the ray passes through (a pipe, an arm of a fitting, a fastener) |
 | `mepmXPortAt` | 194 | в | The port of another element under the cursor (within 16 px), or null: an item of MEPV.xports |
 | `mepmSurfAt` | 211 | в | A point of a surface of the model under the cursor in the axes of the assembly (a wall, a slab, a fixture), or null |
 | `mepmViewData` | 216 | в | Rebuilds the data of the overlay after a change: the ports of the assembly with their state, the ports of the other elements, the remarks |
 | `mepmGhost3` | 235 | — | The ghost of the parts being inserted as translucent models of the library in the scene (the 3D of the system: the same build as the assemb… |
-| `mepmDraw` | 274 | в | Asks for a redraw of the overlay |
+| `mepmDraw` | 274 | э | Asks for a redraw of the overlay |
 | `mepmOverlayOn` | 278 | в | Creates the overlay canvas over the 3D window and starts its loop (redrawn when the camera or the data change) |
 | `mepmOverlayOff` | 314 | в | Removes the overlay |
 | `mepmMid` | 321 | — | The middle of a part in the axes of the assembly: the middle of its axes (Y.axes), else of its ports, else its place |
@@ -430,7 +429,7 @@ The panel of the simulation of the MEP mode: the button «Симуляция» o
 | `afterChange(order 95)` | 471 | — | → again |
 | `afterRestore(order 95)` | 472 | — | → again |
 
-### src/blocks/mep/index.js (57 строк)
+### src/blocks/mep/index.js (58 строк)
 
 Публичный API блока mep; генерируется tools/imports.js — не править вручную
 

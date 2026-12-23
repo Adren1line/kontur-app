@@ -2949,6 +2949,14 @@
     "mep",
     "assembly"
   ],
+  "1870-re1-riser-edit.test.js": [
+    "mep",
+    "plumbing"
+  ],
+  "1871-re1-riser-browser.test.js": [
+    "mep",
+    "plumbing"
+  ],
   "1690-mep-ui-simple-browser.test.js": [
     "mep",
     "view3d",

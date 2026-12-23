@@ -164,10 +164,10 @@ export function mepmAxisT(ev, P0, d) {
 }
 /**
  * The part of the assembly under the cursor: the nearest body the ray passes through (a pipe, an arm of a fitting, a fastener).
- * Returns { part, s (0…1 along the body), a, b (the ends of the body in the level) } or null.
+ * Returns { part, s (0…1 along the body), a, b (the ends of the body in the level), key (the less, the nearer to the camera) } or null. e — another assembly
+ * of the level instead of the one being edited (a riser: mepm-riser.js).
  */
-export function mepmPickAt(ev) {
-  const e = mepmAsm();
+export function mepmPickAt(ev, e = mepmAsm()) {
   if (!e) return null;
   const R = mepmRayW(ev),
     W = asmW(e);
@@ -580,6 +580,15 @@ function mepmOverlay() {
   // the ghost of the part being inserted or moved
   // the ghost: translucent models of the library in the scene; the two points of a fastener are marked over them
   mepmGhost3(st.ghost && st.ghost.meshes ? st.ghost.meshes : null);
+  // a ghost that is only moved (a handle of the riser is dragged) is not built again: turned by ang about the vertical through the level point o, moved by d
+  const tr = st.ghost && st.ghost.tr;
+  if (MEPV.g3 && MEPV.g3.position) {
+    const { o, ang, d } = tr || { o: [0, 0, 0], ang: 0, d: [0, 0, 0] },
+      c = Math.cos(ang),
+      s = Math.sin(ang);
+    MEPV.g3.position.set(o[0] + d[0] - c * o[0] + s * o[1], o[1] + d[1] - s * o[0] - c * o[1], d[2]);
+    MEPV.g3.rotation.z = ang;
+  }
   if (st.ghost && st.ghost.meshes)
     for (const pt of st.ghost.meshes) if (pt.prm.host) body(pt, 'rgba(37,99,235,.6)', 1, null);
   // the fasteners offered by the step

@@ -11,11 +11,11 @@
 import { bus } from '../../core/bus.js';
 import { S } from '../../core/document.js';
 import { asmW } from '../assembly/index.js';
-import { byId } from '../building/index.js';
+import { byId, lvCur } from '../building/index.js';
 import { mepmXPorts } from './mepm-core.js';
 
-/** The key of the open level in the store of the sketches. */
-const skLv = () => String(S.x && S.x.lv && S.x.lv.cur != null ? S.x.lv.cur : 0);
+/** The key of the level worked on (the open one, or the one put in its place by withLevel) in the store of the sketches. */
+const skLv = () => String(S.x && S.x.lv && S.x.lv.cur != null ? lvCur().id : 0);
 /** The sketch of the system sysId on the open level, or null; make — an empty one is created. */
 export function skOf(sysId, make) {
   const all = S.x && S.x.mepSk;

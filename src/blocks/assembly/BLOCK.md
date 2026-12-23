@@ -19,7 +19,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/assembly/index.js` (73 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (33 из 106) используются только внутри блока.
+Точка входа блока — `src/blocks/assembly/index.js` (74 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (32 из 106) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -73,6 +73,7 @@
 | `asmSystems` | `src/blocks/assembly/asm-ports.js` | mep (1), shell (1) |
 | `routeSolve` | `src/blocks/assembly/asm-route.js` | mep (1) |
 | `routeSteps` | `src/blocks/assembly/asm-route.js` | mep (1) |
+| `routeHits` | `src/blocks/assembly/asm-route-parts.js` | — |
 | `routePart` | `src/blocks/assembly/asm-route-parts.js` | mep (1) |
 | `routeSeries` | `src/blocks/assembly/asm-route-parts.js` | mep (1) |
 | `asmAdd` | `src/blocks/assembly/asm-type.js` | mep (2), shell (1) |

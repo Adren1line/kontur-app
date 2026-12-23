@@ -22,6 +22,7 @@ import {
   asmVariantKind
 } from '../assembly/index.js';
 import { libModelsOf } from '../catalog/index.js';
+import { RS_EDIT } from './asm-riser-edit.js';
 import { RS_VIEW_REC, rsAddLevels, rsIs, rsLinkAll, rsMigrate, rsSpans } from './asm-riser.js';
 import {
   pkmAxes,
@@ -200,7 +201,7 @@ asmSystem(PKA_SYS, {
   /** The kinds of the assemblies of the series with their own view (assembly/asm-type.js asmViewOf): the sewer riser (asm-riser.js). */
   views: { riser: RS_VIEW_REC },
   /** The riser of the series by the command «Стояк» of the MEP mode: through the levels, one assembly a level (asm-riser.js: rsAddLevels). */
-  riser: { add: o => rsAddLevels(o), is: rsIs, levels: rsSpans },
+  riser: { add: o => rsAddLevels(o), is: rsIs, levels: rsSpans, ...RS_EDIT },
   layer: 'Канализация',
   sec: 'Канализация',
   med: 'k',

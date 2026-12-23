@@ -57,6 +57,24 @@ import {
   mepmTurn
 } from './mepm-core.js';
 import { mepmLevelLinks, mepmLevelSync } from './mepm-levels.js';
+import {
+  MEPR,
+  MEPRV,
+  MEP_RSTEE,
+  mepmRiser,
+  mepmRiserDel,
+  mepmRiserField,
+  mepmRiserLeave,
+  mepmRiserMark,
+  mepmRiserPipeAt,
+  mepmRiserR,
+  mepmRiserSelected,
+  mepmRiserSync,
+  mepmRiserTake,
+  mepmRiserTee,
+  mepmRiserTurn,
+  mepmRiserWhole
+} from './mepm-riser.js';
 import { skBuildAsync } from './mepm-sketch-build.js';
 import { MEP_SKETCH, MSK, MSKV, MSK_HINT, skCmd } from './mepm-sketch-ed.js';
 import {
@@ -81,7 +99,7 @@ export const MEPUI = { side() {}, toolbar() {}, hint() {}, dyn() {}, progress() 
 export const MEPC = { list: [], ver: -1 };
 
 const MEP_HINT = {
-  none: 'Щелчок по детали — выбрать её (Shift — добавить, двойной щелчок — всё соединённое); по порту — сделать его активным. Деталь в палитре слева — вставить. Поворот выбранной: R 15°, Q 45°, W 90°, F 180° (Shift — обратно); L — закрепить / открепить. Esc — выйти из режима.',
+  none: 'Щелчок по стояку — взять его целиком (кольцо — повернуть, квадрат на полу — перенести), ещё щелчок — его деталь. Щелчок по детали — выбрать её (Shift — добавить, двойной щелчок — всё соединённое); по порту — сделать его активным. Деталь в палитре слева — вставить. Поворот выбранной: R 15°, Q 45°, W 90°, F 180° (Shift — обратно); L — закрепить / открепить. Esc — выйти из режима.',
   ins: 'Вставка: щелчок по свободному порту (кольцо), по выпуску прибора или стояку (квадрат), по трубе (тройник встанет в разрыв) или в любом месте — деталь встанет в активный порт. Tab — другой порт детали; поворот вокруг оси порта: R — 15°, Q — 45°, W — 90°, F — 180° (Shift — обратно); число — угол поворота.',
   line: 'Труба линией: первая точка — порт, выпуск прибора или точка; вторая — точка, порт или число (длина, мм). Программа нарежет линию на трубы серии. X / Y / Z — вести по оси, Esc — закончить.',
   move1: 'Перенести: выберите детали, затем команду.',
@@ -99,6 +117,7 @@ const MEP_HINT = {
     'Стояк: укажите точку на полу — у стены стояк встанет к ней с зазором под хомут; затем Enter (этот этаж) или этажи «с … по …» / отметки низа и верха.',
   riser2:
     'Стояк: Enter — на этом этаже; два числа — этажи «с … по …» (1 — нижний) или отметки низа и верха, мм от пола этажа. Esc — другая точка.',
+  rstee: 'Тройник стояка: щёлкните по трубе стояка на нужной высоте. Esc — отмена.',
   wpwall: 'Рабочая плоскость: щёлкните по стене.',
   wpfree: 'Рабочая плоскость по двум точкам: первая точка на полу.',
   align:
@@ -139,6 +158,7 @@ export function mepmRefresh() {
   if (!e) MEPM.asm = null;
   e = mepmAsm();
   st.sel = e ? st.sel.filter(id => asmPart(e, id)) : [];
+  mepmRiserSync();
   let checks = [];
   try {
     checks = e ? asmChecks(e) : [];
@@ -168,10 +188,10 @@ function mepmOp(fn, dock) {
   const e = mepmAsm(),
     Y = mepmSys();
   if (!e || MEPM.ro) return [];
-  // the parts of a riser are laid out by its parameters (plumbing/asm-riser.js): they are not edited one by one
+  // the parts of a riser are laid out by its parameters: its own edits are in mepm-riser.js
   if (asmViewOf(e)) {
     log(
-      'Детали стояка раскладываются по его параметрам: высоты тройников, верх и низ — кнопками ▲ ▼ у детали или в свойствах',
+      'Для стояка: тройник, выпуск и ревизию поворачивайте кольцом или R / Q / W / F, высоту меняйте ручкой или числом, «+ Тройник» — новый отвод. Трубы и хомуты встанут сами',
       true
     );
     return [];
@@ -249,6 +269,12 @@ const MEP_INS = {
     const e = mepmAsm();
     const pk = e ? mepmPickAt(ev) : null;
     const pt = pk ? asmPart(e, pk.part) : null;
+    // a pipe of a riser: the tee becomes a tee of the riser
+    const rs = T.ports >= 2 ? mepmRiserPipeAt(ev) : null;
+    if (rs && (!pk || rs.key < pk.key)) {
+      const fit = mepmRiserR(rs.e).fits(T.prm);
+      if (fit) return { rs, fit };
+    }
     if (pt && pt.prm.len != null && T.ports >= 3) return { cut: { id: pt.id, t: mepmAlong(pt, pk), z: pt.r[2] } };
     if (MEPM.port) return { act: true, ref: MEPM.port };
     return { free: true };
@@ -263,6 +289,8 @@ const MEP_INS = {
     MEPV.tip = '';
     MEPV.tipAt = null;
     st.cur = null;
+    MEPR.mark = null;
+    if (g.rs) mepmRiserMark(g.rs, `${T.n} → «${g.rs.e.name}», ${g.rs.z} мм`);
     if (g.busy) MEPV.tip = 'Порт уже соединён';
     else if (g.ref && e) {
       const tp = asmPart(e, g.ref.part);
@@ -297,6 +325,15 @@ const MEP_INS = {
     let e = mepmAsm();
     const g = MEP_INS.target(ev, T);
     if (g.busy) return log('Порт уже соединён: сначала разъедините его', true);
+    if (g.rs) {
+      const a = MEPM.ang;
+      MEPM.ang = 0;
+      MEPR.mark = null;
+      MEPED.tool(null);
+      if (g.fit.k === 'tee') return mepmRiserTee(g.rs.e, g.rs.z, { ...g.fit, a: -a });
+      mepmRiserTake(g.rs.e.id);
+      return mepmRiserField('rev', g.rs.z);
+    }
     if (g.ref) {
       let res = null;
       mepmOp(a => {
@@ -1123,47 +1160,6 @@ function mepmPlaneLook() {
   req3();
 }
 
-/**
- * The handle of a riser being edited in the mode: the part id of the riser (a tee — its height, the highest pipe — the head, the lowest — the foot)
- * goes up or down by dz mm; the riser lays its parts out again (one undo step). Returns what was changed: 'tee' | 'top' | 'zb' | ''.
- */
-export function mepmRiserNudge(id, dz) {
-  const e = mepmAsm();
-  const V = e ? asmViewOf(e) : null;
-  const k = e && V ? mepmRiserGrip(e, id) : null;
-  if (!k) return '';
-  pushUndo();
-  let path;
-  if (k.tee != null) {
-    e.cfg.tees[k.tee].z = Math.round((+e.cfg.tees[k.tee].z || 0) + dz);
-    path = `cfg.tees.${k.tee}.z`;
-  } else {
-    e.cfg[k.k] = Math.round((+e.cfg[k.k] || 0) + dz);
-    path = 'cfg.' + k.k;
-  }
-  if (V.onSet) V.onSet(e, path);
-  changed();
-  MEPM.ed.sel = asmPart(e, id) ? [id] : [];
-  mepmRefresh();
-  return k.tee != null ? 'tee' : k.k;
-}
-/** What the part id of the riser e is a handle of: { tee (the index in cfg.tees), z } | { k: 'top' | 'zb', z } | null. */
-export function mepmRiserGrip(e, id) {
-  const m = /^T(\d+)e?$/.exec(id || '');
-  if (m) {
-    const i = (e.cfg.tees || []).findIndex(t => String(t.id) === m[1]);
-    return i >= 0 ? { tee: i, z: +e.cfg.tees[i].z || 0 } : null;
-  }
-  const pt = asmPart(e, id);
-  if (!pt || pt.k !== 'run') return null;
-  const runs = e.parts.filter(x => x.k === 'run');
-  const hi = x => Math.max(x.p[2], x.p[2] + x.r[2][2] * x.prm.len);
-  if (hi(pt) >= Math.max(...runs.map(hi)) - 0.5) return { k: 'top', z: +e.cfg.top || 0 };
-  const lo = x => Math.min(x.p[2], x.p[2] + x.r[2][2] * x.prm.len);
-  if (lo(pt) <= Math.min(...runs.map(lo)) + 0.5) return { k: 'zb', z: +e.cfg.zb || 0 };
-  return null;
-}
-
 /** The fixing of a fastener in words: «Хомут DN50 → стена, шпилька 120 мм». */
 export function mepmFixText(prm) {
   const where =
@@ -1215,11 +1211,12 @@ const MEP_VIEW = {
   addPipe: () => null,
   xf: (n, map) => asmXf(mepmKit(), n, map),
   group: (c, id) => asmGroup(c, id),
-  onSelect: () => {
+  onSelect: ids => {
     MEPV.tip = '';
+    mepmRiserSelected(ids);
   },
   cmd: name => mepmCmd(name),
-  rotKey: ev => mepmPartTurn(MEPM.ed.sel[0], mepmTurnStep(ev) || (ev.shiftKey ? -15 : 15)),
+  rotKey: ev => mepmTurnSel(mepmTurnStep(ev) || (ev.shiftKey ? -15 : 15)),
   selKey: ev => {
     const st = MEPM.ed;
     if (/^[lLдД]$/.test(ev.key) && st.sel.length) {
@@ -1227,8 +1224,8 @@ const MEP_VIEW = {
       return true;
     }
     const d = mepmTurnStep(ev);
-    if (!d || st.sel.length !== 1) return false;
-    mepmPartTurn(st.sel[0], d);
+    if (!d || (st.sel.length !== 1 && !mepmRiserWhole())) return false;
+    mepmTurnSel(d);
     return true;
   },
   dynOpen: ch => MEPUI.dyn(ch),
@@ -1238,12 +1235,20 @@ const MEP_VIEW = {
     clamp: MEP_CLAMP,
     wallpt: MEP_WALLPT,
     riser: MEP_RISER,
+    rstee: MEP_RSTEE,
     align: MEP_ALIGN,
     sketch: MEP_SKETCH
   }
 };
 /** The common editor of an assembly over the main 3D scene. */
 export const MEPED = asmEditor(MEPM.ed, MEP_VIEW);
+Object.assign(MEPRV, {
+  refresh: () => mepmRefresh(),
+  select: ids => MEPED.select(ids),
+  tool: T => MEPED.tool(T),
+  hint: t => MEPUI.hint(t),
+  side: () => MEPUI.side()
+});
 /** The assembling by the sketch that goes on: on — its promise, o — { stop }. */
 const SKJOB = { on: null, o: null };
 /** Stops the assembling by the sketch that goes on (Esc): the document stays as it was. Returns true when there was one. */
@@ -1318,6 +1323,7 @@ export async function mepmWideAt(key) {
 /** Arms the insert of a part of the palette: item { kind, prm, n, fit }. */
 export function mepmArm(item) {
   if (MEPM.ro) return;
+  mepmRiserLeave();
   const Y = mepmSys();
   const probe = Y.kit.make(item.kind, { prm: item.prm });
   MEPM.ang = 0;
@@ -1334,6 +1340,7 @@ export function mepmArm(item) {
 /** Starts the command «Труба линией» of DN d (from the active port when there is one). */
 export function mepmLineTool(d) {
   if (MEPM.ro) return;
+  mepmRiserLeave();
   const st = MEPM.ed;
   const act =
     MEPM.port && st.ports.find(q => q.part === MEPM.port.part && q.port === MEPM.port.port && q.state === 'free');
@@ -1344,6 +1351,10 @@ export function mepmLineTool(d) {
     A: null,
     xa: null
   });
+}
+/** Turns what is selected by a step of the keys, of the buttons or of the menu: ↻ of a riser is clockwise seen from above (mepm-riser.js counts counterclockwise). */
+export function mepmTurnSel(deg) {
+  return mepmRiser() ? mepmRiserTurn(-deg) : mepmPartTurn(MEPM.ed.sel[0], deg);
 }
 /** Turns the part id by deg degrees about its joined port (a fastener — about its pipe). */
 export function mepmPartTurn(id, deg) {
@@ -1452,6 +1463,8 @@ export function mepmCmd(name, arg) {
   if (name === 'redo') return redo();
   if (MEPM.ro) return;
   if (/^sk[a-z]+$/.test(name) && name !== 'sketch') return skCmd(name, arg);
+  // these commands work on an assembly of parts: a riser that was taken gives way to the one edited before it
+  if (/^(sketch|move|copy|conn|disc|clamp|align|dock|offer)$/.test(name) && mepmRiserLeave()) return mepmCmd(name, arg);
   switch (name) {
     case 'sel':
       return MEPED.tool(null);
@@ -1472,6 +1485,8 @@ export function mepmCmd(name, arg) {
       return MEPED.tool({ k: 'wallpt', id: arg });
     case 'riser':
       return MEPED.tool({ k: 'riser', A: null });
+    case 'rstee':
+      return MEPED.tool({ k: 'rstee' });
     case 'align': {
       // at a part: its single free port is the first one
       const one = e && st.sel.length === 1 ? asmPart(e, st.sel[0]) : null;
@@ -1497,6 +1512,7 @@ export function mepmCmd(name, arg) {
       return mepmPlaneLook();
     case 'del':
       if (!e || !st.sel.length) return log('Удалить: выберите детали');
+      if (mepmRiser()) return mepmRiserDel(st.sel.slice());
       {
         const ids = st.sel.slice();
         st.sel = [];
@@ -1576,6 +1592,14 @@ export function mepmCmd(name, arg) {
   }
 }
 
+/** The turns of the menu of the right button with their keys. */
+const MEP_TURNS = [
+  [15, 'R'],
+  [-15, 'Shift+R'],
+  [45, 'Q'],
+  [90, 'W'],
+  [180, 'F']
+];
 /**
  * The items of the menu of the right button over the 3D window in the MEP mode (null — the mode is off: the menu of the program): the part under the
  * cursor x, y (screen) is selected when it is not; then «Закрепить / Открепить», the turns by 15 / 45 / 90 / 180°, the end a pipe keeps, «Удалить».
@@ -1589,8 +1613,9 @@ export function mepmCtxItems(x, y) {
     if (x < R.left || x > R.right || y < R.top || y > R.bottom) return null;
   }
   const e = mepmAsm(),
-    st = MEPM.ed;
-  const pk = e && x != null ? mepmPickAt({ clientX: x, clientY: y }) : null;
+    st = MEPM.ed,
+    rs = mepmRiser();
+  const pk = e && x != null && !(rs && mepmRiserWhole()) ? mepmPickAt({ clientX: x, clientY: y }) : null;
   if (pk && pk.part && !st.sel.includes(pk.part)) MEPED.select([pk.part]);
   const out = [];
   if (!e || !st.sel.length) {
@@ -1599,19 +1624,22 @@ export function mepmCtxItems(x, y) {
   }
   const Y = mepmSys();
   const one = st.sel.length === 1 ? asmPart(e, st.sel[0]) : null;
+  if (rs) {
+    out.push({ h: one ? Y.kit.name(e, one) : `Стояк «${e.name}»` });
+    if (!one || (Y.riser.part(e, one.id) || {}).a != null) {
+      out.push({ h: 'Повернуть вокруг оси стояка' });
+      for (const [d, k] of MEP_TURNS) out.push({ a: 'turn:' + d, n: (d < 0 ? '↺ ' : '↻ ') + Math.abs(d) + '°', k });
+    }
+    out.push({ h: '' }, { a: 'rstee', n: '+ Тройник', k: '' });
+    if (one) out.push({ a: 'del', n: 'Удалить', k: 'Del' });
+    return out;
+  }
   const all = st.sel.every(id => (asmPart(e, id) || {}).lock);
   out.push({ h: one ? (Y.kit.name ? Y.kit.name(e, one) : one.k) : `Выбрано деталей: ${st.sel.length}` });
   out.push({ a: all ? 'unlock' : 'lock', n: all ? 'Открепить' : 'Закрепить', k: 'L' });
   if (one) {
     out.push({ h: 'Повернуть вокруг оси порта' });
-    for (const [d, k] of [
-      [15, 'R'],
-      [-15, 'Shift+R'],
-      [45, 'Q'],
-      [90, 'W'],
-      [180, 'F']
-    ])
-      out.push({ a: 'turn:' + d, n: (d < 0 ? '↺ ' : '↻ ') + Math.abs(d) + '°', k });
+    for (const [d, k] of MEP_TURNS) out.push({ a: 'turn:' + d, n: (d < 0 ? '↺ ' : '↻ ') + Math.abs(d) + '°', k });
     if (one.prm.len != null) {
       out.push({ h: 'При изменении длины держать' });
       for (const [v, n] of [
@@ -1630,7 +1658,7 @@ export function mepmCtxItems(x, y) {
 /** Runs an item of the menu of the right button of the MEP mode (mepmCtxItems). */
 export function mepmCtxRun(a) {
   const st = MEPM.ed;
-  if (a.startsWith('turn:')) return st.sel.length === 1 && mepmPartTurn(st.sel[0], +a.slice(5));
+  if (a.startsWith('turn:')) return (st.sel.length === 1 || mepmRiserWhole()) && mepmTurnSel(+a.slice(5));
   if (a.startsWith('hold:')) return mepmCmd('hold', a.slice(5) || null);
   return mepmCmd(a);
 }

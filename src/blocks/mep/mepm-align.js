@@ -693,7 +693,8 @@ export function mepmAlignPlan(Y, e, A, B) {
         ? `Нужен переход: ${[j.via.art, j.via.name].filter(Boolean).join(' ')} — поставьте его на один из портов`
         : ''
     };
-  const base = () => alnClone({ parts: e.parts, links: e.links, ext: e.ext || [] });
+  // with the place of the assembly: the port of another element is brought into its axes (alnTarget)
+  const base = () => alnClone({ p: e.p, z: e.z, rot: e.rot, parts: e.parts, links: e.links, ext: e.ext || [] });
   const done = (m, stage, lines, extra) => alnDone(Y, e, m.c, stage, lines, extra);
   // already together: only the link
   const g0 = alnLen(alnSub(fa.q.p, T0.p)),

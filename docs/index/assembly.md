@@ -170,7 +170,7 @@ What the solver of the sketched routes (asm-route.js) stands on: the graph of a 
 | `rtInside` | 227 | в | Is the point p ([x, y]) in the polygon of the plan |
 | `polyGap` | 229 | — | The distance in the plan from the segment a–b ([x, y]) to the polygon, mm: negative inside (by how much the nearer end or the middle lies i… |
 | `clipZ` | 257 | — | The part of the segment a–b between the heights z0 and z1: [a', b'] or null |
-| `routeHits` | 272 | в | What the body { a, b, r, level (a level piece of a pipe) } goes into: [{ o (the obstacle), n (its name), mm (how deep), soft, k: 'prism' \|… |
+| `routeHits` | 272 | э | What the body { a, b, r, level (a level piece of a pipe) } goes into: [{ o (the obstacle), n (its name), mm (how deep), soft, k: 'prism' \|… |
 
 ### src/blocks/assembly/asm-route-guide.js (420 строк)
 

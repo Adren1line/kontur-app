@@ -687,7 +687,7 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `LV` | 27 | э | levels (этажи) (views 6, io 3, samples 3, electrical 2, hvac 2, mep 2, shell 1) |
-| `lvCur` | 40 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (plumbing 8, hvac 6, mep 4, samples 4, electrical 3, commands 2, io 2, shell 2, views 2, heating 1, view3d 1) |
+| `lvCur` | 40 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (plumbing 8, hvac 6, mep 5, samples 4, electrical 3, commands 2, io 2, shell 2, views 2, heating 1, view3d 1) |
 | `lvById` | 45 | э |  |
 | `lvSorted` | 48 | — |  |
 | `lvBelow` | 53 | в |  |

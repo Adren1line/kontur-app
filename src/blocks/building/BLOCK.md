@@ -182,7 +182,7 @@
 | `levelsState` | `src/blocks/building/slabs/levels.js` | samples (3), io (1) |
 | `LV` | `src/blocks/building/slabs/levels.js` | views (6), io (3), samples (3), electrical (2), hvac (2), mep (2), shell (1) |
 | `lvById` | `src/blocks/building/slabs/levels.js` | — |
-| `lvCur` | `src/blocks/building/slabs/levels.js` | plumbing (8), hvac (6), mep (4), samples (4), electrical (3), commands (2), io (2), shell (2), views (2), heating (1), view3d (1) |
+| `lvCur` | `src/blocks/building/slabs/levels.js` | plumbing (8), hvac (6), mep (5), samples (4), electrical (3), commands (2), io (2), shell (2), views (2), heating (1), view3d (1) |
 | `lvEntById` | `src/blocks/building/slabs/levels.js` | view3d (1) |
 | `lvMark` | `src/blocks/building/slabs/levels.js` | plumbing (1) |
 | `lvShow3D` | `src/blocks/building/slabs/levels.js` | mep (1) |

@@ -1,10 +1,11 @@
 // Публичный API блока mep; генерируется tools/imports.js — не править вручную.
-export { mepmAlignChain } from './mepm-align.js';
+export { mepmAlignChain, mepmAlignPlan } from './mepm-align.js';
 export {
   MEPM,
   mepmAsm,
   mepmInsert,
   mepmLenKeep,
+  mepmLockGuard,
   mepmPartInfo,
   mepmPorts,
   mepmRun,
@@ -48,10 +49,10 @@ export {
   mepmSystem,
   mepmVariant
 } from './mepm-mode.js';
-export { skBuild, skSolve } from './mepm-sketch-build.js';
+export { skBuild, skCommit, skSolve } from './mepm-sketch-build.js';
 export { MSK, skCmd, skSelect } from './mepm-sketch-ed.js';
 export { skAddLine, skAt, skMove, skOf, skPorts } from './mepm-sketch.js';
-export { MEPV, mepmProjW, mepmW } from './mepm-view.js';
+export { MEPV, mepmAxisT, mepmDraw, mepmPickAt, mepmProjW, mepmRayW, mepmRect, mepmW } from './mepm-view.js';
 export { SIMK, mepsimNet, mepsimScn, mepsimScnDo, simHyd, simSolve } from './mepsim-core.js';
 export { mepsimOpen } from './mepsim-ui.js';
 export { MEPSIM, mepsimRate, mepsimRun, mepsimStop } from './mepsim-view.js';

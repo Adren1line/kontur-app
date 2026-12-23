@@ -15,26 +15,26 @@ Upgrades older project data (fields added in later versions) when a project is l
 | `settleDefaults` | 44 | в | Writes the defaults that the panel of an element fills in lazily (so the project file does not depend on what was looked at) |
 | `migrate.step(order 95)` | 52 | — | a project is opened: every element gets its panel defaults once |
 
-### src/core/doc-sanitize.js (452 строк)
+### src/core/doc-sanitize.js (454 строк)
 
 Checks a project or a catalogue model read from outside (a file, the browser's autosave, a library, the converter) before it becomes the document: the first of…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `plainToken` | 57 | — | True for a string with no markup characters (quotes, angle brackets, &, =, ;, backslash, braces, control codes) |
-| `safeCol` | 60 | э | A colour safe in markup and CSS: #rgb / #rrggbb / #rrggbbaa; otherwise the fallback (default '#d9dde3') (shell 9, electrical 3, views 3, furniture 1) |
-| `docColor` | 62 | — | A colour value of a document: #hex, rgb()/hsl() of numbers or a plain word ('white', 'белый'); otherwise null |
-| `safeImg` | 70 | э | A picture safe as src: a data:image/(png\|jpeg\|webp);base64 URL within the size limit; otherwise null (views 3) |
-| `safePdf` | 75 | — | A PDF safe as a stored file: a data:application/pdf;base64 URL within the size limit; otherwise null |
-| `safeUrl` | 81 | э | A web address safe to put into a link: http or https only, no spaces or control codes, at most 2000 characters; otherwise '' (views 1) |
-| `sanVal` | 94 | — | Generic walk of a value: returns the cleaned value (undefined — drop the field) |
-| `sanEnts` | 182 | — | An element list: elements without an integer id or with a type that is not a plain token are dropped |
-| `sanPics` | 210 | — | The picture store of the sheets (S.x.pics, blocks/views/pic-store) and the items `pic`: only plain references, data:image/(png\|jpeg\|webp) p… |
-| `sanHelp` | 252 | — | The help of the elements (S.x.help, blocks/views/help-store) and the store of the files (S.x.files, PDF): an item holds a kind from the lis… |
-| `sanX` | 309 | — | S.x lists with their own rules (after the generic walk): ids and numbers that the interface puts into markup |
-| `docSanitize` | 358 | — | Cleans a parsed project (the object restore() reads) in place of trust: returns a new object; stats of what was changed are in the non-enum… |
-| `docParse` | 391 | в | Parses a project JSON string with the size limit and cleans it (docSanitize) |
-| `assetSanitize` | 401 | э | Cleans a catalogue model read from outside (project file, library, converter): numbers, colours, thumbnail, meshes and hull of the right ty… (io 2, shell 1) |
+| `plainToken` | 59 | — | True for a string with no markup characters (quotes, angle brackets, &, =, ;, backslash, braces, control codes) |
+| `safeCol` | 62 | э | A colour safe in markup and CSS: #rgb / #rrggbb / #rrggbbaa; otherwise the fallback (default '#d9dde3') (shell 9, electrical 3, views 3, furniture 1) |
+| `docColor` | 64 | — | A colour value of a document: #hex, rgb()/hsl() of numbers or a plain word ('white', 'белый'); otherwise null |
+| `safeImg` | 72 | э | A picture safe as src: a data:image/(png\|jpeg\|webp);base64 URL within the size limit; otherwise null (views 3) |
+| `safePdf` | 77 | — | A PDF safe as a stored file: a data:application/pdf;base64 URL within the size limit; otherwise null |
+| `safeUrl` | 83 | э | A web address safe to put into a link: http or https only, no spaces or control codes, at most 2000 characters; otherwise '' (views 1) |
+| `sanVal` | 96 | — | Generic walk of a value: returns the cleaned value (undefined — drop the field) |
+| `sanEnts` | 184 | — | An element list: elements without an integer id or with a type that is not a plain token are dropped |
+| `sanPics` | 212 | — | The picture store of the sheets (S.x.pics, blocks/views/pic-store) and the items `pic`: only plain references, data:image/(png\|jpeg\|webp) p… |
+| `sanHelp` | 254 | — | The help of the elements (S.x.help, blocks/views/help-store) and the store of the files (S.x.files, PDF): an item holds a kind from the lis… |
+| `sanX` | 311 | — | S.x lists with their own rules (after the generic walk): ids and numbers that the interface puts into markup |
+| `docSanitize` | 360 | — | Cleans a parsed project (the object restore() reads) in place of trust: returns a new object; stats of what was changed are in the non-enum… |
+| `docParse` | 393 | в | Parses a project JSON string with the size limit and cleans it (docSanitize) |
+| `assetSanitize` | 403 | э | Cleans a catalogue model read from outside (project file, library, converter): numbers, colours, thumbnail, meshes and hull of the right ty… (io 2, shell 1) |
 
 ### src/core/doc-schema.js (70 строк)
 

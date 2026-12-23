@@ -48,6 +48,28 @@ const RK_DIR = {
   backleft: [-Math.SQRT1_2, -Math.SQRT1_2],
   backright: [Math.SQRT1_2, -Math.SQRT1_2]
 };
+/**
+ * The direction [x, y] of the branch t of a riser in its axes: by its own angle t.a (degrees round the axis of the riser seen from above, 0 — from the wall,
+ * counterclockwise: «влево» is 90) when it was turned by hand, else by its side t.dir (one of the eight of RK_DIR).
+ */
+export function rkDirXY(t) {
+  if (t.a == null || !isFinite(+t.a)) return RK_DIR[t.dir] || RK_DIR.front;
+  const r = (+t.a * Math.PI) / 180;
+  return [-Math.sin(r), Math.cos(r)];
+}
+/** The angle of a branch in the degrees of rkDirXY, −180 < a ≤ 180: its own one, or that of its side. */
+export function rkAngOf(t) {
+  const d = rkDirXY(t);
+  const a = Math.round(((Math.atan2(-d[0], d[1]) * 180) / Math.PI) * 100) / 100;
+  return a <= -180 ? a + 360 : a + 0;
+}
+/** The side of RK_DIR nearest to the angle a (degrees of rkDirXY). */
+export function rkSideOf(a) {
+  const d = rkDirXY({ a });
+  return Object.keys(RK_DIR).reduce((m, k) =>
+    RK_DIR[k][0] * d[0] + RK_DIR[k][1] * d[1] > RK_DIR[m][0] * d[0] + RK_DIR[m][1] * d[1] + 1e-9 ? k : m
+  );
+}
 /** Two branches stand in one fitting (a cross) when their heights differ by no more than this, mm. */
 const RK_PAIR = 10;
 /** The unit vector to the wall (the nut of the clamps looks at the wall: the wall is at y = 0 of the riser). */
@@ -102,7 +124,7 @@ const rkOut = (A, q, d) => (q[0] - A[0]) * d[0] + (q[1] - A[1]) * d[1];
  */
 function rkTee(e, T, zc) {
   const y = e.cfg.y,
-    d = RK_DIR[T.dir] || RK_DIR.front,
+    d = rkDirXY(T),
     dir = [d[0], d[1], 0],
     A = [0, y, zc];
   const ang = T.ang == 45 ? 45 : 87.5;
@@ -167,13 +189,13 @@ function rkTee(e, T, zc) {
 function rkCrossFit(e, T1, T2, zc) {
   const y = e.cfg.y,
     A = [0, y, zc];
-  const d1 = RK_DIR[T1.dir] || RK_DIR.front,
-    d2 = RK_DIR[T2.dir] || RK_DIR.front;
+  const d1 = rkDirXY(T1),
+    d2 = rkDirXY(T2);
   const dot = d1[0] * d2[0] + d1[1] * d2[1];
   let m = null,
     xf = null,
     ids = null;
-  if (dot < -0.9) {
+  if (dot < -0.99999) {
     if (T1.dn !== RK_D || T2.dn !== RK_D) return null;
     m = pkFind(
       'cross',
@@ -182,12 +204,12 @@ function rkCrossFit(e, T1, T2, zc) {
     if (!m) return null;
     xf = pkJob(m, 't', A, pkPort(m, 't').dir, pkPort(m, 'x').dir, [0, 0, 1], [d1[0], d1[1], 0]).xf;
     ids = ['x', 'y'];
-  } else if (Math.abs(dot) < 0.1) {
+  } else if (Math.abs(dot) < 0.005) {
     // the wider branch first (the record has x ≥ y)
     const sw = T2.dn > T1.dn;
     const [X, Y] = sw ? [T2, T1] : [T1, T2];
-    const dx = RK_DIR[X.dir] || RK_DIR.front,
-      dy = RK_DIR[Y.dir] || RK_DIR.front;
+    const dx = rkDirXY(X),
+      dy = rkDirXY(Y);
     const c = pkCross(
       { dir: [0, 0, 1], d: RK_D },
       { dir: [0, 0, -1], d: RK_D },
@@ -244,7 +266,9 @@ function rkRevFit(e, zm) {
   const pa = pkPort(m, 'a'),
     pb = pkPort(m, 'b');
   const zo = zm - pb.p[2] / 2;
-  const xf = fitXf([0, y, zo], [0, 0, 0], [0, 0, 1], [1, 0, 0], [0, 0, 1], [0, 1, 0]);
+  // the cleanout looks from the wall, or where the riser was turned to (cfg.revA, degrees of rkDirXY)
+  const d = rkDirXY({ a: +e.cfg.revA || 0 });
+  const xf = fitXf([0, y, zo], [0, 0, 0], [0, 0, 1], [1, 0, 0], [0, 0, 1], [d[0], d[1], 0]);
   return {
     kind: 'rev',
     zc: zm,
@@ -350,7 +374,7 @@ export function rkPorts(e, tees) {
   for (const f of fits)
     for (const p of f.ports) {
       const t = tees[p.i],
-        d = RK_DIR[t.dir] || RK_DIR.front;
+        d = rkDirXY(t);
       out[p.i] = {
         s: 'k',
         d: t.dn,
@@ -540,7 +564,7 @@ function rkDrawParam(mb, e, f, col, tees) {
   mb.cyl(0, y, f.zc - 110, f.zc + 110, 59, col, 24);
   for (const p of f.ports) {
     const t = tees[p.i],
-      d = RK_DIR[t.dir] || RK_DIR.front;
+      d = rkDirXY(t);
     const dz = t.ang == 45 ? 130 * 0.7 : 0;
     mb.sweep(
       [

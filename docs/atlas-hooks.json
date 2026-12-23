@@ -5626,7 +5626,7 @@
       "title": "Стояк канализации — сборка вида «стояк»: параметры, раскладка деталей, порты тройников, перевод старого стояка",
       "when": "нужно поправить стояк канализации (детали, тройники, ревизии, выпуск, верх, хомуты), его знак и свойства, порты тройников для автотрассы, перевод старого стояка riserK или стояки демо-проектов",
       "where": "src/blocks/plumbing/asm-riser.js: `rsNew`, `rsCfg`, `rsBuild` (раскладка `rkLayout` из riser-sewer.js → детали `pkmPutItems` / `pkmSeat` из asm-sewer-mep.js, `rsFoot`, `rsHead`, `rsClamps`), `rsPorts` (поставщик `portsBy` в pipes.js), `rsAddLevels` / `rsSpans` / `rsRevLevels` (через этажи), `rsLinkAll`, `rsMigrate` / `rsFromFix` (migrate.step 57 в asm-sewer.js), `rsDemo`, `rsHull` (препятствие автотрассы), запись вида `RS_VIEW_REC` (draw, panel, onSet, action, checks) — регистрируется в `asmSystem('polokal', { views: { riser }, riser: { add, is, levels } })`; хук вида сборки — `asmViewOf(e)` в assembly/asm-type.js; автотрасса — `sewerGenerate` (sewer-gen.js) перестраивает стояки, чьи `cfg.tees` изменились",
-      "how": "Стояк — элемент `asm` с `view: 'riser'` и `cfg` старого стояка (`tees` с `id`, `rev`, `y`, `top`, свои `zb`, `foot`, `head`, `clamps`, `rid`, `num`); оси — x вдоль стены, y от стены в помещение, правые (старый riserK был зеркальным: rot + π, «влево» ↔ «вправо»). Детали не правятся руками: любая правка параметров — `rsBuild(e)`; имена деталей постоянные ('T<id>', 'RV', 'P<run>_<n>', 'FT', 'CP', 'C<n>'), стыковки веток по «деталь:порт» переживают перестройку. Стояк этажа — одна сборка; верх нижнего — в раструбе верхнего (поправка на глубину раструба `rsHeadSeat`), связь этажей — `uiHooks.asmLevelJoin` (mepm-levels.js). Нет детали серии — `rsBuild` возвращает ok: false, старый стояк остаётся с замечанием (checks-plumbing.js, правило fix-riserk)",
+      "how": "Стояк — элемент `asm` с `view: 'riser'` и `cfg` старого стояка (`tees` с `id`, `rev`, `y`, `top`, свои `zb`, `foot`, `head`, `clamps`, `rid`, `num`); оси — x вдоль стены, y от стены в помещение, правые (старый riserK был зеркальным: rot + π, «влево» ↔ «вправо»). Детали раскладываются по параметрам: любая правка — параметры и `rsBuild(e)` (правка в MEP-режиме — хук re1-riser-edit); имена деталей постоянные ('T<id>', 'RV', 'P<run>_<n>', 'FT', 'CP', 'C<n>'), стыковки веток по «деталь:порт» переживают перестройку. Стояк этажа — одна сборка; верх нижнего — в раструбе верхнего (поправка на глубину раструба `rsHeadSeat`), связь этажей — `uiHooks.asmLevelJoin` (mepm-levels.js). Нет детали серии — `rsBuild` возвращает ok: false, старый стояк остаётся с замечанием (checks-plumbing.js, правило fix-riserk)",
       "tests": [
         "1670-riser-tool-levels",
         "1671-riser-old-project",
@@ -5659,6 +5659,27 @@
       ],
       "nav": true,
       "from": "TASK-mrs1"
+    },
+    {
+      "id": "re1-riser-edit",
+      "target": {
+        "kind": "block",
+        "name": "mep"
+      },
+      "title": "MEP-режим: правка стояка — взять, повернуть, перенести, высоты, тройники, ветки за стояком",
+      "when": "нужно поправить выбор стояка щелчком, кольцо поворота, ручку на полу и ручки высоты, карточку стояка, «+ Тройник», угол тройника, что происходит с ветками после правки стояка (пересборка по эскизу, «Выставить», «отстыкована», «Вернуть»)",
+      "where": "src/blocks/mep/mepm-riser.js: `mepmRiserTap` (щелчок), `mepmRiserDo` (одна правка: шаг отмены, раскладка, ветки), `rsFollow` → `rsBySketch` / `rsByHand` / `rsHits` (коллизии ручной ветки), `mepmRiserTurn` / `mepmRiserMoveTo` / `mepmRiserSet` / `mepmRiserField` / `mepmRiserTee` / `mepmRiserDel`, `mepmRiserHandles` + `mepmRiserDragOn` + `rsDraw` (ручки), `MEP_RSTEE` (команда «+ Тройник»); карточка и панель — mepm-riser-ui.js; параметры — src/blocks/plumbing/asm-riser-edit.js `RS_EDIT` (доступ — `asmSys(sys).riser`: of, lay, turn, turnPart, part, set, place, teeAdd, del, ports); направление отвода — `rkDirXY` / `rkAngOf` / `rkSideOf` в riser-sewer.js; закреплённый рукой тройник для «Собрать» — `pkrTaps` в asm-sewer-route.js",
+      "how": "Рама стояка принадлежит стене (cfg.y — от стены до оси), поэтому поворот меняет не rot, а углы того, что смотрит вбок: `cfg.tees[i].a`, `cfg.footA`, `cfg.revA` — градусы вокруг оси, 0 — от стены, против часовой сверху; `cfg.turn` — сумма поворотов для карточки; `dir` — ближайшая из 8 сторон (старые проекты и список). Ось, трубы, хомуты и связи этажей стоят. `tees[i].hz` — высота задана рукой. «Собрать» берёт тройник с `a` / `hz` как он стоит. Стыковки переносятся по id тройника (`ports`): имя порта меняется при 45° ↔ 87,5° и в крестовине. Ветка по эскизу — `skSolve` + `skCommit(…, inner)`, ручная — `mepmAlignPlan` к дну раструба с прежним уклоном конца; хуже по коллизиям (`routeHits`) или двинулась бы закреплённая деталь — остаётся на месте, запись в `MEPR.torn`. Во время перетаскивания двигается только призрак (`ghost.tr` — поворот и сдвиг готовой группы), расчёт — на отпускании",
+      "tests": [
+        "1870-re1-riser-edit",
+        "1871-re1-riser-browser"
+      ],
+      "rules": [
+        "R13",
+        "R14"
+      ],
+      "nav": true,
+      "from": "TASK-re1"
     },
     {
       "id": "nav-mep-ui-1",

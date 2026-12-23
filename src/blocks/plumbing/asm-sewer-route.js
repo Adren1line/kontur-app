@@ -250,15 +250,23 @@ function pkrFreeTees(e, skip) {
 /**
  * The heights [[lo, hi], …] of the seat of one more tee DN dn on the riser e with the tees `old`, mm: where it fits and every part of the riser stands
  * as it is meant to (beside another fitting the parts are pushed home, asm-riser.js rsBuild), and the places of its branch by the sides at the height 0: { ts, sides }.
+ * by — a tee of the riser set by hand: its own angle (by.a) is the only side, its angle 87,5° and its height (by.hz) stay.
  */
-function pkrTapFit(e, old, dn, zTop) {
+function pkrTapFit(e, old, dn, zTop, by = null) {
   // a copy of the riser without its clamps: what its branches stand at with one more tee
   const seats = tees => {
     const c = JSON.parse(JSON.stringify(e));
     Object.assign(c.cfg, { tees: tees.map(t => ({ ...t })), clamps: 0 });
     return rsBuild(c).ok ? asmPortsW(c).filter(x => /^T/.test(x.part) && x.port.conn === 'sock' && x.id === 'b') : null;
   };
-  const tee = (z, dir) => ({ z, dn, ang: 45, dir, id: 9999 });
+  const tee = (z, dir) => ({
+    z,
+    dn,
+    ang: by && by.ang == 90 ? 90 : 45,
+    dir,
+    ...(by && by.a != null ? { a: by.a } : {}),
+    id: 9999
+  });
   const mine = ps => ps && ps.find(x => /^T9999e?$/.test(x.part) && x.free);
   const S0 = seats(old),
     ts = [],
@@ -268,8 +276,10 @@ function pkrTapFit(e, old, dn, zTop) {
     hi = Math.min(+e.cfg.top || 2700, zTop == null ? 1e9 : zTop + 200) - 200;
   const zs = [],
     shut = [];
-  for (let z = Math.ceil(lo); z <= hi; z += PKR_TAP_STEP)
-    (rkTeeShift(e, [...old, tee(z, 'front')]) > 0 ? shut : zs).push(z);
+  if (by && by.hz) ts.push([+by.z, +by.z]);
+  else
+    for (let z = Math.ceil(lo); z <= hi; z += PKR_TAP_STEP)
+      (rkTeeShift(e, [...old, tee(z, 'front')]) > 0 ? shut : zs).push(z);
   for (const z of zs) {
     // right beside another fitting the parts of the riser are pushed home: the tee and the others have to stay where they are meant to be
     if (shut.some(q => Math.abs(q - z) <= PKR_TAP_NEAR)) {
@@ -287,10 +297,10 @@ function pkrTapFit(e, old, dn, zTop) {
     else ts.push([z, z]);
   }
   // where a branch stands on every side does not depend on the other tees: kept with the places
-  const key = 'side|' + e.id + '|' + dn;
+  const key = ['side', e.id, dn, by ? [by.a, by.ang] : ''].join('|');
   if (!TAPS.m.has(key)) {
     const list = [];
-    for (const dir of Object.keys(PKR_SIDES)) {
+    for (const dir of by && by.a != null ? [by.dir] : Object.keys(PKR_SIDES)) {
       const q = mine(seats([tee(1400, dir)]));
       if (q) list.push({ dir, p: [q.p[0], q.p[1], 0], d: q.d.slice(), off: q.p[2] - 1400 });
     }
@@ -318,12 +328,20 @@ function pkrTaps(ent, d, z0, taken = [], skip = null, zTop = null) {
     const more = mine.map((x, i) => ({ z: x.z - x.tap.off, dn: x.tap.dn, ang: 45, dir: x.tap.dir, id: 9000 + i }));
     const own = (e.cfg.tees || []).filter(t => !gone.has(t.id));
     const out = [];
-    for (const move of [...pkrFreeTees(e, skip).filter(id => !gone.has(id)), null]) {
-      const F = pkrTapFit(e, [...own.filter(t => t.id !== move), ...more], dn, zTop);
+    // a tee turned or set at its height by hand is taken as it stands, and first by the lines of the assembly that is on it
+    const hand = own.filter(t => t.a != null || t.hz),
+      its = new Set(pkrFreeTees(e, null)),
+      free = pkrFreeTees(e, skip),
+      held = hand.some(t => free.includes(t.id) && !its.has(t.id));
+    for (const move of [...free.filter(id => !gone.has(id)), null]) {
+      const by = move == null ? null : hand.find(t => t.id === move);
+      if (by && by.dn !== dn) continue;
+      const F = pkrTapFit(e, [...own.filter(t => t.id !== move), ...more], dn, zTop, by);
       if (!F.ts.length) continue;
+      const far = by ? (its.has(move) ? 25 : 0) : held ? 150 : 0;
       for (const s of F.sides)
         out.push({
-          id: s.dir + (move == null ? '' : ':' + move),
+          id: (by && by.a != null ? 'a' + by.a : s.dir) + (move == null ? '' : ':' + move),
           p: s.p,
           d: s.d,
           dn,
@@ -331,8 +349,14 @@ function pkrTaps(ent, d, z0, taken = [], skip = null, zTop = null) {
           ts: F.ts.map(t => [t[0] + s.off, t[1] + s.off]),
           ent,
           n: e.name || 'Стояк',
-          c: PKR_SIDES[s.dir] + (move == null ? 25 : 0),
-          tap: { dir: s.dir, dn, off: s.off, ...(move == null ? {} : { move }) }
+          c: (by && by.a != null ? 0 : PKR_SIDES[s.dir]) + (move == null ? 25 : 0) + far,
+          tap: {
+            dir: s.dir,
+            dn,
+            off: s.off,
+            ...(move == null ? {} : { move }),
+            ...(by && by.a != null ? { a: by.a } : {})
+          }
         });
     }
     TAPS.m.set(key, out);
@@ -346,7 +370,13 @@ function pkrTapSet(ent, tap, z) {
   if (!e.cfg.tees) e.cfg.tees = [];
   let T = tap.move != null ? e.cfg.tees.find(t => t.id === tap.move) : null;
   if (!T) e.cfg.tees.push((T = {}));
-  Object.assign(T, { z: Math.round((z - tap.off) * 1000) / 1000, dn: tap.dn, ang: 45, dir: tap.dir });
+  const hand = T.a != null || T.hz;
+  Object.assign(T, {
+    z: Math.round((z - tap.off) * 1000) / 1000,
+    dn: tap.dn,
+    ang: hand && T.ang == 90 ? 90 : 45,
+    dir: tap.dir
+  });
   rsBuild(e);
   const q = asmPortsW(e).find(
     x => (x.part === 'T' + T.id || x.part === 'T' + T.id + 'e') && x.free && x.port.conn === 'sock'

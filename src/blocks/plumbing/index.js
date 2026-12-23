@@ -1,6 +1,7 @@
 // Публичный API блока plumbing; генерируется tools/imports.js — не править вручную.
 export { pkmClampAt, pkmPutItems, pkmSeat } from './asm-sewer-mep.js';
 export { sewSlopeMin } from './asm-sewer-sim.js';
+export { sewClampGap } from './clamp-fix.js';
 export { pipeAxisZ, pipeCross } from './crossings.js';
 export { drainH, drainName, drainY, pipeInWallZone } from './drains.js';
 export { FIXK } from './fixtures.js';
@@ -31,7 +32,7 @@ export {
   snapTurn
 } from './pipes.js';
 export { PLUMB_CATS, plumbShow, plumbShowSet } from './plumb-cat.js';
-export { rkChecks, rkLayout, rkPorts, rkTees } from './riser-sewer.js';
+export { rkAngOf, rkChecks, rkDirXY, rkLayout, rkPorts, rkSideOf, rkTeeShift, rkTees } from './riser-sewer.js';
 export { riserNodeDef } from './risers.js';
 export { finTh, initSanitaryLib, instGeo, openSanLib, sanAll } from './sanitary-lib.js';
 export { pkElbowRec, pkFind } from './sewer-fit.js';

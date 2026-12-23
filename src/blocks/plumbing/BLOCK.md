@@ -36,7 +36,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/plumbing/index.js` (87 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (408 из 495) используются только внутри блока.
+Точка входа блока — `src/blocks/plumbing/index.js` (92 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (406 из 498) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -44,6 +44,7 @@
 | `pkmPutItems` | `src/blocks/plumbing/asm-sewer-mep.js` | — |
 | `pkmSeat` | `src/blocks/plumbing/asm-sewer-mep.js` | — |
 | `sewSlopeMin` | `src/blocks/plumbing/asm-sewer-sim.js` | commands (1) |
+| `sewClampGap` | `src/blocks/plumbing/clamp-fix.js` | — |
 | `pipeAxisZ` | `src/blocks/plumbing/crossings.js` | electrical (1) |
 | `pipeCross` | `src/blocks/plumbing/crossings.js` | shell (1) |
 | `drainH` | `src/blocks/plumbing/drains.js` | building (1) |
@@ -110,10 +111,14 @@
 | `PLUMB_CATS` | `src/blocks/plumbing/plumb-cat.js` | shell (2) |
 | `plumbShow` | `src/blocks/plumbing/plumb-cat.js` | shell (2) |
 | `plumbShowSet` | `src/blocks/plumbing/plumb-cat.js` | shell (2) |
+| `rkAngOf` | `src/blocks/plumbing/riser-sewer.js` | — |
 | `rkChecks` | `src/blocks/plumbing/riser-sewer.js` | — |
+| `rkDirXY` | `src/blocks/plumbing/riser-sewer.js` | — |
 | `rkLayout` | `src/blocks/plumbing/riser-sewer.js` | — |
 | `rkPorts` | `src/blocks/plumbing/riser-sewer.js` | — |
+| `rkSideOf` | `src/blocks/plumbing/riser-sewer.js` | — |
 | `rkTees` | `src/blocks/plumbing/riser-sewer.js` | — |
+| `rkTeeShift` | `src/blocks/plumbing/riser-sewer.js` | — |
 | `riserNodeDef` | `src/blocks/plumbing/risers.js` | samples (3) |
 | `finTh` | `src/blocks/plumbing/sanitary-lib.js` | finishes (1) |
 | `initSanitaryLib` | `src/blocks/plumbing/sanitary-lib.js` | shell (1) |
@@ -177,9 +182,9 @@
 |---|---|---|
 | `src/blocks/plumbing/appliances.js` | 1122 | Household appliances on the water: washing machine (front, narrow, top-loading, a washer-dryer column, a dryer; the base graphics without a brand come from the… |
 | `src/blocks/plumbing/asm-sewer-mep.js` | 612 | What the sewer POLO-KAL NG gives to the MEP mode (blocks/mep) besides its parts (asm-sewer.js): the fasteners set by hand — a clamp POLO-CLIP of the library at… |
-| `src/blocks/plumbing/asm-sewer-route.js` | 355 | The description of the series POLO-KAL NG for the solver of the sketched routes (blocks/assembly/asm-route.js: «Собрать» of the MEP mode): which angles its elb… |
+| `src/blocks/plumbing/asm-sewer-route.js` | 385 | The description of the series POLO-KAL NG for the solver of the sketched routes (blocks/assembly/asm-route.js: «Собрать» of the MEP mode): which angles its elb… |
 | `src/blocks/plumbing/asm-sewer-sim.js` | 95 | What the simulation of the sewer of the MEP mode (blocks/mep/mepsim-core.js) asks of the series POLO-KAL NG: the inner diameter of a pipe by its DN (the table… |
-| `src/blocks/plumbing/asm-sewer.js` | 289 | The sewer of the series Poloplast POLO-KAL NG as a system of the core of an assembly (blocks/assembly): the supplier of the parts for a manual assembly |
+| `src/blocks/plumbing/asm-sewer.js` | 290 | The sewer of the series Poloplast POLO-KAL NG as a system of the core of an assembly (blocks/assembly): the supplier of the parts for a manual assembly |
 | `src/blocks/plumbing/asm-water-mep.js` | 653 | What the water supply gives to the MEP mode besides its parts (asm-water.js): the bend of the PE-Xc pipe (a part 'bend': an arc of the radius R, the angle ang;… |
 | `src/blocks/plumbing/asm-water.js` | 616 | The water supply as systems of the core of an assembly (blocks/assembly): the suppliers of the parts for a manual assembly of the MEP mode, by the pattern of t… |
 | `src/blocks/plumbing/baths.js` | 1247 | Baths: built-in (screen/podium) and freestanding |
@@ -219,7 +224,7 @@
 | `src/blocks/plumbing/pipes.js` | 1803 | Pipes: systems, materials, catalogue fittings, the pipe element type |
 | `src/blocks/plumbing/plumb-cat.js` | 87 | Categories of the plumbing fixtures (1 rough-in, 2 sewer, 3 finish, 4 equipment) and the on-screen display switches of them |
 | `src/blocks/plumbing/plumb-parts.js` | 540 | Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with a braided hose, bottle trap, deck and wall mixers (basin / kitchen), a dual flu… |
-| `src/blocks/plumbing/riser-sewer.js` | 593 | The sewer riser Ø110 (fixture kind riserK) of the series Poloplast POLO-KAL NG: the riser is assembled of the real parts of the library — the pipes PKEM with s… |
+| `src/blocks/plumbing/riser-sewer.js` | 617 | The sewer riser Ø110 (fixture kind riserK) of the series Poloplast POLO-KAL NG: the riser is assembled of the real parts of the library — the pipes PKEM with s… |
 | `src/blocks/plumbing/risers.js` | 665 | Risers with inlet nodes (tees, angle taps) and sewer risers |
 | `src/blocks/plumbing/sanitary-lib.js` | 2199 | Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor |
 | `src/blocks/plumbing/sewer-fit.js` | 1862 | Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 1451; DN32 … DN110): the places where sewer pipes meet (couplings, reducers, elbo… |
@@ -232,7 +237,7 @@
 | `src/blocks/plumbing/water-gen.js` | 624 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 | `src/blocks/plumbing/water-outlet.js` | 741 | The wall outlet «Вывод воды» (fixture kind `wout`): the place on a wall where the water pipes come out for a washbasin, a sink, a washing machine, a bidet or a… |
 
-Итого: 56 модулей, 34116 строк.
+Итого: 56 модулей, 34171 строк.
 <!-- auto:end -->
 
 ## Инварианты

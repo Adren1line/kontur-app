@@ -35,9 +35,12 @@ import {
   pkmPutItems,
   pkmSeat,
   portsBy,
+  rkAngOf,
   rkChecks,
+  rkDirXY,
   rkLayout,
   rkPorts,
+  rkSideOf,
   rkTees
 } from './index.js';
 
@@ -63,7 +66,7 @@ export const rsList = (ents = S.ents) => ents.filter(rsIs);
  * The branches of the riser e (cfg.tees), every one with its own id (the id of its tee part): a branch added by the auto route or by the panel without
  * an id gets the next one of the riser (cfg.tid).
  */
-function rsTees(e) {
+export function rsTees(e) {
   const T = rkTees(e);
   for (const t of T)
     if (t.id == null) {
@@ -73,7 +76,7 @@ function rsTees(e) {
   return T;
 }
 /** The world point of the axis of the riser e at its floor (x, y). */
-const rsAxis = e => {
+export const rsAxis = e => {
   const w = asmW(e).pt([0, (e.cfg && e.cfg.y) || 0, 0]);
   return P(w[0], w[1]);
 };
@@ -165,17 +168,6 @@ function rsEndPort(kit, a, sign) {
     }
   return best;
 }
-/** The directions of a branch in the axes of the riser assembly. */
-const RS_DIR = {
-  front: [0, 1, 0],
-  back: [0, -1, 0],
-  left: [-1, 0, 0],
-  right: [1, 0, 0],
-  frontleft: [-Math.SQRT1_2, Math.SQRT1_2, 0],
-  frontright: [Math.SQRT1_2, Math.SQRT1_2, 0],
-  backleft: [-Math.SQRT1_2, -Math.SQRT1_2, 0],
-  backright: [Math.SQRT1_2, -Math.SQRT1_2, 0]
-};
 /** Puts the library part rec into the free port ref by its port `mine` and renames it to id; returns the part or null. */
 function rsPutAt(kit, a, rec, ref, mine, id) {
   const m = libModelInfo(rec);
@@ -197,7 +189,7 @@ function rsFoot(kit, a, c) {
   if (!c.foot) return [];
   const end = rsEndPort(kit, a, -1);
   if (!end) return ['Низ стояка занят: отвод выпуска не поставлен'];
-  const dir = RS_DIR[c.footDir] || RS_DIR.front;
+  const dir = rkDirXY({ dir: c.footDir, a: c.footA });
   const angs = c.foot === '2x45' ? [45, 45] : [87.5];
   let ref = end;
   for (let i = 0; i < angs.length; i++) {
@@ -302,7 +294,7 @@ export function rsBuild(e) {
   };
 }
 /** The seat of the free socket at the head of the riser e (its port point, the height from the floor of its level), or null. */
-function rsHeadSeat(e) {
+export function rsHeadSeat(e) {
   const kit = asmSys(RS_SYS).kit;
   const end = rsEndPort(kit, e, 1);
   return end ? end.q.p[2] : null;
@@ -311,7 +303,7 @@ function rsHeadSeat(e) {
  * The tip of the lowest end of the riser e (the height from the floor of its level): the plain end of its lowest pipe, or of the tee that stands at its
  * very bottom; cfg.zb when it has none.
  */
-function rsFootTip(e) {
+export function rsFootTip(e) {
   const kit = asmSys(RS_SYS).kit;
   const end = rsEndPort(kit, e, -1);
   return end ? end.q.tip[2] : +e.cfg.zb || 0;
@@ -420,7 +412,7 @@ function rsPush(lvId, e) {
   return lvPush(lvId, e);
 }
 /** Links the risers of the neighbouring levels of the list through the slabs (the owner of the links of the assemblies answers the hook asmLevelJoin). */
-function rsJoin(list) {
+export function rsJoin(list) {
   if (!uiHooks.asmLevelJoin) return 0;
   let n = 0;
   for (const { lv, e } of list) n += uiHooks.asmLevelJoin(e, lv.id) || 0;
@@ -527,6 +519,20 @@ const RS_DIRS = [
   ['backleft', 'к стене влево 45°'],
   ['backright', 'к стене вправо 45°']
 ];
+/**
+ * The choice of the side of a branch for a panel: the eight sides, and the angle of a branch turned by hand to another one («угол 37°») in the place of
+ * the side nearest to it. t — { dir, a } (riser-sewer.js: rkDirXY).
+ */
+export function rsDirOpts(t) {
+  if (t.a == null) return RS_DIRS;
+  const a = rkAngOf(t),
+    near = rkSideOf(a),
+    even = Math.abs(rkAngOf({ dir: near }) - a) < 0.01 || Math.abs(Math.abs(a) - 180) < 0.01;
+  return RS_DIRS.map(([k, n]) => [
+    k,
+    k === near && !even ? `угол ${String(a).replace('.', ',').replace('-', '−')}°` : n
+  ]);
+}
 /** The levels (names) a riser stands on: the assemblies of its number on all the levels, bottom up. */
 function rsLevels(e) {
   const out = [];
@@ -587,7 +593,7 @@ export const RS_VIEW_REC = {
           ['2x45', 'выпуск: два отвода 45°']
         ]
       ],
-      ...(c.foot ? [['Выпуск смотрит', 'cfg.footDir', 's', RS_DIRS]] : []),
+      ...(c.foot ? [['Выпуск смотрит', 'cfg.footDir', 's', rsDirOpts({ dir: c.footDir, a: c.footA })]] : []),
       [
         'Вверху',
         'cfg.head',
@@ -622,7 +628,8 @@ export const RS_VIEW_REC = {
             [110, 'DN110']
           ]
         ],
-        ['Сторона', P_ + 'dir', 's', RS_DIRS]
+        ['Сторона', P_ + 'dir', 's', rsDirOpts(t)],
+        ['Угол от стены, ° (влево +)', P_ + 'a', 'n']
       );
     });
     return xGroups(e, [
@@ -637,7 +644,14 @@ export const RS_VIEW_REC = {
   },
   /** A parameter of the riser changed in the panel: the parts are laid out again. */
   onSet(e, path) {
-    if (/^cfg\./.test(path)) rsBuild(e);
+    if (!/^cfg\./.test(path)) return;
+    // the side chosen in the list takes the angle set by hand away, the angle typed gives the nearest side
+    const m = /^cfg\.tees\.(\d+)\.(dir|a)$/.exec(path),
+      t = m && rsTees(e)[+m[1]];
+    if (t && m[2] === 'dir') delete t.a;
+    else if (t) t.dir = rkSideOf(t.a);
+    if (path === 'cfg.footDir') delete e.cfg.footA;
+    rsBuild(e);
   },
   /** The buttons «+ Тройник» / «− последний». */
   action(e, a) {
@@ -671,7 +685,7 @@ portsBy.set(RS_VIEW, rsPorts);
 
 /* ---- the levels of the risers linked; the riser of a demo project ---- */
 /** Lays the riser e of the level l out again (on its level: the surfaces of the clamps are those of the level). */
-function rsBuildOn(l, e) {
+export function rsBuildOn(l, e) {
   return l.id === LV().cur ? rsBuild(e) : withLevel(l.id, () => rsBuild(e));
 }
 /**
@@ -742,7 +756,7 @@ export function rsHull(e) {
     pts = [];
   for (let i = 0; i < 12; i++) pts.push(W.pt([Math.cos((i / 12) * TAU) * 90, y + Math.sin((i / 12) * TAU) * 90, 0]));
   for (const t of rsTees(e)) {
-    const d = RS_DIR[t.dir] || RS_DIR.front;
+    const d = rkDirXY(t);
     pts.push(W.pt([d[0] * 110, y + d[1] * 110, 0]));
   }
   return convexHull(pts.map(q => P(q[0], q[1])));

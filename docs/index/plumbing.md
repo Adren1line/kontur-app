@@ -82,7 +82,7 @@ What a fixture really takes of the room for a pipe laid by a sketch («Собр�
 |---|---|---|---|
 | `frbRect` | 15 | — | The rectangle x0…x1, y0…y1 of the axes of the fixture e as a polygon of the plan |
 
-### src/blocks/plumbing/asm-sewer-route.js (355 строк)
+### src/blocks/plumbing/asm-sewer-route.js (385 строк)
 
 The description of the series POLO-KAL NG for the solver of the sketched routes (blocks/assembly/asm-route.js: «Собрать» of the MEP mode): which angles its elb…
 
@@ -99,9 +99,9 @@ The description of the series POLO-KAL NG for the solver of the sketched routes 
 | `pkrBehind` | 217 | — | The polygon of an obstacle without the free gap behind it (a washer stands off the wall: sewObstacles gives back = { p, f, gap }) |
 | `pkrTapDn` | 240 | — | The settings of the tee of a riser for a branch DN d: the least DN of the tee that takes it (through a reducer where it is not the same) |
 | `pkrFreeTees` | 242 | — | The branches of the riser e that nothing is docked with (but the assembly skip — the one made again): the ids of its tees |
-| `pkrTapFit` | 254 | — | The heights [[lo, hi], …] of the seat of one more tee DN dn on the riser e with the tees `old`, mm: where it fits and every part of the ris… |
-| `pkrTaps` | 309 | — | The tees the axis of the riser ent offers to a line of DN d: [{ id, p (the seat of the branch at the height 0), d, dn, u, t, ts: [[lo, hi]]… |
-| `pkrTapSet` | 343 | — | Sets the tee of pkrTaps on the riser ent (cfg.tees) with its seat at the height z and lays the riser out again; returns the port «part:port… |
+| `pkrTapFit` | 255 | — | The heights [[lo, hi], …] of the seat of one more tee DN dn on the riser e with the tees `old`, mm: where it fits and every part of the ris… |
+| `pkrTaps` | 319 | — | The tees the axis of the riser ent offers to a line of DN d: [{ id, p (the seat of the branch at the height 0), d, dn, u, t, ts: [[lo, hi]]… |
+| `pkrTapSet` | 367 | — | Sets the tee of pkrTaps on the riser ent (cfg.tees) with its seat at the height z and lays the riser out again; returns the port «part:port… |
 
 ### src/blocks/plumbing/asm-sewer-sim.js (95 строк)
 
@@ -114,17 +114,17 @@ What the simulation of the sewer of the MEP mode (blocks/mep/mepsim-core.js) ask
 | `pkSimFix` | 45 | — | The row of the table А.1 (СП 30.13330.2020) of the fixture f docked by its sewer port w: { row (the key of the row in the simulation), n (t… |
 | `PK_SIM` | 89 | в | The record of the simulation of the series: di(d) → mm or null, diSrc, fix(f, w) → the row of a fixture, mat — the material of the tables o… |
 
-### src/blocks/plumbing/asm-sewer.js (289 строк)
+### src/blocks/plumbing/asm-sewer.js (290 строк)
 
 The sewer of the series Poloplast POLO-KAL NG as a system of the core of an assembly (blocks/assembly): the supplier of the parts for a manual assembly
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `pkaPipe` | 55 | — | A pipe of the series for the names of the rows: { sser, d } |
-| `pkaRecs` | 59 | — | The records of the series that are parts of an assembly (those with ports; the clamps and the plates have none) |
-| `pkaStock` | 61 | — | The stock lengths of the pipes PKEM of DN d that the library has, longest first |
-| `pkaReducer` | 67 | — | The transition part that brings a plain end of DN `spig` into a socket of DN `sock`: a reducer of the series (PKR / PKRK) — its plain end `… |
-| `migrate.step(order 57)` | 286 | — | a project of an older version: its sewer risers (fixtures riserK) become the riser assemblies of the series (asm-riser.js) |
+| `pkaPipe` | 56 | — | A pipe of the series for the names of the rows: { sser, d } |
+| `pkaRecs` | 60 | — | The records of the series that are parts of an assembly (those with ports; the clamps and the plates have none) |
+| `pkaStock` | 62 | — | The stock lengths of the pipes PKEM of DN d that the library has, longest first |
+| `pkaReducer` | 68 | — | The transition part that brings a plain end of DN `spig` into a socket of DN `sock`: a reducer of the series (PKR / PKRK) — its plain end `… |
+| `migrate.step(order 57)` | 287 | — | a project of an older version: its sewer risers (fixtures riserK) become the riser assemblies of the series (asm-riser.js) |
 
 ### src/blocks/plumbing/asm-water-mep.js (653 строк)
 
@@ -268,7 +268,7 @@ Fixing of the sewer pipes: to what surface a clamp is fixed (a wall / the slab o
 | `clampsOn` | 43 | в | Are the clamps of the pipe e shown and counted: the switch of the document and the property «Хомуты» of the pipe (sclon = '0' — off) |
 | `clampMode` | 45 | в | The way of fixing of a pipe or a riser: 'auto' (default), 'wall', 'ceil' or 'none' (the property sat) |
 | `clampTop` | 55 | в | The distance from the axis of the pipe to the end of the socket of a clamp, mm |
-| `sewClampGap` | 65 | в | The least distance from the axis of a pipe Ø d to the surface (a wall, the slab) at which the clamp with its nut socket does not go into th… |
+| `sewClampGap` | 65 | э | The least distance from the axis of a pipe Ø d to the surface (a wall, the slab) at which the clamp with its nut socket does not go into th… |
 | `clampRingGap` | 69 | в | The least distance from the axis to a wall beside the pipe at which the ring of the clamp (the socket is turned away) does not touch the wa… |
 | `slabUnderside` | 76 | — | The underside of the slab over the current level in its coordinates (the floor of the level is 0), mm: the slab of the upper level, or by t… |
 | `wallPolys` | 91 | — | The plan outlines of all walls of the current level (the faces a clamp may be fixed to) |
@@ -1216,35 +1216,38 @@ Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with 
 | `uHook` | 520 | в | The plastic U-hook that holds the end of a drain hose on a trap or a standpipe: an inverted U over the pipe at (x, y), the arc springs at z… |
 | `hoseSweep` | 530 | в | A hose given by a dense smooth path (the result of the hose solver): a corrugated one (ribs near the camera) when `rib` is set, else a smoo… |
 
-### src/blocks/plumbing/riser-sewer.js (593 строк)
+### src/blocks/plumbing/riser-sewer.js (617 строк)
 
 The sewer riser Ø110 (fixture kind riserK) of the series Poloplast POLO-KAL NG: the riser is assembled of the real parts of the library — the pipes PKEM with s…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `rkNum` | 56 | — | A number with a decimal comma for the names: 87.5 → «87,5» |
-| `rkTees` | 59 | э | The branches of the sewer riser e (cfg.tees: height of the axis of the pipe, DN of the branch, angle 45 / 90, direction); the default one i… |
-| `rkSer` | 65 | в | Is the riser e of the series POLO-KAL NG: cfg.sser = 'polokal' (the default and the old projects are 'pp') |
-| `P2` | 68 | — | A point of a pipe in the plan |
-| `rkPipe` | 73 | — | The riser as a pipe of the sewer for the functions of sewer-fit.js (the sockets, the clamps, the ASV, the names of the rows): a vertical pi… |
-| `rkStopPt` | 91 | — | The world point of the model point of a port at its stop (where the pipe stands in a socket / the spigot of the neighbour): the tip moved i… |
-| `rkDirOf` | 93 | — | The world direction of a port of a placed model |
-| `rkOut` | 95 | — | Distance of the point q from the axis of the riser A along the direction d of a branch, mm |
-| `rkTee` | 103 | — | The tee (87,5° or 45° with the elbow) of the branch T = { ang, dn, dir, z } with the center at the height zc |
-| `rkCrossFit` | 167 | — | The cross of two branches T1, T2 (87,5°, at one height) with the center at zc: the cross ×180° for two opposite branches DN110, the corner… |
-| `rkRevFit` | 228 | — | The inspection tee PKRE of the riser with the middle of its body at zm (the cleanout looks from the wall), or the parametric one without a… |
-| `rkFits` | 266 | — | The fittings of the riser from the top to the bottom: the tees (each branch of cfg.tees is a tee; two 87,5° branches at one height are a cr… |
-| `rkRunMin` | 331 | — | The shortest piece of a pipe PKEM DN110 between two fittings of the riser, mm: the length of its socket and the least plain part (sewer-fit… |
-| `rkTeeShift` | 339 | в | By how much the fittings of the branches `tees` of the riser e of POLO-KAL NG do not fit under one another, mm (the largest shift of rkFits… |
-| `rkPorts` | 347 | э | The ports of the sewer branches of the riser of POLO-KAL NG, in the order of cfg.tees: { s, d, x, y, z, n, rk } — the point is the tip of t… |
-| `rkSpan` | 371 | — | The base and the top of the riser in the local frame: the base under the slab (cfg.zb when it is set — the riser assembly of asm-riser.js k… |
-| `rkLayout` | 380 | э | The layout of the riser of POLO-KAL NG: { vp (the pipe of the riser), fits, runs, M ({ runs } as pipeModules gives them), clamps (points),… |
-| `rkPurchase` | 455 | в | The pieces of the pipes of the risers of POLO-KAL NG among the entities ents: [{ e (the pipe of the riser), runs }] for the purchase list o… |
-| `rkSpec` | 469 | в | The specification rows of the riser of POLO-KAL NG [key, name, q]: the pipes by the stock length (whole and cut, with the articles), the fi… |
-| `rkChecks` | 493 | э | The messages of the checks of the riser of POLO-KAL NG: the fittings that do not fit under one another (moved down) |
-| `rkKey` | 517 | в | The key of the 3D cache of the riser: the series, the options and which model files of its parts are loaded |
-| `rkDrawParam` | 532 | — | The parametric tee / cross / inspection tee (no record of the library or the file is not loaded yet): the cylinder on the riser and the stu… |
-| `rkBuild` | 561 | в | Builds the riser of POLO-KAL NG into the mesh builder mb (local frame): the pipes with the sockets PKEM, the fittings (the models where the… |
+| `rkDirXY` | 55 | э | The direction [x, y] of the branch t of a riser in its axes: by its own angle t.a (degrees round the axis of the riser seen from above, 0 —… |
+| `rkAngOf` | 61 | э | The angle of a branch in the degrees of rkDirXY, −180 < a ≤ 180: its own one, or that of its side |
+| `rkSideOf` | 67 | э | The side of RK_DIR nearest to the angle a (degrees of rkDirXY) |
+| `rkNum` | 78 | — | A number with a decimal comma for the names: 87.5 → «87,5» |
+| `rkTees` | 81 | э | The branches of the sewer riser e (cfg.tees: height of the axis of the pipe, DN of the branch, angle 45 / 90, direction); the default one i… |
+| `rkSer` | 87 | в | Is the riser e of the series POLO-KAL NG: cfg.sser = 'polokal' (the default and the old projects are 'pp') |
+| `P2` | 90 | — | A point of a pipe in the plan |
+| `rkPipe` | 95 | — | The riser as a pipe of the sewer for the functions of sewer-fit.js (the sockets, the clamps, the ASV, the names of the rows): a vertical pi… |
+| `rkStopPt` | 113 | — | The world point of the model point of a port at its stop (where the pipe stands in a socket / the spigot of the neighbour): the tip moved i… |
+| `rkDirOf` | 115 | — | The world direction of a port of a placed model |
+| `rkOut` | 117 | — | Distance of the point q from the axis of the riser A along the direction d of a branch, mm |
+| `rkTee` | 125 | — | The tee (87,5° or 45° with the elbow) of the branch T = { ang, dn, dir, z } with the center at the height zc |
+| `rkCrossFit` | 189 | — | The cross of two branches T1, T2 (87,5°, at one height) with the center at zc: the cross ×180° for two opposite branches DN110, the corner… |
+| `rkRevFit` | 250 | — | The inspection tee PKRE of the riser with the middle of its body at zm (the cleanout looks from the wall), or the parametric one without a… |
+| `rkFits` | 290 | — | The fittings of the riser from the top to the bottom: the tees (each branch of cfg.tees is a tee; two 87,5° branches at one height are a cr… |
+| `rkRunMin` | 355 | — | The shortest piece of a pipe PKEM DN110 between two fittings of the riser, mm: the length of its socket and the least plain part (sewer-fit… |
+| `rkTeeShift` | 363 | э | By how much the fittings of the branches `tees` of the riser e of POLO-KAL NG do not fit under one another, mm (the largest shift of rkFits… |
+| `rkPorts` | 371 | э | The ports of the sewer branches of the riser of POLO-KAL NG, in the order of cfg.tees: { s, d, x, y, z, n, rk } — the point is the tip of t… |
+| `rkSpan` | 395 | — | The base and the top of the riser in the local frame: the base under the slab (cfg.zb when it is set — the riser assembly of asm-riser.js k… |
+| `rkLayout` | 404 | э | The layout of the riser of POLO-KAL NG: { vp (the pipe of the riser), fits, runs, M ({ runs } as pipeModules gives them), clamps (points),… |
+| `rkPurchase` | 479 | в | The pieces of the pipes of the risers of POLO-KAL NG among the entities ents: [{ e (the pipe of the riser), runs }] for the purchase list o… |
+| `rkSpec` | 493 | в | The specification rows of the riser of POLO-KAL NG [key, name, q]: the pipes by the stock length (whole and cut, with the articles), the fi… |
+| `rkChecks` | 517 | э | The messages of the checks of the riser of POLO-KAL NG: the fittings that do not fit under one another (moved down) |
+| `rkKey` | 541 | в | The key of the 3D cache of the riser: the series, the options and which model files of its parts are loaded |
+| `rkDrawParam` | 556 | — | The parametric tee / cross / inspection tee (no record of the library or the file is not loaded yet): the cylinder on the riser and the stu… |
+| `rkBuild` | 585 | в | Builds the riser of POLO-KAL NG into the mesh builder mb (local frame): the pipes with the sockets PKEM, the fittings (the models where the… |
 
 ### src/blocks/plumbing/risers.js (665 строк)
 

@@ -24,6 +24,19 @@ import { log } from '../uikit/index.js';
 import { V3, applyClip, applySel3D, req3, sceneState, setNV, setView, sync3D, tqWatch } from '../view3d/index.js';
 import { MEPM, mepmAsm, mepmSys } from './mepm-core.js';
 import { MEPC, MEPED, mepmCmd, mepmPlanePick, mepmRefresh, mepmSkStop } from './mepm-ed.js';
+import {
+  MEPR,
+  mepmRiser,
+  mepmRiserDragOn,
+  mepmRiserDragStop,
+  mepmRiserLeave,
+  mepmRiserNudge,
+  mepmRiserPipeAt,
+  mepmRiserStep,
+  mepmRiserTake,
+  mepmRiserTap,
+  mepmRiserWhole
+} from './mepm-riser.js';
 import { MEP_SKETCH, MSK, skCanvas, skDragOn, skReset, skSelect, skTap } from './mepm-sketch-ed.js';
 import { MEPACT, mepmPalToggle, mepmUIOff, mepmUIOn } from './mepm-ui.js';
 import { MEPV, mepmDraw, mepmOverlayOff, mepmOverlayOn, mepmXPortAt } from './mepm-view.js';
@@ -153,6 +166,7 @@ export function mepmEnter(o = {}) {
   if (!skDragged && skCanvas()) {
     skDragged = true;
     skDragOn(skCanvas());
+    mepmRiserDragOn(skCanvas(), ev => uiHooks.v3Tap(ev));
   }
   mepmUIOn();
   mepmOverlayOn();
@@ -321,6 +335,8 @@ let pe = { ver: -1, n: -1, ids: new Set() };
 uiHooks.v3Look = en => {
   if (!MEPM.on) return null;
   if (en.id === MEPM.asm) return 'solid';
+  // while a riser is edited its branches are seen: they follow it
+  if (en.parts && en.links && en.sys === MEPM.sysId && mepmRiser()) return 'solid';
   if (pe.ver !== documentState.docVer || pe.n !== MEPV.xports.length)
     pe = { ver: documentState.docVer, n: MEPV.xports.length, ids: portEnts() };
   const X = XT[en.type];
@@ -354,26 +370,31 @@ uiHooks.v3Tap = ev => {
   const st = MEPM.ed;
   // the working plane being picked takes the click (a wall, two points on the floor)
   if (!MEPM.ro && mepmPlanePick(ev)) return true;
+  const riser = MEPM.ro ? null : mepmRiser();
   // a vertex or a segment of the sketch (a part of the assembly under the cursor goes before a segment)
-  if (!st.tool && !MEPM.ro && !MEPED.portAt(ev) && skTap(ev, !!MEPED.V.pick(ev))) {
+  if (!st.tool && !MEPM.ro && !MEPED.portAt(ev) && skTap(ev, !!(MEPED.V.pick(ev) || mepmRiserPipeAt(ev)))) {
     if (st.sel.length) MEPED.select([]);
     return true;
   }
   if (!st.tool) {
     // a click on a free port makes it the active one; on a port of a fixture — a hint how to start from it
     const q = MEPED.portAt(ev);
-    if (q && q.state === 'free' && !MEPM.ro) {
+    if (q && q.state === 'free' && !MEPM.ro && !riser) {
       MEPM.port = { part: q.part, port: q.port };
       MEPED.select([q.part]);
       return true;
     }
-    const xp = !q && !MEPM.ro ? mepmXPortAt(ev) : null;
+    const xp = !q && !MEPM.ro && !riser ? mepmXPortAt(ev) : null;
     if (xp) {
+      // the branch of a riser: the riser itself is taken
+      mepmRiserTake(xp.ent);
       log(`${xp.n}: выберите деталь в палитре или «Труба» — сборка пойдёт от этого порта`);
       return true;
     }
   }
   if (MEPM.ro && st.tool) st.tool = null;
+  // a riser is taken whole, then by its parts (mepm-riser.js)
+  if (mepmRiserTap(ev)) return true;
   MEPED.click(ev);
   return true;
 };
@@ -418,7 +439,14 @@ function mepmKey(ev) {
   };
   if (ev.key === 'Escape') {
     eat();
-    if (mepmSkStop()) return;
+    if (mepmSkStop() || mepmRiserDragStop()) return;
+    // from a part of a riser back to the whole of it, then the riser is let go
+    if (!MEPM.ed.tool && mepmRiser() && MEPM.ed.sel.length) {
+      const id = MEPM.asm;
+      if (mepmRiserWhole() || MEPM.ro) mepmRiserLeave();
+      else mepmRiserTake(id);
+      return;
+    }
     if (!MEPM.ed.tool && !MEPM.ed.sel.length && MSK.sel) return skSelect(null);
     if (!MEPED.esc()) mepmExit();
     return;
@@ -464,6 +492,16 @@ function mepmKey(ev) {
     return;
   }
   if (!st.tool && !st.sel.length) return;
+  // the arrows move a riser by its step (Shift — by a tenth of it), a tee, an end — up and down
+  const ar =
+    !st.tool && mepmRiser() && { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[ev.key];
+  if (ar) {
+    eat();
+    const k = ev.shiftKey ? 0.1 : 1;
+    if (mepmRiserWhole()) mepmRiserStep(ar[0], ar[1], k);
+    else if (ar[1]) mepmRiserNudge(st.sel[0], ar[1] * MEPR.step * k);
+    return;
+  }
   if (/^(Tab|Delete|Backspace|Enter|[rRкКxXчЧyYнНzZяЯqQйЙwWцЦfFаАlLдД0-9.,-])$/.test(ev.key)) {
     eat();
     MEPED.key(K);

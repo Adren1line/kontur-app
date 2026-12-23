@@ -46,6 +46,8 @@ for (const p of [
   NUM_PATHS.add('x' + p);
 // element fields written by the program but absent from the demo projects: the free outline of a slab opening (points and bulges)
 for (const p of ['E<shole>.pts[].x', 'E<shole>.pts[].y', 'E<shole>.b[]']) NUM_PATHS.add(p);
+// the angles of the parts of a sewer riser turned by hand (blocks/plumbing/asm-riser-edit.js)
+for (const p of ['.tees[].a', '.footA', '.revA', '.turn']) NUM_PATHS.add('E<asm>.cfg' + p);
 
 const COLOR_KEY = /^(col|color|colour|shade|fill|stroke|bg)$|(Col|Color|Colour)$|^[a-z]{1,6}col$|^col[A-Z]/;
 const IMG_KEY = /^(photo|thumb|thumbnail|preview|image|png|jpg)$/;

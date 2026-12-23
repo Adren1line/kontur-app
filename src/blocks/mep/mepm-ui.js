@@ -28,10 +28,12 @@ import {
   mepmPartSlope,
   mepmPartSwap,
   mepmPartTurn,
-  mepmRiserGrip,
-  mepmRiserNudge,
-  mepmSkStop
+  mepmRefresh,
+  mepmSkStop,
+  mepmTurnSel
 } from './mepm-ed.js';
+import { mepmRiserBtn, mepmRiserFloatHTML, mepmRiserHTML, mepmRiserInput, mepmRiserTornHTML } from './mepm-riser-ui.js';
+import { mepmRiser, mepmRiserHandlePts, mepmRiserNudge, mepmRiserWhole } from './mepm-riser.js';
 import { skInfo } from './mepm-sketch-ed.js';
 import { MEPV, mepmDraw, mepmPartScreen, mepmScreenPts } from './mepm-view.js';
 
@@ -282,18 +284,11 @@ function partHTML(Y, e, I) {
       );
     return mepmHtml(h.join(''));
   }
-  // a part of a riser: its handle (the height of a tee, the head, the foot) — the riser lays its parts out again
-  const G = e.view === 'riser' ? mepmRiserGrip(e, I.id) : null;
-  if (G && !ro) {
-    const nm = G.tee != null ? 'Высота оси отвода' : G.k === 'top' ? 'Верх стояка' : 'Низ стояка';
-    h.push(
-      `<div class="mepm-row"><span>${esc(nm)}, мм</span><b>${escNum(Math.round(G.z))}</b></div>` +
-        `<div class="mepm-btns"><button data-rsz="-50" title="Ниже на 50 мм">▼ 50</button><button data-rsz="50" title="Выше на 50 мм">▲ 50</button></div>`
-    );
-  }
   if (I.art) h.push(mepmRow('Изделие', `${esc(Y.ser ? Y.ser.replace(/^Poloplast /, '') : '')} ${esc(I.art)}`));
   if (I.dn) h.push(mepmRow('DN', esc(I.dn)));
-  if (I.family.length > 1 && !ro) {
+  // the parts of a riser are laid out by its parameters (their fields — mepm-riser-ui.js)
+  const rs = !!mepmRiser();
+  if (I.family.length > 1 && !ro && !rs) {
     h.push(
       '<div class="mepm-row"><span>' +
         (I.ang != null && !I.family.some(f => f.other) ? 'Угол' : 'Замена') +
@@ -304,12 +299,12 @@ function partHTML(Y, e, I) {
   } else if (I.ang != null) h.push(mepmRow('Угол', `${mepmNum(I.ang)}°`));
   if (I.len != null) {
     h.push(
-      ro
+      ro || rs
         ? mepmRow('Длина', `${mepmNum(I.len, 0)} мм`)
         : `<div class="mepm-row"><span>Длина, мм</span><input type="number" data-f="len" min="30" step="5" value="${Math.round(I.len)}" aria-label="Длина трубы, мм"></div>`
     );
     if (I.stock) h.push(mepmRow('Кусок', `из трубы ${I.stock} мм${I.cut ? ', обрезка по месту' : ''}`));
-    if (!ro) h.push(mepmHoldHTML(I));
+    if (!ro && !rs) h.push(mepmHoldHTML(I));
   }
   const R = I.run;
   // the slope and the flow of a gravity sewer: a system without the least slope (the water) has none
@@ -319,7 +314,7 @@ function partHTML(Y, e, I) {
       const mn = Y.slopeMin ? Y.slopeMin(+String(I.dn).split(' ')[0]) : 0;
       const cls = R.i < -0.0005 ? 'bad' : R.i < mn - 0.0005 ? 'warn' : 'ok';
       h.push(
-        ro
+        ro || rs
           ? mepmRow('Уклон', `${mepmNum(R.i * 1000)} мм/м (${mepmNum(R.i * 100, 2)} %)`)
           : `<div class="mepm-row"><span>Уклон</span><span class="mepm-slope ${esc(cls)}"><input type="number" data-f="slope" step="1" value="${escNum(Math.round(R.i * 10000) / 10)}" aria-label="Уклон участка">` +
               `<select data-f="slopeu" aria-label="Единица уклона"><option value="mm">мм/м</option><option value="pc">%</option></select></span></div>`
@@ -347,7 +342,7 @@ function partHTML(Y, e, I) {
       }[q.state];
       h.push(
         `<div class="mepm-port ${esc(q.state)}"><span>${esc(q.id)} · ${esc(q.conn)}${esc(q.pd ? ' DN' + q.pd : '')}</span><b>${esc(q.to || st)}</b>` +
-          (q.state === 'docked' && !ro
+          (q.state === 'docked' && !ro && !rs
             ? `<button data-undock="${esc(q.id)}" title="Отстыковать от объекта">×</button>`
             : '') +
           `</div>`
@@ -357,7 +352,7 @@ function partHTML(Y, e, I) {
   const mine = MEPC.list.filter(c => c.part === I.id && c.sev !== 'info');
   for (const c of mine) h.push(`<div class="mepm-note ${esc(c.sev)}">${esc(c.msg)}</div>`);
   // the turn by the steps, the lock, the connected parts and delete — on the panel at the part (mepmFloatHTML); here the turn by a typed angle
-  if (!ro)
+  if (!ro && !rs)
     h.push(
       `<div class="mepm-row"><span>Поворот на угол</span><input type="number" data-f="turn" step="1" placeholder="угол°" aria-label="Поворот на угол, градусы" title="Повернуть вокруг оси соединённого порта"></div>`
     );
@@ -383,6 +378,7 @@ function mepmFloatHTML(Y, e, st) {
     '">' +
     mepmIco(ico || c) +
     '</button>';
+  if (mepmRiser()) return mepmRiserFloatHTML(mepmHtml(mepmTurnBtns('turn', 'Повернуть вокруг оси стояка')), IB);
   if (st.sel.length > 1)
     return mepmHtml(
       `<span class="mepm-fn">${escNum(st.sel.length)} дет.</span>` +
@@ -440,6 +436,14 @@ function mepmFloatPlace() {
   const x1 = side ? side.offsetLeft - 8 : W - 8;
   // over the box of the part (its ports), under it, to the left or to the right: the first place inside the window that covers the fewest points of
   // the assembly (the panel must not hide the neighbours the user clicks next)
+  // nor the handles of a riser: they widen the box of its part (the whole riser goes over the window — the panel only keeps off its handles)
+  const hs = mepmRiserHandlePts();
+  if (hs.length && MEPM.ed.sel.length === 1) {
+    q.x0 = Math.min(q.x0, ...hs.map(p => p.x));
+    q.x1 = Math.max(q.x1, ...hs.map(p => p.x));
+    q.y0 = Math.min(q.y0, ...hs.map(p => p.y));
+    q.y1 = Math.max(q.y1, ...hs.map(p => p.y));
+  }
   const gap = 16,
     cx = (q.x0 + q.x1) / 2 - w / 2,
     cy = (q.y0 + q.y1) / 2 - h / 2;
@@ -452,6 +456,7 @@ function mepmFloatPlace() {
   const pad = 6;
   const cover = ([x, y]) =>
     pts.filter(p => p.x > x - pad && p.x < x + w + pad && p.y > y - pad && p.y < y + h + pad).length +
+    hs.filter(p => p.x > x - 14 && p.x < x + w + 14 && p.y > y - 14 && p.y < y + h + 14).length * 100 +
     // the selected part itself must stay seen
     (q.x > x - pad && q.x < x + w + pad && q.y > y - pad && q.y < y + h + pad ? 1000 : 0);
   let best = cand[0],
@@ -707,8 +712,11 @@ function mepmSideDraw() {
   else if (e && st.sel.length === 1) {
     const I = mepmPartInfo(Y, e, st.sel[0]);
     if (I) top = '<div class="mepm-card" id="mepmPart">' + partHTML(Y, e, I) + '</div>';
-  } else if (e && st.sel.length > 1)
+  } else if (e && st.sel.length > 1 && !mepmRiser())
     top = `<div class="mepm-card"><div class="mepm-h">Выбрано деталей: ${st.sel.length}</div></div>`;
+  const rh = st.tool ? '' : mepmRiserHTML();
+  if (rh) top = '<div class="mepm-card" id="mepmRs">' + rh + '</div>' + top;
+  top = mepmRiserTornHTML() + top;
   const K = MEPM.ro ? null : skInfo();
   if (K) top += '<div class="mepm-card" id="mepmSk">' + mepmSkHTML(K) + '</div>';
   el.classList.toggle('has-part', !!top);
@@ -874,7 +882,8 @@ function mepmBind(root) {
       return;
     }
     if (d.rsz) return mepmSelPart() && mepmRiserNudge(mepmSelPart().id, +d.rsz);
-    if (d.turn) return mepmSelPart() && mepmPartTurn(mepmSelPart().id, +d.turn);
+    if (d.rs) return mepmRiserBtn(d.rs, mepmRefresh);
+    if (d.turn) return (mepmSelPart() || mepmRiserWhole()) && mepmTurnSel(+d.turn);
     if (d.iturn) return mepmCmd('iturn', +d.iturn);
     if (d.hold != null) return mepmSelPart() && mepmCmd('hold', d.hold || null);
     if (d.undock) return mepmSelPart() && mepmCmd('undock', { part: mepmSelPart().id, port: d.undock });
@@ -892,6 +901,7 @@ function mepmBind(root) {
     if (t.id === 'mepmShow') return MEPACT.show(t.value);
     if (t.id === 'mepmScope') return MEPACT.scope(t.value);
     if (t.id === 'mepmWp' && !MEPM.ro) return mepmCmd('wp', t.value);
+    if (t.dataset && t.dataset.rsf && !MEPM.ro) return mepmRiserInput(t.dataset.rsf, t.value);
     if (!f || MEPM.ro) return;
     if (f === 'skshow') return mepmCmd('skhide');
     const pt = mepmSelPart(),
