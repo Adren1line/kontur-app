@@ -1,0 +1,74 @@
+newmtl Korpus
+Kd 0.765 0.784 0.800
+Ka 0 0 0
+d 1
+
+newmtl Kryshka
+Kd 0.804 0.820 0.835
+Ka 0 0 0
+d 1
+
+newmtl Dno
+Kd 0.804 0.820 0.835
+Ka 0 0 0
+d 1
+
+newmtl Otbort
+Kd 0.784 0.800 0.816
+Ka 0 0 0
+d 1
+
+newmtl Uplotnenie
+Kd 0.169 0.180 0.196
+Ka 0 0 0
+d 1
+
+newmtl Dverca
+Kd 0.839 0.855 0.867
+Ka 0 0 0
+d 1
+
+newmtl Zamki
+Kd 0.435 0.463 0.490
+Ka 0 0 0
+d 1
+
+newmtl Shlic
+Kd 0.169 0.180 0.196
+Ka 0 0 0
+d 1
+
+newmtl Elektrootsek
+Kd 0.706 0.729 0.749
+Ka 0 0 0
+d 1
+
+newmtl Kryshka_el
+Kd 0.851 0.867 0.878
+Ka 0 0 0
+d 1
+
+newmtl Vvod
+Kd 0.149 0.161 0.176
+Ka 0 0 0
+d 1
+
+newmtl Samorezy
+Kd 0.482 0.514 0.541
+Ka 0 0 0
+d 1
+
+newmtl Patrubki
+Kd 0.682 0.710 0.733
+Ka 0 0 0
+d 1
+
+newmtl Polost
+Kd 0.227 0.247 0.271
+Ka 0 0 0
+d 1
+
+newmtl Proushiny
+Kd 0.561 0.592 0.620
+Ka 0 0 0
+d 1

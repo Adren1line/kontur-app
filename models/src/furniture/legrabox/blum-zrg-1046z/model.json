@@ -1,0 +1,50 @@
+{
+  "id": "blum-zrg-1046z",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEMBOX",
+  "art": "ZRG.1046Z",
+  "name": "Поперечный релинг TANDEMBOX для внутреннего выдвижного элемента, под распил, CW до 1200 мм, длина 1046,3 мм ZRG.1046Z",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "origin": [
+    -523.15,
+    26.75,
+    -155.5
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum ZRG.1046Z Поперечный релинг TANDEMBOX для внутреннего выдвижного элемента, под распил, CW до 1200 мм, длина 1046,3 мм",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      1046.3,
+      10,
+      20
+    ],
+    "kind": "cross-rail",
+    "cw": 1200,
+    "length": 1046.3,
+    "descEn": "TANDEMBOX cross gallery rail, for Interior roll-out, up to CW=1200 mm, length=1046.3 mm, for cutting to size",
+    "tris": 112,
+    "src": "https://3dwarehouse.sketchup.com/model/ffa1619e-070f-4380-87ae-8496a5af0289 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "originFile": [
+      -523.15,
+      26.75,
+      -155.5
+    ],
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEMBOX cross gallery rail, for Interior roll-out, up to CW=1200 mm, length=1046.3 mm, for cutting to size"
+}

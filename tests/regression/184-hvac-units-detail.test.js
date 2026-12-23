@@ -126,19 +126,23 @@ setTimeout(() => {
         /Клапан 3-ходовой/.test(tags(XT.ac.build3(fc)).join('|')),
       'fan coil piping in 3D'
     );
-    // an air handling unit
-    const ahu = addEnt({ type: 'hvu', kind: 'ahu', model: 'komf-r700f', p: P(9000, 3000), rot: 0 });
-    ok(
-      climPorts(ahu)
+    // an air handling unit: the Komfovent with its model has no drain on the sheet of the maker (hv1), the Breezart has the outlet Ø16, a drawn unit — the general one
+    const kinds = u =>
+      climPorts(u)
         .map(q => q.k)
         .sort()
-        .join() === 'ctl,drain,pwr,sens',
-      'ahu ports'
-    );
+        .join();
+    const ahu = addEnt({ type: 'hvu', kind: 'ahu', model: 'komf-r700f', p: P(9000, 3000), rot: 0 });
+    ok(kinds(ahu) === 'ctl,pwr,sens', 'ports of the unit by its drawing');
+    ok(/Маркировка/.test(tags(XT.hvu.build3(ahu)).join('|')), 'ahu 3D');
+    const brz = addEnt({ type: 'hvu', kind: 'ahu', model: 'brz-500rp', p: P(12000, 3000), rot: 0 });
+    ok(kinds(brz) === 'ctl,drain,pwr,sens' && climPorts(brz).find(q => q.k === 'drain').d === 16, 'drain of the sheet');
+    const gen = addEnt({ type: 'hvu', kind: 'ahu', model: 'brz-900re', p: P(15000, 3000), rot: 0 });
+    ok(kinds(gen) === 'ctl,drain,pwr,sens', 'ports of a drawn unit');
     ok(
-      /дренажный патрубок/.test(tags(XT.hvu.build3(ahu)).join('|')) &&
-        /Маркировка/.test(tags(XT.hvu.build3(ahu)).join('|')),
-      'ahu 3D'
+      /дренажный патрубок/.test(tags(XT.hvu.build3(gen)).join('|')) &&
+        /Маркировка/.test(tags(XT.hvu.build3(gen)).join('|')),
+      'drawn unit 3D'
     );
     console.log('ALL OK');
   } catch (err) {

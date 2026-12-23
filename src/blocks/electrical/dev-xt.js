@@ -31,6 +31,7 @@ import { MODK, blkPanel, onBlockFieldSet } from './devices.js';
 import { jbOfDev, jbSig } from './junction-boxes.js';
 import { isLightDev, lightKeys } from './light-snap.js';
 import { devCfgPanel } from './lights.js';
+import { mechKey } from './mech-models.js';
 import { DEDICATED } from './wire-colors.js';
 import { allKeys, isLight, isSwitch } from './wiring.js';
 
@@ -101,7 +102,7 @@ XT.dev = {
     (DEVK[e.kind] || {}).k3 ? DEVK[e.kind].k3(e) : 0
   ],
   /** A junction box also depends on the cables that end in it, a backbox — on the wall and on the conduits that open its knock-outs. */
-  k3tail: e => (e.kind === 'jbox' || e.kind === 'jboxc' ? jbSig(jbOfDev(e)) : backboxKey(e)),
+  k3tail: e => (e.kind === 'jbox' || e.kind === 'jboxc' ? jbSig(jbOfDev(e)) : backboxKey(e) + mechKey(e)),
   /** The niches of the backboxes in the wall. */
   wallPass: e => boxWallHoles(e),
   /** The niches of the boxes and of the flush panel for the frame of the wall: the studs give way to them. */

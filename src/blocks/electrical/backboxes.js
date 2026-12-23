@@ -17,6 +17,7 @@ import { S, documentState } from '../../core/document.js';
 import { P, dist, dot, sub } from '../../core/geom.js';
 import { MB, roundPath } from '../../core/mesh.js';
 import { query, queryFirst } from '../../core/query.js';
+import { NV } from '../../core/xt.js';
 import { computeType, isKnauf, stayStuds, typeOf, wallInfo } from '../building/index.js';
 import { backboxAuto, backboxRec, libModel, libModelPut, libModelReady } from '../catalog/index.js';
 import { DEVK, devF, devS } from '../routing/index.js';
@@ -442,7 +443,8 @@ export function putBackboxes(mb, e) {
         off.add(l.off);
       }
     for (const k of M.ko) if (!off.has(k.id)) ids.push(k.id);
-    libModelPut(mb, m, ids, p.map, false, null, true);
+    // the view of the networks and the MEP mode show what is behind the finish: the mechanism is seen through the box
+    libModelPut(mb, m, ids, p.map, false, null, true, NV.on ? { op: 0.35 } : {});
   });
 }
 /** The boxes of a device as a group of its 3D (null — a device without boxes or one that does not stand on a wall). */

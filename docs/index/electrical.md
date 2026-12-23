@@ -15,38 +15,38 @@ Wire to a light as soon as it is assigned to a switch key, merged into the exist
 | `autoKeyWire` | 46 | э | attach light l to the switched line of its key: nearest point of the key's existing tree (switch, lights, any point on their wires) (samples 1, shell 1) |
 | `unKeyWire` | 161 | э | (shell 1) |
 
-### src/blocks/electrical/backboxes.js (571 строк)
+### src/blocks/electrical/backboxes.js (573 строк)
 
 The backboxes behind sockets, switches and wall panels: the models of the library (catalog/backbox.js) put together into a block of posts, the knock-outs opene…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `boxMarkOf` | 29 | в | The new value of an old `blk.box` ('auto' for a kind that named only the material of the wall) |
-| `boxWall` | 32 | — | The wall a device stands on, or null (a column, no host) |
-| `inHollow` | 34 | — | Does the device stand in a hollow wall (plasterboard on a frame) |
-| `devBackbox` | 44 | в | The record of the backbox of a device: the mark chosen in the block or the usual one for its wall; null — no box (a surface mounted block,… |
-| `devBoxCount` | 51 | — | Number of the boxes of a device (posts of the block, else the number of the kind) |
-| `boxLayout` | 59 | в | The boxes of a device in its frame |
-| `boxSlots` | 89 | — | Free knock-outs of the walls of the boxes that look up (or down): { post, id, x (of the conduit), kx, kz, y, dir, d, dMax (the whole plate… |
-| `wrapPts` | 113 | — | The points of the axis of a conduit that goes past the box and comes into it from the other side, in the plane of the wall [x, z]: the knoc… |
-| `slotGap` | 130 | — | The least distance between the axes of two conduits that come into the knock-outs a and b (the entry at 45° and the drop over it), mm: the… |
-| `besideFree` | 161 | — | May the conduit of a device drop beside its box, x mm from the axis along the wall: inside the wall, clear of its openings, of the studs th… |
-| `wrapSlots` | 196 | — | The oblique knock-outs of the other side of the boxes that a conduit may come into past them, its drop beside all the boxes of the block |
-| `boxEntries` | 213 | — | Which knock-out every conduit of a device comes into |
-| `boxRoom` | 256 | в | How many conduits Ø16 a device takes from above without their touching one another: a tree of cables brings no more to one device while the… |
-| `boxEndsLen` | 268 | в | What the entries of the cable w into the boxes at its ends change in its length, mm |
-| `entryOf` | 280 | — | The device at an end of the cable (st — the start) and its entry there (boxEntries): { d, E } |
-| `boxEndKey` | 286 | в | The part of the key of the 3D of a cable that follows its entries into the boxes: the knock-outs at its ends |
-| `boxBareEnd` | 292 | в | The length of the cable w without its conduit at its start (st) or end, mm: from the knock-out to the straight drop; 0 — the conduit comes… |
-| `boxChase3D` | 306 | в | The chase of a drop to a box in 3D: it goes along the conduit (its shift along the wall and its arcs) from the box up to the height of the… |
-| `boxConduitEnd` | 355 | в | The end of a conduit at a device with boxes: the drop is moved along the wall over its knock-out, goes to the depth of the knock-out in fro… |
-| `putBackboxes` | 421 | в | Puts the boxes of a device into a mesh builder in the frame of the device: joined sides with their locks and tunnels, open knock-outs where… |
-| `backboxGroup` | 449 | в | The boxes of a device as a group of its 3D (null — a device without boxes or one that does not stand on a wall) |
-| `backboxKey` | 456 | в | What the 3D of the boxes depends on besides the device: the wall (the choice of the box), the loaded model, the open knock-outs |
-| `boxWallHoles` | 474 | в | The holes of the boxes in the host wall (XT.dev.wallPass): a row of blind round holes by the niche of the maker, with slots between the joi… |
-| `farSkin` | 497 | — | Thickness of what closes the far side of a wall behind a box (plaster, boards), mm: a box must not reach it |
-| `boxDepthIssues` | 515 | в | Checks of the depth of the boxes: the niche deeper than the wall; the box of another device behind this one, back to back |
-| `boxEntryIssues` | 558 | в | Checks of the conduits of a device: a cable larger than any knock-out of its box, more conduits than free knock-outs on both sides |
+| `boxMarkOf` | 30 | в | The new value of an old `blk.box` ('auto' for a kind that named only the material of the wall) |
+| `boxWall` | 33 | — | The wall a device stands on, or null (a column, no host) |
+| `inHollow` | 35 | — | Does the device stand in a hollow wall (plasterboard on a frame) |
+| `devBackbox` | 45 | в | The record of the backbox of a device: the mark chosen in the block or the usual one for its wall; null — no box (a surface mounted block,… |
+| `devBoxCount` | 52 | — | Number of the boxes of a device (posts of the block, else the number of the kind) |
+| `boxLayout` | 60 | в | The boxes of a device in its frame |
+| `boxSlots` | 90 | — | Free knock-outs of the walls of the boxes that look up (or down): { post, id, x (of the conduit), kx, kz, y, dir, d, dMax (the whole plate… |
+| `wrapPts` | 114 | — | The points of the axis of a conduit that goes past the box and comes into it from the other side, in the plane of the wall [x, z]: the knoc… |
+| `slotGap` | 131 | — | The least distance between the axes of two conduits that come into the knock-outs a and b (the entry at 45° and the drop over it), mm: the… |
+| `besideFree` | 162 | — | May the conduit of a device drop beside its box, x mm from the axis along the wall: inside the wall, clear of its openings, of the studs th… |
+| `wrapSlots` | 197 | — | The oblique knock-outs of the other side of the boxes that a conduit may come into past them, its drop beside all the boxes of the block |
+| `boxEntries` | 214 | — | Which knock-out every conduit of a device comes into |
+| `boxRoom` | 257 | в | How many conduits Ø16 a device takes from above without their touching one another: a tree of cables brings no more to one device while the… |
+| `boxEndsLen` | 269 | в | What the entries of the cable w into the boxes at its ends change in its length, mm |
+| `entryOf` | 281 | — | The device at an end of the cable (st — the start) and its entry there (boxEntries): { d, E } |
+| `boxEndKey` | 287 | в | The part of the key of the 3D of a cable that follows its entries into the boxes: the knock-outs at its ends |
+| `boxBareEnd` | 293 | в | The length of the cable w without its conduit at its start (st) or end, mm: from the knock-out to the straight drop; 0 — the conduit comes… |
+| `boxChase3D` | 307 | в | The chase of a drop to a box in 3D: it goes along the conduit (its shift along the wall and its arcs) from the box up to the height of the… |
+| `boxConduitEnd` | 356 | в | The end of a conduit at a device with boxes: the drop is moved along the wall over its knock-out, goes to the depth of the knock-out in fro… |
+| `putBackboxes` | 422 | в | Puts the boxes of a device into a mesh builder in the frame of the device: joined sides with their locks and tunnels, open knock-outs where… |
+| `backboxGroup` | 451 | в | The boxes of a device as a group of its 3D (null — a device without boxes or one that does not stand on a wall) |
+| `backboxKey` | 458 | в | What the 3D of the boxes depends on besides the device: the wall (the choice of the box), the loaded model, the open knock-outs |
+| `boxWallHoles` | 476 | в | The holes of the boxes in the host wall (XT.dev.wallPass): a row of blind round holes by the niche of the maker, with slots between the joi… |
+| `farSkin` | 499 | — | Thickness of what closes the far side of a wall behind a box (plaster, boards), mm: a box must not reach it |
+| `boxDepthIssues` | 517 | в | Checks of the depth of the boxes: the niche deeper than the wall; the box of another device behind this one, back to back |
+| `boxEntryIssues` | 560 | в | Checks of the conduits of a device: a cable larger than any knock-out of its box, more conduits than free knock-outs on both sides |
 
 ### src/blocks/electrical/box-frame.js (152 строк)
 
@@ -121,28 +121,28 @@ Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and 
 | `drawCeilLightsOverlay` | 206 | э | Plan overlay: GKL profile layout, spot collisions with profiles, stretch-ceiling platforms (called from XT.ceil.draw) (building 1) |
 | `lightCeilIssues` | 262 | в |  |
 
-### src/blocks/electrical/checks-electrical.js (196 строк)
+### src/blocks/electrical/checks-electrical.js (198 строк)
 
 Checks of the electrical block (docs/validation.js runs them): flush boxes in columns and load-bearing / RC / plasterboard walls, devices under a beam, wall ch…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `checkRule('dev-box')` | 38 | — | the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) |
-| `checkRule('dev-frame')` | 79 | — | A box or a flush panel on a stud of a framed wall that must stay (box-frame.js); the remark carries its buttons (`acts`) |
-| `checkRule('dev-beam')` | 88 | — | порядок 34 |
-| `checkRule('wire-bearing-wall')` | 101 | — | порядок 36 |
-| `checkRule('fix-socket')` | 128 | — | the fixture is plumbing, the data scanned is the sockets: see the header |
-| `checkRule('furn-socket')` | 143 | — | furniture with a 230 V consumer (SERVO-DRIVE power supply): the socket next to it and its group (furn-load.js) |
-| `checkRule('wire-branch')` | 167 | — | порядок 60 |
-| `checkRule('switches')` | 181 | — | порядок 62 |
-| `checkRule('dev-host')` | 182 | — | порядок 64 |
-| `checkRule('wire-routes')` | 183 | — | порядок 66, есть stage |
-| `checkRule('level-risers')` | 184 | — | порядок 68 |
-| `checkRule('power-supplies')` | 185 | — | порядок 74 |
-| `checkRule('led-connected')` | 186 | — | порядок 75 |
-| `checkRule('pendant-height')` | 187 | — | порядок 85 |
-| `checkRule('ceiling-lights')` | 188 | — | порядок 84 |
-| `checkRule('lcalc')` | 189 | — | порядок 92 |
+| `checkRule('dev-box')` | 39 | — | the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) |
+| `checkRule('dev-frame')` | 81 | — | A box or a flush panel on a stud of a framed wall that must stay (box-frame.js); the remark carries its buttons (`acts`) |
+| `checkRule('dev-beam')` | 90 | — | порядок 34 |
+| `checkRule('wire-bearing-wall')` | 103 | — | порядок 36 |
+| `checkRule('fix-socket')` | 130 | — | the fixture is plumbing, the data scanned is the sockets: see the header |
+| `checkRule('furn-socket')` | 145 | — | furniture with a 230 V consumer (SERVO-DRIVE power supply): the socket next to it and its group (furn-load.js) |
+| `checkRule('wire-branch')` | 169 | — | порядок 60 |
+| `checkRule('switches')` | 183 | — | порядок 62 |
+| `checkRule('dev-host')` | 184 | — | порядок 64 |
+| `checkRule('wire-routes')` | 185 | — | порядок 66, есть stage |
+| `checkRule('level-risers')` | 186 | — | порядок 68 |
+| `checkRule('power-supplies')` | 187 | — | порядок 74 |
+| `checkRule('led-connected')` | 188 | — | порядок 75 |
+| `checkRule('pendant-height')` | 189 | — | порядок 85 |
+| `checkRule('ceiling-lights')` | 190 | — | порядок 84 |
+| `checkRule('lcalc')` | 191 | — | порядок 92 |
 
 ### src/blocks/electrical/dev-host.js (156 строк)
 
@@ -159,16 +159,16 @@ Wall-mounted devices (sockets, switches, panels, data outlets…) stay on the fa
 | `wallGap` | 135 | — | The gap, mm, between a point and the surface of the nearest straight wall (Infinity when there is none) |
 | `devHostIssues` | 140 | в | Issues: wall devices that are not on a wall: no wall at their place (the gap to the surface is told) |
 
-### src/blocks/electrical/dev-xt.js (236 строк)
+### src/blocks/electrical/dev-xt.js (237 строк)
 
 XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.dev` | 37 | — |  |
-| `devFields` | 163 | — | Simple fields of a device for the properties table (XT.dev.fields) |
-| `devPanel` | 215 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
-| `devPanelAfter` | 233 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
+| `XT.dev` | 38 | — |  |
+| `devFields` | 164 | — | Simple fields of a device for the properties table (XT.dev.fields) |
+| `devPanel` | 216 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
+| `devPanelAfter` | 234 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
 
 ### src/blocks/electrical/device-series.js (141 строк)
 
@@ -188,48 +188,51 @@ Wiring-device series (Schneider AtlasDesign / ArtGallery / flush): palettes, fra
 | `SERIES` | 108 | в | Wiring-device series (frames + mechanisms) |
 | `blkSeriesRows` | 111 | в | Series-dependent rows of the block panel: mechanism colour, frame material/colour, frame size |
 
-### src/blocks/electrical/devices-3d.js (381 строк)
+### src/blocks/electrical/devices-3d.js (431 строк)
 
 3D models of socket/switch blocks: frames with a window per post, mechanisms (Schuko, RJ45, TV, keys)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `faceMB` | 19 | — | детальные электроустановочные изделия: евророзетка (Schuko, заземляющие контакты, шторки), RJ45 (кейстоун, контакты, шторка), ТВ (F-разъём)… |
-| `rrRing2` | 30 | — |  |
-| `circRing` | 59 | — |  |
-| `RRN` | 67 | — |  |
-| `fRing` | 68 | — |  |
-| `insPlate` | 77 | — | insert plate 56×56 |
-| `mechSocket2` | 90 | — |  |
-| `mechKey2` | 131 | — |  |
-| `serKeyR` | 173 | — |  |
-| `mechRJ2` | 174 | — |  |
-| `mechTV2` | 209 | — |  |
-| `mechBlank2` | 225 | — |  |
-| `frameS` | 240 | — | frame: outer soft (AtlasDesign) or thin flat (ArtGallery) profile, one window per post |
-| `blkMeshes` | 282 | э | (shell 1, view3d 1, views 1) |
-| `blkBoxes3D` | 344 | э | The backboxes of a block in the frame of the device (the exploded view of the element card) (shell 1) |
-| `blkSpec` | 349 | в |  |
+| `faceMB` | 20 | — | детальные электроустановочные изделия: евророзетка (Schuko, заземляющие контакты, шторки), RJ45 (кейстоун, контакты, шторка), ТВ (F-разъём)… |
+| `rrRing2` | 31 | — |  |
+| `circRing` | 60 | — |  |
+| `RRN` | 68 | — |  |
+| `fRing` | 69 | — |  |
+| `insPlate` | 80 | — | insert plate 56×56 |
+| `mechSocket2` | 93 | — |  |
+| `lidIP44` | 128 | — | The hinged transparent cover IP44 over a socket with its face at T |
+| `mechModel` | 147 | — | A post with a mechanism of the library (mech-models.js): the model near the camera, its plain stand-in (mechSocket2 with the sizes of the m… |
+| `mechKey2` | 163 | — |  |
+| `serKeyR` | 205 | — |  |
+| `mechRJ2` | 206 | — |  |
+| `mechTV2` | 241 | — |  |
+| `mechBlank2` | 257 | — |  |
+| `frameS` | 273 | — | frame: outer soft (AtlasDesign) or thin flat (ArtGallery) profile, one window per post; recs — the records of the mechanisms with a model o… |
+| `blkMeshes` | 316 | э | (shell 1, view3d 1, views 1) |
+| `blkBoxes3D` | 387 | э | The backboxes of a block in the frame of the device (the exploded view of the element card) (shell 1) |
+| `blkSpec` | 392 | в |  |
 
-### src/blocks/electrical/devices.js (287 строк)
+### src/blocks/electrical/devices.js (296 строк)
 
 Modular wiring devices: mechanisms, back boxes, the block panel, keys of switches
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `MODK` | 20 | э | (shell 1) |
-| `DEF_MODS` | 39 | э | (samples 4, commands 1, plumbing 1, shell 1, view3d 1) |
-| `boxChoices` | 55 | — | Choices of the property «Подрозетник»: by the wall, the boxes of the library, a surface mounted block |
-| `blkPanel` | 60 | э | (shell 1) |
-| `onBlockFieldSet` | 126 | в | Called by the property forms after a `blk.*` field of a socket/switch block was edited |
-| `MOD2K` | 144 | э | (view2d 1) |
-| `postMods` | 163 | э | (view2d 1) |
-| `modF` | 164 | в |  |
-| `hasSock` | 165 | в |  |
-| `keyName` | 166 | э | (shell 1) |
-| `drawBlkPosts` | 170 | э | (view2d 1) |
-| `migrate.step(order 62)` | 281 | — |  |
-| `migrate.step(order 97)` | 285 | — | the kinds of a box named by the material of the wall → the marks of the library boxes |
+| `MODK` | 21 | э | (shell 1) |
+| `DEF_MODS` | 40 | э | (samples 4, commands 1, plumbing 1, shell 1, view3d 1) |
+| `boxChoices` | 56 | — | Choices of the property «Подрозетник»: by the wall, the boxes of the library, a surface mounted block |
+| `mechRows` | 62 | — | Rows of the panel about the mechanism of the sockets: the version (the terminals, the shutters) or the remark that its shape is taken from… |
+| `blkPanel` | 68 | э | (shell 1) |
+| `onBlockFieldSet` | 135 | в | Called by the property forms after a `blk.*` field of a socket/switch block was edited |
+| `MOD2K` | 153 | э | (view2d 1) |
+| `postMods` | 172 | э | (view2d 1) |
+| `modF` | 173 | в |  |
+| `hasSock` | 174 | в |  |
+| `keyName` | 175 | э | (shell 1) |
+| `drawBlkPosts` | 179 | э | (view2d 1) |
+| `migrate.step(order 62)` | 290 | — |  |
+| `migrate.step(order 97)` | 294 | — | the kinds of a box named by the material of the wall → the marks of the library boxes |
 
 ### src/blocks/electrical/din-modules.js (919 строк)
 
@@ -379,6 +382,21 @@ Light fittings: kinds, parameters, 3D models, light settings panel
 | `globe` | 117 | — | Sphere as a lathe (opal globes, joints) |
 | `lightMesh` | 126 | э | (view3d 1) |
 | `devCfgPanel` | 767 | э | light options panel (shell 1) |
+
+### src/blocks/electrical/mech-models.js (112 строк)
+
+The mechanisms of the wiring devices as models of the library (section «electrical», type `mech`): which model a post of a block takes, the groups of its parts…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `mechRec` | 21 | в | The record of the model a post is drawn by, or null (the kind has no model and is drawn by devices-3d) |
+| `blkPosts` | 25 | — | Kinds of the posts of a block |
+| `mechSink` | 35 | в | How deep into the wall the mechanism is moved from the plane of the finish, mm: 0 with a frame; without a frame (the flush series) its face… |
+| `mechPut` | 49 | в | Puts the parts of a mechanism into a mesh builder in the frame of the device (x along the wall, y into the wall, z up) |
+| `mechKey` | 60 | в | What the 3D of a device depends on besides itself: are the models of its mechanisms loaded |
+| `mechVersions` | 67 | в | The versions of the socket a block can be given (`blk.term`): [value, label] for a select; [] — the block has no such socket or is of anoth… |
+| `mechArt` | 77 | в | The article of a socket of a block by the chosen version and colour: 'ATN000143'; the dots stay when the colour has no code of the maker; '… |
+| `mechDepthIssues` | 88 | в | The check of the depth of the backbox: the mechanism itself, and the place for the wires behind it (`wireGap`, GOST 7396.1-89, sheet C2a: a… |
 
 ### src/blocks/electrical/panel-front.js (653 строк)
 

@@ -1,0 +1,3 @@
+ZRM.0003
+TANDEMBOX/METABOX METAFILE rail cover
+source: 3dwarehouse.sketchup.com/model/8fcd86cf-debb-4b8f-a45c-9f7926c394ad (BlumUSA, 3D Warehouse)

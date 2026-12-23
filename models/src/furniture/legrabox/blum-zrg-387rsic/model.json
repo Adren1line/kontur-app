@@ -1,0 +1,48 @@
+{
+  "id": "blum-zrg-387rsic",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEMBOX",
+  "art": "ZRG.387RSIC",
+  "name": "Продольный релинг TANDEMBOX верхний, для высокого ящика, NL 450 мм ZRG.387RSIC",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum ZRG.387RSIC Продольный релинг TANDEMBOX верхний, для высокого ящика, NL 450 мм",
+      "col": "#cccccc"
+    },
+    "_auto_2": {
+      "tag": "Blum ZRG.387RSIC Продольный релинг TANDEMBOX верхний, для высокого ящика, NL 450 мм",
+      "col": "#efede6"
+    },
+    "_auto_3": {
+      "tag": "Blum ZRG.387RSIC Продольный релинг TANDEMBOX верхний, для высокого ящика, NL 450 мм",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      17.9,
+      25.5,
+      452.2
+    ],
+    "kind": "gallery-rail",
+    "nl": 450,
+    "inFile": "одна деталь (по описанию Blum — пара или комплект)",
+    "descEn": "TANDEMBOX longside gallery rail (upper), for deep drawer, NL=450 mm, right+left",
+    "tris": 1112,
+    "src": "https://3dwarehouse.sketchup.com/model/0d380b93-d4db-4a44-ad20-5dce556d8317 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEMBOX longside gallery rail (upper), for deep drawer, NL=450 mm, right+left"
+}

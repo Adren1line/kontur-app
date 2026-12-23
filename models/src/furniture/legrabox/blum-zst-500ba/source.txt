@@ -1,0 +1,3 @@
+ZST.500BA
+TANDEMBOX lateral stabilizer set (attached at top), NL=500 mm, CW=1200 mm, full ext., drawer/deep drawer
+source: 3dwarehouse.sketchup.com/model/7e105b0c-3b8d-445f-a307-86e51aff60fa (BlumUSA, 3D Warehouse)

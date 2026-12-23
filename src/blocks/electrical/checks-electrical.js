@@ -28,6 +28,7 @@ import { devHostIssues } from './dev-host.js';
 import { FURN_SOCKET_REACH, furnConsumers } from './furn-load.js';
 import { ledIssues } from './led-lines.js';
 import { criseIssues } from './level-risers.js';
+import { mechDepthIssues } from './mech-models.js';
 import { pendIssues } from './pendants-checks.js';
 import { lcalcChecks } from './photometry.js';
 import { psuIssues } from './power-supplies.js';
@@ -72,6 +73,7 @@ checkRule('dev-box', {
         add_(e, 'warn', 'Стена из ГКЛ: нужен подрозетник для полых стен (с лапками).', e.p);
       boxDepthIssues(e, add_);
       boxEntryIssues(e, add_);
+      mechDepthIssues(e, add_);
     }
   }
 });

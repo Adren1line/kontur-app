@@ -184,7 +184,7 @@
 | 35 | (встроена) | src/blocks/drafting/text-styles.js:14 | drafting |
 | 40 | (встроена) | src/app/migrate.js:26 | model |
 | 41 | (встроена) | src/blocks/electrical/wiring.js:795 | electrical |
-| 50 | (встроена) | src/blocks/hvac/air-calc.js:1283 | hvac |
+| 50 | (встроена) | src/blocks/hvac/air-calc.js:1284 | hvac |
 | 55 | (встроена) | src/blocks/plumbing/pipes.js:106 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:272 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:416 | plumbing |
@@ -192,13 +192,14 @@
 | 57 | (встроена) | src/blocks/plumbing/asm-sewer.js:287 | plumbing |
 | 60 | (встроена) | src/blocks/furniture/cabinets.js:1052 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:540 | building |
-| 62 | (встроена) | src/blocks/electrical/devices.js:281 | electrical |
+| 62 | (встроена) | src/blocks/electrical/devices.js:290 | electrical |
+| 64 | (встроена) | src/blocks/hvac/air-units.js:1830 | hvac |
 | 70 | (встроена) | src/app/migrate.js:31 | model |
 | 89 | (встроена) | src/blocks/building/walls/walls.js:2243 | building |
 | 90 | syncWalls (src/blocks/building/walls/walls.js:602) | src/blocks/building/walls/walls.js:2253 | building |
 | 95 | (встроена) | src/app/migrate.js:52 | model |
 | 96 | (встроена) | src/blocks/electrical/lights.js:81 | electrical |
-| 97 | (встроена) | src/blocks/electrical/devices.js:285 | electrical |
+| 97 | (встроена) | src/blocks/electrical/devices.js:294 | electrical |
 
 ## События bus
 
@@ -256,11 +257,11 @@
 |---|---|---|---|---|
 | 10 | `finish-zones` |  | src/blocks/finishes/checks-finishes.js:19 | finishes |
 | 20 | `wall-niches` |  | src/blocks/building/checks-building.js:52 | building |
-| 30 | `dev-box` |  | src/blocks/electrical/checks-electrical.js:38 | electrical |
-| 30.5 | `dev-frame` |  | src/blocks/electrical/checks-electrical.js:79 | electrical |
+| 30 | `dev-box` |  | src/blocks/electrical/checks-electrical.js:39 | electrical |
+| 30.5 | `dev-frame` |  | src/blocks/electrical/checks-electrical.js:81 | electrical |
 | 32 | `dev-socket-bath` |  | src/blocks/plumbing/checks-plumbing.js:40 | plumbing |
-| 34 | `dev-beam` |  | src/blocks/electrical/checks-electrical.js:88 | electrical |
-| 36 | `wire-bearing-wall` |  | src/blocks/electrical/checks-electrical.js:101 | electrical |
+| 34 | `dev-beam` |  | src/blocks/electrical/checks-electrical.js:90 | electrical |
+| 36 | `wire-bearing-wall` |  | src/blocks/electrical/checks-electrical.js:103 | electrical |
 | 38 | `door-window` |  | src/blocks/building/checks-building.js:89 | building |
 | 39 | `openings-overlap` |  | src/blocks/building/checks-building.js:114 | building |
 | 40 | `fix-manifold` |  | src/blocks/plumbing/checks-plumbing.js:67 | plumbing |
@@ -271,9 +272,9 @@
 | 44 | `fix-screed` |  | src/blocks/plumbing/checks-plumbing.js:254 | plumbing |
 | 45 | `fix-drain-tece` |  | src/blocks/plumbing/checks-plumbing.js:481 | plumbing |
 | 46 | `fix-riserk` |  | src/blocks/plumbing/checks-plumbing.js:460 | plumbing |
-| 46 | `fix-socket` |  | src/blocks/electrical/checks-electrical.js:128 | electrical |
+| 46 | `fix-socket` |  | src/blocks/electrical/checks-electrical.js:130 | electrical |
 | 47 | `fix-vtrap` |  | src/blocks/plumbing/checks-plumbing.js:431 | plumbing |
-| 47 | `furn-socket` |  | src/blocks/electrical/checks-electrical.js:143 | electrical |
+| 47 | `furn-socket` |  | src/blocks/electrical/checks-electrical.js:145 | electrical |
 | 47 | `sewer-fail` |  | src/blocks/plumbing/checks-plumbing.js:274 | plumbing |
 | 48 | `fix-ports` |  | src/blocks/plumbing/checks-plumbing.js:296 | plumbing |
 | 48.5 | `wout-plate` |  | src/blocks/plumbing/checks-plumbing.js:357 | plumbing |
@@ -283,16 +284,16 @@
 | 54 | `reinf` |  | src/blocks/building/checks-building.js:279 | building |
 | 56 | `gbody` |  | src/blocks/building/checks-building.js:293 | building |
 | 57 | `wall-on-wall` |  | src/blocks/building/checks-building.js:138 | building |
-| 60 | `wire-branch` |  | src/blocks/electrical/checks-electrical.js:167 | electrical |
-| 62 | `switches` |  | src/blocks/electrical/checks-electrical.js:181 | electrical |
-| 64 | `dev-host` |  | src/blocks/electrical/checks-electrical.js:182 | electrical |
-| 66 | `wire-routes` | да | src/blocks/electrical/checks-electrical.js:183 | electrical |
-| 68 | `level-risers` |  | src/blocks/electrical/checks-electrical.js:184 | electrical |
+| 60 | `wire-branch` |  | src/blocks/electrical/checks-electrical.js:169 | electrical |
+| 62 | `switches` |  | src/blocks/electrical/checks-electrical.js:183 | electrical |
+| 64 | `dev-host` |  | src/blocks/electrical/checks-electrical.js:184 | electrical |
+| 66 | `wire-routes` | да | src/blocks/electrical/checks-electrical.js:185 | electrical |
+| 68 | `level-risers` |  | src/blocks/electrical/checks-electrical.js:186 | electrical |
 | 70 | `screeds` |  | src/blocks/plumbing/checks-plumbing.js:477 | plumbing |
 | 72 | `pipe-crossings` |  | src/blocks/plumbing/checks-plumbing.js:478 | plumbing |
 | 73 | `leak-sensors` |  | src/blocks/plumbing/leak-sensors.js:537 | plumbing |
-| 74 | `power-supplies` |  | src/blocks/electrical/checks-electrical.js:185 | electrical |
-| 75 | `led-connected` |  | src/blocks/electrical/checks-electrical.js:186 | electrical |
+| 74 | `power-supplies` |  | src/blocks/electrical/checks-electrical.js:187 | electrical |
+| 75 | `led-connected` |  | src/blocks/electrical/checks-electrical.js:188 | electrical |
 | 76 | `struct-clash` |  | src/blocks/building/checks-building.js:310 | building |
 | 77 | `sound-socket` |  | src/blocks/building/sound-checks.js:19 | building |
 | 78 | `hvac-clash` | да | src/blocks/hvac/checks-hvac.js:18 | hvac |
@@ -303,8 +304,8 @@
 | 81 | `sound-pipe-wall` |  | src/blocks/plumbing/checks-plumbing.js:509 | plumbing |
 | 82 | `slab-passages` |  | src/blocks/building/checks-building.js:312 | building |
 | 83 | `level-links` |  | src/blocks/building/slabs/level-links.js:389 | building |
-| 84 | `ceiling-lights` |  | src/blocks/electrical/checks-electrical.js:188 | electrical |
-| 85 | `pendant-height` |  | src/blocks/electrical/checks-electrical.js:187 | electrical |
+| 84 | `ceiling-lights` |  | src/blocks/electrical/checks-electrical.js:190 | electrical |
+| 85 | `pendant-height` |  | src/blocks/electrical/checks-electrical.js:189 | electrical |
 | 86 | `air-exchange` |  | src/blocks/hvac/checks-hvac.js:30 | hvac |
 | 88 | `mirror` |  | src/blocks/finishes/checks-finishes.js:73 | finishes |
 | 89 | `curtain-niche` |  | src/blocks/finishes/checks-finishes.js:83 | finishes |
@@ -312,7 +313,7 @@
 | 89 | `tv` |  | src/blocks/furniture/checks-furniture.js:11 | furniture |
 | 90 | `kitchen` |  | src/blocks/furniture/checks-furniture.js:19 | furniture |
 | 91 | `opening` |  | src/blocks/building/checks-building.js:315 | building |
-| 92 | `lcalc` |  | src/blocks/electrical/checks-electrical.js:189 | electrical |
+| 92 | `lcalc` |  | src/blocks/electrical/checks-electrical.js:191 | electrical |
 | 93 | `glass` |  | src/blocks/building/checks-building.js:323 | building |
 | 94 | `air-conditioners` |  | src/blocks/hvac/checks-hvac.js:36 | hvac |
 | 96 | `hvu-ducts` |  | src/blocks/hvac/checks-hvac.js:43 | hvac |

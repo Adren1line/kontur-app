@@ -1,0 +1,3 @@
+ZIF.80M5
+Handles for interior drawers, for TANDEMBOX
+source: 3dwarehouse.sketchup.com/model/b72d7552-49f3-4739-89f2-04ebd71ecfec (BlumUSA, 3D Warehouse)

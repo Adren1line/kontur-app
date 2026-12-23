@@ -14,6 +14,7 @@ import { cGrp, cR, esc, xRows } from '../uikit/index.js';
 import { devTag, pathPoly, seg, w2s } from '../view2d/index.js';
 import { boxMarkOf, devBackbox } from './backboxes.js';
 import { SERIES, blkNorm, blkSeriesRows, defBlk, framePal, serKey } from './device-series.js';
+import { mechRec, mechVersions } from './mech-models.js';
 import { isLight, lightKeyOf, switchKeys } from './wiring.js';
 
 /* ---------- modular wiring devices: frame + mechanisms + back boxes ---------- */
@@ -57,6 +58,13 @@ const boxChoices = () => [
   ...backboxRecs().map(r => [r.meta.mark, r.meta.label]),
   ['none', 'Без подрозетника (накладной монтаж)']
 ];
+/** Rows of the panel about the mechanism of the sockets: the version (the terminals, the shutters) or the remark that its shape is taken from another series. */
+function mechRows(e, b) {
+  const V = mechVersions(b),
+    rec = postMods(e).map(mechRec).find(Boolean);
+  if (V.length) return xRows(e, [['Исполнение розеток', 'blk.term', 's', [['', 'не указано'], ...V]]]);
+  return rec && serKey(b) !== 'atlas' ? cR('Механизм розетки', 'форма по AtlasDesign') : '';
+}
 export function blkPanel(e) {
   const b = blkNorm(e.blk);
   const n = Math.max(1, b.posts | 0);
@@ -117,6 +125,7 @@ export function blkPanel(e) {
     ]) +
       blkSeriesRows(e) +
       rows +
+      mechRows(e, b) +
       xRows(e, [['Подрозетник', 'blk.box', 's', boxChoices()]]) +
       cR('Принят', esc(bx ? bx.name.replace('Подрозетник ', '') : 'без подрозетника')) +
       (n > 1 && bx ? cR('Подрозетники', `${n} шт, сцеплены замками, шаг ${bx.meta.pitch} мм`) : '')

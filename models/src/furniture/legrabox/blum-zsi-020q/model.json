@@ -1,0 +1,43 @@
+{
+  "id": "blum-zsi-020q",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "ORGA-LINE",
+  "art": "ZSI.020Q",
+  "name": "Поперечный разделитель ORGA-LINE двойной для ящика TANDEMBOX / TANDEM, ширина 176 мм ZSI.020Q",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum ZSI.020Q Поперечный разделитель ORGA-LINE двойной для ящика TANDEMBOX / TANDEM, ширина 176 мм",
+      "col": "#7f7f7f"
+    },
+    "_auto_1": {
+      "tag": "Blum ZSI.020Q Поперечный разделитель ORGA-LINE двойной для ящика TANDEMBOX / TANDEM, ширина 176 мм",
+      "col": "#7a7d7f"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      6.7,
+      64.6,
+      183.4
+    ],
+    "kind": "divider",
+    "width": 176,
+    "descEn": "ORGA-LINE double cross divider for TANDEMBOX/TANDEM drawer, width=176 mm",
+    "tris": 724,
+    "src": "https://3dwarehouse.sketchup.com/model/4166559b-9955-4d21-8691-1c6634394228 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "ORGA-LINE double cross divider for TANDEMBOX/TANDEM drawer, width=176 mm"
+}

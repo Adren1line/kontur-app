@@ -1,0 +1,44 @@
+{
+  "id": "blum-zi7-0mi0",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "LEGRABOX",
+  "art": "ZI7.0MI0",
+  "name": "Держатель передней панели внутреннего ящика LEGRABOX, нержавеющая сталь, высота M ZI7.0MI0",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum ZI7.0MI0 Держатель передней панели внутреннего ящика LEGRABOX, нержавеющая сталь, высота M",
+      "col": "#cccccc"
+    },
+    "_auto_1": {
+      "tag": "Blum ZI7.0MI0 Держатель передней панели внутреннего ящика LEGRABOX, нержавеющая сталь, высота M",
+      "col": "#7f7f7f"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      19.4,
+      100.1,
+      63.3
+    ],
+    "kind": "inner-front-bracket",
+    "heightLetter": "M",
+    "inFile": "одна деталь (по описанию Blum — пара или комплект)",
+    "descEn": "LEGRABOX front fixing bracket, height M, for interior drawer, right+left",
+    "tris": 620,
+    "src": "https://3dwarehouse.sketchup.com/model/13173acc-4202-476d-a745-8ee3789c3190 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "LEGRABOX front fixing bracket, height M, for interior drawer, right+left"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "blum-z96-00t1",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "LEGRABOX",
+  "art": "Z96.00T1",
+  "name": "Стабилизатор фасада / дна LEGRABOX, EXPANDO T Z96.00T1",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum Z96.00T1 Стабилизатор фасада / дна LEGRABOX, EXPANDO T",
+      "col": "#808080"
+    },
+    "_auto_2": {
+      "tag": "Blum Z96.00T1 Стабилизатор фасада / дна LEGRABOX, EXPANDO T",
+      "col": "#bfbfbf"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      36.4,
+      13.4,
+      54.1
+    ],
+    "kind": "front-stabilizer",
+    "descEn": "LEGRABOX front/bottom stabilizer, EXPANDO T",
+    "tris": 810,
+    "src": "https://3dwarehouse.sketchup.com/model/525834a4-6ca2-427c-a4fa-692d577d4bb9 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "LEGRABOX front/bottom stabilizer, EXPANDO T"
+}

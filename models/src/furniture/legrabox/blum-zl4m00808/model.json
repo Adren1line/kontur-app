@@ -1,0 +1,96 @@
+{
+  "id": "blum-zl4m00808",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "MERIVOBOX",
+  "art": "ZL4M00808",
+  "name": "Детали BOXCOVER MERIVOBOX, передние и задние, правые и левые, высота E ZL4M00808",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum ZL4M00808 Детали BOXCOVER MERIVOBOX, передние и задние, правые и левые, высота E",
+      "col": "#ffffff"
+    }
+  },
+  "parts": [
+    {
+      "id": "cover1",
+      "tag": "Blum ZL4M00808 Деталь BOXCOVER высотой 104 мм (передний / задний, правый / левый — уточнить)",
+      "select": {
+        "box": [
+          -0.5,
+          15.5,
+          -0.5,
+          104.6,
+          -60.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "cover2",
+      "tag": "Blum ZL4M00808 Деталь BOXCOVER высотой 101 мм (передний / задний, правый / левый — уточнить)",
+      "select": {
+        "box": [
+          -0.5,
+          15.5,
+          132.9,
+          234.9,
+          -62,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "cover3",
+      "tag": "Blum ZL4M00808 Деталь BOXCOVER высотой 104 мм (передний / задний, правый / левый — уточнить)",
+      "select": {
+        "box": [
+          147.1,
+          163.1,
+          -0.5,
+          104.6,
+          -60.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "cover4",
+      "tag": "Blum ZL4M00808 Деталь BOXCOVER высотой 101 мм (передний / задний, правый / левый — уточнить)",
+      "select": {
+        "box": [
+          149.6,
+          165.6,
+          134.4,
+          236.4,
+          -62,
+          0.5
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      165.1,
+      235.9,
+      61.5
+    ],
+    "kind": "boxcover",
+    "heightLetter": "E",
+    "descEn": "MERIVOBOX BOXCOVER, Height E, front/back, right+left, for MERIVOBOX-45X",
+    "tris": 5329,
+    "src": "https://3dwarehouse.sketchup.com/model/78c117d9-7107-454b-914f-1378ab2488f7 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MERIVOBOX BOXCOVER, Height E, front/back, right+left, for MERIVOBOX-45X"
+}

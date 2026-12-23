@@ -1,0 +1,39 @@
+{
+  "id": "blum-zf4-10i2",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "MERIVOBOX",
+  "art": "ZF4.10I2",
+  "name": "Крепление фасада MERIVOBOX нижнее, INSERTA, симметричное ZF4.10I2",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum ZF4.10I2 Крепление фасада MERIVOBOX нижнее, INSERTA, симметричное",
+      "col": "#ffffff"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      9.8,
+      43.8,
+      50.4
+    ],
+    "kind": "front-fixing",
+    "descEn": "MERIVOBOX-45X FRONT FIXING BRACKET BOTTOM, INSERTA, non-handed",
+    "tris": 824,
+    "src": "https://3dwarehouse.sketchup.com/model/a51904e1-eb86-4e1d-b65a-cf1194e889dd (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "nonHanded": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MERIVOBOX-45X FRONT FIXING BRACKET BOTTOM, INSERTA, non-handed"
+}

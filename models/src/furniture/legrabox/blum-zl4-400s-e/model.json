@@ -1,0 +1,69 @@
+{
+  "id": "blum-zl4-400s-e",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "MERIVOBOX",
+  "art": "ZL4.400S.E",
+  "name": "Накладки BOXCAP на царги MERIVOBOX, пара, высота E, NL 400 мм ZL4.400S.E",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum ZL4.400S.E Накладки BOXCAP на царги MERIVOBOX, пара, высота E, NL 400 мм",
+      "col": "#ffffff"
+    }
+  },
+  "parts": [
+    {
+      "id": "boxcap1",
+      "tag": "Blum ZL4.400S.E Накладка BOXCAP (правая / левая — уточнить)",
+      "select": {
+        "box": [
+          -0.5,
+          15.5,
+          -0.5,
+          105.7,
+          -391.2,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "boxcap2",
+      "tag": "Blum ZL4.400S.E Накладка BOXCAP (правая / левая — уточнить)",
+      "select": {
+        "box": [
+          245.5,
+          261.5,
+          -0.5,
+          105.7,
+          -396,
+          -4.3
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      261,
+      105.2,
+      395.5
+    ],
+    "kind": "boxcap",
+    "heightLetter": "E",
+    "nl": 400,
+    "descEn": "MERIVOBOX BOXCAP, NL=400 mm, Height E, right+left",
+    "tris": 232,
+    "src": "https://3dwarehouse.sketchup.com/model/974de955-a8ac-43a0-b73e-608eb5b748ea (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MERIVOBOX BOXCAP, NL=400 mm, Height E, right+left"
+}

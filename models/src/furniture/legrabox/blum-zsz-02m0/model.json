@@ -1,0 +1,43 @@
+{
+  "id": "blum-zsz-02m0",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "ORGA-LINE",
+  "art": "ZSZ.02M0",
+  "name": "Держатель ножей ORGA-LINE, 4 больших и 5 малых, ширина 177,5 мм ZSZ.02M0",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_3": {
+      "tag": "Blum ZSZ.02M0 Держатель ножей ORGA-LINE, 4 больших и 5 малых, ширина 177,5 мм",
+      "col": "#797c80"
+    },
+    "_auto_4": {
+      "tag": "Blum ZSZ.02M0 Держатель ножей ORGA-LINE, 4 больших и 5 малых, ширина 177,5 мм",
+      "col": "#efede6"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      183.5,
+      55.6,
+      282
+    ],
+    "kind": "knife-holder",
+    "width": 177.5,
+    "descEn": "ORGA-LINE knife holder, for 4 large and 5 small knives, width=177.5 mm",
+    "tris": 3266,
+    "src": "https://3dwarehouse.sketchup.com/model/a7846e28-309f-47bf-a8e2-472b785e4864 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "ORGA-LINE knife holder, for 4 large and 5 small knives, width=177.5 mm"
+}

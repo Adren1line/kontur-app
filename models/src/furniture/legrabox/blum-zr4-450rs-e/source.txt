@@ -1,0 +1,3 @@
+ZR4.450RS.E
+MERIVOBOX longside gallery rail, NL=450 mm
+source: 3dwarehouse.sketchup.com/model/51d9d9d4-d3de-4598-bbec-037097ec69c7 (BlumUSA, 3D Warehouse)

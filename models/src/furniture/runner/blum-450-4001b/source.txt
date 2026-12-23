@@ -1,0 +1,3 @@
+450.4001B
+MERIVOBOX cabinet profile, 40 kg, NL=400
+source: 3dwarehouse.sketchup.com/model/767882b6-6031-4f0c-942c-da1a368c315b (BlumUSA, 3D Warehouse)

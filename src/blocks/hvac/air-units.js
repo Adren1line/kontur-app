@@ -12,6 +12,7 @@
  * The same module labels the systems (leaders with text taken from the model) and makes the album sheet with the
  * axonometric scheme and the 3D view with the walls.
  */
+import { migrate } from '../../app/migrate.js';
 import { S, documentState, ensureLayer, hasLeader, ovDraw, view, visible } from '../../core/document.js';
 import { C, TAU, ctx } from '../../core/env.js';
 import { P, add, dist, dot, fmt, mul, nrm, plural, segPt, sub } from '../../core/geom.js';
@@ -20,14 +21,16 @@ import { MB } from '../../core/mesh.js';
 import { query, queryAny, queryFirst } from '../../core/query.js';
 import { XT } from '../../core/xt.js';
 import { heldZ, spanTop } from '../building/slabs/z-limit.js';
+import { libModelInfo } from '../catalog/index.js';
 import { defineTools, kw, mkDuct, placeOnWall } from '../commands/index.js';
 import { DEVK, FAMS, LP, devF, devS, ductW, secTxt, sysOf, xfLocal } from '../routing/index.js';
 import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
 import { hexA, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { addCamVp, addPlanVp, addSheet, shInner } from '../views/index.js';
+import { AHU_EXEC, ahuGeom, ahuPlan, ahuPut, ahuReady, ahuRods } from './ahu-models.js';
 import { avSlabU, hvHooksAv } from './air-calc.js';
-import { ahuDetail } from './clim-detail.js';
+import { ahuDetail, ahuMarks } from './clim-detail.js';
 import { climChecks, climCtlRows, climCtlSummary, climDrawPorts, climSpec, climSync } from './clim-ports.js';
 import {
   DB_SIDES,
@@ -61,7 +64,11 @@ import {
 } from './rect-fittings.js';
 
 /* ---------- catalogue ---------- */
-/** Air handling units with heat recovery: body L × W × H (mm), spigot Ø, nominal / max flow m³/h, pressure Pa at the nominal flow. */
+/**
+ * Air handling units with heat recovery: body L × W × H (mm), spigot Ø, nominal / max flow m³/h, pressure Pa at the nominal flow.
+ * `mdl` — the library model of the machine: the exact spigots, rods, cable entries and the hatch come from it (hvac/ahu-models);
+ * qmax / pa / kg that the maker does not give are left out. `oldRoles` — before v59.260 the supply of this machine stood opposite the outdoor air.
+ */
 const AHU_CAT = {
   'komf-r700f': {
     n: 'Komfovent Domekt R 700 F (ОТД-R-700-F)',
@@ -72,6 +79,9 @@ const AHU_CAT = {
     q: 535,
     qmax: 764,
     pa: 100,
+    kg: 93,
+    mdl: 'komfovent-r700f',
+    oldRoles: true,
     mount: 'ceil'
   },
   'komf-r400f': {
@@ -83,6 +93,9 @@ const AHU_CAT = {
     q: 295,
     qmax: 421,
     pa: 100,
+    kg: 65,
+    mdl: 'komfovent-r400f',
+    oldRoles: true,
     mount: 'ceil'
   },
   'komf-r700v': {
@@ -108,7 +121,148 @@ const AHU_CAT = {
     mount: 'floor'
   },
   'brz-900re': { n: 'Breezart 900 Lux RE', L: 950, W: 887, H: 460, d: 200, q: 550, qmax: 700, pa: 150, mount: 'ceil' },
-  'brz-500rp': { n: 'Breezart 500 Lux RP', L: 1195, W: 787, H: 369, d: 160, q: 400, qmax: 500, pa: 150, mount: 'ceil' },
+  // the body 1230 is measured on the drawing (holes 1267, 18.5 from the ends); the booklet of the maker gives 1195×787×369; the curve is read off the chart (± 5 Pa)
+  'brz-500rp': {
+    n: 'Breezart 500 Lux RP',
+    L: 1230,
+    W: 787,
+    H: 370,
+    d: 160,
+    q: 400,
+    qmax: 500,
+    pa: 115,
+    kg: 90,
+    curve: [
+      [90, 512],
+      [150, 462],
+      [210, 390],
+      [270, 305],
+      [330, 215],
+      [390, 128],
+      [450, 47]
+    ],
+    mdl: 'breezart-500-lux-rp-sb',
+    mount: 'ceil'
+  },
+  // Midea HRV-D (C): the drawing DWG 1:1; the maximum flow, the pressure and the weight of D200–D400 are not given by the maker
+  'midea-hrv-d200': {
+    n: 'Midea HRV-D200(C)',
+    L: 1007,
+    W: 641,
+    H: 272,
+    d: 150,
+    q: 200,
+    mdl: 'midea-hrv-d200',
+    mount: 'ceil'
+  },
+  'midea-hrv-d300': {
+    n: 'Midea HRV-D300(C)',
+    L: 1007,
+    W: 756,
+    H: 272,
+    d: 150,
+    q: 300,
+    mdl: 'midea-hrv-d300',
+    mount: 'ceil'
+  },
+  'midea-hrv-d400': {
+    n: 'Midea HRV-D400(C)',
+    L: 1081,
+    W: 1046,
+    H: 272,
+    d: 200,
+    q: 400,
+    mdl: 'midea-hrv-d400',
+    mount: 'ceil'
+  },
+  'midea-hrv-d500': {
+    n: 'Midea HRV-D500(C)',
+    L: 1138,
+    W: 949,
+    H: 390,
+    d: 250,
+    q: 500,
+    qmax: 650,
+    pa: 65,
+    kg: 62,
+    mdl: 'midea-hrv-d500',
+    mount: 'ceil'
+  },
+  'midea-hrv-d800': {
+    n: 'Midea HRV-D800(C)',
+    L: 1138,
+    W: 1129,
+    H: 390,
+    d: 250,
+    q: 800,
+    qmax: 1100,
+    pa: 100,
+    kg: 77,
+    mdl: 'midea-hrv-d800',
+    mount: 'ceil'
+  },
+  'midea-hrv-d1000': {
+    n: 'Midea HRV-D1000(C)',
+    L: 1138,
+    W: 1375,
+    H: 390,
+    d: 250,
+    q: 1000,
+    qmax: 1400,
+    pa: 110,
+    kg: 85,
+    mdl: 'midea-hrv-d1000',
+    mount: 'ceil'
+  },
+  // Gree FHBQGL-D: the service manual GC201908-I (the maximum flow is not given)
+  'gree-fhbqgl-d1_5': {
+    n: 'Gree FHBQGL-D1.5DA-T',
+    L: 1160,
+    W: 700,
+    H: 220,
+    d: 150,
+    q: 150,
+    pa: 100,
+    kg: 50,
+    mdl: 'gree-fhbqgl-d1_5',
+    mount: 'ceil'
+  },
+  'gree-fhbqgl-d2_5': {
+    n: 'Gree FHBQGL-D2.5DA-T',
+    L: 1160,
+    W: 700,
+    H: 220,
+    d: 150,
+    q: 250,
+    pa: 100,
+    kg: 50,
+    mdl: 'gree-fhbqgl-d2_5',
+    mount: 'ceil'
+  },
+  'gree-fhbqgl-d3_5': {
+    n: 'Gree FHBQGL-D3.5DA-T',
+    L: 1200,
+    W: 785,
+    H: 240,
+    d: 150,
+    q: 350,
+    pa: 100,
+    kg: 60,
+    mdl: 'gree-fhbqgl-d3_5',
+    mount: 'ceil'
+  },
+  'gree-fhbqgl-d5': {
+    n: 'Gree FHBQGL-D5DA-T',
+    L: 1385,
+    W: 785,
+    H: 240,
+    d: 185,
+    q: 500,
+    pa: 100,
+    kg: 71.5,
+    mdl: 'gree-fhbqgl-d5',
+    mount: 'ceil'
+  },
   // typical units with flanged rectangular spigots (sizes are typical of the class, not a passport)
   'typ-rec1000': {
     n: 'Рекуператор канальный, прямоугольные фланцы 500×250 (типовой), 1000 м³/ч',
@@ -153,6 +307,12 @@ const HV_KIND = {
 
 /* ---------- geometry ---------- */
 const ahuOf = e => AHU_CAT[e.model] || AHU_CAT['komf-r700f'];
+/** The exact geometry of the unit from its library model (hvac/ahu-models), or null: no model of the machine, or the unit stands vertically. */
+export function ahuGeo(e) {
+  if (e.kind !== 'ahu') return null;
+  const a = ahuOf(e);
+  return a.mdl && !ahuVert(e) ? ahuGeom(a, e) : null;
+}
 /** Characteristic of an air handling unit from its model: { q, pa, qmax, curve, setQ } — nominal flow and pressure, max flow, catalogue curve if any, the set flow. */
 export function hvMachine(e) {
   const a = ahuOf(e);
@@ -235,13 +395,18 @@ function hvSpigotsL(e) {
   if (isRF(e.kind)) return rfSpigotsL(e);
   const raw = hvSpigotsRaw(e);
   if (e.kind === 'dbox') return raw;
+  return hvSecMap(e, raw);
+}
+/** Spigots `raw` with the unit's own sections (e.sp) put on them. */
+function hvSecMap(e, raw) {
   return raw.map(q => {
     const key = hvSpKey(e, q);
-    if (!key) return q;
+    if (!key || q.etb) return q;
     const s = hvSec(e, key, hvSecDef(e, key));
     if (s.shape !== 'rect') return s.d === q.d ? q : { ...q, d: s.d };
     let { x, y } = q;
-    if (e.kind === 'ahu') {
+    // the axes of a machine with its model do not move: the rectangular section is an adapter on the round spigot
+    if (e.kind === 'ahu' && q.ext == null) {
       // wide flanges keep apart: the spigots spread out to the sides of the body
       if (q.dir[2]) {
         x = Math.sign(x) * Math.max(Math.abs(x), s.w / 2 + 15);
@@ -260,7 +425,9 @@ function hvSpigotsRaw(e) {
     const a = ahuOf(e),
       d = a.d,
       zc = H / 2;
-    const ext = 90;
+    const ext = 90,
+      g = ahuGeo(e);
+    if (g) return g.sp.map(q => ({ ...q, sys: (q.role === 'oda' || q.role === 'sup' ? e.sysS : e.sysE) || null }));
     if (ahuVert(e)) {
       const dy = Math.max(W / 4, d / 2 + 15),
         dx = Math.max(L / 4, d / 2 + 15);
@@ -492,6 +659,19 @@ function hvBuild(e, mb) {
   if (isRF(e.kind)) {
     const c = sysOf(e.sys || '').col;
     rfBuild(mb, e, hvShade(c, 0.15), hvShade(c, -0.25));
+    return;
+  }
+  const geo = ahuGeo(e);
+  if (geo) {
+    ahuPut(mb, geo, e);
+    // a section of the user other than the spigot of the machine: the adapter on it
+    for (const q of SP)
+      if (!q.etb && (q.shape === 'rect' || q.d !== geo.d)) {
+        mb.tag('Переходник на патрубке установки');
+        spigotTube(mb, q, '#c7ccd2', '#7d848c');
+      }
+    ahuMarks(e, mb, SP);
+    ahuRods(mb, geo, avSlabU() - hvZ(e));
     return;
   }
   if (e.kind === 'ahu') {
@@ -838,6 +1018,24 @@ function ductJoints(e, mb, col, W, Hh) {
 }
 
 /* ---------- plan ---------- */
+/** Plan of a machine with its model: the electric box and the door, the lugs with the axes of the rods, the hatch and the service zone (thin dashed lines). */
+function ahuDraw(e, geo, c, ghost) {
+  ctx.save();
+  ctx.lineWidth = 1;
+  for (const q of ahuPlan(geo, e)) {
+    const serv = q.k === 'hatch' || q.k === 'zone';
+    if (serv && ghost) continue;
+    ctx.strokeStyle = serv ? '#c98a2b' : c;
+    ctx.setLineDash(q.k === 'zone' ? [2, 5] : q.k === 'hatch' ? [7, 4] : []);
+    pathPoly(q.pts, !!q.closed);
+    if (q.k === 'box' && !ghost) {
+      ctx.fillStyle = hexA('#9aa1a9', 0.22);
+      ctx.fill();
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
 function hvDraw(e, color, o, ghost) {
   const sc = e.kind === 'ahu' ? '#5d646c' : sysOf(e.sys || '').col;
   const c = ghost ? C.ghost : o.sel ? C.sel : sc;
@@ -860,10 +1058,13 @@ function hvDraw(e, color, o, ghost) {
   ctx.fill();
   ctx.stroke();
   const [L, W] = hvDim(e);
+  const geo = ahuGeo(e);
+  if (geo) ahuDraw(e, geo, c, ghost);
   // spigots and flow arrows
   const dbq = e.kind === 'dbox' ? dbSpigotFlows(e) : null;
   for (const q of hvSpigotsL(e)) {
-    const r = q.d / 2;
+    const r = (q.shape !== 'rect' && q.do && q.d === (geo || {}).d ? q.do : q.d) / 2,
+      back = q.ext || 90;
     const col =
       q.role === 'sup'
         ? sysOf(e.sysS || '').col
@@ -880,7 +1081,7 @@ function hvDraw(e, color, o, ghost) {
         ay = q.dir[1];
       const nx = -ay,
         ny = ax;
-      const b = [q.x - ax * 90, q.y - ay * 90];
+      const b = [q.x - ax * back, q.y - ay * back];
       pathPoly([
         LP(e, b[0] + nx * r, b[1] + ny * r),
         LP(e, q.x + nx * r, q.y + ny * r),
@@ -935,9 +1136,12 @@ function hvDraw(e, color, o, ghost) {
     if (e.kind === 'ahu' && !ghost && !q.dir[2]) {
       const inward = q.role === 'oda' || q.role === 'eta';
       const ux = q.dir[0] * (inward ? -1 : 1);
-      const x0 = q.x - q.dir[0] * (inward ? 60 : 280);
-      const a = LP(e, x0, q.y),
-        t = LP(e, x0 + ux * 200, q.y),
+      const uy = q.dir[1] * (inward ? -1 : 1),
+        o0 = inward ? back - 30 : back + 190,
+        x0 = q.x - q.dir[0] * o0,
+        y0 = q.y - q.dir[1] * o0;
+      const a = LP(e, x0, y0),
+        t = LP(e, x0 + ux * 200, y0 + uy * 200),
         u = nrm(sub(t, a)),
         n = P(-u.y, u.x),
         hw = Math.min(80, q.d / 2);
@@ -1022,7 +1226,20 @@ const AHU_W = {
   'komf-r700v': 1200,
   'komf-r450v': 1000,
   'brz-900re': 2500,
-  'brz-500rp': 4200
+  // the sheet: maximum consumption 4,4 kW
+  'brz-500rp': 4400,
+  // Midea: the full load current of the manual × 230 V
+  'midea-hrv-d200': 150,
+  'midea-hrv-d300': 190,
+  'midea-hrv-d400': 220,
+  'midea-hrv-d500': 280,
+  'midea-hrv-d800': 550,
+  'midea-hrv-d1000': 670,
+  // Gree: the rated power input
+  'gree-fhbqgl-d1_5': 50,
+  'gree-fhbqgl-d2_5': 105,
+  'gree-fhbqgl-d3_5': 150,
+  'gree-fhbqgl-d5': 300
 };
 export const unitPower = e =>
   e.type === 'hvu' ? AHU_W[e.model] || 1000 : Math.round(((+e.cap || 3.5) * 1000) / 3 / 50) * 50;
@@ -1092,7 +1309,16 @@ export function hvChecks(e) {
   if (e.kind === 'ahu') {
     const a = ahuOf(e);
     const q = +e.flow || a.q;
-    if (q > a.qmax) out.push(['bad', `${a.n}: расход ${fmt(q)} м³/ч больше предельного ${fmt(a.qmax)} м³/ч.`]);
+    if (a.qmax && q > a.qmax)
+      out.push(['bad', `${a.n}: расход ${fmt(q)} м³/ч больше предельного ${fmt(a.qmax)} м³/ч.`]);
+    if (!a.qmax && q > a.q)
+      out.push(['warn', `${a.n}: расход ${fmt(q)} м³/ч больше номинального ${fmt(a.q)} м³/ч (предельный не указан).`]);
+    const g = ahuGeo(e);
+    if (g && g.old)
+      out.push([
+        'info',
+        `${a.n}: приток и вытяжка стоят, как в прежних версиях программы; у производителя (R1 / L1) приток — в одном ряду с выбросом. Выберите исполнение в свойствах.`
+      ]);
     if (!e.sysS || !e.sysE) out.push(['warn', 'Установке не назначены системы притока и вытяжки.']);
     if (!powerNear(e))
       out.push([
@@ -1193,7 +1419,7 @@ XT.hvu = {
   },
   portsOf: hvPorts,
   followPorts: hvFollow,
-  k3: e => [hvZ(e), sysOf(e.sys || e.sysS || '').col, sysOf(e.sysE || '').col, S.ceil],
+  k3: e => [hvZ(e), sysOf(e.sys || e.sysS || '').col, sysOf(e.sysE || '').col, S.ceil, ahuReady(ahuGeo(e)), avSlabU()],
   build3(e) {
     const mb = MB(xfLocal(e, hvZ(e)));
     hvBuild(e, mb);
@@ -1222,6 +1448,7 @@ XT.hvu = {
         ? [
             ['Модель', 'model', 's', Object.entries(AHU_CAT).map(([k, v]) => [k, v.n])],
             ['Расход, м³/ч', 'flow', 'n'],
+            ...ahuRows(e),
             [
               'Положение',
               'vert',
@@ -1318,6 +1545,7 @@ XT.hvu = {
     return xGroups(e, [
       [HV_KIND[e.kind], esc(XT.hvu.group(e)), rows],
       ...(hvSecRows(e) ? [['Сечения патрубков', 'круглое Ø / прямоугольное Ш×В', hvSecRows(e)]] : []),
+      ...(ahuInfo(e) ? [['По листу производителя', '', ahuInfo(e)]] : []),
       ...(e.kind === 'ahu' ? [['Питание', powerNear(e) ? 'есть' : 'нет', powerRows(e)]] : []),
       ...(e.kind === 'ahu'
         ? [
@@ -1355,7 +1583,10 @@ XT.hvu = {
       delete e.z;
       // the spigots of another model: its own forms and sizes
       delete e.sp;
+      delete e.etb;
+      ahuExecSet(e);
     }
+    if (p === 'exec' && v === '') delete e.exec;
     if (p.startsWith('ctl.')) climSync(e);
     if (p === 'vert') {
       delete e.z;
@@ -1387,8 +1618,14 @@ XT.hvu = {
       one('hvahu' + e.model, `Приточно-вытяжная установка с рекуператором ${a.n}, ${fmt(a.q)} м³/ч`);
       climSpec(e, put);
       if (e.tsens !== false) one('hvtsens', 'Датчик температуры канальный (приточный воздух)');
-      one('hvahdr', 'Сифон дренажный Ø32 для конденсата рекуператора, комплект', 'компл');
-      if (a.mount !== 'floor') one('hvahang', 'Подвес установки: шпилька М8 + виброизолятор, комплект', 'компл');
+      const g = ahuGeo(e);
+      if (!g) one('hvahdr', 'Сифон дренажный Ø32 для конденсата рекуператора, комплект', 'компл');
+      else if (g.drain)
+        one('hvahdr' + g.drain.d, `Сифон дренажный Ø${g.drain.d} для конденсата рекуператора, комплект`, 'компл');
+      if (a.mount !== 'floor') {
+        const b = (g && g.bolt) || 'М8';
+        one('hvahang' + (b === 'М8' ? '' : b), `Подвес установки: шпилька ${b} + виброизолятор, комплект`, 'компл');
+      }
       for (const q of hvSpigotsL(e)) {
         const t = q.shape === 'rect' ? `${q.w}×${q.hh}` : `Ø${q.d}`;
         one(t === `Ø${a.d}` ? 'hvavib' : 'hvavib' + t, `Вставка гибкая (антивибрационная) ${t}`);
@@ -1429,6 +1666,170 @@ XT.hvu = {
     }
   }
 };
+
+/* ---------- an air handling unit with the model of the maker ---------- */
+/** The execution (left / right) of a newly chosen machine: the one of its drawing; a machine with a single execution has none. */
+function ahuExecSet(e) {
+  delete e.exec;
+  const g = ahuGeo(e);
+  if (g && g.exec) e.exec = g.exec;
+}
+/** Rows of the properties of a machine with its model: the execution, the additional extract, the service zone on the plan. */
+function ahuRows(e) {
+  const g = ahuGeo(e);
+  if (!g) return [];
+  return [
+    ...(g.exec
+      ? [['Исполнение', 'exec', 's', [...(g.old ? [['', 'как в прежнем проекте']] : []), ...Object.entries(AHU_EXEC)]]]
+      : []),
+    ...(g.hasEtb ? [['Доп. вытяжка ETB Ø125', 'etb', 'b']] : []),
+    ...(g.hatch || g.zone ? [['Скрыть люк и зону обслуживания', 'noserv', 'b']] : [])
+  ];
+}
+/** Figures of the sheet of the maker (what it does not give is said so); '' for a machine without a model. */
+function ahuInfo(e) {
+  const g = ahuGeo(e),
+    a = ahuOf(e);
+  if (!g) return '';
+  const na = 'не указан производителем',
+    h = g.hatch;
+  return (
+    cR('Корпус Д×Ш×В', `${fmt(g.L)}×${fmt(g.W)}×${fmt(g.H)} мм`) +
+    cR('Длина по патрубкам', `${fmt(Math.round(g.sp.find(q => q.dir[0] > 0).x * 2))} мм`) +
+    cR('Патрубок', `Ø${g.do}${g.do !== g.d ? ` — под воздуховод Ø${g.d}` : ''}`) +
+    cR('Предельный расход', a.qmax ? `${fmt(a.qmax)} м³/ч` : na) +
+    cR('Напор при номинале', a.pa ? `${fmt(a.pa)} Па` : na) +
+    cR('Масса', a.kg ? `${String(a.kg).replace('.', ',')} кг` : na) +
+    cR('Обслуживание', esc(g.side || '')) +
+    (h ? cR('Люк в потолке', `${fmt(h[2] - h[0])}×${fmt(h[3] - h[1])} мм`) : '')
+  );
+}
+/** Catalogue sizes of the machines before their models (v59.259): the places where the ducts of an older project end. */
+const AHU_OLD = { 'komf-r700f': [1240, 850, 420], 'komf-r400f': [1170, 700, 310], 'brz-500rp': [1195, 787, 369] };
+/** Spigots of a unit of an older project as v59.259 placed them, in the world: [{ key, p, dir }]. */
+function oldSpigots(e) {
+  const [L, W, H] = AHU_OLD[e.model];
+  const z0 = e.z != null && isFinite(+e.z) ? hvZ(e) : Math.round(Math.min((S.ceil || 2700) + 40, avSlabU() - H - 20));
+  const d = ahuOf(e).d;
+  const raw = [
+    ['oda', -1, -1],
+    ['eha', -1, 1],
+    ['sup', 1, -1],
+    ['eta', 1, 1]
+  ].map(([role, sx, sy]) => ({ x: sx * (L / 2 + 90), y: (sy * W) / 4, z: H / 2, dir: [sx, 0, 0], d, role }));
+  return hvSecMap(e, raw).map(q => {
+    const w = LP(e, q.x, q.y),
+      o = LP(e, 0, 0),
+      u = LP(e, q.dir[0], 0);
+    return { key: q.role + ':1', p: [w.x, w.y, z0 + q.z], dir: [u.x - o.x, u.y - o.y, 0] };
+  });
+}
+/** A duct end standing at the point p (3D): within 8 mm in the plan and 40 mm in height. */
+const endAt = (d, i, p) => {
+  const q = d.pts[i];
+  return Math.hypot(q.x - p[0], q.y - p[1]) < 8 && Math.abs((q.z != null ? +q.z : +d.z || 0) - p[2]) < 40;
+};
+/**
+ * A rigid duct of an older project whose spigot went aside by a few centimetres: the whole duct is shifted when its far end is
+ * free, or the first run with the corner when the next leg is across it — so no jog appears at the spigot. The rest is done by hvFollow.
+ */
+function oldDuctShift(d, i, old, p) {
+  if (d.flex) return;
+  const n = d.pts.length;
+  const v = [p[0] - old.p[0], p[1] - old.p[1]],
+    al = v[0] * old.dir[0] + v[1] * old.dir[1],
+    sx = v[0] - al * old.dir[0],
+    sy = v[1] - al * old.dir[1],
+    dz = p[2] - old.p[2];
+  // the level rigid ducts joined end to end with this one, and whether one of their ends stands at some other spigot
+  const net = [d];
+  let held = false;
+  for (const o of net)
+    for (const k of [0, o.pts.length - 1]) {
+      const q = o.pts[k],
+        at = [q.x, q.y, q.z != null ? +q.z : +o.z || 0];
+      if (o === d && k === i) continue;
+      if (S.ents.some(u => u.type === 'hvu' && hvSpigots(u).some(x => endAt(o, k, x.p)))) held = true;
+      for (const t of S.ents)
+        if (t.type === 'duct' && t.pts && !net.includes(t) && [0, t.pts.length - 1].some(m => endAt(t, m, at)))
+          if (t.flex || t.pts.some(x => x.z != null)) held = true;
+          else net.push(t);
+    }
+  if (!held && net.length === 1) {
+    const taps = ductPorts(d);
+    for (const q of d.pts) {
+      q.x += sx;
+      q.y += sy;
+      if (q.z != null) q.z += dz;
+    }
+    d.z = (+d.z || 0) + dz;
+    old.p = [old.p[0] + sx, old.p[1] + sy, old.p[2] + dz];
+    ductFollow(d, taps);
+    return;
+  }
+  // a chain of level ducts without another machine goes to the new height as a whole
+  if (!held && net.every(o => o.pts.every(q => q.z == null))) {
+    for (const o of net) {
+      const taps = ductPorts(o);
+      o.z = (+o.z || 0) + dz;
+      ductFollow(o, taps);
+    }
+    old.p = [old.p[0], old.p[1], old.p[2] + dz];
+  }
+  const st = i === 0 ? 1 : -1,
+    b = d.pts[i + st],
+    c = d.pts[i + 2 * st];
+  if (n < 3 || !b || !c) return;
+  const lc = Math.hypot(c.x - b.x, c.y - b.y);
+  if (lc > 60 && Math.abs((c.x - b.x) * old.dir[0] + (c.y - b.y) * old.dir[1]) < 1) {
+    for (const q of [d.pts[i], b]) {
+      q.x += sx;
+      q.y += sy;
+    }
+    old.p = [old.p[0] + sx, old.p[1] + sy, old.p[2]];
+  }
+}
+/** An older project is opened: the ducts (and the drain pipe) that ended at the former places of the spigots go to the spigots of the drawing. */
+function ahuAdopt(e) {
+  if (e.type !== 'hvu' || e.kind !== 'ahu' || !AHU_OLD[e.model] || !e.p) return 0;
+  const g = ahuGeo(e);
+  if (!g) return 0;
+  const now = spKeyed(e),
+    links = [];
+  for (const q of oldSpigots(e)) {
+    const t = now.find(x => x.key === q.key);
+    if (!t) continue;
+    for (const d of S.ents) {
+      if (d.type !== 'duct' || !d.pts || d.pts.length < 2) continue;
+      for (const i of [0, d.pts.length - 1])
+        if (endAt(d, i, q.p) && !endAt(d, i, t.p)) {
+          const old = { p: q.p.slice(), dir: q.dir };
+          oldDuctShift(d, i, old, t.p);
+          links.push({ d, i, key: q.key, old });
+        }
+    }
+  }
+  // the first duct may get a point more: the ends are taken again by their side
+  for (const l of links) hvFollow(e, [{ ...l, i: l.i === 0 ? 0 : l.d.pts.length - 1 }]);
+  if (g.drain) {
+    const [L, W] = AHU_OLD[e.model],
+      o = LP(e, -L / 2 + 160, -W / 2 + 120),
+      n = LP(e, g.drain.x, g.drain.y);
+    for (const p of S.ents)
+      if (p.pts && p.sys === 'k')
+        for (const i of [0, p.pts.length - 1])
+          if (p.pts[i] && dist(p.pts[i], o) < 35) {
+            const q = Object.assign({}, p.pts[i], { x: n.x, y: n.y });
+            if (i === 0) p.pts.unshift(q);
+            else p.pts.push(q);
+            break;
+          }
+  }
+  return links.length;
+}
+migrate.step(() => {
+  for (const e of S.ents) ahuAdopt(e);
+}, 64);
 
 /* ---------- distribution box: properties ---------- */
 /** Rows of the form and size of the spigots of a unit (an air handling unit: each role, a silencer, a plenum: one). */
@@ -1797,7 +2198,7 @@ export function hvFollow(e, links) {
     moveDuctEnd(d, i, q.p, { old, dir: q.dir });
     if (d.flex) {
       // a hose is round: a round spigot gives it its Ø, a rectangular one gets the adapter «rectangle → round»
-      if (q.shape !== 'rect' && Math.abs((+d.d || 0) - q.d) > 0.5) d.d = d.w = d.hh = q.d;
+      if (q.shape !== 'rect' && Math.abs((+d.d || 0) - flexD(q)) > 0.5) d.d = d.w = d.hh = flexD(q);
     } else if (takes && (q.shape === 'rect') !== (d.shape === 'rect')) {
       // the form of the spigot changed: the stub takes the new section
       if (q.shape === 'rect') Object.assign(d, { shape: 'rect', d: q.d, w: q.w, hh: q.hh });
@@ -2012,7 +2413,8 @@ function flexPath(q, m, rigid) {
 /** Runs one flexible duct to every free spigot of the unit. Returns how many were made. */
 /** The Ø of a hose put on a spigot: the spigot's own, for a rectangular one the standard Ø of about the same area. */
 function flexD(q) {
-  if (q.shape !== 'rect') return q.d;
+  // a spigot of a Ø that no hose has (Gree D5: Ø185) takes the next standard one
+  if (q.shape !== 'rect') return q.d === 185 ? 200 : q.d;
   const de = Math.sqrt((4 * q.w * q.hh) / Math.PI);
   return DB_D.reduce((a, d) => (Math.abs(d - de) < Math.abs(a - de) ? d : a), DB_D[0]);
 }
@@ -2304,6 +2706,9 @@ export function mkHvu(kind0) {
         ? {
             model: o.model || 'komf-r700f',
             flow: AHU_CAT[o.model || 'komf-r700f'].q,
+            ...(((libModelInfo(AHU_CAT[o.model || 'komf-r700f'].mdl) || {}).meta || {}).exec
+              ? { exec: libModelInfo(AHU_CAT[o.model || 'komf-r700f'].mdl).meta.exec }
+              : {}),
             sysS: S.vent.systems.find(s => /прит/i.test(s.kind))?.id || '',
             sysE: S.vent.systems.find(s => /выт/i.test(s.kind))?.id || ''
           }

@@ -912,7 +912,8 @@ function avNet(sysId, o = {}) {
   const target = totalD || (mach ? mach.setQ : 0);
   res.Qt = target;
   if (order.length && target > 0) {
-    const curve = mach ? afFanCurve(mach) : null;
+    // no pressure in the sheet of the maker: no curve, the working point is not made up
+    const curve = mach && (mach.curve || +mach.pa > 0) ? afFanCurve(mach) : null;
     res.curve = curve;
     const bal = afBalance({
       order,

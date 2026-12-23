@@ -34,7 +34,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/hvac/index.js` (54 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (179 из 233) используются только внутри блока.
+Точка входа блока — `src/blocks/hvac/index.js` (54 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (181 из 235) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -101,8 +101,8 @@
 |---|---|---|---|
 | geometry | 0 | 17 / 92 | ок |
 | kernel | 0 | 6 / 21 | ок |
-| model | 1 | 17 / 103 | ок |
-| catalog | 2 | 2 / 9 | ок |
+| model | 1 | 17 / 104 | ок |
+| catalog | 2 | 3 / 10 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 9 / 17 | ок |
 | routing | 2 | 17 / 69 | ок |
@@ -140,15 +140,15 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/hvac/ac-lines.js` | 723 | Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liquid / gas) in insulation, optionally with the inter-unit cable, any vertex can… |
-| `src/blocks/hvac/air-calc.js` | 1289 | Design calculations for ventilation and air conditioning (simplified engineering models): - air exchange per room by the norms (per person for living rooms, fi… |
+| `src/blocks/hvac/air-calc.js` | 1290 | Design calculations for ventilation and air conditioning (simplified engineering models): - air exchange per room by the norms (per person for living rooms, fi… |
 | `src/blocks/hvac/air-conditioners.js` | 1345 | Air conditioners: split, ducted, cassette; routes, grilles, checks |
 | `src/blocks/hvac/air-flow.js` | 249 | Aerodynamic formulas of the duct networks: section area, equivalent diameter, velocity, friction by Altshul, local loss coefficients, recommended velocities an… |
 | `src/blocks/hvac/air-panel.js` | 346 | Window «Расчёт климата»: air exchange by rooms, cooling loads and air conditioners, duct networks (flows, sections, pressure, dampers), noise, collisions, quan… |
 | `src/blocks/hvac/air-room.js` | 942 | Air of a room (type 'acalc', a calculation zone over a room, like the lighting calculation): - what the room needs by the norms: air exchange (supply / extract… |
-| `src/blocks/hvac/air-units.js` | 2779 | Ventilation equipment and its connection (type 'hvu'): - ahu — heat-recovery air handling unit: body, four spigots (outdoor air, exhaust, supply, extract) with… |
+| `src/blocks/hvac/air-units.js` | 3184 | Ventilation equipment and its connection (type 'hvu'): - ahu — heat-recovery air handling unit: body, four spigots (outdoor air, exhaust, supply, extract) with… |
 | `src/blocks/hvac/checks-hvac.js` | 89 | Checks of the hvac block (docs/validation.js runs them): clashes of the ducts with the structure, air exchange and the climate design (avIssues), air condition… |
-| `src/blocks/hvac/clim-detail.js` | 262 | Details of the 3D models of the climate machines (to the catalogue sizes, few polygons; small parts are drawn only near the camera, `mb.lod('n')`): an air cond… |
-| `src/blocks/hvac/clim-ports.js` | 552 | Connection points of the climate machines and their control: ports (water supply / return of a fan coil — heating T1/T2 and cooling T11/T21, freon liquid / gas… |
+| `src/blocks/hvac/clim-detail.js` | 274 | Details of the 3D models of the climate machines (to the catalogue sizes, few polygons; small parts are drawn only near the camera, `mb.lod('n')`): an air cond… |
+| `src/blocks/hvac/clim-ports.js` | 580 | Connection points of the climate machines and their control: ports (water supply / return of a fan coil — heating T1/T2 and cooling T11/T21, freon liquid / gas… |
 | `src/blocks/hvac/dist-box.js` | 289 | Distribution box (распределительный короб): a rectangular sheet-metal box with one inlet and any number of outlets, each round (Ø) or rectangular (W×H), on any… |
 | `src/blocks/hvac/duct-catalog.js` | 398 | Данные каталога воздуховодов и фасонных частей — без геометрии и без обращения к документу |
 | `src/blocks/hvac/duct-fittings.js` | 764 | Real duct fittings: every material has its catalogue of elbows, and a turn of a duct is made only of them (like the sewer pipes): the duct command snaps the ne… |
@@ -167,7 +167,7 @@
 | `src/blocks/hvac/vent-shafts.js` | 872 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
 | `src/blocks/hvac/vent-terminals.js` | 260 | Shaped ventilation devices: round ceiling diffuser (stepped cones), ceiling and wall grilles with angled louvres, supply valve with a round grille, air handlin… |
 
-Итого: 27 модулей, 14695 строк.
+Итого: 27 модулей, 15141 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -190,6 +190,7 @@
 - Нормы климата редактируются и хранятся в проекте (ARCHITECTURE, v56).
 - Порты климатических машин (фанкойл: подача/обратка Т1/Т2 и Т11/Т21, дренаж, питание, кабель управления; кондиционер: фреон Ж/Г, дренаж, межблочный кабель, клапаны наружного блока; ПВУ: питание, кабель пульта, датчик, дренаж) считает `climPorts` (blocks/hvac/clim-ports); они отдаются трубам и привязкам через `portHooks.ext` блока routing, а не импортом plumbing; трубы и пульт ищутся без литерала чужого типа (труба — по `pts` и системе, пульт — `kind === 'acrc'`).
 - Связь вентиляционных стояков соседних этажей (blocks/hvac/vent-links, общий механизм — blocks/building/slabs/level-links): запись в `S.x.rl[]`; построенное по связи — обычные `duct`, `hvu` (переход сечения) и `shole` с `rlk` = номер связи, их убирает только удаление связи (`ventLinkRemove`); углы перехода — из ряда отводов материала (`ductLib`), без отвода 90° или при малом смещении — отказ с причиной, не молчаливое исправление; вентканал внизу при смещении укорачивается (`top`), прежний верх хранится в `topWas`. Сеть `avNet` считает связанные этажи вместе: верхний этаж — виртуальная «решётка» (`virtual`) нижней сети.
+- Установка с моделью производителя (`AHU_CAT[..].mdl`): корпус, патрубки, точки шпилек, вводы, дренаж, люк — из `meta` записи библиотеки `hvac/ahu` (blocks/hvac/ahu-models, `ahuGeom`), числа в коде не повторяются. Оси патрубков от сечения, заданного пользователем, не сдвигаются. Вертикальная постановка — прежняя нарисованная машина. Концы воздуховодов проекта до v59.260 переводит на новые патрубки `ahuAdopt` (migrate.step 64); Komfovent без `exec` держит прежние места притока и вытяжки.
 - Проводной пульт — устройство `dev` вида `acrc` (`DEVK.acrc`, привязано к машине полем `acu`); создаётся и удаляется только `climSync` по галочке `ctl.wired`; кабель управления считает `climCtlCable`. Покрытие Wi‑Fi для модуля приходит через `climHooks.wifiAt` (его ставит блок network).
 
 ## Типовые задачи → куда смотреть
@@ -208,6 +209,7 @@
 - воздуховод, фреон, дренаж у стоек каркаса ГКЛ → src/blocks/hvac/hvac-frame.js (`ductFrameBodies`, `aclFrameBodies`, `acFrameBodies`; правило «hvac-frame»); пара трубок фреона — `aclPair` (ac-lines.js), сечение прямоугольного воздуховода вдоль трассы — `rectDuctRuns` (duct-fittings.js); тест 1836
 - линии кондиционеров и дренаж → src/blocks/hvac/ac-lines, src/blocks/hvac/air-conditioners
 - порты, подключение труб к фанкойлу/кондиционеру/ПВУ, «Не подключено: …», группа «Управление», пульт, Wi‑Fi модуль, обвязка фанкойла в спецификации → src/blocks/hvac/clim-ports (`climPorts`, `climPortStatus`, `climChecks`, `climSync`, `climSpec`)
+- установка по чертежу производителя (Midea HRV, Gree FHBQGL, Breezart 500, Komfovent F): размеры и форма → models/src/hvac/ahu/build_ahu.py, расчётные числа → `AHU_CAT` в src/blocks/hvac/air-units.js, постановка и план → src/blocks/hvac/ahu-models.js
 - детали 3D кондиционера, фанкойла (обвязка), ПВУ (панели, ручки, дренаж) → src/blocks/hvac/clim-detail (`acDetail`, `acOutDetail`, `ahuDetail`)
 
 ## Тесты

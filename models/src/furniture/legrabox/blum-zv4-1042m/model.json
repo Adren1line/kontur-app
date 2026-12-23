@@ -1,0 +1,49 @@
+{
+  "id": "blum-zv4-1042m",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "MERIVOBOX",
+  "art": "ZV4.1042M",
+  "name": "Передняя панель внутреннего ящика MERIVOBOX, без паза, под распил, CW до 1200 мм ZV4.1042M",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "origin": [
+    610.89,
+    74.61,
+    26.5
+  ],
+  "materials": {
+    "grau_220": {
+      "tag": "Blum ZV4.1042M Передняя панель внутреннего ящика MERIVOBOX, без паза, под распил, CW до 1200 мм",
+      "col": "#d2d2d2"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      1042.2,
+      99,
+      23.9
+    ],
+    "kind": "front-piece",
+    "cw": 1200,
+    "descEn": "Front piece, CW=1200 mm, for cutting to size, for MERIVOBOX-45X",
+    "tris": 364,
+    "src": "https://3dwarehouse.sketchup.com/model/2429678d-cf5a-419f-9549-f53bd3377dcd (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "originFile": [
+      610.89,
+      74.61,
+      26.5
+    ],
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "Front piece, CW=1200 mm, for cutting to size, for MERIVOBOX-45X"
+}

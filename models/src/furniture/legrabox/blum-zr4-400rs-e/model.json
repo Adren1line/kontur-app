@@ -1,0 +1,68 @@
+{
+  "id": "blum-zr4-400rs-e",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "MERIVOBOX",
+  "art": "ZR4.400RS.E",
+  "name": "Продольный релинг MERIVOBOX, пара, NL 400 мм ZR4.400RS.E",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum ZR4.400RS.E Продольный релинг MERIVOBOX, пара, NL 400 мм",
+      "col": "#ffffff"
+    }
+  },
+  "parts": [
+    {
+      "id": "rail1",
+      "tag": "Blum ZR4.400RS.E Продольный релинг (правая / левая — уточнить)",
+      "select": {
+        "box": [
+          -0.5,
+          15.7,
+          -0.5,
+          21.2,
+          -395,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "rail2",
+      "tag": "Blum ZR4.400RS.E Продольный релинг (правая / левая — уточнить)",
+      "select": {
+        "box": [
+          148.8,
+          164.9,
+          -0.5,
+          21.2,
+          -395.1,
+          0.4
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      164.4,
+      20.7,
+      394.6
+    ],
+    "kind": "gallery-rail",
+    "nl": 400,
+    "descEn": "MERIVOBOX longside gallery rail, NL=400 mm",
+    "tris": 1060,
+    "src": "https://3dwarehouse.sketchup.com/model/e2e6b049-69bb-48a4-8e7b-4847881b5881 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MERIVOBOX longside gallery rail, NL=400 mm"
+}

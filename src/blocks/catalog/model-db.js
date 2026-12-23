@@ -1233,6 +1233,70 @@ export const LIBMODELS = [
     n: 32252
   },
   {
+    id: 'atlas-socket',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••43',
+    name: 'Механизм розетки 2К+З AtlasDesign (71×71×42)',
+    def: false,
+    file: 'atlas-socket.kmb',
+    bbox: [-35.5, -30, -35.5, 35.5, 12, 35.5],
+    tris: 7892,
+    parts: ['cover', 'well', 'cav', 'sleeve', 'earth', 'screw', 'support', 'body', 'term', 'claw', 'cscrew', 'mscrew'],
+    meta: {
+      mods: ['s', 'sc', 's32'],
+      plate: 71,
+      pitch: 71,
+      cover: 55.5,
+      coverR: 1.2,
+      front: 12,
+      back: 30,
+      dia: 55,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover', 'well'],
+        inner: ['cav', 'sleeve', 'earth', 'screw'],
+        plate: ['support', 'mscrew'],
+        back: ['body', 'term', 'claw', 'cscrew']
+      },
+      arts: [
+        {
+          k: '43',
+          label: 'винтовые клеммы, без шторок',
+          art: 'ATN00••43',
+          back: 30
+        },
+        {
+          k: '43S',
+          label: 'быстрозажимные клеммы, без шторок',
+          art: 'ATN00••43S',
+          back: 31
+        },
+        {
+          k: '45',
+          label: 'винтовые клеммы, со шторками',
+          art: 'ATN00••45',
+          back: 30
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        мокко: '06',
+        сталь: '09',
+        карбон: '10'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 332676,
+    n: 73624
+  },
+  {
     id: 'base-dcab',
     section: 'plumbing',
     type: 'dcab',
@@ -1326,7 +1390,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 255300,
+    o: 300280,
     n: 5208
   },
   {
@@ -1353,7 +1417,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 260508,
+    o: 305488,
     n: 5196
   },
   {
@@ -1380,7 +1444,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 265704,
+    o: 310684,
     n: 5068
   },
   {
@@ -1407,7 +1471,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 270772,
+    o: 315752,
     n: 5856
   },
   {
@@ -1972,6 +2036,34 @@ export const LIBMODELS = [
     n: 10568
   },
   {
+    id: 'blum-174h7100i',
+    section: 'furniture',
+    type: 'plate',
+    brand: 'Blum',
+    series: 'Ответные планки',
+    art: '174H7100I',
+    name: 'Ответная планка CLIP крестообразная, 0 мм, сталь, INSERTA, регулировка высоты эксцентриком 174H7100I',
+    def: false,
+    file: 'blum-174h7100i.kmb',
+    bbox: [-10.7, -30.65, -28.15, 9.4, 21, 28.15],
+    tris: 1154,
+    parts: ['body'],
+    meta: {
+      size: [20.1, 56.3, 51.6],
+      kind: 'plate',
+      lift: 0,
+      fix: 'inserta',
+      descEn: 'CLIP mounting plate, wing, 0 mm, steel, INSERTA, HA: cam',
+      tris: 1156,
+      src: 'https://3dwarehouse.sketchup.com/model/3419bd1c-50a2-4e6c-8a63-6c40d58035c0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-liftfix',
+    o: 505844,
+    n: 10900
+  },
+  {
     id: 'blum-174h710ze',
     section: 'furniture',
     type: 'plate',
@@ -1998,8 +2090,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-liftfix',
-    o: 505844,
+    pk: 'furniture-plate',
+    o: 0,
     n: 10588
   },
   {
@@ -2032,7 +2124,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 0,
+    o: 10588,
     n: 10592
   },
   {
@@ -2065,7 +2157,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 10592,
+    o: 21180,
     n: 10720
   },
   {
@@ -2094,7 +2186,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 21312,
+    o: 31900,
     n: 25012
   },
   {
@@ -2119,7 +2211,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 125388,
     n: 29836
   },
@@ -2147,7 +2239,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 46324,
+    o: 56912,
     n: 27600
   },
   {
@@ -2179,7 +2271,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 73924,
+    o: 84512,
     n: 10332
   },
   {
@@ -2211,7 +2303,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 84256,
+    o: 94844,
     n: 9604
   },
   {
@@ -2241,7 +2333,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 93860,
+    o: 104448,
     n: 9608
   },
   {
@@ -2273,7 +2365,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 103468,
+    o: 114056,
     n: 8152
   },
   {
@@ -2305,7 +2397,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 111620,
+    o: 122208,
     n: 8152
   },
   {
@@ -2335,7 +2427,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 119772,
+    o: 130360,
     n: 8184
   },
   {
@@ -2367,7 +2459,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 127956,
+    o: 138544,
     n: 7564
   },
   {
@@ -2397,7 +2489,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 135520,
+    o: 146108,
     n: 7528
   },
   {
@@ -2427,7 +2519,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 143048,
+    o: 153636,
     n: 7568
   },
   {
@@ -2457,7 +2549,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 150616,
+    o: 161204,
     n: 7572
   },
   {
@@ -2484,7 +2576,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 158188,
+    o: 168776,
     n: 5696
   },
   {
@@ -2511,7 +2603,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 163884,
+    o: 174472,
     n: 6516
   },
   {
@@ -2538,7 +2630,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 170400,
+    o: 180988,
     n: 7956
   },
   {
@@ -2565,7 +2657,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 178356,
+    o: 188944,
     n: 8440
   },
   {
@@ -2594,7 +2686,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 186796,
+    o: 197384,
     n: 7984
   },
   {
@@ -2621,7 +2713,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 194780,
+    o: 205368,
     n: 7948
   },
   {
@@ -2650,8 +2742,36 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 202728,
+    o: 213316,
     n: 27284
+  },
+  {
+    id: 'blum-177h3100e',
+    section: 'furniture',
+    type: 'plate',
+    brand: 'Blum',
+    series: 'Ответные планки',
+    art: '177H3100E',
+    name: 'Ответная планка CLIP прямая, 0 мм, сталь, EXPANDO, регулировка высоты эксцентриком 177H3100E',
+    def: false,
+    file: 'blum-177h3100e.kmb',
+    bbox: [-8.5, -21.45, -9.3, 12.95, 22.2, 9.3],
+    tris: 3762,
+    parts: ['body'],
+    meta: {
+      size: [21.5, 18.7, 43.7],
+      kind: 'plate',
+      lift: 0,
+      fix: 'expando',
+      descEn: 'CLIP mounting plate, in-line, 0 mm, steel, EXPANDO (pre-mounted screws with split dowels), HA: cam',
+      tris: 3810,
+      src: 'https://3dwarehouse.sketchup.com/model/e18712ba-2bcb-4544-bdf1-d3252c78967f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-plate',
+    o: 240600,
+    n: 34392
   },
   {
     id: 'blum-177h3130e',
@@ -2679,7 +2799,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 230012,
+    o: 274992,
     n: 25288
   },
   {
@@ -2706,8 +2826,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-81',
-    o: 480372,
+    pk: 'furniture-legrabox-85',
+    o: 330884,
     n: 9996
   },
   {
@@ -2734,8 +2854,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-81',
-    o: 490368,
+    pk: 'furniture-legrabox-85',
+    o: 340880,
     n: 9996
   },
   {
@@ -2762,8 +2882,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-81',
-    o: 500364,
+    pk: 'furniture-legrabox-85',
+    o: 350876,
     n: 9996
   },
   {
@@ -2791,8 +2911,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-81',
-    o: 510360,
+    pk: 'furniture-legrabox-85',
+    o: 360872,
     n: 6988
   },
   {
@@ -2820,8 +2940,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift',
-    o: 0,
+    pk: 'furniture-legrabox-85',
+    o: 367860,
     n: 6964
   },
   {
@@ -2849,8 +2969,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift',
-    o: 6964,
+    pk: 'furniture-legrabox-85',
+    o: 374824,
     n: 6932
   },
   {
@@ -2878,8 +2998,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift',
-    o: 13896,
+    pk: 'furniture-legrabox-85',
+    o: 381756,
     n: 6924
   },
   {
@@ -2905,7 +3025,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 14576,
     n: 11272
   },
@@ -2938,7 +3058,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-5',
+    pk: 'furniture-lift-4',
     o: 279984,
     n: 18912
   },
@@ -2972,7 +3092,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-5',
+    pk: 'furniture-lift-4',
     o: 298896,
     n: 18920
   },
@@ -3005,7 +3125,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-5',
+    pk: 'furniture-lift-4',
     o: 317816,
     n: 18912
   },
@@ -3039,7 +3159,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-5',
+    pk: 'furniture-lift-4',
     o: 336728,
     n: 18920
   },
@@ -3072,7 +3192,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-5',
+    pk: 'furniture-lift-4',
     o: 355648,
     n: 18924
   },
@@ -3106,7 +3226,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-5',
+    pk: 'furniture-lift-4',
     o: 374572,
     n: 18920
   },
@@ -3140,7 +3260,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-4',
+    pk: 'furniture-lift-3',
     o: 53520,
     n: 86012
   },
@@ -3173,7 +3293,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-4',
+    pk: 'furniture-lift-3',
     o: 139532,
     n: 186744
   },
@@ -3207,7 +3327,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-4',
+    pk: 'furniture-lift-3',
     o: 326276,
     n: 195124
   },
@@ -3240,7 +3360,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-5',
+    pk: 'furniture-lift-4',
     o: 0,
     n: 193972
   },
@@ -3274,7 +3394,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-5',
+    pk: 'furniture-lift-4',
     o: 193972,
     n: 86012
   },
@@ -3300,7 +3420,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 261552,
     n: 6900
   },
@@ -3326,7 +3446,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 268452,
     n: 12188
   },
@@ -3352,7 +3472,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 280640,
     n: 12200
   },
@@ -3379,7 +3499,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 218540,
     n: 30060
   },
@@ -3405,7 +3525,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 292840,
     n: 6868
   },
@@ -3431,7 +3551,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 299708,
     n: 9520
   },
@@ -3457,7 +3577,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 309228,
     n: 9420
   },
@@ -3484,7 +3604,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 318648,
     n: 10468
   },
@@ -3511,7 +3631,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 248600,
     n: 7176
   },
@@ -3537,7 +3657,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 255776,
     n: 2928
   },
@@ -3563,7 +3683,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 258704,
     n: 2848
   },
@@ -3590,7 +3710,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-6',
+    pk: 'furniture-lift-5',
     o: 491132,
     n: 22616
   },
@@ -3617,7 +3737,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-7',
+    pk: 'furniture-lift-6',
     o: 0,
     n: 22608
   },
@@ -3644,7 +3764,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-7',
+    pk: 'furniture-lift-6',
     o: 22608,
     n: 22620
   },
@@ -3672,7 +3792,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-7',
+    pk: 'furniture-lift-6',
     o: 45228,
     n: 28464
   },
@@ -3698,7 +3818,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 276496,
     n: 10572
   },
@@ -3725,7 +3845,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 454472,
     n: 20604
   },
@@ -3752,7 +3872,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 475076,
     n: 28584
   },
@@ -3804,7 +3924,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 440552,
     n: 13920
   },
@@ -3832,7 +3952,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 495796,
     n: 8612
   },
@@ -3858,7 +3978,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 155224,
     n: 11412
   },
@@ -3888,7 +4008,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-3',
+    pk: 'furniture-lift-2',
     o: 0,
     n: 16968
   },
@@ -3918,7 +4038,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-3',
+    pk: 'furniture-lift-2',
     o: 16968,
     n: 28480
   },
@@ -3948,7 +4068,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-3',
+    pk: 'furniture-lift-2',
     o: 45448,
     n: 16992
   },
@@ -3978,7 +4098,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-3',
+    pk: 'furniture-lift-2',
     o: 62440,
     n: 28480
   },
@@ -4007,7 +4127,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-3',
+    pk: 'furniture-lift-2',
     o: 90920,
     n: 38968
   },
@@ -4036,7 +4156,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-3',
+    pk: 'furniture-lift-2',
     o: 129888,
     n: 9424
   },
@@ -4065,7 +4185,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-3',
+    pk: 'furniture-lift-2',
     o: 139312,
     n: 9124
   },
@@ -4100,7 +4220,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-3',
+    pk: 'furniture-lift-2',
     o: 148436,
     n: 51748
   },
@@ -4135,7 +4255,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-3',
+    pk: 'furniture-lift-2',
     o: 200184,
     n: 53520
   },
@@ -4170,7 +4290,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-3',
+    pk: 'furniture-lift-2',
     o: 253704,
     n: 53516
   },
@@ -4205,7 +4325,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-3',
+    pk: 'furniture-lift-2',
     o: 307220,
     n: 53520
   },
@@ -4240,7 +4360,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-3',
+    pk: 'furniture-lift-2',
     o: 360740,
     n: 53516
   },
@@ -4275,7 +4395,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-3',
+    pk: 'furniture-lift-2',
     o: 414256,
     n: 53520
   },
@@ -4310,7 +4430,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-3',
+    pk: 'furniture-lift-2',
     o: 467776,
     n: 53516
   },
@@ -4345,7 +4465,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-4',
+    pk: 'furniture-lift-3',
     o: 0,
     n: 53520
   },
@@ -4371,7 +4491,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 182372,
     n: 5732
   },
@@ -4402,7 +4522,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 188104,
     n: 9828
   },
@@ -4431,7 +4551,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-7',
+    pk: 'furniture-lift-6',
     o: 73692,
     n: 38020
   },
@@ -4461,7 +4581,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-7',
+    pk: 'furniture-lift-6',
     o: 111712,
     n: 55672
   },
@@ -4490,7 +4610,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-7',
+    pk: 'furniture-lift-6',
     o: 167384,
     n: 38020
   },
@@ -4520,7 +4640,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-7',
+    pk: 'furniture-lift-6',
     o: 205404,
     n: 55672
   },
@@ -4549,7 +4669,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-7',
+    pk: 'furniture-lift-6',
     o: 261076,
     n: 58080
   },
@@ -4577,7 +4697,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-7',
+    pk: 'furniture-lift-6',
     o: 319156,
     n: 111640
   },
@@ -4605,7 +4725,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 0,
     n: 111664
   },
@@ -4633,7 +4753,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 111664,
     n: 111592
   },
@@ -4659,7 +4779,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 429848,
     n: 10704
   },
@@ -4685,7 +4805,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 223256,
     n: 4784
   },
@@ -4711,7 +4831,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 228040,
     n: 7564
   },
@@ -4737,7 +4857,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 235604,
     n: 7448
   },
@@ -4764,7 +4884,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 243052,
     n: 31752
   },
@@ -4791,7 +4911,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 274804,
     n: 1692
   },
@@ -4821,7 +4941,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 287068,
     n: 24676
   },
@@ -4851,7 +4971,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 311744,
     n: 34932
   },
@@ -4881,7 +5001,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 346676,
     n: 24676
   },
@@ -4911,7 +5031,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 371352,
     n: 34932
   },
@@ -4941,7 +5061,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 406284,
     n: 24676
   },
@@ -4971,7 +5091,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 430960,
     n: 34932
   },
@@ -5000,7 +5120,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 465892,
     n: 29904
   },
@@ -5027,7 +5147,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 166636,
     n: 15736
   },
@@ -5060,7 +5180,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-8',
+    pk: 'furniture-lift-7',
     o: 504408,
     n: 5336
   },
@@ -5088,7 +5208,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 0,
     n: 14576
   },
@@ -5116,7 +5236,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-5',
+    pk: 'furniture-lift-4',
     o: 393492,
     n: 70140
   },
@@ -5145,7 +5265,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-6',
+    pk: 'furniture-lift-5',
     o: 0,
     n: 70156
   },
@@ -5173,7 +5293,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-6',
+    pk: 'furniture-lift-5',
     o: 70156,
     n: 70160
   },
@@ -5202,7 +5322,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-6',
+    pk: 'furniture-lift-5',
     o: 140316,
     n: 70184
   },
@@ -5230,7 +5350,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-6',
+    pk: 'furniture-lift-5',
     o: 210500,
     n: 70156
   },
@@ -5259,7 +5379,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-6',
+    pk: 'furniture-lift-5',
     o: 280656,
     n: 70160
   },
@@ -5287,7 +5407,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-6',
+    pk: 'furniture-lift-5',
     o: 350816,
     n: 70152
   },
@@ -5316,7 +5436,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-6',
+    pk: 'furniture-lift-5',
     o: 420968,
     n: 70164
   },
@@ -5342,7 +5462,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 329116,
     n: 6612
   },
@@ -5368,7 +5488,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 335728,
     n: 22368
   },
@@ -5394,7 +5514,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 358096,
     n: 71752
   },
@@ -5423,7 +5543,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-6',
-    o: 17808,
+    o: 112516,
     n: 69220
   },
   {
@@ -5451,7 +5571,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-6',
-    o: 87028,
+    o: 181736,
     n: 69660
   },
   {
@@ -5479,7 +5599,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-6',
-    o: 156688,
+    o: 251396,
     n: 81632
   },
   {
@@ -5507,7 +5627,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-6',
-    o: 238320,
+    o: 333028,
     n: 81772
   },
   {
@@ -5535,7 +5655,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-6',
-    o: 320092,
+    o: 414800,
     n: 82036
   },
   {
@@ -5562,8 +5682,8 @@ export const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-6',
-    o: 402128,
+    pk: 'furniture-hinge-7',
+    o: 0,
     n: 81944
   },
   {
@@ -5591,7 +5711,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-7',
-    o: 0,
+    o: 81944,
     n: 85460
   },
   {
@@ -5619,7 +5739,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-7',
-    o: 85460,
+    o: 167404,
     n: 72428
   },
   {
@@ -5647,7 +5767,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-7',
-    o: 157888,
+    o: 239832,
     n: 72428
   },
   {
@@ -5675,7 +5795,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-7',
-    o: 230316,
+    o: 312260,
     n: 72036
   },
   {
@@ -5703,7 +5823,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-7',
-    o: 302352,
+    o: 384296,
     n: 72408
   },
   {
@@ -5730,8 +5850,8 @@ export const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-7',
-    o: 374760,
+    pk: 'furniture-hinge-8',
+    o: 0,
     n: 84812
   },
   {
@@ -5759,7 +5879,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-8',
-    o: 0,
+    o: 84812,
     n: 84816
   },
   {
@@ -5787,7 +5907,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-8',
-    o: 84816,
+    o: 169628,
     n: 84420
   },
   {
@@ -5815,7 +5935,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-8',
-    o: 169236,
+    o: 254048,
     n: 84792
   },
   {
@@ -5843,7 +5963,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-8',
-    o: 254028,
+    o: 338840,
     n: 84780
   },
   {
@@ -5871,7 +5991,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 241392,
+    o: 334196,
     n: 4352
   },
   {
@@ -5899,7 +6019,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 245744,
+    o: 338548,
     n: 6468
   },
   {
@@ -5934,7 +6054,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 252212,
+    o: 345016,
     n: 6516
   },
   {
@@ -6006,7 +6126,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 258728,
+    o: 351532,
     n: 10776
   },
   {
@@ -6034,7 +6154,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-4',
-    o: 90312,
+    o: 165408,
     n: 49180
   },
   {
@@ -6062,7 +6182,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-4',
-    o: 139492,
+    o: 214588,
     n: 49136
   },
   {
@@ -6112,7 +6232,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-4',
-    o: 188628,
+    o: 263724,
     n: 38324
   },
   {
@@ -6140,7 +6260,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-4',
-    o: 226952,
+    o: 302048,
     n: 37964
   },
   {
@@ -6168,7 +6288,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 269504,
+    o: 362308,
     n: 13644
   },
   {
@@ -6196,7 +6316,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 283148,
+    o: 375952,
     n: 8188
   },
   {
@@ -6224,7 +6344,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 291336,
+    o: 384140,
     n: 14404
   },
   {
@@ -6252,7 +6372,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 305740,
+    o: 398544,
     n: 7916
   },
   {
@@ -6280,7 +6400,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-4',
-    o: 264916,
+    o: 340012,
     n: 51968
   },
   {
@@ -6308,7 +6428,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-4',
-    o: 316884,
+    o: 391980,
     n: 51540
   },
   {
@@ -6336,7 +6456,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-4',
-    o: 368424,
+    o: 443520,
     n: 52624
   },
   {
@@ -6363,8 +6483,8 @@ export const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-4',
-    o: 421048,
+    pk: 'furniture-hinge-5',
+    o: 0,
     n: 51180
   },
   {
@@ -6392,7 +6512,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 313656,
+    o: 406460,
     n: 19236
   },
   {
@@ -6420,7 +6540,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 332892,
+    o: 425696,
     n: 18928
   },
   {
@@ -6448,7 +6568,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 351820,
+    o: 444624,
     n: 9284
   },
   {
@@ -6476,7 +6596,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 361104,
+    o: 453908,
     n: 15760
   },
   {
@@ -6504,7 +6624,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 376864,
+    o: 469668,
     n: 10032
   },
   {
@@ -6531,8 +6651,8 @@ export const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-4',
-    o: 472228,
+    pk: 'furniture-hinge-5',
+    o: 51180,
     n: 9976
   },
   {
@@ -6559,8 +6679,8 @@ export const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-4',
-    o: 482204,
+    pk: 'furniture-hinge-5',
+    o: 61156,
     n: 31648
   },
   {
@@ -6588,7 +6708,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 0,
+    o: 92804,
     n: 31376
   },
   {
@@ -6616,7 +6736,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 31376,
+    o: 124180,
     n: 31348
   },
   {
@@ -6644,7 +6764,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 386896,
+    o: 479700,
     n: 13584
   },
   {
@@ -6672,7 +6792,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 400480,
+    o: 493284,
     n: 12484
   },
   {
@@ -6700,7 +6820,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 412964,
+    o: 505768,
     n: 6904
   },
   {
@@ -6727,8 +6847,8 @@ export const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 419868,
+    pk: 'furniture-hinge-6',
+    o: 0,
     n: 12248
   },
   {
@@ -6755,8 +6875,8 @@ export const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 432116,
+    pk: 'furniture-hinge-6',
+    o: 12248,
     n: 13096
   },
   {
@@ -6783,8 +6903,8 @@ export const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 445212,
+    pk: 'furniture-hinge-6',
+    o: 25344,
     n: 12236
   },
   {
@@ -6812,7 +6932,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 62724,
+    o: 155528,
     n: 44864
   },
   {
@@ -6840,7 +6960,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 107588,
+    o: 200392,
     n: 44744
   },
   {
@@ -6868,7 +6988,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 152332,
+    o: 245136,
     n: 44496
   },
   {
@@ -6896,7 +7016,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-5',
-    o: 196828,
+    o: 289632,
     n: 44564
   },
   {
@@ -6923,8 +7043,8 @@ export const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 457448,
+    pk: 'furniture-hinge-6',
+    o: 37580,
     n: 16212
   },
   {
@@ -6951,8 +7071,8 @@ export const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 473660,
+    pk: 'furniture-hinge-6',
+    o: 53792,
     n: 8524
   },
   {
@@ -6979,8 +7099,8 @@ export const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 482184,
+    pk: 'furniture-hinge-6',
+    o: 62316,
     n: 16196
   },
   {
@@ -7007,8 +7127,8 @@ export const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 498380,
+    pk: 'furniture-hinge-6',
+    o: 78512,
     n: 16196
   },
   {
@@ -7036,7 +7156,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-6',
-    o: 0,
+    o: 94708,
     n: 17808
   },
   {
@@ -7086,6 +7206,489 @@ export const LIBMODELS = [
     pk: 'furniture-servo',
     o: 7604,
     n: 12412
+  },
+  {
+    id: 'blum-450-2701b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '450.2701B',
+    name: 'Направляющие (корпусные профили) MERIVOBOX, пара, 40 кг, NL 270 мм 450.2701B',
+    def: false,
+    file: 'blum-450-2701b.kmb',
+    bbox: [0, -266.95, 0, 179.35, 0, 64.05],
+    tris: 13354,
+    parts: ['runner1', 'runner2'],
+    meta: {
+      size: [179.4, 64.1, 266.9],
+      kind: 'cabinet-profile',
+      load: 40,
+      nl: 270,
+      descEn: 'MERIVOBOX cabinet profile, 40 kg, NL=270 mm',
+      tris: 13404,
+      src: 'https://3dwarehouse.sketchup.com/model/e5f735ea-f78b-4dae-b9d3-32d87903482b (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-plate',
+    o: 322808,
+    n: 120824
+  },
+  {
+    id: 'blum-450-3501b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '450.3501B',
+    name: 'Направляющие (корпусные профили) MERIVOBOX, пара, 40 кг, NL 350 мм 450.3501B',
+    def: false,
+    file: 'blum-450-3501b.kmb',
+    bbox: [0, -344.65, 0, 215.6, 0, 64.05],
+    tris: 13418,
+    parts: ['runner1', 'runner2'],
+    meta: {
+      size: [215.6, 64.1, 344.7],
+      kind: 'cabinet-profile',
+      load: 40,
+      nl: 350,
+      descEn: 'MERIVOBOX cabinet profile, 40 kg, NL=350',
+      tris: 13468,
+      src: 'https://3dwarehouse.sketchup.com/model/00633baf-bd95-46bb-a442-32d6b0114382 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner',
+    o: 0,
+    n: 121396
+  },
+  {
+    id: 'blum-450-4001b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '450.4001B',
+    name: 'Направляющие (корпусные профили) MERIVOBOX, пара, 40 кг, NL 400 мм 450.4001B',
+    def: false,
+    file: 'blum-450-4001b.kmb',
+    bbox: [0, -395.8, 0, 207.65, 0, 64.05],
+    tris: 13418,
+    parts: ['runner1', 'runner2'],
+    meta: {
+      size: [207.7, 64.1, 395.8],
+      kind: 'cabinet-profile',
+      load: 40,
+      nl: 400,
+      descEn: 'MERIVOBOX cabinet profile, 40 kg, NL=400',
+      tris: 13468,
+      src: 'https://3dwarehouse.sketchup.com/model/767882b6-6031-4f0c-942c-da1a368c315b (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner',
+    o: 121396,
+    n: 121396
+  },
+  {
+    id: 'blum-450-4501b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '450.4501B',
+    name: 'Направляющие (корпусные профили) MERIVOBOX, пара, 40 кг, NL 450 мм 450.4501B',
+    def: false,
+    file: 'blum-450-4501b.kmb',
+    bbox: [0, -444.5, 0, 242.5, 1, 64.05],
+    tris: 13418,
+    parts: ['runner1', 'runner2'],
+    meta: {
+      size: [242.5, 64.1, 445.5],
+      kind: 'cabinet-profile',
+      load: 40,
+      nl: 450,
+      descEn: 'MERIVOBOX cabinet profile, 40 kg, NL=450',
+      tris: 13468,
+      src: 'https://3dwarehouse.sketchup.com/model/ee402c9a-2a54-4bf0-9f7e-6dfc1fd7333b (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner',
+    o: 242792,
+    n: 121392
+  },
+  {
+    id: 'blum-450-5001b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '450.5001B',
+    name: 'Направляющие (корпусные профили) MERIVOBOX, пара, 40 кг, NL 500 мм 450.5001B',
+    def: false,
+    file: 'blum-450-5001b.kmb',
+    bbox: [0, -495.8, 0, 258.05, 0, 64.05],
+    tris: 13418,
+    parts: ['runner1', 'runner2'],
+    meta: {
+      size: [258, 64.1, 495.8],
+      kind: 'cabinet-profile',
+      load: 40,
+      nl: 500,
+      descEn: 'MERIVOBOX cabinet profile, 40 kg, NL=500',
+      tris: 13468,
+      src: 'https://3dwarehouse.sketchup.com/model/bba9582f-b336-497b-9426-eb2d6a76babc (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner',
+    o: 364184,
+    n: 121392
+  },
+  {
+    id: 'blum-450-5501b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '450.5501B',
+    name: 'Направляющие (корпусные профили) MERIVOBOX, пара, 40 кг, NL 550 мм 450.5501B',
+    def: false,
+    file: 'blum-450-5501b.kmb',
+    bbox: [0, -546.75, 0, 238.25, 0, 64.05],
+    tris: 13418,
+    parts: ['runner1', 'runner2'],
+    meta: {
+      size: [238.3, 64.1, 546.7],
+      kind: 'cabinet-profile',
+      load: 40,
+      nl: 550,
+      descEn: 'MERIVOBOX cabinet profile, 40 kg, NL=550',
+      tris: 13468,
+      src: 'https://3dwarehouse.sketchup.com/model/6f459b6c-516c-4688-8067-085b5855b74e (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-2',
+    o: 0,
+    n: 121400
+  },
+  {
+    id: 'blum-453-4501b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '453.4501B',
+    name: 'Направляющие (корпусные профили) MERIVOBOX, пара, 70 кг, NL 450 мм 453.4501B',
+    def: false,
+    file: 'blum-453-4501b.kmb',
+    bbox: [0, -446.9, 0, 274.9, 0, 65],
+    tris: 13116,
+    parts: ['runner1', 'runner2'],
+    meta: {
+      size: [274.9, 65, 446.9],
+      kind: 'cabinet-profile',
+      load: 70,
+      nl: 450,
+      descEn: 'MERIVOBOX cabinet profile, 70 kg, NL=450 mm',
+      tris: 13148,
+      src: 'https://3dwarehouse.sketchup.com/model/8f94850f-5b28-4b16-8bf9-2f2000d18ee1 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-2',
+    o: 121400,
+    n: 118608
+  },
+  {
+    id: 'blum-453-5001b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '453.5001B',
+    name: 'Направляющие (корпусные профили) MERIVOBOX, пара, 70 кг, NL 500 мм 453.5001B',
+    def: false,
+    file: 'blum-453-5001b.kmb',
+    bbox: [0, -496.65, 0, 266.35, 0, 65],
+    tris: 13116,
+    parts: ['runner1', 'runner2'],
+    meta: {
+      size: [266.3, 65, 496.6],
+      kind: 'cabinet-profile',
+      load: 70,
+      nl: 500,
+      descEn: 'MERIVOBOX cabinet profile, 70 kg, NL=500 mm',
+      tris: 13148,
+      src: 'https://3dwarehouse.sketchup.com/model/8141c0e7-21cc-45ea-94b4-e5593f47d712 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-2',
+    o: 240008,
+    n: 118612
+  },
+  {
+    id: 'blum-453-5501b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '453.5501B',
+    name: 'Направляющие (корпусные профили) MERIVOBOX, пара, 70 кг, NL 550 мм 453.5501B',
+    def: false,
+    file: 'blum-453-5501b.kmb',
+    bbox: [0, -547.15, 0, 218.4, 0, 65],
+    tris: 13116,
+    parts: ['runner1', 'runner2'],
+    meta: {
+      size: [218.4, 65, 547.1],
+      kind: 'cabinet-profile',
+      load: 70,
+      nl: 550,
+      descEn: 'MERIVOBOX cabinet profile, 70 kg, NL=550 mm',
+      tris: 13148,
+      src: 'https://3dwarehouse.sketchup.com/model/d50f13b3-8c77-485c-8fb4-600424aeaeed (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-2',
+    o: 358620,
+    n: 118612
+  },
+  {
+    id: 'blum-453-6001b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '453.6001B',
+    name: 'Направляющие (корпусные профили) MERIVOBOX, пара, 70 кг, NL 600 мм 453.6001B',
+    def: false,
+    file: 'blum-453-6001b.kmb',
+    bbox: [0, -595.5, 0, 293.8, 0, 65],
+    tris: 19164,
+    parts: ['runner1', 'runner2'],
+    meta: {
+      size: [293.8, 65, 595.5],
+      kind: 'cabinet-profile',
+      load: 70,
+      nl: 600,
+      descEn: 'MERIVOBOX cabinet profile, 70 kg, NL=600 mm',
+      tris: 19204,
+      src: 'https://3dwarehouse.sketchup.com/model/bbaff143-0911-422d-ae12-9b1e68db7529 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-3',
+    o: 0,
+    n: 172896
+  },
+  {
+    id: 'blum-470m2702s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '470M2702S',
+    name: 'Царги (боковины ящика) MERIVOBOX, пара, высота M (91 мм), NL 270 мм 470M2702S',
+    def: false,
+    file: 'blum-470m2702s.kmb',
+    bbox: [0, -265.1, 0, 275.5, 0, 92.1],
+    tris: 7321,
+    parts: ['side1', 'side2'],
+    meta: {
+      size: [275.5, 92.1, 265.1],
+      kind: 'side',
+      heightLetter: 'M',
+      height: 91,
+      nl: 270,
+      descEn: 'MERIVOBOX drawer side, height M (91 mm), NL=270 mm',
+      tris: 7402,
+      src: 'https://3dwarehouse.sketchup.com/model/0273d473-17c6-4494-8630-a7faec04f621 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-82',
+    o: 120792,
+    n: 68008
+  },
+  {
+    id: 'blum-470m3502s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '470M3502S',
+    name: 'Царги (боковины ящика) MERIVOBOX, пара, высота M (91 мм), NL 350 мм 470M3502S',
+    def: false,
+    file: 'blum-470m3502s.kmb',
+    bbox: [0, -348.3, 0, 249.35, 0, 92.1],
+    tris: 8312,
+    parts: ['side1', 'side2'],
+    meta: {
+      size: [249.4, 92.1, 348.3],
+      kind: 'side',
+      heightLetter: 'M',
+      height: 91,
+      nl: 350,
+      descEn: 'MERIVOBOX drawer side, height M (91 mm), NL=350 mm',
+      tris: 8398,
+      src: 'https://3dwarehouse.sketchup.com/model/394a2b7c-671b-42fe-b86f-a9b5dc160718 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-82',
+    o: 188800,
+    n: 76992
+  },
+  {
+    id: 'blum-470m4002s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '470M4002S',
+    name: 'Царги (боковины ящика) MERIVOBOX, пара, высота M (91 мм), NL 400 мм 470M4002S',
+    def: false,
+    file: 'blum-470m4002s.kmb',
+    bbox: [0, -395.05, 0, 243.85, 0, 92.1],
+    tris: 8311,
+    parts: ['side1', 'side2'],
+    meta: {
+      size: [243.9, 92.1, 395.1],
+      kind: 'side',
+      heightLetter: 'M',
+      height: 91,
+      nl: 400,
+      descEn: 'MERIVOBOX drawer side, height M (91 mm), NL=400 mm',
+      tris: 8400,
+      src: 'https://3dwarehouse.sketchup.com/model/18014064-41ae-4f35-820d-244b509f53dc (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-82',
+    o: 265792,
+    n: 76988
+  },
+  {
+    id: 'blum-470m4502s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '470M4502S',
+    name: 'Царги (боковины ящика) MERIVOBOX, пара, высота M (91 мм), NL 450 мм 470M4502S',
+    def: false,
+    file: 'blum-470m4502s.kmb',
+    bbox: [0, -444.35, 0, 314.85, 0, 92.1],
+    tris: 9281,
+    parts: ['side1', 'side2'],
+    meta: {
+      size: [314.9, 92.1, 444.4],
+      kind: 'side',
+      heightLetter: 'M',
+      height: 91,
+      nl: 450,
+      descEn: 'MERIVOBOX drawer side, height M (91 mm), NL=450 mm',
+      tris: 9394,
+      src: 'https://3dwarehouse.sketchup.com/model/df9f9c4e-6453-4dc2-ad8d-51dd3f65b540 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-82',
+    o: 342780,
+    n: 85832
+  },
+  {
+    id: 'blum-470m5002s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '470M5002S',
+    name: 'Царги (боковины ящика) MERIVOBOX, пара, высота M (91 мм), NL 500 мм 470M5002S',
+    def: false,
+    file: 'blum-470m5002s.kmb',
+    bbox: [0, -493.2, 0, 329.05, 2.5, 92.1],
+    tris: 9286,
+    parts: ['side1', 'side2'],
+    meta: {
+      size: [329.1, 92.1, 495.7],
+      kind: 'side',
+      heightLetter: 'M',
+      height: 91,
+      nl: 500,
+      descEn: 'MERIVOBOX drawer side, height M (91 mm), NL=500 mm',
+      tris: 9400,
+      src: 'https://3dwarehouse.sketchup.com/model/4068bcab-7c11-4aca-9ba2-8803765b18e8 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-82',
+    o: 428612,
+    n: 85856
+  },
+  {
+    id: 'blum-470m5502s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '470M5502S',
+    name: 'Царги (боковины ящика) MERIVOBOX, пара, высота M (91 мм), NL 550 мм 470M5502S',
+    def: false,
+    file: 'blum-470m5502s.kmb',
+    bbox: [0, -544.55, 0, 339.35, 0, 92.1],
+    tris: 10230,
+    parts: ['side1', 'side2'],
+    meta: {
+      size: [339.4, 92.1, 544.5],
+      kind: 'side',
+      heightLetter: 'M',
+      height: 91,
+      nl: 550,
+      descEn: 'MERIVOBOX drawer side, height M (91 mm), NL=550 mm',
+      tris: 10394,
+      src: 'https://3dwarehouse.sketchup.com/model/cb40cfad-2a37-40e3-b905-4883488f0648 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 0,
+    n: 94564
+  },
+  {
+    id: 'blum-470m6002s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: '470M6002S',
+    name: 'Царги (боковины ящика) MERIVOBOX, пара, высота M (91 мм), NL 600 мм 470M6002S',
+    def: false,
+    file: 'blum-470m6002s.kmb',
+    bbox: [0, -594.95, 0, 314.25, 0, 92.1],
+    tris: 10237,
+    parts: ['side1', 'side2'],
+    meta: {
+      size: [314.2, 92.1, 595],
+      kind: 'side',
+      heightLetter: 'M',
+      height: 91,
+      nl: 600,
+      descEn: 'MERIVOBOX drawer side, height M (91 mm), NL=600 mm',
+      tris: 10404,
+      src: 'https://3dwarehouse.sketchup.com/model/510511cd-5ba9-42bc-b369-db06ad31e275 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 94564,
+    n: 94584
   },
   {
     id: 'blum-47118007',
@@ -7646,7 +8249,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge',
-    o: 266568,
+    o: 329032,
     n: 42452
   },
   {
@@ -7747,7 +8350,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge',
-    o: 309020,
+    o: 371484,
     n: 71024
   },
   {
@@ -7793,7 +8396,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge',
-    o: 380044,
+    o: 442508,
     n: 25392
   },
   {
@@ -7839,7 +8442,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge',
-    o: 405436,
+    o: 467900,
     n: 35128
   },
   {
@@ -7884,8 +8487,8 @@ export const LIBMODELS = [
         'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 0° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
-    pk: 'furniture-hinge',
-    o: 440564,
+    pk: 'furniture-hinge-2',
+    o: 0,
     n: 41932
   },
   {
@@ -7982,8 +8585,8 @@ export const LIBMODELS = [
         'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
-    pk: 'furniture-hinge',
-    o: 482496,
+    pk: 'furniture-hinge-2',
+    o: 41932,
     n: 28936
   },
   {
@@ -8081,7 +8684,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-2',
-    o: 0,
+    o: 70868,
     n: 46752
   },
   {
@@ -8179,7 +8782,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-2',
-    o: 46752,
+    o: 117620,
     n: 40496
   },
   {
@@ -8277,7 +8880,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-2',
-    o: 87248,
+    o: 158116,
     n: 50564
   },
   {
@@ -8375,7 +8978,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-2',
-    o: 137812,
+    o: 208680,
     n: 58752
   },
   {
@@ -8473,7 +9076,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-2',
-    o: 196564,
+    o: 267432,
     n: 42744
   },
   {
@@ -8574,6 +9177,35 @@ export const LIBMODELS = [
     n: 35240
   },
   {
+    id: 'blum-71m258e',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP',
+    art: '71M258E',
+    name: 'Петля CLIP 100°, накладная, чашка EXPANDO 71M258E',
+    def: false,
+    file: 'blum-71m258e.kmb',
+    bbox: [-38.55, -80.25, -0.45, -1.6, -2.05, 56.55],
+    tris: 6789,
+    parts: ['body'],
+    meta: {
+      size: [37, 57, 78.2],
+      kind: 'hinge',
+      angle: 100,
+      overlay: 'накладная',
+      fix: 'expando',
+      descEn: 'CLIP standard hinge 100°, full overlay application, hinge cup: EXPANDO',
+      tris: 6845,
+      src: 'https://3dwarehouse.sketchup.com/model/ba73f2dd-2c8a-4ee6-8856-ca6e5fb639d2 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-hinge',
+    o: 112128,
+    n: 62464
+  },
+  {
     id: 'blum-71m2650',
     section: 'furniture',
     type: 'hinge',
@@ -8667,7 +9299,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge',
-    o: 112128,
+    o: 174592,
     n: 37664
   },
   {
@@ -8764,7 +9396,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge',
-    o: 149792,
+    o: 212256,
     n: 39920
   },
   {
@@ -8861,7 +9493,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge',
-    o: 189712,
+    o: 252176,
     n: 37300
   },
   {
@@ -8958,7 +9590,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge',
-    o: 227012,
+    o: 289476,
     n: 39556
   },
   {
@@ -9059,7 +9691,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-2',
-    o: 239308,
+    o: 310176,
     n: 35672
   },
   {
@@ -9160,7 +9792,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-2',
-    o: 274980,
+    o: 345848,
     n: 38840
   },
   {
@@ -9260,7 +9892,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-2',
-    o: 313820,
+    o: 384688,
     n: 38856
   },
   {
@@ -9361,7 +9993,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-2',
-    o: 352676,
+    o: 423544,
     n: 67816
   },
   {
@@ -9389,8 +10021,8 @@ export const LIBMODELS = [
       load: 40
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 277828,
+    pk: 'furniture-runner-3',
+    o: 172896,
     n: 59512
   },
   {
@@ -9414,8 +10046,8 @@ export const LIBMODELS = [
       pair: true
     },
     ports: [],
-    pk: 'furniture-runner',
-    o: 0,
+    pk: 'furniture-runner-3',
+    o: 232408,
     n: 205308
   },
   {
@@ -9439,8 +10071,8 @@ export const LIBMODELS = [
       pair: true
     },
     ports: [],
-    pk: 'furniture-runner',
-    o: 205308,
+    pk: 'furniture-runner-4',
+    o: 0,
     n: 206780
   },
   {
@@ -12189,7 +12821,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 25848,
     n: 99540
   },
@@ -12216,7 +12848,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-2',
+    pk: 'furniture-lift',
     o: 0,
     n: 522556
   },
@@ -12241,8 +12873,8 @@ export const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-2',
-    o: 420492,
+    pk: 'furniture-hinge-3',
+    o: 0,
     n: 68268
   },
   {
@@ -12267,7 +12899,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-3',
-    o: 0,
+    o: 68268,
     n: 68428
   },
   {
@@ -12292,7 +12924,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-3',
-    o: 68428,
+    o: 136696,
     n: 67268
   },
   {
@@ -12317,7 +12949,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-3',
-    o: 135696,
+    o: 203964,
     n: 67000
   },
   {
@@ -12342,7 +12974,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-3',
-    o: 202696,
+    o: 270964,
     n: 34752
   },
   {
@@ -12367,7 +12999,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-3',
-    o: 237448,
+    o: 305716,
     n: 33588
   },
   {
@@ -12392,7 +13024,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-3',
-    o: 271036,
+    o: 339304,
     n: 35148
   },
   {
@@ -12417,7 +13049,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-3',
-    o: 306184,
+    o: 374452,
     n: 42468
   },
   {
@@ -12442,7 +13074,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-3',
-    o: 348652,
+    o: 416920,
     n: 53076
   },
   {
@@ -12467,7 +13099,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-3',
-    o: 401728,
+    o: 469996,
     n: 37196
   },
   {
@@ -12491,8 +13123,8 @@ export const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-3',
-    o: 438924,
+    pk: 'furniture-hinge-4',
+    o: 0,
     n: 36728
   },
   {
@@ -12516,8 +13148,8 @@ export const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-3',
-    o: 475652,
+    pk: 'furniture-hinge-4',
+    o: 36728,
     n: 38368
   },
   {
@@ -12542,7 +13174,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-4',
-    o: 0,
+    o: 75096,
     n: 37396
   },
   {
@@ -12567,7 +13199,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-hinge-4',
-    o: 37396,
+    o: 112492,
     n: 52916
   },
   {
@@ -12659,8 +13291,8 @@ export const LIBMODELS = [
         'пластина «на саморезы» 13 × 18 × 0,5 мм (Y −50 … −49,5 файла); вторая (самоклеящаяся 15 × 15) убрана: в комплекте они альтернативны'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 484348,
+    pk: 'furniture-tipon',
+    o: 323360,
     n: 10292
   },
   {
@@ -12694,8 +13326,8 @@ export const LIBMODELS = [
         'толкатель (шток с наконечником) — часть plunger: в файле выдвинут на ход (38 мм = длина штока от торца корпуса); закрыто — утоплен (tipIn), открыто — выдвинут (tipY)'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 494640,
+    pk: 'furniture-tipon',
+    o: 333652,
     n: 9456
   },
   {
@@ -13110,7 +13742,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 197932,
     n: 9160
   },
@@ -13137,7 +13769,7 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-lift-9',
+    pk: 'furniture-lift-8',
     o: 207092,
     n: 11448
   },
@@ -13162,8 +13794,8 @@ export const LIBMODELS = [
       catalogueArt: 'есть (имя файла = артикул)'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 323276,
+    pk: 'furniture-tipon',
+    o: 0,
     n: 3848
   },
   {
@@ -13187,9 +13819,134 @@ export const LIBMODELS = [
       catalogueArt: 'есть (имя файла = артикул)'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 327124,
+    pk: 'furniture-tipon',
+    o: 3848,
     n: 964
+  },
+  {
+    id: 'blum-t60h4140',
+    section: 'furniture',
+    type: 'tipon',
+    brand: 'Blum',
+    series: 'TIP-ON BLUMOTION',
+    art: 'T60H4140',
+    name: 'Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый, тип S1, NL 270–300 мм, вес ящика 10–20 кг T60H4140',
+    def: false,
+    file: 'blum-t60h4140.kmb',
+    bbox: [-4.4, -306.45, -7.9, 362.15, 0.85, 11.8],
+    tris: 4160,
+    parts: ['unit1', 'trigger1', 'adapter1', 'adapter2', 'unit2', 'trigger2'],
+    meta: {
+      size: [366.6, 19.7, 307.3],
+      kind: 'tipon-set',
+      nlRange: [270, 300],
+      tipType: 'S1',
+      weight: [10, 20],
+      descEn:
+        'Set (TIP-ON BLUMOTION unit + trigger + Adapter), for MERIVOBOX, Type S1, NL=270-300 mm, Total weight of the drawer=10-20 kg, right+left',
+      tris: 4160,
+      src: 'https://3dwarehouse.sketchup.com/model/d11676eb-4d39-4e8e-a6ca-637326b12481 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-tipon',
+    o: 4812,
+    n: 41276
+  },
+  {
+    id: 'blum-t60h4340',
+    section: 'furniture',
+    type: 'tipon',
+    brand: 'Blum',
+    series: 'TIP-ON BLUMOTION',
+    art: 'T60H4340',
+    name: 'Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый, тип L1, NL 350–650 мм, вес ящика 0–20 кг T60H4340',
+    def: false,
+    file: 'blum-t60h4340.kmb',
+    bbox: [-1.4, -347, -4.75, 375.55, -0.5, 11.8],
+    tris: 4152,
+    parts: ['unit1', 'trigger1', 'adapter1', 'adapter2', 'trigger2', 'unit2'],
+    meta: {
+      size: [376.9, 16.6, 346.5],
+      kind: 'tipon-set',
+      nlRange: [350, 650],
+      tipType: 'L1',
+      weight: [0, 20],
+      descEn:
+        'Set (TIP-ON BLUMOTION unit + trigger + Adapter), for MERIVOBOX, Type L1, NL=350-650 mm, Total weight of the drawer=0-20 kg, right+left',
+      tris: 4152,
+      src: 'https://3dwarehouse.sketchup.com/model/ae58bf9f-bece-4bc4-9cd3-ca37f65dcc23 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-tipon',
+    o: 46088,
+    n: 40820
+  },
+  {
+    id: 'blum-t60h4540',
+    section: 'furniture',
+    type: 'tipon',
+    brand: 'Blum',
+    series: 'TIP-ON BLUMOTION',
+    art: 'T60H4540',
+    name: 'Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый, тип L3, NL 350–650 мм, вес ящика 15–40 кг T60H4540',
+    def: false,
+    file: 'blum-t60h4540.kmb',
+    bbox: [3.7, -347, -4.75, 347.85, 3.65, 15.2],
+    tris: 4152,
+    parts: ['unit1', 'trigger1', 'adapter1', 'adapter2', 'unit2', 'trigger2'],
+    meta: {
+      size: [344.1, 20, 350.7],
+      kind: 'tipon-set',
+      nlRange: [350, 650],
+      tipType: 'L3',
+      weight: [15, 40],
+      descEn:
+        'Set (TIP-ON BLUMOTION unit + trigger + Adapter), for MERIVOBOX, Type L3, NL=350-650 mm, Total weight of the drawer=15-40 kg, right+left',
+      tris: 4152,
+      src: 'https://3dwarehouse.sketchup.com/model/3e274b44-8393-46e3-9c18-55efb3fdd252 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-tipon',
+    o: 86908,
+    n: 40096
+  },
+  {
+    id: 'blum-t60h4570',
+    section: 'furniture',
+    type: 'tipon',
+    brand: 'Blum',
+    series: 'TIP-ON BLUMOTION',
+    art: 'T60H4570',
+    name: 'Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый, тип L5, NL 450–650 мм, вес ящика 35–70 кг T60H4570',
+    def: false,
+    file: 'blum-t60h4570.kmb',
+    bbox: [3.7, -347, -4.75, 347.85, 3.65, 15.2],
+    tris: 4152,
+    parts: ['unit1', 'trigger1', 'adapter1', 'adapter2', 'unit2', 'trigger2'],
+    meta: {
+      size: [344.1, 20, 350.7],
+      kind: 'tipon-set',
+      nlRange: [450, 650],
+      tipType: 'L5',
+      weight: [35, 70],
+      sameFileAs: 'T60H4540',
+      descEn:
+        'Set (TIP-ON BLUMOTION unit + trigger + Adapter), for MERIVOBOX, Type L5, NL=450-650 mm, Total weight of the drawer=35-70 kg, right+left',
+      tris: 4152,
+      src: 'https://3dwarehouse.sketchup.com/model/8b9a49f7-9dc3-4257-b181-f7b9e0742689 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-tipon',
+    o: 127004,
+    n: 40096
   },
   {
     id: 'blum-t60l1118w',
@@ -13212,8 +13969,8 @@ export const LIBMODELS = [
       catalogueArt: 'есть (имя файла = артикул)'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 328088,
+    pk: 'furniture-tipon',
+    o: 167100,
     n: 1056
   },
   {
@@ -13253,8 +14010,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 329144,
+    pk: 'furniture-tipon',
+    o: 168156,
     n: 15080
   },
   {
@@ -13283,8 +14040,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 344224,
+    pk: 'furniture-tipon',
+    o: 183236,
     n: 15188
   },
   {
@@ -13324,8 +14081,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 359412,
+    pk: 'furniture-tipon',
+    o: 198424,
     n: 14412
   },
   {
@@ -13365,8 +14122,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 373824,
+    pk: 'furniture-tipon',
+    o: 212836,
     n: 14412
   },
   {
@@ -13411,8 +14168,8 @@ export const LIBMODELS = [
         'условность: между 100 и 500 мм длины шины растягиваются / сжимаются до нужной NL, передний фиксатор и задний крючок не меняются'
     },
     ports: [],
-    pk: 'furniture-runner',
-    o: 412088,
+    pk: 'furniture-runner-4',
+    o: 206780,
     n: 55596
   },
   {
@@ -13614,8 +14371,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 388236,
+    pk: 'furniture-tipon',
+    o: 227248,
     n: 28844
   },
   {
@@ -13649,8 +14406,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 417080,
+    pk: 'furniture-tipon',
+    o: 256092,
     n: 33620
   },
   {
@@ -13684,8 +14441,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 450700,
+    pk: 'furniture-tipon',
+    o: 289712,
     n: 33648
   },
   {
@@ -14088,6 +14845,166 @@ export const LIBMODELS = [
     n: 9420
   },
   {
+    id: 'blum-z96-00t1',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: 'Z96.00T1',
+    name: 'Стабилизатор фасада / дна LEGRABOX, EXPANDO T Z96.00T1',
+    def: false,
+    file: 'blum-z96-00t1.kmb',
+    bbox: [-71.2, -11.2, -36.9, -34.8, 42.9, -23.5],
+    tris: 803,
+    parts: ['body'],
+    meta: {
+      size: [36.4, 13.4, 54.1],
+      kind: 'front-stabilizer',
+      descEn: 'LEGRABOX front/bottom stabilizer, EXPANDO T',
+      tris: 810,
+      src: 'https://3dwarehouse.sketchup.com/model/525834a4-6ca2-427c-a4fa-692d577d4bb9 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-81',
+    o: 323096,
+    n: 7944
+  },
+  {
+    id: 'blum-z96-10e1',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX / LEGRABOX',
+    art: 'Z96.10E1',
+    name: 'Стабилизатор фасада / дна TANDEMBOX / LEGRABOX, EXPANDO Z96.10E1',
+    def: false,
+    file: 'blum-z96-10e1.kmb',
+    bbox: [-120.1, -17, -29.95, -70.9, 46.75, -20.05],
+    tris: 574,
+    parts: ['body'],
+    meta: {
+      size: [49.2, 9.9, 63.8],
+      kind: 'front-stabilizer',
+      descEn: 'TANDEMBOX/LEGRABOX front/bottom stabilizer, EXPANDO',
+      tris: 578,
+      src: 'https://3dwarehouse.sketchup.com/model/ebfc8bc4-6ccb-4e3a-bf2b-8931af0ae855 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 325276,
+    n: 5608
+  },
+  {
+    id: 'blum-za7-0700',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: 'ZA7.0700',
+    name: 'Заглушка LEGRABOX наружная, прямоугольная, симметричная ZA7.0700',
+    def: false,
+    file: 'blum-za7-0700.kmb',
+    bbox: [-1.95, -24.85, -8.05, 0.75, 24.85, 8.05],
+    tris: 449,
+    parts: ['body'],
+    meta: {
+      size: [2.7, 16.1, 49.7],
+      kind: 'cap',
+      descEn: 'LEGRABOX cover cap, external, rectangular, non-handed',
+      tris: 455,
+      src: 'https://3dwarehouse.sketchup.com/model/84c2e046-77d9-4449-8a6c-a98c7aef00ad (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      nonHanded: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-81',
+    o: 331040,
+    n: 4588
+  },
+  {
+    id: 'blum-za7-0709',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: 'ZA7.0709',
+    name: 'Заглушка LEGRABOX наружная, прямоугольная, симметричная ZA7.0709',
+    def: false,
+    file: 'blum-za7-0709.kmb',
+    bbox: [-10.3, -40.35, -27.5, -7.6, 9.35, -11.4],
+    tris: 504,
+    parts: ['body'],
+    meta: {
+      size: [2.7, 16.1, 49.7],
+      kind: 'cap',
+      descEn: 'LEGRABOX cover cap, external, rectangular, non-handed',
+      tris: 514,
+      src: 'https://3dwarehouse.sketchup.com/model/55a3fee9-15e7-4ceb-b593-c9ec88dd23bb (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      nonHanded: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-81',
+    o: 335628,
+    n: 5100
+  },
+  {
+    id: 'blum-za7-5700-bt',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: 'ZA7.5700.BT',
+    name: 'Заглушка LEGRABOX внутренняя, высоты M / K / C / F, прямоугольная, симметричная, с тиснением blum ZA7.5700.BT',
+    def: false,
+    file: 'blum-za7-5700-bt.kmb',
+    bbox: [-1.3, -10, -23, 2.5, 10, 23],
+    tris: 1397,
+    parts: ['body'],
+    meta: {
+      size: [3.8, 46, 20],
+      kind: 'cap',
+      descEn: 'LEGRABOX cover cap, internal, height M/C/F/K, rectangular, non-handed, indented (blum)',
+      tris: 1482,
+      src: 'https://3dwarehouse.sketchup.com/model/3f191ff3-cdbe-4eaa-bbfe-1da95e7ff1e4 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      nonHanded: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-81',
+    o: 340728,
+    n: 13184
+  },
+  {
+    id: 'blum-za7-5709-bt',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: 'ZA7.5709.BT',
+    name: 'Заглушка LEGRABOX внутренняя, высоты M / K / C / F, прямоугольная, симметричная, с тиснением blum ZA7.5709.BT',
+    def: false,
+    file: 'blum-za7-5709-bt.kmb',
+    bbox: [-1.3, -10, -23, 2.5, 10, 23],
+    tris: 1390,
+    parts: ['body'],
+    meta: {
+      size: [3.8, 46, 20],
+      kind: 'cap',
+      descEn: 'LEGRABOX cover cap, internal, height M/C/F/K, rectangular, non-handed, indented (blum)',
+      tris: 1474,
+      src: 'https://3dwarehouse.sketchup.com/model/5b81f38a-f0e4-46f3-a57b-e51c23f02c74 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      nonHanded: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-81',
+    o: 353912,
+    n: 13136
+  },
+  {
     id: 'blum-za7-5710-bt',
     section: 'furniture',
     type: 'legrabox',
@@ -14111,8 +15028,91 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-legrabox-81',
-    o: 323096,
+    o: 367048,
     n: 13692
+  },
+  {
+    id: 'blum-zaa-532c-bt',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'ZAA.532C.BT',
+    name: 'Заглушка TANDEMBOX прямоугольная, симметричная, с тиснением blum ZAA.532C.BT',
+    def: false,
+    file: 'blum-zaa-532c-bt.kmb',
+    bbox: [-1.95, -37.85, -14.95, 1.3, 37.85, 14.95],
+    tris: 1104,
+    parts: ['body'],
+    meta: {
+      size: [3.3, 29.9, 75.7],
+      kind: 'cap',
+      descEn: 'TANDEMBOX cover cap, rectangular, non-handed, indented (blum)',
+      tris: 1171,
+      src: 'https://3dwarehouse.sketchup.com/model/11540521-6149-4aa0-a497-a8aeba3753e2 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      nonHanded: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 161756,
+    n: 10500
+  },
+  {
+    id: 'blum-zb4e000s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZB4E000S',
+    name: 'Держатели задней стенки из ДСП MERIVOBOX, пара, высота E (209 мм) ZB4E000S',
+    def: false,
+    file: 'blum-zb4e000s.kmb',
+    bbox: [0, -19.65, 0, 189.75, 0, 155.95],
+    tris: 2054,
+    parts: ['backfix1', 'backfix2'],
+    meta: {
+      size: [189.7, 156, 19.7],
+      kind: 'back-bracket',
+      heightLetter: 'E',
+      height: 209,
+      descEn: 'MERIVOBOX-45X back fixing bracket, height E (209mm), right+left',
+      tris: 2090,
+      src: 'https://3dwarehouse.sketchup.com/model/57e88bdb-bce6-4dd6-bd48-843a4de3c968 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 189148,
+    n: 19060
+  },
+  {
+    id: 'blum-zb4m000s',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZB4M000S',
+    name: 'Держатели задней стенки из ДСП MERIVOBOX, пара, высота M (108 мм) ZB4M000S',
+    def: false,
+    file: 'blum-zb4m000s.kmb',
+    bbox: [0, -18.95, 0, 116.85, 0, 54.95],
+    tris: 1252,
+    parts: ['backfix1', 'backfix2'],
+    meta: {
+      size: [116.9, 55, 19],
+      kind: 'back-bracket',
+      heightLetter: 'M',
+      height: 108,
+      descEn: 'MERIVOBOX-45X back fixing bracket, height M (108mm), right+left',
+      tris: 1258,
+      src: 'https://3dwarehouse.sketchup.com/model/fff8839f-973b-4a68-a44d-5f854416b81b (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 208208,
+    n: 11888
   },
   {
     id: 'blum-zc7a0p0c',
@@ -14136,8 +15136,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 114624,
+    pk: 'furniture-kitchob',
+    o: 289996,
     n: 5084
   },
   {
@@ -14164,9 +15164,62 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 119708,
+    pk: 'furniture-kitchob',
+    o: 295080,
     n: 12348
+  },
+  {
+    id: 'blum-zc7g0p0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'AMBIA-LINE',
+    art: 'ZC7G0P0I',
+    name: 'Держатель специй AMBIA-LINE ZC7G0P0I',
+    def: false,
+    file: 'blum-zc7g0p0i.kmb',
+    bbox: [-102.25, -318.85, -2.1, 102.25, 37.8, 82.3],
+    tris: 392,
+    parts: ['body'],
+    meta: {
+      size: [204.5, 84.4, 356.6],
+      kind: 'spice-holder',
+      descEn: 'AMBIA-LINE spice tray, 1 piece',
+      tris: 396,
+      src: 'https://3dwarehouse.sketchup.com/model/6f675778-7004-4fff-936d-4b4be9837c59 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-kitchob',
+    o: 307428,
+    n: 4396
+  },
+  {
+    id: 'blum-zc7m0200',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'AMBIA-LINE',
+    art: 'ZC7M0200',
+    name: 'Держатель ножей AMBIA-LINE, 4 больших и 5 малых, ширина 186 мм ZC7M0200',
+    def: false,
+    file: 'blum-zc7m0200.kmb',
+    bbox: [-215.45, -381.95, 1.5, -28.45, 26.55, 44.5],
+    tris: 844,
+    parts: ['body'],
+    meta: {
+      size: [187, 43, 408.5],
+      kind: 'knife-holder',
+      width: 186,
+      descEn: 'AMBIA-LINE knife holder, for 4 large and 5 small knives, width=186 mm',
+      tris: 844,
+      src: 'https://3dwarehouse.sketchup.com/model/831fc376-eb4a-4ae8-82c0-476f004bbe7a (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-kitchob',
+    o: 311824,
+    n: 8344
   },
   {
     id: 'blum-zc7q010ss',
@@ -14190,8 +15243,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 132056,
+    pk: 'furniture-kitchob',
+    o: 320168,
     n: 9080
   },
   {
@@ -14216,8 +15269,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 141136,
+    pk: 'furniture-kitchob',
+    o: 329248,
     n: 10708
   },
   {
@@ -14242,8 +15295,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 151844,
+    pk: 'furniture-kitchob',
+    o: 339956,
     n: 9136
   },
   {
@@ -14272,8 +15325,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 160980,
+    pk: 'furniture-kitchob',
+    o: 349092,
     n: 6316
   },
   {
@@ -14300,8 +15353,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 167296,
+    pk: 'furniture-kitchob',
+    o: 355408,
     n: 14456
   },
   {
@@ -14328,8 +15381,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 181752,
+    pk: 'furniture-kitchob',
+    o: 369864,
     n: 14396
   },
   {
@@ -14358,8 +15411,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 196148,
+    pk: 'furniture-kitchob',
+    o: 384260,
     n: 20684
   },
   {
@@ -14386,8 +15439,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 216832,
+    pk: 'furniture-kitchob',
+    o: 404944,
     n: 14428
   },
   {
@@ -14414,8 +15467,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 231260,
+    pk: 'furniture-kitchob',
+    o: 419372,
     n: 15572
   },
   {
@@ -14440,8 +15493,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 246832,
+    pk: 'furniture-kitchob',
+    o: 434944,
     n: 18616
   },
   {
@@ -14466,9 +15519,450 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 265448,
+    pk: 'furniture-kitchob',
+    o: 453560,
     n: 15224
+  },
+  {
+    id: 'blum-zf4-1002',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZF4.1002',
+    name: 'Крепление фасада MERIVOBOX нижнее, на саморезы, симметричное ZF4.1002',
+    def: false,
+    file: 'blum-zf4-1002.kmb',
+    bbox: [0, -31.95, 0, 7.1, 0, 47],
+    tris: 856,
+    parts: ['body'],
+    meta: {
+      size: [7.1, 47, 32],
+      kind: 'front-fixing',
+      descEn: 'MERIVOBOX-45X FRONT FIXING BRACKET BOTTOM, screw-on, non-handed',
+      tris: 873,
+      src: 'https://3dwarehouse.sketchup.com/model/b296d8cc-732c-44ec-b614-55c8ab956c3f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      nonHanded: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 220096,
+    n: 8172
+  },
+  {
+    id: 'blum-zf4-10i2',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZF4.10I2',
+    name: 'Крепление фасада MERIVOBOX нижнее, INSERTA, симметричное ZF4.10I2',
+    def: false,
+    file: 'blum-zf4-10i2.kmb',
+    bbox: [0, -50.4, 0, 9.8, 0, 43.8],
+    tris: 817,
+    parts: ['body'],
+    meta: {
+      size: [9.8, 43.8, 50.4],
+      kind: 'front-fixing',
+      descEn: 'MERIVOBOX-45X FRONT FIXING BRACKET BOTTOM, INSERTA, non-handed',
+      tris: 824,
+      src: 'https://3dwarehouse.sketchup.com/model/a51904e1-eb86-4e1d-b65a-cf1194e889dd (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      nonHanded: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 228268,
+    n: 7796
+  },
+  {
+    id: 'blum-zf4-5002',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZF4.5002',
+    name: 'Крепление фасада MERIVOBOX верхнее, на саморез, симметричное ZF4.5002',
+    def: false,
+    file: 'blum-zf4-5002.kmb',
+    bbox: [0, -50.7, 0, 11.6, 0, 11.6],
+    tris: 1328,
+    parts: ['body'],
+    meta: {
+      size: [11.6, 11.6, 50.7],
+      kind: 'front-fixing',
+      descEn: 'MERIVOBOX-45X FRONT FIXING BRACKET TOP, screw-on, non-handed',
+      tris: 1334,
+      src: 'https://3dwarehouse.sketchup.com/model/291257ba-7edd-4978-940c-91b52d0e5ce8 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      nonHanded: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 236064,
+    n: 12424
+  },
+  {
+    id: 'blum-zf4-5012',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZF4.5012',
+    name: 'Крепление фасада MERIVOBOX верхнее, на саморез с потайной головкой, симметричное ZF4.5012',
+    def: false,
+    file: 'blum-zf4-5012.kmb',
+    bbox: [0, -39.3, 0, 11.6, 0, 11.6],
+    tris: 1363,
+    parts: ['body'],
+    meta: {
+      size: [11.6, 11.6, 39.3],
+      kind: 'front-fixing',
+      descEn: 'MERIVOBOX-45X FRONT FIXING BRACKET TOP, screw-on, non-handed',
+      tris: 1364,
+      src: 'https://3dwarehouse.sketchup.com/model/a28e8c09-e3c6-4f6d-972f-ecd8a0d043a7 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      nonHanded: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 248488,
+    n: 12768
+  },
+  {
+    id: 'blum-zfz-38g0i',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZFZ.38G0I',
+    name: 'Держатель специй ORGA-LINE ZFZ.38G0I',
+    def: false,
+    file: 'blum-zfz-38g0i.kmb',
+    bbox: [-11.7, -168.85, 8.8, 270.3, 20.55, 128.75],
+    tris: 1967,
+    parts: ['body'],
+    meta: {
+      size: [282, 119.9, 189.4],
+      kind: 'spice-holder',
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'ORGA-LINE spice tray, 2 pcs per set',
+      tris: 1977,
+      src: 'https://3dwarehouse.sketchup.com/model/79f76175-9464-4323-9529-a75e528d709f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 502452,
+    n: 18968
+  },
+  {
+    id: 'blum-zhi-533bi1a',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZHI.533BI1A',
+    name: 'Набор лотков ORGA-LINE для столовых приборов (частичное заполнение) для деревянного ящика, NL 533 мм, ширина 108 мм ZHI.533BI1A',
+    def: false,
+    file: 'blum-zhi-533bi1a.kmb',
+    bbox: [-128.9, -474, -5.8, -21, 21, 59.7],
+    tris: 5904,
+    parts: ['body'],
+    meta: {
+      size: [107.9, 65.5, 495],
+      kind: 'insert',
+      nl: 533,
+      width: 108,
+      descEn: 'ORGA-LINE flatware set (partially filled), for wooden drawer, NL=533 mm, width=108 mm',
+      tris: 5940,
+      src: 'https://3dwarehouse.sketchup.com/model/29b8218d-d44a-4e16-bb31-ce6f1bf831a9 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-84',
+    o: 0,
+    n: 56568
+  },
+  {
+    id: 'blum-zhi-533bi3a',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZHI.533BI3A',
+    name: 'Набор лотков ORGA-LINE для столовых приборов (частичное заполнение) для деревянного ящика, NL 533 мм, ширина 285 мм ZHI.533BI3A',
+    def: false,
+    file: 'blum-zhi-533bi3a.kmb',
+    bbox: [-305.5, -474, -5.8, -21, 21, 59.7],
+    tris: 8576,
+    parts: ['body'],
+    meta: {
+      size: [284.5, 65.5, 495],
+      kind: 'insert',
+      nl: 533,
+      width: 285,
+      descEn: 'ORGA-LINE flatware set (partially filled), for wooden drawer, NL=533 mm, width=285 mm',
+      tris: 8658,
+      src: 'https://3dwarehouse.sketchup.com/model/e8c6b2e5-4afa-48ec-837f-8cfee3d7f01f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-84',
+    o: 56568,
+    n: 83524
+  },
+  {
+    id: 'blum-zhi-533fi1a',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZHI.533FI1A',
+    name: 'Набор рамок ORGA-LINE для кухонных принадлежностей (частичное заполнение) для деревянного ящика, NL 533 мм, ширина 108 мм ZHI.533FI1A',
+    def: false,
+    file: 'blum-zhi-533fi1a.kmb',
+    bbox: [-128.9, -474, -5.8, -21, 21, 59.7],
+    tris: 4018,
+    parts: ['body'],
+    meta: {
+      size: [107.9, 65.5, 495],
+      kind: 'insert',
+      nl: 533,
+      width: 108,
+      descEn: 'ORGA-LINE utensil set (partially filled), for wooden drawer, NL=533 mm, width=108 mm',
+      tris: 4020,
+      src: 'https://3dwarehouse.sketchup.com/model/f1d1a94b-acbb-4c92-912b-140ac325d7f4 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-84',
+    o: 140092,
+    n: 37656
+  },
+  {
+    id: 'blum-zhi-533fi3a',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZHI.533FI3A',
+    name: 'Набор рамок ORGA-LINE для кухонных принадлежностей (частичное заполнение) для деревянного ящика, NL 533 мм, ширина 293 мм ZHI.533FI3A',
+    def: false,
+    file: 'blum-zhi-533fi3a.kmb',
+    bbox: [-5.2, -513.95, -5.8, 288.2, -18.95, 59.7],
+    tris: 6373,
+    parts: ['body'],
+    meta: {
+      size: [293.4, 65.5, 495],
+      kind: 'insert',
+      nl: 533,
+      width: 293,
+      descEn: 'ORGA-LINE utensil set (partially filled), for wooden drawer, NL=533 mm, width=293 mm',
+      tris: 6380,
+      src: 'https://3dwarehouse.sketchup.com/model/78ca9412-67d4-47ad-aec8-d5bf0a13e4b6 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-84',
+    o: 177748,
+    n: 59144
+  },
+  {
+    id: 'blum-zhi-533ki4a',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZHI.533KI4A',
+    name: 'Набор лотков ORGA-LINE для столовых приборов (частичное заполнение) для деревянного ящика, NL 533 мм, ширина 381 мм ZHI.533KI4A',
+    def: false,
+    file: 'blum-zhi-533ki4a.kmb',
+    bbox: [-402.4, -474, -5.8, -21, 21, 59.7],
+    tris: 10976,
+    parts: ['body'],
+    meta: {
+      size: [381.4, 65.5, 495],
+      kind: 'insert',
+      nl: 533,
+      width: 381,
+      descEn: 'ORGA-LINE flatware set (partially filled), for wooden drawer, NL=533 mm, width=381 mm',
+      tris: 11034,
+      src: 'https://3dwarehouse.sketchup.com/model/66a395cb-a79c-4ad6-8eff-d768436261f4 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-84',
+    o: 236892,
+    n: 105324
+  },
+  {
+    id: 'blum-zhi-533mi3a',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZHI.533MI3A',
+    name: 'Набор лотков ORGA-LINE для столовых приборов (частичное заполнение) для деревянного ящика, NL 533 мм, ширина 302 мм ZHI.533MI3A',
+    def: false,
+    file: 'blum-zhi-533mi3a.kmb',
+    bbox: [-322.7, -474, -5.8, -21, 22, 59.7],
+    tris: 14164,
+    parts: ['body'],
+    meta: {
+      size: [301.7, 65.5, 496],
+      kind: 'insert',
+      nl: 533,
+      width: 302,
+      descEn: 'ORGA-LINE flatware set (partially filled), for wooden drawer, NL=533 mm, width=302 mm',
+      tris: 14238,
+      src: 'https://3dwarehouse.sketchup.com/model/d7b9a8ab-90e9-4f3a-8c37-e17743b97af7 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-84',
+    o: 342216,
+    n: 135056
+  },
+  {
+    id: 'blum-zhi-533ti4a',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZHI.533TI4A',
+    name: 'Набор лотков ORGA-LINE для столовых приборов (частичное заполнение) для деревянного ящика, NL 533 мм, ширина 400 мм ZHI.533TI4A',
+    def: false,
+    file: 'blum-zhi-533ti4a.kmb',
+    bbox: [-441.9, -474, -5.8, -21, 21, 59.7],
+    tris: 12099,
+    parts: ['body'],
+    meta: {
+      size: [420.9, 65.5, 495],
+      kind: 'insert',
+      nl: 533,
+      width: 400,
+      descEn: 'ORGA-LINE flatware set (partially filled), for wooden drawer, NL=533 mm, width=400 mm',
+      tris: 12208,
+      src: 'https://3dwarehouse.sketchup.com/model/cd0bef8d-54b8-4e01-8230-51240b6d1f0e (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 0,
+    n: 116120
+  },
+  {
+    id: 'blum-zi4-0ms1',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZI4.0MS1',
+    name: 'Держатели передней панели внутреннего ящика MERIVOBOX, комплект, высота M ZI4.0MS1',
+    def: false,
+    file: 'blum-zi4-0ms1.kmb',
+    bbox: [-2.7, -44.5, -3.5, 246.05, 11.6, 100],
+    tris: 2723,
+    parts: ['holder1', 'clip1', 'clip2', 'latch', 'holder2'],
+    meta: {
+      size: [248.7, 103.5, 56.1],
+      kind: 'inner-front-bracket',
+      heightLetter: 'M',
+      descEn: 'MERIVOBOX-45X front fixing bracket, height M, for interior drawer, right+left',
+      tris: 2724,
+      src: 'https://3dwarehouse.sketchup.com/model/e758e5a1-d6c1-47d7-a038-411328b1cfe0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 261256,
+    n: 25992
+  },
+  {
+    id: 'blum-zi4-2es1',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZI4.2ES1',
+    name: 'Держатели передней панели внутреннего высокого ящика MERIVOBOX, комплект, высота E ZI4.2ES1',
+    def: false,
+    file: 'blum-zi4-2es1.kmb',
+    bbox: [-11.75, -56.45, -3.6, 333.05, 16, 226.4],
+    tris: 4097,
+    parts: ['holder1', 'cap1', 'cap2', 'latch', 'holder2'],
+    meta: {
+      size: [344.8, 230, 72.5],
+      kind: 'inner-front-bracket',
+      heightLetter: 'E',
+      descEn: 'MERIVOBOX-45X front fixing bracket, height E, for interior roll-out, right+left',
+      tris: 4114,
+      src: 'https://3dwarehouse.sketchup.com/model/29764035-f41f-4eb7-841e-d4f0747ed2b0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 287248,
+    n: 38560
+  },
+  {
+    id: 'blum-zi7-0ki0',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: 'ZI7.0KI0',
+    name: 'Держатель передней панели внутреннего ящика LEGRABOX, нержавеющая сталь, высота K ZI7.0KI0',
+    def: false,
+    file: 'blum-zi7-0ki0.kmb',
+    bbox: [-69.4, 19.5, -36.55, -6.1, 39.1, 101.95],
+    tris: 1096,
+    parts: ['body'],
+    meta: {
+      size: [63.3, 138.5, 19.6],
+      kind: 'inner-front-bracket',
+      heightLetter: 'K',
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'LEGRABOX front fixing bracket, height K, for interior drawer, right+left',
+      tris: 1111,
+      src: 'https://3dwarehouse.sketchup.com/model/40c9167a-93ea-4c5e-b82d-a3e694f72635 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-81',
+    o: 380740,
+    n: 10916
+  },
+  {
+    id: 'blum-zi7-0ks0',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: 'ZI7.0KS0',
+    name: 'Держатель передней панели внутреннего ящика LEGRABOX, сталь, высота K ZI7.0KS0',
+    def: false,
+    file: 'blum-zi7-0ks0.kmb',
+    bbox: [-69.4, 19.5, -36.55, -6.1, 39.1, 101.95],
+    tris: 1096,
+    parts: ['body'],
+    meta: {
+      size: [63.3, 138.5, 19.6],
+      kind: 'inner-front-bracket',
+      heightLetter: 'K',
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'LEGRABOX front fixing bracket, height K, for interior drawer, right+left',
+      tris: 1111,
+      src: 'https://3dwarehouse.sketchup.com/model/0d4dcdc4-4ccc-4d21-b89e-d182dd85a76a (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-81',
+    o: 391656,
+    n: 10844
   },
   {
     id: 'blum-zi7-0m07',
@@ -14493,8 +15987,918 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-legrabox-81',
-    o: 336788,
+    o: 402500,
     n: 22792
+  },
+  {
+    id: 'blum-zi7-0mi0',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: 'ZI7.0MI0',
+    name: 'Держатель передней панели внутреннего ящика LEGRABOX, нержавеющая сталь, высота M ZI7.0MI0',
+    def: false,
+    file: 'blum-zi7-0mi0.kmb',
+    bbox: [-20.1, -63.85, -0.05, -0.65, -0.55, 100.05],
+    tris: 610,
+    parts: ['body'],
+    meta: {
+      size: [19.4, 100.1, 63.3],
+      kind: 'inner-front-bracket',
+      heightLetter: 'M',
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'LEGRABOX front fixing bracket, height M, for interior drawer, right+left',
+      tris: 620,
+      src: 'https://3dwarehouse.sketchup.com/model/13173acc-4202-476d-a745-8ee3789c3190 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-81',
+    o: 425292,
+    n: 6268
+  },
+  {
+    id: 'blum-zi7-0ms0',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: 'ZI7.0MS0',
+    name: 'Держатель передней панели внутреннего ящика LEGRABOX, сталь, высота M ZI7.0MS0',
+    def: false,
+    file: 'blum-zi7-0ms0.kmb',
+    bbox: [-69.4, 16.5, -36.45, -6.1, 36, 63.65],
+    tris: 1113,
+    parts: ['body'],
+    meta: {
+      size: [63.3, 100.1, 19.5],
+      kind: 'inner-front-bracket',
+      heightLetter: 'M',
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'LEGRABOX front fixing bracket, height M, for interior drawer, right+left',
+      tris: 1130,
+      src: 'https://3dwarehouse.sketchup.com/model/0a0a96d6-f02c-4a98-bc4e-c4ecf448b4ee (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-81',
+    o: 431560,
+    n: 10792
+  },
+  {
+    id: 'blum-zi7-3ci0',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: 'ZI7.3CI0',
+    name: 'Держатель передней панели внутреннего высокого ящика LEGRABOX с релингом, нержавеющая сталь, высота C ZI7.3CI0',
+    def: false,
+    file: 'blum-zi7-3ci0.kmb',
+    bbox: [-69.4, 15.5, -36.2, -6.1, 36, 150.55],
+    tris: 1427,
+    parts: ['body'],
+    meta: {
+      size: [63.3, 186.8, 20.5],
+      kind: 'inner-front-bracket',
+      heightLetter: 'C',
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'LEGRABOX front fixing bracket, height C, interior roll-out for gallery, right+left',
+      tris: 1435,
+      src: 'https://3dwarehouse.sketchup.com/model/576d2da6-7a75-4435-8353-22cb7b4b0acd (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-81',
+    o: 442352,
+    n: 13716
+  },
+  {
+    id: 'blum-zi7-3cs0',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: 'ZI7.3CS0',
+    name: 'Держатель передней панели внутреннего высокого ящика LEGRABOX с релингом, сталь, высота C ZI7.3CS0',
+    def: false,
+    file: 'blum-zi7-3cs0.kmb',
+    bbox: [-69.4, 15.5, -36.2, -6.1, 36, 150.55],
+    tris: 1427,
+    parts: ['body'],
+    meta: {
+      size: [63.3, 186.8, 20.5],
+      kind: 'inner-front-bracket',
+      heightLetter: 'C',
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'LEGRABOX front fixing bracket, height C, interior roll-out for gallery, right+left',
+      tris: 1435,
+      src: 'https://3dwarehouse.sketchup.com/model/9967b19d-040e-4b45-b37f-96e5187bd10f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-81',
+    o: 456068,
+    n: 13672
+  },
+  {
+    id: 'blum-zif-71m0',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'ZIF.71M0',
+    name: 'Держатель передней панели внутреннего ящика TANDEMBOX, высота M ZIF.71M0',
+    def: false,
+    file: 'blum-zif-71m0.kmb',
+    bbox: [-67.85, -2.5, -32.6, -3.35, 39, 68],
+    tris: 373,
+    parts: ['body'],
+    meta: {
+      size: [64.5, 100.6, 41.5],
+      kind: 'inner-front-bracket',
+      heightLetter: 'M',
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEMBOX front fixing bracket, height M, for interior drawer, right+left',
+      tris: 375,
+      src: 'https://3dwarehouse.sketchup.com/model/ef088ee2-1a69-4b5f-aeb9-94d156b63df3 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 172256,
+    n: 3828
+  },
+  {
+    id: 'blum-zif-75d0-us',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'ZIF.75D0.US',
+    name: 'Держатели передней панели внутреннего высокого ящика TANDEMBOX с двумя продольными релингами, комплект, высота D ZIF.75D0.US',
+    def: false,
+    file: 'blum-zif-75d0-us.kmb',
+    bbox: [-246.8, -2.45, -32.65, -3.2, 39, 185.7],
+    tris: 3877,
+    parts: ['holder1', 'latch', 'holder2'],
+    meta: {
+      size: [243.6, 218.4, 41.5],
+      kind: 'inner-front-bracket',
+      heightLetter: 'D',
+      descEn:
+        'TANDEMBOX front fixing bracket, height D, for interior roll-out with 2 longside gallery rails, right+left',
+      tris: 3907,
+      src: 'https://3dwarehouse.sketchup.com/model/b8cfb6c6-051f-49e5-9253-b60556768f52 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 176084,
+    n: 36308
+  },
+  {
+    id: 'blum-zif-80m5',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'ZIF.80M5',
+    name: 'Ручка внутреннего ящика TANDEMBOX ZIF.80M5',
+    def: false,
+    file: 'blum-zif-80m5.kmb',
+    bbox: [-35, 23.1, 26.9, 35, 39.9, 69.85],
+    tris: 367,
+    parts: ['body'],
+    meta: {
+      size: [70, 42.9, 16.8],
+      kind: 'handle',
+      descEn: 'Handles for interior drawers, for TANDEMBOX',
+      tris: 368,
+      src: 'https://3dwarehouse.sketchup.com/model/b72d7552-49f3-4739-89f2-04ebd71ecfec (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 212392,
+    n: 3720
+  },
+  {
+    id: 'blum-zif-80m7',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'ZIF.80M7',
+    name: 'Ручка с фиксатором внутреннего ящика TANDEMBOX ZIF.80M7',
+    def: false,
+    file: 'blum-zif-80m7.kmb',
+    bbox: [-35, 19, 29.85, 35, 50.85, 75.5],
+    tris: 899,
+    parts: ['body'],
+    meta: {
+      size: [70, 45.7, 31.8],
+      kind: 'handle',
+      descEn: 'Handles for interior drawers, for TANDEMBOX',
+      tris: 900,
+      src: 'https://3dwarehouse.sketchup.com/model/2b111daa-6056-4b59-aa56-4efa1a1cc232 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 216112,
+    n: 9124
+  },
+  {
+    id: 'blum-zl4-270s-e',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZL4.270S.E',
+    name: 'Накладки BOXCAP на царги MERIVOBOX, пара, высота E, NL 270 мм ZL4.270S.E',
+    def: false,
+    file: 'blum-zl4-270s-e.kmb',
+    bbox: [0, -261.6, 0, 296.25, 0, 105.2],
+    tris: 228,
+    parts: ['boxcap1', 'boxcap2'],
+    meta: {
+      size: [296.2, 105.2, 261.6],
+      kind: 'boxcap',
+      heightLetter: 'E',
+      nl: 270,
+      descEn: 'MERIVOBOX BOXCAP, NL=270 mm, Height E, right+left',
+      tris: 232,
+      src: 'https://3dwarehouse.sketchup.com/model/4693e533-965e-4357-92d1-6c15fe16fa95 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 325808,
+    n: 2736
+  },
+  {
+    id: 'blum-zl4-350s-e',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZL4.350S.E',
+    name: 'Накладки BOXCAP на царги MERIVOBOX, пара, высота E, NL 350 мм ZL4.350S.E',
+    def: false,
+    file: 'blum-zl4-350s-e.kmb',
+    bbox: [0, -340.7, 0, 257.55, 0, 105.2],
+    tris: 228,
+    parts: ['boxcap1', 'boxcap2'],
+    meta: {
+      size: [257.5, 105.2, 340.7],
+      kind: 'boxcap',
+      heightLetter: 'E',
+      nl: 350,
+      descEn: 'MERIVOBOX BOXCAP, NL=350 mm, Height E, right+left',
+      tris: 232,
+      src: 'https://3dwarehouse.sketchup.com/model/1635448f-4aa1-4a86-80e1-34be3cee1fd2 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 328544,
+    n: 2732
+  },
+  {
+    id: 'blum-zl4-400s-e',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZL4.400S.E',
+    name: 'Накладки BOXCAP на царги MERIVOBOX, пара, высота E, NL 400 мм ZL4.400S.E',
+    def: false,
+    file: 'blum-zl4-400s-e.kmb',
+    bbox: [0, -395.55, 0, 260.95, 0, 105.2],
+    tris: 228,
+    parts: ['boxcap1', 'boxcap2'],
+    meta: {
+      size: [261, 105.2, 395.5],
+      kind: 'boxcap',
+      heightLetter: 'E',
+      nl: 400,
+      descEn: 'MERIVOBOX BOXCAP, NL=400 mm, Height E, right+left',
+      tris: 232,
+      src: 'https://3dwarehouse.sketchup.com/model/974de955-a8ac-43a0-b73e-608eb5b748ea (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 331276,
+    n: 2736
+  },
+  {
+    id: 'blum-zl4-450s-e',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZL4.450S.E',
+    name: 'Накладки BOXCAP на царги MERIVOBOX, пара, высота E, NL 450 мм ZL4.450S.E',
+    def: false,
+    file: 'blum-zl4-450s-e.kmb',
+    bbox: [0, -442.65, 0, 307, 0, 105.2],
+    tris: 228,
+    parts: ['boxcap1', 'boxcap2'],
+    meta: {
+      size: [307, 105.2, 442.7],
+      kind: 'boxcap',
+      heightLetter: 'E',
+      nl: 450,
+      descEn: 'MERIVOBOX BOXCAP, NL=450 mm, Height E, right+left',
+      tris: 232,
+      src: 'https://3dwarehouse.sketchup.com/model/3fd60826-0eec-4781-970d-78e3227b6e6e (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 334012,
+    n: 2728
+  },
+  {
+    id: 'blum-zl4-500s-e',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZL4.500S.E',
+    name: 'Накладки BOXCAP на царги MERIVOBOX, пара, высота E, NL 500 мм ZL4.500S.E',
+    def: false,
+    file: 'blum-zl4-500s-e.kmb',
+    bbox: [0, -490.7, 0, 332.6, 4.85, 105.2],
+    tris: 228,
+    parts: ['boxcap1', 'boxcap2'],
+    meta: {
+      size: [332.6, 105.2, 495.6],
+      kind: 'boxcap',
+      heightLetter: 'E',
+      nl: 500,
+      descEn: 'MERIVOBOX BOXCAP, NL=500 mm, Height E, right+left',
+      tris: 232,
+      src: 'https://3dwarehouse.sketchup.com/model/6a6e0f94-698d-429b-abb3-b2a01091566d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 336740,
+    n: 2736
+  },
+  {
+    id: 'blum-zl4-550s-e',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZL4.550S.E',
+    name: 'Накладки BOXCAP на царги MERIVOBOX, пара, высота E, NL 550 мм ZL4.550S.E',
+    def: false,
+    file: 'blum-zl4-550s-e.kmb',
+    bbox: [0, -540.7, 0, 346.85, 0.9, 105.2],
+    tris: 228,
+    parts: ['boxcap1', 'boxcap2'],
+    meta: {
+      size: [346.8, 105.2, 541.6],
+      kind: 'boxcap',
+      heightLetter: 'E',
+      nl: 550,
+      descEn: 'MERIVOBOX BOXCAP, NL=550 mm, Height E, right+left',
+      tris: 232,
+      src: 'https://3dwarehouse.sketchup.com/model/ce29878c-9891-41fd-9734-d4b9d457376b (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 339476,
+    n: 2736
+  },
+  {
+    id: 'blum-zl4-600s-e',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZL4.600S.E',
+    name: 'Накладки BOXCAP на царги MERIVOBOX, пара, высота E, NL 600 мм ZL4.600S.E',
+    def: false,
+    file: 'blum-zl4-600s-e.kmb',
+    bbox: [0, -596.25, 0, 353.6, 0, 105.2],
+    tris: 228,
+    parts: ['boxcap1', 'boxcap2'],
+    meta: {
+      size: [353.6, 105.2, 596.3],
+      kind: 'boxcap',
+      heightLetter: 'E',
+      nl: 600,
+      descEn: 'MERIVOBOX BOXCAP, NL=600 mm, Height E, right+left',
+      tris: 232,
+      src: 'https://3dwarehouse.sketchup.com/model/d81c925c-e018-426a-bb6f-606bca820a74 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 342212,
+    n: 2736
+  },
+  {
+    id: 'blum-zl4m00808',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZL4M00808',
+    name: 'Детали BOXCOVER MERIVOBOX, передние и задние, правые и левые, высота E ZL4M00808',
+    def: false,
+    file: 'blum-zl4m00808.kmb',
+    bbox: [0, -61.5, 0, 165.1, 0, 235.95],
+    tris: 5172,
+    parts: ['cover1', 'cover2', 'cover3', 'cover4'],
+    meta: {
+      size: [165.1, 235.9, 61.5],
+      kind: 'boxcover',
+      heightLetter: 'E',
+      descEn: 'MERIVOBOX BOXCOVER, Height E, front/back, right+left, for MERIVOBOX-45X',
+      tris: 5329,
+      src: 'https://3dwarehouse.sketchup.com/model/78c117d9-7107-454b-914f-1378ab2488f7 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 344948,
+    n: 48296
+  },
+  {
+    id: 'blum-zr4-1059u',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZR4.1059U',
+    name: 'Поперечный релинг MERIVOBOX, под распил, CW до 1200 мм, длина 1059 мм ZR4.1059U',
+    def: false,
+    file: 'blum-zr4-1059u.kmb',
+    bbox: [-529.5, -5.9, 0, 529.5, 5.9, 20],
+    tris: 112,
+    parts: ['body'],
+    meta: {
+      size: [1059, 20, 11.8],
+      kind: 'cross-rail',
+      cw: 1200,
+      length: 1059,
+      descEn: 'MERIVOBOX cross gallery rail, to CW=1200 mm, Length=1059 mm, for cutting to size',
+      tris: 112,
+      src: 'https://3dwarehouse.sketchup.com/model/e810f811-0f51-44a6-86ca-dae06fea080f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      originFile: [694.46, 129.2, 32.55],
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 393244,
+    n: 1496
+  },
+  {
+    id: 'blum-zr4-270rs-e',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZR4.270RS.E',
+    name: 'Продольный релинг MERIVOBOX, пара, NL 270 мм ZR4.270RS.E',
+    def: false,
+    file: 'blum-zr4-270rs-e.kmb',
+    bbox: [0, -264.7, 0, 171.9, 0, 20.7],
+    tris: 1049,
+    parts: ['rail1', 'rail2'],
+    meta: {
+      size: [171.9, 20.7, 264.7],
+      kind: 'gallery-rail',
+      nl: 270,
+      descEn: 'MERIVOBOX longside gallery rail, NL=270 mm',
+      tris: 1060,
+      src: 'https://3dwarehouse.sketchup.com/model/7d30c293-f2e2-4b19-9ad7-9775dc241164 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 394740,
+    n: 10276
+  },
+  {
+    id: 'blum-zr4-350rs-e',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZR4.350RS.E',
+    name: 'Продольный релинг MERIVOBOX, пара, NL 350 мм ZR4.350RS.E',
+    def: false,
+    file: 'blum-zr4-350rs-e.kmb',
+    bbox: [0, -344.5, 0, 132.5, 0.15, 20.7],
+    tris: 1049,
+    parts: ['rail1', 'rail2'],
+    meta: {
+      size: [132.5, 20.7, 344.7],
+      kind: 'gallery-rail',
+      nl: 350,
+      descEn: 'MERIVOBOX longside gallery rail, NL=350 mm',
+      tris: 1060,
+      src: 'https://3dwarehouse.sketchup.com/model/0c0ab3d8-935b-4bdc-9ec1-50ccec75e33d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 405016,
+    n: 10280
+  },
+  {
+    id: 'blum-zr4-400rs-e',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZR4.400RS.E',
+    name: 'Продольный релинг MERIVOBOX, пара, NL 400 мм ZR4.400RS.E',
+    def: false,
+    file: 'blum-zr4-400rs-e.kmb',
+    bbox: [0, -394.6, 0, 164.45, 0, 20.7],
+    tris: 1048,
+    parts: ['rail1', 'rail2'],
+    meta: {
+      size: [164.4, 20.7, 394.6],
+      kind: 'gallery-rail',
+      nl: 400,
+      descEn: 'MERIVOBOX longside gallery rail, NL=400 mm',
+      tris: 1060,
+      src: 'https://3dwarehouse.sketchup.com/model/e2e6b049-69bb-48a4-8e7b-4847881b5881 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 415296,
+    n: 10268
+  },
+  {
+    id: 'blum-zr4-450rs-e',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZR4.450RS.E',
+    name: 'Продольный релинг MERIVOBOX, пара, NL 450 мм ZR4.450RS.E',
+    def: false,
+    file: 'blum-zr4-450rs-e.kmb',
+    bbox: [0, -446.15, 0, 158.9, 0, 20.7],
+    tris: 1049,
+    parts: ['rail1', 'rail2'],
+    meta: {
+      size: [158.9, 20.7, 446.2],
+      kind: 'gallery-rail',
+      nl: 450,
+      descEn: 'MERIVOBOX longside gallery rail, NL=450 mm',
+      tris: 1060,
+      src: 'https://3dwarehouse.sketchup.com/model/51d9d9d4-d3de-4598-bbec-037097ec69c7 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 425564,
+    n: 10280
+  },
+  {
+    id: 'blum-zr4-500rs-e',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZR4.500RS.E',
+    name: 'Продольный релинг MERIVOBOX, пара, NL 500 мм ZR4.500RS.E',
+    def: false,
+    file: 'blum-zr4-500rs-e.kmb',
+    bbox: [0, -495.6, 0, 152, 0, 20.7],
+    tris: 1048,
+    parts: ['rail1', 'rail2'],
+    meta: {
+      size: [152, 20.7, 495.6],
+      kind: 'gallery-rail',
+      nl: 500,
+      descEn: 'MERIVOBOX longside gallery rail, NL=500 mm',
+      tris: 1060,
+      src: 'https://3dwarehouse.sketchup.com/model/07c01408-7fed-47cc-8104-f139a20078aa (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 435844,
+    n: 10264
+  },
+  {
+    id: 'blum-zr4-550rs-e',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZR4.550RS.E',
+    name: 'Продольный релинг MERIVOBOX, пара, NL 550 мм ZR4.550RS.E',
+    def: false,
+    file: 'blum-zr4-550rs-e.kmb',
+    bbox: [0, -544.85, 0, 174.4, 0, 20.7],
+    tris: 1043,
+    parts: ['rail1', 'rail2'],
+    meta: {
+      size: [174.4, 20.7, 544.9],
+      kind: 'gallery-rail',
+      nl: 550,
+      descEn: 'MERIVOBOX longside gallery rail, NL=550 mm',
+      tris: 1060,
+      src: 'https://3dwarehouse.sketchup.com/model/0742c4f4-2b0d-4ed8-97db-09e0e0348eb6 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 446108,
+    n: 10244
+  },
+  {
+    id: 'blum-zr4-600rs-e',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZR4.600RS.E',
+    name: 'Продольный релинг MERIVOBOX, пара, NL 600 мм ZR4.600RS.E',
+    def: false,
+    file: 'blum-zr4-600rs-e.kmb',
+    bbox: [0, -594.5, 0, 168.4, 2.3, 20.7],
+    tris: 1049,
+    parts: ['rail1', 'rail2'],
+    meta: {
+      size: [168.4, 20.7, 596.8],
+      kind: 'gallery-rail',
+      nl: 600,
+      descEn: 'MERIVOBOX longside gallery rail, NL=600 mm',
+      tris: 1060,
+      src: 'https://3dwarehouse.sketchup.com/model/96c32ecb-4216-48f9-b769-393d3edf9330 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 456352,
+    n: 10276
+  },
+  {
+    id: 'blum-zr7-1080u',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'LEGRABOX',
+    art: 'ZR7.1080U',
+    name: 'Поперечный релинг LEGRABOX, под распил, CW до 1200 мм, длина 1080 мм ZR7.1080U',
+    def: false,
+    file: 'blum-zr7-1080u.kmb',
+    bbox: [-540, -5.8, 0, 540, 5.8, 16.8],
+    tris: 92,
+    parts: ['body'],
+    meta: {
+      size: [1080, 16.8, 11.6],
+      kind: 'cross-rail',
+      cw: 1200,
+      length: 1080,
+      descEn: 'LEGRABOX cross gallery rail, up to CW=1200 mm, length=1080 mm, for cutting to size',
+      tris: 92,
+      src: 'https://3dwarehouse.sketchup.com/model/749c8ea1-94bc-49cf-b37b-36887ef91e2c (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      originFile: [-540, 132.48, 29.4],
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-81',
+    o: 469740,
+    n: 1288
+  },
+  {
+    id: 'blum-zrf-2200-01',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'ZRF.2200.01',
+    name: 'Крепление релинга TANDEMBOX к фасаду в алюминиевой рамке ZRF.2200.01',
+    def: false,
+    file: 'blum-zrf-2200-01.kmb',
+    bbox: [-21.8, 21.4, 163, -9.2, 37, 180.6],
+    tris: 334,
+    parts: ['body'],
+    meta: {
+      size: [12.6, 17.6, 15.6],
+      kind: 'gallery-connector',
+      descEn: 'TANDEMBOX gallery attachment for aluminum framed front',
+      tris: 340,
+      src: 'https://3dwarehouse.sketchup.com/model/73bdfe05-11c8-49d6-838b-7e5482f277b7 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 225236,
+    n: 3748
+  },
+  {
+    id: 'blum-zrg-1046z',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'ZRG.1046Z',
+    name: 'Поперечный релинг TANDEMBOX для внутреннего выдвижного элемента, под распил, CW до 1200 мм, длина 1046,3 мм ZRG.1046Z',
+    def: false,
+    file: 'blum-zrg-1046z.kmb',
+    bbox: [-523.15, -10, 0, 523.15, 10, 10],
+    tris: 112,
+    parts: ['body'],
+    meta: {
+      size: [1046.3, 10, 20],
+      kind: 'cross-rail',
+      cw: 1200,
+      length: 1046.3,
+      descEn:
+        'TANDEMBOX cross gallery rail, for Interior roll-out, up to CW=1200 mm, length=1046.3 mm, for cutting to size',
+      tris: 112,
+      src: 'https://3dwarehouse.sketchup.com/model/ffa1619e-070f-4380-87ae-8496a5af0289 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      originFile: [-523.15, 26.75, -155.5],
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 228984,
+    n: 1544
+  },
+  {
+    id: 'blum-zrg-1118q',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZRG.1118Q',
+    name: 'Поперечный релинг ORGA-LINE, под распил, длина 1118 мм ZRG.1118Q',
+    def: false,
+    file: 'blum-zrg-1118q.kmb',
+    bbox: [-559, -7, 0, 559, 7, 23],
+    tris: 92,
+    parts: ['body'],
+    meta: {
+      size: [1118, 23, 14],
+      kind: 'cross-rail',
+      length: 1118,
+      descEn: 'ORGA-LINE cross gallery rail, length=1118 mm, for cutting to size',
+      tris: 92,
+      src: 'https://3dwarehouse.sketchup.com/model/22b15414-25ef-4ae0-aef8-b126bd016cc3 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      originFile: [-559, 157.61, 53],
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 116120,
+    n: 1260
+  },
+  {
+    id: 'blum-zrg-387rsic',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'ZRG.387RSIC',
+    name: 'Продольный релинг TANDEMBOX верхний, для высокого ящика, NL 450 мм ZRG.387RSIC',
+    def: false,
+    file: 'blum-zrg-387rsic.kmb',
+    bbox: [-25.25, -403.7, 156.5, -7.3, 48.5, 182],
+    tris: 1110,
+    parts: ['body'],
+    meta: {
+      size: [17.9, 25.5, 452.2],
+      kind: 'gallery-rail',
+      nl: 450,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEMBOX longside gallery rail (upper), for deep drawer, NL=450 mm, right+left',
+      tris: 1112,
+      src: 'https://3dwarehouse.sketchup.com/model/0d380b93-d4db-4a44-ad20-5dce556d8317 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 230528,
+    n: 11020
+  },
+  {
+    id: 'blum-zrg-437rsic',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'ZRG.437RSIC',
+    name: 'Продольный релинг TANDEMBOX верхний, для высокого ящика, NL 500 мм ZRG.437RSIC',
+    def: false,
+    file: 'blum-zrg-437rsic.kmb',
+    bbox: [-25.25, -453.7, 156.5, -7.3, 48.5, 182],
+    tris: 1110,
+    parts: ['body'],
+    meta: {
+      size: [17.9, 25.5, 502.2],
+      kind: 'gallery-rail',
+      nl: 500,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEMBOX longside gallery rail (upper), for deep drawer, NL=500 mm, right+left',
+      tris: 1112,
+      src: 'https://3dwarehouse.sketchup.com/model/b87854d9-0fba-44d7-ad3a-8c057c48a17d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 241548,
+    n: 11020
+  },
+  {
+    id: 'blum-zrg-487rsic',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'ZRG.487RSIC',
+    name: 'Продольный релинг TANDEMBOX верхний, для высокого ящика, NL 550 мм ZRG.487RSIC',
+    def: false,
+    file: 'blum-zrg-487rsic.kmb',
+    bbox: [-25.25, -503.7, 156.5, -7.3, 48.5, 182],
+    tris: 1110,
+    parts: ['body'],
+    meta: {
+      size: [17.9, 25.5, 552.2],
+      kind: 'gallery-rail',
+      nl: 550,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEMBOX longside gallery rail (upper), for deep drawer, NL=550 mm, right+left',
+      tris: 1112,
+      src: 'https://3dwarehouse.sketchup.com/model/a2cd2a12-26a7-40cb-8233-ad2275a9a635 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 252568,
+    n: 11020
+  },
+  {
+    id: 'blum-zrm-0003',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'METAFILE',
+    art: 'ZRM.0003',
+    name: 'Заглушка релинга METAFILE для TANDEMBOX / METABOX ZRM.0003',
+    def: false,
+    file: 'blum-zrm-0003.kmb',
+    bbox: [-58.6, 21.5, 200, -44.4, 37, 245],
+    tris: 72,
+    parts: ['body'],
+    meta: {
+      size: [14.2, 45, 15.5],
+      kind: 'cap',
+      descEn: 'TANDEMBOX/METABOX METAFILE rail cover',
+      tris: 80,
+      src: 'https://3dwarehouse.sketchup.com/model/8fcd86cf-debb-4b8f-a45c-9f7926c394ad (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 499108,
+    n: 1092
+  },
+  {
+    id: 'blum-zrm-0005',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'METAFILE',
+    art: 'ZRM.0005',
+    name: 'Опора релинга METAFILE для TANDEMBOX / METABOX ZRM.0005',
+    def: false,
+    file: 'blum-zrm-0005.kmb',
+    bbox: [-57.45, 21, 201.1, -45.55, 37, 243.9],
+    tris: 204,
+    parts: ['body'],
+    meta: {
+      size: [11.9, 42.8, 16],
+      kind: 'rail-support',
+      descEn: 'TANDEMBOX/METABOX METAFILE rail support bracket',
+      tris: 204,
+      src: 'https://3dwarehouse.sketchup.com/model/3fe7a34c-ec2f-4fe4-88bb-9babde9bf011 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 500200,
+    n: 2252
   },
   {
     id: 'blum-zs4-400mu',
@@ -14519,8 +16923,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-81',
-    o: 359580,
+    pk: 'furniture-legrabox-82',
+    o: 0,
     n: 78620
   },
   {
@@ -14547,8 +16951,8 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-81',
-    o: 438200,
+    pk: 'furniture-legrabox-82',
+    o: 78620,
     n: 19752
   },
   {
@@ -14575,9 +16979,390 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-81',
-    o: 457952,
+    pk: 'furniture-legrabox-82',
+    o: 98372,
     n: 19752
+  },
+  {
+    id: 'blum-zsb-0090-01',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'METABOX',
+    art: 'ZSB.0090.01',
+    name: 'Опорный уголок фасада METABOX для стандартных ящиков ZSB.0090.01',
+    def: false,
+    file: 'blum-zsb-0090-01.kmb',
+    bbox: [-18.8, -18.95, 0, -6.55, -0.35, 30],
+    tris: 380,
+    parts: ['body'],
+    meta: {
+      size: [12.3, 30, 18.6],
+      kind: 'front-support',
+      descEn: 'METABOX drawer front support bracket, for standard drawers',
+      tris: 380,
+      src: 'https://3dwarehouse.sketchup.com/model/33ffad83-5803-4485-9b60-12f1bd6b0464 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 470412,
+    n: 3868
+  },
+  {
+    id: 'blum-zsf-1510-04',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'METABOX',
+    art: 'ZSF.1510.04',
+    name: 'Крепление фасада METABOX стандартное, на саморезы, правое, высота N ZSF.1510.04',
+    def: false,
+    file: 'blum-zsf-1510-04.kmb',
+    bbox: [-27.05, -23.3, 0.1, -0.85, 0.05, 59.65],
+    tris: 596,
+    parts: ['body'],
+    meta: {
+      size: [26.2, 59.6, 23.4],
+      kind: 'front-fixing',
+      heightLetter: 'N',
+      descEn: 'METABOX standard front fixing bracket, height N, screw-on, right',
+      tris: 596,
+      src: 'https://3dwarehouse.sketchup.com/model/6d2f1347-e929-4519-b033-3630c4ea13ab (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 474280,
+    n: 5844
+  },
+  {
+    id: 'blum-zsf-1510-05',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'METABOX',
+    art: 'ZSF.1510.05',
+    name: 'Крепление фасада METABOX стандартное, на саморезы, левое, высота N ZSF.1510.05',
+    def: false,
+    file: 'blum-zsf-1510-05.kmb',
+    bbox: [2, 14, -51.55, 18.5, 37, 8],
+    tris: 522,
+    parts: ['body'],
+    meta: {
+      size: [16.5, 59.6, 23],
+      kind: 'front-fixing',
+      heightLetter: 'N',
+      descEn: 'METABOX standard front fixing bracket, height N, screw-on, left',
+      tris: 522,
+      src: 'https://3dwarehouse.sketchup.com/model/2a618309-6e56-4072-a646-15e121e5ce4b (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 480124,
+    n: 5152
+  },
+  {
+    id: 'blum-zsf-1610-04',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'METABOX',
+    art: 'ZSF.1610.04',
+    name: 'Крепление фасада METABOX стандартное, под запрессовку, правое, высота N ZSF.1610.04',
+    def: false,
+    file: 'blum-zsf-1610-04.kmb',
+    bbox: [3.4, -36.65, -0.2, 20.5, -0.1, 59.35],
+    tris: 786,
+    parts: ['body'],
+    meta: {
+      size: [17.1, 59.6, 36.5],
+      kind: 'front-fixing',
+      heightLetter: 'N',
+      descEn: 'METABOX standard front fixing bracket, height N, press-in, right',
+      tris: 786,
+      src: 'https://3dwarehouse.sketchup.com/model/ce81502e-df04-4ec9-9f3f-5dfcf7fc4edc (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 485276,
+    n: 8176
+  },
+  {
+    id: 'blum-zsf-1610-05',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'METABOX',
+    art: 'ZSF.1610.05',
+    name: 'Крепление фасада METABOX стандартное, под запрессовку, левое, высота N ZSF.1610.05',
+    def: false,
+    file: 'blum-zsf-1610-05.kmb',
+    bbox: [2, 14, -51.55, 18.5, 48.5, 8],
+    tris: 574,
+    parts: ['body'],
+    meta: {
+      size: [16.5, 59.6, 34.5],
+      kind: 'front-fixing',
+      heightLetter: 'N',
+      descEn: 'METABOX standard front fixing bracket, height N, press-in, left',
+      tris: 574,
+      src: 'https://3dwarehouse.sketchup.com/model/a9be8c0c-a364-49a2-b7c4-0c69b3f5dd06 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 493452,
+    n: 5656
+  },
+  {
+    id: 'blum-zsf-340e-m1',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'ZSF.340E.M1',
+    name: 'Крепление фасада TANDEMBOX SPACE CORNER, EXPANDO, комплект, высота M ZSF.340E.M1',
+    def: false,
+    file: 'blum-zsf-340e-m1.kmb',
+    bbox: [-200.7, -275.55, 0.8, -0.55, 0.7, 100.9],
+    tris: 952,
+    parts: ['corner', 'cover', 'angle'],
+    meta: {
+      size: [200.1, 100.1, 276.2],
+      kind: 'front-fixing',
+      heightLetter: 'M',
+      descEn: 'TANDEMBOX front fixing bracket, height M, EXPANDO, set, SPACE CORNER',
+      tris: 960,
+      src: 'https://3dwarehouse.sketchup.com/model/df75f21a-0c41-4695-960e-bdbcb12c22b4 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 263588,
+    n: 10160
+  },
+  {
+    id: 'blum-zsf-345e-d1',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'ZSF.345E.D1',
+    name: 'Крепление фасада TANDEMBOX SPACE CORNER, EXPANDO, комплект, высота D ZSF.345E.D1',
+    def: false,
+    file: 'blum-zsf-345e-d1.kmb',
+    bbox: [-200.45, -324.75, 1.35, 0.2, 1.15, 227.45],
+    tris: 1453,
+    parts: ['corner', 'cover', 'angle'],
+    meta: {
+      size: [200.6, 226.1, 325.9],
+      kind: 'front-fixing',
+      heightLetter: 'D',
+      descEn: 'TANDEMBOX front fixing bracket, height D, EXPANDO, set, SPACE CORNER',
+      tris: 1454,
+      src: 'https://3dwarehouse.sketchup.com/model/20e56f28-8ef3-4aa6-820a-fec7c50343ce (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 273748,
+    n: 14744
+  },
+  {
+    id: 'blum-zsf-35a2',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'ZSF.35A2',
+    name: 'Крепление фасада TANDEMBOX, на саморезы, симметричное ZSF.35A2',
+    def: false,
+    file: 'blum-zsf-35a2.kmb',
+    bbox: [-16.25, -39.3, -0.45, -0.75, -0.55, 39.55],
+    tris: 730,
+    parts: ['body'],
+    meta: {
+      size: [15.5, 40, 38.8],
+      kind: 'front-fixing',
+      descEn: 'TANDEMBOX front fixing bracket, screw-on, non-handed',
+      tris: 740,
+      src: 'https://3dwarehouse.sketchup.com/model/72c96e75-c75c-4c26-8c25-0bf90c470f16 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      nonHanded: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 288492,
+    n: 7916
+  },
+  {
+    id: 'blum-zsf-39a2',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'ZSF.39A2',
+    name: 'Крепление фасада TANDEMBOX, INSERTA, симметричное ZSF.39A2',
+    def: false,
+    file: 'blum-zsf-39a2.kmb',
+    bbox: [-16.75, -50.1, 1.75, -1.45, -1, 43.75],
+    tris: 1550,
+    parts: ['body'],
+    meta: {
+      size: [15.3, 42, 49.1],
+      kind: 'front-fixing',
+      descEn: 'TANDEMBOX front fixing bracket, INSERTA, non-handed',
+      tris: 1564,
+      src: 'https://3dwarehouse.sketchup.com/model/c57169f1-372d-4980-bafc-9fe749840e16 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      nonHanded: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 296408,
+    n: 16196
+  },
+  {
+    id: 'blum-zsi-010q',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.010Q',
+    name: 'Поперечный разделитель ORGA-LINE одинарный для ящика TANDEMBOX / TANDEM, ширина 88 мм ZSI.010Q',
+    def: false,
+    file: 'blum-zsi-010q.kmb',
+    bbox: [-3.1, -9.75, 0, 91.6, -4.15, 64],
+    tris: 626,
+    parts: ['body'],
+    meta: {
+      size: [94.7, 64, 5.6],
+      kind: 'divider',
+      width: 88,
+      descEn: 'ORGA-LINE single cross divider for TANDEMBOX/TANDEM drawer, width=88 mm',
+      tris: 628,
+      src: 'https://3dwarehouse.sketchup.com/model/57c13d9d-24b5-4092-809a-efe8a8a27db4 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 117380,
+    n: 6636
+  },
+  {
+    id: 'blum-zsi-020q',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.020Q',
+    name: 'Поперечный разделитель ORGA-LINE двойной для ящика TANDEMBOX / TANDEM, ширина 176 мм ZSI.020Q',
+    def: false,
+    file: 'blum-zsi-020q.kmb',
+    bbox: [-15.1, -188.35, 1.55, -8.4, -4.95, 66.1],
+    tris: 722,
+    parts: ['body'],
+    meta: {
+      size: [6.7, 64.6, 183.4],
+      kind: 'divider',
+      width: 176,
+      descEn: 'ORGA-LINE double cross divider for TANDEMBOX/TANDEM drawer, width=176 mm',
+      tris: 724,
+      src: 'https://3dwarehouse.sketchup.com/model/4166559b-9955-4d21-8691-1c6634394228 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 124016,
+    n: 7536
+  },
+  {
+    id: 'blum-zst-500ba',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'ZST.500BA',
+    name: 'Боковой стабилизатор TANDEMBOX (крепится сверху), полное выдвижение, NL 500 мм, CW до 1200 мм ZST.500BA',
+    def: false,
+    file: 'blum-zst-500ba.kmb',
+    bbox: [-68.9, -465.5, 39.45, -0.5, 35, 101.5],
+    tris: 1291,
+    parts: ['body'],
+    meta: {
+      size: [68.4, 62.1, 500.5],
+      kind: 'stabilizer-set',
+      nl: 500,
+      cw: 1200,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'TANDEMBOX lateral stabilizer set (attached at top), NL=500 mm, CW=1200 mm, full ext., drawer/deep drawer',
+      tris: 1299,
+      src: 'https://3dwarehouse.sketchup.com/model/7e105b0c-3b8d-445f-a307-86e51aff60fa (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 312604,
+    n: 12672
+  },
+  {
+    id: 'blum-zsz-02m0',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSZ.02M0',
+    name: 'Держатель ножей ORGA-LINE, 4 больших и 5 малых, ширина 177,5 мм ZSZ.02M0',
+    def: false,
+    file: 'blum-zsz-02m0.kmb',
+    bbox: [-91.75, -272.95, 0, 91.75, 9, 55.65],
+    tris: 3217,
+    parts: ['body'],
+    meta: {
+      size: [183.5, 55.6, 282],
+      kind: 'knife-holder',
+      width: 177.5,
+      descEn: 'ORGA-LINE knife holder, for 4 large and 5 small knives, width=177.5 mm',
+      tris: 3266,
+      src: 'https://3dwarehouse.sketchup.com/model/a7846e28-309f-47bf-a8e2-472b785e4864 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 131552,
+    n: 30204
+  },
+  {
+    id: 'blum-zv4-1042m',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MERIVOBOX',
+    art: 'ZV4.1042M',
+    name: 'Передняя панель внутреннего ящика MERIVOBOX, без паза, под распил, CW до 1200 мм ZV4.1042M',
+    def: false,
+    file: 'blum-zv4-1042m.kmb',
+    bbox: [-521.1, -11.95, 0, 521.1, 11.95, 99],
+    tris: 364,
+    parts: ['body'],
+    meta: {
+      size: [1042.2, 99, 23.9],
+      kind: 'front-piece',
+      cw: 1200,
+      descEn: 'Front piece, CW=1200 mm, for cutting to size, for MERIVOBOX-45X',
+      tris: 364,
+      src: 'https://3dwarehouse.sketchup.com/model/2429678d-cf5a-419f-9549-f53bd3377dcd (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      originFile: [610.89, 74.61, 26.5],
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 466628,
+    n: 3784
   },
   {
     id: 'blum-zv7-1043c01',
@@ -14604,9 +17389,53 @@ export const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-81',
-    o: 477704,
+    pk: 'furniture-legrabox-82',
+    o: 118124,
     n: 2668
+  },
+  {
+    id: 'breezart-500-lux-rp-sb',
+    section: 'hvac',
+    type: 'ahu',
+    brand: 'Breezart',
+    series: 'Lux RP SB',
+    art: '500 Lux RP SB',
+    name: 'Breezart 500 Lux RP SB, приточно-вытяжная установка с рекуператором',
+    def: false,
+    file: 'breezart-500-lux-rp-sb.kmb',
+    bbox: [-699, -395.5, -32, 674, 395.5, 372.3],
+    tris: 7536,
+    parts: ['body'],
+    meta: {
+      L: 1230,
+      W: 787,
+      H: 370,
+      d: 160,
+      do: 158,
+      sp: {
+        eha: [-674, -189.5, 220, -1],
+        oda: [-674, 189.5, 220, -1],
+        eta: [674, -189.5, 220, 1],
+        sup: [674, 189.5, 220, 1]
+      },
+      hang: [
+        [-633.5, -372, 368],
+        [-633.5, 372, 368],
+        [633.5, -372, 368],
+        [633.5, 372, 368]
+      ],
+      bolt: 'М10',
+      box: [],
+      pwr: [626, 26, 60, 1, 0, 0],
+      ctl: [626, 56, 60, 1, 0, 0],
+      drain: [-699, -35, 40, -1, 0, 0, 16],
+      side: 'снизу, свободно не менее ширины установки',
+      exec: 'L'
+    },
+    ports: [],
+    pk: 'hvac-ac',
+    o: 157972,
+    n: 72304
   },
   {
     id: 'carezza-free',
@@ -14666,7 +17495,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 276628,
+    o: 321608,
     n: 1200
   },
   {
@@ -14701,7 +17530,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'furniture-hinge-8',
-    o: 338808,
+    o: 423620,
     n: 2036
   },
   {
@@ -14878,8 +17707,8 @@ export const LIBMODELS = [
         n: 'ось винта в плоскости пласти; винт идёт в −Z'
       }
     ],
-    pk: 'furniture-runner',
-    o: 467684,
+    pk: 'furniture-runner-4',
+    o: 262376,
     n: 39916
   },
   {
@@ -14917,8 +17746,8 @@ export const LIBMODELS = [
         n: 'центр колпачка на пласти'
       }
     ],
-    pk: 'furniture-runner',
-    o: 507600,
+    pk: 'furniture-runner-4',
+    o: 302292,
     n: 2792
   },
   {
@@ -16195,6 +19024,178 @@ export const LIBMODELS = [
     pk: 'building-hanger',
     o: 90492,
     n: 16572
+  },
+  {
+    id: 'gree-fhbqgl-d1_5',
+    section: 'hvac',
+    type: 'ahu',
+    brand: 'Gree',
+    series: 'FHBQGL-D',
+    art: 'FHBQGL-D1.5DA-T',
+    name: 'Gree FHBQGL-D1.5DA-T, приточно-вытяжная установка с рекуператором',
+    def: false,
+    file: 'gree-fhbqgl-d1_5.kmb',
+    bbox: [-663, -391, -4, 663, 406, 220],
+    tris: 7772,
+    parts: ['body'],
+    meta: {
+      L: 1160,
+      W: 700,
+      H: 220,
+      d: 150,
+      do: 150,
+      sp: {
+        eha: [-663, -224, 110, -1],
+        oda: [-663, 94, 110, -1],
+        eta: [663, -221, 110, 1],
+        sup: [663, 90, 110, 1]
+      },
+      hang: [
+        [-500, -370, 220],
+        [-500, 370, 220],
+        [500, -370, 220],
+        [500, 370, 220]
+      ],
+      bolt: 'М10',
+      box: [],
+      pwr: [217, 360, 37, 0, 1, 0],
+      ctl: [255, 360, 37, 0, 1, 0],
+      hatch: [-280, -170, 320, 430],
+      side: 'снизу, люк в потолке 600×600'
+    },
+    ports: [],
+    pk: 'hvac-ac',
+    o: 230276,
+    n: 74120
+  },
+  {
+    id: 'gree-fhbqgl-d2_5',
+    section: 'hvac',
+    type: 'ahu',
+    brand: 'Gree',
+    series: 'FHBQGL-D',
+    art: 'FHBQGL-D2.5DA-T',
+    name: 'Gree FHBQGL-D2.5DA-T, приточно-вытяжная установка с рекуператором',
+    def: false,
+    file: 'gree-fhbqgl-d2_5.kmb',
+    bbox: [-663, -391, -4, 663, 406, 220],
+    tris: 7772,
+    parts: ['body'],
+    meta: {
+      L: 1160,
+      W: 700,
+      H: 220,
+      d: 150,
+      do: 150,
+      sp: {
+        eha: [-663, -224, 110, -1],
+        oda: [-663, 94, 110, -1],
+        eta: [663, -221, 110, 1],
+        sup: [663, 90, 110, 1]
+      },
+      hang: [
+        [-500, -370, 220],
+        [-500, 370, 220],
+        [500, -370, 220],
+        [500, 370, 220]
+      ],
+      bolt: 'М10',
+      box: [],
+      pwr: [217, 360, 37, 0, 1, 0],
+      ctl: [255, 360, 37, 0, 1, 0],
+      hatch: [-280, -170, 320, 430],
+      side: 'снизу, люк в потолке 600×600'
+    },
+    ports: [],
+    pk: 'hvac-ac',
+    o: 304396,
+    n: 74120
+  },
+  {
+    id: 'gree-fhbqgl-d3_5',
+    section: 'hvac',
+    type: 'ahu',
+    brand: 'Gree',
+    series: 'FHBQGL-D',
+    art: 'FHBQGL-D3.5DA-T',
+    name: 'Gree FHBQGL-D3.5DA-T, приточно-вытяжная установка с рекуператором',
+    def: false,
+    file: 'gree-fhbqgl-d3_5.kmb',
+    bbox: [-683, -433.5, -4, 683, 448.5, 240],
+    tris: 7652,
+    parts: ['body'],
+    meta: {
+      L: 1200,
+      W: 785,
+      H: 240,
+      d: 150,
+      do: 150,
+      sp: {
+        eha: [-683, -242.5, 120, -1],
+        oda: [-683, 181.5, 120, -1],
+        eta: [683, -239.5, 120, 1],
+        sup: [683, 137.5, 120, 1]
+      },
+      hang: [
+        [-448.5, -412.5, 240],
+        [-448.5, 412.5, 240],
+        [448.5, -412.5, 240],
+        [448.5, 412.5, 240]
+      ],
+      bolt: 'М10',
+      box: [],
+      pwr: [228, 402.5, 37, 0, 1, 0],
+      ctl: [264, 402.5, 37, 0, 1, 0],
+      hatch: [-315, -127.5, 285, 472.5],
+      side: 'снизу, люк в потолке 600×600'
+    },
+    ports: [],
+    pk: 'hvac-ac',
+    o: 378516,
+    n: 72880
+  },
+  {
+    id: 'gree-fhbqgl-d5',
+    section: 'hvac',
+    type: 'ahu',
+    brand: 'Gree',
+    series: 'FHBQGL-D',
+    art: 'FHBQGL-D5DA-T',
+    name: 'Gree FHBQGL-D5DA-T, приточно-вытяжная установка с рекуператором',
+    def: false,
+    file: 'gree-fhbqgl-d5.kmb',
+    bbox: [-792, -433.5, -4, 792, 448.5, 240],
+    tris: 7748,
+    parts: ['body'],
+    meta: {
+      L: 1385,
+      W: 785,
+      H: 240,
+      d: 185,
+      do: 185,
+      sp: {
+        eha: [-792, -242.5, 120, -1],
+        oda: [-792, 140.5, 120, -1],
+        eta: [792, -239.5, 120, 1],
+        sup: [792, 126.5, 120, 1]
+      },
+      hang: [
+        [-601.5, -412.5, 240],
+        [-601.5, 412.5, 240],
+        [601.5, -412.5, 240],
+        [601.5, 412.5, 240]
+      ],
+      bolt: 'М10',
+      box: [],
+      pwr: [179.5, 402.5, 37, 0, 1, 0],
+      ctl: [215.5, 402.5, 37, 0, 1, 0],
+      hatch: [-357.5, -127.5, 242.5, 472.5],
+      side: 'снизу, люк в потолке 600×600'
+    },
+    ports: [],
+    pk: 'hvac-ahu',
+    o: 0,
+    n: 73860
   },
   {
     id: 'grohe-bauedge-28343-28628',
@@ -18279,8 +21280,8 @@ export const LIBMODELS = [
       note: 'Номинал 100 мм — по названию файла; в модели от низа пяты до верха площадки 97,9 мм. Ход по геометрии: шток — цилиндр Ø24, от 21 до 63 мм файла (42 мм, резьба в модели не нарисована — считается резьбой весь шток); втулка (29,5–79,5 мм файла, Ø30, отверстие Ø26,6) в модели приподнята над пятой на 8,5 мм. Вниз: втулка садится на пяту (низ 21 мм) — min = 97,9 − 8,5 = 89,4. Вверх: втулка выкручивается, пока её низ не дойдёт до верха штока (63 мм) — подъём 42 мм от нижнего положения, max = 89,4 + 42 = 131,4 (= seat + 33,5, где 33,5 — резьба штока внутри втулки в модели). Это геометрический предел до последнего витка; допустимое зацепление и каталожный ход не известны — допущение. use [89, 131,4] — высоты зазора, при которых ставится эта модель (порог 89 мм — слово владельца 2026-12-07; ниже — низкая ножка, модели пока нет). Выше max шток не растягивается: ножка стоит на max. Артикул и производитель не названы.'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 0,
+    pk: 'furniture-kitchob',
+    o: 175372,
     n: 114624
   },
   {
@@ -18487,6 +21488,96 @@ export const LIBMODELS = [
     pk: 'electrical-din-5',
     o: 111708,
     n: 254620
+  },
+  {
+    id: 'komfovent-r400f',
+    section: 'hvac',
+    type: 'ahu',
+    brand: 'Komfovent',
+    series: 'Domekt R F',
+    art: 'Domekt R 400 F',
+    name: 'Komfovent Domekt R 400 F, приточно-вытяжная установка с роторным рекуператором',
+    def: false,
+    file: 'komfovent-r400f.kmb',
+    bbox: [-607.5, -390, -20, 607.5, 410, 310],
+    tris: 9500,
+    parts: ['etbCap', 'body'],
+    meta: {
+      L: 1170,
+      W: 700,
+      H: 310,
+      d: 200,
+      do: 200,
+      sp: {
+        eha: [-607.5, -110, 165, -1],
+        sup: [607.5, -110, 165, 1],
+        oda: [-607.5, 175, 165, -1],
+        eta: [607.5, 175, 165, 1]
+      },
+      etb: [-193, -367, 110, 125],
+      hang: [
+        [-550, -374, 282],
+        [-550, 374, 282],
+        [551, -374, 282],
+        [551, 374, 282]
+      ],
+      bolt: 'М8',
+      box: [],
+      pwr: [283, 410, 258, 0, 1, 0],
+      ctl: [155, 354, 70, 0, 1, 0],
+      side: 'снизу, свободно 300 мм',
+      serv: 300,
+      exec: 'R'
+    },
+    ports: [],
+    pk: 'hvac-ahu',
+    o: 73860,
+    n: 89588
+  },
+  {
+    id: 'komfovent-r700f',
+    section: 'hvac',
+    type: 'ahu',
+    brand: 'Komfovent',
+    series: 'Domekt R F',
+    art: 'Domekt R 700 F',
+    name: 'Komfovent Domekt R 700 F, приточно-вытяжная установка с роторным рекуператором',
+    def: false,
+    file: 'komfovent-r700f.kmb',
+    bbox: [-642.5, -457, -20, 642.5, 485, 424],
+    tris: 11744,
+    parts: ['etbCap', 'body'],
+    meta: {
+      L: 1240,
+      W: 850,
+      H: 420,
+      d: 250,
+      do: 250,
+      sp: {
+        eha: [-642.5, -245, 221, -1],
+        sup: [642.5, -245, 221, 1],
+        oda: [-642.5, 190, 221, -1],
+        eta: [642.5, 190, 221, 1]
+      },
+      etb: [-210, -442, 131, 125],
+      hang: [
+        [-501, -443, 419],
+        [523, -443, 419],
+        [-525, 443, 419],
+        [500, 443, 419]
+      ],
+      bolt: 'М8',
+      box: [],
+      pwr: [364, 485, 332, 0, 1, 0],
+      ctl: [172, 429, 102, 0, 1, 0],
+      side: 'снизу, свободно 500 мм',
+      serv: 500,
+      exec: 'R'
+    },
+    ports: [],
+    pk: 'hvac-ahu',
+    o: 163448,
+    n: 109304
   },
   {
     id: 'kyk-fork',
@@ -31138,6 +34229,288 @@ export const LIBMODELS = [
     pk: 'plumbing-mftnk',
     o: 410520,
     n: 25652
+  },
+  {
+    id: 'midea-hrv-d1000',
+    section: 'hvac',
+    type: 'ahu',
+    brand: 'Midea',
+    series: 'HRV-D (C)',
+    art: 'HRV-D1000(C)',
+    name: 'Midea HRV-D1000(C), приточно-вытяжная установка с рекуператором',
+    def: false,
+    file: 'midea-hrv-d1000.kmb',
+    bbox: [-655.5, -824, 0, 655.5, 736, 390],
+    tris: 7936,
+    parts: ['body'],
+    meta: {
+      L: 1138,
+      W: 1375,
+      H: 390,
+      d: 250,
+      do: 244,
+      sp: {
+        eha: [-655.5, 457.5, 195, -1],
+        oda: [-655.5, -306.5, 195, -1],
+        eta: [655.5, 303.5, 195, 1],
+        sup: [655.5, -460.5, 195, 1]
+      },
+      hang: [
+        [-535.5, -715.5, 216],
+        [-535.5, 715.5, 216],
+        [535.5, -715.5, 216],
+        [535.5, 715.5, 216]
+      ],
+      bolt: 'М10',
+      box: [
+        [-203.5, -702.5, 209.5, -687.5],
+        [259.5, -822.5, 487.5, -687.5]
+      ],
+      pwr: [251.5, -782.5, 144, -1, 0, 0],
+      ctl: [251.5, -782.5, 102, -1, 0, 0],
+      hatch: [-225, -1537.5, 225, -1087.5],
+      zone: [-569, -1687.5, 569, -687.5],
+      side: 'сбоку, со стороны электроотсека'
+    },
+    ports: [],
+    pk: 'hvac-ahu',
+    o: 272752,
+    n: 76040
+  },
+  {
+    id: 'midea-hrv-d200',
+    section: 'hvac',
+    type: 'ahu',
+    brand: 'Midea',
+    series: 'HRV-D (C)',
+    art: 'HRV-D200(C)',
+    name: 'Midea HRV-D200(C), приточно-вытяжная установка с рекуператором',
+    def: false,
+    file: 'midea-hrv-d200.kmb',
+    bbox: [-597.5, -465, 0, 597.5, 322, 272],
+    tris: 9780,
+    parts: ['body'],
+    meta: {
+      L: 1007,
+      W: 641,
+      H: 272,
+      d: 150,
+      do: 144,
+      sp: {
+        eha: [-597.5, 178.5, 136, -1],
+        oda: [-597.5, -177.5, 136, -1],
+        eta: [597.5, 178.5, 136, 1],
+        sup: [597.5, -177.5, 136, 1]
+      },
+      hang: [
+        [-527, -294, 246],
+        [-527, 294, 246],
+        [527, -294, 246],
+        [527, 294, 246]
+      ],
+      bolt: 'М10',
+      box: [
+        [-260.5, -339.5, 259.5, -320.5],
+        [270.5, -463.5, 498.5, -320.5]
+      ],
+      pwr: [262.5, -423.5, 85, -1, 0, 0],
+      ctl: [262.5, -423.5, 45, -1, 0, 0],
+      hatch: [-225, -1170.5, 225, -720.5],
+      zone: [-503.5, -1320.5, 503.5, -320.5],
+      side: 'сбоку, со стороны электроотсека'
+    },
+    ports: [],
+    pk: 'hvac-ahu',
+    o: 348792,
+    n: 92500
+  },
+  {
+    id: 'midea-hrv-d300',
+    section: 'hvac',
+    type: 'ahu',
+    brand: 'Midea',
+    series: 'HRV-D (C)',
+    art: 'HRV-D300(C)',
+    name: 'Midea HRV-D300(C), приточно-вытяжная установка с рекуператором',
+    def: false,
+    file: 'midea-hrv-d300.kmb',
+    bbox: [-597.5, -521.5, 0, 597.5, 379.5, 272],
+    tris: 9780,
+    parts: ['body'],
+    meta: {
+      L: 1007,
+      W: 756,
+      H: 272,
+      d: 150,
+      do: 144,
+      sp: {
+        eha: [-597.5, 215, 136, -1],
+        oda: [-597.5, -216, 136, -1],
+        eta: [597.5, 215, 136, 1],
+        sup: [597.5, -216, 136, 1]
+      },
+      hang: [
+        [-527.5, -350.5, 244],
+        [-527.5, 350.5, 244],
+        [527.5, -350.5, 244],
+        [527.5, 350.5, 244]
+      ],
+      bolt: 'М10',
+      box: [
+        [-258.5, -397, 259.5, -378],
+        [271.5, -520, 499.5, -378]
+      ],
+      pwr: [263.5, -480, 85, -1, 0, 0],
+      ctl: [263.5, -480, 45, -1, 0, 0],
+      hatch: [-225, -1228, 225, -778],
+      zone: [-503.5, -1378, 503.5, -378],
+      side: 'сбоку, со стороны электроотсека'
+    },
+    ports: [],
+    pk: 'hvac-ahu-2',
+    o: 0,
+    n: 92508
+  },
+  {
+    id: 'midea-hrv-d400',
+    section: 'hvac',
+    type: 'ahu',
+    brand: 'Midea',
+    series: 'HRV-D (C)',
+    art: 'HRV-D400(C)',
+    name: 'Midea HRV-D400(C), приточно-вытяжная установка с рекуператором',
+    def: false,
+    file: 'midea-hrv-d400.kmb',
+    bbox: [-638, -667.5, 0, 638, 524.5, 272],
+    tris: 9492,
+    parts: ['body'],
+    meta: {
+      L: 1081,
+      W: 1046,
+      H: 272,
+      d: 200,
+      do: 198,
+      sp: {
+        eha: [-638, 320, 136, -1],
+        oda: [-638, -275, 136, -1],
+        eta: [638, 275, 136, 1],
+        sup: [638, -320, 136, 1]
+      },
+      hang: [
+        [-564.5, -495.5, 244],
+        [-564.5, 495.5, 244],
+        [564.5, -495.5, 244],
+        [564.5, 495.5, 244]
+      ],
+      bolt: 'М10',
+      box: [
+        [-258.5, -542, 259.5, -523],
+        [289.5, -666, 517.5, -523]
+      ],
+      pwr: [281.5, -626, 85, -1, 0, 0],
+      ctl: [281.5, -626, 45, -1, 0, 0],
+      hatch: [-225, -1373, 225, -923],
+      zone: [-540.5, -1523, 540.5, -523],
+      side: 'сбоку, со стороны электроотсека'
+    },
+    ports: [],
+    pk: 'hvac-ahu-2',
+    o: 92508,
+    n: 90032
+  },
+  {
+    id: 'midea-hrv-d500',
+    section: 'hvac',
+    type: 'ahu',
+    brand: 'Midea',
+    series: 'HRV-D (C)',
+    art: 'HRV-D500(C)',
+    name: 'Midea HRV-D500(C), приточно-вытяжная установка с рекуператором',
+    def: false,
+    file: 'midea-hrv-d500.kmb',
+    bbox: [-655.5, -617, 0, 655.5, 523, 390],
+    tris: 7840,
+    parts: ['body'],
+    meta: {
+      L: 1138,
+      W: 949,
+      H: 390,
+      d: 250,
+      do: 244,
+      sp: {
+        eha: [-655.5, 247.5, 195, -1],
+        oda: [-655.5, -217.5, 195, -1],
+        eta: [655.5, 217.5, 195, 1],
+        sup: [655.5, -247.5, 195, 1]
+      },
+      hang: [
+        [-535.5, -502.5, 216],
+        [-535.5, 502.5, 216],
+        [535.5, -502.5, 216],
+        [535.5, 502.5, 216]
+      ],
+      bolt: 'М10',
+      box: [
+        [-203.5, -489.5, 209.5, -474.5],
+        [245, -615.5, 473, -474.5]
+      ],
+      pwr: [237, -575.5, 144, -1, 0, 0],
+      ctl: [237, -575.5, 102, -1, 0, 0],
+      hatch: [-225, -1324.5, 225, -874.5],
+      zone: [-569, -1474.5, 569, -474.5],
+      side: 'сбоку, со стороны электроотсека'
+    },
+    ports: [],
+    pk: 'hvac-ahu-2',
+    o: 182540,
+    n: 75056
+  },
+  {
+    id: 'midea-hrv-d800',
+    section: 'hvac',
+    type: 'ahu',
+    brand: 'Midea',
+    series: 'HRV-D (C)',
+    art: 'HRV-D800(C)',
+    name: 'Midea HRV-D800(C), приточно-вытяжная установка с рекуператором',
+    def: false,
+    file: 'midea-hrv-d800.kmb',
+    bbox: [-655.5, -707, 0, 655.5, 613, 390],
+    tris: 7840,
+    parts: ['body'],
+    meta: {
+      L: 1138,
+      W: 1129,
+      H: 390,
+      d: 250,
+      do: 244,
+      sp: {
+        eha: [-655.5, 335.5, 195, -1],
+        oda: [-655.5, -280.5, 195, -1],
+        eta: [655.5, 279.5, 195, 1],
+        sup: [655.5, -336.5, 195, 1]
+      },
+      hang: [
+        [-535.5, -592.5, 216],
+        [-535.5, 592.5, 216],
+        [535.5, -592.5, 216],
+        [535.5, 592.5, 216]
+      ],
+      bolt: 'М10',
+      box: [
+        [-203.5, -579.5, 209.5, -564.5],
+        [253, -705.5, 481, -564.5]
+      ],
+      pwr: [245, -665.5, 144, -1, 0, 0],
+      ctl: [245, -665.5, 102, -1, 0, 0],
+      hatch: [-225, -1414.5, 225, -964.5],
+      zone: [-569, -1564.5, 569, -564.5],
+      side: 'сбоку, со стороны электроотсека'
+    },
+    ports: [],
+    pk: 'hvac-ahu-2',
+    o: 257596,
+    n: 75056
   },
   {
     id: 'midea-wall-controller',
@@ -53138,7 +56511,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 332676,
+    o: 406300,
     n: 2024
   },
   {
@@ -53169,8 +56542,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'furniture-hinge-8',
-    o: 340844,
+    pk: 'furniture-kitchob',
+    o: 0,
     n: 175372
   },
   {
@@ -53326,8 +56699,8 @@ export const LIBPACKS = {
     h: '8cab5eab72751907'
   },
   'electrical-lug': {
-    n: 334700,
-    h: 'eb11f7c0b97f3280'
+    n: 408324,
+    h: 'ac580c633568b803'
   },
   'furniture-cap': {
     n: 134420,
@@ -53338,40 +56711,40 @@ export const LIBPACKS = {
     h: 'e94d7fda34666407'
   },
   'furniture-hinge': {
-    n: 511432,
-    h: '889e57f246f27aae'
+    n: 503028,
+    h: 'd76285468d3d1489'
   },
   'furniture-hinge-2': {
-    n: 488760,
-    h: 'b9bd5ab2de96137f'
+    n: 491360,
+    h: '0c0503e41710d211'
   },
   'furniture-hinge-3': {
-    n: 514020,
-    h: 'a21284eb9b946666'
+    n: 507192,
+    h: '70b2287e4c31f7ce'
   },
   'furniture-hinge-4': {
-    n: 513852,
-    h: 'f3318b79a30e0ab5'
+    n: 496144,
+    h: '1daabcc0a32575ca'
   },
   'furniture-hinge-5': {
-    n: 514576,
-    h: '98549dd5c01957b9'
+    n: 512672,
+    h: '02201b76cd3a94fa'
   },
   'furniture-hinge-6': {
-    n: 484072,
-    h: '8473dd4e4a4e73ac'
+    n: 496836,
+    h: 'f6208360817b3602'
   },
   'furniture-hinge-7': {
-    n: 459572,
-    h: '7a4e0070f9daa690'
+    n: 456704,
+    h: '23f64879cf01c804'
   },
   'furniture-hinge-8': {
-    n: 516216,
-    h: '409a356ca3a1ce9d'
+    n: 425656,
+    h: 'be19a68077a36a11'
   },
-  'furniture-leg': {
-    n: 280672,
-    h: 'af8d4a1f63a596f6'
+  'furniture-kitchob': {
+    n: 468784,
+    h: 'f2266a622b06e9eb'
   },
   'furniture-legrabox': {
     n: 347788,
@@ -53694,60 +57067,88 @@ export const LIBPACKS = {
     h: '603a18cf3a2eedee'
   },
   'furniture-legrabox-81': {
-    n: 517348,
-    h: '67a259e8dcee4e58'
+    n: 471028,
+    h: 'e24f72528567d4c9'
+  },
+  'furniture-legrabox-82': {
+    n: 514468,
+    h: 'fafaf70753589c3c'
+  },
+  'furniture-legrabox-83': {
+    n: 521420,
+    h: '24d0f0efd8a93c58'
+  },
+  'furniture-legrabox-84': {
+    n: 477272,
+    h: '05aa1656179dd9c9'
+  },
+  'furniture-legrabox-85': {
+    n: 388680,
+    h: 'f9926fc1ac4b2a79'
   },
   'furniture-lift': {
-    n: 20820,
-    h: 'd97b28f542bf9795'
-  },
-  'furniture-lift-2': {
     n: 522556,
     h: '13359a9756846fdb'
   },
-  'furniture-lift-3': {
+  'furniture-lift-2': {
     n: 521292,
     h: 'c7072b46566ebd8f'
   },
-  'furniture-lift-4': {
+  'furniture-lift-3': {
     n: 521400,
     h: 'b5f6e8d570c45a26'
   },
-  'furniture-lift-5': {
+  'furniture-lift-4': {
     n: 463632,
     h: '09aab3402794cc9e'
   },
-  'furniture-lift-6': {
+  'furniture-lift-5': {
     n: 513748,
     h: '6bfbe0df3831b33d'
   },
-  'furniture-lift-7': {
+  'furniture-lift-6': {
     n: 430796,
     h: '83e45aa9feff8c56'
   },
-  'furniture-lift-8': {
+  'furniture-lift-7': {
     n: 509744,
     h: 'e14ba1956a749882'
   },
-  'furniture-lift-9': {
+  'furniture-lift-8': {
     n: 503660,
     h: '2115a08d3c2f3532'
   },
   'furniture-liftfix': {
-    n: 516432,
-    h: 'ab4081dc714079f3'
+    n: 516744,
+    h: '977c5533dade9da0'
   },
   'furniture-plate': {
-    n: 337340,
-    h: '85d68428ef74ba93'
+    n: 443632,
+    h: '627c066b20de5184'
   },
   'furniture-runner': {
-    n: 510392,
-    h: '71418892e16f9dc5'
+    n: 485576,
+    h: '0d8453c6ff78df97'
+  },
+  'furniture-runner-2': {
+    n: 477232,
+    h: '22c6f965e1636d89'
+  },
+  'furniture-runner-3': {
+    n: 437716,
+    h: '73476a8164feac16'
+  },
+  'furniture-runner-4': {
+    n: 305084,
+    h: 'bd25f0dc96ca02dc'
   },
   'furniture-servo': {
-    n: 504096,
-    h: '5b2b4adb347ade2f'
+    n: 323276,
+    h: 'da04c25ab9b31db4'
+  },
+  'furniture-tipon': {
+    n: 343108,
+    h: 'a356100051010093'
   },
   'furniture-tvfix': {
     n: 377668,
@@ -53766,8 +57167,16 @@ export const LIBPACKS = {
     h: '419813300b3f04bd'
   },
   'hvac-ac': {
-    n: 157972,
-    h: '0fb847ec92aae7d2'
+    n: 451396,
+    h: '04d3eaef8a6e0c36'
+  },
+  'hvac-ahu': {
+    n: 441292,
+    h: '233d9d56691b0811'
+  },
+  'hvac-ahu-2': {
+    n: 332652,
+    h: 'e3449cbf69023e32'
   },
   'network-router': {
     n: 273408,

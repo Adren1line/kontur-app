@@ -1,0 +1,43 @@
+{
+  "id": "blum-zc7m0200",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "AMBIA-LINE",
+  "art": "ZC7M0200",
+  "name": "Держатель ножей AMBIA-LINE, 4 больших и 5 малых, ширина 186 мм ZC7M0200",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_2": {
+      "tag": "Blum ZC7M0200 Держатель ножей AMBIA-LINE, 4 больших и 5 малых, ширина 186 мм",
+      "col": "#cccccc"
+    },
+    "_auto_1": {
+      "tag": "Blum ZC7M0200 Держатель ножей AMBIA-LINE, 4 больших и 5 малых, ширина 186 мм",
+      "col": "#bfbfbf"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      187,
+      43,
+      408.5
+    ],
+    "kind": "knife-holder",
+    "width": 186,
+    "descEn": "AMBIA-LINE knife holder, for 4 large and 5 small knives, width=186 mm",
+    "tris": 844,
+    "src": "https://3dwarehouse.sketchup.com/model/831fc376-eb4a-4ae8-82c0-476f004bbe7a (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AMBIA-LINE knife holder, for 4 large and 5 small knives, width=186 mm"
+}

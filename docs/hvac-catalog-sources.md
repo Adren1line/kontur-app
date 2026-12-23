@@ -38,7 +38,13 @@ R 700 F: flat, nominal 535, max 764 @100Pa, 850(W)x1240(L)x420(H), w93, spigots 
 R 700 V: vertical, 517/738, 637x1070x950(H), w110, D250. R 450 V: 347/496, 585x680x655, w60, D160.
 "OTD-R-700-F": NOT found anywhere; closest real product is Domekt R 700 F. Treat as alias (approx).
 Breezart (https://breezart.ru/tech/breezart_vent_for_home.pdf): 900 Lux RE 950x887x460, D200, ceiling/wall, flow 160-700 (chart); 500 Lux RP 1195x787x369 D160, 75% counterflow, heater 2+2 kW. Pressure/noise: charts only.
-Shuft CAU, Midea ERV: no usable data accessible (sources blocked/not found).
+Shuft CAU: no usable data accessible (sources blocked/not found).
+
+### 3a. Drawings of the machines (2026-12-24, models/src/hvac/ahu/build_ahu.py)
+- Midea HRV-D200…1000 (C): DWG 1:1 https://www.midea.es/wp-content/uploads/2024/07/Dimensiones-HRV-D-C.dwg_.zip; manual https://mbt.midea.com/content/dam/midea-aem/mbt/MD23IU-060A-EN.pdf (p. 14-16 views, 21 service, 23 currents); card https://www.midea.es/wp-content/uploads/2023/04/25FPM_ES_HRV.pdf (D500-D1000: flow 500/800/1000, max 650/1100/1400, 65/100/110 Pa, 62/77/85 kg). D200-D400: weight, pressure, max flow not given.
+- Gree FHBQGL-D1.5/2.5/3.5/5 DA-T: https://download.gree-magyarorszag.hu/gree-nyomtatvanyok/szereloknek/szelloztetogep/fhbqgl_service%20manual.pdf (tables 3, 11, 12; fig. 1, 7-9).
+- Breezart 500 Lux RP SB: https://breezart.ru/selahu/sheetsbd/500_Lux_RP-BC-SB.pdf (p. 1-2). Body 1230 is measured (holes 1267 + the end lugs); 1195 of the booklet does not fit this drawing.
+- Komfovent: https://www.komfovent.com/en/references/DOMEKT_R_400_F_C6M_EN.pdf, https://www.komfovent.com/en/references/DOMEKT_R_700_F_C6M_EN.pdf.
 
 ## 4. Silencers - Systemair LDC (https://cdn.shopify.com/s/files/1/0355/3932/0965/files/Systemair_LDC_125-900_Silencer.pdf ; ...LDC_200-600_Silencer.pdf)
 LDC 125-900: di125 do224 Lnom900 l965 w5.6kg

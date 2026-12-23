@@ -1,0 +1,118 @@
+{
+  "id": "blum-zi4-0ms1",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "MERIVOBOX",
+  "art": "ZI4.0MS1",
+  "name": "Держатели передней панели внутреннего ящика MERIVOBOX, комплект, высота M ZI4.0MS1",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "3_dunkelgrau": {
+      "tag": "Blum ZI4.0MS1 Держатели передней панели внутреннего ящика MERIVOBOX, комплект, высота M",
+      "col": "#808080"
+    },
+    "grau_220": {
+      "tag": "Blum ZI4.0MS1 Держатели передней панели внутреннего ящика MERIVOBOX, комплект, высота M",
+      "col": "#d2d2d2"
+    },
+    "color": {
+      "tag": "Blum ZI4.0MS1 Держатели передней панели внутреннего ящика MERIVOBOX, комплект, высота M",
+      "col": "#7a7d80"
+    }
+  },
+  "parts": [
+    {
+      "id": "holder1",
+      "tag": "Blum ZI4.0MS1 Держатель передней панели (правый / левый — уточнить)",
+      "select": {
+        "box": [
+          -3.2,
+          63.1,
+          -2.2,
+          100.5,
+          -37.9,
+          -3.9
+        ]
+      }
+    },
+    {
+      "id": "clip1",
+      "tag": "Blum ZI4.0MS1 Деталь 36 × 9 × 12 мм (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          66.8,
+          103.9,
+          85,
+          94.7,
+          -29.4,
+          -16.2
+        ]
+      }
+    },
+    {
+      "id": "clip2",
+      "tag": "Blum ZI4.0MS1 Деталь 36 × 9 × 12 мм (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          118.7,
+          155.8,
+          81.8,
+          91.5,
+          -36,
+          -22.8
+        ]
+      }
+    },
+    {
+      "id": "latch",
+      "tag": "Blum ZI4.0MS1 Фиксатор",
+      "select": {
+        "box": [
+          133.4,
+          154.4,
+          7,
+          15.2,
+          -3.9,
+          12.1
+        ]
+      }
+    },
+    {
+      "id": "holder2",
+      "tag": "Blum ZI4.0MS1 Держатель передней панели (правый / левый — уточнить)",
+      "select": {
+        "box": [
+          180.8,
+          246.6,
+          -4,
+          98.6,
+          -45,
+          -10.9
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      248.7,
+      103.5,
+      56.1
+    ],
+    "kind": "inner-front-bracket",
+    "heightLetter": "M",
+    "descEn": "MERIVOBOX-45X front fixing bracket, height M, for interior drawer, right+left",
+    "tris": 2724,
+    "src": "https://3dwarehouse.sketchup.com/model/e758e5a1-d6c1-47d7-a038-411328b1cfe0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MERIVOBOX-45X front fixing bracket, height M, for interior drawer, right+left"
+}

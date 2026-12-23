@@ -1,0 +1,38 @@
+{
+  "id": "blum-z96-10e1",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEMBOX / LEGRABOX",
+  "art": "Z96.10E1",
+  "name": "Стабилизатор фасада / дна TANDEMBOX / LEGRABOX, EXPANDO Z96.10E1",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum Z96.10E1 Стабилизатор фасада / дна TANDEMBOX / LEGRABOX, EXPANDO",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      49.2,
+      9.9,
+      63.8
+    ],
+    "kind": "front-stabilizer",
+    "descEn": "TANDEMBOX/LEGRABOX front/bottom stabilizer, EXPANDO",
+    "tris": 578,
+    "src": "https://3dwarehouse.sketchup.com/model/ebfc8bc4-6ccb-4e3a-bf2b-8931af0ae855 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEMBOX/LEGRABOX front/bottom stabilizer, EXPANDO"
+}

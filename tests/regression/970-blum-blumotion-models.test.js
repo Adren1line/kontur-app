@@ -28,14 +28,15 @@
     // --- 1. records
     const H = libModelsOf('furniture', 'hinge').filter(m => m.series === 'CLIP top BLUMOTION');
     ok(H.length === 29, 'CLIP top BLUMOTION hinges: ' + H.length);
-    ok(libModelsOf('furniture', 'hinge').length === 92, 'hinges in all: ' + libModelsOf('furniture', 'hinge').length);
+    ok(libModelsOf('furniture', 'hinge').length === 92 + 1, // 71M258E (bl4)
+      'hinges in all: ' + libModelsOf('furniture', 'hinge').length);
     for (const m of H) ok(m.brand === 'Blum' && m.art === m.id.replace(/^blum-/, '').toUpperCase().replace(/^(\w+)-/, '$1') || m.art.length >= 7, 'article ' + m.id);
     for (const a of ['71B3780', '71B3790', '71B9590', '73B3580', '79B9496', '71B7580']) ok(art(a), 'record ' + a);
     // plates: the eight of the pack (173H9100.16 was in the library already and is not replaced)
     const PL = libModelsOf('furniture', 'plate');
     for (const a of ['173H9130.14', '173H9130.18', '175H6000', '175H6060', '175H7130', '175H9190', '175L6600.24', '173H9100.16']) ok(PL.some(m => m.art === a), 'plate ' + a);
     // fm3 added the three TIP-ON adapters 956 (type plate): they are counted apart
-    ok(PL.filter(m => !/^956/.test(m.art)).length === 35 + 7 + 4, 'plates + shims: ' + PL.length);
+    ok(PL.filter(m => !/^956/.test(m.art)).length === 35 + 7 + 4 + 2, 'plates + shims: ' + PL.length);
     ok(PL.filter(m => /^956/.test(m.art)).length === 3, 'TIP-ON adapters 956 in plate');
     // shims 171A: wedge ±5° measured on the normals, the thickness range of the tilted face
     const sh = a => PL.find(m => m.art === a);

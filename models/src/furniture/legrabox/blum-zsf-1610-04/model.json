@@ -1,0 +1,43 @@
+{
+  "id": "blum-zsf-1610-04",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "METABOX",
+  "art": "ZSF.1610.04",
+  "name": "Крепление фасада METABOX стандартное, под запрессовку, правое, высота N ZSF.1610.04",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum ZSF.1610.04 Крепление фасада METABOX стандартное, под запрессовку, правое, высота N",
+      "col": "#fcfcfc"
+    },
+    "_auto_1": {
+      "tag": "Blum ZSF.1610.04 Крепление фасада METABOX стандартное, под запрессовку, правое, высота N",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      17.1,
+      59.6,
+      36.5
+    ],
+    "kind": "front-fixing",
+    "heightLetter": "N",
+    "descEn": "METABOX standard front fixing bracket, height N, press-in, right",
+    "tris": 786,
+    "src": "https://3dwarehouse.sketchup.com/model/ce81502e-df04-4ec9-9f3f-5dfcf7fc4edc (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "METABOX standard front fixing bracket, height N, press-in, right"
+}

@@ -1,0 +1,175 @@
+{
+  "id": "atlas-socket",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "AtlasDesign",
+  "art": "ATN00••43",
+  "name": "Механизм розетки 2К+З AtlasDesign (71×71×42)",
+  "source": "модель построена в SolidCraft (../build_mech.py) по векторному чертежу static.systeme.ru/catalog/docs/66428520.pdf с. 1, таблице 4842955.pdf с. 213 и ГОСТ 7396.1-89, лист С2а; задняя часть в плане, клеммы, лапки — условно (MISSING-so1.md)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover",
+      "tag": "Розетка: накладка",
+      "select": {
+        "mat": "cover"
+      }
+    },
+    {
+      "id": "well",
+      "tag": "Розетка: гнездо Ø39 (Schuko)",
+      "select": {
+        "mat": "well"
+      }
+    },
+    {
+      "id": "cav",
+      "tag": "Розетка: полости контактов",
+      "select": {
+        "mat": "cav"
+      }
+    },
+    {
+      "id": "sleeve",
+      "tag": "Розетка: контактные гильзы",
+      "select": {
+        "mat": "sleeve"
+      }
+    },
+    {
+      "id": "earth",
+      "tag": "Розетка: заземляющие контакты",
+      "select": {
+        "mat": "earth"
+      }
+    },
+    {
+      "id": "screw",
+      "tag": "Розетка: винт накладки",
+      "select": {
+        "mat": "screw"
+      }
+    },
+    {
+      "id": "support",
+      "tag": "Суппорт механизма",
+      "select": {
+        "mat": "support"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Розетка: корпус механизма",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "term",
+      "tag": "Розетка: клеммы",
+      "select": {
+        "mat": "term"
+      }
+    },
+    {
+      "id": "claw",
+      "tag": "Розетка: распорные лапки",
+      "select": {
+        "mat": "claw"
+      }
+    },
+    {
+      "id": "cscrew",
+      "tag": "Розетка: винты лапок",
+      "select": {
+        "mat": "cscrew"
+      }
+    },
+    {
+      "id": "mscrew",
+      "tag": "Розетка: винты крепления к подрозетнику",
+      "select": {
+        "mat": "mscrew"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "s",
+      "sc",
+      "s32"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 55.5,
+    "coverR": 1.2,
+    "front": 12,
+    "back": 30,
+    "dia": 55,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover",
+        "well"
+      ],
+      "inner": [
+        "cav",
+        "sleeve",
+        "earth",
+        "screw"
+      ],
+      "plate": [
+        "support",
+        "mscrew"
+      ],
+      "back": [
+        "body",
+        "term",
+        "claw",
+        "cscrew"
+      ]
+    },
+    "arts": [
+      {
+        "k": "43",
+        "label": "винтовые клеммы, без шторок",
+        "art": "ATN00••43",
+        "back": 30
+      },
+      {
+        "k": "43S",
+        "label": "быстрозажимные клеммы, без шторок",
+        "art": "ATN00••43S",
+        "back": 31
+      },
+      {
+        "k": "45",
+        "label": "винтовые клеммы, со шторками",
+        "art": "ATN00••45",
+        "back": 30
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "бежевый": "02",
+      "алюминий": "03",
+      "мокко": "06",
+      "сталь": "09",
+      "карбон": "10"
+    }
+  },
+  "ports": []
+}

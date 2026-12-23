@@ -1,0 +1,69 @@
+newmtl Korpus
+Kd 0.769 0.780 0.792
+Ka 0 0 0
+d 1
+
+newmtl Kryshka
+Kd 0.725 0.741 0.753
+Ka 0 0 0
+d 1
+
+newmtl Otbort
+Kd 0.788 0.800 0.812
+Ka 0 0 0
+d 1
+
+newmtl Uplotnenie
+Kd 0.122 0.129 0.137
+Ka 0 0 0
+d 1
+
+newmtl Krishka_ul
+Kd 0.643 0.659 0.671
+Ka 0 0 0
+d 1
+
+newmtl Krishka_sr
+Kd 0.725 0.741 0.753
+Ka 0 0 0
+d 1
+
+newmtl Krishka_pom
+Kd 0.643 0.659 0.671
+Ka 0 0 0
+d 1
+
+newmtl Ruchki
+Kd 0.173 0.184 0.196
+Ka 0 0 0
+d 1
+
+newmtl Patrubki
+Kd 0.827 0.843 0.855
+Ka 0 0 0
+d 1
+
+newmtl Polost
+Kd 0.176 0.192 0.208
+Ka 0 0 0
+d 1
+
+newmtl Drenazh
+Kd 0.851 0.835 0.765
+Ka 0 0 0
+d 1
+
+newmtl Vvod
+Kd 0.149 0.161 0.176
+Ka 0 0 0
+d 1
+
+newmtl Proushiny
+Kd 0.204 0.220 0.235
+Ka 0 0 0
+d 1
+
+newmtl Samorezy
+Kd 0.435 0.463 0.490
+Ka 0 0 0
+d 1

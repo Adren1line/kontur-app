@@ -1,0 +1,70 @@
+{
+  "id": "blum-470m5502s",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "MERIVOBOX",
+  "art": "470M5502S",
+  "name": "Царги (боковины ящика) MERIVOBOX, пара, высота M (91 мм), NL 550 мм 470M5502S",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum 470M5502S Царги (боковины ящика) MERIVOBOX, пара, высота M (91 мм), NL 550 мм",
+      "col": "#ffffff"
+    }
+  },
+  "parts": [
+    {
+      "id": "side1",
+      "tag": "Blum 470M5502S Царга (правая / левая — уточнить)",
+      "select": {
+        "box": [
+          -0.5,
+          34.5,
+          -0.5,
+          92.6,
+          -543.7,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "side2",
+      "tag": "Blum 470M5502S Царга (правая / левая — уточнить)",
+      "select": {
+        "box": [
+          304.9,
+          339.9,
+          -0.5,
+          92.6,
+          -545,
+          -0.8
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      339.4,
+      92.1,
+      544.5
+    ],
+    "kind": "side",
+    "heightLetter": "M",
+    "height": 91,
+    "nl": 550,
+    "descEn": "MERIVOBOX drawer side, height M (91 mm), NL=550 mm",
+    "tris": 10394,
+    "src": "https://3dwarehouse.sketchup.com/model/cb40cfad-2a37-40e3-b905-4883488f0648 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MERIVOBOX drawer side, height M (91 mm), NL=550 mm"
+}

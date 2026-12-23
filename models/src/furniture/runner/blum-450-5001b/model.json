@@ -1,0 +1,69 @@
+{
+  "id": "blum-450-5001b",
+  "section": "furniture",
+  "type": "runner",
+  "brand": "Blum",
+  "series": "MERIVOBOX",
+  "art": "450.5001B",
+  "name": "Направляющие (корпусные профили) MERIVOBOX, пара, 40 кг, NL 500 мм 450.5001B",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum 450.5001B Направляющие (корпусные профили) MERIVOBOX, пара, 40 кг, NL 500 мм",
+      "col": "#ffffff"
+    }
+  },
+  "parts": [
+    {
+      "id": "runner1",
+      "tag": "Blum 450.5001B Направляющая (правая / левая — уточнить)",
+      "select": {
+        "box": [
+          -0.5,
+          37.6,
+          -0.5,
+          64.6,
+          -495,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "runner2",
+      "tag": "Blum 450.5001B Направляющая (правая / левая — уточнить)",
+      "select": {
+        "box": [
+          220.5,
+          258.5,
+          -0.5,
+          64.6,
+          -496.3,
+          -0.8
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      258,
+      64.1,
+      495.8
+    ],
+    "kind": "cabinet-profile",
+    "load": 40,
+    "nl": 500,
+    "descEn": "MERIVOBOX cabinet profile, 40 kg, NL=500",
+    "tris": 13468,
+    "src": "https://3dwarehouse.sketchup.com/model/bba9582f-b336-497b-9426-eb2d6a76babc (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MERIVOBOX cabinet profile, 40 kg, NL=500"
+}

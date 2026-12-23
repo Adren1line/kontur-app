@@ -1,0 +1,48 @@
+{
+  "id": "blum-zhi-533bi1a",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "ORGA-LINE",
+  "art": "ZHI.533BI1A",
+  "name": "Набор лотков ORGA-LINE для столовых приборов (частичное заполнение) для деревянного ящика, NL 533 мм, ширина 108 мм ZHI.533BI1A",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_2": {
+      "tag": "Blum ZHI.533BI1A Набор лотков ORGA-LINE для столовых приборов (частичное заполнение) для деревянного ящика, NL 533 мм, ширина 108 мм",
+      "col": "#cccccc"
+    },
+    "_auto_3": {
+      "tag": "Blum ZHI.533BI1A Набор лотков ORGA-LINE для столовых приборов (частичное заполнение) для деревянного ящика, NL 533 мм, ширина 108 мм",
+      "col": "#808080"
+    },
+    "_auto_1": {
+      "tag": "Blum ZHI.533BI1A Набор лотков ORGA-LINE для столовых приборов (частичное заполнение) для деревянного ящика, NL 533 мм, ширина 108 мм",
+      "col": "#797c80"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      107.9,
+      65.5,
+      495
+    ],
+    "kind": "insert",
+    "nl": 533,
+    "width": 108,
+    "descEn": "ORGA-LINE flatware set (partially filled), for wooden drawer, NL=533 mm, width=108 mm",
+    "tris": 5940,
+    "src": "https://3dwarehouse.sketchup.com/model/29b8218d-d44a-4e16-bb31-ce6f1bf831a9 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "ORGA-LINE flatware set (partially filled), for wooden drawer, NL=533 mm, width=108 mm"
+}

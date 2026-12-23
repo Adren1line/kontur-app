@@ -1,0 +1,38 @@
+{
+  "id": "blum-zsb-0090-01",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "METABOX",
+  "art": "ZSB.0090.01",
+  "name": "Опорный уголок фасада METABOX для стандартных ящиков ZSB.0090.01",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum ZSB.0090.01 Опорный уголок фасада METABOX для стандартных ящиков",
+      "col": "#a59e95"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      12.3,
+      30,
+      18.6
+    ],
+    "kind": "front-support",
+    "descEn": "METABOX drawer front support bracket, for standard drawers",
+    "tris": 380,
+    "src": "https://3dwarehouse.sketchup.com/model/33ffad83-5803-4485-9b60-12f1bd6b0464 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "METABOX drawer front support bracket, for standard drawers"
+}

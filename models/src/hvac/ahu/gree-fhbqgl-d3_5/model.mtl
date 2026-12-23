@@ -1,0 +1,64 @@
+newmtl Korpus
+Kd 0.184 0.192 0.200
+Ka 0 0 0
+d 1
+
+newmtl Kryshka
+Kd 0.184 0.192 0.200
+Ka 0 0 0
+d 1
+
+newmtl Paneli
+Kd 0.224 0.231 0.239
+Ka 0 0 0
+d 1
+
+newmtl Uplotnenie
+Kd 0.078 0.082 0.086
+Ka 0 0 0
+d 1
+
+newmtl Dverca_1
+Kd 0.224 0.231 0.239
+Ka 0 0 0
+d 1
+
+newmtl Dverca_2
+Kd 0.224 0.231 0.239
+Ka 0 0 0
+d 1
+
+newmtl Petli
+Kd 0.122 0.129 0.137
+Ka 0 0 0
+d 1
+
+newmtl Zashchelki
+Kd 0.106 0.114 0.122
+Ka 0 0 0
+d 1
+
+newmtl Samorezy
+Kd 0.604 0.631 0.659
+Ka 0 0 0
+d 1
+
+newmtl Vvod
+Kd 0.063 0.067 0.071
+Ka 0 0 0
+d 1
+
+newmtl Patrubki
+Kd 0.133 0.141 0.149
+Ka 0 0 0
+d 1
+
+newmtl Polost
+Kd 0.059 0.063 0.067
+Ka 0 0 0
+d 1
+
+newmtl Proushiny
+Kd 0.561 0.592 0.620
+Ka 0 0 0
+d 1

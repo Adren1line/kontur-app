@@ -1,0 +1,40 @@
+{
+  "id": "blum-174h7100i",
+  "section": "furniture",
+  "type": "plate",
+  "brand": "Blum",
+  "series": "Ответные планки",
+  "art": "174H7100I",
+  "name": "Ответная планка CLIP крестообразная, 0 мм, сталь, INSERTA, регулировка высоты эксцентриком 174H7100I",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_2": {
+      "tag": "Blum 174H7100I Ответная планка CLIP крестообразная, 0 мм, сталь, INSERTA, регулировка высоты эксцентриком",
+      "col": "#e8e8e8"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      20.1,
+      56.3,
+      51.6
+    ],
+    "kind": "plate",
+    "lift": 0,
+    "fix": "inserta",
+    "descEn": "CLIP mounting plate, wing, 0 mm, steel, INSERTA, HA: cam",
+    "tris": 1156,
+    "src": "https://3dwarehouse.sketchup.com/model/3419bd1c-50a2-4e6c-8a63-6c40d58035c0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "CLIP mounting plate, wing, 0 mm, steel, INSERTA, HA: cam"
+}

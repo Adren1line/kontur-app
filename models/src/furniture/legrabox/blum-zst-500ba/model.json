@@ -1,0 +1,45 @@
+{
+  "id": "blum-zst-500ba",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEMBOX",
+  "art": "ZST.500BA",
+  "name": "Боковой стабилизатор TANDEMBOX (крепится сверху), полное выдвижение, NL 500 мм, CW до 1200 мм ZST.500BA",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum ZST.500BA Боковой стабилизатор TANDEMBOX (крепится сверху), полное выдвижение, NL 500 мм, CW до 1200 мм",
+      "col": "#cccccc"
+    },
+    "_auto_2": {
+      "tag": "Blum ZST.500BA Боковой стабилизатор TANDEMBOX (крепится сверху), полное выдвижение, NL 500 мм, CW до 1200 мм",
+      "col": "#bfbfbf"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      68.4,
+      62.1,
+      500.5
+    ],
+    "kind": "stabilizer-set",
+    "nl": 500,
+    "cw": 1200,
+    "inFile": "одна деталь (по описанию Blum — пара или комплект)",
+    "descEn": "TANDEMBOX lateral stabilizer set (attached at top), NL=500 mm, CW=1200 mm, full ext., drawer/deep drawer",
+    "tris": 1299,
+    "src": "https://3dwarehouse.sketchup.com/model/7e105b0c-3b8d-445f-a307-86e51aff60fa (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEMBOX lateral stabilizer set (attached at top), NL=500 mm, CW=1200 mm, full ext., drawer/deep drawer"
+}

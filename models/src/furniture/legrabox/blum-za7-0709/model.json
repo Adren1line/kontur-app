@@ -1,0 +1,39 @@
+{
+  "id": "blum-za7-0709",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "LEGRABOX",
+  "art": "ZA7.0709",
+  "name": "Заглушка LEGRABOX наружная, прямоугольная, симметричная ZA7.0709",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum ZA7.0709 Заглушка LEGRABOX наружная, прямоугольная, симметричная",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      2.7,
+      16.1,
+      49.7
+    ],
+    "kind": "cap",
+    "descEn": "LEGRABOX cover cap, external, rectangular, non-handed",
+    "tris": 514,
+    "src": "https://3dwarehouse.sketchup.com/model/55a3fee9-15e7-4ceb-b593-c9ec88dd23bb (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "nonHanded": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "LEGRABOX cover cap, external, rectangular, non-handed"
+}

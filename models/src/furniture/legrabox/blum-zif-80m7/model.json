@@ -1,0 +1,42 @@
+{
+  "id": "blum-zif-80m7",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEMBOX",
+  "art": "ZIF.80M7",
+  "name": "Ручка с фиксатором внутреннего ящика TANDEMBOX ZIF.80M7",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum ZIF.80M7 Ручка с фиксатором внутреннего ящика TANDEMBOX",
+      "col": "#cccccc"
+    },
+    "_auto_2": {
+      "tag": "Blum ZIF.80M7 Ручка с фиксатором внутреннего ящика TANDEMBOX",
+      "col": "#797c80"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      70,
+      45.7,
+      31.8
+    ],
+    "kind": "handle",
+    "descEn": "Handles for interior drawers, for TANDEMBOX",
+    "tris": 900,
+    "src": "https://3dwarehouse.sketchup.com/model/2b111daa-6056-4b59-aa56-4efa1a1cc232 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "Handles for interior drawers, for TANDEMBOX"
+}

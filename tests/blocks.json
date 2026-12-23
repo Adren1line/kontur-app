@@ -2568,6 +2568,10 @@
     "furniture",
     "catalog"
   ],
+  "1890-furniture-blum-3dw-batch3.test.js": [
+    "furniture",
+    "catalog"
+  ],
   "1431-furniture-aventos-select.test.js": [
     "furniture",
     "catalog"
@@ -3138,6 +3142,16 @@
     "building",
     "checks"
   ],
+  "1895-so1-mech-library.test.js": [
+    "electrical",
+    "catalog",
+    "checks"
+  ],
+  "1896-so1-mech-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
+  ],
   "1812-sb1-backbox-browser.test.js": [
     "electrical",
     "view3d",
@@ -3237,5 +3251,12 @@
   "1849-sk1-ways-round.test.js": [
     "assembly",
     "plumbing"
+  ],
+  "1905-hv1-ahu-models.test.js": [
+    "hvac",
+    "catalog"
+  ],
+  "1906-hv1-ahu-browser.test.js": [
+    "hvac"
   ]
 }

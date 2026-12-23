@@ -8,7 +8,7 @@ Upgrades older project data (fields added in later versions) when a project is l
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `migrate` | 15 | э | (plumbing 5, building 4, electrical 3, drafting 1, finishes 1, furniture 1, hvac 1) |
+| `migrate` | 15 | э | (plumbing 5, building 4, electrical 3, hvac 2, drafting 1, finishes 1, furniture 1) |
 | `xMigrate` | 22 | э | Runs every registered migration (called by restore()) (samples 1) |
 | `migrate.step(order 40)` | 26 | — |  |
 | `migrate.step(order 70)` | 31 | — |  |
@@ -237,5 +237,5 @@ XT — registry of element types (each type provides prims, draw, build3, panel,
 | `XT` | 125 | э | (building 24, electrical 11, shell 9, drafting 7, finishes 7, furniture 6, hvac 6, views 6, plumbing 4, network 3, samples 3, view3d 3, commands 2, view2d 2, assembly 1, heating 1, io 1, mep 1, routing 1, spec 1, uikit 1) |
 | `TN` | 127 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 6, network 3, building 2, electrical 2, assembly 1, plumbing 1, views 1) |
 | `defaultX` | 157 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
-| `NV` | 173 | э | (shell 4, electrical 3, view2d 2, view3d 2, views 2, heating 1, io 1, mep 1, plumbing 1) |
+| `NV` | 173 | э | (electrical 4, shell 4, view2d 2, view3d 2, views 2, heating 1, io 1, mep 1, plumbing 1) |
 | `NVN` | 177 | э | (shell 1) |

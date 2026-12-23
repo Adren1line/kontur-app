@@ -1,4 +1,5 @@
-// Models of Blum from 3D Warehouse (BlumUSA), batch 1 (task bl1): AVENTOS lift systems (98) and LEGRABOX (2); batch 2 (bl2, bl3): LEGRABOX drawer sets, accessories, a TIP-ON BLUMOTION set → models/src/furniture/{lift,liftfix,legrabox,tipon}/blum-<art>/.
+// Models of Blum from 3D Warehouse (BlumUSA), batch 1 (task bl1): AVENTOS lift systems (98) and LEGRABOX (2); batch 2 (bl2, bl3): LEGRABOX drawer sets, accessories, a TIP-ON BLUMOTION set;
+// batch 3 (bl4): MERIVOBOX, METABOX, TANDEMBOX, LEGRABOX accessories, ORGA-LINE / AMBIA-LINE, EXPANDO / INSERTA hinge and plates (table B3) → models/src/furniture/{lift,liftfix,legrabox,tipon,runner,hinge,plate}/blum-<art>/.
 // The source is the folder written by tools/glb-to-obj.js (<art>/{model.obj, model.mtl, NAME.txt}: metres, Y up, colours of the glb materials); the OBJ stays as downloaded,
 // the file is packed as model.obj.gz. model.json is written from the geometry (the size, the triangles) and from NAME.txt (the article, the description of Blum, the link);
 // the type and the kind of the item come from the description by the rules KINDS below (nothing is guessed from the shape).
@@ -14,8 +15,122 @@ const fs = require('fs'),
   zlib = require('zlib');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'models', 'src', 'furniture');
-const TYPES = ['lift', 'liftfix', 'legrabox', 'tipon'];
+const TYPES = ['lift', 'liftfix', 'legrabox', 'tipon', 'runner', 'hinge', 'plate'];
 
+/**
+ * Batch 3 (bl4), by the article: [regexp, type, kind, series, Russian title without the numbers]; the numbers of the description are added by b3Title. The type `legrabox` is the type of all
+ * parts of the metal drawer systems of Blum (the type `drawer` is searched whole by hwDrawerPick by meta.nl). What the catalogue does not tell stays «уточнить» in the names of the parts.
+ */
+const B3 = [
+  [/^450\.\d{4}B$|^453\.\d{4}B$/, 'runner', 'cabinet-profile', 'MERIVOBOX', 'Направляющие (корпусные профили) MERIVOBOX, пара'],
+  [/^470M\d{4}S$/, 'legrabox', 'side', 'MERIVOBOX', 'Царги (боковины ящика) MERIVOBOX, пара'],
+  [/^ZL4\.\d{3}S\.E$/, 'legrabox', 'boxcap', 'MERIVOBOX', 'Накладки BOXCAP на царги MERIVOBOX, пара'],
+  [/^ZL4M00808$/, 'legrabox', 'boxcover', 'MERIVOBOX', 'Детали BOXCOVER MERIVOBOX, передние и задние, правые и левые'],
+  [/^ZR4\.\d{3}RS\.E$/, 'legrabox', 'gallery-rail', 'MERIVOBOX', 'Продольный релинг MERIVOBOX, пара'],
+  [/^ZR4\.1059U$/, 'legrabox', 'cross-rail', 'MERIVOBOX', 'Поперечный релинг MERIVOBOX, под распил'],
+  [/^ZV4\.1042M$/, 'legrabox', 'front-piece', 'MERIVOBOX', 'Передняя панель внутреннего ящика MERIVOBOX, без паза, под распил'],
+  [/^ZB4[ME]000S$/, 'legrabox', 'back-bracket', 'MERIVOBOX', 'Держатели задней стенки из ДСП MERIVOBOX, пара'],
+  [/^ZI4\.0MS1$/, 'legrabox', 'inner-front-bracket', 'MERIVOBOX', 'Держатели передней панели внутреннего ящика MERIVOBOX, комплект'],
+  [/^ZI4\.2ES1$/, 'legrabox', 'inner-front-bracket', 'MERIVOBOX', 'Держатели передней панели внутреннего высокого ящика MERIVOBOX, комплект'],
+  [/^ZF4\.1002$/, 'legrabox', 'front-fixing', 'MERIVOBOX', 'Крепление фасада MERIVOBOX нижнее, на саморезы, симметричное'],
+  [/^ZF4\.10I2$/, 'legrabox', 'front-fixing', 'MERIVOBOX', 'Крепление фасада MERIVOBOX нижнее, INSERTA, симметричное'],
+  [/^ZF4\.5002$/, 'legrabox', 'front-fixing', 'MERIVOBOX', 'Крепление фасада MERIVOBOX верхнее, на саморез, симметричное'],
+  [/^ZF4\.5012$/, 'legrabox', 'front-fixing', 'MERIVOBOX', 'Крепление фасада MERIVOBOX верхнее, на саморез с потайной головкой, симметричное'],
+  [/^T60H\d{4}$/, 'tipon', 'tipon-set', 'TIP-ON BLUMOTION', 'Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый'],
+  [/^ZR7\.1080U$/, 'legrabox', 'cross-rail', 'LEGRABOX', 'Поперечный релинг LEGRABOX, под распил'],
+  [/^ZI7\.0[MK]S0$/, 'legrabox', 'inner-front-bracket', 'LEGRABOX', 'Держатель передней панели внутреннего ящика LEGRABOX, сталь'],
+  [/^ZI7\.0[MK]I0$/, 'legrabox', 'inner-front-bracket', 'LEGRABOX', 'Держатель передней панели внутреннего ящика LEGRABOX, нержавеющая сталь'],
+  [/^ZI7\.3CS0$/, 'legrabox', 'inner-front-bracket', 'LEGRABOX', 'Держатель передней панели внутреннего высокого ящика LEGRABOX с релингом, сталь'],
+  [/^ZI7\.3CI0$/, 'legrabox', 'inner-front-bracket', 'LEGRABOX', 'Держатель передней панели внутреннего высокого ящика LEGRABOX с релингом, нержавеющая сталь'],
+  [/^ZA7\.570[09]\.BT$/, 'legrabox', 'cap', 'LEGRABOX', 'Заглушка LEGRABOX внутренняя, высоты M / K / C / F, прямоугольная, симметричная, с тиснением blum'],
+  [/^ZA7\.070[09]$/, 'legrabox', 'cap', 'LEGRABOX', 'Заглушка LEGRABOX наружная, прямоугольная, симметричная'],
+  [/^Z96\.10E1$/, 'legrabox', 'front-stabilizer', 'TANDEMBOX / LEGRABOX', 'Стабилизатор фасада / дна TANDEMBOX / LEGRABOX, EXPANDO'],
+  [/^Z96\.00T1$/, 'legrabox', 'front-stabilizer', 'LEGRABOX', 'Стабилизатор фасада / дна LEGRABOX, EXPANDO T'],
+  [/^ZRM\.0005$/, 'legrabox', 'rail-support', 'METAFILE', 'Опора релинга METAFILE для TANDEMBOX / METABOX'],
+  [/^ZRM\.0003$/, 'legrabox', 'cap', 'METAFILE', 'Заглушка релинга METAFILE для TANDEMBOX / METABOX'],
+  [/^ZSF\.1610\.04$/, 'legrabox', 'front-fixing', 'METABOX', 'Крепление фасада METABOX стандартное, под запрессовку, правое'],
+  [/^ZSF\.1610\.05$/, 'legrabox', 'front-fixing', 'METABOX', 'Крепление фасада METABOX стандартное, под запрессовку, левое'],
+  [/^ZSF\.1510\.04$/, 'legrabox', 'front-fixing', 'METABOX', 'Крепление фасада METABOX стандартное, на саморезы, правое'],
+  [/^ZSF\.1510\.05$/, 'legrabox', 'front-fixing', 'METABOX', 'Крепление фасада METABOX стандартное, на саморезы, левое'],
+  [/^ZSB\.0090\.01$/, 'legrabox', 'front-support', 'METABOX', 'Опорный уголок фасада METABOX для стандартных ящиков'],
+  [/^ZSF\.340E\.M1$/, 'legrabox', 'front-fixing', 'TANDEMBOX', 'Крепление фасада TANDEMBOX SPACE CORNER, EXPANDO, комплект'],
+  [/^ZSF\.345E\.D1$/, 'legrabox', 'front-fixing', 'TANDEMBOX', 'Крепление фасада TANDEMBOX SPACE CORNER, EXPANDO, комплект'],
+  [/^ZSF\.39A2$/, 'legrabox', 'front-fixing', 'TANDEMBOX', 'Крепление фасада TANDEMBOX, INSERTA, симметричное'],
+  [/^ZSF\.35A2$/, 'legrabox', 'front-fixing', 'TANDEMBOX', 'Крепление фасада TANDEMBOX, на саморезы, симметричное'],
+  [/^ZST\.500BA$/, 'legrabox', 'stabilizer-set', 'TANDEMBOX', 'Боковой стабилизатор TANDEMBOX (крепится сверху), полное выдвижение'],
+  [/^ZRG\.1046Z$/, 'legrabox', 'cross-rail', 'TANDEMBOX', 'Поперечный релинг TANDEMBOX для внутреннего выдвижного элемента, под распил'],
+  [/^ZRG\.\d{3}RSIC$/, 'legrabox', 'gallery-rail', 'TANDEMBOX', 'Продольный релинг TANDEMBOX верхний, для высокого ящика'],
+  [/^ZRF\.2200\.01$/, 'legrabox', 'gallery-connector', 'TANDEMBOX', 'Крепление релинга TANDEMBOX к фасаду в алюминиевой рамке'],
+  [/^ZIF\.80M5$/, 'legrabox', 'handle', 'TANDEMBOX', 'Ручка внутреннего ящика TANDEMBOX'],
+  [/^ZIF\.80M7$/, 'legrabox', 'handle', 'TANDEMBOX', 'Ручка с фиксатором внутреннего ящика TANDEMBOX'],
+  [/^ZIF\.75D0\.US$/, 'legrabox', 'inner-front-bracket', 'TANDEMBOX', 'Держатели передней панели внутреннего высокого ящика TANDEMBOX с двумя продольными релингами, комплект'],
+  [/^ZIF\.71M0$/, 'legrabox', 'inner-front-bracket', 'TANDEMBOX', 'Держатель передней панели внутреннего ящика TANDEMBOX'],
+  [/^ZAA\.532C\.BT$/, 'legrabox', 'cap', 'TANDEMBOX', 'Заглушка TANDEMBOX прямоугольная, симметричная, с тиснением blum'],
+  [/^ZHI\.533[BKMT]I\dA$/, 'legrabox', 'insert', 'ORGA-LINE', 'Набор лотков ORGA-LINE для столовых приборов (частичное заполнение) для деревянного ящика'],
+  [/^ZHI\.533FI\dA$/, 'legrabox', 'insert', 'ORGA-LINE', 'Набор рамок ORGA-LINE для кухонных принадлежностей (частичное заполнение) для деревянного ящика'],
+  [/^ZFZ\.38G0I$/, 'legrabox', 'spice-holder', 'ORGA-LINE', 'Держатель специй ORGA-LINE'],
+  [/^ZC7G0P0I$/, 'legrabox', 'spice-holder', 'AMBIA-LINE', 'Держатель специй AMBIA-LINE'],
+  [/^ZSZ\.02M0$/, 'legrabox', 'knife-holder', 'ORGA-LINE', 'Держатель ножей ORGA-LINE, 4 больших и 5 малых'],
+  [/^ZC7M0200$/, 'legrabox', 'knife-holder', 'AMBIA-LINE', 'Держатель ножей AMBIA-LINE, 4 больших и 5 малых'],
+  [/^ZRG\.1118Q$/, 'legrabox', 'cross-rail', 'ORGA-LINE', 'Поперечный релинг ORGA-LINE, под распил'],
+  [/^ZSI\.020Q$/, 'legrabox', 'divider', 'ORGA-LINE', 'Поперечный разделитель ORGA-LINE двойной для ящика TANDEMBOX / TANDEM'],
+  [/^ZSI\.010Q$/, 'legrabox', 'divider', 'ORGA-LINE', 'Поперечный разделитель ORGA-LINE одинарный для ящика TANDEMBOX / TANDEM'],
+  [/^71M258E$/, 'hinge', 'hinge', 'CLIP', 'Петля CLIP 100°, накладная, чашка EXPANDO'],
+  [/^177H3100E$/, 'plate', 'plate', 'Ответные планки', 'Ответная планка CLIP прямая, 0 мм, сталь, EXPANDO, регулировка высоты эксцентриком'],
+  [/^174H7100I$/, 'plate', 'plate', 'Ответные планки', 'Ответная планка CLIP крестообразная, 0 мм, сталь, INSERTA, регулировка высоты эксцентриком']
+];
+const b3Of = art => B3.find(r => r[0].test(art));
+/** Facts of the hinge and the plates of batch 3 from the description of Blum (no `frame`: the program does not choose them for a door by itself). */
+const B3_META = {
+  '71M258E': { angle: 100, overlay: 'накладная', fix: 'expando' },
+  '177H3100E': { lift: 0, fix: 'expando' },
+  '174H7100I': { lift: 0, fix: 'inserta' },
+  T60H4570: { sameFileAs: 'T60H4540' }
+};
+/**
+ * Title and numbers of a model of batch 3 by the description of Blum: the height (letter, mm), the load, NL or its range, the width, CW, the length, the TIP-ON type, the weight of a drawer.
+ * @param {string} base Russian title of the table B3
+ * @param {string} desc description of Blum ('MERIVOBOX drawer side, height M (91 mm), NL=600 mm')
+ * @returns {{title:string,meta:object}} title with the numbers and meta fields (`heightLetter`, `height`, `load`, `nl` or `nlRange`, `width`, `cw`, `length`, `tipType`, `weight`)
+ */
+function b3Title(base, desc) {
+  const m = re => desc.match(re),
+    h = m(/height ([A-Z])\b(?!\/)(?: \((\d+) ?mm\))?/i),
+    kg = m(/profile, (\d+) kg/),
+    nl = m(/NL=(\d+)(?:-(\d+))?/),
+    w = m(/width=([\d.]+)/),
+    cw = m(/CW=(\d+)/),
+    len = m(/length=([\d.]+)/i),
+    tt = m(/Type ([A-Z]\d)/),
+    wt = m(/weight of the drawer=(\d+)-(\d+) kg/),
+    ru = s => String(s).replace('.', ',');
+  return {
+    title: [
+      base,
+      h ? 'высота ' + h[1] + (h[2] ? ' (' + h[2] + ' мм)' : '') : '',
+      tt ? 'тип ' + tt[1] : '',
+      kg ? kg[1] + ' кг' : '',
+      nl ? 'NL ' + (nl[2] ? nl[1] + '–' + nl[2] : nl[1]) + ' мм' : '',
+      w ? 'ширина ' + ru(w[1]) + ' мм' : '',
+      cw ? 'CW до ' + cw[1] + ' мм' : '',
+      len ? 'длина ' + ru(len[1]) + ' мм' : '',
+      wt ? 'вес ящика ' + wt[1] + '–' + wt[2] + ' кг' : ''
+    ]
+      .filter(Boolean)
+      .join(', '),
+    meta: {
+      ...(h ? { heightLetter: h[1] } : {}),
+      ...(h && h[2] ? { height: +h[2] } : {}),
+      ...(kg ? { load: +kg[1] } : {}),
+      ...(nl ? (nl[2] ? { nlRange: [+nl[1], +nl[2]] } : { nl: +nl[1] }) : {}),
+      ...(w ? { width: +w[1] } : {}),
+      ...(cw ? { cw: +cw[1] } : {}),
+      ...(len ? { length: +len[1] } : {}),
+      ...(tt ? { tipType: tt[1] } : {}),
+      ...(wt ? { weight: [+wt[1], +wt[2]] } : {})
+    }
+  };
+}
 /** Rules of the type and the kind by the article / the description of Blum (first match wins): [regexp, type, kind, Russian title]. */
 const KINDS = [
   [/^(ZI7|ZS4)/, 'legrabox', null, null], // kind and title by the article, see LEG
@@ -99,14 +214,20 @@ function accTitle(base, desc) {
 }
 /** Articles not taken from the folder of the batch: the file of 3D Warehouse is another item (checked by the geometry, bl3). */
 const SKIP = {
-  '770K40S0S': 'файл 3D Warehouse — другой набор: боковой профиль 177,7 × 263,5 мм (высота C, NL 270; те же 38 916 треугольников, что у 770C27S0S), а по описанию K (128,5 мм), NL 400'
+  '770K40S0S': 'файл 3D Warehouse — другой набор: боковой профиль 177,7 × 263,5 мм (высота C, NL 270; те же 38 916 треугольников, что у 770C27S0S), а по описанию K (128,5 мм), NL 400',
+  // bl4
+  'ZHI.533TI5A': 'файл 3D Warehouse побайтно равен ZHI.533TI4A: ширина 420,9 мм, а по описанию 477',
+  'ZS4.650MU': 'файл 3D Warehouse побайтно равен ZS4.400MU (уже в библиотеке): зубчатая рейка 410 мм, а по описанию NL 650'
 };
 /** Reads a text file; model.obj may be packed as model.obj.gz. */
 const readText = f => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : zlib.gunzipSync(fs.readFileSync(f + '.gz')).toString('utf8'));
 /** Id of the model by the article: lower case, dots to dashes (as blum-z10a3000-04). */
 const idOf = art => 'blum-' + art.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 /** The rule of an article by its description. */
-const ruleOf = (art, desc) => KINDS.find(r => r[0].test(art) || r[0].test(desc));
+const ruleOf = (art, desc) => {
+  const b = b3Of(art);
+  return b ? [b[0], b[1], b[2], b[4]] : KINDS.find(r => r[0].test(art) || r[0].test(desc));
+};
 /** Series from the description ('AVENTOS HL top', 'AVENTOS HS/HL/HK', …). */
 function seriesOf(d) {
   if (/^SERVO-DRIVE/i.test(d)) return 'SERVO-DRIVE';
@@ -127,11 +248,11 @@ function geom(txt) {
   return { size: hi.map((h, i) => Math.round((h - lo[i]) * 10000) / 10), tris, lo: lo.map(v => v * 1000), hi: hi.map(v => v * 1000) };
 }
 /**
- * Groups of a model: connected pieces (welded by 0.05 mm) whose boxes are closer than 6 mm are one group; a set exported as exploded pieces (the HK-S sets, the levers of HL top with
+ * Groups of a model: connected pieces (welded by 0.05 mm) whose boxes are closer than `near` (6 mm) are one group; a set exported as exploded pieces (the HK-S sets, the levers of HL top with
  * their stabilizer parts) falls into one group per piece. Coordinates — the axes of the file, mm (after the units).
  * @returns {{lo:number[],hi:number[],n:number,mats:string[]}[]} groups, sorted by x, then y
  */
-function groupsOf(txt, kf) {
+function groupsOf(txt, kf, near = 6) {
   const V = [],
     T = [];
   let m = '';
@@ -170,7 +291,7 @@ function groupsOf(txt, kf) {
   const L = [...cs.values()],
     g = L.map((_, i) => i);
   const gap = (a, b) => Math.max(...[0, 1, 2].map(i => Math.max(a.lo[i] - b.hi[i], b.lo[i] - a.hi[i], 0)));
-  for (let i = 0; i < L.length; i++) for (let q = i + 1; q < L.length; q++) if (gap(L[i], L[q]) < 6) g[find(g, i)] = find(g, q);
+  for (let i = 0; i < L.length; i++) for (let q = i + 1; q < L.length; q++) if (gap(L[i], L[q]) < near) g[find(g, i)] = find(g, q);
   const G = new Map();
   L.forEach((c, i) => {
     const r = find(g, i);
@@ -218,6 +339,31 @@ function nameOf(art, g) {
     if (x <= 20 && z <= 20) return ['rearfix', 'Задний крюк / фиксатор (по геометрии, название по каталогу — уточнить)'];
     return null;
   }
+  const b3 = b3Of(art);
+  if (b3) {
+    const side = ' (правая / левая — уточнить)';
+    if (b3[2] === 'cabinet-profile') return ['runner', 'Направляющая' + side];
+    if (b3[2] === 'side') return ['side', 'Царга' + side];
+    if (b3[2] === 'boxcap') return ['boxcap', 'Накладка BOXCAP' + side];
+    if (b3[2] === 'boxcover') return ['cover', `Деталь BOXCOVER высотой ${sz[1] > 102 ? 104 : 101} мм (передний / задний, правый / левый — уточнить)`];
+    if (/^ZR4\.\d{3}RS/.test(art)) return ['rail', 'Продольный релинг' + side];
+    if (b3[2] === 'back-bracket') return ['backfix', 'Держатель задней стенки (правый / левый — уточнить)'];
+    if (b3[2] === 'tipon-set') {
+      if (g.n === 380) return ['adapter', 'Адаптер вала синхронизации (как T60.000D)'];
+      if (g.n === 572) return ['trigger', 'Толкатель (по составу набора: блок, толкатель, адаптер)'];
+      return ['unit', 'Блок TIP-ON BLUMOTION'];
+    }
+    if (/^ZI4|^ZIF\.75/.test(art)) {
+      if (big > 100) return ['holder', 'Держатель передней панели (правый / левый — уточнить)'];
+      if (big < 21) return ['latch', 'Фиксатор'];
+      return art === 'ZI4.2ES1' ? ['cap', 'Внутренняя заглушка'] : ['clip', 'Деталь 36 × 9 × 12 мм (название по каталогу — уточнить)'];
+    }
+    if (/^ZSF\.34/.test(art)) {
+      if (big > 90 && has(/_auto_[34]/)) return ['corner', 'Угловое крепление фасада'];
+      return big > 60 ? ['cover', 'Профиль (название по каталогу — уточнить)'] : ['angle', 'Уголок (название по каталогу — уточнить)'];
+    }
+    return null;
+  }
   if (art === '22Q080Z') {
     if (g.n === 936) return ['connector', 'Соединитель Ø20 (цинк)'];
     if (g.n === 822) return ['holder', 'Держатель стабилизатора (как 22Q0007)'];
@@ -237,7 +383,8 @@ function nameOf(art, g) {
 }
 /** parts[] of model.json for a model exported as several pieces (select.box — the box of a group in the axes of the file, mm); [] for a model of one piece. */
 function partsOf(art, txt, kf) {
-  const gs = groupsOf(txt, kf),
+  // ZI4.0MS1: a small clip lies 4.7 mm from the bracket — with the usual 6 mm they would be one group
+  const gs = groupsOf(txt, kf, art === 'ZI4.0MS1' ? 2 : 6),
     named = gs.map(g => ({ g, nm: nameOf(art, g) }));
   if (gs.length < 2 || named.some(x => !x.nm)) return [];
   const cnt = {};
@@ -279,7 +426,11 @@ function build(dir, art) {
   if (!rule) throw new Error('no rule for ' + art + ': ' + desc);
   let [, type, kind, title] = rule;
   let legMeta = {};
-  if (type === 'legrabox' && !kind) [kind, title] = LEG[art];
+  const b3 = b3Of(art);
+  if (b3) {
+    ({ title, meta: legMeta } = b3Title(title, desc));
+    Object.assign(legMeta, B3_META[art] || {});
+  } else if (type === 'legrabox' && !kind) [kind, title] = LEG[art];
   else if (kind === 'drawer-set') ({ title, meta: legMeta } = legTitle(desc));
   else if (/^(ZA7|ZC7|ZV7|ZS7|T60)/.test(art)) ({ title, meta: legMeta } = accTitle(title, desc));
   const g0 = geom(readText(path.join(dir, 'model.obj')));
@@ -292,6 +443,8 @@ function build(dir, art) {
     parts = [...partsOf(art, readText(path.join(dir, 'model.obj')), kf), ...fx.parts];
   const pf = (desc.match(/PF\s*=\s*([\d-]+)/) || attrs.map(a => a.match(/^PF\s*=\s*([\d-]+)/)).find(Boolean) || [])[1],
     ch = (desc.match(/CH\s*=\s*(\d+)-(\d+)/) || []).slice(1).map(Number);
+  // the description names a pair or a set, the file holds one piece of it
+  if (b3 && !parts.length && /right\+left|\d pcs per set|stabilizer set/i.test(desc)) legMeta.inFile = 'одна деталь (по описанию Blum — пара или комплект)';
   const materials = {};
   for (const m of Object.keys(M)) materials[m] = { tag: `Blum ${art} ${title}`, col: M[m] };
   // a file far from its origin (the KMB1 coordinate is ±1638 mm): the origin goes to the middle of the bbox at the bottom (axes of the file, mm)
@@ -314,14 +467,16 @@ function build(dir, art) {
     ...(attrs.length ? { attrs } : {}),
     ...(far ? { originFile: origin.map(v => Math.round(v * 100) / 100) } : {}),
     ...fx.meta,
-    note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
+    note: b3
+      ? 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+      : 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
   };
   return {
     id: idOf(art),
     section: 'furniture',
     type,
     brand: 'Blum',
-    series: type === 'tipon' ? 'TIP-ON BLUMOTION' : /^AMBIA-LINE/.test(desc) ? 'AMBIA-LINE' : type === 'legrabox' ? 'LEGRABOX' : seriesOf(desc),
+    series: b3 ? b3[3] : type === 'tipon' ? 'TIP-ON BLUMOTION' : /^AMBIA-LINE/.test(desc) ? 'AMBIA-LINE' : type === 'legrabox' ? 'LEGRABOX' : seriesOf(desc),
     art,
     name: `${title} ${art}`,
     default: false,

@@ -1,0 +1,39 @@
+{
+  "id": "blum-zf4-5002",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "MERIVOBOX",
+  "art": "ZF4.5002",
+  "name": "Крепление фасада MERIVOBOX верхнее, на саморез, симметричное ZF4.5002",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum ZF4.5002 Крепление фасада MERIVOBOX верхнее, на саморез, симметричное",
+      "col": "#ffffff"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      11.6,
+      11.6,
+      50.7
+    ],
+    "kind": "front-fixing",
+    "descEn": "MERIVOBOX-45X FRONT FIXING BRACKET TOP, screw-on, non-handed",
+    "tris": 1334,
+    "src": "https://3dwarehouse.sketchup.com/model/291257ba-7edd-4978-940c-91b52d0e5ce8 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "nonHanded": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MERIVOBOX-45X FRONT FIXING BRACKET TOP, screw-on, non-handed"
+}

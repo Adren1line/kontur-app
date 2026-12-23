@@ -1,0 +1,42 @@
+{
+  "id": "blum-zc7g0p0i",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "AMBIA-LINE",
+  "art": "ZC7G0P0I",
+  "name": "Держатель специй AMBIA-LINE ZC7G0P0I",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_3": {
+      "tag": "Blum ZC7G0P0I Держатель специй AMBIA-LINE",
+      "col": "#797c80"
+    },
+    "_auto_2": {
+      "tag": "Blum ZC7G0P0I Держатель специй AMBIA-LINE",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      204.5,
+      84.4,
+      356.6
+    ],
+    "kind": "spice-holder",
+    "descEn": "AMBIA-LINE spice tray, 1 piece",
+    "tris": 396,
+    "src": "https://3dwarehouse.sketchup.com/model/6f675778-7004-4fff-936d-4b4be9837c59 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AMBIA-LINE spice tray, 1 piece"
+}

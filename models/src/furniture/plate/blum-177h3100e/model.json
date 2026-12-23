@@ -1,0 +1,40 @@
+{
+  "id": "blum-177h3100e",
+  "section": "furniture",
+  "type": "plate",
+  "brand": "Blum",
+  "series": "Ответные планки",
+  "art": "177H3100E",
+  "name": "Ответная планка CLIP прямая, 0 мм, сталь, EXPANDO, регулировка высоты эксцентриком 177H3100E",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum 177H3100E Ответная планка CLIP прямая, 0 мм, сталь, EXPANDO, регулировка высоты эксцентриком",
+      "col": "#e8e8e8"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      21.5,
+      18.7,
+      43.7
+    ],
+    "kind": "plate",
+    "lift": 0,
+    "fix": "expando",
+    "descEn": "CLIP mounting plate, in-line, 0 mm, steel, EXPANDO (pre-mounted screws with split dowels), HA: cam",
+    "tris": 3810,
+    "src": "https://3dwarehouse.sketchup.com/model/e18712ba-2bcb-4544-bdf1-d3252c78967f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "CLIP mounting plate, in-line, 0 mm, steel, EXPANDO (pre-mounted screws with split dowels), HA: cam"
+}

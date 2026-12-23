@@ -1,0 +1,49 @@
+{
+  "id": "blum-zrg-1118q",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "ORGA-LINE",
+  "art": "ZRG.1118Q",
+  "name": "Поперечный релинг ORGA-LINE, под распил, длина 1118 мм ZRG.1118Q",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "origin": [
+    -559,
+    157.61,
+    53
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum ZRG.1118Q Поперечный релинг ORGA-LINE, под распил, длина 1118 мм",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      1118,
+      23,
+      14
+    ],
+    "kind": "cross-rail",
+    "length": 1118,
+    "descEn": "ORGA-LINE cross gallery rail, length=1118 mm, for cutting to size",
+    "tris": 92,
+    "src": "https://3dwarehouse.sketchup.com/model/22b15414-25ef-4ae0-aef8-b126bd016cc3 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "originFile": [
+      -559,
+      157.61,
+      53
+    ],
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "ORGA-LINE cross gallery rail, length=1118 mm, for cutting to size"
+}

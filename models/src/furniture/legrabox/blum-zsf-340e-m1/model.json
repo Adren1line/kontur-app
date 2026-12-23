@@ -1,0 +1,90 @@
+{
+  "id": "blum-zsf-340e-m1",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEMBOX",
+  "art": "ZSF.340E.M1",
+  "name": "Крепление фасада TANDEMBOX SPACE CORNER, EXPANDO, комплект, высота M ZSF.340E.M1",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum ZSF.340E.M1 Крепление фасада TANDEMBOX SPACE CORNER, EXPANDO, комплект, высота M",
+      "col": "#cccccc"
+    },
+    "_auto_4": {
+      "tag": "Blum ZSF.340E.M1 Крепление фасада TANDEMBOX SPACE CORNER, EXPANDO, комплект, высота M",
+      "col": "#797c80"
+    },
+    "_auto_5": {
+      "tag": "Blum ZSF.340E.M1 Крепление фасада TANDEMBOX SPACE CORNER, EXPANDO, комплект, высота M",
+      "col": "#efede6"
+    }
+  },
+  "parts": [
+    {
+      "id": "corner",
+      "tag": "Blum ZSF.340E.M1 Угловое крепление фасада",
+      "select": {
+        "box": [
+          -201.2,
+          -141.7,
+          13.4,
+          101.4,
+          -276,
+          -177.8
+        ]
+      }
+    },
+    {
+      "id": "cover",
+      "tag": "Blum ZSF.340E.M1 Профиль (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          -191.6,
+          -154.3,
+          14.7,
+          83.7,
+          -33,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "angle",
+      "tag": "Blum ZSF.340E.M1 Уголок (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          -21.6,
+          -0.1,
+          0.3,
+          13.3,
+          -86.4,
+          -64.9
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      200.1,
+      100.1,
+      276.2
+    ],
+    "kind": "front-fixing",
+    "heightLetter": "M",
+    "descEn": "TANDEMBOX front fixing bracket, height M, EXPANDO, set, SPACE CORNER",
+    "tris": 960,
+    "src": "https://3dwarehouse.sketchup.com/model/df75f21a-0c41-4695-960e-bdbcb12c22b4 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEMBOX front fixing bracket, height M, EXPANDO, set, SPACE CORNER"
+}

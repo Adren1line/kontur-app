@@ -1,0 +1,146 @@
+{
+  "id": "blum-t60h4570",
+  "section": "furniture",
+  "type": "tipon",
+  "brand": "Blum",
+  "series": "TIP-ON BLUMOTION",
+  "art": "T60H4570",
+  "name": "Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый, тип L5, NL 450–650 мм, вес ящика 35–70 кг T60H4570",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "3_dunkelgrau": {
+      "tag": "Blum T60H4570 Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый, тип L5, NL 450–650 мм, вес ящика 35–70 кг",
+      "col": "#808080"
+    },
+    "grau_220": {
+      "tag": "Blum T60H4570 Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый, тип L5, NL 450–650 мм, вес ящика 35–70 кг",
+      "col": "#d2d2d2"
+    },
+    "far-ob_dg": {
+      "tag": "Blum T60H4570 Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый, тип L5, NL 450–650 мм, вес ящика 35–70 кг",
+      "col": "#828282"
+    },
+    "5_blum-orange": {
+      "tag": "Blum T60H4570 Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый, тип L5, NL 450–650 мм, вес ящика 35–70 кг",
+      "col": "#ff460a"
+    }
+  },
+  "parts": [
+    {
+      "id": "unit1",
+      "tag": "Blum T60H4570 Блок TIP-ON BLUMOTION",
+      "select": {
+        "box": [
+          3.2,
+          103.4,
+          0.9,
+          15.7,
+          -211.9,
+          4.1
+        ]
+      }
+    },
+    {
+      "id": "trigger1",
+      "tag": "Blum T60H4570 Толкатель (по составу набора: блок, толкатель, адаптер)",
+      "select": {
+        "box": [
+          23.1,
+          73.1,
+          -0.5,
+          11.9,
+          -338.7,
+          -250.7
+        ]
+      }
+    },
+    {
+      "id": "adapter1",
+      "tag": "Blum T60H4570 Адаптер вала синхронизации (как T60.000D)",
+      "select": {
+        "box": [
+          155,
+          188.2,
+          3.8,
+          12.1,
+          -13,
+          -4.7
+        ]
+      }
+    },
+    {
+      "id": "adapter2",
+      "tag": "Blum T60H4570 Адаптер вала синхронизации (как T60.000D)",
+      "select": {
+        "box": [
+          200.5,
+          233.7,
+          2,
+          10.2,
+          -14.8,
+          -6.5
+        ]
+      }
+    },
+    {
+      "id": "unit2",
+      "tag": "Blum T60H4570 Блок TIP-ON BLUMOTION",
+      "select": {
+        "box": [
+          249.1,
+          348.3,
+          -5.3,
+          8.8,
+          -217.1,
+          -1.1
+        ]
+      }
+    },
+    {
+      "id": "trigger2",
+      "tag": "Blum T60H4570 Толкатель (по составу набора: блок, толкатель, адаптер)",
+      "select": {
+        "box": [
+          272.9,
+          322.9,
+          -0.1,
+          12.3,
+          -347.5,
+          -259.5
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      344.1,
+      20,
+      350.7
+    ],
+    "kind": "tipon-set",
+    "nlRange": [
+      450,
+      650
+    ],
+    "tipType": "L5",
+    "weight": [
+      35,
+      70
+    ],
+    "sameFileAs": "T60H4540",
+    "descEn": "Set (TIP-ON BLUMOTION unit + trigger + Adapter), for MERIVOBOX, Type L5, NL=450-650 mm, Total weight of the drawer=35-70 kg, right+left",
+    "tris": 4152,
+    "src": "https://3dwarehouse.sketchup.com/model/8b9a49f7-9dc3-4257-b181-f7b9e0742689 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "tipOn": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "Set (TIP-ON BLUMOTION unit + trigger + Adapter), for MERIVOBOX, Type L5, NL=450-650 mm, Total weight of the drawer=35-70 kg, right+left"
+}

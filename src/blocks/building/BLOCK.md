@@ -34,7 +34,7 @@
 |---|---|---|
 | `S.wtypes` | samples 12, shell 10, agent 5, commands 5, io 2, view3d 2, network 1 | — |
 | `S.curWt` | shell 11, commands 6, view3d 1 | — |
-| `S.ceil` | hvac 28, electrical 21, finishes 20, furniture 20, commands 11, views 10, plumbing 6, agent 5, network 5, view3d 3, routing 2, shell 2, heating 1, io 1, mep 1, view2d 1 | — |
+| `S.ceil` | hvac 29, electrical 21, finishes 20, furniture 20, commands 11, views 10, plumbing 6, agent 5, network 5, view3d 3, routing 2, shell 2, heating 1, io 1, mep 1, view2d 1 | — |
 | `S.x.screed` | electrical 8, shell 2, io 1, plumbing 1 | — |
 | `S.x.wniche` | — | — |
 | `S.x.wbtn` | commands 2, shell 2 | — |

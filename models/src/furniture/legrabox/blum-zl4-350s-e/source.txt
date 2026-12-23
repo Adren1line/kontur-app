@@ -1,0 +1,3 @@
+ZL4.350S.E
+MERIVOBOX BOXCAP, NL=350 mm, Height E, right+left
+source: 3dwarehouse.sketchup.com/model/1635448f-4aa1-4a86-80e1-34be3cee1fd2 (BlumUSA, 3D Warehouse)

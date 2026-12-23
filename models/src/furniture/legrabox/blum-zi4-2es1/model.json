@@ -1,0 +1,118 @@
+{
+  "id": "blum-zi4-2es1",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "MERIVOBOX",
+  "art": "ZI4.2ES1",
+  "name": "Держатели передней панели внутреннего высокого ящика MERIVOBOX, комплект, высота E ZI4.2ES1",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "2_hellgrau": {
+      "tag": "Blum ZI4.2ES1 Держатели передней панели внутреннего высокого ящика MERIVOBOX, комплект, высота E",
+      "col": "#c0c0c0"
+    },
+    "grau_220": {
+      "tag": "Blum ZI4.2ES1 Держатели передней панели внутреннего высокого ящика MERIVOBOX, комплект, высота E",
+      "col": "#d2d2d2"
+    },
+    "color": {
+      "tag": "Blum ZI4.2ES1 Держатели передней панели внутреннего высокого ящика MERIVOBOX, комплект, высота E",
+      "col": "#7a7d80"
+    }
+  },
+  "parts": [
+    {
+      "id": "holder1",
+      "tag": "Blum ZI4.2ES1 Держатель передней панели (правый / левый — уточнить)",
+      "select": {
+        "box": [
+          -12.2,
+          53.6,
+          -4.1,
+          199.6,
+          -34.8,
+          6.4
+        ]
+      }
+    },
+    {
+      "id": "cap1",
+      "tag": "Blum ZI4.2ES1 Внутренняя заглушка",
+      "select": {
+        "box": [
+          105.7,
+          142.5,
+          127.9,
+          226.9,
+          -54.7,
+          -40.8
+        ]
+      }
+    },
+    {
+      "id": "cap2",
+      "tag": "Blum ZI4.2ES1 Внутренняя заглушка",
+      "select": {
+        "box": [
+          176.3,
+          213.1,
+          126.3,
+          225.3,
+          -57,
+          -43.1
+        ]
+      }
+    },
+    {
+      "id": "latch",
+      "tag": "Blum ZI4.2ES1 Фиксатор",
+      "select": {
+        "box": [
+          194.3,
+          215.3,
+          5.6,
+          13.8,
+          0.5,
+          16.5
+        ]
+      }
+    },
+    {
+      "id": "holder2",
+      "tag": "Blum ZI4.2ES1 Держатель передней панели (правый / левый — уточнить)",
+      "select": {
+        "box": [
+          267.8,
+          333.6,
+          -1.8,
+          201.6,
+          -44.9,
+          -2
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      344.8,
+      230,
+      72.5
+    ],
+    "kind": "inner-front-bracket",
+    "heightLetter": "E",
+    "descEn": "MERIVOBOX-45X front fixing bracket, height E, for interior roll-out, right+left",
+    "tris": 4114,
+    "src": "https://3dwarehouse.sketchup.com/model/29764035-f41f-4eb7-841e-d4f0747ed2b0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MERIVOBOX-45X front fixing bracket, height E, for interior roll-out, right+left"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "blum-zrf-2200-01",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEMBOX",
+  "art": "ZRF.2200.01",
+  "name": "Крепление релинга TANDEMBOX к фасаду в алюминиевой рамке ZRF.2200.01",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum ZRF.2200.01 Крепление релинга TANDEMBOX к фасаду в алюминиевой рамке",
+      "col": "#cccccc"
+    },
+    "default_face_material": {
+      "tag": "Blum ZRF.2200.01 Крепление релинга TANDEMBOX к фасаду в алюминиевой рамке",
+      "col": "#fafafa"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      12.6,
+      17.6,
+      15.6
+    ],
+    "kind": "gallery-connector",
+    "descEn": "TANDEMBOX gallery attachment for aluminum framed front",
+    "tris": 340,
+    "src": "https://3dwarehouse.sketchup.com/model/73bdfe05-11c8-49d6-838b-7e5482f277b7 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEMBOX gallery attachment for aluminum framed front"
+}

@@ -5,12 +5,13 @@
  */
 import { TAU } from '../../core/env.js';
 import { sanCap, sanLoft, sanStrip, seRing } from '../../core/loft.js';
-import { MB } from '../../core/mesh.js';
-import { backboxRow, skinPut, skinsName } from '../catalog/index.js';
+import { MB, meshState } from '../../core/mesh.js';
+import { backboxRow, libModelReady, skinGet, skinPut, skinsName } from '../catalog/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { devBackbox, putBackboxes } from './backboxes.js';
 import { GAL_FMAT, blkNorm, blkSize, mechHex, serKey, shade } from './device-series.js';
 import { MODK } from './devices.js';
+import { mechArt, mechPut, mechRec, mechSink } from './mech-models.js';
 
 /* детальные электроустановочные изделия: евророзетка (Schuko, заземляющие контакты, шторки), RJ45 (кейстоун, контакты, шторка),
    ТВ (F-разъём), USB, клавиши выключателей; рамки со скруглением. Светильники: споты (встраиваемые, накладные, гипсовые, скрытые для натяжного),
@@ -73,8 +74,10 @@ const MSTY = {
   gal: { base: 7.2, top: 9.6, rr: 0.5, r: 2.2, kt: 0, fTop: 8.6 },
   flush: { base: -2, top: 1.6, rr: 0.4, r: 2, kt: 0, fTop: 0 }
 };
+/** Gap between the face plate of a mechanism from the library and the window of the frame, mm (0,2 a side: neither a slit nor an overlap). */
+const WIN_GAP = 0.2;
 /* insert plate 56×56 */
-function insPlate(mb, cx, cz, st, col, a = 28, topTo) {
+function insPlate(mb, cx, cz, st, col, a = st.a || 28, topTo) {
   const T = topTo ?? st.top;
   const R = st.r,
     rr = st.rr;
@@ -119,14 +122,43 @@ function mechSocket2(mb, cx, cz, st, mc, k) {
     F.box(-23, -25, T - 0.3, -14, -21, T + 0.15, dark);
     F.box(14, -24.6, T - 0.3, 22, -21.6, T + 0.15, dark);
   }
-  if (k === 'sc') {
-    mb.tag('Крышка IP44 (откидная, прозрачная)');
-    const C0 = F.ring(27, 27, 5, T, 40),
-      C1 = F.ring(26, 26, 5, T + 16, 40),
-      C2 = F.ring(24, 24, 5, T + 19, 40);
-    sanLoft(mb, [C0, C1, C2], '#dfe6ee', false, true, 0.5);
-  }
   mb.smooth(false);
+}
+/** The hinged transparent cover IP44 over a socket with its face at T. */
+function lidIP44(mb, cx, cz, T) {
+  const F = faceMB(mb, cx, cz);
+  mb.smooth(true);
+  mb.tag('Крышка IP44 (откидная, прозрачная)');
+  const C0 = F.ring(27, 27, 5, T, 40),
+    C1 = F.ring(26, 26, 5, T + 16, 40),
+    C2 = F.ring(24, 24, 5, T + 19, 40);
+  sanLoft(mb, [C0, C1, C2], '#dfe6ee', false, true, 0.5);
+  mb.smooth(false);
+}
+/**
+ * A post with a mechanism of the library (mech-models.js): the model near the camera, its plain stand-in (mechSocket2 with the sizes of the model) from
+ * afar and while the file is loading. The part behind the finish — only with a backbox in the wall; on a phone (meshState.lite) — the face alone, always.
+ * @param {object} mb mesh builder
+ * @param {number} cx middle of the post
+ * @param {number} cz
+ * @param {object} rec record of the mechanism
+ * @param {{k:string, mc:string, sink:number, back:boolean}} o k — kind of the post, mc — the colour, sink — the shift into the wall, back — the part behind the finish
+ */
+function mechModel(mb, cx, cz, rec, o) {
+  const M = rec.meta,
+    red = o.k === 's32',
+    lite = meshState.lite,
+    ready = libModelReady(rec.id);
+  const col = id => (M.groups.face.includes(id) ? (red ? (id === 'cover' ? '#c94a3a' : '#b33f31') : o.mc) : null);
+  const groups = o.back && !lite ? ['face', 'inner', 'plate', 'back'] : ['face', 'inner'];
+  if (!lite) mb.lod('n');
+  mechPut(mb, rec, cx, cz, { groups, sink: o.sink, col });
+  if (!ready || !lite) {
+    mb.lod(ready ? 'f' : '');
+    const T = M.front - o.sink - 0.1;
+    mechSocket2(mb, cx, cz, { base: 0.1, top: T, rr: 0.4, r: M.coverR, a: M.cover / 2 - 0.05 }, o.mc, o.k);
+  }
+  mb.lod('');
 }
 function mechKey2(mb, cx, cz, st, mc, n, ind, kind) {
   const F = faceMB(mb, cx, cz);
@@ -236,8 +268,9 @@ function mechBlank2(mb, cx, cz, st, mc, k) {
   }
   mb.smooth(false);
 }
-/* frame: outer soft (AtlasDesign) or thin flat (ArtGallery) profile, one window per post */
-function frameS(mb, cx, cz, W, H, n, orient, fc, sk) {
+/* frame: outer soft (AtlasDesign) or thin flat (ArtGallery) profile, one window per post; recs — the records of the mechanisms with a model of their own
+   (the window goes by their face plate) */
+function frameS(mb, cx, cz, W, H, n, orient, fc, sk, recs = []) {
   const st = MSTY[sk] || MSTY.atlas;
   const T = st.fTop;
   const ring = (a, b, r, w) => fRing(cx, cz, rrRing2(cx, cz, a, b, r, w));
@@ -263,10 +296,11 @@ function frameS(mb, cx, cz, W, H, n, orient, fc, sk) {
     bh = orient === 'v' ? n * 35.5 : 35.5;
   const bb = ring(bw, bh, 0, T);
   sanStrip(mb, outer[outer.length - 1], bb, fc);
-  const wr = st.r + 0.6,
-    wa = 28.7;
   for (let i = 0; i < n; i++) {
     const o = (i - (n - 1) / 2) * 71;
+    const M = recs[i] && recs[i].meta,
+      wa = M ? M.cover / 2 + WIN_GAP : 28.7,
+      wr = M ? M.coverR + WIN_GAP : st.r + 0.6;
     const ux = orient === 'v' ? 0 : o,
       vz = orient === 'v' ? -o : 0;
     const rg = (a, b, r, w) => fRing(cx, cz, rrRing2(cx + ux, cz + vz, a, b, r, w));
@@ -291,6 +325,9 @@ export function blkMeshes(e) {
   const st = MSTY[sk] || MSTY.atlas;
   const fc = b.frameCol;
   const mc = mechHex(b);
+  const box = devBackbox(e);
+  const skinned = k => own && !!skinGet('el.mech.' + k);
+  const recs = Array.from({ length: n }, (_, i) => (skinned(b.mods[i]) ? null : mechRec(b.mods[i])));
   // the user's own frame model: made horizontal, a vertical block turns it
   const ownFrame =
     own &&
@@ -302,8 +339,8 @@ export function blkMeshes(e) {
       fc
     );
   if (sk !== 'flush' && !ownFrame) {
-    if (b.orient === 'v') frameS(mb, 0, z, 85, Wd, n, 'v', fc, own ? 'atlas' : sk);
-    else frameS(mb, 0, z, Wd, 85, n, 'h', fc, own ? 'atlas' : sk);
+    if (b.orient === 'v') frameS(mb, 0, z, 85, Wd, n, 'v', fc, own ? 'atlas' : sk, recs);
+    else frameS(mb, 0, z, Wd, 85, n, 'h', fc, own ? 'atlas' : sk, recs);
   }
   for (let i = 0; i < n; i++) {
     const k = b.mods[i] || 'blank';
@@ -316,6 +353,12 @@ export function blkMeshes(e) {
       skinPut(mb, 'el.mech.' + k, (x, y, zz) => [cx + x, y, cz + zz], (M.n || 'Механизм') + ' · ' + skinsName(), mc)
     )
       continue;
+    if (recs[i]) {
+      const sink = mechSink(b, recs[i], st.top, box);
+      mechModel(mb, cx, cz, recs[i], { k, mc, sink, back: !!box && (e.host != null || !e.id) });
+      if (k === 'sc') lidIP44(mb, cx, cz, recs[i].meta.front - sink);
+      continue;
+    }
     {
       const F = faceMB(mb, cx, cz);
       mb.tag('Суппорт механизма');
@@ -367,11 +410,18 @@ export function blkSpec(e, put) {
         r.ids.push(e.id);
       }
     );
-  for (const k of b.mods.slice(0, n))
-    put(S_, 'm' + k + b.series + b.col, { name: `${(MODK[k] || {}).n} · ${serN}, ${b.col}`, u: 'шт' }, r => {
-      r.q++;
-      r.ids.push(e.id);
-    });
+  for (const k of b.mods.slice(0, n)) {
+    const art = mechArt(b, k);
+    put(
+      S_,
+      'm' + k + b.series + b.col + art,
+      { name: `${(MODK[k] || {}).n} · ${serN}, ${b.col}${art ? ', ' + art : ''}`, u: 'шт' },
+      r => {
+        r.q++;
+        r.ids.push(e.id);
+      }
+    );
+  }
   if (sk === 'flush')
     put(S_, 'flush' + n, { name: 'Монтажная коробка скрытого монтажа под шпаклёвку (на пост)', u: 'шт' }, r => {
       r.q += n;

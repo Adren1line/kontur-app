@@ -206,16 +206,20 @@ const LIB_SMALL = 130;
  * Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror),
  * col (#rrggbb, optional) replaces the colour of every chunk, flat (optional) keeps the faces flat instead of smoothing the normals
  * (a plate with big flat faces: smoothing would smear the shade over the long triangles).
+ * opt.ownLod — the caller has set the level of detail (mb.lod) itself: a small model does not become near-only here; opt.seams — the smoothing keeps the
+ * edges between faces turned apart by more than this threshold (the cosine, mb.seams); opt.op — the opacity instead of the one of the model.
  */
-export function libModelPut(mb, m, ids, map, flip, col, flat) {
+export function libModelPut(mb, m, ids, map, flip, col, flat, opt = {}) {
   // a small model (a fitting, an end piece, a clip, a screw: every side up to LIB_SMALL) is a detail drawn only near the camera
   const bb = m.bbox,
-    small = !!bb && Math.max(bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]) <= LIB_SMALL,
+    small = !opt.ownLod && !!bb && Math.max(bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]) <= LIB_SMALL,
     det0 = small && mb.det ? mb.det() : false;
   if (small && mb.det) mb.det(true);
   mb.smooth(!flat);
+  if (opt.seams) mb.seams(opt.seams);
   for (const id of ids)
     for (const c of m.parts[id] || []) {
+      const op = opt.op ?? c.op;
       mb.tag(c.tag);
       const P = k => map(c.v[k * 3], c.v[k * 3 + 1], c.v[k * 3 + 2]);
       const pts = new Array(c.v.length / 3);
@@ -224,10 +228,11 @@ export function libModelPut(mb, m, ids, map, flip, col, flat) {
         const a = pts[c.i[t]],
           b = pts[c.i[t + 1]],
           d = pts[c.i[t + 2]];
-        if (flip) mb.tri3(col || c.col, a, d, b, c.op);
-        else mb.tri3(col || c.col, a, b, d, c.op);
+        if (flip) mb.tri3(col || c.col, a, d, b, op);
+        else mb.tri3(col || c.col, a, b, d, op);
       }
     }
+  if (opt.seams) mb.seams(0);
   mb.smooth(false);
   mb.tag('');
   if (small && mb.det) mb.det(det0);

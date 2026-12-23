@@ -24,7 +24,7 @@ import { pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { acPorts } from './ac-lines.js';
 import { ACD, ACP, acCap, acDim, acOutF, acYRange, acZ } from './air-conditioners.js';
-import { hvDim, hvZ, powerNear, unitPower } from './air-units.js';
+import { ahuGeo, hvDim, hvZ, powerNear, unitPower } from './air-units.js';
 
 /** Pipe system → group of the system (a pipe connects to a port of its own group). */
 const PIPE_G = { ot: 'ot', otr: 'ot', chs: 'ch', chr: 'ch', k: 'k' };
@@ -229,6 +229,8 @@ function ahuPorts(e) {
   const [L, W, H] = hvDim(e),
     z = hvZ(e),
     out = [];
+  const g = ahuGeo(e);
+  if (g) return ahuModelPorts(e, g, z);
   const sv = dirW(e, 0, -1, 0);
   out.push(
     mkPort(e, 'pwr', { x: L / 4, y: -W / 2 - 4, z: z + H * 0.2, n: '230 В (автоматика)', dir: sv, req: true }),
@@ -252,6 +254,28 @@ function ahuPorts(e) {
       req: true
     })
   );
+  return out;
+}
+/** Ports of an air handling unit with the model of the maker (g — ahuGeo): the cable entries and the drain at their places on the drawing. */
+function ahuModelPorts(e, g, z) {
+  const at = (q, o) => mkPort(e, o.k, { x: q.x, y: q.y, z: z + q.z, dir: dirW(e, ...q.dir), ...o });
+  const out = [
+    at(g.pwr, { k: 'pwr', n: '230 В (кабельный ввод)', req: true }),
+    at(g.ctl, { k: 'ctl', n: 'Кабель пульта', req: !!climCtl(e).wired })
+  ];
+  const sup = g.sp.find(q => q.role === 'sup');
+  out.push(
+    mkPort(e, 'sens', {
+      x: sup.x + sup.dir[0] * 140,
+      y: sup.y,
+      z: z + sup.z + sup.d / 2,
+      n: 'Датчик Т притока',
+      dir: [0, 0, 1],
+      req: false
+    })
+  );
+  if (g.drain)
+    out.push(at(g.drain, { k: 'drain', s: 'k', d: g.drain.d, n: `Др Ø${g.drain.d} (рекуператор)`, req: true }));
   return out;
 }
 /** The ports of a climate machine (a fan coil, an air conditioner with its outdoor unit, an air handling unit): [{ k, n, s, d, p, z, dir, req, out, inst, port }]; [] for anything else. */
@@ -335,9 +359,13 @@ export function climDrawPorts(e, ghost) {
   ctx.save();
   ctx.font = `9px ${TFONT}`;
   ctx.textAlign = 'left';
+  // ports one over another on the plan: the captions go in a column
+  const used = [];
   for (const { port: q, ok } of st) {
     const K = CL_PK[q.k] || { c: '#999' };
-    const s = w2s(q.p);
+    const s = w2s(q.p),
+      over = used.filter(u => Math.hypot(u.x - s.x, u.y - s.y) < 6).length;
+    used.push(s);
     ctx.fillStyle = K.c;
     ctx.strokeStyle = !ok && q.req ? '#e8584f' : '#fff';
     ctx.lineWidth = !ok && q.req ? 2 : 1;
@@ -345,7 +373,7 @@ export function climDrawPorts(e, ghost) {
     ctx.arc(s.x, s.y, 3.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    if (view.k > 0.09) ctx.fillText(q.n, s.x + 5, s.y - 4);
+    if (view.k > 0.09) ctx.fillText(q.n, s.x + 5, s.y - 4 + over * 11);
   }
   ctx.restore();
 }

@@ -1,0 +1,69 @@
+{
+  "id": "blum-zb4e000s",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "MERIVOBOX",
+  "art": "ZB4E000S",
+  "name": "Держатели задней стенки из ДСП MERIVOBOX, пара, высота E (209 мм) ZB4E000S",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum ZB4E000S Держатели задней стенки из ДСП MERIVOBOX, пара, высота E (209 мм)",
+      "col": "#ffffff"
+    }
+  },
+  "parts": [
+    {
+      "id": "backfix1",
+      "tag": "Blum ZB4E000S Держатель задней стенки (правый / левый — уточнить)",
+      "select": {
+        "box": [
+          -0.5,
+          26.3,
+          -0.5,
+          156.5,
+          -18.7,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "backfix2",
+      "tag": "Blum ZB4E000S Держатель задней стенки (правый / левый — уточнить)",
+      "select": {
+        "box": [
+          163.4,
+          190.2,
+          -0.5,
+          156.5,
+          -20.2,
+          -1
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      189.7,
+      156,
+      19.7
+    ],
+    "kind": "back-bracket",
+    "heightLetter": "E",
+    "height": 209,
+    "descEn": "MERIVOBOX-45X back fixing bracket, height E (209mm), right+left",
+    "tris": 2090,
+    "src": "https://3dwarehouse.sketchup.com/model/57e88bdb-bce6-4dd6-bd48-843a4de3c968 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MERIVOBOX-45X back fixing bracket, height E (209mm), right+left"
+}

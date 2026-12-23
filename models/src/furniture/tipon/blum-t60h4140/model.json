@@ -1,0 +1,149 @@
+{
+  "id": "blum-t60h4140",
+  "section": "furniture",
+  "type": "tipon",
+  "brand": "Blum",
+  "series": "TIP-ON BLUMOTION",
+  "art": "T60H4140",
+  "name": "Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый, тип S1, NL 270–300 мм, вес ящика 10–20 кг T60H4140",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "3_dunkelgrau": {
+      "tag": "Blum T60H4140 Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый, тип S1, NL 270–300 мм, вес ящика 10–20 кг",
+      "col": "#808080"
+    },
+    "grau_220": {
+      "tag": "Blum T60H4140 Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый, тип S1, NL 270–300 мм, вес ящика 10–20 кг",
+      "col": "#d2d2d2"
+    },
+    "far-ob_dg": {
+      "tag": "Blum T60H4140 Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый, тип S1, NL 270–300 мм, вес ящика 10–20 кг",
+      "col": "#828282"
+    },
+    "2_hellgrau": {
+      "tag": "Blum T60H4140 Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый, тип S1, NL 270–300 мм, вес ящика 10–20 кг",
+      "col": "#c0c0c0"
+    },
+    "08_blumorange": {
+      "tag": "Blum T60H4140 Набор TIP-ON BLUMOTION (блок + толкатель + адаптер) для MERIVOBOX, правый + левый, тип S1, NL 270–300 мм, вес ящика 10–20 кг",
+      "col": "#ff460a"
+    }
+  },
+  "parts": [
+    {
+      "id": "unit1",
+      "tag": "Blum T60H4140 Блок TIP-ON BLUMOTION",
+      "select": {
+        "box": [
+          -4.9,
+          94.6,
+          -8.4,
+          7.2,
+          -185.1,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "trigger1",
+      "tag": "Blum T60H4140 Толкатель (по составу набора: блок, толкатель, адаптер)",
+      "select": {
+        "box": [
+          23.1,
+          73.1,
+          -0.5,
+          11.9,
+          -307,
+          -219
+        ]
+      }
+    },
+    {
+      "id": "adapter1",
+      "tag": "Blum T60H4140 Адаптер вала синхронизации (как T60.000D)",
+      "select": {
+        "box": [
+          155,
+          188.2,
+          3.8,
+          12.1,
+          -13,
+          -4.7
+        ]
+      }
+    },
+    {
+      "id": "adapter2",
+      "tag": "Blum T60H4140 Адаптер вала синхронизации (как T60.000D)",
+      "select": {
+        "box": [
+          200.5,
+          233.7,
+          2,
+          10.2,
+          -14.8,
+          -6.5
+        ]
+      }
+    },
+    {
+      "id": "unit2",
+      "tag": "Blum T60H4140 Блок TIP-ON BLUMOTION",
+      "select": {
+        "box": [
+          263.4,
+          362.7,
+          -3.7,
+          10.4,
+          -186.3,
+          0.2
+        ]
+      }
+    },
+    {
+      "id": "trigger2",
+      "tag": "Blum T60H4140 Толкатель (по составу набора: блок, толкатель, адаптер)",
+      "select": {
+        "box": [
+          272.9,
+          322.9,
+          -0.1,
+          12.3,
+          -298.3,
+          -210.3
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      366.6,
+      19.7,
+      307.3
+    ],
+    "kind": "tipon-set",
+    "nlRange": [
+      270,
+      300
+    ],
+    "tipType": "S1",
+    "weight": [
+      10,
+      20
+    ],
+    "descEn": "Set (TIP-ON BLUMOTION unit + trigger + Adapter), for MERIVOBOX, Type S1, NL=270-300 mm, Total weight of the drawer=10-20 kg, right+left",
+    "tris": 4160,
+    "src": "https://3dwarehouse.sketchup.com/model/d11676eb-4d39-4e8e-a6ca-637326b12481 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "tipOn": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "Set (TIP-ON BLUMOTION unit + trigger + Adapter), for MERIVOBOX, Type S1, NL=270-300 mm, Total weight of the drawer=10-20 kg, right+left"
+}

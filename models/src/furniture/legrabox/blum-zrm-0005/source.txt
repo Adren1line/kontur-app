@@ -1,0 +1,3 @@
+ZRM.0005
+TANDEMBOX/METABOX METAFILE rail support bracket
+source: 3dwarehouse.sketchup.com/model/3fe7a34c-ec2f-4fe4-88bb-9babde9bf011 (BlumUSA, 3D Warehouse)

@@ -1,0 +1,50 @@
+{
+  "id": "blum-zr7-1080u",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "LEGRABOX",
+  "art": "ZR7.1080U",
+  "name": "Поперечный релинг LEGRABOX, под распил, CW до 1200 мм, длина 1080 мм ZR7.1080U",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "origin": [
+    -540,
+    132.48,
+    29.4
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum ZR7.1080U Поперечный релинг LEGRABOX, под распил, CW до 1200 мм, длина 1080 мм",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      1080,
+      16.8,
+      11.6
+    ],
+    "kind": "cross-rail",
+    "cw": 1200,
+    "length": 1080,
+    "descEn": "LEGRABOX cross gallery rail, up to CW=1200 mm, length=1080 mm, for cutting to size",
+    "tris": 92,
+    "src": "https://3dwarehouse.sketchup.com/model/749c8ea1-94bc-49cf-b37b-36887ef91e2c (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "originFile": [
+      -540,
+      132.48,
+      29.4
+    ],
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "LEGRABOX cross gallery rail, up to CW=1200 mm, length=1080 mm, for cutting to size"
+}

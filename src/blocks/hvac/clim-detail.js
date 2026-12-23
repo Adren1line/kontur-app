@@ -218,31 +218,7 @@ export function ahuDetail(e, mb, SP) {
   mb.box(-L / 4 + 30, sv - 74, H / 2 + 40, -L / 4 + 60, sv - 72, H / 2 + 56, '#3fbf6a');
   mb.box(L / 8 - 32, sv - 78, H / 2 - 6, L / 8 - 16, sv - 72, H / 2 + 6, CL_STEEL);
   mb.lod('');
-  mb.tag('Маркировка потоков');
-  const NM = {
-    oda: 'свежий воздух (улица)',
-    eha: 'удаляемый воздух (улица)',
-    sup: 'приток (в помещения)',
-    eta: 'вытяжка (из помещений)'
-  };
-  for (const q of SP) {
-    const col = q.role === 'sup' || q.role === 'oda' ? sysOf(e.sysS || '').col : sysOf(e.sysE || '').col;
-    mb.tag(`Маркировка: ${NM[q.role] || q.role}`);
-    const a = [q.x - q.dir[0] * 30, q.y - q.dir[1] * 30, q.z - q.dir[2] * 30],
-      b = [q.x - q.dir[0] * 44, q.y - q.dir[1] * 44, q.z - q.dir[2] * 44];
-    mb.tube(a, b, q.d / 2 + 7, q.role === 'oda' || q.role === 'eha' ? '#8a9199' : col, 24);
-  }
-  const ts = SP.find(q => q.role === 'sup');
-  if (e.tsens !== false && ts) {
-    mb.tag('Канальный датчик температуры притока');
-    const bx = ts.x + ts.dir[0] * 140,
-      by = ts.y + ts.dir[1] * 140,
-      bz = ts.z + ts.dir[2] * 140;
-    mb.lod('n');
-    mb.box(bx - 14, by - 14, bz + ts.d / 2, bx + 14, by + 14, bz + ts.d / 2 + 30, '#e9ebed');
-    mb.tube([bx, by, bz + ts.d / 2], [bx, by, bz - ts.d * 0.3], 3, CL_STEEL, 6);
-    mb.lod('');
-  }
+  ahuMarks(e, mb, SP);
   mb.tag('Слив конденсата Ø32 (дренажный патрубок с сифоном, рекуператор)');
   const dx = -L / 2 + 160,
     dy = sv + 120;
@@ -258,5 +234,41 @@ export function ahuDetail(e, mb, SP) {
   if (climCtl(e).wired) {
     mb.tag('Кабель пульта');
     mb.tube([L / 4 + 160, sv - 4, H * 0.2], [L / 4 + 160, sv - 120, H * 0.2], 4, CL_DARK, 6);
+  }
+}
+/** Coloured bands with the names of the flows on the spigots of an air handling unit and the duct sensor of the supply air. */
+export function ahuMarks(e, mb, SP) {
+  mb.tag('Маркировка потоков');
+  const NM = {
+    oda: 'свежий воздух (улица)',
+    eha: 'удаляемый воздух (улица)',
+    sup: 'приток (в помещения)',
+    eta: 'вытяжка (из помещений)'
+  };
+  for (const q of SP) {
+    const col = q.role === 'sup' || q.role === 'oda' ? sysOf(e.sysS || '').col : sysOf(e.sysE || '').col;
+    mb.tag(`Маркировка: ${NM[q.role] || q.role}`);
+    // on the short spigot of a machine with its model the band is close to the end
+    const k = q.ext != null ? [4, 14] : [30, 44];
+    const a = [q.x - q.dir[0] * k[0], q.y - q.dir[1] * k[0], q.z - q.dir[2] * k[0]],
+      b = [q.x - q.dir[0] * k[1], q.y - q.dir[1] * k[1], q.z - q.dir[2] * k[1]];
+    mb.tube(
+      a,
+      b,
+      q.ext != null ? (q.do || q.d) / 2 + 1.5 : q.d / 2 + 7,
+      q.role === 'oda' || q.role === 'eha' ? '#8a9199' : col,
+      24
+    );
+  }
+  const ts = SP.find(q => q.role === 'sup');
+  if (e.tsens !== false && ts) {
+    mb.tag('Канальный датчик температуры притока');
+    const bx = ts.x + ts.dir[0] * 140,
+      by = ts.y + ts.dir[1] * 140,
+      bz = ts.z + ts.dir[2] * 140;
+    mb.lod('n');
+    mb.box(bx - 14, by - 14, bz + ts.d / 2, bx + 14, by + 14, bz + ts.d / 2 + 30, '#e9ebed');
+    mb.tube([bx, by, bz + ts.d / 2], [bx, by, bz - ts.d * 0.3], 3, CL_STEEL, 6);
+    mb.lod('');
   }
 }

@@ -1,0 +1,39 @@
+{
+  "id": "blum-zaa-532c-bt",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEMBOX",
+  "art": "ZAA.532C.BT",
+  "name": "Заглушка TANDEMBOX прямоугольная, симметричная, с тиснением blum ZAA.532C.BT",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "Material-2": {
+      "tag": "Blum ZAA.532C.BT Заглушка TANDEMBOX прямоугольная, симметричная, с тиснением blum",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      3.3,
+      29.9,
+      75.7
+    ],
+    "kind": "cap",
+    "descEn": "TANDEMBOX cover cap, rectangular, non-handed, indented (blum)",
+    "tris": 1171,
+    "src": "https://3dwarehouse.sketchup.com/model/11540521-6149-4aa0-a497-a8aeba3753e2 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "nonHanded": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEMBOX cover cap, rectangular, non-handed, indented (blum)"
+}
