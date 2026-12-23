@@ -33,7 +33,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/finishes/index.js` (53 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (46 из 99) используются только внутри блока.
+Точка входа блока — `src/blocks/finishes/index.js` (58 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (55 из 113) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -51,6 +51,11 @@
 | `evrFind` | `src/blocks/finishes/evroplast.js` | shell (1) |
 | `evrInfoHtml` | `src/blocks/finishes/evroplast.js` | shell (1) |
 | `evrThumb` | `src/blocks/finishes/evroplast.js` | shell (1) |
+| `FG_PROFILES` | `src/blocks/finishes/fergipps.js` | shell (2) |
+| `fgFind` | `src/blocks/finishes/fergipps.js` | shell (1) |
+| `fgInfoHtml` | `src/blocks/finishes/fergipps.js` | shell (1) |
+| `fgSheetSvg` | `src/blocks/finishes/fergipps.js` | shell (1) |
+| `fgThumb` | `src/blocks/finishes/fergipps.js` | shell (1) |
 | `facePath` | `src/blocks/finishes/finish-path.js` | shell (1) |
 | `bindZones` | `src/blocks/finishes/finishing.js` | shell (1) |
 | `drawZonesPlan` | `src/blocks/finishes/finishing.js` | view2d (1) |
@@ -88,7 +93,7 @@
 | `trimChain` | `src/blocks/finishes/trims.js` | commands (1) |
 | `TRIMK` | `src/blocks/finishes/trims.js` | commands (1), furniture (1) |
 | `trimProfiles` | `src/blocks/finishes/trims.js` | building (1) |
-| `trimWallAdd` | `src/blocks/finishes/trims.js` | commands (1) |
+| `trimWallAdd` | `src/blocks/finishes/trims.js` | commands (1), shell (1) |
 | `trimWallPath` | `src/blocks/finishes/trims.js` | shell (1) |
 
 ## Зависимости
@@ -97,18 +102,18 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 13 / 97 | ок |
+| geometry | 0 | 14 / 101 | ок |
 | kernel | 0 | 7 / 13 | ок |
-| model | 1 | 14 / 62 | ок |
+| model | 1 | 15 / 63 | ок |
 | catalog | 2 | 1 / 1 | мимо depends |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 6 / 10 | ок |
 | routing | 2 | 3 / 3 | мимо depends |
 | spec | 2 | 2 / 3 | ок |
-| uikit | 2 | 10 / 28 | ок |
-| view2d | 2 | 6 / 15 | ок |
-| view3d | 2 | 5 / 8 | ок |
-| building | 3a | 15 / 72 | ок |
+| uikit | 2 | 11 / 30 | ок |
+| view2d | 2 | 7 / 16 | ок |
+| view3d | 2 | 5 / 9 | ок |
+| building | 3a | 16 / 77 | ок |
 | electrical | 3b | 2 / 2 | мимо depends, между 3b |
 | plumbing | 3b | 1 / 1 | мимо depends, между 3b |
 | shell | 4 | 2 / 2 | мимо depends, выше слоем |
@@ -135,11 +140,13 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/finishes/ceiling-edges.js` | 358 | What lies along the edges of a ceiling, and what follows from it: - corners of the outline: rounded, chamfered or notched (a quarter-circle cut out of an outer… |
-| `src/blocks/finishes/checks-finishes.js` | 173 | Checks of the finishes block (docs/validation.js runs them): tile layouts with narrow cuts, flush panels (chase, depth) in the wall zones, mirrors, curtain nic… |
-| `src/blocks/finishes/curtains.js` | 835 | Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling, ceiling plastic or aluminium rails, wall rods on brackets, wall profile rails,… |
+| `src/blocks/finishes/ceiling-edges.js` | 384 | What lies along the edges of a ceiling, and what follows from it: - corners of the outline: rounded, chamfered or notched (a quarter-circle cut out of an outer… |
+| `src/blocks/finishes/checks-finishes.js` | 216 | Checks of the finishes block (docs/validation.js runs them): tile layouts with narrow cuts, flush panels (chase, depth) in the wall zones, mirrors, curtain nic… |
+| `src/blocks/finishes/curtains.js` | 971 | Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling, ceiling plastic or aluminium rails, wall rods on brackets, wall profile rails,… |
 | `src/blocks/finishes/evroplast-db.js` | 20 | Сечения карнизов, плинтусов и молдингов Европласт (162 артикулов): генерируется tools/evroplast-profiles.js из DXF (models/inbox/evroplast) и models/src/interi… |
 | `src/blocks/finishes/evroplast.js` | 205 | Library of cornice, plinth and molding sections of Evroplast (from DXF, tools/evroplast-profiles.js): read-only profiles of the kind «trim» that are not stored… |
+| `src/blocks/finishes/fergipps-db.js` | 11 | Сечения профилей Fergipps / Interior Center (30): генерируется tools/fergipps-profiles.js по чертежам карточек каталога (https://interior-center.kz/tenevoy_pro… |
+| `src/blocks/finishes/fergipps.js` | 365 | Library of the aluminium profiles Fergipps / Interior Center (shadow gaps of a ceiling, hidden and micro plinths, joint profiles, curtain rails, light lines, a… |
 | `src/blocks/finishes/finish-path.js` | 290 | The face a wall finish lies on, as a developed strip: s runs along the face (mm), d is the depth outward from the structural face |
 | `src/blocks/finishes/finishing.js` | 1364 | Wall finishing: whole sides or zones, panels, areas and edges for the specification, the finishing tool |
 | `src/blocks/finishes/floor-cover.js` | 1787 | Floor coverings of a floor zone (floorz.cover): materials with their standard formats, layout generator (deck with offsets, English 1/2, 1/3, classic / double… |
@@ -151,10 +158,10 @@
 | `src/blocks/finishes/profiles-api.js` | 16 | Writes into the key S.profiles that the block `finishes` owns, as functions: other blocks call these instead of assigning S.profiles themselves |
 | `src/blocks/finishes/spec-finishes.js` | 42 | Specification section of the finishes block: the table «Отделка стен» — the surface finishes of the wall faces (paint, plaster, tiles …) and the finishing zone… |
 | `src/blocks/finishes/tiles.js` | 540 | Tile/porcelain layout generator: formats, joints, patterns, cuts, grout and glue |
-| `src/blocks/finishes/trims.js` | 1072 | Transition elements: plinths, shadow gaps, cornices |
+| `src/blocks/finishes/trims.js` | 1164 | Transition elements: plinths, shadow gaps, cornices |
 | `src/blocks/finishes/ved-finishes.js` | 215 | Source of ведомостей «Ведомость отделки помещений»: по помещению — покрытие пола (материал, раскладка, размер), стяжка, потолки (registry blocks/spec/ved-model) |
 
-Итого: 18 модулей, 10640 строк.
+Итого: 20 модулей, 11313 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -177,6 +184,7 @@
 - покрытие пола, узоры, переходы в проёмах → src/blocks/finishes/floor-cover
 - плинтус, карниз, теневой зазор, края потолка → src/blocks/finishes/trims, src/blocks/finishes/ceiling-edges
 - встраиваемый плинтус / карниз (паз в отделке и в стене, строки «— встраиваемый») → src/blocks/finishes/trims (`trimRecess`, `XT.trim.wallNiches` / `faceCut`), ved-finishes, checks-finishes (`trim-recessed`)
+- профили Fergipps (теневые, плинтусы, карнизы, свет), зазор листа, прорезь, лента в пазу → src/blocks/finishes/fergipps, tools/fergipps-profiles.js; docs/MODELS.md, карточка «Сечения профилей по чертежам-картинкам»
 - сечения Европласт, артикул, миниатюры, орнамент плинтуса → src/blocks/finishes/evroplast; новая пачка DXF — docs/MODELS.md, карточка «Сечения профилей производителя из DXF»
 - молдинги по стене → src/blocks/finishes/moldings, src/blocks/finishes/molding-editor
 - шторы и зеркала → src/blocks/finishes/curtains, src/blocks/finishes/mirrors

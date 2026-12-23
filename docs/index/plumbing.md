@@ -126,50 +126,50 @@ The sewer of the series Poloplast POLO-KAL NG as a system of the core of an asse
 | `pkaReducer` | 68 | — | The transition part that brings a plain end of DN `spig` into a socket of DN `sock`: a reducer of the series (PKR / PKRK) — its plain end `… |
 | `migrate.step(order 57)` | 287 | — | a project of an older version: its sewer risers (fixtures riserK) become the riser assemblies of the series (asm-riser.js) |
 
-### src/blocks/plumbing/asm-water-mep.js (658 строк)
+### src/blocks/plumbing/asm-water-mep.js (659 строк)
 
 What the water supply gives to the MEP mode besides its parts (asm-water.js): the bend of the PE-Xc pipe (a part 'bend': an arc of the radius R, the angle ang;…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `wtrAt` | 39 | — | The point A moved along d by s |
-| `wtrSub` | 41 | — | a − b |
-| `wtrDot` | 43 | — | The dot product |
-| `wtrX` | 45 | — | The cross product |
-| `wtrU` | 47 | — | A vector of the unit length |
-| `wtrInvVec` | 52 | — | The direction v of the level in the axes of the assembly (W — asmW) |
-| `wtrFrame` | 54 | — | An orthonormal frame [x, y, z] of a part whose axis z is the given unit vector |
-| `wtrIsClamp` | 60 | э | Is the part a holder set by hand |
-| `wtrBendPt` | 64 | — | The point of the arc of the bend pt at the angle t (rad) from its end a: the arc starts along r[2] and turns to r[0] |
-| `wtrBendPorts` | 76 | в | The two ports of a bend: a at its place (looks back along r[2]), b at the end of the arc (looks along the tangent) |
-| `wtrBendAxes` | 99 | — | The axis of a bend as segments [{ a, b, d }] (the plan symbol, the bodies, the stand-in in 3D): a step of 15° at most |
-| `wtrFlexPts` | 108 | — | The points of a free piece of the pipe (a part 'flex') in the axes of the assembly |
-| `wtrFlexPorts` | 111 | в | The two ports of a free piece of the pipe: at its first and its last point, looking out along its end segments (the kind of the bend: the p… |
-| `wtrPipeAxes` | 133 | в | The axis of a part of the pipe as segments [{ a, b, d }]: a free piece by its points, a bend by its arc |
-| `wtrPipeLen` | 141 | в | The length of the pipe of a part along its axis, mm: a piece, a bend (R · angle), a free piece (its polyline); 0 for a fitting |
-| `wtrPipeBuild` | 148 | в | The 3D of a bend or of a free piece: the tube of the pipe along its axis |
-| `wtrFlexRmin` | 163 | — | The smallest radius of the turns of a free piece of the pipe, mm (the circle through three of its points where the pipe turns by over 1°),… |
-| `wtrDet` | 180 | — | The determinant of a frame: negative for a mirrored part |
-| `wtrLibBuild` | 185 | в | The 3D of a library part or of a piece of a pipe: the PPR models are painted by the colour of the system (pipe-fit.js pprPaint), the rest a… |
-| `wtrClampSeat` | 206 | — | Finds the support of the holder pt of the assembly e again and writes its fixing: the place on the pipe by prm.s; the nearest wall or slab… |
-| `wtrClampAt` | 267 | э | A holder of the series on the pipe hostId of the assembly e at s mm from its end a (not yet in the assembly), fixed to the nearest wall, sl… |
-| `wtrClampTurn` | 287 | в | Turns the holder id about its pipe by deg degrees: the direction is then set by hand, the holder goes to the surface it meets |
-| `wtrClampWall` | 299 | в | Moves the point of the holder id on the surface to the point w (the axes of the assembly); null — back to the nearest support |
-| `wtrSettle` | 310 | в | After the pipes of the assembly changed: the holders follow their pipes and find their supports again; the holders of the deleted pipes go… |
-| `wtrClampOffer` | 319 | в | The offer of the holders by a step: the knowledge base has no source of the step of the holders of the water yet — nothing is offered, the… |
-| `wtrItem` | 324 | — | The fixing of a holder as an item of clamp-fix.js (the rod and its rows) |
-| `wtrClampBuild` | 333 | в | The 3D of a holder: the comb section or the PPR clip at the point of the pipe, the base to the support; a stand-off rod to a far wall |
-| `wtrClampReady` | 340 | в | The key of the 3D of a holder (it is drawn again when its support changes) |
-| `wtrClampSpec` | 342 | в | The specification row of a holder: the rows of the holders of the auto route (pipe-holders.js holderRows) |
-| `wtrRodRows` | 349 | в | The rows of the stand-off rods of the holders far from their walls (a holder screwed on needs no rod: its screw is a part of the holder) |
-| `wtrMoreRows` | 355 | в | The rows of the pipe ends docked with a fixture without a fitting (as the auto route counts such an end: «Водорозетка / угольник настенный… |
-| `wtrChecks` | 386 | в | The checks of the water over the assembly e: a bend under the least radius (5·D: BEND_K, «Изгиб труб PE-Xc»), a pipe end or a press port do… |
-| `wtrXPort` | 435 | в | The kind and the direction of a water port of another element the assembly docks with: a thread of a fixture or of the manifold ('fixw'); t… |
-| `wtrAutoPipes` | 442 | в | The water pipes of the auto route of the level (every medium: the variant «water» is one for them) |
-| `wtrAutoPlan` | 447 | — | The pipe e of the auto route as the pieces of an assembly: { jobs (the fittings of the sites it takes part in, pipe-fit.js), paths (the 3D… |
-| `wtrPathParts` | 466 | — | A polyline of a pipe (the axes of the assembly) as parts: the straight stretches not shorter than 4·D (and 60 mm) that are not chords of an… |
-| `wtrLinkAll` | 555 | — | Links every two free ports of the assembly a that meet (≤ 3 mm, looking at each other) and whose joint the rules allow |
-| `wtrFromAuto` | 581 | в | Fills the assembly a with the auto route of its medium and makes the assemblies of the other media of the route (the hot water, the recircu… |
+| `wtrAt` | 40 | — | The point A moved along d by s |
+| `wtrSub` | 42 | — | a − b |
+| `wtrDot` | 44 | — | The dot product |
+| `wtrX` | 46 | — | The cross product |
+| `wtrU` | 48 | — | A vector of the unit length |
+| `wtrInvVec` | 53 | — | The direction v of the level in the axes of the assembly (W — asmW) |
+| `wtrFrame` | 55 | — | An orthonormal frame [x, y, z] of a part whose axis z is the given unit vector |
+| `wtrIsClamp` | 61 | э | Is the part a holder set by hand |
+| `wtrBendPt` | 65 | — | The point of the arc of the bend pt at the angle t (rad) from its end a: the arc starts along r[2] and turns to r[0] |
+| `wtrBendPorts` | 77 | в | The two ports of a bend: a at its place (looks back along r[2]), b at the end of the arc (looks along the tangent) |
+| `wtrBendAxes` | 100 | — | The axis of a bend as segments [{ a, b, d }] (the plan symbol, the bodies, the stand-in in 3D): a step of 15° at most |
+| `wtrFlexPts` | 109 | — | The points of a free piece of the pipe (a part 'flex') in the axes of the assembly |
+| `wtrFlexPorts` | 112 | в | The two ports of a free piece of the pipe: at its first and its last point, looking out along its end segments (the kind of the bend: the p… |
+| `wtrPipeAxes` | 134 | в | The axis of a part of the pipe as segments [{ a, b, d }]: a free piece by its points, a bend by its arc |
+| `wtrPipeLen` | 142 | в | The length of the pipe of a part along its axis, mm: a piece, a bend (R · angle), a free piece (its polyline); 0 for a fitting |
+| `wtrPipeBuild` | 149 | в | The 3D of a bend or of a free piece: the tube of the pipe along its axis |
+| `wtrFlexRmin` | 164 | — | The smallest radius of the turns of a free piece of the pipe, mm (the circle through three of its points where the pipe turns by over 1°),… |
+| `wtrDet` | 181 | — | The determinant of a frame: negative for a mirrored part |
+| `wtrLibBuild` | 186 | в | The 3D of a library part or of a piece of a pipe: the PPR models are painted by the colour of the system (pipe-fit.js pprPaint), the rest a… |
+| `wtrClampSeat` | 207 | — | Finds the support of the holder pt of the assembly e again and writes its fixing: the place on the pipe by prm.s; the nearest wall or slab… |
+| `wtrClampAt` | 268 | э | A holder of the series on the pipe hostId of the assembly e at s mm from its end a (not yet in the assembly), fixed to the nearest wall, sl… |
+| `wtrClampTurn` | 288 | в | Turns the holder id about its pipe by deg degrees: the direction is then set by hand, the holder goes to the surface it meets |
+| `wtrClampWall` | 300 | в | Moves the point of the holder id on the surface to the point w (the axes of the assembly); null — back to the nearest support |
+| `wtrSettle` | 311 | в | After the pipes of the assembly changed: the holders follow their pipes and find their supports again; the holders of the deleted pipes go… |
+| `wtrClampOffer` | 320 | в | The offer of the holders by a step: the knowledge base has no source of the step of the holders of the water yet — nothing is offered, the… |
+| `wtrItem` | 325 | — | The fixing of a holder as an item of clamp-fix.js (the rod and its rows) |
+| `wtrClampBuild` | 334 | в | The 3D of a holder: the comb section or the PPR clip at the point of the pipe, the base to the support; a stand-off rod to a far wall |
+| `wtrClampReady` | 341 | в | The key of the 3D of a holder (it is drawn again when its support changes) |
+| `wtrClampSpec` | 343 | в | The specification row of a holder: the rows of the holders of the auto route (pipe-holders.js holderRows) |
+| `wtrRodRows` | 350 | в | The rows of the stand-off rods of the holders far from their walls (a holder screwed on needs no rod: its screw is a part of the holder) |
+| `wtrMoreRows` | 356 | в | The rows of the pipe ends docked with a fixture without a fitting (as the auto route counts such an end: «Водорозетка / угольник настенный… |
+| `wtrChecks` | 387 | в | The checks of the water over the assembly e: a bend under the least radius (5·D: BEND_K, «Изгиб труб PE-Xc»), a pipe end or a press port do… |
+| `wtrXPort` | 436 | в | The kind and the direction of a water port of another element the assembly docks with: a thread of a fixture or of the manifold ('fixw'); t… |
+| `wtrAutoPipes` | 443 | в | The water pipes of the auto route of the level (every medium: the variant «water» is one for them) |
+| `wtrAutoPlan` | 448 | — | The pipe e of the auto route as the pieces of an assembly: { jobs (the fittings of the sites it takes part in, pipe-fit.js), paths (the 3D… |
+| `wtrPathParts` | 467 | — | A polyline of a pipe (the axes of the assembly) as parts: the straight stretches not shorter than 4·D (and 60 mm) that are not chords of an… |
+| `wtrLinkAll` | 556 | — | Links every two free ports of the assembly a that meet (≤ 3 mm, looking at each other) and whose joint the rules allow |
+| `wtrFromAuto` | 582 | в | Fills the assembly a with the auto route of its medium and makes the assemblies of the other media of the route (the hot water, the recircu… |
 
 ### src/blocks/plumbing/asm-water.js (626 строк)
 
@@ -1028,34 +1028,35 @@ The pipes and the frames of the framed walls: the bodies the pipes and the riser
 | `pipeWallIssues` | 155 | в | The one rule «труба и стена» for an element of a route: the chases of a pipe laid in a solid wall and the clashes with the frame of a frame… |
 | `pipeLiningHits` | 171 | — | The clashes of the pipe e with the frames of the linings that stand off their base: [{ mm (how deep into the frame), p, w, msg }] |
 
-### src/blocks/plumbing/pipe-holders.js (459 строк)
+### src/blocks/plumbing/pipe-holders.js (465 строк)
 
 Holders of water / heating pipes by the material (owner 2026-12-05), in place of the dark generic clips: - PPR: the clip support of PP-R pipes — single (one pi…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `holderKind` | 39 | в | The family of holders of the pipe: 'ppr', 'pex' or null (the generic clips as before) |
-| `pprSingle` | 45 | — | Sizes of the single PPR clip for Ø d (a diameter outside the table is sized by the same proportions) |
-| `holderPitch` | 53 | э | The distance between the axes of the pipe e and a pipe o next to it in a row of holders, or 0 (the generic pitch): two equal PPR pipes that… |
-| `holdOff` | 62 | — | The least distance from a holder to a fitting of the pipe Ø d along the pipe (a turn, a tee, a joint, an end): 50 mm + half the diameter |
-| `holderKeepOut` | 69 | — | The places of the pipe e where a holder must not stand (owner 2026-12-05: «держатели не должны задевать фурнитуру»): circles in the plan [{… |
-| `holderClear` | 87 | в | True when a holder of the pipe e may stand at the plan point (x, y): outside the keep-out places (holderKeepOut) |
-| `hcross` | 92 | — | Cross product a × b |
-| `pipeHolders` | 98 | в | The holders of the pipe e: [{ t: 's' (PPR single) \| 'd' (PPR double, owned by the first pipe of the pair) \| 'x' (a PEX comb section), p (th… |
-| `holderTakesClamp` | 162 | в | True for a single clamp place of the pipe that a holder takes (a level run of a PPR / PEX pipe): the generic ring is not drawn there |
-| `holderRows` | 166 | в | Specification rows of the holders of the pipe: [{ key, name, q }] |
-| `holderClampCount` | 181 | в | The number of single clamp places of the pipe taken by the holders (they leave the generic row «Клипса / хомут крепления») |
-| `hpt` | 186 | — | A point in the frame of the holder h: a across (N), b towards the base (W), c along the pipe (U) |
-| `triOut` | 192 | — | A triangle with its normal turned to the side of the vector d (the faces look outwards: the light and the shadows need it) |
-| `hvec` | 200 | — | The world vector of the profile vector [a, b] with the part c along the pipe |
-| `bandExtrude` | 209 | — | Extrudes a band of the profile along the pipe: out / inn — the two sides of the band in the plane of the section ([a, b], the same count, p… |
-| `fanExtrude` | 244 | — | Extrudes a profile that is seen whole from the point o (a fan): poly — [a, b] round the outline, w — the width along the pipe |
-| `pprCradle` | 262 | — | The profile of a PPR clip round the axis at the offset n0 across, extruded along the pipe (the outline of the drawing: a spring ring open a… |
-| `pprBase` | 313 | — | The base of a PPR clip from n0 to n1 (rounded ends) with the dovetail tail of the modular joint on the n1 side and its socket on the n0 side |
-| `pexSection` | 365 | — | One section of the PE comb holder: the profile (a block with the round seat of the pipe, open away from the base) extruded along the pipe |
-| `holderTop` | 397 | э | The distance from the axis of a pipe Ø d to the base of its holder (the face that stands on the wall or the slab), mm: the single PPR clip… |
-| `holderDrawOne` | 408 | в | One holder set by hand (a fastener of an assembly of the MEP mode, asm-water-mep.js): the single PPR clip or one section of the PE comb, dr… |
-| `drawHolders` | 424 | в | Draws the holders of the pipe e; at(p) → { p } brings a clamp point onto the real 3D path (or null) |
+| `holderKind` | 41 | в | The family of holders of the pipe: 'ppr', 'pex' or null (the generic clips as before) |
+| `pprSingle` | 47 | — | Sizes of the single PPR clip for Ø d (a diameter outside the table is sized by the same proportions) |
+| `holderPitch` | 55 | э | The distance between the axes of the pipe e and a pipe o next to it in a row of holders, or 0 (the generic pitch): two equal PPR pipes that… |
+| `holdOff` | 64 | — | The least distance from a holder to a fitting of the pipe Ø d along the pipe (a turn, a tee, a joint, an end): 50 mm + half the diameter |
+| `holderKeepOut` | 71 | — | The places of the pipe e where a holder must not stand (owner 2026-12-05: «держатели не должны задевать фурнитуру»): circles in the plan [{… |
+| `holderClear` | 89 | в | True when a holder of the pipe e may stand at the plan point (x, y): outside the keep-out places (holderKeepOut) |
+| `hcross` | 94 | — | Cross product a × b |
+| `pipeHolders` | 100 | в | The holders of the pipe e: [{ t: 's' (PPR single) \| 'd' (PPR double, owned by the first pipe of the pair) \| 'x' (a PEX comb section), p (th… |
+| `holderTakesClamp` | 164 | в | True for a single clamp place of the pipe that a holder takes (a level run of a PPR / PEX pipe): the generic ring is not drawn there |
+| `holderKey` | 168 | в | The key of the readiness of the holder models of the pipe (XT.pipe.k3; a loaded model rebuilds the pipe) |
+| `holderRows` | 170 | в | Specification rows of the holders of the pipe: [{ key, name, q }] |
+| `holderClampCount` | 185 | в | The number of single clamp places of the pipe taken by the holders (they leave the generic row «Клипса / хомут крепления») |
+| `hpt` | 190 | — | A point in the frame of the holder h: a across (N), b towards the base (W), c along the pipe (U) |
+| `triOut` | 196 | — | A triangle with its normal turned to the side of the vector d (the faces look outwards: the light and the shadows need it) |
+| `hvec` | 204 | — | The world vector of the profile vector [a, b] with the part c along the pipe |
+| `bandExtrude` | 213 | — | Extrudes a band of the profile along the pipe: out / inn — the two sides of the band in the plane of the section ([a, b], the same count, p… |
+| `fanExtrude` | 248 | — | Extrudes a profile that is seen whole from the point o (a fan): poly — [a, b] round the outline, w — the width along the pipe |
+| `pprCradle` | 266 | — | The profile of a PPR clip round the axis at the offset n0 across, extruded along the pipe (the outline of the drawing: a spring ring open a… |
+| `pprBase` | 317 | — | The base of a PPR clip from n0 to n1 (rounded ends) with the dovetail tail of the modular joint on the n1 side and its socket on the n0 side |
+| `pexSection` | 369 | — | One section of the PE comb holder: the profile (a block with the round seat of the pipe, open away from the base) extruded along the pipe |
+| `holderTop` | 401 | э | The distance from the axis of a pipe Ø d to the base of its holder (the face that stands on the wall or the slab), mm: the single PPR clip… |
+| `holderDrawOne` | 412 | в | One holder set by hand (a fastener of an assembly of the MEP mode, asm-water-mep.js): the single PPR clip or one section of the PE comb, dr… |
+| `drawHolders` | 429 | в | Draws the holders of the pipe e; at(p) → { p } brings a clamp point onto the real 3D path (or null) |
 
 ### src/blocks/plumbing/pipe-inwall.js (720 строк)
 
@@ -1128,7 +1129,7 @@ Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees
 | `pipeTeesOf` | 436 | в |  |
 | `initPipeNetwork` | 442 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/plumbing/pipes.js (1818 строк)
+### src/blocks/plumbing/pipes.js (1819 строк)
 
 Pipes: systems, materials, catalogue fittings, the pipe element type
 
@@ -1171,12 +1172,12 @@ Pipes: systems, materials, catalogue fittings, the pipe element type
 | `pipeZRoom` | 917 | в | The room of the axis of a pipe over its start point: between the top of the slab of the floor under it and the underside of the slab over i… |
 | `pipeLabelBoxes` | 929 | — | The screen boxes of the captions of a pipe on the plan: the line label (system, Ø, length, slope), the heights at the risers and the radii… |
 | `XT.pipe` | 988 | — |  |
-| `pipePicker` | 1677 | — |  |
-| `pipePath3` | 1769 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
-| `pipeAxis3` | 1779 | в | The 3D axis of the pipe exactly as the model draws it: the points of `pipePath3` (the arcs of the turns with the radii of the bend plan, th… |
-| `pipeFittings` | 1788 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
-| `defineTools: clamps` | 1794 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
-| `defineTools: pipe` | 1806 | — | Трубопровод ХВС/ГВС/К |
+| `pipePicker` | 1678 | — |  |
+| `pipePath3` | 1770 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
+| `pipeAxis3` | 1780 | в | The 3D axis of the pipe exactly as the model draws it: the points of `pipePath3` (the arcs of the turns with the radii of the bend plan, th… |
+| `pipeFittings` | 1789 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
+| `defineTools: clamps` | 1795 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
+| `defineTools: pipe` | 1807 | — | Трубопровод ХВС/ГВС/К |
 
 ### src/blocks/plumbing/plumb-cat.js (87 строк)
 

@@ -20,6 +20,7 @@ import {
   polyArea,
   polyCentroid,
   rotP,
+  segPt,
   sub
 } from '../../../core/geom.js';
 import { MB } from '../../../core/mesh.js';
@@ -102,6 +103,8 @@ const STR_PROF = {
 };
 const STR_MAT = { pvc: 'ПВХ-плёнка', fab: 'Тканевое полотно' };
 const STR_FIN = { mat: 'матовое', sat: 'сатиновое', gl: 'глянцевое' };
+/** Thickness of the plasterboard of a ceiling, mm: the sheet (12,5 or 9,5 by the property `sht`) × the layers. */
+export const ceilTh = e => (+e.sht === 9.5 ? 9.5 : SH_T) * (e.layers || 1);
 /** Outline of the ceiling with rounded corners: rOut for convex corners, rIn for inner (concave) ones. */
 function ceilPts(e) {
   return ceilCut(e).pts;
@@ -294,13 +297,29 @@ export function ceilLayout(e) {
   const A = (Math.abs(polyArea(ceilPts(e))) - cutv.holes.reduce((t, h) => t + Math.abs(polyArea(h)), 0)) / 1e6,
     Pm =
       [cutv.pts, ...cutv.holes].reduce((t, l) => t + closedSegs(l).reduce((a, s) => a + dist(s.a, s.b), 0), 0) / 1000;
-  const frame = ceilFrameEdges(e).map(f => ({ ...f, ra: R.to(f.a), rb: R.to(f.b) }));
+  // the edges held by a profile of the library (a fin on the sheet, fixed to the wall or by angles): no perimeter track there
+  const profE = [cutv.pts, ...cutv.holes].flatMap(l =>
+    closedSegs(l)
+      .map(s => {
+        const h =
+          e.kind === 'gkl' &&
+          ((XT.trim && XT.trim.ceilEdge && XT.trim.ceilEdge(s.a, s.b)) ||
+            ceilFrameEdges(e).find(f => f.kind === 'prof' && dist(f.a, s.a) + dist(f.b, s.b) < 1));
+        return h ? { ra: R.to(s.a), rb: R.to(s.b), len: dist(s.a, s.b), back: h.back || 0 } : null;
+      })
+      .filter(Boolean)
+  );
+  const frame = ceilFrameEdges(e)
+    .filter(f => f.kind !== 'prof')
+    .map(f => ({ ...f, ra: R.to(f.a), rb: R.to(f.b) }));
   const r = {
     A,
     Pm,
     R,
     poly,
     holes,
+    profE,
+    profL: profE.reduce((t, f) => t + f.len, 0) / 1000,
     frame,
     frameL: frame.reduce((t, f) => t + f.len, 0) / 1000,
     hangTrack: 0,
@@ -344,6 +363,11 @@ export function ceilLayout(e) {
   const sC = e.stepC || 500,
     sB = e.stepB || 1000,
     sH = e.stepH || 900;
+  // a bar stops 30 mm short of the edge, behind the body of a profile that goes over the sheet (ТВ50)
+  const inset = q => {
+    const f = profE.find(f => f.back && dist(segPt(f.ra, f.rb, q), q) < 2);
+    return f ? Math.max(30, f.back + 3) : 30;
+  };
   const pswap = loops.map(l => l.map(swapXY));
   // a profile that runs along the edge track of a niche (within 80 mm) or is a stub next to it is carried by the track
   const nearTrack = (a, b) => {
@@ -363,11 +387,11 @@ export function ceilLayout(e) {
   };
   for (let x = x0 + sC / 2; x < x1; x += sC)
     for (const [a, b] of polyHits(pswap, x))
-      if (!nearTrack(P(x, a + 30), P(x, b - 30))) r.bear.push([P(x, a + 30), P(x, b - 30)]);
+      if (!nearTrack(P(x, a + 30), P(x, b - 30))) r.bear.push([P(x, a + inset(P(x, a))), P(x, b - inset(P(x, b)))]);
   for (let y = y0 + sB / 2; y < y1; y += sB)
     for (const [a, b] of polyHits(loops, y)) {
       if (nearTrack(P(a + 30, y), P(b - 30, y))) continue;
-      r.base.push([P(a + 30, y), P(b - 30, y)]);
+      r.base.push([P(a + inset(P(a, y)), y), P(b - inset(P(b, y)), y)]);
       for (let x = a + 150; x < b; x += sH) r.hang.push(P(x, y));
     }
   // hangers along the edge track of a niche: every 600 mm at most, from end to end
@@ -476,7 +500,7 @@ function ceilCaption(e) {
 }
 function buildCeil3(e) {
   if (e.pts.length < 3) return null;
-  const th = e.kind === 'gkl' ? SH_T * (e.layers || 1) : e.kind === 'stretch' ? 2 : 3;
+  const th = e.kind === 'gkl' ? ceilTh(e) : e.kind === 'stretch' ? 2 : 3;
   const col =
     e.kind === 'gkl'
       ? (e.fin && e.fin.col) || '#f1f0ea'
@@ -500,7 +524,7 @@ function buildCeil3(e) {
   // boards: free edges up to the slab, steps to the neighbouring ceilings (in world z: lowered by e.z)
   const bmb = MB((x, y, zz) => [x, y, zz - e.z]);
   bmb.tag(e.kind === 'gkl' ? 'Короб / перепад ГКЛ' : 'Перепад потолка');
-  ceilBoardsMesh(e, bmb, col, e.kind === 'gkl' ? SH_T * (e.layers || 1) : 12.5);
+  ceilBoardsMesh(e, bmb, col, e.kind === 'gkl' ? ceilTh(e) : 12.5);
   const bm = bmb.meshes();
   if (bm.length) groupAddMesh(g, meshGroup(bm, { edges: true }));
   return g;
@@ -536,7 +560,7 @@ function clipRect(poly, x0, y0, x1, y1) {
  * the flag `hkAlways` of the ceiling («Всегда подвес с зажимом на тяге») puts the clamp hanger everywhere. Hangers along the edge track of a niche (they carry `d`) stay direct.
  */
 function ceilHanger(e) {
-  const th = SH_T * (e.layers || 1) + (e.sys === 'П112' ? 27 : 0);
+  const th = ceilTh(e) + (e.sys === 'П112' ? 27 : 0);
   const gap = Math.max(1, (e.gap || 100) - th);
   const reach =
     directReach((profileInfo('gp-hanger-u') || {}).meta, (profileInfo('gp-pp-60x27') || {}).meta) || BRK.direct.maxGap;
@@ -552,7 +576,7 @@ function buildCeilParts3(e) {
   const mb = MB(xf);
   const z = e.z;
   if (e.kind === 'gkl') {
-    const th = SH_T * (e.layers || 1);
+    const th = ceilTh(e);
     mb.tag('Листы ГКЛ');
     const scol = (SHEETS[e.sheet] || SHEETS['ГКЛ']).col;
     for (const c of r.cells) {
@@ -620,6 +644,7 @@ function buildCeilParts3(e) {
       for (let i = 0; i < pts.length; i++) {
         const a = pts[i],
           b = pts[(i + 1) % pts.length];
+        if (r.profE.some(f => dist(f.ra, a) + dist(f.rb, b) < 1)) continue;
         const u = nrm(sub(b, a)),
           n = P(-u.y, u.x),
           L = dist(a, b);
@@ -642,7 +667,7 @@ function buildCeilParts3(e) {
       }
     mb.tag('Короб / перепад ГКЛ');
     const xfW = MB();
-    ceilBoardsMesh(e, xfW, scol, SH_T * (e.layers || 1));
+    ceilBoardsMesh(e, xfW, scol, ceilTh(e));
     for (const m of xfW.meshes()) {
       // boards are built in world plan coordinates: back into the rotated frame of this builder
       const pos = m.pos,
@@ -740,7 +765,15 @@ XT.ceil = {
     drawCeilPlan(e, color, o, ghost, col);
     if (!ghost) ovDraw('ceilgrid', () => drawCeilLightsOverlay(e, o));
   },
-  k3: e => [ceilLightsKey(e), ceilBoards(e).map(b => [b.a, b.b, b.z0, b.z1]), e.sep, e.cOut, e.cIn],
+  k3: e => [
+    ceilCut(e).pts,
+    ceilCut(e).holes,
+    ceilLightsKey(e),
+    ceilBoards(e).map(b => [b.a, b.b, b.z0, b.z1]),
+    e.sep,
+    e.cOut,
+    e.cIn
+  ],
   build3(e) {
     const g = buildCeil3(e);
     if (g) addCeilSpotHoles(e, g);
@@ -810,6 +843,15 @@ XT.ceil = {
             [
               [1, '1'],
               [2, '2']
+            ]
+          ],
+          [
+            'Толщина листа, мм',
+            'sht',
+            's',
+            [
+              ['', '12,5'],
+              [9.5, '9,5']
             ]
           ],
           [
@@ -917,8 +959,8 @@ XT.ceil = {
     if (e.kind === 'gkl') {
       put(
         S_,
-        'c' + e.sys + e.layers + e.sheet,
-        { name: `Потолок ${e.sys}, ${e.layers}×${SHEETS[e.sheet].n}`, u: 'м²' },
+        'c' + e.sys + e.layers + e.sheet + (e.sht || ''),
+        { name: `Потолок ${e.sys}, ${e.layers}×${SHEETS[e.sheet].n}${+e.sht === 9.5 ? ' 9,5 мм' : ''}`, u: 'м²' },
         x => {
           x.q += r.A;
           x.ids.push(e.id);
@@ -934,10 +976,15 @@ XT.ceil = {
         return (rc.sheetsRaw || 0) + ((q_.A + q_.nA) * (c.layers || 1) * 1.1) / (1.2 * 2.5);
       };
       if (grp[0] === e)
-        put(S_, 'cs' + e.sheet, { name: `Лист ${SHEETS[e.sheet].n} 1200×2500×12,5 (по раскрою)`, u: 'шт' }, x => {
-          x.q += Math.ceil(grp.reduce((a, c) => a + sheetRaw(c), 0));
-          for (const c of grp) x.ids.push(c.id);
-        });
+        put(
+          S_,
+          'cs' + e.sheet + (e.sht || ''),
+          { name: `Лист ${SHEETS[e.sheet].n} 1200×2500×${+e.sht === 9.5 ? '9,5' : '12,5'} (по раскрою)`, u: 'шт' },
+          x => {
+            x.q += Math.ceil(grp.reduce((a, c) => a + sheetRaw(c), 0));
+            for (const c of grp) x.ids.push(c.id);
+          }
+        );
       // bars of standard lengths from the real pieces of the layout (profile-stock.js): «шт × длина», the metres are for reference, the mass by the table
       const chunk = (B, c) => {
         const o = [];
@@ -986,9 +1033,9 @@ XT.ceil = {
         );
       }
       // the perimeter track without the niche edges (they have their own lines below): the edges of the contour, scaled by the joints cut out
-      const pnTot = Math.max(0, r.Pm - ceilJointLen(e) - r.frameL) + 2 * bq.L;
+      const pnTot = Math.max(0, r.Pm - ceilJointLen(e) - r.frameL - r.profL) + 2 * bq.L;
       const edges = [r.poly, ...r.holes].flatMap(pts => pts.map((a, i) => dist(a, pts[(i + 1) % pts.length])));
-      const kE = r.Pm > 0 ? Math.max(0, Math.max(0, r.Pm - ceilJointLen(e) - r.frameL)) / r.Pm : 0;
+      const kE = r.Pm > 0 ? Math.max(0, Math.max(0, r.Pm - ceilJointLen(e) - r.frameL - r.profL)) / r.Pm : 0;
       const pnPieces = edges.map(l => l * kE).concat(chunk(2 * bq.L, 3000));
       const pnPlan = barPlan(pnPieces);
       if (pnPlan.n) {

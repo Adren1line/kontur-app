@@ -19,7 +19,8 @@ import { esc, grpOpts, log } from '../uikit/index.js';
 import { captionBoxRot, drawWire, wireCaption } from '../view2d/index.js';
 import { buildWire3 } from '../view3d/index.js';
 import { wireHopsKey } from './cable-hops.js';
-import { wireColor } from './cables.js';
+import { gofraFor, wireColor } from './cables.js';
+import { clipReady } from './conduit-clips.js';
 import { devZEff } from './dev-height.js';
 import { MODK } from './devices.js';
 import { jbWireKey } from './junction-boxes.js';
@@ -92,7 +93,7 @@ XT.wire = {
       e.flex || 0,
       e.tap || 0,
       e.mat || 0,
-      [wireColor(e), S.elec.eng !== false ? wireRouteKey(e) : 0, e.method, e.cable],
+      [wireColor(e), S.elec.eng !== false ? wireRouteKey(e) : 0, e.method, e.cable, clipReady(gofraFor(e.cable))],
       e.group != null ? groupOf(e.group).col : 0,
       e.sys ? sysOf(e.sys).col : 0,
       zs

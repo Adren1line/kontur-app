@@ -93,7 +93,7 @@ setTimeout(() => {
       clipModel(mb, [0, 0, 0], [1, 0], 20, 1);
       const ms = mb.meshes();
       meshState.lite = false;
-      ok(ms.length > 0 && ms.every(m => m.lod !== 'n'), 'lite: only the simple body');
+      ok(ms.length > 0 && ms.every(m => m.lod !== 'n' || m.det), 'lite: only the simple body');
     }
 
     // ---- 2. routes

@@ -94,7 +94,7 @@
 | building | 3a | 16 / 125 | ок |
 | drafting | 3a | 11 / 38 | ок |
 | electrical | 3b | 7 / 58 | ок |
-| finishes | 3b | 3 / 12 | ок |
+| finishes | 3b | 3 / 19 | ок |
 | furniture | 3b | 1 / 21 | ок |
 | heating | 3b | 1 / 2 | ок |
 | hvac | 3b | 3 / 31 | ок |
@@ -125,7 +125,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 1337 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 1348 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 327 | Command line: log, prompt, input parsing, history |
@@ -147,7 +147,7 @@
 | `src/ui/object-dialog.js` | 617 | Object settings dialog: form + 3D / exploded preview |
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
 | `src/ui/pointer.js` | 569 | Pointer input on the plan: pan, zoom, pinch, selection, grips |
-| `src/ui/profiles-dialog.js` | 589 | Profiles dialog |
+| `src/ui/profiles-dialog.js` | 600 | Profiles dialog |
 | `src/ui/properties.js` | 829 | Properties panel of the selection |
 | `src/ui/recovery-ui.js` | 145 | Questions about the saved project: what to do after a start that did not finish (a hang while drawing the first frame), what to do when the same project is ope… |
 | `src/ui/responsive.js` | 475 | Phones, tablets and laptops with a touchpad |
@@ -170,7 +170,7 @@
 | `src/ui/wall-types-dialog.js` | 983 | Wall types dialog |
 | `src/ui/workspaces.js` | 540 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 44 модулей, 17909 строк.
+Итого: 44 модулей, 17931 строк.
 <!-- auto:end -->
 
 ## Инварианты

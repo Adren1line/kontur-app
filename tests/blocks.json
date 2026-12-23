@@ -3281,5 +3281,27 @@
   "1901-ac1-ducted-browser.test.js": [
     "hvac",
     "catalog"
+  ],
+  "1920-cl1-clip-models.test.js": [
+    "electrical",
+    "plumbing"
+  ],
+  "1921-cl1-clips-browser.test.js": [
+    "electrical",
+    "plumbing"
+  ],
+  "1915-fergipps-profiles.test.js": [
+    "finishes",
+    "building",
+    "electrical",
+    "hvac",
+    "checks"
+  ],
+  "1916-fergipps-browser.test.js": [
+    "finishes",
+    "building",
+    "electrical",
+    "hvac",
+    "view3d"
   ]
 }

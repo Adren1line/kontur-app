@@ -135,7 +135,15 @@ import {
   wireRoute,
   wireZRange
 } from '../blocks/electrical/index.js';
-import { facePath, initLayoutView, openMoldingEditor, trimWallPath } from '../blocks/finishes/index.js';
+import {
+  FG_PROFILES,
+  facePath,
+  fgSheetSvg,
+  initLayoutView,
+  openMoldingEditor,
+  trimWallAdd,
+  trimWallPath
+} from '../blocks/finishes/index.js';
 import {
   K3,
   KD,
@@ -663,6 +671,9 @@ function xBoot() {
       hiddenDoorFor,
       facePath,
       trimWallPath,
+      trimWallAdd,
+      fgSheetSvg,
+      fgProfiles: () => FG_PROFILES,
       sheetPreset,
       cbDefaults,
       openSheetEditor,

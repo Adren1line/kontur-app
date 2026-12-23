@@ -13,10 +13,12 @@ import { XT } from '../../core/xt.js';
 import { PK, byId, getProf, joinsAll, profOpts, wallInfo } from '../building/index.js';
 import { defineTools, startCmd } from '../commands/index.js';
 import { plen } from '../routing/index.js';
-import { log, xGroups } from '../uikit/index.js';
+import { log, openWindow, xGroups } from '../uikit/index.js';
 import { offsetLine, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup, sweepProfile } from '../view3d/index.js';
+import { ceilEdgeProfile } from './ceiling-edges.js';
 import { evrInfoHtml, evrOrnament, evrOrnamentAdd } from './evroplast.js';
+import { fgCut, fgFind, fgInfoHtml, fgLed, fgLit, fgProf, fgSheetSvg, fgShift, fgSpec } from './fergipps.js';
 import { facePath, faceSamples, finAt } from './finish-path.js';
 
 /* ---------- transition elements: plinths, shadow gaps, cornices ---------- */
@@ -29,7 +31,9 @@ export const TRIMK = {
   curtain: { n: 'Карниз для штор (шина)', zone: 'ceil', prof: 'tr_curtain', bar: 3000 },
   led: { n: 'Профиль LED угловой', zone: 'ceil', prof: 'tr_led', bar: 2000 },
   ledR: { n: 'Профиль LED встраиваемый в потолок', zone: 'ceil', prof: 'tr_ledR', bar: 2000 },
-  molding: { n: 'Молдинг настенный', zone: 'wall', prof: 'tr_molding', bar: 2000 }
+  molding: { n: 'Молдинг настенный', zone: 'wall', prof: 'tr_molding', bar: 2000 },
+  joint: { n: 'Разделительный профиль потолка (шов, щель)', zone: 'ceil', prof: 'fg_rp12', bar: 3000 },
+  jointW: { n: 'Разделительный профиль стены (шов отделки)', zone: 'wall', prof: 'fg_p11w', bar: 3000 }
 };
 /** The sections of the built-in profiles before v50 (to recognise unedited copies in documents). */
 const TRIM_OLD = {
@@ -41,12 +45,16 @@ const TRIM_OLD = {
 };
 /**
  * Sections to choose for a trim: the document's and the built-in ones, and of a manufacturer's library only those of the zone of the trim
- * (a plinth section has its flat on the floor, a cornice one on the ceiling — in the other zone it would hang upside down).
+ * (a plinth section has its flat on the floor, a cornice one on the ceiling — in the other zone it would hang upside down) and, when the library
+ * names them (`kinds`), of the kinds the section is made for.
  */
 function trimProfOpts(e) {
   const lib = new Set(
     profOpts('trim')
-      .filter(o => getProf(o[0], 'trim').lib && getProf(o[0], 'trim').zone !== e.zone)
+      .filter(o => {
+        const p = getProf(o[0], 'trim');
+        return p.lib && (p.zone !== e.zone || (p.kinds && !p.kinds.includes(e.kind)));
+      })
       .map(o => o[0])
   );
   return profOpts('trim').filter(o => !lib.has(o[0]) || o[0] === e.prof);
@@ -377,14 +385,16 @@ export function trimRecess(e) {
         const zc = ceil ? z - 40 : +e.z || 40;
         let fin = Infinity;
         for (const s_ of [x0, (x0 + x1) / 2, x1]) fin = Math.min(fin, finAt(w, W.side, s_, zc));
-        const depth = -box.x0;
+        const depth = -box.x0,
+          fg = fgProf(e);
         r = {
           w: w.id,
           side: W.side,
           x0,
           x1,
           z0: ceil ? z - box.y1 : z + box.y0,
-          z1: ceil ? z - box.y0 : z + box.y1,
+          // a plinth with a shelf: the facing comes down to the shelf, the plate over it stays behind the facing
+          z1: ceil ? z - box.y0 : z + (fg && fg.cutTop ? fg.cutTop : box.y1),
           depth,
           fin,
           body: Math.max(0, Math.round((depth - fin) * 10) / 10)
@@ -725,6 +735,49 @@ function trimRecessRows(e) {
     rows.push(['Сечение', 'размеры условные, не из паспорта производителя — уточнить (артикул, размеры)', 'r']);
   return rows;
 }
+/** Rows of the panel for a section of Fergipps: the data of the drawing, the colour of the card, the bar, the gap, the diffuser, a mismatch of the sheet. */
+function fgRows(e) {
+  const p = fgProf(e);
+  const rows = [['Данные сечения', fgInfoHtml(p), 'r']];
+  if (p.cols.length > 1 || p.cols[0][1] !== e.color)
+    rows.push([
+      'Цвет изготовителя',
+      'color',
+      's',
+      [...p.cols.map(([n, c]) => [c, n]), ...(p.cols.some(c => c[1] === e.color) ? [] : [[e.color, 'свой']])]
+    ]);
+  if (p.lens.length > 1) rows.push(['Хлыст, мм', 'bar', 's', p.lens.map(v => [v, fmt(v)])]);
+  if (p.gapMax) rows.push([`Зазор у стены, мм (${fmt(p.gap)}–${fmt(p.gapMax)})`, 'gapw', 'n']);
+  if (p.parts.some(q => q.dif))
+    rows.push([
+      'Рассеиватель',
+      'dif',
+      's',
+      [
+        ['', 'установлен'],
+        ['no', 'нет']
+      ]
+    ]);
+  if (p.led.length)
+    rows.push(['Лента', fgLit(e) ? 'установлена («Подсветка»)' : 'нет — кнопка «Лента в профиль»', 'r']);
+  return rows;
+}
+/** Puts an LED strip into the profile: a line of the tool «Подсветка» that follows the profile (its own profile is not counted). */
+function trimLed(e) {
+  if (!fgProf(e) || !fgProf(e).led.length || fgLit(e)) return;
+  pushUndo();
+  XT.ledline.srcAdd(e);
+  changed();
+  log('Лента установлена в профиль: мощность, питание и группа — в её свойствах');
+}
+/** The window with all the sections of the library in one scale. */
+function trimSheet() {
+  openWindow({
+    title: 'Профили Fergipps / Interior Center',
+    size: 'l',
+    body: '<div style="overflow:auto;max-height:75vh">' + fgSheetSvg() + '</div>'
+  });
+}
 XT.trim = {
   layer: 'Переходные элементы',
   prims: e => {
@@ -823,7 +876,26 @@ XT.trim = {
         ctx.restore();
       });
   },
-  k3: e => [getProf(e.prof, 'trim'), e.zone === 'ceil' ? S.ceil : 0, e.wall ? JSON.stringify(trimWallPath(e)) : 0],
+  k3: e => [
+    getProf(e.prof, 'trim'),
+    e.zone === 'ceil' ? S.ceil : 0,
+    e.wall ? JSON.stringify(trimWallPath(e)) : 0,
+    fgProf(e) ? [fgLit(e), e.dif, e.gapw] : 0
+  ],
+  /** A profile in the field of a ceiling (a light line, a joint, a curtain rail) and one at a wall that is not a shadow gap: the sheet ends at its fins. */
+  cut: (e, where) => {
+    const p = where === 'ceil' && e.zone === 'ceil' ? fgProf(e) : null;
+    return p && p.seat && e.kind !== 'shadowC' ? fgCut(trimPath(e), p, e.side === 'R' ? 1 : -1) : null;
+  },
+  /** The edge of the ceiling along a profile is held by the profile: no board of a niche and no perimeter track. */
+  cutFrame: (e, where) => (where === 'ceil' && XT.trim.cut(e, where) ? { depth: 0, kind: 'prof' } : null),
+  /** The place of the LED strip in the section: the tool «Подсветка» (led-lines.js) puts the strip there. */
+  ledSegs: e => {
+    const p = fgProf(e);
+    if (!p || !p.led.length) return null;
+    const z = +e.z || 0;
+    return fgLed(trimPath(e), p, e.side === 'R' ? 1 : -1, fgShift(e, p), Y => (e.zone === 'ceil' ? z - Y : z + Y));
+  },
   build3(e) {
     let pr = getProf(e.prof, 'trim');
     if (pr.id !== e.prof) pr = trimProfiles().find(p => p.id === e.prof) || pr;
@@ -832,7 +904,10 @@ XT.trim = {
     if (D && D.parts && !pr.parts && TRIM_OLD[pr.id] === JSON.stringify(pr.pts)) pr = D;
     const W0 = (pr.an && pr.an.W) || [0, 0];
     const sg = e.side === 'R' ? 1 : -1;
-    const pts = pr.pts.map(([x, y]) => [(x - W0[0]) * sg, y - W0[1]]);
+    const fg = fgProf(e),
+      dx = fgShift(e, fg),
+      lit = !!fg && fgLit(e);
+    const pts = pr.pts.map(([x, y]) => [(x - W0[0] + dx) * sg, y - W0[1]]);
     const z = e.z;
     const zone = e.zone;
     const mb = MB((a, b, c) => [a, c, b]);
@@ -848,11 +923,12 @@ XT.trim = {
     }
     // details of the section: the shadow inside, the diffuser, the LED strip
     for (const pt of pr.parts || []) {
-      mb.tag(pr.name + ' · деталь');
+      if (pt.dif && e.dif === 'no') continue;
+      mb.tag(pr.name + (fg ? (pt.n ? ' · ' + pt.n : '') : ' · деталь'));
       sweepProfile(
         mb,
-        pt.pts.map(([x, y]) => [(x - W0[0]) * sg, y - W0[1]]),
-        pt.color,
+        pt.pts.map(([x, y]) => [(x - W0[0] + dx) * sg, y - W0[1]]),
+        pt.dif && lit ? '#fff3c4' : pt.color || e.color || pr.color,
         trimPath(e),
         Y => (zone === 'ceil' ? z - Y : z + Y)
       );
@@ -868,7 +944,11 @@ XT.trim = {
         [
           ['Вид', 'kind', 's', Object.entries(TRIMK).map(([k, v]) => [k, v.n])],
           ['Сечение', 'prof', 'sf', trimProfOpts(e)],
-          ...(getProf(e.prof, 'trim').lib ? [['Данные сечения', evrInfoHtml(getProf(e.prof, 'trim')), 'r']] : []),
+          ...(fgProf(e)
+            ? fgRows(e)
+            : getProf(e.prof, 'trim').lib
+              ? [['Данные сечения', evrInfoHtml(getProf(e.prof, 'trim')), 'r']]
+              : []),
           [
             'Сторона помещения',
             'side',
@@ -893,13 +973,15 @@ XT.trim = {
         ]
       ]
     ]) +
-    `<div class="btnrow">${e.wall ? '<button class="btn pri" data-xa="trimchain" title="Поставить такой же элемент на соседние стены, соединённые с этой концами (дуги, скругления, углы)">Продолжить по соседним стенам</button>' : ''}<button class="btn" data-xa="trimgap" title="Две точки на элементе — участок между ними удаляется">Удалить участок…</button>${e.wall ? '<button class="btn" data-xa="trimfree" title="Сделать обычной ломаной: правка вершин, как при ручном вводе">Отвязать от стены</button>' : ''}<button class="btn" data-xa="profiles">Сечения (DXF)…</button></div>`,
+    `<div class="btnrow">${e.wall ? '<button class="btn pri" data-xa="trimchain" title="Поставить такой же элемент на соседние стены, соединённые с этой концами (дуги, скругления, углы)">Продолжить по соседним стенам</button>' : ''}<button class="btn" data-xa="trimgap" title="Две точки на элементе — участок между ними удаляется">Удалить участок…</button>${e.wall ? '<button class="btn" data-xa="trimfree" title="Сделать обычной ломаной: правка вершин, как при ручном вводе">Отвязать от стены</button>' : ''}${fgProf(e) && fgProf(e).led.length && !fgLit(e) ? '<button class="btn" data-xa="trimled" title="LED-лента в пазу профиля (инструмент «Подсветка»)">Лента в профиль</button>' : ''}${fgProf(e) ? '<button class="btn" data-xa="trimsheet" title="Все сечения Fergipps в одном масштабе с размерами">Лист «Профили»</button>' : ''}<button class="btn" data-xa="profiles">Сечения (DXF)…</button></div>`,
   action(e, a) {
     if (a === 'trimgap') {
       mkTrimGap.e = e;
       startCmd('trimgap');
       return;
     }
+    if (a === 'trimled') return trimLed(e);
+    if (a === 'trimsheet') return trimSheet();
     if (a === 'trimfree' && e.wall) {
       pushUndo();
       trimFree(e, e);
@@ -923,6 +1005,7 @@ XT.trim = {
       pts: [],
       color: e.color
     };
+    for (const k of ['rec', 'dif', 'gapw', 'bar']) if (e[k] !== undefined) tpl[k] = e[k];
     for (const [ww, sd] of trimChain(w, e.wall.side)) n += trimWallAdd(e.kind, ww, sd, tpl).length;
     changed();
     log(n ? `Добавлено по соседним стенам: ${n}` : 'Соседние стены уже с этим элементом');
@@ -940,11 +1023,14 @@ XT.trim = {
       e.color = getProf(k.prof, 'trim').color;
     }
     if (p === 'prof') e.color = getProf(v, 'trim').color;
+    // a section made for a groove (a hidden plinth of the library) sits in the finish at once
+    if ((p === 'prof' || p === 'kind') && fgProf(e)) e.rec = !!fgProf(e).inset || undefined;
   },
   spec(e, put) {
     const k = TRIMK[e.kind] || { n: 'Профиль', bar: 2500 };
     const pr = getProf(e.prof, 'trim');
     const L = trimLen(e);
+    const fg = fgProf(e);
     // a recessed profile (the groove in the finish) is its own set of rows: «— встраиваемый», the corners by kind, the connectors
     const rc = e.rec ? ' — встраиваемый' : '',
       rk = e.rec ? 'r' : '';
@@ -953,16 +1039,17 @@ XT.trim = {
     const fx = bent ? ' — гибкий (радиусный)' : '';
     // a library section (Evroplast): the name is the article name, the bars are the length of its bar (none when it is unknown)
     const bar = pr.lib ? pr.len : k.bar;
-    put(
-      'Переходные элементы',
-      't' + e.prof + (bent ? 'f' : '') + rk,
-      { name: (pr.lib ? `${pr.name}${fx}` : `${k.n}: ${pr.name}${fx}`) + rc, u: 'м' },
-      r => {
-        r.q += L / 1000;
-        r.ids.push(e.id);
-      }
-    );
-    if (bar)
+    if (!fg)
+      put(
+        'Переходные элементы',
+        't' + e.prof + (bent ? 'f' : '') + rk,
+        { name: (pr.lib ? `${pr.name}${fx}` : `${k.n}: ${pr.name}${fx}`) + rc, u: 'м' },
+        r => {
+          r.q += L / 1000;
+          r.ids.push(e.id);
+        }
+      );
+    if (bar && !fg)
       put(
         'Переходные элементы',
         'tb' + e.prof + (bent ? 'f' : '') + rk,
@@ -981,6 +1068,7 @@ XT.trim = {
       : e.flex
         ? 0
         : Math.max(0, e.pts.length - (e.closed ? 0 : 2));
+    if (fg) return fgSpec(e, fg, L, corners, put);
     const caps = W ? (W.w0 ? 0 : 1) + (W.w1 ? 0 : 1) : e.closed ? 0 : 2;
     if (e.rec) {
       // a recessed profile: inner and outer corners apart (the corners of the walls), the end caps, the connectors between the bars
@@ -1070,3 +1158,7 @@ XT.trim.faceCut = (e, w, side) => {
   if (!r || r.w !== w.id || Math.sign(r.side) !== Math.sign(side) || r.fin <= 0.05) return null;
   return { x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1 };
 };
+/** The library profile that holds the edge a→b of a plasterboard sheet (see ceiling-edges.js). */
+XT.trim.ceilEdge = (a, b) => ceilEdgeProfile(a, b);
+/** The sections of Fergipps by a part of the name (the input of the command ПРОФИЛЬ). */
+XT.trim.findProf = s => fgFind(s);

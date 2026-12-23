@@ -19,8 +19,9 @@ import { defineTools } from '../commands/index.js';
 import { nearestWallFace } from '../electrical/index.js';
 import { log, xGroups } from '../uikit/index.js';
 import { captionBoxRot, pathPoly, w2s } from '../view2d/index.js';
-import { meshGroup } from '../view3d/index.js';
+import { meshGroup, sweepProfile } from '../view3d/index.js';
 import { ceilNicheTaken } from './ceiling-edges.js';
+import { fgCut, fgInfoHtml, fgLed, fgLit, fgProf, fgSpec } from './fergipps.js';
 
 /** Kinds of rails: name, where it hangs, row gap, profile size, standard bar lengths (mm). */
 var CRK = {
@@ -79,8 +80,52 @@ var CRK = {
     w: 20,
     h: 30,
     bars: [2000, 2400, 3000, 3600, 4000]
+  },
+  // rails of Fergipps: the section, the place of the rows, the slot in the ceiling and the bar are the library's (fergipps.js); `off` is the axis of the profile
+  fg_ok40: {
+    n: 'Скрытый карниз Fergipps ОК40 (щель 6 мм)',
+    ceil: true,
+    prof: 'fg_ok40',
+    gap: 26,
+    w: 22,
+    h: 0,
+    bars: [2000]
+  },
+  fg_sk60: {
+    n: 'Скрытый карниз Fergipps СК60, 2 ряда, подсветка',
+    ceil: true,
+    prof: 'fg_sk60',
+    gap: 26,
+    w: 22,
+    h: 0,
+    bars: [2000]
+  },
+  fg_m02: {
+    n: 'Модульный карниз Fergipps М02 + 2×Б01 в потолке, 2 ряда',
+    ceil: true,
+    prof: 'fg_m02-mid',
+    gap: 30,
+    w: 22,
+    h: 0,
+    bars: [2000]
+  },
+  fg_m02w: {
+    n: 'Модульный карниз Fergipps М02 + Б01 у стены, 2 ряда',
+    ceil: true,
+    prof: 'fg_m02-wall',
+    gap: 30,
+    w: 22,
+    h: 0,
+    bars: [2000]
   }
 };
+/** The library section of a rail (Fergipps), or null for the rails of the program. */
+const crFg = e => {
+  const K = CRK[e.kind];
+  return K && K.prof ? fgProf(K) : null;
+};
+/** The axis of the library section from the wall face, mm: at a wall — the wall itself, else `off`, not closer than the profile fits. */
+const crFgOff = (e, p) => (p.mid ? Math.max(p.bb[1] + 2, +e.off || 0) : 0);
 const CR_NICHE_D = 100;
 
 function crU(e) {
@@ -91,12 +136,18 @@ function crU(e) {
 /** Axis offsets of the rows from the wall face. */
 function crRows(e) {
   const K = CRK[e.kind] || CRK.ceil_pl;
+  const fg = crFg(e);
+  if (fg) return fg.rows.map(r => crFgOff(e, fg) + r);
   const g = +e.gap || K.gap;
   return Array.from({ length: Math.max(1, Math.min(3, e.rows | 0 || 1)) }, (_, i) => (+e.off || 0) + i * g);
 }
+/** Y of the bottom of the runner grooves of a library section, mm down from the sheet (negative — above it). */
+const crFgRail = p => ({ ok40: 0, sk60: -54.48, 'm02-mid': -57.28, 'm02-wall': -57.28 })[p.art] || 0;
 /** Height of the rail top: the ceiling plane, the top of the niche, or the rod axis on the wall. */
 function crZ(e) {
   const K = CRK[e.kind] || CRK.ceil_pl;
+  // a library rail: the bottom of the grooves for the runners
+  if (K.prof) return (+e.ceil || S.ceil) - crFgRail(crFg(e));
   if (K.niche) return (+e.ceil || S.ceil) + CR_NICHE_D;
   return +e.z || (K.ceil ? S.ceil : S.ceil - 150);
 }
@@ -160,6 +211,7 @@ XT.curtain = {
   zLim: (e, k) => {
     const K = CRK[e.kind] || CRK.ceil_pl;
     const p = mid(e.a, e.b);
+    if (K.prof) return k === 'ceil' ? { hi: spanTop(p) + crFg(e).bb[2], why: 'низа плиты' } : null;
     if (K.niche) return k === 'ceil' ? { hi: spanTop(p) - CR_NICHE_D, why: 'низа плиты' } : null;
     return k === 'z' ? { hi: spanTop(p, { fin: true }), why: 'чистового потолка' } : null;
   },
@@ -167,6 +219,15 @@ XT.curtain = {
   // a rail hidden in a niche (plasterboard) or in a stretch ceiling: every ceiling it touches stops at the niche
   cut: (e, where) => {
     const K = CRK[e.kind] || CRK.ceil_pl;
+    const fg = where === 'ceil' ? crFg(e) : null;
+    if (fg) {
+      const o = crFgOff(e, fg);
+      return fgCut(
+        [e.a, e.b].map(q => add(q, mul(crU(e).n, o))),
+        fg,
+        -1
+      );
+    }
     if (where !== 'ceil' || !K.niche) return null;
     const { u, n } = crU(e);
     const w = crNicheW(e);
@@ -177,6 +238,7 @@ XT.curtain = {
   // the niche has its own frame: edge track, hangers, a board of the niche depth (ceilings read it, see ceilFrameEdges)
   cutFrame: (e, where) => {
     const K = CRK[e.kind] || CRK.ceil_pl;
+    if (where === 'ceil' && K.prof) return { depth: 0, kind: 'prof' };
     return where === 'ceil' && K.niche ? { depth: crNicheD(e), kind: K.niche } : null;
   },
   prims: e => [{ t: 's', a: e.a, b: e.b }],
@@ -236,7 +298,14 @@ XT.curtain = {
     }
     ctx.restore();
   },
-  k3: e => [S.ceil, JSON.stringify(e), ceilNicheTaken(e.id)],
+  k3: e => [S.ceil, JSON.stringify(e), ceilNicheTaken(e.id), crFg(e) ? fgLit(e) : 0],
+  /** The strip in the groove of a library section with lighting (СК60, Б01): the tool «Подсветка» puts it there. */
+  ledSegs: e => {
+    const p = crFg(e);
+    if (!p || !p.led.length) return null;
+    const z = +e.ceil || S.ceil;
+    return fgLed([e.a, e.b], p, -1, crFgOff(e, p), Y => z - Y);
+  },
   build3(e) {
     const K = CRK[e.kind] || CRK.ceil_pl;
     const { L, u, n } = crU(e);
@@ -270,7 +339,45 @@ XT.curtain = {
       for (let i = 0; i < n; i++) st.push(20 + ((L - 40) * i) / (n - 1));
       return st;
     };
-    if (K.rod) {
+    const fg = crFg(e);
+    if (fg) {
+      const zc = +e.ceil || S.ceil,
+        dx = crFgOff(e, fg),
+        lit = fgLit(e);
+      const m2 = MB((a, b, c) => [a, c, b]);
+      const put = (pts, c_) =>
+        sweepProfile(
+          m2,
+          pts.map(([x, y]) => [-(x + dx), y]),
+          c_,
+          [e.a, e.b],
+          Y => zc - Y
+        );
+      m2.tag(fg.name);
+      put(fg.pts, e.rcol || fg.color);
+      for (const q of fg.parts) {
+        m2.tag(fg.name + (q.n ? ' · ' + q.n : ''));
+        put(q.pts, q.dif && lit ? '#fff3c4' : q.color || e.rcol || fg.color);
+      }
+      for (const m of m2.meshes()) {
+        mb.tag(m.tag);
+        mb.raw(m.color, m.op, m.pos);
+      }
+      mb.tag('Бегунки с крючками');
+      mb.lod('n');
+      for (const r of rows)
+        for (const s_ of stations()) {
+          mb.obox(at(s_ - 5, r, z + 3), at(s_ + 5, r, z + 3), 10, 2.4, '#eef0f1');
+          mb.tube(at(s_, r, z + 2), at(s_, r, z - 6), 2.2, '#eef0f1', 8);
+          mb.sweep(
+            [at(s_, r, z - 6), at(s_, r, z - 14), at(s_ + 3, r, z - 19), at(s_ + 6, r, z - 15)],
+            1.1,
+            '#aeb3b8',
+            8
+          );
+        }
+      mb.lod('');
+    } else if (K.rod) {
       const rr = (e.rd || 25) / 2;
       mb.smooth(true);
       for (const r of rows) mb.tube(at(-50, r, z), at(L + 50, r, z), rr, col, 18);
@@ -534,7 +641,7 @@ XT.curtain = {
     }
     // drapes
     if (e.drape) {
-      const zTop = z - (K.niche ? CR_NICHE_D + 10 : K.rod ? 0 : K.h + 6);
+      const zTop = z - (K.prof ? 14 : K.niche ? CR_NICHE_D + 10 : K.rod ? 0 : K.h + 6);
       const zBot = 15;
       const leaves = (r, amp, lam, colr, op, open) => {
         const segs = [];
@@ -562,11 +669,11 @@ XT.curtain = {
       mb.smooth(true); // the folds shade softly (the material is two-sided)
       if (e.tulle && rr.length > 1) {
         mb.tag('Тюль');
-        leaves(rr[0], 14, 90, e.tcol || '#f5f2ea', 0.5, 0);
+        leaves(rr[0], fg ? 10 : 14, 90, e.tcol || '#f5f2ea', 0.5, 0);
         rr.shift();
       }
       mb.tag('Шторы');
-      leaves(rr[rr.length - 1], 30, 150, e.col || '#7d8c96', 1, +e.open || 0);
+      leaves(rr[rr.length - 1], fg && rows.length > 1 ? 12 : 30, 150, e.col || '#7d8c96', 1, +e.open || 0);
       mb.smooth(false);
     }
     return meshGroup(mb.meshes(), { edges: false });
@@ -582,19 +689,37 @@ XT.curtain = {
         K.n,
         [
           ['Вид', 'kind', 's', Object.entries(CRK).map(([k, v]) => [k, v.n])],
-          [
-            'Рядов',
-            'rows',
-            's',
-            [
-              [1, '1'],
-              [2, '2'],
-              [3, '3']
-            ]
-          ],
-          ['От стены до 1-го ряда', 'off', 'n'],
-          ['Шаг рядов', 'gap', 'n'],
-          ...(K.niche ? [['Плоскость потолка', 'ceil', 'n']] : [[K.rod ? 'Ось штанги' : 'Верх карниза', 'z', 'n']]),
+          ...(crFg(e)
+            ? [
+                ['Данные сечения', fgInfoHtml(crFg(e)), 'r'],
+                ...(crFg(e).mid ? [['От стены до оси профиля', 'off', 'n']] : []),
+                ...(crFg(e).led.length
+                  ? [
+                      [
+                        'Лента в профиле',
+                        fgLit(e) ? 'установлена' : 'нет — инструмент «Подсветка», щелчок по карнизу',
+                        'r'
+                      ]
+                    ]
+                  : [])
+              ]
+            : [
+                [
+                  'Рядов',
+                  'rows',
+                  's',
+                  [
+                    [1, '1'],
+                    [2, '2'],
+                    [3, '3']
+                  ]
+                ],
+                ['От стены до 1-го ряда', 'off', 'n'],
+                ['Шаг рядов', 'gap', 'n']
+              ]),
+          ...(K.niche || K.prof
+            ? [['Плоскость потолка', 'ceil', 'n']]
+            : [[K.rod ? 'Ось штанги' : 'Верх карниза', 'z', 'n']]),
           ...(K.rod
             ? [
                 [
@@ -635,6 +760,11 @@ XT.curtain = {
       if (K.wall && (!e.z || e.z >= S.ceil - 20)) e.z = S.ceil - 150;
       if (K.ceil) e.z = S.ceil;
       e.off = K.wall ? 90 : 110;
+      if (K.prof) {
+        e.rows = crFg(e).rows.length;
+        e.rcol = crFg(e).color;
+        e.ceil = +e.ceil || S.ceil;
+      }
     }
     if (p === 'rows') e.rows = +v;
   },
@@ -645,32 +775,36 @@ XT.curtain = {
     const B = crBars(K, L);
     const S_ = 'Карнизы и шторы';
     const one = !K.w && !K.rod; // a single multi-row plastic rail
-    put(
-      S_,
-      'cr' + e.kind + rows + Math.round(L),
-      { name: `${K.n}, ${rows}-рядный, L ${fmt(L)} мм (${B.txt})`, u: 'шт' },
-      r => {
-        r.q += one ? 1 : rows;
-        r.ids.push(e.id);
-      }
-    );
-    if (B.joints)
+    const fg = crFg(e);
+    if (fg) fgSpec({ ...e, color: e.rcol }, fg, L, 0, put);
+    if (!fg)
+      put(
+        S_,
+        'cr' + e.kind + rows + Math.round(L),
+        { name: `${K.n}, ${rows}-рядный, L ${fmt(L)} мм (${B.txt})`, u: 'шт' },
+        r => {
+          r.q += one ? 1 : rows;
+          r.ids.push(e.id);
+        }
+      );
+    if (B.joints && !fg)
       put(S_, 'crj' + e.kind, { name: `Соединитель профиля карниза (${K.n})`, u: 'шт' }, r => {
         r.q += B.joints * (one ? 1 : rows);
         r.ids.push(e.id);
       });
-    put(
-      S_,
-      'crf' + (K.wall ? 'w' + rows : 'c'),
-      {
-        name: K.wall ? `Кронштейн настенный ${rows}-рядный` : 'Крепление к потолку (дюбель-саморез / клипса)',
-        u: 'шт'
-      },
-      r => {
-        r.q += crFix(e) * (K.wall || one ? 1 : rows);
-        r.ids.push(e.id);
-      }
-    );
+    if (!fg)
+      put(
+        S_,
+        'crf' + (K.wall ? 'w' + rows : 'c'),
+        {
+          name: K.wall ? `Кронштейн настенный ${rows}-рядный` : 'Крепление к потолку (дюбель-саморез / клипса)',
+          u: 'шт'
+        },
+        r => {
+          r.q += crFix(e) * (K.wall || one ? 1 : rows);
+          r.ids.push(e.id);
+        }
+      );
     put(S_, 'crr', { name: 'Бегунки / крючки (шаг 80 мм)', u: 'шт' }, r => {
       r.q += rows * (Math.ceil(L / 80) + 2);
       r.ids.push(e.id);
@@ -680,7 +814,7 @@ XT.curtain = {
       'cre' + (K.rod ? 'r' : 'p'),
       { name: K.rod ? 'Наконечник штанги' : 'Заглушка торцевая карниза', u: 'шт' },
       r => {
-        r.q += 2 * (one ? 1 : rows);
+        r.q += 2 * (one || fg ? 1 : rows);
         r.ids.push(e.id);
       }
     );
@@ -742,13 +876,15 @@ export function curtainAtWindow(p, kind = 'niche', ext = 200) {
   const u = nrm(sub(b, a));
   if (dot(P(-u.y, u.x), mul(wi.n, f.side)) < 0) [a, b] = [b, a];
   const K = CRK[kind];
+  const fgr = K.prof ? crFg({ kind }) : null;
   const top = op ? (op.o.sill || 0) + (op.o.h || 1400) : S.ceil - 300;
   return {
     type: 'curtain',
     kind,
     a,
     b,
-    rows: 2,
+    rows: fgr ? fgr.rows.length : 2,
+    ...(fgr ? { rcol: fgr.color } : {}),
     gap: K.gap,
     off: K.wall ? 90 : 110,
     z: K.wall ? Math.min((f.w.h || S.ceil) - 40, top + 130) : S.ceil,

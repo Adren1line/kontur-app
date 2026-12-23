@@ -44,10 +44,10 @@
 | `dist` | `src/core/geom.js` | building (24), plumbing (16), drafting (13), electrical (12), hvac (10), finishes (6), furniture (6), network (5), views (4), shell (3), view2d (3), commands (2), io (2), samples (2), agent (1), assembly (1), heating (1), model (1), routing (1), view3d (1) |
 | `dot` | `src/core/geom.js` | building (17), plumbing (12), drafting (8), electrical (7), finishes (6), furniture (4), samples (3), views (3), commands (2), hvac (2), view2d (2), agent (1), heating (1), io (1), model (1), network (1), routing (1) |
 | `filletPoly` | `src/core/geom.js` | building (1) |
-| `fmt` | `src/core/geom.js` | building (20), shell (12), views (10), drafting (7), finishes (6), hvac (6), plumbing (6), electrical (3), commands (2), network (2), routing (2), furniture (1), uikit (1), view2d (1), view3d (1) |
+| `fmt` | `src/core/geom.js` | building (20), shell (12), views (10), drafting (7), finishes (7), hvac (6), plumbing (6), electrical (3), commands (2), network (2), routing (2), furniture (1), uikit (1), view2d (1), view3d (1) |
 | `fmtMoney` | `src/core/geom.js` | shell (1) |
-| `fmtNum` | `src/core/geom.js` | building (16), electrical (11), finishes (7), shell (5), hvac (4), furniture (3), plumbing (3), views (3), drafting (1), heating (1), io (1), network (1), view2d (1) |
-| `inPoly` | `src/core/geom.js` | building (19), plumbing (9), electrical (7), furniture (6), hvac (6), drafting (4), finishes (3), commands (1), heating (1), model (1), network (1) |
+| `fmtNum` | `src/core/geom.js` | building (16), electrical (11), finishes (9), shell (5), hvac (4), furniture (3), plumbing (3), views (3), drafting (1), heating (1), io (1), network (1), view2d (1) |
+| `inPoly` | `src/core/geom.js` | building (19), plumbing (9), electrical (7), furniture (6), hvac (6), drafting (4), finishes (4), commands (1), heating (1), model (1), network (1) |
 | `len` | `src/core/geom.js` | drafting (4), building (2), commands (2), io (1), model (1), plumbing (1) |
 | `lineLine` | `src/core/geom.js` | drafting (1), view2d (1) |
 | `mid` | `src/core/geom.js` | building (14), drafting (9), hvac (4), electrical (3), finishes (2), plumbing (2), view2d (2), commands (1), furniture (1), heating (1), io (1), model (1), shell (1), views (1) |
@@ -62,7 +62,7 @@
 | `polyCentroid` | `src/core/geom.js` | building (9), electrical (2), network (2), shell (2), commands (1), drafting (1), finishes (1), furniture (1), heating (1), hvac (1), model (1), plumbing (1), view2d (1) |
 | `rotP` | `src/core/geom.js` | drafting (4), building (1), commands (1), model (1) |
 | `segCirc` | `src/core/geom.js` | model (1), view2d (1) |
-| `segPt` | `src/core/geom.js` | building (12), plumbing (11), electrical (8), hvac (5), finishes (4), drafting (3), furniture (3), network (3), commands (2), assembly (1), io (1), model (1), shell (1), view2d (1), views (1) |
+| `segPt` | `src/core/geom.js` | building (13), plumbing (11), electrical (8), hvac (5), finishes (4), drafting (3), furniture (3), network (3), commands (2), assembly (1), io (1), model (1), shell (1), view2d (1), views (1) |
 | `segSeg` | `src/core/geom.js` | hvac (3), building (2), plumbing (2), electrical (1), model (1), view2d (1) |
 | `sub` | `src/core/geom.js` | building (23), drafting (12), plumbing (12), electrical (8), furniture (8), finishes (7), hvac (4), shell (4), views (4), io (3), samples (3), view2d (3), commands (2), agent (1), heating (1), model (1), network (1), routing (1), view3d (1) |
 | `sweepOf` | `src/core/geom.js` | drafting (6), io (1) |

@@ -310,7 +310,7 @@ export function ledInfo(e) {
     p: sg.length ? P(sg[0][0][0], sg[0][0][1]) : null
   };
 }
-/** Segments of a line: from its object (src) by the mode, or its own points. [[x,y,z],[x,y,z]] */
+/** Segments of a line: from its object (src) by the mode, or its own points. [[x,y,z],[x,y,z], {w,t,sec}?] — the box and the long edges of a strip that lies in a profile of its object. */
 function ledSegs(e) {
   if (e.src != null) {
     const o = byId(e.src);
@@ -439,6 +439,26 @@ export function initLedPorts() {
 XT.ledline = {
   layer: 'Освещение',
   net: 'el',
+  /** The strips made from an object: of a niche, a shelf, a profile with a groove for the strip. */
+  srcLines: o => query('ledline', x => x.src === o.id),
+  /** Adds a strip that lies in the groove of a profile (the segments of its ledSegs carry the box of the strip); it follows the profile. */
+  srcAdd: o => {
+    const e = {
+      type: 'ledline',
+      id: newId(),
+      src: o.id,
+      mode: 'top',
+      wpm: 9.6,
+      volt: 24,
+      ct: 3000,
+      prof: 'none',
+      psu: 'local',
+      ctl: 'sw',
+      layer: 'Освещение'
+    };
+    entsPush(e);
+    return e;
+  },
   /** screen box of the callout «LED …» with the feed line (the other strips' callouts and the captions keep off it); none when the callout is not drawn */
   labelBox: e => {
     if (!(view.k > 0.08) || overlayVis('len') === 'off') return null;
@@ -587,7 +607,21 @@ XT.ledline = {
     const C = ledCfg(e);
     const mb = MB();
     const glow = C.ct <= 2700 ? '#ffd27a' : C.ct >= 4000 ? '#f4f7ff' : '#ffe6a8';
-    for (const [a, b] of sg) {
+    for (const [a, b, bx] of sg) {
+      if (bx) {
+        // the strip lies in the groove of a profile (XT.trim.ledSegs): the axis and the box of the strip are the section's
+        mb.tag(`LED-лента ${C.U} В ${String(C.W).replace('.', ',')} Вт/м, ${C.ct} К`);
+        const q = bx.sec,
+          n = q.length;
+        for (let i = 0; i < n; i++) {
+          const [c, d] = q[i],
+            [f, g] = q[(i + 1) % n];
+          mb.tri3(glow, c, d, g);
+          mb.tri3(glow, c, g, f);
+          if (i && i + 1 < n) for (const k of [0, 1]) mb.tri3(glow, q[0][k], q[i][k], q[i + 1][k]);
+        }
+        continue;
+      }
       if (C.prof !== 'none') {
         mb.tag(`Профиль ${LED_PROF[C.prof]}`);
         mb.obox(a, b, 17, 8, '#c9ced4');
@@ -595,9 +629,9 @@ XT.ledline = {
       mb.tag(`LED-лента ${C.U} В ${String(C.W).replace('.', ',')} Вт/м, ${C.ct} К`);
       mb.obox([a[0], a[1], a[2] - 4.5], [b[0], b[1], b[2] - 4.5], 11, 1.5, glow);
     }
-    // the feed point: a small bright marker on the strip
+    // the feed point: a small bright marker on the strip (not in the groove of a profile: it would cover the section)
     const F = ledFeed(e);
-    if (F) {
+    if (F && !sg.some(q => q[2])) {
       mb.tag(`Подвод питания LED, X ${Math.round(F.p.x)} Y ${Math.round(F.p.y)} Z ${Math.round(F.z)}`);
       mb.obox([F.p.x, F.p.y, F.z - 34.5], [F.p.x, F.p.y, F.z + 25.5], 36, 36, '#e8590c');
     }
@@ -713,6 +747,8 @@ function mkLedLine() {
     for (const o of S.ents) {
       const X = XT[o.type];
       if (!X || !X.ledSegs) continue;
+      // a profile without a groove for a strip (an ordinary plinth, a rail) is not an object to light
+      if (X.ledSegs(o, D.mode) === null) continue;
       // distance to the outline (segments of prims), else to the sample points
       let segs = [];
       try {

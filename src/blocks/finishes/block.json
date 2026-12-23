@@ -20,6 +20,8 @@
     "src/blocks/finishes/curtains.js",
     "src/blocks/finishes/evroplast-db.js",
     "src/blocks/finishes/evroplast.js",
+    "src/blocks/finishes/fergipps-db.js",
+    "src/blocks/finishes/fergipps.js",
     "src/blocks/finishes/finish-path.js",
     "src/blocks/finishes/finishing.js",
     "src/blocks/finishes/floor-cover.js",

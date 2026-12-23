@@ -75,7 +75,7 @@ Picking and selection on the plan, grips, box selection
 | `drawDev` | 689 | э | (commands 1, electrical 1) |
 | `wireCaption` | 956 | э | The caption of a cable on the plan (the plain view: group, key, cable, length) on its longest segment: text, screen point, angle, font, shi… (electrical 1) |
 | `drawWire` | 983 | э | (commands 1, electrical 1) |
-| `offsetLine` | 1028 | э | (drafting 1, finishes 1, view3d 1, views 1) |
+| `offsetLine` | 1028 | э | (finishes 2, drafting 1, view3d 1, views 1) |
 | `ductBreakClip` | 1052 | — | A lower duct is drawn with a break where a higher one crosses it: the band of the upper duct (its width plus a gap on each side) is clipped… |
 | `ductTop` | 1086 | — | The top of a duct along its run (the highest point of its section) |
 | `segSegX` | 1088 | — |  |

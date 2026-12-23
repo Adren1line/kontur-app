@@ -163,6 +163,15 @@ export function profLibAdd(list) {
 }
 /** All profiles of the manufacturer libraries (of one kind when given). */
 const profLibAll = kind => [...PROF_LIB.values()].filter(p => !kind || p.kind === kind);
+/** Profiles of a library (by its key `lib`) whose name or id contains the text (case-insensitive, spaces and hyphens are ignored); an empty text gives all of them. */
+export function profLibFind(q, lib) {
+  const n = s =>
+    String(s || '')
+      .toLowerCase()
+      .replace(/[\s\-–,.]/g, '');
+  const t = n(q);
+  return [...PROF_LIB.values()].filter(p => p.lib === lib && (!t || n(p.name).includes(t) || n(p.art).includes(t)));
+}
 /** The library profile with this id, or undefined. */
 export const profLibGet = id => PROF_LIB.get(id);
 /** The profile of a kind by id: the document's own, then a manufacturer library, then a built-in one, then the first of the kind. */

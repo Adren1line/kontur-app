@@ -20,13 +20,14 @@ import { addEnt, changed, pushUndo } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { query, queryAny, queryFirst } from '../../core/query.js';
 import { XT } from '../../core/xt.js';
+import { getProf } from '../building/index.js';
 import { heldZ, spanTop } from '../building/slabs/z-limit.js';
 import { libModelInfo } from '../catalog/index.js';
 import { defineTools, kw, mkDuct, placeOnWall } from '../commands/index.js';
 import { DEVK, FAMS, LP, devF, devS, ductW, secTxt, sysOf, xfLocal } from '../routing/index.js';
 import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
 import { hexA, pathPoly, w2s } from '../view2d/index.js';
-import { meshGroup } from '../view3d/index.js';
+import { meshGroup, sweepProfile } from '../view3d/index.js';
 import { addCamVp, addPlanVp, addSheet, shInner } from '../views/index.js';
 import { AHU_EXEC, ahuGeom, ahuPlan, ahuPut, ahuReady, ahuRods } from './ahu-models.js';
 import { avSlabU, hvHooksAv } from './air-calc.js';
@@ -330,11 +331,22 @@ export function hvZ(e) {
   const [, , H] = hvDim(e);
   if (e.kind === 'ahu')
     return ahuVert(e) ? (ahuOf(e).mount === 'floor' ? 0 : 400) : Math.round(Math.min(ceil + 40, slab - H - 20));
+  if (plenGr(e)) return ceil;
   if (e.kind === 'plen') return e.mount === 'wall' ? ceil - 350 : Math.round(Math.min(ceil, slab - H - 90));
   // a distribution box: the bottom, above the suspended ceiling, under the slab
   if (e.kind === 'dbox') return Math.round(Math.min(ceil + 60, slab - H - 30));
   return Math.round(Math.min(ceil + 150, slab - H / 2 - 30));
 }
+/**
+ * The profile of the slot exhaust under a grille adapter (property `gr` — id of a library profile, Fergipps ВП23), or null: { p, W, H (above the sheet), sw } —
+ * the body of the adapter is the profile itself, the duct joins its side.
+ */
+const plenGr = e => {
+  if (e.kind !== 'plen' || !e.gr || e.mount === 'wall') return null;
+  const p = getProf(e.gr, 'trim');
+  if (!p || p.id !== e.gr) return null;
+  return { p, W: 51.7, H: Math.round(-p.bb[2] * 10) / 10, sw: 23.7 };
+};
 /** Body size in the local frame: [length along x, depth along y, height]. */
 /** The name of a silencer: round CSR Ø/L or rectangular W×H/L. */
 const silName = e => {
@@ -372,6 +384,8 @@ export function hvDim(e) {
     const D = +e.d || 200;
     return [teeLen(e), D, D];
   }
+  const g = plenGr(e);
+  if (g) return [+e.L || 1000, g.W, g.H];
   return [+e.L || 1000, +e.W || 150, +e.H || 250];
 }
 /** The section of a spigot kind of a unit from its own setting (e.sp[key].sec) or the default text: { shape, d | w, h, txt }. */
@@ -384,6 +398,8 @@ function hvSpKey(e, q) {
 }
 /** The section a spigot has by the model / the round Ø of the unit, as text: «Ø250» or the catalogue's «500×250». */
 function hvSecDef(e, key) {
+  // the flat duct at the side of a slot exhaust: its height on the drawing 10.1 is about 56 mm
+  if (plenGr(e)) return '110×55';
   return e.kind === 'ahu' ? ahuOf(e).sec || 'Ø' + ahuOf(e).d : 'Ø' + (+e.d || (e.kind === 'sil' ? 160 : 125));
 }
 /**
@@ -502,7 +518,8 @@ function hvSpigotsRaw(e) {
   } else {
     const n = Math.max(1, Math.round(+e.n || 2)),
       d = +e.d || 125;
-    const side = e.conn === 'side';
+    const gr = plenGr(e);
+    const side = gr || e.conn === 'side';
     const wall = e.mount === 'wall';
     for (let i = 0; i < n; i++) {
       const x = -L / 2 + (L * (i + 0.5)) / n;
@@ -511,7 +528,7 @@ function hvSpigotsRaw(e) {
           ? { x, y: -H - 60, z: W / 2, dir: [0, -1, 0] }
           : { x, y: -H / 2, z: W + 60, dir: [0, 0, 1] }
         : side
-          ? { x, y: -W / 2 - 60, z: H / 2, dir: [0, -1, 0] }
+          ? { x, y: -W / 2 - 60, z: gr ? 66 : H / 2, dir: [0, -1, 0] }
           : { x, y: 0, z: H + 60, dir: [0, 0, 1] };
       out.push({ ...q, d, role: 'conn', sys: e.sys || null, n: `Патрубок ${i + 1}` });
     }
@@ -555,9 +572,10 @@ function hvPoly(e) {
 }
 /** Free area of the slot grille of a plenum, m², and the air velocity in the slots. */
 export function plenSlot(e) {
-  const L = hvDim(e)[0];
-  const ns = Math.max(1, Math.round(+e.slots || 2)),
-    sw = +e.sw || 30;
+  const L = hvDim(e)[0],
+    gr = plenGr(e);
+  const ns = gr ? 1 : Math.max(1, Math.round(+e.slots || 2)),
+    sw = gr ? gr.sw : +e.sw || 30;
   const A = (L * sw * ns) / 1e6;
   const q = +e.flow || 0;
   return { L, ns, sw, A, v: A > 0 ? q / 3600 / A : 0 };
@@ -801,6 +819,24 @@ function hvBuild(e, mb) {
         const zz = z0 + 12 + i * (s.sw + 12);
         mb.box(-L / 2 + 10, 4, zz, L / 2 - 10, 5, zz + s.sw, '#2b2f35');
       }
+      return;
+    }
+    const gr = plenGr(e);
+    if (gr) {
+      // the slot exhaust: the section of the library along the slot, the body of the profile is the air chamber
+      // sweepProfile gives [x, depth, y] of the plan of the unit
+      const sw = { tri3: (c, ...v) => mb.tri3(c, ...v.map(q => [q[0], q[2], q[1]])) };
+      const put = (pts, c_) => sweepProfile(sw, pts, c_, [P(-L / 2, 0), P(L / 2, 0)], Y => -Y);
+      mb.tag(gr.p.name);
+      put(gr.p.pts, gr.p.color);
+      for (const q of gr.p.parts) {
+        mb.tag(gr.p.name + (q.n ? ' · ' + q.n : ''));
+        put(q.pts, q.color || gr.p.color);
+      }
+      mb.tag(gr.p.name + ' · заглушка');
+      for (const x of [-L / 2 - 1.2, L / 2]) mb.box(x, -W / 2, 0, x + 1.2, W / 2, gr.H, gr.p.color);
+      mb.tag('Патрубок сбоку (воздуховод)');
+      for (const q of SP) spigotTube(mb, q, hvShade(col, 0.35), hvShade(col, -0.3));
       return;
     }
     mb.tag(`Адаптер решётки ${L}×${W}`);
@@ -1369,6 +1405,16 @@ export function flexChecks(e) {
 
 /* ---------- element type ---------- */
 XT.hvu = {
+  /** A slot exhaust (the profile ВП23) cuts its slot out of the ceiling: between the fins of the profile. */
+  cut: (e, where) => {
+    const g = where === 'ceil' ? plenGr(e) : null;
+    if (!g) return null;
+    const L = hvDim(e)[0] / 2,
+      s = g.p.seat;
+    return [LP(e, -L, -s), LP(e, L, -s), LP(e, L, s), LP(e, -L, s)];
+  },
+  /** The edges of that slot are held by the profile: no board, no perimeter track. */
+  cutFrame: (e, where) => (where === 'ceil' && plenGr(e) ? { depth: 0, kind: 'prof' } : null),
   /** The height of the unit (`z`: the bottom of the body, the axis of a reducer / tee / silencer): the top of the body not above the underside of the slab. */
   zLim: (e, k) => {
     if (k !== 'z') return null;
@@ -1519,6 +1565,19 @@ XT.hvu = {
                     ['wall', 'в стене / коробе (решётка в помещение)']
                   ]
                 ],
+                ...(e.mount === 'wall'
+                  ? []
+                  : [
+                      [
+                        'Решётка',
+                        'gr',
+                        's',
+                        [
+                          ['', 'щелевая с адаптером'],
+                          ['fg_vp23', 'линейная вытяжка Fergipps ВП23 (щель 23,7 мм, воздуховод сбоку)']
+                        ]
+                      ]
+                    ]),
                 ['Длина, мм', 'L', 'n'],
                 [e.mount === 'wall' ? 'Высота короба, мм' : 'Ширина, мм', 'W', 'n'],
                 [e.mount === 'wall' ? 'Глубина короба, мм' : 'Высота, мм', 'H', 'n'],
@@ -1652,6 +1711,27 @@ XT.hvu = {
           const t = dbSec(o.sec).txt;
           one('hvdbdamp' + t, `Клапан дроссельный ${t} (балансировка выхода короба)`);
         }
+    } else if (plenGr(e)) {
+      const p = plenGr(e).p,
+        L = hvDim(e)[0];
+      const row = (k, name, u, f) =>
+        put('Вентиляция', k, { name, u }, r => {
+          f(r);
+          r.ids.push(e.id);
+        });
+      row('fgv' + p.id, `Fergipps ${p.name}`, 'м', r => (r.q = Math.round((r.q + L / 1000) * 1000) / 1000));
+      row('fgvb' + p.id, `Fergipps ${p.name} — хлыстов по ${fmt(p.len)} мм (длину уточнить, запас 8 %)`, 'шт', r => {
+        r.L = (r.L || 0) + L;
+        r.q = Math.ceil((r.L * 1.08) / p.len);
+      });
+      one('fgvc' + p.id, `Заглушка торцевая для «${p.name}», пара (уточнить)`, 'компл');
+      const sc = hvSec(e, 'conn', hvSecDef(e, 'conn'));
+      row(
+        'fgvs' + sc.txt,
+        `Врезка боковая ${sc.txt} в линейную вытяжку`,
+        'шт',
+        r => (r.q += Math.max(1, Math.round(+e.n || 2)))
+      );
     } else {
       const s = plenSlot(e);
       const [L, W, H] = hvDim(e);

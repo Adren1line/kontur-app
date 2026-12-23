@@ -1,0 +1,53 @@
+{
+  "id": "gclip-25",
+  "section": "electrical",
+  "type": "gclip",
+  "brand": "уточнить",
+  "art": "уточнить",
+  "name": "Держатель с защёлкой для гофрированной трубы Ø25",
+  "source": "SolidCraft model (cl1, 2026-12-24, tools/sc-clips.py builds the body and the mesh from one list of operations). Owner drawing 2026-12-01 (IMG_0248, table A B C H E K for 16 / 20 / 25 / 32, three views) and photo (IMG_0249). Table: A, B, C 12, H, E 5, K 10. Measured on the drawing (O32, 18.8 px/mm): leg, rib 2.9, lip 20 deg, mouth 35 deg, dovetail 2.4 deep, tenon and groove on the two halves of the thickness. By the photo (O20): leg 1.4, open pocket under the seat 4.5 deep, 5 grooves in its sides. Estimated: pocket width 13, screw head. The logo of the photo is not made. Item frame: x across the pipe, y along it, z from the base to the pipe; origin on the base plane under the pipe axis (a double: the middle between the pipes).",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "parts": [
+    {
+      "id": "body",
+      "tag": "Держатель с защёлкой для гофрированной трубы Ø25",
+      "select": {
+        "mat": [
+          "body"
+        ]
+      }
+    },
+    {
+      "id": "screw",
+      "tag": "Саморез крепления",
+      "select": {
+        "mat": [
+          "screw"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "kind": "gofra",
+    "d": 25,
+    "A": 31,
+    "B": 31,
+    "C": 12,
+    "H": 10.5,
+    "axis": 23.0,
+    "E": 5,
+    "K": 10,
+    "lock": 2.4
+  },
+  "ports": []
+}

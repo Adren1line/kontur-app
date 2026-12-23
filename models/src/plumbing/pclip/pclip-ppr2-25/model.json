@@ -1,0 +1,53 @@
+{
+  "id": "pclip-ppr2-25",
+  "section": "plumbing",
+  "type": "pclip",
+  "brand": "уточнить",
+  "art": "уточнить",
+  "name": "Опора-клипса для труб PPR Ø25 двойная",
+  "source": "SolidCraft model (cl1, 2026-12-24, tools/sc-clips.py builds the body and the mesh from one list of operations). Owner picture 2026-12-05 (images_21, table d L L1 L2 L3). Table: L, L1 between axes, L2 total height, L3 base to axis; 32: L1 52 (94 - 52 = 42, wall 4.75 as at 25), L2 42, L3 26. Measured on the drawing: rims, lips, the post between the bodies, screw seat. Estimated: length along the pipe, the middle web 2.4. Item frame: x across the pipe, y along it, z from the base to the pipe; origin on the base plane under the pipe axis (a double: the middle between the pipes).",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "parts": [
+    {
+      "id": "body",
+      "tag": "Опоры-клипсы PPR двойные",
+      "select": {
+        "mat": [
+          "body"
+        ]
+      }
+    },
+    {
+      "id": "screw",
+      "tag": "Саморез крепления",
+      "select": {
+        "mat": [
+          "screw"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "kind": "ppr2",
+    "d": 25,
+    "L": 80,
+    "L1": 45,
+    "H": 35,
+    "axis": 21,
+    "seat": 25.5,
+    "w": 17.5,
+    "U": 35.0,
+    "xi": 5.0
+  },
+  "ports": []
+}

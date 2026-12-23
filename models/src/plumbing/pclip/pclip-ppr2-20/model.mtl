@@ -1,0 +1,9 @@
+newmtl body
+Kd 0.894 0.902 0.910
+Ka 0 0 0
+d 1
+
+newmtl screw
+Kd 0.541 0.565 0.592
+Ka 0 0 0
+d 1

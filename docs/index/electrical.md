@@ -333,7 +333,7 @@ Junction boxes of the wiring: the size from the number of cables coming in, what
 | `jbWireKey` | 627 | в | 3D cache key part of a wire: the boxes it comes into (their contents change its conduit ends and the boxes it draws) |
 | `initJunctionBoxes` | 641 | э | The box devices get the model with their contents and the connection table (shell 1) |
 
-### src/blocks/electrical/led-lines.js (827 строк)
+### src/blocks/electrical/led-lines.js (863 строк)
 
 Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — one tool: a click on a niche (or on anything that offers lighting lines: XT[type].ledSegs(e, mode) —…
 
@@ -363,8 +363,8 @@ Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — 
 | `afterChange(order 5)` | 418 | — | → followLedWires |
 | `initLedPorts` | 420 | э | Snap ports of the plan: the feed point of every strip is a point the cable of the electrics snaps to (shell 1) |
 | `XT.ledline` | 439 | — |  |
-| `mkLedLine` | 707 | — | Command ПОДСВЕТКА: a click on a niche / shelf — lines where they belong; elsewhere — a free line by two points |
-| `defineTools: ledline` | 820 | — | Подсветка полок и ниш (LED-лента в профиле) |
+| `mkLedLine` | 741 | — | Command ПОДСВЕТКА: a click on a niche / shelf — lines where they belong; elsewhere — a free line by two points |
+| `defineTools: ledline` | 856 | — | Подсветка полок и ниш (LED-лента в профиле) |
 
 ### src/blocks/electrical/lights.js (959 строк)
 
@@ -782,17 +782,17 @@ Shaped parts of the hidden wiring in 3D: - corrugated PVC conduit (smooth from a
 | `coreCols` | 210 | — |  |
 | `drawJunctionBox` | 216 | в | A junction box of the series with what is inside: the body, a see-through lid on four screws, membrane entries on the sides (as many as the… |
 
-### src/blocks/electrical/wire-xt.js (228 строк)
+### src/blocks/electrical/wire-xt.js (229 строк)
 
 XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.wire` | 31 | — |  |
-| `wireSet` | 138 | — | A field of a cable route that has its own rule (XT.wire.set): «Прокладка» takes the default height of the method and drops the typed one; «… |
-| `wireFields` | 169 | — | Simple fields of a cable route for the properties table (XT.wire.fields) |
-| `wirePanel` | 206 | — | Properties panel of a cable route (XT.wire.panel): the cable length and its ends |
-| `wirePanelAfter` | 223 | — | Button rows of a cable route under the properties table (XT.wire.panelAfter) |
+| `XT.wire` | 32 | — |  |
+| `wireSet` | 139 | — | A field of a cable route that has its own rule (XT.wire.set): «Прокладка» takes the default height of the method and drops the typed one; «… |
+| `wireFields` | 170 | — | Simple fields of a cable route for the properties table (XT.wire.fields) |
+| `wirePanel` | 207 | — | Properties panel of a cable route (XT.wire.panel): the cable length and its ends |
+| `wirePanelAfter` | 224 | — | Button rows of a cable route under the properties table (XT.wire.panelAfter) |
 
 ### src/blocks/electrical/wiring.js (795 строк)
 

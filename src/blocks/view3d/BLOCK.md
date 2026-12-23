@@ -55,7 +55,7 @@
 | `s3Stat` | `src/blocks/view3d/build.js` | shell (1) |
 | `setView` | `src/blocks/view3d/build.js` | shell (3), commands (1), drafting (1), electrical (1), hvac (1), mep (1), network (1), spec (1), views (1) |
 | `setXray3` | `src/blocks/view3d/build.js` | views (1) |
-| `sweepProfile` | `src/blocks/view3d/build.js` | finishes (2) |
+| `sweepProfile` | `src/blocks/view3d/build.js` | finishes (3), hvac (1) |
 | `sync3D` | `src/blocks/view3d/build.js` | shell (4), views (3), building (1), drafting (1), mep (1), plumbing (1) |
 | `sync3DBusy` | `src/blocks/view3d/build.js` | shell (1) |
 | `sync3DSoon` | `src/blocks/view3d/build.js` | shell (1) |

@@ -505,35 +505,36 @@ Window configurator model
 | `hingeAtHigh` | 354 | э | (view2d 1) |
 | `migrate.step(order 31)` | 356 | — |  |
 
-### src/blocks/building/slabs/ceilings.js (1191 строк)
+### src/blocks/building/slabs/ceilings.js (1238 строк)
 
 Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ceilSoundNotes` | 72 | в | Notes of the acoustic ceiling (ТН-ПОТОЛОК) for the checks: the ceiling space that must hold the plate and the profile, the hanger step of t… |
-| `CEILK` | 91 | э | (commands 1) |
-| `ceilPts` | 106 | — | Outline of the ceiling with rounded corners: rOut for convex corners, rIn for inner (concave) ones |
-| `ceilBase` | 110 | — | The outline after shadow gaps along the walls and the worked corners (round / chamfer / notch) |
-| `ceilOutline` | 114 | э | (finishes 1, hvac 1) |
-| `ceilCut` | 120 | — | The cut outline (columns and shafts at the edges taken off, the ones inside as holes) costs a raster trace — 30–40 ms for the ceilings of t… |
-| `ceilCurvedLen` | 144 | — | Curved part of the ceiling perimeter, m (bent profiles / flexible baguette): arcs of rounded and notched corners |
-| `frameEdgesOf` | 151 | — | Frame edges of a ceiling (uncached): the cut outline's edges that lie on the boundary of a framed cutter |
-| `ceilFrameEdges` | 205 | э | Edges of a ceiling that run along a cut-out with its own frame (a curtain niche): [{a, b, len, depth, kind, cu (id of the cutter), inw (uni… (finishes 2) |
-| `ceilJoins` | 219 | — | Transition lines (ПЕРЕХОД) of a ceiling with the parts that run through a cut-out with a frame taken off: [{a, b, kind}] |
-| `ceilRot` | 257 | — |  |
-| `polyHits` | 263 | — | Intervals [x0, x1] of the line at y inside the loops (even–odd: the outline and its holes) |
-| `swapXY` | 276 | — |  |
-| `ceilLayout` | 282 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
-| `drawCeilPlan` | 403 | — |  |
-| `ceilCaption` | 458 | — | The two caption lines of a ceiling on the plan («Натяжной · матовое», «низ +2700»): text and screen point of each, the font; null when the… |
-| `buildCeil3` | 477 | — |  |
-| `clipRect` | 509 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
-| `ceilHanger` | 538 | — | The hanger of a frame ceiling by the gap: { gap (mm, from the web of the main profile to the slab), reach, kind: 'direct' \| 'clamp', rod } |
-| `buildCeilParts3` | 545 | — |  |
-| `ceilBoardQ` | 695 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
-| `XT.ceil` | 719 | — |  |
-| `stretchLights` | 1186 | — |  |
+| `ceilSoundNotes` | 73 | в | Notes of the acoustic ceiling (ТН-ПОТОЛОК) for the checks: the ceiling space that must hold the plate and the profile, the hanger step of t… |
+| `CEILK` | 92 | э | (commands 1) |
+| `ceilTh` | 107 | э | Thickness of the plasterboard of a ceiling, mm: the sheet (12,5 or 9,5 by the property `sht`) × the layers (finishes 2, electrical 1) |
+| `ceilPts` | 109 | — | Outline of the ceiling with rounded corners: rOut for convex corners, rIn for inner (concave) ones |
+| `ceilBase` | 113 | — | The outline after shadow gaps along the walls and the worked corners (round / chamfer / notch) |
+| `ceilOutline` | 117 | э | (finishes 2, hvac 1) |
+| `ceilCut` | 123 | — | The cut outline (columns and shafts at the edges taken off, the ones inside as holes) costs a raster trace — 30–40 ms for the ceilings of t… |
+| `ceilCurvedLen` | 147 | — | Curved part of the ceiling perimeter, m (bent profiles / flexible baguette): arcs of rounded and notched corners |
+| `frameEdgesOf` | 154 | — | Frame edges of a ceiling (uncached): the cut outline's edges that lie on the boundary of a framed cutter |
+| `ceilFrameEdges` | 208 | э | Edges of a ceiling that run along a cut-out with its own frame (a curtain niche): [{a, b, len, depth, kind, cu (id of the cutter), inw (uni… (finishes 2) |
+| `ceilJoins` | 222 | — | Transition lines (ПЕРЕХОД) of a ceiling with the parts that run through a cut-out with a frame taken off: [{a, b, kind}] |
+| `ceilRot` | 260 | — |  |
+| `polyHits` | 266 | — | Intervals [x0, x1] of the line at y inside the loops (even–odd: the outline and its holes) |
+| `swapXY` | 279 | — |  |
+| `ceilLayout` | 285 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
+| `drawCeilPlan` | 427 | — |  |
+| `ceilCaption` | 482 | — | The two caption lines of a ceiling on the plan («Натяжной · матовое», «низ +2700»): text and screen point of each, the font; null when the… |
+| `buildCeil3` | 501 | — |  |
+| `clipRect` | 533 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
+| `ceilHanger` | 562 | — | The hanger of a frame ceiling by the gap: { gap (mm, from the web of the main profile to the slab), reach, kind: 'direct' \| 'clamp', rod } |
+| `buildCeilParts3` | 569 | — |  |
+| `ceilBoardQ` | 720 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
+| `XT.ceil` | 744 | — |  |
+| `stretchLights` | 1233 | — |  |
 
 ### src/blocks/building/slabs/floor-parts-ui.js (645 строк)
 
@@ -1192,7 +1193,7 @@ GKL sheet layout and stock packing for partitions and ceilings
 |---|---|---|---|
 | `SH_LEN` | 9 | в |  |
 | `SH_W` | 10 | в |  |
-| `SH_T` | 11 | э | (electrical 1, finishes 1) |
+| `SH_T` | 11 | в |  |
 | `sheetLen` | 12 | в |  |
 | `jointsAtOps` | 14 | в | The joints of a row of sheets (the first sheet is cut by `off`) nearer than 150 mm to an edge of an opening: how many |
 | `chooseOff` | 20 | в |  |
@@ -1202,7 +1203,7 @@ GKL sheet layout and stock packing for partitions and ceilings
 | `studStock` | 122 | в | Standard bar length for a stud of height h (STOCK_STD: 2750 / 3000 / 4000 / 4500); a taller wall takes the longest bar and is spliced (prof… |
 | `gklSheetsState` | 128 | в | Mutable state of this module that other modules read or change |
 
-### src/blocks/building/walls/profiles.js (186 строк)
+### src/blocks/building/walls/profiles.js (195 строк)
 
 Profiles (sections) for door/window frames, extensions and casings
 
@@ -1210,13 +1211,14 @@ Profiles (sections) for door/window frames, extensions and casings
 |---|---|---|---|
 | `PK` | 13 | э | Convention: plan section of the LEFT jamb (finishes 1, shell 1) |
 | `defaultProfiles` | 32 | э | (finishes 1, samples 1) |
-| `profLibAdd` | 161 | э | Registers a library of read-only profiles ({id, kind, name, pts, an, group, …}); a profile id may then be used as `prof` of an element (finishes 1) |
+| `profLibAdd` | 161 | э | Registers a library of read-only profiles ({id, kind, name, pts, an, group, …}); a profile id may then be used as `prof` of an element (finishes 2) |
 | `profLibAll` | 165 | — | All profiles of the manufacturer libraries (of one kind when given) |
-| `profLibGet` | 167 | э | The library profile with this id, or undefined (shell 1) |
-| `getProf` | 169 | э | The profile of a kind by id: the document's own, then a manufacturer library, then a built-in one, then the first of the kind (finishes 3, commands 1, furniture 1) |
-| `profOpts` | 180 | э | Options [id, name, group?] of the profiles of a kind: the document's, then the library ones (with the group name as the third item) (finishes 2) |
-| `profReady` | 184 | э | (shell 1) |
-| `docDefaults.profiles` | 186 | — | → defaultProfiles |
+| `profLibFind` | 167 | э | Profiles of a library (by its key `lib`) whose name or id contains the text (case-insensitive, spaces and hyphens are ignored); an empty te… (finishes 1) |
+| `profLibGet` | 176 | э | The library profile with this id, or undefined (shell 1) |
+| `getProf` | 178 | э | The profile of a kind by id: the document's own, then a manufacturer library, then a built-in one, then the first of the kind (finishes 4, commands 1, furniture 1, hvac 1) |
+| `profOpts` | 189 | э | Options [id, name, group?] of the profiles of a kind: the document's, then the library ones (with the group name as the third item) (finishes 2) |
+| `profReady` | 193 | э | (shell 1) |
+| `docDefaults.profiles` | 195 | — | → defaultProfiles |
 
 ### src/blocks/building/walls/wall-arc.js (175 строк)
 

@@ -2,56 +2,64 @@
 
 Паспорт блока: `src/blocks/finishes/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/finishes/ceiling-edges.js (358 строк)
+### src/blocks/finishes/ceiling-edges.js (384 строк)
 
 What lies along the edges of a ceiling, and what follows from it: - corners of the outline: rounded, chamfered or notched (a quarter-circle cut out of an outer…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `CEIL_CORN` | 20 | э | (building 1) |
-| `CEIL_CORN_IN` | 21 | э | (building 1) |
-| `ceilCornerCfg` | 23 | э | Corner modes of a ceiling (old projects: rOut / rIn were radii of rounding) (building 1) |
-| `ceilCorners` | 35 | э | Outline with its corners worked: {pts, curved (m of curved edge)} (building 1) |
-| `ceilShadowGaps` | 110 | э | Edges along which a ceiling shadow profile runs move inward by the gap (the sheet stops short of the wall) (building 1) |
-| `ceilTopOf` | 171 | — |  |
-| `ceilSlabZ` | 173 | — | Top of the space over a ceiling: the slab bottom (z + gap) |
-| `nicheTop` | 175 | в | Top of a niche: the highest of the ceilings that touch it plus its depth |
-| `ceilNicheTaken` | 182 | в | True when a ceiling takes the niche of the curtain rail with this id (a board of a plasterboard ceiling closes it) |
-| `ceilRuns` | 191 | — | Runs along the outline of a ceiling: [{a, b, len, kind: 'wall' \| 'ceil' \| 'niche' \| 'free', o (the other ceiling), z0, z1 (a board to draw,… |
-| `ceilBoards` | 324 | э | Boards of a ceiling (free edges up to the slab, steps to the neighbour): [{a, b, inw, z0, z1, len}] (building 1) |
-| `ceilGroup` | 330 | э | Plasterboard ceilings joined into one frame with e (sorted by id; [e] when alone or separate) (building 1) |
-| `ceilJointLen` | 345 | э | Length of the edges a ceiling shares with the ceilings of its joint frame, m (building 1) |
-| `ceilBoardsMesh` | 353 | э | 3D boards as prisms (thickness th, inside the outline) into a mesh builder (building 1) |
+| `CEIL_CORN` | 21 | э | (building 1) |
+| `CEIL_CORN_IN` | 22 | э | (building 1) |
+| `ceilCornerCfg` | 24 | э | Corner modes of a ceiling (old projects: rOut / rIn were radii of rounding) (building 1) |
+| `ceilCorners` | 36 | э | Outline with its corners worked: {pts, curved (m of curved edge)} (building 1) |
+| `shadowGapOf` | 108 | — | The gap a shadow profile leaves between the wall and the sheet: the fin of a library section (Fergipps), else the property of the ceiling |
+| `shadowTrimAt` | 113 | — | The shadow profile (kind shadowC) that runs along more than half of the edge a→b of a ceiling, or undefined |
+| `shadowTrims` | 135 | — |  |
+| `ceilEdgeProfile` | 140 | в | The library profile that holds the edge a→b of a sheet (the edge after the gap): { back } — how far from the edge the body of the profile g… |
+| `ceilShadowGaps` | 154 | э | Edges along which a ceiling shadow profile runs move inward by the gap (the sheet stops short of the wall) (building 1) |
+| `ceilTopOf` | 194 | — |  |
+| `ceilSlabZ` | 196 | — | Top of the space over a ceiling: the slab bottom (z + gap) |
+| `nicheTop` | 198 | в | Top of a niche: the highest of the ceilings that touch it plus its depth |
+| `ceilNicheTaken` | 205 | в | True when a ceiling takes the niche of the curtain rail with this id (a board of a plasterboard ceiling closes it) |
+| `ceilRuns` | 214 | — | Runs along the outline of a ceiling: [{a, b, len, kind: 'wall' \| 'ceil' \| 'niche' \| 'free', o (the other ceiling), z0, z1 (a board to draw,… |
+| `ceilBoards` | 350 | э | Boards of a ceiling (free edges up to the slab, steps to the neighbour): [{a, b, inw, z0, z1, len}] (building 1) |
+| `ceilGroup` | 356 | э | Plasterboard ceilings joined into one frame with e (sorted by id; [e] when alone or separate) (building 1) |
+| `ceilJointLen` | 371 | э | Length of the edges a ceiling shares with the ceilings of its joint frame, m (building 1) |
+| `ceilBoardsMesh` | 379 | э | 3D boards as prisms (thickness th, inside the outline) into a mesh builder (building 1) |
 
-### src/blocks/finishes/checks-finishes.js (173 строк)
+### src/blocks/finishes/checks-finishes.js (216 строк)
 
 Checks of the finishes block (docs/validation.js runs them): tile layouts with narrow cuts, flush panels (chase, depth) in the wall zones, mirrors, curtain nic…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `checkRule('finish-zones')` | 19 | — | порядок 10 |
-| `checkRule('mirror')` | 73 | — | the walk over all elements (sweep 'misc', see checks-building.js) |
-| `checkRule('curtain-niche')` | 83 | — | a curtain rail hidden in a ceiling: the niche is cut out of the ceilings it touches (sweep 'misc') |
-| `checkRule('trim-recessed')` | 132 | — | a recessed plinth / cornice (the groove in the finish): the section must go under the surface and sit on a wall; the sizes of a built-in se… |
+| `checkRule('finish-zones')` | 20 | — | порядок 10 |
+| `checkRule('mirror')` | 74 | — | the walk over all elements (sweep 'misc', see checks-building.js) |
+| `checkRule('curtain-niche')` | 84 | — | a curtain rail hidden in a ceiling: the niche is cut out of the ceilings it touches (sweep 'misc') |
+| `checkRule('trim-recessed')` | 133 | — | a recessed plinth / cornice (the groove in the finish): the section must go under the surface and sit on a wall; the sizes of a built-in se… |
+| `checkRule('trim-fergipps')` | 177 | — | a profile of Fergipps in a plasterboard ceiling: the flange is made for the thickness of the sheet, the plane is the ceiling's, the body ne… |
 
-### src/blocks/finishes/curtains.js (835 строк)
+### src/blocks/finishes/curtains.js (971 строк)
 
 Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling, ceiling plastic or aluminium rails, wall rods on brackets, wall profile rails,…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `crU` | 86 | — |  |
-| `crRows` | 92 | — | Axis offsets of the rows from the wall face |
-| `crZ` | 98 | — | Height of the rail top: the ceiling plane, the top of the niche, or the rod axis on the wall |
-| `crNicheW` | 104 | — | Width of the niche (the rails plus 40 mm on the room side) |
-| `crNicheD` | 109 | — | Depth of the niche above the ceiling plane, mm (the board of the niche rises by it) |
-| `crBars` | 113 | — | Bars of rail of one row for length L: [{len, n}], joints |
-| `crFix` | 130 | — | Fasteners: ceiling — every ≤ 500 mm, wall brackets — every ≤ 1200 mm (one bracket carries all rows) |
-| `crCaption` | 143 | — | The caption of a curtain rod on the plan (text, screen point, angle, font), or null when the rod is too short on the screen: the draw and t… |
-| `XT.curtain` | 158 | — |  |
-| `curtainAtWindow` | 730 | э | A curtain rail over the window near p (overhang ext on each side), or null (samples 3) |
-| `mkCurtain` | 766 | — |  |
-| `defineTools: curtain` | 829 | — | Карниз для штор: в нише, в натяжном потолке, потолочный, настенный, электро |
+| `crFg` | 123 | — | The library section of a rail (Fergipps), or null for the rails of the program |
+| `crFgOff` | 128 | — | The axis of the library section from the wall face, mm: at a wall — the wall itself, else `off`, not closer than the profile fits |
+| `crU` | 131 | — |  |
+| `crRows` | 137 | — | Axis offsets of the rows from the wall face |
+| `crFgRail` | 145 | — | Y of the bottom of the runner grooves of a library section, mm down from the sheet (negative — above it) |
+| `crZ` | 147 | — | Height of the rail top: the ceiling plane, the top of the niche, or the rod axis on the wall |
+| `crNicheW` | 155 | — | Width of the niche (the rails plus 40 mm on the room side) |
+| `crNicheD` | 160 | — | Depth of the niche above the ceiling plane, mm (the board of the niche rises by it) |
+| `crBars` | 164 | — | Bars of rail of one row for length L: [{len, n}], joints |
+| `crFix` | 181 | — | Fasteners: ceiling — every ≤ 500 mm, wall brackets — every ≤ 1200 mm (one bracket carries all rows) |
+| `crCaption` | 194 | — | The caption of a curtain rod on the plan (text, screen point, angle, font), or null when the rod is too short on the screen: the draw and t… |
+| `XT.curtain` | 209 | — |  |
+| `curtainAtWindow` | 864 | э | A curtain rail over the window near p (overhang ext on each side), or null (samples 3) |
+| `mkCurtain` | 902 | — |  |
+| `defineTools: curtain` | 965 | — | Карниз для штор: в нише, в натяжном потолке, потолочный, настенный, электро |
 
 ### src/blocks/finishes/evroplast-db.js (20 строк)
 
@@ -76,6 +84,39 @@ Library of cornice, plinth and molding sections of Evroplast (from DXF, tools/ev
 | `evrOrnament` | 110 | в | The ornament module of a library profile: { period, pos: Float32Array (t, X, Y in mm, three per vertex), idx: Uint16Array } or null; decode… |
 | `clipHalf` | 128 | — | Clips a convex polygon of [x, y, z, u, v…] points by the half-space s(point) ≥ 0 (s — a function of the point), interpolating all the numbe… |
 | `evrOrnamentAdd` | 149 | в | Adds the ornament of a plinth with a relief to the mesh builder: the module is repeated along every straight run of the path (from its star… |
+
+### src/blocks/finishes/fergipps-db.js (11 строк)
+
+Сечения профилей Fergipps / Interior Center (30): генерируется tools/fergipps-profiles.js по чертежам карточек каталога (https://interior-center.kz/tenevoy_pro…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `FERGIPPS_ROWS` | 9 | в |  |
+
+### src/blocks/finishes/fergipps.js (365 строк)
+
+Library of the aluminium profiles Fergipps / Interior Center (shadow gaps of a ceiling, hidden and micro plinths, joint profiles, curtain rails, light lines, a…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `fgPairs` | 30 | — | A flat list x0, y0, x1, y1… as points |
+| `areaOf` | 36 | — | Signed area of a contour |
+| `turned` | 38 | — | The contour with the turn the swept section needs (the sides look outwards): as in the other sections of the zone |
+| `profOf` | 40 | — | The library profile of a row; `wall` — the joint profile turned for a seam of a wall (X — out of the wall, Y — along its height) |
+| `FG_PROFILES` | 104 | э | Profiles of the library (objects of the kind «trim» with the fields cols, led, gap, sheet, seat, rows, len, tbd, note …) (shell 2) |
+| `fgFind` | 111 | э | Profiles of this library by a part of the name or of the id; an empty text gives all of them (shell 1) |
+| `fgProf` | 113 | в | The Fergipps section of an element (its `prof`), or null when the section is not of this library |
+| `fgShift` | 118 | в | The extra shift of the section from the wall, mm: only a profile with an adjustable gap (БП80, 20–40 mm) by the property `gapw` |
+| `fgSeat` | 122 | в | The distance from the path (the wall) to the edge of the plasterboard sheet, mm: the visible fin of the profile |
+| `fgCut` | 130 | в | Quads that a section cuts out of a ceiling along a path: between the fins of the profile (a profile in the field — both sides of its axis,… |
+| `fgLed` | 150 | в | LED strips of a section along a path: [[a, b, {w, t, sec}]] — the axis of the strip, its box (w across in the plan, t high) and its long ed… |
+| `fgLit` | 179 | в | Is there an LED strip in the profile (a line ПОДСВЕТКА made from it) |
+| `dSvg` | 182 | — | The path data of a closed contour by the maps of coordinates |
+| `secPaths` | 184 | — | The paths of a section (metal, details, strip) for an SVG by the maps of coordinates |
+| `fgThumb` | 201 | э | SVG miniature of a section; w, h — box in px (shell 1) |
+| `fgInfoHtml` | 217 | э | HTML of the data of a library profile for the properties panel (sizes of the drawing, bar, what is not from the drawing, link) (shell 1) |
+| `fgSheetSvg` | 236 | э | The sheet «Профили»: all the sections in one scale (k px per mm) with the signed sizes, as an SVG text (shell 1) |
+| `fgSpec` | 329 | в | The specification of a profile: metres, bars, joints, corners, the diffuser, the damper of a stretch ceiling, clamps, the insert, the fixin… |
 
 ### src/blocks/finishes/finish-path.js (290 строк)
 
@@ -363,37 +404,40 @@ Tile/porcelain layout generator: formats, joints, patterns, cuts, grout and glue
 | `tileSVG` | 417 | — |  |
 | `tilePanel` | 449 | в |  |
 
-### src/blocks/finishes/trims.js (1072 строк)
+### src/blocks/finishes/trims.js (1164 строк)
 
 Transition elements: plinths, shadow gaps, cornices
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `TRIMK` | 23 | э | (commands 1, furniture 1) |
-| `trimProfOpts` | 46 | — | Sections to choose for a trim: the document's and the built-in ones, and of a manufacturer's library only those of the zone of the trim (a… |
-| `trimProfiles` | 54 | э | (building 1) |
-| `trimWallPath` | 297 | э | (shell 1) |
-| `trimPts` | 315 | — |  |
-| `trimPath` | 318 | — |  |
-| `trimSecBox` | 329 | — | Bounding box of a section in the frame of the trim (x from the surface the trim sits on, negative — into the wall / the finish; y from the… |
-| `trimSecOf` | 340 | — | The section of a trim for the data that are not in a document copy (the flags `inset` / `tbd` of the built-in sections) |
-| `trimCanRecess` | 346 | в | Can the trim be recessed: its section goes under the surface it sits on (negative x), by the geometry of the section |
-| `trimRecess` | 358 | в | The groove of a recessed trim (e.rec) in the wall it sits on: the section goes under the finished surface by its own depth (the geometry of… |
-| `trimCornerKinds` | 405 | — | Corners of a wall trim at its two ends, by kind: at an outer corner of the walls the face reaches its ridge beyond the axis, at an inner on… |
-| `trimProbes` | 427 | в | Points beside the middle of the longest piece of the trim, 150 mm off the path to both hands: [the room side first, the other hand] |
-| `trimFree` | 445 | — | Detaches a wall trim (its current path becomes a free polyline) |
-| `trimLen` | 450 | — |  |
-| `trimChain` | 458 | э | The walls of one face run from wall w (side sd): along the joins end to end, both ways — at each end the single joined wall continues the f… (commands 1) |
-| `trimWallAdd` | 488 | э | Adds trims of a kind along the face of wall w (side sd) — the whole face, a floor trim broken at the doors; a piece already there (same kin… (commands 1) |
-| `trimSAt` | 527 | — | The developed s of a point on the face of a wall trim (nearest point of its face, the whole face) |
-| `plParam` | 559 | — | Length parameter of the nearest point of a polyline (free trims) |
-| `plSub` | 579 | — |  |
-| `trimRemovePiece` | 601 | — | Removes the piece of a trim between points p1 and p2 (an unwanted run behind a cabinet, across a niche): a wall trim stays two wall trims o… |
-| `mkTrimGap` | 630 | — |  |
-| `defineTools: trimgap` | 688 | — | Удалить участок плинтуса / профиля между двумя точками |
-| `trimRound` | 696 | — | True when the wall end of a wall trim is a rounding (the trim bends, no corner piece) |
-| `trimRecessRows` | 706 | — | Rows of the panel of a trim that can be recessed: the switch «Встраиваемый», the groove it makes (the depth is the section's, what is in th… |
-| `XT.trim` | 728 | — |  |
+| `TRIMK` | 25 | э | (commands 1, furniture 1) |
+| `trimProfOpts` | 51 | — | Sections to choose for a trim: the document's and the built-in ones, and of a manufacturer's library only those of the zone of the trim (a… |
+| `trimProfiles` | 62 | э | (building 1) |
+| `trimWallPath` | 305 | э | (shell 1) |
+| `trimPts` | 323 | — |  |
+| `trimPath` | 326 | — |  |
+| `trimSecBox` | 337 | — | Bounding box of a section in the frame of the trim (x from the surface the trim sits on, negative — into the wall / the finish; y from the… |
+| `trimSecOf` | 348 | — | The section of a trim for the data that are not in a document copy (the flags `inset` / `tbd` of the built-in sections) |
+| `trimCanRecess` | 354 | в | Can the trim be recessed: its section goes under the surface it sits on (negative x), by the geometry of the section |
+| `trimRecess` | 366 | в | The groove of a recessed trim (e.rec) in the wall it sits on: the section goes under the finished surface by its own depth (the geometry of… |
+| `trimCornerKinds` | 415 | — | Corners of a wall trim at its two ends, by kind: at an outer corner of the walls the face reaches its ridge beyond the axis, at an inner on… |
+| `trimProbes` | 437 | в | Points beside the middle of the longest piece of the trim, 150 mm off the path to both hands: [the room side first, the other hand] |
+| `trimFree` | 455 | — | Detaches a wall trim (its current path becomes a free polyline) |
+| `trimLen` | 460 | — |  |
+| `trimChain` | 468 | э | The walls of one face run from wall w (side sd): along the joins end to end, both ways — at each end the single joined wall continues the f… (commands 1) |
+| `trimWallAdd` | 498 | э | Adds trims of a kind along the face of wall w (side sd) — the whole face, a floor trim broken at the doors; a piece already there (same kin… (commands 1, shell 1) |
+| `trimSAt` | 537 | — | The developed s of a point on the face of a wall trim (nearest point of its face, the whole face) |
+| `plParam` | 569 | — | Length parameter of the nearest point of a polyline (free trims) |
+| `plSub` | 589 | — |  |
+| `trimRemovePiece` | 611 | — | Removes the piece of a trim between points p1 and p2 (an unwanted run behind a cabinet, across a niche): a wall trim stays two wall trims o… |
+| `mkTrimGap` | 640 | — |  |
+| `defineTools: trimgap` | 698 | — | Удалить участок плинтуса / профиля между двумя точками |
+| `trimRound` | 706 | — | True when the wall end of a wall trim is a rounding (the trim bends, no corner piece) |
+| `trimRecessRows` | 716 | — | Rows of the panel of a trim that can be recessed: the switch «Встраиваемый», the groove it makes (the depth is the section's, what is in th… |
+| `fgRows` | 739 | — | Rows of the panel for a section of Fergipps: the data of the drawing, the colour of the card, the bar, the gap, the diffuser, a mismatch of… |
+| `trimLed` | 766 | — | Puts an LED strip into the profile: a line of the tool «Подсветка» that follows the profile (its own profile is not counted) |
+| `trimSheet` | 774 | — | The window with all the sections of the library in one scale |
+| `XT.trim` | 781 | — |  |
 
 ### src/blocks/finishes/ved-finishes.js (215 строк)
 

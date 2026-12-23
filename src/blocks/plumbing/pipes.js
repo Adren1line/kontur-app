@@ -41,7 +41,7 @@ import {
   fitTurnJob
 } from './pipe-fit.js';
 import { pipeFrameBodies } from './pipe-frame.js';
-import { drawHolders, holderClampCount, holderKind, holderRows, holderTakesClamp } from './pipe-holders.js';
+import { drawHolders, holderClampCount, holderKey, holderKind, holderRows, holderTakesClamp } from './pipe-holders.js';
 import { pwBuild3, pwDraw, pwKey, pwPath, pwRows, pwSpec } from './pipe-inwall.js';
 import {
   VMAX,
@@ -1056,6 +1056,7 @@ XT.pipe = {
     fitStubKey(e),
     sfitKey(e),
     pwKey(e),
+    holderKey(e),
     pipeTeesOf(e).map(t => [t.branch, Math.round(t.p.x), Math.round(t.p.y)]),
     crossOf(e).map(c => [Math.round(c.p.x), Math.round(c.p.y), Math.round(c.dz)])
   ],

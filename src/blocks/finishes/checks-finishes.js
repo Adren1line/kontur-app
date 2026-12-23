@@ -2,15 +2,16 @@
  * blocks/finishes/checks-finishes
  *
  * Checks of the finishes block (docs/validation.js runs them): tile layouts with narrow cuts, flush panels (chase, depth) in the wall
- * zones, mirrors, curtain niches in ceilings, recessed profiles (plinths, cornices). Orders of the rules: 10, 88, 89 (one list for all blocks, see docs/validation.js).
+ * zones, mirrors, curtain niches in ceilings, recessed profiles (plinths, cornices). profiles of Fergipps in a ceiling. Orders of the rules: 10, 88, 89, 90 (one list for all blocks, see docs/validation.js).
  */
 import { visible } from '../../core/document.js';
-import { add, fmt, mul } from '../../core/geom.js';
+import { add, fmt, fmtNum, inPoly, mul } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { XT } from '../../core/xt.js';
-import { ceilFrameEdges, wallInfo } from '../building/index.js';
+import { ceilFrameEdges, ceilOutline, ceilTh, wallInfo } from '../building/index.js';
 import { checkRule } from '../checks/index.js';
 import { nicheTop } from './ceiling-edges.js';
+import { fgProf } from './fergipps.js';
 import { wpZoneInfo, zoneCalc } from './finishing.js';
 import { mirrorChecks } from './mirrors.js';
 import { isTileK, tileLayout } from './tiles.js';
@@ -169,5 +170,47 @@ checkRule('trim-recessed', {
         `Встраиваемый профиль «${D.name}»: размеры сечения не из паспорта производителя — уточнить артикул и размеры; зазор со стыком (пол / потолок) не задан.`,
         P
       );
+  }
+});
+
+/* a profile of Fergipps in a plasterboard ceiling: the flange is made for the thickness of the sheet, the plane is the ceiling's, the body needs room up to the slab (sweep 'misc') */
+checkRule('trim-fergipps', {
+  order: 90,
+  sweep: 'misc',
+  types: ['trim'],
+  each(e, { add: add_, listPt }) {
+    const p = e.zone === 'ceil' ? fgProf(e) : null;
+    if (!p || !p.sheet) return;
+    const pts = e.pts || [];
+    if (pts.length < 2) return;
+    // points beside the first piece to both hands: the ceiling the profile stands in
+    const a = pts[0],
+      b = pts[1],
+      L = Math.hypot(b.x - a.x, b.y - a.y) || 1,
+      m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    const side = [160, -160].map(d => ({ x: m.x - ((b.y - a.y) / L) * d, y: m.y + ((b.x - a.x) / L) * d }));
+    const c = query('ceil', o => o.kind === 'gkl' && o.pts && o.pts.length > 2).find(o => {
+      const q = ceilOutline(o);
+      return side.some(s => inPoly(s, q)) && Math.abs((+o.z || 0) - (+e.z || 0)) < 100;
+    });
+    if (!c) return;
+    const t = ceilTh(c) / (c.layers || 1);
+    if (Math.abs(t - p.sheet) > 0.1)
+      add_(
+        e,
+        'warn',
+        `${p.name}: профиль под ГКЛ ${fmtNum(p.sheet, 1)} мм, а лист потолка ${fmtNum(t, 1)} мм — выберите вариант профиля или «Толщина листа» потолка.`,
+        listPt(e)
+      );
+    if (Math.abs((+c.z || 0) - (+e.z || 0)) > 0.5)
+      add_(
+        e,
+        'warn',
+        `${p.name}: отметка профиля ${fmt(+e.z || 0)} мм, а низ потолка ${fmt(+c.z || 0)} мм — профиль не в плоскости листа.`,
+        listPt(e)
+      );
+    const need = Math.ceil(-p.bb[2]);
+    if (+c.gap > 0 && +c.gap < need)
+      add_(e, 'warn', `${p.name}: до плиты ${fmt(+c.gap)} мм, профилю нужно не меньше ${fmt(need)} мм.`, listPt(e));
   }
 });

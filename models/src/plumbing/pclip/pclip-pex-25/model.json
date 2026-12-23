@@ -1,0 +1,59 @@
+{
+  "id": "pclip-pex-25",
+  "section": "plumbing",
+  "type": "pclip",
+  "brand": "уточнить",
+  "art": "уточнить",
+  "name": "Держатель-гребёнка для труб PE (PEX, металлопластик) Ø25, секция",
+  "source": "SolidCraft model (cl1, 2026-12-24, tools/sc-clips.py builds the body and the mesh from one list of operations). Shape by the owner drawing of MPL and photos of the blue comb; the sizes for 16 / 20 / 25 are an ASSUMPTION (no drawing): pitch d + 8.5 (as MPL 12 / 14), section d + 6 (as MPL 12 / 14), strip 19 (MPL A), axis d/2 + 4.2 over the base. Item frame: x across the pipe, y along it, z from the base to the pipe; origin on the base plane under the pipe axis (a double: the middle between the pipes).",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "parts": [
+    {
+      "id": "body",
+      "tag": "Держатели-гребёнки PE",
+      "select": {
+        "mat": [
+          "body"
+        ]
+      }
+    },
+    {
+      "id": "link",
+      "tag": "Держатели-гребёнки PE",
+      "select": {
+        "mat": [
+          "link"
+        ]
+      }
+    },
+    {
+      "id": "screw",
+      "tag": "Саморез крепления",
+      "select": {
+        "mat": [
+          "screw"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "kind": "pex",
+    "d": 25,
+    "P": 33.5,
+    "sec": 31.0,
+    "axis": 16.7,
+    "w": 19,
+    "H": 24.95
+  },
+  "ports": []
+}

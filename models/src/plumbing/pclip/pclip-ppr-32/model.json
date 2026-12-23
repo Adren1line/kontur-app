@@ -1,0 +1,51 @@
+{
+  "id": "pclip-ppr-32",
+  "section": "plumbing",
+  "type": "pclip",
+  "brand": "уточнить",
+  "art": "уточнить",
+  "name": "Опора-клипса для труб PPR Ø32 (одинарная)",
+  "source": "SolidCraft model (cl1, 2026-12-24, tools/sc-clips.py builds the body and the mesh from one list of operations). Owner picture 2026-12-05 (images_21, table d L L1 L2). Table: L (between the lock axes), L1 total height, L2 base to axis; 50: L2 reads 48, impossible (the lips would end 12 mm above the axis), 35 = 60 / 1.72 (the ratio L1 / L2 of 25, 32, 40) - to check. Measured on the drawing: body 0.907 L, rims, lips, catch 30.8 deg, screw seat. Estimated: length along the pipe (as before in the program), the middle web 2.4. Item frame: x across the pipe, y along it, z from the base to the pipe; origin on the base plane under the pipe axis (a double: the middle between the pipes).",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "parts": [
+    {
+      "id": "body",
+      "tag": "Опоры-клипсы PPR",
+      "select": {
+        "mat": [
+          "body"
+        ]
+      }
+    },
+    {
+      "id": "screw",
+      "tag": "Саморез крепления",
+      "select": {
+        "mat": [
+          "screw"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "kind": "ppr",
+    "d": 32,
+    "L": 46,
+    "H": 43,
+    "axis": 25,
+    "seat": 32.5,
+    "w": 20.0,
+    "U": 41.72
+  },
+  "ports": []
+}

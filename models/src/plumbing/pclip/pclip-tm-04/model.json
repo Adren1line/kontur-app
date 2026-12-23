@@ -1,0 +1,43 @@
+{
+  "id": "pclip-tm-04",
+  "section": "plumbing",
+  "type": "pclip",
+  "brand": "уточнить",
+  "art": "уточнить",
+  "name": "Держатель-гребёнка TM-04",
+  "source": "SolidCraft model (cl1, 2026-12-24, tools/sc-clips.py builds the body and the mesh from one list of operations). Owner drawing 301_original (table P L1 L2 W1 W2 W3 H1 H2 D). Number of sections (L2 - 2 L1) / P + 1; the tube diameter is the number of the type; the screw-access half without jaws by the top view; grooves for cutting - estimated. Item frame: x across the pipe, y along it, z from the base to the pipe; origin on the base plane under the pipe axis (a double: the middle between the pipes).",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "parts": [
+    {
+      "id": "body",
+      "tag": "Держатель-гребёнка TM-04",
+      "select": {
+        "mat": [
+          "body"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "kind": "tm",
+    "d": 4,
+    "P": 6,
+    "L": 72.5,
+    "n": 12,
+    "W": 17,
+    "axis": 5,
+    "H": 7.5,
+    "hole": 2.2
+  },
+  "ports": []
+}

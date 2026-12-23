@@ -56,7 +56,7 @@
 | Ключ | Функция | Регистрация | Блок |
 |---|---|---|---|
 | `docDefaults.elec` | defaultElec (src/blocks/routing/engineering-data.js:146) | src/blocks/routing/engineering-data.js:315 | routing |
-| `docDefaults.profiles` | defaultProfiles (src/blocks/building/walls/profiles.js:32) | src/blocks/building/walls/profiles.js:186 | building |
+| `docDefaults.profiles` | defaultProfiles (src/blocks/building/walls/profiles.js:32) | src/blocks/building/walls/profiles.js:195 | building |
 | `docDefaults.vent` | defaultVent (src/blocks/routing/engineering-data.js:159) | src/blocks/routing/engineering-data.js:316 | routing |
 | `docDefaults.wtypes` | defaultWallTypes (src/blocks/building/walls/wall-types.js:344) | src/blocks/building/walls/wall-types.js:810 | building |
 
@@ -114,7 +114,7 @@
 | `uiHooks.openArNotes` | openArNotes (src/blocks/views/ar/ar-notes.js:298) | src/blocks/views/ar/ar-notes.js:425 | views | shell 1 |
 | `uiHooks.openDropdown` | (встроена) | src/ui/layout.js:190 | shell | shell 2 |
 | `uiHooks.openFurnDraw` | openFurnDraw (src/blocks/furniture/furniture-drawings.js:1165) | src/blocks/furniture/furniture-drawings.js:1216 | furniture | building 2 |
-| `uiHooks.openProfiles` | openProfiles (src/ui/profiles-dialog.js:192) | src/ui/profiles-dialog.js:589 | shell | building 1 |
+| `uiHooks.openProfiles` | openProfiles (src/ui/profiles-dialog.js:203) | src/ui/profiles-dialog.js:600 | shell | building 1 |
 | `uiHooks.phaseBind` | (встроена) | src/blocks/drafting/phases.js:166 | drafting | shell 1 |
 | `uiHooks.phaseBtn` | v3PhaseBtn (src/blocks/drafting/phases.js:200) | src/blocks/drafting/phases.js:220 | drafting | drafting 1 |
 | `uiHooks.phaseCol3` | (встроена) | src/blocks/drafting/phases.js:224 | drafting | views 1 |
@@ -127,7 +127,7 @@
 | `uiHooks.picFromFile` | picFromFile (src/blocks/views/sheet-pic.js:128) | src/blocks/views/sheet-pic.js:201 | views | finishes 1 |
 | `uiHooks.picGet` | picGet (src/blocks/views/pic-store.js:32) | src/blocks/views/pic-store.js:37 | views | view3d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:1156 | shell | mep 1, shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:1167 | shell | mep 1, shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:88 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -193,7 +193,7 @@
 | 60 | (встроена) | src/blocks/furniture/cabinets.js:1052 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:540 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:290 | electrical |
-| 64 | (встроена) | src/blocks/hvac/air-units.js:1830 | hvac |
+| 64 | (встроена) | src/blocks/hvac/air-units.js:1910 | hvac |
 | 70 | (встроена) | src/app/migrate.js:31 | model |
 | 89 | (встроена) | src/blocks/building/walls/walls.js:2243 | building |
 | 90 | syncWalls (src/blocks/building/walls/walls.js:602) | src/blocks/building/walls/walls.js:2253 | building |
@@ -255,7 +255,7 @@
 
 | order | id | stage | Регистрация | Блок |
 |---|---|---|---|---|
-| 10 | `finish-zones` |  | src/blocks/finishes/checks-finishes.js:19 | finishes |
+| 10 | `finish-zones` |  | src/blocks/finishes/checks-finishes.js:20 | finishes |
 | 20 | `wall-niches` |  | src/blocks/building/checks-building.js:52 | building |
 | 30 | `dev-box` |  | src/blocks/electrical/checks-electrical.js:39 | electrical |
 | 30.5 | `dev-frame` |  | src/blocks/electrical/checks-electrical.js:81 | electrical |
@@ -307,11 +307,12 @@
 | 84 | `ceiling-lights` |  | src/blocks/electrical/checks-electrical.js:190 | electrical |
 | 85 | `pendant-height` |  | src/blocks/electrical/checks-electrical.js:189 | electrical |
 | 86 | `air-exchange` |  | src/blocks/hvac/checks-hvac.js:30 | hvac |
-| 88 | `mirror` |  | src/blocks/finishes/checks-finishes.js:73 | finishes |
-| 89 | `curtain-niche` |  | src/blocks/finishes/checks-finishes.js:83 | finishes |
-| 89 | `trim-recessed` |  | src/blocks/finishes/checks-finishes.js:132 | finishes |
+| 88 | `mirror` |  | src/blocks/finishes/checks-finishes.js:74 | finishes |
+| 89 | `curtain-niche` |  | src/blocks/finishes/checks-finishes.js:84 | finishes |
+| 89 | `trim-recessed` |  | src/blocks/finishes/checks-finishes.js:133 | finishes |
 | 89 | `tv` |  | src/blocks/furniture/checks-furniture.js:11 | furniture |
 | 90 | `kitchen` |  | src/blocks/furniture/checks-furniture.js:19 | furniture |
+| 90 | `trim-fergipps` |  | src/blocks/finishes/checks-finishes.js:177 | finishes |
 | 91 | `opening` |  | src/blocks/building/checks-building.js:315 | building |
 | 92 | `lcalc` |  | src/blocks/electrical/checks-electrical.js:191 | electrical |
 | 93 | `glass` |  | src/blocks/building/checks-building.js:323 | building |
@@ -350,9 +351,9 @@
 | `inside` | 13 | да | point-in-element test for window/crossing selection |
 | `zLim` | 12 | да | the range of the typed value of the height field `key` (v59.164): the form and `fieldSet` hold the value inside it with a note in the log,… |
 | `anno` | 11 | да | annotation (not part of the model) |
+| `cut` | 10 | да | plan outline ({x,y}) the element cuts out of the finish of the level: 'floor' — the layout of the floor covering, 'ceil' — ceilings (a rail… |
 | `mirror` | 10 | да | called after map when the element is mirrored (f = reflection, th = mirror angle): fixes what a plain map cannot (a wall swaps its ends) |
 | `k3own` | 9 | да | k3 returns the whole key (the key is JSON(k3)); otherwise the key is JSON([e, k3(e)]) |
-| `cut` | 8 | да | plan outline ({x,y}) the element cuts out of the finish of the level: 'floor' — the layout of the floor covering, 'ceil' — ceilings (a rail… |
 | `frameBodies` | 7 | да | the bodies of an engineering route the studs of the framed walls are fitted to (blocks/building/walls/frame-bodies.js; unlike `bodies` they… |
 | `ifc` | 7 | да | IFC export: [class, predefined type, property set] |
 | `parts3` | 7 | да | exploded / "parts" model for the object dialog and views |
@@ -365,10 +366,12 @@
 | `ifcSolids` | 5 | да | IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline… |
 | `panelAfter` | 5 | да | HTML under the properties table (button rows): after «Параметры объекта…», before the issues |
 | `floorFinFoot` | 4 | да | with `floorFin`: the `cut(e,'floor')` (or CUTK) of the element is its footprint, and the generic code turns it from a cutter of the whole f… |
+| `ledSegs` | 4 | да | where a LED strip can be laid along the element: segments [[x,y,z],[x,y,z]] by the mode ('top', 'shelves', …); read by blocks/electrical/le… |
 | `routeBodies` | 4 | да | the bodies a route assembled from a sketch («Собрать» of the MEP mode, plumbing/asm-sewer-route.js pkrEnv) goes round, for a type that has… |
 | `snapOnly` | 4 | да | the snaps of this element are only its keys: no «Ближайшая» / «Нормаль» / «Пересечение» by its prims and no snaps to the edges of its 3D (l… |
 | `wallPass` | 4 | да | the holes the element makes itself in the walls it passes (a duct, a pipe): for every pass the wall entity, the point [x, y, z] of the axis… |
 | `checks` | 3 | да | the checks of the element that its own panel and the check rules read: [['bad'\|'warn'\|'info', text]] |
+| `cutFrame` | 3 | да | the cut of this element has its own frame (a curtain niche: edge track, hangers, a board of `depth` mm); kind 'prof' — the edges are held b… |
 | `followPorts` | 3 | да | after the element changed: moves the connected ends found by `portsOf` to the new places (a duct end to its spigot, a tap to the same run a… |
 | `hostFlip` | 3 | да | the host wall `w` was flipped (flipWall of building/walls/walls.js: its ends swapped, the length `L` along the old axis): the element stays… |
 | `matchExtra` | 3 | да | properties the panel shows by its own controls: [{k, l, g, put(dst)}] — put writes the property of e into dst |
@@ -382,7 +385,6 @@
 | `elecLoad` | 2 | да | a 230 V consumer that the element carries and that needs a socket next to it (furniture with SERVO-DRIVE: the power supply, 72 W); the elec… |
 | `furn` | 2 | да | the drawing model of a piece of furniture (units, title, hardware, kit, plan); read by furnModel in blocks/furniture/furniture-drawings.js |
 | `k3tail` | 2 | да | string appended to the cache key (what the model depends on besides k3: cables ending in a box, hops of a wire); '' = nothing |
-| `ledSegs` | 2 | да | where a LED strip can be laid along the element: segments [[x,y,z],[x,y,z]] by the mode ('top', 'shelves', …); read by blocks/electrical/le… |
 | `like` | 2 | да | are two elements of this type «alike» for the tool «Копирование свойств» (default: the same `kind`; dim — always, pipe — the same family of… |
 | `matchStyle` | 2 | да | all properties of the type are one group «Стиль текста / размера» for «Копирование свойств» |
 | `needsAccess` | 2 | да | why the element needs a revision hatch (blocks/building/structure/revision-hatches.js) |
@@ -390,7 +392,6 @@
 | `basic` | 1 | да | keys of `fields` that the phone panel shows at once (the rest — under «Дополнительно»; a field may also carry `adv: true\|false`); default:… |
 | `bodies` | 1 | да | the bodies of the element for the intersection checks (R14), in the level: capsules { a, b, r } (the axis [x, y, z] of a pipe or of an arm… |
 | `calc` | 1 | да | the calculation of the element (glass: the report with the issues, the result is the same as glassCalcOf(e)); no generic caller — glass-vie… |
-| `cutFrame` | 1 | да | the cut of this element has its own frame (a curtain niche: edge track, hangers, a board of `depth` mm); null — no frame |
 | `dialogPanel` | 1 | да | HTML of the form in the object dialog when it differs from `panel` (default: panel) |
 | `dimPts` | 1 | да | the measured points of a dimension on the plan: an element on one of them is placed by it (blocks/building/walls/frame-slide.js tells about… |
 | `dir` | 1 | да | unit vector of the viewing direction of a section (the normal of its line, flipped by e.flip); read by views, sheet-render, network-view, d… |
@@ -409,10 +410,14 @@
 | `poly` | 1 | да | plan polygon of the body of a beam (with the fire protection); read by structure.js, hvac/air-units.js, electrical/routing.js and checks-el… |
 | `pt` | 1 | да | the point of the element on its host (a load on a wall); null when the host is gone; read by reinforcement.js and building/checks-building.… |
 | `segs` | 1 | да | the line segments of the element on its host (a reinforcement: a bar or a plate); [] when the host is gone; read by reinforcement.js and bu… |
+| `srcAdd` | 1 | да | adds an LED strip that lies in the groove of the profile `o` and follows it (the button «Лента в профиль» of finishes/trims.js); returns th… |
+| `srcLines` | 1 | да | the LED strips made from the element `o` (their `src`); read by finishes/fergipps.js (a diffuser glows when there is a strip in the profile) |
 | `topKind` | 1 | да | the switch of «Потолок» in 3D that hides the element ('beam' — «Ригели»; the other kinds are decided by view3d/cutaway.js) |
 | `wireJoin` | 1 | да | a wire ended at the body of the element joins the element itself: the nearest place of it to the point `p` within `tol` mm (a LED strip: it… |
 | `wirePort` | 1 | да | the point where a wire of the electrics joins the element (a LED strip: the feed point): a wire with `from` / `to` = the id of the element… |
 | `zMax` | 1 | да | the highest axis height the element may be given (the underside of the slab over it minus its own half-height): the fields «Отметка …» are… |
+| `ceilEdge` | 0 | да | the library profile that holds the edge a→b of a plasterboard sheet: `back` — how far over the sheet its body goes from the edge, mm, `slot… |
 | `faceCut` | 0 | да | the part of the face of the wall `w` (side ±1) where the element takes the place of the finish — the finish of the zones ends at it (finish… |
+| `findProf` | 0 | да | library sections by a part of the name: the text typed in the command ПРОФИЛЬ (commands/element-commands.js) |
 | `slot` | 0 | да | the free place on the wall `host`: the centre along the wall nearest to the wished one t for an opening of the size o (null — it fits nowhe… |
 | `wallNiches` | 0 | да | the niches the element cuts into the build-up of the wall `w` (wall frame: x along the axis from w.a, z from the wall bottom, depth from th… |

@@ -24,7 +24,7 @@ export {
 export { bindCfg } from './openings/opening-panels.js';
 export { cornerPieces, opArea, opDefaults, openingFills, prismXZ } from './openings/openings.js';
 export { SILL_M, WSYS, defWinCfg, hingeAtHigh, winDoorToggle, winModel, winOpRects } from './openings/windows.js';
-export { CEILK, ceilFrameEdges, ceilLayout, ceilOutline } from './slabs/ceilings.js';
+export { CEILK, ceilFrameEdges, ceilLayout, ceilOutline, ceilTh } from './slabs/ceilings.js';
 export { fpInfo, fpOpen, fpState } from './slabs/floor-parts-ui.js';
 export { fpInner, fpJointNames, fpRegions } from './slabs/floor-parts.js';
 export {
@@ -126,8 +126,17 @@ export {
   trackPut
 } from './walls/frame-parts.js';
 export { slideSide } from './walls/frame-slide.js';
-export { SH_T, packSheets } from './walls/gkl-sheets.js';
-export { PK, defaultProfiles, getProf, profLibAdd, profLibGet, profOpts, profReady } from './walls/profiles.js';
+export { packSheets } from './walls/gkl-sheets.js';
+export {
+  PK,
+  defaultProfiles,
+  getProf,
+  profLibAdd,
+  profLibFind,
+  profLibGet,
+  profOpts,
+  profReady
+} from './walls/profiles.js';
 export {
   arcBendPoly,
   arcLocal,

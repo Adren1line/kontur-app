@@ -46,7 +46,7 @@ Builds three.js objects for entities and keeps the 3D scene in sync with the mod
 | `wirePlain3` | 376 | э | The line a cable route is drawn along when the engineering view is off: the plan points at the cable height, the drops inside the wall to t… (electrical 1) |
 | `buildWire3` | 393 | э | 3D model of a cable route (XT.wire.build3): the real route (ceiling, screed, chases) or a plain tube with drops to the boxes (electrical 1) |
 | `build3` | 403 | э | (shell 3, views 2, building 1) |
-| `sweepProfile` | 421 | э | (finishes 2) |
+| `sweepProfile` | 421 | э | (finishes 3, hvac 1) |
 | `buildDoor3` | 468 | э | (building 1) |
 | `doorMove` | 564 | — | The motion of a leaf for the opening animation (open-anim.js): the leaf with everything on it (group l.gid) goes by leafRot, the same funct… |
 | `devMeshesGeneric` | 578 | — |  |

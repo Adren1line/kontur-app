@@ -31,6 +31,7 @@ import { libModel, libModelPut } from '../catalog/index.js';
 import { entPortAt } from '../routing/index.js';
 import { DIRECT_MAX, clampRay, clampRodRows, clampSurface, drawClampRod } from './clamp-fix.js';
 import { fitAlignPaths, fitCutPath, fitSites, pprPaint } from './pipe-fit.js';
+import { holderModelsKey } from './pipe-holder-models.js';
 import { holderDrawOne, holderTop, pipeHolders } from './pipe-holders.js';
 import { insTh } from './pipe-network.js';
 import { PSYS, pipeAxis3 } from './pipes.js';
@@ -337,7 +338,7 @@ export function wtrClampBuild(sk, pt, mb, o = {}) {
   mb.tag('');
 }
 /** The key of the 3D of a holder (it is drawn again when its support changes). */
-export const wtrClampReady = pt => [pt.prm.kind, pt.prm.t, pt.prm.s];
+export const wtrClampReady = pt => [pt.prm.kind, pt.prm.t, pt.prm.s, holderModelsKey(pt.prm.hk || 'pex', pt.prm.d)];
 /** The specification row of a holder: the rows of the holders of the auto route (pipe-holders.js holderRows). */
 export function wtrClampSpec(sk, pt) {
   const d = pt.prm.d;

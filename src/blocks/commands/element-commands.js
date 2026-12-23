@@ -1311,7 +1311,12 @@ function mkTrim() {
   const E = (pp, side = 'L', closed = false) => {
     const K = TRIMK[kind];
     // a section chosen by article (Evroplast) replaces the standard one of the kind while the kind is of its zone (ceiling / floor)
-    const prof = mkTrim.pr && getProf(mkTrim.pr, 'trim').zone === K.zone ? mkTrim.pr : K.prof;
+    const prof =
+      mkTrim.pr &&
+      getProf(mkTrim.pr, 'trim').zone === K.zone &&
+      (!getProf(mkTrim.pr, 'trim').kinds || getProf(mkTrim.pr, 'trim').kinds.includes(kind))
+        ? mkTrim.pr
+        : K.prof;
     return {
       type: 'trim',
       kind,
@@ -1321,7 +1326,9 @@ function mkTrim() {
       side,
       closed,
       pts: pp,
-      color: getProf(prof, 'trim').color
+      color: getProf(prof, 'trim').color,
+      // a hidden plinth of the library sits in a groove of the finish
+      ...(getProf(prof, 'trim').lib === 'fergipps' && getProf(prof, 'trim').inset ? { rec: true } : {})
     };
   };
   // along a wall: the trim keeps its wall and follows its face — straight, curved, around the roundings, on the
@@ -1371,6 +1378,24 @@ function mkTrim() {
       if (kw(s, 'з', 'замкнуть', 'c') && pts.length > 2) {
         addEnt({ ...E(pts.slice(), trimSideAt(pts, true), true), layer: ensureLayer('Переходные элементы') });
         return 'end';
+      }
+      // a section of Fergipps by its name («БП80», «Micro-L»): the kind follows the section
+      const fg = String(s).trim().length > 2 ? XT.trim.findProf(s) : [];
+      if (fg.length) {
+        const q = fg[0];
+        if (!q.kinds.includes(kind)) kind = mkTrim.k = q.kinds[0];
+        mkTrim.pr = q.id;
+        log(
+          `Сечение: ${q.name}${
+            fg.length > 1
+              ? ` (подходит ещё ${fg.length - 1}: ${fg
+                  .slice(1, 4)
+                  .map(x => x.name)
+                  .join('; ')})`
+              : ''
+          }`
+        );
+        return true;
       }
       return false;
     },

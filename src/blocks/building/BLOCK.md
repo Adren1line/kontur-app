@@ -34,7 +34,7 @@
 |---|---|---|
 | `S.wtypes` | samples 12, shell 10, agent 5, commands 5, io 2, view3d 2, network 1 | — |
 | `S.curWt` | shell 11, commands 6, view3d 1 | — |
-| `S.ceil` | hvac 30, electrical 21, finishes 20, furniture 20, commands 11, views 10, plumbing 6, agent 5, network 5, view3d 3, routing 2, shell 2, heating 1, io 1, mep 1, view2d 1 | — |
+| `S.ceil` | hvac 30, finishes 24, electrical 21, furniture 20, commands 11, views 10, plumbing 6, agent 5, network 5, view3d 3, routing 2, shell 2, heating 1, io 1, mep 1, view2d 1 | — |
 | `S.x.screed` | electrical 8, shell 2, io 1, plumbing 1 | — |
 | `S.x.wniche` | — | — |
 | `S.x.wbtn` | commands 2, shell 2 | — |
@@ -49,7 +49,7 @@
 | `opening` | hvac 3, io 2, views 2, agent 1, finishes 1, network 1 |
 | `glass` | — |
 | `slab` | drafting 6, view3d 4, views 4, electrical 3, view2d 3, commands 1, io 1, model 1, plumbing 1, shell 1 |
-| `ceil` | electrical 6, hvac 5, views 5, finishes 4, shell 4, view3d 2, furniture 1, io 1, samples 1 |
+| `ceil` | electrical 6, finishes 5, hvac 5, views 5, shell 4, view3d 2, furniture 1, io 1, samples 1 |
 | `floorz` | io 2, network 2, views 2, agent 1, electrical 1, finishes 1, furniture 1, heating 1, hvac 1, plumbing 1 |
 | `shole` | electrical 2 |
 | `stair` | views 2, io 1 |
@@ -66,7 +66,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (281 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (213 из 494) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (282 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (214 из 496) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -134,7 +134,8 @@
 | `ceilFrameEdges` | `src/blocks/building/slabs/ceilings.js` | finishes (2) |
 | `CEILK` | `src/blocks/building/slabs/ceilings.js` | commands (1) |
 | `ceilLayout` | `src/blocks/building/slabs/ceilings.js` | electrical (1) |
-| `ceilOutline` | `src/blocks/building/slabs/ceilings.js` | finishes (1), hvac (1) |
+| `ceilOutline` | `src/blocks/building/slabs/ceilings.js` | finishes (2), hvac (1) |
+| `ceilTh` | `src/blocks/building/slabs/ceilings.js` | finishes (2), electrical (1) |
 | `fpInner` | `src/blocks/building/slabs/floor-parts.js` | — |
 | `fpJointNames` | `src/blocks/building/slabs/floor-parts.js` | finishes (1) |
 | `fpRegions` | `src/blocks/building/slabs/floor-parts.js` | shell (1) |
@@ -261,11 +262,11 @@
 | `trackPut` | `src/blocks/building/walls/frame-parts.js` | views (1) |
 | `slideSide` | `src/blocks/building/walls/frame-slide.js` | electrical (1) |
 | `packSheets` | `src/blocks/building/walls/gkl-sheets.js` | shell (1) |
-| `SH_T` | `src/blocks/building/walls/gkl-sheets.js` | electrical (1), finishes (1) |
 | `defaultProfiles` | `src/blocks/building/walls/profiles.js` | finishes (1), samples (1) |
-| `getProf` | `src/blocks/building/walls/profiles.js` | finishes (3), commands (1), furniture (1) |
+| `getProf` | `src/blocks/building/walls/profiles.js` | finishes (4), commands (1), furniture (1), hvac (1) |
 | `PK` | `src/blocks/building/walls/profiles.js` | finishes (1), shell (1) |
-| `profLibAdd` | `src/blocks/building/walls/profiles.js` | finishes (1) |
+| `profLibAdd` | `src/blocks/building/walls/profiles.js` | finishes (2) |
+| `profLibFind` | `src/blocks/building/walls/profiles.js` | finishes (1) |
 | `profLibGet` | `src/blocks/building/walls/profiles.js` | shell (1) |
 | `profOpts` | `src/blocks/building/walls/profiles.js` | finishes (2) |
 | `profReady` | `src/blocks/building/walls/profiles.js` | shell (1) |
@@ -358,7 +359,7 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 55 / 348 | ок |
+| geometry | 0 | 55 / 349 | ок |
 | kernel | 0 | 25 / 62 | ок |
 | model | 1 | 47 / 227 | ок |
 | catalog | 2 | 6 / 9 | мимо depends |
@@ -423,7 +424,7 @@
 | `src/blocks/building/openings/window-3d.js` | 264 | The 3D model of a window (XT.window.build3): the frame, the mullions and the transom, the sashes with the handles, hinges and insect screens, the glass units w… |
 | `src/blocks/building/openings/window-parts.js` | 406 | Shaped parts of a PVC window, in the local frame of the window model (s — along the wall, d — across it, + into the room, z — up; see buildWin3 in view3d/build… |
 | `src/blocks/building/openings/windows.js` | 361 | Window configurator model |
-| `src/blocks/building/slabs/ceilings.js` | 1191 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
+| `src/blocks/building/slabs/ceilings.js` | 1238 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
 | `src/blocks/building/slabs/floor-parts-ui.js` | 645 | «Конструктор пола»: what the floor zone does with its parts (floor-parts.js) — the joints between the regions (kinds by the difference of heights and coverings… |
 | `src/blocks/building/slabs/floor-parts.js` | 532 | Parts of a floor zone (floorz.parts, «Конструктор пола»): the dividing lines and closed outlines drawn inside a zone (polylines with arc segments, the same dat… |
 | `src/blocks/building/slabs/floors.js` | 1688 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
@@ -453,7 +454,7 @@
 | `src/blocks/building/walls/frame-shift.js` | 186 | The shift of the layout of a framed wall: the ordinary studs TOGETHER with the sheets go along the wall, the pipe stays (the decision of the owner of 2026-12-2… |
 | `src/blocks/building/walls/frame-slide.js` | 139 | The way of a thing that stands on the face of a framed wall (a block of sockets, a panel) off a stud that must stay (frame-bodies.js): how far it goes along th… |
 | `src/blocks/building/walls/gkl-sheets.js` | 131 | GKL sheet layout and stock packing for partitions and ceilings |
-| `src/blocks/building/walls/profiles.js` | 186 | Profiles (sections) for door/window frames, extensions and casings |
+| `src/blocks/building/walls/profiles.js` | 195 | Profiles (sections) for door/window frames, extensions and casings |
 | `src/blocks/building/walls/wall-arc.js` | 175 | Curved walls: a wall with `arc` — the sagitta (mm) of its axis, positive to the left of a→b (the side of the wall normal n) |
 | `src/blocks/building/walls/wall-autojoin.js` | 147 | Walls join (L mitre / butt, T, X) only where their axis ends meet exactly |
 | `src/blocks/building/walls/wall-corners.js` | 346 | Rounded wall corners |
@@ -467,7 +468,7 @@
 | `src/blocks/building/walls/walls.js` | 2260 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 65 модулей, 34861 строк.
+Итого: 65 модулей, 34917 строк.
 <!-- auto:end -->
 
 ## Инварианты

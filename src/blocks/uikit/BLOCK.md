@@ -23,7 +23,7 @@
 
 | Имя | Модуль | Используют |
 |---|---|---|
-| `esc` | `src/blocks/uikit/dom.js` | shell (25), views (15), building (13), plumbing (12), electrical (11), furniture (11), finishes (8), hvac (8), drafting (5), io (3), mep (2), network (2), agent (1), assembly (1), checks (1), heating (1), routing (1), spec (1), view3d (1) |
+| `esc` | `src/blocks/uikit/dom.js` | shell (25), views (15), building (13), plumbing (12), electrical (11), furniture (11), finishes (9), hvac (8), drafting (5), io (3), mep (2), network (2), agent (1), assembly (1), checks (1), heating (1), routing (1), spec (1), view3d (1) |
 | `escNum` | `src/blocks/uikit/dom.js` | views (8), shell (7), building (3), furniture (3), mep (2), plumbing (2), agent (1), drafting (1), electrical (1), hvac (1), spec (1) |
 | `hexOk` | `src/blocks/uikit/dom.js` | plumbing (3), building (2), finishes (2), shell (2), views (1) |
 | `cB` | `src/blocks/uikit/forms.js` | building (1) |
@@ -52,7 +52,7 @@
 | `progressState` | `src/blocks/uikit/progress.js` | shell (1) |
 | `progressYield` | `src/blocks/uikit/progress.js` | views (2) |
 | `withProgress` | `src/blocks/uikit/progress.js` | views (2), shell (1) |
-| `openWindow` | `src/blocks/uikit/window.js` | shell (14), views (7), io (5), furniture (4), building (3), finishes (3), drafting (2), catalog (1), hvac (1), plumbing (1), spec (1) |
+| `openWindow` | `src/blocks/uikit/window.js` | shell (14), views (7), io (5), finishes (4), furniture (4), building (3), drafting (2), catalog (1), hvac (1), plumbing (1), spec (1) |
 | `paperCss` | `src/blocks/uikit/window.js` | building (1), finishes (1) |
 
 ## Зависимости

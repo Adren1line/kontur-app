@@ -5,6 +5,8 @@
  * - the sizes from the owner's drawing (docs: «База знаний Контур/10 Производители/Крепёж гофры»), the parametric
  *   model: a base B×C with an oval hole E×K and a dovetail (a tenon on one side, a groove on the other), an open U-shaped
  *   bracket (two springy legs round the seat ≈ 210°, catches narrowing the opening to ≈ 0.8 Ø, lips bent outwards up to the height A), ribs in the seat;
+ * - the picture: the library model electrical/gclip (built by tools/sc-clips.py from the drawing and the photo of the owner) where the file is loaded;
+ *   while it is not, and on a phone — the parametric body below (clipModel);
  * - modularity: holders of conduits lying side by side stand in a row, dovetail to dovetail, the pitch of the row
  *   is the width B (for conduits of different Ø — the sum of the half-widths): clipRowOffsets();
  * - where they stand along a route (clipStations): the step 400 on the ceiling / 600 on the floor, a holder near
@@ -15,6 +17,7 @@
  */
 import { S, visible } from '../../core/document.js';
 import { meshState } from '../../core/mesh.js';
+import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
 
 /** Sizes of the holder by the outer Ø of the conduit (the owner's drawing, tolerance ±1 mm): A — the full height, B — the width of the base, C — the thickness along the conduit, H — from the bottom of the base to the seat, E×K — the oval hole. */
 const CLIP_TABLE = {
@@ -124,6 +127,28 @@ function arcBand(mb, at, dc, a0, a1, r0, r1, th0, th1, n, col) {
     mb.tri3(col, pt(a0, r0, t), pt(a1, r1, t), pt(a0, r1, t));
   }
 }
+/** The library record of the holder for a conduit Ø (electrical/gclip), or null. */
+function clipRec(gof) {
+  const d = clipDia(gof);
+  return libModelsOf('electrical', 'gclip').find(m => m.meta.d === d) || null;
+}
+/** True when the model of the holder for the conduit Ø is loaded (a part of the 3D key of a wire). */
+export function clipReady(gof) {
+  const r = clipRec(gof);
+  return !!r && libModelReady(r.id);
+}
+/** Puts the library model of the holder into the frame of clipModel (at, the unit vectors across Bv, along u, from the surface Dv); false — not loaded yet. */
+function clipPutModel(mb, at, gof, Bv, u, Dv) {
+  const r = clipRec(gof),
+    m = r && libModel(r.id);
+  if (!m) return false;
+  // the model is turned round the normal of the surface where the frame is left-handed, never mirrored
+  const det =
+    Dv[0] * (Bv[1] * 0 - Bv[2] * u[1]) + Dv[1] * (Bv[2] * u[0] - Bv[0] * 0) + Dv[2] * (Bv[0] * u[1] - Bv[1] * u[0]);
+  const s = det < 0 ? -1 : 1;
+  libModelPut(mb, m, ['body', 'screw'], (x, y, z) => at(y * s, x, z));
+  return true;
+}
 /**
  * The holder at point c (the point on the axis of the conduit) on a straight piece along the unit vector u (in plan).
  * up: +1 — the conduit hangs under the slab (the base is above it, on the slab), -1 — it lies on the slab (the base is below).
@@ -148,6 +173,7 @@ export function clipModel(mb, c, u, gof, up, opt = {}) {
     O[1] + u[1] * a + Bv[1] * b + Dv[1] * d,
     O[2] + Bv[2] * b + Dv[2] * d
   ];
+  if (!opt.full && !meshState.lite && clipPutModel(mb, at, gof, Bv, u, Dv)) return K;
   const T = WALL_T,
     Tb = K.H - T,
     hb = K.B / 2,

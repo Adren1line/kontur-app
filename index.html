@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-syBtVMdosAOmadSidlhzYRd3xxQXQ68x4hwrPyL2C5w=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-q+B5wZsgb8D4EYU2eEi4/QqXkhubHOXeIMbeRCrCghw=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14867,7 +14867,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.261</div>
+  <div class="kl-ver">v59.262</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -22034,7 +22034,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.261';
+const APP_VER = '59.262';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -22503,7 +22503,7 @@ function ovResolve(id, vp, x) {
  * @property {(e,where:'floor'|'ceil')=>Point[]|Point[][]|null} cut  plan outline ({x,y}) the element cuts out of the finish of the level: 'floor' — the layout of the floor covering, 'ceil' — ceilings (a rail in a niche, a column, a radiator, a shaft, a glass sill); null or < 3 points — no cut; an array of outlines — several cutters (a wall: the pieces between its openings). Read by blocks/building/slabs/plan-cutters.js (planCutters, one try/catch per element; a `CUTK['type:kind']` entry of the same file takes precedence). Types: col, curtain, rad, shole, vshaft, glass (assigned after the record: XT.glass.cut), wall ('floor' only: the body of the wall minus the openings down to the floor), gbody and solid ('floor' only: the footprint of a body that stands on the floor)
  * @property {(e)=>({def:boolean}|null)} floorFin  the element has the property «Чистовой пол под элементом» (`e.finUnder`, true / false; `def` is the value of an element that has none): the top finishing layer of the floor (the covering with its glue, grout and underlay, the layout) goes under it (true) or is cut out (false); the screed, the self-levelling layer, the waterproofing, the sound and heat layers always go under it (a wall body is the only thing that cuts them). null — the element has no such property (a bath of the free-standing kind, a wall that is not in an island). The generic panel of the properties adds the check mark (ui/properties.js). Types: col, gbody, solid, fix (the kinds that FIXK gives `floorFin`: bath, shower), wall (an island of walls: blocks/building/walls/wall-islands.js)
  * @property {boolean} floorFinFoot  with `floorFin`: the `cut(e,'floor')` (or CUTK) of the element is its footprint, and the generic code turns it from a cutter of the whole floor into a cutter of the finish only (planCutters: no cutter for 'floor', the footprint for 'cover' when the property is off). Without it the type gives the cutters itself (a wall: its body for 'floor', the inside of an island for 'cover'). Types: col, gbody, solid, fix
- * @property {(e,where:'floor'|'ceil')=>({depth:number,kind:string}|null)} cutFrame  the cut of this element has its own frame (a curtain niche: edge track, hangers, a board of `depth` mm); null — no frame. Read by blocks/building/slabs/ceilings.js (frameEdgesOf: the edges of the ceiling cut that run along a framed cutter) and blocks/finishes/checks-finishes.js. Type: curtain (needs `cut`)
+ * @property {(e,where:'floor'|'ceil')=>({depth:number,kind:string}|null)} cutFrame  the cut of this element has its own frame (a curtain niche: edge track, hangers, a board of `depth` mm); kind 'prof' — the edges are held by a profile of a library: no track, no board; null — no frame. Read by blocks/building/slabs/ceilings.js (frameEdgesOf: the edges of the ceiling cut that run along a framed cutter) and blocks/finishes/checks-finishes.js. Types: curtain, trim, hvu (needs `cut`)
  * @property {(e,level)=>({polys:Point[][],z0:number,z1:number}|null)} slabHole  the hole the element makes itself in the slabs it crosses (a riser, a vent shaft): contours in the plan and the height range from the floor of `level`, mm; null — no hole. Read by blocks/building/slabs/slab-pass.js for every element of every level that crosses a slab by height. Types: fix (passes to FIXK[kind].slabHole: the riser kinds of plumbing/risers.js), vshaft, asm (the vertical pipes of an assembly that leave their level: assembly/asm-type.js)
  * @property {(e)=>Array<{a:number[],b:number[],r?:number,sec?:number[][],rh?:number,d?:number,i?:number,sewer?:boolean,thru?:boolean,own?:number[],label?:string,wall?:number,trim?:boolean,noTrim?:boolean,no?:string,fall?:number,word?:{nom:string,acc:string,gen:string}}>} frameBodies  what the studs of the framed walls are fitted to: the runs of an engineering route or a box sunk into the wall (blocks/building/walls/frame-bodies.js; unlike `bodies` they are not checked against each other). A run a–b ([x, y, z], z from the floor of the level, mm) — a capsule of the radius r with the insulation, or with `sec` (two half-vectors of a rectangular section) a bar with square ends; rh — the radius with the sleeve (the hole in a stud), d — the nominal size, sewer — the sewage (never through the studs along the wall), thru — may pass through the studs, fall — the least slope from a to b its holes must keep, no — the words why it may not pass, own — ids of the walls it is laid in on purpose, wall — the only wall it is judged in (a niche), trim — wider than a bay it gets a framed opening, noTrim — the frame of a build-up makes no trimmers round it, i — the run of the element, label — the name for the remarks, word — the words for the buttons. The element puts the remarks itself by its check rule (frameIssues of building). Types: pipe, fix (passes to FIXK[kind].frameBodies: the risers), asm, dev (the backboxes, the flush panel), duct, acl, ac
  * @property {(e)=>Array<{a:number[],b:number[],r:number,rh?:number,d?:number,i?:number,sewer?:boolean,thru?:boolean,own?:number[],label?:string}>} frameBodies  the bodies of an engineering route the studs of the framed walls are fitted to (blocks/building/walls/frame-bodies.js; unlike `bodies` they are not checked against each other): capsules a–b ([x, y, z], z from the floor of the level, mm) of the radius r with the insulation; rh — the radius with the sleeve (the hole in a stud), d — the nominal size, sewer — the sewage (never through the studs along the wall), thru — may pass through the studs, own — ids of the walls it is laid in on purpose, i — the run of the element, label — the name for the remarks. Types: pipe, fix (passes to FIXK[kind].frameBodies: the risers), asm
@@ -22527,7 +22527,11 @@ function ovResolve(id, vp, x) {
  * @property {(e)=>Point|null} pt          the point of the element on its host (a load on a wall); null when the host is gone; read by reinforcement.js and building/checks-building.js. Type: load
  * @property {(e)=>[Point,Point][]} segs   the line segments of the element on its host (a reinforcement: a bar or a plate); [] when the host is gone; read by reinforcement.js and building/checks-building.js. Type: reinf
  * @property {(e)=>Point[]} poly           plan polygon of the body of a beam (with the fire protection); read by structure.js, hvac/air-units.js, electrical/routing.js and checks-electrical.js. Type: beam
- * @property {(e,mode:string)=>Array<[number[],number[]]>} ledSegs  where a LED strip can be laid along the element: segments [[x,y,z],[x,y,z]] by the mode ('top', 'shelves', …); read by blocks/electrical/led-lines.js (the strip with `src`, the choice «Где» in its panel). Types: casework, wniche
+ * @property {(e,mode:string)=>Array<[number[],number[]]>} ledSegs  where a LED strip can be laid along the element: segments [[x,y,z],[x,y,z]] by the mode ('top', 'shelves', …); read by blocks/electrical/led-lines.js (the strip with `src`, the choice «Где» in its panel). A third item {w,t,sec} of a segment — the strip lies in the groove of a profile: its box across, mm, and its long edges [[from,to],…] round the section (no profile of its own then); null — the element has no place for a strip (the click of «Подсветка» passes it by). Types: casework, wniche, trim, curtain
+ * @property {(o)=>object[]} srcLines       the LED strips made from the element `o` (their `src`); read by finishes/fergipps.js (a diffuser glows when there is a strip in the profile). Type: ledline
+ * @property {(o)=>object} srcAdd         adds an LED strip that lies in the groove of the profile `o` and follows it (the button «Лента в профиль» of finishes/trims.js); returns the strip. Type: ledline
+ * @property {(text:string)=>object[]} findProf  library sections by a part of the name: the text typed in the command ПРОФИЛЬ (commands/element-commands.js). Type: trim
+ * @property {(a,b)=>({back:number,slot:boolean}|null)} ceilEdge  the library profile that holds the edge a→b of a plasterboard sheet: `back` — how far over the sheet its body goes from the edge, mm, `slot` — open above the sheet (no board up to the slab); null — an ordinary edge. Read by building/slabs/ceilings.js (no perimeter track there). Type: trim
  * @property {(e)=>({P:number,U:number,target:string,…}|null)} lvLoad  the low-voltage load the element carries (LED line: watts, volts, the supply it is fed from); read by blocks/electrical/power-supplies.js for the power supply selection and the low-voltage plan. Type: ledline
  * @property {(e)=>({units:any[],title:string,hw:any,kit?:any,plan?:any})} furn  the drawing model of a piece of furniture (units, title, hardware, kit, plan); read by furnModel in blocks/furniture/furniture-drawings.js. Types: casework, kisland
  * Behaviour of copies and project opening
@@ -25570,6 +25574,15 @@ function profLibAdd(list) {
 }
 /** All profiles of the manufacturer libraries (of one kind when given). */
 const profLibAll = kind => [...PROF_LIB.values()].filter(p => !kind || p.kind === kind);
+/** Profiles of a library (by its key `lib`) whose name or id contains the text (case-insensitive, spaces and hyphens are ignored); an empty text gives all of them. */
+function profLibFind(q, lib) {
+  const n = s =>
+    String(s || '')
+      .toLowerCase()
+      .replace(/[\s\-–,.]/g, '');
+  const t = n(q);
+  return [...PROF_LIB.values()].filter(p => p.lib === lib && (!t || n(p.name).includes(t) || n(p.art).includes(t)));
+}
 /** The library profile with this id, or undefined. */
 const profLibGet = id => PROF_LIB.get(id);
 /** The profile of a kind by id: the document's own, then a manufacturer library, then a built-in one, then the first of the kind. */
@@ -52095,14 +52108,14 @@ function prWindow() {
 /** The buttons of the library sections that fit the search text, with a miniature of the section. */
 function prLibList() {
   let g = '';
-  return evrFind(prFind)
+  return [...evrFind(prFind), ...fgFind(prFind)]
     .map(p => {
       const h = p.group !== g ? `<div class="grp">${esc((g = p.group))}</div>` : '';
       return (
         h +
         `<button class="${p.id === prSel ? 'on' : ''}" data-id="${esc(p.id)}" title="${esc(p.name)}">` +
-        evrThumb(p, 44, 32) +
-        `<span>${esc(p.art)}</span><span class="cnt">${Number(p.h)}×${Number(p.d)}</span></button>`
+        (p.lib === 'fergipps' ? fgThumb(p, 44, 32) : evrThumb(p, 44, 32)) +
+        `<span>${esc(p.lib === 'fergipps' ? p.name : p.art)}</span><span class="cnt">${p.h == null ? '' : `${Number(p.h)}×${Number(p.d)}`}</span></button>`
       );
     })
     .join('');
@@ -52123,7 +52136,7 @@ function renderProfiles() {
     .join('');
   $('#prlist').insertAdjacentHTML(
     'beforeend',
-    `<div class="grp">Европласт · ${EVR_PROFILES.length} ${plural(EVR_PROFILES.length, 'сечение', 'сечения', 'сечений')}</div><input type="search" id="prFind" placeholder="Поиск по артикулу…" aria-label="Поиск по артикулу" value="${esc(prFind)}" style="width:calc(100% - 12px);margin:2px 6px"><div id="prLib">` +
+    `<div class="grp">Европласт · ${EVR_PROFILES.length} ${plural(EVR_PROFILES.length, 'сечение', 'сечения', 'сечений')} · Fergipps · ${FG_PROFILES.length}</div><input type="search" id="prFind" placeholder="Поиск по артикулу…" aria-label="Поиск по артикулу" value="${esc(prFind)}" style="width:calc(100% - 12px);margin:2px 6px"><div id="prLib">` +
       prLibList() +
       `</div>`
   );
@@ -52137,7 +52150,7 @@ function renderProfiles() {
     // a section of a manufacturer library: read-only, a copy goes to the project to edit
     el.innerHTML =
       `<div class="form"><b>${esc(p.name)}</b></div>` +
-      evrInfoHtml(p) +
+      (p.lib === 'fergipps' ? fgInfoHtml(p) : evrInfoHtml(p)) +
       `<canvas id="prc" aria-label="Сечение профиля"></canvas><div class="hint">Начало координат — угол стены и потолка (у плинтуса — стены и пола): стена слева, потолок сверху (пол снизу). У молдинга — плоскость стены: спинка на стене слева (x = 0), тело в комнату, y — вдоль стены вверх. Сечение библиотеки не редактируется и не хранится в проекте (в проекте — только артикул); выбрать его можно в свойствах плинтуса, карниза и молдинга. «Копия в проект» делает такое же сечение, которое можно править.</div><div class="btnrow"><button class="btn" id="prCopy">Копия в проект</button></div>`;
     drawProfile({ ...p, pts: p.pts.map(q => [q[0], p.zone === 'ceil' ? -q[1] : q[1]]), an: {} });
     $('#prCopy').onclick = () => {
@@ -56258,6 +56271,8 @@ const STR_PROF = {
 };
 const STR_MAT = { pvc: 'ПВХ-плёнка', fab: 'Тканевое полотно' };
 const STR_FIN = { mat: 'матовое', sat: 'сатиновое', gl: 'глянцевое' };
+/** Thickness of the plasterboard of a ceiling, mm: the sheet (12,5 or 9,5 by the property `sht`) × the layers. */
+const ceilTh = e => (+e.sht === 9.5 ? 9.5 : SH_T) * (e.layers || 1);
 /** Outline of the ceiling with rounded corners: rOut for convex corners, rIn for inner (concave) ones. */
 function ceilPts(e) {
   return ceilCut(e).pts;
@@ -56450,13 +56465,29 @@ function ceilLayout(e) {
   const A = (Math.abs(polyArea(ceilPts(e))) - cutv.holes.reduce((t, h) => t + Math.abs(polyArea(h)), 0)) / 1e6,
     Pm =
       [cutv.pts, ...cutv.holes].reduce((t, l) => t + closedSegs(l).reduce((a, s) => a + dist(s.a, s.b), 0), 0) / 1000;
-  const frame = ceilFrameEdges(e).map(f => ({ ...f, ra: R.to(f.a), rb: R.to(f.b) }));
+  // the edges held by a profile of the library (a fin on the sheet, fixed to the wall or by angles): no perimeter track there
+  const profE = [cutv.pts, ...cutv.holes].flatMap(l =>
+    closedSegs(l)
+      .map(s => {
+        const h =
+          e.kind === 'gkl' &&
+          ((XT.trim && XT.trim.ceilEdge && XT.trim.ceilEdge(s.a, s.b)) ||
+            ceilFrameEdges(e).find(f => f.kind === 'prof' && dist(f.a, s.a) + dist(f.b, s.b) < 1));
+        return h ? { ra: R.to(s.a), rb: R.to(s.b), len: dist(s.a, s.b), back: h.back || 0 } : null;
+      })
+      .filter(Boolean)
+  );
+  const frame = ceilFrameEdges(e)
+    .filter(f => f.kind !== 'prof')
+    .map(f => ({ ...f, ra: R.to(f.a), rb: R.to(f.b) }));
   const r = {
     A,
     Pm,
     R,
     poly,
     holes,
+    profE,
+    profL: profE.reduce((t, f) => t + f.len, 0) / 1000,
     frame,
     frameL: frame.reduce((t, f) => t + f.len, 0) / 1000,
     hangTrack: 0,
@@ -56500,6 +56531,11 @@ function ceilLayout(e) {
   const sC = e.stepC || 500,
     sB = e.stepB || 1000,
     sH = e.stepH || 900;
+  // a bar stops 30 mm short of the edge, behind the body of a profile that goes over the sheet (ТВ50)
+  const inset = q => {
+    const f = profE.find(f => f.back && dist(segPt(f.ra, f.rb, q), q) < 2);
+    return f ? Math.max(30, f.back + 3) : 30;
+  };
   const pswap = loops.map(l => l.map(swapXY));
   // a profile that runs along the edge track of a niche (within 80 mm) or is a stub next to it is carried by the track
   const nearTrack = (a, b) => {
@@ -56519,11 +56555,11 @@ function ceilLayout(e) {
   };
   for (let x = x0 + sC / 2; x < x1; x += sC)
     for (const [a, b] of polyHits(pswap, x))
-      if (!nearTrack(P(x, a + 30), P(x, b - 30))) r.bear.push([P(x, a + 30), P(x, b - 30)]);
+      if (!nearTrack(P(x, a + 30), P(x, b - 30))) r.bear.push([P(x, a + inset(P(x, a))), P(x, b - inset(P(x, b)))]);
   for (let y = y0 + sB / 2; y < y1; y += sB)
     for (const [a, b] of polyHits(loops, y)) {
       if (nearTrack(P(a + 30, y), P(b - 30, y))) continue;
-      r.base.push([P(a + 30, y), P(b - 30, y)]);
+      r.base.push([P(a + inset(P(a, y)), y), P(b - inset(P(b, y)), y)]);
       for (let x = a + 150; x < b; x += sH) r.hang.push(P(x, y));
     }
   // hangers along the edge track of a niche: every 600 mm at most, from end to end
@@ -56632,7 +56668,7 @@ function ceilCaption(e) {
 }
 function buildCeil3(e) {
   if (e.pts.length < 3) return null;
-  const th = e.kind === 'gkl' ? SH_T * (e.layers || 1) : e.kind === 'stretch' ? 2 : 3;
+  const th = e.kind === 'gkl' ? ceilTh(e) : e.kind === 'stretch' ? 2 : 3;
   const col =
     e.kind === 'gkl'
       ? (e.fin && e.fin.col) || '#f1f0ea'
@@ -56656,7 +56692,7 @@ function buildCeil3(e) {
   // boards: free edges up to the slab, steps to the neighbouring ceilings (in world z: lowered by e.z)
   const bmb = MB((x, y, zz) => [x, y, zz - e.z]);
   bmb.tag(e.kind === 'gkl' ? 'Короб / перепад ГКЛ' : 'Перепад потолка');
-  ceilBoardsMesh(e, bmb, col, e.kind === 'gkl' ? SH_T * (e.layers || 1) : 12.5);
+  ceilBoardsMesh(e, bmb, col, e.kind === 'gkl' ? ceilTh(e) : 12.5);
   const bm = bmb.meshes();
   if (bm.length) groupAddMesh(g, meshGroup(bm, { edges: true }));
   return g;
@@ -56692,7 +56728,7 @@ function clipRect(poly, x0, y0, x1, y1) {
  * the flag `hkAlways` of the ceiling («Всегда подвес с зажимом на тяге») puts the clamp hanger everywhere. Hangers along the edge track of a niche (they carry `d`) stay direct.
  */
 function ceilHanger(e) {
-  const th = SH_T * (e.layers || 1) + (e.sys === 'П112' ? 27 : 0);
+  const th = ceilTh(e) + (e.sys === 'П112' ? 27 : 0);
   const gap = Math.max(1, (e.gap || 100) - th);
   const reach =
     directReach((profileInfo('gp-hanger-u') || {}).meta, (profileInfo('gp-pp-60x27') || {}).meta) || BRK.direct.maxGap;
@@ -56708,7 +56744,7 @@ function buildCeilParts3(e) {
   const mb = MB(xf);
   const z = e.z;
   if (e.kind === 'gkl') {
-    const th = SH_T * (e.layers || 1);
+    const th = ceilTh(e);
     mb.tag('Листы ГКЛ');
     const scol = (SHEETS[e.sheet] || SHEETS['ГКЛ']).col;
     for (const c of r.cells) {
@@ -56776,6 +56812,7 @@ function buildCeilParts3(e) {
       for (let i = 0; i < pts.length; i++) {
         const a = pts[i],
           b = pts[(i + 1) % pts.length];
+        if (r.profE.some(f => dist(f.ra, a) + dist(f.rb, b) < 1)) continue;
         const u = nrm(sub(b, a)),
           n = P(-u.y, u.x),
           L = dist(a, b);
@@ -56798,7 +56835,7 @@ function buildCeilParts3(e) {
       }
     mb.tag('Короб / перепад ГКЛ');
     const xfW = MB();
-    ceilBoardsMesh(e, xfW, scol, SH_T * (e.layers || 1));
+    ceilBoardsMesh(e, xfW, scol, ceilTh(e));
     for (const m of xfW.meshes()) {
       // boards are built in world plan coordinates: back into the rotated frame of this builder
       const pos = m.pos,
@@ -56896,7 +56933,15 @@ XT.ceil = {
     drawCeilPlan(e, color, o, ghost, col);
     if (!ghost) ovDraw('ceilgrid', () => drawCeilLightsOverlay(e, o));
   },
-  k3: e => [ceilLightsKey(e), ceilBoards(e).map(b => [b.a, b.b, b.z0, b.z1]), e.sep, e.cOut, e.cIn],
+  k3: e => [
+    ceilCut(e).pts,
+    ceilCut(e).holes,
+    ceilLightsKey(e),
+    ceilBoards(e).map(b => [b.a, b.b, b.z0, b.z1]),
+    e.sep,
+    e.cOut,
+    e.cIn
+  ],
   build3(e) {
     const g = buildCeil3(e);
     if (g) addCeilSpotHoles(e, g);
@@ -56966,6 +57011,15 @@ XT.ceil = {
             [
               [1, '1'],
               [2, '2']
+            ]
+          ],
+          [
+            'Толщина листа, мм',
+            'sht',
+            's',
+            [
+              ['', '12,5'],
+              [9.5, '9,5']
             ]
           ],
           [
@@ -57073,8 +57127,8 @@ XT.ceil = {
     if (e.kind === 'gkl') {
       put(
         S_,
-        'c' + e.sys + e.layers + e.sheet,
-        { name: `Потолок ${e.sys}, ${e.layers}×${SHEETS[e.sheet].n}`, u: 'м²' },
+        'c' + e.sys + e.layers + e.sheet + (e.sht || ''),
+        { name: `Потолок ${e.sys}, ${e.layers}×${SHEETS[e.sheet].n}${+e.sht === 9.5 ? ' 9,5 мм' : ''}`, u: 'м²' },
         x => {
           x.q += r.A;
           x.ids.push(e.id);
@@ -57090,10 +57144,15 @@ XT.ceil = {
         return (rc.sheetsRaw || 0) + ((q_.A + q_.nA) * (c.layers || 1) * 1.1) / (1.2 * 2.5);
       };
       if (grp[0] === e)
-        put(S_, 'cs' + e.sheet, { name: `Лист ${SHEETS[e.sheet].n} 1200×2500×12,5 (по раскрою)`, u: 'шт' }, x => {
-          x.q += Math.ceil(grp.reduce((a, c) => a + sheetRaw(c), 0));
-          for (const c of grp) x.ids.push(c.id);
-        });
+        put(
+          S_,
+          'cs' + e.sheet + (e.sht || ''),
+          { name: `Лист ${SHEETS[e.sheet].n} 1200×2500×${+e.sht === 9.5 ? '9,5' : '12,5'} (по раскрою)`, u: 'шт' },
+          x => {
+            x.q += Math.ceil(grp.reduce((a, c) => a + sheetRaw(c), 0));
+            for (const c of grp) x.ids.push(c.id);
+          }
+        );
       // bars of standard lengths from the real pieces of the layout (profile-stock.js): «шт × длина», the metres are for reference, the mass by the table
       const chunk = (B, c) => {
         const o = [];
@@ -57142,9 +57201,9 @@ XT.ceil = {
         );
       }
       // the perimeter track without the niche edges (they have their own lines below): the edges of the contour, scaled by the joints cut out
-      const pnTot = Math.max(0, r.Pm - ceilJointLen(e) - r.frameL) + 2 * bq.L;
+      const pnTot = Math.max(0, r.Pm - ceilJointLen(e) - r.frameL - r.profL) + 2 * bq.L;
       const edges = [r.poly, ...r.holes].flatMap(pts => pts.map((a, i) => dist(a, pts[(i + 1) % pts.length])));
-      const kE = r.Pm > 0 ? Math.max(0, Math.max(0, r.Pm - ceilJointLen(e) - r.frameL)) / r.Pm : 0;
+      const kE = r.Pm > 0 ? Math.max(0, Math.max(0, r.Pm - ceilJointLen(e) - r.frameL - r.profL)) / r.Pm : 0;
       const pnPieces = edges.map(l => l * kE).concat(chunk(2 * bq.L, 3000));
       const pnPlan = barPlan(pnPieces);
       if (pnPlan.n) {
@@ -57368,6 +57427,8 @@ function stretchLights(e) {
 
 
 
+
+
 /* ---------- transition elements: plinths, shadow gaps, cornices ---------- */
 const TRIMK = {
   plinth: { n: 'Плинтус напольный', zone: 'floor', prof: 'tr_plinth', bar: 2400 },
@@ -57378,7 +57439,9 @@ const TRIMK = {
   curtain: { n: 'Карниз для штор (шина)', zone: 'ceil', prof: 'tr_curtain', bar: 3000 },
   led: { n: 'Профиль LED угловой', zone: 'ceil', prof: 'tr_led', bar: 2000 },
   ledR: { n: 'Профиль LED встраиваемый в потолок', zone: 'ceil', prof: 'tr_ledR', bar: 2000 },
-  molding: { n: 'Молдинг настенный', zone: 'wall', prof: 'tr_molding', bar: 2000 }
+  molding: { n: 'Молдинг настенный', zone: 'wall', prof: 'tr_molding', bar: 2000 },
+  joint: { n: 'Разделительный профиль потолка (шов, щель)', zone: 'ceil', prof: 'fg_rp12', bar: 3000 },
+  jointW: { n: 'Разделительный профиль стены (шов отделки)', zone: 'wall', prof: 'fg_p11w', bar: 3000 }
 };
 /** The sections of the built-in profiles before v50 (to recognise unedited copies in documents). */
 const TRIM_OLD = {
@@ -57390,12 +57453,16 @@ const TRIM_OLD = {
 };
 /**
  * Sections to choose for a trim: the document's and the built-in ones, and of a manufacturer's library only those of the zone of the trim
- * (a plinth section has its flat on the floor, a cornice one on the ceiling — in the other zone it would hang upside down).
+ * (a plinth section has its flat on the floor, a cornice one on the ceiling — in the other zone it would hang upside down) and, when the library
+ * names them (`kinds`), of the kinds the section is made for.
  */
 function trimProfOpts(e) {
   const lib = new Set(
     profOpts('trim')
-      .filter(o => getProf(o[0], 'trim').lib && getProf(o[0], 'trim').zone !== e.zone)
+      .filter(o => {
+        const p = getProf(o[0], 'trim');
+        return p.lib && (p.zone !== e.zone || (p.kinds && !p.kinds.includes(e.kind)));
+      })
       .map(o => o[0])
   );
   return profOpts('trim').filter(o => !lib.has(o[0]) || o[0] === e.prof);
@@ -57726,14 +57793,16 @@ function trimRecess(e) {
         const zc = ceil ? z - 40 : +e.z || 40;
         let fin = Infinity;
         for (const s_ of [x0, (x0 + x1) / 2, x1]) fin = Math.min(fin, finAt(w, W.side, s_, zc));
-        const depth = -box.x0;
+        const depth = -box.x0,
+          fg = fgProf(e);
         r = {
           w: w.id,
           side: W.side,
           x0,
           x1,
           z0: ceil ? z - box.y1 : z + box.y0,
-          z1: ceil ? z - box.y0 : z + box.y1,
+          // a plinth with a shelf: the facing comes down to the shelf, the plate over it stays behind the facing
+          z1: ceil ? z - box.y0 : z + (fg && fg.cutTop ? fg.cutTop : box.y1),
           depth,
           fin,
           body: Math.max(0, Math.round((depth - fin) * 10) / 10)
@@ -58074,6 +58143,49 @@ function trimRecessRows(e) {
     rows.push(['Сечение', 'размеры условные, не из паспорта производителя — уточнить (артикул, размеры)', 'r']);
   return rows;
 }
+/** Rows of the panel for a section of Fergipps: the data of the drawing, the colour of the card, the bar, the gap, the diffuser, a mismatch of the sheet. */
+function fgRows(e) {
+  const p = fgProf(e);
+  const rows = [['Данные сечения', fgInfoHtml(p), 'r']];
+  if (p.cols.length > 1 || p.cols[0][1] !== e.color)
+    rows.push([
+      'Цвет изготовителя',
+      'color',
+      's',
+      [...p.cols.map(([n, c]) => [c, n]), ...(p.cols.some(c => c[1] === e.color) ? [] : [[e.color, 'свой']])]
+    ]);
+  if (p.lens.length > 1) rows.push(['Хлыст, мм', 'bar', 's', p.lens.map(v => [v, fmt(v)])]);
+  if (p.gapMax) rows.push([`Зазор у стены, мм (${fmt(p.gap)}–${fmt(p.gapMax)})`, 'gapw', 'n']);
+  if (p.parts.some(q => q.dif))
+    rows.push([
+      'Рассеиватель',
+      'dif',
+      's',
+      [
+        ['', 'установлен'],
+        ['no', 'нет']
+      ]
+    ]);
+  if (p.led.length)
+    rows.push(['Лента', fgLit(e) ? 'установлена («Подсветка»)' : 'нет — кнопка «Лента в профиль»', 'r']);
+  return rows;
+}
+/** Puts an LED strip into the profile: a line of the tool «Подсветка» that follows the profile (its own profile is not counted). */
+function trimLed(e) {
+  if (!fgProf(e) || !fgProf(e).led.length || fgLit(e)) return;
+  pushUndo();
+  XT.ledline.srcAdd(e);
+  changed();
+  log('Лента установлена в профиль: мощность, питание и группа — в её свойствах');
+}
+/** The window with all the sections of the library in one scale. */
+function trimSheet() {
+  openWindow({
+    title: 'Профили Fergipps / Interior Center',
+    size: 'l',
+    body: '<div style="overflow:auto;max-height:75vh">' + fgSheetSvg() + '</div>'
+  });
+}
 XT.trim = {
   layer: 'Переходные элементы',
   prims: e => {
@@ -58172,7 +58284,26 @@ XT.trim = {
         ctx.restore();
       });
   },
-  k3: e => [getProf(e.prof, 'trim'), e.zone === 'ceil' ? S.ceil : 0, e.wall ? JSON.stringify(trimWallPath(e)) : 0],
+  k3: e => [
+    getProf(e.prof, 'trim'),
+    e.zone === 'ceil' ? S.ceil : 0,
+    e.wall ? JSON.stringify(trimWallPath(e)) : 0,
+    fgProf(e) ? [fgLit(e), e.dif, e.gapw] : 0
+  ],
+  /** A profile in the field of a ceiling (a light line, a joint, a curtain rail) and one at a wall that is not a shadow gap: the sheet ends at its fins. */
+  cut: (e, where) => {
+    const p = where === 'ceil' && e.zone === 'ceil' ? fgProf(e) : null;
+    return p && p.seat && e.kind !== 'shadowC' ? fgCut(trimPath(e), p, e.side === 'R' ? 1 : -1) : null;
+  },
+  /** The edge of the ceiling along a profile is held by the profile: no board of a niche and no perimeter track. */
+  cutFrame: (e, where) => (where === 'ceil' && XT.trim.cut(e, where) ? { depth: 0, kind: 'prof' } : null),
+  /** The place of the LED strip in the section: the tool «Подсветка» (led-lines.js) puts the strip there. */
+  ledSegs: e => {
+    const p = fgProf(e);
+    if (!p || !p.led.length) return null;
+    const z = +e.z || 0;
+    return fgLed(trimPath(e), p, e.side === 'R' ? 1 : -1, fgShift(e, p), Y => (e.zone === 'ceil' ? z - Y : z + Y));
+  },
   build3(e) {
     let pr = getProf(e.prof, 'trim');
     if (pr.id !== e.prof) pr = trimProfiles().find(p => p.id === e.prof) || pr;
@@ -58181,7 +58312,10 @@ XT.trim = {
     if (D && D.parts && !pr.parts && TRIM_OLD[pr.id] === JSON.stringify(pr.pts)) pr = D;
     const W0 = (pr.an && pr.an.W) || [0, 0];
     const sg = e.side === 'R' ? 1 : -1;
-    const pts = pr.pts.map(([x, y]) => [(x - W0[0]) * sg, y - W0[1]]);
+    const fg = fgProf(e),
+      dx = fgShift(e, fg),
+      lit = !!fg && fgLit(e);
+    const pts = pr.pts.map(([x, y]) => [(x - W0[0] + dx) * sg, y - W0[1]]);
     const z = e.z;
     const zone = e.zone;
     const mb = MB((a, b, c) => [a, c, b]);
@@ -58197,11 +58331,12 @@ XT.trim = {
     }
     // details of the section: the shadow inside, the diffuser, the LED strip
     for (const pt of pr.parts || []) {
-      mb.tag(pr.name + ' · деталь');
+      if (pt.dif && e.dif === 'no') continue;
+      mb.tag(pr.name + (fg ? (pt.n ? ' · ' + pt.n : '') : ' · деталь'));
       sweepProfile(
         mb,
-        pt.pts.map(([x, y]) => [(x - W0[0]) * sg, y - W0[1]]),
-        pt.color,
+        pt.pts.map(([x, y]) => [(x - W0[0] + dx) * sg, y - W0[1]]),
+        pt.dif && lit ? '#fff3c4' : pt.color || e.color || pr.color,
         trimPath(e),
         Y => (zone === 'ceil' ? z - Y : z + Y)
       );
@@ -58217,7 +58352,11 @@ XT.trim = {
         [
           ['Вид', 'kind', 's', Object.entries(TRIMK).map(([k, v]) => [k, v.n])],
           ['Сечение', 'prof', 'sf', trimProfOpts(e)],
-          ...(getProf(e.prof, 'trim').lib ? [['Данные сечения', evrInfoHtml(getProf(e.prof, 'trim')), 'r']] : []),
+          ...(fgProf(e)
+            ? fgRows(e)
+            : getProf(e.prof, 'trim').lib
+              ? [['Данные сечения', evrInfoHtml(getProf(e.prof, 'trim')), 'r']]
+              : []),
           [
             'Сторона помещения',
             'side',
@@ -58242,13 +58381,15 @@ XT.trim = {
         ]
       ]
     ]) +
-    `<div class="btnrow">${e.wall ? '<button class="btn pri" data-xa="trimchain" title="Поставить такой же элемент на соседние стены, соединённые с этой концами (дуги, скругления, углы)">Продолжить по соседним стенам</button>' : ''}<button class="btn" data-xa="trimgap" title="Две точки на элементе — участок между ними удаляется">Удалить участок…</button>${e.wall ? '<button class="btn" data-xa="trimfree" title="Сделать обычной ломаной: правка вершин, как при ручном вводе">Отвязать от стены</button>' : ''}<button class="btn" data-xa="profiles">Сечения (DXF)…</button></div>`,
+    `<div class="btnrow">${e.wall ? '<button class="btn pri" data-xa="trimchain" title="Поставить такой же элемент на соседние стены, соединённые с этой концами (дуги, скругления, углы)">Продолжить по соседним стенам</button>' : ''}<button class="btn" data-xa="trimgap" title="Две точки на элементе — участок между ними удаляется">Удалить участок…</button>${e.wall ? '<button class="btn" data-xa="trimfree" title="Сделать обычной ломаной: правка вершин, как при ручном вводе">Отвязать от стены</button>' : ''}${fgProf(e) && fgProf(e).led.length && !fgLit(e) ? '<button class="btn" data-xa="trimled" title="LED-лента в пазу профиля (инструмент «Подсветка»)">Лента в профиль</button>' : ''}${fgProf(e) ? '<button class="btn" data-xa="trimsheet" title="Все сечения Fergipps в одном масштабе с размерами">Лист «Профили»</button>' : ''}<button class="btn" data-xa="profiles">Сечения (DXF)…</button></div>`,
   action(e, a) {
     if (a === 'trimgap') {
       mkTrimGap.e = e;
       startCmd('trimgap');
       return;
     }
+    if (a === 'trimled') return trimLed(e);
+    if (a === 'trimsheet') return trimSheet();
     if (a === 'trimfree' && e.wall) {
       pushUndo();
       trimFree(e, e);
@@ -58272,6 +58413,7 @@ XT.trim = {
       pts: [],
       color: e.color
     };
+    for (const k of ['rec', 'dif', 'gapw', 'bar']) if (e[k] !== undefined) tpl[k] = e[k];
     for (const [ww, sd] of trimChain(w, e.wall.side)) n += trimWallAdd(e.kind, ww, sd, tpl).length;
     changed();
     log(n ? `Добавлено по соседним стенам: ${n}` : 'Соседние стены уже с этим элементом');
@@ -58289,11 +58431,14 @@ XT.trim = {
       e.color = getProf(k.prof, 'trim').color;
     }
     if (p === 'prof') e.color = getProf(v, 'trim').color;
+    // a section made for a groove (a hidden plinth of the library) sits in the finish at once
+    if ((p === 'prof' || p === 'kind') && fgProf(e)) e.rec = !!fgProf(e).inset || undefined;
   },
   spec(e, put) {
     const k = TRIMK[e.kind] || { n: 'Профиль', bar: 2500 };
     const pr = getProf(e.prof, 'trim');
     const L = trimLen(e);
+    const fg = fgProf(e);
     // a recessed profile (the groove in the finish) is its own set of rows: «— встраиваемый», the corners by kind, the connectors
     const rc = e.rec ? ' — встраиваемый' : '',
       rk = e.rec ? 'r' : '';
@@ -58302,16 +58447,17 @@ XT.trim = {
     const fx = bent ? ' — гибкий (радиусный)' : '';
     // a library section (Evroplast): the name is the article name, the bars are the length of its bar (none when it is unknown)
     const bar = pr.lib ? pr.len : k.bar;
-    put(
-      'Переходные элементы',
-      't' + e.prof + (bent ? 'f' : '') + rk,
-      { name: (pr.lib ? `${pr.name}${fx}` : `${k.n}: ${pr.name}${fx}`) + rc, u: 'м' },
-      r => {
-        r.q += L / 1000;
-        r.ids.push(e.id);
-      }
-    );
-    if (bar)
+    if (!fg)
+      put(
+        'Переходные элементы',
+        't' + e.prof + (bent ? 'f' : '') + rk,
+        { name: (pr.lib ? `${pr.name}${fx}` : `${k.n}: ${pr.name}${fx}`) + rc, u: 'м' },
+        r => {
+          r.q += L / 1000;
+          r.ids.push(e.id);
+        }
+      );
+    if (bar && !fg)
       put(
         'Переходные элементы',
         'tb' + e.prof + (bent ? 'f' : '') + rk,
@@ -58330,6 +58476,7 @@ XT.trim = {
       : e.flex
         ? 0
         : Math.max(0, e.pts.length - (e.closed ? 0 : 2));
+    if (fg) return fgSpec(e, fg, L, corners, put);
     const caps = W ? (W.w0 ? 0 : 1) + (W.w1 ? 0 : 1) : e.closed ? 0 : 2;
     if (e.rec) {
       // a recessed profile: inner and outer corners apart (the corners of the walls), the end caps, the connectors between the bars
@@ -58419,6 +58566,10 @@ XT.trim.faceCut = (e, w, side) => {
   if (!r || r.w !== w.id || Math.sign(r.side) !== Math.sign(side) || r.fin <= 0.05) return null;
   return { x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1 };
 };
+/** The library profile that holds the edge a→b of a plasterboard sheet (see ceiling-edges.js). */
+XT.trim.ceilEdge = (a, b) => ceilEdgeProfile(a, b);
+/** The sections of Fergipps by a part of the name (the input of the command ПРОФИЛЬ). */
+XT.trim.findProf = s => fgFind(s);
 
 // ===== blocks/building/structure/gkl-bodies.js =====
 /**
@@ -61359,6 +61510,7 @@ XT.pipe = {
     fitStubKey(e),
     sfitKey(e),
     pwKey(e),
+    holderKey(e),
     pipeTeesOf(e).map(t => [t.branch, Math.round(t.p.x), Math.round(t.p.y)]),
     crossOf(e).map(c => [Math.round(c.p.x), Math.round(c.p.y), Math.round(c.dz)])
   ],
@@ -100506,6 +100658,7 @@ const rfFmt = fmt;
 
 
 
+
 /* ---------- catalogue ---------- */
 /**
  * Air handling units with heat recovery: body L × W × H (mm), spigot Ø, nominal / max flow m³/h, pressure Pa at the nominal flow.
@@ -100773,11 +100926,22 @@ function hvZ(e) {
   const [, , H] = hvDim(e);
   if (e.kind === 'ahu')
     return ahuVert(e) ? (ahuOf(e).mount === 'floor' ? 0 : 400) : Math.round(Math.min(ceil + 40, slab - H - 20));
+  if (plenGr(e)) return ceil;
   if (e.kind === 'plen') return e.mount === 'wall' ? ceil - 350 : Math.round(Math.min(ceil, slab - H - 90));
   // a distribution box: the bottom, above the suspended ceiling, under the slab
   if (e.kind === 'dbox') return Math.round(Math.min(ceil + 60, slab - H - 30));
   return Math.round(Math.min(ceil + 150, slab - H / 2 - 30));
 }
+/**
+ * The profile of the slot exhaust under a grille adapter (property `gr` — id of a library profile, Fergipps ВП23), or null: { p, W, H (above the sheet), sw } —
+ * the body of the adapter is the profile itself, the duct joins its side.
+ */
+const plenGr = e => {
+  if (e.kind !== 'plen' || !e.gr || e.mount === 'wall') return null;
+  const p = getProf(e.gr, 'trim');
+  if (!p || p.id !== e.gr) return null;
+  return { p, W: 51.7, H: Math.round(-p.bb[2] * 10) / 10, sw: 23.7 };
+};
 /** Body size in the local frame: [length along x, depth along y, height]. */
 /** The name of a silencer: round CSR Ø/L or rectangular W×H/L. */
 const silName = e => {
@@ -100815,6 +100979,8 @@ function hvDim(e) {
     const D = +e.d || 200;
     return [teeLen(e), D, D];
   }
+  const g = plenGr(e);
+  if (g) return [+e.L || 1000, g.W, g.H];
   return [+e.L || 1000, +e.W || 150, +e.H || 250];
 }
 /** The section of a spigot kind of a unit from its own setting (e.sp[key].sec) or the default text: { shape, d | w, h, txt }. */
@@ -100827,6 +100993,8 @@ function hvSpKey(e, q) {
 }
 /** The section a spigot has by the model / the round Ø of the unit, as text: «Ø250» or the catalogue's «500×250». */
 function hvSecDef(e, key) {
+  // the flat duct at the side of a slot exhaust: its height on the drawing 10.1 is about 56 mm
+  if (plenGr(e)) return '110×55';
   return e.kind === 'ahu' ? ahuOf(e).sec || 'Ø' + ahuOf(e).d : 'Ø' + (+e.d || (e.kind === 'sil' ? 160 : 125));
 }
 /**
@@ -100945,7 +101113,8 @@ function hvSpigotsRaw(e) {
   } else {
     const n = Math.max(1, Math.round(+e.n || 2)),
       d = +e.d || 125;
-    const side = e.conn === 'side';
+    const gr = plenGr(e);
+    const side = gr || e.conn === 'side';
     const wall = e.mount === 'wall';
     for (let i = 0; i < n; i++) {
       const x = -L / 2 + (L * (i + 0.5)) / n;
@@ -100954,7 +101123,7 @@ function hvSpigotsRaw(e) {
           ? { x, y: -H - 60, z: W / 2, dir: [0, -1, 0] }
           : { x, y: -H / 2, z: W + 60, dir: [0, 0, 1] }
         : side
-          ? { x, y: -W / 2 - 60, z: H / 2, dir: [0, -1, 0] }
+          ? { x, y: -W / 2 - 60, z: gr ? 66 : H / 2, dir: [0, -1, 0] }
           : { x, y: 0, z: H + 60, dir: [0, 0, 1] };
       out.push({ ...q, d, role: 'conn', sys: e.sys || null, n: `Патрубок ${i + 1}` });
     }
@@ -100998,9 +101167,10 @@ function hvPoly(e) {
 }
 /** Free area of the slot grille of a plenum, m², and the air velocity in the slots. */
 function plenSlot(e) {
-  const L = hvDim(e)[0];
-  const ns = Math.max(1, Math.round(+e.slots || 2)),
-    sw = +e.sw || 30;
+  const L = hvDim(e)[0],
+    gr = plenGr(e);
+  const ns = gr ? 1 : Math.max(1, Math.round(+e.slots || 2)),
+    sw = gr ? gr.sw : +e.sw || 30;
   const A = (L * sw * ns) / 1e6;
   const q = +e.flow || 0;
   return { L, ns, sw, A, v: A > 0 ? q / 3600 / A : 0 };
@@ -101244,6 +101414,24 @@ function hvBuild(e, mb) {
         const zz = z0 + 12 + i * (s.sw + 12);
         mb.box(-L / 2 + 10, 4, zz, L / 2 - 10, 5, zz + s.sw, '#2b2f35');
       }
+      return;
+    }
+    const gr = plenGr(e);
+    if (gr) {
+      // the slot exhaust: the section of the library along the slot, the body of the profile is the air chamber
+      // sweepProfile gives [x, depth, y] of the plan of the unit
+      const sw = { tri3: (c, ...v) => mb.tri3(c, ...v.map(q => [q[0], q[2], q[1]])) };
+      const put = (pts, c_) => sweepProfile(sw, pts, c_, [P(-L / 2, 0), P(L / 2, 0)], Y => -Y);
+      mb.tag(gr.p.name);
+      put(gr.p.pts, gr.p.color);
+      for (const q of gr.p.parts) {
+        mb.tag(gr.p.name + (q.n ? ' · ' + q.n : ''));
+        put(q.pts, q.color || gr.p.color);
+      }
+      mb.tag(gr.p.name + ' · заглушка');
+      for (const x of [-L / 2 - 1.2, L / 2]) mb.box(x, -W / 2, 0, x + 1.2, W / 2, gr.H, gr.p.color);
+      mb.tag('Патрубок сбоку (воздуховод)');
+      for (const q of SP) spigotTube(mb, q, hvShade(col, 0.35), hvShade(col, -0.3));
       return;
     }
     mb.tag(`Адаптер решётки ${L}×${W}`);
@@ -101812,6 +102000,16 @@ function flexChecks(e) {
 
 /* ---------- element type ---------- */
 XT.hvu = {
+  /** A slot exhaust (the profile ВП23) cuts its slot out of the ceiling: between the fins of the profile. */
+  cut: (e, where) => {
+    const g = where === 'ceil' ? plenGr(e) : null;
+    if (!g) return null;
+    const L = hvDim(e)[0] / 2,
+      s = g.p.seat;
+    return [LP(e, -L, -s), LP(e, L, -s), LP(e, L, s), LP(e, -L, s)];
+  },
+  /** The edges of that slot are held by the profile: no board, no perimeter track. */
+  cutFrame: (e, where) => (where === 'ceil' && plenGr(e) ? { depth: 0, kind: 'prof' } : null),
   /** The height of the unit (`z`: the bottom of the body, the axis of a reducer / tee / silencer): the top of the body not above the underside of the slab. */
   zLim: (e, k) => {
     if (k !== 'z') return null;
@@ -101962,6 +102160,19 @@ XT.hvu = {
                     ['wall', 'в стене / коробе (решётка в помещение)']
                   ]
                 ],
+                ...(e.mount === 'wall'
+                  ? []
+                  : [
+                      [
+                        'Решётка',
+                        'gr',
+                        's',
+                        [
+                          ['', 'щелевая с адаптером'],
+                          ['fg_vp23', 'линейная вытяжка Fergipps ВП23 (щель 23,7 мм, воздуховод сбоку)']
+                        ]
+                      ]
+                    ]),
                 ['Длина, мм', 'L', 'n'],
                 [e.mount === 'wall' ? 'Высота короба, мм' : 'Ширина, мм', 'W', 'n'],
                 [e.mount === 'wall' ? 'Глубина короба, мм' : 'Высота, мм', 'H', 'n'],
@@ -102095,6 +102306,27 @@ XT.hvu = {
           const t = dbSec(o.sec).txt;
           one('hvdbdamp' + t, `Клапан дроссельный ${t} (балансировка выхода короба)`);
         }
+    } else if (plenGr(e)) {
+      const p = plenGr(e).p,
+        L = hvDim(e)[0];
+      const row = (k, name, u, f) =>
+        put('Вентиляция', k, { name, u }, r => {
+          f(r);
+          r.ids.push(e.id);
+        });
+      row('fgv' + p.id, `Fergipps ${p.name}`, 'м', r => (r.q = Math.round((r.q + L / 1000) * 1000) / 1000));
+      row('fgvb' + p.id, `Fergipps ${p.name} — хлыстов по ${fmt(p.len)} мм (длину уточнить, запас 8 %)`, 'шт', r => {
+        r.L = (r.L || 0) + L;
+        r.q = Math.ceil((r.L * 1.08) / p.len);
+      });
+      one('fgvc' + p.id, `Заглушка торцевая для «${p.name}», пара (уточнить)`, 'компл');
+      const sc = hvSec(e, 'conn', hvSecDef(e, 'conn'));
+      row(
+        'fgvs' + sc.txt,
+        `Врезка боковая ${sc.txt} в линейную вытяжку`,
+        'шт',
+        r => (r.q += Math.max(1, Math.round(+e.n || 2)))
+      );
     } else {
       const s = plenSlot(e);
       const [L, W, H] = hvDim(e);
@@ -113859,7 +114091,7 @@ function spotHits(c, d) {
 }
 function ceilExtras(c, mb) {
   const z = c.z;
-  const th = c.kind === 'gkl' ? SH_T * (c.layers || 1) : 2;
+  const th = c.kind === 'gkl' ? ceilTh(c) : 2;
   const lights = ceilLights(c);
   const top = z + (c.gap || 100);
   for (const d of lights) {
@@ -144083,7 +144315,12 @@ function mkTrim() {
   const E = (pp, side = 'L', closed = false) => {
     const K = TRIMK[kind];
     // a section chosen by article (Evroplast) replaces the standard one of the kind while the kind is of its zone (ceiling / floor)
-    const prof = mkTrim.pr && getProf(mkTrim.pr, 'trim').zone === K.zone ? mkTrim.pr : K.prof;
+    const prof =
+      mkTrim.pr &&
+      getProf(mkTrim.pr, 'trim').zone === K.zone &&
+      (!getProf(mkTrim.pr, 'trim').kinds || getProf(mkTrim.pr, 'trim').kinds.includes(kind))
+        ? mkTrim.pr
+        : K.prof;
     return {
       type: 'trim',
       kind,
@@ -144093,7 +144330,9 @@ function mkTrim() {
       side,
       closed,
       pts: pp,
-      color: getProf(prof, 'trim').color
+      color: getProf(prof, 'trim').color,
+      // a hidden plinth of the library sits in a groove of the finish
+      ...(getProf(prof, 'trim').lib === 'fergipps' && getProf(prof, 'trim').inset ? { rec: true } : {})
     };
   };
   // along a wall: the trim keeps its wall and follows its face — straight, curved, around the roundings, on the
@@ -144143,6 +144382,24 @@ function mkTrim() {
       if (kw(s, 'з', 'замкнуть', 'c') && pts.length > 2) {
         addEnt({ ...E(pts.slice(), trimSideAt(pts, true), true), layer: ensureLayer('Переходные элементы') });
         return 'end';
+      }
+      // a section of Fergipps by its name («БП80», «Micro-L»): the kind follows the section
+      const fg = String(s).trim().length > 2 ? XT.trim.findProf(s) : [];
+      if (fg.length) {
+        const q = fg[0];
+        if (!q.kinds.includes(kind)) kind = mkTrim.k = q.kinds[0];
+        mkTrim.pr = q.id;
+        log(
+          `Сечение: ${q.name}${
+            fg.length > 1
+              ? ` (подходит ещё ${fg.length - 1}: ${fg
+                  .slice(1, 4)
+                  .map(x => x.name)
+                  .join('; ')})`
+              : ''
+          }`
+        );
+        return true;
       }
       return false;
     },
@@ -145800,6 +146057,7 @@ defineTools({
 
 
 
+
 /** Kinds of rails: name, where it hangs, row gap, profile size, standard bar lengths (mm). */
 var CRK = {
   niche: {
@@ -145857,8 +146115,52 @@ var CRK = {
     w: 20,
     h: 30,
     bars: [2000, 2400, 3000, 3600, 4000]
+  },
+  // rails of Fergipps: the section, the place of the rows, the slot in the ceiling and the bar are the library's (fergipps.js); `off` is the axis of the profile
+  fg_ok40: {
+    n: 'Скрытый карниз Fergipps ОК40 (щель 6 мм)',
+    ceil: true,
+    prof: 'fg_ok40',
+    gap: 26,
+    w: 22,
+    h: 0,
+    bars: [2000]
+  },
+  fg_sk60: {
+    n: 'Скрытый карниз Fergipps СК60, 2 ряда, подсветка',
+    ceil: true,
+    prof: 'fg_sk60',
+    gap: 26,
+    w: 22,
+    h: 0,
+    bars: [2000]
+  },
+  fg_m02: {
+    n: 'Модульный карниз Fergipps М02 + 2×Б01 в потолке, 2 ряда',
+    ceil: true,
+    prof: 'fg_m02-mid',
+    gap: 30,
+    w: 22,
+    h: 0,
+    bars: [2000]
+  },
+  fg_m02w: {
+    n: 'Модульный карниз Fergipps М02 + Б01 у стены, 2 ряда',
+    ceil: true,
+    prof: 'fg_m02-wall',
+    gap: 30,
+    w: 22,
+    h: 0,
+    bars: [2000]
   }
 };
+/** The library section of a rail (Fergipps), or null for the rails of the program. */
+const crFg = e => {
+  const K = CRK[e.kind];
+  return K && K.prof ? fgProf(K) : null;
+};
+/** The axis of the library section from the wall face, mm: at a wall — the wall itself, else `off`, not closer than the profile fits. */
+const crFgOff = (e, p) => (p.mid ? Math.max(p.bb[1] + 2, +e.off || 0) : 0);
 const CR_NICHE_D = 100;
 
 function crU(e) {
@@ -145869,12 +146171,18 @@ function crU(e) {
 /** Axis offsets of the rows from the wall face. */
 function crRows(e) {
   const K = CRK[e.kind] || CRK.ceil_pl;
+  const fg = crFg(e);
+  if (fg) return fg.rows.map(r => crFgOff(e, fg) + r);
   const g = +e.gap || K.gap;
   return Array.from({ length: Math.max(1, Math.min(3, e.rows | 0 || 1)) }, (_, i) => (+e.off || 0) + i * g);
 }
+/** Y of the bottom of the runner grooves of a library section, mm down from the sheet (negative — above it). */
+const crFgRail = p => ({ ok40: 0, sk60: -54.48, 'm02-mid': -57.28, 'm02-wall': -57.28 })[p.art] || 0;
 /** Height of the rail top: the ceiling plane, the top of the niche, or the rod axis on the wall. */
 function crZ(e) {
   const K = CRK[e.kind] || CRK.ceil_pl;
+  // a library rail: the bottom of the grooves for the runners
+  if (K.prof) return (+e.ceil || S.ceil) - crFgRail(crFg(e));
   if (K.niche) return (+e.ceil || S.ceil) + CR_NICHE_D;
   return +e.z || (K.ceil ? S.ceil : S.ceil - 150);
 }
@@ -145938,6 +146246,7 @@ XT.curtain = {
   zLim: (e, k) => {
     const K = CRK[e.kind] || CRK.ceil_pl;
     const p = mid(e.a, e.b);
+    if (K.prof) return k === 'ceil' ? { hi: spanTop(p) + crFg(e).bb[2], why: 'низа плиты' } : null;
     if (K.niche) return k === 'ceil' ? { hi: spanTop(p) - CR_NICHE_D, why: 'низа плиты' } : null;
     return k === 'z' ? { hi: spanTop(p, { fin: true }), why: 'чистового потолка' } : null;
   },
@@ -145945,6 +146254,15 @@ XT.curtain = {
   // a rail hidden in a niche (plasterboard) or in a stretch ceiling: every ceiling it touches stops at the niche
   cut: (e, where) => {
     const K = CRK[e.kind] || CRK.ceil_pl;
+    const fg = where === 'ceil' ? crFg(e) : null;
+    if (fg) {
+      const o = crFgOff(e, fg);
+      return fgCut(
+        [e.a, e.b].map(q => add(q, mul(crU(e).n, o))),
+        fg,
+        -1
+      );
+    }
     if (where !== 'ceil' || !K.niche) return null;
     const { u, n } = crU(e);
     const w = crNicheW(e);
@@ -145955,6 +146273,7 @@ XT.curtain = {
   // the niche has its own frame: edge track, hangers, a board of the niche depth (ceilings read it, see ceilFrameEdges)
   cutFrame: (e, where) => {
     const K = CRK[e.kind] || CRK.ceil_pl;
+    if (where === 'ceil' && K.prof) return { depth: 0, kind: 'prof' };
     return where === 'ceil' && K.niche ? { depth: crNicheD(e), kind: K.niche } : null;
   },
   prims: e => [{ t: 's', a: e.a, b: e.b }],
@@ -146014,7 +146333,14 @@ XT.curtain = {
     }
     ctx.restore();
   },
-  k3: e => [S.ceil, JSON.stringify(e), ceilNicheTaken(e.id)],
+  k3: e => [S.ceil, JSON.stringify(e), ceilNicheTaken(e.id), crFg(e) ? fgLit(e) : 0],
+  /** The strip in the groove of a library section with lighting (СК60, Б01): the tool «Подсветка» puts it there. */
+  ledSegs: e => {
+    const p = crFg(e);
+    if (!p || !p.led.length) return null;
+    const z = +e.ceil || S.ceil;
+    return fgLed([e.a, e.b], p, -1, crFgOff(e, p), Y => z - Y);
+  },
   build3(e) {
     const K = CRK[e.kind] || CRK.ceil_pl;
     const { L, u, n } = crU(e);
@@ -146048,7 +146374,45 @@ XT.curtain = {
       for (let i = 0; i < n; i++) st.push(20 + ((L - 40) * i) / (n - 1));
       return st;
     };
-    if (K.rod) {
+    const fg = crFg(e);
+    if (fg) {
+      const zc = +e.ceil || S.ceil,
+        dx = crFgOff(e, fg),
+        lit = fgLit(e);
+      const m2 = MB((a, b, c) => [a, c, b]);
+      const put = (pts, c_) =>
+        sweepProfile(
+          m2,
+          pts.map(([x, y]) => [-(x + dx), y]),
+          c_,
+          [e.a, e.b],
+          Y => zc - Y
+        );
+      m2.tag(fg.name);
+      put(fg.pts, e.rcol || fg.color);
+      for (const q of fg.parts) {
+        m2.tag(fg.name + (q.n ? ' · ' + q.n : ''));
+        put(q.pts, q.dif && lit ? '#fff3c4' : q.color || e.rcol || fg.color);
+      }
+      for (const m of m2.meshes()) {
+        mb.tag(m.tag);
+        mb.raw(m.color, m.op, m.pos);
+      }
+      mb.tag('Бегунки с крючками');
+      mb.lod('n');
+      for (const r of rows)
+        for (const s_ of stations()) {
+          mb.obox(at(s_ - 5, r, z + 3), at(s_ + 5, r, z + 3), 10, 2.4, '#eef0f1');
+          mb.tube(at(s_, r, z + 2), at(s_, r, z - 6), 2.2, '#eef0f1', 8);
+          mb.sweep(
+            [at(s_, r, z - 6), at(s_, r, z - 14), at(s_ + 3, r, z - 19), at(s_ + 6, r, z - 15)],
+            1.1,
+            '#aeb3b8',
+            8
+          );
+        }
+      mb.lod('');
+    } else if (K.rod) {
       const rr = (e.rd || 25) / 2;
       mb.smooth(true);
       for (const r of rows) mb.tube(at(-50, r, z), at(L + 50, r, z), rr, col, 18);
@@ -146312,7 +146676,7 @@ XT.curtain = {
     }
     // drapes
     if (e.drape) {
-      const zTop = z - (K.niche ? CR_NICHE_D + 10 : K.rod ? 0 : K.h + 6);
+      const zTop = z - (K.prof ? 14 : K.niche ? CR_NICHE_D + 10 : K.rod ? 0 : K.h + 6);
       const zBot = 15;
       const leaves = (r, amp, lam, colr, op, open) => {
         const segs = [];
@@ -146340,11 +146704,11 @@ XT.curtain = {
       mb.smooth(true); // the folds shade softly (the material is two-sided)
       if (e.tulle && rr.length > 1) {
         mb.tag('Тюль');
-        leaves(rr[0], 14, 90, e.tcol || '#f5f2ea', 0.5, 0);
+        leaves(rr[0], fg ? 10 : 14, 90, e.tcol || '#f5f2ea', 0.5, 0);
         rr.shift();
       }
       mb.tag('Шторы');
-      leaves(rr[rr.length - 1], 30, 150, e.col || '#7d8c96', 1, +e.open || 0);
+      leaves(rr[rr.length - 1], fg && rows.length > 1 ? 12 : 30, 150, e.col || '#7d8c96', 1, +e.open || 0);
       mb.smooth(false);
     }
     return meshGroup(mb.meshes(), { edges: false });
@@ -146360,19 +146724,37 @@ XT.curtain = {
         K.n,
         [
           ['Вид', 'kind', 's', Object.entries(CRK).map(([k, v]) => [k, v.n])],
-          [
-            'Рядов',
-            'rows',
-            's',
-            [
-              [1, '1'],
-              [2, '2'],
-              [3, '3']
-            ]
-          ],
-          ['От стены до 1-го ряда', 'off', 'n'],
-          ['Шаг рядов', 'gap', 'n'],
-          ...(K.niche ? [['Плоскость потолка', 'ceil', 'n']] : [[K.rod ? 'Ось штанги' : 'Верх карниза', 'z', 'n']]),
+          ...(crFg(e)
+            ? [
+                ['Данные сечения', fgInfoHtml(crFg(e)), 'r'],
+                ...(crFg(e).mid ? [['От стены до оси профиля', 'off', 'n']] : []),
+                ...(crFg(e).led.length
+                  ? [
+                      [
+                        'Лента в профиле',
+                        fgLit(e) ? 'установлена' : 'нет — инструмент «Подсветка», щелчок по карнизу',
+                        'r'
+                      ]
+                    ]
+                  : [])
+              ]
+            : [
+                [
+                  'Рядов',
+                  'rows',
+                  's',
+                  [
+                    [1, '1'],
+                    [2, '2'],
+                    [3, '3']
+                  ]
+                ],
+                ['От стены до 1-го ряда', 'off', 'n'],
+                ['Шаг рядов', 'gap', 'n']
+              ]),
+          ...(K.niche || K.prof
+            ? [['Плоскость потолка', 'ceil', 'n']]
+            : [[K.rod ? 'Ось штанги' : 'Верх карниза', 'z', 'n']]),
           ...(K.rod
             ? [
                 [
@@ -146413,6 +146795,11 @@ XT.curtain = {
       if (K.wall && (!e.z || e.z >= S.ceil - 20)) e.z = S.ceil - 150;
       if (K.ceil) e.z = S.ceil;
       e.off = K.wall ? 90 : 110;
+      if (K.prof) {
+        e.rows = crFg(e).rows.length;
+        e.rcol = crFg(e).color;
+        e.ceil = +e.ceil || S.ceil;
+      }
     }
     if (p === 'rows') e.rows = +v;
   },
@@ -146423,32 +146810,36 @@ XT.curtain = {
     const B = crBars(K, L);
     const S_ = 'Карнизы и шторы';
     const one = !K.w && !K.rod; // a single multi-row plastic rail
-    put(
-      S_,
-      'cr' + e.kind + rows + Math.round(L),
-      { name: `${K.n}, ${rows}-рядный, L ${fmt(L)} мм (${B.txt})`, u: 'шт' },
-      r => {
-        r.q += one ? 1 : rows;
-        r.ids.push(e.id);
-      }
-    );
-    if (B.joints)
+    const fg = crFg(e);
+    if (fg) fgSpec({ ...e, color: e.rcol }, fg, L, 0, put);
+    if (!fg)
+      put(
+        S_,
+        'cr' + e.kind + rows + Math.round(L),
+        { name: `${K.n}, ${rows}-рядный, L ${fmt(L)} мм (${B.txt})`, u: 'шт' },
+        r => {
+          r.q += one ? 1 : rows;
+          r.ids.push(e.id);
+        }
+      );
+    if (B.joints && !fg)
       put(S_, 'crj' + e.kind, { name: `Соединитель профиля карниза (${K.n})`, u: 'шт' }, r => {
         r.q += B.joints * (one ? 1 : rows);
         r.ids.push(e.id);
       });
-    put(
-      S_,
-      'crf' + (K.wall ? 'w' + rows : 'c'),
-      {
-        name: K.wall ? `Кронштейн настенный ${rows}-рядный` : 'Крепление к потолку (дюбель-саморез / клипса)',
-        u: 'шт'
-      },
-      r => {
-        r.q += crFix(e) * (K.wall || one ? 1 : rows);
-        r.ids.push(e.id);
-      }
-    );
+    if (!fg)
+      put(
+        S_,
+        'crf' + (K.wall ? 'w' + rows : 'c'),
+        {
+          name: K.wall ? `Кронштейн настенный ${rows}-рядный` : 'Крепление к потолку (дюбель-саморез / клипса)',
+          u: 'шт'
+        },
+        r => {
+          r.q += crFix(e) * (K.wall || one ? 1 : rows);
+          r.ids.push(e.id);
+        }
+      );
     put(S_, 'crr', { name: 'Бегунки / крючки (шаг 80 мм)', u: 'шт' }, r => {
       r.q += rows * (Math.ceil(L / 80) + 2);
       r.ids.push(e.id);
@@ -146458,7 +146849,7 @@ XT.curtain = {
       'cre' + (K.rod ? 'r' : 'p'),
       { name: K.rod ? 'Наконечник штанги' : 'Заглушка торцевая карниза', u: 'шт' },
       r => {
-        r.q += 2 * (one ? 1 : rows);
+        r.q += 2 * (one || fg ? 1 : rows);
         r.ids.push(e.id);
       }
     );
@@ -146520,13 +146911,15 @@ function curtainAtWindow(p, kind = 'niche', ext = 200) {
   const u = nrm(sub(b, a));
   if (dot(P(-u.y, u.x), mul(wi.n, f.side)) < 0) [a, b] = [b, a];
   const K = CRK[kind];
+  const fgr = K.prof ? crFg({ kind }) : null;
   const top = op ? (op.o.sill || 0) + (op.o.h || 1400) : S.ceil - 300;
   return {
     type: 'curtain',
     kind,
     a,
     b,
-    rows: 2,
+    rows: fgr ? fgr.rows.length : 2,
+    ...(fgr ? { rcol: fgr.color } : {}),
     gap: K.gap,
     off: K.wall ? 90 : 110,
     z: K.wall ? Math.min((f.w.h || S.ceil) - 40, top + 130) : S.ceil,
@@ -155400,7 +155793,7 @@ function ledInfo(e) {
     p: sg.length ? P(sg[0][0][0], sg[0][0][1]) : null
   };
 }
-/** Segments of a line: from its object (src) by the mode, or its own points. [[x,y,z],[x,y,z]] */
+/** Segments of a line: from its object (src) by the mode, or its own points. [[x,y,z],[x,y,z], {w,t,sec}?] — the box and the long edges of a strip that lies in a profile of its object. */
 function ledSegs(e) {
   if (e.src != null) {
     const o = byId(e.src);
@@ -155529,6 +155922,26 @@ function initLedPorts() {
 XT.ledline = {
   layer: 'Освещение',
   net: 'el',
+  /** The strips made from an object: of a niche, a shelf, a profile with a groove for the strip. */
+  srcLines: o => query('ledline', x => x.src === o.id),
+  /** Adds a strip that lies in the groove of a profile (the segments of its ledSegs carry the box of the strip); it follows the profile. */
+  srcAdd: o => {
+    const e = {
+      type: 'ledline',
+      id: newId(),
+      src: o.id,
+      mode: 'top',
+      wpm: 9.6,
+      volt: 24,
+      ct: 3000,
+      prof: 'none',
+      psu: 'local',
+      ctl: 'sw',
+      layer: 'Освещение'
+    };
+    entsPush(e);
+    return e;
+  },
   /** screen box of the callout «LED …» with the feed line (the other strips' callouts and the captions keep off it); none when the callout is not drawn */
   labelBox: e => {
     if (!(view.k > 0.08) || overlayVis('len') === 'off') return null;
@@ -155677,7 +156090,21 @@ XT.ledline = {
     const C = ledCfg(e);
     const mb = MB();
     const glow = C.ct <= 2700 ? '#ffd27a' : C.ct >= 4000 ? '#f4f7ff' : '#ffe6a8';
-    for (const [a, b] of sg) {
+    for (const [a, b, bx] of sg) {
+      if (bx) {
+        // the strip lies in the groove of a profile (XT.trim.ledSegs): the axis and the box of the strip are the section's
+        mb.tag(`LED-лента ${C.U} В ${String(C.W).replace('.', ',')} Вт/м, ${C.ct} К`);
+        const q = bx.sec,
+          n = q.length;
+        for (let i = 0; i < n; i++) {
+          const [c, d] = q[i],
+            [f, g] = q[(i + 1) % n];
+          mb.tri3(glow, c, d, g);
+          mb.tri3(glow, c, g, f);
+          if (i && i + 1 < n) for (const k of [0, 1]) mb.tri3(glow, q[0][k], q[i][k], q[i + 1][k]);
+        }
+        continue;
+      }
       if (C.prof !== 'none') {
         mb.tag(`Профиль ${LED_PROF[C.prof]}`);
         mb.obox(a, b, 17, 8, '#c9ced4');
@@ -155685,9 +156112,9 @@ XT.ledline = {
       mb.tag(`LED-лента ${C.U} В ${String(C.W).replace('.', ',')} Вт/м, ${C.ct} К`);
       mb.obox([a[0], a[1], a[2] - 4.5], [b[0], b[1], b[2] - 4.5], 11, 1.5, glow);
     }
-    // the feed point: a small bright marker on the strip
+    // the feed point: a small bright marker on the strip (not in the groove of a profile: it would cover the section)
     const F = ledFeed(e);
-    if (F) {
+    if (F && !sg.some(q => q[2])) {
       mb.tag(`Подвод питания LED, X ${Math.round(F.p.x)} Y ${Math.round(F.p.y)} Z ${Math.round(F.z)}`);
       mb.obox([F.p.x, F.p.y, F.z - 34.5], [F.p.x, F.p.y, F.z + 25.5], 36, 36, '#e8590c');
     }
@@ -155803,6 +156230,8 @@ function mkLedLine() {
     for (const o of S.ents) {
       const X = XT[o.type];
       if (!X || !X.ledSegs) continue;
+      // a profile without a groove for a strip (an ordinary plinth, a rail) is not an object to light
+      if (X.ledSegs(o, D.mode) === null) continue;
       // distance to the outline (segments of prims), else to the sample points
       let segs = [];
       try {
@@ -177375,6 +177804,9 @@ function xBoot() {
       hiddenDoorFor,
       facePath,
       trimWallPath,
+      trimWallAdd,
+      fgSheetSvg,
+      fgProfiles: () => FG_PROFILES,
       sheetPreset,
       cbDefaults,
       openSheetEditor,
@@ -222870,6 +223302,126 @@ const LIBMODELS = [
     n: 55556
   },
   {
+    id: 'gclip-16',
+    section: 'electrical',
+    type: 'gclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель с защёлкой для гофрированной трубы Ø16',
+    def: false,
+    file: 'gclip-16.kmb',
+    bbox: [-13.4, -6.25, 0, 13.4, 6, 26],
+    tris: 1454,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'gofra',
+      d: 16,
+      A: 26,
+      B: 22,
+      C: 12,
+      H: 10.5,
+      axis: 18.5,
+      E: 5,
+      K: 10,
+      lock: 2.4
+    },
+    ports: [],
+    pk: 'electrical-din-5',
+    o: 395720,
+    n: 14040
+  },
+  {
+    id: 'gclip-20',
+    section: 'electrical',
+    type: 'gclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель с защёлкой для гофрированной трубы Ø20',
+    def: false,
+    file: 'gclip-20.kmb',
+    bbox: [-15.4, -6.25, 0, 15.4, 6, 28],
+    tris: 1447,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'gofra',
+      d: 20,
+      A: 28,
+      B: 26,
+      C: 12,
+      H: 10.5,
+      axis: 20.5,
+      E: 5,
+      K: 10,
+      lock: 2.4
+    },
+    ports: [],
+    pk: 'electrical-din-5',
+    o: 409760,
+    n: 13952
+  },
+  {
+    id: 'gclip-25',
+    section: 'electrical',
+    type: 'gclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель с защёлкой для гофрированной трубы Ø25',
+    def: false,
+    file: 'gclip-25.kmb',
+    bbox: [-17.9, -6.25, 0, 17.9, 6, 31],
+    tris: 1405,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'gofra',
+      d: 25,
+      A: 31,
+      B: 31,
+      C: 12,
+      H: 10.5,
+      axis: 23,
+      E: 5,
+      K: 10,
+      lock: 2.4
+    },
+    ports: [],
+    pk: 'electrical-din-5',
+    o: 423712,
+    n: 13580
+  },
+  {
+    id: 'gclip-32',
+    section: 'electrical',
+    type: 'gclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель с защёлкой для гофрированной трубы Ø32',
+    def: false,
+    file: 'gclip-32.kmb',
+    bbox: [-24.4, -6.25, 0, 24.4, 6, 44],
+    tris: 1466,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'gofra',
+      d: 32,
+      A: 44,
+      B: 44,
+      C: 12,
+      H: 14.5,
+      axis: 30.5,
+      E: 5,
+      K: 10,
+      lock: 2.4
+    },
+    ports: [],
+    pk: 'electrical-din-5',
+    o: 437292,
+    n: 14100
+  },
+  {
     id: 'gp-clamp-hanger',
     section: 'building',
     type: 'hanger',
@@ -223796,7 +224348,7 @@ const LIBMODELS = [
       depth: 101.5
     },
     ports: [],
-    pk: 'plumbing-sfit-14',
+    pk: 'plumbing-sfit-13',
     o: 333468,
     n: 100080
   },
@@ -240876,6 +241428,630 @@ const LIBMODELS = [
     n: 36560
   },
   {
+    id: 'pclip-mpl-10',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка MPL 10',
+    def: false,
+    file: 'pclip-mpl-10.kmb',
+    bbox: [-86, -9.5, 0, 86, 9.5, 13.2],
+    tris: 5666,
+    parts: ['body'],
+    meta: {
+      kind: 'mpl',
+      d: 10,
+      L: 172,
+      A: 19,
+      hole: 4.5,
+      P: 17.5,
+      n: 10,
+      axis: 9.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 0,
+    n: 54996
+  },
+  {
+    id: 'pclip-mpl-12',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка MPL 12',
+    def: false,
+    file: 'pclip-mpl-12.kmb',
+    bbox: [-39, -9.5, 0, 39, 9.5, 15.2],
+    tris: 2218,
+    parts: ['body'],
+    meta: {
+      kind: 'mpl',
+      d: 12,
+      L: 78,
+      A: 19,
+      hole: 4.5,
+      P: 20,
+      n: 4,
+      axis: 10.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 54996,
+    n: 21732
+  },
+  {
+    id: 'pclip-mpl-14',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка MPL 14',
+    def: false,
+    file: 'pclip-mpl-14.kmb',
+    bbox: [-43.5, -9.5, 0, 43.5, 9.5, 16.55],
+    tris: 2198,
+    parts: ['body'],
+    meta: {
+      kind: 'mpl',
+      d: 14,
+      L: 87,
+      A: 19,
+      hole: 4.1,
+      P: 22.5,
+      n: 4,
+      axis: 11.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 76728,
+    n: 21524
+  },
+  {
+    id: 'pclip-mpl-4',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка MPL 4',
+    def: false,
+    file: 'pclip-mpl-4.kmb',
+    bbox: [-57.5, -9.5, 0, 57.5, 9.5, 9.2],
+    tris: 5620,
+    parts: ['body'],
+    meta: {
+      kind: 'mpl',
+      d: 4,
+      L: 115,
+      A: 19,
+      hole: 2.5,
+      P: 11.5,
+      n: 10,
+      axis: 6.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 98252,
+    n: 54760
+  },
+  {
+    id: 'pclip-mpl-6',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка MPL 6',
+    def: false,
+    file: 'pclip-mpl-6.kmb',
+    bbox: [-57.5, -9.5, 0, 57.5, 9.5, 10.55],
+    tris: 5540,
+    parts: ['body'],
+    meta: {
+      kind: 'mpl',
+      d: 6,
+      L: 115,
+      A: 19,
+      hole: 2.5,
+      P: 11.5,
+      n: 10,
+      axis: 7.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 153012,
+    n: 53804
+  },
+  {
+    id: 'pclip-mpl-8',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка MPL 8',
+    def: false,
+    file: 'pclip-mpl-8.kmb',
+    bbox: [-72, -9.5, 0, 72, 9.5, 12.05],
+    tris: 5646,
+    parts: ['body'],
+    meta: {
+      kind: 'mpl',
+      d: 8,
+      L: 144,
+      A: 19,
+      hole: 3.5,
+      P: 14.5,
+      n: 10,
+      axis: 8.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 206816,
+    n: 54868
+  },
+  {
+    id: 'pclip-pex-16',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка для труб PE (PEX, металлопластик) Ø16, секция',
+    def: false,
+    file: 'pclip-pex-16.kmb',
+    bbox: [-11, -9.5, 0, 12.25, 9.5, 18.2],
+    tris: 648,
+    parts: ['body', 'link', 'screw'],
+    meta: {
+      kind: 'pex',
+      d: 16,
+      P: 24.5,
+      sec: 22,
+      axis: 12.2,
+      w: 19,
+      H: 18.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 261684,
+    n: 6788
+  },
+  {
+    id: 'pclip-pex-20',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка для труб PE (PEX, металлопластик) Ø20, секция',
+    def: false,
+    file: 'pclip-pex-20.kmb',
+    bbox: [-13, -9.5, 0, 14.25, 9.5, 21.2],
+    tris: 646,
+    parts: ['body', 'link', 'screw'],
+    meta: {
+      kind: 'pex',
+      d: 20,
+      P: 28.5,
+      sec: 26,
+      axis: 14.2,
+      w: 19,
+      H: 21.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 268472,
+    n: 6776
+  },
+  {
+    id: 'pclip-pex-25',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка для труб PE (PEX, металлопластик) Ø25, секция',
+    def: false,
+    file: 'pclip-pex-25.kmb',
+    bbox: [-15.5, -9.5, 0, 16.75, 9.5, 24.95],
+    tris: 644,
+    parts: ['body', 'link', 'screw'],
+    meta: {
+      kind: 'pex',
+      d: 25,
+      P: 33.5,
+      sec: 31,
+      axis: 16.7,
+      w: 19,
+      H: 24.95
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 275248,
+    n: 6776
+  },
+  {
+    id: 'pclip-ppr-20',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø20 (одинарная)',
+    def: false,
+    file: 'pclip-ppr-20.kmb',
+    bbox: [-15.35, -7, 0, 15.8, 7, 29],
+    tris: 1212,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr',
+      d: 20,
+      L: 30,
+      H: 29,
+      axis: 18,
+      seat: 20.5,
+      w: 14,
+      U: 27.21
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 282024,
+    n: 11708
+  },
+  {
+    id: 'pclip-ppr-25',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø25 (одинарная)',
+    def: false,
+    file: 'pclip-ppr-25.kmb',
+    bbox: [-17.85, -8.75, 0, 18.3, 8.75, 35.5],
+    tris: 1188,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr',
+      d: 25,
+      L: 35,
+      H: 35.5,
+      axis: 21,
+      seat: 25.5,
+      w: 17.5,
+      U: 31.75
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 293732,
+    n: 11532
+  },
+  {
+    id: 'pclip-ppr-32',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø32 (одинарная)',
+    def: false,
+    file: 'pclip-ppr-32.kmb',
+    bbox: [-23.35, -10, 0, 23.8, 10, 43],
+    tris: 1198,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr',
+      d: 32,
+      L: 46,
+      H: 43,
+      axis: 25,
+      seat: 32.5,
+      w: 20,
+      U: 41.72
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 305264,
+    n: 11628
+  },
+  {
+    id: 'pclip-ppr-40',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø40 (одинарная)',
+    def: false,
+    file: 'pclip-ppr-40.kmb',
+    bbox: [-28.35, -10, 0, 28.8, 10, 52],
+    tris: 1198,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr',
+      d: 40,
+      L: 56,
+      H: 52,
+      axis: 30,
+      seat: 40.5,
+      w: 20,
+      U: 50.79
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 316892,
+    n: 11616
+  },
+  {
+    id: 'pclip-ppr-50',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø50 (одинарная)',
+    def: false,
+    file: 'pclip-ppr-50.kmb',
+    bbox: [-33.85, -10, 0, 34.3, 10, 60],
+    tris: 1172,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr',
+      d: 50,
+      L: 67,
+      H: 60,
+      axis: 35,
+      seat: 50.5,
+      w: 20,
+      U: 60.77
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 328508,
+    n: 11364
+  },
+  {
+    id: 'pclip-ppr2-20',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø20 двойная',
+    def: false,
+    file: 'pclip-ppr2-20.kmb',
+    bbox: [-34.5, -7, 0, 34.5, 7, 29],
+    tris: 1522,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr2',
+      d: 20,
+      L: 69,
+      L1: 40,
+      H: 29,
+      axis: 18,
+      seat: 20.5,
+      w: 14,
+      U: 29,
+      xi: 5.5
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 339872,
+    n: 14540
+  },
+  {
+    id: 'pclip-ppr2-25',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø25 двойная',
+    def: false,
+    file: 'pclip-ppr2-25.kmb',
+    bbox: [-40, -8.75, 0, 40, 8.75, 35],
+    tris: 1496,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr2',
+      d: 25,
+      L: 80,
+      L1: 45,
+      H: 35,
+      axis: 21,
+      seat: 25.5,
+      w: 17.5,
+      U: 35,
+      xi: 5
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 354412,
+    n: 14292
+  },
+  {
+    id: 'pclip-ppr2-32',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø32 двойная',
+    def: false,
+    file: 'pclip-ppr2-32.kmb',
+    bbox: [-47, -10, 0, 47, 10, 42],
+    tris: 1512,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr2',
+      d: 32,
+      L: 94,
+      L1: 52,
+      H: 42,
+      axis: 26,
+      seat: 32.5,
+      w: 20,
+      U: 42,
+      xi: 5
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 368704,
+    n: 14408
+  },
+  {
+    id: 'pclip-tm-04',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка TM-04',
+    def: false,
+    file: 'pclip-tm-04.kmb',
+    bbox: [-36.25, 0, 0, 36.25, 17, 7.5],
+    tris: 4942,
+    parts: ['body'],
+    meta: {
+      kind: 'tm',
+      d: 4,
+      P: 6,
+      L: 72.5,
+      n: 12,
+      W: 17,
+      axis: 5,
+      H: 7.5,
+      hole: 2.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 383112,
+    n: 48340
+  },
+  {
+    id: 'pclip-tm-06',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка TM-06',
+    def: false,
+    file: 'pclip-tm-06.kmb',
+    bbox: [-45.75, 0, 0, 45.75, 21, 10],
+    tris: 4942,
+    parts: ['body'],
+    meta: {
+      kind: 'tm',
+      d: 6,
+      P: 7.5,
+      L: 91.5,
+      n: 12,
+      W: 21,
+      axis: 6.5,
+      H: 10,
+      hole: 2.8
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 431452,
+    n: 48340
+  },
+  {
+    id: 'pclip-tm-08',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка TM-08',
+    def: false,
+    file: 'pclip-tm-08.kmb',
+    bbox: [-38.75, 0, 0, 38.75, 23, 12],
+    tris: 3324,
+    parts: ['body'],
+    meta: {
+      kind: 'tm',
+      d: 8,
+      P: 9.5,
+      L: 77.5,
+      n: 8,
+      W: 23,
+      axis: 7.5,
+      H: 12,
+      hole: 2.8
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 479792,
+    n: 32512
+  },
+  {
+    id: 'pclip-tm-10',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка TM-10',
+    def: false,
+    file: 'pclip-tm-10.kmb',
+    bbox: [-38.75, 0, 0, 38.75, 25, 14.3],
+    tris: 2662,
+    parts: ['body'],
+    meta: {
+      kind: 'tm',
+      d: 10,
+      P: 12.5,
+      L: 77.5,
+      n: 6,
+      W: 25,
+      axis: 8.8,
+      H: 14.3,
+      hole: 3.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip-2',
+    o: 0,
+    n: 26096
+  },
+  {
+    id: 'pclip-tm-12',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка TM-12',
+    def: false,
+    file: 'pclip-tm-12.kmb',
+    bbox: [-46.5, 0, 0, 46.5, 25, 16.3],
+    tris: 2638,
+    parts: ['body'],
+    meta: {
+      kind: 'tm',
+      d: 12,
+      P: 15,
+      L: 93,
+      n: 6,
+      W: 25,
+      axis: 9.8,
+      H: 16.3,
+      hole: 3.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip-2',
+    o: 26096,
+    n: 25804
+  },
+  {
     id: 'peerless-sf640',
     section: 'furniture',
     type: 'tvfix',
@@ -240928,8 +242104,8 @@ const LIBMODELS = [
       src: '01751 DN40 Соединительный хомут POLO-KAL NG ASV'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 0,
+    pk: 'plumbing-pclip-2',
+    o: 55712,
     n: 61952
   },
   {
@@ -240956,8 +242132,8 @@ const LIBMODELS = [
       src: '01752 DN50 Соединительный хомут POLO-KAL NG ASV'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 61952,
+    pk: 'plumbing-pclip-2',
+    o: 117664,
     n: 62564
   },
   {
@@ -240984,8 +242160,8 @@ const LIBMODELS = [
       src: '01754 DN90 Соединительный хомут POLO-KAL NG ASV'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 124516,
+    pk: 'plumbing-pclip-2',
+    o: 180228,
     n: 62944
   },
   {
@@ -241012,8 +242188,8 @@ const LIBMODELS = [
       src: '01755 DN110 Соединительный хомут POLO-KAL NG ASV'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 187460,
+    pk: 'plumbing-pclip-2',
+    o: 243172,
     n: 63164
   },
   {
@@ -241051,8 +242227,8 @@ const LIBMODELS = [
       src: '01810 DN40_50xM10 Крепежный хомут POLO-CLIP'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 250624,
+    pk: 'plumbing-pclip-2',
+    o: 306336,
     n: 29088
   },
   {
@@ -241090,8 +242266,8 @@ const LIBMODELS = [
       src: '01811 DN40_50xM8 Крепежный хомут POLO-CLIP'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 279712,
+    pk: 'plumbing-pclip-2',
+    o: 335424,
     n: 29084
   },
   {
@@ -241129,8 +242305,8 @@ const LIBMODELS = [
       src: '01812 DN90_110xM8 Крепежный хомут POLO-CLIP'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 308796,
+    pk: 'plumbing-pclip-2',
+    o: 364508,
     n: 25660
   },
   {
@@ -241168,8 +242344,8 @@ const LIBMODELS = [
       src: '01815 DN90_110xM10 Крепежный хомут POLO-CLIP'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 334456,
+    pk: 'plumbing-pclip-2',
+    o: 390168,
     n: 25664
   },
   {
@@ -241207,8 +242383,8 @@ const LIBMODELS = [
       src: '01854 DN90_110 Крепежный шумопоглощающий хомут POLO-CLIP HS PKEHP'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 360120,
+    pk: 'plumbing-pclip-2',
+    o: 415832,
     n: 98888
   },
   {
@@ -241237,7 +242413,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'plumbing-sfit',
-    o: 459008,
+    o: 0,
     n: 22812
   },
   {
@@ -241266,7 +242442,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'plumbing-sfit',
-    o: 481820,
+    o: 22812,
     n: 6848
   },
   {
@@ -241312,8 +242488,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 0,
+    pk: 'plumbing-sfit',
+    o: 29660,
     n: 46708
   },
   {
@@ -241359,8 +242535,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 46708,
+    pk: 'plumbing-sfit',
+    o: 76368,
     n: 46708
   },
   {
@@ -241406,8 +242582,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 93416,
+    pk: 'plumbing-sfit',
+    o: 123076,
     n: 46660
   },
   {
@@ -241453,8 +242629,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 140076,
+    pk: 'plumbing-sfit',
+    o: 169736,
     n: 46660
   },
   {
@@ -241500,8 +242676,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 186736,
+    pk: 'plumbing-sfit',
+    o: 216396,
     n: 46660
   },
   {
@@ -241547,8 +242723,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 233396,
+    pk: 'plumbing-sfit',
+    o: 263056,
     n: 46660
   },
   {
@@ -241594,8 +242770,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 280056,
+    pk: 'plumbing-sfit',
+    o: 309716,
     n: 46660
   },
   {
@@ -241641,8 +242817,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 326716,
+    pk: 'plumbing-sfit',
+    o: 356376,
     n: 46660
   },
   {
@@ -241688,8 +242864,8 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 47.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 373376,
+    pk: 'plumbing-sfit',
+    o: 403036,
     n: 46004
   },
   {
@@ -241735,8 +242911,8 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 47.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 419380,
+    pk: 'plumbing-sfit',
+    o: 449040,
     n: 46004
   },
   {
@@ -241783,7 +242959,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-sfit-2',
-    o: 465384,
+    o: 0,
     n: 45980
   },
   {
@@ -241829,8 +243005,8 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 47.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 0,
+    pk: 'plumbing-sfit-2',
+    o: 45980,
     n: 45980
   },
   {
@@ -241876,8 +243052,8 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 47.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 45980,
+    pk: 'plumbing-sfit-2',
+    o: 91960,
     n: 45980
   },
   {
@@ -241923,8 +243099,8 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 47.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 91960,
+    pk: 'plumbing-sfit-2',
+    o: 137940,
     n: 45980
   },
   {
@@ -241970,8 +243146,8 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 47.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 137940,
+    pk: 'plumbing-sfit-2',
+    o: 183920,
     n: 45980
   },
   {
@@ -242017,8 +243193,8 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 47.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 183920,
+    pk: 'plumbing-sfit-2',
+    o: 229900,
     n: 45980
   },
   {
@@ -242064,8 +243240,8 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 229900,
+    pk: 'plumbing-sfit-2',
+    o: 275880,
     n: 46920
   },
   {
@@ -242111,8 +243287,8 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 276820,
+    pk: 'plumbing-sfit-2',
+    o: 322800,
     n: 46752
   },
   {
@@ -242158,8 +243334,8 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 323572,
+    pk: 'plumbing-sfit-2',
+    o: 369552,
     n: 46752
   },
   {
@@ -242205,8 +243381,8 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 370324,
+    pk: 'plumbing-sfit-2',
+    o: 416304,
     n: 46680
   },
   {
@@ -242252,8 +243428,8 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 417004,
+    pk: 'plumbing-sfit-2',
+    o: 462984,
     n: 46680
   },
   {
@@ -242300,7 +243476,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-sfit-3',
-    o: 463684,
+    o: 0,
     n: 46680
   },
   {
@@ -242346,8 +243522,8 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 0,
+    pk: 'plumbing-sfit-3',
+    o: 46680,
     n: 46680
   },
   {
@@ -242393,8 +243569,8 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 46680,
+    pk: 'plumbing-sfit-3',
+    o: 93360,
     n: 46680
   },
   {
@@ -242440,8 +243616,8 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 93360,
+    pk: 'plumbing-sfit-3',
+    o: 140040,
     n: 46752
   },
   {
@@ -242487,8 +243663,8 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 140112,
+    pk: 'plumbing-sfit-3',
+    o: 186792,
     n: 46836
   },
   {
@@ -242534,8 +243710,8 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 186948,
+    pk: 'plumbing-sfit-3',
+    o: 233628,
     n: 46788
   },
   {
@@ -242581,8 +243757,8 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 233736,
+    pk: 'plumbing-sfit-3',
+    o: 280416,
     n: 46740
   },
   {
@@ -242628,8 +243804,8 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 280476,
+    pk: 'plumbing-sfit-3',
+    o: 327156,
     n: 46724
   },
   {
@@ -242675,8 +243851,8 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 327200,
+    pk: 'plumbing-sfit-3',
+    o: 373880,
     n: 46724
   },
   {
@@ -242722,8 +243898,8 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 373924,
+    pk: 'plumbing-sfit-3',
+    o: 420604,
     n: 46716
   },
   {
@@ -242769,8 +243945,8 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 420640,
+    pk: 'plumbing-sfit-3',
+    o: 467320,
     n: 46676
   },
   {
@@ -242817,7 +243993,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-sfit-4',
-    o: 467316,
+    o: 0,
     n: 46676
   },
   {
@@ -242863,8 +244039,8 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 0,
+    pk: 'plumbing-sfit-4',
+    o: 46676,
     n: 46740
   },
   {
@@ -242926,8 +244102,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 46740,
+    pk: 'plumbing-sfit-4',
+    o: 93416,
     n: 53960
   },
   {
@@ -242989,8 +244165,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 100700,
+    pk: 'plumbing-sfit-4',
+    o: 147376,
     n: 56540
   },
   {
@@ -243052,8 +244228,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 157240,
+    pk: 'plumbing-sfit-4',
+    o: 203916,
     n: 57860
   },
   {
@@ -243115,8 +244291,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 215100,
+    pk: 'plumbing-sfit-4',
+    o: 261776,
     n: 60440
   },
   {
@@ -243178,8 +244354,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 275540,
+    pk: 'plumbing-sfit-4',
+    o: 322216,
     n: 63040
   },
   {
@@ -243241,8 +244417,8 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 338580,
+    pk: 'plumbing-sfit-4',
+    o: 385256,
     n: 53316
   },
   {
@@ -243304,8 +244480,8 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 391896,
+    pk: 'plumbing-sfit-4',
+    o: 438572,
     n: 55892
   },
   {
@@ -243368,7 +244544,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-sfit-5',
-    o: 447788,
+    o: 0,
     n: 57216
   },
   {
@@ -243430,8 +244606,8 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 0,
+    pk: 'plumbing-sfit-5',
+    o: 57216,
     n: 59800
   },
   {
@@ -243493,8 +244669,8 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 59800,
+    pk: 'plumbing-sfit-5',
+    o: 117016,
     n: 62396
   },
   {
@@ -243556,8 +244732,8 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 122196,
+    pk: 'plumbing-sfit-5',
+    o: 179412,
     n: 52452
   },
   {
@@ -243619,8 +244795,8 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 174648,
+    pk: 'plumbing-sfit-5',
+    o: 231864,
     n: 55032
   },
   {
@@ -243682,8 +244858,8 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 229680,
+    pk: 'plumbing-sfit-5',
+    o: 286896,
     n: 56356
   },
   {
@@ -243745,8 +244921,8 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 286036,
+    pk: 'plumbing-sfit-5',
+    o: 343252,
     n: 58944
   },
   {
@@ -243808,8 +244984,8 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 344980,
+    pk: 'plumbing-sfit-5',
+    o: 402196,
     n: 61536
   },
   {
@@ -243871,8 +245047,8 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 406516,
+    pk: 'plumbing-sfit-5',
+    o: 463732,
     n: 52460
   },
   {
@@ -243935,7 +245111,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'plumbing-sfit-6',
-    o: 458976,
+    o: 0,
     n: 55036
   },
   {
@@ -243997,8 +245173,8 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-7',
-    o: 0,
+    pk: 'plumbing-sfit-6',
+    o: 55036,
     n: 56356
   },
   {
@@ -244060,8 +245236,8 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-7',
-    o: 56356,
+    pk: 'plumbing-sfit-6',
+    o: 111392,
     n: 58948
   },
   {
@@ -244123,8 +245299,8 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-7',
-    o: 115304,
+    pk: 'plumbing-sfit-6',
+    o: 170340,
     n: 61536
   },
   {
@@ -244203,8 +245379,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-7',
-    o: 176840,
+    pk: 'plumbing-sfit-6',
+    o: 231876,
     n: 93120
   },
   {
@@ -244283,8 +245459,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-7',
-    o: 269960,
+    pk: 'plumbing-sfit-6',
+    o: 324996,
     n: 93116
   },
   {
@@ -244363,8 +245539,8 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-7',
-    o: 363076,
+    pk: 'plumbing-sfit-6',
+    o: 418112,
     n: 93100
   },
   {
@@ -244443,7 +245619,7 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-8',
+    pk: 'plumbing-sfit-7',
     o: 0,
     n: 91308
   },
@@ -244523,7 +245699,7 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-8',
+    pk: 'plumbing-sfit-7',
     o: 91308,
     n: 90104
   },
@@ -244603,7 +245779,7 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-8',
+    pk: 'plumbing-sfit-7',
     o: 181412,
     n: 93096
   },
@@ -244683,7 +245859,7 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-8',
+    pk: 'plumbing-sfit-7',
     o: 274508,
     n: 93088
   },
@@ -244763,7 +245939,7 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-8',
+    pk: 'plumbing-sfit-7',
     o: 367596,
     n: 93092
   },
@@ -244843,7 +246019,7 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-9',
+    pk: 'plumbing-sfit-8',
     o: 0,
     n: 91824
   },
@@ -244923,7 +246099,7 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-9',
+    pk: 'plumbing-sfit-8',
     o: 91824,
     n: 91820
   },
@@ -245003,7 +246179,7 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-9',
+    pk: 'plumbing-sfit-8',
     o: 183644,
     n: 91808
   },
@@ -245083,7 +246259,7 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-9',
+    pk: 'plumbing-sfit-8',
     o: 275452,
     n: 91156
   },
@@ -245163,7 +246339,7 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-9',
+    pk: 'plumbing-sfit-8',
     o: 366608,
     n: 91152
   },
@@ -245243,7 +246419,7 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-10',
+    pk: 'plumbing-sfit-9',
     o: 0,
     n: 91152
   },
@@ -245323,7 +246499,7 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-10',
+    pk: 'plumbing-sfit-9',
     o: 91152,
     n: 90104
   },
@@ -245403,7 +246579,7 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-10',
+    pk: 'plumbing-sfit-9',
     o: 181256,
     n: 90100
   },
@@ -245483,7 +246659,7 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-10',
+    pk: 'plumbing-sfit-9',
     o: 271356,
     n: 95604
   },
@@ -245563,7 +246739,7 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-10',
+    pk: 'plumbing-sfit-9',
     o: 366960,
     n: 95684
   },
@@ -245661,7 +246837,7 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-11',
+    pk: 'plumbing-sfit-10',
     o: 0,
     n: 135292
   },
@@ -245759,7 +246935,7 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-11',
+    pk: 'plumbing-sfit-10',
     o: 135292,
     n: 134560
   },
@@ -245824,7 +247000,7 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-11',
+    pk: 'plumbing-sfit-10',
     o: 269852,
     n: 15660
   },
@@ -245889,7 +247065,7 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-11',
+    pk: 'plumbing-sfit-10',
     o: 285512,
     n: 15668
   },
@@ -245954,7 +247130,7 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-11',
+    pk: 'plumbing-sfit-10',
     o: 301180,
     n: 16800
   },
@@ -246052,7 +247228,7 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-11',
+    pk: 'plumbing-sfit-10',
     o: 317980,
     n: 141228
   },
@@ -246117,7 +247293,7 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-11',
+    pk: 'plumbing-sfit-10',
     o: 459208,
     n: 16796
   },
@@ -246196,7 +247372,7 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 0,
     n: 99964
   },
@@ -246258,7 +247434,7 @@ const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 99964,
     n: 74696
   },
@@ -246320,7 +247496,7 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 174660,
     n: 74700
   },
@@ -246382,7 +247558,7 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 249360,
     n: 74700
   },
@@ -246444,7 +247620,7 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 324060,
     n: 74716
   },
@@ -246489,7 +247665,7 @@ const LIBMODELS = [
         n: 'Ø40, гладкий конец: в раструб трубы на 32.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 398776,
     n: 11528
   },
@@ -246534,7 +247710,7 @@ const LIBMODELS = [
         n: 'Ø50, гладкий конец: в раструб трубы на 37 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 410304,
     n: 11512
   },
@@ -246579,7 +247755,7 @@ const LIBMODELS = [
         n: 'Ø110, гладкий конец: в раструб трубы на 51.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 421816,
     n: 11516
   },
@@ -246624,7 +247800,7 @@ const LIBMODELS = [
         n: 'Ø90, гладкий конец: в раструб трубы на 47 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 433332,
     n: 11508
   },
@@ -246686,7 +247862,7 @@ const LIBMODELS = [
         n: 'Ø110, длинный раструб: труба входит на E = 110 мм (техруководство, стр. 33)'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 444840,
     n: 64772
   },
@@ -246752,7 +247928,7 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-13',
+    pk: 'plumbing-sfit-12',
     o: 0,
     n: 114108
   },
@@ -246818,7 +247994,7 @@ const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-13',
+    pk: 'plumbing-sfit-12',
     o: 114108,
     n: 116396
   },
@@ -246884,7 +248060,7 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-13',
+    pk: 'plumbing-sfit-12',
     o: 230504,
     n: 116668
   },
@@ -246941,7 +248117,7 @@ const LIBMODELS = [
         n: 'резьба ½″ (ниппель): подвод конденсата'
       }
     ],
-    pk: 'plumbing-sfit-13',
+    pk: 'plumbing-sfit-12',
     o: 347172,
     n: 24304
   },
@@ -246998,7 +248174,7 @@ const LIBMODELS = [
         n: 'резьба ½″ (ниппель): подвод конденсата'
       }
     ],
-    pk: 'plumbing-sfit-13',
+    pk: 'plumbing-sfit-12',
     o: 371476,
     n: 24296
   },
@@ -247055,7 +248231,7 @@ const LIBMODELS = [
         n: 'резьба ½″ (ниппель): подвод конденсата'
       }
     ],
-    pk: 'plumbing-sfit-13',
+    pk: 'plumbing-sfit-12',
     o: 395772,
     n: 24440
   },
@@ -247152,7 +248328,7 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-14',
+    pk: 'plumbing-sfit-13',
     o: 0,
     n: 141284
   },
@@ -247249,7 +248425,7 @@ const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-14',
+    pk: 'plumbing-sfit-13',
     o: 141284,
     n: 141284
   },
@@ -247328,7 +248504,7 @@ const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-14',
+    pk: 'plumbing-sfit-13',
     o: 282568,
     n: 50900
   },
@@ -261404,8 +262580,8 @@ const LIBMODELS = [
         n: 'угловой паз: центр круглой полости (радиус 4,25 мм), центр на 4,6 мм глубже лица; dir — к углу сечения (устье паза 9,2 мм по диагонали); в паз заходит лапка уголка 9010002'
       }
     ],
-    pk: 'plumbing-mftnk',
-    o: 479576,
+    pk: 'plumbing-pclip-2',
+    o: 51900,
     n: 3812
   },
   {
@@ -262490,8 +263666,8 @@ const LIBPACKS = {
     h: '1d57fa02c2285d71'
   },
   'electrical-din-5': {
-    n: 395720,
-    h: '8cab5eab72751907'
+    n: 451392,
+    h: '51360c67410d712f'
   },
   'electrical-lug': {
     n: 408324,
@@ -263230,62 +264406,66 @@ const LIBPACKS = {
     h: 'ad141c2a33e15e9a'
   },
   'plumbing-mftnk': {
-    n: 483388,
-    h: '392094e0d705b9d0'
+    n: 479576,
+    h: '118b4e7a4e540087'
+  },
+  'plumbing-pclip': {
+    n: 512304,
+    h: '51a0f74a208fef8c'
+  },
+  'plumbing-pclip-2': {
+    n: 514720,
+    h: '73657d28a913c4c4'
   },
   'plumbing-sfit': {
-    n: 488668,
-    h: '778286c58c16fb5e'
+    n: 495044,
+    h: 'c749edec1dbc6e90'
   },
   'plumbing-sfit-2': {
-    n: 511364,
-    h: '1bf0a360401c0807'
+    n: 509664,
+    h: '5408d5efad8b1afb'
   },
   'plumbing-sfit-3': {
-    n: 510364,
-    h: 'e4f9b7eae77e3bd6'
+    n: 513996,
+    h: 'd07fd0236feb12cf'
   },
   'plumbing-sfit-4': {
-    n: 513992,
-    h: '44cae2ca7538458a'
+    n: 494464,
+    h: 'c59e45762f84e49f'
   },
   'plumbing-sfit-5': {
-    n: 505004,
-    h: '11e40bc0ce6ceca3'
+    n: 516192,
+    h: 'fdbe5aa4fbebb2f8'
   },
   'plumbing-sfit-6': {
-    n: 514012,
-    h: '1cabf205d2aa5319'
+    n: 511212,
+    h: '46076047ea767716'
   },
   'plumbing-sfit-7': {
-    n: 456176,
-    h: '69972315098918f0'
-  },
-  'plumbing-sfit-8': {
     n: 460688,
     h: '6de2edf30b571763'
   },
-  'plumbing-sfit-9': {
+  'plumbing-sfit-8': {
     n: 457760,
     h: '271784f85b4e7f18'
   },
-  'plumbing-sfit-10': {
+  'plumbing-sfit-9': {
     n: 462644,
     h: '36019890d7e004f4'
   },
-  'plumbing-sfit-11': {
+  'plumbing-sfit-10': {
     n: 476004,
     h: '3d4d875992ce0458'
   },
-  'plumbing-sfit-12': {
+  'plumbing-sfit-11': {
     n: 509612,
     h: '5bd1c5f4b74a4ab4'
   },
-  'plumbing-sfit-13': {
+  'plumbing-sfit-12': {
     n: 420212,
     h: '2242180b3a764c37'
   },
-  'plumbing-sfit-14': {
+  'plumbing-sfit-13': {
     n: 433548,
     h: '7a188375d6d4eab8'
   },
@@ -265715,6 +266895,8 @@ function combNSpec(polesN, fi) {
  * - the sizes from the owner's drawing (docs: «База знаний Контур/10 Производители/Крепёж гофры»), the parametric
  *   model: a base B×C with an oval hole E×K and a dovetail (a tenon on one side, a groove on the other), an open U-shaped
  *   bracket (two springy legs round the seat ≈ 210°, catches narrowing the opening to ≈ 0.8 Ø, lips bent outwards up to the height A), ribs in the seat;
+ * - the picture: the library model electrical/gclip (built by tools/sc-clips.py from the drawing and the photo of the owner) where the file is loaded;
+ *   while it is not, and on a phone — the parametric body below (clipModel);
  * - modularity: holders of conduits lying side by side stand in a row, dovetail to dovetail, the pitch of the row
  *   is the width B (for conduits of different Ø — the sum of the half-widths): clipRowOffsets();
  * - where they stand along a route (clipStations): the step 400 on the ceiling / 600 on the floor, a holder near
@@ -265723,6 +266905,7 @@ function combNSpec(polesN, fi) {
  * - the specification rows (clipSpec).
  * Sizes in mm. The switch is S.elec.conduitClips (not false = on); in a chase in the wall (method «wall») there are no holders.
  */
+
 
 
 
@@ -265834,6 +267017,28 @@ function arcBand(mb, at, dc, a0, a1, r0, r1, th0, th1, n, col) {
     mb.tri3(col, pt(a0, r0, t), pt(a1, r1, t), pt(a0, r1, t));
   }
 }
+/** The library record of the holder for a conduit Ø (electrical/gclip), or null. */
+function clipRec(gof) {
+  const d = clipDia(gof);
+  return libModelsOf('electrical', 'gclip').find(m => m.meta.d === d) || null;
+}
+/** True when the model of the holder for the conduit Ø is loaded (a part of the 3D key of a wire). */
+function clipReady(gof) {
+  const r = clipRec(gof);
+  return !!r && libModelReady(r.id);
+}
+/** Puts the library model of the holder into the frame of clipModel (at, the unit vectors across Bv, along u, from the surface Dv); false — not loaded yet. */
+function clipPutModel(mb, at, gof, Bv, u, Dv) {
+  const r = clipRec(gof),
+    m = r && libModel(r.id);
+  if (!m) return false;
+  // the model is turned round the normal of the surface where the frame is left-handed, never mirrored
+  const det =
+    Dv[0] * (Bv[1] * 0 - Bv[2] * u[1]) + Dv[1] * (Bv[2] * u[0] - Bv[0] * 0) + Dv[2] * (Bv[0] * u[1] - Bv[1] * u[0]);
+  const s = det < 0 ? -1 : 1;
+  libModelPut(mb, m, ['body', 'screw'], (x, y, z) => at(y * s, x, z));
+  return true;
+}
 /**
  * The holder at point c (the point on the axis of the conduit) on a straight piece along the unit vector u (in plan).
  * up: +1 — the conduit hangs under the slab (the base is above it, on the slab), -1 — it lies on the slab (the base is below).
@@ -265858,6 +267063,7 @@ function clipModel(mb, c, u, gof, up, opt = {}) {
     O[1] + u[1] * a + Bv[1] * b + Dv[1] * d,
     O[2] + Bv[2] * b + Dv[2] * d
   ];
+  if (!opt.full && !meshState.lite && clipPutModel(mb, at, gof, Bv, u, Dv)) return K;
   const T = WALL_T,
     Tb = K.H - T,
     hb = K.B / 2,
@@ -272724,6 +273930,7 @@ function ringLug3D(mb, p, up, row, fork, horiz) {
 
 
 
+
 XT.wire = {
   net: e => (/UTP|RG/.test(e.cable) ? 'low' : 'el'),
   prims: e => {
@@ -272788,7 +273995,7 @@ XT.wire = {
       e.flex || 0,
       e.tap || 0,
       e.mat || 0,
-      [wireColor(e), S.elec.eng !== false ? wireRouteKey(e) : 0, e.method, e.cable],
+      [wireColor(e), S.elec.eng !== false ? wireRouteKey(e) : 0, e.method, e.cable, clipReady(gofraFor(e.cable))],
       e.group != null ? groupOf(e.group).col : 0,
       e.sys ? sysOf(e.sys).col : 0,
       zs
@@ -272943,6 +274150,7 @@ function wirePanelAfter() {
 
 
 
+
 const CEIL_CORN = { none: 'Без обработки', round: 'Скругление', chamfer: 'Фаска', notch: 'Обратная выборка' };
 const CEIL_CORN_IN = { none: 'Без обработки', round: 'Скругление', chamfer: 'Фаска' };
 /** Corner modes of a ceiling (old projects: rOut / rIn were radii of rounding). */
@@ -273029,14 +274237,56 @@ function ceilCorners(pts, cfg) {
   }
   return { pts: out, curved };
 }
+/** The gap a shadow profile leaves between the wall and the sheet: the fin of a library section (Fergipps), else the property of the ceiling. */
+const shadowGapOf = (e, t) => {
+  const p = fgProf(t);
+  return p && p.seat ? fgSeat(t, p) : +e.shadowGap || 10;
+};
+/** The shadow profile (kind shadowC) that runs along more than half of the edge a→b of a ceiling, or undefined. */
+function shadowTrimAt(a, b, trims, tol = 40) {
+  const L = dist(a, b);
+  if (L <= 50) return undefined;
+  const u = mul(sub(b, a), 1 / L);
+  return trims.find(t => {
+    const tp = t.closed ? [...t.pts, t.pts[0]] : t.pts;
+    for (let k = 0; k + 1 < tp.length; k++) {
+      const p = tp[k],
+        q = tp[k + 1];
+      const lq = dist(p, q);
+      if (lq < 50) continue;
+      const v = mul(sub(q, p), 1 / lq);
+      if (Math.abs(u.x * v.y - u.y * v.x) > 0.03) continue;
+      const dd = Math.abs((p.x - a.x) * u.y - (p.y - a.y) * u.x);
+      if (dd > tol) continue;
+      const t0 = dot(sub(p, a), u),
+        t1 = dot(sub(q, a), u);
+      if (Math.min(L, Math.max(t0, t1)) - Math.max(0, Math.min(t0, t1)) > L * 0.5) return true;
+    }
+    return false;
+  });
+}
+const shadowTrims = () => S.ents.filter(t => t.type === 'trim' && t.kind === 'shadowC' && t.pts && t.pts.length > 1);
+/**
+ * The library profile that holds the edge a→b of a sheet (the edge after the gap): { back } — how far from the edge the body of the profile
+ * goes over the sheet, mm; null — no such profile. The perimeter track is not needed there (the profile is fixed to the wall or by angles).
+ */
+function ceilEdgeProfile(a, b) {
+  const t = shadowTrimAt(
+    a,
+    b,
+    shadowTrims().filter(x => fgProf(x)),
+    46
+  );
+  const p = t && fgProf(t);
+  return p ? { back: p.slot ? p.bb[1] - p.seat : 0, slot: p.slot } : null;
+}
 /**
  * Edges along which a ceiling shadow profile runs move inward by the gap (the sheet stops short of the wall).
  * Returns the outline (same vertex count) or the input.
  */
 function ceilShadowGaps(e, pts) {
-  const trims = S.ents.filter(t => t.type === 'trim' && t.kind === 'shadowC' && t.pts && t.pts.length > 1);
+  const trims = shadowTrims();
   if (!trims.length || pts.length < 3) return pts;
-  const gap = +e.shadowGap || 10;
   const n = pts.length;
   let A = 0;
   for (let i = 0; i < n; i++) A += pts[i].x * pts[(i + 1) % n].y - pts[(i + 1) % n].x * pts[i].y;
@@ -273045,28 +274295,8 @@ function ceilShadowGaps(e, pts) {
     const a = pts[i],
       b = pts[(i + 1) % n];
     const L = dist(a, b);
-    let hit = false;
-    if (L > 50) {
-      const u = mul(sub(b, a), 1 / L);
-      for (const t of trims) {
-        const tp = t.closed ? [...t.pts, t.pts[0]] : t.pts;
-        for (let k = 0; k + 1 < tp.length && !hit; k++) {
-          const p = tp[k],
-            q = tp[k + 1];
-          const lq = dist(p, q);
-          if (lq < 50) continue;
-          const v = mul(sub(q, p), 1 / lq);
-          if (Math.abs(u.x * v.y - u.y * v.x) > 0.03) continue;
-          const dd = Math.abs((p.x - a.x) * u.y - (p.y - a.y) * u.x);
-          if (dd > 40) continue;
-          const t0 = dot(sub(p, a), u),
-            t1 = dot(sub(q, a), u);
-          if (Math.min(L, Math.max(t0, t1)) - Math.max(0, Math.min(t0, t1)) > L * 0.5) hit = true;
-        }
-        if (hit) break;
-      }
-    }
-    off.push(hit ? gap : 0);
+    const t = L > 50 ? shadowTrimAt(a, b, trims) : null;
+    off.push(t ? shadowGapOf(e, t) : 0);
   }
   if (!off.some(Boolean)) return pts;
   const lines = [];
@@ -273094,7 +274324,7 @@ function ceilShadowGaps(e, pts) {
 
 /* ---------- edge runs ---------- */
 const CE = { ver: -1, m: new Map() };
-const ceilTopOf = e => (+e.z || 0) + (e.kind === 'gkl' ? SH_T * (e.layers || 1) : 0);
+const ceilTopOf = e => (+e.z || 0) + (e.kind === 'gkl' ? ceilTh(e) : 0);
 /** Top of the space over a ceiling: the slab bottom (z + gap). */
 const ceilSlabZ = e => (+e.z || 0) + Math.max(0, +e.gap || 0);
 /** Top of a niche: the highest of the ceilings that touch it plus its depth. */
@@ -273211,7 +274441,10 @@ function ceilRuns(e) {
   for (const r of res) {
     r.len = dist(r.a, r.b);
     r.z0 = r.z1 = +e.z || 0;
-    if (r.kind === 'free' && e.kind !== 'slab') {
+    const held = r.kind === 'free' ? ceilEdgeProfile(r.a, r.b) : null;
+    if (held && held.slot) {
+      // a floating edge on a profile fixed to the slab: open above the sheet, the light goes there — no board
+    } else if (r.kind === 'free' && e.kind !== 'slab') {
       r.z1 = Math.max(r.z0, ceilSlabZ(e));
     } else if (r.kind === 'niche') {
       // the board of the niche: from this ceiling up to the top of the niche (the higher ceiling counts), not over the slab
@@ -273288,8 +274521,9 @@ function ceilBoardsMesh(e, mb, col, th) {
  * blocks/finishes/checks-finishes
  *
  * Checks of the finishes block (docs/validation.js runs them): tile layouts with narrow cuts, flush panels (chase, depth) in the wall
- * zones, mirrors, curtain niches in ceilings, recessed profiles (plinths, cornices). Orders of the rules: 10, 88, 89 (one list for all blocks, see docs/validation.js).
+ * zones, mirrors, curtain niches in ceilings, recessed profiles (plinths, cornices). profiles of Fergipps in a ceiling. Orders of the rules: 10, 88, 89, 90 (one list for all blocks, see docs/validation.js).
  */
+
 
 
 
@@ -273455,6 +274689,48 @@ checkRule('trim-recessed', {
         `Встраиваемый профиль «${D.name}»: размеры сечения не из паспорта производителя — уточнить артикул и размеры; зазор со стыком (пол / потолок) не задан.`,
         P
       );
+  }
+});
+
+/* a profile of Fergipps in a plasterboard ceiling: the flange is made for the thickness of the sheet, the plane is the ceiling's, the body needs room up to the slab (sweep 'misc') */
+checkRule('trim-fergipps', {
+  order: 90,
+  sweep: 'misc',
+  types: ['trim'],
+  each(e, { add: add_, listPt }) {
+    const p = e.zone === 'ceil' ? fgProf(e) : null;
+    if (!p || !p.sheet) return;
+    const pts = e.pts || [];
+    if (pts.length < 2) return;
+    // points beside the first piece to both hands: the ceiling the profile stands in
+    const a = pts[0],
+      b = pts[1],
+      L = Math.hypot(b.x - a.x, b.y - a.y) || 1,
+      m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    const side = [160, -160].map(d => ({ x: m.x - ((b.y - a.y) / L) * d, y: m.y + ((b.x - a.x) / L) * d }));
+    const c = query('ceil', o => o.kind === 'gkl' && o.pts && o.pts.length > 2).find(o => {
+      const q = ceilOutline(o);
+      return side.some(s => inPoly(s, q)) && Math.abs((+o.z || 0) - (+e.z || 0)) < 100;
+    });
+    if (!c) return;
+    const t = ceilTh(c) / (c.layers || 1);
+    if (Math.abs(t - p.sheet) > 0.1)
+      add_(
+        e,
+        'warn',
+        `${p.name}: профиль под ГКЛ ${fmtNum(p.sheet, 1)} мм, а лист потолка ${fmtNum(t, 1)} мм — выберите вариант профиля или «Толщина листа» потолка.`,
+        listPt(e)
+      );
+    if (Math.abs((+c.z || 0) - (+e.z || 0)) > 0.5)
+      add_(
+        e,
+        'warn',
+        `${p.name}: отметка профиля ${fmt(+e.z || 0)} мм, а низ потолка ${fmt(+c.z || 0)} мм — профиль не в плоскости листа.`,
+        listPt(e)
+      );
+    const need = Math.ceil(-p.bb[2]);
+    if (+c.gap > 0 && +c.gap < need)
+      add_(e, 'warn', `${p.name}: до плиты ${fmt(+c.gap)} мм, профилю нужно не меньше ${fmt(need)} мм.`, listPt(e));
   }
 });
 
@@ -273685,6 +274961,386 @@ function evrOrnamentAdd(mb, p, path, sg, depth, col) {
     }
   });
   return total;
+}
+
+// ===== blocks/finishes/fergipps-db.js =====
+/**
+ * blocks/finishes/fergipps-db
+ *
+ * Сечения профилей Fergipps / Interior Center (30): генерируется tools/fergipps-profiles.js по чертежам карточек каталога
+ * (https://interior-center.kz/tenevoy_profil, 2026-12-24) — руками не править. Контур pts — плоский список x0, y0, x1, y1…, мм; X — от стены
+ * (или от оси профиля в поле потолка), Y — у потолочных от низа листа вниз, у напольных от чистого пола вверх. Поля — в шапке инструмента.
+ */
+/** @type {Array<object>} */
+const FERGIPPS_ROWS = JSON.parse(
+  '[{"id":"pp6","n":1,"name":"Теневой профиль ПП6, зазор 6 мм","group":"Fergipps · Теневой потолка","use":"shadowC","src":"1.1","bar":2500,"cols":[["под покраску","#e9e9e6"],["чёрный","#23262a"]],"pts":[0,-33.5,1.2,-33.5,1.2,-19.7,7.2,-19.7,7.2,-13.7,27.2,-13.7,27.2,-12.5,7.2,-12.5,7.2,1.5,6,1.5,6,-18.5,0,-18.5],"bb":[0,27.2,-33.5,1.5],"cav":0,"putty":[[7.2,1.5,7.2,0,47.2,0]],"sz":[["зазор",6]],"gap":6,"sheet":12.5,"seat":7.2,"tbd":"есть только 3D-вид; кроме зазора 6 мм размеры условные (по форме ТП 12)"},{"id":"tp20-12","n":2,"name":"Теневой профиль под подсветку, зазор 20 мм, под ГКЛ 12,5","group":"Fergipps · Теневой потолка","use":"shadowC","src":"2.3","bar":2000,"cols":[["под покраску","#e9e9e6"],["чёрный","#23262a"]],"pts":[0,-39.67,1.22,-39.67,1.22,-27.52,30.42,-27.52,30.42,-13.67,47.14,-13.67,47.14,-12.5,28.26,-12.5,28.26,-3.9,26.88,-3.9,26.88,-12.5,21.18,-12.5,21.18,1.5,20,1.5,20,-13.67,29.24,-13.67,29.24,-26.35,0,-26.35],"bb":[0,47.14,-39.67,1.5],"cav":0,"led":[[29.24,-24.59,28.65,-24.59,28.65,-14.84,29.24,-14.84]],"dif":[[20.39,-26.35,23.54,-26.35,23.54,-25.76,20.98,-25.76,20.98,-14.26,23.54,-14.26,23.54,-13.67,20.39,-13.67]],"putty":[[21.18,1.5,21.18,-12.5,26.88,-12.5,26.88,-3.88,28.26,-3.88,28.26,-12.5,28.4,-12.5,28.4,0,68.4,0]],"sz":[["вынос",47.14],["высота",41.17],["зазор",20]],"gap":20,"sheet":12.5,"seat":28.4},{"id":"tp20-95","n":2,"name":"Теневой профиль под подсветку, зазор 20 мм, под ГКЛ 9,5","group":"Fergipps · Теневой потолка","use":"shadowC","src":"2.5","bar":2000,"cols":[["под покраску","#e9e9e6"],["чёрный","#23262a"]],"pts":[0,-36.3,1.12,-36.3,1.12,-23.87,30.13,-23.87,30.13,-10.4,44.2,-10.4,44.2,-9.5,20.9,-9.5,20.9,2.1,20,2.1,20,-10.4,29.12,-10.4,29.12,-22.7,0,-22.7],"bb":[0,44.2,-36.3,2.1],"cav":0,"led":[[28.55,-20.78,29.12,-20.78,29.12,-11.76,28.55,-11.76]],"dif":[[20,-22.7,27.88,-22.7,27.88,-22.02,21.13,-22.02,21.13,-11.08,27.88,-11.08,27.88,-10.4,20,-10.4]],"putty":[[20.9,2.1,20.9,0,60.9,0]],"sz":[["вынос",44.2],["высота",38.4],["зазор",20],["от полки до низа",24.8]],"gap":20,"sheet":9.5,"seat":20.9},{"id":"tp12-12","n":3,"name":"Теневой профиль ТП 12, зазор 12 мм, под ГКЛ 12,5","group":"Fergipps · Теневой потолка","use":"shadowC","src":"3.5","bar":2000,"cols":[["чёрный","#23262a"],["белый","#f4f4f2"]],"pts":[0,-33.5,1.26,-33.5,1.26,-19.72,4.49,-19.72,4.49,-20.87,5.64,-20.87,5.64,-19.72,6.49,-19.72,6.49,-20.87,7.64,-20.87,7.64,-19.72,8.49,-19.72,8.49,-20.87,9.63,-20.87,9.63,-19.72,10.4,-19.72,10.4,-20.87,11.54,-20.87,11.54,-19.72,13.55,-19.72,13.55,-13.83,33.5,-13.83,33.5,-12.5,13.55,-12.5,13.55,1.5,12.3,1.5,12.3,-18.5,0,-18.5],"bb":[0,33.5,-33.5,1.5],"cav":0,"led":[[10.3,-18.5,2.3,-18.5,2.3,-17.93,10.3,-17.93]],"putty":[[13.5,1.5,13.5,0,53.5,0]],"sz":[["вынос",33.5],["высота",35],["от полки до низа",20],["зазор",12.3]],"barTbd":true,"gap":12.3,"sheet":12.5,"seat":13.5},{"id":"tp12-95","n":3,"name":"Теневой профиль ТП 12, зазор 12 мм, под ГКЛ 9,5","group":"Fergipps · Теневой потолка","use":"shadowC","src":"3.6","bar":2000,"cols":[["чёрный","#23262a"],["белый","#f4f4f2"]],"pts":[0,-30.3,1.14,-30.3,1.14,-16.47,13.37,-16.47,13.37,-10.55,33.5,-10.55,33.5,-9.5,13.37,-9.5,13.37,2,12.3,2,12.3,-15.4,0,-15.4],"bb":[0,33.5,-30.3,2],"cav":0,"led":[[3.34,-15.4,9.76,-15.4,9.76,-14.88,3.34,-14.88]],"putty":[[13.4,2,13.4,0,53.4,0]],"sz":[["вынос",33.5],["высота",32.3],["от полки до низа",17.4],["зазор",12.3]],"barTbd":true,"gap":12.3,"sheet":9.5,"seat":13.4},{"id":"bp80","n":4,"name":"Теневой профиль БП80, зазор 20–40 мм","group":"Fergipps · Теневой потолка","use":"shadowC","src":"4.3","bar":2000,"cols":[["алюминий (цвет уточнить)","#c3c8ce"]],"pts":[0,-67.48,34.27,-67.48,34.27,-66.14,32.94,-66.14,32.94,-61.18,43.3,-61.18,43.3,-65.95,41.68,-65.95,41.68,-67.48,44.63,-67.48,44.63,-12.5,28.95,-12.5,28.95,-3.68,27.43,-3.68,27.43,-12.5,21.73,-12.5,21.73,1.5,20.49,1.5,20.49,-13.84,29.52,-13.84,29.52,-26.15,20.49,-26.15,20.49,-66.14,22.01,-66.14,22.01,-27.58,31.04,-27.58,31.04,-13.84,43.3,-13.84,43.3,-59.84,31.42,-59.84,31.42,-66.14,22.01,-66.14,20.49,-66.14,0,-66.14],"bb":[0,44.63,-67.48,1.5],"cav":1,"led":[[29.52,-24.34,28.95,-24.34,28.95,-15.94,29.52,-15.94]],"dif":[[20.49,-26.15,23.82,-26.15,23.82,-25.67,21.06,-25.67,21.06,-14.31,23.82,-14.31,23.82,-13.84,20.49,-13.84]],"putty":[[21.73,1.5,21.73,-12.5,27.43,-12.5,27.43,-3.68,28.95,-3.68,28.95,-12.5,29.1,-12.5,29.1,0,69.1,0]],"sz":[["вынос",44.63],["высота",68.98],["корпус",22.84],["полка к стене",20.49],["ребро",14]],"barTbd":true,"gap":20.49,"gapMax":40,"sheet":12.5,"seat":29.1,"acc":["Уголок крепёжный"]},{"id":"delta","n":6,"name":"Теневой профиль Delta для натяжного потолка","group":"Fergipps · Теневой потолка","use":"shadowC","src":"6.1","bar":2000,"cols":[["чёрный","#23262a"]],"pts":[0,-48.34,1.46,-48.34,1.46,-28.44,5.04,-23.56,8.13,-25.51,10.97,-25.92,14.63,-24.86,17.39,-22.1,18.28,-18.69,17.88,-15.84,15.11,-4.47,16.9,-3.41,17.88,-1.95,17.88,-0.41,16.58,-1.06,15.11,-1.46,14.3,-0.16,14.63,1.14,16.25,1.79,15.28,2.93,13.98,2.44,12.43,7.96,12.43,11.54,13.57,12.84,12.68,14.22,11.38,13.65,10.97,12.35,10.97,7.72,16.58,-16.09,16.9,-18.69,16.25,-21.29,14.14,-23.56,10.97,-24.54,8.61,-24.13,5.53,-22.1,5.53,-12.84,6.66,-12.02,5.69,-11.05,4.23,-11.86,4.23,-22.59,0,-28.03],"bb":[0,18.28,-48.34,14.22],"cav":0,"sz":[],"gap":15,"seat":17.9,"film":true,"demper":true,"tbd":"на карточке размеров нет; форма по фото, масштаб условный (по толщине стенки 1,3 мм)"},{"id":"contour","n":7,"name":"Теневой профиль Contour Pro для натяжного потолка","group":"Fergipps · Теневой потолка","use":"shadowC","src":"7.1","bar":2000,"cols":[["чёрный","#23262a"],["белый","#f4f4f2"]],"pts":[0,-53.76,0,-36.71,16.82,-35.02,18.05,-34.11,18.05,-20.8,16.98,-20.49,16.98,-7.95,18.35,-8.41,18.28,-19.42,24.47,-18.35,26.76,-17.13,27.45,-14.91,26.92,-11.62,23.09,5.51,23.09,11.62,24.32,11.16,24.32,5.81,25.08,2.29,26.76,2.91,27.99,1.99,26.61,1.22,25.69,0.15,26.31,-1.07,27.53,-1.07,26.92,-2.29,26,-2.29,28.14,-11.62,28.75,-14.91,27.84,-18.05,25.08,-19.58,19.35,-20.8,19.35,-34.72,17.44,-36.25,1.22,-37.93,1.22,-53.76],"bb":[0,28.75,-53.76,11.62],"cav":0,"led":[[19.58,-32.12,19.35,-32.12,19.35,-24.47,19.58,-24.47]],"sz":[],"gap":24,"seat":28,"film":true,"demper":true,"tbd":"на карточке размеров нет; форма по фото, масштаб условный (по толщине стенки 1,3 мм)"},{"id":"tv50","n":5,"name":"Профиль ТВ50 для парящего края / портала с подсветкой","group":"Fergipps · Теневой потолка","use":"edge","src":"5.8","bar":2000,"cols":[["чёрный","#23262a"],["белый","#f4f4f2"]],"pts":[0,-25.5,1.51,-25.5,1.51,-19.97,13.89,-19.97,13.89,-25.5,50.89,-25.5,50.89,-52.5,72.4,-52.5,72.4,-51.05,52.4,-51.05,52.4,-12.5,8.61,-12.5,8.61,-2.9,7.17,-2.9,7.17,-12.5,1.51,-12.5,1.51,1.4,0,1.4,0,-18.59,1.51,-18.59,1.51,-13.47,50.89,-13.47,50.89,-24.53,15.4,-24.53,15.4,-18.59,1.51,-18.59,0,-18.59],"bb":[0,72.4,-52.5,1.4],"cav":1,"led":[[10.12,-20.94,5.29,-20.94,5.29,-19.97,10.12,-19.97]],"dif":[[1.51,-25.8,13.89,-25.8,13.89,-22.32,13.29,-22.32,13.29,-25.22,2.11,-25.22,2.11,-22.32,1.51,-22.32]],"putty":[[1.5,1.4,1.5,-12.5,7.17,-12.5,7.17,-2.9,8.61,-2.9,8.61,-12.5,8.8,-12.5,8.8,0,48.8,0]],"sz":[["вынос",72.4],["высота",53.9],["полка",52.4],["полка крепления",21.5]],"sheet":12.5,"seat":8.8,"slot":true},{"id":"ok40","n":8,"name":"Скрытый карниз ОК40, щель 6 мм","group":"Fergipps · Шторы","use":"curtain","src":"8.5","bar":2000,"cols":[["чёрный","#23262a"],["белый","#f4f4f2"]],"pts":[-21.3,-12.5,21.3,-12.5,21.3,-7.42,19.92,-7.42,19.92,-11.2,11.81,-11.2,11.81,-4.53,7.68,0,3,0,3,-1.3,7.13,-1.3,10.5,-5.08,10.5,-11.2,-10.58,-11.2,-10.58,-5.08,-7.23,-1.3,-3,-1.3,-3,0,-7.78,0,-11.88,-4.53,-11.88,-11.2,-19.93,-11.2,-19.93,-7.42,-21.3,-7.42],"bb":[-21.3,21.3,-12.5,0],"cav":0,"putty":[[21.3,-7.42,21.3,0,7.68,0,11.81,-4.53,11.81,-11.2,19.92,-11.2,19.92,-7.42],[-21.3,-7.42,-21.3,0,-7.78,0,-11.88,-4.53,-11.88,-11.2,-19.93,-11.2,-19.93,-7.42]],"sz":[["ширина",42.6],["высота",12.5],["щель",6],["толщина",1.3]],"sheet":12.5,"seat":21.4,"mid":true,"rows":[0]},{"id":"sk60","n":9,"name":"Скрытый карниз СК60 двухрядный с подсветкой","group":"Fergipps · Шторы","use":"curtain","src":"9.4","bar":2000,"cols":[["алюминий (цвет уточнить)","#c3c8ce"]],"pts":[-59.04,-13.74,-41.96,-13.74,-41.96,-66.14,-40.66,-66.14,-40.66,-55.63,-21.26,-55.63,-21.26,-66.14,-40.66,-66.14,-41.96,-66.14,-41.96,-67.48,41.96,-67.48,41.96,-13.74,59.05,-13.74,59.05,-12.5,41.96,-12.5,41.96,1.5,40.66,1.5,40.66,-54.48,16.12,-54.48,16.12,-55.63,20.12,-55.63,20.12,-66.14,21.26,-66.14,21.26,-55.63,40.66,-55.63,40.66,-66.14,21.26,-66.14,20.12,-66.14,6.1,-66.14,6.1,-55.63,10.01,-55.63,10.01,-54.48,-10.01,-54.48,-10.01,-55.63,-6.1,-55.63,-6.1,-66.14,-4.86,-66.14,-4.86,-55.63,4.86,-55.63,4.86,-66.14,-4.86,-66.14,-6.1,-66.14,-20.12,-66.14,-20.12,-55.63,-16.12,-55.63,-16.12,-54.48,-27.46,-54.48,-27.46,-48.56,-28.51,-48.56,-28.51,-54.48,-40.66,-54.48,-40.66,1.5,-41.96,1.5,-41.96,-12.5,-59.04,-12.5],"bb":[-59.04,59.05,-67.48,1.5],"cav":3,"led":[[-37.48,-54.48,-30.8,-54.48,-30.8,-53.91,-37.48,-53.91]],"dif":[[-40.66,-51.24,-40.15,-51.24,-40.15,-49.33,-29.03,-49.33,-29.03,-51.24,-28.51,-51.24,-28.51,-48.76,-40.66,-48.76]],"putty":[[41.96,1.5,41.96,0,81.96,0],[-41.96,1.5,-41.96,0,-81.96,0]],"sz":[["ширина корпуса",83.92],["высота",68.98],["ширина по полкам",118.09],["просвет",81.32],["глубина ниши",55.98],["полка",17.08],["ребро",14]],"barTbd":true,"sheet":12.5,"seat":41.96,"mid":true,"rows":[-13,13],"acc":["Уголок крепёжный"],"note":"на монтажном чертеже 9.5 просвет 81,52 мм, на чертеже сечения 9.4 — 81,32 мм; принято 81,32"},{"id":"m02-wall","n":11,"name":"Модульный карниз М02 + Б01, примыкание к стене (уголок 30×30×1,5)","group":"Fergipps · Шторы","use":"curtain","src":"11.2","bar":2000,"cols":[["алюминий (цвет уточнить)","#c3c8ce"]],"pts":[0,-97.48,1.5,-97.48,1.5,-70.28,20.48,-70.28,20.48,-69.14,132.31,-69.14,132.31,-70.28,152.8,-70.28,152.8,-12.5,137.12,-12.5,137.12,-3.68,135.6,-3.68,135.6,-12.5,129.9,-12.5,129.9,1.5,128.66,1.5,128.66,-13.84,137.69,-13.84,137.69,-26.15,128.66,-26.15,128.66,-66.14,130.18,-66.14,130.18,-27.58,139.21,-27.58,139.21,-13.84,151.47,-13.84,151.47,-59.84,139.59,-59.84,139.59,-66.14,141.11,-66.14,141.11,-61.18,151.47,-61.18,151.47,-65.98,149.85,-65.98,149.85,-67.48,142.44,-67.48,142.44,-66.14,141.11,-66.14,139.59,-66.14,130.18,-66.14,128.66,-66.14,128.66,-67.48,98.72,-67.48,98.72,-57.28,94.67,-57.28,94.67,-59.01,96.85,-59.01,96.85,-67.48,85.4,-67.48,85.4,-59.01,87.97,-59.01,87.97,-57.28,64.8,-57.28,64.8,-59.01,67.37,-59.01,67.37,-67.48,68.92,-67.48,68.92,-59.01,83.84,-59.01,83.84,-67.48,68.92,-67.48,67.37,-67.48,55.92,-67.48,55.92,-59.01,58.1,-59.01,58.1,-57.28,54.05,-57.28,54.05,-67.48,30,-67.48,30,-65.98,0,-65.98],"bb":[0,152.8,-97.48,1.5],"cav":3,"led":[[137.69,-24.34,137.12,-24.34,137.12,-15.94,137.69,-15.94]],"dif":[[128.66,-26.15,131.99,-26.15,131.99,-25.67,129.23,-25.67,129.23,-14.31,131.99,-14.31,131.99,-13.84,128.66,-13.84]],"putty":[[129.9,1.5,129.9,-12.5,135.6,-12.5,135.6,-3.68,137.12,-3.68,137.12,-12.5,137.3,-12.5,137.3,0,177.3,0]],"sz":[["ширина М02",152.8],["высота М02",13],["корпус рельсов",44.7],["глубина рельса",10.2]],"barTbd":true,"gap":128.66,"sheet":12.5,"seat":137.3,"rows":[61.4,91.4],"acc":["Уголок крепёжный"]},{"id":"m02-mid","n":11,"name":"Модульный карниз М02 + 2×Б01, в поле потолка","group":"Fergipps · Шторы","use":"curtain","src":"11.4","bar":2000,"cols":[["алюминий (цвет уточнить)","#c3c8ce"]],"pts":[-76.4,-70.28,-55.92,-70.28,-55.92,-69.14,55.91,-69.14,55.91,-70.28,76.4,-70.28,76.4,-12.5,60.72,-12.5,60.72,-3.68,59.2,-3.68,59.2,-12.5,53.5,-12.5,53.5,1.5,52.26,1.5,52.26,-13.84,61.29,-13.84,61.29,-26.15,52.26,-26.15,52.26,-66.14,53.78,-66.14,53.78,-27.58,62.81,-27.58,62.81,-13.84,75.07,-13.84,75.07,-59.84,63.19,-59.84,63.19,-66.14,64.71,-66.14,64.71,-61.18,75.07,-61.18,75.07,-65.95,73.45,-65.95,73.45,-67.48,66.04,-67.48,66.04,-66.14,64.71,-66.14,63.19,-66.14,53.78,-66.14,52.26,-66.14,52.26,-67.48,22.32,-67.48,22.32,-57.28,18.27,-57.28,18.27,-59.01,20.45,-59.01,20.45,-67.48,9,-67.48,9,-59.01,11.57,-59.01,11.57,-57.28,-11.6,-57.28,-11.6,-59.01,-9.03,-59.01,-9.03,-67.48,-7.48,-67.48,-7.48,-59.01,7.44,-59.01,7.44,-67.48,-7.48,-67.48,-9.03,-67.48,-20.48,-67.48,-20.48,-59.01,-18.3,-59.01,-18.3,-57.28,-22.35,-57.28,-22.35,-67.48,-52.26,-67.48,-52.26,-26.15,-61.29,-26.15,-61.29,-13.84,-52.26,-13.84,-52.26,1.5,-53.5,1.5,-53.5,-12.5,-59.2,-12.5,-59.2,-3.68,-60.72,-3.68,-60.72,-12.5,-76.4,-12.5,-76.4,-59.84,-75.07,-59.84,-75.07,-13.84,-62.81,-13.84,-62.81,-27.58,-53.78,-27.58,-53.78,-66.14,-63.19,-66.14,-63.19,-59.84,-75.07,-59.84,-76.4,-59.84,-76.4,-65.95,-75.07,-65.95,-75.07,-61.18,-64.71,-61.18,-64.71,-66.14,-66.04,-66.14,-66.04,-67.48,-73.45,-67.48,-73.45,-65.95,-75.07,-65.95,-76.4,-65.95],"bb":[-76.4,76.4,-70.28,1.5],"cav":5,"led":[[61.29,-24.34,60.72,-24.34,60.72,-15.94,61.29,-15.94],[-61.29,-24.34,-60.72,-24.34,-60.72,-15.94,-61.29,-15.94]],"dif":[[52.26,-26.15,55.59,-26.15,55.59,-25.67,52.83,-25.67,52.83,-14.31,55.59,-14.31,55.59,-13.84,52.26,-13.84],[-52.26,-26.15,-55.59,-26.15,-55.59,-25.67,-52.83,-25.67,-52.83,-14.31,-55.59,-14.31,-55.59,-13.84,-52.26,-13.84]],"putty":[[53.5,1.5,53.5,-12.5,59.2,-12.5,59.2,-3.68,60.72,-3.68,60.72,-12.5,60.9,-12.5,60.9,0,100.9,0],[-53.5,1.5,-53.5,-12.5,-59.2,-12.5,-59.2,-3.68,-60.72,-3.68,-60.72,-12.5,-60.9,-12.5,-60.9,0,-100.9,0]],"sz":[["ширина М02",152.8],["высота М02",13],["корпус рельсов",44.7],["глубина рельса",10.2]],"barTbd":true,"sheet":12.5,"seat":60.9,"mid":true,"rows":[-15,15],"acc":["Уголок крепёжный"]},{"id":"vp23","n":10,"name":"Линейная вытяжка ВП23, щель 23,7 мм","group":"Fergipps · Вентиляция","use":"vent","src":"10.1","bar":2000,"cols":[["чёрный","#23262a"]],"pts":[-25.85,-102.5,25.85,-102.5,25.85,-12.5,20.43,-12.5,20.43,-3.99,19.03,-3.99,19.03,-12.5,13.04,-12.5,13.04,1.5,11.85,1.5,11.85,-60.77,8.67,-60.77,8.67,-61.83,11.85,-61.83,11.85,-64.66,8.67,-64.66,8.67,-65.72,13.04,-65.72,13.04,-13.91,19.55,-13.91,19.55,-24.35,20.78,-24.35,20.78,-13.91,24.28,-13.91,24.28,-24.35,20.78,-24.35,19.55,-24.35,19.55,-25.76,24.28,-25.76,24.28,-100.73,-24.27,-100.73,-24.27,-25.76,-19.55,-25.76,-19.55,-13.91,-13.04,-13.91,-13.04,-65.72,-8.67,-65.72,-8.67,-64.66,-11.85,-64.66,-11.85,-61.83,-8.67,-61.83,-8.67,-60.77,-11.85,-60.77,-11.85,1.5,-13.04,1.5,-13.04,-12.5,-19.02,-12.5,-19.02,-3.99,-20.42,-3.99,-20.42,-12.5,-25.85,-12.5,-25.85,-24.35,-24.27,-24.35,-24.27,-13.91,-20.77,-13.91,-20.77,-24.35,-24.27,-24.35,-25.85,-24.35],"bb":[-25.85,25.85,-102.5,1.5],"cav":2,"metal":[[-13.04,-42.03,-13.04,-40.26,-24.27,-25.76,-24.27,-27.53],[13.04,-42.03,13.04,-40.26,24.28,-25.76,24.28,-27.53]],"putty":[[13.05,1.5,13.05,-12.5,19.05,-12.5,19.05,-3.92,20.45,-3.92,20.45,-12.5,20.6,-12.5,20.6,0,60.6,0],[-13.05,1.5,-13.05,-12.5,-19.05,-12.5,-19.05,-3.92,-20.45,-3.92,-20.45,-12.5,-20.6,-12.5,-20.6,0,-60.6,0]],"plate":[-10.44,-63.6,10.33,-63.6,10.33,-62.54,-10.44,-62.54],"sz":[["ширина",51.7],["высота",104],["щель",23.7]],"barTbd":true,"sheet":12.5,"seat":20.6,"mid":true},{"id":"st50","n":12,"name":"Световой туннель СТ50, проём 48,6 мм","group":"Fergipps · Свет","use":"light","src":"12.4","bar":2000,"cols":[["алюминий (цвет уточнить)","#c3c8ce"]],"pts":[-56.64,-13.94,-48.75,-13.94,-48.75,-46.3,-45.69,-46.3,-45.69,-44.77,-47.32,-44.77,-47.32,-40.36,-37.19,-40.36,-37.19,-44.77,-38.63,-44.77,-38.63,-46.3,38.63,-46.3,38.63,-44.77,37.19,-44.77,37.19,-40.36,47.32,-40.36,47.32,-44.77,45.69,-44.77,45.69,-46.3,48.75,-46.3,48.75,-13.94,56.64,-13.94,56.64,-12.5,33.28,-12.5,33.28,-3.8,31.56,-3.8,31.56,-12.5,25.83,-12.5,25.83,1.5,24.3,1.5,24.3,-17.77,25.83,-17.77,25.83,-13.94,47.32,-13.94,47.32,-38.83,35.67,-38.83,35.67,-44.77,0.67,-44.77,0.67,-42.47,-0.67,-42.47,-0.67,-44.77,-35.67,-44.77,-35.67,-38.83,-47.32,-38.83,-47.32,-13.94,-25.83,-13.94,-25.83,-17.77,-24.3,-17.77,-24.3,1.5,-25.83,1.5,-25.83,-12.5,-31.56,-12.5,-31.56,-3.8,-33.28,-3.8,-33.28,-12.5,-56.64,-12.5],"bb":[-56.64,56.64,-46.3,1.5],"cav":0,"metal":[[-25.83,-15.85,-40.46,-20.45,-37.86,-25.81,-34.61,-30.21,-30.66,-33.66,-24.11,-36.65,-14.39,-39.41,-4.56,-40.75,0,-40.9,4.56,-40.75,14.39,-39.41,24.11,-36.65,30.66,-33.66,34.61,-30.21,37.86,-25.81,40.46,-20.45,25.83,-15.85,25.83,-14.32,30.99,-16.04,42.26,-19.59,41.3,-22.55,39.77,-25.81,36.53,-30.67,33.66,-33.47,29.65,-36.25,24.11,-38.35,14.39,-40.84,4.56,-42.34,0,-42.47,-4.56,-42.34,-14.39,-40.84,-24.11,-38.35,-29.65,-36.25,-33.66,-33.47,-36.52,-30.67,-39.77,-25.81,-41.3,-22.55,-42.26,-19.59,-30.99,-16.04,-25.83,-14.32]],"led":[[-37.29,-20.06,-28.69,-17.38,-28.88,-16.81,-37.48,-19.49],[37.29,-20.06,28.69,-17.38,28.88,-16.81,37.48,-19.49]],"putty":[[25.83,1.5,25.83,-12.5,31.5,-12.5,31.5,-3.8,33.21,-3.8,33.21,-12.5,33.4,-12.5,33.4,0,73.4,0],[-25.83,1.5,-25.83,-12.5,-31.5,-12.5,-31.5,-3.8,-33.21,-3.8,-33.21,-12.5,-33.4,-12.5,-33.4,0,-73.4,0]],"sz":[["ширина корпуса",97.5],["высота",47.8],["проём",48.6],["ширина по полкам",113.28],["глубина",42.4]],"barTbd":true,"sheet":12.5,"seat":33.4,"mid":true,"acc":["Уголок крепёжный"],"note":"на монтажном чертеже 12.2 ширина по полкам 120 мм, на чертеже сечения 12.4 — 113,28 мм; принято 113,28. Место ленты на чертеже не показано — принято на наклонных полках"},{"id":"sl35","n":13,"name":"Световая линия СЛ-ТР 35","group":"Fergipps · Свет","use":"light","src":"13.3","bar":2000,"cols":[["алюминий (цвет уточнить)","#c3c8ce"]],"pts":[-41.55,-13.84,-19.45,-13.84,-19.45,-28.79,-18.25,-28.79,-18.25,-17.94,18.26,-17.94,18.26,-28.79,-18.25,-28.79,-19.45,-28.79,-19.45,-29.93,19.45,-29.93,19.45,-13.84,41.56,-13.84,41.56,-12.5,19.45,-12.5,19.45,2.36,17.27,2.36,17.27,-0.02,18.26,-0.02,18.26,-16.7,-18.25,-16.7,-18.25,-0.02,-17.27,-0.02,-17.27,2.36,-19.45,2.36,-19.45,-12.5,-41.55,-12.5],"bb":[-41.55,41.56,-29.93,2.36],"cav":1,"led":[[-5.12,-16.7,5.12,-16.7,5.12,-16.13,-5.12,-16.13]],"dif":[[-17.27,-1.16,-16.51,-1.16,-16.51,0.74,16.51,0.74,16.51,-1.16,17.27,-1.16,17.27,1.6,-17.27,1.6]],"putty":[[19.5,2.36,19.5,0,59.5,0],[-19.5,2.36,-19.5,0,-59.5,0]],"sz":[["ширина по полкам",83.11],["высота",32.29],["просвет",36.51],["глубина",19.06],["ребро",14.86]],"barTbd":true,"sheet":12.5,"seat":19.5,"mid":true,"acc":["Уголок крепёжный"],"note":"на монтажном чертеже 13.4 ширина по полкам 80 мм, на чертеже сечения 13.3 — 83,11 мм; принято 83,11"},{"id":"hp70","n":14,"name":"Плинтус скрытого монтажа со вставкой 70 мм","group":"Fergipps · Плинтусы","use":"hplinth","src":"14.5","bar":2000,"cols":[["серый","#8d9298"],["чёрный","#23262a"]],"pts":[-14,0,-12.5,0,-12.5,80,-1.5,80,-1.5,77,0,77,0,84,-1.5,84,-1.5,81.5,-12.5,81.5,-12.5,97,-14,97],"bb":[-14,0,0,97],"cav":0,"ins":{"n":"Вставка плинтуса 70 мм, МДФ или дюрополимер","pts":[-11,0,0,0,0,70,-11,70]},"sz":[["вставка",70]],"barTbd":true,"inset":true,"cutTop":84,"tbd":"размеров профиля на карточке нет; форма по фото, высота по вставке"},{"id":"hp80","n":14,"name":"Плинтус скрытого монтажа со вставкой 80 мм","group":"Fergipps · Плинтусы","use":"hplinth","src":"14.5","bar":2000,"cols":[["серый","#8d9298"],["чёрный","#23262a"]],"pts":[-14,0,-12.5,0,-12.5,90,-1.5,90,-1.5,87,0,87,0,94,-1.5,94,-1.5,91.5,-12.5,91.5,-12.5,107,-14,107],"bb":[-14,0,0,107],"cav":0,"ins":{"n":"Вставка плинтуса 80 мм, МДФ или дюрополимер","pts":[-11,0,0,0,0,80,-11,80]},"sz":[["вставка",80]],"barTbd":true,"inset":true,"cutTop":94,"tbd":"размеров профиля на карточке нет; форма по фото, высота по вставке"},{"id":"micro","n":15,"name":"Микроплинтус 16×5 мм","group":"Fergipps · Микроплинтусы","use":"plinth","src":"15.3","bar":2500,"cols":[["алюминий (цвет уточнить)","#c3c8ce"]],"pts":[0,-5,2.61,-5,2.61,-3.51,1.68,-3.51,1.68,-4.38,0.96,-4.38,0.96,0,1.68,0,1.68,-0.91,2.61,-0.91,2.61,0,16,0,16,0.8,0,0.8],"bb":[0,16,-5,0.8],"cav":0,"sz":[["вынос",16],["под полкой",5],["шов у стены",12]],"clamps":7,"joint":12},{"id":"microl","n":16,"name":"Микроплинтус Micro-L 16,2×25,8 мм","group":"Fergipps · Микроплинтусы","use":"plinth","src":"16.4","bar":2450,"cols":[["чёрный","#23262a"],["белый","#f4f4f2"]],"pts":[0,-5,2.92,-5,2.92,-3.26,1.99,-3.26,1.99,-3.95,1.06,-3.95,1.06,0,1.99,0,1.99,-0.7,2.92,-0.7,2.92,0,16.2,0,16.2,1.12,1.06,1.12,1.06,20.8,0,20.8],"bb":[0,16.2,-5,20.8],"cav":0,"sz":[["вынос",16.2],["высота",25.8],["над полом",20.8],["под полкой",5]],"joint":13},{"id":"lmax","n":17,"name":"Микроплинтус L MAX 16,2×35,6 мм","group":"Fergipps · Микроплинтусы","use":"plinth","src":"17.2","bar":2450,"cols":[["чёрный","#23262a"],["белый","#f4f4f2"]],"pts":[0,-5,2.92,-5,2.92,-3.26,1.99,-3.26,1.99,-3.95,1.33,-3.95,1.33,0,1.99,0,1.99,-0.7,2.92,-0.7,2.92,0,16.2,0,16.2,1.65,1.33,1.65,1.33,30.6,0,30.6],"bb":[0,16.2,-5,30.6],"cav":0,"sz":[["вынос",16.2],["над полом",30.6],["под полкой",5]],"joint":13},{"id":"microled","n":18,"name":"Микроплинтус с подсветкой","group":"Fergipps · Микроплинтусы","use":"plinth","src":"18.1","bar":2450,"cols":[["чёрный","#23262a"]],"pts":[0,-5,4,-5,4,-4,1,-4,1,0,13,0,6.2,34,5,34,11.6,1.2,1,1.2,1,11,0,11],"bb":[0,13,-5,34],"cav":0,"led":[[2,1.2,10,1.2,10,1.9,2,1.9]],"sz":[],"joint":12,"tbd":"на карточке размеров нет; форма по фото, масштаб условный"},{"id":"pp30","n":19,"name":"Плинтус теневой ПП30, шов 15 мм","group":"Fergipps · Плинтусы","use":"hplinth","src":"19.3","bar":2000,"cols":[["алюминий (цвет уточнить)","#c3c8ce"]],"pts":[-12.7,-10,-11.4,-10,-11.4,15,0,15,0,20,-1.3,20,-1.3,16.27,-5.31,16.27,-5.31,18.34,-7.39,18.34,-7.39,16.27,-11.4,16.27,-11.4,20,-12.7,20],"bb":[-12.7,0,-10,20],"cav":0,"sz":[["глубина",12.7],["высота",30],["шов",15],["толщина",1.3]],"inset":true},{"id":"v2","n":20,"name":"Плинтус теневой V2","group":"Fergipps · Плинтусы","use":"hplinth","src":"20.1","bar":3000,"cols":[["чёрный","#23262a"]],"pts":[-13.8,0,-12.5,0,-12.5,40,-2.2,40,-0.9,34.5,0.8,34.5,-1,41.3,-12.5,41.3,-12.5,76,-13.8,76],"bb":[-13.8,0.8,0,76],"cav":0,"sz":[],"inset":true,"cutTop":41.3,"tbd":"на карточке размеров нет; форма по фото, глубина полки принята под ГКЛ 12,5"},{"id":"pled","n":21,"name":"Плинтус теневой под подсветку, шов 20 мм","group":"Fergipps · Плинтусы","use":"hplinth","src":"21.4","bar":2500,"cols":[["чёрный","#23262a"]],"pts":[-15,0,-13.69,0,-13.69,28,-1.19,28,-1.19,20,1.43,20,1.43,21.28,0,21.28,0,30.54,-1.19,30.54,-1.19,29.57,-13.69,29.57,-13.69,55,-15,55],"bb":[-15,1.43,0,55],"cav":0,"led":[[-10.71,28,-4.17,28,-4.17,27.54,-10.71,27.54]],"dif":[[-13.69,21.04,-1.19,21.04,-1.19,23.48,-1.67,23.48,-1.67,21.51,-13.21,21.51,-13.21,23.48,-13.69,23.48]],"sz":[["высота",55],["глубина",15],["паз ленты",8],["шов",20]],"inset":true,"cutTop":30.6},{"id":"rev15","n":22,"name":"Плинтус теневой REVERSE 1.0, шов 15 мм","group":"Fergipps · Плинтусы","use":"hplinth","src":"22.3","bar":2000,"cols":[["алюминий (цвет уточнить)","#c3c8ce"]],"pts":[-17.5,0,-16,0,-16,13.8,-14.8,15,0,15,0,16.3,-14.8,16.3,-16,17.5,-16,36,-17.5,36],"bb":[-17.5,0,0,36],"cav":0,"sz":[["высота",36],["полка",16],["шов",15]],"barTbd":true,"inset":true,"cutTop":16.3,"note":"сумма размеров чертежа 15 + 20 = 35 мм, общая высота 36 мм; толщина полки принята 1,3 мм (по чертежу), верхнее плечо — остаток"},{"id":"rev20","n":22,"name":"Плинтус теневой REVERSE 1.0, шов 20 мм","group":"Fergipps · Плинтусы","use":"hplinth","src":"22.4","bar":2000,"cols":[["алюминий (цвет уточнить)","#c3c8ce"]],"pts":[-17.5,0,-16,0,-16,18.8,-14.8,20,0,20,0,21.3,-14.8,21.3,-16,22.5,-16,36,-17.5,36],"bb":[-17.5,0,0,36],"cav":0,"sz":[["высота",36],["полка",16],["шов",20]],"barTbd":true,"inset":true,"cutTop":21.3,"note":"сумма размеров чертежа 15 + 20 = 35 мм, общая высота 36 мм; толщина полки принята 1,3 мм (по чертежу), верхнее плечо — остаток"},{"id":"rp12","n":23,"name":"Разделительный профиль РП-12, шов 12,3 мм, с подсветкой","group":"Fergipps · Разделительные","use":"joint","src":"23.6","bar":3000,"cols":[["алюминий (цвет уточнить)","#c3c8ce"]],"pts":[-27.35,-13.91,-7.35,-13.91,-7.35,-20.07,-5.15,-20.07,-5.15,-20.84,-4.39,-20.84,-4.39,-20.07,-3.14,-20.07,-3.14,-20.84,-2.38,-20.84,-2.38,-20.07,-1.13,-20.07,-1.13,-20.84,-0.38,-20.84,-0.38,-20.07,0.38,-20.07,0.38,-20.84,1.13,-20.84,1.13,-20.07,2.38,-20.07,2.38,-20.84,3.14,-20.84,3.14,-20.07,4.39,-20.07,4.39,-20.84,5.15,-20.84,5.15,-20.07,7.35,-20.07,7.35,-13.91,27.35,-13.91,27.35,-12.5,7.35,-12.5,7.35,1.5,6.15,1.5,6.15,-18.79,-6.15,-18.79,-6.15,1.5,-7.35,1.5,-7.35,-12.5,-27.35,-12.5],"bb":[-27.35,27.35,-20.84,1.5],"cav":0,"led":[[-3.14,-18.79,3.14,-18.79,3.14,-18.02,-3.14,-18.02]],"dif":[[-6.15,-1.07,-5.4,-1.07,-5.4,0.73,5.4,0.73,5.4,-1.07,6.15,-1.07,6.15,1.5,-6.15,1.5]],"putty":[[7.4,1.5,7.4,0,47.4,0],[-7.4,1.5,-7.4,0,-47.4,0]],"sz":[["ширина по полкам",54.7],["корпус",14.7],["шов",12.3]],"bars":[2000,3000],"sheet":12.5,"seat":7.4,"mid":true},{"id":"p11","n":24,"name":"П-профиль 11 мм","group":"Fergipps · Разделительные","use":"joint","src":"24.2","bar":3000,"cols":[["чёрный","#23262a"]],"pts":[-6.7,-11.2,6.7,-11.2,6.7,-2.2,7.5,-2.2,7.5,-1,6.7,-1,6.7,0,5.5,0,5.5,-10,-5.5,-10,-5.5,0,-6.7,0,-6.7,-1,-7.5,-1,-7.5,-2.2,-6.7,-2.2],"bb":[-7.5,7.5,-11.2,0],"cav":0,"sz":[["ширина",15],["глубина",11.2],["шов",11],["толщина",1.2]],"sheet":12.5,"seat":7.5,"mid":true},{"id":"p8","n":24,"name":"П-профиль 8 мм","group":"Fergipps · Разделительные","use":"joint","src":"","bar":3000,"cols":[["чёрный","#23262a"]],"pts":[-5.2,-11.2,5.2,-11.2,5.2,-2.2,6,-2.2,6,-1,5.2,-1,5.2,0,4,0,4,-10,-4,-10,-4,0,-5.2,0,-5.2,-1,-6,-1,-6,-2.2,-5.2,-2.2],"bb":[-6,6,-11.2,0],"cav":0,"sz":[["ширина",12],["глубина",11.2],["шов",8],["толщина",1.2]],"sheet":12.5,"seat":6,"mid":true,"tbd":"чертежа нет: ширина шва 8 мм, остальное как у П-профиля 11 мм"}]'
+);
+
+// ===== blocks/finishes/fergipps.js =====
+/**
+ * blocks/finishes/fergipps
+ *
+ * Library of the aluminium profiles Fergipps / Interior Center (shadow gaps of a ceiling, hidden and micro plinths, joint profiles, curtain
+ * rails, light lines, a slot exhaust): read-only sections of the kind «trim» that are not stored in the project — an element keeps only the id
+ * `fg_<id>` in `prof`. The data are in fergipps-db.js (generated by tools/fergipps-profiles.js from the drawings of the catalogue). The same
+ * registry (`profLibAdd`) serves the plinth / profile tool, the curtain rails (curtains.js) and the slot grille of the ventilation (hvac).
+ */
+
+
+
+
+
+
+
+const FG_BRAND = 'Fergipps / Interior Center';
+const FG_URL = 'https://interior-center.kz/tenevoy_profil';
+/** Kinds of trims a section is offered for, by its use in the catalogue. */
+const FG_KINDS = {
+  shadowC: ['shadowC'],
+  edge: ['shadowC'],
+  curtain: ['curtain'],
+  light: ['ledR'],
+  vent: ['joint'],
+  joint: ['joint'],
+  hplinth: ['hplinth', 'shadowF'],
+  plinth: ['plinth']
+};
+/** A flat list x0, y0, x1, y1… as points. */
+const fgPairs = a => {
+  const o = [];
+  for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]);
+  return o;
+};
+/** Signed area of a contour. */
+const areaOf = p => p.reduce((s, a, i) => s + a[0] * p[(i + 1) % p.length][1] - p[(i + 1) % p.length][0] * a[1], 0) / 2;
+/** The contour with the turn the swept section needs (the sides look outwards): as in the other sections of the zone. */
+const turned = (p, zone) => (areaOf(p) > 0 === (zone !== 'ceil') ? p : p.slice().reverse());
+/** The library profile of a row; `wall` — the joint profile turned for a seam of a wall (X — out of the wall, Y — along its height). */
+function profOf(r, wall) {
+  const zone = wall ? 'wall' : r.use === 'plinth' || r.use === 'hplinth' ? 'floor' : 'ceil';
+  const P_ = a => {
+    const p = fgPairs(a);
+    return turned(wall ? p.map(([x, y]) => [y, x]) : p, zone);
+  };
+  const color = r.cols[0][1];
+  const parts = [
+    ...(r.metal || []).map(p => ({ pts: P_(p) })),
+    ...(r.plate ? [{ color: '#b9bec4', pts: P_(r.plate), n: 'решётка' }] : []),
+    ...(r.ins ? [{ color: '#f1f0ea', pts: P_(r.ins.pts), n: 'вставка' }] : []),
+    ...(r.dif || []).map(p => ({ color: '#f7f7f1', pts: P_(p), n: 'рассеиватель', dif: true })),
+    ...(r.putty || []).map(p => ({ color: '#f1f0ea', pts: P_(p), n: 'шпаклёвка шва', putty: true }))
+  ];
+  const b = r.bb;
+  return {
+    id: 'fg_' + r.id + (wall ? 'w' : ''),
+    kind: 'trim',
+    name: r.name + (wall ? ' (стена)' : ''),
+    color,
+    cols: r.cols,
+    pts: P_(r.pts),
+    parts,
+    led: (r.led || []).map(P_),
+    an: { W: [0, 0] },
+    group: r.group,
+    zone,
+    kinds: wall ? ['jointW'] : FG_KINDS[r.use],
+    lib: 'fergipps',
+    art: r.id,
+    brand: FG_BRAND,
+    num: r.n,
+    use: r.use,
+    h: r.sz.length ? Math.round((b[3] - b[2]) * 100) / 100 : null,
+    d: r.sz.length ? Math.round((b[1] - b[0]) * 100) / 100 : null,
+    bb: b,
+    sz: r.sz,
+    cav: r.cav,
+    len: r.bar,
+    lenTbd: !!r.barTbd,
+    lens: r.bars || [r.bar],
+    mat: 'алюминий',
+    url: FG_URL,
+    src: r.src ? `чертёж ${r.src}` : 'чертежа нет',
+    gap: r.gap,
+    gapMax: r.gapMax,
+    sheet: r.sheet,
+    seat: r.seat,
+    mid: !!r.mid,
+    slot: !!r.slot,
+    film: !!r.film,
+    demper: !!r.demper,
+    inset: !!r.inset,
+    cutTop: r.cutTop,
+    rows: r.rows,
+    clamps: r.clamps,
+    joint: r.joint,
+    ins: r.ins,
+    acc: r.acc || [],
+    tbd: r.tbd || '',
+    note: r.note || ''
+  };
+}
+/** Profiles of the library (objects of the kind «trim» with the fields cols, led, gap, sheet, seat, rows, len, tbd, note …). */
+const FG_PROFILES = [
+  ...FERGIPPS_ROWS.map(r => profOf(r, false)),
+  ...FERGIPPS_ROWS.filter(r => r.use === 'joint').map(r => profOf(r, true))
+];
+profLibAdd(FG_PROFILES);
+
+/** Profiles of this library by a part of the name or of the id; an empty text gives all of them. */
+const fgFind = q => profLibFind(q, 'fergipps');
+/** The Fergipps section of an element (its `prof`), or null when the section is not of this library. */
+function fgProf(e) {
+  const p = e && e.prof && String(e.prof).startsWith('fg_') ? getProf(e.prof, 'trim') : null;
+  return p && p.lib === 'fergipps' ? p : null;
+}
+/** The extra shift of the section from the wall, mm: only a profile with an adjustable gap (БП80, 20–40 mm) by the property `gapw`. */
+function fgShift(e, p) {
+  return p && p.gapMax && +e.gapw ? Math.max(0, Math.min(p.gapMax, +e.gapw) - p.gap) : 0;
+}
+/** The distance from the path (the wall) to the edge of the plasterboard sheet, mm: the visible fin of the profile. */
+const fgSeat = (e, p) => p.seat + fgShift(e, p);
+/**
+ * Quads that a section cuts out of a ceiling along a path: between the fins of the profile (a profile in the field — both sides of its axis, one at a wall — from the wall).
+ * @param {{x:number,y:number}[]} path path of the profile
+ * @param {object} p library profile
+ * @param {number} sg side of the section X (1 — to the right of the path, −1 — to the left)
+ * @returns {{x:number,y:number}[][]}
+ */
+function fgCut(path, p, sg) {
+  const a = offsetLine(path, -(p.mid ? -p.seat : -5) * sg),
+    b = offsetLine(path, -p.seat * sg);
+  const out = [],
+    n = path.length - 2;
+  // the pieces do not touch each other, and a profile from wall to wall leaves the last millimetres of the sheet: the slot stays a hole, the ceiling does not
+  // fall into two parts (the outline of a ceiling is one)
+  const at = (q, r, d) => {
+    const l = Math.hypot(r.x - q.x, r.y - q.y) || 1;
+    return { x: q.x + ((r.x - q.x) * d) / l, y: q.y + ((r.y - q.y) * d) / l };
+  };
+  const closed = Math.hypot(path[0].x - path[n + 1].x, path[0].y - path[n + 1].y) < 1;
+  for (let i = 0; i <= n; i++) {
+    const d0 = p.mid && !i && !closed ? 7 : 0.1,
+      d1 = p.mid && i === n && !closed ? 7 : 0.1;
+    out.push([at(a[i], a[i + 1], d0), at(a[i + 1], a[i], d1), at(b[i + 1], b[i], d1), at(b[i], b[i + 1], d0)]);
+  }
+  return out;
+}
+/** LED strips of a section along a path: [[a, b, {w, t, sec}]] — the axis of the strip, its box (w across in the plan, t high) and its long edges [[from, to], …] round the section; z(Y) — the height of a point of the section. */
+function fgLed(path, p, sg, dx, z) {
+  const out = [];
+  for (const L of p.led) {
+    const xs = L.map(q => q[0]),
+      ys = L.map(q => q[1]);
+    const x0 = Math.min(...xs),
+      x1 = Math.max(...xs),
+      y0 = Math.min(...ys),
+      y1 = Math.max(...ys);
+    const o = offsetLine(path, -((x0 + x1) / 2 + dx) * sg),
+      zc = z((y0 + y1) / 2);
+    const ln = L.map(q => ({ l: offsetLine(path, -(q[0] + dx) * sg), z: z(q[1]) }));
+    for (let i = 0; i + 1 < o.length; i++)
+      out.push([
+        [o[i].x, o[i].y, zc],
+        [o[i + 1].x, o[i + 1].y, zc],
+        {
+          w: x1 - x0,
+          t: y1 - y0,
+          sec: ln.map(q => [
+            [q.l[i].x, q.l[i].y, q.z],
+            [q.l[i + 1].x, q.l[i + 1].y, q.z]
+          ])
+        }
+      ]);
+  }
+  return out;
+}
+/** Is there an LED strip in the profile (a line ПОДСВЕТКА made from it). */
+const fgLit = e => !!(XT.ledline && XT.ledline.srcLines(e).length);
+
+/** The path data of a closed contour by the maps of coordinates. */
+const dSvg = (p, X, Y) => p.map((q, i) => `${i ? 'L' : 'M'}${X(q[0]).toFixed(1)} ${Y(q[1]).toFixed(1)}`).join('') + 'Z';
+/** The paths of a section (metal, details, strip) for an SVG by the maps of coordinates. */
+function secPaths(p, X, Y) {
+  const m = [p.pts, ...p.parts.filter(q => !q.color).map(q => q.pts)];
+  return (
+    m
+      .map(
+        q =>
+          `<path d="${esc(dSvg(q, X, Y))}" fill="#8b9199" stroke="#22262b" stroke-width="0.6" stroke-linejoin="round"/>`
+      )
+      .join('') +
+    p.parts
+      .filter(q => q.color && !q.putty)
+      .map(q => `<path d="${esc(dSvg(q.pts, X, Y))}" fill="#dcebf7" stroke="#3b7fb8" stroke-width="0.6"/>`)
+      .join('') +
+    p.led.map(q => `<path d="${esc(dSvg(q, X, Y))}" fill="#ffb300"/>`).join('')
+  );
+}
+/** SVG miniature of a section; w, h — box in px. */
+function fgThumb(p, w = 56, h = 40) {
+  const all = [...p.pts, ...p.parts.filter(q => !q.putty).flatMap(q => q.pts)],
+    xs = all.map(q => q[0]),
+    ys = all.map(q => q[1]);
+  const x0 = Math.min(...xs),
+    y0 = Math.min(...ys),
+    k = Math.min((w - 6) / Math.max(1, Math.max(...xs) - x0), (h - 6) / Math.max(1, Math.max(...ys) - y0));
+  const X = x => 3 + (x - x0) * k,
+    Y = y => (p.zone === 'ceil' ? 3 + (y - y0) * k : h - 3 - (y - y0) * k);
+  return (
+    `<svg class="evthumb" width="${Number(w)}" height="${Number(h)}" viewBox="0 0 ${Number(w)} ${Number(h)}" role="img" aria-label="Сечение ${esc(p.name)}">` +
+    secPaths(p, X, Y) +
+    '</svg>'
+  );
+}
+/** HTML of the data of a library profile for the properties panel (sizes of the drawing, bar, what is not from the drawing, link). */
+function fgInfoHtml(p) {
+  const rows = [
+    ['Марка', p.brand],
+    ...p.sz.map(([n, v]) => [n[0].toUpperCase() + n.slice(1) + ', мм', fmtNum(v, 2)]),
+    ['Хлыст, мм', p.lens.map(v => fmt(v)).join(' / ') + (p.lenTbd ? ' (уточнить)' : '')],
+    ['Лист ГКЛ, мм', p.sheet ? fmtNum(p.sheet, 1) : null],
+    ['Источник', p.src],
+    ['Уточнить', p.tbd || null],
+    ['Примечание', p.note || null]
+  ].filter(r => r[1] != null && r[1] !== '');
+  return (
+    '<div class="evinfo">' +
+    fgThumb(p, 120, 90) +
+    '<table>' +
+    rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(String(b))}</td></tr>`).join('') +
+    `<tr><td>Сайт</td><td><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.url)}</a></td></tr></table></div>`
+  );
+}
+/** The sheet «Профили»: all the sections in one scale (k px per mm) with the signed sizes, as an SVG text. */
+function fgSheetSvg(k = 2.6) {
+  const G = [...new Set(FG_PROFILES.map(p => p.group))];
+  const L = FG_PROFILES.filter(p => p.zone !== 'wall').sort((a, b) => G.indexOf(a.group) - G.indexOf(b.group));
+  const W = 1900,
+    pad = 26;
+  let x = pad,
+    y = 74,
+    rowH = 0,
+    grp = '',
+    body = '';
+  const T = (tx, ty, s, z, c = '#22262b', b = '') =>
+    `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${Number(z)}" fill="${esc(c)}"` +
+    b +
+    `>${esc(s)}</text>`;
+  const wrap = (s, n) => {
+    const o = [''];
+    for (const w of s.split(' '))
+      if ((o[o.length - 1] + ' ' + w).length > n && o[o.length - 1]) o.push(w);
+      else o[o.length - 1] = (o[o.length - 1] + ' ' + w).trim();
+    return o;
+  };
+  for (const p of L) {
+    const [x0, x1, y0, y1] = p.bb;
+    const sw = (x1 - x0) * k,
+      sh = (y1 - y0) * k;
+    const cw = Math.max(sw + 74, 250);
+    const cap = [
+      ...wrap(`${p.num}. ${p.name}`, Math.floor(cw / 7)).map(s => [s, '#22262b']),
+      ...wrap(p.sz.map(([n, v]) => `${n} ${fmtNum(v, 2)}`).join('; '), Math.floor(cw / 6.4)).map(s => [s, '#4a5159']),
+      ...(p.tbd ? wrap('УТОЧНИТЬ: ' + p.tbd, Math.floor(cw / 6.4)).map(s => [s, '#c0392b']) : [])
+    ];
+    const ch = sh + 46 + cap.length * 15 + 16;
+    if (p.group !== grp || x + cw > W - pad) {
+      if (grp) y += rowH + 12;
+      x = pad;
+      rowH = 0;
+      if (p.group !== grp) {
+        grp = p.group;
+        y += 14;
+        body +=
+          T(pad, y, grp, 17, '#1c4f86', ' font-weight="700"') +
+          `<path d="M${Number(pad)} ${Number(y + 6)}H${Number(W - pad)}" stroke="#1c4f86"/>`;
+        y += 16;
+      }
+    }
+    const ox = x + 44,
+      oy = y + 26;
+    const X = v => ox + (v - x0) * k,
+      Y = v => (p.zone === 'ceil' ? oy + (v - y0) * k : oy + (y1 - v) * k);
+    // the wall / the ceiling plane / the floor the section stands at
+    const Y0 = Y(0);
+    body += `<path d="M${(X(x0) - 8).toFixed(1)} ${Y0.toFixed(1)}H${(X(x1) + 8).toFixed(1)}" stroke="#2e9e5b" stroke-width="0.8" stroke-dasharray="5 3"/>`;
+    if (!p.mid)
+      body += `<path d="M${X(0).toFixed(1)} ${(oy - 6).toFixed(1)}V${(oy + sh + 6).toFixed(1)}" stroke="#c0392b" stroke-width="0.8" stroke-dasharray="5 3"/>`;
+    body += secPaths(p, X, Y);
+    // overall sizes of the contour
+    const star = p.tbd ? '*' : '';
+    const dy = oy - 10,
+      dx = ox - 16;
+    body +=
+      `<path d="M${Number(ox)} ${Number(oy - 2)}V${Number(dy - 4)}M${(ox + sw).toFixed(1)} ${Number(oy - 2)}V${Number(dy - 4)}M${Number(ox)} ${Number(dy)}H${(ox + sw).toFixed(1)}M${Number(ox - 2)} ${Number(oy)}H${Number(dx - 4)}M${Number(ox - 2)} ${(oy + sh).toFixed(1)}H${Number(dx - 4)}M${Number(dx)} ${Number(oy)}V${(oy + sh).toFixed(1)}" stroke="#5b636c" stroke-width="0.7" fill="none"/>` +
+      `<text x="${(ox + sw / 2).toFixed(1)}" y="${Number(dy - 3)}" font-size="11" text-anchor="middle">${fmtNum(x1 - x0, 2)}${esc(star)}</text>` +
+      `<text transform="translate(${Number(dx - 3)} ${(oy + sh / 2).toFixed(1)}) rotate(-90)" font-size="11" text-anchor="middle">${fmtNum(y1 - y0, 2)}${esc(star)}</text>`;
+    cap.forEach(([s, c], i) => (body += T(x + 6, oy + sh + 22 + i * 15, s, 12, c)));
+    x += cw + 14;
+    rowH = Math.max(rowH, ch);
+  }
+  const H = y + rowH + 40;
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${Number(W)}" height="${Number(Math.ceil(H))}" viewBox="0 0 ${Number(W)} ${Number(Math.ceil(H))}" font-family="Arial, sans-serif"><rect width="100%" height="100%" fill="#fff"/>` +
+    T(
+      pad,
+      34,
+      'Профили Fergipps / Interior Center — сечения в одном масштабе, размеры в мм',
+      22,
+      '#22262b',
+      ' font-weight="700"'
+    ) +
+    T(
+      pad,
+      56,
+      'Красный пунктир — плоскость стены, зелёный — низ листа ГКЛ (у плинтусов — чистый пол); голубое — рассеиватель, вставка, решётка; жёлтое — лента. * — размер условный, по фото.',
+      13,
+      '#4a5159'
+    ) +
+    body +
+    '</svg>'
+  );
+}
+/**
+ * The specification of a profile: metres, bars, joints, corners, the diffuser, the damper of a stretch ceiling, clamps, the insert, the fixing angle.
+ * @param {object} e element, @param {object} p library profile, @param {number} L length mm, @param {number} corners corner pieces, @param {Function} put row writer
+ */
+function fgSpec(e, p, L, corners, put) {
+  const S_ = 'Переходные элементы',
+    col = (p.cols.find(c => c[1] === e.color) || [e.color ? 'цвет ' + e.color : p.cols[0][0]])[0];
+  const id = p.id + '|' + col,
+    nm = `${p.brand.split(' /')[0]} ${p.name}`,
+    bar = p.lens.includes(+e.bar) ? +e.bar : p.len;
+  const row = (k, name, u, f) =>
+    put(S_, k, { name, u }, r => {
+      f(r);
+      r.ids.push(e.id);
+    });
+  const m = (k, name) => row(k + id, name, 'м', r => (r.q = Math.round((r.q + L / 1000) * 1000) / 1000));
+  const bars = (k, name, len) =>
+    row(k + id + len, name, 'шт', r => {
+      r.L = (r.L || 0) + L;
+      r.q = Math.ceil((r.L * 1.08) / len);
+    });
+  m('fg', `${nm}, ${col}`);
+  bars('fgb', `${nm}, ${col} — хлыстов по ${fmt(bar)} мм${p.lenTbd ? ' (длину уточнить)' : ''} (запас 8 %)`, bar);
+  const joints = Math.max(0, Math.ceil(L / bar - 1e-9) - 1);
+  if (joints) row('fgj' + p.id, `Стыки хлыстов: ${nm}`, 'шт', r => (r.q += joints));
+  if (corners)
+    row('fgc' + p.id, `Углы (запил 45°): ${nm}`, 'шт', r => {
+      r.qq = (r.qq || 0) + corners;
+      r.q = Math.ceil(r.qq - 1e-9);
+    });
+  if (p.parts.some(q => q.dif) && e.dif !== 'no') m('fgd', `Рассеиватель силиконовый для «${p.name}»`);
+  if (p.demper) m('fgp', `Демпфер для натяжного потолка («${p.name}»)`);
+  if (p.clamps)
+    row('fgk' + p.id, `Зажимы (пружинки) для «${p.name}», ${p.clamps} на хлыст`, 'шт', r => {
+      r.L = (r.L || 0) + L;
+      r.q = Math.ceil((r.L * 1.08) / bar) * p.clamps;
+    });
+  if (p.ins) m('fgi', p.ins.n);
+  for (const a of p.acc)
+    row('fga' + p.id + a, `${a} для «${p.name}» (шаг и число — уточнить)`, 'компл', r => (r.q += 1));
 }
 
 // ===== blocks/finishes/finish-path.js =====
@@ -312235,6 +313891,7 @@ migrate.step(() => {
 
 
 
+
 /** The point A moved along d by s. */
 const wtrAt = (A, d, s) => [A[0] + d[0] * s, A[1] + d[1] * s, A[2] + d[2] * s];
 /** a − b. */
@@ -312537,7 +314194,7 @@ function wtrClampBuild(sk, pt, mb, o = {}) {
   mb.tag('');
 }
 /** The key of the 3D of a holder (it is drawn again when its support changes). */
-const wtrClampReady = pt => [pt.prm.kind, pt.prm.t, pt.prm.s];
+const wtrClampReady = pt => [pt.prm.kind, pt.prm.t, pt.prm.s, holderModelsKey(pt.prm.hk || 'pex', pt.prm.d)];
 /** The specification row of a holder: the rows of the holders of the auto route (pipe-holders.js holderRows). */
 function wtrClampSpec(sk, pt) {
   const d = pt.prm.d;
@@ -313153,8 +314810,10 @@ function wtrHold(sk, Y, a) {
  *   (PPR_CLIP; the picture is small, the values marked «?» in the knowledge base are read with doubt).
  * - PE-Xc (PEX): the comb holder — a strip of U sections with a screw hole in each, cut to the number of pipes (one pipe — one section).
  *   The drawings of the owner cover tubes Ø4–14 (TM, MPL: pitch = D + 8…8.5, width 19); Ø16 / 20 / 25 are taken by the same rule (PEX_HOLD).
+ * The holders are the library models of plumbing/pclip (pipe-holder-models.js); the profiles below are drawn while a model is not loaded.
  * The places are those of the modular clips of a bundle (pipe-bundles.js) and of the single clamps of a level run (pipe-network.js).
  */
+
 
 
 
@@ -313166,14 +314825,14 @@ const PPR_CLIP = {
   single: {
     20: { L: 30, H: 29, a: 18 },
     25: { L: 35, H: 35.5, a: 21 },
-    32: { L: 45, H: 43, a: 25 },
+    32: { L: 46, H: 43, a: 25 },
     40: { L: 56, H: 52, a: 30 },
     50: { L: 67, H: 60, a: 35 }
   },
   double: {
     20: { L: 69, L1: 40, H: 29, a: 18 },
     25: { L: 80, L1: 45, H: 35, a: 21 },
-    32: { L: 94, L1: 49, H: 42, a: 25 }
+    32: { L: 94, L1: 52, H: 42, a: 26 }
   }
 };
 /** Comb holder of PEX pipes: the pitch of the sections for a pipe Ø d (D + 8.5, as MPL 12 / 14) and the width of the strip along the pipe. */
@@ -313308,6 +314967,8 @@ function pipeHolders(e) {
 function holderTakesClamp(e, c) {
   return !!holderKind(e) && c.kind === 'plain' && Math.abs(c.u[2]) <= 0.5;
 }
+/** The key of the readiness of the holder models of the pipe (XT.pipe.k3; a loaded model rebuilds the pipe). */
+const holderKey = e => holderModelsKey(holderKind(e), e.d);
 /** Specification rows of the holders of the pipe: [{ key, name, q }]. */
 function holderRows(e) {
   const n = { s: 0, d: 0, x: 0 };
@@ -313553,7 +315214,8 @@ const holderTop = (kind, d) => (kind === 'ppr' ? pprSingle(d).a : d / 2 + 4.2);
  */
 function holderDrawOne(mb, kind, d, p, U, W) {
   const half = d / 2 + PEX_HOLD.gap / 2;
-  const h = { p, U, W, N: hcross(U, W), d, wL: half, wR: half, first: true, last: true };
+  const h = { t: kind === 'ppr' ? 's' : 'x', p, U, W, N: hcross(U, W), d, wL: half, wR: half, first: true, last: true };
+  if (holderModelPut(mb, h)) return;
   if (kind === 'ppr') {
     const c = pprSingle(d),
       w = Math.max(14, Math.min(20, d * 0.7));
@@ -313577,6 +315239,7 @@ function drawHolders(mb, e, at) {
       if (!q) continue;
       h = { ...h, p: q.p };
     }
+    if (holderModelPut(mb, h)) continue;
     if (h.t === 's') {
       const c = pprSingle(h.d),
         w = Math.max(14, Math.min(20, h.d * 0.7));
@@ -320474,6 +322137,82 @@ function gofTurns(e, site0) {
     out.push(job);
   }
   return out;
+}
+
+// ===== blocks/plumbing/pipe-holder-models.js =====
+/**
+ * blocks/plumbing/pipe-holder-models
+ *
+ * The holders of the PPR / PE pipes drawn by the library models (plumbing/pclip, built by tools/sc-clips.py from the owner's drawings): the single and the
+ * double PP-R clip, a section of the comb with the bridges to its neighbours. pipe-holders.js decides where a holder stands and calls holderModelPut first;
+ * while the file is not loaded (or the diameter has no model) it answers false and the drawn holder stays.
+ * Item frame: x across the pipe (N), y along it, z from the base to the pipe; the origin on the base plane under the axis (a double — the middle of the pair).
+ */
+
+
+/** The library record of a holder: kind — 'ppr' (single), 'ppr2' (double), 'pex' (a comb section); d — the diameter of the pipe; null — no model for it. */
+function holderRec(kind, d) {
+  return libModelsOf('plumbing', 'pclip').find(m => m.meta.kind === kind && m.meta.d === d) || null;
+}
+/** The key of the readiness of the models a pipe Ø d of the family ('ppr' | 'pex' | null) may be held by (a part of the 3D key of the pipe). */
+function holderModelsKey(family, d) {
+  if (!family) return 0;
+  return (family === 'ppr' ? ['ppr', 'ppr2'] : ['pex']).map(k => {
+    const r = holderRec(k, d);
+    return r && libModelReady(r.id) ? 1 : 0;
+  });
+}
+/**
+ * Puts the model of the holder h (pipe-holders.js pipeHolders: p, U, N, W, d, t; pitch of a double; wL / wR, first / last of a comb section).
+ * A double at a pitch other than its own (the pair of an old project) gives or takes the difference in the post between the two bodies, so both pipes stay in
+ * their seats; the bridges of a comb section reach the border with the neighbour.
+ * @returns {boolean} false — the model is not ready, the caller draws the holder itself
+ */
+function holderModelPut(mb, h) {
+  const rec = holderRec(h.t === 'x' ? 'pex' : h.t === 'd' ? 'ppr2' : 'ppr', h.d);
+  const m = rec && libModel(rec.id);
+  if (!m) return false;
+  const { p, U, N, W } = h,
+    M = rec.meta,
+    a = M.axis;
+  // N, U and −W must make a right-handed frame: the model is turned round, never mirrored
+  const det =
+    -W[0] * (N[1] * U[2] - N[2] * U[1]) - W[1] * (N[2] * U[0] - N[0] * U[2]) - W[2] * (N[0] * U[1] - N[1] * U[0]);
+  const s = det < 0 ? -1 : 1;
+  const at = fx => (x, y, z) => {
+    const X = fx ? fx(x) : x,
+      Y = y * s,
+      Z = a - z;
+    return [
+      p[0] + N[0] * X + U[0] * Y + W[0] * Z,
+      p[1] + N[1] * X + U[1] * Y + W[1] * Z,
+      p[2] + N[2] * X + U[2] * Y + W[2] * Z
+    ];
+  };
+  let fx = null;
+  if (h.t === 'd' && Math.abs(h.pitch - M.L1) > 0.05) {
+    const g = (h.pitch - M.L1) / 2,
+      k = (M.xi + g) / M.xi;
+    fx = x => (Math.abs(x) >= M.xi ? x + Math.sign(x) * g : x * k);
+  }
+  libModelPut(mb, m, ['body', 'screw'], at(fx));
+  if (h.t === 'x') {
+    const x0 = M.sec / 2,
+      L = M.P / 2 - x0;
+    for (const [free, w, sg] of [
+      [h.last, h.wR, 1],
+      [h.first, h.wL, -1]
+    ])
+      if (!free && w > x0 + 0.05)
+        libModelPut(
+          mb,
+          m,
+          ['link'],
+          at(x => sg * (x0 + ((x - x0) * (w - x0)) / L)),
+          sg < 0
+        );
+  }
+  return true;
 }
 
 // ===== blocks/plumbing/pipe-inwall.js =====

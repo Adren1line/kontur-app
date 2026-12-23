@@ -50,12 +50,12 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `nAng` | 31 | э | (drafting 7, io 1, shell 1, uikit 1, view2d 1) |
 | `sweepOf` | 32 | э | (drafting 6, io 1) |
 | `angIn` | 36 | э | (drafting 3, model 1, view2d 1) |
-| `fmt` | 37 | э | (building 20, shell 12, views 10, drafting 7, finishes 6, hvac 6, plumbing 6, electrical 3, commands 2, network 2, routing 2, furniture 1, uikit 1, view2d 1, view3d 1) |
+| `fmt` | 37 | э | (building 20, shell 12, views 10, drafting 7, finishes 7, hvac 6, plumbing 6, electrical 3, commands 2, network 2, routing 2, furniture 1, uikit 1, view2d 1, view3d 1) |
 | `fmtMoney` | 41 | э | (shell 1) |
 | `plural` | 51 | э | The form of a Russian noun agreeing with a number: 1, 21, 101 … → one; 2–4, 22–24 … → few; 0, 5–20, 11–14, 25 … → many; a fractional number… (electrical 9, building 8, plumbing 7, furniture 4, shell 4, views 4, finishes 3, hvac 3, io 3, network 3, mep 2, catalog 1, drafting 1, heating 1, routing 1, spec 1) |
-| `fmtNum` | 65 | э | A number for people: fixed digits after a decimal comma («2,5»); a value that rounds to zero loses its minus (building 16, electrical 11, finishes 7, shell 5, hvac 4, furniture 3, plumbing 3, views 3, drafting 1, heating 1, io 1, network 1, view2d 1) |
+| `fmtNum` | 65 | э | A number for people: fixed digits after a decimal comma («2,5»); a value that rounds to zero loses its minus (building 16, electrical 11, finishes 9, shell 5, hvac 4, furniture 3, plumbing 3, views 3, drafting 1, heating 1, io 1, network 1, view2d 1) |
 | `clamp` | 70 | э | (building 10, electrical 8, drafting 5, plumbing 4, shell 3, commands 2, finishes 2, hvac 2, io 2, view2d 2, furniture 1, routing 1, view3d 1) |
-| `segPt` | 71 | э | (building 12, plumbing 11, electrical 8, hvac 5, finishes 4, drafting 3, furniture 3, network 3, commands 2, assembly 1, io 1, model 1, shell 1, view2d 1, views 1) |
+| `segPt` | 71 | э | (building 13, plumbing 11, electrical 8, hvac 5, finishes 4, drafting 3, furniture 3, network 3, commands 2, assembly 1, io 1, model 1, shell 1, view2d 1, views 1) |
 | `segSeg` | 78 | э | (hvac 3, building 2, plumbing 2, electrical 1, model 1, view2d 1) |
 | `lineLine` | 88 | э | (drafting 1, view2d 1) |
 | `segCirc` | 94 | э | (model 1, view2d 1) |
@@ -64,7 +64,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `onArc` | 139 | э | (view2d 2, model 1) |
 | `polyArea` | 140 | э | (building 12, drafting 5, electrical 2, finishes 2, furniture 2, heating 2, hvac 2, agent 1, commands 1, io 1, network 1) |
 | `polyCentroid` | 149 | э | (building 9, electrical 2, network 2, shell 2, commands 1, drafting 1, finishes 1, furniture 1, heating 1, hvac 1, model 1, plumbing 1, view2d 1) |
-| `inPoly` | 171 | э | (building 19, plumbing 9, electrical 7, furniture 6, hvac 6, drafting 4, finishes 3, commands 1, heating 1, model 1, network 1) |
+| `inPoly` | 171 | э | (building 19, plumbing 9, electrical 7, furniture 6, hvac 6, drafting 4, finishes 4, commands 1, heating 1, model 1, network 1) |
 | `convexHull` | 180 | э | (building 1, catalog 1, plumbing 1) |
 | `filletPoly` | 207 | э | Rounds the corners of a closed polygon (building 1) |
 | `arcPts` | 256 | э | Points of the short arc around C from P1 to P2 (both on the circle), including the ends (building 1) |

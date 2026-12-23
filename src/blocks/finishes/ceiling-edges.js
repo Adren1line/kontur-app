@@ -15,7 +15,8 @@
 import { S, documentState } from '../../core/document.js';
 import { P, add, clamp, dist, dot, inPoly, mul, nrm, sub } from '../../core/geom.js';
 import { query } from '../../core/query.js';
-import { SH_T, ceilFrameEdges, ceilOutline, opInfo, prismL, wallInfo } from '../building/index.js';
+import { ceilFrameEdges, ceilOutline, ceilTh, opInfo, prismL, wallInfo } from '../building/index.js';
+import { fgProf, fgSeat } from './fergipps.js';
 
 export const CEIL_CORN = { none: 'Без обработки', round: 'Скругление', chamfer: 'Фаска', notch: 'Обратная выборка' };
 export const CEIL_CORN_IN = { none: 'Без обработки', round: 'Скругление', chamfer: 'Фаска' };
@@ -103,14 +104,56 @@ export function ceilCorners(pts, cfg) {
   }
   return { pts: out, curved };
 }
+/** The gap a shadow profile leaves between the wall and the sheet: the fin of a library section (Fergipps), else the property of the ceiling. */
+const shadowGapOf = (e, t) => {
+  const p = fgProf(t);
+  return p && p.seat ? fgSeat(t, p) : +e.shadowGap || 10;
+};
+/** The shadow profile (kind shadowC) that runs along more than half of the edge a→b of a ceiling, or undefined. */
+function shadowTrimAt(a, b, trims, tol = 40) {
+  const L = dist(a, b);
+  if (L <= 50) return undefined;
+  const u = mul(sub(b, a), 1 / L);
+  return trims.find(t => {
+    const tp = t.closed ? [...t.pts, t.pts[0]] : t.pts;
+    for (let k = 0; k + 1 < tp.length; k++) {
+      const p = tp[k],
+        q = tp[k + 1];
+      const lq = dist(p, q);
+      if (lq < 50) continue;
+      const v = mul(sub(q, p), 1 / lq);
+      if (Math.abs(u.x * v.y - u.y * v.x) > 0.03) continue;
+      const dd = Math.abs((p.x - a.x) * u.y - (p.y - a.y) * u.x);
+      if (dd > tol) continue;
+      const t0 = dot(sub(p, a), u),
+        t1 = dot(sub(q, a), u);
+      if (Math.min(L, Math.max(t0, t1)) - Math.max(0, Math.min(t0, t1)) > L * 0.5) return true;
+    }
+    return false;
+  });
+}
+const shadowTrims = () => S.ents.filter(t => t.type === 'trim' && t.kind === 'shadowC' && t.pts && t.pts.length > 1);
+/**
+ * The library profile that holds the edge a→b of a sheet (the edge after the gap): { back } — how far from the edge the body of the profile
+ * goes over the sheet, mm; null — no such profile. The perimeter track is not needed there (the profile is fixed to the wall or by angles).
+ */
+export function ceilEdgeProfile(a, b) {
+  const t = shadowTrimAt(
+    a,
+    b,
+    shadowTrims().filter(x => fgProf(x)),
+    46
+  );
+  const p = t && fgProf(t);
+  return p ? { back: p.slot ? p.bb[1] - p.seat : 0, slot: p.slot } : null;
+}
 /**
  * Edges along which a ceiling shadow profile runs move inward by the gap (the sheet stops short of the wall).
  * Returns the outline (same vertex count) or the input.
  */
 export function ceilShadowGaps(e, pts) {
-  const trims = S.ents.filter(t => t.type === 'trim' && t.kind === 'shadowC' && t.pts && t.pts.length > 1);
+  const trims = shadowTrims();
   if (!trims.length || pts.length < 3) return pts;
-  const gap = +e.shadowGap || 10;
   const n = pts.length;
   let A = 0;
   for (let i = 0; i < n; i++) A += pts[i].x * pts[(i + 1) % n].y - pts[(i + 1) % n].x * pts[i].y;
@@ -119,28 +162,8 @@ export function ceilShadowGaps(e, pts) {
     const a = pts[i],
       b = pts[(i + 1) % n];
     const L = dist(a, b);
-    let hit = false;
-    if (L > 50) {
-      const u = mul(sub(b, a), 1 / L);
-      for (const t of trims) {
-        const tp = t.closed ? [...t.pts, t.pts[0]] : t.pts;
-        for (let k = 0; k + 1 < tp.length && !hit; k++) {
-          const p = tp[k],
-            q = tp[k + 1];
-          const lq = dist(p, q);
-          if (lq < 50) continue;
-          const v = mul(sub(q, p), 1 / lq);
-          if (Math.abs(u.x * v.y - u.y * v.x) > 0.03) continue;
-          const dd = Math.abs((p.x - a.x) * u.y - (p.y - a.y) * u.x);
-          if (dd > 40) continue;
-          const t0 = dot(sub(p, a), u),
-            t1 = dot(sub(q, a), u);
-          if (Math.min(L, Math.max(t0, t1)) - Math.max(0, Math.min(t0, t1)) > L * 0.5) hit = true;
-        }
-        if (hit) break;
-      }
-    }
-    off.push(hit ? gap : 0);
+    const t = L > 50 ? shadowTrimAt(a, b, trims) : null;
+    off.push(t ? shadowGapOf(e, t) : 0);
   }
   if (!off.some(Boolean)) return pts;
   const lines = [];
@@ -168,7 +191,7 @@ export function ceilShadowGaps(e, pts) {
 
 /* ---------- edge runs ---------- */
 const CE = { ver: -1, m: new Map() };
-const ceilTopOf = e => (+e.z || 0) + (e.kind === 'gkl' ? SH_T * (e.layers || 1) : 0);
+const ceilTopOf = e => (+e.z || 0) + (e.kind === 'gkl' ? ceilTh(e) : 0);
 /** Top of the space over a ceiling: the slab bottom (z + gap). */
 const ceilSlabZ = e => (+e.z || 0) + Math.max(0, +e.gap || 0);
 /** Top of a niche: the highest of the ceilings that touch it plus its depth. */
@@ -285,7 +308,10 @@ function ceilRuns(e) {
   for (const r of res) {
     r.len = dist(r.a, r.b);
     r.z0 = r.z1 = +e.z || 0;
-    if (r.kind === 'free' && e.kind !== 'slab') {
+    const held = r.kind === 'free' ? ceilEdgeProfile(r.a, r.b) : null;
+    if (held && held.slot) {
+      // a floating edge on a profile fixed to the slab: open above the sheet, the light goes there — no board
+    } else if (r.kind === 'free' && e.kind !== 'slab') {
       r.z1 = Math.max(r.z0, ceilSlabZ(e));
     } else if (r.kind === 'niche') {
       // the board of the niche: from this ceiling up to the top of the niche (the higher ceiling counts), not over the slab

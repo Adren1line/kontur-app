@@ -19323,6 +19323,126 @@ export const LIBMODELS = [
     n: 55556
   },
   {
+    id: 'gclip-16',
+    section: 'electrical',
+    type: 'gclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель с защёлкой для гофрированной трубы Ø16',
+    def: false,
+    file: 'gclip-16.kmb',
+    bbox: [-13.4, -6.25, 0, 13.4, 6, 26],
+    tris: 1454,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'gofra',
+      d: 16,
+      A: 26,
+      B: 22,
+      C: 12,
+      H: 10.5,
+      axis: 18.5,
+      E: 5,
+      K: 10,
+      lock: 2.4
+    },
+    ports: [],
+    pk: 'electrical-din-5',
+    o: 395720,
+    n: 14040
+  },
+  {
+    id: 'gclip-20',
+    section: 'electrical',
+    type: 'gclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель с защёлкой для гофрированной трубы Ø20',
+    def: false,
+    file: 'gclip-20.kmb',
+    bbox: [-15.4, -6.25, 0, 15.4, 6, 28],
+    tris: 1447,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'gofra',
+      d: 20,
+      A: 28,
+      B: 26,
+      C: 12,
+      H: 10.5,
+      axis: 20.5,
+      E: 5,
+      K: 10,
+      lock: 2.4
+    },
+    ports: [],
+    pk: 'electrical-din-5',
+    o: 409760,
+    n: 13952
+  },
+  {
+    id: 'gclip-25',
+    section: 'electrical',
+    type: 'gclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель с защёлкой для гофрированной трубы Ø25',
+    def: false,
+    file: 'gclip-25.kmb',
+    bbox: [-17.9, -6.25, 0, 17.9, 6, 31],
+    tris: 1405,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'gofra',
+      d: 25,
+      A: 31,
+      B: 31,
+      C: 12,
+      H: 10.5,
+      axis: 23,
+      E: 5,
+      K: 10,
+      lock: 2.4
+    },
+    ports: [],
+    pk: 'electrical-din-5',
+    o: 423712,
+    n: 13580
+  },
+  {
+    id: 'gclip-32',
+    section: 'electrical',
+    type: 'gclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель с защёлкой для гофрированной трубы Ø32',
+    def: false,
+    file: 'gclip-32.kmb',
+    bbox: [-24.4, -6.25, 0, 24.4, 6, 44],
+    tris: 1466,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'gofra',
+      d: 32,
+      A: 44,
+      B: 44,
+      C: 12,
+      H: 14.5,
+      axis: 30.5,
+      E: 5,
+      K: 10,
+      lock: 2.4
+    },
+    ports: [],
+    pk: 'electrical-din-5',
+    o: 437292,
+    n: 14100
+  },
+  {
     id: 'gp-clamp-hanger',
     section: 'building',
     type: 'hanger',
@@ -20249,7 +20369,7 @@ export const LIBMODELS = [
       depth: 101.5
     },
     ports: [],
-    pk: 'plumbing-sfit-14',
+    pk: 'plumbing-sfit-13',
     o: 333468,
     n: 100080
   },
@@ -37329,6 +37449,630 @@ export const LIBMODELS = [
     n: 36560
   },
   {
+    id: 'pclip-mpl-10',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка MPL 10',
+    def: false,
+    file: 'pclip-mpl-10.kmb',
+    bbox: [-86, -9.5, 0, 86, 9.5, 13.2],
+    tris: 5666,
+    parts: ['body'],
+    meta: {
+      kind: 'mpl',
+      d: 10,
+      L: 172,
+      A: 19,
+      hole: 4.5,
+      P: 17.5,
+      n: 10,
+      axis: 9.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 0,
+    n: 54996
+  },
+  {
+    id: 'pclip-mpl-12',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка MPL 12',
+    def: false,
+    file: 'pclip-mpl-12.kmb',
+    bbox: [-39, -9.5, 0, 39, 9.5, 15.2],
+    tris: 2218,
+    parts: ['body'],
+    meta: {
+      kind: 'mpl',
+      d: 12,
+      L: 78,
+      A: 19,
+      hole: 4.5,
+      P: 20,
+      n: 4,
+      axis: 10.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 54996,
+    n: 21732
+  },
+  {
+    id: 'pclip-mpl-14',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка MPL 14',
+    def: false,
+    file: 'pclip-mpl-14.kmb',
+    bbox: [-43.5, -9.5, 0, 43.5, 9.5, 16.55],
+    tris: 2198,
+    parts: ['body'],
+    meta: {
+      kind: 'mpl',
+      d: 14,
+      L: 87,
+      A: 19,
+      hole: 4.1,
+      P: 22.5,
+      n: 4,
+      axis: 11.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 76728,
+    n: 21524
+  },
+  {
+    id: 'pclip-mpl-4',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка MPL 4',
+    def: false,
+    file: 'pclip-mpl-4.kmb',
+    bbox: [-57.5, -9.5, 0, 57.5, 9.5, 9.2],
+    tris: 5620,
+    parts: ['body'],
+    meta: {
+      kind: 'mpl',
+      d: 4,
+      L: 115,
+      A: 19,
+      hole: 2.5,
+      P: 11.5,
+      n: 10,
+      axis: 6.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 98252,
+    n: 54760
+  },
+  {
+    id: 'pclip-mpl-6',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка MPL 6',
+    def: false,
+    file: 'pclip-mpl-6.kmb',
+    bbox: [-57.5, -9.5, 0, 57.5, 9.5, 10.55],
+    tris: 5540,
+    parts: ['body'],
+    meta: {
+      kind: 'mpl',
+      d: 6,
+      L: 115,
+      A: 19,
+      hole: 2.5,
+      P: 11.5,
+      n: 10,
+      axis: 7.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 153012,
+    n: 53804
+  },
+  {
+    id: 'pclip-mpl-8',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка MPL 8',
+    def: false,
+    file: 'pclip-mpl-8.kmb',
+    bbox: [-72, -9.5, 0, 72, 9.5, 12.05],
+    tris: 5646,
+    parts: ['body'],
+    meta: {
+      kind: 'mpl',
+      d: 8,
+      L: 144,
+      A: 19,
+      hole: 3.5,
+      P: 14.5,
+      n: 10,
+      axis: 8.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 206816,
+    n: 54868
+  },
+  {
+    id: 'pclip-pex-16',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка для труб PE (PEX, металлопластик) Ø16, секция',
+    def: false,
+    file: 'pclip-pex-16.kmb',
+    bbox: [-11, -9.5, 0, 12.25, 9.5, 18.2],
+    tris: 648,
+    parts: ['body', 'link', 'screw'],
+    meta: {
+      kind: 'pex',
+      d: 16,
+      P: 24.5,
+      sec: 22,
+      axis: 12.2,
+      w: 19,
+      H: 18.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 261684,
+    n: 6788
+  },
+  {
+    id: 'pclip-pex-20',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка для труб PE (PEX, металлопластик) Ø20, секция',
+    def: false,
+    file: 'pclip-pex-20.kmb',
+    bbox: [-13, -9.5, 0, 14.25, 9.5, 21.2],
+    tris: 646,
+    parts: ['body', 'link', 'screw'],
+    meta: {
+      kind: 'pex',
+      d: 20,
+      P: 28.5,
+      sec: 26,
+      axis: 14.2,
+      w: 19,
+      H: 21.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 268472,
+    n: 6776
+  },
+  {
+    id: 'pclip-pex-25',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка для труб PE (PEX, металлопластик) Ø25, секция',
+    def: false,
+    file: 'pclip-pex-25.kmb',
+    bbox: [-15.5, -9.5, 0, 16.75, 9.5, 24.95],
+    tris: 644,
+    parts: ['body', 'link', 'screw'],
+    meta: {
+      kind: 'pex',
+      d: 25,
+      P: 33.5,
+      sec: 31,
+      axis: 16.7,
+      w: 19,
+      H: 24.95
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 275248,
+    n: 6776
+  },
+  {
+    id: 'pclip-ppr-20',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø20 (одинарная)',
+    def: false,
+    file: 'pclip-ppr-20.kmb',
+    bbox: [-15.35, -7, 0, 15.8, 7, 29],
+    tris: 1212,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr',
+      d: 20,
+      L: 30,
+      H: 29,
+      axis: 18,
+      seat: 20.5,
+      w: 14,
+      U: 27.21
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 282024,
+    n: 11708
+  },
+  {
+    id: 'pclip-ppr-25',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø25 (одинарная)',
+    def: false,
+    file: 'pclip-ppr-25.kmb',
+    bbox: [-17.85, -8.75, 0, 18.3, 8.75, 35.5],
+    tris: 1188,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr',
+      d: 25,
+      L: 35,
+      H: 35.5,
+      axis: 21,
+      seat: 25.5,
+      w: 17.5,
+      U: 31.75
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 293732,
+    n: 11532
+  },
+  {
+    id: 'pclip-ppr-32',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø32 (одинарная)',
+    def: false,
+    file: 'pclip-ppr-32.kmb',
+    bbox: [-23.35, -10, 0, 23.8, 10, 43],
+    tris: 1198,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr',
+      d: 32,
+      L: 46,
+      H: 43,
+      axis: 25,
+      seat: 32.5,
+      w: 20,
+      U: 41.72
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 305264,
+    n: 11628
+  },
+  {
+    id: 'pclip-ppr-40',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø40 (одинарная)',
+    def: false,
+    file: 'pclip-ppr-40.kmb',
+    bbox: [-28.35, -10, 0, 28.8, 10, 52],
+    tris: 1198,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr',
+      d: 40,
+      L: 56,
+      H: 52,
+      axis: 30,
+      seat: 40.5,
+      w: 20,
+      U: 50.79
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 316892,
+    n: 11616
+  },
+  {
+    id: 'pclip-ppr-50',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø50 (одинарная)',
+    def: false,
+    file: 'pclip-ppr-50.kmb',
+    bbox: [-33.85, -10, 0, 34.3, 10, 60],
+    tris: 1172,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr',
+      d: 50,
+      L: 67,
+      H: 60,
+      axis: 35,
+      seat: 50.5,
+      w: 20,
+      U: 60.77
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 328508,
+    n: 11364
+  },
+  {
+    id: 'pclip-ppr2-20',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø20 двойная',
+    def: false,
+    file: 'pclip-ppr2-20.kmb',
+    bbox: [-34.5, -7, 0, 34.5, 7, 29],
+    tris: 1522,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr2',
+      d: 20,
+      L: 69,
+      L1: 40,
+      H: 29,
+      axis: 18,
+      seat: 20.5,
+      w: 14,
+      U: 29,
+      xi: 5.5
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 339872,
+    n: 14540
+  },
+  {
+    id: 'pclip-ppr2-25',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø25 двойная',
+    def: false,
+    file: 'pclip-ppr2-25.kmb',
+    bbox: [-40, -8.75, 0, 40, 8.75, 35],
+    tris: 1496,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr2',
+      d: 25,
+      L: 80,
+      L1: 45,
+      H: 35,
+      axis: 21,
+      seat: 25.5,
+      w: 17.5,
+      U: 35,
+      xi: 5
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 354412,
+    n: 14292
+  },
+  {
+    id: 'pclip-ppr2-32',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Опора-клипса для труб PPR Ø32 двойная',
+    def: false,
+    file: 'pclip-ppr2-32.kmb',
+    bbox: [-47, -10, 0, 47, 10, 42],
+    tris: 1512,
+    parts: ['body', 'screw'],
+    meta: {
+      kind: 'ppr2',
+      d: 32,
+      L: 94,
+      L1: 52,
+      H: 42,
+      axis: 26,
+      seat: 32.5,
+      w: 20,
+      U: 42,
+      xi: 5
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 368704,
+    n: 14408
+  },
+  {
+    id: 'pclip-tm-04',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка TM-04',
+    def: false,
+    file: 'pclip-tm-04.kmb',
+    bbox: [-36.25, 0, 0, 36.25, 17, 7.5],
+    tris: 4942,
+    parts: ['body'],
+    meta: {
+      kind: 'tm',
+      d: 4,
+      P: 6,
+      L: 72.5,
+      n: 12,
+      W: 17,
+      axis: 5,
+      H: 7.5,
+      hole: 2.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 383112,
+    n: 48340
+  },
+  {
+    id: 'pclip-tm-06',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка TM-06',
+    def: false,
+    file: 'pclip-tm-06.kmb',
+    bbox: [-45.75, 0, 0, 45.75, 21, 10],
+    tris: 4942,
+    parts: ['body'],
+    meta: {
+      kind: 'tm',
+      d: 6,
+      P: 7.5,
+      L: 91.5,
+      n: 12,
+      W: 21,
+      axis: 6.5,
+      H: 10,
+      hole: 2.8
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 431452,
+    n: 48340
+  },
+  {
+    id: 'pclip-tm-08',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка TM-08',
+    def: false,
+    file: 'pclip-tm-08.kmb',
+    bbox: [-38.75, 0, 0, 38.75, 23, 12],
+    tris: 3324,
+    parts: ['body'],
+    meta: {
+      kind: 'tm',
+      d: 8,
+      P: 9.5,
+      L: 77.5,
+      n: 8,
+      W: 23,
+      axis: 7.5,
+      H: 12,
+      hole: 2.8
+    },
+    ports: [],
+    pk: 'plumbing-pclip',
+    o: 479792,
+    n: 32512
+  },
+  {
+    id: 'pclip-tm-10',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка TM-10',
+    def: false,
+    file: 'pclip-tm-10.kmb',
+    bbox: [-38.75, 0, 0, 38.75, 25, 14.3],
+    tris: 2662,
+    parts: ['body'],
+    meta: {
+      kind: 'tm',
+      d: 10,
+      P: 12.5,
+      L: 77.5,
+      n: 6,
+      W: 25,
+      axis: 8.8,
+      H: 14.3,
+      hole: 3.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip-2',
+    o: 0,
+    n: 26096
+  },
+  {
+    id: 'pclip-tm-12',
+    section: 'plumbing',
+    type: 'pclip',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Держатель-гребёнка TM-12',
+    def: false,
+    file: 'pclip-tm-12.kmb',
+    bbox: [-46.5, 0, 0, 46.5, 25, 16.3],
+    tris: 2638,
+    parts: ['body'],
+    meta: {
+      kind: 'tm',
+      d: 12,
+      P: 15,
+      L: 93,
+      n: 6,
+      W: 25,
+      axis: 9.8,
+      H: 16.3,
+      hole: 3.2
+    },
+    ports: [],
+    pk: 'plumbing-pclip-2',
+    o: 26096,
+    n: 25804
+  },
+  {
     id: 'peerless-sf640',
     section: 'furniture',
     type: 'tvfix',
@@ -37381,8 +38125,8 @@ export const LIBMODELS = [
       src: '01751 DN40 Соединительный хомут POLO-KAL NG ASV'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 0,
+    pk: 'plumbing-pclip-2',
+    o: 55712,
     n: 61952
   },
   {
@@ -37409,8 +38153,8 @@ export const LIBMODELS = [
       src: '01752 DN50 Соединительный хомут POLO-KAL NG ASV'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 61952,
+    pk: 'plumbing-pclip-2',
+    o: 117664,
     n: 62564
   },
   {
@@ -37437,8 +38181,8 @@ export const LIBMODELS = [
       src: '01754 DN90 Соединительный хомут POLO-KAL NG ASV'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 124516,
+    pk: 'plumbing-pclip-2',
+    o: 180228,
     n: 62944
   },
   {
@@ -37465,8 +38209,8 @@ export const LIBMODELS = [
       src: '01755 DN110 Соединительный хомут POLO-KAL NG ASV'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 187460,
+    pk: 'plumbing-pclip-2',
+    o: 243172,
     n: 63164
   },
   {
@@ -37504,8 +38248,8 @@ export const LIBMODELS = [
       src: '01810 DN40_50xM10 Крепежный хомут POLO-CLIP'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 250624,
+    pk: 'plumbing-pclip-2',
+    o: 306336,
     n: 29088
   },
   {
@@ -37543,8 +38287,8 @@ export const LIBMODELS = [
       src: '01811 DN40_50xM8 Крепежный хомут POLO-CLIP'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 279712,
+    pk: 'plumbing-pclip-2',
+    o: 335424,
     n: 29084
   },
   {
@@ -37582,8 +38326,8 @@ export const LIBMODELS = [
       src: '01812 DN90_110xM8 Крепежный хомут POLO-CLIP'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 308796,
+    pk: 'plumbing-pclip-2',
+    o: 364508,
     n: 25660
   },
   {
@@ -37621,8 +38365,8 @@ export const LIBMODELS = [
       src: '01815 DN90_110xM10 Крепежный хомут POLO-CLIP'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 334456,
+    pk: 'plumbing-pclip-2',
+    o: 390168,
     n: 25664
   },
   {
@@ -37660,8 +38404,8 @@ export const LIBMODELS = [
       src: '01854 DN90_110 Крепежный шумопоглощающий хомут POLO-CLIP HS PKEHP'
     },
     ports: [],
-    pk: 'plumbing-sfit',
-    o: 360120,
+    pk: 'plumbing-pclip-2',
+    o: 415832,
     n: 98888
   },
   {
@@ -37690,7 +38434,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'plumbing-sfit',
-    o: 459008,
+    o: 0,
     n: 22812
   },
   {
@@ -37719,7 +38463,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'plumbing-sfit',
-    o: 481820,
+    o: 22812,
     n: 6848
   },
   {
@@ -37765,8 +38509,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 0,
+    pk: 'plumbing-sfit',
+    o: 29660,
     n: 46708
   },
   {
@@ -37812,8 +38556,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 46708,
+    pk: 'plumbing-sfit',
+    o: 76368,
     n: 46708
   },
   {
@@ -37859,8 +38603,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 93416,
+    pk: 'plumbing-sfit',
+    o: 123076,
     n: 46660
   },
   {
@@ -37906,8 +38650,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 140076,
+    pk: 'plumbing-sfit',
+    o: 169736,
     n: 46660
   },
   {
@@ -37953,8 +38697,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 186736,
+    pk: 'plumbing-sfit',
+    o: 216396,
     n: 46660
   },
   {
@@ -38000,8 +38744,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 233396,
+    pk: 'plumbing-sfit',
+    o: 263056,
     n: 46660
   },
   {
@@ -38047,8 +38791,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 280056,
+    pk: 'plumbing-sfit',
+    o: 309716,
     n: 46660
   },
   {
@@ -38094,8 +38838,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 41.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 326716,
+    pk: 'plumbing-sfit',
+    o: 356376,
     n: 46660
   },
   {
@@ -38141,8 +38885,8 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 47.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 373376,
+    pk: 'plumbing-sfit',
+    o: 403036,
     n: 46004
   },
   {
@@ -38188,8 +38932,8 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 47.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-2',
-    o: 419380,
+    pk: 'plumbing-sfit',
+    o: 449040,
     n: 46004
   },
   {
@@ -38236,7 +38980,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-sfit-2',
-    o: 465384,
+    o: 0,
     n: 45980
   },
   {
@@ -38282,8 +39026,8 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 47.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 0,
+    pk: 'plumbing-sfit-2',
+    o: 45980,
     n: 45980
   },
   {
@@ -38329,8 +39073,8 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 47.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 45980,
+    pk: 'plumbing-sfit-2',
+    o: 91960,
     n: 45980
   },
   {
@@ -38376,8 +39120,8 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 47.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 91960,
+    pk: 'plumbing-sfit-2',
+    o: 137940,
     n: 45980
   },
   {
@@ -38423,8 +39167,8 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 47.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 137940,
+    pk: 'plumbing-sfit-2',
+    o: 183920,
     n: 45980
   },
   {
@@ -38470,8 +39214,8 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 47.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 183920,
+    pk: 'plumbing-sfit-2',
+    o: 229900,
     n: 45980
   },
   {
@@ -38517,8 +39261,8 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 229900,
+    pk: 'plumbing-sfit-2',
+    o: 275880,
     n: 46920
   },
   {
@@ -38564,8 +39308,8 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 276820,
+    pk: 'plumbing-sfit-2',
+    o: 322800,
     n: 46752
   },
   {
@@ -38611,8 +39355,8 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 323572,
+    pk: 'plumbing-sfit-2',
+    o: 369552,
     n: 46752
   },
   {
@@ -38658,8 +39402,8 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 370324,
+    pk: 'plumbing-sfit-2',
+    o: 416304,
     n: 46680
   },
   {
@@ -38705,8 +39449,8 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-3',
-    o: 417004,
+    pk: 'plumbing-sfit-2',
+    o: 462984,
     n: 46680
   },
   {
@@ -38753,7 +39497,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-sfit-3',
-    o: 463684,
+    o: 0,
     n: 46680
   },
   {
@@ -38799,8 +39543,8 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 0,
+    pk: 'plumbing-sfit-3',
+    o: 46680,
     n: 46680
   },
   {
@@ -38846,8 +39590,8 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 46680,
+    pk: 'plumbing-sfit-3',
+    o: 93360,
     n: 46680
   },
   {
@@ -38893,8 +39637,8 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 67 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 93360,
+    pk: 'plumbing-sfit-3',
+    o: 140040,
     n: 46752
   },
   {
@@ -38940,8 +39684,8 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 140112,
+    pk: 'plumbing-sfit-3',
+    o: 186792,
     n: 46836
   },
   {
@@ -38987,8 +39731,8 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 186948,
+    pk: 'plumbing-sfit-3',
+    o: 233628,
     n: 46788
   },
   {
@@ -39034,8 +39778,8 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 233736,
+    pk: 'plumbing-sfit-3',
+    o: 280416,
     n: 46740
   },
   {
@@ -39081,8 +39825,8 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 280476,
+    pk: 'plumbing-sfit-3',
+    o: 327156,
     n: 46724
   },
   {
@@ -39128,8 +39872,8 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 327200,
+    pk: 'plumbing-sfit-3',
+    o: 373880,
     n: 46724
   },
   {
@@ -39175,8 +39919,8 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 373924,
+    pk: 'plumbing-sfit-3',
+    o: 420604,
     n: 46716
   },
   {
@@ -39222,8 +39966,8 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-4',
-    o: 420640,
+    pk: 'plumbing-sfit-3',
+    o: 467320,
     n: 46676
   },
   {
@@ -39270,7 +40014,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-sfit-4',
-    o: 467316,
+    o: 0,
     n: 46676
   },
   {
@@ -39316,8 +40060,8 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 59.4 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 0,
+    pk: 'plumbing-sfit-4',
+    o: 46676,
     n: 46740
   },
   {
@@ -39379,8 +40123,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 46740,
+    pk: 'plumbing-sfit-4',
+    o: 93416,
     n: 53960
   },
   {
@@ -39442,8 +40186,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 100700,
+    pk: 'plumbing-sfit-4',
+    o: 147376,
     n: 56540
   },
   {
@@ -39505,8 +40249,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 157240,
+    pk: 'plumbing-sfit-4',
+    o: 203916,
     n: 57860
   },
   {
@@ -39568,8 +40312,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 215100,
+    pk: 'plumbing-sfit-4',
+    o: 261776,
     n: 60440
   },
   {
@@ -39631,8 +40375,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 275540,
+    pk: 'plumbing-sfit-4',
+    o: 322216,
     n: 63040
   },
   {
@@ -39694,8 +40438,8 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 338580,
+    pk: 'plumbing-sfit-4',
+    o: 385256,
     n: 53316
   },
   {
@@ -39757,8 +40501,8 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-5',
-    o: 391896,
+    pk: 'plumbing-sfit-4',
+    o: 438572,
     n: 55892
   },
   {
@@ -39821,7 +40565,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-sfit-5',
-    o: 447788,
+    o: 0,
     n: 57216
   },
   {
@@ -39883,8 +40627,8 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 0,
+    pk: 'plumbing-sfit-5',
+    o: 57216,
     n: 59800
   },
   {
@@ -39946,8 +40690,8 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 59800,
+    pk: 'plumbing-sfit-5',
+    o: 117016,
     n: 62396
   },
   {
@@ -40009,8 +40753,8 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 122196,
+    pk: 'plumbing-sfit-5',
+    o: 179412,
     n: 52452
   },
   {
@@ -40072,8 +40816,8 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 174648,
+    pk: 'plumbing-sfit-5',
+    o: 231864,
     n: 55032
   },
   {
@@ -40135,8 +40879,8 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 229680,
+    pk: 'plumbing-sfit-5',
+    o: 286896,
     n: 56356
   },
   {
@@ -40198,8 +40942,8 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 286036,
+    pk: 'plumbing-sfit-5',
+    o: 343252,
     n: 58944
   },
   {
@@ -40261,8 +41005,8 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 344980,
+    pk: 'plumbing-sfit-5',
+    o: 402196,
     n: 61536
   },
   {
@@ -40324,8 +41068,8 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-6',
-    o: 406516,
+    pk: 'plumbing-sfit-5',
+    o: 463732,
     n: 52460
   },
   {
@@ -40388,7 +41132,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-sfit-6',
-    o: 458976,
+    o: 0,
     n: 55036
   },
   {
@@ -40450,8 +41194,8 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-7',
-    o: 0,
+    pk: 'plumbing-sfit-6',
+    o: 55036,
     n: 56356
   },
   {
@@ -40513,8 +41257,8 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-7',
-    o: 56356,
+    pk: 'plumbing-sfit-6',
+    o: 111392,
     n: 58948
   },
   {
@@ -40576,8 +41320,8 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-7',
-    o: 115304,
+    pk: 'plumbing-sfit-6',
+    o: 170340,
     n: 61536
   },
   {
@@ -40656,8 +41400,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-7',
-    o: 176840,
+    pk: 'plumbing-sfit-6',
+    o: 231876,
     n: 93120
   },
   {
@@ -40736,8 +41480,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-7',
-    o: 269960,
+    pk: 'plumbing-sfit-6',
+    o: 324996,
     n: 93116
   },
   {
@@ -40816,8 +41560,8 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-7',
-    o: 363076,
+    pk: 'plumbing-sfit-6',
+    o: 418112,
     n: 93100
   },
   {
@@ -40896,7 +41640,7 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-8',
+    pk: 'plumbing-sfit-7',
     o: 0,
     n: 91308
   },
@@ -40976,7 +41720,7 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-8',
+    pk: 'plumbing-sfit-7',
     o: 91308,
     n: 90104
   },
@@ -41056,7 +41800,7 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-8',
+    pk: 'plumbing-sfit-7',
     o: 181412,
     n: 93096
   },
@@ -41136,7 +41880,7 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-8',
+    pk: 'plumbing-sfit-7',
     o: 274508,
     n: 93088
   },
@@ -41216,7 +41960,7 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-8',
+    pk: 'plumbing-sfit-7',
     o: 367596,
     n: 93092
   },
@@ -41296,7 +42040,7 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-9',
+    pk: 'plumbing-sfit-8',
     o: 0,
     n: 91824
   },
@@ -41376,7 +42120,7 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-9',
+    pk: 'plumbing-sfit-8',
     o: 91824,
     n: 91820
   },
@@ -41456,7 +42200,7 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-9',
+    pk: 'plumbing-sfit-8',
     o: 183644,
     n: 91808
   },
@@ -41536,7 +42280,7 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-9',
+    pk: 'plumbing-sfit-8',
     o: 275452,
     n: 91156
   },
@@ -41616,7 +42360,7 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-9',
+    pk: 'plumbing-sfit-8',
     o: 366608,
     n: 91152
   },
@@ -41696,7 +42440,7 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-10',
+    pk: 'plumbing-sfit-9',
     o: 0,
     n: 91152
   },
@@ -41776,7 +42520,7 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-10',
+    pk: 'plumbing-sfit-9',
     o: 91152,
     n: 90104
   },
@@ -41856,7 +42600,7 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-10',
+    pk: 'plumbing-sfit-9',
     o: 181256,
     n: 90100
   },
@@ -41936,7 +42680,7 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-10',
+    pk: 'plumbing-sfit-9',
     o: 271356,
     n: 95604
   },
@@ -42016,7 +42760,7 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-10',
+    pk: 'plumbing-sfit-9',
     o: 366960,
     n: 95684
   },
@@ -42114,7 +42858,7 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-11',
+    pk: 'plumbing-sfit-10',
     o: 0,
     n: 135292
   },
@@ -42212,7 +42956,7 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-11',
+    pk: 'plumbing-sfit-10',
     o: 135292,
     n: 134560
   },
@@ -42277,7 +43021,7 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-11',
+    pk: 'plumbing-sfit-10',
     o: 269852,
     n: 15660
   },
@@ -42342,7 +43086,7 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-11',
+    pk: 'plumbing-sfit-10',
     o: 285512,
     n: 15668
   },
@@ -42407,7 +43151,7 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-11',
+    pk: 'plumbing-sfit-10',
     o: 301180,
     n: 16800
   },
@@ -42505,7 +43249,7 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-11',
+    pk: 'plumbing-sfit-10',
     o: 317980,
     n: 141228
   },
@@ -42570,7 +43314,7 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-11',
+    pk: 'plumbing-sfit-10',
     o: 459208,
     n: 16796
   },
@@ -42649,7 +43393,7 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 0,
     n: 99964
   },
@@ -42711,7 +43455,7 @@ export const LIBMODELS = [
         n: 'Ø40, раструб: труба упирается на 43.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 99964,
     n: 74696
   },
@@ -42773,7 +43517,7 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 174660,
     n: 74700
   },
@@ -42835,7 +43579,7 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 249360,
     n: 74700
   },
@@ -42897,7 +43641,7 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 324060,
     n: 74716
   },
@@ -42942,7 +43686,7 @@ export const LIBMODELS = [
         n: 'Ø40, гладкий конец: в раструб трубы на 32.5 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 398776,
     n: 11528
   },
@@ -42987,7 +43731,7 @@ export const LIBMODELS = [
         n: 'Ø50, гладкий конец: в раструб трубы на 37 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 410304,
     n: 11512
   },
@@ -43032,7 +43776,7 @@ export const LIBMODELS = [
         n: 'Ø110, гладкий конец: в раструб трубы на 51.7 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 421816,
     n: 11516
   },
@@ -43077,7 +43821,7 @@ export const LIBMODELS = [
         n: 'Ø90, гладкий конец: в раструб трубы на 47 мм'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 433332,
     n: 11508
   },
@@ -43139,7 +43883,7 @@ export const LIBMODELS = [
         n: 'Ø110, длинный раструб: труба входит на E = 110 мм (техруководство, стр. 33)'
       }
     ],
-    pk: 'plumbing-sfit-12',
+    pk: 'plumbing-sfit-11',
     o: 444840,
     n: 64772
   },
@@ -43205,7 +43949,7 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-13',
+    pk: 'plumbing-sfit-12',
     o: 0,
     n: 114108
   },
@@ -43271,7 +44015,7 @@ export const LIBMODELS = [
         n: 'Ø110, раструб: труба упирается на 66 мм'
       }
     ],
-    pk: 'plumbing-sfit-13',
+    pk: 'plumbing-sfit-12',
     o: 114108,
     n: 116396
   },
@@ -43337,7 +44081,7 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-13',
+    pk: 'plumbing-sfit-12',
     o: 230504,
     n: 116668
   },
@@ -43394,7 +44138,7 @@ export const LIBMODELS = [
         n: 'резьба ½″ (ниппель): подвод конденсата'
       }
     ],
-    pk: 'plumbing-sfit-13',
+    pk: 'plumbing-sfit-12',
     o: 347172,
     n: 24304
   },
@@ -43451,7 +44195,7 @@ export const LIBMODELS = [
         n: 'резьба ½″ (ниппель): подвод конденсата'
       }
     ],
-    pk: 'plumbing-sfit-13',
+    pk: 'plumbing-sfit-12',
     o: 371476,
     n: 24296
   },
@@ -43508,7 +44252,7 @@ export const LIBMODELS = [
         n: 'резьба ½″ (ниппель): подвод конденсата'
       }
     ],
-    pk: 'plumbing-sfit-13',
+    pk: 'plumbing-sfit-12',
     o: 395772,
     n: 24440
   },
@@ -43605,7 +44349,7 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-14',
+    pk: 'plumbing-sfit-13',
     o: 0,
     n: 141284
   },
@@ -43702,7 +44446,7 @@ export const LIBMODELS = [
         n: 'Ø50, раструб: труба упирается на 48.9 мм'
       }
     ],
-    pk: 'plumbing-sfit-14',
+    pk: 'plumbing-sfit-13',
     o: 141284,
     n: 141284
   },
@@ -43781,7 +44525,7 @@ export const LIBMODELS = [
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
       }
     ],
-    pk: 'plumbing-sfit-14',
+    pk: 'plumbing-sfit-13',
     o: 282568,
     n: 50900
   },
@@ -57857,8 +58601,8 @@ export const LIBMODELS = [
         n: 'угловой паз: центр круглой полости (радиус 4,25 мм), центр на 4,6 мм глубже лица; dir — к углу сечения (устье паза 9,2 мм по диагонали); в паз заходит лапка уголка 9010002'
       }
     ],
-    pk: 'plumbing-mftnk',
-    o: 479576,
+    pk: 'plumbing-pclip-2',
+    o: 51900,
     n: 3812
   },
   {
@@ -58943,8 +59687,8 @@ export const LIBPACKS = {
     h: '1d57fa02c2285d71'
   },
   'electrical-din-5': {
-    n: 395720,
-    h: '8cab5eab72751907'
+    n: 451392,
+    h: '51360c67410d712f'
   },
   'electrical-lug': {
     n: 408324,
@@ -59683,62 +60427,66 @@ export const LIBPACKS = {
     h: 'ad141c2a33e15e9a'
   },
   'plumbing-mftnk': {
-    n: 483388,
-    h: '392094e0d705b9d0'
+    n: 479576,
+    h: '118b4e7a4e540087'
+  },
+  'plumbing-pclip': {
+    n: 512304,
+    h: '51a0f74a208fef8c'
+  },
+  'plumbing-pclip-2': {
+    n: 514720,
+    h: '73657d28a913c4c4'
   },
   'plumbing-sfit': {
-    n: 488668,
-    h: '778286c58c16fb5e'
+    n: 495044,
+    h: 'c749edec1dbc6e90'
   },
   'plumbing-sfit-2': {
-    n: 511364,
-    h: '1bf0a360401c0807'
+    n: 509664,
+    h: '5408d5efad8b1afb'
   },
   'plumbing-sfit-3': {
-    n: 510364,
-    h: 'e4f9b7eae77e3bd6'
+    n: 513996,
+    h: 'd07fd0236feb12cf'
   },
   'plumbing-sfit-4': {
-    n: 513992,
-    h: '44cae2ca7538458a'
+    n: 494464,
+    h: 'c59e45762f84e49f'
   },
   'plumbing-sfit-5': {
-    n: 505004,
-    h: '11e40bc0ce6ceca3'
+    n: 516192,
+    h: 'fdbe5aa4fbebb2f8'
   },
   'plumbing-sfit-6': {
-    n: 514012,
-    h: '1cabf205d2aa5319'
+    n: 511212,
+    h: '46076047ea767716'
   },
   'plumbing-sfit-7': {
-    n: 456176,
-    h: '69972315098918f0'
-  },
-  'plumbing-sfit-8': {
     n: 460688,
     h: '6de2edf30b571763'
   },
-  'plumbing-sfit-9': {
+  'plumbing-sfit-8': {
     n: 457760,
     h: '271784f85b4e7f18'
   },
-  'plumbing-sfit-10': {
+  'plumbing-sfit-9': {
     n: 462644,
     h: '36019890d7e004f4'
   },
-  'plumbing-sfit-11': {
+  'plumbing-sfit-10': {
     n: 476004,
     h: '3d4d875992ce0458'
   },
-  'plumbing-sfit-12': {
+  'plumbing-sfit-11': {
     n: 509612,
     h: '5bd1c5f4b74a4ab4'
   },
-  'plumbing-sfit-13': {
+  'plumbing-sfit-12': {
     n: 420212,
     h: '2242180b3a764c37'
   },
-  'plumbing-sfit-14': {
+  'plumbing-sfit-13': {
     n: 433548,
     h: '7a188375d6d4eab8'
   },

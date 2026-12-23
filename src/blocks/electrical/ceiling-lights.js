@@ -9,7 +9,7 @@ import { P, add, inPoly, mul, nrm, sub } from '../../core/geom.js';
 import { MB } from '../../core/mesh.js';
 import { query } from '../../core/query.js';
 import { themeState } from '../../ui/theme.js';
-import { SH_T, ceilLayout, offsetPolyline } from '../building/index.js';
+import { ceilLayout, ceilTh, offsetPolyline } from '../building/index.js';
 import { DEVK } from '../routing/index.js';
 import { hexA, pathPoly, w2s } from '../view2d/index.js';
 import { groupAddMesh, meshGroup } from '../view3d/index.js';
@@ -56,7 +56,7 @@ export function spotHits(c, d) {
 }
 function ceilExtras(c, mb) {
   const z = c.z;
-  const th = c.kind === 'gkl' ? SH_T * (c.layers || 1) : 2;
+  const th = c.kind === 'gkl' ? ceilTh(c) : 2;
   const lights = ceilLights(c);
   const top = z + (c.gap || 100);
   for (const d of lights) {

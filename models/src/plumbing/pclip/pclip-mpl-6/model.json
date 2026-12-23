@@ -1,0 +1,51 @@
+{
+  "id": "pclip-mpl-6",
+  "section": "plumbing",
+  "type": "pclip",
+  "brand": "уточнить",
+  "art": "уточнить",
+  "name": "Держатель-гребёнка MPL 6",
+  "source": "SolidCraft model (cl1, 2026-12-24, tools/sc-clips.py builds the body and the mesh from one list of operations). Owner drawing mpl_draw (table D L A d P N). MPL 10: N reads 4, but L 172 = 9 x 17.5 + 14.5 - 10 sections as on the drawing. Height of the axis, walls and lips by the photo - estimated. Item frame: x across the pipe, y along it, z from the base to the pipe; origin on the base plane under the pipe axis (a double: the middle between the pipes).",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "parts": [
+    {
+      "id": "body",
+      "tag": "Держатель-гребёнка MPL 6",
+      "select": {
+        "mat": [
+          "s0",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6",
+          "s7",
+          "s8",
+          "s9"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "kind": "mpl",
+    "d": 6,
+    "L": 115,
+    "A": 19,
+    "hole": 2.5,
+    "P": 11.5,
+    "n": 10,
+    "axis": 7.2
+  },
+  "ports": []
+}

@@ -7,11 +7,13 @@
  *   (PPR_CLIP; the picture is small, the values marked «?» in the knowledge base are read with doubt).
  * - PE-Xc (PEX): the comb holder — a strip of U sections with a screw hole in each, cut to the number of pipes (one pipe — one section).
  *   The drawings of the owner cover tubes Ø4–14 (TM, MPL: pitch = D + 8…8.5, width 19); Ø16 / 20 / 25 are taken by the same rule (PEX_HOLD).
+ * The holders are the library models of plumbing/pclip (pipe-holder-models.js); the profiles below are drawn while a model is not loaded.
  * The places are those of the modular clips of a bundle (pipe-bundles.js) and of the single clamps of a level run (pipe-network.js).
  */
 import { documentState } from '../../core/document.js';
 import { pipeCross } from './crossings.js';
 import { pipeModuleClips } from './pipe-bundles.js';
+import { holderModelPut, holderModelsKey } from './pipe-holder-models.js';
 import { pipeClampFix, pipeTeesOf } from './pipe-network.js';
 import { pipeModules } from './pipes.js';
 
@@ -20,14 +22,14 @@ const PPR_CLIP = {
   single: {
     20: { L: 30, H: 29, a: 18 },
     25: { L: 35, H: 35.5, a: 21 },
-    32: { L: 45, H: 43, a: 25 },
+    32: { L: 46, H: 43, a: 25 },
     40: { L: 56, H: 52, a: 30 },
     50: { L: 67, H: 60, a: 35 }
   },
   double: {
     20: { L: 69, L1: 40, H: 29, a: 18 },
     25: { L: 80, L1: 45, H: 35, a: 21 },
-    32: { L: 94, L1: 49, H: 42, a: 25 }
+    32: { L: 94, L1: 52, H: 42, a: 26 }
   }
 };
 /** Comb holder of PEX pipes: the pitch of the sections for a pipe Ø d (D + 8.5, as MPL 12 / 14) and the width of the strip along the pipe. */
@@ -162,6 +164,8 @@ export function pipeHolders(e) {
 export function holderTakesClamp(e, c) {
   return !!holderKind(e) && c.kind === 'plain' && Math.abs(c.u[2]) <= 0.5;
 }
+/** The key of the readiness of the holder models of the pipe (XT.pipe.k3; a loaded model rebuilds the pipe). */
+export const holderKey = e => holderModelsKey(holderKind(e), e.d);
 /** Specification rows of the holders of the pipe: [{ key, name, q }]. */
 export function holderRows(e) {
   const n = { s: 0, d: 0, x: 0 };
@@ -407,7 +411,8 @@ export const holderTop = (kind, d) => (kind === 'ppr' ? pprSingle(d).a : d / 2 +
  */
 export function holderDrawOne(mb, kind, d, p, U, W) {
   const half = d / 2 + PEX_HOLD.gap / 2;
-  const h = { p, U, W, N: hcross(U, W), d, wL: half, wR: half, first: true, last: true };
+  const h = { t: kind === 'ppr' ? 's' : 'x', p, U, W, N: hcross(U, W), d, wL: half, wR: half, first: true, last: true };
+  if (holderModelPut(mb, h)) return;
   if (kind === 'ppr') {
     const c = pprSingle(d),
       w = Math.max(14, Math.min(20, d * 0.7));
@@ -431,6 +436,7 @@ export function drawHolders(mb, e, at) {
       if (!q) continue;
       h = { ...h, p: q.p };
     }
+    if (holderModelPut(mb, h)) continue;
     if (h.t === 's') {
       const c = pprSingle(h.d),
         w = Math.max(14, Math.min(20, h.d * 0.7));

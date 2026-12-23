@@ -5987,6 +5987,46 @@
       ],
       "nav": true,
       "from": "TASK-wa1"
+    },
+    {
+      "id": "nav-clip-models",
+      "target": {
+        "kind": "block",
+        "name": "plumbing"
+      },
+      "title": "Крепления гофры и труб (клипса, опора PP-R, гребёнка): модель, размеры, посадка",
+      "when": "нужно поменять форму или размер клипсы гофры, опоры PP-R, гребёнки PEX, добавить диаметр, разобраться, почему крепление рисуется по-старому",
+      "where": "tools/sc-clips.py (таблицы и сечения), tools/clip_mesh.py (сетка по списку операций), electrical/conduit-clips.js `CLIP_TABLE`, `clipPutModel`, `clipReady`; plumbing/pipe-holders.js `PPR_CLIP`, `PEX_HOLD`, `holderKey`; plumbing/pipe-holder-models.js `holderModelPut`, `holderModelsKey`",
+      "how": "размер — в двух таблицах (скрипт и программа), затем `python3 -B tools/sc-clips.py <id>` → `node tools/models.js` → тест 1920. Нарисованное крепление остаётся только запасным: файл не загружен, Ø вне таблицы, телефон (клипса). Готовность модели входит в 3D-ключ провода (`clipReady`) и трубы (`holderKey`) — без этого элемент не перестроится после загрузки. Старый проект: трубы не двигаются, двойная опора под чужой шаг меняет стойку между кожухами.",
+      "tests": [
+        "1920-cl1-clip-models",
+        "1921-cl1-clips-browser",
+        "836-pipe-holders",
+        "802-conduit-clips"
+      ],
+      "rules": [
+        "число — только с чертежа, допущение помечается"
+      ],
+      "nav": true,
+      "from": "TASK-cl1"
+    },
+    {
+      "id": "nav-finishes-fergipps",
+      "target": {
+        "kind": "block",
+        "name": "finishes"
+      },
+      "title": "Профиль производителя в потолке, полу, шве: зазор листа, прорезь в потолке, лента в пазу (Fergipps)",
+      "when": "Добавить или поправить сечение теневого профиля, плинтуса, скрытого карниза, световой линии; зазор ГКЛ у теневого профиля; профиль в поле потолка; лента в пазу профиля; линейная вытяжка ВП23",
+      "where": "tools/fergipps-profiles.js → finishes/fergipps-db.js; finishes/fergipps.js (`fgProf`, `fgSeat`, `fgCut`, `fgLed`, `fgSpec`, `fgSheetSvg`); finishes/ceiling-edges.js (`shadowTrimAt`, `ceilEdgeProfile`); building/slabs/ceilings.js (`profE`, `ceilTh`); finishes/curtains.js (`CRK.fg_*`); hvac/air-units.js (`plenGr`)",
+      "how": "Сечение — данные инструмента, код не меняется. Кромка листа = `seat` профиля: у стены её двигает `ceilShadowGaps`, в поле — `XT.trim.cut` (прорезь — отверстие, концы не доходят до кромки потолка на 7 мм, чтобы контур остался один). `cutFrame` с kind 'prof' — на кромке нет ПН и борта. Лента: `ledSegs` с третьим элементом {w,t,sec}, строку делает «Подсветка» (`XT.ledline.srcAdd`). Толщина листа потолка — `ceil.sht` (9,5 или 12,5)",
+      "tests": [
+        "1915-fergipps-profiles",
+        "1916-fergipps-browser"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "pf1 (профили interior-center.kz), 2026-12-24"
     }
   ]
 }
