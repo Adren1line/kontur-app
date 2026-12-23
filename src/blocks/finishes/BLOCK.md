@@ -140,7 +140,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/finishes/ceiling-edges.js` | 384 | What lies along the edges of a ceiling, and what follows from it: - corners of the outline: rounded, chamfered or notched (a quarter-circle cut out of an outer… |
+| `src/blocks/finishes/ceiling-edges.js` | 385 | What lies along the edges of a ceiling, and what follows from it: - corners of the outline: rounded, chamfered or notched (a quarter-circle cut out of an outer… |
 | `src/blocks/finishes/checks-finishes.js` | 216 | Checks of the finishes block (docs/validation.js runs them): tile layouts with narrow cuts, flush panels (chase, depth) in the wall zones, mirrors, curtain nic… |
 | `src/blocks/finishes/curtains.js` | 971 | Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling, ceiling plastic or aluminium rails, wall rods on brackets, wall profile rails,… |
 | `src/blocks/finishes/evroplast-db.js` | 20 | Сечения карнизов, плинтусов и молдингов Европласт (162 артикулов): генерируется tools/evroplast-profiles.js из DXF (models/inbox/evroplast) и models/src/interi… |
@@ -161,7 +161,7 @@
 | `src/blocks/finishes/trims.js` | 1164 | Transition elements: plinths, shadow gaps, cornices |
 | `src/blocks/finishes/ved-finishes.js` | 215 | Source of ведомостей «Ведомость отделки помещений»: по помещению — покрытие пола (материал, раскладка, размер), стяжка, потолки (registry blocks/spec/ved-model) |
 
-Итого: 20 модулей, 11313 строк.
+Итого: 20 модулей, 11314 строк.
 <!-- auto:end -->
 
 ## Инварианты

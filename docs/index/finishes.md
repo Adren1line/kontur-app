@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/finishes/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/finishes/ceiling-edges.js (384 строк)
+### src/blocks/finishes/ceiling-edges.js (385 строк)
 
 What lies along the edges of a ceiling, and what follows from it: - corners of the outline: rounded, chamfered or notched (a quarter-circle cut out of an outer…
 
@@ -14,18 +14,18 @@ What lies along the edges of a ceiling, and what follows from it: - corners of t
 | `ceilCorners` | 36 | э | Outline with its corners worked: {pts, curved (m of curved edge)} (building 1) |
 | `shadowGapOf` | 108 | — | The gap a shadow profile leaves between the wall and the sheet: the fin of a library section (Fergipps), else the property of the ceiling |
 | `shadowTrimAt` | 113 | — | The shadow profile (kind shadowC) that runs along more than half of the edge a→b of a ceiling, or undefined |
-| `shadowTrims` | 135 | — |  |
-| `ceilEdgeProfile` | 140 | в | The library profile that holds the edge a→b of a sheet (the edge after the gap): { back } — how far from the edge the body of the profile g… |
-| `ceilShadowGaps` | 154 | э | Edges along which a ceiling shadow profile runs move inward by the gap (the sheet stops short of the wall) (building 1) |
-| `ceilTopOf` | 194 | — |  |
-| `ceilSlabZ` | 196 | — | Top of the space over a ceiling: the slab bottom (z + gap) |
-| `nicheTop` | 198 | в | Top of a niche: the highest of the ceilings that touch it plus its depth |
-| `ceilNicheTaken` | 205 | в | True when a ceiling takes the niche of the curtain rail with this id (a board of a plasterboard ceiling closes it) |
-| `ceilRuns` | 214 | — | Runs along the outline of a ceiling: [{a, b, len, kind: 'wall' \| 'ceil' \| 'niche' \| 'free', o (the other ceiling), z0, z1 (a board to draw,… |
-| `ceilBoards` | 350 | э | Boards of a ceiling (free edges up to the slab, steps to the neighbour): [{a, b, inw, z0, z1, len}] (building 1) |
-| `ceilGroup` | 356 | э | Plasterboard ceilings joined into one frame with e (sorted by id; [e] when alone or separate) (building 1) |
-| `ceilJointLen` | 371 | э | Length of the edges a ceiling shares with the ceilings of its joint frame, m (building 1) |
-| `ceilBoardsMesh` | 379 | э | 3D boards as prisms (thickness th, inside the outline) into a mesh builder (building 1) |
+| `shadowTrims` | 136 | — | The shadow profiles of the ceiling drawn in the project (trims of the kind shadowC with a line) |
+| `ceilEdgeProfile` | 141 | в | The library profile that holds the edge a→b of a sheet (the edge after the gap): { back } — how far from the edge the body of the profile g… |
+| `ceilShadowGaps` | 155 | э | Edges along which a ceiling shadow profile runs move inward by the gap (the sheet stops short of the wall) (building 1) |
+| `ceilTopOf` | 195 | — |  |
+| `ceilSlabZ` | 197 | — | Top of the space over a ceiling: the slab bottom (z + gap) |
+| `nicheTop` | 199 | в | Top of a niche: the highest of the ceilings that touch it plus its depth |
+| `ceilNicheTaken` | 206 | в | True when a ceiling takes the niche of the curtain rail with this id (a board of a plasterboard ceiling closes it) |
+| `ceilRuns` | 215 | — | Runs along the outline of a ceiling: [{a, b, len, kind: 'wall' \| 'ceil' \| 'niche' \| 'free', o (the other ceiling), z0, z1 (a board to draw,… |
+| `ceilBoards` | 351 | э | Boards of a ceiling (free edges up to the slab, steps to the neighbour): [{a, b, inw, z0, z1, len}] (building 1) |
+| `ceilGroup` | 357 | э | Plasterboard ceilings joined into one frame with e (sorted by id; [e] when alone or separate) (building 1) |
+| `ceilJointLen` | 372 | э | Length of the edges a ceiling shares with the ceilings of its joint frame, m (building 1) |
+| `ceilBoardsMesh` | 380 | э | 3D boards as prisms (thickness th, inside the outline) into a mesh builder (building 1) |
 
 ### src/blocks/finishes/checks-finishes.js (216 строк)
 

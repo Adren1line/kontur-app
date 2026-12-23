@@ -132,6 +132,7 @@ function shadowTrimAt(a, b, trims, tol = 40) {
     return false;
   });
 }
+/** The shadow profiles of the ceiling drawn in the project (trims of the kind shadowC with a line). */
 const shadowTrims = () => S.ents.filter(t => t.type === 'trim' && t.kind === 'shadowC' && t.pts && t.pts.length > 1);
 /**
  * The library profile that holds the edge a→b of a sheet (the edge after the gap): { back } — how far from the edge the body of the profile
