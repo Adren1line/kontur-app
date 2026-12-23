@@ -1,5 +1,6 @@
 setTimeout(()=>{try{window.__legacySample=false;sample("flat");documentState.docVer++;const out={};const dump=(k,ms)=>{out[k]=ms.map(m=>({pos:Array.from(m.pos),nor:m.smooth?Array.from(smoothNormals(m.pos)):null,color:m.color,op:m.op,smooth:!!m.smooth}))};
- meshGroup=(m)=>m;const cnt={};for(const e of S.ents)cnt[e.type]=(cnt[e.type]||0)+1;console.log('ents',JSON.stringify(cnt));
+ // a stand-in of the THREE group: a list of meshes; an assembly (the sewer riser of the sample) adds the groups of its parts to it
+ meshGroup=(m)=>Array.isArray(m)?Object.assign([...m],{add(g){if(Array.isArray(g))this.push(...g)},userData:{}}):m;const cnt={};for(const e of S.ents)cnt[e.type]=(cnt[e.type]||0)+1;console.log('ents',JSON.stringify(cnt));
  let fails=0;const all=[];for(const e of S.ents){try{const k=key3(e);if(k===null)continue;const g=build3(e);if(Array.isArray(g))all.push(...g)}catch(err){fails++;console.log('build fail',e.type,e.kind||'',err.message)}}console.log('3D built, fails',fails);
  issVer=-1;const V=validate();console.log('issues',V.length,V.filter(i=>i.lvl!=='info').slice(0,14).map(i=>i.lvl+':'+(byId(i.id)||{}).type+':'+i.msg.slice(0,70)).join('\n '));
  const sp=xSpec();console.log('spec',sp.map(([t,r])=>t+':'+r.length).join(', '));

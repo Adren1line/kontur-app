@@ -18,7 +18,7 @@ export const AG = {
   /** Log of runs: what was asked, how big, how long (to choose the limits later). */
   log: []
 };
-const AG_MODELS = { quick: 'claude-haiku-5-5', default: 'claude-sonnet-5-5', complex: 'claude-opus-5-5' };
+const AG_MODELS = { quick: 'claude-haiku-5-5', default: 'claude-sonnet-5-6', complex: 'claude-opus-5-6' };
 const AG_KEY = 'kontur.agent.apiKey';
 
 let agSamplerP = null;

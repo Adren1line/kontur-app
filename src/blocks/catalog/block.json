@@ -11,6 +11,7 @@
   ],
   "files": [
     "src/blocks/catalog/assets.js",
+    "src/blocks/catalog/backbox.js",
     "src/blocks/catalog/cafe-lib.js",
     "src/blocks/catalog/cafe-parts.js",
     "src/blocks/catalog/cafe-seating.js",

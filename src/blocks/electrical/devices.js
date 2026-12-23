@@ -7,10 +7,12 @@ import { migrate } from '../../app/migrate.js';
 import { S, view, visible } from '../../core/document.js';
 import { TAU, TFONT, ctx } from '../../core/env.js';
 import { add, clamp, mul } from '../../core/geom.js';
-import { byId, isKnauf, isRC } from '../building/index.js';
+import { byId } from '../building/index.js';
+import { backboxRecs } from '../catalog/index.js';
 import { DEVK } from '../routing/index.js';
 import { cGrp, cR, esc, xRows } from '../uikit/index.js';
 import { devTag, pathPoly, seg, w2s } from '../view2d/index.js';
+import { boxMarkOf, devBackbox } from './backboxes.js';
 import { SERIES, blkNorm, blkSeriesRows, defBlk, framePal, serKey } from './device-series.js';
 import { isLight, lightKeyOf, switchKeys } from './wiring.js';
 
@@ -34,14 +36,6 @@ export const MODK = {
   therm: { n: 'Терморегулятор тёплого пола', f: 'switch' },
   blank: { n: 'Заглушка', f: 'any' }
 };
-export const BOXK = {
-  auto: 'По стене (авто)',
-  brick: 'Подрозетник Ø68×45 для кирпича/блоков',
-  gkl: 'Подрозетник Ø68×45 для полых стен (ГКЛ)',
-  conc: 'Подрозетник Ø68×45 в бетон (бурение коронкой)',
-  deep: 'Подрозетник глубокий Ø68×60',
-  none: 'Без подрозетника (накладной монтаж)'
-};
 export const DEF_MODS = {
   sock1: ['s'],
   sock2: ['s', 's'],
@@ -57,18 +51,12 @@ export const DEF_MODS = {
   swx: ['swx'],
   dim: ['dim']
 };
-export function boxType(e) {
-  const b = e.blk || {};
-  if (b.box && b.box !== 'auto') return b.box;
-  const h = e.host != null ? byId(e.host) : null;
-  if (!h) return 'brick';
-  if (h.type === 'col') return 'conc';
-  if (h.type === 'wall') {
-    if (isKnauf(h)) return 'gkl';
-    if (isRC(h)) return 'conc';
-  }
-  return 'brick';
-}
+/** Choices of the property «Подрозетник»: by the wall, the boxes of the library, a surface mounted block. */
+const boxChoices = () => [
+  ['auto', 'По стене (авто)'],
+  ...backboxRecs().map(r => [r.meta.mark, r.meta.label]),
+  ['none', 'Без подрозетника (накладной монтаж)']
+];
 export function blkPanel(e) {
   const b = blkNorm(e.blk);
   const n = Math.max(1, b.posts | 0);
@@ -99,7 +87,7 @@ export function blkPanel(e) {
       );
     }
   }
-  const bt = boxType(e);
+  const bx = devBackbox(e);
   return cGrp(
     'Блок: рамка и механизмы',
     `${n}-пост. · ${b.orient === 'v' ? 'верт.' : 'гор.'}`,
@@ -129,9 +117,9 @@ export function blkPanel(e) {
     ]) +
       blkSeriesRows(e) +
       rows +
-      xRows(e, [['Подрозетник', 'blk.box', 's', Object.entries(BOXK)]]) +
-      cR('Принят', esc(BOXK[bt]).replace('Подрозетник ', '')) +
-      (n > 1 ? cR('Подрозетники', 'соединяемые, шаг 71 мм') : '')
+      xRows(e, [['Подрозетник', 'blk.box', 's', boxChoices()]]) +
+      cR('Принят', esc(bx ? bx.name.replace('Подрозетник ', '') : 'без подрозетника')) +
+      (n > 1 && bx ? cR('Подрозетники', `${n} шт, сцеплены замками, шаг ${bx.meta.pitch} мм`) : '')
   );
 }
 /** Called by the property forms after a `blk.*` field of a socket/switch block was edited. */
@@ -293,3 +281,7 @@ export function drawBlkPosts(e, G_) {
 migrate.step(() => {
   for (const e of S.ents) if (e.type === 'dev' && !e.blk && DEF_MODS[e.kind]) e.blk = defBlk(e.kind);
 }, 62);
+// the kinds of a box named by the material of the wall → the marks of the library boxes
+migrate.step(() => {
+  for (const e of S.ents) if (e.type === 'dev' && e.blk && e.blk.box) e.blk.box = boxMarkOf(e.blk.box);
+}, 97);

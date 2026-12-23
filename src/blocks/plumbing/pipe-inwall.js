@@ -8,6 +8,7 @@
  *   of a partition (error).
  * - A framed wall (plasterboard on a frame): the pipe runs in the cavity behind the sheets; a cross-piece (profile PN 28/27 by default, or a timber / plywood) is set between the studs at the height of the
  *   outlets, and every outlet gets a cut in the board.
+ * - An outlet on a TECE mounting plate (woutSeat): the axis of the pipe, the niche and the window of the cross-piece follow the sizes of the plate (mount-plates.js).
  * The module only reads the walls of the building block and the ports of the fixtures; the pipe data are not changed (the 3D path of the riser is shifted into the wall by pwPath, the plan,
  * the specification and the checks read the runs from pwRuns). Hooks of the pipe type (pipes.js): pipePath3 → pwPath, build3 → pwBuild3, draw → pwDraw, spec → pwSpec, panel → pwRows, k3 → pwKey.
  */
@@ -16,11 +17,14 @@ import { ctx } from '../../core/env.js';
 import { dist, dot, segPt, sub } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { computeType, coreOf, gklWall, isKnauf, isRC, typeOf, wallInfo } from '../building/index.js';
+import { devS } from '../routing/index.js';
 import { w2s } from '../view2d/index.js';
+import { mtpNiche } from './mount-plates.js';
 import { insTh } from './pipe-network.js';
 import { PSYS, pipeEnds, pipeZ, portAt, portsOf } from './pipes.js';
 import { gofra } from './plumb-parts.js';
 import { WV_ELB } from './wall-valve.js';
+import { woutSeat } from './water-outlet.js';
 
 const PW_MAT_N = { aer: 'газобетон', brick: 'кирпич', block: 'блоки', conc: 'монолит ЖБ', pgp: 'ПГП' };
 const PW_BAR_N = {
@@ -28,7 +32,7 @@ const PW_BAR_N = {
   wood: 'Брус 50×50 (закладная под водорозетки)',
   ply: 'Фанера 18 мм, полоса 150 мм (закладная под водорозетки)'
 };
-const PW_FADE = 200; // the length along the pipe over which the shift into the wall fades out, mm
+export const PW_FADE = 200; // the length along the pipe over which the shift into the wall fades out, mm
 const PW_HOLE = 50; // the cut in the board for a wall outlet, mm
 const PW_INSIDE = 8; // a port deeper than this under the face of the wall counts as inside the wall, mm
 /** Rounds a size up to a multiple of 5 mm (the chase is called 40×40, not 36×36). */
@@ -39,7 +43,7 @@ const pwMemo = new WeakMap();
 const pwMat = cls => PW_MAT_N[cls] || 'стена';
 
 /** Layers of the wall w on the side sd (+1 / −1): { fin (plaster / finish), sheets (boards behind it), } — the depth from the finished face to the first thing that is not a finish or a board. */
-function pwSide(w, sd) {
+export function pwSide(w, sd) {
   let y = w.th / 2;
   const ct = computeType(typeOf(w));
   const L = ct.layers.map(l => {
@@ -63,7 +67,7 @@ function pwSide(w, sd) {
 }
 
 /** The wall whose face the point E (a port in the plan) lies on (within 45 mm), with the side and the direction into the wall: { w, sd, u, n (into the wall), t (along the wall), off (how far the port stands off the finished face) } or null. */
-function pwHost(E, walls) {
+export function pwHost(E, walls) {
   let best = null,
     bd = 45,
     bo = 0;
@@ -134,8 +138,10 @@ export function pwRuns(e) {
         const s = pwSide(host.w, host.sd);
         ax = s.fin + s.sheets + od / 2 + 10;
       }
+      const seat = woutSeat(q.fix); // the TECE mounting plate of the outlet: the elbow stands where the plate holds it
       // an outlet of the wall (bar / bare): the pipe enters the elbow that is sunk by its length behind the finished face (wall-valve.js)
-      if (q.fix.kind === 'wout' && (q.fix.cfg || {}).mode !== 'mod') ax = Math.max(WV_ELB - host.off, od / 2 + 2);
+      if (q.fix.kind === 'wout' && (q.fix.cfg || {}).mode !== 'mod')
+        ax = Math.max((seat ? seat.fin - seat.axis : WV_ELB) - host.off, od / 2 + 2);
       runs.push({
         i: en.i,
         E: en.p,
@@ -148,8 +154,9 @@ export function pwRuns(e) {
         mat: frame ? 'ГКЛ' : pwMat(coreOf(host.w).cls),
         od,
         W: pwUp5(W),
-        D: pwUp5(D),
+        D: pwUp5(seat ? Math.max(D, ax + od / 2) : D),
         ax,
+        seat,
         hole: PW_HOLE
       });
     }
@@ -165,7 +172,16 @@ const pwHas = e => pwRuns(e).length > 0;
 export const pwKey = e =>
   pwRuns(e)
     .filter(r => r.inWall)
-    .map(r => [r.i, Math.round(r.ax), r.frame, r.zlo, r.zTop, e.wl || '', e.wlb || '']);
+    .map(r => [
+      r.i,
+      Math.round(r.ax),
+      r.frame,
+      r.zlo,
+      r.zTop,
+      e.wl || '',
+      e.wlb || '',
+      ...(r.seat ? [r.seat.art, Math.round(r.seat.y0), Math.round(r.seat.dx)] : [])
+    ]);
 
 /** The rows of the pipe panel: «Прокладка у стены» (and «Закладная» in a framed wall) — empty when the pipe has no riser to a wall port. */
 export function pwRows(e) {
@@ -198,11 +214,55 @@ export function pwRows(e) {
   ];
 }
 
+/** The points of a riser under an elbow the kit holds turned (720565: 8° outwards): along the axis of the elbow and the sound element, then back to the vertical; [] for a plain elbow or a short riser. */
+function pwLean(r) {
+  const st = r.seat;
+  if (!st || !st.tilt || r.zTop - r.zlo < 420) return [];
+  const f = r.q.fix,
+    A = pwPt(r, r.host.t, r.ax),
+    s = devS(f),
+    side = dot(sub(r.E, f.p), s) >= 0 ? 1 : -1;
+  const L = 150,
+    a = (st.tilt * Math.PI) / 180,
+    k = side * L * Math.sin(a),
+    z = r.zTop - L * Math.cos(a);
+  return [
+    [A.x + s.x * k, A.y + s.y * k, z],
+    [A.x, A.y, z - 200]
+  ];
+}
+/** The direction in which the pipe of the run r leaves a turned elbow of a kit ([x, y, z], down and outwards), or null for a plain one. */
+export function pwDir(r) {
+  const L = pwLean(r);
+  if (!L.length) return null;
+  const A = pwPt(r, r.host.t, r.ax),
+    d = [L[0][0] - A.x, L[0][1] - A.y, L[0][2] - r.zTop],
+    n = Math.hypot(...d);
+  return d.map(v => v / n);
+}
+/** The upper end of the corrugated sleeve of the run r with the axis A: under the elbow (a plate: under its barb or under the sound element; the turned elbow of a kit — along the pipe). */
+function pwSleeveTop(r, A) {
+  if (!r.seat) return [[A[0], A[1], r.zTop - r.od / 2]];
+  const lean = pwLean(r);
+  if (lean.length) return lean.reverse();
+  const u = r.seat.under;
+  return [[A[0], A[1], Math.max(r.zlo + 10, r.zTop - (u === 'foam' ? 139 : u === 'cover' ? 96 : 45))]];
+}
+/** The span [x0, x1] of the local frame of the outlet of the run r as places along its wall, sorted. */
+function pwSpan(r, x0, x1) {
+  const f = r.q.fix,
+    s = devS(f),
+    k = dot(s, r.host.u) >= 0 ? 1 : -1,
+    t = dot(sub(f.p, r.host.w.a), r.host.u);
+  return [t + k * x0, t + k * x1].sort((a, b) => a - b);
+}
+
 /** The 3D path of a pipe with the risers moved into the walls: the points near the port are shifted by the depth of the axis (fading along the pipe), the pipe ends inside the wall. */
 export function pwPath(e, PP) {
   const R = pwRuns(e).filter(r => r.inWall);
   if (!R.length || !PP || !PP.pts || !PP.pts.length) return PP;
-  const pts = PP.pts.map(p => p.slice());
+  let pts = PP.pts.map(p => p.slice()),
+    bends = PP.bends;
   for (const r of R) {
     const first = r.i === 0,
       st = first ? 1 : -1;
@@ -214,8 +274,15 @@ export function pwPath(e, PP) {
       q[0] += r.host.n.x * (r.ax + r.host.off) * s;
       q[1] += r.host.n.y * (r.ax + r.host.off) * s;
     }
+    const lean = pwLean(r);
+    if (lean.length) {
+      // the pipe follows the turned elbow of the kit, then comes back to the riser
+      const seg = first ? lean : lean.slice().reverse();
+      pts = first ? [pts[0], ...seg, ...pts.slice(1)] : [...pts.slice(0, -1), ...seg, pts[pts.length - 1]];
+      if (first && bends) bends = bends.map(b => ({ ...b, a: b.a + seg.length, b: b.b + seg.length }));
+    }
   }
-  return { ...PP, pts };
+  return { ...PP, pts, bends };
 }
 
 /** The water ports of the fixture f at one wall (to size a niche / a cross-piece): the along-wall positions of its ports. */
@@ -254,6 +321,43 @@ const pwPt = (r, t, depth) => ({
   y: r.E.y + r.host.u.y * (t - r.host.t) + r.host.n.y * (depth + r.host.off)
 });
 
+/** The sizes of a niche in words: «240×50×62 мм» (rounded up to 5 mm). */
+const pwNicheN = N => `${pwUp5(N.x1 - N.x0)}×${pwUp5(N.z1 - N.z0)}×${pwUp5(N.dep)} мм`;
+/** The cross-piece of a framed wall under the shelves of a TECE plate: flush with the studs, with a window for the deep part of the plate; the kit 720550 is fixed by its middle — an upright from the floor. */
+function pwSeatBar(e, mb, r, b) {
+  const st = r.seat,
+    s = pwSide(r.host.w, r.host.sd),
+    dep = s.fin + s.sheets + st.rec + 14;
+  const put = (a, c, z, h, up) => {
+    const o0 = pwPt(r, a, dep),
+      o1 = pwPt(r, c, dep);
+    mb.obox(
+      [o0.x, o0.y, up ? 0 : z],
+      [o1.x, o1.y, z],
+      h,
+      e.wlb === 'ply' ? 18 : 27,
+      e.wlb ? '#c99a5b' : '#b7bcc2',
+      1,
+      up ? [r.host.u.x, r.host.u.y, 0] : [0, 0, 1]
+    );
+  };
+  mb.tag(
+    `Закладная: ${e.wlb === 'wood' ? 'брус' : e.wlb === 'ply' ? 'фанера' : 'профиль ПН 28/27'} (окно под пластину TECE ${st.art})`
+  );
+  const h = e.wlb === 'wood' ? 50 : e.wlb === 'ply' ? 150 : 28;
+  const zc = b.z + (st.P.z[0] + st.P.z[1]) / 2;
+  if (st.P.seat === 'mid') {
+    const [t0, t1] = pwSpan(r, st.wings[0][0], st.wings[0][1]);
+    put((t0 + t1) / 2, (t0 + t1) / 2, b.z + 150, Math.min(t1 - t0 - 4, h), true);
+    return;
+  }
+  const [t0, t1] = pwSpan(r, st.mid[0] - 2, st.mid[1] + 2);
+  if (t0 > b.a) put(b.a, t0, zc, h);
+  if (t1 < b.b) put(t1, b.b, zc, h);
+}
+/** The length of the cross-piece of the run r, m: stud to stud (cut out at the plate); the upright of the kit 720550 — from the floor to 150 mm over the axes. */
+const pwBarLen = (r, b) => (r.seat && r.seat.P.seat === 'mid' ? (r.zTop + 150) / 1000 : b ? b.len / 1000 : 0.6);
+
 /** 3D of the in-wall parts of a pipe: the end piece to the port, the sleeve of the riser, the chase (a translucent void) and the niche of a solid wall; the cross-piece and the cuts in the boards of a framed wall. */
 export function pwBuild3(e, mb) {
   const sy = PSYS[e.sys] || PSYS.hvs,
@@ -265,19 +369,11 @@ export function pwBuild3(e, mb) {
     const of = r.host.off;
     const A = [r.E.x + n.x * (r.ax + of), r.E.y + n.y * (r.ax + of), r.zTop];
     mb.tag(`Подводка в стене Ø${e.d}`);
-    mb.sweep([A, [r.E.x, r.E.y, r.zTop]], r0, sy.col, 14);
+    // on a TECE plate the way from the axis to the face is the elbow with its thread (and the extension): no pipe there
+    if (!r.seat) mb.sweep([A, [r.E.x, r.E.y, r.zTop]], r0, sy.col, 14);
     if (insTh(e) <= 0) {
       mb.tag(`Гофра-кожух Ø${Math.round(r.od)} (труба в стене)`);
-      gofra(
-        mb,
-        [
-          [A[0], A[1], r.zlo],
-          [A[0], A[1], r.zTop - r.od / 2]
-        ],
-        r.od / 2,
-        sy.col,
-        30
-      );
+      gofra(mb, [[A[0], A[1], r.zlo], ...pwSleeveTop(r, A)], r.od / 2, sy.col, 30);
     }
     if (!r.frame) {
       mb.tag(`Штроба ${r.W}×${r.D} (${r.mat})`);
@@ -293,7 +389,19 @@ export function pwBuild3(e, mb) {
       );
       // the niche under the mounting bar of a bar outlet: once per fixture
       const f = r.q.fix;
-      if (f.kind === 'wout' && f.cfg && f.cfg.mode === 'bar' && !first.has(f.id)) {
+      if (r.seat && !first.has(f.id)) {
+        // the niche by the sizes of the TECE plate (its deep part and the depth L4)
+        first.add(f.id);
+        const N = mtpNiche(r.seat),
+          [t0, t1] = pwSpan(r, N.x0, N.x1),
+          o = pwPt(r, (t0 + t1) / 2, N.dep / 2 + 0.5);
+        mb.tag(`Ниша под пластину TECE ${r.seat.art}: ${pwNicheN(N)}`);
+        mb.obox([o.x, o.y, r.zTop + N.z0], [o.x, o.y, r.zTop + N.z1], t1 - t0, N.dep - 1, '#6a6258', 0.3, [
+          u.x,
+          u.y,
+          0
+        ]);
+      } else if (f.kind === 'wout' && f.cfg && f.cfg.mode === 'bar' && !first.has(f.id)) {
         first.add(f.id);
         const g = pwGroup(r),
           wN = g.t1 - g.t0 + 150,
@@ -321,6 +429,10 @@ export function pwBuild3(e, mb) {
         first.add(f.id);
         const b = pwBar(r);
         if (b) {
+          if (r.seat) {
+            pwSeatBar(e, mb, r, b);
+            continue;
+          }
           const s = pwSide(r.host.w, r.host.sd);
           const dep = s.fin + s.sheets + 14;
           const bt = e.wlb === 'wood' ? 50 : e.wlb === 'ply' ? 18 : 28;
@@ -405,7 +517,11 @@ export function pwSpec(e, put, S_) {
       const f = r.q.fix;
       if (f.kind === 'wout' && f.cfg && f.cfg.mode === 'bar' && !seen.has('n' + f.id)) {
         seen.add('n' + f.id);
-        put(S_, 'pwn', { name: 'Ниша в стене под монтажную планку водорозеток', u: 'шт' }, x => {
+        const N = r.seat && pwNicheN(mtpNiche(r.seat));
+        const [key, name] = N
+          ? ['pwn' + N, `Ниша в стене (${r.mat}) под монтажную пластину TECE, ${N}`]
+          : ['pwn', 'Ниша в стене под монтажную планку водорозеток'];
+        put(S_, key, { name, u: 'шт' }, x => {
           x.fx = x.fx || new Set();
           x.fx.add(f.id);
           x.q = x.fx.size;
@@ -421,7 +537,7 @@ export function pwSpec(e, put, S_) {
       if (!seen.has('b' + f.id)) {
         seen.add('b' + f.id);
         const b = pwBar(r);
-        const L = b ? b.len / 1000 : 0.6;
+        const L = pwBarLen(r, b);
         put(S_, 'pwb' + (e.wlb || 'pn'), { name: PW_BAR_N[e.wlb] || PW_BAR_N.pn, u: 'м' }, x => {
           x.fx = x.fx || new Set();
           if (!x.fx.has(f.id)) {

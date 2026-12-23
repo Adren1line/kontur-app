@@ -493,7 +493,8 @@ function propRowsAdv(e, F, es) {
   return h;
 }
 export function propRow(f, es) {
-  if (f.ro != null) return `<dt>${esc(f.l)}</dt><dd title="${esc(f.tip || '')}">${esc(f.ro)}</dd>`; // a calculated value, read only
+  if (f.ro != null)
+    return `<dt>${esc(f.l)}</dt><dd title="${esc(f.tip || '')}">${esc(f.ro)}${f.xa ? ` <button class="btn" data-xa="${esc(f.xa[0])}">${esc(f.xa[1])}</button>` : ''}</dd>`; // a calculated value, read only; `xa` — [the action of the type, the caption of its button]
   const e = es[0],
     v = fieldGet(e, f.k),
     same = es.every(x => String(fieldGet(x, f.k)) === String(v));

@@ -18,6 +18,7 @@ updated: 2026-11-30
 | TECEdrainpoint S | Техническое руководство 2020 (EN) | https://www.tece.com/sites/default/files/media-documents/main/2024-08/TG_2020%20EN%20TECEdrainpoint%20S.pdf |
 | TECEdrainpoint S | Техническая информация (RU) | https://www.tece.com/sites/default/files/media-documents/main/2020-10/%D0%A2%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F%20TECEdrainpoint%20S.pdf |
 | Водоотведение | Брошюра TECE (EN) | https://www.tece.com/sites/default/files/media-documents/main/2023-11/TECE_Entwaesserungsbroschuere_EN_DS06000178d_low.pdf |
+| TECEflex, TECEfloor | Каталог «Системы трубопроводов» 01.2026 (RU) — [[Монтажные пластины TECE и сверка каталога 01.2026]] | https://www.tece.com/sites/default/files/media-documents/main/2025-12/Каталог%20Системы%20Трубопроводов%2001.2026.pdf |
 | Модели | Пакеты SketchUp владельца (tece-p1, tece-p2), конвертированы в OBJ | `models/inbox/`, `models/src/` |
 
 Выписки по системам: [[TECEdrainline]], [[TECEdrainprofile]], [[TECEdrainpoint S]] (заполняются по мере изучения).

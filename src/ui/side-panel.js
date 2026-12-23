@@ -5,7 +5,7 @@
  */
 import { renderAgent } from '../agent/panel.js';
 import { byId, floorsState, lvCur, screedSet } from '../blocks/building/index.js';
-import { issuesFresh, issuesNow, validateSoon } from '../blocks/checks/index.js';
+import { issueActs, issuesFresh, issuesNow, validateSoon } from '../blocks/checks/index.js';
 import { commandsState, wantsPoint } from '../blocks/commands/index.js';
 import { SCALES, noteText } from '../blocks/drafting/index.js';
 import {
@@ -507,7 +507,7 @@ export function renderIssues() {
         .flatMap(l => L.filter(i => i.lvl === l))
         .map(i => {
           const e = byId(i.id);
-          return `<button class="issrow ${i.lvl}" data-sel="${i.id}"><b>${esc(e ? groupName(e) : '')}</b><span>${esc(i.msg)}</span></button>`;
+          return `<button class="issrow ${i.lvl}" data-sel="${i.id}"><b>${esc(e ? groupName(e) : '')}</b><span>${esc(i.msg)}</span></button>${issueActs(i)}`;
         })
         .join('')
     : '<div class="empty">Замечаний нет. Проверяются: подрозетники в ЖБ и несущих стенах, колоннах; розетки у ванны и душа; штробы в несущих; уклоны канализации; трапы и высота стяжки; нагрузки на стены; глубина труб усиления; высота перегородок; стыки листов у проёмов.</div>';

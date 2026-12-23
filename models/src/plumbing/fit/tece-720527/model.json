@@ -1,0 +1,74 @@
+{
+  "id": "tece-720527",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "720527",
+  "name": "Монтажная пластина для настенного уголка ½″",
+  "default": false,
+  "source": "SolidCraft model (mp1, 2026-12-23, tools/sc-tece-plates.py): TECE pipe systems catalogue 01/2026, tables and vector drawings p. 58-60, photos p. 22-25. Table L1…L4; the sheet thickness, the bend radii, the holes and the slots are read from the vector drawing. x = 0 the axis of the elbow / the middle, y = 0 the back of the sheet with the elbows, z = 0 the axis of the elbows.",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "Plate": {
+      "tag": "TECE 720527: Монтажная пластина для настенного уголка ½″",
+      "col": "#b4bac0"
+    }
+  },
+  "parts": [
+    {
+      "id": "plate",
+      "select": {
+        "mat": [
+          "Plate"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "fit": "plate1",
+    "thr": "1/2",
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "plate": {
+      "L": [
+        40,
+        150,
+        70,
+        47
+      ],
+      "t": 2.0,
+      "at": [
+        0
+      ],
+      "z": [
+        -12.0,
+        28.0
+      ],
+      "mid": [
+        -42.0,
+        30
+      ],
+      "wings": [
+        [
+          -120,
+          -42.0
+        ]
+      ]
+    }
+  },
+  "ports": []
+}

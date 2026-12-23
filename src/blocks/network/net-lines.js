@@ -7,11 +7,13 @@
  */
 import { S, ensureLayer, view } from '../../core/document.js';
 import { C, ctx } from '../../core/env.js';
-import { P, dist, fmtNum } from '../../core/geom.js';
+import { P, dist, fmtNum, segPt } from '../../core/geom.js';
 import { tx } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { query } from '../../core/query.js';
 import { TN, XT } from '../../core/xt.js';
+import { isKnauf } from '../building/index.js';
+import { backboxAuto, backboxRow } from '../catalog/index.js';
 import { defineTools } from '../commands/index.js';
 import { cR, log, xGroups } from '../uikit/index.js';
 import { drawEnt, w2s } from '../view2d/index.js';
@@ -127,10 +129,12 @@ XT.netline = {
     for (const p of [e.pts[0], e.pts[e.pts.length - 1]]) {
       const n = nearNet(p, nets);
       if (n && NET_END.has(n.kind)) {
-        put(T, 'rj45', { name: 'Розетка компьютерная RJ45 (модуль + подрозетник)', u: 'шт' }, r => {
+        put(T, 'rj45', { name: 'Розетка компьютерная RJ45 (модуль)', u: 'шт' }, r => {
           r.q++;
           r.ids.push(e.id);
         });
+        const nw = query('wall', w => dist(segPt(w.a, w.b, n.p), n.p) - w.th / 2 < 300);
+        backboxRow((k, init, f) => put(T, k, init, f), backboxAuto(nw.length > 0 && nw.every(isKnauf)), 1, e.id);
         put(T, 'patch1', { name: 'Патч-корд RJ45 cat.6, 1 м', u: 'шт' }, r => {
           r.q++;
           r.ids.push(e.id);

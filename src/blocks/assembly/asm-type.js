@@ -772,6 +772,17 @@ XT.asm = {
   ifc: () => ['IFCPIPESEGMENT', 'NOTDEFINED', null],
   /** The bodies of the assembly for the intersection checks (see asmBodies). */
   bodies: e => asmBodies(e),
+  /** The pipes and the fittings of the assembly the studs of the framed walls are fitted to (building/walls/frame-bodies.js): water Ø16–20 goes through the studs, the sewer never. */
+  frameBodies: e => {
+    const sewer = (asmSysOf(e) || {}).med === 'k',
+      label = XT.asm.name(e);
+    return asmBodies(e)
+      .filter(b => b.a)
+      .map(b => {
+        const d = Math.round(b.r * 2);
+        return { a: b.a, b: b.b, r: b.r, rh: b.r + 4, d, sewer, thru: !sewer && d <= 20, label: `${label}, Ø${d}` };
+      });
+  },
   /** The holes in the slabs under the vertical pipes that leave the level (see asmSlabHole). */
   slabHole: asmSlabHole,
   /** The holes in the walls the pipes of the assembly pass: the system of the assembly gives them (`wallPass(e)`, the format of XT.wallPass). */

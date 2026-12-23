@@ -1,0 +1,91 @@
+{
+  "id": "tece-704802",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "704802",
+  "name": "Монтажная заглушка Seal System ½″ с гидроизоляционной муфтой",
+  "default": false,
+  "source": "SolidCraft model (mp1, 2026-12-23, tools/sc-tece-plates.py): TECE pipe systems catalogue 01/2026, tables and vector drawings p. 58-60, photos p. 22-25. No drawing in the catalogue: the body by the drawing of 704809 (p. 59) and the photo p. 24; the sleeve 704801 is a part of the article: it stands on the body.",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "Sleeve": {
+      "tag": "TECE 704802: Монтажная заглушка Seal System ½″ с гидроизоляционной муфтой",
+      "col": "#26282b"
+    },
+    "Thread": {
+      "tag": "TECE 704802: Монтажная заглушка Seal System ½″ с гидроизоляционной муфтой",
+      "col": "#c8a24a"
+    },
+    "Plug": {
+      "tag": "TECE 704802: Монтажная заглушка Seal System ½″ с гидроизоляционной муфтой",
+      "col": "#6d7278"
+    }
+  },
+  "parts": [
+    {
+      "id": "sleeve",
+      "select": {
+        "mat": [
+          "Sleeve"
+        ]
+      }
+    },
+    {
+      "id": "thread",
+      "select": {
+        "mat": [
+          "Thread"
+        ]
+      }
+    },
+    {
+      "id": "plug",
+      "select": {
+        "mat": [
+          "Plug"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "fit": "seal",
+    "thr": "1/2",
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "seal": "plug"
+  },
+  "ports": [
+    {
+      "id": "b",
+      "s": "",
+      "d": 15,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "n": "резьба R ½″",
+      "thr": "1/2"
+    }
+  ]
+}

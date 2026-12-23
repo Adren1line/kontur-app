@@ -37,10 +37,10 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 6 / 27 | ок |
+| geometry | 0 | 6 / 28 | ок |
 | kernel | 0 | 3 / 9 | ок |
 | model | 1 | 6 / 34 | ок |
-| catalog | 2 | 1 / 3 | ок |
+| catalog | 2 | 2 / 5 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 3 / 6 | ок |
 | routing | 2 | 3 / 3 | ок |
@@ -48,7 +48,7 @@
 | uikit | 2 | 3 / 11 | ок |
 | view2d | 2 | 3 / 8 | ок |
 | view3d | 2 | 3 / 4 | ок |
-| building | 3a | 2 / 5 | ок |
+| building | 3a | 3 / 6 | ок |
 
 ## Нарушения границ
 
@@ -69,14 +69,14 @@
 | `src/blocks/network/net-3d.js` | 262 | 3D models of the network equipment at 1:1: a router with antennas, a ceiling or wall access point, a mesh tower, a plug-in repeater, a modem / ONT, a switch an… |
 | `src/blocks/network/net-data.js` | 671 | Reference data of the network block: kinds of equipment (modem / ONT, router, access point, mesh node, repeater, switch, low-voltage panel), typical models wit… |
 | `src/blocks/network/net-devices.js` | 627 | Network equipment (type 'net'): modem / ONT, Wi-Fi router, access point, mesh node, repeater, switch, low-voltage panel — one type, the kind in `kind`, the mod… |
-| `src/blocks/network/net-lines.js` | 199 | Network cable (type 'netline', command ЛАН): a polyline of points between the devices — UTP cat.6 / cat.5e / cat.6a or an optical drop |
+| `src/blocks/network/net-lines.js` | 203 | Network cable (type 'netline', command ЛАН): a polyline of points between the devices — UTP cat.6 / cat.5e / cat.6a or an optical drop |
 | `src/blocks/network/net-links.js` | 77 | Wired links of the network devices of a level: the link graph (cable ends within LINK_R of a device, devices standing next to each other are joined by a patch… |
 | `src/blocks/network/spec-network.js` | 8 | Specification section «Сеть и Wi-Fi»: the position of the table; the rows (equipment by model, UTP cable in metres, RJ45 connectors and sockets) come from XT.n… |
 | `src/blocks/network/ved-network.js` | 64 | Source of ведомостей «Слаботочка и сеть»: сетевое оборудование (type net), розетки данных и ТВ, сетевые кабели (type netline) |
 | `src/blocks/network/wifi-calc.js` | 551 | Wi-Fi coverage calculation (type 'wcalc', a zone over a room or the whole floor, like the lighting calculation): a grid of ~250 mm, for every cell the best sig… |
 | `src/blocks/network/wifi-model.js` | 437 | Radio propagation model of the network block |
 
-Итого: 11 модулей, 3379 строк.
+Итого: 11 модулей, 3383 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -2392,7 +2392,7 @@
         "name": "plumbing"
       },
       "title": "шланги стиральной / сушильной машины и сушильного шкафа (заливной — резиновый Ø12 с гайками, сливной — гофра …",
-      "when": "шланги стиральной / сушильной машины и сушильного шкафа (заливной — резиновый Ø12 с гайками, сливной — гофра Ø22 с U-крюком; путь строит решатель: радиус изгиба заливного ≈ 50 мм, гофры ≈ 40 мм, провисание по длине шланга, не сквозь корпус, стену, пол и друг друга — зазор между осями r₁ + r₂ + 5 мм)",
+      "when": "шланги стиральной / сушильной машины и сушильного шкафа (заливной — резиновый Ø12 с гайками, сливной — гофра Ø22, надета на штуцер сифона; путь строит решатель: радиус изгиба заливного ≈ 50 мм, гофры ≈ 40 мм, провисание по длине шланга, не сквозь корпус, стену, пол и друг друга — зазор между осями r₁ + r₂ + 5 мм; зажатый соседями шланг провисает меньше — `HS_TIGHT`)",
       "where": "src/blocks/plumbing/hose-solver.js (`hsSolve`, проверки `hsMinRadius`, `hsClearance`, `hsPenetration`), сборка данных и рисунок — appliances.js (`wmHoses`, `wmBuildConn`), общие детали — plumb-parts.js (`hoseSweep`, `uHook`, `gofra`, `sagHose` для смесителей); строки спецификации — `FIXK.washer.spec`; тесты 680, 681, 720, 721",
       "how": "",
       "tests": [],
@@ -2594,6 +2594,25 @@
       "rules": [],
       "nav": false,
       "from": "src/blocks/plumbing/BLOCK.md, «Типовые задачи»"
+    },
+    {
+      "id": "plumbing-mount-plates",
+      "target": {
+        "kind": "block",
+        "name": "plumbing"
+      },
+      "title": "Монтажные пластины TECE под водорозетки: выбор, посадка, ниша, комплекты",
+      "when": "Монтажная пластина вывода воды: «авто» / артикул, шаг и число выводов, глубина полости или ниши, комплект одной строкой, Seal System, новая пластина",
+      "where": "src/blocks/plumbing/mount-plates.js",
+      "how": "размеры — только в `meta.plate` записи библиотеки (`tools/sc-tece-plates.py` → `node tools/models.js`); `mtpSeat({e, fix, n, pitch, d, fin, snd, seal})` даёт посадку (`y0` — тыл листа, `yT` — торец резьбы, `axis` — ось трубы, `ext` — удлинитель до чистовой, `why` — чем не подходит, `fits` — что подойдёт); `woutSeat(fix)` читает pipe-inwall.js (ось подъёма, штроба, ниша, окно закладной, наклон 8° комплекта 720565 — `pwLean`); новый артикул — запись + строка `MTP_ART`. Поле `cfg.fix` ставит только `FIXK.wout.cfgNew` (новый прибор): у старых проектов и образцов его нет, графика и строки прежние. Рамка прибора левая: модель кладётся `x → −x` с `flip`. Тесты 1800–1802",
+      "tests": [
+        "1800-tece-plates-data",
+        "1801-tece-plate-choice",
+        "1802-tece-plates-browser"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "mp1"
     },
     {
       "id": "plumbing-task-30",
@@ -5757,6 +5776,51 @@
         "Радиусы гиба профиля и ширины шпросов без источника не вписывать (MISSING-aw1.md)"
       ],
       "nav": true
+    },
+    {
+      "id": "pc1-frame-pipes",
+      "target": {
+        "kind": "block",
+        "name": "building"
+      },
+      "title": "Каркас ГКЛ и трубы: подгонка стоек, отверстия, ошибки с кнопками, сдвиг раскладки",
+      "when": "стойка сдвигается от трубы, отверстие в стойке, «труба попадает на стойку», зазор трубы до профиля, сдвиг раскладки стоек и листов, кнопка действия в замечании «Проверок»",
+      "where": "building/walls/frame-bodies.js (`FRAME_GAP` 10 / 3 мм, `wallBodies`, `fitStuds`, `studHoles`, `frameClash`), frame-acts.js (текст, «Сдвинуть стену / облицовку», «Профиль шире»), frame-shift.js (`w.gko`, `layoutShiftFor`, `STRIP_MIN`), walls.js (`gklWall` → `gklLayout(w, shift)`, `shiftWalls`), plumbing/pipe-frame.js (`pipeFrameBodies`, `pipeWallIssues`, `pipeShifted`), checks/validation.js (`acts`, `issueActs`, `issueActRun`)",
+      "how": "Элемент сам отдаёт тела хуком `XT.<тип>.frameBodies` (типы pipe, fix, asm) — building о трубах не знает. Подгонка вычисляется в `gklLayout` до построения стоек, данные стены не пишутся: `G.fit` { moved, added, clash }, `G.pholes`, у стойки `mv` / `add`. Новый вид трассы — добавить `frameBodies` его типу. Действие замечания — пятый аргумент `add(e, lvl, msg, p, acts)`: `[{ l, t, run }]`, `run` — один шаг undo",
+      "tests": [
+        "1820-pc1-studs-fit-pipe",
+        "1821-pc1-frame-clash-acts",
+        "1822-pc1-layout-shift",
+        "1825-pc1-frame-browser"
+      ],
+      "rules": [
+        "Стойку под стыком листов, крайнюю, у проёма и примыкания программа не двигает",
+        "Раскладку и стену программа сама не двигает — только кнопкой",
+        "Канализация сквозь стойки вдоль стены — всегда ошибка"
+      ],
+      "nav": true
+    },
+    {
+      "id": "nav-electrical-backbox",
+      "target": {
+        "kind": "block",
+        "name": "electrical"
+      },
+      "title": "Подрозетник: модель, блок постов, ввод гофры, ниша в стене, новая коробка (в том числе для полых стен)",
+      "when": "Поменять или добавить подрозетник, марку, вводы, вырез в стене; заменить временную коробку для ГКЛ",
+      "where": "catalog/backbox.js: `backboxRecs`, `backboxAuto`, `backboxRow`; electrical/backboxes.js: `boxLayout`, `boxEntries`, `boxConduitEnd`, `putBackboxes`, `boxWallHoles`, `boxDepthIssues`; building/walls/wall-passes.js (глухой проход `depth`); models/src/electrical/backbox, backboxh",
+      "how": "коробка — запись библиотеки `electrical` / `backbox` (твёрдые стены) или `backboxh` (полые); все данные в `meta`: `mark` (значение `blk.box`), `use` std / deep, `wall`, `dep`, `niche`, `nicheDep`, `pitch`, `link` (части стыка), `ko` (вводы). «Авто» берёт `use: std` по стене. Заменить коробку для ГКЛ — заменить запись `hollow-tmp-40` / `-60` с тем же `mark`, код не меняется. 3D коробок рисует само устройство (`XT.dev.build3` → `backboxGroup`, ключ `backboxKey`), не провод. Вырез — `XT.dev.wallPass` с `depth` и `row`, строится гранями в `passPrism` (не вычитанием). Дуга гофры у ввода — `wireBendR`, штроба по оси гофры — `boxChase3D`. Старые значения brick / conc / deep — `boxMarkOf` и migrate 97",
+      "tests": [
+        "1810",
+        "1811",
+        "1812"
+      ],
+      "rules": [
+        "R13",
+        "R14"
+      ],
+      "nav": true,
+      "from": "TASK-sb1"
     }
   ]
 }

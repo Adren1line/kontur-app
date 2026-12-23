@@ -16471,6 +16471,539 @@ export const LIBMODELS = [
     n: 14452
   },
   {
+    id: 'hegel-ku1101',
+    section: 'electrical',
+    type: 'backbox',
+    brand: 'HEGEL',
+    series: 'для твёрдых стен',
+    art: 'КУ1101',
+    name: 'Подрозетник HEGEL КУ1101 (Ø64×40, ниша Ø68×42)',
+    def: false,
+    file: 'hegel-ku1101.kmb',
+    bbox: [-34.5, -40, -42.6, 34.5, 0, 39.05],
+    tris: 5830,
+    parts: ['body', 'tunF', 'tunM', 'lockM', 'lockF', 'koF', 'koM', 'koB', 'koS1', 'koS2', 'koS3', 'koS4'],
+    meta: {
+      col: '#b3172f',
+      mark: 'ku1101',
+      label: 'HEGEL КУ1101 — Ø64×40',
+      wall: 'solid',
+      use: 'std64',
+      dIn: 64,
+      dep: 40,
+      niche: 68,
+      nicheDep: 42,
+      pitch: 71,
+      pipe: 20,
+      link: {
+        up: {
+          on: ['lockM', 'tunF'],
+          off: 'koF'
+        },
+        down: {
+          on: ['lockF', 'tunM'],
+          off: 'koM'
+        },
+        w: 24.4,
+        top: 15.9
+      },
+      ko: [
+        {
+          id: 'koF',
+          p: [0, -27.9, 29.1],
+          dir: [0, 0, 1],
+          d: 17.6,
+          dMax: 21.2
+        },
+        {
+          id: 'koM',
+          p: [0, -27.9, -29.1],
+          dir: [0, 0, -1],
+          d: 17.6
+        },
+        {
+          id: 'koS1',
+          p: [23.3, -25.1, 23.3],
+          dir: [0.7071, 0, 0.7071],
+          d: 20
+        },
+        {
+          id: 'koS2',
+          p: [-23.3, -25.1, 23.3],
+          dir: [-0.7071, 0, 0.7071],
+          d: 20
+        },
+        {
+          id: 'koS3',
+          p: [-23.3, -25.1, -23.3],
+          dir: [-0.7071, 0, -0.7071],
+          d: 20
+        },
+        {
+          id: 'koS4',
+          p: [23.3, -25.1, -23.3],
+          dir: [0.7071, 0, -0.7071],
+          d: 20
+        },
+        {
+          id: 'koB',
+          p: [-14, -40, 0],
+          dir: [0, -1, 0],
+          d: 20
+        }
+      ],
+      note: 'Форма условная: чертежа нет, известны только внутренний размер и ниша (hegelbox.ru); см. MISSING-sb1.md'
+    },
+    ports: [],
+    pk: 'electrical-backbox',
+    o: 0,
+    n: 55324
+  },
+  {
+    id: 'hegel-ku1102',
+    section: 'electrical',
+    type: 'backbox',
+    brand: 'HEGEL',
+    series: 'для твёрдых стен',
+    art: 'КУ1102',
+    name: 'Подрозетник HEGEL КУ1102 глубокий (Ø64×60, ниша Ø68×62)',
+    def: false,
+    file: 'hegel-ku1102.kmb',
+    bbox: [-34.5, -60, -42.6, 34.5, 0, 39.05],
+    tris: 5848,
+    parts: ['body', 'tunF', 'tunM', 'lockM', 'lockF', 'koF', 'koM', 'koB', 'koS1', 'koS2', 'koS3', 'koS4'],
+    meta: {
+      col: '#b3172f',
+      mark: 'ku1102',
+      label: 'HEGEL КУ1102 — Ø64×60, глубокий',
+      wall: 'solid',
+      use: 'deep64',
+      dIn: 64,
+      dep: 60,
+      niche: 68,
+      nicheDep: 62,
+      pitch: 71,
+      pipe: 20,
+      link: {
+        up: {
+          on: ['lockM', 'tunF'],
+          off: 'koF'
+        },
+        down: {
+          on: ['lockF', 'tunM'],
+          off: 'koM'
+        },
+        w: 24.4,
+        top: 15.9
+      },
+      ko: [
+        {
+          id: 'koF',
+          p: [0, -27.9, 29.1],
+          dir: [0, 0, 1],
+          d: 17.6,
+          dMax: 21.2
+        },
+        {
+          id: 'koM',
+          p: [0, -27.9, -29.1],
+          dir: [0, 0, -1],
+          d: 17.6
+        },
+        {
+          id: 'koS1',
+          p: [23.3, -25.1, 23.3],
+          dir: [0.7071, 0, 0.7071],
+          d: 20
+        },
+        {
+          id: 'koS2',
+          p: [-23.3, -25.1, 23.3],
+          dir: [-0.7071, 0, 0.7071],
+          d: 20
+        },
+        {
+          id: 'koS3',
+          p: [-23.3, -25.1, -23.3],
+          dir: [-0.7071, 0, -0.7071],
+          d: 20
+        },
+        {
+          id: 'koS4',
+          p: [23.3, -25.1, -23.3],
+          dir: [0.7071, 0, -0.7071],
+          d: 20
+        },
+        {
+          id: 'koB',
+          p: [-14, -60, 0],
+          dir: [0, -1, 0],
+          d: 20
+        }
+      ],
+      note: 'Форма условная: чертежа нет, известны только внутренний размер и ниша (hegelbox.ru); см. MISSING-sb1.md'
+    },
+    ports: [],
+    pk: 'electrical-backbox',
+    o: 55324,
+    n: 55484
+  },
+  {
+    id: 'hegel-ku1103',
+    section: 'electrical',
+    type: 'backbox',
+    brand: 'HEGEL',
+    series: 'для твёрдых стен',
+    art: 'КУ1103',
+    name: 'Подрозетник HEGEL КУ1103 (Ø60×40, ниша Ø64×42)',
+    def: false,
+    file: 'hegel-ku1103.kmb',
+    bbox: [-32.5, -40, -42.6, 32.5, 0, 39.05],
+    tris: 5998,
+    parts: ['body', 'tunF', 'tunM', 'lockM', 'lockF', 'koF', 'koM', 'koB', 'koS1', 'koS2', 'koS3', 'koS4'],
+    meta: {
+      col: '#b3172f',
+      mark: 'ku1103',
+      label: 'HEGEL КУ1103 — Ø60×40',
+      wall: 'solid',
+      use: 'std',
+      dIn: 60,
+      dep: 40,
+      niche: 64,
+      nicheDep: 42,
+      pitch: 71,
+      pipe: 20,
+      link: {
+        up: {
+          on: ['lockM', 'tunF'],
+          off: 'koF'
+        },
+        down: {
+          on: ['lockF', 'tunM'],
+          off: 'koM'
+        },
+        w: 24.4,
+        top: 15.9
+      },
+      ko: [
+        {
+          id: 'koF',
+          p: [0, -27.9, 27.1],
+          dir: [0, 0, 1],
+          d: 17.6,
+          dMax: 21.2
+        },
+        {
+          id: 'koM',
+          p: [0, -27.9, -27.1],
+          dir: [0, 0, -1],
+          d: 17.6
+        },
+        {
+          id: 'koS1',
+          p: [21.9, -25.1, 21.9],
+          dir: [0.7071, 0, 0.7071],
+          d: 20
+        },
+        {
+          id: 'koS2',
+          p: [-21.9, -25.1, 21.9],
+          dir: [-0.7071, 0, 0.7071],
+          d: 20
+        },
+        {
+          id: 'koS3',
+          p: [-21.9, -25.1, -21.9],
+          dir: [-0.7071, 0, -0.7071],
+          d: 20
+        },
+        {
+          id: 'koS4',
+          p: [21.9, -25.1, -21.9],
+          dir: [0.7071, 0, -0.7071],
+          d: 20
+        },
+        {
+          id: 'koB',
+          p: [-14, -40, 0],
+          dir: [0, -1, 0],
+          d: 20
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-backbox',
+    o: 110808,
+    n: 56712
+  },
+  {
+    id: 'hegel-ku1104',
+    section: 'electrical',
+    type: 'backbox',
+    brand: 'HEGEL',
+    series: 'для твёрдых стен',
+    art: 'КУ1104',
+    name: 'Подрозетник HEGEL КУ1104 глубокий (Ø60×60, ниша Ø64×62)',
+    def: false,
+    file: 'hegel-ku1104.kmb',
+    bbox: [-32.5, -60, -42.6, 32.5, 0, 39.05],
+    tris: 6026,
+    parts: ['body', 'tunF', 'tunM', 'lockM', 'lockF', 'koF', 'koM', 'koB', 'koS1', 'koS2', 'koS3', 'koS4'],
+    meta: {
+      col: '#b3172f',
+      mark: 'ku1104',
+      label: 'HEGEL КУ1104 — Ø60×60, глубокий',
+      wall: 'solid',
+      use: 'deep',
+      dIn: 60,
+      dep: 60,
+      niche: 64,
+      nicheDep: 62,
+      pitch: 71,
+      pipe: 20,
+      link: {
+        up: {
+          on: ['lockM', 'tunF'],
+          off: 'koF'
+        },
+        down: {
+          on: ['lockF', 'tunM'],
+          off: 'koM'
+        },
+        w: 24.4,
+        top: 15.9
+      },
+      ko: [
+        {
+          id: 'koF',
+          p: [0, -27.9, 27.1],
+          dir: [0, 0, 1],
+          d: 17.6,
+          dMax: 21.2
+        },
+        {
+          id: 'koM',
+          p: [0, -27.9, -27.1],
+          dir: [0, 0, -1],
+          d: 17.6
+        },
+        {
+          id: 'koS1',
+          p: [21.9, -25.1, 21.9],
+          dir: [0.7071, 0, 0.7071],
+          d: 20
+        },
+        {
+          id: 'koS2',
+          p: [-21.9, -25.1, 21.9],
+          dir: [-0.7071, 0, 0.7071],
+          d: 20
+        },
+        {
+          id: 'koS3',
+          p: [-21.9, -25.1, -21.9],
+          dir: [-0.7071, 0, -0.7071],
+          d: 20
+        },
+        {
+          id: 'koS4',
+          p: [21.9, -25.1, -21.9],
+          dir: [0.7071, 0, -0.7071],
+          d: 20
+        },
+        {
+          id: 'koB',
+          p: [-14, -60, 0],
+          dir: [0, -1, 0],
+          d: 20
+        }
+      ],
+      note: 'Форма условная: чертежа нет, известны только внутренний размер и ниша (hegelbox.ru); см. MISSING-sb1.md (корпус КУ1103, удлинённый до 60 мм; туннель сцепки — на той же глубине от борта)'
+    },
+    ports: [],
+    pk: 'electrical-backbox',
+    o: 167520,
+    n: 56956
+  },
+  {
+    id: 'hollow-tmp-40',
+    section: 'electrical',
+    type: 'backboxh',
+    brand: '—',
+    series: 'для полых стен',
+    art: 'уточнить',
+    name: 'Подрозетник для полых стен (ГКЛ) Ø60×40, ниша Ø64×42 (временно по модели КУ1103)',
+    def: false,
+    file: 'hollow-tmp-40.kmb',
+    bbox: [-32.5, -40, -42.6, 32.5, 0, 39.05],
+    tris: 5998,
+    parts: ['body', 'tunF', 'tunM', 'lockM', 'lockF', 'koF', 'koM', 'koB', 'koS1', 'koS2', 'koS3', 'koS4'],
+    meta: {
+      col: '#4a7ac8',
+      mark: 'gkl',
+      label: 'Для полых стен (ГКЛ) — Ø60×40',
+      wall: 'hollow',
+      use: 'std',
+      dIn: 60,
+      dep: 40,
+      niche: 64,
+      nicheDep: 42,
+      pitch: 71,
+      pipe: 20,
+      link: {
+        up: {
+          on: ['lockM', 'tunF'],
+          off: 'koF'
+        },
+        down: {
+          on: ['lockF', 'tunM'],
+          off: 'koM'
+        },
+        w: 24.4,
+        top: 15.9
+      },
+      ko: [
+        {
+          id: 'koF',
+          p: [0, -27.9, 27.1],
+          dir: [0, 0, 1],
+          d: 17.6,
+          dMax: 21.2
+        },
+        {
+          id: 'koM',
+          p: [0, -27.9, -27.1],
+          dir: [0, 0, -1],
+          d: 17.6
+        },
+        {
+          id: 'koS1',
+          p: [21.9, -25.1, 21.9],
+          dir: [0.7071, 0, 0.7071],
+          d: 20
+        },
+        {
+          id: 'koS2',
+          p: [-21.9, -25.1, 21.9],
+          dir: [-0.7071, 0, 0.7071],
+          d: 20
+        },
+        {
+          id: 'koS3',
+          p: [-21.9, -25.1, -21.9],
+          dir: [-0.7071, 0, -0.7071],
+          d: 20
+        },
+        {
+          id: 'koS4',
+          p: [21.9, -25.1, -21.9],
+          dir: [0.7071, 0, -0.7071],
+          d: 20
+        },
+        {
+          id: 'koB',
+          p: [-14, -40, 0],
+          dir: [0, -1, 0],
+          d: 20
+        }
+      ],
+      note: 'Временно, до модели коробки для полых стен (владелец 2026-12-23): геометрия КУ1103 / КУ1104. Чтобы заменить, положите новую модель с тем же meta.mark и meta.wall = hollow вместо этой записи — код не меняется'
+    },
+    ports: [],
+    pk: 'electrical-backbox',
+    o: 224476,
+    n: 56712
+  },
+  {
+    id: 'hollow-tmp-60',
+    section: 'electrical',
+    type: 'backboxh',
+    brand: '—',
+    series: 'для полых стен',
+    art: 'уточнить',
+    name: 'Подрозетник для полых стен (ГКЛ) глубокий Ø60×60, ниша Ø64×62 (временно по модели КУ1104)',
+    def: false,
+    file: 'hollow-tmp-60.kmb',
+    bbox: [-32.5, -60, -42.6, 32.5, 0, 39.05],
+    tris: 6026,
+    parts: ['body', 'tunF', 'tunM', 'lockM', 'lockF', 'koF', 'koM', 'koB', 'koS1', 'koS2', 'koS3', 'koS4'],
+    meta: {
+      col: '#4a7ac8',
+      mark: 'gkld',
+      label: 'Для полых стен (ГКЛ) — Ø60×60, глубокий',
+      wall: 'hollow',
+      use: 'deep',
+      dIn: 60,
+      dep: 60,
+      niche: 64,
+      nicheDep: 62,
+      pitch: 71,
+      pipe: 20,
+      link: {
+        up: {
+          on: ['lockM', 'tunF'],
+          off: 'koF'
+        },
+        down: {
+          on: ['lockF', 'tunM'],
+          off: 'koM'
+        },
+        w: 24.4,
+        top: 15.9
+      },
+      ko: [
+        {
+          id: 'koF',
+          p: [0, -27.9, 27.1],
+          dir: [0, 0, 1],
+          d: 17.6,
+          dMax: 21.2
+        },
+        {
+          id: 'koM',
+          p: [0, -27.9, -27.1],
+          dir: [0, 0, -1],
+          d: 17.6
+        },
+        {
+          id: 'koS1',
+          p: [21.9, -25.1, 21.9],
+          dir: [0.7071, 0, 0.7071],
+          d: 20
+        },
+        {
+          id: 'koS2',
+          p: [-21.9, -25.1, 21.9],
+          dir: [-0.7071, 0, 0.7071],
+          d: 20
+        },
+        {
+          id: 'koS3',
+          p: [-21.9, -25.1, -21.9],
+          dir: [-0.7071, 0, -0.7071],
+          d: 20
+        },
+        {
+          id: 'koS4',
+          p: [21.9, -25.1, -21.9],
+          dir: [0.7071, 0, -0.7071],
+          d: 20
+        },
+        {
+          id: 'koB',
+          p: [-14, -60, 0],
+          dir: [0, -1, 0],
+          d: 20
+        }
+      ],
+      note: 'Временно, до модели коробки для полых стен (владелец 2026-12-23): геометрия КУ1103 / КУ1104. Чтобы заменить, положите новую модель с тем же meta.mark и meta.wall = hollow вместо этой записи — код не меняется'
+    },
+    ports: [],
+    pk: 'electrical-backbox',
+    o: 281188,
+    n: 56956
+  },
+  {
     id: 'iek-pen-ynn11-24-100',
     section: 'electrical',
     type: 'din',
@@ -44395,6 +44928,92 @@ export const LIBMODELS = [
     n: 8112
   },
   {
+    id: 'tece-704801',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '704801',
+    name: 'Гидроизоляционная муфта Seal System ½″',
+    def: false,
+    file: 'tece-704801.kmb',
+    bbox: [-17, 0, -17, 17, 80, 17],
+    tris: 928,
+    parts: ['sleeve'],
+    meta: {
+      fit: 'seal',
+      thr: '1/2',
+      c: [0, 0, 0],
+      seal: 'sleeve',
+      len: 80,
+      od: 34
+    },
+    ports: [],
+    pk: 'plumbing-drsif-2',
+    o: 459084,
+    n: 8680
+  },
+  {
+    id: 'tece-704802',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '704802',
+    name: 'Монтажная заглушка Seal System ½″ с гидроизоляционной муфтой',
+    def: false,
+    file: 'tece-704802.kmb',
+    bbox: [-17, -13, -17, 17, 91, 17],
+    tris: 1892,
+    parts: ['sleeve', 'thread', 'plug'],
+    meta: {
+      fit: 'seal',
+      thr: '1/2',
+      c: [0, 0, 0],
+      seal: 'plug'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [0, 0, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба R ½″'
+      }
+    ],
+    pk: 'plumbing-drsif-2',
+    o: 467764,
+    n: 18064
+  },
+  {
+    id: 'tece-704803',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '704803',
+    name: 'Гидроизоляционная манжета Seal System 140 × 140 мм',
+    def: false,
+    file: 'tece-704803.kmb',
+    bbox: [-70, -0.6, -70, 70, 0.5, 70],
+    tris: 464,
+    parts: ['fleece', 'ring'],
+    meta: {
+      fit: 'seal',
+      thr: '1/2',
+      c: [0, 0, 0],
+      seal: 'collar',
+      size: 140
+    },
+    ports: [],
+    pk: 'plumbing-drsif-2',
+    o: 485828,
+    n: 4880
+  },
+  {
     id: 'tece-712540',
     section: 'plumbing',
     type: 'mfcomb',
@@ -47327,8 +47946,110 @@ export const LIBMODELS = [
       }
     ],
     pk: 'plumbing-drsif-2',
-    o: 459084,
+    o: 490708,
     n: 23880
+  },
+  {
+    id: 'tece-718017',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '718017',
+    name: 'Шумопоглощающий элемент для настенного уголка ½″',
+    def: false,
+    file: 'tece-718017.kmb',
+    bbox: [-29.2, 0, -139, 29.2, 51, 29.2],
+    tris: 1684,
+    parts: ['foam'],
+    meta: {
+      fit: 'foam',
+      thr: '1/2',
+      c: [0, 0, 0],
+      stand: 10
+    },
+    ports: [],
+    pk: 'plumbing-fit',
+    o: 0,
+    n: 15612
+  },
+  {
+    id: 'tece-718026',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '718026',
+    name: 'Звукоизолирующая прокладка для настенных уголков',
+    def: false,
+    file: 'tece-718026.kmb',
+    bbox: [-28, 0, -21, 28, 8.5, 28],
+    tris: 1016,
+    parts: ['pad'],
+    meta: {
+      fit: 'pad',
+      thr: '1/2',
+      c: [0, 0, 0],
+      stand: 4.2
+    },
+    ports: [],
+    pk: 'plumbing-fit',
+    o: 15612,
+    n: 9116
+  },
+  {
+    id: 'tece-720524',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '720524',
+    name: 'Саморез для настенных уголков 3,5 × 16 мм',
+    def: false,
+    file: 'tece-720524.kmb',
+    bbox: [-3.55, -16, -3.55, 3.55, 2.4, 3.55],
+    tris: 680,
+    parts: ['screw'],
+    meta: {
+      fit: 'screw',
+      thr: '1/2',
+      c: [0, 0, 0]
+    },
+    ports: [],
+    pk: 'plumbing-fit',
+    o: 24728,
+    n: 6568
+  },
+  {
+    id: 'tece-720527',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '720527',
+    name: 'Монтажная пластина для настенного уголка ½″',
+    def: false,
+    file: 'tece-720527.kmb',
+    bbox: [-120, 0, -12, 30, 47, 28],
+    tris: 856,
+    parts: ['plate'],
+    meta: {
+      fit: 'plate1',
+      thr: '1/2',
+      c: [0, 0, 0],
+      plate: {
+        L: [40, 150, 70, 47],
+        t: 2,
+        at: [0],
+        z: [-12, 28],
+        mid: [-42, 30],
+        wings: [[-120, -42]]
+      }
+    },
+    ports: [],
+    pk: 'plumbing-fit',
+    o: 31296,
+    n: 8004
   },
   {
     id: 'tece-720528',
@@ -47347,12 +48068,348 @@ export const LIBMODELS = [
       fit: 'plate2',
       thr: '1/2',
       c: [0, 0, 0],
-      src: '720528 Монтажная пластина для 2-х настенных уголков 1_2_'
+      src: '720528 Монтажная пластина для 2-х настенных уголков 1_2_',
+      plate: {
+        L: [40, 390, 230, 54],
+        t: 2,
+        at: [-75, -40, 40, 75],
+        z: [-17, 23],
+        mid: [-115, 115],
+        wings: [
+          [-195, -115],
+          [115, 195]
+        ],
+        turn: true,
+        dz: -17
+      }
     },
     ports: [],
     pk: 'plumbing-fit',
-    o: 0,
+    o: 39300,
     n: 54004
+  },
+  {
+    id: 'tece-720550',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '720550',
+    name: 'Монтажный комплект 16 × Rp ½″, шаг 150 мм: пластина с уголками на отогнутых полках',
+    def: false,
+    file: 'tece-720550.kmb',
+    bbox: [-102.5, -8, -41, 102.5, 45, 26],
+    tris: 17856,
+    parts: ['plate', 'elbow', 'screw'],
+    meta: {
+      fit: 'mkit',
+      thr: '1/2',
+      c: [0, 0, 0],
+      d: [16],
+      kit: {
+        plate: '720550',
+        pitch: 150,
+        under: '',
+        stand: 0,
+        tilt: 0
+      },
+      plate: {
+        L: [32, 205, 91, 40],
+        t: 3,
+        at: [-75, 75],
+        z: [-6, 26],
+        mid: [-102.5, 102.5],
+        wings: [[-45.5, 45.5]],
+        seat: 'mid'
+      },
+      pipe: [
+        {
+          id: 'a1',
+          d: 16,
+          stop: 25.8,
+          c: [-75, 18, 0]
+        },
+        {
+          id: 'a2',
+          d: 16,
+          stop: 25.8,
+          c: [75, 18, 0]
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a1',
+        s: '',
+        d: 16,
+        p: [-75, 18, -41],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b1',
+        s: '',
+        d: 15,
+        p: [-75, 45, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      },
+      {
+        id: 'a2',
+        s: '',
+        d: 16,
+        p: [75, 18, -41],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b2',
+        s: '',
+        d: 15,
+        p: [75, 45, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ],
+    pk: 'plumbing-fit',
+    o: 93304,
+    n: 162080
+  },
+  {
+    id: 'tece-720565',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '720565',
+    name: 'Монтажный комплект 16 × Rp ½″, шаг 80 мм: пластина, 2 уголка, шумопоглощающие элементы, держатель фанового отвода',
+    def: false,
+    file: 'tece-720565.kmb',
+    bbox: [-154, 0, -139.6, 154, 54, 44.3],
+    tris: 22476,
+    parts: ['plate', 'elbow', 'foam', 'screw', 'holder'],
+    meta: {
+      fit: 'mkit',
+      thr: '1/2',
+      c: [0, 0, 0],
+      d: [16],
+      kit: {
+        plate: '720565',
+        pitch: 80,
+        under: 'foam',
+        stand: 10,
+        tilt: 8
+      },
+      plate: {
+        L: [40, 308, 144, 54],
+        t: 2,
+        at: [-40, 40],
+        z: [-10, 30],
+        mid: [-72, 72],
+        wings: [
+          [-154, -72],
+          [72, 154]
+        ]
+      },
+      pipe: [
+        {
+          id: 'a1',
+          d: 16,
+          stop: 25.8,
+          c: [-40, 27, 0]
+        },
+        {
+          id: 'a2',
+          d: 16,
+          stop: 25.8,
+          c: [40, 27, 0]
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a1',
+        s: '',
+        d: 16,
+        p: [-45.71, 27, -40.6],
+        dir: [-0.139, 0, -0.99],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b1',
+        s: '',
+        d: 15,
+        p: [-40, 54, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      },
+      {
+        id: 'a2',
+        s: '',
+        d: 16,
+        p: [45.71, 27, -40.6],
+        dir: [0.139, 0, -0.99],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b2',
+        s: '',
+        d: 15,
+        p: [40, 54, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ],
+    pk: 'plumbing-fit',
+    o: 255384,
+    n: 204104
+  },
+  {
+    id: 'tece-721005',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '721005',
+    name: 'Усиленная монтажная пластина для 3-х настенных уголков ½″',
+    def: false,
+    file: 'tece-721005.kmb',
+    bbox: [-208.5, 0, -25, 208.5, 43, 25],
+    tris: 5040,
+    parts: ['plate'],
+    meta: {
+      fit: 'plate3',
+      thr: '1/2',
+      c: [0, 0, 0],
+      plate: {
+        L: [50, 417, 263, 43],
+        t: 3,
+        at: [-75, -50, 0, 50, 75],
+        z: [-25, 25],
+        mid: [-131.5, 131.5],
+        wings: [
+          [-208.5, -131.5],
+          [131.5, 208.5]
+        ]
+      }
+    },
+    ports: [],
+    pk: 'plumbing-fit',
+    o: 459488,
+    n: 44836
+  },
+  {
+    id: 'tece-721009',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '721009',
+    name: 'Монтажный комплект 16 × Rp ½″, шаг 150 мм: усиленная пластина, 2 уголка, 2 звукоизолирующие прокладки',
+    def: false,
+    file: 'tece-721009.kmb',
+    bbox: [-208.5, -3.8, -41, 208.5, 49.2, 28],
+    tris: 24152,
+    parts: ['plate', 'elbow', 'pad', 'screw'],
+    meta: {
+      fit: 'mkit',
+      thr: '1/2',
+      c: [0, 0, 0],
+      d: [16],
+      kit: {
+        plate: '721005',
+        pitch: 150,
+        under: 'pad',
+        stand: 4.2,
+        tilt: 0
+      },
+      plate: {
+        L: [50, 417, 263, 43],
+        t: 3,
+        at: [-75, 75],
+        z: [-25, 25],
+        mid: [-131.5, 131.5],
+        wings: [
+          [-208.5, -131.5],
+          [131.5, 208.5]
+        ]
+      },
+      pipe: [
+        {
+          id: 'a1',
+          d: 16,
+          stop: 25.8,
+          c: [-75, 22.2, 0]
+        },
+        {
+          id: 'a2',
+          d: 16,
+          stop: 25.8,
+          c: [75, 22.2, 0]
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a1',
+        s: '',
+        d: 16,
+        p: [-75, 22.2, -41],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b1',
+        s: '',
+        d: 15,
+        p: [-75, 49.2, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      },
+      {
+        id: 'a2',
+        s: '',
+        d: 16,
+        p: [75, 22.2, -41],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b2',
+        s: '',
+        d: 15,
+        p: [75, 49.2, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ],
+    pk: 'plumbing-fit-2',
+    o: 0,
+    n: 217212
   },
   {
     id: 'tece-730010',
@@ -47524,8 +48581,8 @@ export const LIBMODELS = [
         n: 'открытый торец: сюда заходит труба'
       }
     ],
-    pk: 'plumbing-fit',
-    o: 54004,
+    pk: 'plumbing-fit-2',
+    o: 217212,
     n: 8076
   },
   {
@@ -47560,8 +48617,8 @@ export const LIBMODELS = [
         n: 'открытый торец: сюда заходит труба'
       }
     ],
-    pk: 'plumbing-fit',
-    o: 62080,
+    pk: 'plumbing-fit-2',
+    o: 225288,
     n: 8084
   },
   {
@@ -47596,8 +48653,8 @@ export const LIBMODELS = [
         n: 'открытый торец: сюда заходит труба'
       }
     ],
-    pk: 'plumbing-fit',
-    o: 70164,
+    pk: 'plumbing-fit-2',
+    o: 233372,
     n: 8112
   },
   {
@@ -47668,8 +48725,8 @@ export const LIBMODELS = [
         n: 'труба Ø16, проход'
       }
     ],
-    pk: 'plumbing-fit',
-    o: 78276,
+    pk: 'plumbing-fit-2',
+    o: 241484,
     n: 51940
   },
   {
@@ -47740,8 +48797,8 @@ export const LIBMODELS = [
         n: 'труба Ø20, проход'
       }
     ],
-    pk: 'plumbing-fit',
-    o: 130216,
+    pk: 'plumbing-fit-2',
+    o: 293424,
     n: 49420
   },
   {
@@ -47812,8 +48869,8 @@ export const LIBMODELS = [
         n: 'труба Ø25, проход'
       }
     ],
-    pk: 'plumbing-fit',
-    o: 179636,
+    pk: 'plumbing-fit-2',
+    o: 342844,
     n: 46896
   },
   {
@@ -47884,8 +48941,8 @@ export const LIBMODELS = [
         n: 'труба Ø16, проход'
       }
     ],
-    pk: 'plumbing-fit',
-    o: 226532,
+    pk: 'plumbing-fit-2',
+    o: 389740,
     n: 52632
   },
   {
@@ -47956,8 +49013,8 @@ export const LIBMODELS = [
         n: 'труба Ø16, проход'
       }
     ],
-    pk: 'plumbing-fit',
-    o: 279164,
+    pk: 'plumbing-fit-2',
+    o: 442372,
     n: 51556
   },
   {
@@ -48028,8 +49085,8 @@ export const LIBMODELS = [
         n: 'труба Ø20, проход'
       }
     ],
-    pk: 'plumbing-fit',
-    o: 330720,
+    pk: 'plumbing-fit-3',
+    o: 0,
     n: 50188
   },
   {
@@ -48100,8 +49157,8 @@ export const LIBMODELS = [
         n: 'труба Ø16, проход'
       }
     ],
-    pk: 'plumbing-fit',
-    o: 380908,
+    pk: 'plumbing-fit-3',
+    o: 50188,
     n: 50620
   },
   {
@@ -48172,8 +49229,8 @@ export const LIBMODELS = [
         n: 'труба Ø25, проход'
       }
     ],
-    pk: 'plumbing-fit',
-    o: 431528,
+    pk: 'plumbing-fit-3',
+    o: 100808,
     n: 46512
   },
   {
@@ -48244,8 +49301,8 @@ export const LIBMODELS = [
         n: 'труба Ø25, проход'
       }
     ],
-    pk: 'plumbing-fit',
-    o: 478040,
+    pk: 'plumbing-fit-3',
+    o: 147320,
     n: 45576
   },
   {
@@ -48316,8 +49373,8 @@ export const LIBMODELS = [
         n: 'труба Ø16, проход'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 0,
+    pk: 'plumbing-fit-3',
+    o: 192896,
     n: 49280
   },
   {
@@ -48388,8 +49445,8 @@ export const LIBMODELS = [
         n: 'труба Ø20, проход'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 49280,
+    pk: 'plumbing-fit-3',
+    o: 242176,
     n: 49700
   },
   {
@@ -48460,8 +49517,8 @@ export const LIBMODELS = [
         n: 'труба Ø20, проход'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 98980,
+    pk: 'plumbing-fit-3',
+    o: 291876,
     n: 47868
   },
   {
@@ -48532,8 +49589,8 @@ export const LIBMODELS = [
         n: 'труба Ø20, проход'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 146848,
+    pk: 'plumbing-fit-3',
+    o: 339744,
     n: 48416
   },
   {
@@ -48585,8 +49642,8 @@ export const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 195264,
+    pk: 'plumbing-fit-3',
+    o: 388160,
     n: 47708
   },
   {
@@ -48638,8 +49695,8 @@ export const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 242972,
+    pk: 'plumbing-fit-3',
+    o: 435868,
     n: 46412
   },
   {
@@ -48691,8 +49748,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 289384,
+    pk: 'plumbing-fit-3',
+    o: 482280,
     n: 35372
   },
   {
@@ -48744,9 +49801,106 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 324756,
+    pk: 'plumbing-fit-4',
+    o: 0,
     n: 34076
+  },
+  {
+    id: 'tece-765130',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '765130',
+    name: 'Монтажный комплект 16 × Rp ½″, шаг 150 мм: пластина, 2 настенных уголка с чехлами',
+    def: false,
+    file: 'tece-765130.kmb',
+    bbox: [-195, 0, -96, 195, 54.1, 28.5],
+    tris: 24571,
+    parts: ['plate', 'elbow', 'foam', 'screw'],
+    meta: {
+      fit: 'mkit',
+      thr: '1/2',
+      c: [0, 0, 0],
+      d: [16],
+      kit: {
+        plate: '720528',
+        pitch: 150,
+        under: 'cover',
+        stand: 10,
+        tilt: 0
+      },
+      plate: {
+        L: [40, 390, 230, 54],
+        t: 2,
+        at: [-75, 75],
+        z: [-17, 23],
+        mid: [-115, 115],
+        wings: [
+          [-195, -115],
+          [115, 195]
+        ]
+      },
+      pipe: [
+        {
+          id: 'a1',
+          d: 16,
+          stop: 25.8,
+          c: [-75, 27.1, 0]
+        },
+        {
+          id: 'a2',
+          d: 16,
+          stop: 25.8,
+          c: [75, 27.1, 0]
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a1',
+        s: '',
+        d: 16,
+        p: [-75, 27.1, -41],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b1',
+        s: '',
+        d: 15,
+        p: [-75, 54.1, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      },
+      {
+        id: 'a2',
+        s: '',
+        d: 16,
+        p: [75, 27.1, -41],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b2',
+        s: '',
+        d: 15,
+        p: [75, 54.1, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ],
+    pk: 'plumbing-fit-4',
+    o: 34076,
+    n: 222812
   },
   {
     id: 'tece-765502',
@@ -48797,8 +49951,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 358832,
+    pk: 'plumbing-fit-4',
+    o: 256888,
     n: 39920
   },
   {
@@ -48850,8 +50004,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 398752,
+    pk: 'plumbing-fit-4',
+    o: 296808,
     n: 38620
   },
   {
@@ -48907,8 +50061,8 @@ export const LIBMODELS = [
         n: 'труба Ø16'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 437372,
+    pk: 'plumbing-fit-4',
+    o: 335428,
     n: 38160
   },
   {
@@ -48964,8 +50118,8 @@ export const LIBMODELS = [
         n: 'труба Ø20'
       }
     ],
-    pk: 'plumbing-fit-2',
-    o: 475532,
+    pk: 'plumbing-fit-4',
+    o: 373588,
     n: 35568
   },
   {
@@ -49021,8 +50175,8 @@ export const LIBMODELS = [
         n: 'труба Ø25'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 0,
+    pk: 'plumbing-fit-4',
+    o: 409156,
     n: 32968
   },
   {
@@ -49078,8 +50232,8 @@ export const LIBMODELS = [
         n: 'труба Ø16'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 32968,
+    pk: 'plumbing-fit-4',
+    o: 442124,
     n: 35600
   },
   {
@@ -49135,8 +50289,8 @@ export const LIBMODELS = [
         n: 'труба Ø16'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 68568,
+    pk: 'plumbing-fit-4',
+    o: 477724,
     n: 34296
   },
   {
@@ -49192,8 +50346,8 @@ export const LIBMODELS = [
         n: 'труба Ø20'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 102864,
+    pk: 'plumbing-fit-5',
+    o: 0,
     n: 33000
   },
   {
@@ -49249,8 +50403,8 @@ export const LIBMODELS = [
         n: 'труба Ø16'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 135864,
+    pk: 'plumbing-fit-5',
+    o: 33000,
     n: 54652
   },
   {
@@ -49306,8 +50460,8 @@ export const LIBMODELS = [
         n: 'труба Ø20'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 190516,
+    pk: 'plumbing-fit-5',
+    o: 87652,
     n: 53656
   },
   {
@@ -49363,8 +50517,8 @@ export const LIBMODELS = [
         n: 'труба Ø25'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 244172,
+    pk: 'plumbing-fit-5',
+    o: 141308,
     n: 50304
   },
   {
@@ -49416,8 +50570,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 294476,
+    pk: 'plumbing-fit-5',
+    o: 191612,
     n: 54984
   },
   {
@@ -49469,8 +50623,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 349460,
+    pk: 'plumbing-fit-5',
+    o: 246596,
     n: 53948
   },
   {
@@ -49522,8 +50676,8 @@ export const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 403408,
+    pk: 'plumbing-fit-5',
+    o: 300544,
     n: 36176
   },
   {
@@ -49575,8 +50729,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-3',
-    o: 439584,
+    pk: 'plumbing-fit-5',
+    o: 336720,
     n: 37352
   },
   {
@@ -49628,8 +50782,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 0,
+    pk: 'plumbing-fit-5',
+    o: 374072,
     n: 60656
   },
   {
@@ -49681,8 +50835,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 60656,
+    pk: 'plumbing-fit-5',
+    o: 434728,
     n: 60152
   },
   {
@@ -49734,8 +50888,8 @@ export const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 120808,
+    pk: 'plumbing-fit-6',
+    o: 0,
     n: 52668
   },
   {
@@ -49787,8 +50941,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 173476,
+    pk: 'plumbing-fit-6',
+    o: 52668,
     n: 60000
   },
   {
@@ -49840,8 +50994,8 @@ export const LIBMODELS = [
         n: 'резьба ½″'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 233476,
+    pk: 'plumbing-fit-6',
+    o: 112668,
     n: 58912
   },
   {
@@ -49893,8 +51047,8 @@ export const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 292388,
+    pk: 'plumbing-fit-6',
+    o: 171580,
     n: 60224
   },
   {
@@ -49946,8 +51100,8 @@ export const LIBMODELS = [
         n: 'резьба ¾″'
       }
     ],
-    pk: 'plumbing-fit-4',
-    o: 352612,
+    pk: 'plumbing-fit-6',
+    o: 231804,
     n: 58868
   },
   {
@@ -50265,8 +51419,8 @@ export const LIBMODELS = [
       src: '77910010 Фиксатор поворота трубы_ 16мм'
     },
     ports: [],
-    pk: 'plumbing-fit-4',
-    o: 411480,
+    pk: 'plumbing-fit-6',
+    o: 290672,
     n: 14736
   },
   {
@@ -50300,8 +51454,8 @@ export const LIBMODELS = [
       src: '77910011 Фиксатор поворота трубы_ 20мм'
     },
     ports: [],
-    pk: 'plumbing-fit-4',
-    o: 426216,
+    pk: 'plumbing-fit-6',
+    o: 305408,
     n: 14736
   },
   {
@@ -51985,6 +53139,10 @@ export const LIBPACKS = {
     n: 226072,
     h: '2055b669d77e1f8d'
   },
+  'electrical-backbox': {
+    n: 338144,
+    h: '7cca7971a108cf8c'
+  },
   'electrical-din': {
     n: 448440,
     h: 'ff83cd5425c5c61e'
@@ -52486,24 +53644,32 @@ export const LIBPACKS = {
     h: '6f1950df92a709b9'
   },
   'plumbing-drsif-2': {
-    n: 482964,
-    h: 'f8784bcbd4f24b26'
+    n: 514588,
+    h: '9f3b727582ea5a3e'
   },
   'plumbing-fit': {
-    n: 523616,
-    h: '9cd11ed04abd4aca'
+    n: 504324,
+    h: '0aedc3520a1cb7a6'
   },
   'plumbing-fit-2': {
-    n: 511100,
-    h: 'ad01e43a52ed79c1'
+    n: 493928,
+    h: '2e38cc14eb3abf7b'
   },
   'plumbing-fit-3': {
-    n: 476936,
-    h: '924d682f546ec2a5'
+    n: 517652,
+    h: '69c318e9146c69b8'
   },
   'plumbing-fit-4': {
-    n: 440952,
-    h: '9a98e4e4adbdb271'
+    n: 512020,
+    h: '0b545fa060fa46b1'
+  },
+  'plumbing-fit-5': {
+    n: 494880,
+    h: '1e3740633e7464de'
+  },
+  'plumbing-fit-6': {
+    n: 320144,
+    h: '5bf22ad274d152fa'
   },
   'plumbing-hyg': {
     n: 260448,

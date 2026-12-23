@@ -22,6 +22,7 @@ import { DEVK, devCenter, devR, groupOf, sysOf } from '../routing/index.js';
 import { esc, grpOpts, sysOpts } from '../uikit/index.js';
 import { captionBox, devTagSpec, drawDev } from '../view2d/index.js';
 import { buildDev3 } from '../view3d/index.js';
+import { backboxGroup, backboxKey, boxWallHoles } from './backboxes.js';
 import { devSetZ, devZEff } from './dev-height.js';
 import { devHostFlip } from './dev-host.js';
 import { blkSpec } from './devices-3d.js';
@@ -98,11 +99,17 @@ XT.dev = {
     NV.on && (DEVK[e.kind] || {}).box ? documentState.docVer : 0,
     (DEVK[e.kind] || {}).k3 ? DEVK[e.kind].k3(e) : 0
   ],
-  /** A junction box also depends on the cables that end in it. */
-  k3tail: e => (e.kind === 'jbox' || e.kind === 'jboxc' ? jbSig(jbOfDev(e)) : ''),
+  /** A junction box also depends on the cables that end in it, a backbox — on the wall and on the conduits that open its knock-outs. */
+  k3tail: e => (e.kind === 'jbox' || e.kind === 'jboxc' ? jbSig(jbOfDev(e)) : backboxKey(e)),
+  /** The niches of the backboxes in the wall. */
+  wallPass: e => boxWallHoles(e),
   build3: e => {
     const z = devZEff(e);
-    return buildDev3(z === e.z ? e : { ...e, z });
+    const d = z === e.z ? e : { ...e, z };
+    const g = buildDev3(d),
+      bx = backboxGroup(d);
+    if (bx) g.add(bx);
+    return g;
   },
   group: e => (DEVK[e.kind] || {}).n || 'Устройство',
   name: e => (DEVK[e.kind] || {}).n || 'Устройство',

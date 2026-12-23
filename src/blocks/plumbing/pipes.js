@@ -40,6 +40,7 @@ import {
   fitStubKey,
   fitTurnJob
 } from './pipe-fit.js';
+import { pipeFrameBodies } from './pipe-frame.js';
 import { drawHolders, holderClampCount, holderKind, holderRows, holderTakesClamp } from './pipe-holders.js';
 import { pwBuild3, pwDraw, pwKey, pwPath, pwRows, pwSpec } from './pipe-inwall.js';
 import {
@@ -983,6 +984,8 @@ XT.pipe = {
   layer: 'Водоснабжение',
   /** The holes the pipe makes in the walls it passes: a round channel along the axis of the run (pipe-wall-pass.js). */
   wallPass: pipeWallPasses,
+  /** The bodies of the pipe the studs of the framed walls are fitted to (pipe-frame.js). */
+  frameBodies: pipeFrameBodies,
   prims: e => {
     const r = [];
     for (let i = 0; i < e.pts.length - 1; i++) r.push({ t: 's', a: e.pts[i], b: e.pts[i + 1] });

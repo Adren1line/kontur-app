@@ -235,6 +235,24 @@ for (const k of ['riserK', 'riserW'])
     const h = where === 'floor' ? riserHole(e, lvCur()) : null;
     return h ? h.polys.flat() : null;
   };
+/** The vertical bodies of a riser for the frames of the walls (XT.fix.frameBodies): the axes [x, …] in the axes of the riser, the radius, the medium. */
+function riserBodies(e, xs, r, sewer) {
+  const lv = lvCur(),
+    z0 = lv.top - (lv.slab || 200),
+    z1 = e.cfg.top || lv.h || 3000;
+  return xs.map(([x, n]) => {
+    const p = LP(e, x, e.cfg.y);
+    return {
+      a: [p.x, p.y, z0],
+      b: [p.x, p.y, z1],
+      r,
+      d: Math.round(2 * r),
+      sewer,
+      thru: false,
+      label: `Стояк ${n} Ø${Math.round(2 * r)}`
+    };
+  });
+}
 FIXK.riserW = {
   cat: 1,
   n: 'Стояки ХВС/ГВС с узлами ввода',
@@ -242,6 +260,14 @@ FIXK.riserW = {
   cfg: () => ({ y: 80, gap: 100, dn: 32, mat: 'steel', top: 0, nodes: null }),
   /** Added to the config of a NEW riser (a project saved earlier has none of it): the riser makes the hole in the slab itself. */
   cfgNew: () => ({ slabHole: true }),
+  /** The risers themselves (their nodes stand in the room). */
+  frameBodies: e =>
+    riserBodies(
+      e,
+      riserNodes(e).map(nd => [nd.x, (PSYS[nd.sys] || PSYS.hvs).n]),
+      (e.cfg.dn || 32) / 2,
+      false
+    ),
   slabHole: riserHole,
   ports: e => riserWPorts(e),
   plan: e => {
@@ -383,6 +409,8 @@ FIXK.riserK = {
   /** Added to the config of a NEW riser (a project saved earlier has none of it): the riser makes the hole in the slab itself. */
   // a new sewer riser stands 90 mm off the wall: the clamp POLO-CLIP DN110 with its socket needs 90 mm (sewClampGap); old risers keep their 80
   cfgNew: () => ({ slabHole: true, y: 90, sser: 'polokal' }),
+  /** The riser itself, Ø110. */
+  frameBodies: e => riserBodies(e, [[0, 'К1']], 55, true),
   slabHole: riserHole,
   /** The series POLO-KAL NG: the series options of the riser go away with it (they are options of that series only). */
   onSet(e, p) {

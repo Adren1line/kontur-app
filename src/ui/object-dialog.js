@@ -312,6 +312,10 @@ export function odRefresh(fit) {
   const g = odBuildObj(e);
   OD.obj = g || null;
   if (g) {
+    // the preview is always near: the stand-ins of the far view (a box for a profile) would cover the sections and the holes in the studs
+    let near = false;
+    g.traverse(m => (near = near || m.userData.lod === 'n'));
+    if (near) g.traverse(m => m.userData.lod === 'f' && (m.visible = false));
     OD.scene.add(g);
     odExplode(e, g);
   }
@@ -484,10 +488,19 @@ function od2d() {
   c.strokeStyle = '#5d656f';
   c.lineWidth = 1;
   c.strokeRect(X(0) < X(G.L) ? X(0) : X(G.L), Y(G.Hh), G.L * k, G.Hh * k);
-  c.fillStyle = 'rgba(185,192,200,0.55)';
   for (const st of G.studs) {
+    // a stud moved off a pipe or added by it stands out
+    c.fillStyle = st.mv != null || st.add ? 'rgba(111,177,255,0.75)' : 'rgba(185,192,200,0.55)';
     const x = X(st.x) - 25 * k * (sd.side > 0 ? (st.x >= G.L - 1 ? 1 : 0) : st.x >= G.L - 1 ? 0 : 1);
     c.fillRect(Math.min(x, x + 50 * k * (sd.side > 0 ? 1 : -1)), Y(st.z1), 50 * k, (st.z1 - st.z0) * k);
+  }
+  // the holes of the pipes in the webs of the studs
+  c.strokeStyle = '#6fb1ff';
+  c.lineWidth = 1.5;
+  for (const h of G.pholes || []) {
+    c.beginPath();
+    c.arc(X(h.x), Y(h.z), Math.max(2, h.r * k), 0, Math.PI * 2);
+    c.stroke();
   }
   for (const t of G.tracks) {
     c.fillStyle = 'rgba(167,175,184,0.6)';

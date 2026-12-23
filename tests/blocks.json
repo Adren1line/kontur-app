@@ -315,6 +315,20 @@
   "17-lights-and-wiring.test.js": [
     "electrical"
   ],
+  "1800-tece-plates-data.test.js": [
+    "catalog",
+    "plumbing"
+  ],
+  "1801-tece-plate-choice.test.js": [
+    "plumbing",
+    "building",
+    "checks"
+  ],
+  "1802-tece-plates-browser.test.js": [
+    "plumbing",
+    "building",
+    "view3d"
+  ],
   "18-switch-keys.test.js": [
     "electrical"
   ],
@@ -3064,5 +3078,42 @@
     "finishes",
     "views",
     "shell"
+  ],
+  "1820-pc1-studs-fit-pipe.test.js": [
+    "building",
+    "plumbing",
+    "checks"
+  ],
+  "1821-pc1-frame-clash-acts.test.js": [
+    "building",
+    "plumbing",
+    "assembly",
+    "checks"
+  ],
+  "1822-pc1-layout-shift.test.js": [
+    "building",
+    "plumbing",
+    "checks"
+  ],
+  "1825-pc1-frame-browser.test.js": [
+    "building",
+    "plumbing",
+    "checks",
+    "view3d",
+    "shell"
+  ],
+  "1810-sb1-backbox-library.test.js": [
+    "electrical",
+    "catalog"
+  ],
+  "1811-sb1-backbox-conduits-holes.test.js": [
+    "electrical",
+    "building",
+    "checks"
+  ],
+  "1812-sb1-backbox-browser.test.js": [
+    "electrical",
+    "view3d",
+    "building"
   ]
 }

@@ -6,10 +6,11 @@
 import { TAU } from '../../core/env.js';
 import { sanCap, sanLoft, sanStrip, seRing } from '../../core/loft.js';
 import { MB } from '../../core/mesh.js';
-import { skinPut, skinsName } from '../catalog/index.js';
+import { backboxRow, skinPut, skinsName } from '../catalog/index.js';
 import { meshGroup } from '../view3d/index.js';
+import { devBackbox, putBackboxes } from './backboxes.js';
 import { GAL_FMAT, blkNorm, blkSize, mechHex, serKey, shade } from './device-series.js';
-import { BOXK, MODK, boxType } from './devices.js';
+import { MODK } from './devices.js';
 
 /* детальные электроустановочные изделия: евророзетка (Schuko, заземляющие контакты, шторки), RJ45 (кейстоун, контакты, шторка),
    ТВ (F-разъём), USB, клавиши выключателей; рамки со скруглением. Светильники: споты (встраиваемые, накладные, гипсовые, скрытые для натяжного),
@@ -339,19 +340,10 @@ export function blkMeshes(e) {
   }
   return meshGroup(mb.meshes(), { edges: false });
 }
+/** The backboxes of a block in the frame of the device (the exploded view of the element card). */
 export function blkBoxes3D(e) {
-  const b = e.blk,
-    n = Math.max(1, b.posts | 0),
-    z = e.z || 0;
   const mb = MB();
-  const dpt = boxType(e) === 'deep' ? 60 : 45;
-  mb.tag('Подрозетники ' + BOXK[boxType(e)]);
-  for (let i = 0; i < n; i++) {
-    const o = (i - (n - 1) / 2) * 71;
-    const cx = b.orient === 'v' ? 0 : o,
-      cz = b.orient === 'v' ? z - o : z;
-    mb.tube([cx, 0, cz], [cx, dpt, cz], 34, '#4a7ac8', 18);
-  }
+  putBackboxes(mb, e);
   return mb;
 }
 export function blkSpec(e, put) {
@@ -385,10 +377,5 @@ export function blkSpec(e, put) {
       r.q += n;
       r.ids.push(e.id);
     });
-  const bt = boxType(e);
-  if (bt !== 'none')
-    put(S_, 'bx' + bt, { name: BOXK[bt], u: 'шт' }, r => {
-      r.q += n;
-      r.ids.push(e.id);
-    });
+  backboxRow((k, init, f) => put(S_, k, init, f), devBackbox(e), n, e.id);
 }

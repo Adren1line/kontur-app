@@ -44,10 +44,10 @@ floor-outlets.js: напольные выходы — электрические
 | `defaultVent` | `src/blocks/routing/engineering-data.js` | agent (1), samples (1) |
 | `devAt` | `src/blocks/routing/engineering-data.js` | agent (1), commands (1) |
 | `devCenter` | `src/blocks/routing/engineering-data.js` | electrical (1) |
-| `devF` | `src/blocks/routing/engineering-data.js` | plumbing (7), building (2), furniture (2), hvac (2), electrical (1), shell (1), view2d (1), view3d (1) |
-| `DEVK` | `src/blocks/routing/engineering-data.js` | electrical (19), hvac (9), samples (4), shell (3), agent (2), building (2), furniture (2), network (2), plumbing (2), commands (1), view2d (1), view3d (1) |
+| `devF` | `src/blocks/routing/engineering-data.js` | plumbing (8), building (2), electrical (2), furniture (2), hvac (2), shell (1), view2d (1), view3d (1) |
+| `DEVK` | `src/blocks/routing/engineering-data.js` | electrical (20), hvac (9), samples (4), shell (3), agent (2), building (2), furniture (2), network (2), plumbing (2), commands (1), view2d (1), view3d (1) |
 | `devR` | `src/blocks/routing/engineering-data.js` | electrical (1), view2d (1) |
-| `devS` | `src/blocks/routing/engineering-data.js` | plumbing (5), hvac (2), building (1), shell (1), view2d (1) |
+| `devS` | `src/blocks/routing/engineering-data.js` | plumbing (7), hvac (2), building (1), electrical (1), shell (1), view2d (1) |
 | `DUCT_INS` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `DUCT_MATS` | `src/blocks/routing/engineering-data.js` | hvac (2), agent (1), commands (1) |
 | `ductArea` | `src/blocks/routing/engineering-data.js` | hvac (3) |

@@ -21,6 +21,8 @@ import { wallTaper } from './wall-taper.js';
 
 /** The frame goes round a pass with this clearance, mm (as the framed opening of hvac/duct-penetrations.js: 20 mm larger). */
 const PASS_GAP = 20;
+/** How much farther from a pass the frame of a build-up stands than the ordinary clearance of a pipe to a stud (frame-bodies.js): the clearance above and half of the gap of the hole, mm. */
+export const BUILDUP_PASS_MORE = 16;
 
 /**
  * The build-ups of a composite wall across its thickness.
@@ -75,7 +77,8 @@ export function buildupSides(w, sec) {
 export function buildupPasses(w, wi) {
   const out = [];
   for (const c of wallPasses(w)) {
-    if (c.wall !== w && c.wall.id !== w.id) continue;
+    // the niche of a backbox needs no frame round it
+    if (c.dep || (c.wall !== w && c.wall.id !== w.id)) continue;
     const sp = passSpan(c);
     const xc = (c.p[0] - w.a.x) * wi.u.x + (c.p[1] - w.a.y) * wi.u.y,
       sg = sp.t[0] * wi.u.x + sp.t[1] * wi.u.y < 0 ? -1 : 1;

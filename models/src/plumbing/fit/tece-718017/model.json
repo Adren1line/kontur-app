@@ -1,0 +1,49 @@
+{
+  "id": "tece-718017",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "718017",
+  "name": "Шумопоглощающий элемент для настенного уголка ½″",
+  "default": false,
+  "source": "SolidCraft model (mp1, 2026-12-23, tools/sc-tece-plates.py): TECE pipe systems catalogue 01/2026, tables and vector drawings p. 58-60, photos p. 22-25. The outline, the neck and the sleeve (139 below the axis) are read from the drawings of the kits 720565 and 765130.",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "Foam": {
+      "tag": "TECE 718017: Шумопоглощающий элемент для настенного уголка ½″",
+      "col": "#26282b"
+    }
+  },
+  "parts": [
+    {
+      "id": "foam",
+      "select": {
+        "mat": [
+          "Foam"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "fit": "foam",
+    "thr": "1/2",
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "stand": 10.0
+  },
+  "ports": []
+}

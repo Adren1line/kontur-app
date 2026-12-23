@@ -1,0 +1,62 @@
+{
+  "id": "tece-704803",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "704803",
+  "name": "Гидроизоляционная манжета Seal System 140 × 140 мм",
+  "default": false,
+  "source": "SolidCraft model (mp1, 2026-12-23, tools/sc-tece-plates.py): TECE pipe systems catalogue 01/2026, tables and vector drawings p. 58-60, photos p. 22-25. 140 x 140 by the table; the hole and the ring are estimates by the photo p. 24.",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "Fleece": {
+      "tag": "TECE 704803: Гидроизоляционная манжета Seal System 140 × 140 мм",
+      "col": "#ea8f95"
+    },
+    "Ring": {
+      "tag": "TECE 704803: Гидроизоляционная манжета Seal System 140 × 140 мм",
+      "col": "#e23a22"
+    }
+  },
+  "parts": [
+    {
+      "id": "fleece",
+      "select": {
+        "mat": [
+          "Fleece"
+        ]
+      }
+    },
+    {
+      "id": "ring",
+      "select": {
+        "mat": [
+          "Ring"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "fit": "seal",
+    "thr": "1/2",
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "seal": "collar",
+    "size": 140
+  },
+  "ports": []
+}

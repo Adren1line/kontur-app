@@ -23,6 +23,9 @@ const PASS_OVER = 5;
 /** Sides of the outline of a round pass (the hole, its filling). */
 const PASS_SEG = 32;
 
+/** Sides of a round blind hole (the niche of a backbox behind its frame). */
+const NICHE_SEG = 16;
+
 /** Dot product of two 3D vectors. */
 const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 /** The 3D vector `v` scaled to unit length (a zero vector stays as it is). */
@@ -85,7 +88,8 @@ export function wallAxisHit(w, A, B) {
  * The geometry of one pass: the frame of its channel and the wall there.
  * @param {{wall:object, p:number[], d:number[], r?:number, w?:number, h?:number, id?:number}} raw a pass as XT[type].wallPass gives it:
  *   the wall, the point [x, y, z] of the axis on the centre surface of the wall, the direction of the axis, the radius of a round
- *   hole or the width × height of a rectangular one, mm
+ *   hole or the width × height of a rectangular one, mm; `depth` — a blind hole: its depth from the face the axis goes in by; `row` —
+ *   a row of round blind holes with the bridges between them cut (passRow)
  * @returns {object|null} { wall, id, p, d, n, th, cs, fu, fv, round, r, hw, hh, pts } — d, n, fu, fv are unit vectors: the axis,
  *   the normal of the wall at the pass, the horizontal across the axis and the «up» of the section; cs = |d·n| (not less than
  *   PASS_COS_MIN); pts — the outline of the hole in (fu, fv); null — a pass that cannot be cut (no wall, a vertical axis)
@@ -111,8 +115,9 @@ export function wallPassGeom(raw) {
   // fv = d × fu: «up» of the section (vertical for a level axis)
   const fv = [d[1] * fu[2] - d[2] * fu[1], d[2] * fu[0] - d[0] * fu[2], d[0] * fu[1] - d[1] * fu[0]];
   const round = raw.r > 0;
-  const hw = round ? raw.r : raw.w / 2,
-    hh = round ? raw.r : raw.h / 2;
+  const row = raw.row ? passRow(raw.row) : null;
+  const hw = row ? row.hw : round ? raw.r : raw.w / 2,
+    hh = row ? row.hh : round ? raw.r : raw.h / 2;
   if (!(hw > 0) || !(hh > 0)) return null;
   // a wedge wall (wall-taper.js): the channel is as long as the wall is thick at the pass, round the middle between
   // the faces there
@@ -142,7 +147,10 @@ export function wallPassGeom(raw) {
     r: round ? raw.r : 0,
     hw,
     hh,
-    pts: passOutline(round, hw, hh, 0)
+    // a blind hole (the niche of a backbox): so deep from the face the axis enters by; 0 — a channel through the wall
+    dep: +raw.depth || 0,
+    pts: row ? row.pts : passOutline(round, hw, hh, 0),
+    row: row ? { ...row, q: raw.row } : null
   };
 }
 /**
@@ -171,6 +179,53 @@ export function passOutline(round, hw, hh, grow = 0) {
     [-a, b],
     [-a, -b]
   ];
+}
+/**
+ * The outline of a row of `n` round holes of the radius `r` standing by `pitch` along u (`vert` — along v), the bridges between them cut
+ * by a slot `2a` wide: symmetric about the row, so each half is a chain that runs along it. The convex parts of the same shape are given too.
+ * @param {{n:number, pitch:number, r:number, a:number, vert:boolean}} q the row
+ * @returns {{pts:number[][], parts:number[][][], hw:number, hh:number}} the outline (the first half along the row, the second back)
+ */
+function passRow(q) {
+  const R = q.r / Math.cos(Math.PI / NICHE_SEG),
+    dx = Math.sqrt(R * R - q.a * q.a);
+  const flip = p => (q.vert ? p.map(([u, v]) => [-v, u]) : p);
+  const half = [],
+    parts = [];
+  for (let i = 0; i < q.n; i++) {
+    const c = (i - (q.n - 1) / 2) * q.pitch;
+    const ring = [];
+    for (let k = 0; k < NICHE_SEG; k++) {
+      const t = (k / NICHE_SEG) * 2 * Math.PI;
+      ring.push([c + R * Math.cos(t), R * Math.sin(t)]);
+    }
+    parts.push(flip(ring));
+    if (i) half.push([c - dx, q.a]);
+    for (let k = NICHE_SEG / 2; k >= 0; k--) {
+      const p = ring[k];
+      if ((i && p[0] < c && p[1] <= q.a) || (i < q.n - 1 && p[0] > c && p[1] <= q.a)) continue;
+      half.push([p[0], Math.max(0, p[1])]);
+    }
+    if (i < q.n - 1) {
+      half.push([c + dx, q.a]);
+      parts.push(
+        flip([
+          [c + dx - 6, -q.a],
+          [c + q.pitch - dx + 6, -q.a],
+          [c + q.pitch - dx + 6, q.a],
+          [c + dx - 6, q.a]
+        ])
+      );
+    }
+  }
+  const back = half
+    .slice(1, -1)
+    .reverse()
+    .map(p => [p[0], -p[1]]);
+  const l = ((q.n - 1) / 2) * q.pitch + R;
+  const pts = flip([...half, ...back].reverse());
+  // `end` — the index of a tip of the row: the points before and after it stand opposite each other
+  return { pts, end: back.length + half.length - 1, parts, hw: q.vert ? R : l, hh: q.vert ? l : R };
 }
 /**
  * The point of the channel of pass `c` on a face of the wall: the point (u, v) of the section moved along the axis until it lies in
@@ -372,7 +427,8 @@ export function wallPassSig(w) {
     r3(c.d[0]),
     r3(c.d[1]),
     r3(c.d[2]),
-    c.round ? r(c.r) : [r(c.hw), r(c.hh)]
+    c.round ? r(c.r) : [r(c.hw), r(c.hh)],
+    ...(c.dep ? [c.dep, c.row ? c.row.q.n : 0, c.row ? c.row.q.r : 0] : [])
   ]);
 }
 /**
@@ -398,10 +454,34 @@ export function wallPassCuts(w, world, over = 0) {
         q[2] - z0
       ];
   const vec = world ? v => v : v => [v[0] * wi.u.x + v[1] * wi.u.y, v[0] * wi.n.x + v[1] * wi.n.y, v[2]];
-  return ps.map(c => {
-    const L = passReach(c) + over / c.cs;
-    return { poly: c.pts, fr: { o: pt(c.p), u: vec(c.fu), v: vec(c.fv), n: vec(c.d) }, t0: -L, t1: L };
+  const out = ps.map(c => {
+    // a blind hole is far shorter than the reach of a channel: only the face it goes in by matters
+    const L = c.dep ? c.th / 2 / c.cs + PASS_OVER + over / c.cs : passReach(c) + (c.dep ? 0 : over / c.cs);
+    const t1 = c.dep ? (c.dep - c.th / 2) / c.cs : L;
+    return {
+      poly: c.pts,
+      fr: { o: pt(c.p), u: vec(c.fu), v: vec(c.fv), n: vec(c.d) },
+      t0: -L,
+      t1,
+      ...(c.row ? { row: c.row, parts: c.row.parts } : {})
+    };
   });
+  // the boxes of the finish and of the sheets get their holes the same way as the body of the wall
+  out.direct = (mb, lo, hi, col) =>
+    passPrism(
+      mb,
+      [
+        [lo[0], lo[1]],
+        [hi[0], lo[1]],
+        [hi[0], hi[1]],
+        [lo[0], hi[1]]
+      ],
+      lo[2],
+      hi[2],
+      col,
+      out
+    );
+  return out;
 }
 
 /** A colour `k` times darker ('#rrggbb'): the wall of a hole reads as a cut, like the walls of the shaped cuts of core/mesh.js. */
@@ -518,6 +598,160 @@ export function passPrism(mb, poly, z0, z1, col, cuts) {
   mb.cuts(cuts, { whole: true });
   return true;
 }
+/** The margin of the rectangle a row of niches is set into on the face of a wall, mm. */
+const ROW_MARGIN = 2;
+/**
+ * The strips of a face: from the bottom to the top, side by side; a strip holds one hole or several ones standing one above another (then it
+ * is divided by height between them, `cuts`). The sides of a strip carry the heights of the divisions of its neighbours (`l`, `r`), so the
+ * triangles of the strips share their vertices. Beside a divided strip at an end of the face stands an empty one.
+ * @param {{L:number, holes:object[]}} f face
+ * @param {number} z0 bottom of the face
+ * @param {number} z1 top of the face
+ * @returns {{s0:number, s1:number, z0:number, z1:number, holes:object[], cuts:number[], l:number[], r:number[]}[]}
+ */
+function faceStrips(f, z0, z1) {
+  const G = [];
+  for (const h of f.holes.slice().sort((p, q) => p.s0 - q.s0)) {
+    const g = G[G.length - 1];
+    if (g && h.s0 < g.s1 + 1) {
+      g.holes.push(h);
+      g.s1 = Math.max(g.s1, h.s1);
+    } else G.push({ s0: h.s0, s1: h.s1, holes: [h] });
+  }
+  const S_ = G.map((g, i) => ({
+    s0: i ? (G[i - 1].s1 + g.s0) / 2 : 0,
+    s1: i < G.length - 1 ? (g.s1 + G[i + 1].s0) / 2 : f.L,
+    z0,
+    z1,
+    holes: g.holes.sort((p, q) => p.z0 - q.z0),
+    in0: g.s0,
+    in1: g.s1
+  }));
+  const plain = (s0, s1) => ({ s0, s1, z0, z1, holes: [] });
+  if (!S_.length) return [Object.assign(plain(0, f.L), { cuts: [], l: [], r: [] })];
+  const a = S_[0],
+    b = S_[S_.length - 1];
+  if (b.holes.length > 1) {
+    S_.push(plain((b.in1 + f.L) / 2, f.L));
+    b.s1 = (b.in1 + f.L) / 2;
+  }
+  if (a.holes.length > 1) {
+    S_.unshift(plain(0, a.in0 / 2));
+    a.s0 = a.in0 / 2;
+  }
+  for (const s of S_) s.cuts = s.holes.slice(1).map((h, i) => (s.holes[i].z1 + h.z0) / 2);
+  S_.forEach((s, i) => {
+    s.l = i ? S_[i - 1].cuts : [];
+    s.r = i < S_.length - 1 ? S_[i + 1].cuts : [];
+  });
+  return S_;
+}
+/** Triangles (along the face, height) of the strips of a face with their holes (faceStrips). */
+function stripTris(strips) {
+  const out = [];
+  for (const s of strips) {
+    const zs = [s.z0, ...s.cuts, s.z1];
+    for (let i = 0; i + 1 < zs.length; i++) {
+      const a = zs[i],
+        b = zs[i + 1],
+        mid = q => q.filter(z => z > a && z < b);
+      const R = [[s.s0, a], [s.s1, a], ...mid(s.r).map(z => [s.s1, z]), [s.s1, b], [s.s0, b]].concat(
+        mid(s.l)
+          .slice()
+          .reverse()
+          .map(z => [s.s0, z])
+      );
+      const h = s.holes[i];
+      if (!h) {
+        const c = [(s.s0 + s.s1) / 2, (a + b) / 2];
+        if (R.length === 4) out.push([R[0], R[1], R[2]], [R[0], R[2], R[3]]);
+        else R.forEach((p, k) => out.push([c, p, R[(k + 1) % R.length]]));
+        continue;
+      }
+      if (!h.row) {
+        out.push(...passFaceTris(R, h.H));
+        continue;
+      }
+      const T = passRowTris(h);
+      out.push(...passFaceTris(R, T.box), ...T.tris);
+    }
+  }
+  return out;
+}
+/**
+ * The hole of a row of niches on a face: the rectangle round it (its points stand over the points of the hole) and the triangles between them.
+ * @param {{H:number[][], s0:number, s1:number, z0:number, z1:number, vert:boolean}} h hole
+ * @returns {{box:number[][], tris:number[][][]}}
+ */
+function passRowTris(h) {
+  // the row runs along a: the height for an upright one
+  const ia = h.vert ? 1 : 0,
+    ib = 1 - ia,
+    a0 = h.vert ? h.z0 : h.s0,
+    a1 = h.vert ? h.z1 : h.s1,
+    b0 = h.vert ? h.s0 : h.z0,
+    b1 = h.vert ? h.s1 : h.z1;
+  const mk = (a, b) => (h.vert ? [b, a] : [a, b]);
+  const n = h.H.length;
+  let i0 = 0,
+    i1 = 0;
+  h.H.forEach((p, i) => {
+    if (p[ia] < h.H[i0][ia]) i0 = i;
+    if (p[ia] > h.H[i1][ia]) i1 = i;
+  });
+  const walk = (i, j, st) => {
+    const r = [h.H[i]];
+    while (i !== j) r.push(h.H[(i = (i + st + n) % n)]);
+    return r;
+  };
+  let lo = walk(i0, i1, 1),
+    hi = walk(i0, i1, -1);
+  const side = c => c.reduce((t, p) => t + p[ib], 0) / c.length;
+  if (side(lo) > side(hi)) [lo, hi] = [hi, lo];
+  const tris = [];
+  const put = (p, q, r) => {
+    const k = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+    if (Math.abs(k) > 1e-9) tris.push(k > 0 ? [p, q, r] : [p, r, q]);
+  };
+  const edge = (c, b) => {
+    const E = c.map(p => mk(p[ia], b));
+    for (let i = 0; i + 1 < c.length; i++) {
+      put(c[i], c[i + 1], E[i + 1]);
+      put(c[i], E[i + 1], E[i]);
+    }
+    return E;
+  };
+  const El = edge(lo, b0),
+    Eh = edge(hi, b1);
+  for (const [a, c, p, q] of [
+    [a0, lo[0], El[0], Eh[0]],
+    [a1, lo[lo.length - 1], El[El.length - 1], Eh[Eh.length - 1]]
+  ]) {
+    const u = mk(a, b0),
+      v = mk(a, b1);
+    put(u, c, v);
+    put(u, p, c);
+    put(v, c, q);
+  }
+  const box = [mk(a0, b0), ...El, mk(a1, b0), mk(a1, b1), ...Eh.reverse(), mk(a0, b1)];
+  return { box: h.vert ? box.reverse() : box, tris };
+}
+/** Does the box of a channel stand clear of the box of a piece of a wall (beside it, over it, under it). */
+function passClear(c, F, z0, z1) {
+  const fr = c.fr,
+    lo = [1e18, 1e18, 1e18],
+    hi = [-1e18, -1e18, -1e18];
+  for (const q of c.poly)
+    for (const t of [c.t0, c.t1])
+      for (let k = 0; k < 3; k++) {
+        const v = fr.o[k] + fr.u[k] * q[0] + fr.v[k] * q[1] + fr.n[k] * t;
+        if (v < lo[k]) lo[k] = v;
+        if (v > hi[k]) hi[k] = v;
+      }
+  if (hi[2] <= z0 || lo[2] >= z1) return true;
+  const P_ = F.filter(Boolean);
+  return [0, 1].some(k => hi[k] <= Math.min(...P_.map(f => f.a[k])) || lo[k] >= Math.max(...P_.map(f => f.a[k])));
+}
 /**
  * One channel against a piece of a wall (passPrism): the two rings of its outline on the side faces it enters and leaves by.
  * @param {object} c channel (a cut of wallPassCuts)
@@ -531,11 +765,13 @@ export function passPrism(mb, poly, z0, z1, col, cuts) {
 function passTube(c, F, z0, z1, M) {
   const N = F.length;
   {
+    if (passClear(c, F, z0, z1)) return 0;
     const fr = c.fr,
       d = fr.n;
     let fin = -1,
       fout = -1,
-      miss = 0;
+      miss = 0,
+      floor = false;
     const In = [],
       Out = [];
     for (const q of c.poly) {
@@ -573,8 +809,19 @@ function passTube(c, F, z0, z1, M) {
         miss++;
         continue;
       }
-      // the channel ends inside the piece
-      if (tin < c.t0 || tout > c.t1) return null;
+      // the channel ends inside the piece: a blind hole of a row has a floor there, any other one is left to the solids
+      const blind = c.row && tin >= c.t0 && tout > c.t1;
+      if (!blind && (tin < c.t0 || tout > c.t1)) return null;
+      if (blind) {
+        if (fin >= 0 && (!floor || fin !== ki)) return null;
+        floor = true;
+        fin = ki;
+        fout = -2;
+        In.push([V[0] + d[0] * tin, V[1] + d[1] * tin, V[2] + d[2] * tin]);
+        Out.push([V[0] + d[0] * c.t1, V[1] + d[1] * c.t1, V[2] + d[2] * c.t1]);
+        continue;
+      }
+      if (floor) return null;
       if (fin < 0) {
         fin = ki;
         fout = ko;
@@ -583,7 +830,7 @@ function passTube(c, F, z0, z1, M) {
       Out.push([V[0] + d[0] * tout, V[1] + d[1] * tout, V[2] + d[2] * tout]);
     }
     if (miss === c.poly.length) return 0;
-    if (miss || fin < 0 || fout < 0) return null;
+    if (miss || fin < 0 || (fout < 0 && !floor)) return null;
     // the holes on the faces: along the face (s) and by height, clear of the edges
     const onFace = (f, ring) => {
       // each point of the hole keeps its 3D point: the face and the wall of the channel share their vertices exactly
@@ -594,17 +841,27 @@ function passTube(c, F, z0, z1, M) {
       });
       const s = H.map(g => g[0]),
         z = H.map(g => g[1]);
-      const h = { H, s0: Math.min(...s), s1: Math.max(...s) };
-      if (h.s0 < M || h.s1 > f.L - M || Math.min(...z) < z0 + M || Math.max(...z) > z1 - M) return null;
-      if (f.holes.some(o => h.s0 < o.s1 + M && h.s1 > o.s0 - M)) return null;
+      // the hole of a row is set into a rectangle with a margin (passRowTris)
+      const G = c.row ? ROW_MARGIN : 0;
+      const h = {
+        H,
+        s0: Math.min(...s) - G,
+        s1: Math.max(...s) + G,
+        z0: Math.min(...z) - G,
+        z1: Math.max(...z) + G,
+        row: !!c.row,
+        vert: !!(c.row && c.row.q.vert)
+      };
+      if (h.s0 < M || h.s1 > f.L - M || h.z0 < z0 + M || h.z1 > z1 - M) return null;
+      if (f.holes.some(o => h.s0 < o.s1 + M && h.s1 > o.s0 - M && h.z0 < o.z1 + M && h.z1 > o.z0 - M)) return null;
       return h;
     };
     const hi = onFace(F[fin], In),
-      ho = hi && onFace(F[fout], Out);
+      ho = hi && (floor ? hi : onFace(F[fout], Out));
     if (!hi || !ho) return null;
     F[fin].holes.push(hi);
-    F[fout].holes.push(ho);
-    return { In, Out, o: fr.o, d };
+    if (!floor) F[fout].holes.push(ho);
+    return { In, Out, o: fr.o, d, floor, row: !!c.row, end: c.row ? c.row.end : 0 };
   }
 }
 /** Draws a piece of a wall with the holes of its channels (the faces `F` with their holes, the rings `tubes`): see passPrism. */
@@ -615,8 +872,8 @@ function passPrismDraw(mb, poly, z0, z1, col, F, tubes) {
   // caps too, so the surface stays closed
   for (const f of F) {
     if (!f) continue;
-    f.holes.sort((p, q) => p.s0 - q.s0);
-    f.seams = f.holes.slice(1).map((h, i) => (f.holes[i].s1 + h.s0) / 2);
+    f.strips = faceStrips(f, z0, z1);
+    f.seams = f.strips.slice(1).map(q => q.s0);
     f.at = g =>
       g.p3 || (g[0] === f.L ? [f.b[0], f.b[1], g[1]] : [f.a[0] + f.t[0] * g[0], f.a[1] + f.t[1] * g[0], g[1]]);
   }
@@ -640,19 +897,7 @@ function passPrismDraw(mb, poly, z0, z1, col, F, tubes) {
       mb.tri3(C_(k), at([0, z0]), at([f.L, z1]), at([0, z1]));
       continue;
     }
-    const ss = [0, ...f.seams, f.L];
-    f.holes.forEach((h, i) => {
-      for (const t of passFaceTris(
-        [
-          [ss[i], z0],
-          [ss[i + 1], z0],
-          [ss[i + 1], z1],
-          [ss[i], z1]
-        ],
-        h.H
-      ))
-        mb.tri3(C_(k), at(t[0]), at(t[1]), at(t[2]));
-    });
+    for (const t of stripTris(f.strips)) mb.tri3(C_(k), at(t[0]), at(t[1]), at(t[2]));
   }
   // the walls of the channels, facing into the hole
   const cw = passShade(C_('zp'));
@@ -670,13 +915,39 @@ function passPrismDraw(mb, poly, z0, z1, col, F, tubes) {
       // towards the axis of the channel
       const mid = [(a[0] + c[0]) / 2 - t.o[0], (a[1] + c[1]) / 2 - t.o[1], (a[2] + c[2]) / 2 - t.o[2]];
       const al = dot3(mid, t.d);
-      const rad = [mid[0] - t.d[0] * al, mid[1] - t.d[1] * al, mid[2] - t.d[2] * al];
+      let rad = [mid[0] - t.d[0] * al, mid[1] - t.d[1] * al, mid[2] - t.d[2] * al];
+      // a row is not star-shaped round its axis: its outline runs one way, so all its walls take the side of the first one
+      if (t.row) {
+        t.sg = t.sg || Math.sign(dot3(nr, rad)) || 1;
+        rad = [nr[0] * t.sg, nr[1] * t.sg, nr[2] * t.sg];
+      }
       if (dot3(nr, rad) > 0) {
         mb.tri3(cw, a, e, c);
         mb.tri3(cw, a, c, b);
       } else {
         mb.tri3(cw, a, b, c);
         mb.tri3(cw, a, c, e);
+      }
+    }
+    // the floor of a blind hole looks back along the axis: the two halves of the outline of a row face each other point by point
+    if (t.floor) {
+      const h = n / 2,
+        O = t.Out;
+      const put = (a, b, c) => {
+        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
+          v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+        const nr = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        if (dot3(nr, nr) < 1e-9) return;
+        dot3(nr, t.d) > 0 ? mb.tri3(cw, a, c, b) : mb.tri3(cw, a, b, c);
+      };
+      const e = t.end;
+      for (let k = 0; k < h; k++) {
+        const a = O[(e + k) % n],
+          b = O[(e + k + 1) % n],
+          c = O[(e + n - k - 1) % n],
+          g = O[(e + n - k) % n];
+        put(a, b, c);
+        put(a, c, g);
       }
     }
   }

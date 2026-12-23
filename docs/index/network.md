@@ -116,19 +116,19 @@ Network equipment (type 'net'): modem / ONT, Wi-Fi router, access point, mesh no
 | `XT.net` | 301 | — |  |
 | `mkNet` | 502 | — | Command of a kind: a click puts the device (at the wall or the ceiling); [Потолок/Стена/Стол/Модель] set the way |
 
-### src/blocks/network/net-lines.js (199 строк)
+### src/blocks/network/net-lines.js (203 строк)
 
 Network cable (type 'netline', command ЛАН): a polyline of points between the devices — UTP cat.6 / cat.5e / cat.6a or an optical drop
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `TN.netline` | 21 | — | Сетевой кабель |
-| `LINK_R` | 27 | в | Radius within which an end of a cable attaches to a device, mm |
-| `nearNet` | 29 | в | The device nearest to a point within LINK_R among the given ones: element or null |
-| `netLineLen` | 42 | в | Length of a cable, mm: (plan length + rise to the devices at its ends) + 10 % reserve + 0,5 m at each end to terminate it |
-| `XT.netline` | 54 | — |  |
-| `mkNetLine` | 148 | — | Command ЛАН: points of the cable, Enter finishes; the ends snap to devices; [cat6/cat5e/cat6a/оптика] and a number (height) set the options |
-| `defineTools: netline` | 193 | — | Сетевой кабель: UTP между роутером, коммутатором и точками доступа |
+| `TN.netline` | 23 | — | Сетевой кабель |
+| `LINK_R` | 29 | в | Radius within which an end of a cable attaches to a device, mm |
+| `nearNet` | 31 | в | The device nearest to a point within LINK_R among the given ones: element or null |
+| `netLineLen` | 44 | в | Length of a cable, mm: (plan length + rise to the devices at its ends) + 10 % reserve + 0,5 m at each end to terminate it |
+| `XT.netline` | 56 | — |  |
+| `mkNetLine` | 152 | — | Command ЛАН: points of the cable, Enter finishes; the ends snap to devices; [cat6/cat5e/cat6a/оптика] and a number (height) set the options |
+| `defineTools: netline` | 197 | — | Сетевой кабель: UTP между роутером, коммутатором и точками доступа |
 
 ### src/blocks/network/net-links.js (77 строк)
 

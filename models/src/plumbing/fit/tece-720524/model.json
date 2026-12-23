@@ -1,0 +1,48 @@
+{
+  "id": "tece-720524",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "720524",
+  "name": "Саморез для настенных уголков 3,5 × 16 мм",
+  "default": false,
+  "source": "SolidCraft model (mp1, 2026-12-23, tools/sc-tece-plates.py): TECE pipe systems catalogue 01/2026, tables and vector drawings p. 58-60, photos p. 22-25. Table 3.5 x 16; the head 7.1 x 2.4 is read from the drawing p. 60; the thread is drawn as rings.",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "Screw": {
+      "tag": "TECE 720524: Саморез для настенных уголков 3,5 × 16 мм",
+      "col": "#c3c8cc"
+    }
+  },
+  "parts": [
+    {
+      "id": "screw",
+      "select": {
+        "mat": [
+          "Screw"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "fit": "screw",
+    "thr": "1/2",
+    "c": [
+      0,
+      0,
+      0
+    ]
+  },
+  "ports": []
+}

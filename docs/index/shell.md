@@ -351,7 +351,7 @@ Engineering dialog (groups, panel, collector)
 | `defineTools: coll` | 415 | — |  |
 | `initMepDialog` | 428 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
 
-### src/ui/object-dialog.js (604 строк)
+### src/ui/object-dialog.js (617 строк)
 
 Object settings dialog: form + 3D / exploded preview
 
@@ -367,16 +367,16 @@ Object settings dialog: form + 3D / exploded preview
 | `odBuildObj` | 199 | — |  |
 | `odExplode` | 226 | — |  |
 | `odRefresh` | 274 | в |  |
-| `odFit` | 324 | — |  |
-| `odRender` | 344 | — |  |
-| `odFormHtml` | 359 | — |  |
-| `odBindForm` | 400 | — |  |
-| `odBarHtml` | 417 | — |  |
-| `odBindBar` | 433 | — |  |
-| `od2d` | 462 | — |  |
-| `bindXA` | 564 | в |  |
-| `labelsApart` | 587 | э | Labels of the parts over a 3D view, moved apart: a label that would cover another drops a row lower (approximate box: 6.5 px a letter at 11… (views 1) |
-| `odAxis` | 602 | э | Axis along which the parts of an element are exploded in the object dialog (views 1) |
+| `odFit` | 328 | — |  |
+| `odRender` | 348 | — |  |
+| `odFormHtml` | 363 | — |  |
+| `odBindForm` | 404 | — |  |
+| `odBarHtml` | 421 | — |  |
+| `odBindBar` | 437 | — |  |
+| `od2d` | 466 | — |  |
+| `bindXA` | 577 | в |  |
+| `labelsApart` | 600 | э | Labels of the parts over a 3D view, moved apart: a label that would cover another drops a row lower (approximate box: 6.5 px a letter at 11… (views 1) |
+| `odAxis` | 615 | э | Axis along which the parts of an element are exploded in the object dialog (views 1) |
 
 ### src/ui/palette.js (319 строк)
 
@@ -433,7 +433,7 @@ Profiles dialog
 | `initProfilesDialog` | 552 | в | Wires the DXF file input (the window itself is built on the first opening) |
 | `uiHooks.openProfiles` | 589 | — | the door and window panels (building) open this dialog through the hook, not through an import of the shell |
 
-### src/ui/properties.js (828 строк)
+### src/ui/properties.js (829 строк)
 
 Properties panel of the selection
 
@@ -449,9 +449,9 @@ Properties panel of the selection
 | `isBasicField` | 473 | — | Is the field basic (always shown on a phone) or advanced (folded into «Дополнительно»)? |
 | `propRowsAdv` | 481 | — | Rows of the fields of one element for the panel: the advanced ones carry class `adv` (hidden on a phone until «Дополнительно» is opened) |
 | `propRow` | 495 | в |  |
-| `finRow` | 509 | — |  |
-| `updateProps` | 520 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
-| `toCatalog` | 786 | — |  |
+| `finRow` | 510 | — |  |
+| `updateProps` | 521 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
+| `toCatalog` | 787 | — |  |
 
 ### src/ui/recovery-ui.js (145 строк)
 

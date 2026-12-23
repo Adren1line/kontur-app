@@ -27,11 +27,12 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/checks/index.js` (6 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 6) используются только внутри блока.
+Точка входа блока — `src/blocks/checks/index.js` (7 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 7) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
 | `checkRule` | `src/blocks/checks/validation.js` | building (3), plumbing (2), assembly (1), electrical (1), finishes (1), furniture (1), hvac (1), network (1) |
+| `issueActs` | `src/blocks/checks/validation.js` | shell (1) |
 | `issuesFresh` | `src/blocks/checks/validation.js` | shell (1), view3d (1) |
 | `issuesNow` | `src/blocks/checks/validation.js` | shell (2), view3d (1) |
 | `issuesPanel` | `src/blocks/checks/validation.js` | shell (2) |
@@ -73,9 +74,9 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/checks/index.js` | 2 | Публичный API блока checks; генерируется tools/imports.js — не править вручную |
-| `src/blocks/checks/validation.js` | 158 | Model checks ("fool-proofing"): the framework that collects the issues for the Checks tab and the plan marks |
+| `src/blocks/checks/validation.js` | 200 | Model checks ("fool-proofing"): the framework that collects the issues for the Checks tab and the plan marks |
 
-Итого: 2 модулей, 160 строк.
+Итого: 2 модулей, 202 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -89,6 +90,7 @@
 ## Типовые задачи → куда смотреть
 
 - планирование, сбор, список замечаний, `checkRule` → src/blocks/checks/validation.js
+- кнопка, которая устраняет замечание → пятый аргумент `add(e, lvl, msg, p, acts)`: `[{ l, t, run }]` (`issueActs`, `issueActRun` в validation.js); `run` — один шаг отмены
 - правила здания (стены, ниши, проёмы, лестницы, стекло, нагрузки, люки, проходы в плитах) → src/blocks/building/checks-building.js
 - правила отделки (раскладка плитки, штроба панелей, зеркала) → src/blocks/finishes/checks-finishes
 - правила мебели (телевизор, кухня) → src/blocks/furniture/checks-furniture

@@ -49,6 +49,7 @@ import { DEVK, METHODS, devF } from '../routing/index.js';
 import { log } from '../uikit/index.js';
 import { hexA, pathPoly, w2s } from '../view2d/index.js';
 import { lazyPart, meshGroup } from '../view3d/index.js';
+import { boxChase3D, boxConduitEnd, boxLayout } from './backboxes.js';
 import { wireHopPass, wireHopSpec, wireStackPass } from './cable-hops.js';
 import { WKN, cableOD, gofraFor, wireColor, wireKind } from './cables.js';
 import {
@@ -72,8 +73,7 @@ import {
   conduitRibs,
   dowelClamp,
   drawJunctionBox,
-  trimEnd,
-  wallBackbox
+  trimEnd
 } from './wire-parts.js';
 import { wireClass, wireGroupIssues } from './wiring.js';
 
@@ -997,6 +997,8 @@ function assignLanes(ws) {
     }
   }
 }
+/** Radius of a bend of a conduit by its outer diameter, mm. */
+export const wireBendR = gof => Math.max(60, 4 * gof);
 function computeRoute(e) {
   const method = e.method || 'ceil';
   const gof = gofraFor(e.cable),
@@ -1119,7 +1121,7 @@ function computeRoute(e) {
     R.path = path;
     R.cidx = null;
     R.G = G;
-    R.rb = Math.max(60, 4 * gof);
+    R.rb = wireBendR(gof);
     R.pts3 = assembleRoute(R, R.P2);
     measureRoute(R);
     R.manual = true;
@@ -1166,7 +1168,7 @@ function computeRoute(e) {
     R.path = path;
     R.cidx = cidx;
     R.G = G;
-    R.rb = Math.max(60, 4 * gof);
+    R.rb = wireBendR(gof);
     R.pts3 = assembleRoute(R, P2);
     measureRoute(R);
   }
@@ -1191,7 +1193,8 @@ function computeRoute(e) {
       z1: Math.max(zR, X.z),
       si: X.si,
       ch: X.ch,
-      d: X.d
+      d: X.d,
+      st: X === A
     });
     if (X.ch && X.ch.mode !== 'cavity') {
       const k = CHASE_N[X.si.mat] || X.si.mat;
@@ -1366,15 +1369,20 @@ export function drawWireEng(e, o) {
     ctx.arc(s.x, s.y, Math.max(2.5, (R.gof / 2) * view.k), 0, TAU);
     ctx.fillStyle = col;
     ctx.fill();
-    if (d.d && d.f && (DEVK[d.d.kind] || {}).box && view.k > 0.25) {
-      const c = sub(d.p, mul(d.f, 22));
-      const sc = w2s(c);
-      ctx.beginPath();
-      ctx.arc(sc.x, sc.y, 34 * view.k, 0, TAU);
+    const BL = d.d && d.f && view.k > 0.25 ? boxLayout(d.d) : null;
+    if (BL) {
+      // the boxes seen from above: the niche of every post in the wall
+      const s_ = P(-d.f.y, d.f.x),
+        hw = BL.rec.meta.niche / 2;
       ctx.strokeStyle = hexA('#5b8def', 0.9);
       ctx.setLineDash([3, 2]);
       ctx.lineWidth = 1;
-      ctx.stroke();
+      for (const x of new Set(BL.posts.map(p => p.x))) {
+        const c = add(d.p, mul(s_, x)),
+          bk = sub(c, mul(d.f, BL.rec.meta.dep));
+        pathPoly([add(c, mul(s_, -hw)), add(c, mul(s_, hw)), add(bk, mul(s_, hw)), add(bk, mul(s_, -hw))]);
+        ctx.stroke();
+      }
       ctx.setLineDash([]);
     }
   }
@@ -1577,15 +1585,8 @@ function wireEngPaths(e, mb) {
         pts = st ? L.reverse() : L;
       }
     } else if (D && D.box && D.mount !== 'ceil') {
-      const f = devF(d),
-        sv = [f.y, -f.x],
-        n = Math.max(1, D.box | 0),
-        fromUp = q2[2] > q[2];
-      for (let j = 0; j < n; j++) {
-        const o = (j - (n - 1) / 2) * 71;
-        wallBackbox(mb, P(d.p.x + sv[0] * o, d.p.y + sv[1] * o), d.z || 0, [f.x, f.y], fromUp);
-      }
-      pts = trimEnd(pts, st, 31);
+      // the boxes are drawn by the device itself; the conduit comes into one of their knock-outs
+      pts = boxConduitEnd(pts, d, e, st);
     } else if (ceilBoxLight(d)) {
       ceilBackbox(mb, d.p, d.z || S.ceil);
       pts = trimEnd(pts, st, 45);
@@ -1674,8 +1675,11 @@ export function wireEng3D(e) {
   for (const d of R.drops) {
     if (d.ch && d.ch.mode !== 'cavity' && d.f) {
       mb.tag(`Штроба (${CHASE_N[d.si.mat] || d.si.mat})`);
+      const col = d.ch.lvl === 'bad' ? '#c0392b' : '#6d5f4b';
+      if (d.d && boxChase3D(mb, d.st ? paths[0] : paths[paths.length - 1], d.d, e, d.st, R.zR, d.ch.width, col))
+        continue;
       const g = add(d.p, mul(d.f, 1.5));
-      mb.obox([g.x, g.y, d.z0], [g.x, g.y, d.z1], d.ch.width, 1.5, d.ch.lvl === 'bad' ? '#c0392b' : '#6d5f4b');
+      mb.obox([g.x, g.y, d.z0], [g.x, g.y, d.z1], d.ch.width, 1.5, col);
     }
   }
   const g = meshGroup(mb.meshes(), { edges: false });

@@ -1,0 +1,11 @@
+newmtl Sleeve
+Kd 0.149 0.157 0.169
+d 1
+
+newmtl Thread
+Kd 0.784 0.635 0.290
+d 1
+
+newmtl Plug
+Kd 0.427 0.447 0.471
+d 1

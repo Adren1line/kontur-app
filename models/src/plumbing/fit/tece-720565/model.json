@@ -1,0 +1,226 @@
+{
+  "id": "tece-720565",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "720565",
+  "name": "Монтажный комплект 16 × Rp ½″, шаг 80 мм: пластина, 2 уголка, шумопоглощающие элементы, держатель фанового отвода",
+  "default": false,
+  "source": "SolidCraft model (mp1, 2026-12-23, tools/sc-tece-plates.py): TECE pipe systems catalogue 01/2026, tables and vector drawings p. 58-60, photos p. 22-25. The kit is assembled of the models: the plate 720565, two wall elbows (the library model 768516: the sizes of 708610 / 768516 are equal in the table p. 55), the screws 720524, the sound elements 718017, the holder of the drain bend. x = 0 the middle, y = 0 the back of the sheet with the elbows, z = 0 the axis of the elbows.",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "Plate": {
+      "tag": "TECE 720565: Монтажный комплект 16 × Rp ½″, шаг 80 мм: пластина, 2 уголка, шумопоглощающие элементы, держатель фанового отвода",
+      "col": "#b4bac0"
+    },
+    "Elbow": {
+      "tag": "TECE 720565: уголок настенный 16 × ½″",
+      "col": "#c8a24a"
+    },
+    "Foam": {
+      "tag": "TECE 720565: шумопоглощающий элемент 718017",
+      "col": "#26282b"
+    },
+    "Screw": {
+      "tag": "TECE 720565: саморез 3,5 × 16",
+      "col": "#c3c8cc"
+    },
+    "Holder": {
+      "tag": "TECE 720565: держатель фанового отвода",
+      "col": "#1f2124"
+    }
+  },
+  "parts": [
+    {
+      "id": "plate",
+      "select": {
+        "mat": [
+          "Plate"
+        ]
+      }
+    },
+    {
+      "id": "elbow",
+      "select": {
+        "mat": [
+          "Elbow"
+        ]
+      }
+    },
+    {
+      "id": "foam",
+      "select": {
+        "mat": [
+          "Foam"
+        ]
+      }
+    },
+    {
+      "id": "screw",
+      "select": {
+        "mat": [
+          "Screw"
+        ]
+      }
+    },
+    {
+      "id": "holder",
+      "select": {
+        "mat": [
+          "Holder"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "fit": "mkit",
+    "thr": "1/2",
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "d": [
+      16
+    ],
+    "kit": {
+      "plate": "720565",
+      "pitch": 80,
+      "under": "foam",
+      "stand": 10.0,
+      "tilt": 8.0
+    },
+    "plate": {
+      "L": [
+        40,
+        308,
+        144,
+        54
+      ],
+      "t": 2.0,
+      "at": [
+        -40,
+        40
+      ],
+      "z": [
+        -10.0,
+        30.0
+      ],
+      "mid": [
+        -72.0,
+        72.0
+      ],
+      "wings": [
+        [
+          -154.0,
+          -72.0
+        ],
+        [
+          72.0,
+          154.0
+        ]
+      ]
+    },
+    "pipe": [
+      {
+        "id": "a1",
+        "d": 16,
+        "stop": 25.8,
+        "c": [
+          -40,
+          27.0,
+          0
+        ]
+      },
+      {
+        "id": "a2",
+        "d": 16,
+        "stop": 25.8,
+        "c": [
+          40,
+          27.0,
+          0
+        ]
+      }
+    ]
+  },
+  "ports": [
+    {
+      "id": "a1",
+      "s": "",
+      "d": 16,
+      "p": [
+        -45.706,
+        27.0,
+        -40.601
+      ],
+      "dir": [
+        -0.139,
+        0.0,
+        -0.99
+      ],
+      "n": "труба Ø16"
+    },
+    {
+      "id": "b1",
+      "s": "",
+      "d": 15,
+      "p": [
+        -40,
+        54.0,
+        0
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "n": "резьба ½″",
+      "thr": "1/2"
+    },
+    {
+      "id": "a2",
+      "s": "",
+      "d": 16,
+      "p": [
+        45.706,
+        27.0,
+        -40.601
+      ],
+      "dir": [
+        0.139,
+        0.0,
+        -0.99
+      ],
+      "n": "труба Ø16"
+    },
+    {
+      "id": "b2",
+      "s": "",
+      "d": 15,
+      "p": [
+        40,
+        54.0,
+        0
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "n": "резьба ½″",
+      "thr": "1/2"
+    }
+  ]
+}

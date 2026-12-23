@@ -1,0 +1,214 @@
+{
+  "id": "tece-721009",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "721009",
+  "name": "Монтажный комплект 16 × Rp ½″, шаг 150 мм: усиленная пластина, 2 уголка, 2 звукоизолирующие прокладки",
+  "default": false,
+  "source": "SolidCraft model (mp1, 2026-12-23, tools/sc-tece-plates.py): TECE pipe systems catalogue 01/2026, tables and vector drawings p. 58-60, photos p. 22-25. The kit is assembled of the models: the plate 721005, two wall elbows (the library model 768516: the sizes of 708610 / 768516 are equal in the table p. 55), the screws 720524, the pads 718026. x = 0 the middle, y = 0 the back of the sheet with the elbows, z = 0 the axis of the elbows.",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "Plate": {
+      "tag": "TECE 721009: Монтажный комплект 16 × Rp ½″, шаг 150 мм: усиленная пластина, 2 уголка, 2 звукоизолирующие прокладки",
+      "col": "#b4bac0"
+    },
+    "Elbow": {
+      "tag": "TECE 721009: уголок настенный 16 × ½″",
+      "col": "#c8a24a"
+    },
+    "Pad": {
+      "tag": "TECE 721009: звукоизолирующая прокладка 718026",
+      "col": "#26282b"
+    },
+    "Screw": {
+      "tag": "TECE 721009: саморез 3,5 × 16",
+      "col": "#c3c8cc"
+    }
+  },
+  "parts": [
+    {
+      "id": "plate",
+      "select": {
+        "mat": [
+          "Plate"
+        ]
+      }
+    },
+    {
+      "id": "elbow",
+      "select": {
+        "mat": [
+          "Elbow"
+        ]
+      }
+    },
+    {
+      "id": "pad",
+      "select": {
+        "mat": [
+          "Pad"
+        ]
+      }
+    },
+    {
+      "id": "screw",
+      "select": {
+        "mat": [
+          "Screw"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "fit": "mkit",
+    "thr": "1/2",
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "d": [
+      16
+    ],
+    "kit": {
+      "plate": "721005",
+      "pitch": 150,
+      "under": "pad",
+      "stand": 4.2,
+      "tilt": 0.0
+    },
+    "plate": {
+      "L": [
+        50,
+        417,
+        263,
+        43
+      ],
+      "t": 3.0,
+      "at": [
+        -75,
+        75
+      ],
+      "z": [
+        -25.0,
+        25.0
+      ],
+      "mid": [
+        -131.5,
+        131.5
+      ],
+      "wings": [
+        [
+          -208.5,
+          -131.5
+        ],
+        [
+          131.5,
+          208.5
+        ]
+      ]
+    },
+    "pipe": [
+      {
+        "id": "a1",
+        "d": 16,
+        "stop": 25.8,
+        "c": [
+          -75,
+          22.2,
+          0
+        ]
+      },
+      {
+        "id": "a2",
+        "d": 16,
+        "stop": 25.8,
+        "c": [
+          75,
+          22.2,
+          0
+        ]
+      }
+    ]
+  },
+  "ports": [
+    {
+      "id": "a1",
+      "s": "",
+      "d": 16,
+      "p": [
+        -75.0,
+        22.2,
+        -41.0
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "n": "труба Ø16"
+    },
+    {
+      "id": "b1",
+      "s": "",
+      "d": 15,
+      "p": [
+        -75,
+        49.2,
+        0
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "n": "резьба ½″",
+      "thr": "1/2"
+    },
+    {
+      "id": "a2",
+      "s": "",
+      "d": 16,
+      "p": [
+        75.0,
+        22.2,
+        -41.0
+      ],
+      "dir": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "n": "труба Ø16"
+    },
+    {
+      "id": "b2",
+      "s": "",
+      "d": 15,
+      "p": [
+        75,
+        49.2,
+        0
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "n": "резьба ½″",
+      "thr": "1/2"
+    }
+  ]
+}

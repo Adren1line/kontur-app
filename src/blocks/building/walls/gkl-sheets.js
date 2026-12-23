@@ -10,16 +10,19 @@ export const SH_LEN = [2000, 2500, 2700, 3000],
   SH_W = 1200,
   SH_T = 12.5;
 export const sheetLen = H => SH_LEN.find(l => l >= H) || 3000;
+/** The joints of a row of sheets (the first sheet is cut by `off`) nearer than 150 mm to an edge of an opening: how many. */
+export function jointsAtOps(Wd, ops, off) {
+  let v = 0;
+  for (let x = SH_W - off; x < Wd - 1; x += SH_W)
+    for (const o of ops) if (Math.abs(x - o.x0) < 150 || Math.abs(x - o.x1) < 150) v++;
+  return v;
+}
 export function chooseOff(Wd, ops, base) {
   let best = base,
     bv = Infinity;
   for (let j = 0; j < 12; j++) {
     const off = (((base + j * 100) % SH_W) + SH_W) % SH_W;
-    let v = 0;
-    for (let x = SH_W - off; x < Wd - 1; x += SH_W)
-      for (const o of ops) {
-        if (Math.abs(x - o.x0) < 150 || Math.abs(x - o.x1) < 150) v++;
-      }
+    const v = jointsAtOps(Wd, ops, off);
     if (v < bv) {
       bv = v;
       best = off;

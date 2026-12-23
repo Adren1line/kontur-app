@@ -23,11 +23,22 @@ import { BRK, frameMaxH } from '../build-catalog.js';
 import { archOf, isArched, isRectOutline, opOutline } from '../openings/opening-outline.js';
 import { cornerPieces, opArea, opFrame, prismXZ } from '../openings/openings.js';
 import { hatchWallNiches } from '../structure/revision-hatches.js';
+import { fitStuds, studHoles } from './frame-bodies.js';
 import { HANGER_H, HANGER_W, hangerPut, studPut, trackPut } from './frame-parts.js';
-import { SH_W, chooseOff, gklSheetsState, pack1D, packSheets, sheetLen, studStock, surfPieces } from './gkl-sheets.js';
+import {
+  SH_W,
+  chooseOff,
+  gklSheetsState,
+  jointsAtOps,
+  pack1D,
+  packSheets,
+  sheetLen,
+  studStock,
+  surfPieces
+} from './gkl-sheets.js';
 import { barPlan } from './profile-stock.js';
 import { arcBendPoly, arcLocal, arcOf, wArcTan } from './wall-arc.js';
-import { buildupPasses, buildupReveals, buildupSides, drawBuildupPlan } from './wall-buildup.js';
+import { BUILDUP_PASS_MORE, buildupPasses, buildupReveals, buildupSides, drawBuildupPlan } from './wall-buildup.js';
 import {
   applyCornerClips,
   cornerArcs,
@@ -605,6 +616,15 @@ export function syncWalls() {
       e.ro = off;
     }
   }
+  shiftWalls(moves, ws);
+}
+/**
+ * Moves whole walls, the walls joined to them follow: a corner stays a corner (the crossing of the axes), a wall that ends on a moved one is
+ * drawn or cut to its new line. The openings go with their walls (they keep the place along the wall).
+ * @param {Map<number, {x:number,y:number}>} moves id of the wall → the vector, mm
+ * @param {object[]} [ws] the walls of the level
+ */
+export function shiftWalls(moves, ws = S.ents.filter(e => e.type === 'wall')) {
   if (!moves.size) return;
   // remember joints before moving
   const ends = [];
@@ -864,14 +884,37 @@ export function nicheHoles(w, nich, y0, y1) {
     return Math.min(b, y1) - Math.max(a, y0) > 0.5;
   });
 }
+/** Flange of a stud, mm: two studs nearer than that overlap. */
+const STUD_FL = 50;
+/** What is known of a stud fitted to a pipe (frame-bodies.js fitStuds): `mv` — its designed place, `add` — it is an added one. */
+const fitted = c => (c.mv != null ? { mv: c.mv } : c.add ? { add: true } : {});
+/**
+ * The frame of a framed wall, its sheet layout and its stock: the studs and the tracks (wall-local x along the axis, z from the bottom), the
+ * boards of the sides, the brackets, the reinforcement of the openings, the bars. The studs are fitted to the pipes in the wall
+ * (frame-bodies.js): `fit` — { moved, added, clash }, `pholes` — the holes of the pipes in the webs. Kept for the document version.
+ * @param {object} w wall
+ * @returns {object|null} null — not a framed wall
+ */
 export function gklWall(w) {
-  const t = typeOf(w);
-  if (!isFramedType(t)) return null;
+  if (!isFramedType(typeOf(w))) return null;
   if (gklSheetsState.gkVer !== documentState.docVer) {
     gklSheetsState.gkCache = new Map();
     gklSheetsState.gkVer = documentState.docVer;
   }
   if (gklSheetsState.gkCache.has(w.id)) return gklSheetsState.gkCache.get(w.id);
+  const r = gklLayout(w, +w.gko || 0);
+  gklSheetsState.gkCache.set(w.id, r);
+  return r;
+}
+/**
+ * The frame of gklWall with the layout (the ordinary studs and the sheets together) moved along the wall; nothing is kept: the search of a
+ * shift that suits the pipes (frame-shift.js) tries many. The end studs, the studs at the openings and at the joints of walls stay.
+ * @param {object} w framed wall
+ * @param {number} shift mm along the axis of the wall (`w.gko` of the wall itself)
+ * @returns {object} see gklWall
+ */
+export function gklLayout(w, shift) {
+  const t = typeOf(w);
   const ct = computeType(t),
     wi = wallInfo(w);
   // Knauf system data, or for a custom type: the number of frames
@@ -1041,6 +1084,100 @@ export function gklWall(w) {
   const swz = free.filter(z => z.sw);
   /** the parts built of another profile (`sw`) that hold the place x along the wall */
   const swAt = x => swz.filter(z => x >= z.x0 - 0.5 && x <= z.x1 + 0.5);
+  const cavS = cav;
+  const Ls = sheetLen(Hh);
+  const sides = [];
+  for (const sd of [1, -1]) {
+    const ls = gk.filter(l =>
+      sd > 0 ? l.y0 >= (cavS[0] ? cavS[0].y1 - 0.01 : 0) : l.y1 <= (cavS.length ? cavS[cavS.length - 1].y0 + 0.01 : 0)
+    );
+    if (!ls.length) continue;
+    const ordered = sd > 0 ? ls.slice().reverse() : ls.slice();
+    const layers = ordered.map((l, k) => {
+      const r = (xrAt((l.y0 + l.y1) / 2) || [0, L]).slice();
+      // a levelling build-up: the sheets stop where the frame does (plaster goes on)
+      for (const z of lev)
+        if (z.side === sd && z.kind === 'plaster') {
+          if (z.x0 < 1) r[0] = Math.max(r[0], z.x1);
+          else r[1] = Math.min(r[1], z.x0);
+        }
+      if (r[1] < r[0]) r[1] = r[0];
+      // the corner of two build-ups: the through boards reach the face of the corner, the others stop at their back
+      let rect = !!TW;
+      for (const bc of bcorn) {
+        if (bc.side !== sd) continue;
+        const ra = TW ? xrAt(l.y1 - 0.05) : xLineAt(wi.lp, l.y1 - 0.001),
+          rb = TW ? xrAt(l.y0 + 0.05) : xLineAt(wi.lp, l.y0 + 0.001);
+        if (!ra || !rb) continue;
+        const far = bc.role === 'through';
+        if (bc.end) r[1] = far ? Math.max(ra[1], rb[1]) : Math.min(ra[1], rb[1]);
+        else r[0] = far ? Math.min(ra[0], rb[0]) : Math.max(ra[0], rb[0]);
+        rect = true;
+      }
+      // the sheets on the rounded side stop at the tangent point (the radius is closed by segment strips)
+      for (const A of cornerArcs(w, J))
+        if (Math.sign(dot(A.no, wi.n)) === sd || A.seg) {
+          const xT = dot(sub(A.T1, w.a), wi.u);
+          if (A.end === 0) r[0] = Math.max(r[0], xT);
+          else r[1] = Math.min(r[1], xT);
+        }
+      const sx0 = r[0],
+        Wd = r[1] - r[0];
+      if (Wd < 1)
+        return {
+          k,
+          sheet: l.sheet,
+          y0: l.y0,
+          y1: l.y1,
+          off: 0,
+          sx0,
+          sx1: r[1],
+          badJoints: 0,
+          pieces: [],
+          count: 0,
+          area: 0
+        };
+      // over an arch the sheet is cut from a whole piece: for the layout the opening ends at the springing line
+      const opsA = ops.map(o => (isArched(o.d) ? { ...o, z1: Math.max(o.z0 + 1, o.z1 - archOf(o.d).rise) } : o));
+      const ops2 = [...opsA, ...nicheHoles(w, nich, l.y0, l.y1)].map(o => ({ ...o, x0: o.x0 - sx0, x1: o.x1 - sx0 }));
+      const base = (sd > 0 ? 0 : SH_W / 2) + (k % 2 ? SH_W / 2 : 0);
+      const co = chooseOff(Wd, ops2, base);
+      if (shift) {
+        // the row goes with the studs: the first sheet is cut by as much more or less
+        co.off = (((co.off - shift) % SH_W) + SH_W) % SH_W;
+        co.bad = jointsAtOps(Wd, ops2, co.off);
+      }
+      const pieces = surfPieces(Wd, Hh, ops2, co.off, Ls, k + (sd > 0 ? 0 : 1)).map(p => ({
+        ...p,
+        x0: p.x0 + sx0,
+        x1: p.x1 + sx0
+      }));
+      return {
+        k,
+        sheet: l.sheet,
+        y0: l.y0,
+        y1: l.y1,
+        off: co.off,
+        sx0,
+        sx1: r[1],
+        rect,
+        badJoints: co.bad,
+        pieces,
+        count: packSheets(pieces, Ls),
+        area: pieces.reduce((a, p) => a + p.w * p.h, 0) / 1e6
+      };
+    });
+    sides.push({ side: sd, layers });
+  }
+  /** the cavities of the frame at the place x along the wall: [y0, y1] each (a part of a build-up built of another profile has its own) */
+  const bandsAt = x =>
+    cav.map(c => {
+      const z = swz.find(q => q.c === c && x >= q.x0 - 0.5 && x <= q.x1 + 0.5);
+      return z ? [z.y0, z.y1] : [c.y0, c.y1];
+    });
+  // the studs fitted to the pipes (frame-bodies.js): moved, added, and what the program cannot solve itself
+  let fit = null,
+    pholes = [];
   const studs = [],
     tracks = [],
     bent = [],
@@ -1054,7 +1191,14 @@ export function gklWall(w) {
   if (hasFrame) {
     const cand = [];
     cand.push({ x: fx0, k: 'end', dir: 1 }, { x: fx1, k: 'end', dir: -1 });
-    for (let x = fx0 + step; x < fx1 - 50; x += step) cand.push({ x, k: 'reg', dir: 1 });
+    const first = ((shift % step) + step) % step;
+    // the first ordinary stud inside the end one: one more in the wide bay after it, the pitch is not over the design one
+    if (first > 0 && first < STUD_FL) cand.push({ x: fx0 + first + step / 2, k: 'reg', dir: 1 });
+    let last = fx0;
+    for (let x = fx0 + (first >= STUD_FL ? first : first + step); x < fx1 - 50; x += step)
+      cand.push({ x: (last = x), k: 'reg', dir: 1 });
+    // the same at the far end: a shifted row may leave the last bay over the pitch
+    if (shift && fx1 - last > step + 0.5) cand.push({ x: last + step / 2, k: 'reg', dir: 1 });
     for (const o of fops) {
       const r_ = o.niche ? 0 : rv;
       cand.push(
@@ -1086,6 +1230,20 @@ export function gklWall(w) {
         for (let i = xs.length - 1; i >= 0; i--) if (Math.abs(xs[i].x - xb) < 45) xs.splice(i, 1);
         xs.push({ x: xb, k: 'end', dir: -1, zb: true }, { x: xb, k: 'end', dir: 1, zb: true });
       }
+    if (!wi.arc && !TW)
+      fit = fitStuds(w, xs, {
+        step,
+        fx0,
+        fx1,
+        Hh,
+        L,
+        sec,
+        sides,
+        bands: bandsAt,
+        ops: fops,
+        rf: c => rfOf(c.o.d, t),
+        trims: BU ? BUILDUP_PASS_MORE : 0
+      });
     for (const c of xs) {
       const o = fops.find(o => c.x > o.x0 + 20 && c.x < o.x1 - 20);
       const rf = c.k === 'door' ? rfOf(c.o.d, t) : null;
@@ -1099,7 +1257,8 @@ export function gklWall(w) {
           { x0: 0, x1: 2, z0: 0, z1: Hh },
           hit.map(q => ({ x0: -1, x1: 3, z0: q.z0, z1: q.z1 }))
         ))
-          if (g.z1 - g.z0 > 50) studs.push({ x: Math.round(c.x), z0: g.z0, z1: g.z1, kind: 'short', dir: c.dir });
+          if (g.z1 - g.z0 > 50)
+            studs.push({ x: Math.round(c.x), z0: g.z0, z1: g.z1, kind: 'short', dir: c.dir, ...fitted(c) });
       } else if (!o)
         studs.push({
           x: Math.round(c.x),
@@ -1109,12 +1268,15 @@ export function gklWall(w) {
           dir: c.dir,
           rf,
           door: c.k === 'door' ? c.o.id : null,
-          ...(c.zb ? { zb: true } : {})
+          ...(c.zb ? { zb: true } : {}),
+          ...fitted(c)
         });
       else {
         const r_ = o.niche ? 0 : rv;
-        if (o.z0 > 50) studs.push({ x: Math.round(c.x), z0: 0, z1: o.z0 - r_, kind: 'short', dir: c.dir });
-        if (o.z1 < Hh - 50) studs.push({ x: Math.round(c.x), z0: o.z1 + r_, z1: Hh, kind: 'short', dir: c.dir });
+        if (o.z0 > 50)
+          studs.push({ x: Math.round(c.x), z0: 0, z1: o.z0 - r_, kind: 'short', dir: c.dir, ...fitted(c) });
+        if (o.z1 < Hh - 50)
+          studs.push({ x: Math.round(c.x), z0: o.z1 + r_, z1: Hh, kind: 'short', dir: c.dir, ...fitted(c) });
       }
     }
     let segs = [[fx0, fx1]];
@@ -1223,6 +1385,7 @@ export function gklWall(w) {
           });
       else brkInfo.push({ kind: cbrk, n: K.n, gap, maxGap: K.maxGap, side: dn ? -1 : 1 });
     }
+    if (fit && fit.along.length) pholes = studHoles(w.id, fit, studs, bandsAt);
     // shaped openings: bent ПН along the outline + short studs to the lintel / sill track
     for (const o of ops) {
       const F = o.d && opFrame(o.d);
@@ -1255,86 +1418,6 @@ export function gklWall(w) {
         arcs.push({ c, pts: k.arc.map(toL), C: toL(k.C), studs: st, La: k.La, Rc: k.Rc });
         arcL += 2 * k.La;
       }
-  }
-  const cavS = cav;
-  const Ls = sheetLen(Hh);
-  const sides = [];
-  for (const sd of [1, -1]) {
-    const ls = gk.filter(l =>
-      sd > 0 ? l.y0 >= (cavS[0] ? cavS[0].y1 - 0.01 : 0) : l.y1 <= (cavS.length ? cavS[cavS.length - 1].y0 + 0.01 : 0)
-    );
-    if (!ls.length) continue;
-    const ordered = sd > 0 ? ls.slice().reverse() : ls.slice();
-    const layers = ordered.map((l, k) => {
-      const r = (xrAt((l.y0 + l.y1) / 2) || [0, L]).slice();
-      // a levelling build-up: the sheets stop where the frame does (plaster goes on)
-      for (const z of lev)
-        if (z.side === sd && z.kind === 'plaster') {
-          if (z.x0 < 1) r[0] = Math.max(r[0], z.x1);
-          else r[1] = Math.min(r[1], z.x0);
-        }
-      if (r[1] < r[0]) r[1] = r[0];
-      // the corner of two build-ups: the through boards reach the face of the corner, the others stop at their back
-      let rect = !!TW;
-      for (const bc of bcorn) {
-        if (bc.side !== sd) continue;
-        const ra = TW ? xrAt(l.y1 - 0.05) : xLineAt(wi.lp, l.y1 - 0.001),
-          rb = TW ? xrAt(l.y0 + 0.05) : xLineAt(wi.lp, l.y0 + 0.001);
-        if (!ra || !rb) continue;
-        const far = bc.role === 'through';
-        if (bc.end) r[1] = far ? Math.max(ra[1], rb[1]) : Math.min(ra[1], rb[1]);
-        else r[0] = far ? Math.min(ra[0], rb[0]) : Math.max(ra[0], rb[0]);
-        rect = true;
-      }
-      // the sheets on the rounded side stop at the tangent point (the radius is closed by segment strips)
-      for (const A of cornerArcs(w, J))
-        if (Math.sign(dot(A.no, wi.n)) === sd || A.seg) {
-          const xT = dot(sub(A.T1, w.a), wi.u);
-          if (A.end === 0) r[0] = Math.max(r[0], xT);
-          else r[1] = Math.min(r[1], xT);
-        }
-      const sx0 = r[0],
-        Wd = r[1] - r[0];
-      if (Wd < 1)
-        return {
-          k,
-          sheet: l.sheet,
-          y0: l.y0,
-          y1: l.y1,
-          off: 0,
-          sx0,
-          sx1: r[1],
-          badJoints: 0,
-          pieces: [],
-          count: 0,
-          area: 0
-        };
-      // over an arch the sheet is cut from a whole piece: for the layout the opening ends at the springing line
-      const opsA = ops.map(o => (isArched(o.d) ? { ...o, z1: Math.max(o.z0 + 1, o.z1 - archOf(o.d).rise) } : o));
-      const ops2 = [...opsA, ...nicheHoles(w, nich, l.y0, l.y1)].map(o => ({ ...o, x0: o.x0 - sx0, x1: o.x1 - sx0 }));
-      const base = (sd > 0 ? 0 : SH_W / 2) + (k % 2 ? SH_W / 2 : 0);
-      const co = chooseOff(Wd, ops2, base);
-      const pieces = surfPieces(Wd, Hh, ops2, co.off, Ls, k + (sd > 0 ? 0 : 1)).map(p => ({
-        ...p,
-        x0: p.x0 + sx0,
-        x1: p.x1 + sx0
-      }));
-      return {
-        k,
-        sheet: l.sheet,
-        y0: l.y0,
-        y1: l.y1,
-        off: co.off,
-        sx0,
-        sx1: r[1],
-        rect,
-        badJoints: co.bad,
-        pieces,
-        count: packSheets(pieces, Ls),
-        area: pieces.reduce((a, p) => a + p.w * p.h, 0) / 1e6
-      };
-    });
-    sides.push({ side: sd, layers });
   }
   // the reveals of a composite wall: strips of the outer board into the sheet count of their side, a second contour of
   // profiles on the base
@@ -1450,6 +1533,9 @@ export function gklWall(w) {
     corners: bcorn,
     rev,
     passes: pops,
+    // the studs fitted to the pipes, the holes of the pipes in the webs of the studs (frame-bodies.js)
+    fit,
+    pholes,
     studName: s.custom && ct.info.profName ? ct.info.profName.split(' + ')[0] : `ПС ${prof}/50`,
     trackName: s.custom && ct.layers.find(l => l.frame) ? ct.layers.find(l => l.frame).prof.track : `ПН ${prof}/40`,
     fx0,
@@ -1477,7 +1563,6 @@ export function gklWall(w) {
     doors,
     tees: tees.map(x => ({ ...x }))
   };
-  gklSheetsState.gkCache.set(w.id, r);
   return r;
 }
 /**
@@ -1577,11 +1662,30 @@ export function gklFrame3D(w, exp = 0, cuts) {
         }
         continue;
       }
-      const stTag = st.kind === 'join' ? `Стойки примыкания ${studName}` : `Стойки ${studName}`;
+      const stTag =
+        (st.kind === 'join' ? `Стойки примыкания ${studName}` : `Стойки ${studName}`) +
+        (st.mv != null ? ' — подвинуты под трубу' : st.add ? ' — добавлены у трубы' : '');
       mb.tag(stTag);
-      // the section of the Knauf stud (model); the box C-section is the stand-in while the model is not loaded
-      studPut(mb, st.x, st.dir, y0, y1, st.z0, st.z1, stTag) ||
+      // the holes of the pipes that go along the wall through the webs (frame-bodies.js)
+      const ph = G.pholes.filter(h => h.x === st.x && h.z > st.z0 && h.z < st.z1 && h.y > y0 && h.y < y1);
+      if (ph.length)
+        mb.cuts(
+          ph.map(h => ({ cyl: [h.y, h.z], r: h.r, a: 0, t0: st.x - 4, t1: st.x + 4, n: 24 })),
+          { whole: true }
+        );
+      const put = () =>
+        // the section of the Knauf stud (model); the box C-section is the stand-in while the model is not loaded
+        studPut(mb, st.x, st.dir, y0, y1, st.z0, st.z1, stTag) ||
         profC(mb, st.x, st.dir, y0, y1, st.z0, st.z1, st.kind === 'join' ? '#c6ccd3' : steel);
+      if (ph.length) {
+        // near the camera the cut section alone: the stand-in box of the far view (profileExtrude `far`) would fill the profile for the cut
+        mb.lod('n');
+        mb.solid(put);
+        mb.cuts();
+        mb.lod('f');
+        put();
+        mb.lod('');
+      } else put();
       if (st.kind === 'door' && st.rf === 'wood') {
         mb.tag(`Брус усиления проёма ${G.brusSec}`);
         const bw = G.t.drw || 40;

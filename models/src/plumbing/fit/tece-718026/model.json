@@ -1,0 +1,49 @@
+{
+  "id": "tece-718026",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "718026",
+  "name": "Звукоизолирующая прокладка для настенных уголков",
+  "default": false,
+  "source": "SolidCraft model (mp1, 2026-12-23, tools/sc-tece-plates.py): TECE pipe systems catalogue 01/2026, tables and vector drawings p. 58-60, photos p. 22-25. The thickness under the flange 4.2 and the rim 8.5 are read from the drawing of the kit 721009; the outline by the photo p. 23.",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "Pad": {
+      "tag": "TECE 718026: Звукоизолирующая прокладка для настенных уголков",
+      "col": "#26282b"
+    }
+  },
+  "parts": [
+    {
+      "id": "pad",
+      "select": {
+        "mat": [
+          "Pad"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "fit": "pad",
+    "thr": "1/2",
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "stand": 4.2
+  },
+  "ports": []
+}

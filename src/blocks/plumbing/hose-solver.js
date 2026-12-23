@@ -11,6 +11,8 @@ import { roundPath } from '../../core/mesh.js';
 const HS_N = 60; // samples of a hose
 const HS_GAP = 5; // the minimal clearance between two hoses, mm
 const HS_HEAD = 2; // the samples at each end that keep the direction of the hose fixed
+const HS_TIGHT = 0.75; // a hose bent sharper than this share of its minimal radius is squeezed between its neighbours and hangs less (hsSolve)
+const HS_TRIES = 6; // the attempts with a smaller droop
 
 /** The length of a polyline (mm). */
 const hsLen = pts => {
@@ -141,15 +143,31 @@ const hsGap = (p, box) => p[0] > box.x0 - 10 && p[0] < box.x1 + 10 && p[2] < box
  * Routes the hoses. hoses: [{ A, B (ends [x, y, z]), kind ('in' | 'arch', see hsWay), top (the height of the arch), dx (+1 / −1: the side of B from A), xe (x where the hose leaves the gap behind the
  * body), yA (the depth in the gap), r (outer radius), R (minimal bending radius), len (length of the hose, mm) }]; env: { wall (the finished face y), floor (z), box (the solid of the machine
  * { x0, x1, y0, y1, z0, z1 } or null) }. Returns [{ pts, r, minR, slack }] in the order of the input. The solid and the wall are respected by every point, two hoses keep r1 + r2 + 5 mm
- * between the axes, the bending radius holds where the geometry allows it (the start curve is built of circles of the radius R).
+ * between the axes, the bending radius holds where the geometry allows it (the start curve is built of circles of the radius R). A hose whose loop is squeezed by a neighbour in the narrow
+ * gap behind the body (sharper than HS_TIGHT of its radius) hangs 15 % less in the next attempt (of two such hoses — the one that hangs less already); the attempt with the softest bends is taken.
  */
 export function hsSolve(hoses, env) {
+  const hang = hoses.map(() => 1);
+  const soft = res => Math.min(...res.map((x, k) => x.minR / hoses[k].R));
+  let best = null;
+  for (let t = 0; t <= HS_TRIES; t++) {
+    const res = hsRelax(hoses, env, hang);
+    if (!best || soft(res) > soft(best)) best = res;
+    if (soft(best) >= HS_TIGHT) break;
+    // only one hose at a time: two hoses that hang less together stay in each other's way
+    const tight = res.map((x, k) => k).filter(k => res[k].minR < hoses[k].R * HS_TIGHT);
+    hang[tight.reduce((a, k) => (res[k].slack <= res[a].slack ? k : a))] *= 0.85;
+  }
+  return best;
+}
+/** One attempt of hsSolve: the start curves with the droop scaled by hang[k] (0…1 per hose), pushed out of the solids and apart, smoothed. The same result as hsSolve. */
+function hsRelax(hoses, env, hang) {
   const floor = env.floor == null ? 0 : env.floor;
   // the longer the chord, the lower the hose hangs: the hoses side by side nest into each other and do not touch at the bottom
   const chord = h => Math.hypot(h.B[0] - h.A[0], h.B[1] - h.A[1], h.B[2] - h.A[2]);
   const rank = hoses.map(h => hoses.filter(o => chord(o) > chord(h) + 1).length);
   const H = hoses.map((h, k) => {
-    const sl = hsSlack(h, floor) * (1 - 0.2 * rank[k]);
+    const sl = hsSlack(h, floor) * (1 - 0.2 * rank[k]) * hang[k];
     return { h, pts: hsCurve(h, sl), sl };
   });
   const fixed = (k, i) => {

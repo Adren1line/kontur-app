@@ -8,8 +8,10 @@
  */
 import { S } from '../../core/document.js';
 import { plural } from '../../core/geom.js';
+import { backboxRow } from '../catalog/index.js';
 import { DEVK, sizeWH, wireLen } from '../routing/index.js';
 import { specSection } from '../spec/index.js';
+import { devBackbox } from './backboxes.js';
 import { combNSpec } from './comb-n.js';
 import { comb3Spec, modelSpecTail } from './din-modules.js';
 import { feedInPoints, panelLugs } from './panel-wiring.js';
@@ -53,11 +55,7 @@ function collectElectrical(ctx) {
         r.ids.push(e.id);
       });
       if (d.spec) d.spec(e, (k, init, f) => put(boxes, 'x' + k, init, f));
-      if (d.box)
-        put(boxes, 'b', { name: 'Подрозетник Ø68', u: 'шт' }, r => {
-          r.q += d.box;
-          r.ids.push(e.id);
-        });
+      if (d.box) backboxRow((k, init, f) => put(boxes, k, init, f), devBackbox(e), d.box, e.id);
     }
     if (e.type === 'wire')
       put(cables, e.cable, { name: e.cable, u: 'м' }, r => {

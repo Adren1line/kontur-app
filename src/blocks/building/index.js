@@ -114,6 +114,8 @@ export { BRICK_COL, GLULAM_BEAM, GLULAM_COL, STEEL, sizesOf, steelSection } from
 export { clashOfNew } from './structure/struct-clash.js';
 export { colPoly, placeOnCol, structBox } from './structure/structure.js';
 export { vedRoomRows } from './ved-building.js';
+export { frameActs, frameClashText, planWay } from './walls/frame-acts.js';
+export { frameClash } from './walls/frame-bodies.js';
 export {
   HANGER_H,
   HANGER_W,
@@ -123,6 +125,7 @@ export {
   studPut,
   trackPut
 } from './walls/frame-parts.js';
+export { layoutShiftAct } from './walls/frame-shift.js';
 export { SH_T, packSheets } from './walls/gkl-sheets.js';
 export { PK, defaultProfiles, getProf, profLibAdd, profLibGet, profOpts, profReady } from './walls/profiles.js';
 export {
@@ -139,7 +142,7 @@ export {
 export { autoJoinEnd, joinWallsCmd } from './walls/wall-autojoin.js';
 export { arcR, cornerArcs, mortarFill, stripChords, wallFaceRounds } from './walls/wall-corners.js';
 export { setCurWt, wtQuickMenu } from './walls/wall-current.js';
-export { wallLining, wallLiningPolys } from './walls/wall-lining.js';
+export { wallLiningPolys } from './walls/wall-lining.js';
 export {
   passOutline,
   passPlanPoly,

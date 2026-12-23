@@ -273,7 +273,7 @@ three.js scene, materials, mesh groups, 3D view state
 | `keyedGeometry` | 540 | — | The geometry of key k: the one built before while a mesh still uses it (use count raised), else make() (count 1) |
 | `keyedStats` | 556 | — | Number of the geometries shared by key and of their uses (the tests of the incremental 3D of the assemblies) |
 | `rawMoved` | 562 | — | A raw mesh moved by the column-major 4×4 matrix a (a rotation and a shift: the winding stays) |
-| `meshGroup` | 582 | э | THREE group of raw meshes (MB().meshes()): one THREE.Mesh per raw mesh, the feature edges with opts.edges (building 17, electrical 8, hvac 6, finishes 5, furniture 5, network 2, plumbing 2, shell 2, assembly 1, commands 1, heating 1, mep 1, routing 1, views 1) |
+| `meshGroup` | 582 | э | THREE group of raw meshes (MB().meshes()): one THREE.Mesh per raw mesh, the feature edges with opts.edges (building 17, electrical 9, hvac 6, finishes 5, furniture 5, network 2, plumbing 2, shell 2, assembly 1, commands 1, heating 1, mep 1, routing 1, views 1) |
 | `fitPixelRatio` | 667 | в | Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn with a lower ratio,… |
 | `v3NavHintOff` | 681 | — | Hides the hint of the navigation of the 3D window (#v3msg) once the user acted with the mouse there; a message of the 3D (an error) stays |
 | `init3D` | 685 | э | (views 4) |

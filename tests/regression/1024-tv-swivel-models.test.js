@@ -5,6 +5,8 @@
 // the old graphics is gone, the old project builds, the rows of the specification and the other brackets did not change.
 (async () => {
   try {
+    // the document is made in the boot (deferred): addEnt runs the hooks of an edit, which read the levels of it
+    await new Promise(r => setTimeout(r, 300));
     const path = require('path');
     const ok = (c, m) => {
       if (!c) throw new Error(m);

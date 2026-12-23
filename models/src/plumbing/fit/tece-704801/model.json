@@ -1,0 +1,51 @@
+{
+  "id": "tece-704801",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "704801",
+  "name": "Гидроизоляционная муфта Seal System ½″",
+  "default": false,
+  "source": "SolidCraft model (mp1, 2026-12-23, tools/sc-tece-plates.py): TECE pipe systems catalogue 01/2026, tables and vector drawings p. 58-60, photos p. 22-25. No sizes in the catalogue: dia 34 x 80 is an estimate by the photo p. 24 (see MISSING-mp1.md).",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "Sleeve": {
+      "tag": "TECE 704801: Гидроизоляционная муфта Seal System ½″",
+      "col": "#26282b"
+    }
+  },
+  "parts": [
+    {
+      "id": "sleeve",
+      "select": {
+        "mat": [
+          "Sleeve"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "fit": "seal",
+    "thr": "1/2",
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "seal": "sleeve",
+    "len": 80,
+    "od": 34
+  },
+  "ports": []
+}

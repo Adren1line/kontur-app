@@ -15,6 +15,31 @@ Wire to a light as soon as it is assigned to a switch key, merged into the exist
 | `autoKeyWire` | 46 | э | attach light l to the switched line of its key: nearest point of the key's existing tree (switch, lights, any point on their wires) (samples 1, shell 1) |
 | `unKeyWire` | 161 | э | (shell 1) |
 
+### src/blocks/electrical/backboxes.js (419 строк)
+
+The backboxes behind sockets, switches and wall panels: the models of the library (catalog/backbox.js) put together into a block of posts, the knock-outs opene…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `boxMarkOf` | 27 | в | The new value of an old `blk.box` ('auto' for a kind that named only the material of the wall) |
+| `boxWall` | 30 | — | The wall a device stands on, or null (a column, no host) |
+| `inHollow` | 32 | — | Does the device stand in a hollow wall (plasterboard on a frame) |
+| `devBackbox` | 42 | в | The record of the backbox of a device: the mark chosen in the block or the usual one for its wall; null — no box (a surface mounted block,… |
+| `devBoxCount` | 49 | — | Number of the boxes of a device (posts of the block, else the number of the kind) |
+| `boxLayout` | 57 | в | The boxes of a device in its frame |
+| `boxSlots` | 87 | — | Free knock-outs of the walls of the boxes that look up (or down): { post, id, x (of the conduit), kx, kz, y, dir, d, dMax (the whole plate… |
+| `slotGap` | 113 | — | The least distance between the axes of two conduits that come into the knock-outs a and b (the entry at 45° and the drop over it), mm: the… |
+| `boxEntries` | 133 | — | Which knock-out every conduit of a device comes into |
+| `boxChase3D` | 172 | в | The chase of a drop to a box in 3D: it goes along the conduit (its shift along the wall and its arcs) from the box up to the height of the… |
+| `boxConduitEnd` | 221 | в | The end of a conduit at a device with boxes: the drop is moved along the wall over its knock-out, goes to the depth of the knock-out in fro… |
+| `putBackboxes` | 269 | в | Puts the boxes of a device into a mesh builder in the frame of the device: joined sides with their locks and tunnels, open knock-outs where… |
+| `backboxGroup` | 297 | в | The boxes of a device as a group of its 3D (null — a device without boxes or one that does not stand on a wall) |
+| `backboxKey` | 304 | в | What the 3D of the boxes depends on besides the device: the wall (the choice of the box), the loaded model, the open knock-outs |
+| `boxWallHoles` | 322 | в | The holes of the boxes in the host wall (XT.dev.wallPass): a row of blind round holes by the niche of the maker, with slots between the joi… |
+| `farSkin` | 345 | — | Thickness of what closes the far side of a wall behind a box (plaster, boards), mm: a box must not reach it |
+| `boxDepthIssues` | 363 | в | Checks of the depth of the boxes: the niche deeper than the wall; the box of another device behind this one, back to back |
+| `boxEntryIssues` | 406 | в | Checks of the conduits of a device: a conduit larger than any knock-out of its box, more conduits than free knock-outs on that side |
+
 ### src/blocks/electrical/cable-hops.js (516 строк)
 
 Cables crossing other cables or pipes hop over/under them (3D route, specification)
@@ -77,27 +102,27 @@ Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and 
 | `drawCeilLightsOverlay` | 206 | э | Plan overlay: GKL profile layout, spot collisions with profiles, stretch-ceiling platforms (called from XT.ceil.draw) (building 1) |
 | `lightCeilIssues` | 262 | в |  |
 
-### src/blocks/electrical/checks-electrical.js (182 строк)
+### src/blocks/electrical/checks-electrical.js (185 строк)
 
 Checks of the electrical block (docs/validation.js runs them): flush boxes in columns and load-bearing / RC / plasterboard walls, devices under a beam, wall ch…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `checkRule('dev-box')` | 37 | — | the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) |
-| `checkRule('dev-beam')` | 74 | — | порядок 34 |
-| `checkRule('wire-bearing-wall')` | 87 | — | порядок 36 |
-| `checkRule('fix-socket')` | 114 | — | the fixture is plumbing, the data scanned is the sockets: see the header |
-| `checkRule('furn-socket')` | 129 | — | furniture with a 230 V consumer (SERVO-DRIVE power supply): the socket next to it and its group (furn-load.js) |
-| `checkRule('wire-branch')` | 153 | — | порядок 60 |
-| `checkRule('switches')` | 167 | — | порядок 62 |
-| `checkRule('dev-host')` | 168 | — | порядок 64 |
-| `checkRule('wire-routes')` | 169 | — | порядок 66, есть stage |
-| `checkRule('level-risers')` | 170 | — | порядок 68 |
-| `checkRule('power-supplies')` | 171 | — | порядок 74 |
-| `checkRule('led-connected')` | 172 | — | порядок 75 |
-| `checkRule('pendant-height')` | 173 | — | порядок 85 |
-| `checkRule('ceiling-lights')` | 174 | — | порядок 84 |
-| `checkRule('lcalc')` | 175 | — | порядок 92 |
+| `checkRule('dev-beam')` | 77 | — | порядок 34 |
+| `checkRule('wire-bearing-wall')` | 90 | — | порядок 36 |
+| `checkRule('fix-socket')` | 117 | — | the fixture is plumbing, the data scanned is the sockets: see the header |
+| `checkRule('furn-socket')` | 132 | — | furniture with a 230 V consumer (SERVO-DRIVE power supply): the socket next to it and its group (furn-load.js) |
+| `checkRule('wire-branch')` | 156 | — | порядок 60 |
+| `checkRule('switches')` | 170 | — | порядок 62 |
+| `checkRule('dev-host')` | 171 | — | порядок 64 |
+| `checkRule('wire-routes')` | 172 | — | порядок 66, есть stage |
+| `checkRule('level-risers')` | 173 | — | порядок 68 |
+| `checkRule('power-supplies')` | 174 | — | порядок 74 |
+| `checkRule('led-connected')` | 175 | — | порядок 75 |
+| `checkRule('pendant-height')` | 176 | — | порядок 85 |
+| `checkRule('ceiling-lights')` | 177 | — | порядок 84 |
+| `checkRule('lcalc')` | 178 | — | порядок 92 |
 
 ### src/blocks/electrical/dev-host.js (156 строк)
 
@@ -114,16 +139,16 @@ Wall-mounted devices (sockets, switches, panels, data outlets…) stay on the fa
 | `wallGap` | 135 | — | The gap, mm, between a point and the surface of the nearest straight wall (Infinity when there is none) |
 | `devHostIssues` | 140 | в | Issues: wall devices that are not on a wall: no wall at their place (the gap to the surface is told) |
 
-### src/blocks/electrical/dev-xt.js (226 строк)
+### src/blocks/electrical/dev-xt.js (233 строк)
 
 XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.dev` | 35 | — |  |
-| `devFields` | 153 | — | Simple fields of a device for the properties table (XT.dev.fields) |
-| `devPanel` | 205 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
-| `devPanelAfter` | 223 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
+| `XT.dev` | 36 | — |  |
+| `devFields` | 160 | — | Simple fields of a device for the properties table (XT.dev.fields) |
+| `devPanel` | 212 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
+| `devPanelAfter` | 230 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
 
 ### src/blocks/electrical/device-series.js (141 строк)
 
@@ -143,48 +168,48 @@ Wiring-device series (Schneider AtlasDesign / ArtGallery / flush): palettes, fra
 | `SERIES` | 108 | в | Wiring-device series (frames + mechanisms) |
 | `blkSeriesRows` | 111 | в | Series-dependent rows of the block panel: mechanism colour, frame material/colour, frame size |
 
-### src/blocks/electrical/devices-3d.js (394 строк)
+### src/blocks/electrical/devices-3d.js (381 строк)
 
 3D models of socket/switch blocks: frames with a window per post, mechanisms (Schuko, RJ45, TV, keys)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `faceMB` | 18 | — | детальные электроустановочные изделия: евророзетка (Schuko, заземляющие контакты, шторки), RJ45 (кейстоун, контакты, шторка), ТВ (F-разъём)… |
-| `rrRing2` | 29 | — |  |
-| `circRing` | 58 | — |  |
-| `RRN` | 66 | — |  |
-| `fRing` | 67 | — |  |
-| `insPlate` | 76 | — | insert plate 56×56 |
-| `mechSocket2` | 89 | — |  |
-| `mechKey2` | 130 | — |  |
-| `serKeyR` | 172 | — |  |
-| `mechRJ2` | 173 | — |  |
-| `mechTV2` | 208 | — |  |
-| `mechBlank2` | 224 | — |  |
-| `frameS` | 239 | — | frame: outer soft (AtlasDesign) or thin flat (ArtGallery) profile, one window per post |
-| `blkMeshes` | 281 | э | (shell 1, view3d 1, views 1) |
-| `blkBoxes3D` | 342 | э | (shell 1) |
-| `blkSpec` | 357 | в |  |
+| `faceMB` | 19 | — | детальные электроустановочные изделия: евророзетка (Schuko, заземляющие контакты, шторки), RJ45 (кейстоун, контакты, шторка), ТВ (F-разъём)… |
+| `rrRing2` | 30 | — |  |
+| `circRing` | 59 | — |  |
+| `RRN` | 67 | — |  |
+| `fRing` | 68 | — |  |
+| `insPlate` | 77 | — | insert plate 56×56 |
+| `mechSocket2` | 90 | — |  |
+| `mechKey2` | 131 | — |  |
+| `serKeyR` | 173 | — |  |
+| `mechRJ2` | 174 | — |  |
+| `mechTV2` | 209 | — |  |
+| `mechBlank2` | 225 | — |  |
+| `frameS` | 240 | — | frame: outer soft (AtlasDesign) or thin flat (ArtGallery) profile, one window per post |
+| `blkMeshes` | 282 | э | (shell 1, view3d 1, views 1) |
+| `blkBoxes3D` | 344 | э | The backboxes of a block in the frame of the device (the exploded view of the element card) (shell 1) |
+| `blkSpec` | 349 | в |  |
 
-### src/blocks/electrical/devices.js (295 строк)
+### src/blocks/electrical/devices.js (287 строк)
 
 Modular wiring devices: mechanisms, back boxes, the block panel, keys of switches
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `MODK` | 18 | э | (shell 1) |
-| `BOXK` | 37 | в |  |
-| `DEF_MODS` | 45 | э | (samples 4, commands 1, plumbing 1, shell 1, view3d 1) |
-| `boxType` | 60 | в |  |
-| `blkPanel` | 72 | э | (shell 1) |
-| `onBlockFieldSet` | 138 | в | Called by the property forms after a `blk.*` field of a socket/switch block was edited |
-| `MOD2K` | 156 | э | (view2d 1) |
-| `postMods` | 175 | э | (view2d 1) |
-| `modF` | 176 | в |  |
-| `hasSock` | 177 | в |  |
-| `keyName` | 178 | э | (shell 1) |
-| `drawBlkPosts` | 182 | э | (view2d 1) |
-| `migrate.step(order 62)` | 293 | — |  |
+| `MODK` | 20 | э | (shell 1) |
+| `DEF_MODS` | 39 | э | (samples 4, commands 1, plumbing 1, shell 1, view3d 1) |
+| `boxChoices` | 55 | — | Choices of the property «Подрозетник»: by the wall, the boxes of the library, a surface mounted block |
+| `blkPanel` | 60 | э | (shell 1) |
+| `onBlockFieldSet` | 126 | в | Called by the property forms after a `blk.*` field of a socket/switch block was edited |
+| `MOD2K` | 144 | э | (view2d 1) |
+| `postMods` | 163 | э | (view2d 1) |
+| `modF` | 164 | в |  |
+| `hasSock` | 165 | в |  |
+| `keyName` | 166 | э | (shell 1) |
+| `drawBlkPosts` | 170 | э | (view2d 1) |
+| `migrate.step(order 62)` | 281 | — |  |
+| `migrate.step(order 97)` | 285 | — | the kinds of a box named by the material of the wall → the marks of the library boxes |
 
 ### src/blocks/electrical/din-modules.js (919 строк)
 
@@ -559,7 +584,7 @@ Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-v
 | `psuIssues` | 530 | в |  |
 | `defineTools: eout` | 552 | — | Электровывод 230 / 24 / 48 В |
 
-### src/blocks/electrical/routing.js (1804 строк)
+### src/blocks/electrical/routing.js (1808 строк)
 
 Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification
 
@@ -592,35 +617,36 @@ Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and 
 | `zProfile` | 770 | — | vertical profile: plan route first, then Z — the gofra hugs the slab, goes straight down the beam face, along its soffit and back up |
 | `measureRoute` | 851 | в |  |
 | `assignLanes` | 863 | — |  |
-| `computeRoute` | 1000 | — |  |
-| `wireEngCaption` | 1295 | в | The caption of a cable in the engineering view (kind, corrugation, cable, length) on the longest segment of its plan route: text, screen po… |
-| `drawWireEng` | 1327 | э | (view2d 1) |
-| `wireRouteKey` | 1431 | в | Key of the 3D mesh of a wire: changes when its route changes |
-| `ceilBoxLight` | 1445 | — | Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not) |
-| `hSegs` | 1457 | — |  |
-| `drawConduitClips` | 1484 | — | Conduit holders of one wire: the snap-in holders (conduit-clips.js), or with the setting off the former dowel clamp on a single conduit and… |
-| `wireEngPaths` | 1530 | — | The drawn axes of a cable route in the engineering view: the route without repeated points, the ends stopped at the boxes (wall box, ceilin… |
-| `wireAxis3` | 1660 | э | The axes (pieces of 3D polylines, mm) the cable route is drawn along in the engineering view, or null when the route has no 3D points (the… (shell 1) |
-| `wireEng3D` | 1664 | э | (view3d 1, views 1) |
-| `wireRouteIssues` | 1687 | в |  |
-| `elecRouteSpec` | 1709 | — |  |
-| `routeAll` | 1785 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
-| `elecEngSpec` | 1800 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
+| `wireBendR` | 1001 | в | Radius of a bend of a conduit by its outer diameter, mm |
+| `computeRoute` | 1002 | — |  |
+| `wireEngCaption` | 1298 | в | The caption of a cable in the engineering view (kind, corrugation, cable, length) on the longest segment of its plan route: text, screen po… |
+| `drawWireEng` | 1330 | э | (view2d 1) |
+| `wireRouteKey` | 1439 | в | Key of the 3D mesh of a wire: changes when its route changes |
+| `ceilBoxLight` | 1453 | — | Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not) |
+| `hSegs` | 1465 | — |  |
+| `drawConduitClips` | 1492 | — | Conduit holders of one wire: the snap-in holders (conduit-clips.js), or with the setting off the former dowel clamp on a single conduit and… |
+| `wireEngPaths` | 1538 | — | The drawn axes of a cable route in the engineering view: the route without repeated points, the ends stopped at the boxes (wall box, ceilin… |
+| `wireAxis3` | 1661 | э | The axes (pieces of 3D polylines, mm) the cable route is drawn along in the engineering view, or null when the route has no 3D points (the… (shell 1) |
+| `wireEng3D` | 1665 | э | (view3d 1, views 1) |
+| `wireRouteIssues` | 1691 | в |  |
+| `elecRouteSpec` | 1713 | — |  |
+| `routeAll` | 1789 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
+| `elecEngSpec` | 1804 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
 
-### src/blocks/electrical/spec-electrical.js (156 строк)
+### src/blocks/electrical/spec-electrical.js (154 строк)
 
 Specification sections of the electrical block: the «Электрика» table (devices, junction / mounting boxes, cables) and the tables that are filled through put()…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `cableToBuy` | 26 | — | Length of a cable to buy, mm: along the real route with the drops to the devices plus the reserve at both ends (the only figure for the cab… |
-| `collectElectrical` | 36 | — | Devices, boxes and cables of the visible elements, in the order of the elements |
-| `specSection('electrical')` | 71 | — | порядок 70, «Электрика» |
-| `specSection('electrical-joints')` | 83 | — | порядок 100, «Электрика: соединения и перемычки» |
-| `specSection('electrical-psu')` | 89 | — | the following tables have no fixed position: they come after the tables of the element types, in the order of their rows |
-| `specSection('electrical-routes')` | 90 | — | порядок 102 |
-| `specSection('electrical-fittings')` | 101 | — | the table is filled by the device types (devices-3d.js) |
-| `specSection('panel')` | 102 | — | порядок 180, «Щит (по составу из вкладки «Щит»)» |
+| `cableToBuy` | 28 | — | Length of a cable to buy, mm: along the real route with the drops to the devices plus the reserve at both ends (the only figure for the cab… |
+| `collectElectrical` | 38 | — | Devices, boxes and cables of the visible elements, in the order of the elements |
+| `specSection('electrical')` | 69 | — | порядок 70, «Электрика» |
+| `specSection('electrical-joints')` | 81 | — | порядок 100, «Электрика: соединения и перемычки» |
+| `specSection('electrical-psu')` | 87 | — | the following tables have no fixed position: they come after the tables of the element types, in the order of their rows |
+| `specSection('electrical-routes')` | 88 | — | порядок 102 |
+| `specSection('electrical-fittings')` | 99 | — | the table is filled by the device types (devices-3d.js) |
+| `specSection('panel')` | 100 | — | порядок 180, «Щит (по составу из вкладки «Щит»)» |
 
 ### src/blocks/electrical/tracks.js (1053 строк)
 
@@ -699,23 +725,22 @@ Wire colours by purpose, shaded by the load the wire carries: - sockets (230 V) 
 | `wfx` | 134 | — | Decimal with a comma, as the program writes numbers |
 | `wireFlowInfo` | 139 | — | Data of a cable piece for the card in AR: the cable mark and cross-section, the voltage (230 V mains lines), the load of the group (the pow… |
 
-### src/blocks/electrical/wire-parts.js (330 строк)
+### src/blocks/electrical/wire-parts.js (310 строк)
 
 Shaped parts of the hidden wiring in 3D: - corrugated PVC conduit (smooth from afar, ribbed near the camera); - fixing of the conduit on the slab: a dowel clam…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `lbox` | 24 | — | A box in a local frame: at(a, b, d) maps local to plan coordinates |
-| `GOF_COL` | 52 | в | Grey of a PVC corrugated conduit |
-| `conduit` | 57 | в | The conduit along a 3D path: a smooth core always (the stand-in from afar), the ribs — in pieces of about a metre, built only when the came… |
-| `conduitRibs` | 104 | в | Positions of the ribs of one piece (smooth rounded corrugation, pitch about a third of the diameter) |
-| `trimEnd` | 112 | в | Moves the end of a path back along its last piece by len (the conduit stops at the wall of a box) |
-| `dowelClamp` | 129 | в | A clamp at point c on a horizontal conduit along u; up: +1 — the conduit hangs under the slab (the base is above), -1 — it lies on the slab… |
-| `combHolder` | 156 | в | A comb holder across a pack of conduits: lanes — offsets along n from c, r — the largest conduit radius |
-| `wallBackbox` | 178 | в | Wall backbox Ø68 at the device point p (on the finish), f — the direction into the room, s — along the wall; fromUp — the conduit comes fro… |
-| `ceilBackbox` | 194 | в | Ceiling backbox for a luminaire: open downwards, the rim at the finished ceiling zc |
-| `coreCols` | 207 | — |  |
-| `drawJunctionBox` | 213 | в | A junction box of the series with what is inside: the body, a see-through lid on four screws, membrane entries on the sides (as many as the… |
+| `lbox` | 23 | — | A box in a local frame: at(a, b, d) maps local to plan coordinates |
+| `GOF_COL` | 51 | в | Grey of a PVC corrugated conduit |
+| `conduit` | 56 | в | The conduit along a 3D path: a smooth core always (the stand-in from afar), the ribs — in pieces of about a metre, built only when the came… |
+| `conduitRibs` | 103 | в | Positions of the ribs of one piece (smooth rounded corrugation, pitch about a third of the diameter) |
+| `trimEnd` | 111 | в | Moves the end of a path back along its last piece by len (the conduit stops at the wall of a box) |
+| `dowelClamp` | 128 | в | A clamp at point c on a horizontal conduit along u; up: +1 — the conduit hangs under the slab (the base is above), -1 — it lies on the slab… |
+| `combHolder` | 155 | в | A comb holder across a pack of conduits: lanes — offsets along n from c, r — the largest conduit radius |
+| `ceilBackbox` | 174 | в | Ceiling backbox for a luminaire: open downwards, the rim at the finished ceiling zc |
+| `coreCols` | 187 | — |  |
+| `drawJunctionBox` | 193 | в | A junction box of the series with what is inside: the body, a see-through lid on four screws, membrane entries on the sides (as many as the… |
 
 ### src/blocks/electrical/wire-xt.js (228 строк)
 

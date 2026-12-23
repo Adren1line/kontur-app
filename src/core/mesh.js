@@ -726,7 +726,8 @@ export function MB(xf) {
    */
   let CUTS = [],
     CAP = null,
-    CUT_WHOLE = false;
+    CUT_WHOLE = false,
+    CUT_DIRECT = null;
   /** A cut grows by this much, mm: no face of a cut lies in a face of the solid (the BSP of core/csg.js splits such faces badly). */
   const CUT_GROW = 0.013;
   /** The cuts whose box overlaps the box lo…hi (a touch does not count). */
@@ -804,22 +805,43 @@ export function MB(xf) {
    * @param {Array<{v: number[][]}>} P polygons, changed in place
    */
   const cutWeld = P => {
-    const C = 25,
-      E = 1e-3;
-    const grid = new Map(),
-      V = [],
-      seen = new Map();
-    const ck = (i, j, k) => i + ',' + j + ',' + k;
+    const E = 1e-3;
+    const seen = new Set();
+    let V = [];
     for (const pg of P)
       for (const v of pg.v) {
-        const k = v[0].toFixed(4) + ',' + v[1].toFixed(4) + ',' + v[2].toFixed(4);
+        const k = Math.round(v[0] * 1e4) + ',' + Math.round(v[1] * 1e4) + ',' + Math.round(v[2] * 1e4);
         if (seen.has(k)) continue;
-        seen.set(k, V.length);
-        const c = ck(Math.floor(v[0] / C), Math.floor(v[1] / C), Math.floor(v[2] / C));
-        if (!grid.has(c)) grid.set(c, []);
-        grid.get(c).push(V.length);
+        seen.add(k);
         V.push(v);
       }
+    // the vertices in the order of x and in the cells of a grid: an edge looks at those within its range of x or in the cells of its box,
+    // whichever is fewer (a long edge of a wall — the first, the short edges of a mortise with thousands of vertices — the second)
+    V = V.sort((p, q) => p[0] - q[0]);
+    const N = V.length,
+      X = Float64Array.from(V, v => v[0]),
+      Y = Float64Array.from(V, v => v[1]),
+      Z = Float64Array.from(V, v => v[2]);
+    const C = 25,
+      cell = v => Math.floor(v / C),
+      key = (i, j, k) => (i * 8192 + j) * 8192 + k;
+    const grid = new Map();
+    for (let k = 0; k < N; k++) {
+      const c = key(cell(X[k]), cell(Y[k]), cell(Z[k])),
+        l = grid.get(c);
+      if (l) l.push(k);
+      else grid.set(c, [k]);
+    }
+    const from = x => {
+      let a = 0,
+        b = N;
+      while (a < b) {
+        const m = (a + b) >> 1;
+        if (X[m] < x) a = m + 1;
+        else b = m;
+      }
+      return a;
+    };
     for (const pg of P) {
       const out = [],
         n = pg.v.length;
@@ -827,25 +849,43 @@ export function MB(xf) {
         const a = pg.v[i],
           b = pg.v[(i + 1) % n];
         out.push(a);
-        const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
-          L2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+        const dx = b[0] - a[0],
+          dy = b[1] - a[1],
+          dz = b[2] - a[2],
+          L2 = dx * dx + dy * dy + dz * dz;
         if (L2 < 1e-8) continue;
-        const lo = [0, 1, 2].map(j => Math.floor((Math.min(a[j], b[j]) - E) / C)),
-          hi = [0, 1, 2].map(j => Math.floor((Math.max(a[j], b[j]) + E) / C));
+        const x0 = Math.min(a[0], b[0]) - E,
+          x1 = Math.max(a[0], b[0]) + E,
+          y0 = Math.min(a[1], b[1]) - E,
+          y1 = Math.max(a[1], b[1]) + E,
+          z0 = Math.min(a[2], b[2]) - E,
+          z1 = Math.max(a[2], b[2]) + E;
         const on = [];
-        const test = v => {
-          const t = ((v[0] - a[0]) * d[0] + (v[1] - a[1]) * d[1] + (v[2] - a[2]) * d[2]) / L2;
+        const test = k => {
+          if (X[k] < x0 || X[k] > x1 || Y[k] < y0 || Y[k] > y1 || Z[k] < z0 || Z[k] > z1) return;
+          const t = ((X[k] - a[0]) * dx + (Y[k] - a[1]) * dy + (Z[k] - a[2]) * dz) / L2;
           if (t <= 1e-6 || t >= 1 - 1e-6) return;
-          const q = [a[0] + d[0] * t - v[0], a[1] + d[1] * t - v[1], a[2] + d[2] * t - v[2]];
-          if (q[0] * q[0] + q[1] * q[1] + q[2] * q[2] < E * E) on.push([t, v]);
+          const ex = a[0] + dx * t - X[k],
+            ey = a[1] + dy * t - Y[k],
+            ez = a[2] + dz * t - Z[k];
+          if (ex * ex + ey * ey + ez * ez < E * E) on.push([t, V[k]]);
         };
-        // a long skew edge (a face of a wall with a hole): its box holds more cells than there are vertices — all the vertices
-        // are tried instead of the cells
-        if ((hi[0] - lo[0] + 1) * (hi[1] - lo[1] + 1) * (hi[2] - lo[2] + 1) > V.length) for (const v of V) test(v);
+        const k0 = from(x0),
+          k1 = from(x1);
+        const i0 = cell(x0),
+          i1 = cell(x1),
+          j0 = cell(y0),
+          j1 = cell(y1),
+          l0 = cell(z0),
+          l1 = cell(z1);
+        if ((k1 - k0) / 4 <= (i1 - i0 + 1) * (j1 - j0 + 1) * (l1 - l0 + 1)) for (let k = k0; k < k1; k++) test(k);
         else
-          for (let x = lo[0]; x <= hi[0]; x++)
-            for (let y = lo[1]; y <= hi[1]; y++)
-              for (let z = lo[2]; z <= hi[2]; z++) for (const vi of grid.get(ck(x, y, z)) || []) test(V[vi]);
+          for (let i = i0; i <= i1; i++)
+            for (let j = j0; j <= j1; j++)
+              for (let l = l0; l <= l1; l++) {
+                const c = grid.get(key(i, j, l));
+                if (c) for (const k of c) test(k);
+              }
         on.sort((p, q) => p[0] - q[0]);
         for (const [, v] of on) out.push(v);
       }
@@ -1151,12 +1191,19 @@ export function MB(xf) {
      * Shaped cuts for the boxes (`box`, `rbox`) that follow and for `solid(fn)`: [{ box } | { poly, a, t0, t1 } | { cyl, r, a, t0, t1 }] in the
      * coordinates of the builder (see cutSolid) — the mortises of door hardware (the data `meta.cut` of a model: blocks/building/openings/door-models.js).
      * A box that a cut touches is subtracted by core/csg.js: the cut one near the camera, the plain one from afar. Empty list or nothing — off.
-     * A cut may be oblique: { poly | cyl + r, fr: { o, u, v, n }, t0, t1 } (see cutSolid). `opt.whole` — the cuts are part of the shape (a
-     * hole through a wall): the cut solid is drawn at any distance and on a phone, with no plain stand-in from afar.
+     * A cut may be oblique: { poly | cyl + r, fr: { o, u, v, n }, t0, t1 } (see cutSolid); `parts` — the convex outlines an
+     * outline that is not convex is made of (each is subtracted). `opt.whole` — the cuts are part of the shape (a
+     * hole through a wall): the cut solid is drawn at any distance and on a phone, with no plain stand-in from afar. A list may
+     * carry its own way to draw a cut box, `list.direct(mb, lo, hi, col)` → true when the box is drawn (the holes of a wall, wall-passes.js: far
+     * cheaper than the solids); false — the solids are used.
      */
     cuts(list, opt) {
-      CUTS = (list || []).map(cutSolid).filter(c => c.P.length);
+      CUTS = (list || [])
+        .flatMap(c => (c.parts ? c.parts.map(poly => ({ ...c, poly })) : [c]))
+        .map(cutSolid)
+        .filter(c => c.P.length);
       CUT_WHOLE = !!(opt && opt.whole && CUTS.length);
+      CUT_DIRECT = (CUT_WHOLE && list.direct) || null;
     },
     /** Draws fn (any primitives: a swept profile of a door frame) as one closed solid with the cuts of `cuts` subtracted. */
     solid(fn) {
@@ -1207,7 +1254,9 @@ export function MB(xf) {
     box(x0, y0, z0, x1, y1, z1, col, op) {
       if (x1 - x0 < 1e-6 || y1 - y0 < 1e-6 || z1 - z0 < 1e-6) return;
       if (CUTS.length && !CAP && cutsOn([x0, y0, z0], [x1, y1, z1]).length)
-        return cutRun(() => this.box(x0, y0, z0, x1, y1, z1, col, op));
+        if (CUT_DIRECT && !BR.length && (op == null || op === 1) && CUT_DIRECT(this, [x0, y0, z0], [x1, y1, z1], col))
+          return;
+        else return cutRun(() => this.box(x0, y0, z0, x1, y1, z1, col, op));
       const a = g(col, op);
       const v = [
         [x0, y0, z0],

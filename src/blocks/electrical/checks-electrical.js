@@ -21,9 +21,9 @@ import { XT } from '../../core/xt.js';
 import { byId, isKnauf, isRC, wallInfo } from '../building/index.js';
 import { checkRule } from '../checks/index.js';
 import { DEVK } from '../routing/index.js';
+import { boxDepthIssues, boxEntryIssues, devBackbox } from './backboxes.js';
 import { lightCeilIssues } from './ceiling-lights.js';
 import { devHostIssues } from './dev-host.js';
-import { boxType } from './devices.js';
 import { FURN_SOCKET_REACH, furnConsumers } from './furn-load.js';
 import { ledIssues } from './led-lines.js';
 import { criseIssues } from './level-risers.js';
@@ -43,7 +43,8 @@ checkRule('dev-box', {
     const d = DEVK[e.kind];
     if (!d) return;
     const h = e.host != null ? byId(e.host) : null;
-    const hasBox = e.blk ? boxType(e) !== 'none' : !!d.box;
+    const bx = devBackbox(e),
+      hasBox = !!bx;
     if (h && h.type === 'col' && hasBox)
       add_(
         e,
@@ -66,8 +67,10 @@ checkRule('dev-box', {
           'Подрозетник в несущей стене: штробление и ослабление несущих стен без проекта не допускается.',
           e.p
         );
-      if (e.blk && isKnauf(h) && e.blk.box !== 'auto' && e.blk.box !== 'gkl' && e.blk.box !== 'none')
+      if (isKnauf(h) && bx.meta.wall !== 'hollow')
         add_(e, 'warn', 'Стена из ГКЛ: нужен подрозетник для полых стен (с лапками).', e.p);
+      boxDepthIssues(e, add_);
+      boxEntryIssues(e, add_);
     }
   }
 });

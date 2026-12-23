@@ -22,7 +22,7 @@ import { crossOf } from './crossings.js';
 import { FIXK } from './fixtures.js';
 import { GOFS_BRASS, GOF_MAT, GOF_THR_D, gofNut, gofSpec } from './gofra-data.js';
 import { BEND_K, bendPlan, bendPolyDist, bendWalls } from './pipe-bend.js';
-import { pwRuns } from './pipe-inwall.js';
+import { pwDir, pwRuns } from './pipe-inwall.js';
 import { pipeTeesOf } from './pipe-network.js';
 import { PSYS, pipeZ, pkind, plib, portAt } from './pipes.js';
 
@@ -542,13 +542,15 @@ function fitPortEnd(en, q, sleeveFor) {
     fitFind('walle', x => x.meta.d[0] === en.d && x.meta.thr === thr) || fitFind('walle', x => x.meta.d[0] === en.d);
   if (!m) return null;
   const ia = fitPipePort(m, 'a');
-  const sl = sleeveFor(en.e, Pw, en.dir, ia.stop);
+  // the elbow of a kit may stand turned in its plate: the end of the pipe enters it along its axis
+  const dir = (run && pwDir(run)) || en.dir;
+  const sl = sleeveFor(en.e, Pw, dir, ia.stop);
   if (!sl) return null;
   return {
     kind: own ? 'wallown' : 'wall',
     m,
     P: Pw,
-    xf: fitXf(Pw, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, en.dir, room),
+    xf: fitXf(Pw, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, dir, room),
     sleeves: [sl],
     trims: [{ id: en.e.id, i: en.i, t: ia.stop }],
     cuts: [],

@@ -501,7 +501,7 @@ function climPanelMesh(e) {
     }
     return meshGroup(mb.meshes(), { edges: true });
   }
-  mb.tag('Пульт: подрозетник');
+  mb.tag('Пульт: монтажная рамка');
   mb.rbox(-w / 2 - 4, -8, z - w / 2 - 4, w / 2 + 4, 0, z + w / 2 + 4, 3, '#e9ebed');
   mb.tag(`Пульт: ${m.n}`);
   mb.rbox(-w / 2, -17, z - w / 2, w / 2, -8, z + w / 2, 4, '#f4f5f6');

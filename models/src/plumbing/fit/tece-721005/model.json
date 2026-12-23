@@ -1,0 +1,82 @@
+{
+  "id": "tece-721005",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "721005",
+  "name": "Усиленная монтажная пластина для 3-х настенных уголков ½″",
+  "default": false,
+  "source": "SolidCraft model (mp1, 2026-12-23, tools/sc-tece-plates.py): TECE pipe systems catalogue 01/2026, tables and vector drawings p. 58-60, photos p. 22-25. Table L1…L4; the sheet thickness, the bend radii, the holes and the slots are read from the vector drawing. x = 0 the axis of the elbow / the middle, y = 0 the back of the sheet with the elbows, z = 0 the axis of the elbows.",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "Plate": {
+      "tag": "TECE 721005: Усиленная монтажная пластина для 3-х настенных уголков ½″",
+      "col": "#b4bac0"
+    }
+  },
+  "parts": [
+    {
+      "id": "plate",
+      "select": {
+        "mat": [
+          "Plate"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "fit": "plate3",
+    "thr": "1/2",
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "plate": {
+      "L": [
+        50,
+        417,
+        263,
+        43
+      ],
+      "t": 3.0,
+      "at": [
+        -75,
+        -50,
+        0,
+        50,
+        75
+      ],
+      "z": [
+        -25.0,
+        25.0
+      ],
+      "mid": [
+        -131.5,
+        131.5
+      ],
+      "wings": [
+        [
+          -208.5,
+          -131.5
+        ],
+        [
+          131.5,
+          208.5
+        ]
+      ]
+    }
+  },
+  "ports": []
+}

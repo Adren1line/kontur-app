@@ -5,7 +5,7 @@
  * pattern of the sewer POLO-KAL NG (asm-sewer.js). Two series of the library, each in three media — cold water (ХВС, 'hvs'), hot water (ГВС, 'gvs'),
  * the recirculation of the hot water ('gvc'):
  *   'teceflex' / 'teceflex-gvs' / 'teceflex-gvc' — TECEflex: the pipe PE-Xc (PEX) of a coil, the press fittings of brass (the models «fit» of the library,
- *       tools/tece-fit-gen.js), the wall elbows (водорозетки) 7685xx, the mounting plate 720528, the angle valves Schell (type «angv»); a pipe is one piece
+ *       tools/tece-fit-gen.js), the wall elbows (водорозетки) 7685xx, the mounting plates 720527 / 720528 / 721005 and the kits with elbows (720565, 721009, 765130, 720550: one article, two press ports, two threads), the insulation and the Seal System, the angle valves Schell (type «angv»); a pipe is one piece
  *       (a coil: the line is not cut), a turn of the pipe is a bend of the radius 5·D (the rule of the knowledge base «Изгиб труб PE-Xc») or an elbow;
  *   'ppr' / 'ppr-gvs' / 'ppr-gvc' — PPR PN20: the welded socket fittings of the owner's pack (no brand), the stick of 4 m (PLIB), the couplings between sticks.
  * The kinds of the parts: 'lib' — a model of the library (prm.rec), 'run' — a straight piece of the pipe (prm.d, prm.len), 'bend' — a bend of the PE-Xc pipe
@@ -69,7 +69,10 @@ const WTR_SER = {
       ['thrm', 'Соединения с ниппелем'],
       ['nut', 'Соединения с накидной гайкой'],
       ['euro', 'Соединения Евроконус (к коллектору)'],
-      ['plate2', 'Монтажные пластины'],
+      ['mkit', 'Монтажные комплекты с уголками'],
+      ['plate2', 'Монтажные пластины', ['plate1', 'plate2', 'plate3']],
+      ['snd', 'Шумоизоляция уголков, саморезы', ['pad', 'foam', 'screw']],
+      ['seal', 'Гидроизоляция Seal System'],
       ['angv', 'Угловые вентили Schell']
     ]
   },
@@ -116,8 +119,13 @@ const WTR_THR = {
   thrm: 'thrm',
   nut: 'nut',
   euro: 'euro',
-  angv: 'thrm'
+  angv: 'thrm',
+  seal: 'thrm'
 };
+/** The kinds that are screwed on or under an elbow and carry no pipe: one row of the article, no press sleeves. */
+const WTR_MOUNT = ['plate1', 'plate2', 'plate3', 'pad', 'foam', 'screw', 'seal'];
+/** The family of the palette a kind of the record belongs to (a family lists its kinds when there are several). */
+const wtrFamOf = (S_, fit) => (S_.fams.find(([f, , ks]) => f === fit || (ks && ks.includes(fit))) || [])[0];
 /** The records of a series that are parts of an assembly: the fittings with ports (not the sleeves, not the fixators of a bend), the plate and the valves. */
 function wtrRecs(sk) {
   const S_ = WTR_SER[sk];
@@ -126,7 +134,7 @@ function wtrRecs(sk) {
       ? m.brand === 'TECE' && m.meta && !['sleeve', 'fixator', 'guide'].includes(m.meta.fit)
       : m.meta && m.meta.mat === 'ppr'
   );
-  return [...fits, ...libModelsOf('plumbing', 'angv')].filter(m => S_.fams.some(([f]) => f === m.meta.fit));
+  return [...fits, ...libModelsOf('plumbing', 'angv')].filter(m => wtrFamOf(S_, m.meta.fit));
 }
 /** The pipe part of the series of Ø d and the length len (a piece of the coil of PE-Xc or of the stick of PPR). */
 const wtrPipePart = (sk, d, len, stock) => ({
@@ -203,9 +211,10 @@ function wtrKit(sk, med) {
         return ps.map(q => ({ ...q, kind: S_.pipe, conn: S_.pipe, size: pt.prm.d, med: pt.prm.sys, stop: 0 }));
       const m = asmRecOf(pt);
       if (!m) return ps;
-      const C = loc(pt, (m.meta && m.meta.c) || [0, 0, 0]);
       return ps.map(q => {
         const mp = ((m.meta && m.meta.pipe) || []).find(x => x.id === q.id);
+        // a kit has its own point c at every elbow
+        const C = loc(pt, (mp && mp.c) || (m.meta && m.meta.c) || [0, 0, 0]);
         if (mp) {
           // the end of the pipe: the point c projected on the axis of the port, out by the stop of the record
           const t = dot(sub(C, q.tip), q.d);
@@ -434,7 +443,7 @@ for (const sk of Object.keys(WTR_SER))
           prm: { rec: m.id },
           n: m.name,
           art: m.art && m.art !== '—' ? m.art : '',
-          fit: m.meta.fit,
+          fit: wtrFamOf(S_, m.meta.fit),
           dn: wtrDnOf(m)
         })),
         ...(sk === 'teceflex'
@@ -471,7 +480,10 @@ for (const sk of Object.keys(WTR_SER))
         const m = asmRecOf(pt);
         if (!m || pt.k !== 'lib') return [];
         const dn = JSON.stringify(m.meta.d || []);
-        const all = wtrRecs(sk).filter(x => x.meta.fit === m.meta.fit);
+        const fam = wtrFamOf(S_, m.meta.fit); // a plate is replaced with another plate, whatever number of elbows it is for
+        const all = wtrRecs(sk).filter(x =>
+          fam === 'plate2' ? wtrFamOf(S_, x.meta.fit) === fam : x.meta.fit === m.meta.fit
+        );
         const item = (x, other) => ({
           kind: 'lib',
           prm: { rec: x.id },
@@ -501,11 +513,16 @@ function wtrLibAxes(kit, pt) {
     const [a, b] = ps;
     return a && b ? [{ a: a.p, b: b.p, d: pt.prm.d }] : [];
   }
-  const c = (m && m.meta && m.meta.c) || [0, 0, 0];
-  const C = [0, 1, 2].map(i => pt.p[i] + pt.r[0][i] * c[0] + pt.r[1][i] * c[1] + pt.r[2][i] * c[2]);
+  const mt = (m && m.meta) || {};
+  // a kit has two elbows: the ports a1 / b1 meet in the point c of the first one, a2 / b2 — of the second
+  const cOf = q => ((mt.kit && (mt.pipe || []).find(x => x.id.slice(1) === q.id.slice(1))) || mt).c || [0, 0, 0];
   return ps
-    .filter(q => Math.hypot(q.tip[0] - C[0], q.tip[1] - C[1], q.tip[2] - C[2]) > 0.5)
-    .map(q => ({ a: q.tip, b: C, d: (q.pd || 15) + 4 }));
+    .map(q => {
+      const c = cOf(q);
+      const C = [0, 1, 2].map(i => pt.p[i] + pt.r[0][i] * c[0] + pt.r[1][i] * c[1] + pt.r[2][i] * c[2]);
+      return { a: q.tip, b: C, d: (q.pd || 15) + 4 };
+    })
+    .filter(x => Math.hypot(x.a[0] - x.b[0], x.a[1] - x.b[1], x.a[2] - x.b[2]) > 0.5);
 }
 /** The material in the names of the rows of the fittings (the auto route: «… (PE-Xc)»). */
 const wtrMatShort = mat => mat.split(' ')[0];
@@ -529,8 +546,14 @@ function wtrSpec(sk, med, pt) {
   const d = ds[0] || 0;
   if (m.meta.fit === 'angv') return [{ key: 'schell' + m.art, name: `Schell ${m.art} ${m.name}`, u: 'шт', q: 1 }];
   if (sk === 'teceflex') {
-    if (m.meta.fit === 'plate2') return [{ key: 'tece' + m.art, name: `TECE ${m.art} ${m.name}`, u: 'шт', q: 1 }];
-    const rows = [{ key: 'ftece' + m.art + d + mat, name: `TECE ${m.art} ${m.name} (${ms})`, u: 'шт', q: 1 }];
+    if (WTR_MOUNT.includes(m.meta.fit))
+      return [{ key: 'tece' + m.art, name: `TECE ${m.art} ${m.name}`, u: 'шт', q: 1 }];
+    // a kit is one article; the press sleeves are not in it (the catalogue, p. 22)
+    const rows = [
+      m.meta.fit === 'mkit'
+        ? { key: 'tece' + m.art, name: `TECE ${m.art} ${m.name}`, u: 'шт', q: 1 }
+        : { key: 'ftece' + m.art + d + mat, name: `TECE ${m.art} ${m.name} (${ms})`, u: 'шт', q: 1 }
+    ];
     // a press sleeve on every press end (the auto route counts them with the fitting)
     for (const p of m.meta.pipe || []) {
       const sl = libModelsOf('plumbing', 'fit', 'TECE').find(

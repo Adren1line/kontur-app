@@ -12,7 +12,8 @@
  * Rules run in the order of `order` (one list for all blocks; keep the numbers unique). `stage()` (optional) is a heavy preparation
  * that validateIdle runs in a task of its own before the checks (it keeps its answer for the document version).
  * An error in a rule is logged and does not stop the other rules.
- * ctx: add(e, lvl, msg, p) puts the issue {id, lvl, msg, p} (p defaults to the first sample point of the element),
+ * ctx: add(e, lvl, msg, p, acts) puts the issue {id, lvl, msg, p} (p defaults to the first sample point of the element); acts — the buttons that
+ * solve it: [{ l (the caption), t (the tip), run() (does it in one step of undo) }], shown in the list of the checks and in the properties (issueActs),
  * push(issue) puts a ready issue, listPt(e) the usual point of an element for the checklists ([level, text] pairs), memo(key, fn) computes a value once per run.
  * The issue list is not sorted or de-duplicated: it is the rules' output in the order of the rules.
  */
@@ -67,7 +68,8 @@ export function validate() {
   const out = [];
   const memo = new Map();
   const ctx = {
-    add: (e, lvl, msg, p) => out.push({ id: e.id, lvl, msg, p: p || samplePts(e)[0] || P(0, 0) }),
+    add: (e, lvl, msg, p, acts) =>
+      out.push({ id: e.id, lvl, msg, p: p || samplePts(e)[0] || P(0, 0), ...(acts && acts.length ? { acts } : {}) }),
     push: i => out.push(i),
     listPt: e => e.p || (e.runs && e.runs[0].a) || (e.pts && e.pts[0]),
     memo: (k, fn) => {
@@ -144,8 +146,48 @@ function issuesFor(e) {
 export function issuesPanel(e) {
   const L = issuesFor(e);
   if (!L.length) return '';
-  return `<div class="iss">${L.map(i => `<div class="${i.lvl}"><b>${i.lvl === 'bad' ? 'Ошибка' : i.lvl === 'warn' ? 'Внимание' : 'Подсказка'}</b> ${esc(i.msg)}</div>`).join('')}</div>`;
+  return `<div class="iss">${L.map(i => `<div class="${i.lvl}"><b>${i.lvl === 'bad' ? 'Ошибка' : i.lvl === 'warn' ? 'Внимание' : 'Подсказка'}</b> ${esc(i.msg)}${issueActs(i)}</div>`).join('')}</div>`;
 }
+/**
+ * The buttons of an issue for the list of the checks and the properties: a click runs the action of the issue (the listener below).
+ * @param {{id:number,msg:string,acts?:{l:string,t?:string}[]}} i issue
+ * @returns {string} HTML; '' — no actions
+ */
+export function issueActs(i) {
+  if (!i.acts || !i.acts.length) return '';
+  const n = issuesNow().indexOf(i);
+  if (n < 0) return '';
+  return `<span class="issacts">${i.acts.map((a, k) => `<button class="btn" data-issact="${esc(n)}:${esc(k)}" title="${esc(a.t || '')}">${esc(a.l)}</button>`).join('')}</span>`;
+}
+/**
+ * Runs the action k of the issue n of the last list. When the model has changed since, the same issue is looked up in the new list — nothing is done if it
+ * is gone or its action is another one.
+ * @param {number} n
+ * @param {number} k
+ * @returns {boolean} done
+ */
+function issueActRun(n, k) {
+  let i = issuesNow()[n];
+  if (!i || !i.acts || !i.acts[k]) return false;
+  const l = i.acts[k].l;
+  if (!issuesFresh()) i = validate().find(q => q.id === i.id && q.msg === i.msg);
+  const a = i && (i.acts || []).find(q => q.l === l);
+  if (!a) {
+    log('Модель изменилась: замечания обновлены, выберите действие ещё раз', true);
+    renderIssues();
+    return false;
+  }
+  a.run();
+  return true;
+}
+if (document.addEventListener)
+  document.addEventListener('click', ev => {
+    const b = ev.target && ev.target.closest && ev.target.closest('[data-issact]');
+    if (!b) return;
+    ev.stopPropagation();
+    issueActRun(...b.dataset.issact.split(':').map(Number));
+  });
+
 function xAfterAdd(e) {
   issVer = -1;
   validateSoon(true, () => {

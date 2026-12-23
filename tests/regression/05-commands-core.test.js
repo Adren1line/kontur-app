@@ -1,5 +1,5 @@
 setTimeout(()=>{try{
- meshGroup=(m)=>({meshes:m,add(){},traverse(){},position:{set(){},z:0},rotation:{z:0},userData:{}});
+ meshGroup=(m)=>({meshes:m,add(){},traverse(){},children:[],position:{set(){},z:0},rotation:{z:0},userData:{}});
  const chk=(name,g)=>{if(!g){console.log(name,'null');return}if(!g.meshes){return}let n=0,bad=0;for(const m of g.meshes){for(const v of m.pos){if(!isFinite(v))bad++}n+=m.pos.length/9}if(bad||!n)console.log('!!',name,'tris',n,'NaN',bad);return n};
  const cnt={};S.ents.forEach(e=>cnt[e.type]=(cnt[e.type]||0)+1);console.log('ents',JSON.stringify(cnt));
  let fails=0;

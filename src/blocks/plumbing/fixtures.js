@@ -1126,6 +1126,11 @@ XT.fix = {
         ctx.fill();
       }
   },
+  /** The bodies the studs of the framed walls are fitted to (the risers): FIXK[kind].frameBodies(e) → the format of XT.pipe.frameBodies. */
+  frameBodies: e => {
+    const K = FIXK[e.kind];
+    return K && K.frameBodies ? K.frameBodies(e) : [];
+  },
   /** The hole in the slabs that the fixture makes itself (risers): FIXK[kind].slabHole(e, level) → { polys, z0, z1 } | null. */
   slabHole: (e, lv) => {
     const K = FIXK[e.kind];

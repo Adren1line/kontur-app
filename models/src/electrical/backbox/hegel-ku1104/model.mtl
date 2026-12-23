@@ -1,0 +1,59 @@
+newmtl body
+Kd 0.702 0.090 0.184
+Ka 0 0 0
+d 1
+
+newmtl tunF
+Kd 0.702 0.090 0.184
+Ka 0 0 0
+d 1
+
+newmtl koF
+Kd 0.702 0.090 0.184
+Ka 0 0 0
+d 1
+
+newmtl tunM
+Kd 0.702 0.090 0.184
+Ka 0 0 0
+d 1
+
+newmtl koM
+Kd 0.702 0.090 0.184
+Ka 0 0 0
+d 1
+
+newmtl koS1
+Kd 0.702 0.090 0.184
+Ka 0 0 0
+d 1
+
+newmtl koS2
+Kd 0.702 0.090 0.184
+Ka 0 0 0
+d 1
+
+newmtl koS3
+Kd 0.702 0.090 0.184
+Ka 0 0 0
+d 1
+
+newmtl koS4
+Kd 0.702 0.090 0.184
+Ka 0 0 0
+d 1
+
+newmtl koB
+Kd 0.702 0.090 0.184
+Ka 0 0 0
+d 1
+
+newmtl lockM
+Kd 0.702 0.090 0.184
+Ka 0 0 0
+d 1
+
+newmtl lockF
+Kd 0.702 0.090 0.184
+Ka 0 0 0
+d 1

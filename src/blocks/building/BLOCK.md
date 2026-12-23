@@ -43,7 +43,7 @@
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `wall` | shell 19, electrical 14, plumbing 14, finishes 10, furniture 10, views 9, view2d 5, view3d 5, hvac 4, commands 3, drafting 3, network 3, agent 2, io 2, heating 1 |
+| `wall` | shell 19, electrical 14, plumbing 14, finishes 10, furniture 10, views 9, view2d 5, view3d 5, hvac 4, network 4, commands 3, drafting 3, agent 2, io 2, heating 1 |
 | `door` | drafting 9, shell 8, finishes 7, commands 6, io 5, view3d 3, hvac 2, view2d 2, agent 1, furniture 1, heating 1, model 1, network 1, views 1 |
 | `window` | drafting 9, commands 6, shell 6, heating 4, hvac 4, io 3, view2d 3, views 3, agent 2, view3d 2, finishes 1, model 1, network 1 |
 | `opening` | hvac 3, io 2, views 2, agent 1, finishes 1, network 1 |
@@ -55,7 +55,7 @@
 | `stair` | views 2, io 1 |
 | `rail` | io 1, model 1, views 1 |
 | `roof` | hvac 1, view3d 1 |
-| `col` | electrical 4, views 3, shell 2, hvac 1, io 1, plumbing 1 |
+| `col` | electrical 3, views 3, shell 2, hvac 1, io 1, plumbing 1 |
 | `beam` | electrical 4, hvac 3, views 2, io 1, shell 1 |
 | `solid` | shell 1 |
 | `gbody` | shell 4, views 4, io 1, plumbing 1 |
@@ -66,7 +66,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (275 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (200 из 475) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (279 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (212 из 491) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -246,6 +246,10 @@
 | `placeOnCol` | `src/blocks/building/structure/structure.js` | commands (1) |
 | `structBox` | `src/blocks/building/structure/structure.js` | commands (1), hvac (1) |
 | `vedRoomRows` | `src/blocks/building/ved-building.js` | finishes (1) |
+| `frameActs` | `src/blocks/building/walls/frame-acts.js` | plumbing (1) |
+| `frameClashText` | `src/blocks/building/walls/frame-acts.js` | plumbing (1) |
+| `planWay` | `src/blocks/building/walls/frame-acts.js` | plumbing (1) |
+| `frameClash` | `src/blocks/building/walls/frame-bodies.js` | plumbing (1) |
 | `HANGER_H` | `src/blocks/building/walls/frame-parts.js` | views (1) |
 | `HANGER_W` | `src/blocks/building/walls/frame-parts.js` | views (1) |
 | `hangerPut` | `src/blocks/building/walls/frame-parts.js` | views (1) |
@@ -253,6 +257,7 @@
 | `liningTrackPut` | `src/blocks/building/walls/frame-parts.js` | views (1) |
 | `studPut` | `src/blocks/building/walls/frame-parts.js` | views (1) |
 | `trackPut` | `src/blocks/building/walls/frame-parts.js` | views (1) |
+| `layoutShiftAct` | `src/blocks/building/walls/frame-shift.js` | plumbing (1) |
 | `packSheets` | `src/blocks/building/walls/gkl-sheets.js` | shell (1) |
 | `SH_T` | `src/blocks/building/walls/gkl-sheets.js` | electrical (1), finishes (1) |
 | `defaultProfiles` | `src/blocks/building/walls/profiles.js` | finishes (1), samples (1) |
@@ -280,7 +285,6 @@
 | `wallFaceRounds` | `src/blocks/building/walls/wall-corners.js` | finishes (1) |
 | `setCurWt` | `src/blocks/building/walls/wall-current.js` | shell (3), commands (1) |
 | `wtQuickMenu` | `src/blocks/building/walls/wall-current.js` | commands (1) |
-| `wallLining` | `src/blocks/building/walls/wall-lining.js` | plumbing (1) |
 | `wallLiningPolys` | `src/blocks/building/walls/wall-lining.js` | plumbing (1) |
 | `passOutline` | `src/blocks/building/walls/wall-passes.js` | hvac (1) |
 | `passPlanPoly` | `src/blocks/building/walls/wall-passes.js` | hvac (1) |
@@ -295,16 +299,16 @@
 | `buildupOf` | `src/blocks/building/walls/wall-types.js` | shell (1) |
 | `buildupStud` | `src/blocks/building/walls/wall-types.js` | shell (1) |
 | `cavityOf` | `src/blocks/building/walls/wall-types.js` | commands (1) |
-| `computeType` | `src/blocks/building/walls/wall-types.js` | samples (4), io (3), shell (3), agent (2), hvac (2), plumbing (2), view3d (2), views (2), commands (1), electrical (1), finishes (1), heating (1), network (1), view2d (1) |
+| `computeType` | `src/blocks/building/walls/wall-types.js` | samples (4), io (3), plumbing (3), shell (3), agent (2), electrical (2), hvac (2), view3d (2), views (2), commands (1), finishes (1), heating (1), network (1), view2d (1) |
 | `coreOf` | `src/blocks/building/walls/wall-types.js` | electrical (1), plumbing (1) |
 | `defaultWallTypes` | `src/blocks/building/walls/wall-types.js` | samples (1) |
 | `defFin` | `src/blocks/building/walls/wall-types.js` | io (2), commands (1), shell (1) |
 | `FIN` | `src/blocks/building/walls/wall-types.js` | finishes (2), shell (1) |
 | `findOrMakeType` | `src/blocks/building/walls/wall-types.js` | io (2), shell (2) |
 | `isFramedType` | `src/blocks/building/walls/wall-types.js` | views (2), plumbing (1) |
-| `isKnauf` | `src/blocks/building/walls/wall-types.js` | electrical (5), commands (1), finishes (1), furniture (1), plumbing (1), view2d (1) |
+| `isKnauf` | `src/blocks/building/walls/wall-types.js` | electrical (5), plumbing (2), commands (1), finishes (1), furniture (1), network (1), view2d (1) |
 | `isMasonryCls` | `src/blocks/building/walls/wall-types.js` | shell (1) |
-| `isRC` | `src/blocks/building/walls/wall-types.js` | electrical (3), plumbing (2), view3d (1) |
+| `isRC` | `src/blocks/building/walls/wall-types.js` | electrical (2), plumbing (2), view3d (1) |
 | `KN` | `src/blocks/building/walls/wall-types.js` | shell (2), views (1) |
 | `knaufToCustom` | `src/blocks/building/walls/wall-types.js` | shell (1) |
 | `knName` | `src/blocks/building/walls/wall-types.js` | shell (1) |
@@ -315,10 +319,10 @@
 | `setBuildup` | `src/blocks/building/walls/wall-types.js` | shell (1) |
 | `SHEETS` | `src/blocks/building/walls/wall-types.js` | shell (2), view2d (1), view3d (1), views (1) |
 | `tcache` | `src/blocks/building/walls/wall-types.js` | shell (1) |
-| `typeOf` | `src/blocks/building/walls/wall-types.js` | views (3), hvac (2), plumbing (2), agent (1), electrical (1), finishes (1), heating (1), io (1), network (1), shell (1), view2d (1), view3d (1) |
+| `typeOf` | `src/blocks/building/walls/wall-types.js` | plumbing (3), views (3), electrical (2), hvac (2), agent (1), finishes (1), heating (1), io (1), network (1), shell (1), view2d (1), view3d (1) |
 | `WALL_PRESETS` | `src/blocks/building/walls/wall-types.js` | shell (2), commands (1) |
 | `wallBaseOf` | `src/blocks/building/walls/wall-types.js` | shell (1) |
-| `byId` | `src/blocks/building/walls/walls.js` | electrical (16), shell (8), plumbing (7), views (6), furniture (5), hvac (5), view3d (5), finishes (4), mep (3), drafting (2), commands (1), heating (1), routing (1) |
+| `byId` | `src/blocks/building/walls/walls.js` | electrical (16), plumbing (8), shell (8), views (6), furniture (5), hvac (5), view3d (5), finishes (4), mep (3), drafting (2), commands (1), heating (1), routing (1) |
 | `clipX` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `clipY` | `src/blocks/building/walls/walls.js` | views (1) |
 | `coreRangeT` | `src/blocks/building/walls/walls.js` | — |
@@ -326,7 +330,7 @@
 | `drawStudsPlan` | `src/blocks/building/walls/walls.js` | view2d (1) |
 | `flipSelWalls` | `src/blocks/building/walls/walls.js` | shell (3) |
 | `gklFrame3D` | `src/blocks/building/walls/walls.js` | shell (2), views (1) |
-| `gklWall` | `src/blocks/building/walls/walls.js` | shell (2), views (2), plumbing (1) |
+| `gklWall` | `src/blocks/building/walls/walls.js` | plumbing (2), shell (2), views (2) |
 | `hosted` | `src/blocks/building/walls/walls.js` | shell (2), heating (1), hvac (1), io (1) |
 | `joinsAll` | `src/blocks/building/walls/walls.js` | finishes (2), view2d (1), views (1) |
 | `lineX` | `src/blocks/building/walls/walls.js` | commands (1), drafting (1), heating (1) |
@@ -340,7 +344,7 @@
 | `RFLIM` | `src/blocks/building/walls/walls.js` | shell (1) |
 | `syncWalls` | `src/blocks/building/walls/walls.js` | shell (5) |
 | `wallFrame` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
-| `wallInfo` | `src/blocks/building/walls/walls.js` | finishes (12), plumbing (10), furniture (4), electrical (3), samples (3), commands (2), hvac (2), view3d (2), agent (1), heating (1), io (1), network (1), shell (1), view2d (1), views (1) |
+| `wallInfo` | `src/blocks/building/walls/walls.js` | finishes (12), plumbing (12), electrical (4), furniture (4), samples (3), commands (2), hvac (2), view3d (2), agent (1), heating (1), io (1), network (1), shell (1), view2d (1), views (1) |
 | `wallNiches` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `wallPieces` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `WLOC` | `src/blocks/building/walls/walls.js` | shell (2), commands (1) |
@@ -352,15 +356,15 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 51 / 336 | ок |
+| geometry | 0 | 54 / 342 | ок |
 | kernel | 0 | 25 / 62 | ок |
-| model | 1 | 43 / 211 | ок |
+| model | 1 | 46 / 222 | ок |
 | catalog | 2 | 6 / 9 | мимо depends |
 | checks | 2 | 3 / 3 | ок |
 | commands | 2 | 15 / 26 | ок |
 | routing | 2 | 8 / 12 | ок |
 | spec | 2 | 2 / 4 | ок |
-| uikit | 2 | 28 / 79 | ок |
+| uikit | 2 | 30 / 81 | ок |
 | view2d | 2 | 24 / 67 | ок |
 | view3d | 2 | 22 / 37 | ок |
 | drafting | 3a | 3 / 4 | мимо depends |
@@ -382,7 +386,7 @@
 | depends | импорт мимо depends | 32 / 82 | 20 / 143 |
 | layer | импорт из более высокого слоя | 23 / 69 | 16 / 139 |
 | state | запись в чужой ключ S | 1 / 1 | — |
-| type | проверка чужого типа | 12 / 24 | 130 / 222 |
+| type | проверка чужого типа | 12 / 24 | 128 / 220 |
 | cycle | обратные рёбра циклов | 23 / 69 | 20 / 143 |
 
 ## События
@@ -441,8 +445,11 @@
 | `src/blocks/building/structure/struct-clash.js` | 142 | Collisions of load-bearing structure (columns, beams) with openings (doors, windows, shaped openings), ventilation shafts and other columns |
 | `src/blocks/building/structure/structure.js` | 697 | Load-bearing structure: columns and beams |
 | `src/blocks/building/ved-building.js` | 226 | Sources of ведомостей of the building block (registry blocks/spec/ved-model): экспликация помещений, ведомость проёмов (окна, двери), стены по типам, потолки,… |
+| `src/blocks/building/walls/frame-acts.js` | 200 | What to say and what to offer about a clash of a route with the frame of a wall (frame-bodies.js frameClash): the text of the remark and the actions on the sid… |
+| `src/blocks/building/walls/frame-bodies.js` | 531 | The bodies of the engineering routes (pipes, assemblies, risers) against the frame of a framed wall: when the program adapts the frame to the pipe itself, and… |
 | `src/blocks/building/walls/frame-parts.js` | 175 | Knauf frame parts from manufacturer models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the generator extrudes the section to… |
-| `src/blocks/building/walls/gkl-sheets.js` | 128 | GKL sheet layout and stock packing for partitions and ceilings |
+| `src/blocks/building/walls/frame-shift.js` | 156 | The shift of the layout of a framed wall: the ordinary studs TOGETHER with the sheets go along the wall, the pipe stays (the decision of the owner of 2026-12-2… |
+| `src/blocks/building/walls/gkl-sheets.js` | 131 | GKL sheet layout and stock packing for partitions and ceilings |
 | `src/blocks/building/walls/profiles.js` | 186 | Profiles (sections) for door/window frames, extensions and casings |
 | `src/blocks/building/walls/wall-arc.js` | 175 | Curved walls: a wall with `arc` — the sagitta (mm) of its axis, positive to the left of a→b (the side of the wall normal n) |
 | `src/blocks/building/walls/wall-autojoin.js` | 147 | Walls join (L mitre / butt, T, X) only where their axis ends meet exactly |
@@ -450,14 +457,14 @@
 | `src/blocks/building/walls/wall-current.js` | 70 | The wall type new walls are drawn with: it follows the last type chosen anywhere — in the wall command, in its right-click menu, in the properties of a wall, i… |
 | `src/blocks/building/walls/wall-lining.js` | 141 | Linings (облицовки) of a wall: a frame with boards that stands off its base (a masonry / concrete layer of the same wall, or the face of the wall next to the b… |
 | `src/blocks/building/walls/wall-niches.js` | 549 | Niches in walls and partitions («Ниша», НИША): a recess pushed into a wall side — like push/pull of the converter: the outline on the face (two points along th… |
-| `src/blocks/building/walls/wall-passes.js` | 683 | Holes that engineering routes make in the walls they pass (a duct, a pipe) |
+| `src/blocks/building/walls/wall-passes.js` | 954 | Holes that engineering routes make in the walls they pass (a duct, a pipe) |
 | `src/blocks/building/walls/wall-tie.js` | 89 | How a wall meets the slabs |
 | `src/blocks/building/walls/wall-types.js` | 845 | Wall types: Knauf systems and layered walls, materials, finishes |
-| `src/blocks/building/walls/wall-xt.js` | 532 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
-| `src/blocks/building/walls/walls.js` | 2154 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
+| `src/blocks/building/walls/wall-xt.js` | 579 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
+| `src/blocks/building/walls/walls.js` | 2258 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 61 модулей, 33217 строк.
+Итого: 64 модулей, 34529 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -477,6 +484,7 @@
 ## Типовые задачи → куда смотреть
 
 - облицовка на каркасе с зазором до основы (С625, С623, нарост): где по толщине стены зазор и каркас, контуры в плане, плоскость каркаса для усиления → src/blocks/building/walls/wall-lining.js (`wallLining`, `wallFrameMid`, `wallBandPoly`, `wallLiningPolys`); усиление в плоскости каркаса и глубина каркаса — `XT.reinf.segs` / `build3`, `reinfCavity` (structure/reinforcement.js); тесты 1750–1753
+- каркас ГКЛ и трубы: подгонка стоек, отверстия в стойках, ошибки → src/blocks/building/walls/frame-bodies.js; действия замечаний (сдвиг стены / облицовки, профиль шире) → frame-acts.js; сдвиг раскладки стоек и листов (`gko`) → frame-shift.js; тесты 1820–1822, 1825
 - отверстие в плите: формы (круглое, прямоугольное, свободный контур `pts` + `b`), рисование и правка контура, кто его читает, площадь плиты за вычетом отверстий → src/blocks/building/slabs/slab-openings.js (`sholePoly`, `sholeArea`, `sholeCen`, `sholeBad`, `sholeNear`, `sholeFits`, `mkSHole`, `sholeFreeIssues`), src/blocks/building/slabs/railings.js (`slabOpenings`, `slabHoles`, `slabArea`); правка вершин и дуг — src/blocks/drafting/vertex-edit.js (хук `arcEdges`)
 - связь стояков соседних этажей (общий механизм для вентиляции и канализации: записи `S.x.rl`, поставщики стояков `rlinkProvider`, планировщик пути перехода `rlinkPlan`, проходка `rlinkPierce`, метки на плане, `lvPush`/`lvErase` для элементов любого этажа) → src/blocks/building/slabs/level-links; системная часть (вентиляция) — src/blocks/hvac/vent-links
 - состав стены, слои, стыки, отверстия → src/blocks/building/walls/walls.js, src/blocks/building/walls/wall-types.js, src/blocks/building/build-catalog.js

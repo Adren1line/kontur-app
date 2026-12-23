@@ -11,6 +11,7 @@ import { S } from '../../../core/document.js';
 import { closedSegs } from '../../../core/entity-geometry.js';
 import { ctx } from '../../../core/env.js';
 import { clamp, fmt, inPoly, mid } from '../../../core/geom.js';
+import { changed, pushUndo } from '../../../core/history.js';
 import { surfDesc } from '../../../core/surface.js';
 import { XT } from '../../../core/xt.js';
 import { withZones } from '../../finishes/index.js';
@@ -21,6 +22,8 @@ import { isArched, opOutline } from '../openings/opening-outline.js';
 import { openingFills, prismXZ } from '../openings/openings.js';
 import { wallCapSig, wallCapSplit, wallSetH } from '../slabs/wall-cap.js';
 import { stairClampXF, stairSig, stairSplit } from '../stairs/stairs.js';
+import { studFitText, wallBodySig } from './frame-bodies.js';
+import { layoutShiftSet } from './frame-shift.js';
 import { STOCK_MAX, profMass } from './profile-stock.js';
 import { arcOf, arcPrism, arcPt, sagittaThrough } from './wall-arc.js';
 import { wallFloorCut } from './wall-floor-cut.js';
@@ -36,7 +39,7 @@ import {
   wallBand
 } from './wall-taper.js';
 import { wallTie } from './wall-tie.js';
-import { KN, MATS, SHEETS, buildupOf, computeType, typeOf } from './wall-types.js';
+import { KN, MATS, SHEETS, buildupOf, computeType, isFramedType, typeOf } from './wall-types.js';
 import {
   JMODES,
   WLOC,
@@ -168,7 +171,10 @@ XT.wall = {
         x.o.type === 'opening' || isArched(x.o) ? opOutline(x.o, 6) : 0,
         x.o.cfg && x.o.cfg.door && x.o.cfg.door.on ? [x.o.cfg.door.side, x.o.cfg.door.w, x.o.cfg.door.ws, x.o.flip] : 0
       ]),
-      wi.fills || 0
+      wi.fills || 0,
+      // the pipes at the frame: its studs are fitted to them, the screws of the bare sheets stand on the studs
+      isFramedType(typeOf(e)) ? wallBodySig(e) : 0,
+      e.gko || 0
     ];
   },
   build3: e => {
@@ -282,7 +288,20 @@ XT.wall = {
     return G3;
   },
   get: (e, k) => taperField(e, k),
-  set: (e, k, raw) => arcBuildupDenied(e, k, raw, log) || taperFieldSet(e, k, raw, log) || wallSetH(e, k, raw, log),
+  /** The buttons of the properties: «Сбросить» — the layout of the studs and the sheets starts at the end of the wall again. */
+  action(e, a) {
+    if (a !== 'gko0' || !e.gko) return;
+    pushUndo();
+    delete e.gko;
+    changed();
+  },
+  /** The shift of the layout belongs to the pipes of this very wall. */
+  matchSkip: ['gko'],
+  set: (e, k, raw) =>
+    layoutShiftSet(e, k, raw) ||
+    arcBuildupDenied(e, k, raw, log) ||
+    taperFieldSet(e, k, raw, log) ||
+    wallSetH(e, k, raw, log),
   /** «Копирование свойств»: the finish of the sides А and Б (the panel edits it by its own selects). */
   matchExtra: e => [
     {
@@ -328,6 +347,23 @@ XT.wall = {
         });
       if (ty.sys !== 'С631') F.push({ l: 'Минвата в каркасе', k: 'kn_ins', bool: true });
     } else F.push({ l: 'Толщина', k: 'thk', num: true });
+    if (isFramedType(ty) && !arcOf(e)) {
+      F.push({ l: 'Сдвиг раскладки стоек и листов', k: 'gko', num: true });
+      if (e.gko)
+        F.push({
+          l: 'Раскладка',
+          ro: `сдвинута на ${fmt(e.gko)} мм`,
+          xa: ['gko0', 'Сбросить'],
+          tip: 'Рядовые стойки и листы сдвинуты вместе вдоль стены (от начала к концу — плюс). 0 — раскладка от начала стены.'
+        });
+    }
+    const fit = isFramedType(ty) ? studFitText(e) : '';
+    if (fit)
+      F.push({
+        l: 'Стойки подвинуты под трубы',
+        ro: fit,
+        tip: 'Программа сдвигает рядовые стойки от труб и добавляет стойку, если шаг стал больше проектного. Уберёте трубу — стойки вернутся на место.'
+      });
     F.push(
       { l: 'Высота', k: 'h', num: true },
       { l: 'Отметка низа', k: 'z', num: true },
@@ -466,6 +502,17 @@ XT.wall = {
             r.ids.push(e.id);
           });
         }
+        // the holes of the pipes along the wall in the webs of the studs, by the diameter
+        for (const h of G.pholes)
+          put(
+            S_,
+            'ph' + h.d + '|' + Math.round(h.r * 2),
+            { name: `Отверстие Ø${Math.round(h.r * 2)} в стенке стойки под трубу Ø${h.d}`, u: 'шт' },
+            r => {
+              r.q++;
+              r.ids.push(e.id);
+            }
+          );
         if (G.joinN)
           put(S_, 'jn', { name: 'в т.ч. стойки примыкания (Т/Х-узлы), шт — учтены в ПС', u: 'шт' }, r => {
             r.q += G.joinN;

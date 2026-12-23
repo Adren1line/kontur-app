@@ -14,7 +14,7 @@ import { S, visible } from '../../core/document.js';
 import { closedSegs, segCrossPoly } from '../../core/entity-geometry.js';
 import { dist, inPoly, mid, plural, segPt } from '../../core/geom.js';
 import { query } from '../../core/query.js';
-import { floorAt, isRC, lvCur, slabUnder, wallInfo, wallLining, wallSnd } from '../building/index.js';
+import { floorAt, isRC, lvCur, slabUnder, wallInfo, wallSnd } from '../building/index.js';
 import { checkRule } from '../checks/index.js';
 import { DEVK } from '../routing/index.js';
 import { wmBehind, wmShort } from './appliances.js';
@@ -27,14 +27,14 @@ import { mfNodeChecks } from './manifold-parts.js';
 import { mfCabFit } from './manifold-tece.js';
 import { mfCabOf, mfClash, mfInletGroups, mfLay, mfPower, mfSock } from './manifold.js';
 import { fitPortIssues } from './pipe-fit.js';
-import { pwIssues, pwRuns } from './pipe-inwall.js';
+import { pipeWallIssues } from './pipe-frame.js';
 import { VMAX, insTh, pipeHyd, sewerChecks } from './pipe-network.js';
 import { PSYS, decompose, pipeEnds, pipeModules, pipeZ, pipeZRoom, pkind, portsOf } from './pipes.js';
 import { rkChecks, rkTees } from './riser-sewer.js';
 import { SAN_RETIRED, instGeo } from './sanitary-lib.js';
 import { SEW_FAIL, pipeFloorHits } from './sewer-gen.js';
 import { vtGeo, vtOf, vtThin } from './viega-traps.js';
-import { woutFeeds } from './water-outlet.js';
+import { woutFeeds, woutIssues } from './water-outlet.js';
 
 /* the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) */
 checkRule('dev-socket-bath', {
@@ -180,7 +180,6 @@ checkRule('pipe', {
     }
     for (const c of sewerChecks(e)) add_(e, c.lvl, c.msg, c.p);
     for (const c of pipeFloorHits(e)) add_(e, c.lvl, c.msg, c.p);
-    for (const c of pwIssues(e)) add_(e, c.lvl, c.msg, c.p);
     for (const c of fitPortIssues(e)) add_(e, 'warn', c.msg, c.p);
     {
       const H = pipeHyd(e);
@@ -192,7 +191,6 @@ checkRule('pipe', {
           e.pts[0]
         );
     }
-    for (const c of pipeLiningHits(e)) add_(e, 'bad', c.msg, c.p);
     for (const w of query('wall')) {
       if (!visible(w) || !isRC(w)) continue;
       const poly = wallInfo(w).poly;
@@ -209,85 +207,17 @@ checkRule('pipe', {
     }
   }
 });
-/**
- * A pipe that goes into the frame of a lining (wallLining: С625 / С623, a build-up — the frame stands off its base with a free gap): the body of
- * the pipe with its insulation along a stretch parallel to the wall (within 45°) or of a vertical stretch reaches the band of the frame layers —
- * the studs and the tracks will not stand on their designed place, the boards move off it. [{ msg, p, mm (how deep into the frame), w }], one per
- * wall (the deepest place). Only the geometry: a clearance between a pipe and a profile has no norm in the knowledge base (MISSING-fx1). Not judged:
- * a stretch that crosses the lining (an outlet through the boards between the studs), a pipe laid in the wall to a port of this wall (pipe-inwall).
- * @param {object} e the pipe
- */
-function pipeLiningHits(e) {
-  if (!e.pts || e.pts.length < 2) return [];
-  const out = [];
-  const R = e.d / 2 + insTh(e);
-  const zs = pipeZ(e);
-  const own = new Set(
-    pwRuns(e)
-      .filter(r => r.inWall && r.host)
-      .map(r => r.host.w && r.host.w.id)
-  );
-  const name = `Труба ${(PSYS[e.sys] || {}).n || ''} Ø${e.d}`.replace('  ', ' ');
-  for (const w of query('wall')) {
-    if (!visible(w) || own.has(w.id)) continue;
-    const Ln = wallLining(w);
-    if (!Ln) continue;
-    const I = wallInfo(w);
-    if (!I || I.arc) continue;
-    const z0 = +w.z || 0,
-      z1 = z0 + (+w.h || 2700);
-    const loc = p => [(p.x - w.a.x) * I.u.x + (p.y - w.a.y) * I.u.y, (p.x - w.a.x) * I.n.x + (p.y - w.a.y) * I.n.y];
-    let best = null;
-    for (let i = 0; i + 1 < e.pts.length; i++) {
-      const A = loc(e.pts[i]),
-        B = loc(e.pts[i + 1]);
-      const za = zs[i],
-        zb = zs[i + 1];
-      const dx = B[0] - A[0],
-        dy = B[1] - A[1],
-        Lp = Math.hypot(dx, dy);
-      // the stretches of the segment along the wall to judge: [s] parameters of its ends
-      let ss;
-      if (Lp < 1) {
-        if (A[0] < 0 || A[0] > I.L) continue;
-        if (Math.max(za, zb) + R <= z0 || Math.min(za, zb) - R >= z1) continue;
-        ss = [0];
-      } else {
-        if (Math.abs(dx) / Lp < Math.SQRT1_2) continue;
-        let s0 = (0 - A[0]) / dx,
-          s1 = (I.L - A[0]) / dx;
-        if (s0 > s1) [s0, s1] = [s1, s0];
-        s0 = Math.max(0, s0);
-        s1 = Math.min(1, s1);
-        if (s1 <= s0) continue;
-        ss = [s0, s1];
-      }
-      for (const s of ss) {
-        const y = A[1] + dy * s,
-          z = za + (zb - za) * s;
-        if (Lp >= 1 && (z + R <= z0 || z - R >= z1)) continue;
-        for (const l of Ln.linings) {
-          const ov = Math.min(l.frame.y1, y + R) - Math.max(l.frame.y0, y - R);
-          if (ov > 0.5 && (!best || ov > best.mm))
-            best = {
-              mm: ov,
-              p: {
-                x: e.pts[i].x + (e.pts[i + 1].x - e.pts[i].x) * s,
-                y: e.pts[i].y + (e.pts[i + 1].y - e.pts[i].y) * s
-              }
-            };
-        }
-      }
-    }
-    if (best)
-      out.push({
-        ...best,
-        w,
-        msg: `${name} заходит в каркас облицовки на ${Math.round(best.mm)} мм (стена №${w.id}): стойки и направляющие не встанут на проектное место — сдвиньте трубу или каркас.`
-      });
+/* The one rule «труба и стена» (pipe-frame.js): the chases of the pipes in solid walls and the clashes with the frames of the framed ones — pipes,
+   assemblies and risers; the remark carries its buttons (`acts`). */
+checkRule('pipe-wall', {
+  order: 42.5,
+  sweep: 'ents',
+  types: ['pipe', 'asm', 'fix'],
+  visible: true,
+  each(e, { add: add_ }) {
+    for (const c of pipeWallIssues(e)) add_(e, c.lvl, c.msg, c.p, c.acts);
   }
-  return out;
-}
+});
 /** A pipe whose axis (with the insulation) goes into the slab over it or under it (a riser through the slab and a pipe «в стяжке» are not judged). */
 function pipeZIssue(e, add_) {
   if (!pipeZRoom(e)) return;
@@ -420,6 +350,17 @@ checkRule('fix-ports', {
       if (g.mode === 'in' && g.cavity < g.M.D)
         add_(e, 'bad', `Рама ${g.M.D} мм не помещается в полость перегородки ${Math.round(g.cavity)} мм.`, e.p);
     }
+  }
+});
+
+/** The TECE mounting plate of a wall outlet (order 48.5): the pitch / the depth the article does not suit (with the ones that do), a stud in its way, the insulation against the Seal System. */
+checkRule('wout-plate', {
+  order: 48.5,
+  sweep: 'ents',
+  types: ['fix'],
+  visible: true,
+  each(e, { add: add_ }) {
+    for (const i of woutIssues(e)) add_(e, i.lvl, i.msg, e.p);
   }
 });
 

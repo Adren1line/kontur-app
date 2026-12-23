@@ -5,7 +5,6 @@
  * - corrugated PVC conduit (smooth from afar, ribbed near the camera);
  * - fixing of the conduit on the slab: a dowel clamp for a single conduit, a comb holder for a pack of conduits
  *   lying side by side (one holder across the whole pack), step 400 on the ceiling / 600 on the floor;
- * - wall backbox Ø68 with the flange, the screw ears and the knock-out the conduit comes in through;
  * - ceiling backbox for a luminaire (chandelier, pendant, surface light): a box in the ceiling, open downwards;
  * - junction box: 100×100×50 with the lid on four screws and membrane entries on the sides — on the wall (flush,
  *   the lid in the plane of the finish) or on the slab above the ceiling (the lid looks down).
@@ -169,25 +168,6 @@ export function combHolder(mb, c, u, lanes, r, up) {
     const q = [c[0] + n[0] * o, c[1] + n[1] * o];
     mb.tube([q[0], q[1], zb - up * 2], [q[0], q[1], zb - up * 5], 3.2, SCR, 10);
   }
-  mb.lod('');
-}
-/**
- * Wall backbox Ø68 at the device point p (on the finish), f — the direction into the room, s — along the wall;
- * fromUp — the conduit comes from above (else from below).
- */
-export function wallBackbox(mb, p, z, f, fromUp) {
-  const s = [f[1], -f[0]];
-  const at = (d, ds = 0, dz = 0) => [p.x - f[0] * d + s[0] * ds, p.y - f[1] * d + s[1] * ds, z + dz];
-  mb.tag('Подрозетник Ø68');
-  mb.tube(at(2), at(47), 33, BOXC, 24);
-  mb.tube(at(1), at(3), 36.5, BOXC, 24);
-  mb.lod('n');
-  for (const k of [-1, 1]) {
-    mb.obox(at(2.2, k * 33), at(2.2, k * 40), 1.6, 10, BOXC);
-    mb.tube(at(2), at(4), 2.4, SCR, 8);
-  }
-  // the knock-out of the conduit entry
-  mb.tube(at(26, 0, fromUp ? 31 : -31), at(26, 0, fromUp ? 38 : -38), 11, BOXC, 14);
   mb.lod('');
 }
 /** Ceiling backbox for a luminaire: open downwards, the rim at the finished ceiling zc. */

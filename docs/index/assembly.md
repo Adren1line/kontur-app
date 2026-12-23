@@ -128,7 +128,7 @@ The port of an assembly part, the registry of the joint rules and the registry o
 | `asmSys` | 105 | э | The record of a system by id (or null) (mep 5, plumbing 1, shell 1) |
 | `asmSystems` | 107 | э | The ids of the registered systems, in the order of registration (mep 1, shell 1) |
 
-### src/blocks/assembly/asm-type.js (846 строк)
+### src/blocks/assembly/asm-type.js (857 строк)
 
 The element type «asm» — an assembly: parts and the links between their ports inside one element of the level (the format of a collector node of version 2): {…
 

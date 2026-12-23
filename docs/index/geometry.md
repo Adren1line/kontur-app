@@ -34,14 +34,14 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `P` | 9 | э | geometry (building 26, drafting 13, electrical 11, hvac 11, plumbing 6, finishes 5, furniture 5, io 5, shell 5, views 5, network 4, samples 4, view2d 4, mep 3, view3d 3, commands 2, routing 2, agent 1, assembly 1, catalog 1, checks 1, heating 1, model 1) |
-| `add` | 10 | э | (building 25, drafting 10, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, view2d 3, commands 2, views 2, agent 1, heating 1, model 1, network 1, routing 1) |
-| `sub` | 11 | э | (building 22, drafting 12, plumbing 11, furniture 8, finishes 7, electrical 6, hvac 4, shell 4, views 4, io 3, samples 3, view2d 3, commands 2, agent 1, heating 1, model 1, network 1, routing 1, view3d 1) |
-| `mul` | 12 | э | (building 26, drafting 9, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, views 3, commands 2, view2d 2, agent 1, heating 1, model 1, network 1, routing 1) |
-| `dot` | 13 | э | (building 15, plumbing 10, drafting 8, finishes 6, electrical 5, furniture 4, samples 3, views 3, commands 2, hvac 2, view2d 2, agent 1, heating 1, io 1, model 1, network 1, routing 1) |
+| `P` | 9 | э | geometry (building 26, drafting 13, electrical 12, hvac 11, plumbing 7, finishes 5, furniture 5, io 5, shell 5, views 5, network 4, samples 4, view2d 4, mep 3, view3d 3, commands 2, routing 2, agent 1, assembly 1, catalog 1, checks 1, heating 1, model 1) |
+| `add` | 10 | э | (building 26, drafting 10, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, view2d 3, commands 2, views 2, agent 1, heating 1, model 1, network 1, routing 1) |
+| `sub` | 11 | э | (building 22, drafting 12, plumbing 11, furniture 8, electrical 7, finishes 7, hvac 4, shell 4, views 4, io 3, samples 3, view2d 3, commands 2, agent 1, heating 1, model 1, network 1, routing 1, view3d 1) |
+| `mul` | 12 | э | (building 28, drafting 9, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, views 3, commands 2, view2d 2, agent 1, heating 1, model 1, network 1, routing 1) |
+| `dot` | 13 | э | (building 16, plumbing 11, drafting 8, electrical 6, finishes 6, furniture 4, samples 3, views 3, commands 2, hvac 2, view2d 2, agent 1, heating 1, io 1, model 1, network 1, routing 1) |
 | `cross` | 14 | э | (drafting 4, building 2, io 2, view2d 2, commands 1, heating 1, hvac 1, plumbing 1) |
 | `len` | 15 | э | (drafting 4, building 2, commands 2, io 1, model 1, plumbing 1) |
-| `dist` | 16 | э | (building 24, plumbing 15, drafting 13, electrical 11, hvac 10, finishes 6, furniture 6, network 5, views 4, shell 3, view2d 3, commands 2, io 2, samples 2, agent 1, assembly 1, heating 1, model 1, routing 1, view3d 1) |
+| `dist` | 16 | э | (building 24, plumbing 16, drafting 13, electrical 12, hvac 10, finishes 6, furniture 6, network 5, views 4, shell 3, view2d 3, commands 2, io 2, samples 2, agent 1, assembly 1, heating 1, model 1, routing 1, view3d 1) |
 | `nrm` | 17 | э | (building 10, drafting 9, electrical 5, furniture 4, finishes 3, hvac 3, commands 2, plumbing 2, shell 2, view2d 2, views 2, heating 1, io 1, model 1, routing 1, view3d 1) |
 | `ang` | 21 | э | (drafting 11, building 5, finishes 3, electrical 2, view2d 2, commands 1, furniture 1, io 1, model 1, plumbing 1, shell 1) |
 | `polar` | 22 | э | (drafting 9, view2d 2, building 1, furniture 1, io 1, model 1, shell 1) |
@@ -52,10 +52,10 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `angIn` | 36 | э | (drafting 3, model 1, view2d 1) |
 | `fmt` | 37 | э | (building 20, shell 12, views 10, drafting 7, finishes 6, hvac 6, plumbing 6, electrical 3, commands 2, network 2, routing 2, furniture 1, uikit 1, view2d 1, view3d 1) |
 | `fmtMoney` | 41 | э | (shell 1) |
-| `plural` | 51 | э | The form of a Russian noun agreeing with a number: 1, 21, 101 … → one; 2–4, 22–24 … → few; 0, 5–20, 11–14, 25 … → many; a fractional number… (electrical 8, plumbing 7, building 6, furniture 4, shell 4, views 4, finishes 3, hvac 3, io 3, network 3, catalog 1, drafting 1, heating 1, routing 1, spec 1) |
+| `plural` | 51 | э | The form of a Russian noun agreeing with a number: 1, 21, 101 … → one; 2–4, 22–24 … → few; 0, 5–20, 11–14, 25 … → many; a fractional number… (building 8, electrical 8, plumbing 7, furniture 4, shell 4, views 4, finishes 3, hvac 3, io 3, network 3, catalog 1, drafting 1, heating 1, routing 1, spec 1) |
 | `fmtNum` | 65 | э | A number for people: fixed digits after a decimal comma («2,5»); a value that rounds to zero loses its minus (building 16, electrical 11, finishes 7, shell 5, hvac 4, furniture 3, plumbing 3, views 3, drafting 1, heating 1, io 1, network 1, view2d 1) |
 | `clamp` | 70 | э | (building 10, electrical 8, drafting 5, plumbing 4, shell 3, commands 2, finishes 2, hvac 2, io 2, view2d 2, furniture 1, routing 1, view3d 1) |
-| `segPt` | 71 | э | (building 12, plumbing 9, electrical 8, hvac 5, finishes 4, drafting 3, furniture 3, commands 2, network 2, assembly 1, io 1, model 1, shell 1, view2d 1, views 1) |
+| `segPt` | 71 | э | (building 12, plumbing 10, electrical 8, hvac 5, finishes 4, drafting 3, furniture 3, network 3, commands 2, assembly 1, io 1, model 1, shell 1, view2d 1, views 1) |
 | `segSeg` | 78 | э | (building 2, hvac 2, electrical 1, model 1, plumbing 1, view2d 1) |
 | `lineLine` | 88 | э | (drafting 1, view2d 1) |
 | `segCirc` | 94 | э | (model 1, view2d 1) |
@@ -86,7 +86,7 @@ Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes
 | `sanPipe` | 71 | э | polyline pipe with real bends (quadratic arcs at corners) (plumbing 4) |
 | `sanShade` | 76 | э | (electrical 1, plumbing 1) |
 
-### src/core/mesh.js (1612 строк)
+### src/core/mesh.js (1661 строк)
 
 MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK)
 
@@ -103,12 +103,12 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `extrudeLoops` | 191 | — | A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and the hole ar… |
 | `mitreRing` | 273 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
 | `flexRoundR` | 308 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
-| `roundPath` | 311 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
-| `MB` | 383 | э | (building 18, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, assembly 1, commands 1, heating 1, mep 1, routing 1) |
-| `detailSize` | 1555 | — | Characteristic size of the details in a flat triangle array (9 numbers a triangle): the mean of the longest edge of a triangle, mm |
-| `runTags` | 1566 | — | The group of each of n triangles by the starts [[group, first triangle], …] ('' before the first one) |
-| `tagRuns` | 1572 | — | The runs [[group, first triangle, count], …] of the triangles by their groups |
-| `lodCells` | 1590 | — | Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL |
+| `roundPath` | 311 | э | round the corners of a 3D polyline (plumbing 5, electrical 3, hvac 3, building 2, catalog 1, furniture 1, view2d 1, view3d 1) |
+| `MB` | 383 | э | (building 18, electrical 12, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, assembly 1, commands 1, heating 1, mep 1, routing 1) |
+| `detailSize` | 1604 | — | Characteristic size of the details in a flat triangle array (9 numbers a triangle): the mean of the longest edge of a triangle, mm |
+| `runTags` | 1615 | — | The group of each of n triangles by the starts [[group, first triangle], …] ('' before the first one) |
+| `tagRuns` | 1621 | — | The runs [[group, first triangle, count], …] of the triangles by their groups |
+| `lodCells` | 1639 | — | Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL |
 
 ### src/core/surface.js (131 строк)
 

@@ -2,7 +2,7 @@
 // a solid wall (aerated concrete) — a chase 40×40 with the filling and a niche under the bar of a bar outlet; a framed wall (plasterboard) — the pipe in the cavity, a cross-piece
 // between the studs (profile / timber / plywood) and a cut in the board for every outlet; the checks (a chase in an RC wall, deeper than half of a partition); an old project without the property
 // counts as «in the wall»; the pipe path is moved into the wall, «open» keeps it on the surface; the washing machine hoses (a drooping rubber inlet hose with union nuts, a grey corrugated drain
-// hose with a U-hook, never through the body of the machine) and their specification rows.
+// hose on the barb of the built-in siphon, never through the body of the machine) and their specification rows.
 (async () => {
   try {
     const ok = (c, m) => {
@@ -233,11 +233,17 @@
     ok(rub.length === 2, 'two rubber inlet hoses (cold + hot): ' + rub.length);
     ok(
       tags.some(t => /Шланг заливной ¾″ \(резиновый\)/.test(t)) &&
-        tags.some(t => /Шланг сливной \(гофра\)/.test(t)) &&
-        tags.some(t => /U-крюк/.test(t)),
+        tags.some(t => /Шланг сливной \(гофра\)/.test(t)),
       'tags: ' + tags.join(' | ')
     );
+    // since 2026-12-05 the siphon is the model Alca APS6 (docs/KONTUR.md «Сифоны из моделей производителей», tests 790, 812): no U-hook, the hose is pushed on the barb of its elbow
+    ok(!tags.some(t => /U-крюк/.test(t)), 'no U-hook over the siphon of the model: ' + tags.join(' | '));
     ok(gofraSw.length >= 1, 'the drain corrugation Ø22');
+    const barb = wmSiphonEnd(wmSpots(wm).find(q => q.role === 'k'), wvFace(wm, 550));
+    ok(
+      barb && gofraSw.some(s => Math.hypot(...s.pts[s.pts.length - 1].map((v, i) => v - barb[i])) < 1),
+      'the drain hose ends on the barb of the siphon: ' + barb
+    );
     const inBody = pt => Math.abs(pt[0]) < c.w / 2 - 1 && pt[2] < c.h && pt[1] > 20 - 0.5 - 6 && pt[1] < 20 + c.d;
     for (const s of rub) {
       ok(s.pts.length > 10, 'the hose is a smooth curve: ' + s.pts.length + ' points');
