@@ -408,7 +408,7 @@ export function rtSegDist(p, a, b) {
   return rtLen(asmSub(p, asmAt(a, d, t)));
 }
 /** The points of the polyline Q left after the small breaks (nearer than eps to the straight line) are dropped (Douglas — Peucker); the indices. */
-function rtSimplify(Q, eps) {
+export function rtSimplify(Q, eps) {
   const keep = new Set([0, Q.length - 1]);
   const go = (i, j) => {
     let bd = eps,

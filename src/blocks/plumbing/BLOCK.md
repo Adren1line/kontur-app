@@ -36,14 +36,17 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/plumbing/index.js` (92 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (406 из 498) используются только внутри блока.
+Точка входа блока — `src/blocks/plumbing/index.js` (101 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (401 из 502) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
 | `pkmClampAt` | `src/blocks/plumbing/asm-sewer-mep.js` | — |
 | `pkmPutItems` | `src/blocks/plumbing/asm-sewer-mep.js` | — |
 | `pkmSeat` | `src/blocks/plumbing/asm-sewer-mep.js` | — |
+| `pkrEnv` | `src/blocks/plumbing/asm-sewer-route.js` | — |
 | `sewSlopeMin` | `src/blocks/plumbing/asm-sewer-sim.js` | commands (1) |
+| `wtrClampAt` | `src/blocks/plumbing/asm-water-mep.js` | — |
+| `wtrIsClamp` | `src/blocks/plumbing/asm-water-mep.js` | — |
 | `sewClampGap` | `src/blocks/plumbing/clamp-fix.js` | — |
 | `pipeAxisZ` | `src/blocks/plumbing/crossings.js` | electrical (1) |
 | `pipeCross` | `src/blocks/plumbing/crossings.js` | shell (1) |
@@ -92,9 +95,14 @@
 | `shsGeo` | `src/blocks/plumbing/mixers.js` | building (1) |
 | `bundleSnap` | `src/blocks/plumbing/pipe-bundles.js` | commands (2), shell (1) |
 | `snapPipes` | `src/blocks/plumbing/pipe-bundles.js` | commands (1), shell (1) |
+| `holderPitch` | `src/blocks/plumbing/pipe-holders.js` | — |
+| `holderTop` | `src/blocks/plumbing/pipe-holders.js` | — |
 | `pwRuns` | `src/blocks/plumbing/pipe-inwall.js` | shell (1) |
+| `clampStep` | `src/blocks/plumbing/pipe-network.js` | — |
 | `initPipeNetwork` | `src/blocks/plumbing/pipe-network.js` | shell (1) |
 | `insTh` | `src/blocks/plumbing/pipe-network.js` | building (1), electrical (1) |
+| `waterDn` | `src/blocks/plumbing/pipe-network.js` | — |
+| `waterFlow` | `src/blocks/plumbing/pipe-network.js` | — |
 | `decompose` | `src/blocks/plumbing/pipes.js` | commands (1), hvac (1) |
 | `PD` | `src/blocks/plumbing/pipes.js` | commands (1) |
 | `pipeZ` | `src/blocks/plumbing/pipes.js` | building (2), commands (1), electrical (1), hvac (1) |
@@ -132,6 +140,7 @@
 | `teceModuleAt` | `src/blocks/plumbing/tece-modules.js` | building (1) |
 | `vtOf` | `src/blocks/plumbing/viega-traps.js` | building (1) |
 | `waterGenerate` | `src/blocks/plumbing/water-gen.js` | samples (2), shell (1) |
+| `WG_INS` | `src/blocks/plumbing/water-gen.js` | — |
 
 ## Зависимости
 
@@ -142,17 +151,17 @@
 | geometry | 0 | 35 / 167 | ок |
 | kernel | 0 | 14 / 31 | ок |
 | model | 1 | 39 / 132 | ок |
-| assembly | 2 | 11 / 63 | ок |
-| catalog | 2 | 25 / 83 | ок |
+| assembly | 2 | 11 / 64 | ок |
+| catalog | 2 | 25 / 84 | ок |
 | checks | 2 | 2 / 2 | ок |
 | commands | 2 | 12 / 24 | ок |
 | io | 2 | 1 / 1 | мимо depends |
-| routing | 2 | 20 / 43 | ок |
+| routing | 2 | 20 / 44 | ок |
 | spec | 2 | 2 / 5 | ок |
 | uikit | 2 | 15 / 34 | ок |
 | view2d | 2 | 6 / 17 | ок |
 | view3d | 2 | 4 / 4 | ок |
-| building | 3a | 23 / 82 | ок |
+| building | 3a | 23 / 84 | ок |
 | electrical | 3b | 2 / 3 | мимо depends, между 3b |
 | finishes | 3b | 2 / 11 | мимо depends, между 3b |
 | shell | 4 | 3 / 7 | мимо depends, выше слоем |
@@ -182,13 +191,13 @@
 |---|---|---|
 | `src/blocks/plumbing/appliances.js` | 1122 | Household appliances on the water: washing machine (front, narrow, top-loading, a washer-dryer column, a dryer; the base graphics without a brand come from the… |
 | `src/blocks/plumbing/asm-sewer-mep.js` | 612 | What the sewer POLO-KAL NG gives to the MEP mode (blocks/mep) besides its parts (asm-sewer.js): the fasteners set by hand — a clamp POLO-CLIP of the library at… |
-| `src/blocks/plumbing/asm-sewer-route.js` | 385 | The description of the series POLO-KAL NG for the solver of the sketched routes (blocks/assembly/asm-route.js: «Собрать» of the MEP mode): which angles its elb… |
+| `src/blocks/plumbing/asm-sewer-route.js` | 397 | The description of the series POLO-KAL NG for the solver of the sketched routes (blocks/assembly/asm-route.js: «Собрать» of the MEP mode): which angles its elb… |
 | `src/blocks/plumbing/asm-sewer-sim.js` | 95 | What the simulation of the sewer of the MEP mode (blocks/mep/mepsim-core.js) asks of the series POLO-KAL NG: the inner diameter of a pipe by its DN (the table… |
 | `src/blocks/plumbing/asm-sewer.js` | 290 | The sewer of the series Poloplast POLO-KAL NG as a system of the core of an assembly (blocks/assembly): the supplier of the parts for a manual assembly |
-| `src/blocks/plumbing/asm-water-mep.js` | 653 | What the water supply gives to the MEP mode besides its parts (asm-water.js): the bend of the PE-Xc pipe (a part 'bend': an arc of the radius R, the angle ang;… |
-| `src/blocks/plumbing/asm-water.js` | 616 | The water supply as systems of the core of an assembly (blocks/assembly): the suppliers of the parts for a manual assembly of the MEP mode, by the pattern of t… |
+| `src/blocks/plumbing/asm-water-mep.js` | 658 | What the water supply gives to the MEP mode besides its parts (asm-water.js): the bend of the PE-Xc pipe (a part 'bend': an arc of the radius R, the angle ang;… |
+| `src/blocks/plumbing/asm-water.js` | 626 | The water supply as systems of the core of an assembly (blocks/assembly): the suppliers of the parts for a manual assembly of the MEP mode, by the pattern of t… |
 | `src/blocks/plumbing/baths.js` | 1247 | Baths: built-in (screen/podium) and freestanding |
-| `src/blocks/plumbing/checks-plumbing.js` | 530 | Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa… |
+| `src/blocks/plumbing/checks-plumbing.js` | 532 | Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa… |
 | `src/blocks/plumbing/clamp-fix.js` | 326 | Fixing of the sewer pipes: to what surface a clamp is fixed (a wall / the slab over the pipe / nothing), where the nut socket of the clamp looks, the threaded… |
 | `src/blocks/plumbing/collector-legacy.js` | 66 | Simple water collector (older collector tab, still used by the specification) |
 | `src/blocks/plumbing/crossings.js` | 396 | Pipe × pipe crossings: crossover fittings or bends, 3D humps, plan symbols, checks |
@@ -219,9 +228,9 @@
 | `src/blocks/plumbing/pipe-frame.js` | 174 | The pipes and the frames of the framed walls: the bodies the pipes and the risers show to the frame (XT.pipe.frameBodies, FIXK[kind].frameBodies — building/wal… |
 | `src/blocks/plumbing/pipe-holders.js` | 459 | Holders of water / heating pipes by the material (owner 2026-12-05), in place of the dark generic clips: - PPR: the clip support of PP-R pipes — single (one pi… |
 | `src/blocks/plumbing/pipe-inwall.js` | 720 | Water pipes that rise from the floor to a connection point on a wall (a wall outlet, a washing machine tap, a fixture port at the wall) go INSIDE the wall by d… |
-| `src/blocks/plumbing/pipe-network.js` | 436 | Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees |
+| `src/blocks/plumbing/pipe-network.js` | 454 | Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees |
 | `src/blocks/plumbing/pipe-wall-pass.js` | 75 | Where a pipe passes a wall: the hole the pipe makes itself (XT.pipe.wallPass → blocks/building/walls/wall-passes.js) |
-| `src/blocks/plumbing/pipes.js` | 1803 | Pipes: systems, materials, catalogue fittings, the pipe element type |
+| `src/blocks/plumbing/pipes.js` | 1818 | Pipes: systems, materials, catalogue fittings, the pipe element type |
 | `src/blocks/plumbing/plumb-cat.js` | 87 | Categories of the plumbing fixtures (1 rough-in, 2 sewer, 3 finish, 4 equipment) and the on-screen display switches of them |
 | `src/blocks/plumbing/plumb-parts.js` | 540 | Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with a braided hose, bottle trap, deck and wall mixers (basin / kitchen), a dual flu… |
 | `src/blocks/plumbing/riser-sewer.js` | 617 | The sewer riser Ø110 (fixture kind riserK) of the series Poloplast POLO-KAL NG: the riser is assembled of the real parts of the library — the pipes PKEM with s… |
@@ -235,9 +244,9 @@
 | `src/blocks/plumbing/viega-traps.js` | 439 | Viega traps for washing machines and dishwashers |
 | `src/blocks/plumbing/wall-valve.js` | 56 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 624 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
-| `src/blocks/plumbing/water-outlet.js` | 741 | The wall outlet «Вывод воды» (fixture kind `wout`): the place on a wall where the water pipes come out for a washbasin, a sink, a washing machine, a bidet or a… |
+| `src/blocks/plumbing/water-outlet.js` | 756 | The wall outlet «Вывод воды» (fixture kind `wout`): the place on a wall where the water pipes come out for a washbasin, a sink, a washing machine, a bidet or a… |
 
-Итого: 56 модулей, 34171 строк.
+Итого: 56 модулей, 34248 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -257,6 +266,7 @@
 
 ## Типовые задачи → куда смотреть
 
+- вода по эскизу («Собрать»): фитинги у выводов, зазоры, шаг ниток, держатели → src/blocks/plumbing/asm-water-route.js (`wtrRoute`, `wtrEnds`, `wtrHold`); подбор Ø по расходу → pipe-network.js (`waterDn`, `waterFlow`)
 - **крепление канализации: к какой поверхности хомут, куда смотрит гнездо, шпилька, габарит хомута, выключатель «Хомуты»** → src/blocks/plumbing/clamp-fix.js (`clampSurface`, `sewClampGap`, `clampRodRows`, `drawClampRod`, `clampToggle`, настройки `S.x.clamps`), выбор хомутов трубы — `pipeClampFix` / `clampChecks` в pipe-network.js, рисование — `sfitDrawClamps` (sewer-fit.js), стояк — `rkLayout` (`clampFx`) в riser-sewer.js; тесты 796, 797; труба в зазоре облицовки (С625 / С623, нарост) — не «в стене»: хомут к основе за зазором (`gapLinings`, `wallLiningPolys`), тест 1750
 - **труба и стена: штроба, каркас ГКЛ, облицовка с зазором (одно правило «pipe-wall», кнопки замечания)** → `pipeWallIssues`, тела труб `pipeFrameBodies`, сдвиг участка `pipeShifted` в pipe-frame.js; подгонка стоек и классификация — building/walls/frame-bodies.js; тесты 1751, 1820–1822, 1825
 - **категория вида сантехприбора** (1 закладная, 2 канализация, 3 чистовая, 4 оборудование) → одна строка `cat: N,` в записи вида `FIXK.<вид>` (рядом с `n:`); вид без `cat` считается чистовым (3); `cat` может быть функцией элемента. Читает `plumbCat(e)`, показ по категориям — `plumbShowSet` (src/blocks/plumbing/plumb-cat.js); разделы спецификации «Сантехника: …» строит `XT.fix.spec` по `PLUMB_CATS[cat].sec`; тесты 600, 601

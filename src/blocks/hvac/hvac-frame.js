@@ -8,7 +8,7 @@
  */
 import { frameClash, frameIssues } from '../building/index.js';
 import { ACL_IMIN, aclPair, aclZ, drainOf } from './ac-lines.js';
-import { ACP, acCap, acLineSet } from './air-conditioners.js';
+import { acExact, acLineSet, acPipes, acPortW } from './air-conditioners.js';
 import { ductPath3 } from './air-units.js';
 import { rectDuctRuns } from './duct-fittings.js';
 
@@ -72,8 +72,8 @@ export function acFrameBodies(e) {
   const L = acLineSet(e);
   if (!L) return [];
   return [
-    ...(L.sepF ? [] : freonPair(L.off, 14, ACP[acCap(e)], 9)),
-    ...(L.sepD ? [] : drainRuns(L.off(0, -38), 16, 0))
+    ...(L.sepF ? [] : freonPair(L.off, 14, acPipes(e), 9)),
+    ...(L.sepD ? [] : drainRuns(L.off(0, -38), acExact(e) ? acPortW(e, 'cond').d : 16, 0))
   ];
 }
 /**

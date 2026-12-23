@@ -16,7 +16,7 @@
  * The specification rows are those of the auto route (pipes.js XT.pipe.spec): «Труба <материал> Ø<d> · В1» in metres, the coil / the sticks over the whole
  * assembly, the TECE fittings «TECE <арт> <название> (PE-Xc)» with a press sleeve 7040xx on every press end, the PPR fittings by the generic names.
  */
-import { asmJoint, asmLibKit, asmLibReady, asmRecOf, asmSystem } from '../assembly/index.js';
+import { asmJoint, asmLibKit, asmLibReady, asmRecOf, asmSys, asmSystem } from '../assembly/index.js';
 import { libModelInfo, libModelsOf } from '../catalog/index.js';
 import {
   wtrAutoPipes,
@@ -41,6 +41,7 @@ import {
   wtrSettle,
   wtrXPort
 } from './asm-water-mep.js';
+import { wtrRoute } from './asm-water-route.js';
 import { BEND_K } from './pipe-bend.js';
 import { pipeCol } from './pipe-network.js';
 import { PLIB, PSYS } from './pipes.js';
@@ -395,6 +396,15 @@ for (const sk of Object.keys(WTR_SER))
       layer: 'Водоснабжение',
       sec: 'Водоснабжение',
       med,
+      /** The description of the series for «Собрать» (blocks/assembly/asm-route.js). */
+      route: wtrRoute(sk, med, {
+        S_,
+        Y: () => asmSys(id),
+        recs: () => wtrRecs(sk),
+        ds: () => wtrDs(sk),
+        bendR: d => (sk === 'teceflex' ? BEND_K[S_.mat].tool * d : 0),
+        mate: med === 'gvc' ? null : sk + (med === 'hvs' ? '-gvs' : '')
+      }),
       var: 'water',
       net: PSYS[med].g,
       col: { pipe: col, sock: col, port: PSYS[med].col },

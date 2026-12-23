@@ -34,7 +34,7 @@
 | `ГОР. РАЗРЕЗ` | hsect, гр, горразрез | hsect | Горизонтальный разрез (секущая плоскость на высоте) | Виды → 3D и инженерные → «Гор. разрез» | `mkHsect` | src/blocks/views/view3-entities.js:126 | views | src/blocks/views/view3-entities.js:348 |
 | `ДАТЧИКПРОТЕЧКИ` | leaksens, датчикпротечки, датчик | leaksens | Датчик протечки Neptun: точка на пол, зона контроля и кабель в гофре | Сантехника → Оборудование → «Датчик протечки» | `mkFix()` | src/blocks/commands/element-commands.js:1160 | plumbing | src/blocks/plumbing/leak-sensors.js:530 |
 | `ДВЕРЬ` | dr, door, дв, дверь | door | Дверь | Архитектура → Стены и проёмы → «Дверь» | `mkOpening()` | src/blocks/commands/commands.js:1689 | commands | src/blocks/commands/commands.js:2009 |
-| `ДРЕНАЖ` | дренаж, конденсат | acdrain | Дренаж конденсата | Климат → Кондиционеры → «Дренаж» | `mkAcl()` | src/blocks/hvac/ac-lines.js:604 | hvac | src/blocks/hvac/ac-lines.js:718 |
+| `ДРЕНАЖ` | дренаж, конденсат | acdrain | Дренаж конденсата | Климат → Кондиционеры → «Дренаж» | `mkAcl()` | src/blocks/hvac/ac-lines.js:644 | hvac | src/blocks/hvac/ac-lines.js:758 |
 | `ДУГА` | a, arc, ду, дуга | arc | Дуга (варианты построения) | Черчение → Рисование → «Дуга» | `mkArc()` | src/blocks/drafting/arcs.js:59 | drafting | src/blocks/commands/commands.js:1976 |
 | `ДУШСТЕКЛО` | gshower, душстекло, душевое, стекло душ | gshower | Душевое ограждение из стекла: глухие панели и двери, ЦС или профильная система | Сантехника → Чистовая → «Душ. стекло» | `mkGlass()` | src/blocks/building/openings/glass.js:440 | building | src/blocks/building/openings/glass.js:484 |
 | `ЗАБЛОКИРОВАТЬ` | lock, блокировка, заблокировать | vaultlock | Заблокировать: забыть ключ в памяти до ввода пароля проекта | — | `vaultLockNow()` | src/ui/vault-ui.js:60 | shell | src/ui/vault-ui.js:226 |
@@ -52,7 +52,7 @@
 | `КОЛЛЕКТОРНЫЙУЗЕЛ` | manifold, коллекторныйузел | manifold | Коллекторный узел: гребёнки, краны, шкаф | Сантехника → Стояки и ввод → «Коллектор» | `mkFix()` | src/blocks/commands/element-commands.js:1160 | plumbing | src/blocks/plumbing/risers.js:608 |
 | `КОЛОННА` | col, column, кол, колонна | col | Колонна | Конструкции → Несущие → «Колонна» | `mkCol` | src/blocks/commands/element-commands.js:216 | commands | src/blocks/commands/element-commands.js:1535 |
 | `КОМПАКТ` | compact, компакт, компактный, поле | compact | Компактный режим интерфейса: скрыть панели и оставить поле · КОМПАКТ | — | `log()` | src/blocks/uikit/messages.js:11 | shell | src/ui/compact.js:50 |
-| `КОНДИЦИОНЕР` | ac, кондиционер, кондей, сплит | ac | Кондиционер | Климат → Кондиционеры → «Кондиционер» | `mkAC` | src/blocks/hvac/air-conditioners.js:1259 | hvac | src/blocks/hvac/air-conditioners.js:1340 |
+| `КОНДИЦИОНЕР` | ac, кондиционер, кондей, сплит | ac | Кондиционер | Климат → Кондиционеры → «Кондиционер» | `mkAC` | src/blocks/hvac/air-conditioners.js:1773 | hvac | src/blocks/hvac/air-conditioners.js:1854 |
 | `КООРДИНАТЫ` | id, координаты, коорд | idpt |  | — | `mkId` | src/blocks/drafting/inquiry-commands.js:90 | drafting | src/blocks/drafting/inquiry-commands.js:118 |
 | `КОПИРОВАТЬ` | co, cp, copy, ко, копировать | copy | Копировать | — | `mkMove()` | src/blocks/commands/commands.js:324 | commands | src/blocks/commands/commands.js:1980 |
 | `КОПИРОВАТЬСВОЙСТВА` | кс, копсв, копироватьсв, matchprop, ma, копироватьсвойства, копировать свойства, кисть | matchprop | Копирование свойств | — | `mkMatchProps` | src/ui/match-props.js:316 | shell | src/ui/match-props.js:433 |
@@ -67,7 +67,7 @@
 | `МАССИВ` | array, мас, массив | array | Массив: прямоугольный, круговой, по траектории | Черчение → Изменение → «Массив» | `mkArray()` | src/blocks/drafting/modify.js:436 | drafting | src/blocks/drafting/modify.js:1186 |
 | `МАСШТАБ` | sc, scale, масш, масштаб | scale | Масштаб | Черчение → Изменение → «Масштаб» | `mkScale` | src/blocks/drafting/modify-commands.js:166 | drafting | src/blocks/drafting/modify-commands.js:489 |
 | `МЕБЕЛЬ` | casework, мебель, шкафкупе, гардероб | casework | Корпусная мебель по стенам (генератор) | Интерьер → Мебель → «Мебель по стенам» | `mkCasework` | src/blocks/furniture/casework.js:2840 | furniture | src/blocks/furniture/casework.js:2921 |
-| `МЕП` | mep, мэп, инженерка, сборка | mep |  | — | `mepmExit()` | src/blocks/mep/mepm-mode.js:186 | mep | src/blocks/mep/mepm-mode.js:523 |
+| `МЕП` | mep, мэп, инженерка, сборка | mep |  | — | `mepmExit()` | src/blocks/mep/mepm-mode.js:187 | mep | src/blocks/mep/mepm-mode.js:526 |
 | `МН-УГОЛ` | pol, polygon, мн, мнугол, многоугольник | polygon | Многоугольник | — | `mkPolygon` | src/blocks/drafting/draw-commands.js:22 | drafting | src/blocks/drafting/draw-commands.js:540 |
 | `МОДУЛЬ ТРЕКА` | tmod, модуль, трекмодуль | tmod | Модуль трека | Электрика → Свет → «Модуль» | `mkTMod` | src/blocks/electrical/tracks.js:803 | electrical | src/blocks/electrical/tracks.js:1048 |
 | `МОЛДИНГ` | molding, молдинг, молдинги, рамки, буазери | molding | Молдинги на стене: рамки, поясок — профиль выдавливается по раскладке | Интерьер → Отделка → «Молдинги» | `mkMolding` | src/blocks/finishes/moldings.js:884 | finishes | src/blocks/finishes/moldings.js:958 |
@@ -161,7 +161,7 @@
 | `СТЕРЕТЬ` | e, erase, сотри, стереть | erase | Стереть | — | `mkErase` | src/blocks/commands/commands.js:440 | commands | src/blocks/commands/commands.js:1982 |
 | `СТИРАЛКА` | washer, стиралка, стиральная | washer | Стиральная и сушильная машины (в т. ч. колонна), подвод ХВС или ХВС + ГВС | Сантехника → Оборудование → «Стиралка» | `mkFix()` | src/blocks/commands/element-commands.js:1160 | plumbing | src/blocks/plumbing/appliances.js:1108 |
 | `СТОЙКА` | стойка, барная, бар, bar | barcounter | Барная стойка | Интерьер → Мебель → «Бар» | `mkIsland()` | src/blocks/furniture/kitchen-island.js:1728 | furniture | src/blocks/furniture/kitchen-island.js:1823 |
-| `СТОЯК` | riser, стояк, стояккан, стоякканализации, riserk | mepriser | Стояк канализации POLO-KAL NG через этажи: тройники, ревизии, отверстия, связи этажей | Сантехника → Стояки и ввод → «Стояк канализ.» | `mepmRiserStart()` | src/blocks/mep/mepm-mode.js:548 | mep | src/blocks/mep/mepm-mode.js:534 |
+| `СТОЯК` | riser, стояк, стояккан, стоякканализации, riserk | mepriser | Стояк канализации POLO-KAL NG через этажи: тройники, ревизии, отверстия, связи этажей | Сантехника → Стояки и ввод → «Стояк канализ.» | `mepmRiserStart()` | src/blocks/mep/mepm-mode.js:551 | mep | src/blocks/mep/mepm-mode.js:537 |
 | `СТОЯКВОДЫ` | riserw, стояквод, стояквв, стоякводы | riserw | Стояки ХВС/ГВС с узлами ввода | Сантехника → Стояки и ввод → «Стояк воды» | `mkFix()` | src/blocks/commands/element-commands.js:1160 | plumbing | src/blocks/plumbing/risers.js:654 |
 | `СУШИТЕЛЬ` | towel, сушитель, полотенцесушитель | towel | Полотенцесушитель водяной или электрический | Сантехника → Чистовая → «Сушитель» | `mkFix()` | src/blocks/commands/element-commands.js:1160 | plumbing | src/blocks/plumbing/appliances.js:1118 |
 | `СУШКАБ` | drycab, сушкаб, сушильныйшкаф | drycab | Сушильный шкаф для одежды: слив конденсата, питание | Сантехника → Оборудование → «Сушкаб» | `mkFix()` | src/blocks/commands/element-commands.js:1160 | plumbing | src/blocks/plumbing/appliances.js:1113 |
@@ -176,7 +176,7 @@
 | `ТРАП` | drain, трап, лоток | drain | Трап (Viega, MCH, TECE, точечный) | Сантехника → Канализация → «Трап» | `mkDrain` | src/blocks/plumbing/drains.js:551 | plumbing | src/blocks/plumbing/drains.js:558 |
 | `ТРЕК` | track, трек, шинопровод | track | Трековое освещение | Электрика → Свет → «Трек» | `mkTrack` | src/blocks/electrical/tracks.js:482 | electrical | src/blocks/electrical/tracks.js:1042 |
 | `ТРОЙНИК` | тройник, разветвитель, врезка, крестовина, tee | ductee | Тройник | Климат → Детали → «Тройник» | `mkHvu()` | src/blocks/hvac/air-units.js:2692 | hvac | src/blocks/hvac/air-units.js:3163 |
-| `ТРУБА` | pipe, тр, труба, трубопровод | pipe | Трубопровод ХВС/ГВС/К | Сантехника → Трубы → «Труба» | `pipePicker()` | src/blocks/plumbing/pipes.js:1662 | plumbing | src/blocks/plumbing/pipes.js:1792 |
+| `ТРУБА` | pipe, тр, труба, трубопровод | pipe | Трубопровод ХВС/ГВС/К | Сантехника → Трубы → «Труба» | `pipePicker()` | src/blocks/plumbing/pipes.js:1677 | plumbing | src/blocks/plumbing/pipes.js:1807 |
 | `УВЕЛИЧИТЬ` | len, lengthen, увеличить, увел | lengthen | Увеличить (изменить длину) | — | `mkLengthen` | src/blocks/drafting/modify-commands.js:379 | drafting | src/blocks/drafting/modify-commands.js:501 |
 | `УДАЛИТЬ УЧАСТОК ПРОФИЛЯ` | trimgap, удучасток | trimgap | Удалить участок плинтуса / профиля между двумя точками | — | `mkTrimGap` | src/blocks/finishes/trims.js:630 | finishes | src/blocks/finishes/trims.js:689 |
 | `УДЛИНИТЬ` | ex, extend, удл, удлинить | extend | Удлинить (Shift — обрезать) | — | `mkCut()` | src/blocks/drafting/modify.js:684 | drafting | src/blocks/drafting/modify.js:1196 |
@@ -186,8 +186,8 @@
 | `УСТАНОВКА` | установка, пву, ahu, рекуператор, приточка | ahu | Приточно-вытяжная установка | Климат → Оборудование → «Установка» | `mkHvu()` | src/blocks/hvac/air-units.js:2692 | hvac | src/blocks/hvac/air-units.js:3129 |
 | `УТКА` | утка, jog | rjog | Утка прямоугольная (смещение) | Климат → Прямоугольные детали → «Утка» | `mkHvu()` | src/blocks/hvac/air-units.js:2692 | hvac | src/blocks/hvac/rect-parts.js:26 |
 | `ФАСКА` | cha, chamfer, фас, фаска | chamfer | Фаска | — | `mkFillet()` | src/blocks/drafting/modify.js:779 | drafting | src/blocks/drafting/modify.js:1206 |
-| `ФРЕОН` | фреон, фреонопровод, freon, медь | acfreon | Трасса фреона | Климат → Кондиционеры → «Фреон» | `mkAcl()` | src/blocks/hvac/ac-lines.js:604 | hvac | src/blocks/hvac/ac-lines.js:712 |
-| `ХОМУТЫ` | clamps, хомуты, хомут | clamps | Хомуты канализации: показывать и считать / выключить (при замерах) | Сантехника → Канализация → «clamps» | `log()` | src/blocks/uikit/messages.js:11 | plumbing | src/blocks/plumbing/pipes.js:1780 |
+| `ФРЕОН` | фреон, фреонопровод, freon, медь | acfreon | Трасса фреона | Климат → Кондиционеры → «Фреон» | `mkAcl()` | src/blocks/hvac/ac-lines.js:644 | hvac | src/blocks/hvac/ac-lines.js:752 |
+| `ХОМУТЫ` | clamps, хомуты, хомут | clamps | Хомуты канализации: показывать и считать / выключить (при замерах) | Сантехника → Канализация → «clamps» | `log()` | src/blocks/uikit/messages.js:11 | plumbing | src/blocks/plumbing/pipes.js:1795 |
 | `ШТРИХ` | h, bh, hatch, штр, штрих, штриховка | hatch | Штриховка | Черчение → Рисование → «Штриховка» | `mkHatch` | src/blocks/drafting/draw-commands.js:333 | drafting | src/blocks/drafting/draw-commands.js:578 |
 | `ШУМОГЛУШИТЕЛЬ` | шумоглушитель, глушитель, csr, silencer | silencer | Шумоглушитель | Климат → Оборудование → «Глушитель» | `mkHvu()` | src/blocks/hvac/air-units.js:2692 | hvac | src/blocks/hvac/air-units.js:3135 |
 | `ЩИТ / КОРОБКА` | eq, щит, коробка | eq | Щит, распаячная коробка | Электрика → Щит и кабели → «Щит» | `mkDevice()` | src/blocks/commands/commands.js:1001 | commands | src/blocks/commands/commands.js:2068 |

@@ -1115,7 +1115,7 @@ The bodies of the engineering routes (pipes, assemblies, risers, ducts, lines of
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `FRAME_GAP` | 36 | э | The clearance from a pipe with its insulation / corrugation to a profile, mm (the owner: «10 мм норм, можно вообще 2–3 мм»): `keep` — what… (plumbing 1) |
+| `FRAME_GAP` | 36 | э | The clearance from a pipe with its insulation / corrugation to a profile, mm (the owner: «10 мм норм, можно вообще 2–3 мм»): `keep` — what… (plumbing 2) |
 | `PIPE_WORD` | 50 | в | The words for a body that names none itself: nominative, accusative («сдвиньте …»), genitive («отходит от …») |
 | `fbMemo` | 54 | — | Starts the memo of a new document version |
 | `wallBodies` | 119 | — | The bodies of the routes near the wall w in its frame (x along the axis from w.a, y across it, z from the bottom of the wall) |
@@ -1133,7 +1133,7 @@ The bodies of the engineering routes (pipes, assemblies, risers, ducts, lines of
 | `fitStuds` | 292 | в | Fits the studs of a frame to the bodies of the routes: moves the ordinary ones, adds a stud where the pitch gets over the design one, repor… |
 | `studHoles` | 515 | в | The holes the bodies along the wall make in the webs of the studs, and the bodies that may not go through them (put into `fit.clash`) |
 | `frameClash` | 587 | э | The clashes of the routes with the frames of the walls of the level that the program does not solve itself, by the element of the route (electrical 1, hvac 1, plumbing 1) |
-| `stayStuds` | 622 | э | The studs of a framed wall that never give way to a route (under a joint of the sheets, at the ends, at the openings, at the adjoining wall… (electrical 1, plumbing 1) |
+| `stayStuds` | 622 | э | The studs of a framed wall that never give way to a route (under a joint of the sheets, at the ends, at the openings, at the adjoining wall… (plumbing 2, electrical 1) |
 | `studFitRow` | 640 | в | The remark about the fitted studs for the properties of the wall |
 
 ### src/blocks/building/walls/frame-parts.js (175 строк)

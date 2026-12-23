@@ -34,7 +34,7 @@
 |---|---|---|
 | `S.wtypes` | samples 12, shell 10, agent 5, commands 5, io 2, view3d 2, network 1 | — |
 | `S.curWt` | shell 11, commands 6, view3d 1 | — |
-| `S.ceil` | hvac 29, electrical 21, finishes 20, furniture 20, commands 11, views 10, plumbing 6, agent 5, network 5, view3d 3, routing 2, shell 2, heating 1, io 1, mep 1, view2d 1 | — |
+| `S.ceil` | hvac 30, electrical 21, finishes 20, furniture 20, commands 11, views 10, plumbing 6, agent 5, network 5, view3d 3, routing 2, shell 2, heating 1, io 1, mep 1, view2d 1 | — |
 | `S.x.screed` | electrical 8, shell 2, io 1, plumbing 1 | — |
 | `S.x.wniche` | — | — |
 | `S.x.wbtn` | commands 2, shell 2 | — |
@@ -43,7 +43,7 @@
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `wall` | shell 19, plumbing 15, electrical 14, finishes 10, furniture 10, views 9, hvac 5, view2d 5, view3d 5, network 4, commands 3, drafting 3, agent 2, io 2, heating 1, mep 1 |
+| `wall` | shell 19, plumbing 15, electrical 14, finishes 10, furniture 10, views 9, hvac 6, view2d 5, view3d 5, network 4, commands 3, drafting 3, agent 2, io 2, heating 1, mep 1 |
 | `door` | drafting 9, shell 8, finishes 7, commands 6, io 5, view3d 3, hvac 2, view2d 2, agent 1, furniture 1, heating 1, model 1, network 1, views 1 |
 | `window` | drafting 9, commands 6, shell 6, heating 4, hvac 4, io 3, view2d 3, views 3, agent 2, view3d 2, finishes 1, model 1, network 1 |
 | `opening` | hvac 3, io 2, views 2, agent 1, finishes 1, network 1 |
@@ -249,9 +249,9 @@
 | `frameClashText` | `src/blocks/building/walls/frame-acts.js` | plumbing (1) |
 | `frameIssues` | `src/blocks/building/walls/frame-acts.js` | electrical (1), hvac (1), plumbing (1) |
 | `planWay` | `src/blocks/building/walls/frame-acts.js` | plumbing (1) |
-| `FRAME_GAP` | `src/blocks/building/walls/frame-bodies.js` | plumbing (1) |
+| `FRAME_GAP` | `src/blocks/building/walls/frame-bodies.js` | plumbing (2) |
 | `frameClash` | `src/blocks/building/walls/frame-bodies.js` | electrical (1), hvac (1), plumbing (1) |
-| `stayStuds` | `src/blocks/building/walls/frame-bodies.js` | electrical (1), plumbing (1) |
+| `stayStuds` | `src/blocks/building/walls/frame-bodies.js` | plumbing (2), electrical (1) |
 | `HANGER_H` | `src/blocks/building/walls/frame-parts.js` | views (1) |
 | `HANGER_W` | `src/blocks/building/walls/frame-parts.js` | views (1) |
 | `hangerPut` | `src/blocks/building/walls/frame-parts.js` | views (1) |

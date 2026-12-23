@@ -5,6 +5,7 @@
  * ports of its kit (routeSeries, routePart) and the obstacles on the way of a pipe (routeHits). Pure functions: no document, no DOM, no 3D.
  */
 import { asmAt, asmCross, asmDot, asmSegGap, asmSub, asmUnit } from './asm-core.js';
+import { asmCutLens } from './asm-ops.js';
 import { rtAngle, rtLen, rtSegDist } from './asm-route-fit.js';
 
 /** The settings of the search (not the data of a series), mm: far — a way moved farther than this is marked, near — a way moved no farther than this is not looked for by side steps, down — how much lower
@@ -31,9 +32,10 @@ export const ROUTE = {
  * The trees of the flow of the graph g = { nodes: [{ id, p, port? }], edges: [{ id, a, b }] }; port of a node: { sink (it takes the line), p, d (outward),
  * dn, n (the name), ent, port, tapsOf(d, taken)? — for the axis of a riser: the tees it may be given for a line of DN d, taken — those
  * chosen before }. Returns { trees: [{ sink (a node id), order: [node ids], up: Map(node → { node, edge }) (the way to the riser) }], probs } — probs: the pieces
- * that cannot be assembled by their form: { code: 'open' | 'loop' | 'two' | 'nosink' | 'lone', edges, node, msg, hint }.
+ * that cannot be assembled by their form: { code: 'open' | 'loop' | 'two' | 'nosink' | 'lone', edges, node, msg, hint }. W — the words of the series for them instead of those of a
+ * sewer: { two(a, b), lone, loop: [msg, hint] }.
  */
-export function routeTree(g) {
+export function routeTree(g, W = {}) {
   const nb = new Map(g.nodes.map(n => [n.id, []]));
   const byId = new Map(g.nodes.map(n => [n.id, n]));
   for (const e of g.edges) {
@@ -62,8 +64,8 @@ export function routeTree(g) {
         code: 'nosink',
         edges,
         node: comp[0],
-        msg: 'Направление стока не определяется: линия не приходит ни к стояку, ни к выпуску',
-        hint: 'доведите линию до раструба тройника или до оси стояка'
+        msg: W.none || 'Направление стока не определяется: линия не приходит ни к стояку, ни к выпуску',
+        hint: W.nosink || 'доведите линию до раструба тройника или до оси стояка'
       });
       continue;
     }
@@ -72,7 +74,10 @@ export function routeTree(g) {
         code: 'two',
         edges,
         node: sinks[1],
-        msg: `Линия приходит к двум выпускам сразу: «${byId.get(sinks[0]).port.n}» и «${byId.get(sinks[1]).port.n}»`,
+        msg: (W.two || ((a, b) => `Линия приходит к двум выпускам сразу: «${a}» и «${b}»`))(
+          byId.get(sinks[0]).port.n,
+          byId.get(sinks[1]).port.n
+        ),
         hint: 'оставьте один: удалите отрезок между ними'
       });
       continue;
@@ -83,7 +88,7 @@ export function routeTree(g) {
         edges,
         node: sinks[0],
         msg: 'К линии не подключён ни один прибор',
-        hint: 'доведите её до выпуска прибора'
+        hint: W.lone || 'доведите её до выпуска прибора'
       });
       continue;
     }
@@ -108,7 +113,7 @@ export function routeTree(g) {
         edges: [ring],
         all: edges,
         node: byId.get(g.edges.find(e => e.id === ring).a).id,
-        msg: 'Линия замкнута в кольцо: у стока должен быть один путь',
+        msg: W.loop || 'Линия замкнута в кольцо: у стока должен быть один путь',
         hint: 'удалите лишний отрезок'
       });
       continue;
@@ -145,6 +150,8 @@ export function routeSeries(Y) {
     D,
     kit,
     probe,
+    /** The distance between the seats of the two ends of the straight fitting item (a coupling: its ports item.a and item.b), mm. */
+    span: item => rtLen(asmSub(...['a', 'b'].map(k => probe(item).find(q => q.id === item[k]).p))),
     /** The limits of a chain of DN d for asm-route-fit.js. */
     dn: d =>
       mem('d' + d, () => {
@@ -163,8 +170,9 @@ export function routeSeries(Y) {
           tol: D.tol
         };
       }),
-    tees: (d, b) => {
-      const list = D.tees(d, b);
+    /** The tees of the line d with the branch b (thru — the diameter wanted after the tee, for a series that has reducing ones); thruDn — the one it gives. */
+    tees: (d, b, thru) => {
+      const list = D.tees(d, b, thru);
       return list.map(t => {
         const ps = probe(t.item),
           a = ps[0];
@@ -174,6 +182,7 @@ export function routeSeries(Y) {
           ...t,
           in: a.id,
           thru: th.id,
+          thruDn: th.pd,
           br: br.id,
           len: rtLen(asmSub(th.p, a.p)),
           ang: rtAngle(
@@ -220,22 +229,43 @@ export function routePart(kit, item, id, inId, P, w, outId, to) {
   return pt;
 }
 
+/**
+ * A run of the length all from the stock lengths of the series Y of DN d: the seat-to-seat lengths of its pieces — whole pipes and a rest that is not shorter than lmin. dl — how much
+ * of a piece is over the pipe itself (its socket, the coupling after it).
+ */
+export function routeCut(Y, d, all, dl, lmin) {
+  const lens = Y.stock(d);
+  // a pipe from a coil is one piece
+  if (!isFinite(lens[0])) return [all];
+  const pcs = asmCutLens(
+    all,
+    lens.map(x => x + dl)
+  ).pieces.map(p => p.L);
+  pcs[pcs.length - 1] += all - pcs.reduce((q, x) => q + x, 0);
+  if (pcs.length > 1 && pcs[pcs.length - 1] < lmin) {
+    const two = pcs.pop() + pcs.pop();
+    pcs.push(...(two - dl <= lens[0] ? [two] : [two / 2, two / 2]));
+  }
+  return pcs;
+}
+
 /* ---- what stands in the way ---- */
 /** The place outside the building as an obstacle. */
 const OUTSIDE = { n: 'Улица за наружной стеной' };
 /** Is the point p ([x, y]) in the polygon of the plan. */
-export const rtInside = (p, poly) => polyGap(p, p, poly) < 0;
+export const rtInside = (p, poly) => polyHas(p, poly);
+/** The test of rtInside: the ray to the right crosses the sides an odd number of times. */
+function polyHas(p, poly) {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const P = poly[i],
+      Q = poly[j];
+    if (P[1] > p[1] !== Q[1] > p[1] && p[0] < ((Q[0] - P[0]) * (p[1] - P[1])) / (Q[1] - P[1]) + P[0]) c = !c;
+  }
+  return c;
+}
 /** The distance in the plan from the segment a–b ([x, y]) to the polygon, mm: negative inside (by how much the nearer end or the middle lies in it). */
 function polyGap(a, b, poly) {
-  const inside = p => {
-    let c = false;
-    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-      const P = poly[i],
-        Q = poly[j];
-      if (P[1] > p[1] !== Q[1] > p[1] && p[0] < ((Q[0] - P[0]) * (p[1] - P[1])) / (Q[1] - P[1]) + P[0]) c = !c;
-    }
-    return c;
-  };
   let g = Infinity,
     deep = 0;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -245,7 +275,7 @@ function polyGap(a, b, poly) {
   }
   for (const t of [0, 0.25, 0.5, 0.75, 1]) {
     const p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-    if (!inside(p)) continue;
+    if (!polyHas(p, poly)) continue;
     let q = Infinity;
     for (let i = 0, j = poly.length - 1; i < poly.length; j = i++)
       q = Math.min(q, rtSegDist([p[0], p[1], 0], [...poly[i], 0], [...poly[j], 0]));
@@ -266,13 +296,13 @@ function clipZ(a, b, z0, z1) {
   return [asmAt(a, v, s0), asmAt(a, v, s1)];
 }
 /**
- * What the body { a, b, r, level (a level piece of a pipe) } goes into: [{ o (the obstacle), n (its name), mm (how deep), soft, k: 'prism' | 'cap' | 'wall' |
+ * What the body { a, b, r, level (a level piece of a pipe), thru (it may go through the holes in the studs), bare (the radius without the insulation) } goes into: [{ o (the obstacle), n (its name), mm (how deep), soft, k: 'prism' | 'cap' | 'wall' |
  * 'slab', nn (the direction across it) }]. env: { walls, prisms, caps, slab } of the series (RouteSeries.env); skip — the ids that are not judged.
  */
 export function routeHits(b, env, skip) {
   const out = [];
   // the outline of the building: no pipe goes out through its wall and back
-  if (env.hull) {
+  if (env.hull && !(polyHas(b.a, env.hull) && polyHas(b.b, env.hull))) {
     const m = Math.max(polyGap(b.a, b.a, env.hull), polyGap(b.b, b.b, env.hull));
     if (m > ROUTE.clash) out.push({ o: OUTSIDE, n: OUTSIDE.n, mm: m, soft: false, k: 'out' });
   }
@@ -327,7 +357,23 @@ export function routeHits(b, env, skip) {
     if (Math.max(A[0], B[0]) + b.r < 0 || Math.min(A[0], B[0]) - b.r > w.L) continue;
     if (Math.max(A[1], B[1]) + b.r <= w.y0 || Math.min(A[1], B[1]) - b.r >= w.y1) continue;
     // through the wall across it: allowed (a hole)
-    if (!steep && lp > 1 && Math.abs(B[0] - A[0]) / lp < Math.SQRT1_2 + 0.02) continue;
+    if (!steep && lp > 1 && Math.abs(B[0] - A[0]) / lp < Math.SQRT1_2 + 0.02) {
+      // a line under pressure goes between the studs that stay in their places, an ordinary one gives way to it
+      const m = b.r + (w.keep || 0),
+        lo = Math.min(A[0], B[0]) - m,
+        hi = Math.max(A[0], B[0]) + m,
+        s = b.bare ? (w.stay || []).find(q => q[0] < hi && q[1] > lo && q[2] < z1 && q[3] > z0) : null;
+      if (s)
+        out.push({
+          o: w,
+          n: 'Стойка каркаса стены',
+          mm: Math.min(hi - s[0], s[1] - lo),
+          soft: false,
+          k: 'across',
+          nn: [w.nn[0], w.nn[1], 0]
+        });
+      continue;
+    }
     const lo = Math.min(A[1], B[1]) - b.r,
       hi = Math.max(A[1], B[1]) + b.r;
     const nn = [w.nn[0], w.nn[1], 0],
@@ -339,6 +385,10 @@ export function routeHits(b, env, skip) {
           s1 = Math.max(A[0], B[0]) + b.r + 3;
         const st = (w.studs || []).filter(x => x + 50 > s0 && x - 50 < s1);
         const cav = w.cav || [w.y0, w.y1];
+        // a thin water pipe goes through the holes in the studs, wholly in the cavity
+        // (a fitting is wider than the hole: it stands between the studs)
+        if ((b.pipe ? b.thru : !st.length) && b.bare && mid - b.bare > cav[0] - 0.4 && mid + b.bare < cav[1] + 0.4)
+          continue;
         if (st.length && hi > cav[0] + 1 && lo < cav[1] - 1)
           out.push({
             o: w,
@@ -361,7 +411,9 @@ export function routeHits(b, env, skip) {
           });
       } else if (b.pipe) {
         const cav = w.cav || [w.y0, w.y1];
-        if (mid > w.y0 && mid < w.y1 && (lo < cav[0] - 0.4 || hi > cav[1] + 0.4)) {
+        // the insulation is pressed by the board where the pipe itself fits
+        const x = b.bare ? b.r - b.bare : 0;
+        if (mid > w.y0 && mid < w.y1 && (lo + x < cav[0] - 0.4 || hi - x > cav[1] + 0.4)) {
           const room = cav[1] - cav[0] - 2 * b.r;
           out.push({
             o: w,

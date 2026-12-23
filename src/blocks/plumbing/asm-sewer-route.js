@@ -14,7 +14,16 @@ import { S, documentState, visible } from '../../core/document.js';
 import { query } from '../../core/query.js';
 import { TN, XT } from '../../core/xt.js';
 import { asmPortsW } from '../assembly/index.js';
-import { gklWall, isFramedType, lvCur, typeOf, wallInfo, wallsFootprint } from '../building/index.js';
+import {
+  FRAME_GAP,
+  gklWall,
+  isFramedType,
+  lvCur,
+  stayStuds,
+  typeOf,
+  wallInfo,
+  wallsFootprint
+} from '../building/index.js';
 import { libModelsOf } from '../catalog/index.js';
 import { rsBuild, rsIs } from './asm-riser.js';
 import { sewSlopeMin } from './asm-sewer-sim.js';
@@ -105,10 +114,10 @@ export const PK_ROUTE = {
 const pkrPoly = pts => pts.map(p => (p.x != null ? [p.x, p.y] : [p[0], p[1]]));
 /**
  * What the solver goes round on the open level: { walls: [{ id, n (the name), a, u, nn (the unit vectors along and across), L, y0, y1 (the faces across), z0, z1, framed, cav
- * ([lo, hi] the cavity), studs ([x]) }], prisms: [{ id, n, poly, z0, z1, soft }], caps: [{ id, n, a, b, r }], slab (the top of the slab under the floor and its underside) }.
+ * ([lo, hi] the cavity), studs ([x]), stay ([[x0, x1, z0, z1]] — the studs that do not give way to a pipe), keep (the gap to a stud) }], prisms: [{ id, n, poly, z0, z1, soft }], caps: [{ id, n, a, b, r }], slab (the top of the slab under the floor and its underside) }.
  * skip — the ids of the elements that are not in the way (the assembly being built again).
  */
-function pkrEnv(skip = new Set()) {
+export function pkrEnv(skip = new Set()) {
   const env = { walls: [], prisms: [], caps: [], slab: null };
   const nameOf = e => {
     if (e.type === 'fix' && FIXK[e.kind]) return FIXK[e.kind].n;
@@ -142,6 +151,9 @@ function pkrEnv(skip = new Set()) {
       try {
         const G = gklWall(w);
         rec.studs = (G.studs || []).filter(s => s.kind !== 'short').map(s => s.x);
+        // those that never give way to a pipe: [x0, x1, z0, z1] (the heights of the level)
+        rec.stay = stayStuds(w).map(s => [s.x0, s.x1, rec.z0 + s.z0, rec.z0 + s.z1]);
+        rec.keep = FRAME_GAP.keep;
         const fr = (G.sec || []).filter(l => l.frame);
         if (fr.length) rec.cav = [Math.min(...fr.map(l => l.y0)), Math.max(...fr.map(l => l.y1))];
       } catch (err) {

@@ -17,6 +17,7 @@
     "checks"
   ],
   "files": [
+    "src/blocks/hvac/ac-duct-unit.js",
     "src/blocks/hvac/ac-lines.js",
     "src/blocks/hvac/air-calc.js",
     "src/blocks/hvac/air-conditioners.js",

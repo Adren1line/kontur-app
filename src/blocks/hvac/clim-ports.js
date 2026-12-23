@@ -23,7 +23,7 @@ import { cR, esc, xRows } from '../uikit/index.js';
 import { pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { acPorts } from './ac-lines.js';
-import { ACD, ACP, acCap, acDim, acOutF, acYRange, acZ } from './air-conditioners.js';
+import { ACD, acCap, acDim, acExact, acOutF, acPipes, acPortW, acYRange, acZ } from './air-conditioners.js';
 import { ahuGeo, hvDim, hvZ, powerNear, unitPower } from './air-units.js';
 
 /** Pipe system → group of the system (a pipe connects to a port of its own group). */
@@ -162,7 +162,8 @@ function acIndoorPorts(e) {
   const B = acBox(e),
     out = [],
     AP = acPorts(e),
-    pp = ACP[acCap(e)];
+    pp = acPipes(e),
+    exact = !!acExact(e);
   const f = AP.freon;
   const at = (dy, dz) => {
     const o = LP(e, 0, 0),
@@ -170,35 +171,51 @@ function acIndoorPorts(e) {
     return { p: P(f.p.x + (q.x - o.x), f.p.y + (q.y - o.y)), z: f.z + dz };
   };
   const dr = dirW(e, -1, 0, 0);
-  out.push(
-    mkPort(e, 'liq', { ...at(-22, 0), d: pp[2], n: `Ж ${pp[0]}`, dir: dr, req: true }),
-    mkPort(e, 'gas', { ...at(22, 0), d: pp[3], n: `Г ${pp[1]}`, dir: dr, req: true }),
-    mkPort(e, 'link', { ...at(48, -18), n: 'МБ кабель', dir: dr, req: true }),
-    mkPort(e, 'drain', {
-      p: AP.drain.p,
-      z: AP.drain.z,
-      s: 'k',
-      d: 16,
-      n: 'Др Ø16',
-      dir: [0, 0, -1],
-      req: e.drain !== 'pump'
-    })
-  );
-  const [yp, zp] = B.at(0.5, 0.5),
-    [, zc] = B.at(0.5, 0.25);
-  out.push(
-    mkPort(e, 'pwr', { x: B.w / 2 + 10, y: yp, z: zp, n: '230 В (клеммник)', dir: dirW(e, 1, 0, 0), req: true })
-  );
-  out.push(
-    mkPort(e, 'ctl', {
-      x: B.w / 2 + 10,
-      y: yp + 90,
-      z: zc,
-      n: 'Кабель управления',
-      dir: dirW(e, 1, 0, 0),
-      req: !!climCtl(e).wired
-    })
-  );
+  if (exact) {
+    // by the drawing: the tips of the unions, the outlet of the condensate, the cable entries of the electrical box
+    const on = (k, id, o) => {
+      const q = acPortW(e, id);
+      out.push(mkPort(e, k, { p: q.p, z: q.z, dir: q.dir, ...o }));
+    };
+    const dd = acPortW(e, 'cond').d;
+    on('liq', 'liq', { d: pp[2], n: `Ж ${pp[0]}`, req: true });
+    on('gas', 'gas', { d: pp[3], n: `Г ${pp[1]}`, req: true });
+    on('link', 'pwr', { n: 'МБ кабель', req: true });
+    on('drain', 'cond', { s: 'k', d: dd, n: `Др Ø${dd}`, req: e.drain !== 'pump' });
+    on('pwr', 'pwr', { n: '230 В (клеммник)', req: true });
+    on('ctl', 'ctl', { n: 'Кабель управления', req: !!climCtl(e).wired });
+  } else
+    out.push(
+      mkPort(e, 'liq', { ...at(-22, 0), d: pp[2], n: `Ж ${pp[0]}`, dir: dr, req: true }),
+      mkPort(e, 'gas', { ...at(22, 0), d: pp[3], n: `Г ${pp[1]}`, dir: dr, req: true }),
+      mkPort(e, 'link', { ...at(48, -18), n: 'МБ кабель', dir: dr, req: true }),
+      mkPort(e, 'drain', {
+        p: AP.drain.p,
+        z: AP.drain.z,
+        s: 'k',
+        d: 16,
+        n: 'Др Ø16',
+        dir: [0, 0, -1],
+        req: e.drain !== 'pump'
+      })
+    );
+  if (!exact) {
+    const [yp, zp] = B.at(0.5, 0.5),
+      [, zc] = B.at(0.5, 0.25);
+    out.push(
+      mkPort(e, 'pwr', { x: B.w / 2 + 10, y: yp, z: zp, n: '230 В (клеммник)', dir: dirW(e, 1, 0, 0), req: true })
+    );
+    out.push(
+      mkPort(e, 'ctl', {
+        x: B.w / 2 + 10,
+        y: yp + 90,
+        z: zc,
+        n: 'Кабель управления',
+        dir: dirW(e, 1, 0, 0),
+        req: !!climCtl(e).wired
+      })
+    );
+  }
   const O = acOutF(e);
   if (O) {
     const [ow, od, oh] = ACD.out[acCap(e)];

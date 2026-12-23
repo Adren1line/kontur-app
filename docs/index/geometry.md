@@ -56,7 +56,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `fmtNum` | 65 | э | A number for people: fixed digits after a decimal comma («2,5»); a value that rounds to zero loses its minus (building 16, electrical 11, finishes 7, shell 5, hvac 4, furniture 3, plumbing 3, views 3, drafting 1, heating 1, io 1, network 1, view2d 1) |
 | `clamp` | 70 | э | (building 10, electrical 8, drafting 5, plumbing 4, shell 3, commands 2, finishes 2, hvac 2, io 2, view2d 2, furniture 1, routing 1, view3d 1) |
 | `segPt` | 71 | э | (building 12, plumbing 11, electrical 8, hvac 5, finishes 4, drafting 3, furniture 3, network 3, commands 2, assembly 1, io 1, model 1, shell 1, view2d 1, views 1) |
-| `segSeg` | 78 | э | (building 2, hvac 2, plumbing 2, electrical 1, model 1, view2d 1) |
+| `segSeg` | 78 | э | (hvac 3, building 2, plumbing 2, electrical 1, model 1, view2d 1) |
 | `lineLine` | 88 | э | (drafting 1, view2d 1) |
 | `segCirc` | 94 | э | (model 1, view2d 1) |
 | `circCirc` | 108 | э | (model 1) |

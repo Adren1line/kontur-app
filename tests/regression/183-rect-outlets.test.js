@@ -172,7 +172,7 @@ setTimeout(() => {
       'outlet by the catalogue: ' + asup().w + '×' + asup().hh
     );
     setProp(ac, 'model', 'midea-mti24');
-    ok(asup().w === 900 && asup().hh === 160, 'another model — its own flange: ' + asup().w + '×' + asup().hh);
+    ok(asup().w === 926 && asup().hh === 175, 'another model — the flange of its drawing: ' + asup().w + '×' + asup().hh);
     setProp(ac, 'sw', 1000);
     setProp(ac, 'sh', 200);
     ok(asup().w === 1000 && asup().hh === 200, 'the flange 1000×200 set in the properties');

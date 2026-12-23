@@ -8,7 +8,7 @@
  * The stubs of all pipes stand at the ports of `clim-ports`, so what is seen is what the pipes connect to.
  */
 import { sysOf } from '../routing/index.js';
-import { ACD, acCap, acDim, acOutF, acYRange } from './air-conditioners.js';
+import { ACD, acCap, acDim, acExact, acOutF, acRec, acYRange } from './air-conditioners.js';
 import { hvDim } from './air-units.js';
 import { climCtl, climPorts, fcCircuits } from './clim-ports.js';
 
@@ -120,6 +120,11 @@ export function acDetail(e, mb, box, L_, z) {
   const [y0, y1] = acYRange(e);
   const zb = e.kind === 'split' ? z + 40 : z;
   const yc = (y0 + y1) / 2;
+  // a ducted unit by the drawing of its maker has the box, the panels and the unions in the model; one of an old project keeps the stubs where its pipes come
+  if (acRec(e)) {
+    if (!acExact(e)) stubs(e, mb, false);
+    return;
+  }
   mb.tag('Щиток управления (клеммник)');
   box(w / 2, yc - 55, zb + h * 0.3, w / 2 + 16, yc + 55, zb + h * 0.7, '#e1e4e8');
   mb.lod('n');

@@ -15,18 +15,20 @@
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `asm` | mep 4, plumbing 1 |
+| `asm` | mep 4, plumbing 2 |
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/assembly/index.js` (74 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (32 из 106) используются только внутри блока.
+Точка входа блока — `src/blocks/assembly/index.js` (91 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (20 из 111) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
 | `asmAddPipe` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
+| `asmAt` | `src/blocks/assembly/asm-core.js` | — |
 | `asmClashBoxes` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmConnect` | `src/blocks/assembly/asm-core.js` | mep (2), plumbing (1), shell (1) |
 | `asmCopy` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1) |
+| `asmCross` | `src/blocks/assembly/asm-core.js` | — |
 | `asmDelete` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1), shell (1) |
 | `asmDisconnect` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1) |
 | `asmDot` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
@@ -47,8 +49,10 @@
 | `asmR3` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmR6` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmRotate` | `src/blocks/assembly/asm-core.js` | mep (2), plumbing (1), shell (1) |
+| `asmSegGap` | `src/blocks/assembly/asm-core.js` | — |
 | `asmSub` | `src/blocks/assembly/asm-core.js` | plumbing (1) |
 | `asmTail` | `src/blocks/assembly/asm-core.js` | mep (1) |
+| `asmUnit` | `src/blocks/assembly/asm-core.js` | — |
 | `asmXf` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1) |
 | `asmEditor` | `src/blocks/assembly/asm-ed.js` | mep (1), plumbing (1) |
 | `asmEdNums` | `src/blocks/assembly/asm-ed.js` | plumbing (1) |
@@ -68,14 +72,27 @@
 | `asmJoint` | `src/blocks/assembly/asm-ports.js` | plumbing (3) |
 | `asmJointOf` | `src/blocks/assembly/asm-ports.js` | mep (3), plumbing (3), shell (1) |
 | `asmJoints` | `src/blocks/assembly/asm-ports.js` | shell (1) |
-| `asmSys` | `src/blocks/assembly/asm-ports.js` | mep (6), plumbing (1), shell (1) |
+| `asmSys` | `src/blocks/assembly/asm-ports.js` | mep (7), plumbing (2), shell (1) |
 | `asmSystem` | `src/blocks/assembly/asm-ports.js` | plumbing (3) |
 | `asmSystems` | `src/blocks/assembly/asm-ports.js` | mep (1), shell (1) |
 | `routeSolve` | `src/blocks/assembly/asm-route.js` | mep (1) |
 | `routeSteps` | `src/blocks/assembly/asm-route.js` | mep (1) |
+| `rtAngle` | `src/blocks/assembly/asm-route-fit.js` | — |
+| `rtAz` | `src/blocks/assembly/asm-route-fit.js` | — |
+| `rtLen` | `src/blocks/assembly/asm-route-fit.js` | — |
+| `rtSimplify` | `src/blocks/assembly/asm-route-fit.js` | — |
+| `rgHeap` | `src/blocks/assembly/asm-route-guide.js` | — |
+| `ROUTE` | `src/blocks/assembly/asm-route-parts.js` | — |
+| `routeCut` | `src/blocks/assembly/asm-route-parts.js` | — |
 | `routeHits` | `src/blocks/assembly/asm-route-parts.js` | — |
 | `routePart` | `src/blocks/assembly/asm-route-parts.js` | mep (1) |
 | `routeSeries` | `src/blocks/assembly/asm-route-parts.js` | mep (1) |
+| `rwBodyHits` | `src/blocks/assembly/asm-route-way.js` | — |
+| `rwDist` | `src/blocks/assembly/asm-route-way.js` | — |
+| `rwEdgeAt` | `src/blocks/assembly/asm-route-way.js` | — |
+| `rwNear` | `src/blocks/assembly/asm-route-way.js` | — |
+| `rwNearOn` | `src/blocks/assembly/asm-route-way.js` | — |
+| `rwMm` | `src/blocks/assembly/asm-route-why.js` | — |
 | `asmAdd` | `src/blocks/assembly/asm-type.js` | mep (2), shell (1) |
 | `asmBodies` | `src/blocks/assembly/asm-type.js` | mep (2), shell (1) |
 | `asmChecks` | `src/blocks/assembly/asm-type.js` | mep (1), shell (1) |
@@ -135,15 +152,15 @@
 | `src/blocks/assembly/asm-ports.js` | 107 | The port of an assembly part, the registry of the joint rules and the registry of the systems |
 | `src/blocks/assembly/asm-route-fit.js` | 771 | One chain of a route without branches: from the port of the sink (a socket that takes the line) against the flow to the port of a source, both of them immovable |
 | `src/blocks/assembly/asm-route-guide.js` | 420 | The way round for a sketched route («Собрать», asm-route.js): where no template of the drawn line passes between what stands on the level, rgGuide looks for a… |
-| `src/blocks/assembly/asm-route-parts.js` | 391 | What the solver of the sketched routes (asm-route.js) stands on: the graph of a sketch and its trees of the flow (routeTree), the geometry of the parts of a se… |
-| `src/blocks/assembly/asm-route-way.js` | 944 | One chain of a sketched route («Собрать», asm-route.js): the search of its way among what stands on the level |
+| `src/blocks/assembly/asm-route-parts.js` | 443 | What the solver of the sketched routes (asm-route.js) stands on: the graph of a sketch and its trees of the flow (routeTree), the geometry of the parts of a se… |
+| `src/blocks/assembly/asm-route-way.js` | 955 | One chain of a sketched route («Собрать», asm-route.js): the search of its way among what stands on the level |
 | `src/blocks/assembly/asm-route-why.js` | 153 | The words of the solver of the sketched routes (asm-route.js): the reason a chain is not assembled — the nearest try to a success with its number and what to d… |
-| `src/blocks/assembly/asm-route.js` | 795 | The solver of a sketched route («Собрать» of the MEP mode): the lines drawn by hand between the ports of the fixtures and of the riser → the parts of a series… |
-| `src/blocks/assembly/asm-type.js` | 824 | The element type «asm» — an assembly: parts and the links between their ports inside one element of the level (the format of a collector node of version 2): {… |
+| `src/blocks/assembly/asm-route.js` | 823 | The solver of a sketched route («Собрать» of the MEP mode): the lines drawn by hand between the ports of the fixtures and of the riser → the parts of a series… |
+| `src/blocks/assembly/asm-type.js` | 825 | The element type «asm» — an assembly: parts and the links between their ports inside one element of the level (the format of a collector node of version 2): {… |
 | `src/blocks/assembly/asm-variants.js` | 117 | The variants «auto / manual» of a system (decision of the owner, 2026-12-18): the project keeps both the auto route of a system (the elements a generator lays:… |
-| `src/blocks/assembly/index.js` | 61 | Публичный API блока assembly; генерируется tools/imports.js — не править вручную |
+| `src/blocks/assembly/index.js` | 69 | Публичный API блока assembly; генерируется tools/imports.js — не править вручную |
 
-Итого: 14 модулей, 6381 строк.
+Итого: 14 модулей, 6481 строк.
 <!-- auto:end -->
 
 ## Назначение
@@ -170,6 +187,7 @@
 - детали из библиотеки моделей (порты записи, 3D, оси для плана и тел) → src/blocks/assembly/asm-lib.js
 - элемент «Сборка»: план, 3D, свойства, спецификация, тела и пересечения (R14), проверки, стыковка → src/blocks/assembly/asm-type.js
 - трасса по эскизу («Собрать»): ветви и порядок попыток → src/blocks/assembly/asm-route.js (`routeSolve`, `routeSteps`); путь одной ветви и препятствия → asm-route-way.js (`rwSearch`, `rwTees`); обход по сетке → asm-route-guide.js (`rgGuide`); причины и замечания → asm-route-why.js (`rwReason`, `rwSoft`); углы и длины → asm-route-fit.js; числа, дерево, пересечения → asm-route-parts.js (`ROUTE`, `routeTree`, `routeHits`); серия описывает себя полем `route` записи `asmSystem` (образец: src/blocks/plumbing/asm-sewer-route.js `PK_ROUTE`)
+- напорная линия по эскизу (вода): путь, диаметры, врезки, детали → src/blocks/assembly/asm-route-press.js (`pwSearch`, `pwSizes`, `pwTees`, `pwBuild`); серия — `route` с `gravity: false` (образец: src/blocks/plumbing/asm-water-route.js)
 - варианты «авто / вручную» → src/blocks/assembly/asm-variants.js
 - операции коллекторного узла под прежними именами (`mp*`) → src/blocks/plumbing/manifold-ops.js, kit узла `MP_KIT` → src/blocks/plumbing/manifold-parts.js
 

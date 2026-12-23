@@ -16,7 +16,7 @@ import { dist, inPoly, mid, plural, segPt } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { floorAt, isRC, lvCur, slabUnder, wallInfo, wallSnd } from '../building/index.js';
 import { checkRule } from '../checks/index.js';
-import { DEVK } from '../routing/index.js';
+import { DEVK, entPorts } from '../routing/index.js';
 import { wmBehind, wmShort } from './appliances.js';
 import { SEW_SLOPE_TOL } from './asm-sewer-mep.js';
 import { SEW_SLOPE_SRC, sewSlopeMin } from './asm-sewer-sim.js';
@@ -301,7 +301,7 @@ checkRule('fix-ports', {
   each(e, { add: add_ }) {
     const K = FIXK[e.kind];
     if (e.kind === 'manifold' || !K) return;
-    for (const q of portsOf(e)) {
+    for (const q of entPorts(e)) {
       if (K.src) break;
       if (q.opt) continue; // an optional output (the third output of a SmartBox) may stay free
       const has = S.ents.some(
@@ -310,7 +310,9 @@ checkRule('fix-ports', {
           (PSYS[p.sys] || {}).g === (PSYS[q.s] || {}).g &&
           pipeEnds(p).some(en => dist(en.p, q.p) < 30)
       );
-      if (!has && !woutFeeds(e, q)) {
+      // (or an assembly of the MEP mode docked with this outlet)
+      const docked = query('asm').some(x => (x.ext || []).some(d => d.to && d.to.ent === e.id && d.to.port === q.id));
+      if (!has && !docked && !woutFeeds(e, q)) {
         add_(e, 'info', `Не подключено: ${(PSYS[q.s] || {}).n} ${q.n}`, q.p);
         break;
       }

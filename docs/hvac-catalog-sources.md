@@ -1,6 +1,6 @@
 # HVAC catalogue research (web, 2026-11-12)
 Dims W x D x H mm. Pipes liquid/gas in mm (6.35=1/4", 9.52=3/8", 12.7=1/2", 15.9=5/8", 19.05=3/4"). Drain: Midea pump lift 750 mm.
-Supply/return opening sizes were NOT found in any accessible source (flagged "n/a").
+Supply/return opening sizes were NOT found in any accessible source (flagged "n/a") — found on 2026-12-24 for Midea, AUX and Haier low-static, see section 6.
 
 ## 1. Midea ducted (src: https://daichi.ru/upload/iblock/f8c/oue1ve7coiwcm84vpu1b18228lw7w920/Leaflet_Midea_2025_MTI(U).pdf)
 MTIU-12HW1FNXP  c3.52 h3.81 air600 esp0-60  700x506x200 w17.8 pipes 6.35/9.52
@@ -54,3 +54,10 @@ Pattern (approx): do = di+~100 (125->224, 200->300); l = Lnom+65..85. Range LDC 
 ## 5. Slot diffuser A-Line (https://syscool.ru/upload/iblock/f0f/316ot18qr1ebgzekeughmwf1adiyky3h/A_Line_-shchelevoy-diffuzor.pdf)
 Slots 1..5: height B 48/86/124/162/200; plenum (KSD) spigot D 160/200/200/250/250, h1 90/128/166/204/242; L=A-2; diffuser length 200-3000; spigots: 1 up to 1200, 2 up to 2200, 3 up to 2950. Round dia list 100,125,160,200,250,315. Slot width not stated (approx 16-20mm typical).
 KSD-U round h1 171/209/247/285/323. Oval 1 slot 110x188 etc.
+
+## 6. Dimensional drawings of ducted indoor units (2026-12-24, ac1)
+Models `hvac/acduct` are built to them by `tools/sc-acduct.py` (all letters of the tables are there; meta.cond — what the sheet does not give).
+- Midea MTIU / MTI …FNXD0: midea.com/it, `…MTIU_12FNXD0_Schemi_Dimensionali.pdf` p. 1 (outdoor units p. 2), `…MTIU_12FNXD0_Scheda_Prodotto.pdf`, `…MTIU_18FNXD0_Manuale_Installazione.pdf` p. 11–14. The series of the drawing is FNXD0, the entries of the program are HW1FNXP: the casings coincide, the identity of the series is not confirmed.
+- AUX ALLD / ALMD On-Off [v2]: catalogue sheet p. 69 (climstore.ru). The figure is not to scale of any size.
+- Haier AD25–71S2PS1FA: haier.co.nz, manual 0150557264 p. 17 (drawing), 19 (pipes), 10 (static pressure). No airflow and capacity in it: the entries take the capacity from the name and the airflow typical for the power (marked `est`).
+Tables — «База знаний Контур/10 Производители/Midea, AUX, Haier».

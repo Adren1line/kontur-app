@@ -63,7 +63,7 @@
 | `rotP` | `src/core/geom.js` | drafting (4), building (1), commands (1), model (1) |
 | `segCirc` | `src/core/geom.js` | model (1), view2d (1) |
 | `segPt` | `src/core/geom.js` | building (12), plumbing (11), electrical (8), hvac (5), finishes (4), drafting (3), furniture (3), network (3), commands (2), assembly (1), io (1), model (1), shell (1), view2d (1), views (1) |
-| `segSeg` | `src/core/geom.js` | building (2), hvac (2), plumbing (2), electrical (1), model (1), view2d (1) |
+| `segSeg` | `src/core/geom.js` | hvac (3), building (2), plumbing (2), electrical (1), model (1), view2d (1) |
 | `sub` | `src/core/geom.js` | building (23), drafting (12), plumbing (12), electrical (8), furniture (8), finishes (7), hvac (4), shell (4), views (4), io (3), samples (3), view2d (3), commands (2), agent (1), heating (1), model (1), network (1), routing (1), view3d (1) |
 | `sweepOf` | `src/core/geom.js` | drafting (6), io (1) |
 | `triPolyXY` | `src/core/geom.js` | building (3), finishes (1) |

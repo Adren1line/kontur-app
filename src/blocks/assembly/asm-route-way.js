@@ -168,7 +168,7 @@ function rwPlane(C, d, a, b, vert) {
 }
 
 /** The obstacles near the line Q only: the search asks them thousands of times. */
-function rwNear(C, Q) {
+export function rwNear(C, Q) {
   const { env } = C;
   const M = 1300,
     lo = [0, 1].map(k => Math.min(...Q.map(p => p[k])) - M),
@@ -226,6 +226,47 @@ function rwBodies(C, c, d) {
     }
   });
   return out;
+}
+
+/**
+ * What the bodies of the candidate c go into: { hard, soft } — the lists of routeHits (the deepest first) with the body b, by the obstacles `near` (but the ids skip), by the lines
+ * laid before (laid) and by the chain itself. sock — how much wider than its pipe a line may be at any place (the socket of a cut or of a tee), mm.
+ */
+export function rwBodyHits(c, near, skip, laid, sock) {
+  const hard = [],
+    soft = [];
+  const wide = q => (q.pipe ? q.r + sock : q.r);
+  for (const b of c.bodies) {
+    const sk = b.i <= 1 && c.start.ent != null ? new Set([...skip, c.start.ent]) : skip;
+    const hs = routeHits(b, near, sk);
+    for (const x of hs) {
+      // the fittings at the ports of a fixture stand in the wall it hangs on
+      if ((x.k === 'board' || x.k === 'face') && !b.pipe) continue;
+      (x.soft ? soft : hard).push({ ...x, b });
+    }
+    // the lines laid before
+    for (const q of laid) {
+      // the first part of a branch stands at the tee: the pieces of the line beside the tee are its neighbours
+      if (b.i <= 0 && q.ch === c.start.ch && (q.dir === c.start.i || (!q.pipe && q.dir === c.start.i - 1))) continue;
+      // a line under pressure that goes on from a part set by hand: the piece before that part
+      if (c.pts && b.i <= 1 && c.start.own && Math.min(...[q.a, q.b].map(p => rtLen(asmSub(p, c.start.p)))) < 60)
+        continue;
+      const deep = wide(b) + wide(q) - asmSegGap(b.a, b.b, q.a, q.b);
+      if (deep > ROUTE.clash)
+        hard.push({ k: 'cap', n: 'Соседняя линия эскиза', mm: deep, o: { a: q.a, b: q.b, r: q.r }, b });
+    }
+  }
+  // the chain with itself
+  for (let i = 0; i < c.bodies.length; i++)
+    for (let j = i + 1; j < c.bodies.length; j++) {
+      const A = c.bodies[i],
+        B = c.bodies[j];
+      if (Math.abs(A.i - B.i) <= 2) continue;
+      const deep = wide(A) + wide(B) - asmSegGap(A.a, A.b, B.a, B.b);
+      if (deep > ROUTE.clash) hard.push({ k: 'self', n: 'Своя линия', mm: deep, o: {}, b: B });
+    }
+  hard.sort((a, b) => b.mm - a.mm);
+  return { hard, soft };
 }
 
 /** The DN of the branch of a tee on the line d for a chain of DN b: the same one, or the next one the series has a tee for. */
@@ -769,37 +810,7 @@ export function* rwSearch(C, ch, rd, starts, leaf, st, zmax, memo, par, sides) {
     if (!sides && list.length >= 6 && c.cost > list[5].cost) return null;
     // the bodies: the pipes and the arms of the fittings
     c.bodies = rwBodies(C, c, ch.d);
-    c.hard = [];
-    // against the lines of the sketch itself: a pipe may get a socket at any place (a cut, a tee)
-    const wide = q => (q.pipe ? q.r + 7 : q.r);
-    c.soft = [];
-    for (const b of c.bodies) {
-      const sk = b.i <= 1 && c.start.ent != null ? new Set([...skip, c.start.ent]) : skip;
-      const hs = routeHits(b, near, sk);
-      for (const x of hs) {
-        // the fittings at the ports of a fixture stand in the wall it hangs on
-        if ((x.k === 'board' || x.k === 'face') && !b.pipe) continue;
-        (x.soft ? c.soft : c.hard).push({ ...x, b });
-      }
-      // the lines laid before
-      for (const q of st.bodies) {
-        // the first part of a branch stands at the tee: the pieces of the line beside the tee are its neighbours
-        if (b.i <= 0 && q.ch === c.start.ch && (q.dir === c.start.i || (!q.pipe && q.dir === c.start.i - 1))) continue;
-        const deep = wide(b) + wide(q) - asmSegGap(b.a, b.b, q.a, q.b);
-        if (deep > ROUTE.clash)
-          c.hard.push({ k: 'cap', n: 'Соседняя линия эскиза', mm: deep, o: { a: q.a, b: q.b, r: q.r }, b });
-      }
-    }
-    // the chain with itself
-    for (let i = 0; i < c.bodies.length; i++)
-      for (let j = i + 1; j < c.bodies.length; j++) {
-        const A = c.bodies[i],
-          B = c.bodies[j];
-        if (Math.abs(A.i - B.i) <= 2) continue;
-        const deep = wide(A) + wide(B) - asmSegGap(A.a, A.b, B.a, B.b);
-        if (deep > ROUTE.clash) c.hard.push({ k: 'self', n: 'Своя линия', mm: deep, o: {}, b: B });
-      }
-    c.hard.sort((a, b) => b.mm - a.mm);
+    Object.assign(c, rwBodyHits(c, near, skip, st.bodies, 7));
     // what has to be cut or boxed in counts once for every thing: a way round it is taken first
     const cut = new Set();
     for (const s of c.soft) {

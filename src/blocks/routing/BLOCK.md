@@ -30,7 +30,7 @@ floor-outlets.js: напольные выходы — электрические
 | `allInstPorts` | `src/blocks/routing/asset-ports.js` | plumbing (1) |
 | `drawInstPorts` | `src/blocks/routing/asset-ports.js` | view2d (1) |
 | `entPortAt` | `src/blocks/routing/asset-ports.js` | assembly (1), mep (1), plumbing (1) |
-| `entPorts` | `src/blocks/routing/asset-ports.js` | assembly (1), mep (1), shell (1) |
+| `entPorts` | `src/blocks/routing/asset-ports.js` | assembly (1), mep (1), plumbing (1), shell (1) |
 | `entPortsMany` | `src/blocks/routing/asset-ports.js` | mep (1) |
 | `portHooks` | `src/blocks/routing/asset-ports.js` | assembly (1), heating (1), hvac (1), plumbing (1) |
 | `ACL_STD` | `src/blocks/routing/engineering-data.js` | hvac (1) |

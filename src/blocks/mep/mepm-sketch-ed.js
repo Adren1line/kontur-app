@@ -13,10 +13,13 @@ import { S, documentState } from '../../core/document.js';
 import { P } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { query } from '../../core/query.js';
-import { asmPart } from '../assembly/index.js';
+import { asmPart, asmSys } from '../assembly/index.js';
 import { byId, lvCur, roomAt } from '../building/index.js';
+import { log } from '../uikit/index.js';
 import { V3, hit3, req3 } from '../view3d/index.js';
 import { MEPM, mepmAsm, mepmSys } from './mepm-core.js';
+import { turnsOf } from './mepm-sketch-build.js';
+import { pairEdges, pairHome, pairPort, pairToHome } from './mepm-sketch-pair.js';
 import {
   skAddLine,
   skAt,
@@ -31,12 +34,13 @@ import {
   skOf,
   skP,
   skPorts,
+  skSection,
   skSplit
 } from './mepm-sketch.js';
 import { MEPV, mepmDraw, mepmProjW, mepmRayW, mepmRect } from './mepm-view.js';
 
-/** The state of the tool (not a part of the document): sel — the selected vertex { n } or segment { e }, drag — the vertex being dragged, focus — the reason that is shown. */
-export const MSK = { sel: null, drag: null, focus: null, ports: new Map(), ver: -1, hov: null };
+/** The state of the tool (not a part of the document): sel — the selected vertex { n } or segment { e }, drag — the vertex being dragged, focus — the reason that is shown, pair — the lines drawn are pairs of the cold and the hot water. */
+export const MSK = { sel: null, drag: null, focus: null, ports: new Map(), ver: -1, hov: null, pair: false };
 /** The unit vector of v. */
 const skUnit = v => {
   const l = Math.hypot(v[0], v[1], v[2]) || 1;
@@ -187,6 +191,8 @@ function skSnap0(ev, from, lock, not, free) {
     }
     if (best) return best;
   }
+  best = free ? null : skForeign(ev);
+  if (best) return best;
   if (from) {
     if (lock) {
       const d = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }[lock],
@@ -216,6 +222,32 @@ function skSnap0(ev, from, lock, not, free) {
   if (Math.abs(dn) < 1e-4) return null;
   const t = ((o[0] - R.o[0]) * n[0] + (o[1] - R.o[1]) * n[1] + (o[2] - R.o[2]) * n[2]) / dn;
   return t > 0 && t < 2e5 ? { p: skGo(R.o, R.d, t), kind: 'plane', n: '' } : null;
+}
+/**
+ * A line of the other water under the cursor: { kind: 'edge', edge, tw: true … } — a pair of the cold water while the hot one is drawn (the branch joins its hot thread), or { kind: 'no', n (why) } — a line of
+ * another medium: nothing is joined to it; null — none.
+ */
+function skForeign(ev) {
+  const Y = mepmSys();
+  if (!Y || !Y.route || Y.route.gravity) return null;
+  const home = pairHome(Y);
+  let best = null,
+    bd = 8;
+  for (const id of ['hvs', 'gvs', 'gvc'].filter(m => m !== Y.med).map(m => Y.serKey + (m === 'hvs' ? '' : '-' + m))) {
+    const o = skOf(id),
+      Z = asmSys(id);
+    if (!skHas(o) || o.off === 1 || !Z) continue;
+    for (const e of o.edges) {
+      const q = onSeg(ev, skNode(o, e.a).p, skNode(o, e.b).p);
+      if (q.d >= bd) continue;
+      bd = q.d;
+      best =
+        e.pair && home && home.id === id
+          ? { p: q.p, kind: 'edge', edge: e.id, tw: true, n: `ответвление от пары: нитка ${Y.medN}` }
+          : { p: q.p, kind: 'no', n: `Это линия ${Z.medN}: ответвление ${Y.medN} к ней не присоединяется` };
+    }
+  }
+  return best;
 }
 /**
  * The test of a hit of the ray d for hit3: a surface seen from a room of the open level (its floor, its ceiling, the inner face of its wall). The roof, the
@@ -261,11 +293,42 @@ function skFinish(T) {
   T.lock = null;
   T.cur = null;
   if (pts.length > 1) {
-    skDo(sk => skAddLine(sk, pts));
+    if (MSK.pair && pairHome(mepmSys())) skPairLine(pts);
+    else
+      skDo(sk => {
+        // an end on a pair: a vertex on the cold line, the end remembers it
+        const home = pairHome(mepmSys());
+        const line = pts.map(q => (q.tw ? { p: q.p, at: { tw: skSplit(skOf(home.id), q.edge, q.p) } } : q));
+        skAddLine(sk, line);
+      });
     const sk = skCur();
     MSKV.hint(SKH.done(sk));
   }
   mepmDraw();
+}
+/** Puts the line pts in the sketch of the cold water as a pair (mepm-sketch-pair.js), by one undo step. */
+function skPairLine(pts) {
+  const Y = mepmSys(),
+    home = pairHome(Y),
+    line = pairToHome(pts, Y);
+  if (!line) return MSKV.hint('Пара: у прибора нет второго вывода — снимите «Пара» и ведите линию отдельно.');
+  skDo(() => {
+    const k = skOf(home.id, true);
+    for (const id of skAddLine(k, line)) skEdge(k, id).pair = 1;
+    if (k.off === 2) delete k.off;
+  });
+}
+/** May the end s of a line be joined as it is drawn now: '' or why not (a pair goes on from a pair, a single line — from a line of its medium). */
+function skJoinWhy(s) {
+  if (s.kind === 'no') return s.n + '.';
+  if (!MSK.pair || !pairHome(mepmSys()) || (s.kind !== 'edge' && s.kind !== 'node')) return '';
+  const home = pairHome(mepmSys()),
+    k = skOf(home.id),
+    mine = home.id === MEPM.sysId;
+  const es = s.kind === 'edge' ? [k && skEdge(k, s.edge)] : k && mine ? skAt(k, s.node) : [];
+  return es.some(e => e && e.pair && (mine || s.tw))
+    ? ''
+    : 'Пара присоединяется только к паре: снимите «Пара» или ведите линию от пары.';
 }
 const SKH = {
   first:
@@ -283,7 +346,20 @@ export const MEP_SKETCH = {
     if (!s) return;
     const last = T.pts[T.pts.length - 1];
     if (last && skLenOf(skSub(s.p, last.p)) < 8) return;
-    T.pts.push({ p: s.p, at: s.at, node: s.node, edge: s.edge, dir: s.x ? s.x.dir : null });
+    const why = skJoinWhy(s);
+    if (why) {
+      log(why, true);
+      return MSKV.hint(why);
+    }
+    T.pts.push({
+      p: s.p,
+      at: s.at,
+      node: s.node,
+      edge: s.edge,
+      ...(s.tw ? { tw: true } : {}),
+      dir: s.x ? s.x.dir : null
+    });
+    if (T.pts.length === 1) MSKV.side();
     T.lock = null;
     if (T.pts.length > 1 && ['port', 'axis', 'node', 'edge'].includes(s.kind)) return skFinish(T);
     MSKV.hint(SKH.next);
@@ -367,6 +443,8 @@ function skShort(p) {
       return 'два выпуска у одной линии';
     case 'nosink':
       return 'линия не доведена до стояка';
+    case 'pair':
+      return 'у прибора нет второго вывода';
     case 'lone':
       return 'нет ни одного прибора';
     default:
@@ -446,6 +524,40 @@ export function skCmd(name, arg) {
       });
       return MSKV.build(depth);
     }
+    case 'skpair': {
+      // of the line being drawn, or of the selected segment
+      const e = sk && s && s.e ? skEdge(sk, s.e) : null;
+      if (!e) {
+        MSK.pair = !MSK.pair;
+        MSKV.side();
+        return mepmDraw();
+      }
+      return skDo(k => {
+        const on = !e.pair;
+        for (const id of skSection(k, e.id)) {
+          if (on) skEdge(k, id).pair = 1;
+          else delete skEdge(k, id).pair;
+        }
+      });
+    }
+    case 'skdn':
+      // the diameter of the piece of the line between two branches; 0 — by the flow
+      if (!sk || !s || !s.e) return null;
+      return skDo(k => {
+        for (const id of skSection(k, s.e)) {
+          if (+arg) skEdge(k, id).d = +arg;
+          else delete skEdge(k, id).d;
+        }
+      });
+    case 'skturns':
+      return skDo(k => {
+        const home = pairHome(mepmSys()),
+          o = (home && skOf(home.id)) || k;
+        for (const q of [k, o]) {
+          if (arg === 'auto') q.turns = 'auto';
+          else delete q.turns;
+        }
+      });
     case 'skclear':
       MSK.sel = null;
       MSK.focus = null;
@@ -608,6 +720,21 @@ function skDraw(g, U) {
       });
     }
   }
+  // a pair is seen in both systems: a thin line of the other medium beside the drawn one
+  const home = Y && pairHome(Y),
+    kp = home ? skOf(home.id) : null;
+  if (kp && kp.off !== 1) {
+    const mine = home.id === MEPM.sysId,
+      Z = asmSys(mine ? Y.route.mate : home.id),
+      hid = skHidden(kp);
+    for (const e of pairEdges(kp)) {
+      if (hid(e.id)) continue;
+      const a = skP(skNode(kp, e.a), mine ? ports : null),
+        b = skP(skNode(kp, e.b), mine ? ports : null);
+      if (!mine) U.seg(a, b, 2, col);
+      U.seg(a, b, 2, Z.col.port, [10, 10]);
+    }
+  }
   if (!T) return;
   const ps = T.pts;
   for (let i = 0; i + 1 < ps.length; i++) {
@@ -623,6 +750,10 @@ function skDraw(g, U) {
     if (c.kind === 'line') U.seg(skGo(last.p, c.d, -3000), skGo(last.p, c.d, 3000), 1, 'rgba(37,99,235,.55)', [3, 5]);
     U.seg(last.p, c.p, 2, col, [7, 4]);
   }
+  if (c.kind === 'no') {
+    dot(c.p, 6, '#fff', '#e23c3c');
+    return U.label(c.p, c.n, '#b42323');
+  }
   const snapped = ['port', 'axis', 'node', 'edge'].includes(c.kind);
   dot(c.p, snapped ? 7 : 4, snapped ? 'rgba(37,99,235,.25)' : '#fff', snapped ? '#1d4ed8' : col);
   const t = [c.n, last ? `${Math.round(skLenOf(skSub(c.p, last.p)))} мм` : '', `отм. ${skMm(c.p[2])}`]
@@ -632,6 +763,8 @@ function skDraw(g, U) {
 }
 MEPV.layers.push(skDraw);
 
+/** Has the element of the port `at` an outlet of the other medium of the pair. */
+const skHasMate = (Y, at) => !!pairPort(at, portsNow(), skPorts(asmSys(Y.route.mate)));
 /** The data of the card of the sketch for the panel (mepm-ui.js): null — nothing is drawn and the tool is off. */
 export function skInfo() {
   const sk = skCur(),
@@ -646,6 +779,12 @@ export function skInfo() {
     ends: sk ? sk.nodes.filter(n => n.at).length : 0,
     off: !!(sk && sk.off),
     can: !!(Y && Y.route),
+    pair: Y && Y.route && Y.route.mate ? !!(s && MSK.sel.e ? s.pair : MSK.pair) : null,
+    pairAt: !!(T && T.pts.length && T.pts[0].at && T.pts[0].at.port && skHasMate(Y, T.pts[0].at)),
+    draw: !!T,
+    turns: Y && Y.route && Y.route.turns ? turnsOf(MEPM.sysId) : null,
+    dns: Y && Y.route && !Y.route.gravity && s && MSK.sel.e ? Y.route.dns() : null,
+    dn: s && MSK.sel.e ? s.d || 0 : 0,
     built: sk ? sk.built || null : null,
     sel: s
       ? { node: MSK.sel.n != null, at: s.at ? (at && at.name) || (s.at.ax ? 'ось стояка' : 'порт прибора') : '' }

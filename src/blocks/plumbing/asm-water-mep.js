@@ -359,6 +359,8 @@ export function wtrMoreRows(kit, e, mat) {
     const q = pt ? kit.ports(pt).find(p => p.id === x.port) : null;
     if (!q || !['pex', 'pprp', 'pexc'].includes(q.conn)) continue;
     const w = entPortAt(x.to.ent, x.to.port);
+    // the outlet has its elbow already (an outlet of the wall)
+    if (w && (w.conn || (w.elb && w.elb.d === q.pd))) continue;
     const wd = (w && w.d) || q.pd;
     out.push({
       key: 'fconn' + q.med + wd + q.pd + mat,
@@ -414,7 +416,10 @@ export function wtrChecks(kit, e, sk) {
   for (const x of e.ext || []) {
     const pt = asmPart(e, x.part);
     const q = pt ? kit.ports(pt).find(p => p.id === x.port) : null;
-    if (q && ['pex', 'pprp', 'pexc', 'press', 'weld'].includes(q.conn))
+    const w = q && entPortAt(x.to.ent, x.to.port);
+    // a pipe in the elbow of an outlet of the wall is joined
+    if (w && w.elb && w.elb.d === q.pd && asmJointOf({ ...w.elb, pd: w.elb.d, med: q.med }, q).st === 'ok') continue;
+    if (q && ['pex', 'pprp', 'pexc', 'press', 'weld'].includes(q.conn) && !(w && w.conn))
       out.push({
         sev: 'warn',
         msg: `${kit.name(e, pt)}: к выпуску «${x.to.port}» труба подключается через фитинг с резьбой — поставьте уголок настенный или соединение с резьбой (пока в спецификации — «Водорозетка / угольник настенный»)`,

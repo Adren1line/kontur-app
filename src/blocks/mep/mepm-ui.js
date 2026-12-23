@@ -624,6 +624,19 @@ function mepmSkHTML(K) {
         `<button data-c="skdel" title="Удалить (Delete)">Удалить</button></div>`
     );
   }
+  // a pair of the cold and the hot water: one line drawn, two assembled (of the lines drawn next, or of the selected one)
+  if (K.pair != null && (K.draw || (K.sel && !K.sel.node)))
+    h.push(
+      `<label class="mepm-row" title="Рисуется одна линия, собираются две нитки рядом: ХВС и ГВС, каждая к своему выводу"><span>Пара ХВС + ГВС${K.pairAt ? ' (у вывода есть обе)' : ''}</span><input type="checkbox" data-f="skpair" ${K.pair ? 'checked' : ''}></label>`
+    );
+  if (K.dns)
+    h.push(
+      `<label class="mepm-row" title="Диаметр участка до соседних врезок; «по расходу» — подбирает программа"><span>Диаметр</span><select data-f="skdn"><option value="0">по расходу</option>${K.dns.map(d => `<option value="${esc(d)}" ${K.dn === d ? 'selected' : ''}>Ø${esc(d)}</option>`).join('')}</select></label>`
+    );
+  if (K.turns && K.edges)
+    h.push(
+      `<label class="mepm-row" title="Уголки с втулками; изгиб — дугой не меньше 5·D там, где ей хватает места"><span>Повороты</span><select data-f="skturns"><option value="elbow" ${K.turns !== 'auto' ? 'selected' : ''}>уголки</option><option value="auto" ${K.turns === 'auto' ? 'selected' : ''}>изгиб, где помещается</option></select></label>`
+    );
   if (K.edges) {
     h.push(
       K.can
@@ -644,6 +657,13 @@ function mepmSkHTML(K) {
         `ветвей ${m.ok} из ${m.all}; труб ${m.pipes} (${mepmNum(m.len / 1000)} м), фитингов ${m.fits}${m.hand ? `; ручных деталей ${m.hand}` : ''}`
       )
     );
+    if (B.mate)
+      h.push(
+        mepmRow(
+          B.mate.n,
+          `ветвей ${B.mate.ok} из ${B.mate.all}; труб ${B.mate.pipes} (${mepmNum(B.mate.len / 1000)} м), фитингов ${B.mate.fits}`
+        )
+      );
     // the diameter chosen by the program: the choice is the user's, it stays with the line
     for (const n of B.notes.filter(x => x.code === 'dn'))
       h.push(
@@ -904,6 +924,7 @@ function mepmBind(root) {
     if (t.dataset && t.dataset.rsf && !MEPM.ro) return mepmRiserInput(t.dataset.rsf, t.value);
     if (!f || MEPM.ro) return;
     if (f === 'skshow') return mepmCmd('skhide');
+    if (f === 'skpair' || f === 'skdn' || f === 'skturns') return mepmCmd(f, t.value);
     const pt = mepmSelPart(),
       Y = mepmSys();
     if (f === 'clip') {

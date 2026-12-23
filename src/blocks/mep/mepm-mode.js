@@ -38,6 +38,7 @@ import {
   mepmRiserWhole
 } from './mepm-riser.js';
 import { MEP_SKETCH, MSK, skCanvas, skDragOn, skReset, skSelect, skTap } from './mepm-sketch-ed.js';
+import { pairShown } from './mepm-sketch-pair.js';
 import { MEPACT, mepmPalToggle, mepmUIOff, mepmUIOn } from './mepm-ui.js';
 import { MEPV, mepmDraw, mepmOverlayOff, mepmOverlayOn, mepmXPortAt } from './mepm-view.js';
 
@@ -335,6 +336,8 @@ let pe = { ver: -1, n: -1, ids: new Set() };
 uiHooks.v3Look = en => {
   if (!MEPM.on) return null;
   if (en.id === MEPM.asm) return 'solid';
+  // the other thread of a pair is seen with the one that is edited
+  if (en.parts && en.links && pairShown(MEPM.sysId).includes(en.id)) return 'solid';
   // while a riser is edited its branches are seen: they follow it
   if (en.parts && en.links && en.sys === MEPM.sysId && mepmRiser()) return 'solid';
   if (pe.ver !== documentState.docVer || pe.n !== MEPV.xports.length)

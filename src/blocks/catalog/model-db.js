@@ -1297,6 +1297,862 @@ export const LIBMODELS = [
     n: 73624
   },
   {
+    id: 'aux-alld-h12',
+    section: 'hvac',
+    type: 'acduct',
+    brand: 'AUX',
+    series: 'ALLD / ALMD On-Off [v2]',
+    art: 'ALLD-H12',
+    name: 'Канальный внутренний блок AUX ALLD-H12 [v2]',
+    def: false,
+    file: 'aux-alld-h12.kmb',
+    bbox: [-394.5, 0, -1.8, 422, 507, 200],
+    tris: 9204,
+    parts: ['base', 'inRear', 'inBot', 'filRear', 'filBot', 'pump'],
+    meta: {
+      kind: 'acduct',
+      w: 700,
+      d: 507,
+      h: 200,
+      body: [29, 479],
+      box: [77, 210],
+      split: 186,
+      tab: {
+        A: 700,
+        B: 450,
+        C: 532,
+        D: 750,
+        E: 412,
+        F: null,
+        G: null,
+        H: 200,
+        I: 110
+      },
+      cond: [
+        'проём забора (в таблице прочерк)',
+        'сдвиг окна подачи от края и от низа (рисунок не в масштабе)',
+        'оси труб и дренажа (рисунок не в масштабе)',
+        'диаметр дренажа',
+        'вылет фланцев',
+        'проём снизу',
+        'глубина электроотсека',
+        'толщина листа',
+        'саморезы',
+        'наличие насоса'
+      ],
+      src: 'AUX, каталог полупромышленных систем, лист «ALLD и ALMD On-Off» [v2], стр. 69'
+    },
+    ports: [
+      {
+        id: 'sup',
+        p: [-44, 507, 109],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача',
+        size: [532, 110]
+      },
+      {
+        id: 'ret',
+        p: [-33, 0, 100],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Забор сзади',
+        size: [612, 172]
+      },
+      {
+        id: 'retb',
+        p: [-33, 125, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Забор снизу',
+        size: [612, 172]
+      },
+      {
+        id: 'liq',
+        d: 6.35,
+        p: [422, 356, 100],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Жидкость'
+      },
+      {
+        id: 'gas',
+        d: 12.7,
+        p: [416, 396, 113],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Газ'
+      },
+      {
+        id: 'drain',
+        d: 25,
+        p: [384, 378, 28],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (сторона подключений)'
+      },
+      {
+        id: 'drain2',
+        d: 25,
+        p: [-384, 378, 28],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (другая сторона)'
+      },
+      {
+        id: 'pump',
+        d: 25,
+        p: [396, 325, 133],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж от насоса'
+      },
+      {
+        id: 'pwr',
+        p: [350, 225, 72],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Питание'
+      },
+      {
+        id: 'ctl',
+        p: [350, 225, 28],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Управление'
+      },
+      {
+        id: 'hang1',
+        p: [375, 48, 200],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang2',
+        p: [-375, 48, 200],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang3',
+        p: [-375, 460, 200],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang4',
+        p: [375, 460, 200],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      }
+    ],
+    pk: 'hvac-ac',
+    o: 138816,
+    n: 90416
+  },
+  {
+    id: 'aux-almd-h18',
+    section: 'hvac',
+    type: 'acduct',
+    brand: 'AUX',
+    series: 'ALLD / ALMD On-Off [v2]',
+    art: 'ALMD-H18',
+    name: 'Канальный внутренний блок AUX ALMD-H18 [v2]',
+    def: false,
+    file: 'aux-almd-h18.kmb',
+    bbox: [-483, 0, -1.8, 517, 792, 290],
+    tris: 9596,
+    parts: ['base', 'inRear', 'inBot', 'filRear', 'filBot', 'pump'],
+    meta: {
+      kind: 'acduct',
+      w: 890,
+      d: 792,
+      h: 290,
+      body: [29, 764],
+      box: [70, 288],
+      split: 264,
+      tab: {
+        A: 890,
+        B: 735,
+        C: 652,
+        D: 927,
+        E: 510,
+        F: 810,
+        G: 250,
+        H: 290,
+        I: 202
+      },
+      cond: [
+        'сдвиг окна подачи от края и от низа (рисунок не в масштабе)',
+        'оси труб и дренажа (рисунок не в масштабе)',
+        'диаметр дренажа',
+        'вылет фланцев',
+        'проём снизу',
+        'глубина электроотсека',
+        'толщина листа',
+        'саморезы',
+        'наличие насоса'
+      ],
+      src: 'AUX, каталог полупромышленных систем, лист «ALLD и ALMD On-Off» [v2], стр. 69'
+    },
+    ports: [
+      {
+        id: 'sup',
+        p: [-62, 792, 154],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача',
+        size: [652, 202]
+      },
+      {
+        id: 'ret',
+        p: [-30, 0, 145],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Забор сзади',
+        size: [810, 250]
+      },
+      {
+        id: 'retb',
+        p: [-30, 164, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Забор снизу',
+        size: [810, 250]
+      },
+      {
+        id: 'liq',
+        d: 6.35,
+        p: [517, 563, 146],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Жидкость'
+      },
+      {
+        id: 'gas',
+        d: 12.7,
+        p: [511, 629, 164],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Газ'
+      },
+      {
+        id: 'drain',
+        d: 25,
+        p: [479, 598, 28],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (сторона подключений)'
+      },
+      {
+        id: 'drain2',
+        d: 25,
+        p: [-479, 598, 28],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (другая сторона)'
+      },
+      {
+        id: 'pump',
+        d: 25,
+        p: [491, 440, 193],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж от насоса'
+      },
+      {
+        id: 'pwr',
+        p: [445, 303, 104],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Питание'
+      },
+      {
+        id: 'ctl',
+        p: [445, 303, 41],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Управление'
+      },
+      {
+        id: 'hang1',
+        p: [463.5, 139, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang2',
+        p: [-463.5, 139, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang3',
+        p: [-463.5, 649, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang4',
+        p: [463.5, 649, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      }
+    ],
+    pk: 'hvac-ac',
+    o: 229232,
+    n: 94308
+  },
+  {
+    id: 'aux-almd-h24',
+    section: 'hvac',
+    type: 'acduct',
+    brand: 'AUX',
+    series: 'ALLD / ALMD On-Off [v2]',
+    art: 'ALMD-H24',
+    name: 'Канальный внутренний блок AUX ALMD-H24 [v2]',
+    def: false,
+    file: 'aux-almd-h24.kmb',
+    bbox: [-483, 0, -1.8, 517, 792, 290],
+    tris: 9596,
+    parts: ['base', 'inRear', 'inBot', 'filRear', 'filBot', 'pump'],
+    meta: {
+      kind: 'acduct',
+      w: 890,
+      d: 792,
+      h: 290,
+      body: [29, 764],
+      box: [70, 288],
+      split: 264,
+      tab: {
+        A: 890,
+        B: 735,
+        C: 652,
+        D: 927,
+        E: 510,
+        F: 810,
+        G: 250,
+        H: 290,
+        I: 202
+      },
+      cond: [
+        'сдвиг окна подачи от края и от низа (рисунок не в масштабе)',
+        'оси труб и дренажа (рисунок не в масштабе)',
+        'диаметр дренажа',
+        'вылет фланцев',
+        'проём снизу',
+        'глубина электроотсека',
+        'толщина листа',
+        'саморезы',
+        'наличие насоса'
+      ],
+      src: 'AUX, каталог полупромышленных систем, лист «ALLD и ALMD On-Off» [v2], стр. 69'
+    },
+    ports: [
+      {
+        id: 'sup',
+        p: [-62, 792, 154],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача',
+        size: [652, 202]
+      },
+      {
+        id: 'ret',
+        p: [-30, 0, 145],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Забор сзади',
+        size: [810, 250]
+      },
+      {
+        id: 'retb',
+        p: [-30, 164, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Забор снизу',
+        size: [810, 250]
+      },
+      {
+        id: 'liq',
+        d: 9.52,
+        p: [517, 563, 146],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Жидкость'
+      },
+      {
+        id: 'gas',
+        d: 15.88,
+        p: [511, 629, 164],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Газ'
+      },
+      {
+        id: 'drain',
+        d: 25,
+        p: [479, 598, 28],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (сторона подключений)'
+      },
+      {
+        id: 'drain2',
+        d: 25,
+        p: [-479, 598, 28],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (другая сторона)'
+      },
+      {
+        id: 'pump',
+        d: 25,
+        p: [491, 440, 193],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж от насоса'
+      },
+      {
+        id: 'pwr',
+        p: [445, 303, 104],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Питание'
+      },
+      {
+        id: 'ctl',
+        p: [445, 303, 41],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Управление'
+      },
+      {
+        id: 'hang1',
+        p: [463.5, 139, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang2',
+        p: [-463.5, 139, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang3',
+        p: [-463.5, 649, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang4',
+        p: [463.5, 649, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      }
+    ],
+    pk: 'hvac-ac',
+    o: 323540,
+    n: 94312
+  },
+  {
+    id: 'aux-almd-h36',
+    section: 'hvac',
+    type: 'acduct',
+    brand: 'AUX',
+    series: 'ALLD / ALMD On-Off [v2]',
+    art: 'ALMD-H36',
+    name: 'Канальный внутренний блок AUX ALMD-H36 [v2]',
+    def: false,
+    file: 'aux-almd-h36.kmb',
+    bbox: [-483, 0, -1.8, 517, 792, 290],
+    tris: 9596,
+    parts: ['base', 'inRear', 'inBot', 'filRear', 'filBot', 'pump'],
+    meta: {
+      kind: 'acduct',
+      w: 890,
+      d: 792,
+      h: 290,
+      body: [29, 764],
+      box: [70, 288],
+      split: 264,
+      tab: {
+        A: 890,
+        B: 735,
+        C: 652,
+        D: 927,
+        E: 510,
+        F: 810,
+        G: 250,
+        H: 290,
+        I: 183
+      },
+      cond: [
+        'сдвиг окна подачи от края и от низа (рисунок не в масштабе)',
+        'оси труб и дренажа (рисунок не в масштабе)',
+        'диаметр дренажа',
+        'вылет фланцев',
+        'проём снизу',
+        'глубина электроотсека',
+        'толщина листа',
+        'саморезы',
+        'наличие насоса'
+      ],
+      src: 'AUX, каталог полупромышленных систем, лист «ALLD и ALMD On-Off» [v2], стр. 69'
+    },
+    ports: [
+      {
+        id: 'sup',
+        p: [-62, 792, 155.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача',
+        size: [652, 183]
+      },
+      {
+        id: 'ret',
+        p: [-30, 0, 145],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Забор сзади',
+        size: [810, 250]
+      },
+      {
+        id: 'retb',
+        p: [-30, 164, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Забор снизу',
+        size: [810, 250]
+      },
+      {
+        id: 'liq',
+        d: 9.52,
+        p: [517, 563, 146],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Жидкость'
+      },
+      {
+        id: 'gas',
+        d: 15.88,
+        p: [511, 629, 164],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Газ'
+      },
+      {
+        id: 'drain',
+        d: 25,
+        p: [479, 598, 28],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (сторона подключений)'
+      },
+      {
+        id: 'drain2',
+        d: 25,
+        p: [-479, 598, 28],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (другая сторона)'
+      },
+      {
+        id: 'pump',
+        d: 25,
+        p: [491, 440, 193],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж от насоса'
+      },
+      {
+        id: 'pwr',
+        p: [445, 303, 104],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Питание'
+      },
+      {
+        id: 'ctl',
+        p: [445, 303, 41],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Управление'
+      },
+      {
+        id: 'hang1',
+        p: [463.5, 139, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang2',
+        p: [-463.5, 139, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang3',
+        p: [-463.5, 649, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang4',
+        p: [463.5, 649, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      }
+    ],
+    pk: 'hvac-ac',
+    o: 417852,
+    n: 94312
+  },
+  {
+    id: 'aux-almd-h48',
+    section: 'hvac',
+    type: 'acduct',
+    brand: 'AUX',
+    series: 'ALLD / ALMD On-Off [v2]',
+    art: 'ALMD-H48 / H60',
+    name: 'Канальный внутренний блок AUX ALMD-H48 / H60 [v2]',
+    def: false,
+    file: 'aux-almd-h48.kmb',
+    bbox: [-663, 0, -1.8, 697, 792, 290],
+    tris: 10772,
+    parts: ['base', 'inRear', 'inBot', 'filRear', 'filBot', 'pump'],
+    meta: {
+      kind: 'acduct',
+      w: 1250,
+      d: 792,
+      h: 290,
+      body: [29, 764],
+      box: [66, 288],
+      split: 264,
+      tab: {
+        A: 1250,
+        B: 735,
+        C: 967,
+        D: 1287,
+        E: 510,
+        F: 1175,
+        G: 250,
+        H: 290,
+        I: 183
+      },
+      cond: [
+        'сдвиг окна подачи от края и от низа (рисунок не в масштабе)',
+        'оси труб и дренажа (рисунок не в масштабе)',
+        'диаметр дренажа',
+        'вылет фланцев',
+        'проём снизу',
+        'глубина электроотсека',
+        'толщина листа',
+        'саморезы',
+        'наличие насоса'
+      ],
+      src: 'AUX, каталог полупромышленных систем, лист «ALLD и ALMD On-Off» [v2], стр. 69'
+    },
+    ports: [
+      {
+        id: 'sup',
+        p: [-74.5, 792, 155.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача',
+        size: [967, 183]
+      },
+      {
+        id: 'ret',
+        p: [-28.5, 0, 145],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Забор сзади',
+        size: [1175, 250]
+      },
+      {
+        id: 'retb',
+        p: [-28.5, 164, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Забор снизу',
+        size: [1175, 250]
+      },
+      {
+        id: 'liq',
+        d: 9.52,
+        p: [697, 563, 146],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Жидкость'
+      },
+      {
+        id: 'gas',
+        d: 19.05,
+        p: [691, 629, 164],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Газ'
+      },
+      {
+        id: 'drain',
+        d: 25,
+        p: [659, 598, 28],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (сторона подключений)'
+      },
+      {
+        id: 'drain2',
+        d: 25,
+        p: [-659, 598, 28],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (другая сторона)'
+      },
+      {
+        id: 'pump',
+        d: 25,
+        p: [671, 440, 193],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж от насоса'
+      },
+      {
+        id: 'pwr',
+        p: [625, 303, 104],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Питание'
+      },
+      {
+        id: 'ctl',
+        p: [625, 303, 41],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Управление'
+      },
+      {
+        id: 'hang1',
+        p: [643.5, 139, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang2',
+        p: [-643.5, 139, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang3',
+        p: [-643.5, 649, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang4',
+        p: [643.5, 649, 290],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      }
+    ],
+    pk: 'hvac-acduct',
+    o: 0,
+    n: 105724
+  },
+  {
     id: 'base-dcab',
     section: 'plumbing',
     type: 'dcab',
@@ -17433,8 +18289,8 @@ export const LIBMODELS = [
       exec: 'L'
     },
     ports: [],
-    pk: 'hvac-ac',
-    o: 157972,
+    pk: 'hvac-acduct-2',
+    o: 305468,
     n: 72304
   },
   {
@@ -19064,8 +19920,8 @@ export const LIBMODELS = [
       side: 'снизу, люк в потолке 600×600'
     },
     ports: [],
-    pk: 'hvac-ac',
-    o: 230276,
+    pk: 'hvac-acduct-2',
+    o: 377772,
     n: 74120
   },
   {
@@ -19107,8 +19963,8 @@ export const LIBMODELS = [
       side: 'снизу, люк в потолке 600×600'
     },
     ports: [],
-    pk: 'hvac-ac',
-    o: 304396,
+    pk: 'hvac-ahu',
+    o: 0,
     n: 74120
   },
   {
@@ -19150,8 +20006,8 @@ export const LIBMODELS = [
       side: 'снизу, люк в потолке 600×600'
     },
     ports: [],
-    pk: 'hvac-ac',
-    o: 378516,
+    pk: 'hvac-ahu',
+    o: 74120,
     n: 72880
   },
   {
@@ -19194,7 +20050,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'hvac-ahu',
-    o: 0,
+    o: 147000,
     n: 73860
   },
   {
@@ -19396,6 +20252,476 @@ export const LIBMODELS = [
     pk: 'plumbing-sfit-14',
     o: 333468,
     n: 100080
+  },
+  {
+    id: 'haier-ads2ps1fa-35',
+    section: 'hvac',
+    type: 'acduct',
+    brand: 'Haier',
+    series: 'AD…S2PS1FA',
+    art: 'AD25 / AD35 S2PS1FA',
+    name: 'Канальный внутренний блок Haier AD25 / AD35 S2PS1FA',
+    def: false,
+    file: 'haier-ads2ps1fa-35.kmb',
+    bbox: [-471, -1.4, -1.4, 479, 451, 186.4],
+    tris: 6168,
+    parts: ['base', 'inRear', 'pump'],
+    meta: {
+      kind: 'acduct',
+      w: 850,
+      d: 451,
+      h: 185,
+      body: [0, 420],
+      box: [70, 200],
+      split: 205,
+      tab: {
+        A: 420,
+        B: 892,
+        C: 370,
+        D: 850,
+        E: 185,
+        F: 640,
+        G: 90,
+        H: 760,
+        I: 152
+      },
+      cond: ['вылет фланца подачи', 'толщина листа', 'саморезы'],
+      src: 'Haier, руководство 0150557264, стр. 17 (AD25–71S2PS1FA)'
+    },
+    ports: [
+      {
+        id: 'sup',
+        p: [-56, 451, 92],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача',
+        size: [640, 90]
+      },
+      {
+        id: 'ret',
+        p: [-35, 0, 92],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Забор сзади',
+        size: [760, 152]
+      },
+      {
+        id: 'liq',
+        d: 6.35,
+        p: [459, 336, 71],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Жидкость'
+      },
+      {
+        id: 'gas',
+        d: 9.52,
+        p: [479, 371, 90],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Газ'
+      },
+      {
+        id: 'drain',
+        d: 25,
+        p: [459, 236, 23],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (сторона подключений)'
+      },
+      {
+        id: 'drain2',
+        d: 25,
+        p: [-459, 236, 23],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (другая сторона)'
+      },
+      {
+        id: 'pump',
+        d: 25,
+        p: [471, 262, 144],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж от насоса'
+      },
+      {
+        id: 'pwr',
+        p: [425, 170, 60],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Питание'
+      },
+      {
+        id: 'ctl',
+        p: [425, 170, 95],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Управление'
+      },
+      {
+        id: 'hang1',
+        p: [446, 30, 185],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang2',
+        p: [-446, 30, 185],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang3',
+        p: [-446, 400, 185],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang4',
+        p: [446, 400, 185],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      }
+    ],
+    pk: 'hvac-acduct',
+    o: 105724,
+    n: 60392
+  },
+  {
+    id: 'haier-ads2ps1fa-50',
+    section: 'hvac',
+    type: 'acduct',
+    brand: 'Haier',
+    series: 'AD…S2PS1FA',
+    art: 'AD50S2PS1FA',
+    name: 'Канальный внутренний блок Haier AD50S2PS1FA',
+    def: false,
+    file: 'haier-ads2ps1fa-50.kmb',
+    bbox: [-631, -1.4, -1.4, 639, 451, 186.4],
+    tris: 6552,
+    parts: ['base', 'inRear', 'pump'],
+    meta: {
+      kind: 'acduct',
+      w: 1170,
+      d: 451,
+      h: 185,
+      body: [0, 420],
+      box: [70, 200],
+      split: 205,
+      tab: {
+        A: 420,
+        B: 1212,
+        C: 370,
+        D: 1170,
+        E: 185,
+        F: 960,
+        G: 90,
+        H: 1080,
+        I: 152
+      },
+      cond: [
+        'вылет фланца подачи',
+        'толщина листа',
+        'саморезы',
+        'сдвиг окон от края (рисунок AD25 / AD35)',
+        'оси труб и дренажа (рисунок AD25 / AD35)',
+        'число вентиляторов'
+      ],
+      src: 'Haier, руководство 0150557264, стр. 17 (AD25–71S2PS1FA)'
+    },
+    ports: [
+      {
+        id: 'sup',
+        p: [-56, 451, 92],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача',
+        size: [960, 90]
+      },
+      {
+        id: 'ret',
+        p: [-35, 0, 92],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Забор сзади',
+        size: [1080, 152]
+      },
+      {
+        id: 'liq',
+        d: 6.35,
+        p: [619, 336, 71],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Жидкость'
+      },
+      {
+        id: 'gas',
+        d: 12.7,
+        p: [639, 371, 90],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Газ'
+      },
+      {
+        id: 'drain',
+        d: 25,
+        p: [619, 236, 23],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (сторона подключений)'
+      },
+      {
+        id: 'drain2',
+        d: 25,
+        p: [-619, 236, 23],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (другая сторона)'
+      },
+      {
+        id: 'pump',
+        d: 25,
+        p: [631, 262, 144],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж от насоса'
+      },
+      {
+        id: 'pwr',
+        p: [585, 170, 60],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Питание'
+      },
+      {
+        id: 'ctl',
+        p: [585, 170, 95],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Управление'
+      },
+      {
+        id: 'hang1',
+        p: [606, 30, 185],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang2',
+        p: [-606, 30, 185],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang3',
+        p: [-606, 400, 185],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang4',
+        p: [606, 400, 185],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      }
+    ],
+    pk: 'hvac-acduct',
+    o: 166116,
+    n: 63972
+  },
+  {
+    id: 'haier-ads2ps1fa-71',
+    section: 'hvac',
+    type: 'acduct',
+    brand: 'Haier',
+    series: 'AD…S2PS1FA',
+    art: 'AD71S2PS1FA',
+    name: 'Канальный внутренний блок Haier AD71S2PS1FA',
+    def: false,
+    file: 'haier-ads2ps1fa-71.kmb',
+    bbox: [-631, -1.4, -1.4, 639, 451, 186.4],
+    tris: 6552,
+    parts: ['base', 'inRear', 'pump'],
+    meta: {
+      kind: 'acduct',
+      w: 1170,
+      d: 451,
+      h: 185,
+      body: [0, 420],
+      box: [70, 200],
+      split: 205,
+      tab: {
+        A: 420,
+        B: 1212,
+        C: 370,
+        D: 1170,
+        E: 185,
+        F: 960,
+        G: 90,
+        H: 1080,
+        I: 152
+      },
+      cond: [
+        'вылет фланца подачи',
+        'толщина листа',
+        'саморезы',
+        'сдвиг окон от края (рисунок AD25 / AD35)',
+        'оси труб и дренажа (рисунок AD25 / AD35)',
+        'число вентиляторов'
+      ],
+      src: 'Haier, руководство 0150557264, стр. 17 (AD25–71S2PS1FA)'
+    },
+    ports: [
+      {
+        id: 'sup',
+        p: [-56, 451, 92],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача',
+        size: [960, 90]
+      },
+      {
+        id: 'ret',
+        p: [-35, 0, 92],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Забор сзади',
+        size: [1080, 152]
+      },
+      {
+        id: 'liq',
+        d: 9.52,
+        p: [619, 336, 71],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Жидкость'
+      },
+      {
+        id: 'gas',
+        d: 15.88,
+        p: [639, 371, 90],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Газ'
+      },
+      {
+        id: 'drain',
+        d: 25,
+        p: [619, 236, 23],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (сторона подключений)'
+      },
+      {
+        id: 'drain2',
+        d: 25,
+        p: [-619, 236, 23],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (другая сторона)'
+      },
+      {
+        id: 'pump',
+        d: 25,
+        p: [631, 262, 144],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж от насоса'
+      },
+      {
+        id: 'pwr',
+        p: [585, 170, 60],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Питание'
+      },
+      {
+        id: 'ctl',
+        p: [585, 170, 95],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Управление'
+      },
+      {
+        id: 'hang1',
+        p: [606, 30, 185],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang2',
+        p: [-606, 30, 185],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang3',
+        p: [-606, 400, 185],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang4',
+        p: [606, 400, 185],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      }
+    ],
+    pk: 'hvac-acduct',
+    o: 230088,
+    n: 63972
   },
   {
     id: 'hansgrohe-tecturis-deck-1',
@@ -21531,7 +22857,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'hvac-ahu',
-    o: 73860,
+    o: 220860,
     n: 89588
   },
   {
@@ -21576,7 +22902,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'hvac-ahu',
-    o: 163448,
+    o: 310448,
     n: 109304
   },
   {
@@ -34274,7 +35600,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'hvac-ahu',
-    o: 272752,
+    o: 419752,
     n: 76040
   },
   {
@@ -34320,8 +35646,8 @@ export const LIBMODELS = [
       side: 'сбоку, со стороны электроотсека'
     },
     ports: [],
-    pk: 'hvac-ahu',
-    o: 348792,
+    pk: 'hvac-ahu-2',
+    o: 0,
     n: 92500
   },
   {
@@ -34368,7 +35694,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'hvac-ahu-2',
-    o: 0,
+    o: 92500,
     n: 92508
   },
   {
@@ -34415,7 +35741,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'hvac-ahu-2',
-    o: 92508,
+    o: 185008,
     n: 90032
   },
   {
@@ -34462,7 +35788,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'hvac-ahu-2',
-    o: 182540,
+    o: 275040,
     n: 75056
   },
   {
@@ -34509,8 +35835,930 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'hvac-ahu-2',
-    o: 257596,
+    o: 350096,
     n: 75056
+  },
+  {
+    id: 'midea-mtiu-fnxd0-12',
+    section: 'hvac',
+    type: 'acduct',
+    brand: 'Midea',
+    series: 'MTIU / MTI …FNXD0',
+    art: 'MTIU-12FNXD0',
+    name: 'Канальный внутренний блок Midea MTIU-12 (чертёж FNXD0)',
+    def: false,
+    file: 'midea-mtiu-fnxd0-12.kmb',
+    bbox: [-390, 0, -2, 407, 506, 200],
+    tris: 8476,
+    parts: ['base', 'inRear', 'inBot', 'filRear', 'filBot', 'pump', 'freshCap', 'freshRing'],
+    meta: {
+      kind: 'acduct',
+      w: 700,
+      d: 506,
+      h: 200,
+      body: [30, 480],
+      box: [101, 253],
+      split: 248,
+      tab: {
+        A: 700,
+        B: 200,
+        C: 506,
+        D: 450,
+        E: 137,
+        F: 537,
+        G: 30,
+        H: 152,
+        I: 599,
+        J: 186,
+        K: 50,
+        L: 741,
+        M: 360,
+        H1: 84,
+        H2: 140,
+        W1: 84,
+        W2: 84
+      },
+      cond: [
+        'толщина листа',
+        'саморезы',
+        'вентиляторы внутри',
+        'ось дренажа по глубине',
+        'приток Ø125 по глубине',
+        'ось насоса',
+        'глубина электроотсека'
+      ],
+      src: 'Midea Italia, «Schemi Dimensionali» MTIU / MTI …FNXD0, стр. 1; руководство по монтажу, стр. 11–14'
+    },
+    ports: [
+      {
+        id: 'sup',
+        p: [-55.5, 506, 106],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача',
+        size: [537, 152]
+      },
+      {
+        id: 'ret',
+        p: [-50.5, 0, 97],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Забор сзади',
+        size: [599, 186]
+      },
+      {
+        id: 'retb',
+        p: [-50.5, 173, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Забор снизу',
+        size: [599, 186]
+      },
+      {
+        id: 'liq',
+        d: 6.35,
+        p: [396, 396, 84],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Жидкость'
+      },
+      {
+        id: 'gas',
+        d: 9.52,
+        p: [407, 396, 140],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Газ'
+      },
+      {
+        id: 'drain',
+        d: 25,
+        p: [384, 340, 25],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (сторона подключений)'
+      },
+      {
+        id: 'drain2',
+        d: 25,
+        p: [-384, 340, 25],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (другая сторона)'
+      },
+      {
+        id: 'pump',
+        d: 25,
+        p: [396, 329, 164],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж от насоса'
+      },
+      {
+        id: 'fresh',
+        d: 125,
+        p: [-350, 160, 100],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Приток свежего воздуха'
+      },
+      {
+        id: 'pwr',
+        p: [350, 257, 45],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Питание'
+      },
+      {
+        id: 'ctl',
+        p: [350, 257, 85],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Управление'
+      },
+      {
+        id: 'hang1',
+        p: [370.5, 77, 200],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang2',
+        p: [-370.5, 77, 200],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang3',
+        p: [-370.5, 437, 200],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang4',
+        p: [370.5, 437, 200],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      }
+    ],
+    pk: 'hvac-acduct',
+    o: 294060,
+    n: 84244
+  },
+  {
+    id: 'midea-mtiu-fnxd0-18',
+    section: 'hvac',
+    type: 'acduct',
+    brand: 'Midea',
+    series: 'MTIU / MTI …FNXD0',
+    art: 'MTIU-18FNXD0',
+    name: 'Канальный внутренний блок Midea MTIU-18 (чертёж FNXD0)',
+    def: false,
+    file: 'midea-mtiu-fnxd0-18.kmb',
+    bbox: [-480, 0, -2, 497, 674, 210],
+    tris: 8724,
+    parts: ['base', 'inRear', 'inBot', 'filRear', 'filBot', 'pump', 'freshCap', 'freshRing'],
+    meta: {
+      kind: 'acduct',
+      w: 880,
+      d: 674,
+      h: 210,
+      body: [40, 640],
+      box: [98, 257],
+      split: 252,
+      tab: {
+        A: 880,
+        B: 210,
+        C: 674,
+        D: 600,
+        E: 140,
+        F: 706,
+        G: 50,
+        H: 136,
+        I: 782,
+        J: 190,
+        K: 50,
+        L: 920,
+        M: 508,
+        H1: 78,
+        H2: 148,
+        W1: 88,
+        W2: 112
+      },
+      cond: ['толщина листа', 'саморезы', 'вентиляторы внутри'],
+      src: 'Midea Italia, «Schemi Dimensionali» MTIU / MTI …FNXD0, стр. 1; руководство по монтажу, стр. 11–14'
+    },
+    ports: [
+      {
+        id: 'sup',
+        p: [-53, 674, 118],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача',
+        size: [706, 136]
+      },
+      {
+        id: 'ret',
+        p: [-49, 0, 99],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Забор сзади',
+        size: [782, 190]
+      },
+      {
+        id: 'retb',
+        p: [-49, 185, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Забор снизу',
+        size: [782, 190]
+      },
+      {
+        id: 'liq',
+        d: 6.35,
+        p: [486, 552, 78],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Жидкость'
+      },
+      {
+        id: 'gas',
+        d: 12.7,
+        p: [497, 528, 148],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Газ'
+      },
+      {
+        id: 'drain',
+        d: 25,
+        p: [474, 472, 25],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (сторона подключений)'
+      },
+      {
+        id: 'drain2',
+        d: 25,
+        p: [-474, 472, 25],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (другая сторона)'
+      },
+      {
+        id: 'pump',
+        d: 25,
+        p: [486, 361, 164],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж от насоса'
+      },
+      {
+        id: 'fresh',
+        d: 125,
+        p: [-440, 170, 105],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Приток свежего воздуха'
+      },
+      {
+        id: 'pwr',
+        p: [440, 271, 45],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Питание'
+      },
+      {
+        id: 'ctl',
+        p: [440, 271, 85],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Управление'
+      },
+      {
+        id: 'hang1',
+        p: [460, 88, 210],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang2',
+        p: [-460, 88, 210],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang3',
+        p: [-460, 596, 210],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang4',
+        p: [460, 596, 210],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      }
+    ],
+    pk: 'hvac-acduct',
+    o: 378304,
+    n: 86680
+  },
+  {
+    id: 'midea-mtiu-fnxd0-24',
+    section: 'hvac',
+    type: 'acduct',
+    brand: 'Midea',
+    series: 'MTIU / MTI …FNXD0',
+    art: 'MTI-24FNXD0',
+    name: 'Канальный внутренний блок Midea MTI-24 (чертёж FNXD0)',
+    def: false,
+    file: 'midea-mtiu-fnxd0-24.kmb',
+    bbox: [-590, 0, -2, 607, 774, 249],
+    tris: 9228,
+    parts: ['base', 'inRear', 'inBot', 'filRear', 'filBot', 'pump', 'freshCap', 'freshRing'],
+    meta: {
+      kind: 'acduct',
+      w: 1100,
+      d: 774,
+      h: 249,
+      body: [40, 740],
+      box: [99, 295],
+      split: 290,
+      tab: {
+        A: 1100,
+        B: 249,
+        C: 774,
+        D: 700,
+        E: 140,
+        F: 926,
+        G: 50,
+        H: 175,
+        I: 1001,
+        J: 228,
+        K: 50,
+        L: 1140,
+        M: 598,
+        H1: 80,
+        H2: 150,
+        W1: 130,
+        W2: 155
+      },
+      cond: [
+        'толщина листа',
+        'саморезы',
+        'вентиляторы внутри',
+        'ось дренажа по глубине',
+        'приток Ø125 по глубине',
+        'ось насоса',
+        'глубина электроотсека'
+      ],
+      src: 'Midea Italia, «Schemi Dimensionali» MTIU / MTI …FNXD0, стр. 1; руководство по монтажу, стр. 11–14'
+    },
+    ports: [
+      {
+        id: 'sup',
+        p: [-53, 774, 137.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача',
+        size: [926, 175]
+      },
+      {
+        id: 'ret',
+        p: [-49.5, 0, 118],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Забор сзади',
+        size: [1001, 228]
+      },
+      {
+        id: 'retb',
+        p: [-49.5, 204, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Забор снизу',
+        size: [1001, 228]
+      },
+      {
+        id: 'liq',
+        d: 9.52,
+        p: [596, 610, 80],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Жидкость'
+      },
+      {
+        id: 'gas',
+        d: 15.88,
+        p: [607, 585, 150],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Газ'
+      },
+      {
+        id: 'drain',
+        d: 25,
+        p: [584, 529, 25],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (сторона подключений)'
+      },
+      {
+        id: 'drain2',
+        d: 25,
+        p: [-584, 529, 25],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (другая сторона)'
+      },
+      {
+        id: 'pump',
+        d: 25,
+        p: [596, 418, 164],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж от насоса'
+      },
+      {
+        id: 'fresh',
+        d: 125,
+        p: [-550, 170, 124.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Приток свежего воздуха'
+      },
+      {
+        id: 'pwr',
+        p: [550, 309, 45],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Питание'
+      },
+      {
+        id: 'ctl',
+        p: [550, 309, 85],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Управление'
+      },
+      {
+        id: 'hang1',
+        p: [570, 93, 249],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang2',
+        p: [-570, 93, 249],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang3',
+        p: [-570, 691, 249],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang4',
+        p: [570, 691, 249],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      }
+    ],
+    pk: 'hvac-acduct-2',
+    o: 0,
+    n: 91636
+  },
+  {
+    id: 'midea-mtiu-fnxd0-36',
+    section: 'hvac',
+    type: 'acduct',
+    brand: 'Midea',
+    series: 'MTIU / MTI …FNXD0',
+    art: 'MTI-30 / 36FNXD0',
+    name: 'Канальный внутренний блок Midea MTI-30 / 36 (чертёж FNXD0)',
+    def: false,
+    file: 'midea-mtiu-fnxd0-36.kmb',
+    bbox: [-720, 0, -2, 737, 774, 249],
+    tris: 10044,
+    parts: ['base', 'inRear', 'inBot', 'filRear', 'filBot', 'pump', 'freshCap', 'freshRing'],
+    meta: {
+      kind: 'acduct',
+      w: 1360,
+      d: 774,
+      h: 249,
+      body: [40, 740],
+      box: [99, 295],
+      split: 290,
+      tab: {
+        A: 1360,
+        B: 249,
+        C: 774,
+        D: 700,
+        E: 140,
+        F: 1186,
+        G: 50,
+        H: 175,
+        I: 1261,
+        J: 228,
+        K: 50,
+        L: 1400,
+        M: 598,
+        H1: 80,
+        H2: 150,
+        W1: 130,
+        W2: 155
+      },
+      cond: [
+        'толщина листа',
+        'саморезы',
+        'вентиляторы внутри',
+        'ось дренажа по глубине',
+        'приток Ø125 по глубине',
+        'ось насоса',
+        'глубина электроотсека'
+      ],
+      src: 'Midea Italia, «Schemi Dimensionali» MTIU / MTI …FNXD0, стр. 1; руководство по монтажу, стр. 11–14'
+    },
+    ports: [
+      {
+        id: 'sup',
+        p: [-53, 774, 137.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача',
+        size: [1186, 175]
+      },
+      {
+        id: 'ret',
+        p: [-49.5, 0, 118],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Забор сзади',
+        size: [1261, 228]
+      },
+      {
+        id: 'retb',
+        p: [-49.5, 204, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Забор снизу',
+        size: [1261, 228]
+      },
+      {
+        id: 'liq',
+        d: 9.52,
+        p: [726, 610, 80],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Жидкость'
+      },
+      {
+        id: 'gas',
+        d: 15.88,
+        p: [737, 585, 150],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Газ'
+      },
+      {
+        id: 'drain',
+        d: 25,
+        p: [714, 529, 25],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (сторона подключений)'
+      },
+      {
+        id: 'drain2',
+        d: 25,
+        p: [-714, 529, 25],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (другая сторона)'
+      },
+      {
+        id: 'pump',
+        d: 25,
+        p: [726, 418, 164],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж от насоса'
+      },
+      {
+        id: 'fresh',
+        d: 125,
+        p: [-680, 170, 124.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Приток свежего воздуха'
+      },
+      {
+        id: 'pwr',
+        p: [680, 309, 45],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Питание'
+      },
+      {
+        id: 'ctl',
+        p: [680, 309, 85],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Управление'
+      },
+      {
+        id: 'hang1',
+        p: [700, 93, 249],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang2',
+        p: [-700, 93, 249],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang3',
+        p: [-700, 691, 249],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang4',
+        p: [700, 691, 249],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      }
+    ],
+    pk: 'hvac-acduct-2',
+    o: 91636,
+    n: 99440
+  },
+  {
+    id: 'midea-mtiu-fnxd0-48',
+    section: 'hvac',
+    type: 'acduct',
+    brand: 'Midea',
+    series: 'MTIU / MTI …FNXD0',
+    art: 'MTI-42 / 48 / 55FNXD0',
+    name: 'Канальный внутренний блок Midea MTI-42 / 48 / 55 (чертёж FNXD0)',
+    def: false,
+    file: 'midea-mtiu-fnxd0-48.kmb',
+    bbox: [-640, 0, -2, 657, 874, 300],
+    tris: 9596,
+    parts: ['base', 'inRear', 'inBot', 'filRear', 'filBot', 'pump', 'freshCap', 'freshRing'],
+    meta: {
+      kind: 'acduct',
+      w: 1200,
+      d: 874,
+      h: 300,
+      body: [40, 840],
+      box: [99, 347],
+      split: 342,
+      tab: {
+        A: 1200,
+        B: 300,
+        C: 874,
+        D: 800,
+        E: 123,
+        F: 1044,
+        G: 50,
+        H: 227,
+        I: 1101,
+        J: 280,
+        K: 50,
+        L: 1240,
+        M: 697,
+        H1: 80,
+        H2: 150,
+        W1: 185,
+        W2: 210
+      },
+      cond: [
+        'толщина листа',
+        'саморезы',
+        'вентиляторы внутри',
+        'ось дренажа по глубине',
+        'приток Ø125 по глубине',
+        'ось насоса',
+        'глубина электроотсека'
+      ],
+      src: 'Midea Italia, «Schemi Dimensionali» MTIU / MTI …FNXD0, стр. 1; руководство по монтажу, стр. 11–14'
+    },
+    ports: [
+      {
+        id: 'sup',
+        p: [-45, 874, 163.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача',
+        size: [1044, 227]
+      },
+      {
+        id: 'ret',
+        p: [-49.5, 0, 144],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Забор сзади',
+        size: [1101, 280]
+      },
+      {
+        id: 'retb',
+        p: [-49.5, 230, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Забор снизу',
+        size: [1101, 280]
+      },
+      {
+        id: 'liq',
+        d: 9.52,
+        p: [646, 655, 80],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Жидкость'
+      },
+      {
+        id: 'gas',
+        d: 15.88,
+        p: [657, 630, 150],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Газ'
+      },
+      {
+        id: 'drain',
+        d: 25,
+        p: [634, 574, 25],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (сторона подключений)'
+      },
+      {
+        id: 'drain2',
+        d: 25,
+        p: [-634, 574, 25],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж (другая сторона)'
+      },
+      {
+        id: 'pump',
+        d: 25,
+        p: [646, 463, 164],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Дренаж от насоса'
+      },
+      {
+        id: 'fresh',
+        d: 125,
+        p: [-600, 170, 150],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Приток свежего воздуха'
+      },
+      {
+        id: 'pwr',
+        p: [600, 361, 45],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Питание'
+      },
+      {
+        id: 'ctl',
+        p: [600, 361, 85],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Управление'
+      },
+      {
+        id: 'hang1',
+        p: [620, 94, 300],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang2',
+        p: [-620, 94, 300],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang3',
+        p: [-620, 791, 300],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      },
+      {
+        id: 'hang4',
+        p: [620, 791, 300],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Шпилька'
+      }
+    ],
+    pk: 'hvac-acduct-2',
+    o: 191076,
+    n: 95236
   },
   {
     id: 'midea-wall-controller',
@@ -34532,8 +36780,8 @@ export const LIBMODELS = [
       d: 20
     },
     ports: [],
-    pk: 'hvac-ac',
-    o: 138816,
+    pk: 'hvac-acduct-2',
+    o: 286312,
     n: 19156
   },
   {
@@ -57167,16 +59415,24 @@ export const LIBPACKS = {
     h: '419813300b3f04bd'
   },
   'hvac-ac': {
-    n: 451396,
-    h: '04d3eaef8a6e0c36'
+    n: 512164,
+    h: '00a2d242172d0186'
+  },
+  'hvac-acduct': {
+    n: 464984,
+    h: 'eea74497914ab56a'
+  },
+  'hvac-acduct-2': {
+    n: 451892,
+    h: '411bfa6e09eb8ace'
   },
   'hvac-ahu': {
-    n: 441292,
-    h: '233d9d56691b0811'
+    n: 495792,
+    h: 'e2ffd6b05fe5400c'
   },
   'hvac-ahu-2': {
-    n: 332652,
-    h: 'e3449cbf69023e32'
+    n: 425152,
+    h: '3171e4c20d15afbc'
   },
   'network-router': {
     n: 273408,

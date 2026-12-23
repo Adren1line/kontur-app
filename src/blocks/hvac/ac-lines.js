@@ -23,13 +23,28 @@ import { ACL_STD, LP } from '../routing/index.js';
 import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
 import { drawEnt, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
-import { ACD, ACK, ACP, acCap, acDim, acOutF, acZ } from './air-conditioners.js';
+import {
+  ACD,
+  ACK,
+  ACP,
+  acCap,
+  acDim,
+  acExact,
+  acLead,
+  acOutF,
+  acPairSide,
+  acPipes,
+  acPortW,
+  acTail,
+  acZ
+} from './air-conditioners.js';
 import { aclFrameBodies } from './hvac-frame.js';
 
 const ACL_DRAIN = {
   hose16: { n: 'Дренажный шланг гофрированный Ø16', d: 16, col: '#e9ecef' },
   pvc16: { n: 'Трубка ПВХ жёсткая Ø16', d: 16, col: '#f2f3f4' },
   pvc20: { n: 'Труба ПВХ дренажная Ø20', d: 20, col: '#eceeef' },
+  pvc25: { n: 'Труба ПВХ дренажная Ø25', d: 25, col: '#eceeef' },
   pp32: { n: 'Труба ПП канализационная Ø32', d: 32, col: '#c9ccd0' }
 };
 const ACL_DEST = {
@@ -52,8 +67,8 @@ export function acPorts(ac) {
     freon = { p: LP(ac, -D[0] / 2 + 70, 25), z: z + 60 };
     drain = { p: LP(ac, -D[0] / 2 + 110, 25), z: z + 35 };
   } else if (ac.kind === 'duct') {
-    freon = { p: LP(ac, -D[0] / 2 - 40, D[1] * 0.35), z: z + D[2] * 0.5 };
-    drain = { p: LP(ac, -D[0] / 2 - 40, D[1] * 0.7), z: z + 40 };
+    freon = acLead(ac) || { p: LP(ac, -D[0] / 2 - 40, D[1] * 0.35), z: z + D[2] * 0.5 };
+    drain = acPortW(ac, 'cond') || { p: LP(ac, -D[0] / 2 - 40, D[1] * 0.7), z: z + 40 };
   } else {
     freon = { p: LP(ac, -D[0] / 2 - 30, D[1] / 2 - 80), z: z + 120 };
     drain = { p: LP(ac, -D[0] / 2 - 30, D[1] / 2 + 80), z: z + 180 };
@@ -74,7 +89,9 @@ const capOf = e => {
     : [2.5, 3.5, 5, 7].reduce((b, c) => (Math.abs(c - (e.cap || 3.5)) < Math.abs(b - (e.cap || 3.5)) ? c : b), 3.5);
 };
 export const drainOf = e => ACL_DRAIN[e.mat] || ACL_DRAIN.hose16;
-export const aclD = e => (e.kind === 'drain' ? drainOf(e).d : ACP[capOf(e)][3]);
+/** Tubes of a freon line: of its unit, else of its own power. */
+const pipesOf = e => (aclAC(e) ? acPipes(aclAC(e)) : ACP[capOf(e)]);
+export const aclD = e => (e.kind === 'drain' ? drainOf(e).d : pipesOf(e)[3]);
 
 /** Elevations of the vertices (axis). Freon: explicit z or the previous one; drain: previous minus slope × run. */
 export function aclZ(e) {
@@ -257,7 +274,17 @@ export function acSplitLines(ac) {
       pts.push(q);
     }
     addEnt(
-      { type: 'acl', kind: 'drain', ac: ac.id, pts, z: Pt.drain.z, slope: ACL_IREC, mat: 'hose16', dest, layer },
+      {
+        type: 'acl',
+        kind: 'drain',
+        ac: ac.id,
+        pts,
+        z: Pt.drain.z,
+        slope: ACL_IREC,
+        mat: acExact(ac) ? 'pvc25' : 'hose16',
+        dest,
+        layer
+      },
       true
     );
   }
@@ -368,7 +395,7 @@ function aclDraw(e, color, o, ghost) {
  *   the axes, side — the points of the axis moved by dx across the line and by dz up
  */
 export function aclPair(e) {
-  const pp = ACP[capOf(e)],
+  const pp = pipesOf(e),
     ins = +e.ins || 9,
     zs = aclZ(e),
     pts = e.pts.map((p, i) => [p.x, p.y, zs[i]]);
@@ -389,11 +416,22 @@ export function aclPair(e) {
     return u ? [u.y, -u.x] : [1, 0];
   };
   const D = pts.map((p, i) => dir(pts[Math.max(0, i - 1)], pts[Math.min(pts.length - 1, i + 1)]) || near(i));
+  // the end at a unit connected by its drawing: every tube runs on into its own union, the pair does not cross on the way
+  const ac = aclAC(e),
+    ld = ac && acLead(ac),
+    at = q => Math.hypot(q[0] - ld.p.x, q[1] - ld.p.y, q[2] - ld.z) < 30,
+    head = !!ld && at(pts[0]),
+    tail = !!ld && !head && at(pts[pts.length - 1]),
+    sg = head || tail ? acPairSide(ac, D[head ? 0 : D.length - 1]) : 1;
   return {
     pp,
     ins,
-    g: pp[3] / 2 + ins + 3,
-    side: (dx, dz) => pts.map((p, i) => [p[0] - D[i][1] * dx, p[1] + D[i][0] * dx, p[2] + dz])
+    g: (pp[3] / 2 + ins + 3) * sg,
+    side: (dx, dz) => {
+      const run = pts.map((p, i) => [p[0] - D[i][1] * dx, p[1] + D[i][0] * dx, p[2] + dz]);
+      const t = head || tail ? acTail(ac, dx * sg < 0 ? 'liq' : dx * sg > 0 ? 'gas' : 'pwr') : [];
+      return tail ? [...run, ...t.reverse()] : [...t, ...run];
+    }
   };
 }
 
@@ -411,11 +449,13 @@ function aclBuild(e) {
     mb.sweep(roundPath(side(g, 0), 110).pts, pp[3] / 2 + ins, ACL_STD.freon, 14);
     if (e.cable) {
       mb.tag('Кабель межблочный');
-      mb.sweep(roundPath(side(0, g + 6), 110).pts, 5, '#3d4248', 10);
+      mb.sweep(roundPath(side(0, Math.abs(g) + 6), 110).pts, 5, '#3d4248', 10);
     }
     mb.tag('Медь (вальцовка у блоков)');
+    const ld = aclAC(e) && acLead(aclAC(e));
     for (const q of [pts[0], pts[pts.length - 1]])
-      mb.box(q[0] - 20, q[1] - 20, q[2] - 20, q[0] + 20, q[1] + 20, q[2] + 20, '#c47a3a');
+      if (!ld || Math.hypot(q[0] - ld.p.x, q[1] - ld.p.y, q[2] - ld.z) >= 30)
+        mb.box(q[0] - 20, q[1] - 20, q[2] - 20, q[0] + 20, q[1] + 20, q[2] + 20, '#c47a3a');
   } else {
     const M = drainOf(e);
     mb.tag(`Дренаж: ${M.n}`);
@@ -425,7 +465,7 @@ function aclBuild(e) {
       mb.tag('Гидрозатвор сухой для кондиционера');
       mb.box(q[0] - 55, q[1] - 55, q[2] - 120, q[0] + 55, q[1] + 55, q[2] + 30, '#d9dcdf');
     }
-    if (e.dest === 'pump') {
+    if (e.dest === 'pump' && !(aclAC(e) && acExact(aclAC(e)))) {
       const q = pts[0];
       mb.tag('Дренажная помпа');
       mb.box(q[0] - 60, q[1] - 40, q[2] - 30, q[0] + 60, q[1] + 40, q[2] + 30, '#f4f5f6');
@@ -516,7 +556,7 @@ XT.acl = {
       [
         e.kind === 'drain' ? 'Дренаж конденсата' : 'Фреонопровод',
         `${(aclLen(e) / 1000).toFixed(2).replace('.', ',')} м`,
-        `${ac ? cR('Блок', esc(`${ac.name || 'К'} · ${ACK[ac.kind]}`)) : cR('Блок', 'не привязан')}${e.kind === 'freon' ? cR('Медь', `${ACP[capOf(e)][0]} + ${ACP[capOf(e)][1]}`) : cR('Мин. уклон', `${(aclMinSlope(e) * 100).toFixed(1).replace('.', ',')} % (норма ≥ 1 %, лучше 2–3 %)`)}` +
+        `${ac ? cR('Блок', esc(`${ac.name || 'К'} · ${ACK[ac.kind]}`)) : cR('Блок', 'не привязан')}${e.kind === 'freon' ? cR('Медь', `${pipesOf(e)[0]} + ${pipesOf(e)[1]}`) : cR('Мин. уклон', `${(aclMinSlope(e) * 100).toFixed(1).replace('.', ',')} % (норма ≥ 1 %, лучше 2–3 %)`)}` +
           xRows(e, head) +
           (e.kind === 'drain'
             ? `<dt></dt><dd><button class="btn" data-xa="aclre">Пересчитать отметки по уклону</button></dd>`

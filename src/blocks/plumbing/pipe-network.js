@@ -53,6 +53,24 @@ function peakQ(sum, mx) {
   if (sum <= 0) return 0;
   return Math.max(mx, Math.min(sum, 1.48 * Math.pow(sum, 0.19) - 0.94));
 }
+/** The diameter for a pipe of the material mat with the flows of its outlets (l/s): the least of `ds` not under dmin whose speed at the peak flow is within the limit of the program (VMAX) — the rule of pipeHyd. */
+export function waterDn(mat, flows, dmin, ds) {
+  const Q = peakQ(
+    flows.reduce((a, b) => a + b, 0),
+    Math.max(0, ...flows)
+  );
+  const list = ds.filter(d => d >= dmin);
+  return (
+    list.find(d => (1273 * Q) / ((PIPE_DI[mat] || {})[d] || d * 0.7) ** 2 <= VMAX) || list[list.length - 1] || dmin
+  );
+}
+/** What the outlet of a wall is for (its field cfg.use) → the appliance whose flow it has. */
+const FLOW_USE = { basin: 'sink', sink: 'ksink', washer: 'washer', wc: 'wcinst', bidet: 'hyg' };
+/** The flow of an outlet of the element e, l/s (FLOWV); what the program has no flow for (a free end of an assembly) counts as the largest one of a fixture. */
+export const waterFlow = e => {
+  const v = e && FLOWV[e.kind === 'wout' ? FLOW_USE[(e.cfg || {}).use] : e.kind];
+  return v != null ? v : e && e.kind === 'manifold' ? 0 : 0.15;
+};
 // clamp spacing, мм — typical values; hot water / heating ×0.6 for PPR
 const CLAMP = {
   'PPR PN20 армированный': { 16: 500, 20: 600, 25: 750, 32: 900, 40: 1000 },

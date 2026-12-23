@@ -154,44 +154,44 @@ An assembly through the slab: a riser drawn by a vertical line leaves its level,
 | `alnWhy` | 805 | — | The reason of a refusal and what to do: nothing may change between the ports (locked parts, dockings), the slope of the sewer would be less… |
 | `alnDone` | 850 | — | The plan as the caller gets it: the new configuration, the lines «что изменится» (with the slopes as they come out) and the ids that change |
 
-### src/blocks/mep/mepm-mode.js (566 строк)
+### src/blocks/mep/mepm-mode.js (569 строк)
 
 The MEP mode as a state of the main 3D scene: the entry (the command «МЕП», «Открыть в MEP» of an assembly, «Собрать отсюда» of a fixture or a riser) and the e…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `denseMat` | 48 | — | The material of the structures in the preset «С конструкциями»: denser than the ghost of the network view |
-| `asmsOf` | 60 | — | The assemblies of a system on the current level |
-| `mepmCanOpen` | 62 | э | What the mode opens for the element e: 'asm' — an assembly («Открыть в MEP»), 'port' — an element with ports of a system («Собрать отсюда»)… (shell 2) |
-| `mepmEnterFor` | 73 | э | Enters the mode for the element e: its assembly is opened, or the assembly is started from its port (shell 1) |
-| `roomBox` | 82 | — | The box of the cut by the room of the assembly (the level): { x0, y0, x1, y1 } with a margin, or null |
-| `mepmShow` | 104 | э | Sets what is shown: 'sys' \| 'fix' \| 'all' \| 'str' (shell 1) |
-| `mepmScope` | 111 | э | Sets the cut of the view: 'room' \| 'level' \| 'house' (shell 1) |
-| `mepmEnter` | 129 | э | Enters the MEP mode (shell 1) |
-| `mepmExit` | 186 | э | Leaves the MEP mode: the view comes back as it was, the assembly is selected as one object of the project (shell 1) |
-| `mepmVariant` | 214 | э | Switches the variant of the system of the mode on the level: 'auto' — the auto route (the mode is left: it is a manual one), 'man' — the as… (shell 1) |
-| `mepmFromAuto` | 239 | э | «Открыть автотрассу в MEP»: the auto route of the system on the level becomes an assembly — its pieces and fittings become parts at their p… (shell 1) |
-| `mepmSystem` | 306 | э | Switches the system the mode assembles (the choice in the bar: «Канализация», «ХВС TECEflex», «ГВС PPR» …): the assembly of that system on… (shell 1) |
-| `portEnts` | 333 | — | The ids of the elements that have ports of the system (fixtures, risers): shown by the preset «Система + приборы» |
-| `uiHooks.v3Look` | 335 | — |  |
-| `uiHooks.v3Clip` | 350 | — |  |
-| `uiHooks.tqHold` | 362 | — | The quality of the curved surfaces stays while the mode is on (view3d/quality.js tqWatch): a zoom to a part must not rebuild the whole level |
-| `uiHooks.mepOn` | 364 | — | The generators of the auto routes ask it: the reason they do not run while the mode is on |
-| `uiHooks.v3Tap` | 368 | — |  |
-| `uiHooks.v3Hover` | 401 | — |  |
-| `uiHooks.v3Dbl` | 416 | — |  |
-| `mepmKey` | 428 | — | The keys of the mode from the whole page (capture): Esc steps the command back, then leaves the mode; B folds the palette; В (D) — «Выстави… |
-| `mepmDocChanged` | 511 | — | After the document changed by something else than the mode (undo, redo, a change of the level): the mode re-reads its assembly |
-| `afterChange(order 90)` | 517 | — | → mepmDocChanged |
-| `afterRestore(order 90)` | 518 | — | → mepmDocChanged |
-| `bus.on('mep:open')` | 519 | — |  |
-| `defineTools: mep` | 522 | — |  |
-| `defineTools: mepriser` | 533 | — | Стояк канализации POLO-KAL NG через этажи: тройники, ревизии, отверстия, связи этажей |
-| `mepmRiserStart` | 548 | — | The command «Стояк»: the MEP mode of the sewer (entered when it is off) with the command «riser» armed |
-| `initMepMode` | 555 | э | Wires the mode to the page: the keys and the switch «Архитектура / Инженерия (MEP)» of the header (shell 1) |
-| `bus.on('mep:mode') в initMepMode` | 559 | — |  |
+| `denseMat` | 49 | — | The material of the structures in the preset «С конструкциями»: denser than the ghost of the network view |
+| `asmsOf` | 61 | — | The assemblies of a system on the current level |
+| `mepmCanOpen` | 63 | э | What the mode opens for the element e: 'asm' — an assembly («Открыть в MEP»), 'port' — an element with ports of a system («Собрать отсюда»)… (shell 2) |
+| `mepmEnterFor` | 74 | э | Enters the mode for the element e: its assembly is opened, or the assembly is started from its port (shell 1) |
+| `roomBox` | 83 | — | The box of the cut by the room of the assembly (the level): { x0, y0, x1, y1 } with a margin, or null |
+| `mepmShow` | 105 | э | Sets what is shown: 'sys' \| 'fix' \| 'all' \| 'str' (shell 1) |
+| `mepmScope` | 112 | э | Sets the cut of the view: 'room' \| 'level' \| 'house' (shell 1) |
+| `mepmEnter` | 130 | э | Enters the MEP mode (shell 1) |
+| `mepmExit` | 187 | э | Leaves the MEP mode: the view comes back as it was, the assembly is selected as one object of the project (shell 1) |
+| `mepmVariant` | 215 | э | Switches the variant of the system of the mode on the level: 'auto' — the auto route (the mode is left: it is a manual one), 'man' — the as… (shell 1) |
+| `mepmFromAuto` | 240 | э | «Открыть автотрассу в MEP»: the auto route of the system on the level becomes an assembly — its pieces and fittings become parts at their p… (shell 1) |
+| `mepmSystem` | 307 | э | Switches the system the mode assembles (the choice in the bar: «Канализация», «ХВС TECEflex», «ГВС PPR» …): the assembly of that system on… (shell 1) |
+| `portEnts` | 334 | — | The ids of the elements that have ports of the system (fixtures, risers): shown by the preset «Система + приборы» |
+| `uiHooks.v3Look` | 336 | — |  |
+| `uiHooks.v3Clip` | 353 | — |  |
+| `uiHooks.tqHold` | 365 | — | The quality of the curved surfaces stays while the mode is on (view3d/quality.js tqWatch): a zoom to a part must not rebuild the whole level |
+| `uiHooks.mepOn` | 367 | — | The generators of the auto routes ask it: the reason they do not run while the mode is on |
+| `uiHooks.v3Tap` | 371 | — |  |
+| `uiHooks.v3Hover` | 404 | — |  |
+| `uiHooks.v3Dbl` | 419 | — |  |
+| `mepmKey` | 431 | — | The keys of the mode from the whole page (capture): Esc steps the command back, then leaves the mode; B folds the palette; В (D) — «Выстави… |
+| `mepmDocChanged` | 514 | — | After the document changed by something else than the mode (undo, redo, a change of the level): the mode re-reads its assembly |
+| `afterChange(order 90)` | 520 | — | → mepmDocChanged |
+| `afterRestore(order 90)` | 521 | — | → mepmDocChanged |
+| `bus.on('mep:open')` | 522 | — |  |
+| `defineTools: mep` | 525 | — |  |
+| `defineTools: mepriser` | 536 | — | Стояк канализации POLO-KAL NG через этажи: тройники, ревизии, отверстия, связи этажей |
+| `mepmRiserStart` | 551 | — | The command «Стояк»: the MEP mode of the sewer (entered when it is off) with the command «riser» armed |
+| `initMepMode` | 558 | э | Wires the mode to the page: the keys and the switch «Архитектура / Инженерия (MEP)» of the header (shell 1) |
+| `bus.on('mep:mode') в initMepMode` | 562 | — |  |
 
-### src/blocks/mep/mepm-sketch.js (197 строк)
+### src/blocks/mep/mepm-sketch.js (212 строк)
 
 The sketch of a route of the MEP mode as data of the project: thin lines drawn by hand in 3D that say where a pipe goes; «Собрать» (mepm-sketch-build.js) makes…
 
@@ -199,82 +199,89 @@ The sketch of a route of the MEP mode as data of the project: thin lines drawn b
 |---|---|---|---|
 | `skLv` | 18 | — | The key of the level worked on (the open one, or the one put in its place by withLevel) in the store of the sketches |
 | `skOf` | 20 | э | The sketch of the system sysId on the open level, or null; make — an empty one is created (shell 1) |
-| `skHas` | 30 | в | Is there anything drawn in the sketch |
+| `skHas` | 30 | э | Is there anything drawn in the sketch |
 | `skNode` | 32 | в | The node of the sketch by its id |
 | `skEdge` | 34 | в | The segment of the sketch by its id |
 | `skAt` | 36 | э | The ids of the segments at the node id (shell 1) |
 | `skPorts` | 42 | э | The ports a sketch of the system Y may be joined to on the open level: the records of mepmXPorts with { conn, dir, sink, seat (where the en… (shell 1) |
-| `skAxis` | 61 | в | The axis of the riser element e in the level: { x, y, z0, z1 } or null |
-| `skP` | 67 | в | The place of the node n now: that of the object it is snapped to (it follows the object), else its own point |
-| `skAdd` | 77 | — | A new node of the sketch at the point p (at — what it is snapped to); returns its id |
-| `skLink` | 87 | — | A segment between the nodes a and b (one between two nodes); returns its id or null |
-| `skSplit` | 96 | в | Divides the segment id at the point p: a node on it (a branch may start there); returns the id of the node |
-| `skSweep` | 106 | — | Drops the nodes that no segment holds |
-| `skDelEdge` | 111 | в | Deletes the segment id with the nodes nothing holds any more |
-| `skDelNode` | 116 | в | Deletes the vertex id: a vertex between two segments joins them into one, at a branch or at an end its segments go with it |
-| `skMove` | 128 | э | Moves the vertex id to the point p; at — what it is snapped to now (null — nothing: the end is let go) (shell 1) |
-| `skDetach` | 157 | в | Lets the end id go from the object it is snapped to: it stays where it is |
-| `skAddLine` | 167 | э | Adds a line to the sketch: pts — [{ p, at? (shell 1) |
-| `bus.on('level:copy')` | 182 | — | the sketches of a level go with its copy (the ends are let go: the fixtures are not copied with a level) and with the level itself |
-| `bus.on('level:del')` | 195 | — |  |
+| `skAxis` | 63 | в | The axis of the riser element e in the level: { x, y, z0, z1 } or null |
+| `skP` | 69 | э | The place of the node n now: that of the object it is snapped to (it follows the object), else its own point |
+| `skAdd` | 80 | — | A new node of the sketch at the point p (at — what it is snapped to); returns its id |
+| `skLink` | 90 | — | A segment between the nodes a and b (one between two nodes); returns its id or null |
+| `skSection` | 99 | в | The segments of the line of the segment id between two branches (or ends): the vertices of two segments are passed |
+| `skSplit` | 111 | в | Divides the segment id at the point p: a node on it (a branch may start there); returns the id of the node |
+| `skSweep` | 121 | — | Drops the nodes that no segment holds |
+| `skDelEdge` | 126 | в | Deletes the segment id with the nodes nothing holds any more |
+| `skDelNode` | 131 | в | Deletes the vertex id: a vertex between two segments joins them into one, at a branch or at an end its segments go with it |
+| `skMove` | 143 | э | Moves the vertex id to the point p; at — what it is snapped to now (null — nothing: the end is let go) (shell 1) |
+| `skDetach` | 172 | в | Lets the end id go from the object it is snapped to: it stays where it is |
+| `skAddLine` | 182 | э | Adds a line to the sketch: pts — [{ p, at? (shell 1) |
+| `bus.on('level:copy')` | 197 | — | the sketches of a level go with its copy (the ends are let go: the fixtures are not copied with a level) and with the level itself |
+| `bus.on('level:del')` | 210 | — |  |
 
-### src/blocks/mep/mepm-sketch-build.js (431 строк)
+### src/blocks/mep/mepm-sketch-build.js (510 строк)
 
 «Собрать»: the sketch of a route (mepm-sketch.js) becomes an assembly of the series
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `seriesOf` | 38 | в | The description of the series of the system Y for the solver, or null when the system has none (`route` of asmSystem) |
-| `skGraph` | 44 | — | The graph of the sketch sk for the solver: the nodes at their places now, with the ports they are snapped to |
-| `widen` | 90 | — | The outlet of the node q becomes DN q.wide.dn: its own larger side, or the end of a reducer set right behind it (add — the parts and the do… |
-| `dnNotes` | 122 | — | The remarks about the diameters of the outlets that may have a larger pipe: [{ code: 'dn', node, keep, msg, over }] |
-| `isHand` | 164 | — | Is the part pt of an assembly made by a sketch one the solver must not touch: changed by hand, locked, or put in by hand (a fastener is not… |
-| `skNearEdge` | 166 | — | The segment of the graph nearest to the point p: { edge, s (how far along it) } |
-| `partMap` | 182 | в | The part pt (its place in the axes W of an assembly) moved to the axes of the level (back: from the level into them): a copy |
-| `skSolveSteps` | 198 | — | Solves the sketch of the system sysId of the open level without a change of the document, by portions: a generator that yields { ok, all }… |
-| `autoOn` | 247 | — | Is the auto route of the system Y the variant that lies on the level now |
-| `skSolve` | 249 | э | skSolveSteps in one go (shell 1) |
-| `skBuild` | 259 | э | «Собрать»: assembles the sketch of the system of the mode on the open level by one undo step (shell 1) |
-| `skBuildAsync` | 269 | в | skBuild by portions, so that the page is not held: tell({ ok, all }) after every portion; o.stop set to true (or a change of the document)… |
-| `skCommit` | 286 | э | Writes the solution s of the sketch (skSolve) to the document by one undo step; depth — the length of the undo list the steps after it are… |
+| `seriesOf` | 39 | в | The description of the series of the system Y for the solver, or null when the system has none (`route` of asmSystem) |
+| `skGraph` | 45 | — | The graph of the sketch sk for the solver: the nodes at their places now, with the ports they are snapped to |
+| `widen` | 111 | — | The outlet of the node q becomes DN q.wide.dn: its own larger side, or the end of a reducer set right behind it (add — the parts and the do… |
+| `dnNotes` | 143 | — | The remarks about the diameters of the outlets that may have a larger pipe: [{ code: 'dn', node, keep, msg, over }] |
+| `isHand` | 185 | — | Is the part pt of an assembly made by a sketch one the solver must not touch: changed by hand, locked, or put in by hand (a fastener is not… |
+| `skNearEdge` | 187 | — | The segment of the graph nearest to the point p: { edge, s (how far along it) } |
+| `partMap` | 203 | в | The part pt (its place in the axes W of an assembly) moved to the axes of the level (back: from the level into them): a copy |
+| `skSolveSteps` | 219 | — | Solves the sketch of the system sysId of the open level without a change of the document, by portions: a generator that yields { ok, all }… |
+| `turnsOf` | 275 | в | How the turns of the lines of the system are made: 'auto' — by bends of the pipe where they have room, else by elbows (the property «Поворо… |
+| `autoOn` | 281 | — | Is the auto route of the system Y the variant that lies on the level now |
+| `skSolve` | 283 | э | skSolveSteps in one go (shell 1) |
+| `skBuild` | 293 | э | «Собрать»: assembles the sketch of the system of the mode on the open level by one undo step (shell 1) |
+| `pairSum` | 307 | — | The answer of «Собрать» for the system sysId of those assembled together (all: Map(system → the answer of skCommit)): the reasons of the ho… |
+| `skBuildAsync` | 328 | в | skBuild by portions, so that the page is not held: tell({ ok, all }) after every portion; o.stop set to true (or a change of the document)… |
+| `skCommit` | 361 | э | Writes the solution s of the sketch (skSolve) to the document by one undo step; depth — the length of the undo list the steps after it are… |
 
-### src/blocks/mep/mepm-sketch-ed.js (671 строк)
+### src/blocks/mep/mepm-sketch-ed.js (810 строк)
 
 The tool «Эскиз» of the MEP mode: a route drawn by clicks in 3D as a thin line of the colour of the system, its picture over the scene, the editing of a drawn…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `MSK` | 39 | э | The state of the tool (not a part of the document): sel — the selected vertex { n } or segment { e }, drag — the vertex being dragged, focu… (shell 1) |
-| `skUnit` | 41 | — | The unit vector of v |
-| `skSub` | 46 | — | The vector a − b |
-| `skGo` | 48 | — | The point p moved by k along the vector d |
-| `skLenOf` | 50 | — | The length of a vector |
-| `skCur` | 52 | — | The sketch of the system of the mode on the open level (or null) |
-| `portsNow` | 54 | — | The ports of the level for the snaps and the places of the ends (memo by the version of the document) |
-| `skPx` | 64 | — | The distance on the screen from the cursor to the point p of the level, px |
-| `onLine` | 70 | — | The point of the line a + d·t nearest to the ray of the cursor: { t, p } or null (the line goes along the ray) |
-| `onSeg` | 82 | — | The nearest point of the segment a–b to the ray of the cursor with the distance on the screen: { p, d, t (0…1) } |
-| `axesAt` | 92 | — | The directions the next piece may be held along from the point P0: the vertical, the azimuths of the walls near it, the direction of the po… |
-| `skSnap` | 117 | — | What the cursor points at for the sketch: { p, kind: 'port' \| 'axis' \| 'node' \| 'edge' \| 'line' \| 'surf' \| 'plane', at? |
-| `skSnap0` | 127 | — | The work of skSnap; free — no objects: the axes, the surfaces, the plane |
-| `skInRoom` | 224 | — | The test of a hit of the ray d for hit3: a surface seen from a room of the open level (its floor, its ceiling, the inner face of its wall) |
-| `skMm` | 241 | — | A height or a length for a caption: «+120», «1240» |
-| `MSKV` | 244 | в | What the tool asks of the editor of the mode (mepm-ed.js fills it: the refresh, the hint, the end of a command, the look at a point) — the… |
-| `skDo` | 246 | — | One undo step over the sketch of the system of the mode: fn(sk, ports) |
-| `skFinish` | 258 | — | Ends the line being drawn: it goes into the sketch by one undo step; the tool waits for the next one |
-| `MSK_HINT` | 277 | в | The hint the tool starts with |
-| `MEP_SKETCH` | 279 | в | The tool «Эскиз» for the table of the commands of the editor (mepm-ed.js, MEP_VIEW.tools) |
-| `skHidden` | 338 | — | Which segments of the sketch sk are not shown: all of them when it is hidden, those assembled after «Собрать» (off = 2: the pipes stand in… |
-| `skShort` | 346 | — | A reason in a few words for the 3D window (the whole one is in the card) |
-| `skPick` | 377 | — | The vertex or the segment of the sketch under the cursor: { n } \| { e, p } \| null; noEdge — only the vertices |
-| `skSelect` | 405 | э | Selects a vertex or a segment of the sketch (null — nothing) (shell 1) |
-| `skCmd` | 411 | э | A command of the card of the sketch: 'skbuild' \| 'skdel' \| 'skvert' \| 'skfree' \| 'skhide' \| 'skclear' \| 'sklook' (arg — 'p<i>' a reason, 'n… (shell 1) |
-| `skDragOn` | 483 | в | Drags a vertex of the sketch with the pointer over the canvas el of the 3D window: the camera does not turn, the vertex is snapped as a new… |
-| `skDraw` | 548 | — | Draws the sketch over the 3D window: g — the context of the overlay, U — { seg(a, b, width, style, dash) and label(p, text, background) by… |
-| `skInfo` | 636 | в | The data of the card of the sketch for the panel (mepm-ui.js): null — nothing is drawn and the tool is off |
-| `skReset` | 657 | в | Forgets what was selected and shown (the mode is entered or left, another system) |
-| `skTap` | 661 | в | A click without a command: a vertex or a segment of the sketch under it is selected (parts of the assembly have the priority over segments:… |
-| `skCanvas` | 671 | в | The 3D window of the scene the dragging listens to |
+| `MSK` | 43 | э | The state of the tool (not a part of the document): sel — the selected vertex { n } or segment { e }, drag — the vertex being dragged, focu… (shell 1) |
+| `skUnit` | 45 | — | The unit vector of v |
+| `skSub` | 50 | — | The vector a − b |
+| `skGo` | 52 | — | The point p moved by k along the vector d |
+| `skLenOf` | 54 | — | The length of a vector |
+| `skCur` | 56 | — | The sketch of the system of the mode on the open level (or null) |
+| `portsNow` | 58 | — | The ports of the level for the snaps and the places of the ends (memo by the version of the document) |
+| `skPx` | 68 | — | The distance on the screen from the cursor to the point p of the level, px |
+| `onLine` | 74 | — | The point of the line a + d·t nearest to the ray of the cursor: { t, p } or null (the line goes along the ray) |
+| `onSeg` | 86 | — | The nearest point of the segment a–b to the ray of the cursor with the distance on the screen: { p, d, t (0…1) } |
+| `axesAt` | 96 | — | The directions the next piece may be held along from the point P0: the vertical, the azimuths of the walls near it, the direction of the po… |
+| `skSnap` | 121 | — | What the cursor points at for the sketch: { p, kind: 'port' \| 'axis' \| 'node' \| 'edge' \| 'line' \| 'surf' \| 'plane', at? |
+| `skSnap0` | 131 | — | The work of skSnap; free — no objects: the axes, the surfaces, the plane |
+| `skForeign` | 230 | — | A line of the other water under the cursor: { kind: 'edge', edge, tw: true … } — a pair of the cold water while the hot one is drawn (the b… |
+| `skInRoom` | 256 | — | The test of a hit of the ray d for hit3: a surface seen from a room of the open level (its floor, its ceiling, the inner face of its wall) |
+| `skMm` | 273 | — | A height or a length for a caption: «+120», «1240» |
+| `MSKV` | 276 | в | What the tool asks of the editor of the mode (mepm-ed.js fills it: the refresh, the hint, the end of a command, the look at a point) — the… |
+| `skDo` | 278 | — | One undo step over the sketch of the system of the mode: fn(sk, ports) |
+| `skFinish` | 290 | — | Ends the line being drawn: it goes into the sketch by one undo step; the tool waits for the next one |
+| `skPairLine` | 310 | — | Puts the line pts in the sketch of the cold water as a pair (mepm-sketch-pair.js), by one undo step |
+| `skJoinWhy` | 322 | — | May the end s of a line be joined as it is drawn now: '' or why not (a pair goes on from a pair, a single line — from a line of its medium) |
+| `MSK_HINT` | 340 | в | The hint the tool starts with |
+| `MEP_SKETCH` | 342 | в | The tool «Эскиз» for the table of the commands of the editor (mepm-ed.js, MEP_VIEW.tools) |
+| `skHidden` | 414 | — | Which segments of the sketch sk are not shown: all of them when it is hidden, those assembled after «Собрать» (off = 2: the pipes stand in… |
+| `skShort` | 422 | — | A reason in a few words for the 3D window (the whole one is in the card) |
+| `skPick` | 455 | — | The vertex or the segment of the sketch under the cursor: { n } \| { e, p } \| null; noEdge — only the vertices |
+| `skSelect` | 483 | э | Selects a vertex or a segment of the sketch (null — nothing) (shell 1) |
+| `skCmd` | 489 | э | A command of the card of the sketch: 'skbuild' \| 'skdel' \| 'skvert' \| 'skfree' \| 'skhide' \| 'skclear' \| 'sklook' (arg — 'p<i>' a reason, 'n… (shell 1) |
+| `skDragOn` | 595 | в | Drags a vertex of the sketch with the pointer over the canvas el of the 3D window: the camera does not turn, the vertex is snapped as a new… |
+| `skDraw` | 660 | — | Draws the sketch over the 3D window: g — the context of the overlay, U — { seg(a, b, width, style, dash) and label(p, text, background) by… |
+| `skHasMate` | 767 | — | Has the element of the port `at` an outlet of the other medium of the pair |
+| `skInfo` | 769 | в | The data of the card of the sketch for the panel (mepm-ui.js): null — nothing is drawn and the tool is off |
+| `skReset` | 796 | в | Forgets what was selected and shown (the mode is entered or left, another system) |
+| `skTap` | 800 | в | A click without a command: a vertex or a segment of the sketch under it is selected (parts of the assembly have the priority over segments:… |
+| `skCanvas` | 810 | в | The 3D window of the scene the dragging listens to |
 
 ### src/blocks/mep/mepm-widen.js (150 строк)
 
@@ -287,7 +294,7 @@ The tool «Эскиз» of the MEP mode: a route drawn by clicks in 3D as a thin
 | `mepmWiden` | 59 | в | Lays the branch b (mepmNarrow) of the assembly a (the document is changed: the caller owns the undo step) by the larger pipe |
 | `mepmSkEnd` | 146 | в | The node of the sketch whose end stands at the outlet of the branch b, when the assembly e is the one the sketch has made, or null |
 
-### src/blocks/mep/mepm-ui.js (1039 строк)
+### src/blocks/mep/mepm-ui.js (1060 строк)
 
 The panels of the MEP mode over the main 3D window (TASK-mui1 — the simple layout): one compact row of the mode at the top (the switch «Архитектура / MEP», the…
 
@@ -314,17 +321,17 @@ The panels of the MEP mode over the main 3D window (TASK-mui1 — the simple lay
 | `asmHTML` | 513 | — | The block of the assembly, folded (details; the click on its line unfolds it): the line — the name and the count of the remarks; inside — t… |
 | `mepmAlignHTML` | 576 | — | The card of the command «Выставить» (T — the command): the step, the parts that may change, the lines «что изменится» of the plan with «При… |
 | `mepmSkHTML` | 610 | — | The card of the sketch: what is drawn, the actions with the vertex or the segment selected, «Собрать» and its results — the reasons and the… |
-| `mepmProgress` | 685 | — | The strip of a long assembling by the sketch: s — { ok, all } (the lines assembled and all of them), null — it is over |
-| `mepmSideDraw` | 696 | — | Refreshes the property panel (right) |
-| `mepmBarDraw` | 737 | — | Refreshes the mepmBarDraw of the mode (the variants, the auto route button) and marks the active command; redraws the palette marks |
-| `mepmHintSet` | 786 | — | Shows a hint of the command in the line at the bottom |
-| `mepmPalToggle` | 797 | в | Folds or unfolds the palette of the series (the button of the palette, the key B); on — unfold, omitted — the other way |
-| `mepmDynOpen` | 804 | — | Opens the field of the typed number with the first character (the length of a line, the angle of the turn of a part) |
-| `mepmSelPart` | 834 | — | The part of the selection the panel shows (one selected part), or null |
-| `mepmBind` | 839 | — | Wires the panels of the mode (delegation on the root) |
-| `mepmSysSel` | 944 | — | The choice of the system in the bar: the systems of the assemblies (the sewer, the water by medium and series), the current one selected |
-| `mepmUIOn` | 957 | в | Builds the panels of the mode over the 3D window |
-| `mepmUIOff` | 1034 | в | Removes the panels of the mode |
+| `mepmProgress` | 705 | — | The strip of a long assembling by the sketch: s — { ok, all } (the lines assembled and all of them), null — it is over |
+| `mepmSideDraw` | 716 | — | Refreshes the property panel (right) |
+| `mepmBarDraw` | 757 | — | Refreshes the mepmBarDraw of the mode (the variants, the auto route button) and marks the active command; redraws the palette marks |
+| `mepmHintSet` | 806 | — | Shows a hint of the command in the line at the bottom |
+| `mepmPalToggle` | 817 | в | Folds or unfolds the palette of the series (the button of the palette, the key B); on — unfold, omitted — the other way |
+| `mepmDynOpen` | 824 | — | Opens the field of the typed number with the first character (the length of a line, the angle of the turn of a part) |
+| `mepmSelPart` | 854 | — | The part of the selection the panel shows (one selected part), or null |
+| `mepmBind` | 859 | — | Wires the panels of the mode (delegation on the root) |
+| `mepmSysSel` | 965 | — | The choice of the system in the bar: the systems of the assemblies (the sewer, the water by medium and series), the current one selected |
+| `mepmUIOn` | 978 | в | Builds the panels of the mode over the 3D window |
+| `mepmUIOff` | 1055 | в | Removes the panels of the mode |
 
 ### src/blocks/mep/mepm-view.js (679 строк)
 

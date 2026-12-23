@@ -3258,5 +3258,28 @@
   ],
   "1906-hv1-ahu-browser.test.js": [
     "hvac"
+  ],
+  "1880-wa1-water-sketch.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1881-wa1-random-water.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1882-wa1-water-browser.test.js": [
+    "mep",
+    "assembly",
+    "plumbing"
+  ],
+  "1900-ac1-ducted-by-drawing.test.js": [
+    "hvac",
+    "catalog"
+  ],
+  "1901-ac1-ducted-browser.test.js": [
+    "hvac",
+    "catalog"
   ]
 }

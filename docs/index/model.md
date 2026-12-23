@@ -162,7 +162,7 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `dropBadEnts` | 201 | э | Removes the elements that are not fit to live in the document (NaN, beyond ±10 km) after an import or the agent; they go to the quarantine… (io 1) |
 | `pushUndo` | 214 | э | (building 17, shell 16, views 11, plumbing 10, hvac 8, furniture 7, drafting 6, electrical 6, finishes 4, mep 4, io 3, agent 2, assembly 2, commands 1, heating 1, routing 1, spec 1, uikit 1, view3d 1) |
 | `undoJoin` | 226 | э | Joins the undo steps taken after the stack had `depth` entries into one: the first of them (the state before the whole action) stays, so on… (mep 2, plumbing 1) |
-| `undoBack` | 233 | э | Takes back everything done after the undo stack had `depth` entries and forgets it (an action of several steps that failed midway) (mep 1) |
+| `undoBack` | 233 | э | Takes back everything done after the undo stack had `depth` entries and forgets it (an action of several steps that failed midway) (mep 2) |
 | `undo` | 242 | э | (shell 6, commands 1, drafting 1, mep 1, plumbing 1) |
 | `redo` | 252 | э | (shell 4, commands 1, mep 1, plumbing 1) |
 | `fileUnsaved` | 265 | э | True while there are changes that are not saved to a file (a .kontur / JSON, opened from a file, or a new empty project counts as saved) (io 1, shell 1) |

@@ -13,7 +13,7 @@
  */
 import { S, documentState, ensureLayer } from '../../core/document.js';
 import { P, plural } from '../../core/geom.js';
-import { changed, pushUndo, undoJoin } from '../../core/history.js';
+import { changed, pushUndo, undoBack, undoJoin } from '../../core/history.js';
 import { entsPush, entsSet, newId } from '../../core/model-api.js';
 import {
   asmNew,
@@ -29,6 +29,7 @@ import {
 import { byId } from '../building/index.js';
 import { log } from '../uikit/index.js';
 import { MEPM } from './mepm-core.js';
+import { pairHome, pairSystems, pairTwins, pressHand, pressPort, pressRoots } from './mepm-sketch-pair.js';
 import { skAxis, skHas, skOf, skP, skPorts } from './mepm-sketch.js';
 import { SIMK, simHyd, simNum } from './mepsim-core.js';
 
@@ -41,8 +42,9 @@ export function seriesOf(Y) {
   return SKB.get(Y.id);
 }
 /** The graph of the sketch sk for the solver: the nodes at their places now, with the ports they are snapped to. old — the assembly the sketch has made before. */
-function skGraph(Y, sk, old) {
+function skGraph(Y, sk, old, hand = []) {
   const ports = skPorts(Y, old ? old.id : null);
+  const press = !Y.route.gravity;
   // no line goes into a riser over the highest outlet
   const zTop = Math.ceil(Math.max(0, ...sk.nodes.map(n => (n.at && !n.at.ax ? skP(n, ports)[2] : 0))));
   const add = { parts: [], ext: [] };
@@ -66,6 +68,11 @@ function skGraph(Y, sk, old) {
       return q;
     }
     const x = ports.get(n.at.ent + ':' + n.at.port);
+    if (press) {
+      if (x) q.port = { ...pressPort(Y, x, e), ...pressHand(Y, old, n.at, hand) };
+      else if (n.at.tw != null) q.id = n.id;
+      return q;
+    }
     if (x)
       q.port = {
         sink: x.sink,
@@ -84,7 +91,21 @@ function skGraph(Y, sk, old) {
     }
     return q;
   });
-  return { nodes, edges: sk.edges.map(e => ({ ...e })), add };
+  const g = { nodes, edges: sk.edges.map(e => ({ ...e })), add, notes: [], probs: [] };
+  if (press) {
+    const t = pairTwins(Y, g, ports);
+    g.probs = t.probs;
+    g.tw = t.any;
+    // the vertices joined to a pair are the vertices of its twin
+    const at = new Map(sk.nodes.filter(n => n.at && n.at.tw != null).map(n => [n.id, 1000000 + n.at.tw]));
+    if (t.any && at.size) {
+      const has = new Set(g.nodes.map(n => n.id)),
+        to = id => (at.has(id) && has.has(at.get(id)) ? at.get(id) : id);
+      for (const e of g.edges) Object.assign(e, { a: to(e.a), b: to(e.b) });
+    }
+    g.notes = pressRoots(g);
+  }
+  return g;
 }
 /** The outlet of the node q becomes DN q.wide.dn: its own larger side, or the end of a reducer set right behind it (add — the parts and the dockings that come with it). */
 function widen(Y, q, add) {
@@ -197,21 +218,22 @@ export function partMap(pt, W, back) {
  */
 function* skSolveSteps(sysId) {
   const Y = asmSys(sysId),
-    sk = skOf(sysId);
-  if (!skHas(sk)) return { err: 'Эскиза нет: нарисуйте линию инструментом «Эскиз»' };
+    pair = pairSystems(sysId),
+    // the other medium of a pair may have no line of its own
+    sk = skOf(sysId) || (pair.length > 1 ? { seq: 1, nodes: [], edges: [] } : null);
+  if (!skHas(sk) && pair.length < 2) return { err: 'Эскиза нет: нарисуйте линию инструментом «Эскиз»' };
   const R = seriesOf(Y);
   if (!R) return { err: `Сборка по эскизу для системы «${Y ? Y.n : sysId}» пока не сделана: соберите узел вручную` };
   const old = sk.built && sk.built.asm != null ? byId(sk.built.asm) : null;
   const live = old && old.parts && old.links ? old : null;
-  const g = skGraph(Y, sk, live);
-  const kept = [],
+  const kept = live ? live.parts.filter(isHand).map(pt => partMap(pt, asmW(live))) : [],
     fixed = [];
+  const g = skGraph(Y, sk, live, kept);
   if (live) {
-    const W = asmW(live);
-    for (const pt of live.parts) {
-      if (!isHand(pt)) continue;
-      const q = partMap(pt, W);
-      kept.push(q);
+    const ends = new Set(g.nodes.map(n => n.port && n.port.hand).filter(Boolean));
+    for (const q of kept) {
+      // a fitting on an outlet is the end of its line
+      if (ends.has(q.id)) continue;
       const c = Y.kit.ports(q).reduce((s, x, i, a) => s.map((v, k) => v + x.p[k] / a.length), [0, 0, 0]);
       const at = skNearEdge(g, c);
       // a part set aside by hand far from the lines is no part of the way
@@ -224,7 +246,12 @@ function* skSolveSteps(sysId) {
   // the auto route of the level is put aside with the assembly (skCommit): it is no obstacle
   const skip = new Set(live ? [live.id] : []);
   if (autoOn(Y)) for (const e of Y.autoEnts()) skip.add(e.id);
-  const o = { fixed, old: new Map(Object.entries(chains)), skip, live: live ? live.id : null };
+  // the other medium of the pair is assembled after this one: its old pipes give way
+  for (const id of pair.slice(pair.indexOf(sysId) + 1)) {
+    const b = (skOf(id) || {}).built;
+    if (b && b.asm != null) skip.add(b.asm);
+  }
+  const o = { turns: turnsOf(sysId), fixed, old: new Map(Object.entries(chains)), skip, live: live ? live.id : null };
   const all = g.nodes.filter(n => n.port && !n.port.sink).length;
   const it = routeSteps(R, g, Y.route.env(skip), o);
   let s = it.next();
@@ -240,8 +267,15 @@ function* skSolveSteps(sysId) {
       r.parts.push({ ...x.pt, sk: e ? e.id : null });
       r.ext.push(...g.add.ext.filter(q => q.part === x.pt.id));
     }
-  r.notes.unshift(...dnNotes(Y, g, r));
+  r.notes.unshift(...dnNotes(Y, g, r), ...g.notes);
+  r.probs.push(...g.probs);
   return { r, g, old: live, kept, Y, sk };
+}
+/** How the turns of the lines of the system are made: 'auto' — by bends of the pipe where they have room, else by elbows (the property «Повороты» of a pipe); a pair keeps it in the sketch of the cold water. */
+export function turnsOf(sysId) {
+  const C = pairHome(asmSys(sysId)),
+    k = (C && skOf(C.id)) || skOf(sysId);
+  return (k && k.turns) || 'elbow';
 }
 /** Is the auto route of the system Y the variant that lies on the level now. */
 const autoOn = Y => !!(Y && Y.var && asmVariantOf(Y.var) === 'auto' && Y.autoEnts && Y.autoEnts().length);
@@ -257,8 +291,33 @@ export function skSolve(sysId) {
  * «Собрать»: assembles the sketch of the system of the mode on the open level by one undo step. Returns { ok (is anything assembled), asm (the id), sum, probs, notes } or { err }.
  */
 export function skBuild(sysId = MEPM.sysId) {
-  const s = skSolve(sysId);
-  return s.err ? s : skCommit(sysId, s);
+  const depth = documentState.undoS.length,
+    all = new Map();
+  for (const id of pairSystems(sysId)) {
+    const s = skSolve(id);
+    if (s.err) {
+      if (all.size) undoBack(depth);
+      return s;
+    }
+    all.set(id, skCommit(id, s, depth));
+  }
+  return pairSum(sysId, all);
+}
+/** The answer of «Собрать» for the system sysId of those assembled together (all: Map(system → the answer of skCommit)): the reasons of the hot line of a pair are told with the cold one. */
+function pairSum(sysId, all) {
+  const r = all.get(sysId);
+  if (all.size < 2) return r;
+  if (r.asm != null) MEPM.asm = r.asm;
+  const [a, b] = [...all.keys()].map(id => skOf(id).built),
+    med = asmSys([...all.keys()][1]).medN;
+  const map = q => ({ ...q, msg: `${med}: ${q.msg}`, edges: q.edges.map(e => e.replace(/^t/, '')) });
+  if (a && b) {
+    const own = q => q.edges.some(e => /^t/.test(e));
+    a.probs.push(...b.probs.filter(own).map(map));
+    a.notes.push(...b.notes.filter(own).map(map));
+    a.mate = { n: med, ...b.sum };
+  }
+  return { ...r, probs: skOf(sysId).built.probs, notes: skOf(sysId).built.notes, all: Object.fromEntries(all) };
 }
 /** The portions of skBuildAsync, ms: how long the page may be held in a row. */
 const SKB_SLICE = 60;
@@ -267,17 +326,33 @@ const SKB_SLICE = 60;
  * answer of skBuild, or { err, stop: true } when it was stopped. The assembly is the same as that of skBuild.
  */
 export async function skBuildAsync(sysId, tell, o = {}) {
-  const it = skSolveSteps(sysId),
-    ver = documentState.docVer;
-  for (;;) {
-    const t0 = performance.now();
-    let s = it.next();
-    while (!s.done && performance.now() - t0 < SKB_SLICE) s = it.next();
-    if (s.done) return s.value.err ? s.value : skCommit(sysId, s.value, o.depth);
-    tell(s.value);
-    await new Promise(r => setTimeout(r, 0));
-    if (o.stop || documentState.docVer !== ver) return { err: 'Сборка остановлена: ничего не изменено', stop: true };
+  const depth = o.depth ?? documentState.undoS.length,
+    all = new Map();
+  for (const id of pairSystems(sysId)) {
+    const it = skSolveSteps(id),
+      ver = documentState.docVer;
+    for (;;) {
+      const t0 = performance.now();
+      let s = it.next();
+      while (!s.done && performance.now() - t0 < SKB_SLICE) s = it.next();
+      if (s.done) {
+        if (s.value.err) {
+          if (all.size) undoBack(depth);
+          return s.value;
+        }
+        all.set(id, skCommit(id, s.value, depth));
+        break;
+      }
+      tell(s.value);
+      await new Promise(r => setTimeout(r, 0));
+      if (o.stop || documentState.docVer !== ver) {
+        // the first thread of a pair that is in the document already goes back
+        if (all.size) undoBack(depth);
+        return { err: 'Сборка остановлена: ничего не изменено', stop: true };
+      }
+    }
   }
+  return pairSum(sysId, all);
 }
 /**
  * Writes the solution s of the sketch (skSolve) to the document by one undo step; depth — the length of the undo list the steps after it are joined into one. inner — a part of a larger
@@ -293,8 +368,9 @@ export function skCommit(sysId, s, depth = documentState.undoS.length, inner = f
         `Автотрасса этажа убрана в память проекта (${v.out}): система собирается по эскизу. Переключатель — «Авто / Вручную»`
       );
   }
-  const { r, g, kept, sk } = s;
+  const { r, g, kept } = s;
   if (!inner) pushUndo();
+  const sk = skOf(sysId) || Object.assign(skOf(sysId, true), s.sk);
   let a = s.old ? byId(s.old.id) : null;
   // the tees chosen on the axes of the risers
   const at = new Map();
@@ -346,11 +422,12 @@ export function skCommit(sysId, s, depth = documentState.undoS.length, inner = f
       entsPush(a);
     }
     const W = asmW(a);
-    const clamps = (a.parts || []).filter(p => p.prm.host && has.has(p.prm.host));
+    const clamps = (a.parts || []).filter(p => p.prm.host && !p.prm.auto && has.has(p.prm.host));
     a.parts = [...parts.map(p => partMap(p, W, true)), ...clamps];
     a.links = links;
     a.ext = ext;
     if (Y.settle) Y.settle(a);
+    if (Y.route.finish) Y.route.finish(a);
   } else if (a) {
     a.parts = [];
     a.links = [];
@@ -367,12 +444,13 @@ export function skCommit(sysId, s, depth = documentState.undoS.length, inner = f
       const p = x[0].to.tap;
       if (t) memo.start = `${p.a != null ? 'a' + p.a : p.dir}:${t[1]}`;
     }
-    chains[c.id] = { key: c.key, memo };
+    chains[c.id] = { key: c.key, memo, ...(memo.pts ? { edges: c.edges, d: c.d } : {}) };
   }
   const pipes = r.parts.filter(p => p.prm.len != null);
   const live = new Set(g.edges.map(e => e.id));
   sk.built = {
     asm: a ? a.id : null,
+    ...(g.tw ? { tw: 1 } : {}),
     chains,
     done: r.chains.filter(c => c.ok).flatMap(c => c.edges),
     probs: r.probs.map(p => ({
@@ -413,7 +491,8 @@ export function skCommit(sysId, s, depth = documentState.undoS.length, inner = f
     sk.built.asm = null;
   }
   // the pipes are seen now: the lines assembled are hidden, those that are not stay
-  if (sk.built.sum.ok) sk.off = 2;
+  if (!sk.edges.length && !a) delete sk.off;
+  else if (sk.built.sum.ok) sk.off = 2;
   else delete sk.off;
   if (inner) return { ok: sk.built.sum.ok > 0, asm: sk.built.asm, sum: sk.built.sum };
   changed();

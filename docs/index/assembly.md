@@ -10,11 +10,11 @@ The core of an assembly by ports: pure operations on a configuration c = { parts
 |---|---|---|---|
 | `asmSub` | 25 | э | The difference a − b of two 3D vectors (plumbing 1) |
 | `asmDot` | 27 | э | The dot product of two 3D vectors (plumbing 1) |
-| `asmCross` | 29 | в | The cross product of two 3D vectors |
-| `asmUnit` | 31 | в | A 3D vector of the unit length (a zero vector stays zero) |
-| `asmAt` | 36 | в | The point A moved along the direction d by s |
+| `asmCross` | 29 | э | The cross product of two 3D vectors |
+| `asmUnit` | 31 | э | A 3D vector of the unit length (a zero vector stays zero) |
+| `asmAt` | 36 | э | The point A moved along the direction d by s |
 | `asmRotP` | 38 | в | The point p turned about the axis d (a unit vector) through the point A by the angle a, radians |
-| `asmSegGap` | 51 | в | The smallest distance between two segments [a1, b1] and [a2, b2] in 3D |
+| `asmSegGap` | 51 | э | The smallest distance between two segments [a1, b1] and [a2, b2] in 3D |
 | `asmR3` | 89 | э | A point rounded to 0.001 mm (plumbing 1) |
 | `asmR6` | 91 | э | A vector rounded to 6 digits (plumbing 1) |
 | `asmFrame` | 93 | — | Default frame for the flow axis d: [d, branch, top] — the top up (Z, or Y for a vertical axis), the branch across (top × d) |
@@ -126,7 +126,7 @@ The port of an assembly part, the registry of the joint rules and the registry o
 | `asmJointOf` | 64 | э | The verdict of the joint of two ports: { st: 'ok' \| 'via' \| 'bad' \| 'free', why, via, seat, rule } (mep 3, plumbing 3, shell 1) |
 | `asmJoints` | 79 | э | The registered joint rules as [{ a, b, n }] (for the help and the tests) (shell 1) |
 | `asmSystem` | 100 | э | Registers a system of assembly parts (the same id replaces the earlier record) (plumbing 3) |
-| `asmSys` | 105 | э | The record of a system by id (or null) (mep 6, plumbing 1, shell 1) |
+| `asmSys` | 105 | э | The record of a system by id (or null) (mep 7, plumbing 2, shell 1) |
 | `asmSystems` | 107 | э | The ids of the registered systems, in the order of registration (mep 1, shell 1) |
 
 ### src/blocks/assembly/asm-route-fit.js (771 строк)
@@ -135,11 +135,11 @@ One chain of a route without branches: from the port of the sink (a socket that 
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `rtAngle` | 23 | в | The angle between two unit vectors, degrees |
-| `rtLen` | 25 | в | The length of a vector |
+| `rtAngle` | 23 | э | The angle between two unit vectors, degrees |
+| `rtLen` | 25 | э | The length of a vector |
 | `rtTurn` | 27 | — | The unit vector u turned towards v (in their plane) by deg degrees; u itself when the two are parallel |
 | `levelDir` | 39 | — | The level direction of the azimuth az (degrees) that rises by the slope s |
-| `rtAz` | 44 | в | The azimuth of a vector in the plan, degrees 0…360 |
+| `rtAz` | 44 | э | The azimuth of a vector in the plan, degrees 0…360 |
 | `azDiff` | 49 | в | The difference of two azimuths, degrees 0…180 |
 | `templateDirs` | 60 | — | The unit directions of a template (against the flow) |
 | `layTemplate` | 105 | — | Lays a template out from the point P0: x = { s, yaw: [], L: [] } |
@@ -149,7 +149,7 @@ One chain of a route without branches: from the port of the sink (a socket that 
 | `templateRise` | 379 | в | How much the template T can rise from its start to its end, by the lengths drawn (T.est): { lo, hi } mm — with the least slope and the shor… |
 | `chainDeflection` | 390 | в | The largest turn of a joint of a chain that is laid out (T, lay), degrees: a pipe in the sockets of its two ends, two fittings joined direc… |
 | `rtSegDist` | 404 | в | The distance from the point p to the segment [a, b] |
-| `rtSimplify` | 411 | — | The points of the polyline Q left after the small breaks (nearer than eps to the straight line) are dropped (Douglas — Peucker); the indices |
+| `rtSimplify` | 411 | э | The points of the polyline Q left after the small breaks (nearer than eps to the straight line) are dropped (Douglas — Peucker); the indices |
 | `snapAz` | 432 | — | The azimuths a drawn segment of the azimuth az may take: the nearest ones of every base (degrees, modulo 45), the nearest first: [{ az, d }] |
 | `combos` | 447 | — | The combinations of the lists (one item of each, an item has its cost c), the cheapest first, not more than cap: [{ v: [items], c }] |
 | `bendWays` | 471 | — | The ways to make a turn of fi degrees with the angles of the series: [{ th: [angles], uni, c (the cost) }] |
@@ -157,20 +157,22 @@ One chain of a route without branches: from the port of the sink (a socket that 
 | `portKind` | 513 | — | The kind of a port direction for a template: level, vertical or neither |
 | `chainTemplates` | 521 | в | The templates of the line Q (the points against the flow: Q[0] — the start port, the last — the port of the source) between the port direct… |
 
-### src/blocks/assembly/asm-route-parts.js (391 строк)
+### src/blocks/assembly/asm-route-parts.js (443 строк)
 
 What the solver of the sketched routes (asm-route.js) stands on: the graph of a sketch and its trees of the flow (routeTree), the geometry of the parts of a se…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ROUTE` | 12 | в | The settings of the search (not the data of a series), mm: far — a way moved farther than this is marked, near — a way moved no farther tha… |
-| `routeTree` | 36 | в | The trees of the flow of the graph g = { nodes: [{ id, p, port? |
-| `routeSeries` | 123 | э | What the solver needs of the series Y (asmSys) by the DN: the legs and the angles of the elbows, the geometry of the tees — read from the p… (mep 1) |
-| `routePart` | 193 | э | A part of the series placed so that its port `inId` stands at P and looks against w (w — the way of the line through it), and its port `out… (mep 1) |
-| `rtInside` | 227 | в | Is the point p ([x, y]) in the polygon of the plan |
-| `polyGap` | 229 | — | The distance in the plan from the segment a–b ([x, y]) to the polygon, mm: negative inside (by how much the nearer end or the middle lies i… |
-| `clipZ` | 257 | — | The part of the segment a–b between the heights z0 and z1: [a', b'] or null |
-| `routeHits` | 272 | э | What the body { a, b, r, level (a level piece of a pipe) } goes into: [{ o (the obstacle), n (its name), mm (how deep), soft, k: 'prism' \|… |
+| `ROUTE` | 13 | э | The settings of the search (not the data of a series), mm: far — a way moved farther than this is marked, near — a way moved no farther tha… |
+| `routeTree` | 38 | в | The trees of the flow of the graph g = { nodes: [{ id, p, port? |
+| `routeSeries` | 128 | э | What the solver needs of the series Y (asmSys) by the DN: the legs and the angles of the elbows, the geometry of the tees — read from the p… (mep 1) |
+| `routePart` | 202 | э | A part of the series placed so that its port `inId` stands at P and looks against w (w — the way of the line through it), and its port `out… (mep 1) |
+| `routeCut` | 236 | э | A run of the length all from the stock lengths of the series Y of DN d: the seat-to-seat lengths of its pieces — whole pipes and a rest tha… |
+| `rtInside` | 256 | в | Is the point p ([x, y]) in the polygon of the plan |
+| `polyHas` | 258 | — | The test of rtInside: the ray to the right crosses the sides an odd number of times |
+| `polyGap` | 268 | — | The distance in the plan from the segment a–b ([x, y]) to the polygon, mm: negative inside (by how much the nearer end or the middle lies i… |
+| `clipZ` | 287 | — | The part of the segment a–b between the heights z0 and z1: [a', b'] or null |
+| `routeHits` | 302 | э | What the body { a, b, r, level (a level piece of a pipe), thru (it may go through the holes in the studs), bare (the radius without the ins… |
 
 ### src/blocks/assembly/asm-route-guide.js (420 строк)
 
@@ -178,30 +180,31 @@ The way round for a sketched route («Собрать», asm-route.js): where no 
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `rgHeap` | 17 | — | A binary heap of numbers by their costs |
+| `rgHeap` | 17 | э | A binary heap of numbers by their costs |
 | `rgField` | 69 | — | The field of what stands in the way of a pipe of DN d: at(ix, iy) → { iv: [[lo, hi, soft]] (the heights of the axis that are taken), walls:… |
 | `rgGuide` | 149 | в | The ways round for a chain of DN d |
 
-### src/blocks/assembly/asm-route-way.js (944 строк)
+### src/blocks/assembly/asm-route-way.js (955 строк)
 
 One chain of a sketched route («Собрать», asm-route.js): the search of its way among what stands on the level
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `rwDist` | 25 | в | The distance from the point p to the polyline Q |
-| `rwNearOn` | 32 | в | The nearest point of the polyline Q to p |
-| `rwEdgeAt` | 49 | в | The segment of the sketch of the chain nearest to the point p |
+| `rwDist` | 25 | э | The distance from the point p to the polyline Q |
+| `rwNearOn` | 32 | э | The nearest point of the polyline Q to p |
+| `rwEdgeAt` | 49 | э | The segment of the sketch of the chain nearest to the point p |
 | `rwSources` | 63 | — | The places along the line `me` where a branch of the chain ch may leave it, for the ways round: at 45° to both sides, wherever a tee fits:… |
 | `rwGap` | 92 | — | The distance from t to the interval p |
 | `rwLowered` | 97 | — | The drawn points of the chain lowered so that the lines that join it can fall to it (zmax: [{ at (a node), z }]), and what follows them dow… |
 | `rwBases` | 111 | — | The azimuths (modulo 45°) of the walls near the line and of its two ports |
 | `rwPlane` | 134 | — | The planes a drawn segment a–b has to lie on: along a wall — in front of its face at the distance of the clamp of the series, inside it — w… |
-| `rwNear` | 171 | — | The obstacles near the line Q only: the search asks them thousands of times |
+| `rwNear` | 171 | э | The obstacles near the line Q only: the search asks them thousands of times |
 | `rwRed` | 189 | — | The reducers from the socket of the start s to the line of DN d: { items, p, d (the seat and the direction after them), parts(id) } or null |
 | `rwBodies` | 206 | — | The bodies of a laid chain: capsules { a, b, r, pipe, dir (the number of its direction), i (the number of the part from the start) } |
-| `rwTeeDn` | 232 | в | The DN of the branch of a tee on the line d for a chain of DN b: the same one, or the next one the series has a tee for |
-| `rwTees` | 239 | в | The tees a chain k may join the line `me` by, near the junction Pj: the starts for layChain, the nearest and the usual ones first |
-| `rwSearch` | 350 | в | The candidates of a chain, the cheapest first: { list: [cand], why (the reason when the list is empty) } |
+| `rwBodyHits` | 235 | э | What the bodies of the candidate c go into: { hard, soft } — the lists of routeHits (the deepest first) with the body b, by the obstacles `… |
+| `rwTeeDn` | 273 | в | The DN of the branch of a tee on the line d for a chain of DN b: the same one, or the next one the series has a tee for |
+| `rwTees` | 280 | в | The tees a chain k may join the line `me` by, near the junction Pj: the starts for layChain, the nearest and the usual ones first |
+| `rwSearch` | 391 | в | The candidates of a chain, the cheapest first: { list: [cand], why (the reason when the list is empty) } |
 
 ### src/blocks/assembly/asm-route-why.js (153 строк)
 
@@ -209,14 +212,14 @@ The words of the solver of the sketched routes (asm-route.js): the reason a chai
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `rwMm` | 10 | в | A number for a message: whole millimetres |
+| `rwMm` | 10 | э | A number for a message: whole millimetres |
 | `rwSlope` | 13 | — | A slope as a text: «0,02» |
 | `rwSoft` | 18 | в | The remarks of a chain about what it passes by: the furniture and the faces of the walls, one of a kind |
 | `rwNoRoom` | 40 | в | The reason a branch has no place on its line: the longest free stretch and what the tee needs |
 | `rwTooLow` | 66 | в | The reason «not enough height»: the outlet leaf is `have` mm over the place the chain may begin at (S), the slope and the fittings lack `mm… |
 | `rwReason` | 82 | в | The reason a chain is not assembled, by what the tries lacked: the nearest one to a success, with the number and what to do |
 
-### src/blocks/assembly/asm-route.js (795 строк)
+### src/blocks/assembly/asm-route.js (823 строк)
 
 The solver of a sketched route («Собрать» of the MEP mode): the lines drawn by hand between the ports of the fixtures and of the riser → the parts of a series…
 
@@ -225,7 +228,7 @@ The solver of a sketched route («Собрать» of the MEP mode): the lines d
 | `routeSolve` | 42 | э | Assembles the graph g (routeTree) of the series R (routeSeries) round what stands in the way (env) (mep 1) |
 | `routeSteps` | 52 | э | routeSolve by portions: a generator that yields { done, all } (the chains laid and all of them) every few milliseconds and returns the same… (mep 1) |
 
-### src/blocks/assembly/asm-type.js (824 строк)
+### src/blocks/assembly/asm-type.js (825 строк)
 
 The element type «asm» — an assembly: parts and the links between their ports inside one element of the level (the format of a collector node of version 2): {…
 
@@ -245,26 +248,26 @@ The element type «asm» — an assembly: parts and the links between their port
 | `asmAxes` | 177 | — | The axes of the parts of an assembly in the level: [{ part, a, b, d, sock }] (see asmLibAxes; a system may give its own by `axes`) |
 | `asmPortsW` | 188 | э | The ports of an assembly in the level: [{ part, id, p: [x, y, z], d, tip, free, port (the common record, asmPort) }] (mep 3, plumbing 2, shell 1) |
 | `asmExtPorts` | 208 | — | The free ports of an assembly as connection points of the pipe command and of other assemblies (the format of portHooks: { k, n, s, d, p, z… |
-| `asmDockGap` | 235 | — | How far the port w of another element ({ p: {x, y}, z }) is from the port q of an assembly, mm: the distance to the segment from the seat o… |
-| `asmPtGap` | 242 | — | The distance from the point c to the segment [a, b], mm |
-| `asmDockOf` | 252 | — | The docking record of the port ref { part, port } of an assembly, or undefined |
-| `asmDock` | 257 | э | Docks the free port ref { part, port } of an assembly with the port portName of the element entId (a fixture, a riser, another assembly): t… (shell 1) |
-| `asmUndock` | 266 | э | Removes the docking of the port ref; returns true when there was one (mep 1, shell 1) |
-| `asmDockNear` | 275 | э | Docks the free port ref with the nearest port of another element within tol mm of it (asmDockGap; the ports of fixtures, risers, radiators,… (plumbing 2, mep 1, shell 1) |
-| `asmDocks` | 295 | э | The state of the dockings of an assembly: [{ x (the record), port (the port of the other element or null), gap (mm between the two ports) }] (mep 3, shell 1) |
-| `asmLevelPeer` | 311 | — | The port of the assembly of another level the record x of e is docked with through the slab, in the coordinates of the level of e: { p: {x,… |
-| `asmSlabHole` | 324 | — | The holes the assembly e makes itself in the slabs: every vertical piece of a pipe that leaves the room of its level `lv` — goes under the… |
-| `asmBodies` | 363 | э | The bodies of an assembly for the intersection checks, in the level: capsules { a, b, r, part } — the axis of every pipe and of every arm o… (mep 2, shell 1) |
-| `asmBodyHit` | 386 | — | How deep two bodies (capsules { a, b, r } or boxes { mn, mx }) go into each other, mm (≤ 0 — they do not meet) |
-| `asmClash` | 404 | э | The intersections of the parts of an assembly between themselves: two parts whose bodies go into each other by more than 3 mm (shell 1) |
-| `asmClashOthers` | 443 | — | The intersections of an assembly with the other elements that give their bodies (the hook `bodies` of the type): [{ e (the other element),… |
-| `asmChecks` | 478 | э | The checks of an assembly: an open port (not joined, not docked, not plugged), a joint the rules forbid or allow only through a transition… (mep 1, shell 1) |
-| `checkRule('assembly')` | 533 | — | порядок 79 |
-| `asmSummary` | 544 | э | The composition of an assembly in short: { parts, pipes, fits, fixes (fasteners), len (mm of pipes), ds (the diameters), free (open ports),… (mep 1, shell 1) |
-| `asmSpecRows` | 565 | э | The specification rows of an assembly, part by part: [{ sec, key, name, u, q }] (the rows of the system, or one row by the label of a part) (shell 1) |
-| `asmPlanSegs` | 583 | — | The plan segments of an assembly: [{ a: {x, y}, b: {x, y}, d, sock, vert (a vertical piece: a point in the plan) }] |
-| `asmCaptions` | 597 | — | The captions of the pipes of an assembly on the plan (Ø and what the system adds: the slope of a sewer piece): [{ t, s (the screen point),… |
-| `XT.asm` | 617 | — |  |
+| `asmDockGap` | 236 | — | How far the port w of another element ({ p: {x, y}, z }) is from the port q of an assembly, mm: the distance to the segment from the seat o… |
+| `asmPtGap` | 243 | — | The distance from the point c to the segment [a, b], mm |
+| `asmDockOf` | 253 | — | The docking record of the port ref { part, port } of an assembly, or undefined |
+| `asmDock` | 258 | э | Docks the free port ref { part, port } of an assembly with the port portName of the element entId (a fixture, a riser, another assembly): t… (shell 1) |
+| `asmUndock` | 267 | э | Removes the docking of the port ref; returns true when there was one (mep 1, shell 1) |
+| `asmDockNear` | 276 | э | Docks the free port ref with the nearest port of another element within tol mm of it (asmDockGap; the ports of fixtures, risers, radiators,… (plumbing 2, mep 1, shell 1) |
+| `asmDocks` | 296 | э | The state of the dockings of an assembly: [{ x (the record), port (the port of the other element or null), gap (mm between the two ports) }] (mep 3, shell 1) |
+| `asmLevelPeer` | 312 | — | The port of the assembly of another level the record x of e is docked with through the slab, in the coordinates of the level of e: { p: {x,… |
+| `asmSlabHole` | 325 | — | The holes the assembly e makes itself in the slabs: every vertical piece of a pipe that leaves the room of its level `lv` — goes under the… |
+| `asmBodies` | 364 | э | The bodies of an assembly for the intersection checks, in the level: capsules { a, b, r, part } — the axis of every pipe and of every arm o… (mep 2, shell 1) |
+| `asmBodyHit` | 387 | — | How deep two bodies (capsules { a, b, r } or boxes { mn, mx }) go into each other, mm (≤ 0 — they do not meet) |
+| `asmClash` | 405 | э | The intersections of the parts of an assembly between themselves: two parts whose bodies go into each other by more than 3 mm (shell 1) |
+| `asmClashOthers` | 444 | — | The intersections of an assembly with the other elements that give their bodies (the hook `bodies` of the type): [{ e (the other element),… |
+| `asmChecks` | 479 | э | The checks of an assembly: an open port (not joined, not docked, not plugged), a joint the rules forbid or allow only through a transition… (mep 1, shell 1) |
+| `checkRule('assembly')` | 534 | — | порядок 79 |
+| `asmSummary` | 545 | э | The composition of an assembly in short: { parts, pipes, fits, fixes (fasteners), len (mm of pipes), ds (the diameters), free (open ports),… (mep 1, shell 1) |
+| `asmSpecRows` | 566 | э | The specification rows of an assembly, part by part: [{ sec, key, name, u, q }] (the rows of the system, or one row by the label of a part) (shell 1) |
+| `asmPlanSegs` | 584 | — | The plan segments of an assembly: [{ a: {x, y}, b: {x, y}, d, sock, vert (a vertical piece: a point in the plan) }] |
+| `asmCaptions` | 598 | — | The captions of the pipes of an assembly on the plan (Ø and what the system adds: the slope of a sewer piece): [{ t, s (the screen point),… |
+| `XT.asm` | 618 | — |  |
 
 ### src/blocks/assembly/asm-variants.js (117 строк)
 
@@ -282,7 +285,7 @@ The variants «auto / manual» of a system (decision of the owner, 2026-12-18): 
 | `asmVariantSet` | 77 | э | Makes the variant which ('auto' \| 'man') of the key active on the current level, by one undo step: the elements of the variant that was act… (mep 2, shell 1) |
 | `asmAutoBlock` | 109 | э | For a generator of the auto route of the key: the reason it must not lay the route now ('' — it may) (plumbing 2) |
 
-### src/blocks/assembly/index.js (61 строк)
+### src/blocks/assembly/index.js (69 строк)
 
 Публичный API блока assembly; генерируется tools/imports.js — не править вручную
 

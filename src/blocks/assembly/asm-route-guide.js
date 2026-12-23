@@ -14,7 +14,7 @@ import { ROUTE, rtInside } from './asm-route-parts.js';
 const RGS = { step: 50, pad: 1000, high: 1600, turn: 95, drop: 60, pops: 60000, spare: 10 };
 
 /** A binary heap of numbers by their costs. */
-function rgHeap() {
+export function rgHeap() {
   let C = new Float64Array(4096),
     V = new Int32Array(4096),
     n = 0;

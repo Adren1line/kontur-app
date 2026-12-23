@@ -1,6 +1,8 @@
 // Публичный API блока plumbing; генерируется tools/imports.js — не править вручную.
 export { pkmClampAt, pkmPutItems, pkmSeat } from './asm-sewer-mep.js';
+export { pkrEnv } from './asm-sewer-route.js';
 export { sewSlopeMin } from './asm-sewer-sim.js';
+export { wtrClampAt, wtrIsClamp } from './asm-water-mep.js';
 export { sewClampGap } from './clamp-fix.js';
 export { pipeAxisZ, pipeCross } from './crossings.js';
 export { drainH, drainName, drainY, pipeInWallZone } from './drains.js';
@@ -14,8 +16,9 @@ export { mpCatalog, mpCatalogCards, mpNew, mpPorts } from './manifold-parts.js';
 export { MFC, initManifold, manifoldState, mfDefault, mfLay, mfSvg, mfTemplateCfg } from './manifold.js';
 export { hygGeo, initMixers, mixerGeo, shsGeo } from './mixers.js';
 export { bundleSnap, snapPipes } from './pipe-bundles.js';
+export { holderPitch, holderTop } from './pipe-holders.js';
 export { pwRuns } from './pipe-inwall.js';
-export { initPipeNetwork, insTh } from './pipe-network.js';
+export { clampStep, initPipeNetwork, insTh, waterDn, waterFlow } from './pipe-network.js';
 export {
   PD,
   PLIB,
@@ -39,4 +42,4 @@ export { pkElbowRec, pkFind } from './sewer-fit.js';
 export { sewObstacles, sewerGenerate } from './sewer-gen.js';
 export { teceModuleAt } from './tece-modules.js';
 export { vtOf } from './viega-traps.js';
-export { waterGenerate } from './water-gen.js';
+export { WG_INS, waterGenerate } from './water-gen.js';

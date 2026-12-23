@@ -131,7 +131,7 @@
 | `snapshot` | `src/core/history.js` | shell (3), io (1) |
 | `tx` | `src/core/history.js` | network (3), drafting (2) |
 | `undo` | `src/core/history.js` | shell (6), commands (1), drafting (1), mep (1), plumbing (1) |
-| `undoBack` | `src/core/history.js` | mep (1) |
+| `undoBack` | `src/core/history.js` | mep (2) |
 | `undoJoin` | `src/core/history.js` | mep (2), plumbing (1) |
 | `undoSame` | `src/core/history.js` | shell (2) |
 | `curSet` | `src/core/model-api.js` | shell (2), samples (1) |

@@ -13,7 +13,7 @@
 import { S } from '../../core/document.js';
 import { dist, dot, sub } from '../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../core/history.js';
-import { libModel, libModelInfo, libModelPut } from '../catalog/index.js';
+import { libModel, libModelInfo, libModelPut, libModelsOf } from '../catalog/index.js';
 import { LP, devF, devS } from '../routing/index.js';
 import { esc } from '../uikit/index.js';
 import { FIXK, FIX_ACT, FIX_INFO } from './fixtures.js';
@@ -226,6 +226,7 @@ FIXK.wout = {
       y: o.y,
       z: o.z,
       thr: '1/2',
+      elb: woutPipeEnd(g, o),
       ...(o.opt ? { opt: true } : {}),
       n: `${WOUT_SYS_N[o.s]} ½″ (водорозетка${g.valve ? ', угловой вентиль' : ''})`
     }));
@@ -542,6 +543,20 @@ function woutBuildSeat(mb, g) {
     mb.tube([o.x, g.fin, o.z], [o.x, g.fin + 1.3, o.z], 9.3, '#3a3226', 20);
   }
   if (g.seal) mtpBuildSeal(mb, xs, g.h, st.yT, g.fin);
+}
+/**
+ * Where the pipe ends in the elbow of the outlet o and where it comes from: { conn (the kind of the port: 'press' | 'weld'), d, x, y, z, dir } in the local frame — the port of the
+ * elbow that is drawn there (woutElbow); null when the outlet has no elbow of the library (the inlet of a WC module is a thread).
+ */
+function woutPipeEnd(g, o) {
+  if (g.mode === 'mod' && g.c.use === 'wc') return null;
+  const rec = g.ppr
+    ? libModelsOf('plumbing', 'fit').find(m => m.meta && m.meta.fit === 'pwalle' && m.meta.d[0] === g.d)
+    : (g.seat && mtpElbRec(g.seat)) || woutElbowRec(g.d);
+  const mp = rec && ((rec.meta.pipe || []).find(x => x.id === 'a') || (rec.meta.pipe || [])[0]);
+  if (!mp) return null;
+  const y = g.mode === 'mod' ? o.y : g.seat ? g.seat.axis : o.y - WV_ELB;
+  return { conn: g.ppr ? 'weld' : 'press', d: g.d, x: o.x, y, z: o.z - mp.stop, dir: [0, 0, -1] };
 }
 /** The mounting bar behind the outlets: the plate of the library (two outlets 150 apart, PEX) or a galvanised U channel. */
 function woutBuildBar(mb, g) {

@@ -25,9 +25,9 @@
  * @property {(skip:Set)=>object} env  what stands in the way on the open level (see routeHits)
  */
 import { asmAt, asmDot, asmR3, asmR6, asmSub, asmUnit } from './asm-core.js';
-import { asmCutLens } from './asm-ops.js';
 import { rtAngle, rtLen } from './asm-route-fit.js';
-import { ROUTE, routePart, routeTree } from './asm-route-parts.js';
+import { ROUTE, routeCut, routePart, routeTree } from './asm-route-parts.js';
+import { pwBeside, pwBuild, pwSearch, pwSizes, pwTees } from './asm-route-press.js';
 import { rwDist, rwEdgeAt, rwNearOn, rwSearch, rwTees } from './asm-route-way.js';
 import { rwMm, rwNoRoom, rwSoft } from './asm-route-why.js';
 
@@ -50,12 +50,16 @@ export function routeSolve(R, g, env, o = {}) {
 const OUT = ['parts', 'links', 'ext', 'chains', 'probs', 'notes', 'taps'];
 /** routeSolve by portions: a generator that yields { done, all } (the chains laid and all of them) every few milliseconds and returns the same answer; what is asked between the portions must not change the document. */
 export function* routeSteps(R, g, env, o = {}) {
-  const T = routeTree(g);
+  const T = routeTree(g, R.D.words);
   const out = { parts: [], links: [], ext: [], chains: [], probs: T.probs.slice(), notes: [], taps: [], tries: 0 };
   const node = new Map(g.nodes.map(n => [n.id, n]));
   const edge = new Map(g.edges.map(e => [e.id, e]));
   for (const p of out.probs) p.p = node.get(p.node) ? node.get(p.node).p : null;
-  const C = { R, env, o, out, node, steps: 0, cache: new Map(), better: 0, base: 0 };
+  const C = { R, env, o, out, node, steps: 0, cache: new Map(), better: 0, base: 0, dn: new Map() };
+  // a pressure line (no slope) has its own search of the way, places of the branches and parts
+  const press = !R.D.gravity,
+    search = press ? pwSearch : rwSearch,
+    teesOf = press ? pwTees : rwTees;
   const fixed = (o.fixed || []).slice();
   // how many times a chain was not assembled: after a few of them its line is not laid again for it
   const failed = new Map();
@@ -126,6 +130,7 @@ export function* routeSteps(R, g, env, o = {}) {
         best.set(id, b);
       }
     };
+    if (press) for (const [e, d] of pwSizes(R.D, g, t, node.get(t.sink).port.cap, out.notes)) C.dn.set(e, d);
     weigh();
     const S = node.get(t.sink).port;
     /** The chain that comes to the node `from` by its line `k` ({ node, edge }): its nodes and edges against the flow, the chains that join it. */
@@ -147,7 +152,12 @@ export function* routeSteps(R, g, env, o = {}) {
         .map(x => ({ at: x.at, ch: chainOf(x.at, x.k) }))
         .sort((p, q) => q.ch.d - p.ch.d || p.ch.leaf - q.ch.leaf);
       ch.id = 'k' + ch.leaf;
+      if (press) {
+        ch.d = C.dn.get(ch.edges[0]);
+      }
       ch.Q = ch.nodes.map(x => node.get(x).p);
+      // the line this one runs beside (a pair) is followed instead of the drawn one
+      if (press && g.ways) ch.way = pwBeside(ch, g.ways.get(ch.leaf));
       return ch;
     };
     /** The line of the outlets that are left with the branches on it, or null. */
@@ -188,7 +198,7 @@ export function* routeSteps(R, g, env, o = {}) {
       if (!res || x.lost.size < res.lost.size) res = grab(x, list);
     }
     // it is assembled: is there a nearer and a simpler way — other lines for the branches, the ways round of the grid; the better of the two answers is taken
-    if (out.tries < ROUTE.all && res.got.chains.some(c => c.ok && c.shift > ROUTE.far)) {
+    if (!press && out.tries < ROUTE.all && res.got.chains.some(c => c.ok && c.shift > ROUTE.far)) {
       C.better = out.tries + ROUTE.better;
       C.base = out.tries;
       for (const early of res.early.length ? [[], res.early] : [[]]) {
@@ -204,7 +214,7 @@ export function* routeSteps(R, g, env, o = {}) {
 
     /** Lays the lines of the tree: first the outlets `early` each by its own tee, then the rest as it is drawn; returns what is lost: Map(outlet → { key, probs } | null). */
     function* lay(early) {
-      const start = { p: S.p, d: S.d, dn: S.dn, ent: S.ent, port: S.port, n: S.n, own: S.own || null };
+      const start = { ...S, own: S.own || null };
       const st = { bodies: [] };
       let used = false;
       // what is not assembled as it is drawn: the branch goes to the riser by itself, by its own tee; a line without its largest outlet is laid for the rest
@@ -311,10 +321,12 @@ export function* routeSteps(R, g, env, o = {}) {
       ok: true,
       shift: r.shift,
       far: r.far,
+      d: r.ch.d,
       edges: r.ch.edges,
       soft: r.soft
     });
-    if (r.shift > ROUTE.far)
+    // the second line of a pair has no drawn line of its own to be far from
+    if (r.shift > ROUTE.far && !r.ch.way)
       out.notes.push({
         code: 'far',
         msg: `Путь сдвинут на ${rwMm(r.shift)} мм`,
@@ -347,13 +359,16 @@ export function* routeSteps(R, g, env, o = {}) {
       asmR6(leaf.d),
       starts.length,
       ch.kids.map(k => [node.get(k.at).p.map(Math.round), k.ch.d]),
-      mine.map(f => [f.part.id, f.part.p, f.part.prm])
+      mine.map(f => [f.part.id, f.part.p, f.part.prm]),
+      ...(press
+        ? [ch.edges.map(e => C.dn.get(e)), ch.kids.map(k => C.dn.get(k.ch.edges[0])), o.turns || '', ch.way || 0]
+        : [])
     ]);
     const fail = probs => {
       failed.set(ch.id, (failed.get(ch.id) || 0) + 1);
       return { ok: false, ch, key, probs, d: ch.d };
     };
-    if (S0.dn < ch.d)
+    if (!press && S0.dn < ch.d)
       return fail([
         {
           code: 'dn',
@@ -377,7 +392,7 @@ export function* routeSteps(R, g, env, o = {}) {
     for (const pass of ['drawn', 'sides', 'low', 'low']) {
       if (pass === 'sides' && par) continue;
       const wide = pass === 'sides';
-      const zmax = ch.kids.map(k => ({
+      const zmax = (press ? [] : ch.kids).map(k => ({
         p: node.get(k.at).p,
         at: k.at,
         z: roomZ(k.ch) - (low.get(k.ch.leaf) || 0),
@@ -385,7 +400,7 @@ export function* routeSteps(R, g, env, o = {}) {
         low: low.get(k.ch.leaf) || 0
       }));
       const memo = pass === 'drawn' && old && old.key === key ? old.memo : null;
-      const found = yield* rwSearch(C, ch, rd, starts, leaf, st, zmax, memo, par, wide);
+      const found = yield* search(C, ch, rd, starts, leaf, st, zmax, memo, par, wide);
       if (!found.list.length) {
         why = why || found.why;
         if (!best) break;
@@ -410,7 +425,18 @@ export function* routeSteps(R, g, env, o = {}) {
         }
       if (!more && pass !== 'drawn') break;
     }
+    if (best && best.none) return fail([noChange(ch, leaf)]);
     return best || fail([why]);
+  }
+  /** The reason «no place for a change of the diameter» of the chain ch. */
+  function noChange(ch, leaf) {
+    return {
+      code: 'short',
+      edges: ch.edges.slice(-1),
+      p: leaf.p,
+      msg: `«${leaf.n || 'Вывод'}»: на линии нет прямого участка для перехода диаметра`,
+      hint: 'удлините прямой участок или задайте всей ветви один диаметр'
+    };
   }
   /** The outlets of a chain and of those that join it with their least slopes and the least vertical piece with its two elbows: [{ p, s, drop }]. */
   function fallsOf(ch) {
@@ -440,7 +466,7 @@ export function* routeSteps(R, g, env, o = {}) {
     let lost = 0,
       cost = c.cost;
     for (const k of ch.kids) {
-      const starts = rwTees(C, me, k, node.get(k.at).p);
+      const starts = teesOf(C, me, k, node.get(k.at).p);
       const r = starts.length
         ? yield* layChain(k.ch, starts, st2, me)
         : {
@@ -466,7 +492,9 @@ export function* routeSteps(R, g, env, o = {}) {
       list.splice(j, 1, { a: q.a, b: t }, { a: t + s.tee.len, b: q.b });
       st2.bodies.push(...r.st.bodies.slice(st2.bodies.length));
     }
-    const parts = buildParts(me);
+    const parts = press ? pwBuild(C, me) : buildParts(me);
+    // a change of the diameter has found no place on the way
+    if (!parts) return { ok: false, ch, lost: Infinity, cost, kids, probs: [], none: true };
     return {
       ok: true,
       ch,
@@ -482,7 +510,7 @@ export function* routeSteps(R, g, env, o = {}) {
       farQ: c.farP ? rwNearOn(c.farP, ch.Q) : null,
       farE: c.farP ? rwEdgeAt(ch, c.farP) : ch.edges[0],
       soft: rwSoft(ch, c),
-      memo: { T: plainT(c.T), start: c.start.id || '', t: c.t }
+      memo: c.memo || { T: plainT(c.T), start: c.start.id || '', t: c.t }
     };
   }
   /** The template as plain data for the next assembly. */
@@ -522,15 +550,7 @@ export function* routeSteps(R, g, env, o = {}) {
       const lens = R.Y.stock(ch.d),
         all = rtLen(asmSub(B, A)),
         u = asmUnit(asmSub(B, A));
-      const pcs = asmCutLens(
-        all,
-        lens.map(x => x + rd.dl)
-      ).pieces.map(p => p.L);
-      pcs[pcs.length - 1] += all - pcs.reduce((q, x) => q + x, 0);
-      if (pcs.length > 1 && pcs[pcs.length - 1] < rd.lmin) {
-        const two = pcs.pop() + pcs.pop();
-        pcs.push(...(two - rd.dl <= lens[0] ? [two] : [two / 2, two / 2]));
-      }
+      const pcs = routeCut(R.Y, ch.d, all, rd.dl, rd.lmin);
       let P = A;
       for (const [k, x] of pcs.entries()) {
         const len = x - rd.dl,
@@ -633,7 +653,9 @@ export function* routeSteps(R, g, env, o = {}) {
       let ends = null;
       if (f) {
         const ps = R.kit.ports(f.part);
-        const a = ps[0],
+        // a pressure part has no end against the riser: the one nearer to what is laid already
+        const near0 = last ? S[0].p : ch.Q[0],
+          a = press ? ps.slice().sort((p, q) => rtLen(asmSub(p.p, near0)) - rtLen(asmSub(q.p, near0)))[0] : ps[0],
           far = ps.slice(1).sort((p, q) => asmDot(p.d, a.d) - asmDot(q.d, a.d))[0];
         ends = { a, far, rest: ps.filter(q => q !== a && q !== far) };
         here = {
@@ -778,8 +800,14 @@ export function* routeSteps(R, g, env, o = {}) {
     const keep = node.get(ch.leaf);
     node.set(ch.leaf, { ...keep, port: to });
     try {
-      const zmax = ch.kids.map(k => ({ p: node.get(k.at).p, at: k.at, z: roomZ(k.ch), src: fallsOf(k.ch), low: 0 }));
-      const f = yield* rwSearch(C, ch, rd, starts, to, st, zmax, null, null);
+      const zmax = (press ? [] : ch.kids).map(k => ({
+        p: node.get(k.at).p,
+        at: k.at,
+        z: roomZ(k.ch),
+        src: fallsOf(k.ch),
+        low: 0
+      }));
+      const f = yield* search(C, ch, rd, starts, to, st, zmax, null, null);
       if (!f.list.length) return { ok: false, ch, probs: [f.why] };
       let best = null;
       for (const c of f.list.slice(0, 4)) {

@@ -162,7 +162,22 @@ function portsOf0(f) {
     // dir (a unit vector in the axes of the fixture) → the direction of the outlet in the plan: dirW
     const o = dir && LP(f, 0, 0),
       w = dir && LP(f, dir[0], dir[1]);
-    return { ...q, p, z: (f.z || 0) + q.z, fix: f, ...(dir ? { dir, dirW: [w.x - o.x, w.y - o.y, dir[2]] } : {}) };
+    // elb — the fitting the outlet has already (a wall elbow): where the pipe ends in it (seat, the level) and the direction it comes from
+    const L = q.elb,
+      s = L && LP(f, L.x, L.y),
+      z0 = L && LP(f, 0, 0),
+      w0 = L && LP(f, L.dir[0], L.dir[1]);
+    const elb = L
+      ? { elb: { ...L, dir: [w0.x - z0.x, w0.y - z0.y, L.dir[2]] }, seat: [s.x, s.y, (f.z || 0) + L.z] }
+      : null;
+    return {
+      ...q,
+      p,
+      z: (f.z || 0) + q.z,
+      fix: f,
+      ...elb,
+      ...(dir ? { dir, dirW: [w.x - o.x, w.y - o.y, dir[2]] } : {})
+    };
   });
 }
 /** Snap source for the plan: connection points of fixtures and catalogue anchors near w (radius R). */

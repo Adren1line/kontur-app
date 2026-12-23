@@ -1,9 +1,11 @@
 // Публичный API блока assembly; генерируется tools/imports.js — не править вручную.
 export {
   asmAddPipe,
+  asmAt,
   asmClashBoxes,
   asmConnect,
   asmCopy,
+  asmCross,
   asmDelete,
   asmDisconnect,
   asmDot,
@@ -24,15 +26,21 @@ export {
   asmR3,
   asmR6,
   asmRotate,
+  asmSegGap,
   asmSub,
   asmTail,
+  asmUnit,
   asmXf
 } from './asm-core.js';
 export { asmEdNums, asmEditor } from './asm-ed.js';
 export { asmLibAxes, asmLibBuild, asmLibKit, asmLibLabel, asmLibReady, asmRecOf } from './asm-lib.js';
 export { asmAim, asmBranch, asmChain, asmCutLens, asmLine, asmSetLen, asmSwap } from './asm-ops.js';
 export { asmJoint, asmJointOf, asmJoints, asmSys, asmSystem, asmSystems } from './asm-ports.js';
-export { routeHits, routePart, routeSeries } from './asm-route-parts.js';
+export { rtAngle, rtAz, rtLen, rtSimplify } from './asm-route-fit.js';
+export { rgHeap } from './asm-route-guide.js';
+export { ROUTE, routeCut, routeHits, routePart, routeSeries } from './asm-route-parts.js';
+export { rwBodyHits, rwDist, rwEdgeAt, rwNear, rwNearOn } from './asm-route-way.js';
+export { rwMm } from './asm-route-why.js';
 export { routeSolve, routeSteps } from './asm-route.js';
 export {
   asmAdd,

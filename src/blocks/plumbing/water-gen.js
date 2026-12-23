@@ -30,7 +30,7 @@ import { sewObstacles } from './sewer-gen.js';
 const WG_CELL = 50,
   WG_Z = 40;
 /** Insulation of the generated lines, mm a side. */
-const WG_INS = { hvs: 4, gvs: 9 };
+export const WG_INS = { hvs: 4, gvs: 9 };
 /** The cost of a cell of a framed wall where the line would come on a stud that must stay (an ordinary cell of a wall — 30). */
 const WG_STUD = 300;
 /** What a cell costs more where the line would lie on another one, along it. */

@@ -221,7 +221,8 @@ function asmExtPorts(e) {
       // the bottom of a socket (where the end that goes into it stops): a docking is measured along the seat of either port
       seat: q.p.slice(),
       id: asmKey(q.part, q.id),
-      conn: q.port.conn
+      conn: q.port.conn,
+      ...(q.port.thr ? { thr: q.port.thr } : {})
     }));
 }
 portHooks.ext.push(() => S.ents.filter(e => e.type === 'asm' && visible(e)).flatMap(asmExtPorts));

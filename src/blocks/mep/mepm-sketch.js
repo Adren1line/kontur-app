@@ -47,13 +47,15 @@ export function skPorts(Y, skip) {
     const k = Y.xport ? Y.xport(x.raw) : { conn: x.raw.conn || 'spig', dir: x.dw, sink: false };
     // a free socket of an assembly takes the flow, a free plain end gives it
     const asm = !!(x.raw.inst && x.raw.conn);
-    m.set(x.ent + ':' + x.port, {
+    const q = {
       ...x,
       conn: k.conn,
       dir: k.dir,
       sink: asm ? k.conn === 'sock' : !!k.sink,
       seat: x.raw.seat ? x.raw.seat.slice() : x.pw.slice()
-    });
+    };
+    // the series may know better where the pipe ends (an outlet of a wall that has its elbow already)
+    m.set(x.ent + ':' + x.port, Y.route && Y.route.port ? Y.route.port(q) : q);
   }
   return m;
 }
@@ -65,7 +67,8 @@ export function skAxis(e) {
 }
 /** The place of the node n now: that of the object it is snapped to (it follows the object), else its own point. ports — skPorts. */
 export function skP(n, ports) {
-  if (!n.at) return n.p;
+  // a vertex of the other medium of a pair (mepm-sketch-pair.js) is kept at its place
+  if (!n.at || n.at.tw != null) return n.p;
   if (n.at.ax) {
     const a = skAxis(byId(n.at.ent));
     return a ? [a.x, a.y, n.p[2]] : n.p;
@@ -92,6 +95,18 @@ function skLink(sk, a, b) {
   sk.edges.push({ id, a, b });
   return id;
 }
+/** The segments of the line of the segment id between two branches (or ends): the vertices of two segments are passed. */
+export function skSection(sk, id) {
+  const out = [id];
+  for (let i = 0; i < out.length; i++) {
+    const e = skEdge(sk, out[i]);
+    for (const n of [e.a, e.b]) {
+      const at = skAt(sk, n);
+      if (at.length === 2) for (const x of at) if (!out.includes(x.id)) out.push(x.id);
+    }
+  }
+  return out;
+}
 /** Divides the segment id at the point p: a node on it (a branch may start there); returns the id of the node. */
 export function skSplit(sk, id, p) {
   const e = skEdge(sk, id);
@@ -99,7 +114,7 @@ export function skSplit(sk, id, p) {
   const n = skAdd(sk, p);
   const b = e.b;
   e.b = n;
-  sk.edges.push({ id: 'e' + sk.seq++, a: n, b });
+  sk.edges.push({ ...e, id: 'e' + sk.seq++, a: n, b });
   return n;
 }
 /** Drops the nodes that no segment holds. */
