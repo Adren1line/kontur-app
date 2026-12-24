@@ -1294,8 +1294,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 132424,
+    pk: 'electrical-lug',
+    o: 221600,
     n: 6848
   },
   {
@@ -1365,8 +1365,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 139272,
+    pk: 'electrical-lug',
+    o: 228448,
     n: 32368
   },
   {
@@ -1431,8 +1431,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 171640,
+    pk: 'electrical-lug',
+    o: 260816,
     n: 8448
   },
   {
@@ -1488,8 +1488,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 180088,
+    pk: 'electrical-lug',
+    o: 269264,
     n: 4076
   },
   {
@@ -1556,8 +1556,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 184164,
+    pk: 'electrical-lug',
+    o: 273340,
     n: 17196
   },
   {
@@ -1589,8 +1589,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 221288,
+    pk: 'electrical-mech-part',
+    o: 7708,
     n: 27712
   },
   {
@@ -1670,8 +1670,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 201360,
+    pk: 'electrical-lug',
+    o: 290536,
     n: 36580
   },
   {
@@ -1703,8 +1703,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 249000,
+    pk: 'electrical-mech-part',
+    o: 35420,
     n: 22716
   },
   {
@@ -1814,8 +1814,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 101312,
+    pk: 'electrical-mech-bt',
+    o: 396528,
     n: 13576
   },
   {
@@ -1951,8 +1951,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 114888,
+    pk: 'electrical-mech-bt',
+    o: 410104,
     n: 20660
   },
   {
@@ -2067,8 +2067,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 135548,
+    pk: 'electrical-mech-bt',
+    o: 430764,
     n: 17616
   },
   {
@@ -2133,8 +2133,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 153164,
+    pk: 'electrical-mech-bt',
+    o: 448380,
     n: 22584
   },
   {
@@ -2178,8 +2178,8 @@ export const LIBMODELS = [
       insert: [77.2, 148.4]
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 175748,
+    pk: 'electrical-mech-bt',
+    o: 470964,
     n: 20056
   },
   {
@@ -2302,8 +2302,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 195804,
+    pk: 'electrical-mech-bt',
+    o: 491020,
     n: 17776
   },
   {
@@ -2369,8 +2369,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 237940,
+    pk: 'electrical-lug',
+    o: 327116,
     n: 12976
   },
   {
@@ -2439,8 +2439,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 250916,
+    pk: 'electrical-lug',
+    o: 340092,
     n: 20100
   },
   {
@@ -2523,8 +2523,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 271016,
+    pk: 'electrical-lug',
+    o: 360192,
     n: 32148
   },
   {
@@ -2620,8 +2620,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 303164,
+    pk: 'electrical-lug',
+    o: 392340,
     n: 14440
   },
   {
@@ -2709,8 +2709,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 317604,
+    pk: 'electrical-lug',
+    o: 406780,
     n: 18020
   },
   {
@@ -2782,8 +2782,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 335624,
+    pk: 'electrical-lug',
+    o: 424800,
     n: 74776
   },
   {
@@ -2904,7 +2904,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 410400,
+    o: 0,
     n: 52620
   },
   {
@@ -3051,7 +3051,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 463020,
+    o: 52620,
     n: 20784
   },
   {
@@ -3185,7 +3185,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 483804,
+    o: 73404,
     n: 20568
   },
   {
@@ -3279,7 +3279,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 504372,
+    o: 93972,
     n: 19708
   },
   {
@@ -3378,8 +3378,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 0,
+    pk: 'electrical-mech',
+    o: 113680,
     n: 52880
   },
   {
@@ -3451,8 +3451,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 52880,
+    pk: 'electrical-mech',
+    o: 166560,
     n: 20992
   },
   {
@@ -3518,8 +3518,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 73872,
+    pk: 'electrical-mech',
+    o: 187552,
     n: 17304
   },
   {
@@ -3589,8 +3589,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 91176,
+    pk: 'electrical-mech',
+    o: 204856,
     n: 24924
   },
   {
@@ -3702,8 +3702,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 116100,
+    pk: 'electrical-mech',
+    o: 229780,
     n: 41864
   },
   {
@@ -3810,8 +3810,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 157964,
+    pk: 'electrical-mech',
+    o: 271644,
     n: 35212
   },
   {
@@ -21402,8 +21402,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 193176,
+    pk: 'electrical-mech-bt',
+    o: 0,
     n: 7484
   },
   {
@@ -21467,8 +21467,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 200660,
+    pk: 'electrical-mech-bt',
+    o: 7484,
     n: 13040
   },
   {
@@ -21522,8 +21522,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 213700,
+    pk: 'electrical-mech-bt',
+    o: 20524,
     n: 8244
   },
   {
@@ -21595,8 +21595,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 221944,
+    pk: 'electrical-mech-bt',
+    o: 28768,
     n: 11924
   },
   {
@@ -21648,8 +21648,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 233868,
+    pk: 'electrical-mech-bt',
+    o: 40692,
     n: 7144
   },
   {
@@ -21672,8 +21672,8 @@ export const LIBMODELS = [
       back: 12
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 0,
+    pk: 'electrical-mech-bt',
+    o: 295216,
     n: 20220
   },
   {
@@ -21696,8 +21696,8 @@ export const LIBMODELS = [
       back: 17
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 20220,
+    pk: 'electrical-mech-bt',
+    o: 315436,
     n: 11120
   },
   {
@@ -21720,8 +21720,8 @@ export const LIBMODELS = [
       back: 17
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 31340,
+    pk: 'electrical-mech-bt',
+    o: 326556,
     n: 11988
   },
   {
@@ -21744,8 +21744,8 @@ export const LIBMODELS = [
       back: 17
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 43328,
+    pk: 'electrical-mech-bt',
+    o: 338544,
     n: 18756
   },
   {
@@ -22178,8 +22178,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 482268,
+    pk: 'electrical-mech-bt',
+    o: 289092,
     n: 6124
   },
   {
@@ -22243,8 +22243,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 241012,
+    pk: 'electrical-mech-bt',
+    o: 47836,
     n: 13420
   },
   {
@@ -22307,8 +22307,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 254432,
+    pk: 'electrical-mech-bt',
+    o: 61256,
     n: 9452
   },
   {
@@ -22423,8 +22423,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 263884,
+    pk: 'electrical-mech-bt',
+    o: 70708,
     n: 10436
   },
   {
@@ -22508,8 +22508,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 274320,
+    pk: 'electrical-mech-bt',
+    o: 81144,
     n: 12556
   },
   {
@@ -22594,8 +22594,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 286876,
+    pk: 'electrical-mech-bt',
+    o: 93700,
     n: 29488
   },
   {
@@ -22647,8 +22647,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 316364,
+    pk: 'electrical-mech-bt',
+    o: 123188,
     n: 27680
   },
   {
@@ -22712,8 +22712,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 344044,
+    pk: 'electrical-mech-bt',
+    o: 150868,
     n: 9356
   },
   {
@@ -22835,8 +22835,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 353400,
+    pk: 'electrical-mech-bt',
+    o: 160224,
     n: 11924
   },
   {
@@ -22899,8 +22899,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 365324,
+    pk: 'electrical-mech-bt',
+    o: 172148,
     n: 11928
   },
   {
@@ -23039,8 +23039,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 377252,
+    pk: 'electrical-mech-bt',
+    o: 184076,
     n: 35628
   },
   {
@@ -23104,8 +23104,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 412880,
+    pk: 'electrical-mech-bt',
+    o: 219704,
     n: 14476
   },
   {
@@ -23169,8 +23169,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 427356,
+    pk: 'electrical-mech-bt',
+    o: 234180,
     n: 20528
   },
   {
@@ -23223,8 +23223,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 447884,
+    pk: 'electrical-mech-bt',
+    o: 254708,
     n: 26900
   },
   {
@@ -23276,8 +23276,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 474784,
+    pk: 'electrical-mech-bt',
+    o: 281608,
     n: 7484
   },
   {
@@ -23377,38 +23377,6 @@ export const LIBMODELS = [
     n: 2036
   },
   {
-    id: 'comb-1p-bus',
-    section: 'electrical',
-    type: 'din',
-    brand: 'уточнить',
-    series: 'Шина подключения автоматов 1P',
-    art: 'уточнить',
-    name: 'Шина-гребёнка подключения автоматов 1P (по модели, шаг зубцов 18 мм)',
-    def: false,
-    file: 'comb-1p-bus.kmb',
-    bbox: [0, -7.15, -9.5, 216, 7.1, 4.3],
-    tris: 1533,
-    parts: ['tooth', 'head', 'mid', 'tail'],
-    meta: {
-      kinds: ['comb'],
-      comb: {
-        pitch: 18,
-        tooth: 207,
-        headW: 18,
-        tailW: 18,
-        toothW: 5.5,
-        toothL: 12.6,
-        barZ: [0, 4.3],
-        poles: 12
-      },
-      from: '1+POLE+BUS'
-    },
-    ports: [],
-    pk: 'electrical-din-2',
-    o: 78860,
-    n: 15048
-  },
-  {
     id: 'comb-3p-bus',
     section: 'electrical',
     type: 'din',
@@ -23457,8 +23425,8 @@ export const LIBMODELS = [
       src: 'EKF PROxima pin-03-63; КЭАЗ ГЖИК.641200.294РЭ; ABB BS9 3/12 (схема владельца)'
     },
     ports: [],
-    pk: 'electrical-din-2',
-    o: 93908,
+    pk: 'electrical-din-4',
+    o: 414828,
     n: 14344
   },
   {
@@ -24085,7 +24053,7 @@ export const LIBMODELS = [
     def: false,
     file: 'din46228-ferrule.kmb',
     bbox: [-1.3, -7.5, 0, 282.5, 7.5, 36],
-    tris: 3456,
+    tris: 720,
     parts: ['d0_5', 'd0_75', 'd1', 'd1_5', 'd2_5', 'd4', 'd6', 'd10', 'd16', 'd25', 'd35', 'd50'],
     meta: {
       kind: 'ferrule',
@@ -24228,9 +24196,9 @@ export const LIBMODELS = [
       note: 'Все сечения в одном файле, смещение сечения — meta.items[сечение].o (шаг 25 мм по X); начало сечения — торец гильзы, провод вдоль +Z. Профиль манжеты по фото владельца (конус 40 % длины манжеты, дальше цилиндр; полая, вход открытый); стенка манжеты 0,07 d2 — оценка.'
     },
     ports: [],
-    pk: 'electrical-din-2',
-    o: 163924,
-    n: 39148
+    pk: 'electrical-lug',
+    o: 0,
+    n: 11740
   },
   {
     id: 'em-an-3f',
@@ -24242,9 +24210,9 @@ export const LIBMODELS = [
     name: 'Анализатор сети трёхфазный',
     def: false,
     file: 'em-an-3f.kmb',
-    bbox: [0, -55.15, -48.5, 53, 5.5, 45],
-    tris: 316,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -55.85, -48.5, 53, 5.5, 45],
+    tris: 1214,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 3,
       poles: 2,
@@ -24256,7 +24224,29 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 49, 17]
+      label: [4, 55, -4, 49, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 49, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 49, 17, 55.42, 'f'],
+          [0.5, 23, 46, 52.5, 26, 46, 's'],
+          [0.5, -26, 46, 52.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 50.4, 19]],
+          leds: [
+            [7, 6, '#3fae5a'],
+            [7, 1, '#d8483a']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -24314,7 +24304,7 @@ export const LIBMODELS = [
     ],
     pk: 'electrical-din',
     o: 0,
-    n: 6764
+    n: 19164
   },
   {
     id: 'em-av-1p',
@@ -24327,8 +24317,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-av-1p.kmb',
     bbox: [0, -66, -45.6, 17.7, 5.5, 40.4],
-    tris: 270,
-    parts: ['near', 'mid', 'far'],
+    tris: 1232,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 1,
       poles: 1,
@@ -24340,7 +24330,23 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 60, 1.5, 16.099999999999998, 20.5]
+      print: {
+        z: [-42, 40],
+        q: [
+          [1, 23.6, 44, 5, 29.4, 44],
+          [0.5, -1.9, 60, 17.2, 20.2, 60],
+          [4, -7.7, 62.3, 13.7, -5.8, 61.7, 'off'],
+          [4, -11.5, 61.7, 13.7, -9.5, 62.3, 'on'],
+          [0.5, -20.4, 60, 17.2, -15.4, 60],
+          [1, -29.4, 44, 5, -23.6, 44]
+        ],
+        lev: [0.9, 16.8]
+      },
+      lever: {
+        d: 55.55,
+        z: -8.5,
+        a: 82
+      }
     },
     ports: [
       {
@@ -24371,8 +24377,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din',
-    o: 6764,
-    n: 4848
+    o: 19164,
+    n: 16316
   },
   {
     id: 'em-av-1pn',
@@ -24385,8 +24391,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-av-1pn.kmb',
     bbox: [0, -71.5, -45.6, 17.8, 5.5, 41.9],
-    tris: 352,
-    parts: ['near', 'mid', 'far'],
+    tris: 1526,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 1,
       poles: 2,
@@ -24398,7 +24404,30 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 64, 4, 16, 20.5]
+      label: [1.6, 64, 4, 16, 20.5],
+      print: {
+        z: [-44, 42.9],
+        f: [1.6, 4, 16, 20.5],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [1.6, 4, 64.02, 16, 20.5, 64.02, 'f'],
+          [0.5, 23, 44, 17.3, 26, 44, 's'],
+          [0.5, -26, 44, 17.3, -23, 44, 's'],
+          [3.75, -6.21, 66.81, 14.05, -3.99, 66.23, 'off'],
+          [3.75, -13.01, 66.23, 14.05, -10.79, 66.81, 'on']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        lev: [0.9, 16.9]
+      },
+      lever: {
+        d: 59.5,
+        z: -9.5,
+        a: 82
+      }
     },
     ports: [
       {
@@ -24455,8 +24484,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din',
-    o: 11612,
-    n: 6492
+    o: 35480,
+    n: 19916
   },
   {
     id: 'em-av-2p',
@@ -24469,8 +24498,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-av-2p.kmb',
     bbox: [0, -68.6, -45.6, 35.4, 5.5, 40.4],
-    tris: 418,
-    parts: ['near', 'mid', 'far'],
+    tris: 2202,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 2,
       poles: 2,
@@ -24482,7 +24511,29 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 60, 1.5, 16.099999999999998, 20.5]
+      print: {
+        z: [-42, 40],
+        q: [
+          [1, 23.6, 44, 5, 29.4, 44],
+          [0.5, -1.9, 60, 17.2, 20.2, 60],
+          [4, -7.7, 62.3, 13.7, -5.8, 61.7, 'off'],
+          [4, -11.5, 61.7, 13.7, -9.5, 62.3, 'on'],
+          [0.5, -20.4, 60, 17.2, -15.4, 60],
+          [1, -29.4, 44, 5, -23.6, 44],
+          [18.7, 23.6, 44, 22.7, 29.4, 44],
+          [18.2, -1.9, 60, 34.9, 20.2, 60],
+          [21.7, -7.7, 62.3, 31.4, -5.8, 61.7, 'off'],
+          [21.7, -11.5, 61.7, 31.4, -9.5, 62.3, 'on'],
+          [18.2, -20.4, 60, 34.9, -15.4, 60],
+          [18.7, -29.4, 44, 22.7, -23.6, 44]
+        ],
+        lev: [0.9, 34.5]
+      },
+      lever: {
+        d: 55.55,
+        z: -8.5,
+        a: 82
+      }
     },
     ports: [
       {
@@ -24539,8 +24590,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din',
-    o: 18104,
-    n: 7160
+    o: 55396,
+    n: 27192
   },
   {
     id: 'em-av-3p',
@@ -24553,8 +24604,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-av-3p.kmb',
     bbox: [0, -68.6, -45.6, 53.1, 5.5, 40.4],
-    tris: 568,
-    parts: ['near', 'mid', 'far'],
+    tris: 3178,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 3,
       poles: 3,
@@ -24566,7 +24617,35 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 60, 1.5, 16.099999999999998, 20.5]
+      print: {
+        z: [-42, 40],
+        q: [
+          [1, 23.6, 44, 5, 29.4, 44],
+          [0.5, -1.9, 60, 17.2, 20.2, 60],
+          [4, -7.7, 62.3, 13.7, -5.8, 61.7, 'off'],
+          [4, -11.5, 61.7, 13.7, -9.5, 62.3, 'on'],
+          [0.5, -20.4, 60, 17.2, -15.4, 60],
+          [1, -29.4, 44, 5, -23.6, 44],
+          [18.7, 23.6, 44, 22.7, 29.4, 44],
+          [18.2, -1.9, 60, 34.9, 20.2, 60],
+          [21.7, -7.7, 62.3, 31.4, -5.8, 61.7, 'off'],
+          [21.7, -11.5, 61.7, 31.4, -9.5, 62.3, 'on'],
+          [18.2, -20.4, 60, 34.9, -15.4, 60],
+          [18.7, -29.4, 44, 22.7, -23.6, 44],
+          [36.4, 23.6, 44, 40.4, 29.4, 44],
+          [35.9, -1.9, 60, 52.599999999999994, 20.2, 60],
+          [39.4, -7.7, 62.3, 49.099999999999994, -5.8, 61.7, 'off'],
+          [39.4, -11.5, 61.7, 49.099999999999994, -9.5, 62.3, 'on'],
+          [35.9, -20.4, 60, 52.599999999999994, -15.4, 60],
+          [36.4, -29.4, 44, 40.4, -23.6, 44]
+        ],
+        lev: [0.9, 52.2]
+      },
+      lever: {
+        d: 55.55,
+        z: -8.5,
+        a: 82
+      }
     },
     ports: [
       {
@@ -24649,8 +24728,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din',
-    o: 25264,
-    n: 9400
+    o: 82588,
+    n: 38104
   },
   {
     id: 'em-av-4p',
@@ -24663,8 +24742,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-av-4p.kmb',
     bbox: [0, -68.6, -45.6, 70.8, 5.5, 40.4],
-    tris: 708,
-    parts: ['near', 'mid', 'far'],
+    tris: 4096,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 4,
       poles: 4,
@@ -24676,7 +24755,41 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 60, 1.5, 16.099999999999998, 20.5]
+      print: {
+        z: [-42, 40],
+        q: [
+          [1, 23.6, 44, 5, 29.4, 44],
+          [0.5, -1.9, 60, 17.2, 20.2, 60],
+          [4, -7.7, 62.3, 13.7, -5.8, 61.7, 'off'],
+          [4, -11.5, 61.7, 13.7, -9.5, 62.3, 'on'],
+          [0.5, -20.4, 60, 17.2, -15.4, 60],
+          [1, -29.4, 44, 5, -23.6, 44],
+          [18.7, 23.6, 44, 22.7, 29.4, 44],
+          [18.2, -1.9, 60, 34.9, 20.2, 60],
+          [21.7, -7.7, 62.3, 31.4, -5.8, 61.7, 'off'],
+          [21.7, -11.5, 61.7, 31.4, -9.5, 62.3, 'on'],
+          [18.2, -20.4, 60, 34.9, -15.4, 60],
+          [18.7, -29.4, 44, 22.7, -23.6, 44],
+          [36.4, 23.6, 44, 40.4, 29.4, 44],
+          [35.9, -1.9, 60, 52.599999999999994, 20.2, 60],
+          [39.4, -7.7, 62.3, 49.099999999999994, -5.8, 61.7, 'off'],
+          [39.4, -11.5, 61.7, 49.099999999999994, -9.5, 62.3, 'on'],
+          [35.9, -20.4, 60, 52.599999999999994, -15.4, 60],
+          [36.4, -29.4, 44, 40.4, -23.6, 44],
+          [54.1, 23.6, 44, 58.1, 29.4, 44],
+          [53.6, -1.9, 60, 70.3, 20.2, 60],
+          [57.1, -7.7, 62.3, 66.8, -5.8, 61.7, 'off'],
+          [57.1, -11.5, 61.7, 66.8, -9.5, 62.3, 'on'],
+          [53.6, -20.4, 60, 70.3, -15.4, 60],
+          [54.1, -29.4, 44, 58.1, -23.6, 44]
+        ],
+        lev: [0.9, 69.9]
+      },
+      lever: {
+        d: 55.55,
+        z: -8.5,
+        a: 82
+      }
     },
     ports: [
       {
@@ -24785,8 +24898,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din',
-    o: 34664,
-    n: 11532
+    o: 120692,
+    n: 48372
   },
   {
     id: 'em-avdt-1',
@@ -24799,8 +24912,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-avdt-1.kmb',
     bbox: [0, -69.5, -54.8, 17.8, 5.5, 41.5],
-    tris: 362,
-    parts: ['near', 'mid', 'far'],
+    tris: 1564,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 1,
       poles: 2,
@@ -24812,7 +24925,30 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.4, 64, 3.4, 16.4, 14.8]
+      label: [1.4, 64, 3.4, 16.4, 14.8],
+      print: {
+        z: [-52.3, 42.5],
+        f: [1.4, 3.4, 16.4, 14.8],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [1.4, 3.4, 64.02, 16.4, 14.8, 64.02, 'f'],
+          [0.5, 23, 44, 17.3, 26, 44, 's'],
+          [0.5, -26, 44, 17.3, -23, 44, 's'],
+          [3.75, -5.83, 66.8, 14.05, -3.73, 66.23, 'off'],
+          [3.75, -12.27, 66.23, 14.05, -10.17, 66.8, 'on']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        lev: [0.9, 16.9]
+      },
+      lever: {
+        d: 59.5,
+        z: -9,
+        a: 82
+      }
     },
     ports: [
       {
@@ -24869,8 +25005,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din',
-    o: 46196,
-    n: 6800
+    o: 169064,
+    n: 20704
   },
   {
     id: 'em-avdt-2',
@@ -24883,8 +25019,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-avdt-2.kmb',
     bbox: [0, -66.5, -45.6, 36, 5.5, 40.6],
-    tris: 384,
-    parts: ['near', 'mid', 'far'],
+    tris: 1929,
+    parts: ['near', 'near-off', 'near-on', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 2,
       poles: 2,
@@ -24896,8 +25032,26 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 60.4, 2, 17, 20.5],
-      crossed: 1
+      crossed: 1,
+      print: {
+        z: [-42, 40],
+        q: [
+          [0.5, 23.4, 44.4, 17, 29.6, 44.4],
+          [0.5, -1.7, 60.4, 35.5, 15.6, 60.4],
+          [0.5, 15.6, 60.4, 21.6, 20.4, 60.4],
+          [25.2, 16.7, 65, 28, 19.3, 65],
+          [4.1, -7.1, 62.7, 13.7, -5.2, 62.1, 'off'],
+          [4.1, -10.9, 62.1, 13.7, -8.9, 62.7, 'on'],
+          [0.5, -20.6, 60.4, 35.5, -15.4, 60.4],
+          [18, -24.2, 44.4, 35.5, -23.099999999999998, 44.4]
+        ],
+        lev: [0.8, 28.9]
+      },
+      lever: {
+        d: 55.949999999999996,
+        z: -7.9,
+        a: 82
+      }
     },
     ports: [
       {
@@ -24954,8 +25108,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din',
-    o: 52996,
-    n: 7216
+    o: 189768,
+    n: 25696
   },
   {
     id: 'em-avr-k',
@@ -24967,9 +25121,9 @@ export const LIBMODELS = [
     name: 'Контроллер ввода резерва',
     def: false,
     file: 'em-avr-k.kmb',
-    bbox: [0, -61.75, -49, 75, 5.5, 45],
-    tris: 394,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -62.05, -49, 75, 5.5, 45],
+    tris: 1810,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 4.5,
       poles: 2,
@@ -24982,7 +25136,35 @@ export const LIBMODELS = [
         h: 5.5
       },
       fixed: true,
-      label: [5, 60.07, -3, 60, 18]
+      label: [5, 60.07, -3, 60, 18],
+      print: {
+        z: [-46, 46],
+        f: [5, -3, 60, 18],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [5, -3, 60.42, 60, 18, 60.42, 'f'],
+          [0.5, 23, 43, 74.5, 26, 43, 's'],
+          [0.5, -26, 43, 74.5, -23, 43, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2, -20, 73, 20]],
+          leds: [
+            [66, 8, '#3fae5a'],
+            [66, 0, '#d8483a']
+          ],
+          dials: [
+            [14, -10, 3.2],
+            [28, -10, 3.2],
+            [42, -10, 3.2],
+            [56, -10, 3.2]
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -25039,8 +25221,1750 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din',
-    o: 60212,
-    n: 7644
+    o: 215464,
+    n: 25516
+  },
+  {
+    id: 'em-bk-b10',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Клеммный блок быстрозажимной, 10 мест',
+    def: false,
+    file: 'em-bk-b10.kmb',
+    bbox: [0, -34, -16.5, 45, 0, 16.5],
+    tris: 1808,
+    parts: ['ins', 'pit', 'near', 'mid', 'far', 'met', 'wht'],
+    meta: {
+      w: 45,
+      mod: 2.57,
+      fixed: true,
+      roles: ['N', 'PE'],
+      strip: {
+        n: 10,
+        pitch: 5,
+        w: 45,
+        bd: 34,
+        bh: 33
+      },
+      bd: 34,
+      bh: 33,
+      z: [-16.5, 16.5],
+      places: {
+        screw: 2,
+        spring: 8
+      },
+      rail: {
+        z: 0,
+        y: 0,
+        w: 35,
+        h: 5.5
+      },
+      art: 'ЭМ-БК-{роль}-Б10',
+      print: {
+        z: [-11.5, 12],
+        q: [
+          [9.1, 6.6, 33, 35.9, 11.4, 33],
+          [1, -5.9, 33, 44, -3.4, 33]
+        ]
+      },
+      marks: [
+        ['t', 9.9, 3, 1.8, '{роль}', 1, 0, 'ink'],
+        ['t', 15, 3, 1.3, '63 A  230 V~', 0, 0, 'ink'],
+        ['t', 9.9, 5, 1.1, '{арт}', 0, 0, 'ink'],
+        ['t', 15, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink'],
+        ['t', 30, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink']
+      ],
+      fin: {
+        '8f959b': 'semi'
+      },
+      colors: {
+        N: {
+          ins: '#2f6fd6',
+          pit: '#17468f',
+          acc: '#3f7bdc',
+          str: '#2f6fd6',
+          leg: '#2f6fd6',
+          ink: '#e8ecee'
+        },
+        PE: {
+          ins: '#b9c22e',
+          pit: '#72781c',
+          acc: '#d8c92a',
+          str: '#d8c92a',
+          leg: '#b4b9bd',
+          ink: '#33383d'
+        }
+      }
+    },
+    ports: [
+      {
+        id: 'v1',
+        s: 'terminal',
+        d: 0,
+        p: [15, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 1: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'v2',
+        s: 'terminal',
+        d: 0,
+        p: [30, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 2: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 'w1',
+        s: 'terminal',
+        d: 0,
+        p: [5, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 1: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 'w2',
+        s: 'terminal',
+        d: 0,
+        p: [10, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 2: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 3
+      },
+      {
+        id: 'w3',
+        s: 'terminal',
+        d: 0,
+        p: [15, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 3: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 4
+      },
+      {
+        id: 'w4',
+        s: 'terminal',
+        d: 0,
+        p: [20, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 4: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 5
+      },
+      {
+        id: 'w5',
+        s: 'terminal',
+        d: 0,
+        p: [25, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 5: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 6
+      },
+      {
+        id: 'w6',
+        s: 'terminal',
+        d: 0,
+        p: [30, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 6: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 7
+      },
+      {
+        id: 'w7',
+        s: 'terminal',
+        d: 0,
+        p: [35, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 7: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 8
+      },
+      {
+        id: 'w8',
+        s: 'terminal',
+        d: 0,
+        p: [40, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 8: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 9
+      }
+    ],
+    pk: 'electrical-din',
+    o: 240980,
+    n: 24924
+  },
+  {
+    id: 'em-bk-b14',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Клеммный блок быстрозажимной, 14 мест',
+    def: false,
+    file: 'em-bk-b14.kmb',
+    bbox: [0, -34, -16.5, 60, 0, 16.5],
+    tris: 2432,
+    parts: ['ins', 'pit', 'near', 'mid', 'far', 'met', 'wht'],
+    meta: {
+      w: 60,
+      mod: 3.43,
+      fixed: true,
+      roles: ['N', 'PE'],
+      strip: {
+        n: 14,
+        pitch: 5,
+        w: 60,
+        bd: 34,
+        bh: 33
+      },
+      bd: 34,
+      bh: 33,
+      z: [-16.5, 16.5],
+      places: {
+        screw: 3,
+        spring: 11
+      },
+      rail: {
+        z: 0,
+        y: 0,
+        w: 35,
+        h: 5.5
+      },
+      art: 'ЭМ-БК-{роль}-Б14',
+      print: {
+        z: [-11.5, 12],
+        q: [
+          [9.1, 6.6, 33, 50.9, 11.4, 33],
+          [1, -5.9, 33, 59, -3.4, 33]
+        ]
+      },
+      marks: [
+        ['t', 9.9, 3, 1.8, '{роль}', 1, 0, 'ink'],
+        ['t', 15, 3, 1.3, '63 A  230 V~', 0, 0, 'ink'],
+        ['t', 9.9, 5, 1.1, '{арт}', 0, 0, 'ink'],
+        ['t', 15, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink'],
+        ['t', 30, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink'],
+        ['t', 45, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink']
+      ],
+      fin: {
+        '8f959b': 'semi'
+      },
+      colors: {
+        N: {
+          ins: '#2f6fd6',
+          pit: '#17468f',
+          acc: '#3f7bdc',
+          str: '#2f6fd6',
+          leg: '#2f6fd6',
+          ink: '#e8ecee'
+        },
+        PE: {
+          ins: '#b9c22e',
+          pit: '#72781c',
+          acc: '#d8c92a',
+          str: '#d8c92a',
+          leg: '#b4b9bd',
+          ink: '#33383d'
+        }
+      }
+    },
+    ports: [
+      {
+        id: 'v1',
+        s: 'terminal',
+        d: 0,
+        p: [15, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 1: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'v2',
+        s: 'terminal',
+        d: 0,
+        p: [30, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 2: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 'v3',
+        s: 'terminal',
+        d: 0,
+        p: [45, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 3: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 'w1',
+        s: 'terminal',
+        d: 0,
+        p: [5, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 1: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 3
+      },
+      {
+        id: 'w2',
+        s: 'terminal',
+        d: 0,
+        p: [10, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 2: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 4
+      },
+      {
+        id: 'w3',
+        s: 'terminal',
+        d: 0,
+        p: [15, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 3: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 5
+      },
+      {
+        id: 'w4',
+        s: 'terminal',
+        d: 0,
+        p: [20, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 4: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 6
+      },
+      {
+        id: 'w5',
+        s: 'terminal',
+        d: 0,
+        p: [25, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 5: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 7
+      },
+      {
+        id: 'w6',
+        s: 'terminal',
+        d: 0,
+        p: [30, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 6: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 8
+      },
+      {
+        id: 'w7',
+        s: 'terminal',
+        d: 0,
+        p: [35, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 7: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 9
+      },
+      {
+        id: 'w8',
+        s: 'terminal',
+        d: 0,
+        p: [40, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 8: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 10
+      },
+      {
+        id: 'w9',
+        s: 'terminal',
+        d: 0,
+        p: [45, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 9: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 11
+      },
+      {
+        id: 'w10',
+        s: 'terminal',
+        d: 0,
+        p: [50, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 10: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 12
+      },
+      {
+        id: 'w11',
+        s: 'terminal',
+        d: 0,
+        p: [55, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 11: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 13
+      }
+    ],
+    pk: 'electrical-din',
+    o: 265904,
+    n: 32972
+  },
+  {
+    id: 'em-bk-b18',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Клеммный блок быстрозажимной, 18 мест',
+    def: false,
+    file: 'em-bk-b18.kmb',
+    bbox: [0, -34, -16.5, 75, 0, 16.5],
+    tris: 3056,
+    parts: ['ins', 'pit', 'near', 'mid', 'far', 'met', 'wht'],
+    meta: {
+      w: 75,
+      mod: 4.29,
+      fixed: true,
+      roles: ['N', 'PE'],
+      strip: {
+        n: 18,
+        pitch: 5,
+        w: 75,
+        bd: 34,
+        bh: 33
+      },
+      bd: 34,
+      bh: 33,
+      z: [-16.5, 16.5],
+      places: {
+        screw: 4,
+        spring: 14
+      },
+      rail: {
+        z: 0,
+        y: 0,
+        w: 35,
+        h: 5.5
+      },
+      art: 'ЭМ-БК-{роль}-Б18',
+      print: {
+        z: [-11.5, 12],
+        q: [
+          [9.1, 6.6, 33, 65.9, 11.4, 33],
+          [1, -5.9, 33, 74, -3.4, 33]
+        ]
+      },
+      marks: [
+        ['t', 9.9, 3, 1.8, '{роль}', 1, 0, 'ink'],
+        ['t', 15, 3, 1.3, '63 A  230 V~', 0, 0, 'ink'],
+        ['t', 9.9, 5, 1.1, '{арт}', 0, 0, 'ink'],
+        ['t', 15, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink'],
+        ['t', 30, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink'],
+        ['t', 45, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink'],
+        ['t', 60, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink']
+      ],
+      fin: {
+        '8f959b': 'semi'
+      },
+      colors: {
+        N: {
+          ins: '#2f6fd6',
+          pit: '#17468f',
+          acc: '#3f7bdc',
+          str: '#2f6fd6',
+          leg: '#2f6fd6',
+          ink: '#e8ecee'
+        },
+        PE: {
+          ins: '#b9c22e',
+          pit: '#72781c',
+          acc: '#d8c92a',
+          str: '#d8c92a',
+          leg: '#b4b9bd',
+          ink: '#33383d'
+        }
+      }
+    },
+    ports: [
+      {
+        id: 'v1',
+        s: 'terminal',
+        d: 0,
+        p: [15, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 1: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'v2',
+        s: 'terminal',
+        d: 0,
+        p: [30, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 2: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 'v3',
+        s: 'terminal',
+        d: 0,
+        p: [45, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 3: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 'v4',
+        s: 'terminal',
+        d: 0,
+        p: [60, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 4: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 3
+      },
+      {
+        id: 'w1',
+        s: 'terminal',
+        d: 0,
+        p: [5, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 1: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 4
+      },
+      {
+        id: 'w2',
+        s: 'terminal',
+        d: 0,
+        p: [10, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 2: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 5
+      },
+      {
+        id: 'w3',
+        s: 'terminal',
+        d: 0,
+        p: [15, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 3: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 6
+      },
+      {
+        id: 'w4',
+        s: 'terminal',
+        d: 0,
+        p: [20, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 4: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 7
+      },
+      {
+        id: 'w5',
+        s: 'terminal',
+        d: 0,
+        p: [25, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 5: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 8
+      },
+      {
+        id: 'w6',
+        s: 'terminal',
+        d: 0,
+        p: [30, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 6: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 9
+      },
+      {
+        id: 'w7',
+        s: 'terminal',
+        d: 0,
+        p: [35, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 7: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 10
+      },
+      {
+        id: 'w8',
+        s: 'terminal',
+        d: 0,
+        p: [40, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 8: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 11
+      },
+      {
+        id: 'w9',
+        s: 'terminal',
+        d: 0,
+        p: [45, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 9: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 12
+      },
+      {
+        id: 'w10',
+        s: 'terminal',
+        d: 0,
+        p: [50, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 10: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 13
+      },
+      {
+        id: 'w11',
+        s: 'terminal',
+        d: 0,
+        p: [55, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 11: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 14
+      },
+      {
+        id: 'w12',
+        s: 'terminal',
+        d: 0,
+        p: [60, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 12: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 15
+      },
+      {
+        id: 'w13',
+        s: 'terminal',
+        d: 0,
+        p: [65, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 13: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 16
+      },
+      {
+        id: 'w14',
+        s: 'terminal',
+        d: 0,
+        p: [70, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 14: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 17
+      }
+    ],
+    pk: 'electrical-din',
+    o: 298876,
+    n: 41024
+  },
+  {
+    id: 'em-bk-b22',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Клеммный блок быстрозажимной, 22 мест',
+    def: false,
+    file: 'em-bk-b22.kmb',
+    bbox: [0, -34, -16.5, 90, 0, 16.5],
+    tris: 3680,
+    parts: ['ins', 'pit', 'near', 'mid', 'far', 'met', 'wht'],
+    meta: {
+      w: 90,
+      mod: 5.14,
+      fixed: true,
+      roles: ['N', 'PE'],
+      strip: {
+        n: 22,
+        pitch: 5,
+        w: 90,
+        bd: 34,
+        bh: 33
+      },
+      bd: 34,
+      bh: 33,
+      z: [-16.5, 16.5],
+      places: {
+        screw: 5,
+        spring: 17
+      },
+      rail: {
+        z: 0,
+        y: 0,
+        w: 35,
+        h: 5.5
+      },
+      art: 'ЭМ-БК-{роль}-Б22',
+      print: {
+        z: [-11.5, 12],
+        q: [
+          [9.1, 6.6, 33, 80.9, 11.4, 33],
+          [1, -5.9, 33, 89, -3.4, 33]
+        ]
+      },
+      marks: [
+        ['t', 9.9, 3, 1.8, '{роль}', 1, 0, 'ink'],
+        ['t', 15, 3, 1.3, '63 A  230 V~', 0, 0, 'ink'],
+        ['t', 9.9, 5, 1.1, '{арт}', 0, 0, 'ink'],
+        ['t', 15, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink'],
+        ['t', 30, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink'],
+        ['t', 45, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink'],
+        ['t', 60, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink'],
+        ['t', 75, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink']
+      ],
+      fin: {
+        '8f959b': 'semi'
+      },
+      colors: {
+        N: {
+          ins: '#2f6fd6',
+          pit: '#17468f',
+          acc: '#3f7bdc',
+          str: '#2f6fd6',
+          leg: '#2f6fd6',
+          ink: '#e8ecee'
+        },
+        PE: {
+          ins: '#b9c22e',
+          pit: '#72781c',
+          acc: '#d8c92a',
+          str: '#d8c92a',
+          leg: '#b4b9bd',
+          ink: '#33383d'
+        }
+      }
+    },
+    ports: [
+      {
+        id: 'v1',
+        s: 'terminal',
+        d: 0,
+        p: [15, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 1: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'v2',
+        s: 'terminal',
+        d: 0,
+        p: [30, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 2: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 'v3',
+        s: 'terminal',
+        d: 0,
+        p: [45, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 3: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 'v4',
+        s: 'terminal',
+        d: 0,
+        p: [60, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 4: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 3
+      },
+      {
+        id: 'v5',
+        s: 'terminal',
+        d: 0,
+        p: [75, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 5: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 4
+      },
+      {
+        id: 'w1',
+        s: 'terminal',
+        d: 0,
+        p: [5, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 1: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 5
+      },
+      {
+        id: 'w2',
+        s: 'terminal',
+        d: 0,
+        p: [10, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 2: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 6
+      },
+      {
+        id: 'w3',
+        s: 'terminal',
+        d: 0,
+        p: [15, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 3: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 7
+      },
+      {
+        id: 'w4',
+        s: 'terminal',
+        d: 0,
+        p: [20, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 4: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 8
+      },
+      {
+        id: 'w5',
+        s: 'terminal',
+        d: 0,
+        p: [25, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 5: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 9
+      },
+      {
+        id: 'w6',
+        s: 'terminal',
+        d: 0,
+        p: [30, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 6: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 10
+      },
+      {
+        id: 'w7',
+        s: 'terminal',
+        d: 0,
+        p: [35, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 7: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 11
+      },
+      {
+        id: 'w8',
+        s: 'terminal',
+        d: 0,
+        p: [40, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 8: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 12
+      },
+      {
+        id: 'w9',
+        s: 'terminal',
+        d: 0,
+        p: [45, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 9: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 13
+      },
+      {
+        id: 'w10',
+        s: 'terminal',
+        d: 0,
+        p: [50, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 10: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 14
+      },
+      {
+        id: 'w11',
+        s: 'terminal',
+        d: 0,
+        p: [55, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 11: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 15
+      },
+      {
+        id: 'w12',
+        s: 'terminal',
+        d: 0,
+        p: [60, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 12: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 16
+      },
+      {
+        id: 'w13',
+        s: 'terminal',
+        d: 0,
+        p: [65, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 13: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 17
+      },
+      {
+        id: 'w14',
+        s: 'terminal',
+        d: 0,
+        p: [70, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 14: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 18
+      },
+      {
+        id: 'w15',
+        s: 'terminal',
+        d: 0,
+        p: [75, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 15: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 19
+      },
+      {
+        id: 'w16',
+        s: 'terminal',
+        d: 0,
+        p: [80, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 16: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 20
+      },
+      {
+        id: 'w17',
+        s: 'terminal',
+        d: 0,
+        p: [85, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 17: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 21
+      }
+    ],
+    pk: 'electrical-din',
+    o: 339900,
+    n: 49076
+  },
+  {
+    id: 'em-bk-b26',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Клеммный блок быстрозажимной, 26 мест',
+    def: false,
+    file: 'em-bk-b26.kmb',
+    bbox: [0, -34, -16.5, 105, 0, 16.5],
+    tris: 4304,
+    parts: ['ins', 'pit', 'near', 'mid', 'far', 'met', 'wht'],
+    meta: {
+      w: 105,
+      mod: 6,
+      fixed: true,
+      roles: ['N', 'PE'],
+      strip: {
+        n: 26,
+        pitch: 5,
+        w: 105,
+        bd: 34,
+        bh: 33
+      },
+      bd: 34,
+      bh: 33,
+      z: [-16.5, 16.5],
+      places: {
+        screw: 6,
+        spring: 20
+      },
+      rail: {
+        z: 0,
+        y: 0,
+        w: 35,
+        h: 5.5
+      },
+      art: 'ЭМ-БК-{роль}-Б26',
+      print: {
+        z: [-11.5, 12],
+        q: [
+          [9.1, 6.6, 33, 95.9, 11.4, 33],
+          [1, -5.9, 33, 104, -3.4, 33]
+        ]
+      },
+      marks: [
+        ['t', 9.9, 3, 1.8, '{роль}', 1, 0, 'ink'],
+        ['t', 15, 3, 1.3, '63 A  230 V~', 0, 0, 'ink'],
+        ['t', 9.9, 5, 1.1, '{арт}', 0, 0, 'ink'],
+        ['t', 15, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink'],
+        ['t', 30, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink'],
+        ['t', 45, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink'],
+        ['t', 60, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink'],
+        ['t', 75, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink'],
+        ['t', 90, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink']
+      ],
+      fin: {
+        '8f959b': 'semi'
+      },
+      colors: {
+        N: {
+          ins: '#2f6fd6',
+          pit: '#17468f',
+          acc: '#3f7bdc',
+          str: '#2f6fd6',
+          leg: '#2f6fd6',
+          ink: '#e8ecee'
+        },
+        PE: {
+          ins: '#b9c22e',
+          pit: '#72781c',
+          acc: '#d8c92a',
+          str: '#d8c92a',
+          leg: '#b4b9bd',
+          ink: '#33383d'
+        }
+      }
+    },
+    ports: [
+      {
+        id: 'v1',
+        s: 'terminal',
+        d: 0,
+        p: [15, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 1: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'v2',
+        s: 'terminal',
+        d: 0,
+        p: [30, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 2: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 'v3',
+        s: 'terminal',
+        d: 0,
+        p: [45, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 3: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 'v4',
+        s: 'terminal',
+        d: 0,
+        p: [60, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 4: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 3
+      },
+      {
+        id: 'v5',
+        s: 'terminal',
+        d: 0,
+        p: [75, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 5: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 4
+      },
+      {
+        id: 'v6',
+        s: 'terminal',
+        d: 0,
+        p: [90, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 6: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 5
+      },
+      {
+        id: 'w1',
+        s: 'terminal',
+        d: 0,
+        p: [5, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 1: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 6
+      },
+      {
+        id: 'w2',
+        s: 'terminal',
+        d: 0,
+        p: [10, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 2: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 7
+      },
+      {
+        id: 'w3',
+        s: 'terminal',
+        d: 0,
+        p: [15, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 3: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 8
+      },
+      {
+        id: 'w4',
+        s: 'terminal',
+        d: 0,
+        p: [20, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 4: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 9
+      },
+      {
+        id: 'w5',
+        s: 'terminal',
+        d: 0,
+        p: [25, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 5: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 10
+      },
+      {
+        id: 'w6',
+        s: 'terminal',
+        d: 0,
+        p: [30, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 6: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 11
+      },
+      {
+        id: 'w7',
+        s: 'terminal',
+        d: 0,
+        p: [35, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 7: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 12
+      },
+      {
+        id: 'w8',
+        s: 'terminal',
+        d: 0,
+        p: [40, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 8: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 13
+      },
+      {
+        id: 'w9',
+        s: 'terminal',
+        d: 0,
+        p: [45, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 9: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 14
+      },
+      {
+        id: 'w10',
+        s: 'terminal',
+        d: 0,
+        p: [50, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 10: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 15
+      },
+      {
+        id: 'w11',
+        s: 'terminal',
+        d: 0,
+        p: [55, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 11: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 16
+      },
+      {
+        id: 'w12',
+        s: 'terminal',
+        d: 0,
+        p: [60, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 12: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 17
+      },
+      {
+        id: 'w13',
+        s: 'terminal',
+        d: 0,
+        p: [65, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 13: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 18
+      },
+      {
+        id: 'w14',
+        s: 'terminal',
+        d: 0,
+        p: [70, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 14: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 19
+      },
+      {
+        id: 'w15',
+        s: 'terminal',
+        d: 0,
+        p: [75, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 15: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 20
+      },
+      {
+        id: 'w16',
+        s: 'terminal',
+        d: 0,
+        p: [80, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 16: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 21
+      },
+      {
+        id: 'w17',
+        s: 'terminal',
+        d: 0,
+        p: [85, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 17: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 22
+      },
+      {
+        id: 'w18',
+        s: 'terminal',
+        d: 0,
+        p: [90, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 18: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 23
+      },
+      {
+        id: 'w19',
+        s: 'terminal',
+        d: 0,
+        p: [95, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 19: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 24
+      },
+      {
+        id: 'w20',
+        s: 'terminal',
+        d: 0,
+        p: [100, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 20: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 25
+      }
+    ],
+    pk: 'electrical-din',
+    o: 388976,
+    n: 57128
+  },
+  {
+    id: 'em-bk-b6',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Клеммный блок быстрозажимной, 6 мест',
+    def: false,
+    file: 'em-bk-b6.kmb',
+    bbox: [0, -34, -16.5, 30, 0, 16.5],
+    tris: 1184,
+    parts: ['ins', 'pit', 'near', 'mid', 'far', 'met', 'wht'],
+    meta: {
+      w: 30,
+      mod: 1.71,
+      fixed: true,
+      roles: ['N', 'PE'],
+      strip: {
+        n: 6,
+        pitch: 5,
+        w: 30,
+        bd: 34,
+        bh: 33
+      },
+      bd: 34,
+      bh: 33,
+      z: [-16.5, 16.5],
+      places: {
+        screw: 1,
+        spring: 5
+      },
+      rail: {
+        z: 0,
+        y: 0,
+        w: 35,
+        h: 5.5
+      },
+      art: 'ЭМ-БК-{роль}-Б6',
+      print: {
+        z: [-11.5, 12],
+        q: [
+          [9.1, 6.6, 33, 20.9, 11.4, 33],
+          [1, -5.9, 33, 29, -3.4, 33]
+        ]
+      },
+      marks: [
+        ['t', 9.9, 3, 1.8, '{роль}', 1, 0, 'ink'],
+        ['t', 9.9, 5, 1.1, '{арт}', 0, 0, 'ink'],
+        ['t', 15, 17.7, 1.3, '25 mm²', 0, 0.5, 'ink']
+      ],
+      fin: {
+        '8f959b': 'semi'
+      },
+      colors: {
+        N: {
+          ins: '#2f6fd6',
+          pit: '#17468f',
+          acc: '#3f7bdc',
+          str: '#2f6fd6',
+          leg: '#2f6fd6',
+          ink: '#e8ecee'
+        },
+        PE: {
+          ins: '#b9c22e',
+          pit: '#72781c',
+          acc: '#d8c92a',
+          str: '#d8c92a',
+          leg: '#b4b9bd',
+          ink: '#33383d'
+        }
+      }
+    },
+    ports: [
+      {
+        id: 'v1',
+        s: 'terminal',
+        d: 0,
+        p: [15, -9.5, -14.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'винтовой зажим 1: провод 1,5–25 мм² снизу, винт с лица',
+        size: [10, 10],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'w1',
+        s: 'terminal',
+        d: 0,
+        p: [5, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 1: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 'w2',
+        s: 'terminal',
+        d: 0,
+        p: [10, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 2: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 'w3',
+        s: 'terminal',
+        d: 0,
+        p: [15, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 3: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 3
+      },
+      {
+        id: 'w4',
+        s: 'terminal',
+        d: 0,
+        p: [20, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 4: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 4
+      },
+      {
+        id: 'w5',
+        s: 'terminal',
+        d: 0,
+        p: [25, -21, -15.4],
+        dir: [0, 0.342, 0.94],
+        align: false,
+        mirrorX: false,
+        n: 'пружинное гнездо 5: провод 1,5–4 мм² снизу, под углом к лицу',
+        size: [3.8, 3.8],
+        depth: 8,
+        pole: 5
+      }
+    ],
+    pk: 'electrical-din',
+    o: 446104,
+    n: 16876
   },
   {
     id: 'em-bp-1',
@@ -25052,9 +26976,9 @@ export const LIBMODELS = [
     name: 'Блок питания, 1 мод.',
     def: false,
     file: 'em-bp-1.kmb',
-    bbox: [0, -54.6, -48.9, 17.5, 5.5, 45],
-    tris: 220,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -54.95, -48.9, 17.5, 5.5, 45],
+    tris: 780,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 1,
       poles: 2,
@@ -25066,7 +26990,25 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [2.4, 54.5, -14, 15.1, 11]
+      label: [2.4, 54.5, -14, 15.1, 11],
+      print: {
+        z: [-46, 46],
+        f: [2.4, -14, 15.1, 11],
+        t: [23.1, 26.1],
+        b: [-26.1, -23.1],
+        q: [
+          [2.4, -14, 54.52, 15.1, 11, 54.52, 'f'],
+          [0.5, 23.1, 44, 17, 26.1, 44, 's'],
+          [0.5, -26.1, 44, 17, -23.1, 44, 's']
+        ],
+        col: {
+          f: '#e6e6e2',
+          s: '#e6e6e2'
+        },
+        face: {
+          leds: [[5.25, 15, '#3fae5a']]
+        }
+      }
     },
     ports: [
       {
@@ -25123,8 +27065,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din',
-    o: 67856,
-    n: 4700
+    o: 462980,
+    n: 11888
   },
   {
     id: 'em-bp-2',
@@ -25136,9 +27078,9 @@ export const LIBMODELS = [
     name: 'Блок питания, 2 мод.',
     def: false,
     file: 'em-bp-2.kmb',
-    bbox: [0, -54.6, -48.9, 35, 5.5, 45],
-    tris: 220,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -54.95, -48.9, 35, 5.5, 45],
+    tris: 780,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 2,
       poles: 2,
@@ -25150,7 +27092,25 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [2.4, 54.5, -14, 32.6, 11]
+      label: [2.4, 54.5, -14, 32.6, 11],
+      print: {
+        z: [-46, 46],
+        f: [2.4, -14, 32.6, 11],
+        t: [23.1, 26.1],
+        b: [-26.1, -23.1],
+        q: [
+          [2.4, -14, 54.52, 32.6, 11, 54.52, 'f'],
+          [0.5, 23.1, 44, 34.5, 26.1, 44, 's'],
+          [0.5, -26.1, 44, 34.5, -23.1, 44, 's']
+        ],
+        col: {
+          f: '#e6e6e2',
+          s: '#e6e6e2'
+        },
+        face: {
+          leds: [[8, 15, '#3fae5a']]
+        }
+      }
     },
     ports: [
       {
@@ -25207,8 +27167,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din',
-    o: 72556,
-    n: 4688
+    o: 474868,
+    n: 11872
   },
   {
     id: 'em-bp-3',
@@ -25220,9 +27180,9 @@ export const LIBMODELS = [
     name: 'Блок питания, 3 мод.',
     def: false,
     file: 'em-bp-3.kmb',
-    bbox: [0, -54.6, -48.9, 52.5, 5.5, 45],
-    tris: 246,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -54.95, -48.9, 52.5, 5.5, 45],
+    tris: 938,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 3,
       poles: 2,
@@ -25234,7 +27194,25 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [2.4, 54.5, -14, 50.1, 11]
+      label: [2.4, 54.5, -14, 50.1, 11],
+      print: {
+        z: [-46, 46],
+        f: [2.4, -14, 50.1, 11],
+        t: [23.1, 26.1],
+        b: [-26.1, -23.1],
+        q: [
+          [2.4, -14, 54.52, 50.1, 11, 54.52, 'f'],
+          [0.5, 23.1, 44, 52, 26.1, 44, 's'],
+          [0.5, -26.1, 44, 52, -23.1, 44, 's']
+        ],
+        col: {
+          f: '#e6e6e2',
+          s: '#e6e6e2'
+        },
+        face: {
+          leds: [[8, 15, '#3fae5a']]
+        }
+      }
     },
     ports: [
       {
@@ -25291,8 +27269,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din',
-    o: 77244,
-    n: 5072
+    o: 486740,
+    n: 13824
   },
   {
     id: 'em-bp-4',
@@ -25304,9 +27282,9 @@ export const LIBMODELS = [
     name: 'Блок питания, 4 мод.',
     def: false,
     file: 'em-bp-4.kmb',
-    bbox: [0, -54.6, -48.9, 70, 5.5, 45],
-    tris: 246,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -54.95, -48.9, 70, 5.5, 45],
+    tris: 938,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 4,
       poles: 2,
@@ -25318,7 +27296,25 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [2.4, 54.5, -14, 67.6, 11]
+      label: [2.4, 54.5, -14, 67.6, 11],
+      print: {
+        z: [-46, 46],
+        f: [2.4, -14, 67.6, 11],
+        t: [23.1, 26.1],
+        b: [-26.1, -23.1],
+        q: [
+          [2.4, -14, 54.52, 67.6, 11, 54.52, 'f'],
+          [0.5, 23.1, 44, 69.5, 26.1, 44, 's'],
+          [0.5, -26.1, 44, 69.5, -23.1, 44, 's']
+        ],
+        col: {
+          f: '#e6e6e2',
+          s: '#e6e6e2'
+        },
+        face: {
+          leds: [[8, 15, '#3fae5a']]
+        }
+      }
     },
     ports: [
       {
@@ -25375,8 +27371,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din',
-    o: 82316,
-    n: 5064
+    o: 500564,
+    n: 13812
   },
   {
     id: 'em-bp-6',
@@ -25388,9 +27384,9 @@ export const LIBMODELS = [
     name: 'Блок питания, 6 мод.',
     def: false,
     file: 'em-bp-6.kmb',
-    bbox: [0, -54.6, -48.9, 105, 5.5, 45],
-    tris: 246,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -54.95, -48.9, 105, 5.5, 45],
+    tris: 938,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 6,
       poles: 2,
@@ -25402,7 +27398,25 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [2.4, 54.5, -14, 102.6, 11]
+      label: [2.4, 54.5, -14, 102.6, 11],
+      print: {
+        z: [-46, 46],
+        f: [2.4, -14, 102.6, 11],
+        t: [23.1, 26.1],
+        b: [-26.1, -23.1],
+        q: [
+          [2.4, -14, 54.52, 102.6, 11, 54.52, 'f'],
+          [0.5, 23.1, 44, 104.5, 26.1, 44, 's'],
+          [0.5, -26.1, 44, 104.5, -23.1, 44, 's']
+        ],
+        col: {
+          f: '#e6e6e2',
+          s: '#e6e6e2'
+        },
+        face: {
+          leds: [[8, 15, '#3fae5a']]
+        }
+      }
     },
     ports: [
       {
@@ -25458,9 +27472,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 87380,
-    n: 5064
+    pk: 'electrical-din-2',
+    o: 0,
+    n: 13816
   },
   {
     id: 'em-bp-knx',
@@ -25473,8 +27487,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-bp-knx.kmb',
     bbox: [0, -62.7, -50.5, 45, 5.5, 45.5],
-    tris: 240,
-    parts: ['near', 'mid', 'far'],
+    tris: 1028,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 2.5,
       poles: 2,
@@ -25486,7 +27500,31 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [3, 61.5, 7, 42, 20]
+      label: [3, 61.5, 7, 42, 20],
+      print: {
+        z: [-47.5, 46.5],
+        f: [3, 7, 42, 20],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [3, 7, 61.52, 42, 20, 61.52, 'f'],
+          [0.5, 23, 45, 44.5, 26, 45, 's'],
+          [0.5, -26, 45, 44.5, -23, 45, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {
+          keys: [[27, 2, 1.5, '#2f3338']],
+          leds: [
+            [17, 2, '#3fae5a'],
+            [20, 2, '#3fae5a'],
+            [23, 2, '#3fae5a'],
+            [31, 2, '#3fae5a']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -25542,9 +27580,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 92444,
-    n: 5052
+    pk: 'electrical-din-2',
+    o: 13816,
+    n: 14824
   },
   {
     id: 'em-dali-3',
@@ -25556,9 +27594,9 @@ export const LIBMODELS = [
     name: 'Шлюз DALI, 3 линии',
     def: false,
     file: 'em-dali-3.kmb',
-    bbox: [0, -56.25, -48.5, 53, 5.5, 45],
-    tris: 384,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -56.6, -48.5, 53, 5.5, 45],
+    tris: 1502,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 3,
       poles: 2,
@@ -25570,7 +27608,30 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 49, 17]
+      label: [4, 55, -4, 49, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 49, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 49, 17, 55.42, 'f'],
+          [0.5, 23, 46, 52.5, 26, 46, 's'],
+          [0.5, -26, 46, 52.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 50.4, 19]],
+          keys: [
+            [6.5, 4, 2],
+            [6.5, -4, 2],
+            [6.5, -12, 2]
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -25626,9 +27687,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 97496,
-    n: 7172
+    pk: 'electrical-din-2',
+    o: 28640,
+    n: 21892
   },
   {
     id: 'em-dim',
@@ -25640,9 +27701,9 @@ export const LIBMODELS = [
     name: 'Диммер, 3 канала',
     def: false,
     file: 'em-dim.kmb',
-    bbox: [0, -55.15, -48.5, 53, 5.5, 45],
-    tris: 324,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -55.85, -48.5, 53, 5.5, 45],
+    tris: 1290,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 3,
       poles: 2,
@@ -25654,7 +27715,30 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 49, 17]
+      label: [4, 55, -4, 49, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 49, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 49, 17, 55.42, 'f'],
+          [0.5, 23, 46, 52.5, 26, 46, 's'],
+          [0.5, -26, 46, 52.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 50.4, 19]],
+          leds: [
+            [12.83, -14, '#3fae5a'],
+            [26.5, -14, '#3fae5a'],
+            [40.17, -14, '#3fae5a']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -25710,9 +27794,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 104668,
-    n: 6492
+    pk: 'electrical-din-2',
+    o: 50532,
+    n: 19308
   },
   {
     id: 'em-dk',
@@ -25725,8 +27809,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-dk.kmb',
     bbox: [-1.1, -66, -47, 10.1, 5.5, 43.2],
-    tris: 158,
-    parts: ['near', 'mid', 'far'],
+    tris: 664,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev'],
     meta: {
       mod: 0.5,
       poles: 1,
@@ -25738,7 +27822,31 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [0.8, 60, 2, 8.2, 20]
+      label: [0.8, 60, 2, 8.2, 20],
+      print: {
+        z: [-44, 44.2],
+        f: [0.8, 2, 8.2, 20],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [0.8, 2, 60.02, 8.2, 20, 60.02, 'f'],
+          [0.5, 23, 44.5, 8.5, 26, 44.5, 's'],
+          [0.5, -26, 44.5, 8.5, -23, 44.5, 's'],
+          [2.13, -5.28, 62.8, 6.87, -3.65, 62.21, 'off'],
+          [2.13, -10.35, 62.21, 6.87, -8.72, 62.8, 'on']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {},
+        lev: [0.8, 9.1]
+      },
+      lever: {
+        d: 55.5,
+        z: -7,
+        a: 82
+      }
     },
     ports: [
       {
@@ -25755,9 +27863,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 111160,
-    n: 3460
+    pk: 'electrical-din-2',
+    o: 69840,
+    n: 9932
   },
   {
     id: 'em-dm-1',
@@ -25770,8 +27878,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-dm-1.kmb',
     bbox: [0, -65.2, -50.5, 19, 5.5, 47],
-    tris: 242,
-    parts: ['near', 'mid', 'far'],
+    tris: 1002,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 1,
       poles: 2,
@@ -25783,7 +27891,31 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [7, 64, -4, 17.6, 19]
+      label: [7, 64, -4, 17.6, 19],
+      print: {
+        z: [-48, 48],
+        f: [7, -4, 17.6, 19],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [7, -4, 64.02, 17.6, 19, 64.02, 'f'],
+          [0.5, 23, 45, 18.5, 26, 45, 's'],
+          [0.5, -26, 45, 18.5, -23, 45, 's']
+        ],
+        col: {
+          f: '#3b4048',
+          s: '#3b4048'
+        },
+        face: {
+          keys: [[9.5, -14, 4.2, '#55595f']],
+          leds: [
+            [4.4, 16, '#3fae5a'],
+            [4.4, 11, '#3a6fd0'],
+            [4.4, 6, '#d8a13a'],
+            [4.4, 1, '#d8483a']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -25839,9 +27971,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 114620,
-    n: 5400
+    pk: 'electrical-din-2',
+    o: 79772,
+    n: 15300
   },
   {
     id: 'em-fr',
@@ -25854,8 +27986,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-fr.kmb',
     bbox: [0, -61.7, -45.5, 17.8, 5.5, 41.5],
-    tris: 216,
-    parts: ['near', 'mid', 'far'],
+    tris: 902,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 1,
       poles: 1,
@@ -25867,7 +27999,27 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.4, 60, 12, 16.4, 21]
+      label: [1.4, 60, 12, 16.4, 21],
+      print: {
+        z: [-42.5, 42.5],
+        f: [1.4, 12, 16.4, 21],
+        t: [23, 26],
+        q: [
+          [1.4, 12, 60.02, 16.4, 21, 60.02, 'f'],
+          [0.5, 23, 38, 17.3, 26, 38, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {
+          leds: [
+            [8.9, 9, '#d8483a'],
+            [8.9, 0, '#3fae5a']
+          ],
+          dials: [[8.9, -12, 4.4]]
+        }
+      }
     },
     ports: [
       {
@@ -25897,9 +28049,40 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 120020,
-    n: 4556
+    pk: 'electrical-din-2',
+    o: 95072,
+    n: 13532
+  },
+  {
+    id: 'em-gr-1p',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Шина-гребёнка 1P, штырь',
+    def: false,
+    file: 'em-gr-1p.kmb',
+    bbox: [-3.2, -2.9, -10.5, 17.5, 12.6, 4.75],
+    tris: 58,
+    parts: ['bar', 'pin', 'cap'],
+    meta: {
+      w: 17.5,
+      kinds: ['comb'],
+      comb: {
+        poles: 54,
+        pitch: 17.8,
+        pin: 4,
+        down: 10.5,
+        back: 12.1,
+        front: 2.4,
+        h: 4.26
+      }
+    },
+    ports: [],
+    pk: 'electrical-din-2',
+    o: 108604,
+    n: 1360
   },
   {
     id: 'em-ibp',
@@ -25911,9 +28094,9 @@ export const LIBMODELS = [
     name: 'Источник бесперебойного питания',
     def: false,
     file: 'em-ibp.kmb',
-    bbox: [0, -55.15, -48.5, 36, 5.5, 45],
-    tris: 268,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -55.85, -48.5, 36, 5.5, 45],
+    tris: 1046,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 2,
       poles: 2,
@@ -25925,7 +28108,31 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 32, 17]
+      label: [4, 55, -4, 32, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 32, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 32, 17, 55.42, 'f'],
+          [0.5, 23, 46, 35.5, 26, 46, 's'],
+          [0.5, -26, 46, 35.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 33.4, 19]],
+          leds: [
+            [30, 12, '#3fae5a'],
+            [30, 7, '#3fae5a'],
+            [30, 2, '#e0a92c'],
+            [30, -3, '#d8483a']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -25981,9 +28188,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 124576,
-    n: 6324
+    pk: 'electrical-din-2',
+    o: 109964,
+    n: 17220
   },
   {
     id: 'em-ind',
@@ -25996,8 +28203,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-ind.kmb',
     bbox: [0, -62.5, -45.6, 17.8, 5.5, 40.6],
-    tris: 208,
-    parts: ['near', 'mid', 'far'],
+    tris: 678,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 1,
       poles: 1,
@@ -26009,7 +28216,20 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.4, 60.5, 2, 16.4, 20.5]
+      label: [1.4, 60.5, 2, 16.4, 20.5],
+      print: {
+        z: [-41.7, 41.6],
+        f: [1.4, 2, 16.4, 20.5],
+        t: [23, 26],
+        q: [
+          [1.4, 2, 60.52, 16.4, 20.5, 60.52, 'f'],
+          [0.5, 23, 44.5, 17.3, 26, 44.5, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        }
+      }
     },
     ports: [
       {
@@ -26039,9 +28259,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 130900,
-    n: 4644
+    pk: 'electrical-din-2',
+    o: 127184,
+    n: 11064
   },
   {
     id: 'em-kl',
@@ -26054,8 +28274,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-kl.kmb',
     bbox: [0, -47, -23.8, 17.5, 0, 23.8],
-    tris: 286,
-    parts: ['near', 'mid', 'far'],
+    tris: 532,
+    parts: ['near', 'mid', 'far', 'lite'],
     meta: {
       mod: 1,
       poles: 1,
@@ -26096,9 +28316,123 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 135544,
-    n: 4592
+    pk: 'electrical-din-2',
+    o: 138248,
+    n: 7724
+  },
+  {
+    id: 'em-kl-160',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Клемма на рейку, 16 мм²',
+    def: false,
+    file: 'em-kl-160.kmb',
+    bbox: [0, -36.9, -32.3, 12, 6.5, 37.5],
+    tris: 692,
+    parts: ['ins', 'leg', 'str', 'pit', 'near', 'acc', 'mid', 'far', 'met', 'wht'],
+    meta: {
+      print: {
+        z: [6.2, 12.6],
+        q: [[0.7, 6.5, 35.9, 11.3, 12.299999999999999, 35.9]]
+      },
+      marks: [
+        ['t', 6, 3.7, 2.4, '{n}', 1, 0.5, '#33383d'],
+        ['t', 6, 5.7, 1.2, '{роль} 16', 0, 0.5, '#33383d']
+      ],
+      w: 12,
+      fixed: true,
+      art: 'ЭМ-КЛ-{роль}-16',
+      sec: 16,
+      wire: [0.5, 25],
+      z: [-32.3, 37.5],
+      bd: 36.9,
+      fin: {
+        '8f959b': 'semi',
+        b3b0a9: 'semi'
+      },
+      mod: 0.69,
+      colors: {
+        N: {
+          ins: '#2f6fd6',
+          pit: '#17468f',
+          acc: '#3f7bdc',
+          str: '#2f6fd6',
+          leg: '#2f6fd6'
+        },
+        PE: {
+          ins: '#2f9a4a',
+          pit: '#1d5f2d',
+          acc: '#d8c92a',
+          str: '#d8c92a',
+          leg: '#b4b9bd'
+        },
+        L: {
+          ins: '#9aa0a5',
+          pit: '#5c6166',
+          acc: '#a3a9ae',
+          str: '#9aa0a5',
+          leg: '#9aa0a5'
+        }
+      }
+    },
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [6, -35.4, 28.2],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'гнездо провода с лица, верхнее',
+        size: [9.2, 9.2],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [6, -35.4, -24.35],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'гнездо провода с лица, нижнее',
+        size: [9.2, 9.2],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'j0',
+        s: 'jumper',
+        d: 0,
+        p: [6, -25.3, -3],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'гнездо перемычки 1',
+        size: [1.9, 5.76],
+        depth: 9
+      },
+      {
+        id: 'j1',
+        s: 'jumper',
+        d: 0,
+        p: [6, -25.3, 1.7],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'гнездо перемычки 2',
+        size: [1.9, 5.76],
+        depth: 9
+      }
+    ],
+    pk: 'electrical-din-2',
+    o: 145972,
+    n: 10416
   },
   {
     id: 'em-kl-2',
@@ -26111,8 +28445,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-kl-2.kmb',
     bbox: [0, -69.9, -32.5, 6.2, 0, 32.5],
-    tris: 126,
-    parts: ['near', 'mid', 'far'],
+    tris: 222,
+    parts: ['near', 'mid', 'far', 'lite'],
     meta: {
       mod: 0.5,
       poles: 1,
@@ -26154,9 +28488,332 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 140136,
-    n: 2632
+    pk: 'electrical-din-2',
+    o: 156388,
+    n: 4032
+  },
+  {
+    id: 'em-kl-25',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Клемма на рейку, 2,5 мм²',
+    def: false,
+    file: 'em-kl-25.kmb',
+    bbox: [0, -32.9, -22.2, 5.2, 5.6, 28.6],
+    tris: 724,
+    parts: ['ins', 'leg', 'str', 'pit', 'near', 'acc', 'mid', 'far', 'met', 'wht'],
+    meta: {
+      print: {
+        z: [7.4, 13.8],
+        q: [[0.7, 7.7, 29.9, 4.5, 13.5, 29.9]]
+      },
+      marks: [
+        ['t', 2.6, 3.7, 2.4, '{n}', 1, 0.5, '#33383d'],
+        ['t', 2.6, 5.7, 1, '{роль} 2,5', 0, 0.5, '#33383d']
+      ],
+      w: 5.2,
+      fixed: true,
+      art: 'ЭМ-КЛ-{роль}-2,5',
+      sec: 2.5,
+      wire: [0.25, 4],
+      z: [-22.2, 28.6],
+      bd: 32.9,
+      fin: {
+        '8f959b': 'semi',
+        b3b0a9: 'semi'
+      },
+      mod: 0.3,
+      colors: {
+        N: {
+          ins: '#2f6fd6',
+          pit: '#17468f',
+          acc: '#3f7bdc',
+          str: '#2f6fd6',
+          leg: '#2f6fd6'
+        },
+        PE: {
+          ins: '#2f9a4a',
+          pit: '#1d5f2d',
+          acc: '#d8c92a',
+          str: '#d8c92a',
+          leg: '#b4b9bd'
+        },
+        L: {
+          ins: '#9aa0a5',
+          pit: '#5c6166',
+          acc: '#a3a9ae',
+          str: '#9aa0a5',
+          leg: '#9aa0a5'
+        }
+      }
+    },
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [2.6, -29.4, 23.3],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'гнездо провода с лица, верхнее',
+        size: [4.1, 4.1],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [2.6, -29.4, -14.2],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'гнездо провода с лица, нижнее',
+        size: [4.1, 4.1],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'j0',
+        s: 'jumper',
+        d: 0,
+        p: [2.6, -26.8, -2.75],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'гнездо перемычки 1',
+        size: [1.9, 2.5],
+        depth: 9
+      },
+      {
+        id: 'j1',
+        s: 'jumper',
+        d: 0,
+        p: [2.6, -26.8, 2.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'гнездо перемычки 2',
+        size: [1.9, 2.5],
+        depth: 9
+      }
+    ],
+    pk: 'electrical-din-2',
+    o: 160420,
+    n: 10808
+  },
+  {
+    id: 'em-kl-60',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Клемма на рейку, 6 мм²',
+    def: false,
+    file: 'em-kl-60.kmb',
+    bbox: [0, -32.9, -24.8, 7.5, 5.6, 32.6],
+    tris: 715,
+    parts: ['ins', 'leg', 'str', 'pit', 'near', 'acc', 'mid', 'far', 'met', 'wht'],
+    meta: {
+      print: {
+        z: [8.6, 15],
+        q: [[0.7, 8.9, 29.9, 6.8, 14.7, 29.9]]
+      },
+      marks: [
+        ['t', 3.75, 3.7, 2.4, '{n}', 1, 0.5, '#33383d'],
+        ['t', 3.75, 5.7, 1.2, '{роль} 6', 0, 0.5, '#33383d']
+      ],
+      w: 7.5,
+      fixed: true,
+      art: 'ЭМ-КЛ-{роль}-6',
+      sec: 6,
+      wire: [0.5, 10],
+      z: [-24.8, 32.6],
+      bd: 32.9,
+      fin: {
+        '8f959b': 'semi',
+        b3b0a9: 'semi'
+      },
+      mod: 0.43,
+      colors: {
+        N: {
+          ins: '#2f6fd6',
+          pit: '#17468f',
+          acc: '#3f7bdc',
+          str: '#2f6fd6',
+          leg: '#2f6fd6'
+        },
+        PE: {
+          ins: '#2f9a4a',
+          pit: '#1d5f2d',
+          acc: '#d8c92a',
+          str: '#d8c92a',
+          leg: '#b4b9bd'
+        },
+        L: {
+          ins: '#9aa0a5',
+          pit: '#5c6166',
+          acc: '#a3a9ae',
+          str: '#9aa0a5',
+          leg: '#9aa0a5'
+        }
+      }
+    },
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [3.75, -29.4, 26.46],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'гнездо провода с лица, верхнее',
+        size: [5.8, 5.8],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [3.75, -29.4, -15.69],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'гнездо провода с лица, нижнее',
+        size: [5.8, 5.8],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'j0',
+        s: 'jumper',
+        d: 0,
+        p: [3.75, -26.8, -3.1],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'гнездо перемычки 1',
+        size: [1.9, 3.6],
+        depth: 9
+      },
+      {
+        id: 'j1',
+        s: 'jumper',
+        d: 0,
+        p: [3.75, -26.8, 2.9],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'гнездо перемычки 2',
+        size: [1.9, 3.6],
+        depth: 9
+      }
+    ],
+    pk: 'electrical-din-2',
+    o: 171228,
+    n: 10760
+  },
+  {
+    id: 'em-kl-fix',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Фиксатор концевой на рейку',
+    def: false,
+    file: 'em-kl-fix.kmb',
+    bbox: [-0.05, -28.2, -23, 6.05, 5, 22],
+    tris: 182,
+    parts: ['near', 'mid', 'far', 'wht'],
+    meta: {
+      w: 6,
+      fixed: true,
+      mod: 0.34
+    },
+    ports: [],
+    pk: 'electrical-din-2',
+    o: 181988,
+    n: 3104
+  },
+  {
+    id: 'em-kl-kr-160',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Крышка торцевая для клемм 16 мм²',
+    def: false,
+    file: 'em-kl-kr-160.kmb',
+    bbox: [0, -34.1, -31.05, 0.8, -1, 36.25],
+    tris: 88,
+    parts: ['near', 'mid', 'far'],
+    meta: {
+      w: 0.8,
+      fixed: true,
+      for: 'em-kl-160',
+      mod: 0.05
+    },
+    ports: [],
+    pk: 'electrical-din-2',
+    o: 185092,
+    n: 1644
+  },
+  {
+    id: 'em-kl-kr-25',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Крышка торцевая для клемм 2,5 мм²',
+    def: false,
+    file: 'em-kl-kr-25.kmb',
+    bbox: [0, -30.1, -20.95, 0.8, -1, 27.35],
+    tris: 96,
+    parts: ['near', 'mid', 'far'],
+    meta: {
+      w: 0.8,
+      fixed: true,
+      for: 'em-kl-25',
+      mod: 0.05
+    },
+    ports: [],
+    pk: 'electrical-din-2',
+    o: 186736,
+    n: 1720
+  },
+  {
+    id: 'em-kl-kr-60',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Крышка торцевая для клемм 6 мм²',
+    def: false,
+    file: 'em-kl-kr-60.kmb',
+    bbox: [0, -30.1, -23.55, 0.8, -1, 31.35],
+    tris: 96,
+    parts: ['near', 'mid', 'far'],
+    meta: {
+      w: 0.8,
+      fixed: true,
+      for: 'em-kl-60',
+      mod: 0.05
+    },
+    ports: [],
+    pk: 'electrical-din-2',
+    o: 188456,
+    n: 1712
   },
   {
     id: 'em-kl-pe',
@@ -26169,8 +28826,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-kl-pe.kmb',
     bbox: [0, -47, -23.8, 6.2, 0, 23.8],
-    tris: 114,
-    parts: ['near', 'mid', 'far'],
+    tris: 198,
+    parts: ['near', 'mid', 'far', 'lite'],
     meta: {
       mod: 0.5,
       poles: 1,
@@ -26212,9 +28869,113 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 142768,
-    n: 2500
+    pk: 'electrical-din-2',
+    o: 190168,
+    n: 3780
+  },
+  {
+    id: 'em-kl-pm-10',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Перемычка на 10 клемм 2,5 мм²',
+    def: false,
+    file: 'em-kl-pm-10.kmb',
+    bbox: [0, -32.85, 0.9, 50.2, -26.8, 4.1],
+    tris: 56,
+    parts: ['near', 'mid', 'far'],
+    meta: {
+      w: 50.2,
+      fixed: true,
+      poles: 10,
+      pitch: 5.2,
+      x0: 0.9,
+      mod: 2.87
+    },
+    ports: [],
+    pk: 'electrical-din-2',
+    o: 193948,
+    n: 1632
+  },
+  {
+    id: 'em-kl-pm-2',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Перемычка на 2 клеммы 2,5 мм²',
+    def: false,
+    file: 'em-kl-pm-2.kmb',
+    bbox: [0, -32.85, 0.9, 8.6, -26.8, 4.1],
+    tris: 40,
+    parts: ['near', 'mid', 'far'],
+    meta: {
+      w: 8.6,
+      fixed: true,
+      poles: 2,
+      pitch: 5.2,
+      x0: 0.9,
+      mod: 0.49
+    },
+    ports: [],
+    pk: 'electrical-din-2',
+    o: 195580,
+    n: 1340
+  },
+  {
+    id: 'em-kl-pm-3',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Перемычка на 3 клеммы 2,5 мм²',
+    def: false,
+    file: 'em-kl-pm-3.kmb',
+    bbox: [0, -32.85, 0.9, 13.8, -26.8, 4.1],
+    tris: 42,
+    parts: ['near', 'mid', 'far'],
+    meta: {
+      w: 13.8,
+      fixed: true,
+      poles: 3,
+      pitch: 5.2,
+      x0: 0.9,
+      mod: 0.79
+    },
+    ports: [],
+    pk: 'electrical-din-2',
+    o: 196920,
+    n: 1380
+  },
+  {
+    id: 'em-kl-pm-5',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Перемычка на 5 клемм 2,5 мм²',
+    def: false,
+    file: 'em-kl-pm-5.kmb',
+    bbox: [0, -32.85, 0.9, 24.2, -26.8, 4.1],
+    tris: 46,
+    parts: ['near', 'mid', 'far'],
+    meta: {
+      w: 24.2,
+      fixed: true,
+      poles: 5,
+      pitch: 5.2,
+      x0: 0.9,
+      mod: 1.38
+    },
+    ports: [],
+    pk: 'electrical-din-2',
+    o: 198300,
+    n: 1448
   },
   {
     id: 'em-km-1',
@@ -26227,8 +28988,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-km-1.kmb',
     bbox: [0, -62.7, -45.6, 17.8, 5.5, 40.7],
-    tris: 352,
-    parts: ['near', 'mid', 'far'],
+    tris: 992,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 1,
       poles: 1,
@@ -26240,7 +29001,20 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.4, 60.5, 2, 10.4, 14.4]
+      label: [1.4, 60.5, 2, 10.4, 14.4],
+      print: {
+        z: [-41.6, 41.7],
+        f: [1.4, 2, 10.4, 14.4],
+        t: [23, 24.8],
+        q: [
+          [1.4, 2, 60.52, 10.4, 14.4, 60.52, 'f'],
+          [0.5, 23, 44.2, 17.3, 24.8, 44.2, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        }
+      }
     },
     ports: [
       {
@@ -26270,9 +29044,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 145268,
-    n: 5916
+    pk: 'electrical-din-2',
+    o: 199748,
+    n: 13992
   },
   {
     id: 'em-km-2',
@@ -26285,8 +29059,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-km-2.kmb',
     bbox: [0, -62.2, -45.6, 35.8, 5.5, 40.3],
-    tris: 382,
-    parts: ['near', 'mid', 'far'],
+    tris: 1468,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 2,
       poles: 2,
@@ -26298,7 +29072,16 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [12, 60, 0, 28, 20.5]
+      label: [12, 60, 0, 28, 20.5],
+      print: {
+        z: [-41.4, 41.3],
+        f: [12, 0, 28, 20.5],
+        q: [[12, 0, 60.02, 28, 20.5, 60.02, 'f']],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        }
+      }
     },
     ports: [
       {
@@ -26354,9 +29137,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 151184,
-    n: 6664
+    pk: 'electrical-din-2',
+    o: 213740,
+    n: 19084
   },
   {
     id: 'em-km-4p',
@@ -26369,8 +29152,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-km-4p.kmb',
     bbox: [0, -61, -48.4, 54, 5.5, 41.3],
-    tris: 550,
-    parts: ['near', 'mid', 'far'],
+    tris: 2344,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 3,
       poles: 4,
@@ -26382,7 +29165,16 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [2, 61, -9.5, 26, 9.5]
+      label: [2, 61, -9.5, 26, 9.5],
+      print: {
+        z: [-44.4, 42.3],
+        f: [2, -9.5, 26, 9.5],
+        q: [[2, -9.5, 60.92, 26, 9.5, 60.92, 'f']],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        }
+      }
     },
     ports: [
       {
@@ -26490,9 +29282,9 @@ export const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din',
-    o: 157848,
-    n: 9532
+    pk: 'electrical-din-2',
+    o: 232824,
+    n: 29512
   },
   {
     id: 'em-kn-6',
@@ -26504,9 +29296,9 @@ export const LIBMODELS = [
     name: 'Контроллер умного дома',
     def: false,
     file: 'em-kn-6.kmb',
-    bbox: [0, -55.15, -48.5, 106, 5.5, 45],
-    tris: 534,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -55.85, -48.5, 106, 5.5, 45],
+    tris: 2240,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 6,
       poles: 4,
@@ -26518,7 +29310,31 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 102, 17]
+      label: [4, 55, -4, 102, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 102, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 102, 17, 55.42, 'f'],
+          [0.5, 23, 46, 105.5, 26, 46, 's'],
+          [0.5, -26, 46, 105.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 103.4, 19]],
+          leds: [
+            [9.5, -14, '#3fae5a'],
+            [16.5, -14, '#3fae5a'],
+            [23.5, -14, '#3fae5a'],
+            [30.5, -14, '#3fae5a']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -26626,9 +29442,9 @@ export const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din',
-    o: 167380,
-    n: 10540
+    pk: 'electrical-din-2',
+    o: 262336,
+    n: 33468
   },
   {
     id: 'em-kr-1p',
@@ -26641,8 +29457,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-kr-1p.kmb',
     bbox: [0, -45.55, -38.55, 27, 4.7, 39.45],
-    tris: 402,
-    parts: ['near', 'mid', 'far'],
+    tris: 992,
+    parts: ['near', 'mid', 'far', 'lite'],
     meta: {
       mod: 1.5,
       poles: 1,
@@ -26683,9 +29499,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 177920,
-    n: 6728
+    pk: 'electrical-din-2',
+    o: 295804,
+    n: 14592
   },
   {
     id: 'em-kr-4p',
@@ -26698,8 +29514,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-kr-4p.kmb',
     bbox: [0, -44.7, -52.05, 71, 4.7, 45.55],
-    tris: 660,
-    parts: ['near', 'mid', 'far'],
+    tris: 1748,
+    parts: ['near', 'mid', 'far', 'lite'],
     meta: {
       mod: 4,
       poles: 4,
@@ -26818,9 +29634,9 @@ export const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din',
-    o: 184648,
-    n: 11380
+    pk: 'electrical-din-2',
+    o: 310396,
+    n: 25644
   },
   {
     id: 'em-kt-5',
@@ -26833,8 +29649,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-kt-5.kmb',
     bbox: [0, -76.6, -50, 30, 0, 50],
-    tris: 154,
-    parts: ['near', 'mid', 'far'],
+    tris: 288,
+    parts: ['near', 'mid', 'far', 'lite'],
     meta: {
       mod: 2,
       poles: 2,
@@ -26876,286 +29692,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 196028,
-    n: 3432
-  },
-  {
-    id: 'em-pen-24',
-    section: 'electrical',
-    type: 'din',
-    brand: 'уточнить',
-    series: '',
-    art: 'уточнить',
-    name: 'Шина PE на стойках, 24 винта',
-    def: false,
-    file: 'em-pen-24.kmb',
-    bbox: [0, -32.45, -3.05, 162, -20, 3.05],
-    tris: 642,
-    parts: ['near'],
-    meta: {
-      w: 162,
-      kinds: ['pebus'],
-      bus: {
-        n: 24,
-        pitch: 6,
-        w: 162,
-        face: 9,
-        bd: 29,
-        bh: 6,
-        stand: 20
-      },
-      bd: 29,
-      bh: 6,
-      bar: [0, 162, 20, 31, 3],
-      stand: 20,
-      posts: [4, 158]
-    },
-    ports: [
-      {
-        id: 's0',
-        s: 'screw',
-        d: 5.5,
-        p: [11, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 1 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's1',
-        s: 'screw',
-        d: 5.5,
-        p: [18, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 2 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's2',
-        s: 'screw',
-        d: 5.5,
-        p: [24, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 3 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's3',
-        s: 'screw',
-        d: 5.5,
-        p: [30, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 4 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's4',
-        s: 'screw',
-        d: 5.5,
-        p: [36, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 5 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's5',
-        s: 'screw',
-        d: 5.5,
-        p: [42, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 6 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's6',
-        s: 'screw',
-        d: 5.5,
-        p: [48, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 7 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's7',
-        s: 'screw',
-        d: 5.5,
-        p: [54, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 8 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's8',
-        s: 'screw',
-        d: 5.5,
-        p: [60, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 9 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's9',
-        s: 'screw',
-        d: 5.5,
-        p: [66, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 10 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's10',
-        s: 'screw',
-        d: 5.5,
-        p: [72, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 11 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's11',
-        s: 'screw',
-        d: 5.5,
-        p: [78, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 12 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's12',
-        s: 'screw',
-        d: 5.5,
-        p: [84, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 13 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's13',
-        s: 'screw',
-        d: 5.5,
-        p: [90, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 14 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's14',
-        s: 'screw',
-        d: 5.5,
-        p: [96, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 15 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's15',
-        s: 'screw',
-        d: 5.5,
-        p: [102, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 16 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's16',
-        s: 'screw',
-        d: 5.5,
-        p: [108, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 17 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's17',
-        s: 'screw',
-        d: 5.5,
-        p: [114, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 18 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's18',
-        s: 'screw',
-        d: 5.5,
-        p: [120, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 19 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's19',
-        s: 'screw',
-        d: 5.5,
-        p: [126, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 20 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's20',
-        s: 'screw',
-        d: 5.5,
-        p: [132, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 21 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's21',
-        s: 'screw',
-        d: 5.5,
-        p: [138, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 22 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's22',
-        s: 'screw',
-        d: 5.5,
-        p: [144, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 23 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's23',
-        s: 'screw',
-        d: 5.5,
-        p: [151, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 24 шины; кольцо наконечника — на лице полосы'
-      }
-    ],
-    pk: 'electrical-din',
-    o: 199460,
-    n: 13288
+    pk: 'electrical-din-2',
+    o: 336040,
+    n: 5748
   },
   {
     id: 'em-pu-1',
@@ -27168,8 +29707,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-pu-1.kmb',
     bbox: [0, -69.5, -45.4, 18, 5.5, 40.6],
-    tris: 192,
-    parts: ['near', 'mid', 'far'],
+    tris: 640,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 1,
       poles: 1,
@@ -27181,7 +29720,27 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 60.5, 2, 16.4, 21]
+      label: [1.6, 60.5, 2, 16.4, 21],
+      print: {
+        z: [-42.4, 41.6],
+        f: [1.6, 2, 16.4, 21],
+        t: [23, 26],
+        q: [
+          [1.6, 2, 60.52, 16.4, 21, 60.52, 'f'],
+          [0.5, 23, 44.5, 17.5, 26, 44.5, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {},
+        lev: [4.6, 13.4]
+      },
+      lever: {
+        d: 54,
+        z: -9.5,
+        a: 60
+      }
     },
     ports: [
       {
@@ -27198,9 +29757,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 212748,
-    n: 4236
+    pk: 'electrical-din-2',
+    o: 341788,
+    n: 10716
   },
   {
     id: 'em-pu-2',
@@ -27213,8 +29772,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-pu-2.kmb',
     bbox: [0, -69.5, -45.4, 36, 5.5, 40.6],
-    tris: 234,
-    parts: ['near', 'mid', 'far'],
+    tris: 872,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 2,
       poles: 1,
@@ -27226,7 +29785,27 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 60.5, 2, 16.4, 21]
+      label: [1.6, 60.5, 2, 16.4, 21],
+      print: {
+        z: [-42.4, 41.6],
+        f: [1.6, 2, 16.4, 21],
+        t: [23, 26],
+        q: [
+          [1.6, 2, 60.52, 16.4, 21, 60.52, 'f'],
+          [0.5, 23, 44.5, 35.5, 26, 44.5, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {},
+        lev: [4.6, 31.4]
+      },
+      lever: {
+        d: 54,
+        z: -9.5,
+        a: 60
+      }
     },
     ports: [
       {
@@ -27243,9 +29822,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 216984,
-    n: 4876
+    pk: 'electrical-din-2',
+    o: 352504,
+    n: 13648
   },
   {
     id: 'em-pv-1p',
@@ -27258,8 +29837,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-pv-1p.kmb',
     bbox: [0, -70.5, -45.5, 18, 5.5, 41.5],
-    tris: 304,
-    parts: ['near', 'mid', 'far'],
+    tris: 1208,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 1,
       poles: 1,
@@ -27271,7 +29850,29 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 60, 11, 16.4, 21]
+      label: [1.6, 60, 11, 16.4, 21],
+      print: {
+        z: [-42.5, 42.5],
+        f: [1.6, 11, 16.4, 21],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [1.6, 11, 60.02, 16.4, 21, 60.02, 'f'],
+          [0.5, 23, 44, 17.5, 26, 44, 's'],
+          [0.5, -26, 44, 17.5, -23, 44, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {},
+        lev: [2.4, 15.6]
+      },
+      lever: {
+        d: 54,
+        z: 0,
+        a: 40
+      }
     },
     ports: [
       {
@@ -27301,9 +29902,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 221860,
-    n: 5764
+    pk: 'electrical-din-2',
+    o: 366152,
+    n: 16732
   },
   {
     id: 'em-pv-2p',
@@ -27316,8 +29917,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-pv-2p.kmb',
     bbox: [0, -70.5, -45.5, 36, 5.5, 41.5],
-    tris: 482,
-    parts: ['near', 'mid', 'far'],
+    tris: 2076,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 2,
       poles: 2,
@@ -27329,7 +29930,29 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 60, 11, 16.4, 21]
+      label: [1.6, 60, 11, 16.4, 21],
+      print: {
+        z: [-42.5, 42.5],
+        f: [1.6, 11, 16.4, 21],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [1.6, 11, 60.02, 16.4, 21, 60.02, 'f'],
+          [0.5, 23, 44, 35.5, 26, 44, 's'],
+          [0.5, -26, 44, 35.5, -23, 44, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {},
+        lev: [2.4, 33.6]
+      },
+      lever: {
+        d: 54,
+        z: 0,
+        a: 40
+      }
     },
     ports: [
       {
@@ -27385,9 +30008,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 227624,
-    n: 8388
+    pk: 'electrical-din-2',
+    o: 382884,
+    n: 26604
   },
   {
     id: 'em-pv-3p',
@@ -27400,8 +30023,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-pv-3p.kmb',
     bbox: [0, -70.5, -45.5, 54, 5.5, 41.5],
-    tris: 334,
-    parts: ['near', 'mid', 'far'],
+    tris: 1274,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 3,
       poles: 3,
@@ -27413,7 +30036,29 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 60, 11, 16.4, 21]
+      label: [1.6, 60, 11, 16.4, 21],
+      print: {
+        z: [-42.5, 42.5],
+        f: [1.6, 11, 16.4, 21],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [1.6, 11, 60.02, 16.4, 21, 60.02, 'f'],
+          [0.5, 23, 44, 53.5, 26, 44, 's'],
+          [0.5, -26, 44, 53.5, -23, 44, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {},
+        lev: [2.4, 51.6]
+      },
+      lever: {
+        d: 54,
+        z: 0,
+        a: 40
+      }
     },
     ports: [
       {
@@ -27495,9 +30140,9 @@ export const LIBMODELS = [
         pole: 2
       }
     ],
-    pk: 'electrical-din',
-    o: 236012,
-    n: 7232
+    pk: 'electrical-din-2',
+    o: 409488,
+    n: 19668
   },
   {
     id: 'em-pv-4p',
@@ -27510,8 +30155,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-pv-4p.kmb',
     bbox: [0, -70.5, -45.5, 72, 5.5, 41.5],
-    tris: 400,
-    parts: ['near', 'mid', 'far'],
+    tris: 1566,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 4,
       poles: 4,
@@ -27523,7 +30168,29 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 60, 11, 16.4, 21]
+      label: [1.6, 60, 11, 16.4, 21],
+      print: {
+        z: [-42.5, 42.5],
+        f: [1.6, 11, 16.4, 21],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [1.6, 11, 60.02, 16.4, 21, 60.02, 'f'],
+          [0.5, 23, 44, 71.5, 26, 44, 's'],
+          [0.5, -26, 44, 71.5, -23, 44, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {},
+        lev: [2.4, 69.6]
+      },
+      lever: {
+        d: 54,
+        z: 0,
+        a: 40
+      }
     },
     ports: [
       {
@@ -27631,9 +30298,42 @@ export const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din',
-    o: 243244,
-    n: 8560
+    pk: 'electrical-din-2',
+    o: 429156,
+    n: 23720
+  },
+  {
+    id: 'em-rail-35',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'DIN-рейка 35 × 7,5 перфорированная',
+    def: false,
+    file: 'em-rail-35.kmb',
+    bbox: [0, 0, -17.5, 25, 7.5, 17.5],
+    tris: 118,
+    parts: ['near', 'plain', 'cap', 'mid', 'far'],
+    meta: {
+      w: 25,
+      mod: 1,
+      fixed: true,
+      pitch: 25,
+      H: 35,
+      h: 7.5,
+      t: 1,
+      slot: [15, 6.2],
+      art: 'ЭМ-DIN-35',
+      cut: 'near × n периодов, остаток — plain с растяжением по x, торцы — cap (второй зеркально)',
+      fin: {
+        aeb4b8: 'semi'
+      }
+    },
+    ports: [],
+    pk: 'electrical-din-2',
+    o: 452876,
+    n: 2780
   },
   {
     id: 'em-rf',
@@ -27646,8 +30346,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-rf.kmb',
     bbox: [0, -61.7, -47.7, 36, 5.5, 43.7],
-    tris: 256,
-    parts: ['near', 'mid', 'far'],
+    tris: 1066,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 2,
       poles: 2,
@@ -27659,7 +30359,29 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 60, 8, 22, 20]
+      label: [4, 60, 8, 22, 20],
+      print: {
+        z: [-44.7, 44.7],
+        f: [4, 8, 22, 20],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, 8, 60.02, 22, 20, 60.02, 'f'],
+          [0.5, 23, 45, 35.5, 26, 45, 's'],
+          [0.5, -26, 45, 35.5, -23, 45, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {
+          leds: [
+            [8, 4, '#3fae5a'],
+            [8, -8, '#d8483a']
+          ],
+          dials: [[27, 0, 4]]
+        }
+      }
     },
     ports: [
       {
@@ -27715,9 +30437,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 251804,
-    n: 5536
+    pk: 'electrical-din-2',
+    o: 455656,
+    n: 16064
   },
   {
     id: 'em-rgb',
@@ -27729,9 +30451,9 @@ export const LIBMODELS = [
     name: 'Контроллер ленты RGBW',
     def: false,
     file: 'em-rgb.kmb',
-    bbox: [0, -55.15, -48.5, 36, 5.5, 45],
-    tris: 298,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -55.85, -48.5, 36, 5.5, 45],
+    tris: 1196,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 2,
       poles: 2,
@@ -27743,7 +30465,31 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 32, 17]
+      label: [4, 55, -4, 32, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 32, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 32, 17, 55.42, 'f'],
+          [0.5, 23, 46, 35.5, 26, 46, 's'],
+          [0.5, -26, 46, 35.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 33.4, 19]],
+          leds: [
+            [8, -14, '#d8483a'],
+            [15, -14, '#3fae5a'],
+            [22, -14, '#3a6fd0'],
+            [29, -14, '#c9cac5']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -27799,9 +30545,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 257340,
-    n: 6592
+    pk: 'electrical-din-2',
+    o: 471720,
+    n: 18968
   },
   {
     id: 'em-ri',
@@ -27814,8 +30560,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-ri.kmb',
     bbox: [0, -65.6, -45.6, 17.8, 5.5, 40.7],
-    tris: 286,
-    parts: ['near', 'mid', 'far'],
+    tris: 1028,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 1,
       poles: 1,
@@ -27827,7 +30573,16 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.4, 61.5, 3, 16.4, 20.5]
+      label: [1.4, 61.5, 3, 16.4, 20.5],
+      print: {
+        z: [-41.7, 41.7],
+        f: [1.4, 3, 16.4, 20.5],
+        q: [[1.4, 3, 61.52, 16.4, 20.5, 61.52, 'f']],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        }
+      }
     },
     ports: [
       {
@@ -27857,9 +30612,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 263932,
-    n: 5416
+    pk: 'electrical-din-2',
+    o: 490688,
+    n: 14908
   },
   {
     id: 'em-rn',
@@ -27872,8 +30627,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-rn.kmb',
     bbox: [0, -61.1, -47.5, 35.6, 5.5, 41.2],
-    tris: 322,
-    parts: ['near', 'mid', 'far'],
+    tris: 1278,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 2,
       poles: 2,
@@ -27885,7 +30640,22 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [7, 61, -12, 34, 20]
+      label: [7, 61, -12, 34, 20],
+      print: {
+        z: [-44.5, 42.2],
+        f: [7, -12, 34, 20],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [7, -12, 61.02, 34, 20, 61.02, 'f'],
+          [0.5, 23, 44, 35.1, 26, 44, 's'],
+          [0.5, -26, 44, 35.1, -23, 44, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        }
+      }
     },
     ports: [
       {
@@ -27941,9 +30711,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 269348,
-    n: 6352
+    pk: 'electrical-din-2',
+    o: 505596,
+    n: 17808
   },
   {
     id: 'em-rn-3f',
@@ -27956,8 +30726,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-rn-3f.kmb',
     bbox: [0, -61.2, -49, 122.5, 5.5, 45],
-    tris: 608,
-    parts: ['near', 'mid', 'far'],
+    tris: 2830,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 7,
       poles: 4,
@@ -27969,7 +30739,40 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 60, 10, 66, 21]
+      label: [4, 60, 10, 66, 21],
+      print: {
+        z: [-46, 46],
+        f: [4, 10, 66, 21],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, 10, 60.02, 66, 21, 60.02, 'f'],
+          [0.5, 23, 41, 122, 26, 41, 's'],
+          [0.5, -26, 41, 122, -23, 41, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {
+          scr: [
+            [6, -5, 28, 8, '#b3261e'],
+            [41, -5, 63, 8, '#b3261e'],
+            [76, -5, 98, 8, '#b3261e']
+          ],
+          keys: [
+            [114, 14, 2.6],
+            [114, 5, 2.6],
+            [114, -4, 2.6],
+            [114, -13, 2.6]
+          ],
+          leds: [
+            [24, -10, '#3fae5a'],
+            [59, -10, '#3fae5a'],
+            [94, -10, '#3fae5a']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -28077,9 +30880,9 @@ export const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din',
-    o: 275700,
-    n: 10580
+    pk: 'electrical-din-3',
+    o: 0,
+    n: 35640
   },
   {
     id: 'em-ro',
@@ -28092,8 +30895,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-ro.kmb',
     bbox: [0, -41.8, -37, 83, 0, 43],
-    tris: 130,
-    parts: ['near', 'mid', 'far'],
+    tris: 288,
+    parts: ['near', 'mid', 'far', 'lite'],
     meta: {
       mod: 5,
       poles: 2,
@@ -28136,9 +30939,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 286280,
-    n: 3144
+    pk: 'electrical-din-3',
+    o: 35640,
+    n: 5680
   },
   {
     id: 'em-roz',
@@ -28151,8 +30954,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-roz.kmb',
     bbox: [0, -62, -45.6, 44.7, 5.5, 40.3],
-    tris: 372,
-    parts: ['near', 'mid', 'far'],
+    tris: 1078,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 2.5,
       poles: 3,
@@ -28163,6 +30966,19 @@ export const LIBMODELS = [
         y: 0,
         w: 35,
         h: 5.5
+      },
+      print: {
+        z: [-41.3, 41.3],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [0.5, 23, 39.8, 44.2, 26, 39.8, 's'],
+          [0.5, -26, 39.8, 44.2, -23, 39.8, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        }
       }
     },
     ports: [
@@ -28245,9 +31061,9 @@ export const LIBMODELS = [
         pole: 2
       }
     ],
-    pk: 'electrical-din',
-    o: 289424,
-    n: 7004
+    pk: 'electrical-din-3',
+    o: 41320,
+    n: 15788
   },
   {
     id: 'em-rp',
@@ -28260,8 +31076,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-rp.kmb',
     bbox: [0, -64.3, -45.6, 17.8, 5.5, 40.5],
-    tris: 268,
-    parts: ['near', 'mid', 'far'],
+    tris: 982,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 1,
       poles: 1,
@@ -28273,7 +31089,16 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.4, 59.8, 1.5, 16.4, 20.5]
+      label: [1.4, 59.8, 1.5, 16.4, 20.5],
+      print: {
+        z: [-41.5, 41.5],
+        f: [1.4, 1.5, 16.4, 20.5],
+        q: [[1.4, 1.5, 59.82, 16.4, 20.5, 59.82, 'f']],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        }
+      }
     },
     ports: [
       {
@@ -28303,9 +31128,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 296428,
-    n: 5208
+    pk: 'electrical-din-3',
+    o: 57108,
+    n: 14484
   },
   {
     id: 'em-rpn',
@@ -28318,8 +31143,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-rpn.kmb',
     bbox: [0, -61.2, -47.5, 36, 5.5, 43.5],
-    tris: 310,
-    parts: ['near', 'mid', 'far'],
+    tris: 1276,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 2,
       poles: 2,
@@ -28331,7 +31156,29 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      lcd: [5, 60.1, -5, 31, 15]
+      lcd: [5, 60.1, -5, 31, 15],
+      print: {
+        z: [-44.5, 44.5],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [0.5, 23, 40, 35.5, 26, 40, 's'],
+          [0.5, -26, 40, 35.5, -23, 40, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {
+          scr: [[4, -6, 32, 16, '#a3ab8a']],
+          keys: [
+            [6, -13.5, 2],
+            [13, -13.5, 2],
+            [23, -13.5, 2],
+            [30, -13.5, 2]
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -28387,9 +31234,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 301636,
-    n: 6264
+    pk: 'electrical-din-3',
+    o: 71592,
+    n: 18524
   },
   {
     id: 'em-rs',
@@ -28402,8 +31249,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-rs.kmb',
     bbox: [0, -66, -47, 17.8, 5.5, 43.2],
-    tris: 166,
-    parts: ['near', 'mid', 'far'],
+    tris: 714,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev'],
     meta: {
       mod: 1,
       poles: 1,
@@ -28415,7 +31262,31 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [0.8, 60, 2, 16.9, 20]
+      label: [0.8, 60, 2, 16.9, 20],
+      print: {
+        z: [-44, 44.2],
+        f: [0.8, 2, 16.9, 20],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [0.8, 2, 60.02, 16.9, 20, 60.02, 'f'],
+          [0.5, 23, 44.5, 17.2, 26, 44.5, 's'],
+          [0.5, -26, 44.5, 17.2, -23, 44.5, 's'],
+          [4.04, -5.28, 62.8, 13.66, -3.65, 62.21, 'off'],
+          [4.04, -10.35, 62.21, 13.66, -8.72, 62.8, 'on']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {},
+        lev: [0.8, 17.8]
+      },
+      lever: {
+        d: 55.5,
+        z: -7,
+        a: 82
+      }
     },
     ports: [
       {
@@ -28432,9 +31303,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 307900,
-    n: 3616
+    pk: 'electrical-din-3',
+    o: 90116,
+    n: 10632
   },
   {
     id: 'em-rt',
@@ -28447,8 +31318,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-rt.kmb',
     bbox: [0, -92, -49, 17.5, 5.5, 45],
-    tris: 282,
-    parts: ['near', 'mid', 'far'],
+    tris: 972,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 1,
       poles: 1,
@@ -28459,6 +31330,22 @@ export const LIBMODELS = [
         y: 0,
         w: 35,
         h: 5.5
+      },
+      print: {
+        z: [-46, 46],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [0.5, 23, 48, 17, 26, 48, 's'],
+          [0.5, -26, 48, 17, -23, 48, 's']
+        ],
+        col: {
+          f: '#3b4048',
+          s: '#3b4048'
+        },
+        face: {
+          dials: [[8.75, -17, 3]]
+        }
       }
     },
     ports: [
@@ -28489,9 +31376,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 311516,
-    n: 4848
+    pk: 'electrical-din-3',
+    o: 100748,
+    n: 13472
   },
   {
     id: 'em-ru',
@@ -28504,8 +31391,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-ru.kmb',
     bbox: [0, -75.7, -49, 22.5, 5.5, 45],
-    tris: 296,
-    parts: ['near', 'mid', 'far'],
+    tris: 1244,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 1.5,
       poles: 1,
@@ -28517,7 +31404,28 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      fixed: true
+      fixed: true,
+      print: {
+        z: [-46, 46],
+        t: [23, 25.5],
+        b: [-25.3, -23],
+        q: [
+          [0.5, 23, 44, 22, 25.5, 44, 's'],
+          [0.5, -25.3, 44, 22, -23, 44, 's']
+        ],
+        col: {
+          f: '#3b4048',
+          s: '#3b4048'
+        },
+        face: {
+          keys: [[17.6, -17, 2, '#3f9a50']],
+          dials: [
+            [11.2, 12, 2.6],
+            [11.2, 2, 3.4],
+            [11.2, -8, 2.6]
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -28547,9 +31455,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 316364,
-    n: 5320
+    pk: 'electrical-din-3',
+    o: 114220,
+    n: 16984
   },
   {
     id: 'em-rv',
@@ -28562,8 +31470,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-rv.kmb',
     bbox: [0, -62.6, -49, 45, 5.5, 45.5],
-    tris: 344,
-    parts: ['near', 'mid', 'far'],
+    tris: 1234,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 2.5,
       poles: 2,
@@ -28575,7 +31483,20 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      lcd: [14.5, 60.45, -5, 39, 13.2]
+      lcd: [14.5, 60.45, -5, 39, 13.2],
+      print: {
+        z: [-46.2, 46.5],
+        t: [35.4, 37.8],
+        b: [-37.5, -35.4],
+        q: [
+          [0.5, 35.4, 43, 44.5, 37.8, 43, 's'],
+          [0.5, -37.5, 43, 44.5, -35.4, 43, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        }
+      }
     },
     ports: [
       {
@@ -28631,9 +31552,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 321684,
-    n: 6488
+    pk: 'electrical-din-3',
+    o: 131204,
+    n: 17384
   },
   {
     id: 'em-sch-1',
@@ -28646,8 +31567,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-sch-1.kmb',
     bbox: [0, -60, -49.5, 35.8, 5.5, 46.3],
-    tris: 212,
-    parts: ['near', 'mid', 'far'],
+    tris: 568,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 2,
       poles: 2,
@@ -28659,7 +31580,20 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      lcd: [9, 58.05, 1, 29.5, 13.5]
+      lcd: [9, 58.05, 1, 29.5, 13.5],
+      print: {
+        z: [-47.2, 47.3],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [0.5, 23, 44, 35.3, 26, 44, 's'],
+          [0.5, -26, 44, 35.3, -23, 44, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        }
+      }
     },
     ports: [
       {
@@ -28715,9 +31649,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 328172,
-    n: 4576
+    pk: 'electrical-din-3',
+    o: 148588,
+    n: 9360
   },
   {
     id: 'em-sch-1-6',
@@ -28729,9 +31663,9 @@ export const LIBMODELS = [
     name: 'Счётчик, 1 фаза, 6 модулей',
     def: false,
     file: 'em-sch-1-6.kmb',
-    bbox: [0, -54.3, -68.2, 105, 5.5, 40.8],
-    tris: 202,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -54.7, -68.2, 105, 5.5, 40.8],
+    tris: 670,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 6,
       poles: 2,
@@ -28744,7 +31678,26 @@ export const LIBMODELS = [
         h: 5.5
       },
       label: [70, 54, -14, 101, 2],
-      lcd: [10, 54.1, -7, 62, 7]
+      lcd: [10, 54.1, -7, 62, 7],
+      print: {
+        z: [-65.2, 41.8],
+        f: [70, -14, 101, 2],
+        t: [20.1, 23.1],
+        b: [-23.5, -20.5],
+        q: [
+          [70, -14, 54.02, 101, 2, 54.02, 'f'],
+          [0.5, 20.1, 41.5, 104.5, 23.1, 41.5, 's'],
+          [0.5, -23.5, 41.5, 104.5, -20.5, 41.5, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {
+          scr: [[6, -9, 66, 9, '#a3ab8a']],
+          leds: [[74, 6, '#d8483a']]
+        }
+      }
     },
     ports: [
       {
@@ -28800,9 +31753,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 332748,
-    n: 4748
+    pk: 'electrical-din-3',
+    o: 157948,
+    n: 11136
   },
   {
     id: 'em-sch-3',
@@ -28815,8 +31768,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-sch-3.kmb',
     bbox: [0, -59.6, -47.5, 90, 5.5, 43.5],
-    tris: 590,
-    parts: ['near', 'mid', 'far'],
+    tris: 2434,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 5,
       poles: 4,
@@ -28829,7 +31782,22 @@ export const LIBMODELS = [
         h: 5.5
       },
       lcd: [48.5, 56.85, -2.5, 82.5, 14.5],
-      label: [3, 58, 2, 44, 20]
+      label: [3, 58, 2, 44, 20],
+      print: {
+        z: [-44.5, 44.5],
+        f: [3, 2, 44, 20],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [3, 2, 58.02, 44, 20, 58.02, 'f'],
+          [0.5, 23, 43.3, 89.5, 26, 43.3, 's'],
+          [0.5, -26, 43.3, 89.5, -23, 43.3, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        }
+      }
     },
     ports: [
       {
@@ -28937,9 +31905,9 @@ export const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din',
-    o: 337496,
-    n: 10232
+    pk: 'electrical-din-3',
+    o: 169084,
+    n: 30800
   },
   {
     id: 'em-shl',
@@ -28951,9 +31919,9 @@ export const LIBMODELS = [
     name: 'Шлюз умного дома',
     def: false,
     file: 'em-shl.kmb',
-    bbox: [0, -55.15, -48.5, 36, 5.5, 45],
-    tris: 272,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -55.85, -48.5, 36, 5.5, 45],
+    tris: 1026,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 2,
       poles: 2,
@@ -28965,7 +31933,30 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 32, 17]
+      label: [4, 55, -4, 32, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 32, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 32, 17, 55.42, 'f'],
+          [0.5, 23, 46, 35.5, 26, 46, 's'],
+          [0.5, -26, 46, 35.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 33.4, 19]],
+          leds: [
+            [10, -14, '#3fae5a'],
+            [18, -14, '#3fae5a'],
+            [26, -14, '#3fae5a']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -29021,44 +32012,70 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 347728,
-    n: 5728
+    pk: 'electrical-din-3',
+    o: 199884,
+    n: 15748
   },
   {
-    id: 'em-shn-12',
+    id: 'em-sho-12',
     section: 'electrical',
     type: 'din',
     brand: 'уточнить',
     series: '',
     art: 'уточнить',
-    name: 'Шина на DIN-изоляторе, 12 винтов',
+    name: 'Шина открытая на изоляторах, 12 отверстий',
     def: false,
-    file: 'em-shn-12.kmb',
-    bbox: [0, -45.45, -6.05, 92.4, 0, 6.05],
-    tris: 388,
-    parts: ['ins', 'pit', 'near'],
+    file: 'em-sho-12.kmb',
+    bbox: [0, -29.35, -7.5, 138, 0, 7.5],
+    tris: 2232,
+    parts: ['ins', 'near', 'pit', 'mid', 'far', 'met'],
     meta: {
-      w: 92.41,
-      kinds: ['nbus', 'pebus'],
-      bus: {
+      w: 138,
+      mount: 'back',
+      roles: ['N', 'PE'],
+      strip: {
         n: 12,
-        pitch: 6,
-        w: 92.41,
-        face: 40,
-        bd: 45.4,
-        bh: 12
+        pitch: 7,
+        w: 138,
+        face: 27,
+        bd: 29.3,
+        bh: 15,
+        stand: 15
       },
-      bd: 45.4,
-      bh: 12,
-      bar: [2.41, 92.41, 31.1, 43, 3],
-      ins: [0, 88.48, 31.6],
-      rail: {
-        axis: 'z',
-        x: 47.66,
-        y: -3.56,
-        w: 29.84,
-        h: 3.54
+      bd: 29.3,
+      bh: 15,
+      bar: [16.5, 121.5, 15, 27, 4],
+      fix: [7.5, 130.5],
+      print: {
+        z: [-7.5, 7.5],
+        q: [[11.4, -2, 9.3, 14, 2, 9.3]]
+      },
+      marks: [['t', 12.7, 8.3, 1.7, '{роль}', 1, 0.5, 'ink']],
+      art: 'ЭМ-ШО-{роль}-12',
+      wire: [2.5, 25],
+      fin: {
+        b8963e: 'semi',
+        '8a6d2a': 'semi',
+        '8f959b': 'semi'
+      },
+      mod: 7.89,
+      colors: {
+        N: {
+          ins: '#2f6fd6',
+          pit: '#17468f',
+          acc: '#3f7bdc',
+          str: '#2f6fd6',
+          leg: '#2f6fd6',
+          ink: '#e8ecee'
+        },
+        PE: {
+          ins: '#b9c22e',
+          pit: '#72781c',
+          acc: '#d8c92a',
+          str: '#d8c92a',
+          leg: '#b4b9bd',
+          ink: '#33383d'
+        }
       }
     },
     ports: [
@@ -29066,7 +32083,7 @@ export const LIBMODELS = [
         id: 's0',
         s: 'screw',
         d: 5.5,
-        p: [10.41, -40, 0],
+        p: [30.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29076,7 +32093,7 @@ export const LIBMODELS = [
         id: 's1',
         s: 'screw',
         d: 5.5,
-        p: [17.41, -40, 0],
+        p: [37.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29086,7 +32103,7 @@ export const LIBMODELS = [
         id: 's2',
         s: 'screw',
         d: 5.5,
-        p: [23.41, -40, 0],
+        p: [44.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29096,7 +32113,7 @@ export const LIBMODELS = [
         id: 's3',
         s: 'screw',
         d: 5.5,
-        p: [29.4, -40, 0],
+        p: [51.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29106,7 +32123,7 @@ export const LIBMODELS = [
         id: 's4',
         s: 'screw',
         d: 5.5,
-        p: [35.41, -40, 0],
+        p: [58.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29116,7 +32133,7 @@ export const LIBMODELS = [
         id: 's5',
         s: 'screw',
         d: 5.5,
-        p: [41.41, -40, 0],
+        p: [65.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29126,7 +32143,7 @@ export const LIBMODELS = [
         id: 's6',
         s: 'screw',
         d: 5.5,
-        p: [53.41, -40, 0],
+        p: [72.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29136,7 +32153,7 @@ export const LIBMODELS = [
         id: 's7',
         s: 'screw',
         d: 5.5,
-        p: [59.41, -40, 0],
+        p: [79.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29146,7 +32163,7 @@ export const LIBMODELS = [
         id: 's8',
         s: 'screw',
         d: 5.5,
-        p: [65.41, -40, 0],
+        p: [86.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29156,7 +32173,7 @@ export const LIBMODELS = [
         id: 's9',
         s: 'screw',
         d: 5.5,
-        p: [71.41, -40, 0],
+        p: [93.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29166,7 +32183,7 @@ export const LIBMODELS = [
         id: 's10',
         s: 'screw',
         d: 5.5,
-        p: [77.41, -40, 0],
+        p: [100.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29176,51 +32193,253 @@ export const LIBMODELS = [
         id: 's11',
         s: 'screw',
         d: 5.5,
-        p: [84.41, -40, 0],
+        p: [107.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
         n: 'винт 12 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 'w1',
+        s: 'terminal',
+        d: 0,
+        p: [30.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 1: снизу (или сверху) сквозь шину',
+        size: [7.5, 7.5],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'w2',
+        s: 'terminal',
+        d: 0,
+        p: [37.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 2: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 'w3',
+        s: 'terminal',
+        d: 0,
+        p: [44.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 3: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 'w4',
+        s: 'terminal',
+        d: 0,
+        p: [51.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 4: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 3
+      },
+      {
+        id: 'w5',
+        s: 'terminal',
+        d: 0,
+        p: [58.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 5: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 4
+      },
+      {
+        id: 'w6',
+        s: 'terminal',
+        d: 0,
+        p: [65.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 6: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 5
+      },
+      {
+        id: 'w7',
+        s: 'terminal',
+        d: 0,
+        p: [72.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 7: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 6
+      },
+      {
+        id: 'w8',
+        s: 'terminal',
+        d: 0,
+        p: [79.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 8: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 7
+      },
+      {
+        id: 'w9',
+        s: 'terminal',
+        d: 0,
+        p: [86.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 9: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 8
+      },
+      {
+        id: 'w10',
+        s: 'terminal',
+        d: 0,
+        p: [93.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 10: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 9
+      },
+      {
+        id: 'w11',
+        s: 'terminal',
+        d: 0,
+        p: [100.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 11: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 10
+      },
+      {
+        id: 'w12',
+        s: 'terminal',
+        d: 0,
+        p: [107.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 12: снизу (или сверху) сквозь шину',
+        size: [7.5, 7.5],
+        depth: 8,
+        pole: 11
+      },
+      {
+        id: 'f1',
+        s: 'mount',
+        d: 4.2,
+        p: [7.5, 0, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'крепление изолятора к стенке'
+      },
+      {
+        id: 'f2',
+        s: 'mount',
+        d: 4.2,
+        p: [130.5, 0, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'крепление изолятора к стенке'
       }
     ],
-    pk: 'electrical-din',
-    o: 353456,
-    n: 8144
+    pk: 'electrical-din-3',
+    o: 215632,
+    n: 31344
   },
   {
-    id: 'em-shn-14',
+    id: 'em-sho-16',
     section: 'electrical',
     type: 'din',
     brand: 'уточнить',
     series: '',
     art: 'уточнить',
-    name: 'Шина на DIN-изоляторе, 14 винтов',
+    name: 'Шина открытая на изоляторах, 16 отверстий',
     def: false,
-    file: 'em-shn-14.kmb',
-    bbox: [0, -45.45, -6.05, 103, 0, 6.05],
-    tris: 440,
-    parts: ['ins', 'pit', 'near'],
+    file: 'em-sho-16.kmb',
+    bbox: [0, -29.35, -7.5, 166, 0, 7.5],
+    tris: 2736,
+    parts: ['ins', 'near', 'pit', 'mid', 'far', 'met'],
     meta: {
-      w: 103,
-      kinds: ['nbus', 'pebus'],
-      bus: {
-        n: 14,
-        pitch: 6,
-        w: 103,
-        face: 40,
-        bd: 45.4,
-        bh: 12
+      w: 166,
+      mount: 'back',
+      roles: ['N', 'PE'],
+      strip: {
+        n: 16,
+        pitch: 7,
+        w: 166,
+        face: 27,
+        bd: 29.3,
+        bh: 15,
+        stand: 15
       },
-      bd: 45.4,
-      bh: 12,
-      bar: [0, 103, 31.1, 43, 3],
-      ins: [4.09, 92.57000000000001, 31.6],
-      rail: {
-        axis: 'z',
-        x: 51.79,
-        y: -3.56,
-        w: 29.76,
-        h: 3.45
+      bd: 29.3,
+      bh: 15,
+      bar: [16.5, 149.5, 15, 27, 4],
+      fix: [7.5, 158.5],
+      print: {
+        z: [-7.5, 7.5],
+        q: [[11.4, -2, 9.3, 14, 2, 9.3]]
+      },
+      marks: [['t', 12.7, 8.3, 1.7, '{роль}', 1, 0.5, 'ink']],
+      art: 'ЭМ-ШО-{роль}-16',
+      wire: [2.5, 25],
+      fin: {
+        b8963e: 'semi',
+        '8a6d2a': 'semi',
+        '8f959b': 'semi'
+      },
+      mod: 9.49,
+      colors: {
+        N: {
+          ins: '#2f6fd6',
+          pit: '#17468f',
+          acc: '#3f7bdc',
+          str: '#2f6fd6',
+          leg: '#2f6fd6',
+          ink: '#e8ecee'
+        },
+        PE: {
+          ins: '#b9c22e',
+          pit: '#72781c',
+          acc: '#d8c92a',
+          str: '#d8c92a',
+          leg: '#b4b9bd',
+          ink: '#33383d'
+        }
       }
     },
     ports: [
@@ -29228,7 +32447,7 @@ export const LIBMODELS = [
         id: 's0',
         s: 'screw',
         d: 5.5,
-        p: [8.5, -40, 0],
+        p: [30.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29238,7 +32457,7 @@ export const LIBMODELS = [
         id: 's1',
         s: 'screw',
         d: 5.5,
-        p: [15.5, -40, 0],
+        p: [37.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29248,7 +32467,7 @@ export const LIBMODELS = [
         id: 's2',
         s: 'screw',
         d: 5.5,
-        p: [21.5, -40, 0],
+        p: [44.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29258,7 +32477,7 @@ export const LIBMODELS = [
         id: 's3',
         s: 'screw',
         d: 5.5,
-        p: [27.5, -40, 0],
+        p: [51.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29268,7 +32487,7 @@ export const LIBMODELS = [
         id: 's4',
         s: 'screw',
         d: 5.5,
-        p: [33.49, -40, 0],
+        p: [58.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29278,7 +32497,7 @@ export const LIBMODELS = [
         id: 's5',
         s: 'screw',
         d: 5.5,
-        p: [39.5, -40, 0],
+        p: [65.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29288,7 +32507,7 @@ export const LIBMODELS = [
         id: 's6',
         s: 'screw',
         d: 5.5,
-        p: [45.5, -40, 0],
+        p: [72.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29298,7 +32517,7 @@ export const LIBMODELS = [
         id: 's7',
         s: 'screw',
         d: 5.5,
-        p: [57.5, -40, 0],
+        p: [79.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29308,7 +32527,7 @@ export const LIBMODELS = [
         id: 's8',
         s: 'screw',
         d: 5.5,
-        p: [63.5, -40, 0],
+        p: [86.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29318,7 +32537,7 @@ export const LIBMODELS = [
         id: 's9',
         s: 'screw',
         d: 5.5,
-        p: [69.5, -40, 0],
+        p: [93.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29328,7 +32547,7 @@ export const LIBMODELS = [
         id: 's10',
         s: 'screw',
         d: 5.5,
-        p: [75.5, -40, 0],
+        p: [100.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29338,7 +32557,7 @@ export const LIBMODELS = [
         id: 's11',
         s: 'screw',
         d: 5.5,
-        p: [81.5, -40, 0],
+        p: [107.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29348,7 +32567,7 @@ export const LIBMODELS = [
         id: 's12',
         s: 'screw',
         d: 5.5,
-        p: [87.5, -40, 0],
+        p: [114.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29358,189 +32577,7 @@ export const LIBMODELS = [
         id: 's13',
         s: 'screw',
         d: 5.5,
-        p: [94.5, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 14 шины; кольцо наконечника — на лице полосы'
-      }
-    ],
-    pk: 'electrical-din',
-    o: 361600,
-    n: 9164
-  },
-  {
-    id: 'em-shn-20',
-    section: 'electrical',
-    type: 'din',
-    brand: 'уточнить',
-    series: '',
-    art: 'уточнить',
-    name: 'Шина на DIN-изоляторе, 20 винтов',
-    def: false,
-    file: 'em-shn-20.kmb',
-    bbox: [0, -45.45, -6.05, 142, 0, 6.05],
-    tris: 596,
-    parts: ['ins', 'pit', 'near'],
-    meta: {
-      w: 142,
-      kinds: ['nbus', 'pebus'],
-      bus: {
-        n: 20,
-        pitch: 6,
-        w: 142,
-        face: 40,
-        bd: 45.4,
-        bh: 12
-      },
-      bd: 45.4,
-      bh: 12,
-      bar: [0, 142, 31.1, 43, 3],
-      ins: [23.59, 112.07000000000001, 31.6],
-      rail: {
-        axis: 'z',
-        x: 71.29,
-        y: -3.56,
-        w: 29.76,
-        h: 3.45
-      }
-    },
-    ports: [
-      {
-        id: 's0',
-        s: 'screw',
-        d: 5.5,
-        p: [10, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 1 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's1',
-        s: 'screw',
-        d: 5.5,
-        p: [17, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 2 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's2',
-        s: 'screw',
-        d: 5.5,
-        p: [23, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 3 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's3',
-        s: 'screw',
-        d: 5.5,
-        p: [29, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 4 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's4',
-        s: 'screw',
-        d: 5.5,
-        p: [35, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 5 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's5',
-        s: 'screw',
-        d: 5.5,
-        p: [41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 6 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's6',
-        s: 'screw',
-        d: 5.5,
-        p: [47, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 7 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's7',
-        s: 'screw',
-        d: 5.5,
-        p: [52.99, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 8 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's8',
-        s: 'screw',
-        d: 5.5,
-        p: [59, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 9 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's9',
-        s: 'screw',
-        d: 5.5,
-        p: [65, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 10 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's10',
-        s: 'screw',
-        d: 5.5,
-        p: [77, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 11 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's11',
-        s: 'screw',
-        d: 5.5,
-        p: [83, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 12 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's12',
-        s: 'screw',
-        d: 5.5,
-        p: [89, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 13 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's13',
-        s: 'screw',
-        d: 5.5,
-        p: [95, -40, 0],
+        p: [121.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29550,7 +32587,7 @@ export const LIBMODELS = [
         id: 's14',
         s: 'screw',
         d: 5.5,
-        p: [101, -40, 0],
+        p: [128.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29560,91 +32597,305 @@ export const LIBMODELS = [
         id: 's15',
         s: 'screw',
         d: 5.5,
-        p: [107, -40, 0],
+        p: [135.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
         n: 'винт 16 шины; кольцо наконечника — на лице полосы'
       },
       {
-        id: 's16',
-        s: 'screw',
-        d: 5.5,
-        p: [113, -40, 0],
-        dir: [0, -1, 0],
+        id: 'w1',
+        s: 'terminal',
+        d: 0,
+        p: [30.5, -21, -4],
+        dir: [0, 0, 1],
         align: false,
         mirrorX: false,
-        n: 'винт 17 шины; кольцо наконечника — на лице полосы'
+        n: 'отверстие провода 1: снизу (или сверху) сквозь шину',
+        size: [7.5, 7.5],
+        depth: 8,
+        pole: 0
       },
       {
-        id: 's17',
-        s: 'screw',
-        d: 5.5,
-        p: [119, -40, 0],
-        dir: [0, -1, 0],
+        id: 'w2',
+        s: 'terminal',
+        d: 0,
+        p: [37.5, -21, -4],
+        dir: [0, 0, 1],
         align: false,
         mirrorX: false,
-        n: 'винт 18 шины; кольцо наконечника — на лице полосы'
+        n: 'отверстие провода 2: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 1
       },
       {
-        id: 's18',
-        s: 'screw',
-        d: 5.5,
-        p: [125, -40, 0],
-        dir: [0, -1, 0],
+        id: 'w3',
+        s: 'terminal',
+        d: 0,
+        p: [44.5, -21, -4],
+        dir: [0, 0, 1],
         align: false,
         mirrorX: false,
-        n: 'винт 19 шины; кольцо наконечника — на лице полосы'
+        n: 'отверстие провода 3: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 2
       },
       {
-        id: 's19',
-        s: 'screw',
-        d: 5.5,
-        p: [132, -40, 0],
-        dir: [0, -1, 0],
+        id: 'w4',
+        s: 'terminal',
+        d: 0,
+        p: [51.5, -21, -4],
+        dir: [0, 0, 1],
         align: false,
         mirrorX: false,
-        n: 'винт 20 шины; кольцо наконечника — на лице полосы'
+        n: 'отверстие провода 4: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 3
+      },
+      {
+        id: 'w5',
+        s: 'terminal',
+        d: 0,
+        p: [58.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 5: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 4
+      },
+      {
+        id: 'w6',
+        s: 'terminal',
+        d: 0,
+        p: [65.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 6: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 5
+      },
+      {
+        id: 'w7',
+        s: 'terminal',
+        d: 0,
+        p: [72.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 7: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 6
+      },
+      {
+        id: 'w8',
+        s: 'terminal',
+        d: 0,
+        p: [79.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 8: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 7
+      },
+      {
+        id: 'w9',
+        s: 'terminal',
+        d: 0,
+        p: [86.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 9: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 8
+      },
+      {
+        id: 'w10',
+        s: 'terminal',
+        d: 0,
+        p: [93.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 10: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 9
+      },
+      {
+        id: 'w11',
+        s: 'terminal',
+        d: 0,
+        p: [100.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 11: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 10
+      },
+      {
+        id: 'w12',
+        s: 'terminal',
+        d: 0,
+        p: [107.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 12: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 11
+      },
+      {
+        id: 'w13',
+        s: 'terminal',
+        d: 0,
+        p: [114.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 13: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 12
+      },
+      {
+        id: 'w14',
+        s: 'terminal',
+        d: 0,
+        p: [121.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 14: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 13
+      },
+      {
+        id: 'w15',
+        s: 'terminal',
+        d: 0,
+        p: [128.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 15: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 14
+      },
+      {
+        id: 'w16',
+        s: 'terminal',
+        d: 0,
+        p: [135.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 16: снизу (или сверху) сквозь шину',
+        size: [7.5, 7.5],
+        depth: 8,
+        pole: 15
+      },
+      {
+        id: 'f1',
+        s: 'mount',
+        d: 4.2,
+        p: [7.5, 0, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'крепление изолятора к стенке'
+      },
+      {
+        id: 'f2',
+        s: 'mount',
+        d: 4.2,
+        p: [158.5, 0, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'крепление изолятора к стенке'
       }
     ],
-    pk: 'electrical-din',
-    o: 370764,
-    n: 12220
+    pk: 'electrical-din-3',
+    o: 246976,
+    n: 38592
   },
   {
-    id: 'em-shn-24',
+    id: 'em-sho-24',
     section: 'electrical',
     type: 'din',
     brand: 'уточнить',
     series: '',
     art: 'уточнить',
-    name: 'Шина на DIN-изоляторе, 24 винтов',
+    name: 'Шина открытая на изоляторах, 24 отверстий',
     def: false,
-    file: 'em-shn-24.kmb',
-    bbox: [0, -45.45, -6.05, 168, 0, 6.05],
-    tris: 700,
-    parts: ['ins', 'pit', 'near'],
+    file: 'em-sho-24.kmb',
+    bbox: [0, -29.35, -7.5, 222, 0, 7.5],
+    tris: 3744,
+    parts: ['ins', 'near', 'pit', 'mid', 'far', 'met'],
     meta: {
-      w: 168,
-      kinds: ['nbus', 'pebus'],
-      bus: {
+      w: 222,
+      mount: 'back',
+      roles: ['N', 'PE'],
+      strip: {
         n: 24,
-        pitch: 6,
-        w: 168,
-        face: 40,
-        bd: 45.4,
-        bh: 12
+        pitch: 7,
+        w: 222,
+        face: 27,
+        bd: 29.3,
+        bh: 15,
+        stand: 15
       },
-      bd: 45.4,
-      bh: 12,
-      bar: [0, 168, 31.1, 43, 3],
-      ins: [36.59, 125.07000000000001, 31.6],
-      rail: {
-        axis: 'z',
-        x: 84.29,
-        y: -3.56,
-        w: 29.76,
-        h: 3.45
+      bd: 29.3,
+      bh: 15,
+      bar: [16.5, 205.5, 15, 27, 4],
+      fix: [7.5, 214.5],
+      print: {
+        z: [-7.5, 7.5],
+        q: [[11.4, -2, 9.3, 14, 2, 9.3]]
+      },
+      marks: [['t', 12.7, 8.3, 1.7, '{роль}', 1, 0.5, 'ink']],
+      art: 'ЭМ-ШО-{роль}-24',
+      wire: [2.5, 25],
+      fin: {
+        b8963e: 'semi',
+        '8a6d2a': 'semi',
+        '8f959b': 'semi'
+      },
+      mod: 12.69,
+      colors: {
+        N: {
+          ins: '#2f6fd6',
+          pit: '#17468f',
+          acc: '#3f7bdc',
+          str: '#2f6fd6',
+          leg: '#2f6fd6',
+          ink: '#e8ecee'
+        },
+        PE: {
+          ins: '#b9c22e',
+          pit: '#72781c',
+          acc: '#d8c92a',
+          str: '#d8c92a',
+          leg: '#b4b9bd',
+          ink: '#33383d'
+        }
       }
     },
     ports: [
@@ -29652,7 +32903,7 @@ export const LIBMODELS = [
         id: 's0',
         s: 'screw',
         d: 5.5,
-        p: [11, -40, 0],
+        p: [30.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29662,7 +32913,7 @@ export const LIBMODELS = [
         id: 's1',
         s: 'screw',
         d: 5.5,
-        p: [18, -40, 0],
+        p: [37.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29672,7 +32923,7 @@ export const LIBMODELS = [
         id: 's2',
         s: 'screw',
         d: 5.5,
-        p: [24, -40, 0],
+        p: [44.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29682,7 +32933,7 @@ export const LIBMODELS = [
         id: 's3',
         s: 'screw',
         d: 5.5,
-        p: [30, -40, 0],
+        p: [51.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29692,7 +32943,7 @@ export const LIBMODELS = [
         id: 's4',
         s: 'screw',
         d: 5.5,
-        p: [36, -40, 0],
+        p: [58.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29702,7 +32953,7 @@ export const LIBMODELS = [
         id: 's5',
         s: 'screw',
         d: 5.5,
-        p: [42, -40, 0],
+        p: [65.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29712,7 +32963,7 @@ export const LIBMODELS = [
         id: 's6',
         s: 'screw',
         d: 5.5,
-        p: [48, -40, 0],
+        p: [72.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29722,7 +32973,7 @@ export const LIBMODELS = [
         id: 's7',
         s: 'screw',
         d: 5.5,
-        p: [54, -40, 0],
+        p: [79.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29732,7 +32983,7 @@ export const LIBMODELS = [
         id: 's8',
         s: 'screw',
         d: 5.5,
-        p: [60, -40, 0],
+        p: [86.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29742,7 +32993,7 @@ export const LIBMODELS = [
         id: 's9',
         s: 'screw',
         d: 5.5,
-        p: [65.99, -40, 0],
+        p: [93.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29752,7 +33003,7 @@ export const LIBMODELS = [
         id: 's10',
         s: 'screw',
         d: 5.5,
-        p: [72, -40, 0],
+        p: [100.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29762,7 +33013,7 @@ export const LIBMODELS = [
         id: 's11',
         s: 'screw',
         d: 5.5,
-        p: [78, -40, 0],
+        p: [107.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29772,7 +33023,7 @@ export const LIBMODELS = [
         id: 's12',
         s: 'screw',
         d: 5.5,
-        p: [90, -40, 0],
+        p: [114.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29782,7 +33033,7 @@ export const LIBMODELS = [
         id: 's13',
         s: 'screw',
         d: 5.5,
-        p: [96, -40, 0],
+        p: [121.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29792,7 +33043,7 @@ export const LIBMODELS = [
         id: 's14',
         s: 'screw',
         d: 5.5,
-        p: [102, -40, 0],
+        p: [128.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29802,7 +33053,7 @@ export const LIBMODELS = [
         id: 's15',
         s: 'screw',
         d: 5.5,
-        p: [108, -40, 0],
+        p: [135.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29812,7 +33063,7 @@ export const LIBMODELS = [
         id: 's16',
         s: 'screw',
         d: 5.5,
-        p: [114, -40, 0],
+        p: [142.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29822,7 +33073,7 @@ export const LIBMODELS = [
         id: 's17',
         s: 'screw',
         d: 5.5,
-        p: [120, -40, 0],
+        p: [149.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29832,7 +33083,7 @@ export const LIBMODELS = [
         id: 's18',
         s: 'screw',
         d: 5.5,
-        p: [126, -40, 0],
+        p: [156.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29842,7 +33093,7 @@ export const LIBMODELS = [
         id: 's19',
         s: 'screw',
         d: 5.5,
-        p: [132, -40, 0],
+        p: [163.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29852,7 +33103,7 @@ export const LIBMODELS = [
         id: 's20',
         s: 'screw',
         d: 5.5,
-        p: [138, -40, 0],
+        p: [170.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29862,7 +33113,7 @@ export const LIBMODELS = [
         id: 's21',
         s: 'screw',
         d: 5.5,
-        p: [144, -40, 0],
+        p: [177.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29872,7 +33123,7 @@ export const LIBMODELS = [
         id: 's22',
         s: 'screw',
         d: 5.5,
-        p: [150, -40, 0],
+        p: [184.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -29882,153 +33133,409 @@ export const LIBMODELS = [
         id: 's23',
         s: 'screw',
         d: 5.5,
-        p: [157, -40, 0],
+        p: [191.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
         n: 'винт 24 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 'w1',
+        s: 'terminal',
+        d: 0,
+        p: [30.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 1: снизу (или сверху) сквозь шину',
+        size: [7.5, 7.5],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'w2',
+        s: 'terminal',
+        d: 0,
+        p: [37.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 2: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 'w3',
+        s: 'terminal',
+        d: 0,
+        p: [44.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 3: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 'w4',
+        s: 'terminal',
+        d: 0,
+        p: [51.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 4: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 3
+      },
+      {
+        id: 'w5',
+        s: 'terminal',
+        d: 0,
+        p: [58.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 5: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 4
+      },
+      {
+        id: 'w6',
+        s: 'terminal',
+        d: 0,
+        p: [65.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 6: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 5
+      },
+      {
+        id: 'w7',
+        s: 'terminal',
+        d: 0,
+        p: [72.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 7: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 6
+      },
+      {
+        id: 'w8',
+        s: 'terminal',
+        d: 0,
+        p: [79.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 8: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 7
+      },
+      {
+        id: 'w9',
+        s: 'terminal',
+        d: 0,
+        p: [86.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 9: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 8
+      },
+      {
+        id: 'w10',
+        s: 'terminal',
+        d: 0,
+        p: [93.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 10: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 9
+      },
+      {
+        id: 'w11',
+        s: 'terminal',
+        d: 0,
+        p: [100.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 11: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 10
+      },
+      {
+        id: 'w12',
+        s: 'terminal',
+        d: 0,
+        p: [107.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 12: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 11
+      },
+      {
+        id: 'w13',
+        s: 'terminal',
+        d: 0,
+        p: [114.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 13: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 12
+      },
+      {
+        id: 'w14',
+        s: 'terminal',
+        d: 0,
+        p: [121.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 14: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 13
+      },
+      {
+        id: 'w15',
+        s: 'terminal',
+        d: 0,
+        p: [128.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 15: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 14
+      },
+      {
+        id: 'w16',
+        s: 'terminal',
+        d: 0,
+        p: [135.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 16: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 15
+      },
+      {
+        id: 'w17',
+        s: 'terminal',
+        d: 0,
+        p: [142.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 17: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 16
+      },
+      {
+        id: 'w18',
+        s: 'terminal',
+        d: 0,
+        p: [149.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 18: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 17
+      },
+      {
+        id: 'w19',
+        s: 'terminal',
+        d: 0,
+        p: [156.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 19: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 18
+      },
+      {
+        id: 'w20',
+        s: 'terminal',
+        d: 0,
+        p: [163.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 20: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 19
+      },
+      {
+        id: 'w21',
+        s: 'terminal',
+        d: 0,
+        p: [170.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 21: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 20
+      },
+      {
+        id: 'w22',
+        s: 'terminal',
+        d: 0,
+        p: [177.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 22: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 21
+      },
+      {
+        id: 'w23',
+        s: 'terminal',
+        d: 0,
+        p: [184.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 23: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 22
+      },
+      {
+        id: 'w24',
+        s: 'terminal',
+        d: 0,
+        p: [191.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 24: снизу (или сверху) сквозь шину',
+        size: [7.5, 7.5],
+        depth: 8,
+        pole: 23
+      },
+      {
+        id: 'f1',
+        s: 'mount',
+        d: 4.2,
+        p: [7.5, 0, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'крепление изолятора к стенке'
+      },
+      {
+        id: 'f2',
+        s: 'mount',
+        d: 4.2,
+        p: [214.5, 0, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'крепление изолятора к стенке'
       }
     ],
-    pk: 'electrical-din',
-    o: 382984,
-    n: 14272
+    pk: 'electrical-din-3',
+    o: 285568,
+    n: 53092
   },
   {
-    id: 'em-shn-6',
+    id: 'em-sho-8',
     section: 'electrical',
     type: 'din',
     brand: 'уточнить',
     series: '',
     art: 'уточнить',
-    name: 'Шина на DIN-изоляторе, 6 винтов',
+    name: 'Шина открытая на изоляторах, 8 отверстий',
     def: false,
-    file: 'em-shn-6.kmb',
-    bbox: [0, -45.45, -6.05, 88.5, 0, 6.05],
-    tris: 232,
-    parts: ['ins', 'pit', 'near'],
+    file: 'em-sho-8.kmb',
+    bbox: [0, -29.35, -7.5, 110, 0, 7.5],
+    tris: 1728,
+    parts: ['ins', 'near', 'pit', 'mid', 'far', 'met'],
     meta: {
-      w: 88.48,
-      kinds: ['nbus', 'pebus'],
-      bus: {
-        n: 6,
-        pitch: 6,
-        w: 88.48,
-        face: 40,
-        bd: 45.4,
-        bh: 12
-      },
-      bd: 45.4,
-      bh: 12,
-      bar: [21.91, 72.91, 31.1, 43, 3],
-      ins: [0, 88.48, 31.6],
-      rail: {
-        axis: 'z',
-        x: 47.66,
-        y: -3.56,
-        w: 29.84,
-        h: 3.54
-      }
-    },
-    ports: [
-      {
-        id: 's0',
-        s: 'screw',
-        d: 5.5,
-        p: [28.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 1 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's1',
-        s: 'screw',
-        d: 5.5,
-        p: [35.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 2 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's2',
-        s: 'screw',
-        d: 5.5,
-        p: [41.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 3 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's3',
-        s: 'screw',
-        d: 5.5,
-        p: [53.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 4 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's4',
-        s: 'screw',
-        d: 5.5,
-        p: [59.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 5 шины; кольцо наконечника — на лице полосы'
-      },
-      {
-        id: 's5',
-        s: 'screw',
-        d: 5.5,
-        p: [66.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 6 шины; кольцо наконечника — на лице полосы'
-      }
-    ],
-    pk: 'electrical-din',
-    o: 397256,
-    n: 5056
-  },
-  {
-    id: 'em-shn-8',
-    section: 'electrical',
-    type: 'din',
-    brand: 'уточнить',
-    series: '',
-    art: 'уточнить',
-    name: 'Шина в изоляторе, 8 групп',
-    def: false,
-    file: 'em-shn-8.kmb',
-    bbox: [0, -34.95, -6.3, 95, 0, 6.3],
-    tris: 408,
-    parts: ['ins', 'near'],
-    meta: {
-      w: 95,
-      kinds: ['nbus', 'pebus'],
-      bus: {
+      w: 110,
+      mount: 'back',
+      roles: ['N', 'PE'],
+      strip: {
         n: 8,
-        pitch: 8.6,
-        w: 95,
-        face: 8,
-        bd: 34.8,
-        bh: 12.5
+        pitch: 7,
+        w: 110,
+        face: 27,
+        bd: 29.3,
+        bh: 15,
+        stand: 15
       },
-      bd: 34.8,
-      bh: 12.5,
-      bar: [2, 92.8, 13.7, 26.7, 4],
-      ins: [0, 95, 28.7],
-      rail: {
-        axis: 'z',
-        x: 67.39,
-        y: -2.03,
-        w: 28.01,
-        h: 2.03
+      bd: 29.3,
+      bh: 15,
+      bar: [16.5, 93.5, 15, 27, 4],
+      fix: [7.5, 102.5],
+      print: {
+        z: [-7.5, 7.5],
+        q: [[11.4, -2, 9.3, 14, 2, 9.3]]
+      },
+      marks: [['t', 12.7, 8.3, 1.7, '{роль}', 1, 0.5, 'ink']],
+      art: 'ЭМ-ШО-{роль}-8',
+      wire: [2.5, 25],
+      fin: {
+        b8963e: 'semi',
+        '8a6d2a': 'semi',
+        '8f959b': 'semi'
+      },
+      mod: 6.29,
+      colors: {
+        N: {
+          ins: '#2f6fd6',
+          pit: '#17468f',
+          acc: '#3f7bdc',
+          str: '#2f6fd6',
+          leg: '#2f6fd6',
+          ink: '#e8ecee'
+        },
+        PE: {
+          ins: '#b9c22e',
+          pit: '#72781c',
+          acc: '#d8c92a',
+          str: '#d8c92a',
+          leg: '#b4b9bd',
+          ink: '#33383d'
+        }
       }
     },
     ports: [
@@ -30036,7 +33543,7 @@ export const LIBMODELS = [
         id: 's0',
         s: 'screw',
         d: 5.5,
-        p: [17.52, -26.8, 0],
+        p: [30.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -30046,7 +33553,7 @@ export const LIBMODELS = [
         id: 's1',
         s: 'screw',
         d: 5.5,
-        p: [26.08, -26.8, 0],
+        p: [37.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -30056,7 +33563,7 @@ export const LIBMODELS = [
         id: 's2',
         s: 'screw',
         d: 5.5,
-        p: [34.64, -26.8, 0],
+        p: [44.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -30066,7 +33573,7 @@ export const LIBMODELS = [
         id: 's3',
         s: 'screw',
         d: 5.5,
-        p: [43.22, -26.8, 0],
+        p: [51.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -30076,7 +33583,7 @@ export const LIBMODELS = [
         id: 's4',
         s: 'screw',
         d: 5.5,
-        p: [51.79, -26.8, 0],
+        p: [58.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -30086,7 +33593,7 @@ export const LIBMODELS = [
         id: 's5',
         s: 'screw',
         d: 5.5,
-        p: [60.36, -26.8, 0],
+        p: [65.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -30096,7 +33603,7 @@ export const LIBMODELS = [
         id: 's6',
         s: 'screw',
         d: 5.5,
-        p: [68.92, -26.8, 0],
+        p: [72.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
@@ -30106,16 +33613,140 @@ export const LIBMODELS = [
         id: 's7',
         s: 'screw',
         d: 5.5,
-        p: [77.49, -26.8, 0],
+        p: [79.5, -27, 0],
         dir: [0, -1, 0],
         align: false,
         mirrorX: false,
         n: 'винт 8 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 'w1',
+        s: 'terminal',
+        d: 0,
+        p: [30.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 1: снизу (или сверху) сквозь шину',
+        size: [7.5, 7.5],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'w2',
+        s: 'terminal',
+        d: 0,
+        p: [37.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 2: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 'w3',
+        s: 'terminal',
+        d: 0,
+        p: [44.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 3: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 'w4',
+        s: 'terminal',
+        d: 0,
+        p: [51.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 4: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 3
+      },
+      {
+        id: 'w5',
+        s: 'terminal',
+        d: 0,
+        p: [58.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 5: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 4
+      },
+      {
+        id: 'w6',
+        s: 'terminal',
+        d: 0,
+        p: [65.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 6: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 5
+      },
+      {
+        id: 'w7',
+        s: 'terminal',
+        d: 0,
+        p: [72.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 7: снизу (или сверху) сквозь шину',
+        size: [5, 5],
+        depth: 8,
+        pole: 6
+      },
+      {
+        id: 'w8',
+        s: 'terminal',
+        d: 0,
+        p: [79.5, -21, -4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'отверстие провода 8: снизу (или сверху) сквозь шину',
+        size: [7.5, 7.5],
+        depth: 8,
+        pole: 7
+      },
+      {
+        id: 'f1',
+        s: 'mount',
+        d: 4.2,
+        p: [7.5, 0, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'крепление изолятора к стенке'
+      },
+      {
+        id: 'f2',
+        s: 'mount',
+        d: 4.2,
+        p: [102.5, 0, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'крепление изолятора к стенке'
       }
     ],
-    pk: 'electrical-din',
-    o: 402312,
-    n: 7416
+    pk: 'electrical-din-3',
+    o: 338660,
+    n: 24096
   },
   {
     id: 'em-sht-4',
@@ -30127,9 +33758,9 @@ export const LIBMODELS = [
     name: 'Реле штор, 4 канала',
     def: false,
     file: 'em-sht-4.kmb',
-    bbox: [0, -55.05, -48.5, 53, 5.5, 45],
-    tris: 318,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -55.4, -48.5, 53, 5.5, 45],
+    tris: 1160,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 3,
       poles: 2,
@@ -30141,7 +33772,25 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 49, 17]
+      label: [4, 55, -4, 49, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 49, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 49, 17, 55.42, 'f'],
+          [0.5, 23, 46, 52.5, 26, 46, 's'],
+          [0.5, -26, 46, 52.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 50.4, 19]]
+        }
+      }
     },
     ports: [
       {
@@ -30197,9 +33846,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 409728,
-    n: 6328
+    pk: 'electrical-din-3',
+    o: 362756,
+    n: 17780
   },
   {
     id: 'em-tl',
@@ -30212,8 +33861,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-tl.kmb',
     bbox: [0, -61.7, -46.5, 17.8, 5.5, 42.5],
-    tris: 204,
-    parts: ['near', 'mid', 'far'],
+    tris: 774,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 1,
       poles: 1,
@@ -30225,7 +33874,26 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.4, 60, 11, 16.4, 21]
+      label: [1.4, 60, 11, 16.4, 21],
+      print: {
+        z: [-43.5, 43.5],
+        f: [1.4, 11, 16.4, 21],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [1.4, 11, 60.02, 16.4, 21, 60.02, 'f'],
+          [0.5, 23, 44, 17.3, 26, 44, 's'],
+          [0.5, -26, 44, 17.3, -23, 44, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {
+          keys: [[6, 6, 2.6, '#3b4048']],
+          dials: [[9, -11, 4.4]]
+        }
+      }
     },
     ports: [
       {
@@ -30242,9 +33910,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 416056,
-    n: 3884
+    pk: 'electrical-din-3',
+    o: 380536,
+    n: 11196
   },
   {
     id: 'em-tst',
@@ -30257,8 +33925,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-tst.kmb',
     bbox: [0, -61.7, -48.5, 45, 5.5, 40.5],
-    tris: 288,
-    parts: ['near', 'mid', 'far'],
+    tris: 1254,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 2.5,
       poles: 2,
@@ -30269,6 +33937,31 @@ export const LIBMODELS = [
         y: 0,
         w: 35,
         h: 5.5
+      },
+      print: {
+        z: [-45.5, 41.5],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [0.5, 23, 44, 44.5, 26, 44, 's'],
+          [0.5, -26, 44, 44.5, -23, 44, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {
+          scr: [[1.6, -20, 9.6, 14, '#5d6166']],
+          leds: [
+            [39, 12, '#d8483a'],
+            [39, 6, '#e0a92c'],
+            [39, 0, '#3fae5a']
+          ],
+          dials: [
+            [21, 9, 4],
+            [21, -8, 4]
+          ]
+        }
       }
     },
     ports: [
@@ -30325,9 +34018,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 419940,
-    n: 6192
+    pk: 'electrical-din-3',
+    o: 391732,
+    n: 18628
   },
   {
     id: 'em-tt-3',
@@ -30340,8 +34033,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-tt-3.kmb',
     bbox: [0, -42, -19, 70, 1, 19],
-    tris: 252,
-    parts: ['near', 'mid', 'far'],
+    tris: 646,
+    parts: ['near', 'mid', 'far', 'lite'],
     meta: {
       mod: 4,
       poles: 1,
@@ -30355,9 +34048,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-din',
-    o: 426132,
-    n: 4352
+    pk: 'electrical-din-3',
+    o: 410360,
+    n: 9868
   },
   {
     id: 'em-tz-2',
@@ -30370,8 +34063,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-tz-2.kmb',
     bbox: [0, -55, -48.5, 36, 5.5, 44.5],
-    tris: 202,
-    parts: ['near', 'mid', 'far'],
+    tris: 686,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 2,
       poles: 2,
@@ -30383,7 +34076,23 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [3, 55, -4, 30, 18]
+      label: [3, 55, -4, 30, 18],
+      print: {
+        z: [-45.5, 45.5],
+        f: [3, -4, 30, 18],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [3, -4, 55.02, 30, 18, 55.02, 'f'],
+          [0.5, 23, 39, 35.5, 26, 39, 's'],
+          [0.5, -26, 39, 35.5, -23, 39, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {}
+      }
     },
     ports: [
       {
@@ -30439,9 +34148,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 430484,
-    n: 4496
+    pk: 'electrical-din-3',
+    o: 420228,
+    n: 10916
   },
   {
     id: 'em-tz-3',
@@ -30454,8 +34163,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-tz-3.kmb',
     bbox: [0, -55, -48.5, 54, 5.5, 44.5],
-    tris: 244,
-    parts: ['near', 'mid', 'far'],
+    tris: 944,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 3,
       poles: 2,
@@ -30467,7 +34176,23 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [3, 55, -4, 30, 18]
+      label: [3, 55, -4, 30, 18],
+      print: {
+        z: [-45.5, 45.5],
+        f: [3, -4, 30, 18],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [3, -4, 55.02, 30, 18, 55.02, 'f'],
+          [0.5, 23, 39, 53.5, 26, 39, 's'],
+          [0.5, -26, 39, 53.5, -23, 39, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {}
+      }
     },
     ports: [
       {
@@ -30523,9 +34248,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 434980,
-    n: 5132
+    pk: 'electrical-din-3',
+    o: 431144,
+    n: 14148
   },
   {
     id: 'em-tz-5',
@@ -30538,8 +34263,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-tz-5.kmb',
     bbox: [0, -55, -48.5, 90, 5.5, 44.5],
-    tris: 244,
-    parts: ['near', 'mid', 'far'],
+    tris: 944,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 5,
       poles: 2,
@@ -30551,7 +34276,23 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [3, 55, -4, 30, 18]
+      label: [3, 55, -4, 30, 18],
+      print: {
+        z: [-45.5, 45.5],
+        f: [3, -4, 30, 18],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [3, -4, 55.02, 30, 18, 55.02, 'f'],
+          [0.5, 23, 39, 89.5, 26, 39, 's'],
+          [0.5, -26, 39, 89.5, -23, 39, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {}
+      }
     },
     ports: [
       {
@@ -30607,9 +34348,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 440112,
-    n: 5132
+    pk: 'electrical-din-3',
+    o: 445292,
+    n: 14148
   },
   {
     id: 'em-ur',
@@ -30622,8 +34363,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-ur.kmb',
     bbox: [0, -65.2, -50.5, 19, 5.5, 47],
-    tris: 242,
-    parts: ['near', 'mid', 'far'],
+    tris: 1002,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 1,
       poles: 2,
@@ -30635,7 +34376,31 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [7, 64, -4, 17.6, 19]
+      label: [7, 64, -4, 17.6, 19],
+      print: {
+        z: [-48, 48],
+        f: [7, -4, 17.6, 19],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [7, -4, 64.02, 17.6, 19, 64.02, 'f'],
+          [0.5, 23, 45, 18.5, 26, 45, 's'],
+          [0.5, -26, 45, 18.5, -23, 45, 's']
+        ],
+        col: {
+          f: '#3b4048',
+          s: '#3b4048'
+        },
+        face: {
+          keys: [[9.5, -14, 4.2, '#55595f']],
+          leds: [
+            [4.4, 16, '#3fae5a'],
+            [4.4, 11, '#3a6fd0'],
+            [4.4, 6, '#d8a13a'],
+            [4.4, 1, '#d8483a']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -30691,9 +34456,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 445244,
-    n: 5504
+    pk: 'electrical-din-3',
+    o: 459440,
+    n: 15516
   },
   {
     id: 'em-ur-11',
@@ -30705,9 +34470,9 @@ export const LIBMODELS = [
     name: 'Реле 11 каналов',
     def: false,
     file: 'em-ur-11.kmb',
-    bbox: [0, -55.15, -48.5, 106, 5.5, 45],
-    tris: 456,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -55.85, -48.5, 106, 5.5, 45],
+    tris: 1958,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 6,
       poles: 2,
@@ -30719,7 +34484,30 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 102, 17]
+      label: [4, 55, -4, 102, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 102, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 102, 17, 55.42, 'f'],
+          [0.5, 23, 46, 105.5, 26, 46, 's'],
+          [0.5, -26, 46, 105.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 103.4, 19]],
+          leds: [
+            [21.67, -14, '#3fae5a'],
+            [53, -14, '#3fae5a'],
+            [84.33, -14, '#3fae5a']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -30775,9 +34563,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 450748,
-    n: 8592
+    pk: 'electrical-din-3',
+    o: 474956,
+    n: 28924
   },
   {
     id: 'em-ur-16',
@@ -30789,9 +34577,9 @@ export const LIBMODELS = [
     name: 'Реле 16 каналов',
     def: false,
     file: 'em-ur-16.kmb',
-    bbox: [0, -55.05, -48.5, 53, 5.5, 45],
-    tris: 330,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -55.4, -48.5, 53, 5.5, 45],
+    tris: 1220,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 3,
       poles: 2,
@@ -30803,7 +34591,25 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 49, 17]
+      label: [4, 55, -4, 49, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 49, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 49, 17, 55.42, 'f'],
+          [0.5, 23, 46, 52.5, 26, 46, 's'],
+          [0.5, -26, 46, 52.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 50.4, 19]]
+        }
+      }
     },
     ports: [
       {
@@ -30859,9 +34665,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 459340,
-    n: 6444
+    pk: 'electrical-din-3',
+    o: 503880,
+    n: 18488
   },
   {
     id: 'em-ur-2',
@@ -30873,9 +34679,9 @@ export const LIBMODELS = [
     name: 'Реле 2 канала с измерением',
     def: false,
     file: 'em-ur-2.kmb',
-    bbox: [0, -55.15, -48.5, 53, 5.5, 45],
-    tris: 298,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -55.85, -48.5, 53, 5.5, 45],
+    tris: 1132,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 3,
       poles: 2,
@@ -30887,7 +34693,29 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 49, 17]
+      label: [4, 55, -4, 49, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 49, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 49, 17, 55.42, 'f'],
+          [0.5, 23, 46, 52.5, 26, 46, 's'],
+          [0.5, -26, 46, 52.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 50.4, 19]],
+          leds: [
+            [16.25, -14, '#3fae5a'],
+            [36.75, -14, '#3fae5a']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -30943,9 +34771,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 465784,
-    n: 6300
+    pk: 'electrical-din-4',
+    o: 0,
+    n: 17660
   },
   {
     id: 'em-ur-4',
@@ -30958,8 +34786,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-ur-4.kmb',
     bbox: [0, -55.2, -51.5, 53, 5.5, 48],
-    tris: 352,
-    parts: ['near', 'mid', 'far'],
+    tris: 1524,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 3,
       poles: 2,
@@ -30971,7 +34799,28 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      lcd: [13, 54.1, -5, 44, 15]
+      lcd: [13, 54.1, -5, 44, 15],
+      print: {
+        z: [-49, 49],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [0.5, 23, 40, 52.5, 26, 40, 's'],
+          [0.5, -26, 40, 52.5, -23, 40, 's']
+        ],
+        col: {
+          f: '#3b4048',
+          s: '#3b4048'
+        },
+        face: {
+          scr: [[12, -6, 45, 16, '#8fa3ad']],
+          keys: [
+            [20, -14, 2.4, '#55595f'],
+            [28, -14, 2.4, '#55595f'],
+            [36, -14, 2.4, '#55595f']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -31027,9 +34876,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 472084,
-    n: 6696
+    pk: 'electrical-din-4',
+    o: 17660,
+    n: 21264
   },
   {
     id: 'em-ur-6',
@@ -31041,9 +34890,9 @@ export const LIBMODELS = [
     name: 'Реле 6 каналов',
     def: false,
     file: 'em-ur-6.kmb',
-    bbox: [0, -55.15, -48.5, 53, 5.5, 45],
-    tris: 356,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -55.85, -48.5, 53, 5.5, 45],
+    tris: 1602,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 3,
       poles: 2,
@@ -31055,7 +34904,34 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 49, 17]
+      label: [4, 55, -4, 49, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 49, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 49, 17, 55.42, 'f'],
+          [0.5, 23, 46, 52.5, 26, 46, 's'],
+          [0.5, -26, 46, 52.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 50.4, 19]],
+          leds: [
+            [8.93, -14, '#3fae5a'],
+            [14.79, -14, '#3fae5a'],
+            [20.64, -14, '#3fae5a'],
+            [26.5, -14, '#3fae5a'],
+            [32.36, -14, '#3fae5a'],
+            [38.21, -14, '#3fae5a'],
+            [44.07, -14, '#3fae5a']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -31111,9 +34987,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 478780,
-    n: 6988
+    pk: 'electrical-din-4',
+    o: 38924,
+    n: 23180
   },
   {
     id: 'em-ur-8',
@@ -31126,8 +35002,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-ur-8.kmb',
     bbox: [0, -59.2, -49, 72, 5.5, 45],
-    tris: 440,
-    parts: ['near', 'mid', 'far'],
+    tris: 2108,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 4,
       poles: 2,
@@ -31139,7 +35015,38 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [3, 58, -8, 26, 18]
+      label: [3, 58, -8, 26, 18],
+      print: {
+        z: [-46, 46],
+        f: [3, -8, 26, 18],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [3, -8, 58.02, 26, 18, 58.02, 'f'],
+          [0.5, 23, 44, 71.5, 26, 44, 's'],
+          [0.5, -26, 44, 71.5, -23, 44, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {
+          keys: [
+            [32, -3, 3.4, '#3f9a50'],
+            [32, -13, 3.4, '#3f9a50'],
+            [42, -3, 3.4, '#3f9a50'],
+            [42, -13, 3.4, '#3f9a50'],
+            [52, -3, 3.4, '#3f9a50'],
+            [52, -13, 3.4, '#3f9a50'],
+            [62, -3, 3.4, '#3f9a50'],
+            [62, -13, 3.4, '#3f9a50']
+          ],
+          leds: [
+            [32, 14, '#d8483a'],
+            [62, 14, '#3fae5a']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -31195,9 +35102,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 485768,
-    n: 7908
+    pk: 'electrical-din-4',
+    o: 62104,
+    n: 28024
   },
   {
     id: 'em-ur-zb',
@@ -31210,8 +35117,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-ur-zb.kmb',
     bbox: [0, -63.2, -45, 17.8, 5.5, 41],
-    tris: 336,
-    parts: ['near', 'mid', 'far'],
+    tris: 1422,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 1,
       poles: 2,
@@ -31223,7 +35130,27 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [2, 62, 4, 16, 18]
+      label: [2, 62, 4, 16, 18],
+      print: {
+        z: [-42, 42],
+        f: [2, 4, 16, 18],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [2, 4, 62.02, 16, 18, 62.02, 'f'],
+          [0.5, 23, 44, 17.3, 26, 44, 's'],
+          [0.5, -26, 44, 17.3, -23, 44, 's']
+        ],
+        col: {
+          f: '#3b4048',
+          s: '#f1f1ec'
+        },
+        face: {
+          scr: [[1.2, -21, 16.6, 20, '#3b4048']],
+          keys: [[8.9, -8, 4.4, '#2f8f96']],
+          leds: [[8.9, 1, '#3fae5a']]
+        }
+      }
     },
     ports: [
       {
@@ -31279,9 +35206,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 493676,
-    n: 6372
+    pk: 'electrical-din-4',
+    o: 90128,
+    n: 19184
   },
   {
     id: 'em-uzdp',
@@ -31294,8 +35221,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-uzdp.kmb',
     bbox: [0, -66.5, -45.6, 36, 5.5, 40.5],
-    tris: 456,
-    parts: ['near', 'mid', 'far'],
+    tris: 2124,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 2,
       poles: 2,
@@ -31308,7 +35235,32 @@ export const LIBMODELS = [
         h: 5.5
       },
       label: [1.6, 60.4, 2, 17, 20.5],
-      crossed: 1
+      crossed: 1,
+      print: {
+        z: [-41.5, 41.5],
+        f: [1.6, 2, 17, 20.5],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [1.6, 2, 60.42, 17, 20.5, 60.42, 'f'],
+          [0.5, 23, 44.4, 35.5, 26, 44.4, 's'],
+          [0.5, -26, 44.4, 35.5, -23, 44.4, 's'],
+          [4.15, -6.28, 63.2, 13.85, -4.65, 62.61, 'off'],
+          [4.15, -11.35, 62.61, 13.85, -9.72, 63.2, 'on'],
+          [21.55, -6.28, 63.2, 29.05, -4.65, 62.61, 'off'],
+          [21.55, -11.35, 62.61, 29.05, -9.72, 63.2, 'on']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        lev: [0.6, 29]
+      },
+      lever: {
+        d: 55.9,
+        z: -8,
+        a: 82
+      }
     },
     ports: [
       {
@@ -31364,9 +35316,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din',
-    o: 500048,
-    n: 8044
+    pk: 'electrical-din-4',
+    o: 109312,
+    n: 26780
   },
   {
     id: 'em-uzip-1pn',
@@ -31379,8 +35331,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-uzip-1pn.kmb',
     bbox: [0, -67.6, -49.1, 35.3, 5.5, 40.5],
-    tris: 332,
-    parts: ['near', 'mid', 'far'],
+    tris: 1370,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 2,
       poles: 2,
@@ -31392,7 +35344,22 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [2, 60, 2, 34, 20.5]
+      label: [2, 60, 2, 34, 20.5],
+      print: {
+        z: [-46.1, 41.5],
+        f: [2, 2, 34, 20.5],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [2, 2, 60.02, 34, 20.5, 60.02, 'f'],
+          [0.5, 23, 43.8, 34.8, 26, 43.8, 's'],
+          [0.5, -26, 43.8, 34.8, -23, 43.8, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        }
+      }
     },
     ports: [
       {
@@ -31435,9 +35402,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 508092,
-    n: 5920
+    pk: 'electrical-din-4',
+    o: 136092,
+    n: 17652
   },
   {
     id: 'em-uzip-3pn',
@@ -31450,8 +35417,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-uzip-3pn.kmb',
     bbox: [0, -67.6, -49.5, 90, 5.5, 40.5],
-    tris: 474,
-    parts: ['near', 'mid', 'far'],
+    tris: 2240,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 5,
       poles: 4,
@@ -31463,7 +35430,22 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [2, 60, 2, 34, 20.5]
+      label: [2, 60, 2, 34, 20.5],
+      print: {
+        z: [-46.5, 41.5],
+        f: [2, 2, 34, 20.5],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [2, 2, 60.02, 34, 20.5, 60.02, 'f'],
+          [0.5, 23, 43.8, 89.5, 26, 43.8, 's'],
+          [0.5, -26, 43.8, 89.5, -23, 43.8, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        }
+      }
     },
     ports: [
       {
@@ -31532,9 +35514,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din',
-    o: 514012,
-    n: 7996
+    pk: 'electrical-din-4',
+    o: 153744,
+    n: 27100
   },
   {
     id: 'em-uzo-2p',
@@ -31546,21 +35528,40 @@ export const LIBMODELS = [
     name: 'УЗО 2P',
     def: false,
     file: 'em-uzo-2p.kmb',
-    bbox: [0, -68.1, -45.6, 36, 5.5, 40.5],
-    tris: 326,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -68.1, -45.7, 36, 5.5, 40.5],
+    tris: 1610,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 2,
       poles: 2,
       w: 36,
-      z: [-40.4, 40.5],
+      z: [-41.4, 40.5],
       rail: {
         z: 0,
         y: 0,
         w: 35,
         h: 5.5
       },
-      label: [21.6, 59.8, 1.5, 34.4, 20.5]
+      print: {
+        z: [-42, 40],
+        q: [
+          [5.2, 10.8, 68, 16.7, 19.2, 68],
+          [4.6, 7.7, 64.9, 17.5, 9.8, 64.9],
+          [4.8, -5.6, 62.8, 17.3, -3.4, 61.6, 'off'],
+          [4.8, -13.6, 61.6, 17.3, -11.2, 62.8, 'on'],
+          [20.4, -16.4, 59.8, 35.5, 20.2, 59.8],
+          [2.2, -36.6, 44.6, 16.2, -28.6, 44.6, 'y'],
+          [19.8, -36.6, 44.6, 33.8, -28.6, 44.6, 'y'],
+          [0.5999999999999996, 23.4, 43.7, 3.2, 27.6, 43.7],
+          [18.6, 23.4, 43.7, 21.2, 27.6, 43.7]
+        ],
+        lev: [4.8, 17.2]
+      },
+      lever: {
+        d: 55.6,
+        z: -8.55,
+        a: 83
+      }
     },
     ports: [
       {
@@ -31616,9 +35617,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-2',
-    o: 0,
-    n: 6012
+    pk: 'electrical-din-4',
+    o: 180844,
+    n: 21288
   },
   {
     id: 'em-uzo-4p',
@@ -31630,21 +35631,42 @@ export const LIBMODELS = [
     name: 'УЗО 4P',
     def: false,
     file: 'em-uzo-4p.kmb',
-    bbox: [0, -68.1, -45.6, 72, 5.5, 40.5],
-    tris: 472,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -68.1, -45.7, 72, 5.5, 40.5],
+    tris: 2448,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 4,
       poles: 4,
       w: 72,
-      z: [-40.4, 40.5],
+      z: [-41.4, 40.5],
       rail: {
         z: 0,
         y: 0,
         w: 35,
         h: 5.5
       },
-      label: [21.6, 59.8, 1.5, 34.4, 20.5]
+      print: {
+        z: [-42, 40],
+        q: [
+          [5.2, 10.8, 68, 16.7, 19.2, 68],
+          [4.6, 7.7, 64.9, 17.5, 9.8, 64.9],
+          [4.8, -5.6, 62.8, 17.3, -3.4, 61.6, 'off'],
+          [4.8, -13.6, 61.6, 17.3, -11.2, 62.8, 'on'],
+          [20.4, -16.4, 59.8, 71.5, 20.2, 59.8],
+          [2.2, -36.6, 44.6, 34.2, -28.6, 44.6, 'y'],
+          [37.8, -36.6, 44.6, 69.8, -28.6, 44.6, 'y'],
+          [0.5999999999999996, 23.4, 43.7, 3.2, 27.6, 43.7],
+          [18.6, 23.4, 43.7, 21.2, 27.6, 43.7],
+          [36.6, 23.4, 43.7, 39.2, 27.6, 43.7],
+          [54.6, 23.4, 43.7, 57.2, 27.6, 43.7]
+        ],
+        lev: [4.8, 17.2]
+      },
+      lever: {
+        d: 55.6,
+        z: -8.55,
+        a: 83
+      }
     },
     ports: [
       {
@@ -31752,9 +35774,9 @@ export const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din-2',
-    o: 6012,
-    n: 8576
+    pk: 'electrical-din-4',
+    o: 202132,
+    n: 31572
   },
   {
     id: 'em-va-6',
@@ -31766,9 +35788,9 @@ export const LIBMODELS = [
     name: 'Модуль аналоговых входов',
     def: false,
     file: 'em-va-6.kmb',
-    bbox: [0, -55.05, -48.5, 53, 5.5, 45],
-    tris: 360,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -55.4, -48.5, 53, 5.5, 45],
+    tris: 1370,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 3,
       poles: 2,
@@ -31780,7 +35802,25 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 49, 17]
+      label: [4, 55, -4, 49, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 49, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 49, 17, 55.42, 'f'],
+          [0.5, 23, 46, 52.5, 26, 46, 's'],
+          [0.5, -26, 46, 52.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 50.4, 19]]
+        }
+      }
     },
     ports: [
       {
@@ -31836,9 +35876,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-2',
-    o: 14588,
-    n: 7140
+    pk: 'electrical-din-4',
+    o: 233704,
+    n: 21088
   },
   {
     id: 'em-vd-8',
@@ -31850,9 +35890,9 @@ export const LIBMODELS = [
     name: 'Модуль дискретных входов',
     def: false,
     file: 'em-vd-8.kmb',
-    bbox: [0, -55.15, -48.5, 36, 5.5, 45],
-    tris: 310,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -55.85, -48.5, 36, 5.5, 45],
+    tris: 1364,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 2,
       poles: 2,
@@ -31864,7 +35904,34 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 32, 17]
+      label: [4, 55, -4, 32, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 32, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 32, 17, 55.42, 'f'],
+          [0.5, 23, 46, 35.5, 26, 46, 's'],
+          [0.5, -26, 46, 35.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 33.4, 19]],
+          leds: [
+            [31, 12, '#3fae5a'],
+            [31, 8, '#3fae5a'],
+            [31, 4, '#3fae5a'],
+            [31, 0, '#3fae5a'],
+            [31, -4, '#3fae5a'],
+            [31, -8, '#3fae5a'],
+            [31, -12, '#3fae5a']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -31920,9 +35987,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-2',
-    o: 21728,
-    n: 6552
+    pk: 'electrical-din-4',
+    o: 254792,
+    n: 20448
   },
   {
     id: 'em-vn-1p',
@@ -31935,8 +36002,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-vn-1p.kmb',
     bbox: [0, -70.5, -45.6, 18, 5.5, 40.5],
-    tris: 260,
-    parts: ['near', 'mid', 'far'],
+    tris: 852,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 1,
       poles: 1,
@@ -31948,7 +36015,28 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 60, 2, 16.4, 20.5]
+      label: [1.6, 60, 2, 16.4, 20.5],
+      print: {
+        z: [-41.5, 41.5],
+        f: [1.6, 2, 16.4, 20.5],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [1.6, 2, 60.02, 16.4, 20.5, 60.02, 'f'],
+          [0.5, 23, 43.5, 17.5, 26, 43.5, 's'],
+          [0.5, -26, 43.5, 17.5, -23, 43.5, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        lev: [3, 15]
+      },
+      lever: {
+        d: 55.5,
+        z: -9.6,
+        a: 70
+      }
     },
     ports: [
       {
@@ -31978,9 +36066,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-2',
-    o: 28280,
-    n: 5024
+    pk: 'electrical-din-4',
+    o: 275240,
+    n: 12504
   },
   {
     id: 'em-vn-2p',
@@ -31993,8 +36081,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-vn-2p.kmb',
     bbox: [0, -70.5, -45.6, 36, 5.5, 40.5],
-    tris: 386,
-    parts: ['near', 'mid', 'far'],
+    tris: 1348,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 2,
       poles: 2,
@@ -32006,7 +36094,28 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 60, 2, 16.4, 20.5]
+      label: [1.6, 60, 2, 16.4, 20.5],
+      print: {
+        z: [-41.5, 41.5],
+        f: [1.6, 2, 16.4, 20.5],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [1.6, 2, 60.02, 16.4, 20.5, 60.02, 'f'],
+          [0.5, 23, 43.5, 35.5, 26, 43.5, 's'],
+          [0.5, -26, 43.5, 35.5, -23, 43.5, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        lev: [3, 33]
+      },
+      lever: {
+        d: 55.5,
+        z: -9.6,
+        a: 70
+      }
     },
     ports: [
       {
@@ -32062,9 +36171,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-2',
-    o: 33304,
-    n: 7136
+    pk: 'electrical-din-4',
+    o: 287744,
+    n: 18736
   },
   {
     id: 'em-vn-3p',
@@ -32077,8 +36186,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-vn-3p.kmb',
     bbox: [0, -70.5, -45.6, 54, 5.5, 40.5],
-    tris: 522,
-    parts: ['near', 'mid', 'far'],
+    tris: 1902,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 3,
       poles: 3,
@@ -32090,7 +36199,28 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 60, 2, 16.4, 20.5]
+      label: [1.6, 60, 2, 16.4, 20.5],
+      print: {
+        z: [-41.5, 41.5],
+        f: [1.6, 2, 16.4, 20.5],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [1.6, 2, 60.02, 16.4, 20.5, 60.02, 'f'],
+          [0.5, 23, 43.5, 53.5, 26, 43.5, 's'],
+          [0.5, -26, 43.5, 53.5, -23, 43.5, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        lev: [3, 51]
+      },
+      lever: {
+        d: 55.5,
+        z: -9.6,
+        a: 70
+      }
     },
     ports: [
       {
@@ -32172,9 +36302,9 @@ export const LIBMODELS = [
         pole: 2
       }
     ],
-    pk: 'electrical-din-2',
-    o: 40440,
-    n: 9228
+    pk: 'electrical-din-4',
+    o: 306480,
+    n: 25332
   },
   {
     id: 'em-vn-4p',
@@ -32187,8 +36317,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-vn-4p.kmb',
     bbox: [0, -70.5, -45.6, 72, 5.5, 40.5],
-    tris: 648,
-    parts: ['near', 'mid', 'far'],
+    tris: 2398,
+    parts: ['near', 'lite', 'mid', 'far', 'near-lev', 'lite-lev', 'mid-lev'],
     meta: {
       mod: 4,
       poles: 4,
@@ -32200,7 +36330,28 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [1.6, 60, 2, 16.4, 20.5]
+      label: [1.6, 60, 2, 16.4, 20.5],
+      print: {
+        z: [-41.5, 41.5],
+        f: [1.6, 2, 16.4, 20.5],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [1.6, 2, 60.02, 16.4, 20.5, 60.02, 'f'],
+          [0.5, 23, 43.5, 71.5, 26, 43.5, 's'],
+          [0.5, -26, 43.5, 71.5, -23, 43.5, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        lev: [3, 69]
+      },
+      lever: {
+        d: 55.5,
+        z: -9.6,
+        a: 70
+      }
     },
     ports: [
       {
@@ -32308,9 +36459,9 @@ export const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din-2',
-    o: 49668,
-    n: 11204
+    pk: 'electrical-din-4',
+    o: 331812,
+    n: 31284
   },
   {
     id: 'em-vy-4',
@@ -32322,9 +36473,9 @@ export const LIBMODELS = [
     name: 'Модуль аналоговых выходов',
     def: false,
     file: 'em-vy-4.kmb',
-    bbox: [0, -55.05, -48.5, 36, 5.5, 45],
-    tris: 296,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -55.4, -48.5, 36, 5.5, 45],
+    tris: 1042,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 2,
       poles: 2,
@@ -32336,7 +36487,25 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 32, 17]
+      label: [4, 55, -4, 32, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 32, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 32, 17, 55.42, 'f'],
+          [0.5, 23, 46, 35.5, 26, 46, 's'],
+          [0.5, -26, 46, 35.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 33.4, 19]]
+        }
+      }
     },
     ports: [
       {
@@ -32392,9 +36561,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-2',
-    o: 60872,
-    n: 6188
+    pk: 'electrical-din-4',
+    o: 363096,
+    n: 16600
   },
   {
     id: 'em-zag',
@@ -32407,8 +36576,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-zag.kmb',
     bbox: [0, -60, -22.4, 17.5, -46, 22.4],
-    tris: 38,
-    parts: ['near', 'mid', 'far'],
+    tris: 56,
+    parts: ['near', 'mid', 'far', 'lite'],
     meta: {
       mod: 1,
       poles: 1,
@@ -32422,9 +36591,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-din-2',
-    o: 67060,
-    n: 1064
+    pk: 'electrical-din-4',
+    o: 379696,
+    n: 1404
   },
   {
     id: 'em-zp-2',
@@ -32436,9 +36605,9 @@ export const LIBMODELS = [
     name: 'Защита от протечек',
     def: false,
     file: 'em-zp-2.kmb',
-    bbox: [0, -56.25, -48.5, 53, 5.5, 45],
-    tris: 402,
-    parts: ['near', 'mid', 'far'],
+    bbox: [0, -56.6, -48.5, 53, 5.5, 45],
+    tris: 1876,
+    parts: ['near', 'mid', 'lite', 'far'],
     meta: {
       mod: 3,
       poles: 2,
@@ -32450,7 +36619,39 @@ export const LIBMODELS = [
         w: 35,
         h: 5.5
       },
-      label: [4, 55, -4, 49, 17]
+      label: [4, 55, -4, 49, 17],
+      print: {
+        z: [-46, 46],
+        f: [4, -4, 49, 17],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [4, -4, 55.42, 49, 17, 55.42, 'f'],
+          [0.5, 23, 46, 52.5, 26, 46, 's'],
+          [0.5, -26, 46, 52.5, -23, 46, 's']
+        ],
+        col: {
+          f: '#e9eae6',
+          s: '#f1f1ec'
+        },
+        face: {
+          plate: [[2.6, -19, 50.4, 19]],
+          keys: [
+            [15, -9, 2.6],
+            [38, -9, 2.6]
+          ],
+          leds: [
+            [8.56, 4, '#3fae5a'],
+            [13.69, 4, '#3fae5a'],
+            [18.81, 4, '#3fae5a'],
+            [23.94, 4, '#3fae5a'],
+            [29.06, 4, '#3fae5a'],
+            [34.19, 4, '#3fae5a'],
+            [39.31, 4, '#3fae5a'],
+            [44.44, 4, '#3fae5a']
+          ]
+        }
+      }
     },
     ports: [
       {
@@ -32506,9 +36707,9 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-2',
-    o: 68124,
-    n: 7784
+    pk: 'electrical-din-4',
+    o: 381100,
+    n: 26876
   },
   {
     id: 'em-zv',
@@ -32521,8 +36722,8 @@ export const LIBMODELS = [
     def: false,
     file: 'em-zv.kmb',
     bbox: [0, -66.1, -44.5, 17.8, 5.5, 40.5],
-    tris: 138,
-    parts: ['near', 'mid', 'far'],
+    tris: 420,
+    parts: ['near', 'lite', 'mid', 'far'],
     meta: {
       mod: 1,
       poles: 1,
@@ -32533,6 +36734,20 @@ export const LIBMODELS = [
         y: 0,
         w: 35,
         h: 5.5
+      },
+      print: {
+        z: [-41.5, 41.5],
+        t: [23, 26],
+        b: [-26, -23],
+        q: [
+          [0.5, 23, 44, 17.3, 26, 44, 's'],
+          [0.5, -26, 44, 17.3, -23, 44, 's']
+        ],
+        col: {
+          f: '#f1f1ec',
+          s: '#f1f1ec'
+        },
+        face: {}
       }
     },
     ports: [
@@ -32550,9 +36765,9 @@ export const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-2',
-    o: 75908,
-    n: 2952
+    pk: 'electrical-din-4',
+    o: 407976,
+    n: 6852
   },
   {
     id: 'es-ip65-12',
@@ -32565,8 +36780,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-ip65-12.kmb',
     bbox: [-170, -163.5, -140.05, 170, 0, 140.05],
-    tris: 178,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 168,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'ip65',
       mod: 12,
@@ -32588,9 +36803,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 271716,
-    n: 3904
+    pk: 'electrical-mech-part',
+    o: 58136,
+    n: 3604
   },
   {
     id: 'es-ip65-18',
@@ -32603,8 +36818,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-ip65-18.kmb',
     bbox: [-224, -163.5, -140.05, 224, 0, 140.05],
-    tris: 178,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 168,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'ip65',
       mod: 18,
@@ -32626,9 +36841,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 275620,
-    n: 3904
+    pk: 'electrical-mech-part',
+    o: 61740,
+    n: 3604
   },
   {
     id: 'es-ip65-24',
@@ -32641,8 +36856,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-ip65-24.kmb',
     bbox: [-170, -163.5, -230.05, 170, 0, 230.05],
-    tris: 218,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 198,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'ip65',
       mod: 24,
@@ -32664,9 +36879,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 279524,
-    n: 4388
+    pk: 'electrical-mech-part',
+    o: 65344,
+    n: 3960
   },
   {
     id: 'es-ip65-36',
@@ -32679,8 +36894,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-ip65-36.kmb',
     bbox: [-224, -163.5, -230.05, 224, 0, 230.05],
-    tris: 218,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 198,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'ip65',
       mod: 36,
@@ -32702,9 +36917,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 283912,
-    n: 4388
+    pk: 'electrical-mech-part',
+    o: 69304,
+    n: 3960
   },
   {
     id: 'es-ip65-54',
@@ -32717,8 +36932,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-ip65-54.kmb',
     bbox: [-224, -163.5, -305.05, 224, 0, 305.05],
-    tris: 258,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 228,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'ip65',
       mod: 54,
@@ -32740,9 +36955,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 288300,
-    n: 4872
+    pk: 'electrical-mech-part',
+    o: 73264,
+    n: 4308
   },
   {
     id: 'es-ip65-72',
@@ -32755,8 +36970,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-ip65-72.kmb',
     bbox: [-224, -163.5, -421.05, 224, 0, 421.05],
-    tris: 298,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 258,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'ip65',
       mod: 72,
@@ -32778,9 +36993,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 293172,
-    n: 5352
+    pk: 'electrical-mech-part',
+    o: 77572,
+    n: 4656
   },
   {
     id: 'es-m-2',
@@ -32793,8 +37008,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-m-2.kmb',
     bbox: [-25.5, -60, -65.05, 25.5, 0, 65.05],
-    tris: 108,
-    parts: ['box', 'cover', 'rail'],
+    tris: 98,
+    parts: ['box', 'cover'],
     meta: {
       mount: 'micro',
       mod: 2,
@@ -32810,9 +37025,9 @@ export const LIBMODELS = [
       z: [0]
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 298524,
-    n: 2704
+    pk: 'electrical-mech-part',
+    o: 82228,
+    n: 2408
   },
   {
     id: 'es-m-4',
@@ -32825,8 +37040,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-m-4.kmb',
     bbox: [-44, -60, -65.05, 44, 0, 65.05],
-    tris: 116,
-    parts: ['box', 'cover', 'rail'],
+    tris: 106,
+    parts: ['box', 'cover'],
     meta: {
       mount: 'micro',
       mod: 4,
@@ -32842,9 +37057,9 @@ export const LIBMODELS = [
       z: [0]
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 301228,
-    n: 2812
+    pk: 'electrical-mech-part',
+    o: 84636,
+    n: 2520
   },
   {
     id: 'es-m-6',
@@ -32857,8 +37072,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-m-6.kmb',
     bbox: [-70, -72, -82.55, 70, 0, 82.55],
-    tris: 124,
-    parts: ['box', 'cover', 'rail'],
+    tris: 114,
+    parts: ['box', 'cover'],
     meta: {
       mount: 'micro',
       mod: 6,
@@ -32874,9 +37089,9 @@ export const LIBMODELS = [
       z: [0]
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 304040,
-    n: 2936
+    pk: 'electrical-mech-part',
+    o: 87156,
+    n: 2644
   },
   {
     id: 'es-m-8',
@@ -32889,8 +37104,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-m-8.kmb',
     bbox: [-99, -72, -100.05, 99, 0, 100.05],
-    tris: 132,
-    parts: ['box', 'cover', 'rail'],
+    tris: 122,
+    parts: ['box', 'cover'],
     meta: {
       mount: 'micro',
       mod: 8,
@@ -32906,9 +37121,9 @@ export const LIBMODELS = [
       z: [0]
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 306976,
-    n: 3056
+    pk: 'electrical-mech-part',
+    o: 89800,
+    n: 2764
   },
   {
     id: 'es-n-12',
@@ -32921,8 +37136,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-n-12.kmb',
     bbox: [-134, -101.05, -114.05, 134, 0, 114.05],
-    tris: 168,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 158,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
       mod: 12,
@@ -32944,9 +37159,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 310032,
-    n: 3948
+    pk: 'electrical-mech-part',
+    o: 92564,
+    n: 3656
   },
   {
     id: 'es-n-18',
@@ -32959,8 +37174,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-n-18.kmb',
     bbox: [-188, -101.05, -114.05, 188, 0, 114.05],
-    tris: 176,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 166,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
       mod: 18,
@@ -32982,9 +37197,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 313980,
-    n: 4072
+    pk: 'electrical-mech-part',
+    o: 96220,
+    n: 3780
   },
   {
     id: 'es-n-24',
@@ -32997,8 +37212,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-n-24.kmb',
     bbox: [-134, -101.55, -176.55, 134, 0, 176.55],
-    tris: 208,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 188,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
       mod: 24,
@@ -33020,9 +37235,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 318052,
-    n: 4448
+    pk: 'electrical-mech-part',
+    o: 100000,
+    n: 4016
   },
   {
     id: 'es-n-36',
@@ -33035,8 +37250,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-n-36.kmb',
     bbox: [-133.5, -101.55, -239.05, 133.5, 0, 239.05],
-    tris: 248,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 218,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
       mod: 36,
@@ -33058,9 +37273,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 322500,
-    n: 4936
+    pk: 'electrical-mech-part',
+    o: 104016,
+    n: 4376
   },
   {
     id: 'es-n-4',
@@ -33073,8 +37288,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-n-4.kmb',
     bbox: [-62, -94.55, -99.05, 62, 0, 99.05],
-    tris: 144,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 134,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
       mod: 4,
@@ -33096,9 +37311,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 327436,
-    n: 3564
+    pk: 'electrical-mech-part',
+    o: 108392,
+    n: 3276
   },
   {
     id: 'es-n-48',
@@ -33111,8 +37326,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-n-48.kmb',
     bbox: [-168, -138.55, -375.05, 168, 0, 375.05],
-    tris: 294,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 254,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
       mod: 48,
@@ -33134,9 +37349,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 331000,
-    n: 5348
+    pk: 'electrical-mech-part',
+    o: 111668,
+    n: 4652
   },
   {
     id: 'es-n-54',
@@ -33149,8 +37364,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-n-54.kmb',
     bbox: [-213, -138.55, -300.05, 213, 0, 300.05],
-    tris: 254,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 224,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
       mod: 54,
@@ -33172,9 +37387,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 336348,
-    n: 4868
+    pk: 'electrical-mech-part',
+    o: 116320,
+    n: 4304
   },
   {
     id: 'es-n-6',
@@ -33187,8 +37402,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-n-6.kmb',
     bbox: [-80, -94.55, -99.05, 80, 0, 99.05],
-    tris: 152,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 142,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
       mod: 6,
@@ -33210,9 +37425,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 341216,
-    n: 3688
+    pk: 'electrical-mech-part',
+    o: 120624,
+    n: 3396
   },
   {
     id: 'es-n-72',
@@ -33225,8 +37440,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-n-72.kmb',
     bbox: [-213, -138.55, -375.05, 213, 0, 375.05],
-    tris: 294,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 254,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
       mod: 72,
@@ -33248,9 +37463,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 344904,
-    n: 5348
+    pk: 'electrical-mech-part',
+    o: 124020,
+    n: 4652
   },
   {
     id: 'es-n-8',
@@ -33263,8 +37478,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-n-8.kmb',
     bbox: [-98, -101.05, -114.05, 98, 0, 114.05],
-    tris: 160,
-    parts: ['box', 'cover', 'rail', 'door'],
+    tris: 150,
+    parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
       mod: 8,
@@ -33286,9 +37501,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 350252,
-    n: 3820
+    pk: 'electrical-mech-part',
+    o: 128672,
+    n: 3528
   },
   {
     id: 'es-s-36',
@@ -33301,8 +37516,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-s-36.kmb',
     bbox: [-172, -12.6, -312, 172, 86.8, 312],
-    tris: 256,
-    parts: ['box', 'frame', 'door', 'rail'],
+    tris: 246,
+    parts: ['box', 'frame', 'door'],
     meta: {
       mount: 'media',
       mod: 36,
@@ -33330,9 +37545,9 @@ export const LIBMODELS = [
       plates: 2
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 354072,
-    n: 5384
+    pk: 'electrical-mech-part',
+    o: 132200,
+    n: 5088
   },
   {
     id: 'es-s-48',
@@ -33345,8 +37560,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-s-48.kmb',
     bbox: [-172, -12.6, -374.5, 172, 86.8, 374.5],
-    tris: 268,
-    parts: ['box', 'frame', 'door', 'rail'],
+    tris: 258,
+    parts: ['box', 'frame', 'door'],
     meta: {
       mount: 'media',
       mod: 48,
@@ -33374,9 +37589,9 @@ export const LIBMODELS = [
       plates: 3
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 359456,
-    n: 5604
+    pk: 'electrical-mech-part',
+    o: 137288,
+    n: 5308
   },
   {
     id: 'es-sp-24',
@@ -33419,8 +37634,8 @@ export const LIBMODELS = [
       plates: 1
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 365060,
+    pk: 'electrical-mech-part',
+    o: 142596,
     n: 2528
   },
   {
@@ -33434,8 +37649,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-sp-36.kmb',
     bbox: [-147, -18.05, -251, 147, 80, 251],
-    tris: 130,
-    parts: ['box', 'frame', 'rail', 'door'],
+    tris: 120,
+    parts: ['box', 'frame', 'door'],
     meta: {
       mount: 'mediap',
       mod: 36,
@@ -33464,9 +37679,9 @@ export const LIBMODELS = [
       plates: 1
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 367588,
-    n: 2808
+    pk: 'electrical-mech-part',
+    o: 145124,
+    n: 2516
   },
   {
     id: 'es-v-12',
@@ -33479,8 +37694,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-v-12.kmb',
     bbox: [-172, -12.6, -174.5, 172, 86.8, 174.5],
-    tris: 210,
-    parts: ['box', 'frame', 'door', 'cover', 'rail'],
+    tris: 200,
+    parts: ['box', 'frame', 'door', 'cover'],
     meta: {
       mount: 'flush',
       mod: 12,
@@ -33507,9 +37722,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 370396,
-    n: 4364
+    pk: 'electrical-mech-part',
+    o: 147640,
+    n: 4072
   },
   {
     id: 'es-v-18',
@@ -33522,8 +37737,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-v-18.kmb',
     bbox: [-201, -18.05, -126, 201, 80, 126],
-    tris: 136,
-    parts: ['box', 'frame', 'cover', 'rail', 'door'],
+    tris: 126,
+    parts: ['box', 'frame', 'cover', 'door'],
     meta: {
       mount: 'flush',
       mod: 18,
@@ -33551,9 +37766,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 374760,
-    n: 3276
+    pk: 'electrical-mech-part',
+    o: 151712,
+    n: 2984
   },
   {
     id: 'es-v-24',
@@ -33566,8 +37781,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-v-24.kmb',
     bbox: [-172, -12.6, -237, 172, 86.8, 237],
-    tris: 234,
-    parts: ['box', 'frame', 'door', 'cover', 'rail'],
+    tris: 214,
+    parts: ['box', 'frame', 'door', 'cover'],
     meta: {
       mount: 'flush',
       mod: 24,
@@ -33594,9 +37809,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 378036,
-    n: 4664
+    pk: 'electrical-mech-part',
+    o: 154696,
+    n: 4236
   },
   {
     id: 'es-v-36',
@@ -33609,8 +37824,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-v-36.kmb',
     bbox: [-172, -12.6, -312, 172, 86.8, 312],
-    tris: 258,
-    parts: ['box', 'frame', 'door', 'cover', 'rail'],
+    tris: 228,
+    parts: ['box', 'frame', 'door', 'cover'],
     meta: {
       mount: 'flush',
       mod: 36,
@@ -33637,9 +37852,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 382700,
-    n: 4956
+    pk: 'electrical-mech-part',
+    o: 158932,
+    n: 4392
   },
   {
     id: 'es-v-48',
@@ -33652,8 +37867,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-v-48.kmb',
     bbox: [-172, -12.6, -374.5, 172, 86.8, 374.5],
-    tris: 282,
-    parts: ['box', 'frame', 'door', 'cover', 'rail'],
+    tris: 242,
+    parts: ['box', 'frame', 'door', 'cover'],
     meta: {
       mount: 'flush',
       mod: 48,
@@ -33680,9 +37895,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 387656,
-    n: 5236
+    pk: 'electrical-mech-part',
+    o: 163324,
+    n: 4544
   },
   {
     id: 'es-v-54',
@@ -33695,8 +37910,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-v-54.kmb',
     bbox: [-201, -18.05, -281.75, 201, 86, 281.75],
-    tris: 216,
-    parts: ['box', 'frame', 'cover', 'rail', 'door'],
+    tris: 186,
+    parts: ['box', 'frame', 'cover', 'door'],
     meta: {
       mount: 'flush',
       mod: 54,
@@ -33724,9 +37939,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 392892,
-    n: 4276
+    pk: 'electrical-mech-part',
+    o: 167868,
+    n: 3712
   },
   {
     id: 'es-v-72',
@@ -33739,8 +37954,8 @@ export const LIBMODELS = [
     def: false,
     file: 'es-v-72.kmb',
     bbox: [-243, -49.05, -405, 243, 86.5, 405],
-    tris: 256,
-    parts: ['box', 'frame', 'cover', 'rail', 'door'],
+    tris: 216,
+    parts: ['box', 'frame', 'cover', 'door'],
     meta: {
       mount: 'flush',
       mod: 72,
@@ -33767,9 +37982,9 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 397168,
-    n: 4736
+    pk: 'electrical-mech-part',
+    o: 171580,
+    n: 4044
   },
   {
     id: 'flat-421',
@@ -33849,8 +38064,8 @@ export const LIBMODELS = [
       total: 9.5
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 213580,
+    pk: 'electrical-mech-part',
+    o: 0,
     n: 7708
   },
   {
@@ -33916,8 +38131,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-din-2',
-    o: 496600,
+    pk: 'electrical-lug',
+    o: 67108,
     n: 3520
   },
   {
@@ -33976,8 +38191,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-din-2',
-    o: 500120,
+    pk: 'electrical-lug',
+    o: 70628,
     n: 3080
   },
   {
@@ -34045,8 +38260,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-din-2',
-    o: 503200,
+    pk: 'electrical-lug',
+    o: 73708,
     n: 3320
   },
   {
@@ -34122,8 +38337,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-din-2',
-    o: 506520,
+    pk: 'electrical-lug',
+    o: 77028,
     n: 12148
   },
   {
@@ -34224,8 +38439,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 62084,
+    pk: 'electrical-mech-bt',
+    o: 357300,
     n: 10384
   },
   {
@@ -34292,8 +38507,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 72468,
+    pk: 'electrical-mech-bt',
+    o: 367684,
     n: 16036
   },
   {
@@ -34424,8 +38639,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 88504,
+    pk: 'electrical-mech-bt',
+    o: 383720,
     n: 12808
   },
   {
@@ -34488,8 +38703,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 0,
+    pk: 'electrical-lug',
+    o: 89176,
     n: 7452
   },
   {
@@ -34555,8 +38770,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 7452,
+    pk: 'electrical-lug',
+    o: 96628,
     n: 6192
   },
   {
@@ -34649,8 +38864,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 13644,
+    pk: 'electrical-lug',
+    o: 102820,
     n: 34908
   },
   {
@@ -34736,8 +38951,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 48552,
+    pk: 'electrical-lug',
+    o: 137728,
     n: 3572
   },
   {
@@ -34823,8 +39038,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 52124,
+    pk: 'electrical-lug',
+    o: 141300,
     n: 3884
   },
   {
@@ -34923,8 +39138,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 56008,
+    pk: 'electrical-lug',
+    o: 145184,
     n: 5124
   },
   {
@@ -35017,8 +39232,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 61132,
+    pk: 'electrical-lug',
+    o: 150308,
     n: 5460
   },
   {
@@ -35149,8 +39364,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 66592,
+    pk: 'electrical-lug',
+    o: 155768,
     n: 5036
   },
   {
@@ -35288,8 +39503,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 71628,
+    pk: 'electrical-lug',
+    o: 160804,
     n: 7996
   },
   {
@@ -35380,8 +39595,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 79624,
+    pk: 'electrical-lug',
+    o: 168800,
     n: 39840
   },
   {
@@ -35460,8 +39675,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 119464,
+    pk: 'electrical-lug',
+    o: 208640,
     n: 3968
   },
   {
@@ -35531,8 +39746,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 123432,
+    pk: 'electrical-lug',
+    o: 212608,
     n: 4136
   },
   {
@@ -35624,8 +39839,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 127568,
+    pk: 'electrical-lug',
+    o: 216744,
     n: 4856
   },
   {
@@ -35654,8 +39869,8 @@ export const LIBMODELS = [
       lock: 2.4
     },
     ports: [],
-    pk: 'electrical-din-2',
-    o: 108252,
+    pk: 'electrical-din-4',
+    o: 429172,
     n: 14040
   },
   {
@@ -35684,8 +39899,8 @@ export const LIBMODELS = [
       lock: 2.4
     },
     ports: [],
-    pk: 'electrical-din-2',
-    o: 122292,
+    pk: 'electrical-din-4',
+    o: 443212,
     n: 13952
   },
   {
@@ -35714,8 +39929,8 @@ export const LIBMODELS = [
       lock: 2.4
     },
     ports: [],
-    pk: 'electrical-din-2',
-    o: 136244,
+    pk: 'electrical-din-4',
+    o: 457164,
     n: 13580
   },
   {
@@ -35744,8 +39959,8 @@ export const LIBMODELS = [
       lock: 2.4
     },
     ports: [],
-    pk: 'electrical-din-2',
-    o: 149824,
+    pk: 'electrical-din-4',
+    o: 470744,
     n: 14100
   },
   {
@@ -37943,7 +42158,7 @@ export const LIBMODELS = [
     def: false,
     file: 'kyk-fork.kmb',
     bbox: [-2.9, -6.9, -3.6, 486.95, 6.9, 35.8],
-    tris: 11506,
+    tris: 1483,
     parts: [
       'fnvi-1_5-3p',
       'fnvi-1_5-3c',
@@ -38227,9 +42442,9 @@ export const LIBMODELS = [
       note: 'Все типоразмеры в одном файле, смещение — meta.items[ключ].o (шаг 40 мм по X); начало — центр прорези (винт), хвост и провод вдоль +Z, ширина по X, лист по Y симметрично; meta.items[ключ].reach = L − T — от винта до входа провода (T — концы рогов от центра прорези). Размеры D, B, L, P, d1, S — таблица КВТ (НВИ, НВИ(н), ТУ 3424-001-59861269-2004). Промер чертежа КВТ: наружный контур листа — окружность Ø B вокруг центра прорези, концы рогов по ней со скруглением min(S, 0,4 (B − D)/2), дно прорези — полуокружность D/2, шейка — прямые кромки от барабана (d1 + 2 S) касательно к окружности, барабан (стенка S) 0,465 P, манжета НВИ — раструб с талией, НВИ(н) — ступенчатая нейлоновая.'
     },
     ports: [],
-    pk: 'electrical-din-2',
-    o: 380456,
-    n: 116144
+    pk: 'electrical-lug',
+    o: 43904,
+    n: 23204
   },
   {
     id: 'kyk-ring',
@@ -38242,7 +42457,7 @@ export const LIBMODELS = [
     def: false,
     file: 'kyk-ring.kmb',
     bbox: [-2.75, -3.3, -9.5, 519.5, 3.3, 28.6],
-    tris: 17880,
+    tris: 2106,
     parts: [
       'r590010p',
       'r590010c',
@@ -38506,9 +42721,9 @@ export const LIBMODELS = [
       note: 'Все коды таблицы в одном файле, смещение кода — meta.items[код].o (шаг 30 мм по X); начало кода — центр кольца (винт), хвост и провод вдоль +Z, ширина по X, лист по Y симметрично. Промер чертежа KYK: манжета — широкая часть 0,40 l, конусный уступ 0,11 l, узкая 0,49 l (Ø 0,81 D), стенка 0,06 D; шейка у торца манжеты 0,40 D, две вогнутые дуги, касательные к кольцу B; фото, оценка: срез рта 7°. Допущения (в таблице нет): толщина листа 0,8 мм, стенка барабана 0,3 мм.'
     },
     ports: [],
-    pk: 'electrical-din-2',
-    o: 203072,
-    n: 177384
+    pk: 'electrical-lug',
+    o: 11740,
+    n: 32164
   },
   {
     id: 'lg-1way-1100',
@@ -73487,8 +77702,8 @@ export const LIBMODELS = [
       note: "Brand and article are not in the file name (GS-inMAG-25 Ver 2). Section: body 26.3 wide, 46.9 high, open side down (Y=0), thin flanges 36 mm each side at 12.5 mm from the open side (72.3 mm in all). Voltage is not in the file: by the owner's decision (2026-12-06) the model is the same for the magnetic 12, 24 and 48 V; in the program it is bound to the system mag48. meta.dim (mm): w, h — body, fl — width with the flanges, flOff — flange height above the open side; the program takes the niche size from it."
     },
     ports: [],
-    pk: 'electrical-mech-bt-sup',
-    o: 401904,
+    pk: 'electrical-mech-part',
+    o: 175624,
     n: 2024
   },
   {
@@ -73652,24 +77867,36 @@ export const LIBPACKS = {
     h: '861a112c1b79d619'
   },
   'electrical-din': {
-    n: 522008,
-    h: '657c0a7e3573cbf0'
+    n: 514376,
+    h: 'c98701ea6b003231'
   },
   'electrical-din-2': {
-    n: 518668,
-    h: '0d74502c3226e125'
+    n: 523404,
+    h: 'dadffec9d06c3125'
+  },
+  'electrical-din-3': {
+    n: 522368,
+    h: '0c3b9dcfb21ec9b9'
+  },
+  'electrical-din-4': {
+    n: 484844,
+    h: 'f209634f3c4c0482'
+  },
+  'electrical-lug': {
+    n: 499576,
+    h: 'b02345d953019601'
   },
   'electrical-mech': {
-    n: 524080,
-    h: '1af0445f5552f8ec'
+    n: 306856,
+    h: '746a076d35c9ac95'
   },
-  'electrical-mech-2': {
-    n: 488392,
-    h: '52874726856f88c9'
+  'electrical-mech-bt': {
+    n: 508796,
+    h: '19929e02ce4e8989'
   },
-  'electrical-mech-bt-sup': {
-    n: 403928,
-    h: '32ea1253c787ec80'
+  'electrical-mech-part': {
+    n: 177648,
+    h: 'a0475c1c2b89b761'
   },
   'furniture-cap': {
     n: 134420,

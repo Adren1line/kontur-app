@@ -13,3 +13,12 @@ d 1
 newmtl far_8f979e
 Kd 0.5608 0.5922 0.6196
 d 1
+newmtl lite_8f979e
+Kd 0.5608 0.5922 0.6196
+d 1
+newmtl lite_5d6166
+Kd 0.3647 0.3804 0.4000
+d 1
+newmtl lite_8f959b
+Kd 0.5608 0.5843 0.6078
+d 1

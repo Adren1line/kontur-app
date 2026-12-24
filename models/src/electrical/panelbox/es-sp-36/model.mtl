@@ -4,9 +4,6 @@ d 1
 newmtl frame_f3f3ef
 Kd 0.9529 0.9529 0.9373
 d 1
-newmtl rail_aab0b6
-Kd 0.6667 0.6902 0.7137
-d 1
 newmtl door_f3f3ef
 Kd 0.9529 0.9529 0.9373
 d 1

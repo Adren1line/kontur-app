@@ -46,12 +46,7 @@ setTimeout(() => {
         art('rcbo', 'C16 / 30 мА', 1) === 'ЭМ-АВДТ-1P+N-C16/30-1М',
       'RCBO'
     );
-    ok(
-      dinArt({ k: 'nbus' }, 12) === 'ЭМ-ШН-12' &&
-        dinArt({ k: 'pebus' }, 24) === 'ЭМ-ШЗ-24' &&
-        dinArt({ k: 'nbus' }) === 'ЭМ-ШН',
-      'the bars'
-    );
+    ok(dinArt({ k: 'nbus' }) === 'ЭМ-КЛ-N' && dinArt({ k: 'pebus' }) === 'ЭМ-КЛ-PE', 'the terminals: ' + dinArt({ k: 'nbus' }) + ' ' + dinArt({ k: 'pebus' }));
     ok(
       dinKind('wifi').hid &&
         dinKind('wifi').m === 'em-kn-6' &&
@@ -101,7 +96,7 @@ setTimeout(() => {
         ok(
           fs
             .readFileSync(path.join(ROOT, 'models/src/electrical/din', id, 'model.mtl'), 'utf8')
-            .includes('newmtl ' + st + '_' + c),
+            .includes('newmtl ' + st + '-lev_' + c),
           id + ' ' + st + ': the colour of the lever'
         );
     ok(
@@ -112,15 +107,15 @@ setTimeout(() => {
     );
     for (const r of libModelsOf('electrical', 'din').filter(q => /^em-/.test(q.id))) {
       const n = tri('din/' + r.id);
-      if (r.meta.bus) {
-        // em3: the bars N / PE — the brass, the screws and the holes of the wires, the insulator
-        const c = n.near + (n.ins || 0) + (n.pit || 0);
-        ok(c <= 25 * r.meta.bus.n + 220 && c <= 700, r.id + ': ' + c + ' triangles');
-        ok(r.ports.length === r.meta.bus.n && r.ports.every(q => q.s === 'screw'), r.id + ': a clamp per screw');
+      if (r.meta.comb) {
+        ok(n.bar + n.pin + n.cap <= 60, r.id + ': a piece of the comb ' + JSON.stringify(n));
         continue;
       }
       ok(
-        n.near <= 350 * Math.max(1, r.meta.mod) && n.mid <= 40 && n.far <= 12,
+        // em4: the detailed form (the owner: up to 1 500 a small module), the light one in its place farther
+        n.lite
+          ? n.near <= Math.min(6000, 1500 * Math.max(1, r.meta.mod)) && n.lite <= 350 * r.meta.mod && n.mid <= 40
+          : n.near <= 350 * Math.max(1, r.meta.mod) && n.mid <= 40 && n.far <= 12,
         `${r.id}: ${JSON.stringify(n)} on ${r.meta.mod} modules`
       );
     }

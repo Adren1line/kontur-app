@@ -16,7 +16,7 @@
  */
 import { safeCol } from '../../core/doc-sanitize.js';
 import { esc } from '../uikit/index.js';
-import { dinTerminals } from './din-modules.js';
+import { COMB1, combBar, dinTerminals } from './din-modules.js';
 
 /**
  * The sizes of the comb N and of the feed-in terminals, mm. ПРОМЕР по use-3pn.jpg (a picture: ±30 %), the pitch — BS9 1/12 NA.
@@ -30,14 +30,8 @@ const COMBN = {
   pitch: 17.5,
   poles: 12,
   mm2: 10,
-  barY: 7,
-  barZ: 5.7,
-  pinY: 3.2,
-  pinW: 4,
-  pinT: 2,
-  pinDown: 9,
   bot3: 8.2,
-  bot1: 6.7,
+  bot1: 4.7,
   fiX: 12,
   fiY: 14,
   fiZ: 12,
@@ -46,7 +40,7 @@ const COMBN = {
 /** Colours: the bar N (blue, like the sample), the copper of the pins, the body and the screw of a feed-in terminal. */
 const CN_COL = { bar: '#1f7fd6', pin: '#c98a4a', fi: '#ecebe6', screw: '#9aa1a9' };
 /** Top of the housing of the phase comb above the face of the windows: 3P (EKF PIN, 13.5 + 0.4) / 1P (the model, 4.3). */
-const combTop = ph => (ph === 3 ? 13.9 : 4.3);
+const combTop = ph => (ph === 3 ? 13.9 : COMB1.z + COMB1.h);
 /** Bottom of the bar N above the face of the windows. */
 const barBot = ph => (ph === 3 ? COMBN.bot3 : COMBN.bot1);
 /**
@@ -77,32 +71,27 @@ export function combWin(kinds, xa, zr, yM, ph = 1, ws = []) {
  * @returns {{lo: number[], hi: number[]}}
  */
 export function combNBox(a, b, wy, wz, ph) {
-  const z = wz + barBot(ph);
-  return {
-    lo: [a + 1, wy + COMBN.pinY - COMBN.pinT, z],
-    hi: [b - 1, wy + COMBN.pinY - COMBN.pinT + COMBN.barY, z + COMBN.barZ]
-  };
+  const z = wz + barBot(ph),
+    y = wy + COMB1.pin + nShift(ph);
+  return { lo: [a + 1, y - COMB1.front, z], hi: [b - 1, y + COMB1.back, z + COMB1.h] };
 }
+/** The housing of the comb N over a 3P comb stands behind its housing (15.5 mm wide, 2 mm behind the axis of the windows). */
+const nShift = ph => (ph === 3 ? 1.1 : 0);
+/** The top of the combs of a run above the face of the windows (the ducts between the rows stand clear of it). */
+export const combsTop = (ph, n) => Math.max(ph === 3 ? combTop(3) : COMB1.z + COMB1.h, n ? barBot(ph) + COMB1.h : 0);
 /**
  * The blue comb N over a run a…b: the bar above the phase comb and a pin down into every pole N (xs — the x of the poles, 3D).
  * @param {object} mb mesh builder
  * @returns {number} the number of the pins
  */
 export function combN3D(mb, a, b, xs, wy, wz, ph) {
-  const B = combNBox(a, b, wy, wz, ph);
-  mb.tag('Шина-гребёнка N (синяя)');
-  mb.box(B.lo[0], B.lo[1], B.lo[2], B.hi[0], B.hi[1], B.hi[2], CN_COL.bar);
-  const y0 = wy + COMBN.pinY - COMBN.pinT / 2;
-  for (const x of xs)
-    mb.box(
-      x - COMBN.pinW / 2,
-      y0 - COMBN.pinT / 2,
-      wz - COMBN.pinDown,
-      x + COMBN.pinW / 2,
-      y0 + COMBN.pinT / 2,
-      B.lo[2],
-      CN_COL.pin
-    );
+  const z = wz + barBot(ph);
+  combBar(mb, a, b, xs, wy + COMB1.pin, z, {
+    tag: 'Шина-гребёнка N (синяя)',
+    col: CN_COL.bar,
+    down: barBot(ph) - COMB1.z,
+    shift: nShift(ph)
+  });
   return xs.length;
 }
 /**
@@ -131,7 +120,7 @@ export function feedIn3D(mb, x, wy, wz, ph, onN) {
   mb.tag(onN ? 'Клемма вводная Feed-in 1P (N)' : 'Клемма вводная Feed-in');
   mb.box(x - C.fiX / 2, y0, zb, x + C.fiX / 2, y0 + C.fiY, zb + C.fiZ, CN_COL.fi);
   mb.cyl(x, y0 + 3.5, zb + C.fiZ, zb + C.fiZ + 1, 2.6, CN_COL.screw, 12);
-  const yp = onN ? wy + C.pinY - C.pinT / 2 : y0 + C.fiY / 2;
+  const yp = onN ? wy + COMB1.pin : y0 + C.fiY / 2;
   if (onN) mb.box(x - 1.5, y0 + C.fiY - 3, zb - 1.5, x + 1.5, yp + 1.5, zb, CN_COL.pin);
   mb.box(x - 1.5, yp - 1.5, zb - C.fiPin, x + 1.5, yp + 1.5, zb, CN_COL.pin);
 }
@@ -178,7 +167,7 @@ export function combNSpec(polesN, fi) {
   if (n)
     out.push({
       key: 'combN',
-      name: `Шина-гребёнка N (синяя) 1P, ${COMBN.poles} полюсов, шаг 17,5 мм, ${COMBN.mm2} мм², отрезки ${polesN.join(' + ')} полюс.`,
+      name: `Шина-гребёнка N (синяя) 1P, ${COMBN.poles} полюсов, шаг 17,5 мм, ${COMBN.mm2} мм², ЭМ-ГР-N, отрезки ${polesN.join(' + ')} полюс.`,
       q: n
     });
   if (fi.p3)

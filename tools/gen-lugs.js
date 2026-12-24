@@ -20,7 +20,7 @@ const { convert } = require('./sc-obj.js');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'models', 'src', 'electrical', 'lug');
 const KB = path.join(ROOT, 'База знаний Контур', '10 Производители', 'Наконечники — KYK и втулочные.md');
-const SC_DIR = '/home/claude/sc/lg2';
+const SC_DIR = process.env.LUG_OBJ || '/home/claude/sc/lg2';
 
 /** Ring lugs KYK, table of the owner (2026-12-06): code, type, section range mm², A (hole), B (ring), D (collar), L (length), l (collar length), colour. */
 const RINGS = [
@@ -361,7 +361,7 @@ function main() {
       const colors = {};
       for (const [m, v] of Object.entries(J.materials)) colors[m] = v.col;
       const r = convert(fs.readFileSync(path.join(SC_DIR, id + '.obj'), 'utf8'), colors);
-      // the meshes are made by build_lugs.py with a fixed number of segments (no decimation: a plate is a contour with the arcs ≥ 48 / 32 segments)
+      // the light meshes of build_lugs.py (em4: a ferrule ≤ 60 triangles, a screw lug ≤ 120)
       fs.writeFileSync(path.join(dir, 'model.obj.gz'), zlib.gzipSync('mtllib model.mtl\n' + r.obj, { level: 9, mtime: 0 }));
     }
     const gz = path.join(dir, 'model.obj.gz');

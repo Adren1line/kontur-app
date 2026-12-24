@@ -18,8 +18,10 @@
     const PRE = 'ph1-';
     fs.mkdirSync(OUT, { recursive: true });
     const THREE_DIR = process.env.THREE_DIR || '/tmp/three';
-    const IDS = ['comb-3p-bus', 'comb-1p-bus'];
-    if (!BEFORE) for (const id of IDS) ok(fs.existsSync(path.join(DIST, 'models', id + '.kmb')), id + ' is not built (npm run build)');
+    const IDS = ['comb-3p-bus', 'em-gr-1p'];
+    if (!BEFORE)
+      for (const id of IDS)
+        ok(fs.existsSync(path.join(DIST, 'models', id + '.kmb')), id + ' is not built (npm run build)');
     const hits = [];
     const srv = http.createServer((q, r) => {
       const f = path.join(DIST, decodeURIComponent(q.url.split('?')[0]));
@@ -44,7 +46,10 @@
           .url()
           .match(/three@0\.128\.0\/(.*)$/);
         if (m && fs.existsSync(path.join(THREE_DIR, m[1])))
-          return r.fulfill({ body: fs.readFileSync(path.join(THREE_DIR, m[1])), contentType: 'application/javascript' });
+          return r.fulfill({
+            body: fs.readFileSync(path.join(THREE_DIR, m[1])),
+            contentType: 'application/javascript'
+          });
         return r.abort();
       });
       await pg.goto(`http://127.0.0.1:${port}/kontur.html`);
@@ -85,7 +90,9 @@
           bt.hidden = false;
           bt.click();
           await new Promise(r => setTimeout(r, 300));
-          const it = [...document.querySelectorAll('#mbmenu *')].find(e => e.children.length < 3 && /^Щит…/.test(e.textContent.trim()));
+          const it = [...document.querySelectorAll('#mbmenu *')].find(
+            e => e.children.length < 3 && /^Щит…/.test(e.textContent.trim())
+          );
           it.click();
           await new Promise(r => setTimeout(r, 800));
           return !!document.querySelector('#pnSvg');
@@ -95,15 +102,24 @@
         const svg = await pg.evaluate(() => document.querySelector('#pnSvg').outerHTML);
         const p2 = await pg.context().newPage();
         await p2.setViewportSize({ width: 1400, height: 1000 });
-        await p2.setContent(`<html><body style="margin:0;background:#fff">${svg.replace('<svg ', '<svg style="width:1400px;height:auto;display:block" ')}</body></html>`);
+        await p2.setContent(
+          `<html><body style="margin:0;background:#fff">${svg.replace('<svg ', '<svg style="width:1400px;height:auto;display:block" ')}</body></html>`
+        );
         await p2.waitForTimeout(300);
-        await p2.locator('svg').first().screenshot({ path: path.join(OUT, PRE + name + '.png') });
+        await p2
+          .locator('svg')
+          .first()
+          .screenshot({ path: path.join(OUT, PRE + name + '.png') });
         await p2.close();
       };
       const closeWin = () =>
         pg.evaluate(() => {
           const d = document.querySelector('#mepdlg');
-          const x = d && [...d.querySelectorAll('button')].find(b => /×|Закрыть/.test(b.textContent) || b.getAttribute('aria-label') === 'Закрыть');
+          const x =
+            d &&
+            [...d.querySelectorAll('button')].find(
+              b => /×|Закрыть/.test(b.textContent) || b.getAttribute('aria-label') === 'Закрыть'
+            );
           if (x) x.click();
           else if (d) d.remove();
         });
@@ -112,7 +128,9 @@
       await pg.waitForTimeout(1500);
       ok(await openPanel(), 'modern: the assembly drawing is open');
       await svgShot('asm-modern');
-      const stM = await pg.evaluate(() => [...document.querySelectorAll('#pnSvg .pfwire')].map(g => g.getAttribute('data-ph')));
+      const stM = await pg.evaluate(() =>
+        [...document.querySelectorAll('#pnSvg .pfwire')].map(g => g.getAttribute('data-ph'))
+      );
       ok(stM.length > 5, 'modern: wires on the drawing');
       await closeWin();
       // ---- the test panel 3P+N
@@ -125,8 +143,22 @@
       await pg.evaluate(() => {
         const K = window.__kontur;
         K.S.ents.length = 0;
-        K.addEnt({ type: 'wall', a: K.P(-500, 100), b: K.P(6500, 100), th: 200, h: 2700, z: 0, wt: K.S.curWt, layer: 'Стены' });
-        K.S.elec.groups = Array.from({ length: 12 }, (_, i) => ({ n: i + 1, name: 'Группа ' + (i + 1), brk: i < 6 ? 'Дифавтомат C16 30 мА' : 'C16', cable: 'ВВГнг(А)-LS 3×2,5' }));
+        K.addEnt({
+          type: 'wall',
+          a: K.P(-500, 100),
+          b: K.P(6500, 100),
+          th: 200,
+          h: 2700,
+          z: 0,
+          wt: K.S.curWt,
+          layer: 'Стены'
+        });
+        K.S.elec.groups = Array.from({ length: 12 }, (_, i) => ({
+          n: i + 1,
+          name: 'Группа ' + (i + 1),
+          brk: i < 6 ? 'Дифавтомат C16 30 мА' : 'C16',
+          cable: 'ВВГнг(А)-LS 3×2,5'
+        }));
         // the phases of the breakers of row 3 by hand: 7 8 on L1, 9 10 on L2, 11 12 on L3
         K.S.elec.groups.slice(6).forEach((g, i) => (g.ph = Math.floor(i / 2) + 1));
         const P_ = K.S.x.panel;
@@ -140,7 +172,11 @@
         P_.wires = [];
         let n = 1;
         const m = (k, g, row, extra) => Object.assign({ id: 'm' + n++, k, r: '', g, label: '', row }, extra || {});
-        P_.mods = [m('mcb4', [], 0, { r: 'C40' }), m('surge4', [], 0), m('uzo4', [], 0, { head: true, r: '63 А / 100 мА' })];
+        P_.mods = [
+          m('mcb4', [], 0, { r: 'C40' }),
+          m('surge4', [], 0),
+          m('uzo4', [], 0, { head: true, r: '63 А / 100 мА' })
+        ];
         for (let g = 1; g <= 6; g++) P_.mods.push(m('rcbo', [g], 1, { r: 'C16 / 30 мА' }));
         for (let g = 7; g <= 12; g++) P_.mods.push(m('mcb1', [g], 2, { r: 'C16' }));
         P_.mods.push(m('nbus', [], 3), m('pebus', [], 3));
@@ -184,7 +220,10 @@
           phases: (document.querySelector('#pnPhases') || {}).textContent || ''
         };
       });
-      ok(['1', '2', '3'].every(p => st.ph.includes(p)), 'the drawing has L1 L2 L3: ' + JSON.stringify(st));
+      ok(
+        ['1', '2', '3'].every(p => st.ph.includes(p)),
+        'the drawing has L1 L2 L3: ' + JSON.stringify(st)
+      );
       ok(st.combN === 1 && st.feed >= 4, 'the comb N and the feed-in terminals on the drawing: ' + JSON.stringify(st));
       ok(/L1 .* L2 .* L3 .* перекос \d+ %/.test(st.phases), 'the loads of the phases in the assembly: ' + st.phases);
       await svgShot('asm-3pn');

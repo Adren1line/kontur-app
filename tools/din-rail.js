@@ -152,26 +152,7 @@ function seatMesh(M) {
     return { axis: 'z', x: r2(gx.c), y: r2(gx.y), w: r2(gx.w), h: r2(gx.h), plane: r2(gx.ys), n: gx.n };
   return null;
 }
-/**
- * A light bar model (tools/sc-din.py, em-shn-*): the hooks of its insulator hold the rail of `R` = meta.rail — just inside the groove (R.x ± w / 2) the rear is deeper than 2 mm (as `groove`
- * takes it), just outside a hook stands. Returns the list of the edges that fail ([] — the seat is right).
- * @param {{V: number[][], T: number[][]}} M mesh in the item frame
- * @param {{x: number, y: number, w: number}} R
- * @returns {string[]}
- */
-function barSeat(M, R) {
-  const B = index(M, 0),
-    f = x => rearY(M, B, 0, 2, x, 0.3),
-    bad = [];
-  for (const s of [-1, 1]) {
-    const a = f(R.x + s * (R.w / 2 - 0.6)),
-      b = f(R.x + s * (R.w / 2 + 0.7));
-    if (a > -1.95) bad.push('inside ' + s + ': ' + a);
-    if (b <= -1.95) bad.push('no hook ' + s + ': ' + b);
-  }
-  return bad;
-}
-module.exports = { seat, seatMesh, itemMesh, barSeat };
+module.exports = { seat, seatMesh, itemMesh };
 if (require.main === module) {
   const args = process.argv.slice(2);
   const write = args.includes('--write');

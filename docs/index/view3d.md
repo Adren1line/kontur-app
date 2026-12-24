@@ -287,7 +287,7 @@ three.js scene, materials, mesh groups, 3D view state
 | `req3` | 1099 | э | (mep 5, shell 3, views 3, commands 1) |
 | `cats3` | 1114 | в |  |
 
-### src/blocks/view3d/surface.js (308 строк)
+### src/blocks/view3d/surface.js (347 строк)
 
 Materials of the surfaces with a texture: procedural pictures drawn on a canvas (no files, cached by key, light), the finish (matt / semi-matt / gloss — roughn…
 
@@ -298,10 +298,10 @@ Materials of the surfaces with a texture: procedural pictures drawn on a canvas 
 | `g8` | 27 | — | Grey `rgb(v,v,v)` of a level 0…255 |
 | `grain` | 32 | — | Grain: n random dots of grey around `base` on the canvas (wrapping at the edges: the picture tiles without a seam) |
 | `drawSurf` | 50 | — | Draws the picture of a kind (a neutral light picture: it is multiplied by the colour of the material) |
-| `envMap` | 191 | — | The environment of the reflections: a light room (a bright «window» band, a dark floor), drawn once |
-| `texSetup` | 217 | — | Sets a texture to repeat, filtered and decoded as sRGB |
-| `surfTexture` | 228 | — | The texture of a spec: procedural (cached by `spec.tex`); an own picture of the project is read through `uiHooks.picGet` (the store of the… |
-| `surfMat` | 267 | в | The material of a mesh with a surface: colour × texture, roughness and reflection by the finish (cached) |
+| `envMap` | 230 | — | The environment of the reflections: a light room (a bright «window» band, a dark floor), drawn once |
+| `texSetup` | 256 | — | Sets a texture to repeat, filtered and decoded as sRGB |
+| `surfTexture` | 267 | — | The texture of a spec: procedural (cached by `spec.tex`); an own picture of the project is read through `uiHooks.picGet` (the store of the… |
+| `surfMat` | 306 | в | The material of a mesh with a surface: colour × texture, roughness and reflection by the finish (cached) |
 
 ### src/blocks/view3d/gl-pool.js (195 строк)
 

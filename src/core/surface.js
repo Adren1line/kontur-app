@@ -35,10 +35,17 @@ const SURF_KINDS = {
   screws: { fin: 'semi', per: [10, 60], alpha: true },
   // a text printed on a face (a device of the panel): `lab` — lines through «|», the period is the size of the print
   label: { fin: 'mat', per: [14, 18] },
+  // the print on the face of a device (pad printing): `lab` — the list of its marks in mm as JSON (din-print.js), one picture for the whole face
+  print: { fin: 'mat', per: [18, 80], fine: true },
   // the glass face of a device: no texture, a reflection of the surroundings; a sign of its screen: it shines in its own colour
   glass: { fin: 'gloss', per: [600, 600], flat: true, env: 3 },
-  lit: { fin: 'mat', per: [600, 600], flat: true, lit: true }
+  lit: { fin: 'mat', per: [600, 600], flat: true, lit: true },
+  // a small metal part (the DIN rail, the screws and the brass of the terminals): an even sheen, no texture
+  metal: { fin: 'semi', per: [600, 600], flat: true, env: 0.2 }
 };
+/** The ink of the pad printing (dark grey, not black) and how narrow its technical type is. */
+export const PRINT_INK = '#4a4f55',
+  PRINT_NARROW = 0.8;
 /** Quarter-turn-free normalisation of a turn: degrees in 0…359 (an integer, so that planks of one direction share a group). */
 const rotN = r => (((Math.round(+r || 0) % 360) + 360) % 360) | 0;
 /** True for a plain finish name. */
@@ -61,7 +68,7 @@ export function surfDesc(k, o = {}) {
     rot: rotN(o.rot) + (o.dir === 'h' && K === 'veneer' ? 90 : 0),
     sz,
     pic: typeof o.pic === 'string' ? o.pic : '',
-    lab: o.lab ? String(o.lab).slice(0, 40) : '',
+    lab: o.lab ? String(o.lab).slice(0, K === 'print' ? 6000 : 40) : '',
     dir: o.dir === 'h' ? 'h' : 'v',
     fl: o.flip ? 1 : 0
   };
@@ -81,8 +88,12 @@ export function surfSpec(d, lite = false) {
   const F = FIN_MODES[d.fin] || FIN_MODES.mat,
     per = surfPer(d);
   const relief = { plaster: 1.2, concrete: 1.6, brick: 1.8, block: 1.4, gkl: 0, tape: 0.5 }[d.k] || 0;
-  const bigPx = d.k === 'brick' || d.k === 'wood' || d.k === 'tile' || d.k === 'gkl' ? 256 : 256;
-  const px = lite ? 64 : bigPx;
+  // a print is read from close up: 13 px per mm (a phone — half of it)
+  const px = (SURF_KINDS[d.k] || {}).fine
+    ? Math.min(2048, Math.round(Math.max(...per) * 13)) >> (lite ? 1 : 0)
+    : lite
+      ? 64
+      : 256;
   return {
     key: surfKey(d) + (lite ? '|L' : ''),
     tex: [d.k, per.join('x'), d.pic, d.lab, d.k === 'veneer' ? d.dir : '', px].join('|'),

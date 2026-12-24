@@ -1,4 +1,4 @@
-// ew1 in a real browser (playwright): the wires of the panel in the wire windows of the models, ferrules on the clamps, ring lugs on the N / PE bus bars; pictures tests/out/ew1-*.png (KONTUR_BEFORE=1 + KONTUR_DIST=<old dist>: tests/out/ew1-before-*.png); no page errors.
+// ew1 in a real browser (playwright): the wires of the panel in the wire windows of the models, ferrules on the clamps, ferrules in the terminals N / PE; pictures tests/out/ew1-*.png (KONTUR_BEFORE=1 + KONTUR_DIST=<old dist>: tests/out/ew1-before-*.png); no page errors.
 // @timeout 600
 (async () => {
   try {
@@ -83,12 +83,11 @@
         await pg.locator('[data-visual3d]').screenshot({ path: path.join(OUT, PRE + name + '.png'), timeout: 180000 });
       };
       await pg.evaluate(() => {
-        window.__kontur.sample('flat');
         window.__kontur.setView('3d');
       });
       await idle();
       await pg.waitForTimeout(3000);
-      // a panel on a wall: row 1 — the input, RCD, breakers with groups, the N and PE buses; row 2 — the relays, the indicator, a 4-pole breaker
+      // a panel on a wall: row 1 — the input, RCD, breakers with groups, the terminals N and PE; row 2 — the relays, the indicator, a 4-pole breaker
       await pg.evaluate(() => {
         const K = window.__kontur;
         K.S.ents.length = 0;
@@ -130,12 +129,8 @@
       await shot('din-top');
       await cam(1385, -50, 1790, 130, 0.35, -0.75);
       await shot('din-bottom');
-      await cam(1500, -74, 1830, 120, 0.3, 0.3);
-      await shot('bus-rings');
       await cam(1351, -50, 1868, 45, 0.4, 0.5);
       await shot('ferrule-macro');
-      await cam(1488, -76, 1826, 42, 0.3, 0.2);
-      await shot('ring-macro');
       ok(!errs.length, 'page errors: ' + errs.join('; '));
     } finally {
       await b.close();

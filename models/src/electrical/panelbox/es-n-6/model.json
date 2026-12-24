@@ -40,9 +40,6 @@
     "cover_d9dad5": {
       "tag": "Щит накладной, 6 модулей"
     },
-    "rail_aab0b6": {
-      "tag": "Щит накладной, 6 модулей"
-    },
     "cover_c9cac5": {
       "tag": "Щит накладной, 6 модулей"
     },
@@ -75,15 +72,6 @@
           "cover_eff0ec",
           "cover_d9dad5",
           "cover_c9cac5"
-        ]
-      }
-    },
-    {
-      "id": "rail",
-      "tag": "DIN-рейки",
-      "select": {
-        "mat": [
-          "rail_aab0b6"
         ]
       }
     },

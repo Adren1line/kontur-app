@@ -9,6 +9,13 @@ setTimeout(() => {
       if (!c) throw new Error(m);
     };
     const near = (a, b, t, m) => ok(Math.abs(a - b) <= t, `${m}: ${a} vs ${b}`);
+    // the model of the comb (one for the phase comb 1P and for the comb N)
+    const baker = require(require('path').join(__dirname, '..', '..', 'tools', 'models.js')),
+      src = baker
+        .findModels(require('path').join(__dirname, '..', '..', 'models', 'src'))
+        .find(k => k.json.id === 'em-gr-1p'),
+      u = baker.buildModel(src.dir, src.json).kmb;
+    libModelInject('em-gr-1p', kmbDecode(u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength)));
     sample('flat');
     documentState.docVer++;
     const P_ = S.x.panel;
@@ -78,8 +85,14 @@ setTimeout(() => {
     ok(cn.length > 0, 'the comb N in 3D');
     const ph = ext(m => /^Шина-гребёнка 3P/.test(m.tag)),
       nb = ext(m => m.tag === 'Шина-гребёнка N (синяя)');
-    near(nb.hi[2], ph.hi[2], 0.01, 'the top of the bar N — the top of the housing of the phase comb (out of the duct)');
-    ok(nb.lo[2] < ph.lo[2] - 5, 'its pins go down into the windows');
+    ok(
+      nb.hi[2] <= ph.hi[2] + 0.01 && nb.hi[2] > ph.hi[2] - 3,
+      'the top of the bar N — not over the housing of the phase comb (out of the duct): ' + nb.hi[2] + ' ' + ph.hi[2]
+    );
+    ok(
+      nb.lo[2] < ph.hi[2] - 13.9 - 8,
+      'its pins go down into the windows, 8 mm and more under their face: ' + nb.lo[2]
+    );
     const L = panelLayout();
     // the pins: x of the poles N (the terminals), 4 of them
     const pinX = new Set();

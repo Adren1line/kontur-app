@@ -23,10 +23,10 @@ Engineering reference data: cables, breakers, laying methods, device kinds, grou
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `CABLES` | 17 | э | engineering: electrics & ventilation (electrical 2, commands 1, shell 1) |
-| `cableMm` | 26 | э | (electrical 5, shell 1) |
+| `cableMm` | 26 | э | (electrical 4, shell 1) |
 | `CABLE_MAXA` | 30 | э | (hvac 1, shell 1) |
 | `BREAKERS` | 31 | э | (shell 1) |
-| `brkA` | 44 | э | (electrical 3, shell 1, views 1) |
+| `brkA` | 44 | э | (electrical 2, shell 1, views 1) |
 | `METHODS` | 48 | э | (electrical 5, commands 1, shell 1) |
 | `methodZ` | 53 | э | (electrical 3, shell 3, commands 1) |
 | `DEVK` | 54 | э | (electrical 21, hvac 9, samples 4, shell 3, agent 2, building 2, furniture 2, network 2, plumbing 2, commands 1, view2d 1, view3d 1) |
@@ -40,7 +40,7 @@ Engineering reference data: cables, breakers, laying methods, device kinds, grou
 | `GPAL` | 134 | э | (shell 1) |
 | `defaultElec` | 146 | э | (samples 1) |
 | `defaultVent` | 159 | э | (agent 1, samples 1) |
-| `groupOf` | 172 | э | (electrical 6, commands 1, hvac 1, view2d 1) |
+| `groupOf` | 172 | э | (electrical 5, commands 1, hvac 1, view2d 1) |
 | `ensureGroup` | 183 | э | (shell 2, commands 1) |
 | `sysOf` | 190 | э | (hvac 8, electrical 2, view2d 1, view3d 1) |
 | `secParse` | 193 | э | (agent 1, commands 1, shell 1) |

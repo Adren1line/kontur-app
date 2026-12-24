@@ -19,6 +19,15 @@
     0
   ],
   "materials": {
+    "near_8f959b": {
+      "tag": "Реле 1 канал Zigbee"
+    },
+    "near_3a3e44": {
+      "tag": "Реле 1 канал Zigbee"
+    },
+    "near_a9adb1": {
+      "tag": "Реле 1 канал Zigbee"
+    },
     "near_f1f1ec": {
       "tag": "Реле 1 канал Zigbee"
     },
@@ -28,13 +37,43 @@
     "near_2f3338": {
       "tag": "Реле 1 канал Zigbee"
     },
-    "near_8f959b": {
-      "tag": "Реле 1 канал Zigbee"
-    },
-    "near_3a3e44": {
-      "tag": "Реле 1 канал Zigbee"
-    },
     "near_f0be1c": {
+      "tag": "Реле 1 канал Zigbee"
+    },
+    "near_b98f0d": {
+      "tag": "Реле 1 канал Zigbee"
+    },
+    "near_55595f": {
+      "tag": "Реле 1 канал Zigbee"
+    },
+    "near_3b4048": {
+      "tag": "Реле 1 канал Zigbee"
+    },
+    "near_3fae5a": {
+      "tag": "Реле 1 канал Zigbee"
+    },
+    "near_c4c6c2": {
+      "tag": "Реле 1 канал Zigbee"
+    },
+    "near_2f8f96": {
+      "tag": "Реле 1 канал Zigbee"
+    },
+    "lite_f1f1ec": {
+      "tag": "Реле 1 канал Zigbee"
+    },
+    "lite_5d6166": {
+      "tag": "Реле 1 канал Zigbee"
+    },
+    "lite_2f3338": {
+      "tag": "Реле 1 канал Zigbee"
+    },
+    "lite_8f959b": {
+      "tag": "Реле 1 канал Zigbee"
+    },
+    "lite_3a3e44": {
+      "tag": "Реле 1 канал Zigbee"
+    },
+    "lite_f0be1c": {
       "tag": "Реле 1 канал Zigbee"
     },
     "mid_f1f1ec": {
@@ -43,16 +82,16 @@
     "far_f1f1ec": {
       "tag": "Реле 1 канал Zigbee"
     },
-    "near_3b4048": {
+    "lite_3b4048": {
       "tag": "Реле 1 канал Zigbee"
     },
     "mid_3b4048": {
       "tag": "Реле 1 канал Zigbee"
     },
-    "near_3fae5a": {
+    "lite_3fae5a": {
       "tag": "Реле 1 канал Zigbee"
     },
-    "near_2f8f96": {
+    "lite_2f8f96": {
       "tag": "Реле 1 канал Zigbee"
     }
   },
@@ -62,15 +101,36 @@
       "tag": "Реле 1 канал Zigbee",
       "select": {
         "mat": [
+          "near_8f959b",
+          "near_3a3e44",
+          "near_a9adb1",
           "near_f1f1ec",
           "near_5d6166",
           "near_2f3338",
-          "near_8f959b",
-          "near_3a3e44",
           "near_f0be1c",
+          "near_b98f0d",
+          "near_55595f",
           "near_3b4048",
           "near_3fae5a",
+          "near_c4c6c2",
           "near_2f8f96"
+        ]
+      }
+    },
+    {
+      "id": "lite",
+      "tag": "Реле 1 канал Zigbee",
+      "select": {
+        "mat": [
+          "lite_f1f1ec",
+          "lite_5d6166",
+          "lite_2f3338",
+          "lite_8f959b",
+          "lite_3a3e44",
+          "lite_f0be1c",
+          "lite_3b4048",
+          "lite_3fae5a",
+          "lite_2f8f96"
         ]
       }
     },
@@ -114,7 +174,86 @@
       4,
       16,
       18
-    ]
+    ],
+    "print": {
+      "z": [
+        -42,
+        42
+      ],
+      "f": [
+        2,
+        4,
+        16,
+        18
+      ],
+      "t": [
+        23.0,
+        26.0
+      ],
+      "b": [
+        -26.0,
+        -23.0
+      ],
+      "q": [
+        [
+          2,
+          4,
+          62.02,
+          16,
+          18,
+          62.02,
+          "f"
+        ],
+        [
+          0.5,
+          23.0,
+          44,
+          17.3,
+          26.0,
+          44,
+          "s"
+        ],
+        [
+          0.5,
+          -26.0,
+          44,
+          17.3,
+          -23.0,
+          44,
+          "s"
+        ]
+      ],
+      "col": {
+        "f": "#3b4048",
+        "s": "#f1f1ec"
+      },
+      "face": {
+        "scr": [
+          [
+            1.2,
+            -21,
+            16.6,
+            20,
+            "#3b4048"
+          ]
+        ],
+        "keys": [
+          [
+            8.9,
+            -8,
+            4.4,
+            "#2f8f96"
+          ]
+        ],
+        "leds": [
+          [
+            8.9,
+            1,
+            "#3fae5a"
+          ]
+        ]
+      }
+    }
   },
   "ports": [
     {

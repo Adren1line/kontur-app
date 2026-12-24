@@ -1689,14 +1689,6 @@
     "electrical",
     "view3d"
   ],
-  "983-ew2-fork-lug.test.js": [
-    "electrical",
-    "routing"
-  ],
-  "984-ew2-fork-browser.test.js": [
-    "electrical",
-    "view3d"
-  ],
   "990-track-models.test.js": [
     "electrical",
     "catalog",
@@ -2191,10 +2183,6 @@
     "catalog",
     "view3d"
   ],
-  "1163-ek3-bus-ports.test.js": [
-    "electrical",
-    "catalog"
-  ],
   "1164-furniture-drawer-on-runner.test.js": [
     "furniture",
     "catalog"
@@ -2274,15 +2262,6 @@
     "electrical",
     "catalog"
   ],
-  "1182-ew3-bus-upright-colour.test.js": [
-    "electrical",
-    "catalog"
-  ],
-  "1183-ew3-bus-upright-browser.test.js": [
-    "electrical",
-    "catalog",
-    "view3d"
-  ],
   "1176-bath-overflow-tube.test.js": [
     "plumbing",
     "catalog"
@@ -2291,9 +2270,6 @@
     "plumbing",
     "catalog",
     "view3d"
-  ],
-  "1185-pw1-bus-wire-loops.test.js": [
-    "electrical"
   ],
   "1186-sc-obj.test.js": [
     "catalog"
@@ -3370,5 +3346,19 @@
     "electrical",
     "catalog",
     "view3d"
+  ],
+  "1980-em4-comb-feed.test.js": [
+    "electrical"
+  ],
+  "1981-em4-din-print-lever.test.js": [
+    "electrical",
+    "catalog"
+  ],
+  "1985-pb1-pe-models.test.js": [
+    "electrical",
+    "catalog"
+  ],
+  "1990-pb1-panel-strips.test.js": [
+    "electrical"
   ]
 }

@@ -77,7 +77,6 @@
       };
       // 1. the panel: the widths (the same modules before / after the table of the makers)
       await pg.evaluate(() => {
-        window.__kontur.sample('flat');
         window.__kontur.setView('3d');
       });
       await idle();

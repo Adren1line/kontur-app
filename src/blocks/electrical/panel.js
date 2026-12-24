@@ -3,10 +3,11 @@
  *
  * Electrical panel: enclosure, DIN modules layout, drawing and 3D.
  */
+import { migrate } from '../../app/migrate.js';
 import { bus } from '../../core/bus.js';
 import { S, uid } from '../../core/document.js';
 import { clamp, fmtNum, plural } from '../../core/geom.js';
-import { changed, pushUndo } from '../../core/history.js';
+import { changed, pushUndo, say } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { groupStats, renderMEP } from '../../ui/mep-dialog.js';
 import { byId, isFramedType, typeOf } from '../building/index.js';
@@ -28,12 +29,10 @@ import { elecSchemeSvg } from '../views/index.js';
 import { combN3D, combNSpec, combNSvg, combWin, feedIn3D, feedInSvg } from './comb-n.js';
 import { DIN_GROUPS, DIN_KINDS, dinArt, dinKind, dinRole } from './din-kinds.js';
 import {
-  busModules,
-  busPick,
-  busReach,
   comb3D,
   combPhases,
   dinCell,
+  dinModelOf,
   dinModelsKey,
   dinReach,
   dinSchemeSvg,
@@ -43,12 +42,34 @@ import {
   modArt,
   modPoles,
   module3D,
-  moduleSvg
+  moduleSvg,
+  rail3D
 } from './din-modules.js';
 import { elecGroupPhase } from './elec-api.js';
 import { PBOX_MOUNT, box3D, boxArt, boxNicheOf, boxPick, boxSeen, boxesOf } from './panel-boxes.js';
 import { PF_COMBN, pfPlan, pfWiresSvg } from './panel-front.js';
-import { PWNAME, feedInPoints, panelChannels, panelWireClash, termsSvg, wires3D } from './panel-wiring.js';
+import {
+  STRIP_TYPES,
+  barLevels,
+  strip3D,
+  stripModules,
+  stripParts,
+  stripPlans,
+  stripRole,
+  stripSvg,
+  stripType
+} from './panel-strips.js';
+import {
+  PWNAME,
+  feedInPoints,
+  panelChannels,
+  panelDuct,
+  panelOn,
+  panelWireClash,
+  panelWires,
+  termsSvg,
+  wires3D
+} from './panel-wiring.js';
 import { panelPsuModules } from './power-supplies.js';
 
 // the 3D of the panel depends on which library models of the devices are loaded (a loaded model replaces the stub)
@@ -79,11 +100,8 @@ const kindOf = k => dinKind(k) || { k, n: k, w: 1, r: '' };
  */
 export function modW(m) {
   const M = kindOf(m.k);
-  if (dinRole(m.k, 'bus')) {
-    // a bus bar: the width of the model that has enough screws for the lines of the panel (din-modules.js busPick)
-    const rec = busPick(m.k, S.x.panel.mods);
-    if (rec) return busModules(rec);
-  }
+  // the terminals N / PE: as wide as the lines of the panel need (panel-strips.js), nothing for the open bars
+  if (dinRole(m.k, 'bus')) return stripModules(m, stripType());
   return M.wv && M.wv.includes(+m.wd) ? +m.wd : M.w;
 }
 /**
@@ -142,17 +160,23 @@ function buildPanel() {
     add_('mcb1', 'C6', [], 'Блоки питания 24/48 В');
     for (const m of psu) add_(m.k, m.r, [], m.label);
   }
-  // the N and PE buses for the outgoing lines
-  add_('nbus', '', [], 'Шина N');
-  add_('pebus', '', [], 'Шина PE');
+  // the terminals PE and N of the lines
+  add_('pebus', '', [], 'Клеммы PE');
+  add_('nbus', '', [], 'Клеммы N');
+  P_.bars = stripType();
   P_.mods = mods;
   P_.auto = true;
 }
-/** The library record of the enclosure of the panel (panel-boxes.js): by the mounting and the number of modules chosen, or by the devices with a reserve of 20 %. */
+/**
+ * The library record of the enclosure of the panel (panel-boxes.js): by the mounting and the number of modules chosen, or by the devices with a reserve of 20 % — the smallest in which all the rows, the
+ * terminals N and PE among them, find their places.
+ */
 export function panelBox() {
-  const P_ = S.x.panel;
+  const P_ = S.x.panel,
+    mount = P_.mount || 'surface';
+  if (+P_.box) return boxPick(mount, +P_.box, 0);
   const need = Math.max(12, Math.ceil(P_.mods.reduce((s, m) => s + modW(m), 0) * 1.2)); // the smaller ones — by hand
-  return boxPick(P_.mount || 'surface', +P_.box || 0, need);
+  return boxesOf(mount).find(r => r.meta.mod >= need && layoutFits(r)) || boxPick(mount, 0, need);
 }
 function panelSize() {
   const used = S.x.panel.mods.reduce((s, m) => s + modW(m), 0);
@@ -201,8 +225,11 @@ const PDOOR = { open: 'Дверца открыта', closed: 'Дверца за�
  * @param {object} [e] the device «Щит» in the model
  */
 export function panelDims(e) {
-  const rec = panelBox(),
-    M = rec.meta,
+  return boxDims(panelBox(), !!e && panelWallGkl(e));
+}
+/** `panelDims` for an enclosure; gkl — it stands in a wall of plasterboard sheets. */
+function boxDims(rec, gkl = false) {
+  const M = rec.meta,
     fl = !!PBOX_MOUNT[M.mount].in;
   return {
     rec,
@@ -216,7 +243,7 @@ export function panelDims(e) {
     fl,
     railY: i => M.H / 2 - M.z[i],
     frame: fl ? { W: M.frame[0], H: M.frame[1], t: M.frame[2] } : null,
-    niche: fl ? boxNicheOf(M, !!e && panelWallGkl(e)) : null
+    niche: fl ? boxNicheOf(M, gkl) : null
   };
 }
 /** Stands the panel in a wall of plasterboard sheets on a frame (its niche is smaller there). */
@@ -227,24 +254,52 @@ const panelWallGkl = e => {
 /**
  * The devices of the panel by the rows: { …panelDims(), rowsL: [{ items: [{ m, x, w }], used, over, y }], x0 }. A free place («Резерв») of an overfull row gives way to the devices: it gets
  * narrower down to nothing (`free` — such places), so a device that has become wider does not push the others out.
+ * The terminals N and PE without a row of their own (`m.row`) take a place after the devices (`placeStrips`); the ones that find none are in `unplaced`, they are not drawn. The open bars are rows of
+ * their own under the last rail: `bar: true`, y — the axis of the bar, items with `u` — the unit of the strip. An item of a strip carries `s` (`stripPlans`).
  */
 export function panelLayout() {
+  return layoutIn(panelDims());
+}
+/**
+ * `panelLayout` in the given enclosure and for the given kind of the terminals N / PE.
+ * @param {object} d `boxDims`
+ * @param {string} [type] `STRIP_TYPES`
+ */
+function layoutIn(d, type = stripType()) {
   const P_ = S.x.panel;
-  const d = panelDims();
-  const rows = Array.from({ length: d.rows }, () => ({ items: [], used: 0, free: [] }));
+  const plans = stripPlans(P_.mods, type),
+    rows = Array.from({ length: d.rows }, () => ({ items: [], used: 0, free: [] })),
+    strips = P_.mods.filter(m => plans.has(m.id)),
+    put = (R, m, w) => {
+      R.items.push({ m, x: R.used, w, ...(plans.has(m.id) ? { s: plans.get(m.id) } : {}) });
+      R.used += w;
+    };
   let r = 0;
   for (const m of P_.mods) {
-    const w = modW(m);
+    const st = plans.has(m.id);
+    if (st && (type === 'open' || m.row == null)) continue;
+    const w = st ? stripModules(m, type) : modW(m);
     let ri;
     if (m.row != null) ri = clamp(m.row, 0, d.rows - 1);
     else {
       while (r < d.rows - 1 && rows[r].used + w > d.nom) r++;
       ri = r;
     }
-    const R = rows[ri];
-    R.items.push({ m, x: R.used, w });
-    R.used += w;
+    put(rows[ri], m, w);
   }
+  let unplaced = [],
+    levels = [];
+  if (type === 'open') {
+    const L = barLevels(d.W, d.H - d.railY(d.rows - 1), P_.mods);
+    if (L.fit) levels = L.levels;
+    else unplaced = strips;
+  } else
+    unplaced = placeStrips(
+      rows,
+      d,
+      strips.filter(m => m.row == null).map(m => ({ m, w: stripModules(m, type) })),
+      put
+    );
   rows.forEach((R, i) => {
     for (let k = R.items.length - 1; k >= 0 && R.used > d.per; k--) {
       const it = R.items[k];
@@ -258,13 +313,71 @@ export function panelLayout() {
     R.over = R.used > d.per;
     R.y = d.railY(i);
   });
-  return { ...d, rowsL: rows, x0: (d.W - d.per * MOD_W) / 2 };
+  const x0 = (d.W - d.per * MOD_W) / 2,
+    y1 = d.railY(d.rows - 1);
+  for (const l of levels)
+    rows.push({
+      bar: true,
+      y: y1 + l.y,
+      items: l.items.map(q => ({ m: q.m, u: q.u, s: plans.get(q.m.id), x: (q.x - x0) / MOD_W, w: q.w / MOD_W })),
+      used: 0,
+      free: [],
+      over: false
+    });
+  return { ...d, rowsL: rows, x0, unplaced };
+}
+/**
+ * Places the terminals N and PE that have no row of their own: together in one row (after the devices: the last rows with devices first), else each in a row where it fits; the free places of a row give way last.
+ * @param {object[]} rows rows of `layoutIn`
+ * @param {object} d the enclosure
+ * @param {{m: object, w: number}[]} list
+ * @param {function(object, object, number): void} put
+ * @returns {object[]} the ones that find no place
+ */
+function placeStrips(rows, d, list, put) {
+  if (!list.length) return [];
+  const used = rows.map(R => R.items.length > 0).lastIndexOf(true),
+    // from the last row with devices: down, then up
+    order = [...rows.keys()].sort((a, b) => (a < used) - (b < used) || (a < used ? b - a : a - b)),
+    blank = R => R.items.reduce((s, it) => s + (dinRole(it.m.k, 'blank') ? it.w : 0), 0),
+    find = w => {
+      for (const room of [R => d.nom - R.used, R => d.per - R.used, R => d.per - R.used + blank(R)]) {
+        const i = order.find(q => room(rows[q]) >= w - 1e-9);
+        if (i !== undefined) return rows[i];
+      }
+      return null;
+    };
+  const all = find(list.reduce((s, q) => s + q.w, 0));
+  if (all) {
+    for (const q of list) put(all, q.m, q.w);
+    return [];
+  }
+  const out = [];
+  for (const q of [...list].sort((a, b) => b.w - a.w)) {
+    const R = find(q.w);
+    if (R) put(R, q.m, q.w);
+    else out.push(q.m);
+  }
+  return out;
+}
+/** Do all the devices and the terminals N / PE stand in the enclosure: rec — its record, type — the kind of the terminals, anew — the rows chosen by hand are left out. */
+function layoutFits(rec, type = stripType(), anew = false) {
+  const P_ = S.x.panel,
+    mods = P_.mods;
+  if (anew) P_.mods = mods.map(m => ({ ...m, row: undefined }));
+  try {
+    const L = layoutIn(boxDims(rec), type);
+    return !L.unplaced.length && L.rowsL.every(R => !R.over);
+  } finally {
+    P_.mods = mods;
+  }
 }
 function freezeRows() {
   const L = panelLayout();
+  // the terminals N / PE keep looking for their place by themselves until they are moved by hand
   L.rowsL.forEach((R, i) =>
     R.items.forEach(it => {
-      it.m.row = i;
+      if (!it.s) it.m.row = i;
     })
   );
 }
@@ -435,26 +548,31 @@ export function panelSvgMM(selId) {
   const FP = pfPlan(L);
   PFP = FP;
   const pad = 34,
+    rails = L.rowsL.filter(R => !R.bar),
     W = FP.Wd,
     H = FP.Hd,
     dx = FP.dx;
   const vb = [-pad, -pad, W + 2 * pad + 40, H + 2 * pad + 40];
+  const stripG = (it, X, Y) =>
+    `<g data-mi="${esc(it.m.id)}" style="cursor:grab"><title>${esc(kindOf(it.m.k).n + ' — ' + modArt(it.m, S.x.panel.mods))}</title>${stripSvg(it.s, X, Y, it.m.id === selId, it.u)}</g>`;
   let s = `<svg id="pnSvg" viewBox="${vb.join(' ')}" role="img" aria-label="Сборка щита: аппараты, провода и бирки" font-family="Arial, Helvetica, sans-serif">`;
   if (L.fl)
     s += `<rect x="${Number((W - L.frame.W - (W - L.W)) / 2)}" y="${Number((H - L.frame.H - (H - L.H)) / 2)}" width="${Number(L.frame.W + W - L.W)}" height="${Number(L.frame.H + H - L.H)}" rx="6" fill="#d9dde1" stroke="#8b939d" stroke-width="1"/>`;
   s += `<rect x="0" y="0" width="${Number(W)}" height="${Number(H)}" rx="5" fill="#f4f5f6" stroke="#5d656f" stroke-width="1.4"/><rect x="9" y="9" width="${Number(W - 18)}" height="${Number(H - 18)}" rx="2" fill="#ffffff" stroke="#c9ced3" stroke-width="0.6"/>`;
   const xa = L.x0 + dx,
-    xb = L.x0 + L.per * MOD_W + dx;
+    xb = L.x0 + L.per * MOD_W + dx,
+    ups = panelOn();
   const runs = panelCombRuns(L);
   // cable ducts between the rows (the gutters with the bundles)
-  L.rowsL.forEach((R, i) => {
-    if (!L.rowsL[i + 1]) return;
+  rails.forEach((R, i) => {
+    if (!rails[i + 1]) return;
+    if (!panelDuct()) return;
     const y1 = FP.rowY[i] + 45 + 3,
       y2 = FP.rowY[i + 1] - FP.top[i + 1] - 3;
     if (y2 - y1 > 4)
       s += `<rect x="${Number(xa - 10)}" y="${Number(y1)}" width="${Number(xb - xa + 20)}" height="${Number(y2 - y1)}" rx="1.5" fill="#eef0f2" stroke="#d3d7dc" stroke-width="0.4"/>`;
   });
-  L.rowsL.forEach((R, i) => {
+  rails.forEach((R, i) => {
     const Ry = FP.rowY[i];
     const x1 = xa - 12,
       x2 = xb + 12;
@@ -474,6 +592,10 @@ export function panelSvgMM(selId) {
         s += `<g class="pnstop"><rect x="${Number(xs)}" y="${Number(Ry - 16)}" width="7" height="32" rx="1.2" fill="#f2c230" stroke="#9c7a12" stroke-width="0.5"/><circle cx="${Number(xs + 3.5)}" cy="${Number(Ry)}" r="2.2" fill="#d9a514" stroke="#6b540c" stroke-width="0.4"/><circle cx="${Number(xs + 3.5)}" cy="${Number(Ry)}" r="0.9" fill="#6b540c"/></g>`;
     }
     for (const it of R.items) {
+      if (it.s) {
+        s += stripG(it, xa + it.x * MOD_W, Ry);
+        continue;
+      }
       const m = it.m,
         X = xa + it.x * MOD_W,
         Y = Ry - MOD_H / 2,
@@ -482,18 +604,7 @@ export function panelSvgMM(selId) {
       const grp = m.g && m.g.length ? 'гр. ' + m.g.join(', ') : m === panelMain() ? 'ввод' : '';
       s +=
         `<g data-mi="${esc(m.id)}" style="cursor:grab"><title>${esc(((des.get(m.id) || '') + ' ' + kindOf(m.k).n + ' ' + (m.r || '') + (m.label ? ' — ' + m.label : '')).trim())}</title>` +
-        moduleSvg(
-          m,
-          m.k,
-          X,
-          Y,
-          w,
-          MODCOL(m.k),
-          on,
-          des.get(m.id) || '',
-          dinRole(m.k, 'bus') ? busPick(m.k, S.x.panel.mods) : null,
-          grp
-        ) +
+        moduleSvg(m, m.k, X, Y, w, MODCOL(m.k), on, des.get(m.id) || '', grp, ups.has(m.id)) +
         '</g>';
     }
     // the comb bus over every run of breakers (panelCombRuns): a strip with the number of poles, the teeth (none at the poles N under the
@@ -521,6 +632,10 @@ export function panelSvgMM(selId) {
       s += '</g>';
       if (nset.length) s += combNSvg(a, b, nset, Ry - 45 - 4.4 - PF_COMBN, Ry - 45 + 2.5);
     }
+  });
+  // the open bars N / PE on the back of the box
+  L.rowsL.forEach((R, i) => {
+    if (R.bar) for (const it of R.items) s += stripG(it, xa + it.x * MOD_W, FP.rowY[i]);
   });
   s += pfWiresSvg(FP, PW.sel);
   // the feed-in terminals on the combs (over the wires: the wire enters the terminal from above)
@@ -580,11 +695,30 @@ function phasesHTML() {
     const GP = groupPhases(groupStats(), true);
     s += `<div class="sech mep-mt10">Фазы групп</div><p class="hint" id="pnPhases">L1 ${fmtNum(GP.load[0] / 1000, 2)} · L2 ${fmtNum(GP.load[1] / 1000, 2)} · L3 ${fmtNum(GP.load[2] / 1000, 2)} кВт; перекос ${Math.round(GP.skew)} % ((макс − мин) / макс). Распределение автоматическое по мощности${GP.man.size ? `, вручную — ${GP.man.size} ${plural(GP.man.size, 'группа', 'группы', 'групп')}` : ''}; фазу группы меняют у аппарата или в таблице групп.</p>`;
   }
+  s += `<label class="fl mep-fl">Клеммы N и PE <select id="pnBars">${Object.entries(STRIP_TYPES)
+    .map(([k, n]) => `<option value="${esc(k)}" ${stripType() === k ? 'selected' : ''}>${esc(n)}</option>`)
+    .join('')}</select></label>`;
+  if (L.rows > 1)
+    s += `<label class="fl mep-fl">Кабель-канал между рядами <select id="pnDuct"><option value="0" ${panelDuct() ? '' : 'selected'}>нет</option><option value="1" ${panelDuct() ? 'selected' : ''}>есть</option></select></label>`;
   if (runs.length)
     s += `<label class="fl mep-fl">Ввод на гребёнку <select id="pnFeed"><option value="wire" ${P_.feedIn === 'clamp' ? '' : 'selected'}>провод к первому автомату</option><option value="clamp" ${P_.feedIn === 'clamp' ? 'selected' : ''}>клемма Feed-in</option></select></label>`;
   if (runs.some(c => c.nx.length) || P_.combN === false)
     s += `<label class="fl mep-fl"><input type="checkbox" id="pnCombN" ${P_.combN === false ? '' : 'checked'}>Гребёнка N (синяя) над аппаратами 1P+N</label>`;
   return s;
+}
+/** The position of the lever of a device in its editor: «авто» — up when the device is in use (`panelOn`), or chosen by hand. */
+function modPosHTML(m) {
+  const M = (dinModelOf(m.k, modW(m)) || { meta: {} }).meta;
+  if (!M.lever) return '';
+  const auto = panelOn(panelWires()).has(m.id) ? 'вкл' : 'выкл',
+    opt = (v, t) => `<option value="${esc(v)}" ${(m.pos || '') === v ? 'selected' : ''}>${esc(t)}</option>`;
+  return (
+    '<label>Положение<select data-pe="pos">' +
+    opt('', m.pos ? 'авто' : 'авто (' + auto + ')') +
+    opt('on', 'вкл') +
+    opt('off', 'выкл') +
+    '</select></label>'
+  );
 }
 /**
  * The phase of the groups of a device in its editor (three-phase input only): «авто (Lx)» / L1 / L2 / L3; under a 3P comb the phase is
@@ -593,6 +727,10 @@ function phasesHTML() {
  * @returns {string} HTML
  */
 function modPhaseHTML(m) {
+  return phaseOfMod(m) + modPosHTML(m);
+}
+/** The choice of the phase (three-phase input only). */
+function phaseOfMod(m) {
   if (!panelIs3ph() || !(m.g || []).length) return '';
   const n = m.g[0],
     gr = S.elec.groups.find(g => g.n === n);
@@ -665,7 +803,13 @@ function renderPanelAsm(el) {
                  )
                  .join('')}</select></label>`
              : ''
-         }<label>Группы (через запятую)<input data-pe="g" value="${esc((sel.g || []).join(', '))}"></label>${modPhaseHTML(sel)}<label>Подпись<input data-pe="label" value="${esc(sel.label || '')}"></label><label>Ряд<select data-pe="row">${L.rowsL.map((_, i) => `<option value="${i}" ${(sel.row ?? L.rowsL.findIndex(R => R.items.some(it => it.m === sel))) === i ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></label></div>
+         }<label>Группы (через запятую)<input data-pe="g" value="${esc((sel.g || []).join(', '))}"></label>${modPhaseHTML(sel)}<label>Подпись<input data-pe="label" value="${esc(sel.label || '')}"></label><label>Ряд<select data-pe="row">${L.rowsL
+           .filter(R => !R.bar)
+           .map(
+             (_, i) =>
+               `<option value="${i}" ${(sel.row ?? L.rowsL.findIndex(R => R.items.some(it => it.m === sel))) === i ? 'selected' : ''}>${i + 1}</option>`
+           )
+           .join('')}</select></label></div>
      ${dinSchemeSvg(sel.k)}<div class="btnrow"><button class="btn" id="pnL">◀</button><button class="btn" id="pnR">▶</button><button class="btn" id="pnDup">Копия</button><button class="btn" id="pnDel">Удалить</button></div>`
        : '<p class="hint">Выберите аппарат на щите. Перетаскивание — изменить место или ряд.</p>'
    }
@@ -679,7 +823,7 @@ function renderPanelAsm(el) {
        .map(([k, v]) => `<option value="${k}" ${PW.c === k ? 'selected' : ''}>${v}</option>`)
        .join('')}</select></label>
      <div class="btnrow"><button class="btn ${PW.mode ? 'pri' : ''}" id="pnWire">${PW.mode ? 'Готово' : 'Нарисовать провод'}</button>${PW.sel != null ? '<button class="btn" id="pnWDel">Удалить провод</button>' : ''}</div>
-     <p class="hint">${PW.mode ? (PW.pick ? 'Щёлкните второй зажим — провод проложится по кабель-каналу.' : 'Щёлкните зажим аппарата (кружок у винта) или винт шины N / PE. Свой провод — щелчок по нему, затем «Удалить».') : `Своих проводов: ${(P_.wires || []).length}. Автоматические — тонкие, свои — толще.`}</p>
+     <p class="hint">${PW.mode ? (PW.pick ? 'Щёлкните второй зажим — провод проложится сам.' : 'Щёлкните зажим аппарата (кружок у винта) или клеммы N / PE. Свой провод — щелчок по нему, затем «Удалить».') : `Своих проводов: ${(P_.wires || []).length}. Автоматические — тонкие, свои — толще.`}</p>
      <label class="fl mep-fl"><input type="checkbox" id="pnCover" ${P_.cover === false ? '' : 'checked'}>Лицевая панель в 3D (сними, чтобы видеть провода)</label></div></div>`;
   const re = () => {
     changed();
@@ -743,6 +887,17 @@ function renderPanelAsm(el) {
         re();
       })
   );
+  q('#pnBars').onchange = ev => {
+    pushUndo();
+    P_.bars = ev.target.value;
+    re();
+  };
+  if (q('#pnDuct'))
+    q('#pnDuct').onchange = ev => {
+      pushUndo();
+      P_.duct = ev.target.value === '1';
+      re();
+    };
   if (q('#pnFeed'))
     q('#pnFeed').onchange = ev => {
       pushUndo();
@@ -804,7 +959,7 @@ function renderPanelAsm(el) {
         freezeRows();
         const k = b.dataset.pa;
         const Lr = panelLayout();
-        let ri = sel ? (sel.row ?? 0) : Lr.rowsL.findIndex(R => R.used + kindOf(k).w <= Lr.per);
+        let ri = sel ? (sel.row ?? 0) : Lr.rowsL.findIndex(R => !R.bar && R.used + kindOf(k).w <= Lr.per);
         if (ri < 0) ri = Lr.rows - 1;
         const m = { id: uid(), k, r: kindOf(k).r, g: [], label: '', row: ri };
         if (sel) P_.mods.splice(P_.mods.indexOf(sel) + 1, 0, m);
@@ -848,6 +1003,11 @@ function renderPanelAsm(el) {
     );
     const nb = d => {
       freezeRows();
+      if (sel.row == null)
+        sel.row = Math.max(
+          0,
+          panelLayout().rowsL.findIndex(R => !R.bar && R.items.some(it => it.m === sel))
+        );
       const L2 = panelLayout();
       const R = L2.rowsL[sel.row];
       const i = R.items.findIndex(it => it.m === sel);
@@ -934,6 +1094,7 @@ function renderPanelAsm(el) {
         let ri = 0,
           bd = 1e9;
         Ld.rowsL.forEach((R, i) => {
+          if (R.bar) return;
           const d = Math.abs((PFP && PFP.rowY[i] != null ? PFP.rowY[i] : R.y) - p.y);
           if (d < bd) {
             bd = d;
@@ -1030,7 +1191,7 @@ function panelFitActs(L = panelLayout()) {
     ri = L.rowsL.findIndex(R => R.over);
   if (ri < 0) return acts;
   const last = L.rowsL[ri].items[L.rowsL[ri].items.length - 1],
-    to = L.rowsL.findIndex((R, i) => i !== ri && R.used + last.w <= L.per);
+    to = L.rowsL.findIndex((R, i) => i !== ri && !R.bar && R.used + last.w <= L.per);
   if (to >= 0)
     acts.push({
       l: `Перенести в ряд ${to + 1}`,
@@ -1060,6 +1221,49 @@ function panelFitActs(L = panelLayout()) {
     });
   return acts;
 }
+/** Tells how many modules the terminals N and PE lack and what may be done; nothing is changed by itself. */
+function stripsShort(L) {
+  const P_ = S.x.panel,
+    type = stripType(),
+    names = [...new Set(L.unplaced.map(m => stripRole(m.k)))].sort().join(' и '),
+    acts = [];
+  const set = (l, t, run) =>
+    acts.push({
+      l,
+      t,
+      run: () => {
+        pushUndo();
+        run();
+        changed();
+      }
+    });
+  for (const k of ['open', 'quick', 'row'])
+    if (k !== type && layoutFits(L.rec, k)) set(STRIP_TYPES[k], 'Аппараты останутся на местах', () => (P_.bars = k));
+  const big = (type_, anew) =>
+      boxesOf(P_.mount || 'surface').find(r => r.meta.mod > L.box && layoutFits(r, type_, anew)),
+    up = big(type, true);
+  if (up)
+    set(
+      `Щит больше: ${boxArt(up)}`,
+      `Корпус на ${up.meta.mod} ${plural(up.meta.mod, 'модуль', 'модуля', 'модулей')}, аппараты разложить по рядам заново`,
+      () => {
+        P_.box = up.meta.mod;
+        for (const m of P_.mods) delete m.row;
+      }
+    );
+  const sum = L.unplaced.reduce((a, m) => a + stripModules(m, type), 0),
+    room = Math.max(0, ...L.rowsL.filter(R => !R.bar).map(R => L.per - R.used)),
+    lack = Math.ceil(2 * (sum - room)) / 2;
+  return {
+    lvl: 'bad',
+    t:
+      type === 'open'
+        ? `Открытые шины ${names} не помещаются под последним рядом щита на ${L.box}`
+        : `Клеммы ${names}: не хватает ${String(lack).replace('.', ',')} ${lack % 1 ? 'модуля' : plural(lack, 'модуля', 'модулей', 'модулей')} в щите на ${L.box}`,
+    d: `Клеммы не поставлены и на щите не показаны, линии остаются подключёнными, в спецификацию клеммы входят.${acts.length ? ' Выберите решение:' : ' Освободите место в ряду или разделите щит на два.'}`,
+    acts
+  };
+}
 /** The checks of the panel: what is wrong, why and what to do (with the rule it comes from). */
 function panelChecks() {
   const P_ = S.x.panel,
@@ -1082,13 +1286,14 @@ function panelChecks() {
       `${sz.used} ${plural(sz.used, 'модуль', 'модуля', 'модулей')} из ${L.box}.`
     );
   const free = L.box - sz.used;
-  if (free < L.box * 0.2)
+  // (terminals that do not fit have a check of their own)
+  if (free >= 0 && free < L.box * 0.2)
     put(
       'warn',
       `Резерв мест ${free} мод. — меньше 20 %`,
       'Для будущих линий принято оставлять не меньше 20 % мест (СП 256.1325800, п. 13.2). Возьмите корпус на ступень больше.'
     );
-  else
+  else if (free >= 0)
     put(
       'ok',
       `Резерв мест ${free} мод. (${Math.round((100 * free) / L.box)} %)`,
@@ -1181,48 +1386,40 @@ function panelChecks() {
   if (!P_.mods.some(m => m.k === 'nbus') || !P_.mods.some(m => m.k === 'pebus'))
     put(
       'warn',
-      'Нет шин N и PE на DIN-рейке',
-      'Нулевые и защитные проводники групп собирают на шинах (ПУЭ 7.1.68 — PE и N раздельно). Добавьте шины из палитры «Распределение».'
+      'Нет клемм N и PE',
+      'Нулевые и защитные проводники групп собирают на клеммах (ПУЭ 7.1.68 — PE и N раздельно). Добавьте «Клеммы N» и «Клеммы PE» из палитры «Шины и клеммы».'
     );
+  else if (L.unplaced.length) out.push(stripsShort(L));
   else {
-    const lines = S.elec.groups.filter(g => String(g.brk) !== '—').length;
-    const pick = busPick('pebus', P_.mods);
-    const cap = pick
-      ? P_.mods.filter(m => m.k === 'pebus').length * pick.meta.bus.n
-      : P_.mods.filter(m => m.k === 'pebus').reduce((a, m) => a + (kindOf(m.k).w * 17.5) / 7, 0);
-    if (lines > cap)
-      put(
-        'warn',
-        `Шина PE: ${Math.floor(cap)} ${plural(Math.floor(cap), 'место', 'места', 'мест')} на ${lines} ${plural(lines, 'линию', 'линии', 'линий')}`,
-        'Каждому защитному проводнику — свой зажим. Добавьте шину или возьмите длиннее.'
-      );
-    else put('ok', 'Шины N и PE есть', `Мест на шине PE: ${Math.floor(cap)}, линий: ${lines}.`);
+    const n = k => [...stripPlans().values()].filter(P => P.k === k).reduce((a, P) => a + P.places.length, 0);
+    put(
+      'ok',
+      `Клеммы N и PE: ${STRIP_TYPES[stripType()].toLowerCase()}`,
+      `Зажимов PE — ${n('pebus')}, N — ${n('nbus')}: каждому проводнику свой; N линий за разными УЗО не соединены.`
+    );
   }
-  // a device or an upright bar that reaches farther than the ordinary ones: its ends must stay clear of the cable ducts between the rows (and of the walls of the box)
-  const CH = panelChannels(L);
+  // a device that reaches farther than the ordinary ones: its ends must stay clear of the cable ducts between the rows (and of the walls of the box)
+  const CH = panelChannels(L),
+    dHalf = panelDuct() ? DUCT_HALF : 0,
+    [past, to] = panelDuct()
+      ? ['за кабель-канал', 'до кабель-канала']
+      : ['за середину промежутка между рядами', 'до неё'];
   L.rowsL.forEach((R, i) => {
+    if (R.bar) return;
     for (const it of R.items) {
-      const bus = dinRole(it.m.k, 'bus'),
-        rc = bus ? busReach(busPick(it.m.k, P_.mods)) : dinReach(it.m.k, it.w);
-      if (!rc) continue;
+      if (it.s) continue;
+      const rc = dinReach(it.m.k, it.w);
       const room = {
-        up: i > 0 ? R.y - CH.ducts[i - 1] - DUCT_HALF : R.y - 12,
-        down: i < L.rowsL.length - 1 ? CH.ducts[i] - DUCT_HALF - R.y : L.H - R.y - 12
+        up: i > 0 ? R.y - CH.ducts[i - 1] - dHalf : R.y - 12,
+        down: i < L.rows - 1 ? CH.ducts[i] - dHalf - R.y : L.H - R.y - 12
       };
       const over = Math.max(rc.up - room.up, rc.down - room.down);
       if (over <= 0.5) continue;
-      if (bus)
-        put(
-          'warn',
-          `Шина ${it.m.k === 'nbus' ? 'N' : 'PE'} (ряд ${i + 1}) стоит вертикально и выходит на ${Math.round(over)} мм за кабель-канал`,
-          `Изолятор шины надет на рейку, сама шина идёт поперёк неё: ${Math.round(rc.up)} мм вверх и ${Math.round(rc.down)} мм вниз от рейки, до кабель-канала ${Math.round(Math.min(room.up, room.down))} мм. Возьмите шину короче (меньше отверстий) или поставьте две.`
-        );
-      else
-        put(
-          'warn',
-          `${kindOf(it.m.k).n} (ряд ${i + 1}): аппарат выше обычного, выходит на ${Math.round(over)} мм за кабель-канал`,
-          'Поставьте его в крайний ряд или в корпус с большим шагом реек.'
-        );
+      put(
+        'warn',
+        `${kindOf(it.m.k).n} (ряд ${i + 1}): аппарат выше обычного, выходит на ${Math.round(over)} мм ${past}`,
+        'Поставьте его в крайний ряд или в корпус с большим шагом реек.'
+      );
     }
   });
   const tall = P_.mods.filter(m => kindOf(m.k).tall);
@@ -1243,9 +1440,7 @@ function panelChecks() {
       `${clash
         .slice(0, 4)
         .map(c => c.msg)
-        .join(
-          '; '
-        )}${clash.length > 4 ? '; …' : ''}. Подведите провода к шине петлями по порядку винтов (внутренняя — к верхнему винту) или переставьте провод на другой винт.`
+        .join('; ')}${clash.length > 4 ? '; …' : ''}. Переставьте аппарат или провод на другой зажим.`
     );
   if (!P_.head.surge)
     put(
@@ -1291,7 +1486,7 @@ function listHTML() {
   const rows = P_.mods.map((m, i) => {
     const M = kindOf(m.k);
     const g = m.g && m.g.length ? 'гр. ' + m.g.join(', ') + (mph.has(m.id) ? ' · L' + mph.get(m.id) : '') : '';
-    return `<tr><td>${i + 1}</td><td><b>${esc(des.get(m.id) || '')}</b></td><td>${esc(M.n)}</td><td>${esc(modArt(m, P_.mods))}</td><td>${esc(m.r || '')}</td><td>${escNum(modPoles(m.k, modW(m)))}</td><td>${escNum(modW(m))}</td><td>${esc([g, m.label].filter(Boolean).join(' · '))}</td></tr>`;
+    return `<tr><td>${i + 1}</td><td><b>${esc(des.get(m.id) || '')}</b></td><td>${esc(M.n)}</td><td>${esc(modArt(m, P_.mods))}</td><td>${esc(m.r || '')}</td><td>${dinRole(m.k, 'bus') ? '' : escNum(modPoles(m.k, modW(m)))}</td><td>${escNum(modW(m))}</td><td>${esc([g, m.label].filter(Boolean).join(' · '))}</td></tr>`;
   });
   const runs = L.rowsL.reduce((a, R) => a + R.items.filter(it => dinRole(it.m.k, 'brk')).length, 0);
 
@@ -1299,11 +1494,14 @@ function listHTML() {
   <table class="pntbl"><thead><tr><th>№</th><th>Поз.</th><th>Аппарат</th><th>Артикул</th><th>Номинал</th><th>Полюсов</th><th>Модулей</th><th>Назначение</th></tr></thead><tbody>${rows.join('')}</tbody></table>
   <table class="pntbl mep-mt10"><thead><tr><th colspan="2">Корпус и комплектующие</th></tr></thead><tbody>
   <tr><td>${esc(L.rec.name)}, ${esc(boxArt(L.rec))} (${escNum(L.rows)}×${escNum(L.nom)})</td><td>${L.W}×${L.H}×${L.D} мм</td></tr>
-  <tr><td>DIN-рейка TS35</td><td>${L.rows} × ${escNum(railLength(L.W))} мм</td></tr>
+  <tr><td>DIN-рейка TS35 перфорированная, ЭМ-DIN-35</td><td>${L.rows} × ${escNum(railLength(L.W))} мм</td></tr>
+  ${stripParts()
+    .map(q => `<tr><td>${esc(q.name)}, ${esc(q.art)}</td><td>${escNum(q.q)} шт</td></tr>`)
+    .join('')}
   <tr><td>Шина-гребёнка (по рядам автоматов)</td><td>${runs} ${plural(runs, 'полюсное место', 'полюсных места', 'полюсных мест')}</td></tr>
   ${comb3RowHTML(L)}
   ${comb3RowHTML(L, true)}
-  <tr><td>Кабель-канал перфорированный 25×40</td><td>${Math.max(0, L.rows - 1)} × ${Math.round(L.per * MOD_W + 28)} мм</td></tr>
+  ${panelDuct() && L.rows > 1 ? `<tr><td>Кабель-канал перфорированный 25×40</td><td>${L.rows - 1} × ${Math.round(panelChannels(L).x1 - panelChannels(L).x0)} мм</td></tr>` : ''}
   </tbody></table>`;
 }
 /* 3D of the panel in the tab: its own small view (orbit, zoom) of the same model as in the scene */
@@ -1411,27 +1609,32 @@ export function panelMeshes(e) {
   box3D(mb, L.rec, z0, { cover, door });
   const cell = e.near ? null : dinCell([0, yM, z0 + H / 2], Math.hypot(W, H) / 2);
   // the run of the modules (the ducts follow it)
-  const xa = L.x0 - W / 2 - 12,
-    xb = L.x0 - W / 2 + L.per * MOD_W + 12;
-  for (const R of L.rowsL)
+  const CH = panelChannels(L),
+    xa = CH.x0 - W / 2,
+    xb = CH.x1 - W / 2;
+  const on = panelOn(),
+    yB = L.rec.meta.back,
+    st = { cell, mode: seen ? '' : 'mid' };
+  for (const R of L.rowsL) {
+    if (!R.bar) rail3D(mb, RAIL_END - W / 2, W / 2 - RAIL_END, z0 + H - R.y, yM + MOD_D, st);
     for (const it of R.items) {
       const m = it.m;
-      module3D(
-        mb,
-        m.k,
-        L.x0 - W / 2 + it.x * MOD_W,
-        it.w * MOD_W,
-        z0 + H - R.y,
-        yM,
-        kindOf(m.k).n,
-        dinRole(m.k, 'bus') ? busPick(m.k, P_.mods) : null,
-        { cell, mode: seen ? '' : 'mid', r: m.r }
-      );
+      if (it.s) {
+        strip3D(mb, it.s, L.x0 - W / 2 + it.x * MOD_W, z0 + H - R.y, R.bar ? yB : yM + MOD_D, st, it.u);
+        continue;
+      }
+      module3D(mb, m.k, L.x0 - W / 2 + it.x * MOD_W, it.w * MOD_W, z0 + H - R.y, yM, kindOf(m.k).n, {
+        ...st,
+        r: m.r,
+        wd: m.wd,
+        on: on.has(m.id)
+      });
     }
+  }
   if (cover && seen) {
     // the caps of the free places of the rows in the windows of the cover: one strip per row with the seams of the modules
     mb.tag('Заглушки свободных мест');
-    for (const R of L.rowsL) {
+    for (const R of L.rowsL.filter(q => !q.bar)) {
       const a = L.x0 - W / 2 + R.used * MOD_W,
         b = L.x0 - W / 2 + L.per * MOD_W,
         zr = z0 + H - R.y;
@@ -1452,7 +1655,7 @@ function panelInside3D(mb, L, { z0, yM, yp, xa, xb, cell }) {
     H = L.H;
   // cable ducts between the rows (on the back plate)
   const o = { cell };
-  for (const y of panelChannels(L).ducts)
+  for (const y of panelDuct() ? panelChannels(L).ducts : [])
     dinStages(mb, o, s => {
       const zc = z0 + H - y;
       if (s === 'near') return void duct3D(mb, xa, xb, zc, yp + 1);
@@ -1507,3 +1710,28 @@ function panelInside3D(mb, L, { z0, yM, yp, xa, xb, cell }) {
     if (s !== 'far') wires3D(mb, L, z0, yM, s);
   });
 }
+/**
+ * An older project had upright bars N / PE: at the first opening a bar becomes a row of terminals of its role. The lines, the sections and the wires drawn by hand stay: the screw i is the terminal i (the even
+ * ones — its clamp on top, the odd — at the bottom, where those wires went). Runs once: a panel with terminals has `bars`.
+ */
+migrate.step(() => {
+  const P_ = S.x.panel;
+  if (!P_ || P_.bars) return;
+  const bars = (P_.mods || []).filter(m => dinRole(m.k, 'bus'));
+  if (!bars.length) return;
+  P_.bars = 'row';
+  for (const m of bars) {
+    delete m.row;
+    m.label = String(m.label || '').replace(/^Шина (N|PE)$/, 'Клеммы $1');
+    const key = e => {
+      const [id, i, t] = String(e).split('|');
+      return id === m.id && t === 'bus' ? `${id}|${2 * +i + (+i % 2)}|bus` : e;
+    };
+    for (const w of P_.wires || []) Object.assign(w, { a: key(w.a), b: key(w.b) });
+  }
+  const short = panelLayout().unplaced.length;
+  say(
+    `Щит: шины N и PE заменены рядом клемм, линии и подключения сохранены.${short ? ' Клеммам не хватает места — решение во вкладке «Щит» → «Проверки».' : ''}`,
+    !!short
+  );
+}, 63);

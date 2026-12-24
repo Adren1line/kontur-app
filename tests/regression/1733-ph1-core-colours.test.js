@@ -83,11 +83,11 @@ setTimeout(() => {
     }
     ok(
       wires.some(m => m.tag === 'Провод PE' && sameCol(m.color, PANEL_CORE.PE.alt)),
-      '3D: the green bands of PE'
+      '3D: the green faces of PE'
     );
     // no colour of the old 3D table (L brown; its black of the other wires is the L2 of now)
     ok(!wires.some(m => sameCol(m.color, '#7a4a24')), '3D: the old brown L is gone');
-    // the bands (em1): the tube of PE is cut into pieces of 24 mm of the two colours by turns — no second tube over it
+    // em4: the yellow stripes of PE run along the core (every second face of six), no extra rings and no second tube
     const mb = MB();
     wireTube(
       mb,
@@ -106,7 +106,7 @@ setTimeout(() => {
         Math.min(...m.pos.filter((_, i) => i % 3 === 2)),
         Math.max(...m.pos.filter((_, i) => i % 3 === 2))
       ]);
-    ok(JSON.stringify(bd) === '[[24,0,72],[24,24,96]]', 'the bands of PE: ' + JSON.stringify(bd));
+    ok(JSON.stringify(bd) === '[[6,0,96],[6,0,96]]', 'the stripes of PE: ' + JSON.stringify(bd));
     console.log('ALL OK');
   } catch (err) {
     console.log('ERR', err.stack);

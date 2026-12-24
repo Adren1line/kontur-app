@@ -1,5 +1,5 @@
 // em1 in a real browser: a panel of its own scene (no demo) — the enclosure and the devices by the models of tools/sc-din.py. Three stages by the distance, the limits of triangles (the rule of the owner:
-// a device ≤ 350 a module near, ≤ 40 in the middle, an enclosure ≤ 1500), nothing behind the cover is built while it is on, the models that were replaced are never asked for.
+// a device ≤ 1 500 a module near (em4), ≤ 40 in the middle, an enclosure ≤ 1500), nothing behind the cover is built while it is on, the models that were replaced are never asked for.
 // Pictures tests/out/em1-*.png. @timeout 600
 (async () => {
   try {
@@ -222,7 +222,7 @@
         ok(c4 > 300 && c4 <= 350 * 4, 'the cross module is light: ' + JSON.stringify(res['cross-bars'].parts));
         ok(res['cross-bars'].parts['Провода'] > 0, 'the wires of an old project come to it');
       }
-      // em3: the light bars N / PE and the place of the former conditional Wi-Fi device
+      // pb1: the terminals N / PE and the place of the former conditional Wi-Fi device
       const BU = [...A.slice(0, 2), ['nbus', '', 0], ['pebus', '', 0], ['wifi', '', 0], ...A.slice(6)];
       await run('bus', { box: 24, mount: 'flush', door: 'none', cover: false, mods: BU }, [
         ['all', 900, 0.3, 0.2],
@@ -231,11 +231,10 @@
       if (!ONLY || /bus/.test(ONLY)) {
         const q = res['bus-all'],
           sum = t => Object.entries(q.parts).reduce((a, [p, v]) => a + (t.test(p) ? v : 0), 0);
-        ok(
-          sum(/^(Шина (N|PE)$|Изолятор)/) > 300 && sum(/^(Шина (N|PE)$|Изолятор)/) <= 1000,
-          'the bars are light: ' + JSON.stringify(q.parts)
-        );
-        ok(sum(/Wi-Fi/) > 100 && sum(/Wi-Fi/) <= 500, 'the controller is light: ' + JSON.stringify(q.parts));
+        const n = sum(/^(Клеммы (N|PE)|Перемычка)$/);
+        ok(n > 300 && n <= 25000, 'the terminals: ' + n + ' ' + JSON.stringify(q.parts));
+        // em4: detailed near the camera (6 modules; the owner's limit is 1500 a module)
+        ok(sum(/Wi-Fi/) > 100 && sum(/Wi-Fi/) <= 2000, 'the controller is light: ' + JSON.stringify(q.parts));
       }
       await run(
         'media36',
@@ -286,7 +285,8 @@
         box > 0 && box <= 1500,
         'the enclosure with its door and rails: ' + box + ' ' + JSON.stringify(res['flush24-open'].parts)
       );
-      ok(res['flush24-close'].seen - box <= 350 * 23.5, 'the devices near: ' + res['flush24-close'].seen);
+      // em4: the detailed form near — up to 1 500 triangles a module, the light one in its place farther (`lite`), the middle stage and the far one as before
+      ok(res['flush24-close'].seen - box <= 1500 * 23.5, 'the devices near: ' + res['flush24-close'].seen);
       ok(
         res['flush24-mid'].seen <= box + 40 * A.length + 60,
         'the middle stage: ' + JSON.stringify(res['flush24-mid'])

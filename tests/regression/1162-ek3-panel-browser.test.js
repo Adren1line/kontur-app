@@ -1,4 +1,4 @@
-// Batch ek3 in a real browser (playwright): dist/kontur.html over http. The panel with the buses N / PE of IEK / TDM models, the comb bus over the breakers and the light cross module instead of the drawn ones:
+// Batch ek3 in a real browser (playwright): dist/kontur.html over http. The panel with the terminals N / PE (three kinds), the comb bus over the breakers and the light cross module instead of the drawn ones:
 // every model file is requested once; pictures tests/out/ek3-*.png; no page errors. KONTUR_BEFORE=1 + KONTUR_DIST=<old dist> builds the same scene from an old build: pictures tests/out/ek3-before-*.png.
 // @timeout 600
 (async () => {
@@ -17,8 +17,8 @@
     const PRE = BEFORE ? 'ek3-before-' : 'ek3-';
     fs.mkdirSync(OUT, { recursive: true });
     const THREE_DIR = process.env.THREE_DIR || '/tmp/three';
-    const IDS = ['em-shn-20', 'comb-1p-bus', 'em-kr-4p', 'em-av-1p', 'em-av-2p'];
-    const IDS2 = ['em-shn-8', 'em-shn-24', 'em-pen-24'];
+    const IDS = ['em-kl-25', 'em-rail-35', 'em-gr-1p', 'em-kr-4p', 'em-av-1p', 'em-av-2p'];
+    const IDS2 = ['em-bk-b18', 'em-sho-16'];
     if (!BEFORE)
       for (const id of IDS)
         ok(fs.existsSync(path.join(DIST, 'models', id + '.kmb')), id + ' is not built (npm run build)');
@@ -85,7 +85,6 @@
         await pg.locator('[data-visual3d]').screenshot({ path: path.join(OUT, PRE + name + '.png'), timeout: 180000 });
       };
       await pg.evaluate(() => {
-        window.__kontur.sample('flat');
         window.__kontur.setView('3d');
       });
       await idle();
@@ -129,9 +128,9 @@
       await cam(1500, -60, 1700, 1050, 0.7, 0.35);
       await shot('din-wide');
       await cam(1620, -60, 1825, 330, 0.55, 0.3);
-      await shot('bus-n');
+      await shot('terminals-row1');
       await cam(1620, -60, 1700, 330, 0.55, 0.3);
-      await shot('bus-pe');
+      await shot('terminals-row2');
       await cam(1400, -60, 1825, 330, 0.55, 0.3);
       await shot('comb-row1');
       // the same row without the wires: the comb bus over the breakers, from above and from the front
@@ -146,38 +145,32 @@
       await cam(1400, -60, 1830, 220, 0.75, 0.15);
       await shot('comb-side');
       await cam(1620, -60, 1825, 300, 0.4, 0.75);
-      await shot('bus-n-nowires');
+      await shot('terminals-nowires');
       await cam(1400, -60, 1575, 330, 0.55, 0.3);
       await shot('cross');
       await cam(1620, -60, 1825, 300, -0.8, 0.5);
-      await shot('bus-n-left');
-      // the other bars: 6 lines (TDM of 8 screws on both), then 23 lines (PEN of 24 on PE, ШНИ-24 on N)
-      const rowsPanel = rows =>
-        pg.evaluate(rows => {
-          const K = window.__kontur;
-          const P_ = K.S.x.panel;
-          let n = 1,
-            g = 1;
-          P_.mods = [];
+      await shot('terminals-left');
+      // the other two kinds of the terminals: the quick blocks on the rail, the open bars under the last row
+      for (const [bars, z] of [
+        ['quick', 1825],
+        ['open', 1500]
+      ]) {
+        await pg.evaluate(bars => {
+          const K = window.__kontur,
+            P_ = K.S.x.panel,
+            mk = (k, i, row) => ({ id: 'q' + i, k, r: '', g: k === 'mcb1' ? [i] : [], label: '', ...(row == null ? {} : { row }) });
           P_.autoW = true;
-          for (const [ri, row] of rows.entries())
-            for (const k of row)
-              P_.mods.push({ id: 'q' + n++, k, r: '', g: k === 'mcb1' ? [g++] : [], label: '', row: ri });
+          P_.bars = bars;
+          P_.mods = [mk('main2', 0, 0), ...Array.from({ length: 14 }, (_, i) => mk('mcb1', i + 1, i < 7 ? 0 : 1)), mk('nbus', 20), mk('pebus', 21)];
           K.changed();
-        }, rows);
-      const mc = n => Array(n).fill('mcb1');
-      await rowsPanel([[...mc(6), 'nbus', 'pebus']]);
-      await idle();
-      await pg.waitForTimeout(6000);
-      await cam(1560, -60, 1825, 330, 0.5, 0.3);
-      await shot('bus-tdm');
-      await rowsPanel([[...mc(8), 'pebus'], mc(8), [...mc(7), 'nbus']]);
-      await idle();
-      await pg.waitForTimeout(6000);
-      await cam(1600, -60, 1825, 330, 0.5, 0.3);
-      await shot('bus-pen');
-      await cam(1600, -60, 1575, 330, 0.5, 0.3);
-      await shot('bus-shni24');
+        }, bars);
+        await idle();
+        await pg.waitForTimeout(6000);
+        await cam(1500, -60, 1700, 900, 0.4, 0.2);
+        await shot('kind-' + bars);
+        await cam(1560, -60, z, 330, 0.5, 0.3);
+        await shot('kind-' + bars + '-close');
+      }
       if (!BEFORE) {
         for (const id of IDS2)
           ok(hits.filter(h => h === id + '.kmb').length === 1, id + ' is requested once: ' + hits.join());

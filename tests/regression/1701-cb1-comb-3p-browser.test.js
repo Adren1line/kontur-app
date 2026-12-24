@@ -18,7 +18,7 @@
     const PRE = 'cb1-';
     fs.mkdirSync(OUT, { recursive: true });
     const THREE_DIR = process.env.THREE_DIR || '/tmp/three';
-    const IDS = ['comb-3p-bus', 'comb-1p-bus', 'em-av-1p'];
+    const IDS = ['comb-3p-bus', 'em-gr-1p', 'em-av-1p'];
     if (!BEFORE)
       for (const id of IDS)
         ok(fs.existsSync(path.join(DIST, 'models', id + '.kmb')), id + ' is not built (npm run build)');
@@ -85,7 +85,6 @@
         await pg.locator('[data-visual3d]').screenshot({ path: path.join(OUT, PRE + name + '.png'), timeout: 180000 });
       };
       await pg.evaluate(() => {
-        window.__kontur.sample('flat');
         window.__kontur.setView('3d');
       });
       await idle();
@@ -150,7 +149,7 @@
       await pg.waitForTimeout(5000);
       await cam(1440, -60, 1830, 330, 0.55, 0.35);
       await shot('comb3-wires');
-      // row 1 back to 1P: the single-phase comb of the library (comb-1p-bus)
+      // row 1 back to 1P: the single-phase comb of the library (em-gr-1p)
       await pg.evaluate(() => {
         window.__kontur.S.x.panel.comb = { 0: '1p' };
         window.__kontur.S.x.panel.autoW = false;

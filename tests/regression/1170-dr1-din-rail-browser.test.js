@@ -17,7 +17,7 @@
     const PRE = BEFORE ? 'dr1-before-' : 'dr1-';
     fs.mkdirSync(OUT, { recursive: true });
     const THREE_DIR = process.env.THREE_DIR || '/tmp/three';
-    const IDS = ['comb-1p-bus', 'em-av-1p', 'em-av-2p', 'em-shn-12'];
+    const IDS = ['em-gr-1p', 'em-av-1p', 'em-av-2p', 'em-kl-25', 'em-rail-35'];
     if (!BEFORE)
       for (const id of IDS)
         ok(fs.existsSync(path.join(DIST, 'models', id + '.kmb')), id + ' is not built (npm run build)');
@@ -95,12 +95,11 @@
         await pg.locator('[data-visual3d]').screenshot({ path: path.join(OUT, PRE + name + '.png'), timeout: 180000 });
       };
       await pg.evaluate(() => {
-        window.__kontur.sample('flat');
         window.__kontur.setView('3d');
       });
       await idle();
       await pg.waitForTimeout(3000);
-      // the panel on the wall: two rows (a main breaker, breakers 1P, the bus N; the breakers 1P of 2P, the bus PE), the front cover off, the door off
+      // the panel on the wall: two rows (a main breaker, breakers 1P, the terminals N; the breakers 1P of 2P, the terminals PE), the front cover off, the door off
       await pg.evaluate(() => {
         const K = window.__kontur;
         K.S.ents.length = 0;

@@ -1,3 +1,9 @@
+newmtl near_3a3e44
+Kd 0.2275 0.2431 0.2667
+d 1
+newmtl near_a9adb1
+Kd 0.6627 0.6784 0.6941
+d 1
 newmtl near_f1f1ec
 Kd 0.9451 0.9451 0.9255
 d 1
@@ -10,10 +16,46 @@ d 1
 newmtl near_8f959b
 Kd 0.5608 0.5843 0.6078
 d 1
-newmtl near_3a3e44
+newmtl near_f0be1c
+Kd 0.9412 0.7451 0.1098
+d 1
+newmtl near_b98f0d
+Kd 0.7255 0.5608 0.0510
+d 1
+newmtl near_3a3f46
+Kd 0.2275 0.2471 0.2745
+d 1
+newmtl near_d8483a
+Kd 0.8471 0.2824 0.2275
+d 1
+newmtl near_e0a92c
+Kd 0.8784 0.6627 0.1725
+d 1
+newmtl near_3fae5a
+Kd 0.2471 0.6824 0.3529
+d 1
+newmtl near_c4c6c2
+Kd 0.7686 0.7765 0.7608
+d 1
+newmtl near_3b4048
+Kd 0.2314 0.2510 0.2824
+d 1
+newmtl lite_f1f1ec
+Kd 0.9451 0.9451 0.9255
+d 1
+newmtl lite_5d6166
+Kd 0.3647 0.3804 0.4000
+d 1
+newmtl lite_2f3338
+Kd 0.1843 0.2000 0.2196
+d 1
+newmtl lite_8f959b
+Kd 0.5608 0.5843 0.6078
+d 1
+newmtl lite_3a3e44
 Kd 0.2275 0.2431 0.2667
 d 1
-newmtl near_f0be1c
+newmtl lite_f0be1c
 Kd 0.9412 0.7451 0.1098
 d 1
 newmtl mid_f1f1ec
@@ -25,15 +67,15 @@ d 1
 newmtl mid_5d6166
 Kd 0.3647 0.3804 0.4000
 d 1
-newmtl near_d8483a
+newmtl lite_d8483a
 Kd 0.8471 0.2824 0.2275
 d 1
-newmtl near_e0a92c
+newmtl lite_e0a92c
 Kd 0.8784 0.6627 0.1725
 d 1
-newmtl near_3fae5a
+newmtl lite_3fae5a
 Kd 0.2471 0.6824 0.3529
 d 1
-newmtl near_3b4048
+newmtl lite_3b4048
 Kd 0.2314 0.2510 0.2824
 d 1

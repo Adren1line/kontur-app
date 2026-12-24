@@ -18,9 +18,8 @@
     ok(ringFor(2.5, 4.8).type === 'KYK-502' && ringFor(1, 4.8).type === 'KYK-501' && ringFor(4, 4.8).type === 'KYK-506', 'the smallest hole A >= the screw (M5: 5.3)');
     ok(ringFor(2.5, 8).type === 'KYK-802' && ringFor(4, 12).type === 'KYK-1206' && ringFor(4, 20).type === 'KYK-1206', 'a bigger screw, the largest of the group');
     ok(ringFor(10) === null, 'above 6 mm² the table has no lug');
-    ok(lugKindOf({ bus: 'nbus' }) === 'ring' && lugKindOf({ x: 1 }) === 'ferrule', 'the bus screw — a ring, a clamp — a ferrule');
     // the contour and the faces of the plate are the model's now (tests 1190, 1191: sizes, orientation, mesh)
-    // the lugs of a panel: ferrules on the clamps, rings on the bus screws, the section by the cable of the group
+    // the lugs of a panel: ferrules, the section by the cable of the group
     S.x.panel.box = 0;
     S.x.panel.mods = [
       { id: uid(), k: 'main2', r: 'C40', g: [], label: '' },
@@ -35,10 +34,8 @@
     ];
     const L = panelLayout();
     const lugs = panelLugs(L);
-    const fer = lugs.filter(l => l.kind === 'ferrule'),
-      ring = lugs.filter(l => l.kind === 'ring' || l.kind === 'fork'); // ew2: neighbouring rings that overlap on the bar become forks (test 983)
-    ok(fer.length > 0 && ring.length > 0, 'both kinds: ' + fer.length + ' / ' + ring.length);
-    ok(ring.every(l => /\|bus$/.test(l.key)) && fer.every(l => /\|[tb]$/.test(l.key)), 'rings on the buses only');
+    const fer = lugs;
+    ok(fer.length > 6 && fer.every(l => l.kind === 'ferrule' && /\|([tb]|bus)$/.test(l.key)), 'a ferrule on every end, the terminals N / PE too: ' + fer.length);
     ok(fer.some(l => l.row.mm2 === 1.5) && fer.some(l => l.row.mm2 === 2.5), 'the section by the group cable: 1,5 and 2,5');
     // the specification: separate rows, switched off by the flag
     const rows = () => specRowsPriced().filter(r => /Щит/.test(r.sec) && /аконечник/.test(r.name));
@@ -47,7 +44,6 @@
     LUGS.spec = true;
     const R = rows();
     ok(R.some(r => /Наконечник втулочный изолированный 2,5 мм²/.test(r.name) && r.u === 'шт'), 'ferrule row: ' + R.map(r => r.name).join(' | '));
-    ok(R.some(r => /Наконечник кольцевой изолированный 2,5–6 мм², под винт M5 \(KYK-506\)/.test(r.name) || /Наконечник (кольцевой|вилочный) изолированный/.test(r.name)), 'screw lug row');
     ok(R.reduce((a, r) => a + r.q, 0) === lugs.length, 'the count = the number of the wire ends at terminals: ' + lugs.length);
     LUGS.spec = false;
     ok(rows().length === 0, 'switched off by the flag');

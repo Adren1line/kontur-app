@@ -8,7 +8,7 @@ Upgrades older project data (fields added in later versions) when a project is l
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `migrate` | 15 | э | (plumbing 5, building 4, electrical 3, hvac 2, drafting 1, finishes 1, furniture 1) |
+| `migrate` | 15 | э | (plumbing 5, building 4, electrical 4, hvac 2, drafting 1, finishes 1, furniture 1) |
 | `xMigrate` | 22 | э | Runs every registered migration (called by restore()) (samples 1) |
 | `migrate.step(order 40)` | 26 | — |  |
 | `migrate.step(order 70)` | 31 | — |  |
@@ -52,7 +52,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 |---|---|---|---|
 | `CATS` | 12 | э | categories & document (io 1, samples 1, shell 1) |
 | `catColor` | 40 | э | (samples 1, shell 1) |
-| `S` | 41 | э | (building 39, electrical 31, plumbing 27, shell 22, views 18, hvac 16, drafting 14, finishes 8, furniture 8, io 8, mep 7, view3d 7, agent 4, network 4, routing 4, samples 4, spec 4, view2d 4, assembly 2, commands 2, checks 1, heating 1, uikit 1) |
+| `S` | 41 | э | (building 39, electrical 30, plumbing 27, shell 22, views 18, hvac 16, drafting 14, finishes 8, furniture 8, io 8, mep 7, view3d 7, agent 4, network 4, routing 4, samples 4, spec 4, view2d 4, assembly 2, commands 2, checks 1, heating 1, uikit 1) |
 | `view` | 55 | э | The plan view: x, y — the world point at the screen centre (mm), k — px per mm, a — screen angle (rad, the model turned counter-clockwise o… (building 16, views 8, electrical 7, hvac 7, finishes 6, drafting 5, furniture 5, plumbing 4, view2d 4, network 3, routing 3, shell 3, commands 2, io 2, assembly 1, heating 1) |
 | `newAnnoRot` | 57 | э | Angle (rad) a new text or callout gets: horizontal on the turned plan screen, i.e. minus the screen angle (0 on sheets) (commands 1, drafting 1) |
 | `modes` | 60 | э | (shell 3, view2d 2, view3d 1, views 1) |
@@ -147,7 +147,7 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `guardChange` | 32 | э | fn(lastUndoStep) -> message\|null: runs first in changed(); a message means the change was rolled back (structGuard) (building 1) |
 | `afterAdd` | 34 | э | fn(e) runs after addEnt() has added e and called changed() (building 1, checks 1, hvac 1) |
 | `afterRestore` | 36 | э | fn() runs at the end of restore(), after the project has been loaded and migrated (mep 2, building 1, view2d 1, views 1) |
-| `say` | 37 | — |  |
+| `say` | 37 | э | (electrical 1) |
 | `KEY` | 42 | э | persistence & undo (shell 1) |
 | `snapshot` | 43 | э | (shell 3, io 1) |
 | `restoreState` | 59 | э | True while restore() runs for the same document (undo, redo, rollback): the plan view is kept, not read from the file (view2d 1) |

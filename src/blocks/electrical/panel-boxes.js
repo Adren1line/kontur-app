@@ -5,7 +5,7 @@
  * `meta`: mount — how it is mounted (`PBOX_MOUNT`), mod — modules, rows × per (cap — the places of a row with the spare ones), z — the axes of the rails from the middle of the box,
  * W × H × D, back — the plane of its back (0 — on the wall, more — in the wall), rail — the flange faces of the rails (y, from the face of the wall, into the wall +),
  * frame [W, H, how far it stands out], niche { brick, gkl: [W, H, depth] } (est — the maker gives none), door { w, h, x, y } — its hinge is at x, y.
- * Parts of a model: box, frame, cover, rail, door.
+ * Parts of a model: box, frame, cover, door; the rails are drawn by the panel (`rail3D`).
  */
 import { libModel, libModelPut, libModelsOf } from '../catalog/index.js';
 
@@ -48,7 +48,7 @@ export function boxNicheOf(meta, gkl) {
   return q ? { W: q[0], H: q[1], D: q[2] } : null;
 }
 /**
- * Draws an enclosure (y — from the face of the wall, z0 — its bottom): the box, the frame, the rails, the cover, the door open by 105° or closed. Until the model is loaded —
+ * Draws an enclosure (y — from the face of the wall, z0 — its bottom): the box, the frame, the cover, the door open by 105° or closed. Until the model is loaded —
  * a block of the size of the enclosure (an open one — its back and the edge).
  * @param {object} mb mesh builder
  * @param {object} rec library record
@@ -71,7 +71,6 @@ export function box3D(mb, rec, z0, o) {
     put = (id, map) => m.parts[id] && libModelPut(mb, m, [id], map, false, undefined, true, { ownLod: true });
   put('box', at);
   put('frame', at);
-  put('rail', at);
   if (o.cover) put('cover', at);
   if (!M.door || o.door === 'none') return;
   if (o.door === 'closed') return void put('door', at);

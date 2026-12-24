@@ -122,7 +122,8 @@ const HTML_FN = new Set([
   'modPhaseHTML',
   'groupPhaseCell',
   'combNSvg',
-  'feedInSvg'
+  'feedInSvg',
+  'stripSvg'
 ]);
 const SAFE_ID = new Set(['undefined', 'NaN', 'Infinity']);
 const DATA_RE = /^(S|e|ent|cfg|c|x|it|a|run|r|n|s|l|z|w|o|m|d|g|gr|p|st|v|k|sh|item|f)\b[.[]/;

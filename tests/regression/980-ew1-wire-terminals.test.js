@@ -86,8 +86,12 @@
     ok(fer.length > 0, 'ferrules are built');
     const used = new Set();
     for (const w of panelLugs(L0)) if (w.kind === 'ferrule') used.add(w.key);
+    const combed = new Set(panelCombRuns(L0).flatMap(c => c.ids));
     for (const key of used) {
-      const e = E1.get(key);
+      const e = { ...E1.get(key) };
+      // em4: under a single-row comb the wire goes into the window before the pin
+      if (e.out > 0 && combed.has(key.split('|')[0])) e.y -= COMB1.wire;
+      if (e.front) continue; // a clamp taken from the face: the ferrule stands along the depth (test 1990)
       // the vertices of the ferrules round the window: their middle is the axis of the window (±1 mm)
       let sx = 0,
         sy = 0,

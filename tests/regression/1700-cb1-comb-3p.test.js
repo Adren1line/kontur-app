@@ -37,7 +37,7 @@
       'numbers of the drawing / EKF'
     );
     ok(r3.art === 'уточнить', 'the article is not invented');
-    ok(recs.find(r => r.id === 'comb-1p-bus').meta.kinds.join() === 'comb', 'the 1P comb stays');
+    ok(recs.find(r => r.id === 'em-gr-1p').meta.kinds.join() === 'comb', 'the 1P comb stays');
     // ---- the choice
     ok(
       combPhases(['mcb1', 'mcb1']) === 1 && combPhases(['mcb1', 'mcb3']) === 3 && combPhases(['mcb4']) === 3,
@@ -167,8 +167,8 @@
     const cap = rows.find(r => r.name === 'Заглушка торцевая для шины 3P');
     ok(cap && cap.q === 2, 'two end caps');
     ok(
-      rows.some(r => /Шины N и PE, гребёнка \(комплект\)/.test(r.name)),
-      'the kit line is as it was'
+      !rows.some(r => /Шина-гребёнка 1P \(комплект\)/.test(r.name)),
+      'no 1P comb — no line of it'
     );
     // the bars of 1 m: 54 poles a bar (EKF pin-03-63)
     const s2 = comb3Spec([30, 30, 20]);

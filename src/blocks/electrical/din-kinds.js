@@ -9,8 +9,9 @@
  * poles — the clamps along the row (absent — one per module, up to four); des — the letters of the designation (GOST 2.710); m — the id of the model, or
  * { width: id }; look — the face on the drawing (din-modules.js moduleSvg), short — the text of its plate, scr — the text on the screen; col — the colour in the list;
  * lab — the text printed on the face instead of the poles (3D); lev — the colour of the lever on the drawing (absent — almost black, as of a breaker); sch — the scheme: [symbol (`dinSchemeSvg`), clamps on top, clamps at the bottom]; hid — not offered (old projects only).
+ * mk — the data of the sample printed on the face (din-print.js): ue — the voltage, V; icn — the breaking capacity, A, cls — the class of limitation; hz; rc — the type of the residual current;
  * role — what the wiring takes it for: 'main' the input device, 'head' the input chain, 'sur' a surge arrester (parallel to the chain), 'rcd' an RCD of the groups,
- * 'brk' a breaker of a group (a comb joins such ones), 'nl' its last pole is N, 'ph3' the first three poles are L1, L2, L3, 'bus' a bus bar, 'blank' a free place.
+ * 'brk' a breaker of a group (a comb joins such ones), 'nl' its last pole is N, 'ph3' the first three poles are L1, L2, L3, 'bus' the terminals N / PE (panel-strips.js), 'blank' a free place.
  */
 /** Groups of the choice of a device: [key, name]. */
 export const DIN_GROUPS = [
@@ -81,7 +82,8 @@ export const DIN_KINDS = [
     short: 'АВ',
     col: '#d0443a',
     role: ['main', 'head'],
-    sch: ['brk', '1 3', '2 4']
+    sch: ['brk', '1 3', '2 4'],
+    mk: { ue: 400, icn: 6000, cls: 3 }
   },
   {
     k: 'mcb1',
@@ -98,7 +100,8 @@ export const DIN_KINDS = [
     look: 'brk',
     short: 'АВ',
     role: ['brk'],
-    sch: ['brk', '1', '2']
+    sch: ['brk', '1', '2'],
+    mk: { ue: 230, icn: 6000, cls: 3 }
   },
   {
     k: 'mcb1n',
@@ -132,7 +135,8 @@ export const DIN_KINDS = [
     look: 'brk',
     short: 'АВ',
     role: ['brk'],
-    sch: ['brk', '1 3', '2 4']
+    sch: ['brk', '1 3', '2 4'],
+    mk: { ue: 400, icn: 6000, cls: 3 }
   },
   {
     k: 'mcb3',
@@ -149,7 +153,8 @@ export const DIN_KINDS = [
     look: 'brk',
     short: 'АВ',
     role: ['brk', 'ph3'],
-    sch: ['brk', '1 3 5', '2 4 6']
+    sch: ['brk', '1 3 5', '2 4 6'],
+    mk: { ue: 400, icn: 6000, cls: 3 }
   },
   {
     k: 'mcb4',
@@ -167,7 +172,8 @@ export const DIN_KINDS = [
     short: 'АВ',
     col: '#d0443a',
     role: ['main', 'head', 'brk', 'ph3'],
-    sch: ['brk', '1 3 5 7', '2 4 6 8']
+    sch: ['brk', '1 3 5 7', '2 4 6 8'],
+    mk: { ue: 400, icn: 6000, cls: 3 }
   },
   {
     k: 'uzo',
@@ -185,7 +191,8 @@ export const DIN_KINDS = [
     short: 'УЗО',
     col: '#3a6fd8',
     role: ['rcd'],
-    sch: ['rcd', '1 N', '2 N']
+    sch: ['rcd', '1 N', '2 N'],
+    mk: { ue: 230, hz: 50, rc: 'AC' }
   },
   {
     k: 'uzoA',
@@ -204,7 +211,8 @@ export const DIN_KINDS = [
     short: 'УЗО',
     col: '#3a6fd8',
     role: ['rcd'],
-    sch: ['rcd', '1 N', '2 N']
+    sch: ['rcd', '1 N', '2 N'],
+    mk: { ue: 230, hz: 50, rc: 'A' }
   },
   {
     k: 'uzoF',
@@ -223,7 +231,8 @@ export const DIN_KINDS = [
     short: 'УЗО',
     col: '#3a6fd8',
     role: ['head'],
-    sch: ['rcd', '1 N', '2 N']
+    sch: ['rcd', '1 N', '2 N'],
+    mk: { ue: 230, hz: 50, rc: 'AC' }
   },
   {
     k: 'uzo4',
@@ -241,7 +250,8 @@ export const DIN_KINDS = [
     short: 'УЗО',
     col: '#3a6fd8',
     role: ['rcd', 'ph3'],
-    sch: ['rcd', '1 3 5 N', '2 4 6 N']
+    sch: ['rcd', '1 3 5 N', '2 4 6 N'],
+    mk: { ue: 400, hz: 50, rc: 'AC' }
   },
   {
     k: 'rcbo',
@@ -260,7 +270,8 @@ export const DIN_KINDS = [
     short: 'АВДТ',
     col: '#3a6fd8',
     role: ['brk', 'nl'],
-    sch: ['rcbo', '1 N', '2 N']
+    sch: ['rcbo', '1 N', '2 N'],
+    mk: { ue: 230, hz: 50, rc: 'AC' }
   },
   {
     k: 'afdd',
@@ -924,26 +935,28 @@ export const DIN_KINDS = [
   // --- bars and terminals
   {
     k: 'nbus',
-    n: 'Шина N на DIN-рейку',
+    n: 'Клеммы N',
     g: 'bus',
-    art: 'ШН',
-    w: 4,
+    art: 'КЛ',
+    p: 'N',
+    w: 2,
     r: '',
     des: 'XN',
     look: 'bus',
-    col: '#c8a24a',
+    col: '#2f6fd6',
     role: ['bus']
   },
   {
     k: 'pebus',
-    n: 'Шина PE на DIN-рейку',
+    n: 'Клеммы PE',
     g: 'bus',
-    art: 'ШЗ',
-    w: 4,
+    art: 'КЛ',
+    p: 'PE',
+    w: 2,
     r: '',
     des: 'XPE',
     look: 'bus',
-    col: '#c8a24a',
+    col: '#b9c22e',
     role: ['bus']
   },
   {
@@ -1014,12 +1027,10 @@ export const dinRole = (k, role) => ((KIND_BY.get(k) || {}).role || []).includes
 /**
  * The internal article of a device: ЭМ-<kind>-<poles>-<rating>[-<tail>] — ЭМ-АВ-1P-C16, ЭМ-УЗО-2P-40/30-A, ЭМ-АВДТ-1P+N-C16/30; built from the properties, never entered.
  * The width is named when the kind has several and this one is not the usual one: ЭМ-АВДТ-1P+N-C16/30-1М.
- * A bus bar is named by the number of its screws: ЭМ-ШН-12 (N), ЭМ-ШЗ-12 (PE).
  * @param {{k:string, r?:string, wd?:number}} m device of the panel
- * @param {number} [n] the screws of the chosen bar (`busPick`; din-modules.js `modArt` gives them)
  * @returns {string}
  */
-export function dinArt(m, n) {
+export function dinArt(m) {
   const q = KIND_BY.get(m.k);
   if (!q) return '';
   const r = (String(m.r || '').match(/[A-ZА-Я]?\d+(?:[.,]\d+)?/g) || []).join('/'),
@@ -1027,5 +1038,5 @@ export function dinArt(m, n) {
       q.wv && q.wv.includes(+m.wd) && +m.wd !== q.w && !(q.rw && q.rw[+m.wd] !== q.rw[q.w])
         ? String(+m.wd).replace('.', ',') + 'М'
         : '';
-  return ['ЭМ', q.art, q.p, r, n, q.sfx, wd].filter(Boolean).join('-');
+  return ['ЭМ', q.art, q.p, r, q.sfx, wd].filter(Boolean).join('-');
 }

@@ -1,0 +1,39 @@
+newmtl ins_2f6fd6
+Kd 0.1843 0.4353 0.8392
+d 1
+newmtl leg_2f6fd6
+Kd 0.1843 0.4353 0.8392
+d 1
+newmtl str_2f6fd6
+Kd 0.1843 0.4353 0.8392
+d 1
+newmtl pit_17468f
+Kd 0.0902 0.2745 0.5608
+d 1
+newmtl near_2f3338
+Kd 0.1843 0.2000 0.2196
+d 1
+newmtl acc_3f7bdc
+Kd 0.2471 0.4824 0.8627
+d 1
+newmtl acc_2f3338
+Kd 0.1843 0.2000 0.2196
+d 1
+newmtl mid_2f6fd6
+Kd 0.1843 0.4353 0.8392
+d 1
+newmtl mid_3f7bdc
+Kd 0.2471 0.4824 0.8627
+d 1
+newmtl far_2f6fd6
+Kd 0.1843 0.4353 0.8392
+d 1
+newmtl met_b3b0a9
+Kd 0.7020 0.6902 0.6627
+d 1
+newmtl wht_f7f8f4
+Kd 0.9686 0.9725 0.9569
+d 1
+newmtl met_8f959b
+Kd 0.5608 0.5843 0.6078
+d 1

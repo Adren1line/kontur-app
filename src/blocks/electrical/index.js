@@ -13,6 +13,8 @@ export { nearestWallFace } from './dev-host.js';
 export { SER_OWN, defBlk, serKey, shade } from './device-series.js';
 export { blkBoxes3D, blkMeshes } from './devices-3d.js';
 export { DEF_MODS, MOD2K, MODK, blkPanel, drawBlkPosts, keyName, postMods } from './devices.js';
+export { dinArt, dinKind, dinRole } from './din-kinds.js';
+export { DIN_FINE, dinStages, modPoles } from './din-modules.js';
 export {
   elecColorBySet,
   elecConduitClipsSet,

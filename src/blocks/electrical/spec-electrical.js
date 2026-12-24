@@ -12,9 +12,10 @@ import { DEVK, sizeWH, wireLen } from '../routing/index.js';
 import { specSection } from '../spec/index.js';
 import { boxEndsLen, devBackbox } from './backboxes.js';
 import { combNSpec } from './comb-n.js';
-import { dinKind } from './din-kinds.js';
-import { comb3Spec, modArt, modelSpecTail } from './din-modules.js';
+import { dinKind, dinRole } from './din-kinds.js';
+import { comb3Spec, modArt } from './din-modules.js';
 import { boxArt } from './panel-boxes.js';
+import { stripParts } from './panel-strips.js';
 import { feedInPoints, panelLugs } from './panel-wiring.js';
 import { panelBox, panelCombRuns } from './panel.js';
 import { psuSpec } from './power-supplies.js';
@@ -109,24 +110,24 @@ specSection('panel', {
       put(S_, 'box', { name: `${box.name}, ${boxArt(box)}`, u: 'шт' }, r => {
         r.q = 1;
       });
-      for (const m of S.x.panel.mods)
+      for (const m of S.x.panel.mods.filter(q => !dinRole(q.k, 'bus')))
         put(
           S_,
           modArt(m, S.x.panel.mods) || m.k + m.r,
           {
-            name: [
-              `${(dinKind(m.k) || { n: m.k }).n} ${m.r || ''}`.trim() + modelSpecTail(m.k, S.x.panel.mods),
-              modArt(m, S.x.panel.mods)
-            ]
+            name: [`${(dinKind(m.k) || { n: m.k }).n} ${m.r || ''}`.trim(), modArt(m, S.x.panel.mods)]
               .filter(Boolean)
               .join(', '),
             u: 'шт'
           },
           r => r.q++
         );
-      put(S_, 'bus', { name: 'Шины N и PE, гребёнка (комплект)', u: 'шт' }, r => {
-        r.q = 1;
-      });
+      // the terminals N and PE by their parts (panel-strips.js)
+      for (const q of stripParts()) put(S_, q.art, { name: `${q.name}, ${q.art}`, u: 'шт' }, r => (r.q += q.q));
+      if (panelCombRuns().some(c => c.ph === 1))
+        put(S_, 'comb1', { name: 'Шина-гребёнка 1P (комплект)', u: 'шт' }, r => {
+          r.q = 1;
+        });
       // the 3P comb bus: bars of 1 m for the pieces of the rows and the end caps (din-modules.js comb3Spec)
       const c3 = comb3Spec(
         panelCombRuns()

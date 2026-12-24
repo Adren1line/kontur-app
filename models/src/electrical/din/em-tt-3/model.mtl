@@ -7,6 +7,9 @@ d 1
 newmtl near_2f3338
 Kd 0.1843 0.2000 0.2196
 d 1
+newmtl near_5d6166
+Kd 0.3647 0.3804 0.4000
+d 1
 newmtl near_8f959b
 Kd 0.5608 0.5843 0.6078
 d 1
@@ -24,4 +27,22 @@ Kd 0.1843 0.5412 0.2902
 d 1
 newmtl far_3b4048
 Kd 0.2314 0.2510 0.2824
+d 1
+newmtl lite_2f8a4a
+Kd 0.1843 0.5412 0.2902
+d 1
+newmtl lite_3b4048
+Kd 0.2314 0.2510 0.2824
+d 1
+newmtl lite_2f3338
+Kd 0.1843 0.2000 0.2196
+d 1
+newmtl lite_8f959b
+Kd 0.5608 0.5843 0.6078
+d 1
+newmtl lite_3a3e44
+Kd 0.2275 0.2431 0.2667
+d 1
+newmtl lite_9aa0a6
+Kd 0.6039 0.6275 0.6510
 d 1

@@ -7,3 +7,6 @@ d 1
 newmtl far_e6e7e3
 Kd 0.9020 0.9059 0.8902
 d 1
+newmtl lite_e6e7e3
+Kd 0.9020 0.9059 0.8902
+d 1

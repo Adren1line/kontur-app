@@ -34,7 +34,7 @@ export const guardChange = fn => changeGuards.push(fn);
 export const afterAdd = (fn, order = 50) => orderedAdd(addHooks, fn, order);
 /** fn() runs at the end of restore(), after the project has been loaded and migrated. */
 export const afterRestore = (fn, order = 50) => orderedAdd(restoreHooks, fn, order);
-const say = (msg, bad) => {
+export const say = (msg, bad) => {
   if (uiHooks.log) uiHooks.log(msg, bad);
 };
 

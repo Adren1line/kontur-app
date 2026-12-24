@@ -1,0 +1,12 @@
+newmtl near_e0602a
+Kd 0.8784 0.3765 0.1647
+d 1
+newmtl near_9c3f18
+Kd 0.6118 0.2471 0.0941
+d 1
+newmtl mid_e0602a
+Kd 0.8784 0.3765 0.1647
+d 1
+newmtl far_e0602a
+Kd 0.8784 0.3765 0.1647
+d 1

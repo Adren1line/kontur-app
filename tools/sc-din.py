@@ -18,8 +18,12 @@ def cross(a, b): return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a
 def area(P): return sum(P[i][0] * P[(i + 1) % len(P)][1] - P[(i + 1) % len(P)][0] * P[i][1] for i in range(len(P))) / 2
 
 
+DET = False      # подробный проход: те же построители дают ступень near (em4), без него — лёгкую lite
+
+
 def ngon(cx, cy, r, n, a0=None):
     """Многоугольник той же площади, что круг."""
+    if DET and n <= 12: n = {5: 10, 6: 12, 8: 16, 12: 28}.get(n, n)
     k = math.sqrt(math.pi / (n / 2 * math.sin(2 * math.pi / n))); a0 = math.pi / n if a0 is None else a0
     return [(cx + r * k * math.cos(a0 + 2 * math.pi * i / n), cy + r * k * math.sin(a0 + 2 * math.pi * i / n)) for i in range(n)]
 
@@ -81,7 +85,8 @@ class Model:
                 a, b = h[i], h[(i + 1) % len(h)]
                 if wc: self.quad(st, wc, W(a), W(b), W(b, dep), W(a, dep))
             if bc:
-                for i in range(1, len(h) - 1): self.tri(st, bc, W(h[0], dep), W(h[i], dep), W(h[i + 1], dep))
+                P2, T2 = earcut(h, [])
+                for t in T2: self.tri(st, bc, *[W(P2[i], dep) for i in t])
 
     def ext(self, st, col, prof, x0, x1, caps=(1, 1), skip=(), holes=(), sc=None):
         """Боковой профиль [(d, z)] против часовой, выдавленный по x. skip — рёбра без грани; holes — ямки [(вид 'f' | 't' | 'b', контур, глубина, стенки, дно)]:
@@ -110,9 +115,10 @@ class Model:
         for t in T:
             if caps[0]: self.tri(st, col, *[q(x0, P[i]) for i in t])
             if caps[1]: self.tri(st, col, *[q(x1, P[i]) for i in t[::-1]])
-        if st in ('near', 'door', 'ins') and sc is not False: self.sc.append(('ext', prof, x0, x1, [h for h in holes]))
+        if st in ('near', 'door', 'ins', 'bar', 'pin', 'cap') and sc is not False: self.sc.append(('ext', prof, x0, x1, [h for h in holes]))
 
     def box(self, st, col, x0, x1, d0, d1, z0, z1, back=False):
+        if DET and st == 'near' and not back and min(x1 - x0, d1 - d0, z1 - z0) > 1.4: return slab(self, col, rect(d0, z0, d1, z1), x0, x1, 0.35, skip=(3,))
         self.ext(st, col, rect(d0, z0, d1, z1), x0, x1, skip=() if back else (3,))
 
     def flat(self, st, col, x0, x1, d, z0, z1):
@@ -183,6 +189,13 @@ def level(prof, z):
 
 def body(m, prof, w, screws=(), holes=(), seams=(), mid=None, lever=None, col=WHITE, latch=True, foot=-45.6):
     """Корпус: профиль на всю ширину, винты с крестом, окна проводов, швы полюсов, защёлка; средняя ступень (≤ 40 треугольников) и брусок."""
+    zs = sorted(p[1] for p in prof); dmax = max(p[0] for p in prof); fr = [p for p in prof if p[0] > dmax - 2.6]; n0, n1 = min(p[1] for p in fr), max(p[1] for p in fr); sh = level(prof, n1 + 2); sl = level(prof, n0 - 2)
+    # места печати на плечах: полоса у шейки, свободная от винтов и колодок
+    up = min([z - r for _, z, r in map(lambda s: (tuple(s) + (3.55,))[:3], screws) if z > n1] + [p[1] for p in prof if p[1] > n1 + 1 and p[0] < sh - 1 and p[0] > 1] + [zs[-1]])
+    dn = max([z + r for _, z, r in map(lambda s: (tuple(s) + (3.55,))[:3], screws) if z < n0] + [p[1] for p in prof if p[1] < n0 - 1 and p[0] < sl - 1 and p[0] > 1] + [zs[0]])
+    m.info = {'w': w, 'neck': dmax, 'n': (n0, n1), 'z': (zs[0], zs[-1]), 't': (n1 + 0.5, min(up - 0.3, n1 + 6), sh), 'b': (max(dn + 0.3, n0 - 6), n0 - 0.5, sl)}
+    m.info['col'] = col
+    if DET: return body_d(m, prof, w, screws, holes, seams, lever, col, latch, foot)
     S = [screw(*s) for s in screws]
     m.ext('near', col, prof, 0, w, holes=[s[0] for s in S if s[1][2] > 2.5] + list(holes))
     for _, (x, z, r) in S:
@@ -200,6 +213,26 @@ def body(m, prof, w, screws=(), holes=(), seams=(), mid=None, lever=None, col=WH
     m.ext('mid', col, P, 0, w, skip=(7,), sc=False)
     if lever: m.box('mid', lever[5] if len(lever) > 5 else LEV, lever[0], lever[1], lever[2], lever[3], *lever[4])
     m.box('far', col, 0, w, 0, dmax, zs[0], zs[-1])
+
+
+def body_d(m, prof, w, screws, holes, seams, lever, col, latch, foot):
+    """Корпус подробной ступени: скруглённая шейка, фаски по торцам, винты в колодцах, пластины в окнах зажимов, защёлка с вырезом."""
+    A = neck(prof); H = []; zs = sorted(p[1] for p in prof)
+    for s in screws:
+        x, z, r = (tuple(s) + (3.55,))[:3]; d = level(prof, z); lo, hi = [(min(a[1], b[1]), max(a[1], b[1])) for a, b in zip(prof, prof[1:] + prof[:1]) if abs(a[0] - b[0]) < 0.8 and abs(max(a[0], b[0]) - d) < 0.9 and min(a[1], b[1]) < z < max(a[1], b[1])][0]
+        if z - r < lo + 0.1 or z + r > hi - 0.1 or x - r < 0.5 or x + r > w - 0.5: r = min(z - lo, hi - z, x - 0.4, w - 0.4 - x) - 0.15
+        if r > 1.1: H.append(dscrew(m, x, z, d, r, 16 if r > 2.8 else 12, 2.6 if r > 2.8 else 1.9))
+    for h in holes:
+        H.append(h); k, P, dep = h[:3]
+        if k in 'tb' and dep >= 7 and len(P) == 4:
+            x0, x1, d0, d1 = min(p[0] for p in P), max(p[0] for p in P), min(p[1] for p in P), max(p[1] for p in P); zf = max(zs) if k == 't' else min(zs); sg = -1 if k == 't' else 1
+            top = [b[1] for a, b in zip(prof, prof[1:] + prof[:1]) if abs(a[1] - b[1]) < 0.8 and min(a[0], b[0]) < (d0 + d1) / 2 < max(a[0], b[0])]; zf = max(top) if k == 't' else min(top)
+            if x1 - x0 > 3 and d1 - d0 > 4: m.ext('near', '#a9adb1', rect(d1 - 1.5, *sorted((zf + sg * 3.5, zf + sg * 7.9)), ) if False else [(d1 - 1.5, min(zf + sg * 3.5, zf + sg * 7.9)), (d1 - 0.4, min(zf + sg * 3.5, zf + sg * 7.9)), (d1 - 0.4, max(zf + sg * 3.5, zf + sg * 7.9)), (d1 - 1.5, max(zf + sg * 3.5, zf + sg * 7.9))], x0 + 0.4, x1 - 0.4, sc=False)
+    slab(m, col, A, 0, w, 0.35, holes=H); i = m.info
+    for x in seams:
+        for z0, z1, d in ((i['n'][1], zs[-1], i['t'][2]), (i['n'][0] + 2, i['n'][1] - 2, i['neck']), (zs[0], i['n'][0], i['b'][2])): m.flat('near', '#8f938f', x - 0.16, x + 0.16, d + 0.05, z0, z1)
+    if latch and foot < zs[0] - 2:
+        for x in ([w / 2] if w < 46 else [w / 6, w * 5 / 6]): foot_(m, x, foot, zs[0], min(5.7, w / 2 - 0.6))
 
 
 def port(i, x, d, zt, zb, s=(7.4, 8.4), xb=None, db=None):
@@ -233,6 +266,122 @@ def breaker(n, holes_d=17.0):
     return m, w, {'label': [1.6, 60, 1.5, P_ - 1.6, 20.5]}, [p for i, x in enumerate(xs) for p in port(i, x, holes_d, 40.4, -40.3)]
 
 
+# ------------------------------------------------------------------ подробная ступень (em4): до 1500 треугольников на модуль; прежняя лёгкая форма — ступень lite
+def arcz(cd, cz, r, a0, a1, n): return [(cd + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cz + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+
+
+def inset(P, c):
+    """Профиль, сдвинутый внутрь на c (угол не дальше двух c)."""
+    P = P if area(P) > 0 else P[::-1]; n = len(P); R = []
+    for i in range(n):
+        a, b, q = P[i - 1], P[i], P[(i + 1) % n]; u = [(b[0] - a[0]), (b[1] - a[1])]; v = [(q[0] - b[0]), (q[1] - b[1])]
+        lu, lv = math.hypot(*u) or 1, math.hypot(*v) or 1; n1, n2 = (-u[1] / lu, u[0] / lu), (-v[1] / lv, v[0] / lv); m = (n1[0] + n2[0], n1[1] + n2[1]); k = c / max(0.5, (m[0] ** 2 + m[1] ** 2) / 2)
+        R.append((b[0] + m[0] * k, b[1] + m[1] * k))
+    return R
+
+
+def slab(m, col, prof, x0, x1, c=0.35, caps=(1, 1), skip=(), holes=(), ends=(1, 1)):
+    """Призма с фаской c по торцам: выдавливание, скос до сдвинутого профиля и торцы (ends — у каких торцов фаска)."""
+    prof = prof if area(prof) > 0 else prof[::-1]; Q = inset(prof, c); a, b = x0 + c * ends[0], x1 - c * ends[1]
+    m.ext('near', col, prof, a, b, caps=(0, 0), skip=skip, holes=holes, sc=False); m.sc.append(('ext', prof, x0, x1, list(holes)))
+    n = len(prof); W = lambda x, p: (x, -p[0], p[1])
+    for i in range(n):
+        j = (i + 1) % n
+        if i in skip: continue
+        if ends[0]: m.quad('near', col, W(x0, Q[i]), W(a, prof[i]), W(a, prof[j]), W(x0, Q[j]))
+        if ends[1]: m.quad('near', col, W(b, prof[i]), W(x1, Q[i]), W(x1, Q[j]), W(b, prof[j]))
+    for k, x in enumerate((x0, x1)):
+        if not caps[k]: continue
+        P, T = earcut(Q if ends[k] else prof, [])
+        for t in T: m.tri('near', col, *[W(x, P[i]) for i in (t if k == 0 else t[::-1])])
+
+
+def cross_(x, z, a, b, w=None): v = w or b; return [(x - a, z - b), (x - v, z - b), (x - v, z - a), (x + v, z - a), (x + v, z - b), (x + a, z - b), (x + a, z + b), (x + v, z + b), (x + v, z + a), (x - v, z + a), (x - v, z + b), (x - a, z + b)]
+
+
+def dscrew(m, x, z, d, r=3.55, n=16, dep=2.6):
+    """Винт в круглом колодце: головка с крестовым шлицем ниже лица на 1 мм; возвращает колодец для корпуса."""
+    if r < 2.75:      # мелкий винт: колодец на десять граней, дно — головка с прямым шлицем
+        m.flat('near', SLOT, x - r * 0.72, x + r * 0.72, d - 1.05, z - 0.3, z + 0.3); return ('f', [(x + r * math.cos(2 * math.pi * i / 10), z + r * math.sin(2 * math.pi * i / 10)) for i in range(10)], 1.1, PIT, STEEL)
+    h = r - 0.35; W = lambda P, dd: [(a, -dd, b) for a, b in P]; A = ngon(x, z, h, n)
+    m.panel('near', STEEL, (0, -(d - 1.0), 0), X, Z, A, [(cross_(x, z, h * 0.72, 0.62), 0.9, SLOT, SLOT)])
+    loft(m, 'near', STEEL, W(A, d - dep), W(A, d - 1.0))
+    return ('f', ngon(x, z, r, n), dep, PIT, PIT)
+
+
+def dwire(m, k, x, zf, d0, d1, w, col='#a9adb1'):
+    """Окно зажима: арка (DXF вида сверху) глубиной 8 мм, в глубине — прижимная пластина и рамка лифта. d0 … d1 — от стороны рейки к лицу, zf — плоскость окна."""
+    r = w / 2; s = 1 if k == 't' else -1
+    C = [(x + r * math.cos(math.radians(a)), d0 + r - r * math.sin(math.radians(a))) for a in range(0, 181, 30)] + [(x - r, d1 - 1.9), (x - r * 0.69, d1 - 0.8), (x - r * 0.69, d1), (x + r * 0.69, d1), (x + r * 0.69, d1 - 0.8), (x + r, d1 - 1.9)]
+    z = lambda t: tuple(sorted((zf - s * t, zf - s * 7.9)))
+    m.box('near', col, x - r + 0.5, x + r - 0.5, d0 + 0.6, d0 + 1.9, *z(2.6)); m.box('near', col, x - r + 0.5, x + r - 0.5, d1 - 1.6, d1 - 0.5, *z(4.2))
+    return (k, C, 8.0, PIT, DARK)
+
+
+def foot_(m, x, z0, z1, hw=5.7):
+    """Защёлка DIN-рейки: пластина с вырезом под отвёртку и скруглёнными углами (DXF вида спереди)."""
+    r = 2.6; P = [(x - hw + r - r * math.sin(math.radians(a)), z0 + r - r * math.cos(math.radians(a))) for a in (90, 45, 0)] + [(x + hw - r + r * math.sin(math.radians(a)), z0 + r - r * math.cos(math.radians(a))) for a in (0, 45, 90)] + [(x + hw, z1), (x - hw, z1)]
+    H = [(x - 3.6, z1 - 0.5), (x - 3.6, z1 - 1.9), (x - 1.5, z1 - 1.9), (x - 0.9, z0 + 1.5), (x + 0.9, z0 + 1.5), (x + 1.5, z1 - 1.9), (x + 3.6, z1 - 1.9), (x + 3.6, z1 - 0.5)]
+    W = lambda Q, y: [(a, y, b) for a, b in Q]
+    m.panel('near', YEL, (0, -0.0, 0), X, Z, P, [(H, 5.5, '#b98f0d', None)]); loft(m, 'near', YEL, W(P, 5.5), W(P, 0.0))
+
+
+def neck(P, r=2.0, n=3):
+    """Скругляет углы шейки (фаска 1,4 мм лёгкой формы → дуга r)."""
+    dm = max(p[0] for p in P); R = []; i = 0; P = P if area(P) > 0 else P[::-1]; N = len(P)
+    while i < N:
+        a, b = P[i], P[(i + 1) % N]
+        if abs(b[0] - dm) < 1e-6 and 0.5 < dm - a[0] < 2.2 and abs(a[1] - b[1]) < 3: R += arcz(dm - r, a[1] + r, r, -90, 0, n); i += 2; continue
+        if abs(a[0] - dm) < 1e-6 and 0.5 < dm - b[0] < 2.2 and abs(a[1] - b[1]) < 3: R += arcz(dm - r, b[1] - r, r, 0, 90, n); i += 2; continue
+        R.append(a); i += 1
+    return R
+
+
+def lite(m, old):
+    """Ступени lite / mid / far — из лёгкой модели прежней формы; её подробную заменяет m."""
+    for (st, col), T in old.B.items(): m.B[('lite' if st == 'near' else st, col)] = T
+    return m
+
+
+HOOD = [(0, -2.4), (1.5, -3.7), (2.5, -5.5), (3.1, -7.6), (3.1, -9.6), (2.5, -11.8), (1.5, -13.4), (0, -14.6)]      # щека рычага (DXF вида справа): вылет над шейкой, высота
+DRUM = [(0, -3.0), (0.9, -4.1), (1.7, -5.8), (2.3, -7.7), (2.3, -9.5), (1.7, -11.5), (0.9, -12.9), (0, -13.9)]      # барабан между щёк, на 0,8 ниже
+
+
+def hood(m, d, ears, drums, dz=0.0):
+    H = [(d + a, z + dz) for a, z in HOOD]; B = [(d + a, z + dz) for a, z in DRUM]
+    for a, b in ears: slab(m, WHITE, H, a, b, 0.3, skip=(len(H) - 1,))
+    for a, b, c in drums: m.ext('near', c, B, a, b, caps=(0, 0), skip=(len(B) - 1,), sc=False)
+
+
+def grip(m, x0, x1, d, dz=0.0, lip=None):
+    """Ручка: четырёхгранник вида справа со скруглёнными рёбрами, язычок к барабану, у многополюсных — нижний выступ посередине."""
+    P = [(6.0, -15.1), (5.6, -14.4), (3.6, -12.3), (2.8, -12.1), (0.5, -14.3), (0.1, -15.0), (0.5, -15.7), (2.4, -17.8), (3.2, -18.0), (3.9, -17.7), (5.7, -15.9)]
+    slab(m, LEV, [(d + a, z + dz) for a, z in P][::-1], x0, x1, 0.45)
+    m.ext('near', LEV, [(d + a, z + dz) for a, z in ((2.2, -13.3), (3.9, -13.3), (3.5, -11.3), (2.2, -11.0))], x0 + 3.4, x1 - 3.4)
+    if lip: slab(m, LEV, [(d + a, z + dz) for a, z in ((5.7, -14.8), (2.2, -17.0), (2.8, -19.4), (3.7, -20.3), (5.0, -20.0), (6.4, -16.0))][::-1], lip[0], lip[1], 0.6)
+
+
+def pole(m, prof, x0, x1, xs, zs, d_sh, dw, zt, zb, caps, col=WHITE, r=3.55, ww=7.2, marks=True):
+    """Полюс автомата: свой корпус с фаской (щель между полюсами), винты в колодцах, окна зажимов, гнёзда под принадлежности."""
+    H = [dscrew(m, x, z, d_sh, r) for x in xs for z in zs]
+    H += [dwire(m, k, x, z, dw[0], dw[1], ww) for x in xs for k, z in (('t', zt), ('b', zb)) if z is not None]
+    if marks: H += [(k, rect(a, 37, b, 41), 1.9, '#cfd0cb', '#dcddd8') for k in 'tb' for a, b in ((x0 + 0.5, x0 + 4.4), (x1 - 4.4, x1 - 0.5))]
+    slab(m, col, prof, x0, x1, 0.35, caps, holes=H)
+
+
+def breaker_d(n):
+    """Автомат n полюсов, подробно (DXF R9F12116: виды спереди, справа, сверху; фото каталога с. 10)."""
+    old, w, meta, ports = breaker(n); m = Model(); A = neck(AV)
+    for i in range(n):
+        x = P_ * i; pole(m, A, x, x + P_, [x + 8.85], (34, -33.8), 44, (12.7, 21.3), 40.4, -40.3, (i == 0, i == n - 1))
+        hood(m, 60, ((x + 0.35, x + 3.8), (x + 13.9, x + P_ - 0.35)), ((x + 3.8, x + 13.9, BEAK),))
+    grip(m, 0.9, w - 0.9, 60, 0, (w / 2 - w / 4, w / 2 + w / 4) if n > 1 else None)
+    for x in ([w / 2] if n < 3 else [w / 6, w * 5 / 6]): foot_(m, x, -45.6, -40.3)
+    q = lambda x: [[x + 1, 23.6, 44, x + 5, 29.4, 44], [x + 0.5, -1.9, 60, x + 17.2, 20.2, 60], [x + 4, -7.7, 62.3, x + 13.7, -5.8, 61.7, 'off'], [x + 4, -11.5, 61.7, x + 13.7, -9.5, 62.3, 'on'], [x + 0.5, -20.4, 60, x + 17.2, -15.4, 60], [x + 1, -29.4, 44, x + 5, -23.6, 44]]
+    meta = {'print': {'z': [-42, 40], 'q': [v for i in range(n) for v in q(round(P_ * i, 2))]}}
+    return lite(m, old), w, meta, ports
+
+
 # Профиль УЗО (DXF R9R61440): шейка 60, плечо 43,7, высота 81 + 0,9
 UZ = [(-4, 40.5), (-5.5, 31), (-5.5, 25), (-3.4, 15.4), (0, 17.6), (0, -18.6), (-5.5, -20.9), (-5.5, -40.4), (43.7, -40.4), (43.7, -22.5), (58.4, -22.5), (59.8, -21), (59.8, 21), (58.4, 22.5), (43.7, 22.5), (43.7, 40.5)]
 
@@ -247,6 +396,54 @@ def rcd(n):
     m.ext('near', LEV, [(60, -13.7), (60, -17.7), (65, -20.7), (67.3, -19.4), (64, -13.7)], 4.7, 17.3)
     m.box('near', YEL, 2, w - 2, 43.7, 44.6, -40.2, -28.3)
     return m, w, {'label': [21.6, 59.8, 1.5, 34.4, 20.5]}, [p for i, x in enumerate(xs) for p in port(i, x, 17.2, 40.5, -40.4, (9.1, 9.5))]
+
+
+def rcd_d(n):
+    """УЗО 2P / 4P, подробно (DXF R9R61440; 2P — тот же вид, каталог с. 16; фото с. 15)."""
+    old, w, meta, ports = rcd(n); m = Model(); A = neck(UZ); H = []; xs = [18 * i + 9 for i in range(n)]
+    for x in xs:      # карман вокруг винта: круг Ø11,2 с проёмом кверху, глубина 0,5
+        C = [(x + 5.6 * math.sin(math.radians(a)), 32.7 - 5.6 * math.cos(math.radians(a))) for a in range(-140, 141, 35)]; C = [(x - 3.6, 40.0)] + C + [(x + 3.6, 40.0)]
+        m.panel('near', '#e8e8e3', (0, -43.2, 0), X, Z, C, [dscrew(m, x, 32.7, 43.2, 3.5)[1:]]); H.append(('f', C, 0.5, '#c4c6c2', None))
+        H += [dwire(m, k, x, z, 12.6, 21.6, 9.0) for k, z in (('t', 40.5), ('b', -40.4))]
+    slab(m, WHITE, A, 0, w, 0.35, holes=H)
+    # колодка рычага: две щеки на всю высоту, верх с кнопкой, окно рычага
+    B = arcz(62.9, 20.5, 2.0, 90, 0, 3) + [(64.9, -7.7), (64.4, -11), (63.3, -13.4), (61.8, -15.2), (59.8, -16.7)] + [(59.8, 22.5)]
+    for a, b in ((2, 4.5), (17.6, 20)): slab(m, WHITE, B, a, b, 0.3, skip=())
+    m.ext('near', WHITE, arcz(62.9, 20.5, 2.0, 90, 0, 3) + [(64.9, 7.5), (59.8, 7.5), (59.8, 22.5)], 4.5, 17.6, caps=(0, 0), sc=False)
+    m.ext('near', '#d6d7d2', [(62.2, 7.5), (62.2, -3.4), (59.8, -3.4)], 4.5, 17.6, caps=(0, 0), skip=(1, 2), sc=False)
+    m.ext('near', BEAK, [(59.8, -3.4), (61.6, -3.4), (62.8, -5.6), (63.2, -8.4), (62.8, -11.2), (61.6, -13.6), (59.8, -15.6)], 4.5, 17.6, caps=(0, 0), skip=(6,), sc=False)
+    for a, b in ((0.4, 2), (20, 21.6)): m.ext('near', '#e4e5e0', [(59.8, -3.4), (61.2, -4.9), (62.1, -6.8), (62.4, -8.6), (62.1, -10.6), (61.2, -12.4), (59.8, -13.7)], a, b, skip=(6,), sc=False)
+    slab(m, LEV, [(59.9, -17.9), (63, -13.9), (64.3, -13.9), (66.5, -16.4), (67.1, -18.7), (67.0, -20.2), (66.5, -20.8), (63.5, -20.7), (61.5, -19.7)], 4.8, 17.2, 0.5)
+    m.ext('near', LEV, [(66.4, -15.6), (67.6, -18.7), (67.2, -20.6), (66, -20.6), (66, -15.6)], 10.4, 11.6)
+    T = [(4.5, 10), (17.4, 10), (17.4, 20), (4.5, 20)]; U = [(5, 10.5), (16.9, 10.5), (16.9, 19.5), (5, 19.5)]; W = lambda Q, d: [(a, -d, b) for a, b in Q]
+    loft(m, 'near', '#e9e9e4', W(T, 64.8), W(T, 67.5)); loft(m, 'near', '#e9e9e4', W(T, 67.5), W(U, 68)); m.quad('near', '#e9e9e4', *W(U, 68)); m.sc.append(('ext', rect(64, 10, 68, 20), 4.5, 17.4, []))
+    # жёлтая крышка нижних зажимов на петле, с квадратным окном
+    slab(m, YEL, [(42.6, -23), (44.0, -23), (44.6, -23.8), (44.6, -40.9), (43.7, -41.4), (42.6, -41.4)], 0.3, w - 0.3, 0.3, holes=[('f', rect(w / 2 - 1.5, -38.5, w / 2 + 1.5, -35.5), 0.8, '#b98f0d', DARK)])
+    m.flat('near', '#8c6c0a', 2, w - 2, 44.68, -28.45, -28.15)
+    foot_(m, w / 2, -45.7, -40.4)
+    q = [[5.2, 10.8, 68, 16.7, 19.2, 68], [4.6, 7.7, 64.9, 17.5, 9.8, 64.9], [4.8, -5.6, 62.8, 17.3, -3.4, 61.6, 'off'], [4.8, -13.6, 61.6, 17.3, -11.2, 62.8, 'on'], [20.4, -16.4, 59.8, w - 0.5, 20.2, 59.8], [2.2, -36.6, 44.6, w / 2 - 1.8, -28.6, 44.6, 'y'], [w / 2 + 1.8, -36.6, 44.6, w - 2.2, -28.6, 44.6, 'y']]
+    for i, x in enumerate(xs): q.append([x - 8.4, 23.4, 43.7, x - 5.8, 27.6, 43.7])
+    return lite(m, old), w, {'print': {'z': [-42, 40], 'q': q}}, ports
+
+
+def rcbo_d():
+    """Дифавтомат 1P+N, 2 модуля, подробно (чертёж каталога с. 19 — промер; фото с. 18)."""
+    old, w, meta, ports = rcbo(); m = Model(); top = 40.6; A = neck(simple(top, -top, 60.4, 44.4)); H = []
+    for x, z in ((4.6, 34.4), (13.1, 34.4), (22.7, -33.8), (31.2, -33.8)): H.append(dscrew(m, x, z, 44.4, 3.7))
+    H += [dwire(m, 't', x, top, 12.7, 21.6, 6.8) for x in (4.6, 13.1)] + [dwire(m, 'b', x, -top, 12.7, 21.6, 6.8) for x in (22.7, 31.2)]
+    H += [('f', rect(22, -28.7, 32.3, -24.4), 0.6, '#c4c6c2', '#e2e3de')]      # гнездо под маркировку
+    slab(m, WHITE, A, 0, w, 0.35, holes=H)
+    for a, b, d, x in ((23, top - 0.4, 44.4, 26.2), (20.3, 22.4, 60.4 - 1.95, 26.2), (-top + 0.4, -23, 44.4, 17.7)): m.flat('near', '#a9aca8', x - 0.13, x + 0.13, d + 0.05, a, b)      # стык автомата и дифференциального блока
+    hood(m, 60.4, ((0.35, 3.9), (13.9, 20.8), (29.2, 35.65)), ((3.9, 13.9, BEAK), (20.8, 29.2, BEAK)), 0.6)
+    # флажок срабатывания в правом окне и кнопка «Т» (овал)
+    m.quad('near-off', '#3f9a50', (21.6, -62.76, -7.1), (28.4, -62.76, -7.1), (28.4, -62.16, -5.2), (21.6, -62.16, -5.2)); m.quad('near-on', '#d23c2e', (21.6, -62.16, -10.9), (28.4, -62.16, -10.9), (28.4, -62.76, -8.9), (21.6, -62.76, -8.9))
+    slab(m, LEV, [(66.4, -14.5), (66.0, -13.8), (64, -11.7), (63.2, -11.5), (60.9, -13.7), (60.5, -14.4), (60.9, -15.1), (62.8, -16.9), (63.6, -17.1), (64.3, -16.9), (66.1, -15.3)][::-1], 0.8, 16.9, 0.45)
+    slab(m, LEV, [(65.4, -14.0), (64.9, -12.9), (63.2, -11.9), (61.6, -13.2), (62.2, -15.6), (63.6, -16.6), (64.9, -16.0)][::-1], 16.9, 28.9, 0.45, caps=(0, 1), ends=(0, 1))
+    E = [(26.6 + 4.6 * math.cos(math.radians(a)), 18.0 + 2.2 * math.sin(math.radians(a))) for a in range(0, 360, 20)]; F = [(26.6 + (x - 26.6) * 0.9, 18.0 + (z - 18.0) * 0.86) for x, z in E]; W = lambda Q, d: [(a, -d, b) for a, b in Q]
+    loft(m, 'near', WHITE, W(E, 60.4), W(E, 64.4)); loft(m, 'near', WHITE, W(E, 64.4), W(F, 65)); m.panel('near', WHITE, (0, -65, 0), X, Z, F); m.sc.append(('ext', rect(60, 15.8, 65, 20.2), 22.3, 30.9, []))
+    foot_(m, 8.8, -45.6, -top)
+    q = [[0.5, 23.4, 44.4, 17, 29.6, 44.4], [0.5, -1.7, 60.4, w - 0.5, 15.6, 60.4], [0.5, 15.6, 60.4, 21.6, 20.4, 60.4], [25.2, 16.7, 65, 28, 19.3, 65], [4.1, -7.1, 62.7, 13.7, -5.2, 62.1, 'off'], [4.1, -10.9, 62.1, 13.7, -8.9, 62.7, 'on'], [0.5, -20.6, 60.4, w - 0.5, -15.4, 60.4], [18, -24.2, 44.4, w - 0.5, -21.9 - 1.2, 44.4]]
+    return lite(m, old), w, {'crossed': 1, 'print': {'z': [-42, 40], 'q': q}}, ports
 
 
 def switch(m, x0, x1, z0, z1, d, dep=4.0):
@@ -300,10 +497,21 @@ def simple(top, bot, neck, sh, n0=-22.5, n1=22.5, up=None, dn=None):
 
 
 def rocker(m, x0, x1, d=60.0, z0=-14.8, z1=-2.3, col=BEAK):
+    if DET:
+        if col == BEAK: m.info.setdefault('drums', []).append((x0, x1, d, z0, z1))
+        # барабан рычага: дуга из восьми звеньев и белые щёки по бокам, если есть место
+        c, h = (z0 + z1) / 2, (z1 - z0) / 2; R = (h * h + 9.0) / 6; a = math.degrees(math.asin(h / R)); P = arcz(d + 3 - R, c, R, -a, a, 8); m.ext('near', col, P, x0, x1, skip=(8,), sc=False); m.sc.append(('ext', P, x0, x1, []))
+        E = arcz(d + 3.7 - R - 0.2, c, R + 0.2, -a - 1, a + 1, 8)
+        for p, q in ((x0 - 1.5, x0 - 0.1), (x1 + 0.1, x1 + 1.5)):
+            if p > 0.3 and q < m.info['w'] - 0.3: slab(m, WHITE, E, p, q, 0.25, skip=(8,))
+        return
     m.ext('near', col, [(d, z0), (d + 2.6, z0 + 3), (d + 3, (z0 + z1) / 2), (d + 2.6, z1 - 2), (d, z1)], x0, x1, skip=(4,))
 
 
 def handle(m, x0, x1, d=60.0, z=-15.2, r=3.2, out=66.0, col=LEV):
+    if DET:
+        # ручка: скруглённая головка на короткой стойке
+        cd = out - r; P = [(d, z - 1.6), (cd - r * 0.6, z - r * 0.8)] + arcz(cd, z, r, -90, 90, 6) + [(cd - r * 0.6, z + r * 0.8), (d, z + 0.6)]; return slab(m, col, P, x0, x1, 0.45, skip=(len(P) - 1,))
     m.ext('near', col, [(out, z), (out - r, z + r), (d, z + 0.6), (d, z - 1.6), (out - r, z - r)], x0, x1, skip=(2,))
 
 
@@ -397,6 +605,9 @@ def socket():
 
 
 def button(m, x, z, r, d, col=DARK, h=1.4):
+    if DET:
+        A, B = ngon(x, z, r, 6), ngon(x, z, r * 0.82, 6); W = lambda P, q: [(a, -q, b) for a, b in P]
+        m.panel('near', '#c4c6c2' if col != DARK else PIT, (0, -d - 0.12, 0), X, Z, ngon(x, z, r + 0.5, 6)); loft(m, 'near', col, W(A, d), W(A, d + h - 0.35)); loft(m, 'near', col, W(A, d + h - 0.35), W(B, d + h)); return m.panel('near', col, (0, -d - h, 0), X, Z, B)
     P = ngon(x, z, r, 6); loft(m, 'near', col, [(a, -d, b) for a, b in P], [(a, -d - h, b) for a, b in P]); m.panel('near', col, (0, -d - h, 0), X, Z, P)
 
 
@@ -473,6 +684,12 @@ GREEN, ANTH, FACE = '#2f8a4a', '#3b4048', '#e9eae6'
 
 def dots(m, xs, z, d, r=1.7):
     """Ряд мелких винтов накладными кружками с одним шлицем (6 треугольников на винт)."""
+    if DET:
+        # колодец винта: тёмное кольцо, головка глубже кромки, шлиц
+        for x in xs: m.panel('near', PIT, (0, -d - 0.05, 0), X, Z, ngon(x, z, r, 6)); m.panel('near', STEEL, (0, -d - 0.1, 0), X, Z, ngon(x, z, r * 0.8, 6)); m.flat('near', SLOT, x - r * 0.66, x + r * 0.66, d + 0.14, z - r * 0.16, z + r * 0.16)
+        for a, b in zip(xs, xs[1:]):
+            if 1.5 < b - a < 9: m.flat('near', PIT, (a + b) / 2 - 0.12, (a + b) / 2 + 0.12, d + 0.06, z - 5.6, z + 5.6)
+        return
     for x in xs:
         m.panel('near', STEEL, (0, -d - 0.06, 0), X, Z, ngon(x, z, r, 6)); m.flat('near', SLOT, x - r * 0.75, x + r * 0.75, d + 0.12, z - r * 0.18, z + r * 0.18)
 
@@ -483,6 +700,19 @@ def spread(n, a, b): return [a + (b - a) * (i + 0.5) / n for i in range(n)]
 def lay(m, w, face, deco):
     """Лицо аппарата: leds [(x, z, цвет)], keys [(x, z, r)], dials [(x, z, r)], scr [x0, z0, x1, z1, цвет], plate — накладка."""
     f = face
+    if DET:
+        if deco.get('plate'):
+            x0, z0, x1, z1 = deco['plate']; A = [(x0 + 1.2, z0), (x1 - 1.2, z0), (x1, z0 + 1.2), (x1, z1 - 1.2), (x1 - 1.2, z1), (x0 + 1.2, z1), (x0, z1 - 1.2), (x0, z0 + 1.2)]; W = lambda P, q: [(a, -q, b) for a, b in P]
+            loft(m, 'near', '#d6d7d2', W(A, f), W(A, f + 0.4)); f += 0.4; m.panel('near', FACE, (0, -f, 0), X, Z, A)
+        m.info['plate'] = f; m.info['deco'] = deco
+        for x0, z0, x1, z1, c in deco.get('scr', []):
+            # рамка экрана: борт 1 мм, стекло ниже борта
+            O, I = rect(x0 - 1, z0 - 1, x1 + 1, z1 + 1), rect(x0, z0, x1, z1); W = lambda P, q: [(a, -q, b) for a, b in P]; b = '#3a3f46' if c != ANTH else '#55595f'
+            loft(m, 'near', b, W(O, f), W(O, f + 0.7)); loft(m, 'near', b, W(O, f + 0.7), W(I, f + 0.7)); loft(m, 'near', b, W(I, f + 0.7), W(I, f + 0.15)); m.flat('near', c, x0, x1, f + 0.15, z0, z1)
+        for x, z, c in deco.get('leds', []): m.panel('near', PIT, (0, -f - 0.12, 0), X, Z, ngon(x, z, 1.25, 6)); A, B = ngon(x, z, 0.95, 6), ngon(x, z, 0.5, 6); W = lambda P, q: [(a, -q, b) for a, b in P]; loft(m, 'near', c, W(A, f + 0.13), W(B, f + 0.45)); m.panel('near', c, (0, -f - 0.45, 0), X, Z, B)
+        for q in deco.get('keys', []): button(m, q[0], q[1], q[2], f, q[3] if len(q) > 3 else '#7a8088', 1.2)
+        for x, z, r in deco.get('dials', []): button(m, x, z, r, f, ANTH, 1.6); m.flat('near', WHITE, x - 0.3, x + 0.3, f + 1.66, z, z + r * 0.75)
+        return
     if deco.get('plate'): a = deco['plate']; m.panel('near', FACE, (0, -f - 0.07, 0), X, Z, rect(*a)); f += 0.07
     for x0, z0, x1, z1, c in deco.get('scr', []): m.flat('near', c, x0, x1, f + 0.08, z0, z1); m.flat('mid', c, x0, x1, face + 0.3, z0, z1) if len(deco['scr']) < 2 else None
     for x, z, c in deco.get('leds', []): m.flat('near', c, x - 0.9, x + 0.9, f + 0.08, z - 0.9, z + 0.9)
@@ -683,7 +913,7 @@ def cross4():
                     [(93.8, 97.6, 39, 48.8), (0, 1.5, 26.5, 36.5)], [(x, 31.6, 3.5 if i in (1, 4) else 2.9, pole.get(i)) for i, x in enumerate(xs)], [(x, 18, 3.5, i) for i, x in enumerate((8.4, 26.9, 44.7, 62.6))])
 
 
-# ------------------------------------------------------------------ шины N / PE (em3). Размеры — замер прежних моделей изделий (см. базу знаний, «Щит — образцы форм»)
+# ------------------------------------------------------------------ винты и призмы (общие с tools/sc-pe.py)
 def prism_y(m, st, col, P, d0, d1, cap=True):
     """Призма, ось — к лицу (−y): стенки и передний торец."""
     for i in range(len(P)):
@@ -692,76 +922,86 @@ def prism_y(m, st, col, P, d0, d1, cap=True):
     m.sc.append(('fr', P, d0, d1, []))
 
 
-def side_poly(m, st, col, P, z):
-    """Плоская фигура (x, d) на боковой грани z (наружу от оси шины)."""
-    Q, T = earcut(P, [])
-    for t in T:
-        a, b, c = [(Q[i][0], -Q[i][1], z) for i in t]; n = cross(tuple(b[k] - a[k] for k in range(3)), tuple(c[k] - a[k] for k in range(3)))
-        m.tri(st, col, *((a, b, c) if n[2] * z > 0 else (a, c, b)))
-
-
-def flat_ext(m, st, col, P, z):
-    """Профиль (x, d) толщиной 2·z поперёк шины."""
-    Q = P if area(P) > 0 else P[::-1]
-    for s_ in (-z, z): side_poly(m, st, col, Q, s_)
-    for i in range(len(Q)): a, b = Q[i], Q[(i + 1) % len(Q)]; m.quad(st, col, (a[0], -a[1], -z), (a[0], -a[1], z), (b[0], -b[1], z), (b[0], -b[1], -z))
-    m.sc.append(('pl', Q, z, 0, []))
-
-
-def brass(m, xs, x0, x1, d0, d1, z, fix, top, r, big, rh=2.0, rb=3.0):
-    """Латунная полоса x0…x1 × d0…d1 × ±z: винт над каждым отверстием (призма в 6 граней со шлицем), отверстия проводов сквозь полосу — тёмной гранью, fix — крепёжные отверстия с лица."""
-    m.box('near', BRASS, x0, x1, d0, d1, -z, z, back=bool(fix[1:]))
-    for x in xs:
-        prism_y(m, 'near', STEEL, ngon(x, 0, r, 6), d1, top); m.flat('near', SLOT, x - r * 0.72, x + r * 0.72, top + 0.06, -0.45, 0.45)
-        for s_ in (-z - 0.05, z + 0.05): side_poly(m, 'near', DARK, ngon(x, big[0] if x in (xs[0], xs[-1]) else big[1], rb if x in (xs[0], xs[-1]) else rh, 6), s_)
-    for x in fix: m.panel('near', DARK, (0, -d1 - 0.05, 0), X, Z, ngon(x, 0, 1.9, 5))
-
-
 def screws(xs, d, z=0): return [{'id': 's%d' % i, 's': 'screw', 'd': 5.5, 'p': [x, -d, z], 'dir': [0, -1, 0], 'align': False, 'mirrorX': False, 'n': 'винт %d шины; кольцо наконечника — на лице полосы' % (i + 1)} for i, x in enumerate(xs)]
 
 
-def bus_din(n):
-    """Шина 6 × 9 на DIN-изоляторе, n винтов: полоса вдоль x, паз изолятора — поперёк неё."""
-    m = Model(); i0, b0, b1, xs, rx, ry, rw, rh = {6: (0, 21.91, 72.91, (28.41, 35.41, 41.41, 53.41, 59.41, 66.41), 47.66, -3.56, 29.84, 3.54),
-        12: (0, 2.41, 92.41, (10.41, 17.41, 23.41, 29.4, 35.41, 41.41, 53.41, 59.41, 65.41, 71.41, 77.41, 84.41), 47.66, -3.56, 29.84, 3.54),
-        14: (4.09, 0, 103.0, (8.5, 15.5, 21.5, 27.5, 33.49, 39.5, 45.5, 57.5, 63.5, 69.5, 75.5, 81.5, 87.5, 94.5), 51.79, -3.56, 29.76, 3.45),
-        20: (23.59, 0, 142.0, (10, 17, 23, 29, 35, 41, 47, 52.99, 59, 65, 77, 83, 89, 95, 101, 107, 113, 119, 125, 132), 71.29, -3.56, 29.76, 3.45),
-        24: (36.59, 0, 168.0, (11, 18, 24, 30, 36, 42, 48, 54, 60, 65.99, 72, 78, 90, 96, 102, 108, 114, 120, 126, 132, 138, 144, 150, 157), 84.29, -3.56, 29.76, 3.45)}[n]
-    q = lambda L: [(i0 + x, d) for x, d in L]
-    flat_ext(m, 'ins', '#2f6fd6', q([(0, 10.2), (0, 3.6), (27.6, 3.6), (31.1, 0), (35, 4.6), (32.7, 6.7), (69.4, 6.7), (62.5, 4.85), (62.5, 0.5), (70.4, 0.5), (88.48, 17.9), (88.48, 31.6), (1.5, 31.6), (1.5, 10.2)]), 6.0)
-    for z in (-6.05, 6.05): side_poly(m, 'pit', '#17468f', q([(3.9, 16.9), (6.5, 6.2), (29.8, 6.2), (29.8, 16.9)]), z)
-    side_poly(m, 'pit', '#17468f', q([(3.7, 28.8), (3.7, 18.8), (34.5, 18.8), (34.5, 9.4), (40.6, 9.4), (40.6, 28.8)]), -6.05); side_poly(m, 'pit', '#17468f', q([(54, 28.8), (54, 9.3), (76, 9.3), (86.6, 18.5), (86.6, 28.8)]), -6.05)
-    brass(m, xs, b0, b1, 31.1, 40.0, 3.0, (i0 + 47.4,), 45.4, 2.75, (35.67, 35.47))
-    w = max(b1, i0 + 88.48)
-    return m, w, {'kinds': ['nbus', 'pebus'], 'bus': {'n': n, 'pitch': 6, 'w': w, 'face': 40, 'bd': 45.4, 'bh': 12}, 'bd': 45.4, 'bh': 12, 'bar': [b0, b1, 31.1, 43, 3], 'ins': [i0, i0 + 88.48, 31.6], 'rail': {'axis': 'z', 'x': rx, 'y': ry, 'w': rw, 'h': rh}}, screws(xs, 40)
+def comb1():
+    """Гребёнка PIN 1P 63 А (em4): сечение и вид спереди — каталог EKF л. 521 (ширина 14,5, пластина 7 × 1,4, B 14,5, B1 10,5, штырь 4), вылет 12 от пластины — КЭАЗ табл. 7
+    (10,5 от корпуса + 1,5 внутри него — одно и то же). Части: bar — корпус на 17,5 мм (программа тянет его на длину), pin — штырь одного полюса, cap — торцевая заглушка.
+    Начало: x — полюс (у bar — левый край), y — середина штыря, z — низ корпуса; корпус уходит от штыря к рейке."""
+    m = Model(); C = '#c98a4a'
+    sec = [(-12.1, 0.5), (-1.5, 0.9), (-1.5, 2.4), (1.4, 2.4), (1.4, 0.8), (2.4, 0.8), (2.4, 2.4), (1.1, 3.5), (-11.5, 4.26), (-12.1, 3.7)]
+    m.ext('bar', '#f2f2ef', sec, 0, 17.5, caps=(0, 0))
+    P = [(-3.2, 2.4), (-2, 0.9), (-2, -10.5), (2, -10.5), (2, 0.9), (3.2, 2.4)]
+    for d in (0.7, -0.7):
+        Q, T = earcut(P, [])
+        for t in T: m.tri('pin', C, *[(Q[k][0], -d, Q[k][1]) for k in (t if d > 0 else t[::-1])])
+    for k in (0, 1, 2, 3, 4): a, b = P[k], P[k + 1]; m.quad('pin', C, (a[0], -0.7, a[1]), (a[0], 0.7, a[1]), (b[0], 0.7, b[1]), (b[0], -0.7, b[1]))
+    m.sc.append(('fr', P, -0.7, 0.7, []))
+    m.ext('cap', '#e4e4e0', [(-12.6, 0.2), (2.9, 0.2), (2.9, 2.7), (1.3, 4.0), (-11.7, 4.76), (-12.6, 4.0)], 0, 1.2)
+    return m, 17.5, {'kinds': ['comb'], 'comb': {'poles': 54, 'pitch': 17.8, 'pin': 4, 'down': 10.5, 'back': 12.1, 'front': 2.4, 'h': 4.26}}, []
 
 
-def bus_col():
-    """Шина 8 × 12 в изоляторе на 8 групп: винты в колодцах, концы полосы открыты."""
-    m = Model(); xs = (17.52, 26.08, 34.64, 43.22, 51.79, 60.36, 68.92, 77.49); I = '#2f6fd6'
-    flat_ext(m, 'ins', I, [(0, 0), (13.6, 0), (13.6, 11.7), (25, 11.7), (25, 3), (28, 2), (31, 5.4), (31, 11.7), (37.2, 11.7), (37.2, 1.5), (40, 0), (51, 0), (54.8, 4), (53.4, 9), (53.4, 11.7), (65, 11.7), (63.6, 5.4), (66.5, 2), (69.4, 5.4), (67.6, 11.7), (81.5, 11.7), (81.5, 0), (95, 0), (95, 13.2), (86.8, 13.2), (86.8, 28.7), (8.2, 28.7), (8.2, 13.2), (0, 13.2)], 6.25)
-    for a, b in ((2.0, 8.2), (86.8, 92.8)): m.box('near', BRASS, a, b, 13.7, 26.7, -4.05, 4.05, back=True)
-    for x in xs:
-        prism_y(m, 'ins', I, ngon(x, 0, 4.0, 6), 28.7, 34.8); m.panel('near', PIT, (0, -34.85, 0), X, Z, ngon(x, 0, 3.4, 6)); m.panel('near', STEEL, (0, -34.9, 0), X, Z, ngon(x, 0, 2.75, 6)); m.flat('near', SLOT, x - 2, x + 2, 34.95, -0.45, 0.45)
-        for z in (-6.3, 6.3): side_poly(m, 'near', DARK, ngon(x, 20.1, 3.4, 6), z)
-    return m, 95.0, {'kinds': ['nbus', 'pebus'], 'bus': {'n': 8, 'pitch': 8.6, 'w': 95, 'face': 8, 'bd': 34.8, 'bh': 12.5}, 'bd': 34.8, 'bh': 12.5, 'bar': [2, 92.8, 13.7, 26.7, 4], 'ins': [0, 95, 28.7], 'rail': {'axis': 'z', 'x': 67.39, 'y': -2.03, 'w': 28.01, 'h': 2.03}}, screws(xs, 26.8)
+OFF_Z = {'em-rs': (55.5, -7, 82), 'em-dk': (55.5, -7, 82), 'em-vn': (55.5, -9.6, 70), 'em-pv': (54, 0, 40), 'em-pu': (54, -9.5, 60)}      # ось рычага и поворот из положения чертежа (выкл) во «вкл»: рубильник, переключатели — оценка
+AV_LEV, RCD_LEV = (55.55, -8.5, 82), (55.6, -8.55, 83)      # автомат: ось и угол — по дуге щеки и дуге хода на чертеже; УЗО — по щёкам колодки
 
 
-def bus_pen():
-    """Шина PE 6 × 9 на стойках, 24 винта: стойки ставит программа (meta.posts)."""
-    m = Model(); xs = (11, 18) + tuple(range(24, 145, 6)) + (151,)
-    brass(m, xs, 0, 162.0, 20.0, 29.0, 3.0, (4, 158), 32.4, 2.4, (24.52, 24.52))
-    return m, 162.0, {'kinds': ['pebus'], 'bus': {'n': 24, 'pitch': 6, 'w': 162, 'face': 9, 'bd': 29, 'bh': 6, 'stand': 20}, 'bd': 29, 'bh': 6, 'bar': [0, 162, 20, 31, 3], 'stand': 20, 'posts': [4, 158]}, screws(xs, 29)
+def ident_scr(i, meta):
+    """Цвет накладки, на которой стоит поле печати (плашка во всё лицо)."""
+    if not meta.get('label'): return None
+    x0, _, z0, x1, z1 = meta['label']
+    for a in i.get('deco', {}).get('scr', []):
+        if a[0] <= x0 + 0.5 and a[2] >= x1 - 0.5 and a[1] <= z0 + 0.5 and a[3] >= z1 - 2.1: return a[4]
 
 
-BUS = {'em-shn-%d' % n: ('Шина на DIN-изоляторе, %d винтов' % n, (lambda n=n: bus_din(n))) for n in (6, 12, 14, 20, 24)}
-BUS['em-shn-8'] = ('Шина в изоляторе, 8 групп', bus_col); BUS['em-pen-24'] = ('Шина PE на стойках, 24 винта', bus_pen)
+def print_places(m, meta):
+    """Места печати прочих аппаратов: лицо (без экранов, кнопок и огней), полосы у зажимов на плечах; числа — модель (em4, din-print.js)."""
+    i = m.info; w = i['w']; f = i.get('plate', i['neck']) + 0.02; q = []; P = {'z': [i['z'][0] - 1, i['z'][1] + 1]}
+    if meta.get('label'): x0, _, z0, x1, z1 = meta['label']; P['f'] = [x0, z0, x1, z1]; q.append([x0, z0, f, x1, z1, f, 'f'])
+    for k in 'tb':
+        z0, z1, d = i[k]
+        if z1 - z0 >= 1.8: P[k] = [round(z0, 2), round(min(z1, z0 + 3), 2)] if k == 't' else [round(max(z0, z1 - 3), 2), round(z1, 2)]; q.append([0.5, P[k][0], d, w - 0.5, P[k][1], d, 's'])
+    P['q'] = [[round(v, 2) if isinstance(v, (int, float)) else v for v in a] for a in q]; P['col'] = {'f': FACE if i.get('deco', {}).get('plate') else i['col'], 's': i['col']}
+    if ident_scr(i, meta): P['col']['f'] = ident_scr(i, meta)
+    for x0, x1, d, z0, z1 in i.get('drums', []):      # положения на барабане: O·OFF над опущенным рычагом, I·ON под поднятым — звенья дуги 5…6 и 2…3 из восьми
+        c, h = (z0 + z1) / 2, (z1 - z0) / 2; R = (h * h + 9.0) / 6; a = math.degrees(math.asin(h / R)); A = arcz(d + 3 - R, c, R, -a, a, 8)
+        for p, t in ((A[5:7], 'off'), (A[2:4], 'on')): P['q'].append([round(v, 2) for v in (x0 + 0.15, p[0][1], p[0][0], x1 - 0.15, p[1][1], p[1][0])] + [t])
+    if 'deco' in i: k = i['deco']; P['face'] = {n: [[round(v, 2) if isinstance(v, (int, float)) else v for v in a] for a in (k[n] if n != 'plate' else [k[n]])] for n in ('plate', 'scr', 'keys', 'leds', 'dials') if k.get(n)}
+    return P
 
+
+def levers(m, lev):
+    """Рычаг — отдельные части ступеней (near-lev, lite-lev, mid-lev): программа поворачивает их вокруг оси."""
+    for st in ('near', 'lite', 'mid'):
+        for c in (LEV, SWL):
+            if (st, c) in m.B: m.B[(st + '-lev', c)] = m.B.pop((st, c))
+    return {'lever': {'d': lev[0], 'z': lev[1], 'a': lev[2]}}
+
+
+def detailed(ident, fn):
+    """Модель аппарата: подробная ступень near, прежняя лёгкая — lite, mid и far — как были."""
+    global DET
+    DET = False; r = fn()
+    if any(k[0] == 'lite' for k in r[0].B): m, w, meta, ports = r
+    else:
+        DET = True
+        try: m, w, meta, ports = fn()
+        finally: DET = False
+        lite(m, r[0]); meta = {**meta}
+        if ident not in NO_PRINT: meta['print'] = print_places(m, meta)
+    lev = RCD_LEV if ident.startswith('em-uzo') else (55.55 + (0.4 if 'avdt-2' in ident else 0), -7.9, 82) if ident == 'em-avdt-2' else AV_LEV if ident in ('em-av-1p', 'em-av-2p', 'em-av-3p', 'em-av-4p') else (59.5, -9.5, 82) if ident == 'em-av-1pn' else (59.5, -9, 82) if ident == 'em-avdt-1' else (55.9, -8, 82) if ident == 'em-uzdp' else OFF_Z.get(ident[:5])
+    if lev:
+        meta.update(levers(m, lev)); xs = [p[0] for (st, _), T in m.B.items() if st == 'near-lev' for t in T for p in t]
+        if 'print' in meta and xs: meta['print']['lev'] = [round(min(xs), 2), round(max(xs), 2)]
+    return m, w, meta, ports
+
+
+NO_PRINT = {'em-zag', 'em-kl', 'em-kl-pe', 'em-kl-2', 'em-tt-3', 'em-kr-1p', 'em-kr-4p', 'em-kt-5', 'em-ro'}
 DIN = {}      # id → (название, модулей, полюсов, построитель, источник)
 def din(id, name, mod, poles, fn, src): DIN[id] = (name, mod, poles, fn, src)
 S9 = 'Размеры — каталог Resi9 MKP-CAT-RESI9 и DXF '
-for _n in (1, 2, 3, 4): din('em-av-%dp' % _n, 'Автомат %dP' % _n, _n, _n, (lambda n=_n: breaker(n)), S9 + 'R9F12116 / R9F12316: 18·n × 81 × 72, шейка 45')
-for _n in (2, 4): din('em-uzo-%dp' % _n, 'УЗО %dP' % _n, _n, _n, (lambda n=_n: rcd(n)), S9 + 'R9R61440: %d × 82 × 73,5; 2P — тот же вид (каталог, с. 16)' % (18 * _n))
+for _n in (1, 2, 3, 4): din('em-av-%dp' % _n, 'Автомат %dP' % _n, _n, _n, (lambda n=_n: breaker_d(n)), S9 + 'R9F12116 / R9F12316: 18·n × 81 × 72, шейка 45')
+for _n in (2, 4): din('em-uzo-%dp' % _n, 'УЗО %dP' % _n, _n, _n, (lambda n=_n: rcd_d(n)), S9 + 'R9R61440: %d × 82 × 73,5; 2P — тот же вид (каталог, с. 16)' % (18 * _n))
 din('em-km-1', 'Контактор, 1 модуль', 1, 1, cont1, S9 + 'R9C20220: 18 × 81 × 60')
 din('em-km-2', 'Контактор, 2 модуля', 2, 2, cont2, S9 + 'R9C20263: 36 × 81 × 60')
 din('em-km-4p', 'Контактор 4P, 3 модуля', 3, 4, cont4, 'Размеры — каталог Acti9 MKP-CAT-ACTI9-21_RU, с. 209 и DXF A9C20844: 54 × 85; глубина шейки по DXF 61')
@@ -769,7 +1009,7 @@ din('em-km-4p', 'Контактор 4P, 3 модуля', 3, 4, cont4, 'Разм�
 for _n in (1, 2, 3, 4): din('em-vn-%dp' % _n, 'Выключатель нагрузки %dP' % _n, _n, _n, (lambda n=_n: disconn(n)), 'Каталог Resi9 MKP-CAT-RESI9 с. 40 (R9PS…): 18·n × 81 × 70,5; промер')
 CR = 'Каталог Resi9 MKP-CAT-RESI9 '
 din('em-av-1pn', 'Автомат 1P+N, 1 модуль', 1, 2, av1n, 'Каталог CA901051E с. 6–7 (A9P54616): 18 × 85 × 73; промер')
-din('em-avdt-2', 'Дифавтомат 1P+N, 2 модуля', 2, 2, rcbo, CR + 'с. 18–19 (R9D25616): 36 × 82 × 71; промер')
+din('em-avdt-2', 'Дифавтомат 1P+N, 2 модуля', 2, 2, rcbo_d, CR + 'с. 18–19 (R9D25616): 36 × 82 × 71; промер')
 din('em-avdt-1', 'Дифавтомат 1P+N, 1 модуль', 1, 2, rcbo1, CR + 'с. 20–21 (R9D87616): 18 × 93 × 64; промер')
 din('em-uzdp', 'УЗДП с автоматом 1P+N', 2, 2, (lambda: rcbo(True)), CR + 'с. 32–33 (A9FDB616): 36 × 81 × 72; промер')
 din('em-rn', 'Реле напряжения, 2 модуля', 2, 2, vrelay, CR + 'с. 24–25 и DXF R9A12663: 36 × 85 × 68')
@@ -870,13 +1110,6 @@ def shell(m, W, H, d0, d1, wall, windows=(), cov=None, frame=None):
     if frame: m.sc.append(('ext', rect(0, -frame[1] / 2, frame[2], frame[1] / 2), -frame[0] / 2, frame[0] / 2, [('f', R(*frame[3]), frame[2], 0, 0)]))
 
 
-def rails(m, x0, x1, y, zs, col='#aab0b6'):
-    """Рейка TS35×7,5 листом: полки, стенки, спинка (10 треугольников)."""
-    P = [(0, 17.5), (0, 13.5), (-7.5, 12.5), (-7.5, -12.5), (0, -13.5), (0, -17.5)]
-    for z in zs:
-        for a, b in zip(P, P[1:]): m.quad('rail', col, (x0, y - a[0], z + a[1]), (x0, y - b[0], z + b[1]), (x1, y - b[0], z + b[1]), (x1, y - a[0], z + a[1]))
-
-
 def cover(m, w, h, y, zs, cap, col='#eff0ec', win=46.0, dep=8.0):
     """Лицевая панель с окнами рядов; у окна — отбортовка внутрь."""
     a = cap * 17.5 / 2 + 0.8
@@ -906,7 +1139,7 @@ def flush(rows, H, col='#f3f3ef'):
     m.ext('door', col, rect(9.6, -dh, 11, dh), -dw, dw)
     kn = [(-16, -10), (-12, -15), (12, -15), (16, -10), (16, 10), (12, 15), (-12, 15), (-16, 10)]; kx = dw - 20
     kk = [(x + kx, z) for x, z in kn]; loft(m, 'door', '#c9ccce', W(kk, -11), W(kk, -12.6)); m.panel('door', '#d7d9da', (0, -12.6, 0), X, Z, kk, [(rect(kx - 9, -7, kx + 5, 7), 1.2, '#9a9ea2', '#6b6f74')])
-    yr = 72.0; cover(m, Wb - 6, Hb - 6, yr - 58.8, zs, 14); rails(m, -Wb / 2 + 10, Wb / 2 - 10, yr, zs)
+    yr = 72.0; cover(m, Wb - 6, Hb - 6, yr - 58.8, zs, 14)
     a = 14 * 17.5 / 2 + 0.8; shell(m, Wb, Hb, -Db, 0, 1.5, [rect(-a, z - 23, a, z + 23) for z in zs], (58.8 - yr, 1.2, Wb - 6, Hb - 6), (344, H, 11, (289.8, H - 74)))
     meta = {'mount': 'flush', 'mod': 12 * rows, 'rows': rows, 'per': 12, 'cap': 14, 'pitch': 125, 'W': Wb, 'H': Hb, 'D': Db + 11, 'back': Db, 'rail': yr, 'z': zs, 'frame': [344, H, 11],
             'niche': {'brick': [330, H - 39, 91], 'gkl': [310, {349: 285, 474: 420, 624: 570, 749: 695}[H], 91]}, 'door': {'w': dw * 2, 'h': dh * 2, 'x': -dw, 'y': -9.6}}
@@ -915,9 +1148,8 @@ def flush(rows, H, col='#f3f3ef'):
 
 def media(rows, H):
     """Щит слаботочный (образец Resi9 KV мультимедийный): тот же короб и рамка, в двери прорези и радиопрозрачное окно, внутри один ряд 12 + 2 и перфорированные платы 246 × 124 (каталог с. 55)."""
-    m, meta = flush(1, H); m.sc = m.sc[:2] + m.sc[3:]; m.B.pop(('cover', '#eff0ec'), None); m.B.pop(('cover', '#d9dad5'), None); m.B.pop(('rail', '#aab0b6'), None)
+    m, meta = flush(1, H); m.sc = m.sc[:2] + m.sc[3:]; m.B.pop(('cover', '#eff0ec'), None); m.B.pop(('cover', '#d9dad5'), None)
     Hb = H - 59.0; z0 = -Hb / 2 + 80; y = 72.0; dh = (H - 81) / 2
-    rails(m, -143, 143, y, [z0])
     n = 2 if rows == 3 else 3
     for i in range(n):
         z = Hb / 2 - 75 - 62 - 128 * i
@@ -946,7 +1178,6 @@ def surface(W, H, Dp, rows, per, pitch, low, rail, split=90, kind='surface', doo
     a = per * 17.5 / 2 + 0.8; g = min(4, W / 2 - 4.6 - a); yc = rail + 59.0
     m.panel('cover', col, (0, -f, 0), X, Z, I, [(rect(-a - g, z - 27, a + g, z + 27), max(0.5, f - yc), '#dfe0dc', None) for z in zs])
     for z in zs: m.panel('cover', '#eff0ec', (0, -min(yc, f - 0.5), 0), X, Z, rect(-a - g, z - 27, a + g, z + 27), [(rect(-a, z - 23, a, z + 23), 8, '#d9dad5', None)])
-    rails(m, -W / 2 + 10, W / 2 - 10, -rail, zs)
     # дверь (белая глухая; у IP65 — дымчатая)
     zt, zb = H / 2 - 5, -H / 2 + split; x = W / 2 - 5; dc = '#7d8a94' if ip else col
     th = 11.5 if ip else 5.5
@@ -967,7 +1198,7 @@ def surface(W, H, Dp, rows, per, pitch, low, rail, split=90, kind='surface', doo
 def media_mp(rows, H, Hb):
     """Слаботочный щит, пластик (образец Resi9 MP мультимедийный): рамка 294 × H, короб 270 × Hb × 80, внутри перфорированная плата 217 × (255 | 350), одна рейка у трёхрядного."""
     m, meta = flush_mp(294, H, 270, Hb, 80, 1, 12, 125, H - 101.5 if rows == 3 else 101.5); z0 = meta['z'][0]
-    for k in [k for k in m.B if k[0] == 'cover' or (k[0] == 'rail' and rows == 2)]: m.B.pop(k)
+    for k in [k for k in m.B if k[0] == 'cover']: m.B.pop(k)
     m.flat('frame', '#c9cac5', -142, 142, 12.06, -H / 2 + 93.6, -H / 2 + 94.6)
     O = rrect(288, H - 6, 6, 2); hp = 250 if rows == 2 else 246; zt = Hb / 2 - 14 if rows == 2 else z0 - 45; zb = -Hb / 2 + 82
     ring(m, 'frame', '#f3f3ef', O, -12, [(120, zb - 12), (120, Hb / 2 - 6), (-120, Hb / 2 - 6), (-120, zb - 12)], -12); m.sc = m.sc[:1]
@@ -986,7 +1217,6 @@ def flush_mp(W, H, Wb, Hb, Db, rows, per, pitch, low, niche=None, dk=18.0):
     a = per * 17.5 / 2 + 0.8; yc = rail - 59.0
     m.panel('cover', col, (0, -f, 0), X, Z, I, [(rect(-a - 4, z - 27, a + 4, z + 27), f + yc, '#dfe0dc', None) for z in zs])
     for z in zs: m.panel('cover', '#eff0ec', (0, yc, 0), X, Z, rect(-a - 4, z - 27, a + 4, z + 27), [(rect(-a, z - 23, a, z + 23), 6, '#d9dad5', None)])
-    rails(m, -Wb / 2 + 10, Wb / 2 - 10, rail, zs)
     x, zt, zb = W / 2 - 5, H / 2 - 5, -H / 2 + 95; m.flat('cover', '#c9cac5', -x, x, f + 0.06, zb - 1.4, zb - 0.4)
     m.ext('door', col, [(f + 0.4, zb), (dk - 2, zb), (dk, zb + 3), (dk, zt - 3), (dk - 2, zt), (f + 0.4, zt)], -x, x); zg = (zt + zb) / 2
     for k in (-1, 0, 1): m.flat('door', PIT, x - 34, x - 8, dk + 0.06, zg + 3.4 * k - 0.8, zg + 3.4 * k + 0.8)
@@ -1028,21 +1258,20 @@ if __name__ == '__main__':
     base = opt('--out') or ROOT + '/models/src/electrical'; only = (opt('--only') or '').split(',') if opt('--only') else None; bad = 0
     for ident, (name, mod, poles, fn, src) in DIN.items():
         if only and ident not in only: continue
-        m, w, meta, ports = fn(); d = '%s/din/%s' % (base, ident)
+        m, w, meta, ports = detailed(ident, fn); d = '%s/din/%s' % (base, ident)
         m.write(d, {'id': ident, 'type': 'din', 'name': name, 'src': src, 'glass': {LID: 0.35}, 'ports': ports, 'meta': {'mod': mod, 'poles': poles, 'w': w, 'z': [min(q[2] for t in m.B.values() for a in t for q in a if q[1] < -8), max(q[2] for t in m.B.values() for a in t for q in a if q[1] < -8)], 'rail': {'z': 0, 'y': 0, 'w': 35, 'h': 5.5}, **({'fixed': True} if w < mod * 17.5 - 2 else {}), **meta}})      # fixed — уже своего места, не растягивается
-        c = {s: m.count(s) for s in ('near', 'mid', 'far')}; ok = c['near'] <= 350 * max(1, mod) and c['mid'] <= 40; bad += not ok
-        print('%-12s %-26s %5d (%3d на модуль)  mid %d  far %d %s' % (ident, name, c['near'], c['near'] / mod, c['mid'], c['far'], '' if ok else '  !!! предел'))
+        c = {s: m.count(s) + m.count(s + '-lev') + m.count(s + '-on') for s in ('near', 'lite', 'mid', 'far')}; ok = c['near'] <= min(6000, 1500 * max(1, mod)) and c['lite'] <= 350 * max(1, mod) and c['mid'] <= 40; bad += not ok
+        print('%-12s %-26s %5d (%3d на модуль)  lite %d  mid %d  far %d %s' % (ident, name, c['near'], c['near'] / mod, c['lite'], c['mid'], c['far'], '' if ok else '  !!! предел'))
         if '--sc' in A: m.solid(d)
-    for ident, (name, fn) in BUS.items():
-        if only and ident not in only: continue
-        m, w, meta, ports = fn(); d = '%s/din/%s' % (base, ident); n = meta['bus']['n']; c = sum(m.count(q) for q in ('near', 'ins', 'pit')); bad += c > 30 * n + 120
-        m.write(d, {'id': ident, 'type': 'din', 'name': name, 'src': 'Замер прежней модели изделия (база знаний, «Щит — образцы форм»)', 'ports': ports, 'meta': {'w': w, **meta}, 'tags': {'ins': 'Изолятор шины', 'pit': 'Изолятор шины'}})
-        print('%-12s %-34s %5d (%d на винт)' % (ident, name, c, c / n))
+    if not only or 'em-gr-1p' in only:
+        m, w, meta, ports = comb1(); d = base + '/din/em-gr-1p'
+        m.write(d, {'id': 'em-gr-1p', 'type': 'din', 'name': 'Шина-гребёнка 1P, штырь', 'src': 'Каталоги изготовителей: сечение и размеры PIN 1P 63 А (база знаний, «Шина-гребёнка 1P»)', 'ports': ports, 'meta': {'w': w, **meta}})
+        print('em-gr-1p', {k: m.count(k) for k in ('bar', 'pin', 'cap')})
         if '--sc' in A: m.solid(d)
     for ident, (name, fn, src) in BOX.items():
         if only and ident not in only: continue
         m, meta = fn(); d = '%s/panelbox/%s' % (base, ident); c = {s: m.count(s) for s, _ in m.B}; t = sum(c.values()); bad += t > 1500
-        m.write(d, {'id': ident, 'type': 'panelbox', 'name': name, 'src': src, 'meta': meta, 'glass': {'#7d8a94': 0.45}, 'tags': {'box': 'Корпус щита', 'frame': 'Рамка щита', 'door': 'Дверца щита', 'cover': 'Лицевая панель (фальшпанель)', 'rail': 'DIN-рейки'}})
+        m.write(d, {'id': ident, 'type': 'panelbox', 'name': name, 'src': src, 'meta': meta, 'glass': {'#7d8a94': 0.45}, 'tags': {'box': 'Корпус щита', 'frame': 'Рамка щита', 'door': 'Дверца щита', 'cover': 'Лицевая панель (фальшпанель)'}})
         print('%-12s %-34s %5d %s' % (ident, name, t, c))
         if '--sc' in A and m.sc: m.solid(d)
     sys.exit(1 if bad else 0)

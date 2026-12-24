@@ -1,7 +1,6 @@
 // pv2: the front of the devices on the 2D drawing of the panel like the owner's sample (2026-12-20: «Чуть поправь отрисовку в 2D автоматов ближе к примеру»):
 // a white body with a thin dark outline, a big screw in a square window per pole top and bottom (the centres Y + 9 / Y + 81 — where the wires and the
-// sleeves come), the plate with the short name of the kind and the internal article (em1: no maker), the big lever, joined on a multi-pole device,
-// the indicator window, «T» and «Test regularly» of an RCD, the display «230» of
+// sleeves come), the big lever, joined on a multi-pole device, the display «230» of
 // a voltage relay, the phase lamps of a surge protector and of the phase indicator.
 setTimeout(() => {
   try {
@@ -25,7 +24,6 @@ setTimeout(() => {
         '#999999',
         false,
         'QF1',
-        null,
         'гр. 1'
       );
     /** The clamps: one window a pole top and bottom, centred on the pole at Y + 9 and Y + 81. */
@@ -46,39 +44,25 @@ setTimeout(() => {
           );
       return s;
     };
-    // a breaker: the grey plate with the short name, the internal article under it (no maker — em1), the lever
+    // em4 (the owner: the marking «не такой мультяшной, а скорее реалистичной, но информативной»; the same marks as on the 3D, din-print.js): the rating, the voltage, the breaking capacity with the
+    // class, the scheme with the numbers of the clamps, the internal article, the position on the drum of the lever; no maker
     const mg = clamps('mcb1', 1);
     ok(/class="dinbody"[^>]*fill="#ffffff"/.test(mg), 'the white body');
-    ok(tags(mg, 'dinplate').length === 1 && fillOf(tags(mg, 'dinplate')[0]) === DIN_LOOK.acc, 'the plate');
-    ok(
-      />АВ</.test(mg) && />ЭМ-АВ-1P-C16</.test(mg) && />C16</.test(mg) && />230 V~</.test(mg),
-      'the name, the article, the rating, the voltage'
-    );
-    ok(!/Merlin|Multi 9/.test(mg), 'no maker');
+    for (const t of ['ЭМ-АВ-1P-C16', 'C16', '230 V~', '6000', '3', 'O·OFF', 'QF1', 'гр. 1'])
+      ok(mg.includes('>' + t + '<'), 'printed on the breaker: ' + t);
+    ok(!/Merlin|Multi 9|Schneider|Resi/i.test(mg) && !tags(mg, 'dinplate').length, 'no maker, no plate');
     ok(tags(mg, 'dinlever').length === 1 && fillOf(tags(mg, 'dinlever')[0]) === DIN_LOOK.lever, 'the lever');
-    ok(tags(mg, 'dinind').length === 1, 'the indicator window');
-    ok(/>QF1</.test(mg) && />гр\. 1</.test(mg), 'the designation and the group');
-    // three poles — three levers and the common bar, 400 V~
+    // three poles — a drum a pole and one handle, 400 V~
     const q3 = clamps('mcb3', 3);
-    ok(
-      tags(q3, 'dinlever').length === 3 &&
-        tags(q3, 'dinlever').every(t => fillOf(t) === DIN_LOOK.lever) &&
-        q3.includes('fill="' + DIN_LOOK.lever + '" stroke="#1f2328" stroke-width="0.3"/>'),
-      'three levers'
-    );
-    ok(q3.split('fill="' + DIN_LOOK.lever + '"').length === 5, 'the levers joined by the common bar');
-    ok(/>400 V~</.test(q3) && tags(q3, 'dinind').length === 3, '400 V~, the indicator of every pole');
-    // the RCD and the RCBO: «T», «Test regularly», the leakage current
+    ok(tags(q3, 'dindrum').length === 3 && tags(q3, 'dinlever').length === 1, 'three drums under one handle');
+    ok(/>400 V~</.test(q3) && />C25</.test(q3), '400 V~, C25');
+    // the RCD and the RCBO: «T», the request to test, the leakage current, the type
     const uz = clamps('uzo', 2);
-    ok(
-      tags(uz, 'dintest').length === 1 && />T</.test(uz) && />Test regularly</.test(uz) && />IΔn 30 мА</.test(uz),
-      'the RCD: T, Test regularly, IΔn'
-    );
+    for (const t of ['40 A', 'IΔn 30 mA', 'AC', 'T', 'Проверять регулярно', 'ЭМ-УЗО-2P-40/30'])
+      ok(uz.includes('>' + t + '<'), 'printed on the RCD: ' + t);
+    ok(clamps('uzoA', 2).includes('>A<'), 'the type A');
     const rc = clamps('rcbo', 1);
-    ok(
-      tags(rc, 'dintest').length === 1 && tags(rc, 'dinlever').length === 1,
-      'the RCBO in one module: T and one lever'
-    );
+    ok(rc.includes('>IΔn 30 mA<') && tags(rc, 'dinlever').length === 1, 'the RCBO in one module');
     clamps('rcbo', 2);
     // the voltage relay: the display «230» and the buttons; the surge protector: a lamp a pole by phase; the phase indicator: three lamps
     const kv = clamps('relay', 2);
@@ -94,7 +78,6 @@ setTimeout(() => {
     if (!S.x.panel.mods.length) buildPanel();
     const svg = panelSvgMM(null);
     const nBrk = S.x.panel.mods.filter(m => /^(mcb|main2|rcbo|uzo)/.test(m.k)).length;
-    ok((svg.match(/class="dinplate"/g) || []).length >= nBrk, 'the plates of the devices of the demo panel');
     ok((svg.match(/class="dinlever"/g) || []).length >= nBrk, 'the levers of the devices of the demo panel');
     console.log('ALL OK');
   } catch (err) {

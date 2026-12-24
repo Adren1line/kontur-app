@@ -34,11 +34,11 @@
 
 ## Публичный API
 
-Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (5 из 131) используются только внутри блока.
+Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (5 из 132) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
-| `migrate` | `src/app/migrate.js` | plumbing (5), building (4), electrical (3), hvac (2), drafting (1), finishes (1), furniture (1) |
+| `migrate` | `src/app/migrate.js` | plumbing (5), building (4), electrical (4), hvac (2), drafting (1), finishes (1), furniture (1) |
 | `xMigrate` | `src/app/migrate.js` | samples (1) |
 | `assetSanitize` | `src/core/doc-sanitize.js` | io (2), shell (1) |
 | `safeCol` | `src/core/doc-sanitize.js` | shell (9), electrical (3), views (3), furniture (1) |
@@ -78,7 +78,7 @@
 | `ovW` | `src/core/document.js` | electrical (1), network (1) |
 | `phaseMode` | `src/core/document.js` | drafting (2), shell (2), views (2) |
 | `pickable` | `src/core/document.js` | shell (4), building (2), commands (2), drafting (1), view2d (1), view3d (1) |
-| `S` | `src/core/document.js` | building (39), electrical (31), plumbing (27), shell (22), views (18), hvac (16), drafting (14), finishes (8), furniture (8), io (8), mep (7), view3d (7), agent (4), network (4), routing (4), samples (4), spec (4), view2d (4), assembly (2), commands (2), checks (1), heating (1), uikit (1) |
+| `S` | `src/core/document.js` | building (39), electrical (30), plumbing (27), shell (22), views (18), hvac (16), drafting (14), finishes (8), furniture (8), io (8), mep (7), view3d (7), agent (4), network (4), routing (4), samples (4), spec (4), view2d (4), assembly (2), commands (2), checks (1), heating (1), uikit (1) |
 | `scrDimmed` | `src/core/document.js` | view2d (1), view3d (1) |
 | `scrHidden` | `src/core/document.js` | view3d (2) |
 | `stageById` | `src/core/document.js` | views (3), drafting (2) |
@@ -128,6 +128,7 @@
 | `restoreState` | `src/core/history.js` | view2d (1) |
 | `save` | `src/core/history.js` | shell (5), finishes (1), view3d (1), views (1) |
 | `saveBoot` | `src/core/history.js` | shell (1) |
+| `say` | `src/core/history.js` | electrical (1) |
 | `snapshot` | `src/core/history.js` | shell (3), io (1) |
 | `tx` | `src/core/history.js` | network (3), drafting (2) |
 | `undo` | `src/core/history.js` | shell (6), commands (1), drafting (1), mep (1), plumbing (1) |

@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Наконечники проводов щита (Контур): каждое тело — сечение/контур по промеру чертежа, операция по сечению.
-Запуск:  python3 -I models/src/electrical/lug/build_lugs.py [ferrule|ring|fork]   (нужен пакет solidcraft; промежуточные OBJ — /home/claude/sc/lg2)
+Запуск:  python3 -I models/src/electrical/lug/build_lugs.py [--mesh] [ferrule|ring|fork]   (нужен пакет solidcraft; промежуточные OBJ — /home/claude/sc/lg2)
 Два выхода из одних и тех же контуров (класс Path):
   1) SolidCraft: эскиз + revolve / extrude / chamfer → source.sc и model.step (модель для владельца и перестройки);
-  2) сетка для Контура: тела вращения — ровно N сегментов по окружности (24 втулочные, 32 манжеты), пластина — контур с дугами
-     (окружность B >= 48, отверстие A / дно прорези D >= 32 сегментов), выдавленный на S с фаской 0,15 мм; без прореживания.
-     Адаптивная сетка export_obj SolidCraft даёт на плоской детали от 1700 треугольников и «плывущие» окружности — для библиотеки не годится.
+  2) лёгкая сетка для Контура (функция light, ключ --mesh — только она): гильза и манжета — призмы на 8 граней, лист — контур без лишних точек,
+     только лицо и кромка (тыльная сторона лежит на шине): втулочный ≤ 60 треугольников, кольцевой и вилочный ≤ 120 (em4, решение владельца).
 Таблицы (A, B, D, L, l, d1, P, S ...) — table.json (его пишет tools/gen-lugs.js из таблицы вверху скрипта; источники — база знаний
 «10 Производители/Наконечники — KYK и втулочные.md»). Что снято с чертежей и фото, помечено «промер чертежа» / «фото, оценка».
 
@@ -23,10 +22,12 @@ KYK кольцевой (чертёж KYK, scratchpad/lg2/review/ref-kyk-drawing-
   втулочный — торец гильзы в начале, провод вдоль +Z. Изделия разложены вдоль X с шагом PITCH (смещения — в items.json).
 """
 import json, math, os, sys
-import solidcraft as sc
+from importlib.util import module_from_spec, spec_from_file_location
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SC_DIR = '/home/claude/sc/lg2'
+SC_DIR = os.environ.get('LUG_OBJ', '/home/claude/sc/lg2')      # промежуточные OBJ
+_s = spec_from_file_location('sc_din', os.path.join(HERE, '..', '..', '..', '..', 'tools', 'sc-din.py')); _m = module_from_spec(_s); _s.loader.exec_module(_m)
+earcut = _m.earcut      # триангуляция контура — общая с аппаратами щита
 TAB = json.load(open(os.path.join(HERE, 'table.json'), encoding='utf-8'))
 FERRULES = [(f['mm2'], f['col'], f['l1'], f['l2'], f['d1'], f['d2'], f['s1']) for f in TAB['ferrules']]
 HEX, METAL, PLATE = TAB['hex'], TAB['metal'], TAB['plate']
@@ -43,9 +44,9 @@ MOUTH_TILT = 7           # срез рта у шейки, градусов (фо
 NVI = dict(narrow=0.465, waist=0.548, wide=0.688, r_narrow_in=0.68, r_waist=0.82, r_waist_in=0.42, r_wide=1.11, r_wide_in=0.82)
 NYL = dict(narrow=0.453, cone=0.53, r_narrow_in=0.706, r_wide=1.13, r_wide_in=0.865)
 FERRULE_CONE = 0.40      # конус манжеты втулочного, доля длины манжеты (фото 2/3)
-SEG_FERRULE, SEG_COLLAR = 24, 24       # сегментов по окружности тел вращения
-PROFILE_SEG = 4
-SEG_BIG, SEG_HOLE = 48, 32             # сегментов по окружности B и по отверстию / дну прорези
+# лёгкая сетка программы (em4, решение владельца): втулочный ≤ 60 треугольников, кольцевой и вилочный ≤ 120
+SIDES = 8               # граней гильзы и манжеты
+RING_SEG, HOLE_SEG = 10, 10            # звеньев наружной дуги кольца B и отверстия A
 
 
 def rd(x):
@@ -230,6 +231,31 @@ class Mesh:
             b, c = c, b
         T.append((a, b, c))
 
+    def revolve(self, name, P, off, n=SIDES, a0=0.0):
+        """Призма вращения: P — ломаная (r, z) вдоль провода; r = 0 — торец, закрытый гранями."""
+        B = self.add(name); V = B[0]; R = []
+        for r, z in P:
+            R.append(list(range(len(V), len(V) + n))); V.extend((off + r * math.cos(a0 + 2 * math.pi * k / n), r * math.sin(a0 + 2 * math.pi * k / n), z) for k in range(n))
+        for i in range(len(P) - 1):
+            (r0, z0), (r1, z1) = P[i], P[i + 1]
+            for k in range(n):
+                k2 = (k + 1) % n; t = a0 + 2 * math.pi * (k + 0.5) / n; ne = ((z1 - z0) * math.cos(t), (z1 - z0) * math.sin(t), r0 - r1)
+                self.tri(B, R[i][k], R[i + 1][k], R[i + 1][k2], ne); self.tri(B, R[i][k], R[i + 1][k2], R[i][k2], ne)
+        return B, R
+
+    def cap(self, B, ring, dz):
+        for k in range(1, len(ring) - 1): self.tri(B, ring[0], ring[k], ring[k + 1], (0, 0, dz))
+
+    def plate(self, name, P, hole, S, off, skip=(), slot=0):
+        """Лист: лицо (−y) и кромка; тыльная сторона лежит на шине и не строится. P — контур (x, z), skip — кромки без грани (внутри манжеты), slot — радиус дна прорези (его стенку закрывает винт)."""
+        B = self.add(name); V = B[0]; P = P if area2(P) > 0 else P[::-1]; Q, T = earcut(P, [hole] if hole else [])
+        b = len(V); V.extend((off + x, -S / 2, z) for x, z in Q)
+        for t in T: self.tri(B, b + t[0], b + t[1], b + t[2], (0, -1, 0))
+        for i, (p, q) in enumerate(zip(P, P[1:] + P[:1])):
+            if any(p[1] > z - 1e-6 and q[1] > z - 1e-6 for z in skip) or slot and max(abs(math.hypot(*e) - slot) for e in (p, q)) < 1e-6: continue
+            b = len(V); V.extend([(off + p[0], -S / 2, p[1]), (off + q[0], -S / 2, q[1]), (off + q[0], S / 2, q[1]), (off + p[0], S / 2, p[1])]); ne = (q[1] - p[1], 0, p[0] - q[0])
+            self.tri(B, b, b + 1, b + 2, ne); self.tri(B, b, b + 2, b + 3, ne)
+
     def write(self, path):
         out, voff = ['# Kontur lug meshes (build_lugs.py): fixed segments, no decimation'], 0
         for name, (V, T) in self.bodies.items():
@@ -240,151 +266,52 @@ class Mesh:
         open(path, 'w').write('\n'.join(out) + '\n')
 
 
-def mesh_revolve(M, name, path, off, N, mouth=None, open_pts=None):
-    """Тело вращения: сечение path (r, z) ровно на N сегментов по окружности. mouth = (zs, m, Rn): вершины на z = zs сдвигаются на косой срез z = zs + m (y + Rn)."""
-    if open_pts:   # открытая ломаная (видимая сторона): нормаль вправо по ходу
-        P, sgn = open_pts, 1
-    else:
-        P = path.pts(PROFILE_SEG)   # скругления профиля — звенья по 90 градусов
-        sgn = 1 if area2(P) > 0 else -1
-    B = M.add(name)
-    V = B[0]
-    for (r, z) in P:
-        for k in range(N):
-            t = 2 * math.pi * k / N
-            x, y = off + r * math.cos(t), r * math.sin(t)
-            zz = z + (mouth[1] * (y + mouth[2]) if mouth and abs(z - mouth[0]) < 1e-9 else 0)
-            V.append((x, y, zz))
-    n = len(P)
-    for i in range(n - 1 if open_pts else n):
-        j = (i + 1) % n
-        dr, dz = P[j][0] - P[i][0], P[j][1] - P[i][1]
-        nr, nz = (dz * sgn, -dr * sgn)
-        for k in range(N):
-            k2 = (k + 1) % N
-            tm = 2 * math.pi * (k + 0.5) / N
-            nexp = (nr * math.cos(tm), nr * math.sin(tm), nz)
-            a, b, c, d = i * N + k, j * N + k, j * N + k2, i * N + k2
-            Mesh.tri(B, a, b, c, nexp)
-            Mesh.tri(B, a, c, d, nexp)
+def mesh_ferrule(M, f, off):
+    mm2, col, l1, l2, d1, d2, s1 = f; pre = 'd' + str(mm2).replace('.', '_'); ro, rc = d1 / 2 + s1, d2 / 2
+    B, R = M.revolve(pre + '_sleeve', [(ro, 0), (ro, l2)], off); M.cap(B, R[0], -1)
+    B, R = M.revolve(pre + '_collar', [(ro, l2), (rc, l2 + FERRULE_CONE * (l1 - l2)), (rc, l1)], off); M.cap(B, R[2], 1)
 
 
-def offset_loop(L, c):
-    """Смещение замкнутой ломаной влево по ходу на c (материал слева): угловые вершины — по биссектрисе."""
-    n = len(L)
-    out = []
-    for i in range(n):
-        p0, p1, p2 = L[i - 1], L[i], L[(i + 1) % n]
-        e1 = (p1[0] - p0[0], p1[1] - p0[1])
-        e2 = (p2[0] - p1[0], p2[1] - p1[1])
-        l1, l2 = math.hypot(*e1), math.hypot(*e2)
-        n1 = (-e1[1] / l1, e1[0] / l1)
-        n2 = (-e2[1] / l2, e2[0] / l2)
-        k = 1 + n1[0] * n2[0] + n1[1] * n2[1]
-        out.append((p1[0] + c * (n1[0] + n2[0]) / k, p1[1] + c * (n1[1] + n2[1]) / k))
-    return out
+def mesh_sleeve(M, pre, P, ro, off):
+    """Манжета винтового наконечника: призмы по ломаной P, торцы закрыты; рот барабана — металлическая грань впереди торца."""
+    B, R = M.revolve(pre + '_collar', P, off); M.cap(B, R[0], -1); M.cap(B, R[-1], 1)
+    B = M.add(pre + '_tube'); z = P[0][1] - 0.03
+    B[0].extend((off + ro * math.cos(math.pi * k / 3), ro * math.sin(math.pi * k / 3), z) for k in range(6)); M.cap(B, list(range(6)), -1)
 
 
-def in_tri(p, a, b, c):
-    def cr(o, u, v):
-        return (u[0] - o[0]) * (v[1] - o[1]) - (u[1] - o[1]) * (v[0] - o[0])
-    d1, d2, d3 = cr(a, b, p), cr(b, c, p), cr(c, a, p)
-    return d1 > 1e-9 and d2 > 1e-9 and d3 > 1e-9
+def mesh_ring(M, r, off):
+    g = kyk_geom(r); pre = 'r' + r['code']; Rn, Rw, zs, ze, l = g['Rn'], g['Rw'], g['zs'], g['ze'], g['l']; za = zs + KYK_NARROW * l
+    mesh_sleeve(M, pre, [(Rn, zs), (Rn, za), (Rw, za + KYK_CONE * l), (Rw, ze)], Rn - g['w'] - 0.02, off)
+    a = math.radians(180 - g['ang']); n = RING_SEG      # дуга кольца от одной шейки до другой, через 90 и 180 градусов (B — точно)
+    A = [math.pi + (i - n / 2) * 2 * a / n for i in range(n + 1)]
+    for q in (math.pi / 2, 3 * math.pi / 2): k = min(range(n + 1), key=lambda i: abs(A[i] - q)); A[k] = q
+    P = [(g['R'] * math.sin(t), g['R'] * math.cos(t)) for t in A]
+    c1, hw = g['c1'], g['hw']; m = ((g['tp'][0] + zs) / 2, 0); my = c1[1] - math.sqrt(max(0, g['rc'] ** 2 - (m[0] - c1[0]) ** 2))      # середина вогнутой дуги шейки
+    P = P + [(-my, m[0]), (-hw, zs + 0.3), (hw, zs + 0.3), (my, m[0])] if P[-1][0] < 0 else P + [(my, m[0]), (hw, zs + 0.3), (-hw, zs + 0.3), (-my, m[0])]
+    M.plate(pre + '_plate', P, [(r['A'] / 2 * math.sin(2 * math.pi * k / HOLE_SEG), r['A'] / 2 * math.cos(2 * math.pi * k / HOLE_SEG)) for k in range(HOLE_SEG)], RING_T, off, (zs + 0.2,))
 
 
-def seg_cross(a, b, c, d):
-    def cr(o, u, v):
-        return (u[0] - o[0]) * (v[1] - o[1]) - (u[1] - o[1]) * (v[0] - o[0])
-    d1, d2, d3, d4 = cr(a, b, c), cr(a, b, d), cr(c, d, a), cr(c, d, b)
-    return d1 * d2 < -1e-12 and d3 * d4 < -1e-12
+def mesh_fork(M, r, off):
+    g = fork_geom(r); pre = 'f' + r['key'].replace('.', '_'); P, ne, ro, R, h = g['P'], g['ne'], g['ro'], g['R'], g['h']
+    if r.get('nylon'): k = NYL; Rn = ro / k['r_narrow_in']; zs = ne + k['narrow'] * P; L = [(Rn, ne), (Rn, zs), (k['r_wide'] * Rn, zs), (k['r_wide'] * Rn, ne + P)]
+    else: k = NVI; Rn = ro / k['r_narrow_in']; L = [(Rn, ne), (Rn, ne + k['narrow'] * P), (k['r_waist'] * Rn, ne + k['waist'] * P), (k['r_wide'] * Rn, ne + k['wide'] * P), (k['r_wide'] * Rn, ne + P)]
+    mesh_sleeve(M, pre, L, ro - 0.02, off)
+    th = math.atan2(ro, ne) + math.acos(R / math.hypot(ne, ro)); q1 = math.atan2(h + g['rho'], g['cx']); A = ([th] if th < math.pi / 2 - 0.6 else []) + [max(th, math.pi / 2)]; A += [(A[-1] + q1) / 2, q1]      # точка касания рядом с шириной B — одна
+    # рог: наружная дуга, скошенный угол, край прорези
+    T = -g['T']; up = [(R * math.sin(t), R * math.cos(t)) for t in A] + [(h + 0.35 * g['rho'], T), (h, g['cx'])]
+    bot = [(h * math.cos(t), h * math.sin(t)) for t in [math.pi * i / 4 for i in range(5)]]
+    C = [(ro, ne + 0.3)] + up + bot + [(-x, z) for x, z in up[::-1]] + [(-ro, ne + 0.3)]
+    M.plate(pre + '_plate', C, None, g['S'], off, (ne + 0.2,), h)
 
 
-def triangulate(outer, holes):
-    """Ушная триангуляция многоугольника с отверстиями (внешний — против часовой, отверстия — по часовой). Возвращает (точки, треугольники по индексам точек)."""
-    pts = list(outer)
-    ring = list(range(len(outer)))
-    loops = [list(range(len(pts) + sum(len(h) for h in holes[:i]), len(pts) + sum(len(h) for h in holes[:i + 1]))) for i, h in enumerate(holes)]
-    for h in holes:
-        pts += list(h)
-    for hl in sorted(loops, key=lambda l: -max(pts[i][0] for i in l)):
-        hv = max(hl, key=lambda i: pts[i][0])
-        allr = [ring] + [x for x in loops if x is not hl]
-
-        def visible(o):
-            for R in allr + [hl]:
-                for i in range(len(R)):
-                    a, b = R[i], R[(i + 1) % len(R)]
-                    if o in (a, b) or hv in (a, b):
-                        continue
-                    if seg_cross(pts[hv], pts[o], pts[a], pts[b]):
-                        return False
-            return True
-        cand = sorted(ring, key=lambda o: math.hypot(pts[o][0] - pts[hv][0], pts[o][1] - pts[hv][1]))
-        o = next(o for o in cand if visible(o))
-        pos = ring.index(o)
-        s = hl.index(hv)
-        hseq = hl[s:] + hl[:s]
-        ring = ring[:pos + 1] + hseq + [hv, o] + ring[pos + 1:]
-    tris = []
-    R = ring[:]
-    guard = 0
-    while len(R) > 3 and guard < 100000:
-        guard += 1
-        n = len(R)
-        ear = None
-        for i in range(n):
-            a, b, c = R[i - 1], R[i], R[(i + 1) % n]
-            A, Bp, C = pts[a], pts[b], pts[c]
-            if (Bp[0] - A[0]) * (C[1] - A[1]) - (Bp[1] - A[1]) * (C[0] - A[0]) <= 1e-12:
-                continue
-            if any(q not in (a, b, c) and in_tri(pts[q], A, Bp, C) for q in R):
-                continue
-            ear = i
-            break
-        if ear is None:
-            ear = 0
-        a, b, c = R[ear - 1], R[ear], R[(ear + 1) % n]
-        tris.append((a, b, c))
-        R.pop(ear)
-    if len(R) == 3:
-        tris.append(tuple(R))
-    return pts, tris
-
-
-def mesh_plate(M, name, outer, holes, S, off):
-    """Лист: outer / holes — контуры в осях эскиза (x -> Z, y -> X); толщина S симметрично по Y. Грани — ушная триангуляция полного контура,
-    боковая стенка — одна полоса. Фаска 0,15 мм есть в теле SolidCraft (STEP), в сетке библиотеки её нет: на треугольники не тратимся."""
-    W = lambda P: [(off + p[1], p[0]) for p in P]   # (X, Z)
-    O = W(outer)
-    if area2(O) < 0:
-        O.reverse()
-    H = []
-    for h in holes:
-        L = W(h)
-        if area2(L) > 0:
-            L.reverse()
-        H.append(L)
-    B = M.add(name)
-    V = B[0]
-    y1 = S / 2
-    for sign in (1, -1):
-        pts, tris = triangulate(O, H)
-        base = len(V)
-        V.extend((p[0], sign * y1, p[1]) for p in pts)
-        for a, b, cc in tris:
-            Mesh.tri(B, base + a, base + b, base + cc, (0, sign, 0))
-    for L in [O] + H:
-        n = len(L)
-        base = len(V)
-        V.extend((p[0], y1, p[1]) for p in L)
-        V.extend((p[0], -y1, p[1]) for p in L)
-        for i in range(n):
-            j = (i + 1) % n
-            dx, dz = L[j][0] - L[i][0], L[j][1] - L[i][1]
-            ne = (dz, 0, -dx)       # вправо по ходу — наружу от материала
-            Mesh.tri(B, base + i, base + j, base + n + j, ne)
-            Mesh.tri(B, base + i, base + n + j, base + n + i, ne)
-    return B
+def light(kind):
+    """Лёгкая сетка программы: OBJ в SC_DIR (дальше — node tools/gen-lugs.js --from-sc). Размеры — те же контуры, что у тел SolidCraft."""
+    M = Mesh(); name = {'ferrule': 'din46228-ferrule', 'ring': 'kyk-ring', 'fork': 'kyk-fork'}[kind]
+    for i, r in enumerate(FERRULES if kind == 'ferrule' else TAB[kind + 's']):
+        {'ferrule': mesh_ferrule, 'ring': mesh_ring, 'fork': mesh_fork}[kind](M, r, i * {'ferrule': 25, 'ring': 30, 'fork': 40}[kind])
+    os.makedirs(SC_DIR, exist_ok=True); M.write(os.path.join(SC_DIR, name + '.obj')); by = {}
+    for b, (V, T) in M.bodies.items(): by[b.rsplit('_', 1)[0]] = by.get(b.rsplit('_', 1)[0], 0) + len(T)
+    print(kind, 'треугольников на наконечник:', min(by.values()), '…', max(by.values())); assert max(by.values()) <= (60 if kind == 'ferrule' else 120)
 
 
 # ---------------------------------------------------------------- KYK кольцевой
@@ -432,7 +359,7 @@ def collar_kyk(g):
         (Rw - w, ze, 0.5 * w), (Rw - w, zb, 0.6 * cone), (Rn - w, za, 0.6 * cone)])
 
 
-def ring_item(d, M, r, off):
+def ring_item(d, r, off):
     g = kyk_geom(r)
     pre = 'r' + r['code']
     l, w = g['l'], g['w']
@@ -448,15 +375,11 @@ def ring_item(d, M, r, off):
     d.cmd.solid.extrude(distance=2 * Rw + 4, direction='symmetric', operation='cut', body_name=pre + '_collar')
     za = zs + KYK_NARROW * l
     cone = KYK_CONE * l
-    cm = round_path([(Rn - w, min(zs + 2.0, za), 0), (Rn - w, zs, 0), (Rn, zs, 0), (Rn, za, 2.0 * cone), (Rw, za + cone, 2.0 * cone),
-                     (Rw, ze, 0.5 * w), (Rw - w, ze, 0.5 * w), (Rw - w, ze - 2.0, 0)], close=False)
-    mesh_revolve(M, pre + '_collar', col, off, SEG_COLLAR, mouth=(zs, m, Rn), open_pts=cm.pts(PROFILE_SEG, open=True))
     zb0 = zs + max(0.6, 2 * Rn * m + 0.2)         # барабан начинается за срезом рта
     ro = Rn - w - 0.02
     zb1 = ze - BARREL_STOP * l
     tube = round_path([(ro - BARREL_T, zb0, 0), (ro, zb0, 0), (ro, zb1, 0), (ro - BARREL_T, zb1, 0)])
     sc_revolve(d, tube, pre + '_tube', off)
-    mesh_revolve(M, pre + '_tube', tube, off, SEG_COLLAR, open_pts=[(ro, zb1), (ro - BARREL_T, zb1), (ro - BARREL_T, zb0), (ro, zb0)])
     outer, hole = ring_paths(g, zb0 + 0.1)
     d.cmd.sketch.create(plane={'origin': [off, 0, 0], 'x_dir': [0, 0, 1], 'y_dir': [1, 0, 0]}, name=pre + 's')
     outer.emit(d)
@@ -465,7 +388,6 @@ def ring_item(d, M, r, off):
     d.cmd.solid.extrude(distance=RING_T, direction='symmetric', body_name=pre + '_plate')
     d.cmd.solid.chamfer(edges=[[rd(off), rd(y), rd(-g['R'])] for y in (RING_T / 2, -RING_T / 2)] +
                         [[rd(off), rd(y), rd(-g['A'] / 2)] for y in (RING_T / 2, -RING_T / 2)], distance=EDGE)
-    mesh_plate(M, pre + '_plate', outer.pts(SEG_BIG), [hole.pts(SEG_HOLE)], RING_T, off)
     return pre, g
 
 
@@ -505,7 +427,7 @@ def fork_path(g):
     return P
 
 
-def fork_item(d, M, r, off):
+def fork_item(d, r, off):
     g = fork_geom(r)
     pre = 'f' + r['key'].replace('.', '_')
     P, ne, ro, d1, S = g['P'], g['ne'], g['ro'], g['d1'], g['S']
@@ -520,9 +442,6 @@ def fork_item(d, M, r, off):
                           (k['r_wide_in'] * Rn, ne + k['wide'] * P, 0.05 * P), (k['r_waist_in'] * Rn, ne + k['waist'] * P, 0.05 * P),
                           (k['r_narrow_in'] * Rn, ne + k['narrow'] * P, 0.05 * P)])
         zb0 = ne + k['narrow'] * P
-        cm = round_path([(Rn, ne, 0), (Rn, ne + k['narrow'] * P, 0.10 * P), (k['r_waist'] * Rn, ne + k['waist'] * P, 0.12 * P),
-                         (k['r_wide'] * Rn, ne + k['wide'] * P, 0.10 * P), (k['r_wide'] * Rn, ne + P, 0.3 * S),
-                         (k['r_wide_in'] * Rn, ne + P, 0.3 * S), (k['r_wide_in'] * Rn, ne + k['wide'] * P, 0)], close=False)
     else:
         k = NYL
         zs = ne + k['narrow'] * P
@@ -530,25 +449,20 @@ def fork_item(d, M, r, off):
                           (k['r_wide'] * Rn, ne + P, 0.3 * S), (k['r_wide_in'] * Rn, ne + P, 0.3 * S),
                           (k['r_wide_in'] * Rn, ne + k['cone'] * P, 0), (k['r_narrow_in'] * Rn, zs, 0)])
         zb0 = zs
-        cm = round_path([(Rn, ne, 0), (Rn, zs, 0), (k['r_wide'] * Rn, zs, 0), (k['r_wide'] * Rn, ne + P, 0.3 * S),
-                         (k['r_wide_in'] * Rn, ne + P, 0.3 * S), (k['r_wide_in'] * Rn, ne + k['cone'] * P, 0)], close=False)
     sc_revolve(d, col, pre + '_collar', off)
-    mesh_revolve(M, pre + '_collar', col, off, SEG_COLLAR, open_pts=cm.pts(PROFILE_SEG, open=True))
     tube = round_path([(d1 / 2, ne, 0), (ro - 0.02, ne, 0), (ro - 0.02, zb0, 0), (d1 / 2, zb0, 0)])
     sc_revolve(d, tube, pre + '_tube', off)
-    mesh_revolve(M, pre + '_tube', tube, off, SEG_COLLAR, open_pts=[(ro - 0.02, zb0), (d1 / 2, zb0), (d1 / 2, zb0 - 2.0)])
     path = fork_path(g)
     d.cmd.sketch.create(plane={'origin': [off, 0, 0], 'x_dir': [0, 0, 1], 'y_dir': [1, 0, 0]}, name=pre + 's')
     path.emit(d)
     d.cmd.sketch.finish()
     d.cmd.solid.extrude(distance=S, direction='symmetric', body_name=pre + '_plate')
     d.cmd.solid.chamfer(edges=[[rd(off + g['R']), rd(y), 0] for y in (S / 2, -S / 2)], distance=EDGE)
-    mesh_plate(M, pre + '_plate', path.pts(SEG_BIG), [], S, off)
     return pre, g
 
 
 # ---------------------------------------------------------------- втулочный
-def ferrule_item(d, M, f, off):
+def ferrule_item(d, f, off):
     mm2, col, l1, l2, d1, d2, s1 = f
     ri, ro, rc = d1 / 2, d1 / 2 + s1, d2 / 2
     lcol = l1 - l2
@@ -556,37 +470,33 @@ def ferrule_item(d, M, f, off):
     w = max(0.15, 0.07 * d2)
     pre = 'd' + str(mm2).replace('.', '_')
     sl = round_path([(ri, 0, 0), (ro, 0, 0), (ro, l2, 0), (ri, l2, 0)])
-    slm = [(ri, 0), (ro, 0), (ro, l2)]
     # манжета: полая, открытый вход; конус у гильзы 40 % длины манжеты, дальше цилиндр (фото 2/3)
     cl = round_path([(ro, l2, 0), (rc, l2 + lc, 0), (rc, l1, 0), (rc - w, l1, 0), (rc - w, l2 + lc, 0)])
-    clm = [(ro, l2), (rc, l2 + lc), (rc, l1), (rc - w, l1), (rc - w, l1 - min(1.5, 0.5 * (l1 - l2 - lc)))]
     sc_revolve(d, sl, pre + '_sleeve', off)
     sc_revolve(d, cl, pre + '_collar', off)
-    mesh_revolve(M, pre + '_sleeve', sl, off, SEG_FERRULE, open_pts=slm)
-    mesh_revolve(M, pre + '_collar', cl, off, SEG_FERRULE, open_pts=clm)
     return pre, dict(ro=ro, rc=rc)
 
 
 def build(kind):
+    import solidcraft as sc
     d = sc.headless(allow_paths=['/home/claude/sc'])
-    M = Mesh()
     items, colors = [], {}
     if kind == 'ferrule':
         for i, f in enumerate(FERRULES):
             off = i * 25
-            pre, g = ferrule_item(d, M, f, off)
+            pre, g = ferrule_item(d, f, off)
             items.append(dict(id=pre, mm2=f[0], o=[off, 0, 0], col=f[1]))
             colors[pre + '_sleeve'], colors[pre + '_collar'] = METAL, HEX[f[1]]
     elif kind == 'ring':
         for i, r in enumerate(TAB['rings']):
             off = i * 30
-            pre, g = ring_item(d, M, r, off)
+            pre, g = ring_item(d, r, off)
             items.append(dict(id=pre, code=r['code'], type=r['type'], o=[off, 0, 0], col=r['col'], neck_angle=round(g['ang'], 1)))
             colors[pre + '_plate'], colors[pre + '_tube'], colors[pre + '_collar'] = PLATE, METAL, HEX[r['col']]
     else:
         for i, r in enumerate(TAB['forks']):
             off = i * 40
-            pre, g = fork_item(d, M, r, off)
+            pre, g = fork_item(d, r, off)
             items.append(dict(id=pre, key=r['key'], type=r['type'], o=[off, 0, 0], col=r['col'], reach=round(g['reach'], 3), T=round(g['T'], 3)))
             colors[pre + '_plate'], colors[pre + '_tube'], colors[pre + '_collar'] = PLATE, METAL, HEX[r['col']]
     name = {'ferrule': 'din46228-ferrule', 'ring': 'kyk-ring', 'fork': 'kyk-fork'}[kind]
@@ -595,12 +505,12 @@ def build(kind):
     os.makedirs(out, exist_ok=True)
     d.cmd.file.save_as(path=os.path.join(out, 'source.sc'))
     d.cmd.file.export(path=os.path.join(out, 'model.step'), format='step')
-    M.write(os.path.join(SC_DIR, name + '.obj'))
     json.dump(dict(items=items, colors=colors), open(os.path.join(out, 'items.json'), 'w'), ensure_ascii=False, indent=1)
-    tris = sum(len(T) for V, T in M.bodies.values())
-    print(kind, len(items), 'tris', tris, d.changes().split('\n')[-1])
+    print(kind, len(items), d.changes().split('\n')[-1])
 
 
 if __name__ == '__main__':
-    for k in (sys.argv[1:] or ['ferrule', 'ring', 'fork']):
-        build(k)
+    A = sys.argv[1:]
+    for k in ([a for a in A if a != '--mesh'] or ['ferrule', 'ring', 'fork']):
+        if '--mesh' not in A: build(k)
+        light(k)

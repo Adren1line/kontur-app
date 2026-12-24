@@ -7,7 +7,7 @@
  */
 import { uiHooks } from '../../core/document.js';
 import { meshState } from '../../core/mesh.js';
-import { surfHash, surfSpec } from '../../core/surface.js';
+import { PRINT_INK, PRINT_NARROW, surfHash, surfSpec } from '../../core/surface.js';
 
 /** Caches: textures by the key of the picture, materials by colour + surface, the environment map (one). */
 export const SURF = { tex: new Map(), mats: new Map(), env: null, redraw: null };
@@ -60,6 +60,45 @@ function drawSurf(k, ctx, W, H, o) {
     ctx.beginPath();
     ctx.arc(W / 2, H / 2, Math.min(W, H) * 0.34, 0, 6.3);
     ctx.fill();
+    return;
+  }
+  if (k === 'print') {
+    // the marks of the print in mm, y down: ['s', w, h] — the first — the size of the face, ['f', x, y, w, h, colour] a field, ['l', width, x, y, …] a line, ['r', width, x, y, w, h] a frame,
+    // ['t', x, y, size, text, bold, anchor 0 / .5 / 1, colour] a narrow text on its base line
+    ctx.fillStyle = g8(255);
+    ctx.fillRect(0, 0, W, H);
+    const L = JSON.parse(o.lab);
+    // the size of the face in the frame of its model (the model is stretched to its place, the picture goes with it)
+    ctx.setTransform(W / L[0][1], 0, 0, H / L[0][2], 0, 0);
+    ctx.lineCap = ctx.lineJoin = 'round';
+    for (const m of L) {
+      ctx.strokeStyle = PRINT_INK;
+      if (m[0] === 'f') {
+        ctx.fillStyle = m[5];
+        ctx.fillRect(m[1], m[2], m[3], m[4]);
+      } else if (m[0] === 'r') {
+        ctx.lineWidth = m[1];
+        ctx.strokeRect(m[2], m[3], m[4], m[5]);
+      } else if (m[0] === 'l' || m[0] === 'L') {
+        if (m[0] === 'L') ctx.strokeStyle = '#dfe2e4'; // light on a dark body
+        ctx.lineWidth = m[1];
+        ctx.beginPath();
+        for (let i = 2; i < m.length; i += 2) ctx.lineTo(m[i], m[i + 1]);
+        ctx.stroke();
+      } else if (m[0] === 't') {
+        // the font in tens of mm: a size below 1 px is not taken by the canvas
+        ctx.save();
+        ctx.translate(m[1], m[2]);
+        ctx.scale((m[3] / 10) * PRINT_NARROW, m[3] / 10);
+        ctx.font = `${m[5] ? 700 : 500} 14px Arial, Helvetica, sans-serif`;
+        ctx.textBaseline = 'alphabetic';
+        ctx.textAlign = m[6] === 0.5 ? 'center' : m[6] ? 'right' : 'left';
+        ctx.fillStyle = m[7] || PRINT_INK;
+        ctx.fillText(m[4], 0, 0);
+        ctx.restore();
+      }
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     return;
   }
   if (k === 'label') {

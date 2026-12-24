@@ -143,22 +143,24 @@ Cables, corrugated conduits, colours by purpose
 | `wireCat` | 134 | — | Colour category of a wire: sock / light / pow / weak / lv / feed |
 | `wireColor` | 135 | э | (view2d 1, view3d 1) |
 
-### src/blocks/electrical/comb-n.js (197 строк)
+### src/blocks/electrical/comb-n.js (186 строк)
 
 The blue comb bus N and the feed-in terminals of the combs (TASK-ph1, the sample of the owner `use-3pn.jpg`: «Системы 3P+N» — the white comb BS9 3/12 of the ph…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `combTop` | 49 | — | Top of the housing of the phase comb above the face of the windows: 3P (EKF PIN, 13.5 + 0.4) / 1P (the model, 4.3) |
-| `barBot` | 51 | — | Bottom of the bar N above the face of the windows |
-| `combWin` | 63 | в | The axis of the windows under a comb (the place `comb3D` lays the comb on): the depth of the windows of the first device of the run, the hi… |
-| `combNBox` | 79 | в | The box of the bar N over a run a…b (3D; for the clash check of the wires, `panelBoxes`) |
-| `combN3D` | 91 | в | The blue comb N over a run a…b: the bar above the phase comb and a pin down into every pole N (xs — the x of the poles, 3D) |
-| `feedInBox` | 113 | в | The body of a feed-in terminal over the pole x (3D), in front of the axis of the windows: on the phase comb — on its housing, on the comb N… |
-| `feedIn3D` | 126 | в | A feed-in terminal over the pole x (3D): on the phase comb (in front of the bar N) or on the bar N (`onN`); the body with the screw on top,… |
-| `combNSvg` | 147 | в | The comb N on the front drawing: a blue strip of `h` mm with its top at y, the teeth down to the clamps of the poles N |
-| `feedInSvg` | 163 | в | A feed-in terminal on the front drawing: the body (12 mm wide) with the screw, its bottom at y |
-| `combNSpec` | 175 | в | The comb N and the feed-in terminals in the list of parts: pieces of 12 poles (BS9 1/12 NA) for the runs; terminals 3P on the 3P combs, 1P… |
+| `combTop` | 43 | — | Top of the housing of the phase comb above the face of the windows: 3P (EKF PIN, 13.5 + 0.4) / 1P (the model, 4.3) |
+| `barBot` | 45 | — | Bottom of the bar N above the face of the windows |
+| `combWin` | 57 | в | The axis of the windows under a comb (the place `comb3D` lays the comb on): the depth of the windows of the first device of the run, the hi… |
+| `combNBox` | 73 | в | The box of the bar N over a run a…b (3D; for the clash check of the wires, `panelBoxes`) |
+| `nShift` | 79 | — | The housing of the comb N over a 3P comb stands behind its housing (15.5 mm wide, 2 mm behind the axis of the windows) |
+| `combsTop` | 81 | в | The top of the combs of a run above the face of the windows (the ducts between the rows stand clear of it) |
+| `combN3D` | 87 | в | The blue comb N over a run a…b: the bar above the phase comb and a pin down into every pole N (xs — the x of the poles, 3D) |
+| `feedInBox` | 102 | в | The body of a feed-in terminal over the pole x (3D), in front of the axis of the windows: on the phase comb — on its housing, on the comb N… |
+| `feedIn3D` | 115 | в | A feed-in terminal over the pole x (3D): on the phase comb (in front of the bar N) or on the bar N (`onN`); the body with the screw on top,… |
+| `combNSvg` | 136 | в | The comb N on the front drawing: a blue strip of `h` mm with its top at y, the teeth down to the clamps of the poles N |
+| `feedInSvg` | 152 | в | A feed-in terminal on the front drawing: the body (12 mm wide) with the screw, its bottom at y |
+| `combNSpec` | 164 | в | The comb N and the feed-in terminals in the list of parts: pieces of 12 poles (BS9 1/12 NA) for the runs; terminals 3P on the 3P combs, 1P… |
 
 ### src/blocks/electrical/ceiling-lights.js (284 строк)
 
@@ -294,58 +296,54 @@ Modular wiring devices: mechanisms, back boxes, the block panel, keys of switche
 | `migrate.step(order 62)` | 424 | — |  |
 | `migrate.step(order 97)` | 428 | — | the kinds of a box named by the material of the wall → the marks of the library boxes |
 
-### src/blocks/electrical/din-kinds.js (1031 строк)
+### src/blocks/electrical/din-kinds.js (1042 строк)
 
 The devices of the panel as data: one record — one kind (a new device is a new record here and its model in the library, no code)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `DIN_GROUPS` | 16 | в | Groups of the choice of a device: [key, name] |
-| `bus_` | 31 | — | A module of the smart home on a wired bus: the key, the name, the article, its poles and tail, the width, the clamps on top and at the bott… |
-| `auto_` | 49 | — | A device of the automation: the key, the name, the group, the article, its poles, the width, the rating, the designation, the model, the sc… |
-| `DIN_KINDS` | 66 | в | The records of the kinds, in the order of the choice |
-| `dinKind` | 997 | в | The record of a kind |
-| `dinKindAdd` | 999 | — | Adds or replaces records of kinds (the tests; a set of devices loaded as data) |
-| `dinRole` | 1013 | в | Has the kind the role in the wiring of the panel (`role` of its record) |
-| `dinArt` | 1022 | в | The internal article of a device: ЭМ-<kind>-<poles>-<rating>[-<tail>] — ЭМ-АВ-1P-C16, ЭМ-УЗО-2P-40/30-A, ЭМ-АВДТ-1P+N-C16/30; built from th… |
+| `DIN_GROUPS` | 17 | в | Groups of the choice of a device: [key, name] |
+| `bus_` | 32 | — | A module of the smart home on a wired bus: the key, the name, the article, its poles and tail, the width, the clamps on top and at the bott… |
+| `auto_` | 50 | — | A device of the automation: the key, the name, the group, the article, its poles, the width, the rating, the designation, the model, the sc… |
+| `DIN_KINDS` | 67 | в | The records of the kinds, in the order of the choice |
+| `dinKind` | 1010 | э | The record of a kind |
+| `dinKindAdd` | 1012 | — | Adds or replaces records of kinds (the tests; a set of devices loaded as data) |
+| `dinRole` | 1026 | э | Has the kind the role in the wiring of the panel (`role` of its record) |
+| `dinArt` | 1033 | э | The internal article of a device: ЭМ-<kind>-<poles>-<rating>[-<tail>] — ЭМ-АВ-1P-C16, ЭМ-УЗО-2P-40/30-A, ЭМ-АВДТ-1P+N-C16/30; built from th… |
 
-### src/blocks/electrical/din-modules.js (786 строк)
+### src/blocks/electrical/din-modules.js (752 строк)
 
 Modular devices of a panel on a DIN rail (35 mm), drawn by the models of the library (section «electrical», type «din»): which model a kind takes — the record…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `modPoles` | 23 | в | Number of clamps along the row (the levers, the screws, the terminals of the wiring): of the record of the kind, else one per module, up to… |
-| `railSeat` | 39 | — | The seat of a library model on the rail (`meta.rail`): `z` — the axis of the rail in the item frame, `y` — the plane the flange faces of th… |
-| `dinModelOf` | 48 | — | The library record of the model of a kind: the id in the record of the kind (one, or by the width), or null |
-| `dinReach` | 62 | в | How far a device reaches above and below the axis of the rail, mm: of its model, else the ordinary 45. |
-| `dinModelsKey` | 74 | в | Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel) |
-| `dinCell` | 88 | в | The cell of the stages of a panel for `mb.spot`: all its devices change the stage together |
-| `dinStages` | 95 | в | Draws the stages of a device: `cell` — the cell of the panel (null — the near stage only: the tab «3D»), `mode` — 'mid' leaves out the near… |
-| `printed` | 111 | — | A text printed on a face: a rectangle of 2 triangles with a texture; q = [x0, d, z0, x1, z1] in the frame of the model, at — the place of t… |
-| `modelModule3D` | 127 | — | A device by its model: stretched across so that its width is exactly the width of its place (less a seam of 0.2 mm; a model with `meta.fixe… |
-| `dinTerminals` | 170 | в | The wire windows of a device by the ports of its library record, in the coordinates of the panel 3D (x across, y depth, z up): [{ t, b }] p… |
-| `busModels` | 194 | — | Records of the bus bar models of a kind (`nbus` / `pebus`: library `electrical` / `din`, `meta.bus`), by the number of screws |
-| `busNeed` | 203 | — | The number of screws a bus bar of the kind has to have in a panel (the wires of the automatic scheme): PE — the input and a line per group… |
-| `busPick` | 210 | в | The model of a bus bar for the panel: the smallest of the kind with enough screws (the largest when none has), null without models |
-| `busVertical` | 229 | — | True for a bar model that stands upright across the rail: the groove of its insulator is across the bar (`meta.rail.axis === 'z'`: the bars… |
-| `busModules` | 237 | в | Width of the place of a bus bar model, modules of 17.5 mm: the model keeps its size and stands inside its place (less the seam of 0.2 mm) |
-| `busReach` | 246 | в | How far an upright bar reaches above and below the axis of the rail, mm: the groove of the insulator is on the axis, the screws run from th… |
-| `busScrews` | 254 | в | The screws of a bus bar model in the coordinates of the panel 3D (x across, y depth from the front plane of the modules, z up from the axis… |
-| `busModel3D` | 274 | — | A bus bar N / PE from the library model (the model of `busPick`): at its true size; the rail seat at y = yM + 70. A bar with the groove acr… |
-| `modArt` | 323 | в | The internal article of a device of the panel; a bus bar — with the number of the screws of the bar chosen for the panel (ЭМ-ШН-12, ЭМ-ШЗ-2… |
-| `modelSpecTail` | 328 | в | The tail of the specification name of a bus bar: the number of its screws — ', 12 винтов' (the model chosen for the panel); empty for the o… |
-| `module3D` | 344 | в | A device in 3D by its model |
-| `combModelOf` | 349 | — | Library record of the comb bus (library `electrical` / `din`, `meta.kinds` has `comb`) or null |
-| `combPhases` | 359 | в | Phases of the comb bus over a run of breakers: the choice of the row (`S.x.panel.comb[row]`: '1p' / '3p'), else «авто» — 3 when the run has… |
-| `comb3pD` | 374 | — | The 3P comb bus (PIN, a pitch of 17.8 mm) over xa…xb: the record of the library `meta.kinds` ['comb3'] (comb-3p-bus, built in SolidCraft, t… |
-| `comb3Spec` | 408 | в | The 3P comb bus in the list of parts: the pieces (poles of every run) are cut from bars of 1 m (`meta.comb.perBar` poles a bar, by EKF pin-… |
-| `comb3D` | 444 | в | A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles |
-| `duct3D` | 470 | в | The cable duct between rows: the channel with fingers (on the back plate) |
-| `screwSvg` | 489 | — | A clamp of the front view, like on the device: the square window of the clamp and the big screw head with a cross slot (Pozidriv) in it; (x… |
-| `fitText` | 502 | — | A text that keeps inside the width wd (squeezed by `textLength` when the estimate is wider); anchor — 'middle' (x — the centre) or 'start'… |
-| `moduleSvg` | 540 | в | Front view of a module for the drawing (mm), like the front of the real device: the clamp zones top and bottom with the cross screws (one p… |
-| `dinSchemeSvg` | 746 | в | The scheme of a kind for its properties: the clamps on top and at the bottom with their marks, the symbol of a pole between them, the box o… |
+| `modPoles` | 24 | э | Number of clamps along the row (the levers, the screws, the terminals of the wiring): of the record of the kind, else one per module, up to… |
+| `railSeat` | 38 | — | The seat of a library model on the rail (`meta.rail`): `z` — the axis of the rail in the item frame, `y` — the plane the flange faces of th… |
+| `dinModelOf` | 47 | в | The library record of the model of a kind: the id in the record of the kind (one, or by the width), or null |
+| `dinReach` | 61 | в | How far a device reaches above and below the axis of the rail, mm: of its model, else the ordinary 45. |
+| `dinModelsKey` | 73 | в | Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel) |
+| `dinCell` | 89 | в | The cell of the stages of a panel for `mb.spot`: all its devices change the stage together |
+| `dinStages` | 96 | э | Draws the stages of a device: `cell` — the cell of the panel (null — the near stage only: the tab «3D»), `mode` — 'mid' leaves out the near… |
+| `printed` | 112 | — | A text printed on a face: a rectangle of 2 triangles with a texture; q = [x0, d, z0, x1, z1] in the frame of the model, at — the place of t… |
+| `DIN_FINE` | 124 | э | Up to this measure of `mb.spot` a device stands in its detailed form (about 1.5 m), farther — in the light one (`lite` of the model) |
+| `printedFace` | 129 | — | The print of a device by the places of its model (`meta.print`): one picture for the whole face (`dinPrint`), the places are cut out of it… |
+| `modelModule3D` | 154 | — | A device by its model: stretched across so that its width is exactly the width of its place (less a seam of 0.2 mm; a model with `meta.fixe… |
+| `dinTerminals` | 233 | в | The wire windows of a device by the ports of its library record, in the coordinates of the panel 3D (x across, y depth, z up): [{ t, b }] p… |
+| `modArt` | 257 | в | The internal article of a device of the panel; of the terminals N / PE — of what they are built of (`stripArt`) |
+| `module3D` | 269 | в | A device in 3D by its model |
+| `combModelOf` | 273 | — | Library record of the comb bus (library `electrical` / `din`, `meta.kinds` has `comb`) or null |
+| `combPhases` | 283 | в | Phases of the comb bus over a run of breakers: the choice of the row (`S.x.panel.comb[row]`: '1p' / '3p'), else «авто» — 3 when the run has… |
+| `comb3pD` | 298 | — | The 3P comb bus (PIN, a pitch of 17.8 mm) over xa…xb: the record of the library `meta.kinds` ['comb3'] (comb-3p-bus, built in SolidCraft, t… |
+| `comb3Spec` | 332 | в | The 3P comb bus in the list of parts: the pieces (poles of every run) are cut from bars of 1 m (`meta.comb.perBar` poles a bar, by EKF pin-… |
+| `COMB1` | 360 | в | The place of a single-row comb (em4): the pins stand in the rear of the windows of the clamps (`pin` — behind their axis), a wire that feed… |
+| `combBar` | 371 | в | A single-row comb PIN (the phase comb 1P and the blue comb N — one model `em-gr-1p`): the housing stretched over the run, a pin in every po… |
+| `comb3D` | 397 | в | A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles |
+| `rail3D` | 425 | в | The DIN rail 35 × 7.5 of a row (the model `em-rail-35`, tools/sc-pe.py): whole periods of 25 mm with a slot, the rest — a plain strip at bo… |
+| `duct3D` | 446 | в | The cable duct between rows (a setting of the panel): the bottom on the plate, the walls of teeth, the lid over them |
+| `screwSvg` | 476 | — | A clamp of the front view, like on the device: the square window of the clamp and the big screw head with a cross slot (Pozidriv) in it; (x… |
+| `fitText` | 489 | — | A text that keeps inside the width wd (squeezed by `textLength` when the estimate is wider); anchor — 'middle' (x — the centre) or 'start'… |
+| `moduleSvg` | 525 | в | Front view of a module for the drawing (mm), like the front of the real device: the clamp zones top and bottom with the cross screws (one p… |
+| `dinSchemeSvg` | 712 | в | The scheme of a kind for its properties: the clamps on top and at the bottom with their marks, the symbol of a pole between them, the box o… |
 
 ### src/blocks/electrical/elec-api.js (86 строк)
 
@@ -492,7 +490,7 @@ The mechanisms of the wiring devices as models of the library (section «electri
 | `mechDepthIssues` | 228 | в | The check of the depth of the backbox: the mechanism itself, and the place for the wires behind it (`wireGap`, GOST 7396.1-89, sheet C2a: a… |
 | `mechCatalogIssues` | 264 | в | What the maker does not have: the number of posts of the chosen frame, the colour of a chosen mechanism, a mechanism IP44 for the frame Aqu… |
 
-### src/blocks/electrical/panel-boxes.js (89 строк)
+### src/blocks/electrical/panel-boxes.js (88 строк)
 
 The enclosures of the panel: records of the library (section «electrical», type «panelbox», tools/sc-din.py) — a new enclosure is a new record, no code
 
@@ -503,114 +501,124 @@ The enclosures of the panel: records of the library (section «electrical», typ
 | `boxPick` | 33 | в | The enclosure of a mounting: of the number of modules chosen (the next larger when there is no such one), or by the places needed; the larg… |
 | `boxArt` | 39 | в | The internal article of an enclosure: ЭЩ-В-24, ЭЩ-Н-12, ЭЩ-IP65-12, ЭЩ-С-36 |
 | `boxNicheOf` | 46 | в | The place an enclosure takes in the wall, mm: by the material of the wall (the niche in a frame wall is smaller than in masonry) |
-| `box3D` | 58 | в | Draws an enclosure (y — from the face of the wall, z0 — its bottom): the box, the frame, the rails, the cover, the door open by 105° or clo… |
-| `boxSeen` | 86 | в | Is the inside seen through the door: a glazed door, or none at all |
+| `box3D` | 58 | в | Draws an enclosure (y — from the face of the wall, z0 — its bottom): the box, the frame, the cover, the door open by 105° or closed |
+| `boxSeen` | 85 | в | Is the inside seen through the door: a glazed door, or none at all |
 
-### src/blocks/electrical/panel-front.js (653 строк)
+### src/blocks/electrical/panel-front.js (454 строк)
 
 The front drawing of the panel (the «Сборка» tab of the panel and the inserted drawing «Щит» of a sheet), drawn like a wiring diagram of a fitter (the sample o…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `PF_COMBN` | 47 | в | Room for the strip of the comb N above the phase comb strip, mm of the drawing (TASK-ph1) |
-| `pfTop` | 56 | — | The room above the axis of every row of the drawing for the modules and what stands on them: 45 (half a module) + the comb strip (`PF_COMB`… |
-| `pfSw` | 70 | — | Width of the line of a wire on the drawing by its section, mm: half the outer diameter (`wireDia`), 1.2…2.6 |
-| `pfPhase` | 79 | — | The phase of a wire L: `w.ph` (`panelWires` gives every wire L its phase: the pole of a three-phase device, the phase of the group — TASK-p… |
-| `pfMark` | 90 | — | The marking of a wire (the same on both ends): the outgoing line of a group — «4», «N4», «PE4»; the other wires — the phase («L1»…«L3»), «N… |
-| `pfCells` | 100 | — | The cells of a marker sleeve: every digit is a cell coloured by the code, the letters together are one cell («PE», «N», «MC») |
-| `pfStyle` | 104 | — | The style of a wire: colour, width, dash (PE) — from the one table of the cores of the panel (`PANEL_CORE`, the same in 3D) |
-| `pfPlan` | 120 | в | The layout of the wires on the front drawing of the panel |
-| `pfPathD` | 582 | — | The path of a polyline with rounded bends (radius r, never more than half of a segment), SVG `d` |
-| `pfTagW` | 604 | — | The width of a marker sleeve across the wire, mm |
-| `pfTagSvg` | 606 | — | A marker sleeve: the cells along the wire from the anchor (x, y) in the direction (ux, uy), read top-down / left-right |
-| `pfWiresSvg` | 636 | в | The wires of the front drawing (SVG fragment, coordinates of the drawing): a dark casing, the colour (PE — with green dashes), the marker s… |
+| `PF_COMBN` | 43 | в | Room for the strip of the comb N above the phase comb strip, mm of the drawing (TASK-ph1) |
+| `pfTop` | 54 | — | The room above the axis of every row of the drawing for the modules and what stands on them: 45 (half a module) + the comb strip (`PF_COMB`… |
+| `pfSw` | 69 | — | Width of the line of a wire on the drawing by its section, mm: half the outer diameter (`wireDia`), 1.2…2.6 |
+| `pfPhase` | 78 | — | The phase of a wire L: `w.ph` (`panelWires` gives every wire L its phase: the pole of a three-phase device, the phase of the group — TASK-p… |
+| `pfMark` | 89 | — | The marking of a wire (the same on both ends): the outgoing line of a group — «4», «N4», «PE4»; the other wires — the phase («L1»…«L3»), «N… |
+| `pfCells` | 99 | — | The cells of a marker sleeve: every digit is a cell coloured by the code, the letters together are one cell («PE», «N», «MC») |
+| `pfStyle` | 103 | — | The style of a wire: colour, width, dash (PE) — from the one table of the cores of the panel (`PANEL_CORE`, the same in 3D) |
+| `pfPlan` | 118 | в | The layout of the wires on the front drawing of the panel |
+| `pfPathD` | 383 | — | The path of a polyline with rounded bends (radius r, never more than half of a segment), SVG `d` |
+| `pfTagW` | 405 | — | The width of a marker sleeve across the wire, mm |
+| `pfTagSvg` | 407 | — | A marker sleeve: the cells along the wire from the anchor (x, y) in the direction (ux, uy), read top-down / left-right |
+| `pfWiresSvg` | 437 | в | The wires of the front drawing (SVG fragment, coordinates of the drawing): a dark casing, the colour (PE — with green dashes), the marker s… |
 
-### src/blocks/electrical/panel-wiring.js (1292 строк)
+### src/blocks/electrical/panel-wiring.js (1487 строк)
 
 Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and in 3D: - terminals: the clamps of every pole of a module, top and bottom (the h…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `PANEL_CORE` | 33 | в | The colours of the cores of the panel — one table for the front drawing (panel-front.js) and the 3D (`wires3D`), owner 2026-12-20 («цвет та… |
-| `PWNAME` | 42 | в | The choice of the core of a wire drawn by hand (key → name): the phases L1…L3, N, PE, control |
-| `panelCoreOf` | 48 | в | The core of a wire of the panel for the colour table: L with its phase (`w.ph`, 1 when not known) → 'L1'…'L3', N, PE, the rest 'X' |
-| `wireDia` | 66 | в | Outer diameter (mm) of the wire of the section mm2: the nearest larger row of WIRE_DIA (the largest row above the table) |
-| `busLevelDepth` | 76 | — | Depth of the wire of an upright bar in front of the plane of its lug (a bar between neighbours, no loops): every wire of the bar runs in it… |
-| `panelTerms` | 82 | — | All terminals of the panel: key → {x, y (the hole / the screw), g (gutter side: −1 up, +1 down), row, kind} |
-| `autoWires` | 160 | — | Automatic wiring: [{a, b, c, ph?, g?, fi?}] — keys of terminals, or {exit\|input: {x}} for the outgoing lines and the input |
-| `wirePhase` | 276 | — | The phase of a wire L that does not carry one (a wire drawn by hand, old 'L'): a pole 1–3 of a three-phase device at one of its ends, else… |
-| `panelWires` | 292 | в | All wires: the automatic ones (unless switched off) and the ones drawn by hand |
-| `feedInPoints` | 313 | в | The feed-in terminals of the combs (TASK-ph1, «Ввод на гребёнку: клемма» — `S.x.panel.feedIn === 'clamp'`): the end on a comb of every wire… |
-| `farEnd` | 332 | — | Where the far end of a wire is: { gi (the gutter of its side), x (mm, 2D), toward (true: the wire goes from the gutter on to a clamp, towar… |
-| `loopDir` | 342 | — | The side of a bar's loops the wire to the far end leaves to: −1 up (the gutter above the row), +1 down |
-| `loopDepth` | 344 | — | How many gutters the loop passes beyond the one next to the row on its side (0 — the gutter next to the row) |
-| `nestBusScrews` | 351 | — | The automatic wires take the screws of an upright bar in the order that keeps the loops from crossing (the loops of a bar nest by the order… |
-| `legacyBars` | 391 | — | A bar without a free side (no loops): its screws send the wire to the side of the far end (up / down), not by the parity of the screw; the… |
-| `busLoops` | 429 | — | The loops of the wires of the upright bars (the ones that have free room at an end of the row): key of the screw → { dir (−1 up, +1 down),… |
-| `chanPlan` | 534 | — | The wires that cross from one gutter to another through the side channel (the chain of the devices, the lines of the bars to the input), ne… |
-| `routeCtx` | 561 | в | What the routes of the wires of a panel share: the terminals, the gutters, the loops of the upright bars and the plan of the side channel |
-| `gutters` | 569 | — | The gutters of the panel: above / between / below the rows (2D y) and the side gutter (2D x) |
-| `wireRoute2D` | 613 | — | The route of a wire in 2D: [[x, y, extra?], …] (first and last — at the terminals / outside the box) |
+| `PANEL_CORE` | 32 | в | The colours of the cores of the panel — one table for the front drawing (panel-front.js) and the 3D (`wires3D`), owner 2026-12-20 («цвет та… |
+| `PWNAME` | 41 | в | The choice of the core of a wire drawn by hand (key → name): the phases L1…L3, N, PE, control |
+| `panelCoreOf` | 47 | в | The core of a wire of the panel for the colour table: L with its phase (`w.ph`, 1 when not known) → 'L1'…'L3', N, PE, the rest 'X' |
+| `wireDia` | 65 | в | Outer diameter (mm) of the wire of the section mm2: the nearest larger row of WIRE_DIA (the largest row above the table) |
+| `panelTerms` | 73 | — | All terminals of the panel: key → {x, y (the hole / the screw), g (gutter side: −1 up, +1 down), row, kind} |
+| `autoWires` | 121 | — | Automatic wiring: [{a, b, c, ph?, g?, fi?}] — keys of terminals, or {exit\|input: {x}} for the outgoing lines and the input |
+| `chainFeeds` | 246 | — | A clamp of a device takes two wires at most: a pole that feeds more devices feeds the first ones, every next one is fed from the clamp of t… |
+| `chainStep` | 278 | — | How far two clamps stand along a chain: another row is worse than any place in this one, mm |
+| `wirePhase` | 287 | — | The phase of a wire L that does not carry one (a wire drawn by hand, old 'L'): a pole 1–3 of a three-phase device at one of its ends, else… |
+| `panelWires` | 303 | в | All wires: the automatic ones (unless switched off) and the ones drawn by hand |
+| `feedInPoints` | 324 | в | The feed-in terminals of the combs (TASK-ph1, «Ввод на гребёнку: клемма» — `S.x.panel.feedIn === 'clamp'`): the end on a comb of every wire… |
+| `farEnd` | 343 | — | Where the far end of a wire is: { gi (the gutter of its side), x (mm, 2D), toward (true: the wire goes from the gutter on to a clamp, towar… |
+| `nestClamps` | 357 | — | The wires of the lines take the places of their group and size in the order of their far ends (the left one — the left place), so the wires… |
+| `nearSide` | 398 | — | The side channel nearer to the clamps of a group of wires: −1 left, 1 right |
+| `sidePlan` | 415 | — | The layout of the wires in the front view (em4; the rules of a fitter — «База знаний Контур/10 Производители/Подвод проводов к гребёнкам.md… |
+| `routeCtx` | 587 | в | What the routes of the wires of a panel share: the terminals, the gutters and the layout of the runs (`sidePlan`) |
+| `gutters` | 595 | — | The gutters of the panel: above / between / below the rows (2D y) and the side gutter (2D x) |
+| `wireRoute2D` | 641 | — | The route of a wire in 2D: [[x, y, extra?], …] (first and last — at the terminals / outside the box) |
 | `termsSvg` | 674 | в | Hit circles over the terminals for drawing wires by hand |
-| `modSection` | 691 | — | Section of the wire at a module, mm²: the cable of its groups, else by the rating (PW_IDOP); 0 — unknown (a bus bar, a terminal block) |
-| `wireSection` | 699 | в | Section of a wire, mm²: the larger of the two ends; 2.5 (assumption) when neither end tells |
-| `termEnds3D` | 710 | — | The ends of the wires at the terminals in 3D (coordinates of panelMeshes less z0 and yM: z from the bottom of the panel, y from the front p… |
-| `busLugPlan` | 735 | — | The screw lugs of the bus bars: key of the screw → { kind: 'ring'\|'fork', k (the number of the screw along the bar), row } |
-| `panelLugs` | 759 | в | Lugs of the wire ends of the panel: [{ kind, mm2, row, key }] — a ferrule on a wire into a clamp, a ring lug on a bus screw |
-| `panelChannels` | 783 | в | The cable channels of a panel (one layout for the drawing of the ducts in `panelMeshes` and for the wires): `ys` — the axes of the gutters… |
-| `wirePaths3D` | 801 | — | The wires of the panel in 3D (coordinates of panelMeshes less nothing: z0 — the bottom of the panel, yM — the front plane of the modules, y… |
-| `wireAxis` | 949 | — | The axis of a wire for drawing: the corners rounded by a few pieces |
-| `wireTube` | 966 | — | A tube of a wire without the quality of the big pipes: n sides, one ring a point; the pieces between the rings take the colours by turns wh… |
-| `wires3D` | 1024 | в | The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends |
-| `segDist3` | 1063 | — | The closest points of two segments in 3D: { d, p (on the first), q (on the second) } (Ericson, «Real-Time Collision Detection», 5.1.9) |
-| `segBox` | 1102 | — | True when the segment a–b passes through the box [lo, hi] (the slab method) |
-| `wireTouch` | 1126 | — | Two wires touch: the closest points of their axes are nearer than the sum of the radii (not within 30 mm of a terminal that the wires share) |
-| `panelBoxes` | 1158 | — | The boxes a wire must not pass through: upright / lying bus bars (in front of the face of the lugs), the core of a device (between the clam… |
-| `boxHits` | 1239 | — | The boxes a wire passes through: [{ kind, n, at }] |
-| `panelWireClash` | 1263 | в | The check of the wires of the panel in 3D (the rule R14): the axes of the wires (the rounded routes of `wires3D`, with the radius of the wi… |
-| `pathsClash` | 1273 | — | The pairs that touch among the routes of `wirePaths3D` (the check of `panelWireClash` for given routes): the wires against each other outsi… |
+| `wireSection` | 683 | в | Section of a wire, mm²: its own (`mm`), else the larger of the two ends; 2.5 (assumption) when neither end tells |
+| `termEnds3D` | 695 | — | The ends of the wires at the terminals in 3D (coordinates of panelMeshes less z0 and yM: z from the bottom of the panel, y from the front p… |
+| `panelLugs` | 716 | в | Lugs of the wire ends of the panel: [{ kind, mm2, row, key }] — a ferrule on every wire into a clamp |
+| `panelChannels` | 735 | в | The cable channels of a panel (one layout for the drawing of the ducts in `panelMeshes` and for the wires): `ys` — the axes of the gutters… |
+| `wirePaths3D` | 754 | — | The wires of the panel in 3D (coordinates of panelMeshes less nothing: z0 — the bottom of the panel, yM — the front plane of the modules, y… |
+| `slope` | 880 | — | A change of the depth on a rise out of a clamp is one gentle slope, not two corners: [a, corner, b] with the corner straight in the depth o… |
+| `panelOn` | 903 | в | The devices whose lever is up («вкл»): the position chosen by hand (`pos` of the device: 'on' / 'off'), else — in use or not (the owner: «е… |
+| `rowBodies` | 931 | — | The bodies of the devices that hide the back of the box, seen from the front, mm of the panel: [x0, x1, y0, y1]; the free places hide nothi… |
+| `panelDuct` | 961 | в | The cable duct between the rows is installed (the setting of the panel; by default there is none) |
+| `rearPlan` | 967 | — | The routes of the wires behind the devices (`rearRoutes`) with the ends of the panel: a clamp, a line outside the box |
+| `wireAxis` | 1083 | — | The axis of a wire for drawing: the corners rounded by a few pieces |
+| `wireTube` | 1100 | — | A tube of a wire without the quality of the big pipes: n sides, one ring a point; two colours go by turns round the sides (the wire PE: the… |
+| `wires3D` | 1151 | в | The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends |
+| `segDist3` | 1189 | — | The closest points of two segments in 3D: { d, p (on the first), q (on the second) } (Ericson, «Real-Time Collision Detection», 5.1.9) |
+| `segBox` | 1228 | — | True when the segment a–b passes through the box [lo, hi] (the slab method) |
+| `wireTouch` | 1252 | — | Two wires touch: the closest points of their axes are nearer than the sum of the radii (not within 30 mm of a terminal that the wires share) |
+| `panelBoxes` | 1284 | — | The boxes a wire must not pass through: the terminals N / PE (between their clamps; of an open bar — the brass and the insulators), the cor… |
+| `boxHits` | 1359 | — | The boxes a wire passes through: [{ kind, n, at }] |
+| `panelWireClash` | 1383 | в | The check of the wires of the panel in 3D (the rule R14): the axes of the wires (the rounded routes of `wires3D`, with the radius of the wi… |
+| `pathsClash` | 1393 | — | The pairs that touch among the routes of `wirePaths3D` (the check of `panelWireClash` for given routes): the wires against each other outsi… |
+| `panelFrontCross` | 1420 | — | The crossings of the wires seen from the front (em4): the axes of two wires of the picture (`wirePaths3D`) cut each other in the front view… |
 
-### src/blocks/electrical/panel.js (1509 строк)
+### src/blocks/electrical/panel.js (1737 строк)
 
 Electrical panel: enclosure, DIN modules layout, drawing and 3D
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `kindOf` | 74 | — | The record of a kind (a kind that is not known — a plain device of one module) |
-| `modW` | 80 | в | Width of a device of the panel in modules: its own `m.wd` when the kind has that choice (`kindOf(k).wv`), else the width of the kind |
-| `buildPanel` | 95 | — | Assembles the panel anew by the groups (the button «Собрать заново по группам», the input devices) |
-| `panelBox` | 152 | в | The library record of the enclosure of the panel (panel-boxes.js): by the mounting and the number of modules chosen, or by the devices with… |
-| `panelSize` | 157 | — |  |
-| `panelDepths` | 188 | в | The planes of a panel in the depth (y of the panel 3D, −y out of the wall, 0 — the face of the wall): the back of the box `yB`, the plane t… |
-| `railLength` | 193 | — | Length of the DIN rail of a panel, mm: the width of the box less 2 × 10 mm (the same number in the models of tools/sc-din.py and in the lis… |
-| `panelDims` | 203 | э | The enclosure of the panel: rows, per — the places of a row (the spare ones included), nom — without them, W × H × D, the axes of the rails… (building 1, view2d 1) |
-| `panelWallGkl` | 223 | — | Stands the panel in a wall of plasterboard sheets on a frame (its niche is smaller there) |
-| `panelLayout` | 231 | в | The devices of the panel by the rows: { …panelDims(), rowsL: [{ items: [{ m, x, w }], used, over, y }], x0 } |
-| `freezeRows` | 263 | — |  |
-| `panelMain` | 277 | — | The main (input) device of the panel: the first breaker 2P (`main2`) or 3P+N (`mcb4`) of the assembly that stands at the head of the list (… |
-| `nPole` | 285 | — | Has the kind the last pole N (the blue comb N takes it) |
-| `panelCombRuns` | 297 | в | The comb buses of the panel: every run of neighbouring breakers (mcb…, rcbo; not the main switch) of two and more modules in a row gets one… |
-| `panelTeethPhases` | 365 | — | The phases that a 3P comb fixes (TASK-ph1, hook `PHASE_HOOK.fixed` of `groupPhases`): the group of a breaker under a 3P comb takes the phas… |
-| `panelModPhases` | 407 | в | The phase of every device of the groups of the panel (TASK-ph1): a breaker under a 3P comb — the phase of the tooth of its first pole (modu… |
-| `MODCOL` | 419 | — |  |
-| `panelDes` | 421 | — | Designations of the modules in the order of the panel: QF1, QF2…, QD1…, FV1… (the same ones as in the diagram) |
-| `panelSvgMM` | 432 | э | The front drawing of the panel (the «Сборка» tab and the inserted drawing of a sheet), mm of the panel; the gaps between the rows and the s… (views 1) |
-| `paletteGroups` | 546 | — | The devices to choose from by the groups of `din-kinds.js`: [name of the group, records] |
-| `combRowsHTML` | 548 | — | Choice of the comb bus per row (rows that have a run of breakers): «авто» (by the poles of the run, `combPhases`), 1P or 3P |
-| `phasesHTML` | 574 | — | The phases of the groups in the assembly (TASK-ph1): with a three-phase input — the load of L1, L2, L3, the imbalance (without a judgement:… |
-| `modPhaseHTML` | 595 | — | The phase of the groups of a device in its editor (three-phase input only): «авто (Lx)» / L1 / L2 / L3; under a 3P comb the phase is the on… |
-| `renderPanelAsm` | 613 | — |  |
-| `renderPanelTab` | 975 | э | Draws the «Щит» tab into `el`: the second row of tabs (.wtabs.sub) and the chosen section (assembly, 3D, scheme, checks, list) (shell 1) |
-| `panelWallCheck` | 1014 | — | Does the wall hold the box of a panel set into it: the niche and 15 mm of the wall behind it |
-| `panelFitActs` | 1027 | — | The ways out of an overfull row: to move its last device to a row with enough room, to take the next larger enclosure of the same mounting |
-| `panelChecks` | 1064 | — | The checks of the panel: what is wrong, why and what to do (with the rule it comes from) |
-| `checksHTML` | 1258 | — |  |
-| `comb3RowHTML` | 1268 | — | The line of the 3P comb buses in the list of parts of the panel (rows and poles), or '' without them; nf — the lines of the comb N and of t… |
-| `listHTML` | 1286 | — |  |
-| `renderPanel3D` | 1311 | — |  |
-| `bus.on('libmodel')` | 1368 | — |  |
-| `panelMeshes` | 1400 | э | The panel in 3D in the axes of the device (x across, −y out of the wall, z up; the centre at e.z): the enclosure (`box3D`), the devices in… (view3d 1) |
-| `panelInside3D` | 1450 | — | What stands behind the cover: the cable ducts, the combs with the feed-in terminals, the wires |
+| `kindOf` | 95 | — | The record of a kind (a kind that is not known — a plain device of one module) |
+| `modW` | 101 | в | Width of a device of the panel in modules: its own `m.wd` when the kind has that choice (`kindOf(k).wv`), else the width of the kind |
+| `buildPanel` | 113 | — | Assembles the panel anew by the groups (the button «Собрать заново по группам», the input devices) |
+| `panelBox` | 174 | в | The library record of the enclosure of the panel (panel-boxes.js): by the mounting and the number of modules chosen, or by the devices with… |
+| `panelSize` | 181 | — |  |
+| `panelDepths` | 212 | в | The planes of a panel in the depth (y of the panel 3D, −y out of the wall, 0 — the face of the wall): the back of the box `yB`, the plane t… |
+| `railLength` | 217 | — | Length of the DIN rail of a panel, mm: the width of the box less 2 × 10 mm (the same number in the models of tools/sc-din.py and in the lis… |
+| `panelDims` | 227 | э | The enclosure of the panel: rows, per — the places of a row (the spare ones included), nom — without them, W × H × D, the axes of the rails… (building 1, view2d 1) |
+| `boxDims` | 231 | — | `panelDims` for an enclosure; gkl — it stands in a wall of plasterboard sheets |
+| `panelWallGkl` | 250 | — | Stands the panel in a wall of plasterboard sheets on a frame (its niche is smaller there) |
+| `panelLayout` | 260 | в | The devices of the panel by the rows: { …panelDims(), rowsL: [{ items: [{ m, x, w }], used, over, y }], x0 } |
+| `layoutIn` | 268 | — | `panelLayout` in the given enclosure and for the given kind of the terminals N / PE |
+| `placeStrips` | 337 | — | Places the terminals N and PE that have no row of their own: together in one row (after the devices: the last rows with devices first), els… |
+| `layoutFits` | 364 | — | Do all the devices and the terminals N / PE stand in the enclosure: rec — its record, type — the kind of the terminals, anew — the rows cho… |
+| `freezeRows` | 375 | — |  |
+| `panelMain` | 390 | — | The main (input) device of the panel: the first breaker 2P (`main2`) or 3P+N (`mcb4`) of the assembly that stands at the head of the list (… |
+| `nPole` | 398 | — | Has the kind the last pole N (the blue comb N takes it) |
+| `panelCombRuns` | 410 | в | The comb buses of the panel: every run of neighbouring breakers (mcb…, rcbo; not the main switch) of two and more modules in a row gets one… |
+| `panelTeethPhases` | 478 | — | The phases that a 3P comb fixes (TASK-ph1, hook `PHASE_HOOK.fixed` of `groupPhases`): the group of a breaker under a 3P comb takes the phas… |
+| `panelModPhases` | 520 | в | The phase of every device of the groups of the panel (TASK-ph1): a breaker under a 3P comb — the phase of the tooth of its first pole (modu… |
+| `MODCOL` | 532 | — |  |
+| `panelDes` | 534 | — | Designations of the modules in the order of the panel: QF1, QF2…, QD1…, FV1… (the same ones as in the diagram) |
+| `panelSvgMM` | 545 | э | The front drawing of the panel (the «Сборка» tab and the inserted drawing of a sheet), mm of the panel; the gaps between the rows and the s… (views 1) |
+| `paletteGroups` | 661 | — | The devices to choose from by the groups of `din-kinds.js`: [name of the group, records] |
+| `combRowsHTML` | 663 | — | Choice of the comb bus per row (rows that have a run of breakers): «авто» (by the poles of the run, `combPhases`), 1P or 3P |
+| `phasesHTML` | 689 | — | The phases of the groups in the assembly (TASK-ph1): with a three-phase input — the load of L1, L2, L3, the imbalance (without a judgement:… |
+| `modPosHTML` | 710 | — | The position of the lever of a device in its editor: «авто» — up when the device is in use (`panelOn`), or chosen by hand |
+| `modPhaseHTML` | 729 | — | The phase of the groups of a device in its editor (three-phase input only): «авто (Lx)» / L1 / L2 / L3; under a 3P comb the phase is the on… |
+| `phaseOfMod` | 733 | — | The choice of the phase (three-phase input only) |
+| `renderPanelAsm` | 751 | — |  |
+| `renderPanelTab` | 1136 | э | Draws the «Щит» tab into `el`: the second row of tabs (.wtabs.sub) and the chosen section (assembly, 3D, scheme, checks, list) (shell 1) |
+| `panelWallCheck` | 1175 | — | Does the wall hold the box of a panel set into it: the niche and 15 mm of the wall behind it |
+| `panelFitActs` | 1188 | — | The ways out of an overfull row: to move its last device to a row with enough room, to take the next larger enclosure of the same mounting |
+| `stripsShort` | 1225 | — | Tells how many modules the terminals N and PE lack and what may be done; nothing is changed by itself |
+| `panelChecks` | 1268 | — | The checks of the panel: what is wrong, why and what to do (with the rule it comes from) |
+| `checksHTML` | 1453 | — |  |
+| `comb3RowHTML` | 1463 | — | The line of the 3P comb buses in the list of parts of the panel (rows and poles), or '' without them; nf — the lines of the comb N and of t… |
+| `listHTML` | 1481 | — |  |
+| `renderPanel3D` | 1509 | — |  |
+| `bus.on('libmodel')` | 1566 | — |  |
+| `panelMeshes` | 1598 | э | The panel in 3D in the axes of the device (x across, −y out of the wall, z up; the centre at e.z): the enclosure (`box3D`), the devices in… (view3d 1) |
+| `panelInside3D` | 1653 | — | What stands behind the cover: the cable ducts, the combs with the feed-in terminals, the wires |
+| `migrate.step(order 63)` | 1717 | — | An older project had upright bars N / PE: at the first opening a bar becomes a row of terminals of its role |
 
 ### src/blocks/electrical/pendants-3d.js (839 строк)
 
@@ -787,20 +795,20 @@ Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and 
 | `routeAll` | 1807 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
 | `elecEngSpec` | 1822 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
 
-### src/blocks/electrical/spec-electrical.js (158 строк)
+### src/blocks/electrical/spec-electrical.js (159 строк)
 
 Specification sections of the electrical block: the «Электрика» table (devices, junction / mounting boxes, cables) and the tables that are filled through put()…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `cableToBuy` | 29 | — | Length of a cable to buy, mm: along the real route with the drops to the devices plus the reserve at both ends (the only figure for the cab… |
-| `collectElectrical` | 39 | — | Devices, boxes and cables of the visible elements, in the order of the elements |
-| `specSection('electrical')` | 70 | — | порядок 70, «Электрика» |
-| `specSection('electrical-joints')` | 82 | — | порядок 100, «Электрика: соединения и перемычки» |
-| `specSection('electrical-psu')` | 88 | — | the following tables have no fixed position: they come after the tables of the element types, in the order of their rows |
-| `specSection('electrical-routes')` | 89 | — | порядок 102 |
-| `specSection('electrical-fittings')` | 100 | — | the table is filled by the device types (devices-3d.js) |
-| `specSection('panel')` | 101 | — | порядок 180, «Щит (по составу из вкладки «Щит»)» |
+| `cableToBuy` | 30 | — | Length of a cable to buy, mm: along the real route with the drops to the devices plus the reserve at both ends (the only figure for the cab… |
+| `collectElectrical` | 40 | — | Devices, boxes and cables of the visible elements, in the order of the elements |
+| `specSection('electrical')` | 71 | — | порядок 70, «Электрика» |
+| `specSection('electrical-joints')` | 83 | — | порядок 100, «Электрика: соединения и перемычки» |
+| `specSection('electrical-psu')` | 89 | — | the following tables have no fixed position: they come after the tables of the element types, in the order of their rows |
+| `specSection('electrical-routes')` | 90 | — | порядок 102 |
+| `specSection('electrical-fittings')` | 101 | — | the table is filled by the device types (devices-3d.js) |
+| `specSection('panel')` | 102 | — | порядок 180, «Щит (по составу из вкладки «Щит»)» |
 
 ### src/blocks/electrical/tracks.js (1053 строк)
 
