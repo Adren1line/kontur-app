@@ -28,7 +28,7 @@
     // --- 1. records
     const H = libModelsOf('furniture', 'hinge').filter(m => m.series === 'CLIP top BLUMOTION');
     ok(H.length === 29, 'CLIP top BLUMOTION hinges: ' + H.length);
-    ok(libModelsOf('furniture', 'hinge').length === 92 + 1, // 71M258E (bl4)
+    ok(libModelsOf('furniture', 'hinge').length === 92 + 1 + 16, // 71M258E (bl4), 16 CLIP top hinges 79A / 79T (bl5)
       'hinges in all: ' + libModelsOf('furniture', 'hinge').length);
     for (const m of H) ok(m.brand === 'Blum' && m.art === m.id.replace(/^blum-/, '').toUpperCase().replace(/^(\w+)-/, '$1') || m.art.length >= 7, 'article ' + m.id);
     for (const a of ['71B3780', '71B3790', '71B9590', '73B3580', '79B9496', '71B7580']) ok(art(a), 'record ' + a);

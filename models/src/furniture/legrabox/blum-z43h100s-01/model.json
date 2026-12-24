@@ -1,0 +1,42 @@
+{
+  "id": "blum-z43h100s-01",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "ORGA-LINE",
+  "art": "Z43H100S.01",
+  "name": "Боковой разделитель ORGA-LINE для высокого ящика TANDEMBOX Z43H100S.01",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum Z43H100S.01 Боковой разделитель ORGA-LINE для высокого ящика TANDEMBOX",
+      "col": "#797c80"
+    },
+    "_auto_2": {
+      "tag": "Blum Z43H100S.01 Боковой разделитель ORGA-LINE для высокого ящика TANDEMBOX",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      40,
+      116.1,
+      108.6
+    ],
+    "kind": "divider",
+    "descEn": "ORGA-LINE lateral divider,  TANDEMBOX deep drawer",
+    "tris": 316,
+    "src": "https://3dwarehouse.sketchup.com/model/cce1a3a0-a2d9-4991-a4e6-2cb698542a94 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "ORGA-LINE lateral divider,  TANDEMBOX deep drawer"
+}

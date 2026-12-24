@@ -1,0 +1,49 @@
+{
+  "id": "blum-z40h1077a",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "ORGA-LINE",
+  "art": "Z40H1077A",
+  "name": "Профиль поперечного разделителя ORGA-LINE для высокого ящика TANDEMBOX, алюминий, длина 1077 мм Z40H1077A",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "origin": [
+    -538.5,
+    49,
+    -92.4
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum Z40H1077A Профиль поперечного разделителя ORGA-LINE для высокого ящика TANDEMBOX, алюминий, длина 1077 мм",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      1077,
+      8,
+      110.4
+    ],
+    "kind": "divider",
+    "length": 1077,
+    "descEn": "ORGA-LINE cross divider profile, for TANDEMBOX deep drawer, length=1077 mm, aluminum",
+    "tris": 56,
+    "src": "https://3dwarehouse.sketchup.com/model/c484859c-fde6-4dfd-a2c3-650f3764ca6d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "originFile": [
+      -538.5,
+      49,
+      -92.4
+    ],
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "ORGA-LINE cross divider profile, for TANDEMBOX deep drawer, length=1077 mm, aluminum"
+}

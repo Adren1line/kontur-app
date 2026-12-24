@@ -59,7 +59,7 @@
     }
     ok(!blum.some(m => m.art === '770K40S0S'), '770K40S0S must not be taken (its file is another set)');
     ok(T2.length === 28 && T2.every(([a]) => blum.some(m => m.art === a)), 'bl2 models kept');
-    const b3 = new Set(rd('blum-3dw-batch3.json').map(t => t[0])), // batch 3 (bl4): test 1890
+    const b3 = new Set([...rd('blum-3dw-batch3.json'), ...rd('blum-3dw-batch4.json')].map(t => t[0])), // batches 3 and 4 (bl4, bl5): tests 1890, 1997
       leg = LIBMODELS.filter(m => m.type === 'legrabox' && !b3.has(m.art)).length;
     ok(leg === 2 + T2.length + T.length - 1, 'legrabox records ' + leg);
     console.log('ALL OK');

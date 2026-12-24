@@ -1,0 +1,3 @@
+ZSI.550FI3
+ORGA-LINE utensil set (partially filled), for TANDEMBOX drawer, NL=550 mm, width=291 mm
+source: 3dwarehouse.sketchup.com/model/8bc37bfb-faed-431b-9f83-190b08f167e0 (BlumUSA, 3D Warehouse)

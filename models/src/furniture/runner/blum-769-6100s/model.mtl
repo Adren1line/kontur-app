@@ -1,0 +1,8 @@
+# tools/glb-to-obj.js
+newmtl 5-ks-dunkelgrau
+Kd 0.502 0.502 0.502
+d 1
+
+newmtl zincplated
+Kd 0.6745 0.6824 0.7294
+d 1

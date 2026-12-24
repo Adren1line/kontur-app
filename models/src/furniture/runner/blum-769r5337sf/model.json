@@ -1,0 +1,57 @@
+{
+  "id": "blum-769r5337sf",
+  "section": "furniture",
+  "type": "runner",
+  "brand": "Blum",
+  "series": "MOVENTO",
+  "art": "769R5337SF",
+  "name": "Пара направляющих MOVENTO BLUMOTION S 769R с замками, полное выдвижение, крепление снизу, 60 кг, NL 533 мм 769R5337SF",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "Material-1": {
+      "tag": "Blum 769R5337SF Пара направляющих MOVENTO BLUMOTION S 769R с замками, полное выдвижение, крепление снизу, 60 кг, NL 533 мм",
+      "col": "#bfbfbf"
+    },
+    "Material-2": {
+      "tag": "Blum 769R5337SF Пара направляющих MOVENTO BLUMOTION S 769R с замками, полное выдвижение, крепление снизу, 60 кг, NL 533 мм",
+      "col": "#808080"
+    },
+    "Material-3": {
+      "tag": "Blum 769R5337SF Пара направляющих MOVENTO BLUMOTION S 769R с замками, полное выдвижение, крепление снизу, 60 кг, NL 533 мм",
+      "col": "#cccccc"
+    },
+    "Material-5": {
+      "tag": "Blum 769R5337SF Пара направляющих MOVENTO BLUMOTION S 769R с замками, полное выдвижение, крепление снизу, 60 кг, NL 533 мм",
+      "col": "#e87007"
+    },
+    "Material-4": {
+      "tag": "Blum 769R5337SF Пара направляющих MOVENTO BLUMOTION S 769R с замками, полное выдвижение, крепление снизу, 60 кг, NL 533 мм",
+      "col": "#fbfbfb"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      457.2,
+      57.1,
+      559.4
+    ],
+    "kind": "runner",
+    "load": 60,
+    "nl": 533,
+    "pair": true,
+    "descEn": "MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=533 mm, with locking device, bottom mounting, left/right",
+    "tris": 23348,
+    "src": "https://3dwarehouse.sketchup.com/model/f8510240-f1b3-4a9b-84de-7b0b466ef44e (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=533 mm, with locking device, bottom mounting, left/right"
+}

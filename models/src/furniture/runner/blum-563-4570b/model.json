@@ -1,0 +1,49 @@
+{
+  "id": "blum-563-4570b",
+  "section": "furniture",
+  "type": "runner",
+  "brand": "Blum",
+  "series": "TANDEM",
+  "art": "563.4570B",
+  "name": "Направляющая TANDEM plus BLUMOTION 563, полное выдвижение, под замок, 30 кг, NL 457 мм 563.4570B",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum 563.4570B Направляющая TANDEM plus BLUMOTION 563, полное выдвижение, под замок, 30 кг, NL 457 мм",
+      "col": "#cccccc"
+    },
+    "_auto_2": {
+      "tag": "Blum 563.4570B Направляющая TANDEM plus BLUMOTION 563, полное выдвижение, под замок, 30 кг, NL 457 мм",
+      "col": "#808080"
+    },
+    "_auto_5": {
+      "tag": "Blum 563.4570B Направляющая TANDEM plus BLUMOTION 563, полное выдвижение, под замок, 30 кг, NL 457 мм",
+      "col": "#797c80"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      53.3,
+      49,
+      468
+    ],
+    "kind": "runner",
+    "load": 30,
+    "nl": 457,
+    "inFile": "одна деталь (по описанию Blum — пара или комплект)",
+    "descEn": "TANDEM plus BLUMOTION full ext., 30 kg, NL=457 mm, for locking device, left/right",
+    "tris": 2112,
+    "src": "https://3dwarehouse.sketchup.com/model/33860a0c-3515-4d25-bdbe-a15b796554ba (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEM plus BLUMOTION full ext., 30 kg, NL=457 mm, for locking device, left/right"
+}

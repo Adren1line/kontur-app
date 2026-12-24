@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-wYW6INEtiG+2o9jBiFkGv2ufj7/mH+c+IpX8epTUdw8=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-quXDyygGLtxOPtvyWCtzx4llQl2LsNGrK9fp+/ciXA8=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14867,7 +14867,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.271</div>
+  <div class="kl-ver">v59.272</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -22034,7 +22034,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.271';
+const APP_VER = '59.272';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -212639,8 +212639,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 330884,
+    pk: 'furniture-legrabox-88',
+    o: 100356,
     n: 9996
   },
   {
@@ -212667,8 +212667,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 340880,
+    pk: 'furniture-legrabox-88',
+    o: 110352,
     n: 9996
   },
   {
@@ -212695,8 +212695,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 350876,
+    pk: 'furniture-legrabox-88',
+    o: 120348,
     n: 9996
   },
   {
@@ -212724,8 +212724,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 360872,
+    pk: 'furniture-legrabox-88',
+    o: 130344,
     n: 6988
   },
   {
@@ -212753,8 +212753,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 367860,
+    pk: 'furniture-legrabox-88',
+    o: 137332,
     n: 6964
   },
   {
@@ -212782,8 +212782,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 374824,
+    pk: 'furniture-legrabox-88',
+    o: 144296,
     n: 6932
   },
   {
@@ -212811,8 +212811,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 381756,
+    pk: 'furniture-legrabox-88',
+    o: 151228,
     n: 6924
   },
   {
@@ -215332,6 +215332,139 @@ const LIBMODELS = [
     n: 71752
   },
   {
+    id: 'blum-295-3550-01',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '295.3550.01',
+    name: 'Задний кронштейн направляющей TANDEM 552H / 562H 295.3550.01',
+    def: false,
+    file: 'blum-295-3550-01.kmb',
+    bbox: [-18.8, 0, 0, 18.8, 73, 57.1],
+    tris: 772,
+    parts: ['body'],
+    meta: {
+      size: [37.6, 57.1, 73],
+      kind: 'rear-socket',
+      descEn: 'Rear mount socket, TANDEM 552H and 562H',
+      tris: 772,
+      src: 'https://3dwarehouse.sketchup.com/model/08dd24a9-092e-4087-b2f4-1ac21d4e797f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 146296,
+    n: 7300
+  },
+  {
+    id: 'blum-295-3700-21',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '295.3700.21',
+    name: 'Задний кронштейн направляющей TANDEM 562H / 562F 295.3700.21',
+    def: false,
+    file: 'blum-295-3700-21.kmb',
+    bbox: [-58.8, 0, -29.3, 19.3, 35.8, 30.2],
+    tris: 1014,
+    parts: ['body'],
+    meta: {
+      size: [78.1, 59.5, 35.8],
+      kind: 'rear-socket',
+      descEn: 'Rear mount socket, TANDEM 562H/F',
+      tris: 1020,
+      src: 'https://3dwarehouse.sketchup.com/model/3cfccc73-d4af-4041-892a-c0992190fd92 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 153596,
+    n: 9500
+  },
+  {
+    id: 'blum-295-3700-22',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '295.3700.22',
+    name: 'Задний кронштейн направляющей TANDEM 562H / 562F 295.3700.22',
+    def: false,
+    file: 'blum-295-3700-22.kmb',
+    bbox: [-58.8, 0, -29.3, 19.3, 52.8, 30.2],
+    tris: 1069,
+    parts: ['body'],
+    meta: {
+      size: [78.1, 59.5, 52.8],
+      kind: 'rear-socket',
+      descEn: 'Rear mount socket, TANDEM 562H/F',
+      tris: 1075,
+      src: 'https://3dwarehouse.sketchup.com/model/58b82748-7f61-4178-9f51-f75ab007d36a (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 163096,
+    n: 10000
+  },
+  {
+    id: 'blum-295h5750',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEM / MOVENTO',
+    art: '295H5750',
+    name: 'Фиксатор выдвижной полки TANDEM / MOVENTO серии H для корпуса с рамой, комплект 295H5750',
+    def: false,
+    file: 'blum-295h5750.kmb',
+    bbox: [0, -250.35, 0, 205.65, 0, 26],
+    tris: 9106,
+    parts: ['lock1', 'strike1', 'lock2', 'strike2'],
+    meta: {
+      size: [205.6, 26, 250.3],
+      kind: 'shelf-lock',
+      descEn:
+        'Face frame pull-out shelf lock for TANDEM and MOVENTO H/. series runners. Can be combined with TIP-ON BLUMOTION.',
+      tris: 9166,
+      src: 'https://3dwarehouse.sketchup.com/model/bc2ed9eb-0e71-48da-a1a1-6db5676792bc (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      tipOn: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 293224,
+    n: 83792
+  },
+  {
+    id: 'blum-298-7600',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '298.7600',
+    name: 'POSISTOP и регулировка по глубине для замка MOVENTO 298.7600',
+    def: false,
+    file: 'blum-298-7600.kmb',
+    bbox: [-92.55, 16, -33.35, -20.9, 37, -9.55],
+    tris: 477,
+    parts: ['body'],
+    meta: {
+      size: [71.7, 23.8, 21],
+      kind: 'depth-adjust',
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'POSISTOP and depth adjustment for MOVENTO locking device, right+left',
+      tris: 480,
+      src: 'https://3dwarehouse.sketchup.com/model/2f763844-faaf-464d-ad93-0133edc4a291 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 502452,
+    n: 4984
+  },
+  {
     id: 'blum-30c255bs06',
     section: 'furniture',
     type: 'hinge',
@@ -215355,8 +215488,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-6',
-    o: 112516,
+    pk: 'furniture-hinge-7',
+    o: 335556,
     n: 69220
   },
   {
@@ -215383,8 +215516,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-6',
-    o: 181736,
+    pk: 'furniture-hinge-7',
+    o: 404776,
     n: 69660
   },
   {
@@ -215411,8 +215544,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-6',
-    o: 251396,
+    pk: 'furniture-hinge-8',
+    o: 0,
     n: 81632
   },
   {
@@ -215439,8 +215572,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-6',
-    o: 333028,
+    pk: 'furniture-hinge-8',
+    o: 81632,
     n: 81772
   },
   {
@@ -215467,8 +215600,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-6',
-    o: 414800,
+    pk: 'furniture-hinge-8',
+    o: 163404,
     n: 82036
   },
   {
@@ -215495,8 +215628,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-7',
-    o: 0,
+    pk: 'furniture-hinge-8',
+    o: 245440,
     n: 81944
   },
   {
@@ -215523,8 +215656,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-7',
-    o: 81944,
+    pk: 'furniture-hinge-8',
+    o: 327384,
     n: 85460
   },
   {
@@ -215551,8 +215684,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-7',
-    o: 167404,
+    pk: 'furniture-hinge-8',
+    o: 412844,
     n: 72428
   },
   {
@@ -215579,8 +215712,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-7',
-    o: 239832,
+    pk: 'furniture-hinge-9',
+    o: 0,
     n: 72428
   },
   {
@@ -215607,8 +215740,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-7',
-    o: 312260,
+    pk: 'furniture-hinge-9',
+    o: 72428,
     n: 72036
   },
   {
@@ -215635,8 +215768,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-7',
-    o: 384296,
+    pk: 'furniture-hinge-9',
+    o: 144464,
     n: 72408
   },
   {
@@ -215663,8 +215796,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-8',
-    o: 0,
+    pk: 'furniture-hinge-9',
+    o: 216872,
     n: 84812
   },
   {
@@ -215691,8 +215824,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-8',
-    o: 84812,
+    pk: 'furniture-hinge-9',
+    o: 301684,
     n: 84816
   },
   {
@@ -215719,8 +215852,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-8',
-    o: 169628,
+    pk: 'furniture-hinge-9',
+    o: 386500,
     n: 84420
   },
   {
@@ -215747,8 +215880,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-8',
-    o: 254048,
+    pk: 'furniture-hinge-10',
+    o: 0,
     n: 84792
   },
   {
@@ -215775,9 +215908,129 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-8',
-    o: 338840,
+    pk: 'furniture-hinge-10',
+    o: 84792,
     n: 84780
+  },
+  {
+    id: 'blum-378m4002sa',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: '378M4002SA',
+    name: 'Царга (боковина ящика) TANDEMBOX antaro / intivo, высота M (83 мм), NL 400 мм 378M4002SA',
+    def: false,
+    file: 'blum-378m4002sa.kmb',
+    bbox: [-54, -363, -30.55, -4.9, 37, 61.4],
+    tris: 1416,
+    parts: ['body'],
+    meta: {
+      size: [49.1, 92, 400],
+      kind: 'side',
+      heightLetter: 'M',
+      height: 83,
+      nl: 400,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEMBOX drawer profile, height M (83 mm), NL=400 mm, right+left',
+      tris: 1427,
+      src: 'https://3dwarehouse.sketchup.com/model/9a14fdef-779d-48fd-b41c-660d16baa8d1 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 377016,
+    n: 14884
+  },
+  {
+    id: 'blum-378m4502sa',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: '378M4502SA',
+    name: 'Царга (боковина ящика) TANDEMBOX antaro / intivo, высота M (83 мм), NL 450 мм 378M4502SA',
+    def: false,
+    file: 'blum-378m4502sa.kmb',
+    bbox: [-54, -413, -30.55, -4.9, 37, 61.4],
+    tris: 1414,
+    parts: ['body'],
+    meta: {
+      size: [49.1, 92, 450],
+      kind: 'side',
+      heightLetter: 'M',
+      height: 83,
+      nl: 450,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEMBOX drawer profile, height M (83 mm), NL=450 mm, right+left',
+      tris: 1425,
+      src: 'https://3dwarehouse.sketchup.com/model/a65ed03f-32c9-4dde-8e4e-4338ed0f4cf2 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 391900,
+    n: 14856
+  },
+  {
+    id: 'blum-378m5002sa',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: '378M5002SA',
+    name: 'Царга (боковина ящика) TANDEMBOX antaro / intivo, высота M (83 мм), NL 500 мм 378M5002SA',
+    def: false,
+    file: 'blum-378m5002sa.kmb',
+    bbox: [-54, -463, -30.55, -4.9, 37, 61.4],
+    tris: 1494,
+    parts: ['body'],
+    meta: {
+      size: [49.1, 92, 500],
+      kind: 'side',
+      heightLetter: 'M',
+      height: 83,
+      nl: 500,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEMBOX drawer profile, height M (83 mm), NL=500 mm, right+left, for TANDEMBOX intivo/antaro',
+      tris: 1507,
+      src: 'https://3dwarehouse.sketchup.com/model/485b5e5c-cdfb-434e-9b25-b9dd5db60a53 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 406756,
+    n: 15568
+  },
+  {
+    id: 'blum-378m5502sa',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: '378M5502SA',
+    name: 'Царга (боковина ящика) TANDEMBOX antaro / intivo, высота M (83 мм), NL 550 мм 378M5502SA',
+    def: false,
+    file: 'blum-378m5502sa.kmb',
+    bbox: [-54, -513, -30.55, -4.9, 37, 61.4],
+    tris: 1494,
+    parts: ['body'],
+    meta: {
+      size: [49.1, 92, 550],
+      kind: 'side',
+      heightLetter: 'M',
+      height: 83,
+      nl: 550,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEMBOX drawer profile, height M (83 mm), NL=550 mm, right+left, for TANDEMBOX intivo/antaro',
+      tris: 1507,
+      src: 'https://3dwarehouse.sketchup.com/model/9b9e9440-0c1b-4925-9e96-f8925142b36f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 422324,
+    n: 15568
   },
   {
     id: 'blum-38b355bf22',
@@ -215803,8 +216056,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 334196,
+    pk: 'furniture-hinge-7',
+    o: 44564,
     n: 4352
   },
   {
@@ -215831,8 +216084,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 338548,
+    pk: 'furniture-hinge-7',
+    o: 48916,
     n: 6468
   },
   {
@@ -215866,8 +216119,8 @@ const LIBMODELS = [
       src: 'https://www.blum.com/ (COMPACT BLUMOTION, программа)'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 345016,
+    pk: 'furniture-hinge-7',
+    o: 55384,
     n: 6516
   },
   {
@@ -215938,8 +216191,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 351532,
+    pk: 'furniture-hinge-7',
+    o: 61900,
     n: 10776
   },
   {
@@ -215966,8 +216219,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-4',
-    o: 165408,
+    pk: 'furniture-hinge-5',
+    o: 401636,
     n: 49180
   },
   {
@@ -215994,8 +216247,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-4',
-    o: 214588,
+    pk: 'furniture-hinge-5',
+    o: 450816,
     n: 49136
   },
   {
@@ -216044,8 +216297,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-4',
-    o: 263724,
+    pk: 'furniture-hinge-6',
+    o: 0,
     n: 38324
   },
   {
@@ -216072,8 +216325,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-4',
-    o: 302048,
+    pk: 'furniture-hinge-6',
+    o: 38324,
     n: 37964
   },
   {
@@ -216100,8 +216353,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 362308,
+    pk: 'furniture-hinge-7',
+    o: 72676,
     n: 13644
   },
   {
@@ -216128,8 +216381,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 375952,
+    pk: 'furniture-hinge-7',
+    o: 86320,
     n: 8188
   },
   {
@@ -216156,8 +216409,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 384140,
+    pk: 'furniture-hinge-7',
+    o: 94508,
     n: 14404
   },
   {
@@ -216184,8 +216437,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 398544,
+    pk: 'furniture-hinge-7',
+    o: 108912,
     n: 7916
   },
   {
@@ -216212,8 +216465,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-4',
-    o: 340012,
+    pk: 'furniture-hinge-6',
+    o: 76288,
     n: 51968
   },
   {
@@ -216240,8 +216493,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-4',
-    o: 391980,
+    pk: 'furniture-hinge-6',
+    o: 128256,
     n: 51540
   },
   {
@@ -216268,8 +216521,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-4',
-    o: 443520,
+    pk: 'furniture-hinge-6',
+    o: 179796,
     n: 52624
   },
   {
@@ -216296,8 +216549,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 0,
+    pk: 'furniture-hinge-6',
+    o: 232420,
     n: 51180
   },
   {
@@ -216324,8 +216577,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 406460,
+    pk: 'furniture-hinge-7',
+    o: 116828,
     n: 19236
   },
   {
@@ -216352,8 +216605,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 425696,
+    pk: 'furniture-hinge-7',
+    o: 136064,
     n: 18928
   },
   {
@@ -216380,8 +216633,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 444624,
+    pk: 'furniture-hinge-7',
+    o: 154992,
     n: 9284
   },
   {
@@ -216408,8 +216661,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 453908,
+    pk: 'furniture-hinge-7',
+    o: 164276,
     n: 15760
   },
   {
@@ -216436,8 +216689,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 469668,
+    pk: 'furniture-hinge-7',
+    o: 180036,
     n: 10032
   },
   {
@@ -216464,8 +216717,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 51180,
+    pk: 'furniture-hinge-6',
+    o: 283600,
     n: 9976
   },
   {
@@ -216492,8 +216745,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 61156,
+    pk: 'furniture-hinge-6',
+    o: 293576,
     n: 31648
   },
   {
@@ -216520,8 +216773,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 92804,
+    pk: 'furniture-hinge-6',
+    o: 325224,
     n: 31376
   },
   {
@@ -216548,8 +216801,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 124180,
+    pk: 'furniture-hinge-6',
+    o: 356600,
     n: 31348
   },
   {
@@ -216576,8 +216829,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 479700,
+    pk: 'furniture-hinge-7',
+    o: 190068,
     n: 13584
   },
   {
@@ -216604,8 +216857,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 493284,
+    pk: 'furniture-hinge-7',
+    o: 203652,
     n: 12484
   },
   {
@@ -216632,8 +216885,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 505768,
+    pk: 'furniture-hinge-7',
+    o: 216136,
     n: 6904
   },
   {
@@ -216660,8 +216913,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-6',
-    o: 0,
+    pk: 'furniture-hinge-7',
+    o: 223040,
     n: 12248
   },
   {
@@ -216688,8 +216941,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-6',
-    o: 12248,
+    pk: 'furniture-hinge-7',
+    o: 235288,
     n: 13096
   },
   {
@@ -216716,8 +216969,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-6',
-    o: 25344,
+    pk: 'furniture-hinge-7',
+    o: 248384,
     n: 12236
   },
   {
@@ -216744,8 +216997,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 155528,
+    pk: 'furniture-hinge-6',
+    o: 387948,
     n: 44864
   },
   {
@@ -216772,8 +217025,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 200392,
+    pk: 'furniture-hinge-6',
+    o: 432812,
     n: 44744
   },
   {
@@ -216800,8 +217053,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 245136,
+    pk: 'furniture-hinge-6',
+    o: 477556,
     n: 44496
   },
   {
@@ -216828,8 +217081,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-5',
-    o: 289632,
+    pk: 'furniture-hinge-7',
+    o: 0,
     n: 44564
   },
   {
@@ -216856,8 +217109,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-6',
-    o: 37580,
+    pk: 'furniture-hinge-7',
+    o: 260620,
     n: 16212
   },
   {
@@ -216884,8 +217137,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-6',
-    o: 53792,
+    pk: 'furniture-hinge-7',
+    o: 276832,
     n: 8524
   },
   {
@@ -216912,8 +217165,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-6',
-    o: 62316,
+    pk: 'furniture-hinge-7',
+    o: 285356,
     n: 16196
   },
   {
@@ -216940,8 +217193,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-6',
-    o: 78512,
+    pk: 'furniture-hinge-7',
+    o: 301552,
     n: 16196
   },
   {
@@ -216968,8 +217221,8 @@ const LIBMODELS = [
       frame: 'own'
     },
     ports: [],
-    pk: 'furniture-hinge-6',
-    o: 94708,
+    pk: 'furniture-hinge-7',
+    o: 317748,
     n: 17808
   },
   {
@@ -216992,8 +217245,8 @@ const LIBMODELS = [
       catalogueArt: 'нет'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 0,
+    pk: 'furniture-runner-7',
+    o: 94684,
     n: 7604
   },
   {
@@ -217016,8 +217269,8 @@ const LIBMODELS = [
       catalogueArt: 'нет'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 7604,
+    pk: 'furniture-runner-7',
+    o: 102288,
     n: 12412
   },
   {
@@ -217523,8 +217776,8 @@ const LIBMODELS = [
       catalogueArt: 'нет'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 20016,
+    pk: 'furniture-runner-7',
+    o: 114700,
     n: 8916
   },
   {
@@ -217593,9 +217846,619 @@ const LIBMODELS = [
       catalogueArt: 'нет'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 28932,
+    pk: 'furniture-runner-7',
+    o: 123616,
     n: 24632
+  },
+  {
+    id: 'blum-554h2290b01',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '554H2290B01',
+    name: 'Направляющая TANDEM BLUMOTION 554H, частичное выдвижение, под замок, 30 кг, NL 229 мм 554H2290B01',
+    def: false,
+    file: 'blum-554h2290b01.kmb',
+    bbox: [-40.65, -273.8, 1.4, -1.25, 0.2, 48.5],
+    tris: 3043,
+    parts: ['body'],
+    meta: {
+      size: [39.4, 47.1, 274],
+      kind: 'runner',
+      load: 30,
+      nl: 229,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM edge BLUMOTION partial ext., 30 kg, NL=229 mm, for locking device, left/right',
+      tris: 3076,
+      src: 'https://3dwarehouse.sketchup.com/model/a7aa82d7-5b8c-4d9b-98e9-5db98dfa6207 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 0,
+    n: 27736
+  },
+  {
+    id: 'blum-554h3050b01',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '554H3050B01',
+    name: 'Направляющая TANDEM BLUMOTION 554H, частичное выдвижение, под замок, 30 кг, NL 305 мм 554H3050B01',
+    def: false,
+    file: 'blum-554h3050b01.kmb',
+    bbox: [-39.9, -332.9, 1.2, -0.55, -2.4, 48.3],
+    tris: 2758,
+    parts: ['body'],
+    meta: {
+      size: [39.4, 47.1, 330.5],
+      kind: 'runner',
+      load: 30,
+      nl: 305,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM edge BLUMOTION partial ext., 30 kg, NL=305 mm, for locking device, left/right',
+      tris: 2786,
+      src: 'https://3dwarehouse.sketchup.com/model/418ce5d9-0851-457f-9cfa-cf987ac24142 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 27736,
+    n: 25156
+  },
+  {
+    id: 'blum-554h3810b01',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '554H3810B01',
+    name: 'Направляющая TANDEM BLUMOTION 554H, частичное выдвижение, под замок, 30 кг, NL 381 мм 554H3810B01',
+    def: false,
+    file: 'blum-554h3810b01.kmb',
+    bbox: [-39.85, -406.2, 3.55, -0.5, 0.3, 50.65],
+    tris: 3530,
+    parts: ['body'],
+    meta: {
+      size: [39.4, 47.1, 406.5],
+      kind: 'runner',
+      load: 30,
+      nl: 381,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM edge BLUMOTION partial ext., 30 kg, NL=381 mm, for locking device, left/right',
+      tris: 3558,
+      src: 'https://3dwarehouse.sketchup.com/model/6157c437-4782-45bc-83a2-84c0434941d7 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 52892,
+    n: 32124
+  },
+  {
+    id: 'blum-554h4570b01',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '554H4570B01',
+    name: 'Направляющая TANDEM BLUMOTION 554H, частичное выдвижение, под замок, 30 кг, NL 457 мм 554H4570B01',
+    def: false,
+    file: 'blum-554h4570b01.kmb',
+    bbox: [-37.9, -484, 0.15, 1.5, 0, 47.25],
+    tris: 3550,
+    parts: ['body'],
+    meta: {
+      size: [39.4, 47.1, 484],
+      kind: 'runner',
+      load: 30,
+      nl: 457,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM edge BLUMOTION partial ext., 30 kg, NL=457 mm, for locking device, left/right',
+      tris: 3571,
+      src: 'https://3dwarehouse.sketchup.com/model/0755470f-b4d1-499a-a580-89c232253817 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 85016,
+    n: 32264
+  },
+  {
+    id: 'blum-554h5330b01',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '554H5330B01',
+    name: 'Направляющая TANDEM BLUMOTION 554H, частичное выдвижение, под замок, 30 кг, NL 533 мм 554H5330B01',
+    def: false,
+    file: 'blum-554h5330b01.kmb',
+    bbox: [-18.4, -553.25, 8.35, 21, 6.75, 55.45],
+    tris: 3542,
+    parts: ['body'],
+    meta: {
+      size: [39.4, 47.1, 560],
+      kind: 'runner',
+      load: 30,
+      nl: 533,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM BLUMOTION partial ext., 30 kg, NL=533 mm, for locking device, left/right',
+      tris: 3568,
+      src: 'https://3dwarehouse.sketchup.com/model/7e8262f1-19a9-49eb-93cb-d5cf6590812e (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 117280,
+    n: 32216
+  },
+  {
+    id: 'blum-563-4570b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '563.4570B',
+    name: 'Направляющая TANDEM plus BLUMOTION 563, полное выдвижение, под замок, 30 кг, NL 457 мм 563.4570B',
+    def: false,
+    file: 'blum-563-4570b.kmb',
+    bbox: [-53.3, -434, -36.3, 0, 34, 12.7],
+    tris: 2101,
+    parts: ['body'],
+    meta: {
+      size: [53.3, 49, 468],
+      kind: 'runner',
+      load: 30,
+      nl: 457,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM plus BLUMOTION full ext., 30 kg, NL=457 mm, for locking device, left/right',
+      tris: 2112,
+      src: 'https://3dwarehouse.sketchup.com/model/33860a0c-3515-4d25-bdbe-a15b796554ba (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 149496,
+    n: 19908
+  },
+  {
+    id: 'blum-563-5330b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '563.5330B',
+    name: 'Направляющая TANDEM plus BLUMOTION 563, полное выдвижение, под замок, 30 кг, NL 533 мм 563.5330B',
+    def: false,
+    file: 'blum-563-5330b.kmb',
+    bbox: [-53.3, -511, -36.3, 0, 34, 12.7],
+    tris: 2101,
+    parts: ['body'],
+    meta: {
+      size: [53.3, 49, 545],
+      kind: 'runner',
+      load: 30,
+      nl: 533,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM plus BLUMOTION full ext., 30 kg, NL=533 mm, for locking device, left/right',
+      tris: 2112,
+      src: 'https://3dwarehouse.sketchup.com/model/8c777aa7-784e-449c-a15d-c8d7ed8aac45 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 169404,
+    n: 19908
+  },
+  {
+    id: 'blum-563f2290b10',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '563F2290B10',
+    name: 'Направляющая TANDEM plus BLUMOTION 563F, полное выдвижение, под замок, для ящика из плиты 17–19 мм, 30 кг, NL 229 мм 563F2290B10',
+    def: false,
+    file: 'blum-563f2290b10.kmb',
+    bbox: [-56.8, -225, -36.3, 0, 34, 12.7],
+    tris: 2202,
+    parts: ['body'],
+    meta: {
+      size: [56.8, 49, 259],
+      kind: 'runner',
+      load: 30,
+      nl: 229,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'TANDEM plus BLUMOTION full ext., 30 kg, NL=229 mm, for Panel material thickness 17-19mm, for locking device, left/right',
+      tris: 2212,
+      src: 'https://3dwarehouse.sketchup.com/model/bb338191-bbe2-4762-ac13-39080704a2dd (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 189312,
+    n: 20892
+  },
+  {
+    id: 'blum-563f3050b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '563F3050B',
+    name: 'Направляющая TANDEM plus BLUMOTION 563F, полное выдвижение, под замок, 30 кг, NL 305 мм 563F3050B',
+    def: false,
+    file: 'blum-563f3050b.kmb',
+    bbox: [-56.8, -285, -36.3, 0, 34, 12.7],
+    tris: 2544,
+    parts: ['body'],
+    meta: {
+      size: [56.8, 49, 319],
+      kind: 'runner',
+      load: 30,
+      nl: 305,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM plus BLUMOTION full ext., 30 kg, NL=305 mm, for locking device, left/right',
+      tris: 2556,
+      src: 'https://3dwarehouse.sketchup.com/model/b45ae97a-7323-4cd2-ace2-44c903a6bbf8 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 210204,
+    n: 23780
+  },
+  {
+    id: 'blum-563f3810b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '563F3810B',
+    name: 'Направляющая TANDEM plus BLUMOTION 563F, полное выдвижение, под замок, 30 кг, NL 381 мм 563F3810B',
+    def: false,
+    file: 'blum-563f3810b.kmb',
+    bbox: [-56.8, -361, -36.3, 0, 34, 12.7],
+    tris: 2556,
+    parts: ['body'],
+    meta: {
+      size: [56.8, 49, 395],
+      kind: 'runner',
+      load: 30,
+      nl: 381,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM plus BLUMOTION full ext., 30 kg, NL=381 mm, for locking device, left/right',
+      tris: 2568,
+      src: 'https://3dwarehouse.sketchup.com/model/1bd7abe9-c387-40d7-bad2-a8e6e7ed38fb (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 233984,
+    n: 23884
+  },
+  {
+    id: 'blum-563f4570b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '563F4570B',
+    name: 'Направляющая TANDEM plus BLUMOTION 563F, полное выдвижение, под замок, 30 кг, NL 457 мм 563F4570B',
+    def: false,
+    file: 'blum-563f4570b.kmb',
+    bbox: [-56.8, -437, -36.3, 0, 34, 12.7],
+    tris: 2548,
+    parts: ['body'],
+    meta: {
+      size: [56.8, 49, 471],
+      kind: 'runner',
+      load: 30,
+      nl: 457,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM plus BLUMOTION full ext., 30 kg, NL=457 mm, for locking device, left/right',
+      tris: 2560,
+      src: 'https://3dwarehouse.sketchup.com/model/bc7395f2-1920-417e-92f5-86203856c817 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 257868,
+    n: 23812
+  },
+  {
+    id: 'blum-563f5330b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '563F5330B',
+    name: 'Направляющая TANDEM plus BLUMOTION 563F, полное выдвижение, под замок, 30 кг, NL 533 мм 563F5330B',
+    def: false,
+    file: 'blum-563f5330b.kmb',
+    bbox: [-56.8, -514, -36.3, 0, 34, 12.7],
+    tris: 2556,
+    parts: ['body'],
+    meta: {
+      size: [56.8, 49, 548],
+      kind: 'runner',
+      load: 30,
+      nl: 533,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM plus BLUMOTION full ext., 30 kg, NL=533 mm, for locking device, left/right',
+      tris: 2568,
+      src: 'https://3dwarehouse.sketchup.com/model/b5fa0cc1-08b7-4966-baf9-7df85b87104b (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 281680,
+    n: 23884
+  },
+  {
+    id: 'blum-563h2290b10',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '563H2290B10',
+    name: 'Направляющая TANDEM plus BLUMOTION 563H, полное выдвижение, под замок, 30 кг, NL 229 мм 563H2290B10',
+    def: false,
+    file: 'blum-563h2290b10.kmb',
+    bbox: [-53.3, -224.8, -36.3, 0, 34, 12.7],
+    tris: 2206,
+    parts: ['body'],
+    meta: {
+      size: [53.3, 49, 258.8],
+      kind: 'runner',
+      load: 30,
+      nl: 229,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM plus BLUMOTION full ext., 30 kg, NL=229 mm, for locking device, left/right',
+      tris: 2218,
+      src: 'https://3dwarehouse.sketchup.com/model/319628af-39c5-4ae2-8329-0e5d8e8a53b1 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 305564,
+    n: 20808
+  },
+  {
+    id: 'blum-563h3050b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '563H3050B',
+    name: 'Направляющая TANDEM plus BLUMOTION 563H, полное выдвижение, под замок, 30 кг, NL 305 мм 563H3050B',
+    def: false,
+    file: 'blum-563h3050b.kmb',
+    bbox: [-3.85, -315.9, -9.15, 56.4, 1.75, 39.9],
+    tris: 2568,
+    parts: ['body'],
+    meta: {
+      size: [60.3, 49, 317.7],
+      kind: 'runner',
+      load: 30,
+      nl: 305,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM plus BLUMOTION full ext., 30 kg, NL=305 mm, for locking device, left/right',
+      tris: 2576,
+      src: 'https://3dwarehouse.sketchup.com/model/8ae40f5c-a815-40f2-aef3-ed8f5a4dca7d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 326372,
+    n: 24008
+  },
+  {
+    id: 'blum-563h3810b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '563H3810B',
+    name: 'Направляющая TANDEM plus BLUMOTION 563H, полное выдвижение, под замок, 30 кг, NL 381 мм 563H3810B',
+    def: false,
+    file: 'blum-563h3810b.kmb',
+    bbox: [1.55, -397.85, 1.05, 54.85, -2.85, 50.05],
+    tris: 2577,
+    parts: ['body'],
+    meta: {
+      size: [53.3, 49, 395],
+      kind: 'runner',
+      load: 30,
+      nl: 381,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM plus BLUMOTION full ext., 30 kg, NL=381 mm, for locking device, left/right',
+      tris: 2588,
+      src: 'https://3dwarehouse.sketchup.com/model/5404a8cf-2c09-4a03-b835-a86ca999145f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 350380,
+    n: 24104
+  },
+  {
+    id: 'blum-563h4570b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '563H4570B',
+    name: 'Направляющая TANDEM plus BLUMOTION 563H, полное выдвижение, под замок, 30 кг, NL 457 мм 563H4570B',
+    def: false,
+    file: 'blum-563h4570b.kmb',
+    bbox: [1.9, -470.4, 2.25, 55.2, 0.6, 51.3],
+    tris: 2569,
+    parts: ['body'],
+    meta: {
+      size: [53.3, 49, 471],
+      kind: 'runner',
+      load: 30,
+      nl: 457,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM plus BLUMOTION full ext., 30 kg, NL=457 mm, for locking device, left/right',
+      tris: 2580,
+      src: 'https://3dwarehouse.sketchup.com/model/c25f5a1d-b461-42be-8699-612108012c02 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 374484,
+    n: 24020
+  },
+  {
+    id: 'blum-563h5330b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: '563H5330B',
+    name: 'Направляющая TANDEM plus BLUMOTION 563H, полное выдвижение, под замок, 30 кг, NL 533 мм 563H5330B',
+    def: false,
+    file: 'blum-563h5330b.kmb',
+    bbox: [0.8, -542.25, 4.85, 54.05, 4.75, 53.9],
+    tris: 2575,
+    parts: ['body'],
+    meta: {
+      size: [53.3, 49, 547],
+      kind: 'runner',
+      load: 30,
+      nl: 533,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEM plus BLUMOTION full ext., 30 kg, NL=533 mm, for locking device, left/right',
+      tris: 2592,
+      src: 'https://3dwarehouse.sketchup.com/model/30945a1b-39c0-4a23-b29e-3a235b8251ce (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-5',
+    o: 398504,
+    n: 24096
+  },
+  {
+    id: 'blum-578-4001b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: '578.4001B',
+    name: 'Направляющая (корпусный профиль) TANDEMBOX BLUMOTION, 30 кг, NL 400 мм 578.4001B',
+    def: false,
+    file: 'blum-578-4001b.kmb',
+    bbox: [-32.4, -364.2, -32.8, 0, 33, 10.8],
+    tris: 2733,
+    parts: ['body'],
+    meta: {
+      size: [32.4, 43.6, 397.2],
+      kind: 'cabinet-profile',
+      load: 30,
+      nl: 400,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEMBOX BLUMOTION cabinet profile, 30 kg, NL=400 mm, right+left',
+      tris: 2763,
+      src: 'https://3dwarehouse.sketchup.com/model/b0d8cc55-8cc9-433d-be25-4b0b60871123 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-6',
+    o: 467684,
+    n: 25972
+  },
+  {
+    id: 'blum-578-4501b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: '578.4501B',
+    name: 'Направляющая (корпусный профиль) TANDEMBOX BLUMOTION, 30 кг, NL 450 мм 578.4501B',
+    def: false,
+    file: 'blum-578-4501b.kmb',
+    bbox: [-32.4, -414.2, -32.8, 0, 33, 10.8],
+    tris: 3120,
+    parts: ['body'],
+    meta: {
+      size: [32.4, 43.6, 447.2],
+      kind: 'cabinet-profile',
+      load: 30,
+      nl: 450,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEMBOX BLUMOTION cabinet profile, 30 kg, NL=450 mm, right+left',
+      tris: 3155,
+      src: 'https://3dwarehouse.sketchup.com/model/4e8cf778-65ac-47a3-acc1-1dcd3c08b63f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-6',
+    o: 493656,
+    n: 29428
+  },
+  {
+    id: 'blum-578-5001b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: '578.5001B',
+    name: 'Направляющая (корпусный профиль) TANDEMBOX BLUMOTION, 30 кг, NL 500 мм 578.5001B',
+    def: false,
+    file: 'blum-578-5001b.kmb',
+    bbox: [-32.4, -464.2, -32.8, 0, 33, 10.8],
+    tris: 2735,
+    parts: ['body'],
+    meta: {
+      size: [32.4, 43.6, 497.2],
+      kind: 'cabinet-profile',
+      load: 30,
+      nl: 500,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEMBOX BLUMOTION cabinet profile, 30 kg, NL=500 mm, right+left',
+      tris: 2765,
+      src: 'https://3dwarehouse.sketchup.com/model/2c1b303e-6608-425b-99b7-077659837d92 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-7',
+    o: 0,
+    n: 25988
+  },
+  {
+    id: 'blum-578-5501b',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: '578.5501B',
+    name: 'Направляющая (корпусный профиль) TANDEMBOX BLUMOTION, 30 кг, NL 550 мм 578.5501B',
+    def: false,
+    file: 'blum-578-5501b.kmb',
+    bbox: [-32.4, -514.2, -32.8, 0, 33, 10.8],
+    tris: 2735,
+    parts: ['body'],
+    meta: {
+      size: [32.4, 43.6, 547.2],
+      kind: 'cabinet-profile',
+      load: 30,
+      nl: 550,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEMBOX BLUMOTION cabinet profile, 30 kg, NL=550 mm, right+left',
+      tris: 2765,
+      src: 'https://3dwarehouse.sketchup.com/model/f6b6258e-d91b-4d61-897f-aff299db171f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-7',
+    o: 25988,
+    n: 25988
   },
   {
     id: 'blum-70-1503',
@@ -218061,8 +218924,8 @@ const LIBMODELS = [
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: [],
-    pk: 'furniture-hinge',
-    o: 329032,
+    pk: 'furniture-hinge-3',
+    o: 48840,
     n: 42452
   },
   {
@@ -218162,8 +219025,8 @@ const LIBMODELS = [
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: [],
-    pk: 'furniture-hinge',
-    o: 371484,
+    pk: 'furniture-hinge-3',
+    o: 91292,
     n: 71024
   },
   {
@@ -218208,8 +219071,8 @@ const LIBMODELS = [
         'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 0° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
-    pk: 'furniture-hinge',
-    o: 442508,
+    pk: 'furniture-hinge-3',
+    o: 162316,
     n: 25392
   },
   {
@@ -218254,8 +219117,8 @@ const LIBMODELS = [
         'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 0° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
-    pk: 'furniture-hinge',
-    o: 467900,
+    pk: 'furniture-hinge-3',
+    o: 187708,
     n: 35128
   },
   {
@@ -218300,8 +219163,8 @@ const LIBMODELS = [
         'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 0° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
-    pk: 'furniture-hinge-2',
-    o: 0,
+    pk: 'furniture-hinge-3',
+    o: 222836,
     n: 41932
   },
   {
@@ -218398,8 +219261,8 @@ const LIBMODELS = [
         'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
-    pk: 'furniture-hinge-2',
-    o: 41932,
+    pk: 'furniture-hinge-3',
+    o: 264768,
     n: 28936
   },
   {
@@ -218496,8 +219359,8 @@ const LIBMODELS = [
         'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
-    pk: 'furniture-hinge-2',
-    o: 70868,
+    pk: 'furniture-hinge-3',
+    o: 293704,
     n: 46752
   },
   {
@@ -218594,8 +219457,8 @@ const LIBMODELS = [
         'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
-    pk: 'furniture-hinge-2',
-    o: 117620,
+    pk: 'furniture-hinge-3',
+    o: 340456,
     n: 40496
   },
   {
@@ -218692,8 +219555,8 @@ const LIBMODELS = [
         'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
-    pk: 'furniture-hinge-2',
-    o: 158116,
+    pk: 'furniture-hinge-3',
+    o: 380952,
     n: 50564
   },
   {
@@ -218790,8 +219653,8 @@ const LIBMODELS = [
         'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
-    pk: 'furniture-hinge-2',
-    o: 208680,
+    pk: 'furniture-hinge-3',
+    o: 431516,
     n: 58752
   },
   {
@@ -218888,8 +219751,8 @@ const LIBMODELS = [
         'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
-    pk: 'furniture-hinge-2',
-    o: 267432,
+    pk: 'furniture-hinge-4',
+    o: 0,
     n: 42744
   },
   {
@@ -219503,8 +220366,8 @@ const LIBMODELS = [
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: [],
-    pk: 'furniture-hinge-2',
-    o: 310176,
+    pk: 'furniture-hinge-4',
+    o: 42744,
     n: 35672
   },
   {
@@ -219604,8 +220467,8 @@ const LIBMODELS = [
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: [],
-    pk: 'furniture-hinge-2',
-    o: 345848,
+    pk: 'furniture-hinge-4',
+    o: 78416,
     n: 38840
   },
   {
@@ -219704,8 +220567,8 @@ const LIBMODELS = [
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: [],
-    pk: 'furniture-hinge-2',
-    o: 384688,
+    pk: 'furniture-hinge-4',
+    o: 117256,
     n: 38856
   },
   {
@@ -219805,8 +220668,8 @@ const LIBMODELS = [
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: [],
-    pk: 'furniture-hinge-2',
-    o: 423544,
+    pk: 'furniture-hinge-4',
+    o: 156112,
     n: 67816
   },
   {
@@ -219839,6 +220702,426 @@ const LIBMODELS = [
     n: 59512
   },
   {
+    id: 'blum-763-3050s',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '763.3050S',
+    name: 'Направляющая MOVENTO BLUMOTION S 763, полное выдвижение, под замок, 40 кг, NL 305 мм 763.3050S',
+    def: false,
+    file: 'blum-763-3050s.kmb',
+    bbox: [-67.55, -314.1, -0.2, -0.25, -1.1, 51],
+    tris: 3510,
+    parts: ['body'],
+    meta: {
+      size: [67.3, 51.2, 313],
+      kind: 'runner',
+      load: 40,
+      nl: 305,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=305 mm, for locking device, left/right',
+      tris: 3526,
+      src: 'https://3dwarehouse.sketchup.com/model/8c1e596a-8cd6-420b-8188-0b750ed06119 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-3',
+    o: 232408,
+    n: 32256
+  },
+  {
+    id: 'blum-763-3810s',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '763.3810S',
+    name: 'Направляющая MOVENTO BLUMOTION S 763, полное выдвижение, под замок, 40 кг, NL 381 мм 763.3810S',
+    def: false,
+    file: 'blum-763-3810s.kmb',
+    bbox: [-74, -388.65, 1.95, -6.75, 0.35, 53.15],
+    tris: 3609,
+    parts: ['body'],
+    meta: {
+      size: [67.3, 51.2, 389],
+      kind: 'runner',
+      load: 40,
+      nl: 381,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=381 mm, for locking device, left/right',
+      tris: 3626,
+      src: 'https://3dwarehouse.sketchup.com/model/f3efc216-88c8-4b3f-ae49-ccfe8343aae1 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-3',
+    o: 264664,
+    n: 33144
+  },
+  {
+    id: 'blum-763-4570s',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '763.4570S',
+    name: 'Направляющая MOVENTO BLUMOTION S 763, полное выдвижение, под замок, 40 кг, NL 457 мм 763.4570S',
+    def: false,
+    file: 'blum-763-4570s.kmb',
+    bbox: [0, -431, -38.1, 67.15, 34, 13.3],
+    tris: 4966,
+    parts: ['body'],
+    meta: {
+      size: [67.2, 51.4, 465],
+      kind: 'runner',
+      load: 40,
+      nl: 457,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=457 mm, for locking device, left/right',
+      tris: 4974,
+      src: 'https://3dwarehouse.sketchup.com/model/0146282b-e6db-4bfe-9d56-cb1b78cb533d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-3',
+    o: 297808,
+    n: 45344
+  },
+  {
+    id: 'blum-763-5330s',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '763.5330S',
+    name: 'Направляющая MOVENTO BLUMOTION S 763, полное выдвижение, под замок, 40 кг, NL 533 мм 763.5330S',
+    def: false,
+    file: 'blum-763-5330s.kmb',
+    bbox: [0, -507, -38.1, 67.15, 34, 13.3],
+    tris: 8556,
+    parts: ['body'],
+    meta: {
+      size: [67.2, 51.4, 541],
+      kind: 'runner',
+      load: 40,
+      nl: 533,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=533 mm, for locking device, left/right',
+      tris: 8564,
+      src: 'https://3dwarehouse.sketchup.com/model/5249a4ee-8cc2-457e-8346-8c91b2b38ad3 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-3',
+    o: 343152,
+    n: 77736
+  },
+  {
+    id: 'blum-763h3050s',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '763H3050S',
+    name: 'Направляющая MOVENTO BLUMOTION S 763H, полное выдвижение, под замок, 40 кг, NL 305 мм 763H3050S',
+    def: false,
+    file: 'blum-763h3050s.kmb',
+    bbox: [-66.8, -319.15, 1.3, 0.5, -1.15, 52.5],
+    tris: 3563,
+    parts: ['body'],
+    meta: {
+      size: [67.3, 51.2, 318],
+      kind: 'runner',
+      load: 40,
+      nl: 305,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=305 mm, for locking device, left/right',
+      tris: 3578,
+      src: 'https://3dwarehouse.sketchup.com/model/c47fb63b-3678-4e47-9477-790b70ac8479 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-3',
+    o: 420888,
+    n: 32732
+  },
+  {
+    id: 'blum-763h3810s',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '763H3810S',
+    name: 'Направляющая MOVENTO BLUMOTION S 763H, полное выдвижение, под замок, 40 кг, NL 381 мм 763H3810S',
+    def: false,
+    file: 'blum-763h3810s.kmb',
+    bbox: [-63.95, -395, -3.7, 3.3, 0, 47.5],
+    tris: 3652,
+    parts: ['body'],
+    meta: {
+      size: [67.3, 51.2, 395],
+      kind: 'runner',
+      load: 40,
+      nl: 381,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=381 mm, for locking device, left/right',
+      tris: 3670,
+      src: 'https://3dwarehouse.sketchup.com/model/9b18028d-85d8-4e0a-8eaa-547b6f4f145c (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-3',
+    o: 453620,
+    n: 33520
+  },
+  {
+    id: 'blum-763h4570s',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '763H4570S',
+    name: 'Направляющая MOVENTO BLUMOTION S 763H, полное выдвижение, под замок, 40 кг, NL 457 мм 763H4570S',
+    def: false,
+    file: 'blum-763h4570s.kmb',
+    bbox: [-69.05, -471.2, -0.25, -1.75, -0.2, 50.95],
+    tris: 3646,
+    parts: ['body'],
+    meta: {
+      size: [67.3, 51.2, 471],
+      kind: 'runner',
+      load: 40,
+      nl: 457,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=457 mm, for locking device, left/right',
+      tris: 3665,
+      src: 'https://3dwarehouse.sketchup.com/model/386aedd7-027a-4cc1-835a-a770e73a6a9b (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-3',
+    o: 487140,
+    n: 33500
+  },
+  {
+    id: 'blum-763h5330s',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '763H5330S',
+    name: 'Направляющая MOVENTO BLUMOTION S 763H, полное выдвижение, под замок, 40 кг, NL 533 мм 763H5330S',
+    def: false,
+    file: 'blum-763h5330s.kmb',
+    bbox: [-68.4, -545.65, 1.15, -1.15, 1.35, 52.35],
+    tris: 6212,
+    parts: ['body'],
+    meta: {
+      size: [67.3, 51.2, 547],
+      kind: 'runner',
+      load: 40,
+      nl: 533,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=533 mm, for locking device, left/right',
+      tris: 6229,
+      src: 'https://3dwarehouse.sketchup.com/model/c89966a1-c317-43b1-ba34-cc05145f0576 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-4',
+    o: 0,
+    n: 56652
+  },
+  {
+    id: 'blum-769-4570s',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '769.4570S',
+    name: 'Направляющая MOVENTO BLUMOTION S 769, полное выдвижение, под замок, 60 кг, NL 457 мм 769.4570S',
+    def: false,
+    file: 'blum-769-4570s.kmb',
+    bbox: [-67.25, -434, -38.1, 0, 34, 13.55],
+    tris: 4377,
+    parts: ['body'],
+    meta: {
+      size: [67.3, 51.6, 468],
+      kind: 'runner',
+      load: 60,
+      nl: 457,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=457 mm, for locking device, left/right',
+      tris: 4396,
+      src: 'https://3dwarehouse.sketchup.com/model/9f742933-c43a-41bf-8641-7fd145c9e471 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-4',
+    o: 56652,
+    n: 40128
+  },
+  {
+    id: 'blum-769-5330s',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '769.5330S',
+    name: 'Направляющая MOVENTO BLUMOTION S 769, полное выдвижение, под замок, 60 кг, NL 533 мм 769.5330S',
+    def: false,
+    file: 'blum-769-5330s.kmb',
+    bbox: [-67.25, -510, -38.1, 0, 34, 13.55],
+    tris: 4377,
+    parts: ['body'],
+    meta: {
+      size: [67.3, 51.6, 544],
+      kind: 'runner',
+      load: 60,
+      nl: 533,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=533 mm, for locking device, left/right',
+      tris: 4396,
+      src: 'https://3dwarehouse.sketchup.com/model/a2cdba7d-5ef2-498f-88b4-a2a4ce6d8da6 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-4',
+    o: 96780,
+    n: 40128
+  },
+  {
+    id: 'blum-769-6100s',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '769.6100S',
+    name: 'Направляющая MOVENTO BLUMOTION S 769, полное выдвижение, под замок, 60 кг, NL 610 мм 769.6100S',
+    def: false,
+    file: 'blum-769-6100s.kmb',
+    bbox: [0, -587, -38.1, 67.3, 34, 13.55],
+    tris: 7600,
+    parts: ['body'],
+    meta: {
+      size: [67.3, 51.6, 621],
+      kind: 'runner',
+      load: 60,
+      nl: 610,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=610 mm, for locking device, left/right',
+      tris: 7600,
+      src: 'https://3dwarehouse.sketchup.com/model/ef924129-94bc-48dc-afae-6c0ce74c6b42 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-4',
+    o: 136908,
+    n: 69148
+  },
+  {
+    id: 'blum-769-6860s',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '769.6860S',
+    name: 'Направляющая MOVENTO BLUMOTION S 769, полное выдвижение, под замок, 60 кг, NL 686 мм 769.6860S',
+    def: false,
+    file: 'blum-769-6860s.kmb',
+    bbox: [-67.25, -663, -38.1, 0, 34, 13.55],
+    tris: 4377,
+    parts: ['body'],
+    meta: {
+      size: [67.3, 51.6, 697],
+      kind: 'runner',
+      load: 60,
+      nl: 686,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=686 mm, for locking device, left/right',
+      tris: 4396,
+      src: 'https://3dwarehouse.sketchup.com/model/12c537f2-eae1-43e6-80c4-65db45641059 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-4',
+    o: 206056,
+    n: 40128
+  },
+  {
+    id: 'blum-769-7620s',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '769.7620S',
+    name: 'Направляющая MOVENTO BLUMOTION S 769, полное выдвижение, под замок, 60 кг, NL 762 мм 769.7620S',
+    def: false,
+    file: 'blum-769-7620s.kmb',
+    bbox: [-67.25, -739, -38.1, 0, 34, 13.55],
+    tris: 4377,
+    parts: ['body'],
+    meta: {
+      size: [67.3, 51.6, 773],
+      kind: 'runner',
+      load: 60,
+      nl: 762,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=762 mm, for locking device, left/right',
+      tris: 4396,
+      src: 'https://3dwarehouse.sketchup.com/model/99c6094c-3099-45e5-84ad-f4bd20d5a878 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-4',
+    o: 246184,
+    n: 40128
+  },
+  {
+    id: 'blum-769r5330s',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '769R5330S',
+    name: 'Направляющая MOVENTO BLUMOTION S 769R, полное выдвижение, с замком, крепление снизу, 60 кг, NL 533 мм 769R5330S',
+    def: false,
+    file: 'blum-769r5330s.kmb',
+    bbox: [-67.25, -523.7, -37.5, 0, 22.3, 13.55],
+    tris: 2082,
+    parts: ['body'],
+    meta: {
+      size: [67.3, 51, 546],
+      kind: 'runner',
+      load: 60,
+      nl: 533,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn:
+        'MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=533 mm, with locking device, bottom mounting, left/right',
+      tris: 2120,
+      src: 'https://3dwarehouse.sketchup.com/model/245ebf07-1624-4001-8b43-10406b6c12d2 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-4',
+    o: 286312,
+    n: 19768
+  },
+  {
     id: 'blum-769r5337sb',
     section: 'furniture',
     type: 'runner',
@@ -219859,8 +221142,8 @@ const LIBMODELS = [
       pair: true
     },
     ports: [],
-    pk: 'furniture-runner-3',
-    o: 232408,
+    pk: 'furniture-runner-6',
+    o: 0,
     n: 205308
   },
   {
@@ -219884,9 +221167,39 @@ const LIBMODELS = [
       pair: true
     },
     ports: [],
-    pk: 'furniture-runner-4',
-    o: 0,
+    pk: 'furniture-runner-6',
+    o: 205308,
     n: 206780
+  },
+  {
+    id: 'blum-769r5337sf',
+    section: 'furniture',
+    type: 'runner',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: '769R5337SF',
+    name: 'Пара направляющих MOVENTO BLUMOTION S 769R с замками, полное выдвижение, крепление снизу, 60 кг, NL 533 мм 769R5337SF',
+    def: false,
+    file: 'blum-769r5337sf.kmb',
+    bbox: [-457.2, -522.4, -43.6, 0, 37, 13.55],
+    tris: 22682,
+    parts: ['body'],
+    meta: {
+      size: [457.2, 57.1, 559.4],
+      kind: 'runner',
+      load: 60,
+      nl: 533,
+      pair: true,
+      descEn:
+        'MOVENTO with BLUMOTION S, full extension for wooden drawer, 60 kg, NL=533 mm, with locking device, bottom mounting, left/right',
+      tris: 23348,
+      src: 'https://3dwarehouse.sketchup.com/model/f8510240-f1b3-4a9b-84de-7b0b466ef44e (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-runner-4',
+    o: 306080,
+    n: 207448
   },
   {
     id: 'blum-770c27s0i',
@@ -219917,7 +221230,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-legrabox',
-    o: 0,
+    o: 119692,
     n: 347788
   },
   {
@@ -222666,6 +223979,209 @@ const LIBMODELS = [
     n: 522556
   },
   {
+    id: 'blum-79a5491bt',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79A5491BT',
+    name: 'Петля CLIP top угловая −30° III, максимальное наложение, чашка INSERTA 79A5491BT',
+    def: false,
+    file: 'blum-79a5491bt.kmb',
+    bbox: [-25.05, -29.45, -32.5, 11.1, 61.45, 32.5],
+    tris: 4859,
+    parts: ['body'],
+    meta: {
+      size: [36.1, 65, 90.9],
+      kind: 'hinge',
+      frontAngle: -30,
+      overlay: 'максимальная',
+      fix: 'inserta',
+      descEn: 'CLIP top angled hinge -30° III, max. overlay, hinge cup: INSERTA',
+      tris: 5186,
+      src: 'https://3dwarehouse.sketchup.com/model/f4466d52-7166-4804-a0cf-8b5dfb56c9bb (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge',
+    o: 329032,
+    n: 44836
+  },
+  {
+    id: 'blum-79a5493bt',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79A5493BT',
+    name: 'Петля CLIP top угловая −15° III, максимальное наложение, чашка INSERTA 79A5493BT',
+    def: false,
+    file: 'blum-79a5493bt.kmb',
+    bbox: [-29.8, -29.45, -32.5, 10.3, 58.5, 32.5],
+    tris: 4599,
+    parts: ['body'],
+    meta: {
+      size: [40.1, 65, 87.9],
+      kind: 'hinge',
+      frontAngle: -15,
+      overlay: 'максимальная',
+      fix: 'inserta',
+      descEn: 'CLIP top angled hinge -15° III, max. overlay, hinge cup: INSERTA',
+      tris: 4832,
+      src: 'https://3dwarehouse.sketchup.com/model/ba46ecd6-2bc2-49ec-8d33-187303b39b4c (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge',
+    o: 373868,
+    n: 42480
+  },
+  {
+    id: 'blum-79a9494bt',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79A9494BT',
+    name: 'Петля CLIP top угловая 15° III, максимальное наложение, чашка INSERTA 79A9494BT',
+    def: false,
+    file: 'blum-79a9494bt.kmb',
+    bbox: [-22.55, -29.5, -32.5, 19.6, 55.55, 32.5],
+    tris: 5442,
+    parts: ['body'],
+    meta: {
+      size: [42.2, 65, 85.1],
+      kind: 'hinge',
+      frontAngle: 15,
+      overlay: 'максимальная',
+      fix: 'inserta',
+      descEn: 'CLIP top angled hinge 15° III, max. overlay, hinge cup: INSERTA',
+      tris: 5716,
+      src: 'https://3dwarehouse.sketchup.com/model/f410b6f9-a694-4e9d-8a0c-db50e4c6a5ae (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge',
+    o: 416348,
+    n: 50088
+  },
+  {
+    id: 'blum-79a9496bt',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79A9496BT',
+    name: 'Петля CLIP top угловая 30° III, максимальное наложение, чашка INSERTA 79A9496BT',
+    def: false,
+    file: 'blum-79a9496bt.kmb',
+    bbox: [-19.85, -29.5, -32.5, 21.45, 59.4, 32.5],
+    tris: 5068,
+    parts: ['body'],
+    meta: {
+      size: [41.3, 65, 88.9],
+      kind: 'hinge',
+      frontAngle: 30,
+      overlay: 'максимальная',
+      fix: 'inserta',
+      descEn: 'CLIP top angled hinge 30° III, max. overlay, hinge cup: INSERTA',
+      tris: 5315,
+      src: 'https://3dwarehouse.sketchup.com/model/41341966-de5d-4f84-bc1f-ea73fb00d89c (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge',
+    o: 466436,
+    n: 46732
+  },
+  {
+    id: 'blum-79a9595bt',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79A9595BT',
+    name: 'Петля CLIP top угловая 20° II, накладная, чашка INSERTA 79A9595BT',
+    def: false,
+    file: 'blum-79a9595bt.kmb',
+    bbox: [-32.9, -29.5, -32.5, 9.25, 61.55, 32.5],
+    tris: 5397,
+    parts: ['body'],
+    meta: {
+      size: [42.2, 65, 91.1],
+      kind: 'hinge',
+      frontAngle: 20,
+      overlay: 'накладная',
+      fix: 'inserta',
+      descEn: 'CLIP top angled hinge 20° II, overlay, hinge cup: INSERTA',
+      tris: 5648,
+      src: 'https://3dwarehouse.sketchup.com/model/f4f92918-6f90-4596-85d8-f8552a424df0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge-2',
+    o: 0,
+    n: 49676
+  },
+  {
+    id: 'blum-79a9596bt1',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79A9596BT1',
+    name: 'Петля CLIP top угловая 30° II, накладная, чашка INSERTA 79A9596BT1',
+    def: false,
+    file: 'blum-79a9596bt1.kmb',
+    bbox: [-32.95, -29.5, -32.5, 8.35, 66.65, 32.5],
+    tris: 5446,
+    parts: ['body'],
+    meta: {
+      size: [41.3, 65, 96.1],
+      kind: 'hinge',
+      frontAngle: 30,
+      overlay: 'накладная',
+      fix: 'inserta',
+      descEn: 'CLIP top angled hinge 30° II, overlay, hinge cup: INSERTA',
+      tris: 5710,
+      src: 'https://3dwarehouse.sketchup.com/model/2a378a4b-d97e-43c4-8557-9ca14a380e70 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge-2',
+    o: 49676,
+    n: 50640
+  },
+  {
+    id: 'blum-79a9698bt',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79A9698BT',
+    name: 'Петля CLIP top угловая 45° I, полунакладная, чашка INSERTA 79A9698BT',
+    def: false,
+    file: 'blum-79a9698bt.kmb',
+    bbox: [-33.9, -29.5, -32.5, 4, 72.65, 32.5],
+    tris: 5325,
+    parts: ['body'],
+    meta: {
+      size: [37.9, 65, 102.2],
+      kind: 'hinge',
+      frontAngle: 45,
+      overlay: 'полунакладная',
+      fix: 'inserta',
+      descEn: 'CLIP top angled hinge 45° I, half overlay appl., hinge cup: INSERTA',
+      tris: 5578,
+      src: 'https://3dwarehouse.sketchup.com/model/49044443-d161-45b4-a639-725d1c4a4830 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge-2',
+    o: 100316,
+    n: 49000
+  },
+  {
     id: 'blum-79b3490',
     section: 'furniture',
     type: 'hinge',
@@ -222686,8 +224202,8 @@ const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-3',
-    o: 0,
+    pk: 'furniture-hinge-4',
+    o: 223928,
     n: 68268
   },
   {
@@ -222711,8 +224227,8 @@ const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-3',
-    o: 68268,
+    pk: 'furniture-hinge-4',
+    o: 292196,
     n: 68428
   },
   {
@@ -222736,8 +224252,8 @@ const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-3',
-    o: 136696,
+    pk: 'furniture-hinge-4',
+    o: 360624,
     n: 67268
   },
   {
@@ -222761,8 +224277,8 @@ const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-3',
-    o: 203964,
+    pk: 'furniture-hinge-4',
+    o: 427892,
     n: 67000
   },
   {
@@ -222786,8 +224302,8 @@ const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-3',
-    o: 270964,
+    pk: 'furniture-hinge-5',
+    o: 0,
     n: 34752
   },
   {
@@ -222811,8 +224327,8 @@ const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-3',
-    o: 305716,
+    pk: 'furniture-hinge-5',
+    o: 34752,
     n: 33588
   },
   {
@@ -222836,8 +224352,8 @@ const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-3',
-    o: 339304,
+    pk: 'furniture-hinge-5',
+    o: 68340,
     n: 35148
   },
   {
@@ -222861,8 +224377,8 @@ const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-3',
-    o: 374452,
+    pk: 'furniture-hinge-5',
+    o: 103488,
     n: 42468
   },
   {
@@ -222886,8 +224402,8 @@ const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-3',
-    o: 416920,
+    pk: 'furniture-hinge-5',
+    o: 145956,
     n: 53076
   },
   {
@@ -222911,8 +224427,8 @@ const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-3',
-    o: 469996,
+    pk: 'furniture-hinge-5',
+    o: 199032,
     n: 37196
   },
   {
@@ -222936,8 +224452,8 @@ const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-4',
-    o: 0,
+    pk: 'furniture-hinge-5',
+    o: 236228,
     n: 36728
   },
   {
@@ -222961,8 +224477,8 @@ const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-4',
-    o: 36728,
+    pk: 'furniture-hinge-5',
+    o: 272956,
     n: 38368
   },
   {
@@ -222986,8 +224502,8 @@ const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-4',
-    o: 75096,
+    pk: 'furniture-hinge-5',
+    o: 311324,
     n: 37396
   },
   {
@@ -223011,9 +224527,278 @@ const LIBMODELS = [
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange'
     },
     ports: [],
-    pk: 'furniture-hinge-4',
-    o: 112492,
+    pk: 'furniture-hinge-5',
+    o: 348720,
     n: 52916
+  },
+  {
+    id: 'blum-79t5550',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79T5550',
+    name: 'Петля CLIP top 110° угловая +45°, с пружиной, чашка на саморезы 79T5550',
+    def: false,
+    file: 'blum-79t5550.kmb',
+    bbox: [-30.6, -29.45, -28.5, 6.85, 79.35, 28.5],
+    tris: 4703,
+    parts: ['body'],
+    meta: {
+      size: [37.4, 57, 108.8],
+      kind: 'hinge',
+      angle: 110,
+      frontAngle: 45,
+      fix: 'screw',
+      descEn: 'CLIP top 110°, + 45° diagonal hinge, self closing, screw-on',
+      tris: 4858,
+      src: 'https://3dwarehouse.sketchup.com/model/d81ca7a4-ed74-4fdd-a83c-b181733a4622 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge-2',
+    o: 149316,
+    n: 42804
+  },
+  {
+    id: 'blum-79t5580',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79T5580',
+    name: 'Петля CLIP top 110° угловая +45°, с пружиной, чашка под запрессовку 79T5580',
+    def: false,
+    file: 'blum-79t5580.kmb',
+    bbox: [-30.6, -29.45, -28.5, 6.85, 79.35, 28.5],
+    tris: 4302,
+    parts: ['body'],
+    meta: {
+      size: [37.4, 57, 108.8],
+      kind: 'hinge',
+      angle: 110,
+      frontAngle: 45,
+      fix: 'press',
+      descEn: 'CLIP top 110°, + 45° diagonal hinge, straight-arm, self closing, press-in',
+      tris: 4466,
+      src: 'https://3dwarehouse.sketchup.com/model/4d5c4f90-2d91-460c-99e3-9f11649082e8 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge-2',
+    o: 192120,
+    n: 39292
+  },
+  {
+    id: 'blum-79t5590b',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79T5590B',
+    name: 'Петля CLIP top 110° угловая +45°, с пружиной, чашка INSERTA 79T5590B',
+    def: false,
+    file: 'blum-79t5590b.kmb',
+    bbox: [-30.75, -29.45, -32.5, 6.9, 79.6, 32.5],
+    tris: 5003,
+    parts: ['body'],
+    meta: {
+      size: [37.6, 65, 109],
+      kind: 'hinge',
+      angle: 110,
+      frontAngle: 45,
+      fix: 'inserta',
+      descEn: 'CLIP top 110°, + 45° diagonal hinge, self closing, INSERTA',
+      tris: 5216,
+      src: 'https://3dwarehouse.sketchup.com/model/d0383275-8e9a-4a64-9ccc-61117f41cbcd (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge-2',
+    o: 231412,
+    n: 46008
+  },
+  {
+    id: 'blum-79t8500',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79T8500',
+    name: 'Петля CLIP top 60° для складных дверей угловых шкафов, чашка на саморезы 79T8500',
+    def: false,
+    file: 'blum-79t8500.kmb',
+    bbox: [-20.4, -29.5, -28.5, 51, 69.4, 28.5],
+    tris: 5118,
+    parts: ['body'],
+    meta: {
+      size: [71.4, 57, 98.9],
+      kind: 'hinge',
+      angle: 60,
+      fix: 'screw',
+      descEn: 'CLIP top bi-fold hinge 60°, hinge cup: screw-on',
+      tris: 5125,
+      src: 'https://3dwarehouse.sketchup.com/model/36fbeb35-b990-476f-8381-5dfd8eba3313 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge-2',
+    o: 277420,
+    n: 47156
+  },
+  {
+    id: 'blum-79t8530',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79T8530',
+    name: 'Петля CLIP top 60° для складных дверей угловых шкафов, с пружиной, чашка под запрессовку 79T8530',
+    def: false,
+    file: 'blum-79t8530.kmb',
+    bbox: [-20.4, -29.5, -28.5, 51, 69.4, 28.5],
+    tris: 6490,
+    parts: ['body'],
+    meta: {
+      size: [71.4, 57, 98.9],
+      kind: 'hinge',
+      angle: 60,
+      fix: 'press',
+      descEn: 'CLIP top bi-fold hinge',
+      tris: 6497,
+      src: 'https://3dwarehouse.sketchup.com/model/04d987b9-f10b-470d-93af-92b5c3bb677c (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      attrs: [
+        'Opening angle: 60°',
+        'Hinge cup assembly: press-in',
+        'Hinge cup material: Zinc hinge cup',
+        'Closing mechanism: with spring',
+        'Side adjustment: +/- 2 mm',
+        'Depth adjustment: plus 3/minus 2 mm, Convenient with spiral screw',
+        'Reveal adjustment: plus 7.2/minus 4.2 mm'
+      ],
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge-2',
+    o: 324576,
+    n: 60180
+  },
+  {
+    id: 'blum-79t9550',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79T9550',
+    name: 'Петля CLIP top 95° под фальшпанель, вкладная, чашка на саморезы 79T9550',
+    def: false,
+    file: 'blum-79t9550.kmb',
+    bbox: [-23, -29.5, -28.5, 12.1, 66.5, 28.5],
+    tris: 4641,
+    parts: ['body'],
+    meta: {
+      size: [35.1, 57, 96],
+      kind: 'hinge',
+      angle: 95,
+      overlay: 'вкладная',
+      fix: 'screw',
+      descEn: 'CLIP top blind corner hinge 95°, inset application, hinge cup: screw-on',
+      tris: 4908,
+      src: 'https://3dwarehouse.sketchup.com/model/1b3836b9-ed00-4272-ad92-5c0490101e5e (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge-2',
+    o: 384756,
+    n: 42380
+  },
+  {
+    id: 'blum-79t9580',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79T9580',
+    name: 'Петля CLIP top 95° под фальшпанель, вкладная, чашка под запрессовку 79T9580',
+    def: false,
+    file: 'blum-79t9580.kmb',
+    bbox: [-23, -29.5, -28.5, 12.1, 66.5, 28.5],
+    tris: 4987,
+    parts: ['body'],
+    meta: {
+      size: [35.1, 57, 96],
+      kind: 'hinge',
+      angle: 95,
+      overlay: 'вкладная',
+      fix: 'press',
+      descEn: 'CLIP top blind corner hinge 95°, inset application, hinge cup: press-in',
+      tris: 5258,
+      src: 'https://3dwarehouse.sketchup.com/model/a97cdb9c-5ead-471d-98cb-bf926394e660 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge-2',
+    o: 427136,
+    n: 45536
+  },
+  {
+    id: 'blum-79t9590b',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79T9590B',
+    name: 'Петля CLIP top 95° под фальшпанель, вкладная, чашка INSERTA 79T9590B',
+    def: false,
+    file: 'blum-79t9590b.kmb',
+    bbox: [-20, -29.5, -32.5, 15.1, 70.05, 32.5],
+    tris: 5294,
+    parts: ['body'],
+    meta: {
+      size: [35.1, 65, 99.5],
+      kind: 'hinge',
+      angle: 95,
+      overlay: 'вкладная',
+      fix: 'inserta',
+      descEn: 'CLIP top blind corner hinge 95°, inset application, hinge cup: INSERTA',
+      tris: 5606,
+      src: 'https://3dwarehouse.sketchup.com/model/98768a4d-220e-43a4-afcd-c15e27d66aad (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge-2',
+    o: 472672,
+    n: 48812
+  },
+  {
+    id: 'blum-79t9990b37',
+    section: 'furniture',
+    type: 'hinge',
+    brand: 'Blum',
+    series: 'CLIP top',
+    art: '79T9990B37',
+    name: 'Петля CLIP top 95° под фальшпанель, накладная, с пружиной, чашка INSERTA, отступ 37 мм 79T9990B37',
+    def: false,
+    file: 'blum-79t9990b37.kmb',
+    bbox: [-20.85, -29.5, -32.5, 35.1, 68.55, 32.5],
+    tris: 5290,
+    parts: ['body'],
+    meta: {
+      size: [56, 65, 98],
+      kind: 'hinge',
+      angle: 95,
+      overlay: 'накладная',
+      fix: 'inserta',
+      setback: 37,
+      descEn: 'CLIP top 95° blind corner hinge, overlay, self closing, INSERTA, 37 mm setback',
+      tris: 5546,
+      src: 'https://3dwarehouse.sketchup.com/model/5bf7bd99-9de5-4989-bfc4-54e9df3826de (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+    },
+    ports: [],
+    pk: 'furniture-hinge-3',
+    o: 0,
+    n: 48840
   },
   {
     id: 'blum-90m2103-01',
@@ -223528,8 +225313,8 @@ const LIBMODELS = [
       catalogueArt: 'есть (имя файла = артикул)'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 53564,
+    pk: 'furniture-runner-7',
+    o: 148248,
     n: 5356
   },
   {
@@ -223585,6 +225370,320 @@ const LIBMODELS = [
     pk: 'furniture-lift-8',
     o: 207092,
     n: 11448
+  },
+  {
+    id: 'blum-t51-0501-20',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: 'T51.0501.20',
+    name: 'Замок MOVENTO 763 / 769 правый для узких ящиков, с вертикальным креплением, утопление дна 1/2 дюйма T51.0501.20',
+    def: false,
+    file: 'blum-t51-0501-20.kmb',
+    bbox: [-43.5, -81.4, 11.1, 9.8, 3.1, 63.5],
+    tris: 336,
+    parts: ['body'],
+    meta: {
+      size: [53.3, 52.4, 84.5],
+      kind: 'lock',
+      descEn: 'MOVENTO 763/769 locking device for narrow drawers, vertical mount, 1/2 inch bottom recess, right',
+      tris: 336,
+      src: 'https://3dwarehouse.sketchup.com/model/7b3f17e6-65d5-4649-840f-0aa39339e55e (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 507436,
+    n: 3884
+  },
+  {
+    id: 'blum-t51-0801-20',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: 'T51.0801.20',
+    name: 'Замок TANDEM правый для узких ящиков, утопление дна 1/2 дюйма T51.0801.20',
+    def: false,
+    file: 'blum-t51-0801-20.kmb',
+    bbox: [-37.8, -77.65, 6.6, 9.6, 3.8, 62.55],
+    tris: 896,
+    parts: ['body'],
+    meta: {
+      size: [47.4, 55.9, 81.4],
+      kind: 'lock',
+      descEn: 'TANDEM locking device for narrow drawers, recess depth 1/2 inch, right',
+      tris: 897,
+      src: 'https://3dwarehouse.sketchup.com/model/52550334-5b0a-40f0-9d26-c7691a136c94 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 173096,
+    n: 8532
+  },
+  {
+    id: 'blum-t51-1700-04',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: 'T51.1700.04',
+    name: 'Замок TANDEM правый T51.1700.04',
+    def: false,
+    file: 'blum-t51-1700-04.kmb',
+    bbox: [-52.25, -70.5, 1.45, 3.85, 9.75, 51.3],
+    tris: 694,
+    parts: ['body'],
+    meta: {
+      size: [56.1, 49.8, 80.2],
+      kind: 'lock',
+      descEn: 'TANDEM locking device, right',
+      tris: 694,
+      src: 'https://3dwarehouse.sketchup.com/model/6079b736-1e8b-4563-950d-ab17de4ca719 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 181628,
+    n: 7168
+  },
+  {
+    id: 'blum-t51-1700-23',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: 'T51.1700.23',
+    name: 'Замки TANDEM, правый + левый T51.1700.23',
+    def: false,
+    file: 'blum-t51-1700-23.kmb',
+    bbox: [-78.5, -136.25, 0.9, 3.05, 10.95, 92.45],
+    tris: 1318,
+    parts: ['lock1', 'lock2'],
+    meta: {
+      size: [81.5, 91.6, 147.2],
+      kind: 'lock',
+      descEn: 'TANDEM locking device, right+left',
+      tris: 1322,
+      src: 'https://3dwarehouse.sketchup.com/model/91bb2aba-4ff3-4747-ba1f-41d9f9064840 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 188796,
+    n: 13636
+  },
+  {
+    id: 'blum-t51-1801',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: 'T51.1801',
+    name: 'Замок TANDEM левый T51.1801',
+    def: false,
+    file: 'blum-t51-1801.kmb',
+    bbox: [-15.65, -73.35, -0.5, 44.95, 7.2, 16.9],
+    tris: 612,
+    parts: ['body'],
+    meta: {
+      size: [60.6, 17.4, 80.5],
+      kind: 'lock',
+      descEn: 'TANDEM locking device, left',
+      tris: 620,
+      src: 'https://3dwarehouse.sketchup.com/model/2e0d785d-b501-4fb2-af7e-1f1021b55e39 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 202432,
+    n: 6668
+  },
+  {
+    id: 'blum-t51-1801-20',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: 'T51.1801.20',
+    name: 'Замок TANDEM правый, с вертикальным креплением T51.1801.20',
+    def: false,
+    file: 'blum-t51-1801-20.kmb',
+    bbox: [-58.3, -80.65, 8.75, 4.2, 8.2, 69.95],
+    tris: 1151,
+    parts: ['body'],
+    meta: {
+      size: [62.5, 61.2, 88.9],
+      kind: 'lock',
+      descEn: 'TANDEM locking device for vertical mount application, right',
+      tris: 1155,
+      src: 'https://3dwarehouse.sketchup.com/model/2ef78a33-80e2-4ac1-af27-df6292ac036c (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 209100,
+    n: 11708
+  },
+  {
+    id: 'blum-t51-1901-20',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: 'T51.1901.20',
+    name: 'Замок TANDEM 563 / 569 с регулировкой по ширине, с вертикальным креплением T51.1901.20',
+    def: false,
+    file: 'blum-t51-1901-20.kmb',
+    bbox: [4.7, -93.35, 3, 84.25, 2.05, 21.05],
+    tris: 1786,
+    parts: ['body'],
+    meta: {
+      size: [79.5, 18.1, 95.4],
+      kind: 'lock',
+      descEn: 'TANDEM 563/569 locking device, with side-to-side adjustment, vertical mount application',
+      tris: 1795,
+      src: 'https://3dwarehouse.sketchup.com/model/61b61825-3340-4a78-99cd-e002b8873fa9 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 220808,
+    n: 17600
+  },
+  {
+    id: 'blum-t51-1901-ps',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: 'T51.1901.PS',
+    name: 'Замок TANDEM с регулировкой по высоте, глубине и ширине T51.1901.PS',
+    def: false,
+    file: 'blum-t51-1901-ps.kmb',
+    bbox: [-2.8, -98.15, -4.1, 77.65, -4.8, 21.05],
+    tris: 1473,
+    parts: ['body'],
+    meta: {
+      size: [80.4, 25.2, 93.4],
+      kind: 'lock',
+      descEn: 'TANDEM locking device, with height, depth, and side-to-side adjustment',
+      tris: 1482,
+      src: 'https://3dwarehouse.sketchup.com/model/1f661141-3b21-484f-80a6-9b7441728385 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 238408,
+    n: 14624
+  },
+  {
+    id: 'blum-t51-7000-01',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MOVENTO / TANDEM',
+    art: 'T51.7000.01',
+    name: 'Задний держатель MOVENTO / TANDEM, симметричный T51.7000.01',
+    def: false,
+    file: 'blum-t51-7000-01.kmb',
+    bbox: [-73.15, 44, -13.65, -19.3, 60, 4.65],
+    tris: 605,
+    parts: ['body'],
+    meta: {
+      size: [53.9, 18.3, 16],
+      kind: 'rear-block',
+      descEn: 'MOVENTO/TANDEM rear mounting block, non-handed',
+      tris: 608,
+      src: 'https://3dwarehouse.sketchup.com/model/83493811-a24f-409a-97b4-b9082ed324e0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      nonHanded: true,
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-84',
+    o: 32836,
+    n: 5884
+  },
+  {
+    id: 'blum-t51-7601',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: 'T51.7601',
+    name: 'Замок MOVENTO правый, с регулировкой по ширине T51.7601',
+    def: false,
+    file: 'blum-t51-7601.kmb',
+    bbox: [-76.3, -82.05, 13.15, 13.1, 3.8, 61.4],
+    tris: 737,
+    parts: ['body'],
+    meta: {
+      size: [89.4, 48.3, 85.9],
+      kind: 'lock',
+      descEn: 'MOVENTO locking device, with side-to-side adjustment, right',
+      tris: 737,
+      src: 'https://3dwarehouse.sketchup.com/model/ca587fac-1280-41ab-bbee-190b2452ff68 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-83',
+    o: 511320,
+    n: 8108
+  },
+  {
+    id: 'blum-t51-7601-20',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: 'T51.7601.20',
+    name: 'Замок MOVENTO 763 / 769 правый, с регулировкой по ширине, с вертикальным креплением T51.7601.20',
+    def: false,
+    file: 'blum-t51-7601-20.kmb',
+    bbox: [-96.2, -6.55, 10.15, 2.35, 77.55, 59.8],
+    tris: 1000,
+    parts: ['body'],
+    meta: {
+      size: [98.6, 49.7, 84.1],
+      kind: 'lock',
+      descEn: 'MOVENTO 763/769 locking device for vertical mount application, side adjustment, right',
+      tris: 1000,
+      src: 'https://3dwarehouse.sketchup.com/model/9f485b3c-c757-4260-88c9-4fea460feaa9 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-84',
+    o: 0,
+    n: 10624
+  },
+  {
+    id: 'blum-t59-3570',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: 'T59.3570',
+    name: 'Проставка под направляющую TANDEM, на саморезы, толщина 25 мм T59.3570',
+    def: false,
+    file: 'blum-t59-3570.kmb',
+    bbox: [-38.8, -48.5, 8.55, -13.8, -12.5, 84.05],
+    tris: 1107,
+    parts: ['body'],
+    meta: {
+      size: [25, 75.5, 36],
+      kind: 'spacer',
+      thickness: 25,
+      descEn: 'TANDEM spacer, screw-on version, spacer thickness: 25 mm',
+      tris: 1120,
+      src: 'https://3dwarehouse.sketchup.com/model/b8b57d74-4864-4d1e-8537-e98f0ddfcbca (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 253032,
+    n: 10448
   },
   {
     id: 'blum-t60-000d',
@@ -223981,8 +226080,8 @@ const LIBMODELS = [
         'условность: между 100 и 500 мм длины шины растягиваются / сжимаются до нужной NL, передний фиксатор и задний крючок не меняются'
     },
     ports: [],
-    pk: 'furniture-runner-4',
-    o: 206780,
+    pk: 'furniture-runner-6',
+    o: 412088,
     n: 55596
   },
   {
@@ -224283,8 +226382,8 @@ const LIBMODELS = [
         'Z10-детали выгружены в одной системе: плоскость стены Y = 14 (задняя плоскость профиля и держателей), интерьер корпуса в −Y, X вдоль ширины, Z вверх'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 58920,
+    pk: 'furniture-runner-7',
+    o: 153604,
     n: 15636
   },
   {
@@ -224312,8 +226411,8 @@ const LIBMODELS = [
         'Z10-детали выгружены в одной системе: плоскость стены Y = 14 (задняя плоскость профиля и держателей), интерьер корпуса в −Y, X вдоль ширины, Z вверх'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 74556,
+    pk: 'furniture-runner-7',
+    o: 169240,
     n: 13892
   },
   {
@@ -224340,8 +226439,8 @@ const LIBMODELS = [
         'Z10-детали выгружены в одной системе: плоскость стены Y = 14 (задняя плоскость профиля и держателей), интерьер корпуса в −Y, X вдоль ширины, Z вверх'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 88448,
+    pk: 'furniture-runner-7',
+    o: 183132,
     n: 18232
   },
   {
@@ -224364,8 +226463,8 @@ const LIBMODELS = [
       catalogueArt: 'есть (имя файла = артикул)'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 106680,
+    pk: 'furniture-runner-7',
+    o: 201364,
     n: 34488
   },
   {
@@ -224388,8 +226487,8 @@ const LIBMODELS = [
       catalogueArt: 'есть (имя файла = артикул)'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 141168,
+    pk: 'furniture-runner-7',
+    o: 235852,
     n: 10904
   },
   {
@@ -224412,8 +226511,8 @@ const LIBMODELS = [
       catalogueArt: 'есть (имя файла = артикул)'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 152072,
+    pk: 'furniture-runner-7',
+    o: 246756,
     n: 7196
   },
   {
@@ -224436,8 +226535,8 @@ const LIBMODELS = [
       catalogueArt: 'есть (имя файла = артикул)'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 159268,
+    pk: 'furniture-runner-7',
+    o: 253952,
     n: 3484
   },
   {
@@ -224461,8 +226560,8 @@ const LIBMODELS = [
       cableMm: 80
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 162752,
+    pk: 'furniture-runner-7',
+    o: 257436,
     n: 8424
   },
   {
@@ -224486,8 +226585,8 @@ const LIBMODELS = [
       cableMm: 1200
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 171176,
+    pk: 'furniture-runner-7',
+    o: 265860,
     n: 10720
   },
   {
@@ -224520,8 +226619,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 181896,
+    pk: 'furniture-runner-7',
+    o: 276580,
     n: 34732
   },
   {
@@ -224546,8 +226645,8 @@ const LIBMODELS = [
       mount: 'держатель блока питания к стене (WGR): монтаж на заднюю стенку / боковину корпуса'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 216628,
+    pk: 'furniture-runner-7',
+    o: 311312,
     n: 10948
   },
   {
@@ -224571,8 +226670,8 @@ const LIBMODELS = [
       len: 1143
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 227576,
+    pk: 'furniture-runner-7',
+    o: 322260,
     n: 1460
   },
   {
@@ -224601,8 +226700,8 @@ const LIBMODELS = [
         'Z10-детали выгружены в одной системе: плоскость стены Y = 14 (задняя плоскость профиля и держателей), интерьер корпуса в −Y, X вдоль ширины, Z вверх'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 229036,
+    pk: 'furniture-runner-7',
+    o: 323720,
     n: 7104
   },
   {
@@ -224629,8 +226728,8 @@ const LIBMODELS = [
         'Z10-детали выгружены в одной системе: плоскость стены Y = 14 (задняя плоскость профиля и держателей), интерьер корпуса в −Y, X вдоль ширины, Z вверх'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 236140,
+    pk: 'furniture-runner-7',
+    o: 330824,
     n: 12340
   },
   {
@@ -224653,9 +226752,176 @@ const LIBMODELS = [
       catalogueArt: 'есть (имя файла = артикул)'
     },
     ports: [],
-    pk: 'furniture-servo',
-    o: 248480,
+    pk: 'furniture-runner-7',
+    o: 343164,
     n: 9420
+  },
+  {
+    id: 'blum-z30b000s-04',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'Z30B000S.04',
+    name: 'Держатель задней стенки TANDEMBOX, высота B (160 мм) Z30B000S.04',
+    def: false,
+    file: 'blum-z30b000s-04.kmb',
+    bbox: [-61.4, 43, -7.5, -14.2, 63, 111.5],
+    tris: 616,
+    parts: ['body'],
+    meta: {
+      size: [47.2, 119, 20],
+      kind: 'back-bracket',
+      heightLetter: 'B',
+      height: 160,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEMBOX rear fixing bracket, height B (160 mm), right+left',
+      tris: 616,
+      src: 'https://3dwarehouse.sketchup.com/model/9f8911b2-4bd0-45a3-865e-9e3a633d080d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 437892,
+    n: 5936
+  },
+  {
+    id: 'blum-z30d000sl',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'Z30D000SL',
+    name: 'Держатель задней стенки TANDEMBOX, высота D (224 мм) Z30D000SL',
+    def: false,
+    file: 'blum-z30d000sl.kmb',
+    bbox: [14.2, 43, -7.5, 61.4, 63, 175.5],
+    tris: 819,
+    parts: ['body'],
+    meta: {
+      size: [47.2, 183, 20],
+      kind: 'back-bracket',
+      heightLetter: 'D',
+      height: 224,
+      inFile: 'одна деталь (по описанию Blum — пара или комплект)',
+      descEn: 'TANDEMBOX rear fixing bracket, height D (224 mm), right+left',
+      tris: 820,
+      src: 'https://3dwarehouse.sketchup.com/model/0b3610b1-67c0-42d6-80a4-627c7ca76c23 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 443828,
+    n: 7724
+  },
+  {
+    id: 'blum-z31l1036a',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEMBOX',
+    art: 'Z31L1036A',
+    name: 'Передняя панель внутреннего ящика TANDEMBOX с поперечным релингом, без паза, под распил, CW до 1200 мм Z31L1036A',
+    def: false,
+    file: 'blum-z31l1036a.kmb',
+    bbox: [-518.15, -11.85, 0, 518.15, 11.85, 98.15],
+    tris: 70,
+    parts: ['body'],
+    meta: {
+      size: [1036.3, 98.1, 23.7],
+      kind: 'front-piece',
+      cw: 1200,
+      descEn:
+        'TANDEMBOX front piece, for interior drawer and interior roll-out with cross gallery, CW=1200 mm, for cutting to size',
+      tris: 72,
+      src: 'https://3dwarehouse.sketchup.com/model/e991ba68-a563-4f3b-bd78-79dc0fe71be8 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      originFile: [-518.15, -32.78, 26.15],
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 451552,
+    n: 1192
+  },
+  {
+    id: 'blum-z40h000a',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'Z40H000A',
+    name: 'Пружинный соединитель разделителя ORGA-LINE для высокого ящика TANDEMBOX Z40H000A',
+    def: false,
+    file: 'blum-z40h000a.kmb',
+    bbox: [-71.6, 45.75, 36.95, -18.3, 60.25, 149.65],
+    tris: 304,
+    parts: ['body'],
+    meta: {
+      size: [53.3, 112.7, 14.5],
+      kind: 'divider-connector',
+      descEn: 'ORGA-LINE spring connector, for TANDEMBOX deep drawer',
+      tris: 304,
+      src: 'https://3dwarehouse.sketchup.com/model/1de73d7a-90ac-4bcd-b7e1-3b522c8d3559 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-84',
+    o: 38720,
+    n: 3244
+  },
+  {
+    id: 'blum-z40h1077a',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'Z40H1077A',
+    name: 'Профиль поперечного разделителя ORGA-LINE для высокого ящика TANDEMBOX, алюминий, длина 1077 мм Z40H1077A',
+    def: false,
+    file: 'blum-z40h1077a.kmb',
+    bbox: [-538.5, -55.2, 0, 538.5, 55.2, 8],
+    tris: 56,
+    parts: ['body'],
+    meta: {
+      size: [1077, 8, 110.4],
+      kind: 'divider',
+      length: 1077,
+      descEn: 'ORGA-LINE cross divider profile, for TANDEMBOX deep drawer, length=1077 mm, aluminum',
+      tris: 56,
+      src: 'https://3dwarehouse.sketchup.com/model/c484859c-fde6-4dfd-a2c3-650f3764ca6d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      originFile: [-538.5, 49, -92.4],
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-84',
+    o: 41964,
+    n: 1020
+  },
+  {
+    id: 'blum-z43h100s-01',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'Z43H100S.01',
+    name: 'Боковой разделитель ORGA-LINE для высокого ящика TANDEMBOX Z43H100S.01',
+    def: false,
+    file: 'blum-z43h100s-01.kmb',
+    bbox: [-109.55, 45.95, 34.45, -69.55, 154.5, 150.55],
+    tris: 315,
+    parts: ['body'],
+    meta: {
+      size: [40, 116.1, 108.6],
+      kind: 'divider',
+      descEn: 'ORGA-LINE lateral divider,  TANDEMBOX deep drawer',
+      tris: 316,
+      src: 'https://3dwarehouse.sketchup.com/model/cce1a3a0-a2d9-4991-a4e6-2cb698542a94 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-84',
+    o: 42984,
+    n: 3676
   },
   {
     id: 'blum-z96-00t1',
@@ -224705,8 +226971,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 325276,
+    pk: 'furniture-legrabox-88',
+    o: 94748,
     n: 5608
   },
   {
@@ -224867,8 +227133,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 161756,
+    pk: 'furniture-legrabox-87',
+    o: 452744,
     n: 10500
   },
   {
@@ -224949,8 +227215,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 289996,
+    pk: 'furniture-hinge-10',
+    o: 461604,
     n: 5084
   },
   {
@@ -224977,8 +227243,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 295080,
+    pk: 'furniture-hinge-10',
+    o: 466688,
     n: 12348
   },
   {
@@ -225003,8 +227269,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 307428,
+    pk: 'furniture-hinge-10',
+    o: 479036,
     n: 4396
   },
   {
@@ -225030,8 +227296,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 311824,
+    pk: 'furniture-hinge-10',
+    o: 483432,
     n: 8344
   },
   {
@@ -225056,8 +227322,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 320168,
+    pk: 'furniture-hinge-10',
+    o: 491776,
     n: 9080
   },
   {
@@ -225082,8 +227348,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 329248,
+    pk: 'furniture-hinge-10',
+    o: 500856,
     n: 10708
   },
   {
@@ -225108,8 +227374,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 339956,
+    pk: 'furniture-hinge-10',
+    o: 511564,
     n: 9136
   },
   {
@@ -225138,8 +227404,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 349092,
+    pk: 'furniture-legrabox',
+    o: 0,
     n: 6316
   },
   {
@@ -225166,8 +227432,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 355408,
+    pk: 'furniture-legrabox',
+    o: 6316,
     n: 14456
   },
   {
@@ -225194,8 +227460,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 369864,
+    pk: 'furniture-legrabox',
+    o: 20772,
     n: 14396
   },
   {
@@ -225224,8 +227490,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 384260,
+    pk: 'furniture-legrabox',
+    o: 35168,
     n: 20684
   },
   {
@@ -225252,8 +227518,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 404944,
+    pk: 'furniture-legrabox',
+    o: 55852,
     n: 14428
   },
   {
@@ -225280,8 +227546,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 419372,
+    pk: 'furniture-legrabox',
+    o: 70280,
     n: 15572
   },
   {
@@ -225306,8 +227572,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 434944,
+    pk: 'furniture-legrabox',
+    o: 85852,
     n: 18616
   },
   {
@@ -225332,8 +227598,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 453560,
+    pk: 'furniture-legrabox',
+    o: 104468,
     n: 15224
   },
   {
@@ -225467,8 +227733,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-83',
-    o: 502452,
+    pk: 'furniture-legrabox-84',
+    o: 46660,
     n: 18968
   },
   {
@@ -225496,7 +227762,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-legrabox-84',
-    o: 0,
+    o: 65628,
     n: 56568
   },
   {
@@ -225524,7 +227790,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-legrabox-84',
-    o: 56568,
+    o: 122196,
     n: 83524
   },
   {
@@ -225552,7 +227818,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-legrabox-84',
-    o: 140092,
+    o: 205720,
     n: 37656
   },
   {
@@ -225580,7 +227846,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-legrabox-84',
-    o: 177748,
+    o: 243376,
     n: 59144
   },
   {
@@ -225608,7 +227874,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-legrabox-84',
-    o: 236892,
+    o: 302520,
     n: 105324
   },
   {
@@ -225635,9 +227901,36 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-84',
-    o: 342216,
+    pk: 'furniture-legrabox-85',
+    o: 0,
     n: 135056
+  },
+  {
+    id: 'blum-zhi-533ss65',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZHI.533SS65',
+    name: 'Внутренняя боковая рейка ORGA-LINE под поперечный разделитель для деревянного ящика TANDEM, NL 533 мм ZHI.533SS65',
+    def: false,
+    file: 'blum-zhi-533ss65.kmb',
+    bbox: [-32, -123, -480, -21, 7.5, 21],
+    tris: 2570,
+    parts: ['body'],
+    meta: {
+      size: [11, 501, 130.5],
+      kind: 'divider-rail',
+      nl: 533,
+      descEn: 'ORGA-LINE interior side rail for cross divider, NL=533 mm,  TANDEM wooden drawer',
+      tris: 2644,
+      src: 'https://3dwarehouse.sketchup.com/model/9ebe38c6-d872-4118-9e95-496f272140ad (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 135056,
+    n: 23624
   },
   {
     id: 'blum-zhi-533ti4a',
@@ -225664,7 +227957,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-legrabox-85',
-    o: 0,
+    o: 158680,
     n: 116120
   },
   {
@@ -225939,8 +228232,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 172256,
+    pk: 'furniture-legrabox-87',
+    o: 463244,
     n: 3828
   },
   {
@@ -225967,8 +228260,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 176084,
+    pk: 'furniture-legrabox-87',
+    o: 467072,
     n: 36308
   },
   {
@@ -225993,8 +228286,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 212392,
+    pk: 'furniture-legrabox-87',
+    o: 503380,
     n: 3720
   },
   {
@@ -226019,8 +228312,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 216112,
+    pk: 'furniture-legrabox-87',
+    o: 507100,
     n: 9124
   },
   {
@@ -226515,8 +228808,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 225236,
+    pk: 'furniture-legrabox-87',
+    o: 516224,
     n: 3748
   },
   {
@@ -226545,8 +228838,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 228984,
+    pk: 'furniture-legrabox-87',
+    o: 519972,
     n: 1544
   },
   {
@@ -226574,7 +228867,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-legrabox-85',
-    o: 116120,
+    o: 274800,
     n: 1260
   },
   {
@@ -226601,8 +228894,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 230528,
+    pk: 'furniture-legrabox-88',
+    o: 0,
     n: 11020
   },
   {
@@ -226629,8 +228922,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 241548,
+    pk: 'furniture-legrabox-88',
+    o: 11020,
     n: 11020
   },
   {
@@ -226657,8 +228950,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 252568,
+    pk: 'furniture-legrabox-88',
+    o: 22040,
     n: 11020
   },
   {
@@ -226712,6 +229005,32 @@ const LIBMODELS = [
     pk: 'furniture-legrabox-83',
     o: 500200,
     n: 2252
+  },
+  {
+    id: 'blum-zru-01e0',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZRU.01E0',
+    name: 'Соединитель поперечного релинга ORGA-LINE для TANDEMBOX ZRU.01E0',
+    def: false,
+    file: 'blum-zru-01e0.kmb',
+    bbox: [-21.95, -43.05, -0.75, 0.05, -0.3, 52.75],
+    tris: 595,
+    parts: ['body'],
+    meta: {
+      size: [22, 53.5, 42.7],
+      kind: 'gallery-connector',
+      descEn: 'ORGA-LINE cross gallery rail connector, for TANDEMBOX',
+      tris: 595,
+      src: 'https://3dwarehouse.sketchup.com/model/b6a10164-7304-46d3-ba48-b97369e5a2ba (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 276060,
+    n: 5772
   },
   {
     id: 'blum-zs4-400mu',
@@ -226795,6 +229114,35 @@ const LIBMODELS = [
     pk: 'furniture-legrabox-82',
     o: 98372,
     n: 19752
+  },
+  {
+    id: 'blum-zs7m686mu',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'MOVENTO',
+    art: 'ZS7M686MU',
+    name: 'Набор бокового стабилизатора MOVENTO, полное выдвижение, под распил, NL 686 мм, CW до 1400 мм ZS7M686MU',
+    def: false,
+    file: 'blum-zs7m686mu.kmb',
+    bbox: [-625.8, -394.2, 0, 625.8, 394.15, 35],
+    tris: 2343,
+    parts: ['rod', 'rack'],
+    meta: {
+      size: [1251.6, 35, 788.4],
+      kind: 'stabilizer-set',
+      nl: 686,
+      cw: 1400,
+      descEn: 'MOVENTO lateral stabilizer set, NL=686 mm, CW=1400 mm, full ext., for cutting to size',
+      tris: 2354,
+      src: 'https://3dwarehouse.sketchup.com/model/7481393f-057b-45c9-8d71-503393be5a3f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      originFile: [-616.32, -39.6, -317.82],
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-84',
+    o: 10624,
+    n: 22212
   },
   {
     id: 'blum-zsb-0090-01',
@@ -226953,8 +229301,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 263588,
+    pk: 'furniture-legrabox-88',
+    o: 33060,
     n: 10160
   },
   {
@@ -226980,8 +229328,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 273748,
+    pk: 'furniture-legrabox-88',
+    o: 43220,
     n: 14744
   },
   {
@@ -227007,8 +229355,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 288492,
+    pk: 'furniture-legrabox-88',
+    o: 57964,
     n: 7916
   },
   {
@@ -227034,8 +229382,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 296408,
+    pk: 'furniture-legrabox-88',
+    o: 65880,
     n: 16196
   },
   {
@@ -227062,8 +229410,36 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-legrabox-85',
-    o: 117380,
+    o: 281832,
     n: 6636
+  },
+  {
+    id: 'blum-zsi-010si',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.010SI',
+    name: 'Лоток ORGA-LINE одинарный для ящика TANDEMBOX / TANDEM, ширина 88 мм, длина 88 мм ZSI.010SI',
+    def: false,
+    file: 'blum-zsi-010si.kmb',
+    bbox: [-44.2, -88.6, 0, 44.2, 0, 60.3],
+    tris: 742,
+    parts: ['body'],
+    meta: {
+      size: [88.4, 60.3, 88.6],
+      kind: 'tray',
+      width: 88,
+      length: 88,
+      descEn: 'ORGA-LINE single tray,  TANDEMBOX/TANDEM drawer, length=88 mm, width=88 mm',
+      tris: 752,
+      src: 'https://3dwarehouse.sketchup.com/model/09ef3366-df76-4eed-a879-17e6b5130187 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 288468,
+    n: 8416
   },
   {
     id: 'blum-zsi-020q',
@@ -227089,8 +229465,372 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-legrabox-85',
-    o: 124016,
+    o: 296884,
     n: 7536
+  },
+  {
+    id: 'blum-zsi-020si',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.020SI',
+    name: 'Лоток ORGA-LINE двойной для ящика TANDEMBOX / TANDEM, ширина 88 мм, длина 176 мм ZSI.020SI',
+    def: false,
+    file: 'blum-zsi-020si.kmb',
+    bbox: [-44.2, -176.6, 0, 44.2, 0, 60.3],
+    tris: 777,
+    parts: ['body'],
+    meta: {
+      size: [88.4, 60.3, 176.6],
+      kind: 'tray',
+      width: 88,
+      length: 176,
+      descEn: 'ORGA-LINE double tray,  TANDEMBOX/TANDEM drawer, length=176 mm, width=88 mm',
+      tris: 786,
+      src: 'https://3dwarehouse.sketchup.com/model/043f6235-2902-4501-8dcf-f900fbc802b9 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 304420,
+    n: 8632
+  },
+  {
+    id: 'blum-zsi-030si',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.030SI',
+    name: 'Лоток ORGA-LINE тройной для ящика TANDEMBOX / TANDEM, ширина 88 мм, длина 264 мм ZSI.030SI',
+    def: false,
+    file: 'blum-zsi-030si.kmb',
+    bbox: [-44.2, -264.6, 0, 44.2, 0, 60.3],
+    tris: 870,
+    parts: ['body'],
+    meta: {
+      size: [88.4, 60.3, 264.6],
+      kind: 'tray',
+      width: 88,
+      length: 264,
+      descEn: 'ORGA-LINE triple tray,  TANDEMBOX/TANDEM drawer, length=264 mm, width=88 mm',
+      tris: 886,
+      src: 'https://3dwarehouse.sketchup.com/model/d3632e88-53ea-457c-9160-96bc55605dc0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 313052,
+    n: 9532
+  },
+  {
+    id: 'blum-zsi-500bi1n',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.500BI1N',
+    name: 'Набор лотков ORGA-LINE для мелочей для ящика TANDEMBOX, NL 500 мм, ширина 103 мм ZSI.500BI1N',
+    def: false,
+    file: 'blum-zsi-500bi1n.kmb',
+    bbox: [-126, -437, -8.1, -23, 37, 56.1],
+    tris: 3992,
+    parts: ['body'],
+    meta: {
+      size: [103, 64.2, 474],
+      kind: 'insert',
+      nl: 500,
+      width: 103,
+      descEn: 'ORGA-LINE odds and ends set, for TANDEMBOX drawer, NL=500 mm, width=103 mm',
+      tris: 4028,
+      src: 'https://3dwarehouse.sketchup.com/model/0442528c-a575-4cc0-b019-8dabcad498ad (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 322584,
+    n: 38612
+  },
+  {
+    id: 'blum-zsi-500bi3a',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.500BI3A',
+    name: 'Набор лотков ORGA-LINE для столовых приборов для ящика TANDEMBOX, NL 500 мм, ширина 280 мм ZSI.500BI3A',
+    def: false,
+    file: 'blum-zsi-500bi3a.kmb',
+    bbox: [-303, -437, -8.1, -23, 37, 56.1],
+    tris: 6708,
+    parts: ['body'],
+    meta: {
+      size: [280, 64.2, 474],
+      kind: 'insert',
+      nl: 500,
+      width: 280,
+      descEn: 'ORGA-LINE flatware set, for TANDEMBOX drawer, NL=500 mm, width=280 mm',
+      tris: 6766,
+      src: 'https://3dwarehouse.sketchup.com/model/272138dd-d2a3-4e42-83f5-a2fcd2cdae2f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 361196,
+    n: 65876
+  },
+  {
+    id: 'blum-zsi-500fi3',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.500FI3',
+    name: 'Набор рамок ORGA-LINE для кухонных принадлежностей (частичное заполнение) для ящика TANDEMBOX, NL 500 мм, ширина 291 мм ZSI.500FI3',
+    def: false,
+    file: 'blum-zsi-500fi3.kmb',
+    bbox: [-416.7, -437, -8.1, -125.9, 37, 56.1],
+    tris: 7302,
+    parts: ['body'],
+    meta: {
+      size: [290.8, 64.2, 474],
+      kind: 'insert',
+      nl: 500,
+      width: 291,
+      descEn: 'ORGA-LINE utensil set (partially filled), for TANDEMBOX drawer, NL=500 mm, width=291 mm',
+      tris: 7312,
+      src: 'https://3dwarehouse.sketchup.com/model/59e682e4-1451-4f8b-a987-769e89ce778c (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-85',
+    o: 427072,
+    n: 67248
+  },
+  {
+    id: 'blum-zsi-500ki4a',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.500KI4A',
+    name: 'Набор лотков ORGA-LINE для столовых приборов для ящика TANDEMBOX, NL 500 мм, ширина 377 мм ZSI.500KI4A',
+    def: false,
+    file: 'blum-zsi-500ki4a.kmb',
+    bbox: [-399.9, -437, -8.1, -23, 37, 56.1],
+    tris: 9411,
+    parts: ['body'],
+    meta: {
+      size: [376.9, 64.2, 474],
+      kind: 'insert',
+      nl: 500,
+      width: 377,
+      descEn: 'ORGA-LINE flatware set, for TANDEMBOX drawer, NL=500 mm, width=377 mm',
+      tris: 9474,
+      src: 'https://3dwarehouse.sketchup.com/model/73c01e9c-8199-43db-805e-01bfafeb25cd (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-86',
+    o: 0,
+    n: 90664
+  },
+  {
+    id: 'blum-zsi-500mi3',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.500MI3',
+    name: 'Набор лотков и рамок ORGA-LINE для мелочей для ящика TANDEMBOX, NL 500 мм, ширина 297 мм ZSI.500MI3',
+    def: false,
+    file: 'blum-zsi-500mi3.kmb',
+    bbox: [-319.8, -437, -8.1, -23, 37, 56.1],
+    tris: 12898,
+    parts: ['body'],
+    meta: {
+      size: [296.8, 64.2, 474],
+      kind: 'insert',
+      nl: 500,
+      width: 297,
+      descEn: 'ORGA-LINE odds and ends set, for TANDEMBOX drawer, NL=500 mm, width=297 mm',
+      tris: 12970,
+      src: 'https://3dwarehouse.sketchup.com/model/154b38c3-89f6-4578-acd9-2aff8faafa23 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-86',
+    o: 90664,
+    n: 122940
+  },
+  {
+    id: 'blum-zsi-550bi1n',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.550BI1N',
+    name: 'Набор лотков ORGA-LINE для мелочей для ящика TANDEMBOX, NL 550 мм, ширина 103 мм ZSI.550BI1N',
+    def: false,
+    file: 'blum-zsi-550bi1n.kmb',
+    bbox: [-126, -487, -8.1, -23, 37, 56.1],
+    tris: 3856,
+    parts: ['body'],
+    meta: {
+      size: [103, 64.2, 524],
+      kind: 'insert',
+      nl: 550,
+      width: 103,
+      descEn: 'ORGA-LINE odds and ends set, for TANDEMBOX drawer, NL=550 mm, width=103 mm',
+      tris: 3892,
+      src: 'https://3dwarehouse.sketchup.com/model/0f39ed5a-2b7e-4f11-9e6e-6c2f9da11bf5 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-86',
+    o: 213604,
+    n: 37432
+  },
+  {
+    id: 'blum-zsi-550bi3a',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.550BI3A',
+    name: 'Набор лотков ORGA-LINE для столовых приборов для ящика TANDEMBOX, NL 550 мм, ширина 280 мм ZSI.550BI3A',
+    def: false,
+    file: 'blum-zsi-550bi3a.kmb',
+    bbox: [-303, -487, -8.1, -23, 37, 56.1],
+    tris: 6548,
+    parts: ['body'],
+    meta: {
+      size: [280, 64.2, 524],
+      kind: 'insert',
+      nl: 550,
+      width: 280,
+      descEn: 'ORGA-LINE flatware set, for TANDEMBOX drawer, NL=550 mm, width=280 mm',
+      tris: 6606,
+      src: 'https://3dwarehouse.sketchup.com/model/19e92aa0-3322-40a0-9300-d2db2ca17d4d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-86',
+    o: 251036,
+    n: 64476
+  },
+  {
+    id: 'blum-zsi-550fi1',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.550FI1',
+    name: 'Набор рамок ORGA-LINE для кухонных принадлежностей (частичное заполнение) для ящика TANDEMBOX, NL 550 мм, ширина 105 мм ZSI.550FI1',
+    def: false,
+    file: 'blum-zsi-550fi1.kmb',
+    bbox: [-255.1, -487, -8.1, -149.8, 37, 56.1],
+    tris: 3975,
+    parts: ['body'],
+    meta: {
+      size: [105.3, 64.2, 524],
+      kind: 'insert',
+      nl: 550,
+      width: 105,
+      descEn: 'ORGA-LINE utensil set (partially filled), for TANDEMBOX drawer, NL=550 mm, width=105 mm',
+      tris: 3980,
+      src: 'https://3dwarehouse.sketchup.com/model/a60d298d-d4dd-4e47-9386-d5469e94a402 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-86',
+    o: 315512,
+    n: 37192
+  },
+  {
+    id: 'blum-zsi-550fi3',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.550FI3',
+    name: 'Набор рамок ORGA-LINE для кухонных принадлежностей (частичное заполнение) для ящика TANDEMBOX, NL 550 мм, ширина 291 мм ZSI.550FI3',
+    def: false,
+    file: 'blum-zsi-550fi3.kmb',
+    bbox: [-440.6, -487, -8.1, -149.8, 37, 56.1],
+    tris: 6342,
+    parts: ['body'],
+    meta: {
+      size: [290.8, 64.2, 524],
+      kind: 'insert',
+      nl: 550,
+      width: 291,
+      descEn: 'ORGA-LINE utensil set (partially filled), for TANDEMBOX drawer, NL=550 mm, width=291 mm',
+      tris: 6352,
+      src: 'https://3dwarehouse.sketchup.com/model/8bc37bfb-faed-431b-9f83-190b08f167e0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-86',
+    o: 352704,
+    n: 58752
+  },
+  {
+    id: 'blum-zsi-550ki4a',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.550KI4A',
+    name: 'Набор лотков ORGA-LINE для столовых приборов для ящика TANDEMBOX, NL 550 мм, ширина 377 мм ZSI.550KI4A',
+    def: false,
+    file: 'blum-zsi-550ki4a.kmb',
+    bbox: [-399.9, -487, -8.1, -23, 37, 56.1],
+    tris: 8931,
+    parts: ['body'],
+    meta: {
+      size: [376.9, 64.2, 524],
+      kind: 'insert',
+      nl: 550,
+      width: 377,
+      descEn: 'ORGA-LINE flatware set, for TANDEMBOX drawer, NL=550 mm, width=377 mm',
+      tris: 8994,
+      src: 'https://3dwarehouse.sketchup.com/model/d0bfe807-a57d-4e88-9009-753b00e6f6aa (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-86',
+    o: 411456,
+    n: 86440
+  },
+  {
+    id: 'blum-zsi-550mi3',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'ORGA-LINE',
+    art: 'ZSI.550MI3',
+    name: 'Набор лотков и рамок ORGA-LINE для мелочей для ящика TANDEMBOX, NL 550 мм, ширина 297 мм ZSI.550MI3',
+    def: false,
+    file: 'blum-zsi-550mi3.kmb',
+    bbox: [-319.8, -487, -8.1, -23, 37, 56.1],
+    tris: 12122,
+    parts: ['body'],
+    meta: {
+      size: [296.8, 64.2, 524],
+      kind: 'insert',
+      nl: 550,
+      width: 297,
+      descEn: 'ORGA-LINE odds and ends set, for TANDEMBOX drawer, NL=550 mm, width=297 mm',
+      tris: 12194,
+      src: 'https://3dwarehouse.sketchup.com/model/9b489f35-8617-484d-a0fa-ab1a8f189fa1 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 0,
+    n: 116092
   },
   {
     id: 'blum-zst-500ba',
@@ -227118,9 +229858,35 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 312604,
+    pk: 'furniture-legrabox-88',
+    o: 82076,
     n: 12672
+  },
+  {
+    id: 'blum-zst-686tu01',
+    section: 'furniture',
+    type: 'legrabox',
+    brand: 'Blum',
+    series: 'TANDEM',
+    art: 'ZST.686TU01',
+    name: 'Набор бокового стабилизатора TANDEM, длина ящика 9–27 дюймов, корпус до 54 1/2 дюйма, под распил ZST.686TU01',
+    def: false,
+    file: 'blum-zst-686tu01.kmb',
+    bbox: [-291.3, -682, -39.3, 0, 42.1, -4.35],
+    tris: 3190,
+    parts: ['body'],
+    meta: {
+      size: [291.3, 35, 724.1],
+      kind: 'stabilizer-set',
+      descEn: 'TANDEM lateral stabilizer set, 9-27" drawer length, up to 54-1/2" wide cabinet, for cutting to size',
+      tris: 3220,
+      src: 'https://3dwarehouse.sketchup.com/model/5ec8503a-1003-477b-ab8c-947ff527892e (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt',
+      note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
+    },
+    ports: [],
+    pk: 'furniture-legrabox-87',
+    o: 263480,
+    n: 29744
   },
   {
     id: 'blum-zsz-02m0',
@@ -227145,8 +229911,8 @@ const LIBMODELS = [
       note: 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
     },
     ports: [],
-    pk: 'furniture-legrabox-85',
-    o: 131552,
+    pk: 'furniture-legrabox-87',
+    o: 116092,
     n: 30204
   },
   {
@@ -229811,8 +232577,8 @@ const LIBMODELS = [
         n: 'посадка: плоскость фланца у боковины, ось штанги по +X'
       }
     ],
-    pk: 'furniture-hinge-8',
-    o: 423620,
+    pk: 'furniture-hinge-10',
+    o: 169572,
     n: 2036
   },
   {
@@ -229928,8 +232694,8 @@ const LIBMODELS = [
         n: 'ось винта в плоскости пласти; винт идёт в −Z'
       }
     ],
-    pk: 'furniture-runner-4',
-    o: 262376,
+    pk: 'furniture-runner-7',
+    o: 51976,
     n: 39916
   },
   {
@@ -229967,8 +232733,8 @@ const LIBMODELS = [
         n: 'центр колпачка на пласти'
       }
     ],
-    pk: 'furniture-runner-4',
-    o: 302292,
+    pk: 'furniture-runner-7',
+    o: 91892,
     n: 2792
   },
   {
@@ -248492,8 +251258,8 @@ const LIBMODELS = [
       note: 'Номинал 100 мм — по названию файла; в модели от низа пяты до верха площадки 97,9 мм. Ход по геометрии: шток — цилиндр Ø24, от 21 до 63 мм файла (42 мм, резьба в модели не нарисована — считается резьбой весь шток); втулка (29,5–79,5 мм файла, Ø30, отверстие Ø26,6) в модели приподнята над пятой на 8,5 мм. Вниз: втулка садится на пяту (низ 21 мм) — min = 97,9 − 8,5 = 89,4. Вверх: втулка выкручивается, пока её низ не дойдёт до верха штока (63 мм) — подъём 42 мм от нижнего положения, max = 89,4 + 42 = 131,4 (= seat + 33,5, где 33,5 — резьба штока внутри втулки в модели). Это геометрический предел до последнего витка; допустимое зацепление и каталожный ход не известны — допущение. use [89, 131,4] — высоты зазора, при которых ставится эта модель (порог 89 мм — слово владельца 2026-12-07; ниже — низкая ножка, модели пока нет). Выше max шток не растягивается: ножка стоит на max. Артикул и производитель не названы.'
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 175372,
+    pk: 'furniture-hinge-10',
+    o: 346980,
     n: 114624
   },
   {
@@ -271015,8 +273781,8 @@ const LIBMODELS = [
         n: 'ось штифта в боковине: к кромке полки (−X)'
       }
     ],
-    pk: 'furniture-servo',
-    o: 257900,
+    pk: 'furniture-runner-7',
+    o: 352584,
     n: 29300
   },
   {
@@ -271056,8 +273822,8 @@ const LIBMODELS = [
         n: 'ось штифта в плоскости боковины, ввинчивается в −X'
       }
     ],
-    pk: 'furniture-servo',
-    o: 287200,
+    pk: 'furniture-runner-7',
+    o: 381884,
     n: 15008
   },
   {
@@ -271116,8 +273882,8 @@ const LIBMODELS = [
         n: 'ось штока: через паз эксцентрика к кромке (−X), 34 мм до боковины'
       }
     ],
-    pk: 'furniture-servo',
-    o: 302208,
+    pk: 'furniture-runner-7',
+    o: 396892,
     n: 6868
   },
   {
@@ -271160,8 +273926,8 @@ const LIBMODELS = [
         n: 'ось штока в плоскости боковины, ввинчивается в −X'
       }
     ],
-    pk: 'furniture-servo',
-    o: 309076,
+    pk: 'furniture-runner-7',
+    o: 403760,
     n: 14200
   },
   {
@@ -284173,8 +286939,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'furniture-kitchob',
-    o: 0,
+    pk: 'furniture-hinge-10',
+    o: 171608,
     n: 175372
   },
   {
@@ -284346,44 +287112,48 @@ const LIBPACKS = {
     h: 'e94d7fda34666407'
   },
   'furniture-hinge': {
-    n: 503028,
-    h: 'd76285468d3d1489'
+    n: 513168,
+    h: '5d16f1f57447a990'
   },
   'furniture-hinge-2': {
-    n: 491360,
-    h: '0c0503e41710d211'
+    n: 521484,
+    h: 'a0f134206b554cb2'
   },
   'furniture-hinge-3': {
-    n: 507192,
-    h: '70b2287e4c31f7ce'
+    n: 490268,
+    h: 'a1c8d8ed57f255d5'
   },
   'furniture-hinge-4': {
-    n: 496144,
-    h: '1daabcc0a32575ca'
+    n: 494892,
+    h: '8f8967fc40723ac3'
   },
   'furniture-hinge-5': {
-    n: 512672,
-    h: '02201b76cd3a94fa'
+    n: 499952,
+    h: '4567412550642168'
   },
   'furniture-hinge-6': {
-    n: 496836,
-    h: 'f6208360817b3602'
+    n: 522052,
+    h: '88097642d13b0125'
   },
   'furniture-hinge-7': {
-    n: 456704,
-    h: '23f64879cf01c804'
+    n: 474436,
+    h: '409ce78be7eaf762'
   },
   'furniture-hinge-8': {
-    n: 425656,
-    h: 'be19a68077a36a11'
+    n: 485272,
+    h: 'ec54ec5b8abbef98'
   },
-  'furniture-kitchob': {
-    n: 468784,
-    h: 'f2266a622b06e9eb'
+  'furniture-hinge-9': {
+    n: 470920,
+    h: '0da594ee57f4b677'
+  },
+  'furniture-hinge-10': {
+    n: 520700,
+    h: '2b301b8a5017e678'
   },
   'furniture-legrabox': {
-    n: 347788,
-    h: 'eb879166c0cabf2b'
+    n: 467480,
+    h: '328b40f6556b7cd4'
   },
   'furniture-legrabox-2': {
     n: 348204,
@@ -284710,16 +287480,28 @@ const LIBPACKS = {
     h: 'fafaf70753589c3c'
   },
   'furniture-legrabox-83': {
-    n: 521420,
-    h: '24d0f0efd8a93c58'
+    n: 519428,
+    h: '9499167e453d9a81'
   },
   'furniture-legrabox-84': {
-    n: 477272,
-    h: '05aa1656179dd9c9'
+    n: 407844,
+    h: '485016504b0e4249'
   },
   'furniture-legrabox-85': {
-    n: 388680,
-    h: 'f9926fc1ac4b2a79'
+    n: 494320,
+    h: '1e041c6c3c048bae'
+  },
+  'furniture-legrabox-86': {
+    n: 497896,
+    h: 'db897baea419bd93'
+  },
+  'furniture-legrabox-87': {
+    n: 521516,
+    h: '0ae9347e44612b5e'
+  },
+  'furniture-legrabox-88': {
+    n: 158152,
+    h: 'f5192633ee813018'
   },
   'furniture-lift': {
     n: 522556,
@@ -284770,16 +287552,24 @@ const LIBPACKS = {
     h: '22c6f965e1636d89'
   },
   'furniture-runner-3': {
-    n: 437716,
-    h: '73476a8164feac16'
+    n: 520640,
+    h: '23ac3d6b7f8037e9'
   },
   'furniture-runner-4': {
-    n: 305084,
-    h: 'bd25f0dc96ca02dc'
+    n: 513528,
+    h: '6b9055a32b003e82'
   },
-  'furniture-servo': {
-    n: 323276,
-    h: 'da04c25ab9b31db4'
+  'furniture-runner-5': {
+    n: 422600,
+    h: '40040893f8bed294'
+  },
+  'furniture-runner-6': {
+    n: 523084,
+    h: '9300c5d32df68e6a'
+  },
+  'furniture-runner-7': {
+    n: 417960,
+    h: 'a574856814eb661f'
   },
   'furniture-tipon': {
     n: 343108,

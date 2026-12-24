@@ -1,0 +1,3 @@
+578.4001B
+TANDEMBOX BLUMOTION cabinet profile, 30 kg, NL=400 mm, right+left
+source: 3dwarehouse.sketchup.com/model/b0d8cc55-8cc9-433d-be25-4b0b60871123 (BlumUSA, 3D Warehouse)

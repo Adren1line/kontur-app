@@ -1,0 +1,50 @@
+{
+  "id": "blum-t51-1801-20",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEM",
+  "art": "T51.1801.20",
+  "name": "Замок TANDEM правый, с вертикальным креплением T51.1801.20",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum T51.1801.20 Замок TANDEM правый, с вертикальным креплением",
+      "col": "#bfbfbf"
+    },
+    "_auto_3": {
+      "tag": "Blum T51.1801.20 Замок TANDEM правый, с вертикальным креплением",
+      "col": "#d4e1e4"
+    },
+    "_auto_4": {
+      "tag": "Blum T51.1801.20 Замок TANDEM правый, с вертикальным креплением",
+      "col": "#ff9523"
+    },
+    "_auto_6": {
+      "tag": "Blum T51.1801.20 Замок TANDEM правый, с вертикальным креплением",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      62.5,
+      61.2,
+      88.9
+    ],
+    "kind": "lock",
+    "descEn": "TANDEM locking device for vertical mount application, right",
+    "tris": 1155,
+    "src": "https://3dwarehouse.sketchup.com/model/2ef78a33-80e2-4ac1-af27-df6292ac036c (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEM locking device for vertical mount application, right"
+}

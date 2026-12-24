@@ -219,7 +219,7 @@
     }
     ok(Object.keys(T).length === 100, 'the table has 100 rows: ' + Object.keys(T).length);
     let compared = 0;
-    const b3 = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'blum-3dw-batch3.json'), 'utf8')).map(t => t[0])); // batch 3 (bl4): test 1890
+    const b3 = new Set([3, 4].flatMap(n => JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', `blum-3dw-batch${n}.json`), 'utf8')).map(t => t[0]))); // batches 3 and 4 (bl4, bl5): tests 1890, 1997
     // batch 1 only: the LEGRABOX models of batch 2 (bl2, bl3: drawer sets 77x, accessories ZA7 / ZC7 / ZV7 / ZS7) are not in the table of av1, their check is tests 1448 / 1449
     for (const r of built.recs.filter(q => /^(lift|liftfix|legrabox)$/.test(q.type) && q.brand === 'Blum' && !/^(77[03]|Z[ACVS]7)/.test(q.art) && !b3.has(q.art))) {
       const c = T[r.art];

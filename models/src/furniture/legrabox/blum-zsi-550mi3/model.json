@@ -1,0 +1,48 @@
+{
+  "id": "blum-zsi-550mi3",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "ORGA-LINE",
+  "art": "ZSI.550MI3",
+  "name": "Набор лотков и рамок ORGA-LINE для мелочей для ящика TANDEMBOX, NL 550 мм, ширина 297 мм ZSI.550MI3",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_3": {
+      "tag": "Blum ZSI.550MI3 Набор лотков и рамок ORGA-LINE для мелочей для ящика TANDEMBOX, NL 550 мм, ширина 297 мм",
+      "col": "#808080"
+    },
+    "_auto_2": {
+      "tag": "Blum ZSI.550MI3 Набор лотков и рамок ORGA-LINE для мелочей для ящика TANDEMBOX, NL 550 мм, ширина 297 мм",
+      "col": "#cccccc"
+    },
+    "_auto_1": {
+      "tag": "Blum ZSI.550MI3 Набор лотков и рамок ORGA-LINE для мелочей для ящика TANDEMBOX, NL 550 мм, ширина 297 мм",
+      "col": "#797c80"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      296.8,
+      64.2,
+      524
+    ],
+    "kind": "insert",
+    "nl": 550,
+    "width": 297,
+    "descEn": "ORGA-LINE odds and ends set, for TANDEMBOX drawer, NL=550 mm, width=297 mm",
+    "tris": 12194,
+    "src": "https://3dwarehouse.sketchup.com/model/9b489f35-8617-484d-a0fa-ab1a8f189fa1 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "ORGA-LINE odds and ends set, for TANDEMBOX drawer, NL=550 mm, width=297 mm"
+}

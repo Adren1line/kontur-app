@@ -1,0 +1,49 @@
+{
+  "id": "blum-563f2290b10",
+  "section": "furniture",
+  "type": "runner",
+  "brand": "Blum",
+  "series": "TANDEM",
+  "art": "563F2290B10",
+  "name": "Направляющая TANDEM plus BLUMOTION 563F, полное выдвижение, под замок, для ящика из плиты 17–19 мм, 30 кг, NL 229 мм 563F2290B10",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_5": {
+      "tag": "Blum 563F2290B10 Направляющая TANDEM plus BLUMOTION 563F, полное выдвижение, под замок, для ящика из плиты 17–19 мм, 30 кг, NL 229 мм",
+      "col": "#797c80"
+    },
+    "_auto_1": {
+      "tag": "Blum 563F2290B10 Направляющая TANDEM plus BLUMOTION 563F, полное выдвижение, под замок, для ящика из плиты 17–19 мм, 30 кг, NL 229 мм",
+      "col": "#cccccc"
+    },
+    "_auto_2": {
+      "tag": "Blum 563F2290B10 Направляющая TANDEM plus BLUMOTION 563F, полное выдвижение, под замок, для ящика из плиты 17–19 мм, 30 кг, NL 229 мм",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      56.8,
+      49,
+      259
+    ],
+    "kind": "runner",
+    "load": 30,
+    "nl": 229,
+    "inFile": "одна деталь (по описанию Blum — пара или комплект)",
+    "descEn": "TANDEM plus BLUMOTION full ext., 30 kg, NL=229 mm, for Panel material thickness 17-19mm, for locking device, left/right",
+    "tris": 2212,
+    "src": "https://3dwarehouse.sketchup.com/model/bb338191-bbe2-4762-ac13-39080704a2dd (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEM plus BLUMOTION full ext., 30 kg, NL=229 mm, for Panel material thickness 17-19mm, for locking device, left/right"
+}

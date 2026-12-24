@@ -1,0 +1,49 @@
+{
+  "id": "blum-z31l1036a",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEMBOX",
+  "art": "Z31L1036A",
+  "name": "Передняя панель внутреннего ящика TANDEMBOX с поперечным релингом, без паза, под распил, CW до 1200 мм Z31L1036A",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "origin": [
+    -518.15,
+    -32.78,
+    26.15
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum Z31L1036A Передняя панель внутреннего ящика TANDEMBOX с поперечным релингом, без паза, под распил, CW до 1200 мм",
+      "col": "#fdfdfd"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      1036.3,
+      98.1,
+      23.7
+    ],
+    "kind": "front-piece",
+    "cw": 1200,
+    "descEn": "TANDEMBOX front piece, for interior drawer and interior roll-out with cross gallery, CW=1200 mm, for cutting to size",
+    "tris": 72,
+    "src": "https://3dwarehouse.sketchup.com/model/e991ba68-a563-4f3b-bd78-79dc0fe71be8 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "originFile": [
+      -518.15,
+      -32.78,
+      26.15
+    ],
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEMBOX front piece, for interior drawer and interior roll-out with cross gallery, CW=1200 mm, for cutting to size"
+}

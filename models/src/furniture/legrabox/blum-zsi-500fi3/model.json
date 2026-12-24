@@ -1,0 +1,48 @@
+{
+  "id": "blum-zsi-500fi3",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "ORGA-LINE",
+  "art": "ZSI.500FI3",
+  "name": "Набор рамок ORGA-LINE для кухонных принадлежностей (частичное заполнение) для ящика TANDEMBOX, NL 500 мм, ширина 291 мм ZSI.500FI3",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_2": {
+      "tag": "Blum ZSI.500FI3 Набор рамок ORGA-LINE для кухонных принадлежностей (частичное заполнение) для ящика TANDEMBOX, NL 500 мм, ширина 291 мм",
+      "col": "#808080"
+    },
+    "_auto_3": {
+      "tag": "Blum ZSI.500FI3 Набор рамок ORGA-LINE для кухонных принадлежностей (частичное заполнение) для ящика TANDEMBOX, NL 500 мм, ширина 291 мм",
+      "col": "#797c80"
+    },
+    "_auto_": {
+      "tag": "Blum ZSI.500FI3 Набор рамок ORGA-LINE для кухонных принадлежностей (частичное заполнение) для ящика TANDEMBOX, NL 500 мм, ширина 291 мм",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      290.8,
+      64.2,
+      474
+    ],
+    "kind": "insert",
+    "nl": 500,
+    "width": 291,
+    "descEn": "ORGA-LINE utensil set (partially filled), for TANDEMBOX drawer, NL=500 mm, width=291 mm",
+    "tris": 7312,
+    "src": "https://3dwarehouse.sketchup.com/model/59e682e4-1451-4f8b-a987-769e89ce778c (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "ORGA-LINE utensil set (partially filled), for TANDEMBOX drawer, NL=500 mm, width=291 mm"
+}

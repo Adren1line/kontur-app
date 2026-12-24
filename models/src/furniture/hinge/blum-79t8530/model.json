@@ -1,0 +1,57 @@
+{
+  "id": "blum-79t8530",
+  "section": "furniture",
+  "type": "hinge",
+  "brand": "Blum",
+  "series": "CLIP top",
+  "art": "79T8530",
+  "name": "Петля CLIP top 60° для складных дверей угловых шкафов, с пружиной, чашка под запрессовку 79T8530",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "4-ks-hellgrau": {
+      "tag": "Blum 79T8530 Петля CLIP top 60° для складных дверей угловых шкафов, с пружиной, чашка под запрессовку",
+      "col": "#c0c0c0"
+    },
+    "NickelPlated": {
+      "tag": "Blum 79T8530 Петля CLIP top 60° для складных дверей угловых шкафов, с пружиной, чашка под запрессовку",
+      "col": "#e1ddd5"
+    },
+    "White": {
+      "tag": "Blum 79T8530 Петля CLIP top 60° для складных дверей угловых шкафов, с пружиной, чашка под запрессовку",
+      "col": "#f1f1ed"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      71.4,
+      57,
+      98.9
+    ],
+    "kind": "hinge",
+    "angle": 60,
+    "fix": "press",
+    "descEn": "CLIP top bi-fold hinge",
+    "tris": 6497,
+    "src": "https://3dwarehouse.sketchup.com/model/04d987b9-f10b-470d-93af-92b5c3bb677c (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "attrs": [
+      "Opening angle: 60°",
+      "Hinge cup assembly: press-in",
+      "Hinge cup material: Zinc hinge cup",
+      "Closing mechanism: with spring",
+      "Side adjustment: +/- 2 mm",
+      "Depth adjustment: plus 3/minus 2 mm, Convenient with spiral screw",
+      "Reveal adjustment: plus 7.2/minus 4.2 mm"
+    ],
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает"
+  },
+  "ports": [],
+  "note": "CLIP top bi-fold hinge"
+}

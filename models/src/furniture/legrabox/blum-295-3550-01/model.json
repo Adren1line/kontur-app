@@ -1,0 +1,38 @@
+{
+  "id": "blum-295-3550-01",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEM",
+  "art": "295.3550.01",
+  "name": "Задний кронштейн направляющей TANDEM 552H / 562H 295.3550.01",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_2": {
+      "tag": "Blum 295.3550.01 Задний кронштейн направляющей TANDEM 552H / 562H",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      37.6,
+      57.1,
+      73
+    ],
+    "kind": "rear-socket",
+    "descEn": "Rear mount socket, TANDEM 552H and 562H",
+    "tris": 772,
+    "src": "https://3dwarehouse.sketchup.com/model/08dd24a9-092e-4087-b2f4-1ac21d4e797f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "Rear mount socket, TANDEM 552H and 562H"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "blum-t51-7601",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "MOVENTO",
+  "art": "T51.7601",
+  "name": "Замок MOVENTO правый, с регулировкой по ширине T51.7601",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum T51.7601 Замок MOVENTO правый, с регулировкой по ширине",
+      "col": "#7f7f7f"
+    },
+    "_auto_1": {
+      "tag": "Blum T51.7601 Замок MOVENTO правый, с регулировкой по ширине",
+      "col": "#e77107"
+    },
+    "_auto_2": {
+      "tag": "Blum T51.7601 Замок MOVENTO правый, с регулировкой по ширине",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      89.4,
+      48.3,
+      85.9
+    ],
+    "kind": "lock",
+    "descEn": "MOVENTO locking device, with side-to-side adjustment, right",
+    "tris": 737,
+    "src": "https://3dwarehouse.sketchup.com/model/ca587fac-1280-41ab-bbee-190b2452ff68 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MOVENTO locking device, with side-to-side adjustment, right"
+}

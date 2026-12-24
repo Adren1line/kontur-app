@@ -1,0 +1,41 @@
+{
+  "id": "blum-z30d000sl",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEMBOX",
+  "art": "Z30D000SL",
+  "name": "Держатель задней стенки TANDEMBOX, высота D (224 мм) Z30D000SL",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum Z30D000SL Держатель задней стенки TANDEMBOX, высота D (224 мм)",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      47.2,
+      183,
+      20
+    ],
+    "kind": "back-bracket",
+    "heightLetter": "D",
+    "height": 224,
+    "inFile": "одна деталь (по описанию Blum — пара или комплект)",
+    "descEn": "TANDEMBOX rear fixing bracket, height D (224 mm), right+left",
+    "tris": 820,
+    "src": "https://3dwarehouse.sketchup.com/model/0b3610b1-67c0-42d6-80a4-627c7ca76c23 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEMBOX rear fixing bracket, height D (224 mm), right+left"
+}

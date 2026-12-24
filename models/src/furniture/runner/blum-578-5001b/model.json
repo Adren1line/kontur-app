@@ -1,0 +1,53 @@
+{
+  "id": "blum-578-5001b",
+  "section": "furniture",
+  "type": "runner",
+  "brand": "Blum",
+  "series": "TANDEMBOX",
+  "art": "578.5001B",
+  "name": "Направляющая (корпусный профиль) TANDEMBOX BLUMOTION, 30 кг, NL 500 мм 578.5001B",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum 578.5001B Направляющая (корпусный профиль) TANDEMBOX BLUMOTION, 30 кг, NL 500 мм",
+      "col": "#cccccc"
+    },
+    "_auto_2": {
+      "tag": "Blum 578.5001B Направляющая (корпусный профиль) TANDEMBOX BLUMOTION, 30 кг, NL 500 мм",
+      "col": "#fdfdfd"
+    },
+    "_auto_3": {
+      "tag": "Blum 578.5001B Направляющая (корпусный профиль) TANDEMBOX BLUMOTION, 30 кг, NL 500 мм",
+      "col": "#808080"
+    },
+    "_auto_4": {
+      "tag": "Blum 578.5001B Направляющая (корпусный профиль) TANDEMBOX BLUMOTION, 30 кг, NL 500 мм",
+      "col": "#bfbfbf"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      32.4,
+      43.6,
+      497.2
+    ],
+    "kind": "cabinet-profile",
+    "load": 30,
+    "nl": 500,
+    "inFile": "одна деталь (по описанию Blum — пара или комплект)",
+    "descEn": "TANDEMBOX BLUMOTION cabinet profile, 30 kg, NL=500 mm, right+left",
+    "tris": 2765,
+    "src": "https://3dwarehouse.sketchup.com/model/2c1b303e-6608-425b-99b7-077659837d92 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEMBOX BLUMOTION cabinet profile, 30 kg, NL=500 mm, right+left"
+}

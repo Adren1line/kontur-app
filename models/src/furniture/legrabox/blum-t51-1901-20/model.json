@@ -1,0 +1,50 @@
+{
+  "id": "blum-t51-1901-20",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEM",
+  "art": "T51.1901.20",
+  "name": "Замок TANDEM 563 / 569 с регулировкой по ширине, с вертикальным креплением T51.1901.20",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum T51.1901.20 Замок TANDEM 563 / 569 с регулировкой по ширине, с вертикальным креплением",
+      "col": "#bfbfbf"
+    },
+    "_auto_2": {
+      "tag": "Blum T51.1901.20 Замок TANDEM 563 / 569 с регулировкой по ширине, с вертикальным креплением",
+      "col": "#808080"
+    },
+    "_auto_3": {
+      "tag": "Blum T51.1901.20 Замок TANDEM 563 / 569 с регулировкой по ширине, с вертикальным креплением",
+      "col": "#ff9523"
+    },
+    "_auto_4": {
+      "tag": "Blum T51.1901.20 Замок TANDEM 563 / 569 с регулировкой по ширине, с вертикальным креплением",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      79.5,
+      18.1,
+      95.4
+    ],
+    "kind": "lock",
+    "descEn": "TANDEM 563/569 locking device, with side-to-side adjustment, vertical mount application",
+    "tris": 1795,
+    "src": "https://3dwarehouse.sketchup.com/model/61b61825-3340-4a78-99cd-e002b8873fa9 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEM 563/569 locking device, with side-to-side adjustment, vertical mount application"
+}

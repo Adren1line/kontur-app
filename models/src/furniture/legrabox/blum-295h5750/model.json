@@ -1,0 +1,96 @@
+{
+  "id": "blum-295h5750",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEM / MOVENTO",
+  "art": "295H5750",
+  "name": "Фиксатор выдвижной полки TANDEM / MOVENTO серии H для корпуса с рамой, комплект 295H5750",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum 295H5750 Фиксатор выдвижной полки TANDEM / MOVENTO серии H для корпуса с рамой, комплект",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [
+    {
+      "id": "lock1",
+      "tag": "Blum 295H5750 Фиксатор полки (правый / левый — уточнить)",
+      "select": {
+        "box": [
+          -0.5,
+          78.2,
+          -0.5,
+          26.5,
+          -250.8,
+          -120.1
+        ]
+      }
+    },
+    {
+      "id": "strike1",
+      "tag": "Blum 295H5750 Деталь 8 × 16 × 64 мм (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          -0.5,
+          8.5,
+          -0.5,
+          16.9,
+          -64.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "lock2",
+      "tag": "Blum 295H5750 Фиксатор полки (правый / левый — уточнить)",
+      "select": {
+        "box": [
+          128.1,
+          206.1,
+          -0.5,
+          26.5,
+          -250.8,
+          -120.1
+        ]
+      }
+    },
+    {
+      "id": "strike2",
+      "tag": "Blum 295H5750 Деталь 8 × 16 × 64 мм (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          196.9,
+          205.8,
+          -0.5,
+          16.9,
+          -65.9,
+          -0.9
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      205.6,
+      26,
+      250.3
+    ],
+    "kind": "shelf-lock",
+    "descEn": "Face frame pull-out shelf lock for TANDEM and MOVENTO H/. series runners. Can be combined with TIP-ON BLUMOTION.",
+    "tris": 9166,
+    "src": "https://3dwarehouse.sketchup.com/model/bc2ed9eb-0e71-48da-a1a1-6db5676792bc (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "tipOn": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "Face frame pull-out shelf lock for TANDEM and MOVENTO H/. series runners. Can be combined with TIP-ON BLUMOTION."
+}

@@ -5083,13 +5083,14 @@
         "kind": "block",
         "name": "furniture"
       },
-      "title": "Модели Blum с 3D Warehouse: AVENTOS, LEGRABOX, MERIVOBOX, TANDEMBOX, METABOX, ORGA-LINE (типы lift, liftfix, legrabox, runner, tipon)",
+      "title": "Модели Blum с 3D Warehouse: AVENTOS, LEGRABOX, MERIVOBOX, TANDEMBOX, METABOX, TANDEM, MOVENTO, ORGA-LINE (типы lift, liftfix, legrabox, runner, tipon, hinge)",
       "when": "Нужно добавить модели с 3D Warehouse (glb) или найти, где лежат модели Blum из партий BlumUSA",
-      "where": "tools/glb-to-obj.js; tools/gen-blum-aventos.js; models/src/furniture/{lift,liftfix,legrabox,runner,tipon,hinge,plate}; tests/regression/1430-furniture-blum-aventos-3dw.test.js; tests/regression/1890-furniture-blum-3dw-batch3.test.js",
-      "how": "glb → `node tools/glb-to-obj.js` (метры, Y вверх) → `node tools/gen-blum-aventos.js --import <папка>` (model.obj.gz + source.txt, model.json по таблицам KINDS и B3 — строка на артикул; чужой файл — SKIP) → `node tools/models.js`. Все части ящиков Blum — тип legrabox, система — в series, вид — в meta.kind. Типы: drawer и servo нельзя (hwDrawerPick и тест 1107 перебирают весь тип). Подключение в шкафу — хук nav-furniture-aventos. Числа в файле проверять по габариту (20K5501 — мм под видом метров)",
+      "where": "tools/glb-to-obj.js; tools/gen-blum-aventos.js; models/src/furniture/{lift,liftfix,legrabox,runner,tipon,hinge,plate}; tests/regression/1430-furniture-blum-aventos-3dw.test.js; tests/regression/1890-furniture-blum-3dw-batch3.test.js; tests/regression/1997-furniture-blum-3dw-batch4.test.js",
+      "how": "glb → `node tools/glb-to-obj.js` (метры, Y вверх) → `node tools/gen-blum-aventos.js --import <папка>` (model.obj.gz + source.txt, model.json по таблицам KINDS, B3 и B4 — строка на артикул; чужой файл — SKIP) → `node tools/models.js`. Все части ящиков Blum — тип legrabox, система — в series, вид — в meta.kind. Типы: drawer и servo нельзя (hwDrawerPick и тест 1107 перебирают весь тип). Подключение в шкафу — хук nav-furniture-aventos. Числа в файле проверять по габариту (20K5501 — мм под видом метров)",
       "tests": [
         "1430-furniture-blum-aventos-3dw",
-        "1890-furniture-blum-3dw-batch3"
+        "1890-furniture-blum-3dw-batch3",
+        "1997-furniture-blum-3dw-batch4"
       ],
       "rules": [],
       "nav": true,

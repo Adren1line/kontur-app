@@ -1,0 +1,39 @@
+{
+  "id": "blum-t51-7000-01",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "MOVENTO / TANDEM",
+  "art": "T51.7000.01",
+  "name": "Задний держатель MOVENTO / TANDEM, симметричный T51.7000.01",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum T51.7000.01 Задний держатель MOVENTO / TANDEM, симметричный",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      53.9,
+      18.3,
+      16
+    ],
+    "kind": "rear-block",
+    "descEn": "MOVENTO/TANDEM rear mounting block, non-handed",
+    "tris": 608,
+    "src": "https://3dwarehouse.sketchup.com/model/83493811-a24f-409a-97b4-b9082ed324e0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "nonHanded": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MOVENTO/TANDEM rear mounting block, non-handed"
+}

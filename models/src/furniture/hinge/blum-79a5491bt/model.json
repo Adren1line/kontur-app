@@ -1,0 +1,45 @@
+{
+  "id": "blum-79a5491bt",
+  "section": "furniture",
+  "type": "hinge",
+  "brand": "Blum",
+  "series": "CLIP top",
+  "art": "79A5491BT",
+  "name": "Петля CLIP top угловая −30° III, максимальное наложение, чашка INSERTA 79A5491BT",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "Material-1": {
+      "tag": "Blum 79A5491BT Петля CLIP top угловая −30° III, максимальное наложение, чашка INSERTA",
+      "col": "#cccccc"
+    },
+    "Material-5": {
+      "tag": "Blum 79A5491BT Петля CLIP top угловая −30° III, максимальное наложение, чашка INSERTA",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      36.1,
+      65,
+      90.9
+    ],
+    "kind": "hinge",
+    "frontAngle": -30,
+    "overlay": "максимальная",
+    "fix": "inserta",
+    "descEn": "CLIP top angled hinge -30° III, max. overlay, hinge cup: INSERTA",
+    "tris": 5186,
+    "src": "https://3dwarehouse.sketchup.com/model/f4466d52-7166-4804-a0cf-8b5dfb56c9bb (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает"
+  },
+  "ports": [],
+  "note": "CLIP top angled hinge -30° III, max. overlay, hinge cup: INSERTA"
+}

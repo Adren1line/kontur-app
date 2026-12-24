@@ -1,0 +1,3 @@
+378M4002SA
+TANDEMBOX drawer profile, height M (83 mm), NL=400 mm, right+left
+source: 3dwarehouse.sketchup.com/model/9a14fdef-779d-48fd-b41c-660d16baa8d1 (BlumUSA, 3D Warehouse)

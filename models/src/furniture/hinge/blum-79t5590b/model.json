@@ -1,0 +1,45 @@
+{
+  "id": "blum-79t5590b",
+  "section": "furniture",
+  "type": "hinge",
+  "brand": "Blum",
+  "series": "CLIP top",
+  "art": "79T5590B",
+  "name": "Петля CLIP top 110° угловая +45°, с пружиной, чашка INSERTA 79T5590B",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "Material-1": {
+      "tag": "Blum 79T5590B Петля CLIP top 110° угловая +45°, с пружиной, чашка INSERTA",
+      "col": "#cccccc"
+    },
+    "Material-3": {
+      "tag": "Blum 79T5590B Петля CLIP top 110° угловая +45°, с пружиной, чашка INSERTA",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      37.6,
+      65,
+      109
+    ],
+    "kind": "hinge",
+    "angle": 110,
+    "frontAngle": 45,
+    "fix": "inserta",
+    "descEn": "CLIP top 110°, + 45° diagonal hinge, self closing, INSERTA",
+    "tris": 5216,
+    "src": "https://3dwarehouse.sketchup.com/model/d0383275-8e9a-4a64-9ccc-61117f41cbcd (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает"
+  },
+  "ports": [],
+  "note": "CLIP top 110°, + 45° diagonal hinge, self closing, INSERTA"
+}

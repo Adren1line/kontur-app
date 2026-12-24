@@ -1,0 +1,38 @@
+{
+  "id": "blum-t51-0801-20",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEM",
+  "art": "T51.0801.20",
+  "name": "Замок TANDEM правый для узких ящиков, утопление дна 1/2 дюйма T51.0801.20",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum T51.0801.20 Замок TANDEM правый для узких ящиков, утопление дна 1/2 дюйма",
+      "col": "#bfbfbf"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      47.4,
+      55.9,
+      81.4
+    ],
+    "kind": "lock",
+    "descEn": "TANDEM locking device for narrow drawers, recess depth 1/2 inch, right",
+    "tris": 897,
+    "src": "https://3dwarehouse.sketchup.com/model/52550334-5b0a-40f0-9d26-c7691a136c94 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEM locking device for narrow drawers, recess depth 1/2 inch, right"
+}

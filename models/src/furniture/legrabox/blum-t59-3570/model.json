@@ -1,0 +1,39 @@
+{
+  "id": "blum-t59-3570",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEM",
+  "art": "T59.3570",
+  "name": "Проставка под направляющую TANDEM, на саморезы, толщина 25 мм T59.3570",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum T59.3570 Проставка под направляющую TANDEM, на саморезы, толщина 25 мм",
+      "col": "#bfbfbf"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      25,
+      75.5,
+      36
+    ],
+    "kind": "spacer",
+    "thickness": 25,
+    "descEn": "TANDEM spacer, screw-on version, spacer thickness: 25 mm",
+    "tris": 1120,
+    "src": "https://3dwarehouse.sketchup.com/model/b8b57d74-4864-4d1e-8537-e98f0ddfcbca (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEM spacer, screw-on version, spacer thickness: 25 mm"
+}

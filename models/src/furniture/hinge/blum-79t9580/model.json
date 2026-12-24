@@ -1,0 +1,41 @@
+{
+  "id": "blum-79t9580",
+  "section": "furniture",
+  "type": "hinge",
+  "brand": "Blum",
+  "series": "CLIP top",
+  "art": "79T9580",
+  "name": "Петля CLIP top 95° под фальшпанель, вкладная, чашка под запрессовку 79T9580",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "Material-1": {
+      "tag": "Blum 79T9580 Петля CLIP top 95° под фальшпанель, вкладная, чашка под запрессовку",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      35.1,
+      57,
+      96
+    ],
+    "kind": "hinge",
+    "angle": 95,
+    "overlay": "вкладная",
+    "fix": "press",
+    "descEn": "CLIP top blind corner hinge 95°, inset application, hinge cup: press-in",
+    "tris": 5258,
+    "src": "https://3dwarehouse.sketchup.com/model/a97cdb9c-5ead-471d-98cb-bf926394e660 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает"
+  },
+  "ports": [],
+  "note": "CLIP top blind corner hinge 95°, inset application, hinge cup: press-in"
+}

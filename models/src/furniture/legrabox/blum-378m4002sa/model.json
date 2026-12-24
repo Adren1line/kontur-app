@@ -1,0 +1,50 @@
+{
+  "id": "blum-378m4002sa",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEMBOX",
+  "art": "378M4002SA",
+  "name": "Царга (боковина ящика) TANDEMBOX antaro / intivo, высота M (83 мм), NL 400 мм 378M4002SA",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum 378M4002SA Царга (боковина ящика) TANDEMBOX antaro / intivo, высота M (83 мм), NL 400 мм",
+      "col": "#808080"
+    },
+    "_auto_2": {
+      "tag": "Blum 378M4002SA Царга (боковина ящика) TANDEMBOX antaro / intivo, высота M (83 мм), NL 400 мм",
+      "col": "#cccccc"
+    },
+    "_auto_3": {
+      "tag": "Blum 378M4002SA Царга (боковина ящика) TANDEMBOX antaro / intivo, высота M (83 мм), NL 400 мм",
+      "col": "#fdfdfd"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      49.1,
+      92,
+      400
+    ],
+    "kind": "side",
+    "heightLetter": "M",
+    "height": 83,
+    "nl": 400,
+    "inFile": "одна деталь (по описанию Blum — пара или комплект)",
+    "descEn": "TANDEMBOX drawer profile, height M (83 mm), NL=400 mm, right+left",
+    "tris": 1427,
+    "src": "https://3dwarehouse.sketchup.com/model/9a14fdef-779d-48fd-b41c-660d16baa8d1 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEMBOX drawer profile, height M (83 mm), NL=400 mm, right+left"
+}

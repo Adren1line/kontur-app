@@ -1,0 +1,38 @@
+{
+  "id": "blum-z40h000a",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "ORGA-LINE",
+  "art": "Z40H000A",
+  "name": "Пружинный соединитель разделителя ORGA-LINE для высокого ящика TANDEMBOX Z40H000A",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum Z40H000A Пружинный соединитель разделителя ORGA-LINE для высокого ящика TANDEMBOX",
+      "col": "#797c80"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      53.3,
+      112.7,
+      14.5
+    ],
+    "kind": "divider-connector",
+    "descEn": "ORGA-LINE spring connector, for TANDEMBOX deep drawer",
+    "tris": 304,
+    "src": "https://3dwarehouse.sketchup.com/model/1de73d7a-90ac-4bcd-b7e1-3b522c8d3559 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "ORGA-LINE spring connector, for TANDEMBOX deep drawer"
+}

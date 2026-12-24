@@ -1,0 +1,45 @@
+{
+  "id": "blum-763-4570s",
+  "section": "furniture",
+  "type": "runner",
+  "brand": "Blum",
+  "series": "MOVENTO",
+  "art": "763.4570S",
+  "name": "Направляющая MOVENTO BLUMOTION S 763, полное выдвижение, под замок, 40 кг, NL 457 мм 763.4570S",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "zincplated": {
+      "tag": "Blum 763.4570S Направляющая MOVENTO BLUMOTION S 763, полное выдвижение, под замок, 40 кг, NL 457 мм",
+      "col": "#acaeba"
+    },
+    "5-ks-dunkelgrau": {
+      "tag": "Blum 763.4570S Направляющая MOVENTO BLUMOTION S 763, полное выдвижение, под замок, 40 кг, NL 457 мм",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      67.2,
+      51.4,
+      465
+    ],
+    "kind": "runner",
+    "load": 40,
+    "nl": 457,
+    "inFile": "одна деталь (по описанию Blum — пара или комплект)",
+    "descEn": "MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=457 mm, for locking device, left/right",
+    "tris": 4974,
+    "src": "https://3dwarehouse.sketchup.com/model/0146282b-e6db-4bfe-9d56-cb1b78cb533d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MOVENTO with BLUMOTION S, full extension for wooden drawer, 40 kg, NL=457 mm, for locking device, left/right"
+}

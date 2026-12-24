@@ -1,0 +1,83 @@
+{
+  "id": "blum-zs7m686mu",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "MOVENTO",
+  "art": "ZS7M686MU",
+  "name": "Набор бокового стабилизатора MOVENTO, полное выдвижение, под распил, NL 686 мм, CW до 1400 мм ZS7M686MU",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "origin": [
+    -616.32,
+    -39.6,
+    -317.82
+  ],
+  "materials": {
+    "_auto_2": {
+      "tag": "Blum ZS7M686MU Набор бокового стабилизатора MOVENTO, полное выдвижение, под распил, NL 686 мм, CW до 1400 мм",
+      "col": "#808080"
+    },
+    "_auto_3": {
+      "tag": "Blum ZS7M686MU Набор бокового стабилизатора MOVENTO, полное выдвижение, под распил, NL 686 мм, CW до 1400 мм",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [
+    {
+      "id": "rod",
+      "tag": "Blum ZS7M686MU Поперечный вал стабилизатора (по геометрии)",
+      "select": {
+        "box": [
+          -1242.6,
+          -5.9,
+          -35.9,
+          -4.1,
+          53.3,
+          76.9
+        ]
+      }
+    },
+    {
+      "id": "rack",
+      "tag": "Blum ZS7M686MU Зубчатая рейка с пластинами (по геометрии)",
+      "select": {
+        "box": [
+          -88.7,
+          10,
+          -40.1,
+          -29.8,
+          -712.5,
+          23.5
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      1251.6,
+      35,
+      788.4
+    ],
+    "kind": "stabilizer-set",
+    "nl": 686,
+    "cw": 1400,
+    "descEn": "MOVENTO lateral stabilizer set, NL=686 mm, CW=1400 mm, full ext., for cutting to size",
+    "tris": 2354,
+    "src": "https://3dwarehouse.sketchup.com/model/7481393f-057b-45c9-8d71-503393be5a3f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "originFile": [
+      -616.32,
+      -39.6,
+      -317.82
+    ],
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MOVENTO lateral stabilizer set, NL=686 mm, CW=1400 mm, full ext., for cutting to size"
+}

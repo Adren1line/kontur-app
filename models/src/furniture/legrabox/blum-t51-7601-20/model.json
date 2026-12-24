@@ -1,0 +1,46 @@
+{
+  "id": "blum-t51-7601-20",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "MOVENTO",
+  "art": "T51.7601.20",
+  "name": "Замок MOVENTO 763 / 769 правый, с регулировкой по ширине, с вертикальным креплением T51.7601.20",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum T51.7601.20 Замок MOVENTO 763 / 769 правый, с регулировкой по ширине, с вертикальным креплением",
+      "col": "#7f7f7f"
+    },
+    "_auto_1": {
+      "tag": "Blum T51.7601.20 Замок MOVENTO 763 / 769 правый, с регулировкой по ширине, с вертикальным креплением",
+      "col": "#e77107"
+    },
+    "_auto_2": {
+      "tag": "Blum T51.7601.20 Замок MOVENTO 763 / 769 правый, с регулировкой по ширине, с вертикальным креплением",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      98.6,
+      49.7,
+      84.1
+    ],
+    "kind": "lock",
+    "descEn": "MOVENTO 763/769 locking device for vertical mount application, side adjustment, right",
+    "tris": 1000,
+    "src": "https://3dwarehouse.sketchup.com/model/9f485b3c-c757-4260-88c9-4fea460feaa9 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MOVENTO 763/769 locking device for vertical mount application, side adjustment, right"
+}

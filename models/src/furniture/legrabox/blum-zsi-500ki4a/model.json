@@ -1,0 +1,48 @@
+{
+  "id": "blum-zsi-500ki4a",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "ORGA-LINE",
+  "art": "ZSI.500KI4A",
+  "name": "Набор лотков ORGA-LINE для столовых приборов для ящика TANDEMBOX, NL 500 мм, ширина 377 мм ZSI.500KI4A",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_2": {
+      "tag": "Blum ZSI.500KI4A Набор лотков ORGA-LINE для столовых приборов для ящика TANDEMBOX, NL 500 мм, ширина 377 мм",
+      "col": "#808080"
+    },
+    "_auto_": {
+      "tag": "Blum ZSI.500KI4A Набор лотков ORGA-LINE для столовых приборов для ящика TANDEMBOX, NL 500 мм, ширина 377 мм",
+      "col": "#cccccc"
+    },
+    "_auto_3": {
+      "tag": "Blum ZSI.500KI4A Набор лотков ORGA-LINE для столовых приборов для ящика TANDEMBOX, NL 500 мм, ширина 377 мм",
+      "col": "#797c80"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      376.9,
+      64.2,
+      474
+    ],
+    "kind": "insert",
+    "nl": 500,
+    "width": 377,
+    "descEn": "ORGA-LINE flatware set, for TANDEMBOX drawer, NL=500 mm, width=377 mm",
+    "tris": 9474,
+    "src": "https://3dwarehouse.sketchup.com/model/73c01e9c-8199-43db-805e-01bfafeb25cd (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "ORGA-LINE flatware set, for TANDEMBOX drawer, NL=500 mm, width=377 mm"
+}

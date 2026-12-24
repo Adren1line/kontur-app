@@ -1,0 +1,41 @@
+{
+  "id": "blum-79t5550",
+  "section": "furniture",
+  "type": "hinge",
+  "brand": "Blum",
+  "series": "CLIP top",
+  "art": "79T5550",
+  "name": "Петля CLIP top 110° угловая +45°, с пружиной, чашка на саморезы 79T5550",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "Material-1": {
+      "tag": "Blum 79T5550 Петля CLIP top 110° угловая +45°, с пружиной, чашка на саморезы",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      37.4,
+      57,
+      108.8
+    ],
+    "kind": "hinge",
+    "angle": 110,
+    "frontAngle": 45,
+    "fix": "screw",
+    "descEn": "CLIP top 110°, + 45° diagonal hinge, self closing, screw-on",
+    "tris": 4858,
+    "src": "https://3dwarehouse.sketchup.com/model/d81ca7a4-ed74-4fdd-a83c-b181733a4622 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает"
+  },
+  "ports": [],
+  "note": "CLIP top 110°, + 45° diagonal hinge, self closing, screw-on"
+}

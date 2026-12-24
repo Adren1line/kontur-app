@@ -1,0 +1,44 @@
+{
+  "id": "blum-zsi-030si",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "ORGA-LINE",
+  "art": "ZSI.030SI",
+  "name": "Лоток ORGA-LINE тройной для ящика TANDEMBOX / TANDEM, ширина 88 мм, длина 264 мм ZSI.030SI",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "Material-1": {
+      "tag": "Blum ZSI.030SI Лоток ORGA-LINE тройной для ящика TANDEMBOX / TANDEM, ширина 88 мм, длина 264 мм",
+      "col": "#cccccc"
+    },
+    "Material-2": {
+      "tag": "Blum ZSI.030SI Лоток ORGA-LINE тройной для ящика TANDEMBOX / TANDEM, ширина 88 мм, длина 264 мм",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      88.4,
+      60.3,
+      264.6
+    ],
+    "kind": "tray",
+    "width": 88,
+    "length": 264,
+    "descEn": "ORGA-LINE triple tray,  TANDEMBOX/TANDEM drawer, length=264 mm, width=88 mm",
+    "tris": 886,
+    "src": "https://3dwarehouse.sketchup.com/model/d3632e88-53ea-457c-9160-96bc55605dc0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "ORGA-LINE triple tray,  TANDEMBOX/TANDEM drawer, length=264 mm, width=88 mm"
+}

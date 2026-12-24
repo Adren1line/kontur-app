@@ -1,0 +1,46 @@
+{
+  "id": "blum-79t9990b37",
+  "section": "furniture",
+  "type": "hinge",
+  "brand": "Blum",
+  "series": "CLIP top",
+  "art": "79T9990B37",
+  "name": "Петля CLIP top 95° под фальшпанель, накладная, с пружиной, чашка INSERTA, отступ 37 мм 79T9990B37",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "Material-1": {
+      "tag": "Blum 79T9990B37 Петля CLIP top 95° под фальшпанель, накладная, с пружиной, чашка INSERTA, отступ 37 мм",
+      "col": "#cccccc"
+    },
+    "Material-3": {
+      "tag": "Blum 79T9990B37 Петля CLIP top 95° под фальшпанель, накладная, с пружиной, чашка INSERTA, отступ 37 мм",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      56,
+      65,
+      98
+    ],
+    "kind": "hinge",
+    "angle": 95,
+    "overlay": "накладная",
+    "fix": "inserta",
+    "setback": 37,
+    "descEn": "CLIP top 95° blind corner hinge, overlay, self closing, INSERTA, 37 mm setback",
+    "tris": 5546,
+    "src": "https://3dwarehouse.sketchup.com/model/5bf7bd99-9de5-4989-bfc4-54e9df3826de (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает"
+  },
+  "ports": [],
+  "note": "CLIP top 95° blind corner hinge, overlay, self closing, INSERTA, 37 mm setback"
+}

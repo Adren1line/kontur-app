@@ -1,0 +1,46 @@
+{
+  "id": "blum-t51-1700-04",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "TANDEM",
+  "art": "T51.1700.04",
+  "name": "Замок TANDEM правый T51.1700.04",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum T51.1700.04 Замок TANDEM правый",
+      "col": "#ff9523"
+    },
+    "_auto_1": {
+      "tag": "Blum T51.1700.04 Замок TANDEM правый",
+      "col": "#cccccc"
+    },
+    "_auto_2": {
+      "tag": "Blum T51.1700.04 Замок TANDEM правый",
+      "col": "#7f7f7f"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      56.1,
+      49.8,
+      80.2
+    ],
+    "kind": "lock",
+    "descEn": "TANDEM locking device, right",
+    "tris": 694,
+    "src": "https://3dwarehouse.sketchup.com/model/6079b736-1e8b-4563-950d-ab17de4ca719 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "TANDEM locking device, right"
+}

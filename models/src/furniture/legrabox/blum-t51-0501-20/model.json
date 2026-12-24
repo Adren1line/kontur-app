@@ -1,0 +1,42 @@
+{
+  "id": "blum-t51-0501-20",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "MOVENTO",
+  "art": "T51.0501.20",
+  "name": "Замок MOVENTO 763 / 769 правый для узких ящиков, с вертикальным креплением, утопление дна 1/2 дюйма T51.0501.20",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum T51.0501.20 Замок MOVENTO 763 / 769 правый для узких ящиков, с вертикальным креплением, утопление дна 1/2 дюйма",
+      "col": "#bfbfbf"
+    },
+    "_auto_1": {
+      "tag": "Blum T51.0501.20 Замок MOVENTO 763 / 769 правый для узких ящиков, с вертикальным креплением, утопление дна 1/2 дюйма",
+      "col": "#7f7f7f"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      53.3,
+      52.4,
+      84.5
+    ],
+    "kind": "lock",
+    "descEn": "MOVENTO 763/769 locking device for narrow drawers, vertical mount, 1/2 inch bottom recess, right",
+    "tris": 336,
+    "src": "https://3dwarehouse.sketchup.com/model/7b3f17e6-65d5-4649-840f-0aa39339e55e (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "MOVENTO 763/769 locking device for narrow drawers, vertical mount, 1/2 inch bottom recess, right"
+}

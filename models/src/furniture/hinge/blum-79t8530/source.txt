@@ -1,0 +1,10 @@
+79T8530
+CLIP top bi-fold hinge
+Opening angle: 60°
+Hinge cup assembly: press-in
+Hinge cup material: Zinc hinge cup
+Closing mechanism: with spring
+Side adjustment: +/- 2 mm
+Depth adjustment: plus 3/minus 2 mm, Convenient with spiral screw
+Reveal adjustment: plus 7.2/minus 4.2 mm
+source: 3dwarehouse.sketchup.com/model/04d987b9-f10b-470d-93af-92b5c3bb677c (BlumUSA, 3D Warehouse)

@@ -1,0 +1,3 @@
+T51.7601.20
+MOVENTO 763/769 locking device for vertical mount application, side adjustment, right
+source: 3dwarehouse.sketchup.com/model/9f485b3c-c757-4260-88c9-4fea460feaa9 (BlumUSA, 3D Warehouse)

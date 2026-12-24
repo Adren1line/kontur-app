@@ -1,0 +1,3 @@
+T51.1700.23
+TANDEM locking device, right+left
+source: 3dwarehouse.sketchup.com/model/91bb2aba-4ff3-4747-ba1f-41d9f9064840 (BlumUSA, 3D Warehouse)

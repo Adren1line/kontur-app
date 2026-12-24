@@ -1,5 +1,5 @@
 // Models of Blum from 3D Warehouse (BlumUSA), batch 1 (task bl1): AVENTOS lift systems (98) and LEGRABOX (2); batch 2 (bl2, bl3): LEGRABOX drawer sets, accessories, a TIP-ON BLUMOTION set;
-// batch 3 (bl4): MERIVOBOX, METABOX, TANDEMBOX, LEGRABOX accessories, ORGA-LINE / AMBIA-LINE, EXPANDO / INSERTA hinge and plates (table B3) → models/src/furniture/{lift,liftfix,legrabox,tipon,runner,hinge,plate}/blum-<art>/.
+// batch 4 (bl5): TANDEMBOX, TANDEM, MOVENTO, ORGA-LINE, CLIP top hinges (table B4); batch 3 (bl4): MERIVOBOX, METABOX, TANDEMBOX, LEGRABOX accessories, ORGA-LINE / AMBIA-LINE, EXPANDO / INSERTA hinge and plates (table B3) → models/src/furniture/{lift,liftfix,legrabox,tipon,runner,hinge,plate}/blum-<art>/.
 // The source is the folder written by tools/glb-to-obj.js (<art>/{model.obj, model.mtl, NAME.txt}: metres, Y up, colours of the glb materials); the OBJ stays as downloaded,
 // the file is packed as model.obj.gz. model.json is written from the geometry (the size, the triangles) and from NAME.txt (the article, the description of Blum, the link);
 // the type and the kind of the item come from the description by the rules KINDS below (nothing is guessed from the shape).
@@ -79,13 +79,96 @@ const B3 = [
   [/^177H3100E$/, 'plate', 'plate', 'Ответные планки', 'Ответная планка CLIP прямая, 0 мм, сталь, EXPANDO, регулировка высоты эксцентриком'],
   [/^174H7100I$/, 'plate', 'plate', 'Ответные планки', 'Ответная планка CLIP крестообразная, 0 мм, сталь, INSERTA, регулировка высоты эксцентриком']
 ];
-const b3Of = art => B3.find(r => r[0].test(art));
+/** Batch 4 (bl5): the same columns as B3. The locking devices, sockets and spacers of the runners are `legrabox` too (parts of the drawer systems); the type `runner` holds only the runners. */
+const B4 = [
+  [/^578\.\d{4}B$/, 'runner', 'cabinet-profile', 'TANDEMBOX', 'Направляющая (корпусный профиль) TANDEMBOX BLUMOTION'],
+  [/^554H\d{4}B01$/, 'runner', 'runner', 'TANDEM', 'Направляющая TANDEM BLUMOTION 554H, частичное выдвижение, под замок'],
+  [/^563F2290B10$/, 'runner', 'runner', 'TANDEM', 'Направляющая TANDEM plus BLUMOTION 563F, полное выдвижение, под замок, для ящика из плиты 17–19 мм'],
+  [/^563[FH]?\.?\d{4}B(10)?$/, 'runner', 'runner', 'TANDEM', 'Направляющая TANDEM plus BLUMOTION #, полное выдвижение, под замок'],
+  [/^763H?\.?\d{4}S$/, 'runner', 'runner', 'MOVENTO', 'Направляющая MOVENTO BLUMOTION S #, полное выдвижение, под замок'],
+  [/^769\.\d{4}S$/, 'runner', 'runner', 'MOVENTO', 'Направляющая MOVENTO BLUMOTION S #, полное выдвижение, под замок'],
+  [/^769R5330S$/, 'runner', 'runner', 'MOVENTO', 'Направляющая MOVENTO BLUMOTION S #, полное выдвижение, с замком, крепление снизу'],
+  [/^769R5337SF$/, 'runner', 'runner', 'MOVENTO', 'Пара направляющих MOVENTO BLUMOTION S # с замками, полное выдвижение, крепление снизу'],
+  [/^378M\d{4}SA$/, 'legrabox', 'side', 'TANDEMBOX', 'Царга (боковина ящика) TANDEMBOX antaro / intivo'],
+  [/^Z31L1036A$/, 'legrabox', 'front-piece', 'TANDEMBOX', 'Передняя панель внутреннего ящика TANDEMBOX с поперечным релингом, без паза, под распил'],
+  [/^Z30D000SL$/, 'legrabox', 'back-bracket', 'TANDEMBOX', 'Держатель задней стенки TANDEMBOX'],
+  [/^Z30B000S\.04$/, 'legrabox', 'back-bracket', 'TANDEMBOX', 'Держатель задней стенки TANDEMBOX'],
+  [/^ZSI\.\d{3}MI3$/, 'legrabox', 'insert', 'ORGA-LINE', 'Набор лотков и рамок ORGA-LINE для мелочей для ящика TANDEMBOX'],
+  [/^ZSI\.\d{3}BI1N$/, 'legrabox', 'insert', 'ORGA-LINE', 'Набор лотков ORGA-LINE для мелочей для ящика TANDEMBOX'],
+  [/^ZSI\.\d{3}[BK]I\dA$/, 'legrabox', 'insert', 'ORGA-LINE', 'Набор лотков ORGA-LINE для столовых приборов для ящика TANDEMBOX'],
+  [/^ZSI\.\d{3}FI\d$/, 'legrabox', 'insert', 'ORGA-LINE', 'Набор рамок ORGA-LINE для кухонных принадлежностей (частичное заполнение) для ящика TANDEMBOX'],
+  [/^ZSI\.010SI$/, 'legrabox', 'tray', 'ORGA-LINE', 'Лоток ORGA-LINE одинарный для ящика TANDEMBOX / TANDEM'],
+  [/^ZSI\.020SI$/, 'legrabox', 'tray', 'ORGA-LINE', 'Лоток ORGA-LINE двойной для ящика TANDEMBOX / TANDEM'],
+  [/^ZSI\.030SI$/, 'legrabox', 'tray', 'ORGA-LINE', 'Лоток ORGA-LINE тройной для ящика TANDEMBOX / TANDEM'],
+  [/^ZRU\.01E0$/, 'legrabox', 'gallery-connector', 'ORGA-LINE', 'Соединитель поперечного релинга ORGA-LINE для TANDEMBOX'],
+  [/^Z43H100S\.01$/, 'legrabox', 'divider', 'ORGA-LINE', 'Боковой разделитель ORGA-LINE для высокого ящика TANDEMBOX'],
+  [/^Z40H1077A$/, 'legrabox', 'divider', 'ORGA-LINE', 'Профиль поперечного разделителя ORGA-LINE для высокого ящика TANDEMBOX, алюминий'],
+  [/^Z40H000A$/, 'legrabox', 'divider-connector', 'ORGA-LINE', 'Пружинный соединитель разделителя ORGA-LINE для высокого ящика TANDEMBOX'],
+  [/^ZHI\.533SS65$/, 'legrabox', 'divider-rail', 'ORGA-LINE', 'Внутренняя боковая рейка ORGA-LINE под поперечный разделитель для деревянного ящика TANDEM'],
+  [/^295H5750$/, 'legrabox', 'shelf-lock', 'TANDEM / MOVENTO', 'Фиксатор выдвижной полки TANDEM / MOVENTO серии H для корпуса с рамой, комплект'],
+  [/^T51\.1700\.23$/, 'legrabox', 'lock', 'TANDEM', 'Замки TANDEM, правый + левый'],
+  [/^T51\.1700\.04$/, 'legrabox', 'lock', 'TANDEM', 'Замок TANDEM правый'],
+  [/^T51\.1801$/, 'legrabox', 'lock', 'TANDEM', 'Замок TANDEM левый'],
+  [/^T51\.1801\.20$/, 'legrabox', 'lock', 'TANDEM', 'Замок TANDEM правый, с вертикальным креплением'],
+  [/^T51\.1901\.PS$/, 'legrabox', 'lock', 'TANDEM', 'Замок TANDEM с регулировкой по высоте, глубине и ширине'],
+  [/^T51\.1901\.20$/, 'legrabox', 'lock', 'TANDEM', 'Замок TANDEM 563 / 569 с регулировкой по ширине, с вертикальным креплением'],
+  [/^T51\.0801\.20$/, 'legrabox', 'lock', 'TANDEM', 'Замок TANDEM правый для узких ящиков, утопление дна 1/2 дюйма'],
+  [/^T51\.7601$/, 'legrabox', 'lock', 'MOVENTO', 'Замок MOVENTO правый, с регулировкой по ширине'],
+  [/^T51\.7601\.20$/, 'legrabox', 'lock', 'MOVENTO', 'Замок MOVENTO 763 / 769 правый, с регулировкой по ширине, с вертикальным креплением'],
+  [/^T51\.0501\.20$/, 'legrabox', 'lock', 'MOVENTO', 'Замок MOVENTO 763 / 769 правый для узких ящиков, с вертикальным креплением, утопление дна 1/2 дюйма'],
+  [/^298\.7600$/, 'legrabox', 'depth-adjust', 'MOVENTO', 'POSISTOP и регулировка по глубине для замка MOVENTO'],
+  [/^T51\.7000\.01$/, 'legrabox', 'rear-block', 'MOVENTO / TANDEM', 'Задний держатель MOVENTO / TANDEM, симметричный'],
+  [/^295\.3700\.2[12]$/, 'legrabox', 'rear-socket', 'TANDEM', 'Задний кронштейн направляющей TANDEM 562H / 562F'],
+  [/^295\.3550\.01$/, 'legrabox', 'rear-socket', 'TANDEM', 'Задний кронштейн направляющей TANDEM 552H / 562H'],
+  [/^T59\.3570$/, 'legrabox', 'spacer', 'TANDEM', 'Проставка под направляющую TANDEM, на саморезы, толщина 25 мм'],
+  [/^ZST\.686TU01$/, 'legrabox', 'stabilizer-set', 'TANDEM', 'Набор бокового стабилизатора TANDEM, длина ящика 9–27 дюймов, корпус до 54 1/2 дюйма, под распил'],
+  [/^ZS7M686MU$/, 'legrabox', 'stabilizer-set', 'MOVENTO', 'Набор бокового стабилизатора MOVENTO, полное выдвижение, под распил'],
+  [/^79T9990B37$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top 95° под фальшпанель, накладная, с пружиной, чашка INSERTA, отступ 37 мм'],
+  [/^79T9590B$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top 95° под фальшпанель, вкладная, чашка INSERTA'],
+  [/^79T9580$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top 95° под фальшпанель, вкладная, чашка под запрессовку'],
+  [/^79T9550$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top 95° под фальшпанель, вкладная, чашка на саморезы'],
+  [/^79T8530$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top 60° для складных дверей угловых шкафов, с пружиной, чашка под запрессовку'],
+  [/^79T8500$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top 60° для складных дверей угловых шкафов, чашка на саморезы'],
+  [/^79T5590B$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top 110° угловая +45°, с пружиной, чашка INSERTA'],
+  [/^79T5580$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top 110° угловая +45°, с пружиной, чашка под запрессовку'],
+  [/^79T5550$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top 110° угловая +45°, с пружиной, чашка на саморезы'],
+  [/^79A9698BT$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top угловая 45° I, полунакладная, чашка INSERTA'],
+  [/^79A9596BT1$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top угловая 30° II, накладная, чашка INSERTA'],
+  [/^79A9595BT$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top угловая 20° II, накладная, чашка INSERTA'],
+  [/^79A9496BT$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top угловая 30° III, максимальное наложение, чашка INSERTA'],
+  [/^79A9494BT$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top угловая 15° III, максимальное наложение, чашка INSERTA'],
+  [/^79A5493BT$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top угловая −15° III, максимальное наложение, чашка INSERTA'],
+  [/^79A5491BT$/, 'hinge', 'hinge', 'CLIP top', 'Петля CLIP top угловая −30° III, максимальное наложение, чашка INSERTA']
+];
+const b4Of = art => B4.find(r => r[0].test(art));
+const b3Of = art => B3.find(r => r[0].test(art)) || b4Of(art);
+/**
+ * Facts of a CLIP top hinge of batch 4 from the description of Blum: the opening angle, the angle of the front to the side panel (`frontAngle`, «angled hinge -15° III»), the overlay, the
+ * fixing of the cup. No `frame`: the program does not choose these hinges for a door by itself.
+ * @param {string} d description of Blum
+ * @returns {object} meta fields
+ */
+function hingeMeta(d) {
+  const front = d.match(/angled hinge (-?\d+)°|\+ (\d+)° diagonal/),
+    open = d.match(/CLIP top (\d+)°|(?:corner|bi-fold) hinge (\d+)°/);
+  return {
+    ...(open ? { angle: +(open[1] || open[2]) } : {}),
+    ...(front ? { frontAngle: +(front[1] || front[2]) } : {}),
+    ...(/max\. overlay/.test(d) ? { overlay: 'максимальная' } : /half overlay/.test(d) ? { overlay: 'полунакладная' } : /inset/.test(d) ? { overlay: 'вкладная' } : /overlay/.test(d) ? { overlay: 'накладная' } : {}),
+    ...(/INSERTA/.test(d) ? { fix: 'inserta' } : /press-in/.test(d) ? { fix: 'press' } : /screw-on/.test(d) ? { fix: 'screw' } : {})
+  };
+}
 /** Facts of the hinge and the plates of batch 3 from the description of Blum (no `frame`: the program does not choose them for a door by itself). */
 const B3_META = {
   '71M258E': { angle: 100, overlay: 'накладная', fix: 'expando' },
   '177H3100E': { lift: 0, fix: 'expando' },
   '174H7100I': { lift: 0, fix: 'inserta' },
-  T60H4570: { sameFileAs: 'T60H4540' }
+  T60H4570: { sameFileAs: 'T60H4540' },
+  // bl5: the second line of the description of Blum (lines of attributes) gives the angle and the cup
+  '79T8530': { angle: 60, fix: 'press' },
+  '79T9990B37': { setback: 37 },
+  'T59.3570': { thickness: 25 },
+  '769R5337SF': { pair: true }
 };
 /**
  * Title and numbers of a model of batch 3 by the description of Blum: the height (letter, mm), the load, NL or its range, the width, CW, the length, the TIP-ON type, the weight of a drawer.
@@ -96,7 +179,7 @@ const B3_META = {
 function b3Title(base, desc) {
   const m = re => desc.match(re),
     h = m(/height ([A-Z])\b(?!\/)(?: \((\d+) ?mm\))?/i),
-    kg = m(/profile, (\d+) kg/),
+    kg = m(/(?:profile|ext\.|extension for wooden drawer), (\d+) kg/),
     nl = m(/NL=(\d+)(?:-(\d+))?/),
     w = m(/width=([\d.]+)/),
     cw = m(/CW=(\d+)/),
@@ -217,7 +300,11 @@ const SKIP = {
   '770K40S0S': 'файл 3D Warehouse — другой набор: боковой профиль 177,7 × 263,5 мм (высота C, NL 270; те же 38 916 треугольников, что у 770C27S0S), а по описанию K (128,5 мм), NL 400',
   // bl4
   'ZHI.533TI5A': 'файл 3D Warehouse побайтно равен ZHI.533TI4A: ширина 420,9 мм, а по описанию 477',
-  'ZS4.650MU': 'файл 3D Warehouse побайтно равен ZS4.400MU (уже в библиотеке): зубчатая рейка 410 мм, а по описанию NL 650'
+  'ZS4.650MU': 'файл 3D Warehouse побайтно равен ZS4.400MU (уже в библиотеке): зубчатая рейка 410 мм, а по описанию NL 650',
+  // bl5
+  'ZSI.500FI1': 'файл 3D Warehouse — та же геометрия, что у ZSI.550FI1: длина 524 мм, а у наборов NL 500 — 474',
+  'T51.1400': 'на 3D Warehouse только COLLADA (.dae), glb нет',
+  '79A9498BT': 'на 3D Warehouse только COLLADA (.dae), glb нет'
 };
 /** Reads a text file; model.obj may be packed as model.obj.gz. */
 const readText = f => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : zlib.gunzipSync(fs.readFileSync(f + '.gz')).toString('utf8'));
@@ -342,6 +429,10 @@ function nameOf(art, g) {
   const b3 = b3Of(art);
   if (b3) {
     const side = ' (правая / левая — уточнить)';
+    // bl5
+    if (art === '295H5750') return big > 100 ? ['lock', 'Фиксатор полки (правый / левый — уточнить)'] : ['strike', 'Деталь 8 × 16 × 64 мм (название по каталогу — уточнить)'];
+    if (art === 'T51.1700.23') return ['lock', 'Замок (правый / левый — уточнить)'];
+    if (art === 'ZS7M686MU') return big > 1000 ? ['rod', 'Поперечный вал стабилизатора (по геометрии)'] : ['rack', 'Зубчатая рейка с пластинами (по геометрии)'];
     if (b3[2] === 'cabinet-profile') return ['runner', 'Направляющая' + side];
     if (b3[2] === 'side') return ['side', 'Царга' + side];
     if (b3[2] === 'boxcap') return ['boxcap', 'Накладка BOXCAP' + side];
@@ -428,8 +519,8 @@ function build(dir, art) {
   let legMeta = {};
   const b3 = b3Of(art);
   if (b3) {
-    ({ title, meta: legMeta } = b3Title(title, desc));
-    Object.assign(legMeta, B3_META[art] || {});
+    ({ title, meta: legMeta } = b3Title(title.replace('#', art.match(/^\d+[A-Z]?/)?.[0] || ''), desc));
+    Object.assign(legMeta, b4Of(art) && type === 'hinge' ? hingeMeta(desc) : {}, B3_META[art] || {});
   } else if (type === 'legrabox' && !kind) [kind, title] = LEG[art];
   else if (kind === 'drawer-set') ({ title, meta: legMeta } = legTitle(desc));
   else if (/^(ZA7|ZC7|ZV7|ZS7|T60)/.test(art)) ({ title, meta: legMeta } = accTitle(title, desc));
@@ -444,7 +535,7 @@ function build(dir, art) {
   const pf = (desc.match(/PF\s*=\s*([\d-]+)/) || attrs.map(a => a.match(/^PF\s*=\s*([\d-]+)/)).find(Boolean) || [])[1],
     ch = (desc.match(/CH\s*=\s*(\d+)-(\d+)/) || []).slice(1).map(Number);
   // the description names a pair or a set, the file holds one piece of it
-  if (b3 && !parts.length && /right\+left|\d pcs per set|stabilizer set/i.test(desc)) legMeta.inFile = 'одна деталь (по описанию Blum — пара или комплект)';
+  if (b3 && !parts.length && !legMeta.pair && (b4Of(art) ? /right\+left|left\/right/i : /right\+left|\d pcs per set|stabilizer set/i).test(desc)) legMeta.inFile = 'одна деталь (по описанию Blum — пара или комплект)';
   const materials = {};
   for (const m of Object.keys(M)) materials[m] = { tag: `Blum ${art} ${title}`, col: M[m] };
   // a file far from its origin (the KMB1 coordinate is ±1638 mm): the origin goes to the middle of the bbox at the bottom (axes of the file, mm)
@@ -467,7 +558,9 @@ function build(dir, art) {
     ...(attrs.length ? { attrs } : {}),
     ...(far ? { originFile: origin.map(v => Math.round(v * 100) / 100) } : {}),
     ...fx.meta,
-    note: b3
+    note: b4Of(art) && type === 'hinge'
+      ? 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; посадка чашки и ответной планки не измерялась — программа сама её не выбирает'
+      : b3
       ? 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона (правая / левая), перед и место в ящике не проверялись — уточнить'
       : 'модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить'
   };
