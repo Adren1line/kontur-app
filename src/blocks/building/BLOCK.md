@@ -461,14 +461,14 @@
 | `src/blocks/building/walls/wall-current.js` | 70 | The wall type new walls are drawn with: it follows the last type chosen anywhere — in the wall command, in its right-click menu, in the properties of a wall, i… |
 | `src/blocks/building/walls/wall-lining.js` | 141 | Linings (облицовки) of a wall: a frame with boards that stands off its base (a masonry / concrete layer of the same wall, or the face of the wall next to the b… |
 | `src/blocks/building/walls/wall-niches.js` | 549 | Niches in walls and partitions («Ниша», НИША): a recess pushed into a wall side — like push/pull of the converter: the outline on the face (two points along th… |
-| `src/blocks/building/walls/wall-passes.js` | 954 | Holes that engineering routes make in the walls they pass (a duct, a pipe) |
+| `src/blocks/building/walls/wall-passes.js` | 990 | Holes that engineering routes make in the walls they pass (a duct, a pipe) |
 | `src/blocks/building/walls/wall-tie.js` | 89 | How a wall meets the slabs |
 | `src/blocks/building/walls/wall-types.js` | 845 | Wall types: Knauf systems and layered walls, materials, finishes |
 | `src/blocks/building/walls/wall-xt.js` | 578 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
 | `src/blocks/building/walls/walls.js` | 2260 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 65 модулей, 34917 строк.
+Итого: 65 модулей, 34953 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -22,6 +22,8 @@ import { computeType, isKnauf, stayStuds, typeOf, wallInfo } from '../building/i
 import { backboxAuto, backboxRec, libModel, libModelPut, libModelReady } from '../catalog/index.js';
 import { DEVK, devF, devS } from '../routing/index.js';
 import { meshGroup } from '../view3d/index.js';
+import { btBox, btSup } from './bticino.js';
+import { serKey } from './device-series.js';
 import { wireBendR, wireRoute } from './routing.js';
 
 /** The old kinds of a box (blk.box before the models) → the mark of the record; '' — by the wall. */
@@ -46,10 +48,26 @@ export function devBackbox(e) {
   if (!e.blk && !(DEVK[e.kind] || {}).box) return null;
   const v = boxMarkOf(e.blk && e.blk.box);
   if (v === 'none') return null;
+  if (inBtBox(e.blk)) return btBox(e.blk, inHollow(e));
   return (v !== 'auto' && backboxRec(v)) || backboxAuto(inHollow(e));
 }
+/** Is the block one support in a box of BTicino (`blk.inst`, bticino.js): one rectangular box for the whole block. */
+const inBtBox = b => !!b && serKey(b) === 'bt' && b.inst !== 'round';
 /** Number of the boxes of a device (posts of the block, else the number of the kind). */
-const devBoxCount = e => Math.max(1, (e.blk ? e.blk.posts : (DEVK[e.kind] || {}).box) | 0);
+const devBoxCount = e =>
+  inBtBox(e.blk)
+    ? 1
+    : Math.max(1, (!e.blk ? (DEVK[e.kind] || {}).box : serKey(e.blk) === 'bt' ? btSup(e.blk) : e.blk.posts) | 0);
+/**
+ * Half of the niche of one box of a layout along the wall and in height, mm: a round one or a rectangular one (`meta.w` × `meta.h`, bticino.js), lying or upright.
+ * @param {object} L boxLayout
+ * @returns {{x:number, z:number}}
+ */
+export function boxHalf(L) {
+  const M = L.rec.meta;
+  if (!M.w) return { x: M.niche / 2, z: M.niche / 2 };
+  return L.vert ? { x: M.h / 2, z: M.w / 2 } : { x: M.w / 2, z: M.h / 2 };
+}
 
 /**
  * The boxes of a device in its frame.
@@ -64,7 +82,7 @@ export function boxLayout(e) {
     pitch = rec.meta.pitch,
     z0 = +e.z || 0;
   // a single box is turned with its joint axis upright: the straight knock-outs look up and down, to the conduits
-  const vert = n === 1 || !!(e.blk && e.blk.orient === 'v');
+  const vert = (n === 1 && !rec.meta.w) || !!(e.blk && e.blk.orient === 'v');
   const posts = [];
   for (let i = 0; i < n; i++) {
     const o = (i - (n - 1) / 2) * pitch;
@@ -180,8 +198,11 @@ function besideFree(d, x, g, zf, zR) {
       const L = boxLayout(o);
       if (!L) return false;
       const xo = dot(sub(o.p, d.p), s),
-        half = Math.max(...L.posts.map(q => Math.abs(q.x))) + L.rec.meta.niche / 2;
-      return Math.abs(xo - x) < half + m && L.posts.some(q => q.z > z0 - half && q.z < z1 + half);
+        H = boxHalf(L),
+        half = Math.max(...L.posts.map(q => Math.abs(q.x))) + H.x;
+      // round boxes: the height of the whole row on both sides, as before
+      const hz = L.rec.meta.w ? H.z : half;
+      return Math.abs(xo - x) < half + m && L.posts.some(q => q.z > z0 - hz && q.z < z1 + hz);
     }
   );
 }
@@ -429,14 +450,19 @@ export function putBackboxes(mb, e) {
   posts.forEach((p, i) => {
     if (!m) {
       mb.tag('Подрозетник');
+      if (M.w) {
+        const H = boxHalf(L);
+        mb.box(p.x - H.x + 4, 0, p.z - H.z + 4, p.x + H.x - 4, M.dep, p.z + H.z - 4, M.col);
+        return;
+      }
       mb.tube([p.x, 0, p.z], [p.x, M.dep, p.z], M.niche / 2, M.col, 24);
       return;
     }
     const off = new Set(open.filter(o => o.slot.post === i).map(o => o.slot.id));
     const ids = ['body'];
     for (const [on, l] of [
-      [p.up, M.link.up],
-      [p.down, M.link.down]
+      [p.up, (M.link || {}).up],
+      [p.down, (M.link || {}).down]
     ])
       if (on) {
         ids.push(...l.on);
@@ -467,6 +493,8 @@ export function backboxKey(e) {
       .join()
   );
 }
+/** The height of a rectangular niche at the face of the wall that the plate of BTicino (86 mm) still covers. */
+const NICHE_MAX = 82;
 /**
  * The holes of the boxes in the host wall (XT.dev.wallPass): a row of blind round holes by the niche of the maker, with slots between the
  * joined boxes for their tunnels.
@@ -483,8 +511,20 @@ export function boxWallHoles(e) {
     f = devF(e),
     t = dot(sub(e.p, w.a), wi.u);
   if (t < 0 || t > wi.L) return [];
-  // one row of round niches; the bridge of the wall left between two of them gives way to the tunnel of the joint (its width, clear 1 mm a side)
   const q = P(e.p.x - f.x * (w.th / 2), e.p.y - f.y * (w.th / 2));
+  if (M.w) {
+    // a box of BTicino: a rectangular niche in masonry (3 mm of mortar round the box), round holes Ø68 run into one in the boards (`drill`, sheet IDP002016);
+    // the rim of 506L (90 mm) stands 13 mm deep under the plaster, so at the face the niche stays under the plate (86 mm)
+    const w_ = M.w + 6,
+      h_ = Math.min(M.h + 6, NICHE_MAX);
+    const hole = M.drill
+      ? { row: { n: M.drill.n, pitch: M.drill.step, r: M.drill.d / 2, a: M.drill.d / 2 - 1, vert: L.vert } }
+      : L.vert
+        ? { w: h_, h: w_ }
+        : { w: w_, h: h_ };
+    return [{ wall: w, p: [q.x, q.y, +e.z || 0], d: [-f.x, -f.y, 0], depth: M.nicheDep, ...hole }];
+  }
+  // one row of round niches; the bridge of the wall left between two of them gives way to the tunnel of the joint (its width, clear 1 mm a side)
   return [
     {
       wall: w,
@@ -536,11 +576,14 @@ export function boxDepthIssues(e, add) {
     const B = boxLayout(o);
     if (!B || M.nicheDep + B.rec.meta.nicheDep <= w.th) continue;
     const so = devS(o),
-      min = (M.niche + B.rec.meta.niche) / 2;
+      min = (M.niche + B.rec.meta.niche) / 2,
+      A = boxHalf(L),
+      C = boxHalf(B),
+      rect = M.w || B.rec.meta.w;
     const hit = L.posts.some(p =>
       B.posts.some(q => {
         const dx = (o.p.x + so.x * q.x - e.p.x) * s.x + (o.p.y + so.y * q.x - e.p.y) * s.y - p.x;
-        return Math.hypot(dx, q.z - p.z) < min;
+        return rect ? Math.abs(dx) < A.x + C.x && Math.abs(q.z - p.z) < A.z + C.z : Math.hypot(dx, q.z - p.z) < min;
       })
     );
     if (hit)

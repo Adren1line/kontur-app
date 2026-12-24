@@ -1,0 +1,147 @@
+{
+  "id": "bt-switch4",
+  "section": "electrical",
+  "type": "mech-bt",
+  "brand": "BTicino",
+  "series": "Living Now",
+  "art": "K4004",
+  "name": "Переключатель перекрёстный Living Now",
+  "source": "модель построена в SolidCraft (../build_bt.py) по каталогу BTicino Living Now 2025 (AD-EXLNW25C) и техническим листам изделий; что принято по фото или условно — ../MISSING-bt1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover1",
+      "tag": "Клавиша (накладка)",
+      "select": {
+        "mat": "cover1"
+      }
+    },
+    {
+      "id": "cover2",
+      "tag": "Клавиша (накладка), 2 модуля",
+      "select": {
+        "mat": "cover2"
+      }
+    },
+    {
+      "id": "half",
+      "tag": "Заглушка 1/2 модуля K4949",
+      "select": {
+        "mat": "half"
+      }
+    },
+    {
+      "id": "led",
+      "tag": "Световая черта",
+      "select": {
+        "mat": "led"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Механизм: корпус",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "term",
+      "tag": "Клеммы",
+      "select": {
+        "mat": "term"
+      }
+    },
+    {
+      "id": "rock",
+      "tag": "Качалка выключателя",
+      "select": {
+        "mat": "rock"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "swx"
+    ],
+    "front": 2,
+    "back": 30,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover1",
+        "cover2",
+        "led"
+      ],
+      "plate": [
+        "half",
+        "rock"
+      ],
+      "back": [
+        "body",
+        "term"
+      ]
+    },
+    "opt": [
+      "cover1",
+      "cover2",
+      "half"
+    ],
+    "tint": [],
+    "arts": [
+      {
+        "k": "K4004",
+        "mod": "swx",
+        "w": 1,
+        "art": "K4004",
+        "name": "Переключатель перекрёстный 10 AX",
+        "back": 30,
+        "cover": "K•01",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K4004-2",
+        "mod": "swx",
+        "w": 2,
+        "art": "K4004",
+        "name": "Переключатель перекрёстный 10 AX",
+        "back": 30,
+        "cover": "K•01M2",
+        "parts": [
+          "cover2",
+          "half"
+        ],
+        "extra": [
+          [
+            "K4949",
+            2,
+            "Заглушка 1/2 модуля Living Now"
+          ]
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "W",
+      "чёрный": "G",
+      "песочный": "M"
+    },
+    "hex": {
+      "белый": "#f2f2ef",
+      "чёрный": "#343537",
+      "песочный": "#cbc3b5"
+    }
+  },
+  "ports": []
+}

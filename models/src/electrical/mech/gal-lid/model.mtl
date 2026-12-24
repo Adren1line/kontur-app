@@ -1,0 +1,14 @@
+newmtl lid
+Kd 0.957 0.957 0.949
+Ka 0 0 0
+d 1
+
+newmtl cover
+Kd 0.957 0.957 0.949
+Ka 0 0 0
+d 1
+
+newmtl ip44
+Kd 0.435 0.455 0.471
+Ka 0 0 0
+d 1

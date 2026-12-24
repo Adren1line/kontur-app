@@ -1,0 +1,14 @@
+newmtl cover
+Kd 0.957 0.957 0.949
+Ka 0 0 0
+d 1
+
+newmtl knob
+Kd 0.957 0.957 0.949
+Ka 0 0 0
+d 1
+
+newmtl shaft
+Kd 0.788 0.800 0.808
+Ka 0 0 0
+d 1

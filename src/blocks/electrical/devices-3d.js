@@ -2,8 +2,8 @@
  * blocks/electrical/devices-3d
  *
  * 3D models of socket/switch blocks. AtlasDesign (and what the user's own series has no model for): the frames and mechanisms of the library (frame-models.js,
- * mech-models.js) near the camera, plain stand-ins of the same sizes from afar and while the files are loading. ArtGallery and the flush series: a frame with a
- * window per post and mechanisms (RJ45, TV, keys) made here.
+ * mech-models.js) near the camera, plain stand-ins of the same sizes from afar and while the files are loading. The flush series:
+ * mechanisms (RJ45, TV, keys) made here.
  */
 import { TAU } from '../../core/env.js';
 import { sanCap, sanLoft, sanStrip, seRing } from '../../core/loft.js';
@@ -11,10 +11,12 @@ import { MB, meshState } from '../../core/mesh.js';
 import { backboxRow, libModelReady, skinGet, skinPut, skinsName } from '../catalog/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { devBackbox, putBackboxes } from './backboxes.js';
+import { btMeshes } from './bticino-3d.js';
+import { btSpec } from './bticino.js';
 import { GAL_FMAT, blkNorm, blkSize, mechHex, serKey, shade } from './device-series.js';
 import { MODK } from './devices.js';
 import { frameArt, frameColRow, frameDims, framePut, frameRec, mech44Art } from './frame-models.js';
-import { mechArt, mechPut, mechReady, mechSink, postMech } from './mech-models.js';
+import { adapterArt, blkMono, mechArt, mechPut, mechReady, mechSink, postMech } from './mech-models.js';
 
 /* детальные электроустановочные изделия: евророзетка (Schuko, заземляющие контакты, шторки), RJ45 (кейстоун, контакты, шторка),
    ТВ (F-разъём), USB, клавиши выключателей; рамки со скруглением. Светильники: споты (встраиваемые, накладные, гипсовые, скрытые для натяжного),
@@ -74,11 +76,8 @@ function fRing(F_cx, F_cz, P) {
 }
 const MSTY = {
   atlas: { base: 0.1, top: 12, rr: 0.4, r: 1.2, kt: 0, fTop: 11.8 },
-  gal: { base: 7.2, top: 9.6, rr: 0.5, r: 2.2, kt: 0, fTop: 8.6 },
   flush: { base: -2, top: 1.6, rr: 0.4, r: 2, kt: 0, fTop: 0 }
 };
-/** Gap between the face plate of a mechanism from the library and the window of the frame, mm (0,2 a side: neither a slit nor an overlap). */
-const WIN_GAP = 0.2;
 /* insert plate 56×56 */
 function insPlate(mb, cx, cz, st, col, a = st.a || 28, topTo) {
   const T = topTo ?? st.top;
@@ -153,7 +152,11 @@ function mechModel(mb, cx, cz, q, o) {
     red = k === 's32',
     lite = meshState.lite,
     ready = mechReady(rec);
-  const col = id => (M.groups.face.includes(id) ? (red ? (id === 'cover' ? '#c94a3a' : '#b33f31') : o.mc) : null);
+  const pale = M.ser && parseInt(shade(o.mc, 0).slice(3, 5), 16) < 110; // the marks of ArtGallery on a dark face are light
+  const col = (id, face) => {
+    if (!face) return pale && /^(mark|arrow|ip44)/.test(id) ? '#d5d8da' : null;
+    return red ? (id === 'cover' ? '#c94a3a' : '#b33f31') : o.mc;
+  };
   const groups = o.back && !lite ? ['face', 'inner', 'plate', 'back'] : ['face', 'inner'];
   if (!lite) mb.lod('n');
   mechPut(mb, rec, cx, cz, { groups, a, sink: o.sink, col });
@@ -161,7 +164,11 @@ function mechModel(mb, cx, cz, q, o) {
     mb.lod(ready ? 'f' : '');
     // a slanted key: the middle of its face
     const T = M.front - o.sink - (M.move && M.move[0].kind === 'rock' ? 2 : 0.1);
-    const st = { base: 0.1, top: T, rr: 0.4, r: M.coverR, a: Math.min(M.cover, 55.5) / 2 - 0.05 };
+    const st = { base: 0.1, top: T, rr: 0.4, r: M.coverR, a: (M.ser ? M.cover : Math.min(M.cover, 55.5)) / 2 - 0.05 };
+    if (M.adapter) {
+      mb.tag('Адаптер');
+      sanCap(mb, insPlate(mb, cx, cz, { ...st, r: 1 }, o.mc, 35.1, 11.2), o.mc);
+    }
     if (MODK[k].f === 'socket' && !MODK[k].weak && k !== 'usb') mechSocket2(mb, cx, cz, st, o.mc, k);
     else {
       mb.smooth(true);
@@ -190,7 +197,6 @@ function mechKey2(mb, cx, cz, st, mc, n, ind, kind) {
       R1 = rrRing2(cx + u, cz, kw, 27.2, kr, T - 0.4),
       R2 = rrRing2(cx + u, cz, kw - 0.6, 26.6, Math.max(0, kr - 0.6), T + st.kt * 0.6),
       R3 = rrRing2(cx + u, cz, kw - 1.4, 25.8, Math.max(0, kr - 1.4), T + st.kt);
-    // ArtGallery: плоская клавиша заподлицо
     for (const R of [R2, R3])
       R.forEach(p => {
         p[2] += st.kt * 0.5 * ((p[1] - cz) / 27);
@@ -282,15 +288,13 @@ function mechBlank2(mb, cx, cz, st, mc, k) {
   }
   mb.smooth(false);
 }
-/* frame: a thin flat profile, one window per post (ArtGallery; the stand-in of a frame of the library — with its thickness and window, `win`);
-   recs — the records of the mechanisms with a model of their own (the window of ArtGallery goes by their face plate) */
-function frameS(mb, cx, cz, W, H, n, orient, fc, sk, recs = [], win = 0) {
-  const st = MSTY[sk] || MSTY.atlas;
-  const T = st.fTop;
-  const R = sk === 'gal' ? 3 : 1.5;
+/* frame: a thin flat profile, the stand-in of a frame of the library with its thickness T and window `win`: one per post, or (ArtGallery, wider than the
+   pitch of the posts) one for all of them */
+function frameS(mb, cx, cz, W, H, n, orient, fc, win, T) {
+  const R = 1.5;
   const ring = (a, b, r, w) => fRing(cx, cz, rrRing2(cx, cz, a, b, r, w));
   mb.smooth(true);
-  mb.tag(sk === 'gal' ? 'Рамка ArtGallery' : 'Рамка AtlasDesign');
+  mb.tag(win > 71 ? 'Рамка ArtGallery' : 'Рамка AtlasDesign');
   const outer = [
     ring(W / 2, H / 2, R, 0),
     ring(W / 2, H / 2, R, T - 0.6),
@@ -298,15 +302,23 @@ function frameS(mb, cx, cz, W, H, n, orient, fc, sk, recs = [], win = 0) {
     ring(W / 2 - 0.7, H / 2 - 0.7, R - 0.7, T)
   ];
   sanLoft(mb, outer, fc, false, false);
+  if (win > 71) {
+    const L = ((n - 1) * 71 + win) / 2,
+      [a, b] = orient === 'v' ? [win / 2, L] : [L, win / 2];
+    const w0 = ring(a, b, 1, T);
+    sanStrip(mb, outer[outer.length - 1], w0, fc);
+    sanLoft(mb, [w0, ring(a, b, 1, 0)], fc, false, false);
+    mb.smooth(false);
+    return;
+  }
   const bw = orient === 'v' ? 35.5 : n * 35.5,
     bh = orient === 'v' ? n * 35.5 : 35.5;
   const bb = ring(bw, bh, 0, T);
   sanStrip(mb, outer[outer.length - 1], bb, fc);
   for (let i = 0; i < n; i++) {
     const o = (i - (n - 1) / 2) * 71;
-    const M = recs[i] && recs[i].meta,
-      wa = win ? win / 2 : M ? M.cover / 2 + WIN_GAP : 28.7,
-      wr = M ? M.coverR + WIN_GAP : st.r + 0.6;
+    const wa = win / 2,
+      wr = 1.8;
     const ux = orient === 'v' ? 0 : o,
       vz = orient === 'v' ? -o : 0;
     const rg = (a, b, r, w) => fRing(cx, cz, rrRing2(cx + ux, cz + vz, a, b, r, w));
@@ -329,11 +341,12 @@ function frameModel(mb, rec, b, n, z, fc) {
   if (!ready || !lite) {
     mb.lod(ready ? 'f' : '');
     const v = b.orient === 'v';
-    frameS(mb, 0, z, v ? H : L, v ? L : H, n, v ? 'v' : 'h', fc, 'atlas', [], rec.meta.win);
+    frameS(mb, 0, z, v ? H : L, v ? L : H, n, v ? 'v' : 'h', fc, rec.meta.win, rec.meta.front);
   }
   mb.lod('');
 }
 export function blkMeshes(e) {
+  if (serKey(e.blk) === 'bt') return btMeshes(e);
   const b = blkNorm(e.blk),
     n = Math.max(1, b.posts | 0),
     z = e.z || 0,
@@ -360,11 +373,7 @@ export function blkMeshes(e) {
       fc
     );
   const lib = frameRec(b);
-  if (lib && !ownFrame) frameModel(mb, lib, b, n, z, fc);
-  else if (sk !== 'flush' && !ownFrame) {
-    if (b.orient === 'v') frameS(mb, 0, z, 85, Wd, n, 'v', fc, own ? 'atlas' : sk, recs);
-    else frameS(mb, 0, z, Wd, 85, n, 'h', fc, own ? 'atlas' : sk, recs);
-  }
+  if (lib && !ownFrame && !blkMono(b)) frameModel(mb, lib, b, n, z, fc);
   for (let i = 0; i < n; i++) {
     const k = b.mods[i] || 'blank';
     const o = (i - (n - 1) / 2) * P_;
@@ -379,7 +388,7 @@ export function blkMeshes(e) {
     if (recs[i]) {
       const sink = mechSink(b, recs[i], st.top, box);
       mechModel(mb, cx, cz, mechs[i], { mc, sink, back: !!box && (e.host != null || !e.id) });
-      if (k === 'sc') lidIP44(mb, cx, cz, recs[i].meta.front - sink);
+      if (k === 'sc' && !recs[i].meta.ser) lidIP44(mb, cx, cz, recs[i].meta.front - sink);
       continue;
     }
     {
@@ -413,17 +422,18 @@ export function blkBoxes3D(e) {
   return mb;
 }
 export function blkSpec(e, put) {
+  if (serKey(e.blk) === 'bt') return btSpec(e, put);
   blkNorm(e.blk);
   const b = e.blk,
     n = Math.max(1, b.posts | 0);
   const S_ = 'Электроустановочные изделия (модульно)';
   const sk = serKey(b);
   const serN = sk === 'own' ? skinsName() : b.series;
-  const row = sk === 'atlas' ? frameColRow(b) : null,
+  const row = sk === 'atlas' || (sk === 'gal' && b.fmat === 'plastic') ? frameColRow(b) : null,
     fart = frameArt(b),
-    ser = sk === 'atlas' && b.frame && b.frame !== 'std' ? 'Schneider ' + frameRec(b).series : serN;
+    ser = (sk === 'atlas' || sk === 'gal') && b.frame && b.frame !== 'std' ? 'Schneider ' + frameRec(b).series : serN;
   const fr = row ? row.n : b.fcol === 'как механизм' ? b.col : b.fcol === 'свой' ? 'по образцу' : b.fcol;
-  if (sk !== 'flush')
+  if (sk !== 'flush' && !blkMono(b))
     put(
       S_,
       'fr' + n + b.orient + b.series + fr + b.fmat + (b.frame && b.frame !== 'std' ? b.frame : ''),
@@ -438,19 +448,31 @@ export function blkSpec(e, put) {
     );
   b.mods.slice(0, n).forEach((k, i) => {
     const art = mechArt(b, i),
-      q = art ? postMech(b, i) : null,
+      m = postMech(b, i),
+      q = art ? m : null,
+      ad = sk === 'gal' && m && m.rec.meta.adapter && mech44Art(b, k) == null,
       ip = art && mech44Art(b, k);
     // a chosen version is called as in the catalogue («Выключатель 1-клавишный с подсветкой»)
     const name = q && q.a.mod && !ip ? q.a.name : (MODK[k] || {}).n + (ip && !/IP44/.test(MODK[k].n) ? ' IP44' : '');
     put(
       S_,
       'm' + k + b.series + b.col + art,
-      { name: `${name} · ${serN}, ${b.col}${art ? ', ' + art : ''}`, u: 'шт' },
+      { name: `${name} · ${ad ? 'Schneider AtlasDesign' : serN}, ${b.col}${art ? ', ' + art : ''}`, u: 'шт' },
       r => {
         r.q++;
         r.ids.push(e.id);
       }
     );
+    if (ad)
+      put(
+        S_,
+        'gal-adapter' + b.col,
+        { name: `Адаптер для механизма AtlasDesign · ${serN}, ${b.col}, ${adapterArt(b)}`, u: 'шт' },
+        r => {
+          r.q++;
+          r.ids.push(e.id);
+        }
+      );
   });
   if (sk === 'flush')
     put(S_, 'flush' + n, { name: 'Монтажная коробка скрытого монтажа под шпаклёвку (на пост)', u: 'шт' }, r => {

@@ -585,7 +585,13 @@ export function passPrism(mb, poly, z0, z1, col, cuts) {
     const one = passTube(c, F, z0, z1, M);
     if (one === 0) continue; // the channel does not touch the piece
     if (!one) hard.push(c);
-    else tubes.push(one);
+    else tubes.push(Object.assign(one, { c }));
+  }
+  // holes one strip cannot hold: the channels in the way are subtracted as solids
+  for (let t = stripClash(F, tubes); t; t = stripClash(F, tubes)) {
+    tubes.splice(tubes.indexOf(t), 1);
+    for (const f of F) if (f) f.holes = f.holes.filter(h => !t.hs.includes(h));
+    hard.push(t.c);
   }
   const draw = () => passPrismDraw(mb, poly, z0, z1, col, F, tubes);
   if (!hard.length) {
@@ -600,6 +606,43 @@ export function passPrism(mb, poly, z0, z1, col, cuts) {
 }
 /** The margin of the rectangle a row of niches is set into on the face of a wall, mm. */
 const ROW_MARGIN = 2;
+/** The holes of a face that stand over one another, directly or through a third one: every group takes one strip (faceStrips). */
+function holeGroups(holes) {
+  const G = [];
+  for (const h of holes.slice().sort((p, q) => p.s0 - q.s0)) {
+    const g = G[G.length - 1];
+    if (g && h.s0 < g.s1 + 1) {
+      g.holes.push(h);
+      g.s1 = Math.max(g.s1, h.s1);
+    } else G.push({ s0: h.s0, s1: h.s1, holes: [h] });
+  }
+  return G;
+}
+/**
+ * A strip is divided by height only: two holes side by side may come into one group through a third one over or under both of them, and no division parts them
+ * (their triangles would lie one over another). The channel to take off the face then: the one without which the group falls apart, else one of the two.
+ * @param {Array<object|null>} F faces with their holes
+ * @param {object[]} tubes channels (passTube), `hs` — their holes
+ * @returns {object|null} a channel; null — every face can be drawn
+ */
+function stripClash(F, tubes) {
+  const pair = L => {
+    const Z = L.slice().sort((p, q) => p.z0 - q.z0);
+    for (let i = 1; i < Z.length; i++) if (Z[i].z0 < Z[i - 1].z1) return [Z[i - 1], Z[i]];
+    return null;
+  };
+  const bad = L => holeGroups(L).some(g => pair(g.holes));
+  for (const f of F) {
+    if (!f || f.holes.length < 3) continue;
+    for (const g of holeGroups(f.holes)) {
+      const p = pair(g.holes);
+      if (!p) continue;
+      const h = g.holes.find(q => !bad(g.holes.filter(x => x !== q))) || p[1];
+      return tubes.find(t => t.hs.includes(h));
+    }
+  }
+  return null;
+}
 /**
  * The strips of a face: from the bottom to the top, side by side; a strip holds one hole or several ones standing one above another (then it
  * is divided by height between them, `cuts`). The sides of a strip carry the heights of the divisions of its neighbours (`l`, `r`), so the
@@ -610,14 +653,7 @@ const ROW_MARGIN = 2;
  * @returns {{s0:number, s1:number, z0:number, z1:number, holes:object[], cuts:number[], l:number[], r:number[]}[]}
  */
 function faceStrips(f, z0, z1) {
-  const G = [];
-  for (const h of f.holes.slice().sort((p, q) => p.s0 - q.s0)) {
-    const g = G[G.length - 1];
-    if (g && h.s0 < g.s1 + 1) {
-      g.holes.push(h);
-      g.s1 = Math.max(g.s1, h.s1);
-    } else G.push({ s0: h.s0, s1: h.s1, holes: [h] });
-  }
+  const G = holeGroups(f.holes);
   const S_ = G.map((g, i) => ({
     s0: i ? (G[i - 1].s1 + g.s0) / 2 : 0,
     s1: i < G.length - 1 ? (g.s1 + G[i + 1].s0) / 2 : f.L,
@@ -861,7 +897,7 @@ function passTube(c, F, z0, z1, M) {
     if (!hi || !ho) return null;
     F[fin].holes.push(hi);
     if (!floor) F[fout].holes.push(ho);
-    return { In, Out, o: fr.o, d, floor, row: !!c.row, end: c.row ? c.row.end : 0 };
+    return { In, Out, hs: [hi, ho], o: fr.o, d, floor, row: !!c.row, end: c.row ? c.row.end : 0 };
   }
 }
 /** Draws a piece of a wall with the holes of its channels (the faces `F` with their holes, the rings `tubes`): see passPrism. */

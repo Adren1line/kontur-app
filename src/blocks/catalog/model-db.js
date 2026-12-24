@@ -1295,7 +1295,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 332676,
+    o: 450972,
     n: 6848
   },
   {
@@ -1366,7 +1366,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 339524,
+    o: 457820,
     n: 32368
   },
   {
@@ -1432,7 +1432,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 371892,
+    o: 490188,
     n: 8448
   },
   {
@@ -1489,7 +1489,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 380340,
+    o: 498636,
     n: 4076
   },
   {
@@ -1557,7 +1557,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 384416,
+    o: 502712,
     n: 17196
   },
   {
@@ -1590,7 +1590,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 0,
+    o: 7708,
     n: 27712
   },
   {
@@ -1670,8 +1670,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 401612,
+    pk: 'electrical-mech',
+    o: 0,
     n: 36580
   },
   {
@@ -1704,7 +1704,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 27712,
+    o: 35420,
     n: 22716
   },
   {
@@ -1814,8 +1814,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 373664,
+    pk: 'electrical-mech-bt',
+    o: 360900,
     n: 13576
   },
   {
@@ -1951,8 +1951,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 387240,
+    pk: 'electrical-mech-bt',
+    o: 374476,
     n: 20660
   },
   {
@@ -2067,8 +2067,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 407900,
+    pk: 'electrical-mech-bt',
+    o: 395136,
     n: 17616
   },
   {
@@ -2133,8 +2133,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 425516,
+    pk: 'electrical-mech-bt',
+    o: 412752,
     n: 22584
   },
   {
@@ -2178,8 +2178,8 @@ export const LIBMODELS = [
       insert: [77.2, 148.4]
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 448100,
+    pk: 'electrical-mech-bt',
+    o: 435336,
     n: 20056
   },
   {
@@ -2302,8 +2302,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 468156,
+    pk: 'electrical-mech-bt',
+    o: 455392,
     n: 17776
   },
   {
@@ -2369,8 +2369,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 438192,
+    pk: 'electrical-mech',
+    o: 36580,
     n: 12976
   },
   {
@@ -2439,8 +2439,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 451168,
+    pk: 'electrical-mech',
+    o: 49556,
     n: 20100
   },
   {
@@ -2536,8 +2536,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 471268,
+    pk: 'electrical-mech',
+    o: 69656,
     n: 14440
   },
   {
@@ -2625,8 +2625,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 485708,
+    pk: 'electrical-mech',
+    o: 84096,
     n: 18020
   },
   {
@@ -2699,7 +2699,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 0,
+    o: 102116,
     n: 74776
   },
   {
@@ -2820,7 +2820,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 74776,
+    o: 176892,
     n: 52620
   },
   {
@@ -2967,7 +2967,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 127396,
+    o: 229512,
     n: 20784
   },
   {
@@ -3101,7 +3101,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 148180,
+    o: 250296,
     n: 20568
   },
   {
@@ -3195,7 +3195,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 168748,
+    o: 270864,
     n: 19708
   },
   {
@@ -3270,7 +3270,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 188456,
+    o: 290572,
     n: 44912
   },
   {
@@ -3343,7 +3343,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 233368,
+    o: 335484,
     n: 20992
   },
   {
@@ -3410,7 +3410,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 254360,
+    o: 356476,
     n: 17304
   },
   {
@@ -3481,7 +3481,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 271664,
+    o: 373780,
     n: 24924
   },
   {
@@ -3594,7 +3594,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 296588,
+    o: 398704,
     n: 41864
   },
   {
@@ -3702,7 +3702,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 338452,
+    o: 440568,
     n: 35212
   },
   {
@@ -20703,6 +20703,2335 @@ export const LIBMODELS = [
     n: 72304
   },
   {
+    id: 'bt-502e',
+    section: 'electrical',
+    type: 'backbox-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: '502E',
+    name: 'Подрозетник BTicino 502E на 2 модуля, для кирпича и бетона (70 × 70 × 50 мм)',
+    def: false,
+    file: 'bt-502e.kmb',
+    bbox: [-35.5, -52.7, -35.4, 35.5, 0, 35.4],
+    tris: 3740,
+    parts: ['body', 'koL1', 'koL2', 'koR1', 'koR2', 'koT1', 'koT2', 'koB1', 'koB2', 'koD1', 'koD2', 'koD3', 'koD4'],
+    meta: {
+      mark: '502e',
+      label: 'BTicino 502E — 70 × 70 × 50',
+      col: '#d8c23c',
+      wall: 'solid',
+      mods: 2,
+      use: 'std',
+      w: 70.8,
+      h: 71,
+      dep: 48,
+      nicheDep: 54,
+      pitch: 0,
+      niche: 71,
+      screws: [
+        [30, 0],
+        [-30, 0],
+        [0, 30],
+        [0, -30]
+      ],
+      ko: [
+        {
+          id: 'koL1',
+          p: [-34, -26, -16],
+          dir: [-1, 0, 0],
+          d: 20
+        },
+        {
+          id: 'koL2',
+          p: [-34, -26, 16],
+          dir: [-1, 0, 0],
+          d: 20
+        },
+        {
+          id: 'koR1',
+          p: [34, -26, -16],
+          dir: [1, 0, 0],
+          d: 20
+        },
+        {
+          id: 'koR2',
+          p: [34, -26, 16],
+          dir: [1, 0, 0],
+          d: 20
+        },
+        {
+          id: 'koT1',
+          p: [16, -26, 34],
+          dir: [0, 0, 1],
+          d: 20
+        },
+        {
+          id: 'koT2',
+          p: [-16, -26, 34],
+          dir: [0, 0, 1],
+          d: 20
+        },
+        {
+          id: 'koB1',
+          p: [16, -26, -34],
+          dir: [0, 0, -1],
+          d: 20
+        },
+        {
+          id: 'koB2',
+          p: [-16, -26, -34],
+          dir: [0, 0, -1],
+          d: 20
+        },
+        {
+          id: 'koD1',
+          p: [14.2, -52.7, -19.6],
+          dir: [0, -1, 0],
+          d: 20
+        },
+        {
+          id: 'koD2',
+          p: [14.2, -52.7, 19.6],
+          dir: [0, -1, 0],
+          d: 20
+        },
+        {
+          id: 'koD3',
+          p: [-14.2, -52.7, -19.6],
+          dir: [0, -1, 0],
+          d: 20
+        },
+        {
+          id: 'koD4',
+          p: [-14.2, -52.7, 19.6],
+          dir: [0, -1, 0],
+          d: 20
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-backbox',
+    o: 224476,
+    n: 36412
+  },
+  {
+    id: 'bt-503e',
+    section: 'electrical',
+    type: 'backbox-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: '503E',
+    name: 'Подрозетник BTicino 503E на 3 модуля, для кирпича и бетона (108 × 74 × 53,5 мм)',
+    def: false,
+    file: 'bt-503e.kmb',
+    bbox: [-37, -51.3, -53.5, 37, 0, 53.5],
+    tris: 2404,
+    parts: [
+      'body',
+      'clip',
+      'koT1',
+      'koT2',
+      'koT3',
+      'koB1',
+      'koB2',
+      'koB3',
+      'koL1',
+      'koL2',
+      'koR1',
+      'koR2',
+      'koD1',
+      'koD2'
+    ],
+    meta: {
+      mark: '503e',
+      label: 'BTicino 503E — 108 × 74 × 53,5',
+      col: '#d8c23c',
+      wall: 'solid',
+      mods: 3,
+      use: 'std',
+      w: 107,
+      h: 74,
+      dep: 50,
+      nicheDep: 53,
+      pitch: 0,
+      niche: 107,
+      screws: [
+        [41.75, 0],
+        [-41.75, 0]
+      ],
+      ko: [
+        {
+          id: 'koT1',
+          p: [-36, -36.1, -25.9],
+          dir: [-1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koT2',
+          p: [-36, -36.1, 0],
+          dir: [-1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koT3',
+          p: [-36, -36.1, 25.9],
+          dir: [-1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koB1',
+          p: [36, -36.1, -25.9],
+          dir: [1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koB2',
+          p: [36, -36.1, 0],
+          dir: [1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koB3',
+          p: [36, -36.1, 25.9],
+          dir: [1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koL1',
+          p: [17.7, -38.6, 49.4],
+          dir: [0, 0, 1],
+          d: 20
+        },
+        {
+          id: 'koL2',
+          p: [-17.7, -38.6, 49.4],
+          dir: [0, 0, 1],
+          d: 20
+        },
+        {
+          id: 'koR1',
+          p: [17.7, -38.6, -49.4],
+          dir: [0, 0, -1],
+          d: 20
+        },
+        {
+          id: 'koR2',
+          p: [-17.7, -38.6, -49.4],
+          dir: [0, 0, -1],
+          d: 20
+        },
+        {
+          id: 'koD1',
+          p: [0, -51.3, 25],
+          dir: [0, -1, 0],
+          d: 25
+        },
+        {
+          id: 'koD2',
+          p: [0, -51.3, -25],
+          dir: [0, -1, 0],
+          d: 25
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-backbox',
+    o: 260888,
+    n: 24592
+  },
+  {
+    id: 'bt-504e',
+    section: 'electrical',
+    type: 'backbox-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: '504E',
+    name: 'Подрозетник BTicino 504E на 4 модуля, для кирпича и бетона (133 × 74 × 53,5 мм)',
+    def: false,
+    file: 'bt-504e.kmb',
+    bbox: [-37, -51.3, -66, 37, 0, 66],
+    tris: 2644,
+    parts: [
+      'body',
+      'clip',
+      'koT1',
+      'koT2',
+      'koT3',
+      'koT4',
+      'koB1',
+      'koB2',
+      'koB3',
+      'koB4',
+      'koL1',
+      'koL2',
+      'koR1',
+      'koR2',
+      'koD1',
+      'koD2'
+    ],
+    meta: {
+      mark: '504e',
+      label: 'BTicino 504E — 133 × 74 × 53,5',
+      col: '#d8c23c',
+      wall: 'solid',
+      mods: 4,
+      use: 'std',
+      w: 132,
+      h: 74,
+      dep: 50,
+      nicheDep: 53,
+      pitch: 0,
+      niche: 132,
+      screws: [
+        [54.25, 0],
+        [-54.25, 0]
+      ],
+      ko: [
+        {
+          id: 'koT1',
+          p: [-36, -36.1, -39],
+          dir: [-1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koT2',
+          p: [-36, -36.1, -13],
+          dir: [-1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koT3',
+          p: [-36, -36.1, 13],
+          dir: [-1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koT4',
+          p: [-36, -36.1, 39],
+          dir: [-1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koB1',
+          p: [36, -36.1, -39],
+          dir: [1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koB2',
+          p: [36, -36.1, -13],
+          dir: [1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koB3',
+          p: [36, -36.1, 13],
+          dir: [1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koB4',
+          p: [36, -36.1, 39],
+          dir: [1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koL1',
+          p: [17.7, -38.6, 61.9],
+          dir: [0, 0, 1],
+          d: 20
+        },
+        {
+          id: 'koL2',
+          p: [-17.7, -38.6, 61.9],
+          dir: [0, 0, 1],
+          d: 20
+        },
+        {
+          id: 'koR1',
+          p: [17.7, -38.6, -61.9],
+          dir: [0, 0, -1],
+          d: 20
+        },
+        {
+          id: 'koR2',
+          p: [-17.7, -38.6, -61.9],
+          dir: [0, 0, -1],
+          d: 20
+        },
+        {
+          id: 'koD1',
+          p: [0, -51.3, 34],
+          dir: [0, -1, 0],
+          d: 25
+        },
+        {
+          id: 'koD2',
+          p: [0, -51.3, -34],
+          dir: [0, -1, 0],
+          d: 25
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-backbox',
+    o: 285480,
+    n: 27140
+  },
+  {
+    id: 'bt-506l',
+    section: 'electrical',
+    type: 'backbox-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: '506L',
+    name: 'Подрозетник BTicino 506L на 6 модулей, для кирпича и бетона (183,5 × 90 × 53,5 мм)',
+    def: false,
+    file: 'bt-506l.kmb',
+    bbox: [-45, -51.3, -93, 45, 0, 93],
+    tris: 3068,
+    parts: [
+      'body',
+      'clip',
+      'koT1',
+      'koT2',
+      'koT3',
+      'koT4',
+      'koT5',
+      'koB1',
+      'koB2',
+      'koB3',
+      'koB4',
+      'koB5',
+      'koL1',
+      'koL2',
+      'koR1',
+      'koR2',
+      'koD1',
+      'koD2'
+    ],
+    meta: {
+      mark: '506l',
+      label: 'BTicino 506L — 183,5 × 90 × 53,5',
+      col: '#d8c23c',
+      wall: 'solid',
+      mods: 6,
+      use: 'std',
+      w: 186,
+      h: 90,
+      dep: 50,
+      nicheDep: 53,
+      pitch: 0,
+      niche: 186,
+      screws: [
+        [50, 30],
+        [50, -30],
+        [-50, 30],
+        [-50, -30]
+      ],
+      ko: [
+        {
+          id: 'koT1',
+          p: [-36, -36.1, -28.7],
+          dir: [-1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koT2',
+          p: [-36, -36.1, 0],
+          dir: [-1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koT3',
+          p: [-36, -36.1, 28.7],
+          dir: [-1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koT4',
+          p: [-36, -38.6, 69.5],
+          dir: [-1, 0, 0],
+          d: 20
+        },
+        {
+          id: 'koT5',
+          p: [-36, -38.6, -69.5],
+          dir: [-1, 0, 0],
+          d: 20
+        },
+        {
+          id: 'koB1',
+          p: [36, -36.1, -28.7],
+          dir: [1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koB2',
+          p: [36, -36.1, 0],
+          dir: [1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koB3',
+          p: [36, -36.1, 28.7],
+          dir: [1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'koB4',
+          p: [36, -38.6, 69.5],
+          dir: [1, 0, 0],
+          d: 20
+        },
+        {
+          id: 'koB5',
+          p: [36, -38.6, -69.5],
+          dir: [1, 0, 0],
+          d: 20
+        },
+        {
+          id: 'koL1',
+          p: [14, -38.6, 88],
+          dir: [0, 0, 1],
+          d: 20
+        },
+        {
+          id: 'koL2',
+          p: [-14, -38.6, 88],
+          dir: [0, 0, 1],
+          d: 20
+        },
+        {
+          id: 'koR1',
+          p: [14, -38.6, -88],
+          dir: [0, 0, -1],
+          d: 20
+        },
+        {
+          id: 'koR2',
+          p: [-14, -38.6, -88],
+          dir: [0, 0, -1],
+          d: 20
+        },
+        {
+          id: 'koD1',
+          p: [0, -51.3, 49],
+          dir: [0, -1, 0],
+          d: 25
+        },
+        {
+          id: 'koD2',
+          p: [0, -51.3, -49],
+          dir: [0, -1, 0],
+          d: 25
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-backbox',
+    o: 312620,
+    n: 31388
+  },
+  {
+    id: 'bt-blank',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4950',
+    name: 'Заглушка Living Now',
+    def: false,
+    file: 'bt-blank.kmb',
+    bbox: [-22.45, -12, -43, 22.45, 9.7, 43],
+    tris: 716,
+    parts: ['cover1', 'cover2', 'half', 'body'],
+    meta: {
+      mods: ['blank'],
+      front: 1.5,
+      back: 12,
+      wireGap: 7,
+      groups: {
+        face: ['cover1', 'cover2'],
+        plate: ['half'],
+        back: ['body']
+      },
+      opt: ['cover1', 'cover2', 'half'],
+      tint: [],
+      arts: [
+        {
+          k: 'K4950',
+          mod: 'blank',
+          w: 1,
+          art: 'K4950',
+          name: 'Заглушка 1 модуль',
+          back: 12,
+          cover: 'K•00',
+          parts: ['cover1']
+        },
+        {
+          k: 'K4950-2',
+          mod: 'blank',
+          w: 2,
+          art: 'K4950',
+          name: 'Заглушка 1 модуль',
+          back: 12,
+          cover: 'K•00M2',
+          parts: ['cover2', 'half'],
+          extra: [['K4949', 2, 'Заглушка 1/2 модуля Living Now']]
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 0,
+    n: 7484
+  },
+  {
+    id: 'bt-cable',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4953',
+    name: 'Вывод кабеля Living Now',
+    def: false,
+    file: 'bt-cable.kmb',
+    bbox: [-22.45, -17.9, -43, 22.45, 10, 43],
+    tris: 1300,
+    parts: ['cover1', 'cover2', 'half', 'body', 'plug', 'cav'],
+    meta: {
+      mods: ['cable'],
+      front: 10,
+      back: 18,
+      wireGap: 7,
+      groups: {
+        face: ['cover1', 'cover2'],
+        plate: ['half'],
+        back: ['body'],
+        inner: ['plug', 'cav']
+      },
+      opt: ['cover1', 'cover2', 'half'],
+      tint: [],
+      arts: [
+        {
+          k: 'K4953',
+          mod: 'cable',
+          w: 1,
+          art: 'K4953',
+          name: 'Вывод кабеля Ø9',
+          back: 18,
+          cover: 'K•08',
+          parts: ['cover1']
+        },
+        {
+          k: 'K4953-2',
+          mod: 'cable',
+          w: 2,
+          art: 'K4953',
+          name: 'Вывод кабеля Ø9',
+          back: 18,
+          cover: 'K•08M2',
+          parts: ['cover2', 'half'],
+          extra: [['K4949', 2, 'Заглушка 1/2 модуля Living Now']]
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 7484,
+    n: 13040
+  },
+  {
+    id: 'bt-card',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4549',
+    name: 'Выключатель карточный Living Now',
+    def: false,
+    file: 'bt-card.kmb',
+    bbox: [-33.6, -31.45, -43, 33.6, 24.7, 43],
+    tris: 788,
+    parts: ['cover', 'cav', 'body', 'half', 'term'],
+    meta: {
+      mods: ['card'],
+      front: 24.7,
+      back: 31.5,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: ['cav'],
+        back: ['body', 'term'],
+        plate: ['half']
+      },
+      opt: [],
+      tint: [],
+      arts: [
+        {
+          k: 'K4549',
+          mod: 'card',
+          w: 3,
+          art: 'K4549',
+          name: 'Выключатель карточный',
+          back: 31.5,
+          cover: 'K•22',
+          parts: [],
+          extra: [['K4949', 2, 'Заглушка 1/2 модуля Living Now']]
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 20524,
+    n: 8244
+  },
+  {
+    id: 'bt-dimmer',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4418',
+    name: 'Светорегулятор Living Now',
+    def: false,
+    file: 'bt-dimmer.kmb',
+    bbox: [-22.45, -35.15, -43, 22.45, 9.75, 43],
+    tris: 1148,
+    parts: ['cover1', 'cover2', 'half', 'led', 'body', 'term', 'rock'],
+    meta: {
+      mods: ['dim'],
+      front: 2,
+      back: 35,
+      wireGap: 7,
+      groups: {
+        face: ['cover1', 'cover2', 'led'],
+        plate: ['half', 'rock'],
+        back: ['body', 'term']
+      },
+      opt: ['cover1', 'cover2', 'half'],
+      tint: [],
+      arts: [
+        {
+          k: 'K4418',
+          mod: 'dim',
+          w: 1,
+          art: 'K4418',
+          name: 'Светорегулятор нажимной, 3 провода, LED 150 Вт',
+          back: 35,
+          cover: 'K•01N',
+          parts: ['cover1']
+        },
+        {
+          k: 'K4418M2',
+          mod: 'dim',
+          w: 2,
+          art: 'K4418M2',
+          name: 'Светорегулятор нажимной, 3 провода, LED 150 Вт',
+          back: 35,
+          cover: 'K•01M2N',
+          parts: ['cover2', 'half']
+        },
+        {
+          k: 'K4419M2',
+          mod: 'dim',
+          w: 2,
+          art: 'K4419M2',
+          name: 'Светорегулятор нажимной, 2 провода, LED 150 Вт',
+          back: 35,
+          cover: 'K•01M2P',
+          parts: ['cover2', 'half']
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 28768,
+    n: 11924
+  },
+  {
+    id: 'bt-hdmi',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4284P',
+    name: 'Розетка HDMI Living Now',
+    def: false,
+    file: 'bt-hdmi.kmb',
+    bbox: [-11, -40, -43, 11, 9.7, 43],
+    tris: 672,
+    parts: ['cover1', 'body', 'pin', 'cav', 'cord'],
+    meta: {
+      mods: ['hdmi'],
+      front: 6.5,
+      back: 40,
+      wireGap: 7,
+      groups: {
+        face: ['cover1'],
+        back: ['body', 'cord'],
+        inner: ['pin', 'cav']
+      },
+      opt: ['cover1'],
+      tint: [],
+      arts: [
+        {
+          k: 'K4284P',
+          mod: 'hdmi',
+          w: 1,
+          art: 'K4284P',
+          name: 'Розетка HDMI с кабелем 15 см',
+          back: 40,
+          cover: 'K•14',
+          parts: ['cover1']
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 40692,
+    n: 7144
+  },
+  {
+    id: 'bt-k4702',
+    section: 'electrical',
+    type: 'mech-bt-sup',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4702',
+    name: 'Суппорт Living Now на 2 модуля K4702',
+    def: false,
+    file: 'bt-k4702.kmb',
+    bbox: [-38, -12, -36, 38, 6.3, 36],
+    tris: 2168,
+    parts: ['support', 'metal', 'screw'],
+    meta: {
+      mods: 2,
+      size: [76, 72],
+      front: 6.3,
+      back: 12
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 259588,
+    n: 20220
+  },
+  {
+    id: 'bt-k4703',
+    section: 'electrical',
+    type: 'mech-bt-sup',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4703',
+    name: 'Суппорт Living Now на 3 модуля K4703',
+    def: false,
+    file: 'bt-k4703.kmb',
+    bbox: [-56.5, -18.9, -36, 56.5, 2.9, 36],
+    tris: 1176,
+    parts: ['support', 'screw'],
+    meta: {
+      mods: 3,
+      size: [113, 72],
+      front: 2,
+      back: 17
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 279808,
+    n: 11120
+  },
+  {
+    id: 'bt-k4704',
+    section: 'electrical',
+    type: 'mech-bt-sup',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4704',
+    name: 'Суппорт Living Now на 4 модуля K4704',
+    def: false,
+    file: 'bt-k4704.kmb',
+    bbox: [-67.75, -18.9, -36, 67.75, 2.9, 36],
+    tris: 1272,
+    parts: ['support', 'screw'],
+    meta: {
+      mods: 4,
+      size: [135.5, 72],
+      front: 2,
+      back: 17
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 290928,
+    n: 11988
+  },
+  {
+    id: 'bt-k4706',
+    section: 'electrical',
+    type: 'mech-bt-sup',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4706',
+    name: 'Суппорт Living Now на 6 модулей K4706',
+    def: false,
+    file: 'bt-k4706.kmb',
+    bbox: [-93.5, -17.9, -36, 93.5, 3.9, 36],
+    tris: 2024,
+    parts: ['support', 'screw'],
+    meta: {
+      mods: 6,
+      size: [187, 72],
+      front: 3,
+      back: 17
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 302916,
+    n: 18756
+  },
+  {
+    id: 'bt-pb502n',
+    section: 'electrical',
+    type: 'backbox-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'PB502N',
+    name: 'Подрозетник BTicino PB502N на 2 модуля, для гипсокартона (Ø71 × 50,5 мм)',
+    def: false,
+    file: 'bt-pb502n.kmb',
+    bbox: [-35.5, -50, -35.5, 35.5, 0, 35.5],
+    tris: 1580,
+    parts: ['body', 'ko1', 'ko2', 'ko3', 'ko4'],
+    meta: {
+      mark: 'pb502n',
+      label: 'BTicino PB502N — Ø71 × 50,5',
+      col: '#4b4d51',
+      wall: 'hollow',
+      mods: 2,
+      use: 'std',
+      w: 71,
+      h: 71,
+      dep: 48,
+      nicheDep: 52,
+      pitch: 0,
+      niche: 71,
+      screws: [
+        [30, 0],
+        [-30, 0],
+        [0, 30],
+        [0, -30]
+      ],
+      ko: [
+        {
+          id: 'ko1',
+          p: [-23.5, -34, 23.5],
+          dir: [-0.71, 0, 0.71],
+          d: 25
+        },
+        {
+          id: 'ko2',
+          p: [-23.5, -34, -23.5],
+          dir: [-0.71, 0, -0.71],
+          d: 20
+        },
+        {
+          id: 'ko3',
+          p: [23.5, -34, 23.5],
+          dir: [0.71, 0, 0.71],
+          d: 25
+        },
+        {
+          id: 'ko4',
+          p: [23.5, -34, -23.5],
+          dir: [0.71, 0, -0.71],
+          d: 20
+        }
+      ],
+      drill: {
+        d: 68,
+        n: 1,
+        step: 0
+      }
+    },
+    ports: [],
+    pk: 'electrical-backbox',
+    o: 344008,
+    n: 15376
+  },
+  {
+    id: 'bt-pb503n',
+    section: 'electrical',
+    type: 'backbox-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'PB503N',
+    name: 'Подрозетник BTicino PB503N на 3 модуля, для гипсокартона (110 × 71 × 52 мм)',
+    def: false,
+    file: 'bt-pb503n.kmb',
+    bbox: [-35.5, -52, -55, 35.5, 0.6, 55],
+    tris: 1460,
+    parts: ['body', 'ko1', 'ko2', 'ko3', 'ko4', 'clip'],
+    meta: {
+      mark: 'pb503n',
+      label: 'BTicino PB503N — 110 × 71 × 52',
+      col: '#4b4d51',
+      wall: 'hollow',
+      mods: 3,
+      use: 'std',
+      w: 110,
+      h: 71,
+      dep: 50,
+      nicheDep: 54,
+      pitch: 0,
+      niche: 110,
+      screws: [
+        [41.75, 0],
+        [-41.75, 0]
+      ],
+      ko: [
+        {
+          id: 'ko1',
+          p: [-24.8, -34, 45.3],
+          dir: [-0.71, 0, 0.71],
+          d: 25
+        },
+        {
+          id: 'ko2',
+          p: [-24.8, -34, -45.3],
+          dir: [-0.71, 0, -0.71],
+          d: 25
+        },
+        {
+          id: 'ko3',
+          p: [24.8, -34, 45.3],
+          dir: [0.71, 0, 0.71],
+          d: 25
+        },
+        {
+          id: 'ko4',
+          p: [24.8, -34, -45.3],
+          dir: [0.71, 0, -0.71],
+          d: 25
+        }
+      ],
+      drill: {
+        d: 68,
+        n: 2,
+        step: 41
+      }
+    },
+    ports: [],
+    pk: 'electrical-backbox',
+    o: 359384,
+    n: 14548
+  },
+  {
+    id: 'bt-pb504n',
+    section: 'electrical',
+    type: 'backbox-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'PB504N',
+    name: 'Подрозетник BTicino PB504N на 4 модуля, для гипсокартона (132,5 × 71 × 52 мм)',
+    def: false,
+    file: 'bt-pb504n.kmb',
+    bbox: [-35.5, -52, -66, 35.5, 0.6, 66],
+    tris: 1524,
+    parts: ['body', 'ko1', 'ko2', 'ko3', 'ko4', 'ko5', 'ko6', 'clip'],
+    meta: {
+      mark: 'pb504n',
+      label: 'BTicino PB504N — 132,5 × 71 × 52',
+      col: '#4b4d51',
+      wall: 'hollow',
+      mods: 4,
+      use: 'std',
+      w: 132,
+      h: 71,
+      dep: 50,
+      nicheDep: 54,
+      pitch: 0,
+      niche: 132,
+      screws: [
+        [54.25, 0],
+        [-54.25, 0]
+      ],
+      ko: [
+        {
+          id: 'ko1',
+          p: [-24.8, -34, 56.55],
+          dir: [-0.71, 0, 0.71],
+          d: 25
+        },
+        {
+          id: 'ko2',
+          p: [-24.8, -34, -56.55],
+          dir: [-0.71, 0, -0.71],
+          d: 25
+        },
+        {
+          id: 'ko3',
+          p: [24.8, -34, 56.55],
+          dir: [0.71, 0, 0.71],
+          d: 25
+        },
+        {
+          id: 'ko4',
+          p: [24.8, -34, -56.55],
+          dir: [0.71, 0, -0.71],
+          d: 25
+        },
+        {
+          id: 'ko5',
+          p: [-33.4, -34, 17],
+          dir: [-1, 0, 0],
+          d: 20
+        },
+        {
+          id: 'ko6',
+          p: [33.4, -34, -17],
+          dir: [1, 0, 0],
+          d: 20
+        }
+      ],
+      drill: {
+        d: 68,
+        n: 2,
+        step: 63.5
+      }
+    },
+    ports: [],
+    pk: 'electrical-backbox',
+    o: 373932,
+    n: 15500
+  },
+  {
+    id: 'bt-pb506n',
+    section: 'electrical',
+    type: 'backbox-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'PB506N',
+    name: 'Подрозетник BTicino PB506N на 6 модулей, для гипсокартона (183 × 71 × 52 мм)',
+    def: false,
+    file: 'bt-pb506n.kmb',
+    bbox: [-35.5, -52, -91.5, 35.5, 0.6, 91.5],
+    tris: 2092,
+    parts: ['body', 'ko1', 'ko2', 'ko3', 'ko4', 'ko5', 'ko6', 'clip'],
+    meta: {
+      mark: 'pb506n',
+      label: 'BTicino PB506N — 183 × 71 × 52',
+      col: '#4b4d51',
+      wall: 'hollow',
+      mods: 6,
+      use: 'std',
+      w: 183,
+      h: 71,
+      dep: 50,
+      nicheDep: 54,
+      pitch: 0,
+      niche: 183,
+      screws: [
+        [50, 30],
+        [50, -30],
+        [-50, 30],
+        [-50, -30]
+      ],
+      ko: [
+        {
+          id: 'ko1',
+          p: [-24.8, -34, 82.3],
+          dir: [-0.71, 0, 0.71],
+          d: 25
+        },
+        {
+          id: 'ko2',
+          p: [-24.8, -34, -82.3],
+          dir: [-0.71, 0, -0.71],
+          d: 25
+        },
+        {
+          id: 'ko3',
+          p: [24.8, -34, 82.3],
+          dir: [0.71, 0, 0.71],
+          d: 25
+        },
+        {
+          id: 'ko4',
+          p: [24.8, -34, -82.3],
+          dir: [0.71, 0, -0.71],
+          d: 25
+        },
+        {
+          id: 'ko5',
+          p: [-33.4, -34, 18],
+          dir: [-1, 0, 0],
+          d: 25
+        },
+        {
+          id: 'ko6',
+          p: [33.4, -34, -18],
+          dir: [1, 0, 0],
+          d: 25
+        }
+      ],
+      drill: {
+        d: 68,
+        n: 3,
+        step: 57.5
+      }
+    },
+    ports: [],
+    pk: 'electrical-backbox',
+    o: 389432,
+    n: 20656
+  },
+  {
+    id: 'bt-plate',
+    section: 'electrical',
+    type: 'mech-bt-frame',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'KA48••',
+    name: 'Рамка Living Now',
+    def: false,
+    file: 'bt-plate.kmb',
+    bbox: [-14.3, 0, -43, 14.3, 9.7, 43],
+    tris: 598,
+    parts: ['side', 'mid', 'bar'],
+    meta: {
+      module: 22.5,
+      side: 28.75,
+      mid: 26,
+      h: 86,
+      pitch: 71,
+      front: 9.7,
+      plates: {
+        bt: {
+          2: ['KA4802', 102.5, 10.7],
+          3: ['KA4803', 125, 9.7],
+          4: ['KA4804', 147.5, 9.7],
+          6: ['KA4806', 192.5, 10.7]
+        },
+        round: {
+          1: ['KA4802', 102.5, 10.7],
+          2: ['KA4802M2', 173.5, 11.3],
+          3: ['KA4802M3', 244.5, 11.3],
+          4: ['KA4802M4', 315.5, 11.3]
+        }
+      },
+      fin: [
+        {
+          code: 'KW',
+          n: 'белый',
+          col: '#f2f2ef',
+          mat: 'технополимер'
+        },
+        {
+          code: 'ZW',
+          n: 'золото',
+          col: '#cbb892',
+          mat: 'замак'
+        },
+        {
+          code: 'NW',
+          n: 'луна',
+          col: '#8b9496',
+          mat: 'замак'
+        },
+        {
+          code: 'DW',
+          n: 'лёд',
+          col: '#dcdde0',
+          mat: 'технополимер'
+        },
+        {
+          code: 'DA',
+          n: 'небо',
+          col: '#cbd6d2',
+          mat: 'технополимер'
+        },
+        {
+          code: 'MW',
+          n: 'пиксель',
+          col: '#e9e9e7',
+          mat: 'технополимер'
+        },
+        {
+          code: 'KM',
+          n: 'песочный',
+          col: '#cbc3b5',
+          mat: 'технополимер'
+        },
+        {
+          code: 'ZM',
+          n: 'медь',
+          col: '#b28e87',
+          mat: 'замак'
+        },
+        {
+          code: 'LM',
+          n: 'дуб',
+          col: '#a98863',
+          mat: 'дерево'
+        },
+        {
+          code: 'DM',
+          n: 'аура',
+          col: '#b8abb6',
+          mat: 'технополимер'
+        },
+        {
+          code: 'MM',
+          n: 'оптик',
+          col: '#bcafa4',
+          mat: 'технополимер'
+        },
+        {
+          code: 'KG',
+          n: 'чёрный',
+          col: '#343537',
+          mat: 'технополимер'
+        },
+        {
+          code: 'NG',
+          n: 'космос',
+          col: '#3c423c',
+          mat: 'замак'
+        },
+        {
+          code: 'ZG',
+          n: 'сталь',
+          col: '#9b9c9d',
+          mat: 'замак'
+        },
+        {
+          code: 'LG',
+          n: 'орех',
+          col: '#3a2c26',
+          mat: 'дерево'
+        },
+        {
+          code: 'DG',
+          n: 'ночь',
+          col: '#1f1b1e',
+          mat: 'технополимер'
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 253464,
+    n: 6124
+  },
+  {
+    id: 'bt-rca',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K•4269R',
+    name: 'Аудиорозетка 2×RCA Living Now',
+    def: false,
+    file: 'bt-rca.kmb',
+    bbox: [-22.45, -21.5, -43, 22.45, 9.7, 43],
+    tris: 1300,
+    parts: ['cover1', 'cover2', 'half', 'body', 'ring', 'white', 'cav', 'red'],
+    meta: {
+      mods: ['audio'],
+      front: 9.4,
+      back: 21.5,
+      wireGap: 7,
+      groups: {
+        face: ['cover1', 'cover2'],
+        plate: ['half'],
+        back: ['body'],
+        inner: ['ring', 'white', 'cav', 'red']
+      },
+      opt: ['cover1', 'cover2', 'half'],
+      tint: [],
+      arts: [
+        {
+          k: 'K•4269R',
+          mod: 'audio',
+          w: 1,
+          art: 'K•4269R',
+          name: 'Аудиорозетка 2×RCA',
+          back: 21.5,
+          cover: 'K•07',
+          parts: ['cover1']
+        },
+        {
+          k: 'K•4269R-2',
+          mod: 'audio',
+          w: 2,
+          art: 'K•4269R',
+          name: 'Аудиорозетка 2×RCA',
+          back: 21.5,
+          cover: 'K•07M2',
+          parts: ['cover2', 'half'],
+          extra: [['K4949', 2, 'Заглушка 1/2 модуля Living Now']]
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 47836,
+    n: 13420
+  },
+  {
+    id: 'bt-rj11',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K•4258RJ11',
+    name: 'Розетка RJ11 Living Now',
+    def: false,
+    file: 'bt-rj11.kmb',
+    bbox: [-22.45, -14, -43, 22.45, 10, 43],
+    tris: 876,
+    parts: ['cover1', 'cover2', 'half', 'insert', 'label', 'cav', 'pin'],
+    meta: {
+      mods: ['tel'],
+      front: 10,
+      back: 16,
+      wireGap: 7,
+      groups: {
+        face: ['cover1', 'cover2'],
+        plate: ['half'],
+        inner: ['insert', 'label', 'cav', 'pin']
+      },
+      opt: ['cover1', 'cover2', 'half'],
+      tint: ['insert'],
+      arts: [
+        {
+          k: 'K•4258RJ11',
+          mod: 'tel',
+          w: 1,
+          art: 'K•4258RJ11',
+          name: 'Розетка телефонная RJ11',
+          back: 16,
+          cover: 'K•07',
+          parts: ['cover1']
+        },
+        {
+          k: 'K•4258RJ11-2',
+          mod: 'tel',
+          w: 2,
+          art: 'K•4258RJ11',
+          name: 'Розетка телефонная RJ11',
+          back: 16,
+          cover: 'K•07M2',
+          parts: ['cover2', 'half'],
+          extra: [['K4949', 2, 'Заглушка 1/2 модуля Living Now']]
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 61256,
+    n: 9452
+  },
+  {
+    id: 'bt-rj45',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K•4279C6',
+    name: 'Розетка RJ45 Living Now',
+    def: false,
+    file: 'bt-rj45.kmb',
+    bbox: [-22.45, -31, -43, 22.45, 10, 43],
+    tris: 960,
+    parts: ['cover1', 'cover2', 'half', 'insert', 'label', 'cav', 'pin', 'body'],
+    meta: {
+      mods: ['rj'],
+      front: 10,
+      back: 31,
+      wireGap: 7,
+      groups: {
+        face: ['cover1', 'cover2'],
+        plate: ['half'],
+        inner: ['insert', 'label', 'cav', 'pin'],
+        back: ['body']
+      },
+      opt: ['cover1', 'cover2', 'half'],
+      tint: ['insert'],
+      arts: [
+        {
+          k: 'K•4279C6',
+          mod: 'rj',
+          w: 1,
+          art: 'K•4279C6',
+          name: 'Розетка RJ45 кат. 6 UTP',
+          back: 31,
+          cover: 'K•07',
+          parts: ['cover1']
+        },
+        {
+          k: 'K•4279C6-2',
+          mod: 'rj',
+          w: 2,
+          art: 'K•4279C6',
+          name: 'Розетка RJ45 кат. 6 UTP',
+          back: 31,
+          cover: 'K•07M2',
+          parts: ['cover2', 'half'],
+          extra: [['K4949', 2, 'Заглушка 1/2 модуля Living Now']]
+        },
+        {
+          k: 'K•4279C5E',
+          mod: 'rj',
+          w: 1,
+          art: 'K•4279C5E',
+          name: 'Розетка RJ45 кат. 5e UTP',
+          back: 31,
+          cover: 'K•07',
+          parts: ['cover1']
+        },
+        {
+          k: 'K•4279C5E-2',
+          mod: 'rj',
+          w: 2,
+          art: 'K•4279C5E',
+          name: 'Розетка RJ45 кат. 5e UTP',
+          back: 31,
+          cover: 'K•07M2',
+          parts: ['cover2', 'half'],
+          extra: [['K4949', 2, 'Заглушка 1/2 модуля Living Now']]
+        },
+        {
+          k: 'K•4279C6F',
+          mod: 'rj',
+          w: 1,
+          art: 'K•4279C6F',
+          name: 'Розетка RJ45 кат. 6 FTP',
+          back: 31,
+          cover: 'K•07',
+          parts: ['cover1']
+        },
+        {
+          k: 'K•4279C6S',
+          mod: 'rj',
+          w: 1,
+          art: 'K•4279C6S',
+          name: 'Розетка RJ45 кат. 6 STP',
+          back: 31,
+          cover: 'K•07',
+          parts: ['cover1']
+        },
+        {
+          k: 'K•4279C6A',
+          mod: 'rj',
+          w: 1,
+          art: 'K•4279C6A',
+          name: 'Розетка RJ45 кат. 6A UTP',
+          back: 31,
+          cover: 'K•07',
+          parts: ['cover1']
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 70708,
+    n: 10436
+  },
+  {
+    id: 'bt-shutter',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4027',
+    name: 'Выключатель жалюзи Living Now',
+    def: false,
+    file: 'bt-shutter.kmb',
+    bbox: [-22.45, -29.15, -43, 22.45, 9.75, 43],
+    tris: 1196,
+    parts: ['cover1', 'cover2', 'half', 'led', 'body', 'term', 'rock', 'mark'],
+    meta: {
+      mods: ['shut'],
+      front: 2,
+      back: 29,
+      wireGap: 7,
+      groups: {
+        face: ['cover1', 'cover2', 'led', 'mark'],
+        plate: ['half', 'rock'],
+        back: ['body', 'term']
+      },
+      opt: ['cover1', 'cover2', 'half'],
+      tint: [],
+      arts: [
+        {
+          k: 'K4027',
+          mod: 'shut',
+          w: 1,
+          art: 'K4027',
+          name: 'Выключатель жалюзи 1-0-2, 10 AX',
+          back: 29,
+          cover: 'K•06',
+          parts: ['cover1']
+        },
+        {
+          k: 'K4027-2',
+          mod: 'shut',
+          w: 2,
+          art: 'K4027',
+          name: 'Выключатель жалюзи 1-0-2, 10 AX',
+          back: 29,
+          cover: 'K•06M2',
+          parts: ['cover2', 'half'],
+          extra: [['K4949', 2, 'Заглушка 1/2 модуля Living Now']]
+        },
+        {
+          k: 'K4037N',
+          mod: 'shut',
+          w: 1,
+          art: 'K4037N',
+          name: 'Кнопка жалюзи двойная с блокировкой, 10 А',
+          back: 33,
+          cover: 'K•05',
+          parts: ['cover1']
+        },
+        {
+          k: 'K4037N-2',
+          mod: 'shut',
+          w: 2,
+          art: 'K4037N',
+          name: 'Кнопка жалюзи двойная с блокировкой, 10 А',
+          back: 33,
+          cover: 'K•05M2',
+          parts: ['cover2', 'half'],
+          extra: [['K4949', 2, 'Заглушка 1/2 модуля Living Now']]
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 81144,
+    n: 12556
+  },
+  {
+    id: 'bt-socket',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K•4141',
+    name: 'Розетка 2К+З 16 А Living Now',
+    def: false,
+    file: 'bt-socket.kmb',
+    bbox: [-33.6, -31.6, -43, 33.6, 10, 43],
+    tris: 3040,
+    parts: ['cover2', 'cover3', 'half', 'cup', 'cav', 'shutter', 'earth', 'body', 'term'],
+    meta: {
+      mods: ['s'],
+      front: 10,
+      back: 31.5,
+      wireGap: 7,
+      groups: {
+        face: ['cover2', 'cover3'],
+        plate: ['half'],
+        inner: ['cup', 'cav', 'shutter', 'earth'],
+        back: ['body', 'term']
+      },
+      opt: ['cover2', 'cover3', 'half'],
+      tint: ['cup'],
+      arts: [
+        {
+          k: 'K•4141',
+          mod: 's',
+          w: 2,
+          art: 'K•4141',
+          name: 'Розетка 2К+З 16 А, немецкий стандарт, винтовые клеммы',
+          back: 31.5,
+          cover: 'K•04',
+          parts: ['cover2']
+        },
+        {
+          k: 'K•4141-3',
+          mod: 's',
+          w: 3,
+          art: 'K•4141',
+          name: 'Розетка 2К+З 16 А, немецкий стандарт, винтовые клеммы',
+          back: 31.5,
+          cover: 'K•04M3',
+          parts: ['cover3', 'half'],
+          extra: [['K4949', 2, 'Заглушка 1/2 модуля Living Now']]
+        },
+        {
+          k: 'K•4141A',
+          mod: 's',
+          w: 2,
+          art: 'K•4141A',
+          name: 'Розетка 2К+З 16 А, немецкий стандарт, автоматические клеммы',
+          back: 31.5,
+          cover: 'K•04',
+          parts: ['cover2']
+        },
+        {
+          k: 'K•4141A-3',
+          mod: 's',
+          w: 3,
+          art: 'K•4141A',
+          name: 'Розетка 2К+З 16 А, немецкий стандарт, автоматические клеммы',
+          back: 31.5,
+          cover: 'K•04M3',
+          parts: ['cover3', 'half'],
+          extra: [['K4949', 2, 'Заглушка 1/2 модуля Living Now']]
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 93700,
+    n: 29488
+  },
+  {
+    id: 'bt-socketusb',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K•4140A16USB',
+    name: 'Розетка 2К+З с USB C Living Now',
+    def: false,
+    file: 'bt-socketusb.kmb',
+    bbox: [-22.45, -48.1, -43, 22.45, 10, 43],
+    tris: 2868,
+    parts: ['cover2', 'cup', 'cav', 'shutter', 'earth', 'body', 'term', 'usb'],
+    meta: {
+      mods: ['su'],
+      front: 10,
+      back: 48,
+      wireGap: 7,
+      groups: {
+        face: ['cover2'],
+        inner: ['cup', 'cav', 'shutter', 'earth', 'usb'],
+        back: ['body', 'term']
+      },
+      opt: ['cover2'],
+      tint: ['cup'],
+      arts: [
+        {
+          k: 'K•4140A16USB',
+          mod: 'su',
+          w: 2,
+          art: 'K•4140A16USB',
+          name: 'Розетка 2К+З 16 А с USB C 18 Вт',
+          back: 48,
+          cover: 'K•68',
+          parts: ['cover2']
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 123188,
+    n: 27680
+  },
+  {
+    id: 'bt-speaker',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K•4294',
+    name: 'Розетка для колонки Living Now',
+    def: false,
+    file: 'bt-speaker.kmb',
+    bbox: [-22.45, -20, -43, 22.45, 10.4, 43],
+    tris: 868,
+    parts: ['cover1', 'cover2', 'half', 'body', 'red', 'cav', 'black'],
+    meta: {
+      mods: ['audio'],
+      front: 10.4,
+      back: 20,
+      wireGap: 7,
+      groups: {
+        face: ['cover1', 'cover2'],
+        plate: ['half'],
+        back: ['body'],
+        inner: ['red', 'cav', 'black']
+      },
+      opt: ['cover1', 'cover2', 'half'],
+      tint: [],
+      arts: [
+        {
+          k: 'K•4294',
+          mod: 'audio',
+          w: 1,
+          art: 'K•4294',
+          name: 'Розетка для колонки, 2 зажима',
+          back: 20,
+          cover: 'K•07',
+          parts: ['cover1']
+        },
+        {
+          k: 'K•4294-2',
+          mod: 'audio',
+          w: 2,
+          art: 'K•4294',
+          name: 'Розетка для колонки, 2 зажима',
+          back: 20,
+          cover: 'K•07M2',
+          parts: ['cover2', 'half'],
+          extra: [['K4949', 2, 'Заглушка 1/2 модуля Living Now']]
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 150868,
+    n: 9356
+  },
+  {
+    id: 'bt-switch',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4001',
+    name: 'Выключатель, переключатель, кнопка Living Now',
+    def: false,
+    file: 'bt-switch.kmb',
+    bbox: [-22.45, -32.15, -43, 22.45, 9.75, 43],
+    tris: 1148,
+    parts: ['cover1', 'cover2', 'half', 'led', 'body', 'term', 'rock'],
+    meta: {
+      mods: ['btn', 'sw1', 'swp'],
+      front: 2,
+      back: 32,
+      wireGap: 7,
+      groups: {
+        face: ['cover1', 'cover2', 'led'],
+        plate: ['half', 'rock'],
+        back: ['body', 'term']
+      },
+      opt: ['cover1', 'cover2', 'half'],
+      tint: [],
+      arts: [
+        {
+          k: 'K4001',
+          mod: 'sw1',
+          w: 1,
+          art: 'K4001',
+          name: 'Выключатель 1-клавишный 10 AX',
+          back: 32,
+          cover: 'K•01',
+          parts: ['cover1']
+        },
+        {
+          k: 'K4001M2A',
+          mod: 'sw1',
+          w: 2,
+          art: 'K4001M2A',
+          name: 'Выключатель 1-клавишный 10 AX',
+          back: 32,
+          cover: 'K•01M2',
+          parts: ['cover2', 'half']
+        },
+        {
+          k: 'K4001A',
+          mod: 'sw1',
+          w: 1,
+          art: 'K4001A',
+          name: 'Выключатель 1-клавишный 10 AX, автоматические клеммы',
+          back: 32,
+          cover: 'K•01',
+          parts: ['cover1']
+        },
+        {
+          k: 'K4003',
+          mod: 'swp',
+          w: 1,
+          art: 'K4003',
+          name: 'Переключатель проходной 10 AX',
+          back: 32,
+          cover: 'K•01',
+          parts: ['cover1']
+        },
+        {
+          k: 'K4003M2A',
+          mod: 'swp',
+          w: 2,
+          art: 'K4003M2A',
+          name: 'Переключатель проходной 10 AX',
+          back: 32,
+          cover: 'K•01M2',
+          parts: ['cover2', 'half']
+        },
+        {
+          k: 'K4003A',
+          mod: 'swp',
+          w: 1,
+          art: 'K4003A',
+          name: 'Переключатель проходной 10 AX, автоматические клеммы',
+          back: 32,
+          cover: 'K•01',
+          parts: ['cover1']
+        },
+        {
+          k: 'K4005',
+          mod: 'btn',
+          w: 1,
+          art: 'K4005',
+          name: 'Кнопка 10 А, 1 НО',
+          back: 30,
+          cover: 'K•01',
+          parts: ['cover1']
+        },
+        {
+          k: 'K4005M2A',
+          mod: 'btn',
+          w: 2,
+          art: 'K4005M2A',
+          name: 'Кнопка 10 А, 1 НО',
+          back: 30,
+          cover: 'K•01M2',
+          parts: ['cover2', 'half']
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 160224,
+    n: 11924
+  },
+  {
+    id: 'bt-switch4',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4004',
+    name: 'Переключатель перекрёстный Living Now',
+    def: false,
+    file: 'bt-switch4.kmb',
+    bbox: [-22.45, -30.15, -43, 22.45, 9.75, 43],
+    tris: 1148,
+    parts: ['cover1', 'cover2', 'half', 'led', 'body', 'term', 'rock'],
+    meta: {
+      mods: ['swx'],
+      front: 2,
+      back: 30,
+      wireGap: 7,
+      groups: {
+        face: ['cover1', 'cover2', 'led'],
+        plate: ['half', 'rock'],
+        back: ['body', 'term']
+      },
+      opt: ['cover1', 'cover2', 'half'],
+      tint: [],
+      arts: [
+        {
+          k: 'K4004',
+          mod: 'swx',
+          w: 1,
+          art: 'K4004',
+          name: 'Переключатель перекрёстный 10 AX',
+          back: 30,
+          cover: 'K•01',
+          parts: ['cover1']
+        },
+        {
+          k: 'K4004-2',
+          mod: 'swx',
+          w: 2,
+          art: 'K4004',
+          name: 'Переключатель перекрёстный 10 AX',
+          back: 30,
+          cover: 'K•01M2',
+          parts: ['cover2', 'half'],
+          extra: [['K4949', 2, 'Заглушка 1/2 модуля Living Now']]
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 172148,
+    n: 11928
+  },
+  {
+    id: 'bt-tv',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4202D',
+    name: 'Розетка ТВ Living Now',
+    def: false,
+    file: 'bt-tv.kmb',
+    bbox: [-22.45, -22, -43, 22.45, 9.7, 43],
+    tris: 1420,
+    parts: ['cover1', 'cover2', 'half', 'body', 'plug', 'ring', 'cav', 'pin'],
+    meta: {
+      mods: ['tv'],
+      front: 9.2,
+      back: 22,
+      wireGap: 7,
+      groups: {
+        face: ['cover1', 'cover2'],
+        plate: ['half'],
+        back: ['body'],
+        inner: ['plug', 'ring', 'cav', 'pin']
+      },
+      opt: ['cover1', 'cover2', 'half'],
+      tint: [],
+      arts: [
+        {
+          k: 'K4202D',
+          mod: 'tv',
+          w: 1,
+          art: 'K4202D',
+          name: 'Розетка ТВ прямая, штекер Ø9,5',
+          back: 22,
+          cover: 'K•08',
+          parts: ['cover1']
+        },
+        {
+          k: 'K4202D-2',
+          mod: 'tv',
+          w: 2,
+          art: 'K4202D',
+          name: 'Розетка ТВ прямая, штекер Ø9,5',
+          back: 22,
+          cover: 'K•08M2',
+          parts: ['cover2', 'half'],
+          extra: [['K4949', 2, 'Заглушка 1/2 модуля Living Now']]
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 184076,
+    n: 14476
+  },
+  {
+    id: 'bt-tvf',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4202F',
+    name: 'Розетка ТВ F Living Now',
+    def: false,
+    file: 'bt-tvf.kmb',
+    bbox: [-22.45, -22, -43, 22.45, 9.7, 43],
+    tris: 2092,
+    parts: ['cover1', 'cover2', 'half', 'body', 'plug', 'ring', 'cav', 'pin'],
+    meta: {
+      mods: ['tv'],
+      front: 9.2,
+      back: 22,
+      wireGap: 7,
+      groups: {
+        face: ['cover1', 'cover2'],
+        plate: ['half'],
+        back: ['body'],
+        inner: ['plug', 'ring', 'cav', 'pin']
+      },
+      opt: ['cover1', 'cover2', 'half'],
+      tint: [],
+      arts: [
+        {
+          k: 'K4202F',
+          mod: 'tv',
+          w: 1,
+          art: 'K4202F',
+          name: 'Розетка ТВ, разъём F',
+          back: 22,
+          cover: 'K•08',
+          parts: ['cover1']
+        },
+        {
+          k: 'K4202F-2',
+          mod: 'tv',
+          w: 2,
+          art: 'K4202F',
+          name: 'Розетка ТВ, разъём F',
+          back: 22,
+          cover: 'K•08M2',
+          parts: ['cover2', 'half'],
+          extra: [['K4949', 2, 'Заглушка 1/2 модуля Living Now']]
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 198552,
+    n: 20528
+  },
+  {
+    id: 'bt-tvsat',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4214D',
+    name: 'Розетка ТВ + SAT Living Now',
+    def: false,
+    file: 'bt-tvsat.kmb',
+    bbox: [-22.45, -22, -43, 22.45, 9.7, 43],
+    tris: 2796,
+    parts: ['cover1', 'cover2', 'half', 'body', 'plug', 'ring', 'cav', 'pin'],
+    meta: {
+      mods: ['tv'],
+      front: 9.2,
+      back: 22,
+      wireGap: 7,
+      groups: {
+        face: ['cover1', 'cover2'],
+        plate: ['half'],
+        back: ['body'],
+        inner: ['plug', 'ring', 'cav', 'pin']
+      },
+      opt: ['cover1', 'cover2', 'half'],
+      tint: [],
+      arts: [
+        {
+          k: 'K4214D',
+          mod: 'tv',
+          w: 1,
+          art: 'K4214D',
+          name: 'Розетка ТВ + SAT',
+          back: 22,
+          cover: 'K•09',
+          parts: ['cover1']
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 219080,
+    n: 26900
+  },
+  {
+    id: 'bt-usbc',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K4192C',
+    name: 'Розетка USB C Living Now',
+    def: false,
+    file: 'bt-usbc.kmb',
+    bbox: [-11, -33, -43, 11, 9.7, 43],
+    tris: 692,
+    parts: ['cover1', 'body', 'usb', 'cav', 'pin', 'term'],
+    meta: {
+      mods: ['usb'],
+      front: 9.3,
+      back: 33,
+      wireGap: 7,
+      groups: {
+        face: ['cover1'],
+        back: ['body', 'term'],
+        inner: ['usb', 'cav', 'pin']
+      },
+      opt: ['cover1'],
+      tint: [],
+      arts: [
+        {
+          k: 'K4192C',
+          mod: 'usb',
+          w: 1,
+          art: 'K4192C',
+          name: 'Розетка USB C 20 Вт (зарядная)',
+          back: 33,
+          cover: 'K•11C',
+          parts: ['cover1']
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 245980,
+    n: 7484
+  },
+  {
     id: 'carezza-free',
     section: 'plumbing',
     type: 'bath',
@@ -21730,6 +24059,1759 @@ export const LIBMODELS = [
     pk: 'furniture-tvfix',
     o: 55592,
     n: 55556
+  },
+  {
+    id: 'gal-adapter',
+    section: 'electrical',
+    type: 'mech-part',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••08',
+    name: 'Адаптер для механизмов AtlasDesign',
+    def: false,
+    file: 'gal-adapter.kmb',
+    bbox: [-35.1, 1.6, -35.1, 35.1, 11.8, 35.1],
+    tris: 816,
+    parts: ['adapter'],
+    meta: {
+      ser: 'gal',
+      mods: [],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 11.8,
+      back: 0,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['adapter']
+      },
+      total: 9.5
+    },
+    ports: [],
+    pk: 'electrical-mech-part',
+    o: 0,
+    n: 7708
+  },
+  {
+    id: 'gal-cable',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••99',
+    name: 'Вывод кабеля ArtGallery',
+    def: false,
+    file: 'gal-cable.kmb',
+    bbox: [-35.45, 2.9, -35.45, 35.45, 17, 35.45],
+    tris: 332,
+    parts: ['lid', 'cover'],
+    meta: {
+      ser: 'gal',
+      mods: ['cable'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 17,
+      back: 11,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['lid', 'cover']
+      },
+      total: 28,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray']
+        },
+        {
+          id: 'atlas-cable',
+          parts: ['hold', 'clamp', 'term'],
+          sink: 0
+        }
+      ],
+      arts: [
+        {
+          k: '99',
+          art: 'GAL00••99',
+          name: 'Вывод кабеля',
+          mod: 'cable'
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 332676,
+    n: 3520
+  },
+  {
+    id: 'gal-cap',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••09',
+    name: 'Заглушка с суппортом ArtGallery',
+    def: false,
+    file: 'gal-cap.kmb',
+    bbox: [-35.45, 2.9, -35.45, 35.45, 10.4, 35.45],
+    tris: 300,
+    parts: ['cover'],
+    meta: {
+      ser: 'gal',
+      mods: ['blank'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 10.4,
+      back: 0,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover']
+      },
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew']
+        }
+      ],
+      arts: [
+        {
+          k: '09',
+          art: 'GAL00••09',
+          name: 'Заглушка с суппортом',
+          mod: 'blank'
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 336196,
+    n: 3080
+  },
+  {
+    id: 'gal-card',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••14S',
+    name: 'Выключатель карточный ArtGallery',
+    def: false,
+    file: 'gal-card.kmb',
+    bbox: [-35.1, 2.9, -35.1, 35.1, 15.8, 35.1],
+    tris: 264,
+    parts: ['cover', 'cav', 'led1', 'mark'],
+    meta: {
+      ser: 'gal',
+      mods: ['card'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 15.7,
+      back: 23,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: ['cav', 'led1', 'mark']
+      },
+      total: 38,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-switch1',
+          parts: ['cav', 'body', 'lever']
+        },
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'clawS', 'cscrewS']
+        }
+      ],
+      far: [[-28, 14.6, 28, 15.6, '#2f3236']],
+      arts: [
+        {
+          k: '14',
+          art: 'GAL00••14S',
+          name: 'Выключатель карточный',
+          mod: 'card',
+          sch: '1'
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 339276,
+    n: 3320
+  },
+  {
+    id: 'gal-dimmer',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••23',
+    name: 'Светорегулятор поворотно-нажимной ArtGallery',
+    def: false,
+    file: 'gal-dimmer.kmb',
+    bbox: [-35.45, -1, -35.45, 35.45, 16, 35.45],
+    tris: 1272,
+    parts: ['cover', 'knob', 'shaft'],
+    meta: {
+      ser: 'gal',
+      mods: ['dim'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 16,
+      back: 30.5,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover', 'knob'],
+        inner: ['shaft']
+      },
+      total: 46.5,
+      use: [
+        {
+          id: 'atlas-dimmer',
+          parts: ['supportD', 'body', 'term'],
+          sink: 0
+        },
+        {
+          id: 'atlas-chassis',
+          parts: ['mscrew']
+        }
+      ],
+      move: [
+        {
+          parts: ['knob'],
+          kind: 'turn',
+          axis: [0, 1, 0],
+          at: [0, 0, 0],
+          deg: [0, 270]
+        }
+      ],
+      far: [[-14, -14, 14, 14, '#c9ccce']],
+      arts: [
+        {
+          k: '23',
+          art: 'GAL00••23',
+          name: 'Светорегулятор 400 Вт',
+          mod: 'dim'
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 342596,
+    n: 12148
+  },
+  {
+    id: 'gal-frame',
+    section: 'electrical',
+    type: 'mech-frame',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00010n',
+    name: 'Рамка универсальная ArtGallery',
+    def: false,
+    file: 'gal-frame.kmb',
+    bbox: [-71, 0, -41.75, 41.75, 12, 41.75],
+    tris: 1012,
+    parts: ['frameL', 'frameM', 'frameR'],
+    meta: {
+      ser: 'gal',
+      key: 'std',
+      pitch: 71,
+      front: 12,
+      win: 71.4,
+      winR: 1,
+      h: 83.5,
+      posts: [1, 2, 3, 4, 5],
+      size: {
+        1: 83.5,
+        2: 154.5,
+        3: 225.5,
+        4: 296.5,
+        5: 367.5
+      },
+      seg: {
+        L: ['frameL'],
+        M: ['frameM'],
+        R: ['frameR']
+      },
+      cols: [
+        {
+          n: 'белый',
+          art: 'GAL00010n',
+          frame: '#f6f6f4'
+        },
+        {
+          n: 'алюминий',
+          art: 'GAL00030n',
+          frame: '#c4c5c8'
+        },
+        {
+          n: 'шампань',
+          art: 'GAL00050n',
+          frame: '#b9ab98'
+        },
+        {
+          n: 'мокко',
+          art: 'GAL00060n',
+          frame: '#6f6557'
+        },
+        {
+          n: 'грифель',
+          art: 'GAL00070n',
+          frame: '#566069'
+        },
+        {
+          n: 'сталь',
+          art: 'GAL00090n',
+          frame: '#9097a0'
+        },
+        {
+          n: 'карбон',
+          art: 'GAL00100n',
+          frame: '#2c2d2f'
+        },
+        {
+          n: 'аквамарин',
+          art: 'GAL00110n',
+          frame: '#2c4a68'
+        },
+        {
+          n: 'песочный',
+          art: 'GAL00120n',
+          frame: '#d2bdac'
+        },
+        {
+          n: 'лотос',
+          art: 'GAL00130n',
+          frame: '#efefee'
+        },
+        {
+          n: 'базальт',
+          art: 'GAL00140n',
+          frame: '#424344'
+        },
+        {
+          n: 'золото',
+          art: 'GAL00160n',
+          frame: '#ab9a63'
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 321672,
+    n: 10384
+  },
+  {
+    id: 'gal-frame-aqua',
+    section: 'electrical',
+    type: 'mech-frame',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery Aqua',
+    art: 'GAL44010n',
+    name: 'Рамка ArtGallery Aqua IP44',
+    def: false,
+    file: 'gal-frame-aqua.kmb',
+    bbox: [-71, 0, -41.75, 41.75, 13, 41.75],
+    tris: 1540,
+    parts: ['frameL', 'frameM', 'frameR', 'sealL', 'sealM', 'sealR'],
+    meta: {
+      ser: 'gal',
+      key: 'aqua',
+      pitch: 71,
+      front: 13,
+      win: 71.4,
+      winR: 1,
+      h: 83.5,
+      posts: [1, 2],
+      size: {
+        1: 83.5,
+        2: 154.5
+      },
+      seg: {
+        L: ['frameL', 'sealL'],
+        M: ['frameM', 'sealM'],
+        R: ['frameR', 'sealR']
+      },
+      cols: [
+        {
+          n: 'белый',
+          art: 'GAL44010n',
+          frame: '#f6f6f4',
+          seal: '#a6abaf'
+        },
+        {
+          n: 'алюминий',
+          art: 'GAL44030n',
+          frame: '#c4c5c8',
+          seal: '#a6abaf'
+        },
+        {
+          n: 'шампань',
+          art: 'GAL44050n',
+          frame: '#b9ab98',
+          seal: '#a6abaf'
+        },
+        {
+          n: 'карбон',
+          art: 'GAL44100n',
+          frame: '#2c2d2f',
+          seal: '#a6abaf'
+        }
+      ],
+      ip: 44,
+      mech44: {
+        sc: 'GAL44••46',
+        swp: 'GAL44••61'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 332056,
+    n: 16036
+  },
+  {
+    id: 'gal-frame-pure',
+    section: 'electrical',
+    type: 'mech-frame',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery Pure',
+    art: 'GAL31210n',
+    name: 'Рамка ArtGallery Pure',
+    def: false,
+    file: 'gal-frame-pure.kmb',
+    bbox: [-71, 0, -45, 45, 12, 45],
+    tris: 1184,
+    parts: ['baseL', 'baseM', 'baseR', 'plateL', 'plateM', 'plateR'],
+    meta: {
+      ser: 'gal',
+      key: 'pure',
+      pitch: 71,
+      front: 12,
+      win: 71.4,
+      winR: 1,
+      h: 90,
+      posts: [1, 2, 3, 4, 5],
+      size: {
+        1: 90,
+        2: 161,
+        3: 232,
+        4: 303,
+        5: 374
+      },
+      seg: {
+        L: ['baseL', 'plateL'],
+        M: ['baseM', 'plateM'],
+        R: ['baseR', 'plateR']
+      },
+      cols: [
+        {
+          n: 'металл алюминий',
+          art: 'GAL31210n',
+          plate: '#a4a6a8',
+          base: '#232527'
+        },
+        {
+          n: 'металл латунь',
+          art: 'GAL31220n',
+          plate: '#a0956c',
+          base: '#232527'
+        },
+        {
+          n: 'металл оникс',
+          art: 'GAL31230n',
+          plate: '#454648',
+          base: '#232527'
+        },
+        {
+          n: 'металл золото',
+          art: 'GAL31240n',
+          plate: '#b8a665',
+          base: '#232527'
+        },
+        {
+          n: 'металл медь',
+          art: 'GAL31250n',
+          plate: '#b08a76',
+          base: '#232527'
+        },
+        {
+          n: 'оргстекло белое',
+          art: 'GAL32010n',
+          plate: '#e2e5e9',
+          base: '#eceff1'
+        },
+        {
+          n: 'оргстекло алюминий',
+          art: 'GAL32030n',
+          plate: '#c6c8cc',
+          base: '#232527'
+        },
+        {
+          n: 'оргстекло шампань',
+          art: 'GAL32050n',
+          plate: '#b3a68f',
+          base: '#232527'
+        },
+        {
+          n: 'оргстекло мокко',
+          art: 'GAL32060n',
+          plate: '#817b71',
+          base: '#232527'
+        },
+        {
+          n: 'оргстекло чёрное',
+          art: 'GAL32100n',
+          plate: '#141416',
+          base: '#232527'
+        },
+        {
+          n: 'матовое оргстекло белое',
+          art: 'GAL33010n',
+          plate: '#dadde1',
+          base: '#eceff1'
+        },
+        {
+          n: 'матовое оргстекло чёрное',
+          art: 'GAL33100n',
+          plate: '#222325',
+          base: '#232527'
+        },
+        {
+          n: 'камень графит',
+          art: 'GAL37310n',
+          plate: '#6c6e73',
+          base: '#232527'
+        },
+        {
+          n: 'камень оникс',
+          art: 'GAL37320n',
+          plate: '#47484a',
+          base: '#232527'
+        },
+        {
+          n: 'камень сланец',
+          art: 'GAL37330n',
+          plate: '#95927f',
+          base: '#232527'
+        }
+      ]
+    },
+    ports: [],
+    pk: 'electrical-mech-bt',
+    o: 348092,
+    n: 12808
+  },
+  {
+    id: 'gal-hdmi',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••80',
+    name: 'Розетка HDMI ArtGallery',
+    def: false,
+    file: 'gal-hdmi.kmb',
+    bbox: [-35.45, -20.5, -35.45, 35.45, 10.4, 35.45],
+    tris: 676,
+    parts: ['cover', 'jackH', 'shellH', 'tongue', 'pinH', 'hold'],
+    meta: {
+      ser: 'gal',
+      mods: ['hdmi'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 10.4,
+      back: 22,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: ['jackH', 'shellH', 'tongue', 'pinH'],
+        back: ['hold']
+      },
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      far: [[-7.1, 1.7, 7.1, 6.5, '#3a3d40']],
+      arts: [
+        {
+          k: '80',
+          art: 'GAL00••80',
+          name: 'Розетка HDMI',
+          mod: 'hdmi'
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 354744,
+    n: 7452
+  },
+  {
+    id: 'gal-lid',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••46',
+    name: 'Розетка 2К+З с крышкой ArtGallery',
+    def: false,
+    file: 'gal-lid.kmb',
+    bbox: [-35.45, 2.9, -35.45, 35.45, 17, 35.45],
+    tris: 604,
+    parts: ['lid', 'cover', 'ip44'],
+    meta: {
+      ser: 'gal',
+      mods: ['sc'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 17,
+      back: 30,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['lid', 'cover'],
+        inner: ['ip44']
+      },
+      total: 47,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-socket',
+          parts: ['support', 'mscrew', 'body', 'term', 'claw', 'cscrew']
+        }
+      ],
+      opt: ['ip44'],
+      arts: [
+        {
+          k: '46',
+          art: 'GAL00••46',
+          name: 'Розетка с заземлением, со шторками, с крышкой',
+          mod: 'sc',
+          quick: {
+            art: 'GAL00••46S'
+          }
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 362196,
+    n: 6192
+  },
+  {
+    id: 'gal-mono',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••38',
+    name: 'Термостат моноблочный с Wi-Fi ArtGallery',
+    def: false,
+    file: 'gal-mono.kmb',
+    bbox: [-43.5, -28.5, -43.5, 43.5, 14.6, 43.5],
+    tris: 1864,
+    parts: ['cover', 'mark', 'body', 'term'],
+    meta: {
+      ser: 'gal',
+      mods: ['therm'],
+      plate: 71,
+      pitch: 71,
+      cover: 87,
+      coverR: 1,
+      front: 14.5,
+      back: 28.5,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: ['mark'],
+        back: ['body', 'term']
+      },
+      total: 43,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew']
+        }
+      ],
+      mono: true,
+      far: [[-8.5, -3, 23, 12, '#e6e8ea']],
+      arts: [
+        {
+          k: '38',
+          art: 'GAL00••38',
+          name: 'Термостат моноблочный с Wi-Fi, 16 А',
+          mod: 'therm',
+          noCol: ['03', '05', '06', '07', '09', '11', '12', '13', '14']
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 368388,
+    n: 18336
+  },
+  {
+    id: 'gal-net1',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••83',
+    name: 'Розетка информационная 1-местная ArtGallery',
+    def: false,
+    file: 'gal-net1.kmb',
+    bbox: [-35.45, 0.7, -35.45, 35.45, 10.4, 35.45],
+    tris: 356,
+    parts: ['cover'],
+    meta: {
+      ser: 'gal',
+      mods: ['ks1', 'rj'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 10.4,
+      back: 28,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover']
+      },
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-net1',
+          parts: ['jack', 'port8', 'cav8', 'pin8', 'hold'],
+          sink: 1.6,
+          opt: ['jack', 'port8', 'cav8', 'pin8']
+        },
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      far: [[-8.8, -16.5, 8.8, 3, '#8d9296']],
+      arts: [
+        {
+          k: '83',
+          art: 'GAL00••83',
+          name: 'Розетка RJ45 кат. 5e',
+          mod: 'rj',
+          parts: ['jack', 'port8', 'cav8', 'pin8']
+        },
+        {
+          k: '86',
+          art: 'GAL00••86',
+          name: 'Розетка RJ45 кат. 6A экранированная',
+          mod: 'rj',
+          parts: ['jack', 'port8', 'cav8', 'pin8'],
+          tint: {
+            jack: '#b9bfc5',
+            port8: '#b9bfc5'
+          }
+        },
+        {
+          k: '84',
+          art: 'GAL00••84',
+          name: 'Накладка Keystone 1-местная',
+          mod: 'ks1',
+          back: 22
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 386724,
+    n: 3572
+  },
+  {
+    id: 'gal-net2',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••85',
+    name: 'Розетка информационная 2-местная ArtGallery',
+    def: false,
+    file: 'gal-net2.kmb',
+    bbox: [-35.45, 0.7, -35.45, 35.45, 10.4, 35.45],
+    tris: 392,
+    parts: ['cover'],
+    meta: {
+      ser: 'gal',
+      mods: ['ks2', 'rj2'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 10.4,
+      back: 28,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover']
+      },
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-net2',
+          parts: ['jack', 'port8', 'cav8', 'pin8', 'hold'],
+          sink: 1.6,
+          opt: ['jack', 'port8', 'cav8', 'pin8']
+        },
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      far: [[-19, -16.5, 19, 3, '#8d9296']],
+      arts: [
+        {
+          k: '85',
+          art: 'GAL00••85',
+          name: 'Розетка 2×RJ45 кат. 5e',
+          mod: 'rj2',
+          parts: ['jack', 'port8', 'cav8', 'pin8']
+        },
+        {
+          k: '88',
+          art: 'GAL00••88',
+          name: 'Розетка 2×RJ45 кат. 6A экранированная',
+          mod: 'rj2',
+          parts: ['jack', 'port8', 'cav8', 'pin8'],
+          tint: {
+            jack: '#b9bfc5',
+            port8: '#b9bfc5'
+          }
+        },
+        {
+          k: '90',
+          art: 'GAL00••90',
+          name: 'Накладка Keystone 2-местная',
+          mod: 'ks2',
+          back: 22
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 390296,
+    n: 3884
+  },
+  {
+    id: 'gal-socket',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••43',
+    name: 'Розетка 2К+З ArtGallery',
+    def: false,
+    file: 'gal-socket.kmb',
+    bbox: [-35.45, 2.9, -35.45, 35.45, 10.4, 35.45],
+    tris: 528,
+    parts: ['cover'],
+    meta: {
+      ser: 'gal',
+      mods: ['s', 's32'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 10.4,
+      back: 30,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover']
+      },
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-socketusb',
+          parts: ['well', 'shutter', 'earth'],
+          sink: 1.2,
+          z: 3.2,
+          opt: ['shutter']
+        },
+        {
+          id: 'atlas-socketusb',
+          parts: ['screw'],
+          sink: 0.7,
+          z: 3.2
+        },
+        {
+          id: 'atlas-socket',
+          parts: ['cav', 'sleeve'],
+          sink: 1.6,
+          opt: ['cav', 'sleeve']
+        },
+        {
+          id: 'atlas-socket',
+          parts: ['support', 'mscrew', 'body', 'term', 'claw', 'cscrew']
+        }
+      ],
+      arts: [
+        {
+          k: '43',
+          label: 'винтовые клеммы, без шторок',
+          art: 'GAL00••43',
+          back: 32,
+          parts: ['cav', 'sleeve']
+        },
+        {
+          k: '43S',
+          label: 'быстрозажимные клеммы, без шторок',
+          art: 'GAL00••43S',
+          parts: ['cav', 'sleeve']
+        },
+        {
+          k: '45',
+          label: 'винтовые клеммы, со шторками',
+          art: 'GAL00••45',
+          back: 32,
+          parts: ['shutter']
+        },
+        {
+          k: '45S',
+          label: 'быстрозажимные клеммы, со шторками',
+          art: 'GAL00••45S',
+          parts: ['shutter']
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 394180,
+    n: 5124
+  },
+  {
+    id: 'gal-socketusb',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••32',
+    name: 'Розетка 2К+З с USB ArtGallery',
+    def: false,
+    file: 'gal-socketusb.kmb',
+    bbox: [-35.45, 2.9, -35.45, 35.45, 10.4, 35.45],
+    tris: 568,
+    parts: ['cover'],
+    meta: {
+      ser: 'gal',
+      mods: ['su'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 10.7,
+      back: 32.8,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover']
+      },
+      total: 43.5,
+      use: [
+        {
+          id: 'atlas-socketusb',
+          parts: [
+            'well',
+            'shutter',
+            'earth',
+            'screw',
+            'hold',
+            'body',
+            'cav',
+            'bezAL',
+            'shellAL',
+            'tongueAL',
+            'pinAL',
+            'bezCR',
+            'shellCR',
+            'tongueCR',
+            'pinCR'
+          ],
+          sink: 0.6
+        },
+        {
+          id: 'atlas-socketusb',
+          parts: ['supportS'],
+          sink: 0
+        },
+        {
+          id: 'atlas-chassis',
+          parts: ['mscrew']
+        }
+      ],
+      far: [
+        [-20, 18, -6.6, 24, '#4a5055'],
+        [6.6, 18, 20, 24, '#4a5055']
+      ],
+      arts: [
+        {
+          k: '32',
+          art: 'GAL00••32',
+          name: 'Розетка с зарядкой USB A+C',
+          mod: 'su',
+          tint: {
+            bezCR: '#d9dbdc'
+          }
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 399304,
+    n: 5460
+  },
+  {
+    id: 'gal-switch1',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••11',
+    name: 'Выключатель 1-клавишный ArtGallery',
+    def: false,
+    file: 'gal-switch1.kmb',
+    bbox: [-35.1, 4.6, -35, 35.1, 15.75, 35.5],
+    tris: 472,
+    parts: ['key1', 'led1', 'ip44'],
+    meta: {
+      ser: 'gal',
+      mods: ['btn', 'sw1', 'swp', 'swx'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 15.6,
+      back: 23,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['key1'],
+        inner: ['led1', 'ip44']
+      },
+      total: 38,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-switch1',
+          parts: ['base', 'cav', 'body', 'lever']
+        },
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'clawS', 'cscrewS']
+        }
+      ],
+      opt: ['led1', 'ip44'],
+      move: [
+        {
+          parts: ['key1', 'led1'],
+          kind: 'rock',
+          axis: [1, 0, 0],
+          at: [0, 6, 0],
+          deg: [0, 7.2]
+        }
+      ],
+      arts: [
+        {
+          k: '11',
+          art: 'GAL00••11',
+          name: 'Выключатель 1-клавишный',
+          mod: 'sw1',
+          quick: {
+            art: 'GAL00••11S'
+          },
+          sch: '1'
+        },
+        {
+          k: '13',
+          art: 'GAL00••13',
+          name: 'Выключатель 1-клавишный с подсветкой',
+          mod: 'sw1',
+          parts: ['led1'],
+          quick: {
+            art: 'GAL00••13S'
+          },
+          sch: '1а'
+        },
+        {
+          k: '15',
+          art: 'GAL00••15',
+          name: 'Выключатель кнопочный 1-клавишный',
+          mod: 'btn',
+          quick: {
+            art: 'GAL00••15S'
+          },
+          sch: '1',
+          spring: true
+        },
+        {
+          k: '16',
+          art: 'GAL00••16',
+          name: 'Выключатель кнопочный 1-клавишный с подсветкой',
+          mod: 'btn',
+          parts: ['led1'],
+          sch: '6а',
+          spring: true
+        },
+        {
+          k: '61',
+          art: 'GAL00••61',
+          name: 'Переключатель 1-клавишный',
+          mod: 'swp',
+          quick: {
+            art: 'GAL00••61S'
+          },
+          sch: '6'
+        },
+        {
+          k: '71',
+          art: 'GAL00••71',
+          name: 'Переключатель перекрёстный 1-клавишный',
+          mod: 'swx',
+          quick: {
+            art: 'GAL00••71S'
+          },
+          sch: '7'
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 404764,
+    n: 5036
+  },
+  {
+    id: 'gal-switch2',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••51',
+    name: 'Выключатель 2-клавишный ArtGallery',
+    def: false,
+    file: 'gal-switch2.kmb',
+    bbox: [-35.1, 3, -35, 35.1, 15.75, 35.5],
+    tris: 720,
+    parts: ['key1', 'key2', 'led1', 'led2', 'arrow1', 'arrow2', 'cav'],
+    meta: {
+      ser: 'gal',
+      mods: ['btn2', 'shut', 'sw2', 'swp2', 'swx2'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 15.6,
+      back: 23,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['key1', 'key2'],
+        inner: ['led1', 'led2', 'arrow1', 'arrow2', 'cav']
+      },
+      total: 38,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-switch1',
+          parts: ['base', 'cav', 'body', 'lever']
+        },
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'clawS', 'cscrewS']
+        }
+      ],
+      opt: ['led1', 'led2', 'arrow1', 'arrow2'],
+      move: [
+        {
+          parts: ['key1', 'led1', 'arrow1'],
+          kind: 'rock',
+          axis: [1, 0, 0],
+          at: [0, 6, 0],
+          deg: [0, 7.2]
+        },
+        {
+          parts: ['key2', 'led2', 'arrow2'],
+          kind: 'rock',
+          axis: [1, 0, 0],
+          at: [0, 6, 0],
+          deg: [0, 7.2]
+        }
+      ],
+      far: [[-0.6, -34.5, 0.6, 34.5, '#9a9c9d']],
+      arts: [
+        {
+          k: '51',
+          art: 'GAL00••51',
+          name: 'Выключатель 2-клавишный',
+          mod: 'sw2',
+          quick: {
+            art: 'GAL00••51S'
+          },
+          sch: '5'
+        },
+        {
+          k: '53',
+          art: 'GAL00••53',
+          name: 'Выключатель 2-клавишный с подсветкой',
+          mod: 'sw2',
+          parts: ['led1', 'led2'],
+          quick: {
+            art: 'GAL00••53S'
+          },
+          sch: '5а'
+        },
+        {
+          k: '17',
+          art: 'GAL00••17',
+          name: 'Выключатель кнопочный 2-клавишный',
+          mod: 'btn2',
+          quick: {
+            art: 'GAL00••17S'
+          },
+          sch: '5',
+          spring: true
+        },
+        {
+          k: '19',
+          art: 'GAL00••19',
+          name: 'Выключатель жалюзи',
+          mod: 'shut',
+          parts: ['arrow1', 'arrow2'],
+          quick: {
+            art: 'GAL00••19S'
+          },
+          sch: '4'
+        },
+        {
+          k: '65',
+          art: 'GAL00••65',
+          name: 'Переключатель 2-клавишный',
+          mod: 'swp2',
+          quick: {
+            art: 'GAL00••65S'
+          },
+          sch: '6+6'
+        },
+        {
+          k: '73',
+          art: 'GAL00••73',
+          name: 'Переключатель перекрёстный 2-клавишный',
+          mod: 'swx2',
+          sch: '7+7'
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 409800,
+    n: 7996
+  },
+  {
+    id: 'gal-thermo',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••35',
+    name: 'Термостат рамочный с Wi-Fi ArtGallery',
+    def: false,
+    file: 'gal-thermo.kmb',
+    bbox: [-35.45, -28.5, -35.45, 35.45, 10.5, 35.45],
+    tris: 2072,
+    parts: ['cover', 'mark', 'body', 'term'],
+    meta: {
+      ser: 'gal',
+      mods: ['therm'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 10.4,
+      back: 28.5,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover'],
+        inner: ['mark'],
+        back: ['body', 'term']
+      },
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew']
+        }
+      ],
+      far: [[-8.5, -3, 23, 12, '#e6e8ea']],
+      arts: [
+        {
+          k: '35',
+          art: 'GAL00••35',
+          name: 'Термостат рамочный с Wi-Fi, 16 А',
+          mod: 'therm',
+          noCol: ['03', '05', '06', '07', '09', '11', '12', '13', '14']
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 417796,
+    n: 20216
+  },
+  {
+    id: 'gal-tv',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••91',
+    name: 'Розетка TV ArtGallery',
+    def: false,
+    file: 'gal-tv.kmb',
+    bbox: [-35.45, 2.9, -35.45, 35.45, 10.4, 35.45],
+    tris: 400,
+    parts: ['cover'],
+    meta: {
+      ser: 'gal',
+      mods: ['tv'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 10.4,
+      back: 23.6,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover']
+      },
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-tv',
+          parts: ['fun', 'conn', 'diel', 'pin', 'hold', 'shield', 'term'],
+          sink: 1.6
+        },
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew', 'tray', 'claw', 'cscrew']
+        }
+      ],
+      far: [[-8, -8, 8, 8, '#6f757a']],
+      arts: [
+        {
+          k: '91',
+          art: 'GAL00••91',
+          name: 'Розетка TV оконечная 1 дБ',
+          mod: 'tv'
+        },
+        {
+          k: '92',
+          art: 'GAL00••92',
+          name: 'Розетка TV проходная 4 дБ',
+          mod: 'tv'
+        },
+        {
+          k: '93',
+          art: 'GAL00••93',
+          name: 'Розетка TV (коннектор)',
+          mod: 'tv',
+          back: 24.6
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 438012,
+    n: 3968
+  },
+  {
+    id: 'gal-tvnet',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••89',
+    name: 'Розетка TV + RJ45 ArtGallery',
+    def: false,
+    file: 'gal-tvnet.kmb',
+    bbox: [-35.45, 2.9, -35.45, 35.45, 10.4, 35.45],
+    tris: 420,
+    parts: ['cover'],
+    meta: {
+      ser: 'gal',
+      mods: ['tvrj'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 10.4,
+      back: 21.5,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover']
+      },
+      total: 33,
+      dia: 55,
+      use: [
+        {
+          id: 'atlas-tvnet',
+          parts: ['jack', 'port8', 'cav8', 'pin8', 'fun', 'conn', 'diel', 'pin', 'hold', 'shield', 'term'],
+          sink: 0.2
+        },
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew']
+        }
+      ],
+      far: [
+        [-17, -8, -2.2, 8, '#8d9296'],
+        [2.5, -8, 18, 8, '#6f757a']
+      ],
+      arts: [
+        {
+          k: '89',
+          art: 'GAL00••89',
+          name: 'Розетка TV + RJ45 кат. 5e',
+          mod: 'tvrj'
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 441980,
+    n: 4136
+  },
+  {
+    id: 'gal-usbpd',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'ArtGallery',
+    art: 'GAL00••29',
+    name: 'Розетка USB PD ArtGallery',
+    def: false,
+    file: 'gal-usbpd.kmb',
+    bbox: [-35.45, 2.9, -35.45, 35.45, 10.4, 35.45],
+    tris: 500,
+    parts: ['cover'],
+    meta: {
+      ser: 'gal',
+      mods: ['usb'],
+      plate: 71,
+      pitch: 71,
+      cover: 70.2,
+      coverR: 1,
+      front: 10.4,
+      back: 30.3,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover']
+      },
+      box: [51, 51],
+      use: [
+        {
+          id: 'atlas-usbpd',
+          parts: [
+            'mark',
+            'mark45',
+            'mark65',
+            'plate65',
+            'num65',
+            'hold',
+            'body',
+            'term',
+            'bezCR',
+            'shellCR',
+            'tongueCR',
+            'pinCR',
+            'bezAL',
+            'shellAL',
+            'tongueAL',
+            'pinAL'
+          ],
+          sink: 0.1,
+          opt: ['mark45', 'mark65', 'plate65', 'num65', 'bezAL', 'shellAL', 'tongueAL', 'pinAL']
+        },
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew']
+        }
+      ],
+      far: [[-15.7, -15.4, 15.7, -7.4, '#33383c']],
+      arts: [
+        {
+          k: '29',
+          art: 'GAL00••29',
+          name: 'Розетка USB A+C 45 Вт',
+          mod: 'usb',
+          parts: ['mark45', 'bezAL', 'shellAL', 'tongueAL', 'pinAL']
+        },
+        {
+          k: '27',
+          art: 'GAL00••27',
+          name: 'Розетка USB C 65 Вт',
+          mod: 'usb',
+          parts: ['mark65', 'plate65', 'num65']
+        }
+      ],
+      cols: {
+        белый: '01',
+        алюминий: '03',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-lug',
+    o: 446116,
+    n: 4856
   },
   {
     id: 'gclip-16',
@@ -23767,7 +27849,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-backbox',
-    o: 224476,
+    o: 410088,
     n: 56712
   },
   {
@@ -23856,7 +27938,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-backbox',
-    o: 281188,
+    o: 466800,
     n: 56956
   },
   {
@@ -61912,7 +65994,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 50428,
+    o: 58136,
     n: 2024
   },
   {
@@ -62076,8 +66158,8 @@ export const LIBPACKS = {
     h: '2055b669d77e1f8d'
   },
   'electrical-backbox': {
-    n: 338144,
-    h: '7cca7971a108cf8c'
+    n: 523756,
+    h: '861a112c1b79d619'
   },
   'electrical-din': {
     n: 448440,
@@ -62100,16 +66182,20 @@ export const LIBPACKS = {
     h: '51360c67410d712f'
   },
   'electrical-lug': {
-    n: 503728,
-    h: '8aa969d1bb3d1950'
+    n: 519908,
+    h: 'dd4fea5a31affe35'
   },
   'electrical-mech': {
-    n: 485932,
-    h: '7900cca75013d40f'
+    n: 475780,
+    h: '36d4b05ff18b4afe'
+  },
+  'electrical-mech-bt': {
+    n: 473168,
+    h: '56e8276673a2f18a'
   },
   'electrical-mech-part': {
-    n: 52452,
-    h: 'd6abb300e7e08044'
+    n: 60160,
+    h: 'bfa410bd58f4c4e7'
   },
   'furniture-cap': {
     n: 134420,

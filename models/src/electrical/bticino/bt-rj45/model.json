@@ -1,0 +1,227 @@
+{
+  "id": "bt-rj45",
+  "section": "electrical",
+  "type": "mech-bt",
+  "brand": "BTicino",
+  "series": "Living Now",
+  "art": "K•4279C6",
+  "name": "Розетка RJ45 Living Now",
+  "source": "модель построена в SolidCraft (../build_bt.py) по каталогу BTicino Living Now 2025 (AD-EXLNW25C) и техническим листам изделий; что принято по фото или условно — ../MISSING-bt1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover1",
+      "tag": "Клавиша (накладка)",
+      "select": {
+        "mat": "cover1"
+      }
+    },
+    {
+      "id": "cover2",
+      "tag": "Клавиша (накладка), 2 модуля",
+      "select": {
+        "mat": "cover2"
+      }
+    },
+    {
+      "id": "half",
+      "tag": "Заглушка 1/2 модуля K4949",
+      "select": {
+        "mat": "half"
+      }
+    },
+    {
+      "id": "insert",
+      "tag": "Розетка: вставка",
+      "select": {
+        "mat": "insert"
+      }
+    },
+    {
+      "id": "label",
+      "tag": "Окно маркировки",
+      "select": {
+        "mat": "label"
+      }
+    },
+    {
+      "id": "cav",
+      "tag": "Полость",
+      "select": {
+        "mat": "cav"
+      }
+    },
+    {
+      "id": "pin",
+      "tag": "Контакты",
+      "select": {
+        "mat": "pin"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Механизм: корпус",
+      "select": {
+        "mat": "body"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "rj"
+    ],
+    "front": 10,
+    "back": 31,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover1",
+        "cover2"
+      ],
+      "plate": [
+        "half"
+      ],
+      "inner": [
+        "insert",
+        "label",
+        "cav",
+        "pin"
+      ],
+      "back": [
+        "body"
+      ]
+    },
+    "opt": [
+      "cover1",
+      "cover2",
+      "half"
+    ],
+    "tint": [
+      "insert"
+    ],
+    "arts": [
+      {
+        "k": "K•4279C6",
+        "mod": "rj",
+        "w": 1,
+        "art": "K•4279C6",
+        "name": "Розетка RJ45 кат. 6 UTP",
+        "back": 31,
+        "cover": "K•07",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K•4279C6-2",
+        "mod": "rj",
+        "w": 2,
+        "art": "K•4279C6",
+        "name": "Розетка RJ45 кат. 6 UTP",
+        "back": 31,
+        "cover": "K•07M2",
+        "parts": [
+          "cover2",
+          "half"
+        ],
+        "extra": [
+          [
+            "K4949",
+            2,
+            "Заглушка 1/2 модуля Living Now"
+          ]
+        ]
+      },
+      {
+        "k": "K•4279C5E",
+        "mod": "rj",
+        "w": 1,
+        "art": "K•4279C5E",
+        "name": "Розетка RJ45 кат. 5e UTP",
+        "back": 31,
+        "cover": "K•07",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K•4279C5E-2",
+        "mod": "rj",
+        "w": 2,
+        "art": "K•4279C5E",
+        "name": "Розетка RJ45 кат. 5e UTP",
+        "back": 31,
+        "cover": "K•07M2",
+        "parts": [
+          "cover2",
+          "half"
+        ],
+        "extra": [
+          [
+            "K4949",
+            2,
+            "Заглушка 1/2 модуля Living Now"
+          ]
+        ]
+      },
+      {
+        "k": "K•4279C6F",
+        "mod": "rj",
+        "w": 1,
+        "art": "K•4279C6F",
+        "name": "Розетка RJ45 кат. 6 FTP",
+        "back": 31,
+        "cover": "K•07",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K•4279C6S",
+        "mod": "rj",
+        "w": 1,
+        "art": "K•4279C6S",
+        "name": "Розетка RJ45 кат. 6 STP",
+        "back": 31,
+        "cover": "K•07",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K•4279C6A",
+        "mod": "rj",
+        "w": 1,
+        "art": "K•4279C6A",
+        "name": "Розетка RJ45 кат. 6A UTP",
+        "back": 31,
+        "cover": "K•07",
+        "parts": [
+          "cover1"
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "W",
+      "чёрный": "G",
+      "песочный": "M"
+    },
+    "hex": {
+      "белый": "#f2f2ef",
+      "чёрный": "#343537",
+      "песочный": "#cbc3b5"
+    }
+  },
+  "ports": []
+}

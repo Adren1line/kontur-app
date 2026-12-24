@@ -1,0 +1,138 @@
+{
+  "id": "gal-hdmi",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "ArtGallery",
+  "art": "GAL00••80",
+  "name": "Розетка HDMI ArtGallery",
+  "source": "модель построена в SolidCraft (../build_gal.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf (с. 42–53, 212), паспортам GAL00.. и каталогу серии 4862360.pdf; что принято по фото или условно — ../MISSING-ag1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover",
+      "tag": "Накладка",
+      "select": {
+        "mat": "cover"
+      }
+    },
+    {
+      "id": "jackH",
+      "tag": "Модуль HDMI",
+      "select": {
+        "mat": "jackH"
+      }
+    },
+    {
+      "id": "shellH",
+      "tag": "Оболочка HDMI",
+      "select": {
+        "mat": "shellH"
+      }
+    },
+    {
+      "id": "tongue",
+      "tag": "Язычок HDMI",
+      "select": {
+        "mat": "tongue"
+      }
+    },
+    {
+      "id": "pinH",
+      "tag": "Контакты HDMI",
+      "select": {
+        "mat": "pinH"
+      }
+    },
+    {
+      "id": "hold",
+      "tag": "Держатель",
+      "select": {
+        "mat": "hold"
+      }
+    }
+  ],
+  "meta": {
+    "ser": "gal",
+    "mods": [
+      "hdmi"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 70.2,
+    "coverR": 1,
+    "front": 10.4,
+    "back": 22,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover"
+      ],
+      "inner": [
+        "jackH",
+        "shellH",
+        "tongue",
+        "pinH"
+      ],
+      "back": [
+        "hold"
+      ]
+    },
+    "dia": 55,
+    "use": [
+      {
+        "id": "atlas-chassis",
+        "parts": [
+          "support",
+          "mscrew",
+          "tray",
+          "claw",
+          "cscrew"
+        ]
+      }
+    ],
+    "far": [
+      [
+        -7.1,
+        1.7,
+        7.1,
+        6.5,
+        "#3a3d40"
+      ]
+    ],
+    "arts": [
+      {
+        "k": "80",
+        "art": "GAL00••80",
+        "name": "Розетка HDMI",
+        "mod": "hdmi"
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "алюминий": "03",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

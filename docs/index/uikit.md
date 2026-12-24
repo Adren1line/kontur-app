@@ -8,7 +8,7 @@ Generic DOM and text helpers for property forms: HTML escaping, colour check
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `esc` | 7 | э | Text → HTML text or attribute value (both quote kinds escaped) (shell 25, views 15, building 13, plumbing 12, electrical 11, furniture 11, finishes 9, hvac 8, drafting 5, io 3, mep 2, network 2, agent 1, assembly 1, checks 1, heating 1, routing 1, spec 1, view3d 1) |
+| `esc` | 7 | э | Text → HTML text or attribute value (both quote kinds escaped) (shell 25, views 15, building 13, electrical 12, plumbing 12, furniture 11, finishes 9, hvac 8, drafting 5, io 3, mep 2, network 2, agent 1, assembly 1, checks 1, heating 1, routing 1, spec 1, view3d 1) |
 | `escNum` | 13 | э | A number for markup: the value as a finite number (a string or anything else from a file → the fallback, default 0) (views 8, shell 7, building 3, furniture 3, mep 2, plumbing 2, agent 1, drafting 1, electrical 1, hvac 1, spec 1) |
 | `hexOk` | 18 | э | (plumbing 3, building 2, finishes 2, shell 2, views 1) |
 
@@ -18,7 +18,7 @@ Building blocks of property panels: rows and groups, forms bound to paths in an 
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xRows` | 17 | э | def: [label, path, kind, opts] kind: n (number) s (select; an option may carry a group as its third item) sf (select with a search field) b… (electrical 5, hvac 5, building 2, furniture 2, finishes 1, heating 1, routing 1, shell 1) |
+| `xRows` | 17 | э | def: [label, path, kind, opts] kind: n (number) s (select; an option may carry a group as its third item) sf (select with a search field) b… (electrical 6, hvac 5, building 2, furniture 2, finishes 1, heating 1, routing 1, shell 1) |
 | `xGroups` | 66 | э | (building 13, furniture 5, hvac 5, electrical 4, finishes 4, network 3, drafting 2, plumbing 2, assembly 1, heating 1, views 1) |
 | `getPath` | 69 | э | (plumbing 1, shell 1) |
 | `bindSearch` | 74 | — | Wires the search fields (kind «sf») of a form: the list under the field shows only the options that contain the text; Enter picks the only… |
@@ -36,8 +36,8 @@ Building blocks of property panels: rows and groups, forms bound to paths in an 
 | `cN` | 218 | э | (building 1) |
 | `cB` | 220 | э | (building 1) |
 | `cC` | 221 | э | (building 1) |
-| `cGrp` | 223 | э | (building 2, electrical 2, routing 1, shell 1) |
-| `cR` | 225 | э | (building 9, electrical 6, furniture 5, hvac 5, plumbing 4, network 3, finishes 2, shell 2, heating 1, routing 1, views 1) |
+| `cGrp` | 223 | э | (electrical 3, building 2, routing 1, shell 1) |
+| `cR` | 225 | э | (building 9, electrical 7, furniture 5, hvac 5, plumbing 4, network 3, finishes 2, shell 2, heating 1, routing 1, views 1) |
 
 ### src/blocks/uikit/index.js (26 строк)
 
@@ -51,7 +51,7 @@ Messages to the user: the command-line log (last three lines)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `log` | 11 | э | (building 25, shell 25, views 10, drafting 9, electrical 7, finishes 7, io 7, plumbing 7, furniture 5, hvac 5, mep 5, network 3, view3d 3, commands 2, spec 2, catalog 1, checks 1, heating 1, view2d 1) |
+| `log` | 11 | э | (building 25, shell 25, views 10, drafting 9, electrical 8, finishes 7, io 7, plumbing 7, furniture 5, hvac 5, mep 5, network 3, view3d 3, commands 2, spec 2, catalog 1, checks 1, heating 1, view2d 1) |
 
 ### src/blocks/uikit/popfit.js (67 строк)
 

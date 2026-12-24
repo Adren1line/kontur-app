@@ -5879,21 +5879,43 @@
         "kind": "block",
         "name": "electrical"
       },
-      "title": "Механизмы и рамки блока постов AtlasDesign: модель, артикул, цвет, серия рамки, глубина коробки; новый вид поста",
+      "title": "Механизмы и рамки блока постов AtlasDesign и ArtGallery: модель, артикул, цвет, серия рамки, глубина коробки; новый вид поста",
       "when": "Добавить вид поста, артикул или цвет механизма, серию рамки, поменять вид блока, проверку места в подрозетнике или совместимости с рамкой",
       "where": "electrical/mech-models.js: `postMech` (модель и артикул поста), `mechPut`, `postVersions`, `defVers`, `mechArt`, `mechSink`, `mechDepthIssues`, `mechCatalogIssues`, `mechKey`; electrical/frame-models.js: `frameRec`, `frameColRow`, `frameArt`, `framePut`, `mech44Art`; electrical/devices-3d.js: `blkMeshes`, `mechModel`, `frameModel`, `blkSpec`; electrical/devices.js: `MODK` (виды постов, `port`), `MOD2K` и `drawBlkPosts` (знак на плане); models/src/electrical/mech (atlas_data.py, frames_data.py, build_atlas.py, build_frames.py, pack_atlas.py)",
-      "how": "механизм — запись `electrical` / `mech`: `meta.mods` — виды постов, `arts` — артикулы (`mod` — вид, `parts` — части варианта из `opt`, `tint`, `noCol`, `quick`), `use` — части общих записей `mech-part`, `groups`, `far` — прямоугольники лица издалека. Новый вид поста: строка в `MODK` + `KIND` в atlas_data.py, запись, `MOD2K` и знак. В блоке: `blk.vers[i]` — артикул поста (у силовой розетки — `blk.term`), нет — рисуется первый, в спецификации без артикула (старые проекты); `blk.frame` — ключ рамки `mech-frame` (нет — std). Рамка — куски L / M / R на любое число постов. Виды из `OWN_PIC` у ArtGallery и безрамочной серии рисует devices-3d. Вблизи модель (lod n), издалека и до загрузки — простая замена тех же размеров (lod f), на телефоне только лицо; `libModelPut(…, { ownLod: true })` обязателен. Рамка Aqua IP44: `mech44` — свои механизмы, остальные дают замечание",
+      "how": "механизм — запись `electrical` / `mech`: `meta.mods` — виды постов, `arts` — артикулы (`mod` — вид, `parts` — части варианта из `opt`, `tint`, `noCol`, `quick`), `use` — части общих записей `mech-part`, `groups`, `far` — прямоугольники лица издалека. Новый вид поста: строка в `MODK` + `KIND` в atlas_data.py, запись, `MOD2K` и знак. В блоке: `blk.vers[i]` — артикул поста (у силовой розетки — `blk.term`), нет — рисуется первый, в спецификации без артикула (старые проекты); `blk.frame` — ключ рамки `mech-frame` (нет — std). Рамка — куски L / M / R на любое число постов. ArtGallery — записи с `meta.ser: 'gal'` (`kindArts(k, 'gal')`, build_gal.py, gal_data.py): в записи только лицо, нутро — `use` с `sink` / `z` / `opt`; чего нет — из AtlasDesign через адаптер (`inAdapter`, `adapterArt`); `mono` — без рамки. Виды из `OWN_PIC` у безрамочной серии рисует devices-3d. Вблизи модель (lod n), издалека и до загрузки — простая замена тех же размеров (lod f), на телефоне только лицо; `libModelPut(…, { ownLod: true })` обязателен. Рамка Aqua IP44: `mech44` — свои механизмы, остальные дают замечание",
       "tests": [
         "1895",
         "1896",
         "1910",
-        "1911"
+        "1911",
+        "1930",
+        "1931"
       ],
       "rules": [
         "R13"
       ],
       "nav": true,
-      "from": "TASK-so1, TASK-at1"
+      "from": "TASK-so1, TASK-at1, TASK-ag1"
+    },
+    {
+      "id": "nav-electrical-bticino",
+      "target": {
+        "kind": "block",
+        "name": "electrical"
+      },
+      "title": "BTicino Living Now: режим установки, суппорт с модулями, рамка, коробка, новый механизм",
+      "when": "Добавить механизм, отделку или суппорт BTicino, поменять режим «подрозетник BTicino / обычный», раскладку модулей, коробку, спецификацию или замечания",
+      "where": "electrical/bticino.js: `btLayout` (места модулей и причина несовместимости), `btFit` (заглушки, размер суппорта), `btNew`, `btOnSet`, `btPanel`, `btSpec`, `btIssues`, `newBlk` (расстановка), `DEV_OPTS.socket / switch`; electrical/bticino-3d.js: `btMeshes`; electrical/backboxes.js: `devBackbox`, `boxHalf`, `boxWallHoles`; models/src/electrical/bticino (bt_data.py, build_bt.py, pack_bt.py)",
+      "how": "`blk.inst` — 'bt' (один суппорт `blk.sup` = 2, 3, 4, 6 модулей в 502E–506L / PB502N–506N) или 'round' (`blk.sup` = 1–4 суппорта K4702 с шагом 71 в обычных коробках). `blk.mods` — механизмы слева направо с заглушками, `posts` = их число, поэтому клавиши, провода и план читают блок как любой другой; ширина — из артикула (`meta.arts[].w`). Любая правка — через `btFit`, он же двигает привязанные светильники (`rebind`). Новый механизм: строка в `DATA` (bt_data.py) с видом `mod`, модель в build_bt.py, `pack_bt.py`, `tools/models.js`. Типы библиотеки свои: `mech-bt`, `mech-bt-frame`, `mech-bt-sup`, `backbox-bt` — в списки других серий не попадают. Последний выбор серии и режима — localStorage `kontur.elser`",
+      "tests": [
+        "1940",
+        "1941"
+      ],
+      "rules": [
+        "R13"
+      ],
+      "nav": true,
+      "from": "TASK-bt1"
     },
     {
       "id": "nav-electrical-backbox",

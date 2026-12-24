@@ -1,0 +1,129 @@
+{
+  "id": "gal-frame-aqua",
+  "section": "electrical",
+  "type": "mech-frame",
+  "brand": "Schneider Electric",
+  "series": "ArtGallery Aqua",
+  "art": "GAL44010n",
+  "name": "Рамка ArtGallery Aqua IP44",
+  "source": "модель построена в SolidCraft (../build_gal.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf (с. 42–53, 212), паспортам GAL00.. и каталогу серии 4862360.pdf; что принято по фото или условно — ../MISSING-ag1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "frameL",
+      "tag": "Рамка: левый край",
+      "select": {
+        "mat": "frameL"
+      }
+    },
+    {
+      "id": "frameM",
+      "tag": "Рамка: средний кусок",
+      "select": {
+        "mat": "frameM"
+      }
+    },
+    {
+      "id": "frameR",
+      "tag": "Рамка: правый край",
+      "select": {
+        "mat": "frameR"
+      }
+    },
+    {
+      "id": "sealL",
+      "tag": "Уплотнительная вставка IP44: левый край",
+      "select": {
+        "mat": "sealL"
+      }
+    },
+    {
+      "id": "sealM",
+      "tag": "Уплотнительная вставка IP44: средний кусок",
+      "select": {
+        "mat": "sealM"
+      }
+    },
+    {
+      "id": "sealR",
+      "tag": "Уплотнительная вставка IP44: правый край",
+      "select": {
+        "mat": "sealR"
+      }
+    }
+  ],
+  "meta": {
+    "ser": "gal",
+    "key": "aqua",
+    "pitch": 71,
+    "front": 13,
+    "win": 71.4,
+    "winR": 1,
+    "h": 83.5,
+    "posts": [
+      1,
+      2
+    ],
+    "size": {
+      "1": 83.5,
+      "2": 154.5
+    },
+    "seg": {
+      "L": [
+        "frameL",
+        "sealL"
+      ],
+      "M": [
+        "frameM",
+        "sealM"
+      ],
+      "R": [
+        "frameR",
+        "sealR"
+      ]
+    },
+    "cols": [
+      {
+        "n": "белый",
+        "art": "GAL44010n",
+        "frame": "#f6f6f4",
+        "seal": "#a6abaf"
+      },
+      {
+        "n": "алюминий",
+        "art": "GAL44030n",
+        "frame": "#c4c5c8",
+        "seal": "#a6abaf"
+      },
+      {
+        "n": "шампань",
+        "art": "GAL44050n",
+        "frame": "#b9ab98",
+        "seal": "#a6abaf"
+      },
+      {
+        "n": "карбон",
+        "art": "GAL44100n",
+        "frame": "#2c2d2f",
+        "seal": "#a6abaf"
+      }
+    ],
+    "ip": 44,
+    "mech44": {
+      "sc": "GAL44••46",
+      "swp": "GAL44••61"
+    }
+  },
+  "ports": []
+}

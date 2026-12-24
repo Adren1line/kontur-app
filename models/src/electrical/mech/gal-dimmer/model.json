@@ -1,0 +1,139 @@
+{
+  "id": "gal-dimmer",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "ArtGallery",
+  "art": "GAL00••23",
+  "name": "Светорегулятор поворотно-нажимной ArtGallery",
+  "source": "модель построена в SolidCraft (../build_gal.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf (с. 42–53, 212), паспортам GAL00.. и каталогу серии 4862360.pdf; что принято по фото или условно — ../MISSING-ag1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover",
+      "tag": "Накладка",
+      "select": {
+        "mat": "cover"
+      }
+    },
+    {
+      "id": "knob",
+      "tag": "Ручка",
+      "select": {
+        "mat": "knob"
+      }
+    },
+    {
+      "id": "shaft",
+      "tag": "Вал ручки",
+      "select": {
+        "mat": "shaft"
+      }
+    }
+  ],
+  "meta": {
+    "ser": "gal",
+    "mods": [
+      "dim"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 70.2,
+    "coverR": 1,
+    "front": 16,
+    "back": 30.5,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover",
+        "knob"
+      ],
+      "inner": [
+        "shaft"
+      ]
+    },
+    "total": 46.5,
+    "use": [
+      {
+        "id": "atlas-dimmer",
+        "parts": [
+          "supportD",
+          "body",
+          "term"
+        ],
+        "sink": 0
+      },
+      {
+        "id": "atlas-chassis",
+        "parts": [
+          "mscrew"
+        ]
+      }
+    ],
+    "move": [
+      {
+        "parts": [
+          "knob"
+        ],
+        "kind": "turn",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "deg": [
+          0,
+          270
+        ]
+      }
+    ],
+    "far": [
+      [
+        -14,
+        -14,
+        14,
+        14,
+        "#c9ccce"
+      ]
+    ],
+    "arts": [
+      {
+        "k": "23",
+        "art": "GAL00••23",
+        "name": "Светорегулятор 400 Вт",
+        "mod": "dim"
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "алюминий": "03",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

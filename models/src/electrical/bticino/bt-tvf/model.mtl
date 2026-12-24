@@ -1,0 +1,39 @@
+newmtl cover1
+Kd 0.949 0.949 0.937
+Ka 0 0 0
+d 1
+
+newmtl cover2
+Kd 0.949 0.949 0.937
+Ka 0 0 0
+d 1
+
+newmtl half
+Kd 0.184 0.192 0.204
+Ka 0 0 0
+d 1
+
+newmtl body
+Kd 0.204 0.216 0.227
+Ka 0 0 0
+d 1
+
+newmtl plug
+Kd 0.184 0.192 0.204
+Ka 0 0 0
+d 1
+
+newmtl ring
+Kd 0.780 0.800 0.824
+Ka 0 0 0
+d 1
+
+newmtl cav
+Kd 0.098 0.106 0.114
+Ka 0 0 0
+d 1
+
+newmtl pin
+Kd 0.788 0.631 0.290
+Ka 0 0 0
+d 1

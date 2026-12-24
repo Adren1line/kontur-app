@@ -10,11 +10,13 @@ import { S, visible } from '../../core/document.js';
 import { dot, plural, sub } from '../../core/geom.js';
 import { byId, frameClash, frameIssues, isFramedType, slideSide, typeOf, wallInfo } from '../building/index.js';
 import { DEVK, devF, devS } from '../routing/index.js';
-import { boxLayout } from './backboxes.js';
+import { boxHalf, boxLayout } from './backboxes.js';
+import { btPlate } from './bticino.js';
+import { serKey } from './device-series.js';
 import { jbFlush } from './junction-boxes.js';
 import { panelDims } from './panel.js';
 
-/** The plate of a post over its box, mm (the widest of the frames: Nature 85,4, ArtGallery 85, AtlasDesign 83; 71 mm more for every next post). */
+/** The plate of a post over its box, mm (of an ordinary frame: ArtGallery 83,5, AtlasDesign 83, Nature 85,4; Pure is 90; 71 mm more for every next post). */
 const PLATE = 85;
 
 /**
@@ -59,7 +61,12 @@ function boxNiche(e) {
   if (!L) return null;
   const M = L.rec.meta,
     n = L.posts.length,
-    long = ((n - 1) * M.pitch) / 2;
+    long = ((n - 1) * M.pitch) / 2,
+    H = boxHalf(L),
+    // the plate of BTicino is one for the whole block (KA4802 … KA4806)
+    pl = e.blk && serKey(e.blk) === 'bt' ? btPlate(e.blk) : null,
+    face = pl ? [pl.L / 2, pl.H / 2] : [PLATE / 2 + long, PLATE / 2];
+  const turned = pl ? e.blk.orient === 'v' : L.vert;
   // the words: one post — a socket, a switch; more — a block; the panel of a climate unit, a thermostat — its box
   const W = {
     socket: ['Розетка', 'розетку', 'розетки', 'Блок розеток', 'блок розеток', 'блока розеток'],
@@ -74,12 +81,12 @@ function boxNiche(e) {
   }[K.f] || [K.n || 'Коробка', 'коробку', 'коробки', K.n || 'Коробка', 'коробку', 'коробки'];
   const [nom, acc, gen] = n > 1 ? W.slice(3) : W;
   return {
-    hw: M.niche / 2 + (L.vert ? 0 : long),
-    hh: M.niche / 2 + (L.vert ? long : 0),
+    hw: H.x + (L.vert ? 0 : long),
+    hh: H.z + (L.vert ? long : 0),
     dep: M.nicheDep,
     zc: +e.z || 0,
-    pw: PLATE / 2 + (L.vert ? 0 : long),
-    ph: PLATE / 2 + (L.vert ? long : 0),
+    pw: face[turned ? 1 : 0],
+    ph: face[turned ? 0 : 1],
     label: n > 1 ? `${nom} (${n} ${plural(n, 'пост', 'поста', 'постов')})` : nom,
     word: { nom: 'подрозетник', acc, gen }
   };

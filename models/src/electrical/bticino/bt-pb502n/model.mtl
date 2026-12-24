@@ -1,0 +1,24 @@
+newmtl body
+Kd 0.294 0.302 0.318
+Ka 0 0 0
+d 1
+
+newmtl ko1
+Kd 0.875 0.690 0.102
+Ka 0 0 0
+d 1
+
+newmtl ko2
+Kd 0.875 0.690 0.102
+Ka 0 0 0
+d 1
+
+newmtl ko3
+Kd 0.875 0.690 0.102
+Ka 0 0 0
+d 1
+
+newmtl ko4
+Kd 0.875 0.690 0.102
+Ka 0 0 0
+d 1

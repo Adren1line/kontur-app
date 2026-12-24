@@ -1,0 +1,142 @@
+{
+  "id": "gal-frame",
+  "section": "electrical",
+  "type": "mech-frame",
+  "brand": "Schneider Electric",
+  "series": "ArtGallery",
+  "art": "GAL00010n",
+  "name": "Рамка универсальная ArtGallery",
+  "source": "модель построена в SolidCraft (../build_gal.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf (с. 42–53, 212), паспортам GAL00.. и каталогу серии 4862360.pdf; что принято по фото или условно — ../MISSING-ag1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "frameL",
+      "tag": "Рамка: левый край",
+      "select": {
+        "mat": "frameL"
+      }
+    },
+    {
+      "id": "frameM",
+      "tag": "Рамка: средний кусок",
+      "select": {
+        "mat": "frameM"
+      }
+    },
+    {
+      "id": "frameR",
+      "tag": "Рамка: правый край",
+      "select": {
+        "mat": "frameR"
+      }
+    }
+  ],
+  "meta": {
+    "ser": "gal",
+    "key": "std",
+    "pitch": 71,
+    "front": 12,
+    "win": 71.4,
+    "winR": 1,
+    "h": 83.5,
+    "posts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "size": {
+      "1": 83.5,
+      "2": 154.5,
+      "3": 225.5,
+      "4": 296.5,
+      "5": 367.5
+    },
+    "seg": {
+      "L": [
+        "frameL"
+      ],
+      "M": [
+        "frameM"
+      ],
+      "R": [
+        "frameR"
+      ]
+    },
+    "cols": [
+      {
+        "n": "белый",
+        "art": "GAL00010n",
+        "frame": "#f6f6f4"
+      },
+      {
+        "n": "алюминий",
+        "art": "GAL00030n",
+        "frame": "#c4c5c8"
+      },
+      {
+        "n": "шампань",
+        "art": "GAL00050n",
+        "frame": "#b9ab98"
+      },
+      {
+        "n": "мокко",
+        "art": "GAL00060n",
+        "frame": "#6f6557"
+      },
+      {
+        "n": "грифель",
+        "art": "GAL00070n",
+        "frame": "#566069"
+      },
+      {
+        "n": "сталь",
+        "art": "GAL00090n",
+        "frame": "#9097a0"
+      },
+      {
+        "n": "карбон",
+        "art": "GAL00100n",
+        "frame": "#2c2d2f"
+      },
+      {
+        "n": "аквамарин",
+        "art": "GAL00110n",
+        "frame": "#2c4a68"
+      },
+      {
+        "n": "песочный",
+        "art": "GAL00120n",
+        "frame": "#d2bdac"
+      },
+      {
+        "n": "лотос",
+        "art": "GAL00130n",
+        "frame": "#efefee"
+      },
+      {
+        "n": "базальт",
+        "art": "GAL00140n",
+        "frame": "#424344"
+      },
+      {
+        "n": "золото",
+        "art": "GAL00160n",
+        "frame": "#ab9a63"
+      }
+    ]
+  },
+  "ports": []
+}

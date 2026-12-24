@@ -1,0 +1,48 @@
+{
+  "id": "bt-k4704",
+  "section": "electrical",
+  "type": "mech-bt-sup",
+  "brand": "BTicino",
+  "series": "Living Now",
+  "art": "K4704",
+  "name": "Суппорт Living Now на 4 модуля K4704",
+  "source": "модель построена в SolidCraft (../build_bt.py) по листу F02847EN и каталогу; что принято по фото или условно — ../MISSING-bt1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "support",
+      "tag": "Суппорт K4704",
+      "select": {
+        "mat": "support"
+      }
+    },
+    {
+      "id": "screw",
+      "tag": "Винты крепления",
+      "select": {
+        "mat": "screw"
+      }
+    }
+  ],
+  "meta": {
+    "mods": 4,
+    "size": [
+      135.5,
+      72
+    ],
+    "front": 2,
+    "back": 17
+  },
+  "ports": []
+}

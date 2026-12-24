@@ -1,0 +1,153 @@
+{
+  "id": "bt-dimmer",
+  "section": "electrical",
+  "type": "mech-bt",
+  "brand": "BTicino",
+  "series": "Living Now",
+  "art": "K4418",
+  "name": "Светорегулятор Living Now",
+  "source": "модель построена в SolidCraft (../build_bt.py) по каталогу BTicino Living Now 2025 (AD-EXLNW25C) и техническим листам изделий; что принято по фото или условно — ../MISSING-bt1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover1",
+      "tag": "Клавиша (накладка)",
+      "select": {
+        "mat": "cover1"
+      }
+    },
+    {
+      "id": "cover2",
+      "tag": "Клавиша (накладка), 2 модуля",
+      "select": {
+        "mat": "cover2"
+      }
+    },
+    {
+      "id": "half",
+      "tag": "Заглушка 1/2 модуля K4949",
+      "select": {
+        "mat": "half"
+      }
+    },
+    {
+      "id": "led",
+      "tag": "Световая черта",
+      "select": {
+        "mat": "led"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Механизм: корпус",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "term",
+      "tag": "Клеммы",
+      "select": {
+        "mat": "term"
+      }
+    },
+    {
+      "id": "rock",
+      "tag": "Качалка выключателя",
+      "select": {
+        "mat": "rock"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "dim"
+    ],
+    "front": 2,
+    "back": 35,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover1",
+        "cover2",
+        "led"
+      ],
+      "plate": [
+        "half",
+        "rock"
+      ],
+      "back": [
+        "body",
+        "term"
+      ]
+    },
+    "opt": [
+      "cover1",
+      "cover2",
+      "half"
+    ],
+    "tint": [],
+    "arts": [
+      {
+        "k": "K4418",
+        "mod": "dim",
+        "w": 1,
+        "art": "K4418",
+        "name": "Светорегулятор нажимной, 3 провода, LED 150 Вт",
+        "back": 35,
+        "cover": "K•01N",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K4418M2",
+        "mod": "dim",
+        "w": 2,
+        "art": "K4418M2",
+        "name": "Светорегулятор нажимной, 3 провода, LED 150 Вт",
+        "back": 35,
+        "cover": "K•01M2N",
+        "parts": [
+          "cover2",
+          "half"
+        ]
+      },
+      {
+        "k": "K4419M2",
+        "mod": "dim",
+        "w": 2,
+        "art": "K4419M2",
+        "name": "Светорегулятор нажимной, 2 провода, LED 150 Вт",
+        "back": 35,
+        "cover": "K•01M2P",
+        "parts": [
+          "cover2",
+          "half"
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "W",
+      "чёрный": "G",
+      "песочный": "M"
+    },
+    "hex": {
+      "белый": "#f2f2ef",
+      "чёрный": "#343537",
+      "песочный": "#cbc3b5"
+    }
+  },
+  "ports": []
+}

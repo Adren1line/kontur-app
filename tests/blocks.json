@@ -3158,7 +3158,32 @@
     "checks",
     "spec"
   ],
+  "1940-bt1-living-now.test.js": [
+    "electrical",
+    "catalog",
+    "checks",
+    "spec",
+    "commands"
+  ],
+  "1941-bt1-living-now-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d",
+    "shell"
+  ],
   "1911-at1-mechanisms-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d",
+    "view2d"
+  ],
+  "1930-ag1-artgallery.test.js": [
+    "electrical",
+    "catalog",
+    "view3d",
+    "view2d"
+  ],
+  "1931-ag1-artgallery-browser.test.js": [
     "electrical",
     "catalog",
     "view3d",

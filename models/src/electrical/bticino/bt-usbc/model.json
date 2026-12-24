@@ -1,0 +1,117 @@
+{
+  "id": "bt-usbc",
+  "section": "electrical",
+  "type": "mech-bt",
+  "brand": "BTicino",
+  "series": "Living Now",
+  "art": "K4192C",
+  "name": "Розетка USB C Living Now",
+  "source": "модель построена в SolidCraft (../build_bt.py) по каталогу BTicino Living Now 2025 (AD-EXLNW25C) и техническим листам изделий; что принято по фото или условно — ../MISSING-bt1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover1",
+      "tag": "Клавиша (накладка)",
+      "select": {
+        "mat": "cover1"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Механизм: корпус",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "usb",
+      "tag": "Гнездо USB C",
+      "select": {
+        "mat": "usb"
+      }
+    },
+    {
+      "id": "cav",
+      "tag": "Полость",
+      "select": {
+        "mat": "cav"
+      }
+    },
+    {
+      "id": "pin",
+      "tag": "Контакты",
+      "select": {
+        "mat": "pin"
+      }
+    },
+    {
+      "id": "term",
+      "tag": "Клеммы",
+      "select": {
+        "mat": "term"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "usb"
+    ],
+    "front": 9.3,
+    "back": 33,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover1"
+      ],
+      "back": [
+        "body",
+        "term"
+      ],
+      "inner": [
+        "usb",
+        "cav",
+        "pin"
+      ]
+    },
+    "opt": [
+      "cover1"
+    ],
+    "tint": [],
+    "arts": [
+      {
+        "k": "K4192C",
+        "mod": "usb",
+        "w": 1,
+        "art": "K4192C",
+        "name": "Розетка USB C 20 Вт (зарядная)",
+        "back": 33,
+        "cover": "K•11C",
+        "parts": [
+          "cover1"
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "W",
+      "чёрный": "G",
+      "песочный": "M"
+    },
+    "hex": {
+      "белый": "#f2f2ef",
+      "чёрный": "#343537",
+      "песочный": "#cbc3b5"
+    }
+  },
+  "ports": []
+}

@@ -49,7 +49,7 @@ import { DEVK, METHODS, devF } from '../routing/index.js';
 import { log } from '../uikit/index.js';
 import { hexA, pathPoly, w2s } from '../view2d/index.js';
 import { lazyPart, meshGroup } from '../view3d/index.js';
-import { boxBareEnd, boxChase3D, boxConduitEnd, boxEndKey, boxEndsLen, boxLayout } from './backboxes.js';
+import { boxBareEnd, boxChase3D, boxConduitEnd, boxEndKey, boxEndsLen, boxHalf, boxLayout } from './backboxes.js';
 import { wireHopPass, wireHopSpec, wireStackPass } from './cable-hops.js';
 import { WKN, cableOD, gofraFor, wireColor, wireKind } from './cables.js';
 import {
@@ -1374,7 +1374,7 @@ export function drawWireEng(e, o) {
     if (BL) {
       // the boxes seen from above: the niche of every post in the wall
       const s_ = P(-d.f.y, d.f.x),
-        hw = BL.rec.meta.niche / 2;
+        hw = boxHalf(BL).x;
       ctx.strokeStyle = hexA('#5b8def', 0.9);
       ctx.setLineDash([3, 2]);
       ctx.lineWidth = 1;

@@ -55,13 +55,13 @@ import { ASSETS } from '../catalog/index.js';
 import { DYN, dynPt, mkArc, mkPline, mkText } from '../drafting/index.js';
 import {
   DEF_MODS,
-  defBlk,
   isLight,
   isSwitch,
   jbPortAt,
   keyConnected,
   nearestSwitch,
   nearestWallFace,
+  newBlk,
   switchKeys,
   wireKeyOptions
 } from '../electrical/index.js';
@@ -995,7 +995,8 @@ export function placeOnWall(p, mount) {
 const elecCurKey = fam => (fam === 'light' || fam === 'switch' ? 'curL' : 'cur');
 /**
  * Extra options of the device command by family, registered by the discipline blocks: DEV_OPTS[fam] = { opts: [{ id, kw, title, kinds, list(), num, pick(sel, value) }] }.
- * A list option offers [[id, name, words]]; a numeric one takes a number; pick() changes the selection sel = { kind, lc }.
+ * A list option offers [[id, name, words]]; a numeric one takes a number; pick() changes the selection sel = { kind, lc }. `DEV_OPTS[fam].bar(kind)` — the items of
+ * the bar of the running command over the drawing (renderCmdBar), for the choices that must be seen while placing.
  */
 export const DEV_OPTS = {};
 export function mkDevice(fam) {
@@ -1013,6 +1014,7 @@ export function mkDevice(fam) {
   return {
     name: 'dev_' + fam,
     base: () => null,
+    bar: () => ((DEV_OPTS[fam] || {}).bar ? DEV_OPTS[fam].bar(kind) : null),
     prompt: () =>
       optAsk()
         ? optAsk().list
@@ -1112,7 +1114,7 @@ export function mkDevice(fam) {
       const ent = {
         type: 'dev',
         kind,
-        blk: DEF_MODS[kind] ? defBlk(kind) : undefined,
+        blk: DEF_MODS[kind] ? newBlk(kind) : undefined,
         ...(lcNew ? { lc: lcNew } : {}),
         p: pl.p,
         rot: pl.rot,

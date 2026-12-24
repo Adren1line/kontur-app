@@ -1,0 +1,55 @@
+{
+  "id": "bt-k4702",
+  "section": "electrical",
+  "type": "mech-bt-sup",
+  "brand": "BTicino",
+  "series": "Living Now",
+  "art": "K4702",
+  "name": "Суппорт Living Now на 2 модуля K4702",
+  "source": "модель построена в SolidCraft (../build_bt.py) по листу F02847EN и каталогу; что принято по фото или условно — ../MISSING-bt1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "support",
+      "tag": "Суппорт K4702",
+      "select": {
+        "mat": "support"
+      }
+    },
+    {
+      "id": "metal",
+      "tag": "Суппорт: металлические ушки",
+      "select": {
+        "mat": "metal"
+      }
+    },
+    {
+      "id": "screw",
+      "tag": "Винты крепления",
+      "select": {
+        "mat": "screw"
+      }
+    }
+  ],
+  "meta": {
+    "mods": 2,
+    "size": [
+      76,
+      72
+    ],
+    "front": 6.3,
+    "back": 12
+  },
+  "ports": []
+}

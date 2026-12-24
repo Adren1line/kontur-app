@@ -221,9 +221,9 @@
     const leg = dev(['s', 'sw2'], { series: 'Стандарт, антрацит', col: undefined });
     ok(/Schneider AtlasDesign, антрацит × 1$/.test(spec(leg)[0]) && model(meshes(leg)).length, 'an old colour of the program: ' + spec(leg)[0]);
 
-    // ArtGallery and the flush series are not touched
+    // ArtGallery has its own frames and mechanisms (test 1930), the flush series is not touched
     const gal = dev(['sw1', 'rj'], { series: SERIES[1] });
-    ok(/156 × 85 мм · Schneider ArtGallery, белый × 1/.test(spec(gal)[0]) && !model(meshes(gal)).length && !spec(gal).some(s => /ATN/.test(s)), spec(gal)[0]);
+    ok(!spec(gal).some(s => /ATN/.test(s)), spec(gal)[0]);
     ok(!frm(meshes(dev(['s'], { series: SERIES[2] }))).length, 'no frame of the flush series');
 
     // the depth of the box

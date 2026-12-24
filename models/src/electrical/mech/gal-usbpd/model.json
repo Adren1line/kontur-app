@@ -1,0 +1,144 @@
+{
+  "id": "gal-usbpd",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "ArtGallery",
+  "art": "GAL00••29",
+  "name": "Розетка USB PD ArtGallery",
+  "source": "модель построена в SolidCraft (../build_gal.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf (с. 42–53, 212), паспортам GAL00.. и каталогу серии 4862360.pdf; что принято по фото или условно — ../MISSING-ag1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover",
+      "tag": "Накладка",
+      "select": {
+        "mat": "cover"
+      }
+    }
+  ],
+  "meta": {
+    "ser": "gal",
+    "mods": [
+      "usb"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 70.2,
+    "coverR": 1,
+    "front": 10.4,
+    "back": 30.3,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover"
+      ]
+    },
+    "box": [
+      51,
+      51
+    ],
+    "use": [
+      {
+        "id": "atlas-usbpd",
+        "parts": [
+          "mark",
+          "mark45",
+          "mark65",
+          "plate65",
+          "num65",
+          "hold",
+          "body",
+          "term",
+          "bezCR",
+          "shellCR",
+          "tongueCR",
+          "pinCR",
+          "bezAL",
+          "shellAL",
+          "tongueAL",
+          "pinAL"
+        ],
+        "sink": 0.1,
+        "opt": [
+          "mark45",
+          "mark65",
+          "plate65",
+          "num65",
+          "bezAL",
+          "shellAL",
+          "tongueAL",
+          "pinAL"
+        ]
+      },
+      {
+        "id": "atlas-chassis",
+        "parts": [
+          "support",
+          "mscrew"
+        ]
+      }
+    ],
+    "far": [
+      [
+        -15.7,
+        -15.4,
+        15.7,
+        -7.4,
+        "#33383c"
+      ]
+    ],
+    "arts": [
+      {
+        "k": "29",
+        "art": "GAL00••29",
+        "name": "Розетка USB A+C 45 Вт",
+        "mod": "usb",
+        "parts": [
+          "mark45",
+          "bezAL",
+          "shellAL",
+          "tongueAL",
+          "pinAL"
+        ]
+      },
+      {
+        "k": "27",
+        "art": "GAL00••27",
+        "name": "Розетка USB C 65 Вт",
+        "mod": "usb",
+        "parts": [
+          "mark65",
+          "plate65",
+          "num65"
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "алюминий": "03",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

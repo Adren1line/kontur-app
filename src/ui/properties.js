@@ -34,10 +34,10 @@ import {
   DEF_MODS,
   autoKeyWire,
   blkPanel,
-  defBlk,
   devCfgPanel,
   keyName,
   lightKeyOf,
+  newBlk,
   unKeyWire
 } from '../blocks/electrical/index.js';
 import { bindZones, zonesPanel } from '../blocks/finishes/index.js';
@@ -309,7 +309,7 @@ export function fieldSet(e, k, raw) {
     }
     case 'kind':
       e.kind = raw;
-      if (DEF_MODS[raw]) e.blk = defBlk(raw);
+      if (DEF_MODS[raw]) e.blk = newBlk(raw, e.blk);
       return;
     case 'group':
       e.group = parseInt(raw);

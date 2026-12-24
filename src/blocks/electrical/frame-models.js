@@ -1,28 +1,33 @@
 /**
  * blocks/electrical/frame-models
  *
- * The frames of the AtlasDesign series as models of the library (section «electrical», type `mech-frame`): AtlasDesign, Art, Aqua IP44, Nature, Antique,
+ * The frames of the series AtlasDesign and ArtGallery as models of the library (section «electrical», type `mech-frame`): AtlasDesign, Art, Aqua IP44, Nature, Antique,
  * Air. A record holds one section cut into three pieces, so a frame of any number of posts is put together of them: L (the left edge to the middle of
  * the first post), M (from the middle of a post to the next one, `pitch`), R (the middle of the last post to the right edge). In `meta`: `key` — the
  * value of `blk.frame`, `posts` — the numbers of posts the maker has, `h`, `size` — the outline, `win` — the window, `front` — how far the face stands out,
  * `seg` — the parts of the pieces, `cols` — { n, art, <part>: colour } (the letter «n» at the end of an article stands for the number of posts), `mech44` — the
- * mechanisms IP44 of the frame Aqua by the kind of the post: ordinary (IP20) mechanisms do not fit it.
+ * mechanisms IP44 of the frame Aqua by the kind of the post: ordinary (IP20) mechanisms do not fit it; `ser` 'gal' — a frame of ArtGallery (the universal one, Aqua
+ * IP44, Pure): one window for all the posts, `win` + 71 mm for every next one, the faces stand side by side in it.
  */
 import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
 import { serKey } from './index.js';
 
-/** Records of the frames, the universal one first. */
-export const frameRecs = () =>
-  libModelsOf('electrical', 'mech-frame').sort((a, b) => (b.meta.key === 'std') - (a.meta.key === 'std'));
+/** Records of the frames of a series ('gal' — ArtGallery, else AtlasDesign), the universal one first. */
+export const frameRecs = ser =>
+  libModelsOf('electrical', 'mech-frame')
+    .filter(r => r.meta.ser === (ser === 'gal' ? 'gal' : undefined))
+    .sort((a, b) => (b.meta.key === 'std') - (a.meta.key === 'std'));
 /**
- * The record of the frame of a block, or null (ArtGallery and the flush series have frames of their own).
+ * The record of the frame of a block, or null (the flush series has no frame). ArtGallery with an old material of the frame (`fmat` — glass, metal, wood,
+ * before the series of the maker were known) is drawn with the flat plate of ArtGallery Pure.
  * @param {object} b block
  */
 export function frameRec(b) {
   const sk = serKey(b);
-  if (sk !== 'atlas' && sk !== 'own') return null;
-  const R = frameRecs();
-  return (sk === 'atlas' && R.find(r => r.meta.key === b.frame)) || R[0] || null;
+  if (sk === 'flush') return null;
+  const R = frameRecs(sk),
+    key = b.frame || (sk === 'gal' && b.fmat && b.fmat !== 'plastic' ? 'pure' : '');
+  return (sk !== 'own' && R.find(r => r.meta.key === key)) || R[0] || null;
 }
 /**
  * The colour of the frame in the table of the maker; null — there is no such colour («свой», an old colour the maker does not have).
@@ -37,9 +42,9 @@ export function frameColRow(b) {
     C = rec.meta.cols;
   return C.find(c => c.n === (same ? b.col : b.fcol)) || (same && C.find(c => c.n.startsWith(b.col + ' / '))) || null;
 }
-/** The article of the frame: 'ATN000103'; '' — the maker has no such colour or number of posts, or the series is not AtlasDesign. */
+/** The article of the frame: 'ATN000103'; '' — the maker has no such colour or number of posts, or the series has no articles. */
 export function frameArt(b) {
-  const c = serKey(b) === 'atlas' ? frameColRow(b) : null,
+  const c = ['atlas', 'gal'].includes(serKey(b)) ? frameColRow(b) : null,
     n = Math.max(1, b.posts | 0);
   return c && frameRec(b).meta.posts.includes(n) ? c.art.replace(/n$/, n) : '';
 }

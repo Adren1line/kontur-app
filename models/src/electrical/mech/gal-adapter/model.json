@@ -1,0 +1,50 @@
+{
+  "id": "gal-adapter",
+  "section": "electrical",
+  "type": "mech-part",
+  "brand": "Schneider Electric",
+  "series": "ArtGallery",
+  "art": "GAL00••08",
+  "name": "Адаптер для механизмов AtlasDesign",
+  "source": "модель построена в SolidCraft (../build_gal.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf (с. 42–53, 212), паспортам GAL00.. и каталогу серии 4862360.pdf; что принято по фото или условно — ../MISSING-ag1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "adapter",
+      "tag": "Адаптер",
+      "select": {
+        "mat": "adapter"
+      }
+    }
+  ],
+  "meta": {
+    "ser": "gal",
+    "mods": [],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 70.2,
+    "coverR": 1,
+    "front": 11.8,
+    "back": 0,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "adapter"
+      ]
+    },
+    "total": 9.5
+  },
+  "ports": []
+}

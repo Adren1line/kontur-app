@@ -113,9 +113,9 @@
     const win = x => Math.min(...fr.filter(p => Math.abs(p[1]) < 0.01 && Math.abs(p[2]) < 5 && p[0] > x).map(p => p[0] - x));
     near(win(-71), 28.2, 0.02, 'the window round the socket');
     near(win(0), 28.2, 0.02, 'the same window round a switch');
-    // ArtGallery keeps its own pictures of the rest of the mechanisms and its frame
+    // ArtGallery has its own mechanisms and frame of the library (test 1930)
     const gal = meshes(dev(['s', 'sw1', 'rj'], 'h', { series: SERIES[1] }));
-    ok(tag(gal, /^Клавиша/).length && tag(gal, /Гнездо RJ45 \(кейстоун\)/).length && tag(gal, /^Рамка ArtGallery/).length, 'ArtGallery as before');
+    ok(gal.length, 'ArtGallery is drawn');
     ok(tag(meshes(dev(['sc'], 'h')), /IP44/, '').length, 'the cover IP44 stays on the new socket');
     // the flush series: deeper, but not through the bottom of the box
     const fl = box(tag(meshes(dev(['s'], 'h', { series: SERIES[2] })), /^Розетка:|^Суппорт/));
@@ -155,6 +155,8 @@
     }
     ok(/blk\.term/.test(blkPanel(e2)) && /ATN00••43S/.test(blkPanel(e2)), 'the field of the version');
     e2.blk.series = SERIES[1];
+    ok(/GAL00••43S/.test(blkPanel(e2)) && !spec(e2).some(s => /ATN/.test(s)), 'ArtGallery: its own articles');
+    e2.blk.series = SERIES[2];
     ok(!/blk\.term/.test(blkPanel(e2)) && /форма по AtlasDesign/.test(blkPanel(e2)) && !spec(e2).some(s => /ATN/.test(s)), 'another series: the remark, no article');
     console.log('ALL OK so1 mechanism library');
   } catch (e) {

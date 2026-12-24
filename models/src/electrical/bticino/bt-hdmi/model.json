@@ -1,0 +1,109 @@
+{
+  "id": "bt-hdmi",
+  "section": "electrical",
+  "type": "mech-bt",
+  "brand": "BTicino",
+  "series": "Living Now",
+  "art": "K4284P",
+  "name": "Розетка HDMI Living Now",
+  "source": "модель построена в SolidCraft (../build_bt.py) по каталогу BTicino Living Now 2025 (AD-EXLNW25C) и техническим листам изделий; что принято по фото или условно — ../MISSING-bt1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover1",
+      "tag": "Клавиша (накладка)",
+      "select": {
+        "mat": "cover1"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Механизм: корпус",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "pin",
+      "tag": "Контакты",
+      "select": {
+        "mat": "pin"
+      }
+    },
+    {
+      "id": "cav",
+      "tag": "Полость",
+      "select": {
+        "mat": "cav"
+      }
+    },
+    {
+      "id": "cord",
+      "tag": "Кабель и чёрные детали",
+      "select": {
+        "mat": "cord"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "hdmi"
+    ],
+    "front": 6.5,
+    "back": 40,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover1"
+      ],
+      "back": [
+        "body",
+        "cord"
+      ],
+      "inner": [
+        "pin",
+        "cav"
+      ]
+    },
+    "opt": [
+      "cover1"
+    ],
+    "tint": [],
+    "arts": [
+      {
+        "k": "K4284P",
+        "mod": "hdmi",
+        "w": 1,
+        "art": "K4284P",
+        "name": "Розетка HDMI с кабелем 15 см",
+        "back": 40,
+        "cover": "K•14",
+        "parts": [
+          "cover1"
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "W",
+      "чёрный": "G",
+      "песочный": "M"
+    },
+    "hex": {
+      "белый": "#f2f2ef",
+      "чёрный": "#343537",
+      "песочный": "#cbc3b5"
+    }
+  },
+  "ports": []
+}

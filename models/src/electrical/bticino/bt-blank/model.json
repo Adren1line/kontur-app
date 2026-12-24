@@ -1,0 +1,123 @@
+{
+  "id": "bt-blank",
+  "section": "electrical",
+  "type": "mech-bt",
+  "brand": "BTicino",
+  "series": "Living Now",
+  "art": "K4950",
+  "name": "Заглушка Living Now",
+  "source": "модель построена в SolidCraft (../build_bt.py) по каталогу BTicino Living Now 2025 (AD-EXLNW25C) и техническим листам изделий; что принято по фото или условно — ../MISSING-bt1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover1",
+      "tag": "Клавиша (накладка)",
+      "select": {
+        "mat": "cover1"
+      }
+    },
+    {
+      "id": "cover2",
+      "tag": "Клавиша (накладка), 2 модуля",
+      "select": {
+        "mat": "cover2"
+      }
+    },
+    {
+      "id": "half",
+      "tag": "Заглушка 1/2 модуля K4949",
+      "select": {
+        "mat": "half"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Механизм: корпус",
+      "select": {
+        "mat": "body"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "blank"
+    ],
+    "front": 1.5,
+    "back": 12,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover1",
+        "cover2"
+      ],
+      "plate": [
+        "half"
+      ],
+      "back": [
+        "body"
+      ]
+    },
+    "opt": [
+      "cover1",
+      "cover2",
+      "half"
+    ],
+    "tint": [],
+    "arts": [
+      {
+        "k": "K4950",
+        "mod": "blank",
+        "w": 1,
+        "art": "K4950",
+        "name": "Заглушка 1 модуль",
+        "back": 12,
+        "cover": "K•00",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K4950-2",
+        "mod": "blank",
+        "w": 2,
+        "art": "K4950",
+        "name": "Заглушка 1 модуль",
+        "back": 12,
+        "cover": "K•00M2",
+        "parts": [
+          "cover2",
+          "half"
+        ],
+        "extra": [
+          [
+            "K4949",
+            2,
+            "Заглушка 1/2 модуля Living Now"
+          ]
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "W",
+      "чёрный": "G",
+      "песочный": "M"
+    },
+    "hex": {
+      "белый": "#f2f2ef",
+      "чёрный": "#343537",
+      "песочный": "#cbc3b5"
+    }
+  },
+  "ports": []
+}

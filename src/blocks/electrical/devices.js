@@ -13,6 +13,7 @@ import { DEVK } from '../routing/index.js';
 import { cGrp, cR, esc, xRows } from '../uikit/index.js';
 import { devTag, pathPoly, seg, w2s } from '../view2d/index.js';
 import { boxMarkOf, devBackbox } from './backboxes.js';
+import { btFrom, btLeave, btOnSet, btPanel } from './bticino.js';
 import { SERIES, blkNorm, blkSeriesRows, defBlk, framePal, serKey } from './device-series.js';
 import { mech44Art } from './frame-models.js';
 import { defVers, mechRec, mechVersions, postVersions } from './mech-models.js';
@@ -65,7 +66,7 @@ export const MODK = {
   blank: { n: 'Заглушка', f: 'any' }
 };
 /** Groups of the list of the posts. */
-const MOD_GRP = v =>
+export const modGroup = v =>
   v.f === 'switch' ? 'Выключатели и управление' : v.f === 'any' ? 'Прочее' : v.weak ? 'Слаботочные' : 'Розетки 230 В';
 export const DEF_MODS = {
   sock1: ['s'],
@@ -83,7 +84,7 @@ export const DEF_MODS = {
   dim: ['dim']
 };
 /** Choices of the property «Подрозетник»: by the wall, the boxes of the library, a surface mounted block. */
-const boxChoices = () => [
+export const boxChoices = () => [
   ['auto', 'По стене (авто)'],
   ...backboxRecs().map(r => [r.meta.mark, r.meta.label]),
   ['none', 'Без подрозетника (накладной монтаж)']
@@ -95,20 +96,9 @@ function mechRows(e, b) {
   if (V.length) return xRows(e, [['Исполнение розеток', 'blk.term', 's', [['', 'не указано'], ...V]]]);
   return rec && serKey(b) !== 'atlas' ? cR('Механизм розетки', 'форма по AtlasDesign') : '';
 }
-export function blkPanel(e) {
-  const b = blkNorm(e.blk);
-  const n = Math.max(1, b.posts | 0);
-  const kinds = Object.entries(MODK).map(([k, v]) => [k, v.n, MOD_GRP(v)]);
+/** Rows of the panel with the lights of every key of a block and the list to give it one more. */
+export function keyRows(e) {
   let rows = '';
-  for (let i = 0; i < n; i++) {
-    const V = postVersions(b, i),
-      port = (MODK[b.mods[i]] || {}).port || [],
-      ip = mech44Art(b, b.mods[i]);
-    rows += xRows(e, [[`Пост ${i + 1}`, 'blk.mods.' + i, 's', kinds]]);
-    if (ip != null) rows += cR('↳ артикул IP44', ip || 'нет: механизмы IP20 в эту рамку не ставятся');
-    else if (V.length) rows += xRows(e, [['↳ артикул', 'blk.vers.' + i, 's', [['', 'не указан'], ...V]]]);
-    if (port.length) rows += cR('↳ подключение', [...new Set(port)].map(p => PORTS[p]).join('; '));
-  }
   const ks = switchKeys(e);
   if (ks.length) {
     const lights = S.ents.filter(l => isLight(l) && visible(l));
@@ -129,6 +119,24 @@ export function blkPanel(e) {
       );
     }
   }
+  return rows;
+}
+export function blkPanel(e) {
+  if (serKey(e.blk) === 'bt') return btPanel(e);
+  const b = blkNorm(e.blk);
+  const n = Math.max(1, b.posts | 0);
+  const kinds = Object.entries(MODK).map(([k, v]) => [k, v.n, modGroup(v)]);
+  let rows = '';
+  for (let i = 0; i < n; i++) {
+    const V = postVersions(b, i),
+      port = (MODK[b.mods[i]] || {}).port || [],
+      ip = mech44Art(b, b.mods[i]);
+    rows += xRows(e, [[`Пост ${i + 1}`, 'blk.mods.' + i, 's', kinds]]);
+    if (ip != null) rows += cR('↳ артикул IP44', ip || 'нет: механизмы IP20 в эту рамку не ставятся');
+    else if (V.length) rows += xRows(e, [['↳ артикул', 'blk.vers.' + i, 's', [['', 'не указан'], ...V]]]);
+    if (port.length) rows += cR('↳ подключение', [...new Set(port)].map(p => PORTS[p]).join('; '));
+  }
+  rows += keyRows(e);
   const bx = devBackbox(e);
   return cGrp(
     'Блок: рамка и механизмы',
@@ -168,6 +176,9 @@ export function blkPanel(e) {
 /** Called by the property forms after a `blk.*` field of a socket/switch block was edited. */
 export function onBlockFieldSet(e, p, v) {
   const b = e.blk;
+  if (p === 'blk.series' && serKey(b) === 'bt') return btFrom(e);
+  if (serKey(b) === 'bt') return btOnSet(e, p, v);
+  if (p === 'blk.series' && b.inst) btLeave(e);
   if (p === 'blk.posts') {
     const n = +v;
     b.posts = n;
@@ -182,7 +193,7 @@ export function onBlockFieldSet(e, p, v) {
   if (p.startsWith('blk.mods.')) {
     // another mechanism — its first article
     const i = p.slice(9),
-      d = defVers([v])[0];
+      d = defVers([v], b)[0];
     b.vers = { ...b.vers };
     if (d) b.vers[i] = d;
     else delete b.vers[i];

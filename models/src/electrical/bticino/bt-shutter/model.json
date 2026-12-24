@@ -1,0 +1,187 @@
+{
+  "id": "bt-shutter",
+  "section": "electrical",
+  "type": "mech-bt",
+  "brand": "BTicino",
+  "series": "Living Now",
+  "art": "K4027",
+  "name": "Выключатель жалюзи Living Now",
+  "source": "модель построена в SolidCraft (../build_bt.py) по каталогу BTicino Living Now 2025 (AD-EXLNW25C) и техническим листам изделий; что принято по фото или условно — ../MISSING-bt1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover1",
+      "tag": "Клавиша (накладка)",
+      "select": {
+        "mat": "cover1"
+      }
+    },
+    {
+      "id": "cover2",
+      "tag": "Клавиша (накладка), 2 модуля",
+      "select": {
+        "mat": "cover2"
+      }
+    },
+    {
+      "id": "half",
+      "tag": "Заглушка 1/2 модуля K4949",
+      "select": {
+        "mat": "half"
+      }
+    },
+    {
+      "id": "led",
+      "tag": "Световая черта",
+      "select": {
+        "mat": "led"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Механизм: корпус",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "term",
+      "tag": "Клеммы",
+      "select": {
+        "mat": "term"
+      }
+    },
+    {
+      "id": "rock",
+      "tag": "Качалка выключателя",
+      "select": {
+        "mat": "rock"
+      }
+    },
+    {
+      "id": "mark",
+      "tag": "Знак",
+      "select": {
+        "mat": "mark"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "shut"
+    ],
+    "front": 2,
+    "back": 29,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover1",
+        "cover2",
+        "led",
+        "mark"
+      ],
+      "plate": [
+        "half",
+        "rock"
+      ],
+      "back": [
+        "body",
+        "term"
+      ]
+    },
+    "opt": [
+      "cover1",
+      "cover2",
+      "half"
+    ],
+    "tint": [],
+    "arts": [
+      {
+        "k": "K4027",
+        "mod": "shut",
+        "w": 1,
+        "art": "K4027",
+        "name": "Выключатель жалюзи 1-0-2, 10 AX",
+        "back": 29,
+        "cover": "K•06",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K4027-2",
+        "mod": "shut",
+        "w": 2,
+        "art": "K4027",
+        "name": "Выключатель жалюзи 1-0-2, 10 AX",
+        "back": 29,
+        "cover": "K•06M2",
+        "parts": [
+          "cover2",
+          "half"
+        ],
+        "extra": [
+          [
+            "K4949",
+            2,
+            "Заглушка 1/2 модуля Living Now"
+          ]
+        ]
+      },
+      {
+        "k": "K4037N",
+        "mod": "shut",
+        "w": 1,
+        "art": "K4037N",
+        "name": "Кнопка жалюзи двойная с блокировкой, 10 А",
+        "back": 33,
+        "cover": "K•05",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K4037N-2",
+        "mod": "shut",
+        "w": 2,
+        "art": "K4037N",
+        "name": "Кнопка жалюзи двойная с блокировкой, 10 А",
+        "back": 33,
+        "cover": "K•05M2",
+        "parts": [
+          "cover2",
+          "half"
+        ],
+        "extra": [
+          [
+            "K4949",
+            2,
+            "Заглушка 1/2 модуля Living Now"
+          ]
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "W",
+      "чёрный": "G",
+      "песочный": "M"
+    },
+    "hex": {
+      "белый": "#f2f2ef",
+      "чёрный": "#343537",
+      "песочный": "#cbc3b5"
+    }
+  },
+  "ports": []
+}

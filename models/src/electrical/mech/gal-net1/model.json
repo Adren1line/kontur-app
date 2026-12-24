@@ -1,0 +1,141 @@
+{
+  "id": "gal-net1",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "ArtGallery",
+  "art": "GAL00••83",
+  "name": "Розетка информационная 1-местная ArtGallery",
+  "source": "модель построена в SolidCraft (../build_gal.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf (с. 42–53, 212), паспортам GAL00.. и каталогу серии 4862360.pdf; что принято по фото или условно — ../MISSING-ag1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover",
+      "tag": "Накладка",
+      "select": {
+        "mat": "cover"
+      }
+    }
+  ],
+  "meta": {
+    "ser": "gal",
+    "mods": [
+      "ks1",
+      "rj"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 70.2,
+    "coverR": 1,
+    "front": 10.4,
+    "back": 28,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover"
+      ]
+    },
+    "dia": 55,
+    "use": [
+      {
+        "id": "atlas-net1",
+        "parts": [
+          "jack",
+          "port8",
+          "cav8",
+          "pin8",
+          "hold"
+        ],
+        "sink": 1.6,
+        "opt": [
+          "jack",
+          "port8",
+          "cav8",
+          "pin8"
+        ]
+      },
+      {
+        "id": "atlas-chassis",
+        "parts": [
+          "support",
+          "mscrew",
+          "tray",
+          "claw",
+          "cscrew"
+        ]
+      }
+    ],
+    "far": [
+      [
+        -8.8,
+        -16.5,
+        8.8,
+        3,
+        "#8d9296"
+      ]
+    ],
+    "arts": [
+      {
+        "k": "83",
+        "art": "GAL00••83",
+        "name": "Розетка RJ45 кат. 5e",
+        "mod": "rj",
+        "parts": [
+          "jack",
+          "port8",
+          "cav8",
+          "pin8"
+        ]
+      },
+      {
+        "k": "86",
+        "art": "GAL00••86",
+        "name": "Розетка RJ45 кат. 6A экранированная",
+        "mod": "rj",
+        "parts": [
+          "jack",
+          "port8",
+          "cav8",
+          "pin8"
+        ],
+        "tint": {
+          "jack": "#b9bfc5",
+          "port8": "#b9bfc5"
+        }
+      },
+      {
+        "k": "84",
+        "art": "GAL00••84",
+        "name": "Накладка Keystone 1-местная",
+        "mod": "ks1",
+        "back": 22
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "алюминий": "03",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

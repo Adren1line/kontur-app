@@ -1,0 +1,150 @@
+{
+  "id": "gal-socket",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "ArtGallery",
+  "art": "GAL00••43",
+  "name": "Розетка 2К+З ArtGallery",
+  "source": "модель построена в SolidCraft (../build_gal.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf (с. 42–53, 212), паспортам GAL00.. и каталогу серии 4862360.pdf; что принято по фото или условно — ../MISSING-ag1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover",
+      "tag": "Накладка",
+      "select": {
+        "mat": "cover"
+      }
+    }
+  ],
+  "meta": {
+    "ser": "gal",
+    "mods": [
+      "s",
+      "s32"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 70.2,
+    "coverR": 1,
+    "front": 10.4,
+    "back": 30,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover"
+      ]
+    },
+    "dia": 55,
+    "use": [
+      {
+        "id": "atlas-socketusb",
+        "parts": [
+          "well",
+          "shutter",
+          "earth"
+        ],
+        "sink": 1.2,
+        "z": 3.2,
+        "opt": [
+          "shutter"
+        ]
+      },
+      {
+        "id": "atlas-socketusb",
+        "parts": [
+          "screw"
+        ],
+        "sink": 0.7,
+        "z": 3.2
+      },
+      {
+        "id": "atlas-socket",
+        "parts": [
+          "cav",
+          "sleeve"
+        ],
+        "sink": 1.6,
+        "opt": [
+          "cav",
+          "sleeve"
+        ]
+      },
+      {
+        "id": "atlas-socket",
+        "parts": [
+          "support",
+          "mscrew",
+          "body",
+          "term",
+          "claw",
+          "cscrew"
+        ]
+      }
+    ],
+    "arts": [
+      {
+        "k": "43",
+        "label": "винтовые клеммы, без шторок",
+        "art": "GAL00••43",
+        "back": 32,
+        "parts": [
+          "cav",
+          "sleeve"
+        ]
+      },
+      {
+        "k": "43S",
+        "label": "быстрозажимные клеммы, без шторок",
+        "art": "GAL00••43S",
+        "parts": [
+          "cav",
+          "sleeve"
+        ]
+      },
+      {
+        "k": "45",
+        "label": "винтовые клеммы, со шторками",
+        "art": "GAL00••45",
+        "back": 32,
+        "parts": [
+          "shutter"
+        ]
+      },
+      {
+        "k": "45S",
+        "label": "быстрозажимные клеммы, со шторками",
+        "art": "GAL00••45S",
+        "parts": [
+          "shutter"
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "алюминий": "03",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

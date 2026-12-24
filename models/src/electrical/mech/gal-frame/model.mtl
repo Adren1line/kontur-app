@@ -1,0 +1,14 @@
+newmtl frameL
+Kd 0.965 0.965 0.957
+Ka 0 0 0
+d 1
+
+newmtl frameM
+Kd 0.965 0.965 0.957
+Ka 0 0 0
+d 1
+
+newmtl frameR
+Kd 0.965 0.965 0.957
+Ka 0 0 0
+d 1

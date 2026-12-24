@@ -1,0 +1,19 @@
+newmtl cover
+Kd 0.957 0.957 0.949
+Ka 0 0 0
+d 1
+
+newmtl mark
+Kd 0.365 0.384 0.404
+Ka 0 0 0
+d 1
+
+newmtl body
+Kd 0.875 0.875 0.855
+Ka 0 0 0
+d 1
+
+newmtl term
+Kd 0.706 0.725 0.745
+Ka 0 0 0
+d 1

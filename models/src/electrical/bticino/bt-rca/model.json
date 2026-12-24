@@ -1,0 +1,157 @@
+{
+  "id": "bt-rca",
+  "section": "electrical",
+  "type": "mech-bt",
+  "brand": "BTicino",
+  "series": "Living Now",
+  "art": "K•4269R",
+  "name": "Аудиорозетка 2×RCA Living Now",
+  "source": "модель построена в SolidCraft (../build_bt.py) по каталогу BTicino Living Now 2025 (AD-EXLNW25C) и техническим листам изделий; что принято по фото или условно — ../MISSING-bt1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover1",
+      "tag": "Клавиша (накладка)",
+      "select": {
+        "mat": "cover1"
+      }
+    },
+    {
+      "id": "cover2",
+      "tag": "Клавиша (накладка), 2 модуля",
+      "select": {
+        "mat": "cover2"
+      }
+    },
+    {
+      "id": "half",
+      "tag": "Заглушка 1/2 модуля K4949",
+      "select": {
+        "mat": "half"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Механизм: корпус",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "ring",
+      "tag": "Экран гнезда",
+      "select": {
+        "mat": "ring"
+      }
+    },
+    {
+      "id": "white",
+      "tag": "Кольцо RCA белое",
+      "select": {
+        "mat": "white"
+      }
+    },
+    {
+      "id": "cav",
+      "tag": "Полость",
+      "select": {
+        "mat": "cav"
+      }
+    },
+    {
+      "id": "red",
+      "tag": "Красный контакт",
+      "select": {
+        "mat": "red"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "audio"
+    ],
+    "front": 9.4,
+    "back": 21.5,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover1",
+        "cover2"
+      ],
+      "plate": [
+        "half"
+      ],
+      "back": [
+        "body"
+      ],
+      "inner": [
+        "ring",
+        "white",
+        "cav",
+        "red"
+      ]
+    },
+    "opt": [
+      "cover1",
+      "cover2",
+      "half"
+    ],
+    "tint": [],
+    "arts": [
+      {
+        "k": "K•4269R",
+        "mod": "audio",
+        "w": 1,
+        "art": "K•4269R",
+        "name": "Аудиорозетка 2×RCA",
+        "back": 21.5,
+        "cover": "K•07",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K•4269R-2",
+        "mod": "audio",
+        "w": 2,
+        "art": "K•4269R",
+        "name": "Аудиорозетка 2×RCA",
+        "back": 21.5,
+        "cover": "K•07M2",
+        "parts": [
+          "cover2",
+          "half"
+        ],
+        "extra": [
+          [
+            "K4949",
+            2,
+            "Заглушка 1/2 модуля Living Now"
+          ]
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "W",
+      "чёрный": "G",
+      "песочный": "M"
+    },
+    "hex": {
+      "белый": "#f2f2ef",
+      "чёрный": "#343537",
+      "песочный": "#cbc3b5"
+    }
+  },
+  "ports": []
+}

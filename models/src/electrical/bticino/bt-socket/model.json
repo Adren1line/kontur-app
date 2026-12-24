@@ -1,0 +1,199 @@
+{
+  "id": "bt-socket",
+  "section": "electrical",
+  "type": "mech-bt",
+  "brand": "BTicino",
+  "series": "Living Now",
+  "art": "K•4141",
+  "name": "Розетка 2К+З 16 А Living Now",
+  "source": "модель построена в SolidCraft (../build_bt.py) по каталогу BTicino Living Now 2025 (AD-EXLNW25C) и техническим листам изделий; что принято по фото или условно — ../MISSING-bt1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover2",
+      "tag": "Клавиша (накладка), 2 модуля",
+      "select": {
+        "mat": "cover2"
+      }
+    },
+    {
+      "id": "cover3",
+      "tag": "Клавиша (накладка), 3 модуля",
+      "select": {
+        "mat": "cover3"
+      }
+    },
+    {
+      "id": "half",
+      "tag": "Заглушка 1/2 модуля K4949",
+      "select": {
+        "mat": "half"
+      }
+    },
+    {
+      "id": "cup",
+      "tag": "Розетка: гнездо",
+      "select": {
+        "mat": "cup"
+      }
+    },
+    {
+      "id": "cav",
+      "tag": "Полость",
+      "select": {
+        "mat": "cav"
+      }
+    },
+    {
+      "id": "shutter",
+      "tag": "Защитные шторки",
+      "select": {
+        "mat": "shutter"
+      }
+    },
+    {
+      "id": "earth",
+      "tag": "Контакт заземления",
+      "select": {
+        "mat": "earth"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Механизм: корпус",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "term",
+      "tag": "Клеммы",
+      "select": {
+        "mat": "term"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "s"
+    ],
+    "front": 10,
+    "back": 31.5,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover2",
+        "cover3"
+      ],
+      "plate": [
+        "half"
+      ],
+      "inner": [
+        "cup",
+        "cav",
+        "shutter",
+        "earth"
+      ],
+      "back": [
+        "body",
+        "term"
+      ]
+    },
+    "opt": [
+      "cover2",
+      "cover3",
+      "half"
+    ],
+    "tint": [
+      "cup"
+    ],
+    "arts": [
+      {
+        "k": "K•4141",
+        "mod": "s",
+        "w": 2,
+        "art": "K•4141",
+        "name": "Розетка 2К+З 16 А, немецкий стандарт, винтовые клеммы",
+        "back": 31.5,
+        "cover": "K•04",
+        "parts": [
+          "cover2"
+        ]
+      },
+      {
+        "k": "K•4141-3",
+        "mod": "s",
+        "w": 3,
+        "art": "K•4141",
+        "name": "Розетка 2К+З 16 А, немецкий стандарт, винтовые клеммы",
+        "back": 31.5,
+        "cover": "K•04M3",
+        "parts": [
+          "cover3",
+          "half"
+        ],
+        "extra": [
+          [
+            "K4949",
+            2,
+            "Заглушка 1/2 модуля Living Now"
+          ]
+        ]
+      },
+      {
+        "k": "K•4141A",
+        "mod": "s",
+        "w": 2,
+        "art": "K•4141A",
+        "name": "Розетка 2К+З 16 А, немецкий стандарт, автоматические клеммы",
+        "back": 31.5,
+        "cover": "K•04",
+        "parts": [
+          "cover2"
+        ]
+      },
+      {
+        "k": "K•4141A-3",
+        "mod": "s",
+        "w": 3,
+        "art": "K•4141A",
+        "name": "Розетка 2К+З 16 А, немецкий стандарт, автоматические клеммы",
+        "back": 31.5,
+        "cover": "K•04M3",
+        "parts": [
+          "cover3",
+          "half"
+        ],
+        "extra": [
+          [
+            "K4949",
+            2,
+            "Заглушка 1/2 модуля Living Now"
+          ]
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "W",
+      "чёрный": "G",
+      "песочный": "M"
+    },
+    "hex": {
+      "белый": "#f2f2ef",
+      "чёрный": "#343537",
+      "песочный": "#cbc3b5"
+    }
+  },
+  "ports": []
+}

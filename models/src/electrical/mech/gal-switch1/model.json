@@ -1,0 +1,201 @@
+{
+  "id": "gal-switch1",
+  "section": "electrical",
+  "type": "mech",
+  "brand": "Schneider Electric",
+  "series": "ArtGallery",
+  "art": "GAL00••11",
+  "name": "Выключатель 1-клавишный ArtGallery",
+  "source": "модель построена в SolidCraft (../build_gal.py) по каталогу static.systeme.ru/catalog/docs/4842955.pdf (с. 42–53, 212), паспортам GAL00.. и каталогу серии 4862360.pdf; что принято по фото или условно — ../MISSING-ag1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "key1",
+      "tag": "Клавиша 1",
+      "select": {
+        "mat": "key1"
+      }
+    },
+    {
+      "id": "led1",
+      "tag": "Окошко подсветки",
+      "select": {
+        "mat": "led1"
+      }
+    },
+    {
+      "id": "ip44",
+      "tag": "Маркировка IP44",
+      "select": {
+        "mat": "ip44"
+      }
+    }
+  ],
+  "meta": {
+    "ser": "gal",
+    "mods": [
+      "btn",
+      "sw1",
+      "swp",
+      "swx"
+    ],
+    "plate": 71,
+    "pitch": 71,
+    "cover": 70.2,
+    "coverR": 1,
+    "front": 15.6,
+    "back": 23,
+    "screws": 60,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "key1"
+      ],
+      "inner": [
+        "led1",
+        "ip44"
+      ]
+    },
+    "total": 38,
+    "dia": 55,
+    "use": [
+      {
+        "id": "atlas-switch1",
+        "parts": [
+          "base",
+          "cav",
+          "body",
+          "lever"
+        ]
+      },
+      {
+        "id": "atlas-chassis",
+        "parts": [
+          "support",
+          "mscrew",
+          "clawS",
+          "cscrewS"
+        ]
+      }
+    ],
+    "opt": [
+      "led1",
+      "ip44"
+    ],
+    "move": [
+      {
+        "parts": [
+          "key1",
+          "led1"
+        ],
+        "kind": "rock",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "at": [
+          0,
+          6,
+          0
+        ],
+        "deg": [
+          0,
+          7.2
+        ]
+      }
+    ],
+    "arts": [
+      {
+        "k": "11",
+        "art": "GAL00••11",
+        "name": "Выключатель 1-клавишный",
+        "mod": "sw1",
+        "quick": {
+          "art": "GAL00••11S"
+        },
+        "sch": "1"
+      },
+      {
+        "k": "13",
+        "art": "GAL00••13",
+        "name": "Выключатель 1-клавишный с подсветкой",
+        "mod": "sw1",
+        "parts": [
+          "led1"
+        ],
+        "quick": {
+          "art": "GAL00••13S"
+        },
+        "sch": "1а"
+      },
+      {
+        "k": "15",
+        "art": "GAL00••15",
+        "name": "Выключатель кнопочный 1-клавишный",
+        "mod": "btn",
+        "quick": {
+          "art": "GAL00••15S"
+        },
+        "sch": "1",
+        "spring": true
+      },
+      {
+        "k": "16",
+        "art": "GAL00••16",
+        "name": "Выключатель кнопочный 1-клавишный с подсветкой",
+        "mod": "btn",
+        "parts": [
+          "led1"
+        ],
+        "sch": "6а",
+        "spring": true
+      },
+      {
+        "k": "61",
+        "art": "GAL00••61",
+        "name": "Переключатель 1-клавишный",
+        "mod": "swp",
+        "quick": {
+          "art": "GAL00••61S"
+        },
+        "sch": "6"
+      },
+      {
+        "k": "71",
+        "art": "GAL00••71",
+        "name": "Переключатель перекрёстный 1-клавишный",
+        "mod": "swx",
+        "quick": {
+          "art": "GAL00••71S"
+        },
+        "sch": "7"
+      }
+    ],
+    "cols": {
+      "белый": "01",
+      "алюминий": "03",
+      "шампань": "05",
+      "мокко": "06",
+      "грифель": "07",
+      "сталь": "09",
+      "карбон": "10",
+      "аквамарин": "11",
+      "песочный": "12",
+      "лотос": "13",
+      "базальт": "14"
+    }
+  },
+  "ports": []
+}

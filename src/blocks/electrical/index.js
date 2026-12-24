@@ -1,5 +1,6 @@
 // Публичный API блока electrical; генерируется tools/imports.js — не править вручную.
 export { autoKeyWire, segX2, unKeyWire } from './auto-wiring.js';
+export { newBlk } from './bticino.js';
 export { cableOD, gofraFor, wireColor } from './cables.js';
 export {
   addCeilLightParts,

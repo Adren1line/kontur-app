@@ -1313,7 +1313,7 @@ Niches in walls and partitions («Ниша», НИША): a recess pushed into a 
 | `mkWallNiche` | 414 | — | Command НИША: two points on a wall side along the wall (in 3D — two corners), then the depth into the wall |
 | `defineTools: wniche` | 543 | — | Ниша в стене или перегородке |
 
-### src/blocks/building/walls/wall-passes.js (954 строк)
+### src/blocks/building/walls/wall-passes.js (990 строк)
 
 Holes that engineering routes make in the walls they pass (a duct, a pipe)
 
@@ -1338,12 +1338,14 @@ Holes that engineering routes make in the walls they pass (a duct, a pipe)
 | `passShade` | 488 | — | A colour `k` times darker ('#rrggbb'): the wall of a hole reads as a cut, like the walls of the shaped cuts of core/mesh.js |
 | `passFaceTris` | 503 | — | The triangles of a convex outline with one convex hole inside it (2D): the two outlines are zipped going round the hole — an edge of the ho… |
 | `passPrism` | 561 | в | A piece of the body of a wall (a prism of the convex outline `poly` from z0 to z1, as prismL draws it) with the channels of the passes cut… |
-| `faceStrips` | 612 | — | The strips of a face: from the bottom to the top, side by side; a strip holds one hole or several ones standing one above another (then it… |
-| `stripTris` | 650 | — | Triangles (along the face, height) of the strips of a face with their holes (faceStrips) |
-| `passRowTris` | 686 | — | The hole of a row of niches on a face: the rectangle round it (its points stand over the points of the hole) and the triangles between them |
-| `passClear` | 740 | — | Does the box of a channel stand clear of the box of a piece of a wall (beside it, over it, under it) |
-| `passTube` | 765 | — | One channel against a piece of a wall (passPrism): the two rings of its outline on the side faces it enters and leaves by |
-| `passPrismDraw` | 868 | — | Draws a piece of a wall with the holes of its channels (the faces `F` with their holes, the rings `tubes`): see passPrism |
+| `holeGroups` | 610 | — | The holes of a face that stand over one another, directly or through a third one: every group takes one strip (faceStrips) |
+| `stripClash` | 628 | — | A strip is divided by height only: two holes side by side may come into one group through a third one over or under both of them, and no di… |
+| `faceStrips` | 655 | — | The strips of a face: from the bottom to the top, side by side; a strip holds one hole or several ones standing one above another (then it… |
+| `stripTris` | 686 | — | Triangles (along the face, height) of the strips of a face with their holes (faceStrips) |
+| `passRowTris` | 722 | — | The hole of a row of niches on a face: the rectangle round it (its points stand over the points of the hole) and the triangles between them |
+| `passClear` | 776 | — | Does the box of a channel stand clear of the box of a piece of a wall (beside it, over it, under it) |
+| `passTube` | 801 | — | One channel against a piece of a wall (passPrism): the two rings of its outline on the side faces it enters and leaves by |
+| `passPrismDraw` | 904 | — | Draws a piece of a wall with the holes of its channels (the faces `F` with their holes, the rings `tubes`): see passPrism |
 
 ### src/blocks/building/walls/wall-tie.js (89 строк)
 

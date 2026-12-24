@@ -1,0 +1,24 @@
+newmtl cover
+Kd 0.949 0.949 0.937
+Ka 0 0 0
+d 1
+
+newmtl cav
+Kd 0.098 0.106 0.114
+Ka 0 0 0
+d 1
+
+newmtl body
+Kd 0.204 0.216 0.227
+Ka 0 0 0
+d 1
+
+newmtl half
+Kd 0.184 0.192 0.204
+Ka 0 0 0
+d 1
+
+newmtl term
+Kd 0.725 0.741 0.757
+Ka 0 0 0
+d 1

@@ -52,7 +52,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `angIn` | 36 | э | (drafting 3, model 1, view2d 1) |
 | `fmt` | 37 | э | (building 20, shell 12, views 10, drafting 7, finishes 7, hvac 6, plumbing 6, electrical 3, commands 2, network 2, routing 2, furniture 1, uikit 1, view2d 1, view3d 1) |
 | `fmtMoney` | 41 | э | (shell 1) |
-| `plural` | 51 | э | The form of a Russian noun agreeing with a number: 1, 21, 101 … → one; 2–4, 22–24 … → few; 0, 5–20, 11–14, 25 … → many; a fractional number… (electrical 9, building 8, plumbing 7, furniture 4, shell 4, views 4, finishes 3, hvac 3, io 3, network 3, mep 2, catalog 1, drafting 1, heating 1, routing 1, spec 1) |
+| `plural` | 51 | э | The form of a Russian noun agreeing with a number: 1, 21, 101 … → one; 2–4, 22–24 … → few; 0, 5–20, 11–14, 25 … → many; a fractional number… (electrical 10, building 8, plumbing 7, furniture 4, shell 4, views 4, finishes 3, hvac 3, io 3, network 3, mep 2, catalog 1, drafting 1, heating 1, routing 1, spec 1) |
 | `fmtNum` | 65 | э | A number for people: fixed digits after a decimal comma («2,5»); a value that rounds to zero loses its minus (building 16, electrical 11, finishes 9, shell 5, hvac 4, furniture 3, plumbing 3, views 3, drafting 1, heating 1, io 1, network 1, view2d 1) |
 | `clamp` | 70 | э | (building 10, electrical 8, drafting 5, plumbing 4, shell 3, commands 2, finishes 2, hvac 2, io 2, view2d 2, furniture 1, routing 1, view3d 1) |
 | `segPt` | 71 | э | (building 13, plumbing 11, electrical 8, hvac 5, finishes 4, drafting 3, furniture 3, network 3, commands 2, assembly 1, io 1, model 1, shell 1, view2d 1, views 1) |
@@ -92,7 +92,7 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `meshState` | 15 | э | Mutable state of this module that other modules read or change (view3d 5, plumbing 3, furniture 2, assembly 1, building 1, catalog 1, electrical 1, hvac 1, shell 1, views 1) |
+| `meshState` | 15 | э | Mutable state of this module that other modules read or change (view3d 5, plumbing 3, electrical 2, furniture 2, assembly 1, building 1, catalog 1, hvac 1, shell 1, views 1) |
 | `segQ` | 20 | э | (plumbing 1) |
 | `ribSweep` | 32 | э | A ribbed sweep (corrugated pipe / hose) along a polyline: points every half pitch, the radius alternates between r and r - depth (electrical 1, plumbing 1) |
 | `ringBasis` | 61 | — | A basis (e1, e2) across the unit axis u, right-handed with u (e1 × e2 = u): the rings of the sweeps below |
@@ -104,7 +104,7 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `mitreRing` | 273 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
 | `flexRoundR` | 308 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
 | `roundPath` | 311 | э | round the corners of a 3D polyline (plumbing 5, electrical 3, hvac 3, building 2, catalog 1, furniture 1, view2d 1, view3d 1) |
-| `MB` | 383 | э | (building 18, electrical 12, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, assembly 1, commands 1, heating 1, mep 1, routing 1) |
+| `MB` | 383 | э | (building 18, electrical 13, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, assembly 1, commands 1, heating 1, mep 1, routing 1) |
 | `detailSize` | 1604 | — | Characteristic size of the details in a flat triangle array (9 numbers a triangle): the mean of the longest edge of a triangle, mm |
 | `runTags` | 1615 | — | The group of each of n triangles by the starts [[group, first triangle], …] ('' before the first one) |
 | `tagRuns` | 1621 | — | The runs [[group, first triangle, count], …] of the triangles by their groups |

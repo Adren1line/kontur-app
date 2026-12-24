@@ -1,0 +1,79 @@
+newmtl body
+Kd 0.847 0.761 0.235
+Ka 0 0 0
+d 1
+
+newmtl clip
+Kd 0.765 0.780 0.796
+Ka 0 0 0
+d 1
+
+newmtl koT1
+Kd 0.847 0.761 0.235
+Ka 0 0 0
+d 1
+
+newmtl koT2
+Kd 0.847 0.761 0.235
+Ka 0 0 0
+d 1
+
+newmtl koT3
+Kd 0.847 0.761 0.235
+Ka 0 0 0
+d 1
+
+newmtl koT4
+Kd 0.847 0.761 0.235
+Ka 0 0 0
+d 1
+
+newmtl koB1
+Kd 0.847 0.761 0.235
+Ka 0 0 0
+d 1
+
+newmtl koB2
+Kd 0.847 0.761 0.235
+Ka 0 0 0
+d 1
+
+newmtl koB3
+Kd 0.847 0.761 0.235
+Ka 0 0 0
+d 1
+
+newmtl koB4
+Kd 0.847 0.761 0.235
+Ka 0 0 0
+d 1
+
+newmtl koL1
+Kd 0.847 0.761 0.235
+Ka 0 0 0
+d 1
+
+newmtl koL2
+Kd 0.847 0.761 0.235
+Ka 0 0 0
+d 1
+
+newmtl koR1
+Kd 0.847 0.761 0.235
+Ka 0 0 0
+d 1
+
+newmtl koR2
+Kd 0.847 0.761 0.235
+Ka 0 0 0
+d 1
+
+newmtl koD1
+Kd 0.847 0.761 0.235
+Ka 0 0 0
+d 1
+
+newmtl koD2
+Kd 0.847 0.761 0.235
+Ka 0 0 0
+d 1

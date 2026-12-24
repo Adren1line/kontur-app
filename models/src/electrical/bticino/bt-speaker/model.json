@@ -1,0 +1,149 @@
+{
+  "id": "bt-speaker",
+  "section": "electrical",
+  "type": "mech-bt",
+  "brand": "BTicino",
+  "series": "Living Now",
+  "art": "K•4294",
+  "name": "Розетка для колонки Living Now",
+  "source": "модель построена в SolidCraft (../build_bt.py) по каталогу BTicino Living Now 2025 (AD-EXLNW25C) и техническим листам изделий; что принято по фото или условно — ../MISSING-bt1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover1",
+      "tag": "Клавиша (накладка)",
+      "select": {
+        "mat": "cover1"
+      }
+    },
+    {
+      "id": "cover2",
+      "tag": "Клавиша (накладка), 2 модуля",
+      "select": {
+        "mat": "cover2"
+      }
+    },
+    {
+      "id": "half",
+      "tag": "Заглушка 1/2 модуля K4949",
+      "select": {
+        "mat": "half"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Механизм: корпус",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "red",
+      "tag": "Красный контакт",
+      "select": {
+        "mat": "red"
+      }
+    },
+    {
+      "id": "cav",
+      "tag": "Полость",
+      "select": {
+        "mat": "cav"
+      }
+    },
+    {
+      "id": "black",
+      "tag": "Чёрный зажим",
+      "select": {
+        "mat": "black"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "audio"
+    ],
+    "front": 10.4,
+    "back": 20,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover1",
+        "cover2"
+      ],
+      "plate": [
+        "half"
+      ],
+      "back": [
+        "body"
+      ],
+      "inner": [
+        "red",
+        "cav",
+        "black"
+      ]
+    },
+    "opt": [
+      "cover1",
+      "cover2",
+      "half"
+    ],
+    "tint": [],
+    "arts": [
+      {
+        "k": "K•4294",
+        "mod": "audio",
+        "w": 1,
+        "art": "K•4294",
+        "name": "Розетка для колонки, 2 зажима",
+        "back": 20,
+        "cover": "K•07",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K•4294-2",
+        "mod": "audio",
+        "w": 2,
+        "art": "K•4294",
+        "name": "Розетка для колонки, 2 зажима",
+        "back": 20,
+        "cover": "K•07M2",
+        "parts": [
+          "cover2",
+          "half"
+        ],
+        "extra": [
+          [
+            "K4949",
+            2,
+            "Заглушка 1/2 модуля Living Now"
+          ]
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "W",
+      "чёрный": "G",
+      "песочный": "M"
+    },
+    "hex": {
+      "белый": "#f2f2ef",
+      "чёрный": "#343537",
+      "песочный": "#cbc3b5"
+    }
+  },
+  "ports": []
+}

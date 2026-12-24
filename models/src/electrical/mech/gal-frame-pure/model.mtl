@@ -1,0 +1,29 @@
+newmtl baseL
+Kd 0.137 0.145 0.153
+Ka 0 0 0
+d 1
+
+newmtl baseM
+Kd 0.137 0.145 0.153
+Ka 0 0 0
+d 1
+
+newmtl baseR
+Kd 0.137 0.145 0.153
+Ka 0 0 0
+d 1
+
+newmtl plateL
+Kd 0.643 0.651 0.659
+Ka 0 0 0
+d 1
+
+newmtl plateM
+Kd 0.643 0.651 0.659
+Ka 0 0 0
+d 1
+
+newmtl plateR
+Kd 0.643 0.651 0.659
+Ka 0 0 0
+d 1

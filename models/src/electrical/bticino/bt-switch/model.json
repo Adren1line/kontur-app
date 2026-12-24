@@ -1,0 +1,216 @@
+{
+  "id": "bt-switch",
+  "section": "electrical",
+  "type": "mech-bt",
+  "brand": "BTicino",
+  "series": "Living Now",
+  "art": "K4001",
+  "name": "Выключатель, переключатель, кнопка Living Now",
+  "source": "модель построена в SolidCraft (../build_bt.py) по каталогу BTicino Living Now 2025 (AD-EXLNW25C) и техническим листам изделий; что принято по фото или условно — ../MISSING-bt1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover1",
+      "tag": "Клавиша (накладка)",
+      "select": {
+        "mat": "cover1"
+      }
+    },
+    {
+      "id": "cover2",
+      "tag": "Клавиша (накладка), 2 модуля",
+      "select": {
+        "mat": "cover2"
+      }
+    },
+    {
+      "id": "half",
+      "tag": "Заглушка 1/2 модуля K4949",
+      "select": {
+        "mat": "half"
+      }
+    },
+    {
+      "id": "led",
+      "tag": "Световая черта",
+      "select": {
+        "mat": "led"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Механизм: корпус",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "term",
+      "tag": "Клеммы",
+      "select": {
+        "mat": "term"
+      }
+    },
+    {
+      "id": "rock",
+      "tag": "Качалка выключателя",
+      "select": {
+        "mat": "rock"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "btn",
+      "sw1",
+      "swp"
+    ],
+    "front": 2,
+    "back": 32,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover1",
+        "cover2",
+        "led"
+      ],
+      "plate": [
+        "half",
+        "rock"
+      ],
+      "back": [
+        "body",
+        "term"
+      ]
+    },
+    "opt": [
+      "cover1",
+      "cover2",
+      "half"
+    ],
+    "tint": [],
+    "arts": [
+      {
+        "k": "K4001",
+        "mod": "sw1",
+        "w": 1,
+        "art": "K4001",
+        "name": "Выключатель 1-клавишный 10 AX",
+        "back": 32,
+        "cover": "K•01",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K4001M2A",
+        "mod": "sw1",
+        "w": 2,
+        "art": "K4001M2A",
+        "name": "Выключатель 1-клавишный 10 AX",
+        "back": 32,
+        "cover": "K•01M2",
+        "parts": [
+          "cover2",
+          "half"
+        ]
+      },
+      {
+        "k": "K4001A",
+        "mod": "sw1",
+        "w": 1,
+        "art": "K4001A",
+        "name": "Выключатель 1-клавишный 10 AX, автоматические клеммы",
+        "back": 32,
+        "cover": "K•01",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K4003",
+        "mod": "swp",
+        "w": 1,
+        "art": "K4003",
+        "name": "Переключатель проходной 10 AX",
+        "back": 32,
+        "cover": "K•01",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K4003M2A",
+        "mod": "swp",
+        "w": 2,
+        "art": "K4003M2A",
+        "name": "Переключатель проходной 10 AX",
+        "back": 32,
+        "cover": "K•01M2",
+        "parts": [
+          "cover2",
+          "half"
+        ]
+      },
+      {
+        "k": "K4003A",
+        "mod": "swp",
+        "w": 1,
+        "art": "K4003A",
+        "name": "Переключатель проходной 10 AX, автоматические клеммы",
+        "back": 32,
+        "cover": "K•01",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K4005",
+        "mod": "btn",
+        "w": 1,
+        "art": "K4005",
+        "name": "Кнопка 10 А, 1 НО",
+        "back": 30,
+        "cover": "K•01",
+        "parts": [
+          "cover1"
+        ]
+      },
+      {
+        "k": "K4005M2A",
+        "mod": "btn",
+        "w": 2,
+        "art": "K4005M2A",
+        "name": "Кнопка 10 А, 1 НО",
+        "back": 30,
+        "cover": "K•01M2",
+        "parts": [
+          "cover2",
+          "half"
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "W",
+      "чёрный": "G",
+      "песочный": "M"
+    },
+    "hex": {
+      "белый": "#f2f2ef",
+      "чёрный": "#343537",
+      "песочный": "#cbc3b5"
+    }
+  },
+  "ports": []
+}

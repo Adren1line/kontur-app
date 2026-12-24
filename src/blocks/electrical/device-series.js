@@ -6,12 +6,13 @@
  */
 import { skinGet } from '../catalog/index.js';
 import { cR, xRows } from '../uikit/index.js';
+import { btNorm } from './bticino.js';
 import { DEF_MODS } from './devices.js';
 import { frameArt, frameColRow, frameDims, frameRec, frameRecs } from './frame-models.js';
-import { defVers } from './mech-models.js';
+import { blkMono, defVers } from './mech-models.js';
 
-/* электроустановка Schneider Electric AtlasDesign (рамки и механизмы — модели библиотеки, 83×83 / 154×83 / 225×83 …) и по мотивам ArtGallery
-   (рамки 85×85 / 156×85 …); шаг постов 71 мм, отдельное окно на каждый пост. Блок центрирован на точке вставки (как и знак на плане). */
+/* электроустановка Schneider Electric AtlasDesign (рамки и механизмы — модели библиотеки, 83×83 / 154×83 / 225×83 …) и ArtGallery
+   (рамки 83,5×83,5 / 154,5×83,5 …, накладки 71×71 во всё окно); шаг постов 71 мм, отдельное окно на каждый пост. Блок центрирован на точке вставки (как и знак на плане). */
 export function shade(hex, d) {
   const n = parseInt(String(hex).slice(1), 16);
   if (isNaN(n)) return hex;
@@ -41,9 +42,17 @@ const SER_PAL = {
     бежевый: '#ebe2cf',
     антрацит: '#38393c',
     сталь: '#9097a0',
-    шампань: '#d9c7a0',
+    шампань: '#b9ab98',
     графит: '#4b4e53',
-    латунь: '#b89a5e'
+    латунь: '#b89a5e',
+    алюминий: '#c4c5c8',
+    мокко: '#6f6557',
+    грифель: '#566069',
+    карбон: '#2c2d2f',
+    аквамарин: '#2c4a68',
+    песочный: '#d2bdac',
+    лотос: '#efefee',
+    базальт: '#424344'
   }
 };
 export const GAL_FMAT = {
@@ -63,8 +72,18 @@ const LEGACY_SER = {
 };
 /** The series whose frames and mechanisms are the user's own models (core/skins.js); what has no model is drawn as AtlasDesign. */
 export const SER_OWN = 'Своя серия (свои модели)';
+/** BTicino Living Now: a support with modules, not posts (bticino.js). */
+export const SER_BT = 'BTicino Living Now';
 export const serKey = b =>
-  /ArtGallery/.test(b.series) ? 'gal' : /Безрамоч/.test(b.series) ? 'flush' : b.series === SER_OWN ? 'own' : 'atlas';
+  /ArtGallery/.test(b.series)
+    ? 'gal'
+    : /Безрамоч/.test(b.series)
+      ? 'flush'
+      : b.series === SER_OWN
+        ? 'own'
+        : b.series === SER_BT
+          ? 'bt'
+          : 'atlas';
 export function blkNorm(b) {
   if (!b) return b;
   const L = LEGACY_SER[b.series];
@@ -76,11 +95,12 @@ export function blkNorm(b) {
   }
   if (!SERIES.includes(b.series)) b.series = SERIES[0];
   const sk = serKey(b);
+  if (sk === 'bt') return btNorm(b);
   const pal = SER_PAL[sk === 'gal' ? 'gal' : 'atlas'];
   if (!b.col || !pal[b.col]) b.col = 'белый';
-  if (!b.fmat || sk !== 'gal') b.fmat = sk === 'gal' ? b.fmat || 'plastic' : 'plastic';
+  if (!b.fmat || sk !== 'gal' || b.frame) b.fmat = 'plastic';
   // a frame of the maker that has no colours of the mechanisms (Nature) or not all of them (Art, Aqua) takes its own first one
-  const fr = b.frame && sk === 'atlas' ? frameRec(b) : null;
+  const fr = b.frame && (sk === 'atlas' || sk === 'gal') ? frameRec(b) : null;
   if (
     fr &&
     !['std', 'antique', 'air'].includes(fr.meta.key) &&
@@ -95,11 +115,10 @@ export function blkNorm(b) {
 }
 export function framePal(b) {
   const sk = serKey(b);
-  if (sk === 'gal') {
-    const m = GAL_FMAT[b.fmat] || GAL_FMAT.plastic;
-    return m.pal || SER_PAL.gal;
-  }
-  const rec = sk === 'atlas' && b.frame && b.frame !== 'std' ? frameRec(b) : null;
+  const rec = (sk === 'atlas' || sk === 'gal') && b.frame && b.frame !== 'std' ? frameRec(b) : null;
+  // the colours of the mechanisms and the golden one, or the old material of the frame
+  if (sk === 'gal' && !(rec && rec.meta.key !== 'std'))
+    return (GAL_FMAT[b.fmat] || GAL_FMAT.plastic).pal || { ...SER_PAL.gal, золото: '#ab9a63' };
   if (rec) return Object.fromEntries(rec.meta.cols.map(c => [c.n, c.frame || c.plate]));
   return SER_PAL.atlas;
 }
@@ -121,6 +140,7 @@ export function defBlk(kind) {
 }
 /* frame / insert outline sizes, as in the catalogue */
 export function blkSize(b) {
+  if (blkMono(b)) return '87 × 87 мм';
   const n = Math.max(1, b.posts | 0);
   const rec = serKey(b) === 'own' && skinGet('el.frame.' + n) ? null : frameRec(b);
   const [L, H] = (rec ? frameDims(rec, n) : [85 + 71 * (n - 1), 85]).map(v => String(v).replace('.', ','));
@@ -128,7 +148,13 @@ export function blkSize(b) {
 }
 
 /** Wiring-device series (frames + mechanisms). Old project values are mapped by LEGACY_SER. */
-export const SERIES = ['Schneider AtlasDesign', 'Schneider ArtGallery', 'Безрамочная (скрытого монтажа)', SER_OWN];
+export const SERIES = [
+  'Schneider AtlasDesign',
+  'Schneider ArtGallery',
+  'Безрамочная (скрытого монтажа)',
+  SER_OWN,
+  SER_BT
+];
 
 /** What a frame of the maker has besides its name: the numbers of posts when not all five, the protection. */
 const frameNote = r =>
@@ -139,7 +165,7 @@ export function blkSeriesRows(e) {
   const sk = serKey(b);
   const pal = Object.keys(SER_PAL[sk === 'gal' ? 'gal' : 'atlas']);
   const same =
-    sk !== 'atlas' ||
+    (sk !== 'atlas' && sk !== 'gal') ||
     ['std', 'antique', 'air'].includes(b.frame || 'std') ||
     frameColRow({ ...b, fcol: 'как механизм' });
   const fp = [...(same ? ['как механизм'] : []), ...Object.keys(framePal(b)), 'свой'];
@@ -150,24 +176,31 @@ export function blkSeriesRows(e) {
         sk === 'flush'
           ? []
           : [
-              sk === 'gal'
-                ? ['Материал рамки', 'blk.fmat', 's', Object.entries(GAL_FMAT).map(([k, v]) => [k, v.n])]
-                : sk === 'atlas'
-                  ? ['Серия рамки', 'blk.frame', 's', frameRecs().map(r => [r.meta.key, r.series + frameNote(r)])]
-                  : null,
+              sk === 'atlas' || sk === 'gal'
+                ? [
+                    'Серия рамки',
+                    'blk.frame',
+                    's',
+                    [
+                      // an old project: the material of the frame as it was, until a frame of the maker is chosen
+                      ...(b.fmat !== 'plastic' ? [['', `прежняя: ${GAL_FMAT[b.fmat].n}`]] : []),
+                      ...frameRecs(sk).map(r => [r.meta.key, r.series + frameNote(r)])
+                    ]
+                  ]
+                : null,
               ['Цвет рамки', 'blk.fcol', 's', fp.map(c => [c, c])]
             ].filter(Boolean)
       )
     ) +
     (b.fcol === 'свой' ? xRows(e, [['Свой цвет рамки', 'blk.frameCol', 'c']]) : '') +
     cR('Габарит рамки', sk === 'flush' ? 'без рамки — вставки заподлицо со стеной' : blkSize(b)) +
-    (sk === 'atlas' ? cR('Артикул рамки', frameArt(b) || 'нет в каталоге') : '') +
+    ((sk === 'atlas' || sk === 'gal') && !blkMono(b) ? cR('Артикул рамки', frameArt(b) || 'нет в каталоге') : '') +
     cR(
       'Серия',
       sk === 'atlas'
         ? 'AtlasDesign: прямая плоская рамка вровень с накладками, 11,8 мм от стены'
         : sk === 'gal'
-          ? 'ArtGallery: тонкая плоская рамка ~9 мм, плоские клавиши заподлицо'
+          ? 'ArtGallery: накладки 71 × 71 мм встык во всё окно рамки, рамка 12 мм от стены'
           : 'скрытый монтаж под шпаклёвку'
     )
   );

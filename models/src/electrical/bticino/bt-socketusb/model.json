@@ -1,0 +1,135 @@
+{
+  "id": "bt-socketusb",
+  "section": "electrical",
+  "type": "mech-bt",
+  "brand": "BTicino",
+  "series": "Living Now",
+  "art": "K•4140A16USB",
+  "name": "Розетка 2К+З с USB C Living Now",
+  "source": "модель построена в SolidCraft (../build_bt.py) по каталогу BTicino Living Now 2025 (AD-EXLNW25C) и техническим листам изделий; что принято по фото или условно — ../MISSING-bt1.md",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {},
+  "parts": [
+    {
+      "id": "cover2",
+      "tag": "Клавиша (накладка), 2 модуля",
+      "select": {
+        "mat": "cover2"
+      }
+    },
+    {
+      "id": "cup",
+      "tag": "Розетка: гнездо",
+      "select": {
+        "mat": "cup"
+      }
+    },
+    {
+      "id": "cav",
+      "tag": "Полость",
+      "select": {
+        "mat": "cav"
+      }
+    },
+    {
+      "id": "shutter",
+      "tag": "Защитные шторки",
+      "select": {
+        "mat": "shutter"
+      }
+    },
+    {
+      "id": "earth",
+      "tag": "Контакт заземления",
+      "select": {
+        "mat": "earth"
+      }
+    },
+    {
+      "id": "body",
+      "tag": "Механизм: корпус",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "term",
+      "tag": "Клеммы",
+      "select": {
+        "mat": "term"
+      }
+    },
+    {
+      "id": "usb",
+      "tag": "Гнездо USB C",
+      "select": {
+        "mat": "usb"
+      }
+    }
+  ],
+  "meta": {
+    "mods": [
+      "su"
+    ],
+    "front": 10,
+    "back": 48,
+    "wireGap": 7,
+    "groups": {
+      "face": [
+        "cover2"
+      ],
+      "inner": [
+        "cup",
+        "cav",
+        "shutter",
+        "earth",
+        "usb"
+      ],
+      "back": [
+        "body",
+        "term"
+      ]
+    },
+    "opt": [
+      "cover2"
+    ],
+    "tint": [
+      "cup"
+    ],
+    "arts": [
+      {
+        "k": "K•4140A16USB",
+        "mod": "su",
+        "w": 2,
+        "art": "K•4140A16USB",
+        "name": "Розетка 2К+З 16 А с USB C 18 Вт",
+        "back": 48,
+        "cover": "K•68",
+        "parts": [
+          "cover2"
+        ]
+      }
+    ],
+    "cols": {
+      "белый": "W",
+      "чёрный": "G",
+      "песочный": "M"
+    },
+    "hex": {
+      "белый": "#f2f2ef",
+      "чёрный": "#343537",
+      "песочный": "#cbc3b5"
+    }
+  },
+  "ports": []
+}
