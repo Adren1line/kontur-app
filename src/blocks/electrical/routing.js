@@ -5,7 +5,7 @@
  */
 import { S, documentState, view, visible } from '../../core/document.js';
 import { samplePts } from '../../core/entity-geometry.js';
-import { C, D2R, TAU, TFONT, ctx } from '../../core/env.js';
+import { C, TAU, TFONT, ctx } from '../../core/env.js';
 import {
   P,
   add,
@@ -20,7 +20,6 @@ import {
   mul,
   nrm,
   polyArea,
-  polyCentroid,
   segPt,
   sub
 } from '../../core/geom.js';
@@ -49,7 +48,7 @@ import { DEVK, METHODS, devF } from '../routing/index.js';
 import { log } from '../uikit/index.js';
 import { hexA, pathPoly, w2s } from '../view2d/index.js';
 import { lazyPart, meshGroup } from '../view3d/index.js';
-import { boxBareEnd, boxChase3D, boxConduitEnd, boxEndKey, boxEndsLen, boxHalf, boxLayout } from './backboxes.js';
+import { boxBareEnd, boxChase3D, boxEndKey, boxHalf, boxLayout } from './backboxes.js';
 import { wireHopPass, wireHopSpec, wireStackPass } from './cable-hops.js';
 import { WKN, cableOD, gofraFor, wireColor, wireKind } from './cables.js';
 import {
@@ -532,6 +531,7 @@ function rtSig(e) {
     S.x.screed || 0,
     S.elec.cover ?? 25,
     clipsOn(),
+    'wr1',
     ...rtZSig(e)
   ]);
 }
@@ -544,9 +544,11 @@ function rtPack(R) {
     od: R.od,
     zR: R.zR,
     pts3: R.pts3.map(p => p.map(r1)),
+    sk: R.sk ? { Q: R.sk.Q.map(p => p.map(r1)), A: R.sk.A, B: R.sk.B } : null,
     drops: R.drops.map(d => ({
       p: d.p,
       pin: d.pin,
+      st: d.st,
       f: d.f,
       z0: d.z0,
       z1: d.z1,
@@ -636,13 +638,14 @@ function routeAllWires() {
         const R = rtUnpack(e.rt);
         RTE.m.set(e.id, R);
         const G = routeGrid(R.method);
+        R.G = G;
         if (G && !R.manual) {
           const uk = R.method + '|' + (R.cls || 'power');
           const u =
             RTE.use[uk] && RTE.use[uk].length === G.nx * G.ny
               ? RTE.use[uk]
               : (RTE.use[uk] = new Uint16Array(G.nx * G.ny));
-          const hp = R.pts3.filter(p => Math.abs(p[2] - R.zR) < 1).map(p => P(p[0], p[1]));
+          const hp = R.sk.Q.map(p => P(p[0], p[1]));
           for (const k of rasterPath(G, hp)) if (G.wall[k] < 0) u[k]++;
         }
         continue;
@@ -692,174 +695,61 @@ export function wireRoute(e) {
   }
   return r;
 }
-function filletPath(pts, rad) {
-  if (pts.length < 3) return pts;
-  const out = [pts[0]];
-  for (let i = 1; i < pts.length - 1; i++) {
-    const a = pts[i - 1],
-      b = pts[i],
-      c = pts[i + 1];
-    const l1 = dist(a, b),
-      l2 = dist(b, c);
-    const r = Math.min(rad[i] || 0, l1 / 2, l2 / 2);
-    if (r < 2 || Math.abs(dot(nrm(sub(b, a)), nrm(sub(c, b)))) > 0.99) {
-      out.push(b);
-      continue;
-    }
-    const p1 = add(b, mul(nrm(sub(a, b)), r)),
-      p2 = add(b, mul(nrm(sub(c, b)), r));
-    for (let k = 0; k <= 6; k++) {
-      const t = k / 6,
-        u = 1 - t;
-      out.push(P(u * u * p1.x + 2 * u * t * b.x + t * t * p2.x, u * u * p1.y + 2 * u * t * b.y + t * t * p2.y));
-    }
-  }
-  out.push(pts[pts.length - 1]);
-  return out;
-}
-function assembleRoute(R, P2, rad) {
-  const A = R._A,
-    B = R._B,
-    zR = R.zR,
-    method = R.method;
-  const P3 = [];
-  const pushP = (p, z) => P3.push([p.x, p.y, z]);
-  if (A.pin) {
-    pushP(A.pin, A.z);
-    pushP(A.pin, zR);
-    if (method !== 'wall') pushP(A.p, zR);
-  } else if (A.ceil) {
-    pushP(A.p, A.z);
-  }
-  {
-    const fp = filletPath(P2, rad || P2.map(() => R.rb));
-    if (method === 'floor') for (const p of fp) pushP(p, zR);
-    else for (const q of zProfile(fp, R)) P3.push(q);
-  }
-  if (B.pin) {
-    if (method !== 'wall') pushP(B.p, zR);
-    pushP(B.pin, zR);
-    pushP(B.pin, B.z);
-  } else if (B.ceil) pushP(B.p, B.z);
-  return P3;
-}
-function segPolyT(a, b, poly) {
-  let t0 = 0,
-    t1 = 1;
-  const d = sub(b, a);
-  const c = polyCentroid(poly);
-  for (let i = 0; i < poly.length; i++) {
-    const p = poly[i],
-      q = poly[(i + 1) % poly.length];
-    const e = sub(q, p);
-    let n = P(-e.y, e.x);
-    if (dot(sub(c, p), n) < 0) n = mul(n, -1);
-    const num = dot(sub(a, p), n),
-      den = dot(d, n);
-    if (Math.abs(den) < 1e-12) {
-      if (num < 0) return null;
-      continue;
-    }
-    const t = -num / den;
-    if (den > 0) t0 = Math.max(t0, t);
-    else t1 = Math.min(t1, t);
-    if (t0 > t1) return null;
-  }
-  return [t0, t1];
-}
-// vertical profile: plan route first, then Z — the gofra hugs the slab, goes straight down the beam face, along its soffit and back up
-function zProfile(pts, R) {
-  R.dips = [];
-  const zR = R.zR,
-    g = R.gof;
-  const beams = query('beam')
-    .map(b => ({ poly: XT.beam.poly(b), zb: (b.zt || S.ceil) - (b.h || 0) }))
-    .filter(b => b.zb < zR + g / 2 + 2);
-  if (!beams.length || pts.length < 2) return pts.map(p => [p.x, p.y, zR]);
-  const cum = [0];
-  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + dist(pts[i - 1], pts[i]));
-  const Lt = cum[cum.length - 1];
-  let iv = [];
-  for (let i = 1; i < pts.length; i++) {
-    const a = pts[i - 1],
-      b = pts[i],
-      L = cum[i] - cum[i - 1];
-    if (L < 1e-6) continue;
-    for (const bm of beams) {
-      const r = segPolyT(a, b, bm.poly);
-      if (r && r[1] - r[0] > 1e-9)
-        iv.push({ s0: cum[i - 1] + r[0] * L, s1: cum[i - 1] + r[1] * L, z: bm.zb - g / 2 - 2, zb: bm.zb });
-    }
-  }
-  if (!iv.length) return pts.map(p => [p.x, p.y, zR]);
-  iv.sort((x, y) => x.s0 - y.s0);
-  const c = g / 2 + 2;
-  const M = [];
-  for (const v of iv) {
-    const last = M[M.length - 1];
-    if (last && v.s0 - last.s1 < 4 * g + 2 * c) {
-      last.s1 = Math.max(last.s1, v.s1);
-      last.z = Math.min(last.z, v.z);
-      last.zb = Math.min(last.zb, v.zb);
-    } else M.push({ ...v });
-  }
-  const at = sv => {
-    let i = 1;
-    while (i < cum.length - 1 && cum[i] < sv) i++;
-    const a = pts[i - 1],
-      b = pts[i],
-      L = cum[i] - cum[i - 1] || 1;
-    return add(a, mul(sub(b, a), clamp((sv - cum[i - 1]) / L, 0, 1)));
+/**
+ * The route as the planner leaves it: the corners in plan and what stands at the ends. The axis in space is built from it when all the cables are known (cable-hops.js); `pts3` here is a rough one, for the
+ * checks that come before.
+ * An end: k — 'w' (a drop in a wall: pin — its place in plan, f — out of the wall, y0 — its depth from the face, z — the height of the device), 'c' (from above to a light: z), 'n' (the cable just ends; z — the
+ * height of an entry of a box on the slab).
+ */
+function skeleton(R, P2) {
+  const end = X => {
+    const xy = p => [p.x, p.y];
+    if (X.pin) return { k: 'w', pin: xy(X.pin), f: xy(X.f), y0: X.dep || 0, z: X.z, ...(X.port ? { port: 1 } : {}) };
+    if (X.f0) return { k: 'n' };
+    if (X.ceil && X.entry) return { k: 'n', z: X.z, port: 1 };
+    return X.ceil ? { k: 'c', z: X.z } : { k: 'n' };
   };
-  const blocks = [];
-  const N_ = 4;
-  for (const v of M) {
-    const sA = Math.max(0, v.s0 - c),
-      sB = Math.min(Lt, v.s1 + c),
-      dz = zR - v.z;
-    const r = Math.max(2, Math.min(1.5 * g, dz / 2.2, (sB - sA) / 2.2));
-    const seq = [];
-    const arc = (cs, cz, a0, a1) => {
-      for (let k = 0; k <= N_; k++) {
-        const t = (a0 + ((a1 - a0) * k) / N_) * D2R;
-        seq.push([cs + r * Math.cos(t), cz + r * Math.sin(t)]);
-      }
-    };
-    if (sA > r) arc(sA - r, zR - r, 90, 0);
-    else seq.push([sA, zR]);
-    arc(sA + r, v.z + r, 180, 270);
-    for (let i = 0; i < cum.length; i++) if (cum[i] > sA + r && cum[i] < sB - r) seq.push([cum[i], v.z]);
-    arc(sB - r, v.z + r, 270, 360);
-    if (sB < Lt - r) arc(sB + r, zR - r, 180, 90);
-    else seq.push([sB, zR]);
-    blocks.push({ k: sA - r, lo: sA - r, hi: sB + r, seq });
-    const p = at((v.s0 + v.s1) / 2);
-    R.dips.push({ p, z: v.z, zb: v.zb });
+  const Q = P2.map(p => [p.x, p.y]);
+  if (R._A.entry) Q.unshift([R._A.p.x, R._A.p.y]);
+  if (R._B.entry) Q.push([R._B.p.x, R._B.p.y]);
+  // two devices nearly in one line: a step in the middle, not a slanting cable
+  if (!R.manual_ && Q.length === 2) {
+    const [[x0, y0], [x1, y1]] = Q,
+      dx = Math.abs(x1 - x0),
+      dy = Math.abs(y1 - y0);
+    if (Math.min(dx, dy) > 1 && Math.max(dx, dy) > 500)
+      Q.splice(
+        1,
+        0,
+        ...(dx > dy
+          ? [
+              [(x0 + x1) / 2, y0],
+              [(x0 + x1) / 2, y1]
+            ]
+          : [
+              [x0, (y0 + y1) / 2],
+              [x1, (y0 + y1) / 2]
+            ])
+      );
   }
-  for (let i = 0; i < cum.length; i++) {
-    if (blocks.some(b => cum[i] >= b.lo && cum[i] <= b.hi)) continue;
-    blocks.push({ k: cum[i], seq: [[cum[i], zR]] });
-  }
-  blocks.sort((a, b) => a.k - b.k);
-  const out = [];
-  for (const b of blocks)
-    for (const [sv, z] of b.seq) {
-      const p = at(clamp(sv, 0, Lt));
-      out.push([p.x, p.y, z]);
-    }
-  return out;
+  R.sk = { Q, A: end(R._A), B: end(R._B) };
+  return Q.map(p => [p[0], p[1], R.zR]);
 }
+/** The lengths of the axis: along the plan, up and down, the whole. */
 export function measureRoute(R) {
   R.horiz = 0;
   R.vert = 0;
+  R.len = 0;
   const P3 = R.pts3;
   for (let i = 1; i < P3.length; i++) {
     const a = P3[i - 1],
       b = P3[i];
-    R.horiz += Math.hypot(b[0] - a[0], b[1] - a[1]);
-    R.vert += Math.abs(b[2] - a[2]);
+    const h = Math.hypot(b[0] - a[0], b[1] - a[1]),
+      v = Math.abs(b[2] - a[2]);
+    R.horiz += h;
+    R.vert += v;
+    R.len += Math.hypot(h, v);
   }
-  R.len = R.horiz + R.vert;
 }
 function assignLanes(ws) {
   const byM = {};
@@ -954,12 +844,12 @@ function assignLanes(ws) {
               });
             n = L.length;
             // the conduits of a row lie so that their holders touch dovetail to dovetail: the pitch is the width B
-            const rows = clipsOn() ? clipRowOffsets(L.map(x => gofraFor(x.cable))) : null;
+            const rows = clipsOn() && m !== 'wall' ? clipRowOffsets(L.map(x => gofraFor(x.cable))) : null;
             if (rows) {
               o = rows[L.indexOf(e)];
               half = Math.max(...rows.map(Math.abs));
             } else {
-              const pitch = Math.max(...L.map(x => gofraFor(x.cable))) + 4;
+              const pitch = Math.max(...L.map(x => gofraFor(x.cable))) + (m === 'wall' ? 2 : 4);
               o = (L.indexOf(e) - (n - 1) / 2) * pitch;
               half = ((n - 1) / 2) * pitch;
             }
@@ -970,6 +860,13 @@ function assignLanes(ws) {
         const hz = Math.abs(dx) >= Math.abs(dy);
         offs.push({ o: same ? o * (hz ? Math.sign(dx) : -Math.sign(dy)) : o, half, h: hz, n });
       }
+      // the legs that leave a wall or a light stand over their own places
+      const stay = (X, sg) =>
+        !!sg &&
+        ((X.pin && X.f && R.method !== 'wall' && Math.abs(sg.h ? X.f.x : X.f.y) > 0.7) ||
+          (X.ceil && !X.entry && sg.half > 0 && offs.length < 2));
+      if (stay(R._A, offs[0])) offs[0].o = 0;
+      if (stay(R._B, offs[offs.length - 1])) offs[offs.length - 1].o = 0;
       const Q = P2.map(p => P(p.x, p.y));
       for (let j = 0; j < Q.length; j++) {
         const a = offs[j - 1],
@@ -981,25 +878,17 @@ function assignLanes(ws) {
           else Q[j] = P(Q[j].x + sg.o, Q[j].y);
         }
       }
-      const rad = Q.map((q, j) => {
-        if (j === 0 || j === Q.length - 1) return 0;
-        const a = P2[j - 1],
-          b = P2[j],
-          c = P2[j + 1];
-        const inn = nrm(sub(nrm(sub(c, b)), nrm(sub(b, a))));
-        const disp = sub(q, b);
-        const half = Math.max(offs[j - 1].half, offs[j].half);
-        return Math.max(R.gof * 1.5, R.rb + half - dot(disp, inn) / Math.SQRT2);
-      });
       R.bundle = Math.max(...offs.map(x => x.n));
-      R.P2o = Q;
-      R.pts3 = assembleRoute(R, Q, rad);
+      R.pts3 = skeleton(R, Q);
       measureRoute(R);
     }
   }
 }
-/** Radius of a bend of a conduit by its outer diameter, mm. */
-export const wireBendR = gof => Math.max(60, 4 * gof);
+/**
+ * Radius of a bend of a conduit by its outer diameter and the diameter of the cable in it, mm: not less than 3 Ø of the conduit (the passports of corrugated PVC conduits) and 7.5 Ø of a multicore cable (the
+ * technical conditions of ВВГнг(А)-LS); the program bends the conduit by 4 Ø, 60 mm at least.
+ */
+export const wireBendR = (gof, od = 0) => Math.max(60, 4 * gof, 7.5 * od);
 function computeRoute(e) {
   const method = e.method || 'ceil';
   const gof = gofraFor(e.cable),
@@ -1033,6 +922,8 @@ function computeRoute(e) {
       p: e.pts[0]
     });
   if (!G || e.pts.length < 2) return R;
+  // the first corner stands so far from the drop that both bends fit
+  const rb = wireBendR(gof, od);
   const end = i => {
     const id = i ? e.to : e.from;
     const d = id != null ? byId(id) : null;
@@ -1047,12 +938,12 @@ function computeRoute(e) {
         if (PT) {
           const q = P(PT.p.x, PT.p.y),
             o = PT.out || P(0, 0);
-          return { d, p: q, pr: P(q.x + o.x * 80, q.y + o.y * 80), z: Math.min(PT.z, zR), ceil: true };
+          return { d, p: q, pr: P(q.x + o.x * 80, q.y + o.y * 80), z: Math.min(PT.z, zR), ceil: true, entry: true };
         }
         return { d, p: d.p, pr: d.p, z: zR, ceil: true };
       }
       // a riser to another floor: the route ends on its own axis (the vertical is the riser's, level-risers.js)
-      if (d.kind === 'crise') return { d, p: d.p, pr: d.p, z: zR, ceil: true };
+      if (d.kind === 'crise') return { d, p: d.p, pr: d.p, z: zR, f0: true };
       if (D.mount === 'ceil') return { d, p: d.p, pr: d.p, z: devZEff(d), ceil: true };
       const w = hostWallOf(d);
       const f = devF(d);
@@ -1061,7 +952,8 @@ function computeRoute(e) {
         const H = panelDims().H;
         zD = method === 'floor' ? zD - H / 2 : zD + H / 2;
       }
-      if (!w) return { d, p: d.p, pr: add(d.p, mul(f, 80)), z: zD };
+      const away = Math.max(90, 2 * rb + 4);
+      if (!w) return { d, p: d.p, pin: d.p, f, dep: 0, pr: add(d.p, mul(f, away)), z: zD };
       const si = sideInfo(w, d.p);
       const ch = chaseFor(si, gof, e.cable);
       const dep = si.knauf ? si.sheets + Math.min(25, si.cav / 2) : si.fin + ch.depth / 2;
@@ -1073,9 +965,11 @@ function computeRoute(e) {
           ch,
           p: d.p,
           pin: P(PT.p.x, PT.p.y),
-          pr: method === 'wall' ? sub(d.p, mul(f, w.th / 2)) : add(d.p, mul(f, 90)),
+          pr: method === 'wall' ? sub(d.p, mul(f, w.th / 2)) : add(d.p, mul(f, away)),
           z: PT.z,
-          f
+          f,
+          port: true,
+          dep
         };
       return {
         d,
@@ -1084,9 +978,10 @@ function computeRoute(e) {
         ch,
         p: d.p,
         pin: sub(d.p, mul(f, dep)),
-        pr: method === 'wall' ? sub(d.p, mul(f, w.th / 2)) : add(d.p, mul(f, 90)),
+        pr: method === 'wall' ? sub(d.p, mul(f, w.th / 2)) : add(d.p, mul(f, away)),
         z: zD,
-        f
+        f,
+        dep
       };
     }
     return { p, pr: p, z: zR };
@@ -1122,8 +1017,8 @@ function computeRoute(e) {
     R.path = path;
     R.cidx = null;
     R.G = G;
-    R.rb = wireBendR(gof);
-    R.pts3 = assembleRoute(R, R.P2);
+    R.manual_ = true;
+    R.pts3 = skeleton(R, R.P2);
     measureRoute(R);
     R.manual = true;
   } else {
@@ -1169,8 +1064,7 @@ function computeRoute(e) {
     R.path = path;
     R.cidx = cidx;
     R.G = G;
-    R.rb = wireBendR(gof);
-    R.pts3 = assembleRoute(R, P2);
+    R.pts3 = skeleton(R, P2);
     measureRoute(R);
   }
   for (const dp of R.dips || []) {
@@ -1569,7 +1463,6 @@ function wireEngPaths(e, mb) {
     const d = id != null ? byId(id) : null;
     const q = st ? pts[0] : pts[pts.length - 1],
       q2 = st ? pts[1] : pts[pts.length - 2];
-    const D = d && d.type === 'dev' ? DEVK[d.kind] || {} : null;
     const B = d ? (d.kind === 'jbox' || d.kind === 'jboxc' ? jbOfDev(d) : null) : jbAtPoint(P(q[0], q[1]));
     const x = B && mine(B, st);
     if (B && x) {
@@ -1586,9 +1479,6 @@ function wireEngPaths(e, mb) {
         L.push(ep);
         pts = st ? L.reverse() : L;
       }
-    } else if (D && D.box && D.mount !== 'ceil') {
-      // the boxes are drawn by the device itself; the conduit comes into one of their knock-outs
-      pts = boxConduitEnd(pts, d, e, st);
     } else if (ceilBoxLight(d)) {
       ceilBackbox(mb, d.p, d.z || S.ceil);
       pts = trimEnd(pts, st, 45);
@@ -1693,7 +1583,11 @@ export function wireEng3D(e) {
     if (d.ch && d.ch.mode !== 'cavity' && d.f) {
       mb.tag(`Штроба (${CHASE_N[d.si.mat] || d.si.mat})`);
       const col = d.ch.lvl === 'bad' ? '#c0392b' : '#6d5f4b';
-      if (d.d && boxChase3D(mb, d.st ? paths[0] : paths[paths.length - 1], d.d, e, d.st, R.zR, d.ch.width, col))
+      // along the conduit, from the device to the place where it leaves the wall
+      if (
+        d.d &&
+        boxChase3D(mb, d.st ? paths[0] : paths[paths.length - 1], d.d, d.st, d.ch.width, col, R.method === 'wall')
+      )
         continue;
       const g = add(d.p, mul(d.f, 1.5));
       mb.obox([g.x, g.y, d.z0], [g.x, g.y, d.z1], d.ch.width, 1.5, col);
@@ -1735,8 +1629,7 @@ function elecRouteSpec(put) {
     const R = wireRoute(e);
     if (!R.pts3.length) continue;
     // the cable itself is counted once, in the table «Электрика» (by this route, with the drops and the reserve)
-    const Q = boxEndsLen(e),
-      gl = (R.len - R.nogofra + Q.loop - Q.bare) / 1000;
+    const gl = (R.len - R.nogofra - boxBareEnd(e, true) - boxBareEnd(e, false)) / 1000;
     if (gl > 0)
       put(S_, 'gf' + R.gof, { name: `Труба гофрированная ПВХ Ø${R.gof} с протяжкой`, u: 'м' }, r => {
         r.q = Math.round((r.q + gl * 1.05) * 10) / 10;

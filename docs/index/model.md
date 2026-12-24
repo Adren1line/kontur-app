@@ -234,7 +234,7 @@ XT — registry of element types (each type provides prims, draw, build3, panel,
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT` | 129 | э | (building 24, electrical 11, shell 9, finishes 8, drafting 7, furniture 6, hvac 6, views 6, plumbing 4, network 3, samples 3, view3d 3, commands 2, view2d 2, assembly 1, heating 1, io 1, mep 1, routing 1, spec 1, uikit 1) |
+| `XT` | 129 | э | (building 24, electrical 12, shell 9, finishes 8, drafting 7, furniture 6, hvac 6, views 6, plumbing 4, network 3, samples 3, view3d 3, commands 2, view2d 2, assembly 1, heating 1, io 1, mep 1, routing 1, spec 1, uikit 1) |
 | `TN` | 131 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 6, network 3, building 2, electrical 2, assembly 1, plumbing 1, views 1) |
 | `defaultX` | 161 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
 | `NV` | 177 | э | (electrical 4, shell 4, view2d 2, view3d 2, views 2, heating 1, io 1, mep 1, plumbing 1) |

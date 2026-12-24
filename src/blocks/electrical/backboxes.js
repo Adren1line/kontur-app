@@ -15,16 +15,18 @@
  */
 import { S, documentState } from '../../core/document.js';
 import { P, dist, dot, sub } from '../../core/geom.js';
-import { MB, roundPath } from '../../core/mesh.js';
+import { MB } from '../../core/mesh.js';
 import { query, queryFirst } from '../../core/query.js';
 import { NV } from '../../core/xt.js';
-import { computeType, isKnauf, stayStuds, typeOf, wallInfo } from '../building/index.js';
+import { byId, computeType, isKnauf, stayStuds, typeOf, wallInfo } from '../building/index.js';
 import { backboxAuto, backboxRec, libModel, libModelPut, libModelReady } from '../catalog/index.js';
 import { DEVK, devF, devS } from '../routing/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { btBox, btSup } from './bticino.js';
+import { roundCorners3 } from './cable-bends.js';
+import { cableOD, gofraFor } from './cables.js';
 import { serKey } from './device-series.js';
-import { wireBendR, wireRoute } from './routing.js';
+import { routeZ, wireBendR } from './routing.js';
 
 /** The old kinds of a box (blk.box before the models) → the mark of the record; '' — by the wall. */
 const OLD_MARK = { brick: '', conc: '', deep: 'ku1104' };
@@ -249,9 +251,9 @@ function boxEntries(d) {
   for (const w of ws)
     for (const st of [true, false]) {
       if ((st ? w.from : w.to) !== d.id) continue;
-      const R = wireRoute(w);
-      if (!R || !R.pts3.length) continue;
-      const up = R.zR > z0;
+      if (!w.pts || w.pts.length < 2) continue;
+      const R = { zR: routeZ(w), gof: gofraFor(w.cable), od: cableOD(w.cable) },
+        up = R.zR > z0;
       const all = boxSlots(L, up);
       const fits = g => all.filter(s => s.d >= g).concat(all.filter(s => s.d < g && s.dMax >= g));
       let fit = fits(R.gof);
@@ -263,6 +265,19 @@ function boxEntries(d) {
       if (free) out.push({ ...q, slot: free, over: false });
       else if (all.length) rest.push({ ...q, slot: fit[0] || all[0], over: true, fits: !!fit.length, zR: R.zR });
     }
+  // the knock-outs go to the cables in the order of the places they come from along the wall: their drops do not cross
+  const s = devS(d),
+    far = q => {
+      const o = byId(q.st ? q.w.to : q.w.from),
+        z = o && o.p ? o.p : q.st ? q.w.pts[q.w.pts.length - 1] : q.w.pts[0];
+      return (z.x - d.p.x) * s.x + (z.y - d.p.y) * s.y;
+    };
+  for (const up of [true, false]) {
+    const L_ = out.filter(q => q.up === up && !q.bare),
+      X = L_.map(q => q.slot).sort((a, b) => a.x - b.x),
+      ord = L_.slice().sort((a, b) => far(a) - far(b) || a.w.id - b.w.id);
+    if (ord.every((q, i) => X[i].dMax >= q.gof)) ord.forEach((q, i) => (q.slot = X[i]));
+  }
   for (const { fits, zR, ...q } of rest) {
     const slot = fits && !q.bare && wrapSlots(d, L, q.up, q.gof, zR).find(s => clear(s, q.up, q.gof));
     out.push(slot ? { ...q, slot, over: false } : q);
@@ -282,22 +297,6 @@ export function boxRoom(d) {
   for (const s of boxSlots(L, true)) if (s.dMax >= 16 && took.every(o => slotGap(o, s, true, true) >= 17)) took.push(s);
   return { up: took.length, all: took.length + wrapSlots(d, L, true, 16, S.ceil).length };
 }
-/**
- * What the entries of the cable w into the boxes at its ends change in its length, mm.
- * @param {object} w cable
- * @returns {{loop:number, bare:number}} loop — more cable and conduit for the way round the boxes, bare — the cable without its conduit in front of the boxes
- */
-export function boxEndsLen(w) {
-  const out = { loop: 0, bare: boxBareEnd(w, true) + boxBareEnd(w, false) };
-  for (const st of [true, false]) {
-    const { d, E } = entryOf(w, st);
-    if (!E || !E.slot.wrap) continue;
-    // along the wall over the box and back under it, down past it
-    const q = wrapPts(E.slot, E.up ? 1 : -1);
-    out.loop += Math.abs(E.slot.x) + BEND + Math.abs(q[2][0] - q[1][0]) + Math.abs(q[2][1] - (+d.z || 0));
-  }
-  return out;
-}
 /** The device at an end of the cable (st — the start) and its entry there (boxEntries): { d, E }. */
 function entryOf(w, st) {
   const id = st ? w.from : w.to,
@@ -313,31 +312,37 @@ export const boxEndKey = w =>
 /** The length of the cable w without its conduit at its start (st) or end, mm: from the knock-out to the straight drop; 0 — the conduit comes into the box. */
 export const boxBareEnd = (w, st) => ((entryOf(w, st).E || {}).bare ? BEND + DIVE : 0);
 /**
- * The chase of a drop to a box in 3D: it goes along the conduit (its shift along the wall and its arcs) from the box up to the height of the route,
+ * The chase of a drop in 3D: it goes along the conduit (its shift along the wall and its arcs) from the device to the place where the conduit leaves the wall,
  * a trough from the face of the wall to the axis of the conduit.
  * @param {object} mb mesh builder in the plan coordinates
  * @param {number[][]} axis axis of the conduit, plan coordinates
  * @param {object} d device
- * @param {object} w cable
  * @param {boolean} st the start of the cable is at the device
- * @param {number} zR height of the route
  * @param {number} width width of the chase, mm
  * @param {string} col colour
- * @returns {boolean} false — the cable has no knock-out at the device, nothing is drawn
+ * @param {boolean} [deep] the run lies in the wall: the chase goes on to its depth
+ * @returns {boolean} false — nothing of the conduit is in the wall, nothing is drawn
  */
-export function boxChase3D(mb, axis, d, w, st, zR, width, col) {
-  if (!axis || !boxEntries(d).some(x => x.w === w && x.st === st)) return false;
+export function boxChase3D(mb, axis, d, st, width, col, deep = false) {
+  if (!axis) return false;
   const s = devS(d),
     f = devF(d);
   // in the frame of the device: along the wall, depth, height
   const Q = [];
+  let flat = Infinity; // depth of the straight drop
   for (const p of st ? axis : axis.slice().reverse()) {
     const dx = p[0] - d.p.x,
       dy = p[1] - d.p.y;
     const q = [dx * s.x + dy * s.y, -(dx * f.x + dy * f.y), p[2]];
     if (q[1] < 1) break;
+    // the run itself goes along the wall: its chase is another one; a cable that goes deeper than its drop has left the chase (through the wall to the other side)
+    const l = Q[Q.length - 1];
+    if (l && Math.abs(q[2] - l[2]) < 0.3 * Math.hypot(q[0] - l[0], q[1] - l[1])) break;
+    if (!deep && l && Math.abs(q[2] - Q[0][2]) > 2 * (BEND + DIVE)) {
+      flat = Math.min(flat, l[1]);
+      if (q[1] > flat + 3) break;
+    }
     Q.push(q);
-    if (Math.abs(q[2] - zR) < 0.5) break;
   }
   if (Q.length < 2) return false;
   const at = (x, y, z) => [d.p.x + s.x * x - f.x * y, d.p.y + s.y * x - f.y * y, z];
@@ -365,73 +370,76 @@ export function boxChase3D(mb, axis, d, w, st, zR, width, col) {
     }
   return true;
 }
+/** Half of the place the boxes of a device take on the wall, mm: { x — along it, z — in height }; null — no boxes. */
+export function boxReach(d) {
+  const L = (DEVK[d.kind] || {}).mount === 'ceil' ? null : boxLayout(d);
+  if (!L) return null;
+  const H = boxHalf(L);
+  return {
+    x: Math.max(...L.posts.map(q => Math.abs(q.x))) + H.x,
+    z: Math.max(...L.posts.map(q => Math.abs(q.z - (+d.z || 0)))) + H.z
+  };
+}
+/** The place of the drop of the cable w at a device with boxes, mm along the wall from the axis of the device; null — no box takes it. */
+export function boxSlotX(d, w, st) {
+  const E = boxEntries(d).find(x => x.w === w && x.st === st);
+  return E ? E.slot.x : null;
+}
 /**
- * The end of a conduit at a device with boxes: the drop is moved along the wall over its knock-out, goes to the depth of the knock-out in
- * front of it and enters the box.
+ * The corners of the end of a conduit at a device with boxes: out of the knock-out, the foot of the entry, the depth of the drop (past the box from the other side — also the turn beside it).
+ * @param {object} d device
+ * @param {object} w cable
+ * @param {boolean} st the start of the cable is at the device
+ * @param {number} y0 depth of the drop from the face of the wall, mm
+ * @param {number} top height the drop goes to, mm
+ * @returns {number[][]|null} plan coordinates, from the box on; null — the device has no box for it
+ */
+export function boxEndPts(d, w, st, y0, top) {
+  const E = boxEntries(d).find(x => x.w === w && x.st === st);
+  if (!E) return null;
+  const s = devS(d),
+    f = devF(d),
+    K = E.slot,
+    sg = E.up ? 1 : -1,
+    at = (x, y, z) => [d.p.x + s.x * x - f.x * y, d.p.y + s.y * x - f.y * y, z];
+  if (K.wrap) {
+    // past the box: under it (over it), up beside it, then the depth of the route
+    const [q0, q1, q2] = wrapPts(K, sg),
+      zu = q2[1] + sg * (wireBendR(E.gof) + 14);
+    return [
+      at(q0[0] - K.dir[0] * 4, K.y, q0[1] - K.dir[2] * 4),
+      at(q1[0], K.y, q1[1]),
+      at(q2[0], K.y, q2[1]),
+      at(K.x, K.y, zu),
+      at(K.x, y0, zu + sg * DIVE)
+    ];
+  }
+  const zo = K.kz + K.dir[2] * BEND,
+    zd = sg * (top - zo) > DIVE + 20 ? zo + sg * DIVE : (zo + top) / 2,
+    out = [at(K.kx - K.dir[0] * 4, K.y, K.kz - K.dir[2] * 4), at(K.x, K.y, zo)];
+  if (sg * (top - zo) > 4) out.push(at(K.x, y0, zd));
+  return out;
+}
+/**
+ * The end of a conduit at a device with boxes for an axis that comes to the place of the device: the drop moved over its knock-out, the entry, every bend an arc.
  * @param {number[][]} pts axis of the conduit, plan coordinates
  * @param {object} d device
  * @param {object} w cable
  * @param {boolean} st the start of the cable is at the device (else the end)
  * @returns {number[][]} the new axis
  */
-export function boxConduitEnd(pts, d, w, st) {
-  const E = boxEntries(d).find(x => x.w === w && x.st === st);
-  if (!E || pts.length < 2) return pts;
+function boxConduitEnd(pts, d, w, st) {
+  const L = st ? pts.slice() : pts.slice().reverse(),
+    x = boxSlotX(d, w, st);
+  if (x == null || pts.length < 2) return pts;
   const s = devS(d),
     f = devF(d),
-    K = E.slot,
-    sg = E.up ? 1 : -1;
-  const L = pts.map(p => p.slice());
-  if (!st) L.reverse();
-  // the points of the drop: over the place of the device, in the wall and on its face
-  const xy = L[0];
-  let k = 0;
-  while (
-    k < L.length - 1 &&
-    (Math.hypot(L[k][0] - xy[0], L[k][1] - xy[1]) < 1 || Math.hypot(L[k][0] - d.p.x, L[k][1] - d.p.y) < 1)
-  ) {
-    L[k] = [L[k][0] + s.x * K.x, L[k][1] + s.y * K.x, L[k][2]];
-    k++;
-  }
-  const at = (x, y, z) => [d.p.x + s.x * x - f.x * y, d.p.y + s.y * x - f.y * y, z];
-  const y0 = -((L[0][0] - d.p.x) * f.x + (L[0][1] - d.p.y) * f.y);
-  const zo = K.kz + K.dir[2] * BEND,
-    top = L[1][2],
-    R = wireBendR(E.gof);
-  if (K.wrap) {
-    // past the box: under it (over it), up beside it, then the depth of the route
-    const [q0, q1, q2] = wrapPts(K, sg),
-      zu = q2[1] + sg * (R / 0.6 + 4);
-    const V = [at(q0[0] - K.dir[0] * 4, K.y, q0[1] - K.dir[2] * 4), at(q1[0], K.y, q1[1]), at(q2[0], K.y, q2[1])];
-    V.push(at(K.x, K.y, zu), at(K.x, y0, zu + sg * DIVE), L[1]);
-    const r = roundPath(
-      V,
-      (i, deg, l1, l2) =>
-        Math.min(
-          R * Math.tan((deg * Math.PI) / 360),
-          l1 * [0, 0.9, 0.7, 0.35, 0.35][i],
-          l2 * [0, 0.29, 0.62, 0.6, 0.9][i]
-        ),
-      true
-    ).pts.concat(L.slice(2));
-    return st ? r : r.reverse();
-  }
-  const zd = sg * (top - zo) > DIVE + 20 ? zo + sg * DIVE : (zo + top) / 2;
-  const out = [
-    [K.kx - K.dir[0] * 4, K.y, K.kz - K.dir[2] * 4],
-    [K.x, K.y, zo]
-  ].map(q => at(...q));
-  if (sg * (top - zo) > 4) out.push(at(K.x, y0, zd));
-  // the arcs: at 45° into the box and at both ends of the piece where the depth changes, of the radius the routes keep (wireBendR); a short leg
-  // makes it the largest one that fits, so the legs between two arcs are shared
-  const m = out.length;
-  const arc = roundPath(
-    out.concat([L[1]]),
-    (i, deg, l1, l2) =>
-      Math.min(R * Math.tan((deg * Math.PI) / 360), l1 * (i === 1 ? 0.9 : 0.35), l2 * (i === m - 1 ? 0.9 : 0.6)),
-    true
-  ).pts;
-  const r = arc.concat(L.slice(2));
+    y0 = -((L[0][0] - d.p.x) * f.x + (L[0][1] - d.p.y) * f.y),
+    V = boxEndPts(d, w, st, y0, L[1][2]);
+  const r = roundCorners3(
+    V.concat([[L[1][0] + s.x * x, L[1][1] + s.y * x, L[1][2]]]),
+    wireBendR(gofraFor(w.cable), cableOD(w.cable))
+  ).concat(L.slice(2));
   return st ? r : r.reverse();
 }
 /**

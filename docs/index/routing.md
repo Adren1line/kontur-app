@@ -59,8 +59,8 @@ Engineering reference data: cables, breakers, laying methods, device kinds, grou
 | `ductLen` | 241 | э | (hvac 2, shell 1) |
 | `ductBends` | 245 | э | (hvac 2) |
 | `devAt` | 255 | э | (agent 1, commands 1) |
-| `devF` | 265 | э | (plumbing 8, electrical 3, building 2, furniture 2, hvac 2, shell 1, view2d 1, view3d 1) |
-| `devS` | 266 | э | (plumbing 7, electrical 2, hvac 2, building 1, shell 1, view2d 1) |
+| `devF` | 265 | э | (plumbing 8, electrical 4, building 2, furniture 2, hvac 2, shell 1, view2d 1, view3d 1) |
+| `devS` | 266 | э | (plumbing 7, electrical 3, hvac 2, building 1, shell 1, view2d 1) |
 | `devR` | 267 | э | (electrical 1, view2d 1) |
 | `devCenter` | 268 | э | (electrical 1) |
 | `sizeWH` | 273 | э | (hvac 4, electrical 1, view2d 1, view3d 1) |

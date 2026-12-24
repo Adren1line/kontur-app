@@ -1433,7 +1433,7 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `rebuildW` | 79 | — |  |
-| `byId` | 92 | э | (electrical 18, plumbing 8, shell 8, mep 7, views 6, furniture 5, hvac 5, view3d 5, finishes 4, drafting 2, commands 1, heating 1, routing 1) |
+| `byId` | 92 | э | (electrical 20, plumbing 8, shell 8, mep 7, views 6, furniture 5, hvac 5, view3d 5, finishes 4, drafting 2, commands 1, heating 1, routing 1) |
 | `hosted` | 102 | э | (shell 2, heating 1, hvac 1, io 1) |
 | `JMODES` | 108 | в | wall joins (L / T / X / multi), location line, real profiles, door-opening reinforcement (timber / steel UA / double stud) |
 | `WLOC` | 121 | э | The location line of a wall — the six of Revit (Location Line), Russian names of Revit (shell 2, commands 1) |

@@ -353,7 +353,7 @@ function clipPieces(R) {
   for (let i = 1; i < P3.length; i++) {
     const a = P3[i - 1],
       b = P3[i];
-    const flat = Math.abs(a[2] - R.zR) < 1 && Math.abs(b[2] - R.zR) < 1;
+    const flat = Math.abs(a[2] - R.zR) < 0.1 && Math.abs(b[2] - R.zR) < 0.1;
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
     if (!flat || L < 0.5) {
       flush();
@@ -420,13 +420,16 @@ export function clipStations(R) {
       }
     } else ss.push({ s: L / 2, kind: pc.k0 === 'hop' || pc.k1 === 'hop' ? 'hop' : 'end' });
     ss.sort((p, q) => p.s - q.s);
-    for (const q of ss)
+    for (const q of ss) {
+      // no holder inside a wall or a partition the cable goes through
+      if (R.G && R.G.wall[R.G.cell({ x: pc.a[0] + pc.u[0] * q.s, y: pc.a[1] + pc.u[1] * q.s })] >= 0) continue;
       out.push({
         p: [pc.a[0] + pc.u[0] * q.s, pc.a[1] + pc.u[1] * q.s, R.zR],
         // one orientation for all: the holders of a row have their tenons on the same side whatever way the conduits go
         u: pc.u[0] < -1e-6 || (Math.abs(pc.u[0]) <= 1e-6 && pc.u[1] < 0) ? [-pc.u[0], -pc.u[1]] : pc.u,
         kind: q.kind
       });
+    }
   }
   return out;
 }

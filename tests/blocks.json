@@ -3134,6 +3134,9 @@
     "checks",
     "spec"
   ],
+  "1995-wr1-cable-bends.test.js": [
+    "electrical"
+  ],
   "1940-bt1-living-now.test.js": [
     "electrical",
     "catalog",

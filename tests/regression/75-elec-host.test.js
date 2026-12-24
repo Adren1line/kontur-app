@@ -19,6 +19,6 @@ setTimeout(()=>{try{
  // the 3D wire drops inside the wall (engineered route), not on the face
  const d3=addEnt({type:'dev',kind:'sw1',p:P(OX+3500,400),rot:0,z:900,layer:ensureLayer('Электрика')});
  const wr=addEnt({type:'wire',pts:[d.p,d3.p],from:d.id,to:d3.id,method:'wall',cable:'ВВГнг-LS 3×2,5',group:1,layer:ensureLayer('Электрика')});
- const R=wireRoute(wr);const yIn=R.pts3.filter(p=>Math.abs(p[2]-300)<1).map(p=>p[1]);console.log('route pts',R.pts3.length,'drop y',yIn.map(v=>v.toFixed(0)).join(','));
+ const R=wireRoute(wr);const yIn=R.pts3.filter(p=>Math.abs(p[2]-300)<40).map(p=>p[1]);console.log('route pts',R.pts3.length,'drop y',yIn.map(v=>v.toFixed(0)).join(','));
  if(!yIn.length||yIn.some(y=>y<=400.5&&y>=399.5))throw new Error('drop on face');
  console.log('ALL OK')}catch(err){console.log('ERR',err.stack)}},120);

@@ -15,40 +15,42 @@ Wire to a light as soon as it is assigned to a switch key, merged into the exist
 | `autoKeyWire` | 46 | э | attach light l to the switched line of its key: nearest point of the key's existing tree (switch, lights, any point on their wires) (samples 1, shell 1) |
 | `unKeyWire` | 161 | э | (shell 1) |
 
-### src/blocks/electrical/backboxes.js (616 строк)
+### src/blocks/electrical/backboxes.js (624 строк)
 
 The backboxes behind sockets, switches and wall panels: the models of the library (catalog/backbox.js) put together into a block of posts, the knock-outs opene…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `boxMarkOf` | 32 | в | The new value of an old `blk.box` ('auto' for a kind that named only the material of the wall) |
-| `boxWall` | 35 | — | The wall a device stands on, or null (a column, no host) |
-| `inHollow` | 37 | — | Does the device stand in a hollow wall (plasterboard on a frame) |
-| `devBackbox` | 47 | в | The record of the backbox of a device: the mark chosen in the block or the usual one for its wall; null — no box (a surface mounted block,… |
-| `inBtBox` | 55 | — | Is the block one support in a box of BTicino (`blk.inst`, bticino.js): one rectangular box for the whole block |
-| `devBoxCount` | 57 | — | Number of the boxes of a device (posts of the block, else the number of the kind) |
-| `boxHalf` | 66 | в | Half of the niche of one box of a layout along the wall and in height, mm: a round one or a rectangular one (`meta.w` × `meta.h`, bticino.j… |
-| `boxLayout` | 78 | в | The boxes of a device in its frame |
-| `boxSlots` | 108 | — | Free knock-outs of the walls of the boxes that look up (or down): { post, id, x (of the conduit), kx, kz, y, dir, d, dMax (the whole plate… |
-| `wrapPts` | 132 | — | The points of the axis of a conduit that goes past the box and comes into it from the other side, in the plane of the wall [x, z]: the knoc… |
-| `slotGap` | 149 | — | The least distance between the axes of two conduits that come into the knock-outs a and b (the entry at 45° and the drop over it), mm: the… |
-| `besideFree` | 180 | — | May the conduit of a device drop beside its box, x mm from the axis along the wall: inside the wall, clear of its openings, of the studs th… |
-| `wrapSlots` | 218 | — | The oblique knock-outs of the other side of the boxes that a conduit may come into past them, its drop beside all the boxes of the block |
-| `boxEntries` | 235 | — | Which knock-out every conduit of a device comes into |
-| `boxRoom` | 278 | в | How many conduits Ø16 a device takes from above without their touching one another: a tree of cables brings no more to one device while the… |
-| `boxEndsLen` | 290 | в | What the entries of the cable w into the boxes at its ends change in its length, mm |
-| `entryOf` | 302 | — | The device at an end of the cable (st — the start) and its entry there (boxEntries): { d, E } |
-| `boxEndKey` | 308 | в | The part of the key of the 3D of a cable that follows its entries into the boxes: the knock-outs at its ends |
-| `boxBareEnd` | 314 | в | The length of the cable w without its conduit at its start (st) or end, mm: from the knock-out to the straight drop; 0 — the conduit comes… |
-| `boxChase3D` | 328 | в | The chase of a drop to a box in 3D: it goes along the conduit (its shift along the wall and its arcs) from the box up to the height of the… |
-| `boxConduitEnd` | 377 | в | The end of a conduit at a device with boxes: the drop is moved along the wall over its knock-out, goes to the depth of the knock-out in fro… |
-| `putBackboxes` | 443 | в | Puts the boxes of a device into a mesh builder in the frame of the device: joined sides with their locks and tunnels, open knock-outs where… |
-| `backboxGroup` | 477 | в | The boxes of a device as a group of its 3D (null — a device without boxes or one that does not stand on a wall) |
-| `backboxKey` | 484 | в | What the 3D of the boxes depends on besides the device: the wall (the choice of the box), the loaded model, the open knock-outs |
-| `boxWallHoles` | 504 | в | The holes of the boxes in the host wall (XT.dev.wallPass): a row of blind round holes by the niche of the maker, with slots between the joi… |
-| `farSkin` | 539 | — | Thickness of what closes the far side of a wall behind a box (plaster, boards), mm: a box must not reach it |
-| `boxDepthIssues` | 557 | в | Checks of the depth of the boxes: the niche deeper than the wall; the box of another device behind this one, back to back |
-| `boxEntryIssues` | 603 | в | Checks of the conduits of a device: a cable larger than any knock-out of its box, more conduits than free knock-outs on both sides |
+| `boxMarkOf` | 34 | в | The new value of an old `blk.box` ('auto' for a kind that named only the material of the wall) |
+| `boxWall` | 37 | — | The wall a device stands on, or null (a column, no host) |
+| `inHollow` | 39 | — | Does the device stand in a hollow wall (plasterboard on a frame) |
+| `devBackbox` | 49 | в | The record of the backbox of a device: the mark chosen in the block or the usual one for its wall; null — no box (a surface mounted block,… |
+| `inBtBox` | 57 | — | Is the block one support in a box of BTicino (`blk.inst`, bticino.js): one rectangular box for the whole block |
+| `devBoxCount` | 59 | — | Number of the boxes of a device (posts of the block, else the number of the kind) |
+| `boxHalf` | 68 | в | Half of the niche of one box of a layout along the wall and in height, mm: a round one or a rectangular one (`meta.w` × `meta.h`, bticino.j… |
+| `boxLayout` | 80 | в | The boxes of a device in its frame |
+| `boxSlots` | 110 | — | Free knock-outs of the walls of the boxes that look up (or down): { post, id, x (of the conduit), kx, kz, y, dir, d, dMax (the whole plate… |
+| `wrapPts` | 134 | — | The points of the axis of a conduit that goes past the box and comes into it from the other side, in the plane of the wall [x, z]: the knoc… |
+| `slotGap` | 151 | — | The least distance between the axes of two conduits that come into the knock-outs a and b (the entry at 45° and the drop over it), mm: the… |
+| `besideFree` | 182 | — | May the conduit of a device drop beside its box, x mm from the axis along the wall: inside the wall, clear of its openings, of the studs th… |
+| `wrapSlots` | 220 | — | The oblique knock-outs of the other side of the boxes that a conduit may come into past them, its drop beside all the boxes of the block |
+| `boxEntries` | 237 | — | Which knock-out every conduit of a device comes into |
+| `boxRoom` | 293 | в | How many conduits Ø16 a device takes from above without their touching one another: a tree of cables brings no more to one device while the… |
+| `entryOf` | 301 | — | The device at an end of the cable (st — the start) and its entry there (boxEntries): { d, E } |
+| `boxEndKey` | 307 | в | The part of the key of the 3D of a cable that follows its entries into the boxes: the knock-outs at its ends |
+| `boxBareEnd` | 313 | в | The length of the cable w without its conduit at its start (st) or end, mm: from the knock-out to the straight drop; 0 — the conduit comes… |
+| `boxChase3D` | 326 | в | The chase of a drop in 3D: it goes along the conduit (its shift along the wall and its arcs) from the device to the place where the conduit… |
+| `boxReach` | 374 | в | Half of the place the boxes of a device take on the wall, mm: { x — along it, z — in height }; null — no boxes |
+| `boxSlotX` | 384 | в | The place of the drop of the cable w at a device with boxes, mm along the wall from the axis of the device; null — no box takes it |
+| `boxEndPts` | 397 | в | The corners of the end of a conduit at a device with boxes: out of the knock-out, the foot of the entry, the depth of the drop (past the bo… |
+| `boxConduitEnd` | 431 | — | The end of a conduit at a device with boxes for an axis that comes to the place of the device: the drop moved over its knock-out, the entry… |
+| `putBackboxes` | 451 | в | Puts the boxes of a device into a mesh builder in the frame of the device: joined sides with their locks and tunnels, open knock-outs where… |
+| `backboxGroup` | 485 | в | The boxes of a device as a group of its 3D (null — a device without boxes or one that does not stand on a wall) |
+| `backboxKey` | 492 | в | What the 3D of the boxes depends on besides the device: the wall (the choice of the box), the loaded model, the open knock-outs |
+| `boxWallHoles` | 512 | в | The holes of the boxes in the host wall (XT.dev.wallPass): a row of blind round holes by the niche of the maker, with slots between the joi… |
+| `farSkin` | 547 | — | Thickness of what closes the far side of a wall behind a box (plaster, boards), mm: a box must not reach it |
+| `boxDepthIssues` | 565 | в | Checks of the depth of the boxes: the niche deeper than the wall; the box of another device behind this one, back to back |
+| `boxEntryIssues` | 611 | в | Checks of the conduits of a device: a cable larger than any knock-out of its box, more conduits than free knock-outs on both sides |
 
 ### src/blocks/electrical/box-frame.js (159 строк)
 
@@ -115,20 +117,44 @@ BTicino Living Now: a block is a support frame (or a row of them) with modules c
 | `btIssues` | 593 | в | The remarks about a block of the series with the buttons that put it right: what cannot be put together (a project made elsewhere or edited… |
 | `btDeepest` | 639 | в | The deepest mechanism of a block: { name, back, gap } — back — the depth behind the finish, gap — the place for the wires it needs |
 
-### src/blocks/electrical/cable-hops.js (517 строк)
+### src/blocks/electrical/cable-hops.js (1052 строк)
 
-Cables crossing other cables or pipes hop over/under them (3D route, specification)
+The cables of a level laid clear of one another (wr1)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `stPtD` | 17 | — | Distance in plan from point p to segment a–b |
-| `stSegD` | 25 | — | Distance in plan between segments a–b and c–d (0 when they cross) |
-| `hopFits` | 39 | — | A crossing of the run sg with the run p that is far from the ends of both (at least two conduit diameters): wireHopPass makes a hop there (… |
-| `stackAside` | 57 | — | Moves the run sg of the route R sideways so that it lies beside the run p (the pitch is the sum of the half-widths of the holders of the tw… |
-| `wireStackPass` | 94 | в | Routes that share a run only partly, or pass a wall in the same cell, came out on one line: in 3D one cable went through another |
-| `wireHopPass` | 302 | в |  |
-| `wireHopSpec` | 492 | в |  |
-| `wireHopsKey` | 509 | в | Part of the 3D cache key of a wire: its hops (so the tube is rebuilt when a crossing appears/disappears) |
+| `sidePitch` | 31 | — | The gap between the axes of two conduits side by side, mm: the holders touch (the width B of a holder); without holders — 4 mm between the… |
+| `crossGap` | 33 | — | The least distance of the axes of two conduits that cross, mm |
+| `cross2` | 35 | — | The cross product of two vectors in plan |
+| `dist2` | 37 | — | The distance of two points in plan, mm |
+| `meet2` | 39 | — | The crossing of the line p + u t with the line q + v t; null — they are nearly parallel |
+| `moveStart` | 46 | — | Moves the start of the corners C by v: the first leg goes along with it, a step in its middle where the next leg cannot take it up |
+| `flip` | 60 | — | The corners from the other end when on |
+| `wireRuns` | 62 | — | The cables of the open level with their corners and their ends: the ends stand on their own places |
+| `dropLanes` | 202 | — | The places of the drops along their walls (`E.lane` — how far a drop steps aside from its entry): the drops of one face stand by the pitch… |
+| `endTake` | 284 | — | What the bend into the drop takes of the leg at the end i of the cable, mm; more — the height added to the drop |
+| `Cells` | 292 | — | Things in the plan by squares of 400 mm |
+| `wallRoom` | 319 | — | How far the leg from a along u (n — across it) that goes in a wall may move aside: [least, greatest], mm; null — it is not in a wall |
+| `wireStackPass` | 336 | в | The cables that lie on one line move side by side, the pitch is the width of their holders: every leg takes the nearest place along its lin… |
+| `heldEnd` | 439 | — | Is an end of the leg k held by a device (the leg cannot simply move aside with it)? |
+| `canShift` | 441 | — | Has the leg k the length for the steps at its held ends? |
+| `shiftLeg` | 451 | — | The corners with the leg k moved by o across: its neighbours reach to it, at a device — a step beside the device |
+| `heightAt` | 482 | — | The height of the cable W at the way s: the level of laying, the levels of the places where it goes past something, the ramps between them |
+| `hopLevel` | 501 | — | Adds a level dz over the way s0…s1 of the cable: levels too close for their ramps become one, a level near an end goes on to the end (the d… |
+| `nearWay` | 537 | — | The places of the cable W near a straight piece (or a point) of another thing: the way along W where the axes are nearer than `gap` in plan |
+| `heightRange` | 591 | — | The lowest and the highest point of the cable on the way s0…s1 |
+| `hopObstacles` | 603 | — | What stands in the way of the cables besides them: pipes (their axes and radii) and beams (the space over their soffit) |
+| `underBeam` | 626 | — | The ways of the cable under a beam: [from, to] while its axis is within m of the plan of the beam |
+| `polySign` | 656 | — | +1 — the corners of the polygon go counter-clockwise, −1 — clockwise |
+| `layRun` | 659 | — | The cable as obstacles for the next ones: its pieces with their heights, its drops |
+| `levelRun` | 702 | — | Finds the heights of the cable W clear of everything laid; returns the cables whose drops stand in its way (they must begin lower and are l… |
+| `hopList` | 753 | — | The crossings of the finished cable for the holders, the specification and the checks (`R.hops`) |
+| `runAxis` | 784 | — | The axis of the cable in space: the drops with their entries into the boxes, the way along the plan with its heights, every bend an arc |
+| `tidy3` | 880 | — | The points of a polyline in space without the ones on straight lines |
+| `rowBends` | 901 | — | The radii of the corners (`W.rk`): conduits that turn side by side turn round one centre — the outer one has a larger radius, so the row ke… |
+| `wireHopPass` | 957 | в | The heights and the axes of all the cables (`wireStackPass` has laid them in plan): a cable that crosses another one, a pipe or a beam goes… |
+| `wireHopSpec` | 1027 | в |  |
+| `wireHopsKey` | 1044 | в | Part of the 3D cache key of a wire: its hops (so the tube is rebuilt when a crossing appears/disappears) |
 
 ### src/blocks/electrical/cables.js (144 строк)
 
@@ -746,54 +772,51 @@ Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-v
 | `psuIssues` | 535 | в |  |
 | `defineTools: eout` | 557 | — | Электровывод 230 / 24 / 48 В |
 
-### src/blocks/electrical/routing.js (1826 строк)
+### src/blocks/electrical/routing.js (1719 строк)
 
 Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `WPEN` | 83 | — |  |
-| `routeGrid` | 90 | — |  |
-| `gridCost` | 233 | — |  |
-| `astarGrid` | 264 | — |  |
-| `hostWallOf` | 350 | — |  |
-| `sideInfo` | 367 | — |  |
-| `chaseFor` | 404 | — |  |
-| `ceilAir` | 445 | — | Cells under a void of the level above (the slab of the next level is missing there or opened by a large hole — a second light, a stair well… |
-| `RTE` | 464 | в |  |
-| `routeZDef` | 466 | — | Default axis height of a route by its method (mm); `under` is the underside of the slab over it (`slabUnder`) |
-| `wireZRange` | 484 | э | The heights of the axis of a cable route (the «Отметка трассы» field): `def` — by the method and the room (behind the ceiling: the slab und… (shell 1) |
-| `routeZ` | 495 | э | The axis height a route is drawn at: the typed one held between `lo` and `hi`, else the default |
-| `rasterPath` | 500 | — |  |
-| `rtZSig` | 515 | — | The part of the cache key of a route for its height: empty while the height is the default and the slab is the room's |
-| `rtSig` | 519 | — |  |
+| `WPEN` | 82 | — |  |
+| `routeGrid` | 89 | — |  |
+| `gridCost` | 232 | — |  |
+| `astarGrid` | 263 | — |  |
+| `hostWallOf` | 349 | — |  |
+| `sideInfo` | 366 | — |  |
+| `chaseFor` | 403 | — |  |
+| `ceilAir` | 444 | — | Cells under a void of the level above (the slab of the next level is missing there or opened by a large hole — a second light, a stair well… |
+| `RTE` | 463 | в |  |
+| `routeZDef` | 465 | — | Default axis height of a route by its method (mm); `under` is the underside of the slab over it (`slabUnder`) |
+| `wireZRange` | 483 | э | The heights of the axis of a cable route (the «Отметка трассы» field): `def` — by the method and the room (behind the ceiling: the slab und… (shell 1) |
+| `routeZ` | 494 | э | The axis height a route is drawn at: the typed one held between `lo` and `hi`, else the default |
+| `rasterPath` | 499 | — |  |
+| `rtZSig` | 514 | — | The part of the cache key of a route for its height: empty while the height is the default and the slab is the room's |
+| `rtSig` | 518 | — |  |
 | `rtPack` | 538 | — |  |
-| `rtUnpack` | 575 | — |  |
-| `rerouteAll` | 583 | э | (shell 2) |
-| `rtInputSig` | 602 | — |  |
-| `routeAllWires` | 616 | — |  |
-| `wireRoute` | 686 | э | (shell 1) |
-| `filletPath` | 695 | — |  |
-| `assembleRoute` | 720 | — |  |
-| `segPolyT` | 746 | — |  |
-| `zProfile` | 771 | — | vertical profile: plan route first, then Z — the gofra hugs the slab, goes straight down the beam face, along its soffit and back up |
-| `measureRoute` | 852 | в |  |
-| `assignLanes` | 864 | — |  |
-| `wireBendR` | 1002 | в | Radius of a bend of a conduit by its outer diameter, mm |
-| `computeRoute` | 1003 | — |  |
-| `wireEngCaption` | 1299 | в | The caption of a cable in the engineering view (kind, corrugation, cable, length) on the longest segment of its plan route: text, screen po… |
-| `drawWireEng` | 1331 | э | (view2d 1) |
-| `wireRouteKey` | 1440 | в | Key of the 3D mesh of a wire: changes when its route changes |
-| `ceilBoxLight` | 1455 | — | Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not) |
-| `hSegs` | 1467 | — |  |
-| `drawConduitClips` | 1494 | — | Conduit holders of one wire: the snap-in holders (conduit-clips.js), or with the setting off the former dowel clamp on a single conduit and… |
-| `wireEngPaths` | 1540 | — | The drawn axes of a cable route in the engineering view: the route without repeated points, the ends stopped at the boxes (wall box, ceilin… |
-| `wireAxis3` | 1663 | э | The axes (pieces of 3D polylines, mm) the cable route is drawn along in the engineering view, or null when the route has no 3D points (the… (shell 1) |
-| `wireEng3D` | 1667 | э | (view3d 1, views 1) |
-| `wireRouteIssues` | 1708 | в |  |
-| `elecRouteSpec` | 1730 | — |  |
-| `routeAll` | 1807 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
-| `elecEngSpec` | 1822 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
+| `rtUnpack` | 577 | — |  |
+| `rerouteAll` | 585 | э | (shell 2) |
+| `rtInputSig` | 604 | — |  |
+| `routeAllWires` | 618 | — |  |
+| `wireRoute` | 689 | э | (shell 1) |
+| `skeleton` | 704 | — | The route as the planner leaves it: the corners in plan and what stands at the ends |
+| `measureRoute` | 739 | в | The lengths of the axis: along the plan, up and down, the whole |
+| `assignLanes` | 754 | — |  |
+| `wireBendR` | 891 | в | Radius of a bend of a conduit by its outer diameter and the diameter of the cable in it, mm: not less than 3 Ø of the conduit (the passport… |
+| `computeRoute` | 892 | — |  |
+| `wireEngCaption` | 1193 | в | The caption of a cable in the engineering view (kind, corrugation, cable, length) on the longest segment of its plan route: text, screen po… |
+| `drawWireEng` | 1225 | э | (view2d 1) |
+| `wireRouteKey` | 1334 | в | Key of the 3D mesh of a wire: changes when its route changes |
+| `ceilBoxLight` | 1349 | — | Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not) |
+| `hSegs` | 1361 | — |  |
+| `drawConduitClips` | 1388 | — | Conduit holders of one wire: the snap-in holders (conduit-clips.js), or with the setting off the former dowel clamp on a single conduit and… |
+| `wireEngPaths` | 1434 | — | The drawn axes of a cable route in the engineering view: the route without repeated points, the ends stopped at the boxes (wall box, ceilin… |
+| `wireAxis3` | 1553 | э | The axes (pieces of 3D polylines, mm) the cable route is drawn along in the engineering view, or null when the route has no 3D points (the… (shell 1) |
+| `wireEng3D` | 1557 | э | (view3d 1, views 1) |
+| `wireRouteIssues` | 1602 | в |  |
+| `elecRouteSpec` | 1624 | — |  |
+| `routeAll` | 1700 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
+| `elecEngSpec` | 1715 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
 
 ### src/blocks/electrical/spec-electrical.js (159 строк)
 

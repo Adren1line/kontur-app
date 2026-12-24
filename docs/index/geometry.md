@@ -41,7 +41,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `dot` | 13 | э | (building 17, plumbing 12, drafting 8, electrical 7, finishes 6, furniture 4, samples 3, views 3, commands 2, hvac 2, view2d 2, agent 1, heating 1, io 1, model 1, network 1, routing 1) |
 | `cross` | 14 | э | (drafting 4, building 2, io 2, view2d 2, commands 1, heating 1, hvac 1, plumbing 1) |
 | `len` | 15 | э | (drafting 4, building 2, commands 2, io 1, model 1, plumbing 1) |
-| `dist` | 16 | э | (building 24, plumbing 16, drafting 13, electrical 12, hvac 10, finishes 6, furniture 6, network 5, views 4, shell 3, view2d 3, commands 2, io 2, samples 2, agent 1, assembly 1, heating 1, model 1, routing 1, view3d 1) |
+| `dist` | 16 | э | (building 24, plumbing 16, drafting 13, electrical 11, hvac 10, finishes 6, furniture 6, network 5, views 4, shell 3, view2d 3, commands 2, io 2, samples 2, agent 1, assembly 1, heating 1, model 1, routing 1, view3d 1) |
 | `nrm` | 17 | э | (building 10, drafting 9, electrical 5, furniture 4, finishes 3, hvac 3, commands 2, plumbing 2, shell 2, view2d 2, views 2, heating 1, io 1, model 1, routing 1, view3d 1) |
 | `ang` | 21 | э | (drafting 11, building 5, finishes 3, electrical 2, view2d 2, commands 1, furniture 1, io 1, model 1, plumbing 1, shell 1) |
 | `polar` | 22 | э | (drafting 9, view2d 2, building 1, furniture 1, io 1, model 1, shell 1) |
@@ -63,7 +63,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `arc3` | 117 | э | (drafting 1, io 1) |
 | `onArc` | 139 | э | (view2d 2, model 1) |
 | `polyArea` | 140 | э | (building 12, drafting 5, electrical 2, finishes 2, furniture 2, heating 2, hvac 2, agent 1, commands 1, io 1, network 1) |
-| `polyCentroid` | 149 | э | (building 9, electrical 2, network 2, shell 2, commands 1, drafting 1, finishes 1, furniture 1, heating 1, hvac 1, model 1, plumbing 1, view2d 1) |
+| `polyCentroid` | 149 | э | (building 9, network 2, shell 2, commands 1, drafting 1, electrical 1, finishes 1, furniture 1, heating 1, hvac 1, model 1, plumbing 1, view2d 1) |
 | `inPoly` | 171 | э | (building 19, plumbing 9, electrical 7, furniture 6, hvac 6, drafting 4, finishes 4, commands 1, heating 1, model 1, network 1) |
 | `convexHull` | 180 | э | (building 1, catalog 1, plumbing 1) |
 | `filletPoly` | 207 | э | Rounds the corners of a closed polygon (building 1) |
@@ -103,7 +103,7 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `extrudeLoops` | 191 | — | A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and the hole ar… |
 | `mitreRing` | 273 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
 | `flexRoundR` | 308 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
-| `roundPath` | 311 | э | round the corners of a 3D polyline (plumbing 5, electrical 3, hvac 3, building 2, catalog 1, furniture 1, view2d 1, view3d 1) |
+| `roundPath` | 311 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
 | `MB` | 383 | э | (building 18, electrical 13, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, assembly 1, commands 1, heating 1, mep 1, routing 1) |
 | `detailSize` | 1621 | — | Characteristic size of the details in a flat triangle array (9 numbers a triangle): the mean of the longest edge of a triangle, mm |
 | `runTags` | 1632 | — | The group of each of n triangles by the starts [[group, first triangle], …] ('' before the first one) |

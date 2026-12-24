@@ -19,7 +19,7 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.ents` | building 102, electrical 94, plumbing 69, hvac 50, shell 25, views 23, samples 22, drafting 19, io 14, view3d 13, view2d 11, agent 9, assembly 7, commands 7, finishes 7, furniture 6, heating 4, mep 3, spec 3, routing 2, checks 1, network 1 | — |
+| `S.ents` | building 102, electrical 93, plumbing 69, hvac 50, shell 25, views 23, samples 22, drafting 19, io 14, view3d 13, view2d 11, agent 9, assembly 7, commands 7, finishes 7, furniture 6, heating 4, mep 3, spec 3, routing 2, checks 1, network 1 | — |
 | `S.layers` | shell 17, views 9, drafting 7, io 3, samples 2, building 1 | — |
 | `S.cur` | shell 5, drafting 2 | — |
 | `S.sel` | shell 20, drafting 13, views 11, commands 9, view3d 7, view2d 6, building 5, electrical 3, io 2, mep 2, assembly 1 | — |
@@ -164,7 +164,7 @@
 | `NV` | `src/core/xt.js` | electrical (4), shell (4), view2d (2), view3d (2), views (2), heating (1), io (1), mep (1), plumbing (1) |
 | `NVN` | `src/core/xt.js` | shell (1) |
 | `TN` | `src/core/xt.js` | shell (6), network (3), building (2), electrical (2), assembly (1), plumbing (1), views (1) |
-| `XT` | `src/core/xt.js` | building (24), electrical (11), shell (9), finishes (8), drafting (7), furniture (6), hvac (6), views (6), plumbing (4), network (3), samples (3), view3d (3), commands (2), view2d (2), assembly (1), heating (1), io (1), mep (1), routing (1), spec (1), uikit (1) |
+| `XT` | `src/core/xt.js` | building (24), electrical (12), shell (9), finishes (8), drafting (7), furniture (6), hvac (6), views (6), plumbing (4), network (3), samples (3), view3d (3), commands (2), view2d (2), assembly (1), heating (1), io (1), mep (1), routing (1), spec (1), uikit (1) |
 
 ## Зависимости
 

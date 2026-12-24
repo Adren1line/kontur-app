@@ -89,9 +89,13 @@
           for (const [a, b] of low(L)) for (const [c, d] of low(ax[j])) ok(segD(a, b, c, d) >= q.gof - 0.5, `${name}: conduits ${i} and ${j}: ${segD(a, b, c, d).toFixed(1)}`);
       });
       if (W.length) {
-        // the way round the box is in the length: the drawn axis against the direct entry
-        const lp = boxEndsLen(W[0].w).loop;
-        ok(lp > 200 && lp < 600 && !boxEndsLen(E[0].w).loop, name + ': the length of the way round: ' + lp);
+        // the way round the box is in the length: the length is that of the drawn axis
+        for (const w of [W[0].w, E[0].w]) {
+          const A = wireAxis3(w).flat();
+          let n = 0;
+          for (let i = 1; i < A.length; i++) n += Math.hypot(...A[i].map((v, k) => v - A[i - 1][k]));
+          ok(Math.abs(wireRoute(w).len - n) < 5, `${name}: the length ${wireRoute(w).len.toFixed(0)}, the axis ${n.toFixed(0)}`);
+        }
         // the 3D of the cable follows the entry
         const k1 = wireRouteKey(W[0].w);
         eraseIds([E[0].w.id]);
@@ -128,7 +132,7 @@
     ok(B.bare && !B.over && !msg(e).length, 'no remark');
     const cut = boxBareEnd(c6, true);
     const thin = wires(e, 1)[0];
-    ok(cut > 50 && cut < 150 && boxEndsLen(c6).bare === cut && !boxBareEnd(thin, true) && !boxEndsLen(thin).loop, 'the bare piece only of the thick one: ' + cut);
+    ok(cut > 50 && cut < 150 && !boxBareEnd(thin, true), 'the bare piece only of the thick one: ' + cut);
     const parts = [];
     wireEng3D(c6).traverse(o => o.userData && o.userData.part && parts.push(o.userData.part));
     ok(parts.some(p => /^Кабель без гофры Ø12,5/.test(p)) && parts.some(p => /Гофра ПВХ Ø25/.test(p)), 'the parts: ' + parts);

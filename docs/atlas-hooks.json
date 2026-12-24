@@ -1015,7 +1015,7 @@
       },
       "title": "держатели гофры (модель, шаг, ряд, перескок, спецификация, выключатель `S.elec.conduitClips`)",
       "when": "держатели гофры (модель, шаг, ряд, перескок, спецификация, выключатель `S.elec.conduitClips`)",
-      "where": "src/blocks/electrical/conduit-clips (`clipModel`, `clipStations`, `clipRowOffsets`, `clipSpec`); высота трассы — `routeZ` и шаг ленты — `assignLanes` в routing; границы изгиба перескока (`a0`, `a1` в `R.hops`) — wireHopPass в cable-hops; совпавшие трассы в ряд, а не в стопку — `stackAside` в cable-hops (wireStackPass)",
+      "where": "src/blocks/electrical/conduit-clips (`clipModel`, `clipStations`, `clipRowOffsets`, `clipSpec`); высота трассы — `routeZ` и шаг ленты — `assignLanes` в routing; границы изгиба перескока (`a0`, `a1` в `R.hops`) — wireHopPass в cable-hops; совпавшие трассы в ряд, а не в стопку — `wireStackPass` в cable-hops",
       "how": "",
       "tests": [],
       "rules": [],
@@ -5951,6 +5951,29 @@
       ],
       "nav": true,
       "from": "TASK-sb1"
+    },
+    {
+      "id": "nav-electrical-cable-bends",
+      "target": {
+        "kind": "block",
+        "name": "electrical"
+      },
+      "title": "Кабели в помещении: изгибы по радиусу, места спусков, раскладка без наложений, пересечения",
+      "when": "Поменять радиус гофры, раскладку кабелей над выключателями или щитом, шаг спусков, перегибы на пересечениях, штробу спуска; кабели ломаются или входят друг в друга",
+      "where": "electrical/cable-hops.js: `wireRuns` (углы и места концов), `dropLanes` (спуски вдоль стены), `wireStackPass` (сдвиг параллельных), `rowBends` (общий центр поворота ряда), `wireHopPass` (уровни), `runAxis` (ось в 3D); cable-bends.js (чистая геометрия дуг); routing.js: `wireBendR`, `skeleton`; backboxes.js: `boxEndPts`, `boxChase3D`",
+      "how": "Планировщик даёт только углы в плане и концы — `R.sk` = {Q, A, B}, конец `k`: 'w' спуск в стене (`pin`, `f`, `y0`, `z`), 'c' светильник, 'n' без спуска. Всё остальное — общий проход по всем кабелям этажа: место каждого конца → сдвиг параллельных → уровни z вдоль пути (`W.lv`) → ось с дугами `R.pts3`; длина, держатели, 3D и ведомость берут эту ось. Кэш `e.rt` хранит `sk` и `drops[].st`; изменил раскладку — поменяй метку в `rtSig`, иначе останутся старые трассы. Конец с собственным местом вдоль прибора (ввод щита) передаётся сдвинутым `pin` — ряд над прибором тогда не строится. Проверять измерителем из теста 1995: поворот за 40 мм пути, расстояние между осями, возвраты — по всей оси, а не по углам",
+      "tests": [
+        "1995",
+        "802",
+        "1861",
+        "1811",
+        "16"
+      ],
+      "rules": [
+        "R14"
+      ],
+      "nav": true,
+      "from": "TASK-wr1"
     },
     {
       "id": "sk1-sketch-build",

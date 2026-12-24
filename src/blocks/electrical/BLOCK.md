@@ -39,7 +39,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/electrical/index.js` (96 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (209 из 305) используются только внутри блока.
+Точка входа блока — `src/blocks/electrical/index.js` (96 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (210 из 306) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -146,18 +146,18 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 29 / 150 | ок |
-| kernel | 0 | 12 / 27 | ок |
-| model | 1 | 34 / 139 | ок |
+| geometry | 0 | 29 / 147 | ок |
+| kernel | 0 | 12 / 26 | ок |
+| model | 1 | 34 / 140 | ок |
 | catalog | 2 | 13 / 33 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 7 / 10 | ок |
-| routing | 2 | 22 / 70 | ок |
+| routing | 2 | 23 / 72 | ок |
 | spec | 2 | 2 / 5 | ок |
 | uikit | 2 | 17 / 45 | ок |
 | view2d | 2 | 10 / 30 | ок |
 | view3d | 2 | 14 / 19 | ок |
-| building | 3a | 21 / 66 | ок |
+| building | 3a | 21 / 68 | ок |
 | drafting | 3a | 2 / 2 | мимо depends |
 | plumbing | 3b | 2 / 4 | мимо depends, между 3b |
 | views | 3b | 1 / 1 | мимо depends, между 3b |
@@ -187,11 +187,11 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/electrical/auto-wiring.js` | 175 | Wire to a light as soon as it is assigned to a switch key, merged into the existing line of that key |
-| `src/blocks/electrical/backboxes.js` | 616 | The backboxes behind sockets, switches and wall panels: the models of the library (catalog/backbox.js) put together into a block of posts, the knock-outs opene… |
+| `src/blocks/electrical/backboxes.js` | 624 | The backboxes behind sockets, switches and wall panels: the models of the library (catalog/backbox.js) put together into a block of posts, the knock-outs opene… |
 | `src/blocks/electrical/box-frame.js` | 159 | The boxes of the devices and the frame of the framed walls: the niches the studs are fitted to (XT.dev.frameBodies — building/walls/frame-bodies.js) and the re… |
 | `src/blocks/electrical/bticino-3d.js` | 127 | The 3D of a block BTicino Living Now (bticino.js): the plate of side and middle strips, the bars behind the covers, the mechanisms with their covers and the su… |
 | `src/blocks/electrical/bticino.js` | 644 | BTicino Living Now: a block is a support frame (or a row of them) with modules clicked into it, not a row of posts 71 mm apart |
-| `src/blocks/electrical/cable-hops.js` | 517 | Cables crossing other cables or pipes hop over/under them (3D route, specification) |
+| `src/blocks/electrical/cable-hops.js` | 1052 | The cables of a level laid clear of one another (wr1) |
 | `src/blocks/electrical/cables.js` | 144 | Cables, corrugated conduits, colours by purpose |
 | `src/blocks/electrical/ceiling-lights.js` | 284 | Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and reinforcement |
 | `src/blocks/electrical/checks-electrical.js` | 199 | Checks of the electrical block (docs/validation.js runs them): flush boxes in columns and load-bearing / RC / plasterboard walls, devices under a beam, wall ch… |
@@ -218,7 +218,7 @@
 | `src/blocks/electrical/pendants.js` | 736 | Pendant lights and chandeliers: the catalogue of shades (forms), suspensions and canopies, the layout of a fixture (where the shades hang, how deep it reaches)… |
 | `src/blocks/electrical/photometry.js` | 681 | Lighting calculation |
 | `src/blocks/electrical/power-supplies.js` | 563 | Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-voltage power supply system: consumers on 24/48 V are fed from power supplies placed in the a… |
-| `src/blocks/electrical/routing.js` | 1826 | Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification |
+| `src/blocks/electrical/routing.js` | 1719 | Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification |
 | `src/blocks/electrical/spec-electrical.js` | 159 | Specification sections of the electrical block: the «Электрика» table (devices, junction / mounting boxes, cables) and the tables that are filled through put()… |
 | `src/blocks/electrical/tracks.js` | 1053 | Track lighting: track geometry, stock cutting, connectors, drivers, track modules |
 | `src/blocks/electrical/ved-electrical.js` | 389 | Sources of ведомостей of the electrical block: ведомость групп щита, кабельный журнал, розетки и выключатели, светильники, щитовое оборудование и коробки (regi… |
@@ -228,7 +228,7 @@
 | `src/blocks/electrical/wire-xt.js` | 229 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
 | `src/blocks/electrical/wiring.js` | 795 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 41 модулей, 21194 строк.
+Итого: 41 модулей, 21630 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -242,6 +242,7 @@
 - Подвесной светильник без новых параметров `lc` (`pendIsNew` ложь) строится прежней моделью и не попадает в проверку высоты `pendant-height`: старые проекты не меняются. Новые ключи `lc`: `arr`, `step`, `dh`, `susp`, `scol`, `nsus`, `swag`, `by`, `low`, `canopy`, `rings`, `base`, `lampW`, `pcol`, `pmat`, `over`, `topz`.
 - Типы dev и wire — встроенные (switch), в XT не зарегистрированы (block.json, notes).
 
+- Кабель поворачивает только дугой радиуса `wireBendR`; оси двух кабелей не ближе наружного диаметра гофры; каждый кабель приходит к своему спуску. Держит общий проход cable-hops (места концов → сдвиг параллельных → уровни → ось), планировщик (routing) отдаёт только углы `R.sk`. Исключение — тонкая перегородка, в которой идёт больше трёх кабелей: места нет. Тест 1995.
 - Каждая гофра входит в свой ввод подрозетника: сначала вводы со стороны трассы, лишние идут рядом с коробкой к нижним (верхним) косым вводам, если сбоку нет проёма, соседнего блока и несдвигаемой стойки; гофра больше любого ввода кончается перед коробкой, внутрь входит кабель (backboxes.js `boxEntries`; тест 1861). Дерево проводки не сводит в коробку больше кабелей, чем она принимает, пока есть другой путь (wiring.js `boxPlaces`; тест 1862).
 
 ## Типовые задачи → куда смотреть
@@ -256,7 +257,7 @@
 - подвесной светильник, люстра, подвес, форма плафона, низ над полом → src/blocks/electrical/pendants (данные и раскладка), pendants-3d (сетки), pendants-checks (высота над проходом и столом), lights (подключение, панель)
 - распаячная коробка → src/blocks/electrical/junction-boxes
 - блоки питания 24 и 48 В → src/blocks/electrical/power-supplies
-- держатели гофры (модель, шаг, ряд, перескок, спецификация, выключатель `S.elec.conduitClips`) → src/blocks/electrical/conduit-clips (`clipModel`, `clipStations`, `clipRowOffsets`, `clipSpec`); высота трассы — `routeZ` и шаг ленты — `assignLanes` в routing; границы изгиба перескока (`a0`, `a1` в `R.hops`) — wireHopPass в cable-hops; совпавшие трассы в ряд, а не в стопку — `stackAside` в cable-hops (wireStackPass)
+- держатели гофры (модель, шаг, ряд, перескок, спецификация, выключатель `S.elec.conduitClips`) → src/blocks/electrical/conduit-clips (`clipModel`, `clipStations`, `clipRowOffsets`, `clipSpec`); высота трассы — `routeZ` и шаг ленты — `assignLanes` в routing; границы изгиба перескока (`a0`, `a1` в `R.hops`) — wireHopPass в cable-hops; совпавшие трассы в ряд, а не в стопку — `wireStackPass` в cable-hops
 - какой линией и от какого автомата запитано устройство → src/blocks/electrical/wire-flow (`wireFlowPath`)
 
 ## Тесты

@@ -32,7 +32,7 @@
 | `cin` | `src/core/env.js` | shell (12), building (2), plumbing (2), commands (1), drafting (1), electrical (1), hvac (1), io (1), uikit (1), view2d (1), view3d (1) |
 | `ctx` | `src/core/env.js` | building (22), drafting (10), electrical (7), views (7), finishes (6), hvac (6), plumbing (6), furniture (5), network (3), commands (2), routing (2), view2d (2), assembly (1), heating (1), model (1), view3d (1) |
 | `cv` | `src/core/env.js` | shell (5), io (1), view2d (1), views (1) |
-| `D2R` | `src/core/env.js` | building (8), drafting (8), plumbing (5), shell (5), assembly (3), furniture (3), commands (2), electrical (2), hvac (2), io (2), view2d (2), view3d (2), views (2), routing (1), uikit (1) |
+| `D2R` | `src/core/env.js` | building (8), drafting (8), plumbing (5), shell (5), assembly (3), furniture (3), commands (2), hvac (2), io (2), view2d (2), view3d (2), views (2), electrical (1), routing (1), uikit (1) |
 | `DS` | `src/core/env.js` | drafting (3), model (1), views (1) |
 | `HAS3` | `src/core/env.js` | shell (2), view3d (2), views (2), io (1) |
 | `INPUT` | `src/core/env.js` | view2d (2), model (1), shell (1) |

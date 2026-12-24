@@ -43,7 +43,7 @@
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `wall` | shell 19, plumbing 15, electrical 14, finishes 10, furniture 10, views 9, hvac 6, view2d 5, view3d 5, network 4, commands 3, drafting 3, agent 2, io 2, heating 1, mep 1 |
+| `wall` | shell 19, electrical 15, plumbing 15, finishes 10, furniture 10, views 9, hvac 6, view2d 5, view3d 5, network 4, commands 3, drafting 3, agent 2, io 2, heating 1, mep 1 |
 | `door` | drafting 9, shell 8, finishes 7, commands 6, io 5, view3d 3, hvac 2, view2d 2, agent 1, furniture 1, heating 1, model 1, network 1, views 1 |
 | `window` | drafting 9, commands 6, shell 6, heating 4, hvac 4, io 3, view2d 3, views 3, agent 2, view3d 2, finishes 1, model 1, network 1 |
 | `opening` | hvac 3, io 2, views 2, agent 1, finishes 1, network 1 |
@@ -324,7 +324,7 @@
 | `typeOf` | `src/blocks/building/walls/wall-types.js` | electrical (4), plumbing (4), views (3), hvac (2), agent (1), finishes (1), heating (1), io (1), network (1), shell (1), view2d (1), view3d (1) |
 | `WALL_PRESETS` | `src/blocks/building/walls/wall-types.js` | shell (2), commands (1) |
 | `wallBaseOf` | `src/blocks/building/walls/wall-types.js` | shell (1) |
-| `byId` | `src/blocks/building/walls/walls.js` | electrical (18), plumbing (8), shell (8), mep (7), views (6), furniture (5), hvac (5), view3d (5), finishes (4), drafting (2), commands (1), heating (1), routing (1) |
+| `byId` | `src/blocks/building/walls/walls.js` | electrical (20), plumbing (8), shell (8), mep (7), views (6), furniture (5), hvac (5), view3d (5), finishes (4), drafting (2), commands (1), heating (1), routing (1) |
 | `clipX` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `clipY` | `src/blocks/building/walls/walls.js` | views (1) |
 | `coreRangeT` | `src/blocks/building/walls/walls.js` | — |
