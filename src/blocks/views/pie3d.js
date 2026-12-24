@@ -10,7 +10,6 @@ import { XT } from '../../core/xt.js';
 import { labelsApart, odAxis } from '../../ui/object-dialog.js';
 import {
   HANGER_H,
-  HANGER_W,
   KN,
   MATS,
   SHEETS,
@@ -297,15 +296,11 @@ function wallPie3D(t) {
             const yw = sec[sec.length - 1].y0;
             const gap = Math.abs(y0 - yw) || 1;
             // the U strap: the base on the base wall, the legs along the flanges of the profile (60 wide)
-            hangerPut(
-              mb,
-              [x + 30, yw, z],
-              [1, 0, 0],
-              [0, 0, 1],
-              [0, Math.sign(y0 - yw) || 1, 0],
-              62 / HANGER_W,
-              Math.min(1.3, Math.max(0.3, gap / HANGER_H))
-            ) || mb.box(x - 10, yw, z, x + 60, y0, z + 3, '#9aa1a9');
+            hangerPut(mb, [x + 30, yw, z], [1, 0, 0], [0, 0, 1], [0, Math.sign(y0 - yw) || 1, 0], {
+              w: 60.4,
+              len: HANGER_H * Math.min(1.3, Math.max(0.3, gap / HANGER_H)),
+              fix: 'Подвес прямой'
+            }) || mb.box(x - 10, yw, z, x + 60, y0, z + 3, '#9aa1a9');
           }
       }
     }

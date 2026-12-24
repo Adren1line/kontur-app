@@ -116,15 +116,7 @@ export { colPoly, placeOnCol, structBox } from './structure/structure.js';
 export { vedRoomRows } from './ved-building.js';
 export { frameClashText, frameIssues, planWay } from './walls/frame-acts.js';
 export { FRAME_GAP, frameClash, stayStuds } from './walls/frame-bodies.js';
-export {
-  HANGER_H,
-  HANGER_W,
-  hangerPut,
-  liningProfPut,
-  liningTrackPut,
-  studPut,
-  trackPut
-} from './walls/frame-parts.js';
+export { HANGER_H, hangerPut, liningProfPut, liningTrackPut, studPut, trackPut } from './walls/frame-parts.js';
 export { slideSide } from './walls/frame-slide.js';
 export { packSheets } from './walls/gkl-sheets.js';
 export {

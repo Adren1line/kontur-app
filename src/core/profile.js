@@ -78,6 +78,7 @@ export function profileProps(id) {
  * grooves) stays — the same profile family at another web width (ПС 50 → 75 / 100, ПН 50/40 → 75/40). opt.col — colour instead of the
  * one of the model (a white track); opt.open0 / opt.open1 — no cap at the start / end of the bar (a joint with the next bar: the
  * channel goes on). map may shift the ends along the run by the section coordinate (a mitre joint): it is called with s0 and s1 only.
+ * opt.flat — flat faces: a light section (the profiles of a plasterboard frame, 12–40 points) whose bends are single edges: smoothing would spread the shade of a bend over the whole web.
  * opt.far — level of detail (lod2): the bar is near-only ('n') and from afar it is a plain box around its section (a stand-in 'f', the
  * same tag and colour); the bars of one object are switched together by the distance to it (view3d/scene.js lodApply).
  */
@@ -104,11 +105,11 @@ export function profileExtrude(mb, id, map, s0, s1, opt = {}) {
   const wd = (+opt.widen || 0) / 2;
   const uv = i => {
     const a = ch.v[i * 3 + iu];
-    return [wd ? a + (a > 0 ? wd : -wd) : a, ch.v[i * 3 + iv]];
+    return [wd && a ? a + (a > 0 ? wd : -wd) : a, ch.v[i * 3 + iv]];
   };
   const lod0 = opt.far && mb.lod ? mb.lod() : null;
   if (opt.far && mb.lod && !lod0) mb.lod('n');
-  mb.smooth(true);
+  mb.smooth(!opt.flat);
   mb.tag(opt.tag || ch.tag);
   for (const L of pr.loops)
     for (let k = 0; k < L.length; k++) {
@@ -204,11 +205,46 @@ export function profileAngle(mb, id, P, ey, ez) {
  * after its origin), flip reverses the winding (a mirroring map). For a fitting that is drawn by the building blocks (the direct
  * hanger of a frame). Returns false while the model is not loaded (the load starts).
  */
-export function modelPlace(mb, id, map, flip = false) {
+function modelPlace(mb, id, map, flip = false) {
   const m = id && SRC.model(id);
   if (!m) return false;
   SRC.put(mb, m, Object.keys(m.parts), map, flip);
   return true;
+}
+/** Decoded triangles of the models taken apart by parts, kept with the model: model → { part: [chunk] }. */
+const TRIS = new WeakMap();
+/**
+ * The triangles of a part of a model for a fitting that is repeated many times (a connector, a hanger, a screw of a frame): { col, tag, t } — t is a list of
+ * triangles [[x, y, z] × 3] in the axes of the model, one for all the copies (do not change it). null while the model is not loaded (the load starts) or has no such part.
+ */
+export function modelTris(id, part) {
+  const m = id && SRC.model(id);
+  const list = m && m.parts[part];
+  if (!list || !list.length) return null;
+  let c = TRIS.get(m);
+  if (!c) TRIS.set(m, (c = {}));
+  if (!c[part]) {
+    const t = [];
+    for (const ch of list) {
+      const p = i => [ch.v[i * 3], ch.v[i * 3 + 1], ch.v[i * 3 + 2]];
+      for (let i = 0; i < ch.i.length; i += 3) t.push([p(ch.i[i]), p(ch.i[i + 1]), p(ch.i[i + 2])]);
+    }
+    c[part] = { col: list[0].col, tag: list[0].tag, t };
+  }
+  return c[part];
+}
+/**
+ * Puts a list of model triangles (modelTris) into a mesh builder in the frame { o, x, y, z } (the origin and the three axes, mm; the lengths of the axes scale):
+ * the winding is turned over by a mirrored frame. tag — name of the part instead of the one of the model.
+ */
+export function trisPut(mb, q, { o, x, y, z }, tag) {
+  const P = p => [0, 1, 2].map(k => o[k] + x[k] * p[0] + y[k] * p[1] + z[k] * p[2]);
+  const det =
+    x[0] * (y[1] * z[2] - y[2] * z[1]) - x[1] * (y[0] * z[2] - y[2] * z[0]) + x[2] * (y[0] * z[1] - y[1] * z[0]);
+  mb.tag(tag || q.tag);
+  mb.smooth(true);
+  for (const [a, b, c] of q.t) det < 0 ? mb.tri3(q.col, P(a), P(c), P(b)) : mb.tri3(q.col, P(a), P(b), P(c));
+  mb.smooth(false);
 }
 /** Cutting plan: the pieces (mm) go into stock bars of the given length (first fit decreasing, 3 mm per cut); pieces longer than a bar are split. Returns [[lengths of a bar]]. */
 function profileBars(pieces, stock = 4500) {

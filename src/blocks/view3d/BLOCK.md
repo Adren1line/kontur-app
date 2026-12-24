@@ -195,11 +195,11 @@
 | `src/blocks/view3d/open-anim.js` | 255 | Opening animation of the fronts of case furniture and kitchens (show only: nothing is written into the document) |
 | `src/blocks/view3d/placing.js` | 365 | Drawing and placing in 3D: points from surfaces or the work plane |
 | `src/blocks/view3d/quality.js` | 68 | 3D surface quality: automatic by camera distance or fixed |
-| `src/blocks/view3d/scene.js` | 1084 | three.js scene, materials, mesh groups, 3D view state |
+| `src/blocks/view3d/scene.js` | 1120 | three.js scene, materials, mesh groups, 3D view state |
 | `src/blocks/view3d/section-caps.js` | 674 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
 | `src/blocks/view3d/surface.js` | 289 | Materials of the surfaces with a texture: procedural pictures drawn on a canvas (no files, cached by key, light), the finish (matt / semi-matt / gloss — roughn… |
 
-Итого: 15 модулей, 6672 строк.
+Итого: 15 модулей, 6708 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -26248,9 +26248,9 @@ export const LIBMODELS = [
     name: 'Подвес с зажимом для ПП 60×27',
     def: false,
     file: 'gp-clamp-hanger.kmb',
-    bbox: [-11, -30, 0, 24, 30, 117.6],
-    tris: 3500,
-    parts: ['plate', 'spring'],
+    bbox: [-19.4, -29.3, -0.9, 10.1, 29.3, 98.4],
+    tris: 162,
+    parts: ['plate', 'spring', 'mid'],
     meta: {
       kind: 'clamp',
       size: [98, 60],
@@ -26258,12 +26258,13 @@ export const LIBMODELS = [
       tSpring: 0.6,
       holeZ: 66,
       holeD: 6.7,
+      wingZ: [44, 87.8],
       note: 'размеры вычислены по габаритам и схеме (разрешение владельца 2026-12-13)'
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 58328,
-    n: 32164
+    pk: 'building-doorcyl',
+    o: 383528,
+    n: 2568
   },
   {
     id: 'gp-crab-pp',
@@ -26272,31 +26273,79 @@ export const LIBMODELS = [
     brand: 'ООО «Металлист»',
     series: 'Соединитель одноуровневый «краб» ПП 60×27',
     art: 'уточнить',
-    name: 'Соединитель одноуровневый «краб» ПП 60×27',
+    name: 'Соединитель одноуровневый «краб» ПП 60×27, установлен',
     def: false,
     file: 'gp-crab-pp.kmb',
-    bbox: [-74, -74, -14, 74, 74, 1.6],
-    tris: 7499,
-    parts: ['crab'],
+    bbox: [-74, -74, -14, 74, 74, 1.8],
+    tris: 540,
+    parts: ['crab', 'screws', 'mid'],
     meta: {
       kind: 'crab',
       size: 148,
       plate: 77,
+      arm: 48,
       t: 0.8,
       lugs: 8,
       lugH: 14,
       ribs: 4,
-      hooks: 8,
+      hooks: 16,
       hookH: 14,
       ears: 8,
       screwHoles: 16,
       screwHoleD: 4.5,
-      note: '16 отв. Ø4,5 в 8 плоских ушках; 8 загнутых лапок R5 (число саморезов = по 1 на лапку, правило владельца); положение лапок/крючков, выштамповка и подгиб — промер чертежа и фото, оценки в source; число саморезов — по правилу владельца (1 на лапку)'
+      note: 'lugs — отогнутые ушки, по 1 саморезу в каждое (правило владельца 2026-12-13)'
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 125264,
-    n: 67648
+    pk: 'building-doorcyl',
+    o: 409500,
+    n: 7008
+  },
+  {
+    id: 'gp-cross-2l',
+    section: 'building',
+    type: 'hanger',
+    brand: '—',
+    series: 'Соединитель двухуровневый ПП 60×27',
+    art: 'уточнить',
+    name: 'Соединитель двухуровневый ПП 60×27 с зажимом',
+    def: false,
+    file: 'gp-cross-2l.kmb',
+    bbox: [-29, -35.9, -14.2, 29, 35.9, 29.9],
+    tris: 236,
+    parts: ['cross', 'mid'],
+    meta: {
+      kind: 'cross2',
+      blank: [146, 58],
+      t: 0.9,
+      mass: 0.048,
+      note: 'форма окон и рёбер — фото, оценка'
+    },
+    ports: [],
+    pk: 'building-doorcyl',
+    o: 386096,
+    n: 3140
+  },
+  {
+    id: 'gp-fasteners',
+    section: 'building',
+    type: 'hanger',
+    brand: '—',
+    series: 'Крепёж каркаса',
+    art: 'уточнить',
+    name: 'Крепёж каркаса: шуруп LN 9, дюбели 6×40',
+    def: false,
+    file: 'gp-fasteners.kmb',
+    bbox: [-4.75, -5.5, -40, 4.75, 5.5, 2.4],
+    tris: 74,
+    parts: ['ln', 'anchor', 'nail', 'mid'],
+    meta: {
+      kind: 'fasteners',
+      note: 'головки: LN Ø7 × 2,4, анкер Ø11 × 2,2, дюбель-гвоздь Ø10 × 1,5 — фото, оценка'
+    },
+    ports: [],
+    pk: 'building-doorcyl',
+    o: 376452,
+    n: 1676
   },
   {
     id: 'gp-hanger-u',
@@ -26309,8 +26358,8 @@ export const LIBMODELS = [
     def: false,
     file: 'gp-hanger-u.kmb',
     bbox: [-44.5, -15, 0, 44.5, 15, 120],
-    tris: 6499,
-    parts: ['hanger'],
+    tris: 438,
+    parts: ['hanger', 'mid'],
     meta: {
       kind: 'hanger',
       base: 60,
@@ -26322,14 +26371,18 @@ export const LIBMODELS = [
       blank: 300,
       holes6: 4,
       holes4: 40,
+      holeA: 27.75,
+      holeB: 23.5,
+      pitch: 9.75,
+      holeY: 6.5,
       holeLow: 115.5,
       holeD: 4,
-      note: 'толщина по модели Knauf №2; радиус гиба, ширина паза — уточнить. holeLow 115,5 — центр самого дальнего от основания отверстия Ø4 лапки (верхний ряд, шаг 9,75 от 27,75: 27,75 + 9 × 9,75); предел отступа прямого подвеса = holeLow − holeD / 2 + высота полки ПП (27) = 140,5'
+      note: 'толщина по модели Knauf №2 — уточнить. holeA / holeB — первые отверстия рядов y = +6,5 / −6,5 от основания, pitch — шаг. holeLow 115,5 — центр самого дальнего отверстия Ø4; предел отступа прямого подвеса = holeLow − holeD / 2 + высота полки ПП (27) = 140,5. Программа обрезает лапку по отступу (лишнее отрезано)'
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 0,
-    n: 58328
+    pk: 'building-doorcyl',
+    o: 378128,
+    n: 5400
   },
   {
     id: 'gp-pn-100x40',
@@ -26342,7 +26395,7 @@ export const LIBMODELS = [
     def: false,
     file: 'gp-pn-100x40.kmb',
     bbox: [0, -50, 0, 1000, 50, 40],
-    tris: 30,
+    tris: 10,
     parts: ['section'],
     profile: {
       part: 'section',
@@ -26351,10 +26404,10 @@ export const LIBMODELS = [
       w: 100,
       h: 40,
       cu: 0,
-      cv: 9.16,
-      A: 106.76,
-      Iu: 16653.09,
-      Iv: 165504
+      cv: 9.17,
+      A: 106.64,
+      Iu: 16642.7,
+      Iv: 165191.88
     },
     meta: {
       kind: 'pn',
@@ -26366,9 +26419,9 @@ export const LIBMODELS = [
       bar: 1000
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 192912,
-    n: 968
+    pk: 'building-doorcyl',
+    o: 416508,
+    n: 668
   },
   {
     id: 'gp-pn-28x27',
@@ -26381,7 +26434,7 @@ export const LIBMODELS = [
     def: false,
     file: 'gp-pn-28x27.kmb',
     bbox: [0, -14, 0, 1000, 14, 27],
-    tris: 30,
+    tris: 10,
     parts: ['section'],
     profile: {
       part: 'section',
@@ -26390,10 +26443,10 @@ export const LIBMODELS = [
       w: 28,
       h: 27,
       cu: 0,
-      cv: 9.22,
-      A: 47.96,
-      Iu: 3798.75,
-      Iv: 6944.83
+      cv: 9.24,
+      A: 47.84,
+      Iu: 3788.2,
+      Iv: 6920.47
     },
     meta: {
       kind: 'pnp',
@@ -26406,9 +26459,9 @@ export const LIBMODELS = [
       note: 'ППН 27×28 чертежа; полки без отгибов'
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 193880,
-    n: 964
+    pk: 'building-doorcyl',
+    o: 417176,
+    n: 664
   },
   {
     id: 'gp-pn-50x40',
@@ -26421,7 +26474,7 @@ export const LIBMODELS = [
     def: false,
     file: 'gp-pn-50x40.kmb',
     bbox: [0, -25.5, 0, 1000, 25.5, 40],
-    tris: 30,
+    tris: 10,
     parts: ['section'],
     profile: {
       part: 'section',
@@ -26430,10 +26483,10 @@ export const LIBMODELS = [
       w: 51,
       h: 40,
       cu: 0,
-      cv: 12.52,
-      A: 77.36,
-      Iu: 13468.8,
-      Iv: 36325.95
+      cv: 12.54,
+      A: 77.24,
+      Iu: 13449.29,
+      Iv: 36244.88
     },
     meta: {
       kind: 'pn',
@@ -26446,9 +26499,9 @@ export const LIBMODELS = [
       note: 'стенка 51 по чертежу (марка 50)'
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 194844,
-    n: 976
+    pk: 'building-doorcyl',
+    o: 417840,
+    n: 676
   },
   {
     id: 'gp-pn-65x40',
@@ -26461,7 +26514,7 @@ export const LIBMODELS = [
     def: false,
     file: 'gp-pn-65x40.kmb',
     bbox: [0, -32.5, 0, 1000, 32.5, 40],
-    tris: 30,
+    tris: 10,
     parts: ['section'],
     profile: {
       part: 'section',
@@ -26470,10 +26523,10 @@ export const LIBMODELS = [
       w: 65,
       h: 40,
       cu: 0,
-      cv: 11.33,
-      A: 85.76,
-      Iu: 14601.3,
-      Iv: 62213.25
+      cv: 11.34,
+      A: 85.64,
+      Iu: 14585.36,
+      Iv: 62081.48
     },
     meta: {
       kind: 'pn',
@@ -26486,9 +26539,9 @@ export const LIBMODELS = [
       note: 'ПН 65: стенка 65, полки, толщина — по модели соседних марок ПН 50 / 75 (на чертеже сечения нет), указание владельца 2026-12-13'
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 195820,
-    n: 976
+    pk: 'building-doorcyl',
+    o: 418516,
+    n: 676
   },
   {
     id: 'gp-pn-75x40',
@@ -26501,7 +26554,7 @@ export const LIBMODELS = [
     def: false,
     file: 'gp-pn-75x40.kmb',
     bbox: [0, -37.5, 0, 1000, 37.5, 40],
-    tris: 30,
+    tris: 10,
     parts: ['section'],
     profile: {
       part: 'section',
@@ -26510,10 +26563,10 @@ export const LIBMODELS = [
       w: 75,
       h: 40,
       cu: 0,
-      cv: 10.61,
-      A: 91.77,
-      Iu: 15283.32,
-      Iv: 85802.08
+      cv: 10.62,
+      A: 91.64,
+      Iu: 15269.36,
+      Iv: 85626.59
     },
     meta: {
       kind: 'pn',
@@ -26525,9 +26578,9 @@ export const LIBMODELS = [
       bar: 1000
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 196796,
-    n: 976
+    pk: 'building-doorcyl',
+    o: 419192,
+    n: 676
   },
   {
     id: 'gp-pp-60x27',
@@ -26540,7 +26593,7 @@ export const LIBMODELS = [
     def: false,
     file: 'gp-pp-60x27.kmb',
     bbox: [0, -30, 0, 1000, 30, 27],
-    tris: 150,
+    tris: 38,
     parts: ['section'],
     profile: {
       part: 'section',
@@ -26549,25 +26602,25 @@ export const LIBMODELS = [
       w: 60,
       h: 27,
       cu: 0,
-      cv: 9,
-      A: 78.33,
-      Iu: 7781.23,
-      Iv: 44906.31
+      cv: 7.91,
+      A: 72.37,
+      Iu: 6396.31,
+      Iv: 40582.13
     },
     meta: {
       kind: 'pp',
       mark: 'ПП 60/27',
       web: 60,
       flange: 27,
-      lip: 7,
+      lip: 6,
       t: 0.6,
       bar: 1000,
-      note: 'отгиб 7 — по модели владельца (ПП Knauf 27x60x3000); сечение по чертежу: канавки стенки (оценка 1,0), волна и завиток полки (радиус 3 — оценка)'
+      note: 'сечение по таблице владельца (промер: 60 мм = 1202 px): рифы стенки у ±18,1 шириной 7,5 глубиной 0,9, отгиб — крючок до 24 от оси (просвет 48, совпадает с размером 48 краба). Упрощено до 40 точек контура (указание владельца 2026-12-24): на рисунке впадин полки три и ещё риф посередине стенки — в модели две впадины и два рифа'
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 197772,
-    n: 2848
+    pk: 'building-doorcyl',
+    o: 419868,
+    n: 1088
   },
   {
     id: 'gp-ps-100x50',
@@ -26580,7 +26633,7 @@ export const LIBMODELS = [
     def: false,
     file: 'gp-ps-100x50.kmb',
     bbox: [0, -49.5, 0, 1000, 49.5, 50],
-    tris: 202,
+    tris: 38,
     parts: ['section'],
     profile: {
       part: 'section',
@@ -26588,11 +26641,11 @@ export const LIBMODELS = [
       len: 1000,
       w: 99,
       h: 50,
-      cu: 0.03,
+      cu: 0,
       cv: 14.8,
-      A: 126.92,
-      Iu: 38631.19,
-      Iv: 208698.42
+      A: 124.56,
+      Iu: 38547.29,
+      Iv: 201462.52
     },
     meta: {
       kind: 'ps',
@@ -26605,9 +26658,9 @@ export const LIBMODELS = [
       note: 'стенка 99 габарит (79 ровная часть) по чертежу; рифы 10 мм — канавки глубиной 1,5 (оценка), зубья полки и отгиб — по чертежу-сечению'
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 200620,
-    n: 3732
+    pk: 'building-doorcyl',
+    o: 420956,
+    n: 1100
   },
   {
     id: 'gp-ps-50x50',
@@ -26620,7 +26673,7 @@ export const LIBMODELS = [
     def: false,
     file: 'gp-ps-50x50.kmb',
     bbox: [0, -25, 0, 1000, 25, 50],
-    tris: 196,
+    tris: 36,
     parts: ['section'],
     profile: {
       part: 'section',
@@ -26630,9 +26683,9 @@ export const LIBMODELS = [
       h: 50,
       cu: 0,
       cv: 19.11,
-      A: 97.7,
-      Iu: 30720.81,
-      Iv: 45715.87
+      A: 95.8,
+      Iu: 30859.13,
+      Iv: 43959.46
     },
     meta: {
       kind: 'ps',
@@ -26642,12 +26695,12 @@ export const LIBMODELS = [
       lip: 6,
       t: 0.6,
       bar: 1000,
-      note: 'отгиб 6 — по модели владельца (Knauf №5), на чертеже размера нет'
+      note: 'отгиб 6 — по модели владельца (Knauf №5), на чертеже размера нет; риф стенки один, посередине — чертёж-сечение ПС50*50; ширина 7,4 и глубина 1,5 — оценка'
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 204352,
-    n: 3600
+    pk: 'building-doorcyl',
+    o: 422056,
+    n: 1056
   },
   {
     id: 'gp-ps-65x50',
@@ -26660,7 +26713,7 @@ export const LIBMODELS = [
     def: false,
     file: 'gp-ps-65x50.kmb',
     bbox: [0, -32, 0, 1000, 32, 50],
-    tris: 202,
+    tris: 38,
     parts: ['section'],
     profile: {
       part: 'section',
@@ -26668,11 +26721,11 @@ export const LIBMODELS = [
       len: 1000,
       w: 64,
       h: 50,
-      cu: 0.02,
-      cv: 17.67,
-      A: 105.92,
-      Iu: 33343.56,
-      Iv: 78892.46
+      cu: 0,
+      cv: 17.74,
+      A: 103.56,
+      Iu: 33233.71,
+      Iv: 75539.35
     },
     meta: {
       kind: 'ps',
@@ -26685,9 +26738,9 @@ export const LIBMODELS = [
       note: 'ПС 65: по модели соседних марок ПС 50 / 75 (на чертеже сечения нет): полки 50, отгибы 6, толщина 0,6; стенка 64 габарит (по ПС 75 → 74, ПС 100 → 99) и 44 ровная часть (74 − 54, 99 − 79 = 20 с краёв) вычислены, указание владельца 2026-12-13'
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 207952,
-    n: 3720
+    pk: 'building-doorcyl',
+    o: 423112,
+    n: 1088
   },
   {
     id: 'gp-ps-75x50',
@@ -26700,7 +26753,7 @@ export const LIBMODELS = [
     def: false,
     file: 'gp-ps-75x50.kmb',
     bbox: [0, -37, 0, 1000, 37, 50],
-    tris: 202,
+    tris: 38,
     parts: ['section'],
     profile: {
       part: 'section',
@@ -26708,11 +26761,11 @@ export const LIBMODELS = [
       len: 1000,
       w: 74,
       h: 50,
-      cu: 0.02,
-      cv: 16.74,
-      A: 111.92,
-      Iu: 35056.76,
-      Iv: 108797.22
+      cu: 0,
+      cv: 16.79,
+      A: 109.57,
+      Iu: 34959.7,
+      Iv: 104482.09
     },
     meta: {
       kind: 'ps',
@@ -26725,9 +26778,9 @@ export const LIBMODELS = [
       note: 'стенка 74 габарит (54 ровная часть между рифами) по чертежу; рифы 10 мм смоделированы канавками (глубина 1,5 — оценка: на чертеже нет)'
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 211672,
-    n: 3724
+    pk: 'building-doorcyl',
+    o: 424200,
+    n: 1088
   },
   {
     id: 'gp-pu-31x31',
@@ -26765,8 +26818,8 @@ export const LIBMODELS = [
       note: 'сечение по чертежу таблицы: полка 31, закатанный валик R 3,8 в углу, вторая полка 31 под ≈ 65° (промер рисунка); толщина 0,32 подобрана по массе 0,2 кг/м; указание владельца 2026-12-13'
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 215396,
+    pk: 'building-doorcyl',
+    o: 425288,
     n: 3060
   },
   {
@@ -26779,9 +26832,9 @@ export const LIBMODELS = [
     name: 'Тяга подвеса с зажимом с ушком (ушко + отрезок 50 мм)',
     def: false,
     file: 'gp-rod-eye.kmb',
-    bbox: [-8.5, -2, 0, 8.5, 2, 71],
-    tris: 1800,
-    parts: ['eye'],
+    bbox: [-8.25, -2, 0, 8.1, 2, 72.1],
+    tris: 166,
+    parts: ['eye', 'mid'],
     meta: {
       kind: 'rod',
       d: 4,
@@ -26793,9 +26846,9 @@ export const LIBMODELS = [
       note: 'размеры вычислены по габаритам и схеме (разрешение владельца 2026-12-13)'
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 90492,
-    n: 16572
+    pk: 'building-doorcyl',
+    o: 389236,
+    n: 2064
   },
   {
     id: 'gree-fhbqgl-d1_5',
@@ -29548,8 +29601,8 @@ export const LIBMODELS = [
       blank: 304
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 107064,
+    pk: 'building-doorcyl',
+    o: 391300,
     n: 18200
   },
   {
@@ -29585,8 +29638,8 @@ export const LIBMODELS = [
       bar: 3000
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 218456,
+    pk: 'building-doorcyl',
+    o: 428348,
     n: 900
   },
   {
@@ -29622,8 +29675,8 @@ export const LIBMODELS = [
       bar: 3000
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 219356,
+    pk: 'building-doorcyl',
+    o: 429248,
     n: 1304
   },
   {
@@ -29659,8 +29712,8 @@ export const LIBMODELS = [
       bar: 3000
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 220660,
+    pk: 'building-doorcyl',
+    o: 430552,
     n: 3920
   },
   {
@@ -29696,8 +29749,8 @@ export const LIBMODELS = [
       bar: 3000
     },
     ports: [],
-    pk: 'building-hanger',
-    o: 224580,
+    pk: 'building-doorcyl',
+    o: 434472,
     n: 1492
   },
   {
@@ -66455,12 +66508,8 @@ export const LIBMODELS = [
 /** The packs of the geometry files (dist/models/<name>.pak, gzip of the raw KMB1 files one after another): raw length n and sha256 prefix h; a record's place in its pack is pk, o (offset), n (length). */
 export const LIBPACKS = {
   'building-doorcyl': {
-    n: 376452,
-    h: '88eb69bbfbbb545a'
-  },
-  'building-hanger': {
-    n: 226072,
-    h: '2055b669d77e1f8d'
+    n: 435964,
+    h: '94a7f71218d58def'
   },
   'electrical-backbox': {
     n: 523756,

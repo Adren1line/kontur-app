@@ -48,13 +48,14 @@ import { BRK } from '../build-catalog.js';
 import { SND_CEIL, SND_HANG, SND_PLATE, SND_PP, sndCeilInfo } from '../sound-systems.js';
 import {
   HANGER_H,
-  HANGER_W,
   ceilProfPut,
   ceilTrackPut,
   clampPut,
   crabPut,
+  cross2Put,
   hangerPut,
-  rodPut
+  rodPut,
+  trackNailPut
 } from '../walls/frame-parts.js';
 import { SH_T, SH_W } from '../walls/gkl-sheets.js';
 import { CLAMP_HOLE_Z, barPlan, directReach, hangerFor, profMass } from '../walls/profile-stock.js';
@@ -614,18 +615,22 @@ function buildCeilParts3(e) {
         mb.tag('Подвес с зажимом для ПП 60/27');
         const okc = clampPut(mb, h.x, h.y, zb, d.x, d.y);
         mb.tag('Тяга подвеса с ушком');
-        if (!(okc && rodPut(mb, h.x, h.y, ztop, zb + CLAMP_HOLE_Z))) {
+        if (!(okc && rodPut(mb, h.x, h.y, ztop, zb))) {
           mb.tube([h.x, h.y, zb + CLAMP_HOLE_Z], [h.x, h.y, ztop], 2, '#9aa1a9', 8);
           if (!okc) mb.box(h.x - 15, h.y - 15, zb, h.x + 15, h.y + 15, zb + 27, '#6f7883');
         }
         continue;
       }
       // U hanger: the base on the slab, the legs down along the flanges of the profile; a rod when the gap is longer than the legs
-      const w = h.d ? 30 : 62,
-        len = Math.max(1, ztop - zb),
-        ky = Math.min(1, len / HANGER_H);
-      if (hangerPut(mb, [h.x, h.y, ztop], [-d.y, d.x, 0], [d.x, d.y, 0], [0, 0, -1], w / HANGER_W, ky)) {
-        if (len > HANGER_H + 1) {
+      const len = Math.max(1, ztop - zb);
+      const put = hangerPut(mb, [h.x, h.y, ztop], [-d.y, d.x, 0], [d.x, d.y, 0], [0, 0, -1], {
+        w: h.d ? 30 : 60.4,
+        len: Math.min(len, HANGER_H),
+        fix: 'Анкер-клин / дюбель 6×40',
+        screws: h.d ? 0 : 27
+      });
+      if (put) {
+        if (len > HANGER_H + 27) {
           mb.tag('Тяга подвеса');
           mb.tube([h.x, h.y, zb + 27], [h.x, h.y, ztop - HANGER_H], 2, '#9aa1a9', 8);
         }
@@ -637,8 +642,8 @@ function buildCeilParts3(e) {
     if (e.sys === 'П113') {
       // one-level frame: the crab on every crossing of a bearing and a base profile (the plate on the flange edges, the lugs down the flanges)
       mb.tag('Соединитель одноуровневый «краб»');
-      for (const q of r.cross) crabPut(mb, q.x, q.y, zb + 27);
-    }
+      for (const q of r.cross) crabPut(mb, q.x, q.y, zb + 27, { screws: e.jk !== 'punch' });
+    } else for (const q of r.cross) cross2Put(mb, q.x, q.y, zb, 1, 0);
     mb.tag('ПН 28/27 по периметру');
     for (const pts of [r.poly, ...r.holes])
       for (let i = 0; i < pts.length; i++) {
@@ -664,6 +669,12 @@ function buildCeilParts3(e) {
           mb.det(false);
           mb.lod('');
         });
+        // the dowels of the track by the same rule as in the specification: every 500 mm and one more; an edge of a niche hangs on hangers, not on a wall
+        if (r.frame.some(f => dist(f.ra, a) + dist(f.rb, b) < 1)) continue;
+        for (let i = 0, k = Math.ceil(L / 500); i <= k && L > 120; i++) {
+          const q = add(add(a, mul(u, 40 + ((L - 80) * i) / k)), mul(n, 0.6));
+          trackNailPut(mb, [q.x, q.y, z + th + 14], [n.x, n.y, 0], 'Дюбель-гвоздь 6×40');
+        }
       }
     mb.tag('Короб / перепад ГКЛ');
     const xfW = MB();

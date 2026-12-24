@@ -128,9 +128,13 @@ setTimeout(async () => {
       documentState.docVer++;
       const LG = gklWall(ln);
       ok(LG.brackets.length > 3 && LG.brackets.every(b => b.kind === 'direct'), 'direct hangers in the lining: ' + LG.brackets.length);
-      const hs = gklFrame3D(ln).filter(m => /^Подвес прямой/.test(m.tag));
+      const fr = gklFrame3D(ln);
+      const hs = fr.filter(m => /^Подвес прямой/.test(m.tag) && m.lod === 'n');
       const hbx = box(hs);
-      near(hbx.tri, LG.brackets.length * rec(IDS.hanger).tris, 0.5, 'one U hanger per bracket');
+      // the leg is cut to the gap (ct1), so a hanger has not more triangles than the whole model; the number of hangers — by the two dowels of each
+      const nail = modelTris(IDS.fast, 'anchor').t.length;
+      near(by(fr, /^Анкер кронштейна/).tri, LG.brackets.length * 2 * nail, 0.5, 'two dowels per bracket: one U hanger per bracket');
+      ok(hbx.tri % LG.brackets.length === 0 && hbx.tri / LG.brackets.length <= modelTris(IDS.hanger, 'hanger').t.length, 'one U hanger per bracket: ' + hbx.tri);
       const gapB = LG.brkInfo[0].gap;
       near(hbx.b[5] - hbx.b[4], Math.max(...LG.brackets.map(b => b.z)) - Math.min(...LG.brackets.map(b => b.z)) + 30, 0.3, 'strap 30 wide (z) at the places of the brackets');
       near(hbx.b[3] - hbx.b[2], Math.min(1.3, Math.max(0.3, gapB / HANGER_H)) * HANGER_H, 0.6, 'legs reach the stud: ' + gapB + ' mm gap');
@@ -175,7 +179,8 @@ setTimeout(async () => {
       pn = by(parts, /^ПН 28\/27 по периметру/),
       ph = by(parts, /^Подвес прямой/);
     ok(pb.tri > 10 * L.base.length && pc.tri > 10 * L.bear.length, 'ПП are real sections, not boxes');
-    near(ph.tri, L.hang.length * rec(IDS.hanger).tris, 0.5, 'one U hanger (' + rec(IDS.hanger).tris + ' tri) per point of the layout');
+    near(by(parts, /^Анкер-клин/).tri, L.hang.length * 2 * modelTris(IDS.fast, 'anchor').t.length, 0.5, 'two dowels per point of the layout: one U hanger per point');
+    ok(ph.tri > 100 * L.hang.length, 'the hangers are the model');
     // the lengths of the profiles in the layout are not changed by the models
     const lenBase = L.base.reduce((s, [a, b]) => s + Math.abs(b.x - a.x), 0);
     near(pb.b[1] - pb.b[0], Math.max(...L.base.map(([a, b]) => Math.max(a.x, b.x))) - Math.min(...L.base.map(([a, b]) => Math.min(a.x, b.x))), 0.3, 'base profile x-range');

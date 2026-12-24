@@ -24,7 +24,7 @@ import { archOf, isArched, isRectOutline, opOutline } from '../openings/opening-
 import { cornerPieces, opArea, opFrame, prismXZ } from '../openings/openings.js';
 import { hatchWallNiches } from '../structure/revision-hatches.js';
 import { fitStuds, studHoles } from './frame-bodies.js';
-import { HANGER_H, HANGER_W, hangerPut, studPut, trackPut } from './frame-parts.js';
+import { HANGER_H, hangerPut, studPut, trackPut } from './frame-parts.js';
 import {
   SH_W,
   chooseOff,
@@ -1781,22 +1781,20 @@ export function gklFrame3D(w, exp = 0, cuts) {
       const gap = y1 - y0;
       const model =
         K === BRK.direct &&
-        hangerPut(
-          mb,
-          [b.x, wallY, b.z],
-          [1, 0, 0],
-          [0, 0, 1],
-          [0, -sg, 0],
-          59 / HANGER_W,
-          Math.min(1.3, Math.max(0.3, gap / HANGER_H))
-        );
+        hangerPut(mb, [b.x, wallY, b.z], [1, 0, 0], [0, 0, 1], [0, -sg, 0], {
+          w: 59,
+          len: HANGER_H * Math.min(1.3, Math.max(0.3, gap / HANGER_H)),
+          fix: 'Анкер кронштейна'
+        });
       if (!model) {
         mb.box(b.x - 32, wallY - (sg > 0 ? 2 : 0), b.z - 60, b.x + 32, wallY + (sg < 0 ? 2 : 0), b.z + 60, col);
         mb.box(b.x - 30, y0, b.z - 55, b.x - 28.5, y1, b.z + 55, col);
         if (b.kind !== 'director') mb.box(b.x + 28.5, y0, b.z - 55, b.x + 30, y1, b.z + 55, col);
       }
-      mb.tag('Анкер кронштейна');
-      mb.cyl(b.x, wallY, b.z + 30, b.z + 32, 4, '#5d646c', 8);
+      if (!model) {
+        mb.tag('Анкер кронштейна');
+        mb.cyl(b.x, wallY, b.z + 30, b.z + 32, 4, '#5d646c', 8);
+      }
     }
   }
   if (G.bent.length) {

@@ -1,4 +1,9 @@
 newmtl Hanger
-Kd 0.7 0.7 0.7
+Kd 0.765 0.788 0.816
+Ka 0 0 0
+d 1
+
+newmtl Mid
+Kd 0.765 0.788 0.816
 Ka 0 0 0
 d 1

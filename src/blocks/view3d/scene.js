@@ -241,7 +241,7 @@ const v3stub = d => ({
 function rawGroup(meshes) {
   const g = {
     isRaw: true,
-    raw: meshes,
+    raw: meshes.filter(m => m.lod !== 'm' || meshState.lite), // the middle stage of a detail repeats the near one
     children: [],
     userData: {},
     visible: true,
@@ -305,11 +305,27 @@ export function lodOk(o) {
   if (o.userData && o.userData.animHide) return false; // hidden by the opening animation (open-anim-3d: the links of the closed state)
   const L = o.userData && o.userData.lod;
   if (!L || !o.parent) return true;
+  if (o.userData.lodQ) return o.userData.lodAt === undefined ? L === 'n' : o.userData.lodAt === L;
   if (L === 'n' && V3.xray && o.userData.hw) return true;
   if (o.userData.lodC)
     return o.userData.lodNear === undefined ? true : L === 'n' ? o.userData.lodNear : !o.userData.lodNear;
   if (o.parent.userData.lodNear == null) return true;
   return (L === 'n') === !!o.parent.userData.lodNear;
+}
+/** Distance (mm, to the sphere of the cell) up to which a stage of a three-stage detail is drawn: s — its size (mm) without the bounds of lodReach, `on` — it is drawn already (LOD_HYST). */
+function spotReach(s, F, on) {
+  if (F.ortho) return s > 0 && (s * F.k * (on ? LOD_HYST : 1)) / F.thr >= 1 ? Infinity : -Infinity;
+  return s > 0 ? ((s * F.k) / F.thr) * (on ? LOD_HYST : 1) : -Infinity;
+}
+/** World sphere {p, r} of the cell of a three-stage detail (userData.lodQ), cached as lodSphere. */
+function spotSphere(m) {
+  let c = lodSph.get(m);
+  if (c) return c;
+  const q = m.userData.lodQ;
+  m.updateWorldMatrix(true, false);
+  c = { p: new THREE.Vector3(q.p[0], q.p[1], q.p[2]).applyMatrix4(m.matrixWorld), r: q.r };
+  lodSph.set(m, c);
+  return c;
 }
 /** World sphere {p, r} of a mesh cell of a group (cached; the objects are rebuilt when they move). */
 function lodSphere(m) {
@@ -362,6 +378,23 @@ export function lodApply(extra) {
       for (const m of gg.children) {
         const L = m.userData.lod;
         if (!L) continue;
+        const sq = m.userData.lodQ;
+        if (sq) {
+          // a cell of a detail with three stages (core/mesh.js `spot`): near, the middle silhouette, nothing
+          const w = spotSphere(m),
+            u = m.userData,
+            ds = cp.distanceTo(w.p) - w.r;
+          const at =
+            ds < spotReach(sq.a, F, u.lodAt === 'n')
+              ? 'n'
+              : ds < spotReach(sq.b, F, u.lodAt === 'n' || u.lodAt === 'm')
+                ? 'm'
+                : 'f';
+          if (u.lodAt === at) continue;
+          u.lodAt = at;
+          m.visible = u.animHide ? false : at === L && (!u.edge || V3.edges);
+          continue;
+        }
         let nr = near;
         if (m.userData.lodC) {
           const q = lodSphere(m);
@@ -623,15 +656,17 @@ export function meshGroup(meshes, opts = {}) {
       if (m.lodC) {
         mesh.userData.lodC = true;
         if (m.lodS) mesh.userData.lodS = m.lodS;
+        if (m.lodQ) mesh.userData.lodQ = m.lodQ;
       }
       g.userData.hasLod = true;
     }
-    mesh.castShadow = m.op >= 1;
+    mesh.castShadow = m.op >= 1 && !m.lodQ; // hundreds of small connectors and screws cast no shadow: it doubles their triangles and is not seen
     mesh.receiveShadow = true;
     mesh.userData.base = mesh.material;
     if (opts.shared) mesh.userData.shared = true;
+    if (m.lod === 'm' && !meshState.lite) mesh.visible = false; // the middle stage appears by lodApply only (a preview, a sample: the near one)
     g.add(mesh);
-    if (opts.edges && m.op >= 1 && m.pos.length < 9 * 20000) {
+    if (opts.edges && m.op >= 1 && m.pos.length < 9 * 20000 && !(m.lodQ && m.lodQ.lines === false)) {
       let eg = (opts.shared && opts.shared.get('e' + m.pos.length + '_' + m.pos[0])) || null;
       const makeE = () => {
         const ge = new THREE.BufferGeometry();
@@ -651,9 +686,10 @@ export function meshGroup(meshes, opts = {}) {
       if (m.lodC) {
         l.userData.lodC = true;
         if (m.lodS) l.userData.lodS = m.lodS;
+        if (m.lodQ) l.userData.lodQ = m.lodQ;
       }
       if (opts.shared) l.userData.shared = true;
-      l.visible = V3.edges;
+      l.visible = V3.edges && (m.lod !== 'm' || meshState.lite);
       g.add(l);
     }
   });

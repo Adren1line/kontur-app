@@ -505,36 +505,36 @@ Window configurator model
 | `hingeAtHigh` | 354 | э | (view2d 1) |
 | `migrate.step(order 31)` | 356 | — |  |
 
-### src/blocks/building/slabs/ceilings.js (1238 строк)
+### src/blocks/building/slabs/ceilings.js (1249 строк)
 
 Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ceilSoundNotes` | 73 | в | Notes of the acoustic ceiling (ТН-ПОТОЛОК) for the checks: the ceiling space that must hold the plate and the profile, the hanger step of t… |
-| `CEILK` | 92 | э | (commands 1) |
-| `ceilTh` | 107 | э | Thickness of the plasterboard of a ceiling, mm: the sheet (12,5 or 9,5 by the property `sht`) × the layers (finishes 2, electrical 1) |
-| `ceilPts` | 109 | — | Outline of the ceiling with rounded corners: rOut for convex corners, rIn for inner (concave) ones |
-| `ceilBase` | 113 | — | The outline after shadow gaps along the walls and the worked corners (round / chamfer / notch) |
-| `ceilOutline` | 117 | э | (finishes 2, hvac 1) |
-| `ceilCut` | 123 | — | The cut outline (columns and shafts at the edges taken off, the ones inside as holes) costs a raster trace — 30–40 ms for the ceilings of t… |
-| `ceilCurvedLen` | 147 | — | Curved part of the ceiling perimeter, m (bent profiles / flexible baguette): arcs of rounded and notched corners |
-| `frameEdgesOf` | 154 | — | Frame edges of a ceiling (uncached): the cut outline's edges that lie on the boundary of a framed cutter |
-| `ceilFrameEdges` | 208 | э | Edges of a ceiling that run along a cut-out with its own frame (a curtain niche): [{a, b, len, depth, kind, cu (id of the cutter), inw (uni… (finishes 2) |
-| `ceilJoins` | 222 | — | Transition lines (ПЕРЕХОД) of a ceiling with the parts that run through a cut-out with a frame taken off: [{a, b, kind}] |
-| `ceilRot` | 260 | — |  |
-| `polyHits` | 266 | — | Intervals [x0, x1] of the line at y inside the loops (even–odd: the outline and its holes) |
-| `swapXY` | 279 | — |  |
-| `ceilLayout` | 285 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
-| `drawCeilPlan` | 427 | — |  |
-| `ceilCaption` | 482 | — | The two caption lines of a ceiling on the plan («Натяжной · матовое», «низ +2700»): text and screen point of each, the font; null when the… |
-| `buildCeil3` | 501 | — |  |
-| `clipRect` | 533 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
-| `ceilHanger` | 562 | — | The hanger of a frame ceiling by the gap: { gap (mm, from the web of the main profile to the slab), reach, kind: 'direct' \| 'clamp', rod } |
-| `buildCeilParts3` | 569 | — |  |
-| `ceilBoardQ` | 720 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
-| `XT.ceil` | 744 | — |  |
-| `stretchLights` | 1233 | — |  |
+| `ceilSoundNotes` | 74 | в | Notes of the acoustic ceiling (ТН-ПОТОЛОК) for the checks: the ceiling space that must hold the plate and the profile, the hanger step of t… |
+| `CEILK` | 93 | э | (commands 1) |
+| `ceilTh` | 108 | э | Thickness of the plasterboard of a ceiling, mm: the sheet (12,5 or 9,5 by the property `sht`) × the layers (finishes 2, electrical 1) |
+| `ceilPts` | 110 | — | Outline of the ceiling with rounded corners: rOut for convex corners, rIn for inner (concave) ones |
+| `ceilBase` | 114 | — | The outline after shadow gaps along the walls and the worked corners (round / chamfer / notch) |
+| `ceilOutline` | 118 | э | (finishes 2, hvac 1) |
+| `ceilCut` | 124 | — | The cut outline (columns and shafts at the edges taken off, the ones inside as holes) costs a raster trace — 30–40 ms for the ceilings of t… |
+| `ceilCurvedLen` | 148 | — | Curved part of the ceiling perimeter, m (bent profiles / flexible baguette): arcs of rounded and notched corners |
+| `frameEdgesOf` | 155 | — | Frame edges of a ceiling (uncached): the cut outline's edges that lie on the boundary of a framed cutter |
+| `ceilFrameEdges` | 209 | э | Edges of a ceiling that run along a cut-out with its own frame (a curtain niche): [{a, b, len, depth, kind, cu (id of the cutter), inw (uni… (finishes 2) |
+| `ceilJoins` | 223 | — | Transition lines (ПЕРЕХОД) of a ceiling with the parts that run through a cut-out with a frame taken off: [{a, b, kind}] |
+| `ceilRot` | 261 | — |  |
+| `polyHits` | 267 | — | Intervals [x0, x1] of the line at y inside the loops (even–odd: the outline and its holes) |
+| `swapXY` | 280 | — |  |
+| `ceilLayout` | 286 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
+| `drawCeilPlan` | 428 | — |  |
+| `ceilCaption` | 483 | — | The two caption lines of a ceiling on the plan («Натяжной · матовое», «низ +2700»): text and screen point of each, the font; null when the… |
+| `buildCeil3` | 502 | — |  |
+| `clipRect` | 534 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
+| `ceilHanger` | 563 | — | The hanger of a frame ceiling by the gap: { gap (mm, from the web of the main profile to the slab), reach, kind: 'direct' \| 'clamp', rod } |
+| `buildCeilParts3` | 570 | — |  |
+| `ceilBoardQ` | 731 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
+| `XT.ceil` | 755 | — |  |
+| `stretchLights` | 1244 | — |  |
 
 ### src/blocks/building/slabs/floor-parts-ui.js (645 строк)
 
@@ -1137,28 +1137,34 @@ The bodies of the engineering routes (pipes, assemblies, risers, ducts, lines of
 | `stayStuds` | 622 | э | The studs of a framed wall that never give way to a route (under a joint of the sheets, at the ends, at the openings, at the adjoining wall… (plumbing 2, electrical 1) |
 | `studFitRow` | 640 | в | The remark about the fitted studs for the properties of the wall |
 
-### src/blocks/building/walls/frame-parts.js (175 строк)
+### src/blocks/building/walls/frame-parts.js (333 строк)
 
 Knauf frame parts from manufacturer models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the generator extrudes the section to…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `HANGER_W` | 30 | э | Distance between the legs of the hanger model (base 100 − 2 × 1 mm) and its leg height, mm: the callers scale the legs to the profile and t… (views 1) |
-| `HANGER_H` | 31 | э | (views 1) |
-| `detPut` | 36 | — | Builds a fastening or a connector of the frame (a hanger, a clamp, a crab, a rod with an eye) as a small detail: near-only and cut into cel… |
-| `nearestMark` | 46 | — | Nearest model of a table by the web width w |
-| `frameModelsKey` | 53 | — | Cache key part of the frame drawings: which of the models are loaded (the drawing changes when one arrives) |
-| `studPut` | 72 | э | Stud ПС: web on the plane x (flanges go to dir = ±1), across the cavity y0…y1 (web outer width = the inner width of the track), along z fro… (views 1) |
-| `trackPut` | 86 | э | Track ПН: web on the plane z (up — flanges upwards from z, otherwise downwards), the cavity y0…y1 across (web outer width = y1 − y0), along… (views 1) |
-| `ceilProfPut` | 97 | в | Ceiling profile ПП 60/27 along a line: web at z, flanges up, the axis at (x, y) → (x2, y2), tag — name of the part |
-| `ceilTrackPut` | 110 | в | Edge track ПНП 28/27 of a ceiling in the frame of the edge (x along the edge, y into the room): the web stands on the wall (y = 0), the fla… |
-| `hangerPut` | 118 | э | Direct hanger (U): the base lies on the plane of the fixing (the slab, the base wall), the legs go from it along the unit vector `up`, the… (views 1) |
-| `hangerPut0` | 122 | — | The body of `hangerPut`: the model of the hanger placed by the three axes |
-| `liningProfPut` | 139 | э | Lining profile ПП 60/27 standing in a cavity (the wall build-up sample): the web (60 wide along x, centre xc) lies on the plane y0, the fla… (views 1) |
-| `liningTrackPut` | 146 | э | Lining track ПНП 28/27 on the floor: the web (28 wide across, centre yc) on the plane z, the flanges 27 mm up, along x from x0 to x1 (views 1) |
-| `crabPut` | 153 | в | One-level connector «краб» (the model of the drawing of ООО «Металлист») at the crossing of two ПП: the middle of the plate over the point… |
-| `clampPut` | 160 | в | Hanger with a clamp for ПП 60×27 (the model computed by the scheme of the table): the bottom of the hook on the plane z (the web of the pro… |
-| `rodPut` | 169 | в | Rod Ø4 with an eye from the slab (the top of the eye at zTop) down to the clamp (z of the hole zLow): the model gives the eye and a 50 mm s… |
+| `HANGER_H` | 33 | э | (views 1) |
+| `detPut` | 44 | — | Builds a fastening or a connector of the frame (a hanger, a clamp, a crab, a rod) in three stages: `near` draws the model, `mid` — its silh… |
+| `modelParts` | 63 | — | Parts of a model by their names, or null while the model is not loaded |
+| `frameOf` | 68 | — | Frame of a part: the origin o, the unit axis `up` (z of the model) and x of the model along `ex` |
+| `headPut` | 77 | — | Heads of screws and dowels: triangles without the feature lines (the lines of a head of 7 mm only blacken it), in the cell of detPut |
+| `fastPut` | 83 | — | Puts the head of a fastener (`ln`, `anchor`, `nail` of gp-fasteners) at the point p, `up` — out of the surface; tag — name of the part |
+| `nearestMark` | 88 | — | Nearest model of a table by the web width w |
+| `frameModelsKey` | 95 | — | Cache key part of the frame drawings: which of the models are loaded (the drawing changes when one arrives) |
+| `studPut` | 114 | э | Stud ПС: web on the plane x (flanges go to dir = ±1), across the cavity y0…y1 (web outer width = the inner width of the track), along z fro… (views 1) |
+| `trackPut` | 129 | э | Track ПН: web on the plane z (up — flanges upwards from z, otherwise downwards), the cavity y0…y1 across (web outer width = y1 − y0), along… (views 1) |
+| `ceilProfPut` | 141 | в | Ceiling profile ПП 60/27 along a line: web at z, flanges up, the axis at (x, y) → (x2, y2), tag — name of the part |
+| `ceilTrackPut` | 155 | в | Edge track ПНП 28/27 of a ceiling in the frame of the edge (x along the edge, y into the room): the web stands on the wall (y = 0), the fla… |
+| `legCut` | 161 | — | Triangles [a, b, c] cut by the plane z = h: the part below stays |
+| `hangerShape` | 179 | — | The hanger bent to the size: w — between the legs (a wider one moves the legs apart, a narrower one squeezes the base), len — the length of… |
+| `hangerPut` | 201 | э | Direct hanger (U), bent in place: the base lies on the plane of the fixing (the slab, the base wall) with its middle at o, the legs go from… (views 1) |
+| `liningProfPut` | 244 | э | Lining profile ПП 60/27 standing in a cavity (the wall build-up sample): the web (60 wide along x, centre xc) lies on the plane y0, the fla… (views 1) |
+| `liningTrackPut` | 252 | э | Lining track ПНП 28/27 on the floor: the web (28 wide across, centre yc) on the plane z, the flanges 27 mm up, along x from x0 to x1 (views 1) |
+| `crabPut` | 264 | в | One-level connector «краб» (the drawing of ООО «Металлист») as it stands on the crossing of two ПП: the middle of the plate over the point… |
+| `cross2Put` | 276 | в | Two-level connector of the frame П112 on the crossing of two ПП at (x, y): the plane of the joint of the profiles is z, the upper profile r… |
+| `clampPut` | 295 | в | Hanger with a clamp for ПП 60×27 (the schemes of the table) on a rod: (x, y) — the axis of the rod, z — the web of the profile, (dx, dy) —… |
+| `rodPut` | 310 | в | Rod Ø4 with an eye from the slab (the top of the eye at zTop) down through the wings of the clamp that stands on the web zWeb: the model gi… |
+| `trackNailPut` | 325 | в | Dowel-nail of the edge track of a ceiling at the point p of the web, `n` — the unit vector from the wall into the room, tag — name of the p… |
 
 ### src/blocks/building/walls/frame-shift.js (186 строк)
 
@@ -1416,7 +1422,7 @@ XT.wall — the element type «wall» in the registry of element types: plan pri
 | `wallCoreSurf` | 565 | — | The 3D surface of the core layer of a wall type (core/surface.js): reinforced concrete — pores and seams of the pour, ceramic and silicate… |
 | `wallCoreCol` | 571 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
 
-### src/blocks/building/walls/walls.js (2260 строк)
+### src/blocks/building/walls/walls.js (2258 строк)
 
 Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches
 
@@ -1465,16 +1471,16 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | `profU` | 1597 | — |  |
 | `bandXZ` | 1606 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
 | `gklFrame3D` | 1638 | э | The frame of a framed wall with its sheets as a 3D group: studs, tracks, brackets, reinforcement of the door openings, the sheets by the la… (shell 2, views 1) |
-| `gklFaceGroup` | 1957 | в | The sheets of a plasterboard wall on a bare face (no finishing): the outer layer as thin sheets with the texture of its kind (grey / green… |
-| `drawStudsPlan` | 2026 | э | drawBuildupPlan) — they are drawn as soon as the layers are readable, the studs only close up (view2d 1) |
-| `shapeInfo` | 2146 | — | What opInfo tells of an arched window or opening: `outline` — [[x from the centre, z from the floor], …], counter-clockwise; `area` — of th… |
-| `opInfo` | 2147 | э | (hvac 3, finishes 2, furniture 2, shell 2, heating 1, io 1, view2d 1) |
-| `wallNiches` | 2203 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
-| `userNiches` | 2207 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
-| `wallFrame` | 2227 | э | (view3d 1, views 1) |
-| `migrate.step(order 89)` | 2243 | — | the core of a composite wall is its masonry alone (ws2, v59.241): a wall of an older project whose location line was counted by the former… |
-| `migrate.step(order 90)` | 2253 | — | → syncWalls |
-| `afterAdd(order 5)` | 2255 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
+| `gklFaceGroup` | 1955 | в | The sheets of a plasterboard wall on a bare face (no finishing): the outer layer as thin sheets with the texture of its kind (grey / green… |
+| `drawStudsPlan` | 2024 | э | drawBuildupPlan) — they are drawn as soon as the layers are readable, the studs only close up (view2d 1) |
+| `shapeInfo` | 2144 | — | What opInfo tells of an arched window or opening: `outline` — [[x from the centre, z from the floor], …], counter-clockwise; `area` — of th… |
+| `opInfo` | 2145 | э | (hvac 3, finishes 2, furniture 2, shell 2, heating 1, io 1, view2d 1) |
+| `wallNiches` | 2201 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
+| `userNiches` | 2205 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
+| `wallFrame` | 2225 | э | (view3d 1, views 1) |
+| `migrate.step(order 89)` | 2241 | — | the core of a composite wall is its masonry alone (ws2, v59.241): a wall of an older project whose location line was counted by the former… |
+| `migrate.step(order 90)` | 2251 | — | → syncWalls |
+| `afterAdd(order 5)` | 2253 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
 
 ### src/blocks/building/walls/zone-tools.js (300 строк)
 

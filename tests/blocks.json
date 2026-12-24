@@ -3352,5 +3352,13 @@
     "electrical",
     "hvac",
     "view3d"
+  ],
+  "1960-ct1-frame-parts.test.js": [
+    "building",
+    "views"
+  ],
+  "1961-ct1-frame-parts-browser.test.js": [
+    "building",
+    "view3d"
   ]
 }

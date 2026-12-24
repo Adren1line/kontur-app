@@ -31,7 +31,7 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 5 | (встроена) | src/blocks/building/walls/walls.js:2255 | building |
+| 5 | (встроена) | src/blocks/building/walls/walls.js:2253 | building |
 | 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:191) | src/blocks/checks/validation.js:200 | checks |
 | 60 | (встроена) | src/blocks/hvac/vent-links.js:447 | hvac |
 | 62 | (встроена) | src/blocks/electrical/level-risers.js:215 | null |
@@ -195,8 +195,8 @@
 | 62 | (встроена) | src/blocks/electrical/devices.js:424 | electrical |
 | 64 | (встроена) | src/blocks/hvac/air-units.js:1910 | hvac |
 | 70 | (встроена) | src/app/migrate.js:31 | model |
-| 89 | (встроена) | src/blocks/building/walls/walls.js:2243 | building |
-| 90 | syncWalls (src/blocks/building/walls/walls.js:602) | src/blocks/building/walls/walls.js:2253 | building |
+| 89 | (встроена) | src/blocks/building/walls/walls.js:2241 | building |
+| 90 | syncWalls (src/blocks/building/walls/walls.js:602) | src/blocks/building/walls/walls.js:2251 | building |
 | 95 | (встроена) | src/app/migrate.js:52 | model |
 | 96 | (встроена) | src/blocks/electrical/lights.js:81 | electrical |
 | 97 | (встроена) | src/blocks/electrical/devices.js:428 | electrical |

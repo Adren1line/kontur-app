@@ -102,9 +102,12 @@ setTimeout(async () => {
     for (const id of ['gp-crab-pp', 'gp-clamp-hanger', 'gp-rod-eye', 'gp-hanger-u', 'gp-pp-60x27', 'gp-pn-28x27']) libModel(id);
     for (let i = 0; i < 80 && !['gp-crab-pp', 'gp-clamp-hanger', 'gp-rod-eye', 'gp-hanger-u'].every(id => profileReady(id) || libModelInfo(id)); i++) await new Promise(r => setTimeout(r, 50));
     for (let i = 0; i < 80 && !libModel('gp-crab-pp'); i++) await new Promise(r => setTimeout(r, 50));
-    const crabTri = libModelInfo('gp-crab-pp').tris;
+    for (const id of ['gp-cross-2l', 'gp-fasteners']) libModel(id);
+    for (let i = 0; i < 80 && !['gp-crab-pp', 'gp-hanger-u', 'gp-clamp-hanger', 'gp-rod-eye', 'gp-cross-2l', 'gp-fasteners', 'gp-pp-60x27'].every(id => libModel(id)); i++) await new Promise(r => setTimeout(r, 50));
+    const trisOf = (id, ...ps) => ps.reduce((a, p) => a + modelTris(id, p).t.length, 0);
+    const crabTri = trisOf('gp-crab-pp', 'crab');
     const parts = buildCeilParts3(c13);
-    const crabs = parts.filter(m => /краб/.test(m.tag));
+    const crabs = parts.filter(m => /краб/.test(m.tag) && m.lod === 'n');
     near(tri(crabs), cross * crabTri, 0.5, 'one crab model per crossing in the engineering view');
     const c12 = mk(100, 'П112');
     ok(!buildCeilParts3(c12).some(m => /краб/.test(m.tag)), 'the two-level frame has no crab');
@@ -138,10 +141,10 @@ setTimeout(async () => {
       ok(rowBy(sp, /^Анкер-клин.*тяга/).q === n, 'one dowel per rod (the eye)');
       ok(!rowBy(sp, /^Шуруп LN 9/), 'the clamp needs no screws');
       const p = buildCeilParts3(c);
-      const hc = p.filter(m => /^Подвес с зажимом/.test(m.tag)),
-        hr = p.filter(m => /^Тяга подвеса/.test(m.tag));
-      near(tri(hc), n * libModelInfo('gp-clamp-hanger').tris, 0.5, 'one clamp hanger model per point');
-      ok(tri(hr) > n * libModelInfo('gp-rod-eye').tris, 'the rod: the eye model + the tube');
+      const hc = p.filter(m => /^Подвес с зажимом/.test(m.tag) && m.lod === 'n'),
+        hr = p.filter(m => /^Тяга подвеса/.test(m.tag) && m.lod === 'n');
+      near(tri(hc), n * trisOf('gp-clamp-hanger', 'plate', 'spring'), 0.5, 'one clamp hanger model per point');
+      ok(tri(hr) > n * trisOf('gp-rod-eye', 'eye'), 'the rod: the eye model + the tube');
       ok(ceilHanger(mk(517 + th + 600, 'П112')).rod.over && ceilHanger(mk(517 + th + 600, 'П112')).rod.len === 1000, 'beyond the series: 1000 and the message');
       ok(ceilHanger(mk(250 + 21 + 66 + th, 'П112')).rod.len === 250 && ceilHanger(mk(250 + 21 + 66 + th, 'П112')).rod.cut === 0, 'exactly 250 — no cutting');
       // the flag: always the clamp hanger, no direct ones at all

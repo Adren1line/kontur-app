@@ -21,7 +21,7 @@
 
 ## Публичный API
 
-Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (5 из 96) используются только внутри блока.
+Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (5 из 97) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -87,18 +87,19 @@
 | `roundPath` | `src/core/mesh.js` | plumbing (5), electrical (3), hvac (3), building (2), catalog (1), furniture (1), view2d (1), view3d (1) |
 | `segQ` | `src/core/mesh.js` | plumbing (1) |
 | `angleId` | `src/core/profile.js` | plumbing (3), building (1) |
-| `modelPlace` | `src/core/profile.js` | building (1) |
+| `modelTris` | `src/core/profile.js` | building (1) |
 | `profileAngle` | `src/core/profile.js` | plumbing (2), building (1) |
 | `profileExtrude` | `src/core/profile.js` | plumbing (3), building (2), electrical (1), furniture (1) |
 | `profileFind` | `src/core/profile.js` | electrical (1) |
 | `profileId` | `src/core/profile.js` | plumbing (3), building (1) |
-| `profileInfo` | `src/core/profile.js` | plumbing (2), building (1), electrical (1) |
+| `profileInfo` | `src/core/profile.js` | building (2), plumbing (2), electrical (1) |
 | `profileLoad` | `src/core/profile.js` | electrical (1) |
 | `profileProps` | `src/core/profile.js` | building (1) |
 | `profileReady` | `src/core/profile.js` | building (2), plumbing (2), electrical (1) |
 | `profileRowPut` | `src/core/profile.js` | building (1), plumbing (1) |
 | `profileSource` | `src/core/profile.js` | catalog (1) |
 | `profileSpecRows` | `src/core/profile.js` | plumbing (2), building (1) |
+| `trisPut` | `src/core/profile.js` | building (1) |
 | `COORD_MAX` | `src/core/sanity.js` | io (1), shell (1), uikit (1) |
 | `docShapeError` | `src/core/sanity.js` | io (1), model (1) |
 | `entBad` | `src/core/sanity.js` | commands (1), drafting (1), io (1), model (1) |
@@ -150,13 +151,13 @@
 | `src/core/csg.js` | 338 | Constructive solid geometry on polygon meshes with BSP trees (union, subtract, intersect) |
 | `src/core/geom.js` | 310 | 2D vector math and geometric predicates (points, segments, arcs, polygons) |
 | `src/core/loft.js` | 76 | Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes |
-| `src/core/mesh.js` | 1661 | MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK) |
-| `src/core/profile.js` | 265 | Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e… |
+| `src/core/mesh.js` | 1678 | MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK) |
+| `src/core/profile.js` | 301 | Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e… |
 | `src/core/sanity.js` | 91 | Limits of numbers and the checks of a project's shape: coordinates and sizes are bounded (no Infinity, NaN or 1e300 gets into the document), and a project that… |
 | `src/core/solids.js` | 165 | Generic solids: prisms from polygons, slabs, rounded treads |
 | `src/core/surface.js` | 136 | The surface of a material in 3D: a plain descriptor `{ k, fin, … }` that a mesh group carries (MB.surf), without three.js |
 
-Итого: 8 модулей, 3042 строк.
+Итого: 8 модулей, 3095 строк.
 <!-- auto:end -->
 
 ## Инварианты

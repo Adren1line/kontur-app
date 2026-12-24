@@ -388,6 +388,7 @@ export function MB(xf) {
     RIB = false,
     SEAM = 0,
     LOD = '',
+    SPOT = null,
     HW = false,
     DET = false,
     GRP = '',
@@ -412,6 +413,7 @@ export function MB(xf) {
       (SEAM ? '|m' + SEAM : '') +
       (LOD || DET ? '|L' + (LOD || 'n') : '') +
       (DET ? '|D' : '') +
+      (SPOT ? '|C' + SPOT.k : '') +
       (HW ? '|H' : '') +
       (GRP && !RUNS ? '|G' + GRP : '') +
       (SD ? '|S' + surfKey(SD) : '');
@@ -426,6 +428,7 @@ export function MB(xf) {
         sm: S_,
         lod: LOD || (DET ? 'n' : ''),
         det: DET,
+        spot: SPOT,
         rib: RIB,
         seam: SEAM,
         hw: HW,
@@ -1235,6 +1238,15 @@ export function MB(xf) {
       if (v === undefined) return DET;
       DET = !!v;
     },
+    /**
+     * Three stages of a small detail that repeats many times (a connector or a hanger of a frame): what follows with lod 'n' is drawn near, with
+     * lod 'm' — in the middle zone (a silhouette without holes), farther nothing is drawn. q = { k, p, r, a, b, lines }: k — the key of the cell (the meshes of one cell
+     * go together), p — its centre in the axes of this builder, r — its radius (mm), a and b — the size (mm) that holds the near and the middle
+     * zone (view3d/scene.js lodReach: a size of 120 is near up to ≈4 m). Both stages take the distance from the same sphere, so they never show together. lines: false — no feature lines (the head of a screw). null — off.
+     */
+    spot(q) {
+      SPOT = q ? { ...q, p: T(q.p[0], q.p[1], q.p[2]) } : null;
+    },
     /** Hardware (hinges, runners, drawer boxes, handles, legs, rods) for what follows: the meshes carry `hw: true` (the «Рентген» view keeps them solid). */
     hw(v) {
       HW = !!v;
@@ -1561,10 +1573,12 @@ export function MB(xf) {
       for (const v of G.values()) {
         const lod = v.lod || (v.hw ? 'n' : '');
         if (!v.p.length || (meshState.lite && lod === 'n' && !v.hw && !v.det)) continue;
+        // a stage of a detail with a middle stage (mb.spot): the light build of a phone keeps the middle one alone
+        if (v.spot && meshState.lite && lod === 'n') continue;
         // hardware and small model details are cut into cells: each cell is drawn by its own distance to the camera
         const tg = v.runs.length ? runTags(v.runs, v.p.length / 9) : null,
           cellTags = [];
-        const parts = lod === 'n' && (v.hw || v.det) && !v.sd ? lodCells(v.p, tg, cellTags) : [v.p];
+        const parts = lod === 'n' && (v.hw || v.det) && !v.sd && !v.spot ? lodCells(v.p, tg, cellTags) : [v.p];
         for (const [ip, p] of parts.entries()) {
           const m = { pos: new Float32Array(p), color: v.c, op: v.op };
           if (v.tag) m.tag = v.tag;
@@ -1572,7 +1586,10 @@ export function MB(xf) {
           if (v.rib) m.crease = 0.9;
           else if (v.seam) m.seam = v.seam;
           if (lod) m.lod = lod;
-          if (parts.length > 1 || (lod === 'n' && (v.hw || v.det) && !v.sd)) {
+          if (v.spot) {
+            m.lodC = true;
+            m.lodQ = meshState.lite ? { ...v.spot, a: 0 } : v.spot;
+          } else if (parts.length > 1 || (lod === 'n' && (v.hw || v.det) && !v.sd)) {
             m.lodC = true;
             m.lodS = detailSize(p);
           }

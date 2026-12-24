@@ -239,7 +239,7 @@ Drawing and placing in 3D: points from surfaces or the work plane
 | `tqCycle` | 55 | в |  |
 | `initQuality` | 66 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/view3d/scene.js (1084 строк)
+### src/blocks/view3d/scene.js (1120 строк)
 
 three.js scene, materials, mesh groups, 3D view state
 
@@ -260,30 +260,32 @@ three.js scene, materials, mesh groups, 3D view state
 | `lodFrame` | 279 | — | Scale of the screen for the level of detail: the size in pixels of a length s (mm) at the distance d (mm) is s·k/d with a perspective camer… |
 | `lodReach` | 296 | — | The distance from the camera to the sphere of a part (mm, to its surface) up to which the part is drawn: Infinity when an orthographic came… |
 | `lodOk` | 304 | в | False for a near-only / far-only part hidden at the current distance (edges toggles keep it hidden) |
-| `lodSphere` | 315 | — | World sphere {p, r} of a mesh cell of a group (cached; the objects are rebuilt when they move) |
-| `lodApply` | 334 | в | Shows the near or the far parts of every object by their size on the screen (LOD_PX, see above) |
-| `lazyMore` | 392 | — | After a lodApply that left lazy parts unbuilt (the budget ran out): the next portion after a frame |
-| `lazyApply` | 400 | — |  |
-| `lazyPart` | 431 | э | Adds a lazy part to a group from meshGroup: gen() returns the positions (smooth shading), c / r — the centre and the radius of the piece (electrical 1) |
-| `groupAddMesh` | 448 | э | Adds the result of meshGroup to a THREE group (building 2, electrical 1) |
-| `dedupGeometry` | 461 | — | A geometry for the positions of a mesh, shared with the earlier meshes of the same content (a phone: the sockets, spots and fittings of one… |
-| `geoRelease` | 492 | в | Gives a geometry back: a shared one is freed when the last mesh using it goes, a plain one at once |
-| `dedupStats` | 511 | э | Number of distinct shared geometries and the uses saved by sharing (for the diagnostics and the tests) (shell 1) |
-| `xrayMat` | 525 | в | The translucent material of the «Рентген» view for a mesh of colour rgb (0..1): a cold tint of its colour at 0.18, no depth write |
-| `keyedGeometry` | 540 | — | The geometry of key k: the one built before while a mesh still uses it (use count raised), else make() (count 1) |
-| `keyedStats` | 556 | — | Number of the geometries shared by key and of their uses (the tests of the incremental 3D of the assemblies) |
-| `rawMoved` | 562 | — | A raw mesh moved by the column-major 4×4 matrix a (a rotation and a shift: the winding stays) |
-| `meshGroup` | 582 | э | THREE group of raw meshes (MB().meshes()): one THREE.Mesh per raw mesh, the feature edges with opts.edges (building 17, electrical 10, hvac 6, finishes 5, furniture 5, network 2, plumbing 2, shell 2, assembly 1, commands 1, heating 1, mep 1, routing 1, views 1) |
-| `fitPixelRatio` | 667 | в | Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn with a lower ratio,… |
-| `v3NavHintOff` | 681 | — | Hides the hint of the navigation of the 3D window (#v3msg) once the user acted with the mouse there; a message of the 3D (an error) stays |
-| `init3D` | 685 | э | (views 4) |
-| `fitCamProj` | 910 | — | The projection of the 3D window: the aspect of the window and, in the view from a camera of the project (`V3.camView`), its lens — the fiel… |
-| `setCamView` | 979 | э | Switches the 3D window to the view from a camera of the project or back (null) (views 1) |
-| `camLocked` | 997 | в | Is the 3D window in the view from a camera that is locked («Зафиксировать камеру»): the gestures do not move the view |
-| `camNavDone` | 1006 | — | The end of a gesture that moved the 3D window: in the view from a camera that is not locked, `V3.camView.onNav` (views/camera.js) writes th… |
-| `camShot` | 1024 | э | A picture of the view from a camera exactly `w` × `h` px (PNG data URL): the drawing buffer is set to that size for one frame, the lens is… (views 1) |
-| `req3` | 1063 | э | (mep 5, shell 3, views 3, commands 1) |
-| `cats3` | 1078 | в |  |
+| `spotReach` | 316 | — | Distance (mm, to the sphere of the cell) up to which a stage of a three-stage detail is drawn: s — its size (mm) without the bounds of lodR… |
+| `spotSphere` | 321 | — | World sphere {p, r} of the cell of a three-stage detail (userData.lodQ), cached as lodSphere |
+| `lodSphere` | 331 | — | World sphere {p, r} of a mesh cell of a group (cached; the objects are rebuilt when they move) |
+| `lodApply` | 350 | в | Shows the near or the far parts of every object by their size on the screen (LOD_PX, see above) |
+| `lazyMore` | 425 | — | After a lodApply that left lazy parts unbuilt (the budget ran out): the next portion after a frame |
+| `lazyApply` | 433 | — |  |
+| `lazyPart` | 464 | э | Adds a lazy part to a group from meshGroup: gen() returns the positions (smooth shading), c / r — the centre and the radius of the piece (electrical 1) |
+| `groupAddMesh` | 481 | э | Adds the result of meshGroup to a THREE group (building 2, electrical 1) |
+| `dedupGeometry` | 494 | — | A geometry for the positions of a mesh, shared with the earlier meshes of the same content (a phone: the sockets, spots and fittings of one… |
+| `geoRelease` | 525 | в | Gives a geometry back: a shared one is freed when the last mesh using it goes, a plain one at once |
+| `dedupStats` | 544 | э | Number of distinct shared geometries and the uses saved by sharing (for the diagnostics and the tests) (shell 1) |
+| `xrayMat` | 558 | в | The translucent material of the «Рентген» view for a mesh of colour rgb (0..1): a cold tint of its colour at 0.18, no depth write |
+| `keyedGeometry` | 573 | — | The geometry of key k: the one built before while a mesh still uses it (use count raised), else make() (count 1) |
+| `keyedStats` | 589 | — | Number of the geometries shared by key and of their uses (the tests of the incremental 3D of the assemblies) |
+| `rawMoved` | 595 | — | A raw mesh moved by the column-major 4×4 matrix a (a rotation and a shift: the winding stays) |
+| `meshGroup` | 615 | э | THREE group of raw meshes (MB().meshes()): one THREE.Mesh per raw mesh, the feature edges with opts.edges (building 17, electrical 10, hvac 6, finishes 5, furniture 5, network 2, plumbing 2, shell 2, assembly 1, commands 1, heating 1, mep 1, routing 1, views 1) |
+| `fitPixelRatio` | 703 | в | Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn with a lower ratio,… |
+| `v3NavHintOff` | 717 | — | Hides the hint of the navigation of the 3D window (#v3msg) once the user acted with the mouse there; a message of the 3D (an error) stays |
+| `init3D` | 721 | э | (views 4) |
+| `fitCamProj` | 946 | — | The projection of the 3D window: the aspect of the window and, in the view from a camera of the project (`V3.camView`), its lens — the fiel… |
+| `setCamView` | 1015 | э | Switches the 3D window to the view from a camera of the project or back (null) (views 1) |
+| `camLocked` | 1033 | в | Is the 3D window in the view from a camera that is locked («Зафиксировать камеру»): the gestures do not move the view |
+| `camNavDone` | 1042 | — | The end of a gesture that moved the 3D window: in the view from a camera that is not locked, `V3.camView.onNav` (views/camera.js) writes th… |
+| `camShot` | 1060 | э | A picture of the view from a camera exactly `w` × `h` px (PNG data URL): the drawing buffer is set to that size for one frame, the lens is… (views 1) |
+| `req3` | 1099 | э | (mep 5, shell 3, views 3, commands 1) |
+| `cats3` | 1114 | в |  |
 
 ### src/blocks/view3d/surface.js (289 строк)
 
