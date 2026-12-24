@@ -24,6 +24,7 @@ import { captionBox, devTagSpec, drawDev } from '../view2d/index.js';
 import { buildDev3 } from '../view3d/index.js';
 import { backboxGroup, backboxKey, boxWallHoles } from './backboxes.js';
 import { devFrameBodies } from './box-frame.js';
+import { ceilSpotCuts } from './ceiling-lights.js';
 import { devSetZ, devZEff } from './dev-height.js';
 import { devHostFlip } from './dev-host.js';
 import { blkSpec } from './devices-3d.js';
@@ -107,6 +108,8 @@ XT.dev = {
   wallPass: e => boxWallHoles(e),
   /** The niches of the boxes and of the flush panel for the frame of the wall: the studs give way to them. */
   frameBodies: e => devFrameBodies(e),
+  /** The round holes of the spots drawn by a model in a ceiling (building buildCeil3 cuts them). */
+  ceilHoles: c => ceilSpotCuts(c),
   build3: e => {
     const z = devZEff(e);
     const d = z === e.z ? e : { ...e, z };

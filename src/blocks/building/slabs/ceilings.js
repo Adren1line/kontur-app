@@ -586,6 +586,16 @@ function buildCeil3(e) {
         : (e.fin && e.fin.col) || '#f1f0ea';
   const sh = new THREE.Shape(ceilPts(e).map(p => new THREE.Vector2(p.x, p.y)));
   for (const h of ceilCut(e).holes) sh.holes.push(new THREE.Path(h.map(p => new THREE.Vector2(p.x, p.y))));
+  // the round holes of the spots drawn by a model (the hook ceilHoles of XT.dev, electrical/ceiling-lights.js): the reflector and the lens are seen in the depth
+  for (const h of XT.dev && XT.dev.ceilHoles ? XT.dev.ceilHoles(e) : []) {
+    const N = 48,
+      ring = [];
+    for (let i = 0; i < N; i++) {
+      const a = (-i / N) * 2 * Math.PI;
+      ring.push(new THREE.Vector2(h.p.x + Math.cos(a) * h.r, h.p.y + Math.sin(a) * h.r));
+    }
+    sh.holes.push(new THREE.Path(ring));
+  }
   const geo = new THREE.ExtrudeGeometry(sh, { depth: th, bevelEnabled: false });
   const m = new THREE.Mesh(geo, matFor(hex2rgb(col)));
   m.userData.base = m.material;

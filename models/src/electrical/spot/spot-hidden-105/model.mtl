@@ -1,0 +1,89 @@
+newmtl pot
+Kd 0.933 0.933 0.918
+Ka 0 0 0
+d 1
+
+newmtl flange
+Kd 0.933 0.933 0.918
+Ka 0 0 0
+d 1
+
+newmtl support
+Kd 0.957 0.957 0.949
+Ka 0 0 0
+d 1
+
+newmtl lens
+Kd 1.000 0.965 0.847
+Ka 0 0 0
+d 1
+
+newmtl module
+Kd 0.725 0.745 0.769
+Ka 0 0 0
+d 1
+
+newmtl brk1
+Kd 0.765 0.788 0.816
+Ka 0 0 0
+d 1
+
+newmtl scr1
+Kd 0.765 0.788 0.816
+Ka 0 0 0
+d 1
+
+newmtl scr1a
+Kd 0.765 0.788 0.816
+Ka 0 0 0
+d 1
+
+newmtl brk2
+Kd 0.765 0.788 0.816
+Ka 0 0 0
+d 1
+
+newmtl scr2
+Kd 0.765 0.788 0.816
+Ka 0 0 0
+d 1
+
+newmtl scr2a
+Kd 0.765 0.788 0.816
+Ka 0 0 0
+d 1
+
+newmtl m_pot
+Kd 0.933 0.933 0.918
+Ka 0 0 0
+d 1
+
+newmtl m_flange
+Kd 0.933 0.933 0.918
+Ka 0 0 0
+d 1
+
+newmtl m_support
+Kd 0.957 0.957 0.949
+Ka 0 0 0
+d 1
+
+newmtl m_lens
+Kd 1.000 0.965 0.847
+Ka 0 0 0
+d 1
+
+newmtl f_support
+Kd 0.957 0.957 0.949
+Ka 0 0 0
+d 1
+
+newmtl f_lens
+Kd 1.000 0.965 0.847
+Ka 0 0 0
+d 1
+
+newmtl f_pot
+Kd 0.933 0.933 0.918
+Ka 0 0 0
+d 1

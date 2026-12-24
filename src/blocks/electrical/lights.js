@@ -8,7 +8,7 @@ import { S } from '../../core/document.js';
 import { TAU } from '../../core/env.js';
 import { inPoly } from '../../core/geom.js';
 import { sanLoft, sanStrip, seRing } from '../../core/loft.js';
-import { MB, roundPath } from '../../core/mesh.js';
+import { MB } from '../../core/mesh.js';
 import { query } from '../../core/query.js';
 import { DEV_OPTS } from '../commands/index.js';
 import { DEVK } from '../routing/index.js';
@@ -28,6 +28,7 @@ import {
   pendSpec
 } from './pendants.js';
 import { photometryRows } from './photometry.js';
+import { spotKey, spotMesh } from './spot-models.js';
 
 /* replace module mechanisms in assembled blocks */
 /* ---------- lights: kinds and models ---------- */
@@ -39,6 +40,8 @@ Object.assign(DEVK, {
   lpendL: { f: 'light', n: 'Подвес линейный над столом', kw: 'Линейный', mount: 'ceil', pw: 30 },
   lring: { f: 'light', n: 'Подвес кольцо', kw: 'Кольцо', mount: 'ceil', pw: 40 }
 });
+// the spots drawn by a model of the library: the 3D depends on the load of the model and on the ceiling the spot sits in (spot-models.js)
+for (const kd of ['lspot', 'lspotS', 'lspotH']) Object.assign(DEVK[kd], { k3: e => spotKey(e, lcOf(e)) });
 // the pendants of the new model: name and lamps in the specification, the outline on the plan, power follows the lamps
 for (const kd of PEND_KINDS)
   Object.assign(DEVK[kd], {
@@ -133,134 +136,8 @@ export function lightMesh(e, mb0) {
     CH = '#c7ccd2',
     lamp = '#fff6d8';
   mb.smooth(true);
-  if (k === 'lspot') {
-    const r = c.dia / 2,
-      RC = REFL[c.refl] || REFL.black;
-    mb.tag('Рамка спота');
-    // lip: a thin flange with a rounded edge, flush to the ceiling
-    sanLoft(
-      mb,
-      [
-        seRing(0, 0, r, r, 2, 2, z, 56),
-        seRing(0, 0, r, r, 2, 2, z - 1.6, 56),
-        seRing(0, 0, r - 1.2, r - 1.2, 2, 2, z - 2.8, 56),
-        seRing(0, 0, r - 7, r - 7, 2, 2, z - 2.8, 56),
-        seRing(0, 0, r - 7.5, r - 7.5, 2, 2, z - 1, 56)
-      ],
-      c.col || W,
-      false,
-      false
-    );
-    mb.tag('Отражатель (антиблик)');
-    sanLoft(
-      mb,
-      [
-        seRing(0, 0, r - 7.5, r - 7.5, 2, 2, z - 1, 48),
-        seRing(0, 0, r - 12, r - 12, 2, 2, z + 18, 48),
-        seRing(0, 0, r - 17, r - 17, 2, 2, z + 36, 48)
-      ],
-      RC,
-      false,
-      false
-    );
-    mb.tag('Линза LED');
-    mb.cyl(0, 0, z + 35, z + 37, r - 17, lamp, 40);
-    mb.lod('n');
-    mb.tag('Кольцо линзы');
-    sanLoft(
-      mb,
-      [seRing(0, 0, r - 17, r - 17, 2, 2, z + 34.5, 40), seRing(0, 0, r - 21, r - 21, 2, 2, z + 34.5, 40)],
-      RC,
-      false,
-      false
-    );
-    mb.lod('');
-    mb.tag('Корпус-радиатор');
-    mb.cyl(0, 0, z + 2, z + 72, r - 9, '#9aa1a9', 32);
-    mb.lod('n');
-    for (let i = 0; i < 14; i++) {
-      const a = (i / 14) * TAU;
-      mb.obox(
-        [Math.cos(a) * (r - 9), Math.sin(a) * (r - 9), z + 40],
-        [Math.cos(a) * (r - 2), Math.sin(a) * (r - 2), z + 40],
-        2,
-        56,
-        '#a7adb3'
-      );
-    }
-    mb.tag('Пружины крепления');
-    for (const sg of [-1, 1])
-      mb.sweep(
-        roundPath(
-          [
-            [sg * (r - 9), 0, z + 30],
-            [sg * (r - 3), 0, z + 30],
-            [sg * (r - 3), 0, z + 8],
-            [sg * (r + 18), 0, z + 4]
-          ],
-          4
-        ).pts,
-        1.2,
-        CH,
-        8
-      );
-    mb.tag('Драйвер');
-    mb.rbox(r + 20, -20, z + 10, r + 110, 20, z + 40, 4, '#e4e6e9', 3);
-    mb.tube([r - 2, 0, z + 60], [r + 20, 0, z + 25], 2.5, Dk, 8);
-    mb.lod('');
-  } else if (k === 'lspotS') {
-    const r = c.dia / 2,
-      h = +c.h || 110,
-      RC = REFL[c.refl] || REFL.black;
-    mb.tag('Основание');
-    sanLoft(
-      mb,
-      [
-        seRing(0, 0, r + 4, r + 4, 2, 2, z, 56),
-        seRing(0, 0, r + 4, r + 4, 2, 2, z - 3, 56),
-        seRing(0, 0, r + 3, r + 3, 2, 2, z - 4.2, 56),
-        seRing(0, 0, r - 2, r - 2, 2, 2, z - 4.2, 56)
-      ],
-      c.col || W,
-      false,
-      false
-    );
-    mb.tag('Теневой шов');
-    mb.cyl(0, 0, z - 6.5, z - 4.2, r - 2, '#3a3d41', 40);
-    mb.tag('Корпус накладного спота');
-    sanLoft(
-      mb,
-      [
-        seRing(0, 0, r, r, 2, 2, z - 6.5, 56),
-        seRing(0, 0, r, r, 2, 2, z - h + 3, 56),
-        seRing(0, 0, r - 1, r - 1, 2, 2, z - h + 0.7, 56),
-        seRing(0, 0, r - 3, r - 3, 2, 2, z - h, 56),
-        seRing(0, 0, r - 4, r - 4, 2, 2, z - h + 1.5, 56)
-      ],
-      c.col || W,
-      true,
-      false
-    );
-    mb.tag('Антибликовая труба');
-    sanLoft(
-      mb,
-      [seRing(0, 0, r - 4, r - 4, 2, 2, z - h + 1.5, 48), seRing(0, 0, r - 7, r - 7, 2, 2, z - h + 32, 48)],
-      RC,
-      false,
-      false
-    );
-    mb.tag('Линза LED');
-    mb.cyl(0, 0, z - h + 31, z - h + 33, r - 7, lamp, 40);
-    mb.lod('n');
-    mb.tag('Кольцо линзы');
-    sanLoft(
-      mb,
-      [seRing(0, 0, r - 7, r - 7, 2, 2, z - h + 30.5, 40), seRing(0, 0, r - 12, r - 12, 2, 2, z - h + 30.5, 40)],
-      RC,
-      false,
-      false
-    );
-    mb.lod('');
+  if (spotMesh(e, mb, c, z, { lamp, refl: REFL[c.refl] || REFL.black })) {
+    // lspot, lspotS, lspotH: the models of the library (spot-models.js)
   } else if (k === 'lspotG') {
     const r = c.dia / 2,
       sq = c.shape === 'square',
@@ -301,21 +178,6 @@ export function lightMesh(e, mb0) {
       );
     }
     mb.lod('');
-  } else if (k === 'lspotH') {
-    const r = c.dia / 2;
-    mb.tag('Термокольцо скрытого монтажа');
-    mb.cyl(0, 0, z, z + 8, r + 10, '#d6d3cc', 36);
-    mb.tag('Модуль утоплен в отверстии полотна');
-    sanLoft(
-      mb,
-      [seRing(0, 0, r - 1, r - 1, 2, 2, z, 40), seRing(0, 0, r - 1, r - 1, 2, 2, z + 30, 40)],
-      '#1f2327',
-      false,
-      false
-    );
-    mb.cyl(0, 0, z + 28, z + 31, r - 6, lamp, 28);
-    mb.tag('Корпус');
-    mb.cyl(0, 0, z + 30, z + 90, r - 4, '#9aa1a9', 24);
   } else if (pendIsNew(e) && (k !== 'lchand' || c.style === 'sputnik' || c.style === 'spider')) {
     pendMesh(e, mb, z);
   } else if (k === 'lchand') {

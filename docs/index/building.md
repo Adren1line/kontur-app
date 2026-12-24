@@ -506,7 +506,7 @@ Window configurator model
 | `hingeAtHigh` | 354 | э | (view2d 1) |
 | `migrate.step(order 31)` | 356 | — |  |
 
-### src/blocks/building/slabs/ceilings.js (1325 строк)
+### src/blocks/building/slabs/ceilings.js (1335 строк)
 
 Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 
@@ -533,12 +533,12 @@ Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 | `drawCeilPlan` | 504 | — |  |
 | `ceilCaption` | 559 | — | The two caption lines of a ceiling on the plan («Натяжной · матовое», «низ +2700»): text and screen point of each, the font; null when the… |
 | `buildCeil3` | 578 | — |  |
-| `clipRect` | 610 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
-| `ceilHanger` | 639 | — | The hanger of a frame ceiling by the gap: { gap (mm, from the web of the main profile to the slab), reach, kind: 'direct' \| 'clamp', rod } |
-| `buildCeilParts3` | 646 | — |  |
-| `ceilBoardQ` | 807 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
-| `XT.ceil` | 831 | — |  |
-| `stretchLights` | 1320 | — |  |
+| `clipRect` | 620 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
+| `ceilHanger` | 649 | — | The hanger of a frame ceiling by the gap: { gap (mm, from the web of the main profile to the slab), reach, kind: 'direct' \| 'clamp', rod } |
+| `buildCeilParts3` | 656 | — |  |
+| `ceilBoardQ` | 817 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
+| `XT.ceil` | 841 | — |  |
+| `stretchLights` | 1330 | — |  |
 
 ### src/blocks/building/slabs/floor-parts-ui.js (645 строк)
 

@@ -199,7 +199,7 @@
 | 89 | (встроена) | src/blocks/building/walls/walls.js:2243 | building |
 | 90 | syncWalls (src/blocks/building/walls/walls.js:602) | src/blocks/building/walls/walls.js:2253 | building |
 | 95 | (встроена) | src/app/migrate.js:52 | model |
-| 96 | (встроена) | src/blocks/electrical/lights.js:81 | electrical |
+| 96 | (встроена) | src/blocks/electrical/lights.js:84 | electrical |
 | 97 | (встроена) | src/blocks/electrical/devices.js:428 | electrical |
 
 ## События bus
@@ -394,6 +394,7 @@
 | `basic` | 1 | да | keys of `fields` that the phone panel shows at once (the rest — under «Дополнительно»; a field may also carry `adv: true\|false`); default:… |
 | `bodies` | 1 | да | the bodies of the element for the intersection checks (R14), in the level: capsules { a, b, r } (the axis [x, y, z] of a pipe or of an arm… |
 | `calc` | 1 | да | the calculation of the element (glass: the report with the issues, the result is the same as glassCalcOf(e)); no generic caller — glass-vie… |
+| `ceilHoles` | 1 | да | the round holes the elements of the type cut in a ceiling (the recessed spots drawn by a model: the sheet and the film are really cut in th… |
 | `dialogPanel` | 1 | да | HTML of the form in the object dialog when it differs from `panel` (default: panel) |
 | `dimPts` | 1 | да | the measured points of a dimension on the plan: an element on one of them is placed by it (blocks/building/walls/frame-slide.js tells about… |
 | `dir` | 1 | да | unit vector of the viewing direction of a section (the normal of its line, flipped by e.flip); read by views, sheet-render, network-view, d… |

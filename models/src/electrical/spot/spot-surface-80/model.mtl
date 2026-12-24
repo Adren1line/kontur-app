@@ -1,0 +1,59 @@
+newmtl plate
+Kd 0.914 0.925 0.933
+Ka 0 0 0
+d 1
+
+newmtl gap
+Kd 0.227 0.239 0.255
+Ka 0 0 0
+d 1
+
+newmtl case
+Kd 0.957 0.973 0.957
+Ka 0 0 0
+d 1
+
+newmtl refl
+Kd 0.114 0.122 0.133
+Ka 0 0 0
+d 1
+
+newmtl ring
+Kd 0.114 0.122 0.133
+Ka 0 0 0
+d 1
+
+newmtl lens
+Kd 1.000 0.965 0.847
+Ka 0 0 0
+d 1
+
+newmtl screws
+Kd 0.553 0.580 0.612
+Ka 0 0 0
+d 1
+
+newmtl m_case
+Kd 0.957 0.973 0.957
+Ka 0 0 0
+d 1
+
+newmtl m_refl
+Kd 0.114 0.122 0.133
+Ka 0 0 0
+d 1
+
+newmtl m_lens
+Kd 1.000 0.965 0.847
+Ka 0 0 0
+d 1
+
+newmtl f_case
+Kd 0.957 0.973 0.957
+Ka 0 0 0
+d 1
+
+newmtl f_lens
+Kd 1.000 0.965 0.847
+Ka 0 0 0
+d 1

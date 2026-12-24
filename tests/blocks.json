@@ -343,6 +343,16 @@
     "electrical",
     "routing"
   ],
+  "2000-sp1-spots.test.js": [
+    "building",
+    "catalog",
+    "electrical"
+  ],
+  "2001-sp1-spots-browser.test.js": [
+    "building",
+    "electrical",
+    "view3d"
+  ],
   "21-placing-in-3d.test.js": [
     "view3d",
     "commands"

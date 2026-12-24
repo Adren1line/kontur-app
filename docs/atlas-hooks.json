@@ -6142,6 +6142,26 @@
         "1970"
       ],
       "from": "em4"
+    },
+    {
+      "id": "nav-electrical-sp1",
+      "target": {
+        "kind": "block",
+        "name": "electrical"
+      },
+      "title": "Споты — модели библиотеки (electrical/spot): лапки на листе, поворот от профиля, вырез в потолке",
+      "when": "Изменить форму или размер встраиваемого, накладного, скрытого спота; лапка не лежит на листе или лежит на профиле; замечание «лапкам спота мешает профиль»; отверстие под спот в потолке; новый типоразмер спота. Гипсовый светильник lspotG — не трогать (запрет владельца)",
+      "where": "tools/sc-spots.py (размеры с пометками, тела SolidCraft, сетка, model.json), models/src/electrical/spot, src/blocks/electrical/spot-models.js (`spotMesh`, `spotSeat`, `clampAngle`, `spotHoleR`, `spotKey`), src/blocks/electrical/ceiling-lights.js (`spotClamps`, `ceilSpotCuts`, `lightCeilIssues`, `drawCeilLightsOverlay`), src/blocks/building/slabs/ceilings.js (`buildCeil3` — отверстия), docs/MODELS.md («Споты — electrical/spot»)",
+      "how": "Размер или форма: константа вверху tools/sc-spots.py → `python3 -B tools/sc-spots.py` → `node tools/models.js`. Свойства элемента двигают зоны модели (`meta.zone`), лапки (`arm1/2`) поворачиваются вокруг оси `meta.clamp` до листа (`clampAngle`) и переносятся целиком. Посадка — `spotSeat(d, lcOf(d))`: толщина листа, угол лапки, расчётный поворот `turn` (шаг 15°), `clash`; препятствия — профили уровня листа и перемычки обрамления (`seatObstacles`). `e.rot` и `e.lc` не меняются. Ступени — `mb.spot` (части без приставки / `m_` / `f_`).",
+      "tests": [
+        "2000-sp1-spots",
+        "2001-sp1-spots-browser"
+      ],
+      "rules": [
+        "R13"
+      ],
+      "nav": true,
+      "from": "sp1, 2026-12-25"
     }
   ]
 }

@@ -103,7 +103,7 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `extrudeLoops` | 191 | — | A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and the hole ar… |
 | `mitreRing` | 273 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
 | `flexRoundR` | 308 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
-| `roundPath` | 311 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
+| `roundPath` | 311 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, catalog 1, electrical 1, furniture 1, view2d 1, view3d 1) |
 | `MB` | 383 | э | (building 18, electrical 13, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, assembly 1, commands 1, heating 1, mep 1, routing 1) |
 | `detailSize` | 1621 | — | Characteristic size of the details in a flat triangle array (9 numbers a triangle): the mean of the longest edge of a triangle, mm |
 | `runTags` | 1632 | — | The group of each of n triangles by the starts [[group, first triangle], …] ('' before the first one) |

@@ -188,22 +188,24 @@ The blue comb bus N and the feed-in terminals of the combs (TASK-ph1, the sample
 | `feedInSvg` | 152 | в | A feed-in terminal on the front drawing: the body (12 mm wide) with the screw, its bottom at y |
 | `combNSpec` | 164 | в | The comb N and the feed-in terminals in the list of parts: pieces of 12 poles (BS9 1/12 NA) for the runs; terminals 3P on the 3P combs, 1P… |
 
-### src/blocks/electrical/ceiling-lights.js (284 строк)
+### src/blocks/electrical/ceiling-lights.js (332 строк)
 
 Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and reinforcement
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ceilLights` | 23 | — |  |
-| `ceilTracks` | 33 | — |  |
-| `spotCut` | 36 | — |  |
-| `spotHits` | 41 | э | which GKL profiles does a recessed spot hit? (samples 1) |
-| `ceilExtras` | 57 | — |  |
-| `addCeilLightParts` | 175 | э | Exploded / parts view of a ceiling: profile frame, platforms and reinforcement for the lights (added to XT.ceil.parts3) (building 1) |
-| `addCeilSpotHoles` | 186 | э | Cut-outs for recessed spots in a GKL ceiling (added to XT.ceil.build3) (building 1) |
-| `ceilLightsKey` | 198 | э | 3D cache key part: lights and tracks in the ceiling (building 1) |
-| `drawCeilLightsOverlay` | 206 | э | Plan overlay: GKL profile layout, spot collisions with profiles, stretch-ceiling platforms (called from XT.ceil.draw) (building 1) |
-| `lightCeilIssues` | 262 | в |  |
+| `ceilLights` | 24 | — |  |
+| `ceilTracks` | 34 | — |  |
+| `spotCut` | 37 | — |  |
+| `spotHits` | 42 | э | which GKL profiles does a recessed spot hit? (samples 1) |
+| `spotClamps` | 50 | — | The clamps of a recessed spot against the profiles of its plasterboard ceiling: the seat of the spot (spot-models.js spotSeat) when the hol… |
+| `ceilSpotCuts` | 55 | в | The round holes the spots drawn by a model make in a ceiling: [{ p, r }] (the sheet and the film are really cut: the reflector is seen in t… |
+| `ceilExtras` | 64 | — |  |
+| `addCeilLightParts` | 191 | э | Exploded / parts view of a ceiling: profile frame, platforms and reinforcement for the lights (added to XT.ceil.parts3) (building 1) |
+| `addCeilSpotHoles` | 202 | э | Cut-outs for recessed spots in a GKL ceiling (added to XT.ceil.build3) (building 1) |
+| `ceilLightsKey` | 215 | э | 3D cache key part: lights and tracks in the ceiling (building 1) |
+| `drawCeilLightsOverlay` | 229 | э | Plan overlay: GKL profile layout, spot collisions with profiles, stretch-ceiling platforms (called from XT.ceil.draw) (building 1) |
+| `lightCeilIssues` | 302 | в |  |
 
 ### src/blocks/electrical/checks-electrical.js (199 строк)
 
@@ -243,16 +245,16 @@ Wall-mounted devices (sockets, switches, panels, data outlets…) stay on the fa
 | `wallGap` | 135 | — | The gap, mm, between a point and the surface of the nearest straight wall (Infinity when there is none) |
 | `devHostIssues` | 140 | в | Issues: wall devices that are not on a wall: no wall at their place (the gap to the surface is told) |
 
-### src/blocks/electrical/dev-xt.js (237 строк)
+### src/blocks/electrical/dev-xt.js (240 строк)
 
 XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.dev` | 38 | — |  |
-| `devFields` | 164 | — | Simple fields of a device for the properties table (XT.dev.fields) |
-| `devPanel` | 216 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
-| `devPanelAfter` | 234 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
+| `XT.dev` | 39 | — |  |
+| `devFields` | 167 | — | Simple fields of a device for the properties table (XT.dev.fields) |
+| `devPanel` | 219 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
+| `devPanelAfter` | 237 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
 
 ### src/blocks/electrical/device-series.js (207 строк)
 
@@ -469,22 +471,22 @@ Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — 
 | `mkLedLine` | 741 | — | Command ПОДСВЕТКА: a click on a niche / shelf — lines where they belong; elsewhere — a free line by two points |
 | `defineTools: ledline` | 856 | — | Подсветка полок и ниш (LED-лента в профиле) |
 
-### src/blocks/electrical/lights.js (959 строк)
+### src/blocks/electrical/lights.js (821 строк)
 
 Light fittings: kinds, parameters, 3D models, light settings panel
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `LCD` | 62 | э | (view3d 1) |
-| `lcOf` | 75 | в | Light options of a lamp with the defaults of its kind filled in, as a copy: reading never writes into the document (use lcEdit to change) |
-| `migrate.step(order 96)` | 81 | — | a project is opened: lamps get their light options once (viewing no longer writes them) |
-| `lcEdit` | 85 | в | The light options stored in the element (made complete, so that they can be changed in place): the only writer of e.lc |
-| `ceilAt` | 92 | э | (samples 4) |
-| `ceilKindAt` | 101 | в |  |
-| `lathe` | 106 | — | Solid of revolution about a vertical axis: prof = [[radius, z], ...] from one end to the other |
-| `globe` | 117 | — | Sphere as a lathe (opal globes, joints) |
-| `lightMesh` | 126 | э | (view3d 1) |
-| `devCfgPanel` | 767 | э | light options panel (shell 1) |
+| `LCD` | 65 | э | (view3d 1) |
+| `lcOf` | 78 | в | Light options of a lamp with the defaults of its kind filled in, as a copy: reading never writes into the document (use lcEdit to change) |
+| `migrate.step(order 96)` | 84 | — | a project is opened: lamps get their light options once (viewing no longer writes them) |
+| `lcEdit` | 88 | в | The light options stored in the element (made complete, so that they can be changed in place): the only writer of e.lc |
+| `ceilAt` | 95 | э | (samples 4) |
+| `ceilKindAt` | 104 | в |  |
+| `lathe` | 109 | — | Solid of revolution about a vertical axis: prof = [[radius, z], ...] from one end to the other |
+| `globe` | 120 | — | Sphere as a lathe (opal globes, joints) |
+| `lightMesh` | 129 | э | (view3d 1) |
+| `devCfgPanel` | 629 | э | light options panel (shell 1) |
 
 ### src/blocks/electrical/mech-models.js (314 строк)
 

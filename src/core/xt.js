@@ -76,6 +76,7 @@
  * @property {(o)=>object} srcAdd         adds an LED strip that lies in the groove of the profile `o` and follows it (the button «Лента в профиль» of finishes/trims.js); returns the strip. Type: ledline
  * @property {(text:string)=>object[]} findProf  library sections by a part of the name: the text typed in the command ПРОФИЛЬ (commands/element-commands.js). Type: trim
  * @property {(a,b)=>({back:number,slot:boolean}|null)} ceilEdge  the library profile that holds the edge a→b of a plasterboard sheet: `back` — how far over the sheet its body goes from the edge, mm, `slot` — open above the sheet (no board up to the slab); null — an ordinary edge. Read by building/slabs/ceilings.js (no perimeter track there). Type: trim
+ * @property {(ceil)=>{p:{x:number,y:number},r:number}[]} ceilHoles  the round holes the elements of the type cut in a ceiling (the recessed spots drawn by a model: the sheet and the film are really cut in the 3D). Read by building/slabs/ceilings.js buildCeil3. Type: dev
  * @property {(e)=>({P:number,U:number,target:string,…}|null)} lvLoad  the low-voltage load the element carries (LED line: watts, volts, the supply it is fed from); read by blocks/electrical/power-supplies.js for the power supply selection and the low-voltage plan. Type: ledline
  * @property {(e)=>({units:any[],title:string,hw:any,kit?:any,plan?:any})} furn  the drawing model of a piece of furniture (units, title, hardware, kit, plan); read by furnModel in blocks/furniture/furniture-drawings.js. Types: casework, kisland
  * Behaviour of copies and project opening

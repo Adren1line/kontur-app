@@ -15,6 +15,7 @@ import { hexA, pathPoly, w2s } from '../view2d/index.js';
 import { groupAddMesh, meshGroup } from '../view3d/index.js';
 import { ceilKindAt, lcOf } from './lights.js';
 import { pendBox } from './pendants.js';
+import { SPOT_MODELS, frameHalf, spotCutHits, spotHoleR, spotSeat } from './spot-models.js';
 import { trackChecks, trackPath, trackSize } from './tracks.js';
 
 /* свет ↔ потолок: раскладка профиля ГКЛ на плане, споты не должны попадать на профиль (иначе обрамление),
@@ -40,17 +41,23 @@ function spotCut(d) {
 // which GKL profiles does a recessed spot hit?
 export function spotHits(c, d) {
   if (c.kind !== 'gkl' || !RECESSED.has(d.kind)) return [];
-  const r = ceilLayout(c);
-  const q = r.R.to(d.p);
-  const R = spotCut(d) / 2 + 5;
+  return spotCutHits(c, d, spotCut(d));
+}
+/**
+ * The clamps of a recessed spot against the profiles of its plasterboard ceiling: the seat of the spot (spot-models.js spotSeat) when the hole itself is
+ * clear of the profiles or framed; `clash` — no turn of the spot lays its clamps free. null for a spot without clamps or outside a plasterboard ceiling.
+ */
+function spotClamps(c, d) {
+  if (c.kind !== 'gkl' || d.kind !== 'lspot') return null;
+  return spotSeat(d, lcOf(d));
+}
+/** The round holes the spots drawn by a model make in a ceiling: [{ p, r }] (the sheet and the film are really cut: the reflector is seen in the depth). */
+export function ceilSpotCuts(e) {
   const out = [];
-  for (const [a, b] of r.base) {
-    if (Math.abs(q.y - a.y) < R + 30 && q.x > Math.min(a.x, b.x) - R && q.x < Math.max(a.x, b.x) + R)
-      out.push({ kind: 'base', a, b });
-  }
-  for (const [a, b] of r.bear) {
-    if (Math.abs(q.x - a.x) < R + 30 && q.y > Math.min(a.y, b.y) - R && q.y < Math.max(a.y, b.y) + R)
-      out.push({ kind: 'bear', a, b });
+  for (const d of ceilLights(e)) {
+    if (!SPOT_MODELS[d.kind]) continue;
+    const r = spotHoleR(d, lcOf(d));
+    if (r > 0) out.push({ p: d.p, r });
   }
   return out;
 }
@@ -63,12 +70,13 @@ function ceilExtras(c, mb) {
     const k = d.kind;
     const cut = spotCut(d);
     if (c.kind === 'gkl' && RECESSED.has(k)) {
+      // the sheets of the detailed ceiling are whole boxes: the hole is shown by a dark disc under the sheet
       mb.tag('Отверстия под споты (вырез в ГКЛ)');
       mb.cyl(d.p.x, d.p.y, z - 0.6, z - 0.2, cut / 2, '#1f2327', 28);
       const hits = spotHits(c, d);
       if (hits.length) {
         mb.tag('Обрамление отверстия: вырез профиля + перемычки ПП 60/27');
-        const s = cut / 2 + 40;
+        const s = frameHalf(cut);
         const R = ceilLayout(c).R;
         for (const sg of [
           [-s, -s, s, -s],
@@ -81,11 +89,19 @@ function ceilExtras(c, mb) {
       }
     }
     if (c.kind === 'stretch') {
-      if (RECESSED.has(k) || k === 'lspotS') {
+      // the hidden spot is a housing fixed to the slab by its own brackets (the model): no platform is drawn for it
+      if ((RECESSED.has(k) || k === 'lspotS') && k !== 'lspotH') {
         mb.tag('Закладная платформа под светильник');
         const s = cut / 2 + 35;
-        mb.box(d.p.x - s, d.p.y - s, z + 1, d.p.x + s, d.p.y + s, z + 13, '#c9a46a');
-        if (k !== 'lspotS') {
+        if (k === 'lspot') {
+          // the platform with a square opening for the body of the spot
+          const h = cut / 2 + 1;
+          mb.box(d.p.x - s, d.p.y - s, z + 1, d.p.x - h, d.p.y + s, z + 13, '#c9a46a');
+          mb.box(d.p.x + h, d.p.y - s, z + 1, d.p.x + s, d.p.y + s, z + 13, '#c9a46a');
+          mb.box(d.p.x - h, d.p.y - s, z + 1, d.p.x + h, d.p.y - h, z + 13, '#c9a46a');
+          mb.box(d.p.x - h, d.p.y + h, z + 1, d.p.x + h, d.p.y + s, z + 13, '#c9a46a');
+        } else mb.box(d.p.x - s, d.p.y - s, z + 1, d.p.x + s, d.p.y + s, z + 13, '#c9a46a');
+        if (k === 'lspotG') {
           mb.tag('Термокольцо');
           mb.cyl(d.p.x, d.p.y, z - 0.5, z + 1, cut / 2 + 6, '#d6d3cc', 24);
         }
@@ -186,7 +202,8 @@ export function addCeilLightParts(e, g) {
 export function addCeilSpotHoles(e, g) {
   const mb = MB();
   for (const d of ceilLights(e)) {
-    if (e.kind === 'gkl' && RECESSED.has(d.kind)) {
+    // the spots drawn by a model cut a real hole in the ceiling (ceilSpotCuts); the plaster light keeps the dark disc
+    if (e.kind === 'gkl' && RECESSED.has(d.kind) && !SPOT_MODELS[d.kind]) {
       mb.tag('Отверстие под спот');
       mb.cyl(d.p.x, d.p.y, e.z - 0.6, e.z - 0.2, spotCut(d) / 2, '#1f2327', 24);
     }
@@ -197,7 +214,13 @@ export function addCeilSpotHoles(e, g) {
 /** 3D cache key part: lights and tracks in the ceiling. */
 export function ceilLightsKey(e) {
   return [
-    ceilLights(e).map(d => [d.kind, d.p, lcOf(d).cut || 0, pendBox(d)]),
+    ceilLights(e).map(d => [
+      d.kind,
+      d.p,
+      lcOf(d).cut || 0,
+      pendBox(d),
+      SPOT_MODELS[d.kind] ? spotHoleR(d, lcOf(d)) : 0
+    ]),
     ceilTracks(e).map(t => [t.pts, t.mount, t.kind])
   ];
 }
@@ -231,7 +254,24 @@ export function drawCeilLightsOverlay(e, o) {
     }
     for (const d of lights) {
       const hits = spotHits(e, d);
-      if (!hits.length) continue;
+      // the clamps of a recessed spot as they lie on the sheet (the spot is turned clear of the profiles); red — no turn frees them
+      const seat = spotClamps(e, d);
+      if (seat) {
+        ctx.strokeStyle = seat.clash ? '#ef5f5f' : hexA('#6f7883', 0.9);
+        ctx.lineWidth = 2;
+        for (const [ang, r0, r1] of seat.arms) {
+          const a = ang + (d.rot || 0);
+          pathPoly(
+            [
+              P(d.p.x + Math.cos(a) * r0, d.p.y + Math.sin(a) * r0),
+              P(d.p.x + Math.cos(a) * r1, d.p.y + Math.sin(a) * r1)
+            ],
+            false
+          );
+          ctx.stroke();
+        }
+      }
+      if (!hits.length && !(seat && seat.clash)) continue;
       const s = w2s(d.p);
       ctx.strokeStyle = '#ef5f5f';
       ctx.lineWidth = 1.6;
@@ -268,6 +308,14 @@ export function lightCeilIssues(add_) {
           d,
           'warn',
           `Спот попадает на ${h.map(x => (x.kind === 'base' ? 'основной' : 'несущий')).join(' и ')} профиль ГКЛ-потолка — сдвиньте или сделайте обрамление (вырез профиля + перемычки).`,
+          d.p
+        );
+      const seat = spotClamps(c, d);
+      if (seat && seat.clash)
+        add_(
+          d,
+          'warn',
+          `Пружинным лапкам спота мешает профиль ПП: лапка выходит на ${Math.round(seat.reach)} мм от оси спота и при любом повороте ложится на профиль${h.length ? ' или перемычку обрамления' : ''} — сдвиньте спот.`,
           d.p
         );
       if (c.kind === 'gkl' && d.kind === 'lspotH')

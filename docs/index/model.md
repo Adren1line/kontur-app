@@ -228,14 +228,14 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (electrical 2, building 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 
-### src/core/xt.js (190 строк)
+### src/core/xt.js (191 строк)
 
 XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT` | 129 | э | (building 24, electrical 12, shell 9, finishes 8, drafting 7, furniture 6, hvac 6, views 6, plumbing 4, network 3, samples 3, view3d 3, commands 2, view2d 2, assembly 1, heating 1, io 1, mep 1, routing 1, spec 1, uikit 1) |
-| `TN` | 131 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 6, network 3, building 2, electrical 2, assembly 1, plumbing 1, views 1) |
-| `defaultX` | 161 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
-| `NV` | 177 | э | (electrical 4, shell 4, view2d 2, view3d 2, views 2, heating 1, io 1, mep 1, plumbing 1) |
-| `NVN` | 181 | э | (shell 1) |
+| `XT` | 130 | э | (building 24, electrical 12, shell 9, finishes 8, drafting 7, furniture 6, hvac 6, views 6, plumbing 4, network 3, samples 3, view3d 3, commands 2, view2d 2, assembly 1, heating 1, io 1, mep 1, routing 1, spec 1, uikit 1) |
+| `TN` | 132 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 6, network 3, building 2, electrical 2, assembly 1, plumbing 1, views 1) |
+| `defaultX` | 162 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
+| `NV` | 178 | э | (electrical 4, shell 4, view2d 2, view3d 2, views 2, heating 1, io 1, mep 1, plumbing 1) |
+| `NVN` | 182 | э | (shell 1) |

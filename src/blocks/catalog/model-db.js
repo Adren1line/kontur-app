@@ -67693,6 +67693,184 @@ export const LIBMODELS = [
     n: 80852
   },
   {
+    id: 'spot-hidden-105',
+    section: 'electrical',
+    type: 'spot',
+    brand: '—',
+    series: 'Корпус скрытого монтажа спота для натяжного потолка 105 × 108 × 62',
+    art: 'уточнить',
+    name: 'Корпус скрытого монтажа спота для натяжного потолка 105 × 108 × 62',
+    def: false,
+    file: 'spot-hidden-105.kmb',
+    bbox: [-55.8, -75.2, 0, 52.7, 75.2, 66],
+    tris: 1376,
+    parts: [
+      'pot',
+      'flange',
+      'support',
+      'lens',
+      'module',
+      'brk1',
+      'brk2',
+      'm_pot',
+      'm_support',
+      'm_lens',
+      'f_support',
+      'f_lens',
+      'f_pot'
+    ],
+    meta: {
+      kind: 'hidden',
+      dia: 70,
+      size: [108.5, 105.4, 62],
+      h: 62,
+      hole: 32.4,
+      module: 50,
+      bracket: {
+        r: 52.7,
+        top: 66,
+        split: 60,
+        reach: 75.2,
+        w: 16,
+        dirs: [
+          [0, 1],
+          [0, -1]
+        ]
+      },
+      note: '105,4 × 108,5 × 62, под модуль Ø50 — таблица; фланец 18,1, стакан Ø90,4 → Ø96,7, кольца Ø64,8 / 54,5 / 45,2 — промер чертежа (масштаб по осям разный); кронштейны, суппорт, стенки — оценка по схеме инструкции. Диаметр 70 в свойствах — условный размер светового кольца (посадка суппорта Ø64,8)',
+      tris: {
+        n: 1128,
+        m: 196,
+        f: 52
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-part',
+    o: 177648,
+    n: 17068
+  },
+  {
+    id: 'spot-recessed-85',
+    section: 'electrical',
+    type: 'spot',
+    brand: '—',
+    series: 'Спот встраиваемый Ø85 × 94, вырез Ø75',
+    art: 'уточнить',
+    name: 'Спот встраиваемый Ø85 × 94, вырез Ø75',
+    def: false,
+    file: 'spot-recessed-85.kmb',
+    bbox: [-83.9, -42.5, -2.5, 83.9, 179, 91.5],
+    tris: 3320,
+    parts: [
+      'rim',
+      'groove',
+      'refl',
+      'ring',
+      'lens',
+      'body',
+      'sink',
+      'fins',
+      'brk1',
+      'brk2',
+      'arm1',
+      'arm2',
+      'wire',
+      'driver',
+      'm_rim',
+      'm_refl',
+      'm_lens',
+      'm_body',
+      'm_sink',
+      'm_arm1',
+      'm_arm2',
+      'm_driver',
+      'f_rim',
+      'f_lens',
+      'f_body'
+    ],
+    meta: {
+      kind: 'recessed',
+      dia: 85,
+      cut: 75,
+      cutMax: 78,
+      h: 94,
+      above: 91.5,
+      rimT: 2.5,
+      zone: {
+        r0: 17,
+        rim: 39.5
+      },
+      clamp: {
+        r: 35.5,
+        z: 37.5,
+        L: 44,
+        cz: 1.2,
+        rc: 2.8,
+        w: 9,
+        tip: 48.98,
+        free: 68,
+        dirs: [
+          [1, 0],
+          [-1, 0]
+        ]
+      },
+      driver: {
+        y: 118,
+        size: [62, 36, 22],
+        th: 12.5,
+        drop: 72,
+        box: [-18, 28, 18, 179]
+      },
+      pose: {
+        th: 12.5,
+        a: 31.85
+      },
+      note: 'A, B, C, D и вырез — таблица производителя; привязка C = 73 в тексте не названа — уточнить; рамка 2,5, конус, линза, рёбра, лапки — промер чертежа и оценка по фото; драйвер — оценка',
+      tris: {
+        n: 2992,
+        m: 268,
+        f: 60
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-part',
+    o: 194716,
+    n: 38384
+  },
+  {
+    id: 'spot-surface-80',
+    section: 'electrical',
+    type: 'spot',
+    brand: '—',
+    series: 'Спот накладной цилиндр Ø80 × 84',
+    art: 'уточнить',
+    name: 'Спот накладной цилиндр Ø80 × 84',
+    def: false,
+    file: 'spot-surface-80.kmb',
+    bbox: [-40.8, -40, -84, 40.8, 40, 0],
+    tris: 1336,
+    parts: ['plate', 'gap', 'case', 'refl', 'ring', 'lens', 'screws', 'm_case', 'm_refl', 'm_lens', 'f_case', 'f_lens'],
+    meta: {
+      kind: 'surface',
+      dia: 80,
+      h: 84,
+      zone: {
+        r0: 27,
+        z: -40
+      },
+      note: 'Ø80 × 84 под GU10 — источник; пластина, теневой шов, утопление лампы, стопорные винты — оценка (чертёж источника не открывался)',
+      tris: {
+        n: 1140,
+        m: 172,
+        f: 24
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech-part',
+    o: 233100,
+    n: 15972
+  },
+  {
     id: 'tece-033000699',
     section: 'plumbing',
     type: 'angv',
@@ -80661,8 +80839,8 @@ export const LIBPACKS = {
     h: '19929e02ce4e8989'
   },
   'electrical-mech-part': {
-    n: 177648,
-    h: 'a0475c1c2b89b761'
+    n: 249072,
+    h: '59fb827beececd18'
   },
   'furniture-cap': {
     n: 134420,
