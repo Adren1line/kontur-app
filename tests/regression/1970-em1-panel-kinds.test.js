@@ -62,6 +62,37 @@ setTimeout(() => {
       }
       return n;
     };
+    // em2: the levers read on the white body — almost black, a disconnector and a changeover switch are grey; the same colours in the generator of the models and on the drawing; no КНШ
+    const gen = fs.readFileSync(path.join(ROOT, 'tools', 'sc-din.py'), 'utf8');
+    ok(/LEV, BEAK, SWL = '#23272b', '#3a3f46', '#666a70'/.test(gen), 'the colours of the levers of the models');
+    const levOf = k =>
+      (moduleSvg({ id: 'x', k, r: '', g: [] }, k, 0, 0, dinKind(k).w * 17.5, '#2b2f35', false, '', null).match(
+        /class="dinlever"[^>]*fill="([^"]+)"/
+      ) || [])[1];
+    for (const k of ['main2', 'mcb1', 'mcb3', 'uzo', 'uzo4', 'rcbo', 'afdd'])
+      ok(levOf(k) === '#23272b', k + ': the lever is dark: ' + levOf(k));
+    for (const k of ['sw1', 'sw2', 'chg3']) ok(levOf(k) === '#666a70', k + ': the lever is grey: ' + levOf(k));
+    for (const [id, c] of [
+      ['em-av-1p', '23272b'],
+      ['em-uzo-2p', '23272b'],
+      ['em-avdt-2', '23272b'],
+      ['em-uzdp', '23272b'],
+      ['em-vn-2p', '666a70'],
+      ['em-pv-3p', '666a70']
+    ])
+      for (const st of ['near', 'mid'])
+        ok(
+          fs
+            .readFileSync(path.join(ROOT, 'models/src/electrical/din', id, 'model.mtl'), 'utf8')
+            .includes('newmtl ' + st + '_' + c),
+          id + ' ' + st + ': the colour of the lever'
+        );
+    ok(
+      !libModelInfo('knsh-4x7') &&
+        dinModelOf('cross', 4).id === 'em-kr-4p' &&
+        dinArt({ k: 'cross', r: '100 А' }) === 'ЭМ-КР-4P-100',
+      'the cross module'
+    );
     for (const r of libModelsOf('electrical', 'din').filter(q => /^em-/.test(q.id))) {
       const n = tri('din/' + r.id);
       ok(

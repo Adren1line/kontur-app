@@ -83,13 +83,16 @@ export function barPlan(pieces, opt = {}) {
 }
 /**
  * Hanger with a clamp for ПП 60×27 and its rod (TU 25.11.23-003-19209435-2017, the table of the owner 2026-12-13): the rod Ø4 is made in a fixed series
- * ROD_SERIES (250 / 500 / 750 / 1000 — the owner's rule: an intermediate length takes the longer rod and it is cut to size). The hole of the clamp for the rod is at
- * CLAMP_HOLE_Z above the web of the profile, the eye of the rod is ROD_EYE_H high and lies on the slab.
+ * ROD_SERIES (250 / 500 / 750 / 1000 — the owner's rule: an intermediate length takes the longer rod and it is cut to size). The rod goes through the wings of the
+ * clamp down to ROD_LOW_Z above the web of the profile, the eye of the rod is ROD_EYE_H high and lies on the slab.
  */
 const ROD_SERIES = [250, 500, 750, 1000];
-/** Height of the rod hole of the clamp above the web of the profile, mm (by the scheme of the clamp) and the height of the eye of the rod, mm (the drawing of the rod: the drop-shaped eye 17 across × 21 along). */
-export const CLAMP_HOLE_Z = 66;
+/** The lower end of the rod over the web of the profile, mm: the clamp stands 3 mm over the web (its head holds the lips of the profile), the hole of its lower wing is at 44 by the scheme of the table, the rod goes 4 mm through it: 3 + 44 − 4. */
+export const ROD_LOW_Z = 43;
+/** The height of the eye of the rod, mm (the drawing of the rod: the drop-shaped eye 17 across × 21 along). */
 export const ROD_EYE_H = 21;
+/** The length (mm, without the eye) of the rod for a gap g (mm, from the web of the profile to the slab): one rule for the 3D and the specification. */
+export const rodNeed = g => g - ROD_EYE_H - ROD_LOW_Z;
 /**
  * The longest gap (from the web of the profile to the slab, mm) a direct hanger still reaches, from the geometry of its model: the lowest hole Ø4 of the leg
  * (its centre `holeLow` from the base, `holeD`) must lie wholly on the flange of the profile (`flange`, the model of the ПП): flange top = gap − flange ≤ holeLow − holeD / 2.
@@ -107,7 +110,7 @@ export function directReach(hangerMeta, ppMeta) {
 export function hangerFor(always, g, reach) {
   const kind = always || !(g <= reach) ? 'clamp' : 'direct';
   if (kind === 'direct') return { kind, rod: null };
-  const need = g - ROD_EYE_H - CLAMP_HOLE_Z;
+  const need = rodNeed(g);
   const len = ROD_SERIES.find(l => l >= need) || ROD_SERIES[ROD_SERIES.length - 1];
   return { kind, rod: { need, len, cut: Math.max(0, len - need), over: need > ROD_SERIES[ROD_SERIES.length - 1] } };
 }

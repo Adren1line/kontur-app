@@ -3,8 +3,8 @@
  *
  * Checks of the building block (docs/validation.js runs them): niches deeper than the wall, wall height and brackets, sheet joints,
  * door leaves, openings in load-bearing walls, curtain walls, loads, reinforcement tubes, hanging bodies, stairs, glass and openings,
- * clashes of the structure with the openings (struct-clash), service hatches, slab passages.
- * Orders of the rules: 20, 38, 50–56, 76, 80, 82, 91, 93, 98 (one list for all blocks, see docs/validation.js).
+ * clashes of the structure with the openings (struct-clash), hangers of a ceiling on its connectors (ceil-hangers), service hatches, slab passages.
+ * Orders of the rules: 20, 38, 50–56, 76, 78, 80, 82, 91, 93, 98 (one list for all blocks, see docs/validation.js).
  */
 import { S, visible } from '../../core/document.js';
 import { add, dist, fmt, mid, mul, polyCentroid, sub } from '../../core/geom.js';
@@ -16,6 +16,7 @@ import { isArched } from './openings/opening-outline.js';
 import { isWallOpening, openingsOverlap } from './openings/opening-place.js';
 import { openingChecks } from './openings/openings.js';
 import { winArchChecks } from './openings/windows.js';
+import { ceilHangNote } from './slabs/ceilings.js';
 import { slabPassIssues } from './slabs/slab-openings.js';
 import { stairChecks } from './stairs/stairs.js';
 import { gbodyCalc } from './structure/gkl-bodies.js';
@@ -308,6 +309,15 @@ checkRule('gbody', {
 });
 
 checkRule('struct-clash', { order: 76, run: ({ add }) => structClashIssues(add) });
+checkRule('ceil-hangers', {
+  order: 78,
+  run({ add: add_ }) {
+    for (const e of S.ents) {
+      const t = e.type === 'ceil' && visible(e) ? ceilHangNote(e) : '';
+      if (t) add_(e, 'warn', t);
+    }
+  }
+});
 checkRule('hatches', { order: 80, run: ({ add }) => hatchIssues(add) });
 checkRule('slab-passages', { order: 82, run: ({ add }) => slabPassIssues(add) });
 

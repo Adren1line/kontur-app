@@ -1,5 +1,5 @@
 // Knauf frame models (docs/MODELS.md, card «Каркасы ГКЛ: профили и подвес Knauf»): the sections of ПС 50/50, ПН 50/40, ПП 60/27, ПНП 28/27 and the
-// U hanger come from the models of the owner; the generator extrudes the section to the length of the frame. The test checks on the real files:
+// U hanger come from the gp-* models (the drawings of the owner); the generator extrudes the section to the length of the frame. The test checks on the real files:
 // the records of the models, the lengths and the places of the studs / tracks / ceiling profiles are the same as with the stand-in boxes, the
 // hangers stand on the step of the layout, the specification does not depend on the loading, the format of the sheet ГКЛВ 1200×3000.
 setTimeout(async () => {
@@ -38,19 +38,9 @@ setTimeout(async () => {
     // the mass of 1 m of the table is the area of the section × 7.85 (within 10 %: the ribs and the bends are not modelled)
     for (const [id, kg] of [['gp-pn-50x40', 0.61], ['gp-pn-65x40', 0.68], ['gp-pn-75x40', 0.73], ['gp-pn-100x40', 0.85], ['gp-pp-60x27', 0.6], ['gp-pn-28x27', 0.4], ['gp-pu-31x31', 0.2], ['gp-ps-50x50', 0.73], ['gp-ps-100x50', 0.97]])
       near(pr(id).A * 7.85e-3 / kg, 1, 0.2, id + ' mass');
-    // the old models of the owner's archive stay in the library as a variant (not deleted); the frame uses the gp-* set by default
-    const OLD = ['knauf-ps-50x50', 'knauf-pn-50x40', 'knauf-pp-60x27', 'knauf-pnp-28x27', 'knauf-hanger-u'];
-    ok(Object.values(IDS).every(id => /^gp-/.test(id)), 'the frame uses the gp-* models by default');
-    for (const id of OLD) {
-      ok(rec(id) && rec(id).brand === 'Knauf', 'old record kept: ' + id);
-      libModel(id);
-    }
-    for (let i = 0; i < 80 && !OLD.every(id => libModel(id)); i++) await new Promise(r => setTimeout(r, 50));
-    ok(OLD.every(id => libModel(id)), 'the old Knauf models load');
-    {
-      const mbo = MB();
-      ok(profileExtrude(mbo, 'knauf-ps-50x50', (s, u, v) => [v, u, s], 0, 500, {}), 'an old section extrudes');
-    }
+    // the replaced models of the owner's archive are deleted (the owner, 2026-12-24): only the gp-* set is in the library
+    ok(Object.values(IDS).every(id => /^gp-/.test(id)), 'the frame uses the gp-* models');
+    ok(!LIBMODELS.some(m => /^knauf-/.test(m.id)), 'no knauf-* models in the library');
     // --- 2. a framed wall, before (stand-in) and after loading
     const ct = computeType(S.wtypes.find(t => t.id === 'wt_c112'));
     S.ents.length = 0;

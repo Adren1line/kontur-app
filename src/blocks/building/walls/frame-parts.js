@@ -1,13 +1,13 @@
 /**
  * blocks/building/walls/frame-parts.js
  *
- * Knauf frame parts from manufacturer models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the
+ * Parts of plasterboard frames from models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the
  * generator extrudes the section to any length, core/profile.js) and the U-shaped direct hanger (models/src/building/hanger).
  * Every function returns false while the model is not loaded (the load starts) — the caller then draws its simple stand-in.
  * Units: mm.
  */
 import { modelTris, profileExtrude, profileInfo, profileReady, trisPut } from '../../../core/profile.js';
-import { ROD_EYE_H } from './profile-stock.js';
+import { ROD_EYE_H, rodNeed } from './profile-stock.js';
 
 /**
  * Ids of the models of the frame (SolidCraft, tools/sc-profiles.py; the sections from the drawings of the owner, models/src/building/profile/gp-*):
@@ -286,8 +286,6 @@ export function cross2Put(mb, x, y, z, dx, dy) {
 }
 /** Lift of the clamp over the web of the profile, mm: the slots of its head (20.6…23) hold the edge of the lip of ПП 60/27 (23.6) from below. */
 const CLAMP_UP = 3;
-/** The lower end of the rod in the clamp over the bottom of its head, mm: 4 mm under the hole of the lower wing (44, by the scheme of the table). */
-const ROD_LOW = 40;
 /**
  * Hanger with a clamp for ПП 60×27 (the schemes of the table) on a rod: (x, y) — the axis of the rod, z — the web of the profile, (dx, dy) — the unit vector along the profile (the
  * plate stands across it). Returns false while the model is not loaded.
@@ -310,7 +308,7 @@ export function clampPut(mb, x, y, z, dx, dy) {
 export function rodPut(mb, x, y, zTop, zWeb) {
   const H = 50 + ROD_EYE_H, // the model: the stub 50 + the drop-shaped eye
     q = modelParts(FRAME_MODELS.rod, ['eye', 'mid']),
-    zLow = zWeb + CLAMP_UP + ROD_LOW;
+    zLow = zTop - ROD_EYE_H - rodNeed(zTop - zWeb);
   if (!q) return false;
   const f = { o: [x, y, zTop - H], x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
   const bar = n => zTop - H > zLow + 0.5 && mb.tube([x, y, zLow], [x, y, zTop - H], 2, '#9aa1a9', n);

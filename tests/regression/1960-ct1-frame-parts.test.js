@@ -82,7 +82,7 @@ setTimeout(async () => {
         L = ceilLayout(e),
         ms = buildCeilParts3(e),
         N = re => tri(ms.filter(m => re.test(m.tag) && m.lod === 'n'));
-      ok(L.cross.length === 48 && L.hang.length === 28, 'the layout is not changed: ' + L.cross.length + ' / ' + L.hang.length);
+      ok(L.cross.length === 48 && L.hang.length === 28, 'the counts are not changed: ' + L.cross.length + ' / ' + L.hang.length);
       if (sys === 'П113') near(N(/краб/), 48 * n(F.crab, 'crab'), 0, 'a crab on every crossing');
       else near(N(/двухуровневый/), 48 * n(F.cross2, 'cross'), 0, 'a two-level connector on every crossing');
       const z0 = bb(ms.filter(m => /ПП 60\/27 несущий/.test(m.tag) && m.lod === 'n'))[2];
@@ -95,10 +95,46 @@ setTimeout(async () => {
       else ok(N(/зажимом/) === 28 * n(F.clamp, 'plate', 'spring') && N(/Тяга/) === 28 * (n(F.rod, 'eye') + 24), 'clamps with rods: ' + N(/Тяга/) / 28);
       const total = tri(ms.filter(m => m.lod === 'n'));
       ok(total < 45000, `${sys} ${gap}: the ceiling near ${total}`);
-      // the places where the layout puts a hanger onto a connector (a question to the owner, the layout is not changed)
-      const half = sys === 'П113' ? 74 + 15 : 29 + 15;
-      const hit = L.hang.filter(h => L.cross.some(q => Math.abs(q.y - h.y) < 1 && Math.abs(q.x - h.x) < half)).length;
-      console.log(sys, gap, 'near', total, 'middle', tri(ms.filter(m => m.lod === 'm')), 'hangers on a connector', hit, 'of', L.hang.length);
+      // no hanger stands on a connector (ct2): moved off by 100 at most, the step kept, the plan and the 3D take the same places
+      const half = (sys === 'П113' ? 74 : 29) + (gap === 100 ? 15 : 19.4);
+      const near1 = h => Math.min(...L.cross.filter(q => Math.abs(q.y - h.y) < 1).map(q => Math.abs(q.x - h.x)));
+      ok(L.hang.every(h => near1(h) >= half && !h.clash), 'no hanger on a connector: ' + Math.min(...L.hang.map(near1)) + ' / ' + half);
+      ok(L.hang.every(h => Math.abs(h.dx || 0) <= 100), 'a shift is 100 at most');
+      for (const y of new Set(L.hang.map(h => h.y))) {
+        const q = L.hang.filter(h => h.y === y).map(h => h.x);
+        ok(q.length === 7 && q.every((x, i) => !i || x - q[i - 1] <= 900 + 1e-6), 'the step of the hangers is kept: ' + q);
+      }
+      ok(L.hang.filter(h => h.dx).length === 12, 'moved: the hanger of the crossing and the two after it in 4 rows: ' + L.hang.filter(h => h.dx).length);
+      const xs = new Set(ms.filter(m => m.lod === 'n' && (gap === 100 ? /^Анкер/ : /^Тяга/).test(m.tag)).flatMap(m => [...m.pos].filter((v, i) => i % 3 === 0)).map(v => Math.round(v)));
+      for (const h of L.hang) ok([...xs].some(x => Math.abs(x - h.x) < 3), '3D: the hanger stands at the place of the layout ' + h.x);
+      ok(ceilHangNote(e) === '', 'no remark');
+      console.log(sys, gap, 'near', total, 'middle', tri(ms.filter(m => m.lod === 'm')), 'row', L.hang.slice(0, 7).map(h => Math.round(h.x)).join(' '));
+      // the rod: one length in the specification and in the 3D, through the hole of the lower wing of the clamp (3 + 44 over the web)
+      if (gap === 450) {
+        const H = ceilHanger(e),
+          rod = bb(ms.filter(m => /^Тяга/.test(m.tag) && m.lod === 'n'));
+        near(rod[5] - rod[2], H.rod.need + ROD_EYE_H, 0.5, 'the rod of the 3D = the rod of the specification');
+        near(rod[2], 2600 + 450 - H.gap + 43, 0.05, 'the lower end of the rod, 4 mm under the hole of the lower wing');
+        near(H.rod.need, H.gap - 64, 1e-9, 'the length of the rod');
+      }
+    }
+    // --- 4b. the shift by itself
+    {
+      const sh = (xs, cross, need, step, lo = 50, hi = 5000) => hangShift(xs, cross, need, step, lo, hi).map(h => (h.clash ? '!' : '') + Math.round(h.x)).join(' ');
+      ok(sh([150, 1050], [600], 90, 900) === '150 1050', 'nothing to move');
+      ok(sh([150, 1050, 1950], [1950], 90, 900) === '150 1050 1860', 'the last one goes back, the step only shrinks');
+      ok(sh([150, 1050, 1950], [1050], 90, 900) === '150 960 1860', 'the next one follows to keep the step');
+      ok(sh([150, 800, 1450], [820], 90, 900) === '150 730 1450', 'the nearest side');
+      ok(sh([150, 800, 1450], [780], 90, 900) === '150 870 1450', 'the other side is nearer and the step allows it');
+      ok(sh([150, 1050], [1030], 90, 900) === '150 !1050', 'the step forbids the near side, the far one is over 100: ' + sh([150, 1050], [1030], 90, 900));
+      ok(sh([150, 1050], [1040], 90, 900) === '150 950', 'the step forbids 80 to the right: 100 to the left: ' + sh([150, 1050], [1040], 90, 900));
+      ok(sh([150, 1050], [1000, 1150], 90, 900) === '150 !1050', 'no free place: it stays with a mark');
+      ok(sh([150], [160], 90, 900) === '70', 'the first one goes to the wall, not from it');
+      // dense bearing profiles: 120 apart, no room between the connectors — the remark of the check
+      const e = mk('П113', 100, { stepC: 120 });
+      ok(ceilLayout(e).hang.some(h => h.clash) && /подвесов попадают на краб/.test(ceilHangNote(e)), 'the remark: ' + ceilHangNote(e));
+      ok(ceilLayout(e).hang.length === 28, 'the number of the hangers is kept');
+      ok(validate().some(i => /подвесов попадают на краб/.test(i.msg || i.text || JSON.stringify(i.m || ''))), 'the check says it');
     }
     ok(partCat('Соединитель двухуровневый') === 'frame' && partCat('Тяга подвеса с ушком') === 'frame' && partCat('Шуруп LN 9') === 'fix', 'the categories of the parts');
     // --- 5. a section with a point on its axis (ПС 50) keeps it there when the web is widened

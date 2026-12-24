@@ -467,7 +467,7 @@ export function duct3D(mb, xa, xb, zc, yB) {
   mb.lod('');
 }
 /** Colours of the front of the devices on the drawing (2D): the face, the windows of the clamps, the lever, the plate with the short name of the kind (`short` of its record). */
-const DIN_LOOK = { face: '#ffffff', side: '#dfe2e6', lever: '#8d959e', acc: '#6f7780' };
+const DIN_LOOK = { face: '#ffffff', side: '#dfe2e6', lever: '#23272b', acc: '#6f7780' };
 /**
  * A clamp of the front view, like on the device: the square window of the clamp and the big screw head with a cross slot (Pozidriv)
  * in it; (x, y) — the centre of the screw, s — the side of the window, mm; win — the colour of the window.
@@ -560,7 +560,7 @@ export function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
   const q = dinKind(k) || {},
     L = q.look || 'box',
     lk = { ...DIN_LOOK, plate: q.short || '', series: dinArt(m) };
-  const lever = lk.lever || hc;
+  const lever = q.lev || lk.lever || hc;
   if (L === 'blank')
     return (
       `<rect x="${Number(X + 0.4)}" y="${Number(Y + 18)}" width="${Number(w - 0.8)}" height="54" rx="2" fill="#d8dbdf" stroke="${on ? '#3b78e7' : '#8b939d'}" stroke-width="${on ? 2 : 0.6}"/>` +

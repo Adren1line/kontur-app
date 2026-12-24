@@ -1,5 +1,5 @@
 // Batch ek3 (owner rule 2026-12-08): the models of the panel instead of the drawn graphics of the buses N / PE, the comb bus over the breakers and the cross module.
-// Records of the database (IEK ШНИ 6/12/14/20/24, TDM 8 groups, IEK PEN 24, comb 1P, КНШ 4x7), the choice of the bus by the number of screws, the width of its place, the comb by the number of poles
+// Records of the database (IEK ШНИ 6/12/14/20/24, TDM 8 groups, IEK PEN 24, comb 1P, the light cross module em-kr-4p), the choice of the bus by the number of screws, the width of its place, the comb by the number of poles
 // of a run (head + periods + tail), the cross module, the stubs until the models are loaded, the specification (no maker, the internal article — em1), an old project.
 (async () => {
   try {
@@ -50,13 +50,13 @@
       'PEN: 24 screws, only for the PE bus'
     );
     const comb = byId['comb-1p-bus'],
-      knsh = byId['knsh-4x7'];
+      crossRec = byId['em-kr-4p'];
     ok(
       comb && comb.meta.kinds.join() === 'comb' && comb.parts.join() === 'tooth,head,mid,tail',
       'comb: parts ' + (comb && comb.parts)
     );
     ok(
-      knsh && knsh.meta.kinds.join() === 'cross' && knsh.art === 'КНШ 4х7' && knsh.meta.mod === MODL.cross.w,
+      crossRec && crossRec.art === 'уточнить' && crossRec.meta.mod === MODL.cross.w,
       'cross module: the width of the place = ' + MODL.cross.w
     );
     // the screws lie along the bar in the order, inside its length; the pitch of the model against the pitch 7 of the old drawing
@@ -143,7 +143,7 @@
     const stub = draw((mb, ...a) => module3D(mb, ...a), 'nbus', 100, 6 * 17.5, 500, -80, 'x', byId['iek-shni-6x9-12']);
     ok(stub.tris < 100, 'the stub is a plain block, not the old drawing: ' + stub.tris);
     near(stub.hi[1], -80 + 70, 0.01, 'the stub stands on the rail');
-    for (const r of recs.filter(r => r.meta.bus || /^(comb-1p|knsh)/.test(r.id))) load(r.id);
+    for (const r of recs.filter(r => r.meta.bus || /^(comb-1p|em-kr)/.test(r.id))) load(r.id);
     ok(key() !== key0, 'the key of the 3D of the panel changes when the models are loaded');
     const spans = {};
     for (const id of [...SHNI.map(n => 'iek-shni-6x9-' + n), 'tdm-bus-n-8x12-8', 'iek-pen-ynn11-24-100']) {
@@ -234,15 +234,26 @@
     near(cr.hi[0] - cr.lo[0], MODL.cross.w * 17.5 - 0.2, 0.3, 'cross module fills its place');
     near(
       cr.hi[1],
-      -80 + 70 - libModelInfo('knsh-4x7').meta.rail.y,
+      -80 + 70 - libModelInfo('em-kr-4p').meta.rail.y + 4.7,
       0.05,
-      'cross module on the rail (the groove floor on the flange faces, batch dr1)'
+      'cross module on the rail (the groove floor on the flange faces, the back 4.7 behind them)'
     );
     ok(
-      (cr.tris > 5000 && cr.tags.join() === 'Модуль: ' + MODL.cross.n) ||
+      (cr.tris > 300 && cr.tris <= 1500 && cr.tags.join() === 'Модуль: ' + MODL.cross.n) ||
         cr.tags.every(t => /Кросс-модуль/.test(t) || /Модуль/.test(t)),
       'cross module is the model: ' + cr.tris + ' ' + cr.tags
     );
+    // em2: the light model keeps the clamps of an old project — four poles, a wire on top and at the bottom of each; nothing of the replaced one is left
+    const ct = dinTerminals('cross', 100, MODL.cross.w * 17.5, 500, -80);
+    ok(
+      ct.length === 4 && ct.every(p => p.t && p.b && p.t.dz === -1 && p.b.dz === 1),
+      'four poles with two clamps: ' + JSON.stringify(ct)
+    );
+    ok(
+      ct.every((p, i) => !i || p.b.x > ct[i - 1].b.x + 10),
+      'the clamps go left to right'
+    );
+    ok(!byId['knsh-4x7'], 'the replaced model is gone');
     ok(!cr.tags.includes('Кросс-модуль: шины L1 L2 L3 N'), 'the old drawing is gone');
     // ---- specification: the name, the number of the screws, the internal article
     P_.mods = lines(8);
@@ -274,6 +285,30 @@
     for (const R of L.rowsL)
       for (const it of R.items) ok(it.x + it.w <= L.per + 1e-6, 'the row does not overflow: ' + it.m.k);
     ok(panelMeshes({ z: 1700 }), 'the panel is built with the models');
+    // em2: the wires of an old project keep their clamps of the cross module and hit nothing
+    P_.auto = false;
+    P_.autoW = false;
+    P_.cover = false;
+    P_.box = 24;
+    P_.mods = [
+      ['main2', 0],
+      ['cross', 0],
+      ['cross1', 0],
+      ['mcb1', 1],
+      ['mcb1', 1]
+    ].map(([k, row], i) => ({ id: 'q' + i, k, r: '', g: [], label: '', row }));
+    P_.wires = [
+      { a: 'q0|0|b', b: 'q1|0|b', c: 'L' },
+      { a: 'q0|1|b', b: 'q1|3|b', c: 'N' },
+      { a: 'q1|1|b', b: 'q3|0|t', c: 'L' },
+      { a: 'q1|2|t', b: 'q2|0|t', c: 'L' }
+    ];
+    ok(
+      panelWires(panelLayout()).length === 4,
+      'no wire of the cross module is lost: ' + panelWires(panelLayout()).length
+    );
+    const cl = panelWireClash();
+    ok(!cl.length, 'the wires of the cross module: ' + JSON.stringify(cl).slice(0, 400));
     console.log('ALL OK');
   } catch (err) {
     console.log('ERR', err.stack);

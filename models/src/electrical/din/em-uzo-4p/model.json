@@ -40,7 +40,7 @@
     "mid_f1f1ec": {
       "tag": "УЗО 4P"
     },
-    "mid_dcddd8": {
+    "mid_23272b": {
       "tag": "УЗО 4P"
     },
     "far_f1f1ec": {
@@ -55,7 +55,7 @@
     "near_e9e9e4": {
       "tag": "УЗО 4P"
     },
-    "near_e4e5e0": {
+    "near_23272b": {
       "tag": "УЗО 4P"
     }
   },
@@ -74,7 +74,7 @@
           "near_dcddd8",
           "near_c9cac5",
           "near_e9e9e4",
-          "near_e4e5e0"
+          "near_23272b"
         ]
       }
     },
@@ -84,7 +84,7 @@
       "select": {
         "mat": [
           "mid_f1f1ec",
-          "mid_dcddd8"
+          "mid_23272b"
         ]
       }
     },

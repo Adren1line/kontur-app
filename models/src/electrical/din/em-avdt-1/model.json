@@ -40,16 +40,16 @@
     "mid_f1f1ec": {
       "tag": "Дифавтомат 1P+N, 1 модуль"
     },
-    "mid_dcddd8": {
+    "mid_23272b": {
       "tag": "Дифавтомат 1P+N, 1 модуль"
     },
     "far_f1f1ec": {
       "tag": "Дифавтомат 1P+N, 1 модуль"
     },
-    "near_dcddd8": {
+    "near_3a3f46": {
       "tag": "Дифавтомат 1P+N, 1 модуль"
     },
-    "near_e4e5e0": {
+    "near_23272b": {
       "tag": "Дифавтомат 1P+N, 1 модуль"
     },
     "near_4a90c2": {
@@ -68,8 +68,8 @@
           "near_8f959b",
           "near_3a3e44",
           "near_f0be1c",
-          "near_dcddd8",
-          "near_e4e5e0",
+          "near_3a3f46",
+          "near_23272b",
           "near_4a90c2"
         ]
       }
@@ -80,7 +80,7 @@
       "select": {
         "mat": [
           "mid_f1f1ec",
-          "mid_dcddd8"
+          "mid_23272b"
         ]
       }
     },

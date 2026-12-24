@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-wwciSxLXe1bqDtxzlMjK83VbVTNHaDB1uP7YzCinJLE=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-z+/ajtvClS5tpl0iJ5NzR64I9CA1KwrrAKbUK71EQ9U=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14867,7 +14867,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.267</div>
+  <div class="kl-ver">v59.268</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -22034,7 +22034,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.267';
+const APP_VER = '59.268';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -33386,7 +33386,7 @@ function gklFrame3D(w, exp = 0, cuts) {
           { whole: true }
         );
       const put = () =>
-        // the section of the Knauf stud (model); the box C-section is the stand-in while the model is not loaded
+        // the section of the stud (model); the box C-section is the stand-in while the model is not loaded
         studPut(mb, st.x, st.dir, y0, y1, st.z0, st.z1, stTag) ||
         profC(mb, st.x, st.dir, y0, y1, st.z0, st.z1, st.kind === 'join' ? '#c6ccd3' : steel);
       if (ph.length) {
@@ -56525,10 +56525,68 @@ function polyHits(loops, y) {
   return out;
 }
 const swapXY = p => P(p.y, p.x);
+/** A hanger is moved off a connector by this much at most, mm (the owner, 2026-12-24). */
+const HANG_MOVE = 100;
+/** The clear distance (mm) between the middles of a hanger and of a connector of the frame of the ceiling e, along the base profile: half of both by the models of the parts and 1 mm. */
+function hangClear(e) {
+  const half = (id, k, d) => {
+    const b = (profileInfo(id) || {}).bbox;
+    return b ? Math.max(-b[k], b[k + 3]) : d;
+  };
+  const conn = e.sys === 'П112' ? half('gp-cross-2l', 0, 29) : half('gp-crab-pp', 0, 74);
+  return conn + (ceilHanger(e).kind === 'clamp' ? half('gp-clamp-hanger', 0, 19.4) : half('gp-hanger-u', 1, 15)) + 1;
+}
+/**
+ * Moves the hangers of one base profile off the connectors. xs — their places by the step (rising), cross — the connectors, need — the clear distance to a connector (hangClear),
+ * step — the largest distance between neighbours, lo … hi — the bounds of a moved hanger. A hanger goes by HANG_MOVE at most to the nearest free place; the neighbours follow it only
+ * as far as the step asks, by the same limit; the first one goes no farther from the wall. Of all such places the smallest sum of the shifts is taken. A hanger that has no free
+ * place stays where it was with `clash` (the check ceil-hangers says it). The number of the hangers does not change. Returns [{ x, clash }].
+ */
+function hangShift(xs, cross, need, step, lo, hi) {
+  const busy = x => cross.some(c => Math.abs(c - x) < need - 1e-6);
+  if (!xs.some(busy)) return xs.map(x => ({ x, clash: false }));
+  const E = 1e-6,
+    n = xs.length;
+  // the places worth trying: the place by the step, the free edges next to the connectors, and the places that keep the step to such a place of a neighbour
+  const C = xs.map(x => new Set([x, ...cross.flatMap(c => [c - need, c + need])]));
+  const fit = (i, x) => x === xs[i] || (Math.abs(x - xs[i]) <= HANG_MOVE + E && x >= lo && x <= hi && (i || x < xs[0]));
+  for (let i = 0; i < n; i++) C[i] = new Set([...C[i]].filter(x => fit(i, x)));
+  for (let i = 1; i < n; i++) for (const x of C[i - 1]) if (fit(i, x + step)) C[i].add(x + step);
+  for (let i = n - 2; i >= 0; i--) for (const x of C[i + 1]) if (fit(i, x - step)) C[i].add(x - step);
+  // the best chain: the fewest hangers left on connectors, then the smallest sum of the shifts
+  let best = [];
+  for (let i = 0; i < n; i++) {
+    const now = [];
+    for (const x of C[i]) {
+      const clash = busy(x);
+      if (clash && x !== xs[i]) continue;
+      const cost = (clash ? 1e7 : 0) + Math.abs(x - xs[i]);
+      let q = i ? null : { cost, way: [{ x, clash }] };
+      for (const p of best) {
+        const d = x - p.way[i - 1].x;
+        if (d > step + E || d < 1) continue;
+        if (!q || p.cost + cost < q.cost - E) q = { cost: p.cost + cost, way: [...p.way, { x, clash }] };
+      }
+      if (q) now.push(q);
+    }
+    best = now;
+  }
+  return best.reduce((a, b) => (b.cost < a.cost - E ? b : a)).way;
+}
+/** Remark of the check about the hangers of a frame ceiling left on connectors ('' — there are none): no free place within HANG_MOVE at the step of the hangers. */
+function ceilHangNote(e) {
+  if (e.kind !== 'gkl') return '';
+  const r = ceilLayout(e),
+    n = r.hang.filter(h => h.clash).length;
+  return n
+    ? `Потолок ${e.sys}: ${n} из ${r.hang.length} подвесов попадают на ${e.sys === 'П112' ? 'двухуровневый соединитель' : 'краб'} — сдвинуть их до ${HANG_MOVE} мм с шагом не больше ${e.stepH || 900} мм нельзя. Измените шаг подвесов или несущих профилей.`
+    : '';
+}
 /**
  * Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers. Holes (cut-outs inside) are taken off the
  * area and the sheets and no profile runs through them; a cut-out with a frame (a curtain niche) gets its own edge
  * track with hangers, the main layout stops at it: no stub shorter than 150 mm, no profile within 80 mm of the track.
+ * The hangers stand by the step stepH from the wall and are moved off the connectors (hangShift: h.dx — the shift, h.clash — no free place); every reader of the places takes them from here.
  */
 function ceilLayout(e) {
   const R = ceilRot(e),
@@ -56636,11 +56694,29 @@ function ceilLayout(e) {
   for (let x = x0 + sC / 2; x < x1; x += sC)
     for (const [a, b] of polyHits(pswap, x))
       if (!nearTrack(P(x, a + 30), P(x, b - 30))) r.bear.push([P(x, a + inset(P(x, a))), P(x, b - inset(P(x, b)))]);
+  // a hanger may not stand on a connector: the clear distance between their middles along the base profile
+  const need = hangClear(e);
   for (let y = y0 + sB / 2; y < y1; y += sB)
     for (const [a, b] of polyHits(loops, y)) {
       if (nearTrack(P(a + 30, y), P(b - 30, y))) continue;
       r.base.push([P(a + inset(P(a, y)), y), P(b - inset(P(b, y)), y)]);
-      for (let x = a + 150; x < b; x += sH) r.hang.push(P(x, y));
+      const [c, d] = r.base[r.base.length - 1],
+        xs = [];
+      for (let x = a + 150; x < b; x += sH) xs.push(x);
+      const bars = r.bear.filter(([p, q]) => y > Math.min(p.y, q.y) - 0.5 && y < Math.max(p.y, q.y) + 0.5);
+      hangShift(
+        xs,
+        bars.map(q => q[0].x).filter(x => x > c.x - 0.5 && x < d.x + 0.5),
+        need,
+        sH,
+        a + 50,
+        b - 50
+      ).forEach((h, i) => {
+        const q = P(h.x, y);
+        if (h.x !== xs[i]) q.dx = h.x - xs[i];
+        if (h.clash) q.clash = true;
+        r.hang.push(q);
+      });
     }
   // hangers along the edge track of a niche: every 600 mm at most, from end to end
   for (const f of frame) {
@@ -56842,7 +56918,7 @@ function buildCeilParts3(e) {
       );
       if (q.length >= 3) prismL(mb, q, z, z + th, scol);
     }
-    // the profiles and the hangers are the sections / the model of Knauf (frame-parts.js); the boxes are the stand-in until they load
+    // the profiles and the hangers are the sections / the models of frame-parts.js; the boxes are the stand-in until they load
     mb.tag('ПП 60/27 несущий');
     for (const [a, b] of r.bear)
       ceilProfPut(mb, a.x, a.y, a.x, b.y, z + th, 'ПП 60/27 несущий') ||
@@ -56863,7 +56939,7 @@ function buildCeilParts3(e) {
         const okc = clampPut(mb, h.x, h.y, zb, d.x, d.y);
         mb.tag('Тяга подвеса с ушком');
         if (!(okc && rodPut(mb, h.x, h.y, ztop, zb))) {
-          mb.tube([h.x, h.y, zb + CLAMP_HOLE_Z], [h.x, h.y, ztop], 2, '#9aa1a9', 8);
+          mb.tube([h.x, h.y, zb + ROD_LOW_Z], [h.x, h.y, ztop], 2, '#9aa1a9', 8);
           if (!okc) mb.box(h.x - 15, h.y - 15, zb, h.x + 15, h.y + 15, zb + 27, '#6f7883');
         }
         continue;
@@ -73388,7 +73464,7 @@ migrate.step(() => {
  * in it, sfx — its tail; w — the width in modules (a step of 0.5), wv — the widths to choose from; r — the rating of a new device, rv — the list to choose from, rw — { width: rating };
  * poles — the clamps along the row (absent — one per module, up to four); des — the letters of the designation (GOST 2.710); m — the id of the model, or
  * { width: id }; look — the face on the drawing (din-modules.js moduleSvg), short — the text of its plate, scr — the text on the screen; col — the colour in the list;
- * sch — the scheme: [symbol (`dinSchemeSvg`), clamps on top, clamps at the bottom]; hid — not offered (old projects only).
+ * lev — the colour of the lever on the drawing (absent — almost black, as of a breaker); sch — the scheme: [symbol (`dinSchemeSvg`), clamps on top, clamps at the bottom]; hid — not offered (old projects only).
  * role — what the wiring takes it for: 'main' the input device, 'head' the input chain, 'sur' a surge arrester (parallel to the chain), 'rcd' an RCD of the groups,
  * 'brk' a breaker of a group (a comb joins such ones), 'nl' its last pole is N, 'ph3' the first three poles are L1, L2, L3, 'bus' a bus bar, 'blank' a free place.
  */
@@ -73403,6 +73479,8 @@ const DIN_GROUPS = [
 ];
 const C_ = ['C6', 'C10', 'C16', 'C20', 'C25', 'C32', 'C40', 'C50', 'C63'];
 const RCD_ = ['25 А / 30 мА', '40 А / 30 мА', '63 А / 30 мА'];
+/** The lever of a disconnector and of a changeover switch: grey — not to take it for a breaker (the same colour as in tools/sc-din.py, SWL). */
+const SWL_ = '#666a70';
 const SW_ = ['40 А', '63 А'];
 
 /** A module of the smart home on a wired bus: the key, the name, the article, its poles and tail, the width, the clamps on top and at the bottom. */
@@ -73739,6 +73817,7 @@ const DIN_KINDS = [
     des: 'QS',
     m: `em-vn-${p}p`,
     look: 'brk',
+    lev: SWL_,
     short: 'ВН',
     role: p === 2 ? ['main', 'head'] : p === 4 ? ['main', 'head', 'ph3'] : p === 3 ? ['ph3'] : [],
     sch: ['sw', '1 3 5 7'.slice(0, p * 2 - 1), '2 4 6 8'.slice(0, p * 2 - 1)]
@@ -74159,7 +74238,7 @@ const DIN_KINDS = [
           .slice(0, 2 * p)
           .join(' ')
       ],
-      { poles: p }
+      { poles: p, lev: SWL_ }
     )
   ),
   auto_(
@@ -74175,6 +74254,7 @@ const DIN_KINDS = [
     'lever1',
     ['chg', '', '1 2 4'],
     {
+      lev: SWL_,
       wv: [1, 2],
       rw: { 1: '20 А', 2: '20 А' }
     }
@@ -74329,7 +74409,7 @@ const DIN_KINDS = [
     w: 4,
     r: '100 А',
     des: 'XT',
-    m: 'knsh-4x7',
+    m: 'em-kr-4p',
     look: 'cross',
     short: 'Кросс',
     col: '#c8a24a',
@@ -75083,7 +75163,7 @@ function panelSvgMM(selId) {
     s += `<rect x="${Number(x1)}" y="${Number(Ry - 17.5)}" width="${Number(x2 - x1)}" height="35" fill="#b9bfc6" stroke="#8b939d" stroke-width="0.4"/><rect x="${Number(x1)}" y="${Number(Ry - 12.5)}" width="${Number(x2 - x1)}" height="25" fill="#c9ced4"/>`;
     for (let x = x1 + 6; x < x2 - 6; x += 12.5)
       s += `<rect x="${Number(x)}" y="${Number(Ry - 2.5)}" width="7" height="5" rx="2.5" fill="#9aa1a9"/>`;
-    s += `<text x="${Number(W + 8)}" y="${Number(Ry + 4)}" font-size="10" font-weight="600" fill="${R.over ? '#d23c3c' : '#5d656f'}">ряд ${Number(i + 1)}</text><text x="${Number(W + 8)}" y="${Number(Ry + 16)}" font-size="9" fill="${R.over ? '#d23c3c' : '#5d656f'}">${Number(R.used)}/${Number(L.per)} мод.</text>`;
+    s += `<text x="${Number(W + 8)}" y="${Number(Ry + 4)}" font-size="10" font-weight="600" fill="${R.over ? '#d23c3c' : '#5d656f'}">ряд ${Number(i + 1)}</text><text x="${Number(W + 8)}" y="${Number(Ry + 16)}" font-size="9" fill="${R.over ? '#d23c3c' : '#5d656f'}">${fmtNum(R.used, R.used % 1 ? 1 : 0)}/${Number(L.per)} мод.</text>`;
     if (R.over)
       s += `<rect x="${Number(x1 - 3)}" y="${Number(Ry - 50)}" width="${Number(x2 - x1 + 6)}" height="100" fill="none" stroke="#d23c3c" stroke-width="1.5" stroke-dasharray="4 3"/>`;
     // the end stops of the rail at both ends of the devices
@@ -75243,7 +75323,7 @@ function renderPanelAsm(el) {
   const ck = (id, k, t) =>
     `<label class="fl mep-fl"><input type="checkbox" id="${id}" ${P_.head[k] ? 'checked' : ''}>${t}</label>`;
   el.innerHTML = `<p class="hint">Аппараты в масштабе 1:1 по модулю 17,5 мм (промежутки между рядами и боковые каналы для проводов на схеме раздвигаются): перетаскивайте аппараты мышью между местами и рядами, щёлкните — чтобы изменить. Палитра слева добавляет аппарат в выбранный ряд. Та же модель стоит в сцене у устройства «Щит»${pd.length ? '' : ' (сейчас в проекте его нет — поставьте инструментом «Щит» в разделе Инженерия)'}. Размеры корпусов — по чертежам образцов.</p>
-  <div class="kpis"><div class="kpi"><b>${fmtNum(sz.used, 1)}</b><span>модулей занято</span></div><div class="kpi"><b>${escNum(L.box)}</b><span>модулей в корпусе</span></div><div class="kpi"><b>${fmtNum(L.W, 1)}×${fmtNum(L.H, 1)}×${fmtNum(L.D, 1)}</b><span>${esc(boxArt(L.rec))}, мм</span></div><div class="kpi"><b class="${over.length ? 'bad' : ''}">${over.length ? 'ряд ' + over.join(', ') : 'нет'}</b><span>перегрузка рядов</span></div></div>
+  <div class="kpis"><div class="kpi"><b>${fmtNum(sz.used, 1)}</b><span>модулей занято</span></div><div class="kpi"><b>${escNum(L.box)}</b><span>модулей в корпусе</span></div><div class="kpi"><b>${[L.W, L.H, L.D].map(v => fmtNum(v, v % 1 ? 1 : 0)).join('×')}</b><span>${esc(boxArt(L.rec))}, мм</span></div><div class="kpi"><b class="${over.length ? 'bad' : ''}">${over.length ? 'ряд ' + over.join(', ') : 'нет'}</b><span>перегрузка рядов</span></div></div>
   <div class="btnrow mep-row"><label class="fl mep-fl">Тип <select id="pnMount">${Object.entries(PMOUNT)
     .map(([k, v]) => `<option value="${k}" ${P_.mount === k ? 'selected' : ''}>${v}</option>`)
     .join('')}</select></label>
@@ -81740,7 +81820,7 @@ function wallPie3D(t) {
       if (c.step) step = c.step;
       const pn = c.prof ? c.prof.n.split(' + ')[0] : isPP ? 'Профиль ПП 60/27' : `Профиль стоечный ПС ${pr}/50`;
       tag(pn);
-      // Knauf sections (frame-parts.js: ПС on the stud pitch, ПП 60/27 for linings); the boxes are the stand-in until the models load
+      // the sections of the profiles (frame-parts.js: ПС on the stud pitch, ПП 60/27 for linings); the boxes are the stand-in until the models load
       const wallSide = Math.sign(sec[sec.length - 1].y0 - y0) || 1;
       for (let x = 120; x < Lw - 40; x += step) {
         if (
@@ -187268,9 +187348,10 @@ for (const [id, v] of Object.entries(SND_WALLS)) CTPL[id] = { n: v.n, ac: id, la
  *
  * Checks of the building block (docs/validation.js runs them): niches deeper than the wall, wall height and brackets, sheet joints,
  * door leaves, openings in load-bearing walls, curtain walls, loads, reinforcement tubes, hanging bodies, stairs, glass and openings,
- * clashes of the structure with the openings (struct-clash), service hatches, slab passages.
- * Orders of the rules: 20, 38, 50–56, 76, 80, 82, 91, 93, 98 (one list for all blocks, see docs/validation.js).
+ * clashes of the structure with the openings (struct-clash), hangers of a ceiling on its connectors (ceil-hangers), service hatches, slab passages.
+ * Orders of the rules: 20, 38, 50–56, 76, 78, 80, 82, 91, 93, 98 (one list for all blocks, see docs/validation.js).
  */
+
 
 
 
@@ -187573,6 +187654,15 @@ checkRule('gbody', {
 });
 
 checkRule('struct-clash', { order: 76, run: ({ add }) => structClashIssues(add) });
+checkRule('ceil-hangers', {
+  order: 78,
+  run({ add: add_ }) {
+    for (const e of S.ents) {
+      const t = e.type === 'ceil' && visible(e) ? ceilHangNote(e) : '';
+      if (t) add_(e, 'warn', t);
+    }
+  }
+});
 checkRule('hatches', { order: 80, run: ({ add }) => hatchIssues(add) });
 checkRule('slab-passages', { order: 82, run: ({ add }) => slabPassIssues(add) });
 
@@ -200589,7 +200679,7 @@ function studFitRow(w) {
 /**
  * blocks/building/walls/frame-parts.js
  *
- * Knauf frame parts from manufacturer models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the
+ * Parts of plasterboard frames from models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the
  * generator extrudes the section to any length, core/profile.js) and the U-shaped direct hanger (models/src/building/hanger).
  * Every function returns false while the model is not loaded (the load starts) — the caller then draws its simple stand-in.
  * Units: mm.
@@ -200874,8 +200964,6 @@ function cross2Put(mb, x, y, z, dx, dy) {
 }
 /** Lift of the clamp over the web of the profile, mm: the slots of its head (20.6…23) hold the edge of the lip of ПП 60/27 (23.6) from below. */
 const CLAMP_UP = 3;
-/** The lower end of the rod in the clamp over the bottom of its head, mm: 4 mm under the hole of the lower wing (44, by the scheme of the table). */
-const ROD_LOW = 40;
 /**
  * Hanger with a clamp for ПП 60×27 (the schemes of the table) on a rod: (x, y) — the axis of the rod, z — the web of the profile, (dx, dy) — the unit vector along the profile (the
  * plate stands across it). Returns false while the model is not loaded.
@@ -200898,7 +200986,7 @@ function clampPut(mb, x, y, z, dx, dy) {
 function rodPut(mb, x, y, zTop, zWeb) {
   const H = 50 + ROD_EYE_H, // the model: the stub 50 + the drop-shaped eye
     q = modelParts(FRAME_MODELS.rod, ['eye', 'mid']),
-    zLow = zWeb + CLAMP_UP + ROD_LOW;
+    zLow = zTop - ROD_EYE_H - rodNeed(zTop - zWeb);
   if (!q) return false;
   const f = { o: [x, y, zTop - H], x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
   const bar = n => zTop - H > zLow + 0.5 && mb.tube([x, y, zLow], [x, y, zTop - H], 2, '#9aa1a9', n);
@@ -201335,13 +201423,16 @@ function barPlan(pieces, opt = {}) {
 }
 /**
  * Hanger with a clamp for ПП 60×27 and its rod (TU 25.11.23-003-19209435-2017, the table of the owner 2026-12-13): the rod Ø4 is made in a fixed series
- * ROD_SERIES (250 / 500 / 750 / 1000 — the owner's rule: an intermediate length takes the longer rod and it is cut to size). The hole of the clamp for the rod is at
- * CLAMP_HOLE_Z above the web of the profile, the eye of the rod is ROD_EYE_H high and lies on the slab.
+ * ROD_SERIES (250 / 500 / 750 / 1000 — the owner's rule: an intermediate length takes the longer rod and it is cut to size). The rod goes through the wings of the
+ * clamp down to ROD_LOW_Z above the web of the profile, the eye of the rod is ROD_EYE_H high and lies on the slab.
  */
 const ROD_SERIES = [250, 500, 750, 1000];
-/** Height of the rod hole of the clamp above the web of the profile, mm (by the scheme of the clamp) and the height of the eye of the rod, mm (the drawing of the rod: the drop-shaped eye 17 across × 21 along). */
-const CLAMP_HOLE_Z = 66;
+/** The lower end of the rod over the web of the profile, mm: the clamp stands 3 mm over the web (its head holds the lips of the profile), the hole of its lower wing is at 44 by the scheme of the table, the rod goes 4 mm through it: 3 + 44 − 4. */
+const ROD_LOW_Z = 43;
+/** The height of the eye of the rod, mm (the drawing of the rod: the drop-shaped eye 17 across × 21 along). */
 const ROD_EYE_H = 21;
+/** The length (mm, without the eye) of the rod for a gap g (mm, from the web of the profile to the slab): one rule for the 3D and the specification. */
+const rodNeed = g => g - ROD_EYE_H - ROD_LOW_Z;
 /**
  * The longest gap (from the web of the profile to the slab, mm) a direct hanger still reaches, from the geometry of its model: the lowest hole Ø4 of the leg
  * (its centre `holeLow` from the base, `holeD`) must lie wholly on the flange of the profile (`flange`, the model of the ПП): flange top = gap − flange ≤ holeLow − holeD / 2.
@@ -201359,7 +201450,7 @@ function directReach(hangerMeta, ppMeta) {
 function hangerFor(always, g, reach) {
   const kind = always || !(g <= reach) ? 'clamp' : 'direct';
   if (kind === 'direct') return { kind, rod: null };
-  const need = g - ROD_EYE_H - CLAMP_HOLE_Z;
+  const need = rodNeed(g);
   const len = ROD_SERIES.find(l => l >= need) || ROD_SERIES[ROD_SERIES.length - 1];
   return { kind, rod: { need, len, cut: Math.max(0, len - need), over: need > ROD_SERIES[ROD_SERIES.length - 1] } };
 }
@@ -229072,7 +229163,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 355456,
+    o: 122088,
     n: 15048
   },
   {
@@ -229125,7 +229216,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 370504,
+    o: 137136,
     n: 14344
   },
   {
@@ -230236,7 +230327,7 @@ const LIBMODELS = [
     ],
     pk: 'electrical-din-4',
     o: 129812,
-    n: 7164
+    n: 7160
   },
   {
     id: 'em-av-3p',
@@ -230345,7 +230436,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 136976,
+    o: 136972,
     n: 9400
   },
   {
@@ -230481,7 +230572,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 146376,
+    o: 146372,
     n: 11532
   },
   {
@@ -230565,8 +230656,8 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 157908,
-    n: 6804
+    o: 157904,
+    n: 6800
   },
   {
     id: 'em-avdt-2',
@@ -230650,7 +230741,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 164712,
+    o: 164704,
     n: 7216
   },
   {
@@ -230735,7 +230826,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 171928,
+    o: 171920,
     n: 7644
   },
   {
@@ -230819,7 +230910,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 179572,
+    o: 179564,
     n: 4700
   },
   {
@@ -230903,7 +230994,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 184272,
+    o: 184264,
     n: 4688
   },
   {
@@ -230987,7 +231078,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 188960,
+    o: 188952,
     n: 5072
   },
   {
@@ -231071,7 +231162,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 194032,
+    o: 194024,
     n: 5064
   },
   {
@@ -231155,7 +231246,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 199096,
+    o: 199088,
     n: 5064
   },
   {
@@ -231239,7 +231330,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 204160,
+    o: 204152,
     n: 5052
   },
   {
@@ -231323,7 +231414,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 209212,
+    o: 209204,
     n: 7172
   },
   {
@@ -231407,7 +231498,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 216384,
+    o: 216376,
     n: 6492
   },
   {
@@ -231452,7 +231543,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 222876,
+    o: 222868,
     n: 3460
   },
   {
@@ -231536,7 +231627,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 226336,
+    o: 226328,
     n: 5400
   },
   {
@@ -231594,7 +231685,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 231736,
+    o: 231728,
     n: 4556
   },
   {
@@ -231678,7 +231769,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 236292,
+    o: 236284,
     n: 6324
   },
   {
@@ -231736,7 +231827,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 242616,
+    o: 242608,
     n: 4644
   },
   {
@@ -231793,7 +231884,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 247260,
+    o: 247252,
     n: 4592
   },
   {
@@ -231851,7 +231942,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 251852,
+    o: 251844,
     n: 2632
   },
   {
@@ -231909,7 +232000,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 254484,
+    o: 254476,
     n: 2500
   },
   {
@@ -231967,7 +232058,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 256984,
+    o: 256976,
     n: 5916
   },
   {
@@ -232051,7 +232142,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 262900,
+    o: 262892,
     n: 6664
   },
   {
@@ -232187,7 +232278,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 269564,
+    o: 269556,
     n: 9532
   },
   {
@@ -232271,7 +232362,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 279096,
+    o: 279088,
     n: 9008
   },
   {
@@ -232284,14 +232375,14 @@ const LIBMODELS = [
     name: 'Кросс-модуль 1 полюс',
     def: false,
     file: 'em-kr-1p.kmb',
-    bbox: [0, -50.4, -42.5, 27, 3, 42.5],
-    tris: 60,
+    bbox: [0, -45.55, -38.55, 27, 4.7, 39.45],
+    tris: 402,
     parts: ['near', 'mid', 'far'],
     meta: {
       mod: 1.5,
       poles: 1,
       w: 27,
-      z: [-42, 40],
+      z: [-38.55, 32.45],
       rail: {
         z: 0,
         y: 0,
@@ -232299,10 +232390,172 @@ const LIBMODELS = [
         h: 5.5
       }
     },
-    ports: [],
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [7.7, -9.3, 31.45],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 1: окно 8.8×8.8 мм',
+        size: [8.8, 8.8],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [13.5, -29.8, -37.05],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 1: окно 6.6×6.6 мм',
+        size: [6.6, 6.6],
+        depth: 8,
+        pole: 0
+      }
+    ],
     pk: 'electrical-din-4',
-    o: 288104,
-    n: 1616
+    o: 288096,
+    n: 6728
+  },
+  {
+    id: 'em-kr-4p',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Кросс-модуль 4 полюса',
+    def: false,
+    file: 'em-kr-4p.kmb',
+    bbox: [0, -44.7, -52.05, 71, 4.7, 45.55],
+    tris: 660,
+    parts: ['near', 'mid', 'far'],
+    meta: {
+      mod: 4,
+      poles: 4,
+      w: 71,
+      z: [-52.05, 45.55],
+      rail: {
+        z: 0,
+        y: 0,
+        w: 35,
+        h: 5.5
+      }
+    },
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [8.4, -13.3, 45.55],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 1: окно 7×7 мм',
+        size: [7, 7],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [8.4, -26.9, -48.25],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 1: окно 5.8×5.8 мм',
+        size: [5.8, 5.8],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 't1',
+        s: 'terminal',
+        d: 0,
+        p: [26.9, -13.3, 45.55],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 2: окно 7×7 мм',
+        size: [7, 7],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 'b1',
+        s: 'terminal',
+        d: 0,
+        p: [26.9, -26.9, -48.25],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 2: окно 5.8×5.8 мм',
+        size: [5.8, 5.8],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 't2',
+        s: 'terminal',
+        d: 0,
+        p: [44.7, -13.3, 45.55],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 3: окно 7×7 мм',
+        size: [7, 7],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 'b2',
+        s: 'terminal',
+        d: 0,
+        p: [44.7, -26.9, -48.25],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 3: окно 7×7 мм',
+        size: [7, 7],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 't3',
+        s: 'terminal',
+        d: 0,
+        p: [62.6, -13.3, 45.55],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 4: окно 7×7 мм',
+        size: [7, 7],
+        depth: 8,
+        pole: 3
+      },
+      {
+        id: 'b3',
+        s: 'terminal',
+        d: 0,
+        p: [62.6, -26.9, -48.25],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 4: окно 5.8×5.8 мм',
+        size: [5.8, 5.8],
+        depth: 8,
+        pole: 3
+      }
+    ],
+    pk: 'electrical-din-4',
+    o: 294824,
+    n: 11380
   },
   {
     id: 'em-kt-5',
@@ -232359,7 +232612,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 289720,
+    o: 306204,
     n: 3432
   },
   {
@@ -232404,8 +232657,8 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 293152,
-    n: 4240
+    o: 309636,
+    n: 4236
   },
   {
     id: 'em-pu-2',
@@ -232449,8 +232702,8 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 297392,
-    n: 4880
+    o: 313872,
+    n: 4876
   },
   {
     id: 'em-pv-1p',
@@ -232507,7 +232760,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 302272,
+    o: 318748,
     n: 5764
   },
   {
@@ -232591,8 +232844,8 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 308036,
-    n: 8392
+    o: 324512,
+    n: 8388
   },
   {
     id: 'em-pv-3p',
@@ -232701,8 +232954,8 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 316428,
-    n: 7236
+    o: 332900,
+    n: 7232
   },
   {
     id: 'em-pv-4p',
@@ -232837,8 +233090,8 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 323664,
-    n: 8564
+    o: 340132,
+    n: 8560
   },
   {
     id: 'em-rf',
@@ -232921,7 +233174,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 332228,
+    o: 348692,
     n: 5536
   },
   {
@@ -233005,7 +233258,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 337764,
+    o: 354228,
     n: 6592
   },
   {
@@ -233063,7 +233316,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 344356,
+    o: 360820,
     n: 5416
   },
   {
@@ -233147,7 +233400,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 349772,
+    o: 366236,
     n: 6352
   },
   {
@@ -233283,7 +233536,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 356124,
+    o: 372588,
     n: 10580
   },
   {
@@ -233342,7 +233595,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 366704,
+    o: 383168,
     n: 3144
   },
   {
@@ -233451,7 +233704,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 369848,
+    o: 386312,
     n: 7004
   },
   {
@@ -233509,7 +233762,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 376852,
+    o: 393316,
     n: 5208
   },
   {
@@ -233593,7 +233846,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 382060,
+    o: 398524,
     n: 6264
   },
   {
@@ -233638,7 +233891,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 388324,
+    o: 404788,
     n: 3616
   },
   {
@@ -233695,7 +233948,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 391940,
+    o: 408404,
     n: 4848
   },
   {
@@ -233753,7 +234006,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 396788,
+    o: 413252,
     n: 5320
   },
   {
@@ -233837,7 +234090,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 402108,
+    o: 418572,
     n: 6488
   },
   {
@@ -233921,7 +234174,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 408596,
+    o: 425060,
     n: 4576
   },
   {
@@ -234006,7 +234259,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 413172,
+    o: 429636,
     n: 4748
   },
   {
@@ -234143,7 +234396,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 417920,
+    o: 434384,
     n: 10232
   },
   {
@@ -234227,7 +234480,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 428152,
+    o: 444616,
     n: 5728
   },
   {
@@ -234311,7 +234564,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 433880,
+    o: 450344,
     n: 6328
   },
   {
@@ -234356,7 +234609,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 440208,
+    o: 456672,
     n: 3884
   },
   {
@@ -234439,7 +234692,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 444092,
+    o: 460556,
     n: 6192
   },
   {
@@ -234469,7 +234722,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-4',
-    o: 450284,
+    o: 466748,
     n: 4352
   },
   {
@@ -234553,7 +234806,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 454636,
+    o: 471100,
     n: 4496
   },
   {
@@ -234637,7 +234890,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 459132,
+    o: 475596,
     n: 5132
   },
   {
@@ -234721,7 +234974,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 464264,
+    o: 480728,
     n: 5132
   },
   {
@@ -234805,7 +235058,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 469396,
+    o: 485860,
     n: 5504
   },
   {
@@ -234889,7 +235142,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 474900,
+    o: 491364,
     n: 8592
   },
   {
@@ -234973,7 +235226,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 483492,
+    o: 499956,
     n: 6444
   },
   {
@@ -235057,7 +235310,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 489936,
+    o: 506400,
     n: 6300
   },
   {
@@ -235141,7 +235394,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 496236,
+    o: 512700,
     n: 6696
   },
   {
@@ -235224,8 +235477,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 502932,
+    pk: 'electrical-din-5',
+    o: 0,
     n: 6988
   },
   {
@@ -235308,8 +235561,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 509920,
+    pk: 'electrical-din-5',
+    o: 6988,
     n: 7908
   },
   {
@@ -235392,8 +235645,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 517828,
+    pk: 'electrical-din-5',
+    o: 14896,
     n: 6372
   },
   {
@@ -235478,7 +235731,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 0,
+    o: 21268,
     n: 8044
   },
   {
@@ -235549,7 +235802,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 8044,
+    o: 29312,
     n: 5920
   },
   {
@@ -235646,7 +235899,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 13964,
+    o: 35232,
     n: 7996
   },
   {
@@ -235730,7 +235983,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 21960,
+    o: 43228,
     n: 6012
   },
   {
@@ -235866,7 +236119,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 27972,
+    o: 49240,
     n: 8576
   },
   {
@@ -235950,7 +236203,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 36548,
+    o: 57816,
     n: 7140
   },
   {
@@ -236034,7 +236287,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 43688,
+    o: 64956,
     n: 6552
   },
   {
@@ -236092,8 +236345,8 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 50240,
-    n: 5028
+    o: 71508,
+    n: 5024
   },
   {
     id: 'em-vn-2p',
@@ -236176,8 +236429,8 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 55268,
-    n: 7140
+    o: 76532,
+    n: 7136
   },
   {
     id: 'em-vn-3p',
@@ -236286,8 +236539,8 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 62408,
-    n: 9232
+    o: 83668,
+    n: 9228
   },
   {
     id: 'em-vn-4p',
@@ -236422,8 +236675,8 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 71640,
-    n: 11208
+    o: 92896,
+    n: 11204
   },
   {
     id: 'em-vy-4',
@@ -236506,7 +236759,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 82848,
+    o: 104100,
     n: 6188
   },
   {
@@ -236536,7 +236789,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 89036,
+    o: 110288,
     n: 1064
   },
   {
@@ -236620,7 +236873,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 90100,
+    o: 111352,
     n: 7784
   },
   {
@@ -236664,7 +236917,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 97884,
+    o: 119136,
     n: 2952
   },
   {
@@ -239768,7 +240021,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 384848,
+    o: 151480,
     n: 14040
   },
   {
@@ -239798,7 +240051,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 398888,
+    o: 165520,
     n: 13952
   },
   {
@@ -239828,7 +240081,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 412840,
+    o: 179472,
     n: 13580
   },
   {
@@ -239858,7 +240111,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 426420,
+    o: 193052,
     n: 14100
   },
   {
@@ -239920,7 +240173,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 409500,
+    o: 391300,
     n: 7008
   },
   {
@@ -240043,7 +240296,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 416508,
+    o: 398308,
     n: 668
   },
   {
@@ -240083,7 +240336,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 417176,
+    o: 398976,
     n: 664
   },
   {
@@ -240123,7 +240376,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 417840,
+    o: 399640,
     n: 676
   },
   {
@@ -240163,7 +240416,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 418516,
+    o: 400316,
     n: 676
   },
   {
@@ -240202,7 +240455,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 419192,
+    o: 400992,
     n: 676
   },
   {
@@ -240242,7 +240495,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 419868,
+    o: 401668,
     n: 1088
   },
   {
@@ -240282,7 +240535,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 420956,
+    o: 402756,
     n: 1100
   },
   {
@@ -240322,7 +240575,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 422056,
+    o: 403856,
     n: 1056
   },
   {
@@ -240362,7 +240615,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 423112,
+    o: 404912,
     n: 1088
   },
   {
@@ -240402,7 +240655,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 424200,
+    o: 406000,
     n: 1088
   },
   {
@@ -240442,7 +240695,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 425288,
+    o: 407088,
     n: 3060
   },
   {
@@ -243201,211 +243454,6 @@ const LIBMODELS = [
     pk: 'furniture-kitchob',
     o: 175372,
     n: 114624
-  },
-  {
-    id: 'knauf-hanger-u',
-    section: 'building',
-    type: 'hanger',
-    brand: 'Knauf',
-    series: 'Подвес прямой',
-    art: 'уточнить',
-    name: 'Подвес прямой П-образный перфорированный',
-    def: false,
-    file: 'knauf-hanger-u.kmb',
-    bbox: [-53.05, -15, -0.05, 52.95, 15, 101],
-    tris: 1992,
-    parts: ['hanger'],
-    meta: {
-      base: 106,
-      inner: 104,
-      w: 30,
-      h: 101,
-      t: 1,
-      blank: 304
-    },
-    ports: [],
-    pk: 'building-doorcyl',
-    o: 391300,
-    n: 18200
-  },
-  {
-    id: 'knauf-pn-50x40',
-    section: 'building',
-    type: 'profile',
-    brand: 'Knauf',
-    series: 'ПН (UW) 50/40',
-    art: 'уточнить',
-    name: 'Профиль направляющий ПН 50/40',
-    def: false,
-    file: 'knauf-pn-50x40.kmb',
-    bbox: [0, -24.95, -0.05, 3000, 25.05, 39.95],
-    tris: 22,
-    parts: ['section'],
-    profile: {
-      part: 'section',
-      axis: 'x',
-      len: 3000,
-      w: 50,
-      h: 40,
-      cu: 0.05,
-      cv: 12.28,
-      A: 99.38,
-      Iu: 16913.21,
-      Iv: 43984.25
-    },
-    meta: {
-      kind: 'pn',
-      web: 50,
-      flange: 40,
-      nominal: '50/40',
-      bar: 3000
-    },
-    ports: [],
-    pk: 'building-doorcyl',
-    o: 428348,
-    n: 900
-  },
-  {
-    id: 'knauf-pnp-28x27',
-    section: 'building',
-    type: 'profile',
-    brand: 'Knauf',
-    series: 'ПНП (UD)',
-    art: 'уточнить',
-    name: 'Профиль направляющий потолочный ПНП 28/27',
-    def: false,
-    file: 'knauf-pnp-28x27.kmb',
-    bbox: [-0.05, -13.95, 0, 2999.95, 14.05, 27],
-    tris: 45,
-    parts: ['section'],
-    profile: {
-      part: 'section',
-      axis: 'x',
-      len: 3000,
-      w: 28,
-      h: 27,
-      cu: 0.46,
-      cv: 9.11,
-      A: 42.91,
-      Iu: 3339.07,
-      Iv: 6198.9
-    },
-    meta: {
-      kind: 'pnp',
-      web: 28,
-      flange: 27,
-      nominal: '28/27',
-      bar: 3000
-    },
-    ports: [],
-    pk: 'building-doorcyl',
-    o: 429248,
-    n: 1304
-  },
-  {
-    id: 'knauf-pp-60x27',
-    section: 'building',
-    type: 'profile',
-    brand: 'Knauf',
-    series: 'ПП (CD)',
-    art: 'уточнить',
-    name: 'Профиль потолочный ПП 60/27',
-    def: false,
-    file: 'knauf-pp-60x27.kmb',
-    bbox: [0, -30, 0, 3000, 30, 27],
-    tris: 194,
-    parts: ['section'],
-    profile: {
-      part: 'section',
-      axis: 'x',
-      len: 3000,
-      w: 60,
-      h: 27,
-      cu: 0,
-      cv: 8.88,
-      A: 78.41,
-      Iu: 7595.3,
-      Iv: 45829.84
-    },
-    meta: {
-      kind: 'pp',
-      web: 60,
-      flange: 27,
-      nominal: '60/27',
-      bar: 3000
-    },
-    ports: [],
-    pk: 'building-doorcyl',
-    o: 430552,
-    n: 3920
-  },
-  {
-    id: 'knauf-ps-50x50',
-    section: 'building',
-    type: 'profile',
-    brand: 'Knauf',
-    series: 'ПС (CW) 50/50',
-    art: 'уточнить',
-    name: 'Профиль стоечный ПС 50/50',
-    def: false,
-    file: 'knauf-ps-50x50.kmb',
-    bbox: [0, -24.3, -0.05, 3000, 24.2, 48.45],
-    tris: 57,
-    parts: ['section'],
-    profile: {
-      part: 'section',
-      axis: 'x',
-      len: 3000,
-      w: 48.5,
-      h: 48.5,
-      cu: -0.08,
-      cv: 18.39,
-      A: 163.47,
-      Iu: 47493.92,
-      Iv: 70856.32
-    },
-    meta: {
-      kind: 'ps',
-      web: 48.5,
-      flange: 48.5,
-      nominal: '50/50',
-      bar: 3000
-    },
-    ports: [],
-    pk: 'building-doorcyl',
-    o: 434472,
-    n: 1492
-  },
-  {
-    id: 'knsh-4x7',
-    section: 'electrical',
-    type: 'din',
-    brand: 'уточнить',
-    series: 'КНШ (кросс-модуль)',
-    art: 'КНШ 4х7',
-    name: 'Кросс-модуль КНШ 4х7 (4 шины)',
-    def: false,
-    file: 'knsh-4x7.kmb',
-    bbox: [0, -50, -44.65, 65.05, 0, 44.65],
-    tris: 23940,
-    parts: ['body'],
-    meta: {
-      kinds: ['cross'],
-      mod: 4,
-      w: 65,
-      from: 'КНШ+4х7',
-      rail: {
-        z: 0.45,
-        y: -6.5,
-        w: 35.38,
-        h: 3.64,
-        plane: -2.86
-      }
-    },
-    ports: [],
-    pk: 'electrical-din-5',
-    o: 100836,
-    n: 254620
   },
   {
     id: 'komfovent-r400f',
@@ -279331,8 +279379,8 @@ const LIBMODELS = [
 /** The packs of the geometry files (dist/models/<name>.pak, gzip of the raw KMB1 files one after another): raw length n and sha256 prefix h; a record's place in its pack is pk, o (offset), n (length). */
 const LIBPACKS = {
   'building-doorcyl': {
-    n: 435964,
-    h: '94a7f71218d58def'
+    n: 410148,
+    h: 'b4777a0fed7e2f8c'
   },
   'electrical-backbox': {
     n: 523756,
@@ -279351,12 +279399,12 @@ const LIBPACKS = {
     h: 'd7e2e0c7756782bf'
   },
   'electrical-din-4': {
-    n: 524200,
-    h: '73b462d65ac5b505'
+    n: 519396,
+    h: '0a82f5d7a519d1b4'
   },
   'electrical-din-5': {
-    n: 440520,
-    h: '96ef07997ac61167'
+    n: 207152,
+    h: '29b807d109a285c3'
   },
   'electrical-lug': {
     n: 494016,
@@ -284851,7 +284899,7 @@ function duct3D(mb, xa, xb, zc, yB) {
   mb.lod('');
 }
 /** Colours of the front of the devices on the drawing (2D): the face, the windows of the clamps, the lever, the plate with the short name of the kind (`short` of its record). */
-const DIN_LOOK = { face: '#ffffff', side: '#dfe2e6', lever: '#8d959e', acc: '#6f7780' };
+const DIN_LOOK = { face: '#ffffff', side: '#dfe2e6', lever: '#23272b', acc: '#6f7780' };
 /**
  * A clamp of the front view, like on the device: the square window of the clamp and the big screw head with a cross slot (Pozidriv)
  * in it; (x, y) — the centre of the screw, s — the side of the window, mm; win — the colour of the window.
@@ -284944,7 +284992,7 @@ function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
   const q = dinKind(k) || {},
     L = q.look || 'box',
     lk = { ...DIN_LOOK, plate: q.short || '', series: dinArt(m) };
-  const lever = lk.lever || hc;
+  const lever = q.lev || lk.lever || hc;
   if (L === 'blank')
     return (
       `<rect x="${Number(X + 0.4)}" y="${Number(Y + 18)}" width="${Number(w - 0.8)}" height="54" rx="2" fill="#d8dbdf" stroke="${on ? '#3b78e7' : '#8b939d'}" stroke-width="${on ? 2 : 0.6}"/>` +

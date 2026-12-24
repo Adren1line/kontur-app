@@ -1678,7 +1678,7 @@ export function gklFrame3D(w, exp = 0, cuts) {
           { whole: true }
         );
       const put = () =>
-        // the section of the Knauf stud (model); the box C-section is the stand-in while the model is not loaded
+        // the section of the stud (model); the box C-section is the stand-in while the model is not loaded
         studPut(mb, st.x, st.dir, y0, y1, st.z0, st.z1, stTag) ||
         profC(mb, st.x, st.dir, y0, y1, st.z0, st.z1, st.kind === 'join' ? '#c6ccd3' : steel);
       if (ph.length) {

@@ -19,27 +19,28 @@ Catalogue for custom wall and lining types («Конструктор»): sheet b
 | `frameMaxH` | 236 | в | Max height of a frame: catalogue value for step 600 and one board per side, corrected for step and boards |
 | `CTPL` | 243 | э | Ready-made stacks for the constructor (templates) (shell 1) |
 
-### src/blocks/building/checks-building.js (338 строк)
+### src/blocks/building/checks-building.js (348 строк)
 
 Checks of the building block (docs/validation.js runs them): niches deeper than the wall, wall height and brackets, sheet joints, door leaves, openings in load…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `wallsOverlapLen` | 32 | — | Length (mm) of the stretch two straight walls share when they lie one on another (axes within half the thinner wall, parallel, same heights… |
-| `checkRule('wall-niches')` | 52 | — | порядок 20 |
-| `checkRule('door-window')` | 89 | — | the walk over the visible elements (sweep 'ents'): one branch per element type, see the other checks-*.js for the rest |
-| `checkRule('openings-overlap')` | 114 | — | two openings of one wall that overlap (the placing commands never do it; the properties and the grips can) |
-| `checkRule('wall-on-wall')` | 138 | — | one wall on top of another: they run along one line and share a stretch longer than 50 mm |
-| `checkRule('wall')` | 155 | — | порядок 50 |
-| `checkRule('load')` | 262 | — | порядок 52 |
-| `checkRule('reinf')` | 279 | — | порядок 54 |
-| `checkRule('gbody')` | 293 | — | порядок 56 |
-| `checkRule('struct-clash')` | 310 | — | порядок 76 |
-| `checkRule('hatches')` | 311 | — | порядок 80 |
-| `checkRule('slab-passages')` | 312 | — | порядок 82 |
-| `checkRule('opening')` | 315 | — | the walk over all elements (sweep 'misc'): the checklists of the opening, glass and the other types, see checks-electrical.js etc. |
-| `checkRule('glass')` | 323 | — | порядок 93 |
-| `checkRule('stairs')` | 332 | — | порядок 98 |
+| `wallsOverlapLen` | 33 | — | Length (mm) of the stretch two straight walls share when they lie one on another (axes within half the thinner wall, parallel, same heights… |
+| `checkRule('wall-niches')` | 53 | — | порядок 20 |
+| `checkRule('door-window')` | 90 | — | the walk over the visible elements (sweep 'ents'): one branch per element type, see the other checks-*.js for the rest |
+| `checkRule('openings-overlap')` | 115 | — | two openings of one wall that overlap (the placing commands never do it; the properties and the grips can) |
+| `checkRule('wall-on-wall')` | 139 | — | one wall on top of another: they run along one line and share a stretch longer than 50 mm |
+| `checkRule('wall')` | 156 | — | порядок 50 |
+| `checkRule('load')` | 263 | — | порядок 52 |
+| `checkRule('reinf')` | 280 | — | порядок 54 |
+| `checkRule('gbody')` | 294 | — | порядок 56 |
+| `checkRule('struct-clash')` | 311 | — | порядок 76 |
+| `checkRule('ceil-hangers')` | 312 | — | порядок 78 |
+| `checkRule('hatches')` | 321 | — | порядок 80 |
+| `checkRule('slab-passages')` | 322 | — | порядок 82 |
+| `checkRule('opening')` | 325 | — | the walk over all elements (sweep 'misc'): the checklists of the opening, glass and the other types, see checks-electrical.js etc. |
+| `checkRule('glass')` | 333 | — | порядок 93 |
+| `checkRule('stairs')` | 342 | — | порядок 98 |
 
 ### src/blocks/building/doc-api.js (35 строк)
 
@@ -505,7 +506,7 @@ Window configurator model
 | `hingeAtHigh` | 354 | э | (view2d 1) |
 | `migrate.step(order 31)` | 356 | — |  |
 
-### src/blocks/building/slabs/ceilings.js (1249 строк)
+### src/blocks/building/slabs/ceilings.js (1325 строк)
 
 Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 
@@ -525,16 +526,19 @@ Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 | `ceilRot` | 261 | — |  |
 | `polyHits` | 267 | — | Intervals [x0, x1] of the line at y inside the loops (even–odd: the outline and its holes) |
 | `swapXY` | 280 | — |  |
-| `ceilLayout` | 286 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
-| `drawCeilPlan` | 428 | — |  |
-| `ceilCaption` | 483 | — | The two caption lines of a ceiling on the plan («Натяжной · матовое», «низ +2700»): text and screen point of each, the font; null when the… |
-| `buildCeil3` | 502 | — |  |
-| `clipRect` | 534 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
-| `ceilHanger` | 563 | — | The hanger of a frame ceiling by the gap: { gap (mm, from the web of the main profile to the slab), reach, kind: 'direct' \| 'clamp', rod } |
-| `buildCeilParts3` | 570 | — |  |
-| `ceilBoardQ` | 731 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
-| `XT.ceil` | 755 | — |  |
-| `stretchLights` | 1244 | — |  |
+| `hangClear` | 284 | — | The clear distance (mm) between the middles of a hanger and of a connector of the frame of the ceiling e, along the base profile: half of b… |
+| `hangShift` | 298 | — | Moves the hangers of one base profile off the connectors |
+| `ceilHangNote` | 330 | в | Remark of the check about the hangers of a frame ceiling left on connectors ('' — there are none): no free place within HANG_MOVE at the st… |
+| `ceilLayout` | 344 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
+| `drawCeilPlan` | 504 | — |  |
+| `ceilCaption` | 559 | — | The two caption lines of a ceiling on the plan («Натяжной · матовое», «низ +2700»): text and screen point of each, the font; null when the… |
+| `buildCeil3` | 578 | — |  |
+| `clipRect` | 610 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
+| `ceilHanger` | 639 | — | The hanger of a frame ceiling by the gap: { gap (mm, from the web of the main profile to the slab), reach, kind: 'direct' \| 'clamp', rod } |
+| `buildCeilParts3` | 646 | — |  |
+| `ceilBoardQ` | 807 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
+| `XT.ceil` | 831 | — |  |
+| `stretchLights` | 1320 | — |  |
 
 ### src/blocks/building/slabs/floor-parts-ui.js (645 строк)
 
@@ -1137,9 +1141,9 @@ The bodies of the engineering routes (pipes, assemblies, risers, ducts, lines of
 | `stayStuds` | 622 | э | The studs of a framed wall that never give way to a route (under a joint of the sheets, at the ends, at the openings, at the adjoining wall… (plumbing 2, electrical 1) |
 | `studFitRow` | 640 | в | The remark about the fitted studs for the properties of the wall |
 
-### src/blocks/building/walls/frame-parts.js (333 строк)
+### src/blocks/building/walls/frame-parts.js (331 строк)
 
-Knauf frame parts from manufacturer models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the generator extrudes the section to…
+Parts of plasterboard frames from models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the generator extrudes the section to a…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
@@ -1162,9 +1166,9 @@ Knauf frame parts from manufacturer models: the sections of the profiles ПС / 
 | `liningTrackPut` | 252 | э | Lining track ПНП 28/27 on the floor: the web (28 wide across, centre yc) on the plane z, the flanges 27 mm up, along x from x0 to x1 (views 1) |
 | `crabPut` | 264 | в | One-level connector «краб» (the drawing of ООО «Металлист») as it stands on the crossing of two ПП: the middle of the plate over the point… |
 | `cross2Put` | 276 | в | Two-level connector of the frame П112 on the crossing of two ПП at (x, y): the plane of the joint of the profiles is z, the upper profile r… |
-| `clampPut` | 295 | в | Hanger with a clamp for ПП 60×27 (the schemes of the table) on a rod: (x, y) — the axis of the rod, z — the web of the profile, (dx, dy) —… |
-| `rodPut` | 310 | в | Rod Ø4 with an eye from the slab (the top of the eye at zTop) down through the wings of the clamp that stands on the web zWeb: the model gi… |
-| `trackNailPut` | 325 | в | Dowel-nail of the edge track of a ceiling at the point p of the web, `n` — the unit vector from the wall into the room, tag — name of the p… |
+| `clampPut` | 293 | в | Hanger with a clamp for ПП 60×27 (the schemes of the table) on a rod: (x, y) — the axis of the rod, z — the web of the profile, (dx, dy) —… |
+| `rodPut` | 308 | в | Rod Ø4 with an eye from the slab (the top of the eye at zTop) down through the wings of the clamp that stands on the web zWeb: the model gi… |
+| `trackNailPut` | 323 | в | Dowel-nail of the edge track of a ceiling at the point p of the web, `n` — the unit vector from the wall into the room, tag — name of the p… |
 
 ### src/blocks/building/walls/frame-shift.js (186 строк)
 

@@ -58,7 +58,7 @@ import {
   trackNailPut
 } from '../walls/frame-parts.js';
 import { SH_T, SH_W } from '../walls/gkl-sheets.js';
-import { CLAMP_HOLE_Z, barPlan, directReach, hangerFor, profMass } from '../walls/profile-stock.js';
+import { ROD_LOW_Z, barPlan, directReach, hangerFor, profMass } from '../walls/profile-stock.js';
 import { SHEETS } from '../walls/wall-types.js';
 import { prismL } from '../walls/walls.js';
 import { cuttersIn, zoneMinusCutters } from './plan-cutters.js';
@@ -278,10 +278,68 @@ function polyHits(loops, y) {
   return out;
 }
 const swapXY = p => P(p.y, p.x);
+/** A hanger is moved off a connector by this much at most, mm (the owner, 2026-12-24). */
+const HANG_MOVE = 100;
+/** The clear distance (mm) between the middles of a hanger and of a connector of the frame of the ceiling e, along the base profile: half of both by the models of the parts and 1 mm. */
+function hangClear(e) {
+  const half = (id, k, d) => {
+    const b = (profileInfo(id) || {}).bbox;
+    return b ? Math.max(-b[k], b[k + 3]) : d;
+  };
+  const conn = e.sys === 'П112' ? half('gp-cross-2l', 0, 29) : half('gp-crab-pp', 0, 74);
+  return conn + (ceilHanger(e).kind === 'clamp' ? half('gp-clamp-hanger', 0, 19.4) : half('gp-hanger-u', 1, 15)) + 1;
+}
+/**
+ * Moves the hangers of one base profile off the connectors. xs — their places by the step (rising), cross — the connectors, need — the clear distance to a connector (hangClear),
+ * step — the largest distance between neighbours, lo … hi — the bounds of a moved hanger. A hanger goes by HANG_MOVE at most to the nearest free place; the neighbours follow it only
+ * as far as the step asks, by the same limit; the first one goes no farther from the wall. Of all such places the smallest sum of the shifts is taken. A hanger that has no free
+ * place stays where it was with `clash` (the check ceil-hangers says it). The number of the hangers does not change. Returns [{ x, clash }].
+ */
+function hangShift(xs, cross, need, step, lo, hi) {
+  const busy = x => cross.some(c => Math.abs(c - x) < need - 1e-6);
+  if (!xs.some(busy)) return xs.map(x => ({ x, clash: false }));
+  const E = 1e-6,
+    n = xs.length;
+  // the places worth trying: the place by the step, the free edges next to the connectors, and the places that keep the step to such a place of a neighbour
+  const C = xs.map(x => new Set([x, ...cross.flatMap(c => [c - need, c + need])]));
+  const fit = (i, x) => x === xs[i] || (Math.abs(x - xs[i]) <= HANG_MOVE + E && x >= lo && x <= hi && (i || x < xs[0]));
+  for (let i = 0; i < n; i++) C[i] = new Set([...C[i]].filter(x => fit(i, x)));
+  for (let i = 1; i < n; i++) for (const x of C[i - 1]) if (fit(i, x + step)) C[i].add(x + step);
+  for (let i = n - 2; i >= 0; i--) for (const x of C[i + 1]) if (fit(i, x - step)) C[i].add(x - step);
+  // the best chain: the fewest hangers left on connectors, then the smallest sum of the shifts
+  let best = [];
+  for (let i = 0; i < n; i++) {
+    const now = [];
+    for (const x of C[i]) {
+      const clash = busy(x);
+      if (clash && x !== xs[i]) continue;
+      const cost = (clash ? 1e7 : 0) + Math.abs(x - xs[i]);
+      let q = i ? null : { cost, way: [{ x, clash }] };
+      for (const p of best) {
+        const d = x - p.way[i - 1].x;
+        if (d > step + E || d < 1) continue;
+        if (!q || p.cost + cost < q.cost - E) q = { cost: p.cost + cost, way: [...p.way, { x, clash }] };
+      }
+      if (q) now.push(q);
+    }
+    best = now;
+  }
+  return best.reduce((a, b) => (b.cost < a.cost - E ? b : a)).way;
+}
+/** Remark of the check about the hangers of a frame ceiling left on connectors ('' — there are none): no free place within HANG_MOVE at the step of the hangers. */
+export function ceilHangNote(e) {
+  if (e.kind !== 'gkl') return '';
+  const r = ceilLayout(e),
+    n = r.hang.filter(h => h.clash).length;
+  return n
+    ? `Потолок ${e.sys}: ${n} из ${r.hang.length} подвесов попадают на ${e.sys === 'П112' ? 'двухуровневый соединитель' : 'краб'} — сдвинуть их до ${HANG_MOVE} мм с шагом не больше ${e.stepH || 900} мм нельзя. Измените шаг подвесов или несущих профилей.`
+    : '';
+}
 /**
  * Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers. Holes (cut-outs inside) are taken off the
  * area and the sheets and no profile runs through them; a cut-out with a frame (a curtain niche) gets its own edge
  * track with hangers, the main layout stops at it: no stub shorter than 150 mm, no profile within 80 mm of the track.
+ * The hangers stand by the step stepH from the wall and are moved off the connectors (hangShift: h.dx — the shift, h.clash — no free place); every reader of the places takes them from here.
  */
 export function ceilLayout(e) {
   const R = ceilRot(e),
@@ -389,11 +447,29 @@ export function ceilLayout(e) {
   for (let x = x0 + sC / 2; x < x1; x += sC)
     for (const [a, b] of polyHits(pswap, x))
       if (!nearTrack(P(x, a + 30), P(x, b - 30))) r.bear.push([P(x, a + inset(P(x, a))), P(x, b - inset(P(x, b)))]);
+  // a hanger may not stand on a connector: the clear distance between their middles along the base profile
+  const need = hangClear(e);
   for (let y = y0 + sB / 2; y < y1; y += sB)
     for (const [a, b] of polyHits(loops, y)) {
       if (nearTrack(P(a + 30, y), P(b - 30, y))) continue;
       r.base.push([P(a + inset(P(a, y)), y), P(b - inset(P(b, y)), y)]);
-      for (let x = a + 150; x < b; x += sH) r.hang.push(P(x, y));
+      const [c, d] = r.base[r.base.length - 1],
+        xs = [];
+      for (let x = a + 150; x < b; x += sH) xs.push(x);
+      const bars = r.bear.filter(([p, q]) => y > Math.min(p.y, q.y) - 0.5 && y < Math.max(p.y, q.y) + 0.5);
+      hangShift(
+        xs,
+        bars.map(q => q[0].x).filter(x => x > c.x - 0.5 && x < d.x + 0.5),
+        need,
+        sH,
+        a + 50,
+        b - 50
+      ).forEach((h, i) => {
+        const q = P(h.x, y);
+        if (h.x !== xs[i]) q.dx = h.x - xs[i];
+        if (h.clash) q.clash = true;
+        r.hang.push(q);
+      });
     }
   // hangers along the edge track of a niche: every 600 mm at most, from end to end
   for (const f of frame) {
@@ -595,7 +671,7 @@ function buildCeilParts3(e) {
       );
       if (q.length >= 3) prismL(mb, q, z, z + th, scol);
     }
-    // the profiles and the hangers are the sections / the model of Knauf (frame-parts.js); the boxes are the stand-in until they load
+    // the profiles and the hangers are the sections / the models of frame-parts.js; the boxes are the stand-in until they load
     mb.tag('ПП 60/27 несущий');
     for (const [a, b] of r.bear)
       ceilProfPut(mb, a.x, a.y, a.x, b.y, z + th, 'ПП 60/27 несущий') ||
@@ -616,7 +692,7 @@ function buildCeilParts3(e) {
         const okc = clampPut(mb, h.x, h.y, zb, d.x, d.y);
         mb.tag('Тяга подвеса с ушком');
         if (!(okc && rodPut(mb, h.x, h.y, ztop, zb))) {
-          mb.tube([h.x, h.y, zb + CLAMP_HOLE_Z], [h.x, h.y, ztop], 2, '#9aa1a9', 8);
+          mb.tube([h.x, h.y, zb + ROD_LOW_Z], [h.x, h.y, ztop], 2, '#9aa1a9', 8);
           if (!okc) mb.box(h.x - 15, h.y - 15, zb, h.x + 15, h.y + 15, zb + 27, '#6f7883');
         }
         continue;

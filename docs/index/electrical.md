@@ -294,20 +294,20 @@ Modular wiring devices: mechanisms, back boxes, the block panel, keys of switche
 | `migrate.step(order 62)` | 424 | — |  |
 | `migrate.step(order 97)` | 428 | — | the kinds of a box named by the material of the wall → the marks of the library boxes |
 
-### src/blocks/electrical/din-kinds.js (1023 строк)
+### src/blocks/electrical/din-kinds.js (1027 строк)
 
 The devices of the panel as data: one record — one kind (a new device is a new record here and its model in the library, no code)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `DIN_GROUPS` | 16 | в | Groups of the choice of a device: [key, name] |
-| `bus_` | 29 | — | A module of the smart home on a wired bus: the key, the name, the article, its poles and tail, the width, the clamps on top and at the bott… |
-| `auto_` | 47 | — | A device of the automation: the key, the name, the group, the article, its poles, the width, the rating, the designation, the model, the sc… |
-| `DIN_KINDS` | 64 | в | The records of the kinds, in the order of the choice |
-| `dinKind` | 991 | в | The record of a kind |
-| `dinKindAdd` | 993 | — | Adds or replaces records of kinds (the tests; a set of devices loaded as data) |
-| `dinRole` | 1007 | в | Has the kind the role in the wiring of the panel (`role` of its record) |
-| `dinArt` | 1014 | в | The internal article of a device: ЭМ-<kind>-<poles>-<rating>[-<tail>] — ЭМ-АВ-1P-C16, ЭМ-УЗО-2P-40/30-A, ЭМ-АВДТ-1P+N-C16/30; built from th… |
+| `bus_` | 31 | — | A module of the smart home on a wired bus: the key, the name, the article, its poles and tail, the width, the clamps on top and at the bott… |
+| `auto_` | 49 | — | A device of the automation: the key, the name, the group, the article, its poles, the width, the rating, the designation, the model, the sc… |
+| `DIN_KINDS` | 66 | в | The records of the kinds, in the order of the choice |
+| `dinKind` | 995 | в | The record of a kind |
+| `dinKindAdd` | 997 | — | Adds or replaces records of kinds (the tests; a set of devices loaded as data) |
+| `dinRole` | 1011 | в | Has the kind the role in the wiring of the panel (`role` of its record) |
+| `dinArt` | 1018 | в | The internal article of a device: ЭМ-<kind>-<poles>-<rating>[-<tail>] — ЭМ-АВ-1P-C16, ЭМ-УЗО-2P-40/30-A, ЭМ-АВДТ-1P+N-C16/30; built from th… |
 
 ### src/blocks/electrical/din-modules.js (772 строк)
 

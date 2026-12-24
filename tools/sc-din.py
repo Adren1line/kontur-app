@@ -9,6 +9,7 @@ usage: python3 -B tools/sc-din.py [--sc [--step папка]] [--only id,id] [--o
 import json, math, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 WHITE, GREY, DARK, STEEL, SLOT, YEL, PIT = '#f1f1ec', '#dcddd8', '#2f3338', '#8f959b', '#3a3e44', '#f0be1c', '#5d6166'
+LEV, BEAK, SWL = '#23272b', '#3a3f46', '#666a70'      # ручка и клюв автомата — почти чёрные (владелец, 2026-12-24); рычаг рубильника и переключателей — тёмно-серый
 STEP = os.path.abspath(sys.argv[sys.argv.index('--step') + 1]) if '--step' in sys.argv else None      # папка для STEP владельцу
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 D = (0, -1, 0)      # ось d
@@ -194,7 +195,7 @@ def body(m, prof, w, screws=(), holes=(), seams=(), mid=None, lever=None, col=WH
         for x in ([w / 2] if w < 46 else [w / 6, w * 5 / 6]): m.box('near', YEL, x - 5.6, x + 5.6, -5.5, 0, foot, zs[0])
     P = [(-5.5, zs[0]), (sl, zs[0]), (sl, n0), (dmax, n0), (dmax, n1), (sh, n1), (sh, zs[-1]), (-5.5, zs[-1])]
     m.ext('mid', col, P, 0, w, skip=(7,), sc=False)
-    if lever: m.box('mid', lever[5] if len(lever) > 5 else GREY, lever[0], lever[1], lever[2], lever[3], *lever[4])
+    if lever: m.box('mid', lever[5] if len(lever) > 5 else LEV, lever[0], lever[1], lever[2], lever[3], *lever[4])
     m.box('far', col, 0, w, 0, dmax, zs[0], zs[-1])
 
 
@@ -216,9 +217,9 @@ def lever_av(m, x0, x1, n):
     """Клювы полюсов и общая ручка: сечения с вида сбоку (1P — ромб, несколько полюсов — шестигранник)."""
     for i in range(n):
         x = P_ * i + x0
-        m.ext('near', GREY, [(60, -14.8), (62.2, -12.6), (63, -8.4), (62.2, -4.4), (60, -2.3)], x + 3.8, x + 13.8, skip=(4,))
+        m.ext('near', BEAK, [(60, -14.8), (62.2, -12.6), (63, -8.4), (62.2, -4.4), (60, -2.3)], x + 3.8, x + 13.8, skip=(4,))
     h = [(66, -15.2), (62.8, -12.2), (60, -15.2), (63.1, -18)] if n == 1 else [(68.6, -18.2), (66.8, -12.6), (62.6, -12.6), (60.2, -16), (62, -19.8), (66.2, -20.7)]
-    m.ext('near', '#e4e5e0', h, x0 + 0.9, x1 - 0.9)
+    m.ext('near', LEV, h, x0 + 0.9, x1 - 0.9)
 
 
 def breaker(n, holes_d=17.0):
@@ -240,7 +241,7 @@ def rcd(n):
     m.ext('near', GREY, [(59.8, -16.6), (62.4, -14.6), (64.8, -7.5), (64.8, 20.5), (62.8, 22.5), (59.8, 22.5)], 2, 20, skip=(5,), holes=[('f', rect(4.5, -6.8, 17.5, 7.4), 2.5, '#c9cac5', WHITE)])
     m.box('near', '#e9e9e4', 4.5, 17.5, 64.8, 68, 10.2, 20)
     m.flat('near', PIT, 10.4, 11.6, 68.08, 11.8, 18); m.flat('near', PIT, 8.4, 13.6, 68.08, 16.9, 18)
-    m.ext('near', '#e4e5e0', [(60, -13.7), (60, -17.7), (65, -20.7), (67.3, -19.4), (64, -13.7)], 4.7, 17.3)
+    m.ext('near', LEV, [(60, -13.7), (60, -17.7), (65, -20.7), (67.3, -19.4), (64, -13.7)], 4.7, 17.3)
     m.box('near', YEL, 2, w - 2, 43.7, 44.6, -40.2, -28.3)
     return m, w, {'label': [21.6, 59.8, 1.5, 34.4, 20.5]}, [p for i, x in enumerate(xs) for p in port(i, x, 17.2, 40.5, -40.4, (9.1, 9.5))]
 
@@ -295,19 +296,19 @@ def simple(top, bot, neck, sh, n0=-22.5, n1=22.5, up=None, dn=None):
     return P
 
 
-def rocker(m, x0, x1, d=60.0, z0=-14.8, z1=-2.3, col=GREY):
+def rocker(m, x0, x1, d=60.0, z0=-14.8, z1=-2.3, col=BEAK):
     m.ext('near', col, [(d, z0), (d + 2.6, z0 + 3), (d + 3, (z0 + z1) / 2), (d + 2.6, z1 - 2), (d, z1)], x0, x1, skip=(4,))
 
 
-def handle(m, x0, x1, d=60.0, z=-15.2, r=3.2, out=66.0, col='#e4e5e0'):
+def handle(m, x0, x1, d=60.0, z=-15.2, r=3.2, out=66.0, col=LEV):
     m.ext('near', col, [(out, z), (out - r, z + r), (d, z + 0.6), (d, z - 1.6), (out - r, z - r)], x0, x1, skip=(2,))
 
 
 def disconn(n):
     """Выключатель нагрузки (рубильник) 1P–4P."""
     m = Model(); w = 18.0 * n; xs = [18 * i + 9 for i in range(n)]
-    body(m, simple(40.5, -40.5, 60, 43.5), w, [(x, z) for x in xs for z in (31.4, -31.6)], [wire(k, x, 17) for x in xs for k in 'tb'], [18 * i for i in range(1, n)], lever=(3, w - 3, 60, 68, (-16.5, -3), '#a9a596'))
-    m.ext('near', '#a9a596', [(60, -6), (60, -11), (68.5, -15.5), (70.5, -12.5), (66, -6)], 3, w - 3, skip=(0,))
+    body(m, simple(40.5, -40.5, 60, 43.5), w, [(x, z) for x in xs for z in (31.4, -31.6)], [wire(k, x, 17) for x in xs for k in 'tb'], [18 * i for i in range(1, n)], lever=(3, w - 3, 60, 68, (-16.5, -3), SWL))
+    m.ext('near', SWL, [(60, -6), (60, -11), (68.5, -15.5), (70.5, -12.5), (66, -6)], 3, w - 3, skip=(0,))
     m.box('near', '#c9cac5', 2.4, w - 2.4, 60, 61, -16.5, -2.8)
     return m, w, {'label': [1.6, 60, 2, 16.4, 20.5]}, [p for i, x in enumerate(xs) for p in port(i, x, 17, 40.5, -40.5)]
 
@@ -566,7 +567,7 @@ def changeover(n):
     """Переключатель вводов I–0–II (18·n × 83 × 76): рычаг в середине шейки."""
     def ex(m, w):
         for i in range(n): m.flat('near', '#c9cac5', 18 * i + 2, 18 * i + 16, 60.08, -9, 9)
-        m.ext('near', ANTH, [(60, 3), (60, -3), (70.5, -1.6), (70.5, 1.6)], 2.4, w - 2.4, skip=(0,)); m.box('mid', ANTH, 3, w - 3, 60, 70, -3, 3)
+        m.ext('near', SWL, [(60, 3), (60, -3), (70.5, -1.6), (70.5, 1.6)], 2.4, w - 2.4, skip=(0,)); m.box('mid', SWL, 3, w - 3, 60, 70, -3, 3)
     xs = [18 * i + 9 for i in range(n)]; a = [x + q for x in xs for q in (-4.4, 4.4)]
     return generic(18.0 * n, 41.5, -41.5, 60, 44, st=a, sb=a, wt=xs, wb=xs, wd=(12, 21), poles=n, label=(1.6, 11, 16.4, 21), extra=ex, r=2.9 if n < 3 else 2.4)
 
@@ -574,8 +575,8 @@ def changeover(n):
 def toggle(n):
     """Переключатель управления I–0–II (18·n × 82 × 66, рычаг 75; клеммы внизу ступенью)."""
     def ex(m, w):
-        for i in range(n): m.box('near', '#a9a596', 18 * i + 4.6, 18 * i + 13.4, 60.5, 63, -20, -3)
-        m.ext('near', '#a9a596', [(60.5, -14), (69, -19), (69.5, -15.5), (62, -11)], 4.6, w - 4.6, skip=(3,)); m.box('mid', '#a9a596', 4.6, w - 4.6, 60.5, 68, -19, -11)
+        for i in range(n): m.box('near', SWL, 18 * i + 4.6, 18 * i + 13.4, 60.5, 63, -20, -3)
+        m.ext('near', SWL, [(60.5, -14), (69, -19), (69.5, -15.5), (62, -11)], 4.6, w - 4.6, skip=(3,)); m.box('mid', SWL, 4.6, w - 4.6, 60.5, 68, -19, -11)
     a = [18 * i + q for i in range(n) for q in (4.6, 13.2)]
     return generic(18.0 * n, 40.6, -41.4, 60.5, 44.5, dn=(23, -32.4), st=(), sb=[(x, z) for x in a for z in (-27.4, -36.9)], wt=(), wb=[a[0]], wd=(7, 16), label=(1.6, 2, 16.4, 21), extra=ex)
 
@@ -631,13 +632,51 @@ def terminal(kind):
     return m, w, {}, port(0, 3.1, 30 if kind == 'pe' else 36, 22, -22, (4, 6))
 
 
+LID, BRASS = '#9fb3bf', '#b8963e'      # крышка кросс-модуля прозрачная (LID_OP), без цвета марки
+
+
+def crossbar(w, c, side, core, lid, rows, lips, wires=(), top=(), ear=None):
+    """Кросс-модуль: боковины по виду сбоку, между ними ступенчатая колодка с шинами и винтами, крышка — один прозрачный лист.
+    Точки — вид сбоку образца: (от верха, от задней плоскости); c — ось рейки от верха; rows — [(от верха, вылет ступени, [x винтов], r)];
+    wires — окна снизу [(x, вылет, r, номер полюса | None)], top — сверху."""
+    m = Model(); q = lambda p: (p[1] - 4.7, c - p[0]); t = 1.6
+    for a, b in ((0, t), (w - t, w)): m.ext('near', WHITE, [q(p) for p in side], a, b)
+    H = [('b', ngon(x, h - 4.7, r, 6), 8.0, PIT, DARK) for x, h, r, _ in wires] + [('t', ngon(x, h - 4.7, r, 6), 8.0, PIT, DARK) for x, h, r, _ in top]
+    m.ext('near', WHITE, [q(p) for p in core], t, w - t, caps=(0, 0), holes=H)
+    for a, b, h0, h1 in lips: m.box('near', WHITE, t, w - t, h0 - 4.7, h1 - 4.7, c - b, c - a)
+    for i in range(len(lid) - 1):
+        (d0, z0), (d1, z1) = q(lid[i + 1]), q(lid[i]); m.quad('near', LID, (t, -d0, z0), (w - t, -d0, z0), (w - t, -d1, z1), (t, -d1, z1))
+    for s_, h, xs, r in rows:
+        z = c - s_; d = h - 4.7; m.ext('near', BRASS, rect(d, z - 4.5, d + 2.5, z + 4.5), t, w - t, caps=(0, 0), skip=(3,), sc=False)
+        for x in xs: m.panel('near', STEEL, (0, -d - 2.7, 0), X, Z, ngon(x, z, r, 6)); m.flat('near', SLOT, x - r * 0.75, x + r * 0.75, d + 2.8, z - 0.6, z + 0.6)
+    if ear: m.box('near', WHITE, 0, w, -4.7, ear[1] - 4.7, c - ear[0], c)
+    out = [q(p) for p in lid]; zt, zb = c - side[0][0], c - max(p[0] for p in side)
+    P = [(-4.7, zt), (-4.7, zb), (out[-1][0], zb), (out[0][0], zt)]; m.ext('mid', WHITE, P, 0, w, skip=(0,), sc=False)
+    (d0, z0), (d1, z1) = out[-1], out[0]; at = lambda z: d0 + (d1 - d0) * (z - z0) / (z1 - z0) + 0.6
+    for s_, *_ in rows: z = c - s_; m.quad('mid', BRASS, (2, -at(z - 4), z - 4), (w - 2, -at(z - 4), z - 4), (w - 2, -at(z + 4), z + 4), (2, -at(z + 4), z + 4))
+    m.box('far', WHITE, 0, w, 0, max(p[1] for p in side) - 4.7, zb, zt)
+    ports = [port(i, x, h - 4.7, None, c - BOT, (2 * r, 2 * r))[0] for BOT in [max(p[0] for p in core)] for x, h, r, i in wires if i is not None]
+    ports += [port(i, x, h - 4.7, c - min(p[0] for p in core), None, (2 * r, 2 * r))[0] for x, h, r, i in top if i is not None]
+    return m, w, {}, sorted(ports, key=lambda p: (p['pole'], p['id'][0] != 't'))
+
+
 def cross1():
-    """Кросс-модуль 1 полюс 125 А: 27 × 85 × 50,2 (LGY112510, CAD): наклонная прозрачная крышка, три ряда винтов."""
-    m = Model(); w = 27.0
-    m.ext('near', WHITE, [(-3, -42.5), (6, -42.5), (6, -36), (50, -33), (46, -10), (36, 20), (26, 34), (2, 42.5), (-3, 42.5)], 0, w)
-    for x in (5, 13.5, 22): m.quad('near', STEEL, (x - 2.6, -50.4, -30), (x + 2.6, -50.4, -30), (x + 2.6, -47.6, -14), (x - 2.6, -47.6, -14))
-    m.quad('near', GREEN, (1.2, -46.4, -9), (w - 1.2, -46.4, -9), (w - 1.2, -36.6, 19), (1.2, -36.6, 19)); m.box('mid', WHITE, 0, w, 0, 44, -42, 40); m.box('far', WHITE, 0, w, 0, 44, -42, 40)
-    return m, w, {}, []
+    """Кросс-модуль 1 полюс 125 А: 27 × 85 × 50,2 (LGY112510, DXF и фото): ввод двумя винтами, ступени 2 + 3 + 3."""
+    rail = [(22.1, 0), (22.1, 5.7), (56.8, 5.7), (56.8, 0)]
+    side = [(7, 2), (7, 0)] + rail + [(76.5, 0), (76.5, 6.7), (78, 38), (77.3, 45), (74.4, 50.2), (45, 47), (10.5, 35.2), (7, 22)]
+    core = [(8, 0)] + rail + [(76.5, 0), (76.5, 40), (62, 40), (62, 37), (46, 37), (46, 33), (30, 33), (30, 28), (13, 28), (13, 24), (8, 24)]
+    return crossbar(27.0, 39.45, side, core, [(10.5, 35), (45, 46.8), (74.4, 50)], [(21, 28, (7.7, 19.3), 4.2), (38, 33, (7.7, 19.3), 3.4), (54, 37, (5, 13.5, 22), 3.2), (69, 40, (5, 13.5, 22), 3.2)],
+                    [(74, 77, 41, 49.5), (8, 10.5, 24, 34)], [(5, 34.5, 3.3, None), (13.5, 34.5, 3.3, 0), (22, 34.5, 3.3, None)], [(7.7, 14, 4.4, 0), (19.3, 14, 4.4, None)], ear=(7, 2))
+
+
+def cross4():
+    """Кросс-модуль 4 полюса 100 А: 71 × 100 × 49,4 (LGY410028, DXF и фото): четыре шины ступенями, на каждой 7 зажимов."""
+    rail = [(28.05, 0), (28.05, 4.7), (63.05, 4.7), (63.05, 0)]; xs = (8.4, 17.6, 26.9, 35.5, 44.7, 53.9, 62.6)
+    side = [(0, 0)] + rail + [(93.8, 0), (93.8, 8), (88.2, 8), (88.2, 15), (93.8, 24.4), (97.6, 36.4), (97.6, 43), (93.8, 49.4), (47, 45.9), (1.5, 37), (0, 28.5)]
+    core = [(0, 0)] + rail + [(88.2, 0), (88.2, 15), (93.8, 24.4), (93.8, 38.5), (75, 38.5), (75, 36), (49, 36), (49, 32.5), (22, 32.5), (22, 26.5), (0, 26.5)]
+    pole = {0: 0, 2: 1, 4: 2, 6: 3}
+    return crossbar(71.0, 45.55, side, core, [(1.5, 36.8), (47, 45.7), (93.8, 49.2)], [(s_, h, xs, 3.1) for s_, h in ((11, 26.5), (35, 32.5), (62, 36), (85, 38.5))],
+                    [(93.8, 97.6, 39, 48.8), (0, 1.5, 26.5, 36.5)], [(x, 31.6, 3.5 if i in (1, 4) else 2.9, pole.get(i)) for i, x in enumerate(xs)], [(x, 18, 3.5, i) for i, x in enumerate((8.4, 26.9, 44.7, 62.6))])
 
 
 DIN = {}      # id → (название, модулей, полюсов, построитель, источник)
@@ -718,7 +757,8 @@ din('em-kt-5', 'Коммутатор, 5 портов', 2, 2, (lambda: netbox('sw
 din('em-ro', 'Роутер на рейку', 5, 2, (lambda: netbox('ro')), 'Лист размеров RUT241: 83 × 25 × 74, клипса 16,7')
 din('em-kl-pe', 'Клемма заземления', 0.5, 1, (lambda: terminal('pe')), 'DXF NSYTRV42PE: 6,2 × 47,5 × 47,6')
 din('em-kl-2', 'Клемма двухъярусная', 0.5, 1, (lambda: terminal('2')), 'Каталог Linergy TR с. 26–27: 6,2 × 65 × 69,9; контур — фото, оценка')
-din('em-kr-1p', 'Кросс-модуль 1 полюс', 1.5, 1, cross1, 'CAD LGY112510: 27 × 85 × 50,2')
+din('em-kr-1p', 'Кросс-модуль 1 полюс', 1.5, 1, cross1, 'CAD LGY112510: 27 × 85 × 50,2; глубина ступеней — фото')
+din('em-kr-4p', 'Кросс-модуль 4 полюса', 4, 4, cross4, 'CAD LGY410028: 71 × 100 × 49,4; глубина ступеней и верхние вводы — фото, оценка')
 
 
 # ------------------------------------------------------------------ корпуса
@@ -911,7 +951,7 @@ if __name__ == '__main__':
     for ident, (name, mod, poles, fn, src) in DIN.items():
         if only and ident not in only: continue
         m, w, meta, ports = fn(); d = '%s/din/%s' % (base, ident)
-        m.write(d, {'id': ident, 'type': 'din', 'name': name, 'src': src, 'ports': ports, 'meta': {'mod': mod, 'poles': poles, 'w': w, 'z': [min(q[2] for t in m.B.values() for a in t for q in a if q[1] < -8), max(q[2] for t in m.B.values() for a in t for q in a if q[1] < -8)], 'rail': {'z': 0, 'y': 0, 'w': 35, 'h': 5.5}, **({'fixed': True} if w < mod * 17.5 - 2 else {}), **meta}})      # fixed — уже своего места, не растягивается
+        m.write(d, {'id': ident, 'type': 'din', 'name': name, 'src': src, 'glass': {LID: 0.35}, 'ports': ports, 'meta': {'mod': mod, 'poles': poles, 'w': w, 'z': [min(q[2] for t in m.B.values() for a in t for q in a if q[1] < -8), max(q[2] for t in m.B.values() for a in t for q in a if q[1] < -8)], 'rail': {'z': 0, 'y': 0, 'w': 35, 'h': 5.5}, **({'fixed': True} if w < mod * 17.5 - 2 else {}), **meta}})      # fixed — уже своего места, не растягивается
         c = {s: m.count(s) for s in ('near', 'mid', 'far')}; ok = c['near'] <= 350 * max(1, mod) and c['mid'] <= 40; bad += not ok
         print('%-12s %-26s %5d (%3d на модуль)  mid %d  far %d %s' % (ident, name, c['near'], c['near'] / mod, c['mid'], c['far'], '' if ok else '  !!! предел'))
         if '--sc' in A: m.solid(d)

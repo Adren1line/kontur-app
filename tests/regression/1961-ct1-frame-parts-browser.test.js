@@ -104,6 +104,12 @@
       ok(far.n === 0 && far.m === 0, tag + ': nothing small from afar');
       for (const r of [near, node, mid]) ok(!r.both.length, tag + ': two stages of one part together: ' + r.both.slice(0, 3));
     }
+    // ct2: the hanger that fell on a connector (3750 from the edge) stands beside it — look at the pictures ct1-hang-*.png
+    for (const [sys, gap, tag] of [['П113', 100, 'p113-100'], ['П112', 450, 'p112-450']]) {
+      await K(([s, g]) => window.__set(s, g), [sys, gap]);
+      await pg.waitForTimeout(3500);
+      await look([3780, 1570, 2650], 0.5, 0.6, 620, 'hang-' + tag);
+    }
     // the preview of the ceiling (the exploded window): the group as it is built shows no middle stage
     const pv = await K(() => {
       const g = window.__kontur.XT.ceil.parts3(window.__c);

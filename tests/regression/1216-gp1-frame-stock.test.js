@@ -128,10 +128,10 @@ setTimeout(async () => {
       ok(Math.abs(reach - 140.5) < 1e-6, 'reach of the direct hanger from the geometry of its model: 115.5 − 2 + 27 = ' + reach);
       ok(ceilHanger(mk(reach + th, 'П112')).kind === 'direct', 'a gap within the length of the direct hanger: direct');
       ok(ceilHanger(mk(reach + th + 1, 'П112')).kind === 'clamp', 'a little more: the clamp hanger on a rod');
-      const c = mk(517 + th, 'П112'); // the rod must be 517 − 21 − 66 = 430
+      const c = mk(494 + th, 'П112'); // the rod must be 494 − 21 − 43 = 430 (through the lower wing of the clamp, ct2)
       const H = ceilHanger(c);
-      ok(H.kind === 'clamp' && H.gap === 517, 'big gap: clamp, gap from the web: ' + H.gap);
-      near(H.rod.need, 430, 0.01, 'the rod: gap − eye 21 − hole 66');
+      ok(H.kind === 'clamp' && H.gap === 494, 'big gap: clamp, gap from the web: ' + H.gap);
+      near(H.rod.need, 430, 0.01, 'the rod: gap − eye 21 − the lower end 43');
       ok(H.rod.len === 500 && Math.abs(H.rod.cut - 70) < 0.01 && !H.rod.over, 'series 250 / 500 / 750 / 1000: 430 takes 500, cut by 70: ' + JSON.stringify(H.rod));
       const n = ceilLayout(c).hang.length;
       const sp = specOf(c);
@@ -145,8 +145,8 @@ setTimeout(async () => {
         hr = p.filter(m => /^Тяга подвеса/.test(m.tag) && m.lod === 'n');
       near(tri(hc), n * trisOf('gp-clamp-hanger', 'plate', 'spring'), 0.5, 'one clamp hanger model per point');
       ok(tri(hr) > n * trisOf('gp-rod-eye', 'eye'), 'the rod: the eye model + the tube');
-      ok(ceilHanger(mk(517 + th + 600, 'П112')).rod.over && ceilHanger(mk(517 + th + 600, 'П112')).rod.len === 1000, 'beyond the series: 1000 and the message');
-      ok(ceilHanger(mk(250 + 21 + 66 + th, 'П112')).rod.len === 250 && ceilHanger(mk(250 + 21 + 66 + th, 'П112')).rod.cut === 0, 'exactly 250 — no cutting');
+      ok(ceilHanger(mk(494 + th + 600, 'П112')).rod.over && ceilHanger(mk(494 + th + 600, 'П112')).rod.len === 1000, 'beyond the series: 1000 and the message');
+      ok(ceilHanger(mk(250 + 21 + 43 + th, 'П112')).rod.len === 250 && ceilHanger(mk(250 + 21 + 43 + th, 'П112')).rod.cut === 0, 'exactly 250 — no cutting');
       // the flag: always the clamp hanger, no direct ones at all
       const cs = mk(100, 'П112');
       ok(ceilHanger(cs).kind === 'direct', 'small gap without the flag: direct');

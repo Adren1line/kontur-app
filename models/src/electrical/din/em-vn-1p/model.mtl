@@ -19,14 +19,14 @@ d 1
 newmtl mid_f1f1ec
 Kd 0.9451 0.9451 0.9255
 d 1
-newmtl mid_a9a596
-Kd 0.6627 0.6471 0.5882
+newmtl mid_666a70
+Kd 0.4000 0.4157 0.4392
 d 1
 newmtl far_f1f1ec
 Kd 0.9451 0.9451 0.9255
 d 1
-newmtl near_a9a596
-Kd 0.6627 0.6471 0.5882
+newmtl near_666a70
+Kd 0.4000 0.4157 0.4392
 d 1
 newmtl near_c9cac5
 Kd 0.7882 0.7922 0.7725

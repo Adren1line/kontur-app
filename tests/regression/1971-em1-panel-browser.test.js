@@ -201,6 +201,27 @@
       );
       await run('ip65', { box: 24, mount: 'ip65', door: 'closed', mods: A }, [['closed', 1100, 0.35, 0.12]]);
       await run('micro6', { box: 6, mount: 'micro', cover: true, mods: A.slice(6, 10) }, [['small', 600, 0.35, 0.12]]);
+      // em2: the light cross module, its lid is glass over the bars
+      const CR = [
+        ['main2', 'C40', 0],
+        ['cross', '100 А', 0],
+        ['cross1', '125 А', 0],
+        ['sw2', '63 А', 0],
+        ['chg2', '63 А', 0]
+      ];
+      const wr = [
+        { a: 'm1|0|b', b: 'm2|0|b', c: 'L' },
+        { a: 'm1|1|b', b: 'm2|3|b', c: 'N' },
+        { a: 'm2|1|t', b: 'm4|0|t', c: 'L' }
+      ];
+      await run('cross', { box: 24, mount: 'flush', door: 'none', cover: false, autoW: false, wires: wr, mods: CR }, [
+        ['bars', 380, 0.35, 0.25, 1760, 1500]
+      ]);
+      if (!ONLY || /cross/.test(ONLY)) {
+        const c4 = res['cross-bars'].parts['Модуль: Кросс-модуль распределительный'];
+        ok(c4 > 300 && c4 <= 350 * 4, 'the cross module is light: ' + JSON.stringify(res['cross-bars'].parts));
+        ok(res['cross-bars'].parts['Провода'] > 0, 'the wires of an old project come to it');
+      }
       await run(
         'media36',
         {

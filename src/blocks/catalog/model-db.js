@@ -23405,7 +23405,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 355456,
+    o: 122088,
     n: 15048
   },
   {
@@ -23458,7 +23458,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 370504,
+    o: 137136,
     n: 14344
   },
   {
@@ -24569,7 +24569,7 @@ export const LIBMODELS = [
     ],
     pk: 'electrical-din-4',
     o: 129812,
-    n: 7164
+    n: 7160
   },
   {
     id: 'em-av-3p',
@@ -24678,7 +24678,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 136976,
+    o: 136972,
     n: 9400
   },
   {
@@ -24814,7 +24814,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 146376,
+    o: 146372,
     n: 11532
   },
   {
@@ -24898,8 +24898,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 157908,
-    n: 6804
+    o: 157904,
+    n: 6800
   },
   {
     id: 'em-avdt-2',
@@ -24983,7 +24983,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 164712,
+    o: 164704,
     n: 7216
   },
   {
@@ -25068,7 +25068,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 171928,
+    o: 171920,
     n: 7644
   },
   {
@@ -25152,7 +25152,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 179572,
+    o: 179564,
     n: 4700
   },
   {
@@ -25236,7 +25236,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 184272,
+    o: 184264,
     n: 4688
   },
   {
@@ -25320,7 +25320,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 188960,
+    o: 188952,
     n: 5072
   },
   {
@@ -25404,7 +25404,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 194032,
+    o: 194024,
     n: 5064
   },
   {
@@ -25488,7 +25488,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 199096,
+    o: 199088,
     n: 5064
   },
   {
@@ -25572,7 +25572,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 204160,
+    o: 204152,
     n: 5052
   },
   {
@@ -25656,7 +25656,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 209212,
+    o: 209204,
     n: 7172
   },
   {
@@ -25740,7 +25740,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 216384,
+    o: 216376,
     n: 6492
   },
   {
@@ -25785,7 +25785,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 222876,
+    o: 222868,
     n: 3460
   },
   {
@@ -25869,7 +25869,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 226336,
+    o: 226328,
     n: 5400
   },
   {
@@ -25927,7 +25927,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 231736,
+    o: 231728,
     n: 4556
   },
   {
@@ -26011,7 +26011,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 236292,
+    o: 236284,
     n: 6324
   },
   {
@@ -26069,7 +26069,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 242616,
+    o: 242608,
     n: 4644
   },
   {
@@ -26126,7 +26126,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 247260,
+    o: 247252,
     n: 4592
   },
   {
@@ -26184,7 +26184,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 251852,
+    o: 251844,
     n: 2632
   },
   {
@@ -26242,7 +26242,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 254484,
+    o: 254476,
     n: 2500
   },
   {
@@ -26300,7 +26300,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 256984,
+    o: 256976,
     n: 5916
   },
   {
@@ -26384,7 +26384,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 262900,
+    o: 262892,
     n: 6664
   },
   {
@@ -26520,7 +26520,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 269564,
+    o: 269556,
     n: 9532
   },
   {
@@ -26604,7 +26604,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 279096,
+    o: 279088,
     n: 9008
   },
   {
@@ -26617,14 +26617,14 @@ export const LIBMODELS = [
     name: 'Кросс-модуль 1 полюс',
     def: false,
     file: 'em-kr-1p.kmb',
-    bbox: [0, -50.4, -42.5, 27, 3, 42.5],
-    tris: 60,
+    bbox: [0, -45.55, -38.55, 27, 4.7, 39.45],
+    tris: 402,
     parts: ['near', 'mid', 'far'],
     meta: {
       mod: 1.5,
       poles: 1,
       w: 27,
-      z: [-42, 40],
+      z: [-38.55, 32.45],
       rail: {
         z: 0,
         y: 0,
@@ -26632,10 +26632,172 @@ export const LIBMODELS = [
         h: 5.5
       }
     },
-    ports: [],
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [7.7, -9.3, 31.45],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 1: окно 8.8×8.8 мм',
+        size: [8.8, 8.8],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [13.5, -29.8, -37.05],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 1: окно 6.6×6.6 мм',
+        size: [6.6, 6.6],
+        depth: 8,
+        pole: 0
+      }
+    ],
     pk: 'electrical-din-4',
-    o: 288104,
-    n: 1616
+    o: 288096,
+    n: 6728
+  },
+  {
+    id: 'em-kr-4p',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Кросс-модуль 4 полюса',
+    def: false,
+    file: 'em-kr-4p.kmb',
+    bbox: [0, -44.7, -52.05, 71, 4.7, 45.55],
+    tris: 660,
+    parts: ['near', 'mid', 'far'],
+    meta: {
+      mod: 4,
+      poles: 4,
+      w: 71,
+      z: [-52.05, 45.55],
+      rail: {
+        z: 0,
+        y: 0,
+        w: 35,
+        h: 5.5
+      }
+    },
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [8.4, -13.3, 45.55],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 1: окно 7×7 мм',
+        size: [7, 7],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [8.4, -26.9, -48.25],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 1: окно 5.8×5.8 мм',
+        size: [5.8, 5.8],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 't1',
+        s: 'terminal',
+        d: 0,
+        p: [26.9, -13.3, 45.55],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 2: окно 7×7 мм',
+        size: [7, 7],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 'b1',
+        s: 'terminal',
+        d: 0,
+        p: [26.9, -26.9, -48.25],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 2: окно 5.8×5.8 мм',
+        size: [5.8, 5.8],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 't2',
+        s: 'terminal',
+        d: 0,
+        p: [44.7, -13.3, 45.55],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 3: окно 7×7 мм',
+        size: [7, 7],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 'b2',
+        s: 'terminal',
+        d: 0,
+        p: [44.7, -26.9, -48.25],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 3: окно 7×7 мм',
+        size: [7, 7],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 't3',
+        s: 'terminal',
+        d: 0,
+        p: [62.6, -13.3, 45.55],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 4: окно 7×7 мм',
+        size: [7, 7],
+        depth: 8,
+        pole: 3
+      },
+      {
+        id: 'b3',
+        s: 'terminal',
+        d: 0,
+        p: [62.6, -26.9, -48.25],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 4: окно 5.8×5.8 мм',
+        size: [5.8, 5.8],
+        depth: 8,
+        pole: 3
+      }
+    ],
+    pk: 'electrical-din-4',
+    o: 294824,
+    n: 11380
   },
   {
     id: 'em-kt-5',
@@ -26692,7 +26854,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 289720,
+    o: 306204,
     n: 3432
   },
   {
@@ -26737,8 +26899,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 293152,
-    n: 4240
+    o: 309636,
+    n: 4236
   },
   {
     id: 'em-pu-2',
@@ -26782,8 +26944,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 297392,
-    n: 4880
+    o: 313872,
+    n: 4876
   },
   {
     id: 'em-pv-1p',
@@ -26840,7 +27002,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 302272,
+    o: 318748,
     n: 5764
   },
   {
@@ -26924,8 +27086,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 308036,
-    n: 8392
+    o: 324512,
+    n: 8388
   },
   {
     id: 'em-pv-3p',
@@ -27034,8 +27196,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 316428,
-    n: 7236
+    o: 332900,
+    n: 7232
   },
   {
     id: 'em-pv-4p',
@@ -27170,8 +27332,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 323664,
-    n: 8564
+    o: 340132,
+    n: 8560
   },
   {
     id: 'em-rf',
@@ -27254,7 +27416,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 332228,
+    o: 348692,
     n: 5536
   },
   {
@@ -27338,7 +27500,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 337764,
+    o: 354228,
     n: 6592
   },
   {
@@ -27396,7 +27558,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 344356,
+    o: 360820,
     n: 5416
   },
   {
@@ -27480,7 +27642,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 349772,
+    o: 366236,
     n: 6352
   },
   {
@@ -27616,7 +27778,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 356124,
+    o: 372588,
     n: 10580
   },
   {
@@ -27675,7 +27837,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 366704,
+    o: 383168,
     n: 3144
   },
   {
@@ -27784,7 +27946,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 369848,
+    o: 386312,
     n: 7004
   },
   {
@@ -27842,7 +28004,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 376852,
+    o: 393316,
     n: 5208
   },
   {
@@ -27926,7 +28088,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 382060,
+    o: 398524,
     n: 6264
   },
   {
@@ -27971,7 +28133,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 388324,
+    o: 404788,
     n: 3616
   },
   {
@@ -28028,7 +28190,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 391940,
+    o: 408404,
     n: 4848
   },
   {
@@ -28086,7 +28248,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 396788,
+    o: 413252,
     n: 5320
   },
   {
@@ -28170,7 +28332,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 402108,
+    o: 418572,
     n: 6488
   },
   {
@@ -28254,7 +28416,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 408596,
+    o: 425060,
     n: 4576
   },
   {
@@ -28339,7 +28501,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 413172,
+    o: 429636,
     n: 4748
   },
   {
@@ -28476,7 +28638,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 417920,
+    o: 434384,
     n: 10232
   },
   {
@@ -28560,7 +28722,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 428152,
+    o: 444616,
     n: 5728
   },
   {
@@ -28644,7 +28806,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 433880,
+    o: 450344,
     n: 6328
   },
   {
@@ -28689,7 +28851,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 440208,
+    o: 456672,
     n: 3884
   },
   {
@@ -28772,7 +28934,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 444092,
+    o: 460556,
     n: 6192
   },
   {
@@ -28802,7 +28964,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-4',
-    o: 450284,
+    o: 466748,
     n: 4352
   },
   {
@@ -28886,7 +29048,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 454636,
+    o: 471100,
     n: 4496
   },
   {
@@ -28970,7 +29132,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 459132,
+    o: 475596,
     n: 5132
   },
   {
@@ -29054,7 +29216,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 464264,
+    o: 480728,
     n: 5132
   },
   {
@@ -29138,7 +29300,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 469396,
+    o: 485860,
     n: 5504
   },
   {
@@ -29222,7 +29384,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 474900,
+    o: 491364,
     n: 8592
   },
   {
@@ -29306,7 +29468,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 483492,
+    o: 499956,
     n: 6444
   },
   {
@@ -29390,7 +29552,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 489936,
+    o: 506400,
     n: 6300
   },
   {
@@ -29474,7 +29636,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-4',
-    o: 496236,
+    o: 512700,
     n: 6696
   },
   {
@@ -29557,8 +29719,8 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 502932,
+    pk: 'electrical-din-5',
+    o: 0,
     n: 6988
   },
   {
@@ -29641,8 +29803,8 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 509920,
+    pk: 'electrical-din-5',
+    o: 6988,
     n: 7908
   },
   {
@@ -29725,8 +29887,8 @@ export const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 517828,
+    pk: 'electrical-din-5',
+    o: 14896,
     n: 6372
   },
   {
@@ -29811,7 +29973,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 0,
+    o: 21268,
     n: 8044
   },
   {
@@ -29882,7 +30044,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 8044,
+    o: 29312,
     n: 5920
   },
   {
@@ -29979,7 +30141,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 13964,
+    o: 35232,
     n: 7996
   },
   {
@@ -30063,7 +30225,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 21960,
+    o: 43228,
     n: 6012
   },
   {
@@ -30199,7 +30361,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 27972,
+    o: 49240,
     n: 8576
   },
   {
@@ -30283,7 +30445,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 36548,
+    o: 57816,
     n: 7140
   },
   {
@@ -30367,7 +30529,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 43688,
+    o: 64956,
     n: 6552
   },
   {
@@ -30425,8 +30587,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 50240,
-    n: 5028
+    o: 71508,
+    n: 5024
   },
   {
     id: 'em-vn-2p',
@@ -30509,8 +30671,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 55268,
-    n: 7140
+    o: 76532,
+    n: 7136
   },
   {
     id: 'em-vn-3p',
@@ -30619,8 +30781,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 62408,
-    n: 9232
+    o: 83668,
+    n: 9228
   },
   {
     id: 'em-vn-4p',
@@ -30755,8 +30917,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 71640,
-    n: 11208
+    o: 92896,
+    n: 11204
   },
   {
     id: 'em-vy-4',
@@ -30839,7 +31001,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 82848,
+    o: 104100,
     n: 6188
   },
   {
@@ -30869,7 +31031,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 89036,
+    o: 110288,
     n: 1064
   },
   {
@@ -30953,7 +31115,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 90100,
+    o: 111352,
     n: 7784
   },
   {
@@ -30997,7 +31159,7 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-5',
-    o: 97884,
+    o: 119136,
     n: 2952
   },
   {
@@ -34101,7 +34263,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 384848,
+    o: 151480,
     n: 14040
   },
   {
@@ -34131,7 +34293,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 398888,
+    o: 165520,
     n: 13952
   },
   {
@@ -34161,7 +34323,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 412840,
+    o: 179472,
     n: 13580
   },
   {
@@ -34191,7 +34353,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 426420,
+    o: 193052,
     n: 14100
   },
   {
@@ -34253,7 +34415,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 409500,
+    o: 391300,
     n: 7008
   },
   {
@@ -34376,7 +34538,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 416508,
+    o: 398308,
     n: 668
   },
   {
@@ -34416,7 +34578,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 417176,
+    o: 398976,
     n: 664
   },
   {
@@ -34456,7 +34618,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 417840,
+    o: 399640,
     n: 676
   },
   {
@@ -34496,7 +34658,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 418516,
+    o: 400316,
     n: 676
   },
   {
@@ -34535,7 +34697,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 419192,
+    o: 400992,
     n: 676
   },
   {
@@ -34575,7 +34737,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 419868,
+    o: 401668,
     n: 1088
   },
   {
@@ -34615,7 +34777,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 420956,
+    o: 402756,
     n: 1100
   },
   {
@@ -34655,7 +34817,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 422056,
+    o: 403856,
     n: 1056
   },
   {
@@ -34695,7 +34857,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 423112,
+    o: 404912,
     n: 1088
   },
   {
@@ -34735,7 +34897,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 424200,
+    o: 406000,
     n: 1088
   },
   {
@@ -34775,7 +34937,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'building-doorcyl',
-    o: 425288,
+    o: 407088,
     n: 3060
   },
   {
@@ -37534,211 +37696,6 @@ export const LIBMODELS = [
     pk: 'furniture-kitchob',
     o: 175372,
     n: 114624
-  },
-  {
-    id: 'knauf-hanger-u',
-    section: 'building',
-    type: 'hanger',
-    brand: 'Knauf',
-    series: 'Подвес прямой',
-    art: 'уточнить',
-    name: 'Подвес прямой П-образный перфорированный',
-    def: false,
-    file: 'knauf-hanger-u.kmb',
-    bbox: [-53.05, -15, -0.05, 52.95, 15, 101],
-    tris: 1992,
-    parts: ['hanger'],
-    meta: {
-      base: 106,
-      inner: 104,
-      w: 30,
-      h: 101,
-      t: 1,
-      blank: 304
-    },
-    ports: [],
-    pk: 'building-doorcyl',
-    o: 391300,
-    n: 18200
-  },
-  {
-    id: 'knauf-pn-50x40',
-    section: 'building',
-    type: 'profile',
-    brand: 'Knauf',
-    series: 'ПН (UW) 50/40',
-    art: 'уточнить',
-    name: 'Профиль направляющий ПН 50/40',
-    def: false,
-    file: 'knauf-pn-50x40.kmb',
-    bbox: [0, -24.95, -0.05, 3000, 25.05, 39.95],
-    tris: 22,
-    parts: ['section'],
-    profile: {
-      part: 'section',
-      axis: 'x',
-      len: 3000,
-      w: 50,
-      h: 40,
-      cu: 0.05,
-      cv: 12.28,
-      A: 99.38,
-      Iu: 16913.21,
-      Iv: 43984.25
-    },
-    meta: {
-      kind: 'pn',
-      web: 50,
-      flange: 40,
-      nominal: '50/40',
-      bar: 3000
-    },
-    ports: [],
-    pk: 'building-doorcyl',
-    o: 428348,
-    n: 900
-  },
-  {
-    id: 'knauf-pnp-28x27',
-    section: 'building',
-    type: 'profile',
-    brand: 'Knauf',
-    series: 'ПНП (UD)',
-    art: 'уточнить',
-    name: 'Профиль направляющий потолочный ПНП 28/27',
-    def: false,
-    file: 'knauf-pnp-28x27.kmb',
-    bbox: [-0.05, -13.95, 0, 2999.95, 14.05, 27],
-    tris: 45,
-    parts: ['section'],
-    profile: {
-      part: 'section',
-      axis: 'x',
-      len: 3000,
-      w: 28,
-      h: 27,
-      cu: 0.46,
-      cv: 9.11,
-      A: 42.91,
-      Iu: 3339.07,
-      Iv: 6198.9
-    },
-    meta: {
-      kind: 'pnp',
-      web: 28,
-      flange: 27,
-      nominal: '28/27',
-      bar: 3000
-    },
-    ports: [],
-    pk: 'building-doorcyl',
-    o: 429248,
-    n: 1304
-  },
-  {
-    id: 'knauf-pp-60x27',
-    section: 'building',
-    type: 'profile',
-    brand: 'Knauf',
-    series: 'ПП (CD)',
-    art: 'уточнить',
-    name: 'Профиль потолочный ПП 60/27',
-    def: false,
-    file: 'knauf-pp-60x27.kmb',
-    bbox: [0, -30, 0, 3000, 30, 27],
-    tris: 194,
-    parts: ['section'],
-    profile: {
-      part: 'section',
-      axis: 'x',
-      len: 3000,
-      w: 60,
-      h: 27,
-      cu: 0,
-      cv: 8.88,
-      A: 78.41,
-      Iu: 7595.3,
-      Iv: 45829.84
-    },
-    meta: {
-      kind: 'pp',
-      web: 60,
-      flange: 27,
-      nominal: '60/27',
-      bar: 3000
-    },
-    ports: [],
-    pk: 'building-doorcyl',
-    o: 430552,
-    n: 3920
-  },
-  {
-    id: 'knauf-ps-50x50',
-    section: 'building',
-    type: 'profile',
-    brand: 'Knauf',
-    series: 'ПС (CW) 50/50',
-    art: 'уточнить',
-    name: 'Профиль стоечный ПС 50/50',
-    def: false,
-    file: 'knauf-ps-50x50.kmb',
-    bbox: [0, -24.3, -0.05, 3000, 24.2, 48.45],
-    tris: 57,
-    parts: ['section'],
-    profile: {
-      part: 'section',
-      axis: 'x',
-      len: 3000,
-      w: 48.5,
-      h: 48.5,
-      cu: -0.08,
-      cv: 18.39,
-      A: 163.47,
-      Iu: 47493.92,
-      Iv: 70856.32
-    },
-    meta: {
-      kind: 'ps',
-      web: 48.5,
-      flange: 48.5,
-      nominal: '50/50',
-      bar: 3000
-    },
-    ports: [],
-    pk: 'building-doorcyl',
-    o: 434472,
-    n: 1492
-  },
-  {
-    id: 'knsh-4x7',
-    section: 'electrical',
-    type: 'din',
-    brand: 'уточнить',
-    series: 'КНШ (кросс-модуль)',
-    art: 'КНШ 4х7',
-    name: 'Кросс-модуль КНШ 4х7 (4 шины)',
-    def: false,
-    file: 'knsh-4x7.kmb',
-    bbox: [0, -50, -44.65, 65.05, 0, 44.65],
-    tris: 23940,
-    parts: ['body'],
-    meta: {
-      kinds: ['cross'],
-      mod: 4,
-      w: 65,
-      from: 'КНШ+4х7',
-      rail: {
-        z: 0.45,
-        y: -6.5,
-        w: 35.38,
-        h: 3.64,
-        plane: -2.86
-      }
-    },
-    ports: [],
-    pk: 'electrical-din-5',
-    o: 100836,
-    n: 254620
   },
   {
     id: 'komfovent-r400f',
@@ -73664,8 +73621,8 @@ export const LIBMODELS = [
 /** The packs of the geometry files (dist/models/<name>.pak, gzip of the raw KMB1 files one after another): raw length n and sha256 prefix h; a record's place in its pack is pk, o (offset), n (length). */
 export const LIBPACKS = {
   'building-doorcyl': {
-    n: 435964,
-    h: '94a7f71218d58def'
+    n: 410148,
+    h: 'b4777a0fed7e2f8c'
   },
   'electrical-backbox': {
     n: 523756,
@@ -73684,12 +73641,12 @@ export const LIBPACKS = {
     h: 'd7e2e0c7756782bf'
   },
   'electrical-din-4': {
-    n: 524200,
-    h: '73b462d65ac5b505'
+    n: 519396,
+    h: '0a82f5d7a519d1b4'
   },
   'electrical-din-5': {
-    n: 440520,
-    h: '96ef07997ac61167'
+    n: 207152,
+    h: '29b807d109a285c3'
   },
   'electrical-lug': {
     n: 494016,

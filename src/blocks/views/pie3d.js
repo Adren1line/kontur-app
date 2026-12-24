@@ -263,7 +263,7 @@ function wallPie3D(t) {
       if (c.step) step = c.step;
       const pn = c.prof ? c.prof.n.split(' + ')[0] : isPP ? 'Профиль ПП 60/27' : `Профиль стоечный ПС ${pr}/50`;
       tag(pn);
-      // Knauf sections (frame-parts.js: ПС on the stud pitch, ПП 60/27 for linings); the boxes are the stand-in until the models load
+      // the sections of the profiles (frame-parts.js: ПС on the stud pitch, ПП 60/27 for linings); the boxes are the stand-in until the models load
       const wallSide = Math.sign(sec[sec.length - 1].y0 - y0) || 1;
       for (let x = 120; x < Lw - 40; x += step) {
         if (

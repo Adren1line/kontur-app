@@ -43,16 +43,16 @@
     "mid_f1f1ec": {
       "tag": "Автомат 2P"
     },
-    "mid_dcddd8": {
+    "mid_23272b": {
       "tag": "Автомат 2P"
     },
     "far_f1f1ec": {
       "tag": "Автомат 2P"
     },
-    "near_dcddd8": {
+    "near_3a3f46": {
       "tag": "Автомат 2P"
     },
-    "near_e4e5e0": {
+    "near_23272b": {
       "tag": "Автомат 2P"
     }
   },
@@ -69,8 +69,8 @@
           "near_3a3e44",
           "near_8f938f",
           "near_f0be1c",
-          "near_dcddd8",
-          "near_e4e5e0"
+          "near_3a3f46",
+          "near_23272b"
         ]
       }
     },
@@ -80,7 +80,7 @@
       "select": {
         "mat": [
           "mid_f1f1ec",
-          "mid_dcddd8"
+          "mid_23272b"
         ]
       }
     },

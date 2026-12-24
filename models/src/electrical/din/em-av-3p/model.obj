@@ -858,8 +858,8 @@ f 46 76 298
 f 297 75 45
 f 34 46 298
 f 297 45 36
-o mid_dcddd8
-usemtl mid_dcddd8
+o mid_23272b
+usemtl mid_23272b
 f 299 300 301
 f 299 301 302
 f 302 301 303
@@ -882,8 +882,8 @@ f 314 307 310
 f 309 308 313
 f 310 312 314
 f 313 311 309
-o near_dcddd8
-usemtl near_dcddd8
+o near_3a3f46
+usemtl near_3a3f46
 f 315 316 317
 f 315 317 318
 f 318 317 319
@@ -926,8 +926,8 @@ f 342 335 338
 f 337 336 341
 f 338 340 342
 f 341 339 337
-o near_e4e5e0
-usemtl near_e4e5e0
+o near_23272b
+usemtl near_23272b
 f 345 346 347
 f 345 347 348
 f 348 347 349

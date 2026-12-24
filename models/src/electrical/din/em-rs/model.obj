@@ -264,8 +264,8 @@ f 90 83 86
 f 85 84 89
 f 86 88 90
 f 89 87 85
-o near_dcddd8
-usemtl near_dcddd8
+o near_3a3f46
+usemtl near_3a3f46
 f 91 92 93
 f 91 93 94
 f 94 93 95
@@ -280,8 +280,8 @@ f 96 98 100
 f 99 97 95
 f 94 96 100
 f 99 95 93
-o near_e4e5e0
-usemtl near_e4e5e0
+o near_23272b
+usemtl near_23272b
 f 101 102 103
 f 101 103 104
 f 104 103 105

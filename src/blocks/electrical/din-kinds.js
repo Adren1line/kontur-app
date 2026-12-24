@@ -8,7 +8,7 @@
  * in it, sfx — its tail; w — the width in modules (a step of 0.5), wv — the widths to choose from; r — the rating of a new device, rv — the list to choose from, rw — { width: rating };
  * poles — the clamps along the row (absent — one per module, up to four); des — the letters of the designation (GOST 2.710); m — the id of the model, or
  * { width: id }; look — the face on the drawing (din-modules.js moduleSvg), short — the text of its plate, scr — the text on the screen; col — the colour in the list;
- * sch — the scheme: [symbol (`dinSchemeSvg`), clamps on top, clamps at the bottom]; hid — not offered (old projects only).
+ * lev — the colour of the lever on the drawing (absent — almost black, as of a breaker); sch — the scheme: [symbol (`dinSchemeSvg`), clamps on top, clamps at the bottom]; hid — not offered (old projects only).
  * role — what the wiring takes it for: 'main' the input device, 'head' the input chain, 'sur' a surge arrester (parallel to the chain), 'rcd' an RCD of the groups,
  * 'brk' a breaker of a group (a comb joins such ones), 'nl' its last pole is N, 'ph3' the first three poles are L1, L2, L3, 'bus' a bus bar, 'blank' a free place.
  */
@@ -23,6 +23,8 @@ export const DIN_GROUPS = [
 ];
 const C_ = ['C6', 'C10', 'C16', 'C20', 'C25', 'C32', 'C40', 'C50', 'C63'];
 const RCD_ = ['25 А / 30 мА', '40 А / 30 мА', '63 А / 30 мА'];
+/** The lever of a disconnector and of a changeover switch: grey — not to take it for a breaker (the same colour as in tools/sc-din.py, SWL). */
+const SWL_ = '#666a70';
 const SW_ = ['40 А', '63 А'];
 
 /** A module of the smart home on a wired bus: the key, the name, the article, its poles and tail, the width, the clamps on top and at the bottom. */
@@ -359,6 +361,7 @@ export const DIN_KINDS = [
     des: 'QS',
     m: `em-vn-${p}p`,
     look: 'brk',
+    lev: SWL_,
     short: 'ВН',
     role: p === 2 ? ['main', 'head'] : p === 4 ? ['main', 'head', 'ph3'] : p === 3 ? ['ph3'] : [],
     sch: ['sw', '1 3 5 7'.slice(0, p * 2 - 1), '2 4 6 8'.slice(0, p * 2 - 1)]
@@ -779,7 +782,7 @@ export const DIN_KINDS = [
           .slice(0, 2 * p)
           .join(' ')
       ],
-      { poles: p }
+      { poles: p, lev: SWL_ }
     )
   ),
   auto_(
@@ -795,6 +798,7 @@ export const DIN_KINDS = [
     'lever1',
     ['chg', '', '1 2 4'],
     {
+      lev: SWL_,
       wv: [1, 2],
       rw: { 1: '20 А', 2: '20 А' }
     }
@@ -949,7 +953,7 @@ export const DIN_KINDS = [
     w: 4,
     r: '100 А',
     des: 'XT',
-    m: 'knsh-4x7',
+    m: 'em-kr-4p',
     look: 'cross',
     short: 'Кросс',
     col: '#c8a24a',

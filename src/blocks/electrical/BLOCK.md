@@ -195,7 +195,7 @@
 | `src/blocks/electrical/device-series.js` | 207 | Wiring-device series (Schneider AtlasDesign / ArtGallery / flush): palettes, frame materials, block defaults and panel rows |
 | `src/blocks/electrical/devices-3d.js` | 507 | 3D models of socket/switch blocks |
 | `src/blocks/electrical/devices.js` | 430 | Modular wiring devices: mechanisms, back boxes, the block panel, keys of switches |
-| `src/blocks/electrical/din-kinds.js` | 1023 | The devices of the panel as data: one record — one kind (a new device is a new record here and its model in the library, no code) |
+| `src/blocks/electrical/din-kinds.js` | 1027 | The devices of the panel as data: one record — one kind (a new device is a new record here and its model in the library, no code) |
 | `src/blocks/electrical/din-modules.js` | 772 | Modular devices of a panel on a DIN rail (35 mm), drawn by the models of the library (section «electrical», type «din»): which model a kind takes — the record… |
 | `src/blocks/electrical/elec-api.js` | 86 | Writes into the key S.elec that the block `electrical` owns, as functions: other blocks call these instead of assigning S.elec themselves |
 | `src/blocks/electrical/furn-load.js` | 58 | 230 V consumers that furniture carries (hook `XT.<type>.elecLoad`: furniture with SERVO-DRIVE — the Blum power supply, 72 W) and the socket that feeds them |
@@ -222,7 +222,7 @@
 | `src/blocks/electrical/wire-xt.js` | 229 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
 | `src/blocks/electrical/wiring.js` | 795 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 41 модулей, 20981 строк.
+Итого: 41 модулей, 20985 строк.
 <!-- auto:end -->
 
 ## Инварианты
