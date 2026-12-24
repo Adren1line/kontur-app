@@ -8,7 +8,7 @@
  * in it, sfx — its tail; w — the width in modules (a step of 0.5), wv — the widths to choose from; r — the rating of a new device, rv — the list to choose from, rw — { width: rating };
  * poles — the clamps along the row (absent — one per module, up to four); des — the letters of the designation (GOST 2.710); m — the id of the model, or
  * { width: id }; look — the face on the drawing (din-modules.js moduleSvg), short — the text of its plate, scr — the text on the screen; col — the colour in the list;
- * lev — the colour of the lever on the drawing (absent — almost black, as of a breaker); sch — the scheme: [symbol (`dinSchemeSvg`), clamps on top, clamps at the bottom]; hid — not offered (old projects only).
+ * lab — the text printed on the face instead of the poles (3D); lev — the colour of the lever on the drawing (absent — almost black, as of a breaker); sch — the scheme: [symbol (`dinSchemeSvg`), clamps on top, clamps at the bottom]; hid — not offered (old projects only).
  * role — what the wiring takes it for: 'main' the input device, 'head' the input chain, 'sur' a surge arrester (parallel to the chain), 'rcd' an RCD of the groups,
  * 'brk' a breaker of a group (a comb joins such ones), 'nl' its last pole is N, 'ph3' the first three poles are L1, L2, L3, 'bus' a bus bar, 'blank' a free place.
  */
@@ -592,16 +592,20 @@ export const DIN_KINDS = [
   // a conditional Wi-Fi controller (owner rule 2026-12-06): a box on its ears with an antenna lying along the row, the place is the box and the antenna
   {
     k: 'wifi',
-    n: 'Wi-Fi-контроллер (условная модель)',
+    lab: 'Wi-Fi',
+    n: 'Контроллер умного дома, Wi-Fi',
     g: 'smart',
     art: 'КН',
-    w: 16,
+    p: '6',
+    sfx: 'ВФ',
+    hid: true, // old projects only (em3): the place of the former conditional Wi-Fi device, its part is played by the kind `ctl`
+    w: 6,
     r: '',
     poles: 4,
-    m: 'conditional-wifi-controller',
+    m: 'em-kn-6',
     look: 'box',
-    short: '',
-    sch: ['box', '', '']
+    short: 'КН',
+    sch: ['box', 'V+ GND LAN1 LAN2', 'A1 B1 A2 B2']
   },
   // --- power supply: the kind is chosen by the power (power-supplies.js psuPlan), the key — the width
   ...[
@@ -681,7 +685,7 @@ export const DIN_KINDS = [
   bus_('sbl', 'Реле штор и жалюзи, 4 канала', 'ШТ', '4', '', 3, 'em-sht-4', 'NO NC L1 NO NC L2', 'NO NC L3 NO NC L4'),
   bus_('sdm1', 'Диммер 1 канал Wi-Fi', 'ДМ', '1', 'ВФ', 1, 'em-dm-1', 'SW1 SW2 O', 'L N LAN'),
   bus_('dali', 'Шлюз DALI, 3 линии', 'ДАЛИ', '3', '', 3, 'em-dali-3', 'L N DA1 DA2 DA3'),
-  bus_('ctl', 'Контроллер умного дома', 'КН', '6', '', 6, 'em-kn-6', 'V+ GND LAN1 LAN2', 'A1 B1 A2 B2'),
+  { ...bus_('ctl', 'Контроллер умного дома', 'КН', '6', '', 6, 'em-kn-6', 'V+ GND LAN1 LAN2', 'A1 B1 A2 B2'), lab: '' },
   bus_('di8', 'Модуль дискретных входов, 8 каналов', 'ВД', '8', '', 2, 'em-vd-8', '1…6 GND', 'V+ GND A B 7 8'),
   bus_(
     'ai6',
@@ -923,7 +927,6 @@ export const DIN_KINDS = [
     n: 'Шина N на DIN-рейку',
     g: 'bus',
     art: 'ШН',
-    p: 'N',
     w: 4,
     r: '',
     des: 'XN',
@@ -935,8 +938,7 @@ export const DIN_KINDS = [
     k: 'pebus',
     n: 'Шина PE на DIN-рейку',
     g: 'bus',
-    art: 'ШН',
-    p: 'PE',
+    art: 'ШЗ',
     w: 4,
     r: '',
     des: 'XPE',
@@ -1012,10 +1014,12 @@ export const dinRole = (k, role) => ((KIND_BY.get(k) || {}).role || []).includes
 /**
  * The internal article of a device: ЭМ-<kind>-<poles>-<rating>[-<tail>] — ЭМ-АВ-1P-C16, ЭМ-УЗО-2P-40/30-A, ЭМ-АВДТ-1P+N-C16/30; built from the properties, never entered.
  * The width is named when the kind has several and this one is not the usual one: ЭМ-АВДТ-1P+N-C16/30-1М.
+ * A bus bar is named by the number of its screws: ЭМ-ШН-12 (N), ЭМ-ШЗ-12 (PE).
  * @param {{k:string, r?:string, wd?:number}} m device of the panel
+ * @param {number} [n] the screws of the chosen bar (`busPick`; din-modules.js `modArt` gives them)
  * @returns {string}
  */
-export function dinArt(m) {
+export function dinArt(m, n) {
   const q = KIND_BY.get(m.k);
   if (!q) return '';
   const r = (String(m.r || '').match(/[A-ZА-Я]?\d+(?:[.,]\d+)?/g) || []).join('/'),
@@ -1023,5 +1027,5 @@ export function dinArt(m) {
       q.wv && q.wv.includes(+m.wd) && +m.wd !== q.w && !(q.rw && q.rw[+m.wd] !== q.rw[q.w])
         ? String(+m.wd).replace('.', ',') + 'М'
         : '';
-  return ['ЭМ', q.art, q.p, r, q.sfx, wd].filter(Boolean).join('-');
+  return ['ЭМ', q.art, q.p, r, n, q.sfx, wd].filter(Boolean).join('-');
 }

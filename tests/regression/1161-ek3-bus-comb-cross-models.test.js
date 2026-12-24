@@ -24,10 +24,10 @@
     const byId = Object.fromEntries(recs.map(r => [r.id, r]));
     const SHNI = [6, 12, 14, 20, 24];
     for (const n of SHNI) {
-      const r = byId['iek-shni-6x9-' + n];
+      const r = byId['em-shn-' + n];
       ok(
-        r && r.brand === 'IEK' && r.art === `ШНИ-6х9-${n}-Д-С`,
-        'ШНИ ' + n + ': brand and article from the name of the folder'
+        r && r.brand === 'уточнить' && r.art === 'уточнить' && !/ШНИ|IEK/.test(r.name),
+        'the bar of ' + n + ': no maker'
       );
       ok(
         r.meta.bus.n === n && r.ports.filter(p => p.s === 'screw').length === n,
@@ -35,15 +35,15 @@
       );
       ok(r.meta.kinds.join() === 'nbus,pebus', 'ШНИ ' + n + ' kinds');
     }
-    const tdm = byId['tdm-bus-n-8x12-8'];
+    const tdm = byId['em-shn-8'];
     ok(
-      tdm && tdm.brand === 'TDM' && tdm.art === 'уточнить' && tdm.meta.bus.n === 8 && tdm.ports.length === 8,
+      tdm && tdm.brand === 'уточнить' && tdm.art === 'уточнить' && tdm.meta.bus.n === 8 && tdm.ports.length === 8,
       'TDM: 8 groups, the article is not invented'
     );
-    const pen = byId['iek-pen-ynn11-24-100'];
+    const pen = byId['em-pen-24'];
     ok(
       pen &&
-        pen.art === 'YNN11-24-100' &&
+        pen.art === 'уточнить' &&
         pen.meta.bus.n === 24 &&
         pen.ports.length === 24 &&
         pen.meta.kinds.join() === 'pebus',
@@ -60,7 +60,7 @@
       'cross module: the width of the place = ' + MODL.cross.w
     );
     // the screws lie along the bar in the order, inside its length; the pitch of the model against the pitch 7 of the old drawing
-    for (const r of [...SHNI.map(n => byId['iek-shni-6x9-' + n]), tdm, pen]) {
+    for (const r of [...SHNI.map(n => byId['em-shn-' + n]), tdm, pen]) {
       const xs = r.ports.map(p => p.p[0]);
       for (let i = 1; i < xs.length; i++)
         ok(xs[i] > xs[i - 1] + 5.9, r.id + ': screws in order, pitch ≥ 6: ' + (xs[i] - xs[i - 1]));
@@ -78,26 +78,21 @@
       const mods = lines(n);
       return [busPick('nbus', mods).id, busPick('pebus', mods).id];
     };
-    ok(pickIds(2).join() === 'iek-shni-6x9-6,iek-shni-6x9-6', 'few lines: the smallest bar: ' + pickIds(2));
+    ok(pickIds(2).join() === 'em-shn-6,em-shn-6', 'few lines: the smallest bar: ' + pickIds(2));
+    ok(pickIds(5).join() === 'em-shn-6,em-shn-6', '5 lines: N needs 6 (RCD place 1 + 5), PE 6: ' + pickIds(5));
+    ok(pickIds(6).join() === 'em-shn-8,em-shn-8', '6 lines: 7 screws → TDM 8: ' + pickIds(6));
+    ok(pickIds(8).join() === 'em-shn-12,em-shn-12', '8 lines: 9 screws → ШНИ-12: ' + pickIds(8));
     ok(
-      pickIds(5).join() === 'iek-shni-6x9-6,iek-shni-6x9-6',
-      '5 lines: N needs 6 (RCD place 1 + 5), PE 6: ' + pickIds(5)
-    );
-    ok(pickIds(6).join() === 'tdm-bus-n-8x12-8,tdm-bus-n-8x12-8', '6 lines: 7 screws → TDM 8: ' + pickIds(6));
-    ok(pickIds(8).join() === 'iek-shni-6x9-12,iek-shni-6x9-12', '8 lines: 9 screws → ШНИ-12: ' + pickIds(8));
-    ok(
-      pickIds(12)[0] === 'iek-shni-6x9-14' &&
-        pickIds(14)[0] === 'iek-shni-6x9-20' &&
-        pickIds(19)[0] === 'iek-shni-6x9-20',
+      pickIds(12)[0] === 'em-shn-14' && pickIds(14)[0] === 'em-shn-20' && pickIds(19)[0] === 'em-shn-20',
       'the order 14 / 20: ' + pickIds(12) + ' ' + pickIds(14)
     );
     ok(
-      pickIds(23)[0] === 'iek-shni-6x9-24' && pickIds(23)[1] === 'iek-pen-ynn11-24-100',
+      pickIds(23)[0] === 'em-shn-24' && pickIds(23)[1] === 'em-pen-24',
       'the largest: ШНИ-24 for N, PEN for PE: ' + pickIds(23)
     );
-    ok(pickIds(40)[0] === 'iek-shni-6x9-24', 'more lines than any bar: the largest (the checks of the panel warn)');
+    ok(pickIds(40)[0] === 'em-shn-24', 'more lines than any bar: the largest (the checks of the panel warn)');
     ok(
-      SHNI.map(n => busModules(byId['iek-shni-6x9-' + n])).join() === '1,1,1,1,1' &&
+      SHNI.map(n => busModules(byId['em-shn-' + n])).join() === '1,1,1,1,1' &&
         busModules(tdm) === 1 &&
         busModules(pen) === 10,
       'width of the places, modules: an upright bar (ШНИ, TDM) — the width of its insulator along the rail (12 mm), PEN along the row'
@@ -121,7 +116,7 @@
       const tags = new Set();
       for (const m of mb.meshes()) {
         tags.add(m.tag);
-        tris += (m.idx || m.index || m.pos).length / 3;
+        tris += m.idx || m.index ? (m.idx || m.index).length / 3 : m.pos.length / 9;
         for (let i = 0; i < m.pos.length; i += 3)
           for (let a_ = 0; a_ < 3; a_++)
             ((lo[a_] = Math.min(lo[a_], m.pos[i + a_])), (hi[a_] = Math.max(hi[a_], m.pos[i + a_])));
@@ -140,13 +135,13 @@
         true
       );
     const key0 = key();
-    const stub = draw((mb, ...a) => module3D(mb, ...a), 'nbus', 100, 6 * 17.5, 500, -80, 'x', byId['iek-shni-6x9-12']);
+    const stub = draw((mb, ...a) => module3D(mb, ...a), 'nbus', 100, 6 * 17.5, 500, -80, 'x', byId['em-shn-12']);
     ok(stub.tris < 100, 'the stub is a plain block, not the old drawing: ' + stub.tris);
     near(stub.hi[1], -80 + 70, 0.01, 'the stub stands on the rail');
     for (const r of recs.filter(r => r.meta.bus || /^(comb-1p|em-kr)/.test(r.id))) load(r.id);
     ok(key() !== key0, 'the key of the 3D of the panel changes when the models are loaded');
     const spans = {};
-    for (const id of [...SHNI.map(n => 'iek-shni-6x9-' + n), 'tdm-bus-n-8x12-8', 'iek-pen-ynn11-24-100']) {
+    for (const id of [...SHNI.map(n => 'em-shn-' + n), 'em-shn-8', 'em-pen-24']) {
       const n = busModules(byId[id]);
       const r = (spans[id] = draw((mb, ...a) => module3D(mb, ...a), 'nbus', 100, n * 17.5, 500, -80, 'x', byId[id]));
       const rc = busReach(byId[id]);
@@ -173,17 +168,17 @@
       );
       if (!rc) ok(r.lo[2] >= 500 - 8 && r.hi[2] <= 500 + 8, id + ' height ' + r.lo[2] + '…' + r.hi[2]);
       ok(
-        r.tris > 1000 && r.tags.every(t => /^(Шина |Изолятор шины)/.test(t)),
+        r.tris > 200 && r.tris <= 30 * byId[id].meta.bus.n + 200 && r.tags.every(t => /^(Шина |Изолятор шины)/.test(t)),
         id + ' is the model: ' + r.tris + ' ' + r.tags
       );
     }
-    ok(spans['iek-pen-ynn11-24-100'].hi[1] >= -80 + 70 - 0.01, 'PEN: the posts under the bar reach the rail');
+    ok(spans['em-pen-24'].hi[1] >= -80 + 70 - 0.01, 'PEN: the posts under the bar reach the rail');
     // ---- the screws of the model: the terminals of the wires of the panel
-    const sc = busScrews(byId['iek-shni-6x9-12'], 100, 500, -80);
+    const sc = busScrews(byId['em-shn-12'], 100, 500, -80);
     ok(sc.length === 12, 'screws of ШНИ-12');
     near(
       sc[0].y,
-      -80 + 70 - 40 - byId['iek-shni-6x9-12'].meta.rail.y,
+      -80 + 70 - 40 - byId['em-shn-12'].meta.rail.y,
       0.2,
       'the ring lies on the top face of the bar (40 mm from the seat)'
     );
@@ -262,11 +257,11 @@
       .filter(r => /Щит/.test(r.sec))
       .map(r => r.name);
     ok(
-      rows.some(n => n === 'Шина N на DIN-рейку, 12 винтов, ЭМ-ШН-N'),
+      rows.some(n => n === 'Шина N на DIN-рейку, 12 винтов, ЭМ-ШН-12'),
       'the N bus line: ' + rows.join(' | ')
     );
     ok(
-      rows.some(n => n === 'Шина PE на DIN-рейку, 12 винтов, ЭМ-ШН-PE'),
+      rows.some(n => n === 'Шина PE на DIN-рейку, 12 винтов, ЭМ-ШЗ-12'),
       'the PE bus line'
     );
     ok(
@@ -309,6 +304,49 @@
     );
     const cl = panelWireClash();
     ok(!cl.length, 'the wires of the cross module: ' + JSON.stringify(cl).slice(0, 400));
+    // em3: every bar keeps the clamps of the bar it replaced (the first and the last screw along the bar, the face of the ring), a project wired to all of them loses nothing
+    for (const [id, n, a, b, y] of [
+      ['em-shn-6', 3, 28.41, 66.41, 40],
+      ['em-shn-8', 6, 17.52, 77.49, 26.8],
+      ['em-shn-12', 8, 10.41, 84.41, 40],
+      ['em-shn-14', 12, 8.5, 94.5, 40],
+      ['em-shn-20', 14, 10, 132, 40],
+      ['em-shn-24', 23, 11, 157, 40],
+      ['em-pen-24', 23, 11, 151, 29]
+    ]) {
+      const r = byId[id],
+        k = id === 'em-pen-24' ? 'pebus' : 'nbus',
+        N = r.ports.length;
+      ok(N === r.meta.bus.n, id + ': the number of the clamps');
+      near(r.ports[0].p[0], a, 0.02, id + ': the first screw');
+      near(r.ports[N - 1].p[0], b, 0.02, id + ': the last screw');
+      ok(
+        r.ports.every(p => Math.abs(p.p[1] + y) < 0.02),
+        id + ': the face of the ring'
+      );
+      P_.box = 72;
+      P_.mods = lines(n);
+      ok(busPick(k, P_.mods).id === id, id + ' is chosen: ' + busPick(k, P_.mods).id);
+      const bm = P_.mods.find(m => m.k === k),
+        brk = P_.mods.find(m => m.k === 'mcb1');
+      P_.wires = Array.from({ length: N }, (_, i) => ({
+        a: brk.id + '|0|b',
+        b: bm.id + '|' + i + '|bus',
+        c: k === 'nbus' ? 'N' : 'PE'
+      }));
+      ok(
+        panelWires(panelLayout()).length === N,
+        id + ': every wire of an old project is kept: ' + panelWires(panelLayout()).length
+      );
+      P_.wires = [];
+      P_.autoW = true;
+      const aw = panelWires(panelLayout());
+      ok(
+        aw.filter(w => [w.a, w.b].some(e => typeof e === 'string' && e.startsWith(bm.id + '|'))).length >= n,
+        id + ': the automatic wires come to the bar'
+      );
+      P_.autoW = false;
+    }
     console.log('ALL OK');
   } catch (err) {
     console.log('ERR', err.stack);

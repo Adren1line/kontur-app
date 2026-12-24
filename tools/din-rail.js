@@ -16,9 +16,14 @@ const DIN = path.join(__dirname, '..', 'models', 'src', 'electrical', 'din');
 /** Reads model.obj(.gz) into triangles in the item frame (units, axes and origin of model.json applied). */
 function itemMesh(dir, J) {
   const f = path.join(dir, 'model.obj');
-  const txt = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : zlib.gunzipSync(fs.readFileSync(f + '.gz')).toString('utf8');
+  const txt = fs.existsSync(f)
+    ? fs.readFileSync(f, 'utf8')
+    : zlib.gunzipSync(fs.readFileSync(f + '.gz')).toString('utf8');
   const k = { mm: 1, cm: 10, m: 1000, in: 25.4 }[J.units || 'mm'];
-  const axf = (J.axes || ['x', 'y', 'z']).map(s => ({ i: 'xyz'.indexOf(s.replace('-', '')), s: s[0] === '-' ? -1 : 1 }));
+  const axf = (J.axes || ['x', 'y', 'z']).map(s => ({
+    i: 'xyz'.indexOf(s.replace('-', '')),
+    s: s[0] === '-' ? -1 : 1
+  }));
   const org = J.origin || [0, 0, 0];
   const V = [],
     T = [];
@@ -78,7 +83,10 @@ function groove(M, au, aw, us, lo, hi, dd = 2, outer = false) {
     const ys = [];
     for (let w = lo; w <= hi; w += 0.5) ys.push([w, f(w)]);
     // rear plane: the highest surface; for `outer` — the median of the outer samples (|w| >= 22), a plane lower than the hooks
-    const ov = ys.filter(p => Math.abs(p[0]) >= 22 && p[1] > -1e8).map(p => p[1]).sort((a, b) => a - b);
+    const ov = ys
+      .filter(p => Math.abs(p[0]) >= 22 && p[1] > -1e8)
+      .map(p => p[1])
+      .sort((a, b) => a - b);
     const plane = outer && ov.length ? ov[Math.floor(ov.length / 2)] : Math.max(...ys.map(p => p[1]));
     // zones deeper than 2 mm, between the two shallow ends
     const deep = ys.filter(p => p[1] > -1e8 && p[1] < plane - dd);
@@ -144,7 +152,26 @@ function seatMesh(M) {
     return { axis: 'z', x: r2(gx.c), y: r2(gx.y), w: r2(gx.w), h: r2(gx.h), plane: r2(gx.ys), n: gx.n };
   return null;
 }
-module.exports = { seat, seatMesh, itemMesh };
+/**
+ * A light bar model (tools/sc-din.py, em-shn-*): the hooks of its insulator hold the rail of `R` = meta.rail — just inside the groove (R.x ± w / 2) the rear is deeper than 2 mm (as `groove`
+ * takes it), just outside a hook stands. Returns the list of the edges that fail ([] — the seat is right).
+ * @param {{V: number[][], T: number[][]}} M mesh in the item frame
+ * @param {{x: number, y: number, w: number}} R
+ * @returns {string[]}
+ */
+function barSeat(M, R) {
+  const B = index(M, 0),
+    f = x => rearY(M, B, 0, 2, x, 0.3),
+    bad = [];
+  for (const s of [-1, 1]) {
+    const a = f(R.x + s * (R.w / 2 - 0.6)),
+      b = f(R.x + s * (R.w / 2 + 0.7));
+    if (a > -1.95) bad.push('inside ' + s + ': ' + a);
+    if (b <= -1.95) bad.push('no hook ' + s + ': ' + b);
+  }
+  return bad;
+}
+module.exports = { seat, seatMesh, itemMesh, barSeat };
 if (require.main === module) {
   const args = process.argv.slice(2);
   const write = args.includes('--write');

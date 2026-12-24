@@ -47,6 +47,23 @@ setTimeout(() => {
       'RCBO'
     );
     ok(
+      dinArt({ k: 'nbus' }, 12) === 'ЭМ-ШН-12' &&
+        dinArt({ k: 'pebus' }, 24) === 'ЭМ-ШЗ-24' &&
+        dinArt({ k: 'nbus' }) === 'ЭМ-ШН',
+      'the bars'
+    );
+    ok(
+      dinKind('wifi').hid &&
+        dinKind('wifi').m === 'em-kn-6' &&
+        dinKind('wifi').poles === 4 &&
+        dinTerminals('wifi', 0, 105, 0, 0).every(q => q.t && q.b),
+      'the former conditional device: old projects only, its four clamps'
+    );
+    ok(
+      !libModelsOf('electrical', 'din').some(q => /iek|tdm|conditional/i.test(q.id + q.brand + q.name)),
+      'the replaced bars and the controller are gone'
+    );
+    ok(
       art('cont', '20 А') === 'ЭМ-КМ-2P-20' &&
         art('relay', '63 А') === 'ЭМ-РН-63' &&
         art('surge4', '') === 'ЭМ-УЗИП-3P+N',
@@ -95,6 +112,13 @@ setTimeout(() => {
     );
     for (const r of libModelsOf('electrical', 'din').filter(q => /^em-/.test(q.id))) {
       const n = tri('din/' + r.id);
+      if (r.meta.bus) {
+        // em3: the bars N / PE — the brass, the screws and the holes of the wires, the insulator
+        const c = n.near + (n.ins || 0) + (n.pit || 0);
+        ok(c <= 25 * r.meta.bus.n + 220 && c <= 700, r.id + ': ' + c + ' triangles');
+        ok(r.ports.length === r.meta.bus.n && r.ports.every(q => q.s === 'screw'), r.id + ': a clamp per screw');
+        continue;
+      }
       ok(
         n.near <= 350 * Math.max(1, r.meta.mod) && n.mid <= 40 && n.far <= 12,
         `${r.id}: ${JSON.stringify(n)} on ${r.meta.mod} modules`

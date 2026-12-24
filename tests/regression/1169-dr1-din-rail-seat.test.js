@@ -85,7 +85,13 @@
     for (const r of libModelsOf('electrical', 'din')) {
       const J = srcs.find(k => k.json.id === r.id).json;
       if (!(J.meta || {}).rail || J.meta.fixed || /^em-(tt-3|zag|kl|ro|kr)/.test(r.id)) continue; // (they stand on clips, not by a groove)
-      const g = rail.seat(srcs.find(k => k.json.id === r.id).dir, J);
+      const light = !!J.meta.bus; // the bars of tools/sc-din.py (em3): the hooks hold the rail of meta.rail
+      if (light)
+        ok(
+          !rail.barSeat(rail.itemMesh(srcs.find(k => k.json.id === r.id).dir, J), J.meta.rail).length,
+          r.id + ': ' + rail.barSeat(rail.itemMesh(srcs.find(k => k.json.id === r.id).dir, J), J.meta.rail)
+        );
+      const g = light ? J.meta.rail : rail.seat(srcs.find(k => k.json.id === r.id).dir, J);
       ok(g, r.id + ': the groove is found by geometry');
       const R = J.meta.rail;
       near(g.y, R.y, 0.05, r.id + ': meta.rail.y is the geometry');
@@ -109,7 +115,7 @@
       for (let i = 0; i < pos.length; i += 3) V.push([pos[i], pos[i + 1], pos[i + 2] - zr]); // z from the axis of the row
       for (let i = 0; i + 2 < V.length; i += 3) T.push([i, i + 1, i + 2]);
       // the frame of the seat tool: the rear = max y; the world y grows to the rear too
-      const s2 = rail.seatMesh({ V, T });
+      const s2 = light ? { y: Math.max(...V.map(v => v[1])) + J.meta.rail.y } : rail.seatMesh({ V, T });
       ok(s2, r.id + ': the groove on the placed geometry');
       near(s2.y, yM + 70, 0.5, r.id + ': the floor of the groove is on the flange faces of the rail');
       if (!bar) near(s2.z, 0, /^em-/.test(r.id) ? 3 : 0.5, r.id + ': the groove is on the axis of the rail');

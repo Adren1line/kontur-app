@@ -32,7 +32,7 @@
     const busKeys = id => [...T.keys()].filter(k => k.startsWith(id + '|') && k.endsWith('|bus'));
     const nb = P_.mods.find(m => m.k === 'nbus'),
       pb = P_.mods.find(m => m.k === 'pebus');
-    const tdm = libModelsOf('electrical', 'din').find(r => r.id === 'tdm-bus-n-8x12-8');
+    const tdm = libModelsOf('electrical', 'din').find(r => r.id === 'em-shn-8');
     ok(
       busKeys(nb.id).length === 8 && busKeys(pb.id).length === 8,
       'both bars are TDM of 8 screws: ' + busKeys(nb.id).length + '/' + busKeys(pb.id).length

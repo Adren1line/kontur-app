@@ -147,15 +147,10 @@ function modelModule3D(mb, k, x0, w, zr, yM, name, o) {
   if (!m) return void block();
   dinStages(mb, o, s => {
     mb.tag(tag);
-    // the models that are not of tools/sc-din.py have one stage: the others are a block
-    if (!m.parts[s]) {
-      if (s === 'near') libModelPut(mb, m, ['body'], at, false, undefined, false, { ownLod: true, tag });
-      else block();
-      return;
-    }
+    if (!m.parts[s]) return void block();
     libModelPut(mb, m, [s], at, false, undefined, true, { ownLod: true, tag });
     if (s !== 'near') return;
-    const t = [...String(o.r || '').split('/'), q.p]
+    const t = [...String(o.r || '').split('/'), q.lab ?? q.p]
       .map(v => String(v || '').trim())
       .filter(Boolean)
       .join('|');
@@ -221,9 +216,12 @@ export function busPick(k, mods) {
 }
 /** Colour of the insulator of a bus bar by its role (marking: N blue, PE yellow-green); the same colours as in the drawing (`moduleSvg`). */
 const BUS_COL = { nbus: '#2f6fd6', pebus: '#b9c22e' };
+/** The pockets of the insulator (a darker shade of its colour) and the brass of the bar at the middle stage. */
+const BUS_PIT = { nbus: '#17468f', pebus: '#7c8418' };
+const BUS_BRASS = '#b8963e';
 /**
- * True for a bar model that stands upright across the rail: the groove of its insulator is across the bar (`meta.rail.axis === 'z'`: ШНИ,
- * TDM), so the bar stands perpendicular to the horizontal rail and the rail passes through the groove. A bar without the groove (PEN on
+ * True for a bar model that stands upright across the rail: the groove of its insulator is across the bar (`meta.rail.axis === 'z'`: the bars
+ * em-shn-*), so the bar stands perpendicular to the horizontal rail and the rail passes through the groove. A bar without the groove (PEN on
  * posts) lies along the row.
  * @param {{meta?: object}|null} rec library record of a bar
  * @returns {boolean}
@@ -267,10 +265,10 @@ export function busScrews(rec, x0, zr, yM) {
 }
 /**
  * A bus bar N / PE from the library model (the model of `busPick`): at its true size; the rail seat at y = yM + 70. A bar with the groove
- * across it (ШНИ, TDM: `busVertical`) stands upright across the rail: the groove of its insulator on the axis of the rail, the insulator in
+ * across it (em-shn-*: `busVertical`) stands upright across the rail: the groove of its insulator on the axis of the rail, the insulator in
  * the middle of its place, the screws from the top end down. A bar along the row (PEN) has the left edge at the left of the place; a model
  * with `meta.posts` (PEN: the file has no insulators) gets two posts under the bar. The insulator (part `ins`, and the posts) is coloured by
- * the role of the bar (`BUS_COL`: N blue, PE yellow-green), the bar and the screws keep the colour of the model. Until the model is loaded
+ * the role of the bar (`BUS_COL`: N blue, PE yellow-green; its pockets `pit` — `BUS_PIT`), the bar and the screws keep the colour of the model. Until the model is loaded
  * a plain block of its size stands in its place.
  */
 function busModel3D(mb, k, rec, x0, zr, yM, o) {
@@ -288,28 +286,44 @@ function busModel3D(mb, k, rec, x0, zr, yM, o) {
     for (const px of M.posts)
       mb.box(x0 + 0.1 + px - 3, yM + DIN_D - M.stand, zr - 4, x0 + 0.1 + px + 3, yM + DIN_D, zr + 4, BUS_COL[k]);
   const block = c => {
-    if (up) mb.box(xc - M.bh / 2, yM + DIN_D - M.bd, zr - M.rail.x, xc + M.bh / 2, yM + DIN_D, zr + M.w - M.rail.x, c);
+    if (up) mb.box(xc - M.bh / 2, yM + DIN_D - M.bd, zr - M.w + M.rail.x, xc + M.bh / 2, yM + DIN_D, zr + M.rail.x, c);
     else mb.box(x0 + 0.1, yM + DIN_D - M.bd, zr - M.bh / 2, x0 + 0.1 + M.w, yM + DIN_D, zr + M.bh / 2, c);
+  };
+  // the middle stage: the insulator (`meta.ins` = [x0, x1, depth]) and the brass bar with the screws (`meta.bar` = [x0, x1, d0, d1, half of the thickness])
+  const plain = () => {
+    const y = yM + DIN_D - (up ? M.rail.y : 0);
+    const part = (a, b, d0, d1, h, c) =>
+      up
+        ? mb.box(xc - h, y - d1, zr + M.rail.x - b, xc + h, y - d0, zr + M.rail.x - a, c)
+        : mb.box(x0 + 0.1 + a, y - d1, zr - h, x0 + 0.1 + b, y - d0, zr + h, c);
+    if (M.ins) part(M.ins[0], M.ins[1], 0, M.ins[2], M.bh / 2, BUS_COL[k]);
+    part(M.bar[0], M.bar[1], M.bar[2], M.bar[3], M.bar[4], BUS_BRASS);
   };
   if (!m) return void block(BODY);
   dinStages(mb, o, s => {
     if (s !== 'near') {
       mb.tag(tag);
-      return void block(BUS_COL[k]);
+      return void (s === 'mid' && M.bar ? plain() : block(BUS_COL[k]));
     }
     const sd = railSeat(rec);
     const map = up
       ? (x, y, z) => [xc + z, yM + DIN_D + y - sd.y, zr + M.rail.x - x]
       : (x, y, z) => [x0 + 0.1 + x, yM + DIN_D + y - sd.y, zr + z - sd.z];
-    libModelPut(mb, m, ['body'], map, false, undefined, false, { ownLod: true, tag });
-    if (m.parts.ins)
-      libModelPut(mb, m, ['ins'], map, false, BUS_COL[k], false, {
-        ownLod: true,
-        tag: 'Изолятор шины ' + tag.slice(5)
-      });
+    libModelPut(mb, m, ['near'], map, false, undefined, true, { ownLod: true, tag });
+    for (const [p, c] of [
+      ['ins', BUS_COL[k]],
+      ['pit', BUS_PIT[k]]
+    ])
+      if (m.parts[p])
+        libModelPut(mb, m, [p], map, false, c, true, { ownLod: true, tag: 'Изолятор шины ' + tag.slice(5) });
   });
 }
 
+/** The internal article of a device of the panel; a bus bar — with the number of the screws of the bar chosen for the panel (ЭМ-ШН-12, ЭМ-ШЗ-24). */
+export function modArt(m, mods) {
+  const rec = dinRole(m.k, 'bus') ? busPick(m.k, mods) : null;
+  return dinArt(m, rec ? rec.meta.bus.n : undefined);
+}
 /** The tail of the specification name of a bus bar: the number of its screws — ', 12 винтов' (the model chosen for the panel); empty for the other kinds. */
 export function modelSpecTail(k, mods) {
   const rec = dinRole(k, 'bus') ? busPick(k, mods) : null;
@@ -529,7 +543,7 @@ export function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
     xm = X + w / 2;
   if (dinRole(k, 'bus')) {
     const col = BUS_COL[k],
-      dk = k === 'nbus' ? '#17468f' : '#7c8418';
+      dk = BUS_PIT[k];
     const st = on ? '#3b78e7' : dk,
       sw = on ? 2 : 0.6;
     const scr = (x, y) =>

@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-z+/ajtvClS5tpl0iJ5NzR64I9CA1KwrrAKbUK71EQ9U=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-9qbFh4+qyIlc5tCv8eSI5qVtPKTkNExQrxGrUDd3JL4=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14867,7 +14867,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.268</div>
+  <div class="kl-ver">v59.269</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -22034,7 +22034,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.268';
+const APP_VER = '59.269';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -73464,7 +73464,7 @@ migrate.step(() => {
  * in it, sfx — its tail; w — the width in modules (a step of 0.5), wv — the widths to choose from; r — the rating of a new device, rv — the list to choose from, rw — { width: rating };
  * poles — the clamps along the row (absent — one per module, up to four); des — the letters of the designation (GOST 2.710); m — the id of the model, or
  * { width: id }; look — the face on the drawing (din-modules.js moduleSvg), short — the text of its plate, scr — the text on the screen; col — the colour in the list;
- * lev — the colour of the lever on the drawing (absent — almost black, as of a breaker); sch — the scheme: [symbol (`dinSchemeSvg`), clamps on top, clamps at the bottom]; hid — not offered (old projects only).
+ * lab — the text printed on the face instead of the poles (3D); lev — the colour of the lever on the drawing (absent — almost black, as of a breaker); sch — the scheme: [symbol (`dinSchemeSvg`), clamps on top, clamps at the bottom]; hid — not offered (old projects only).
  * role — what the wiring takes it for: 'main' the input device, 'head' the input chain, 'sur' a surge arrester (parallel to the chain), 'rcd' an RCD of the groups,
  * 'brk' a breaker of a group (a comb joins such ones), 'nl' its last pole is N, 'ph3' the first three poles are L1, L2, L3, 'bus' a bus bar, 'blank' a free place.
  */
@@ -74048,16 +74048,20 @@ const DIN_KINDS = [
   // a conditional Wi-Fi controller (owner rule 2026-12-06): a box on its ears with an antenna lying along the row, the place is the box and the antenna
   {
     k: 'wifi',
-    n: 'Wi-Fi-контроллер (условная модель)',
+    lab: 'Wi-Fi',
+    n: 'Контроллер умного дома, Wi-Fi',
     g: 'smart',
     art: 'КН',
-    w: 16,
+    p: '6',
+    sfx: 'ВФ',
+    hid: true, // old projects only (em3): the place of the former conditional Wi-Fi device, its part is played by the kind `ctl`
+    w: 6,
     r: '',
     poles: 4,
-    m: 'conditional-wifi-controller',
+    m: 'em-kn-6',
     look: 'box',
-    short: '',
-    sch: ['box', '', '']
+    short: 'КН',
+    sch: ['box', 'V+ GND LAN1 LAN2', 'A1 B1 A2 B2']
   },
   // --- power supply: the kind is chosen by the power (power-supplies.js psuPlan), the key — the width
   ...[
@@ -74137,7 +74141,7 @@ const DIN_KINDS = [
   bus_('sbl', 'Реле штор и жалюзи, 4 канала', 'ШТ', '4', '', 3, 'em-sht-4', 'NO NC L1 NO NC L2', 'NO NC L3 NO NC L4'),
   bus_('sdm1', 'Диммер 1 канал Wi-Fi', 'ДМ', '1', 'ВФ', 1, 'em-dm-1', 'SW1 SW2 O', 'L N LAN'),
   bus_('dali', 'Шлюз DALI, 3 линии', 'ДАЛИ', '3', '', 3, 'em-dali-3', 'L N DA1 DA2 DA3'),
-  bus_('ctl', 'Контроллер умного дома', 'КН', '6', '', 6, 'em-kn-6', 'V+ GND LAN1 LAN2', 'A1 B1 A2 B2'),
+  { ...bus_('ctl', 'Контроллер умного дома', 'КН', '6', '', 6, 'em-kn-6', 'V+ GND LAN1 LAN2', 'A1 B1 A2 B2'), lab: '' },
   bus_('di8', 'Модуль дискретных входов, 8 каналов', 'ВД', '8', '', 2, 'em-vd-8', '1…6 GND', 'V+ GND A B 7 8'),
   bus_(
     'ai6',
@@ -74379,7 +74383,6 @@ const DIN_KINDS = [
     n: 'Шина N на DIN-рейку',
     g: 'bus',
     art: 'ШН',
-    p: 'N',
     w: 4,
     r: '',
     des: 'XN',
@@ -74391,8 +74394,7 @@ const DIN_KINDS = [
     k: 'pebus',
     n: 'Шина PE на DIN-рейку',
     g: 'bus',
-    art: 'ШН',
-    p: 'PE',
+    art: 'ШЗ',
     w: 4,
     r: '',
     des: 'XPE',
@@ -74468,10 +74470,12 @@ const dinRole = (k, role) => ((KIND_BY.get(k) || {}).role || []).includes(role);
 /**
  * The internal article of a device: ЭМ-<kind>-<poles>-<rating>[-<tail>] — ЭМ-АВ-1P-C16, ЭМ-УЗО-2P-40/30-A, ЭМ-АВДТ-1P+N-C16/30; built from the properties, never entered.
  * The width is named when the kind has several and this one is not the usual one: ЭМ-АВДТ-1P+N-C16/30-1М.
+ * A bus bar is named by the number of its screws: ЭМ-ШН-12 (N), ЭМ-ШЗ-12 (PE).
  * @param {{k:string, r?:string, wd?:number}} m device of the panel
+ * @param {number} [n] the screws of the chosen bar (`busPick`; din-modules.js `modArt` gives them)
  * @returns {string}
  */
-function dinArt(m) {
+function dinArt(m, n) {
   const q = KIND_BY.get(m.k);
   if (!q) return '';
   const r = (String(m.r || '').match(/[A-ZА-Я]?\d+(?:[.,]\d+)?/g) || []).join('/'),
@@ -74479,7 +74483,7 @@ function dinArt(m) {
       q.wv && q.wv.includes(+m.wd) && +m.wd !== q.w && !(q.rw && q.rw[+m.wd] !== q.rw[q.w])
         ? String(+m.wd).replace('.', ',') + 'М'
         : '';
-  return ['ЭМ', q.art, q.p, r, q.sfx, wd].filter(Boolean).join('-');
+  return ['ЭМ', q.art, q.p, r, n, q.sfx, wd].filter(Boolean).join('-');
 }
 
 // ===== blocks/electrical/panel-boxes.js =====
@@ -75357,7 +75361,7 @@ function renderPanelAsm(el) {
                .join('')}</optgroup>`
          ).join(
            ''
-         )}</select></label><label>Номинал<input data-pe="r" value="${esc(sel.r || '')}" list="pnRv"></label><datalist id="pnRv">${(kindOf(sel.k).rv || []).map(v => `<option value="${esc(v)}"></option>`).join('')}</datalist><label>Артикул (внутренний)<input value="${esc(dinArt(sel))}" readonly></label>${
+         )}</select></label><label>Номинал<input data-pe="r" value="${esc(sel.r || '')}" list="pnRv"></label><datalist id="pnRv">${(kindOf(sel.k).rv || []).map(v => `<option value="${esc(v)}"></option>`).join('')}</datalist><label>Артикул (внутренний)<input value="${esc(modArt(sel, P_.mods))}" readonly></label>${
            kindOf(sel.k).wv
              ? `<label>Ширина, модулей<select data-pe="wd">${kindOf(sel.k)
                  .wv.map(
@@ -75899,7 +75903,7 @@ function panelChecks() {
       );
     else put('ok', 'Шины N и PE есть', `Мест на шине PE: ${Math.floor(cap)}, линий: ${lines}.`);
   }
-  // a device or an upright bar (ШНИ, TDM) that reaches farther than the ordinary ones: its ends must stay clear of the cable ducts between the rows (and of the walls of the box)
+  // a device or an upright bar that reaches farther than the ordinary ones: its ends must stay clear of the cable ducts between the rows (and of the walls of the box)
   const CH = panelChannels(L);
   L.rowsL.forEach((R, i) => {
     for (const it of R.items) {
@@ -75992,7 +75996,7 @@ function listHTML() {
   const rows = P_.mods.map((m, i) => {
     const M = kindOf(m.k);
     const g = m.g && m.g.length ? 'гр. ' + m.g.join(', ') + (mph.has(m.id) ? ' · L' + mph.get(m.id) : '') : '';
-    return `<tr><td>${i + 1}</td><td><b>${esc(des.get(m.id) || '')}</b></td><td>${esc(M.n)}</td><td>${esc(dinArt(m))}</td><td>${esc(m.r || '')}</td><td>${escNum(modPoles(m.k, modW(m)))}</td><td>${escNum(modW(m))}</td><td>${esc([g, m.label].filter(Boolean).join(' · '))}</td></tr>`;
+    return `<tr><td>${i + 1}</td><td><b>${esc(des.get(m.id) || '')}</b></td><td>${esc(M.n)}</td><td>${esc(modArt(m, P_.mods))}</td><td>${esc(m.r || '')}</td><td>${escNum(modPoles(m.k, modW(m)))}</td><td>${escNum(modW(m))}</td><td>${esc([g, m.label].filter(Boolean).join(' · '))}</td></tr>`;
   });
   const runs = L.rowsL.reduce((a, R) => a + R.items.filter(it => dinRole(it.m.k, 'brk')).length, 0);
 
@@ -207052,8 +207056,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 487168,
+    pk: 'electrical-mech',
+    o: 132424,
     n: 6848
   },
   {
@@ -207124,7 +207128,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 0,
+    o: 139272,
     n: 32368
   },
   {
@@ -207190,7 +207194,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 32368,
+    o: 171640,
     n: 8448
   },
   {
@@ -207247,7 +207251,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 40816,
+    o: 180088,
     n: 4076
   },
   {
@@ -207315,7 +207319,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 44892,
+    o: 184164,
     n: 17196
   },
   {
@@ -207347,8 +207351,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 159204,
+    pk: 'electrical-mech-bt-sup',
+    o: 221288,
     n: 27712
   },
   {
@@ -207429,7 +207433,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 62088,
+    o: 201360,
     n: 36580
   },
   {
@@ -207461,8 +207465,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 186916,
+    pk: 'electrical-mech-bt-sup',
+    o: 249000,
     n: 22716
   },
   {
@@ -207572,8 +207576,8 @@ const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 39228,
+    pk: 'electrical-mech-bt-sup',
+    o: 101312,
     n: 13576
   },
   {
@@ -207709,8 +207713,8 @@ const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 52804,
+    pk: 'electrical-mech-bt-sup',
+    o: 114888,
     n: 20660
   },
   {
@@ -207825,8 +207829,8 @@ const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 73464,
+    pk: 'electrical-mech-bt-sup',
+    o: 135548,
     n: 17616
   },
   {
@@ -207891,8 +207895,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 91080,
+    pk: 'electrical-mech-bt-sup',
+    o: 153164,
     n: 22584
   },
   {
@@ -207936,8 +207940,8 @@ const LIBMODELS = [
       insert: [77.2, 148.4]
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 113664,
+    pk: 'electrical-mech-bt-sup',
+    o: 175748,
     n: 20056
   },
   {
@@ -208060,8 +208064,8 @@ const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 133720,
+    pk: 'electrical-mech-bt-sup',
+    o: 195804,
     n: 17776
   },
   {
@@ -208128,7 +208132,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 98668,
+    o: 237940,
     n: 12976
   },
   {
@@ -208198,7 +208202,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 111644,
+    o: 250916,
     n: 20100
   },
   {
@@ -208282,7 +208286,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 131744,
+    o: 271016,
     n: 32148
   },
   {
@@ -208379,7 +208383,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 163892,
+    o: 303164,
     n: 14440
   },
   {
@@ -208468,7 +208472,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 178332,
+    o: 317604,
     n: 18020
   },
   {
@@ -208541,7 +208545,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 196352,
+    o: 335624,
     n: 74776
   },
   {
@@ -208662,7 +208666,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 271128,
+    o: 410400,
     n: 52620
   },
   {
@@ -208809,7 +208813,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 323748,
+    o: 463020,
     n: 20784
   },
   {
@@ -208943,7 +208947,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 344532,
+    o: 483804,
     n: 20568
   },
   {
@@ -209037,7 +209041,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 365100,
+    o: 504372,
     n: 19708
   },
   {
@@ -209136,8 +209140,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 384808,
+    pk: 'electrical-mech-2',
+    o: 0,
     n: 52880
   },
   {
@@ -209209,8 +209213,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 437688,
+    pk: 'electrical-mech-2',
+    o: 52880,
     n: 20992
   },
   {
@@ -209276,8 +209280,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 458680,
+    pk: 'electrical-mech-2',
+    o: 73872,
     n: 17304
   },
   {
@@ -209347,8 +209351,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 475984,
+    pk: 'electrical-mech-2',
+    o: 91176,
     n: 24924
   },
   {
@@ -209461,7 +209465,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 0,
+    o: 116100,
     n: 41864
   },
   {
@@ -209569,7 +209573,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 41864,
+    o: 157964,
     n: 35212
   },
   {
@@ -227161,7 +227165,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 77076,
+    o: 193176,
     n: 7484
   },
   {
@@ -227226,7 +227230,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 84560,
+    o: 200660,
     n: 13040
   },
   {
@@ -227281,7 +227285,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 97600,
+    o: 213700,
     n: 8244
   },
   {
@@ -227354,7 +227358,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 105844,
+    o: 221944,
     n: 11924
   },
   {
@@ -227407,7 +227411,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 117768,
+    o: 233868,
     n: 7144
   },
   {
@@ -227430,8 +227434,8 @@ const LIBMODELS = [
       back: 12
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 372292,
+    pk: 'electrical-mech-bt-sup',
+    o: 0,
     n: 20220
   },
   {
@@ -227454,8 +227458,8 @@ const LIBMODELS = [
       back: 17
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 392512,
+    pk: 'electrical-mech-bt-sup',
+    o: 20220,
     n: 11120
   },
   {
@@ -227478,8 +227482,8 @@ const LIBMODELS = [
       back: 17
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 403632,
+    pk: 'electrical-mech-bt-sup',
+    o: 31340,
     n: 11988
   },
   {
@@ -227502,8 +227506,8 @@ const LIBMODELS = [
       back: 17
     },
     ports: [],
-    pk: 'electrical-mech-2',
-    o: 415620,
+    pk: 'electrical-mech-bt-sup',
+    o: 43328,
     n: 18756
   },
   {
@@ -227937,7 +227941,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 366168,
+    o: 482268,
     n: 6124
   },
   {
@@ -228002,7 +228006,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 124912,
+    o: 241012,
     n: 13420
   },
   {
@@ -228066,7 +228070,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 138332,
+    o: 254432,
     n: 9452
   },
   {
@@ -228182,7 +228186,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 147784,
+    o: 263884,
     n: 10436
   },
   {
@@ -228267,7 +228271,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 158220,
+    o: 274320,
     n: 12556
   },
   {
@@ -228353,7 +228357,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 170776,
+    o: 286876,
     n: 29488
   },
   {
@@ -228406,7 +228410,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 200264,
+    o: 316364,
     n: 27680
   },
   {
@@ -228471,7 +228475,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 227944,
+    o: 344044,
     n: 9356
   },
   {
@@ -228594,7 +228598,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 237300,
+    o: 353400,
     n: 11924
   },
   {
@@ -228658,7 +228662,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 249224,
+    o: 365324,
     n: 11928
   },
   {
@@ -228798,7 +228802,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 261152,
+    o: 377252,
     n: 35628
   },
   {
@@ -228863,7 +228867,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 296780,
+    o: 412880,
     n: 14476
   },
   {
@@ -228928,7 +228932,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 311256,
+    o: 427356,
     n: 20528
   },
   {
@@ -228982,7 +228986,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 331784,
+    o: 447884,
     n: 26900
   },
   {
@@ -229035,7 +229039,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-2',
-    o: 358684,
+    o: 474784,
     n: 7484
   },
   {
@@ -229162,8 +229166,8 @@ const LIBMODELS = [
       from: '1+POLE+BUS'
     },
     ports: [],
-    pk: 'electrical-din-5',
-    o: 122088,
+    pk: 'electrical-din-2',
+    o: 78860,
     n: 15048
   },
   {
@@ -229215,38 +229219,9 @@ const LIBMODELS = [
       src: 'EKF PROxima pin-03-63; КЭАЗ ГЖИК.641200.294РЭ; ABB BS9 3/12 (схема владельца)'
     },
     ports: [],
-    pk: 'electrical-din-5',
-    o: 137136,
+    pk: 'electrical-din-2',
+    o: 93908,
     n: 14344
-  },
-  {
-    id: 'conditional-wifi-controller',
-    section: 'electrical',
-    type: 'din',
-    brand: '—',
-    series: '',
-    art: 'уточнить',
-    name: 'Wi-Fi-контроллер (условная модель)',
-    def: false,
-    file: 'conditional-wifi-controller.kmb',
-    bbox: [0, -51.35, -36.35, 262.65, 2, 36.1],
-    tris: 48463,
-    parts: ['body'],
-    meta: {
-      kinds: ['wifi'],
-      mod: 16,
-      w: 262.6,
-      fixed: true,
-      conditional: true,
-      bw: 84.5,
-      bd: 53.4,
-      bh: 72.4,
-      from: 'Tocky+wifi+101V1'
-    },
-    ports: [],
-    pk: 'electrical-din',
-    o: 0,
-    n: 448440
   },
   {
     id: 'confirmat-7x50',
@@ -230015,8 +229990,8 @@ const LIBMODELS = [
       note: 'Все сечения в одном файле, смещение сечения — meta.items[сечение].o (шаг 25 мм по X); начало сечения — торец гильзы, провод вдоль +Z. Профиль манжеты по фото владельца (конус 40 % длины манжеты, дальше цилиндр; полая, вход открытый); стенка манжеты 0,07 d2 — оценка.'
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 0,
+    pk: 'electrical-din-2',
+    o: 163924,
     n: 39148
   },
   {
@@ -230099,8 +230074,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 111708,
+    pk: 'electrical-din',
+    o: 0,
     n: 6764
   },
   {
@@ -230157,8 +230132,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 118472,
+    pk: 'electrical-din',
+    o: 6764,
     n: 4848
   },
   {
@@ -230241,8 +230216,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 123320,
+    pk: 'electrical-din',
+    o: 11612,
     n: 6492
   },
   {
@@ -230325,8 +230300,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 129812,
+    pk: 'electrical-din',
+    o: 18104,
     n: 7160
   },
   {
@@ -230435,8 +230410,8 @@ const LIBMODELS = [
         pole: 2
       }
     ],
-    pk: 'electrical-din-4',
-    o: 136972,
+    pk: 'electrical-din',
+    o: 25264,
     n: 9400
   },
   {
@@ -230571,8 +230546,8 @@ const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din-4',
-    o: 146372,
+    pk: 'electrical-din',
+    o: 34664,
     n: 11532
   },
   {
@@ -230655,8 +230630,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 157904,
+    pk: 'electrical-din',
+    o: 46196,
     n: 6800
   },
   {
@@ -230740,8 +230715,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 164704,
+    pk: 'electrical-din',
+    o: 52996,
     n: 7216
   },
   {
@@ -230825,8 +230800,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 171920,
+    pk: 'electrical-din',
+    o: 60212,
     n: 7644
   },
   {
@@ -230909,8 +230884,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 179564,
+    pk: 'electrical-din',
+    o: 67856,
     n: 4700
   },
   {
@@ -230993,8 +230968,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 184264,
+    pk: 'electrical-din',
+    o: 72556,
     n: 4688
   },
   {
@@ -231077,8 +231052,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 188952,
+    pk: 'electrical-din',
+    o: 77244,
     n: 5072
   },
   {
@@ -231161,8 +231136,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 194024,
+    pk: 'electrical-din',
+    o: 82316,
     n: 5064
   },
   {
@@ -231245,8 +231220,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 199088,
+    pk: 'electrical-din',
+    o: 87380,
     n: 5064
   },
   {
@@ -231329,8 +231304,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 204152,
+    pk: 'electrical-din',
+    o: 92444,
     n: 5052
   },
   {
@@ -231413,8 +231388,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 209204,
+    pk: 'electrical-din',
+    o: 97496,
     n: 7172
   },
   {
@@ -231497,8 +231472,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 216376,
+    pk: 'electrical-din',
+    o: 104668,
     n: 6492
   },
   {
@@ -231542,8 +231517,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 222868,
+    pk: 'electrical-din',
+    o: 111160,
     n: 3460
   },
   {
@@ -231626,8 +231601,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 226328,
+    pk: 'electrical-din',
+    o: 114620,
     n: 5400
   },
   {
@@ -231684,8 +231659,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 231728,
+    pk: 'electrical-din',
+    o: 120020,
     n: 4556
   },
   {
@@ -231768,8 +231743,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 236284,
+    pk: 'electrical-din',
+    o: 124576,
     n: 6324
   },
   {
@@ -231826,8 +231801,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 242608,
+    pk: 'electrical-din',
+    o: 130900,
     n: 4644
   },
   {
@@ -231883,8 +231858,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 247252,
+    pk: 'electrical-din',
+    o: 135544,
     n: 4592
   },
   {
@@ -231941,8 +231916,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 251844,
+    pk: 'electrical-din',
+    o: 140136,
     n: 2632
   },
   {
@@ -231999,8 +231974,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 254476,
+    pk: 'electrical-din',
+    o: 142768,
     n: 2500
   },
   {
@@ -232057,8 +232032,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 256976,
+    pk: 'electrical-din',
+    o: 145268,
     n: 5916
   },
   {
@@ -232141,8 +232116,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 262892,
+    pk: 'electrical-din',
+    o: 151184,
     n: 6664
   },
   {
@@ -232277,8 +232252,8 @@ const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din-4',
-    o: 269556,
+    pk: 'electrical-din',
+    o: 157848,
     n: 9532
   },
   {
@@ -232292,11 +232267,11 @@ const LIBMODELS = [
     def: false,
     file: 'em-kn-6.kmb',
     bbox: [0, -55.15, -48.5, 106, 5.5, 45],
-    tris: 470,
+    tris: 534,
     parts: ['near', 'mid', 'far'],
     meta: {
       mod: 6,
-      poles: 2,
+      poles: 4,
       w: 106,
       z: [-45, 45],
       rail: {
@@ -232359,11 +232334,63 @@ const LIBMODELS = [
         size: [3.6, 7],
         depth: 8,
         pole: 1
+      },
+      {
+        id: 't2',
+        s: 'terminal',
+        d: 0,
+        p: [96.01, -10.5, 45],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 3: окно 3.6×7 мм',
+        size: [3.6, 7],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 'b2',
+        s: 'terminal',
+        d: 0,
+        p: [96.01, -10.5, -45],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 3: окно 3.6×7 мм',
+        size: [3.6, 7],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 't3',
+        s: 'terminal',
+        d: 0,
+        p: [101.07, -10.5, 45],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 4: окно 3.6×7 мм',
+        size: [3.6, 7],
+        depth: 8,
+        pole: 3
+      },
+      {
+        id: 'b3',
+        s: 'terminal',
+        d: 0,
+        p: [101.07, -10.5, -45],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 4: окно 3.6×7 мм',
+        size: [3.6, 7],
+        depth: 8,
+        pole: 3
       }
     ],
-    pk: 'electrical-din-4',
-    o: 279088,
-    n: 9008
+    pk: 'electrical-din',
+    o: 167380,
+    n: 10540
   },
   {
     id: 'em-kr-1p',
@@ -232418,8 +232445,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 288096,
+    pk: 'electrical-din',
+    o: 177920,
     n: 6728
   },
   {
@@ -232553,8 +232580,8 @@ const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din-4',
-    o: 294824,
+    pk: 'electrical-din',
+    o: 184648,
     n: 11380
   },
   {
@@ -232611,9 +232638,286 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 306204,
+    pk: 'electrical-din',
+    o: 196028,
     n: 3432
+  },
+  {
+    id: 'em-pen-24',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Шина PE на стойках, 24 винта',
+    def: false,
+    file: 'em-pen-24.kmb',
+    bbox: [0, -32.45, -3.05, 162, -20, 3.05],
+    tris: 642,
+    parts: ['near'],
+    meta: {
+      w: 162,
+      kinds: ['pebus'],
+      bus: {
+        n: 24,
+        pitch: 6,
+        w: 162,
+        face: 9,
+        bd: 29,
+        bh: 6,
+        stand: 20
+      },
+      bd: 29,
+      bh: 6,
+      bar: [0, 162, 20, 31, 3],
+      stand: 20,
+      posts: [4, 158]
+    },
+    ports: [
+      {
+        id: 's0',
+        s: 'screw',
+        d: 5.5,
+        p: [11, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 1 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's1',
+        s: 'screw',
+        d: 5.5,
+        p: [18, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 2 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's2',
+        s: 'screw',
+        d: 5.5,
+        p: [24, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 3 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's3',
+        s: 'screw',
+        d: 5.5,
+        p: [30, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 4 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's4',
+        s: 'screw',
+        d: 5.5,
+        p: [36, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 5 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's5',
+        s: 'screw',
+        d: 5.5,
+        p: [42, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 6 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's6',
+        s: 'screw',
+        d: 5.5,
+        p: [48, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 7 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's7',
+        s: 'screw',
+        d: 5.5,
+        p: [54, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 8 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's8',
+        s: 'screw',
+        d: 5.5,
+        p: [60, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 9 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's9',
+        s: 'screw',
+        d: 5.5,
+        p: [66, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 10 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's10',
+        s: 'screw',
+        d: 5.5,
+        p: [72, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 11 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's11',
+        s: 'screw',
+        d: 5.5,
+        p: [78, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 12 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's12',
+        s: 'screw',
+        d: 5.5,
+        p: [84, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 13 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's13',
+        s: 'screw',
+        d: 5.5,
+        p: [90, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 14 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's14',
+        s: 'screw',
+        d: 5.5,
+        p: [96, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 15 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's15',
+        s: 'screw',
+        d: 5.5,
+        p: [102, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 16 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's16',
+        s: 'screw',
+        d: 5.5,
+        p: [108, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 17 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's17',
+        s: 'screw',
+        d: 5.5,
+        p: [114, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 18 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's18',
+        s: 'screw',
+        d: 5.5,
+        p: [120, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 19 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's19',
+        s: 'screw',
+        d: 5.5,
+        p: [126, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 20 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's20',
+        s: 'screw',
+        d: 5.5,
+        p: [132, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 21 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's21',
+        s: 'screw',
+        d: 5.5,
+        p: [138, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 22 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's22',
+        s: 'screw',
+        d: 5.5,
+        p: [144, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 23 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's23',
+        s: 'screw',
+        d: 5.5,
+        p: [151, -29, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 24 шины; кольцо наконечника — на лице полосы'
+      }
+    ],
+    pk: 'electrical-din',
+    o: 199460,
+    n: 13288
   },
   {
     id: 'em-pu-1',
@@ -232656,8 +232960,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 309636,
+    pk: 'electrical-din',
+    o: 212748,
     n: 4236
   },
   {
@@ -232701,8 +233005,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 313872,
+    pk: 'electrical-din',
+    o: 216984,
     n: 4876
   },
   {
@@ -232759,8 +233063,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 318748,
+    pk: 'electrical-din',
+    o: 221860,
     n: 5764
   },
   {
@@ -232843,8 +233147,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 324512,
+    pk: 'electrical-din',
+    o: 227624,
     n: 8388
   },
   {
@@ -232953,8 +233257,8 @@ const LIBMODELS = [
         pole: 2
       }
     ],
-    pk: 'electrical-din-4',
-    o: 332900,
+    pk: 'electrical-din',
+    o: 236012,
     n: 7232
   },
   {
@@ -233089,8 +233393,8 @@ const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din-4',
-    o: 340132,
+    pk: 'electrical-din',
+    o: 243244,
     n: 8560
   },
   {
@@ -233173,8 +233477,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 348692,
+    pk: 'electrical-din',
+    o: 251804,
     n: 5536
   },
   {
@@ -233257,8 +233561,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 354228,
+    pk: 'electrical-din',
+    o: 257340,
     n: 6592
   },
   {
@@ -233315,8 +233619,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 360820,
+    pk: 'electrical-din',
+    o: 263932,
     n: 5416
   },
   {
@@ -233399,8 +233703,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 366236,
+    pk: 'electrical-din',
+    o: 269348,
     n: 6352
   },
   {
@@ -233535,8 +233839,8 @@ const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din-4',
-    o: 372588,
+    pk: 'electrical-din',
+    o: 275700,
     n: 10580
   },
   {
@@ -233594,8 +233898,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 383168,
+    pk: 'electrical-din',
+    o: 286280,
     n: 3144
   },
   {
@@ -233703,8 +234007,8 @@ const LIBMODELS = [
         pole: 2
       }
     ],
-    pk: 'electrical-din-4',
-    o: 386312,
+    pk: 'electrical-din',
+    o: 289424,
     n: 7004
   },
   {
@@ -233761,8 +234065,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 393316,
+    pk: 'electrical-din',
+    o: 296428,
     n: 5208
   },
   {
@@ -233845,8 +234149,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 398524,
+    pk: 'electrical-din',
+    o: 301636,
     n: 6264
   },
   {
@@ -233890,8 +234194,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 404788,
+    pk: 'electrical-din',
+    o: 307900,
     n: 3616
   },
   {
@@ -233947,8 +234251,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 408404,
+    pk: 'electrical-din',
+    o: 311516,
     n: 4848
   },
   {
@@ -234005,8 +234309,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 413252,
+    pk: 'electrical-din',
+    o: 316364,
     n: 5320
   },
   {
@@ -234089,8 +234393,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 418572,
+    pk: 'electrical-din',
+    o: 321684,
     n: 6488
   },
   {
@@ -234173,8 +234477,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 425060,
+    pk: 'electrical-din',
+    o: 328172,
     n: 4576
   },
   {
@@ -234258,8 +234562,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 429636,
+    pk: 'electrical-din',
+    o: 332748,
     n: 4748
   },
   {
@@ -234395,8 +234699,8 @@ const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din-4',
-    o: 434384,
+    pk: 'electrical-din',
+    o: 337496,
     n: 10232
   },
   {
@@ -234479,9 +234783,1101 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 444616,
+    pk: 'electrical-din',
+    o: 347728,
     n: 5728
+  },
+  {
+    id: 'em-shn-12',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Шина на DIN-изоляторе, 12 винтов',
+    def: false,
+    file: 'em-shn-12.kmb',
+    bbox: [0, -45.45, -6.05, 92.4, 0, 6.05],
+    tris: 388,
+    parts: ['ins', 'pit', 'near'],
+    meta: {
+      w: 92.41,
+      kinds: ['nbus', 'pebus'],
+      bus: {
+        n: 12,
+        pitch: 6,
+        w: 92.41,
+        face: 40,
+        bd: 45.4,
+        bh: 12
+      },
+      bd: 45.4,
+      bh: 12,
+      bar: [2.41, 92.41, 31.1, 43, 3],
+      ins: [0, 88.48, 31.6],
+      rail: {
+        axis: 'z',
+        x: 47.66,
+        y: -3.56,
+        w: 29.84,
+        h: 3.54
+      }
+    },
+    ports: [
+      {
+        id: 's0',
+        s: 'screw',
+        d: 5.5,
+        p: [10.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 1 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's1',
+        s: 'screw',
+        d: 5.5,
+        p: [17.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 2 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's2',
+        s: 'screw',
+        d: 5.5,
+        p: [23.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 3 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's3',
+        s: 'screw',
+        d: 5.5,
+        p: [29.4, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 4 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's4',
+        s: 'screw',
+        d: 5.5,
+        p: [35.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 5 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's5',
+        s: 'screw',
+        d: 5.5,
+        p: [41.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 6 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's6',
+        s: 'screw',
+        d: 5.5,
+        p: [53.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 7 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's7',
+        s: 'screw',
+        d: 5.5,
+        p: [59.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 8 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's8',
+        s: 'screw',
+        d: 5.5,
+        p: [65.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 9 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's9',
+        s: 'screw',
+        d: 5.5,
+        p: [71.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 10 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's10',
+        s: 'screw',
+        d: 5.5,
+        p: [77.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 11 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's11',
+        s: 'screw',
+        d: 5.5,
+        p: [84.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 12 шины; кольцо наконечника — на лице полосы'
+      }
+    ],
+    pk: 'electrical-din',
+    o: 353456,
+    n: 8144
+  },
+  {
+    id: 'em-shn-14',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Шина на DIN-изоляторе, 14 винтов',
+    def: false,
+    file: 'em-shn-14.kmb',
+    bbox: [0, -45.45, -6.05, 103, 0, 6.05],
+    tris: 440,
+    parts: ['ins', 'pit', 'near'],
+    meta: {
+      w: 103,
+      kinds: ['nbus', 'pebus'],
+      bus: {
+        n: 14,
+        pitch: 6,
+        w: 103,
+        face: 40,
+        bd: 45.4,
+        bh: 12
+      },
+      bd: 45.4,
+      bh: 12,
+      bar: [0, 103, 31.1, 43, 3],
+      ins: [4.09, 92.57000000000001, 31.6],
+      rail: {
+        axis: 'z',
+        x: 51.79,
+        y: -3.56,
+        w: 29.76,
+        h: 3.45
+      }
+    },
+    ports: [
+      {
+        id: 's0',
+        s: 'screw',
+        d: 5.5,
+        p: [8.5, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 1 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's1',
+        s: 'screw',
+        d: 5.5,
+        p: [15.5, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 2 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's2',
+        s: 'screw',
+        d: 5.5,
+        p: [21.5, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 3 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's3',
+        s: 'screw',
+        d: 5.5,
+        p: [27.5, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 4 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's4',
+        s: 'screw',
+        d: 5.5,
+        p: [33.49, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 5 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's5',
+        s: 'screw',
+        d: 5.5,
+        p: [39.5, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 6 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's6',
+        s: 'screw',
+        d: 5.5,
+        p: [45.5, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 7 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's7',
+        s: 'screw',
+        d: 5.5,
+        p: [57.5, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 8 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's8',
+        s: 'screw',
+        d: 5.5,
+        p: [63.5, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 9 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's9',
+        s: 'screw',
+        d: 5.5,
+        p: [69.5, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 10 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's10',
+        s: 'screw',
+        d: 5.5,
+        p: [75.5, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 11 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's11',
+        s: 'screw',
+        d: 5.5,
+        p: [81.5, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 12 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's12',
+        s: 'screw',
+        d: 5.5,
+        p: [87.5, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 13 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's13',
+        s: 'screw',
+        d: 5.5,
+        p: [94.5, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 14 шины; кольцо наконечника — на лице полосы'
+      }
+    ],
+    pk: 'electrical-din',
+    o: 361600,
+    n: 9164
+  },
+  {
+    id: 'em-shn-20',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Шина на DIN-изоляторе, 20 винтов',
+    def: false,
+    file: 'em-shn-20.kmb',
+    bbox: [0, -45.45, -6.05, 142, 0, 6.05],
+    tris: 596,
+    parts: ['ins', 'pit', 'near'],
+    meta: {
+      w: 142,
+      kinds: ['nbus', 'pebus'],
+      bus: {
+        n: 20,
+        pitch: 6,
+        w: 142,
+        face: 40,
+        bd: 45.4,
+        bh: 12
+      },
+      bd: 45.4,
+      bh: 12,
+      bar: [0, 142, 31.1, 43, 3],
+      ins: [23.59, 112.07000000000001, 31.6],
+      rail: {
+        axis: 'z',
+        x: 71.29,
+        y: -3.56,
+        w: 29.76,
+        h: 3.45
+      }
+    },
+    ports: [
+      {
+        id: 's0',
+        s: 'screw',
+        d: 5.5,
+        p: [10, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 1 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's1',
+        s: 'screw',
+        d: 5.5,
+        p: [17, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 2 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's2',
+        s: 'screw',
+        d: 5.5,
+        p: [23, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 3 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's3',
+        s: 'screw',
+        d: 5.5,
+        p: [29, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 4 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's4',
+        s: 'screw',
+        d: 5.5,
+        p: [35, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 5 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's5',
+        s: 'screw',
+        d: 5.5,
+        p: [41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 6 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's6',
+        s: 'screw',
+        d: 5.5,
+        p: [47, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 7 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's7',
+        s: 'screw',
+        d: 5.5,
+        p: [52.99, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 8 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's8',
+        s: 'screw',
+        d: 5.5,
+        p: [59, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 9 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's9',
+        s: 'screw',
+        d: 5.5,
+        p: [65, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 10 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's10',
+        s: 'screw',
+        d: 5.5,
+        p: [77, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 11 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's11',
+        s: 'screw',
+        d: 5.5,
+        p: [83, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 12 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's12',
+        s: 'screw',
+        d: 5.5,
+        p: [89, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 13 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's13',
+        s: 'screw',
+        d: 5.5,
+        p: [95, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 14 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's14',
+        s: 'screw',
+        d: 5.5,
+        p: [101, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 15 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's15',
+        s: 'screw',
+        d: 5.5,
+        p: [107, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 16 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's16',
+        s: 'screw',
+        d: 5.5,
+        p: [113, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 17 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's17',
+        s: 'screw',
+        d: 5.5,
+        p: [119, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 18 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's18',
+        s: 'screw',
+        d: 5.5,
+        p: [125, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 19 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's19',
+        s: 'screw',
+        d: 5.5,
+        p: [132, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 20 шины; кольцо наконечника — на лице полосы'
+      }
+    ],
+    pk: 'electrical-din',
+    o: 370764,
+    n: 12220
+  },
+  {
+    id: 'em-shn-24',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Шина на DIN-изоляторе, 24 винтов',
+    def: false,
+    file: 'em-shn-24.kmb',
+    bbox: [0, -45.45, -6.05, 168, 0, 6.05],
+    tris: 700,
+    parts: ['ins', 'pit', 'near'],
+    meta: {
+      w: 168,
+      kinds: ['nbus', 'pebus'],
+      bus: {
+        n: 24,
+        pitch: 6,
+        w: 168,
+        face: 40,
+        bd: 45.4,
+        bh: 12
+      },
+      bd: 45.4,
+      bh: 12,
+      bar: [0, 168, 31.1, 43, 3],
+      ins: [36.59, 125.07000000000001, 31.6],
+      rail: {
+        axis: 'z',
+        x: 84.29,
+        y: -3.56,
+        w: 29.76,
+        h: 3.45
+      }
+    },
+    ports: [
+      {
+        id: 's0',
+        s: 'screw',
+        d: 5.5,
+        p: [11, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 1 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's1',
+        s: 'screw',
+        d: 5.5,
+        p: [18, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 2 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's2',
+        s: 'screw',
+        d: 5.5,
+        p: [24, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 3 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's3',
+        s: 'screw',
+        d: 5.5,
+        p: [30, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 4 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's4',
+        s: 'screw',
+        d: 5.5,
+        p: [36, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 5 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's5',
+        s: 'screw',
+        d: 5.5,
+        p: [42, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 6 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's6',
+        s: 'screw',
+        d: 5.5,
+        p: [48, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 7 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's7',
+        s: 'screw',
+        d: 5.5,
+        p: [54, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 8 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's8',
+        s: 'screw',
+        d: 5.5,
+        p: [60, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 9 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's9',
+        s: 'screw',
+        d: 5.5,
+        p: [65.99, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 10 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's10',
+        s: 'screw',
+        d: 5.5,
+        p: [72, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 11 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's11',
+        s: 'screw',
+        d: 5.5,
+        p: [78, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 12 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's12',
+        s: 'screw',
+        d: 5.5,
+        p: [90, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 13 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's13',
+        s: 'screw',
+        d: 5.5,
+        p: [96, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 14 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's14',
+        s: 'screw',
+        d: 5.5,
+        p: [102, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 15 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's15',
+        s: 'screw',
+        d: 5.5,
+        p: [108, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 16 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's16',
+        s: 'screw',
+        d: 5.5,
+        p: [114, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 17 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's17',
+        s: 'screw',
+        d: 5.5,
+        p: [120, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 18 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's18',
+        s: 'screw',
+        d: 5.5,
+        p: [126, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 19 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's19',
+        s: 'screw',
+        d: 5.5,
+        p: [132, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 20 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's20',
+        s: 'screw',
+        d: 5.5,
+        p: [138, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 21 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's21',
+        s: 'screw',
+        d: 5.5,
+        p: [144, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 22 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's22',
+        s: 'screw',
+        d: 5.5,
+        p: [150, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 23 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's23',
+        s: 'screw',
+        d: 5.5,
+        p: [157, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 24 шины; кольцо наконечника — на лице полосы'
+      }
+    ],
+    pk: 'electrical-din',
+    o: 382984,
+    n: 14272
+  },
+  {
+    id: 'em-shn-6',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Шина на DIN-изоляторе, 6 винтов',
+    def: false,
+    file: 'em-shn-6.kmb',
+    bbox: [0, -45.45, -6.05, 88.5, 0, 6.05],
+    tris: 232,
+    parts: ['ins', 'pit', 'near'],
+    meta: {
+      w: 88.48,
+      kinds: ['nbus', 'pebus'],
+      bus: {
+        n: 6,
+        pitch: 6,
+        w: 88.48,
+        face: 40,
+        bd: 45.4,
+        bh: 12
+      },
+      bd: 45.4,
+      bh: 12,
+      bar: [21.91, 72.91, 31.1, 43, 3],
+      ins: [0, 88.48, 31.6],
+      rail: {
+        axis: 'z',
+        x: 47.66,
+        y: -3.56,
+        w: 29.84,
+        h: 3.54
+      }
+    },
+    ports: [
+      {
+        id: 's0',
+        s: 'screw',
+        d: 5.5,
+        p: [28.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 1 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's1',
+        s: 'screw',
+        d: 5.5,
+        p: [35.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 2 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's2',
+        s: 'screw',
+        d: 5.5,
+        p: [41.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 3 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's3',
+        s: 'screw',
+        d: 5.5,
+        p: [53.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 4 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's4',
+        s: 'screw',
+        d: 5.5,
+        p: [59.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 5 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's5',
+        s: 'screw',
+        d: 5.5,
+        p: [66.41, -40, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 6 шины; кольцо наконечника — на лице полосы'
+      }
+    ],
+    pk: 'electrical-din',
+    o: 397256,
+    n: 5056
+  },
+  {
+    id: 'em-shn-8',
+    section: 'electrical',
+    type: 'din',
+    brand: 'уточнить',
+    series: '',
+    art: 'уточнить',
+    name: 'Шина в изоляторе, 8 групп',
+    def: false,
+    file: 'em-shn-8.kmb',
+    bbox: [0, -34.95, -6.3, 95, 0, 6.3],
+    tris: 408,
+    parts: ['ins', 'near'],
+    meta: {
+      w: 95,
+      kinds: ['nbus', 'pebus'],
+      bus: {
+        n: 8,
+        pitch: 8.6,
+        w: 95,
+        face: 8,
+        bd: 34.8,
+        bh: 12.5
+      },
+      bd: 34.8,
+      bh: 12.5,
+      bar: [2, 92.8, 13.7, 26.7, 4],
+      ins: [0, 95, 28.7],
+      rail: {
+        axis: 'z',
+        x: 67.39,
+        y: -2.03,
+        w: 28.01,
+        h: 2.03
+      }
+    },
+    ports: [
+      {
+        id: 's0',
+        s: 'screw',
+        d: 5.5,
+        p: [17.52, -26.8, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 1 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's1',
+        s: 'screw',
+        d: 5.5,
+        p: [26.08, -26.8, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 2 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's2',
+        s: 'screw',
+        d: 5.5,
+        p: [34.64, -26.8, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 3 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's3',
+        s: 'screw',
+        d: 5.5,
+        p: [43.22, -26.8, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 4 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's4',
+        s: 'screw',
+        d: 5.5,
+        p: [51.79, -26.8, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 5 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's5',
+        s: 'screw',
+        d: 5.5,
+        p: [60.36, -26.8, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 6 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's6',
+        s: 'screw',
+        d: 5.5,
+        p: [68.92, -26.8, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 7 шины; кольцо наконечника — на лице полосы'
+      },
+      {
+        id: 's7',
+        s: 'screw',
+        d: 5.5,
+        p: [77.49, -26.8, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'винт 8 шины; кольцо наконечника — на лице полосы'
+      }
+    ],
+    pk: 'electrical-din',
+    o: 402312,
+    n: 7416
   },
   {
     id: 'em-sht-4',
@@ -234563,8 +235959,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 450344,
+    pk: 'electrical-din',
+    o: 409728,
     n: 6328
   },
   {
@@ -234608,8 +236004,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-4',
-    o: 456672,
+    pk: 'electrical-din',
+    o: 416056,
     n: 3884
   },
   {
@@ -234691,8 +236087,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 460556,
+    pk: 'electrical-din',
+    o: 419940,
     n: 6192
   },
   {
@@ -234721,8 +236117,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-din-4',
-    o: 466748,
+    pk: 'electrical-din',
+    o: 426132,
     n: 4352
   },
   {
@@ -234805,8 +236201,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 471100,
+    pk: 'electrical-din',
+    o: 430484,
     n: 4496
   },
   {
@@ -234889,8 +236285,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 475596,
+    pk: 'electrical-din',
+    o: 434980,
     n: 5132
   },
   {
@@ -234973,8 +236369,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 480728,
+    pk: 'electrical-din',
+    o: 440112,
     n: 5132
   },
   {
@@ -235057,8 +236453,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 485860,
+    pk: 'electrical-din',
+    o: 445244,
     n: 5504
   },
   {
@@ -235141,8 +236537,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 491364,
+    pk: 'electrical-din',
+    o: 450748,
     n: 8592
   },
   {
@@ -235225,8 +236621,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 499956,
+    pk: 'electrical-din',
+    o: 459340,
     n: 6444
   },
   {
@@ -235309,8 +236705,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 506400,
+    pk: 'electrical-din',
+    o: 465784,
     n: 6300
   },
   {
@@ -235393,8 +236789,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-4',
-    o: 512700,
+    pk: 'electrical-din',
+    o: 472084,
     n: 6696
   },
   {
@@ -235477,8 +236873,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-5',
-    o: 0,
+    pk: 'electrical-din',
+    o: 478780,
     n: 6988
   },
   {
@@ -235561,8 +236957,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-5',
-    o: 6988,
+    pk: 'electrical-din',
+    o: 485768,
     n: 7908
   },
   {
@@ -235645,8 +237041,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-5',
-    o: 14896,
+    pk: 'electrical-din',
+    o: 493676,
     n: 6372
   },
   {
@@ -235730,8 +237126,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-5',
-    o: 21268,
+    pk: 'electrical-din',
+    o: 500048,
     n: 8044
   },
   {
@@ -235801,8 +237197,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-5',
-    o: 29312,
+    pk: 'electrical-din',
+    o: 508092,
     n: 5920
   },
   {
@@ -235898,8 +237294,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-5',
-    o: 35232,
+    pk: 'electrical-din',
+    o: 514012,
     n: 7996
   },
   {
@@ -235982,8 +237378,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-5',
-    o: 43228,
+    pk: 'electrical-din-2',
+    o: 0,
     n: 6012
   },
   {
@@ -236118,8 +237514,8 @@ const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din-5',
-    o: 49240,
+    pk: 'electrical-din-2',
+    o: 6012,
     n: 8576
   },
   {
@@ -236202,8 +237598,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-5',
-    o: 57816,
+    pk: 'electrical-din-2',
+    o: 14588,
     n: 7140
   },
   {
@@ -236286,8 +237682,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-5',
-    o: 64956,
+    pk: 'electrical-din-2',
+    o: 21728,
     n: 6552
   },
   {
@@ -236344,8 +237740,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-5',
-    o: 71508,
+    pk: 'electrical-din-2',
+    o: 28280,
     n: 5024
   },
   {
@@ -236428,8 +237824,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-5',
-    o: 76532,
+    pk: 'electrical-din-2',
+    o: 33304,
     n: 7136
   },
   {
@@ -236538,8 +237934,8 @@ const LIBMODELS = [
         pole: 2
       }
     ],
-    pk: 'electrical-din-5',
-    o: 83668,
+    pk: 'electrical-din-2',
+    o: 40440,
     n: 9228
   },
   {
@@ -236674,8 +238070,8 @@ const LIBMODELS = [
         pole: 3
       }
     ],
-    pk: 'electrical-din-5',
-    o: 92896,
+    pk: 'electrical-din-2',
+    o: 49668,
     n: 11204
   },
   {
@@ -236758,8 +238154,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-5',
-    o: 104100,
+    pk: 'electrical-din-2',
+    o: 60872,
     n: 6188
   },
   {
@@ -236788,8 +238184,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-din-5',
-    o: 110288,
+    pk: 'electrical-din-2',
+    o: 67060,
     n: 1064
   },
   {
@@ -236872,8 +238268,8 @@ const LIBMODELS = [
         pole: 1
       }
     ],
-    pk: 'electrical-din-5',
-    o: 111352,
+    pk: 'electrical-din-2',
+    o: 68124,
     n: 7784
   },
   {
@@ -236916,8 +238312,8 @@ const LIBMODELS = [
         pole: 0
       }
     ],
-    pk: 'electrical-din-5',
-    o: 119136,
+    pk: 'electrical-din-2',
+    o: 75908,
     n: 2952
   },
   {
@@ -236954,8 +238350,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 209632,
+    pk: 'electrical-mech-bt-sup',
+    o: 271716,
     n: 3904
   },
   {
@@ -236992,8 +238388,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 213536,
+    pk: 'electrical-mech-bt-sup',
+    o: 275620,
     n: 3904
   },
   {
@@ -237030,8 +238426,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 217440,
+    pk: 'electrical-mech-bt-sup',
+    o: 279524,
     n: 4388
   },
   {
@@ -237068,8 +238464,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 221828,
+    pk: 'electrical-mech-bt-sup',
+    o: 283912,
     n: 4388
   },
   {
@@ -237106,8 +238502,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 226216,
+    pk: 'electrical-mech-bt-sup',
+    o: 288300,
     n: 4872
   },
   {
@@ -237144,8 +238540,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 231088,
+    pk: 'electrical-mech-bt-sup',
+    o: 293172,
     n: 5352
   },
   {
@@ -237176,8 +238572,8 @@ const LIBMODELS = [
       z: [0]
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 236440,
+    pk: 'electrical-mech-bt-sup',
+    o: 298524,
     n: 2704
   },
   {
@@ -237208,8 +238604,8 @@ const LIBMODELS = [
       z: [0]
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 239144,
+    pk: 'electrical-mech-bt-sup',
+    o: 301228,
     n: 2812
   },
   {
@@ -237240,8 +238636,8 @@ const LIBMODELS = [
       z: [0]
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 241956,
+    pk: 'electrical-mech-bt-sup',
+    o: 304040,
     n: 2936
   },
   {
@@ -237272,8 +238668,8 @@ const LIBMODELS = [
       z: [0]
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 244892,
+    pk: 'electrical-mech-bt-sup',
+    o: 306976,
     n: 3056
   },
   {
@@ -237310,8 +238706,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 247948,
+    pk: 'electrical-mech-bt-sup',
+    o: 310032,
     n: 3948
   },
   {
@@ -237348,8 +238744,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 251896,
+    pk: 'electrical-mech-bt-sup',
+    o: 313980,
     n: 4072
   },
   {
@@ -237386,8 +238782,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 255968,
+    pk: 'electrical-mech-bt-sup',
+    o: 318052,
     n: 4448
   },
   {
@@ -237424,8 +238820,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 260416,
+    pk: 'electrical-mech-bt-sup',
+    o: 322500,
     n: 4936
   },
   {
@@ -237462,8 +238858,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 265352,
+    pk: 'electrical-mech-bt-sup',
+    o: 327436,
     n: 3564
   },
   {
@@ -237500,8 +238896,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 268916,
+    pk: 'electrical-mech-bt-sup',
+    o: 331000,
     n: 5348
   },
   {
@@ -237538,8 +238934,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 274264,
+    pk: 'electrical-mech-bt-sup',
+    o: 336348,
     n: 4868
   },
   {
@@ -237576,8 +238972,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 279132,
+    pk: 'electrical-mech-bt-sup',
+    o: 341216,
     n: 3688
   },
   {
@@ -237614,8 +239010,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 282820,
+    pk: 'electrical-mech-bt-sup',
+    o: 344904,
     n: 5348
   },
   {
@@ -237652,8 +239048,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 288168,
+    pk: 'electrical-mech-bt-sup',
+    o: 350252,
     n: 3820
   },
   {
@@ -237696,8 +239092,8 @@ const LIBMODELS = [
       plates: 2
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 291988,
+    pk: 'electrical-mech-bt-sup',
+    o: 354072,
     n: 5384
   },
   {
@@ -237740,8 +239136,8 @@ const LIBMODELS = [
       plates: 3
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 297372,
+    pk: 'electrical-mech-bt-sup',
+    o: 359456,
     n: 5604
   },
   {
@@ -237785,8 +239181,8 @@ const LIBMODELS = [
       plates: 1
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 302976,
+    pk: 'electrical-mech-bt-sup',
+    o: 365060,
     n: 2528
   },
   {
@@ -237830,8 +239226,8 @@ const LIBMODELS = [
       plates: 1
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 305504,
+    pk: 'electrical-mech-bt-sup',
+    o: 367588,
     n: 2808
   },
   {
@@ -237873,8 +239269,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 308312,
+    pk: 'electrical-mech-bt-sup',
+    o: 370396,
     n: 4364
   },
   {
@@ -237917,8 +239313,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 312676,
+    pk: 'electrical-mech-bt-sup',
+    o: 374760,
     n: 3276
   },
   {
@@ -237960,8 +239356,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 315952,
+    pk: 'electrical-mech-bt-sup',
+    o: 378036,
     n: 4664
   },
   {
@@ -238003,8 +239399,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 320616,
+    pk: 'electrical-mech-bt-sup',
+    o: 382700,
     n: 4956
   },
   {
@@ -238046,8 +239442,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 325572,
+    pk: 'electrical-mech-bt-sup',
+    o: 387656,
     n: 5236
   },
   {
@@ -238090,8 +239486,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 330808,
+    pk: 'electrical-mech-bt-sup',
+    o: 392892,
     n: 4276
   },
   {
@@ -238133,8 +239529,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 335084,
+    pk: 'electrical-mech-bt-sup',
+    o: 397168,
     n: 4736
   },
   {
@@ -238215,8 +239611,8 @@ const LIBMODELS = [
       total: 9.5
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 151496,
+    pk: 'electrical-mech-bt-sup',
+    o: 213580,
     n: 7708
   },
   {
@@ -238282,8 +239678,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 332676,
+    pk: 'electrical-din-2',
+    o: 496600,
     n: 3520
   },
   {
@@ -238342,8 +239738,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 336196,
+    pk: 'electrical-din-2',
+    o: 500120,
     n: 3080
   },
   {
@@ -238411,8 +239807,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 339276,
+    pk: 'electrical-din-2',
+    o: 503200,
     n: 3320
   },
   {
@@ -238488,8 +239884,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 342596,
+    pk: 'electrical-din-2',
+    o: 506520,
     n: 12148
   },
   {
@@ -238590,8 +239986,8 @@ const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 0,
+    pk: 'electrical-mech-bt-sup',
+    o: 62084,
     n: 10384
   },
   {
@@ -238658,8 +240054,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 10384,
+    pk: 'electrical-mech-bt-sup',
+    o: 72468,
     n: 16036
   },
   {
@@ -238790,8 +240186,8 @@ const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 26420,
+    pk: 'electrical-mech-bt-sup',
+    o: 88504,
     n: 12808
   },
   {
@@ -238854,8 +240250,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 354744,
+    pk: 'electrical-mech',
+    o: 0,
     n: 7452
   },
   {
@@ -238921,8 +240317,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 362196,
+    pk: 'electrical-mech',
+    o: 7452,
     n: 6192
   },
   {
@@ -239015,8 +240411,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 368388,
+    pk: 'electrical-mech',
+    o: 13644,
     n: 34908
   },
   {
@@ -239102,8 +240498,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 403296,
+    pk: 'electrical-mech',
+    o: 48552,
     n: 3572
   },
   {
@@ -239189,8 +240585,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 406868,
+    pk: 'electrical-mech',
+    o: 52124,
     n: 3884
   },
   {
@@ -239289,8 +240685,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 410752,
+    pk: 'electrical-mech',
+    o: 56008,
     n: 5124
   },
   {
@@ -239383,8 +240779,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 415876,
+    pk: 'electrical-mech',
+    o: 61132,
     n: 5460
   },
   {
@@ -239515,8 +240911,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 421336,
+    pk: 'electrical-mech',
+    o: 66592,
     n: 5036
   },
   {
@@ -239654,8 +241050,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 426372,
+    pk: 'electrical-mech',
+    o: 71628,
     n: 7996
   },
   {
@@ -239746,8 +241142,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 434368,
+    pk: 'electrical-mech',
+    o: 79624,
     n: 39840
   },
   {
@@ -239826,8 +241222,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 474208,
+    pk: 'electrical-mech',
+    o: 119464,
     n: 3968
   },
   {
@@ -239897,8 +241293,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 478176,
+    pk: 'electrical-mech',
+    o: 123432,
     n: 4136
   },
   {
@@ -239990,8 +241386,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 482312,
+    pk: 'electrical-mech',
+    o: 127568,
     n: 4856
   },
   {
@@ -240020,8 +241416,8 @@ const LIBMODELS = [
       lock: 2.4
     },
     ports: [],
-    pk: 'electrical-din-5',
-    o: 151480,
+    pk: 'electrical-din-2',
+    o: 108252,
     n: 14040
   },
   {
@@ -240050,8 +241446,8 @@ const LIBMODELS = [
       lock: 2.4
     },
     ports: [],
-    pk: 'electrical-din-5',
-    o: 165520,
+    pk: 'electrical-din-2',
+    o: 122292,
     n: 13952
   },
   {
@@ -240080,8 +241476,8 @@ const LIBMODELS = [
       lock: 2.4
     },
     ports: [],
-    pk: 'electrical-din-5',
-    o: 179472,
+    pk: 'electrical-din-2',
+    o: 136244,
     n: 13580
   },
   {
@@ -240110,8 +241506,8 @@ const LIBMODELS = [
       lock: 2.4
     },
     ports: [],
-    pk: 'electrical-din-5',
-    o: 193052,
+    pk: 'electrical-din-2',
+    o: 149824,
     n: 14100
   },
   {
@@ -242176,1253 +243572,6 @@ const LIBMODELS = [
     n: 56956
   },
   {
-    id: 'iek-pen-ynn11-24-100',
-    section: 'electrical',
-    type: 'din',
-    brand: 'IEK',
-    series: 'Шина PEN',
-    art: 'YNN11-24-100',
-    name: 'IEK, шина PEN YNN11-24-100 (24 отверстия, 100 А)',
-    def: false,
-    file: 'iek-pen-ynn11-24-100.kmb',
-    bbox: [0, -32.4, -3, 162, -20, 3],
-    tris: 14000,
-    parts: ['body'],
-    meta: {
-      kinds: ['pebus'],
-      bus: {
-        n: 24,
-        pitch: 6,
-        w: 162,
-        face: 9,
-        bd: 29,
-        bh: 6,
-        stand: 20
-      },
-      w: 162,
-      bd: 29,
-      bh: 6,
-      stand: 20,
-      posts: [4, 158],
-      from: 'Шина+PEN+IEK+YNN11-24-100'
-    },
-    ports: [
-      {
-        id: 's0',
-        s: 'screw',
-        d: 4,
-        p: [11, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 1 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's1',
-        s: 'screw',
-        d: 4,
-        p: [18, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 2 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's2',
-        s: 'screw',
-        d: 4,
-        p: [24, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 3 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's3',
-        s: 'screw',
-        d: 4,
-        p: [30, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 4 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's4',
-        s: 'screw',
-        d: 4,
-        p: [36, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 5 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's5',
-        s: 'screw',
-        d: 4,
-        p: [42, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 6 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's6',
-        s: 'screw',
-        d: 4,
-        p: [48, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 7 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's7',
-        s: 'screw',
-        d: 4,
-        p: [54, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 8 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's8',
-        s: 'screw',
-        d: 4,
-        p: [60, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 9 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's9',
-        s: 'screw',
-        d: 4,
-        p: [66, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 10 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's10',
-        s: 'screw',
-        d: 4,
-        p: [72, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 11 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's11',
-        s: 'screw',
-        d: 4,
-        p: [78, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 12 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's12',
-        s: 'screw',
-        d: 4,
-        p: [84, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 13 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's13',
-        s: 'screw',
-        d: 4,
-        p: [90, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 14 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's14',
-        s: 'screw',
-        d: 4,
-        p: [96, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 15 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's15',
-        s: 'screw',
-        d: 4,
-        p: [102, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 16 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's16',
-        s: 'screw',
-        d: 4,
-        p: [108, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 17 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's17',
-        s: 'screw',
-        d: 4,
-        p: [114, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 18 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's18',
-        s: 'screw',
-        d: 4,
-        p: [120, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 19 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's19',
-        s: 'screw',
-        d: 4,
-        p: [126, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 20 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's20',
-        s: 'screw',
-        d: 4,
-        p: [132, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 21 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's21',
-        s: 'screw',
-        d: 4,
-        p: [138, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 22 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's22',
-        s: 'screw',
-        d: 4,
-        p: [144, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 23 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      },
-      {
-        id: 's23',
-        s: 'screw',
-        d: 4,
-        p: [151, -29, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 24 шины, шаг 6 мм; кольцо на верхней грани шины (Z = 9)'
-      }
-    ],
-    pk: 'electrical-din-2',
-    o: 0,
-    n: 166472
-  },
-  {
-    id: 'iek-shni-6x9-12',
-    section: 'electrical',
-    type: 'din',
-    brand: 'IEK',
-    series: 'ШНИ-6х9 на DIN-изоляторе',
-    art: 'ШНИ-6х9-12-Д-С',
-    name: 'IEK, шина N на DIN-изоляторе ШНИ-6х9-12-Д-С (12 отверстий)',
-    def: false,
-    file: 'iek-shni-6x9-12.kmb',
-    bbox: [0, -45.35, -6, 92.4, 0, 6],
-    tris: 14152,
-    parts: ['ins', 'body'],
-    meta: {
-      kinds: ['nbus', 'pebus'],
-      bus: {
-        n: 12,
-        pitch: 6,
-        w: 92.41,
-        face: 40,
-        bd: 45.4,
-        bh: 12
-      },
-      w: 92.41,
-      bd: 45.4,
-      bh: 12,
-      from: 'IEK+Шина+N+на+DIN-изоляторе+ШНИ-6х9-12-Д-С',
-      rail: {
-        axis: 'z',
-        x: 47.66,
-        y: -3.56,
-        w: 29.84,
-        h: 3.54,
-        plane: -0.02
-      }
-    },
-    ports: [
-      {
-        id: 's0',
-        s: 'screw',
-        d: 5.5,
-        p: [10.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 1 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's1',
-        s: 'screw',
-        d: 5.5,
-        p: [17.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 2 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's2',
-        s: 'screw',
-        d: 5.5,
-        p: [23.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 3 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's3',
-        s: 'screw',
-        d: 5.5,
-        p: [29.4, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 4 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's4',
-        s: 'screw',
-        d: 5.5,
-        p: [35.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 5 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's5',
-        s: 'screw',
-        d: 5.5,
-        p: [41.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 6 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's6',
-        s: 'screw',
-        d: 5.5,
-        p: [53.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 7 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's7',
-        s: 'screw',
-        d: 5.5,
-        p: [59.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 8 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's8',
-        s: 'screw',
-        d: 5.5,
-        p: [65.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 9 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's9',
-        s: 'screw',
-        d: 5.5,
-        p: [71.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 10 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's10',
-        s: 'screw',
-        d: 5.5,
-        p: [77.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 11 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's11',
-        s: 'screw',
-        d: 5.5,
-        p: [84.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 12 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      }
-    ],
-    pk: 'electrical-din-2',
-    o: 166472,
-    n: 129012
-  },
-  {
-    id: 'iek-shni-6x9-14',
-    section: 'electrical',
-    type: 'din',
-    brand: 'IEK',
-    series: 'ШНИ-6х9 на DIN-изоляторе',
-    art: 'ШНИ-6х9-14-Д-С',
-    name: 'IEK, шина N на DIN-изоляторе ШНИ-6х9-14-Д-С (14 отверстий)',
-    def: false,
-    file: 'iek-shni-6x9-14.kmb',
-    bbox: [0, -45.35, -6, 103, 0, 6],
-    tris: 16201,
-    parts: ['ins', 'body'],
-    meta: {
-      kinds: ['nbus', 'pebus'],
-      bus: {
-        n: 14,
-        pitch: 6,
-        w: 103,
-        face: 40,
-        bd: 45.4,
-        bh: 12
-      },
-      w: 103,
-      bd: 45.4,
-      bh: 12,
-      from: 'IEK+Шина+N+на+DIN-изоляторе+ШНИ-6х9-14-Д-С',
-      rail: {
-        axis: 'z',
-        x: 51.79,
-        y: -3.56,
-        w: 29.76,
-        h: 3.45,
-        plane: -0.11
-      }
-    },
-    ports: [
-      {
-        id: 's0',
-        s: 'screw',
-        d: 5.5,
-        p: [8.5, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 1 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's1',
-        s: 'screw',
-        d: 5.5,
-        p: [15.5, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 2 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's2',
-        s: 'screw',
-        d: 5.5,
-        p: [21.5, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 3 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's3',
-        s: 'screw',
-        d: 5.5,
-        p: [27.5, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 4 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's4',
-        s: 'screw',
-        d: 5.5,
-        p: [33.49, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 5 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's5',
-        s: 'screw',
-        d: 5.5,
-        p: [39.5, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 6 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's6',
-        s: 'screw',
-        d: 5.5,
-        p: [45.5, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 7 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's7',
-        s: 'screw',
-        d: 5.5,
-        p: [57.5, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 8 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's8',
-        s: 'screw',
-        d: 5.5,
-        p: [63.5, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 9 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's9',
-        s: 'screw',
-        d: 5.5,
-        p: [69.5, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 10 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's10',
-        s: 'screw',
-        d: 5.5,
-        p: [75.5, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 11 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's11',
-        s: 'screw',
-        d: 5.5,
-        p: [81.5, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 12 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's12',
-        s: 'screw',
-        d: 5.5,
-        p: [87.5, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 13 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's13',
-        s: 'screw',
-        d: 5.5,
-        p: [94.5, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 14 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      }
-    ],
-    pk: 'electrical-din-2',
-    o: 295484,
-    n: 147608
-  },
-  {
-    id: 'iek-shni-6x9-20',
-    section: 'electrical',
-    type: 'din',
-    brand: 'IEK',
-    series: 'ШНИ-6х9 на DIN-изоляторе',
-    art: 'ШНИ-6х9-20-Д-С',
-    name: 'IEK, шина N на DIN-изоляторе ШНИ-6х9-20-Д-С (20 отверстий)',
-    def: false,
-    file: 'iek-shni-6x9-20.kmb',
-    bbox: [0, -45.35, -6, 142, 0, 6],
-    tris: 22342,
-    parts: ['ins', 'body'],
-    meta: {
-      kinds: ['nbus', 'pebus'],
-      bus: {
-        n: 20,
-        pitch: 6,
-        w: 142,
-        face: 40,
-        bd: 45.4,
-        bh: 12
-      },
-      w: 142,
-      bd: 45.4,
-      bh: 12,
-      from: 'IEK+Шина+N+на+DIN-изоляторе+ШНИ-6х9-20-Д-С',
-      rail: {
-        axis: 'z',
-        x: 71.29,
-        y: -3.56,
-        w: 29.76,
-        h: 3.45,
-        plane: -0.11
-      }
-    },
-    ports: [
-      {
-        id: 's0',
-        s: 'screw',
-        d: 5.5,
-        p: [10, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 1 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's1',
-        s: 'screw',
-        d: 5.5,
-        p: [17, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 2 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's2',
-        s: 'screw',
-        d: 5.5,
-        p: [23, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 3 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's3',
-        s: 'screw',
-        d: 5.5,
-        p: [29, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 4 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's4',
-        s: 'screw',
-        d: 5.5,
-        p: [35, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 5 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's5',
-        s: 'screw',
-        d: 5.5,
-        p: [41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 6 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's6',
-        s: 'screw',
-        d: 5.5,
-        p: [47, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 7 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's7',
-        s: 'screw',
-        d: 5.5,
-        p: [52.99, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 8 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's8',
-        s: 'screw',
-        d: 5.5,
-        p: [59, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 9 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's9',
-        s: 'screw',
-        d: 5.5,
-        p: [65, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 10 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's10',
-        s: 'screw',
-        d: 5.5,
-        p: [77, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 11 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's11',
-        s: 'screw',
-        d: 5.5,
-        p: [83, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 12 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's12',
-        s: 'screw',
-        d: 5.5,
-        p: [89, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 13 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's13',
-        s: 'screw',
-        d: 5.5,
-        p: [95, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 14 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's14',
-        s: 'screw',
-        d: 5.5,
-        p: [101, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 15 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's15',
-        s: 'screw',
-        d: 5.5,
-        p: [107, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 16 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's16',
-        s: 'screw',
-        d: 5.5,
-        p: [113, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 17 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's17',
-        s: 'screw',
-        d: 5.5,
-        p: [119, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 18 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's18',
-        s: 'screw',
-        d: 5.5,
-        p: [125, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 19 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's19',
-        s: 'screw',
-        d: 5.5,
-        p: [132, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 20 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      }
-    ],
-    pk: 'electrical-din-3',
-    o: 0,
-    n: 203372
-  },
-  {
-    id: 'iek-shni-6x9-24',
-    section: 'electrical',
-    type: 'din',
-    brand: 'IEK',
-    series: 'ШНИ-6х9 на DIN-изоляторе',
-    art: 'ШНИ-6х9-24-Д-С',
-    name: 'IEK, шина N на DIN-изоляторе ШНИ-6х9-24-Д-С (24 отверстий)',
-    def: false,
-    file: 'iek-shni-6x9-24.kmb',
-    bbox: [0, -45.35, -6, 168, 0, 6],
-    tris: 26439,
-    parts: ['ins', 'body'],
-    meta: {
-      kinds: ['nbus', 'pebus'],
-      bus: {
-        n: 24,
-        pitch: 6,
-        w: 168,
-        face: 40,
-        bd: 45.4,
-        bh: 12
-      },
-      w: 168,
-      bd: 45.4,
-      bh: 12,
-      from: 'IEK+Шина+N+на+DIN-изоляторе+ШНИ-6х9-24-Д-С',
-      rail: {
-        axis: 'z',
-        x: 84.29,
-        y: -3.56,
-        w: 29.76,
-        h: 3.45,
-        plane: -0.11
-      }
-    },
-    ports: [
-      {
-        id: 's0',
-        s: 'screw',
-        d: 5.5,
-        p: [11, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 1 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's1',
-        s: 'screw',
-        d: 5.5,
-        p: [18, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 2 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's2',
-        s: 'screw',
-        d: 5.5,
-        p: [24, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 3 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's3',
-        s: 'screw',
-        d: 5.5,
-        p: [30, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 4 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's4',
-        s: 'screw',
-        d: 5.5,
-        p: [36, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 5 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's5',
-        s: 'screw',
-        d: 5.5,
-        p: [42, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 6 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's6',
-        s: 'screw',
-        d: 5.5,
-        p: [48, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 7 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's7',
-        s: 'screw',
-        d: 5.5,
-        p: [54, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 8 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's8',
-        s: 'screw',
-        d: 5.5,
-        p: [60, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 9 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's9',
-        s: 'screw',
-        d: 5.5,
-        p: [65.99, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 10 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's10',
-        s: 'screw',
-        d: 5.5,
-        p: [72, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 11 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's11',
-        s: 'screw',
-        d: 5.5,
-        p: [78, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 12 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's12',
-        s: 'screw',
-        d: 5.5,
-        p: [90, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 13 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's13',
-        s: 'screw',
-        d: 5.5,
-        p: [96, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 14 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's14',
-        s: 'screw',
-        d: 5.5,
-        p: [102, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 15 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's15',
-        s: 'screw',
-        d: 5.5,
-        p: [108, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 16 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's16',
-        s: 'screw',
-        d: 5.5,
-        p: [114, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 17 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's17',
-        s: 'screw',
-        d: 5.5,
-        p: [120, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 18 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's18',
-        s: 'screw',
-        d: 5.5,
-        p: [126, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 19 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's19',
-        s: 'screw',
-        d: 5.5,
-        p: [132, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 20 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's20',
-        s: 'screw',
-        d: 5.5,
-        p: [138, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 21 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's21',
-        s: 'screw',
-        d: 5.5,
-        p: [144, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 22 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's22',
-        s: 'screw',
-        d: 5.5,
-        p: [150, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 23 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's23',
-        s: 'screw',
-        d: 5.5,
-        p: [157, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 24 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      }
-    ],
-    pk: 'electrical-din-3',
-    o: 203372,
-    n: 240592
-  },
-  {
-    id: 'iek-shni-6x9-6',
-    section: 'electrical',
-    type: 'din',
-    brand: 'IEK',
-    series: 'ШНИ-6х9 на DIN-изоляторе',
-    art: 'ШНИ-6х9-6-Д-С',
-    name: 'IEK, шина N на DIN-изоляторе ШНИ-6х9-6-Д-С (6 отверстий)',
-    def: false,
-    file: 'iek-shni-6x9-6.kmb',
-    bbox: [0, -45.35, -6, 88.5, 0, 6],
-    tris: 8008,
-    parts: ['ins', 'body'],
-    meta: {
-      kinds: ['nbus', 'pebus'],
-      bus: {
-        n: 6,
-        pitch: 6,
-        w: 88.48,
-        face: 40,
-        bd: 45.4,
-        bh: 12
-      },
-      w: 88.48,
-      bd: 45.4,
-      bh: 12,
-      from: 'IEK+Шина+N+на+DIN-изоляторе+ШНИ-6х9-6-Д-С',
-      rail: {
-        axis: 'z',
-        x: 47.66,
-        y: -3.56,
-        w: 29.84,
-        h: 3.54,
-        plane: -0.02
-      }
-    },
-    ports: [
-      {
-        id: 's0',
-        s: 'screw',
-        d: 5.5,
-        p: [28.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 1 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's1',
-        s: 'screw',
-        d: 5.5,
-        p: [35.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 2 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's2',
-        s: 'screw',
-        d: 5.5,
-        p: [41.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 3 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's3',
-        s: 'screw',
-        d: 5.5,
-        p: [53.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 4 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's4',
-        s: 'screw',
-        d: 5.5,
-        p: [59.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 5 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      },
-      {
-        id: 's5',
-        s: 'screw',
-        d: 5.5,
-        p: [66.41, -40, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 6 шины, головка 5,5 мм, шаг ~6 мм; кольцо под головкой на верхней грани шины (Z = 40)'
-      }
-    ],
-    pk: 'electrical-din-3',
-    o: 443964,
-    n: 73184
-  },
-  {
     id: 'kleg-100',
     section: 'furniture',
     type: 'leg',
@@ -243840,8 +243989,8 @@ const LIBMODELS = [
       note: 'Все типоразмеры в одном файле, смещение — meta.items[ключ].o (шаг 40 мм по X); начало — центр прорези (винт), хвост и провод вдоль +Z, ширина по X, лист по Y симметрично; meta.items[ключ].reach = L − T — от винта до входа провода (T — концы рогов от центра прорези). Размеры D, B, L, P, d1, S — таблица КВТ (НВИ, НВИ(н), ТУ 3424-001-59861269-2004). Промер чертежа КВТ: наружный контур листа — окружность Ø B вокруг центра прорези, концы рогов по ней со скруглением min(S, 0,4 (B − D)/2), дно прорези — полуокружность D/2, шейка — прямые кромки от барабана (d1 + 2 S) касательно к окружности, барабан (стенка S) 0,465 P, манжета НВИ — раструб с талией, НВИ(н) — ступенчатая нейлоновая.'
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 216532,
+    pk: 'electrical-din-2',
+    o: 380456,
     n: 116144
   },
   {
@@ -244119,8 +244268,8 @@ const LIBMODELS = [
       note: 'Все коды таблицы в одном файле, смещение кода — meta.items[код].o (шаг 30 мм по X); начало кода — центр кольца (винт), хвост и провод вдоль +Z, ширина по X, лист по Y симметрично. Промер чертежа KYK: манжета — широкая часть 0,40 l, конусный уступ 0,11 l, узкая 0,49 l (Ø 0,81 D), стенка 0,06 D; шейка у торца манжеты 0,40 D, две вогнутые дуги, касательные к кольцу B; фото, оценка: срез рта 7°. Допущения (в таблице нет): толщина листа 0,8 мм, стенка барабана 0,3 мм.'
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 39148,
+    pk: 'electrical-din-2',
+    o: 203072,
     n: 177384
   },
   {
@@ -266325,128 +266474,6 @@ const LIBMODELS = [
     n: 80852
   },
   {
-    id: 'tdm-bus-n-8x12-8',
-    section: 'electrical',
-    type: 'din',
-    brand: 'TDM',
-    series: 'Шина N в изоляторе на DIN-рейку 8x12 мм',
-    art: 'уточнить',
-    name: 'TDM, шина N нулевая в изоляторе на DIN-рейку 8x12 мм, 8 групп',
-    def: false,
-    file: 'tdm-bus-n-8x12-8.kmb',
-    bbox: [0, -34.8, -6.25, 95, 0, 6.25],
-    tris: 12293,
-    parts: ['ins', 'body'],
-    meta: {
-      kinds: ['nbus', 'pebus'],
-      bus: {
-        n: 8,
-        pitch: 8.6,
-        w: 95,
-        face: 8,
-        bd: 34.8,
-        bh: 12.5
-      },
-      w: 95,
-      bd: 34.8,
-      bh: 12.5,
-      from: 'Шина+_N_+нулевая+в+изоляторе+на+DIN-рейку+8x12мм+8+групп+TDM',
-      rail: {
-        axis: 'z',
-        x: 67.39,
-        y: -2.03,
-        w: 28.01,
-        h: 2.03,
-        plane: 0
-      }
-    },
-    ports: [
-      {
-        id: 's0',
-        s: 'screw',
-        d: 5.5,
-        p: [17.52, -26.8, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 1 шины (ось вдоль Y файла, наружу к -Y), шаг ~8,6 мм; кольцо на лицевой грани шины (Y = 8)'
-      },
-      {
-        id: 's1',
-        s: 'screw',
-        d: 5.5,
-        p: [26.08, -26.8, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 2 шины (ось вдоль Y файла, наружу к -Y), шаг ~8,6 мм; кольцо на лицевой грани шины (Y = 8)'
-      },
-      {
-        id: 's2',
-        s: 'screw',
-        d: 5.5,
-        p: [34.64, -26.8, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 3 шины (ось вдоль Y файла, наружу к -Y), шаг ~8,6 мм; кольцо на лицевой грани шины (Y = 8)'
-      },
-      {
-        id: 's3',
-        s: 'screw',
-        d: 5.5,
-        p: [43.22, -26.8, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 4 шины (ось вдоль Y файла, наружу к -Y), шаг ~8,6 мм; кольцо на лицевой грани шины (Y = 8)'
-      },
-      {
-        id: 's4',
-        s: 'screw',
-        d: 5.5,
-        p: [51.79, -26.8, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 5 шины (ось вдоль Y файла, наружу к -Y), шаг ~8,6 мм; кольцо на лицевой грани шины (Y = 8)'
-      },
-      {
-        id: 's5',
-        s: 'screw',
-        d: 5.5,
-        p: [60.36, -26.8, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 6 шины (ось вдоль Y файла, наружу к -Y), шаг ~8,6 мм; кольцо на лицевой грани шины (Y = 8)'
-      },
-      {
-        id: 's6',
-        s: 'screw',
-        d: 5.5,
-        p: [68.92, -26.8, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 7 шины (ось вдоль Y файла, наружу к -Y), шаг ~8,6 мм; кольцо на лицевой грани шины (Y = 8)'
-      },
-      {
-        id: 's7',
-        s: 'screw',
-        d: 5.5,
-        p: [77.49, -26.8, 0],
-        dir: [0, -1, 0],
-        align: false,
-        mirrorX: false,
-        n: 'винт 8 шины (ось вдоль Y файла, наружу к -Y), шаг ~8,6 мм; кольцо на лицевой грани шины (Y = 8)'
-      }
-    ],
-    pk: 'electrical-din-4',
-    o: 0,
-    n: 111708
-  },
-  {
     id: 'tece-033000699',
     section: 'plumbing',
     type: 'angv',
@@ -279222,8 +279249,8 @@ const LIBMODELS = [
       note: "Brand and article are not in the file name (GS-inMAG-25 Ver 2). Section: body 26.3 wide, 46.9 high, open side down (Y=0), thin flanges 36 mm each side at 12.5 mm from the open side (72.3 mm in all). Voltage is not in the file: by the owner's decision (2026-12-06) the model is the same for the magnetic 12, 24 and 48 V; in the program it is bound to the system mag48. meta.dim (mm): w, h — body, fl — width with the flanges, flOff — flange height above the open side; the program takes the niche size from it."
     },
     ports: [],
-    pk: 'electrical-mech-frame',
-    o: 339820,
+    pk: 'electrical-mech-bt-sup',
+    o: 401904,
     n: 2024
   },
   {
@@ -279387,40 +279414,24 @@ const LIBPACKS = {
     h: '861a112c1b79d619'
   },
   'electrical-din': {
-    n: 448440,
-    h: 'ff83cd5425c5c61e'
+    n: 522008,
+    h: '657c0a7e3573cbf0'
   },
   'electrical-din-2': {
-    n: 443092,
-    h: '958a1f72bdcac55b'
-  },
-  'electrical-din-3': {
-    n: 517148,
-    h: 'd7e2e0c7756782bf'
-  },
-  'electrical-din-4': {
-    n: 519396,
-    h: '0a82f5d7a519d1b4'
-  },
-  'electrical-din-5': {
-    n: 207152,
-    h: '29b807d109a285c3'
-  },
-  'electrical-lug': {
-    n: 494016,
-    h: 'bd3ddf41e7e77994'
+    n: 518668,
+    h: '0d74502c3226e125'
   },
   'electrical-mech': {
-    n: 500908,
-    h: '8ce38cec2edb1c9f'
+    n: 524080,
+    h: '1af0445f5552f8ec'
   },
   'electrical-mech-2': {
-    n: 434376,
-    h: '6b711cc20f278138'
+    n: 488392,
+    h: '52874726856f88c9'
   },
-  'electrical-mech-frame': {
-    n: 341844,
-    h: '4205596b01597f4c'
+  'electrical-mech-bt-sup': {
+    n: 403928,
+    h: '32ea1253c787ec80'
   },
   'furniture-cap': {
     n: 134420,
@@ -284579,15 +284590,10 @@ function modelModule3D(mb, k, x0, w, zr, yM, name, o) {
   if (!m) return void block();
   dinStages(mb, o, s => {
     mb.tag(tag);
-    // the models that are not of tools/sc-din.py have one stage: the others are a block
-    if (!m.parts[s]) {
-      if (s === 'near') libModelPut(mb, m, ['body'], at, false, undefined, false, { ownLod: true, tag });
-      else block();
-      return;
-    }
+    if (!m.parts[s]) return void block();
     libModelPut(mb, m, [s], at, false, undefined, true, { ownLod: true, tag });
     if (s !== 'near') return;
-    const t = [...String(o.r || '').split('/'), q.p]
+    const t = [...String(o.r || '').split('/'), q.lab ?? q.p]
       .map(v => String(v || '').trim())
       .filter(Boolean)
       .join('|');
@@ -284653,9 +284659,12 @@ function busPick(k, mods) {
 }
 /** Colour of the insulator of a bus bar by its role (marking: N blue, PE yellow-green); the same colours as in the drawing (`moduleSvg`). */
 const BUS_COL = { nbus: '#2f6fd6', pebus: '#b9c22e' };
+/** The pockets of the insulator (a darker shade of its colour) and the brass of the bar at the middle stage. */
+const BUS_PIT = { nbus: '#17468f', pebus: '#7c8418' };
+const BUS_BRASS = '#b8963e';
 /**
- * True for a bar model that stands upright across the rail: the groove of its insulator is across the bar (`meta.rail.axis === 'z'`: ШНИ,
- * TDM), so the bar stands perpendicular to the horizontal rail and the rail passes through the groove. A bar without the groove (PEN on
+ * True for a bar model that stands upright across the rail: the groove of its insulator is across the bar (`meta.rail.axis === 'z'`: the bars
+ * em-shn-*), so the bar stands perpendicular to the horizontal rail and the rail passes through the groove. A bar without the groove (PEN on
  * posts) lies along the row.
  * @param {{meta?: object}|null} rec library record of a bar
  * @returns {boolean}
@@ -284699,10 +284708,10 @@ function busScrews(rec, x0, zr, yM) {
 }
 /**
  * A bus bar N / PE from the library model (the model of `busPick`): at its true size; the rail seat at y = yM + 70. A bar with the groove
- * across it (ШНИ, TDM: `busVertical`) stands upright across the rail: the groove of its insulator on the axis of the rail, the insulator in
+ * across it (em-shn-*: `busVertical`) stands upright across the rail: the groove of its insulator on the axis of the rail, the insulator in
  * the middle of its place, the screws from the top end down. A bar along the row (PEN) has the left edge at the left of the place; a model
  * with `meta.posts` (PEN: the file has no insulators) gets two posts under the bar. The insulator (part `ins`, and the posts) is coloured by
- * the role of the bar (`BUS_COL`: N blue, PE yellow-green), the bar and the screws keep the colour of the model. Until the model is loaded
+ * the role of the bar (`BUS_COL`: N blue, PE yellow-green; its pockets `pit` — `BUS_PIT`), the bar and the screws keep the colour of the model. Until the model is loaded
  * a plain block of its size stands in its place.
  */
 function busModel3D(mb, k, rec, x0, zr, yM, o) {
@@ -284720,28 +284729,44 @@ function busModel3D(mb, k, rec, x0, zr, yM, o) {
     for (const px of M.posts)
       mb.box(x0 + 0.1 + px - 3, yM + DIN_D - M.stand, zr - 4, x0 + 0.1 + px + 3, yM + DIN_D, zr + 4, BUS_COL[k]);
   const block = c => {
-    if (up) mb.box(xc - M.bh / 2, yM + DIN_D - M.bd, zr - M.rail.x, xc + M.bh / 2, yM + DIN_D, zr + M.w - M.rail.x, c);
+    if (up) mb.box(xc - M.bh / 2, yM + DIN_D - M.bd, zr - M.w + M.rail.x, xc + M.bh / 2, yM + DIN_D, zr + M.rail.x, c);
     else mb.box(x0 + 0.1, yM + DIN_D - M.bd, zr - M.bh / 2, x0 + 0.1 + M.w, yM + DIN_D, zr + M.bh / 2, c);
+  };
+  // the middle stage: the insulator (`meta.ins` = [x0, x1, depth]) and the brass bar with the screws (`meta.bar` = [x0, x1, d0, d1, half of the thickness])
+  const plain = () => {
+    const y = yM + DIN_D - (up ? M.rail.y : 0);
+    const part = (a, b, d0, d1, h, c) =>
+      up
+        ? mb.box(xc - h, y - d1, zr + M.rail.x - b, xc + h, y - d0, zr + M.rail.x - a, c)
+        : mb.box(x0 + 0.1 + a, y - d1, zr - h, x0 + 0.1 + b, y - d0, zr + h, c);
+    if (M.ins) part(M.ins[0], M.ins[1], 0, M.ins[2], M.bh / 2, BUS_COL[k]);
+    part(M.bar[0], M.bar[1], M.bar[2], M.bar[3], M.bar[4], BUS_BRASS);
   };
   if (!m) return void block(BODY);
   dinStages(mb, o, s => {
     if (s !== 'near') {
       mb.tag(tag);
-      return void block(BUS_COL[k]);
+      return void (s === 'mid' && M.bar ? plain() : block(BUS_COL[k]));
     }
     const sd = railSeat(rec);
     const map = up
       ? (x, y, z) => [xc + z, yM + DIN_D + y - sd.y, zr + M.rail.x - x]
       : (x, y, z) => [x0 + 0.1 + x, yM + DIN_D + y - sd.y, zr + z - sd.z];
-    libModelPut(mb, m, ['body'], map, false, undefined, false, { ownLod: true, tag });
-    if (m.parts.ins)
-      libModelPut(mb, m, ['ins'], map, false, BUS_COL[k], false, {
-        ownLod: true,
-        tag: 'Изолятор шины ' + tag.slice(5)
-      });
+    libModelPut(mb, m, ['near'], map, false, undefined, true, { ownLod: true, tag });
+    for (const [p, c] of [
+      ['ins', BUS_COL[k]],
+      ['pit', BUS_PIT[k]]
+    ])
+      if (m.parts[p])
+        libModelPut(mb, m, [p], map, false, c, true, { ownLod: true, tag: 'Изолятор шины ' + tag.slice(5) });
   });
 }
 
+/** The internal article of a device of the panel; a bus bar — with the number of the screws of the bar chosen for the panel (ЭМ-ШН-12, ЭМ-ШЗ-24). */
+function modArt(m, mods) {
+  const rec = dinRole(m.k, 'bus') ? busPick(m.k, mods) : null;
+  return dinArt(m, rec ? rec.meta.bus.n : undefined);
+}
 /** The tail of the specification name of a bus bar: the number of its screws — ', 12 винтов' (the model chosen for the panel); empty for the other kinds. */
 function modelSpecTail(k, mods) {
   const rec = dinRole(k, 'bus') ? busPick(k, mods) : null;
@@ -284961,7 +284986,7 @@ function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
     xm = X + w / 2;
   if (dinRole(k, 'bus')) {
     const col = BUS_COL[k],
-      dk = k === 'nbus' ? '#17468f' : '#7c8418';
+      dk = BUS_PIT[k];
     const st = on ? '#3b78e7' : dk,
       sw = on ? 2 : 0.6;
     const scr = (x, y) =>
@@ -286875,7 +286900,7 @@ function pfWiresSvg(plan, sel) {
  * - wires drawn by hand: from a terminal to a terminal, the colour of the core chosen (L1, L2, L3, N, PE, control);
  * - routing: from the terminal into the gutter / cable duct next to the row, along it, across the side gutter to another
  *   row, into the terminal; parallel wires take lanes.
- * - an upright bus bar (ШНИ, TDM): the wires of its screws are loops in the front view — out of the lug sideways (the lug lies along the row,
+ * - an upright bus bar: the wires of its screws are loops in the front view — out of the lug sideways (the lug lies along the row,
  *   `ringLug3D` horiz), past the end of the bar, along the bar to the gutter and into it; the loops are nested by the order of the screws
  *   (`busLoops`), so they cross neither each other nor the bar; `panelWireClash` checks the result in 3D.
  * Colours — one table with the front drawing (`PANEL_CORE`): L1 yellow, L2 black, L3 red, N blue, PE yellow with green bands, control brown;
@@ -289762,11 +289787,11 @@ specSection('panel', {
       for (const m of S.x.panel.mods)
         put(
           S_,
-          dinArt(m) || m.k + m.r,
+          modArt(m, S.x.panel.mods) || m.k + m.r,
           {
             name: [
               `${(dinKind(m.k) || { n: m.k }).n} ${m.r || ''}`.trim() + modelSpecTail(m.k, S.x.panel.mods),
-              dinArt(m)
+              modArt(m, S.x.panel.mods)
             ]
               .filter(Boolean)
               .join(', '),

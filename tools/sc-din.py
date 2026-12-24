@@ -110,7 +110,7 @@ class Model:
         for t in T:
             if caps[0]: self.tri(st, col, *[q(x0, P[i]) for i in t])
             if caps[1]: self.tri(st, col, *[q(x1, P[i]) for i in t[::-1]])
-        if st in ('near', 'door') and sc is not False: self.sc.append(('ext', prof, x0, x1, [h for h in holes]))
+        if st in ('near', 'door', 'ins') and sc is not False: self.sc.append(('ext', prof, x0, x1, [h for h in holes]))
 
     def box(self, st, col, x0, x1, d0, d1, z0, z1, back=False):
         self.ext(st, col, rect(d0, z0, d1, z1), x0, x1, skip=() if back else (3,))
@@ -153,7 +153,10 @@ class Model:
             for i in range(len(P)): dc.cmd.sketch.line(points=[[round(c, 4) for c in P[i]], [round(c, 4) for c in P[(i + 1) % len(P)]]])
             dc.cmd.sketch.finish(); dc.cmd.solid.extrude(distance=dist, operation='new', body_name=nm)
         for i, (_, prof, x0, x1, holes) in enumerate(self.sc):
-            nm = 'B%d' % i; prism((x1, 0, 0), D, Z, prof, x1 - x0, nm); cut = []
+            nm = 'B%d' % i; cut = []
+            if _ == 'pl': prism((0, 0, x0), X, D, prof, 2 * x0, nm); bodies.append(nm); continue      # профиль изолятора вдоль шины
+            if _ == 'fr': prism((0, -x0, 0), X, Z, prof, x1 - x0, nm); bodies.append(nm); continue      # призма от лица наружу (винт шины)
+            prism((x1, 0, 0), D, Z, prof, x1 - x0, nm)
             for j, (k, h, dep, _, _) in enumerate(holes):
                 c = 'C%d_%d' % (i, j); cx = sum(p[1] for p in h) / len(h); cut.append(c)
                 if k == 'f': lv = max(a[0] for a, b in zip(prof, prof[1:] + prof[:1]) if abs(a[0] - b[0]) < 0.8 and min(a[1], b[1]) < cx < max(a[1], b[1])); prism((0, -(lv - dep), 0), X, Z, h, dep, c)
@@ -487,17 +490,18 @@ def lay(m, w, face, deco):
     for x, z, r in deco.get('dials', []): button(m, x, z, r, f, ANTH, 1.6); m.flat('near', WHITE, x - 0.35, x + 0.35, f + 1.7, z, z + r * 0.8)
 
 
-def step3(n, nt, nb, deco=None, col=WHITE, blk=GREEN, W=None, prof=None):
+def step3(n, nt, nb, deco=None, np=2, col=WHITE, blk=GREEN, W=None, prof=None):
     """Модуль умного дома: корпус 36 / 53 / 106 × 90 × 58 (ступени 26 / 49 / 58 от задней грани, ±31, ±22,5), сверху и снизу съёмные колодки с nt / nb винтами."""
     m = Model(); w = W or {1: 17.8, 2: 36.0, 3: 53.0, 4: 72.0, 6: 106.0}[n]; d0 = 23.0
     pr = prof or simple(45, -45, 55, 46, up=(d0, 31), dn=(d0, -31))
     xt, xb = spread(nt, 2.4, w - 2.4), spread(nb, 2.4, w - 2.4); xw = [xt[0], xt[min(1, nt - 1)]]; xv = [xb[0], xb[min(1, nb - 1)]]
+    if np == 4: xw += xt[-2:]; xv += xb[-2:]
     body(m, pr, w, (), [hole4('t', x - 1.8, x + 1.8, 7, 14) for x in dict.fromkeys(xw)] + [hole4('b', x - 1.8, x + 1.8, 7, 14) for x in dict.fromkeys(xv)], foot=-48.5)
     for z0, z1, xs in ((32, 44.4, xt), (-44.4, -32, xb)):
         m.box('near', blk, 1.6, w - 1.6, d0, d0 + 10, z0, z1); dots(m, xs, (z0 + z1) / 2, d0 + 10); m.flat('mid', blk, 1.6, w - 1.6, d0 + 0.2, z0, z1)
     lay(m, w, max(q[0] for q in pr), {'plate': (2.6, -19, w - 2.6, 19), **(deco or {})})
     P = []
-    for i in range(2): P += port(i, xw[i], 10.5, 45, -45, (3.6, 7), xv[i])
+    for i in range(np): P += port(i, xw[i], 10.5, 45, -45, (3.6, 7), xv[i])
     return m, w, {'label': [4, max(q[0] for q in pr), -4, w - 4, 17]}, P
 
 
@@ -679,6 +683,80 @@ def cross4():
                     [(93.8, 97.6, 39, 48.8), (0, 1.5, 26.5, 36.5)], [(x, 31.6, 3.5 if i in (1, 4) else 2.9, pole.get(i)) for i, x in enumerate(xs)], [(x, 18, 3.5, i) for i, x in enumerate((8.4, 26.9, 44.7, 62.6))])
 
 
+# ------------------------------------------------------------------ шины N / PE (em3). Размеры — замер прежних моделей изделий (см. базу знаний, «Щит — образцы форм»)
+def prism_y(m, st, col, P, d0, d1, cap=True):
+    """Призма, ось — к лицу (−y): стенки и передний торец."""
+    for i in range(len(P)):
+        a, b = P[i], P[(i + 1) % len(P)]; m.quad(st, col, (a[0], -d0, a[1]), (b[0], -d0, b[1]), (b[0], -d1, b[1]), (a[0], -d1, a[1]))
+    if cap: m.panel(st, col, (0, -d1, 0), X, Z, P)
+    m.sc.append(('fr', P, d0, d1, []))
+
+
+def side_poly(m, st, col, P, z):
+    """Плоская фигура (x, d) на боковой грани z (наружу от оси шины)."""
+    Q, T = earcut(P, [])
+    for t in T:
+        a, b, c = [(Q[i][0], -Q[i][1], z) for i in t]; n = cross(tuple(b[k] - a[k] for k in range(3)), tuple(c[k] - a[k] for k in range(3)))
+        m.tri(st, col, *((a, b, c) if n[2] * z > 0 else (a, c, b)))
+
+
+def flat_ext(m, st, col, P, z):
+    """Профиль (x, d) толщиной 2·z поперёк шины."""
+    Q = P if area(P) > 0 else P[::-1]
+    for s_ in (-z, z): side_poly(m, st, col, Q, s_)
+    for i in range(len(Q)): a, b = Q[i], Q[(i + 1) % len(Q)]; m.quad(st, col, (a[0], -a[1], -z), (a[0], -a[1], z), (b[0], -b[1], z), (b[0], -b[1], -z))
+    m.sc.append(('pl', Q, z, 0, []))
+
+
+def brass(m, xs, x0, x1, d0, d1, z, fix, top, r, big, rh=2.0, rb=3.0):
+    """Латунная полоса x0…x1 × d0…d1 × ±z: винт над каждым отверстием (призма в 6 граней со шлицем), отверстия проводов сквозь полосу — тёмной гранью, fix — крепёжные отверстия с лица."""
+    m.box('near', BRASS, x0, x1, d0, d1, -z, z, back=bool(fix[1:]))
+    for x in xs:
+        prism_y(m, 'near', STEEL, ngon(x, 0, r, 6), d1, top); m.flat('near', SLOT, x - r * 0.72, x + r * 0.72, top + 0.06, -0.45, 0.45)
+        for s_ in (-z - 0.05, z + 0.05): side_poly(m, 'near', DARK, ngon(x, big[0] if x in (xs[0], xs[-1]) else big[1], rb if x in (xs[0], xs[-1]) else rh, 6), s_)
+    for x in fix: m.panel('near', DARK, (0, -d1 - 0.05, 0), X, Z, ngon(x, 0, 1.9, 5))
+
+
+def screws(xs, d, z=0): return [{'id': 's%d' % i, 's': 'screw', 'd': 5.5, 'p': [x, -d, z], 'dir': [0, -1, 0], 'align': False, 'mirrorX': False, 'n': 'винт %d шины; кольцо наконечника — на лице полосы' % (i + 1)} for i, x in enumerate(xs)]
+
+
+def bus_din(n):
+    """Шина 6 × 9 на DIN-изоляторе, n винтов: полоса вдоль x, паз изолятора — поперёк неё."""
+    m = Model(); i0, b0, b1, xs, rx, ry, rw, rh = {6: (0, 21.91, 72.91, (28.41, 35.41, 41.41, 53.41, 59.41, 66.41), 47.66, -3.56, 29.84, 3.54),
+        12: (0, 2.41, 92.41, (10.41, 17.41, 23.41, 29.4, 35.41, 41.41, 53.41, 59.41, 65.41, 71.41, 77.41, 84.41), 47.66, -3.56, 29.84, 3.54),
+        14: (4.09, 0, 103.0, (8.5, 15.5, 21.5, 27.5, 33.49, 39.5, 45.5, 57.5, 63.5, 69.5, 75.5, 81.5, 87.5, 94.5), 51.79, -3.56, 29.76, 3.45),
+        20: (23.59, 0, 142.0, (10, 17, 23, 29, 35, 41, 47, 52.99, 59, 65, 77, 83, 89, 95, 101, 107, 113, 119, 125, 132), 71.29, -3.56, 29.76, 3.45),
+        24: (36.59, 0, 168.0, (11, 18, 24, 30, 36, 42, 48, 54, 60, 65.99, 72, 78, 90, 96, 102, 108, 114, 120, 126, 132, 138, 144, 150, 157), 84.29, -3.56, 29.76, 3.45)}[n]
+    q = lambda L: [(i0 + x, d) for x, d in L]
+    flat_ext(m, 'ins', '#2f6fd6', q([(0, 10.2), (0, 3.6), (27.6, 3.6), (31.1, 0), (35, 4.6), (32.7, 6.7), (69.4, 6.7), (62.5, 4.85), (62.5, 0.5), (70.4, 0.5), (88.48, 17.9), (88.48, 31.6), (1.5, 31.6), (1.5, 10.2)]), 6.0)
+    for z in (-6.05, 6.05): side_poly(m, 'pit', '#17468f', q([(3.9, 16.9), (6.5, 6.2), (29.8, 6.2), (29.8, 16.9)]), z)
+    side_poly(m, 'pit', '#17468f', q([(3.7, 28.8), (3.7, 18.8), (34.5, 18.8), (34.5, 9.4), (40.6, 9.4), (40.6, 28.8)]), -6.05); side_poly(m, 'pit', '#17468f', q([(54, 28.8), (54, 9.3), (76, 9.3), (86.6, 18.5), (86.6, 28.8)]), -6.05)
+    brass(m, xs, b0, b1, 31.1, 40.0, 3.0, (i0 + 47.4,), 45.4, 2.75, (35.67, 35.47))
+    w = max(b1, i0 + 88.48)
+    return m, w, {'kinds': ['nbus', 'pebus'], 'bus': {'n': n, 'pitch': 6, 'w': w, 'face': 40, 'bd': 45.4, 'bh': 12}, 'bd': 45.4, 'bh': 12, 'bar': [b0, b1, 31.1, 43, 3], 'ins': [i0, i0 + 88.48, 31.6], 'rail': {'axis': 'z', 'x': rx, 'y': ry, 'w': rw, 'h': rh}}, screws(xs, 40)
+
+
+def bus_col():
+    """Шина 8 × 12 в изоляторе на 8 групп: винты в колодцах, концы полосы открыты."""
+    m = Model(); xs = (17.52, 26.08, 34.64, 43.22, 51.79, 60.36, 68.92, 77.49); I = '#2f6fd6'
+    flat_ext(m, 'ins', I, [(0, 0), (13.6, 0), (13.6, 11.7), (25, 11.7), (25, 3), (28, 2), (31, 5.4), (31, 11.7), (37.2, 11.7), (37.2, 1.5), (40, 0), (51, 0), (54.8, 4), (53.4, 9), (53.4, 11.7), (65, 11.7), (63.6, 5.4), (66.5, 2), (69.4, 5.4), (67.6, 11.7), (81.5, 11.7), (81.5, 0), (95, 0), (95, 13.2), (86.8, 13.2), (86.8, 28.7), (8.2, 28.7), (8.2, 13.2), (0, 13.2)], 6.25)
+    for a, b in ((2.0, 8.2), (86.8, 92.8)): m.box('near', BRASS, a, b, 13.7, 26.7, -4.05, 4.05, back=True)
+    for x in xs:
+        prism_y(m, 'ins', I, ngon(x, 0, 4.0, 6), 28.7, 34.8); m.panel('near', PIT, (0, -34.85, 0), X, Z, ngon(x, 0, 3.4, 6)); m.panel('near', STEEL, (0, -34.9, 0), X, Z, ngon(x, 0, 2.75, 6)); m.flat('near', SLOT, x - 2, x + 2, 34.95, -0.45, 0.45)
+        for z in (-6.3, 6.3): side_poly(m, 'near', DARK, ngon(x, 20.1, 3.4, 6), z)
+    return m, 95.0, {'kinds': ['nbus', 'pebus'], 'bus': {'n': 8, 'pitch': 8.6, 'w': 95, 'face': 8, 'bd': 34.8, 'bh': 12.5}, 'bd': 34.8, 'bh': 12.5, 'bar': [2, 92.8, 13.7, 26.7, 4], 'ins': [0, 95, 28.7], 'rail': {'axis': 'z', 'x': 67.39, 'y': -2.03, 'w': 28.01, 'h': 2.03}}, screws(xs, 26.8)
+
+
+def bus_pen():
+    """Шина PE 6 × 9 на стойках, 24 винта: стойки ставит программа (meta.posts)."""
+    m = Model(); xs = (11, 18) + tuple(range(24, 145, 6)) + (151,)
+    brass(m, xs, 0, 162.0, 20.0, 29.0, 3.0, (4, 158), 32.4, 2.4, (24.52, 24.52))
+    return m, 162.0, {'kinds': ['pebus'], 'bus': {'n': 24, 'pitch': 6, 'w': 162, 'face': 9, 'bd': 29, 'bh': 6, 'stand': 20}, 'bd': 29, 'bh': 6, 'bar': [0, 162, 20, 31, 3], 'stand': 20, 'posts': [4, 158]}, screws(xs, 29)
+
+
+BUS = {'em-shn-%d' % n: ('Шина на DIN-изоляторе, %d винтов' % n, (lambda n=n: bus_din(n))) for n in (6, 12, 14, 20, 24)}
+BUS['em-shn-8'] = ('Шина в изоляторе, 8 групп', bus_col); BUS['em-pen-24'] = ('Шина PE на стойках, 24 винта', bus_pen)
+
 DIN = {}      # id → (название, модулей, полюсов, построитель, источник)
 def din(id, name, mod, poles, fn, src): DIN[id] = (name, mod, poles, fn, src)
 S9 = 'Размеры — каталог Resi9 MKP-CAT-RESI9 и DXF '
@@ -727,7 +805,7 @@ wbd('em-ur-16', 'Реле 16 каналов', 3, 9, 9, 'WBIO-DO-R1G-16')
 wbd('em-sht-4', 'Реле штор, 4 канала', 3, 8, 8, 'WBIO-DO-R10R-4')
 din('em-dm-1', 'Диммер 1 канал Wi-Fi', 1, 2, slim, 'Документация Shelly Pro Dimmer 1PM: 19 × 94 × 69; ступени корпуса — фото, оценка')
 wbd('em-dali-3', 'Шлюз DALI, 3 линии', 3, 8, 11, 'WB-DALI3', {'keys': [(6.5, z, 2) for z in (4, -4, -12)]})
-wbd('em-kn-6', 'Контроллер умного дома', 6, 20, 20, 'Wiren Board 7', {'leds': R_(4, 40)})
+din('em-kn-6', 'Контроллер умного дома', 6, 4, (lambda: step3(6, 20, 20, {'leds': R_(4, 40)}, np=4)), WB % ('Wiren Board 7', 106))
 wbd('em-vd-8', 'Модуль дискретных входов', 2, 7, 7, 'WB-MCM8', {'leds': [(31, z, GRN) for z in (12, 8, 4, 0, -4, -8, -12)]})
 wbd('em-va-6', 'Модуль аналоговых входов', 3, 12, 11, 'WB-MAI6')
 wbd('em-zp-2', 'Защита от протечек', 3, 11, 11, 'WB-MWAC v.2', {'keys': [(15, -9, 2.6), (38, -9, 2.6)], 'leds': R_(8, 53, 4)})
@@ -954,6 +1032,12 @@ if __name__ == '__main__':
         m.write(d, {'id': ident, 'type': 'din', 'name': name, 'src': src, 'glass': {LID: 0.35}, 'ports': ports, 'meta': {'mod': mod, 'poles': poles, 'w': w, 'z': [min(q[2] for t in m.B.values() for a in t for q in a if q[1] < -8), max(q[2] for t in m.B.values() for a in t for q in a if q[1] < -8)], 'rail': {'z': 0, 'y': 0, 'w': 35, 'h': 5.5}, **({'fixed': True} if w < mod * 17.5 - 2 else {}), **meta}})      # fixed — уже своего места, не растягивается
         c = {s: m.count(s) for s in ('near', 'mid', 'far')}; ok = c['near'] <= 350 * max(1, mod) and c['mid'] <= 40; bad += not ok
         print('%-12s %-26s %5d (%3d на модуль)  mid %d  far %d %s' % (ident, name, c['near'], c['near'] / mod, c['mid'], c['far'], '' if ok else '  !!! предел'))
+        if '--sc' in A: m.solid(d)
+    for ident, (name, fn) in BUS.items():
+        if only and ident not in only: continue
+        m, w, meta, ports = fn(); d = '%s/din/%s' % (base, ident); n = meta['bus']['n']; c = sum(m.count(q) for q in ('near', 'ins', 'pit')); bad += c > 30 * n + 120
+        m.write(d, {'id': ident, 'type': 'din', 'name': name, 'src': 'Замер прежней модели изделия (база знаний, «Щит — образцы форм»)', 'ports': ports, 'meta': {'w': w, **meta}, 'tags': {'ins': 'Изолятор шины', 'pit': 'Изолятор шины'}})
+        print('%-12s %-34s %5d (%d на винт)' % (ident, name, c, c / n))
         if '--sc' in A: m.solid(d)
     for ident, (name, fn, src) in BOX.items():
         if only and ident not in only: continue

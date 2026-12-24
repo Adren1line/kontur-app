@@ -21,14 +21,7 @@
       libModelInject(r.id, kmbDecode(ab(baker.buildModel(x.dir, x.json).kmb)));
     }
     const byId = Object.fromEntries(libModelsOf('electrical', 'din').map(r => [r.id, r]));
-    const UP = [
-      'iek-shni-6x9-6',
-      'iek-shni-6x9-12',
-      'iek-shni-6x9-14',
-      'iek-shni-6x9-20',
-      'iek-shni-6x9-24',
-      'tdm-bus-n-8x12-8'
-    ];
+    const UP = ['em-shn-6', 'em-shn-12', 'em-shn-14', 'em-shn-20', 'em-shn-24', 'em-shn-8'];
     const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
     const sameCol = (c, h) => {
       const a = typeof c === 'string' ? hexRgb(c) : Array.from(c);
@@ -47,7 +40,8 @@
         const ins = ms.filter(m => /^Изолятор шины/.test(m.tag));
         ok(ins.length > 0, id + ': the insulator is a part of its own');
         ok(
-          ins.every(m => sameCol(m.color, BUS_COL[k])),
+          ins.some(m => sameCol(m.color, BUS_COL[k])) &&
+            ins.every(m => sameCol(m.color, BUS_COL[k]) || sameCol(m.color, BUS_PIT[k])),
           id + ' ' + k + ': the insulator is ' + BUS_COL[k]
         );
         const rest = ms.filter(m => !/^Изолятор шины/.test(m.tag));
@@ -62,15 +56,12 @@
       'the colours of the marking: the same as in the drawing'
     );
     {
-      const ms = place('pebus', byId['iek-pen-ynn11-24-100']);
+      const ms = place('pebus', byId['em-pen-24']);
       ok(
         ms.some(m => sameCol(m.color, BUS_COL.pebus)),
         'PEN: the posts under the bar are yellow-green'
       );
-      ok(
-        !busVertical(byId['iek-pen-ynn11-24-100']) && busModules(byId['iek-pen-ynn11-24-100']) === 10,
-        'PEN lies along the row'
-      );
+      ok(!busVertical(byId['em-pen-24']) && busModules(byId['em-pen-24']) === 10, 'PEN lies along the row');
     }
     // the stub before the model is loaded is a plain block (no colours of the model)
     // ---- 2. upright: the groove on the axis of the rail
@@ -113,9 +104,8 @@
         near(s1[i][1], s0[i][1], 0.3, id + ': the extent (max) of the axis ' + i);
         near(s1[i][2], s0[i][2], 4, id + ': the centre of the vertices of the axis ' + i);
       }
-      const sg = rail.seatMesh(M0);
-      near(sg.x, R.x, 0.5, id + ': the groove of the file is on the axis of the rail (meta.rail.x)');
-      near(sg.y, R.y, 0.5, id + ': the floor of the groove is on the flange faces');
+      ok(!rail.barSeat(M0, R).length, id + ': the hooks hold the rail: ' + rail.barSeat(M0, R));
+      ok(!rail.barSeat({ V, T }, R).length, id + ': the same in the panel: ' + rail.barSeat({ V, T }, R));
       // the extent: the groove of the model is where the axis of the row is
       const rc = busReach(r);
       near(rc.up + rc.down, r.meta.w, 1e-9, id + ': reach up + down = the length of the bar');
@@ -194,7 +184,7 @@
     ok(bar.hi[2] - bar.lo[2] > 40, 'the insulator is on the axis of the first row');
     const nxY = L.rowsL[1].y;
     const zDuct = z0 + L.H - panelChannels(L).ducts[0];
-    const bn = byId['iek-shni-6x9-6'].meta;
+    const bn = byId['em-shn-6'].meta;
     near(
       Math.max(
         ...ms

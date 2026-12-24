@@ -209,7 +209,7 @@
 |---|---|---|
 | `level:copy` | src/blocks/building/slabs/levels.js:155 | src/blocks/mep/mepm-sketch.js:197 |
 | `level:del` | src/blocks/building/slabs/levels.js:193 | src/blocks/mep/mepm-sketch.js:210 |
-| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/building/slabs/levels.js:260; src/blocks/electrical/panel.js:1367; src/blocks/furniture/mini3d.js:549; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
+| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/building/slabs/levels.js:260; src/blocks/electrical/panel.js:1368; src/blocks/furniture/mini3d.js:549; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
 | `mep:mode` | src/blocks/mep/mepm-mode.js:178; src/blocks/mep/mepm-mode.js:211 | src/blocks/mep/mepm-mode.js:562; src/blocks/mep/mepsim-ui.js:450 |
 | `mep:open` | src/blocks/assembly/asm-type.js:814 | src/blocks/mep/mepm-mode.js:522 |
 | `model:ents-changed` | src/core/history.js:441 | — |

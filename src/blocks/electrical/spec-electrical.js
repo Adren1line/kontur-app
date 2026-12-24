@@ -12,8 +12,8 @@ import { DEVK, sizeWH, wireLen } from '../routing/index.js';
 import { specSection } from '../spec/index.js';
 import { boxEndsLen, devBackbox } from './backboxes.js';
 import { combNSpec } from './comb-n.js';
-import { dinArt, dinKind } from './din-kinds.js';
-import { comb3Spec, modelSpecTail } from './din-modules.js';
+import { dinKind } from './din-kinds.js';
+import { comb3Spec, modArt, modelSpecTail } from './din-modules.js';
 import { boxArt } from './panel-boxes.js';
 import { feedInPoints, panelLugs } from './panel-wiring.js';
 import { panelBox, panelCombRuns } from './panel.js';
@@ -112,11 +112,11 @@ specSection('panel', {
       for (const m of S.x.panel.mods)
         put(
           S_,
-          dinArt(m) || m.k + m.r,
+          modArt(m, S.x.panel.mods) || m.k + m.r,
           {
             name: [
               `${(dinKind(m.k) || { n: m.k }).n} ${m.r || ''}`.trim() + modelSpecTail(m.k, S.x.panel.mods),
-              dinArt(m)
+              modArt(m, S.x.panel.mods)
             ]
               .filter(Boolean)
               .join(', '),

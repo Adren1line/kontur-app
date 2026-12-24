@@ -222,6 +222,21 @@
         ok(c4 > 300 && c4 <= 350 * 4, 'the cross module is light: ' + JSON.stringify(res['cross-bars'].parts));
         ok(res['cross-bars'].parts['Провода'] > 0, 'the wires of an old project come to it');
       }
+      // em3: the light bars N / PE and the place of the former conditional Wi-Fi device
+      const BU = [...A.slice(0, 2), ['nbus', '', 0], ['pebus', '', 0], ['wifi', '', 0], ...A.slice(6)];
+      await run('bus', { box: 24, mount: 'flush', door: 'none', cover: false, mods: BU }, [
+        ['all', 900, 0.3, 0.2],
+        ['close', 300, 0.5, 0.25, 1760, 1480]
+      ]);
+      if (!ONLY || /bus/.test(ONLY)) {
+        const q = res['bus-all'],
+          sum = t => Object.entries(q.parts).reduce((a, [p, v]) => a + (t.test(p) ? v : 0), 0);
+        ok(
+          sum(/^(Шина (N|PE)$|Изолятор)/) > 300 && sum(/^(Шина (N|PE)$|Изолятор)/) <= 1000,
+          'the bars are light: ' + JSON.stringify(q.parts)
+        );
+        ok(sum(/Wi-Fi/) > 100 && sum(/Wi-Fi/) <= 500, 'the controller is light: ' + JSON.stringify(q.parts));
+      }
       await run(
         'media36',
         {

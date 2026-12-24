@@ -17,8 +17,8 @@
     const PRE = BEFORE ? 'ek3-before-' : 'ek3-';
     fs.mkdirSync(OUT, { recursive: true });
     const THREE_DIR = process.env.THREE_DIR || '/tmp/three';
-    const IDS = ['iek-shni-6x9-20', 'comb-1p-bus', 'em-kr-4p', 'em-av-1p', 'em-av-2p'];
-    const IDS2 = ['tdm-bus-n-8x12-8', 'iek-shni-6x9-24', 'iek-pen-ynn11-24-100'];
+    const IDS = ['em-shn-20', 'comb-1p-bus', 'em-kr-4p', 'em-av-1p', 'em-av-2p'];
+    const IDS2 = ['em-shn-8', 'em-shn-24', 'em-pen-24'];
     if (!BEFORE)
       for (const id of IDS)
         ok(fs.existsSync(path.join(DIST, 'models', id + '.kmb')), id + ' is not built (npm run build)');

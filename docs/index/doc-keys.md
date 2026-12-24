@@ -43,7 +43,7 @@
 | `S.x.lv` | model | — | — | — | building 10, view3d 8, network 7, mep 5, spec 4, assembly 3, ? 3, hvac 2, electrical 1, view2d 1 |
 | `S.x.mepSk` | mep | — | skDo (src/blocks/mep/mepm-sketch-ed.js:278); skOf (src/blocks/mep/mepm-sketch.js:20); (код модуля) (src/blocks/mep/mepm-sketch.js:208) | — | mep 6, ? 1 |
 | `S.x.ovl` | — | — | — | — | shell 4, views 1 |
-| `S.x.panel` | electrical | — | — | — | electrical 36, routing 5, views 5 |
+| `S.x.panel` | electrical | — | — | — | electrical 38, routing 5, views 5 |
 | `S.x.phaseMode` | drafting | — | setPhaseMode (src/blocks/drafting/phases.js:125) | — | — |
 | `S.x.pics` | views | — | — | — | views 2 |
 | `S.x.pipeLook` | plumbing | — | initPipeNetwork (src/blocks/plumbing/pipe-network.js:442) | — | plumbing 3 |

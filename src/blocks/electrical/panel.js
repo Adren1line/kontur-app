@@ -40,6 +40,7 @@ import {
   dinStages,
   dinTerminals,
   duct3D,
+  modArt,
   modPoles,
   module3D,
   moduleSvg
@@ -655,7 +656,7 @@ function renderPanelAsm(el) {
                .join('')}</optgroup>`
          ).join(
            ''
-         )}</select></label><label>Номинал<input data-pe="r" value="${esc(sel.r || '')}" list="pnRv"></label><datalist id="pnRv">${(kindOf(sel.k).rv || []).map(v => `<option value="${esc(v)}"></option>`).join('')}</datalist><label>Артикул (внутренний)<input value="${esc(dinArt(sel))}" readonly></label>${
+         )}</select></label><label>Номинал<input data-pe="r" value="${esc(sel.r || '')}" list="pnRv"></label><datalist id="pnRv">${(kindOf(sel.k).rv || []).map(v => `<option value="${esc(v)}"></option>`).join('')}</datalist><label>Артикул (внутренний)<input value="${esc(modArt(sel, P_.mods))}" readonly></label>${
            kindOf(sel.k).wv
              ? `<label>Ширина, модулей<select data-pe="wd">${kindOf(sel.k)
                  .wv.map(
@@ -1197,7 +1198,7 @@ function panelChecks() {
       );
     else put('ok', 'Шины N и PE есть', `Мест на шине PE: ${Math.floor(cap)}, линий: ${lines}.`);
   }
-  // a device or an upright bar (ШНИ, TDM) that reaches farther than the ordinary ones: its ends must stay clear of the cable ducts between the rows (and of the walls of the box)
+  // a device or an upright bar that reaches farther than the ordinary ones: its ends must stay clear of the cable ducts between the rows (and of the walls of the box)
   const CH = panelChannels(L);
   L.rowsL.forEach((R, i) => {
     for (const it of R.items) {
@@ -1290,7 +1291,7 @@ function listHTML() {
   const rows = P_.mods.map((m, i) => {
     const M = kindOf(m.k);
     const g = m.g && m.g.length ? 'гр. ' + m.g.join(', ') + (mph.has(m.id) ? ' · L' + mph.get(m.id) : '') : '';
-    return `<tr><td>${i + 1}</td><td><b>${esc(des.get(m.id) || '')}</b></td><td>${esc(M.n)}</td><td>${esc(dinArt(m))}</td><td>${esc(m.r || '')}</td><td>${escNum(modPoles(m.k, modW(m)))}</td><td>${escNum(modW(m))}</td><td>${esc([g, m.label].filter(Boolean).join(' · '))}</td></tr>`;
+    return `<tr><td>${i + 1}</td><td><b>${esc(des.get(m.id) || '')}</b></td><td>${esc(M.n)}</td><td>${esc(modArt(m, P_.mods))}</td><td>${esc(m.r || '')}</td><td>${escNum(modPoles(m.k, modW(m)))}</td><td>${escNum(modW(m))}</td><td>${esc([g, m.label].filter(Boolean).join(' · '))}</td></tr>`;
   });
   const runs = L.rowsL.reduce((a, R) => a + R.items.filter(it => dinRole(it.m.k, 'brk')).length, 0);
 
