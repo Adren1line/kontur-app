@@ -1,0 +1,124 @@
+{
+  "id": "es-n-6",
+  "section": "electrical",
+  "type": "panelbox",
+  "brand": "уточнить",
+  "series": "",
+  "art": "уточнить",
+  "name": "Щит накладной, 6 модулей",
+  "source": "SolidCraft (tools/sc-din.py). Образец Resi9 MP: чертёж DB438901 / DB438902, каталог SE1115DK с. 26–28; скругления и ручка — фото, оценка",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "box_e8e9e5": {
+      "tag": "Щит накладной, 6 модулей"
+    },
+    "box_f3f3ef": {
+      "tag": "Щит накладной, 6 модулей"
+    },
+    "box_b9bdc1": {
+      "tag": "Щит накладной, 6 модулей"
+    },
+    "cover_f3f3ef": {
+      "tag": "Щит накладной, 6 модулей"
+    },
+    "cover_dfe0dc": {
+      "tag": "Щит накладной, 6 модулей"
+    },
+    "cover_eff0ec": {
+      "tag": "Щит накладной, 6 модулей"
+    },
+    "cover_d9dad5": {
+      "tag": "Щит накладной, 6 модулей"
+    },
+    "rail_aab0b6": {
+      "tag": "Щит накладной, 6 модулей"
+    },
+    "cover_c9cac5": {
+      "tag": "Щит накладной, 6 модулей"
+    },
+    "door_f3f3ef": {
+      "tag": "Щит накладной, 6 модулей"
+    },
+    "door_5d6166": {
+      "tag": "Щит накладной, 6 модулей"
+    }
+  },
+  "parts": [
+    {
+      "id": "box",
+      "tag": "Корпус щита",
+      "select": {
+        "mat": [
+          "box_e8e9e5",
+          "box_f3f3ef",
+          "box_b9bdc1"
+        ]
+      }
+    },
+    {
+      "id": "cover",
+      "tag": "Лицевая панель (фальшпанель)",
+      "select": {
+        "mat": [
+          "cover_f3f3ef",
+          "cover_dfe0dc",
+          "cover_eff0ec",
+          "cover_d9dad5",
+          "cover_c9cac5"
+        ]
+      }
+    },
+    {
+      "id": "rail",
+      "tag": "DIN-рейки",
+      "select": {
+        "mat": [
+          "rail_aab0b6"
+        ]
+      }
+    },
+    {
+      "id": "door",
+      "tag": "Дверца щита",
+      "select": {
+        "mat": [
+          "door_f3f3ef",
+          "door_5d6166"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "mount": "surface",
+    "mod": 6,
+    "rows": 1,
+    "per": 6,
+    "cap": 6,
+    "pitch": 125,
+    "W": 160,
+    "H": 198,
+    "D": 95,
+    "back": 0,
+    "rail": -17,
+    "z": [
+      2.5
+    ],
+    "door": {
+      "w": 150.0,
+      "h": 131.0,
+      "x": -75.0,
+      "y": -89.4
+    }
+  },
+  "ports": []
+}

@@ -50,20 +50,27 @@ const combTop = ph => (ph === 3 ? 13.9 : 4.3);
 /** Bottom of the bar N above the face of the windows. */
 const barBot = ph => (ph === 3 ? COMBN.bot3 : COMBN.bot1);
 /**
- * The axis of the windows under a comb (the same place `comb3D` lays the comb on): the window of the loaded model of the first breaker of
- * the run, else the drawing of the programme (3P: y + 19 from the front, the face 37 mm above the axis of the rail; 1P: y + 45.9, 38.5).
- * @param {string} kind kind of the first module of the run
+ * The axis of the windows under a comb (the place `comb3D` lays the comb on): the depth of the windows of the first device of the run, the highest top of its devices —
+ * the comb lies on the tallest one, the teeth are long enough for the others; without the ports of the model — the ordinary breaker (17 mm from the rail, 40.4 mm above its axis).
+ * @param {string|string[]} kinds kinds of the devices of the run
  * @param {number} xa start of the run (3D x)
  * @param {number} zr axis of the rail (3D z)
- * @param {number} yM front plane of the modules
- * @param {1|3} ph phases of the comb
+ * @param {number} yM front plane of the row
+ * @param {1|3} [ph] phases of the comb
+ * @param {number[]} [ws] widths of the devices, modules
  * @returns {{wy: number, wz: number}}
  */
-export function combWin(kind, xa, zr, yM, ph) {
-  const win = kind ? dinTerminals(kind, xa, 17.5, zr, yM) : null;
-  const t = win && win[0] ? win[0].t : null;
-  if (ph === 3) return { wy: t ? t.y : yM + 19, wz: t ? t.z : zr + 37 };
-  return { wy: t ? t.y : yM + 70 - 24.1, wz: t ? t.z : zr + 38.5 };
+export function combWin(kinds, xa, zr, yM, ph = 1, ws = []) {
+  let wy = null,
+    wz = -Infinity;
+  [].concat(kinds || []).forEach((k, i) => {
+    const win = dinTerminals(k, xa, (ws[i] || 1) * 17.5, zr, yM),
+      t = win && win[0] && win[0].t;
+    if (!t) return;
+    if (wy == null) wy = t.y;
+    wz = Math.max(wz, t.z);
+  });
+  return wy == null ? { wy: yM + 70 - 17, wz: zr + 40.4 } : { wy, wz };
 }
 /**
  * The box of the bar N over a run a…b (3D; for the clash check of the wires, `panelBoxes`).
@@ -171,19 +178,19 @@ export function combNSpec(polesN, fi) {
   if (n)
     out.push({
       key: 'combN',
-      name: `Шина-гребёнка N (синяя) 1P, ${COMBN.poles} полюсов, шаг 17,5 мм, ${COMBN.mm2} мм² (типа ABB BS9 1/12 NA), отрезки ${polesN.join(' + ')} полюс.`,
+      name: `Шина-гребёнка N (синяя) 1P, ${COMBN.poles} полюсов, шаг 17,5 мм, ${COMBN.mm2} мм², отрезки ${polesN.join(' + ')} полюс.`,
       q: n
     });
   if (fi.p3)
     out.push({
       key: 'feed3',
-      name: 'Клемма вводная на шину-гребёнку 3P, до 25 мм² (типа ABB Feed-in 25-30 3P)',
+      name: 'Клемма вводная на шину-гребёнку 3P, до 25 мм²',
       q: fi.p3
     });
   if (fi.p1)
     out.push({
       key: 'feed1',
-      name: 'Клемма вводная на шину-гребёнку 1P, до 25 мм² (типа ABB Feed-in 25-15 1P)',
+      name: 'Клемма вводная на шину-гребёнку 1P, до 25 мм²',
       q: fi.p1
     });
   return out;

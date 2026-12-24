@@ -1,0 +1,85 @@
+{
+  "id": "em-kr-1p",
+  "section": "electrical",
+  "type": "din",
+  "brand": "уточнить",
+  "series": "",
+  "art": "уточнить",
+  "name": "Кросс-модуль 1 полюс",
+  "source": "SolidCraft (tools/sc-din.py). CAD LGY112510: 27 × 85 × 50,2",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "near_f1f1ec": {
+      "tag": "Кросс-модуль 1 полюс"
+    },
+    "near_8f959b": {
+      "tag": "Кросс-модуль 1 полюс"
+    },
+    "near_2f8a4a": {
+      "tag": "Кросс-модуль 1 полюс"
+    },
+    "mid_f1f1ec": {
+      "tag": "Кросс-модуль 1 полюс"
+    },
+    "far_f1f1ec": {
+      "tag": "Кросс-модуль 1 полюс"
+    }
+  },
+  "parts": [
+    {
+      "id": "near",
+      "tag": "Кросс-модуль 1 полюс",
+      "select": {
+        "mat": [
+          "near_f1f1ec",
+          "near_8f959b",
+          "near_2f8a4a"
+        ]
+      }
+    },
+    {
+      "id": "mid",
+      "tag": "Кросс-модуль 1 полюс",
+      "select": {
+        "mat": [
+          "mid_f1f1ec"
+        ]
+      }
+    },
+    {
+      "id": "far",
+      "tag": "Кросс-модуль 1 полюс",
+      "select": {
+        "mat": [
+          "far_f1f1ec"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "mod": 1.5,
+    "poles": 1,
+    "w": 27.0,
+    "z": [
+      -42,
+      40
+    ],
+    "rail": {
+      "z": 0,
+      "y": 0,
+      "w": 35,
+      "h": 5.5
+    }
+  },
+  "ports": []
+}

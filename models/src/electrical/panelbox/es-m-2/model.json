@@ -1,0 +1,98 @@
+{
+  "id": "es-m-2",
+  "section": "electrical",
+  "type": "panelbox",
+  "brand": "уточнить",
+  "series": "",
+  "art": "уточнить",
+  "name": "Щит малый накладной, 2 модуля",
+  "source": "SolidCraft (tools/sc-din.py). Каталог пластиковых щитов 2013 с. 4 (10205–10208): Ш × В × Г; вылет рейки — оценка",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "box_e8e9e5": {
+      "tag": "Щит малый накладной, 2 модуля"
+    },
+    "box_f3f3ef": {
+      "tag": "Щит малый накладной, 2 модуля"
+    },
+    "box_b9bdc1": {
+      "tag": "Щит малый накладной, 2 модуля"
+    },
+    "cover_f3f3ef": {
+      "tag": "Щит малый накладной, 2 модуля"
+    },
+    "cover_dfe0dc": {
+      "tag": "Щит малый накладной, 2 модуля"
+    },
+    "cover_eff0ec": {
+      "tag": "Щит малый накладной, 2 модуля"
+    },
+    "cover_d9dad5": {
+      "tag": "Щит малый накладной, 2 модуля"
+    },
+    "rail_aab0b6": {
+      "tag": "Щит малый накладной, 2 модуля"
+    }
+  },
+  "parts": [
+    {
+      "id": "box",
+      "tag": "Корпус щита",
+      "select": {
+        "mat": [
+          "box_e8e9e5",
+          "box_f3f3ef",
+          "box_b9bdc1"
+        ]
+      }
+    },
+    {
+      "id": "cover",
+      "tag": "Лицевая панель (фальшпанель)",
+      "select": {
+        "mat": [
+          "cover_f3f3ef",
+          "cover_dfe0dc",
+          "cover_eff0ec",
+          "cover_d9dad5"
+        ]
+      }
+    },
+    {
+      "id": "rail",
+      "tag": "DIN-рейки",
+      "select": {
+        "mat": [
+          "rail_aab0b6"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "mount": "micro",
+    "mod": 2,
+    "rows": 1,
+    "per": 2,
+    "cap": 2,
+    "pitch": 125,
+    "W": 51,
+    "H": 130,
+    "D": 60,
+    "back": 0,
+    "rail": -7.5,
+    "z": [
+      0.0
+    ]
+  },
+  "ports": []
+}

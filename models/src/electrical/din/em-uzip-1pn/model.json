@@ -1,0 +1,193 @@
+{
+  "id": "em-uzip-1pn",
+  "section": "electrical",
+  "type": "din",
+  "brand": "уточнить",
+  "series": "",
+  "art": "уточнить",
+  "name": "УЗИП 1P+N",
+  "source": "SolidCraft (tools/sc-din.py). Каталог Resi9 MKP-CAT-RESI9 с. 29–30 и DXF A9L16617",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "near_f1f1ec": {
+      "tag": "УЗИП 1P+N"
+    },
+    "near_5d6166": {
+      "tag": "УЗИП 1P+N"
+    },
+    "near_2f3338": {
+      "tag": "УЗИП 1P+N"
+    },
+    "near_8f959b": {
+      "tag": "УЗИП 1P+N"
+    },
+    "near_d23c2e": {
+      "tag": "УЗИП 1P+N"
+    },
+    "near_3a3e44": {
+      "tag": "УЗИП 1P+N"
+    },
+    "near_8f938f": {
+      "tag": "УЗИП 1P+N"
+    },
+    "near_f0be1c": {
+      "tag": "УЗИП 1P+N"
+    },
+    "mid_f1f1ec": {
+      "tag": "УЗИП 1P+N"
+    },
+    "mid_2f3338": {
+      "tag": "УЗИП 1P+N"
+    },
+    "far_f1f1ec": {
+      "tag": "УЗИП 1P+N"
+    },
+    "near_3f9a50": {
+      "tag": "УЗИП 1P+N"
+    }
+  },
+  "parts": [
+    {
+      "id": "near",
+      "tag": "УЗИП 1P+N",
+      "select": {
+        "mat": [
+          "near_f1f1ec",
+          "near_5d6166",
+          "near_2f3338",
+          "near_8f959b",
+          "near_d23c2e",
+          "near_3a3e44",
+          "near_8f938f",
+          "near_f0be1c",
+          "near_3f9a50"
+        ]
+      }
+    },
+    {
+      "id": "mid",
+      "tag": "УЗИП 1P+N",
+      "select": {
+        "mat": [
+          "mid_f1f1ec",
+          "mid_2f3338"
+        ]
+      }
+    },
+    {
+      "id": "far",
+      "tag": "УЗИП 1P+N",
+      "select": {
+        "mat": [
+          "far_f1f1ec"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "mod": 2,
+    "poles": 2,
+    "w": 35.3,
+    "z": [
+      -45.1,
+      40.5
+    ],
+    "rail": {
+      "z": 0,
+      "y": 0,
+      "w": 35,
+      "h": 5.5
+    },
+    "label": [
+      2,
+      60,
+      2,
+      34,
+      20.5
+    ]
+  },
+  "ports": [
+    {
+      "id": "t0",
+      "s": "terminal",
+      "d": 0,
+      "p": [
+        22.3,
+        -17.2,
+        40.5
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "align": false,
+      "mirrorX": false,
+      "n": "клемма верхняя 1: окно 7.6×9.5 мм",
+      "size": [
+        7.6,
+        9.5
+      ],
+      "depth": 8,
+      "pole": 0
+    },
+    {
+      "id": "t1",
+      "s": "terminal",
+      "d": 0,
+      "p": [
+        30.8,
+        -17.2,
+        40.5
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "align": false,
+      "mirrorX": false,
+      "n": "клемма верхняя 2: окно 7.6×9.5 мм",
+      "size": [
+        7.6,
+        9.5
+      ],
+      "depth": 8,
+      "pole": 1
+    },
+    {
+      "id": "b0",
+      "s": "terminal",
+      "d": 0,
+      "p": [
+        5.6,
+        -17.2,
+        -45.1
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "align": false,
+      "mirrorX": false,
+      "n": "клемма нижняя 1: окно 8×9.5 мм",
+      "size": [
+        8,
+        9.5
+      ],
+      "depth": 8,
+      "pole": 0
+    }
+  ]
+}

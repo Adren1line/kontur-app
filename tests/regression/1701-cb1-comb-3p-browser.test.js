@@ -18,8 +18,10 @@
     const PRE = 'cb1-';
     fs.mkdirSync(OUT, { recursive: true });
     const THREE_DIR = process.env.THREE_DIR || '/tmp/three';
-    const IDS = ['comb-3p-bus', 'comb-1p-bus', 'merlin-gerin-mcb-1p'];
-    if (!BEFORE) for (const id of IDS) ok(fs.existsSync(path.join(DIST, 'models', id + '.kmb')), id + ' is not built (npm run build)');
+    const IDS = ['comb-3p-bus', 'comb-1p-bus', 'em-av-1p'];
+    if (!BEFORE)
+      for (const id of IDS)
+        ok(fs.existsSync(path.join(DIST, 'models', id + '.kmb')), id + ' is not built (npm run build)');
     const hits = [];
     const srv = http.createServer((q, r) => {
       const f = path.join(DIST, decodeURIComponent(q.url.split('?')[0]));
@@ -44,7 +46,10 @@
           .url()
           .match(/three@0\.128\.0\/(.*)$/);
         if (m && fs.existsSync(path.join(THREE_DIR, m[1])))
-          return r.fulfill({ body: fs.readFileSync(path.join(THREE_DIR, m[1])), contentType: 'application/javascript' });
+          return r.fulfill({
+            body: fs.readFileSync(path.join(THREE_DIR, m[1])),
+            contentType: 'application/javascript'
+          });
         return r.abort();
       });
       await pg.goto(`http://127.0.0.1:${port}/kontur.html`);
@@ -88,7 +93,16 @@
       await pg.evaluate(() => {
         const K = window.__kontur;
         K.S.ents.length = 0;
-        K.addEnt({ type: 'wall', a: K.P(-500, 100), b: K.P(6500, 100), th: 200, h: 2700, z: 0, wt: K.S.curWt, layer: 'Стены' });
+        K.addEnt({
+          type: 'wall',
+          a: K.P(-500, 100),
+          b: K.P(6500, 100),
+          th: 200,
+          h: 2700,
+          z: 0,
+          wt: K.S.curWt,
+          layer: 'Стены'
+        });
         const P_ = K.S.x.panel;
         P_.auto = false;
         P_.box = 54;
@@ -103,7 +117,8 @@
           g = 1;
         P_.mods = [];
         for (const [ri, row] of [row1, row2, row3].entries())
-          for (const k of row) P_.mods.push({ id: 'm' + n++, k, r: '', g: /^mcb/.test(k) ? [g++] : [], label: '', row: ri });
+          for (const k of row)
+            P_.mods.push({ id: 'm' + n++, k, r: '', g: /^mcb/.test(k) ? [g++] : [], label: '', row: ri });
         K.addEnt({ type: 'dev', kind: 'panel', p: K.P(1500, 0), rot: 0, z: 1700, layer: 'Электрика' });
         K.changed();
         K.setView('3d');

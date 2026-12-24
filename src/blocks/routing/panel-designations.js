@@ -7,47 +7,15 @@
  */
 import { S } from '../../core/document.js';
 
-/** Designations in the documents (ГОСТ 2.710): the letter code by module kind. */
-const MODDES = {
-  main2: 'QF',
-  mcb1: 'QF',
-  mcb1n: 'QF',
-  mcb2: 'QF',
-  mcb3: 'QF',
-  mcb4: 'QF',
-  uzo: 'QD',
-  uzoA: 'QD',
-  uzo4: 'QD',
-  uzoF: 'QD',
-  rcbo: 'QFD',
-  surge: 'FV',
-  surge4: 'FV',
-  meter: 'PI',
-  meter3: 'PI',
-  meter6: 'PI',
-  cont: 'KM',
-  cont4: 'KM',
-  imp: 'KK',
-  irel: 'KL',
-  relay: 'KV',
-  vrel: 'KV',
-  timer: 'KT',
-  smart: 'A',
-  dim: 'A',
-  rgb: 'A',
-  gw: 'A',
-  dinsock: 'XS',
-  ind: 'HL',
-  term: 'XT',
-  cross: 'XT',
-  nbus: 'XN',
-  pebus: 'XPE',
-  psu1: 'G',
-  psu2: 'G',
-  psu3: 'G',
-  psu4: 'G',
-  psu6: 'G'
-};
+/** Designations in the documents (ГОСТ 2.710): the letter code by module kind, given by the block «electrical» (`des` of the records of the kinds). */
+const MODDES = {};
+/**
+ * Sets the letters of the designations by the kinds of devices.
+ * @param {Object<string, string>} map kind → letters
+ */
+export function moduleDes(map) {
+  Object.assign(MODDES, map);
+}
 /** The modules «Собрать щит» puts for the groups, in its order (without power supplies and buses): [{ id, k, g }]. */
 function planMods() {
   const H = (S.x.panel && S.x.panel.head) || {};
@@ -94,7 +62,7 @@ export function panelDesignations() {
     byMod.set(m.id, d);
     if (!kind[m.k]) kind[m.k] = d;
     for (const g of m.g || []) {
-      if (m.k === 'rcbo') slot(g).qfd = d;
+      if (L === 'QFD') slot(g).qfd = d;
       else if (L === 'QF') slot(g).qf = d;
       else if (L === 'QD') slot(g).qd = d;
     }

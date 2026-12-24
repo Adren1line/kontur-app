@@ -19,8 +19,9 @@
 import { S } from '../../core/document.js';
 import { roundPath } from '../../core/mesh.js';
 import { brkA, cableMm, groupOf } from '../routing/index.js';
-import { combNBox, feedInBox } from './comb-n.js';
-import { busModules, busPick, busReach, busScrews, dinTerminals, modPoles } from './din-modules.js';
+import { combNBox, combWin, feedInBox } from './comb-n.js';
+import { dinRole } from './din-kinds.js';
+import { busModules, busPick, busReach, busScrews, dinReach, dinTerminals, modPoles } from './din-modules.js';
 import { modW, panelCombRuns, panelDepths, panelLayout, panelModPhases } from './panel.js';
 import { BUS_LAYER, BUS_PITCH, busLugKinds, busLugLayer, ferrule3D, lugKindOf, lugOf, ringLug3D } from './wire-lugs.js';
 
@@ -73,26 +74,27 @@ const LOOP_X0 = 28.6 + 8;
 const BAND_GAP = 4;
 /** Depth of the wire of an upright bar in front of the plane of its lug (a bar between neighbours, no loops): every wire of the bar runs in its own plane of depth along its whole route (wires of the bar do not cross in the depth), the level is odd for the screws that go up, even for the ones that go down; 5.4 mm a level (the wire of 4.6 and a gap). */
 const busLevelDepth = lv => lv * 5.4;
-const HEAD = /^(main2|mcb4|meter|meter6|meter3|relay|vrel|uzoF)$/;
-const PW_BRK = /^(mcb1|mcb1n|mcb2|mcb3|mcb4|rcbo)$/;
-
-/** All terminals of the panel: key → {x, y (the hole / the screw), g (gutter side: −1 up, +1 down), row, kind}. */
-function panelTerms(L = panelLayout()) {
+/**
+ * All terminals of the panel: key → {x, y (the hole / the screw), g (gutter side: −1 up, +1 down), row, kind}.
+ * @param {object} [L] panelLayout()
+ * @param {boolean} [real] x of the wire window of the model (the routes in 3D: the clamps L and N of a device 1P+N may be both in one module), else the middle of the pole (the front drawing)
+ */
+function panelTerms(L = panelLayout(), real = false) {
   const T = new Map();
   L.rowsL.forEach((R, ri) => {
     for (const it of R.items) {
       const m = it.m,
         X = L.x0 + it.x * PW_MODW,
         w = it.w * PW_MODW;
-      if (m.k === 'nbus' || m.k === 'pebus') {
+      if (dinRole(m.k, 'bus')) {
         // the screws of the bar: of the library model chosen for the panel (the ports `screw`), else the old pitch
         const rec = busPick(m.k, S.x.panel.mods),
           sc = rec ? busScrews(rec, X - L.W / 2, 0, 0) : [],
           rc = busReach(rec);
         // the side of the row the loops of an upright bar go to: the end of the row is free (no module there), else the beginning, else none
-        const side = !R.items.some(j => j.m.k !== 'blank' && j.x > it.x)
+        const side = !R.items.some(j => !dinRole(j.m.k, 'blank') && j.x > it.x)
           ? 1
-          : !R.items.some(j => j.m.k !== 'blank' && j.x < it.x)
+          : !R.items.some(j => !dinRole(j.m.k, 'blank') && j.x < it.x)
             ? -1
             : 0;
         if (sc.length)
@@ -133,22 +135,21 @@ function panelTerms(L = panelLayout()) {
         }
         continue;
       }
-      if (m.k === 'blank') continue;
+      if (dinRole(m.k, 'blank')) continue;
       const poles = modPoles(m.k, it.w),
         pw = w / poles;
       // the wire windows of the loaded model (panel 3D, y from the front plane of the modules, z from the bottom of the panel)
       const win = dinTerminals(m.k, X - L.W / 2, w, L.H - R.y, 0);
       for (let p = 0; p < poles; p++) {
-        const wp = win && win[p];
-        T.set(`${m.id}|${p}|t`, { x: X + pw * (p + 0.5), y: R.y - 37, g: -1, row: ri, m, w3: wp && wp.t });
-        T.set(`${m.id}|${p}|b`, { x: X + pw * (p + 0.5), y: R.y + 37, g: 1, row: ri, m, w3: wp && wp.b });
+        const wp = win && win[p],
+          xOf = q => (real && q ? q.x + L.W / 2 : X + pw * (p + 0.5));
+        T.set(`${m.id}|${p}|t`, { x: xOf(wp && wp.t), y: R.y - 37, g: -1, row: ri, m, w3: wp && wp.t });
+        T.set(`${m.id}|${p}|b`, { x: xOf(wp && wp.b), y: R.y + 37, g: 1, row: ri, m, w3: wp && wp.b });
       }
     }
   });
   return T;
 }
-/** Kinds of devices whose first three poles are the phases L1, L2, L3 (the last pole of the 4-pole ones is N). */
-const PH3_K = /^(mcb3|mcb4|uzo4|cont4|surge4|meter3)$/;
 /**
  * Automatic wiring: [{a, b, c, ph?, g?, fi?}] — keys of terminals, or {exit|input: {x}} for the outgoing lines and the input. ph — the phase
  * of a wire L (1…3, TASK-ph1): a three-phase input brings L1, L2, L3 to the poles 1–3 of the main breaker 3P+N, the input chain keeps the
@@ -173,14 +174,14 @@ function autoWires(L = panelLayout()) {
   for (const [k, t] of T) if (t.bus) busFree[t.bus].push(k);
   const bus = kind => busFree[kind].shift() || null;
   const poles = m => modPoles(m.k, modW(m));
-  const is3 = m => PH3_K.test(m.k);
+  const is3 = m => dinRole(m.k, 'ph3');
   // the input chain
   const heads = [];
   for (const m of mods) {
-    if (HEAD.test(m.k) || /^surge/.test(m.k) || m.head) heads.push(m);
+    if (dinRole(m.k, 'head') || dinRole(m.k, 'sur') || m.head) heads.push(m);
     else if (heads.length) break;
   }
-  const main = heads.find(m => !/^surge/.test(m.k)) || mods.find(m => PW_BRK.test(m.k));
+  const main = heads.find(m => !dinRole(m.k, 'sur')) || mods.find(m => dinRole(m.k, 'brk'));
   if (!main) return out;
   const inX = L.x0 + 20;
   if (is3(main) && poles(main) >= 3) {
@@ -206,7 +207,7 @@ function autoWires(L = panelLayout()) {
         isN ? null : { ph: is3(F) && is3(m) ? p + 1 : 1 }
       );
     }
-    if (!/^surge/.test(m.k)) F = m;
+    if (!dinRole(m.k, 'sur')) F = m;
   }
   const fN = poles(F) > 1 ? `${F.id}|${poles(F) - 1}|b` : null;
   // the pole of the feeder for a phase: a three-phase feeder — poles 1–3, a single-phase one — its first pole
@@ -214,7 +215,7 @@ function autoWires(L = panelLayout()) {
   const mph = panelModPhases(L);
   const phOf = m => mph.get(m.id) || 1;
   // RCDs from the feeder; their N to the N bus
-  const rcds = mods.filter(m => /^uzo/.test(m.k) && m.k !== 'uzoF' && !heads.includes(m));
+  const rcds = mods.filter(m => dinRole(m.k, 'rcd') && !heads.includes(m));
   for (const r of rcds) {
     if (is3(r) && is3(F)) for (let p = 0; p < 3; p++) W_(fL(p + 1), `${r.id}|${p}|t`, 'L', null, { ph: p + 1 });
     else W_(fL(phOf(r)), `${r.id}|0|t`, 'L', null, { ph: phOf(r) });
@@ -232,7 +233,7 @@ function autoWires(L = panelLayout()) {
   panelCombRuns(L).forEach((c, i) => c.ids.forEach(id => runOf.set(id, { i, c })));
   const fed = new Set();
   for (const m of mods) {
-    if (!PW_BRK.test(m.k) || m === main || heads.includes(m)) continue;
+    if (!dinRole(m.k, 'brk') || m === main || heads.includes(m)) continue;
     const S_ = srcOf(m);
     const ph = phOf(m);
     const run = runOf.get(m.id);
@@ -241,7 +242,7 @@ function autoWires(L = panelLayout()) {
     const kL = run ? `${run.i}|${S_.id}|L${run.c.ph === 3 ? ph : ''}` : null;
     if (!kL || !fed.has(kL)) W_(sL, `${m.id}|0|t`, 'L', null, run ? { ph, fi: true } : { ph });
     if (kL) fed.add(kL);
-    if (poles(m) > 1 && m.k !== 'mcb2' && m.k !== 'mcb3') {
+    if (poles(m) > 1 && (dinRole(m.k, 'nl') || poles(m) > 3)) {
       const sN = `${S_.id}|${poles(S_) - 1}|b`;
       const kN = run && run.c.nx.length ? `${run.i}|${S_.id}|N` : null;
       if (!kN || !fed.has(kN)) W_(sN, `${m.id}|${poles(m) - 1}|t`, 'N', null, kN ? { fi: true } : null);
@@ -279,7 +280,7 @@ function wirePhase(w, T, mph) {
     const t = T.get(e);
     if (!t || t.bus || !t.m) continue;
     const p = +e.split('|')[1];
-    if (PH3_K.test(t.m.k) && p < 3) return /** @type {1|2|3} */ (p + 1);
+    if (dinRole(t.m.k, 'ph3') && p < 3) return /** @type {1|2|3} */ (p + 1);
     if (!alt && mph.has(t.m.id)) alt = mph.get(t.m.id);
   }
   return /** @type {1|2|3} */ (alt || 1);
@@ -451,7 +452,7 @@ function busLoops(L, T, W, G) {
       if (!R) continue;
       for (const it of R.items) {
         // a bar that has loops of its own on this side: its lugs and its loops (the most it can take: every screw with a wire of the biggest size)
-        const bar = /bus$/.test(it.m.k) && T.get(`${it.m.id}|0|bus`);
+        const bar = dinRole(it.m.k, 'bus') && T.get(`${it.m.id}|0|bus`);
         const own = bar && bar.vb && bar.vb.side === side ? LOOP_X0 + 4 + (bar.vb.n - 1) * (wireDia(10) + LOOP_GAP) : 0;
         v = side > 0 ? Math.max(v, L.x0 + (it.x + it.w) * PW_MODW + own) : Math.min(v, L.x0 + it.x * PW_MODW - own);
       }
@@ -557,8 +558,8 @@ const CHAN_PITCH = 5;
 /** Pitch of the lanes of the gutters (in the front view), mm: the wire of 4 mm² and a gap (assumption, see MISSING-pw1.md). */
 const LANE_PITCH = 2.6;
 /** What the routes of the wires of a panel share: the terminals, the gutters, the loops of the upright bars and the plan of the side channel. */
-export function routeCtx(L = panelLayout(), W = panelWires(L)) {
-  const T = panelTerms(L),
+export function routeCtx(L = panelLayout(), W = panelWires(L), real = false) {
+  const T = panelTerms(L, real),
     G = gutters(L),
     loops = busLoops(L, T, W, G);
   legacyBars(T, G, W, loops);
@@ -568,14 +569,17 @@ export function routeCtx(L = panelLayout(), W = panelWires(L)) {
 function gutters(L) {
   const R = L.rowsL;
   const ys = [R[0].y - 64];
-  for (let i = 0; i + 1 < R.length; i++) ys.push((R[i].y + R[i + 1].y) / 2);
+  // between the rows — in the middle of what the devices leave free (a device taller than the ordinary ones moves the duct away)
+  const far = (Rw, s) =>
+    Math.max(40.5, ...Rw.items.filter(it => !dinRole(it.m.k, 'bus')).map(it => dinReach(it.m.k, it.w)[s]));
+  for (let i = 0; i + 1 < R.length; i++) ys.push((R[i].y + far(R[i], 'down') + R[i + 1].y - far(R[i + 1], 'up')) / 2);
   ys.push(R[R.length - 1].y + 64);
   // the part of every gutter that no upright bar enters (the bar of a row may stand into the duct next to it): the lanes of the wires lie in it
   const bars = L.rowsL.map(Rw => {
     let up = 0,
       down = 0;
     for (const it of Rw.items)
-      if (it.m.k === 'nbus' || it.m.k === 'pebus') {
+      if (dinRole(it.m.k, 'bus')) {
         const rc = busReach(busPick(it.m.k, S.x.panel.mods));
         if (rc) {
           up = Math.max(up, rc.up);
@@ -703,11 +707,11 @@ const GEN_DEPTH = 8;
  * the front plane of the modules): key → { x, y, z (the face of the clamp / the screw), out (±1: where the wire goes out), w3 (true:
  * the window of the model) }. The wire enters the window along its axis; before the model is loaded — the old points of the drawing.
  */
-function termEnds3D(L = panelLayout(), nominal = false) {
+function termEnds3D(L = panelLayout()) {
   const out = new Map();
   for (const [k, t] of panelTerms(L)) {
     if (t.bus) out.set(k, { x: t.x - L.W / 2, y: 27 - 8, z: L.H - t.y, out: 1, bus: true, fy: t.fy, k });
-    else if (t.w3 && !nominal)
+    else if (t.w3)
       out.set(k, {
         x: t.w3.x,
         y: t.w3.y,
@@ -792,16 +796,15 @@ export function panelChannels(L) {
  * The wires of the panel in 3D (coordinates of panelMeshes less nothing: z0 — the bottom of the panel, yM — the front plane of the modules,
  * yB — the plane of the mounting side of the box): [{ w, i, mm, R (the rounded path, the axis of the wire), r (the radius of the wire),
  * ta, tb (the terminals) }] and the lugs [{ f, tip | c0, up, row, fork, horiz }]. One route for the picture (`wires3D`) and the check
- * (`panelWireClash`). nominal — the ends of the wires are at the nominal places of the clamps, not at the windows of the loaded models (the
- * checks of the panel do not depend on which models are loaded).
+ * (`panelWireClash`); the ends of the wires are at the windows of the models by the ports of the records, loaded or not.
  */
-function wirePaths3D(L, z0, yM, yB, nominal = false) {
+function wirePaths3D(L, z0, yM) {
   const W = L.W,
     H = L.H;
   const W_ = panelWires(L),
-    ctx = routeCtx(L, W_),
+    ctx = routeCtx(L, W_, true),
     { T } = ctx,
-    E = termEnds3D(L, nominal);
+    E = termEnds3D(L);
   const plan = busLugPlan(L, T, W_);
   const end = e => (typeof e === 'string' ? T.get(e) : null);
   // the number of the wire on its screw (the neighbour screws take the next layer of the lug)
@@ -884,7 +887,9 @@ function wirePaths3D(L, z0, yM, yB, nominal = false) {
         pts[k] = q;
         // 10 mm along the lug's tail the wire goes to the plane of its level (not past the lugs of the neighbours in the plane of the lugs)
         // the step of the depth is at the end of the lug (the neighbour screws are 13 mm away)
-        const tail = [q[0], lg !== null ? lg : q[1], q[2] + up * 10];
+        // (shorter when the lane of the gutter is nearer: the wire does not go beyond it and back)
+        const room = (pts[k ? k - 1 : 1][2] - q[2]) * up;
+        const tail = [q[0], lg !== null ? lg : q[1], q[2] + up * (room > 0 ? Math.min(10, room) : 10)];
         pts.splice(k2, 0, ...(lg !== null ? (k2 === 1 ? [[q[0], lg, q[2]], tail] : [tail, [q[0], lg, q[2]]]) : [tail]));
         return;
       }
@@ -930,73 +935,121 @@ function wirePaths3D(L, z0, yM, yB, nominal = false) {
   const placed = W_.map((w, i) => build(w, i)).filter(Boolean);
   return { paths: placed, lugs: placed.flatMap(p => p.lugs), boxes, inChannel };
 }
-/** Length of a green band of the wire PE in 3D and of the yellow gap after it, mm. */
-const PE_BAND = 12;
+/** Length of a yellow and of a green band of the wire PE in 3D, mm. */
+const PE_BAND = 24;
+/** Pieces of a bend of a wire and its sides: a wire is 3–6 mm thick, more is not seen (em1: 186 000 triangles of the wires of a small panel → 9 000). */
+const WIRE_BEND = 3,
+  WIRE_SIDES = 6;
 /**
- * The pieces of a polyline for the bands of a wire PE: from the start, a piece of `step` mm every 2 · `step` mm (along the path).
- * @param {number[][]} R the axis of the wire
- * @param {number} step length of a band, mm
- * @returns {number[][][]} the pieces (polylines)
+ * The axis of a wire for drawing: the corners rounded by a few pieces.
+ * @param {number[][]} pts corners of the route
+ * @param {number} rad bend radius, mm
+ * @returns {number[][]}
  */
-function pathBands(R, step) {
-  const out = [];
-  let s = 0,
-    cur = null;
-  const on = t => Math.floor(t / step) % 2 === 0;
-  for (let i = 0; i + 1 < R.length; i++) {
-    const a = R[i],
-      b = R[i + 1],
-      L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
-    if (L < 1e-9) continue;
-    const at = t => {
-      const k = (t - s) / L;
-      return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
-    };
-    let t = s;
-    while (t < s + L - 1e-9) {
-      const nx = Math.min(s + L, (Math.floor(t / step) + 1) * step);
-      if (on(t)) {
-        if (!cur) out.push((cur = [at(t)]));
-        cur.push(at(nx));
-      } else cur = null;
-      t = nx;
-    }
-    s += L;
+function wireAxis(pts, rad) {
+  const { pts: R, bends } = roundPath(pts, rad);
+  const skip = new Set();
+  for (const b of bends) {
+    const keep = Array.from({ length: WIRE_BEND + 1 }, (_, k) => b.a + Math.round(((b.b - b.a) * k) / WIRE_BEND));
+    for (let k = b.a; k <= b.b; k++) if (!keep.includes(k)) skip.add(k);
   }
-  return out.filter(q => q.length > 1);
+  return R.filter((_, k) => !skip.has(k));
 }
-/** The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends. */
-export function wires3D(mb, L, z0, yM, yB) {
-  const H = L.H;
-  const { paths, lugs } = wirePaths3D(L, z0, yM, yB);
-  for (const { w, R, pts, ta, tb, r } of paths) {
+/**
+ * A tube of a wire without the quality of the big pipes: n sides, one ring a point; the pieces between the rings take the colours by turns when there are two of them (the wire PE).
+ * @param {object} mb mesh builder
+ * @param {number[][]} P the axis
+ * @param {number} r radius
+ * @param {string[]} cols one colour or two
+ * @param {number} n sides
+ */
+function wireTube(mb, P, r, cols, n) {
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+    unit = v => {
+      const l = Math.hypot(v[0], v[1], v[2]) || 1;
+      return [v[0] / l, v[1] / l, v[2] / l];
+    },
+    cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  // two colours: a straight run is cut into the bands
+  const Q = [];
+  P.forEach((p, i) => {
+    const q = Q[Q.length - 1];
+    if (q) {
+      const L = Math.hypot(...sub(p, q));
+      if (L < 0.05) return;
+      const k = cols.length > 1 ? Math.max(1, Math.round(L / PE_BAND)) : 1;
+      for (let j = 1; j < k; j++) Q.push([0, 1, 2].map(a => q[a] + ((p[a] - q[a]) * j) / k));
+    }
+    Q.push(i ? p : P[0]);
+  });
+  if (Q.length < 2) return;
+  let u = null,
+    prev = null;
+  mb.smooth(true);
+  Q.forEach((p, i) => {
+    const d0 = i ? unit(sub(p, Q[i - 1])) : null,
+      d1 = i + 1 < Q.length ? unit(sub(Q[i + 1], p)) : null,
+      t = d0 && d1 ? unit([d0[0] + d1[0], d0[1] + d1[1], d0[2] + d1[2]]) : d0 || d1;
+    const k = u ? u[0] * t[0] + u[1] * t[1] + u[2] * t[2] : 0;
+    u = unit(
+      u ? [u[0] - t[0] * k, u[1] - t[1] * k, u[2] - t[2] * k] : cr(Math.abs(t[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0], t)
+    );
+    const v = cr(t, u);
+    const ring = Array.from({ length: n }, (_, j) => {
+      const a = (2 * Math.PI * j) / n,
+        c = Math.cos(a) * r,
+        s = Math.sin(a) * r;
+      return [0, 1, 2].map(q => p[q] + u[q] * c + v[q] * s);
+    });
+    if (prev) {
+      const col = cols[(i - 1) % cols.length];
+      for (let j = 0; j < n; j++) {
+        const j2 = (j + 1) % n;
+        mb.tri3(col, prev[j], prev[j2], ring[j2]);
+        mb.tri3(col, prev[j], ring[j2], ring[j]);
+      }
+    }
+    prev = ring;
+  });
+  mb.smooth(false);
+}
+/**
+ * The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends.
+ * @param {object} mb mesh builder
+ * @param {object} L panelLayout()
+ * @param {number} z0 the bottom of the box
+ * @param {number} yM front plane of the row
+ * @param {string} [stage] 'mid' — thin prisms by the corners, without bands and lugs
+ */
+export function wires3D(mb, L, z0, yM, stage = 'near') {
+  const H = L.H,
+    near = stage !== 'mid';
+  const { paths, lugs } = wirePaths3D(L, z0, yM);
+  for (const { w, pts, ta, tb, r } of paths) {
     const core = panelCoreOf(w),
       C = PANEL_CORE[core];
     mb.tag(`Провод ${core}${w.man != null ? ' (свой)' : ''}`);
-    mb.sweep(R, r, C.col, 8);
-    // PE: green bands over the yellow (the drawing — green dashes), near the camera only
-    if (C.alt) {
-      mb.lod('n');
-      for (const q of pathBands(R, PE_BAND)) mb.sweep(q, r * 1.08, C.alt, 8);
-      mb.lod('');
-    }
+    // PE: green bands by turns with the yellow ones (the drawing — green dashes), near the camera only
+    wireTube(mb, near ? wireAxis(pts, 7) : pts, r, near && C.alt ? [C.col, C.alt] : [C.col], near ? WIRE_SIDES : 3);
     // the outgoing / incoming cable sheath through the gland
     if ((!ta || !tb) && w.c === 'L') {
       // the sheath of the cable through the gland (one per line, round its cores)
       const q = !ta ? pts[0] : pts[pts.length - 1];
       const up = q[2] > z0 + H / 2 ? 1 : -1;
       mb.tag('Кабель (оболочка)');
-      mb.sweep(
+      wireTube(
+        mb,
         [
           [q[0] + 4, q[1], q[2] - up * 4],
           [q[0] + 4, q[1], q[2] + up * 60]
         ],
         5,
-        '#4a5058',
-        12
+        ['#4a5058'],
+        near ? 8 : 4
       );
     }
   }
+  if (!near) return;
   // the lugs: small parts, near the camera only
   mb.lod('n');
   for (const l of lugs) {
@@ -1107,14 +1160,13 @@ function panelBoxes(L, yM, z0 = 0) {
     H = L.H,
     mods = S.x.panel.mods || [];
   const boxes = [];
-  // the combs: the common place of the teeth (the checks do not depend on the loaded models); the 3P comb — its housing 15.5 × 13.5 mm
+  // the combs: the place of the teeth over the windows of the run (combWin); the 3P comb — its housing 15.5 × 13.5 mm
   // in front of the pins (din-modules.js comb3pD); the comb N — its bar above the phase comb (comb-n.js combNBox)
   for (const c of panelCombRuns(L)) {
     const zr = z0 + H - L.rowsL[c.ri].y;
     const a = L.x0 - W / 2 + c.x * PW_MODW,
       b = a + c.w * PW_MODW;
-    const wy = yM + 70 - 24.1,
-      wz = zr + 38.5;
+    const { wy, wz } = combWin(c.ks, a, zr, yM, c.ph, c.ws);
     const p3 = c.ph === 3;
     boxes.push({
       kind: 'comb',
@@ -1128,10 +1180,11 @@ function panelBoxes(L, yM, z0 = 0) {
       boxes.push({ kind: 'comb', n: 'шина-гребёнка N', lo: nb.lo, hi: nb.hi, mods: c.ids });
     }
   }
-  // the feed-in terminals on the combs (comb-n.js feedInBox; the nominal places — the checks do not depend on the loaded models)
+  // the feed-in terminals on the combs (comb-n.js feedInBox)
   for (const f of feedInPoints(L)) {
-    const zr = z0 + H - L.rowsL[f.row].y;
-    const b = feedInBox(f.x - W / 2, yM + 70 - 24.1, zr + 38.5, f.comb, f.onN);
+    const zr = z0 + H - L.rowsL[f.row].y,
+      at = combWin(f.run.ks, 0, zr, yM, f.comb, f.run.ws);
+    const b = feedInBox(f.x - W / 2, at.wy, at.wz, f.comb, f.onN);
     boxes.push({
       kind: 'comb',
       n: f.onN ? 'клемма вводная N' : 'клемма вводная',
@@ -1146,8 +1199,8 @@ function panelBoxes(L, yM, z0 = 0) {
       const m = it.m,
         X0 = L.x0 - W / 2 + it.x * PW_MODW,
         w = it.w * PW_MODW;
-      if (m.k === 'blank') continue;
-      if (m.k === 'nbus' || m.k === 'pebus') {
+      if (dinRole(m.k, 'blank')) continue;
+      if (dinRole(m.k, 'bus')) {
         const rec = busPick(m.k, mods);
         const sc = rec ? busScrews(rec, X0, 0, yM) : [];
         if (!rec || !sc.length) continue;
@@ -1208,8 +1261,8 @@ function boxHits(P, boxes, rough) {
  * @returns {{kind: 'wire'|'bus'|'device'|'comb', a: string, b: string, msg: string, at: number[]}[]} the pairs that touch, in the order of the wires
  */
 export function panelWireClash(L = panelLayout()) {
-  const { yM, yB } = panelDepths(L);
-  return pathsClash(wirePaths3D(L, 0, yM, yB - 1.5, true));
+  const { yM } = panelDepths(L);
+  return pathsClash(wirePaths3D(L, 0, yM));
 }
 /**
  * The pairs that touch among the routes of `wirePaths3D` (the check of `panelWireClash` for given routes): the wires against each other outside

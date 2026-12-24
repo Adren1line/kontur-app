@@ -31,7 +31,7 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 5 | (встроена) | src/blocks/building/walls/walls.js:2253 | building |
+| 5 | (встроена) | src/blocks/building/walls/walls.js:2255 | building |
 | 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:191) | src/blocks/checks/validation.js:200 | checks |
 | 60 | (встроена) | src/blocks/hvac/vent-links.js:447 | hvac |
 | 62 | (встроена) | src/blocks/electrical/level-risers.js:215 | null |
@@ -195,8 +195,8 @@
 | 62 | (встроена) | src/blocks/electrical/devices.js:424 | electrical |
 | 64 | (встроена) | src/blocks/hvac/air-units.js:1910 | hvac |
 | 70 | (встроена) | src/app/migrate.js:31 | model |
-| 89 | (встроена) | src/blocks/building/walls/walls.js:2241 | building |
-| 90 | syncWalls (src/blocks/building/walls/walls.js:602) | src/blocks/building/walls/walls.js:2251 | building |
+| 89 | (встроена) | src/blocks/building/walls/walls.js:2243 | building |
+| 90 | syncWalls (src/blocks/building/walls/walls.js:602) | src/blocks/building/walls/walls.js:2253 | building |
 | 95 | (встроена) | src/app/migrate.js:52 | model |
 | 96 | (встроена) | src/blocks/electrical/lights.js:81 | electrical |
 | 97 | (встроена) | src/blocks/electrical/devices.js:428 | electrical |
@@ -209,7 +209,7 @@
 |---|---|---|
 | `level:copy` | src/blocks/building/slabs/levels.js:155 | src/blocks/mep/mepm-sketch.js:197 |
 | `level:del` | src/blocks/building/slabs/levels.js:193 | src/blocks/mep/mepm-sketch.js:210 |
-| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/building/slabs/levels.js:260; src/blocks/electrical/panel.js:1285; src/blocks/furniture/mini3d.js:549; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
+| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/building/slabs/levels.js:260; src/blocks/electrical/panel.js:1367; src/blocks/furniture/mini3d.js:549; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
 | `mep:mode` | src/blocks/mep/mepm-mode.js:178; src/blocks/mep/mepm-mode.js:211 | src/blocks/mep/mepm-mode.js:562; src/blocks/mep/mepsim-ui.js:450 |
 | `mep:open` | src/blocks/assembly/asm-type.js:814 | src/blocks/mep/mepm-mode.js:522 |
 | `model:ents-changed` | src/core/history.js:441 | — |
@@ -226,20 +226,20 @@
 | 40 | `wall-finish` | Отделка стен | src/blocks/finishes/spec-finishes.js:12 | finishes |
 | 50 | `knauf` | Материалы Кнауф (по расходу на 1 м² из техлиста С11) | src/blocks/building/spec-building.js:450 | building |
 | 60 | `masonry` | Кладка, бетон, штукатурка | src/blocks/building/spec-building.js:455 | building |
-| 70 | `electrical` | Электрика | src/blocks/electrical/spec-electrical.js:69 | electrical |
+| 70 | `electrical` | Электрика | src/blocks/electrical/spec-electrical.js:70 | electrical |
 | 80 | `hvac` | Вентиляция | src/blocks/hvac/spec-hvac.js:13 | hvac |
-| 100 | `electrical-joints` | Электрика: соединения и перемычки | src/blocks/electrical/spec-electrical.js:81 | electrical |
-| 101 | `electrical-psu` |  | src/blocks/electrical/spec-electrical.js:87 | electrical |
-| 102 | `electrical-routes` |  | src/blocks/electrical/spec-electrical.js:88 | electrical |
+| 100 | `electrical-joints` | Электрика: соединения и перемычки | src/blocks/electrical/spec-electrical.js:82 | electrical |
+| 101 | `electrical-psu` |  | src/blocks/electrical/spec-electrical.js:88 | electrical |
+| 102 | `electrical-routes` |  | src/blocks/electrical/spec-electrical.js:89 | electrical |
 | 110 | `bearing` | Несущие конструкции | src/blocks/building/spec-building.js:462 | building |
 | 120 | `ceilings` | Потолки | src/blocks/building/spec-building.js:463 | building |
 | 130 | `trims` | Переходные элементы | src/blocks/building/spec-building.js:464 | building |
 | 140 | `gkl-layout` | ГКЛ: раскрой и каркас (шт) | src/blocks/building/spec-building.js:465 | building |
 | 150 | `reinforcement` | Усиления | src/blocks/building/spec-building.js:466 | building |
 | 160 | `entry-doors` | Входные двери | src/blocks/building/spec-building.js:467 | building |
-| 170 | `electrical-fittings` | Электроустановочные изделия (модульно) | src/blocks/electrical/spec-electrical.js:99 | electrical |
+| 170 | `electrical-fittings` | Электроустановочные изделия (модульно) | src/blocks/electrical/spec-electrical.js:100 | electrical |
 | 172 | `network` | Сеть и Wi-Fi | src/blocks/network/spec-network.js:8 | network |
-| 180 | `panel` | Щит (по составу из вкладки «Щит») | src/blocks/electrical/spec-electrical.js:100 | electrical |
+| 180 | `panel` | Щит (по составу из вкладки «Щит») | src/blocks/electrical/spec-electrical.js:101 | electrical |
 | 190 | `water` | Водоснабжение | src/blocks/plumbing/spec-plumbing.js:16 | plumbing |
 | 200 | `sewer` | Канализация | src/blocks/plumbing/spec-plumbing.js:17 | plumbing |
 | 205 | `sewerbuy` |  | src/blocks/plumbing/spec-plumbing.js:18 | plumbing |

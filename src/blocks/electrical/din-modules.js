@@ -1,51 +1,36 @@
 /**
  * blocks/electrical/din-modules
  *
- * Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of real ones:
- * - the common body of a module: a rear block 90 mm high, the terminal shoulders with the clamp screws top and bottom
- *   (one pair per pole), the front «neck» 45 mm high with the controls;
- * - the front by kind: breaker levers (joined on a multi-pole one), the test button of an RCD, plug-in cartridges of a
- *   surge arrester, the display and buttons of a meter / relay / timer, the knob of a dimmer, the window of a
- *   contactor, the socket face of a DIN socket, the vents of a power supply;
- * - bus bars N and PE on insulators, terminal blocks, the distribution block; the comb bus over the breakers of a
- *   row and the cable duct between the rows;
- * - designations for the documents (QF, QD, QFD, FV, PI, KM, KV, KT, …) and a front view for the 2D drawing.
- * - the devices that have a manufacturer model (library section «electrical», type «din», `meta.kinds`): the model
- *   replaces the body, the clamps and the front; until it is loaded a plain block of the module size stands in its place.
- * 3D: local panel coordinates — x across, y depth (the front of the modules at yM, the rail at yM + 70), z up.
+ * Modular devices of a panel on a DIN rail (35 mm), drawn by the models of the library (section «electrical», type «din»): which model a kind
+ * takes — the record of the kind (`din-kinds.js`, `m`), the shapes — tools/sc-din.py (by the drawings of the sample, no maker, no logo).
+ * - three stages of a device: `near` (the clamps, the lever, the screen), `mid` (a silhouette, up to 40 triangles), `far` (a block); the stages of a panel change together
+ *   (`mb.spot`, one cell per panel); the rating is printed on the face by a texture (`core/surface.js`, the kind «label»), not by a shape;
+ * - bus bars N and PE on insulators, the distribution block, the comb bus over the breakers of a row and the cable duct between the rows;
+ * - a front view for the 2D drawing.
+ * Until a model is loaded a plain block of the size of the device stands in its place.
+ * 3D: local panel coordinates — x across, y depth (the flange faces of the rail at yM + 70), z up.
  * 2D: millimetres, the module's top-left corner at (X, Y), 90 mm high.
  */
 import { safeCol } from '../../core/doc-sanitize.js';
 import { plural } from '../../core/geom.js';
-import { extrude } from '../../core/mesh.js';
-import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
+import { surfDesc } from '../../core/surface.js';
+import { libModel, libModelInfo, libModelPut, libModelsOf } from '../catalog/index.js';
 import { esc } from '../uikit/index.js';
+import { dinArt, dinKind, dinRole } from './din-kinds.js';
 import { lugModelsKey } from './wire-lugs.js';
 
-/** Number of poles (for the levers and the screws). */
+/** Number of clamps along the row (the levers, the screws, the terminals of the wiring): of the record of the kind, else one per module, up to four. */
 export function modPoles(k, w) {
-  if (/^mcb1n$|^rcbo$/.test(k)) return 2;
-  if (k === 'mcb1') return 1;
-  if (k === 'dinsock') return 3; // L, N, PE in 2.5 modules
-  if (k === 'meter6') return 2; // single-phase meter: the model has two wire windows on top and two at the bottom
-  if (k === 'mcb3') return 3;
-  if (/mcb4|uzo4|surge4|cont4/.test(k)) return 4;
-  if (/^(main2|mcb2|uzo|uzoA|uzoF|surge)$/.test(k)) return 2;
-  return Math.max(1, Math.min(4, w));
+  const q = dinKind(k);
+  return (q && q.poles) || Math.max(1, Math.min(4, Math.round(w)));
 }
-const BODY = '#f2f2ef',
-  SHADE = '#e2e3df',
-  DMK = '#2b2f35',
-  SCREW = '#9aa1a9';
+const BODY = '#f1f1ec';
 
-/** Depth from the front plane of a module to the rail (the rear feet of the body stand on the rail), mm. */
+/** Depth from the front plane of the row (yM) to the flange faces of the rail, mm. */
 const DIN_D = 70;
-/** Height of the place of a module (a row), mm: the stub of a device whose model is not loaded fills it up to this. */
-const DIN_STUB_H = 81;
 /**
- * The seat of a library model on the rail (`meta.rail`, measured on the geometry by tools/din-rail.js): `z` — the axis of the rail in the
- * item frame (the middle of the groove on the rear of the device), `y` — the plane the flange faces of the rail touch (the floor of the
- * groove). The model stands so that this axis is on the axis of the rail and this plane is on the flange faces (y = yM + DIN_D). A bar model
+ * The seat of a library model on the rail (`meta.rail`): `z` — the axis of the rail in the item frame, `y` — the plane the flange faces of the rail touch.
+ * The model stands so that this axis is on the axis of the rail and this plane is on the flange faces (y = yM + DIN_D). A bar model
  * (`axis: 'z'`: its groove is across the bar, the file has the rail along z) keeps its bar on the axis of the row (z = 0). A model without
  * `meta.rail` (the conditional Wi-Fi controller, the PEN bar on posts) stands as it is: z = 0, y = 0.
  * @param {{meta?: object}|null} rec library record
@@ -55,63 +40,141 @@ function railSeat(rec) {
   const r = (rec && rec.meta && rec.meta.rail) || null;
   return r ? { z: r.axis === 'z' ? 0 : r.z || 0, y: r.y || 0 } : { z: 0, y: 0 };
 }
-/** The library record of the model that draws a module kind (library `electrical` / `din`, `meta.kinds`), or null. */
-function dinModelOf(k) {
+/**
+ * The library record of the model of a kind: the id in the record of the kind (one, or by the width), or null. The bars, the combs — by `meta.kinds`.
+ * @param {string} k kind
+ * @param {number} [w] width, modules
+ */
+function dinModelOf(k, w) {
+  const q = dinKind(k);
+  if (q && q.m) {
+    const id = typeof q.m === 'string' ? q.m : q.m[w] || q.m[q.w];
+    return libModelInfo(id) || null;
+  }
   return libModelsOf('electrical', 'din').find(m => ((m.meta || {}).kinds || []).includes(k)) || null;
 }
-/** Kinds of modules that a library model draws (the same list as `meta.kinds` of the records). */
-function dinModelKinds() {
-  return libModelsOf('electrical', 'din').flatMap(m => (m.meta || {}).kinds || []);
-}
-/** Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel). */
-export function dinModelsKey() {
-  return (
-    libModelsOf('electrical', 'din')
-      .map(m => (libModel(m.id) ? 1 : 0))
-      .join('') + lugModelsKey()
-  );
+/**
+ * How far a device reaches above and below the axis of the rail, mm: of its model, else the ordinary 45.
+ * @param {string} k kind
+ * @param {number} w width, modules
+ * @returns {{up: number, down: number}}
+ */
+export function dinReach(k, w) {
+  const r = dinModelOf(k, w),
+    z = r && r.meta.z;
+  return z ? { up: z[1], down: -z[0] } : { up: 45, down: 45 };
 }
 /**
- * A device with a library model in 3D: the model is stretched across so that its width is exactly the width of the module
- * place (less a seam of 0.2 mm; a model with `meta.fixed` — the conditional Wi-Fi controller with its antenna along the row — keeps its size and stands at the left of its place), stands with the rear feet on the rail (y = yM + DIN_D) and the front towards −y, the axis of the
- * rail at the middle of the height. Until the model is loaded a plain block stands in its place. Returns false for a kind without model.
+ * Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel). Only the models of the devices of the panel are asked for;
+ * the combs and the lugs — with the cover taken off, when they are drawn.
+ * @param {{k: string, w: number}[]} its devices of the panel with their widths
+ * @param {object[]} mods the list of devices (the choice of the bars, `busPick`)
+ * @param {boolean} inside the inside is drawn (the combs, the wires)
  */
-function modelModule3D(mb, k, x0, w, zr, yM, name) {
-  const rec = dinModelOf(k);
-  if (!rec) return false;
-  const m = libModel(rec.id);
-  mb.tag('Модуль: ' + (name || k));
-  const fixed = !!rec.meta.fixed;
-  if (!m) {
-    if (fixed)
-      mb.box(
-        x0 + 0.1,
-        yM + DIN_D - rec.meta.bd,
-        zr - rec.meta.bh / 2,
-        x0 + 0.1 + rec.meta.bw,
-        yM + DIN_D,
-        zr + rec.meta.bh / 2,
-        BODY
-      );
-    else mb.box(x0 + 0.1, yM, zr - DIN_STUB_H / 2, x0 + w - 0.1, yM + DIN_D, zr + DIN_STUB_H / 2, BODY);
-    return true;
+export function dinModelsKey(its, mods, inside) {
+  const ids = new Set(
+    its.map(it => (dinRole(it.k, 'bus') ? busPick(it.k, mods) : dinModelOf(it.k, it.w))).map(r => (r ? r.id : ''))
+  );
+  if (inside) for (const k of ['comb', 'comb3']) ids.add((dinModelOf(k) || { id: '' }).id);
+  return [...ids].map(id => (id && libModel(id) ? 1 : 0)).join('') + (inside ? lugModelsKey() : '');
+}
+/** The far edge of the stages of a panel: its near stage is drawn up to about 3.6 m, the middle one up to about 8 m (`mb.spot`, the size that holds a stage). */
+const DIN_CELL = { a: 110, b: 240 };
+/**
+ * The cell of the stages of a panel for `mb.spot`: all its devices change the stage together.
+ * @param {number[]} p centre of the panel
+ * @param {number} r radius, mm
+ */
+export const dinCell = (p, r) => ({ k: 'panel', p, r, ...DIN_CELL, lines: false });
+/**
+ * Draws the stages of a device: `cell` — the cell of the panel (null — the near stage only: the tab «3D»), `mode` — 'mid' leaves out the near one (behind a closed door).
+ * @param {object} mb mesh builder
+ * @param {{cell?: object|null, mode?: string}} o
+ * @param {function(string): void} draw draws a stage: 'near' / 'mid' / 'far'
+ */
+export function dinStages(mb, o, draw) {
+  if (!o.cell) return void draw(o.mode === 'mid' ? 'mid' : 'near');
+  mb.spot(o.mode === 'mid' ? { ...o.cell, a: 0 } : o.cell);
+  for (const [l, s] of [
+    ['n', 'near'],
+    ['m', 'mid'],
+    ['f', 'far']
+  ]) {
+    if (s === 'near' && o.mode === 'mid') continue;
+    mb.lod(l);
+    draw(s);
   }
-  const kx = fixed ? 1 : (w - 0.2) / rec.meta.w;
-  const sd = railSeat(rec);
-  libModelPut(mb, m, ['body'], (x, y, z) => [x0 + 0.1 + x * kx, yM + DIN_D + y - sd.y, zr + z - sd.z]);
-  return true;
+  mb.lod('');
+  mb.spot(null);
+}
+/** A text printed on a face: a rectangle of 2 triangles with a texture; q = [x0, d, z0, x1, z1] in the frame of the model, at — the place of the device. */
+function printed(mb, q, at, txt, col) {
+  const [x0, d, z0, x1, z1] = q,
+    a = at(x0, -d - 0.12, z0),
+    b = at(x1, -d - 0.12, z1);
+  mb.surf(surfDesc('label', { lab: txt, sz: [b[0] - a[0], b[2] - a[2]] }));
+  mb.surfAt(a[0], a[1], a[2]);
+  mb.tri3(col, [a[0], a[1], a[2]], [b[0], a[1], a[2]], [b[0], a[1], b[2]]);
+  mb.tri3(col, [a[0], a[1], a[2]], [b[0], a[1], b[2]], [a[0], a[1], b[2]]);
+  mb.surf(null);
+  mb.surfAt(0, 0, 0);
+}
+/**
+ * A device by its model: stretched across so that its width is exactly the width of its place (less a seam of 0.2 mm; a model with `meta.fixed` keeps
+ * its size and stands at the left of its place), the seat on the rail (y = yM + DIN_D), the axis of the rail — the axis of the row. The rating and the poles are
+ * printed on the face (`meta.label`), the text of the screen — on `meta.lcd`. Until the model is loaded a plain block of its size stands in its place.
+ */
+function modelModule3D(mb, k, x0, w, zr, yM, name, o) {
+  const wm = Math.round(w / 8.75) / 2,
+    rec = dinModelOf(k, wm);
+  if (!rec) return;
+  const m = libModel(rec.id),
+    M = rec.meta,
+    fixed = !!M.fixed,
+    sd = railSeat(rec),
+    kx = fixed ? 1 : (w - 0.2) / M.w,
+    at = (x, y, z) => [x0 + 0.1 + x * kx, yM + DIN_D + y - sd.y, zr + z - sd.z];
+  const z = M.z || (m ? [m.bbox[2], m.bbox[5]] : [-(M.bh || 81) / 2, (M.bh || 81) / 2]),
+    d = M.bd || (m ? -m.bbox[1] : 60);
+  const block = () => {
+    const a = at(0, -d, z[0]),
+      b = at(M.bw || M.w, 0, z[1]);
+    mb.box(a[0], a[1], a[2], b[0], b[1], b[2], BODY);
+  };
+  const tag = 'Модуль: ' + (name || k),
+    q = dinKind(k) || {};
+  mb.tag(tag);
+  if (!m) return void block();
+  dinStages(mb, o, s => {
+    mb.tag(tag);
+    // the models that are not of tools/sc-din.py have one stage: the others are a block
+    if (!m.parts[s]) {
+      if (s === 'near') libModelPut(mb, m, ['body'], at, false, undefined, false, { ownLod: true, tag });
+      else block();
+      return;
+    }
+    libModelPut(mb, m, [s], at, false, undefined, true, { ownLod: true, tag });
+    if (s !== 'near') return;
+    const t = [...String(o.r || '').split('/'), q.p]
+      .map(v => String(v || '').trim())
+      .filter(Boolean)
+      .join('|');
+    mb.tag(tag);
+    if (M.label && t) printed(mb, M.label, at, t, BODY);
+    if (M.lcd && q.scr) printed(mb, M.lcd, at, q.scr, '#a3ab8a');
+  });
 }
 
 /**
- * The wire windows of a module whose library model is loaded, in the coordinates of the panel 3D (x across, y depth, z up):
+ * The wire windows of a device by the ports of its library record, in the coordinates of the panel 3D (x across, y depth, z up):
  * [{ t, b }] per pole, left to right, t — the top window, b — the bottom one, each { x, y, z (on the face of the body), dz (the
  * direction the wire goes into the body: −1 for the top window, +1 for the bottom), depth (of the pit in the model, mm), sx, sy
- * (the window box across x, along y; sx is stretched with the model) }. null while the model is not loaded or has no windows:
- * the programme then keeps the clamp points of its own drawing. The ports are measured on the model (tools/din-terminals.js).
+ * (the window box across x, along y; sx is stretched with the model) }. null for a kind without windows. The ports are in the record, so the
+ * wires do not wait for the model and the checks see the same ends as the picture.
  */
 export function dinTerminals(k, x0, w, zr, yM) {
-  const rec = dinModelOf(k);
-  if (!rec || !libModelReady(rec.id)) return null;
+  const rec = dinModelOf(k, Math.round(w / 8.75) / 2);
+  if (!rec) return null;
   const P = (rec.ports || []).filter(p => p.s === 'terminal' && p.size);
   if (!P.length) return null;
   const kx = rec.meta.fixed ? 1 : (w - 0.2) / rec.meta.w;
@@ -138,15 +201,14 @@ function busModels(k) {
     .filter(r => (r.meta || {}).bus && (r.meta.kinds || []).includes(k))
     .sort((a, b) => a.meta.bus.n - b.meta.bus.n || a.id.localeCompare(b.id));
 }
-const BUS_BRK = /^(mcb1|mcb1n|mcb2|mcb3|mcb4|rcbo)$/;
 /**
  * The number of screws a bus bar of the kind has to have in a panel (the wires of the automatic scheme): PE — the input and a line per
  * group breaker; N — the N of every RCD (one when there is no RCD) and a line per single-pole group breaker.
  */
 function busNeed(mods, k) {
-  const grp = mods.filter(m => BUS_BRK.test(m.k) && (m.g || []).length);
+  const grp = mods.filter(m => dinRole(m.k, 'brk') && (m.g || []).length);
   if (k === 'pebus') return 1 + grp.length;
-  const rcd = mods.filter(m => /^uzo/.test(m.k) && m.k !== 'uzoF').length;
+  const rcd = mods.filter(m => dinRole(m.k, 'rcd')).length;
   return (rcd || 1) + grp.filter(m => modPoles(m.k, 1) === 1).length;
 }
 /** The model of a bus bar for the panel: the smallest of the kind with enough screws (the largest when none has), null without models. */
@@ -211,8 +273,9 @@ export function busScrews(rec, x0, zr, yM) {
  * the role of the bar (`BUS_COL`: N blue, PE yellow-green), the bar and the screws keep the colour of the model. Until the model is loaded
  * a plain block of its size stands in its place.
  */
-function busModel3D(mb, k, rec, x0, zr, yM) {
-  mb.tag(k === 'nbus' ? 'Шина N' : 'Шина PE');
+function busModel3D(mb, k, rec, x0, zr, yM, o) {
+  const tag = k === 'nbus' ? 'Шина N' : 'Шина PE';
+  mb.tag(tag);
   if (!rec) {
     mb.box(x0 + 0.1, yM + 25, zr - 6, x0 + 69.9, yM + DIN_D, zr + 6, BODY);
     return;
@@ -224,303 +287,57 @@ function busModel3D(mb, k, rec, x0, zr, yM) {
   if (M.posts)
     for (const px of M.posts)
       mb.box(x0 + 0.1 + px - 3, yM + DIN_D - M.stand, zr - 4, x0 + 0.1 + px + 3, yM + DIN_D, zr + 4, BUS_COL[k]);
-  if (!m) {
-    if (up)
-      mb.box(xc - M.bh / 2, yM + DIN_D - M.bd, zr - M.rail.x, xc + M.bh / 2, yM + DIN_D, zr + M.w - M.rail.x, BODY);
-    else mb.box(x0 + 0.1, yM + DIN_D - M.bd, zr - M.bh / 2, x0 + 0.1 + M.w, yM + DIN_D, zr + M.bh / 2, BODY);
-  } else {
+  const block = c => {
+    if (up) mb.box(xc - M.bh / 2, yM + DIN_D - M.bd, zr - M.rail.x, xc + M.bh / 2, yM + DIN_D, zr + M.w - M.rail.x, c);
+    else mb.box(x0 + 0.1, yM + DIN_D - M.bd, zr - M.bh / 2, x0 + 0.1 + M.w, yM + DIN_D, zr + M.bh / 2, c);
+  };
+  if (!m) return void block(BODY);
+  dinStages(mb, o, s => {
+    if (s !== 'near') {
+      mb.tag(tag);
+      return void block(BUS_COL[k]);
+    }
     const sd = railSeat(rec);
     const map = up
       ? (x, y, z) => [xc + z, yM + DIN_D + y - sd.y, zr + M.rail.x - x]
       : (x, y, z) => [x0 + 0.1 + x, yM + DIN_D + y - sd.y, zr + z - sd.z];
-    libModelPut(mb, m, ['body'], map);
-    if (m.parts.ins) libModelPut(mb, m, ['ins'], map, false, BUS_COL[k]);
-  }
+    libModelPut(mb, m, ['body'], map, false, undefined, false, { ownLod: true, tag });
+    if (m.parts.ins)
+      libModelPut(mb, m, ['ins'], map, false, BUS_COL[k], false, {
+        ownLod: true,
+        tag: 'Изолятор шины ' + tag.slice(5)
+      });
+  });
 }
 
-/**
- * The tail of the specification name of a module that has a library model with an article of the maker: ', IEK ШНИ-6х9-12-Д-С (12 винтов)'
- * (a bus bar — the model chosen for the panel; the cross module). Empty when there is no model or its article is not known.
- */
+/** The tail of the specification name of a bus bar: the number of its screws — ', 12 винтов' (the model chosen for the panel); empty for the other kinds. */
 export function modelSpecTail(k, mods) {
-  const rec = k === 'nbus' || k === 'pebus' ? busPick(k, mods) : k === 'cross' ? dinModelOf(k) : null;
-  if (!rec || !rec.art || rec.art === 'уточнить') return '';
-  const brand = rec.brand && rec.brand !== 'уточнить' ? rec.brand + ' ' : '';
-  return `, ${brand}${rec.art}${rec.meta.bus ? ` (${rec.meta.bus.n} ${plural(rec.meta.bus.n, 'винт', 'винта', 'винтов')})` : ''}`;
+  const rec = dinRole(k, 'bus') ? busPick(k, mods) : null;
+  return rec ? `, ${rec.meta.bus.n} ${plural(rec.meta.bus.n, 'винт', 'винта', 'винтов')}` : '';
 }
-/** A module in 3D: the body, the screws, the front by kind. hc — the colour of the lever / the accent; rec — the library record of a bus bar (busPick). */
-export function module3D(mb, k, x0, w, zr, yM, hc, name, rec) {
-  const x1 = x0 + w,
-    xm = (x0 + x1) / 2;
-  const poles = modPoles(k, Math.round(w / 17.5));
-  const pw = w / poles;
-  mb.smooth(true);
-  if (k === 'nbus' || k === 'pebus') {
-    busModel3D(mb, k, rec, x0, zr, yM);
-    mb.smooth(false);
-    return;
-  }
-  if (modelModule3D(mb, k, x0, w, zr, yM, name)) return;
-  mb.tag('Модуль: ' + (name || k));
-  // body: the side profile of a modular device (rear block, the terminal shoulders, the sloped front neck)
-  // extruded across its width; the joints between modules stay as thin seams
-  const map = (s_, d, z) => [s_, yM + d, zr + z];
-  if (k === 'term') {
-    const tp = [
-      [45, -30],
-      [45, 30],
-      [12, 30],
-      [9, 27],
-      [9, -27],
-      [12, -30]
-    ];
-    for (let i = 0; i < 3; i++)
-      extrude(mb, map, tp, x0 + 0.4 + i * 5.8, x0 + 5.4 + i * 5.8, i === 2 ? '#b9c22e' : '#aeb3b8');
-    mb.lod('n');
-    for (let i = 0; i < 3; i++)
-      for (const zz of [zr + 20, zr - 20])
-        mb.sweep(
-          [
-            [x0 + 2.9 + i * 5.8, yM + 8.9, zz],
-            [x0 + 2.9 + i * 5.8, yM + 9.8, zz]
-          ],
-          2,
-          SCREW,
-          10
-        );
-    mb.lod('');
-    mb.smooth(false);
-    return;
-  }
-  const prof = [
-    [70, -45],
-    [70, 45],
-    [27, 45],
-    [25, 43.5],
-    [24.5, 37],
-    [14, 37],
-    [12.5, 35.5],
-    [12, 26],
-    [3, 23],
-    [0, 21],
-    [0, -21],
-    [3, -23],
-    [12, -26],
-    [12.5, -35.5],
-    [14, -37],
-    [24.5, -37],
-    [25, -43.5],
-    [27, -45]
-  ];
-  extrude(mb, map, prof, x0 + 0.35, x1 - 0.35, BODY);
-  mb.lod('n');
-  // the clamps of every pole: the screw in its well on the shoulder, the hole for the wire on top / bottom
-  for (let i = 0; i < poles; i++) {
-    const xc = x0 + pw * (i + 0.5);
-    for (const sg of [1, -1]) {
-      const zz = zr + sg * 30.5;
-      mb.sweep(
-        [
-          [xc, yM + 11.9, zz],
-          [xc, yM + 12.8, zz]
-        ],
-        [3.7, 3.1],
-        '#c9cdd1',
-        14
-      );
-      mb.sweep(
-        [
-          [xc, yM + 12.8, zz],
-          [xc, yM + 13.6, zz]
-        ],
-        2.8,
-        SCREW,
-        14
-      );
-      mb.obox([xc - 2.1, yM + 12.75, zz], [xc + 2.1, yM + 12.75, zz], 0.55, 0.5, DMK);
-      mb.obox([xc, yM + 12.75, zz - 2.1], [xc, yM + 12.75, zz + 2.1], 0.55, 0.5, DMK);
-      mb.box(
-        xc - 3.6,
-        yM + 15.5,
-        zr + sg * 37 - (sg > 0 ? 0.3 : -0.1),
-        xc + 3.6,
-        yM + 22.5,
-        zr + sg * 37 + (sg > 0 ? 0.1 : 0.3),
-        '#3a3f45'
-      );
-    }
-    // the seam between the poles of a multi-pole device
-    if (i > 0) mb.box(x0 + pw * i - 0.25, yM - 0.05, zr - 21, x0 + pw * i + 0.25, yM + 0.2, zr + 21, '#c3c7cb');
-  }
-  // the label window with the printed rating and the brand line
-  if (k !== 'blank') {
-    mb.rbox(x0 + 2, yM - 0.35, zr + 12.5, x1 - 2, yM + 0.4, zr + 19.5, 1, '#e9eae6', 1);
-    mb.box(
-      xm - Math.min(5, w / 2 - 3),
-      yM - 0.45,
-      zr + 15.4,
-      xm + Math.min(5, w / 2 - 3),
-      yM - 0.35,
-      zr + 17.2,
-      '#33373d'
-    );
-    mb.box(x0 + 2.5, yM - 0.25, zr - 21, x1 - 2.5, yM - 0.15, zr - 20.2, '#8b939d');
-  }
-  mb.lod('');
-  const lever = (xc, wl, col) => {
-    mb.rbox(xc - wl / 2 - 1.2, yM - 0.6, zr - 11, xc + wl / 2 + 1.2, yM + 1, zr + 10, 1, '#d5d7d3', 1);
-    mb.rbox(xc - wl / 2, yM - 9, zr + 1, xc + wl / 2, yM + 1, zr + 9, 1.5, col, 2);
-  };
-  if (k === 'mcb3') {
-    // levers of all poles joined into one handle (the other breakers and the RCBO are drawn by their models)
-    const wl = Math.max(5, Math.min(10, w - 4));
-    if (poles > 1 && w > 20) {
-      mb.rbox(x0 + 3, yM - 0.6, zr - 11, x1 - 3, yM + 1, zr + 10, 1, '#d5d7d3', 1);
-      mb.rbox(x0 + 4, yM - 9, zr + 1, x1 - 4, yM + 1, zr + 9, 1.5, hc, 2);
-    } else lever(xm, wl, hc);
-    mb.lod('n');
-    mb.rbox(x0 + 2, yM - 0.5, zr - 20, x0 + 7, yM + 0.5, zr - 15, 1, '#e44b3c', 1); // on/off indicator
-    mb.lod('');
-  } else if (k === 'uzo4') {
-    // the 2-pole RCDs (uzo, uzoA, uzoF) are drawn by their model; this is the 4-pole one
-    if (w > 20) {
-      mb.rbox(x0 + 3, yM - 0.6, zr - 11, x1 - 3, yM + 1, zr + 10, 1, '#d5d7d3', 1);
-      mb.rbox(x0 + 4, yM - 9, zr + 1, x1 - 4, yM + 1, zr + 9, 1.5, hc, 2);
-    } else lever(xm, 8, hc);
-    mb.tag('Кнопка «Тест»');
-    mb.sweep(
-      [
-        [x1 - 6, yM, zr - 17],
-        [x1 - 6, yM - 3, zr - 17]
-      ],
-      3.2,
-      '#f2d15e',
-      12
-    );
-  } else if (/^surge/.test(k)) {
-    mb.tag('Сменные вставки УЗИП');
-    for (let i = 0; i < poles; i++) {
-      const a = x0 + pw * i + 0.8,
-        b = x0 + pw * (i + 1) - 0.8;
-      mb.rbox(a, yM - 6, zr - 21, b, yM + 2, zr + 21, 1.5, '#d84a3a', 2);
-      mb.lod('n');
-      mb.rbox((a + b) / 2 - 3, yM - 6.4, zr + 10, (a + b) / 2 + 3, yM - 5.8, zr + 15, 0.8, '#3fbf6a', 1);
-      mb.lod('');
-    }
-  } else if (/^meter/.test(k)) {
-    mb.tag('Дисплей счётчика');
-    mb.rbox(x0 + 4, yM - 0.8, zr - 2, x1 - 4, yM + 0.4, zr + 12, 1, '#3b4a3f', 1);
-    mb.lod('n');
-    mb.rbox(x0 + 6, yM - 1, zr, x1 - 6, yM - 0.6, zr + 10, 0.5, '#a9c3a0', 1);
-    for (let i = 0; i < 3; i++)
-      mb.sweep(
-        [
-          [x0 + 8 + i * 8, yM, zr - 12],
-          [x0 + 8 + i * 8, yM - 1.6, zr - 12]
-        ],
-        2.4,
-        DMK,
-        10
-      );
-    mb.sweep(
-      [
-        [x1 - 8, yM, zr - 12],
-        [x1 - 8, yM - 1, zr - 12]
-      ],
-      1.4,
-      '#e44b3c',
-      8
-    );
-    mb.lod('');
-  } else if (k === 'relay' || k === 'vrel' || k === 'timer' || k === 'smart' || k === 'gw' || k === 'rgb') {
-    mb.tag('Дисплей и кнопки');
-    const scr = k === 'smart' || k === 'gw' ? '#2d5fa8' : k === 'timer' ? '#5b7fa0' : '#2b2f35';
-    mb.rbox(x0 + 3, yM - 0.8, zr - 1, x1 - 3, yM + 0.4, zr + 11, 1, scr, 1);
-    mb.lod('n');
-    if (k === 'relay' || k === 'vrel') mb.rbox(x0 + 5, yM - 1, zr + 2, x1 - 5, yM - 0.6, zr + 8, 0.5, '#e44b3c', 1);
-    const nb = Math.max(2, Math.min(4, Math.round(w / 9)));
-    for (let i = 0; i < nb; i++) {
-      const xc = x0 + ((i + 0.5) * w) / nb;
-      mb.sweep(
-        [
-          [xc, yM, zr - 13],
-          [xc, yM - 2, zr - 13]
-        ],
-        2.4,
-        k === 'rgb' ? '#3fbf6a' : DMK,
-        10
-      );
-    }
-    mb.lod('');
-  } else if (k === 'cont' || k === 'cont4') {
-    mb.tag('Окно контактора');
-    mb.rbox(x0 + 2.5, yM - 1, zr - 15, x1 - 2.5, yM + 0.4, zr + 11, 1.5, '#a8b6c4', 1, 0.75);
-    mb.lod('n');
-    mb.rbox(xm - 3, yM - 3, zr - 12, xm + 3, yM, zr - 4, 1, DMK, 1);
-    mb.lod('');
-  } else if (k === 'dim') {
-    mb.tag('Ручка диммера');
-    mb.sweep(
-      [
-        [xm, yM, zr + 2],
-        [xm, yM - 6, zr + 2],
-        [xm, yM - 7, zr + 2]
-      ],
-      [8, 7.5, 6.5],
-      DMK,
-      20
-    );
-  } else if (k === 'dinsock') {
-    mb.tag('Розетка на DIN');
-    mb.sweep(
-      [
-        [xm, yM - 0.5, zr],
-        [xm, yM + 6, zr]
-      ],
-      16,
-      '#dfe1dd',
-      24
-    );
-    mb.lod('n');
-    for (const s of [-1, 1])
-      mb.sweep(
-        [
-          [xm + s * 9.5, yM + 5.9, zr],
-          [xm + s * 9.5, yM + 8, zr]
-        ],
-        2.4,
-        DMK,
-        10
-      );
-    mb.lod('');
-  } else if (/^psu/.test(k)) {
-    mb.tag('Блок питания: решётка, светодиод');
-    mb.lod('n');
-    for (let z = zr - 14; z <= zr + 8; z += 4) mb.rbox(x0 + 3, yM - 0.4, z, x1 - 3, yM + 0.3, z + 2, 0.6, '#b9bec4', 1);
-    mb.sweep(
-      [
-        [x1 - 5, yM, zr + 16],
-        [x1 - 5, yM - 1, zr + 16]
-      ],
-      1.4,
-      '#3fbf6a',
-      8
-    );
-    mb.lod('');
-  } else if (k === 'blank') {
-    mb.tag('Заглушка');
-  }
-  mb.smooth(false);
+/**
+ * A device in 3D by its model.
+ * @param {object} mb mesh builder
+ * @param {string} k kind
+ * @param {number} x0 left edge
+ * @param {number} w width, mm
+ * @param {number} zr axis of the rail
+ * @param {number} yM front plane of the row
+ * @param {string} name name of the kind (the tag of the meshes)
+ * @param {object|null} rec the library record of a bus bar (busPick)
+ * @param {{cell?: object|null, mode?: string, r?: string}} [o] the cell of the stages (`dinCell`), 'mid' — behind a closed door, r — the rating printed on the face
+ */
+export function module3D(mb, k, x0, w, zr, yM, name, rec, o = {}) {
+  if (dinRole(k, 'bus')) busModel3D(mb, k, rec, x0, zr, yM, o);
+  else modelModule3D(mb, k, x0, w, zr, yM, name, o);
 }
 /** Library record of the comb bus (library `electrical` / `din`, `meta.kinds` has `comb`) or null. */
 function combModelOf() {
   return dinModelOf('comb');
 }
-/** Kinds of modules whose run gets the three-phase comb (3P) when the row is left on «авто». */
-const COMB3_K = /^(mcb3|mcb4)$/;
 /**
  * Phases of the comb bus over a run of breakers: the choice of the row (`S.x.panel.comb[row]`: '1p' / '3p'), else «авто» —
- * 3 when the run has a three-pole breaker (mcb3, mcb4), 1 otherwise.
+ * 3 when the run has a three-pole breaker (the roles «brk» and «ph3»), 1 otherwise.
  * @param {string[]} ks kinds of the modules of the run
  * @param {string} [choice] the choice of the row: '1p', '3p' or nothing (авто)
  * @returns {1|3}
@@ -528,7 +345,7 @@ const COMB3_K = /^(mcb3|mcb4)$/;
 export function combPhases(ks, choice) {
   if (choice === '1p') return 1;
   if (choice === '3p') return 3;
-  return ks.some(k => COMB3_K.test(k)) ? 3 : 1;
+  return ks.some(k => dinRole(k, 'brk') && dinRole(k, 'ph3')) ? 3 : 1;
 }
 /**
  * The 3P comb bus (PIN, a pitch of 17.8 mm) over xa…xb: the record of the library `meta.kinds` ['comb3'] (comb-3p-bus, built in
@@ -540,7 +357,7 @@ export function combPhases(ks, choice) {
  * of the housing (15.5 × 13.5 mm).
  * @returns {number} the number of poles
  */
-function comb3pD(mb, xa, n, wy, wz, skip = []) {
+function comb3pD(mb, xa, n, wy, wz, skip = [], tx = {}) {
   const rec = dinModelOf('comb3');
   const m = rec ? libModel(rec.id) : null;
   if (!m) {
@@ -563,7 +380,8 @@ function comb3pD(mb, xa, n, wy, wz, skip = []) {
     if (skip.includes(i)) continue;
     const id = 'tooth' + ((i % 3) + 1),
       xc = C.teeth[id];
-    put(id, (x, y, z) => [xa + 17.5 * (i + 0.5) + (x - xc), wy + y, z0 + z]);
+    const xt = tx[i] ?? xa + 17.5 * (i + 0.5);
+    put(id, (x, y, z) => [xt + (x - xc), wy + y, z0 + z]);
   }
   return n;
 }
@@ -603,20 +421,18 @@ export function comb3Spec(pieces) {
  * `head`, `mid`, `tail`), so that the bar is built as head + periods + tail and a tooth `tooth` stands in every pole (the owner: the
  * bar may be cut or extended); the model is squeezed along the row from 18 to 17.5 mm per pole, the teeth keep their size.
  * ph = 3 — the three-phase PIN comb (`comb3pD`). The teeth stand over the top terminal windows of the breaker of the run (kind — the
- * kind of its first module: the window gives the depth y and the face z; without a loaded model of the breaker — the common values
- * 45.9 and 38.5 mm); the bar lies on the face. Until the model is loaded a plain bar stands in its place.
+ * kind of its first module: the window gives the depth y and the face z; `place` — found for the whole run, `combWin`); the bar lies on the face. Until the model is loaded a plain bar stands in its place.
  * @param {number} [ph] phases of the comb: 1 (default) or 3 (`combPhases`)
  * @param {number[]} [skip] poles (modules from the start of the run) without a tooth: the poles N under the blue comb N (TASK-ph1)
+ * @param {{wy: number, wz: number, tx?: Object<number, number>}|null} [place] the axis of the windows and the face the comb lies on; tx — the x of the teeth that
+ *   do not stand in the middle of their module (a device 1P+N has both clamps in one)
  */
-export function comb3D(mb, xa, xb, zr, yM, kind, ph = 1, skip = []) {
+export function comb3D(mb, xa, xb, zr, yM, kind, ph = 1, skip = [], place = null) {
   const n = Math.max(2, Math.round((xb - xa) / 17.5));
-  const win = kind ? dinTerminals(kind, xa, 17.5, zr, yM) : null;
-  // the 3P comb over a breaker drawn by the programme (no model): the window of the drawing — y 15.5…22.5 from the front, the shoulder
-  // face 37 mm above the axis of the rail (module3D)
-  if (ph === 3)
-    return void comb3pD(mb, xa, n, win && win[0] ? win[0].t.y : yM + 19, win && win[0] ? win[0].t.z : zr + 37, skip);
-  const wy = win && win[0] ? win[0].t.y : yM + DIN_D - 24.1,
-    wz = win && win[0] ? win[0].t.z : zr + 38.5;
+  const win = !place && kind ? dinTerminals(kind, xa, 17.5, zr, yM) : null,
+    wy = place ? place.wy : win && win[0] ? win[0].t.y : yM + DIN_D - 17,
+    wz = place ? place.wz : win && win[0] ? win[0].t.z : zr + 40.4;
+  if (ph === 3) return void comb3pD(mb, xa, n, wy, wz, skip, (place && place.tx) || {});
   const rec = combModelOf();
   const m = rec ? libModel(rec.id) : null;
   if (!m) {
@@ -631,7 +447,10 @@ export function comb3D(mb, xa, xb, zr, yM, kind, ph = 1, skip = []) {
   for (let i = 1; i < n - 1; i++) put('mid', (x, y, z) => [at(x, i, 90), wy + y, wz + 0.4 + z]);
   put('tail', (x, y, z) => [at(x, n - 1, 198), wy + y, wz + 0.4 + z]);
   for (let i = 0; i < n; i++)
-    if (!skip.includes(i)) put('tooth', (x, y, z) => [xa + 17.5 * (i + 0.5) + (x - 207), wy + y, wz + 0.4 + z]);
+    if (!skip.includes(i)) {
+      const xt = (place && place.tx && place.tx[i]) ?? xa + 17.5 * (i + 0.5);
+      put('tooth', (x, y, z) => [xt + (x - 207), wy + y, wz + 0.4 + z]);
+    }
 }
 /** The cable duct between rows: the channel with fingers (on the back plate). */
 export function duct3D(mb, xa, xb, zc, yB) {
@@ -647,47 +466,8 @@ export function duct3D(mb, xa, xb, zc, yB) {
   mb.box(xa, yB - 44, zc - 14.5, xb, yB - 42, zc + 14.5, '#d5d8dc');
   mb.lod('');
 }
-/**
- * Colours of the front of the devices of a maker on the drawing (2D): the face (the body), the sides (the windows of the clamps), the
- * lever, the accent (the plate with the name). The colours are the ones of the materials of the maker's models in the library
- * (model.mtl, Kd: the face 1 1 1, the body 0.82, the lever 0.137, the accent 1 0.506 0.075 — Merlin Gerin Multi 9). A device without
- * a model — the plain look (`DIN_LOOK0`): a white body, a blue lever, a grey plate with the short name of the kind (`DIN_PLATE`).
- */
-const DIN_LOOK = {
-  'Merlin Gerin': { face: '#ffffff', side: '#d1d1d1', lever: '#232323', acc: '#ff8113' }
-};
-const DIN_LOOK0 = { face: '#ffffff', side: '#dfe2e6', lever: '#2a62c9', acc: '#6f7780' };
-/** The short name on the plate of a device without a maker (the plain look), by the kind: [pattern, name]. */
-const DIN_PLATE = [
-  [/^rcbo$/, 'АВДТ'],
-  [/^uzo/, 'УЗО'],
-  [/^(mcb|main2)/, 'АВ'],
-  [/^(relay|vrel)$/, 'РН'],
-  [/^surge/, 'УЗИП'],
-  [/^meter/, 'Счётчик'],
-  [/^cont/, 'КМ'],
-  [/^(imp|irel)$/, 'Реле'],
-  [/^timer$/, 'Таймер'],
-  [/^dinsock$/, 'Розетка'],
-  [/^ind$/, 'ЛС'],
-  [/^psu/, 'БП'],
-  [/^dim$/, 'Диммер'],
-  [/^(smart|gw|rgb)$/, 'Контроллер'],
-  [/^cross$/, 'Кросс']
-];
-/**
- * The maker of a module kind for the drawing: the library record that draws the kind (`dinModelOf`) — brand, series and its colours;
- * `plate` — the text of the plate (the brand, or the short name of the kind for the plain look).
- * @param {string} k kind of the module
- * @returns {{brand: string, series: string, plate: string, face: string, side: string, lever: string, acc: string}}
- */
-function dinLook(k) {
-  const rec = dinModelOf(k);
-  const lk = (rec && DIN_LOOK[rec.brand]) || DIN_LOOK0;
-  const brand = (rec && rec.brand) || '';
-  const pl = DIN_PLATE.find(([re]) => re.test(k));
-  return { brand, series: (rec && rec.series) || '', plate: brand || (pl ? pl[1] : ''), ...lk };
-}
+/** Colours of the front of the devices on the drawing (2D): the face, the windows of the clamps, the lever, the plate with the short name of the kind (`short` of its record). */
+const DIN_LOOK = { face: '#ffffff', side: '#dfe2e6', lever: '#8d959e', acc: '#6f7780' };
 /**
  * A clamp of the front view, like on the device: the square window of the clamp and the big screw head with a cross slot (Pozidriv)
  * in it; (x, y) — the centre of the screw, s — the side of the window, mm; win — the colour of the window.
@@ -728,7 +508,7 @@ function fitText(x, y, txt, fs, wd, attrs, anchor = 'middle') {
 }
 /**
  * Front view of a module for the drawing (mm), like the front of the real device: the clamp zones top and bottom with the cross screws
- * (one per pole), the strip with the maker's name (`dinLook`), the series, the rating, the controls by kind (the levers joined on a
+ * (one per pole), the strip with the short name of the kind, the internal article, the rating, the controls by `look` of the record of the kind (the levers joined on a
  * multi-pole device, the test button of an RCD, cartridges, displays…), the designation and the groups. rec — the library record of
  * a bus bar (`busPick`): an upright bar (`busVertical`) is drawn standing across the rail, with the screws of the model.
  * @param {object} m device of the panel
@@ -736,7 +516,7 @@ function fitText(x, y, txt, fs, wd, attrs, anchor = 'middle') {
  * @param {number} X left edge, mm of the drawing
  * @param {number} Y top edge (the module is 90 mm high)
  * @param {number} w width, mm
- * @param {string} hc the colour of the kind (the lever of a device without a model)
+ * @param {string} hc the colour of the kind
  * @param {boolean} on selected
  * @param {string} des designation (QF1…)
  * @param {object|null} rec library record of a bus bar
@@ -747,7 +527,7 @@ export function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
   const poles = modPoles(k, Math.round(w / 17.5)),
     pw = w / poles,
     xm = X + w / 2;
-  if (k === 'nbus' || k === 'pebus') {
+  if (dinRole(k, 'bus')) {
     const col = BUS_COL[k],
       dk = k === 'nbus' ? '#17468f' : '#7c8418';
     const st = on ? '#3b78e7' : dk,
@@ -777,15 +557,17 @@ export function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
       `<text x="${Number(xm)}" y="${Number(Y + 33)}" font-size="5" font-weight="700" fill="${safeCol(dk)}" text-anchor="middle">${k === 'nbus' ? 'N' : 'PE'}</text>`
     );
   }
-  const lk = dinLook(k);
+  const q = dinKind(k) || {},
+    L = q.look || 'box',
+    lk = { ...DIN_LOOK, plate: q.short || '', series: dinArt(m) };
   const lever = lk.lever || hc;
-  if (k === 'blank')
+  if (L === 'blank')
     return (
       `<rect x="${Number(X + 0.4)}" y="${Number(Y + 18)}" width="${Number(w - 0.8)}" height="54" rx="2" fill="#d8dbdf" stroke="${on ? '#3b78e7' : '#8b939d'}" stroke-width="${on ? 2 : 0.6}"/>` +
       `<text x="${Number(xm)}" y="${Number(Y + 47)}" font-size="3" fill="#5d656f" text-anchor="middle">резерв</text>`
     );
-  const brk = /^(mcb|main2)/.test(k) || k === 'rcbo' || /^uzo/.test(k);
-  const rcd = /^uzo/.test(k) || k === 'rcbo';
+  const rcd = L === 'rcd',
+    brk = L === 'brk' || rcd;
   // the poles of the face: a narrow device with two poles (rcbo in one module) has one lever and one plate
   const fp = pw < 12 ? 1 : poles,
     fw = w / fp;
@@ -794,10 +576,10 @@ export function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
     `<rect x="${Number(X + 1)}" y="${Number(Y + 1)}" width="${Number(w - 0.6)}" height="90" rx="2.2" fill="#000000" opacity="0.13"/>` +
     `<rect class="dinbody" x="${Number(X + 0.3)}" y="${Number(Y)}" width="${Number(w - 0.6)}" height="90" rx="2.2" fill="${safeCol(lk.face)}" stroke="${on ? '#3b78e7' : '#3f454c'}" stroke-width="${on ? 2 : 0.5}"/>` +
     `<path d="M${Number(X + 0.6)} ${Number(Y + 18)}H${Number(X + w - 0.6)}M${Number(X + 0.6)} ${Number(Y + 72)}H${Number(X + w - 0.6)}" stroke="#aab0b7" stroke-width="0.35"/>`;
-  for (let i = 1; i < poles && k !== 'term' && fp > 1; i++)
+  for (let i = 1; i < poles && L !== 'term' && fp > 1; i++)
     s += `<path d="M${Number(X + pw * i)} ${Number(Y + 1)}V${Number(Y + 89)}" stroke="#c3c8ce" stroke-width="0.3"/>`;
   // the clamps: one big screw in a square window per pole (the centres — Y + 9 and Y + 81, where the wires come)
-  if (k !== 'term')
+  if (L !== 'term')
     for (let i = 0; i < poles; i++) {
       const xc = X + pw * (i + 0.5),
         sq = Math.min(13, pw < 12 ? pw - 1.4 : pw - 3.2);
@@ -805,7 +587,7 @@ export function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
     }
   // the plate with the maker's name (the colour of the brand): on the first pole of a breaker, across the face of the others
   const plW = brk ? fw : w;
-  if (lk.plate && k !== 'term') {
+  if (lk.plate && L !== 'term') {
     s += `<rect class="dinplate" x="${Number(X + 1.1)}" y="${Number(Y + 19.2)}" width="${Number(plW - 2.2)}" height="5.4" rx="0.5" fill="${safeCol(lk.acc)}"/>`;
     if (plW < w - 1)
       s += `<rect x="${Number(X + plW)}" y="${Number(Y + 19.2)}" width="${Number(w - plW - 1.1)}" height="1.1" fill="${safeCol(lk.acc)}"/>`;
@@ -839,7 +621,7 @@ export function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
     if (lk.series) s += fitText(X + 2, Y + 28.6, lk.series, 2.3, tw, 'fill="#3a4049"', 'start');
     if (r) s += fitText(X + 2, Y + 34, r, 4.6, Math.min(tw, fw - 8), 'font-weight="700" fill="#1f2328"', 'start');
     const ma = rcd ? String(m.r || '').split('/')[1] : '';
-    const ch = ma ? 'IΔn ' + ma.trim() : poles >= 3 && !/^(mcb1n|rcbo)$/.test(k) ? '400 V~' : '230 V~';
+    const ch = ma ? 'IΔn ' + ma.trim() : poles >= 3 ? '400 V~' : '230 V~';
     s += fitText(X + 2, Y + 38.4, ch, 1.9, fw - (rcd && fp === 1 ? 9.6 : 3.6), 'fill="#3a4049"', 'start');
     for (let i = 0; i < fp; i++)
       s += `<rect class="dinind" x="${Number(X + fw * (i + 1) - 5.2)}" y="${Number(Y + 31.4)}" width="3.4" height="2.4" rx="0.4" fill="#3fbf6a" stroke="#2b2f35" stroke-width="0.25"/>`;
@@ -852,7 +634,7 @@ export function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
       if (!one) s += fitText(X + w - fw + 1.6, Y + 38.4, 'Test regularly', 1.6, fw - 3.2, 'fill="#3a4049"', 'start');
       s += fitText(X + fw / 2, Y + 45.2, 'O-OFF', 1.7, fw - 4, 'font-weight="700" fill="#3a4049"');
     }
-  } else if (/^surge/.test(k)) {
+  } else if (L === 'surge') {
     // a cartridge per pole with the lamp of its phase (L1 yellow, L2 green, L3 red, N — the last pole of 2P / 4P — blue)
     const ph = ['#f2d230', '#3fbf6a', '#e44b3c'];
     const hasN = poles === 2 || poles === 4;
@@ -864,9 +646,9 @@ export function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
         `<rect class="dinlamp" x="${Number(X + pw * (i + 0.5) - ls / 2)}" y="${Number(Y + 42)}" width="${Number(ls)}" height="${Number(ls * 1.1)}" rx="0.6" fill="${safeCol(c)}" stroke="#2b2f35" stroke-width="0.3"/>`;
     }
     rY = r ? Y + 34 : null;
-  } else if (/^meter/.test(k)) {
+  } else if (L === 'meter') {
     s += `<rect x="${Number(X + 4)}" y="${Number(Y + 38)}" width="${Number(w - 8)}" height="13" rx="1" fill="#3b4a3f"/><text x="${Number(xm)}" y="${Number(Y + 47)}" font-size="6.5" fill="#c8e0c0" text-anchor="middle" font-family="monospace">00123.7</text><circle cx="${Number(X + 8)}" cy="${Number(Y + 57)}" r="1.6" fill="#e44b3c"/>`;
-  } else if (k === 'relay' || k === 'vrel') {
+  } else if (L === 'relay') {
     // the voltage relay: the display «230» and the buttons T + ≡ −
     s += `<rect x="${Number(X + 2.4)}" y="${Number(Y + 29)}" width="${Number(w - 4.8)}" height="13" rx="0.8" fill="#dfe5d8" stroke="#7b838c" stroke-width="0.35"/><text x="${Number(xm)}" y="${Number(Y + 39.4)}" font-size="9" fill="#59606a" text-anchor="middle" font-family="monospace">230</text>`;
     const bl = ['T', '+', '≡', '−'],
@@ -876,20 +658,20 @@ export function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
       s += `<rect x="${Number(xc - 2.4)}" y="${Number(Y + 46)}" width="4.8" height="4.8" rx="0.6" fill="#f4f5f6" stroke="#59616a" stroke-width="0.35"/><text x="${Number(xc)}" y="${Number(Y + 49.6)}" font-size="3.4" font-weight="700" text-anchor="middle" fill="#2b2f35">${esc(bl[i])}</text>`;
     }
     rY = r ? Y + 58 : null;
-  } else if (/timer|smart|gw|rgb/.test(k)) {
-    const scr = k === 'smart' || k === 'gw' ? '#2d5fa8' : k === 'timer' ? '#5b7fa0' : '#2b2f35';
+  } else if (L === 'screen') {
+    const scr = q.col || '#5b7fa0';
     s += `<rect x="${Number(X + 3)}" y="${Number(Y + 38)}" width="${Number(w - 6)}" height="11" rx="1" fill="${safeCol(scr)}"/>`;
     const nb = Math.max(2, Math.min(4, Math.round(w / 9)));
     for (let i = 0; i < nb; i++)
-      s += `<circle cx="${Number(X + ((i + 0.5) * w) / nb)}" cy="${Number(Y + 57)}" r="2.3" fill="${k === 'rgb' ? '#3fbf6a' : '#2b2f35'}"/>`;
-  } else if (/cont/.test(k))
+      s += `<circle cx="${Number(X + ((i + 0.5) * w) / nb)}" cy="${Number(Y + 57)}" r="2.3" fill="${'#2b2f35'}"/>`;
+  } else if (L === 'cont')
     s += `<rect x="${Number(X + 2.5)}" y="${Number(Y + 37)}" width="${Number(w - 5)}" height="24" rx="2" fill="#a8b6c4"/><rect x="${Number(xm - 3)}" y="${Number(Y + 52)}" width="6" height="7" fill="#2b2f35"/>`;
-  else if (k === 'dim')
+  else if (L === 'knob')
     s += `<circle cx="${Number(xm)}" cy="${Number(Y + 50)}" r="7.5" fill="#2b2f35"/><line x1="${Number(xm)}" y1="${Number(Y + 43.5)}" x2="${Number(xm)}" y2="${Number(Y + 47.5)}" stroke="#f7f7f5" stroke-width="1"/>`;
-  else if (k === 'imp' || k === 'irel') s += lev(xm - pw / 2, xm + pw / 2, lever, 1);
-  else if (k === 'dinsock')
+  else if (L === 'lever1') s += lev(xm - pw / 2, xm + pw / 2, lever, 1);
+  else if (L === 'socket')
     s += `<circle cx="${Number(xm)}" cy="${Number(Y + 50)}" r="12" fill="#f4f5f6" stroke="#59616a" stroke-width="0.6"/><circle cx="${Number(xm - 7.5)}" cy="${Number(Y + 50)}" r="2" fill="#2b2f35"/><circle cx="${Number(xm + 7.5)}" cy="${Number(Y + 50)}" r="2" fill="#2b2f35"/>`;
-  else if (k === 'ind') {
+  else if (L === 'lamp') {
     // the phase lamps: yellow, green, red
     const ls = Math.max(4, Math.min(9, w - 6));
     ['#f2d230', '#3fbf6a', '#e44b3c'].forEach(
@@ -897,23 +679,94 @@ export function moduleSvg(m, k, X, Y, w, hc, on, des, rec, grp = '') {
         (s += `<rect class="dinlamp" x="${Number(xm - ls / 2)}" y="${Number(Y + 38 + i * 8.4)}" width="${Number(ls)}" height="6.4" rx="0.6" fill="${safeCol(c)}" stroke="#2b2f35" stroke-width="0.3"/>`)
     );
     rY = null;
-  } else if (/^psu/.test(k)) {
+  } else if (L === 'psu') {
     for (let y = Y + 38; y < Y + 62; y += 4)
       s += `<rect x="${Number(X + 3)}" y="${Number(y)}" width="${Number(w - 6)}" height="1.6" fill="#b9bec4"/>`;
     s += `<circle cx="${Number(X + w - 5)}" cy="${Number(Y + 34)}" r="1.6" fill="#3fbf6a"/>`;
-  } else if (k === 'cross')
+  } else if (L === 'cross')
     ['#7a4a24', '#1e1f22', '#8c9095', '#2f6fd6'].forEach(
       (c, i) =>
         (s += `<rect x="${Number(X + 2)}" y="${Number(Y + 37 + i * 6.8)}" width="${Number(w - 4)}" height="4.6" rx="1" fill="${safeCol(c)}"/>`)
     );
-  else if (k === 'term')
-    for (let i = 0; i < 3; i++)
-      s += `<rect x="${Number(X + 0.6 + i * 5.8)}" y="${Number(Y + 4)}" width="5" height="82" rx="1" fill="${i === 2 ? '#b9c22e' : '#aeb3b8'}"/>`;
+  else if (L === 'term')
+    for (let i = 0; i < Math.max(1, Math.round(w / 6)); i++)
+      s += `<rect x="${Number(X + 0.6 + i * 5.8)}" y="${Number(Y + 21)}" width="5" height="48" rx="1" fill="${i === 2 || q.p === 'PE' ? '#b9c22e' : '#aeb3b8'}"/>`;
   // the series (other kinds), the rating, the designation and the groups
-  if (!brk && lk.series && k !== 'term' && !/^(relay|vrel)$/.test(k))
+  if (!brk && lk.series && L !== 'term' && L !== 'relay')
     s += fitText(xm, Y + 28.6, lk.series, 2.3, w - 3.4, 'fill="#3a4049"');
-  if (r && rY && k !== 'term') s += fitText(xm, rY, r, w < 20 ? 4.4 : 5.2, w - 3, 'font-weight="700" fill="#1f2328"');
-  if (des && k !== 'term') s += fitText(xm, Y + 67.8, des, 3, w - 2.6, 'font-weight="700" fill="#1f2328"');
-  if (grp && k !== 'term') s += fitText(xm, Y + 71.2, grp, 2.4, w - 2.6, 'fill="#3a4049"');
+  if (r && rY && L !== 'term') s += fitText(xm, rY, r, w < 20 ? 4.4 : 5.2, w - 3, 'font-weight="700" fill="#1f2328"');
+  if (des && L !== 'term') s += fitText(xm, Y + 67.8, des, 3, w - 2.6, 'font-weight="700" fill="#1f2328"');
+  if (grp && L !== 'term') s += fitText(xm, Y + 71.2, grp, 2.4, w - 2.6, 'fill="#3a4049"');
   return s;
+}
+/** The symbols of the schemes by the first item of `sch`: what stands between the clamps of a pole — a path in a box 10 × 20 (0, 0 — its top). */
+const SCH = {
+  brk: 'M5 0V5M3.5 3.5L6.5 6.5M3.5 6.5L6.5 3.5M1.5 7.5L5 14V20',
+  sw: 'M5 0V5M3.4 5H6.6M1.5 7.5L5 14V20',
+  chg: 'M5 0V6L2 13V20M8 13V20',
+  coil: 'M5 0V6M2 6H8V14H2ZM5 14V20',
+  term: 'M5 0V8M5 12V20M5 8A2 2 0 1 0 5 12A2 2 0 1 0 5 8'
+};
+/** The text in the box of a scheme that has no contact of its own. */
+const SCH_T = {
+  rcd: 'IΔ',
+  rcbo: 'IΔ',
+  afd: 'AFD',
+  volt: 'U<>',
+  spd: 'U',
+  wh: 'Wh',
+  psu: '~/=',
+  lamp: '⊗',
+  socket: '⏚',
+  trafo: 'TV',
+  amp: 'I>',
+  ct: 'TA',
+  bars: '≡',
+  box: ''
+};
+/**
+ * The scheme of a kind for its properties: the clamps on top and at the bottom with their marks, the symbol of a pole between them, the box of the release (IΔ, AFD…).
+ * @param {string} k kind
+ * @returns {string} SVG, '' without a scheme
+ */
+export function dinSchemeSvg(k) {
+  const q = dinKind(k),
+    sc = q && q.sch;
+  if (!sc) return '';
+  const T = sc[1] ? sc[1].split(' ') : [],
+    B = sc[2] ? sc[2].split(' ') : [],
+    n = Math.max(T.length, B.length, 1),
+    W = n * 15,
+    sym = SCH[{ rcbo: 'brk', afd: 'brk', rcd: 'sw' }[sc[0]] || sc[0]],
+    tx = SCH_T[sc[0]];
+  const x = (i, m) => ((i + 0.5) * W) / Math.max(1, m);
+  const cl = (L, y, ty) =>
+    L.map(
+      (t, i) =>
+        `<circle cx="${Number(x(i, L.length))}" cy="${Number(y)}" r="1.3" fill="#ffffff" stroke="#2b2f35" stroke-width="0.6"/><text x="${Number(x(i, L.length))}" y="${Number(ty)}" font-size="4.4" text-anchor="middle" fill="#1f2328">${esc(t)}</text>`
+    ).join('');
+  let s = cl(T, 8, 4.8) + cl(B, 40, 47.6);
+  if (sym) {
+    const m = Math.min(T.length || 9, B.length || 9);
+    for (let i = 0; i < m; i++)
+      s += `<path d="${esc(sym)}" transform="translate(${Number(x(i, m) - 5)},14)" fill="none" stroke="#1f2328" stroke-width="0.7"/><path d="M${Number(x(i, m))} 9.3V14M${Number(x(i, m))} 34V38.7" stroke="#1f2328" stroke-width="0.7"/>`;
+    if (tx)
+      s += `<rect x="${Number(W + 2)}" y="18" width="14" height="12" fill="none" stroke="#1f2328" stroke-width="0.7"/><text x="${Number(W + 9)}" y="26" font-size="5" text-anchor="middle" fill="#1f2328">${esc(tx)}</text><path d="M4 24H${Number(W + 2)}" stroke="#1f2328" stroke-width="0.5" stroke-dasharray="2 1.4"/>`;
+  } else {
+    s += `<rect x="3" y="14" width="${Number(W - 6)}" height="20" fill="none" stroke="#1f2328" stroke-width="0.7"/><text x="${Number(W / 2)}" y="26.5" font-size="6" text-anchor="middle" fill="#1f2328">${esc(tx || '')}</text>`;
+    for (const [L, a, b] of [
+      [T, 9.3, 14],
+      [B, 34, 38.7]
+    ])
+      L.forEach(
+        (_, i) =>
+          (s += `<path d="M${Number(x(i, L.length))} ${Number(a)}V${Number(b)}" stroke="#1f2328" stroke-width="0.7"/>`)
+      );
+  }
+  const vw = W + (sym && tx ? 18 : 0);
+  return (
+    `<svg class="dinsch" viewBox="0 0 ${Number(vw)} 50" style="max-width:100%;width:${Number(Math.min(260, vw * 2.2))}px" role="img" aria-label="${esc('Схема: ' + q.n)}" font-family="Arial, Helvetica, sans-serif">` +
+    s +
+    `</svg>`
+  );
 }

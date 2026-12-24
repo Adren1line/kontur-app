@@ -7,15 +7,16 @@
  * The vent terminals (dev of the kind vterm) are counted by the hvac block (blocks/hvac/spec-hvac).
  */
 import { S } from '../../core/document.js';
-import { plural } from '../../core/geom.js';
 import { backboxRow } from '../catalog/index.js';
 import { DEVK, sizeWH, wireLen } from '../routing/index.js';
 import { specSection } from '../spec/index.js';
 import { boxEndsLen, devBackbox } from './backboxes.js';
 import { combNSpec } from './comb-n.js';
+import { dinArt, dinKind } from './din-kinds.js';
 import { comb3Spec, modelSpecTail } from './din-modules.js';
+import { boxArt } from './panel-boxes.js';
 import { feedInPoints, panelLugs } from './panel-wiring.js';
-import { MODL, panelCombRuns, panelSize } from './panel.js';
+import { panelBox, panelCombRuns } from './panel.js';
 import { psuSpec } from './power-supplies.js';
 import { elecEngSpec, wireRoute } from './routing.js';
 import { lugsSpec } from './wire-lugs.js';
@@ -104,20 +105,23 @@ specSection('panel', {
     const { put } = ctx;
     if (S.x.panel.mods.length && S.ents.some(e => e.type === 'dev')) {
       const S_ = 'Щит (по составу из вкладки «Щит»)';
-      const sz = panelSize();
-      put(
-        S_,
-        'box',
-        { name: `Корпус щита на ${sz.box} ${plural(sz.box, 'модуль', 'модуля', 'модулей')}`, u: 'шт' },
-        r => {
-          r.q = 1;
-        }
-      );
+      const box = panelBox();
+      put(S_, 'box', { name: `${box.name}, ${boxArt(box)}`, u: 'шт' }, r => {
+        r.q = 1;
+      });
       for (const m of S.x.panel.mods)
         put(
           S_,
-          m.k + m.r + modelSpecTail(m.k, S.x.panel.mods),
-          { name: `${(MODL[m.k] || {}).n} ${m.r || ''}`.trim() + modelSpecTail(m.k, S.x.panel.mods), u: 'шт' },
+          dinArt(m) || m.k + m.r,
+          {
+            name: [
+              `${(dinKind(m.k) || { n: m.k }).n} ${m.r || ''}`.trim() + modelSpecTail(m.k, S.x.panel.mods),
+              dinArt(m)
+            ]
+              .filter(Boolean)
+              .join(', '),
+            u: 'шт'
+          },
           r => r.q++
         );
       put(S_, 'bus', { name: 'Шины N и PE, гребёнка (комплект)', u: 'шт' }, r => {

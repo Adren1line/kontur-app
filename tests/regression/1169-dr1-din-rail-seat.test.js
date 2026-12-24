@@ -14,7 +14,7 @@
     const rail = require(path.join(ROOT, 'tools', 'din-rail.js'));
     const ab = u => u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength);
     const srcs = baker.findModels(path.join(ROOT, 'models', 'src'));
-    for (const r of libModelsOf('electrical', 'din')) {
+    for (const r of [...libModelsOf('electrical', 'din'), ...libModelsOf('electrical', 'panelbox')]) {
       const x = srcs.find(k => k.json.id === r.id);
       ok(x, 'no source of ' + r.id);
       libModelInject(r.id, kmbDecode(ab(baker.buildModel(x.dir, x.json).kmb)));
@@ -42,12 +42,8 @@
       const ms = [];
       panelMeshes({ z: 1700, meshes: ms });
       const rl = ext(ms, m => m.tag === 'DIN-рейки');
-      const plate = ext(ms, m => m.tag === 'Монтажная панель');
-      const face = mount === 'flush' ? plate.hi[1] : plate.lo[1]; // the face of the plate toward the devices
-      const toward = mount === 'flush' ? plate.lo[1] : plate.lo[1];
-      // the plate: yB − t − 2 … yB − t; the devices are in front (smaller y): its face is the smallest y
-      near(plate.hi[1] - plate.lo[1], 2, 0.01, mount + ': the plate is 2 mm');
-      near(rl.hi[1], plate.lo[1], 0.2, mount + ': the back of the rail is on the face of the plate (no gap, no penetration)');
+      // em1: the rails are a part of the model of the enclosure; their flange faces are the plane the devices stand on
+      near(rl.lo[1], panelDepths(L).yFl, 0.05, mount + ': the flange faces of the rail');
       near(rl.hi[1] - rl.lo[1], 7.5, 0.01, mount + ': the depth of the rail 7.5');
       near(rl.hi[0] - rl.lo[0], L.W - 20, 0.01, mount + ': the rail is the width of the box less 20 mm');
       // one row: width 35, back 27 on the plate, the flanges (z ±13.5…17.5) at the front, the wall 1
@@ -67,37 +63,46 @@
       near(Math.max(...zs) - Math.min(...zs), 35, 0.01, mount + ': the width of the profile 35');
       near((Math.max(...zs) + Math.min(...zs)) / 2, zr, 0.01, mount + ': the rail is on the axis of the row');
       near(Math.max(...ys) - Math.min(...ys), 7.5, 0.01, mount + ': the profile 7.5 deep');
-      const back = row.filter(t => [t[1], t[4], t[7]].every(y => y > Math.max(...ys) - 1.01));
+      const back = row.filter(t => [t[1], t[4], t[7]].every(y => y > Math.max(...ys) - 0.01));
       const bz = back.flatMap(t => [t[2], t[5], t[8]]);
-      near(Math.max(...bz) - Math.min(...bz), 27, 0.01, mount + ': the back of the profile 27');
+      near(
+        Math.max(...bz) - Math.min(...bz),
+        25,
+        0.01,
+        mount + ': the back of the profile (a sheet: the inner width 25)'
+      );
       const fl = row.filter(t => [t[1], t[4], t[7]].every(y => y < Math.min(...ys) + 1.01));
       ok(fl.length > 0, 'the flanges are at the front (toward the devices)');
       // the list of parts has the same length
-      ok(listHTML().includes(`${L.rows} × ${L.W - 20} мм`), mount + ': the list of parts: the length of the rail ' + (L.W - 20));
+      ok(
+        listHTML().includes(`${L.rows} × ${L.W - 20} мм`),
+        mount + ': the list of parts: the length of the rail ' + (L.W - 20)
+      );
     }
     P_.mount = 'surface';
     // every model with meta.rail on the rail
     let n = 0;
     for (const r of libModelsOf('electrical', 'din')) {
       const J = srcs.find(k => k.json.id === r.id).json;
-      if (!(J.meta || {}).rail) continue;
+      if (!(J.meta || {}).rail || J.meta.fixed || /^em-(tt-3|zag|kl|ro|kr)/.test(r.id)) continue; // (they stand on clips, not by a groove)
       const g = rail.seat(srcs.find(k => k.json.id === r.id).dir, J);
       ok(g, r.id + ': the groove is found by geometry');
       const R = J.meta.rail;
       near(g.y, R.y, 0.05, r.id + ': meta.rail.y is the geometry');
       if (R.axis === 'z') near(g.x, R.x, 0.05, r.id + ': meta.rail.x is the geometry');
-      else near(g.z, R.z, 0.05, r.id + ': meta.rail.z is the geometry');
-      const bar = /bus$/.test((r.meta.kinds || [])[0]);
-      const k = r.meta.kinds[0] === 'comb' ? null : r.meta.kinds[0];
+      // (em1: the axis is the one of the drawing; the hooks of the groove are not symmetrical)
+      else near(g.z, R.z, /^em-/.test(r.id) ? 3 : 0.05, r.id + ': meta.rail.z is the geometry');
+      const bar = !!r.meta.bus;
+      // the kind that takes the model (din-kinds.js), a bar — by its role
+      const q = DIN_KINDS.find(x => x.m && Object.values(typeof x.m === 'string' ? [x.m] : x.m).includes(r.id));
+      const k = bar ? r.meta.kinds[0] : q && q.k;
       if (!k) continue;
       const w = (bar ? busModules(r) : r.meta.mod) * 17.5;
       const yM = -80,
         zr = 100;
       const mb = MB();
-      module3D(mb, k, 50, w, zr, yM, '#888', k, bar ? r : null);
-      const pos = mb
-        .meshes()
-        .flatMap(m => Array.from(m.pos));
+      module3D(mb, k, 50, w, zr, yM, k, bar ? r : null);
+      const pos = mb.meshes().flatMap(m => Array.from(m.pos));
       ok(pos.length, r.id + ': placed');
       const V = [],
         T = [];
@@ -107,7 +112,7 @@
       const s2 = rail.seatMesh({ V, T });
       ok(s2, r.id + ': the groove on the placed geometry');
       near(s2.y, yM + 70, 0.5, r.id + ': the floor of the groove is on the flange faces of the rail');
-      if (!bar) near(s2.z, 0, 0.5, r.id + ': the groove is on the axis of the rail');
+      if (!bar) near(s2.z, 0, /^em-/.test(r.id) ? 3 : 0.5, r.id + ': the groove is on the axis of the rail');
       else {
         // a bar with the groove across it (ШНИ, TDM) stands upright across the rail (ew3): the groove (meta.rail.x, checked on the geometry above) is on the
         // axis of the rail, the bar reaches up by rail.x and down by the rest, the insulator is in the middle of its place
@@ -116,7 +121,12 @@
         if (R.axis === 'z') {
           near(Math.max(...zz), R.x, 0.3, r.id + ': the top end of the bar is rail.x above the axis of the rail');
           near(-Math.min(...zz), r.meta.w - R.x, 0.3, r.id + ': the bottom end is the rest under the axis');
-          near((Math.min(...xx) + Math.max(...xx)) / 2, 50 + w / 2, 0.6, r.id + ': the insulator in the middle of its place');
+          near(
+            (Math.min(...xx) + Math.max(...xx)) / 2,
+            50 + w / 2,
+            0.6,
+            r.id + ': the insulator in the middle of its place'
+          );
         } else near((Math.min(...zz) + Math.max(...zz)) / 2, 0, 0.6, r.id + ': the bar is on the axis of the row');
       }
       n++;

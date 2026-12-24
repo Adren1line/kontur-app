@@ -12,18 +12,19 @@ import { S } from '../../core/document.js';
 /**
  * The hooks of the phases: `fixed()` — the groups whose phase the assembly fixes (a breaker under a 3P comb takes the phase of its tooth:
  * Map n → 1…3), set by the block `electrical` (panel.js); null — none.
- * @type {{fixed: (null|function(): Map<number, number>)}}
+ * `main(mods)` — is the first input device of the assembly three-phase (true / false), or null — there is none (by the roles of the kinds of devices).
+ * @type {{fixed: (null|function(): Map<number, number>), main: (null|function(object[]): (boolean|null))}}
  */
-export const PHASE_HOOK = { fixed: null };
+export const PHASE_HOOK = { fixed: null, main: null };
 /**
- * Is the input of the panel three-phase: the first input device of the assembly is the breaker 3P+N (`mcb4`), or — before the panel is
+ * Is the input of the panel three-phase: the first input device of the assembly is a three-phase one (`PHASE_HOOK.main`), or — before the panel is
  * assembled — the choice «Трёхфазный ввод» (`S.x.panel.head.ph3`).
  * @returns {boolean}
  */
 export function panelIs3ph() {
   const P = (S.x && S.x.panel) || {};
-  const main = (P.mods || []).find(m => m.k === 'main2' || m.k === 'mcb4');
-  if (main) return main.k === 'mcb4';
+  const three = PHASE_HOOK.main ? PHASE_HOOK.main(P.mods || []) : null;
+  if (three != null) return three;
   return !!(P.head && P.head.ph3);
 }
 /**

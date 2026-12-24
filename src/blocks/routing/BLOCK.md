@@ -23,7 +23,7 @@ floor-outlets.js: напольные выходы — электрические
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/routing/index.js` (61 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 61) используются только внутри блока.
+Точка входа блока — `src/blocks/routing/index.js` (62 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 62) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -87,6 +87,7 @@ floor-outlets.js: напольные выходы — электрические
 | `groupPhases` | `src/blocks/routing/group-phases.js` | electrical (1), shell (1), views (1) |
 | `panelIs3ph` | `src/blocks/routing/group-phases.js` | electrical (1) |
 | `PHASE_HOOK` | `src/blocks/routing/group-phases.js` | electrical (1) |
+| `moduleDes` | `src/blocks/routing/panel-designations.js` | electrical (1) |
 | `panelDesignations` | `src/blocks/routing/panel-designations.js` | electrical (1), views (1) |
 
 ## Зависимости
@@ -134,11 +135,11 @@ floor-outlets.js: напольные выходы — электрические
 | `src/blocks/routing/engineering-data.js` | 316 | Engineering reference data: cables, breakers, laying methods, device kinds, groups, ventilation systems and ducts |
 | `src/blocks/routing/floor-outlets.js` | 598 | Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes for 2…4 posts with any inserts (230 V sockets, RJ45, USB, TV, HDMI), pop-up so… |
 | `src/blocks/routing/flow-path.js` | 434 | «Путь и направление» сети: по выделенной трубе или проводу находит всю связную линию (трасса) и ориентирует её по топологии от источника к потребителям (или на… |
-| `src/blocks/routing/group-phases.js` | 76 | The phases of the groups of the panel (TASK-ph1, owner 2026-12-20): with a three-phase input every single-phase group sits on L1, L2 or L3 |
+| `src/blocks/routing/group-phases.js` | 77 | The phases of the groups of the panel (TASK-ph1, owner 2026-12-20): with a three-phase input every single-phase group sits on L1, L2 or L3 |
 | `src/blocks/routing/index.js` | 59 | Публичный API блока routing; генерируется tools/imports.js — не править вручную |
-| `src/blocks/routing/panel-designations.js` | 103 | Position designations of the panel apparatus (ГОСТ 2.710, through numbering over the panel): one source for the single-line diagram and the list of the apparat… |
+| `src/blocks/routing/panel-designations.js` | 71 | Position designations of the panel apparatus (ГОСТ 2.710, through numbering over the panel): one source for the single-line diagram and the list of the apparat… |
 
-Итого: 7 модулей, 1748 строк.
+Итого: 7 модулей, 1717 строк.
 <!-- auto:end -->
 
 ## Инварианты

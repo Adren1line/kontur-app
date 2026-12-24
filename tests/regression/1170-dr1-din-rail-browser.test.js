@@ -17,8 +17,10 @@
     const PRE = BEFORE ? 'dr1-before-' : 'dr1-';
     fs.mkdirSync(OUT, { recursive: true });
     const THREE_DIR = process.env.THREE_DIR || '/tmp/three';
-    const IDS = ['comb-1p-bus', 'merlin-gerin-mcb-1p', 'merlin-gerin-mcb-2p-c60n', 'tdm-bus-n-8x12-8', 'iek-shni-6x9-12'];
-    if (!BEFORE) for (const id of IDS) ok(fs.existsSync(path.join(DIST, 'models', id + '.kmb')), id + ' is not built (npm run build)');
+    const IDS = ['comb-1p-bus', 'em-av-1p', 'em-av-2p', 'iek-shni-6x9-12'];
+    if (!BEFORE)
+      for (const id of IDS)
+        ok(fs.existsSync(path.join(DIST, 'models', id + '.kmb')), id + ' is not built (npm run build)');
     const hits = [];
     const srv = http.createServer((q, r) => {
       const f = path.join(DIST, decodeURIComponent(q.url.split('?')[0]));
@@ -43,7 +45,10 @@
           .url()
           .match(/three@0\.128\.0\/(.*)$/);
         if (m && fs.existsSync(path.join(THREE_DIR, m[1])))
-          return r.fulfill({ body: fs.readFileSync(path.join(THREE_DIR, m[1])), contentType: 'application/javascript' });
+          return r.fulfill({
+            body: fs.readFileSync(path.join(THREE_DIR, m[1])),
+            contentType: 'application/javascript'
+          });
         return r.abort();
       });
       await pg.goto(`http://127.0.0.1:${port}/kontur.html`);
@@ -99,7 +104,16 @@
       await pg.evaluate(() => {
         const K = window.__kontur;
         K.S.ents.length = 0;
-        K.addEnt({ type: 'wall', a: K.P(-500, 100), b: K.P(6500, 100), th: 200, h: 2700, z: 0, wt: K.S.curWt, layer: 'Стены' });
+        K.addEnt({
+          type: 'wall',
+          a: K.P(-500, 100),
+          b: K.P(6500, 100),
+          th: 200,
+          h: 2700,
+          z: 0,
+          wt: K.S.curWt,
+          layer: 'Стены'
+        });
         const P_ = K.S.x.panel;
         P_.auto = false;
         P_.box = 54;
@@ -112,7 +126,8 @@
           g = 1;
         P_.mods = [];
         for (const [ri, row] of [row1, row2].entries())
-          for (const k of row) P_.mods.push({ id: 'm' + n++, k, r: '', g: k === 'mcb1' ? [g++] : [], label: '', row: ri });
+          for (const k of row)
+            P_.mods.push({ id: 'm' + n++, k, r: '', g: k === 'mcb1' ? [g++] : [], label: '', row: ri });
         K.addEnt({ type: 'dev', kind: 'panel', p: K.P(1500, 0), rot: 0, z: 1700, layer: 'Электрика' });
         K.changed();
         K.setView('3d');
@@ -131,7 +146,9 @@
       await cam(1386, -45, 1825, 520, 0, 1.5);
       await shot('top-close');
       await clip(null, 0, 45);
-      if (!BEFORE) for (const id of IDS) ok(hits.filter(h => h === id + '.kmb').length === 1, id + ' is requested once: ' + hits.join());
+      if (!BEFORE)
+        for (const id of IDS)
+          ok(hits.filter(h => h === id + '.kmb').length === 1, id + ' is requested once: ' + hits.join());
       ok(!errs.length, 'page errors: ' + errs.join('; '));
     } finally {
       await b.close();

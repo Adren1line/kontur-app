@@ -31,7 +31,7 @@ export { furnSocketW } from './furn-load.js';
 export { initJunctionBoxes, jbAll, jbPortAt, jbPorts, jbSeries } from './junction-boxes.js';
 export { initLedPorts, ledCallout, ledFeed } from './led-lines.js';
 export { LCD, ceilAt, devCfgPanel, lightMesh } from './lights.js';
-export { panelDims, panelLayout, panelMeshes, panelSvgMM, renderPanelTab } from './panel.js';
+export { panelDims, panelMeshes, panelSvgMM, renderPanelTab } from './panel.js';
 export { pendFoot, pendIsNew } from './pendants.js';
 export { addIES, initPhotometry, lcalcDefaults, lcalcRun } from './photometry.js';
 export { isLV, psuPlan } from './power-supplies.js';

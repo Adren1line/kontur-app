@@ -1,0 +1,36 @@
+newmtl box_e6e7e3
+Kd 0.9020 0.9059 0.8902
+d 1
+newmtl box_b9bdc1
+Kd 0.7255 0.7412 0.7569
+d 1
+newmtl frame_f3f3ef
+Kd 0.9529 0.9529 0.9373
+d 1
+newmtl frame_dfe0dc
+Kd 0.8745 0.8784 0.8627
+d 1
+newmtl door_f3f3ef
+Kd 0.9529 0.9529 0.9373
+d 1
+newmtl door_c9ccce
+Kd 0.7882 0.8000 0.8078
+d 1
+newmtl door_d7d9da
+Kd 0.8431 0.8510 0.8549
+d 1
+newmtl door_9a9ea2
+Kd 0.6039 0.6196 0.6353
+d 1
+newmtl door_6b6f74
+Kd 0.4196 0.4353 0.4549
+d 1
+newmtl cover_eff0ec
+Kd 0.9373 0.9412 0.9255
+d 1
+newmtl cover_d9dad5
+Kd 0.8510 0.8549 0.8353
+d 1
+newmtl rail_aab0b6
+Kd 0.6667 0.6902 0.7137
+d 1

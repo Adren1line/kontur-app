@@ -1,0 +1,77 @@
+{
+  "id": "em-zag",
+  "section": "electrical",
+  "type": "din",
+  "brand": "уточнить",
+  "series": "",
+  "art": "уточнить",
+  "name": "Заглушка",
+  "source": "SolidCraft (tools/sc-din.py). Окно лицевой панели 45 мм; толщина — оценка",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "near_e6e7e3": {
+      "tag": "Заглушка"
+    },
+    "mid_e6e7e3": {
+      "tag": "Заглушка"
+    },
+    "far_e6e7e3": {
+      "tag": "Заглушка"
+    }
+  },
+  "parts": [
+    {
+      "id": "near",
+      "tag": "Заглушка",
+      "select": {
+        "mat": [
+          "near_e6e7e3"
+        ]
+      }
+    },
+    {
+      "id": "mid",
+      "tag": "Заглушка",
+      "select": {
+        "mat": [
+          "mid_e6e7e3"
+        ]
+      }
+    },
+    {
+      "id": "far",
+      "tag": "Заглушка",
+      "select": {
+        "mat": [
+          "far_e6e7e3"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "mod": 1,
+    "poles": 1,
+    "w": 17.5,
+    "z": [
+      -22.4,
+      22.4
+    ],
+    "rail": {
+      "z": 0,
+      "y": 0,
+      "w": 35,
+      "h": 5.5
+    }
+  },
+  "ports": []
+}

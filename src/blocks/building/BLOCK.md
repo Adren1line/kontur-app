@@ -307,7 +307,7 @@
 | `defFin` | `src/blocks/building/walls/wall-types.js` | io (2), commands (1), shell (1) |
 | `FIN` | `src/blocks/building/walls/wall-types.js` | finishes (2), shell (1) |
 | `findOrMakeType` | `src/blocks/building/walls/wall-types.js` | io (2), shell (2) |
-| `isFramedType` | `src/blocks/building/walls/wall-types.js` | plumbing (2), views (2), electrical (1) |
+| `isFramedType` | `src/blocks/building/walls/wall-types.js` | electrical (2), plumbing (2), views (2) |
 | `isKnauf` | `src/blocks/building/walls/wall-types.js` | electrical (5), plumbing (2), commands (1), finishes (1), furniture (1), network (1), view2d (1) |
 | `isMasonryCls` | `src/blocks/building/walls/wall-types.js` | shell (1) |
 | `isRC` | `src/blocks/building/walls/wall-types.js` | electrical (2), plumbing (2), view3d (1) |
@@ -321,10 +321,10 @@
 | `setBuildup` | `src/blocks/building/walls/wall-types.js` | shell (1) |
 | `SHEETS` | `src/blocks/building/walls/wall-types.js` | shell (2), view2d (1), view3d (1), views (1) |
 | `tcache` | `src/blocks/building/walls/wall-types.js` | shell (1) |
-| `typeOf` | `src/blocks/building/walls/wall-types.js` | plumbing (4), electrical (3), views (3), hvac (2), agent (1), finishes (1), heating (1), io (1), network (1), shell (1), view2d (1), view3d (1) |
+| `typeOf` | `src/blocks/building/walls/wall-types.js` | electrical (4), plumbing (4), views (3), hvac (2), agent (1), finishes (1), heating (1), io (1), network (1), shell (1), view2d (1), view3d (1) |
 | `WALL_PRESETS` | `src/blocks/building/walls/wall-types.js` | shell (2), commands (1) |
 | `wallBaseOf` | `src/blocks/building/walls/wall-types.js` | shell (1) |
-| `byId` | `src/blocks/building/walls/walls.js` | electrical (17), plumbing (8), shell (8), mep (7), views (6), furniture (5), hvac (5), view3d (5), finishes (4), drafting (2), commands (1), heating (1), routing (1) |
+| `byId` | `src/blocks/building/walls/walls.js` | electrical (18), plumbing (8), shell (8), mep (7), views (6), furniture (5), hvac (5), view3d (5), finishes (4), drafting (2), commands (1), heating (1), routing (1) |
 | `clipX` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `clipY` | `src/blocks/building/walls/walls.js` | views (1) |
 | `coreRangeT` | `src/blocks/building/walls/walls.js` | — |
@@ -464,10 +464,10 @@
 | `src/blocks/building/walls/wall-tie.js` | 89 | How a wall meets the slabs |
 | `src/blocks/building/walls/wall-types.js` | 845 | Wall types: Knauf systems and layered walls, materials, finishes |
 | `src/blocks/building/walls/wall-xt.js` | 578 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
-| `src/blocks/building/walls/walls.js` | 2258 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
+| `src/blocks/building/walls/walls.js` | 2260 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 65 модулей, 35120 строк.
+Итого: 65 модулей, 35122 строк.
 <!-- auto:end -->
 
 ## Инварианты

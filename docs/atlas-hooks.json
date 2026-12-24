@@ -130,8 +130,8 @@
       },
       "title": "Ширина аппарата щита",
       "when": "Ширина аппарата щита",
-      "where": "electrical/panel.js",
-      "how": "`MODL[k].w` (модулей по 17,5; бывает 2,5) и `MODL[k].wv` (допустимые при выборе), свойство аппарата `m.wd`, читать только через `modW(m)` (`electrical/panel.js`); таблица источников — «База знаний Контур/10 Производители/Ширины аппаратов щита.md»; тест 1058; шины N / PE — исключение: ширину места даёт выбранная модель (`busPick` → `busModules`, `electrical/din-modules.js`), `wv` не используется. Тесты 1161, 1163",
+      "where": "electrical/din-kinds.js",
+      "how": "`DIN_KINDS[].w` (модулей по 17,5; бывает 2,5) и `wv` (допустимые при выборе), свойство аппарата `m.wd`, читать только через `modW(m)` (`electrical/panel.js`); таблица источников — «База знаний Контур/10 Производители/Ширины аппаратов щита.md»; тест 1058; шины N / PE — исключение: ширину места даёт выбранная модель (`busPick` → `busModules`, `electrical/din-modules.js`), `wv` не используется. Тесты 1161, 1163",
       "tests": [],
       "rules": [],
       "nav": true,
@@ -5792,7 +5792,7 @@
       },
       "title": "Фазы групп щита, провода по фазам, гребёнка N, вводные клеммы Feed-in, одна таблица цветов жил (2D = 3D)",
       "when": "трёхфазный ввод, распределение групп по L1/L2/L3, ручная фаза группы, перекос фаз, фаза провода и его цвет в 2D/3D, питание гребёнки по фазам, синяя гребёнка N над аппаратами 1P+N, клемма ввода на гребёнку",
-      "where": "src/blocks/routing/group-phases.js (`panelIs3ph`, `groupPhases`, `PHASE_HOOK`); electrical/elec-api.js `elecGroupPhase`; electrical/panel.js (`buildPanel`, `panelMain`, `panelCombRuns` — nx / skip, `panelTeethPhases`, `panelModPhases`, `phasesHTML`, `modPhaseHTML`, `panelChecks`, `comb3RowHTML(L, true)`); electrical/panel-wiring.js (`PANEL_CORE`, `PWNAME`, `panelCoreOf`, `autoWires` — ph / fi, `wirePhase`, `panelWires`, `feedInPoints`, `panelBoxes`, `pathBands`); electrical/comb-n.js (`COMBN`, `combWin`, `combNBox`, `combN3D`, `feedInBox`, `feedIn3D`, `combNSvg`, `feedInSvg`, `combNSpec`); electrical/panel-front.js (`pfTop`, `pfPhase`, `pfStyle`); din-modules.js `comb3D(..., skip)`; views/schemes.js `elecSchemeSvg`; ui/mep-dialog.js `groupPhaseCell`",
+      "where": "src/blocks/routing/group-phases.js (`panelIs3ph`, `groupPhases`, `PHASE_HOOK`); electrical/elec-api.js `elecGroupPhase`; electrical/panel.js (`buildPanel`, `panelMain`, `panelCombRuns` — nx / skip, `panelTeethPhases`, `panelModPhases`, `phasesHTML`, `modPhaseHTML`, `panelChecks`, `comb3RowHTML(L, true)`); electrical/panel-wiring.js (`PANEL_CORE`, `PWNAME`, `panelCoreOf`, `autoWires` — ph / fi, `wirePhase`, `panelWires`, `feedInPoints`, `panelBoxes`, `wireTube`, `PE_BAND`); electrical/comb-n.js (`COMBN`, `combWin`, `combNBox`, `combN3D`, `feedInBox`, `feedIn3D`, `combNSvg`, `feedInSvg`, `combNSpec`); electrical/panel-front.js (`pfTop`, `pfPhase`, `pfStyle`); din-modules.js `comb3D(..., skip)`; views/schemes.js `elecSchemeSvg`; ui/mep-dialog.js `groupPhaseCell`",
       "how": "Трёхфазность — первый вводной аппарат `mcb4` (до сборки — `S.x.panel.head.ph3`). Фаза группы: ручная `S.elec.groups[].ph` (1…3), иначе — зафиксированная гребёнкой 3P (`PHASE_HOOK.fixed` = `panelTeethPhases`: модуль i прогона → (i mod 3) + 1), иначе LPT по мощности (`groupStats`). Однофазная гребёнка при 3P-вводе режется по фазам (`panelCombRuns`). `autoWires`: ввод L1–L3 на полюса 0–2 вводного, провод питания автомата — от полюса фазы фидера, прогон под гребёнкой питается один раз на (источник, фаза) — `fi: true`; гребёнка N (`nx` — полюса N rcbo / mcb1n, `skip` — модули без фазного зуба) питается одним N. Цвет — `PANEL_CORE[panelCoreOf(w)]` и в `pfStyle`, и в `wires3D` (PE в 3D — зелёные полосы `pathBands`). Клеммы Feed-in — концы `fi`-проводов при `S.x.panel.feedIn === 'clamp'` (`feedInPoints`), в 3D над окном модели, в проверке коллизий — коробки `panelBoxes` (не помещаются под жёлобом при шаге рядов 125 мм). Размеры гребёнки N / клемм — промер (`COMBN`), шаг 17,5 мм — ABB BS9 1/12 NA. Тесты 1730–1734",
       "tests": [
         "1730-ph1-group-phases",
@@ -6076,6 +6076,24 @@
       "rules": [],
       "nav": true,
       "from": "pf1 (профили interior-center.kz), 2026-12-24"
+    },
+    {
+      "id": "nav-electrical-em1",
+      "target": {
+        "kind": "block",
+        "name": "electrical"
+      },
+      "title": "Новый аппарат или корпус электрощита — одной записью",
+      "when": "добавить аппарат щита (реле, модуль умного дома, блок питания), корпус щита, номинал, внутренний артикул ЭМ-… / ЭЩ-…, группу выбора, модель аппарата тяжёлая или с маркой",
+      "where": "src/blocks/electrical/din-kinds.js (`DIN_KINDS`, `DIN_GROUPS`, `dinArt`, `dinRole`), panel-boxes.js (`boxesOf`, `boxPick`, `boxArt`, `boxNicheOf`, `box3D`), din-modules.js (`dinModelOf`, `modelModule3D`, `dinTerminals`, `moduleSvg`, `dinSchemeSvg`), tools/sc-din.py",
+      "how": "Форма: строка таблицы tools/sc-din.py → `python3 -B tools/sc-din.py --only <id>` → `node tools/models.js`. Вид: запись `DIN_KINDS` (название без марки, группа, art / p / sfx, ширина 0,5 модуля, номиналы, клеммы, sch, m). Поведение в цепочке — поле role (main, head, sur, rcd, brk, nl, ph3, bus, blank), не проверка ключа. Клеммы — порты записи модели, загрузки сетки не ждут. Корпус: запись panelbox с meta.mount и meta.mod — сам попадает в выбор. Предел: 350 треугольников на модуль вблизи, 40 издали, корпус 1500",
+      "tests": [
+        "1970",
+        "1971"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "em1"
     }
   ]
 }

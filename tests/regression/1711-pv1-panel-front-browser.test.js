@@ -42,7 +42,9 @@
           bt.hidden = false;
           bt.click();
           await new Promise(r => setTimeout(r, 300));
-          const it = [...document.querySelectorAll('#mbmenu *')].find(e => e.children.length < 3 && /^Щит…/.test(e.textContent.trim()));
+          const it = [...document.querySelectorAll('#mbmenu *')].find(
+            e => e.children.length < 3 && /^Щит…/.test(e.textContent.trim())
+          );
           it.click();
           await new Promise(r => setTimeout(r, 800));
           return !!document.querySelector('#pnSvg');
@@ -59,11 +61,14 @@
             stops: s.querySelectorAll('.pnstop').length,
             comb: [...s.querySelectorAll('.pncomb text')].map(t => t.textContent),
             input: !!s.querySelector('.pnin'),
-            brand: [...s.querySelectorAll('text')].some(t => t.textContent === 'Merlin Gerin')
+            brand: [...s.querySelectorAll('text')].some(t => t.textContent.startsWith('ЭМ-'))
           };
         });
         ok(st.wires > 5 && st.tags === st.wires * 2, kind + ': two sleeves a wire: ' + JSON.stringify(st));
-        ok(st.stops >= 2 && st.comb.includes('1P') && st.input && st.brand, kind + ': stops, comb, input, maker: ' + JSON.stringify(st));
+        ok(
+          st.stops >= 2 && st.comb.includes('1P') && st.input && st.brand,
+          kind + ': stops, comb, input, maker: ' + JSON.stringify(st)
+        );
         await pg.locator('#pnSvg').screenshot({ path: path.join(OUT, `pv1-asm-${kind}.png`) });
       }
       // the drawing of modern (assembled when the tab opened) on a sheet: the print document and PDF
@@ -85,7 +90,18 @@
       await p2.pdf({ path: pdf, preferCSSPageSize: true, printBackground: true });
       ok(fs.statSync(pdf).size > 20000, 'the PDF of the sheet: ' + fs.statSync(pdf).size);
       try {
-        cp.execFileSync('pdftoppm', ['-png', '-r', '110', '-f', '1', '-l', '1', '-singlefile', pdf, path.join(OUT, 'pv1-pdf')]);
+        cp.execFileSync('pdftoppm', [
+          '-png',
+          '-r',
+          '110',
+          '-f',
+          '1',
+          '-l',
+          '1',
+          '-singlefile',
+          pdf,
+          path.join(OUT, 'pv1-pdf')
+        ]);
       } catch (e) {
         console.log('pdftoppm is not available: ' + e.message);
       }
@@ -93,7 +109,9 @@
       const drag = await pg.evaluate(() => {
         const s = document.querySelector('#pnSvg');
         const P_ = window.__kontur.S.x.panel;
-        const m = P_.mods.find(x => x.k === 'mcb1' && (x.g || []).length && x.row === 1) || P_.mods.filter(x => x.k === 'mcb1').slice(-1)[0];
+        const m =
+          P_.mods.find(x => x.k === 'mcb1' && (x.g || []).length && x.row === 1) ||
+          P_.mods.filter(x => x.k === 'mcb1').slice(-1)[0];
         const g = s.querySelector(`[data-mi="${m.id}"]`);
         const r = g.getBoundingClientRect();
         // the rail of row 1: the first rail rect of the drawing (y — the axis − 17.5)

@@ -62,6 +62,25 @@ function drawSurf(k, ctx, W, H, o) {
     ctx.fill();
     return;
   }
+  if (k === 'label') {
+    // the lines of the text from the top left: the first one large, as wide as the print
+    ctx.fillStyle = g8(255);
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgb(44,48,54)';
+    ctx.textBaseline = 'top';
+    let y = H * 0.06;
+    String(o.lab)
+      .split('|')
+      .forEach((t, i) => {
+        let f = Math.min(W / 3.6, H * 0.34) * (i ? 0.7 : 1);
+        ctx.font = `${i ? 500 : 700} ${f}px sans-serif`;
+        const w = ctx.measureText(t).width;
+        if (w > W * 0.92) ctx.font = `${i ? 500 : 700} ${(f *= (W * 0.92) / w)}px sans-serif`;
+        ctx.fillText(t, W * 0.04, y);
+        y += f * 1.25;
+      });
+    return;
+  }
   ctx.fillStyle = g8(k === 'tape' ? 245 : 235);
   ctx.fillRect(0, 0, W, H);
   if (k === 'plaster' || k === 'plain') {

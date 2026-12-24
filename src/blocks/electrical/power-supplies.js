@@ -17,6 +17,7 @@ import { DEVK, FAMS } from '../routing/index.js';
 import { cGrp, cR, esc, xRows } from '../uikit/index.js';
 import { pathPoly, seg, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
+import { dinArt } from './din-kinds.js';
 import { ceilAt } from './lights.js';
 import { TMK, TRK, trackMods, trackZ } from './tracks.js';
 
@@ -271,7 +272,7 @@ export function panelPsuModules() {
   return (psuPlan().byTarget.get('panel') || []).map(p => ({
     k: 'psu' + p.model.mod,
     r: `${p.U} В ${p.model.P} Вт`,
-    label: `${p.model.m}-${p.U} · ${p.cs.map(id => '№' + id).join(', ')}`
+    label: p.cs.map(id => '№' + id).join(', ')
   }));
 }
 
@@ -373,7 +374,7 @@ function eoutPanel(e) {
     if (ps)
       info += cR(
         'Блок питания',
-        `${ps.model.m}-${ps.U} (${ps.model.P} Вт), нагрузка ${Math.round((ps.load / ps.model.P) * 100)} %`
+        `${ps.target === 'panel' ? 'в щите, ' + ps.U + ' В' : ps.model.m + '-' + ps.U} (${ps.model.P} Вт), нагрузка ${Math.round((ps.load / ps.model.P) * 100)} %`
       );
     for (const i of P.issues.filter(i => i.id === e.id)) info += `<dt></dt><dd class="${i.lvl}">${esc(i.msg)}</dd>`;
   } else info += cR('Питание', `от группы ${e.group ?? '—'} (кабель 230 В как у розеточной линии)`);
@@ -492,7 +493,11 @@ export function psuSpec(put) {
       S_,
       'psu' + p.model.m + p.U,
       {
-        name: `Блок питания ${p.model.m}-${p.U} (${p.U} В, ${p.model.P} Вт)${p.target === 'panel' ? ' — в щите на DIN' : p.target === 'local' ? ' — у потребителя' : ' — в щитке БП'}`,
+        // the devices of the panel carry no maker (the rule of the owner of 2026-12-24): the internal article
+        name:
+          p.target === 'panel'
+            ? `Блок питания на DIN ${p.U} В ${p.model.P} Вт, ${dinArt({ k: 'psu' + p.model.mod, r: `${p.U} В ${p.model.P} Вт` })} — в щите`
+            : `Блок питания ${p.model.m}-${p.U} (${p.U} В, ${p.model.P} Вт)${p.target === 'local' ? ' — у потребителя' : ' — в щитке БП'}`,
         u: 'шт'
       },
       r => {

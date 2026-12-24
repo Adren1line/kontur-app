@@ -1,0 +1,135 @@
+{
+  "id": "em-kl-pe",
+  "section": "electrical",
+  "type": "din",
+  "brand": "уточнить",
+  "series": "",
+  "art": "уточнить",
+  "name": "Клемма заземления",
+  "source": "SolidCraft (tools/sc-din.py). DXF NSYTRV42PE: 6,2 × 47,5 × 47,6",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "near_a8b52c": {
+      "tag": "Клемма заземления"
+    },
+    "near_5d6166": {
+      "tag": "Клемма заземления"
+    },
+    "near_8f959b": {
+      "tag": "Клемма заземления"
+    },
+    "mid_a8b52c": {
+      "tag": "Клемма заземления"
+    },
+    "far_a8b52c": {
+      "tag": "Клемма заземления"
+    }
+  },
+  "parts": [
+    {
+      "id": "near",
+      "tag": "Клемма заземления",
+      "select": {
+        "mat": [
+          "near_a8b52c",
+          "near_5d6166",
+          "near_8f959b"
+        ]
+      }
+    },
+    {
+      "id": "mid",
+      "tag": "Клемма заземления",
+      "select": {
+        "mat": [
+          "mid_a8b52c"
+        ]
+      }
+    },
+    {
+      "id": "far",
+      "tag": "Клемма заземления",
+      "select": {
+        "mat": [
+          "far_a8b52c"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "mod": 0.5,
+    "poles": 1,
+    "w": 6.2,
+    "z": [
+      -23.8,
+      23.8
+    ],
+    "rail": {
+      "z": 0,
+      "y": 0,
+      "w": 35,
+      "h": 5.5
+    },
+    "fixed": true
+  },
+  "ports": [
+    {
+      "id": "t0",
+      "s": "terminal",
+      "d": 0,
+      "p": [
+        3.1,
+        -30,
+        22
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "align": false,
+      "mirrorX": false,
+      "n": "клемма верхняя 1: окно 4×6 мм",
+      "size": [
+        4,
+        6
+      ],
+      "depth": 8,
+      "pole": 0
+    },
+    {
+      "id": "b0",
+      "s": "terminal",
+      "d": 0,
+      "p": [
+        3.1,
+        -30,
+        -22
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "align": false,
+      "mirrorX": false,
+      "n": "клемма нижняя 1: окно 4×6 мм",
+      "size": [
+        4,
+        6
+      ],
+      "depth": 8,
+      "pole": 0
+    }
+  ]
+}

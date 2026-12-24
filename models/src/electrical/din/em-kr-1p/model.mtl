@@ -1,0 +1,15 @@
+newmtl near_f1f1ec
+Kd 0.9451 0.9451 0.9255
+d 1
+newmtl near_8f959b
+Kd 0.5608 0.5843 0.6078
+d 1
+newmtl near_2f8a4a
+Kd 0.1843 0.5412 0.2902
+d 1
+newmtl mid_f1f1ec
+Kd 0.9451 0.9451 0.9255
+d 1
+newmtl far_f1f1ec
+Kd 0.9451 0.9451 0.9255
+d 1

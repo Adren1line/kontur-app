@@ -14,10 +14,28 @@ setTimeout(() => {
       return a.every((v, i) => Math.abs(v - b[i]) < 0.02);
     };
     // the table: the colours of the sample of the owner
-    ok(PANEL_CORE.L1.col === '#f2b705' && PANEL_CORE.L2.col === '#1d1d1f' && PANEL_CORE.L3.col === '#e02020', 'L1 yellow, L2 black, L3 red');
-    ok(PANEL_CORE.N.col === '#1f6fd1' && PANEL_CORE.PE.col === '#f2cf3a' && PANEL_CORE.PE.alt === '#2e9e44' && PANEL_CORE.X.col === '#8b5a2b', 'N blue, PE yellow-green, control brown');
-    ok(Object.entries(PWNAME).every(([k, n]) => n === PANEL_CORE[k].n), 'the choice of the core takes the names of the table');
-    ok(panelCoreOf({ c: 'L', ph: 2 }) === 'L2' && panelCoreOf({ c: 'L' }) === 'L1' && panelCoreOf({ c: 'PE' }) === 'PE' && panelCoreOf({ c: 'zz' }) === 'X', 'the core of a wire');
+    ok(
+      PANEL_CORE.L1.col === '#f2b705' && PANEL_CORE.L2.col === '#1d1d1f' && PANEL_CORE.L3.col === '#e02020',
+      'L1 yellow, L2 black, L3 red'
+    );
+    ok(
+      PANEL_CORE.N.col === '#1f6fd1' &&
+        PANEL_CORE.PE.col === '#f2cf3a' &&
+        PANEL_CORE.PE.alt === '#2e9e44' &&
+        PANEL_CORE.X.col === '#8b5a2b',
+      'N blue, PE yellow-green, control brown'
+    );
+    ok(
+      Object.entries(PWNAME).every(([k, n]) => n === PANEL_CORE[k].n),
+      'the choice of the core takes the names of the table'
+    );
+    ok(
+      panelCoreOf({ c: 'L', ph: 2 }) === 'L2' &&
+        panelCoreOf({ c: 'L' }) === 'L1' &&
+        panelCoreOf({ c: 'PE' }) === 'PE' &&
+        panelCoreOf({ c: 'zz' }) === 'X',
+      'the core of a wire'
+    );
     // a three-phase panel: a 3P comb gives L1 L2 L3, a control wire by hand
     sample('flat');
     documentState.docVer++;
@@ -34,7 +52,10 @@ setTimeout(() => {
     documentState.docVer++;
     const W = panelWires();
     const cores = new Set(W.map(w => panelCoreOf(w)));
-    ok(['L1', 'L2', 'L3', 'N', 'PE', 'X'].every(k => cores.has(k)), 'every core is in the panel: ' + [...cores]);
+    ok(
+      ['L1', 'L2', 'L3', 'N', 'PE', 'X'].every(k => cores.has(k)),
+      'every core is in the panel: ' + [...cores]
+    );
     // 2D: the colour of every wire from the table
     const plan = pfPlan(panelLayout());
     for (const q of plan.wires) {
@@ -49,21 +70,43 @@ setTimeout(() => {
     for (const k of ['L1', 'L2', 'L3', 'N', 'PE', 'X']) {
       const ms = wires.filter(m => m.tag === 'Провод ' + k || m.tag === 'Провод ' + k + ' (свой)');
       ok(ms.length > 0, '3D: the wire ' + k);
-      ok(ms.some(m => sameCol(m.color, PANEL_CORE[k].col)), '3D: ' + k + ' is ' + PANEL_CORE[k].col);
-      ok(ms.every(m => sameCol(m.color, PANEL_CORE[k].col) || (PANEL_CORE[k].alt && sameCol(m.color, PANEL_CORE[k].alt))), '3D: ' + k + ' has no other colour');
+      ok(
+        ms.some(m => sameCol(m.color, PANEL_CORE[k].col)),
+        '3D: ' + k + ' is ' + PANEL_CORE[k].col
+      );
+      ok(
+        ms.every(
+          m => sameCol(m.color, PANEL_CORE[k].col) || (PANEL_CORE[k].alt && sameCol(m.color, PANEL_CORE[k].alt))
+        ),
+        '3D: ' + k + ' has no other colour'
+      );
     }
-    ok(wires.some(m => m.tag === 'Провод PE' && sameCol(m.color, PANEL_CORE.PE.alt)), '3D: the green bands of PE');
+    ok(
+      wires.some(m => m.tag === 'Провод PE' && sameCol(m.color, PANEL_CORE.PE.alt)),
+      '3D: the green bands of PE'
+    );
     // no colour of the old 3D table (L brown; its black of the other wires is the L2 of now)
     ok(!wires.some(m => sameCol(m.color, '#7a4a24')), '3D: the old brown L is gone');
-    // the bands: a piece every 2 · 12 mm along the path
-    const bands = pathBands(
+    // the bands (em1): the tube of PE is cut into pieces of 24 mm of the two colours by turns — no second tube over it
+    const mb = MB();
+    wireTube(
+      mb,
       [
         [0, 0, 0],
-        [0, 0, 60]
+        [0, 0, 96]
       ],
-      12
+      1.7,
+      ['#f2cf3a', '#2e9e44'],
+      6
     );
-    ok(bands.length === 3 && bands[1][0][2] === 24 && bands[1][1][2] === 36, 'the bands of PE: ' + JSON.stringify(bands));
+    const bd = mb
+      .meshes()
+      .map(m => [
+        m.pos.length / 9,
+        Math.min(...m.pos.filter((_, i) => i % 3 === 2)),
+        Math.max(...m.pos.filter((_, i) => i % 3 === 2))
+      ]);
+    ok(JSON.stringify(bd) === '[[24,0,72],[24,24,96]]', 'the bands of PE: ' + JSON.stringify(bd));
     console.log('ALL OK');
   } catch (err) {
     console.log('ERR', err.stack);

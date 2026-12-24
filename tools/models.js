@@ -543,7 +543,7 @@ function buildModel(dir, J) {
       align: !!p.align,
       mirrorX: !!p.mirrorX,
       n: p.n,
-      // the wire window of a DIN device (tools/din-terminals.js): box across x / along y, depth of the pit, pole index
+      // the wire window of a DIN device: box across x / along y, depth of the pit, pole index
       ...(p.size ? { size: p.size, depth: p.depth, pole: p.pole } : {})
     }))
   };
@@ -583,7 +583,14 @@ export const LIBPACKS = ${JSON.stringify(packs, null, 2)};
 function packModels(models, recs, cap = PACK_RAW) {
   const rawOf = new Map(models.map(m => [m.id, m.rawBuf]));
   const groups = new Map();
-  for (const r of [...recs].sort((a, b) => a.section.localeCompare(b.section) || a.type.localeCompare(b.type) || a.brand.localeCompare(b.brand) || a.series.localeCompare(b.series) || a.id.localeCompare(b.id))) {
+  for (const r of [...recs].sort(
+    (a, b) =>
+      a.section.localeCompare(b.section) ||
+      a.type.localeCompare(b.type) ||
+      a.brand.localeCompare(b.brand) ||
+      a.series.localeCompare(b.series) ||
+      a.id.localeCompare(b.id)
+  )) {
     const k = r.section + '/' + r.type;
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(r);
@@ -695,7 +702,8 @@ function checkPacks(dir, recs, tab) {
       continue;
     }
     if (raw.length !== tab[name].n) bad.push(`${name}: length ${raw.length} ≠ ${tab[name].n}`);
-    if (crypto.createHash('sha256').update(raw).digest('hex').slice(0, 16) !== tab[name].h) bad.push(`${name}: hash differs`);
+    if (crypto.createHash('sha256').update(raw).digest('hex').slice(0, 16) !== tab[name].h)
+      bad.push(`${name}: hash differs`);
     let end = 0;
     for (const r of (byPack.get(name) || []).sort((a, b) => a.o - b.o)) {
       if (r.o < end) bad.push(`${r.id}: overlaps the previous model in ${name}`);
@@ -722,7 +730,8 @@ function checkPacks(dir, recs, tab) {
       else {
         let kb = fs.readFileSync(kf);
         if (kb[0] === 0x1f && kb[1] === 0x8b) kb = zlib.gunzipSync(kb);
-        if (Buffer.compare(kb, raw.subarray(r.o, r.o + r.n)) !== 0) bad.push(`${r.id}: the .kmb differs from its place in ${name}`);
+        if (Buffer.compare(kb, raw.subarray(r.o, r.o + r.n)) !== 0)
+          bad.push(`${r.id}: the .kmb differs from its place in ${name}`);
       }
       if (H.id !== r.id) bad.push(`${r.id}: the header of ${name}+${r.o} is of ${H.id}`);
       if (H.tris !== r.tris) bad.push(`${r.id}: ${H.tris} triangles in the pack, ${r.tris} in the database`);
@@ -744,14 +753,17 @@ async function main() {
     const m = /export const LIBPACKS = (\{[\s\S]*?\n\});/.exec(fs.readFileSync(DB, 'utf8'));
     const cur = m ? new Function('return ' + m[1])() : {}; // our own generated module (prettier unquotes the keys)
     const bad = [];
-    if (JSON.stringify(cur) !== JSON.stringify(tab)) bad.push('LIBPACKS of model-db.js differs from the build: run node tools/models.js');
+    if (JSON.stringify(cur) !== JSON.stringify(tab))
+      bad.push('LIBPACKS of model-db.js differs from the build: run node tools/models.js');
     if (!fs.existsSync(outDir)) bad.push(outDir + ' does not exist: run node tools/models.js');
     else bad.push(...checkPacks(outDir, recs, tab));
     if (bad.length) {
       console.error(bad.slice(0, 30).join('\n') + (bad.length > 30 ? `\n… ${bad.length - 30} more` : ''));
       process.exit(1);
     }
-    console.log('models: ' + recs.length + ' model(s) in ' + packs.length + ' pack(s), all places, lengths and hashes agree');
+    console.log(
+      'models: ' + recs.length + ' model(s) in ' + packs.length + ' pack(s), all places, lengths and hashes agree'
+    );
     return;
   }
   let dbText = db;
@@ -772,7 +784,13 @@ async function main() {
     return;
   }
   for (const p of writePacks(packs, outDir, models))
-    console.log(`${path.relative(ROOT, outDir)}/${p.name}.pak.txt`, Math.round(p.gz / 1024), 'KB (raw', Math.round(p.raw / 1024), 'KB)');
+    console.log(
+      `${path.relative(ROOT, outDir)}/${p.name}.pak.txt`,
+      Math.round(p.gz / 1024),
+      'KB (raw',
+      Math.round(p.raw / 1024),
+      'KB)'
+    );
   console.log(models.length, 'models,', packs.length, 'packs');
   if (!args.includes('--no-db') && fs.readFileSync(DB, 'utf8') !== dbText) fs.writeFileSync(DB, dbText);
 }

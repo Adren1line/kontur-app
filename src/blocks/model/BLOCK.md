@@ -19,7 +19,7 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.ents` | building 101, electrical 93, plumbing 69, hvac 50, shell 25, views 23, samples 22, drafting 19, io 14, view3d 13, view2d 11, agent 9, assembly 7, commands 7, finishes 7, furniture 6, heating 4, mep 3, spec 3, routing 2, checks 1, network 1 | — |
+| `S.ents` | building 101, electrical 94, plumbing 69, hvac 50, shell 25, views 23, samples 22, drafting 19, io 14, view3d 13, view2d 11, agent 9, assembly 7, commands 7, finishes 7, furniture 6, heating 4, mep 3, spec 3, routing 2, checks 1, network 1 | — |
 | `S.layers` | shell 17, views 9, drafting 7, io 3, samples 2, building 1 | — |
 | `S.cur` | shell 5, drafting 2 | — |
 | `S.sel` | shell 20, drafting 13, views 11, commands 9, view3d 7, view2d 6, building 5, electrical 3, io 2, mep 2, assembly 1 | — |

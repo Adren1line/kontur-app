@@ -52,7 +52,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `angIn` | 36 | э | (drafting 3, model 1, view2d 1) |
 | `fmt` | 37 | э | (building 20, shell 12, views 10, drafting 7, finishes 7, hvac 6, plumbing 6, electrical 3, commands 2, network 2, routing 2, furniture 1, uikit 1, view2d 1, view3d 1) |
 | `fmtMoney` | 41 | э | (shell 1) |
-| `plural` | 51 | э | The form of a Russian noun agreeing with a number: 1, 21, 101 … → one; 2–4, 22–24 … → few; 0, 5–20, 11–14, 25 … → many; a fractional number… (electrical 10, building 8, plumbing 7, furniture 4, shell 4, views 4, finishes 3, hvac 3, io 3, network 3, mep 2, catalog 1, drafting 1, heating 1, routing 1, spec 1) |
+| `plural` | 51 | э | The form of a Russian noun agreeing with a number: 1, 21, 101 … → one; 2–4, 22–24 … → few; 0, 5–20, 11–14, 25 … → many; a fractional number… (electrical 9, building 8, plumbing 7, furniture 4, shell 4, views 4, finishes 3, hvac 3, io 3, network 3, mep 2, catalog 1, drafting 1, heating 1, routing 1, spec 1) |
 | `fmtNum` | 65 | э | A number for people: fixed digits after a decimal comma («2,5»); a value that rounds to zero loses its minus (building 16, electrical 11, finishes 9, shell 5, hvac 4, furniture 3, plumbing 3, views 3, drafting 1, heating 1, io 1, network 1, view2d 1) |
 | `clamp` | 70 | э | (building 10, electrical 8, drafting 5, plumbing 4, shell 3, commands 2, finishes 2, hvac 2, io 2, view2d 2, furniture 1, routing 1, view3d 1) |
 | `segPt` | 71 | э | (building 13, plumbing 11, electrical 8, hvac 5, finishes 4, drafting 3, furniture 3, network 3, commands 2, assembly 1, io 1, model 1, shell 1, view2d 1, views 1) |
@@ -98,7 +98,7 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `ringBasis` | 61 | — | A basis (e1, e2) across the unit axis u, right-handed with u (e1 × e2 = u): the rings of the sweeps below |
 | `ringBand` | 75 | э | A thin ring on a round pipe (a bead, a tape): a surface of revolution about the axis through c along the unit vector u with the profile pro… (hvac 1) |
 | `helixRidge` | 104 | э | A raised helical strip on a round pipe (the spiral seam): from the distance t0 to t1 along the axis from a (unit u), one turn per pitch, n… (hvac 1) |
-| `extrude` | 135 | э | A straight extrusion of a closed section along a line: map(s, x, y) gives the 3D point of section point (x, y) at the distance s; the secti… (building 2, electrical 1, finishes 1) |
+| `extrude` | 135 | э | A straight extrusion of a closed section along a line: map(s, x, y) gives the 3D point of section point (x, y) at the distance s; the secti… (building 2, finishes 1) |
 | `earClip` | 158 | — | Triangles [i, j, k] (indices) of a simple counter-clockwise polygon [[x, y], …] by ear clipping |
 | `extrudeLoops` | 191 | — | A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and the hole ar… |
 | `mitreRing` | 273 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
@@ -110,7 +110,7 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `tagRuns` | 1638 | — | The runs [[group, first triangle, count], …] of the triangles by their groups |
 | `lodCells` | 1656 | — | Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL |
 
-### src/core/surface.js (136 строк)
+### src/core/surface.js (138 строк)
 
 The surface of a material in 3D: a plain descriptor `{ k, fin, … }` that a mesh group carries (MB.surf), without three.js
 
@@ -118,15 +118,15 @@ The surface of a material in 3D: a plain descriptor `{ k, fin, … }` that a mes
 |---|---|---|---|
 | `FIN_MODES` | 10 | э | Finishes of a surface: name and the parameters of the material (roughness, strength of the reflection of the surroundings) (finishes 3) |
 | `surfFin` | 16 | э | The finish named f, or the one of the kind k when f is not a finish (finishes 1) |
-| `rotN` | 41 | — | Quarter-turn-free normalisation of a turn: degrees in 0…359 (an integer, so that planks of one direction share a group) |
-| `finOk` | 43 | — | True for a plain finish name |
-| `surfDesc` | 53 | э | A descriptor of a surface: kind k, finish fin (the default of the kind when absent), the turn rot of the texture (degrees), the period sz [… (finishes 3, building 2, electrical 1) |
-| `surfPer` | 68 | — | The period of the texture of a descriptor in mm: its own size, else the default of the kind |
-| `surfKey` | 70 | в | The key of a descriptor: equal keys — one group of a mesh and one material (the origin of the UV is not in it) |
-| `surfSpec` | 78 | э | The parameters of the material of a descriptor: roughness, strength of the reflection of the surroundings, the key of the texture (kind, pe… (view3d 1) |
-| `surfUV` | 104 | в | UV of the point of a plane: (a, b) in mm from the origin of the surface, turned by rot degrees, in periods of the texture |
-| `surfAxis` | 119 | в | The plane of a triangle in the frame of the builder: which two coordinates make the UV (the dominant axis of the normal): 2 — the plan (x,… |
-| `surfHash` | 132 | э | Hash of a string to an unsigned 32-bit integer (the seed of a texture, the choice of a variant of a tile) (finishes 2, view3d 1) |
+| `rotN` | 43 | — | Quarter-turn-free normalisation of a turn: degrees in 0…359 (an integer, so that planks of one direction share a group) |
+| `finOk` | 45 | — | True for a plain finish name |
+| `surfDesc` | 55 | э | A descriptor of a surface: kind k, finish fin (the default of the kind when absent), the turn rot of the texture (degrees), the period sz [… (finishes 3, building 2, electrical 2) |
+| `surfPer` | 70 | — | The period of the texture of a descriptor in mm: its own size, else the default of the kind |
+| `surfKey` | 72 | в | The key of a descriptor: equal keys — one group of a mesh and one material (the origin of the UV is not in it) |
+| `surfSpec` | 80 | э | The parameters of the material of a descriptor: roughness, strength of the reflection of the surroundings, the key of the texture (kind, pe… (view3d 1) |
+| `surfUV` | 106 | в | UV of the point of a plane: (a, b) in mm from the origin of the surface, turned by rot degrees, in periods of the texture |
+| `surfAxis` | 121 | в | The plane of a triangle in the frame of the builder: which two coordinates make the UV (the dominant axis of the normal): 2 — the plan (x,… |
+| `surfHash` | 134 | э | Hash of a string to an unsigned 32-bit integer (the seed of a texture, the choice of a variant of a tile) (finishes 2, view3d 1) |
 
 ### src/core/profile.js (301 строк)
 

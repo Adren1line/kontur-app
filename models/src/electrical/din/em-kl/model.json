@@ -1,0 +1,142 @@
+{
+  "id": "em-kl",
+  "section": "electrical",
+  "type": "din",
+  "brand": "уточнить",
+  "series": "",
+  "art": "уточнить",
+  "name": "Клеммы на DIN-рейку, 3 шт.",
+  "source": "SolidCraft (tools/sc-din.py). DXF NSYTRV42: 6,2 × 47,5 × 47,6",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "materials": {
+    "near_8f979e": {
+      "tag": "Клеммы на DIN-рейку, 3 шт."
+    },
+    "near_5d6166": {
+      "tag": "Клеммы на DIN-рейку, 3 шт."
+    },
+    "near_8f959b": {
+      "tag": "Клеммы на DIN-рейку, 3 шт."
+    },
+    "mid_8f979e": {
+      "tag": "Клеммы на DIN-рейку, 3 шт."
+    },
+    "near_a8b52c": {
+      "tag": "Клеммы на DIN-рейку, 3 шт."
+    },
+    "mid_a8b52c": {
+      "tag": "Клеммы на DIN-рейку, 3 шт."
+    },
+    "far_8f979e": {
+      "tag": "Клеммы на DIN-рейку, 3 шт."
+    }
+  },
+  "parts": [
+    {
+      "id": "near",
+      "tag": "Клеммы на DIN-рейку, 3 шт.",
+      "select": {
+        "mat": [
+          "near_8f979e",
+          "near_5d6166",
+          "near_8f959b",
+          "near_a8b52c"
+        ]
+      }
+    },
+    {
+      "id": "mid",
+      "tag": "Клеммы на DIN-рейку, 3 шт.",
+      "select": {
+        "mat": [
+          "mid_8f979e",
+          "mid_a8b52c"
+        ]
+      }
+    },
+    {
+      "id": "far",
+      "tag": "Клеммы на DIN-рейку, 3 шт.",
+      "select": {
+        "mat": [
+          "far_8f979e"
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "mod": 1,
+    "poles": 1,
+    "w": 17.5,
+    "z": [
+      -23,
+      23
+    ],
+    "rail": {
+      "z": 0,
+      "y": 0,
+      "w": 35,
+      "h": 5.5
+    }
+  },
+  "ports": [
+    {
+      "id": "t0",
+      "s": "terminal",
+      "d": 0,
+      "p": [
+        3,
+        -30,
+        22
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "align": false,
+      "mirrorX": false,
+      "n": "клемма верхняя 1: окно 4×6 мм",
+      "size": [
+        4,
+        6
+      ],
+      "depth": 8,
+      "pole": 0
+    },
+    {
+      "id": "b0",
+      "s": "terminal",
+      "d": 0,
+      "p": [
+        3,
+        -30,
+        -22
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "align": false,
+      "mirrorX": false,
+      "n": "клемма нижняя 1: окно 4×6 мм",
+      "size": [
+        4,
+        6
+      ],
+      "depth": 8,
+      "pole": 0
+    }
+  ]
+}

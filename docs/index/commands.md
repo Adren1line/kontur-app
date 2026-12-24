@@ -192,7 +192,7 @@
 | `ШУМОГЛУШИТЕЛЬ` | шумоглушитель, глушитель, csr, silencer | silencer | Шумоглушитель | Климат → Оборудование → «Глушитель» | `mkHvu()` | src/blocks/hvac/air-units.js:2772 | hvac | src/blocks/hvac/air-units.js:3215 |
 | `ЩИТ / КОРОБКА` | eq, щит, коробка | eq | Щит, распаячная коробка | Электрика → Щит и кабели → «Щит» | `mkDevice()` | src/blocks/commands/commands.js:1002 | commands | src/blocks/commands/commands.js:2070 |
 | `ЩИТСБОР` | щитсбор, panelb | panel | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов | — | `openMEP()` | src/ui/mep-dialog.js:90 | shell | src/ui/mep-dialog.js:406 |
-| `ЭЛЕКТРОВЫВОД` | eout, вывод, электровывод | eout | Электровывод 230 / 24 / 48 В | Электрика → Устройства → «Вывод» | `mkDevice()` | src/blocks/commands/commands.js:1002 | electrical | src/blocks/electrical/power-supplies.js:553 |
+| `ЭЛЕКТРОВЫВОД` | eout, вывод, электровывод | eout | Электровывод 230 / 24 / 48 В | Электрика → Устройства → «Вывод» | `mkDevice()` | src/blocks/commands/commands.js:1002 | electrical | src/blocks/electrical/power-supplies.js:558 |
 | `ЭЛЛИПС` | el, ellipse, эл, эллипс | ellipse | Эллипс | — | `mkEllipse` | src/blocks/drafting/draw-commands.js:95 | drafting | src/blocks/drafting/draw-commands.js:546 |
 | `ЭТАЖИ` | level, lv, этаж, этажи | level | Этажи: отметки, добавить, переключить | Архитектура → Этажи и плиты → «Этажи» | `openLevels()` | src/blocks/building/slabs/levels.js:457 | building | src/blocks/building/slabs/levels.js:550 |
 

@@ -3360,5 +3360,15 @@
   "1961-ct1-frame-parts-browser.test.js": [
     "building",
     "view3d"
+  ],
+  "1970-em1-panel-kinds.test.js": [
+    "electrical",
+    "catalog",
+    "routing"
+  ],
+  "1971-em1-panel-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
   ]
 }

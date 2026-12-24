@@ -29,7 +29,7 @@ function boxNiche(e) {
   const K = DEVK[e.kind] || {};
   if (K.mount !== 'wall') return null;
   if (e.kind === 'panel') {
-    const D = panelDims();
+    const D = panelDims(e);
     if (!D.fl) return null;
     return {
       hw: D.niche.W / 2,

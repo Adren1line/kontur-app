@@ -99,24 +99,25 @@ Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes
 
 Объявлений верхнего уровня нет.
 
-### src/blocks/routing/panel-designations.js (103 строк)
+### src/blocks/routing/panel-designations.js (71 строк)
 
 Position designations of the panel apparatus (ГОСТ 2.710, through numbering over the panel): one source for the single-line diagram and the list of the apparat…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `planMods` | 52 | — | The modules «Собрать щит» puts for the groups, in its order (without power supplies and buses): [{ id, k, g }] |
-| `panelDesignations` | 78 | э | Designations of the panel apparatus, numbered through the panel in the order of the modules: QF1, QF2…, QD1…, FV1… Returns { byMod: Map(mod… (electrical 1, views 1) |
+| `moduleDes` | 16 | э | Sets the letters of the designations by the kinds of devices (electrical 1) |
+| `planMods` | 20 | — | The modules «Собрать щит» puts for the groups, in its order (without power supplies and buses): [{ id, k, g }] |
+| `panelDesignations` | 46 | э | Designations of the panel apparatus, numbered through the panel in the order of the modules: QF1, QF2…, QD1…, FV1… Returns { byMod: Map(mod… (electrical 1, views 1) |
 
-### src/blocks/routing/group-phases.js (76 строк)
+### src/blocks/routing/group-phases.js (77 строк)
 
 The phases of the groups of the panel (TASK-ph1, owner 2026-12-20): with a three-phase input every single-phase group sits on L1, L2 or L3
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `PHASE_HOOK` | 17 | э | The hooks of the phases: `fixed()` — the groups whose phase the assembly fixes (a breaker under a 3P comb takes the phase of its tooth: Map… (electrical 1) |
-| `panelIs3ph` | 23 | э | Is the input of the panel three-phase: the first input device of the assembly is the breaker 3P+N (`mcb4`), or — before the panel is assemb… (electrical 1) |
-| `groupPhases` | 40 | э | The phases of the groups (electrical 1, shell 1, views 1) |
+| `PHASE_HOOK` | 18 | э | The hooks of the phases: `fixed()` — the groups whose phase the assembly fixes (a breaker under a 3P comb takes the phase of its tooth: Map… (electrical 1) |
+| `panelIs3ph` | 24 | э | Is the input of the panel three-phase: the first input device of the assembly is a three-phase one (`PHASE_HOOK.main`), or — before the pan… (electrical 1) |
+| `groupPhases` | 41 | э | The phases of the groups (electrical 1, shell 1, views 1) |
 
 ### src/blocks/routing/flow-path.js (434 строк)
 

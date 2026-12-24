@@ -33,6 +33,8 @@ const SURF_KINDS = {
   tape: { fin: 'mat', per: [30, 30] },
   // heads of the screws along a stud: a strip 10 mm wide, a dot per period (alpha), the pitch is set by the caller (sz)
   screws: { fin: 'semi', per: [10, 60], alpha: true },
+  // a text printed on a face (a device of the panel): `lab` — lines through «|», the period is the size of the print
+  label: { fin: 'mat', per: [14, 18] },
   // the glass face of a device: no texture, a reflection of the surroundings; a sign of its screen: it shines in its own colour
   glass: { fin: 'gloss', per: [600, 600], flat: true, env: 3 },
   lit: { fin: 'mat', per: [600, 600], flat: true, lit: true }

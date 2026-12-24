@@ -870,14 +870,14 @@ export function drawDev(e, color, o = {}) {
       const Dm = panelDims();
       const hw = Dm.W / 2;
       const q = Dm.fl
-        ? [L(-hw, 0), L(hw, 0), L(hw, -(Dm.D - 2)), L(-hw, -(Dm.D - 2))]
+        ? [L(-hw, 0), L(hw, 0), L(hw, Dm.frame.t - Dm.D), L(-hw, Dm.frame.t - Dm.D)]
         : [L(-hw, 0), L(hw, 0), L(hw, Dm.D), L(-hw, Dm.D)];
       if (Dm.fl) ctx.setLineDash([6, 3]);
       poly(q);
       ctx.setLineDash([]);
       if (Dm.fl) {
         const fw = Dm.frame.W / 2;
-        poly([L(-fw, 0), L(fw, 0), L(fw, 12), L(-fw, 12)]);
+        poly([L(-fw, 0), L(fw, 0), L(fw, Dm.frame.t), L(-fw, Dm.frame.t)]);
       }
       ctx.globalAlpha *= 0.35;
       poly(q, true);

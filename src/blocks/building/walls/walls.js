@@ -12,7 +12,7 @@ import { MB } from '../../../core/mesh.js';
 import { query } from '../../../core/query.js';
 import { surfDesc } from '../../../core/surface.js';
 import { XT } from '../../../core/xt.js';
-import { panelLayout } from '../../electrical/index.js';
+import { panelDims } from '../../electrical/index.js';
 import { zoneCalc, zoneRects } from '../../finishes/index.js';
 import { hygGeo, instGeo, mixerGeo, shsGeo, vtOf } from '../../plumbing/index.js';
 import { devF } from '../../routing/index.js';
@@ -752,13 +752,15 @@ function wallOpeningNiches(w) {
     if (e.type === 'dev' && e.kind === 'panel') {
       let L;
       try {
-        L = panelLayout();
+        L = panelDims(e);
       } catch (err) {
         continue;
       }
       if (!L.fl) continue;
-      const z0 = (e.z || 1700) - L.H / 2;
-      add_(e, e.p, L.W / 2, z0, z0 + L.H, L.D, 'Ниша под встраиваемый щит', Math.sign(dot(devF(e), wi.n)) || 1);
+      // the niche by the drawing of the enclosure: the one of masonry or of a frame wall
+      const N = L.niche,
+        z0 = (e.z || 1700) - N.H / 2;
+      add_(e, e.p, N.W / 2, z0, z0 + N.H, N.D, 'Ниша под встраиваемый щит', Math.sign(dot(devF(e), wi.n)) || 1);
     } else if (e.type === 'fix') {
       const fz = e.z || 0,
         fs = Math.sign(dot(devF(e), wi.n)) || 1;
