@@ -192,14 +192,14 @@
 | 57 | (встроена) | src/blocks/plumbing/asm-sewer.js:287 | plumbing |
 | 60 | (встроена) | src/blocks/furniture/cabinets.js:1052 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:540 | building |
-| 62 | (встроена) | src/blocks/electrical/devices.js:423 | electrical |
+| 62 | (встроена) | src/blocks/electrical/devices.js:424 | electrical |
 | 64 | (встроена) | src/blocks/hvac/air-units.js:1910 | hvac |
 | 70 | (встроена) | src/app/migrate.js:31 | model |
 | 89 | (встроена) | src/blocks/building/walls/walls.js:2243 | building |
 | 90 | syncWalls (src/blocks/building/walls/walls.js:602) | src/blocks/building/walls/walls.js:2253 | building |
 | 95 | (встроена) | src/app/migrate.js:52 | model |
 | 96 | (встроена) | src/blocks/electrical/lights.js:81 | electrical |
-| 97 | (встроена) | src/blocks/electrical/devices.js:427 | electrical |
+| 97 | (встроена) | src/blocks/electrical/devices.js:428 | electrical |
 
 ## События bus
 

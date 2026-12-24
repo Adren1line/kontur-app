@@ -16,7 +16,7 @@ import { boxMarkOf, devBackbox } from './backboxes.js';
 import { btFrom, btLeave, btOnSet, btPanel } from './bticino.js';
 import { SERIES, blkNorm, blkSeriesRows, defBlk, framePal, serKey } from './device-series.js';
 import { mech44Art } from './frame-models.js';
-import { defVers, mechRec, mechVersions, postVersions } from './mech-models.js';
+import { defVers, mechRec, mechVersions, postVersions, unMono } from './mech-models.js';
 import { isLight, lightKeyOf, switchKeys } from './wiring.js';
 
 /* ---------- modular wiring devices: frame + mechanisms + back boxes ---------- */
@@ -189,6 +189,7 @@ export function onBlockFieldSet(e, p, v) {
     }
     b.mods.length = n;
     for (const i of Object.keys(b.vers || {})) if (+i >= n) delete b.vers[i];
+    unMono(b);
   }
   if (p.startsWith('blk.mods.')) {
     // another mechanism — its first article

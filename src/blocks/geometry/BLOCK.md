@@ -112,7 +112,7 @@
 | `slabCut` | `src/core/solids.js` | furniture (2), plumbing (1) |
 | `slabXY` | `src/core/solids.js` | building (1), furniture (1), views (1) |
 | `FIN_MODES` | `src/core/surface.js` | finishes (3) |
-| `surfDesc` | `src/core/surface.js` | finishes (3), building (2) |
+| `surfDesc` | `src/core/surface.js` | finishes (3), building (2), electrical (1) |
 | `surfFin` | `src/core/surface.js` | finishes (1) |
 | `surfHash` | `src/core/surface.js` | finishes (2), view3d (1) |
 | `surfSpec` | `src/core/surface.js` | view3d (1) |
@@ -154,9 +154,9 @@
 | `src/core/profile.js` | 265 | Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e… |
 | `src/core/sanity.js` | 91 | Limits of numbers and the checks of a project's shape: coordinates and sizes are bounded (no Infinity, NaN or 1e300 gets into the document), and a project that… |
 | `src/core/solids.js` | 165 | Generic solids: prisms from polygons, slabs, rounded treads |
-| `src/core/surface.js` | 131 | The surface of a material in 3D: a plain descriptor `{ k, fin, … }` that a mesh group carries (MB.surf), without three.js |
+| `src/core/surface.js` | 136 | The surface of a material in 3D: a plain descriptor `{ k, fin, … }` that a mesh group carries (MB.surf), without three.js |
 
-Итого: 8 модулей, 3037 строк.
+Итого: 8 модулей, 3042 строк.
 <!-- auto:end -->
 
 ## Инварианты

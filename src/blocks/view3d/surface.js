@@ -258,7 +258,13 @@ export function surfMat(rgb, op, d, base) {
     m.transparent = false;
     m.polygonOffsetFactor = -1;
   }
-  const tex = surfTexture(d, spec);
+  if (spec.lit) {
+    // its own light: the colour as it is in any light of the scene
+    m.emissive = m.color.clone();
+    m.color.multiplyScalar(0.12);
+    m.emissiveIntensity = 0.95;
+  }
+  const tex = spec.flat ? null : surfTexture(d, spec);
   if (tex) {
     m.map = tex;
     if (spec.bump && !d.pic) {

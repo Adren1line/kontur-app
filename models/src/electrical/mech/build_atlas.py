@@ -16,6 +16,7 @@ for p in (os.path.join(HERE, '..', 'backbox'), HERE, os.environ.get('MECH', HERE
     sys.path.insert(0, p)
 import solidcraft as sc  # noqa: E402
 from build_backbox import poly, rd, rrect  # noqa: E402
+import screens  # noqa: E402
 from build_mech import Solid as Solid0, Mesh as Mesh0, arcpts, ribbon, rngpts, rot, slot_outline  # noqa: E402
 
 F = 55.5                                                      # накладка [Ч]
@@ -737,21 +738,27 @@ def m_dimmer(B, W):
 
 
 def m_thermo(B, W):
-    """Термостат 10 А ATN••35: C 51,5, D 48, E 17,9 [Ч]; ручка Ø31,8, шкала 5…45, два индикатора [Ф]."""
+    """Термостат 10 А ATN••35: C 51,5, D 48, E 17,9 [Ч]; ручка, кольцо со ступенькой, рельефная шкала 5…45 в цвет лица, два индикатора [Ф — с. 64, рисунок — с. 190]."""
     f = 11
     cover(B, f)
-    B.cut('cover', B.cyl(0, 0, 17.4, -13, -8))
-    t = B.cyl(0, 0, 17.8, -f - .4, -5)
-    B.cut(t, B.cyl(0, 0, 16.6, -13, -6.4))
+    B.cut('cover', B.cyl(0, 0, 17.2, -13, -8))
+    t = B.cone(0, 0, 17.9, 18.3, -f - .7, -f - .2)              # кольцо вокруг ручки: скат, полка и внутренняя ступенька [Ф]
+    B.join(t, B.cyl(0, 0, 18.3, -f - .25, -5))
+    B.cut(t, B.cyl(0, 0, 17.4, -13, -f - .25), B.cyl(0, 0, 16.9, -13, -6.4))
     B.join('cover', t)
     B.cut('cover', *[B.prism_y(rrect(x, -18.8, 12.2, 1.6, .75), -12, -10.4) for x in (-12.2, 12.2)])
     P = [('cover', 'cover')]
-    k = B.cyl(0, 0, 15.9, -17.2, -6.8, 'knob')
-    B.join(k, B.cone(0, 0, 15.2, 15.9, -17.9, -17.2))
+    k = B.cyl(0, 0, 16, -17.2, -9.95, 'knob')
+    B.join(k, B.cone(0, 0, 15.4, 16, -17.9, -17.2))
+    B.cut(k, B.prism_y(poly(ribbon([(-11.6, -6.9), (-8.4, -5.0)], 1.1)), -18.5, -17.3))
     P.append((k, 'knob'))
-    P.append(stroke(B, [(-10.6, -6.4), (-7.9, -4.7)], .8, -17.9, 'dot'))
-    for s, x, z in (('5', -17, -11), ('10', -21.1, 0), ('15', -18.9, 10.8), ('20', -11.5, 18.3), ('25', 0, 21.4), ('30', 11.6, 18.3), ('35', 18.7, 10.8), ('40', 21.2, 0), ('45', 17.4, -11)):
-        P += text(B, s, x, z, 3.2, -f, w=.13, gap=.18)
+    P.append(stroke(B, [(-11.55, -6.87), (-8.45, -5.03)], 1.05, -17.38, 'dot'))   # дно углубления
+    P.append((B.cyl(0, 0, 16.85, -9.9, -6.3), 'cav'))         # тёмная щель 0,9 вокруг ручки [Ф]
+    r = B.prism_y(rrect(0, 0, 56.3, 56.3, 1.5), -2.68, -2.62, 'slit')   # дно щели между накладкой и рамкой: сквозь неё не видно коробки [У]
+    B.cut(r, B.prism_y(rrect(0, 0, 55.6, 55.6, 1.2), -3, -2))
+    P.append((r, 'slit'))
+    for s, x, z in (('5', -17.6, -11), ('10', -21.7, 0), ('15', -19.3, 11), ('20', -11.8, 18.6), ('25', 0, 21.8), ('30', 11.8, 18.6), ('35', 19.2, 11), ('40', 21.8, 0), ('45', 17.9, -11)):
+        P += [(b, 'scale') for b, _ in text(B, s, x, z, 3.4, -f, w=.15, gap=.2)]
     P += [(B.prism_y(rrect(x, -18.8, 12.1, 1.5, .7), -10.75, -10.4), n) for x, n in ((-12.2, 'ledA'), (12.2, 'ledB'))]
     b = B.prism_y(rrect(0, 0, 48, 48, 10), -.1, 31.6, 'body')
     B.join(b, B.prism_y(rrect(0, 0, 45, 45, 2), -5, 0), B.prism_back(rrect(0, 0, 48, 48, 10), 31.5, 33.6, 1.2))
@@ -763,6 +770,33 @@ def m_thermo(B, W):
         B.cut(q, B.box(x - 3, x + 3, -16.3, -15.7, 32, 33))
         P.append((q, 'term'))
     P.append((b, 'body'))
+    return P
+
+
+def m_mono(B, W):
+    """Термостат программируемый ATN000138: 86 × 86 × 43 = 17 + 26 [Ч — с. 213]; рамка лица, экран 62,7 × 45,8, планка с пятью кнопками [Ф — с. 67, рисунок — с. 189]."""
+    f = 17
+    t = B.prism_y(rrect(0, 0, 86, 86, 3), -13.4, -4, 'cover')
+    B.join(t, B.prism_back(rrect(0, 0, 86, 86, 3), -4, 0, 2.4), B.prism_y(rrect(0, 0, 86, 86, 3), -15.4, -13.4, taper=-26))
+    u = B.prism_y(poly([(-42, -29.9), (42, -29.9), (42, 40.6), (40.6, 42), (-40.6, 42), (-42, 40.6)]), -f, -15.2)   # лицевая панель над планкой
+    B.join(t, u, B.prism_y(poly([(-40.6, -42), (40.6, -42), (42, -40.6), (42, -35.4), (-42, -35.4), (-42, -40.6)]), -f + .3, -15.2))
+    B.cut(t, B.prism_y(rrect(0, 9.1, 63.4, 46.5, .8), -f - 1, -f + .8), B.box(-44, 44, -35.35, -34.75, -f - 1, -14.4))
+    P = [(t, 'cover')]
+    X = [-42, -20.6, -6.8, 6.8, 20.6, 42]                     # пять кнопок планки
+    P += [(B.prism_y(poly([(a + .25, -34.7), (b - .25, -34.7), (b - .25, -30.45), (a + .25, -30.45)]), -f - .1, -15.2), 'btn') for a, b in zip(X, X[1:])]
+    P.append((B.box(-41.9, 41.9, -35.4, -29.9, -16.85, -15.2), 'gap'))
+    P.append((B.prism_y(rrect(0, 9.1, 63.3, 46.4, .8), -f + .35, -f + .9), 'lcd'))
+    P += screens.atn138(B, -f + .35, -f)
+    b = B.prism_y(poly(HEX(24.8, 24.8, 11, 11)), -.1, 24.8, 'body')   # корпус восьмигранный [Ч — схема]
+    B.join(b, B.prism_back(poly(HEX(24.8, 24.8, 11, 11)), 24.7, 26, 1))
+    for sx in (1, -1):
+        B.cut(b, B.box(*sorted((sx * 22.6, sx * 26)), -3.6, 3.6, -1, 27))
+    P.append((b, 'body'))
+    for x in (-12, -7, -2, 3, 9, 13):
+        B.cut(b, B.cyl(x, -15, 1.9, 24.8, 27))
+        q = B.cyl(x, -15, 1.85, 24.7, 25.6)
+        B.cut(q, B.box(x - 3, x + 3, -15.3, -14.7, 25.2, 26))
+        P.append((q, 'term'))
     return P
 
 
@@ -831,7 +865,7 @@ def m_adapter(B, W):
 
 MAKE = {'atlas-chassis': m_chassis, 'atlas-ears': m_ears, 'atlas-switch1': m_switch(1), 'atlas-switch2': m_switch(2), 'atlas-switch3': m_switch(3), 'atlas-card': m_card,
         'atlas-net1': m_net(1), 'atlas-net2': m_net(2), 'atlas-tv': m_tv, 'atlas-tvc': m_tvc, 'atlas-tvnet': m_tvnet, 'atlas-hdmi': m_hdmi, 'atlas-hdminet': m_hdminet,
-        'atlas-usb': m_usb, 'atlas-usbpd': m_usbpd, 'atlas-socketusb': m_socketusb, 'atlas-dimmer': m_dimmer, 'atlas-thermo': m_thermo,
+        'atlas-usb': m_usb, 'atlas-usbpd': m_usbpd, 'atlas-socketusb': m_socketusb, 'atlas-dimmer': m_dimmer, 'atlas-thermo': m_thermo, 'atlas-mono': m_mono,
         'atlas-audio': m_audio, 'atlas-cable': m_cable, 'atlas-cap': m_cap, 'atlas-adapter': m_adapter}
 
 

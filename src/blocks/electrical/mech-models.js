@@ -10,9 +10,13 @@
  * post, `parts` — its parts of `opt` (the versions of the face), `tint`, `back`, `noCol`, `quick` (the version with quick terminals); `cols` — the codes of the
  * colours; `far` — the rectangles of the face of the plain stand-in. `ser` — the series of the record: 'gal' — ArtGallery, none — AtlasDesign; `use` can also have
  * `sink` — how much deeper these parts stand, mm, `z` — how much higher, `opt` — those of them that are put only when the article names them; `mono` — a device without a frame.
+ * `surf` — { glass: ids, lit: ids }: the parts of glass and the shining signs of a screen, `skin` — { colour: { part: colour } }: a face that is not the colour of the
+ * mechanism (the first one is taken for the other colours), `shade` — { part: how much lighter or darker than the mechanism }.
  * ArtGallery takes the mechanisms of AtlasDesign it has no own ones for by the adapter GAL00••08 (catalogue 4842955 p. 39, 47).
  * Frame of the model: y = 0 — the plane of the finish (the back of the support), +y into the room, z up; −x of the model is on the right for the viewer.
  */
+import { changed, pushUndo } from '../../core/history.js';
+import { surfDesc } from '../../core/surface.js';
 import { libModel, libModelInfo, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
 import { devBackbox } from './backboxes.js';
 import { btKey } from './bticino-3d.js';
@@ -36,6 +40,8 @@ const inAdapter = rec =>
 /** The article of the adapter ArtGallery. */
 export const adapterArt = b =>
   libModelInfo('gal-adapter').art.replace('••', kindArts('s', 'gal')[0].rec.meta.cols[b.col] || '••');
+/** The devices without a frame go after the ordinary mechanisms: the first article is what a new post gets. */
+const monoLast = L => [...L.filter(q => !q.rec.meta.mono), ...L.filter(q => q.rec.meta.mono)];
 /**
  * Articles of the kind k: [{ rec, a }]; `a.mod` — the kind an article is of (a record without it has one article for all its kinds).
  * ser 'gal' — ArtGallery: its own ones first, then those of AtlasDesign it has no own version of, in the adapter.
@@ -47,14 +53,14 @@ const kindArts = (k, ser) => {
         ? rec.meta.arts.filter(a => !a.mod || a.mod === k).map(a => ({ rec, a }))
         : []
     );
-  if (ser !== 'gal') return of(undefined);
+  if (ser !== 'gal') return monoLast(of(undefined));
   const own = of('gal');
-  return [
+  return monoLast([
     ...own,
     ...of(undefined)
       .filter(q => !own.some(o => o.a.k === q.a.k))
       .map(q => ({ rec: inAdapter(q.rec), a: q.a }))
-  ];
+  ]);
 };
 /**
  * The record of the model a post is drawn by, or null (the kind has no model and is drawn by devices-3d).
@@ -96,7 +102,11 @@ const blkMechs = b => blkPosts(b).map((_, i) => postMech(b, i));
 export function postVersions(b, i) {
   const k = b.mods[i];
   if (!MADE.includes(serKey(b)) || k === 's') return [];
-  return kindArts(k, serKey(b)).flatMap(({ a, rec }) => [
+  // a device without a frame is offered to a block of one post only (the one already chosen stays in the list)
+  const one = blkPosts(b).length === 1,
+    v = (b.vers || {})[i],
+    L = kindArts(k, serKey(b)).filter(q => one || !q.rec.meta.mono || q.a.k === v);
+  return L.flatMap(({ a, rec }) => [
     [a.k, `${a.art} — ${a.name}${rec.meta.adapter ? ' (AtlasDesign через адаптер)' : ''}`],
     ...(a.quick ? [[a.k + 'S', `${a.art}S — ${a.name}, быстрозажимные клеммы`]] : [])
   ]);
@@ -114,6 +124,13 @@ export function defVers(mods, b) {
 const blkPosts = b => b.mods.slice(0, Math.max(1, b.posts | 0));
 /** Is a block one device without a frame (the thermostat GAL00••38). */
 export const blkMono = b => blkPosts(b).length === 1 && !!((postMech(b, 0) || {}).rec || { meta: {} }).meta.mono;
+/** The devices without a frame give way to the ordinary mechanisms of their kinds in a block of several posts. */
+export function unMono(b) {
+  blkPosts(b).forEach((k, i, L) => {
+    const q = L.length > 1 && postMech(b, i);
+    if (q && q.rec.meta.mono) b.vers = { ...b.vers, [i]: kindArts(k, serKey(b))[0].a.k };
+  });
+}
 /** Ids of the models a mechanism is put together of: its own one and the records with the common parts (`meta.use`). */
 const mechIds = rec => [rec.id, ...(rec.meta.use || []).map(u => u.id)];
 /** Are all the models of a mechanism loaded. */
@@ -132,6 +149,13 @@ export function mechSink(b, rec, top, box) {
   const s = rec.meta.front - top;
   return box ? Math.max(0, Math.min(s, box.meta.dep - rec.meta.back - 0.5)) : s;
 }
+/** The surface of a part of a record by its `meta.surf`: the glass of a face, a shining sign; null — an ordinary part. */
+export const partSurf = (r, id) => {
+  const k = Object.keys(r.meta.surf || {}).find(q => r.meta.surf[q].includes(id));
+  return k ? surfDesc(k) : null;
+};
+/** The colours of the parts of a face that are not in the colour of the mechanism (`meta.skin`): those of the colour named, or the first ones. */
+export const skinOf = (r, name) => (r.meta.skin ? r.meta.skin[name] || Object.values(r.meta.skin)[0] : {});
 /**
  * Puts the parts of a mechanism into a mesh builder in the frame of the device (x along the wall, y into the wall, z up): its own ones and the common
  * parts of `meta.use` (the support, the claws). The parts of `meta.opt` are the versions of the face: only those of the article are put.
@@ -157,7 +181,9 @@ export function mechPut(mb, rec, cx, cz, o) {
         if (u && !u.parts.includes(id)) continue;
         if (((u || r.meta).opt || []).includes(id) && !has(id)) continue;
         const col = (o.col && o.col(id, g === 'face')) || (a.tint && a.tint[id]) || null;
+        mb.surf(partSurf(r, id));
         libModelPut(mb, m, [id], map, false, col, false, { ownLod: true, seams: 0.85 });
+        mb.surf(null);
       }
   };
   put(ms[0], rec, null);
@@ -260,13 +286,23 @@ export function mechCatalogIssues(e, add) {
       );
     return;
   }
-  if (n > 1 && blkMechs(b).some(q => q && q.rec.meta.mono))
+  const mono = n > 1 && blkMechs(b).find(q => q && q.rec.meta.mono);
+  if (mono) {
+    const r = kindArts(mono.k, serKey(b))[0],
+      w = mono.rec.meta.cover;
+    const run = () => {
+      pushUndo();
+      unMono(e.blk);
+      changed();
+    };
     add(
       e,
       'warn',
-      `Термостат моноблочный GAL00••38 — без рамки, 87 × 87 мм: в ряд с другими постами не ставится. Возьмите рамочный GAL00••35 или отдельный блок.`,
-      e.p
+      `${mono.a.name} (${mono.a.art}) — без рамки, ${w} × ${w} мм: в ряд с другими постами не ставится. Замените его рамочным ${r.a.art} или вынесите в отдельный блок.`,
+      e.p,
+      [{ l: `Заменить на ${r.a.art}`, t: r.a.name, run }]
     );
+  }
   const no = blkMechs(b).filter((q, i) => q && q.set && /••/.test(mechArt(b, i)));
   if (no.length && b.col !== 'антрацит')
     add(

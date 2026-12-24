@@ -15,6 +15,8 @@ from bt_data import BOX, COLS, DATA, FIN, PART, PLATES, SUP, TINT  # noqa: E402
 
 SRC = 'модель построена в SolidCraft (../build_bt.py) по %s; что принято по фото или условно — ../MISSING-bt1.md'
 CAT = 'каталогу BTicino Living Now 2025 (AD-EXLNW25C) и техническим листам изделий'
+# вид издали: полоса подсветки и цифры «21»
+FAR = {'bt-thermo': [[-22.3, -13, 22.3, 14, 'band8'], [-18, 9.5, -7, 11.5, '#ffffff', 1], [-8.5, 1, -6, 10, '#ffffff', 1], [-18, -1, -7, 1, '#ffffff', 1], [-18.6, -10, -16, 0, '#ffffff', 1], [-18, -11.5, -7, -9.5, '#ffffff', 1], [7, -11.5, 9.8, 11.5, '#ffffff', 1]]}
 YEL, GREY, SOFT = '#d8c23c', '#4b4d51', '#dfb01a'
 
 
@@ -80,6 +82,8 @@ if __name__ == '__main__':
             g.setdefault(PART[p][2], []).append(p)
         m = {'mods': sorted({a['mod'] for a in D['arts']}), 'front': D['front'], 'back': D['back'], 'wireGap': 7, 'groups': g, 'opt': [p for p in P if p in ('cover1', 'cover2', 'cover3', 'half') and i != 'bt-card'], 'tint': [p for p in P if p in TINT], 'arts': D['arts'],
              'cols': {n: c for n, (c, _) in COLS.items()}, 'hex': {n: h for n, (_, h) in COLS.items()}}
+        if 'skin' in D:                                       # лицо — стекло со светящимися знаками, без отдельной клавиши
+            m.update(surf={'glass': [p for p in P if p == 'glass' or p[:4] == 'band'], 'lit': ['lit']}, skin=D['skin'], far=FAR[i])
         write(i, src, head(i, 'mech-bt', D['name'], D['arts'][0]['art'], CAT, P, lambda p: PART[p][0], m), {p: PART[p][1] for p in P})
     if ok('bt-plate'):
         T = {'side': 'Рамка: полоса', 'mid': 'Рамка: средняя полоса', 'bar': 'Рамка: планка клавиш'}

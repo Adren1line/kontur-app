@@ -12,6 +12,7 @@ import { libModel, libModelPut, libModelReady } from '../catalog/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { devBackbox } from './backboxes.js';
 import { btLayout, btNorm, btPlate, btPlateRec, btSup, btSupRec } from './bticino.js';
+import { partSurf, skinOf } from './mech-models.js';
 
 /** The models a block is put together of. */
 const btRecs = b => [
@@ -62,11 +63,14 @@ export function btMeshes(e) {
   const put = (rec, ids, u0, col, out) => {
     const m = libModel(rec.id);
     if (m)
-      for (const id of ids)
+      for (const id of ids) {
+        mb.surf(partSurf(rec, id));
         libModelPut(mb, m, [id], (x, y, h) => pt(u0 - x, out(y), h), false, col(id), false, {
           ownLod: true,
           seams: 0.85
         });
+        mb.surf(null);
+      }
   };
   const same = y => y;
   if (!lite) {
@@ -83,7 +87,8 @@ export function btMeshes(e) {
       const G = q.rec.meta;
       for (const g of ['face', 'inner', ...(back ? ['plate', 'back'] : [])]) {
         const ids = (G.groups[g] || []).filter(id => !G.opt.includes(id) || (q.a.parts || []).includes(id));
-        const col = id => (/^cover/.test(id) || G.tint.includes(id) ? hex(q) : null);
+        const skin = skinOf(q.rec, b.col);
+        const col = id => skin[id] || (/^cover/.test(id) || G.tint.includes(id) ? hex(q) : null);
         put(q.rec, ids, x, col, g === 'face' ? y => y + up : same);
       }
     }
@@ -103,6 +108,14 @@ export function btMeshes(e) {
         col = q ? hex(q) : '#8a8d92';
       mb.tag(q ? 'Механизм: ' + q.a.name : 'Механизм не из серии');
       box(x - hw, -43, P.front - 7, x + hw, 43, P.front, col);
+      if (q) {
+        const skin = skinOf(q.rec, b.col);
+        for (const [u0, h0, u1, h1, c, on] of q.rec.meta.far || []) {
+          mb.surf(on ? partSurf(q.rec, 'lit') : null);
+          box(x + u0, h0, P.front, x + u1, h1, P.front + (on ? 0.8 : 0.2), skin[c] || c);
+        }
+        mb.surf(null);
+      }
       if (q && /socket/.test(q.rec.id)) {
         mb.tag('Гнездо Ø39 (Schuko)');
         mb.tube(pt(x, P.front, 0), pt(x, P.front + 0.2, 0), 19.5, '#c9cac8', 20);

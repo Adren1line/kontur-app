@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-hQtSSNbrAvAP/E5UEecDUEpPF2PQ9hSNcSTcTX9TDz0=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-CR2LKqaNx4nUP6aPeRoqfIMacrUGRoSScXXHlXnVPW8=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14867,7 +14867,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.264</div>
+  <div class="kl-ver">v59.265</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -22034,7 +22034,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.264';
+const APP_VER = '59.265';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -41654,7 +41654,13 @@ function surfMat(rgb, op, d, base) {
     m.transparent = false;
     m.polygonOffsetFactor = -1;
   }
-  const tex = surfTexture(d, spec);
+  if (spec.lit) {
+    // its own light: the colour as it is in any light of the scene
+    m.emissive = m.color.clone();
+    m.color.multiplyScalar(0.12);
+    m.emissiveIntensity = 0.95;
+  }
+  const tex = spec.flat ? null : surfTexture(d, spec);
   if (tex) {
     m.map = tex;
     if (spec.bump && !d.pic) {
@@ -73049,6 +73055,7 @@ function onBlockFieldSet(e, p, v) {
     }
     b.mods.length = n;
     for (const i of Object.keys(b.vers || {})) if (+i >= n) delete b.vers[i];
+    unMono(b);
   }
   if (p.startsWith('blk.mods.')) {
     // another mechanism — its first article
@@ -110546,7 +110553,7 @@ function lidIP44(mb, cx, cz, T) {
  * @param {number} cx middle of the post
  * @param {number} cz
  * @param {{k:string, rec:object, a:object}} q the mechanism of the post (postMech)
- * @param {{mc:string, sink:number, back:boolean}} o mc — the colour, sink — the shift into the wall, back — the part behind the finish
+ * @param {{mc:string, name:string, sink:number, back:boolean}} o mc — the colour, name — its name, sink — the shift into the wall, back — the part behind the finish
  */
 function mechModel(mb, cx, cz, q, o) {
   const { k, rec, a } = q,
@@ -110555,7 +110562,10 @@ function mechModel(mb, cx, cz, q, o) {
     lite = meshState.lite,
     ready = mechReady(rec);
   const pale = M.ser && parseInt(shade(o.mc, 0).slice(3, 5), 16) < 110; // the marks of ArtGallery on a dark face are light
+  const skin = skinOf(rec, o.name);
   const col = (id, face) => {
+    if (skin[id]) return skin[id];
+    if (M.shade && M.shade[id]) return shade(o.mc, M.shade[id]);
     if (!face) return pale && /^(mark|arrow|ip44)/.test(id) ? '#d5d8da' : null;
     return red ? (id === 'cover' ? '#c94a3a' : '#b33f31') : o.mc;
   };
@@ -110566,7 +110576,13 @@ function mechModel(mb, cx, cz, q, o) {
     mb.lod(ready ? 'f' : '');
     // a slanted key: the middle of its face
     const T = M.front - o.sink - (M.move && M.move[0].kind === 'rock' ? 2 : 0.1);
-    const st = { base: 0.1, top: T, rr: 0.4, r: M.coverR, a: (M.ser ? M.cover : Math.min(M.cover, 55.5)) / 2 - 0.05 };
+    const st = {
+      base: 0.1,
+      top: T,
+      rr: 0.4,
+      r: M.coverR,
+      a: (M.ser || M.mono ? M.cover : Math.min(M.cover, 55.5)) / 2 - 0.05
+    };
     if (M.adapter) {
       mb.tag('Адаптер');
       sanCap(mb, insPlate(mb, cx, cz, { ...st, r: 1 }, o.mc, 35.1, 11.2), o.mc);
@@ -110579,7 +110595,12 @@ function mechModel(mb, cx, cz, q, o) {
       mb.smooth(false);
       sanCap(mb, top, o.mc);
       const F = faceMB(mb, cx, cz);
-      for (const [u0, v0, u1, v1, c] of M.far || []) F.box(u0, v0, T, u1, v1, T + 0.2, c);
+      // c — a colour or the name of a part of the face; up — a layer over the others (the digits of a screen, seen from afar)
+      for (const [u0, v0, u1, v1, c, up] of M.far || []) {
+        mb.surf(c === 'lit' ? partSurf(rec, 'lit') : null);
+        F.box(u0, v0, T, u1, v1, T + (up ? 0.8 : 0.2), skin[c] || c);
+      }
+      mb.surf(null);
     }
   }
   mb.lod('');
@@ -110789,7 +110810,7 @@ function blkMeshes(e) {
       continue;
     if (recs[i]) {
       const sink = mechSink(b, recs[i], st.top, box);
-      mechModel(mb, cx, cz, mechs[i], { mc, sink, back: !!box && (e.host != null || !e.id) });
+      mechModel(mb, cx, cz, mechs[i], { mc, name: b.col, sink, back: !!box && (e.host != null || !e.id) });
       if (k === 'sc' && !recs[i].meta.ser) lidIP44(mb, cx, cz, recs[i].meta.front - sink);
       continue;
     }
@@ -205504,7 +205525,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 450972,
+    o: 487168,
     n: 6848
   },
   {
@@ -205574,8 +205595,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 457820,
+    pk: 'electrical-mech',
+    o: 0,
     n: 32368
   },
   {
@@ -205640,8 +205661,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 490188,
+    pk: 'electrical-mech',
+    o: 32368,
     n: 8448
   },
   {
@@ -205697,8 +205718,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 498636,
+    pk: 'electrical-mech',
+    o: 40816,
     n: 4076
   },
   {
@@ -205765,8 +205786,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 502712,
+    pk: 'electrical-mech',
+    o: 44892,
     n: 17196
   },
   {
@@ -205798,8 +205819,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-part',
-    o: 7708,
+    pk: 'electrical-mech-frame',
+    o: 159204,
     n: 27712
   },
   {
@@ -205880,7 +205901,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 0,
+    o: 62088,
     n: 36580
   },
   {
@@ -205912,8 +205933,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-part',
-    o: 35420,
+    pk: 'electrical-mech-frame',
+    o: 186916,
     n: 22716
   },
   {
@@ -206023,8 +206044,8 @@ const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 360900,
+    pk: 'electrical-mech-frame',
+    o: 39228,
     n: 13576
   },
   {
@@ -206160,8 +206181,8 @@ const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 374476,
+    pk: 'electrical-mech-frame',
+    o: 52804,
     n: 20660
   },
   {
@@ -206276,8 +206297,8 @@ const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 395136,
+    pk: 'electrical-mech-frame',
+    o: 73464,
     n: 17616
   },
   {
@@ -206342,8 +206363,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 412752,
+    pk: 'electrical-mech-frame',
+    o: 91080,
     n: 22584
   },
   {
@@ -206387,8 +206408,8 @@ const LIBMODELS = [
       insert: [77.2, 148.4]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 435336,
+    pk: 'electrical-mech-frame',
+    o: 113664,
     n: 20056
   },
   {
@@ -206511,8 +206532,8 @@ const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 455392,
+    pk: 'electrical-mech-frame',
+    o: 133720,
     n: 17776
   },
   {
@@ -206579,7 +206600,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 36580,
+    o: 98668,
     n: 12976
   },
   {
@@ -206649,8 +206670,92 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 49556,
+    o: 111644,
     n: 20100
+  },
+  {
+    id: 'atlas-mono',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••38',
+    name: 'Термостат программируемый 16 А AtlasDesign',
+    def: false,
+    file: 'atlas-mono.kmb',
+    bbox: [-43, -26, -43, 43, 17.1, 43],
+    tris: 3304,
+    parts: ['cover', 'btn', 'gap', 'lcd', 'ink', 'key', 'body', 'term'],
+    meta: {
+      mods: ['therm'],
+      plate: 71,
+      pitch: 71,
+      cover: 86,
+      coverR: 1.2,
+      front: 17,
+      back: 26,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover', 'btn'],
+        inner: ['gap', 'lcd', 'ink', 'key'],
+        back: ['body', 'term']
+      },
+      total: 43,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew']
+        }
+      ],
+      mono: true,
+      surf: {
+        lit: ['lcd']
+      },
+      far: [
+        [-31.6, -14, 31.6, 32.2, '#4a9cc6'],
+        [-42, -34.9, 42, -34.2, '#8f9497'],
+        [-12, 18, -2, 21, '#23292e', 1],
+        [-4.5, 10, -1.5, 20, '#23292e', 1],
+        [-12, 8.5, -2, 11, '#23292e', 1],
+        [-13, -1, -10, 9, '#23292e', 1],
+        [-12, -1.5, -2, 1, '#23292e', 1],
+        [2, 18, 12, 21, '#23292e', 1],
+        [2, -1, 5, 20, '#23292e', 1],
+        [2, 8.5, 12, 11, '#23292e', 1],
+        [9.5, 0, 12.5, 10, '#23292e', 1],
+        [2, -1.5, 12, 1, '#23292e', 1]
+      ],
+      arts: [
+        {
+          k: '38',
+          art: 'ATN00••38',
+          name: 'Термостат электронный, программируемый, 16 А',
+          mod: 'therm',
+          noCol: ['02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 131744,
+    n: 32148
   },
   {
     id: 'atlas-net1',
@@ -206746,7 +206851,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 69656,
+    o: 163892,
     n: 14440
   },
   {
@@ -206835,7 +206940,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 84096,
+    o: 178332,
     n: 18020
   },
   {
@@ -206908,7 +207013,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 102116,
+    o: 196352,
     n: 74776
   },
   {
@@ -207029,7 +207134,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 176892,
+    o: 271128,
     n: 52620
   },
   {
@@ -207176,7 +207281,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 229512,
+    o: 323748,
     n: 20784
   },
   {
@@ -207310,7 +207415,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 250296,
+    o: 344532,
     n: 20568
   },
   {
@@ -207404,7 +207509,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 270864,
+    o: 365100,
     n: 19708
   },
   {
@@ -207417,9 +207522,9 @@ const LIBMODELS = [
     name: 'Термостат тёплого пола 10 А AtlasDesign',
     def: false,
     file: 'atlas-thermo.kmb',
-    bbox: [-27.95, -33.6, -27.95, 27.95, 18, 27.95],
-    tris: 4784,
-    parts: ['cover', 'knob', 'dot', 'mark', 'ledA', 'ledB', 'body', 'term'],
+    bbox: [-28.15, -33.6, -28.15, 28.15, 17.9, 28.15],
+    tris: 5628,
+    parts: ['cover', 'knob', 'dot', 'cav', 'slit', 'scale', 'ledA', 'ledB', 'body', 'term'],
     meta: {
       mods: ['therm'],
       plate: 71,
@@ -207432,7 +207537,7 @@ const LIBMODELS = [
       wireGap: 7,
       groups: {
         face: ['cover', 'knob'],
-        inner: ['dot', 'mark', 'ledA', 'ledB'],
+        inner: ['dot', 'cav', 'slit', 'scale', 'ledA', 'ledB'],
         back: ['body', 'term']
       },
       total: 51.5,
@@ -207451,6 +207556,31 @@ const LIBMODELS = [
           at: [0, 0, 0],
           deg: [0, 240]
         }
+      ],
+      shade: {
+        scale: -13,
+        dot: -20,
+        slit: -22
+      },
+      far: [
+        [0, 15.4, 7.5, 16.3, '#a4a8aa'],
+        [7, 12, 12.4, 12.9, '#a4a8aa'],
+        [15.4, 0, 16.3, 7.5, '#a4a8aa'],
+        [11.6, 7, 12.5, 12.9, '#a4a8aa'],
+        [0, -16.3, 7.5, -15.4, '#a4a8aa'],
+        [7, -12.9, 12.4, -12, '#a4a8aa'],
+        [15.4, -7.5, 16.3, 0, '#a4a8aa'],
+        [11.6, -12.9, 12.5, -7, '#a4a8aa'],
+        [-7.5, 15.4, 0, 16.3, '#a4a8aa'],
+        [-12.4, 12, -7, 12.9, '#a4a8aa'],
+        [-16.3, 0, -15.4, 7.5, '#a4a8aa'],
+        [-12.5, 7, -11.6, 12.9, '#a4a8aa'],
+        [-7.5, -16.3, 0, -15.4, '#a4a8aa'],
+        [-12.4, -12.9, -7, -12, '#a4a8aa'],
+        [-16.3, -7.5, -15.4, 0, '#a4a8aa'],
+        [-12.5, -12.9, -11.6, -7, '#a4a8aa'],
+        [-18, -19.6, -6, -18, '#6f7478'],
+        [6, -19.6, 18, -18, '#6f7478']
       ],
       arts: [
         {
@@ -207479,8 +207609,8 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 290572,
-    n: 44912
+    o: 384808,
+    n: 52880
   },
   {
     id: 'atlas-tv',
@@ -207552,7 +207682,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 335484,
+    o: 437688,
     n: 20992
   },
   {
@@ -207619,7 +207749,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 356476,
+    o: 458680,
     n: 17304
   },
   {
@@ -207690,7 +207820,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 373780,
+    o: 475984,
     n: 24924
   },
   {
@@ -207802,8 +207932,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 398704,
+    pk: 'electrical-mech-2',
+    o: 0,
     n: 41864
   },
   {
@@ -207910,8 +208040,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 440568,
+    pk: 'electrical-mech-2',
+    o: 41864,
     n: 35212
   },
   {
@@ -225502,8 +225632,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 0,
+    pk: 'electrical-mech-2',
+    o: 77076,
     n: 7484
   },
   {
@@ -225567,8 +225697,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 7484,
+    pk: 'electrical-mech-2',
+    o: 84560,
     n: 13040
   },
   {
@@ -225622,8 +225752,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 20524,
+    pk: 'electrical-mech-2',
+    o: 97600,
     n: 8244
   },
   {
@@ -225695,8 +225825,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 28768,
+    pk: 'electrical-mech-2',
+    o: 105844,
     n: 11924
   },
   {
@@ -225748,8 +225878,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 40692,
+    pk: 'electrical-mech-2',
+    o: 117768,
     n: 7144
   },
   {
@@ -225772,8 +225902,8 @@ const LIBMODELS = [
       back: 12
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 259588,
+    pk: 'electrical-mech-2',
+    o: 372292,
     n: 20220
   },
   {
@@ -225796,8 +225926,8 @@ const LIBMODELS = [
       back: 17
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 279808,
+    pk: 'electrical-mech-2',
+    o: 392512,
     n: 11120
   },
   {
@@ -225820,8 +225950,8 @@ const LIBMODELS = [
       back: 17
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 290928,
+    pk: 'electrical-mech-2',
+    o: 403632,
     n: 11988
   },
   {
@@ -225844,8 +225974,8 @@ const LIBMODELS = [
       back: 17
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 302916,
+    pk: 'electrical-mech-2',
+    o: 415620,
     n: 18756
   },
   {
@@ -226278,8 +226408,8 @@ const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 253464,
+    pk: 'electrical-mech-2',
+    o: 366168,
     n: 6124
   },
   {
@@ -226343,8 +226473,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 47836,
+    pk: 'electrical-mech-2',
+    o: 124912,
     n: 13420
   },
   {
@@ -226407,8 +226537,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 61256,
+    pk: 'electrical-mech-2',
+    o: 138332,
     n: 9452
   },
   {
@@ -226523,8 +226653,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 70708,
+    pk: 'electrical-mech-2',
+    o: 147784,
     n: 10436
   },
   {
@@ -226608,8 +226738,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 81144,
+    pk: 'electrical-mech-2',
+    o: 158220,
     n: 12556
   },
   {
@@ -226694,8 +226824,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 93700,
+    pk: 'electrical-mech-2',
+    o: 170776,
     n: 29488
   },
   {
@@ -226747,8 +226877,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 123188,
+    pk: 'electrical-mech-2',
+    o: 200264,
     n: 27680
   },
   {
@@ -226812,8 +226942,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 150868,
+    pk: 'electrical-mech-2',
+    o: 227944,
     n: 9356
   },
   {
@@ -226935,8 +227065,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 160224,
+    pk: 'electrical-mech-2',
+    o: 237300,
     n: 11924
   },
   {
@@ -226999,9 +227129,149 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 172148,
+    pk: 'electrical-mech-2',
+    o: 249224,
     n: 11928
+  },
+  {
+    id: 'bt-thermo',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K•4441',
+    name: 'Термостат Living Now',
+    def: false,
+    file: 'bt-thermo.kmb',
+    bbox: [-22.45, -40.1, -43, 22.45, 9.95, 43],
+    tris: 3480,
+    parts: [
+      'body',
+      'cover',
+      'glass',
+      'band1',
+      'band2',
+      'band3',
+      'band4',
+      'band5',
+      'band6',
+      'band7',
+      'band8',
+      'band9',
+      'lit',
+      'key',
+      'dim',
+      'term'
+    ],
+    meta: {
+      mods: ['therm'],
+      front: 9.8,
+      back: 40,
+      wireGap: 7,
+      groups: {
+        back: ['body', 'term'],
+        face: [
+          'cover',
+          'glass',
+          'band1',
+          'band2',
+          'band3',
+          'band4',
+          'band5',
+          'band6',
+          'band7',
+          'band8',
+          'band9',
+          'lit',
+          'key',
+          'dim'
+        ]
+      },
+      opt: [],
+      tint: [],
+      arts: [
+        {
+          k: 'K•4441',
+          mod: 'therm',
+          w: 2,
+          art: 'K•4441',
+          name: 'Термостат комнатный, отопление / охлаждение, 110–240 В, реле 5 (2) А',
+          back: 40,
+          parts: []
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      },
+      surf: {
+        glass: ['glass', 'band1', 'band2', 'band3', 'band4', 'band5', 'band6', 'band7', 'band8', 'band9'],
+        lit: ['lit']
+      },
+      skin: {
+        белый: {
+          glass: '#eceded',
+          band1: '#e8e9ea',
+          band2: '#e5e6e7',
+          band3: '#e1e2e3',
+          band4: '#dddee0',
+          band5: '#dadbdd',
+          band6: '#d6d7da',
+          band7: '#d2d3d6',
+          band8: '#cfd0d3',
+          band9: '#cbccd0',
+          key: '#b2b5b6',
+          dim: '#e2e3e4'
+        },
+        чёрный: {
+          glass: '#222325',
+          band1: '#232426',
+          band2: '#252628',
+          band3: '#262729',
+          band4: '#27282b',
+          band5: '#292a2c',
+          band6: '#2a2b2e',
+          band7: '#2b2c2f',
+          band8: '#2d2e31',
+          band9: '#2e2f32',
+          key: '#8d9092',
+          dim: '#262729'
+        },
+        песочный: {
+          glass: '#c6bdb0',
+          band1: '#c3baad',
+          band2: '#c1b8ab',
+          band3: '#beb5a8',
+          band4: '#bbb2a6',
+          band5: '#b9b0a3',
+          band6: '#b6ada1',
+          band7: '#b3aa9e',
+          band8: '#b1a89c',
+          band9: '#aea599',
+          key: '#8b908c',
+          dim: '#bfb6a9'
+        }
+      },
+      far: [
+        [-22.3, -13, 22.3, 14, 'band8'],
+        [-18, 9.5, -7, 11.5, '#ffffff', 1],
+        [-8.5, 1, -6, 10, '#ffffff', 1],
+        [-18, -1, -7, 1, '#ffffff', 1],
+        [-18.6, -10, -16, 0, '#ffffff', 1],
+        [-18, -11.5, -7, -9.5, '#ffffff', 1],
+        [7, -11.5, 9.8, 11.5, '#ffffff', 1]
+      ]
+    },
+    ports: [],
+    pk: 'electrical-mech-2',
+    o: 261152,
+    n: 35628
   },
   {
     id: 'bt-tv',
@@ -227064,8 +227334,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 184076,
+    pk: 'electrical-mech-2',
+    o: 296780,
     n: 14476
   },
   {
@@ -227129,8 +227399,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 198552,
+    pk: 'electrical-mech-2',
+    o: 311256,
     n: 20528
   },
   {
@@ -227183,8 +227453,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 219080,
+    pk: 'electrical-mech-2',
+    o: 331784,
     n: 26900
   },
   {
@@ -227236,8 +227506,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 245980,
+    pk: 'electrical-mech-2',
+    o: 358684,
     n: 7484
   },
   {
@@ -228299,8 +228569,8 @@ const LIBMODELS = [
       total: 9.5
     },
     ports: [],
-    pk: 'electrical-mech-part',
-    o: 0,
+    pk: 'electrical-mech-frame',
+    o: 151496,
     n: 7708
   },
   {
@@ -228674,8 +228944,8 @@ const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 321672,
+    pk: 'electrical-mech-frame',
+    o: 0,
     n: 10384
   },
   {
@@ -228742,8 +229012,8 @@ const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 332056,
+    pk: 'electrical-mech-frame',
+    o: 10384,
     n: 16036
   },
   {
@@ -228874,8 +229144,8 @@ const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 348092,
+    pk: 'electrical-mech-frame',
+    o: 26420,
     n: 12808
   },
   {
@@ -229020,8 +229290,8 @@ const LIBMODELS = [
     def: false,
     file: 'gal-mono.kmb',
     bbox: [-43.5, -28.5, -43.5, 43.5, 14.6, 43.5],
-    tris: 1864,
-    parts: ['cover', 'mark', 'body', 'term'],
+    tris: 3652,
+    parts: ['cover', 'glass', 'lit', 'key', 'body', 'term'],
     meta: {
       ser: 'gal',
       mods: ['therm'],
@@ -229035,7 +229305,7 @@ const LIBMODELS = [
       wireGap: 7,
       groups: {
         face: ['cover'],
-        inner: ['mark'],
+        inner: ['glass', 'lit', 'key'],
         back: ['body', 'term']
       },
       total: 43,
@@ -229046,7 +229316,35 @@ const LIBMODELS = [
         }
       ],
       mono: true,
-      far: [[-8.5, -3, 23, 12, '#e6e8ea']],
+      surf: {
+        glass: ['glass'],
+        lit: ['lit', 'litG', 'litY', 'key']
+      },
+      skin: {
+        белый: {
+          glass: '#a9b5bd',
+          lit: '#fbf2cf',
+          key: '#e6edf1'
+        },
+        карбон: {
+          glass: '#191a1c',
+          lit: '#f6f6f8',
+          key: '#dcdee2'
+        }
+      },
+      far: [
+        [-43, -43, 43, 43, 'glass'],
+        [-17.25, 9.2, -5.55, 10.95, 'lit', 1],
+        [-17.25, 1.12, -5.55, 2.88, 'lit', 1],
+        [-17.25, -6.95, -5.55, -5.2, 'lit', 1],
+        [-7.3, 2, -5.55, 10.95, 'lit', 1],
+        [-17.25, -6.95, -15.5, 2, 'lit', 1],
+        [-2.55, 9.2, 9.15, 10.95, 'lit', 1],
+        [-2.55, 1.12, 9.15, 2.88, 'lit', 1],
+        [-2.55, -6.95, 9.15, -5.2, 'lit', 1],
+        [7.4, 2, 9.15, 10.95, 'lit', 1],
+        [7.4, -6.95, 9.15, 2, 'lit', 1]
+      ],
       arts: [
         {
           k: '38',
@@ -229073,7 +229371,7 @@ const LIBMODELS = [
     ports: [],
     pk: 'electrical-lug',
     o: 368388,
-    n: 18336
+    n: 34908
   },
   {
     id: 'gal-net1',
@@ -229159,7 +229457,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 386724,
+    o: 403296,
     n: 3572
   },
   {
@@ -229246,7 +229544,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 390296,
+    o: 406868,
     n: 3884
   },
   {
@@ -229346,7 +229644,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 394180,
+    o: 410752,
     n: 5124
   },
   {
@@ -229440,7 +229738,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 399304,
+    o: 415876,
     n: 5460
   },
   {
@@ -229572,7 +229870,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 404764,
+    o: 421336,
     n: 5036
   },
   {
@@ -229711,7 +230009,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 409800,
+    o: 426372,
     n: 7996
   },
   {
@@ -229725,8 +230023,8 @@ const LIBMODELS = [
     def: false,
     file: 'gal-thermo.kmb',
     bbox: [-35.45, -28.5, -35.45, 35.45, 10.5, 35.45],
-    tris: 2072,
-    parts: ['cover', 'mark', 'body', 'term'],
+    tris: 4112,
+    parts: ['cover', 'glass', 'lit', 'key', 'litY', 'litG', 'body', 'term'],
     meta: {
       ser: 'gal',
       mods: ['therm'],
@@ -229740,7 +230038,7 @@ const LIBMODELS = [
       wireGap: 7,
       groups: {
         face: ['cover'],
-        inner: ['mark'],
+        inner: ['glass', 'lit', 'key', 'litY', 'litG'],
         back: ['body', 'term']
       },
       use: [
@@ -229749,7 +230047,35 @@ const LIBMODELS = [
           parts: ['support', 'mscrew']
         }
       ],
-      far: [[-8.5, -3, 23, 12, '#e6e8ea']],
+      surf: {
+        glass: ['glass'],
+        lit: ['lit', 'litG', 'litY', 'key']
+      },
+      skin: {
+        белый: {
+          glass: '#a9b5bd',
+          lit: '#ffffff',
+          key: '#e6edf1'
+        },
+        карбон: {
+          glass: '#191a1c',
+          lit: '#f6f6f8',
+          key: '#dcdee2'
+        }
+      },
+      far: [
+        [-34.4, -34.4, 34.4, 34.4, 'glass'],
+        [-12.75, 8.05, -3.05, 9.35, 'lit', 1],
+        [-12.75, 0.35, -3.05, 1.65, 'lit', 1],
+        [-12.75, -7.35, -3.05, -6.05, 'lit', 1],
+        [-4.35, 1, -3.05, 9.35, 'lit', 1],
+        [-12.75, -7.35, -11.45, 1, 'lit', 1],
+        [-0.55, 8.05, 9.15, 9.35, 'lit', 1],
+        [-0.55, 0.35, 9.15, 1.65, 'lit', 1],
+        [-0.55, -7.35, 9.15, -6.05, 'lit', 1],
+        [7.85, 1, 9.15, 9.35, 'lit', 1],
+        [7.85, -7.35, 9.15, 1, 'lit', 1]
+      ],
       arts: [
         {
           k: '35',
@@ -229775,8 +230101,8 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 417796,
-    n: 20216
+    o: 434368,
+    n: 39840
   },
   {
     id: 'gal-tv',
@@ -229855,7 +230181,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 438012,
+    o: 474208,
     n: 3968
   },
   {
@@ -229926,7 +230252,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 441980,
+    o: 478176,
     n: 4136
   },
   {
@@ -230019,7 +230345,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 446116,
+    o: 482312,
     n: 4856
   },
   {
@@ -270202,8 +270528,8 @@ const LIBMODELS = [
       note: "Brand and article are not in the file name (GS-inMAG-25 Ver 2). Section: body 26.3 wide, 46.9 high, open side down (Y=0), thin flanges 36 mm each side at 12.5 mm from the open side (72.3 mm in all). Voltage is not in the file: by the owner's decision (2026-12-06) the model is the same for the magnetic 12, 24 and 48 V; in the program it is bound to the system mag48. meta.dim (mm): w, h — body, fl — width with the flanges, flOff — flange height above the open side; the program takes the niche size from it."
     },
     ports: [],
-    pk: 'electrical-mech-part',
-    o: 58136,
+    pk: 'electrical-mech-frame',
+    o: 209632,
     n: 2024
   },
   {
@@ -270391,20 +270717,20 @@ const LIBPACKS = {
     h: '51360c67410d712f'
   },
   'electrical-lug': {
-    n: 519908,
-    h: 'dd4fea5a31affe35'
+    n: 494016,
+    h: 'bd3ddf41e7e77994'
   },
   'electrical-mech': {
-    n: 475780,
-    h: '36d4b05ff18b4afe'
+    n: 500908,
+    h: '8ce38cec2edb1c9f'
   },
-  'electrical-mech-bt': {
-    n: 473168,
-    h: '56e8276673a2f18a'
+  'electrical-mech-2': {
+    n: 434376,
+    h: '6b711cc20f278138'
   },
-  'electrical-mech-part': {
-    n: 60160,
-    h: 'bfa410bd58f4c4e7'
+  'electrical-mech-frame': {
+    n: 211656,
+    h: 'd9c31a59a8dc6407'
   },
   'furniture-cap': {
     n: 134420,
@@ -273844,9 +274170,11 @@ function btSpec(e, put) {
       continue;
     }
     const art = btColored(b, q.a.art),
-      cov = btColored(b, q.a.cover);
+      cov = q.a.cover && btColored(b, q.a.cover);
     row(art, `${q.a.name} · ${SER_BT}, ${art}`, 1);
-    row(cov, `Клавиша ${q.a.w} ${plural(q.a.w, 'модуль', 'модуля', 'модулей')} · ${SER_BT}, ${b.col}, ${cov}`, 1);
+    // the thermostat has a face of its own
+    if (cov)
+      row(cov, `Клавиша ${q.a.w} ${plural(q.a.w, 'модуль', 'модуля', 'модулей')} · ${SER_BT}, ${b.col}, ${cov}`, 1);
     for (const [x, m, name] of q.a.extra || []) row(x, `${name} · BTicino, ${x}`, m);
   }
   backboxRow((k, init, f) => put(T, k, init, f), devBackbox(e), n, e.id);
@@ -273938,6 +274266,7 @@ function btDeepest(b) {
 
 
 
+
 /** The models a block is put together of. */
 const btRecs = b => [
   ...new Set([btPlateRec(), btSupRec(b), ...btLayout(b).at.map(q => q.q && q.q.rec)].filter(Boolean))
@@ -273987,11 +274316,14 @@ function btMeshes(e) {
   const put = (rec, ids, u0, col, out) => {
     const m = libModel(rec.id);
     if (m)
-      for (const id of ids)
+      for (const id of ids) {
+        mb.surf(partSurf(rec, id));
         libModelPut(mb, m, [id], (x, y, h) => pt(u0 - x, out(y), h), false, col(id), false, {
           ownLod: true,
           seams: 0.85
         });
+        mb.surf(null);
+      }
   };
   const same = y => y;
   if (!lite) {
@@ -274008,7 +274340,8 @@ function btMeshes(e) {
       const G = q.rec.meta;
       for (const g of ['face', 'inner', ...(back ? ['plate', 'back'] : [])]) {
         const ids = (G.groups[g] || []).filter(id => !G.opt.includes(id) || (q.a.parts || []).includes(id));
-        const col = id => (/^cover/.test(id) || G.tint.includes(id) ? hex(q) : null);
+        const skin = skinOf(q.rec, b.col);
+        const col = id => skin[id] || (/^cover/.test(id) || G.tint.includes(id) ? hex(q) : null);
         put(q.rec, ids, x, col, g === 'face' ? y => y + up : same);
       }
     }
@@ -274028,6 +274361,14 @@ function btMeshes(e) {
         col = q ? hex(q) : '#8a8d92';
       mb.tag(q ? 'Механизм: ' + q.a.name : 'Механизм не из серии');
       box(x - hw, -43, P.front - 7, x + hw, 43, P.front, col);
+      if (q) {
+        const skin = skinOf(q.rec, b.col);
+        for (const [u0, h0, u1, h1, c, on] of q.rec.meta.far || []) {
+          mb.surf(on ? partSurf(q.rec, 'lit') : null);
+          box(x + u0, h0, P.front, x + u1, h1, P.front + (on ? 0.8 : 0.2), skin[c] || c);
+        }
+        mb.surf(null);
+      }
       if (q && /socket/.test(q.rec.id)) {
         mb.tag('Гнездо Ø39 (Schuko)');
         mb.tube(pt(x, P.front, 0), pt(x, P.front + 0.2, 0), 19.5, '#c9cac8', 20);
@@ -275288,7 +275629,7 @@ function defBlk(kind) {
 }
 /* frame / insert outline sizes, as in the catalogue */
 function blkSize(b) {
-  if (blkMono(b)) return '87 × 87 мм';
+  if (blkMono(b)) return Array(2).fill(postMech(b, 0).rec.meta.cover).join(' × ') + ' мм';
   const n = Math.max(1, b.posts | 0);
   const rec = serKey(b) === 'own' && skinGet('el.frame.' + n) ? null : frameRec(b);
   const [L, H] = (rec ? frameDims(rec, n) : [85 + 71 * (n - 1), 85]).map(v => String(v).replace('.', ','));
@@ -276976,9 +277317,13 @@ function segKeys(segs) {
  * post, `parts` — its parts of `opt` (the versions of the face), `tint`, `back`, `noCol`, `quick` (the version with quick terminals); `cols` — the codes of the
  * colours; `far` — the rectangles of the face of the plain stand-in. `ser` — the series of the record: 'gal' — ArtGallery, none — AtlasDesign; `use` can also have
  * `sink` — how much deeper these parts stand, mm, `z` — how much higher, `opt` — those of them that are put only when the article names them; `mono` — a device without a frame.
+ * `surf` — { glass: ids, lit: ids }: the parts of glass and the shining signs of a screen, `skin` — { colour: { part: colour } }: a face that is not the colour of the
+ * mechanism (the first one is taken for the other colours), `shade` — { part: how much lighter or darker than the mechanism }.
  * ArtGallery takes the mechanisms of AtlasDesign it has no own ones for by the adapter GAL00••08 (catalogue 4842955 p. 39, 47).
  * Frame of the model: y = 0 — the plane of the finish (the back of the support), +y into the room, z up; −x of the model is on the right for the viewer.
  */
+
+
 
 
 
@@ -277002,6 +277347,8 @@ const inAdapter = rec =>
 /** The article of the adapter ArtGallery. */
 const adapterArt = b =>
   libModelInfo('gal-adapter').art.replace('••', kindArts('s', 'gal')[0].rec.meta.cols[b.col] || '••');
+/** The devices without a frame go after the ordinary mechanisms: the first article is what a new post gets. */
+const monoLast = L => [...L.filter(q => !q.rec.meta.mono), ...L.filter(q => q.rec.meta.mono)];
 /**
  * Articles of the kind k: [{ rec, a }]; `a.mod` — the kind an article is of (a record without it has one article for all its kinds).
  * ser 'gal' — ArtGallery: its own ones first, then those of AtlasDesign it has no own version of, in the adapter.
@@ -277013,14 +277360,14 @@ const kindArts = (k, ser) => {
         ? rec.meta.arts.filter(a => !a.mod || a.mod === k).map(a => ({ rec, a }))
         : []
     );
-  if (ser !== 'gal') return of(undefined);
+  if (ser !== 'gal') return monoLast(of(undefined));
   const own = of('gal');
-  return [
+  return monoLast([
     ...own,
     ...of(undefined)
       .filter(q => !own.some(o => o.a.k === q.a.k))
       .map(q => ({ rec: inAdapter(q.rec), a: q.a }))
-  ];
+  ]);
 };
 /**
  * The record of the model a post is drawn by, or null (the kind has no model and is drawn by devices-3d).
@@ -277062,7 +277409,11 @@ const blkMechs = b => blkPosts(b).map((_, i) => postMech(b, i));
 function postVersions(b, i) {
   const k = b.mods[i];
   if (!MADE.includes(serKey(b)) || k === 's') return [];
-  return kindArts(k, serKey(b)).flatMap(({ a, rec }) => [
+  // a device without a frame is offered to a block of one post only (the one already chosen stays in the list)
+  const one = blkPosts(b).length === 1,
+    v = (b.vers || {})[i],
+    L = kindArts(k, serKey(b)).filter(q => one || !q.rec.meta.mono || q.a.k === v);
+  return L.flatMap(({ a, rec }) => [
     [a.k, `${a.art} — ${a.name}${rec.meta.adapter ? ' (AtlasDesign через адаптер)' : ''}`],
     ...(a.quick ? [[a.k + 'S', `${a.art}S — ${a.name}, быстрозажимные клеммы`]] : [])
   ]);
@@ -277080,6 +277431,13 @@ function defVers(mods, b) {
 const blkPosts = b => b.mods.slice(0, Math.max(1, b.posts | 0));
 /** Is a block one device without a frame (the thermostat GAL00••38). */
 const blkMono = b => blkPosts(b).length === 1 && !!((postMech(b, 0) || {}).rec || { meta: {} }).meta.mono;
+/** The devices without a frame give way to the ordinary mechanisms of their kinds in a block of several posts. */
+function unMono(b) {
+  blkPosts(b).forEach((k, i, L) => {
+    const q = L.length > 1 && postMech(b, i);
+    if (q && q.rec.meta.mono) b.vers = { ...b.vers, [i]: kindArts(k, serKey(b))[0].a.k };
+  });
+}
 /** Ids of the models a mechanism is put together of: its own one and the records with the common parts (`meta.use`). */
 const mechIds = rec => [rec.id, ...(rec.meta.use || []).map(u => u.id)];
 /** Are all the models of a mechanism loaded. */
@@ -277098,6 +277456,13 @@ function mechSink(b, rec, top, box) {
   const s = rec.meta.front - top;
   return box ? Math.max(0, Math.min(s, box.meta.dep - rec.meta.back - 0.5)) : s;
 }
+/** The surface of a part of a record by its `meta.surf`: the glass of a face, a shining sign; null — an ordinary part. */
+const partSurf = (r, id) => {
+  const k = Object.keys(r.meta.surf || {}).find(q => r.meta.surf[q].includes(id));
+  return k ? surfDesc(k) : null;
+};
+/** The colours of the parts of a face that are not in the colour of the mechanism (`meta.skin`): those of the colour named, or the first ones. */
+const skinOf = (r, name) => (r.meta.skin ? r.meta.skin[name] || Object.values(r.meta.skin)[0] : {});
 /**
  * Puts the parts of a mechanism into a mesh builder in the frame of the device (x along the wall, y into the wall, z up): its own ones and the common
  * parts of `meta.use` (the support, the claws). The parts of `meta.opt` are the versions of the face: only those of the article are put.
@@ -277123,7 +277488,9 @@ function mechPut(mb, rec, cx, cz, o) {
         if (u && !u.parts.includes(id)) continue;
         if (((u || r.meta).opt || []).includes(id) && !has(id)) continue;
         const col = (o.col && o.col(id, g === 'face')) || (a.tint && a.tint[id]) || null;
+        mb.surf(partSurf(r, id));
         libModelPut(mb, m, [id], map, false, col, false, { ownLod: true, seams: 0.85 });
+        mb.surf(null);
       }
   };
   put(ms[0], rec, null);
@@ -277226,13 +277593,23 @@ function mechCatalogIssues(e, add) {
       );
     return;
   }
-  if (n > 1 && blkMechs(b).some(q => q && q.rec.meta.mono))
+  const mono = n > 1 && blkMechs(b).find(q => q && q.rec.meta.mono);
+  if (mono) {
+    const r = kindArts(mono.k, serKey(b))[0],
+      w = mono.rec.meta.cover;
+    const run = () => {
+      pushUndo();
+      unMono(e.blk);
+      changed();
+    };
     add(
       e,
       'warn',
-      `Термостат моноблочный GAL00••38 — без рамки, 87 × 87 мм: в ряд с другими постами не ставится. Возьмите рамочный GAL00••35 или отдельный блок.`,
-      e.p
+      `${mono.a.name} (${mono.a.art}) — без рамки, ${w} × ${w} мм: в ряд с другими постами не ставится. Замените его рамочным ${r.a.art} или вынесите в отдельный блок.`,
+      e.p,
+      [{ l: `Заменить на ${r.a.art}`, t: r.a.name, run }]
     );
+  }
   const no = blkMechs(b).filter((q, i) => q && q.set && /••/.test(mechArt(b, i)));
   if (no.length && b.col !== 'антрацит')
     add(
@@ -340645,7 +341022,10 @@ const SURF_KINDS = {
   gkl: { fin: 'mat', per: [1200, 600] },
   tape: { fin: 'mat', per: [30, 30] },
   // heads of the screws along a stud: a strip 10 mm wide, a dot per period (alpha), the pitch is set by the caller (sz)
-  screws: { fin: 'semi', per: [10, 60], alpha: true }
+  screws: { fin: 'semi', per: [10, 60], alpha: true },
+  // the glass face of a device: no texture, a reflection of the surroundings; a sign of its screen: it shines in its own colour
+  glass: { fin: 'gloss', per: [600, 600], flat: true, env: 3 },
+  lit: { fin: 'mat', per: [600, 600], flat: true, lit: true }
 };
 /** Quarter-turn-free normalisation of a turn: degrees in 0…359 (an integer, so that planks of one direction share a group). */
 const rotN = r => (((Math.round(+r || 0) % 360) + 360) % 360) | 0;
@@ -340683,7 +341063,7 @@ const surfKey = d => [d.k, d.fin, d.rot % 360, surfPer(d).join('x'), d.pic, d.la
  * texture (kind, period, picture, label; the finish and the turn do not change the picture), bump (a relief by the picture).
  * @param {object} d descriptor (surfDesc)
  * @param {boolean} [lite] the light build for a phone: no relief, no reflection of the surroundings except a gloss
- * @returns {{key:string, tex:string, per:number[], rough:number, env:number, bump:number, px:number, alpha:boolean}}
+ * @returns {{key:string, tex:string, per:number[], rough:number, env:number, bump:number, px:number, alpha:boolean, flat:boolean, lit:boolean}} flat — no texture, lit — it shines in its colour
  */
 function surfSpec(d, lite = false) {
   const F = FIN_MODES[d.fin] || FIN_MODES.mat,
@@ -340696,9 +341076,11 @@ function surfSpec(d, lite = false) {
     tex: [d.k, per.join('x'), d.pic, d.lab, d.k === 'veneer' ? d.dir : '', px].join('|'),
     per,
     rough: F.rough,
-    env: lite && d.fin !== 'gloss' ? 0 : F.env,
+    env: (SURF_KINDS[d.k] || {}).env || (lite && d.fin !== 'gloss' ? 0 : F.env),
     bump: lite ? 0 : relief,
     alpha: !!(SURF_KINDS[d.k] || {}).alpha,
+    flat: !!(SURF_KINDS[d.k] || {}).flat,
+    lit: !!(SURF_KINDS[d.k] || {}).lit,
     px
   };
 }

@@ -32,7 +32,10 @@ const SURF_KINDS = {
   gkl: { fin: 'mat', per: [1200, 600] },
   tape: { fin: 'mat', per: [30, 30] },
   // heads of the screws along a stud: a strip 10 mm wide, a dot per period (alpha), the pitch is set by the caller (sz)
-  screws: { fin: 'semi', per: [10, 60], alpha: true }
+  screws: { fin: 'semi', per: [10, 60], alpha: true },
+  // the glass face of a device: no texture, a reflection of the surroundings; a sign of its screen: it shines in its own colour
+  glass: { fin: 'gloss', per: [600, 600], flat: true, env: 3 },
+  lit: { fin: 'mat', per: [600, 600], flat: true, lit: true }
 };
 /** Quarter-turn-free normalisation of a turn: degrees in 0…359 (an integer, so that planks of one direction share a group). */
 const rotN = r => (((Math.round(+r || 0) % 360) + 360) % 360) | 0;
@@ -70,7 +73,7 @@ export const surfKey = d => [d.k, d.fin, d.rot % 360, surfPer(d).join('x'), d.pi
  * texture (kind, period, picture, label; the finish and the turn do not change the picture), bump (a relief by the picture).
  * @param {object} d descriptor (surfDesc)
  * @param {boolean} [lite] the light build for a phone: no relief, no reflection of the surroundings except a gloss
- * @returns {{key:string, tex:string, per:number[], rough:number, env:number, bump:number, px:number, alpha:boolean}}
+ * @returns {{key:string, tex:string, per:number[], rough:number, env:number, bump:number, px:number, alpha:boolean, flat:boolean, lit:boolean}} flat — no texture, lit — it shines in its colour
  */
 export function surfSpec(d, lite = false) {
   const F = FIN_MODES[d.fin] || FIN_MODES.mat,
@@ -83,9 +86,11 @@ export function surfSpec(d, lite = false) {
     tex: [d.k, per.join('x'), d.pic, d.lab, d.k === 'veneer' ? d.dir : '', px].join('|'),
     per,
     rough: F.rough,
-    env: lite && d.fin !== 'gloss' ? 0 : F.env,
+    env: (SURF_KINDS[d.k] || {}).env || (lite && d.fin !== 'gloss' ? 0 : F.env),
     bump: lite ? 0 : relief,
     alpha: !!(SURF_KINDS[d.k] || {}).alpha,
+    flat: !!(SURF_KINDS[d.k] || {}).flat,
+    lit: !!(SURF_KINDS[d.k] || {}).lit,
     px
   };
 }

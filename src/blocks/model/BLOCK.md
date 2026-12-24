@@ -113,7 +113,7 @@
 | `afterAdd` | `src/core/history.js` | building (1), checks (1), hvac (1) |
 | `afterChange` | `src/core/history.js` | mep (2), shell (2), checks (1), electrical (1), view2d (1), view3d (1) |
 | `afterRestore` | `src/core/history.js` | mep (2), building (1), view2d (1), views (1) |
-| `changed` | `src/core/history.js` | building (18), shell (16), views (12), plumbing (11), hvac (8), drafting (7), electrical (6), furniture (6), finishes (4), mep (4), io (3), agent (2), assembly (2), commands (2), heating (1), spec (1), uikit (1), view3d (1) |
+| `changed` | `src/core/history.js` | building (18), shell (16), views (12), plumbing (11), hvac (8), drafting (7), electrical (7), furniture (6), finishes (4), mep (4), io (3), agent (2), assembly (2), commands (2), heating (1), spec (1), uikit (1), view3d (1) |
 | `docDefaults` | `src/core/history.js` | building (2), routing (1) |
 | `dropBadEnts` | `src/core/history.js` | io (1) |
 | `eraseIds` | `src/core/history.js` | agent (1), commands (1), hvac (1) |
@@ -122,7 +122,7 @@
 | `fileUnsavedSince` | `src/core/history.js` | shell (1) |
 | `guardChange` | `src/core/history.js` | building (1) |
 | `KEY` | `src/core/history.js` | shell (1) |
-| `pushUndo` | `src/core/history.js` | building (17), shell (16), views (11), plumbing (10), hvac (8), electrical (7), furniture (7), drafting (6), finishes (4), mep (4), io (3), agent (2), assembly (2), commands (1), heating (1), routing (1), spec (1), uikit (1), view3d (1) |
+| `pushUndo` | `src/core/history.js` | building (17), shell (16), views (11), plumbing (10), electrical (8), hvac (8), furniture (7), drafting (6), finishes (4), mep (4), io (3), agent (2), assembly (2), commands (1), heating (1), routing (1), spec (1), uikit (1), view3d (1) |
 | `redo` | `src/core/history.js` | shell (4), commands (1), mep (1), plumbing (1) |
 | `restore` | `src/core/history.js` | io (1), shell (1) |
 | `restoreState` | `src/core/history.js` | view2d (1) |

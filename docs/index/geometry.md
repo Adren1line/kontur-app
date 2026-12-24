@@ -110,7 +110,7 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `tagRuns` | 1621 | — | The runs [[group, first triangle, count], …] of the triangles by their groups |
 | `lodCells` | 1639 | — | Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL |
 
-### src/core/surface.js (131 строк)
+### src/core/surface.js (136 строк)
 
 The surface of a material in 3D: a plain descriptor `{ k, fin, … }` that a mesh group carries (MB.surf), without three.js
 
@@ -118,15 +118,15 @@ The surface of a material in 3D: a plain descriptor `{ k, fin, … }` that a mes
 |---|---|---|---|
 | `FIN_MODES` | 10 | э | Finishes of a surface: name and the parameters of the material (roughness, strength of the reflection of the surroundings) (finishes 3) |
 | `surfFin` | 16 | э | The finish named f, or the one of the kind k when f is not a finish (finishes 1) |
-| `rotN` | 38 | — | Quarter-turn-free normalisation of a turn: degrees in 0…359 (an integer, so that planks of one direction share a group) |
-| `finOk` | 40 | — | True for a plain finish name |
-| `surfDesc` | 50 | э | A descriptor of a surface: kind k, finish fin (the default of the kind when absent), the turn rot of the texture (degrees), the period sz [… (finishes 3, building 2) |
-| `surfPer` | 65 | — | The period of the texture of a descriptor in mm: its own size, else the default of the kind |
-| `surfKey` | 67 | в | The key of a descriptor: equal keys — one group of a mesh and one material (the origin of the UV is not in it) |
-| `surfSpec` | 75 | э | The parameters of the material of a descriptor: roughness, strength of the reflection of the surroundings, the key of the texture (kind, pe… (view3d 1) |
-| `surfUV` | 99 | в | UV of the point of a plane: (a, b) in mm from the origin of the surface, turned by rot degrees, in periods of the texture |
-| `surfAxis` | 114 | в | The plane of a triangle in the frame of the builder: which two coordinates make the UV (the dominant axis of the normal): 2 — the plan (x,… |
-| `surfHash` | 127 | э | Hash of a string to an unsigned 32-bit integer (the seed of a texture, the choice of a variant of a tile) (finishes 2, view3d 1) |
+| `rotN` | 41 | — | Quarter-turn-free normalisation of a turn: degrees in 0…359 (an integer, so that planks of one direction share a group) |
+| `finOk` | 43 | — | True for a plain finish name |
+| `surfDesc` | 53 | э | A descriptor of a surface: kind k, finish fin (the default of the kind when absent), the turn rot of the texture (degrees), the period sz [… (finishes 3, building 2, electrical 1) |
+| `surfPer` | 68 | — | The period of the texture of a descriptor in mm: its own size, else the default of the kind |
+| `surfKey` | 70 | в | The key of a descriptor: equal keys — one group of a mesh and one material (the origin of the UV is not in it) |
+| `surfSpec` | 78 | э | The parameters of the material of a descriptor: roughness, strength of the reflection of the surroundings, the key of the texture (kind, pe… (view3d 1) |
+| `surfUV` | 104 | в | UV of the point of a plane: (a, b) in mm from the origin of the surface, turned by rot degrees, in periods of the texture |
+| `surfAxis` | 119 | в | The plane of a triangle in the frame of the builder: which two coordinates make the UV (the dominant axis of the normal): 2 — the plan (x,… |
+| `surfHash` | 132 | э | Hash of a string to an unsigned 32-bit integer (the seed of a texture, the choice of a variant of a tile) (finishes 2, view3d 1) |
 
 ### src/core/profile.js (265 строк)
 

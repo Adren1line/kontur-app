@@ -3189,6 +3189,18 @@
     "view3d",
     "view2d"
   ],
+  "1950-th1-thermostats.test.js": [
+    "electrical",
+    "catalog",
+    "view3d",
+    "view2d"
+  ],
+  "1951-th1-thermostats-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d",
+    "view2d"
+  ],
   "1812-sb1-backbox-browser.test.js": [
     "electrical",
     "view3d",

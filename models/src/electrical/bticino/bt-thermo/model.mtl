@@ -1,0 +1,79 @@
+newmtl body
+Kd 0.204 0.216 0.227
+Ka 0 0 0
+d 1
+
+newmtl cover
+Kd 0.949 0.949 0.937
+Ka 0 0 0
+d 1
+
+newmtl glass
+Kd 0.925 0.929 0.929
+Ka 0 0 0
+d 1
+
+newmtl band1
+Kd 0.847 0.851 0.859
+Ka 0 0 0
+d 1
+
+newmtl band2
+Kd 0.847 0.851 0.859
+Ka 0 0 0
+d 1
+
+newmtl band3
+Kd 0.847 0.851 0.859
+Ka 0 0 0
+d 1
+
+newmtl band4
+Kd 0.847 0.851 0.859
+Ka 0 0 0
+d 1
+
+newmtl band5
+Kd 0.847 0.851 0.859
+Ka 0 0 0
+d 1
+
+newmtl band6
+Kd 0.847 0.851 0.859
+Ka 0 0 0
+d 1
+
+newmtl band7
+Kd 0.847 0.851 0.859
+Ka 0 0 0
+d 1
+
+newmtl band8
+Kd 0.847 0.851 0.859
+Ka 0 0 0
+d 1
+
+newmtl band9
+Kd 0.847 0.851 0.859
+Ka 0 0 0
+d 1
+
+newmtl lit
+Kd 1.000 1.000 1.000
+Ka 0 0 0
+d 1
+
+newmtl key
+Kd 0.706 0.718 0.722
+Ka 0 0 0
+d 1
+
+newmtl dim
+Kd 0.875 0.882 0.886
+Ka 0 0 0
+d 1
+
+newmtl term
+Kd 0.725 0.741 0.757
+Ka 0 0 0
+d 1

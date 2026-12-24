@@ -1295,7 +1295,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 450972,
+    o: 487168,
     n: 6848
   },
   {
@@ -1365,8 +1365,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 457820,
+    pk: 'electrical-mech',
+    o: 0,
     n: 32368
   },
   {
@@ -1431,8 +1431,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 490188,
+    pk: 'electrical-mech',
+    o: 32368,
     n: 8448
   },
   {
@@ -1488,8 +1488,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 498636,
+    pk: 'electrical-mech',
+    o: 40816,
     n: 4076
   },
   {
@@ -1556,8 +1556,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-lug',
-    o: 502712,
+    pk: 'electrical-mech',
+    o: 44892,
     n: 17196
   },
   {
@@ -1589,8 +1589,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-part',
-    o: 7708,
+    pk: 'electrical-mech-frame',
+    o: 159204,
     n: 27712
   },
   {
@@ -1671,7 +1671,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 0,
+    o: 62088,
     n: 36580
   },
   {
@@ -1703,8 +1703,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-part',
-    o: 35420,
+    pk: 'electrical-mech-frame',
+    o: 186916,
     n: 22716
   },
   {
@@ -1814,8 +1814,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 360900,
+    pk: 'electrical-mech-frame',
+    o: 39228,
     n: 13576
   },
   {
@@ -1951,8 +1951,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 374476,
+    pk: 'electrical-mech-frame',
+    o: 52804,
     n: 20660
   },
   {
@@ -2067,8 +2067,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 395136,
+    pk: 'electrical-mech-frame',
+    o: 73464,
     n: 17616
   },
   {
@@ -2133,8 +2133,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 412752,
+    pk: 'electrical-mech-frame',
+    o: 91080,
     n: 22584
   },
   {
@@ -2178,8 +2178,8 @@ export const LIBMODELS = [
       insert: [77.2, 148.4]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 435336,
+    pk: 'electrical-mech-frame',
+    o: 113664,
     n: 20056
   },
   {
@@ -2302,8 +2302,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 455392,
+    pk: 'electrical-mech-frame',
+    o: 133720,
     n: 17776
   },
   {
@@ -2370,7 +2370,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 36580,
+    o: 98668,
     n: 12976
   },
   {
@@ -2440,8 +2440,92 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 49556,
+    o: 111644,
     n: 20100
+  },
+  {
+    id: 'atlas-mono',
+    section: 'electrical',
+    type: 'mech',
+    brand: 'Schneider Electric',
+    series: 'AtlasDesign',
+    art: 'ATN00••38',
+    name: 'Термостат программируемый 16 А AtlasDesign',
+    def: false,
+    file: 'atlas-mono.kmb',
+    bbox: [-43, -26, -43, 43, 17.1, 43],
+    tris: 3304,
+    parts: ['cover', 'btn', 'gap', 'lcd', 'ink', 'key', 'body', 'term'],
+    meta: {
+      mods: ['therm'],
+      plate: 71,
+      pitch: 71,
+      cover: 86,
+      coverR: 1.2,
+      front: 17,
+      back: 26,
+      screws: 60,
+      wireGap: 7,
+      groups: {
+        face: ['cover', 'btn'],
+        inner: ['gap', 'lcd', 'ink', 'key'],
+        back: ['body', 'term']
+      },
+      total: 43,
+      use: [
+        {
+          id: 'atlas-chassis',
+          parts: ['support', 'mscrew']
+        }
+      ],
+      mono: true,
+      surf: {
+        lit: ['lcd']
+      },
+      far: [
+        [-31.6, -14, 31.6, 32.2, '#4a9cc6'],
+        [-42, -34.9, 42, -34.2, '#8f9497'],
+        [-12, 18, -2, 21, '#23292e', 1],
+        [-4.5, 10, -1.5, 20, '#23292e', 1],
+        [-12, 8.5, -2, 11, '#23292e', 1],
+        [-13, -1, -10, 9, '#23292e', 1],
+        [-12, -1.5, -2, 1, '#23292e', 1],
+        [2, 18, 12, 21, '#23292e', 1],
+        [2, -1, 5, 20, '#23292e', 1],
+        [2, 8.5, 12, 11, '#23292e', 1],
+        [9.5, 0, 12.5, 10, '#23292e', 1],
+        [2, -1.5, 12, 1, '#23292e', 1]
+      ],
+      arts: [
+        {
+          k: '38',
+          art: 'ATN00••38',
+          name: 'Термостат электронный, программируемый, 16 А',
+          mod: 'therm',
+          noCol: ['02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14']
+        }
+      ],
+      cols: {
+        белый: '01',
+        бежевый: '02',
+        алюминий: '03',
+        жемчуг: '04',
+        шампань: '05',
+        мокко: '06',
+        грифель: '07',
+        изумруд: '08',
+        сталь: '09',
+        карбон: '10',
+        аквамарин: '11',
+        песочный: '12',
+        лотос: '13',
+        базальт: '14'
+      }
+    },
+    ports: [],
+    pk: 'electrical-mech',
+    o: 131744,
+    n: 32148
   },
   {
     id: 'atlas-net1',
@@ -2537,7 +2621,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 69656,
+    o: 163892,
     n: 14440
   },
   {
@@ -2626,7 +2710,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 84096,
+    o: 178332,
     n: 18020
   },
   {
@@ -2699,7 +2783,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 102116,
+    o: 196352,
     n: 74776
   },
   {
@@ -2820,7 +2904,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 176892,
+    o: 271128,
     n: 52620
   },
   {
@@ -2967,7 +3051,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 229512,
+    o: 323748,
     n: 20784
   },
   {
@@ -3101,7 +3185,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 250296,
+    o: 344532,
     n: 20568
   },
   {
@@ -3195,7 +3279,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 270864,
+    o: 365100,
     n: 19708
   },
   {
@@ -3208,9 +3292,9 @@ export const LIBMODELS = [
     name: 'Термостат тёплого пола 10 А AtlasDesign',
     def: false,
     file: 'atlas-thermo.kmb',
-    bbox: [-27.95, -33.6, -27.95, 27.95, 18, 27.95],
-    tris: 4784,
-    parts: ['cover', 'knob', 'dot', 'mark', 'ledA', 'ledB', 'body', 'term'],
+    bbox: [-28.15, -33.6, -28.15, 28.15, 17.9, 28.15],
+    tris: 5628,
+    parts: ['cover', 'knob', 'dot', 'cav', 'slit', 'scale', 'ledA', 'ledB', 'body', 'term'],
     meta: {
       mods: ['therm'],
       plate: 71,
@@ -3223,7 +3307,7 @@ export const LIBMODELS = [
       wireGap: 7,
       groups: {
         face: ['cover', 'knob'],
-        inner: ['dot', 'mark', 'ledA', 'ledB'],
+        inner: ['dot', 'cav', 'slit', 'scale', 'ledA', 'ledB'],
         back: ['body', 'term']
       },
       total: 51.5,
@@ -3242,6 +3326,31 @@ export const LIBMODELS = [
           at: [0, 0, 0],
           deg: [0, 240]
         }
+      ],
+      shade: {
+        scale: -13,
+        dot: -20,
+        slit: -22
+      },
+      far: [
+        [0, 15.4, 7.5, 16.3, '#a4a8aa'],
+        [7, 12, 12.4, 12.9, '#a4a8aa'],
+        [15.4, 0, 16.3, 7.5, '#a4a8aa'],
+        [11.6, 7, 12.5, 12.9, '#a4a8aa'],
+        [0, -16.3, 7.5, -15.4, '#a4a8aa'],
+        [7, -12.9, 12.4, -12, '#a4a8aa'],
+        [15.4, -7.5, 16.3, 0, '#a4a8aa'],
+        [11.6, -12.9, 12.5, -7, '#a4a8aa'],
+        [-7.5, 15.4, 0, 16.3, '#a4a8aa'],
+        [-12.4, 12, -7, 12.9, '#a4a8aa'],
+        [-16.3, 0, -15.4, 7.5, '#a4a8aa'],
+        [-12.5, 7, -11.6, 12.9, '#a4a8aa'],
+        [-7.5, -16.3, 0, -15.4, '#a4a8aa'],
+        [-12.4, -12.9, -7, -12, '#a4a8aa'],
+        [-16.3, -7.5, -15.4, 0, '#a4a8aa'],
+        [-12.5, -12.9, -11.6, -7, '#a4a8aa'],
+        [-18, -19.6, -6, -18, '#6f7478'],
+        [6, -19.6, 18, -18, '#6f7478']
       ],
       arts: [
         {
@@ -3270,8 +3379,8 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 290572,
-    n: 44912
+    o: 384808,
+    n: 52880
   },
   {
     id: 'atlas-tv',
@@ -3343,7 +3452,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 335484,
+    o: 437688,
     n: 20992
   },
   {
@@ -3410,7 +3519,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 356476,
+    o: 458680,
     n: 17304
   },
   {
@@ -3481,7 +3590,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech',
-    o: 373780,
+    o: 475984,
     n: 24924
   },
   {
@@ -3593,8 +3702,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 398704,
+    pk: 'electrical-mech-2',
+    o: 0,
     n: 41864
   },
   {
@@ -3701,8 +3810,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech',
-    o: 440568,
+    pk: 'electrical-mech-2',
+    o: 41864,
     n: 35212
   },
   {
@@ -21293,8 +21402,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 0,
+    pk: 'electrical-mech-2',
+    o: 77076,
     n: 7484
   },
   {
@@ -21358,8 +21467,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 7484,
+    pk: 'electrical-mech-2',
+    o: 84560,
     n: 13040
   },
   {
@@ -21413,8 +21522,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 20524,
+    pk: 'electrical-mech-2',
+    o: 97600,
     n: 8244
   },
   {
@@ -21486,8 +21595,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 28768,
+    pk: 'electrical-mech-2',
+    o: 105844,
     n: 11924
   },
   {
@@ -21539,8 +21648,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 40692,
+    pk: 'electrical-mech-2',
+    o: 117768,
     n: 7144
   },
   {
@@ -21563,8 +21672,8 @@ export const LIBMODELS = [
       back: 12
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 259588,
+    pk: 'electrical-mech-2',
+    o: 372292,
     n: 20220
   },
   {
@@ -21587,8 +21696,8 @@ export const LIBMODELS = [
       back: 17
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 279808,
+    pk: 'electrical-mech-2',
+    o: 392512,
     n: 11120
   },
   {
@@ -21611,8 +21720,8 @@ export const LIBMODELS = [
       back: 17
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 290928,
+    pk: 'electrical-mech-2',
+    o: 403632,
     n: 11988
   },
   {
@@ -21635,8 +21744,8 @@ export const LIBMODELS = [
       back: 17
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 302916,
+    pk: 'electrical-mech-2',
+    o: 415620,
     n: 18756
   },
   {
@@ -22069,8 +22178,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 253464,
+    pk: 'electrical-mech-2',
+    o: 366168,
     n: 6124
   },
   {
@@ -22134,8 +22243,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 47836,
+    pk: 'electrical-mech-2',
+    o: 124912,
     n: 13420
   },
   {
@@ -22198,8 +22307,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 61256,
+    pk: 'electrical-mech-2',
+    o: 138332,
     n: 9452
   },
   {
@@ -22314,8 +22423,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 70708,
+    pk: 'electrical-mech-2',
+    o: 147784,
     n: 10436
   },
   {
@@ -22399,8 +22508,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 81144,
+    pk: 'electrical-mech-2',
+    o: 158220,
     n: 12556
   },
   {
@@ -22485,8 +22594,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 93700,
+    pk: 'electrical-mech-2',
+    o: 170776,
     n: 29488
   },
   {
@@ -22538,8 +22647,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 123188,
+    pk: 'electrical-mech-2',
+    o: 200264,
     n: 27680
   },
   {
@@ -22603,8 +22712,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 150868,
+    pk: 'electrical-mech-2',
+    o: 227944,
     n: 9356
   },
   {
@@ -22726,8 +22835,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 160224,
+    pk: 'electrical-mech-2',
+    o: 237300,
     n: 11924
   },
   {
@@ -22790,9 +22899,149 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 172148,
+    pk: 'electrical-mech-2',
+    o: 249224,
     n: 11928
+  },
+  {
+    id: 'bt-thermo',
+    section: 'electrical',
+    type: 'mech-bt',
+    brand: 'BTicino',
+    series: 'Living Now',
+    art: 'K•4441',
+    name: 'Термостат Living Now',
+    def: false,
+    file: 'bt-thermo.kmb',
+    bbox: [-22.45, -40.1, -43, 22.45, 9.95, 43],
+    tris: 3480,
+    parts: [
+      'body',
+      'cover',
+      'glass',
+      'band1',
+      'band2',
+      'band3',
+      'band4',
+      'band5',
+      'band6',
+      'band7',
+      'band8',
+      'band9',
+      'lit',
+      'key',
+      'dim',
+      'term'
+    ],
+    meta: {
+      mods: ['therm'],
+      front: 9.8,
+      back: 40,
+      wireGap: 7,
+      groups: {
+        back: ['body', 'term'],
+        face: [
+          'cover',
+          'glass',
+          'band1',
+          'band2',
+          'band3',
+          'band4',
+          'band5',
+          'band6',
+          'band7',
+          'band8',
+          'band9',
+          'lit',
+          'key',
+          'dim'
+        ]
+      },
+      opt: [],
+      tint: [],
+      arts: [
+        {
+          k: 'K•4441',
+          mod: 'therm',
+          w: 2,
+          art: 'K•4441',
+          name: 'Термостат комнатный, отопление / охлаждение, 110–240 В, реле 5 (2) А',
+          back: 40,
+          parts: []
+        }
+      ],
+      cols: {
+        белый: 'W',
+        чёрный: 'G',
+        песочный: 'M'
+      },
+      hex: {
+        белый: '#f2f2ef',
+        чёрный: '#343537',
+        песочный: '#cbc3b5'
+      },
+      surf: {
+        glass: ['glass', 'band1', 'band2', 'band3', 'band4', 'band5', 'band6', 'band7', 'band8', 'band9'],
+        lit: ['lit']
+      },
+      skin: {
+        белый: {
+          glass: '#eceded',
+          band1: '#e8e9ea',
+          band2: '#e5e6e7',
+          band3: '#e1e2e3',
+          band4: '#dddee0',
+          band5: '#dadbdd',
+          band6: '#d6d7da',
+          band7: '#d2d3d6',
+          band8: '#cfd0d3',
+          band9: '#cbccd0',
+          key: '#b2b5b6',
+          dim: '#e2e3e4'
+        },
+        чёрный: {
+          glass: '#222325',
+          band1: '#232426',
+          band2: '#252628',
+          band3: '#262729',
+          band4: '#27282b',
+          band5: '#292a2c',
+          band6: '#2a2b2e',
+          band7: '#2b2c2f',
+          band8: '#2d2e31',
+          band9: '#2e2f32',
+          key: '#8d9092',
+          dim: '#262729'
+        },
+        песочный: {
+          glass: '#c6bdb0',
+          band1: '#c3baad',
+          band2: '#c1b8ab',
+          band3: '#beb5a8',
+          band4: '#bbb2a6',
+          band5: '#b9b0a3',
+          band6: '#b6ada1',
+          band7: '#b3aa9e',
+          band8: '#b1a89c',
+          band9: '#aea599',
+          key: '#8b908c',
+          dim: '#bfb6a9'
+        }
+      },
+      far: [
+        [-22.3, -13, 22.3, 14, 'band8'],
+        [-18, 9.5, -7, 11.5, '#ffffff', 1],
+        [-8.5, 1, -6, 10, '#ffffff', 1],
+        [-18, -1, -7, 1, '#ffffff', 1],
+        [-18.6, -10, -16, 0, '#ffffff', 1],
+        [-18, -11.5, -7, -9.5, '#ffffff', 1],
+        [7, -11.5, 9.8, 11.5, '#ffffff', 1]
+      ]
+    },
+    ports: [],
+    pk: 'electrical-mech-2',
+    o: 261152,
+    n: 35628
   },
   {
     id: 'bt-tv',
@@ -22855,8 +23104,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 184076,
+    pk: 'electrical-mech-2',
+    o: 296780,
     n: 14476
   },
   {
@@ -22920,8 +23169,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 198552,
+    pk: 'electrical-mech-2',
+    o: 311256,
     n: 20528
   },
   {
@@ -22974,8 +23223,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 219080,
+    pk: 'electrical-mech-2',
+    o: 331784,
     n: 26900
   },
   {
@@ -23027,8 +23276,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 245980,
+    pk: 'electrical-mech-2',
+    o: 358684,
     n: 7484
   },
   {
@@ -24090,8 +24339,8 @@ export const LIBMODELS = [
       total: 9.5
     },
     ports: [],
-    pk: 'electrical-mech-part',
-    o: 0,
+    pk: 'electrical-mech-frame',
+    o: 151496,
     n: 7708
   },
   {
@@ -24465,8 +24714,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 321672,
+    pk: 'electrical-mech-frame',
+    o: 0,
     n: 10384
   },
   {
@@ -24533,8 +24782,8 @@ export const LIBMODELS = [
       }
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 332056,
+    pk: 'electrical-mech-frame',
+    o: 10384,
     n: 16036
   },
   {
@@ -24665,8 +24914,8 @@ export const LIBMODELS = [
       ]
     },
     ports: [],
-    pk: 'electrical-mech-bt',
-    o: 348092,
+    pk: 'electrical-mech-frame',
+    o: 26420,
     n: 12808
   },
   {
@@ -24811,8 +25060,8 @@ export const LIBMODELS = [
     def: false,
     file: 'gal-mono.kmb',
     bbox: [-43.5, -28.5, -43.5, 43.5, 14.6, 43.5],
-    tris: 1864,
-    parts: ['cover', 'mark', 'body', 'term'],
+    tris: 3652,
+    parts: ['cover', 'glass', 'lit', 'key', 'body', 'term'],
     meta: {
       ser: 'gal',
       mods: ['therm'],
@@ -24826,7 +25075,7 @@ export const LIBMODELS = [
       wireGap: 7,
       groups: {
         face: ['cover'],
-        inner: ['mark'],
+        inner: ['glass', 'lit', 'key'],
         back: ['body', 'term']
       },
       total: 43,
@@ -24837,7 +25086,35 @@ export const LIBMODELS = [
         }
       ],
       mono: true,
-      far: [[-8.5, -3, 23, 12, '#e6e8ea']],
+      surf: {
+        glass: ['glass'],
+        lit: ['lit', 'litG', 'litY', 'key']
+      },
+      skin: {
+        белый: {
+          glass: '#a9b5bd',
+          lit: '#fbf2cf',
+          key: '#e6edf1'
+        },
+        карбон: {
+          glass: '#191a1c',
+          lit: '#f6f6f8',
+          key: '#dcdee2'
+        }
+      },
+      far: [
+        [-43, -43, 43, 43, 'glass'],
+        [-17.25, 9.2, -5.55, 10.95, 'lit', 1],
+        [-17.25, 1.12, -5.55, 2.88, 'lit', 1],
+        [-17.25, -6.95, -5.55, -5.2, 'lit', 1],
+        [-7.3, 2, -5.55, 10.95, 'lit', 1],
+        [-17.25, -6.95, -15.5, 2, 'lit', 1],
+        [-2.55, 9.2, 9.15, 10.95, 'lit', 1],
+        [-2.55, 1.12, 9.15, 2.88, 'lit', 1],
+        [-2.55, -6.95, 9.15, -5.2, 'lit', 1],
+        [7.4, 2, 9.15, 10.95, 'lit', 1],
+        [7.4, -6.95, 9.15, 2, 'lit', 1]
+      ],
       arts: [
         {
           k: '38',
@@ -24864,7 +25141,7 @@ export const LIBMODELS = [
     ports: [],
     pk: 'electrical-lug',
     o: 368388,
-    n: 18336
+    n: 34908
   },
   {
     id: 'gal-net1',
@@ -24950,7 +25227,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 386724,
+    o: 403296,
     n: 3572
   },
   {
@@ -25037,7 +25314,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 390296,
+    o: 406868,
     n: 3884
   },
   {
@@ -25137,7 +25414,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 394180,
+    o: 410752,
     n: 5124
   },
   {
@@ -25231,7 +25508,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 399304,
+    o: 415876,
     n: 5460
   },
   {
@@ -25363,7 +25640,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 404764,
+    o: 421336,
     n: 5036
   },
   {
@@ -25502,7 +25779,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 409800,
+    o: 426372,
     n: 7996
   },
   {
@@ -25516,8 +25793,8 @@ export const LIBMODELS = [
     def: false,
     file: 'gal-thermo.kmb',
     bbox: [-35.45, -28.5, -35.45, 35.45, 10.5, 35.45],
-    tris: 2072,
-    parts: ['cover', 'mark', 'body', 'term'],
+    tris: 4112,
+    parts: ['cover', 'glass', 'lit', 'key', 'litY', 'litG', 'body', 'term'],
     meta: {
       ser: 'gal',
       mods: ['therm'],
@@ -25531,7 +25808,7 @@ export const LIBMODELS = [
       wireGap: 7,
       groups: {
         face: ['cover'],
-        inner: ['mark'],
+        inner: ['glass', 'lit', 'key', 'litY', 'litG'],
         back: ['body', 'term']
       },
       use: [
@@ -25540,7 +25817,35 @@ export const LIBMODELS = [
           parts: ['support', 'mscrew']
         }
       ],
-      far: [[-8.5, -3, 23, 12, '#e6e8ea']],
+      surf: {
+        glass: ['glass'],
+        lit: ['lit', 'litG', 'litY', 'key']
+      },
+      skin: {
+        белый: {
+          glass: '#a9b5bd',
+          lit: '#ffffff',
+          key: '#e6edf1'
+        },
+        карбон: {
+          glass: '#191a1c',
+          lit: '#f6f6f8',
+          key: '#dcdee2'
+        }
+      },
+      far: [
+        [-34.4, -34.4, 34.4, 34.4, 'glass'],
+        [-12.75, 8.05, -3.05, 9.35, 'lit', 1],
+        [-12.75, 0.35, -3.05, 1.65, 'lit', 1],
+        [-12.75, -7.35, -3.05, -6.05, 'lit', 1],
+        [-4.35, 1, -3.05, 9.35, 'lit', 1],
+        [-12.75, -7.35, -11.45, 1, 'lit', 1],
+        [-0.55, 8.05, 9.15, 9.35, 'lit', 1],
+        [-0.55, 0.35, 9.15, 1.65, 'lit', 1],
+        [-0.55, -7.35, 9.15, -6.05, 'lit', 1],
+        [7.85, 1, 9.15, 9.35, 'lit', 1],
+        [7.85, -7.35, 9.15, 1, 'lit', 1]
+      ],
       arts: [
         {
           k: '35',
@@ -25566,8 +25871,8 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 417796,
-    n: 20216
+    o: 434368,
+    n: 39840
   },
   {
     id: 'gal-tv',
@@ -25646,7 +25951,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 438012,
+    o: 474208,
     n: 3968
   },
   {
@@ -25717,7 +26022,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 441980,
+    o: 478176,
     n: 4136
   },
   {
@@ -25810,7 +26115,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-lug',
-    o: 446116,
+    o: 482312,
     n: 4856
   },
   {
@@ -65993,8 +66298,8 @@ export const LIBMODELS = [
       note: "Brand and article are not in the file name (GS-inMAG-25 Ver 2). Section: body 26.3 wide, 46.9 high, open side down (Y=0), thin flanges 36 mm each side at 12.5 mm from the open side (72.3 mm in all). Voltage is not in the file: by the owner's decision (2026-12-06) the model is the same for the magnetic 12, 24 and 48 V; in the program it is bound to the system mag48. meta.dim (mm): w, h — body, fl — width with the flanges, flOff — flange height above the open side; the program takes the niche size from it."
     },
     ports: [],
-    pk: 'electrical-mech-part',
-    o: 58136,
+    pk: 'electrical-mech-frame',
+    o: 209632,
     n: 2024
   },
   {
@@ -66182,20 +66487,20 @@ export const LIBPACKS = {
     h: '51360c67410d712f'
   },
   'electrical-lug': {
-    n: 519908,
-    h: 'dd4fea5a31affe35'
+    n: 494016,
+    h: 'bd3ddf41e7e77994'
   },
   'electrical-mech': {
-    n: 475780,
-    h: '36d4b05ff18b4afe'
+    n: 500908,
+    h: '8ce38cec2edb1c9f'
   },
-  'electrical-mech-bt': {
-    n: 473168,
-    h: '56e8276673a2f18a'
+  'electrical-mech-2': {
+    n: 434376,
+    h: '6b711cc20f278138'
   },
-  'electrical-mech-part': {
-    n: 60160,
-    h: 'bfa410bd58f4c4e7'
+  'electrical-mech-frame': {
+    n: 211656,
+    h: 'd9c31a59a8dc6407'
   },
   'furniture-cap': {
     n: 134420,

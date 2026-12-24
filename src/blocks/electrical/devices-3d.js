@@ -16,7 +16,17 @@ import { btSpec } from './bticino.js';
 import { GAL_FMAT, blkNorm, blkSize, mechHex, serKey, shade } from './device-series.js';
 import { MODK } from './devices.js';
 import { frameArt, frameColRow, frameDims, framePut, frameRec, mech44Art } from './frame-models.js';
-import { adapterArt, blkMono, mechArt, mechPut, mechReady, mechSink, postMech } from './mech-models.js';
+import {
+  adapterArt,
+  blkMono,
+  mechArt,
+  mechPut,
+  mechReady,
+  mechSink,
+  partSurf,
+  postMech,
+  skinOf
+} from './mech-models.js';
 
 /* детальные электроустановочные изделия: евророзетка (Schuko, заземляющие контакты, шторки), RJ45 (кейстоун, контакты, шторка),
    ТВ (F-разъём), USB, клавиши выключателей; рамки со скруглением. Светильники: споты (встраиваемые, накладные, гипсовые, скрытые для натяжного),
@@ -144,7 +154,7 @@ function lidIP44(mb, cx, cz, T) {
  * @param {number} cx middle of the post
  * @param {number} cz
  * @param {{k:string, rec:object, a:object}} q the mechanism of the post (postMech)
- * @param {{mc:string, sink:number, back:boolean}} o mc — the colour, sink — the shift into the wall, back — the part behind the finish
+ * @param {{mc:string, name:string, sink:number, back:boolean}} o mc — the colour, name — its name, sink — the shift into the wall, back — the part behind the finish
  */
 function mechModel(mb, cx, cz, q, o) {
   const { k, rec, a } = q,
@@ -153,7 +163,10 @@ function mechModel(mb, cx, cz, q, o) {
     lite = meshState.lite,
     ready = mechReady(rec);
   const pale = M.ser && parseInt(shade(o.mc, 0).slice(3, 5), 16) < 110; // the marks of ArtGallery on a dark face are light
+  const skin = skinOf(rec, o.name);
   const col = (id, face) => {
+    if (skin[id]) return skin[id];
+    if (M.shade && M.shade[id]) return shade(o.mc, M.shade[id]);
     if (!face) return pale && /^(mark|arrow|ip44)/.test(id) ? '#d5d8da' : null;
     return red ? (id === 'cover' ? '#c94a3a' : '#b33f31') : o.mc;
   };
@@ -164,7 +177,13 @@ function mechModel(mb, cx, cz, q, o) {
     mb.lod(ready ? 'f' : '');
     // a slanted key: the middle of its face
     const T = M.front - o.sink - (M.move && M.move[0].kind === 'rock' ? 2 : 0.1);
-    const st = { base: 0.1, top: T, rr: 0.4, r: M.coverR, a: (M.ser ? M.cover : Math.min(M.cover, 55.5)) / 2 - 0.05 };
+    const st = {
+      base: 0.1,
+      top: T,
+      rr: 0.4,
+      r: M.coverR,
+      a: (M.ser || M.mono ? M.cover : Math.min(M.cover, 55.5)) / 2 - 0.05
+    };
     if (M.adapter) {
       mb.tag('Адаптер');
       sanCap(mb, insPlate(mb, cx, cz, { ...st, r: 1 }, o.mc, 35.1, 11.2), o.mc);
@@ -177,7 +196,12 @@ function mechModel(mb, cx, cz, q, o) {
       mb.smooth(false);
       sanCap(mb, top, o.mc);
       const F = faceMB(mb, cx, cz);
-      for (const [u0, v0, u1, v1, c] of M.far || []) F.box(u0, v0, T, u1, v1, T + 0.2, c);
+      // c — a colour or the name of a part of the face; up — a layer over the others (the digits of a screen, seen from afar)
+      for (const [u0, v0, u1, v1, c, up] of M.far || []) {
+        mb.surf(c === 'lit' ? partSurf(rec, 'lit') : null);
+        F.box(u0, v0, T, u1, v1, T + (up ? 0.8 : 0.2), skin[c] || c);
+      }
+      mb.surf(null);
     }
   }
   mb.lod('');
@@ -387,7 +411,7 @@ export function blkMeshes(e) {
       continue;
     if (recs[i]) {
       const sink = mechSink(b, recs[i], st.top, box);
-      mechModel(mb, cx, cz, mechs[i], { mc, sink, back: !!box && (e.host != null || !e.id) });
+      mechModel(mb, cx, cz, mechs[i], { mc, name: b.col, sink, back: !!box && (e.host != null || !e.id) });
       if (k === 'sc' && !recs[i].meta.ser) lidIP44(mb, cx, cz, recs[i].meta.front - sink);
       continue;
     }

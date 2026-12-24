@@ -5882,20 +5882,22 @@
       "title": "Механизмы и рамки блока постов AtlasDesign и ArtGallery: модель, артикул, цвет, серия рамки, глубина коробки; новый вид поста",
       "when": "Добавить вид поста, артикул или цвет механизма, серию рамки, поменять вид блока, проверку места в подрозетнике или совместимости с рамкой",
       "where": "electrical/mech-models.js: `postMech` (модель и артикул поста), `mechPut`, `postVersions`, `defVers`, `mechArt`, `mechSink`, `mechDepthIssues`, `mechCatalogIssues`, `mechKey`; electrical/frame-models.js: `frameRec`, `frameColRow`, `frameArt`, `framePut`, `mech44Art`; electrical/devices-3d.js: `blkMeshes`, `mechModel`, `frameModel`, `blkSpec`; electrical/devices.js: `MODK` (виды постов, `port`), `MOD2K` и `drawBlkPosts` (знак на плане); models/src/electrical/mech (atlas_data.py, frames_data.py, build_atlas.py, build_frames.py, pack_atlas.py)",
-      "how": "механизм — запись `electrical` / `mech`: `meta.mods` — виды постов, `arts` — артикулы (`mod` — вид, `parts` — части варианта из `opt`, `tint`, `noCol`, `quick`), `use` — части общих записей `mech-part`, `groups`, `far` — прямоугольники лица издалека. Новый вид поста: строка в `MODK` + `KIND` в atlas_data.py, запись, `MOD2K` и знак. В блоке: `blk.vers[i]` — артикул поста (у силовой розетки — `blk.term`), нет — рисуется первый, в спецификации без артикула (старые проекты); `blk.frame` — ключ рамки `mech-frame` (нет — std). Рамка — куски L / M / R на любое число постов. ArtGallery — записи с `meta.ser: 'gal'` (`kindArts(k, 'gal')`, build_gal.py, gal_data.py): в записи только лицо, нутро — `use` с `sink` / `z` / `opt`; чего нет — из AtlasDesign через адаптер (`inAdapter`, `adapterArt`); `mono` — без рамки. Виды из `OWN_PIC` у безрамочной серии рисует devices-3d. Вблизи модель (lod n), издалека и до загрузки — простая замена тех же размеров (lod f), на телефоне только лицо; `libModelPut(…, { ownLod: true })` обязателен. Рамка Aqua IP44: `mech44` — свои механизмы, остальные дают замечание",
+      "how": "механизм — запись `electrical` / `mech`: `meta.mods` — виды постов, `arts` — артикулы (`mod` — вид, `parts` — части варианта из `opt`, `tint`, `noCol`, `quick`), `use` — части общих записей `mech-part`, `groups`, `far` — прямоугольники лица издалека. Новый вид поста: строка в `MODK` + `KIND` в atlas_data.py, запись, `MOD2K` и знак. В блоке: `blk.vers[i]` — артикул поста (у силовой розетки — `blk.term`), нет — рисуется первый, в спецификации без артикула (старые проекты); `blk.frame` — ключ рамки `mech-frame` (нет — std). Рамка — куски L / M / R на любое число постов. ArtGallery — записи с `meta.ser: 'gal'` (`kindArts(k, 'gal')`, build_gal.py, gal_data.py): в записи только лицо, нутро — `use` с `sink` / `z` / `opt`; чего нет — из AtlasDesign через адаптер (`inAdapter`, `adapterArt`); `mono` — без рамки (`unMono`, `monoLast`). Стекло и светящиеся знаки — `meta.surf`, цвета лица — `skin`, `shade` (`partSurf`, `skinOf`; screens.py). Виды из `OWN_PIC` у безрамочной серии рисует devices-3d. Вблизи модель (lod n), издалека и до загрузки — простая замена тех же размеров (lod f), на телефоне только лицо; `libModelPut(…, { ownLod: true })` обязателен. Рамка Aqua IP44: `mech44` — свои механизмы, остальные дают замечание",
       "tests": [
         "1895",
         "1896",
         "1910",
         "1911",
         "1930",
-        "1931"
+        "1931",
+        "1950",
+        "1951"
       ],
       "rules": [
         "R13"
       ],
       "nav": true,
-      "from": "TASK-so1, TASK-at1, TASK-ag1"
+      "from": "TASK-so1, TASK-at1, TASK-ag1, th1"
     },
     {
       "id": "nav-electrical-bticino",

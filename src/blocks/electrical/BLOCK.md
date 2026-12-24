@@ -39,7 +39,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/electrical/index.js` (91 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (192 из 283) используются только внутри блока.
+Точка входа блока — `src/blocks/electrical/index.js` (91 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (195 из 286) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -141,9 +141,9 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 29 / 151 | ок |
+| geometry | 0 | 30 / 152 | ок |
 | kernel | 0 | 12 / 27 | ок |
-| model | 1 | 33 / 136 | ок |
+| model | 1 | 34 / 138 | ок |
 | catalog | 2 | 10 / 28 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 7 / 10 | ок |
@@ -184,8 +184,8 @@
 | `src/blocks/electrical/auto-wiring.js` | 175 | Wire to a light as soon as it is assigned to a switch key, merged into the existing line of that key |
 | `src/blocks/electrical/backboxes.js` | 616 | The backboxes behind sockets, switches and wall panels: the models of the library (catalog/backbox.js) put together into a block of posts, the knock-outs opene… |
 | `src/blocks/electrical/box-frame.js` | 159 | The boxes of the devices and the frame of the framed walls: the niches the studs are fitted to (XT.dev.frameBodies — building/walls/frame-bodies.js) and the re… |
-| `src/blocks/electrical/bticino-3d.js` | 114 | The 3D of a block BTicino Living Now (bticino.js): the plate of side and middle strips, the bars behind the covers, the mechanisms with their covers and the su… |
-| `src/blocks/electrical/bticino.js` | 642 | BTicino Living Now: a block is a support frame (or a row of them) with modules clicked into it, not a row of posts 71 mm apart |
+| `src/blocks/electrical/bticino-3d.js` | 127 | The 3D of a block BTicino Living Now (bticino.js): the plate of side and middle strips, the bars behind the covers, the mechanisms with their covers and the su… |
+| `src/blocks/electrical/bticino.js` | 644 | BTicino Living Now: a block is a support frame (or a row of them) with modules clicked into it, not a row of posts 71 mm apart |
 | `src/blocks/electrical/cable-hops.js` | 517 | Cables crossing other cables or pipes hop over/under them (3D route, specification) |
 | `src/blocks/electrical/cables.js` | 144 | Cables, corrugated conduits, colours by purpose |
 | `src/blocks/electrical/ceiling-lights.js` | 284 | Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and reinforcement |
@@ -194,15 +194,15 @@
 | `src/blocks/electrical/dev-host.js` | 156 | Wall-mounted devices (sockets, switches, panels, data outlets…) stay on the face of their wall |
 | `src/blocks/electrical/dev-xt.js` | 237 | XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry… |
 | `src/blocks/electrical/device-series.js` | 207 | Wiring-device series (Schneider AtlasDesign / ArtGallery / flush): palettes, frame materials, block defaults and panel rows |
-| `src/blocks/electrical/devices-3d.js` | 483 | 3D models of socket/switch blocks |
-| `src/blocks/electrical/devices.js` | 429 | Modular wiring devices: mechanisms, back boxes, the block panel, keys of switches |
+| `src/blocks/electrical/devices-3d.js` | 507 | 3D models of socket/switch blocks |
+| `src/blocks/electrical/devices.js` | 430 | Modular wiring devices: mechanisms, back boxes, the block panel, keys of switches |
 | `src/blocks/electrical/din-modules.js` | 919 | Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of real ones: - the common body of a module: a rear block 90 mm high, the terminal sh… |
 | `src/blocks/electrical/elec-api.js` | 86 | Writes into the key S.elec that the block `electrical` owns, as functions: other blocks call these instead of assigning S.elec themselves |
 | `src/blocks/electrical/furn-load.js` | 58 | 230 V consumers that furniture carries (hook `XT.<type>.elecLoad`: furniture with SERVO-DRIVE — the Blum power supply, 72 W) and the socket that feeds them |
 | `src/blocks/electrical/junction-boxes.js` | 672 | Junction boxes of the wiring: the size from the number of cables coming in, what is joined to what inside, the load |
 | `src/blocks/electrical/led-lines.js` | 863 | Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — one tool: a click on a niche (or on anything that offers lighting lines: XT[type].ledSegs(e, mode) —… |
 | `src/blocks/electrical/lights.js` | 959 | Light fittings: kinds, parameters, 3D models, light settings panel |
-| `src/blocks/electrical/mech-models.js` | 278 | The mechanisms of the wiring devices as models of the library (section «electrical», type `mech`): which model a post of a block takes, the groups of its parts… |
+| `src/blocks/electrical/mech-models.js` | 314 | The mechanisms of the wiring devices as models of the library (section «electrical», type `mech`): which model a post of a block takes, the groups of its parts… |
 | `src/blocks/electrical/panel-front.js` | 653 | The front drawing of the panel (the «Сборка» tab of the panel and the inserted drawing «Щит» of a sheet), drawn like a wiring diagram of a fitter (the sample o… |
 | `src/blocks/electrical/panel-wiring.js` | 1239 | Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and in 3D: - terminals: the clamps of every pole of a module, top and bottom (the h… |
 | `src/blocks/electrical/panel.js` | 1492 | Electrical panel: enclosure, DIN modules layout, drawing and 3D |
@@ -221,7 +221,7 @@
 | `src/blocks/electrical/wire-xt.js` | 229 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
 | `src/blocks/electrical/wiring.js` | 795 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 39 модулей, 19855 строк.
+Итого: 39 модулей, 19931 строк.
 <!-- auto:end -->
 
 ## Инварианты

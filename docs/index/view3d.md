@@ -285,7 +285,7 @@ three.js scene, materials, mesh groups, 3D view state
 | `req3` | 1063 | э | (mep 5, shell 3, views 3, commands 1) |
 | `cats3` | 1078 | в |  |
 
-### src/blocks/view3d/surface.js (283 строк)
+### src/blocks/view3d/surface.js (289 строк)
 
 Materials of the surfaces with a texture: procedural pictures drawn on a canvas (no files, cached by key, light), the finish (matt / semi-matt / gloss — roughn…
 

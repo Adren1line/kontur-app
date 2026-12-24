@@ -18,9 +18,11 @@ import solidcraft as sc  # noqa: E402
 from build_backbox import poly, rrect  # noqa: E402
 from build_atlas import Mesh, Solid, collect  # noqa: E402
 from build_mech import ribbon  # noqa: E402
+import screens  # noqa: E402
 
 M = 22.5                                                      # модуль: 102,5 / 125 / 147,5 / 192,5 [Ч]
 FACE = -9.7                                                   # лицо рамки на 3 и 4 модуля [Ч]; остальные рамки сдвигает программа
+BANDS = 9                                                     # полос подсветки экрана термостата: переход тона [Ф]
 CW = {1: 22, 2: 45, 3: 67}                                    # ширина клавиши [Ч]
 
 
@@ -242,6 +244,26 @@ def m_card(B, W):
     return P
 
 
+def m_thermo(B, W):
+    """Термостат 4441: 2 модуля, 45 × 86, всего 50 [Ч] = 10 + 40; лицо — стекло без отдельной клавиши, полоса подсветки за цифрами [Ф]."""
+    b, _ = body1(B, 40, w=44.6)
+    for s in (1, -1):                                         # срез корпуса у нижнего угла и прорези [В — вид сзади листа]
+        B.cut(b, *[B.box(x - .5, x + .5, *sorted((s * 15.2, s * 23)), 26, 41) for x in (-14, -10, -6)])
+    P = [(b, 'body')]
+    B.box(-22.3, 22.3, -42.9, 42.9, FACE + .8, FACE + 3, 'rim')
+    for s in (1, -1):
+        B.join('rim', B.box(-22.3, 22.3, *sorted((s * 41.7, s * 42.9)), FACE + 2, FACE + 7))
+    P.append(('rim', 'cover'))
+    P.append((B.bevel(0, 0, 44.9, 86, .4, FACE - .1, FACE + .9, .3, 'glass'), 'glass'))
+    for i, h in enumerate(23 - 2 * k for k in range(BANDS)):                    # подсветка: к середине темнее [Ф]
+        P.append((B.box(-22.2, 22.2, 1 - h, 1 + h, FACE - .115 - .004 * i, FACE), 'band%d' % (i + 1)))
+    P += screens.kw4441(B, FACE - .15)
+    for x in (1, 6, -2, 3, 8):                                # клеммы N, L и NC, C, NO [Ч — схема]
+        z = 9 if x in (1, 6) else -9
+        P.append((B.box(x - 1.9, x + 1.9, z - 2.4, z + 2.4, 39.6, 40.1), 'term'))
+    return P
+
+
 def m_cable(B, W):
     """K4953: вывод кабеля Ø9, 17,9 + 10 [Ч]."""
     P = two(B, W, lambda a, b: B.cyl(0, 0, 8.1, a, b)) + [body1(B, 17.9, -1.5)]
@@ -433,7 +455,7 @@ def m_dry(key):
 
 MAKE = {'bt-switch': m_switch(32), 'bt-switch4': m_switch(30), 'bt-shutter': m_switch(29, True), 'bt-dimmer': m_switch(35), 'bt-socket': m_socket(), 'bt-socketusb': m_socket(True),
         'bt-rj45': m_jack(31, (11.9, 13)), 'bt-rj11': m_jack(16, (9.6, 12)), 'bt-tv': m_tv((0,), False), 'bt-tvf': m_tv((0,), True), 'bt-tvsat': m_tv((9.4, -9.4), False),
-        'bt-hdmi': m_hdmi, 'bt-rca': m_rca, 'bt-speaker': m_speaker, 'bt-usbc': m_usb, 'bt-card': m_card, 'bt-cable': m_cable, 'bt-blank': m_blank,
+        'bt-hdmi': m_hdmi, 'bt-rca': m_rca, 'bt-speaker': m_speaker, 'bt-usbc': m_usb, 'bt-card': m_card, 'bt-cable': m_cable, 'bt-thermo': m_thermo, 'bt-blank': m_blank,
         'bt-plate': m_plate, 'bt-k4702': m_sup2, 'bt-k4703': m_sup(3, 113, 17, 2, 16, [(41.75, 0), (-41.75, 0)]), 'bt-k4704': m_sup(4, 135.5, 17, 2, 16, [(54.25, 0), (-54.25, 0)]),
         'bt-k4706': m_sup(6, 187, 17, 3, 24, [(x, z) for x in (50, -50) for z in (30, -30)]),
         'bt-502e': m_502e, 'bt-503e': m_brick('bt-503e'), 'bt-504e': m_brick('bt-504e'), 'bt-506l': m_brick('bt-506l'),

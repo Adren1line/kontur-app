@@ -61,18 +61,18 @@ The boxes of the devices and the frame of the framed walls: the niches the studs
 | `devFrameBodies` | 104 | в | The niche of a device for the frame of its wall (XT.dev.frameBodies): a box from the face into the wall |
 | `devFrameIssues` | 131 | в | The remarks about the boxes on the studs that must stay (the rule «dev-frame») |
 
-### src/blocks/electrical/bticino-3d.js (114 строк)
+### src/blocks/electrical/bticino-3d.js (127 строк)
 
 The 3D of a block BTicino Living Now (bticino.js): the plate of side and middle strips, the bars behind the covers, the mechanisms with their covers and the su…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `btRecs` | 17 | — | The models a block is put together of |
-| `btKey` | 21 | в | What the 3D of a block depends on besides itself: are its models loaded (mechKey) |
-| `strips` | 31 | — | The strips of the plate: { x — the middle along the block, w — the width, mid — a middle one }, and the middles of the modules between them |
-| `btMeshes` | 46 | в | The meshes of a block of the series as a group in the frame of the device (blkMeshes) |
+| `btRecs` | 18 | — | The models a block is put together of |
+| `btKey` | 22 | в | What the 3D of a block depends on besides itself: are its models loaded (mechKey) |
+| `strips` | 32 | — | The strips of the plate: { x — the middle along the block, w — the width, mid — a middle one }, and the middles of the modules between them |
+| `btMeshes` | 47 | в | The meshes of a block of the series as a group in the frame of the device (blkMeshes) |
 
-### src/blocks/electrical/bticino.js (642 строк)
+### src/blocks/electrical/bticino.js (644 строк)
 
 BTicino Living Now: a block is a support frame (or a row of them) with modules clicked into it, not a row of posts 71 mm apart
 
@@ -111,9 +111,9 @@ BTicino Living Now: a block is a support frame (or a row of them) with modules c
 | `family` | 533 | — | One mechanism in its versions of 1, 2 and 3 modules: 'K4001' and 'K4001M2A', 'K•4141' and 'K•4141-3' |
 | `refit` | 535 | — | Fits a block after an edit and moves what is bound to its keys |
 | `btSpec` | 542 | в | Rows of the specification of a block (blkSpec): the support, the plate, the mechanisms with their covers and blanks, the boxes |
-| `btWhy` | 574 | — | What does not fit in a block, in words; '' — all is well |
-| `btIssues` | 591 | в | The remarks about a block of the series with the buttons that put it right: what cannot be put together (a project made elsewhere or edited… |
-| `btDeepest` | 637 | в | The deepest mechanism of a block: { name, back, gap } — back — the depth behind the finish, gap — the place for the wires it needs |
+| `btWhy` | 576 | — | What does not fit in a block, in words; '' — all is well |
+| `btIssues` | 593 | в | The remarks about a block of the series with the buttons that put it right: what cannot be put together (a project made elsewhere or edited… |
+| `btDeepest` | 639 | в | The deepest mechanism of a block: { name, back, gap } — back — the depth behind the finish, gap — the place for the wires it needs |
 
 ### src/blocks/electrical/cable-hops.js (517 строк)
 
@@ -246,32 +246,32 @@ Wiring-device series (Schneider AtlasDesign / ArtGallery / flush): palettes, fra
 | `frameNote` | 160 | — | What a frame of the maker has besides its name: the numbers of posts when not all five, the protection |
 | `blkSeriesRows` | 163 | в | Series-dependent rows of the block panel: mechanism colour, frame material/colour, frame size |
 
-### src/blocks/electrical/devices-3d.js (483 строк)
+### src/blocks/electrical/devices-3d.js (507 строк)
 
 3D models of socket/switch blocks
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `faceMB` | 25 | — | детальные электроустановочные изделия: евророзетка (Schuko, заземляющие контакты, шторки), RJ45 (кейстоун, контакты, шторка), ТВ (F-разъём)… |
-| `rrRing2` | 36 | — |  |
-| `circRing` | 65 | — |  |
-| `RRN` | 73 | — |  |
-| `fRing` | 74 | — |  |
-| `insPlate` | 82 | — | insert plate 56×56 |
-| `mechSocket2` | 95 | — |  |
-| `lidIP44` | 130 | — | The hinged transparent cover IP44 over a socket with its face at T |
-| `mechModel` | 149 | — | A post with a mechanism of the library (mech-models.js): the model near the camera, its plain stand-in with the sizes of the model from afa… |
-| `mechKey2` | 185 | — |  |
-| `mechRJ2` | 226 | — |  |
-| `mechTV2` | 261 | — |  |
-| `mechBlank2` | 277 | — |  |
-| `frameS` | 293 | — | frame: a thin flat profile, the stand-in of a frame of the library with its thickness T and window `win`: one per post, or (ArtGallery, wid… |
-| `frameModel` | 335 | — | The frame of the library (frame-models.js) near the camera, a flat frame of the same outline from afar and while the file is loading |
-| `blkMeshes` | 348 | э | (shell 1, view3d 1, views 1) |
-| `blkBoxes3D` | 419 | э | The backboxes of a block in the frame of the device (the exploded view of the element card) (shell 1) |
-| `blkSpec` | 424 | в |  |
+| `faceMB` | 35 | — | детальные электроустановочные изделия: евророзетка (Schuko, заземляющие контакты, шторки), RJ45 (кейстоун, контакты, шторка), ТВ (F-разъём)… |
+| `rrRing2` | 46 | — |  |
+| `circRing` | 75 | — |  |
+| `RRN` | 83 | — |  |
+| `fRing` | 84 | — |  |
+| `insPlate` | 92 | — | insert plate 56×56 |
+| `mechSocket2` | 105 | — |  |
+| `lidIP44` | 140 | — | The hinged transparent cover IP44 over a socket with its face at T |
+| `mechModel` | 159 | — | A post with a mechanism of the library (mech-models.js): the model near the camera, its plain stand-in with the sizes of the model from afa… |
+| `mechKey2` | 209 | — |  |
+| `mechRJ2` | 250 | — |  |
+| `mechTV2` | 285 | — |  |
+| `mechBlank2` | 301 | — |  |
+| `frameS` | 317 | — | frame: a thin flat profile, the stand-in of a frame of the library with its thickness T and window `win`: one per post, or (ArtGallery, wid… |
+| `frameModel` | 359 | — | The frame of the library (frame-models.js) near the camera, a flat frame of the same outline from afar and while the file is loading |
+| `blkMeshes` | 372 | э | (shell 1, view3d 1, views 1) |
+| `blkBoxes3D` | 443 | э | The backboxes of a block in the frame of the device (the exploded view of the element card) (shell 1) |
+| `blkSpec` | 448 | в |  |
 
-### src/blocks/electrical/devices.js (429 строк)
+### src/blocks/electrical/devices.js (430 строк)
 
 Modular wiring devices: mechanisms, back boxes, the block panel, keys of switches
 
@@ -285,14 +285,14 @@ Modular wiring devices: mechanisms, back boxes, the block panel, keys of switche
 | `keyRows` | 100 | в | Rows of the panel with the lights of every key of a block and the list to give it one more |
 | `blkPanel` | 124 | э | (shell 1) |
 | `onBlockFieldSet` | 177 | в | Called by the property forms after a `blk.*` field of a socket/switch block was edited |
-| `MOD2K` | 212 | э | (view2d 1) |
-| `postMods` | 245 | э | (view2d 1) |
-| `modF` | 246 | в |  |
-| `hasSock` | 247 | в |  |
-| `keyName` | 248 | э | (shell 1) |
-| `drawBlkPosts` | 252 | э | (view2d 1) |
-| `migrate.step(order 62)` | 423 | — |  |
-| `migrate.step(order 97)` | 427 | — | the kinds of a box named by the material of the wall → the marks of the library boxes |
+| `MOD2K` | 213 | э | (view2d 1) |
+| `postMods` | 246 | э | (view2d 1) |
+| `modF` | 247 | в |  |
+| `hasSock` | 248 | в |  |
+| `keyName` | 249 | э | (shell 1) |
+| `drawBlkPosts` | 253 | э | (view2d 1) |
+| `migrate.step(order 62)` | 424 | — |  |
+| `migrate.step(order 97)` | 428 | — | the kinds of a box named by the material of the wall → the marks of the library boxes |
 
 ### src/blocks/electrical/din-modules.js (919 строк)
 
@@ -443,31 +443,35 @@ Light fittings: kinds, parameters, 3D models, light settings panel
 | `lightMesh` | 126 | э | (view3d 1) |
 | `devCfgPanel` | 767 | э | light options panel (shell 1) |
 
-### src/blocks/electrical/mech-models.js (278 строк)
+### src/blocks/electrical/mech-models.js (314 строк)
 
 The mechanisms of the wiring devices as models of the library (section «electrical», type `mech`): which model a post of a block takes, the groups of its parts…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `inAdapter` | 31 | — | The record of a mechanism of AtlasDesign put into the frame of ArtGallery by the adapter |
-| `adapterArt` | 37 | в | The article of the adapter ArtGallery |
-| `kindArts` | 43 | — | Articles of the kind k: [{ rec, a }]; `a.mod` — the kind an article is of (a record without it has one article for all its kinds) |
-| `mechRec` | 64 | в | The record of the model a post is drawn by, or null (the kind has no model and is drawn by devices-3d) |
-| `postMech` | 75 | в | The mechanism of a post of a block: the record, the article by the chosen version (`blk.vers`, for the power sockets — `blk.term`) or the f… |
-| `blkMechs` | 90 | — | The mechanisms of the posts of a block (postMech), null at a post without a model |
-| `postVersions` | 96 | в | The versions a post can be given: [value, label] for a select; [] — the kind has one version at most, or the block is of another series |
-| `defVers` | 105 | в | The versions a new block gets: the first article of every post in its series ({ post: version }); the power sockets keep «не указано» |
-| `blkPosts` | 114 | — | Kinds of the posts of a block |
-| `blkMono` | 116 | в | Is a block one device without a frame (the thermostat GAL00••38) |
-| `mechIds` | 118 | — | Ids of the models a mechanism is put together of: its own one and the records with the common parts (`meta.use`) |
-| `mechReady` | 120 | в | Are all the models of a mechanism loaded |
-| `mechSink` | 130 | в | How deep into the wall the mechanism is moved from the plane of the finish, mm: 0 with a frame; without a frame (the flush series) its face… |
-| `mechPut` | 146 | в | Puts the parts of a mechanism into a mesh builder in the frame of the device (x along the wall, y into the wall, z up): its own ones and th… |
-| `mechKey` | 168 | в | What the 3D of a device depends on besides itself: are the models of its mechanisms and of its frame loaded |
-| `mechVersions` | 176 | в | The versions of the socket a block can be given (`blk.term`): [value, label] for a select; [] — the block has no such socket or is of anoth… |
-| `mechArt` | 186 | в | The article of a post by its version and colour: 'ATN000143'; the dots stay when the maker has no such colour; '' — the version is not chos… |
-| `mechDepthIssues` | 202 | в | The check of the depth of the backbox: the mechanism itself, and the place for the wires behind it (`wireGap`, GOST 7396.1-89, sheet C2a: a… |
-| `mechCatalogIssues` | 238 | в | What the maker does not have: the number of posts of the chosen frame, the colour of a chosen mechanism, a mechanism IP44 for the frame Aqu… |
+| `inAdapter` | 35 | — | The record of a mechanism of AtlasDesign put into the frame of ArtGallery by the adapter |
+| `adapterArt` | 41 | в | The article of the adapter ArtGallery |
+| `monoLast` | 44 | — | The devices without a frame go after the ordinary mechanisms: the first article is what a new post gets |
+| `kindArts` | 49 | — | Articles of the kind k: [{ rec, a }]; `a.mod` — the kind an article is of (a record without it has one article for all its kinds) |
+| `mechRec` | 70 | в | The record of the model a post is drawn by, or null (the kind has no model and is drawn by devices-3d) |
+| `postMech` | 81 | в | The mechanism of a post of a block: the record, the article by the chosen version (`blk.vers`, for the power sockets — `blk.term`) or the f… |
+| `blkMechs` | 96 | — | The mechanisms of the posts of a block (postMech), null at a post without a model |
+| `postVersions` | 102 | в | The versions a post can be given: [value, label] for a select; [] — the kind has one version at most, or the block is of another series |
+| `defVers` | 115 | в | The versions a new block gets: the first article of every post in its series ({ post: version }); the power sockets keep «не указано» |
+| `blkPosts` | 124 | — | Kinds of the posts of a block |
+| `blkMono` | 126 | в | Is a block one device without a frame (the thermostat GAL00••38) |
+| `unMono` | 128 | в | The devices without a frame give way to the ordinary mechanisms of their kinds in a block of several posts |
+| `mechIds` | 135 | — | Ids of the models a mechanism is put together of: its own one and the records with the common parts (`meta.use`) |
+| `mechReady` | 137 | в | Are all the models of a mechanism loaded |
+| `mechSink` | 147 | в | How deep into the wall the mechanism is moved from the plane of the finish, mm: 0 with a frame; without a frame (the flush series) its face… |
+| `partSurf` | 153 | в | The surface of a part of a record by its `meta.surf`: the glass of a face, a shining sign; null — an ordinary part |
+| `skinOf` | 158 | в | The colours of the parts of a face that are not in the colour of the mechanism (`meta.skin`): those of the colour named, or the first ones |
+| `mechPut` | 170 | в | Puts the parts of a mechanism into a mesh builder in the frame of the device (x along the wall, y into the wall, z up): its own ones and th… |
+| `mechKey` | 194 | в | What the 3D of a device depends on besides itself: are the models of its mechanisms and of its frame loaded |
+| `mechVersions` | 202 | в | The versions of the socket a block can be given (`blk.term`): [value, label] for a select; [] — the block has no such socket or is of anoth… |
+| `mechArt` | 212 | в | The article of a post by its version and colour: 'ATN000143'; the dots stay when the maker has no such colour; '' — the version is not chos… |
+| `mechDepthIssues` | 228 | в | The check of the depth of the backbox: the mechanism itself, and the place for the wires behind it (`wireGap`, GOST 7396.1-89, sheet C2a: a… |
+| `mechCatalogIssues` | 264 | в | What the maker does not have: the number of posts of the chosen frame, the colour of a chosen mechanism, a mechanism IP44 for the frame Aqu… |
 
 ### src/blocks/electrical/panel-front.js (653 строк)
 

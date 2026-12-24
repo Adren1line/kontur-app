@@ -17,6 +17,7 @@ sys.path.insert(0, HERE)
 import build_atlas as A  # noqa: E402
 import build_frames as R  # noqa: E402
 import build_mech as M  # noqa: E402
+import screens  # noqa: E402
 from atlas_data import DATA  # noqa: E402
 from build_atlas import HEX, arcpts, poly, rot, rrect, sc, stroke  # noqa: E402
 
@@ -183,35 +184,6 @@ def g_dimmer(B, W):
     return only([('cover', 'cover'), (k, 'knob'), (B.cyl(0, 0, 3, -6.7, 1), 'shaft')], 'cover', 'knob', 'shaft')
 
 
-SEG = {'0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '5': 'afgcd', '6': 'afgedc'}
-
-
-def digit(B, c, x, z, w, h, t, d):
-    """Семисегментная цифра: центр (x, z), ширина w, высота h, толщина сегмента t."""
-    q, P = t * .55, []
-    H, L = {'a': h / 2, 'g': 0, 'd': -h / 2}, {'b': (1, 1), 'c': (1, -1), 'f': (-1, 1), 'e': (-1, -1)}
-    for s in SEG[c]:
-        p = [(-w / 2 + q, H[s]), (w / 2 - q, H[s])] if s in H else [(L[s][0] * w / 2, L[s][1] * q), (L[s][0] * w / 2, L[s][1] * (h / 2 - q))]
-        P.append(stroke(B, [(x + a, z + b) for a, b in p], t, d))
-    return P
-
-
-def screen(B, d):
-    """Экран термостата: 23,5 °C, часы и пять значков [Ф]; логотип не рисуется."""
-    P = digit(B, '2', -4.4, 4.5, 8.2, 15, 1.9, d) + digit(B, '3', 9, 4.5, 8.2, 15, 1.9, d) + digit(B, '5', 21.6, .3, 3.6, 6.6, .9, d)
-    P.append((B.cyl(16, -2.6, .9, d - .1, d + .05), 'mark'))
-    P += [stroke(B, [(22.8, 12), (19.8, 12), (19.8, 6.8), (22.8, 6.8)], .8, d)]
-    for c, x in (('1', 15.2), ('6', 18.7), ('0', 23.6), ('3', 28)):
-        P += digit(B, c, x, 24.5, 2.6, 4.8, .55, d)
-    P += [(B.cyl(21.1, 24.5 + s, .35, d - .1, d + .05), 'mark') for s in (-1.2, 1.2)]
-    z = -27
-    P += [stroke(B, [(24.6, z), (27.4, z)], .55, d), stroke(B, [(11.4, z), (14.2, z)], .55, d), stroke(B, [(12.8, z - 1.4), (12.8, z + 1.4)], .55, d)]
-    P += [stroke(B, arcpts(-.6, z, 1.4, 130, 410, 10), .45, d), stroke(B, [(-.6, z + .2), (-.6, z + 1.9)], .45, d)]
-    P += [stroke(B, arcpts(-14, z, 1.5, 0, 356, 14), .35, d), stroke(B, [(-14, z + .9), (-14, z), (-13.2, z)], .35, d)]
-    P += [(B.box(-27.4 + a, -27.4 + a + 1.2, z + b, z + b + 1.2, d - .1, d + .05), 'mark') for a in (0, 1.7) for b in (-1.5, .2)]
-    return P + [stroke(B, arcpts(-27, 23, r, 45, 135, 6), .4, d) for r in (1.2, 2.3, 3.4)]
-
-
 def th_body(B, r=28.5):
     """Корпус термостата: восьмигранник [Ч — схема паспорта ..38], глубина 43 − 14,5."""
     b = B.prism_y(poly(HEX(24.8, 24.8, 11, 11)), -.1, r - 1.2, 'body')
@@ -228,18 +200,20 @@ def th_body(B, r=28.5):
 
 
 def g_thermo(B, W):
-    """Термостат рамочный ..35: 71 × 71 [Ч], стеклянное лицо [Ф]; глубина — как у ..38 [У]."""
+    """Термостат рамочный ..35: 71 × 71 [Ч], лицо — цельное тонированное стекло в светлом канте 0,7 [Ф]; глубина — как у ..38 [У]."""
     gcover(B, FRONT)
     B.join('cover', B.prism_y(rrect(0, 0, 45, 45, 2), -FRONT + 1.5, -1))
-    return only([('cover', 'cover')] + screen(B, -FRONT) + th_body(B), 'cover', 'mark', 'body', 'term')
+    B.cut('cover', B.prism_y(rrect(0, 0, 68.9, 68.9, .6), -FRONT - 1, -FRONT + .6))
+    g = B.bevel(0, 0, 68.8, 68.8, .6, -FRONT, -FRONT + .7, .2, 'glass')
+    return only([('cover', 'cover'), (g, 'glass')] + screens.gal35(B, -FRONT) + th_body(B), 'cover', 'glass', 'lit', 'litG', 'litY', 'key', 'body', 'term')
 
 
 def g_mono(B, W):
-    """Термостат моноблочный ..38: 87 × 87, всего 43, толщина у стены 14,5 max, углы R4 [Ч, В]."""
-    t = B.prism_y(rrect(0, 0, 87, 87, 4), -14, -4.2, 'cover')
-    B.join(t, B.prism_y(rrect(0, 0, 87, 87, 4), -14.5, -14, taper=-45), B.prism_back(rrect(0, 0, 87, 87, 4), -4.2, -.6, 3.2))
-    B.tilt = None
-    return only([('cover', 'cover')] + screen(B, -14.5) + th_body(B), 'cover', 'mark', 'body', 'term')
+    """Термостат моноблочный ..38: 87 × 87, всего 43, толщина у стены 14,5 max, углы R4 [Ч, В]; лицо — стекло во всю переднюю грань [Ф]."""
+    t = B.prism_y(rrect(0, 0, 87, 87, 4), -13.5, -4.2, 'cover')
+    B.join(t, B.prism_back(rrect(0, 0, 87, 87, 4), -4.2, -.6, 3.2))
+    g = B.bevel(0, 0, 86, 86, 3.6, -14.5, -13, .5, 'glass')
+    return only([('cover', 'cover'), (g, 'glass')] + screens.gal38(B, -14.5) + th_body(B), 'cover', 'glass', 'lit', 'key', 'body', 'term')
 
 
 def lid(B, W):

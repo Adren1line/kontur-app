@@ -32,6 +32,8 @@ SOCK = {'id': 'atlas-socket', 'parts': ['support', 'mscrew', 'body', 'term', 'cl
 IN = lambda i, parts, sink, **k: {'id': i, 'parts': parts, 'sink': sink, **k}
 ROCK = lambda n, led: [{'parts': ['key%d' % (i + 1)] + [p for p in led if n == 1 or p.endswith(str(i + 1))], 'kind': 'rock', 'axis': [1, 0, 0], 'at': [0, 6, 0], 'deg': [0, 7.2]} for i in range(n)]
 TVI = ['fun', 'conn', 'diel', 'pin', 'hold', 'shield', 'term']
+# лицо термостатов: стекло и свечение знаков по цвету механизма — белый по каталогу (с. 46), карбон по фото GAL001038
+SCR = lambda lit: dict(surf={'glass': ['glass'], 'lit': ['lit', 'litG', 'litY', 'key']}, skin={'белый': {'glass': '#a9b5bd', 'lit': lit, 'key': '#e6edf1'}, 'карбон': {'glass': '#191a1c', 'lit': '#f6f6f8', 'key': '#dcdee2'}})
 GDATA = {
     'gal-socket': dict(name='Розетка 2К+З', use=[IN('atlas-socketusb', ['well', 'shutter', 'earth'], 1.2, z=3.2, opt=['shutter']), IN('atlas-socketusb', ['screw'], .7, z=3.2), IN('atlas-socket', ['cav', 'sleeve'], 1.6, opt=['cav', 'sleeve']), SOCK], front=10.4, back=30, dia=55, mods=['s', 's32'], arts=[
         {'k': '43', 'label': 'винтовые клеммы, без шторок', 'art': 'GAL00••43', 'back': 32, 'parts': ['cav', 'sleeve']}, {'k': '43S', 'label': 'быстрозажимные клеммы, без шторок', 'art': 'GAL00••43S', 'parts': ['cav', 'sleeve']},
@@ -62,18 +64,26 @@ GDATA = {
                           front=10.7, back=32.8, total=43.5, drop=USBA('AR'), arts=[G('32', 'Розетка с зарядкой USB A+C', step='32 Розетка с USB A+C', tint={'bezCR': '#d9dbdc'})]),
     'gal-dimmer': dict(name='Светорегулятор поворотно-нажимной', use=[IN('atlas-dimmer', ['supportD', 'body', 'term'], 0), {'id': 'atlas-chassis', 'parts': ['mscrew']}], front=16, back=30.5, total=46.5,
                        move=[{'parts': ['knob'], 'kind': 'turn', 'axis': [0, 1, 0], 'at': [0, 0, 0], 'deg': [0, 270]}], arts=[G('23', 'Светорегулятор 400 Вт', step='23 Диммер')]),
-    'gal-thermo': dict(name='Термостат рамочный с Wi-Fi', use=[SUP], front=10.4, back=28.5, arts=[G('35', 'Термостат рамочный с Wi-Fi, 16 А', noCol=BW, step='35 Термостат рамочный')]),
-    'gal-mono': dict(name='Термостат моноблочный с Wi-Fi', use=[SUP], front=14.5, back=28.5, total=43, coverW=87, mono=True, arts=[G('38', 'Термостат моноблочный с Wi-Fi, 16 А', noCol=BW, step='38 Термостат моноблочный')]),
+    'gal-thermo': dict(name='Термостат рамочный с Wi-Fi', use=[SUP], front=10.4, back=28.5, arts=[G('35', 'Термостат рамочный с Wi-Fi, 16 А', noCol=BW, step='35 Термостат рамочный')], **SCR('#ffffff')),
+    'gal-mono': dict(name='Термостат моноблочный с Wi-Fi', use=[SUP], front=14.5, back=28.5, total=43, coverW=87, mono=True, arts=[G('38', 'Термостат моноблочный с Wi-Fi, 16 А', noCol=BW, step='38 Термостат моноблочный')], **SCR('#fbf2cf')),
     'gal-cable': dict(name='Вывод кабеля', use=[{'id': 'atlas-chassis', 'parts': ['support', 'mscrew', 'tray']}, IN('atlas-cable', ['hold', 'clamp', 'term'], 0)], front=17, back=11, total=28, dia=55, arts=[G('99', 'Вывод кабеля', step='99 Вывод кабеля')]),
     'gal-cap': dict(name='Заглушка с суппортом', use=[SUP], front=10.4, back=0, arts=[G('09', 'Заглушка с суппортом', step='09 Заглушка')]),
     'gal-adapter': dict(name='Адаптер для механизмов AtlasDesign', type='mech-part', front=11.8, back=0, total=9.5, art='GAL00••08'),
 }
 # подпись, цвет, группа — только части, которых нет в atlas_data.PART
 GPART = {'lid': ('Крышка', W, 'face'), 'ip44': ('Маркировка IP44', '#6f7478', 'inner'), 'adapter': ('Адаптер', W, 'face')}
+def BIG(x, z, w, h, t, three=False):
+    """Крупная цифра 2 или 3 для вида издали: пять полос цвета свечения."""
+    a, b = w / 2, h / 2
+    L = [[-a, b - t, a, b], [-a, -t / 2, a, t / 2], [-a, -b, a, -b + t], [a - t, 0, a, b], [a - t, -b, a, 0] if three else [-a, -b, -a + t, 0]]
+    return [[round(x + p[0], 2), round(z + p[1], 2), round(x + p[2], 2), round(z + p[3], 2), 'lit', 1] for p in L]
+
+
 GFAR = {'gal-switch2': [[-.6, -34.5, .6, 34.5, '#9a9c9d']], 'gal-card': [[-28, 14.6, 28, 15.6, '#2f3236']], 'gal-net1': [[-8.8, -16.5, 8.8, 3, '#8d9296']], 'gal-net2': [[-19, -16.5, 19, 3, '#8d9296']],
         'gal-tv': [[-8, -8, 8, 8, '#6f757a']], 'gal-tvnet': [[-17, -8, -2.2, 8, '#8d9296'], [2.5, -8, 18, 8, '#6f757a']], 'gal-hdmi': [[-7.1, 1.7, 7.1, 6.5, '#3a3d40']], 'gal-usbpd': [[-15.7, -15.4, 15.7, -7.4, '#33383c']],
         'gal-socketusb': [[-20, 18, -6.6, 24, '#4a5055'], [6.6, 18, 20, 24, '#4a5055']], 'gal-dimmer': [[-14, -14, 14, 14, '#c9ccce']],
-        'gal-thermo': [[-8.5, -3, 23, 12, '#e6e8ea']], 'gal-mono': [[-8.5, -3, 23, 12, '#e6e8ea']]}
+        'gal-thermo': [[-34.4, -34.4, 34.4, 34.4, 'glass'], *BIG(-7.9, 1, 9.7, 16.7, 1.3), *BIG(4.3, 1, 9.7, 16.7, 1.3, True)],
+        'gal-mono': [[-43, -43, 43, 43, 'glass'], *BIG(-11.4, 2, 11.7, 17.9, 1.75), *BIG(3.3, 2, 11.7, 17.9, 1.75, True)]}
 SIZE, PURE = {1: 83.5, 2: 154.5, 3: 225.5, 4: 296.5, 5: 367.5}, {1: 90, 2: 161, 3: 232, 4: 303, 5: 374}
 # цвета пластика — средние по плашкам каталога серии (с. 4), как в палитре программы (device-series.js, SER_PAL.gal)
 HEX = {'белый': '#f6f6f4', 'алюминий': '#c4c5c8', 'шампань': '#b9ab98', 'мокко': '#6f6557', 'грифель': '#566069', 'сталь': '#9097a0', 'карбон': '#2c2d2f', 'аквамарин': '#2c4a68', 'песочный': '#d2bdac', 'лотос': '#efefee',

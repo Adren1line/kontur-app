@@ -563,9 +563,11 @@ export function btSpec(e, put) {
       continue;
     }
     const art = btColored(b, q.a.art),
-      cov = btColored(b, q.a.cover);
+      cov = q.a.cover && btColored(b, q.a.cover);
     row(art, `${q.a.name} · ${SER_BT}, ${art}`, 1);
-    row(cov, `Клавиша ${q.a.w} ${plural(q.a.w, 'модуль', 'модуля', 'модулей')} · ${SER_BT}, ${b.col}, ${cov}`, 1);
+    // the thermostat has a face of its own
+    if (cov)
+      row(cov, `Клавиша ${q.a.w} ${plural(q.a.w, 'модуль', 'модуля', 'модулей')} · ${SER_BT}, ${b.col}, ${cov}`, 1);
     for (const [x, m, name] of q.a.extra || []) row(x, `${name} · BTicino, ${x}`, m);
   }
   backboxRow((k, init, f) => put(T, k, init, f), devBackbox(e), n, e.id);

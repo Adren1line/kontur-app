@@ -63,7 +63,7 @@ if __name__ == '__main__':
         for p in P:
             g.setdefault(PART[p][2], []).append(p)
         m = {**({'ser': 'gal'} if gal else {}), 'mods': D.get('mods') or sorted({a['mod'] for a in arts}), 'plate': 71, 'pitch': 71, 'cover': D.get('coverW', 70.2 if gal else 55.5), 'coverR': 1 if gal else 1.2, 'front': D['front'], 'back': D['back'], 'screws': 60, 'wireGap': 7, 'groups': g}
-        for k in ('total', 'dia', 'box', 'hole', 'use', 'opt', 'move', 'mono'):
+        for k in ('total', 'dia', 'box', 'hole', 'use', 'opt', 'move', 'mono', 'surf', 'skin', 'shade'):
             if D.get(k):
                 m[k] = D[k]
         if i in FAR:

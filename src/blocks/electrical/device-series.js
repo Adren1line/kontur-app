@@ -9,7 +9,7 @@ import { cR, xRows } from '../uikit/index.js';
 import { btNorm } from './bticino.js';
 import { DEF_MODS } from './devices.js';
 import { frameArt, frameColRow, frameDims, frameRec, frameRecs } from './frame-models.js';
-import { blkMono, defVers } from './mech-models.js';
+import { blkMono, defVers, postMech } from './mech-models.js';
 
 /* электроустановка Schneider Electric AtlasDesign (рамки и механизмы — модели библиотеки, 83×83 / 154×83 / 225×83 …) и ArtGallery
    (рамки 83,5×83,5 / 154,5×83,5 …, накладки 71×71 во всё окно); шаг постов 71 мм, отдельное окно на каждый пост. Блок центрирован на точке вставки (как и знак на плане). */
@@ -140,7 +140,7 @@ export function defBlk(kind) {
 }
 /* frame / insert outline sizes, as in the catalogue */
 export function blkSize(b) {
-  if (blkMono(b)) return '87 × 87 мм';
+  if (blkMono(b)) return Array(2).fill(postMech(b, 0).rec.meta.cover).join(' × ') + ' мм';
   const n = Math.max(1, b.posts | 0);
   const rec = serKey(b) === 'own' && skinGet('el.frame.' + n) ? null : frameRec(b);
   const [L, H] = (rec ? frameDims(rec, n) : [85 + 71 * (n - 1), 85]).map(v => String(v).replace('.', ','));
