@@ -17,6 +17,7 @@ import { libModel, libModelInfo, libModelPut } from '../catalog/index.js';
 import { brkA, cableMm, groupOf } from '../routing/index.js';
 import { esc } from '../uikit/index.js';
 import { DIN_FINE, dinKind, dinRole, dinStages, modPoles } from './index.js';
+import { linesUp, stripsUp } from './panel-entries.js';
 
 /** What the terminals N and PE are: key → the name in the choice. */
 export const STRIP_TYPES = { row: 'Клеммы в ряд', quick: 'Быстрозажимные блоки', open: 'Открытые шины под рядом' };
@@ -166,8 +167,11 @@ let STRIP_MEMO = { key: '', plans: null };
  * @returns {Map<string, object>}
  */
 export function stripPlans(mods = S.x.panel.mods || [], type = stripType()) {
+  // a quick block has its clamps on one side: when the cables come from above, it stands upside down
+  const flip = type === 'quick' && linesUp() && stripsUp();
   const key = JSON.stringify([
     type,
+    flip,
     mods.map(m => [m.id, m.k, m.g, m.r, m.wd, m.head]),
     S.x.panel.wires,
     (S.elec.groups || []).map(g => [g.n, g.cable, g.brk])
@@ -201,7 +205,7 @@ export function stripPlans(mods = S.x.panel.mods || [], type = stripType()) {
           places.push({ i: places.length, g: (places[places.length - 1] || { g: '' }).g, t: 'spare', id: '', mm: 2.5 });
       }
       free();
-      out.set(m.id, { k, role: ROLE[k], type, places, ...stripBuild(type, places, ROLE[k]) });
+      out.set(m.id, { k, role: ROLE[k], type, places, ...stripBuild(type, places, ROLE[k]), flip });
     });
   }
   STRIP_MEMO = { key, plans: out };
@@ -370,17 +374,19 @@ export function stripClamps(P, x0, zr, yS, u = null) {
     .map(c => {
       const p = c.port,
         front = Math.abs(p.dir[1]) > 0.7,
-        g = c.top ? -1 : 1,
-        z = libModelInfo(c.u.id).meta.z || P.z;
+        f = P.flip ? -1 : 1,
+        g = (c.top ? -1 : 1) * f,
+        z = libModelInfo(c.u.id).meta.z || P.z,
+        x = (u ? 0 : c.u.x) + p.p[0];
       return {
         k: 2 * c.i + (c.top ? 0 : 1),
-        x: x0 + (u ? 0 : c.u.x) + p.p[0],
+        x: x0 + (P.flip ? P.w - x : x),
         y: yS + p.p[1],
-        z: zr + p.p[2],
+        z: zr + f * p.p[2],
         g,
         dz: g,
         front,
-        edge: g < 0 ? z[1] : -z[0],
+        edge: g * f < 0 ? z[1] : -z[0],
         depth: p.depth,
         sx: p.size[0],
         sy: p.size[1]
@@ -519,7 +525,7 @@ function stripPlain(mb, P, units, at, fine) {
   const box = (x0, d0, z0, x1, d1, z1, c) => {
     const a = at(x0, -d1, z0),
       b = at(x1, -d0, z1);
-    mb.box(a[0], a[1], a[2], b[0], b[1], b[2], c);
+    mb.box(Math.min(a[0], b[0]), a[1], Math.min(a[2], b[2]), Math.max(a[0], b[0]), b[1], Math.max(a[2], b[2]), c);
   };
   const quad = (x0, z0, x1, z1, d, c) => {
     const a = at(x0, -d, z0),
@@ -568,7 +574,7 @@ function stripPlain(mb, P, units, at, fine) {
 export function strip3D(mb, P, x0, zr, yS, o, bar = null) {
   const units = bar ? [{ ...bar, x: 0 }] : P.units,
     tag = bar ? 'Шина открытая ' + P.role : P.type === 'quick' ? 'Клеммный блок ' + P.role : 'Клеммы ' + P.role,
-    at = (x, y, z) => [x0 + x, yS + y, zr + z];
+    at = (x, y, z) => (P.flip ? [x0 + P.w - x, yS + y, zr - z] : [x0 + x, yS + y, zr + z]);
   const near = () => {
     mb.tag(tag);
     let all = true;
@@ -598,7 +604,7 @@ export function strip3D(mb, P, x0, zr, yS, o, bar = null) {
   };
   const print = () => {
     const pr = stripPrint(P, units);
-    if (!pr) return;
+    if (!pr || P.flip) return;
     const w = Math.max(...units.map(u => u.x + libModelInfo(u.id).meta.w)),
       a0 = at(0, 0, pr.z[0]),
       h = pr.z[1] - pr.z[0];
@@ -651,6 +657,8 @@ export function stripSvg(P, X, Y, on, bar = null) {
     `<circle cx="${Number(f(x))}" cy="${Number(f(y))}" r="${Number(f(r))}" fill="${esc(c)}"/>`;
   const text = (x, y, t, h, c, b = 0) =>
     `<text x="${Number(f(x))}" y="${Number(f(y))}" font-size="${Number(f(h))}"${b ? ' font-weight="700"' : ''} fill="${esc(c)}" text-anchor="middle">${esc(t)}</text>`;
+  if (P.flip && !bar)
+    return `<g transform="rotate(180 ${Number(f(X + P.w / 2))} ${Number(f(Y))})">${stripSvg({ ...P, flip: false }, X, Y, on)}</g>`;
   let s = '',
     x1 = 0;
   for (const u of units) {

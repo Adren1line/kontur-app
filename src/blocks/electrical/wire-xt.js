@@ -24,6 +24,7 @@ import { clipReady } from './conduit-clips.js';
 import { devZEff } from './dev-height.js';
 import { MODK } from './devices.js';
 import { jbWireKey } from './junction-boxes.js';
+import { entryField, entrySet, portKey } from './panel-entries.js';
 import { routeZ, wireEngCaption, wireRoute, wireRouteKey, wireZRange } from './routing.js';
 import { WIRE_PALETTE, wireColorWarn } from './wire-colors.js';
 import { wireRoute3 } from './wire-flow.js';
@@ -113,7 +114,11 @@ XT.wire = {
   fields: e => wireFields(e),
   /** «Отметка трассы» shows the height of the axis the 3D draws (not the stored `e.z`, which only feeds the length of the drops). */
   get: (e, k) =>
-    k === 'z' && (e.method || 'ceil') !== 'floor' && S.elec.eng !== false ? Math.round(routeZ(e)) : undefined,
+    k === 'panelPort'
+      ? e[portKey(e)] || ''
+      : k === 'z' && (e.method || 'ceil') !== 'floor' && S.elec.eng !== false
+        ? Math.round(routeZ(e))
+        : undefined,
   set: (e, k, raw) => wireSet(e, k, raw),
   /** The «re-route» button: drops the fixed route. */
   bind: (el, e, changed) => {
@@ -149,6 +154,7 @@ function wireSet(e, k, raw) {
     else delete e.wc;
     return true;
   }
+  if (k === 'panelPort') return entrySet(e, raw);
   if (k !== 'z') return false;
   const v = typeof raw === 'string' ? parseFloat(raw.replace(',', '.')) : raw;
   if (!isFinite(v)) return true;
@@ -189,6 +195,7 @@ function wireFields(e) {
       sel: [['', 'как у группы'], ...WIRE_PALETTE.map(([n, h]) => [h, n + (wireColorWarn(h) ? ' ⚠' : '')])],
       tip: 'Назначенный цвет действует на плане, в 3D и в ведомостях'
     },
+    ...[entryField(e)].filter(Boolean),
     { l: 'Прокладка', k: 'method', sel: Object.entries(METHODS).map(([k, m]) => [k, m.n]) },
     fixed
       ? { l: 'Отметка трассы', ro: 'в стяжке — по её толщине', tip: 'Высоту трассы в полу задаёт толщина стяжки' }

@@ -63,6 +63,7 @@ import {
 } from './conduit-clips.js';
 import { devZEff } from './dev-height.js';
 import { jbAll, jbAtPoint, jbEntryPt, jbFrame, jbIssues, jbOfDev, jbPorts, jbSpec } from './junction-boxes.js';
+import { panelRouteEnd } from './panel-entries.js';
 import { panelDims, panelLayout } from './panel.js';
 import {
   GOF_COL,
@@ -518,9 +519,18 @@ function rtZSig(e) {
 function rtSig(e) {
   const ends = [e.from, e.to].map(id => {
     const d = id != null ? byId(id) : null;
-    return d
-      ? [Math.round(d.p.x), Math.round(d.p.y), devZEff(d), Math.round((d.rot || 0) * 1000), d.host ?? null, d.kind]
-      : null;
+    if (!d) return null;
+    // the entry of the panel the cable comes to
+    const E = d.kind === 'panel' ? panelRouteEnd(d, e) : null;
+    return [
+      Math.round(d.p.x),
+      Math.round(d.p.y),
+      devZEff(d),
+      Math.round((d.rot || 0) * 1000),
+      d.host ?? null,
+      d.kind,
+      ...(E ? [Math.round(E.dx), Math.round(E.z)] : [])
+    ];
   });
   return JSON.stringify([
     e.method,
@@ -948,12 +958,17 @@ function computeRoute(e) {
       const w = hostWallOf(d);
       const f = devF(d);
       let zD = d.z || 0;
+      // the panel: the cable comes to its entry
+      let along = null;
       if (d.kind === 'panel') {
-        const H = panelDims().H;
-        zD = method === 'floor' ? zD - H / 2 : zD + H / 2;
+        const H = panelDims().H,
+          E = panelRouteEnd(d, e);
+        if (E) along = P(Math.cos(d.rot || 0) * E.dx, Math.sin(d.rot || 0) * E.dx);
+        zD = E ? E.z : method === 'floor' ? zD - H / 2 : zD + H / 2;
       }
-      const away = Math.max(90, 2 * rb + 4);
-      if (!w) return { d, p: d.p, pin: d.p, f, dep: 0, pr: add(d.p, mul(f, away)), z: zD };
+      const at = along ? add(d.p, along) : d.p,
+        away = Math.max(90, 2 * rb + 4);
+      if (!w) return { d, p: at, pin: at, f, dep: 0, pr: add(at, mul(f, away)), z: zD };
       const si = sideInfo(w, d.p);
       const ch = chaseFor(si, gof, e.cable);
       const dep = si.knauf ? si.sheets + Math.min(25, si.cav / 2) : si.fin + ch.depth / 2;
@@ -976,9 +991,9 @@ function computeRoute(e) {
         w,
         si,
         ch,
-        p: d.p,
-        pin: sub(d.p, mul(f, dep)),
-        pr: method === 'wall' ? sub(d.p, mul(f, w.th / 2)) : add(d.p, mul(f, away)),
+        p: at,
+        pin: sub(at, mul(f, dep)),
+        pr: method === 'wall' ? sub(at, mul(f, w.th / 2)) : add(at, mul(f, away)),
         z: zD,
         f,
         dep

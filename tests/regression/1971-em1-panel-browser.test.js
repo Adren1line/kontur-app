@@ -293,7 +293,8 @@
       );
       ok(res['flush24-far'].seen <= box + 10 * A.length + 60, 'the far stage: ' + JSON.stringify(res['flush24-far']));
       ok(
-        res['closed24-closed'].seen <= box + 40 * A.length,
+        // em5: the entries of the enclosure near — up to 400 triangles more
+        res['closed24-closed'].seen <= box + 40 * A.length + Math.min(400, res['closed24-closed'].parts['Ввод щита'] || 0),
         'behind a closed door: ' + JSON.stringify(res['closed24-closed'])
       );
       ok(

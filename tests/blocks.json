@@ -3377,5 +3377,11 @@
   ],
   "1990-pb1-panel-strips.test.js": [
     "electrical"
+  ],
+  "1996-em5-panel-cables.test.js": [
+    "electrical"
+  ],
+  "2010-ar1-composition.test.js": [
+    "views"
   ]
 }

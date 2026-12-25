@@ -33,7 +33,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/view3d/index.js` (101 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (32 из 133) используются только внутри блока.
+Точка входа блока — `src/blocks/view3d/index.js` (102 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (31 из 133) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -46,7 +46,7 @@
 | `buildSlab3` | `src/blocks/view3d/build.js` | building (1) |
 | `buildWire3` | `src/blocks/view3d/build.js` | electrical (1) |
 | `camTo` | `src/blocks/view3d/build.js` | shell (2), io (1) |
-| `disposeObj` | `src/blocks/view3d/build.js` | shell (3), views (2), building (1), mep (1) |
+| `disposeObj` | `src/blocks/view3d/build.js` | shell (3), views (3), building (1), mep (1) |
 | `hide3Pause` | `src/blocks/view3d/build.js` | views (1) |
 | `hide3Resume` | `src/blocks/view3d/build.js` | views (1) |
 | `hit3` | `src/blocks/view3d/build.js` | mep (2), commands (1) |
@@ -127,6 +127,7 @@
 | `init3D` | `src/blocks/view3d/scene.js` | views (4) |
 | `is3D` | `src/blocks/view3d/scene.js` | shell (2), io (1) |
 | `lazyPart` | `src/blocks/view3d/scene.js` | electrical (1) |
+| `lodApply` | `src/blocks/view3d/scene.js` | views (1) |
 | `matFor` | `src/blocks/view3d/scene.js` | building (2) |
 | `meshGroup` | `src/blocks/view3d/scene.js` | building (17), electrical (10), hvac (6), finishes (5), furniture (5), network (2), plumbing (2), shell (2), assembly (1), commands (1), heating (1), mep (1), routing (1), views (1) |
 | `req3` | `src/blocks/view3d/scene.js` | mep (5), shell (3), views (3), commands (1) |
@@ -189,7 +190,7 @@
 | `src/blocks/view3d/flow-fx.js` | 1028 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
 | `src/blocks/view3d/gl-pool.js` | 195 | Registry of the WebGL renderers of the page |
 | `src/blocks/view3d/hover-fx.js` | 69 | Подсветка объекта «под прицелом» (перекрестие AR): материал объекта заменяется светящимся, поверх контура рисуются рёбра без проверки глубины |
-| `src/blocks/view3d/index.js` | 94 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
+| `src/blocks/view3d/index.js` | 95 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
 | `src/blocks/view3d/network-view.js` | 172 | Network view: highlight engineering networks, x-ray other elements, clipping |
 | `src/blocks/view3d/open-anim-3d.js` | 303 | The opening animation in the main 3D view (three.js) of the furniture and of the doors: the meshes of the moving groups (userData.grp) get a matrix per frame (… |
 | `src/blocks/view3d/open-anim.js` | 255 | Opening animation of the fronts of case furniture and kitchens (show only: nothing is written into the document) |
@@ -199,7 +200,7 @@
 | `src/blocks/view3d/section-caps.js` | 674 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
 | `src/blocks/view3d/surface.js` | 347 | Materials of the surfaces with a texture: procedural pictures drawn on a canvas (no files, cached by key, light), the finish (matt / semi-matt / gloss — roughn… |
 
-Итого: 15 модулей, 6766 строк.
+Итого: 15 модулей, 6767 строк.
 <!-- auto:end -->
 
 ## Инварианты

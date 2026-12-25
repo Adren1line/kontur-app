@@ -104,7 +104,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `ANN_TYPES` | 447 | э | drafting entities that belong to the viewport they were drawn in (dimensions, texts, leaders, lines) (drafting 1) |
 | `ensureLayer` | 468 | э | Makes sure the layer n exists and returns its name (building 13, hvac 7, furniture 6, electrical 4, finishes 4, samples 4, views 4, drafting 3, io 3, network 3, commands 2, plumbing 2, agent 1, assembly 1, heating 1, mep 1, shell 1) |
 | `uid` | 475 | э | (shell 2, electrical 1, io 1) |
-| `documentState` | 477 | э | Mutable state of this module that other modules read or change (plumbing 17, electrical 10, building 8, shell 8, hvac 6, mep 6, finishes 5, samples 5, view3d 5, agent 2, io 2, view2d 2, views 2, checks 1, network 1, routing 1, spec 1) |
+| `documentState` | 477 | э | Mutable state of this module that other modules read or change (plumbing 17, electrical 10, building 8, shell 8, hvac 6, mep 6, finishes 5, samples 5, view3d 5, views 3, agent 2, io 2, view2d 2, checks 1, network 1, routing 1, spec 1) |
 
 ### src/core/entity-geometry.js (312 строк)
 

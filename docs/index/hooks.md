@@ -9,7 +9,7 @@
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
 | 5 | followLedWires (src/blocks/electrical/led-lines.js:399) | src/blocks/electrical/led-lines.js:418 | electrical |
-| 10 | (встроена) | src/blocks/view2d/render.js:2568 | view2d |
+| 10 | (встроена) | src/blocks/view2d/render.js:2576 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:525 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:199 | checks |
 | 40 | (встроена) | src/blocks/view3d/build.js:1280 | view3d |
@@ -68,16 +68,16 @@
 |---|---|---|---|---|
 | `uiHooks.afterEdit` | (встроена) | src/blocks/building/walls/wall-autojoin.js:120 | building | model 1, shell 1 |
 | `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1663 | views | model 1 |
-| `uiHooks.arLayout` | arLayout (src/blocks/views/ar/ar.js:687) | src/blocks/views/ar/ar.js:703 | views | views 1 |
-| `uiHooks.arMsg` | msg (src/blocks/views/ar/ar.js:349) | src/blocks/views/ar/ar.js:1701 | views | views 1 |
+| `uiHooks.arLayout` | arLayout (src/blocks/views/ar/ar.js:691) | src/blocks/views/ar/ar.js:707 | views | views 1 |
+| `uiHooks.arMsg` | msg (src/blocks/views/ar/ar.js:352) | src/blocks/views/ar/ar.js:1785 | views | views 1 |
 | `uiHooks.arNoteForm` | (встроена) | src/blocks/views/ar/ar-notes.js:132 | views | views 1 |
 | `uiHooks.arNotesPanel` | (встроена) | src/blocks/views/ar/ar-notes.js:103 | views | views 2 |
 | `uiHooks.arPanelChange` | (встроена) | src/blocks/views/ar/ar-notes.js:146 | views | views 1 |
 | `uiHooks.arPanelClick` | (встроена) | src/blocks/views/ar/ar-notes.js:151 | views | views 1 |
 | `uiHooks.arPins` | (встроена) | src/blocks/views/ar/ar-notes.js:182 | views | views 1 |
-| `uiHooks.arRefreshPanel` | (встроена) | src/blocks/views/ar/ar.js:1692 | views | views 1 |
-| `uiHooks.arSensorCheck` | (встроена) | src/blocks/views/ar/ar.js:1702 | views | shell 1 |
-| `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1697 | views | views 1 |
+| `uiHooks.arRefreshPanel` | (встроена) | src/blocks/views/ar/ar.js:1776 | views | views 1 |
+| `uiHooks.arSensorCheck` | (встроена) | src/blocks/views/ar/ar.js:1786 | views | shell 1 |
+| `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1781 | views | views 1 |
 | `uiHooks.asmLevelJoin` | (встроена) | src/blocks/mep/mepm-levels.js:185 | mep | null 1 |
 | `uiHooks.asmLevelPort` | (встроена) | src/blocks/mep/mepm-levels.js:62 | mep | assembly 1 |
 | `uiHooks.axoLines` | axoLines (src/blocks/view2d/model-lines.js:357) | src/blocks/view2d/model-lines.js:397 | view2d | building 1 |
@@ -127,7 +127,7 @@
 | `uiHooks.picFromFile` | picFromFile (src/blocks/views/sheet-pic.js:128) | src/blocks/views/sheet-pic.js:201 | views | finishes 1 |
 | `uiHooks.picGet` | picGet (src/blocks/views/pic-store.js:32) | src/blocks/views/pic-store.js:37 | views | view3d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:1167 | shell | mep 1, shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:1168 | shell | mep 1, shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:88 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -193,7 +193,7 @@
 | 60 | (встроена) | src/blocks/furniture/cabinets.js:1052 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:540 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:424 | electrical |
-| 63 | (встроена) | src/blocks/electrical/panel.js:1717 | electrical |
+| 63 | (встроена) | src/blocks/electrical/panel.js:1784 | electrical |
 | 64 | (встроена) | src/blocks/hvac/air-units.js:1910 | hvac |
 | 70 | (встроена) | src/app/migrate.js:31 | model |
 | 89 | (встроена) | src/blocks/building/walls/walls.js:2243 | building |
@@ -210,7 +210,7 @@
 |---|---|---|
 | `level:copy` | src/blocks/building/slabs/levels.js:155 | src/blocks/mep/mepm-sketch.js:197 |
 | `level:del` | src/blocks/building/slabs/levels.js:193 | src/blocks/mep/mepm-sketch.js:210 |
-| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/building/slabs/levels.js:260; src/blocks/electrical/panel.js:1566; src/blocks/furniture/mini3d.js:549; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
+| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/building/slabs/levels.js:260; src/blocks/electrical/panel.js:1630; src/blocks/furniture/mini3d.js:549; src/blocks/plumbing/manifold-ed.js:1331 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
 | `mep:mode` | src/blocks/mep/mepm-mode.js:178; src/blocks/mep/mepm-mode.js:211 | src/blocks/mep/mepm-mode.js:562; src/blocks/mep/mepsim-ui.js:450 |
 | `mep:open` | src/blocks/assembly/asm-type.js:814 | src/blocks/mep/mepm-mode.js:522 |
 | `model:ents-changed` | src/core/history.js:441 | — |

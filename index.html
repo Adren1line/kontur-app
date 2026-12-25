@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-98Js6YJr87o+DBff6Du5QrLJ84qx5DyKP6rZdnXawc4=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-KgGGz27dkezGf2gHXUYRRWDIfm5a49v3qdlONPU4xUA=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -14867,7 +14867,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.273</div>
+  <div class="kl-ver">v59.274</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -22034,7 +22034,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.273';
+const APP_VER = '59.274';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -35655,6 +35655,7 @@ function mkText() {
 
 
 
+
 /* commands */
 let lastCmd = null;
 const kw = (s, ...words) => {
@@ -36802,6 +36803,11 @@ function mkWire() {
     if (pts.length >= 2) {
       let a = devAt(pts[0]),
         b = devAt(pts[pts.length - 1]);
+      // the ends at an entry of the panel: the cable keeps it
+      const qa = panelPortAt(pts[0], method),
+        qb = panelPortAt(pts[pts.length - 1], method);
+      if (qa) a = qa.dev;
+      if (qb) b = qb.dev;
       // the ends at the entries of a junction box: the cable keeps that entry
       const ja = !a && jbPortAt(pts[0]),
         jb = !b && jbPortAt(pts[pts.length - 1]);
@@ -36828,8 +36834,8 @@ function mkWire() {
         z: methodZ(method),
         from: a ? a.id : null,
         to: b ? b.id : null,
-        ...(ja ? { fromPort: ja.k } : {}),
-        ...(jb ? { toPort: jb.k } : {}),
+        ...(ja || qa ? { fromPort: (ja || qa).k } : {}),
+        ...(jb || qb ? { toPort: (jb || qb).k } : {}),
         layer: ensureLayer('Электрика')
       };
       const r = resolveSw();
@@ -38761,6 +38767,7 @@ function selChanged() {
 
 
 
+
 /* 2D rendering */
 let needs = true;
 const dirty = () => {
@@ -39529,6 +39536,13 @@ function drawDev(e, color, o = {}) {
       ctx.globalAlpha *= 0.35;
       poly(q, true);
       ctx.globalAlpha /= 0.35;
+      // the entries of the enclosure: the ones that are taken are filled
+      if (view.k * Dm.W > 90) {
+        ctx.save();
+        ctx.lineWidth = 0.8;
+        for (const q of panelEntryMarks(e)) circ(P(q.p.x, q.p.y), Math.max(2 / view.k, q.r), q.used);
+        ctx.restore();
+      }
       if (view.k * Dm.W > 60) {
         const m = w2s(L(0, Dm.fl ? -(Dm.D / 2) : Dm.D / 2));
         ctx.font = `600 ${clamp(view.k * 60, 9, 12)}px ${TFONT}`;
@@ -74818,15 +74832,18 @@ function panelDesignations() {
 
 
 
+
 // the 3D of the panel depends on which library models of the devices are loaded (a loaded model replaces the stub)
-DEVK.panel.k3 = () => {
+DEVK.panel.k3 = e => {
   const P_ = S.x.panel;
   return (
     dinModelsKey(
       P_.mods.map(m => ({ k: m.k, w: modW(m) })),
       P_.mods,
       P_.cover === false
-    ) + (libModelReady(panelBox().id) ? 1 : 0)
+    ) +
+    (libModelReady(panelBox().id) ? 1 : 0) +
+    (e && e.p ? entriesKey(e) : '')
   );
 };
 moduleDes(Object.fromEntries(DIN_KINDS.filter(q => q.des).map(q => [q.k, q.des])));
@@ -75020,6 +75037,19 @@ function layoutIn(d, type = stripType()) {
       R.items.push({ m, x: R.used, w, ...(plans.has(m.id) ? { s: plans.get(m.id) } : {}) });
       R.used += w;
     };
+  // the terminals on the side the cables come from: above — the first row keeps a place for them after its devices
+  const up = stripsUp(),
+    auto = strips.filter(m => m.row == null),
+    own = P_.mods.filter(m => !plans.has(m.id)),
+    wide = auto.map(m => stripModules(m, type)),
+    // all of them in the first row, else one in each of the first rows
+    keep =
+      !up || type === 'open' || !auto.length
+        ? null
+        : [[wide.reduce((s, w) => s + w, 0)], wide].find(
+            q => q.length < d.rows && q.every(w => w <= d.nom) && rowsFit(own, d, q)
+          ),
+    room = i => (keep && keep[i]) || 0;
   let r = 0;
   for (const m of P_.mods) {
     const st = plans.has(m.id);
@@ -75028,7 +75058,7 @@ function layoutIn(d, type = stripType()) {
     let ri;
     if (m.row != null) ri = clamp(m.row, 0, d.rows - 1);
     else {
-      while (r < d.rows - 1 && rows[r].used + w > d.nom) r++;
+      while (r < d.rows - 1 && rows[r].used + w > d.nom - room(r)) r++;
       ri = r;
     }
     put(rows[ri], m, w);
@@ -75043,8 +75073,9 @@ function layoutIn(d, type = stripType()) {
     unplaced = placeStrips(
       rows,
       d,
-      strips.filter(m => m.row == null).map(m => ({ m, w: stripModules(m, type) })),
-      put
+      auto.map(m => ({ m, w: stripModules(m, type) })),
+      put,
+      up
     );
   rows.forEach((R, i) => {
     for (let k = R.items.length - 1; k >= 0 && R.used > d.per; k--) {
@@ -75072,6 +75103,19 @@ function layoutIn(d, type = stripType()) {
     });
   return { ...d, rowsL: rows, x0, unplaced };
 }
+/** Do the devices stand in the rows when the first ones keep places for the terminals: keep — modules by the rows. */
+function rowsFit(mods, d, keep) {
+  let r = 0,
+    used = 0;
+  for (const m of mods) {
+    if (m.row != null) return false;
+    const w = modW(m);
+    while (r < d.rows && used + w > d.nom - (keep[r] || 0)) (r++, (used = 0));
+    if (r >= d.rows) return false;
+    used += w;
+  }
+  return true;
+}
 /**
  * Places the terminals N and PE that have no row of their own: together in one row (after the devices: the last rows with devices first), else each in a row where it fits; the free places of a row give way last.
  * @param {object[]} rows rows of `layoutIn`
@@ -75080,11 +75124,11 @@ function layoutIn(d, type = stripType()) {
  * @param {function(object, object, number): void} put
  * @returns {object[]} the ones that find no place
  */
-function placeStrips(rows, d, list, put) {
+function placeStrips(rows, d, list, put, up = false) {
   if (!list.length) return [];
   const used = rows.map(R => R.items.length > 0).lastIndexOf(true),
     // from the last row with devices: down, then up
-    order = [...rows.keys()].sort((a, b) => (a < used) - (b < used) || (a < used ? b - a : a - b)),
+    order = [...rows.keys()].sort((a, b) => (up ? a - b : (a < used) - (b < used) || (a < used ? b - a : a - b))),
     blank = R => R.items.reduce((s, it) => s + (dinRole(it.m.k, 'blank') ? it.w : 0), 0),
     find = w => {
       for (const room of [R => d.nom - R.used, R => d.per - R.used, R => d.per - R.used + blank(R)]) {
@@ -75383,7 +75427,7 @@ function panelSvgMM(selId) {
   L.rowsL.forEach((R, i) => {
     if (R.bar) for (const it of R.items) s += stripG(it, xa + it.x * MOD_W, FP.rowY[i]);
   });
-  s += pfWiresSvg(FP, PW.sel);
+  s += pfWiresSvg(FP, PW.sel) + entriesSvg(L, FP.dx, H);
   // the feed-in terminals on the combs (over the wires: the wire enters the terminal from above)
   for (const f of feedInPoints(L)) {
     const Ry = FP.rowY[f.row];
@@ -75444,6 +75488,26 @@ function phasesHTML() {
   s += `<label class="fl mep-fl">Клеммы N и PE <select id="pnBars">${Object.entries(STRIP_TYPES)
     .map(([k, n]) => `<option value="${esc(k)}" ${stripType() === k ? 'selected' : ''}>${esc(n)}</option>`)
     .join('')}</select></label>`;
+  const up = linesUp(),
+    sv = P_.lineSide || '',
+    rv = P_.stripRow || '',
+    opts = (v, a, t, b) =>
+      [
+        ['', v ? 'авто' : `авто (${a})`],
+        ['t', t],
+        ['b', b]
+      ]
+        .map(([k, n]) => `<option value="${esc(k)}" ${v === k ? 'selected' : ''}>${esc(n)}</option>`)
+        .join('');
+  s +=
+    '<label class="fl mep-fl">Кабели входят <select id="pnSide">' +
+    opts(sv, up ? 'сверху' : 'снизу', 'сверху', 'снизу') +
+    '</select></label>';
+  if (L.rows > 1 && stripType() !== 'open')
+    s +=
+      '<label class="fl mep-fl">Ряд клемм N и PE <select id="pnStripRow">' +
+      opts(rv, up ? 'верхний' : 'нижний', 'верхний', 'нижний') +
+      '</select></label>';
   if (L.rows > 1)
     s += `<label class="fl mep-fl">Кабель-канал между рядами <select id="pnDuct"><option value="0" ${panelDuct() ? '' : 'selected'}>нет</option><option value="1" ${panelDuct() ? 'selected' : ''}>есть</option></select></label>`;
   if (runs.length)
@@ -75638,6 +75702,19 @@ function renderPanelAsm(el) {
     P_.bars = ev.target.value;
     re();
   };
+  for (const [id, k] of [
+    ['#pnSide', 'lineSide'],
+    ['#pnStripRow', 'stripRow']
+  ])
+    if (q(id))
+      q(id).onchange = ev => {
+        pushUndo();
+        if (ev.target.value) P_[k] = ev.target.value;
+        else delete P_[k];
+        // the choice of the row is for the terminals that were moved by hand too
+        if (k === 'stripRow') for (const m of P_.mods) if (dinRole(m.k, 'bus')) delete m.row;
+        re();
+      };
   if (q('#pnDuct'))
     q('#pnDuct').onchange = ev => {
       pushUndo();
@@ -76045,6 +76122,7 @@ function panelChecks() {
       `Резерв мест ${free} мод. (${Math.round((100 * free) / L.box)} %)`,
       'Не меньше 20 % — для будущих линий.'
     );
+  out.push(...entryChecks());
   // the phases of the groups (TASK-ph1): the imbalance shown without a judgement (no norm in the knowledge base), a breaker on a tooth
   // of a 3P comb that is not the phase chosen for its group
   if (panelIs3ph()) {
@@ -76353,6 +76431,9 @@ function panelMeshes(e) {
     seen = boxSeen(L.rec, door);
   const { yp, yM } = panelDepths(L);
   box3D(mb, L.rec, z0, { cover, door });
+  dinStages(mb, { cell: e.near ? null : dinCell([0, yM, z0 + H / 2], Math.hypot(W, H) / 2) }, s =>
+    entries3D(mb, L, z0, e, { inside: !cover, near: s === 'near' })
+  );
   const cell = e.near ? null : dinCell([0, yM, z0 + H / 2], Math.hypot(W, H) / 2);
   // the run of the modules (the ducts follow it)
   const CH = panelChannels(L),
@@ -76497,7 +76578,29 @@ migrate.step(() => {
 
 
 /* ---------- cables, corrugation, colours by purpose ---------- */
-const CAB_OD = { '3×1,5': 8.6, '3×2,5': 9.8, '3×4': 11.2, '3×6': 12.5, '5×2,5': 11.6, UTP: 6.2, 'RG-6': 7.0 }; // наружный Ø, мм (ориентир.)
+// outer diameter, mm: the first five — the values the project has always had; the rest — ВВГнг(А)-LS 0,66 кВ, the catalogue «Цветлит», p. 54–55 (ГОСТ 31996-2012)
+const CAB_OD = {
+  '3×1,5': 8.6,
+  '3×2,5': 9.8,
+  '3×4': 11.2,
+  '3×6': 12.5,
+  '5×2,5': 11.6,
+  '3×10': 14.5,
+  '3×16': 18.7,
+  '4×1,5': 9.2,
+  '4×2,5': 10.1,
+  '4×4': 11.7,
+  '4×6': 12.9,
+  '4×10': 15.8,
+  '4×16': 20.4,
+  '5×1,5': 10.0,
+  '5×4': 12.8,
+  '5×6': 14.1,
+  '5×10': 17.4,
+  '5×16': 22.3,
+  UTP: 6.2,
+  'RG-6': 7.0
+};
 function cableOD(c) {
   c = String(c);
   for (const k in CAB_OD) if (c.includes(k)) return CAB_OD[k];
@@ -76634,6 +76737,7 @@ function wireColor(e) {
  *
  * Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification.
  */
+
 
 
 
@@ -77100,9 +77204,18 @@ function rtZSig(e) {
 function rtSig(e) {
   const ends = [e.from, e.to].map(id => {
     const d = id != null ? byId(id) : null;
-    return d
-      ? [Math.round(d.p.x), Math.round(d.p.y), devZEff(d), Math.round((d.rot || 0) * 1000), d.host ?? null, d.kind]
-      : null;
+    if (!d) return null;
+    // the entry of the panel the cable comes to
+    const E = d.kind === 'panel' ? panelRouteEnd(d, e) : null;
+    return [
+      Math.round(d.p.x),
+      Math.round(d.p.y),
+      devZEff(d),
+      Math.round((d.rot || 0) * 1000),
+      d.host ?? null,
+      d.kind,
+      ...(E ? [Math.round(E.dx), Math.round(E.z)] : [])
+    ];
   });
   return JSON.stringify([
     e.method,
@@ -77530,12 +77643,17 @@ function computeRoute(e) {
       const w = hostWallOf(d);
       const f = devF(d);
       let zD = d.z || 0;
+      // the panel: the cable comes to its entry
+      let along = null;
       if (d.kind === 'panel') {
-        const H = panelDims().H;
-        zD = method === 'floor' ? zD - H / 2 : zD + H / 2;
+        const H = panelDims().H,
+          E = panelRouteEnd(d, e);
+        if (E) along = P(Math.cos(d.rot || 0) * E.dx, Math.sin(d.rot || 0) * E.dx);
+        zD = E ? E.z : method === 'floor' ? zD - H / 2 : zD + H / 2;
       }
-      const away = Math.max(90, 2 * rb + 4);
-      if (!w) return { d, p: d.p, pin: d.p, f, dep: 0, pr: add(d.p, mul(f, away)), z: zD };
+      const at = along ? add(d.p, along) : d.p,
+        away = Math.max(90, 2 * rb + 4);
+      if (!w) return { d, p: at, pin: at, f, dep: 0, pr: add(at, mul(f, away)), z: zD };
       const si = sideInfo(w, d.p);
       const ch = chaseFor(si, gof, e.cable);
       const dep = si.knauf ? si.sheets + Math.min(25, si.cav / 2) : si.fin + ch.depth / 2;
@@ -77558,9 +77676,9 @@ function computeRoute(e) {
         w,
         si,
         ch,
-        p: d.p,
-        pin: sub(d.p, mul(f, dep)),
-        pr: method === 'wall' ? sub(d.p, mul(f, w.th / 2)) : add(d.p, mul(f, away)),
+        p: at,
+        pin: sub(at, mul(f, dep)),
+        pr: method === 'wall' ? sub(at, mul(f, w.th / 2)) : add(at, mul(f, away)),
         z: zD,
         f,
         dep
@@ -81695,6 +81813,8 @@ const VPRESET = {
   xray: { gkl: 'ghost', finish: 'ghost', tape: 'ghost', ins: 'ghost', struct: 'ghost' },
   mep: { gkl: 'ghost', ins: 'off', finish: 'ghost', tape: 'off', struct: 'ghost', furn: 'ghost', ceil: 'ghost' }
 };
+/** A preset of the composition of the 3D view (all / frame / nosheet / xray / mep) as {category: 'ghost' | 'off'}; null — no such preset or nothing to hide. */
+const catPreset = id => (VPRESET[id] && Object.keys(VPRESET[id]).length ? VPRESET[id] : null);
 function bindCats(root, cfg, after) {
   const cats = cfg.cats || (cfg.cats = {});
   root.querySelectorAll('[data-vc]').forEach(
@@ -150887,6 +151007,7 @@ function clearMarks3() {
 
 
 
+
 /* ---------- settings and anchors ---------- */
 function arCfg() {
   if (!S.x.ar) S.x.ar = { eye: 1.45, fov: 63, stride: 0.7, steps: true, layerOp: {}, geo: null };
@@ -151303,7 +151424,7 @@ async function arStart() {
   v.insertBefore(r.domElement, v.querySelector('.arcross'));
   AR.r = r;
   const sc = new THREE.Scene();
-  sc.add(new THREE.HemisphereLight(0xffffff, 0x8a8f96, 0.9));
+  sc.add(new THREE.HemisphereLight(0xffffff, 0xc4c9cf, 1.05));
   const sun = new THREE.DirectionalLight(0xffffff, 0.6);
   sun.position.set(3, 8, 5);
   sc.add(sun);
@@ -151480,6 +151601,7 @@ function arStop() {
   // the model root goes back to the 3D window, materials back to normal
   hoverFxSet(null);
   restoreLayerOps();
+  compFree();
   if (AR.rootParent) AR.rootParent.add(V3.root);
   V3.root.matrixAutoUpdate = true;
   if (AR.r) {
@@ -152035,7 +152157,7 @@ async function startXR() {
           AR.reticle.position.set(p.x, p.y, p.z);
         } else AR.reticle.visible = false;
       }
-      r.render(AR.scene, AR.cam);
+      arDraw();
     });
   } catch (err) {
     msg('WebXR не запустился: ' + (err.message || err));
@@ -152132,12 +152254,88 @@ function arLoop() {
   if (now - AR.drawEnd < AR.drawCost) return;
   AR.drawKey = key;
   AR.drawT = now;
-  AR.r.render(AR.scene, AR.cam);
+  arDraw();
   AR.drawEnd = now;
   AR.drawn = true;
 }
 
 /* ---------- layers: transparency by discipline groups; phases ---------- */
+/** Choices of the composition in AR: walls and plasterboard ceilings by their layers (the presets of «Показ → Состав…»). */
+const AR_COMP = [
+  ['', 'Всё как есть'],
+  ['nosheet', 'Без обшивки: каркас и сети'],
+  ['frame', 'Только каркас'],
+  ['xray', 'Рентген обшивки']
+];
+const COMP = { key: null, X: null, lodT: 0 };
+/** Drops the detailed copies of walls and ceilings built for the composition of the AR view. */
+function compFree() {
+  if (COMP.X) {
+    if (COMP.X.extra.parent) COMP.X.extra.parent.remove(COMP.X.extra);
+    disposeObj(COMP.X.extra);
+  }
+  COMP.X = COMP.key = null;
+}
+/**
+ * Draws a frame of the AR picture. With a composition chosen (`arCfg().comp`) the walls and plasterboard ceilings are replaced for the time of the
+ * drawing by their layered models without the hidden categories; the scene itself is put back at once, so picking and layers work as before.
+ */
+function arDraw() {
+  const set = catPreset(arCfg().comp),
+    // the mineral wool hides the frame from the room: «каркас и сети» goes without it
+    cats = set && arCfg().comp === 'nosheet' ? { ...set, ins: 'off' } : set;
+  if (!cats) {
+    if (COMP.X) compFree();
+    AR.r.render(AR.scene, AR.cam);
+    return;
+  }
+  const ops = arCfg().layerOp || {};
+  if (COMP.key !== documentState.docVer || !COMP.X) {
+    compFree();
+    COMP.X = vwExtra({ detail: true, eng: false, cats }, () => true, null);
+    COMP.key = documentState.docVer;
+    COMP.lodT = 0;
+    AR.kickUntil = performance.now() + 2500; // near parts are built lazily over several frames
+  }
+  const X = COMP.X,
+    hid = X.hide.map(o => [o, o.visible]);
+  X.cats = cats;
+  X.extra.children.forEach((g, i) => {
+    const e = byId(g.userData.eid);
+    g.visible = !!e && (!X.hide[i] || X.hide[i].visible) && (ops[arGrpOf(e.layer)] ?? 1) > 0.02;
+  });
+  X.hide.forEach(o => (o.visible = false));
+  AR.world.add(X.extra);
+  const now = performance.now();
+  if (now - COMP.lodT > 300) {
+    // the size of the parts on the screen is taken from the place of the phone in the plan: for the time of the count the model stands in the plan (mm)
+    COMP.lodT = now;
+    const m0 = AR.world.matrix.clone(),
+      was = V3.cam.position.clone(),
+      pe = V3.cam.projectionMatrix.elements,
+      p5 = pe[5];
+    pe[5] = p5 * 2; // the frame is looked at from below at arm's length: the near stage of small details reaches twice as far
+    V3.cam.position.copy(AR.cam.position).applyMatrix4(new THREE.Matrix4().copy(m0).invert());
+    AR.world.matrix.identity();
+    AR.world.updateMatrixWorld(true);
+    try {
+      lodApply(X.extra);
+    } finally {
+      pe[5] = p5;
+      V3.cam.position.copy(was);
+      AR.world.matrix.copy(m0);
+      AR.world.updateMatrixWorld(true);
+    }
+  }
+  const back = sceneVis(X);
+  try {
+    AR.r.render(AR.scene, AR.cam);
+  } finally {
+    back();
+    AR.world.remove(X.extra);
+    hid.forEach(([o, v]) => (o.visible = v));
+  }
+}
 /** Groups of layers [id, name, layers] the AR and VR panels switch. */
 const arGroups = () => LSW_GROUPS;
 const arGrpOf = name => {
@@ -152211,7 +152409,7 @@ function layersPanel() {
     .map(([k, n]) => `<option value="${k}" ${ph === k ? 'selected' : ''}>${n}</option>`)
     .join(
       ''
-    )}</select></label><div class="row"><button class="arbtn" data-lall="0">Скрыть всё</button><button class="arbtn" data-lall="1">Показать всё</button><button class="arbtn" data-lall="0.4">Всё 40 %</button></div>`;
+    )}</select></label><label>Состав<select data-comp="1">${AR_COMP.map(([k, n]) => `<option value="${esc(k)}" ${(arCfg().comp || '') === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label><div class="row"><button class="arbtn" data-lall="0">Скрыть всё</button><button class="arbtn" data-lall="1">Показать всё</button><button class="arbtn" data-lall="0.4">Всё 40 %</button></div>`;
 }
 function morePanel() {
   const C = arCfg();
@@ -152346,7 +152544,7 @@ function arShot() {
       const s = Math.max(W / v.videoWidth, h / v.videoHeight);
       x.drawImage(v, (W - v.videoWidth * s) / 2, (h - v.videoHeight * s) / 2, v.videoWidth * s, v.videoHeight * s);
     }
-    AR.r.render(AR.scene, AR.cam);
+    arDraw();
     x.drawImage(AR.r.domElement, 0, 0, W, h);
     return c.toDataURL('image/jpeg', 0.72);
   } catch (err) {
@@ -152443,6 +152641,10 @@ function bindUi() {
   v.addEventListener('change', ev => {
     const t = ev.target;
     if (uiHooks.arPanelChange) uiHooks.arPanelChange(t);
+    if (t.dataset.comp) {
+      arCfg().comp = t.value;
+      AR.drawKey = null;
+    }
     if (t.dataset.ph) {
       setPhaseMode(t.value);
       if (V3.inited) sync3D(true);
@@ -158520,6 +158722,545 @@ defineTools({
   }
 });
 void fmt;
+
+// ===== blocks/electrical/panel-entries.js =====
+/**
+ * blocks/electrical/panel-entries
+ *
+ * The entries of the enclosure of the panel and the cables that come through them (em5; the owner: «Учитывай их как у распредкоробок»):
+ * - the entries are data of the enclosure (`meta.ent`, tools/sc-din.py): a knock-out ('ko'), a slot with a membrane ('slot'), a plate that is drilled or cut in place ('free'); the top and the bottom are
+ *   the same; `est` — the maker gives no sizes, the place is conditional;
+ * - a cable of the plan that ends at the panel comes from above (a route behind the ceiling) or from below (in the floor), a route in the wall — by its height, or as chosen for the whole panel
+ *   (`S.x.panel.lineSide`); it keeps the entry it was drawn to (`fromPort` / `toPort` — the key of the entry), the others take the free ones in the order of their clamps;
+ * - a line without a cable on the plan has a stub, so no core of the panel ends nowhere.
+ * Keys of the entries: 't:m20_17_27' — the side and the id of the knock-out, 't:s@-45' — with the place along the edge, mm.
+ */
+
+
+
+
+
+
+
+
+
+const LOWV = /UTP|FTP|RG|HDMI/;
+/** The side a cable comes to the panel from: 't' — above, 'b' — below. */
+function sideOf(w, d) {
+  const P_ = S.x.panel;
+  if (P_.lineSide === 't' || P_.lineSide === 'b') return P_.lineSide;
+  const m = w.method || 'ceil';
+  return m === 'floor' ? 'b' : m === 'wall' ? (routeZ(w) < (d.z || 0) ? 'b' : 't') : 't';
+}
+/** The panel of the open level. */
+const panelDev = () => S.ents.find(d => d.type === 'dev' && d.kind === 'panel' && visible(d));
+/**
+ * The cables of the plan that end at the panel, by their numbers.
+ * @returns {{w: object, end: 'from'|'to', side: 't'|'b', port: string|null, od: number, g: number|null, lv: boolean}[]}
+ */
+function panelCables() {
+  const d = panelDev(),
+    out = [];
+  if (!d) return out;
+  for (const w of S.ents) {
+    if (w.type !== 'wire' || !w.pts || w.pts.length < 2) continue;
+    const end = w.from === d.id ? 'from' : w.to === d.id ? 'to' : null;
+    if (!end || w.from === w.to) continue;
+    const port = w[end + 'Port'];
+    out.push({
+      w,
+      end,
+      side: sideOf(w, d),
+      port: typeof port === 'string' ? port : null,
+      od: cableOD(w.cable),
+      g: w.group ?? null,
+      lv: LOWV.test(w.cable || '')
+    });
+  }
+  return out.sort((a, b) => a.w.id - b.w.id);
+}
+/** Do the lines come from above: chosen by hand, else the most of the cables of the plan; without any — from below. */
+function linesUp() {
+  const v = S.x.panel.lineSide;
+  if (v === 't' || v === 'b') return v === 't';
+  const L = panelCables().filter(c => !c.lv && c.g != null);
+  return L.filter(c => c.side === 't').length * 2 > L.length;
+}
+/** Do the terminals N / PE stand above: chosen by hand (`S.x.panel.stripRow` 't' / 'b'), else on the side the lines come from. */
+const stripsUp = () =>
+  S.x.panel.stripRow === 't' || S.x.panel.stripRow === 'b' ? S.x.panel.stripRow === 't' : linesUp();
+/** The largest hole of an entry and the largest cable it takes, mm. */
+const roomOf = q => (q.t === 'ko' ? q.dc : q.t === 'slot' ? 25 : Math.min(38, q.dMax));
+/** How many cables a knock-out takes: a gland — one, a large break-out — as many as fill a half of it. */
+const holds = (q, od) => (q.multi ? Math.max(1, Math.floor((0.5 * q.d * q.d) / (od * od))) : 1);
+/** The entry by its key: { side, q, x }, null — there is none in this enclosure. */
+function entryByKey(ents, key) {
+  const m = /^([tb]):([^@]+)(?:@(-?\d+))?$/.exec(String(key || ''));
+  const q = m && ents.find(e => e.id === m[2]);
+  if (!q || (q.t !== 'ko' && m[3] == null)) return null;
+  const x = q.t === 'ko' ? q.x : Math.max(q.x[0], Math.min(q.x[1], +m[3]));
+  return { side: m[1], q, x };
+}
+/**
+ * Gives an entry to every cable of a side: the ones with an entry of their own first, the others — in the order of their places, so that they do not pass one another; a knock-out large enough.
+ * @param {{X: number, od: number, port?: string|null, dc: number}[]} list the cables from the left to the right, X — from the middle of the box; `entry` is written:
+ *   { key, x, y, over — there is no free entry, thick — larger than any, est }
+ * @param {object[]} ents `meta.ent`
+ * @param {'t'|'b'} side
+ */
+function giveEntries(list, ents, side) {
+  const put = (c, q, x, o = {}) =>
+    (c.entry = {
+      key: `${side}:${q.id}${q.t === 'ko' ? '' : '@' + Math.round(x)}`,
+      id: q.id,
+      x,
+      y: q.t === 'ko' ? q.y : Math.max(q.y[0] + c.od / 2, Math.min(q.y[1] - c.od / 2, c.dc)),
+      ...(q.est ? { est: true } : {}),
+      ...o
+    });
+  const taken = new Map(),
+    seat = (q, od) => holds(q, od) - (taken.get(q.id) || 0),
+    take = q => taken.set(q.id, (taken.get(q.id) || 0) + 1);
+  for (const c of list) {
+    const e = c.port ? entryByKey(ents, c.port) : null;
+    if (!e || e.side !== side) continue;
+    put(c, e.q, e.x, {
+      own: true,
+      ...(c.od > roomOf(e.q) ? { thick: true } : {}),
+      ...(e.q.t === 'ko' && seat(e.q, c.od) < 1 ? { over: true } : {})
+    });
+    take(e.q);
+  }
+  const rest = list.filter(c => !c.entry);
+  if (!rest.length || !ents.length) return;
+  const any = ents.find(q => q.t !== 'ko');
+  if (any) {
+    for (const c of rest) {
+      const r = c.od / 2 + 1;
+      put(c, any, Math.max(any.x[0] + r, Math.min(any.x[1] - r, c.X)), c.od > roomOf(any) ? { thick: true } : {});
+    }
+    return;
+  }
+  // knock-outs: every seat from the left to the right; the cheapest way to give them in the order of the cables
+  const seats = [],
+    big = Math.max(...ents.map(q => q.dc)),
+    od = Math.max(...rest.map(c => c.od));
+  for (const q of ents) for (let k = 0; k < seat(q, od); k++) seats.push({ q, x: q.x, extra: 0 });
+  // not enough of them: the large ones are shared
+  const wide = [...ents].filter(q => q.dc === big);
+  for (let k = 0; seats.filter(s => s.q.dc >= od).length < rest.length; k++)
+    seats.push({ q: wide[k % wide.length], x: wide[k % wide.length].x, extra: 1e3 });
+  seats.sort((a, b) => a.x - b.x || b.q.y - a.q.y || a.extra - b.extra);
+  const n = rest.length,
+    m = seats.length,
+    D = Array.from({ length: n + 1 }, () => new Float64Array(m + 1).fill(1e9));
+  D[0].fill(0);
+  const price = (c, s) => Math.abs(c.X - s.x) + s.extra + (c.od > s.q.dc ? 1e5 : 0.05 * s.q.d);
+  for (let i = 1; i <= n; i++)
+    for (let j = i; j <= m; j++) D[i][j] = Math.min(D[i][j - 1], D[i - 1][j - 1] + price(rest[i - 1], seats[j - 1]));
+  for (let i = n, j = m; i > 0; j--) {
+    if (D[i][j] === D[i][j - 1]) continue;
+    const s = seats[j - 1],
+      c = rest[i - 1];
+    put(c, s.q, s.x, { ...(s.extra ? { over: true } : {}), ...(c.od > s.q.dc ? { thick: true } : {}) });
+    i--;
+  }
+}
+const PENT = { ver: -1, key: '', by: null };
+/** The cables of the panel by the wires of the plan: number of the wire → the cable of `panelWires().cables`. */
+function cablesByWire() {
+  const key = JSON.stringify(S.x.panel.lineSide || '') + panelLayout().rec.id;
+  if (PENT.ver !== documentState.docVer || PENT.key !== key) {
+    PENT.ver = documentState.docVer;
+    PENT.key = key;
+    PENT.by = new Map();
+    for (const c of panelWires().cables || []) if (c.w) PENT.by.set(c.w.id, c);
+  }
+  return PENT.by;
+}
+/** How far from the box the cable of the plan turns to its entry, mm. */
+const LINK = 45;
+/**
+ * The place where the route of a cable ends at the panel: over (under) its entry.
+ * @param {object} d the device «Щит»
+ * @param {object} w the cable
+ * @returns {{dx: number, z: number}|null} dx — along the wall from the middle of the panel, z — the height
+ */
+function panelRouteEnd(d, w) {
+  const c = cablesByWire().get(w.id);
+  if (!c || !c.entry) return null;
+  const H = panelDims().H;
+  return { dx: c.entry.x, z: (d.z || 0) + (c.side === 't' ? 1 : -1) * (H / 2 + LINK) };
+}
+/** The entry of a cable at the panel (for the 3D key and the properties), null — it does not end there. */
+const panelEntryOf = w => (cablesByWire().get(w.id) || {}).entry || null;
+/**
+ * The entries of a panel as snap points of the plan: the knock-outs, the slot and the plate — by 20 mm.
+ * @param {object} d the device «Щит»
+ * @param {'t'|'b'} side
+ * @returns {{k: string, n: string, p: {x: number, y: number}, z: number, d: number}[]}
+ */
+function panelPorts(d, side) {
+  const D = panelDims(),
+    c = Math.cos(d.rot || 0),
+    s = Math.sin(d.rot || 0),
+    z = (d.z || 0) + ((side === 't' ? 1 : -1) * D.H) / 2,
+    out = [],
+    put = (k, x, y, dia) =>
+      out.push({
+        k: `${side}:${k}`,
+        n: 'ввод щита ' + (side === 't' ? 'сверху ' : 'снизу ') + (out.length + 1),
+        p: { x: d.p.x + x * c - y * s, y: d.p.y + x * s + y * c },
+        z,
+        d: dia
+      });
+  for (const q of D.rec.meta.ent || []) {
+    if (q.t === 'ko') put(q.id, q.x, q.y, q.d);
+    else
+      for (let x = Math.ceil(q.x[0] / 20) * 20; x <= q.x[1]; x += 20) put(`${q.id}@${x}`, x, (q.y[0] + q.y[1]) / 2, 20);
+  }
+  return out;
+}
+/** The entry of a panel under the point p of the plan: {dev, k, p, z}; only for a point set exactly on it (the snap). */
+function panelPortAt(p, method = 'ceil', tol = 3) {
+  const d = panelDev();
+  if (!d || Math.hypot(d.p.x - p.x, d.p.y - p.y) > 600 || Math.hypot(d.p.x - p.x, d.p.y - p.y) < 1) return null;
+  const side = method === 'floor' ? 'b' : 't';
+  const q = panelPorts(d, side).find(o => Math.hypot(o.p.x - p.x, o.p.y - p.y) < tol);
+  return q ? { dev: d, ...q } : null;
+}
+/** The choice of the entry in the properties of a cable: [key, name], the first — by the programme; null — the cable does not end at the panel. */
+function entryChoice(w) {
+  const d = panelDev(),
+    c = panelCables().find(q => q.w === w);
+  if (!d || !c) return null;
+  const E = panelEntryOf(w),
+    ents = panelDims().rec.meta.ent || [],
+    list = panelPorts(d, c.side).map(q => [q.k, entryName(ents, q.k)]);
+  // a place set on the plan between the ones of the list
+  if (c.port && !list.some(q => q[0] === c.port)) list.unshift([c.port, entryName(ents, c.port)]);
+  return [['', 'авто' + (E && !E.own ? ` (${entryName(ents, E.key)})` : '')], ...list];
+}
+/** A short name of an entry: «сверху M20, x 17 мм». */
+function entryName(ents, key) {
+  const e = entryByKey(ents, key);
+  if (!e) return String(key);
+  const q = e.q,
+    t = q.t === 'ko' ? (q.multi ? 'Ø' + q.d : 'M' + q.d) : q.t === 'slot' ? 'прорезь' : 'пластина';
+  return `${e.side === 't' ? 'сверху' : 'снизу'} ${t}, x ${Math.round(e.x)} мм${q.est ? ' (условно)' : ''}`;
+}
+/** Is the wire tied to the panel at the end `end`. */
+const atPanel = (w, end) => {
+  const d = w[end] != null ? byId(w[end]) : null;
+  return !!d && d.type === 'dev' && d.kind === 'panel';
+};
+/* ---------- 3D ---------- */
+/** The colours of the entries: the outline, a closed one, an open one, the gland. */
+const ENTRY_COL = { line: '#8c9196', shut: '#dcded9', open: '#3a3e42', gland: '#c3c7c9' };
+/** The end of the route of a cable of the plan in the frame of the panel, null — there is no route. */
+function routeEndAt(c, e, z0, H) {
+  const R = c.w && wireRoute(c.w);
+  if (!R || !R.pts3.length || !e.p) return null;
+  const p = R.pts3[c.end === 'from' ? 0 : R.pts3.length - 1],
+    [dx, dy] = [p[0] - e.p.x, p[1] - e.p.y],
+    co = Math.cos(e.rot || 0),
+    s = Math.sin(e.rot || 0),
+    o = c.side === 't' ? 1 : -1;
+  // only a route that ends over (under) its entry: else it has not been laid anew yet
+  const z = (c.side === 't' ? z0 + H : z0) + o * LINK;
+  return Math.abs(p[2] - z) < 2 ? [dx * co + dy * s, dy * co - dx * s, p[2]] : null;
+}
+/**
+ * The entries of the enclosure and the cables outside it: the closed knock-outs, the open ones with a gland and the cable, the slot with its comb; every cable of the plan is joined to the end of its
+ * route, a stub (`inside` only) is cut off 60 mm from the box.
+ * @param {object} mb mesh builder
+ * @param {object} L panelLayout()
+ * @param {number} z0 the bottom of the box
+ * @param {object} e the device «Щит»
+ * @param {{inside: boolean, near: boolean}} o inside — the cover is off (the stubs are seen too)
+ */
+function entries3D(mb, L, z0, e, o) {
+  const M = L.rec.meta,
+    list = (panelWires(L).cables || []).filter(c => c.entry && (c.w || o.inside)),
+    ends = { t: [z0 + L.H, 1], b: [z0, -1] };
+  const disc = (x, y, z, up, r, col, n = 8) => {
+    const P = Array.from({ length: n }, (_, k) => [
+      x + r * Math.cos((2 * Math.PI * k) / n),
+      y + r * Math.sin((2 * Math.PI * k) / n),
+      z
+    ]);
+    for (let k = 1; k + 1 < n; k++) up > 0 ? mb.tri3(col, P[0], P[k], P[k + 1]) : mb.tri3(col, P[0], P[k + 1], P[k]);
+  };
+  const rect = (x0, x1, y0, y1, z, up, col) => {
+    const P = [
+      [x0, y0, z],
+      [x1, y0, z],
+      [x1, y1, z],
+      [x0, y1, z]
+    ];
+    if (up < 0) P.reverse();
+    mb.tri3(col, P[0], P[1], P[2]);
+    mb.tri3(col, P[0], P[2], P[3]);
+  };
+  if (o.near) {
+    mb.tag('Ввод щита');
+    for (const [side, [z, up]] of Object.entries(ends))
+      for (const q of M.ent || []) {
+        const used = list.some(c => c.side === side && c.entry.id === q.id);
+        if (q.t === 'ko') {
+          if (!used) disc(q.x, q.y, z + up * 0.2, up, q.d / 2, ENTRY_COL.line);
+          disc(
+            q.x,
+            q.y,
+            z + up * (used ? 0.2 : 0.35),
+            up,
+            q.d / 2 - (used ? 0 : 0.7),
+            used ? ENTRY_COL.open : ENTRY_COL.shut
+          );
+          if (used && o.inside) disc(q.x, q.y, z - up * 1.9, -up, q.d / 2, ENTRY_COL.open);
+          continue;
+        }
+        const [x0, x1] = q.x,
+          [y0, y1] = q.y;
+        if (q.t === 'slot') {
+          for (const [zz, u] of [[z + up * 0.2, up], ...(o.inside ? [[z - up * 1.9, -up]] : [])]) {
+            rect(x0, x1, y0, y1, zz, u, ENTRY_COL.open);
+            for (let x = x0 + 7; x < x1; x += q.pitch)
+              rect(x - 1.6, x + 1.6, y1 - 9, y1, zz + u * 0.15, u, ENTRY_COL.shut);
+          }
+        } else
+          for (const r of [
+            [x0, x1, y0, y0 + 0.6],
+            [x0, x1, y1 - 0.6, y1],
+            [x0, x0 + 0.6, y0, y1],
+            [x1 - 0.6, x1, y0, y1]
+          ])
+            rect(...r, z + up * 0.2, up, ENTRY_COL.line);
+      }
+    // the knock-outs of the back
+    for (const [x, z, d] of M.entBack || []) {
+      const at = [x, M.back - 1.7, z0 + L.H / 2 + z];
+      const P = Array.from({ length: 10 }, (_, k) => [
+        at[0] + (d / 2) * Math.cos((Math.PI * k) / 5),
+        at[1],
+        at[2] + (d / 2) * Math.sin((Math.PI * k) / 5)
+      ]);
+      for (let k = 0; k < 10; k++) {
+        const [a, b] = [P[k], P[(k + 1) % 10]],
+          f = p => [at[0] + (p[0] - at[0]) * 0.94, at[1], at[2] + (p[2] - at[2]) * 0.94];
+        mb.tri3(ENTRY_COL.line, a, b, f(b));
+        mb.tri3(ENTRY_COL.line, a, f(b), f(a));
+      }
+    }
+  }
+  for (const c of list) {
+    const [z, up] = ends[c.side],
+      E = c.entry,
+      r = c.od / 2;
+    const q = (M.ent || []).find(p => p.id === E.id);
+    if (o.near && q && q.t !== 'slot') {
+      mb.tag('Сальник кабеля');
+      wireTube(
+        mb,
+        [
+          [E.x, E.y, z - up * 1.5],
+          [E.x, E.y, z + up * 7]
+        ],
+        q.t === 'ko' && !q.multi ? q.d / 2 + 1 : r + 2.6,
+        [ENTRY_COL.gland],
+        8
+      );
+      disc(E.x, E.y, z + up * 7, up, q.t === 'ko' && !q.multi ? q.d / 2 + 1 : r + 2.6, ENTRY_COL.gland);
+    }
+    const to = c.w ? routeEndAt(c, e, z0, L.H) : null;
+    mb.tag('Кабель (оболочка)');
+    const pts = to
+      ? [[E.x, E.y, z], [E.x, E.y, z + up * 14], [to[0], to[1], to[2] - up * 12], to]
+      : [
+          [E.x, E.y, z],
+          [E.x, E.y, z + up * (c.w ? LINK : 60)]
+        ];
+    wireTube(mb, wireCurve(pts, c.od, 3, o.near ? 4 : 2).pts, r, [SHEATH], o.near ? 8 : 4);
+  }
+}
+/** What the 3D of the panel depends on besides the panel itself: the cables of the plan and where their routes end. */
+function entriesKey(e) {
+  const H = panelDims().H,
+    z0 = (e.z || 1700) - H / 2;
+  return (panelWires().cables || [])
+    .map(
+      c =>
+        c.key +
+        ':' +
+        (c.entry ? c.entry.key : '') +
+        ':' +
+        c.od +
+        ':' +
+        (c.w ? (routeEndAt(c, e, z0, H) || []).map(Math.round) : '')
+    )
+    .join('|');
+}
+/* ---------- the drawing ---------- */
+/**
+ * The entries and the cables on the drawing of the front (SVG): at the edge of the box — the holes, over them the sheath with the group and the mark of the cable; a stub (no cable on the plan) — with a
+ * dashed edge.
+ * @param {object} L panelLayout()
+ * @param {number} dx the shift of the panel on the drawing
+ * @param {number} H height of the box on the drawing
+ * @returns {string}
+ */
+function entriesSvg(L, dx, H) {
+  const f = v => Number((+v).toFixed(2)),
+    ents = L.rec.meta.ent || [],
+    cabs = panelWires(L).cables || [];
+  let s = '';
+  for (const side of ['t', 'b']) {
+    const y = side === 't' ? -1.1 : H + 1.1,
+      used = new Set(cabs.filter(c => c.side === side && c.entry).map(c => c.entry.id));
+    for (const q of ents) {
+      const [a, b] = (q.t === 'ko' ? [q.x - q.d / 2, q.x + q.d / 2] : q.x).map(v => v + L.W / 2 + dx);
+      s += `<line x1="${Number(f(a))}" y1="${Number(f(y))}" x2="${Number(f(b))}" y2="${Number(f(y))}" stroke="${used.has(q.id) ? '#3a3e42' : '#a9b0b7'}" stroke-width="1.6"/>`;
+    }
+  }
+  for (const c of cabs) {
+    const x = c.X + dx,
+      [y0, y1] = c.side === 't' ? [-27, 7.5] : [H - 7.5, H + 21],
+      g = c.key === 'in' ? 'ввод' : c.g != null && c.g !== '' ? 'гр. ' + c.g : '',
+      mark = c.w ? String(c.w.cable || '').replace(/^.*?(\d+\s*[×x]\s*[\d,.]+).*$/, '$1') : '',
+      t = [g, mark].filter(Boolean).join(' · '),
+      tip =
+        (c.w ? c.w.cable : 'Кабеля на плане нет') +
+        ', ' +
+        (g || 'без группы') +
+        (c.entry ? ', ' + entryName(ents, c.entry.key) : ''),
+      fs = Math.min(4, c.od * 0.42, 50 / Math.max(6, t.length));
+    s +=
+      `<g class="pncab" data-cab="${esc(c.key)}"><title>${esc(tip)}</title>` +
+      `<rect x="${Number(f(x - c.od / 2))}" y="${Number(f(y0))}" width="${Number(f(c.od))}" height="${Number(f(y1 - y0))}" rx="1" fill="${c.w ? '#3d4248' : '#6c737b'}" stroke="#1f2328" stroke-width="0.4"${c.w ? '' : ' stroke-dasharray="1.6 1.2"'}/>` +
+      `<text transform="translate(${Number(f(x + fs * 0.36))} ${Number(f((y0 + y1) / 2))}) rotate(-90)" font-size="${Number(f(fs))}" fill="#ffffff" text-anchor="middle">${esc(t)}</text></g>`;
+  }
+  return s;
+}
+/* ---------- the plan ---------- */
+/**
+ * The entries of a panel for its symbol on the plan: the ones the cables of the plan come through and, on the side of the lines, the free knock-outs.
+ * @param {object} d the device «Щит»
+ * @returns {{p: {x: number, y: number}, r: number, used: boolean}[]}
+ */
+function panelEntryMarks(d) {
+  const by = new Map(),
+    co = Math.cos(d.rot || 0),
+    s = Math.sin(d.rot || 0);
+  for (const q of panelPorts(d, linesUp() ? 't' : 'b')) by.set(q.k, { p: q.p, r: Math.min(10, q.d / 2), used: false });
+  for (const { entry: E, od } of cablesByWire().values())
+    if (E)
+      by.set(E.key, {
+        p: { x: d.p.x + E.x * co - E.y * s, y: d.p.y + E.x * s + E.y * co },
+        r: od / 2,
+        used: true
+      });
+  // a free place of a slot or a plate under a cable is not free
+  const all = [...by.values()],
+    used = all.filter(q => q.used);
+  return all.filter(q => q.used || !used.some(o => Math.hypot(o.p.x - q.p.x, o.p.y - q.p.y) < o.r + q.r - 1));
+}
+/** The field «Ввод щита» of a cable of the plan that ends at the panel (XT.wire.fields), null — it does not end there. */
+function entryField(w) {
+  const sel = w && w.type === 'wire' ? entryChoice(w) : null;
+  return (
+    sel && {
+      l: 'Ввод щита',
+      k: 'panelPort',
+      sel,
+      tip: 'Через какое отверстие корпуса кабель входит в щит. «Авто» — свободный ввод по порядку зажимов'
+    }
+  );
+}
+/** The end of a cable at the panel: 'fromPort' / 'toPort', '' — it does not end there. */
+const portKey = w => (atPanel(w, 'from') ? 'fromPort' : atPanel(w, 'to') ? 'toPort' : '');
+/** Gives the cable an entry of the panel ('' — by the programme). */
+function entrySet(w, key) {
+  const k = portKey(w);
+  if (!k) return false;
+  if (key) w[k] = String(key);
+  else delete w[k];
+  delete w.rt;
+  return true;
+}
+/* ---------- checks ---------- */
+/**
+ * What is wrong with the entries: a cable larger than its hole, not enough entries on a side; a line without a cable on the plan; the places that the maker does not give.
+ * @returns {{lvl: string, t: string, d: string}[]}
+ */
+function entryChecks() {
+  const out = [],
+    L = panelLayout(),
+    cabs = panelWires(L).cables || [],
+    list = a =>
+      a
+        .map(c => (c.key === 'in' ? 'вводной кабель' : `кабель группы ${c.g ?? '—'}`) + (c.w ? ` №${c.w.id}` : ''))
+        .join(', ');
+  if (!cabs.length) return out;
+  const real = cabs.filter(c => c.w),
+    thick = real.filter(c => c.entry && c.entry.thick),
+    over = real.filter(c => c.entry && c.entry.over),
+    none = cabs.filter(c => !c.w && c.key !== 'in');
+  if (thick.length)
+    out.push({
+      lvl: 'warn',
+      t: 'Кабель толще ввода щита',
+      d: `${list(thick)}: возьмите ввод больше (свойства кабеля, «Ввод щита») или другой корпус.`
+    });
+  if (over.length)
+    out.push({
+      lvl: 'warn',
+      t: 'Не хватает вводов на стороне щита',
+      d: `${list(over)}: ввод уже занят другим кабелем. Заведите часть кабелей с другой стороны или возьмите корпус больше.`
+    });
+  if (real.length && none.length)
+    out.push({
+      lvl: 'info',
+      t: `Линии без кабеля на плане: ${none.map(c => c.g).join(', ')}`,
+      d: 'В щите показана заглушка кабеля с подписью линии. Проложите кабель от щита на плане.'
+    });
+  if (S.x.panel.bars === 'open' && linesUp())
+    out.push({
+      lvl: 'warn',
+      t: 'Открытые шины внизу, а кабели входят сверху',
+      d: 'Нули и земля каждой линии идут через весь щит и теснят друг друга. Клеммы в ряд встанут наверху, у кабелей.',
+      acts: [
+        {
+          l: 'Клеммы в ряд',
+          run: () => {
+            pushUndo();
+            S.x.panel.bars = 'row';
+            changed();
+          }
+        }
+      ]
+    });
+  if ((L.rec.meta.ent || []).some(q => q.est))
+    out.push({
+      lvl: 'info',
+      t: 'Места вводов корпуса условные',
+      d: 'Изготовитель не даёт размеров вводов этого корпуса: отверстия сверлят по месту.'
+    });
+  return out;
+}
+/** The entries of the panel are snap points of the plan, as the entries of a junction box. Called once by app/boot.js. */
+function initPanelEntries() {
+  const prev = snapHooks.ports;
+  snapHooks.ports = (w, R) => {
+    const out = prev ? prev(w, R) : [],
+      d = panelDev(),
+      far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+    if (d && far(d.p, w) < R + 400)
+      for (const side of ['t', 'b'])
+        for (const q of panelPorts(d, side))
+          if (far(q.p, w) <= R && !out.some(o => far(o.p, q.p) < 0.5)) out.push({ p: P(q.p.x, q.p.y), z: q.z, n: q.n });
+    return out;
+  };
+}
 
 // ===== blocks/electrical/photometry.js =====
 /**
@@ -179865,6 +180606,7 @@ defineTools({
 
 
 
+
 function xBoot() {
   $('#wsbar').innerHTML = WS.map(
     w => `<button data-ws="${esc(w.id)}" class="${w.id === curWS ? 'on' : ''}">${esc(w.n)}</button>`
@@ -180504,6 +181246,7 @@ initSkins();
 initLayoutView();
 initVentTerminals();
 initJunctionBoxes();
+initPanelEntries();
 initLedPorts();
 initMepDialog();
 initImport();
@@ -245905,8 +246648,8 @@ const LIBMODELS = [
     name: 'Щит влагозащищённый IP65, 12 модулей',
     def: false,
     file: 'es-ip65-12.kmb',
-    bbox: [-170, -163.5, -140.05, 170, 0, 140.05],
-    tris: 168,
+    bbox: [-170, -163.5, -140, 170, 0, 140],
+    tris: 120,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'ip65',
@@ -245926,12 +246669,150 @@ const LIBMODELS = [
         h: 261,
         x: -165,
         y: -148.4
-      }
+      },
+      ent: [
+        {
+          id: 'm16_-119_72',
+          t: 'ko',
+          x: -119,
+          y: -72,
+          d: 16,
+          dc: 8
+        },
+        {
+          id: 'm32_-106_32',
+          t: 'ko',
+          x: -106,
+          y: -32,
+          d: 32,
+          dc: 25
+        },
+        {
+          id: 'm20_-92_72',
+          t: 'ko',
+          x: -92,
+          y: -72,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm25_-64_27',
+          t: 'ko',
+          x: -64,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_-64_60',
+          t: 'ko',
+          x: -64,
+          y: -60,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm16_-37_44',
+          t: 'ko',
+          x: -37,
+          y: -44,
+          d: 16,
+          dc: 8
+        },
+        {
+          id: 'm16_-37_72',
+          t: 'ko',
+          x: -37,
+          y: -72,
+          d: 16,
+          dc: 8
+        },
+        {
+          id: 'm20_-17_27',
+          t: 'ko',
+          x: -17,
+          y: -27,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm32_0_60',
+          t: 'ko',
+          x: 0,
+          y: -60,
+          d: 32,
+          dc: 25
+        },
+        {
+          id: 'm20_17_27',
+          t: 'ko',
+          x: 17,
+          y: -27,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm16_37_44',
+          t: 'ko',
+          x: 37,
+          y: -44,
+          d: 16,
+          dc: 8
+        },
+        {
+          id: 'm16_37_72',
+          t: 'ko',
+          x: 37,
+          y: -72,
+          d: 16,
+          dc: 8
+        },
+        {
+          id: 'm25_64_27',
+          t: 'ko',
+          x: 64,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_64_60',
+          t: 'ko',
+          x: 64,
+          y: -60,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_92_72',
+          t: 'ko',
+          x: 92,
+          y: -72,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm32_106_32',
+          t: 'ko',
+          x: 106,
+          y: -32,
+          d: 32,
+          dc: 25
+        },
+        {
+          id: 'm16_119_72',
+          t: 'ko',
+          x: 119,
+          y: -72,
+          d: 16,
+          dc: 8
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
     o: 58136,
-    n: 3604
+    n: 2760
   },
   {
     id: 'es-ip65-18',
@@ -245943,8 +246824,8 @@ const LIBMODELS = [
     name: 'Щит влагозащищённый IP65, 18 модулей',
     def: false,
     file: 'es-ip65-18.kmb',
-    bbox: [-224, -163.5, -140.05, 224, 0, 140.05],
-    tris: 168,
+    bbox: [-224, -163.5, -140, 224, 0, 140],
+    tris: 120,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'ip65',
@@ -245964,12 +246845,150 @@ const LIBMODELS = [
         h: 261,
         x: -219,
         y: -148.4
-      }
+      },
+      ent: [
+        {
+          id: 'm20_-169_70',
+          t: 'ko',
+          x: -169,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm32_-160_32',
+          t: 'ko',
+          x: -160,
+          y: -32,
+          d: 32,
+          dc: 25
+        },
+        {
+          id: 'm25_-118_27',
+          t: 'ko',
+          x: -118,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_-118_70',
+          t: 'ko',
+          x: -118,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_-81_27',
+          t: 'ko',
+          x: -81,
+          y: -27,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_-81_70',
+          t: 'ko',
+          x: -81,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm25_-47_27',
+          t: 'ko',
+          x: -47,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_-47_70',
+          t: 'ko',
+          x: -47,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm50_0_45',
+          t: 'ko',
+          x: 0,
+          y: -45,
+          d: 50,
+          dc: 38
+        },
+        {
+          id: 'm25_47_27',
+          t: 'ko',
+          x: 47,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_47_70',
+          t: 'ko',
+          x: 47,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_81_27',
+          t: 'ko',
+          x: 81,
+          y: -27,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_81_70',
+          t: 'ko',
+          x: 81,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm25_118_27',
+          t: 'ko',
+          x: 118,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_118_70',
+          t: 'ko',
+          x: 118,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm32_160_32',
+          t: 'ko',
+          x: 160,
+          y: -32,
+          d: 32,
+          dc: 25
+        },
+        {
+          id: 'm20_169_70',
+          t: 'ko',
+          x: 169,
+          y: -70,
+          d: 20,
+          dc: 12
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 61740,
-    n: 3604
+    o: 60896,
+    n: 2760
   },
   {
     id: 'es-ip65-24',
@@ -245981,8 +247000,8 @@ const LIBMODELS = [
     name: 'Щит влагозащищённый IP65, 24 модуля',
     def: false,
     file: 'es-ip65-24.kmb',
-    bbox: [-170, -163.5, -230.05, 170, 0, 230.05],
-    tris: 198,
+    bbox: [-170, -163.5, -230, 170, 0, 230],
+    tris: 150,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'ip65',
@@ -246002,12 +247021,150 @@ const LIBMODELS = [
         h: 441,
         x: -165,
         y: -148.4
-      }
+      },
+      ent: [
+        {
+          id: 'm16_-119_72',
+          t: 'ko',
+          x: -119,
+          y: -72,
+          d: 16,
+          dc: 8
+        },
+        {
+          id: 'm32_-106_32',
+          t: 'ko',
+          x: -106,
+          y: -32,
+          d: 32,
+          dc: 25
+        },
+        {
+          id: 'm20_-92_72',
+          t: 'ko',
+          x: -92,
+          y: -72,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm25_-64_27',
+          t: 'ko',
+          x: -64,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_-64_60',
+          t: 'ko',
+          x: -64,
+          y: -60,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm16_-37_44',
+          t: 'ko',
+          x: -37,
+          y: -44,
+          d: 16,
+          dc: 8
+        },
+        {
+          id: 'm16_-37_72',
+          t: 'ko',
+          x: -37,
+          y: -72,
+          d: 16,
+          dc: 8
+        },
+        {
+          id: 'm20_-17_27',
+          t: 'ko',
+          x: -17,
+          y: -27,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm32_0_60',
+          t: 'ko',
+          x: 0,
+          y: -60,
+          d: 32,
+          dc: 25
+        },
+        {
+          id: 'm20_17_27',
+          t: 'ko',
+          x: 17,
+          y: -27,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm16_37_44',
+          t: 'ko',
+          x: 37,
+          y: -44,
+          d: 16,
+          dc: 8
+        },
+        {
+          id: 'm16_37_72',
+          t: 'ko',
+          x: 37,
+          y: -72,
+          d: 16,
+          dc: 8
+        },
+        {
+          id: 'm25_64_27',
+          t: 'ko',
+          x: 64,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_64_60',
+          t: 'ko',
+          x: 64,
+          y: -60,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_92_72',
+          t: 'ko',
+          x: 92,
+          y: -72,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm32_106_32',
+          t: 'ko',
+          x: 106,
+          y: -32,
+          d: 32,
+          dc: 25
+        },
+        {
+          id: 'm16_119_72',
+          t: 'ko',
+          x: 119,
+          y: -72,
+          d: 16,
+          dc: 8
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 65344,
-    n: 3960
+    o: 63656,
+    n: 3116
   },
   {
     id: 'es-ip65-36',
@@ -246019,8 +247176,8 @@ const LIBMODELS = [
     name: 'Щит влагозащищённый IP65, 36 модулей',
     def: false,
     file: 'es-ip65-36.kmb',
-    bbox: [-224, -163.5, -230.05, 224, 0, 230.05],
-    tris: 198,
+    bbox: [-224, -163.5, -230, 224, 0, 230],
+    tris: 150,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'ip65',
@@ -246040,12 +247197,150 @@ const LIBMODELS = [
         h: 441,
         x: -219,
         y: -148.4
-      }
+      },
+      ent: [
+        {
+          id: 'm20_-169_70',
+          t: 'ko',
+          x: -169,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm32_-160_32',
+          t: 'ko',
+          x: -160,
+          y: -32,
+          d: 32,
+          dc: 25
+        },
+        {
+          id: 'm25_-118_27',
+          t: 'ko',
+          x: -118,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_-118_70',
+          t: 'ko',
+          x: -118,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_-81_27',
+          t: 'ko',
+          x: -81,
+          y: -27,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_-81_70',
+          t: 'ko',
+          x: -81,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm25_-47_27',
+          t: 'ko',
+          x: -47,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_-47_70',
+          t: 'ko',
+          x: -47,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm50_0_45',
+          t: 'ko',
+          x: 0,
+          y: -45,
+          d: 50,
+          dc: 38
+        },
+        {
+          id: 'm25_47_27',
+          t: 'ko',
+          x: 47,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_47_70',
+          t: 'ko',
+          x: 47,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_81_27',
+          t: 'ko',
+          x: 81,
+          y: -27,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_81_70',
+          t: 'ko',
+          x: 81,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm25_118_27',
+          t: 'ko',
+          x: 118,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_118_70',
+          t: 'ko',
+          x: 118,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm32_160_32',
+          t: 'ko',
+          x: 160,
+          y: -32,
+          d: 32,
+          dc: 25
+        },
+        {
+          id: 'm20_169_70',
+          t: 'ko',
+          x: 169,
+          y: -70,
+          d: 20,
+          dc: 12
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 69304,
-    n: 3960
+    o: 66772,
+    n: 3116
   },
   {
     id: 'es-ip65-54',
@@ -246057,8 +247352,8 @@ const LIBMODELS = [
     name: 'Щит влагозащищённый IP65, 54 модуля',
     def: false,
     file: 'es-ip65-54.kmb',
-    bbox: [-224, -163.5, -305.05, 224, 0, 305.05],
-    tris: 228,
+    bbox: [-224, -163.5, -305, 224, 0, 305],
+    tris: 180,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'ip65',
@@ -246078,12 +247373,150 @@ const LIBMODELS = [
         h: 591,
         x: -219,
         y: -148.4
-      }
+      },
+      ent: [
+        {
+          id: 'm20_-169_70',
+          t: 'ko',
+          x: -169,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm32_-160_32',
+          t: 'ko',
+          x: -160,
+          y: -32,
+          d: 32,
+          dc: 25
+        },
+        {
+          id: 'm25_-118_27',
+          t: 'ko',
+          x: -118,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_-118_70',
+          t: 'ko',
+          x: -118,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_-81_27',
+          t: 'ko',
+          x: -81,
+          y: -27,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_-81_70',
+          t: 'ko',
+          x: -81,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm25_-47_27',
+          t: 'ko',
+          x: -47,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_-47_70',
+          t: 'ko',
+          x: -47,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm50_0_45',
+          t: 'ko',
+          x: 0,
+          y: -45,
+          d: 50,
+          dc: 38
+        },
+        {
+          id: 'm25_47_27',
+          t: 'ko',
+          x: 47,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_47_70',
+          t: 'ko',
+          x: 47,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_81_27',
+          t: 'ko',
+          x: 81,
+          y: -27,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_81_70',
+          t: 'ko',
+          x: 81,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm25_118_27',
+          t: 'ko',
+          x: 118,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_118_70',
+          t: 'ko',
+          x: 118,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm32_160_32',
+          t: 'ko',
+          x: 160,
+          y: -32,
+          d: 32,
+          dc: 25
+        },
+        {
+          id: 'm20_169_70',
+          t: 'ko',
+          x: 169,
+          y: -70,
+          d: 20,
+          dc: 12
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 73264,
-    n: 4308
+    o: 69888,
+    n: 3464
   },
   {
     id: 'es-ip65-72',
@@ -246095,8 +247528,8 @@ const LIBMODELS = [
     name: 'Щит влагозащищённый IP65, 72 модуля',
     def: false,
     file: 'es-ip65-72.kmb',
-    bbox: [-224, -163.5, -421.05, 224, 0, 421.05],
-    tris: 258,
+    bbox: [-224, -163.5, -421, 224, 0, 421],
+    tris: 210,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'ip65',
@@ -246116,12 +247549,150 @@ const LIBMODELS = [
         h: 823,
         x: -219,
         y: -148.4
-      }
+      },
+      ent: [
+        {
+          id: 'm20_-169_70',
+          t: 'ko',
+          x: -169,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm32_-160_32',
+          t: 'ko',
+          x: -160,
+          y: -32,
+          d: 32,
+          dc: 25
+        },
+        {
+          id: 'm25_-118_27',
+          t: 'ko',
+          x: -118,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_-118_70',
+          t: 'ko',
+          x: -118,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_-81_27',
+          t: 'ko',
+          x: -81,
+          y: -27,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_-81_70',
+          t: 'ko',
+          x: -81,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm25_-47_27',
+          t: 'ko',
+          x: -47,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_-47_70',
+          t: 'ko',
+          x: -47,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm50_0_45',
+          t: 'ko',
+          x: 0,
+          y: -45,
+          d: 50,
+          dc: 38
+        },
+        {
+          id: 'm25_47_27',
+          t: 'ko',
+          x: 47,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_47_70',
+          t: 'ko',
+          x: 47,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_81_27',
+          t: 'ko',
+          x: 81,
+          y: -27,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm20_81_70',
+          t: 'ko',
+          x: 81,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm25_118_27',
+          t: 'ko',
+          x: 118,
+          y: -27,
+          d: 25,
+          dc: 18
+        },
+        {
+          id: 'm20_118_70',
+          t: 'ko',
+          x: 118,
+          y: -70,
+          d: 20,
+          dc: 12
+        },
+        {
+          id: 'm32_160_32',
+          t: 'ko',
+          x: 160,
+          y: -32,
+          d: 32,
+          dc: 25
+        },
+        {
+          id: 'm20_169_70',
+          t: 'ko',
+          x: 169,
+          y: -70,
+          d: 20,
+          dc: 12
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 77572,
-    n: 4656
+    o: 73352,
+    n: 3812
   },
   {
     id: 'es-m-2',
@@ -246133,8 +247704,8 @@ const LIBMODELS = [
     name: 'Щит малый накладной, 2 модуля',
     def: false,
     file: 'es-m-2.kmb',
-    bbox: [-25.5, -60, -65.05, 25.5, 0, 65.05],
-    tris: 98,
+    bbox: [-25.5, -60, -65, 25.5, 0, 65],
+    tris: 90,
     parts: ['box', 'cover'],
     meta: {
       mount: 'micro',
@@ -246148,12 +247719,22 @@ const LIBMODELS = [
       D: 60,
       back: 0,
       rail: -7.5,
-      z: [0]
+      z: [0],
+      ent: [
+        {
+          id: 'p',
+          t: 'free',
+          x: [-16.5, 16.5],
+          y: [-38, -10],
+          dMax: 20,
+          est: 1
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 82228,
-    n: 2408
+    o: 77164,
+    n: 2168
   },
   {
     id: 'es-m-4',
@@ -246165,8 +247746,8 @@ const LIBMODELS = [
     name: 'Щит малый накладной, 4 модуля',
     def: false,
     file: 'es-m-4.kmb',
-    bbox: [-44, -60, -65.05, 44, 0, 65.05],
-    tris: 106,
+    bbox: [-44, -60, -65, 44, 0, 65],
+    tris: 90,
     parts: ['box', 'cover'],
     meta: {
       mount: 'micro',
@@ -246180,12 +247761,22 @@ const LIBMODELS = [
       D: 60,
       back: 0,
       rail: -7.5,
-      z: [0]
+      z: [0],
+      ent: [
+        {
+          id: 'p',
+          t: 'free',
+          x: [-35, 35],
+          y: [-38, -10],
+          dMax: 20,
+          est: 1
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 84636,
-    n: 2520
+    o: 79332,
+    n: 2156
   },
   {
     id: 'es-m-6',
@@ -246197,8 +247788,8 @@ const LIBMODELS = [
     name: 'Щит малый накладной, 6 модулей',
     def: false,
     file: 'es-m-6.kmb',
-    bbox: [-70, -72, -82.55, 70, 0, 82.55],
-    tris: 114,
+    bbox: [-70, -72, -82.5, 70, 0, 82.5],
+    tris: 90,
     parts: ['box', 'cover'],
     meta: {
       mount: 'micro',
@@ -246212,12 +247803,22 @@ const LIBMODELS = [
       D: 72,
       back: 0,
       rail: -12,
-      z: [0]
+      z: [0],
+      ent: [
+        {
+          id: 'p',
+          t: 'free',
+          x: [-61, 61],
+          y: [-50, -10],
+          dMax: 20,
+          est: 1
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 87156,
-    n: 2644
+    o: 81488,
+    n: 2164
   },
   {
     id: 'es-m-8',
@@ -246229,8 +247830,8 @@ const LIBMODELS = [
     name: 'Щит малый накладной, 8 модулей',
     def: false,
     file: 'es-m-8.kmb',
-    bbox: [-99, -72, -100.05, 99, 0, 100.05],
-    tris: 122,
+    bbox: [-99, -72, -100, 99, 0, 100],
+    tris: 90,
     parts: ['box', 'cover'],
     meta: {
       mount: 'micro',
@@ -246244,12 +247845,22 @@ const LIBMODELS = [
       D: 72,
       back: 0,
       rail: -12,
-      z: [0]
+      z: [0],
+      ent: [
+        {
+          id: 'p',
+          t: 'free',
+          x: [-90, 90],
+          y: [-50, -10],
+          dMax: 20,
+          est: 1
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 89800,
-    n: 2764
+    o: 83652,
+    n: 2156
   },
   {
     id: 'es-n-12',
@@ -246261,8 +247872,8 @@ const LIBMODELS = [
     name: 'Щит накладной, 12 модулей',
     def: false,
     file: 'es-n-12.kmb',
-    bbox: [-134, -101.05, -114.05, 134, 0, 114.05],
-    tris: 158,
+    bbox: [-134, -101.05, -114, 134, 0, 114],
+    tris: 118,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
@@ -246282,12 +247893,21 @@ const LIBMODELS = [
         h: 133,
         x: -129,
         y: -95.9
-      }
+      },
+      ent: [
+        {
+          id: 'p',
+          t: 'free',
+          x: [-120, 120],
+          y: [-66.5, -10],
+          dMax: 32
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 92564,
-    n: 3656
+    o: 85808,
+    n: 2932
   },
   {
     id: 'es-n-18',
@@ -246299,8 +247919,8 @@ const LIBMODELS = [
     name: 'Щит накладной, 18 модулей',
     def: false,
     file: 'es-n-18.kmb',
-    bbox: [-188, -101.05, -114.05, 188, 0, 114.05],
-    tris: 166,
+    bbox: [-188, -101.05, -114, 188, 0, 114],
+    tris: 118,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
@@ -246320,12 +247940,21 @@ const LIBMODELS = [
         h: 133,
         x: -183,
         y: -95.9
-      }
+      },
+      ent: [
+        {
+          id: 'p',
+          t: 'free',
+          x: [-174, 174],
+          y: [-66.5, -10],
+          dMax: 32
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 96220,
-    n: 3780
+    o: 88740,
+    n: 2932
   },
   {
     id: 'es-n-24',
@@ -246337,8 +247966,8 @@ const LIBMODELS = [
     name: 'Щит накладной, 24 модуля',
     def: false,
     file: 'es-n-24.kmb',
-    bbox: [-134, -101.55, -176.55, 134, 0, 176.55],
-    tris: 188,
+    bbox: [-134, -101.55, -176.5, 134, 0, 176.5],
+    tris: 148,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
@@ -246358,12 +247987,21 @@ const LIBMODELS = [
         h: 258,
         x: -129,
         y: -96.4
-      }
+      },
+      ent: [
+        {
+          id: 'p',
+          t: 'free',
+          x: [-120, 120],
+          y: [-67, -10],
+          dMax: 32
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 100000,
-    n: 4016
+    o: 91672,
+    n: 3304
   },
   {
     id: 'es-n-36',
@@ -246375,8 +248013,8 @@ const LIBMODELS = [
     name: 'Щит накладной, 36 модулей',
     def: false,
     file: 'es-n-36.kmb',
-    bbox: [-133.5, -101.55, -239.05, 133.5, 0, 239.05],
-    tris: 218,
+    bbox: [-133.5, -101.55, -239, 133.5, 0, 239],
+    tris: 178,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
@@ -246396,12 +248034,21 @@ const LIBMODELS = [
         h: 383,
         x: -128.5,
         y: -96.4
-      }
+      },
+      ent: [
+        {
+          id: 'p',
+          t: 'free',
+          x: [-119.5, 119.5],
+          y: [-67, -10],
+          dMax: 32
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 104016,
-    n: 4376
+    o: 94976,
+    n: 3652
   },
   {
     id: 'es-n-4',
@@ -246413,8 +248060,8 @@ const LIBMODELS = [
     name: 'Щит накладной, 4 модуля',
     def: false,
     file: 'es-n-4.kmb',
-    bbox: [-62, -94.55, -99.05, 62, 0, 99.05],
-    tris: 134,
+    bbox: [-62, -94.55, -99, 62, 0, 99],
+    tris: 118,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
@@ -246434,12 +248081,21 @@ const LIBMODELS = [
         h: 131,
         x: -57,
         y: -89.4
-      }
+      },
+      ent: [
+        {
+          id: 'p',
+          t: 'free',
+          x: [-48, 48],
+          y: [-60, -10],
+          dMax: 32
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 108392,
-    n: 3276
+    o: 98628,
+    n: 2912
   },
   {
     id: 'es-n-48',
@@ -246451,8 +248107,8 @@ const LIBMODELS = [
     name: 'Щит накладной, 48 модулей',
     def: false,
     file: 'es-n-48.kmb',
-    bbox: [-168, -138.55, -375.05, 168, 0, 375.05],
-    tris: 254,
+    bbox: [-168, -138.55, -375, 168, 0, 375],
+    tris: 206,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
@@ -246472,12 +248128,22 @@ const LIBMODELS = [
         h: 739,
         x: -163,
         y: -133.4
-      }
+      },
+      ent: [
+        {
+          id: 'p',
+          t: 'free',
+          x: [-154, 154],
+          y: [-104, -10],
+          dMax: 60,
+          est: 1
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 111668,
-    n: 4652
+    o: 101540,
+    n: 3808
   },
   {
     id: 'es-n-54',
@@ -246489,8 +248155,8 @@ const LIBMODELS = [
     name: 'Щит накладной, 54 модуля',
     def: false,
     file: 'es-n-54.kmb',
-    bbox: [-213, -138.55, -300.05, 213, 0, 300.05],
-    tris: 224,
+    bbox: [-213, -138.55, -300, 213, 0, 300],
+    tris: 176,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
@@ -246510,12 +248176,22 @@ const LIBMODELS = [
         h: 589,
         x: -208,
         y: -133.4
-      }
+      },
+      ent: [
+        {
+          id: 'p',
+          t: 'free',
+          x: [-199, 199],
+          y: [-104, -10],
+          dMax: 60,
+          est: 1
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 116320,
-    n: 4304
+    o: 105348,
+    n: 3460
   },
   {
     id: 'es-n-6',
@@ -246527,8 +248203,8 @@ const LIBMODELS = [
     name: 'Щит накладной, 6 модулей',
     def: false,
     file: 'es-n-6.kmb',
-    bbox: [-80, -94.55, -99.05, 80, 0, 99.05],
-    tris: 142,
+    bbox: [-80, -94.55, -99, 80, 0, 99],
+    tris: 118,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
@@ -246548,12 +248224,21 @@ const LIBMODELS = [
         h: 131,
         x: -75,
         y: -89.4
-      }
+      },
+      ent: [
+        {
+          id: 'p',
+          t: 'free',
+          x: [-66, 66],
+          y: [-60, -10],
+          dMax: 32
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 120624,
-    n: 3396
+    o: 108808,
+    n: 2912
   },
   {
     id: 'es-n-72',
@@ -246565,8 +248250,8 @@ const LIBMODELS = [
     name: 'Щит накладной, 72 модуля',
     def: false,
     file: 'es-n-72.kmb',
-    bbox: [-213, -138.55, -375.05, 213, 0, 375.05],
-    tris: 254,
+    bbox: [-213, -138.55, -375, 213, 0, 375],
+    tris: 206,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
@@ -246586,12 +248271,22 @@ const LIBMODELS = [
         h: 739,
         x: -208,
         y: -133.4
-      }
+      },
+      ent: [
+        {
+          id: 'p',
+          t: 'free',
+          x: [-199, 199],
+          y: [-104, -10],
+          dMax: 60,
+          est: 1
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 124020,
-    n: 4652
+    o: 111720,
+    n: 3808
   },
   {
     id: 'es-n-8',
@@ -246603,8 +248298,8 @@ const LIBMODELS = [
     name: 'Щит накладной, 8 модулей',
     def: false,
     file: 'es-n-8.kmb',
-    bbox: [-98, -101.05, -114.05, 98, 0, 114.05],
-    tris: 150,
+    bbox: [-98, -101.05, -114, 98, 0, 114],
+    tris: 118,
     parts: ['box', 'cover', 'door'],
     meta: {
       mount: 'surface',
@@ -246624,12 +248319,21 @@ const LIBMODELS = [
         h: 133,
         x: -93,
         y: -95.9
-      }
+      },
+      ent: [
+        {
+          id: 'p',
+          t: 'free',
+          x: [-84, 84],
+          y: [-66.5, -10],
+          dMax: 32
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 128672,
-    n: 3528
+    o: 115528,
+    n: 2924
   },
   {
     id: 'es-s-36',
@@ -246642,7 +248346,7 @@ const LIBMODELS = [
     def: false,
     file: 'es-s-36.kmb',
     bbox: [-172, -12.6, -312, 172, 86.8, 312],
-    tris: 246,
+    tris: 198,
     parts: ['box', 'frame', 'door'],
     meta: {
       mount: 'media',
@@ -246668,12 +248372,35 @@ const LIBMODELS = [
         x: -141.7,
         y: -9.6
       },
-      plates: 2
+      plates: 2,
+      ent: [
+        {
+          id: 's',
+          t: 'slot',
+          x: [-112, 112],
+          y: [45.4, 73.8],
+          pitch: 10
+        }
+      ],
+      entBack: [
+        [-88.5, 220.5, 28.5],
+        [-58, 220.5, 28.5],
+        [-27.5, 220.5, 28.5],
+        [27.5, 220.5, 28.5],
+        [58, 220.5, 28.5],
+        [88.5, 220.5, 28.5],
+        [-88.5, -220.5, 28.5],
+        [-58, -220.5, 28.5],
+        [-27.5, -220.5, 28.5],
+        [27.5, -220.5, 28.5],
+        [58, -220.5, 28.5],
+        [88.5, -220.5, 28.5]
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 132200,
-    n: 5088
+    o: 118452,
+    n: 4256
   },
   {
     id: 'es-s-48',
@@ -246686,7 +248413,7 @@ const LIBMODELS = [
     def: false,
     file: 'es-s-48.kmb',
     bbox: [-172, -12.6, -374.5, 172, 86.8, 374.5],
-    tris: 258,
+    tris: 210,
     parts: ['box', 'frame', 'door'],
     meta: {
       mount: 'media',
@@ -246712,12 +248439,35 @@ const LIBMODELS = [
         x: -141.7,
         y: -9.6
       },
-      plates: 3
+      plates: 3,
+      ent: [
+        {
+          id: 's',
+          t: 'slot',
+          x: [-112, 112],
+          y: [45.4, 73.8],
+          pitch: 10
+        }
+      ],
+      entBack: [
+        [-88.5, 283, 28.5],
+        [-58, 283, 28.5],
+        [-27.5, 283, 28.5],
+        [27.5, 283, 28.5],
+        [58, 283, 28.5],
+        [88.5, 283, 28.5],
+        [-88.5, -283, 28.5],
+        [-58, -283, 28.5],
+        [-27.5, -283, 28.5],
+        [27.5, -283, 28.5],
+        [58, -283, 28.5],
+        [88.5, -283, 28.5]
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 137288,
-    n: 5308
+    o: 122708,
+    n: 4476
   },
   {
     id: 'es-sp-24',
@@ -246757,11 +248507,58 @@ const LIBMODELS = [
         x: -142,
         y: -12.4
       },
-      plates: 1
+      plates: 1,
+      ent: [
+        {
+          id: 'u1',
+          t: 'ko',
+          x: -88,
+          y: 57,
+          d: 40,
+          dc: 38,
+          multi: 1
+        },
+        {
+          id: 'u2',
+          t: 'ko',
+          x: -44,
+          y: 61,
+          d: 32,
+          dc: 30,
+          multi: 1
+        },
+        {
+          id: 'u3',
+          t: 'ko',
+          x: 0,
+          y: 57,
+          d: 40,
+          dc: 38,
+          multi: 1
+        },
+        {
+          id: 'u4',
+          t: 'ko',
+          x: 44,
+          y: 61,
+          d: 32,
+          dc: 30,
+          multi: 1
+        },
+        {
+          id: 'u5',
+          t: 'ko',
+          x: 88,
+          y: 57,
+          d: 40,
+          dc: 38,
+          multi: 1
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 142596,
+    o: 127184,
     n: 2528
   },
   {
@@ -246802,11 +248599,58 @@ const LIBMODELS = [
         x: -142,
         y: -12.4
       },
-      plates: 1
+      plates: 1,
+      ent: [
+        {
+          id: 'u1',
+          t: 'ko',
+          x: -88,
+          y: 57,
+          d: 40,
+          dc: 38,
+          multi: 1
+        },
+        {
+          id: 'u2',
+          t: 'ko',
+          x: -44,
+          y: 61,
+          d: 32,
+          dc: 30,
+          multi: 1
+        },
+        {
+          id: 'u3',
+          t: 'ko',
+          x: 0,
+          y: 57,
+          d: 40,
+          dc: 38,
+          multi: 1
+        },
+        {
+          id: 'u4',
+          t: 'ko',
+          x: 44,
+          y: 61,
+          d: 32,
+          dc: 30,
+          multi: 1
+        },
+        {
+          id: 'u5',
+          t: 'ko',
+          x: 88,
+          y: 57,
+          d: 40,
+          dc: 38,
+          multi: 1
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 145124,
+    o: 129712,
     n: 2516
   },
   {
@@ -246820,7 +248664,7 @@ const LIBMODELS = [
     def: false,
     file: 'es-v-12.kmb',
     bbox: [-172, -12.6, -174.5, 172, 86.8, 174.5],
-    tris: 200,
+    tris: 152,
     parts: ['box', 'frame', 'door', 'cover'],
     meta: {
       mount: 'flush',
@@ -246845,12 +248689,35 @@ const LIBMODELS = [
         h: 268,
         x: -141.7,
         y: -9.6
-      }
+      },
+      ent: [
+        {
+          id: 's',
+          t: 'slot',
+          x: [-112, 112],
+          y: [45.4, 73.8],
+          pitch: 10
+        }
+      ],
+      entBack: [
+        [-88.5, 83, 28.5],
+        [-58, 83, 28.5],
+        [-27.5, 83, 28.5],
+        [27.5, 83, 28.5],
+        [58, 83, 28.5],
+        [88.5, 83, 28.5],
+        [-88.5, -83, 28.5],
+        [-58, -83, 28.5],
+        [-27.5, -83, 28.5],
+        [27.5, -83, 28.5],
+        [58, -83, 28.5],
+        [88.5, -83, 28.5]
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 147640,
-    n: 4072
+    o: 132228,
+    n: 3244
   },
   {
     id: 'es-v-18',
@@ -246889,11 +248756,76 @@ const LIBMODELS = [
         h: 152,
         x: -196,
         y: -12.4
-      }
+      },
+      ent: [
+        {
+          id: 'u1',
+          t: 'ko',
+          x: -132,
+          y: 61,
+          d: 32,
+          dc: 30,
+          multi: 1
+        },
+        {
+          id: 'u2',
+          t: 'ko',
+          x: -88,
+          y: 57,
+          d: 40,
+          dc: 38,
+          multi: 1
+        },
+        {
+          id: 'u3',
+          t: 'ko',
+          x: -44,
+          y: 61,
+          d: 32,
+          dc: 30,
+          multi: 1
+        },
+        {
+          id: 'u4',
+          t: 'ko',
+          x: 0,
+          y: 57,
+          d: 40,
+          dc: 38,
+          multi: 1
+        },
+        {
+          id: 'u5',
+          t: 'ko',
+          x: 44,
+          y: 61,
+          d: 32,
+          dc: 30,
+          multi: 1
+        },
+        {
+          id: 'u6',
+          t: 'ko',
+          x: 88,
+          y: 57,
+          d: 40,
+          dc: 38,
+          multi: 1
+        },
+        {
+          id: 'u7',
+          t: 'ko',
+          x: 132,
+          y: 61,
+          d: 32,
+          dc: 30,
+          multi: 1
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 151712,
+    o: 135472,
     n: 2984
   },
   {
@@ -246907,7 +248839,7 @@ const LIBMODELS = [
     def: false,
     file: 'es-v-24.kmb',
     bbox: [-172, -12.6, -237, 172, 86.8, 237],
-    tris: 214,
+    tris: 166,
     parts: ['box', 'frame', 'door', 'cover'],
     meta: {
       mount: 'flush',
@@ -246932,12 +248864,35 @@ const LIBMODELS = [
         h: 393,
         x: -141.7,
         y: -9.6
-      }
+      },
+      ent: [
+        {
+          id: 's',
+          t: 'slot',
+          x: [-112, 112],
+          y: [45.4, 73.8],
+          pitch: 10
+        }
+      ],
+      entBack: [
+        [-88.5, 145.5, 28.5],
+        [-58, 145.5, 28.5],
+        [-27.5, 145.5, 28.5],
+        [27.5, 145.5, 28.5],
+        [58, 145.5, 28.5],
+        [88.5, 145.5, 28.5],
+        [-88.5, -145.5, 28.5],
+        [-58, -145.5, 28.5],
+        [-27.5, -145.5, 28.5],
+        [27.5, -145.5, 28.5],
+        [58, -145.5, 28.5],
+        [88.5, -145.5, 28.5]
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 154696,
-    n: 4236
+    o: 138456,
+    n: 3408
   },
   {
     id: 'es-v-36',
@@ -246950,7 +248905,7 @@ const LIBMODELS = [
     def: false,
     file: 'es-v-36.kmb',
     bbox: [-172, -12.6, -312, 172, 86.8, 312],
-    tris: 228,
+    tris: 180,
     parts: ['box', 'frame', 'door', 'cover'],
     meta: {
       mount: 'flush',
@@ -246975,12 +248930,35 @@ const LIBMODELS = [
         h: 543,
         x: -141.7,
         y: -9.6
-      }
+      },
+      ent: [
+        {
+          id: 's',
+          t: 'slot',
+          x: [-112, 112],
+          y: [45.4, 73.8],
+          pitch: 10
+        }
+      ],
+      entBack: [
+        [-88.5, 220.5, 28.5],
+        [-58, 220.5, 28.5],
+        [-27.5, 220.5, 28.5],
+        [27.5, 220.5, 28.5],
+        [58, 220.5, 28.5],
+        [88.5, 220.5, 28.5],
+        [-88.5, -220.5, 28.5],
+        [-58, -220.5, 28.5],
+        [-27.5, -220.5, 28.5],
+        [27.5, -220.5, 28.5],
+        [58, -220.5, 28.5],
+        [88.5, -220.5, 28.5]
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 158932,
-    n: 4392
+    o: 141864,
+    n: 3564
   },
   {
     id: 'es-v-48',
@@ -246993,7 +248971,7 @@ const LIBMODELS = [
     def: false,
     file: 'es-v-48.kmb',
     bbox: [-172, -12.6, -374.5, 172, 86.8, 374.5],
-    tris: 242,
+    tris: 194,
     parts: ['box', 'frame', 'door', 'cover'],
     meta: {
       mount: 'flush',
@@ -247018,12 +248996,35 @@ const LIBMODELS = [
         h: 668,
         x: -141.7,
         y: -9.6
-      }
+      },
+      ent: [
+        {
+          id: 's',
+          t: 'slot',
+          x: [-112, 112],
+          y: [45.4, 73.8],
+          pitch: 10
+        }
+      ],
+      entBack: [
+        [-88.5, 283, 28.5],
+        [-58, 283, 28.5],
+        [-27.5, 283, 28.5],
+        [27.5, 283, 28.5],
+        [58, 283, 28.5],
+        [88.5, 283, 28.5],
+        [-88.5, -283, 28.5],
+        [-58, -283, 28.5],
+        [-27.5, -283, 28.5],
+        [27.5, -283, 28.5],
+        [58, -283, 28.5],
+        [88.5, -283, 28.5]
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 163324,
-    n: 4544
+    o: 145428,
+    n: 3716
   },
   {
     id: 'es-v-54',
@@ -247062,11 +249063,76 @@ const LIBMODELS = [
         h: 463.5,
         x: -196,
         y: -12.4
-      }
+      },
+      ent: [
+        {
+          id: 'u1',
+          t: 'ko',
+          x: -132,
+          y: 67,
+          d: 32,
+          dc: 30,
+          multi: 1
+        },
+        {
+          id: 'u2',
+          t: 'ko',
+          x: -88,
+          y: 63,
+          d: 40,
+          dc: 38,
+          multi: 1
+        },
+        {
+          id: 'u3',
+          t: 'ko',
+          x: -44,
+          y: 67,
+          d: 32,
+          dc: 30,
+          multi: 1
+        },
+        {
+          id: 'u4',
+          t: 'ko',
+          x: 0,
+          y: 63,
+          d: 40,
+          dc: 38,
+          multi: 1
+        },
+        {
+          id: 'u5',
+          t: 'ko',
+          x: 44,
+          y: 67,
+          d: 32,
+          dc: 30,
+          multi: 1
+        },
+        {
+          id: 'u6',
+          t: 'ko',
+          x: 88,
+          y: 63,
+          d: 40,
+          dc: 38,
+          multi: 1
+        },
+        {
+          id: 'u7',
+          t: 'ko',
+          x: 132,
+          y: 67,
+          d: 32,
+          dc: 30,
+          multi: 1
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 167868,
+    o: 149144,
     n: 3712
   },
   {
@@ -247105,11 +249171,21 @@ const LIBMODELS = [
         h: 710,
         x: -238,
         y: -43.4
-      }
+      },
+      ent: [
+        {
+          id: 'p',
+          t: 'free',
+          x: [-198, 198],
+          y: [30, 75],
+          dMax: 32,
+          est: 1
+        }
+      ]
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 171580,
+    o: 152856,
     n: 4044
   },
   {
@@ -274106,7 +276182,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 177648,
+    o: 158924,
     n: 17068
   },
   {
@@ -274194,7 +276270,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 194716,
+    o: 175992,
     n: 38384
   },
   {
@@ -274227,7 +276303,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 233100,
+    o: 214376,
     n: 15972
   },
   {
@@ -287007,7 +289083,7 @@ const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-mech-part',
-    o: 175624,
+    o: 156900,
     n: 2024
   },
   {
@@ -287199,8 +289275,8 @@ const LIBPACKS = {
     h: '19929e02ce4e8989'
   },
   'electrical-mech-part': {
-    n: 249072,
-    h: '59fb827beececd18'
+    n: 230348,
+    h: '10ff6d8aa7ae5a44'
   },
   'furniture-cap': {
     n: 134420,
@@ -288135,6 +290211,8 @@ function libModelFind(row) {
  * itself here with profileSource(), so the building and plumbing blocks use profiles without importing the catalog.
  * Units: mm; the axes of a section are the axes of the model (axis: 'z' — the bar runs along Z, the section lies in X–Y).
  */
+
+
 /** Source of the models (set by catalog/model-lib.js): info(id) — record of the database, model(id) — decoded model or null, put — places parts, def(brand, type) — id of the default model. */
 const SRC = {
   info: () => null,
@@ -288234,8 +290312,10 @@ function profileExtrude(mb, id, map, s0, s1, opt = {}) {
     const a = ch.v[i * 3 + iu];
     return [wd && a ? a + (a > 0 ? wd : -wd) : a, ch.v[i * 3 + iv]];
   };
-  const lod0 = opt.far && mb.lod ? mb.lod() : null;
-  if (opt.far && mb.lod && !lod0) mb.lod('n');
+  const lod0 = opt.far && mb.lod ? mb.lod() : null,
+    // a phone (meshState.lite) builds no near-only part: the section itself (12–40 points) is drawn at any distance, without the far box
+    split = !!(opt.far && mb.lod && !lod0 && !meshState.lite);
+  if (split) mb.lod('n');
   mb.smooth(!opt.flat);
   mb.tag(opt.tag || ch.tag);
   for (const L of pr.loops)
@@ -288267,7 +290347,7 @@ function profileExtrude(mb, id, map, s0, s1, opt = {}) {
     }
   }
   mb.smooth(false);
-  if (opt.far && mb.lod && !lod0) {
+  if (split) {
     // the stand-in for the far view: the box of the section along the whole run (the faces turn with the same flip as the bar)
     let u0 = Infinity,
       u1 = -Infinity,
@@ -294634,6 +296714,560 @@ function mechCatalogIssues(e, add) {
     );
 }
 
+// ===== blocks/electrical/panel-bends.js =====
+/**
+ * blocks/electrical/panel-bends
+ *
+ * The bends of the wires of the panel (em5; the owner, 2026-12-25: «Поправь углы у проводов в щите, не под таким прямым углом»): the route of a wire is a line of corners, the wire itself — a smooth
+ * curve: a large radius where there is room (`BEND_FREE` diameters over the insulation, an assumption: there is no source for the bend of a single core in a panel), a slope instead of a short step, never
+ * less than `BEND_MIN` diameters where the legs allow it. The legs are shared between the neighbouring corners.
+ */
+/** The radius of a bend in outer diameters of the wire: as it lies freely, the least one. */
+const BEND_FREE = 7;
+const BEND_MIN = 2.5;
+/** The difference of two points. */
+const vsub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+/** The length of a vector. */
+const vlen = v => Math.hypot(v[0], v[1], v[2]);
+/** The point p moved by t along the vector u. */
+const go = (p, u, t) => [p[0] + u[0] * t, p[1] + u[1] * t, p[2] + u[2] * t];
+/** The scalar product. */
+const vdot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/** The unit vector from a to b. */
+const dir = (a, b) => {
+  const v = vsub(b, a),
+    l = vlen(v) || 1;
+  return [v[0] / l, v[1] / l, v[2] / l];
+};
+/** Without the points that repeat the last one or lie on a straight line; the 4th number of a point — the radius wished there — stays. */
+function bendCorners(pts) {
+  const P = [];
+  for (const p of pts) {
+    const q = P[P.length - 1];
+    if (q && vlen(vsub(p, q)) < 0.6) {
+      if (p === pts[pts.length - 1] && P.length > 1) P[P.length - 1] = p;
+      continue;
+    }
+    P.push(p);
+    for (let k = P.length - 2; k > 0 && vdot(dir(P[k - 1], P[k]), dir(P[k], P[k + 1])) > 0.9995; k = P.length - 2)
+      P.splice(k, 1);
+  }
+  return P;
+}
+/** A place `t` mm from b towards a. */
+const back = (a, b, t) => go(b, dir(b, a), Math.min(t, 0.5 * vlen(vsub(a, b))));
+/** How far aside a wire goes by a slope and not by a run along the row; how narrow a hairpin is dropped, mm. */
+const ASIDE = 16,
+  HAIR = 12;
+/** Over how much of an upright piece a wire goes from one layer behind the devices to the other, mm. */
+const LEAD = 24;
+/**
+ * The route by its meaning — x along the row, y the depth, z the height: a run between two upright pieces gives up its small steps (from one layer to the other — over the end of the upright piece, a
+ * shift of a few mm — a slope, a hairpin of a few mm — nothing).
+ */
+function tidy(pts, cut = true) {
+  const P = bendCorners(pts),
+    up = (a, b) => Math.abs(b[2] - a[2]) > 0.9 * vlen(vsub(b, a));
+  for (let i = 0; i + 1 < P.length; i++) {
+    if (!up(P[i], P[i + 1])) continue;
+    const b = i + 1;
+    let c = b;
+    while (c + 1 < P.length && Math.abs(P[c + 1][2] - P[b][2]) < 0.1) c++;
+    if (c === b || c + 1 >= P.length || !up(P[c], P[c + 1])) continue;
+    const A = P[i],
+      B = P[b],
+      C = P[c],
+      E = P[c + 1],
+      on = (B[2] - A[2]) * (E[2] - C[2]) > 0,
+      dx = Math.abs(C[0] - B[0]),
+      hair = cut && !on && dx < HAIR && Math.abs(C[1] - B[1]) < 8;
+    if (on && dx < ASIDE) {
+      if (c > b + 1) P.splice(b + 1, c - b - 1);
+      continue;
+    }
+    if (hair && i && Math.abs(B[2] - A[2]) <= Math.abs(E[2] - C[2])) {
+      // up behind the devices and down again beside itself: it goes down at once
+      P.splice(i, c - i + 1, [C[0], C[1], A[2]]);
+      i = Math.max(-1, i - 2);
+      continue;
+    }
+    if (hair && c + 2 < P.length && Math.abs(B[2] - A[2]) > Math.abs(E[2] - C[2])) {
+      P.splice(b, c - b + 2, [B[0], B[1], E[2]]);
+      i = Math.max(-1, i - 2);
+      continue;
+    }
+    if (c - b < 2) continue;
+    const H = P.slice(b, c + 1),
+      dh = H.find(q => Math.abs(q[1] - B[1]) > 0.1 || Math.abs(q[0] - B[0]) > 0.1)[1];
+    if (Math.abs(dh - B[1]) > 8 || Math.abs(dh - C[1]) > 8 || dx < 0.1) continue;
+    P.splice(
+      b,
+      c - b + 1,
+      ...(Math.abs(dh - B[1]) > 0.1 ? [back(A, B, LEAD)] : []),
+      [B[0], dh, B[2], ...(B[3] ? [B[3]] : [])],
+      [C[0], dh, C[2], ...(C[3] ? [C[3]] : [])],
+      ...(Math.abs(dh - C[1]) > 0.1 ? [back(E, C, LEAD)] : [])
+    );
+    i = b;
+  }
+  return bendCorners(P);
+}
+/**
+ * A short step aside becomes a slope: its two corners go apart along the wire.
+ * @param {number[][]} P corners
+ * @param {number} R the radius wished
+ * @param {number} far how far a corner may go, mm (a step in the depth is not seen from the front and goes farther)
+ */
+function slopes(P, R, far) {
+  for (let i = 1; i + 2 < P.length; i++) {
+    const [a, b, c, e] = [P[i - 1], P[i], P[i + 1], P[i + 2]],
+      h = vlen(vsub(c, b)),
+      u = dir(a, b),
+      w = dir(c, e);
+    if (h > 2 * R || vdot(u, w) < (h < ASIDE ? 0.3 : 0.9) || vdot(u, dir(b, c)) > 0.8) continue;
+    const s = Math.min(0.45 * h + 0.35 * R, Math.abs(c[0] - b[0]) < 0.3 ? 40 : far),
+      room = (p, q, end) => (end ? 0.5 : 0.45) * vlen(vsub(p, q)),
+      s1 = Math.min(s, room(a, b, i === 1)),
+      s2 = Math.min(s, room(c, e, i + 3 === P.length));
+    if (s1 + s2 < 0.5) continue;
+    P[i] = go(b, u, -s1);
+    P[i + 1] = go(c, w, s2);
+  }
+  return P;
+}
+/**
+ * The smooth axis of a wire.
+ * @param {number[][]} pts the corners of its route; a 4th number — the radius of the bend there (the wires of a bundle turn round one centre)
+ * @param {number} d the outer diameter, mm
+ * @param {number} [k] the radius in diameters
+ * @param {number} [n] pieces of a bend of 90°
+ * @param {boolean} [cut] a narrow hairpin behind the devices is dropped
+ * @returns {{pts: number[][], rmin: number, at: number[]|null}} rmin — the least radius, mm (Infinity — a straight wire), at — where
+ */
+function wireCurve(pts, d, k = BEND_FREE, n = 7, cut = true) {
+  const R = k * d,
+    P = slopes(tidy(pts, cut), R, k > 3 ? 18 : 8),
+    m = P.length;
+  if (m < 3) return { pts: P, rmin: Infinity, at: null };
+  const L = P.slice(1).map((p, i) => vlen(vsub(p, P[i]))),
+    U = P.slice(1).map((p, i) => dir(P[i], p)),
+    th = P.map((_, i) => (i && i < m - 1 ? Math.acos(Math.max(-1, Math.min(1, vdot(U[i - 1], U[i])))) : 0)),
+    // the tangents: as wished, then the legs are shared — the smaller one of two neighbours keeps its own
+    T = P.map((p, i) => (th[i] ? (p[3] || R) * Math.tan(Math.min(th[i], 2.8) / 2) : 0));
+  for (let pass = 0; pass < 4; pass++)
+    for (let i = 0; i < m - 1; i++) {
+      const room = L[i] - (i === 0 || i === m - 2 ? 0.8 : 0.05),
+        [a, b] = [T[i], T[i + 1]];
+      if (a + b <= room) continue;
+      // one radius for both; a corner that needs less leaves the rest to its neighbour
+      const [ta, tb] = [i, i + 1].map(q => (th[q] ? Math.tan(Math.min(th[q], 2.8) / 2) : 0)),
+        q = room / (ta + tb || 1);
+      if (a < q * ta) T[i + 1] = room - a;
+      else if (b < q * tb) T[i] = room - b;
+      else [T[i], T[i + 1]] = [q * ta, q * tb];
+    }
+  const out = [P[0]];
+  let rmin = Infinity,
+    at = null;
+  for (let i = 1; i < m - 1; i++) {
+    if (th[i] < 0.02) {
+      out.push(P[i]);
+      continue;
+    }
+    const t = Math.max(0.05, T[i]),
+      r = t / Math.tan(th[i] / 2),
+      A = go(P[i], U[i - 1], -t),
+      cs = Math.cos(th[i]),
+      v = [0, 1, 2].map(q => U[i][q] - U[i - 1][q] * cs),
+      l = vlen(v) || 1,
+      nn = v.map(q => q / l),
+      C = go(A, nn, r),
+      s = Math.max(1, Math.ceil((th[i] / (Math.PI / 2)) * n));
+    if (th[i] > 0.15 && r < rmin) {
+      rmin = r;
+      at = P[i];
+    }
+    for (let q = 0; q <= s; q++) {
+      const f = (th[i] * q) / s;
+      out.push([0, 1, 2].map(a => C[a] - nn[a] * r * Math.cos(f) + U[i - 1][a] * r * Math.sin(f)));
+    }
+  }
+  out.push(P[m - 1]);
+  return { pts: out, rmin, at };
+}
+
+// ===== blocks/electrical/panel-cables.js =====
+/**
+ * blocks/electrical/panel-cables
+ *
+ * The cables inside the panel (em5): the places of the cables along the edge of the box, the zone between the last row and the edge (`cableZone`), the bundle in which the cores L, N, PE of every line come
+ * to their own cable (`harness`). The bundle is flat and tied: parallel lanes in layers from the face to the back, a layer of one colour; what crosses, crosses behind it. The search changes the
+ * places of the cores of one cable, the slopes and the lanes until nothing crosses in sight and nothing touches; the answer is kept by its data.
+ */
+
+
+/** Gap between two cores side by side at the cut of the sheath, mm. */
+const CORE_GAP = 0.45;
+/** The least gap between the cores of two cables, mm. */
+const CABLE_GAP = 2;
+/** Clear space to the side wall of the box, mm. */
+const WALL = 9;
+/**
+ * The places of the cables along the edge of the box they come through.
+ * @param {{x: number, od: number, cores: {c: string, ph?: number, r: number, x?: number}[]}[]} list x — where the cable wants to stand (its phase clamp); `cores[].x` is written
+ * @param {number} W width of the box
+ */
+function placeCables(list, W) {
+  const C = list
+    .map(q => {
+      // the cores in the order of their clamps: they do not pass one another
+      q.cores.sort((a, b) => a.from - b.from);
+      let x = 0;
+      const at = q.cores.map(c => ((x += 2 * c.r + CORE_GAP), x - c.r - CORE_GAP / 2)),
+        w = Math.max(x, q.od + 0.6),
+        i = q.cores.findIndex(c => c.c === 'L');
+      at.forEach((v, k) => (at[k] = v + (w - x) / 2));
+      return { q, w, at, want: q.x - (i < 0 ? w / 2 : at[i]) };
+    })
+    .sort((a, b) => a.want - b.want);
+  const sum = C.reduce((s, c) => s + c.w, 0),
+    room = W - 2 * WALL,
+    gap = Math.max(0, Math.min(CABLE_GAP, (room - sum) / Math.max(1, C.length - 1)));
+  // the nearest places in the order of the wishes: neighbours that push one another move as one block
+  const B = [];
+  for (const c of C) {
+    let b = { c: [c], w: c.w, s: c.want, n: 1 };
+    for (;;) {
+      const p = B[B.length - 1];
+      b.x = Math.max(WALL, Math.min(W - WALL - b.w, b.s / b.n));
+      if (!p || p.x + p.w + gap <= b.x + 1e-9) break;
+      B.pop();
+      b = { c: [...p.c, ...b.c], w: p.w + gap + b.w, s: p.s + b.s - b.n * (p.w + gap), n: p.n + b.n };
+    }
+    B.push(b);
+  }
+  for (const b of B) {
+    let x = b.x;
+    for (const c of b.c) {
+      c.q.x0 = x;
+      c.q.x1 = x + c.w;
+      c.q.cores.forEach((k, i) => (k.x = x + c.at[i]));
+      x += c.w + gap;
+    }
+  }
+  return list;
+}
+/** Pitch of the wires in the harness, mm (2.5 mm² — 3.4). */
+const LANE = 3.6;
+/**
+ * The zone between the last row and the edge of the box the cables come through, from the row to the edge: the harness, the fan of the cores, the cut of the sheath. y — down from the top of the box,
+ * o — +1 the edge is below, −1 above.
+ * @param {number} yRow the edge of the bodies of the row
+ * @param {number} yWall the edge of the box
+ * @returns {{o: number, row: number, j0: number, lanes: number, fan: number, gap: number, cut: number}} j0 — the first lane of the harness, lanes — how many lanes one over another there is room for
+ */
+function cableZone(yRow, yWall) {
+  const o = Math.sign(yWall - yRow),
+    Z = Math.max(8, Math.abs(yWall - yRow)),
+    // under the open bars there is little room: the sheath is cut at the wall, the harness is one lane high and deeper
+    low = Z < 34,
+    sheath = low ? 2.5 : Math.min(26, Z * 0.3),
+    fan = low ? 4 : Math.max(6, Math.min(16, Z * 0.2)),
+    gap = low ? 1 : 4,
+    lanes = Math.max(1, Math.min(5, Math.floor((Z - sheath - fan - gap - (low ? 0 : 4)) / LANE)));
+  const cut = yWall - o * sheath;
+  return { o, row: yRow, cut, fan: cut - o * fan, lanes, gap, j0: cut - o * (fan + gap + (lanes - 1) * LANE) };
+}
+/** The room between two wires of one layer of the harness, mm. */
+const LANE_CLEAR = 3.7;
+/**
+ * The order of two wires of one layer: −1 — a lies over b, 1 — b over a, 0 — does not matter, null — they cannot lie in one layer without a crossing. A wire comes down at x, runs along its lane to cx
+ * and goes on down.
+ */
+function laneOrder(a, b) {
+  let up = 0;
+  const need = v => {
+    if (up && up !== v) return false;
+    up = v;
+    return true;
+  };
+  const over = (p, x) => x > Math.min(p.x, p.cx) - LANE_CLEAR && x < Math.max(p.x, p.cx) + LANE_CLEAR;
+  if (Math.abs(a.x - b.x) < LANE_CLEAR || Math.abs(a.cx - b.cx) < LANE_CLEAR) return null;
+  // the wire that comes down through the run of the other one ends over it, the one that leaves through it begins under it
+  if (over(a, b.x) && !need(1)) return null;
+  if (over(a, b.cx) && !need(-1)) return null;
+  if (over(b, a.x) && !need(-1)) return null;
+  if (over(b, a.cx) && !need(1)) return null;
+  return up;
+}
+/** The lanes of a layer (0 — the upper one), null — they do not lie in `max` lanes. */
+function laneLevels(list, max) {
+  const n = list.length,
+    lev = new Array(n).fill(0);
+  const above = Array.from({ length: n }, () => []);
+  for (let i = 0; i < n; i++)
+    for (let j = i + 1; j < n; j++) {
+      const o = laneOrder(list[i], list[j]);
+      if (o === null) return null;
+      if (o < 0) above[j].push(i);
+      if (o > 0) above[i].push(j);
+    }
+  for (let pass = 0; pass <= max; pass++) {
+    let ch = false;
+    for (let i = 0; i < n; i++)
+      for (const j of above[i])
+        if (lev[i] <= lev[j]) {
+          lev[i] = lev[j] + 1;
+          ch = true;
+        }
+    if (Math.max(...lev) >= max) return null;
+    if (!ch) return lev;
+  }
+  return null;
+}
+/** The colours of the harness from the back to the face. */
+const LANE_CORES = ['L', 'X', 'N', 'PE'];
+/** Does the bundle hide the point: box — what it hides (`harness`). */
+const underBundle = (box, x, y) => box.some(b => x > b[0] - 2 && x < b[1] + 2 && y > b[2] - 6 && y < b[3] + 6);
+/** The last bundles by their data. */
+const HARNESS_MEMO = new Map();
+/** Are the boxes of two segments farther than `m` from one another. */
+const segApart = (a, b, c, d, m) => {
+  for (let k = 0; k < 3; k++)
+    if (Math.min(a[k], b[k]) > Math.max(c[k], d[k]) + m || Math.max(a[k], b[k]) < Math.min(c[k], d[k]) - m) return true;
+  return false;
+};
+/** The pairs of wires that cross in sight or touch at the cables: [i, j, how bad]; a crossing in sight is worse than a touch in the tied bundle. Past the sum `max` nobody asks: null. */
+function crossPairs(H, ends, Z, max = 1e9) {
+  let sum = H.n;
+  const out = [],
+    // with the piece from the row down to the zone
+    P = H.pts.map((p, i) => [[ends[i].x, Z.row, ends[i].d], ...p]),
+    B = P.map(p => [Math.min(...p.map(q => q[0])), Math.max(...p.map(q => q[0]))]);
+  for (let i = 0; i < P.length; i++)
+    for (let j = i + 1; j < P.length; j++) {
+      if (B[i][0] > B[j][1] || B[j][0] > B[i][1]) continue;
+      let hit = 0;
+      for (let s = 0; s + 1 < P[i].length && hit < 30; s++)
+        for (let t = 0; t + 1 < P[j].length && hit < 30; t++) {
+          const a = P[i][s],
+            b = P[i][s + 1],
+            c = P[j][t],
+            d = P[j][t + 1];
+          // the boxes of the two pieces in front are apart
+          if (
+            Math.min(a[0], b[0]) > Math.max(c[0], d[0]) + 5 ||
+            Math.max(a[0], b[0]) < Math.min(c[0], d[0]) - 5 ||
+            Math.min(a[1], b[1]) > Math.max(c[1], d[1]) + 5 ||
+            Math.max(a[1], b[1]) < Math.min(c[1], d[1]) - 5
+          )
+            continue;
+          const r = [b[0] - a[0], b[1] - a[1]],
+            q = [d[0] - c[0], d[1] - c[1]],
+            den = r[0] * q[1] - r[1] * q[0];
+          // two wires of different cables that touch
+          if (
+            ends[i].cab !== ends[j].cab &&
+            !segApart(a, b, c, d, 5) &&
+            segDist3(a, b, c, d).d < ends[i].r + ends[j].r + 0.5
+          )
+            hit = 10;
+          if (Math.abs(den) < 1e-6) continue;
+          const u = ((c[0] - a[0]) * q[1] - (c[1] - a[1]) * q[0]) / den,
+            v = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / den;
+          if (u > 0 && u < 1 && v > 0 && v < 1 && !underBundle(H.box, a[0] + u * r[0], a[1] + u * r[1])) hit = 30;
+        }
+      if (hit) {
+        out.push([i, j, hit]);
+        if ((sum += hit) > max) return null;
+      }
+    }
+  return out;
+}
+/**
+ * The harness without crossings in sight: a wire that crosses another one on its slope goes into the bundle, two cores of one cable change places (the ends of `pts` tell it).
+ * @returns {object} `harnessLay`
+ */
+function harness(ends, Z, dc) {
+  const key = JSON.stringify([ends, Z, dc]),
+    kept = HARNESS_MEMO.get(key);
+  if (kept) return kept;
+  ends = ends.map(e => ({ ...e }));
+  const run = new Set(),
+    low = new Set();
+  let best = harnessLay(ends, Z, dc, run, low),
+    bad = crossPairs(best, ends, Z);
+  const price = (H, X) => X.reduce((v, q) => v + q[2], H.n);
+  let c0 = price(best, bad);
+  // what can be done with two wires that cross: they change places, one goes to its slope behind the bundle, one goes into the bundle
+  const movesOf = ([i, j]) => {
+    const [a, b] = [ends[i], ends[j]],
+      swap = () => ([a.cx, b.cx] = [b.cx, a.cx]),
+      own = a.cab === b.cab && a.cab != null ? ends.filter(e => e.cab === a.cab).sort((p, q) => p.cx - q.cx) : [],
+      // the outer core goes to the other side of its cable
+      turn = by => () => {
+        const v = own.map(e => e.cx);
+        own.forEach((e, k) => (e.cx = v[(k + by + v.length) % v.length]));
+      };
+    return [
+      ...(own.length ? [[swap, swap]] : []),
+      ...(own.length > 2
+        ? [
+            [turn(1), turn(-1)],
+            [turn(-1), turn(1)]
+          ]
+        : []),
+      ...[a, b].filter(e => !low.has(e) && e.d > dc + 6).map(e => [() => low.add(e), () => low.delete(e)]),
+      ...[a, b].filter(e => !run.has(e) && Math.abs(e.x - e.cx) > 2).map(e => [() => run.add(e), () => run.delete(e)])
+    ];
+  };
+  // keeps the layout when it is better
+  let left = 20000;
+  const better = () => {
+    left--;
+    const H = harnessLay(ends, Z, dc, run, low),
+      X = crossPairs(H, ends, Z, c0 + 30),
+      c = X ? price(H, X) : 1e9;
+    if (c < c0 - 1e-9) [best, bad, c0] = [H, X, c];
+    return best === H ? null : X || [];
+  };
+  const step = pair => {
+    const moves = movesOf(pair);
+    for (const [go, undo] of moves) {
+      go();
+      if (!better()) return true;
+      undo();
+    }
+    // two changes at once: of the same wires, or of the ones the first change has met
+    for (const [k, [go, undo]] of moves.entries()) {
+      go();
+      const X = better(),
+        next = [
+          ...moves.slice(k + 1),
+          ...(left > 0 && bad.length < 7 && X.length <= bad.length + 1 ? X.flatMap(movesOf) : [])
+        ];
+      for (const [go2, undo2] of next) {
+        go2();
+        if (!better()) return true;
+        undo2();
+      }
+      undo();
+    }
+    return false;
+  };
+  for (let k = 0; k < 40 && bad.length && left > 0; k++) if (!bad.some(step)) break;
+  if (HARNESS_MEMO.size > 7) HARNESS_MEMO.delete(HARNESS_MEMO.keys().next().value);
+  HARNESS_MEMO.set(key, best);
+  return best;
+}
+/**
+ * The harness: the wires that come to the edge not over their cable run along it in a flat tied bundle — parallel lanes in layers, a layer of one colour, in a layer nothing crosses; every wire turns once
+ * into its lane and once out of it, at the depth of its layer.
+ * @param {{x: number, d: number, cx: number, X: number, r: number, rs: number, c: string}[]} ends x, d — where the wire comes down, cx — the place of the core over the cable, X — the axis of the cable, c — the core, rs — the radius of the sheath
+ * @param {object} Z `cableZone`
+ * @param {number} dc the depth the cables stand at
+ * @param {Set} forced the wires that go into the bundle whatever their shift
+ * @param {Set} low the wires from behind whose slope begins only behind the bundle
+ * @returns {{pts: number[][][], ties: {x: number, y0: number, y1: number, d0: number, d1: number}[], box: number[][], n: number}} pts — the points [x, y, d] of every wire from the end of its route to the cut,
+ *   box — what the bundle hides [x0, x1, y0, y1], n — how many wires run in it
+ */
+function harnessLay(ends, Z, dc, forced, low) {
+  const at = new Map();
+  // where a wire comes from: 0 — from the face of the terminals, 1 — in the plane of the cables, 2 — from behind the devices
+  const plane = e => (e.d < dc - 6 ? 0 : e.d > dc + 6 ? 2 : 1);
+  const far = e => Math.abs(e.x - e.cx),
+    over = (e, x) => x > Math.min(e.x, e.cx) - 3.6 && x < Math.max(e.x, e.cx) + 3.6;
+  // a small shift — by a slope, when no other core is in the way: a wire that is behind the bundle passes the ones that run in it
+  const past = (e, o) =>
+    o !== e &&
+    ((e.x - o.x) * (e.cx - o.cx) < 0 && far(o) <= 16
+      ? true
+      : plane(e) === 0 &&
+        ((e.x - o.cx) * (e.cx - o.cx) < 0 || Math.abs(e.x - o.cx) < 3.6 || (far(o) > 5.5 && over(e, o.x))));
+  const run = ends.filter(e => forced.has(e) || far(e) > (ends.some(o => past(e, o)) ? 3 : 16));
+  // the layers from the face to the back: by the plane the wires come in, in a plane — by the colour
+  let depth = Math.min(dc, ...run.map(e => e.d)) - LANE;
+  const bottom = Z.j0 + Z.o * (Z.lanes - 1) * LANE;
+  for (const pl of [0, 1, 2]) {
+    if (pl && run.some(e => plane(e) === pl)) depth = Math.max(depth, dc - LANE);
+    for (const c of [...LANE_CORES].reverse()) {
+      const own = [];
+      for (const e of run.filter(q => q.c === c && plane(q) === pl).sort((a, b) => a.cx - b.cx)) {
+        let l = own.find(q => laneLevels([...q, e], Z.lanes));
+        if (!l) own.push((l = []));
+        l.push(e);
+      }
+      for (const l of own) {
+        const lev = laneLevels(l, Z.lanes),
+          m = Math.max(...lev);
+        depth += LANE;
+        l.forEach((e, i) => at.set(e, { y: bottom - Z.o * (m - lev[i]) * LANE, d: depth }));
+      }
+    }
+  }
+  const pts = ends.map(e => {
+    // into the sheath: straight on inside it
+    const off = (e.cx - e.X) * 0.4,
+      lim = Math.max(0, (e.rs || 4.9) - e.r - 0.5),
+      x = e.X + Math.max(-lim, Math.min(lim, off)),
+      cut = [
+        [x, Z.cut - Z.o, dc],
+        [x, Z.cut + Z.o * 7, dc]
+      ],
+      p = at.get(e);
+    // a slope: over the whole zone when the wire comes from behind
+    if (!p) {
+      const back = Math.abs(Z.j0 - Z.row),
+        up = plane(e) === 2 ? (low.has(e) ? 0 : Math.min(20, 0.6 * back)) : far(e) > 2 ? 0 : Math.min(8, back);
+      return [[e.x, Z.j0 - Z.o * up, e.d], ...cut];
+    }
+    // a wire that comes from behind the devices stays behind the bundle down to its lane, one from the face comes to its layer before it
+    const come =
+      e.d > p.d + 6
+        ? [[e.x, p.y, e.d]]
+        : e.d < p.d - 8
+          ? [[e.x, Z.j0 - Z.o * Math.min(6, Math.abs(Z.j0 - Z.row)), p.d]]
+          : // past the open bars in front of them
+            e.d < p.d - 0.5
+            ? [[e.x, Z.row, e.d]]
+            : [];
+    return [...come, [e.x, p.y, p.d], [e.cx, p.y, p.d], ...cut];
+  });
+  const span = e => [Math.min(e.x, e.cx), Math.max(e.x, e.cx)],
+    ties = [],
+    xs = run.flatMap(span);
+  if (run.length > 1) {
+    const a = Math.min(...xs) + 9,
+      b = Math.max(...xs) - 9,
+      k = Math.max(1, Math.round((b - a) / 42));
+    for (let i = 0; i <= k; i++) {
+      const x = a + ((b - a) * i) / k,
+        q = run.filter(e => span(e)[0] < x - 3 && span(e)[1] > x + 3).map(e => at.get(e));
+      // the wires that lie apart in the depth have ties of their own
+      q.sort((u, v) => u.d - v.d);
+      const parts = [];
+      for (const p of q) {
+        const g = parts[parts.length - 1];
+        if (g && p.d - g[g.length - 1].d < 9) g.push(p);
+        else parts.push([p]);
+      }
+      for (const g of parts) {
+        if (g.length < 2) continue;
+        const ys = g.map(p => p.y);
+        ties.push({
+          x,
+          y0: Math.min(...ys) - 2.1,
+          y1: Math.max(...ys) + 2.1,
+          d0: g[0].d - 2.1,
+          d1: g[g.length - 1].d + 2.1
+        });
+      }
+    }
+  }
+  const box = run.map(e => [...span(e), at.get(e).y - LANE / 2 - 0.1, at.get(e).y + LANE / 2 + 0.1]);
+  return { pts, ties, box, n: run.length };
+}
+
 // ===== blocks/electrical/panel-front.js =====
 /**
  * blocks/electrical/panel-front
@@ -294754,7 +297388,7 @@ function pfStyle(w, ph, mm2) {
  */
 function pfPlan(L = panelLayout()) {
   const W = panelWires(L),
-    ctx = routeCtx(L, W),
+    ctx = routeCtx(L, W, false, true),
     T = ctx.T;
   const R = L.rowsL,
     n = R.length;
@@ -294779,27 +297413,19 @@ function pfPlan(L = panelLayout()) {
   // the ends: the band (gutter) they reach, from above ('a') or from below ('b'), the column x, the points from the terminal (panel mm, row)
   const end = (e, sw) => {
     if (typeof e !== 'string') {
-      // the place outside: over / under the clamp of the other end or in the lane of the side channel (set below, when the lanes are known)
-      const xo = (e.input || e.exit).x;
-      if (e.input)
-        return {
-          gi: 0,
-          att: 'a',
-          x: xo,
-          stub: [[xo, -12, -1]],
-          tag: [xo, 23, -1, 0, 1],
-          io: 'in'
-        };
-      if (e.exit)
-        return {
-          gi: n,
-          att: 'b',
-          x: xo,
-          stub: [[xo, L.H + 12, n]],
-          tag: [xo, L.H - 10, n, 0, -1],
-          io: 'out'
-        };
-      return null;
+      // a core of a cable: its place at the edge the cable comes through
+      const q = e.input || e.exit;
+      if (!q) return null;
+      const top = q.side ? q.side === 't' : !!e.input,
+        x = q.cx ?? q.x;
+      return {
+        gi: top ? 0 : n,
+        att: top ? 'a' : 'b',
+        x,
+        stub: [[x, top ? 6 : L.H - 6, top ? -1 : n]],
+        tag: top ? [x, 23, -1, 0, 1] : [x, L.H - 10, n, 0, -1],
+        cab: e.input ? 'in' : 'out'
+      };
     }
     const t = T.get(e);
     if (!t) return null;
@@ -294823,24 +297449,12 @@ function pfPlan(L = panelLayout()) {
   };
   const ends = W.map((w, i) => [end(w.a, info[i].sw), end(w.b, info[i].sw)]);
   const PL = W.map(w => ctx.plan.get(w));
-  /** Moves an end outside the box to the column x (of the panel). */
-  const ioAt = (E, x) => {
-    E.x = E.tag[0] = E.stub[0][0] = x;
-  };
-  ends.forEach(([A, B], i) => {
-    if (A && B && PL[i] && !PL[i].s)
-      for (const [E, O] of [
-        [A, B],
-        [B, A]
-      ])
-        if (E.io && !O.io) ioAt(E, O.x);
-  });
   // the inner edges of the side channels: beside the rows, and beside the open bars that are wider than a row
   let xL = L.x0 - 9,
     xR = L.x0 + L.per * 17.5 + 9;
   for (const [A, B] of ends)
     for (const E of [A, B])
-      if (E && !E.io)
+      if (E && !E.cab)
         for (const p of [...E.stub, [E.x]]) {
           if (p[0] < L.x0 - 1) xL = Math.min(xL, p[0] - P);
           if (p[0] > L.x0 + L.per * 17.5 + 1) xR = Math.max(xR, p[0] + P);
@@ -294850,9 +297464,9 @@ function pfPlan(L = panelLayout()) {
   const bandSegs = Array.from({ length: n + 1 }, () => []);
   const chanSegs = { l: [], r: [] };
   // the class: a drop from the row above must end over a rise from the row below that stands at the same x
-  const seg = (gi, x1, x2, y, i, sw, cls) => {
+  const seg = (gi, x1, x2, y, i, sw, cls, ends) => {
     if (Math.abs(x1 - x2) < 0.01) return null;
-    const q = { gi, x1: Math.min(x1, x2), x2: Math.max(x1, x2), y, i, sw, cls };
+    const q = { gi, x1: Math.min(x1, x2), x2: Math.max(x1, x2), y, i, sw, cls, ends };
     bandSegs[gi].push(q);
     return q;
   };
@@ -294864,15 +297478,15 @@ function pfPlan(L = panelLayout()) {
     const run = { A, B, i };
     runOf[i] = run;
     if (!q.s) {
-      if (A.gi === B.gi) run.s1 = seg(A.gi, A.x, B.x, q.ya, i, sw, A.att === B.att ? (A.att === 'a' ? 0 : 4) : 2);
+      if (A.gi === B.gi)
+        run.s1 = seg(A.gi, A.x, B.x, q.ya, i, sw, A.att === B.att ? (A.att === 'a' ? 0 : 4) : 2, [A, B]);
       return;
     }
     run.side = q.s < 0 ? 'l' : 'r';
     const xe = q.s < 0 ? xL : xR;
-    if (!A.io) run.s1 = seg(A.gi, A.x, xe, q.ya, i, sw, A.att === 'a' ? 1 : 3);
-    if (!B.io) run.s2 = seg(B.gi, B.x, xe, q.yb, i, sw, B.att === 'a' ? 1 : 3);
-    const g = E => (E.io === 'in' ? -1 : E.io === 'out' ? n + 1 : E.gi);
-    run.ch = { g1: Math.min(g(A), g(B)), g2: Math.max(g(A), g(B)), i, sw, rank: q.rank };
+    run.s1 = seg(A.gi, A.x, xe, q.ya, i, sw, A.att === 'a' ? 1 : 3, [A]);
+    run.s2 = seg(B.gi, B.x, xe, q.yb, i, sw, B.att === 'a' ? 1 : 3, [B]);
+    run.ch = { g1: Math.min(A.gi, B.gi), g2: Math.max(A.gi, B.gi), i, sw, rank: q.rank };
     chanSegs[run.side].push(run.ch);
   });
   W.forEach((w, i) => runs.push(runOf[i] || null));
@@ -294886,9 +297500,23 @@ function pfPlan(L = panelLayout()) {
     });
     return heights(lanes);
   };
+  // a run that comes from above lies over the run that leaves down at the same x: their upright pieces would lie on each other
+  const upFirst = list => {
+    const at = (s, att) => s.ends.filter(e => e.att === att),
+      meet = (up, low) =>
+        at(up, 'a').some(e => at(low, 'b').some(o => Math.abs(e.x - o.x) < (up.sw + low.sw) / 2 + PF_GAP / 2));
+    for (let j = 0, moves = 0; j < list.length && moves < 4 * list.length; j++) {
+      const k = list.findIndex((s, i) => i > j && meet(s, list[j]));
+      if (k < 0) continue;
+      list.splice(j, 0, ...list.splice(k, 1));
+      j--;
+      moves++;
+    }
+    return list;
+  };
   const bandLanes = bandSegs.map(list =>
     lay(
-      list.sort((p, q) => p.cls - q.cls || p.y - q.y || p.i - q.i),
+      upFirst(list.sort((p, q) => p.cls - q.cls || p.y - q.y || p.i - q.i)),
       (s, o) => s.x1 < o.x2 + 2 && o.x1 < s.x2 + 2
     )
   );
@@ -294935,8 +297563,6 @@ function pfPlan(L = panelLayout()) {
   runs.forEach((run, i) => {
     if (!run) return;
     const { A, B } = run;
-    // an end outside the box stands in its lane of the side channel
-    if (run.ch) for (const E of [A, B]) if (E.io) ioAt(E, chanX(run.side, run.ch.lane) - dx);
     const pa = A.stub.map(p => map(...p)),
       pb = B.stub.map(p => map(...p));
     const ca = pa[pa.length - 1][0],
@@ -294968,9 +297594,9 @@ function pfPlan(L = panelLayout()) {
     }
     const tags = [A, B].map(E => {
       const [x, y] = map(E.tag[0], E.tag[1], E.tag[2]);
-      return { x, y, ux: E.tag[3], uy: E.tag[4], io: E.io || '' };
+      return { x, y, ux: E.tag[3], uy: E.tag[4], io: E.cab || '' };
     });
-    wires.push({ w: W[i], i, pts: clean, ...info[i], tags, a: A.key || A.io, b: B.key || B.io });
+    wires.push({ w: W[i], i, pts: clean, ...info[i], tags, a: A.key || A.cab, b: B.key || B.cab });
   });
   // the sleeves that stand side by side (wires sharing a clamp, neighbour terminals, the lines out) get narrower, never overlap
   const all = [];
@@ -294994,7 +297620,7 @@ function pfPlan(L = panelLayout()) {
       const d = t.ux ? Math.abs(t.y - o.y) : Math.abs(t.x - o.x);
       if (d < (t.w + o.w) / 2) t.w = o.w = Math.max(1.6, Math.min(t.w, o.w, d - 0.3));
     }
-  const inW = ends.flatMap(([A, B]) => [A, B].filter(E => E && E.io === 'in').map(E => E.x));
+  const inW = ends.flatMap(([A, B]) => [A, B].filter(E => E && E.cab === 'in').map(E => E.x));
   return {
     dx,
     Wd,
@@ -295138,14 +297764,29 @@ function rearDepths(yFl, yB, bars = false) {
 const facing = (p, q) =>
   p.o === 1 && q.o === -1 && q.row === p.row + 1 && !p.face && !q.face && Math.abs(p.x - q.x) < 9;
 /** What a place costs: a touch in the layer, a crossing in sight, a mm of a run in sight, the half of the row behind the rail, a shift from the clamp (per pitch). */
-const COST = { touch: 20, cross: 4, mm: 0.03, half: 0.4, shift: 0.02, deep: 0.05, fore: 2, tight: 0.3 };
+const COST = {
+  // past the way of another wire from its clamp to the back: avoided where there is another place (no search for it — it often stays)
+  leg: 1.5,
+  touch: 20,
+  cross: 4,
+  mm: 0.03,
+  half: 0.4,
+  shift: 0.02,
+  deep: 0.05,
+  fore: 2,
+  tight: 0.3,
+  steep: 0.6,
+  pair: 1.5
+};
 /** The gap between two wires, mm (the check of the panel takes 0.35). */
 const REAR_GAP = 0.4;
 /** Passes over all the wires, then the tries to make room for the wires that still touch or cross. */
 const PASSES = 3,
   TRIES = 100;
-/** The last routes: the picture, the check and the list of the panel ask for the same ones. */
-const REAR_MEMO = { key: '', out: null };
+/** The layer of a piece that goes from the clamp to the back: it is in the way of every trunk and run. */
+const REAR_LEG = 9;
+/** The last routes by their data: the picture, the check and the list of the panel ask for the same ones. */
+const REAR_MEMO = new Map();
 /** The bodies in front of the wires as a map of 1 mm: { at(x, y) — hidden, bare(x0, x1, y) — mm of a run in sight }. */
 function coverMap(cov) {
   const X = Math.ceil(Math.max(0, ...cov.map(b => b[1]))) + 1,
@@ -295182,9 +297823,10 @@ function coverMap(cov) {
  * @param {{rowY: number[], h: number, v: number, x0: number, x1: number, dOut: number, back: number, yB: number, yF: number|null, bar: (function(number): boolean), shut: {x: number, w: number, y: number}[], cov: number[][]}} P
  *   rowY — the axes of the rails, x0…x1 — the walls of the box, dOut — the depth of a line straight out of the box, back — the back of the rails, yB — the back of the box, bar(row) — the row is an open bar,
  *   yF — the gap under the last rail when there are open bars under it: a line may go on in front of them from there, shut — the insulators of the bars no trunk goes through, cov — the bodies of the devices that hide the back of the box [x0, x1, y0, y1]
- * @returns {{pts: number[][], trunk: {x: number, y0: number, y1: number}|null}[]}
+ * @param {number} [seed] of the tries: another one — another result
+ * @returns {{pts: number[][], trunk: {x: number, y0: number, y1: number}|null, bad: number}[]} bad — what a wire that touches or crosses another one in sight costs
  */
-function rearRoutes(list0, P) {
+function rearRoutes(list0, P, seed = 7) {
   // a wire that comes to an open bar from above hooks into its clamp from below: in front of the bars, from the gap under the last rail
   const last = P.rowY.length - 1 - P.rowY.filter((_, q) => P.bar && P.bar(q)).length,
     hook = (E, o) => {
@@ -295226,8 +297868,8 @@ function rearRoutes(list0, P) {
     E.x = x;
     E.front.slice(-2).forEach(p => (p[0] = x));
   }
-  const key = JSON.stringify([list, P, P.rowY.map((_, r) => !!(P.bar && P.bar(r)))]);
-  if (REAR_MEMO.key === key) return REAR_MEMO.out;
+  const key = JSON.stringify([seed, list, P, P.rowY.map((_, r) => !!(P.bar && P.bar(r)))]);
+  if (REAR_MEMO.has(key)) return REAR_MEMO.get(key);
   const map = coverMap(P.cov);
   // the pieces of the placed wires seen from the front: up — upright, p — its place across, lo…hi, l — the layer (3 — over the open bars, 2 — the runs, 1 — the trunks, 0 — in front), r — the radius
   const segs = list.map(() => []),
@@ -295236,8 +297878,19 @@ function rearRoutes(list0, P) {
   const seg = (up, p, a, b, l, r) => ({ up, p, lo: Math.min(a, b), hi: Math.max(a, b), l, r });
   /** What two pieces cost together. */
   const meet = (s, o) => {
+    if (s.l === REAR_LEG || o.l === REAR_LEG) {
+      const [g, q] = s.l === REAR_LEG ? [s, o] : [o, s];
+      if (q.l !== 1 && q.l !== 2) return 0;
+      const a = g.r + q.r + REAR_GAP,
+        [across, y] = q.up ? [q.p - g.p, g.lo] : [q.p - g.lo, g.p];
+      return Math.abs(across) < a && y > q.lo - a && y < q.hi + a ? (Math.abs(across) < 2 ? 2 : 1) * COST.leg : 0;
+    }
     if (s.up === o.up)
-      return s.l && s.l === o.l && s.hi > o.lo - 3 && s.lo < o.hi + 3 && Math.abs(s.p - o.p) < s.r + o.r + REAR_GAP
+      return s.l &&
+        s.l === o.l &&
+        s.hi > o.lo - 3 &&
+        s.lo < o.hi + 3 &&
+        Math.abs(s.p - o.p) < s.r + o.r + REAR_GAP + (s.l === 3 ? 0.6 : 0)
         ? COST.touch
         : 0;
     const h = s.up ? o : s,
@@ -295250,8 +297903,9 @@ function rearRoutes(list0, P) {
       return 0;
     }
     if (v.p <= h.lo || v.p >= h.hi || h.p <= v.lo || h.p >= v.hi) return 0;
-    if (h.l && v.l && near > P.v - P.h + 0.05) return P.v - P.h < WIDE ? COST.tight : COST.touch;
-    return map.at(v.p, h.p) ? 0 : COST.cross;
+    const seen = map.at(v.p, h.p) ? 0 : COST.cross;
+    if (h.l && v.l && near > P.v - P.h + 0.05) return P.v - P.h < WIDE ? COST.tight + seen : COST.touch;
+    return seen;
   };
   // what a piece costs among the placed ones; past `max` nobody asks
   const price = (S, i, max = 1e9) => {
@@ -295292,8 +297946,11 @@ function rearRoutes(list0, P) {
     if (deep) for (let z = -3; z <= 3; z++) L.push([P.rowY[row] + z * REAR_PITCH, COST.half / 2, true]);
     return L;
   };
-  const front = (E, r) =>
-    E.front.slice(1).map((p, k) => seg(true, p[0], E.front[k][1], p[1], E.cut && k > E.front.length - 3 ? 3 : 0, r));
+  const front = (E, r) => [
+    ...E.front.slice(1).map((p, k) => seg(true, p[0], E.front[k][1], p[1], E.cut && k > E.front.length - 3 ? 3 : 0, r)),
+    // the wire goes through between two devices to the back
+    seg(true, E.x, E.ap, E.ap, REAR_LEG, r)
+  ];
   // over the open bars: a line leaves the box in front of them, as the lines of the last row do
   const fore = P.yF != null;
   // the short wires between two clamps one under the other: only while no two of them cross
@@ -295319,7 +297976,7 @@ function rearRoutes(list0, P) {
       });
     if (t.out && e.straight)
       return done(
-        [...e.front, [e.x, t.y, e.dOut ?? P.dOut]],
+        [...(e.face ? e.front : e.front.slice(0, 1)), [e.x, t.y, e.dOut ?? P.dOut]],
         fore && !bar(e.row) && t.y > P.yF
           ? [seg(true, e.x, e.front[0][1], P.yF, 0, r), seg(true, e.x, P.yF, t.y, 3, r)]
           : [seg(true, e.x, e.front[0][1], t.y, 0, r)],
@@ -295363,22 +298020,39 @@ function rearRoutes(list0, P) {
       return c;
     };
     // the rises from the clamps do not depend on the trunk: counted once
-    const rises = new Map();
+    const rises = new Map([e, t].map(E => [E, { at: null, 1: new Map(), 2: new Map() }]));
     const rise = (E, y, l) => {
-      const k = `${E.x}|${E.ap}|${y}|${l}`;
-      let c = rises.get(k);
-      if (c === undefined) rises.set(k, (c = price([seg(true, E.x, E.ap, y, l, r)], i)));
+      const q = rises.get(E),
+        kept = q[l].get(y);
+      if (kept !== undefined) return kept;
+      if (!q.at) {
+        q.at = [];
+        for (let j = 0; j < segs.length; j++)
+          if (j !== i)
+            for (const o of segs[j])
+              if (o.up ? Math.abs(o.p - E.x) < 7 : o.lo < E.x + 7 && o.hi > E.x - 7) q.at.push(o);
+      }
+      const H = seg(true, E.x, E.ap, y, l, r);
+      let c = 0;
+      for (const o of shut) if (H.p > o.x0 && H.p < o.x1 && H.hi > o.y0 && H.lo < o.y1) c += COST.touch;
+      for (const o of q.at) c += meet(H, o);
+      q[l].set(y, c);
       return c;
     };
     // the way from the clamp E to the trunk x: behind a row (`rows`), the points and the pieces
     const side = (E, x, rows, max) => {
-      if (Math.abs(x - E.x) < 0.1) return { c: 0, y: E.ap, pts: [[x, E.ap, dv]], S: [] };
+      if (Math.abs(x - E.x) < 0.1) return { c: E.many && !E.nth ? COST.pair : 0, y: E.ap, pts: [[x, E.ap, dv]], S: [] };
       let best = null;
       for (const [row, on] of rows)
         for (const [y, c1, deep] of lanes(row, on ? -E.o : E.o, clear))
           for (const v of deep || on ? (clear ? [true, false] : [true]) : [false, true]) {
             // past the rail the wire goes in the deeper layer first
-            const c0 = c1 + (v === (deep || on) ? 0 : COST.deep);
+            const c0 =
+              c1 +
+              (v === (deep || on) ? 0 : COST.deep) +
+              (Math.abs(y - E.ap) < 18 ? COST.steep : 0) +
+              // two wires of one clamp: the one that turns back farther out goes deeper
+              (E.many && v !== E.nth > 0 ? COST.pair : 0);
             const top = best ? best.c : max;
             let c = c0 + rise(E, y, v ? 1 : 2);
             if (c >= top) continue;
@@ -295402,12 +298076,20 @@ function rearRoutes(list0, P) {
     };
     // behind its own row or, when the wire goes that way, behind any of the next ones
     const rowsE = [[e.row, false]];
-    if (e.o === dir && !bar(e.row))
+    // (not past the clamp just opposite: its wire goes to the back there)
+    const facingIt = list.some(
+      (q, j) =>
+        j !== i &&
+        [q.a, q.b].some(E => !E.out && !E.cut && E.row === e.row + e.o && E.o === -e.o && Math.abs(E.x - e.x) < 2)
+    );
+    if (e.o === dir && !bar(e.row) && !facingIt)
       for (let q = e.row + dir; P.rowY[q] !== undefined && !bar(q) && (q - (t.row ?? 99 * dir)) * dir <= 0; q += dir)
         rowsE.push([q, true]);
     let best = null;
-    for (const x of new Set(t.out ? near(e.x) : [e.x, t.x, ...near(t.x), ...near(e.x)])) {
-      const k = Math.min(Math.abs(x - e.x), t.out ? 1e9 : Math.abs(x - t.x)) / REAR_PITCH;
+    for (const x of new Set(
+      t.out ? (t.x == null ? near(e.x) : [t.x, ...near(e.x), ...near(t.x)]) : [e.x, t.x, ...near(t.x), ...near(e.x)]
+    )) {
+      const k = Math.min(Math.abs(x - (t.x ?? e.x)), t.out ? 1e9 : Math.abs(x - t.x)) / REAR_PITCH;
       let c = COST.shift * k;
       const top = best ? best.c : 1e9;
       if (c >= top) continue;
@@ -295461,9 +298143,9 @@ function rearRoutes(list0, P) {
     list.map((_, j) => j).filter(j => j !== i && segs[i].some(s => segs[j].some(o => meet(s, o) >= COST.cross)));
   const cost = i => price(segs[i], i);
   let bad = order.filter(i => cost(i) >= COST.cross),
-    rnd = 7;
+    rnd = seed;
   const rand = n => (rnd = (rnd * 1103515245 + 12345) & 0x7fffffff) % n;
-  for (let k = 0; k < TRIES && bad.length; k++) {
+  for (let k = 0, idle = 0; k < TRIES && bad.length && idle < (bad.length > 20 ? 6 : 30); k++, idle++) {
     const i = bad[rand(bad.length)],
       kept = segs.slice(),
       outs = out.slice(),
@@ -295492,11 +298174,15 @@ function rearRoutes(list0, P) {
     for (const j of [i, ...seq]) lay(j);
     const c1 = sum();
     if (c1 > c0 + 1e-6) for (const j of set) [segs[j], out[j]] = [kept[j], outs[j]];
-    else if (c1 < c0 - 1e-6) bad = order.filter(j => cost(j) >= COST.cross);
+    else if (c1 < c0 - 1e-6) ((idle = 0), (bad = order.filter(j => cost(j) >= COST.cross)));
   }
-  REAR_MEMO.key = key;
-  REAR_MEMO.out = out.map(r => ({ pts: r.pts, trunk: r.trunk }));
-  return REAR_MEMO.out;
+  const res = out.map((r, i) => {
+    const c = cost(i);
+    return { pts: r.pts, trunk: r.trunk, bad: c >= COST.cross ? c : 0 };
+  });
+  if (REAR_MEMO.size > 7) REAR_MEMO.delete(REAR_MEMO.keys().next().value);
+  REAR_MEMO.set(key, res);
+  return res;
 }
 /**
  * The cable ties: a strap round every bundle of trunks (two and more side by side) in each gap between the rows and under the last row.
@@ -295540,6 +298226,7 @@ function rearTies(R, ys) {
  * A strip is a list of places (`stripPlans`): what comes to each (the feed, the line of a breaker, a link to the next part, a wire drawn by hand) and the models it is built of. The place i has the
  * keys `<id>|<2i>|bus` (the clamp on top) and `<id>|<2i + 1>|bus` (at the bottom; blocks and open bars have only this one). The models are data of tools/sc-pe.py (`em-kl-*`, `em-bk-b*`, `em-sho-*`).
  */
+
 
 
 
@@ -295695,8 +298382,11 @@ let STRIP_MEMO = { key: '', plans: null };
  * @returns {Map<string, object>}
  */
 function stripPlans(mods = S.x.panel.mods || [], type = stripType()) {
+  // a quick block has its clamps on one side: when the cables come from above, it stands upside down
+  const flip = type === 'quick' && linesUp() && stripsUp();
   const key = JSON.stringify([
     type,
+    flip,
     mods.map(m => [m.id, m.k, m.g, m.r, m.wd, m.head]),
     S.x.panel.wires,
     (S.elec.groups || []).map(g => [g.n, g.cable, g.brk])
@@ -295730,7 +298420,7 @@ function stripPlans(mods = S.x.panel.mods || [], type = stripType()) {
           places.push({ i: places.length, g: (places[places.length - 1] || { g: '' }).g, t: 'spare', id: '', mm: 2.5 });
       }
       free();
-      out.set(m.id, { k, role: ROLE[k], type, places, ...stripBuild(type, places, ROLE[k]) });
+      out.set(m.id, { k, role: ROLE[k], type, places, ...stripBuild(type, places, ROLE[k]), flip });
     });
   }
   STRIP_MEMO = { key, plans: out };
@@ -295899,17 +298589,19 @@ function stripClamps(P, x0, zr, yS, u = null) {
     .map(c => {
       const p = c.port,
         front = Math.abs(p.dir[1]) > 0.7,
-        g = c.top ? -1 : 1,
-        z = libModelInfo(c.u.id).meta.z || P.z;
+        f = P.flip ? -1 : 1,
+        g = (c.top ? -1 : 1) * f,
+        z = libModelInfo(c.u.id).meta.z || P.z,
+        x = (u ? 0 : c.u.x) + p.p[0];
       return {
         k: 2 * c.i + (c.top ? 0 : 1),
-        x: x0 + (u ? 0 : c.u.x) + p.p[0],
+        x: x0 + (P.flip ? P.w - x : x),
         y: yS + p.p[1],
-        z: zr + p.p[2],
+        z: zr + f * p.p[2],
         g,
         dz: g,
         front,
-        edge: g < 0 ? z[1] : -z[0],
+        edge: g * f < 0 ? z[1] : -z[0],
         depth: p.depth,
         sx: p.size[0],
         sy: p.size[1]
@@ -296048,7 +298740,7 @@ function stripPlain(mb, P, units, at, fine) {
   const box = (x0, d0, z0, x1, d1, z1, c) => {
     const a = at(x0, -d1, z0),
       b = at(x1, -d0, z1);
-    mb.box(a[0], a[1], a[2], b[0], b[1], b[2], c);
+    mb.box(Math.min(a[0], b[0]), a[1], Math.min(a[2], b[2]), Math.max(a[0], b[0]), b[1], Math.max(a[2], b[2]), c);
   };
   const quad = (x0, z0, x1, z1, d, c) => {
     const a = at(x0, -d, z0),
@@ -296097,7 +298789,7 @@ function stripPlain(mb, P, units, at, fine) {
 function strip3D(mb, P, x0, zr, yS, o, bar = null) {
   const units = bar ? [{ ...bar, x: 0 }] : P.units,
     tag = bar ? 'Шина открытая ' + P.role : P.type === 'quick' ? 'Клеммный блок ' + P.role : 'Клеммы ' + P.role,
-    at = (x, y, z) => [x0 + x, yS + y, zr + z];
+    at = (x, y, z) => (P.flip ? [x0 + P.w - x, yS + y, zr - z] : [x0 + x, yS + y, zr + z]);
   const near = () => {
     mb.tag(tag);
     let all = true;
@@ -296127,7 +298819,7 @@ function strip3D(mb, P, x0, zr, yS, o, bar = null) {
   };
   const print = () => {
     const pr = stripPrint(P, units);
-    if (!pr) return;
+    if (!pr || P.flip) return;
     const w = Math.max(...units.map(u => u.x + libModelInfo(u.id).meta.w)),
       a0 = at(0, 0, pr.z[0]),
       h = pr.z[1] - pr.z[0];
@@ -296180,6 +298872,8 @@ function stripSvg(P, X, Y, on, bar = null) {
     `<circle cx="${Number(f(x))}" cy="${Number(f(y))}" r="${Number(f(r))}" fill="${esc(c)}"/>`;
   const text = (x, y, t, h, c, b = 0) =>
     `<text x="${Number(f(x))}" y="${Number(f(y))}" font-size="${Number(f(h))}"${b ? ' font-weight="700"' : ''} fill="${esc(c)}" text-anchor="middle">${esc(t)}</text>`;
+  if (P.flip && !bar)
+    return `<g transform="rotate(180 ${Number(f(X + P.w / 2))} ${Number(f(Y))})">${stripSvg({ ...P, flip: false }, X, Y, on)}</g>`;
   let s = '',
     x1 = 0;
   for (const u of units) {
@@ -296244,6 +298938,10 @@ function stripSvg(P, X, Y, on, bar = null) {
  * Colours — one table with the front drawing (`PANEL_CORE`): L1 yellow, L2 black, L3 red, N blue, PE yellow with green bands, control brown;
  * the phase of a wire L — `ph` (`panelWires`); the front drawing (bundles, marker sleeves) — panel-front.js.
  */
+
+
+
+
 
 
 
@@ -296375,18 +299073,42 @@ function autoWires(L = panelLayout()) {
   const is3 = m => dinRole(m.k, 'ph3');
   // the input chain
   const { heads, main, F, rcds, src: srcOf } = panelFeed(mods);
+  // the cables of the plan: of the lines, of the input, the rest
+  const real = panelCables(),
+    side = linesUp() ? 't' : 'b',
+    plan = [],
+    cabOf = (key, c, g, mm) => {
+      plan.push({
+        key,
+        side: c ? c.side : key === 'in' ? 't' : side,
+        w: c ? c.w : null,
+        end: c ? c.end : null,
+        port: c ? c.port : null,
+        g,
+        od: c ? c.od : mm
+      });
+      return key;
+    };
+  const mine = new Set(),
+    linesOf = m => real.filter(c => !c.lv && !mine.has(c) && (m.g || []).includes(c.g));
+  Object.defineProperty(out, 'cables', { value: [], configurable: true });
   if (!main) return out;
-  const inX = L.x0 + 20;
+  const inX = L.x0 + 20,
+    feed = real.find(c => !c.lv && c.g == null);
+  if (feed) mine.add(feed);
+  cabOf('in', feed, null, cableOD(`${is3(main) ? 5 : 3}×${String(modSection(main) || 6).replace('.', ',')}`));
   if (is3(main) && poles(main) >= 3) {
-    for (let p = 0; p < 3; p++) W_({ input: { x: inX + p * 6 } }, `${main.id}|${p}|t`, 'L', null, { ph: p + 1 });
-    if (poles(main) > 3) W_({ input: { x: inX + 18 } }, `${main.id}|${poles(main) - 1}|t`, 'N');
+    for (let p = 0; p < 3; p++)
+      W_({ input: { x: inX + p * 6, cab: 'in' } }, `${main.id}|${p}|t`, 'L', null, { ph: p + 1 });
+    if (poles(main) > 3) W_({ input: { x: inX + 18, cab: 'in' } }, `${main.id}|${poles(main) - 1}|t`, 'N');
   } else {
-    W_({ input: { x: inX } }, `${main.id}|0|t`, 'L', null, { ph: 1 });
-    if (poles(main) > 1) W_({ input: { x: inX + 6 } }, `${main.id}|${poles(main) - 1}|t`, 'N');
+    W_({ input: { x: inX, cab: 'in' } }, `${main.id}|0|t`, 'L', null, { ph: 1 });
+    if (poles(main) > 1) W_({ input: { x: inX + 6, cab: 'in' } }, `${main.id}|${poles(main) - 1}|t`, 'N');
   }
   // the protective conductor of the input has the section of its phase (up to 16 mm²: PUE 1.7.126)
   const pe0 = place('pebus', 'feed', main.id);
-  if (pe0) W_({ input: { x: inX + (is3(main) ? 24 : 12) } }, pe0, 'PE', null, { mm: modSection(main) || 2.5 });
+  if (pe0)
+    W_({ input: { x: inX + (is3(main) ? 24 : 12), cab: 'in' } }, pe0, 'PE', null, { mm: modSection(main) || 2.5 });
   let P0 = main;
   for (const m of heads) {
     if (m === main) continue;
@@ -296452,21 +299174,81 @@ function autoWires(L = panelLayout()) {
     }
     // the outgoing line of the group
     if ((m.g || []).length) {
-      const at = L.rowsL.flatMap(R => R.items).find(it => it.m === m);
-      const ex = L.x0 + (at ? at.x * PW_MODW + 8 : 0);
-      const gn = m.g[0];
-      W_(`${m.id}|0|b`, { exit: { x: ex } }, 'L', gn, { ph });
-      if (poles(m) > 1) W_(`${m.id}|${poles(m) - 1}|b`, { exit: { x: ex + 4 } }, 'N', gn);
-      else {
-        const nb = place('nbus', 'line', m.id);
-        if (nb) W_(nb, { exit: { x: ex + 4 } }, 'N', gn);
-      }
-      const pb = place('pebus', 'line', m.id);
-      if (pb) W_(pb, { exit: { x: ex + 8 } }, 'PE', gn);
+      const gn = m.g[0],
+        own = linesOf(m);
+      own.forEach(c => mine.add(c));
+      // the first cable takes the clamps of the line, the second one — the other wire of the same clamps (`nestClamps`), more do not fit
+      (own.length ? own : [null]).forEach((c, k) => {
+        const x = 0,
+          cab = cabOf(m.id + (k ? '#' + k : ''), c, m.g.join(', '), cableOD(groupOf(gn).cable));
+        if (k > 1) return;
+        const ex = k ? { ex: true } : null,
+          to = { exit: { x, cab } };
+        W_(`${m.id}|0|b`, to, 'L', gn, { ph, ...ex });
+        if (poles(m) > 1) W_(`${m.id}|${poles(m) - 1}|b`, { exit: { x, cab } }, 'N', gn, ex);
+        else {
+          const nb = place('nbus', 'line', m.id);
+          if (nb) W_(nb, { exit: { x, cab } }, 'N', gn, ex);
+        }
+        const pb = place('pebus', 'line', m.id);
+        if (pb) W_(pb, { exit: { x, cab } }, 'PE', gn, ex);
+      });
     }
   }
-  return chainFeeds(out, T);
+  for (const c of real) if (!mine.has(c)) cabOf('w' + c.w.id, c, c.g, 0);
+  chainFeeds(out, T);
+  Object.defineProperty(out, 'cables', { value: cableEnds(out, T, L, plan), configurable: true });
+  return out;
 }
+/**
+ * The cables of the panel and the places of their cores: a line of a device — the cable of its group on the plan (more of them — `#1`), else a stub; the input; the other cables that end at the panel.
+ * Writes the places of the cores into the ends of the wires: x, cx — of the core over the cable, cab — the key of the cable.
+ * @returns {{key: string, side: 't'|'b', X: number, od: number, w: object|null, g: *, cores: object[], entry: object}[]} X — the axis of the cable from the left wall
+ */
+function cableEnds(W, T, L, plan) {
+  // the middle of a strip: its places are given out later (`nestClamps`)
+  const sp = new Map();
+  for (const t of T.values()) {
+    if (!t.bus) continue;
+    const q = sp.get(t.m.id) || sp.set(t.m.id, [1e9, -1e9]).get(t.m.id);
+    q[0] = Math.min(q[0], t.x);
+    q[1] = Math.max(q[1], t.x);
+  }
+  const mid = t => (sp.get(t.m.id)[0] + sp.get(t.m.id)[1]) / 2,
+    dc = panelDepths(L).yp - CABLE_D,
+    ents = L.rec.meta.ent || [],
+    by = new Map(plan.map(c => [c.key, { ...c, x: L.W / 2, cores: [], dc }]));
+  for (const w of W) {
+    const io = [w.a, w.b].find(q => typeof q !== 'string'),
+      t = T.get([w.a, w.b].find(q => typeof q === 'string'));
+    if (!io || !t) continue;
+    const e = io.input || io.exit,
+      C = by.get(e.cab);
+    e.side = C.side;
+    C.cores.push({ c: w.c, ph: w.ph, r: wireDia(wireSection(w, T)) / 2, e, from: t.bus ? mid(t) : t.x });
+    if (w.c === 'L') C.x = C.cores.filter(c => c.c === 'L').length > 1 ? C.x : t.x;
+  }
+  for (const sd of ['t', 'b']) {
+    const list = [...by.values()].filter(c => c.side === sd);
+    if (!list.length) continue;
+    const lay = () => {
+      placeCables(list, L.W);
+      for (const C of list) C.X = (C.x0 + C.x1) / 2;
+    };
+    lay();
+    list.sort((p, q) => p.X - q.X);
+    for (const C of list) C.X -= L.W / 2;
+    giveEntries(list, ents, sd);
+    // under a gland of its own the cable goes straight
+    for (const C of list) if (C.entry) C.x = C.entry.x + L.W / 2 + (C.cores.length ? 0.001 : 0);
+    if (ents.some(q => q.t === 'ko' && !q.multi)) lay();
+    else for (const C of list) C.X += L.W / 2;
+    for (const C of list) for (const c of C.cores) Object.assign(c.e, { x: c.x, cx: c.x, X: C.X, r: C.od / 2 });
+  }
+  return [...by.values()];
+}
+/** The depth the cables are cut at, mm in front of the plane the rails stand on: over the wires that come down behind the rails. */
+const CABLE_D = 22;
 /**
  * A clamp of a device takes two wires at most: a pole that feeds more devices feeds the first ones, every next one is fed from the clamp of the one before it (a daisy chain along the row,
  * then down to the next row). The wire on a comb ends its chain — the tooth of the comb stands in that clamp too.
@@ -296537,7 +299319,9 @@ function panelWires(L = panelLayout()) {
     const m = /^L([123])$/.exec(w.c || '');
     return m ? { ...w, c: 'L', ph: +m[1], man: i } : { ...w, man: i };
   });
-  const all = (P_.autoW === false ? [] : nestClamps(L, autoWires(L))).concat(man);
+  const auto = P_.autoW === false ? null : nestClamps(L, autoWires(L)),
+    all = (auto || []).filter(w => w.a !== '').concat(man);
+  Object.defineProperty(all, 'cables', { value: auto ? auto.cables : [] });
   if (all.some(w => w.c === 'L' && !w.ph)) {
     const T = panelTerms(L),
       mph = panelModPhases(L);
@@ -296577,8 +299361,8 @@ function farEnd(T, G, e) {
     const t = T.get(e);
     return t ? { gi: t.g < 0 ? t.row : t.row + 1, x: t.x, toward: true, n } : null;
   }
-  if (e.exit) return { gi: n, x: e.exit.x, toward: false, n };
-  if (e.input) return { gi: 0, x: e.input.x, toward: false, n };
+  if (e.exit) return { gi: e.exit.side === 't' ? 0 : n, x: e.exit.cx ?? e.exit.x, toward: false, n };
+  if (e.input) return { gi: 0, x: e.input.cx ?? e.input.x, toward: false, n };
   return null;
 }
 /**
@@ -296589,13 +299373,20 @@ function nestClamps(L, W) {
   const T = panelTerms(L),
     G = gutters(L),
     sets = new Map();
-  const at = new Map();
-  for (const [id, P] of stripPlans()) for (const p of P.places) at.set(`${id}|${p.i}`, p);
+  const at = new Map(),
+    places = new Set();
+  for (const [id, P] of stripPlans())
+    for (const p of P.places) {
+      at.set(`${id}|${p.i}`, p);
+      places.add(`${id}|${2 * p.i + 1}|bus`);
+    }
   for (const w of W)
-    for (const [en, on] of [
-      ['a', 'b'],
-      ['b', 'a']
-    ]) {
+    for (const [en, on] of w.ex
+      ? []
+      : [
+          ['a', 'b'],
+          ['b', 'a']
+        ]) {
       const t = typeof w[en] === 'string' ? T.get(w[en]) : null;
       if (!t || !t.bus) continue;
       const [id, k] = w[en].split('|'),
@@ -296604,7 +299395,14 @@ function nestClamps(L, W) {
         far = farEnd(T, G, w[on]);
       if (!p || !far) continue;
       const g = p.t === 'line' ? `${id}|${p.g}|${wireSection(w, T) > 4}` : `${id}|${i}`;
-      (sets.get(g) || sets.set(g, []).get(g)).push({ w, en, id, i, x: far.x, up: far.gi <= t.row });
+      (sets.get(g) || sets.set(g, []).get(g)).push({
+        w,
+        en,
+        id,
+        i,
+        x: far.x,
+        up: far.gi <= t.row
+      });
     }
   for (const list of sets.values()) {
     // the places from the left to the right: in a block the numbers follow the sizes of the wires
@@ -296617,6 +299415,26 @@ function nestClamps(L, W) {
         const top = `${e.id}|${2 * is[j]}|bus`;
         e.w[e.en] = e.up && T.has(top) ? top : `${e.id}|${2 * is[j] + 1}|bus`;
       });
+  }
+  // the second cable of a line: the other clamp of the same terminal, else a free one of the strip
+  const busy = new Set(
+    W.filter(w => !w.ex)
+      .flatMap(w => [w.a, w.b])
+      .filter(e => typeof e === 'string')
+  );
+  for (const w of W) {
+    if (!w.ex || !T.get(w.a).bus) continue;
+    const base = W.find(
+        q => !q.ex && q.g === w.g && q.c === w.c && q.b.exit && q.b.exit.cab === w.b.exit.cab.split('#')[0]
+      ),
+      [id, k] = base.a.split('|'),
+      flip = `${id}|${k ^ 1}|bus`,
+      free =
+        T.has(flip) && !busy.has(flip)
+          ? flip
+          : [...T.keys()].find(e => e.startsWith(id + '|') && !busy.has(e) && !places.has(e));
+    w.a = free || '';
+    busy.add(free);
   }
   return W;
 }
@@ -296643,13 +299461,19 @@ const nearSide = (g, mid) => {
  * @returns {Map<object, {ya: number, yb: number, xs: number|null, xo: number|null, s: number, rank: number, dep: number}>} wire → heights of the runs at its ends a / b, x of its lane (null — no side channel), x of its end outside the box, s — the side (−1 / 1, 0 — none),
  *   rank — its order in the side channel (0 — the outer), dep — its place in the depth of its lane (0 — the nearest to the plate); the front drawing (panel-front.js) lays its lanes by them
  */
-function sidePlan(L, W, T, G) {
+function sidePlan(L, W, T, G, cab = false) {
   const n = G.ys.length - 1,
     x1 = L.x0 + L.per * PW_MODW,
     mid = (L.x0 + x1) / 2;
   const end = e => {
-    if (typeof e !== 'string')
-      return e && e.input ? { gi: -1, io: true } : e && e.exit ? { gi: n + 1, io: true } : null;
+    if (typeof e !== 'string') {
+      const q = e && (e.input || e.exit);
+      if (!q) return null;
+      const top = q.side ? q.side === 't' : !!e.input;
+      // on the drawing a core comes to its cable: an end in the outer gutter, as a clamp on its other side
+      if (cab && q.cx != null) return { gi: top ? 0 : n, x: q.cx, above: top };
+      return { gi: top ? -1 : n + 1, io: true };
+    }
     const t = T.get(e);
     if (!t) return null;
     return { gi: t.g < 0 ? t.row : t.row + 1, x: t.x, above: t.g > 0 };
@@ -296814,11 +299638,11 @@ function sidePlan(L, W, T, G) {
   }
   return res;
 }
-/** What the routes of the wires of a panel share: the terminals, the gutters and the layout of the runs (`sidePlan`). */
-function routeCtx(L = panelLayout(), W = panelWires(L), real = false) {
+/** What the routes of the wires of a panel share: the terminals, the gutters and the layout of the runs (`sidePlan`); cab — the cores of the lines come to the places of their cables (the front drawing). */
+function routeCtx(L = panelLayout(), W = panelWires(L), real = false, cab = false) {
   const T = panelTerms(L, real),
     G = gutters(L);
-  return { T, G, W, plan: sidePlan(L, W, T, G) };
+  return { T, G, W, plan: sidePlan(L, W, T, G, cab) };
 }
 /** Height of a feed-in terminal with its gap over a comb, mm (comb-n.js `feedInBox`). */
 const FEED_H = 13;
@@ -296878,9 +299702,10 @@ function wireRoute2D(L, w, lane = 0, ctx = routeCtx(L)) {
       const t = T.get(e);
       return t ? { p: [t.x, t.y] } : null;
     }
-    if (e.exit) return { p: [q.xo == null ? e.exit.x : q.xo, L.H + 12], out: true };
-    if (e.input) return { p: [q.xo == null ? e.input.x : q.xo, -12], out: true };
-    return null;
+    const io = e.exit || e.input;
+    if (!io) return null;
+    const top = io.side ? io.side === 't' : !!e.input;
+    return { p: [q.xo == null ? io.x : q.xo, top ? -12 : L.H + 12], out: true };
   };
   const A = end(w.a),
     B = end(w.b);
@@ -297081,7 +299906,6 @@ function wirePaths3D(L, z0, yM) {
       i,
       mm,
       pts,
-      R: roundPath(pts, 7).pts,
       r,
       ta,
       tb,
@@ -297089,19 +299913,81 @@ function wirePaths3D(L, z0, yM) {
       lane
     };
   };
+  /** The wires of the lines come to their cables. */
+  const cables = placed => {
+    const ties = [],
+      edge = [],
+      hide = [];
+    for (const side of ['t', 'b']) {
+      const Z = panelZone(L, side),
+        E_ = [];
+      for (const p of placed)
+        for (const [en, last] of [
+          ['a', false],
+          ['b', true]
+        ]) {
+          const q = typeof p.w[en] === 'string' ? null : p.w[en].exit || p.w[en].input;
+          if (!q || q.cx == null || q.side !== side) continue;
+          const e = p.pts[last ? p.pts.length - 1 : 0];
+          E_.push({ p, last, x: e[0] + W / 2, d: e[1], cx: q.cx, X: q.X, r: p.r, rs: q.r, c: p.w.c, cab: q.cab });
+        }
+      if (!E_.length) continue;
+      edge.push(Z);
+      const J = harness(E_, Z, yp - CABLE_D);
+      E_.forEach((e, k) => {
+        const T = J.pts[k].map(q => [q[0] - W / 2, q[2], z0 + H - q[1], ...(q[3] ? [q[3]] : [])]);
+        // out of the side channel of a panel with the duct the wire goes on at its depth down to the cables
+        const q = e.p.pts[e.last ? e.p.pts.length - 2 : 1];
+        if (!rear && q && Math.abs(q[1] - T[0][1]) > 1 && Math.abs(q[0] - T[0][0]) < 0.1)
+          T.unshift([T[0][0], q[1], T[0][2]]);
+        if (e.last) e.p.pts.splice(-1, 1, ...T);
+        else e.p.pts.splice(0, 1, ...T.reverse());
+      });
+      ties.push(...J.ties);
+      hide.push(...J.box);
+    }
+    return { ties, hide, at: y => edge.some(Z => (y - Z.j0) * Z.o > (panelDuct() ? -12 : -6)) };
+  };
   // one pass, no search: every wire has its lane and the depth of the lane in the channel, so the result does not depend on the order
   const placed = W_.map((w, i) => build(w, i)).filter(Boolean);
+  const CB = cables(placed);
+  bendAll(placed, boxes, q => (rear ? inRear(q) : inChannel(q)) || CB.at(z0 + H - q[2]));
   return {
+    hide: CB.hide,
+    straps: CB.ties,
+    // the cables: from the cut of the sheath to the edge of the box
+    cables: (W_.cables || []).map(c => {
+      const Z = panelZone(L, c.side),
+        x = c.X - W / 2,
+        E = c.entry || { x, y: yp - CABLE_D },
+        z = y => z0 + H - y,
+        ed = c.side === 't' ? 0 : H,
+        d = yp - CABLE_D;
+      return {
+        key: c.key,
+        side: c.side,
+        r: c.od / 2,
+        w: c.w,
+        n: c.cores.length,
+        pts: [
+          [x, d, z(Z.cut)],
+          [x, d, z(Z.cut + Z.o * Math.min(9, Math.abs(ed - Z.cut) * 0.4))],
+          [E.x, E.y, z(ed - Z.o * Math.min(4, Math.abs(ed - Z.cut) * 0.2))],
+          [E.x, E.y, z(ed)]
+        ]
+      };
+    }),
     paths: placed,
     lugs: placed.flatMap(p => p.lugs),
     boxes,
-    inChannel: rear ? inRear : inChannel,
+    // the tied bundle at the cables and the fan of the cores lie side by side, as in a duct
+    inChannel: q => (rear ? inRear(q) : inChannel(q)) || CB.at(z0 + H - q[2]),
     ties: rear ? rear.ties.map(t => ({ x0: t.x0 - W / 2, x1: t.x1 - W / 2, z: z0 + H - t.y, d: rear.D.v })) : [],
     rear: rear ? rear.D : null
   };
 }
 /** How far the wire goes straight out of a clamp on the face of a terminal before it bends, mm. */
-const FACE_BEND = 5;
+const FACE_BEND = 13;
 /** How far past the edge of the body of a terminal the wire bends into the depth, mm (its radius and a gap). */
 const DUCT_IN = 4;
 /**
@@ -297158,6 +300044,15 @@ function panelOn(W = panelWires()) {
 }
 /** Length of an insulator of an open bar, mm (tools/sc-pe.py `sho`). */
 const INS = 29;
+/** The zone of the cables at an edge of the box (`cableZone`): side — 't' above the first row, 'b' under the last one. */
+function panelZone(L, side) {
+  const R = side === 't' ? L.rowsL[0] : L.rowsL[L.rowsL.length - 1],
+    reach = R.bar
+      ? BAR_HALF + 4
+      : Math.max(41, ...R.items.filter(it => !it.s).map(it => dinReach(it.m.k, it.w)[side === 't' ? 'up' : 'down'])) +
+        8;
+  return side === 't' ? cableZone(R.y - reach, 0) : cableZone(R.y + reach, L.H);
+}
 /** The bodies of the devices that hide the back of the box, seen from the front, mm of the panel: [x0, x1, y0, y1]; the free places hide nothing. */
 function rowBodies(L) {
   // the rail itself: 35 mm high, all along the row
@@ -297181,8 +300076,9 @@ function rowBodies(L) {
           }
           return it.s.units.map(u => {
             const M = libModelInfo(u.id).meta,
-              z = M.z || [-20, 20];
-            return [x + u.x - 0.3, x + u.x + M.w + 0.3, R.y - z[1], R.y - z[0]];
+              [z0, z1] = M.z || [-20, 20],
+              a = x + (it.s.flip ? it.s.w - u.x - M.w : u.x);
+            return [a - 0.3, a + M.w + 0.3, R.y - (it.s.flip ? -z0 : z1), R.y - (it.s.flip ? -z1 : z0)];
           });
         })
     )
@@ -297209,7 +300105,15 @@ function rearPlan(L, W_, ctx, E, yM) {
     const c = runs.find(q => q.ids.includes(id));
     return c ? combsTop(c.ph, c.nx.length > 0) + (S.x.panel.feedIn === 'clamp' ? FEED_H : 0) : 0;
   };
+  const Z = { t: panelZone(L, 't'), b: panelZone(L, 'b') },
+    outY = q => (q.cx == null ? (q.side === 't' ? -12 : L.H + 12) : Z[q.side].j0);
+  // the line leaves the box on the side of its clamp with no row between
+  const outside = (io, o, row) => {
+    const up = io.input ? io.input.side !== 'b' : io.exit.side === 't';
+    return up ? o < 0 && row === 0 : o > 0 && row === n - 1;
+  };
   const used = new Map();
+  let reach = 1;
   // the clamps of a block stand in two rows one behind the other: the wire of the front row turns back past the one of the back row
   const taken = [
     ...new Set(W_.flatMap(w => [w.a, w.b]).filter(e => typeof e === 'string' && T.get(e) && T.get(e).bus))
@@ -297218,9 +300122,37 @@ function rearPlan(L, W_, ctx, E, yM) {
     t.bus && c
       ? taken.filter(q => q.t.row === t.row && q.t.g === t.g && Math.abs(q.t.x - t.x) < 4 && q.c.y > c.y + 2).length
       : 0;
+  // how far a wire goes on out of its clamp before it turns back: the radius of the bend, as much as the gap between the rows gives (a clamp just opposite takes a half of it)
+  const turn = (key, t, yc, base, o, col) => {
+    const q = t.row + o,
+      my = Math.abs(yc - rowY[t.row]) + base;
+    if (q < 0 || q >= n) return 11;
+    if (L.rowsL[q].bar || L.rowsL[t.row].bar) return 0;
+    const top = Math.max(
+        0,
+        ...runs.filter(c => c.ri === (o > 0 ? q : t.row)).map(c => combsTop(c.ph, c.nx.length > 0))
+      ),
+      F = Math.abs(rowY[q] - rowY[t.row]) - my - 37 - (o > 0 ? Math.max(8, top) : 8),
+      opp = taken2.find(p => p.t.row === q && p.t.g === -o && Math.abs(p.t.x - t.x) < 4.4),
+      // the wires of one clamp turn back one behind the other
+      own = 5 * (wiresOf.get(key) - 1);
+    if (!opp) return Math.max(0, Math.min(12, F - own - 4)) * reach;
+    // the clamp opposite has its own way out: the rest of the gap is shared
+    const c = E.get(opp.e),
+      yo = c && c.w3 ? L.H - c.z : opp.t.y,
+      other = Math.max(col + (o < 0 ? 2.5 : 6), (o > 0 && opp.t.m ? over(opp.t.m.id) : 0) + 3),
+      room = Math.abs(yo - yc) - base - other - own - 5 * (wiresOf.get(opp.e) - 1);
+    return Math.max(0, Math.min(12, room / 2 - 2.6)) * reach;
+  };
+  const wiresOf = new Map();
+  for (const e of W_.flatMap(w => [w.a, w.b]))
+    if (typeof e === 'string' && T.get(e)) wiresOf.set(e, (wiresOf.get(e) || 0) + 1);
+  const taken2 = [...wiresOf.keys()].map(e => ({ e, t: T.get(e) }));
   const end = (e, other, mm) => {
-    if (typeof e !== 'string')
-      return e && e.exit ? { out: true, y: L.H + 12 } : e && e.input ? { out: true, y: -12 } : null;
+    if (typeof e !== 'string') {
+      const q = e && (e.exit || e.input);
+      return q ? { out: true, y: outY(q), x: q.cx } : null;
+    }
     const t = T.get(e);
     if (!t) return null;
     const o = t.g < 0 ? -1 : 1;
@@ -297232,22 +300164,26 @@ function rearPlan(L, W_, ctx, E, yM) {
       // how far the collar of the ferrule stands out of the clamp
       fr = lugOf('ferrule', mm).row,
       col = fr.l1 - fr.l2,
-      ap = yc + o * (Math.max(col + (o > 0 ? 2.5 : 6), up + 3) + 5 * (nth + behindIt(t, c))),
+      base = Math.max(col + (o > 0 ? 2.5 : 6), up + 3),
+      ap = yc + o * (base + turn(e, t, yc, base, o, col) + 5 * (nth + behindIt(t, c))),
       d = yM + (c ? c.y : 19) - (up ? COMB1.wire : 0);
     used.set(e, nth + 1);
     const io = typeof other === 'string' ? null : other;
     const x = c && c.w3 ? c.x + L.W / 2 : t.x;
     if (c && c.front) {
       const df = yM + c.y - col - FACE_BEND,
-        af = rowY[t.row] + o * (t.edge + 8 + 5 * nth);
+        af = rowY[t.row] + o * (t.edge + 14 + 5 * nth);
       return {
         x,
         y: yc,
         o,
         ap: af,
         face: true,
+        dOut: df,
         row: t.row,
-        straight: !!io && ((io.input && o < 0 && t.row === 0) || (io.exit && o > 0 && t.row === n - 1)),
+        straight: !!io && outside(io, o, t.row),
+        nth,
+        many: wiresOf.get(e) > 1,
         front: [
           [x, yc, df],
           [x, af, df]
@@ -297260,66 +300196,78 @@ function rearPlan(L, W_, ctx, E, yM) {
       o,
       ap,
       row: t.row,
-      straight: !!io && ((io.input && o < 0 && t.row === 0) || (io.exit && o > 0 && t.row === n - 1)),
-      dOut: L.rowsL[t.row].bar ? d : undefined,
+      straight: !!io && outside(io, o, t.row),
+      dOut: t.bus ? d : undefined,
+      nth,
+      many: wiresOf.get(e) > 1,
       front: [
         [x, yc, d],
-        ...(nth
-          ? [
-              [x, yc + o * 11, d],
-              [x, yc + o * 11, d - 4.6 * nth]
-            ]
-          : []),
-        [x, ap, d - 4.6 * nth]
+        [x, ap, d]
       ]
     };
   };
-  const list = W_.map(w => ({ a: end(w.a, w.b, wireSection(w, T)), b: end(w.b, w.a, wireSection(w, T)) })),
+  const lines = k => {
+    reach = k;
+    used.clear();
+    return W_.map((w, i) => ({
+      a: end(w.a, w.b, wireSection(w, T)),
+      b: end(w.b, w.a, wireSection(w, T)),
+      r: wireDia(wireSection(W_[i], T)) / 2
+    }));
+  };
+  const list = lines(1),
     ok = list.map(w => !!(w.a && w.b));
-  list.forEach((w, i) => (w.r = wireDia(wireSection(W_[i], T)) / 2));
-  const R = rearRoutes(
-    list.filter((_, i) => ok[i]),
-    {
-      rowY,
-      ...D,
-      x0: 5,
-      x1: L.W - 5,
-      yF: bars ? L.rowsL[L.rows - 1].y + 54 : null,
-      bar: row => !!L.rowsL[row].bar,
-      shut: L.rowsL
-        .filter(R => R.bar)
-        .flatMap(R =>
-          R.items.flatMap(it => [0, it.w * PW_MODW - INS].map(a => ({ x: L.x0 + it.x * PW_MODW + a, w: INS, y: R.y })))
-        ),
-      dOut: dp.yp - 22,
-      back: dp.yp,
-      yB: dp.yB,
-      cov: rowBodies(L)
-    }
-  );
+  const P = {
+    rowY,
+    ...D,
+    x0: 5,
+    x1: L.W - 5,
+    yF: bars ? L.rowsL[L.rows - 1].y + 54 : null,
+    bar: row => !!L.rowsL[row].bar,
+    shut: L.rowsL
+      .filter(R => R.bar)
+      .flatMap(R =>
+        R.items.flatMap(it => [0, it.w * PW_MODW - INS].map(a => ({ x: L.x0 + it.x * PW_MODW + a, w: INS, y: R.y })))
+      ),
+    dOut: dp.yp - 22,
+    back: dp.yp,
+    yB: dp.yB,
+    cov: rowBodies(L)
+  };
+  // over the cables at once; when that does not go without a crossing — where there is room, the bundle at the cables does the rest
+  // a wide turn at the clamps first, a narrower one where the wires do not get past one another
+  const sum = Q => Q.reduce((v, q) => v + q.bad, 0),
+    free = E => (E.out ? { ...E, x: undefined } : E);
+  let R = null,
+    c0 = 1e9,
+    tried = 0;
+  for (const [turnK, seed, fixed] of [
+    [1, 7, 1],
+    [1, 7, 0],
+    [0.4, 7, 1],
+    [0.4, 7, 0],
+    [0, 7, 1],
+    [0, 41, 0],
+    [0, 113, 1]
+  ]) {
+    const own = lines(turnK).filter((_, i) => ok[i]),
+      Q = rearRoutes(fixed ? own : own.map(w => ({ ...w, a: free(w.a), b: free(w.b) })), P, seed);
+    // (the narrow turns are seen on every clamp: only for what is worth it)
+    const c = sum(Q) + (1 - turnK) * 25;
+    if (c < c0 - 1e-6) [R, c0] = [Q, c];
+    // (a big panel and the open bars are not tried for long: the picture must not wait for seconds)
+    if (!sum(R) || sum(R) > 400 || ++tried >= (bars ? 2 : W_.length > 60 ? 4 : 7)) break;
+  }
   let k = 0;
   const all = list.map((_, i) => (ok[i] ? R[k++] : null));
   const ys = [...G.ys.slice(1, -1), rowY[n - 1] + 62].filter(y => y < L.H - 14);
   return { R: all, D, ties: rearTies(R, ys) };
 }
-/** Pieces of a bend of a wire and its sides: a wire is 3–6 mm thick, more is not seen (em1: 186 000 triangles of the wires of a small panel → 9 000). */
-const WIRE_BEND = 3,
-  WIRE_SIDES = 6;
-/**
- * The axis of a wire for drawing: the corners rounded by a few pieces.
- * @param {number[][]} pts corners of the route
- * @param {number} rad bend radius, mm
- * @returns {number[][]}
- */
-function wireAxis(pts, rad) {
-  const { pts: R, bends } = roundPath(pts, rad);
-  const skip = new Set();
-  for (const b of bends) {
-    const keep = Array.from({ length: WIRE_BEND + 1 }, (_, k) => b.a + Math.round(((b.b - b.a) * k) / WIRE_BEND));
-    for (let k = b.a; k <= b.b; k++) if (!keep.includes(k)) skip.add(k);
-  }
-  return R.filter((_, k) => !skip.has(k));
-}
+/** The sheath of a cable and the filler seen at its cut. */
+const SHEATH = '#3d4248';
+const FILLER = '#b9bec4';
+/** Sides of a wire: it is 3–6 mm thick, more is not seen (em1: 186 000 triangles of the wires of a small panel → 9 000). */
+const WIRE_SIDES = 6;
 /**
  * A tube of a wire without the quality of the big pipes: n sides, one ring a point; two colours go by turns round the sides (the wire PE: the stripes run along the core and are seen from any side, no extra triangles).
  * @param {object} mb mesh builder
@@ -297382,36 +300330,42 @@ function wireTube(mb, P, r, cols, n) {
 function wires3D(mb, L, z0, yM, stage = 'near') {
   const H = L.H,
     near = stage !== 'mid';
-  const { paths, lugs, ties } = wirePaths3D(L, z0, yM);
-  for (const { w, pts, ta, tb, r } of paths) {
+  const { paths, lugs, ties, cables, straps } = wirePaths3D(L, z0, yM);
+  for (const { w, pts, R, k, r } of paths) {
     const core = panelCoreOf(w),
       C = PANEL_CORE[core];
     mb.tag(`Провод ${core}${w.man != null ? ' (свой)' : ''}`);
     // PE: yellow stripes along the green core (the drawing — green dashes), near the camera only
-    wireTube(mb, near ? wireAxis(pts, 7) : pts, r, near && C.alt ? [C.col, C.alt] : [C.col], near ? WIRE_SIDES : 3);
-    // the outgoing / incoming cable sheath through the gland
-    if ((!ta || !tb) && w.c === 'L') {
-      // the sheath of the cable through the gland (one per line, round its cores)
-      const q = !ta ? pts[0] : pts[pts.length - 1];
-      const up = q[2] > z0 + H / 2 ? 1 : -1;
-      mb.tag('Кабель (оболочка)');
-      wireTube(
-        mb,
-        [
-          [q[0] + 4, q[1], q[2] - up * 4],
-          [q[0] + 4, q[1], q[2] + up * 60]
-        ],
-        5,
-        ['#4a5058'],
-        near ? 8 : 4
-      );
-    }
+    wireTube(
+      mb,
+      near ? R : wireCurve(pts, 2 * r, Math.abs(k), 2, k > 0).pts,
+      r,
+      near && C.alt ? [C.col, C.alt] : [C.col],
+      near ? WIRE_SIDES : 3
+    );
+  }
+  // the cables: the sheath comes through its entry and is cut, the cores fan out to the clamps
+  mb.tag('Кабель (оболочка)');
+  for (const c of cables) {
+    wireTube(mb, wireCurve(c.pts, 2 * c.r, 3, near ? 4 : 2).pts, c.r, [SHEATH], near ? 8 : 4);
+    if (!near) continue;
+    // the face of the cut
+    const [x, d, e] = c.pts[0],
+      up = c.side === 't' ? 1 : -1;
+    const P = Array.from({ length: 8 }, (_, k) => [
+      x + c.r * Math.cos((k * Math.PI) / 4),
+      d + c.r * Math.sin((k * Math.PI) / 4),
+      e - up * 0.05
+    ]);
+    for (let k = 1; k < 7; k++) up > 0 ? mb.tri3(FILLER, P[0], P[k + 1], P[k]) : mb.tri3(FILLER, P[0], P[k], P[k + 1]);
   }
   if (!near) return;
   // the lugs and the ties of the bundles: small parts, near the camera only
   mb.lod('n');
   if (ties.length) mb.tag('Стяжка кабельная');
   for (const t of ties) mb.box(t.x0, t.d - 2.9, t.z - 1.3, t.x1, t.d + 2.6, t.z + 1.3, '#2b2f35');
+  for (const t of straps)
+    mb.box(t.x - 1.4 - L.W / 2, t.d0, z0 + H - t.y1, t.x + 1.4 - L.W / 2, t.d1, z0 + H - t.y0, '#2b2f35');
   for (const l of lugs) ferrule3D(mb, l.tip, l.up, l.row, l.front);
   mb.lod('');
 }
@@ -297501,11 +300455,21 @@ function wireTouch(A, B, rough, m = 0, ign = null) {
   const shared = keys(A)
     .filter(k => keys(B).includes(k))
     .map(k => (A.w.a === k ? A.R[0] : A.R[A.R.length - 1]));
+  // the segments whose boxes are apart are not measured
+  const apart = (p, q, u, v) => {
+    for (let k = 0; k < 3; k++)
+      if (Math.min(p[k], q[k]) > Math.max(u[k], v[k]) + lim || Math.max(p[k], q[k]) < Math.min(u[k], v[k]) - lim)
+        return true;
+    return false;
+  };
   for (let s = 0; s + 1 < a.length; s++)
     for (let t = 0; t + 1 < b.length; t++) {
+      if (apart(a[s], a[s + 1], b[t], b[t + 1])) continue;
       const c = segDist3(a[s], a[s + 1], b[t], b[t + 1]);
       if (c.d >= lim) continue;
-      if (shared.some(e => Math.hypot(c.p[0] - e[0], c.p[1] - e[1], c.p[2] - e[2]) < 30)) continue;
+      // (on their way to the back two wires of one clamp may lean on one another)
+      const by = shared.map(e => [Math.hypot(c.p[0] - e[0], c.p[2] - e[2]), Math.abs(c.p[1] - e[1])]);
+      if (by.some(([u, v]) => Math.hypot(u, v) < 30 || (u < 30 && c.d > 0.8 * lim))) continue;
       if (ign && ign(c.p)) continue;
       return c;
     }
@@ -297570,8 +300534,8 @@ function panelBoxes(L, yM, z0 = 0) {
           boxes.push({
             kind: 'bus',
             n,
-            lo: [X0, f - (q ? 33 : 29), zr - (q ? 11 : 9)],
-            hi: [X0 + it.s.w, f, zr + (q ? 14 : 17)]
+            lo: [X0, f - (q ? 33 : 29), zr - (q ? (it.s.flip ? 14 : 11) : 9)],
+            hi: [X0 + it.s.w, f, zr + (q ? (it.s.flip ? 11 : 14) : 17)]
           });
         }
         continue;
@@ -297586,6 +300550,41 @@ function panelBoxes(L, yM, z0 = 0) {
   });
   return boxes;
 }
+/** The curves of the last panels by their corners: the picture, the check and the list ask for the same ones. */
+const BEND_MEMO = new Map();
+/**
+ * The smooth curves of the wires (`wireCurve`): as large radii as the legs allow, smaller ones only for the wires that would touch another one or a part. Writes R — the axis, k — the radius in
+ * diameters, rmin — the least radius of the wire, mm.
+ */
+function bendAll(paths, boxes, ign) {
+  const key = JSON.stringify(paths.map(p => [p.pts, p.r]));
+  let ks = BEND_MEMO.get(key);
+  const lay = (p, k) => {
+    const c = wireCurve(p.pts, 2 * p.r, Math.abs(k), 6, k > 0);
+    Object.assign(p, { R: c.pts, k, rmin: c.rmin, rat: c.at });
+  };
+  paths.forEach((p, i) => lay(p, ks ? ks[i] : BEND_STEPS[0]));
+  if (ks) return;
+  let look = paths.map((_, i) => i);
+  for (let step = 1; step < BEND_STEPS.length && look.length; step++) {
+    const bad = new Set();
+    for (const i of look) {
+      for (let j = 0; j < paths.length; j++)
+        if (j !== i && wireTouch(paths[i], paths[j], false, 0.4, ign)) {
+          bad.add(i);
+          bad.add(j);
+        }
+      if (boxHits(paths[i], boxes, false).length) bad.add(i);
+    }
+    look = [...bad];
+    for (const i of look) lay(paths[i], BEND_STEPS[step]);
+  }
+  ks = paths.map(p => p.k);
+  if (BEND_MEMO.size > 7) BEND_MEMO.delete(BEND_MEMO.keys().next().value);
+  BEND_MEMO.set(key, ks);
+}
+/** The radii tried, in diameters of the wire; below zero — with the narrow hairpins left (`wireCurve`). */
+const BEND_STEPS = [7, -7, -5, -4, -3, -BEND_MIN];
 /** The boxes a wire passes through: [{ kind, n, at }]. */
 function boxHits(P, boxes, rough) {
   const out = [];
@@ -297626,7 +300625,7 @@ function pathsClash({ paths, boxes, inChannel }) {
   const out = [];
   for (let i = 0; i < paths.length; i++)
     for (let j = i + 1; j < paths.length; j++) {
-      const c = wireTouch(paths[i], paths[j], true, 0.4, inChannel);
+      const c = wireTouch(paths[i], paths[j], false, 0.4, inChannel);
       if (c)
         out.push({
           kind: 'wire',
@@ -297637,7 +300636,7 @@ function pathsClash({ paths, boxes, inChannel }) {
         });
     }
   for (const P of paths)
-    for (const h of boxHits(P, boxes, true))
+    for (const h of boxHits(P, boxes, false))
       out.push({ kind: h.kind, a: name(P), b: h.n, msg: `${name(P)} × ${h.n}`, at: h.at });
   return out;
 }
@@ -297650,7 +300649,7 @@ function pathsClash({ paths, boxes, inChannel }) {
  */
 function panelFrontCross(L = panelLayout()) {
   const { yM } = panelDepths(L),
-    { paths, rear } = wirePaths3D(L, 0, yM),
+    { paths, rear, hide } = wirePaths3D(L, 0, yM),
     CH = panelChannels(L),
     runs = panelCombRuns(L),
     ys = CH.ys,
@@ -297678,7 +300677,10 @@ function panelFrontCross(L = panelLayout()) {
   const items = rowBodies(L);
   const behind = (x, y, p, q) =>
     rear && (p[2] > rear.h - 3 || q[2] > rear.h - 3) && items.some(b => x > b[0] && x < b[1] && y > b[2] && y < b[3]);
-  const hid = (x, y) => panelDuct() && x >= CH.x0 && x <= CH.x1 && CH.ducts.some(d => Math.abs(y - d) <= 14.6);
+  // behind the tied bundle at the cables
+  const bundle = (x, y) => underBundle(hide, x, y);
+  const hid = (x, y) =>
+    bundle(x, y) || (panelDuct() && x >= CH.x0 && x <= CH.x1 && CH.ducts.some(d => Math.abs(y - d) <= 14.6));
   for (let i = 0; i < F.length; i++)
     for (let j = i + 1; j < F.length; j++) {
       const ea = [paths[i].w.a, paths[i].w.b],
@@ -300820,6 +303822,7 @@ function ringLug3D(mb, p, up, row, horiz) {
 
 
 
+
 XT.wire = {
   net: e => (/UTP|RG/.test(e.cable) ? 'low' : 'el'),
   prims: e => {
@@ -300904,7 +303907,11 @@ XT.wire = {
   fields: e => wireFields(e),
   /** «Отметка трассы» shows the height of the axis the 3D draws (not the stored `e.z`, which only feeds the length of the drops). */
   get: (e, k) =>
-    k === 'z' && (e.method || 'ceil') !== 'floor' && S.elec.eng !== false ? Math.round(routeZ(e)) : undefined,
+    k === 'panelPort'
+      ? e[portKey(e)] || ''
+      : k === 'z' && (e.method || 'ceil') !== 'floor' && S.elec.eng !== false
+        ? Math.round(routeZ(e))
+        : undefined,
   set: (e, k, raw) => wireSet(e, k, raw),
   /** The «re-route» button: drops the fixed route. */
   bind: (el, e, changed) => {
@@ -300940,6 +303947,7 @@ function wireSet(e, k, raw) {
     else delete e.wc;
     return true;
   }
+  if (k === 'panelPort') return entrySet(e, raw);
   if (k !== 'z') return false;
   const v = typeof raw === 'string' ? parseFloat(raw.replace(',', '.')) : raw;
   if (!isFinite(v)) return true;
@@ -300980,6 +303988,7 @@ function wireFields(e) {
       sel: [['', 'как у группы'], ...WIRE_PALETTE.map(([n, h]) => [h, n + (wireColorWarn(h) ? ' ⚠' : '')])],
       tip: 'Назначенный цвет действует на плане, в 3D и в ведомостях'
     },
+    ...[entryField(e)].filter(Boolean),
     { l: 'Прокладка', k: 'method', sel: Object.entries(METHODS).map(([k, m]) => [k, m.n]) },
     fixed
       ? { l: 'Отметка трассы', ro: 'в стяжке — по её толщине', tip: 'Высоту трассы в полу задаёт толщина стяжки' }

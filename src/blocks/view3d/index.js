@@ -83,6 +83,7 @@ export {
   init3D,
   is3D,
   lazyPart,
+  lodApply,
   matFor,
   meshGroup,
   req3,

@@ -6125,6 +6125,26 @@
       "from": "em4"
     },
     {
+      "id": "nav-electrical-em5-entries",
+      "target": {
+        "kind": "block",
+        "name": "electrical"
+      },
+      "title": "Вводы щита, кабели линий внутри щита, плавные изгибы проводов",
+      "when": "ввод щита, кабель входит в щит сверху или снизу, жилы линии к своему кабелю, жгут с хомутами у ввода, заглушка кабеля, ряд клемм по стороне ввода, радиус изгиба провода в щите, выбивки корпуса",
+      "where": "src/blocks/electrical/panel-entries.js (`panelCables`, `linesUp`, `stripsUp`, `giveEntries`, `panelRouteEnd`, `panelPorts`, `entryField`, `entryChecks`, `entries3D`, `entriesSvg`), panel-cables.js (`cableZone`, `harness`), panel-bends.js (`wireCurve`), panel-wiring.js (`autoWires`, `cableEnds`, `bendAll`), routing.js (`computeRoute` → `end`, `rtSig`); данные — `meta.ent` корпуса (tools/sc-din.py, `ent_box`)",
+      "how": "Вводы — данные корпуса `meta.ent`: `ko` выбивка, `slot` прорезь с мембраной, `free` пластина под сверление, `est` — место условное. Кабель плана приходит по способу прокладки (потолок — сверху, пол — снизу, стена — по отметке) или как выбрано для щита (`S.x.panel.lineSide`); свой ввод — `fromPort` / `toPort` провода ('t:m20_17_27', 't:s@-45'), остальные раздаёт `giveEntries` по порядку без записи в проект. Ряд клемм — `S.x.panel.stripRow` или по стороне ввода. Внутри жилы L, N, PE сходятся к своему кабелю жгутом (`harness`); линия без кабеля — заглушка. Место ввода входит в `rtSig`, иначе останется старая трасса. Изгиб: `BEND_STEPS` от 7 диаметров вниз, меньше — только у провода, который иначе заденет другой. После правки — 1996, 1990, 1980.",
+      "tests": [
+        "1996-em5-panel-cables.test.js",
+        "1990-pb1-panel-strips.test.js",
+        "1980-em4-comb-feed.test.js",
+        "1995-wr1-cable-bends.test.js"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "em5"
+    },
+    {
       "id": "nav-electrical-em4-face",
       "target": {
         "kind": "block",

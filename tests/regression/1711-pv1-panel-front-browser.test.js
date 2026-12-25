@@ -53,6 +53,9 @@
         await pg.evaluate(k => window.__kontur.sample(k), kind);
         await pg.waitForTimeout(1200);
         ok(await openPanel(), kind + ': the assembly drawing is open');
+        // the lines from below by hand (em5): the devices with a comb stand together
+        await pg.selectOption('#pnSide', 'b');
+        await pg.waitForTimeout(600);
         const st = await pg.evaluate(() => {
           const s = document.querySelector('#pnSvg');
           return {

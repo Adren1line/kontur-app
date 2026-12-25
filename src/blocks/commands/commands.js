@@ -65,6 +65,7 @@ import {
   switchKeys,
   wireKeyOptions
 } from '../electrical/index.js';
+import { panelPortAt } from '../electrical/panel-entries.js';
 import { mkFinish } from '../finishes/index.js';
 import { PVC_MAT, PVC_SIZES, ductLib, ductSnapTurn, spigotAt } from '../hvac/index.js';
 import { pickFile } from '../io/index.js';
@@ -1250,6 +1251,11 @@ function mkWire() {
     if (pts.length >= 2) {
       let a = devAt(pts[0]),
         b = devAt(pts[pts.length - 1]);
+      // the ends at an entry of the panel: the cable keeps it
+      const qa = panelPortAt(pts[0], method),
+        qb = panelPortAt(pts[pts.length - 1], method);
+      if (qa) a = qa.dev;
+      if (qb) b = qb.dev;
       // the ends at the entries of a junction box: the cable keeps that entry
       const ja = !a && jbPortAt(pts[0]),
         jb = !b && jbPortAt(pts[pts.length - 1]);
@@ -1276,8 +1282,8 @@ function mkWire() {
         z: methodZ(method),
         from: a ? a.id : null,
         to: b ? b.id : null,
-        ...(ja ? { fromPort: ja.k } : {}),
-        ...(jb ? { toPort: jb.k } : {}),
+        ...(ja || qa ? { fromPort: (ja || qa).k } : {}),
+        ...(jb || qb ? { toPort: (jb || qb).k } : {}),
         layer: ensureLayer('Электрика')
       };
       const r = resolveSw();

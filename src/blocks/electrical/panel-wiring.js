@@ -14,11 +14,15 @@
  * the phase of a wire L — `ph` (`panelWires`); the front drawing (bundles, marker sleeves) — panel-front.js.
  */
 import { S } from '../../core/document.js';
-import { roundPath } from '../../core/mesh.js';
 import { libModelInfo } from '../catalog/index.js';
+import { groupOf } from '../routing/index.js';
+import { cableOD } from './cables.js';
 import { combNBox, combWin, combsTop, feedInBox } from './comb-n.js';
 import { dinRole } from './din-kinds.js';
 import { COMB1, dinReach, dinTerminals, modPoles } from './din-modules.js';
+import { BEND_MIN, wireCurve } from './panel-bends.js';
+import { cableZone, harness, placeCables, underBundle } from './panel-cables.js';
+import { giveEntries, linesUp, panelCables } from './panel-entries.js';
 import { rearDepths, rearRoutes, rearTies } from './panel-rear.js';
 import { modSection, panelFeed, stripClamps, stripPlans, stripRole } from './panel-strips.js';
 import { modW, panelCombRuns, panelDepths, panelLayout, panelModPhases } from './panel.js';
@@ -144,18 +148,42 @@ function autoWires(L = panelLayout()) {
   const is3 = m => dinRole(m.k, 'ph3');
   // the input chain
   const { heads, main, F, rcds, src: srcOf } = panelFeed(mods);
+  // the cables of the plan: of the lines, of the input, the rest
+  const real = panelCables(),
+    side = linesUp() ? 't' : 'b',
+    plan = [],
+    cabOf = (key, c, g, mm) => {
+      plan.push({
+        key,
+        side: c ? c.side : key === 'in' ? 't' : side,
+        w: c ? c.w : null,
+        end: c ? c.end : null,
+        port: c ? c.port : null,
+        g,
+        od: c ? c.od : mm
+      });
+      return key;
+    };
+  const mine = new Set(),
+    linesOf = m => real.filter(c => !c.lv && !mine.has(c) && (m.g || []).includes(c.g));
+  Object.defineProperty(out, 'cables', { value: [], configurable: true });
   if (!main) return out;
-  const inX = L.x0 + 20;
+  const inX = L.x0 + 20,
+    feed = real.find(c => !c.lv && c.g == null);
+  if (feed) mine.add(feed);
+  cabOf('in', feed, null, cableOD(`${is3(main) ? 5 : 3}×${String(modSection(main) || 6).replace('.', ',')}`));
   if (is3(main) && poles(main) >= 3) {
-    for (let p = 0; p < 3; p++) W_({ input: { x: inX + p * 6 } }, `${main.id}|${p}|t`, 'L', null, { ph: p + 1 });
-    if (poles(main) > 3) W_({ input: { x: inX + 18 } }, `${main.id}|${poles(main) - 1}|t`, 'N');
+    for (let p = 0; p < 3; p++)
+      W_({ input: { x: inX + p * 6, cab: 'in' } }, `${main.id}|${p}|t`, 'L', null, { ph: p + 1 });
+    if (poles(main) > 3) W_({ input: { x: inX + 18, cab: 'in' } }, `${main.id}|${poles(main) - 1}|t`, 'N');
   } else {
-    W_({ input: { x: inX } }, `${main.id}|0|t`, 'L', null, { ph: 1 });
-    if (poles(main) > 1) W_({ input: { x: inX + 6 } }, `${main.id}|${poles(main) - 1}|t`, 'N');
+    W_({ input: { x: inX, cab: 'in' } }, `${main.id}|0|t`, 'L', null, { ph: 1 });
+    if (poles(main) > 1) W_({ input: { x: inX + 6, cab: 'in' } }, `${main.id}|${poles(main) - 1}|t`, 'N');
   }
   // the protective conductor of the input has the section of its phase (up to 16 mm²: PUE 1.7.126)
   const pe0 = place('pebus', 'feed', main.id);
-  if (pe0) W_({ input: { x: inX + (is3(main) ? 24 : 12) } }, pe0, 'PE', null, { mm: modSection(main) || 2.5 });
+  if (pe0)
+    W_({ input: { x: inX + (is3(main) ? 24 : 12), cab: 'in' } }, pe0, 'PE', null, { mm: modSection(main) || 2.5 });
   let P0 = main;
   for (const m of heads) {
     if (m === main) continue;
@@ -221,21 +249,81 @@ function autoWires(L = panelLayout()) {
     }
     // the outgoing line of the group
     if ((m.g || []).length) {
-      const at = L.rowsL.flatMap(R => R.items).find(it => it.m === m);
-      const ex = L.x0 + (at ? at.x * PW_MODW + 8 : 0);
-      const gn = m.g[0];
-      W_(`${m.id}|0|b`, { exit: { x: ex } }, 'L', gn, { ph });
-      if (poles(m) > 1) W_(`${m.id}|${poles(m) - 1}|b`, { exit: { x: ex + 4 } }, 'N', gn);
-      else {
-        const nb = place('nbus', 'line', m.id);
-        if (nb) W_(nb, { exit: { x: ex + 4 } }, 'N', gn);
-      }
-      const pb = place('pebus', 'line', m.id);
-      if (pb) W_(pb, { exit: { x: ex + 8 } }, 'PE', gn);
+      const gn = m.g[0],
+        own = linesOf(m);
+      own.forEach(c => mine.add(c));
+      // the first cable takes the clamps of the line, the second one — the other wire of the same clamps (`nestClamps`), more do not fit
+      (own.length ? own : [null]).forEach((c, k) => {
+        const x = 0,
+          cab = cabOf(m.id + (k ? '#' + k : ''), c, m.g.join(', '), cableOD(groupOf(gn).cable));
+        if (k > 1) return;
+        const ex = k ? { ex: true } : null,
+          to = { exit: { x, cab } };
+        W_(`${m.id}|0|b`, to, 'L', gn, { ph, ...ex });
+        if (poles(m) > 1) W_(`${m.id}|${poles(m) - 1}|b`, { exit: { x, cab } }, 'N', gn, ex);
+        else {
+          const nb = place('nbus', 'line', m.id);
+          if (nb) W_(nb, { exit: { x, cab } }, 'N', gn, ex);
+        }
+        const pb = place('pebus', 'line', m.id);
+        if (pb) W_(pb, { exit: { x, cab } }, 'PE', gn, ex);
+      });
     }
   }
-  return chainFeeds(out, T);
+  for (const c of real) if (!mine.has(c)) cabOf('w' + c.w.id, c, c.g, 0);
+  chainFeeds(out, T);
+  Object.defineProperty(out, 'cables', { value: cableEnds(out, T, L, plan), configurable: true });
+  return out;
 }
+/**
+ * The cables of the panel and the places of their cores: a line of a device — the cable of its group on the plan (more of them — `#1`), else a stub; the input; the other cables that end at the panel.
+ * Writes the places of the cores into the ends of the wires: x, cx — of the core over the cable, cab — the key of the cable.
+ * @returns {{key: string, side: 't'|'b', X: number, od: number, w: object|null, g: *, cores: object[], entry: object}[]} X — the axis of the cable from the left wall
+ */
+function cableEnds(W, T, L, plan) {
+  // the middle of a strip: its places are given out later (`nestClamps`)
+  const sp = new Map();
+  for (const t of T.values()) {
+    if (!t.bus) continue;
+    const q = sp.get(t.m.id) || sp.set(t.m.id, [1e9, -1e9]).get(t.m.id);
+    q[0] = Math.min(q[0], t.x);
+    q[1] = Math.max(q[1], t.x);
+  }
+  const mid = t => (sp.get(t.m.id)[0] + sp.get(t.m.id)[1]) / 2,
+    dc = panelDepths(L).yp - CABLE_D,
+    ents = L.rec.meta.ent || [],
+    by = new Map(plan.map(c => [c.key, { ...c, x: L.W / 2, cores: [], dc }]));
+  for (const w of W) {
+    const io = [w.a, w.b].find(q => typeof q !== 'string'),
+      t = T.get([w.a, w.b].find(q => typeof q === 'string'));
+    if (!io || !t) continue;
+    const e = io.input || io.exit,
+      C = by.get(e.cab);
+    e.side = C.side;
+    C.cores.push({ c: w.c, ph: w.ph, r: wireDia(wireSection(w, T)) / 2, e, from: t.bus ? mid(t) : t.x });
+    if (w.c === 'L') C.x = C.cores.filter(c => c.c === 'L').length > 1 ? C.x : t.x;
+  }
+  for (const sd of ['t', 'b']) {
+    const list = [...by.values()].filter(c => c.side === sd);
+    if (!list.length) continue;
+    const lay = () => {
+      placeCables(list, L.W);
+      for (const C of list) C.X = (C.x0 + C.x1) / 2;
+    };
+    lay();
+    list.sort((p, q) => p.X - q.X);
+    for (const C of list) C.X -= L.W / 2;
+    giveEntries(list, ents, sd);
+    // under a gland of its own the cable goes straight
+    for (const C of list) if (C.entry) C.x = C.entry.x + L.W / 2 + (C.cores.length ? 0.001 : 0);
+    if (ents.some(q => q.t === 'ko' && !q.multi)) lay();
+    else for (const C of list) C.X += L.W / 2;
+    for (const C of list) for (const c of C.cores) Object.assign(c.e, { x: c.x, cx: c.x, X: C.X, r: C.od / 2 });
+  }
+  return [...by.values()];
+}
+/** The depth the cables are cut at, mm in front of the plane the rails stand on: over the wires that come down behind the rails. */
+const CABLE_D = 22;
 /**
  * A clamp of a device takes two wires at most: a pole that feeds more devices feeds the first ones, every next one is fed from the clamp of the one before it (a daisy chain along the row,
  * then down to the next row). The wire on a comb ends its chain — the tooth of the comb stands in that clamp too.
@@ -306,7 +394,9 @@ export function panelWires(L = panelLayout()) {
     const m = /^L([123])$/.exec(w.c || '');
     return m ? { ...w, c: 'L', ph: +m[1], man: i } : { ...w, man: i };
   });
-  const all = (P_.autoW === false ? [] : nestClamps(L, autoWires(L))).concat(man);
+  const auto = P_.autoW === false ? null : nestClamps(L, autoWires(L)),
+    all = (auto || []).filter(w => w.a !== '').concat(man);
+  Object.defineProperty(all, 'cables', { value: auto ? auto.cables : [] });
   if (all.some(w => w.c === 'L' && !w.ph)) {
     const T = panelTerms(L),
       mph = panelModPhases(L);
@@ -346,8 +436,8 @@ function farEnd(T, G, e) {
     const t = T.get(e);
     return t ? { gi: t.g < 0 ? t.row : t.row + 1, x: t.x, toward: true, n } : null;
   }
-  if (e.exit) return { gi: n, x: e.exit.x, toward: false, n };
-  if (e.input) return { gi: 0, x: e.input.x, toward: false, n };
+  if (e.exit) return { gi: e.exit.side === 't' ? 0 : n, x: e.exit.cx ?? e.exit.x, toward: false, n };
+  if (e.input) return { gi: 0, x: e.input.cx ?? e.input.x, toward: false, n };
   return null;
 }
 /**
@@ -358,13 +448,20 @@ function nestClamps(L, W) {
   const T = panelTerms(L),
     G = gutters(L),
     sets = new Map();
-  const at = new Map();
-  for (const [id, P] of stripPlans()) for (const p of P.places) at.set(`${id}|${p.i}`, p);
+  const at = new Map(),
+    places = new Set();
+  for (const [id, P] of stripPlans())
+    for (const p of P.places) {
+      at.set(`${id}|${p.i}`, p);
+      places.add(`${id}|${2 * p.i + 1}|bus`);
+    }
   for (const w of W)
-    for (const [en, on] of [
-      ['a', 'b'],
-      ['b', 'a']
-    ]) {
+    for (const [en, on] of w.ex
+      ? []
+      : [
+          ['a', 'b'],
+          ['b', 'a']
+        ]) {
       const t = typeof w[en] === 'string' ? T.get(w[en]) : null;
       if (!t || !t.bus) continue;
       const [id, k] = w[en].split('|'),
@@ -373,7 +470,14 @@ function nestClamps(L, W) {
         far = farEnd(T, G, w[on]);
       if (!p || !far) continue;
       const g = p.t === 'line' ? `${id}|${p.g}|${wireSection(w, T) > 4}` : `${id}|${i}`;
-      (sets.get(g) || sets.set(g, []).get(g)).push({ w, en, id, i, x: far.x, up: far.gi <= t.row });
+      (sets.get(g) || sets.set(g, []).get(g)).push({
+        w,
+        en,
+        id,
+        i,
+        x: far.x,
+        up: far.gi <= t.row
+      });
     }
   for (const list of sets.values()) {
     // the places from the left to the right: in a block the numbers follow the sizes of the wires
@@ -386,6 +490,26 @@ function nestClamps(L, W) {
         const top = `${e.id}|${2 * is[j]}|bus`;
         e.w[e.en] = e.up && T.has(top) ? top : `${e.id}|${2 * is[j] + 1}|bus`;
       });
+  }
+  // the second cable of a line: the other clamp of the same terminal, else a free one of the strip
+  const busy = new Set(
+    W.filter(w => !w.ex)
+      .flatMap(w => [w.a, w.b])
+      .filter(e => typeof e === 'string')
+  );
+  for (const w of W) {
+    if (!w.ex || !T.get(w.a).bus) continue;
+    const base = W.find(
+        q => !q.ex && q.g === w.g && q.c === w.c && q.b.exit && q.b.exit.cab === w.b.exit.cab.split('#')[0]
+      ),
+      [id, k] = base.a.split('|'),
+      flip = `${id}|${k ^ 1}|bus`,
+      free =
+        T.has(flip) && !busy.has(flip)
+          ? flip
+          : [...T.keys()].find(e => e.startsWith(id + '|') && !busy.has(e) && !places.has(e));
+    w.a = free || '';
+    busy.add(free);
   }
   return W;
 }
@@ -412,13 +536,19 @@ const nearSide = (g, mid) => {
  * @returns {Map<object, {ya: number, yb: number, xs: number|null, xo: number|null, s: number, rank: number, dep: number}>} wire → heights of the runs at its ends a / b, x of its lane (null — no side channel), x of its end outside the box, s — the side (−1 / 1, 0 — none),
  *   rank — its order in the side channel (0 — the outer), dep — its place in the depth of its lane (0 — the nearest to the plate); the front drawing (panel-front.js) lays its lanes by them
  */
-function sidePlan(L, W, T, G) {
+function sidePlan(L, W, T, G, cab = false) {
   const n = G.ys.length - 1,
     x1 = L.x0 + L.per * PW_MODW,
     mid = (L.x0 + x1) / 2;
   const end = e => {
-    if (typeof e !== 'string')
-      return e && e.input ? { gi: -1, io: true } : e && e.exit ? { gi: n + 1, io: true } : null;
+    if (typeof e !== 'string') {
+      const q = e && (e.input || e.exit);
+      if (!q) return null;
+      const top = q.side ? q.side === 't' : !!e.input;
+      // on the drawing a core comes to its cable: an end in the outer gutter, as a clamp on its other side
+      if (cab && q.cx != null) return { gi: top ? 0 : n, x: q.cx, above: top };
+      return { gi: top ? -1 : n + 1, io: true };
+    }
     const t = T.get(e);
     if (!t) return null;
     return { gi: t.g < 0 ? t.row : t.row + 1, x: t.x, above: t.g > 0 };
@@ -583,11 +713,11 @@ function sidePlan(L, W, T, G) {
   }
   return res;
 }
-/** What the routes of the wires of a panel share: the terminals, the gutters and the layout of the runs (`sidePlan`). */
-export function routeCtx(L = panelLayout(), W = panelWires(L), real = false) {
+/** What the routes of the wires of a panel share: the terminals, the gutters and the layout of the runs (`sidePlan`); cab — the cores of the lines come to the places of their cables (the front drawing). */
+export function routeCtx(L = panelLayout(), W = panelWires(L), real = false, cab = false) {
   const T = panelTerms(L, real),
     G = gutters(L);
-  return { T, G, W, plan: sidePlan(L, W, T, G) };
+  return { T, G, W, plan: sidePlan(L, W, T, G, cab) };
 }
 /** Height of a feed-in terminal with its gap over a comb, mm (comb-n.js `feedInBox`). */
 const FEED_H = 13;
@@ -647,9 +777,10 @@ function wireRoute2D(L, w, lane = 0, ctx = routeCtx(L)) {
       const t = T.get(e);
       return t ? { p: [t.x, t.y] } : null;
     }
-    if (e.exit) return { p: [q.xo == null ? e.exit.x : q.xo, L.H + 12], out: true };
-    if (e.input) return { p: [q.xo == null ? e.input.x : q.xo, -12], out: true };
-    return null;
+    const io = e.exit || e.input;
+    if (!io) return null;
+    const top = io.side ? io.side === 't' : !!e.input;
+    return { p: [q.xo == null ? io.x : q.xo, top ? -12 : L.H + 12], out: true };
   };
   const A = end(w.a),
     B = end(w.b);
@@ -850,7 +981,6 @@ function wirePaths3D(L, z0, yM) {
       i,
       mm,
       pts,
-      R: roundPath(pts, 7).pts,
       r,
       ta,
       tb,
@@ -858,19 +988,81 @@ function wirePaths3D(L, z0, yM) {
       lane
     };
   };
+  /** The wires of the lines come to their cables. */
+  const cables = placed => {
+    const ties = [],
+      edge = [],
+      hide = [];
+    for (const side of ['t', 'b']) {
+      const Z = panelZone(L, side),
+        E_ = [];
+      for (const p of placed)
+        for (const [en, last] of [
+          ['a', false],
+          ['b', true]
+        ]) {
+          const q = typeof p.w[en] === 'string' ? null : p.w[en].exit || p.w[en].input;
+          if (!q || q.cx == null || q.side !== side) continue;
+          const e = p.pts[last ? p.pts.length - 1 : 0];
+          E_.push({ p, last, x: e[0] + W / 2, d: e[1], cx: q.cx, X: q.X, r: p.r, rs: q.r, c: p.w.c, cab: q.cab });
+        }
+      if (!E_.length) continue;
+      edge.push(Z);
+      const J = harness(E_, Z, yp - CABLE_D);
+      E_.forEach((e, k) => {
+        const T = J.pts[k].map(q => [q[0] - W / 2, q[2], z0 + H - q[1], ...(q[3] ? [q[3]] : [])]);
+        // out of the side channel of a panel with the duct the wire goes on at its depth down to the cables
+        const q = e.p.pts[e.last ? e.p.pts.length - 2 : 1];
+        if (!rear && q && Math.abs(q[1] - T[0][1]) > 1 && Math.abs(q[0] - T[0][0]) < 0.1)
+          T.unshift([T[0][0], q[1], T[0][2]]);
+        if (e.last) e.p.pts.splice(-1, 1, ...T);
+        else e.p.pts.splice(0, 1, ...T.reverse());
+      });
+      ties.push(...J.ties);
+      hide.push(...J.box);
+    }
+    return { ties, hide, at: y => edge.some(Z => (y - Z.j0) * Z.o > (panelDuct() ? -12 : -6)) };
+  };
   // one pass, no search: every wire has its lane and the depth of the lane in the channel, so the result does not depend on the order
   const placed = W_.map((w, i) => build(w, i)).filter(Boolean);
+  const CB = cables(placed);
+  bendAll(placed, boxes, q => (rear ? inRear(q) : inChannel(q)) || CB.at(z0 + H - q[2]));
   return {
+    hide: CB.hide,
+    straps: CB.ties,
+    // the cables: from the cut of the sheath to the edge of the box
+    cables: (W_.cables || []).map(c => {
+      const Z = panelZone(L, c.side),
+        x = c.X - W / 2,
+        E = c.entry || { x, y: yp - CABLE_D },
+        z = y => z0 + H - y,
+        ed = c.side === 't' ? 0 : H,
+        d = yp - CABLE_D;
+      return {
+        key: c.key,
+        side: c.side,
+        r: c.od / 2,
+        w: c.w,
+        n: c.cores.length,
+        pts: [
+          [x, d, z(Z.cut)],
+          [x, d, z(Z.cut + Z.o * Math.min(9, Math.abs(ed - Z.cut) * 0.4))],
+          [E.x, E.y, z(ed - Z.o * Math.min(4, Math.abs(ed - Z.cut) * 0.2))],
+          [E.x, E.y, z(ed)]
+        ]
+      };
+    }),
     paths: placed,
     lugs: placed.flatMap(p => p.lugs),
     boxes,
-    inChannel: rear ? inRear : inChannel,
+    // the tied bundle at the cables and the fan of the cores lie side by side, as in a duct
+    inChannel: q => (rear ? inRear(q) : inChannel(q)) || CB.at(z0 + H - q[2]),
     ties: rear ? rear.ties.map(t => ({ x0: t.x0 - W / 2, x1: t.x1 - W / 2, z: z0 + H - t.y, d: rear.D.v })) : [],
     rear: rear ? rear.D : null
   };
 }
 /** How far the wire goes straight out of a clamp on the face of a terminal before it bends, mm. */
-const FACE_BEND = 5;
+const FACE_BEND = 13;
 /** How far past the edge of the body of a terminal the wire bends into the depth, mm (its radius and a gap). */
 const DUCT_IN = 4;
 /**
@@ -927,6 +1119,15 @@ export function panelOn(W = panelWires()) {
 }
 /** Length of an insulator of an open bar, mm (tools/sc-pe.py `sho`). */
 const INS = 29;
+/** The zone of the cables at an edge of the box (`cableZone`): side — 't' above the first row, 'b' under the last one. */
+function panelZone(L, side) {
+  const R = side === 't' ? L.rowsL[0] : L.rowsL[L.rowsL.length - 1],
+    reach = R.bar
+      ? BAR_HALF + 4
+      : Math.max(41, ...R.items.filter(it => !it.s).map(it => dinReach(it.m.k, it.w)[side === 't' ? 'up' : 'down'])) +
+        8;
+  return side === 't' ? cableZone(R.y - reach, 0) : cableZone(R.y + reach, L.H);
+}
 /** The bodies of the devices that hide the back of the box, seen from the front, mm of the panel: [x0, x1, y0, y1]; the free places hide nothing. */
 function rowBodies(L) {
   // the rail itself: 35 mm high, all along the row
@@ -950,8 +1151,9 @@ function rowBodies(L) {
           }
           return it.s.units.map(u => {
             const M = libModelInfo(u.id).meta,
-              z = M.z || [-20, 20];
-            return [x + u.x - 0.3, x + u.x + M.w + 0.3, R.y - z[1], R.y - z[0]];
+              [z0, z1] = M.z || [-20, 20],
+              a = x + (it.s.flip ? it.s.w - u.x - M.w : u.x);
+            return [a - 0.3, a + M.w + 0.3, R.y - (it.s.flip ? -z0 : z1), R.y - (it.s.flip ? -z1 : z0)];
           });
         })
     )
@@ -978,7 +1180,15 @@ function rearPlan(L, W_, ctx, E, yM) {
     const c = runs.find(q => q.ids.includes(id));
     return c ? combsTop(c.ph, c.nx.length > 0) + (S.x.panel.feedIn === 'clamp' ? FEED_H : 0) : 0;
   };
+  const Z = { t: panelZone(L, 't'), b: panelZone(L, 'b') },
+    outY = q => (q.cx == null ? (q.side === 't' ? -12 : L.H + 12) : Z[q.side].j0);
+  // the line leaves the box on the side of its clamp with no row between
+  const outside = (io, o, row) => {
+    const up = io.input ? io.input.side !== 'b' : io.exit.side === 't';
+    return up ? o < 0 && row === 0 : o > 0 && row === n - 1;
+  };
   const used = new Map();
+  let reach = 1;
   // the clamps of a block stand in two rows one behind the other: the wire of the front row turns back past the one of the back row
   const taken = [
     ...new Set(W_.flatMap(w => [w.a, w.b]).filter(e => typeof e === 'string' && T.get(e) && T.get(e).bus))
@@ -987,9 +1197,37 @@ function rearPlan(L, W_, ctx, E, yM) {
     t.bus && c
       ? taken.filter(q => q.t.row === t.row && q.t.g === t.g && Math.abs(q.t.x - t.x) < 4 && q.c.y > c.y + 2).length
       : 0;
+  // how far a wire goes on out of its clamp before it turns back: the radius of the bend, as much as the gap between the rows gives (a clamp just opposite takes a half of it)
+  const turn = (key, t, yc, base, o, col) => {
+    const q = t.row + o,
+      my = Math.abs(yc - rowY[t.row]) + base;
+    if (q < 0 || q >= n) return 11;
+    if (L.rowsL[q].bar || L.rowsL[t.row].bar) return 0;
+    const top = Math.max(
+        0,
+        ...runs.filter(c => c.ri === (o > 0 ? q : t.row)).map(c => combsTop(c.ph, c.nx.length > 0))
+      ),
+      F = Math.abs(rowY[q] - rowY[t.row]) - my - 37 - (o > 0 ? Math.max(8, top) : 8),
+      opp = taken2.find(p => p.t.row === q && p.t.g === -o && Math.abs(p.t.x - t.x) < 4.4),
+      // the wires of one clamp turn back one behind the other
+      own = 5 * (wiresOf.get(key) - 1);
+    if (!opp) return Math.max(0, Math.min(12, F - own - 4)) * reach;
+    // the clamp opposite has its own way out: the rest of the gap is shared
+    const c = E.get(opp.e),
+      yo = c && c.w3 ? L.H - c.z : opp.t.y,
+      other = Math.max(col + (o < 0 ? 2.5 : 6), (o > 0 && opp.t.m ? over(opp.t.m.id) : 0) + 3),
+      room = Math.abs(yo - yc) - base - other - own - 5 * (wiresOf.get(opp.e) - 1);
+    return Math.max(0, Math.min(12, room / 2 - 2.6)) * reach;
+  };
+  const wiresOf = new Map();
+  for (const e of W_.flatMap(w => [w.a, w.b]))
+    if (typeof e === 'string' && T.get(e)) wiresOf.set(e, (wiresOf.get(e) || 0) + 1);
+  const taken2 = [...wiresOf.keys()].map(e => ({ e, t: T.get(e) }));
   const end = (e, other, mm) => {
-    if (typeof e !== 'string')
-      return e && e.exit ? { out: true, y: L.H + 12 } : e && e.input ? { out: true, y: -12 } : null;
+    if (typeof e !== 'string') {
+      const q = e && (e.exit || e.input);
+      return q ? { out: true, y: outY(q), x: q.cx } : null;
+    }
     const t = T.get(e);
     if (!t) return null;
     const o = t.g < 0 ? -1 : 1;
@@ -1001,22 +1239,26 @@ function rearPlan(L, W_, ctx, E, yM) {
       // how far the collar of the ferrule stands out of the clamp
       fr = lugOf('ferrule', mm).row,
       col = fr.l1 - fr.l2,
-      ap = yc + o * (Math.max(col + (o > 0 ? 2.5 : 6), up + 3) + 5 * (nth + behindIt(t, c))),
+      base = Math.max(col + (o > 0 ? 2.5 : 6), up + 3),
+      ap = yc + o * (base + turn(e, t, yc, base, o, col) + 5 * (nth + behindIt(t, c))),
       d = yM + (c ? c.y : 19) - (up ? COMB1.wire : 0);
     used.set(e, nth + 1);
     const io = typeof other === 'string' ? null : other;
     const x = c && c.w3 ? c.x + L.W / 2 : t.x;
     if (c && c.front) {
       const df = yM + c.y - col - FACE_BEND,
-        af = rowY[t.row] + o * (t.edge + 8 + 5 * nth);
+        af = rowY[t.row] + o * (t.edge + 14 + 5 * nth);
       return {
         x,
         y: yc,
         o,
         ap: af,
         face: true,
+        dOut: df,
         row: t.row,
-        straight: !!io && ((io.input && o < 0 && t.row === 0) || (io.exit && o > 0 && t.row === n - 1)),
+        straight: !!io && outside(io, o, t.row),
+        nth,
+        many: wiresOf.get(e) > 1,
         front: [
           [x, yc, df],
           [x, af, df]
@@ -1029,66 +1271,78 @@ function rearPlan(L, W_, ctx, E, yM) {
       o,
       ap,
       row: t.row,
-      straight: !!io && ((io.input && o < 0 && t.row === 0) || (io.exit && o > 0 && t.row === n - 1)),
-      dOut: L.rowsL[t.row].bar ? d : undefined,
+      straight: !!io && outside(io, o, t.row),
+      dOut: t.bus ? d : undefined,
+      nth,
+      many: wiresOf.get(e) > 1,
       front: [
         [x, yc, d],
-        ...(nth
-          ? [
-              [x, yc + o * 11, d],
-              [x, yc + o * 11, d - 4.6 * nth]
-            ]
-          : []),
-        [x, ap, d - 4.6 * nth]
+        [x, ap, d]
       ]
     };
   };
-  const list = W_.map(w => ({ a: end(w.a, w.b, wireSection(w, T)), b: end(w.b, w.a, wireSection(w, T)) })),
+  const lines = k => {
+    reach = k;
+    used.clear();
+    return W_.map((w, i) => ({
+      a: end(w.a, w.b, wireSection(w, T)),
+      b: end(w.b, w.a, wireSection(w, T)),
+      r: wireDia(wireSection(W_[i], T)) / 2
+    }));
+  };
+  const list = lines(1),
     ok = list.map(w => !!(w.a && w.b));
-  list.forEach((w, i) => (w.r = wireDia(wireSection(W_[i], T)) / 2));
-  const R = rearRoutes(
-    list.filter((_, i) => ok[i]),
-    {
-      rowY,
-      ...D,
-      x0: 5,
-      x1: L.W - 5,
-      yF: bars ? L.rowsL[L.rows - 1].y + 54 : null,
-      bar: row => !!L.rowsL[row].bar,
-      shut: L.rowsL
-        .filter(R => R.bar)
-        .flatMap(R =>
-          R.items.flatMap(it => [0, it.w * PW_MODW - INS].map(a => ({ x: L.x0 + it.x * PW_MODW + a, w: INS, y: R.y })))
-        ),
-      dOut: dp.yp - 22,
-      back: dp.yp,
-      yB: dp.yB,
-      cov: rowBodies(L)
-    }
-  );
+  const P = {
+    rowY,
+    ...D,
+    x0: 5,
+    x1: L.W - 5,
+    yF: bars ? L.rowsL[L.rows - 1].y + 54 : null,
+    bar: row => !!L.rowsL[row].bar,
+    shut: L.rowsL
+      .filter(R => R.bar)
+      .flatMap(R =>
+        R.items.flatMap(it => [0, it.w * PW_MODW - INS].map(a => ({ x: L.x0 + it.x * PW_MODW + a, w: INS, y: R.y })))
+      ),
+    dOut: dp.yp - 22,
+    back: dp.yp,
+    yB: dp.yB,
+    cov: rowBodies(L)
+  };
+  // over the cables at once; when that does not go without a crossing — where there is room, the bundle at the cables does the rest
+  // a wide turn at the clamps first, a narrower one where the wires do not get past one another
+  const sum = Q => Q.reduce((v, q) => v + q.bad, 0),
+    free = E => (E.out ? { ...E, x: undefined } : E);
+  let R = null,
+    c0 = 1e9,
+    tried = 0;
+  for (const [turnK, seed, fixed] of [
+    [1, 7, 1],
+    [1, 7, 0],
+    [0.4, 7, 1],
+    [0.4, 7, 0],
+    [0, 7, 1],
+    [0, 41, 0],
+    [0, 113, 1]
+  ]) {
+    const own = lines(turnK).filter((_, i) => ok[i]),
+      Q = rearRoutes(fixed ? own : own.map(w => ({ ...w, a: free(w.a), b: free(w.b) })), P, seed);
+    // (the narrow turns are seen on every clamp: only for what is worth it)
+    const c = sum(Q) + (1 - turnK) * 25;
+    if (c < c0 - 1e-6) [R, c0] = [Q, c];
+    // (a big panel and the open bars are not tried for long: the picture must not wait for seconds)
+    if (!sum(R) || sum(R) > 400 || ++tried >= (bars ? 2 : W_.length > 60 ? 4 : 7)) break;
+  }
   let k = 0;
   const all = list.map((_, i) => (ok[i] ? R[k++] : null));
   const ys = [...G.ys.slice(1, -1), rowY[n - 1] + 62].filter(y => y < L.H - 14);
   return { R: all, D, ties: rearTies(R, ys) };
 }
-/** Pieces of a bend of a wire and its sides: a wire is 3–6 mm thick, more is not seen (em1: 186 000 triangles of the wires of a small panel → 9 000). */
-const WIRE_BEND = 3,
-  WIRE_SIDES = 6;
-/**
- * The axis of a wire for drawing: the corners rounded by a few pieces.
- * @param {number[][]} pts corners of the route
- * @param {number} rad bend radius, mm
- * @returns {number[][]}
- */
-function wireAxis(pts, rad) {
-  const { pts: R, bends } = roundPath(pts, rad);
-  const skip = new Set();
-  for (const b of bends) {
-    const keep = Array.from({ length: WIRE_BEND + 1 }, (_, k) => b.a + Math.round(((b.b - b.a) * k) / WIRE_BEND));
-    for (let k = b.a; k <= b.b; k++) if (!keep.includes(k)) skip.add(k);
-  }
-  return R.filter((_, k) => !skip.has(k));
-}
+/** The sheath of a cable and the filler seen at its cut. */
+export const SHEATH = '#3d4248';
+const FILLER = '#b9bec4';
+/** Sides of a wire: it is 3–6 mm thick, more is not seen (em1: 186 000 triangles of the wires of a small panel → 9 000). */
+const WIRE_SIDES = 6;
 /**
  * A tube of a wire without the quality of the big pipes: n sides, one ring a point; two colours go by turns round the sides (the wire PE: the stripes run along the core and are seen from any side, no extra triangles).
  * @param {object} mb mesh builder
@@ -1097,7 +1351,7 @@ function wireAxis(pts, rad) {
  * @param {string[]} cols one colour or two
  * @param {number} n sides
  */
-function wireTube(mb, P, r, cols, n) {
+export function wireTube(mb, P, r, cols, n) {
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
     unit = v => {
       const l = Math.hypot(v[0], v[1], v[2]) || 1;
@@ -1151,42 +1405,48 @@ function wireTube(mb, P, r, cols, n) {
 export function wires3D(mb, L, z0, yM, stage = 'near') {
   const H = L.H,
     near = stage !== 'mid';
-  const { paths, lugs, ties } = wirePaths3D(L, z0, yM);
-  for (const { w, pts, ta, tb, r } of paths) {
+  const { paths, lugs, ties, cables, straps } = wirePaths3D(L, z0, yM);
+  for (const { w, pts, R, k, r } of paths) {
     const core = panelCoreOf(w),
       C = PANEL_CORE[core];
     mb.tag(`Провод ${core}${w.man != null ? ' (свой)' : ''}`);
     // PE: yellow stripes along the green core (the drawing — green dashes), near the camera only
-    wireTube(mb, near ? wireAxis(pts, 7) : pts, r, near && C.alt ? [C.col, C.alt] : [C.col], near ? WIRE_SIDES : 3);
-    // the outgoing / incoming cable sheath through the gland
-    if ((!ta || !tb) && w.c === 'L') {
-      // the sheath of the cable through the gland (one per line, round its cores)
-      const q = !ta ? pts[0] : pts[pts.length - 1];
-      const up = q[2] > z0 + H / 2 ? 1 : -1;
-      mb.tag('Кабель (оболочка)');
-      wireTube(
-        mb,
-        [
-          [q[0] + 4, q[1], q[2] - up * 4],
-          [q[0] + 4, q[1], q[2] + up * 60]
-        ],
-        5,
-        ['#4a5058'],
-        near ? 8 : 4
-      );
-    }
+    wireTube(
+      mb,
+      near ? R : wireCurve(pts, 2 * r, Math.abs(k), 2, k > 0).pts,
+      r,
+      near && C.alt ? [C.col, C.alt] : [C.col],
+      near ? WIRE_SIDES : 3
+    );
+  }
+  // the cables: the sheath comes through its entry and is cut, the cores fan out to the clamps
+  mb.tag('Кабель (оболочка)');
+  for (const c of cables) {
+    wireTube(mb, wireCurve(c.pts, 2 * c.r, 3, near ? 4 : 2).pts, c.r, [SHEATH], near ? 8 : 4);
+    if (!near) continue;
+    // the face of the cut
+    const [x, d, e] = c.pts[0],
+      up = c.side === 't' ? 1 : -1;
+    const P = Array.from({ length: 8 }, (_, k) => [
+      x + c.r * Math.cos((k * Math.PI) / 4),
+      d + c.r * Math.sin((k * Math.PI) / 4),
+      e - up * 0.05
+    ]);
+    for (let k = 1; k < 7; k++) up > 0 ? mb.tri3(FILLER, P[0], P[k + 1], P[k]) : mb.tri3(FILLER, P[0], P[k], P[k + 1]);
   }
   if (!near) return;
   // the lugs and the ties of the bundles: small parts, near the camera only
   mb.lod('n');
   if (ties.length) mb.tag('Стяжка кабельная');
   for (const t of ties) mb.box(t.x0, t.d - 2.9, t.z - 1.3, t.x1, t.d + 2.6, t.z + 1.3, '#2b2f35');
+  for (const t of straps)
+    mb.box(t.x - 1.4 - L.W / 2, t.d0, z0 + H - t.y1, t.x + 1.4 - L.W / 2, t.d1, z0 + H - t.y0, '#2b2f35');
   for (const l of lugs) ferrule3D(mb, l.tip, l.up, l.row, l.front);
   mb.lod('');
 }
 
 /** The closest points of two segments in 3D: { d, p (on the first), q (on the second) } (Ericson, «Real-Time Collision Detection», 5.1.9). */
-function segDist3(p1, q1, p2, q2) {
+export function segDist3(p1, q1, p2, q2) {
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const d1 = sub(q1, p1),
@@ -1270,11 +1530,21 @@ function wireTouch(A, B, rough, m = 0, ign = null) {
   const shared = keys(A)
     .filter(k => keys(B).includes(k))
     .map(k => (A.w.a === k ? A.R[0] : A.R[A.R.length - 1]));
+  // the segments whose boxes are apart are not measured
+  const apart = (p, q, u, v) => {
+    for (let k = 0; k < 3; k++)
+      if (Math.min(p[k], q[k]) > Math.max(u[k], v[k]) + lim || Math.max(p[k], q[k]) < Math.min(u[k], v[k]) - lim)
+        return true;
+    return false;
+  };
   for (let s = 0; s + 1 < a.length; s++)
     for (let t = 0; t + 1 < b.length; t++) {
+      if (apart(a[s], a[s + 1], b[t], b[t + 1])) continue;
       const c = segDist3(a[s], a[s + 1], b[t], b[t + 1]);
       if (c.d >= lim) continue;
-      if (shared.some(e => Math.hypot(c.p[0] - e[0], c.p[1] - e[1], c.p[2] - e[2]) < 30)) continue;
+      // (on their way to the back two wires of one clamp may lean on one another)
+      const by = shared.map(e => [Math.hypot(c.p[0] - e[0], c.p[2] - e[2]), Math.abs(c.p[1] - e[1])]);
+      if (by.some(([u, v]) => Math.hypot(u, v) < 30 || (u < 30 && c.d > 0.8 * lim))) continue;
       if (ign && ign(c.p)) continue;
       return c;
     }
@@ -1339,8 +1609,8 @@ function panelBoxes(L, yM, z0 = 0) {
           boxes.push({
             kind: 'bus',
             n,
-            lo: [X0, f - (q ? 33 : 29), zr - (q ? 11 : 9)],
-            hi: [X0 + it.s.w, f, zr + (q ? 14 : 17)]
+            lo: [X0, f - (q ? 33 : 29), zr - (q ? (it.s.flip ? 14 : 11) : 9)],
+            hi: [X0 + it.s.w, f, zr + (q ? (it.s.flip ? 11 : 14) : 17)]
           });
         }
         continue;
@@ -1355,6 +1625,41 @@ function panelBoxes(L, yM, z0 = 0) {
   });
   return boxes;
 }
+/** The curves of the last panels by their corners: the picture, the check and the list ask for the same ones. */
+const BEND_MEMO = new Map();
+/**
+ * The smooth curves of the wires (`wireCurve`): as large radii as the legs allow, smaller ones only for the wires that would touch another one or a part. Writes R — the axis, k — the radius in
+ * diameters, rmin — the least radius of the wire, mm.
+ */
+function bendAll(paths, boxes, ign) {
+  const key = JSON.stringify(paths.map(p => [p.pts, p.r]));
+  let ks = BEND_MEMO.get(key);
+  const lay = (p, k) => {
+    const c = wireCurve(p.pts, 2 * p.r, Math.abs(k), 6, k > 0);
+    Object.assign(p, { R: c.pts, k, rmin: c.rmin, rat: c.at });
+  };
+  paths.forEach((p, i) => lay(p, ks ? ks[i] : BEND_STEPS[0]));
+  if (ks) return;
+  let look = paths.map((_, i) => i);
+  for (let step = 1; step < BEND_STEPS.length && look.length; step++) {
+    const bad = new Set();
+    for (const i of look) {
+      for (let j = 0; j < paths.length; j++)
+        if (j !== i && wireTouch(paths[i], paths[j], false, 0.4, ign)) {
+          bad.add(i);
+          bad.add(j);
+        }
+      if (boxHits(paths[i], boxes, false).length) bad.add(i);
+    }
+    look = [...bad];
+    for (const i of look) lay(paths[i], BEND_STEPS[step]);
+  }
+  ks = paths.map(p => p.k);
+  if (BEND_MEMO.size > 7) BEND_MEMO.delete(BEND_MEMO.keys().next().value);
+  BEND_MEMO.set(key, ks);
+}
+/** The radii tried, in diameters of the wire; below zero — with the narrow hairpins left (`wireCurve`). */
+const BEND_STEPS = [7, -7, -5, -4, -3, -BEND_MIN];
 /** The boxes a wire passes through: [{ kind, n, at }]. */
 function boxHits(P, boxes, rough) {
   const out = [];
@@ -1395,7 +1700,7 @@ function pathsClash({ paths, boxes, inChannel }) {
   const out = [];
   for (let i = 0; i < paths.length; i++)
     for (let j = i + 1; j < paths.length; j++) {
-      const c = wireTouch(paths[i], paths[j], true, 0.4, inChannel);
+      const c = wireTouch(paths[i], paths[j], false, 0.4, inChannel);
       if (c)
         out.push({
           kind: 'wire',
@@ -1406,7 +1711,7 @@ function pathsClash({ paths, boxes, inChannel }) {
         });
     }
   for (const P of paths)
-    for (const h of boxHits(P, boxes, true))
+    for (const h of boxHits(P, boxes, false))
       out.push({ kind: h.kind, a: name(P), b: h.n, msg: `${name(P)} × ${h.n}`, at: h.at });
   return out;
 }
@@ -1419,7 +1724,7 @@ function pathsClash({ paths, boxes, inChannel }) {
  */
 function panelFrontCross(L = panelLayout()) {
   const { yM } = panelDepths(L),
-    { paths, rear } = wirePaths3D(L, 0, yM),
+    { paths, rear, hide } = wirePaths3D(L, 0, yM),
     CH = panelChannels(L),
     runs = panelCombRuns(L),
     ys = CH.ys,
@@ -1447,7 +1752,10 @@ function panelFrontCross(L = panelLayout()) {
   const items = rowBodies(L);
   const behind = (x, y, p, q) =>
     rear && (p[2] > rear.h - 3 || q[2] > rear.h - 3) && items.some(b => x > b[0] && x < b[1] && y > b[2] && y < b[3]);
-  const hid = (x, y) => panelDuct() && x >= CH.x0 && x <= CH.x1 && CH.ducts.some(d => Math.abs(y - d) <= 14.6);
+  // behind the tied bundle at the cables
+  const bundle = (x, y) => underBundle(hide, x, y);
+  const hid = (x, y) =>
+    bundle(x, y) || (panelDuct() && x >= CH.x0 && x <= CH.x1 && CH.ducts.some(d => Math.abs(y - d) <= 14.6));
   for (let i = 0; i < F.length; i++)
     for (let j = i + 1; j < F.length; j++) {
       const ea = [paths[i].w.a, paths[i].w.b],

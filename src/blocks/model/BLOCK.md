@@ -52,7 +52,7 @@
 | `dimOwn` | `src/core/document.js` | drafting (1) |
 | `dimStyle` | `src/core/document.js` | shell (2), view2d (1) |
 | `docFont` | `src/core/document.js` | drafting (2), shell (1) |
-| `documentState` | `src/core/document.js` | plumbing (17), electrical (10), building (8), shell (8), hvac (6), mep (6), finishes (5), samples (5), view3d (5), agent (2), io (2), view2d (2), views (2), checks (1), network (1), routing (1), spec (1) |
+| `documentState` | `src/core/document.js` | plumbing (17), electrical (10), building (8), shell (8), hvac (6), mep (6), finishes (5), samples (5), view3d (5), views (3), agent (2), io (2), view2d (2), checks (1), network (1), routing (1), spec (1) |
 | `docView` | `src/core/document.js` | shell (3), views (3), view2d (2), drafting (1), io (1) |
 | `elemVis` | `src/core/document.js` | view3d (1) |
 | `ensureLayer` | `src/core/document.js` | building (13), hvac (7), furniture (6), electrical (4), finishes (4), samples (4), views (4), drafting (3), io (3), network (3), commands (2), plumbing (2), agent (1), assembly (1), heating (1), mep (1), shell (1) |

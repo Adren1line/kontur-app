@@ -45,14 +45,29 @@ export function rearDepths(yFl, yB, bars = false) {
 const facing = (p, q) =>
   p.o === 1 && q.o === -1 && q.row === p.row + 1 && !p.face && !q.face && Math.abs(p.x - q.x) < 9;
 /** What a place costs: a touch in the layer, a crossing in sight, a mm of a run in sight, the half of the row behind the rail, a shift from the clamp (per pitch). */
-const COST = { touch: 20, cross: 4, mm: 0.03, half: 0.4, shift: 0.02, deep: 0.05, fore: 2, tight: 0.3 };
+const COST = {
+  // past the way of another wire from its clamp to the back: avoided where there is another place (no search for it — it often stays)
+  leg: 1.5,
+  touch: 20,
+  cross: 4,
+  mm: 0.03,
+  half: 0.4,
+  shift: 0.02,
+  deep: 0.05,
+  fore: 2,
+  tight: 0.3,
+  steep: 0.6,
+  pair: 1.5
+};
 /** The gap between two wires, mm (the check of the panel takes 0.35). */
 const REAR_GAP = 0.4;
 /** Passes over all the wires, then the tries to make room for the wires that still touch or cross. */
 const PASSES = 3,
   TRIES = 100;
-/** The last routes: the picture, the check and the list of the panel ask for the same ones. */
-const REAR_MEMO = { key: '', out: null };
+/** The layer of a piece that goes from the clamp to the back: it is in the way of every trunk and run. */
+const REAR_LEG = 9;
+/** The last routes by their data: the picture, the check and the list of the panel ask for the same ones. */
+const REAR_MEMO = new Map();
 /** The bodies in front of the wires as a map of 1 mm: { at(x, y) — hidden, bare(x0, x1, y) — mm of a run in sight }. */
 function coverMap(cov) {
   const X = Math.ceil(Math.max(0, ...cov.map(b => b[1]))) + 1,
@@ -89,9 +104,10 @@ function coverMap(cov) {
  * @param {{rowY: number[], h: number, v: number, x0: number, x1: number, dOut: number, back: number, yB: number, yF: number|null, bar: (function(number): boolean), shut: {x: number, w: number, y: number}[], cov: number[][]}} P
  *   rowY — the axes of the rails, x0…x1 — the walls of the box, dOut — the depth of a line straight out of the box, back — the back of the rails, yB — the back of the box, bar(row) — the row is an open bar,
  *   yF — the gap under the last rail when there are open bars under it: a line may go on in front of them from there, shut — the insulators of the bars no trunk goes through, cov — the bodies of the devices that hide the back of the box [x0, x1, y0, y1]
- * @returns {{pts: number[][], trunk: {x: number, y0: number, y1: number}|null}[]}
+ * @param {number} [seed] of the tries: another one — another result
+ * @returns {{pts: number[][], trunk: {x: number, y0: number, y1: number}|null, bad: number}[]} bad — what a wire that touches or crosses another one in sight costs
  */
-export function rearRoutes(list0, P) {
+export function rearRoutes(list0, P, seed = 7) {
   // a wire that comes to an open bar from above hooks into its clamp from below: in front of the bars, from the gap under the last rail
   const last = P.rowY.length - 1 - P.rowY.filter((_, q) => P.bar && P.bar(q)).length,
     hook = (E, o) => {
@@ -133,8 +149,8 @@ export function rearRoutes(list0, P) {
     E.x = x;
     E.front.slice(-2).forEach(p => (p[0] = x));
   }
-  const key = JSON.stringify([list, P, P.rowY.map((_, r) => !!(P.bar && P.bar(r)))]);
-  if (REAR_MEMO.key === key) return REAR_MEMO.out;
+  const key = JSON.stringify([seed, list, P, P.rowY.map((_, r) => !!(P.bar && P.bar(r)))]);
+  if (REAR_MEMO.has(key)) return REAR_MEMO.get(key);
   const map = coverMap(P.cov);
   // the pieces of the placed wires seen from the front: up — upright, p — its place across, lo…hi, l — the layer (3 — over the open bars, 2 — the runs, 1 — the trunks, 0 — in front), r — the radius
   const segs = list.map(() => []),
@@ -143,8 +159,19 @@ export function rearRoutes(list0, P) {
   const seg = (up, p, a, b, l, r) => ({ up, p, lo: Math.min(a, b), hi: Math.max(a, b), l, r });
   /** What two pieces cost together. */
   const meet = (s, o) => {
+    if (s.l === REAR_LEG || o.l === REAR_LEG) {
+      const [g, q] = s.l === REAR_LEG ? [s, o] : [o, s];
+      if (q.l !== 1 && q.l !== 2) return 0;
+      const a = g.r + q.r + REAR_GAP,
+        [across, y] = q.up ? [q.p - g.p, g.lo] : [q.p - g.lo, g.p];
+      return Math.abs(across) < a && y > q.lo - a && y < q.hi + a ? (Math.abs(across) < 2 ? 2 : 1) * COST.leg : 0;
+    }
     if (s.up === o.up)
-      return s.l && s.l === o.l && s.hi > o.lo - 3 && s.lo < o.hi + 3 && Math.abs(s.p - o.p) < s.r + o.r + REAR_GAP
+      return s.l &&
+        s.l === o.l &&
+        s.hi > o.lo - 3 &&
+        s.lo < o.hi + 3 &&
+        Math.abs(s.p - o.p) < s.r + o.r + REAR_GAP + (s.l === 3 ? 0.6 : 0)
         ? COST.touch
         : 0;
     const h = s.up ? o : s,
@@ -157,8 +184,9 @@ export function rearRoutes(list0, P) {
       return 0;
     }
     if (v.p <= h.lo || v.p >= h.hi || h.p <= v.lo || h.p >= v.hi) return 0;
-    if (h.l && v.l && near > P.v - P.h + 0.05) return P.v - P.h < WIDE ? COST.tight : COST.touch;
-    return map.at(v.p, h.p) ? 0 : COST.cross;
+    const seen = map.at(v.p, h.p) ? 0 : COST.cross;
+    if (h.l && v.l && near > P.v - P.h + 0.05) return P.v - P.h < WIDE ? COST.tight + seen : COST.touch;
+    return seen;
   };
   // what a piece costs among the placed ones; past `max` nobody asks
   const price = (S, i, max = 1e9) => {
@@ -199,8 +227,11 @@ export function rearRoutes(list0, P) {
     if (deep) for (let z = -3; z <= 3; z++) L.push([P.rowY[row] + z * REAR_PITCH, COST.half / 2, true]);
     return L;
   };
-  const front = (E, r) =>
-    E.front.slice(1).map((p, k) => seg(true, p[0], E.front[k][1], p[1], E.cut && k > E.front.length - 3 ? 3 : 0, r));
+  const front = (E, r) => [
+    ...E.front.slice(1).map((p, k) => seg(true, p[0], E.front[k][1], p[1], E.cut && k > E.front.length - 3 ? 3 : 0, r)),
+    // the wire goes through between two devices to the back
+    seg(true, E.x, E.ap, E.ap, REAR_LEG, r)
+  ];
   // over the open bars: a line leaves the box in front of them, as the lines of the last row do
   const fore = P.yF != null;
   // the short wires between two clamps one under the other: only while no two of them cross
@@ -226,7 +257,7 @@ export function rearRoutes(list0, P) {
       });
     if (t.out && e.straight)
       return done(
-        [...e.front, [e.x, t.y, e.dOut ?? P.dOut]],
+        [...(e.face ? e.front : e.front.slice(0, 1)), [e.x, t.y, e.dOut ?? P.dOut]],
         fore && !bar(e.row) && t.y > P.yF
           ? [seg(true, e.x, e.front[0][1], P.yF, 0, r), seg(true, e.x, P.yF, t.y, 3, r)]
           : [seg(true, e.x, e.front[0][1], t.y, 0, r)],
@@ -270,22 +301,39 @@ export function rearRoutes(list0, P) {
       return c;
     };
     // the rises from the clamps do not depend on the trunk: counted once
-    const rises = new Map();
+    const rises = new Map([e, t].map(E => [E, { at: null, 1: new Map(), 2: new Map() }]));
     const rise = (E, y, l) => {
-      const k = `${E.x}|${E.ap}|${y}|${l}`;
-      let c = rises.get(k);
-      if (c === undefined) rises.set(k, (c = price([seg(true, E.x, E.ap, y, l, r)], i)));
+      const q = rises.get(E),
+        kept = q[l].get(y);
+      if (kept !== undefined) return kept;
+      if (!q.at) {
+        q.at = [];
+        for (let j = 0; j < segs.length; j++)
+          if (j !== i)
+            for (const o of segs[j])
+              if (o.up ? Math.abs(o.p - E.x) < 7 : o.lo < E.x + 7 && o.hi > E.x - 7) q.at.push(o);
+      }
+      const H = seg(true, E.x, E.ap, y, l, r);
+      let c = 0;
+      for (const o of shut) if (H.p > o.x0 && H.p < o.x1 && H.hi > o.y0 && H.lo < o.y1) c += COST.touch;
+      for (const o of q.at) c += meet(H, o);
+      q[l].set(y, c);
       return c;
     };
     // the way from the clamp E to the trunk x: behind a row (`rows`), the points and the pieces
     const side = (E, x, rows, max) => {
-      if (Math.abs(x - E.x) < 0.1) return { c: 0, y: E.ap, pts: [[x, E.ap, dv]], S: [] };
+      if (Math.abs(x - E.x) < 0.1) return { c: E.many && !E.nth ? COST.pair : 0, y: E.ap, pts: [[x, E.ap, dv]], S: [] };
       let best = null;
       for (const [row, on] of rows)
         for (const [y, c1, deep] of lanes(row, on ? -E.o : E.o, clear))
           for (const v of deep || on ? (clear ? [true, false] : [true]) : [false, true]) {
             // past the rail the wire goes in the deeper layer first
-            const c0 = c1 + (v === (deep || on) ? 0 : COST.deep);
+            const c0 =
+              c1 +
+              (v === (deep || on) ? 0 : COST.deep) +
+              (Math.abs(y - E.ap) < 18 ? COST.steep : 0) +
+              // two wires of one clamp: the one that turns back farther out goes deeper
+              (E.many && v !== E.nth > 0 ? COST.pair : 0);
             const top = best ? best.c : max;
             let c = c0 + rise(E, y, v ? 1 : 2);
             if (c >= top) continue;
@@ -309,12 +357,20 @@ export function rearRoutes(list0, P) {
     };
     // behind its own row or, when the wire goes that way, behind any of the next ones
     const rowsE = [[e.row, false]];
-    if (e.o === dir && !bar(e.row))
+    // (not past the clamp just opposite: its wire goes to the back there)
+    const facingIt = list.some(
+      (q, j) =>
+        j !== i &&
+        [q.a, q.b].some(E => !E.out && !E.cut && E.row === e.row + e.o && E.o === -e.o && Math.abs(E.x - e.x) < 2)
+    );
+    if (e.o === dir && !bar(e.row) && !facingIt)
       for (let q = e.row + dir; P.rowY[q] !== undefined && !bar(q) && (q - (t.row ?? 99 * dir)) * dir <= 0; q += dir)
         rowsE.push([q, true]);
     let best = null;
-    for (const x of new Set(t.out ? near(e.x) : [e.x, t.x, ...near(t.x), ...near(e.x)])) {
-      const k = Math.min(Math.abs(x - e.x), t.out ? 1e9 : Math.abs(x - t.x)) / REAR_PITCH;
+    for (const x of new Set(
+      t.out ? (t.x == null ? near(e.x) : [t.x, ...near(e.x), ...near(t.x)]) : [e.x, t.x, ...near(t.x), ...near(e.x)]
+    )) {
+      const k = Math.min(Math.abs(x - (t.x ?? e.x)), t.out ? 1e9 : Math.abs(x - t.x)) / REAR_PITCH;
       let c = COST.shift * k;
       const top = best ? best.c : 1e9;
       if (c >= top) continue;
@@ -368,9 +424,9 @@ export function rearRoutes(list0, P) {
     list.map((_, j) => j).filter(j => j !== i && segs[i].some(s => segs[j].some(o => meet(s, o) >= COST.cross)));
   const cost = i => price(segs[i], i);
   let bad = order.filter(i => cost(i) >= COST.cross),
-    rnd = 7;
+    rnd = seed;
   const rand = n => (rnd = (rnd * 1103515245 + 12345) & 0x7fffffff) % n;
-  for (let k = 0; k < TRIES && bad.length; k++) {
+  for (let k = 0, idle = 0; k < TRIES && bad.length && idle < (bad.length > 20 ? 6 : 30); k++, idle++) {
     const i = bad[rand(bad.length)],
       kept = segs.slice(),
       outs = out.slice(),
@@ -399,11 +455,15 @@ export function rearRoutes(list0, P) {
     for (const j of [i, ...seq]) lay(j);
     const c1 = sum();
     if (c1 > c0 + 1e-6) for (const j of set) [segs[j], out[j]] = [kept[j], outs[j]];
-    else if (c1 < c0 - 1e-6) bad = order.filter(j => cost(j) >= COST.cross);
+    else if (c1 < c0 - 1e-6) ((idle = 0), (bad = order.filter(j => cost(j) >= COST.cross)));
   }
-  REAR_MEMO.key = key;
-  REAR_MEMO.out = out.map(r => ({ pts: r.pts, trunk: r.trunk }));
-  return REAR_MEMO.out;
+  const res = out.map((r, i) => {
+    const c = cost(i);
+    return { pts: r.pts, trunk: r.trunk, bad: c >= COST.cross ? c : 0 };
+  });
+  if (REAR_MEMO.size > 7) REAR_MEMO.delete(REAR_MEMO.keys().next().value);
+  REAR_MEMO.set(key, res);
+  return res;
 }
 /**
  * The cable ties: a strap round every bundle of trunks (two and more side by side) in each gap between the rows and under the last row.

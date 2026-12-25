@@ -8,6 +8,8 @@
  * itself here with profileSource(), so the building and plumbing blocks use profiles without importing the catalog.
  * Units: mm; the axes of a section are the axes of the model (axis: 'z' — the bar runs along Z, the section lies in X–Y).
  */
+import { meshState } from './mesh.js';
+
 /** Source of the models (set by catalog/model-lib.js): info(id) — record of the database, model(id) — decoded model or null, put — places parts, def(brand, type) — id of the default model. */
 const SRC = {
   info: () => null,
@@ -107,8 +109,10 @@ export function profileExtrude(mb, id, map, s0, s1, opt = {}) {
     const a = ch.v[i * 3 + iu];
     return [wd && a ? a + (a > 0 ? wd : -wd) : a, ch.v[i * 3 + iv]];
   };
-  const lod0 = opt.far && mb.lod ? mb.lod() : null;
-  if (opt.far && mb.lod && !lod0) mb.lod('n');
+  const lod0 = opt.far && mb.lod ? mb.lod() : null,
+    // a phone (meshState.lite) builds no near-only part: the section itself (12–40 points) is drawn at any distance, without the far box
+    split = !!(opt.far && mb.lod && !lod0 && !meshState.lite);
+  if (split) mb.lod('n');
   mb.smooth(!opt.flat);
   mb.tag(opt.tag || ch.tag);
   for (const L of pr.loops)
@@ -140,7 +144,7 @@ export function profileExtrude(mb, id, map, s0, s1, opt = {}) {
     }
   }
   mb.smooth(false);
-  if (opt.far && mb.lod && !lod0) {
+  if (split) {
     // the stand-in for the far view: the box of the section along the whole run (the faces turn with the same flip as the bar)
     let u0 = Infinity,
       u1 = -Infinity,

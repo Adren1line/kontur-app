@@ -40,7 +40,7 @@ Engineering reference data: cables, breakers, laying methods, device kinds, grou
 | `GPAL` | 134 | э | (shell 1) |
 | `defaultElec` | 146 | э | (samples 1) |
 | `defaultVent` | 159 | э | (agent 1, samples 1) |
-| `groupOf` | 172 | э | (electrical 5, commands 1, hvac 1, view2d 1) |
+| `groupOf` | 172 | э | (electrical 6, commands 1, hvac 1, view2d 1) |
 | `ensureGroup` | 183 | э | (shell 2, commands 1) |
 | `sysOf` | 190 | э | (hvac 8, electrical 2, view2d 1, view3d 1) |
 | `secParse` | 193 | э | (agent 1, commands 1, shell 1) |

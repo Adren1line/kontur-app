@@ -125,7 +125,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 1348 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 1350 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 327 | Command line: log, prompt, input parsing, history |
@@ -170,7 +170,7 @@
 | `src/ui/wall-types-dialog.js` | 983 | Wall types dialog |
 | `src/ui/workspaces.js` | 540 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 44 модулей, 17931 строк.
+Итого: 44 модулей, 17933 строк.
 <!-- auto:end -->
 
 ## Инварианты

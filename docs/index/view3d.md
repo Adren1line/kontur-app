@@ -50,7 +50,7 @@ Builds three.js objects for entities and keeps the 3D scene in sync with the mod
 | `buildDoor3` | 468 | э | (building 1) |
 | `doorMove` | 564 | — | The motion of a leaf for the opening animation (open-anim.js): the leaf with everything on it (group l.gid) goes by leafRot, the same funct… |
 | `devMeshesGeneric` | 578 | — |  |
-| `disposeObj` | 680 | э | (shell 3, views 2, building 1, mep 1) |
+| `disposeObj` | 680 | э | (shell 3, views 3, building 1, mep 1) |
 | `sync3DSoon` | 688 | э | (shell 1) |
 | `sync3D` | 700 | э | (shell 4, views 3, building 1, drafting 1, mep 1, plumbing 1) |
 | `sync3DBusy` | 707 | э | True while a sliced pass is still building (shell 1) |
@@ -130,7 +130,7 @@ Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cu
 | `cullBox` | 597 | — | World box of an object (padded: parts that swing out of it — a door leaf, a drawer — stay inside), cached until its transform or child coun… |
 | `cullOutside` | 639 | — | Hides the element objects (children of the scene's top groups: the model root, the extra groups of the views) whose box lies wholly on the… |
 
-### src/blocks/view3d/index.js (94 строк)
+### src/blocks/view3d/index.js (95 строк)
 
 Публичный API блока view3d; генерируется tools/imports.js — не править вручную
 
@@ -263,7 +263,7 @@ three.js scene, materials, mesh groups, 3D view state
 | `spotReach` | 316 | — | Distance (mm, to the sphere of the cell) up to which a stage of a three-stage detail is drawn: s — its size (mm) without the bounds of lodR… |
 | `spotSphere` | 321 | — | World sphere {p, r} of the cell of a three-stage detail (userData.lodQ), cached as lodSphere |
 | `lodSphere` | 331 | — | World sphere {p, r} of a mesh cell of a group (cached; the objects are rebuilt when they move) |
-| `lodApply` | 350 | в | Shows the near or the far parts of every object by their size on the screen (LOD_PX, see above) |
+| `lodApply` | 350 | э | Shows the near or the far parts of every object by their size on the screen (LOD_PX, see above) (views 1) |
 | `lazyMore` | 425 | — | After a lodApply that left lazy parts unbuilt (the budget ran out): the next portion after a frame |
 | `lazyApply` | 433 | — |  |
 | `lazyPart` | 464 | э | Adds a lazy part to a group from meshGroup: gen() returns the positions (smooth shading), c / r — the centre and the radius of the piece (electrical 1) |

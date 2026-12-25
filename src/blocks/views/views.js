@@ -1002,6 +1002,8 @@ const VPRESET = {
   xray: { gkl: 'ghost', finish: 'ghost', tape: 'ghost', ins: 'ghost', struct: 'ghost' },
   mep: { gkl: 'ghost', ins: 'off', finish: 'ghost', tape: 'off', struct: 'ghost', furn: 'ghost', ceil: 'ghost' }
 };
+/** A preset of the composition of the 3D view (all / frame / nosheet / xray / mep) as {category: 'ghost' | 'off'}; null — no such preset or nothing to hide. */
+export const catPreset = id => (VPRESET[id] && Object.keys(VPRESET[id]).length ? VPRESET[id] : null);
 export function bindCats(root, cfg, after) {
   const cats = cfg.cats || (cfg.cats = {});
   root.querySelectorAll('[data-vc]').forEach(

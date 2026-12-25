@@ -135,6 +135,7 @@ import {
   wireRoute,
   wireZRange
 } from '../blocks/electrical/index.js';
+import { initPanelEntries } from '../blocks/electrical/panel-entries.js';
 import {
   FG_PROFILES,
   facePath,
@@ -1195,6 +1196,7 @@ initSkins();
 initLayoutView();
 initVentTerminals();
 initJunctionBoxes();
+initPanelEntries();
 initLedPorts();
 initMepDialog();
 initImport();

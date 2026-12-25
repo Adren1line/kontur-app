@@ -61,7 +61,7 @@ floor-outlets.js: напольные выходы — электрические
 | `FAMS` | `src/blocks/routing/engineering-data.js` | samples (4), hvac (2), agent (1), commands (1), electrical (1), plumbing (1), shell (1) |
 | `flowHooks` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `GPAL` | `src/blocks/routing/engineering-data.js` | shell (1) |
-| `groupOf` | `src/blocks/routing/engineering-data.js` | electrical (5), commands (1), hvac (1), view2d (1) |
+| `groupOf` | `src/blocks/routing/engineering-data.js` | electrical (6), commands (1), hvac (1), view2d (1) |
 | `LP` | `src/blocks/routing/engineering-data.js` | plumbing (13), hvac (7), building (4), furniture (3), heating (1) |
 | `METHODS` | `src/blocks/routing/engineering-data.js` | electrical (5), commands (1), shell (1) |
 | `methodZ` | `src/blocks/routing/engineering-data.js` | electrical (3), shell (3), commands (1) |

@@ -12,7 +12,29 @@ import { KIND_CAT, WCAT, isDedicated, wcatColor, wireLoad } from './wire-colors.
 import { switchKeys } from './wiring.js';
 
 /* ---------- cables, corrugation, colours by purpose ---------- */
-const CAB_OD = { '3×1,5': 8.6, '3×2,5': 9.8, '3×4': 11.2, '3×6': 12.5, '5×2,5': 11.6, UTP: 6.2, 'RG-6': 7.0 }; // наружный Ø, мм (ориентир.)
+// outer diameter, mm: the first five — the values the project has always had; the rest — ВВГнг(А)-LS 0,66 кВ, the catalogue «Цветлит», p. 54–55 (ГОСТ 31996-2012)
+const CAB_OD = {
+  '3×1,5': 8.6,
+  '3×2,5': 9.8,
+  '3×4': 11.2,
+  '3×6': 12.5,
+  '5×2,5': 11.6,
+  '3×10': 14.5,
+  '3×16': 18.7,
+  '4×1,5': 9.2,
+  '4×2,5': 10.1,
+  '4×4': 11.7,
+  '4×6': 12.9,
+  '4×10': 15.8,
+  '4×16': 20.4,
+  '5×1,5': 10.0,
+  '5×4': 12.8,
+  '5×6': 14.1,
+  '5×10': 17.4,
+  '5×16': 22.3,
+  UTP: 6.2,
+  'RG-6': 7.0
+};
 export function cableOD(c) {
   c = String(c);
   for (const k in CAB_OD) if (c.includes(k)) return CAB_OD[k];

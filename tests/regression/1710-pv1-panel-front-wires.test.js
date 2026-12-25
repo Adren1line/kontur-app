@@ -128,7 +128,8 @@ setTimeout(() => {
     };
     // the first layout of pv1 (acceptance 2026-12-20: «пучки слишком разрежены и петляют вокруг всего щита»): the total length of the wires and the area
     // of the drawing must not grow back (mm, mm²)
-    const BEFORE = { flat: [7347, 121353], house: [7347, 121353], villa: [17521, 247585], modern: [17521, 247585] };
+    // (em5: every core goes to the cable of its line, not straight down «в никуда» — the wires are longer, the drawing is not bigger)
+    const BEFORE = { flat: [8100, 121353], house: [8100, 121353], villa: [17521, 247585], modern: [17521, 247585] };
     const wireLen = plan =>
       plan.wires.reduce(
         (a, q) =>
@@ -139,6 +140,8 @@ setTimeout(() => {
     for (const kind of ['flat', 'house', 'villa', 'modern']) {
       sample(kind);
       documentState.docVer++;
+      // the cables from below (em5: by themselves the terminals stand on the side of the cables)
+      S.x.panel.lineSide = 'b';
       if (!S.x.panel.mods.length) buildPanel();
       const L = panelLayout();
       const plan = pfPlan(L);
@@ -159,10 +162,11 @@ setTimeout(() => {
         plan.laneH.every(hs => hs.every(h => h <= maxSw + 0.5 + 1e-9 && h >= 1.7 - 1e-9)),
         kind + ': every lane is a wire and 0.5 mm'
       );
+      // (em5: the input comes from above to its own cable and may step aside over the row; a cable from above — to its lines too)
       // the lines out of the groups go down to the exit by the shortest way: never up through the gutter above the rows
       const yTop = plan.rowY[0] - 45;
       ok(
-        plan.wires.filter(q => q.b === 'out' || q.a === 'out').every(q => q.pts.every(p => p[1] >= yTop || p[1] < 30)),
+        plan.wires.filter(q => q.b === 'out' && q.pts[q.pts.length - 1][1] > yTop).every(q => q.pts.every(p => p[1] >= yTop || p[1] < 30)),
         kind + ': no line out goes round the top'
       );
       // single-phase panels: every L is L1 (yellow)

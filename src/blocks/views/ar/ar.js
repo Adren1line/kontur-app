@@ -16,7 +16,7 @@
  * В режиме AR: прозрачность групп слоёв, показ фаз, свойства объекта по касанию, заметки с отметкой на плане
  * (blocks/views/ar/ar-notes). Нужен HTTPS (или файл, открытый локально) и разрешение на камеру и датчики.
  */
-import { S, ensureLayer, phaseMode, uiHooks, view } from '../../../core/document.js';
+import { S, documentState, ensureLayer, phaseMode, uiHooks, view } from '../../../core/document.js';
 import { TFONT, ctx } from '../../../core/env.js';
 import { P, dist, fmt, plural } from '../../../core/geom.js';
 import { changed, pushUndo } from '../../../core/history.js';
@@ -33,6 +33,7 @@ import { dirty, w2s } from '../../view2d/index.js';
 import {
   V3,
   applySel3D,
+  disposeObj,
   flowFxHighlight,
   flowFxMode,
   flowFxOverview,
@@ -46,8 +47,10 @@ import {
   glTouch,
   hoverFxSet,
   init3D,
+  lodApply,
   sync3D
 } from '../../view3d/index.js';
+import { catPreset, sceneVis, vwExtra } from '../views.js';
 import { arFocusTick, arSelectFocus } from './ar-focus.js';
 
 /* ---------- settings and anchors ---------- */
@@ -466,7 +469,7 @@ export async function arStart() {
   v.insertBefore(r.domElement, v.querySelector('.arcross'));
   AR.r = r;
   const sc = new THREE.Scene();
-  sc.add(new THREE.HemisphereLight(0xffffff, 0x8a8f96, 0.9));
+  sc.add(new THREE.HemisphereLight(0xffffff, 0xc4c9cf, 1.05));
   const sun = new THREE.DirectionalLight(0xffffff, 0.6);
   sun.position.set(3, 8, 5);
   sc.add(sun);
@@ -643,6 +646,7 @@ function arStop() {
   // the model root goes back to the 3D window, materials back to normal
   hoverFxSet(null);
   restoreLayerOps();
+  compFree();
   if (AR.rootParent) AR.rootParent.add(V3.root);
   V3.root.matrixAutoUpdate = true;
   if (AR.r) {
@@ -1198,7 +1202,7 @@ async function startXR() {
           AR.reticle.position.set(p.x, p.y, p.z);
         } else AR.reticle.visible = false;
       }
-      r.render(AR.scene, AR.cam);
+      arDraw();
     });
   } catch (err) {
     msg('WebXR не запустился: ' + (err.message || err));
@@ -1295,12 +1299,88 @@ function arLoop() {
   if (now - AR.drawEnd < AR.drawCost) return;
   AR.drawKey = key;
   AR.drawT = now;
-  AR.r.render(AR.scene, AR.cam);
+  arDraw();
   AR.drawEnd = now;
   AR.drawn = true;
 }
 
 /* ---------- layers: transparency by discipline groups; phases ---------- */
+/** Choices of the composition in AR: walls and plasterboard ceilings by their layers (the presets of «Показ → Состав…»). */
+const AR_COMP = [
+  ['', 'Всё как есть'],
+  ['nosheet', 'Без обшивки: каркас и сети'],
+  ['frame', 'Только каркас'],
+  ['xray', 'Рентген обшивки']
+];
+const COMP = { key: null, X: null, lodT: 0 };
+/** Drops the detailed copies of walls and ceilings built for the composition of the AR view. */
+function compFree() {
+  if (COMP.X) {
+    if (COMP.X.extra.parent) COMP.X.extra.parent.remove(COMP.X.extra);
+    disposeObj(COMP.X.extra);
+  }
+  COMP.X = COMP.key = null;
+}
+/**
+ * Draws a frame of the AR picture. With a composition chosen (`arCfg().comp`) the walls and plasterboard ceilings are replaced for the time of the
+ * drawing by their layered models without the hidden categories; the scene itself is put back at once, so picking and layers work as before.
+ */
+function arDraw() {
+  const set = catPreset(arCfg().comp),
+    // the mineral wool hides the frame from the room: «каркас и сети» goes without it
+    cats = set && arCfg().comp === 'nosheet' ? { ...set, ins: 'off' } : set;
+  if (!cats) {
+    if (COMP.X) compFree();
+    AR.r.render(AR.scene, AR.cam);
+    return;
+  }
+  const ops = arCfg().layerOp || {};
+  if (COMP.key !== documentState.docVer || !COMP.X) {
+    compFree();
+    COMP.X = vwExtra({ detail: true, eng: false, cats }, () => true, null);
+    COMP.key = documentState.docVer;
+    COMP.lodT = 0;
+    AR.kickUntil = performance.now() + 2500; // near parts are built lazily over several frames
+  }
+  const X = COMP.X,
+    hid = X.hide.map(o => [o, o.visible]);
+  X.cats = cats;
+  X.extra.children.forEach((g, i) => {
+    const e = byId(g.userData.eid);
+    g.visible = !!e && (!X.hide[i] || X.hide[i].visible) && (ops[arGrpOf(e.layer)] ?? 1) > 0.02;
+  });
+  X.hide.forEach(o => (o.visible = false));
+  AR.world.add(X.extra);
+  const now = performance.now();
+  if (now - COMP.lodT > 300) {
+    // the size of the parts on the screen is taken from the place of the phone in the plan: for the time of the count the model stands in the plan (mm)
+    COMP.lodT = now;
+    const m0 = AR.world.matrix.clone(),
+      was = V3.cam.position.clone(),
+      pe = V3.cam.projectionMatrix.elements,
+      p5 = pe[5];
+    pe[5] = p5 * 2; // the frame is looked at from below at arm's length: the near stage of small details reaches twice as far
+    V3.cam.position.copy(AR.cam.position).applyMatrix4(new THREE.Matrix4().copy(m0).invert());
+    AR.world.matrix.identity();
+    AR.world.updateMatrixWorld(true);
+    try {
+      lodApply(X.extra);
+    } finally {
+      pe[5] = p5;
+      V3.cam.position.copy(was);
+      AR.world.matrix.copy(m0);
+      AR.world.updateMatrixWorld(true);
+    }
+  }
+  const back = sceneVis(X);
+  try {
+    AR.r.render(AR.scene, AR.cam);
+  } finally {
+    back();
+    AR.world.remove(X.extra);
+    hid.forEach(([o, v]) => (o.visible = v));
+  }
+}
 /** Groups of layers [id, name, layers] the AR and VR panels switch. */
 export const arGroups = () => LSW_GROUPS;
 const arGrpOf = name => {
@@ -1374,7 +1454,7 @@ function layersPanel() {
     .map(([k, n]) => `<option value="${k}" ${ph === k ? 'selected' : ''}>${n}</option>`)
     .join(
       ''
-    )}</select></label><div class="row"><button class="arbtn" data-lall="0">Скрыть всё</button><button class="arbtn" data-lall="1">Показать всё</button><button class="arbtn" data-lall="0.4">Всё 40 %</button></div>`;
+    )}</select></label><label>Состав<select data-comp="1">${AR_COMP.map(([k, n]) => `<option value="${esc(k)}" ${(arCfg().comp || '') === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label><div class="row"><button class="arbtn" data-lall="0">Скрыть всё</button><button class="arbtn" data-lall="1">Показать всё</button><button class="arbtn" data-lall="0.4">Всё 40 %</button></div>`;
 }
 function morePanel() {
   const C = arCfg();
@@ -1509,7 +1589,7 @@ function arShot() {
       const s = Math.max(W / v.videoWidth, h / v.videoHeight);
       x.drawImage(v, (W - v.videoWidth * s) / 2, (h - v.videoHeight * s) / 2, v.videoWidth * s, v.videoHeight * s);
     }
-    AR.r.render(AR.scene, AR.cam);
+    arDraw();
     x.drawImage(AR.r.domElement, 0, 0, W, h);
     return c.toDataURL('image/jpeg', 0.72);
   } catch (err) {
@@ -1606,6 +1686,10 @@ function bindUi() {
   v.addEventListener('change', ev => {
     const t = ev.target;
     if (uiHooks.arPanelChange) uiHooks.arPanelChange(t);
+    if (t.dataset.comp) {
+      arCfg().comp = t.value;
+      AR.drawKey = null;
+    }
     if (t.dataset.ph) {
       setPhaseMode(t.value);
       if (V3.inited) sync3D(true);

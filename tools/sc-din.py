@@ -1128,10 +1128,6 @@ def flush(rows, H, col='#f3f3ef'):
     E = I(14, Db)
     for p, q in ((A, B), (B, C), (C, E)): loft(m, 'box', T, q, p)
     m.panel('box', T, (0, Db, 0), X, Z, rect(-Wb / 2 + 14, -Hb / 2 + 14, Wb / 2 - 14, Hb / 2 - 14))
-    for s in (-1, 1):      # вводы сверху и снизу: выбивки Ø25
-        for i in range(6):
-            x = -100 + 40 * i; P = ngon(x, -26, 10, 6); z = s * (Hb / 2 - 0.3)
-            for k in range(1, 5): m.tri('box', '#b9bdc1', (P[0][0], -P[0][1], z), (P[k][0], -P[k][1], z), (P[k + 1][0], -P[k + 1][1], z))
     O = rrect(344, H, 20); W = lambda L, y: [(x, y, z) for x, z in L]; f0, f1 = (289.8 / 2, (H - 74) / 2), -11.0
     loft(m, 'frame', col, W(O, 0), W(O, -7.5)); inn = [(f0[0], -f0[1]), (f0[0], f0[1]), (-f0[0], f0[1]), (-f0[0], -f0[1])]
     ring(m, 'frame', col, O, -7.5, inn, f1); loft(m, 'frame', '#dfe0dc', W(inn, f1), W(inn, 13.2))
@@ -1170,10 +1166,6 @@ def surface(W, H, Dp, rows, per, pitch, low, rail, split=90, kind='surface', doo
     O = rrect(W, H, r, 2); I = rrect(W - 8, H - 8, r - 3, 2); W3 = lambda L, y: [(x, y, z) for x, z in L]
     loft(m, 'box', T, W3(O, 0), W3(O, -(f - 14))); loft(m, 'box', col, W3(O, -(f - 14)), W3(I, -f))
     m.panel('box', T, (0, -1.5, 0), X, Z, rect(-W / 2 + 2, -H / 2 + 2, W / 2 - 2, H / 2 - 2))
-    for s in (-1, 1):
-        for i in range(max(1 if W < 60 else 2, min(6, int(W // 45)))):
-            k = max(1 if W < 60 else 2, min(6, int(W // 45))); x = (i - (k - 1) / 2) * 40; P = ngon(x, 28, 10, 6); z = s * (H / 2 + 0.05)
-            for q in range(1, 5): m.tri('box', '#b9bdc1', (P[0][0], -P[0][1], z), (P[q][0], -P[q][1], z), (P[q + 1][0], -P[q + 1][1], z))
     # лицевая панель: плоскость двери, окна рядов; в неё утоплены аппараты (шейка на 60 от рейки)
     a = per * 17.5 / 2 + 0.8; g = min(4, W / 2 - 4.6 - a); yc = rail + 59.0
     m.panel('cover', col, (0, -f, 0), X, Z, I, [(rect(-a - g, z - 27, a + g, z + 27), max(0.5, f - yc), '#dfe0dc', None) for z in zs])
@@ -1229,6 +1221,33 @@ def flush_mp(W, H, Wb, Hb, Db, rows, per, pitch, low, niche=None, dk=18.0):
 def mods(n): return '%d модул%s' % (n, 'ь' if n % 10 == 1 and n % 100 != 11 else 'я' if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else 'ей')
 
 
+# Вводы кабелей сверху и снизу (стороны одинаковы), em5. Координаты: x от середины, y от плоскости стены (к лицу −, как в корпусе). t: 'ko' — выбивка (d — проём, dc — наибольший кабель по
+# сальнику, multi — в проём входит несколько кабелей), 'slot' — прорезь с мембраной (место любое, шаг pitch), 'free' — пластина под сверление (dMax). est — допущение.
+# Кабель по сальнику: каталог Kaedra / Pragma 2013, «Выбивные отверстия»: M16 4–8, M20 6–12, M25 12–18, M32 18–25, M50 30–38.
+GLAND = {16: 8, 20: 12, 25: 18, 32: 25, 50: 38}
+def ko_ip(L):
+    P = sorted((x * s, y, d) for d, x, y in L for s in ((-1, 1) if x else (1,)))
+    return [{'id': 'm%d_%d_%d' % (d, x, y), 't': 'ko', 'x': x, 'y': -y, 'd': d, 'dc': GLAND[d]} for x, y, d in P]
+ENT12 = ko_ip([(16, 119, 72), (16, 37, 44), (16, 37, 72), (20, 17, 27), (20, 64, 60), (20, 92, 72), (25, 64, 27), (32, 106, 32), (32, 0, 60)])      # DB123192
+ENT18 = ko_ip([(20, 81, 27), (20, 47, 70), (20, 81, 70), (20, 118, 70), (20, 169, 70), (25, 47, 27), (25, 118, 27), (32, 160, 32), (50, 0, 45)])      # DB123196 (M50: y — промер)
+def ent_mp(n, back):
+    """U-образные выломы, открытые к задней стенке: шаг 44, проём 40 (дно 43 от задней плоскости) и 32 (35) через один; 5 в коробе 270, 7 в коробе 378."""
+    big = lambda i: (i % 2 == 0) == (n == 5)
+    return [{'id': 'u%d' % (i + 1), 't': 'ko', 'x': 44 * i - 22 * (n - 1), 'y': back - (23 if big(i) else 19), 'd': 40 if big(i) else 32, 'dc': 38 if big(i) else 30, 'multi': 1} for i in range(n)]
+def ent_box(ident, m):
+    """Вводы корпуса и выбивки задней стенки (только вид)."""
+    W, k = m['W'], ident.split('-')[1]
+    if k == 'ip65': return {'ent': ENT12 if W == 340 else ENT18}
+    if ident in ('es-v-12', 'es-v-24', 'es-v-36', 'es-v-48') or k == 's':      # DXF R9H10936: прорезь 224 × 28,4 с 22 зубьями; сзади по 6 Ø28,5 в 62 мм от края
+        z = m['H'] / 2 - 62
+        return {'ent': [{'id': 's', 't': 'slot', 'x': [-112, 112], 'y': [45.4, 73.8], 'pitch': 10}], 'entBack': [[x, s * z, 28.5] for s in (1, -1) for x in (-88.5, -58, -27.5, 27.5, 58, 88.5)]}
+    if k == 'sp' or ident in ('es-v-18', 'es-v-54'): return {'ent': ent_mp(5 if W == 270 else 7, m['back'])}
+    if k == 'm': return {'ent': [{'id': 'p', 't': 'free', 'x': [-W / 2 + 9, W / 2 - 9], 'y': [-m['D'] + 22, -10], 'dMax': 20, 'est': 1}]}
+    if ident == 'es-v-72': return {'ent': [{'id': 'p', 't': 'free', 'x': [-W / 2 + 30, W / 2 - 30], 'y': [30, 75], 'dMax': 32, 'est': 1}]}
+    big = m['D'] > 120      # es-n-48…72: сверлится, труба до Ø60 (NNZ9275201); es-n-4…36: съёмная пластина, ввод в любом месте; границы поля — оценка
+    return {'ent': [{'id': 'p', 't': 'free', 'x': [-W / 2 + 14, W / 2 - 14], 'y': [-m['D'] + 35, -10], 'dMax': 60 if big else 32, **({'est': 1} if big else {})}]}
+
+
 BOX = {}
 for _r, _h in ((1, 349), (2, 474), (3, 624), (4, 749)):
     BOX['es-v-%d' % (12 * _r)] = ('Щит встраиваемый, ' + mods(12 * _r), (lambda r=_r, h=_h: flush(r, h)), 'Образец Resi9 KV: каталог MKP-CAT-RESI9 с. 52–55, ниши — NVE4246901 с. 8, форма — DXF R9H10936')
@@ -1270,7 +1289,7 @@ if __name__ == '__main__':
         if '--sc' in A: m.solid(d)
     for ident, (name, fn, src) in BOX.items():
         if only and ident not in only: continue
-        m, meta = fn(); d = '%s/panelbox/%s' % (base, ident); c = {s: m.count(s) for s, _ in m.B}; t = sum(c.values()); bad += t > 1500
+        m, meta = fn(); meta.update(ent_box(ident, meta)); d = '%s/panelbox/%s' % (base, ident); c = {s: m.count(s) for s, _ in m.B}; t = sum(c.values()); bad += t > 1500
         m.write(d, {'id': ident, 'type': 'panelbox', 'name': name, 'src': src, 'meta': meta, 'glass': {'#7d8a94': 0.45}, 'tags': {'box': 'Корпус щита', 'frame': 'Рамка щита', 'door': 'Дверца щита', 'cover': 'Лицевая панель (фальшпанель)'}})
         print('%-12s %-34s %5d %s' % (ident, name, t, c))
         if '--sc' in A and m.sc: m.solid(d)

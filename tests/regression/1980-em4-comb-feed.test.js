@@ -8,6 +8,8 @@ setTimeout(() => {
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
+    S.ents.length = 0;
+    documentState.docVer++;
     const make = (box, ph3, o) => {
       const P_ = S.x.panel;
       S.elec.groups = Array.from({ length: 40 }, (_, i) => ({
@@ -67,23 +69,24 @@ setTimeout(() => {
       return c;
     };
     // the limits: [3D, 2D] by the panel (the rest — 0 in 3D); before em4 — 44…87 for one row, up to 1 420 for four
+    // (em5: the cores L, N, PE of a line come to one cable, on the drawing they pass over the ones of the other lines; in 3D they do it in the tied bundle)
     const LIM = {
       '12 1 0': [7, 12],
       '12 1 1': [14, 18],
       '12 3 0': [17, 22],
       '12 3 1': [29, 34],
       '24 1 0': [0, 145],
-      '24 1 1': [4, 45],
+      '24 1 1': [4, 72],
       '24 3 0': [0, 300],
-      '24 3 1': [16, 35],
-      '36 1 0': [0, 180],
-      '36 1 1': [0, 85],
+      '24 3 1': [16, 90],
+      '36 1 0': [0, 230],
+      '36 1 1': [0, 115],
       '36 3 0': [0, 400],
       '36 3 1': [0, 135],
-      '48 1 0': [0, 335],
-      '48 1 1': [0, 140],
-      '48 3 0': [6, 620],
-      '48 3 1': [5, 235]
+      '48 1 0': [0, 930],
+      '48 1 1': [0, 660],
+      '48 3 0': [6, 980],
+      '48 3 1': [5, 735]
     };
     let tied = 0;
     ok(panelDuct() === false, 'an old project and a new one have no duct between the rows');
@@ -102,13 +105,16 @@ setTimeout(() => {
             const { rear, paths, ties } = wirePaths3D(L, 0, panelDepths(L).yM);
             ok(rear && paths.length === panelWires(L).length, nm + ': the wires run behind');
             tied += ties.length;
-            // a wire changes its place along the row only behind a row, never in the gap between the rows
+            // a wire changes its place along the row only behind a row, never in the gap between the rows (em5: but at the cables — over the first row and under the last one)
             for (const p of paths)
               // (a short wire between two clamps one under the other stays in front)
               if (p.pts.some(q => q[1] > rear.h - 1))
                 for (let i = 1; i < p.pts.length; i++) {
                   const [u, v] = [p.pts[i - 1], p.pts[i]];
                   if (Math.abs(u[0] - v[0]) < 0.5) continue;
+                  const top = q => L.H - q[2] < L.rowsL[0].y - 45,
+                    low = q => L.H - q[2] > L.rowsL[L.rowsL.length - 1].y + 45;
+                  if ((top(u) && top(v)) || (low(u) && low(v))) continue;
                   ok(
                     u[1] > rear.h - 1 && v[1] > rear.h - 1 && L.rowsL.some(R => Math.abs(L.H - u[2] - R.y) < 40),
                     `${nm}: wire ${p.i + 1} runs along the row in sight`
@@ -133,7 +139,8 @@ setTimeout(() => {
             ok(!C.length, nm + ': the wires touch: ' + C.map(q => q.msg).join(' | '));
             ok(X.length <= a, `${nm}: ${X.length} crossings in front, the limit ${a}`);
             ok(
-              X.every(q => q.right),
+              // (at the cables the cores fan out by a slope)
+              X.every(q => q.right || q.y < L.rowsL[0].y - 45 || q.y > L.rowsL[L.rows - 1].y + 45),
               nm + ': a crossing not at a right angle'
             );
             ok(d2 <= b, `${nm}: ${d2} crossings on the drawing, the limit ${b}`);

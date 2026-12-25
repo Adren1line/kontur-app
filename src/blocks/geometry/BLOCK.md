@@ -84,7 +84,7 @@
 | `mitreRing` | `src/core/mesh.js` | building (2) |
 | `ribSweep` | `src/core/mesh.js` | electrical (1), plumbing (1) |
 | `ringBand` | `src/core/mesh.js` | hvac (1) |
-| `roundPath` | `src/core/mesh.js` | plumbing (5), hvac (3), building (2), catalog (1), electrical (1), furniture (1), view2d (1), view3d (1) |
+| `roundPath` | `src/core/mesh.js` | plumbing (5), hvac (3), building (2), catalog (1), furniture (1), view2d (1), view3d (1) |
 | `segQ` | `src/core/mesh.js` | plumbing (1) |
 | `angleId` | `src/core/profile.js` | plumbing (3), building (1) |
 | `modelTris` | `src/core/profile.js` | building (1) |
@@ -154,12 +154,12 @@
 | `src/core/geom.js` | 310 | 2D vector math and geometric predicates (points, segments, arcs, polygons) |
 | `src/core/loft.js` | 76 | Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes |
 | `src/core/mesh.js` | 1678 | MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK) |
-| `src/core/profile.js` | 301 | Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e… |
+| `src/core/profile.js` | 305 | Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e… |
 | `src/core/sanity.js` | 91 | Limits of numbers and the checks of a project's shape: coordinates and sizes are bounded (no Infinity, NaN or 1e300 gets into the document), and a project that… |
 | `src/core/solids.js` | 165 | Generic solids: prisms from polygons, slabs, rounded treads |
 | `src/core/surface.js` | 149 | The surface of a material in 3D: a plain descriptor `{ k, fin, … }` that a mesh group carries (MB.surf), without three.js |
 
-Итого: 8 модулей, 3108 строк.
+Итого: 8 модулей, 3112 строк.
 <!-- auto:end -->
 
 ## Инварианты

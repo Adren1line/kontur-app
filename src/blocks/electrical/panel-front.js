@@ -117,7 +117,7 @@ function pfStyle(w, ph, mm2) {
  */
 export function pfPlan(L = panelLayout()) {
   const W = panelWires(L),
-    ctx = routeCtx(L, W),
+    ctx = routeCtx(L, W, false, true),
     T = ctx.T;
   const R = L.rowsL,
     n = R.length;
@@ -142,27 +142,19 @@ export function pfPlan(L = panelLayout()) {
   // the ends: the band (gutter) they reach, from above ('a') or from below ('b'), the column x, the points from the terminal (panel mm, row)
   const end = (e, sw) => {
     if (typeof e !== 'string') {
-      // the place outside: over / under the clamp of the other end or in the lane of the side channel (set below, when the lanes are known)
-      const xo = (e.input || e.exit).x;
-      if (e.input)
-        return {
-          gi: 0,
-          att: 'a',
-          x: xo,
-          stub: [[xo, -12, -1]],
-          tag: [xo, 23, -1, 0, 1],
-          io: 'in'
-        };
-      if (e.exit)
-        return {
-          gi: n,
-          att: 'b',
-          x: xo,
-          stub: [[xo, L.H + 12, n]],
-          tag: [xo, L.H - 10, n, 0, -1],
-          io: 'out'
-        };
-      return null;
+      // a core of a cable: its place at the edge the cable comes through
+      const q = e.input || e.exit;
+      if (!q) return null;
+      const top = q.side ? q.side === 't' : !!e.input,
+        x = q.cx ?? q.x;
+      return {
+        gi: top ? 0 : n,
+        att: top ? 'a' : 'b',
+        x,
+        stub: [[x, top ? 6 : L.H - 6, top ? -1 : n]],
+        tag: top ? [x, 23, -1, 0, 1] : [x, L.H - 10, n, 0, -1],
+        cab: e.input ? 'in' : 'out'
+      };
     }
     const t = T.get(e);
     if (!t) return null;
@@ -186,24 +178,12 @@ export function pfPlan(L = panelLayout()) {
   };
   const ends = W.map((w, i) => [end(w.a, info[i].sw), end(w.b, info[i].sw)]);
   const PL = W.map(w => ctx.plan.get(w));
-  /** Moves an end outside the box to the column x (of the panel). */
-  const ioAt = (E, x) => {
-    E.x = E.tag[0] = E.stub[0][0] = x;
-  };
-  ends.forEach(([A, B], i) => {
-    if (A && B && PL[i] && !PL[i].s)
-      for (const [E, O] of [
-        [A, B],
-        [B, A]
-      ])
-        if (E.io && !O.io) ioAt(E, O.x);
-  });
   // the inner edges of the side channels: beside the rows, and beside the open bars that are wider than a row
   let xL = L.x0 - 9,
     xR = L.x0 + L.per * 17.5 + 9;
   for (const [A, B] of ends)
     for (const E of [A, B])
-      if (E && !E.io)
+      if (E && !E.cab)
         for (const p of [...E.stub, [E.x]]) {
           if (p[0] < L.x0 - 1) xL = Math.min(xL, p[0] - P);
           if (p[0] > L.x0 + L.per * 17.5 + 1) xR = Math.max(xR, p[0] + P);
@@ -213,9 +193,9 @@ export function pfPlan(L = panelLayout()) {
   const bandSegs = Array.from({ length: n + 1 }, () => []);
   const chanSegs = { l: [], r: [] };
   // the class: a drop from the row above must end over a rise from the row below that stands at the same x
-  const seg = (gi, x1, x2, y, i, sw, cls) => {
+  const seg = (gi, x1, x2, y, i, sw, cls, ends) => {
     if (Math.abs(x1 - x2) < 0.01) return null;
-    const q = { gi, x1: Math.min(x1, x2), x2: Math.max(x1, x2), y, i, sw, cls };
+    const q = { gi, x1: Math.min(x1, x2), x2: Math.max(x1, x2), y, i, sw, cls, ends };
     bandSegs[gi].push(q);
     return q;
   };
@@ -227,15 +207,15 @@ export function pfPlan(L = panelLayout()) {
     const run = { A, B, i };
     runOf[i] = run;
     if (!q.s) {
-      if (A.gi === B.gi) run.s1 = seg(A.gi, A.x, B.x, q.ya, i, sw, A.att === B.att ? (A.att === 'a' ? 0 : 4) : 2);
+      if (A.gi === B.gi)
+        run.s1 = seg(A.gi, A.x, B.x, q.ya, i, sw, A.att === B.att ? (A.att === 'a' ? 0 : 4) : 2, [A, B]);
       return;
     }
     run.side = q.s < 0 ? 'l' : 'r';
     const xe = q.s < 0 ? xL : xR;
-    if (!A.io) run.s1 = seg(A.gi, A.x, xe, q.ya, i, sw, A.att === 'a' ? 1 : 3);
-    if (!B.io) run.s2 = seg(B.gi, B.x, xe, q.yb, i, sw, B.att === 'a' ? 1 : 3);
-    const g = E => (E.io === 'in' ? -1 : E.io === 'out' ? n + 1 : E.gi);
-    run.ch = { g1: Math.min(g(A), g(B)), g2: Math.max(g(A), g(B)), i, sw, rank: q.rank };
+    run.s1 = seg(A.gi, A.x, xe, q.ya, i, sw, A.att === 'a' ? 1 : 3, [A]);
+    run.s2 = seg(B.gi, B.x, xe, q.yb, i, sw, B.att === 'a' ? 1 : 3, [B]);
+    run.ch = { g1: Math.min(A.gi, B.gi), g2: Math.max(A.gi, B.gi), i, sw, rank: q.rank };
     chanSegs[run.side].push(run.ch);
   });
   W.forEach((w, i) => runs.push(runOf[i] || null));
@@ -249,9 +229,23 @@ export function pfPlan(L = panelLayout()) {
     });
     return heights(lanes);
   };
+  // a run that comes from above lies over the run that leaves down at the same x: their upright pieces would lie on each other
+  const upFirst = list => {
+    const at = (s, att) => s.ends.filter(e => e.att === att),
+      meet = (up, low) =>
+        at(up, 'a').some(e => at(low, 'b').some(o => Math.abs(e.x - o.x) < (up.sw + low.sw) / 2 + PF_GAP / 2));
+    for (let j = 0, moves = 0; j < list.length && moves < 4 * list.length; j++) {
+      const k = list.findIndex((s, i) => i > j && meet(s, list[j]));
+      if (k < 0) continue;
+      list.splice(j, 0, ...list.splice(k, 1));
+      j--;
+      moves++;
+    }
+    return list;
+  };
   const bandLanes = bandSegs.map(list =>
     lay(
-      list.sort((p, q) => p.cls - q.cls || p.y - q.y || p.i - q.i),
+      upFirst(list.sort((p, q) => p.cls - q.cls || p.y - q.y || p.i - q.i)),
       (s, o) => s.x1 < o.x2 + 2 && o.x1 < s.x2 + 2
     )
   );
@@ -298,8 +292,6 @@ export function pfPlan(L = panelLayout()) {
   runs.forEach((run, i) => {
     if (!run) return;
     const { A, B } = run;
-    // an end outside the box stands in its lane of the side channel
-    if (run.ch) for (const E of [A, B]) if (E.io) ioAt(E, chanX(run.side, run.ch.lane) - dx);
     const pa = A.stub.map(p => map(...p)),
       pb = B.stub.map(p => map(...p));
     const ca = pa[pa.length - 1][0],
@@ -331,9 +323,9 @@ export function pfPlan(L = panelLayout()) {
     }
     const tags = [A, B].map(E => {
       const [x, y] = map(E.tag[0], E.tag[1], E.tag[2]);
-      return { x, y, ux: E.tag[3], uy: E.tag[4], io: E.io || '' };
+      return { x, y, ux: E.tag[3], uy: E.tag[4], io: E.cab || '' };
     });
-    wires.push({ w: W[i], i, pts: clean, ...info[i], tags, a: A.key || A.io, b: B.key || B.io });
+    wires.push({ w: W[i], i, pts: clean, ...info[i], tags, a: A.key || A.cab, b: B.key || B.cab });
   });
   // the sleeves that stand side by side (wires sharing a clamp, neighbour terminals, the lines out) get narrower, never overlap
   const all = [];
@@ -357,7 +349,7 @@ export function pfPlan(L = panelLayout()) {
       const d = t.ux ? Math.abs(t.y - o.y) : Math.abs(t.x - o.x);
       if (d < (t.w + o.w) / 2) t.w = o.w = Math.max(1.6, Math.min(t.w, o.w, d - 0.3));
     }
-  const inW = ends.flatMap(([A, B]) => [A, B].filter(E => E && E.io === 'in').map(E => E.x));
+  const inW = ends.flatMap(([A, B]) => [A, B].filter(E => E && E.cab === 'in').map(E => E.x));
   return {
     dx,
     Wd,

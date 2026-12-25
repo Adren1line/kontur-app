@@ -6,6 +6,9 @@ setTimeout(() => {
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
+    // the cables of the panel are stubs: the plan is empty
+    S.ents.length = 0;
+    documentState.docVer++;
     const P_ = () => S.x.panel,
       rep = (a, n) => Array.from({ length: n }, () => a);
     const scene = (box, ph3, bars, mix, o = {}) => {
@@ -85,7 +88,8 @@ setTimeout(() => {
         dv = R.boxes.find(b => b.kind === 'device'),
         mid = [0, 1, 2].map(k => (dv.lo[k] + dv.hi[k]) / 2),
         A = R.paths[0];
-      const bad = pathsClash({ ...R, paths: [{ ...A, w: { ...A.w, a: { exit: { x: 9 } }, b: { exit: { x: 8 } } }, pts: [[mid[0], mid[1], mid[2] - 10], [mid[0], mid[1], mid[2] + 10]] }] });
+      const line = [[mid[0], mid[1], mid[2] - 10], [mid[0], mid[1], mid[2] + 10]],
+        bad = pathsClash({ ...R, paths: [{ ...A, w: { ...A.w, a: { exit: { x: 9 } }, b: { exit: { x: 8 } } }, pts: line, R: line }] });
       ok(bad.some(c => c.kind === 'device'), 'a wire through a device is found');
       ok(R.paths.every(p => Math.abs(p.r - wireDia(p.mm) / 2) < 1e-9) && wireDia(6) > wireDia(2.5) && wireDia(1.5) < wireDia(2.5), 'the radius follows the section');
     }

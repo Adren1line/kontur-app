@@ -90,6 +90,7 @@ import {
   wireColor,
   wireTopo
 } from '../electrical/index.js';
+import { panelEntryMarks } from '../electrical/panel-entries.js';
 import { drawZonesPlan } from '../finishes/index.js';
 import { ductHoleMarks } from '../hvac/index.js';
 import {
@@ -882,6 +883,13 @@ export function drawDev(e, color, o = {}) {
       ctx.globalAlpha *= 0.35;
       poly(q, true);
       ctx.globalAlpha /= 0.35;
+      // the entries of the enclosure: the ones that are taken are filled
+      if (view.k * Dm.W > 90) {
+        ctx.save();
+        ctx.lineWidth = 0.8;
+        for (const q of panelEntryMarks(e)) circ(P(q.p.x, q.p.y), Math.max(2 / view.k, q.r), q.used);
+        ctx.restore();
+      }
       if (view.k * Dm.W > 60) {
         const m = w2s(L(0, Dm.fl ? -(Dm.D / 2) : Dm.D / 2));
         ctx.font = `600 ${clamp(view.k * 60, 9, 12)}px ${TFONT}`;

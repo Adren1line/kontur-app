@@ -53,7 +53,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/views/index.js` (124 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (163 из 287) используются только внутри блока.
+Точка входа блока — `src/blocks/views/index.js` (124 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (164 из 288) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -190,14 +190,14 @@ AR (подблок views/ar): перекрестие в центре экран�
 |---|---|---|---|
 | geometry | 0 | 16 / 46 | ок |
 | kernel | 0 | 13 / 31 | ок |
-| model | 1 | 28 / 143 | ок |
+| model | 1 | 28 / 144 | ок |
 | catalog | 2 | 1 / 1 | мимо depends |
 | commands | 2 | 9 / 17 | ок |
 | routing | 2 | 1 / 3 | ок |
 | spec | 2 | 4 / 27 | ок |
 | uikit | 2 | 18 / 49 | ок |
 | view2d | 2 | 14 / 52 | ок |
-| view3d | 2 | 10 / 60 | ок |
+| view3d | 2 | 10 / 62 | ок |
 | building | 3a | 12 / 62 | ок |
 | drafting | 3a | 4 / 4 | ок |
 | electrical | 3b | 3 / 3 | мимо depends, между 3b |
@@ -235,7 +235,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/album-ui.js` | 440 | Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures b… |
 | `src/blocks/views/ar/ar-focus.js` | 181 | Объект «под перекрестием» в AR: луч из центра камеры по сцене модели находит элемент, он подсвечивается (hover-fx блока view3d), внизу экрана плашка с название… |
 | `src/blocks/views/ar/ar-notes.js` | 425 | Заметки с объекта |
-| `src/blocks/views/ar/ar.js` | 1760 | Дополненная реальность в браузере телефона, без приложений и сервера |
+| `src/blocks/views/ar/ar.js` | 1844 | Дополненная реальность в браузере телефона, без приложений и сервера |
 | `src/blocks/views/ar/vr.js` | 742 | VR в шлеме (Meta Quest 3 и другие WebXR-шлемы): сессия `immersive-vr`, модель в масштабе 1:1 |
 | `src/blocks/views/cam-math.js` | 273 | The camera of the project («Камера», element `cam`) as pure numbers, no DOM and no three.js: focal length ↔ field of view (frame width 36 mm), the frame format… |
 | `src/blocks/views/camera.js` | 660 | «Камера» (element `cam`, `XT.cam`): a targeted camera (position + target) or a free one (position + direction) with the focal length, the frame format, the cli… |
@@ -260,9 +260,9 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/viewcube.js` | 396 | Видовой домик: простой дом с двускатной крышей, подписи стен, кольцо компаса (С/Ю/З/В) и кнопка «Домой» |
 | `src/blocks/views/viewcube3d.js` | 85 | Видовой домик в углу основного 3D-окна: показывает, откуда смотрит камера; щелчок по стене / крыше / ребру / углу / букве компаса плавно поворачивает камеру во… |
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
-| `src/blocks/views/views.js` | 1061 | Project views (plans, sections, elevations, nodes) and visibility of components |
+| `src/blocks/views/views.js` | 1063 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 31 модулей, 17845 строк.
+Итого: 31 модулей, 17931 строк.
 <!-- auto:end -->
 
 ## Инварианты
