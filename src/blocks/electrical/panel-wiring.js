@@ -25,6 +25,7 @@ import { cableZone, harness, placeCables, underBundle } from './panel-cables.js'
 import { giveEntries, linesUp, panelCables } from './panel-entries.js';
 import { rearDepths, rearRoutes, rearTies } from './panel-rear.js';
 import { modSection, panelFeed, stripClamps, stripPlans, stripRole } from './panel-strips.js';
+import { tie3D, tiePlace } from './panel-ties.js';
 import { modW, panelCombRuns, panelDepths, panelLayout, panelModPhases } from './panel.js';
 import { ferrule3D, lugOf } from './wire-lugs.js';
 
@@ -1437,10 +1438,14 @@ export function wires3D(mb, L, z0, yM, stage = 'near') {
   if (!near) return;
   // the lugs and the ties of the bundles: small parts, near the camera only
   mb.lod('n');
-  if (ties.length) mb.tag('Стяжка кабельная');
-  for (const t of ties) mb.box(t.x0, t.d - 2.9, t.z - 1.3, t.x1, t.d + 2.6, t.z + 1.3, '#2b2f35');
-  for (const t of straps)
-    mb.box(t.x - 1.4 - L.W / 2, t.d0, z0 + H - t.y1, t.x + 1.4 - L.W / 2, t.d1, z0 + H - t.y0, '#2b2f35');
+  if (ties.length || straps.length) mb.tag('Хомут кабельный (нейлоновая стяжка)');
+  for (const t of [
+    ...ties.map(t => ({ ax: 2, at: t.z, s0: t.x0, s1: t.x1, d0: t.d - 3, d1: t.d + 3 })),
+    ...straps.map(t => ({ ax: 0, at: t.x - L.W / 2, s0: z0 + H - t.y1, s1: z0 + H - t.y0, d0: t.d0, d1: t.d1 }))
+  ]) {
+    const q = tiePlace(paths, t);
+    if (q) tie3D(mb, t.ax, q);
+  }
   for (const l of lugs) ferrule3D(mb, l.tip, l.up, l.row, l.front);
   mb.lod('');
 }

@@ -551,55 +551,55 @@ The front drawing of the panel (the «Сборка» tab of the panel and the in
 | `pfTagSvg` | 399 | — | A marker sleeve: the cells along the wire from the anchor (x, y) in the direction (ux, uy), read top-down / left-right |
 | `pfWiresSvg` | 429 | в | The wires of the front drawing (SVG fragment, coordinates of the drawing): a dark casing, the colour (PE — with green dashes), the marker s… |
 
-### src/blocks/electrical/panel-wiring.js (1795 строк)
+### src/blocks/electrical/panel-wiring.js (1800 строк)
 
 Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and in 3D: - terminals: the clamps of every pole of a module, top and bottom (the h…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `PANEL_CORE` | 36 | в | The colours of the cores of the panel — one table for the front drawing (panel-front.js) and the 3D (`wires3D`), owner 2026-12-20 («цвет та… |
-| `PWNAME` | 45 | в | The choice of the core of a wire drawn by hand (key → name): the phases L1…L3, N, PE, control |
-| `panelCoreOf` | 51 | в | The core of a wire of the panel for the colour table: L with its phase (`w.ph`, 1 when not known) → 'L1'…'L3', N, PE, the rest 'X' |
-| `wireDia` | 69 | в | Outer diameter (mm) of the wire of the section mm2: the nearest larger row of WIRE_DIA (the largest row above the table) |
-| `panelTerms` | 77 | — | All terminals of the panel: key → {x, y (the hole / the screw), g (gutter side: −1 up, +1 down), row, kind} |
-| `autoWires` | 125 | — | Automatic wiring: [{a, b, c, ph?, g?, fi?}] — keys of terminals, or {exit\|input: {x}} for the outgoing lines and the input |
-| `cableEnds` | 283 | — | The cables of the panel and the places of their cores: a line of a device — the cable of its group on the plan (more of them — `#1`), else… |
-| `chainFeeds` | 334 | — | A clamp of a device takes two wires at most: a pole that feeds more devices feeds the first ones, every next one is fed from the clamp of t… |
-| `chainStep` | 366 | — | How far two clamps stand along a chain: another row is worse than any place in this one, mm |
-| `wirePhase` | 375 | — | The phase of a wire L that does not carry one (a wire drawn by hand, old 'L'): a pole 1–3 of a three-phase device at one of its ends, else… |
-| `panelWires` | 391 | э | All wires: the automatic ones (unless switched off) and the ones drawn by hand |
-| `feedInPoints` | 414 | в | The feed-in terminals of the combs (TASK-ph1, «Ввод на гребёнку: клемма» — `S.x.panel.feedIn === 'clamp'`): the end on a comb of every wire… |
-| `farEnd` | 433 | — | Where the far end of a wire is: { gi (the gutter of its side), x (mm, 2D), toward (true: the wire goes from the gutter on to a clamp, towar… |
-| `nestClamps` | 447 | — | The wires of the lines take the places of their group and size in the order of their far ends (the left one — the left place), so the wires… |
-| `nearSide` | 522 | — | The side channel nearer to the clamps of a group of wires: −1 left, 1 right |
-| `sidePlan` | 539 | — | The layout of the wires in the front view (em4; the rules of a fitter — «База знаний Контур/10 Производители/Подвод проводов к гребёнкам.md… |
-| `routeCtx` | 717 | в | What the routes of the wires of a panel share: the terminals, the gutters and the layout of the runs (`sidePlan`); cab — the cores of the l… |
-| `gutters` | 725 | — | The gutters of the panel: above / between / below the rows (2D y) and the side gutter (2D x) |
-| `wireRoute2D` | 771 | — | The route of a wire in 2D: [[x, y, extra?], …] (first and last — at the terminals / outside the box) |
-| `termsSvg` | 805 | в | Hit circles over the terminals for drawing wires by hand |
-| `wireSection` | 814 | в | Section of a wire, mm²: its own (`mm`), else the larger of the two ends; 2.5 (assumption) when neither end tells |
-| `termEnds3D` | 826 | — | The ends of the wires at the terminals in 3D (coordinates of panelMeshes less z0 and yM: z from the bottom of the panel, y from the front p… |
-| `panelLugs` | 847 | в | Lugs of the wire ends of the panel: [{ kind, mm2, row, key }] — a ferrule on every wire into a clamp |
-| `panelChannels` | 866 | в | The cable channels of a panel (one layout for the drawing of the ducts in `panelMeshes` and for the wires): `ys` — the axes of the gutters… |
-| `wirePaths3D` | 885 | — | The wires of the panel in 3D (coordinates of panelMeshes less nothing: z0 — the bottom of the panel, yM — the front plane of the modules, y… |
-| `slope` | 1072 | — | A change of the depth on a rise out of a clamp is one gentle slope, not two corners: [a, corner, b] with the corner straight in the depth o… |
-| `panelOn` | 1095 | в | The devices whose lever is up («вкл»): the position chosen by hand (`pos` of the device: 'on' / 'off'), else — in use or not (the owner: «е… |
-| `panelZone` | 1123 | — | The zone of the cables at an edge of the box (`cableZone`): side — 't' above the first row, 'b' under the last one |
-| `rowBodies` | 1132 | — | The bodies of the devices that hide the back of the box, seen from the front, mm of the panel: [x0, x1, y0, y1]; the free places hide nothi… |
-| `panelDuct` | 1163 | в | The cable duct between the rows is installed (the setting of the panel; by default there is none) |
-| `rearPlan` | 1169 | — | The routes of the wires behind the devices (`rearRoutes`) with the ends of the panel: a clamp, a line outside the box |
-| `SHEATH` | 1342 | э | The sheath of a cable and the filler seen at its cut |
-| `wireTube` | 1354 | э | A tube of a wire without the quality of the big pipes: n sides, one ring a point; two colours go by turns round the sides (the wire PE: the… |
-| `wires3D` | 1405 | в | The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends |
-| `segDist3` | 1449 | э | The closest points of two segments in 3D: { d, p (on the first), q (on the second) } (Ericson, «Real-Time Collision Detection», 5.1.9) |
-| `segBox` | 1488 | — | True when the segment a–b passes through the box [lo, hi] (the slab method) |
-| `wireTouch` | 1512 | — | Two wires touch: the closest points of their axes are nearer than the sum of the radii (not within 30 mm of a terminal that the wires share) |
-| `panelBoxes` | 1554 | — | The boxes a wire must not pass through: the terminals N / PE (between their clamps; of an open bar — the brass and the insulators), the cor… |
-| `bendAll` | 1634 | — | The smooth curves of the wires (`wireCurve`): as large radii as the legs allow, smaller ones only for the wires that would touch another on… |
-| `boxHits` | 1664 | — | The boxes a wire passes through: [{ kind, n, at }] |
-| `panelWireClash` | 1688 | в | The check of the wires of the panel in 3D (the rule R14): the axes of the wires (the rounded routes of `wires3D`, with the radius of the wi… |
-| `pathsClash` | 1698 | — | The pairs that touch among the routes of `wirePaths3D` (the check of `panelWireClash` for given routes): the wires against each other outsi… |
-| `panelFrontCross` | 1725 | — | The crossings of the wires seen from the front (em4): the axes of two wires of the picture (`wirePaths3D`) cut each other in the front view… |
+| `PANEL_CORE` | 37 | в | The colours of the cores of the panel — one table for the front drawing (panel-front.js) and the 3D (`wires3D`), owner 2026-12-20 («цвет та… |
+| `PWNAME` | 46 | в | The choice of the core of a wire drawn by hand (key → name): the phases L1…L3, N, PE, control |
+| `panelCoreOf` | 52 | в | The core of a wire of the panel for the colour table: L with its phase (`w.ph`, 1 when not known) → 'L1'…'L3', N, PE, the rest 'X' |
+| `wireDia` | 70 | в | Outer diameter (mm) of the wire of the section mm2: the nearest larger row of WIRE_DIA (the largest row above the table) |
+| `panelTerms` | 78 | — | All terminals of the panel: key → {x, y (the hole / the screw), g (gutter side: −1 up, +1 down), row, kind} |
+| `autoWires` | 126 | — | Automatic wiring: [{a, b, c, ph?, g?, fi?}] — keys of terminals, or {exit\|input: {x}} for the outgoing lines and the input |
+| `cableEnds` | 284 | — | The cables of the panel and the places of their cores: a line of a device — the cable of its group on the plan (more of them — `#1`), else… |
+| `chainFeeds` | 335 | — | A clamp of a device takes two wires at most: a pole that feeds more devices feeds the first ones, every next one is fed from the clamp of t… |
+| `chainStep` | 367 | — | How far two clamps stand along a chain: another row is worse than any place in this one, mm |
+| `wirePhase` | 376 | — | The phase of a wire L that does not carry one (a wire drawn by hand, old 'L'): a pole 1–3 of a three-phase device at one of its ends, else… |
+| `panelWires` | 392 | э | All wires: the automatic ones (unless switched off) and the ones drawn by hand |
+| `feedInPoints` | 415 | в | The feed-in terminals of the combs (TASK-ph1, «Ввод на гребёнку: клемма» — `S.x.panel.feedIn === 'clamp'`): the end on a comb of every wire… |
+| `farEnd` | 434 | — | Where the far end of a wire is: { gi (the gutter of its side), x (mm, 2D), toward (true: the wire goes from the gutter on to a clamp, towar… |
+| `nestClamps` | 448 | — | The wires of the lines take the places of their group and size in the order of their far ends (the left one — the left place), so the wires… |
+| `nearSide` | 523 | — | The side channel nearer to the clamps of a group of wires: −1 left, 1 right |
+| `sidePlan` | 540 | — | The layout of the wires in the front view (em4; the rules of a fitter — «База знаний Контур/10 Производители/Подвод проводов к гребёнкам.md… |
+| `routeCtx` | 718 | в | What the routes of the wires of a panel share: the terminals, the gutters and the layout of the runs (`sidePlan`); cab — the cores of the l… |
+| `gutters` | 726 | — | The gutters of the panel: above / between / below the rows (2D y) and the side gutter (2D x) |
+| `wireRoute2D` | 772 | — | The route of a wire in 2D: [[x, y, extra?], …] (first and last — at the terminals / outside the box) |
+| `termsSvg` | 806 | в | Hit circles over the terminals for drawing wires by hand |
+| `wireSection` | 815 | в | Section of a wire, mm²: its own (`mm`), else the larger of the two ends; 2.5 (assumption) when neither end tells |
+| `termEnds3D` | 827 | — | The ends of the wires at the terminals in 3D (coordinates of panelMeshes less z0 and yM: z from the bottom of the panel, y from the front p… |
+| `panelLugs` | 848 | в | Lugs of the wire ends of the panel: [{ kind, mm2, row, key }] — a ferrule on every wire into a clamp |
+| `panelChannels` | 867 | в | The cable channels of a panel (one layout for the drawing of the ducts in `panelMeshes` and for the wires): `ys` — the axes of the gutters… |
+| `wirePaths3D` | 886 | — | The wires of the panel in 3D (coordinates of panelMeshes less nothing: z0 — the bottom of the panel, yM — the front plane of the modules, y… |
+| `slope` | 1073 | — | A change of the depth on a rise out of a clamp is one gentle slope, not two corners: [a, corner, b] with the corner straight in the depth o… |
+| `panelOn` | 1096 | в | The devices whose lever is up («вкл»): the position chosen by hand (`pos` of the device: 'on' / 'off'), else — in use or not (the owner: «е… |
+| `panelZone` | 1124 | — | The zone of the cables at an edge of the box (`cableZone`): side — 't' above the first row, 'b' under the last one |
+| `rowBodies` | 1133 | — | The bodies of the devices that hide the back of the box, seen from the front, mm of the panel: [x0, x1, y0, y1]; the free places hide nothi… |
+| `panelDuct` | 1164 | в | The cable duct between the rows is installed (the setting of the panel; by default there is none) |
+| `rearPlan` | 1170 | — | The routes of the wires behind the devices (`rearRoutes`) with the ends of the panel: a clamp, a line outside the box |
+| `SHEATH` | 1343 | э | The sheath of a cable and the filler seen at its cut |
+| `wireTube` | 1355 | э | A tube of a wire without the quality of the big pipes: n sides, one ring a point; two colours go by turns round the sides (the wire PE: the… |
+| `wires3D` | 1406 | в | The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends |
+| `segDist3` | 1454 | э | The closest points of two segments in 3D: { d, p (on the first), q (on the second) } (Ericson, «Real-Time Collision Detection», 5.1.9) |
+| `segBox` | 1493 | — | True when the segment a–b passes through the box [lo, hi] (the slab method) |
+| `wireTouch` | 1517 | — | Two wires touch: the closest points of their axes are nearer than the sum of the radii (not within 30 mm of a terminal that the wires share) |
+| `panelBoxes` | 1559 | — | The boxes a wire must not pass through: the terminals N / PE (between their clamps; of an open bar — the brass and the insulators), the cor… |
+| `bendAll` | 1639 | — | The smooth curves of the wires (`wireCurve`): as large radii as the legs allow, smaller ones only for the wires that would touch another on… |
+| `boxHits` | 1669 | — | The boxes a wire passes through: [{ kind, n, at }] |
+| `panelWireClash` | 1693 | в | The check of the wires of the panel in 3D (the rule R14): the axes of the wires (the rounded routes of `wires3D`, with the radius of the wi… |
+| `pathsClash` | 1703 | — | The pairs that touch among the routes of `wirePaths3D` (the check of `panelWireClash` for given routes): the wires against each other outsi… |
+| `panelFrontCross` | 1730 | — | The crossings of the wires seen from the front (em4): the axes of two wires of the picture (`wirePaths3D`) cut each other in the front view… |
 
 ### src/blocks/electrical/panel.js (1804 строк)
 

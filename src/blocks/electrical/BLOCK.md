@@ -216,7 +216,7 @@
 | `src/blocks/electrical/mech-models.js` | 314 | The mechanisms of the wiring devices as models of the library (section «electrical», type `mech`): which model a post of a block takes, the groups of its parts… |
 | `src/blocks/electrical/panel-boxes.js` | 88 | The enclosures of the panel: records of the library (section «electrical», type «panelbox», tools/sc-din.py) — a new enclosure is a new record, no code |
 | `src/blocks/electrical/panel-front.js` | 446 | The front drawing of the panel (the «Сборка» tab of the panel and the inserted drawing «Щит» of a sheet), drawn like a wiring diagram of a fitter (the sample o… |
-| `src/blocks/electrical/panel-wiring.js` | 1795 | Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and in 3D: - terminals: the clamps of every pole of a module, top and bottom (the h… |
+| `src/blocks/electrical/panel-wiring.js` | 1800 | Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and in 3D: - terminals: the clamps of every pole of a module, top and bottom (the h… |
 | `src/blocks/electrical/panel.js` | 1804 | Electrical panel: enclosure, DIN modules layout, drawing and 3D |
 | `src/blocks/electrical/pendants-3d.js` | 839 | 3D models of pendant lights and chandeliers of the new model (see pendants.js): the shades (domes, cones, glass globes, an Edison lamp, rattan, fabric, paper,… |
 | `src/blocks/electrical/pendants-checks.js` | 83 | Height checks of the pendant lights of the new model: the lowest point over a passage must be at least 2100 mm above the floor; over a table or a counter (foun… |
@@ -233,7 +233,7 @@
 | `src/blocks/electrical/wire-xt.js` | 236 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
 | `src/blocks/electrical/wiring.js` | 795 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 41 модулей, 21954 строк.
+Итого: 41 модулей, 21959 строк.
 <!-- auto:end -->
 
 ## Инварианты
