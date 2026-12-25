@@ -72,8 +72,6 @@ export function skinsName(n) {
   }
   return skinsState.name;
 }
-/** Slots that have a model assigned: [[id, entry]]. */
-const skinsUsed = () => Object.keys(skinsState.map).filter(id => skinGet(id));
 
 /** The transform of a model into the frame of its slot: p → [x, y, z]. */
 function skinXf(slot, s, a) {

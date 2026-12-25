@@ -103,7 +103,7 @@ An assembly through the slab: a riser drawn by a vertical line leaves its level,
 | `mepmLevelLinks` | 126 | э | Links the free vertical ends of the assembly e of the open level with the assemblies of the neighbouring levels they stand on (see the head… (shell 1) |
 | `uiHooks.asmLevelJoin` | 185 | — | The hook of the riser of plumbing (asm-riser.js): links the assembly e of the level lvId with its neighbours; returns the number of the lin… |
 
-### src/blocks/mep/mepm-align.js (885 строк)
+### src/blocks/mep/mepm-align.js (884 строк)
 
 «Выставить» of the MEP mode (TASK-mal1): two ports are brought together by the parts that are already there — the program sets the lengths of the pipes, the tu…
 
@@ -134,25 +134,25 @@ An assembly through the slab: a riser drawn by a vertical line leaves its level,
 | `alnRes` | 292 | — | The residual of the model M for the values q (one per dof): the gap of the ports (mm), the error of the directions (×kd), the slopes and th… |
 | `alnGauss` | 329 | — | Solves the square system A x = b (Gauss with the choice of the pivot); null when singular |
 | `alnLM` | 351 | — | Levenberg–Marquardt over the residual of the model from q0 within the bounds of the lengths; wr — the weight of the change |
-| `alnWrap` | 399 | — | An angle brought to (−π, π] |
-| `alnSolve` | 409 | — | Solves the model: the start from the present state, then the starts with the fittings turned by a quarter, a half … (a fixed sequence: the… |
-| `alnPrune` | 448 | — | Fewer parts changed: the dofs with the smallest change are tried at zero one by one (the others solve again); a dof stays at zero when the… |
-| `alnApply` | 473 | — | Applies the values q of the dofs of the model M to the configuration c by the operations of the core, from the tip to the base (the axes of… |
-| `alnTarget` | 495 | — | The target of the port B in the axes of the assembly e: a port of the assembly ({ part, port }) or a port of another element (an item of me… |
-| `alnFree` | 511 | — | Whether the port ref of the configuration c is free: not linked, not docked, not closed |
-| `alnHeld` | 522 | — | The parts of the configuration that hold their place: locked (`part.lock`) or docked with another element |
-| `mepmAlignChain` | 532 | э | The editable chain between the port A and the port B (for the highlight while the second port is chosen): { parts — the ids of the parts th… (shell 1) |
-| `alnWhole` | 544 | — | The side moved whole: when A and B are in different groups of linked parts and one group holds nothing (no lock, no docking), that group go… |
-| `alnJoin` | 556 | — | Links (or docks) the ports A and B of the configuration c when they meet (≤ 2 mm) |
-| `alnMoveWhole` | 571 | — | The whole group moved to the other port (asmConnect; a port of another element — through a stand-in part, as mepmStartAt) |
-| `alnElbows` | 595 | — | The elbows of the palette for the port q: two ports of its DN that do not look apart (not a coupling) |
-| `alnBend` | 611 | — | The angle of a part (an elbow): the angle between the axes of its two ports, degrees (0 — not a bend) |
-| `alnTry` | 621 | — | One try: the model of the configuration m.c for the ports A, B solved with the kinds of the dofs; on success the configuration is changed b… |
-| `alnLines` | 638 | — | The lines «что изменится» of a solved try: the lengths and the turns that changed, with the names of the parts (the slopes — alnDone) |
-| `alnSlope` | 656 | — | The slope of a horizontal piece id of the configuration c along the flow, mm per m (null — not a horizontal piece: steeper than 200 mm/m) |
-| `mepmAlignPlan` | 669 | э | Plans «Выставить» of the assembly e: the free port A ({ part, port }) of the assembly is brought to the port B — a free port of the assembl… |
-| `alnWhy` | 805 | — | The reason of a refusal and what to do: nothing may change between the ports (locked parts, dockings), the slope of the sewer would be less… |
-| `alnDone` | 850 | — | The plan as the caller gets it: the new configuration, the lines «что изменится» (with the slopes as they come out) and the ids that change |
+| `alnWrap` | 398 | — | An angle brought to (−π, π] |
+| `alnSolve` | 408 | — | Solves the model: the start from the present state, then the starts with the fittings turned by a quarter, a half … (a fixed sequence: the… |
+| `alnPrune` | 447 | — | Fewer parts changed: the dofs with the smallest change are tried at zero one by one (the others solve again); a dof stays at zero when the… |
+| `alnApply` | 472 | — | Applies the values q of the dofs of the model M to the configuration c by the operations of the core, from the tip to the base (the axes of… |
+| `alnTarget` | 494 | — | The target of the port B in the axes of the assembly e: a port of the assembly ({ part, port }) or a port of another element (an item of me… |
+| `alnFree` | 510 | — | Whether the port ref of the configuration c is free: not linked, not docked, not closed |
+| `alnHeld` | 521 | — | The parts of the configuration that hold their place: locked (`part.lock`) or docked with another element |
+| `mepmAlignChain` | 531 | э | The editable chain between the port A and the port B (for the highlight while the second port is chosen): { parts — the ids of the parts th… (shell 1) |
+| `alnWhole` | 543 | — | The side moved whole: when A and B are in different groups of linked parts and one group holds nothing (no lock, no docking), that group go… |
+| `alnJoin` | 555 | — | Links (or docks) the ports A and B of the configuration c when they meet (≤ 2 mm) |
+| `alnMoveWhole` | 570 | — | The whole group moved to the other port (asmConnect; a port of another element — through a stand-in part, as mepmStartAt) |
+| `alnElbows` | 594 | — | The elbows of the palette for the port q: two ports of its DN that do not look apart (not a coupling) |
+| `alnBend` | 610 | — | The angle of a part (an elbow): the angle between the axes of its two ports, degrees (0 — not a bend) |
+| `alnTry` | 620 | — | One try: the model of the configuration m.c for the ports A, B solved with the kinds of the dofs; on success the configuration is changed b… |
+| `alnLines` | 637 | — | The lines «что изменится» of a solved try: the lengths and the turns that changed, with the names of the parts (the slopes — alnDone) |
+| `alnSlope` | 655 | — | The slope of a horizontal piece id of the configuration c along the flow, mm per m (null — not a horizontal piece: steeper than 200 mm/m) |
+| `mepmAlignPlan` | 668 | э | Plans «Выставить» of the assembly e: the free port A ({ part, port }) of the assembly is brought to the port B — a free port of the assembl… |
+| `alnWhy` | 804 | — | The reason of a refusal and what to do: nothing may change between the ports (locked parts, dockings), the slope of the sewer would be less… |
+| `alnDone` | 849 | — | The plan as the caller gets it: the new configuration, the lines «что изменится» (with the slopes as they come out) and the ids that change |
 
 ### src/blocks/mep/mepm-mode.js (569 строк)
 

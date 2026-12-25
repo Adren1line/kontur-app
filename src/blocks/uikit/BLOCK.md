@@ -19,18 +19,19 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/uikit/index.js` (31 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 31) используются только внутри блока.
+Точка входа блока — `src/blocks/uikit/index.js` (32 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 32) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
 | `esc` | `src/blocks/uikit/dom.js` | shell (25), views (15), building (13), electrical (12), plumbing (12), furniture (11), finishes (9), hvac (8), drafting (5), io (3), mep (2), network (2), agent (1), assembly (1), checks (1), heating (1), routing (1), spec (1), view3d (1) |
 | `escNum` | `src/blocks/uikit/dom.js` | views (8), shell (7), building (3), furniture (3), mep (2), plumbing (2), agent (1), drafting (1), electrical (1), hvac (1), spec (1) |
 | `hexOk` | `src/blocks/uikit/dom.js` | plumbing (3), building (2), finishes (2), shell (2), views (1) |
+| `scrollMode` | `src/blocks/uikit/dom.js` | shell (2), finishes (1) |
 | `cB` | `src/blocks/uikit/forms.js` | building (1) |
 | `cC` | `src/blocks/uikit/forms.js` | building (1) |
 | `cGrp` | `src/blocks/uikit/forms.js` | electrical (3), building (2), routing (1), shell (1) |
 | `cN` | `src/blocks/uikit/forms.js` | building (1) |
-| `cR` | `src/blocks/uikit/forms.js` | building (9), electrical (7), furniture (5), hvac (5), plumbing (4), network (3), finishes (2), shell (2), heating (1), routing (1), views (1) |
+| `cR` | `src/blocks/uikit/forms.js` | building (8), electrical (7), furniture (5), hvac (5), plumbing (4), network (3), finishes (2), shell (2), heating (1), routing (1), views (1) |
 | `cS` | `src/blocks/uikit/forms.js` | building (1) |
 | `getPath` | `src/blocks/uikit/forms.js` | plumbing (1), shell (1) |
 | `grpOpts` | `src/blocks/uikit/forms.js` | electrical (3) |
@@ -83,7 +84,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/uikit/dom.js` | 20 | Generic DOM and text helpers for property forms: HTML escaping, colour check |
+| `src/blocks/uikit/dom.js` | 26 | Generic DOM and text helpers for property forms: HTML escaping, colour check |
 | `src/blocks/uikit/forms.js` | 225 | Building blocks of property panels: rows and groups, forms bound to paths in an element, option lists |
 | `src/blocks/uikit/index.js` | 26 | Публичный API блока uikit; генерируется tools/imports.js — не править вручную |
 | `src/blocks/uikit/messages.js` | 19 | Messages to the user: the command-line log (last three lines) |
@@ -91,7 +92,7 @@
 | `src/blocks/uikit/progress.js` | 177 | The one indicator of heavy operations (import, the 3D rebuild, sets of drawings and albums, export) and the end of the start-up screen: the mark of the program… |
 | `src/blocks/uikit/window.js` | 198 | The common frame of inner windows (docs/UI-LAYOUT.md, «Внутренние окна»): `openWindow` builds the backdrop, the frame, the header (title, subtitle, up to three… |
 
-Итого: 7 модулей, 732 строк.
+Итого: 7 модулей, 738 строк.
 <!-- auto:end -->
 
 ## Инварианты

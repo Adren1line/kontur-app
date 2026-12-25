@@ -33,7 +33,17 @@ export {
   asmXf
 } from './asm-core.js';
 export { asmEdNums, asmEditor } from './asm-ed.js';
-export { asmLibAxes, asmLibBuild, asmLibKit, asmLibLabel, asmLibReady, asmRecOf } from './asm-lib.js';
+export {
+  asmDet,
+  asmLibAxes,
+  asmLibBuild,
+  asmLibKit,
+  asmLibLabel,
+  asmLibReady,
+  asmLocal,
+  asmLocalDir,
+  asmRecOf
+} from './asm-lib.js';
 export { asmAim, asmBranch, asmChain, asmCutLens, asmLine, asmSetLen, asmSwap } from './asm-ops.js';
 export { asmJoint, asmJointOf, asmJoints, asmSys, asmSystem, asmSystems } from './asm-ports.js';
 export { rtAngle, rtAz, rtLen, rtSimplify } from './asm-route-fit.js';

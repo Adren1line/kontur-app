@@ -20,7 +20,7 @@ import {
   sanStrip,
   seRing
 } from '../../core/loft.js';
-import { angleId, profileAngle, profileExtrude, profileId, profileInfo, profileSpecRows } from '../../core/profile.js';
+import { angleId, profileAngle, profileExtrude, profileId, profileSpecRows } from '../../core/profile.js';
 import { query } from '../../core/query.js';
 import { updateProps } from '../../ui/properties.js';
 import { byId, computeType, floorAt, isFramedType, rectSub, typeOf, wallInfo } from '../building/index.js';
@@ -34,6 +34,7 @@ import { CER, CHR, FIXK } from './fixtures.js';
 import { MIX_NOTE, SHS_NOTE } from './mixers.js';
 import { PSYS } from './pipes.js';
 import { dualButton, gofra } from './plumb-parts.js';
+import { teceSide } from './tece-modules.js';
 
 /* sanitary model library: GROHE / TECE installations, Roca WC pans
    Frame follows the pan: drain/flush axes and studs come from the pan
@@ -707,7 +708,7 @@ export function instGeo(e) {
   g.sup = instSupport(e, g);
   g.reinf = (c.reinf || 'auto') === 'on' || ((c.reinf || 'auto') === 'auto' && g.sup.need);
   g.tece = c.pipe === 'tece';
-  g.ps = g.tece ? teceSize() : +c.pipe || 50;
+  g.ps = g.tece ? teceSide() : +c.pipe || 50;
   g.join = c.join || 'screw';
   return g;
 }
@@ -731,10 +732,6 @@ function instSupport(e, g) {
       return { need: false, kind: 'solid', txt: `кронштейны к стене «${t2 ? t2.name : 'стена'}» за перегородкой` };
   }
   return { need: true, kind: 'gkl', txt: 'внутри каркасной перегородки — опора только на ГКЛ/профиль' };
-}
-/** Side of the TECEprofil section, mm (from the model of the profile; 33 until the record is known). */
-function teceSize() {
-  return ((profileInfo(profileId()) || {}).profile || {}).w || 33;
 }
 /** Lengths (mm) of the TECEprofil pieces of the installation reinforcement: two posts floor–ceiling and the rail between them. */
 function instReinfPieces(g) {
@@ -900,10 +897,6 @@ function buildInstShaft(mb, g) {
   mb.box(-pl.w / 2 - 8, yF - 4, pl.z + pl.h / 2 + 8, pl.w / 2 + 8, y0 - 2, pl.z + pl.h / 2 + 20, '#cfd3d8');
   mb.box(-pl.w / 2 - 8, yF - 4, pl.z - pl.h / 2 - 20, pl.w / 2 + 8, y0 - 2, pl.z - pl.h / 2 - 8, '#cfd3d8');
 }
-/** Box between x0..x1 of one side (s = ±1, x0 < x1 are absolute distances from the axis). */
-function instSideBox(mb, s, x0, x1, y0, y1, z0, z1, col) {
-  mb.box(s > 0 ? x0 : -x1, y0, z0, s > 0 ? x1 : -x0, y1, z1, col);
-}
 /** Ring of a rounded rectangle (x0..x1, y0..y1, corner radius r) at height z, counter-clockwise. */
 function instRectRing(x0, x1, y0, y1, r, z) {
   const out = [],
@@ -959,8 +952,7 @@ function buildInstLegs(mb, g, mdl, at) {
  */
 function buildInstModel(mb, g, mdl) {
   const { M, P, yF, y0 } = g,
-    dz = g.dz,
-    W = M.W;
+    dz = g.dz;
   const stR = libModelInfo(g.model).ports.find(p => p.id === 'studR');
   const sh = g.bolt / 2 - stR.p[0];
   const at =
@@ -1012,7 +1004,6 @@ function buildInstTail(mb, g) {
 /** The factory (procedural) graphics of the frame, tank, inlet and bend. */
 function buildInstFactory(mb, g) {
   const M = g.M,
-    c = g.c,
     { fb, yF, y0 } = g;
   const W = M.W,
     H = M.H,
@@ -1394,7 +1385,7 @@ function instPanel(e) {
             [
               [50, '50×50×2'],
               [60, '60×60×3'],
-              ['tece', `TECEprofil ${teceSize()}×${teceSize()} (система TECE, без сварки)`]
+              ['tece', `TECEprofil ${teceSide()}×${teceSide()} (система TECE, без сварки)`]
             ]
           ],
           ...(g.tece

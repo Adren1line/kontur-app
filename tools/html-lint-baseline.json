@@ -197,9 +197,9 @@
   "k": 1
  },
  "src/blocks/electrical/panel.js": {
-  "L.D": 2,
-  "L.H": 2,
-  "L.W": 2,
+  "L.D": 1,
+  "L.H": 1,
+  "L.W": 1,
   "L.rows": 1,
   "ck('pnMeter', 'meter', 'Счётчик в щите')": 1,
   "ck('pnRelay', 'relay', 'Реле напряжения')": 1,
@@ -217,7 +217,6 @@
   "panelSvgMM(PSEL)": 1,
   "rows.join('')": 1,
   "runs": 1,
-  "sz.used": 1,
   "t": 1,
   "v": 3,
   "vb.join(' ')": 1

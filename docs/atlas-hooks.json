@@ -6199,6 +6199,72 @@
       ],
       "nav": true,
       "rules": []
+    },
+    {
+      "id": "nav-shell-motion-rules",
+      "target": {
+        "kind": "block",
+        "name": "shell"
+      },
+      "title": "Движение интерфейса: рывок, мигание, прерывание, длительности",
+      "when": "Анимация окна, меню, списка или панели дёргается, мигает в первом кадре, прыгает в конце или при втором нажатии; нужно добавить движение элементу интерфейса",
+      "where": "src/ui/reveal.js (`revealCircle`, `stopReveal`, `whenHidden`, `morphBox`, `settledRect`), src/styles/zzzzz-motion.css (`:root` — `--t-reveal`, `--t-pop`, `--t-pill`, `--t-hl`, `--e-reveal`; лист телефона), src/ui/layout.js (`setViewCard`, `toggleHist`, `closeDropdowns`), src/ui/rot-widget.js (`rwAvoidDock`, `--rwUp`), src/blocks/uikit/dom.js (`scrollMode`)",
+      "how": "Показать и скрыть — `revealCircle(el, кнопка, открыть, done, ms, r0)`: второй вызов на полпути разворачивает круг с текущего радиуса; во время сжатия элемент держит видимым сама анимация. Размер — `morphBox(el, change, ms, host)`: новый размер измеряется без старой анимации, `host` — панель, которая растёт вместе с элементом. Анимация из JS — всегда с `fill: 'backwards'` / `'both'` (иначе мигание в первом кадре). Содержимое списка убирать через `whenHidden(list, fn)`. Место движущейся панели — `settledRect(el)`, а не getBoundingClientRect. Сдвиг — `transform`, время — только переменные `--t-*`. Прокрутка из кода — `behavior: scrollMode()`. Правила — docs/UI-LAYOUT.md, «Движение и материал»",
+      "tests": [
+        "2020-an1-motion-frames-browser",
+        "951-ue1-lists-dock-pill-browser",
+        "950-ue1-glass-reveal-drum-browser"
+      ],
+      "rules": [],
+      "nav": true
+    },
+    {
+      "id": "nav-shell-ux1-audit",
+      "target": {
+        "kind": "block",
+        "name": "shell"
+      },
+      "title": "Проверка вёрстки: обрезанные тексты, кнопки мимо сетки, отступы вне шкалы, перекрытия",
+      "when": "Проверка вёрстки: обрезанные тексты, кнопки мимо сетки, отступы вне шкалы, перекрытия",
+      "where": "tools/ui-audit.js; tests/browser/ui-measure.js: measureLayout; tests/browser/ui-scenes.js: SCENES",
+      "how": "`VPS=900x1180 SCENES=frame,views LIST=1 SHOTS=<папка> node tools/ui-audit.js итог.json` открывает экраны и окна из `SCENES`, меряет (`measureLayout`: виды text, tear, spill, screen, overlap, row, grid, size, space) и печатает таблицу; `UI_DIST=<папка>` — другая сборка («до»), `THEME`, `ZOOM=1.25`. Новое окно — новая строка в `SCENES`.",
+      "tests": [
+        "2020-ux1-layout-audit-browser.test.js"
+      ],
+      "rules": [],
+      "nav": true
+    },
+    {
+      "id": "nav-shell-ux1-cut-hint",
+      "target": {
+        "kind": "block",
+        "name": "shell"
+      },
+      "title": "Текст с многоточием: полный текст в подсказке",
+      "when": "Текст с многоточием: полный текст в подсказке",
+      "where": "src/ui/dialog-grid.js: initCutHints, cutText",
+      "how": "Поле, список или строка, где текст не помещается, при наведении и фокусе получает `title` с полным текстом (своя подсказка остаётся второй строкой). Отдельно в окнах ничего не писать: достаточно `text-overflow: ellipsis` (у `select` и `input` — общим правилом в `zzzzzz-ui-rules.css`).",
+      "tests": [
+        "2020-ux1-layout-audit-browser.test.js"
+      ],
+      "rules": [],
+      "nav": true
+    },
+    {
+      "id": "nav-shell-ux1-free-field",
+      "target": {
+        "kind": "block",
+        "name": "shell"
+      },
+      "title": "Планшет: плавающие панели в свободной части поля; строка режимов и «⋮»",
+      "when": "Планшет: плавающие панели в свободной части поля; строка режимов и «⋮»",
+      "where": "src/styles/zzzz-fit.css: --freeR; src/ui/rot-widget.js: rwAvoidDock; src/ui/layout.js: smodesFit, modeMoreItems",
+      "how": "`--freeR` — ширина справа, занятая открытой панелью свойств: `#dock`, `#selBar`, `#v3bar`, `#rotw` центрируются между палитрой (`--colW`) и ею. Угловой виджет поднимается над всем, что под ним (`rwBelow`). Режимы, что не помещаются в строку, прячет `smodesFit` (класс `smoff`), их список — «⋮» `#smMore`.",
+      "tests": [
+        "2020-ux1-layout-audit-browser.test.js"
+      ],
+      "rules": [],
+      "nav": true
     }
   ]
 }

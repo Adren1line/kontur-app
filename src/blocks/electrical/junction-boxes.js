@@ -108,9 +108,11 @@ const coresOf = c => {
   const m = String(c || '').match(/(\d)\s*[×x]/);
   return m ? +m[1] : 3;
 };
-const devPw = d =>
+/** Power of a device, W: its own value, else the default of its kind; 0 for anything that is not a device. */
+export const devPw = d =>
   d && d.type === 'dev' ? (d.pw != null && d.pw !== '' && isFinite(+d.pw) ? +d.pw : (DEVK[d.kind] || {}).pw || 0) : 0;
-const isBoxDev = d => !!d && d.type === 'dev' && (d.kind === 'jbox' || d.kind === 'jboxc');
+/** True for a junction box device (it owns no group of its own). */
+export const isBoxDev = d => !!d && d.type === 'dev' && (d.kind === 'jbox' || d.kind === 'jboxc');
 const wn = d => (d && d.type === 'dev' ? (DEVK[d.kind] || {}).n || d.kind : 'узел');
 
 /** The smallest box of the series for n cables with conduits up to gmax. */

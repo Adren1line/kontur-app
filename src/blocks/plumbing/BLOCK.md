@@ -36,7 +36,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/plumbing/index.js` (101 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (402 из 503) используются только внутри блока.
+Точка входа блока — `src/blocks/plumbing/index.js` (101 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (404 из 505) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -148,10 +148,10 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 35 / 167 | ок |
+| geometry | 0 | 35 / 166 | ок |
 | kernel | 0 | 14 / 31 | ок |
 | model | 1 | 39 / 132 | ок |
-| assembly | 2 | 11 / 64 | ок |
+| assembly | 2 | 11 / 67 | ок |
 | catalog | 2 | 25 / 84 | ок |
 | checks | 2 | 2 / 2 | ок |
 | commands | 2 | 12 / 24 | ок |
@@ -206,24 +206,24 @@
 | `src/blocks/plumbing/drains.js` | 581 | Floor drains (Viega, MCH, point drains) and pipes in the screed |
 | `src/blocks/plumbing/fix-route-bodies.js` | 72 | What a fixture really takes of the room for a pipe laid by a sketch («Собрать» of the MEP mode): FIXK[kind].routeBodies(e) → the format of the hook XT.<type>.r… |
 | `src/blocks/plumbing/fixtures.js` | 1227 | Plumbing fixtures registry FIXK and the fixture element type |
-| `src/blocks/plumbing/gofra-data.js` | 64 | Data of the corrugated stainless-steel pipe for water («Нержавеющая гофра»): the size row by the pipe diameter of the program (e.d 16 / 20 / 25 / 32), the thre… |
+| `src/blocks/plumbing/gofra-data.js` | 62 | Data of the corrugated stainless-steel pipe for water («Нержавеющая гофра»): the size row by the pipe diameter of the program (e.d 16 / 20 / 25 / 32), the thre… |
 | `src/blocks/plumbing/hose-solver.js` | 262 | The routing of flexible hoses (the filling hoses and the drain hose of a washing machine): every hose is a smooth curve from its end A to its end B that keeps… |
 | `src/blocks/plumbing/leak-sensors.js` | 608 | Leak sensors of the Neptun system as separate plan objects (fixture kind `leaksens`, category 4): put on the floor where water appears first, wired (SW005, the… |
 | `src/blocks/plumbing/manifold-3d.js` | 271 | WebGL view of the collector node editor: the camera (orbit, pan, zoom to the cursor), the projection of a point and the ray of the cursor, the GL program and t… |
-| `src/blocks/plumbing/manifold-arm.js` | 364 | Models of the armature of the collector node (type mfarm of the model library): the leak-protection electric ball valve and the controller and sensor Neptun, a… |
+| `src/blocks/plumbing/manifold-arm.js` | 361 | Models of the armature of the collector node (type mfarm of the model library): the leak-protection electric ball valve and the controller and sensor Neptun, a… |
 | `src/blocks/plumbing/manifold-ed.js` | 1598 | The constructor of the collector node (window «Конструктор коллектора…»): free assembly from separate parts |
 | `src/blocks/plumbing/manifold-iso.js` | 186 | The model of the output graphic of a collector node (the isometric sheet): the meshes of the node cut by parts, the part groups that are taken out in the explo… |
-| `src/blocks/plumbing/manifold-ops.js` | 352 | Operations on the parts of a collector node of version 2: the migration of a node of the old format into parts, the templates, insert, move, copy, rotate, mirr… |
-| `src/blocks/plumbing/manifold-parts.js` | 1232 | Free assembly of the collector node (version 2 of the node record): the catalogue of parts, the part frame, the ports, the layout of the parts into the items t… |
+| `src/blocks/plumbing/manifold-ops.js` | 348 | Operations on the parts of a collector node of version 2: the migration of a node of the old format into parts, the templates, insert, move, copy, rotate, mirr… |
+| `src/blocks/plumbing/manifold-parts.js` | 1222 | Free assembly of the collector node (version 2 of the node record): the catalogue of parts, the part frame, the ports, the layout of the parts into the items t… |
 | `src/blocks/plumbing/manifold-scheme.js` | 173 | The scheme, the tab and the property panel of a collector node of version 2 (parts): a front-view diagram of the parts for the sheets and the «Схема» mode of t… |
 | `src/blocks/plumbing/manifold-tece.js` | 271 | TECE manufacturer models of the collector node (types mfcab, mfgrp, mfspl, mfend of the model library): the wall cabinet chosen by the width of the node, the a… |
-| `src/blocks/plumbing/manifold.js` | 2366 | Manifold node constructor (water / heating / underfloor): components, layout, ports, checks |
+| `src/blocks/plumbing/manifold.js` | 2351 | Manifold node constructor (water / heating / underfloor): components, layout, ports, checks |
 | `src/blocks/plumbing/mixers-models.js` | 75 | Hansgrohe Tecturis basin mixers: the records of the catalogue of basin mixers and the placement of the manufacturer model into the mixer |
 | `src/blocks/plumbing/mixers.js` | 1529 | GROHE mixers, shower systems and hygienic showers |
 | `src/blocks/plumbing/mount-plates.js` | 581 | The system of the TECE mounting plates for the wall elbows ½″: the plates 720527 (one elbow), 720528 (two, 80 / 150 apart), 721005 (three, reinforced), the kit… |
 | `src/blocks/plumbing/pipe-bend.js` | 454 | Bend plan of the PE-Xc (and multilayer) pipes with the turns mode «auto»: every turn is a circular arc of the largest radius that fits, or a 90° elbow where th… |
 | `src/blocks/plumbing/pipe-bundles.js` | 337 | Pipes running side by side on one level are fastened by modular (stackable) clips: each pipe sits in its own module, the modules lock into each other along the… |
-| `src/blocks/plumbing/pipe-fit.js` | 1742 | TECE press fittings on water pipes made of PE-Xc (PEX) / metal-plastic (16, 20, 25): the model of the manufacturer (type «fit» of the model library) replaces t… |
+| `src/blocks/plumbing/pipe-fit.js` | 1737 | TECE press fittings on water pipes made of PE-Xc (PEX) / metal-plastic (16, 20, 25): the model of the manufacturer (type «fit» of the model library) replaces t… |
 | `src/blocks/plumbing/pipe-flow.js` | 178 | Путь и направление потока трубы: вся связная сеть той же системы и направление по топологии |
 | `src/blocks/plumbing/pipe-frame.js` | 174 | The pipes and the frames of the framed walls: the bodies the pipes and the risers show to the frame (XT.pipe.frameBodies, FIXK[kind].frameBodies — building/wal… |
 | `src/blocks/plumbing/pipe-holders.js` | 465 | Holders of water / heating pipes by the material (owner 2026-12-05), in place of the dark generic clips: - PPR: the clip support of PP-R pipes — single (one pi… |
@@ -232,11 +232,11 @@
 | `src/blocks/plumbing/pipe-wall-pass.js` | 75 | Where a pipe passes a wall: the hole the pipe makes itself (XT.pipe.wallPass → blocks/building/walls/wall-passes.js) |
 | `src/blocks/plumbing/pipes.js` | 1819 | Pipes: systems, materials, catalogue fittings, the pipe element type |
 | `src/blocks/plumbing/plumb-cat.js` | 87 | Categories of the plumbing fixtures (1 rough-in, 2 sewer, 3 finish, 4 equipment) and the on-screen display switches of them |
-| `src/blocks/plumbing/plumb-parts.js` | 540 | Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with a braided hose, bottle trap, deck and wall mixers (basin / kitchen), a dual flu… |
+| `src/blocks/plumbing/plumb-parts.js` | 539 | Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with a braided hose, bottle trap, deck and wall mixers (basin / kitchen), a dual flu… |
 | `src/blocks/plumbing/riser-sewer.js` | 617 | The sewer riser Ø110 (fixture kind riserK) of the series Poloplast POLO-KAL NG: the riser is assembled of the real parts of the library — the pipes PKEM with s… |
-| `src/blocks/plumbing/risers.js` | 665 | Risers with inlet nodes (tees, angle taps) and sewer risers |
-| `src/blocks/plumbing/sanitary-lib.js` | 2199 | Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor |
-| `src/blocks/plumbing/sewer-fit.js` | 1862 | Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 1451; DN32 … DN110): the places where sewer pipes meet (couplings, reducers, elbo… |
+| `src/blocks/plumbing/risers.js` | 662 | Risers with inlet nodes (tees, angle taps) and sewer risers |
+| `src/blocks/plumbing/sanitary-lib.js` | 2190 | Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor |
+| `src/blocks/plumbing/sewer-fit.js` | 1857 | Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 1451; DN32 … DN110): the places where sewer pipes meet (couplings, reducers, elbo… |
 | `src/blocks/plumbing/sewer-gen.js` | 918 | Sewer generator: lays the drain pipes from the fixtures of the level to the sewer riser |
 | `src/blocks/plumbing/spec-plumbing.js` | 45 | Specification sections of the plumbing block: the simple water collector (only when no manifold unit is modelled — that one has its own specification) and the… |
 | `src/blocks/plumbing/tece-modules.js` | 235 | TECEprofil installation modules for wall-hung washbasins / vanity units and for wall mixers |
@@ -246,7 +246,7 @@
 | `src/blocks/plumbing/water-gen.js` | 624 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 | `src/blocks/plumbing/water-outlet.js` | 756 | The wall outlet «Вывод воды» (fixture kind `wout`): the place on a wall where the water pipes come out for a washbasin, a sink, a washing machine, a bidet or a… |
 
-Итого: 56 модулей, 34256 строк.
+Итого: 56 модулей, 34199 строк.
 <!-- auto:end -->
 
 ## Инварианты

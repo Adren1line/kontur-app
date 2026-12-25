@@ -131,8 +131,7 @@ export function lightMesh(e, mb0) {
   const k = e.kind,
     c = lcOf(e),
     z = e.z || 0;
-  const W = '#f4f4f2',
-    Dk = '#2b2f35',
+  const Dk = '#2b2f35',
     CH = '#c7ccd2',
     lamp = '#fff6d8';
   mb.smooth(true);
@@ -686,28 +685,6 @@ export function devCfgPanel(e) {
       );
   }
   if (PEND_KINDS.includes(k)) R.push(...pendRows(e));
-  if (false && k === 'lchand')
-    R.push(
-      [
-        'Вид',
-        'lc.style',
-        's',
-        [
-          ['globes', 'ветви с опаловыми шарами'],
-          ['rings', 'три светящихся кольца'],
-          ['cluster', 'гроздь шаров на подвесах']
-        ]
-      ],
-      [
-        (c.style || 'globes') === 'rings' ? 'Рожков (не используется)' : c.style === 'cluster' ? 'Шаров' : 'Ветвей',
-        'lc.arms',
-        'n'
-      ],
-      ['Длина подвеса, мм', 'lc.drop', 'n'],
-      ['Диаметр, мм', 'lc.dia', 'n'],
-      ['Цвет металла', 'lc.col', 'c'],
-      ['Мощность, Вт', 'pw', 'n']
-    );
   if (k === 'lpend')
     R.push(
       [

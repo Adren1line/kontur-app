@@ -129,7 +129,7 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/mep/index.js` | 58 | Публичный API блока mep; генерируется tools/imports.js — не править вручную |
-| `src/blocks/mep/mepm-align.js` | 885 | «Выставить» of the MEP mode (TASK-mal1): two ports are brought together by the parts that are already there — the program sets the lengths of the pipes, the tu… |
+| `src/blocks/mep/mepm-align.js` | 884 | «Выставить» of the MEP mode (TASK-mal1): two ports are brought together by the parts that are already there — the program sets the lengths of the pipes, the tu… |
 | `src/blocks/mep/mepm-core.js` | 522 | The state of the MEP mode and its operations over the assembly being edited (no DOM, no 3D): the mode is a state of the main 3D scene, not a part of the docume… |
 | `src/blocks/mep/mepm-ed.js` | 1664 | The editor of the MEP mode: the common editor of an assembly (blocks/assembly/asm-ed.js — the same one the constructor of the collector works on) over the adap… |
 | `src/blocks/mep/mepm-levels.js` | 185 | An assembly through the slab: a riser drawn by a vertical line leaves its level, and the assembly of the neighbouring level goes on from its end |
@@ -144,7 +144,7 @@
 | `src/blocks/mep/mepsim-ui.js` | 474 | The panel of the simulation of the MEP mode: the button «Симуляция» of the bar of the mode, the scenario (the fixtures docked with the assemblies, the switch «… |
 | `src/blocks/mep/mepsim-view.js` | 112 | The simulation of the MEP mode in the 3D scene: the state of the run (MEPSIM — not a part of the document), the start and the stop, the picture of the result —… |
 
-Итого: 15 модулей, 9081 строк.
+Итого: 15 модулей, 9080 строк.
 <!-- auto:end -->
 
 ## Назначение

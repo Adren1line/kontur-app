@@ -16,6 +16,8 @@ import {
   asmKey,
   asmLinkEnds,
   asmLinked,
+  asmLocal,
+  asmLocalDir,
   asmPortPos,
   asmSystem
 } from '../assembly/index.js';
@@ -51,16 +53,6 @@ import { PSYS } from './pipes.js';
 
 /** Thread name → outer pipe diameter that fits it, mm (for the connection data of a free port). */
 const MP_THRD = { '1/2″': 16, '3/4″': 20, '1″': 25, '1 1/4″': 32 };
-/** Part frame: three directions in the node axes — the flow axis, the branch (side) and the top (handle). Not required to be orthogonal in migrated parts. */
-const mpPt = (pt, x = 0, y = 0, z = 0) => {
-  const [a, b, c] = pt.r;
-  return [0, 1, 2].map(i => pt.p[i] + a[i] * x + b[i] * y + c[i] * z);
-};
-/** The direction of the local vector (x, y, z) of a part in the node axes. */
-const mpDir = (pt, x = 0, y = 0, z = 0) => {
-  const [a, b, c] = pt.r;
-  return [0, 1, 2].map(i => a[i] * x + b[i] * y + c[i] * z);
-};
 /** Default frame for the flow axis d: [d, branch, top] — the top up (Z, or Y for a vertical axis), the branch across (top × d). */
 export function mpFrame(d) {
   const a = norm3(d);
@@ -69,8 +61,6 @@ export function mpFrame(d) {
   br = Math.hypot(...br) < 1e-6 ? [0, 1, 0] : norm3(br);
   return [a, br, tp];
 }
-/** A vector rounded to 6 digits. */
-const mpRound = v => v.map(x => Math.round(x * 1e6) / 1e6);
 /** Thread radius of a part (from its thread name dn), mm. */
 const mpRad = pt => MF_DNR[pt.prm.dn] || 16.9;
 /** A short label from a full name: the part before a bracket, comma or dash, whole words up to 22 characters, no trailing preposition. */
@@ -630,7 +620,7 @@ export function mpPorts(pt) {
       return (rec ? rec.ports : []).map(q => {
         // m.tp — the thread of a port by its id (models of the archive); then the thread of the whole part, then the inlet / outlet threads of a collector
         const thr = (m.tp && m.tp[q.id]) || m.thr || (/^[sr]?[SF]$/.test(q.id) ? m.thrIn : m.thrOut) || null;
-        return o(q.id, mpPt(pt, ...q.p), mpDir(pt, ...q.dir), {
+        return o(q.id, asmLocal(pt, ...q.p), asmLocalDir(pt, ...q.dir), {
           thr,
           pd: MP_THRD[thr] || q.d,
           sys: q.s || pr.sys,

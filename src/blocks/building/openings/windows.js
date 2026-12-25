@@ -351,6 +351,7 @@ export function winArchChecks(e) {
   }
   return out;
 }
+/** True when the hinge side of a sash (hg 'L' or 'R') lies at its higher coordinate along the wall. */
 export const hingeAtHigh = (M, s) => (s.hg === 'L' ? M.leftAtS1 : !M.leftAtS1);
 
 migrate.step(() => {

@@ -154,7 +154,7 @@ Air conditioners: split, ducted, cassette; routes, grilles, checks
 | `mkAC` | 1773 | — |  |
 | `defineTools: ac` | 1853 | — | Кондиционер |
 
-### src/blocks/hvac/air-flow.js (249 строк)
+### src/blocks/hvac/air-flow.js (244 строк)
 
 Aerodynamic formulas of the duct networks: section area, equivalent diameter, velocity, friction by Altshul, local loss coefficients, recommended velocities an…
 
@@ -177,11 +177,10 @@ Aerodynamic formulas of the duct networks: section area, equivalent diameter, ve
 | `afZetaTerm` | 105 | в | Typical ζ of a terminal by its kind, referred to the velocity in its spigot (grille with a plenum); a catalogue ζ (zeta) wins |
 | `afZetaPart` | 116 | в | ζ of an inline part: silencer 2, adapter 0.3; a round reducer / tee are counted by their sections (0 here) |
 | `afRecSection` | 129 | в | Section for a flow at a velocity limit within a height limit, from the standard rows: { shape:'round', d } \| { shape:'rect', w, hh } |
-| `afSecStd` | 140 | — | Value of the section select of a duct: «160» or «400x200» when it is in the standard rows, else '' (own size) |
-| `afFanCurve` | 150 | в | Fan curve of a machine: P(Q) in Pa, Q in m³/h |
-| `afWorkPoint` | 173 | — | Working point: the flow Q where the curve P(Q) meets the network ΔP = k·Q² (bisection); qmax when the network has no resistance |
-| `afParallel` | 185 | — | Resistance of branches in parallel: 1 / (Σ 1/√k)² |
-| `afBalance` | 200 | в | Balancing of a tree of pieces without dampers: the flow splits at every node ∝ 1/√k of the branches (equal pressure at the node), the machi… |
+| `afFanCurve` | 145 | в | Fan curve of a machine: P(Q) in Pa, Q in m³/h |
+| `afWorkPoint` | 168 | — | Working point: the flow Q where the curve P(Q) meets the network ΔP = k·Q² (bisection); qmax when the network has no resistance |
+| `afParallel` | 180 | — | Resistance of branches in parallel: 1 / (Σ 1/√k)² |
+| `afBalance` | 195 | в | Balancing of a tree of pieces without dampers: the flow splits at every node ∝ 1/√k of the branches (equal pressure at the node), the machi… |
 
 ### src/blocks/hvac/air-panel.js (346 строк)
 
@@ -514,7 +513,7 @@ Real duct fittings: every material has its catalogue of elbows, and a turn of a 
 | `ductDetails3` | 619 | э | Details of a rigid duct: the joints between the straight bars (nipple rings, flanges, PVC sleeves) and the ends of the elbows (the fitting'… (view3d 1) |
 | `roundJoints3` | 678 | — | A rolled joint of a spiral-wound round duct, as it is seen outside: the ends of the two pipes with a 3 mm dark slit over the stop bead of t… |
 
-### src/blocks/hvac/duct-joints.js (260 строк)
+### src/blocks/hvac/duct-joints.js (250 строк)
 
 Joints of a flexible duct (and the saddle of a rigid tap) with what it is joined to, so that nothing is left open: the hose slips over a spigot with an overlap…
 
@@ -527,10 +526,9 @@ Joints of a flexible duct (and the saddle of a rigid tap) with what it is joined
 | `jointAt` | 65 | — | The joint of end i of a duct (0 — the first point, 1 — the last) with what stands there, or null: { kind: 'spigot', q, u } — at a spigot of… |
 | `ductJoints3` | 115 | в | The joints of both ends of a flexible duct or a rigid tap: [joint \| null, joint \| null]; once per document version |
 | `ductJointsKey` | 125 | в | The joints as a plain key for the 3D cache: what each end is joined to and the collar length |
-| `cutFrom` | 141 | — | The polyline from arc length s on (the part before s is dropped) |
-| `prepEnd` | 157 | — | One end of a flexible duct, the path starting at the joint |
-| `flexBuild` | 190 | э | Builds a flexible duct: a coiled sleeve along the rounded path, put over the spigots and the collars with clamps (view3d 1) |
-| `tapRings` | 237 | в | The saddle on the main and the rolled (beaded) joint at the spigot of a rigid tap (XT.duct.build3 → ductDetails3) |
+| `prepEnd` | 147 | — | One end of a flexible duct, the path starting at the joint |
+| `flexBuild` | 180 | э | Builds a flexible duct: a coiled sleeve along the rounded path, put over the spigots and the collars with clamps (view3d 1) |
+| `tapRings` | 227 | в | The saddle on the main and the rolled (beaded) joint at the spigot of a rigid tap (XT.duct.build3 → ductDetails3) |
 
 ### src/blocks/hvac/duct-penetrations.js (312 строк)
 
@@ -632,58 +630,58 @@ Flat PVC duct system (plastic rectangular channels): channels of up to 2 m joine
 | `roundAt` | 91 | — | Round diameter of what a duct end connects to (a terminal, a spigot): mm, or null |
 | `pvcSpec` | 105 | в | The specification rows of a PVC duct: [{ k, name, u, q }] |
 
-### src/blocks/hvac/rect-fittings.js (910 строк)
+### src/blocks/hvac/rect-fittings.js (905 строк)
 
 Fittings of rectangular ducts as separate parts (type 'hvu', kinds rred, rrc, rjog, rbend, rtee, rcap, rflg): a rectangular reducer (concentric or one-sided),…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `RF_KIND` | 35 | в | The names of the kinds of rectangular fittings |
-| `isRF` | 45 | в | Whether the kind is one of the rectangular fittings |
-| `num` | 56 | — | A positive size in whole millimetres, else the default |
-| `rfSecA` | 58 | — | Section of the inlet of a part: { shape: 'rect', w, hh } or { shape: 'round', d } |
-| `rfSecB` | 64 | — | Section of the outlet of a part (the second size of a reducer, the round of a rectangle–round one) |
-| `rfSecBr` | 70 | — | Section of the branch of a tee: round Ø or rectangular W × H |
-| `secW` | 76 | — | Width of a section across the run (Ø of a round one), mm |
-| `secH` | 78 | — | Height of a section (Ø of a round one), mm |
-| `sf` | 80 | — | Spigot fields of a section: round { d }, rectangular { d: w, shape: 'rect', w, hh } |
-| `st` | 82 | — | The text of a section: «Ø160» or «400×200» |
-| `rfShift` | 84 | — | Offset of the outlet axis against the inlet axis of a reducer: { y, z } by the one-sided flat (ecc) |
-| `bendA` | 94 | — | Dimension of the elbow section in the plane of the turn (НЕВАТОМ «фасонная сторона» A), mm |
-| `bendForm` | 96 | — | Form of a rectangular elbow: '' — with shelves (a mitred corner), 'rad' — with a radius, 'rrp' — even flow with the vanes |
-| `bendR` | 98 | — | Inner radius R of an elbow, mm (0 with shelves): not under the catalogue minimum (120 for 90°, 290 for 45°); РРП — 150 / 300 by A |
-| `bendH` | 105 | — | Shelf H1 / H2 of an elbow, mm: with shelves — not under 50 (a stored part without H keeps the old 100, new parts get 50 from rfDefaults); w… |
-| `bendTh` | 113 | — | Turn angle of an elbow, radians |
-| `bendLegs` | 118 | — | Legs of a rectangular elbow, mm: from the corner (the intersection of the axes) to the inlet and to the outlet end of the body |
-| `bendPath` | 124 | — | Axis path of an elbow in the local frame: the points of the body from the inlet end to the outlet end (arc by chords for a radius) |
-| `jogA` | 144 | — | Dimension of a jog in the plane of the offset (НЕВАТОМ «фасонная сторона» A): height for a vertical jog, width for a horizontal one |
-| `isTap` | 146 | — | Whether the tee part is a tap (a wall tap of НЕВАТОМ: straight, «Сапог», collar), not a tee in the run |
-| `tapSec` | 148 | — | Section of a tap: round (01–03 of the round taps) or the rectangular part section; H, A1 of a tap, mm |
-| `tapH` | 154 | — | Tap height H (stub length from the main's wall), mm: from the round table or the rect minimum / entered value |
-| `tapA1` | 159 | — | Tap width along the main A1, mm (not less than the catalogue minimum) |
-| `tapR` | 162 | — | Tap bend radius R of the boot, mm (not less than the catalogue minimum) |
-| `tapPath` | 164 | — | Axis path of a tap's stub from the wall of the main (the origin) to the spigot: straight out, to the side or up / down |
-| `tapReach` | 178 | — | The reach of the foot of a «Сапог» along the main, mm: the radius R (≥ 150) or the bevel L (default — the height H); 0 for the others |
-| `bootBody` | 187 | — | The body of a «Сапог» (НЕВАТОМ стр |
-| `tapDm` | 221 | — | Diameter of the main duct of a collar tap, mm (the collar goes round it) |
-| `rfLen` | 223 | — | Length of the body of the part along the run (the part between the stubs), mm |
-| `rfInOff` | 249 | в | Distance from the point of the part to its inlet spigot (along −x), mm |
-| `rfDim` | 253 | в | Body size in the local frame for the units' contract: [length, depth in the plan, height] |
-| `outVec` | 265 | — | The direction (unit) and the position of the outlet of an elbow / jog in the local frame |
-| `rfSpigotsL` | 272 | в | Spigots of a part in the local frame: { x, y, z, dir, d, shape?, w?, hh?, role, sys, n } |
-| `ribbon` | 332 | — | A closed outline of a polyline thickened by hw on both sides, the corners mitred: [[x, y], …] |
-| `rfPoly` | 352 | в | Outline of a part on the plan, a closed polygon in the local frame: [[x, y], …] |
-| `rfLabel` | 430 | в | The label of a part: the name and the sections |
-| `rfSpec` | 461 | в | The row of the specification: { k (key), name, u } |
-| `rfMark` | 479 | в | The short text on the plan under the part |
-| `rfAreas` | 481 | в | The ζ-sizing data of a part for the flow calculation: the areas of its sections, m², and the length, m |
-| `rfDefaults` | 486 | в | Defaults of a new part of a kind (o — what the command remembers: sizes) |
-| `rfRows` | 522 | в | Rows of the properties of a part: [[label, key, type, options?]] |
-| `rfFlange` | 699 | в | A flange of a rectangular spigot: the bus rail (busJoint3) at the end of the stub, across the run |
-| `stub` | 719 | — | A stub of a spigot from the base to the tip: a box (rectangular) or a tube (round), with its flange or bead |
-| `rrpVanes` | 743 | — | The vanes of an even-flow elbow (РРП, НЕВАТОМ стр |
-| `tapBuild` | 777 | — | 3D of a wall tap (НЕВАТОМ стр |
-| `rfBuild` | 849 | в | 3D of a part in its local frame (the axis at z = 0): the body, the stubs, the flanges on the rectangular ends |
+| `RF_KIND` | 34 | в | The names of the kinds of rectangular fittings |
+| `isRF` | 44 | в | Whether the kind is one of the rectangular fittings |
+| `num` | 55 | — | A positive size in whole millimetres, else the default |
+| `rfSecA` | 57 | — | Section of the inlet of a part: { shape: 'rect', w, hh } or { shape: 'round', d } |
+| `rfSecB` | 63 | — | Section of the outlet of a part (the second size of a reducer, the round of a rectangle–round one) |
+| `rfSecBr` | 69 | — | Section of the branch of a tee: round Ø or rectangular W × H |
+| `secW` | 75 | — | Width of a section across the run (Ø of a round one), mm |
+| `secH` | 77 | — | Height of a section (Ø of a round one), mm |
+| `sf` | 79 | — | Spigot fields of a section: round { d }, rectangular { d: w, shape: 'rect', w, hh } |
+| `st` | 81 | — | The text of a section: «Ø160» or «400×200» |
+| `rfShift` | 83 | — | Offset of the outlet axis against the inlet axis of a reducer: { y, z } by the one-sided flat (ecc) |
+| `bendA` | 93 | — | Dimension of the elbow section in the plane of the turn (НЕВАТОМ «фасонная сторона» A), mm |
+| `bendForm` | 95 | — | Form of a rectangular elbow: '' — with shelves (a mitred corner), 'rad' — with a radius, 'rrp' — even flow with the vanes |
+| `bendR` | 97 | — | Inner radius R of an elbow, mm (0 with shelves): not under the catalogue minimum (120 for 90°, 290 for 45°); РРП — 150 / 300 by A |
+| `bendH` | 104 | — | Shelf H1 / H2 of an elbow, mm: with shelves — not under 50 (a stored part without H keeps the old 100, new parts get 50 from rfDefaults); w… |
+| `bendTh` | 112 | — | Turn angle of an elbow, radians |
+| `bendLegs` | 117 | — | Legs of a rectangular elbow, mm: from the corner (the intersection of the axes) to the inlet and to the outlet end of the body |
+| `bendPath` | 123 | — | Axis path of an elbow in the local frame: the points of the body from the inlet end to the outlet end (arc by chords for a radius) |
+| `jogA` | 143 | — | Dimension of a jog in the plane of the offset (НЕВАТОМ «фасонная сторона» A): height for a vertical jog, width for a horizontal one |
+| `isTap` | 145 | — | Whether the tee part is a tap (a wall tap of НЕВАТОМ: straight, «Сапог», collar), not a tee in the run |
+| `tapSec` | 147 | — | Section of a tap: round (01–03 of the round taps) or the rectangular part section; H, A1 of a tap, mm |
+| `tapH` | 153 | — | Tap height H (stub length from the main's wall), mm: from the round table or the rect minimum / entered value |
+| `tapA1` | 158 | — | Tap width along the main A1, mm (not less than the catalogue minimum) |
+| `tapR` | 161 | — | Tap bend radius R of the boot, mm (not less than the catalogue minimum) |
+| `tapPath` | 163 | — | Axis path of a tap's stub from the wall of the main (the origin) to the spigot: straight out, to the side or up / down |
+| `tapReach` | 177 | — | The reach of the foot of a «Сапог» along the main, mm: the radius R (≥ 150) or the bevel L (default — the height H); 0 for the others |
+| `bootBody` | 186 | — | The body of a «Сапог» (НЕВАТОМ стр |
+| `tapDm` | 220 | — | Diameter of the main duct of a collar tap, mm (the collar goes round it) |
+| `rfLen` | 222 | — | Length of the body of the part along the run (the part between the stubs), mm |
+| `rfInOff` | 248 | в | Distance from the point of the part to its inlet spigot (along −x), mm |
+| `rfDim` | 252 | в | Body size in the local frame for the units' contract: [length, depth in the plan, height] |
+| `outVec` | 264 | — | The direction (unit) and the position of the outlet of an elbow / jog in the local frame |
+| `rfSpigotsL` | 271 | в | Spigots of a part in the local frame: { x, y, z, dir, d, shape?, w?, hh?, role, sys, n } |
+| `ribbon` | 331 | — | A closed outline of a polyline thickened by hw on both sides, the corners mitred: [[x, y], …] |
+| `rfPoly` | 351 | в | Outline of a part on the plan, a closed polygon in the local frame: [[x, y], …] |
+| `rfLabel` | 429 | в | The label of a part: the name and the sections |
+| `rfSpec` | 460 | в | The row of the specification: { k (key), name, u } |
+| `rfMark` | 478 | в | The short text on the plan under the part |
+| `rfAreas` | 480 | в | The ζ-sizing data of a part for the flow calculation: the areas of its sections, m², and the length, m |
+| `rfDefaults` | 485 | в | Defaults of a new part of a kind (o — what the command remembers: sizes) |
+| `rfRows` | 521 | в | Rows of the properties of a part: [[label, key, type, options?]] |
+| `rfFlange` | 698 | в | A flange of a rectangular spigot: the bus rail (busJoint3) at the end of the stub, across the run |
+| `stub` | 718 | — | A stub of a spigot from the base to the tip: a box (rectangular) or a tube (round), with its flange or bead |
+| `rrpVanes` | 742 | — | The vanes of an even-flow elbow (РРП, НЕВАТОМ стр |
+| `tapBuild` | 776 | — | 3D of a wall tap (НЕВАТОМ стр |
+| `rfBuild` | 848 | в | 3D of a part in its local frame (the axis at z = 0): the body, the stubs, the flanges on the rectangular ends |
 
 ### src/blocks/hvac/rect-parts.js (59 строк)
 
@@ -766,7 +764,7 @@ Links of the ventilation risers of neighbouring levels through the slab (the com
 | `ventLinkAction` | 573 | в | The panel buttons of a riser: 'vlup' / 'vldown' link its nearest end to the nearest riser of the level above / below, 'vldel:<id>' removes… |
 | `ventLinkInfo` | 616 | в | Rows of the properties of a duct: the link of floors that it belongs to (a transition it was built by) or its vertical end is joined by |
 
-### src/blocks/hvac/vent-shafts.js (872 строк)
+### src/blocks/hvac/vent-shafts.js (871 строк)
 
 Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes
 
@@ -780,12 +778,12 @@ Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes
 | `vshaftChannel` | 179 | в | The axis of channel i of a shaft in the plan and its section: { x, y, shape, d, w, hh } (a round steel channel — Ø, the others — the width… |
 | `vsPoly` | 190 | — | The plan outline of a shaft (4 points, the body with the walls) at its place and turn: the cut and the picking of XT.vshaft |
 | `XT.vshaft` | 199 | — |  |
-| `mkVShaft` | 544 | — |  |
-| `defineTools: vshaft` | 595 | — | Вентканал / шахта |
-| `busJoint3` | 621 | в | The bus-rail joint of two rectangular sections, one drawing for rectangular ducts and shaft sections: two thin L-section flanges (1.5 mm, 2… |
-| `buildGalv` | 728 | — | 3D of a galvanised shaft: shell of bent sheets, partitions, section joints, brackets, insulation, GKL box |
-| `inlets3` | 786 | — |  |
-| `galvSpec` | 818 | — | Specification of a galvanised sheet shaft |
+| `mkVShaft` | 543 | — |  |
+| `defineTools: vshaft` | 594 | — | Вентканал / шахта |
+| `busJoint3` | 620 | в | The bus-rail joint of two rectangular sections, one drawing for rectangular ducts and shaft sections: two thin L-section flanges (1.5 mm, 2… |
+| `buildGalv` | 727 | — | 3D of a galvanised shaft: shell of bent sheets, partitions, section joints, brackets, insulation, GKL box |
+| `inlets3` | 785 | — |  |
+| `galvSpec` | 817 | — | Specification of a galvanised sheet shaft |
 
 ### src/blocks/hvac/vent-terminals.js (260 строк)
 

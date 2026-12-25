@@ -396,7 +396,8 @@ function wallPolyLocal(w, B) {
   const M = wallCornerMods(w, B, J);
   return { lp: M.clips.length ? applyCornerClips(lp, M.clips) : lp, cuts: [s, e], fills: M.fills, fillsW: M.fillsW };
 }
-function clipHP(poly, f) {
+/** Half-plane clip of a polygon of [x, y] points: keeps f(p) ≥ 0. */
+export function clipHP(poly, f) {
   const out = [];
   for (let i = 0; i < poly.length; i++) {
     const a = poly[i],
@@ -1475,7 +1476,6 @@ export function gklLayout(w, shift) {
     ) +
     bentL * fr +
     arcL;
-  const FL = Math.max(0, fx1 - fx0);
   const uaN = uaPieces.length ? pack1D(uaPieces, studStock(Hh)) : 0;
   const uaStuds = uaPieces.length;
   // the bars: studs cut from the standard length that holds the height (a taller wall — spliced), tracks from the length with the fewest metres;

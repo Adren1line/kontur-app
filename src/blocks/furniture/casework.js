@@ -369,8 +369,6 @@ export function cwGeom(e) {
     zIn1 = zt - t;
   const ant = c.topFill === 'ant' ? Math.max(200, +c.antH || 450) : 0;
   const zA = ant ? zIn1 - ant - t : zIn1;
-  const fg = +c.fg,
-    fgE = +c.fgE;
   const G = {
     c,
     t,
@@ -1384,8 +1382,7 @@ export function cwChecks(e, G = cwGeom(e)) {
     if (R.wb && +c.gR < 3) W('warn', `Стена ${R.i + 1}: монтажный зазор справа ${c.gR} мм — нужно ≥ 3–5 мм и добор.`);
   }
   for (const S_ of G.secs) {
-    const s = S_.sec,
-      iw = S_.ix1 - S_.ix0;
+    const iw = S_.ix1 - S_.ix0;
     if (S_.w < 250) W('bad', `С${S_.gi}: ширина ${Math.round(S_.w)} мм — слишком узко.`);
     if (S_.zOver && S_.zOver !== 0)
       W('bad', `С${S_.gi}: зоны наполнения не помещаются по высоте — уменьшите высоты зон.`);
@@ -2461,8 +2458,7 @@ function cwFoot(e, G = cwGeom(e)) {
   });
 }
 function cwDraw(e, col, o, ghost) {
-  const c = e.cfg,
-    G = cwGeom(e);
+  const G = cwGeom(e);
   ctx.save();
   ctx.strokeStyle = ghost ? C.ghost : o.sel ? C.sel : col;
   ctx.lineWidth = o.hover ? 1.8 : 1.1;

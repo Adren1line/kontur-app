@@ -37,12 +37,6 @@ export function buildWin3(e) {
   const mb = MB(P3);
   const { dOut, dIn, x0, x1, z0: fz0, z1: fz1, fw, mw } = M;
   const half = (dOut + dIn) / 2;
-  const ring = (a0, a1, b0, b1, w_, da, db, col) => {
-    mb.box(a0, da, b0, a1, db, b0 + w_, col);
-    mb.box(a0, da, b1 - w_, a1, db, b1, col);
-    mb.box(a0, da, b0 + w_, a0 + w_, db, b1 - w_, col);
-    mb.box(a1 - w_, da, b0 + w_, a1, db, b1 - w_, col);
-  };
   const twoTone = fn => {
     fn(dOut, half, c.colOut);
     fn(half, dIn, c.colIn);

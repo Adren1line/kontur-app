@@ -48,15 +48,6 @@ export function evrFind(q) {
     .toLowerCase();
   return EVR_PROFILES.filter(p => !t || p.art.toLowerCase().includes(t) || p.name.toLowerCase().includes(t));
 }
-/** The library profile of an article typed by the user («1.50.162», «1.50.130f»), or undefined. */
-const evrByArt = s =>
-  EVR_PROFILES.find(
-    p =>
-      p.art.toLowerCase() ===
-      String(s || '')
-        .trim()
-        .toLowerCase()
-  );
 /** SVG miniature of a section (X from the wall to the right, Y from the ceiling down; the wall and the ceiling are drawn as lines; a molding stands upright, only the wall is drawn); w, h — box in px. */
 export function evrThumb(p, w = 56, h = 40) {
   if (p.zone === 'wall') {

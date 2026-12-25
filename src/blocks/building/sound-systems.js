@@ -10,8 +10,6 @@
  * Source of every number below: ТехноНИКОЛЬ, «Инструкция по монтажу систем звукоизоляции внутренних конструкций с применением
  * материалов ТЕХНОНИКОЛЬ» (TN.RU, версия 2025), page numbers in `pg`.
  */
-import { fmt } from '../../core/geom.js';
-
 /** The source document of the systems (for the properties and the knowledge base). */
 export const SND_SRC =
   'ТехноНИКОЛЬ, «Инструкция по монтажу систем звукоизоляции внутренних конструкций…», TN.RU, версия 2025';
@@ -159,6 +157,3 @@ export function sndCeilInfo(e) {
     text: ok ? `Rw ${s.Rw} дБ, ΔLw ${s.dLw} дБ` : 'Rw / ΔLw в документе — только для 1 слоя ГКЛ'
   };
 }
-
-/** One-line description of a wall system for the properties: «Rw 58 дБ · 62,5 мм (по документу)». */
-const sndWallLine = s => `Rw ${s.Rw} дБ · система ${fmt(s.total)} мм без основания (стр. ${s.pg})`;

@@ -23,7 +23,8 @@ const mMul = (m, n) => [
 const mApply = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
 
 /* ---------- clipping (even-odd over any set of polygons) ---------- */
-function insideEO(polys, x, y) {
+/** Inside a set of loops of [x, y] points by the even-odd rule. */
+export function insideEO(polys, x, y) {
   let c = false;
   for (const P of polys)
     for (let i = 0, j = P.length - 1; i < P.length; j = i++) {

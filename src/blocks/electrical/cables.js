@@ -50,21 +50,6 @@ export function gofraFor(c) {
   const od = cableOD(c);
   return (GOFRA.find(g => g[1] >= od * 1.15) || GOFRA[3])[0];
 }
-const WIRECOL = {
-  sw: '#f2d15e',
-  swp: '#f5b041',
-  swx: '#ec8b3a',
-  dim: '#f4e39a',
-  light: '#f7e27a',
-  sock: '#7fa8f5',
-  sockIP: '#5fc4e6',
-  sockPow: '#9b6cf2',
-  rj45: '#62d0a0',
-  tv: '#a6d36a',
-  av: '#8fd0a8',
-  lv: '#c9a6f2',
-  feed: '#e86a5a'
-};
 export const WKN = {
   sw: 'Выключатель обычный',
   swp: 'Выключатель проходной',

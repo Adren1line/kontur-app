@@ -280,7 +280,7 @@ html .modal.win > .odwin.win-dlg {
   overflow: hidden;
 }
 .od-views {
-  padding-top: 6px;
+  padding-top: 8px;
 }
 .od-views:empty {
   display: none;
@@ -297,7 +297,7 @@ html .modal.win > .solwin.win-dlg {
   height: min(940px, 100%);
 }
 .solwin .win-cols > .win-left {
-  width: 112px;
+  width: 132px;
 }
 .solwin .win-cols > .win-right {
   width: 300px;

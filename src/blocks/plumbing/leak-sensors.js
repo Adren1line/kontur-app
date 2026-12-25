@@ -326,7 +326,7 @@ function leakParts(e) {
 }
 /* ---------- the object ---------- */
 /** The record of the model of the wired sensor (library, type mfarm, meta.kind leaksens) or null. */
-function leakSensRec() {
+export function leakSensRec() {
   return libModelsOf('plumbing', 'mfarm').find(r => r.meta && r.meta.kind === 'leaksens') || null;
 }
 /** Height of the sensor body above the floor, mm (z of its bottom): on the floor 0, flush — the body sunk so that FLUSH_UP stands out. */

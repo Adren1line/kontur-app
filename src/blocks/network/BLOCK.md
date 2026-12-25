@@ -70,13 +70,13 @@
 | `src/blocks/network/net-data.js` | 671 | Reference data of the network block: kinds of equipment (modem / ONT, router, access point, mesh node, repeater, switch, low-voltage panel), typical models wit… |
 | `src/blocks/network/net-devices.js` | 627 | Network equipment (type 'net'): modem / ONT, Wi-Fi router, access point, mesh node, repeater, switch, low-voltage panel — one type, the kind in `kind`, the mod… |
 | `src/blocks/network/net-lines.js` | 203 | Network cable (type 'netline', command ЛАН): a polyline of points between the devices — UTP cat.6 / cat.5e / cat.6a or an optical drop |
-| `src/blocks/network/net-links.js` | 77 | Wired links of the network devices of a level: the link graph (cable ends within LINK_R of a device, devices standing next to each other are joined by a patch… |
+| `src/blocks/network/net-links.js` | 72 | Wired links of the network devices of a level: the link graph (cable ends within LINK_R of a device, devices standing next to each other are joined by a patch… |
 | `src/blocks/network/spec-network.js` | 8 | Specification section «Сеть и Wi-Fi»: the position of the table; the rows (equipment by model, UTP cable in metres, RJ45 connectors and sockets) come from XT.n… |
 | `src/blocks/network/ved-network.js` | 64 | Source of ведомостей «Слаботочка и сеть»: сетевое оборудование (type net), розетки данных и ТВ, сетевые кабели (type netline) |
 | `src/blocks/network/wifi-calc.js` | 551 | Wi-Fi coverage calculation (type 'wcalc', a zone over a room or the whole floor, like the lighting calculation): a grid of ~250 mm, for every cell the best sig… |
 | `src/blocks/network/wifi-model.js` | 437 | Radio propagation model of the network block |
 
-Итого: 11 модулей, 3383 строк.
+Итого: 11 модулей, 3378 строк.
 <!-- auto:end -->
 
 ## Инварианты

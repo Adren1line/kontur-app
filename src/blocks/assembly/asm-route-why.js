@@ -83,7 +83,6 @@ export function rwReason(C, ch, rd, starts, leaf, stat) {
   const { R } = C;
   const S = starts[0];
   const L = ch.Q.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - ch.Q[i][0], p[1] - ch.Q[i][1]), 0);
-  const where = S.tee ? 'врезки' : S.own ? 'соседней детали' : 'стояка';
   if (stat.clash) {
     const h = stat.clash,
       p = [0, 1, 2].map(k => (h.b.a[k] + h.b.b[k]) / 2);

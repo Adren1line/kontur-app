@@ -1476,8 +1476,7 @@ function wireEngPaths(e, mb) {
     if (pts.length < 2) break;
     const id = st ? e.from : e.to;
     const d = id != null ? byId(id) : null;
-    const q = st ? pts[0] : pts[pts.length - 1],
-      q2 = st ? pts[1] : pts[pts.length - 2];
+    const q = st ? pts[0] : pts[pts.length - 1];
     const B = d ? (d.kind === 'jbox' || d.kind === 'jboxc' ? jbOfDev(d) : null) : jbAtPoint(P(q[0], q[1]));
     const x = B && mine(B, st);
     if (B && x) {

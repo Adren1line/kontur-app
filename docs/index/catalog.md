@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/catalog/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/catalog/assets.js (688 строк)
+### src/blocks/catalog/assets.js (679 строк)
 
 Asset store (IndexedDB) for imported 3D models and thumbnails, built-in procedural catalogue items
 
@@ -40,7 +40,7 @@ Built-in café furniture set («Кафе»): the registry of the parametric reci
 | `cafeBind` | 76 | э | Re-installs the lazy geometry on a stored record of the set (after a start); a record of an older recipe version loses its thumbnail (shell 1) |
 | `cafeAssets` | 87 | э | The catalogue records of the café set (lazy geometry); ids `b_cf_<recipe>`, category «Кафе» (shell 1) |
 
-### src/blocks/catalog/cafe-parts.js (386 строк)
+### src/blocks/catalog/cafe-parts.js (374 строк)
 
 Geometry helpers of the café furniture recipes: lofts of rounded rectangles (seats, table tops, tapered legs), bodies of revolution (pedestals, poufs, pots), t…
 
@@ -62,8 +62,7 @@ Geometry helpers of the café furniture recipes: lofts of rounded rectangles (se
 | `cfRing` | 319 | в | Horizontal ring (a tube bent into a circle) of the radius R at the height z, tube radius r |
 | `cfLeg` | 325 | в | Leg of a rectangular section: from the floor level z0 (w0 × d0, centre x, y) up to z1 (w1 × d1, shifted by dx, dy), rounded edges r |
 | `cfRod` | 348 | в | Round tapered leg between two points (radius r0 at A, r1 at B); an end on the floor is cut flat (see cfTube) |
-| `cfArc` | 353 | — | Lathe profile of a fillet quarter: from (r0, z0) to (r1, z1), bulging as a convex arc (k steps), for pouf and pot shoulders |
-| `cfSpline` | 365 | в | Catmull-Rom spline through the points, n samples per span: smooth bent-wood curves |
+| `cfSpline` | 353 | в | Catmull-Rom spline through the points, n samples per span: smooth bent-wood curves |
 
 ### src/blocks/catalog/cafe-seating.js (1135 строк)
 
@@ -190,7 +189,7 @@ Library of manufacturer models (OBJ from SketchUp, baked by tools/models.js into
 | `libModelPut` | 213 | э | Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror), col (#rrg… (plumbing 19, electrical 5, furniture 3, heating 2, hvac 2, assembly 1, building 1, network 1, shell 1) |
 | `libModelInject` | 242 | — | Test hook: puts a decoded model into the cache without a download |
 
-### src/blocks/catalog/skins.js (234 строк)
+### src/blocks/catalog/skins.js (232 строк)
 
 User models in place of the built-in graphics of factory items ("свои модели изделий")
 
@@ -205,14 +204,13 @@ User models in place of the built-in graphics of factory items ("свои мод
 | `skinGet` | 55 | э | The assignment of a slot with its model present, or null (electrical 2, plumbing 2, shell 2) |
 | `skinSet` | 60 | э | Assigns (entry: { asset, rot, flip, scale, dx, dy, dz, tint, by }) or clears (null) a slot (shell 2) |
 | `skinsName` | 67 | э | (electrical 1, shell 1) |
-| `skinsUsed` | 76 | — | Slots that have a model assigned: [[id, entry]] |
-| `skinXf` | 79 | — | The transform of a model into the frame of its slot: p → [x, y, z] |
-| `skinLum` | 133 | — |  |
-| `skinHex` | 134 | — |  |
-| `skinMeshes` | 142 | — | Meshes of the model of a slot in the slot frame: [{ pos, color, op }], or null when nothing is assigned |
-| `skinPut` | 185 | э | Draws the model of a slot into a mesh builder: map(x, y, z) takes slot coordinates to the coordinates of the builder (building 3, plumbing 3, electrical 1) |
-| `skinAnchors` | 201 | э | Anchors of the model of a slot, in the slot frame: [{ k, n, d, p: [x, y, z] }]; kind — only these kinds (plumbing 1, shell 1) |
-| `skinFit` | 213 | э | The size of the seated model against the envelope of the slot: { size: [w, d, h], fit } — fit is the scale that would fill the envelope (plumbing 1, shell 1) |
+| `skinXf` | 77 | — | The transform of a model into the frame of its slot: p → [x, y, z] |
+| `skinLum` | 131 | — |  |
+| `skinHex` | 132 | — |  |
+| `skinMeshes` | 140 | — | Meshes of the model of a slot in the slot frame: [{ pos, color, op }], or null when nothing is assigned |
+| `skinPut` | 183 | э | Draws the model of a slot into a mesh builder: map(x, y, z) takes slot coordinates to the coordinates of the builder (building 3, plumbing 3, electrical 1) |
+| `skinAnchors` | 199 | э | Anchors of the model of a slot, in the slot frame: [{ k, n, d, p: [x, y, z] }]; kind — only these kinds (plumbing 1, shell 1) |
+| `skinFit` | 211 | э | The size of the seated model against the envelope of the slot: { size: [w, d, h], fit } — fit is the scale that would fill the envelope (plumbing 1, shell 1) |
 
 ### src/blocks/catalog/vault.js (329 строк)
 

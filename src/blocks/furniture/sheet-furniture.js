@@ -263,7 +263,6 @@ export function sheetChecks(c, R = sheetParts(c)) {
 let SHF = null;
 /** Opens the parts editor of an own item: parts, presets, hinges, own hardware. done() after every change. */
 export function openSheetEditor(e, done) {
-  const c = e.cfg;
   let dlg = $('#shdlg');
   if (!dlg || !SHF || !SHF.win)
     SHF = {

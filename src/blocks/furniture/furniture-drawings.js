@@ -459,8 +459,6 @@ function fdGeneralCab(M) {
     s += dimS(X2(x0), Y(0), X2(x0 + R.sw), Y(0), 6 + (i % 2) * 4, R.sw);
   }
   // side section
-  const ox3 = ox,
-    oy3 = oy + 0;
   const sx = ox2 + W * k + 28;
   const X3 = y => sx + y * k;
   s += svgT(sx, 20 + 0, 'Разрез (вид сбоку)', 3.5);

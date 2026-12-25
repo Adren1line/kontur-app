@@ -47,7 +47,11 @@ html #app #side .props dt {
   margin: 0;
   line-height: 1.25;
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: manual; /* a word is never torn: a label whose word is wider than the column stands over its field (fitLongLabels) */
+}
+html #app #side .pg-measure .props dt,
+html #app #side .pg-measure.props dt {
+  overflow-wrap: normal;
 }
 html #app #side .props dt:empty {
   display: none;

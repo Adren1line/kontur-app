@@ -15,7 +15,7 @@
 import { S, documentState } from '../../core/document.js';
 import { P, add, clamp, dist, dot, inPoly, mul, nrm, sub } from '../../core/geom.js';
 import { query } from '../../core/query.js';
-import { ceilFrameEdges, ceilOutline, ceilTh, opInfo, prismL, wallInfo } from '../building/index.js';
+import { ceilFrameEdges, ceilOutline, opInfo, prismL, wallInfo } from '../building/index.js';
 import { fgProf, fgSeat } from './fergipps.js';
 
 export const CEIL_CORN = { none: 'Без обработки', round: 'Скругление', chamfer: 'Фаска', notch: 'Обратная выборка' };
@@ -192,7 +192,6 @@ export function ceilShadowGaps(e, pts) {
 
 /* ---------- edge runs ---------- */
 const CE = { ver: -1, m: new Map() };
-const ceilTopOf = e => (+e.z || 0) + (e.kind === 'gkl' ? ceilTh(e) : 0);
 /** Top of the space over a ceiling: the slab bottom (z + gap). */
 const ceilSlabZ = e => (+e.z || 0) + Math.max(0, +e.gap || 0);
 /** Top of a niche: the highest of the ceilings that touch it plus its depth. */

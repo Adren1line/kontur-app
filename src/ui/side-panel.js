@@ -199,6 +199,7 @@ export function initSide() {
   g.addEventListener('pointerdown', e => {
     drag = true;
     g.classList.add('drag');
+    $('#app').classList.add('side-drag'); // what stands beside the panel follows the grip at once (CSS)
     g.setPointerCapture(e.pointerId);
     e.preventDefault();
   });
@@ -211,6 +212,7 @@ export function initSide() {
     if (!drag) return;
     drag = false;
     g.classList.remove('drag');
+    $('#app').classList.remove('side-drag');
     sideW(window.innerWidth - e.clientX - margin());
   });
   g.addEventListener('dblclick', () => sideW(300));

@@ -632,8 +632,6 @@
   "type|src/blocks/electrical/checks-electrical.js|wall": 1,
   "type|src/blocks/electrical/dev-host.js|wall": 3,
   "type|src/blocks/electrical/dev-xt.js|wall": 1,
-  "type|src/blocks/electrical/devices.js|col": 1,
-  "type|src/blocks/electrical/devices.js|wall": 1,
   "type|src/blocks/electrical/junction-boxes.js|wall": 1,
   "type|src/blocks/electrical/routing.js|fix": 1,
   "type|src/blocks/electrical/routing.js|wall": 1,

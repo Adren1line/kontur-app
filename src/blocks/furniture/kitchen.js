@@ -376,8 +376,6 @@ const kitHobT = (e, m) => (m && m.hobT) || e.cfg.hobT || 'ind';
  * neither in the 3D, nor in the cutting list, the drilling and the bill.
  */
 const KIT_NICHE = { t_fridge: 1, t_freezer: 1, t_oven: 1, t_oven2: 1, t_steam: 1, t_coffee: 1, t_wine: 1, w_mw: 1 };
-/** Appliance fronts: f.tech — not a front of the carcass (no hinges, not in the cutting list). */
-const TECH_F = { oven: 1, mw: 1, steam: 1, coffee: 1, warm: 1 };
 /** Gap between the fronts of a kitchen module, mm (kitFrontsOf; the halves of an HF flap, aventos.js avHalves). */
 const KIT_FG = 3;
 export function kitFrontsOf(e, it) {
@@ -968,10 +966,8 @@ export function kitBuild(e, mb, o) {
   if (A) A.moves = A.moves || [];
   const c = e.cfg,
     L = kitLayout(e);
-  const cd = c.depth - 40,
-    ft = KIT_FT;
+  const ft = KIT_FT;
   const zt = c.legs + c.baseH;
-  const BK = '#16181b';
   const SUBS = [];
   // the drilling of the carcasses: the bores of the panels and the confirmats (the same holes as the drawings and the bill)
   const DRL = kitDrill(e, L);
@@ -1044,7 +1040,6 @@ export function kitBuild(e, mb, o) {
         kitFreeUnit(F, k, w, c);
         continue;
       }
-      const H = it.tall ? c.wallZ + c.wallH : zt;
       if (!custom) {
         kitCarcassPut(
           SB.F,
@@ -1651,8 +1646,7 @@ export const kitModelsReady = () => [
 ];
 /** Hobs: induction, flex, gas with grates, domino, induction with a built-in hood. */
 function kitHobMesh(mb, e, it, B, xf, zs) {
-  const c = e.cfg,
-    m = it.m,
+  const m = it.m,
     w = +m.w;
   const t = kitHobT(e, m);
   const hw = t === 'domino' ? Math.min(w - 20, 580) : Math.min(w - 20, w >= 800 ? 780 : 590),
@@ -1719,8 +1713,7 @@ function kitHobMesh(mb, e, it, B, xf, zs) {
 }
 /** Open hoods: dome (chimney), inclined, built into the ceiling. */
 function kitHoodOpen(mb, e, it, B, ht) {
-  const c = e.cfg,
-    w = +it.m.w,
+  const w = +it.m.w,
     r = it.r,
     xf = kitXF(r);
   const hz = kitHoodZ(e);
@@ -1756,9 +1749,6 @@ function kitHoodOpen(mb, e, it, B, ht) {
     B(w / 2 - 450, 100, ceil - 30, w / 2 + 450, 100 + 500, ceil, '#c7ccd2');
     B(w / 2 - 420, 120, ceil - 32, w / 2 + 420, 100 + 480, ceil - 30, '#9aa1a9');
   }
-}
-function r_n(r) {
-  return r.n;
 }
 /** Hood height modes: flush with the wall row (default), by the norm (gas 750 / electric 650 over the worktop), custom. */
 const HOOD_H = {

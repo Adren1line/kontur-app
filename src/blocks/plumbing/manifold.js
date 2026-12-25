@@ -36,6 +36,7 @@ import {
 import { mpClash, mpCompKs, mpExtPorts, mpLay, mpNoArt, mpSpec } from './manifold-parts.js';
 import { mpPanel, mpSchemeTab, mpSvg } from './manifold-scheme.js';
 import {
+  hotSys,
   mfCabFit,
   mfCovRec,
   mfGrpGeo,
@@ -757,18 +758,6 @@ function mfPart(mb, it, hot, name) {
     hx(len - l, l, rr);
   };
   const mid = len / 2;
-  const up = (s, h, rr, col, seg) =>
-    mfRev(
-      mb,
-      at(s, 0),
-      top,
-      [
-        [0, rr],
-        [h, rr]
-      ],
-      col,
-      seg || 16
-    );
   mb.smooth(true);
   // the user's own model of this part kind: laid along the run and stretched to its length
   const own = 'mf.' + k.k,
@@ -877,7 +866,6 @@ function mfPart(mb, it, hot, name) {
   }
   mb.smooth(false);
 }
-const mfHot = s => s === 'gvs' || s === 'gvc' || s === 'ot';
 /* v14.2 layout: horizontal or vertical bars, inlet along the bar or on the riser, outlets down/up/front/sideways,
    wall-hung devices on brackets (expansion tank), pipes drawn in the editor */
 MFC.tank.wall = true;
@@ -1596,7 +1584,7 @@ export function mfBuild(mb, e, opt) {
   for (const it of g.items) {
     const s = PSYS[it.sys] || PSYS.hvs,
       sc = s.col,
-      hot = mfHot(it.sys);
+      hot = hotSys(it.sys);
     if (it.kind === 'comp') {
       T((MFC[it.k.k] || { n: it.k.k }).n, it.addr);
       if (it.gap > 0) {
@@ -1749,7 +1737,6 @@ export function mfBuild(mb, e, opt) {
         );
       }
       T('Кронштейн', it.addr);
-      const wn = [0, -1, 0];
       for (const t of it.brk === false ? [] : [it.mg * 0.45, it.bw - it.mg * 0.45]) {
         const B = mfA(it.S, ax, t);
         // the plate on the wall, across the bar (the bar may be turned in the wall plane)
@@ -2246,13 +2233,11 @@ function mfChain(c, addr) {
 export function mfSvg(e) {
   if (e.cfg && e.cfg.v === 2) return mpSvg(e);
   const c = mfCfg(e);
-  const SC = 0.42;
   const n = Math.max(...c.lines.map(L => L.outs.length), 1);
   const colW = 64;
   let x0 = 40,
     y = 30;
   let h = '';
-  const rows = [];
   c.lines.forEach((L, li) => {
     const s = PSYS[L.sys] || PSYS.hvs;
     const inW = L.inlet.length * 64 + 20;

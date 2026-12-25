@@ -29,7 +29,7 @@ const THS = 5;
 /** Records of the TECE models of one type of the collector family. */
 const recs = type => (MFX_TYPES.includes(type) ? libModelsOf('plumbing', type) : libModelsOf('plumbing', type, 'TECE'));
 /** True for the supply side (hot water, heating supply). */
-const hotSys = s => s === 'gvs' || s === 'gvc' || s === 'ot';
+export const hotSys = s => s === 'gvs' || s === 'gvc' || s === 'ot';
 
 /** 3D key part of a collector node: which TECE models are loaded (the node is rebuilt when one arrives). */
 export function mfModelsKey() {

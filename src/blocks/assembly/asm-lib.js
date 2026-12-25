@@ -12,7 +12,7 @@
  * meet at one point, as everywhere in the core. The mouth of a socket is kept in `tip`.
  */
 import { libModel, libModelInfo, libModelPut, libModelReady } from '../catalog/index.js';
-import { asmAt, asmCross, asmDot, asmId, asmSub, asmUnit } from './asm-core.js';
+import { asmAt, asmId, asmSub, asmUnit } from './asm-core.js';
 
 /** The axes of a new part: the axes of the assembly. */
 const ASM_AXES = () => [
@@ -21,12 +21,12 @@ const ASM_AXES = () => [
   [0, 0, 1]
 ];
 /** The point (x, y, z) of the model of a part in the axes of the assembly. */
-const asmLocal = (pt, x = 0, y = 0, z = 0) => {
+export const asmLocal = (pt, x = 0, y = 0, z = 0) => {
   const [a, b, c] = pt.r;
   return [0, 1, 2].map(i => pt.p[i] + a[i] * x + b[i] * y + c[i] * z);
 };
 /** The direction (x, y, z) of the model of a part in the axes of the assembly. */
-const asmLocalDir = (pt, x = 0, y = 0, z = 0) => {
+export const asmLocalDir = (pt, x = 0, y = 0, z = 0) => {
   const [a, b, c] = pt.r;
   return [0, 1, 2].map(i => a[i] * x + b[i] * y + c[i] * z);
 };
@@ -44,7 +44,7 @@ function asmRunExt(pt) {
   return (m.meta.ext || 0) - (+asmRecPort(m, 'b').stop || 0);
 }
 /** The determinant of the frame of a part: negative for a mirrored part (its model is drawn with the winding flipped). */
-const asmDet = r =>
+export const asmDet = r =>
   r[0][0] * (r[1][1] * r[2][2] - r[1][2] * r[2][1]) -
   r[0][1] * (r[1][0] * r[2][2] - r[1][2] * r[2][0]) +
   r[0][2] * (r[1][0] * r[2][1] - r[1][1] * r[2][0]);
@@ -201,23 +201,6 @@ export const asmLibReady = pt => {
   const m = asmRecOf(pt);
   return m ? (libModelReady(m.id) ? 1 : 2) : 0;
 };
-/** The two ports of a part that lie on one line and look apart (the run of a tee, a coupling, a pipe), or null: [id1, id2]. */
-function asmThru(kit, pt) {
-  const ps = kit.ports(pt);
-  let best = null,
-    bd = -0.98;
-  for (let i = 0; i < ps.length; i++)
-    for (let j = i + 1; j < ps.length; j++) {
-      const dd = asmDot(ps[i].d, ps[j].d);
-      // look apart and stand on one line
-      const off = Math.hypot(...asmCross(asmSub(ps[j].p, ps[i].p), ps[i].d));
-      if (dd < bd && off < 1) {
-        bd = dd;
-        best = [ps[i].id, ps[j].id];
-      }
-    }
-  return best;
-}
 /** The unit direction of the axis of a straight part from its port a to its port b (null for a part without the two ends). */
 function asmAxisOf(kit, pt, a = 'a', b = 'b') {
   const ps = kit.ports(pt);

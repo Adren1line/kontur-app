@@ -349,7 +349,6 @@ function alnGauss(A, b) {
 }
 /** Levenberg–Marquardt over the residual of the model from q0 within the bounds of the lengths; wr — the weight of the change. Returns q. */
 function alnLM(M, q0, wr, iters) {
-  const n = M.dofs.length;
   const clamp = q =>
     q.map((v, i) =>
       M.fix && M.fix.has(i) ? 0 : M.dofs[i].k === 'len' ? Math.max(M.dofs[i].lo, Math.min(M.dofs[i].hi, v)) : v

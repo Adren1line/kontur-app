@@ -21,7 +21,7 @@ import { P, dist } from '../../../core/geom.js';
 import { entsPush, newId } from '../../../core/model-api.js';
 import { checkRule } from '../../checks/index.js';
 import { hexA, w2s } from '../../view2d/index.js';
-import { LV, lvCur } from './levels.js';
+import { LV, lvCur, lvSorted } from './levels.js';
 import { sholeFits } from './slab-openings.js';
 
 /** The plan distance, mm, within which two risers of neighbouring levels count as one axis. */
@@ -44,15 +44,9 @@ function rlinksW() {
 export function rlinkProvider(sys, fn) {
   PROV[sys] = fn;
 }
-/** The levels sorted from the lowest. */
-function lvSortedAll() {
-  return LV()
-    .list.slice()
-    .sort((a, b) => a.z - b.z);
-}
 /** The level just above (dir = 1) or below (dir = −1) the level id, or null. */
 export function lvNeighbour(id, dir) {
-  const s = lvSortedAll(),
+  const s = lvSorted(),
     i = s.findIndex(l => l.id === id);
   return i < 0 ? null : s[i + dir] || null;
 }
@@ -115,11 +109,6 @@ export function rlinkAt(lvId, id, ch) {
   return rlinks().filter(l =>
     [l.a, l.b].some(r => r.lv === lvId && r.id === id && (ch == null || r.ch == null || r.ch === ch))
   );
-}
-/** The other end of a link as seen from the ref (lv, id, ch). */
-function rlinkPeer(l, lvId, id, ch) {
-  const mine = r => r.lv === lvId && r.id === id && (ch == null || r.ch == null || r.ch === ch);
-  return mine(l.a) ? l.b : mine(l.b) ? l.a : null;
 }
 /** The end of a link resolved by the provider of its system: { …provider data, ref, lv (the level) } or null. */
 export function rlinkEnd(l, which) {

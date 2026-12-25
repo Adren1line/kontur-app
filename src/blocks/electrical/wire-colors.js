@@ -12,7 +12,7 @@
  */
 import { S, documentState, visible } from '../../core/document.js';
 import { byId } from '../building/index.js';
-import { DEVK } from '../routing/index.js';
+import { devPw } from './junction-boxes.js';
 import { wireTopo } from './wiring.js';
 
 /** Colour categories: name, the scale (W at the darkest shade), the two ends of the shade. */
@@ -142,8 +142,6 @@ export function catSwatch(cat) {
   return C.max ? `linear-gradient(90deg,${hsl(C.lo)},${hsl(C.hi)})` : hsl(C.lo.map((v, i) => (v + C.hi[i]) / 2));
 }
 
-const wcDevPw = d =>
-  d && d.type === 'dev' ? (d.pw != null && d.pw !== '' && isFinite(+d.pw) ? +d.pw : (DEVK[d.kind] || {}).pw || 0) : 0;
 const wcPk = p => 'p' + Math.round(p.x / 20) + ':' + Math.round(p.y / 20);
 
 const WL = { v: -1, m: new Map() };
@@ -228,17 +226,17 @@ function buildLoads(out) {
       for (const f of adj.get(n) || []) st.push(other(f, n));
     }
     let P = 0;
-    for (const d of devs) P += wcDevPw(d);
+    for (const d of devs) P += devPw(d);
     return P;
   };
   const grpP = new Map();
   for (const d of S.ents)
-    if (d.type === 'dev' && d.group != null && visible(d)) grpP.set(d.group, (grpP.get(d.group) || 0) + wcDevPw(d));
+    if (d.type === 'dev' && d.group != null && visible(d)) grpP.set(d.group, (grpP.get(d.group) || 0) + devPw(d));
   for (const e of edges) {
     const da = dist.get(e.a),
       db = dist.get(e.b);
     let P;
-    if (da == null && db == null) P = grpP.get(e.w.group) || Math.max(wcDevPw(nodeDev(e.a)), wcDevPw(nodeDev(e.b)));
+    if (da == null && db == null) P = grpP.get(e.w.group) || Math.max(devPw(nodeDev(e.a)), devPw(nodeDev(e.b)));
     else P = behind(e, da == null ? e.b : db == null ? e.a : da <= db ? e.a : e.b);
     // a split cable: its heaviest part is its load
     out.set(e.w.id, Math.max(out.get(e.w.id) || 0, P));

@@ -12,6 +12,7 @@ import { winRotGet } from '../blocks/views/index.js';
 import { docView } from '../core/document.js';
 import { $ } from '../core/env.js';
 import { fmt } from '../core/geom.js';
+import { settledRect } from './reveal.js';
 import { curAngle, degOf, setScreenAngle, startRotLine } from './screen-rotate.js';
 
 /** Wraps SVG path markup into a 20×20 stroke icon (returns the markup string). */
@@ -29,7 +30,9 @@ const RW_ICON = {
 let rwRoot,
   rwNeedle,
   rwVal,
-  rwKey = '';
+  rwKey = '',
+  /** The lift over the bottom dock now, px (CSS `--rwUp`: a part of the transform, it moves with the shift from the right panel). */
+  rwUp = 0;
 
 /** True when the widget belongs to the current view: a plan (alone or beside 3D), or an active viewport window of a sheet. */
 function rwWanted() {
@@ -37,15 +40,26 @@ function rwWanted() {
   if (docView.vp != null || docView.ms) return false;
   return sceneState.viewMode === 'plan' || sceneState.viewMode === 'split';
 }
-/** Moves the widget above the bottom dock when both would share the corner (a narrow field or an open right panel). */
+/** What the widget gives way to, from the bottom up: the bottom panel, the command line over it and the row of actions of the selected object (tablet). */
+const rwBelow = () => [$('#dock'), $('#cmdline'), $('#selBar')].filter(e => e && !e.hidden && e.offsetHeight);
+/** Moves the widget above the bottom panel and the row of actions when they would share the corner (a narrow field or an open right panel). */
 function rwAvoidDock() {
-  const dock = $('#dock');
-  rwRoot.style.bottom = '';
-  if (!dock || document.documentElement.dataset.form === 'phone') return;
-  const r = rwRoot.getBoundingClientRect(),
-    d = dock.getBoundingClientRect();
-  if (r.left < d.right && r.right > d.left && r.bottom > d.top)
-    rwRoot.style.bottom = `${Math.round(window.innerHeight - d.top + 8)}px`;
+  let up = 0;
+  if (document.documentElement.dataset.form !== 'phone') {
+    // the places at the end of the movement: the right panel may be opening and the bottom panel unfolding at this moment
+    const r = settledRect(rwRoot),
+      foot = r.bottom + rwUp,
+      h = r.bottom - r.top;
+    for (const el of rwBelow()) {
+      const d = settledRect(el);
+      if (r.left < d.right && r.right > d.left && foot - up > d.top - 1 && foot - up - h < d.bottom)
+        up = Math.round(foot - d.top + 8);
+    }
+  }
+  if (up === rwUp) return;
+  rwUp = up;
+  if (up) rwRoot.style.setProperty('--rwUp', up + 'px');
+  else rwRoot.style.removeProperty('--rwUp');
 }
 /** Redraws the widget from the current angle and view; cheap, runs on a timer and after clicks. */
 function rwUpdate() {
@@ -54,14 +68,13 @@ function rwUpdate() {
   if (!show) return;
   const inWin = winRotGet() != null;
   const d = degOf(curAngle());
-  const dock = $('#dock');
   const key = [
     d,
     inWin,
     viewAng(),
     window.innerWidth,
     window.innerHeight,
-    dock && dock.offsetHeight,
+    rwBelow().map(e => e.offsetHeight),
     $('#app').className
   ].join('|');
   if (key === rwKey) return;
@@ -142,6 +155,10 @@ export function initRotWidget() {
     }
   };
   window.addEventListener('resize', () => ((rwKey = ''), rwUpdate()));
+  // the panels beside it: the widget starts with them, not at the next turn of the timer
+  if (typeof MutationObserver !== 'undefined')
+    for (const e of [app, $('#dock')])
+      if (e) new MutationObserver(rwUpdate).observe(e, { attributes: true, attributeFilter: ['class'] });
   const timer = setInterval(rwUpdate, 150);
   if (timer && timer.unref) timer.unref();
   rwUpdate();

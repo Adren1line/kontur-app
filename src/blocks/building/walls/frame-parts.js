@@ -6,7 +6,7 @@
  * Every function returns false while the model is not loaded (the load starts) — the caller then draws its simple stand-in.
  * Units: mm.
  */
-import { modelTris, profileExtrude, profileInfo, profileReady, trisPut } from '../../../core/profile.js';
+import { modelTris, profileExtrude, profileInfo, trisPut } from '../../../core/profile.js';
 import { ROD_EYE_H, rodNeed } from './profile-stock.js';
 
 /**
@@ -91,9 +91,6 @@ const nearestMark = (T, w) =>
       .map(Number)
       .reduce((a, k) => (Math.abs(k - w) < Math.abs(a - w) ? k : a), 50)
   ];
-/** Cache key part of the frame drawings: which of the models are loaded (the drawing changes when one arrives). */
-const frameModelsKey = () =>
-  [...Object.values(FRAME_MODELS), ...Object.values(PS_BY_W), ...Object.values(PN_BY_W)].map(id => profileReady(id));
 /** Web width of the model of a mark (outer, from the drawing): ПС 50 → 50, 65 → 65, 75 → 74, 100 → 99; ПН 51 / 65 / 75 / 100. */
 const WEB = {
   'gp-ps-50x50': 50,

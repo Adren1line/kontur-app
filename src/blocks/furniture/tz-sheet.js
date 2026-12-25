@@ -15,19 +15,6 @@ import { dimS, fdFrame, fdScale, niceK, svgL, svgR, svgT } from './furniture-dra
 import { HW_TBD, hwBlank, hwNodes, hwPlace } from './hw-blanks.js';
 import { GL, GOST_FONT, SPEC_COLS, gFrame, gHatch, gL, gPath, gPoly, gR, gSvg, gT, gTable, gWrap } from './tz-gost.js';
 
-/** Breaks a text into lines of at most n characters on spaces. */
-function tzWrap(s, n) {
-  const out = [];
-  let cur = '';
-  for (const w of String(s).split(/\s+/)) {
-    if (cur && (cur + ' ' + w).length > n) {
-      out.push(cur);
-      cur = w;
-    } else cur = cur ? cur + ' ' + w : w;
-  }
-  if (cur) out.push(cur);
-  return out;
-}
 /** A size as written on the sheet: one decimal at most, decimal comma. */
 const tzNum = v => String(Math.round(v * 10) / 10).replace('.', ',');
 /** A dimension with the value as it is (one decimal), not rounded to millimetres as `dimS` writes it. */
@@ -111,7 +98,7 @@ function viewSvg(V, x0, y0, boxW, boxH) {
   const X = x => ox + x * k,
     Y = y => oy + ph - y * k;
   let s = svgR(ox, oy, pw, ph, 0.5, '#fff');
-  tzWrap(V.name, 58)
+  gWrap(V.name, 58)
     .slice(0, 2)
     .forEach((l, i, arr) => (s += svgT(x0, y0 - 4 - (arr.length - 1 - i) * 4.2, l, 3.4)));
   for (const m of V.marks || []) {
@@ -252,10 +239,10 @@ function nodePrims(prims, X, Y, k, g) {
 function nodeSvg(D, x0, y0, cw, ch) {
   const N = D.node;
   let s = '';
-  tzWrap(`${D.no ? D.no + '. ' : ''}${N.title}`, 44)
+  gWrap(`${D.no ? D.no + '. ' : ''}${N.title}`, 44)
     .slice(0, 2)
     .forEach((l, i) => (s += svgT(x0, y0 + 3 + i * 3.4, l, 2.6)));
-  const nl_ = (N.notes || []).flatMap(l => tzWrap(l, 56));
+  const nl_ = (N.notes || []).flatMap(l => gWrap(l, 56));
   const ML = 13,
     MR = N.inset ? 2 : 12,
     MT = 10,
@@ -425,7 +412,7 @@ function tzNodeCell(D, x0, y0, cw, ch) {
 function detailSvg(D, x0, y0, cw, ch) {
   const F = D.b.feats;
   let s = '';
-  const head = tzWrap(`${D.no ? D.no + '. ' : ''}${D.b.title}`, 44);
+  const head = gWrap(`${D.no ? D.no + '. ' : ''}${D.b.title}`, 44);
   head.slice(0, 2).forEach((l, i) => (s += svgT(x0, y0 + 3 + i * 3.4, l, 2.6)));
   if (!F.length) return s + svgT(x0, y0 + 11, 'присадка и размеры: ' + HW_TBD, 2.4);
   const ext = f =>
@@ -509,7 +496,7 @@ function tableSvg(rows, x, y, w, title = 'Фурнитура') {
   }
   let yy = y + 5;
   for (const r of rows) {
-    const lines = tzWrap(r.name + (r.note ? ' — ' + r.note : ''), Math.floor((cols[2][1] - 2) / 1.25));
+    const lines = gWrap(r.name + (r.note ? ' — ' + r.note : ''), Math.floor((cols[2][1] - 2) / 1.25));
     const h = Math.max(1, lines.length) * 3.3 + 1.6;
     cx = x;
     const cell = [r.no, r.art || HW_TBD, null, r.qty];
@@ -577,7 +564,7 @@ export function tzSheet(S) {
   s += svgT(305, y, 'Примечания', 3);
   y += 4;
   for (const n of S.notes)
-    for (const l of tzWrap('• ' + n, 62)) {
+    for (const l of gWrap('• ' + n, 62)) {
       if (y < 228) s += svgT(305, y, l, 2.3);
       y += 3.2;
     }
@@ -586,7 +573,7 @@ export function tzSheet(S) {
     if (y < 228) s += svgT(305, y, 'Уточнить:', 2.6, 'start', 'fill="#d0451b"');
     y += 3.4;
     for (const t of todo)
-      for (const l of tzWrap('• ' + t, 62)) {
+      for (const l of gWrap('• ' + t, 62)) {
         if (y < 228) s += svgT(305, y, l, 2.2);
         y += 3.1;
       }
@@ -600,7 +587,7 @@ export function tzSheet(S) {
   s += svgT(25, 270, 'Источники размеров:', 2.4);
   let sy = 273.2;
   for (const t of src)
-    for (const l of tzWrap('— ' + t, 105)) {
+    for (const l of gWrap('— ' + t, 105)) {
       if (sy < 290) s += svgT(25, sy, l, 2);
       sy += 2.6;
     }
@@ -615,7 +602,7 @@ function tzList(S, mat) {
   s += svgT(28, y, 'Примечания', 3);
   y += 4;
   for (const n of S.notes)
-    for (const l of tzWrap('• ' + n, 110)) {
+    for (const l of gWrap('• ' + n, 110)) {
       s += svgT(28, y, l, 2.3);
       y += 3.2;
     }

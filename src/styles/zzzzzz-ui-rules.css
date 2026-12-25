@@ -18,7 +18,7 @@ html[data-touch='1'],
 html[data-form='phone'] {
   --dd-zone: var(--tap, 40px);
 }
-html #app :is(#lvDn, #lvUp, #bCatMore, #stgMore, #modesMore, #lcMore, #sideTog, #dockTog, #dockMore, .dd, .mbmore) {
+html #app :is(#lvDn, #lvUp, #bCatMore, #stgMore, #modesMore, #lcMore, #sideTog, #dockTog, #dockMore, .dd:not(.pop), .mbmore) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -111,6 +111,12 @@ html[data-form] #app :is(#lvseg, #stgChip, #hModes, #layerChip, #catChip) {
 html[data-form='phone'] #app :is(#lvseg, #stgChip, #hModes, #layerChip, #catChip) {
   padding-inline: var(--sp-1);
 }
+/* a tablet in portrait: level, stage, modes and layers stand in the row whole */
+@media (max-width: 959px) {
+  html[data-form='tablet'] #app :is(#lvseg, #stgChip, #hModes, #layerChip) {
+    padding-inline: var(--sp-2);
+  }
+}
 /* a closed sheet of the bar over the field on a phone is only its button: the panel is as wide as the button, not the 300 px of the open sheet */
 html[data-form='phone'] #app #v3bar:not(.fbopen) {
   width: fit-content;
@@ -185,7 +191,7 @@ html[data-touch='1'] .modal.win {
       .win-menu
     )
   )
-  > label:not(.radio):not(.ck):has(> :is(select, textarea, input:not([type='radio']), .colrow):only-child) {
+  > label:not(.radio):not(.ck):not(.long):has(> :is(select, textarea, input:not([type='radio']), .colrow):only-child) {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   align-items: center;
@@ -196,7 +202,11 @@ html[data-touch='1'] .modal.win {
 }
 .modal.win :is(.win-form, .form, .vub, .ts-wrap) > label.long:has(> :only-child),
 .modal.win label.long:has(> :is(select, textarea, input, .colrow):only-child) {
+  display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-1);
+  align-items: center;
+  line-height: 1.25;
 }
 .modal.win
   :not(:is(.btnrow, table, tr, td, th, .mtbl, .layrow, .colrow, .win-head, .win-foot, .win-tabs, .mep-row, .tbar))
@@ -222,6 +232,92 @@ html[data-touch='1'] .modal.win {
 .modal.win .win-foot .btn,
 .modal.win .win-form .btnrow > .btn {
   min-height: var(--wg-h);
+}
+
+/* one height of the controls of a window (task ux1): a field, a list and a button of one row are equal; small tools of the lists and of the
+   tables keep their own size only when they stand without a field */
+:is(.modal.win, .win-float) {
+  --wg-h: var(--h-ctl-s);
+}
+html[data-touch='1'] :is(.modal.win, .win-float) {
+  --wg-h: var(--tap, 40px);
+}
+:is(.modal.win, .win-float) .win-dlg :is(select, .btn, input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='range']):not([type='file'])) {
+  box-sizing: border-box;
+  min-height: var(--wg-h);
+}
+/* a side pane is one column wide: the rows of a form go one under the other, the content stands at the padding of the pane */
+.modal.win .win-cols > :is(.win-left, .win-right) :is(.win-form.two, .shrow2:has(> .fl + .fl)) {
+  display: grid;
+  gap: var(--wg-row);
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#albEdDlg .win-cols > .win-left {
+  box-sizing: border-box;
+  width: 340px;
+  padding: var(--sp-4);
+}
+@media (max-width: 760px) {
+  #albEdDlg .win-cols > .win-left {
+    width: auto;
+  }
+}
+/* a tick and its text: one line, one gap */
+:is(.modal.win, .win-float) label:is(.ck, .chk):has(> input[type='checkbox']) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+}
+:is(.modal.win, .win-float) label:is(.ck, .chk) > input[type='checkbox'] {
+  flex: none;
+  margin: 0;
+}
+/* a tick with a long text: the text beside the tick, not under it */
+.modal.win label.long:has(> input[type='checkbox']:only-child) {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+/* the lists of the header and the specification: the same heights as in the windows, a finger's size on a touch screen */
+html body :is(.pop, #lswPop, #spec) :is(.btn, select, input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='range'])) {
+  box-sizing: border-box;
+  min-height: var(--h-ctl-s);
+}
+html[data-touch='1'] body :is(.pop, #lswPop, #spec) :is(.btn, .lsws button, .ib, #bAddLayer, select, input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='range'])),
+html[data-touch='1'] body .popx {
+  min-width: var(--tap, 40px);
+  min-height: var(--tap, 40px);
+}
+html[data-touch='1'] body #layersPop .lrow {
+  grid-template-columns: var(--tap, 40px) var(--tap, 40px) 16px minmax(0, 1fr) auto;
+}
+/* the «×» of a list has its own place at the right of the first heading */
+html body .pop.dd .sech:first-child {
+  padding-right: var(--sp-6);
+}
+html[data-touch='1'] body .pop.dd .sech:first-child {
+  min-height: var(--tap, 40px);
+  padding-right: var(--tap, 40px);
+}
+html[data-touch='1'] body :is(.hpop, .hgrp-pop) button {
+  min-height: var(--tap, 40px);
+}
+html #app #dock #cin {
+  min-height: var(--h-ctl-s);
+}
+html[data-touch='1'] #app #dock #cin {
+  min-height: var(--tap, 40px);
+}
+#lswPop .lsws {
+  flex: none;
+}
+/* a text that does not fit its field ends with «…», the whole text is in the hint (ui/dialog-grid.js, initCutHints) */
+select,
+input:not([type='checkbox']):not([type='radio']) {
+  text-overflow: ellipsis;
 }
 
 /* ---------- 4. the drum of the section tools on a phone (the same rule as the common tools in zzzzz-motion.css) ----------
@@ -268,7 +364,7 @@ html:not([data-form='phone']) #app #status {
   display: grid;
   width: max-content;
   max-width: calc(100vw - 16px);
-  grid-template-columns: minmax(0, max-content) auto;
+  grid-template-columns: minmax(0, 1fr) auto; /* the switch of the views at the right edge, all the rest is for the modes */
   grid-template-rows: var(--drowH) var(--stripH);
   height: auto;
   padding: 0;
@@ -294,6 +390,28 @@ html:not([data-form='phone']) #app #status #smodes {
 }
 html:not([data-form='phone']) #app #status #smodes::-webkit-scrollbar {
   display: none;
+}
+/* the controls of the mode strip are as high as the strip: one line, one height */
+html:not([data-form='phone']) #app #status #smodes :is(.mode, .caret, select, .sgrp, #filestat) {
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+}
+html:not([data-form='phone']) #app #status #smodes .sgrp {
+  align-items: stretch;
+}
+/* what does not fit stands behind «⋮» (ui/layout.js smodesFit): the strip shows whole items only */
+html #app #status #smodes .smoff,
+html #app #status #smMore[hidden] {
+  display: none;
+}
+html #app #status #smMore {
+  flex: none;
+  height: 100%;
+  min-width: var(--dd-zone);
+  color: var(--fg);
+  font-size: 18px;
+  font-weight: 700;
 }
 html:not([data-form='phone']) #app #status #views {
   grid-row: 2;

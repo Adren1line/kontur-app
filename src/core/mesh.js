@@ -471,10 +471,6 @@ export function MB(xf) {
         k.z + k.r < zb - 0.2
     );
   /** The rectangle xa…xb × za…zb of the plane y, normal −y, as two triangles. */
-  const rectFace = (a, xa, xb, za, zb, y) => {
-    tri(a, [xa, y, za], [xb, y, za], [xb, y, zb]);
-    tri(a, [xa, y, za], [xb, y, zb], [xa, y, zb]);
-  };
   /**
    * The rectangle xa…xb × za…zb of the plane y (normal −y) with a round hole pk (the hole lies inside), the wall of the pocket
    * (normals to the axis) and its floor at the depth dd. The ring between the circle and the rectangle is cut by rays from the

@@ -577,7 +577,6 @@ function doorMove(l, P3, open, subs) {
 }
 function devMeshesGeneric(e) {
   if (e.blk && DEVK[e.kind] && (DEVK[e.kind].f === 'socket' || DEVK[e.kind].f === 'switch')) return blkMeshes(e);
-  const d = DEVK[e.kind] || {};
   const mb = MB();
   const z = e.z || 0;
   const W = '#eef0f2',

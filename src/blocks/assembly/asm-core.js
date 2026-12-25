@@ -229,7 +229,7 @@ export function asmXf(kit, pt, f) {
   if (kit.xf) kit.xf(pt, f);
 }
 /** The map «shift by the vector d». */
-const asmShift = d => ({ pt: p => [p[0] + d[0], p[1] + d[1], p[2] + d[2]], vec: v => v });
+export const asmShift = d => ({ pt: p => [p[0] + d[0], p[1] + d[1], p[2] + d[2]], vec: v => v });
 /** Moves the parts ids by the vector d (mm); the links to the parts left behind are cut. Returns messages. */
 export function asmMove(kit, c, ids, d) {
   const f = asmShift(d);

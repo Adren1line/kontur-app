@@ -136,11 +136,6 @@ export function afRecSection(flow, vmax, hmax, shape) {
   const big = AF_RECT[AF_RECT.length - 1];
   return { shape: 'rect', w: big[0], hh: hs.length ? hs[hs.length - 1] : big[1] };
 }
-/** Value of the section select of a duct: «160» or «400x200» when it is in the standard rows, else '' (own size). */
-function afSecStd(e) {
-  if (e.shape === 'rect') return AF_RECT.some(r => r[0] === +e.w && r[1] === +e.hh) ? `${e.w}x${e.hh}` : '';
-  return AF_RND.includes(+e.d) ? String(e.d) : '';
-}
 
 /**
  * Fan curve of a machine: P(Q) in Pa, Q in m³/h. A catalogue curve (m.curve = [[Q, P], …]) is interpolated; else the

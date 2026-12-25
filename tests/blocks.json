@@ -1592,6 +1592,9 @@
     "catalog",
     "view3d"
   ],
+  "2020-an1-motion-frames-browser.test.js": [
+    "shell"
+  ],
   "951-ue1-lists-dock-pill-browser.test.js": [
     "shell"
   ],
@@ -3383,5 +3386,19 @@
   ],
   "2010-ar1-composition.test.js": [
     "views"
+  ],
+  "2040-gc1-same-functions.test.js": [
+    "building",
+    "finishes",
+    "furniture",
+    "plumbing",
+    "assembly",
+    "electrical",
+    "views",
+    "spec"
+  ],
+  "2020-ux1-layout-audit-browser.test.js": [
+    "shell",
+    "uikit"
   ]
 }

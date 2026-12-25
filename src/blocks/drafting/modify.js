@@ -110,8 +110,7 @@ function offsetDist(e, p) {
 function mkOffset() {
   let d = mkOffset.d ?? null,
     through = d == null,
-    src = null,
-    ask = d == null ? null : null;
+    src = null;
   return {
     name: 'offset',
     noSnap: false,
@@ -546,7 +545,6 @@ function trimAt(e, p) {
   }
   if (e.type === 'pline') {
     const segs = plineSegs(e);
-    const own = []; // self intersections with non-adjacent segments
     const pars = [];
     segs.forEach((sg, i) => {
       const others = cuts.concat(

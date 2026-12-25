@@ -22,6 +22,7 @@ import {
   BUILDUP_FREE_GAP,
   buildupFree,
   buildupOf,
+  clipHP,
   clipY,
   computeType,
   coreRangeT,
@@ -286,23 +287,6 @@ export function wallRectLocal(w, L) {
   ];
 }
 
-/** Half-plane clip of a local polygon: keeps f(p) ≥ 0. */
-function clipF(poly, f) {
-  const out = [];
-  for (let i = 0; i < poly.length; i++) {
-    const a = poly[i],
-      b = poly[(i + 1) % poly.length];
-    const fa = f(a),
-      fb = f(b);
-    if (fa >= 0) out.push(a);
-    if (fa >= 0 !== fb >= 0) {
-      const k = fa / (fa - fb);
-      out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]);
-    }
-  }
-  return out;
-}
-
 /**
  * The band of a layer in the outline of a wall: between the nominal places y0 and y1 across the wall (as the layers
  * of the type lie, from −th / 2 to th / 2). In a wedge wall the band follows the real planes of the layer.
@@ -319,8 +303,8 @@ export function wallBand(w, lp, y0, y1) {
   const lo = y0 <= -W.th / 2 + 0.01 ? null : q => q[1] - W.yn(y0, q[0]),
     hi = y1 >= W.th / 2 - 0.01 ? null : q => W.yn(y1, q[0]) - q[1];
   let p = lp;
-  if (lo) p = clipF(p, lo);
-  if (hi) p = clipF(p, hi);
+  if (lo) p = clipHP(p, lo);
+  if (hi) p = clipHP(p, hi);
   return p;
 }
 

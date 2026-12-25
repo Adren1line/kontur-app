@@ -18,7 +18,7 @@ import { TFONT, ctx } from '../../../core/env.js';
 import { P, fmtNum, inPoly } from '../../../core/geom.js';
 import { MB } from '../../../core/mesh.js';
 import { XT } from '../../../core/xt.js';
-import { cR, esc, xGroups } from '../../uikit/index.js';
+import { esc, xGroups } from '../../uikit/index.js';
 import { hexA, w2s } from '../../view2d/index.js';
 import { meshGroup } from '../../view3d/index.js';
 import { SH_W, packSheets } from '../walls/gkl-sheets.js';
@@ -815,14 +815,4 @@ export function addFeature(e, f) {
 }
 export function solidTouch(e) {
   EV.delete(e.id);
-}
-/** Summary for tests / panels. */
-function solidInfo(e) {
-  const Q = solidCalc(e);
-  return {
-    mass: Q.mass,
-    parts: Q.parts.map(p => ({ mat: p.mat, V: p.V, kg: p.kg, A: p.A, sheets: p.sheets })),
-    faces: Q.faces.length,
-    cR
-  };
 }

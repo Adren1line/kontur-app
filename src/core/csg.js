@@ -335,4 +335,3 @@ export function csgFrame(n, o) {
   const v = csgCross(nn, u);
   return { o: o.slice(), u, v, n: nn };
 }
-const CSGV = { csgSub, csgDot, csgCross, csgLen };

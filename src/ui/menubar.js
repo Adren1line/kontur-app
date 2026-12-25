@@ -35,7 +35,7 @@ import { toggleMode } from './keyboard.js';
 import { openMEP } from './mep-dialog.js';
 import { openProfiles } from './profiles-dialog.js';
 import { wheelModeMenu } from './responsive.js';
-import { popMs, revealCircle } from './reveal.js';
+import { popMs, revealCircle, stopReveal } from './reveal.js';
 import { renderWS } from './side-panel.js';
 import { openSkins } from './skins-panel.js';
 import { CANV_LIGHT, ICONS, THEMES, UI_DEF, applyUI, saveUI, themeState } from './theme.js';
@@ -531,10 +531,7 @@ export function openMenu(i, anchor) {
     )
     .join('');
   const busy = !!p.__rv;
-  if (busy) {
-    p.__rv.cancel();
-    p.__rv = null;
-  }
+  if (busy) stopReveal(p); // the list goes on from the circle it has reached
   const was = !p.hidden && !busy;
   p.hidden = false;
   p.style.left = Math.round(r.left) + 'px';

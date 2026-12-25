@@ -130,7 +130,7 @@ Network cable (type 'netline', command ЛАН): a polyline of points between the
 | `mkNetLine` | 152 | — | Command ЛАН: points of the cable, Enter finishes; the ends snap to devices; [cat6/cat5e/cat6a/оптика] and a number (height) set the options |
 | `defineTools: netline` | 197 | — | Сетевой кабель: UTP между роутером, коммутатором и точками доступа |
 
-### src/blocks/network/net-links.js (77 строк)
+### src/blocks/network/net-links.js (72 строк)
 
 Wired links of the network devices of a level: the link graph (cable ends within LINK_R of a device, devices standing next to each other are joined by a patch…
 
@@ -139,7 +139,6 @@ Wired links of the network devices of a level: the link graph (cable ends within
 | `netGraph` | 14 | в | Link graph of the current level: { nets, g: Map id → Set of ids, ports: Map id → ports in use (cable ends + patch cords) } |
 | `netReachable` | 41 | в | Devices reachable from e through the graph (e excluded, nearest first) that satisfy pred |
 | `netPoeLoads` | 57 | в | PoE load of the switches: Map switch id → { n (powered devices), w (W drawn), ids, budget (W), ports (PoE ports) }; a device is fed by the… |
-| `netPortsText` | 74 | — | Text of the ports in use of a device for the panel, e.g. «3 из 8», or '' for a device without LAN ports |
 
 ### src/blocks/network/spec-network.js (8 строк)
 

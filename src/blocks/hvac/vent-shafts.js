@@ -459,7 +459,6 @@ XT.vshaft = {
   fields: e => [],
   spec(e, put) {
     const L = vsLayout(e),
-      K = VSK[e.kind],
       H = (e.top || lvCur().h || 3000) / 1000;
     const S_ = 'Вентиляция: каналы и шахты';
     const solid = ((L.W * L.D - e.ch.reduce((a, c) => a + c.w * c.h, 0)) / 1e6) * H;

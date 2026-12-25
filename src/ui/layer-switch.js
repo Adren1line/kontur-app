@@ -281,7 +281,7 @@ export function initLayerSwitch() {
   const st = document.createElement('style');
   st.textContent = `.lswbtn{position:absolute;left:10px;top:10px;z-index:5;font:12px var(--ui,sans-serif);padding:4px 10px;border-radius:6px;border:1px solid var(--line,#3a4048);background:var(--panel,#20252b);color:var(--fg,#d9dde3);cursor:pointer;opacity:.92}.lswbtn.on{border-color:#d9a441;color:#f0c66a}
 #v3bar .lswbtn{position:static}
-#lswPop{position:absolute;left:10px;top:44px;z-index:30;width:330px;max-height:calc(100% - 60px);overflow:auto;background:var(--panel,#20252b);border:1px solid var(--line,#3a4048);border-radius:8px;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:12px;color:var(--fg,#d9dde3)}
+#lswPop{position:absolute;left:10px;top:44px;z-index:30;width:min(388px,calc(100vw - 16px));box-sizing:border-box;max-height:calc(100% - 60px);overflow:auto;background:var(--panel,#20252b);border:1px solid var(--line,#3a4048);border-radius:8px;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:12px;color:var(--fg,#d9dde3)}
 #lswPop .lswh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 #lswPop .lswp{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
 #lswPop .lswg{margin:8px 0 2px;font-size:11px;opacity:.7;text-transform:uppercase}

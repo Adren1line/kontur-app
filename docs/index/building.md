@@ -55,7 +55,7 @@ Writes into the keys of the document S that the block `building` owns (S.wtypes,
 | `ceilSet` | 29 | э | S.ceil = h: the ceiling height, mm (samples 3, agent 1, shell 1) |
 | `screedSet` | 33 | э | S.x.screed = v: the screed thickness, mm (samples 2, shell 1) |
 
-### src/blocks/building/openings/curtain-walls.js (1085 строк)
+### src/blocks/building/openings/curtain-walls.js (1084 строк)
 
 Aluminium glazing (витражи): stick curtain walls (стоечно-ригельные: стойки, ригели, прижимная планка, декоративная крышка) and frame systems (рамные витражи,…
 
@@ -70,18 +70,17 @@ Aluminium glazing (витражи): stick curtain walls (стоечно-риге
 | `aluArch` | 329 | — | The arch of a curtain wall in the coordinates of its model: outlines of the opening, of the frame outside and inside, the springing line |
 | `aluArchRows` | 342 | в | The rows of the grid with a transom on the springing line of the arch, as text («1510, 0»); '0' — no height under it |
 | `aluArchFit` | 355 | в | The grid of a curtain wall that got an arched top: a transom on the springing line instead of the default rows (rows typed by the user are… |
-| `aluHingeHigh` | 365 | — |  |
-| `aluCloser` | 367 | — | Door closer size by leaf width (EN 1154) |
-| `aluLeaves` | 369 | — | Leaves of a door cell: [{ x0, x1, hg }] (a double door splits in the middle, hinges outside) |
-| `buildAlu3` | 384 | в |  |
-| `drawAluPlan` | 586 | э | (view2d 1) |
-| `aluKgm` | 630 | — |  |
-| `aluSpec` | 631 | в |  |
-| `aluChecks` | 859 | в |  |
-| `aluPanel` | 934 | в |  |
-| `defineTools: vitrage` | 1070 | — | Витраж алюминиевый |
-| `defineTools: winarch` | 1075 | — | Окно арочное |
-| `defineTools: vitrarch` | 1080 | — | Витраж арочный |
+| `aluCloser` | 366 | — | Door closer size by leaf width (EN 1154) |
+| `aluLeaves` | 368 | — | Leaves of a door cell: [{ x0, x1, hg }] (a double door splits in the middle, hinges outside) |
+| `buildAlu3` | 383 | в |  |
+| `drawAluPlan` | 585 | э | (view2d 1) |
+| `aluKgm` | 629 | — |  |
+| `aluSpec` | 630 | в |  |
+| `aluChecks` | 858 | в |  |
+| `aluPanel` | 933 | в |  |
+| `defineTools: vitrage` | 1069 | — | Витраж алюминиевый |
+| `defineTools: winarch` | 1074 | — | Окно арочное |
+| `defineTools: vitrarch` | 1079 | — | Витраж арочный |
 
 ### src/blocks/building/openings/door-drawings.js (2886 строк)
 
@@ -427,7 +426,7 @@ Dimensions of an arched window or opening for a 3D view on a sheet (an elevation
 | `archInView` | 19 | э | True when the opening stands in the depth of a section or an elevation and between its ends (views 1) |
 | `archSheetDims` | 34 | э | The dimensions of an arched window or opening on the face of its wall that looks at the view (views 1) |
 
-### src/blocks/building/openings/openings.js (646 строк)
+### src/blocks/building/openings/openings.js (645 строк)
 
 Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round…
 
@@ -444,13 +443,13 @@ Door openings without a door (проёмы): rectangular, arches (semicircular, 
 | `opChains` | 195 | — | Upper chain (right → left) and lower chain (left → right) of the outline, centred local x, z from the floor |
 | `opFrame` | 225 | в | Frame of a shaped opening in a framed partition (centred local x, z): - runs: parts of the outline that are not on the lintel / sill line —… |
 | `prismXZ` | 274 | э | Extrudes a polygon given in wall-local (x, z) across the wall thickness y0…y1 (for the 3D wall) (finishes 2, views 1) |
-| `XT.opening` | 293 | — |  |
-| `openingZLim` | 550 | в | The limit of the typed height `h` / the bottom `sill` of an opening (`XT.<type>.zLim` of an opening, a window, a door): the top (bottom + h… |
-| `openingChecks` | 560 | в | Checks of openings: fits into the wall, arch rise vs. width, reveals on GKL |
-| `mkPortal` | 580 | — |  |
-| `defineTools: portal` | 640 | — | Проём (прямоугольный, арка, фигурный) |
+| `XT.opening` | 292 | — |  |
+| `openingZLim` | 549 | в | The limit of the typed height `h` / the bottom `sill` of an opening (`XT.<type>.zLim` of an opening, a window, a door): the top (bottom + h… |
+| `openingChecks` | 559 | в | Checks of openings: fits into the wall, arch rise vs. width, reveals on GKL |
+| `mkPortal` | 579 | — |  |
+| `defineTools: portal` | 639 | — | Проём (прямоугольный, арка, фигурный) |
 
-### src/blocks/building/openings/window-3d.js (264 строк)
+### src/blocks/building/openings/window-3d.js (258 строк)
 
 The 3D model of a window (XT.window.build3): the frame, the mullions and the transom, the sashes with the handles, hinges and insect screens, the glass units w…
 
@@ -475,7 +474,7 @@ Shaped parts of a PVC window, in the local frame of the window model (s — alon
 | `winSill` | 329 | в | Window sill under the frame: s0..s1 along the wall, from d0 (under the frame) to the nose at d1, top at z |
 | `winDrip` | 366 | в | Steel drip outside: the plate goes under the frame at d0, slopes out to the face of the wall plus the overhang (d1, outwards is −d), bends… |
 
-### src/blocks/building/openings/windows.js (361 строк)
+### src/blocks/building/openings/windows.js (362 строк)
 
 Window configurator model
 
@@ -503,8 +502,8 @@ Window configurator model
 | `winGlassOf` | 305 | в | The visible glass of a field: inside the frame of a fixed one, inside the sash of an opening one |
 | `winBars` | 315 | в | The glazing bars of a field of a window (glazing-bars.js muntLayout); [] — none |
 | `winArchChecks` | 327 | в | Checks of an arched window: height for the sashes under the transom, the straight side of an arched sash for its hinges |
-| `hingeAtHigh` | 354 | э | (view2d 1) |
-| `migrate.step(order 31)` | 356 | — |  |
+| `hingeAtHigh` | 355 | э | True when the hinge side of a sash (hg 'L' or 'R') lies at its higher coordinate along the wall (view2d 1) |
+| `migrate.step(order 31)` | 357 | — |  |
 
 ### src/blocks/building/slabs/ceilings.js (1375 строк)
 
@@ -514,7 +513,7 @@ Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 |---|---|---|---|
 | `ceilSoundNotes` | 75 | в | Notes of the acoustic ceiling (ТН-ПОТОЛОК) for the checks: the ceiling space that must hold the plate and the profile, the hanger step of t… |
 | `CEILK` | 94 | э | (commands 1) |
-| `ceilTh` | 109 | э | Thickness of the plasterboard of a ceiling, mm: the sheet (12,5 or 9,5 by the property `sht`) × the layers (finishes 2, electrical 1) |
+| `ceilTh` | 109 | э | Thickness of the plasterboard of a ceiling, mm: the sheet (12,5 or 9,5 by the property `sht`) × the layers (electrical 1, finishes 1) |
 | `ceilPts` | 111 | — | Outline of the ceiling with rounded corners: rOut for convex corners, rIn for inner (concave) ones |
 | `ceilBase` | 115 | — | The outline after shadow gaps along the walls and the worked corners (round / chamfer / notch) |
 | `ceilOutline` | 119 | э | (finishes 2, hvac 1) |
@@ -572,7 +571,7 @@ Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 | `fpClose` | 614 | — | Closes the window of the constructor |
 | `mkFloorParts` | 623 | в | The command ПОЛКОНСТР: opens the constructor of the selected floor zone, or of the zone under the click |
 
-### src/blocks/building/slabs/floor-parts.js (532 строк)
+### src/blocks/building/slabs/floor-parts.js (529 строк)
 
 Parts of a floor zone (floorz.parts, «Конструктор пола»): the dividing lines and closed outlines drawn inside a zone (polylines with arc segments, the same dat…
 
@@ -581,23 +580,22 @@ Parts of a floor zone (floorz.parts, «Конструктор пола»): the d
 | `FP_JOINT` | 31 | в | Joint kinds of a dividing line |
 | `fpJointNames` | 50 | э | Takes the names of the profile kinds from the table of the transitions of the openings (the single list of the program) (finishes 1) |
 | `fpOn` | 55 | в | True when the zone has dividing lines |
-| `fpCuts` | 58 | — | The cuts of a zone (a stored list, `[]` for a plain zone) |
-| `fpFlat` | 65 | в | Flattens a polyline with bulges into points (an arc by a sag of FP_SAG) |
-| `fpCutLen` | 97 | в | Length of a cut, mm (arcs by the flattened line) |
-| `segDist` | 106 | — | Distance from a point to a segment and the parameter of the foot (0..1) |
-| `segCross` | 114 | — | Proper crossing of two segments: the parameter on the first and the point, or null (parallel ones do not cross) |
-| `fpPartition` | 135 | — | The planar partition of a polygon by lines |
-| `fpBridge` | 325 | — | Joins a hole (clockwise) to the outer ring (counter-clockwise) by a bridge between the nearest pair of vertices that sees each other |
-| `fpClean` | 350 | — | Drops the repeated and the collinear vertices of a ring (the bridge of an island is kept: its two copies are not neighbours) |
-| `fpRegions` | 374 | э | The regions of a zone: the partition by its cuts with the settings (`parts.sets`) matched by the points inside, numbered from the lower left (shell 1) |
-| `fpZone` | 435 | в | The virtual floor zone of a region: the zone's record with the outline of the region and the settings of its set (covering, layers, mark of… |
-| `fpZones` | 449 | в | The virtual zones of a zone (null for a plain zone), cached by the zone record |
-| `fpZoneAt` | 455 | в | The virtual zone under a point, or null |
-| `fpKind` | 471 | в | The kind of a joint: the one set by hand, or by the difference of heights (a step needs a transition profile), of the coverings (different… |
-| `fpJointName` | 484 | в | The profile name: the kind, the material of a profile (the metal), the way it is counted |
-| `fpBars` | 492 | в | Number of bars of a profile of the length L (mm) by the bar length: the bars of 8% reserve for cuts, as the profiles of the finish (trims) |
-| `fpMap` | 495 | в | Moves the zone's parts with a transform of points (copy, move, rotate, mirror): cuts and the seeds of the sets |
-| `fpInner` | 511 | э | A point well inside a region (the centroid, or the middle of the widest horizontal chord when the centroid falls outside): the seed of the… |
+| `fpFlat` | 62 | в | Flattens a polyline with bulges into points (an arc by a sag of FP_SAG) |
+| `fpCutLen` | 94 | в | Length of a cut, mm (arcs by the flattened line) |
+| `segDist` | 103 | — | Distance from a point to a segment and the parameter of the foot (0..1) |
+| `segCross` | 111 | — | Proper crossing of two segments: the parameter on the first and the point, or null (parallel ones do not cross) |
+| `fpPartition` | 132 | — | The planar partition of a polygon by lines |
+| `fpBridge` | 322 | — | Joins a hole (clockwise) to the outer ring (counter-clockwise) by a bridge between the nearest pair of vertices that sees each other |
+| `fpClean` | 347 | — | Drops the repeated and the collinear vertices of a ring (the bridge of an island is kept: its two copies are not neighbours) |
+| `fpRegions` | 371 | э | The regions of a zone: the partition by its cuts with the settings (`parts.sets`) matched by the points inside, numbered from the lower left (shell 1) |
+| `fpZone` | 432 | в | The virtual floor zone of a region: the zone's record with the outline of the region and the settings of its set (covering, layers, mark of… |
+| `fpZones` | 446 | в | The virtual zones of a zone (null for a plain zone), cached by the zone record |
+| `fpZoneAt` | 452 | в | The virtual zone under a point, or null |
+| `fpKind` | 468 | в | The kind of a joint: the one set by hand, or by the difference of heights (a step needs a transition profile), of the coverings (different… |
+| `fpJointName` | 481 | в | The profile name: the kind, the material of a profile (the metal), the way it is counted |
+| `fpBars` | 489 | в | Number of bars of a profile of the length L (mm) by the bar length: the bars of 8% reserve for cuts, as the profiles of the finish (trims) |
+| `fpMap` | 492 | в | Moves the zone's parts with a transform of points (copy, move, rotate, mirror): cuts and the seeds of the sets |
+| `fpInner` | 508 | э | A point well inside a region (the centroid, or the middle of the widest horizontal chord when the centroid falls outside): the seed of the… |
 
 ### src/blocks/building/slabs/floors.js (1688 строк)
 
@@ -651,7 +649,7 @@ Floor build-up zones (slab → screed → levelling → covering), slopes, room 
 | `defineTools: floorz` | 1676 | — | Пол: пирог, стяжка, наливной, уклоны |
 | `defineTools: floorparts` | 1682 | — | Конструктор пола: участки, покрытия, стыки и профили |
 
-### src/blocks/building/slabs/level-links.js (399 строк)
+### src/blocks/building/slabs/level-links.js (388 строк)
 
 Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or…
 
@@ -661,31 +659,29 @@ Links of the risers of neighbouring levels (floors) through the slab: a riser of
 | `rlinks` | 34 | — | The list of the link records for reading: a document that has none is not changed by a read (an empty list that is not stored) |
 | `rlinksW` | 38 | — | The list of the link records for writing (created on the first record) |
 | `rlinkProvider` | 44 | э | Registers the provider of the risers of a system: fn(ref) → { x, y, z, shape, d, w, hh, ins, … } or null (hvac 1, mep 1) |
-| `lvSortedAll` | 48 | — | The levels sorted from the lowest |
-| `lvNeighbour` | 54 | э | The level just above (dir = 1) or below (dir = −1) the level id, or null (electrical 1, hvac 1, mep 1, plumbing 1) |
-| `lvEntsOf` | 60 | э | The elements of a level by its id without switching to it (the open level — S.ents) (hvac 1, mep 1) |
-| `lvFind` | 65 | э | An element of any level by id (hvac 1, mep 1, shell 1) |
-| `lvPush` | 69 | э | Adds an element to any level (a new id if it has none); the caller calls changed() and pushUndo() (hvac 1, shell 1) |
-| `lvErase` | 77 | э | Deletes the elements with the given ids from a level; returns how many went (hvac 1) |
-| `lvLocalZ` | 90 | э | A height given in the coordinates of the level `from` as a height in the coordinates of the level `to` (hvac 1, mep 1) |
-| `rlinkLevels` | 97 | э | The heights between the lower level and the upper one in the coordinates of the lower one: the underside of the slab between them, its top,… (hvac 1, plumbing 1) |
-| `rlinkGet` | 106 | э | A link by id, or null (hvac 1) |
-| `rlinkList` | 110 | э | The links of a system (all when sys is omitted) (hvac 1, mep 1, shell 1) |
-| `rlinkAt` | 114 | э | The links that an element touches (its channel, when ch is given) (hvac 1) |
-| `rlinkPeer` | 120 | — | The other end of a link as seen from the ref (lv, id, ch) |
-| `rlinkEnd` | 125 | э | The end of a link resolved by the provider of its system: { …provider data, ref, lv (the level) } or null (hvac 1) |
-| `rlinkAxial` | 134 | э | Whether two ends lie on one axis in the plan (within the tolerance) (hvac 1) |
-| `rlinkAdd` | 141 | э | Adds a link of the lower riser `a` to the upper riser `b` (refs) (hvac 1, mep 1) |
-| `rlinkDel` | 167 | э | Removes the record of a link (what the system built for it is removed by the system: `made`); returns it (hvac 1, mep 1) |
-| `rlinkPlan` | 185 | э | Plans the path of a transition between two risers (hvac 1) |
-| `rlPt3` | 260 | — | A point of a path: { x, y, z } |
-| `rlinkPierce` | 266 | э | A hole in the slab of the upper level at a point for a transition of the given size, if there is none yet: round (Ø) or rectangular (w × h)… (hvac 1) |
-| `rlinkMarks` | 292 | — | The marks of the links on the plan of the open level: a ring at the axis of the riser, an arrow up (↑) or down (↓) and the name of the leve… |
-| `drawRlinkMarks` | 314 | в | Draws the marks of the links on the plan (called from drawLvOverlay) |
-| `rlinkProblems` | 355 | — | Problems of the records: an element of a link is gone, the levels are not neighbours any more, the ends do not exist for the provider |
-| `checkRule('level-links')` | 389 | — | порядок 83 |
+| `lvNeighbour` | 48 | э | The level just above (dir = 1) or below (dir = −1) the level id, or null (electrical 1, hvac 1, mep 1, plumbing 1) |
+| `lvEntsOf` | 54 | э | The elements of a level by its id without switching to it (the open level — S.ents) (hvac 1, mep 1) |
+| `lvFind` | 59 | э | An element of any level by id (hvac 1, mep 1, shell 1) |
+| `lvPush` | 63 | э | Adds an element to any level (a new id if it has none); the caller calls changed() and pushUndo() (hvac 1, shell 1) |
+| `lvErase` | 71 | э | Deletes the elements with the given ids from a level; returns how many went (hvac 1) |
+| `lvLocalZ` | 84 | э | A height given in the coordinates of the level `from` as a height in the coordinates of the level `to` (hvac 1, mep 1) |
+| `rlinkLevels` | 91 | э | The heights between the lower level and the upper one in the coordinates of the lower one: the underside of the slab between them, its top,… (hvac 1, plumbing 1) |
+| `rlinkGet` | 100 | э | A link by id, or null (hvac 1) |
+| `rlinkList` | 104 | э | The links of a system (all when sys is omitted) (hvac 1, mep 1, shell 1) |
+| `rlinkAt` | 108 | э | The links that an element touches (its channel, when ch is given) (hvac 1) |
+| `rlinkEnd` | 114 | э | The end of a link resolved by the provider of its system: { …provider data, ref, lv (the level) } or null (hvac 1) |
+| `rlinkAxial` | 123 | э | Whether two ends lie on one axis in the plan (within the tolerance) (hvac 1) |
+| `rlinkAdd` | 130 | э | Adds a link of the lower riser `a` to the upper riser `b` (refs) (hvac 1, mep 1) |
+| `rlinkDel` | 156 | э | Removes the record of a link (what the system built for it is removed by the system: `made`); returns it (hvac 1, mep 1) |
+| `rlinkPlan` | 174 | э | Plans the path of a transition between two risers (hvac 1) |
+| `rlPt3` | 249 | — | A point of a path: { x, y, z } |
+| `rlinkPierce` | 255 | э | A hole in the slab of the upper level at a point for a transition of the given size, if there is none yet: round (Ø) or rectangular (w × h)… (hvac 1) |
+| `rlinkMarks` | 281 | — | The marks of the links on the plan of the open level: a ring at the axis of the riser, an arrow up (↑) or down (↓) and the name of the leve… |
+| `drawRlinkMarks` | 303 | в | Draws the marks of the links on the plan (called from drawLvOverlay) |
+| `rlinkProblems` | 344 | — | Problems of the records: an element of a link is gone, the levels are not neighbours any more, the ends do not exist for the provider |
+| `checkRule('level-links')` | 378 | — | порядок 83 |
 
-### src/blocks/building/slabs/levels.js (606 строк)
+### src/blocks/building/slabs/levels.js (607 строк)
 
 Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog
 
@@ -694,39 +690,39 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 | `LV` | 27 | э | levels (этажи) (views 6, io 3, samples 3, electrical 2, hvac 2, mep 2, shell 1) |
 | `lvCur` | 40 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (plumbing 8, hvac 6, mep 5, samples 4, electrical 3, commands 2, io 2, shell 2, views 2, heating 1, view3d 1) |
 | `lvById` | 45 | э |  |
-| `lvSorted` | 48 | — |  |
-| `lvBelow` | 53 | в |  |
-| `lvMulti` | 58 | — |  |
-| `lvEnts` | 61 | — |  |
-| `WLV` | 66 | э | run fn with another level swapped into S.ents (caches keyed by docVer are invalidated around) |
-| `WLVKEEP` | 67 | э |  |
-| `withLevel` | 69 | э | Runs fn with the entities of level id as the current ones (no history, no events) (electrical 1, io 1) |
-| `withLevelView` | 92 | э | Like withLevel, but for looking only: fields that the code of the views fills in lazily (defaults, route caches) on the way are not left in… (views 1) |
-| `levelsState` | 103 | э | Mutable state of this module that other modules read or change (samples 3, io 1) |
-| `switchLevel` | 107 | э | (views 4, shell 1) |
-| `lvMark` | 123 | э | (plumbing 1) |
-| `addLevel` | 127 | э | Adds a level above the top one (o: n, z, h, top, slab, copyFrom — a level whose walls and columns are copied) and switches to it; returns t… (shell 1) |
-| `delLevel` | 176 | — |  |
-| `eachLevel` | 199 | — |  |
-| `allEnts` | 202 | в |  |
-| `lvShow3` | 213 | — |  |
-| `lvEntById` | 223 | э | An element of another level by id (for the 3D of other levels) (view3d 1) |
-| `lvShow3D` | 232 | э | After V3.lvMode changed: the objects of the levels are shown or hidden by the mode without building anything (mep 1) |
-| `bus.on('libmodel')` | 260 | — |  |
-| `lvSig3` | 268 | — | The signature of another level for its 3D: two hashes and the length of the text of its elements, of the levels, the layers, the wall types… |
-| `sync3DLevels` | 279 | э | (view3d 1) |
-| `lvUnderlay` | 344 | — |  |
-| `drawLvUnderlay` | 361 | э | (view2d 1) |
-| `drawLvOverlay` | 375 | э | (view2d 1) |
-| `lvBtn` | 382 | — |  |
-| `lvMenu` | 412 | — |  |
-| `openLevels` | 457 | э | Opens the «Этажи» window (id lvlsdlg — «Раскладка» of the finishes block owns lvdlg): the table of floors with marks, heights and slab; «+… (shell 2) |
-| `renderLevels` | 478 | — | Fills the floors table of the «Этажи» window and wires its fields and buttons |
-| `specAllLevels` | 522 | э | multi-level spec: concatenate levels (wall joins stay within their level) (spec 1) |
-| `defineTools: level` | 549 | — | Этажи: отметки, добавить, переключить |
-| `stepLevel` | 565 | — | Switches to the neighbouring level: dir = +1 above, −1 below |
-| `initLevels` | 574 | э | Floor switcher in the header (▼ name ▲) and PgUp / PgDn (shell 1) |
-| `afterRestore` | 600 | — |  |
+| `lvSorted` | 49 | в | The levels sorted from the lowest |
+| `lvBelow` | 54 | в |  |
+| `lvMulti` | 59 | — |  |
+| `lvEnts` | 62 | — |  |
+| `WLV` | 67 | э | run fn with another level swapped into S.ents (caches keyed by docVer are invalidated around) |
+| `WLVKEEP` | 68 | э |  |
+| `withLevel` | 70 | э | Runs fn with the entities of level id as the current ones (no history, no events) (electrical 1, io 1) |
+| `withLevelView` | 93 | э | Like withLevel, but for looking only: fields that the code of the views fills in lazily (defaults, route caches) on the way are not left in… (views 1) |
+| `levelsState` | 104 | э | Mutable state of this module that other modules read or change (samples 3, io 1) |
+| `switchLevel` | 108 | э | (views 4, shell 1) |
+| `lvMark` | 124 | э | (plumbing 1) |
+| `addLevel` | 128 | э | Adds a level above the top one (o: n, z, h, top, slab, copyFrom — a level whose walls and columns are copied) and switches to it; returns t… (shell 1) |
+| `delLevel` | 177 | — |  |
+| `eachLevel` | 200 | — |  |
+| `allEnts` | 203 | в |  |
+| `lvShow3` | 214 | — |  |
+| `lvEntById` | 224 | э | An element of another level by id (for the 3D of other levels) (view3d 1) |
+| `lvShow3D` | 233 | э | After V3.lvMode changed: the objects of the levels are shown or hidden by the mode without building anything (mep 1) |
+| `bus.on('libmodel')` | 261 | — |  |
+| `lvSig3` | 269 | — | The signature of another level for its 3D: two hashes and the length of the text of its elements, of the levels, the layers, the wall types… |
+| `sync3DLevels` | 280 | э | (view3d 1) |
+| `lvUnderlay` | 345 | — |  |
+| `drawLvUnderlay` | 362 | э | (view2d 1) |
+| `drawLvOverlay` | 376 | э | (view2d 1) |
+| `lvBtn` | 383 | — |  |
+| `lvMenu` | 413 | — |  |
+| `openLevels` | 458 | э | Opens the «Этажи» window (id lvlsdlg — «Раскладка» of the finishes block owns lvdlg): the table of floors with marks, heights and slab; «+… (shell 2) |
+| `renderLevels` | 479 | — | Fills the floors table of the «Этажи» window and wires its fields and buttons |
+| `specAllLevels` | 523 | э | multi-level spec: concatenate levels (wall joins stay within their level) (spec 1) |
+| `defineTools: level` | 550 | — | Этажи: отметки, добавить, переключить |
+| `stepLevel` | 566 | — | Switches to the neighbouring level: dir = +1 above, −1 below |
+| `initLevels` | 575 | э | Floor switcher in the header (▼ name ▲) and PgUp / PgDn (shell 1) |
+| `afterRestore` | 601 | — |  |
 
 ### src/blocks/building/slabs/plan-cutters.js (371 строк)
 
@@ -736,7 +732,7 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 |---|---|---|---|
 | `CUTK` | 16 | э | Cut outlines by type and kind: CUTK['dev:flbox'] = (e, where) => [{x, y}] \| null (plumbing 3, routing 1) |
 | `cutArea` | 17 | — |  |
-| `cutHull` | 27 | — | Convex hull (CCW) of [x, y] points |
+| `cutHull` | 27 | э | Convex hull (CCW) of [x, y] points (finishes 1) |
 | `floorFinOf` | 49 | э | The property «Чистовой пол под элементом» of an element: null when its type has none (no hook `floorFin`) (shell 1) |
 | `planCutters` | 65 | — | Outlines that cut the floor (where 'floor') or the ceiling ('ceil') of the current level: [{ e, poly: [{x,y}], q: [[x,y]] convex CCW, box:… |
 | `cutHalf` | 108 | — | Part of the polygon on the left of a→b (keep) or on the right |
@@ -853,25 +849,24 @@ Checks of the soundproofing systems (sound-systems.js): sockets and switches in 
 | `checkRule('sound-socket')` | 19 | — | Sockets / switches with a box in a soundproofed wall: the acoustic box or a casing is needed |
 | `checkRule('sound-ceil')` | 38 | — | Ceilings with acoustic plates: the space under the slab, the hanger step, the tested layers |
 
-### src/blocks/building/sound-systems.js (164 строк)
+### src/blocks/building/sound-systems.js (159 строк)
 
 Soundproofing systems of the manufacturer (task 14 of the roadmap) as DATA over the existing machinery: wall systems are templates of the wall-type constructor…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `SND_SRC` | 16 | э | The source document of the systems (for the properties and the knowledge base) (shell 2) |
-| `SND_PLATE` | 20 | в | Plate of stone wool ТЕХНОАКУСТИК / ТЕХНОФЛОР: 1200 × 600 mm, 0,72 m² (nav.tn.ru, pages of the products) |
-| `frameStd` | 25 | — | Frame layer of the Стандарт systems: ПС profile, step 600, the plate of ТЕХНОАКУСТИК inside, free-standing |
-| `sh` | 28 | — | One layer of sheathing of the board `b` |
-| `SND_WALLS` | 34 | в | Wall systems |
-| `SND_SCREED_MIN` | 111 | в | Minimum thickness of the reinforced cement-sand screed on the plate by the document (p |
-| `SND_CEIL` | 117 | в | Ceiling systems «ТН-ПОТОЛОК Акустик Каркас» (p |
-| `SND_HANG` | 122 | в | Allowed hanger step of the acoustic ceiling, mm (p |
-| `SND_PP` | 124 | в | Depth of the ПП 60/27 profile of the frame ceiling, mm (the catalogue of the constructor) |
-| `sndWallSys` | 132 | в | The system of a custom wall type: its data when the type carries `ac` and its layers are still the ones of the system (an edited stack no l… |
-| `sndFloorRow` | 143 | в | The row of the floor table for a floor zone: exact plate and screed thickness (the screed is the computed mean) |
-| `sndCeilInfo` | 152 | в | Rating line of a ceiling with `ac` for the properties and the spec: Rw / ΔLw hold for ONE layer of ГКЛ only |
-| `sndWallLine` | 164 | — | One-line description of a wall system for the properties: «Rw 58 дБ · 62,5 мм (по документу)» |
+| `SND_SRC` | 14 | э | The source document of the systems (for the properties and the knowledge base) (shell 2) |
+| `SND_PLATE` | 18 | в | Plate of stone wool ТЕХНОАКУСТИК / ТЕХНОФЛОР: 1200 × 600 mm, 0,72 m² (nav.tn.ru, pages of the products) |
+| `frameStd` | 23 | — | Frame layer of the Стандарт systems: ПС profile, step 600, the plate of ТЕХНОАКУСТИК inside, free-standing |
+| `sh` | 26 | — | One layer of sheathing of the board `b` |
+| `SND_WALLS` | 32 | в | Wall systems |
+| `SND_SCREED_MIN` | 109 | в | Minimum thickness of the reinforced cement-sand screed on the plate by the document (p |
+| `SND_CEIL` | 115 | в | Ceiling systems «ТН-ПОТОЛОК Акустик Каркас» (p |
+| `SND_HANG` | 120 | в | Allowed hanger step of the acoustic ceiling, mm (p |
+| `SND_PP` | 122 | в | Depth of the ПП 60/27 profile of the frame ceiling, mm (the catalogue of the constructor) |
+| `sndWallSys` | 130 | в | The system of a custom wall type: its data when the type carries `ac` and its layers are still the ones of the system (an edited stack no l… |
+| `sndFloorRow` | 141 | в | The row of the floor table for a floor zone: exact plate and screed thickness (the screed is the computed mean) |
+| `sndCeilInfo` | 150 | в | Rating line of a ceiling with `ac` for the properties and the spec: Rw / ΔLw hold for ONE layer of ГКЛ only |
 
 ### src/blocks/building/spec-building.js (610 строк)
 
@@ -896,7 +891,7 @@ Specification sections of the building block: the walls (types, GKL / Knauf layo
 | `specSection('entry-doors')` | 467 | — | порядок 160, «Входные двери» |
 | `customSpec` | 474 | — | Materials of a custom wall type per its area A (m²): boards (+5 %), screws by layer (outer 29 / inner 13 per m²), frame studs and tracks by… |
 
-### src/blocks/building/stairs/stairs.js (1950 строк)
+### src/blocks/building/stairs/stairs.js (1948 строк)
 
 Stairs: geometry, solids, treads/finishes, railings on stairs, plan, checks, walls under stairs
 
@@ -915,23 +910,23 @@ Stairs: geometry, solids, treads/finishes, railings on stairs, plan, checks, wal
 | `stairHole` | 437 | в |  |
 | `treadPolyFull` | 449 | — |  |
 | `stairBuild` | 452 | — |  |
-| `stairRailBuild` | 753 | — | railing on a stair: mounts |
-| `stairUnderZ` | 965 | — | underside of the stair (for walls under it) in world plan coordinates |
-| `stairDrawPlan` | 1002 | — |  |
-| `stairDrawUpper` | 1116 | в |  |
-| `stairWallsAlong` | 1127 | — |  |
-| `stairChecks` | 1156 | в |  |
-| `stairTreadOpts` | 1236 | — |  |
-| `XT.stair` | 1239 | — |  |
-| `mkStair` | 1599 | — |  |
-| `railWallAt` | 1659 | — | Where a 3D point (rail level) is inside a wall: the wall, or null |
-| `railWallJoin` | 1677 | — | Rail ends meeting a wall: an end inside a wall is cut back to the wall face, an end that stops short of a wall (≤ 150 мм along the rail) is… |
-| `railBuild` | 1725 | в |  |
-| `stairsOver` | 1838 | — | walls under a stair follow its underside; slab openings (проходки) — pipes may cross the slab only through them |
-| `stairSig` | 1858 | в |  |
-| `stairClampXF` | 1868 | в |  |
-| `stairSplit` | 1899 | в |  |
-| `defineTools: stair` | 1944 | — | Лестница |
+| `stairRailBuild` | 752 | — | railing on a stair: mounts |
+| `stairUnderZ` | 963 | — | underside of the stair (for walls under it) in world plan coordinates |
+| `stairDrawPlan` | 1000 | — |  |
+| `stairDrawUpper` | 1114 | в |  |
+| `stairWallsAlong` | 1125 | — |  |
+| `stairChecks` | 1154 | в |  |
+| `stairTreadOpts` | 1234 | — |  |
+| `XT.stair` | 1237 | — |  |
+| `mkStair` | 1597 | — |  |
+| `railWallAt` | 1657 | — | Where a 3D point (rail level) is inside a wall: the wall, or null |
+| `railWallJoin` | 1675 | — | Rail ends meeting a wall: an end inside a wall is cut back to the wall face, an end that stops short of a wall (≤ 150 мм along the rail) is… |
+| `railBuild` | 1723 | в |  |
+| `stairsOver` | 1836 | — | walls under a stair follow its underside; slab openings (проходки) — pipes may cross the slab only through them |
+| `stairSig` | 1856 | в |  |
+| `stairClampXF` | 1866 | в |  |
+| `stairSplit` | 1897 | в |  |
+| `defineTools: stair` | 1942 | — | Лестница |
 
 ### src/blocks/building/structure/gkl-bodies.js (436 строк)
 
@@ -965,7 +960,7 @@ Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a sim
 | `loadCheck` | 760 | э | (commands 1) |
 | `XT.load` | 959 | — |  |
 
-### src/blocks/building/structure/revision-hatches.js (896 строк)
+### src/blocks/building/structure/revision-hatches.js (895 строк)
 
 Revision (access) hatches: frames, reach of hatches, which elements need access, hatch views and specification
 
@@ -976,27 +971,27 @@ Revision (access) hatches: frames, reach of hatches, which elements need access,
 | `hatchFrame` | 84 | э | frame of the hatch: o (centre on the finished face, plan), u along, n outward; z0 bottom (wall) / surface (floor, ceiling) (finishes 1) |
 | `hatchXF` | 129 | — |  |
 | `hatchBuild` | 140 | — |  |
-| `hatchAccessBox` | 294 | — |  |
-| `inHatchReach` | 309 | — |  |
-| `refPts` | 321 | — | Points (plan + height) of an element that a revision hatch must reach |
-| `hatchReach` | 341 | — |  |
-| `hatchesNear` | 350 | э | (plumbing 1) |
-| `inGbody` | 354 | — |  |
-| `needsAccess` | 361 | — | Why an element needs a service hatch (text) or null |
-| `hatchIssues` | 380 | в |  |
-| `hatchSpecRows` | 409 | — |  |
-| `XT.rhatch` | 436 | — |  |
-| `hatchPoly` | 670 | — |  |
-| `hatchView` | 681 | — | default view: 3D box around the hatch with its parts exploded, shows what is behind |
-| `hatchViewExtra` | 707 | э | (views 1) |
-| `mkRHatch` | 725 | — |  |
-| `addRH` | 837 | э | (plumbing 1) |
-| `gbOps` | 844 | в |  |
-| `hatchWallNiches` | 857 | в | Niches cut into a wall by revision hatches (part of wallNiches) |
-| `hatchAxis` | 882 | э | Explode/preview axis of a revision hatch: along its normal (walls) or vertical (floor/ceiling) (shell 1) |
-| `defineTools: rhatch` | 890 | — | Ревизионный люк |
+| `hatchAccessBox` | 293 | — |  |
+| `inHatchReach` | 308 | — |  |
+| `refPts` | 320 | — | Points (plan + height) of an element that a revision hatch must reach |
+| `hatchReach` | 340 | — |  |
+| `hatchesNear` | 349 | э | (plumbing 1) |
+| `inGbody` | 353 | — |  |
+| `needsAccess` | 360 | — | Why an element needs a service hatch (text) or null |
+| `hatchIssues` | 379 | в |  |
+| `hatchSpecRows` | 408 | — |  |
+| `XT.rhatch` | 435 | — |  |
+| `hatchPoly` | 669 | — |  |
+| `hatchView` | 680 | — | default view: 3D box around the hatch with its parts exploded, shows what is behind |
+| `hatchViewExtra` | 706 | э | (views 1) |
+| `mkRHatch` | 724 | — |  |
+| `addRH` | 836 | э | (plumbing 1) |
+| `gbOps` | 843 | в |  |
+| `hatchWallNiches` | 856 | в | Niches cut into a wall by revision hatches (part of wallNiches) |
+| `hatchAxis` | 881 | э | Explode/preview axis of a revision hatch: along its normal (walls) or vertical (floor/ceiling) (shell 1) |
+| `defineTools: rhatch` | 889 | — | Ревизионный люк |
 
-### src/blocks/building/structure/solid-body.js (828 строк)
+### src/blocks/building/structure/solid-body.js (818 строк)
 
 Universal solid bodies («Тело»): boxes, podiums, niches, fireplaces, columns casings, furniture-like built-ins
 
@@ -1029,7 +1024,6 @@ Universal solid bodies («Тело»): boxes, podiums, niches, fireplaces, colum
 | `newSolid` | 784 | э | New body from a plan polygon: one 'add' feature from z0 to z1 (commands 1, shell 1) |
 | `addFeature` | 809 | э | Adds a feature (push/pull result) and returns it (shell 1) |
 | `solidTouch` | 816 | э | (shell 1) |
-| `solidInfo` | 820 | — | Summary for tests / panels |
 
 ### src/blocks/building/structure/steel-profiles.js (269 строк)
 
@@ -1141,7 +1135,7 @@ The bodies of the engineering routes (pipes, assemblies, risers, ducts, lines of
 | `stayStuds` | 622 | э | The studs of a framed wall that never give way to a route (under a joint of the sheets, at the ends, at the openings, at the adjoining wall… (plumbing 2, electrical 1) |
 | `studFitRow` | 640 | в | The remark about the fitted studs for the properties of the wall |
 
-### src/blocks/building/walls/frame-parts.js (331 строк)
+### src/blocks/building/walls/frame-parts.js (328 строк)
 
 Parts of plasterboard frames from models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the generator extrudes the section to a…
 
@@ -1154,21 +1148,20 @@ Parts of plasterboard frames from models: the sections of the profiles ПС / П
 | `headPut` | 77 | — | Heads of screws and dowels: triangles without the feature lines (the lines of a head of 7 mm only blacken it), in the cell of detPut |
 | `fastPut` | 83 | — | Puts the head of a fastener (`ln`, `anchor`, `nail` of gp-fasteners) at the point p, `up` — out of the surface; tag — name of the part |
 | `nearestMark` | 88 | — | Nearest model of a table by the web width w |
-| `frameModelsKey` | 95 | — | Cache key part of the frame drawings: which of the models are loaded (the drawing changes when one arrives) |
-| `studPut` | 114 | э | Stud ПС: web on the plane x (flanges go to dir = ±1), across the cavity y0…y1 (web outer width = the inner width of the track), along z fro… (views 1) |
-| `trackPut` | 129 | э | Track ПН: web on the plane z (up — flanges upwards from z, otherwise downwards), the cavity y0…y1 across (web outer width = y1 − y0), along… (views 1) |
-| `ceilProfPut` | 141 | в | Ceiling profile ПП 60/27 along a line: web at z, flanges up, the axis at (x, y) → (x2, y2), tag — name of the part |
-| `ceilTrackPut` | 155 | в | Edge track ПНП 28/27 of a ceiling in the frame of the edge (x along the edge, y into the room): the web stands on the wall (y = 0), the fla… |
-| `legCut` | 161 | — | Triangles [a, b, c] cut by the plane z = h: the part below stays |
-| `hangerShape` | 179 | — | The hanger bent to the size: w — between the legs (a wider one moves the legs apart, a narrower one squeezes the base), len — the length of… |
-| `hangerPut` | 201 | э | Direct hanger (U), bent in place: the base lies on the plane of the fixing (the slab, the base wall) with its middle at o, the legs go from… (views 1) |
-| `liningProfPut` | 244 | э | Lining profile ПП 60/27 standing in a cavity (the wall build-up sample): the web (60 wide along x, centre xc) lies on the plane y0, the fla… (views 1) |
-| `liningTrackPut` | 252 | э | Lining track ПНП 28/27 on the floor: the web (28 wide across, centre yc) on the plane z, the flanges 27 mm up, along x from x0 to x1 (views 1) |
-| `crabPut` | 264 | в | One-level connector «краб» (the drawing of ООО «Металлист») as it stands on the crossing of two ПП: the middle of the plate over the point… |
-| `cross2Put` | 276 | в | Two-level connector of the frame П112 on the crossing of two ПП at (x, y): the plane of the joint of the profiles is z, the upper profile r… |
-| `clampPut` | 293 | в | Hanger with a clamp for ПП 60×27 (the schemes of the table) on a rod: (x, y) — the axis of the rod, z — the web of the profile, (dx, dy) —… |
-| `rodPut` | 308 | в | Rod Ø4 with an eye from the slab (the top of the eye at zTop) down through the wings of the clamp that stands on the web zWeb: the model gi… |
-| `trackNailPut` | 323 | в | Dowel-nail of the edge track of a ceiling at the point p of the web, `n` — the unit vector from the wall into the room, tag — name of the p… |
+| `studPut` | 111 | э | Stud ПС: web on the plane x (flanges go to dir = ±1), across the cavity y0…y1 (web outer width = the inner width of the track), along z fro… (views 1) |
+| `trackPut` | 126 | э | Track ПН: web on the plane z (up — flanges upwards from z, otherwise downwards), the cavity y0…y1 across (web outer width = y1 − y0), along… (views 1) |
+| `ceilProfPut` | 138 | в | Ceiling profile ПП 60/27 along a line: web at z, flanges up, the axis at (x, y) → (x2, y2), tag — name of the part |
+| `ceilTrackPut` | 152 | в | Edge track ПНП 28/27 of a ceiling in the frame of the edge (x along the edge, y into the room): the web stands on the wall (y = 0), the fla… |
+| `legCut` | 158 | — | Triangles [a, b, c] cut by the plane z = h: the part below stays |
+| `hangerShape` | 176 | — | The hanger bent to the size: w — between the legs (a wider one moves the legs apart, a narrower one squeezes the base), len — the length of… |
+| `hangerPut` | 198 | э | Direct hanger (U), bent in place: the base lies on the plane of the fixing (the slab, the base wall) with its middle at o, the legs go from… (views 1) |
+| `liningProfPut` | 241 | э | Lining profile ПП 60/27 standing in a cavity (the wall build-up sample): the web (60 wide along x, centre xc) lies on the plane y0, the fla… (views 1) |
+| `liningTrackPut` | 249 | э | Lining track ПНП 28/27 on the floor: the web (28 wide across, centre yc) on the plane z, the flanges 27 mm up, along x from x0 to x1 (views 1) |
+| `crabPut` | 261 | в | One-level connector «краб» (the drawing of ООО «Металлист») as it stands on the crossing of two ПП: the middle of the plate over the point… |
+| `cross2Put` | 273 | в | Two-level connector of the frame П112 on the crossing of two ПП at (x, y): the plane of the joint of the profiles is z, the upper profile r… |
+| `clampPut` | 290 | в | Hanger with a clamp for ПП 60×27 (the schemes of the table) on a rod: (x, y) — the axis of the rod, z — the web of the profile, (dx, dy) —… |
+| `rodPut` | 305 | в | Rod Ø4 with an eye from the slab (the top of the eye at zTop) down through the wings of the clamp that stands on the web zWeb: the model gi… |
+| `trackNailPut` | 320 | в | Dowel-nail of the edge track of a ceiling at the point p of the web, `n` — the unit vector from the wall into the room, tag — name of the p… |
 
 ### src/blocks/building/walls/frame-shift.js (186 строк)
 
@@ -1305,7 +1298,7 @@ Linings (облицовки) of a wall: a frame with boards that stands off its 
 | `wallBandPoly` | 86 | — | The plan outline of the band of the wall w between the offsets y0 < y1 across it (the outline of the wall cut by two lines parallel to its… |
 | `wallLiningPolys` | 115 | э | The plan outlines of a wall with a lining for the clamps and the clashes: { gaps: [poly] (the free gaps), linings: [{ poly, frame }] (board… (plumbing 1) |
 
-### src/blocks/building/walls/wall-niches.js (549 строк)
+### src/blocks/building/walls/wall-niches.js (529 строк)
 
 Niches in walls and partitions («Ниша», НИША): a recess pushed into a wall side — like push/pull of the converter: the outline on the face (two points along th…
 
@@ -1314,14 +1307,13 @@ Niches in walls and partitions («Ниша», НИША): a recess pushed into a 
 | `wnDef` | 39 | — | Defaults of the next niche (also the options of the command) |
 | `wnFrame` | 44 | — | Frame of a niche: its wall, the axes, the face and the corner points in the wall frame |
 | `wnDepth` | 53 | — | Depth actually cut: not through the wall (at least 12.5 mm stay — the board of the other side) |
-| `userWallNiches` | 57 | — | The niches of a wall in the form of wallNiches (walls.js): the wall is cut there, a framed wall is framed round it |
-| `wnAreas` | 77 | — | Inner surfaces of a niche (mm²): back, reveals (2 sides, top, bottom), front edges (corner bead) |
-| `wnFin` | 86 | — |  |
-| `TN.wniche` | 95 | — | Ниша в стене |
-| `XT.wniche` | 96 | — |  |
-| `wnFurniture` | 395 | — | Built-in furniture in the size of a niche: a run along the back of the niche, the depth of the niche (the fronts flush with the wall face),… |
-| `mkWallNiche` | 414 | — | Command НИША: two points on a wall side along the wall (in 3D — two corners), then the depth into the wall |
-| `defineTools: wniche` | 543 | — | Ниша в стене или перегородке |
+| `wnAreas` | 57 | — | Inner surfaces of a niche (mm²): back, reveals (2 sides, top, bottom), front edges (corner bead) |
+| `wnFin` | 66 | — |  |
+| `TN.wniche` | 75 | — | Ниша в стене |
+| `XT.wniche` | 76 | — |  |
+| `wnFurniture` | 375 | — | Built-in furniture in the size of a niche: a run along the back of the niche, the depth of the niche (the fronts flush with the wall face),… |
+| `mkWallNiche` | 394 | — | Command НИША: two points on a wall side along the wall (in 3D — two corners), then the depth into the wall |
+| `defineTools: wniche` | 523 | — | Ниша в стене или перегородке |
 
 ### src/blocks/building/walls/wall-passes.js (990 строк)
 
@@ -1448,28 +1440,28 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | `joinsAll` | 220 | э | (finishes 2, view2d 1, views 1) |
 | `endCut` | 282 | — |  |
 | `wallPolyLocal` | 376 | — |  |
-| `clipHP` | 399 | — |  |
-| `clipX` | 414 | э | (view3d 1, views 1) |
-| `clipY` | 419 | э | (views 1) |
-| `xRangeAt` | 424 | — |  |
-| `xLineAt` | 431 | — | The x range of an outline `lp` (wall-local) on the line y: where the line crosses its edges; null — it does not |
-| `prismL` | 441 | э | (finishes 1, view3d 1, views 1) |
-| `wallPieces` | 490 | э | (view3d 1, views 1) |
-| `wallInfo` | 504 | э | (plumbing 14, finishes 12, electrical 5, furniture 4, samples 3, commands 2, hvac 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
-| `flipWall` | 542 | — | Flips a wall round its location line, as Revit does: the outer side (А) goes to the other side of the line, the line itself stays |
-| `flipWalls` | 575 | — | Flips the walls of the list (flipWall each) and puts them on their location lines (syncWalls) |
-| `flipSelWalls` | 592 | э | Flips the selected walls round their location lines (flipWalls: Revit — the arrows of a selected wall, the space bar with walls selected),… (shell 3) |
-| `syncWalls` | 602 | э | (shell 5) |
-| `shiftWalls` | 627 | в | Moves whole walls, the walls joined to them follow: a corner stays a corner (the crossing of the axes), a wall that ends on a moved one is… |
-| `doorMass` | 676 | э | (shell 1) |
-| `rfOf` | 680 | — |  |
-| `rectSub` | 687 | э | rectangle minus holes → list of rectangles (wall-local x/z) (finishes 2, plumbing 2, view3d 1, views 1) |
-| `wallOpeningNiches` | 708 | — | embedded objects that need a niche in a wall: flush panel, concealed bodies of mixers / shower sets |
-| `nicheBands` | 867 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
-| `nicheHoles` | 880 | э | (view3d 1, views 1) |
-| `fitted` | 892 | — | What is known of a stud fitted to a pipe (frame-bodies.js fitStuds): `mv` — its designed place, `add` — it is an added one, `by` — what it… |
-| `gklWall` | 900 | э | The frame of a framed wall, its sheet layout and its stock: the studs and the tracks (wall-local x along the axis, z from the bottom), the… (plumbing 3, shell 2, views 2) |
-| `gklLayout` | 918 | в | The frame of gklWall with the layout (the ordinary studs and the sheets together) moved along the wall; nothing is kept: the search of a sh… |
+| `clipHP` | 400 | э | Half-plane clip of a polygon of [x, y] points: keeps f(p) ≥ 0. |
+| `clipX` | 415 | э | (view3d 1, views 1) |
+| `clipY` | 420 | э | (views 1) |
+| `xRangeAt` | 425 | — |  |
+| `xLineAt` | 432 | — | The x range of an outline `lp` (wall-local) on the line y: where the line crosses its edges; null — it does not |
+| `prismL` | 442 | э | (finishes 1, view3d 1, views 1) |
+| `wallPieces` | 491 | э | (view3d 1, views 1) |
+| `wallInfo` | 505 | э | (plumbing 14, finishes 12, electrical 5, furniture 4, samples 3, commands 2, hvac 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
+| `flipWall` | 543 | — | Flips a wall round its location line, as Revit does: the outer side (А) goes to the other side of the line, the line itself stays |
+| `flipWalls` | 576 | — | Flips the walls of the list (flipWall each) and puts them on their location lines (syncWalls) |
+| `flipSelWalls` | 593 | э | Flips the selected walls round their location lines (flipWalls: Revit — the arrows of a selected wall, the space bar with walls selected),… (shell 3) |
+| `syncWalls` | 603 | э | (shell 5) |
+| `shiftWalls` | 628 | в | Moves whole walls, the walls joined to them follow: a corner stays a corner (the crossing of the axes), a wall that ends on a moved one is… |
+| `doorMass` | 677 | э | (shell 1) |
+| `rfOf` | 681 | — |  |
+| `rectSub` | 688 | э | rectangle minus holes → list of rectangles (wall-local x/z) (finishes 2, plumbing 2, view3d 1, views 1) |
+| `wallOpeningNiches` | 709 | — | embedded objects that need a niche in a wall: flush panel, concealed bodies of mixers / shower sets |
+| `nicheBands` | 868 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
+| `nicheHoles` | 881 | э | (view3d 1, views 1) |
+| `fitted` | 893 | — | What is known of a stud fitted to a pipe (frame-bodies.js fitStuds): `mv` — its designed place, `add` — it is an added one, `by` — what it… |
+| `gklWall` | 901 | э | The frame of a framed wall, its sheet layout and its stock: the studs and the tracks (wall-local x along the axis, z from the bottom), the… (plumbing 3, shell 2, views 2) |
+| `gklLayout` | 919 | в | The frame of gklWall with the layout (the ordinary studs and the sheets together) moved along the wall; nothing is kept: the search of a sh… |
 | `frameSwAt` | 1580 | — | The part of a build-up built of another profile than the type asks for (gklWall `free` with `sw`: the frame works as a partition, the ceili… |
 | `profC` | 1586 | — |  |
 | `profU` | 1599 | — |  |

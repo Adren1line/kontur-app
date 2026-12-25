@@ -19,7 +19,7 @@ import {
 import { issuesPanel } from '../blocks/checks/index.js';
 import { blkBoxes3D, blkMeshes } from '../blocks/electrical/index.js';
 import { devF, devS } from '../blocks/routing/index.js';
-import { cR, esc, openGroups, openWindow, xBindForm } from '../blocks/uikit/index.js';
+import { cR, esc, openGroups, openWindow, scrollMode, xBindForm } from '../blocks/uikit/index.js';
 import { hexA } from '../blocks/view2d/index.js';
 import { build3, disposeObj, glCreate, meshGroup } from '../blocks/view3d/index.js';
 import { $, D2R, HAS3 } from '../core/env.js';
@@ -116,7 +116,7 @@ function odWindow() {
     if (d) {
       d.open = true;
       openGroups.add(d.dataset.g);
-      d.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      d.scrollIntoView({ block: 'start', behavior: scrollMode() });
     }
   };
   return w;

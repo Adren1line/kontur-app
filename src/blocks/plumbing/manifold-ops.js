@@ -16,6 +16,7 @@ import {
   asmConnect,
   asmCopy,
   asmDelete,
+  asmDet,
   asmDisconnect,
   asmFixLinks,
   asmGroup,
@@ -263,17 +264,12 @@ export function mfMigrate(e) {
   e.cfg = mpFromLegacy(e);
   return true;
 }
-/** The determinant of the frame of a part (three directions). */
-const mpDet = r =>
-  r[0][0] * (r[1][1] * r[2][2] - r[1][2] * r[2][1]) -
-  r[0][1] * (r[1][0] * r[2][2] - r[1][2] * r[2][0]) +
-  r[0][2] * (r[1][0] * r[2][1] - r[1][1] * r[2][0]);
 // nodes migrated before the fix have flat frames (the outlet chains): the handle and the branch are restored from the flow axis, so that rotate and mirror work
 migrate.step(() => {
   for (const e of S.ents)
     if (e.type === 'fix' && e.kind === 'manifold' && e.cfg && e.cfg.v === 2)
       for (const pt of e.cfg.parts || [])
-        if (pt.r && pt.r.length === 3 && Math.abs(mpDet(pt.r)) < 1e-3) {
+        if (pt.r && pt.r.length === 3 && Math.abs(asmDet(pt.r)) < 1e-3) {
           const [, br, tp] = mpFrame(pt.r[0]);
           pt.r = [pt.r[0], mpR6(br), mpR6(tp)];
         }

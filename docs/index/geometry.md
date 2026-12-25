@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/geometry/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/core/csg.js (338 строк)
+### src/core/csg.js (337 строк)
 
 Constructive solid geometry on polygon meshes with BSP trees (union, subtract, intersect)
 
@@ -50,7 +50,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `nAng` | 31 | э | (drafting 7, io 1, shell 1, uikit 1, view2d 1) |
 | `sweepOf` | 32 | э | (drafting 6, io 1) |
 | `angIn` | 36 | э | (drafting 3, model 1, view2d 1) |
-| `fmt` | 37 | э | (building 20, shell 12, views 10, drafting 7, finishes 7, hvac 6, plumbing 6, electrical 3, commands 2, network 2, routing 2, furniture 1, uikit 1, view2d 1, view3d 1) |
+| `fmt` | 37 | э | (building 19, shell 12, views 10, drafting 7, finishes 7, plumbing 6, hvac 5, electrical 3, commands 2, network 2, routing 2, furniture 1, uikit 1, view2d 1, view3d 1) |
 | `fmtMoney` | 41 | э | (shell 1) |
 | `plural` | 51 | э | The form of a Russian noun agreeing with a number: 1, 21, 101 … → one; 2–4, 22–24 … → few; 0, 5–20, 11–14, 25 … → many; a fractional number… (building 8, electrical 8, plumbing 7, furniture 4, shell 4, views 4, finishes 3, hvac 3, io 3, network 3, mep 2, catalog 1, drafting 1, heating 1, routing 1, spec 1) |
 | `fmtNum` | 65 | э | A number for people: fixed digits after a decimal comma («2,5»); a value that rounds to zero loses its minus (building 16, electrical 11, finishes 9, shell 5, hvac 4, furniture 3, plumbing 3, views 3, drafting 1, heating 1, io 1, network 1, view2d 1) |
@@ -64,7 +64,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `onArc` | 139 | э | (view2d 2, model 1) |
 | `polyArea` | 140 | э | (building 12, drafting 5, electrical 2, finishes 2, furniture 2, heating 2, hvac 2, agent 1, commands 1, io 1, network 1) |
 | `polyCentroid` | 149 | э | (building 9, network 2, shell 2, commands 1, drafting 1, electrical 1, finishes 1, furniture 1, heating 1, hvac 1, model 1, plumbing 1, view2d 1) |
-| `inPoly` | 171 | э | (building 19, plumbing 9, electrical 7, furniture 6, hvac 6, drafting 4, finishes 4, commands 1, heating 1, model 1, network 1) |
+| `inPoly` | 171 | э | (building 19, plumbing 9, electrical 7, furniture 6, hvac 6, drafting 4, finishes 4, commands 1, heating 1, model 1, network 1, spec 1) |
 | `convexHull` | 180 | э | (building 1, catalog 1, plumbing 1) |
 | `filletPoly` | 207 | э | Rounds the corners of a closed polygon (building 1) |
 | `arcPts` | 256 | э | Points of the short arc around C from P1 to P2 (both on the circle), including the ends (building 1) |
@@ -86,7 +86,7 @@ Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes
 | `sanPipe` | 71 | э | polyline pipe with real bends (quadratic arcs at corners) (plumbing 4) |
 | `sanShade` | 76 | э | (electrical 1, plumbing 1) |
 
-### src/core/mesh.js (1678 строк)
+### src/core/mesh.js (1674 строк)
 
 MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK)
 
@@ -105,12 +105,12 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `flexRoundR` | 308 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
 | `roundPath` | 311 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, catalog 1, furniture 1, view2d 1, view3d 1) |
 | `MB` | 383 | э | (building 18, electrical 13, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, assembly 1, commands 1, heating 1, mep 1, routing 1) |
-| `detailSize` | 1621 | — | Characteristic size of the details in a flat triangle array (9 numbers a triangle): the mean of the longest edge of a triangle, mm |
-| `runTags` | 1632 | — | The group of each of n triangles by the starts [[group, first triangle], …] ('' before the first one) |
-| `tagRuns` | 1638 | — | The runs [[group, first triangle, count], …] of the triangles by their groups |
-| `lodCells` | 1656 | — | Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL |
+| `detailSize` | 1617 | — | Characteristic size of the details in a flat triangle array (9 numbers a triangle): the mean of the longest edge of a triangle, mm |
+| `runTags` | 1628 | — | The group of each of n triangles by the starts [[group, first triangle], …] ('' before the first one) |
+| `tagRuns` | 1634 | — | The runs [[group, first triangle, count], …] of the triangles by their groups |
+| `lodCells` | 1652 | — | Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL |
 
-### src/core/surface.js (149 строк)
+### src/core/surface.js (147 строк)
 
 The surface of a material in 3D: a plain descriptor `{ k, fin, … }` that a mesh group carries (MB.surf), without three.js
 
@@ -121,14 +121,13 @@ The surface of a material in 3D: a plain descriptor `{ k, fin, … }` that a mes
 | `PRINT_INK` | 47 | э | The ink of the pad printing (dark grey, not black) and how narrow its technical type is (view3d 1) |
 | `PRINT_NARROW` | 48 | э | (view3d 1) |
 | `rotN` | 50 | — | Quarter-turn-free normalisation of a turn: degrees in 0…359 (an integer, so that planks of one direction share a group) |
-| `finOk` | 52 | — | True for a plain finish name |
-| `surfDesc` | 62 | э | A descriptor of a surface: kind k, finish fin (the default of the kind when absent), the turn rot of the texture (degrees), the period sz [… (finishes 3, building 2, electrical 2) |
-| `surfPer` | 77 | — | The period of the texture of a descriptor in mm: its own size, else the default of the kind |
-| `surfKey` | 79 | в | The key of a descriptor: equal keys — one group of a mesh and one material (the origin of the UV is not in it) |
-| `surfSpec` | 87 | э | The parameters of the material of a descriptor: roughness, strength of the reflection of the surroundings, the key of the texture (kind, pe… (view3d 1) |
-| `surfUV` | 117 | в | UV of the point of a plane: (a, b) in mm from the origin of the surface, turned by rot degrees, in periods of the texture |
-| `surfAxis` | 132 | в | The plane of a triangle in the frame of the builder: which two coordinates make the UV (the dominant axis of the normal): 2 — the plan (x,… |
-| `surfHash` | 145 | э | Hash of a string to an unsigned 32-bit integer (the seed of a texture, the choice of a variant of a tile) (finishes 2, view3d 1) |
+| `surfDesc` | 60 | э | A descriptor of a surface: kind k, finish fin (the default of the kind when absent), the turn rot of the texture (degrees), the period sz [… (finishes 3, building 2, electrical 2) |
+| `surfPer` | 75 | — | The period of the texture of a descriptor in mm: its own size, else the default of the kind |
+| `surfKey` | 77 | в | The key of a descriptor: equal keys — one group of a mesh and one material (the origin of the UV is not in it) |
+| `surfSpec` | 85 | э | The parameters of the material of a descriptor: roughness, strength of the reflection of the surroundings, the key of the texture (kind, pe… (view3d 1) |
+| `surfUV` | 115 | в | UV of the point of a plane: (a, b) in mm from the origin of the surface, turned by rot degrees, in periods of the texture |
+| `surfAxis` | 130 | в | The plane of a triangle in the frame of the builder: which two coordinates make the UV (the dominant axis of the normal): 2 — the plan (x,… |
+| `surfHash` | 143 | э | Hash of a string to an unsigned 32-bit integer (the seed of a texture, the choice of a variant of a tile) (finishes 2, view3d 1) |
 
 ### src/core/profile.js (305 строк)
 
@@ -140,9 +139,9 @@ Parametric linear parts from manufacturer models («профиль-сечени�
 | `profileId` | 27 | э | Id of the default profile model of a brand (e.g. 'tece-9000000') or null (plumbing 3, building 1) |
 | `angleId` | 31 | э | Id of the default connecting angle model of a brand (e.g. 'tece-9010002') or null (plumbing 3, building 1) |
 | `profileFind` | 39 | э | Record of the first model of a section and type whose `meta` matches: every key of `match` equals the value in the meta, or (when the meta… (electrical 1) |
-| `profileInfo` | 44 | э | Database record of a profile or fitting model (article, name, section size, inertia …) or null (building 2, plumbing 2, electrical 1) |
+| `profileInfo` | 44 | э | Database record of a profile or fitting model (article, name, section size, inertia …) or null (building 2, electrical 1, plumbing 1) |
 | `profileLoad` | 48 | э | Starts the load of the geometry of a model (once) and tells whether it is ready: the generator that waits for a model asks with this (electrical 1) |
-| `profileReady` | 52 | э | True when the geometry of the model is loaded (for the cache keys of the 3D items; no load is started) (building 2, plumbing 2, electrical 1) |
+| `profileReady` | 52 | э | True when the geometry of the model is loaded (for the cache keys of the 3D items; no load is started) (plumbing 2, building 1, electrical 1) |
 | `profileProps` | 60 | э | Properties of the section of a profile model for the strength checks: { w, h, t, I, W, Ib, Wb, kg } — size across and along v, an equivalen… (building 1) |
 | `profileExtrude` | 87 | э | Extrudes the section of a profile model along a line: map(s, x, y) gives the 3D point of the section point (x, y) at the distance s; the ba… (plumbing 3, building 2, electrical 1, furniture 1) |
 | `angleSeat` | 185 | — | Seat of the connecting angle in the model's own axes, from the ports of the model: { c: [x, y, z] } — the point where the face of the profi… |

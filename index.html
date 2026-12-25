@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-iyp3dsV20v2+4s/mF02idW0Lq9ItWrc/rqSKP1o+FQY=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-sQ6WFaEI750gB2l6B6mKAv+1JG6StOeCj13hsjai4kA=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -360,7 +360,7 @@ select {
   bottom: 0;
   width: 1px;
   background: transparent;
-  transition: background 0.15s;
+  transition: background var(--t-hl) ease;
 }
 #sideGrip:hover::after,
 #sideGrip.drag::after {
@@ -701,6 +701,7 @@ select {
   border-radius: 6px;
 }
 table.sp {
+  font-size: var(--fs-3);
   border-collapse: collapse;
   width: 100%;
   min-width: 640px;
@@ -996,7 +997,7 @@ table.sp .spimg img {
 .bcat .tw {
   color: var(--muted);
   font-size: 10px;
-  transition: transform 0.15s;
+  transition: transform var(--t-hl) ease;
 }
 .bcat.open .tw {
   transform: rotate(90deg);
@@ -1065,12 +1066,12 @@ table.sp .spimg img {
 }
 .btnrow {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
   margin-top: 6px;
 }
 .btn {
-  padding: 5px 10px;
+  padding: 4px 12px;
   border-radius: 4px;
   background: var(--panel2);
   border: 1px solid var(--line);
@@ -1536,7 +1537,7 @@ details.ps dl {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  padding: 6px 10px 3px;
+  padding: 8px 12px 4px;
 }
 
 .modal {
@@ -1697,7 +1698,7 @@ details.ps dl {
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 .chip::before {
   content: '';
@@ -1853,7 +1854,7 @@ details.ps dl {
   width: 100%;
   transform: scaleX(0);
   transform-origin: 0 50%;
-  transition: transform 0.2s ease;
+  transition: transform var(--t-pill) ease;
 }
 #busyCancel {
   margin-top: 20px;
@@ -2114,6 +2115,7 @@ details.ps dl {
   color: var(--ok, #7fd6a5);
 }
 .mtbl {
+  font-size: var(--fs-3); /* a table does not take the size of the page by itself */
   border-collapse: collapse;
   width: 100%;
   min-width: 760px;
@@ -2183,8 +2185,8 @@ details.ps dl {
 }
 .layrow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 100px 30px;
-  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) 100px minmax(30px, auto);
+  gap: 8px;
   align-items: center;
 }
 .cons {
@@ -2254,7 +2256,7 @@ details.cfg > summary {
 details.cfg > summary::before {
   content: '▸';
   font-size: 10px;
-  transition: transform 0.15s;
+  transition: transform var(--t-hl) ease;
 }
 details.cfg[open] > summary::before {
   transform: rotate(90deg);
@@ -2379,7 +2381,6 @@ details.cfg .props {
     z-index: 15;
     box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
     transform: translateX(105%);
-    transition: transform 0.2s;
   }
   #side.open {
     transform: none;
@@ -2821,8 +2822,8 @@ label.ck {
 }
 .lays {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3px 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
   font-size: 12px;
 }
 #vwPrev {
@@ -2914,9 +2915,6 @@ label.ck {
   gap: 8px;
 }
 @media (prefers-reduced-motion: reduce) {
-  #side {
-    transition: none;
-  }
   .spin {
     animation-duration: 3s;
   }
@@ -2941,14 +2939,14 @@ label.ck {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 8px 6px;
+  padding: 8px;
   border-right: 1px solid var(--line);
   overflow: auto;
 }
 .soltools button {
   text-align: left;
   font-size: 12px;
-  padding: 6px 7px;
+  padding: 4px 8px;
   border-radius: 4px;
   color: var(--fg);
   background: none;
@@ -2990,7 +2988,7 @@ label.ck {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 6px 10px;
+  padding: 8px 12px;
   background: color-mix(in srgb, var(--scene) 86%, transparent);
   border-top: 1px solid var(--line);
   font-size: 12px;
@@ -2998,7 +2996,7 @@ label.ck {
 }
 .solvcb input {
   width: 120px;
-  margin-left: 6px;
+  margin-left: 0;
   font-family: var(--f-mono);
 }
 .solside {
@@ -3253,6 +3251,7 @@ label.ck {
 }
 .shlay .lsws {
   display: flex;
+  flex: none;
   border: 1px solid var(--line);
   border-radius: 5px;
   overflow: hidden;
@@ -4406,8 +4405,8 @@ body.help-only > *:not(#helpPage) {
   border: 1px solid var(--ink);
   color: var(--ink);
   font-size: 12.5px;
-  padding: 4px 10px;
-  min-height: 26px;
+  padding: 4px 12px;
+  min-height: 28px;
 }
 [data-skin='kalka'] .btn:hover {
   background: var(--panel2);
@@ -4657,7 +4656,7 @@ body.help-only > *:not(#helpPage) {
 }
 [data-skin='kalka'] .dlgh {
   border-bottom: var(--main) solid var(--ink);
-  padding: 0 0 0 14px;
+  padding: 0 0 0 16px;
   min-height: 44px;
 }
 [data-skin='kalka'] .dlgh h3 {
@@ -4961,7 +4960,7 @@ body.help-only > *:not(#helpPage) {
 }
 [data-skin='mac'] .seg button {
   border-radius: 7px;
-  padding: 4px 11px;
+  padding: 4px 12px;
   font-size: 12.5px;
   font-weight: 500;
   color: var(--fg);
@@ -5004,7 +5003,7 @@ body.help-only > *:not(#helpPage) {
 }
 [data-skin='mac'] .hmenu button {
   border-radius: 7px;
-  padding: 5px 11px;
+  padding: 4px 12px;
   color: var(--fg);
   font-weight: 500;
 }
@@ -5262,8 +5261,8 @@ body.help-only > *:not(#helpPage) {
   color: var(--fg);
   font-size: 12.5px;
   font-weight: 500;
-  padding: 4px 11px;
-  min-height: 26px;
+  padding: 4px 12px;
+  min-height: 28px;
   box-shadow:
     0 0 0 0.5px rgba(0, 0, 0, 0.16),
     0 1px 1.5px rgba(0, 0, 0, 0.08);
@@ -5290,7 +5289,7 @@ body.help-only > *:not(#helpPage) {
   box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1);
 }
 [data-skin='mac'] .btnrow {
-  gap: 6px;
+  gap: 8px;
 }
 [data-skin='mac'] input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
 [data-skin='mac'] select,
@@ -5454,7 +5453,7 @@ body.help-only > *:not(#helpPage) {
   box-shadow:
     0 0 0 0.5px rgba(0, 0, 0, 0.18),
     0 12px 32px rgba(0, 0, 0, 0.18) !important;
-  padding: 5px !important;
+  padding: 4px !important;
   color: var(--fg) !important;
 }
 [data-skin='mac'] .menu button,
@@ -5523,7 +5522,7 @@ body.help-only > *:not(#helpPage) {
 [data-skin='mac'] .dlgh {
   border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
   background: rgba(250, 250, 252, 0.9);
-  padding: 10px 14px;
+  padding: 8px 16px;
   position: relative;
 }
 [data-skin='mac'] .dlgh h3 {
@@ -5941,7 +5940,7 @@ html[data-form='phone'] #palPop .palrow {
 .kdcat > summary::before {
   content: '▸';
   font-size: 10px;
-  transition: transform 0.15s;
+  transition: transform var(--t-hl) ease;
 }
 .kdcat[open] > summary::before {
   transform: rotate(90deg);
@@ -7148,7 +7147,6 @@ html[data-form='tablet'][data-orient='port'] #side {
   z-index: 30;
   box-shadow: -10px 0 30px rgba(0, 0, 0, 0.25);
   transform: translateX(105%);
-  transition: transform 0.22s;
   border-radius: 14px 0 0 14px;
 }
 html[data-form='tablet'][data-orient='port'] #side.open {
@@ -7327,8 +7325,6 @@ html[data-form='phone'] #side {
   border-radius: 18px 18px 0 0;
   box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.25);
   transform: translateY(105%);
-  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
-  visibility: visible;
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background: var(--solid, var(--panel));
 }
@@ -7528,13 +7524,7 @@ html[data-form='phone'] #sideHandle {
 #sheetShade {
   display: none;
 }
-html[data-form='phone'].sheetopen #sheetShade {
-  display: block;
-  position: fixed;
-  inset: 0;
-  z-index: 49;
-  background: rgba(0, 0, 0, 0.18);
-}
+/* (on a phone it fades with the sheet: zzzzz-motion.css) */
 
 /* v40.1: menus on a phone never open under the drawer or past the edge of the screen */
 html[data-form='phone'] #mbmenu {
@@ -8468,7 +8458,7 @@ html[data-form='tablet'] .modal.win > .win-dlg {
   border-radius: var(--r-l);
   display: flex;
   flex-direction: column;
-  max-height: 80vh;
+  max-height: min(80vh, calc(100vh - 96px - var(--sp-2))); /* the panel stands at 96 px: it ends inside a low window too */
   overflow: hidden;
 }
 /* phone: the window fills the screen, the header is 48 px, the close button is on the left */
@@ -8519,11 +8509,15 @@ html[data-form='tablet'] .modal.win > .win-dlg {
     max-height: 40vh;
   }
   .win-foot {
-    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    padding-bottom: max(var(--sp-3), env(safe-area-inset-bottom, 0px));
+  }
+  .win-foot {
+    flex-wrap: wrap;
   }
   .win-foot .btn {
     flex: 1 1 auto;
     min-height: 44px;
+    white-space: nowrap;
   }
   .win.win-float {
     left: 0;
@@ -8546,7 +8540,7 @@ html[data-form='tablet'] .modal.win > .win-dlg {
 .win-form .colrow .btn {
   flex: none;
 }
-.win-body .mtbl td:last-child {
+.win-body .mtbl td:last-child:has(> :is(button, .btn)) {
   white-space: nowrap;
 }
 .win-form.two + .win-form {
@@ -8993,7 +8987,7 @@ html[data-form='tablet'] .modal.win > .win-dlg {
   scrollbar-width: none;
 }
 .wtabs.sub button {
-  padding: 5px 11px;
+  padding: 4px 12px;
   font-size: 12.5px;
   color: var(--muted);
   border-bottom: 2px solid transparent;
@@ -9674,7 +9668,7 @@ html .modal.win > .mlewin.win-dlg {
   display: grid;
   gap: 8px;
 }
-.mle-side input,
+.mle-side input:not([type='checkbox']),
 .mle-side select {
   box-sizing: border-box;
   width: 100%;
@@ -10043,7 +10037,7 @@ html .modal.win > .mlewin.win-dlg {
 /* ---- 37 finishing brush: a floating panel (a bottom sheet on a phone) ---- */
 @media (min-width: 761px) {
   #finpop.win-float {
-    left: 76px;
+    left: 112px; /* beside the palette column (100 px), not over it */
     right: auto;
     top: 112px;
   }
@@ -10051,8 +10045,8 @@ html .modal.win > .mlewin.win-dlg {
 .finwin .win-body {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 12px;
+  gap: 8px;
+  padding: 8px 12px;
 }
 .finwin .fp-row {
   display: flex;
@@ -10085,7 +10079,7 @@ html .modal.win > .mlewin.win-dlg {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 10px 12px;
+  padding: 8px 12px;
   max-height: calc(100vh - 220px);
   overflow: auto;
 }
@@ -10464,7 +10458,7 @@ html .modal.win > .odwin.win-dlg {
   overflow: hidden;
 }
 .od-views {
-  padding-top: 6px;
+  padding-top: 8px;
 }
 .od-views:empty {
   display: none;
@@ -10481,7 +10475,7 @@ html .modal.win > .solwin.win-dlg {
   height: min(940px, 100%);
 }
 .solwin .win-cols > .win-left {
-  width: 112px;
+  width: 132px;
 }
 .solwin .win-cols > .win-right {
   width: 300px;
@@ -11074,12 +11068,15 @@ html .vs-body label.fx {
     background: var(--win-bg);
     border-right: 1px solid var(--line);
     transform: translateX(-104%);
-    transition: transform 0.18s;
+    transition:
+      transform var(--t-reveal) var(--e-reveal),
+      visibility 0s linear var(--t-reveal);
     visibility: hidden;
   }
   #vedWin.vt-open .win-cols > .win-left {
     transform: none;
     visibility: visible;
+    transition-delay: 0s;
     box-shadow: var(--win-shadow);
   }
   .vm-treebtn {
@@ -11184,8 +11181,8 @@ html #app #bMenu svg path {
   transform-box: view-box;
   transform-origin: 0 0;
   transition:
-    transform 300ms cubic-bezier(0.3, 0.7, 0.2, 1),
-    stroke-dasharray 300ms ease;
+    transform var(--t-reveal) var(--e-reveal),
+    stroke-dasharray var(--t-reveal) var(--e-reveal);
 }
 html #app #bMenu .bm-a {
   transform: translate(3px, 6px);
@@ -11203,8 +11200,8 @@ html #app #bMenu .bm-mark {
   transform-origin: 50% 50%;
   transform: scale(0.3);
   transition:
-    opacity 140ms ease,
-    transform 220ms cubic-bezier(0.3, 0.7, 0.2, 1);
+    opacity var(--t-hl) ease,
+    transform var(--t-pill) var(--e-reveal);
 }
 html #app #bMenu.open .bm-a {
   transform: translate(3px, 3px);
@@ -11220,7 +11217,7 @@ html #app #bMenu.open .bm-b {
 html #app #bMenu.open .bm-mark {
   opacity: 1;
   transform: none;
-  transition-delay: 180ms;
+  transition-delay: calc(var(--t-reveal) - var(--t-pill));
 }
 @media (prefers-reduced-motion: reduce) {
   html #app #bMenu svg path,
@@ -11524,6 +11521,7 @@ html:not([data-form='phone']) #app #tools .tool {
   height: var(--toolS, 34px);
   padding: 0;
   display: grid;
+  place-content: center; /* the picture in the middle of a button wider than it (a finger's size) */
   place-items: center;
   gap: 0;
 }
@@ -11543,7 +11541,7 @@ html:not([data-form='phone']) #app #tools .tcap {
   letter-spacing: 0;
   text-transform: none;
   text-align: center;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal; /* a line ends between the words only, a word is never torn */
   white-space: normal;
 }
 html:not([data-form='phone']) #app #tools .tgrid .tsep {
@@ -11599,8 +11597,8 @@ html #app #v3 canvas.vcube3 {
   top: 70px;
   right: var(--mR);
 }
-html #app:not(.sidehide) #v3 canvas.vcube3 {
-  right: calc(var(--mR) + var(--sideW) + 16px);
+html:not([data-form='phone']) #app:not(.sidehide) #v3 canvas.vcube3 {
+  transform: translateX(calc(-16px - var(--sideW)));
 }
 html #app #lswPop {
   position: fixed;
@@ -11781,7 +11779,7 @@ html:not([data-form='phone']) #app #side {
   position: absolute;
   top: var(--fy);
   right: var(--mR);
-  bottom: var(--sp-6);
+  bottom: calc(var(--stripH) + var(--drowH) + var(--sp-2)); /* over the status bar: the switch of the views stays in reach */
   width: min(var(--sideW), calc(100vw - 24px));
   background: var(--sidebg);
   border: 0;
@@ -11795,25 +11793,29 @@ html:not([data-form='phone']) #app #side {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   /* closed: stays in the layout (the width does not jump) but is hidden and out of reach. Opening and closing are the circular
-     reveal of ui/reveal.js (ue1); `visibility` is held for the length of the reveal, so the closing circle is seen to the end */
+     reveal of ui/reveal.js (ue1), which keeps the panel visible to the end of the closing circle (an1) */
   transform: none;
   opacity: 1;
   visibility: hidden;
   pointer-events: none;
-  transition: visibility 0s linear var(--t-reveal, 340ms);
 }
 html:not([data-form='phone']) #app #side.open {
   visibility: visible;
   pointer-events: auto;
-  transition-delay: 0s;
 }
-/* what sits next to the panel follows it smoothly instead of jumping */
+/* what sits next to the panel follows it smoothly instead of jumping: a shift (transform), no layout at every frame (an1).
+   While the width of the panel is dragged by its grip they follow the grip at once */
 html #app #v3 canvas.vcube3,
-html[data-form='desk'] #app #rotw,
+html:not([data-form='phone']) #app #rotw,
 html #app #sideTog {
   transition:
-    right var(--t-reveal, 340ms) var(--e-reveal, cubic-bezier(0.2, 0.7, 0.2, 1)),
-    background-color 0.15s;
+    transform var(--t-reveal) var(--e-reveal),
+    width var(--t-reveal) var(--e-reveal),
+    height var(--t-reveal) var(--e-reveal),
+    background-color var(--t-hl) ease;
+}
+html #app.side-drag :is(#v3 canvas.vcube3, #rotw, #sideTog) {
+  transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
   html #app #side,
@@ -11866,8 +11868,7 @@ html #app #sideTog:hover {
   border: 0;
 }
 html:not([data-form='phone']) #app:not(.sidehide) #sideTog {
-  top: calc(var(--fy) + var(--sp-1));
-  right: calc(var(--mR) + min(var(--sideW), calc(100vw - 24px)) - var(--h-bar) - var(--sp-1));
+  transform: translate(calc(var(--h-bar) + var(--sp-1) - min(var(--sideW), calc(100vw - 24px))), var(--sp-1));
   background: transparent;
   width: calc(var(--h-bar) - var(--sp-1));
   height: calc(var(--h-bar) - var(--sp-1));
@@ -11875,7 +11876,7 @@ html:not([data-form='phone']) #app:not(.sidehide) #sideTog {
 html #app #sideGrip {
   position: absolute;
   top: calc(var(--fy) + var(--sp-4) + var(--sp-4));
-  bottom: calc(var(--sp-6) + var(--sp-6));
+  bottom: calc(var(--stripH) + var(--drowH) + var(--sp-6));
   right: calc(var(--mR) + var(--sideW) - 3px);
   width: 7px;
   z-index: 29;
@@ -12035,7 +12036,7 @@ html #app .hs::after {
   z-index: 1;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.15s;
+  transition: opacity var(--t-hl) ease;
 }
 html #app .hs::before {
   left: 0;
@@ -12351,7 +12352,7 @@ html.nostrip #app #status {
 /* ===================== tablet (768–1279) ===================== */
 html[data-form='tablet'][data-skin][data-tlab] #app {
   --bur: 56px;
-  --colW: 64px;
+  --colW: 100px; /* two tools side by side, as on the desk: the captions of the groups stand in whole words */
   --r1: 48px;
   --r2: 48px;
   --mR: 12px;
@@ -12383,6 +12384,9 @@ html[data-form='tablet'] #app #bIss .car {
 }
 html[data-form='tablet'] #app #bIss::before {
   content: '✓';
+  width: auto;
+  height: auto;
+  background: none;
   font-size: 16px;
   font-weight: 700;
 }
@@ -12425,13 +12429,22 @@ html[data-form='tablet'] #app #layerChip {
 html[data-form='tablet'] #app #wsPlaque .wsbtn {
   width: 200px;
 }
-html[data-form='tablet'] #app #tools .tgrid {
-  grid-template-columns: var(--toolS, 42px);
+html[data-touch='1'][data-form='tablet'] #app #tools .tgrid {
+  grid-template-columns: repeat(2, var(--tap, 44px)); /* two tools of a finger's size and one step between them: 92 px of the 100 px column */
+  gap: var(--sp-1);
+}
+html[data-touch='1'][data-form='tablet'] #app #tools .tcap {
+  margin-inline: calc(-1 * var(--sp-1));
+}
+/* the mode strip and the switch of the views are as high as a finger: the row is that high too, nothing is cut at the foot of the window */
+html[data-touch='1'][data-form='tablet'][data-skin][data-tlab] #app {
+  --stripH: var(--tap, 44px);
+  --dockB: calc(var(--stripH) + var(--sp-2));
 }
 html[data-form='tablet'] #app #v3bar {
   width: max-content;
   max-width: calc(100vw - 24px);
-  grid-template-columns: repeat(5, minmax(96px, max-content));
+  grid-template-columns: repeat(5, minmax(80px, max-content));
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
@@ -12890,8 +12903,12 @@ html #app #rotw {
 html #app #rotw[hidden] {
   display: none;
 }
-html[data-form='desk'] #app:not(.sidehide) #rotw {
-  right: calc(var(--mR) + min(var(--sideW), calc(100vw - 24px)) + var(--sp-4));
+/* the shift from the open right panel and the lift over the bottom dock (--rwUp, ui/rot-widget.js) are one movement */
+html:not([data-form='phone']) #app #rotw {
+  transform: translate(0, calc(0px - var(--rwUp, 0px)));
+}
+html:not([data-form='phone']) #app:not(.sidehide) #rotw {
+  transform: translate(calc(0px - min(var(--sideW), calc(100vw - 24px)) - var(--sp-4)), calc(0px - var(--rwUp, 0px)));
 }
 html #app #rotw button {
   display: inline-flex;
@@ -12921,7 +12938,7 @@ html #app #rotw #rotCompass {
 }
 html #app #rotw .rw-n {
   transform-origin: 16px 16px;
-  transition: transform 0.15s;
+  transition: transform var(--t-pill) var(--e-reveal);
 }
 html #app #rotw .rw-val {
   display: inline-flex;
@@ -12959,13 +12976,6 @@ html[data-form='phone'] #app #rotw #rotCcw,
 html[data-form='phone'] #app #rotw #rotCw,
 html[data-form='phone'] #app #rotw #rotLine {
   display: none;
-}
-
-/* a narrow column (tablet): the caption is as wide as the column minus a hair */
-html[data-form='tablet'] #app #tools .tcap {
-  margin-left: calc(-1 * var(--sp-2));
-  margin-right: calc(-1 * var(--sp-2));
-  padding: 0;
 }
 
 /* ---------- right panel: properties, forms, buttons on the same scale ---------- */
@@ -13063,7 +13073,7 @@ html.compact #app #hr1 #bCompact {
   color: var(--fg);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
   opacity: 0.55;
-  transition: opacity 0.18s ease;
+  transition: opacity var(--t-hl) ease;
 }
 html.compact #app #hr1 #bCompact:hover,
 html.compact #app #hr1 #bCompact:focus-visible {
@@ -13097,7 +13107,7 @@ html #app #toolsHs::after {
   content: '';
   position: absolute;
   opacity: 0;
-  transition: opacity 0.15s;
+  transition: opacity var(--t-hl) ease;
   pointer-events: none;
 }
 /* desk and tablet: the column (the shadows are above and below the groups) */
@@ -13237,35 +13247,6 @@ html:not([data-form='phone']) #wsmenu button {
 html:not([data-form='phone']) #wsmenu .wab {
   display: none;
 }
-/* a tablet column is narrow: the short names (Арх., Эл., Сант.) stand in the plaque and in the list */
-html[data-form='tablet'] #app #wsPlaque .wsbtn {
-  width: calc(var(--colW) - 8px);
-  padding: 0;
-  font-size: 0;
-}
-html[data-form='tablet'] #app #wsPlaque .wsbtn::before {
-  content: attr(data-ab) ' ▾';
-  font-size: var(--fs-1);
-}
-html[data-form='tablet'] #wsmenu .wab {
-  display: inline;
-  width: auto;
-}
-html[data-form='tablet'] #wsmenu .wnm {
-  display: none;
-}
-html[data-form='tablet'] #wsmenu {
-  padding: 2px;
-}
-html[data-form='tablet'] #wsmenu button {
-  padding: 6px 2px;
-  text-align: center;
-}
-
-/* a tablet: the bottom panel stands over the field, not over the palette column */
-html[data-form='tablet'] #app #dock {
-  left: calc(50% + var(--colW) / 2);
-}
 
 /* ===== Fit pass (docs/UI-LAYOUT.md, «Не перекрываются никогда»): after the layout file, so it only corrects it.
    Rule of the file: nothing of the frame lies over another control at any window size; what does not fit scrolls inside its
@@ -13349,21 +13330,25 @@ html[data-form='tablet'] #app #layerChip {
 html[data-form='tablet'] #app #top {
   overflow: hidden;
 }
-@media (max-width: 899px) {
+@media (max-width: 959px) {
+  html[data-form='tablet'] #app #tchips {
+    gap: var(--sp-2);
+  }
   html[data-form='tablet'] #app #layerChip .cap,
   html[data-form='tablet'] #app #lcSw {
     display: none;
   }
 }
 
-/* ---------- panel over the field of a tablet: between the section plaque and the right-panel button ---------- */
+/* ---------- panel over the field of a tablet: between the palette column and the right-panel button (or the open panel) ---------- */
 html[data-form='tablet'] #app #v3bar {
-  left: calc(200px + var(--sp-4));
-  right: calc(var(--h-bar) + var(--sp-5));
+  --barR: max(var(--freeR), calc(var(--mR) + var(--h-bar) + var(--sp-2)));
+  left: calc(var(--colW) + var(--sp-3));
+  right: var(--barR);
   transform: none;
   margin: 0 auto;
   width: max-content;
-  max-width: calc(100vw - 200px - var(--h-bar) - var(--sp-4) - var(--sp-5) - var(--sp-2));
+  max-width: calc(100vw - var(--colW) - var(--sp-3) - var(--barR));
 }
 
 /* ---------- phone header: the layer chip takes what is left of the row and shortens its name ---------- */
@@ -13465,7 +13450,7 @@ html[data-form='phone'][data-orient='land'] #app #dock {
   }
   html[data-form='phone'][data-orient='land'] #app #dock.collapsed #dockBar {
     flex: none;
-    width: 200px;
+    width: 216px;
   }
   html[data-form='phone'][data-orient='land'] #app #dock.collapsed #toolsWrap {
     flex: 1 1 0;
@@ -13674,8 +13659,36 @@ html[data-touch='1'] .dlg input[type='color'] {
 }
 
 /* ---------- the corner widget of the rotation leaves the way for the right panel on a tablet too (it opens over the field) ---------- */
-html[data-form='tablet'] #app:not(.sidehide) #rotw {
-  right: calc(var(--mR) + min(var(--sideW), calc(100vw - 24px)) + var(--sp-4));
+/* (the shift is one rule with the desk: zzz-layout.css, «corner widget») */
+/* a tablet: what floats over the field stands in its free part — between the palette and the open right panel (--freeR), never under the panel */
+html[data-form='tablet'] #app {
+  --freeR: 0px;
+}
+html[data-form='tablet'] #app:not(.sidehide) {
+  --freeR: calc(var(--mR) + min(var(--sideW), calc(100vw - 24px)) + var(--sp-2));
+}
+html[data-form='tablet'] #app #dock {
+  left: calc(50% + (var(--colW) - var(--freeR)) / 2);
+  max-width: calc(100vw - var(--colW) - var(--freeR) - 2 * var(--sp-2));
+}
+/* the actions of the selected object: a row over the bottom panel, in the middle of the same free part */
+html[data-form='tablet'] #app #selBar {
+  position: fixed;
+  left: calc(50% + (var(--colW) - var(--freeR)) / 2);
+  bottom: calc(var(--dockB) + var(--drowH) + var(--dockH, 52px) + var(--sp-2));
+  width: max-content;
+  max-width: calc(100vw - var(--colW) - var(--freeR) - 2 * var(--sp-2));
+}
+html[data-form='tablet'] #app:not(.sidehide) #selBar [data-sb='props'] {
+  display: none; /* the panel of the properties is open already */
+}
+html[data-form='tablet'] #app #selBar button {
+  padding-inline: var(--sp-2);
+  font-size: var(--fs-1);
+}
+/* the hint of the 3D view ends before the corner cube (112 px) */
+html:not([data-form='phone']) #app #v3msg {
+  max-width: min(330px, calc(100% - 112px - var(--mR) - var(--freeR, 0px) - 2 * var(--sp-3)));
 }
 
 /* ======= one height for one zone (docs/UI-LAYOUT.md, «Единые размеры») ======= */
@@ -13735,12 +13748,6 @@ html #app {
 }
 
 /* a tablet with the right panel open: the panel over the field ends at its own button, the bar of the field stops before that button */
-html[data-form='tablet'] #app:not(.sidehide) #v3bar {
-  right: calc(min(var(--sideW), calc(100vw - 24px)) + var(--h-bar) + var(--sp-5) + var(--sp-2));
-  max-width: calc(
-    100vw - 200px - var(--sp-4) - min(var(--sideW), calc(100vw - 24px)) - var(--h-bar) - var(--sp-5) - var(--sp-2)
-  );
-}
 
 /* ======= content never wider than its container (windows) ======= */
 .win-dlg .fl {
@@ -13763,7 +13770,22 @@ html[data-form='tablet'] .modal table.cards tr {
 /* tables of text: a long cell wraps, the table keeps the width of its window */
 .modal .mtbl td,
 .modal .mtbl th {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+/* a number is never broken; the fields and the lists of a row give their width to the words and the numbers beside them */
+.modal .mtbl td.n {
+  white-space: nowrap;
+}
+#mepbody .tblwrap .mtbl td > :is(select, input:not([type='color']):not([type='checkbox']):not([type='radio'])) {
+  width: 100%;
+}
+/* a table in the properties panel keeps the width of the panel */
+html #app #side .mtbl {
+  min-width: 0;
+}
+html #app #side .mtbl :is(td, th) {
+  padding-inline: var(--sp-1);
+  overflow-wrap: break-word;
 }
 /* rows of buttons of a window wrap instead of scrolling sideways */
 html[data-form='phone'] .modal #mleTools,
@@ -13785,6 +13807,7 @@ html[data-form='phone'] .modal .odwin #odNav {
   white-space: normal;
 }
 #helpdlg .mtbl {
+  min-width: 0;
   table-layout: fixed;
   width: 100%;
 }
@@ -13805,6 +13828,14 @@ html[data-form='phone'] .modal .mepb.collmode {
   overflow: hidden;
 }
 
+/* a tick and its label stand in one line in the lists of the header too */
+html body .pop.dd .fl:has(> input[type='checkbox']) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
 /* ===== Material and movement of the frame (docs/UI-LAYOUT.md, «Движение и материал»; task ue1) =====
    1. glass: the panels that float over the drawing are translucent and blur what is behind them;
    2. the circular reveal of the side menus (ui/reveal.js reads --t-reveal and --e-reveal; the right panel keeps `visibility` for the same time);
@@ -13818,7 +13849,7 @@ html[data-form='phone'] .modal .mepb.collmode {
   --t-pill: 200ms; /* the shared highlight pill glides to the button under the pointer */
   --e-pill: cubic-bezier(0.25, 0.8, 0.3, 1);
   --e-reveal: cubic-bezier(0.2, 0.7, 0.2, 1);
-  /* highlight */
+  /* highlight, carets, small fades */
   --t-hl: 140ms;
   --hl: color-mix(in srgb, var(--accent, #0a84ff) 16%, transparent);
   --hl-press: color-mix(in srgb, var(--accent, #0a84ff) 30%, transparent);
@@ -13832,6 +13863,15 @@ html[data-form='phone'] .modal .mepb.collmode {
   --glass-edge: color-mix(in srgb, var(--fg) 12%, transparent);
   --glass-hi: inset 0 1px 0 color-mix(in srgb, #fff 38%, transparent);
   --glass-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+}
+/* no motion: every length is zero, so each transition written with these tokens is off; ui/reveal.js checks the setting itself */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-reveal: 0ms;
+    --t-pop: 0ms;
+    --t-pill: 0ms;
+    --t-hl: 0ms;
+  }
 }
 /* a phone: smaller radius (the blur over a redrawn canvas is the costly part) */
 html[data-form='phone'] {
@@ -13864,9 +13904,7 @@ html[data-form='phone'] {
     background: color-mix(in srgb, var(--sidebg) var(--glass-a-side), transparent);
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    transition:
-      background-color 120ms ease,
-      visibility 0s linear var(--t-reveal, 340ms);
+    transition: background-color var(--t-hl) ease;
     box-shadow:
       var(--glass-hi),
       0 0 0 1px var(--glass-edge),
@@ -13876,9 +13914,6 @@ html[data-form='phone'] {
     background: color-mix(in srgb, var(--sidebg) var(--glass-a-busy), transparent);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-  }
-  html:not([data-form='phone']) #app #side.open {
-    transition-delay: 0s;
   }
   /* the sticky header under the arrow keeps what scrolls away from the arrow; almost as opaque as the panel */
   html:not([data-form='phone']) #app #side::before {
@@ -14052,6 +14087,38 @@ html #app #tools .tool.on {
   color: var(--muted);
 }
 
+/* ---------- the bottom sheet of the phone (properties): it slides, its backdrop fades with it (an1) ----------
+   `visibility` waits for the end of the slide: the sheet used to vanish at once when it was closed */
+html[data-form='phone'] #app #side {
+  visibility: hidden;
+  transition:
+    transform var(--t-reveal) var(--e-reveal),
+    visibility 0s linear var(--t-reveal);
+}
+html[data-form='phone'] #app #side.open {
+  visibility: visible;
+  transition-delay: 0s;
+}
+html[data-form='phone'] #sheetShade {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  background: rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--t-reveal) var(--e-reveal),
+    visibility 0s linear var(--t-reveal);
+}
+html[data-form='phone'].sheetopen #sheetShade {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
 /* ---------- 4. the drum of the common tools (phone) ---------- */
 html[data-form='phone'] #app #toolsWrap.drum {
   --dtw: 22px; /* half the width of a tool: the padding at the ends lets the first and the last tool reach the middle */
@@ -14135,7 +14202,11 @@ html #app #side .props dt {
   margin: 0;
   line-height: 1.25;
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: manual; /* a word is never torn: a label whose word is wider than the column stands over its field (fitLongLabels) */
+}
+html #app #side .pg-measure .props dt,
+html #app #side .pg-measure.props dt {
+  overflow-wrap: normal;
 }
 html #app #side .props dt:empty {
   display: none;
@@ -14474,7 +14545,7 @@ html[data-touch='1'],
 html[data-form='phone'] {
   --dd-zone: var(--tap, 40px);
 }
-html #app :is(#lvDn, #lvUp, #bCatMore, #stgMore, #modesMore, #lcMore, #sideTog, #dockTog, #dockMore, .dd, .mbmore) {
+html #app :is(#lvDn, #lvUp, #bCatMore, #stgMore, #modesMore, #lcMore, #sideTog, #dockTog, #dockMore, .dd:not(.pop), .mbmore) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -14567,6 +14638,12 @@ html[data-form] #app :is(#lvseg, #stgChip, #hModes, #layerChip, #catChip) {
 html[data-form='phone'] #app :is(#lvseg, #stgChip, #hModes, #layerChip, #catChip) {
   padding-inline: var(--sp-1);
 }
+/* a tablet in portrait: level, stage, modes and layers stand in the row whole */
+@media (max-width: 959px) {
+  html[data-form='tablet'] #app :is(#lvseg, #stgChip, #hModes, #layerChip) {
+    padding-inline: var(--sp-2);
+  }
+}
 /* a closed sheet of the bar over the field on a phone is only its button: the panel is as wide as the button, not the 300 px of the open sheet */
 html[data-form='phone'] #app #v3bar:not(.fbopen) {
   width: fit-content;
@@ -14641,7 +14718,7 @@ html[data-touch='1'] .modal.win {
       .win-menu
     )
   )
-  > label:not(.radio):not(.ck):has(> :is(select, textarea, input:not([type='radio']), .colrow):only-child) {
+  > label:not(.radio):not(.ck):not(.long):has(> :is(select, textarea, input:not([type='radio']), .colrow):only-child) {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   align-items: center;
@@ -14652,7 +14729,11 @@ html[data-touch='1'] .modal.win {
 }
 .modal.win :is(.win-form, .form, .vub, .ts-wrap) > label.long:has(> :only-child),
 .modal.win label.long:has(> :is(select, textarea, input, .colrow):only-child) {
+  display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-1);
+  align-items: center;
+  line-height: 1.25;
 }
 .modal.win
   :not(:is(.btnrow, table, tr, td, th, .mtbl, .layrow, .colrow, .win-head, .win-foot, .win-tabs, .mep-row, .tbar))
@@ -14678,6 +14759,92 @@ html[data-touch='1'] .modal.win {
 .modal.win .win-foot .btn,
 .modal.win .win-form .btnrow > .btn {
   min-height: var(--wg-h);
+}
+
+/* one height of the controls of a window (task ux1): a field, a list and a button of one row are equal; small tools of the lists and of the
+   tables keep their own size only when they stand without a field */
+:is(.modal.win, .win-float) {
+  --wg-h: var(--h-ctl-s);
+}
+html[data-touch='1'] :is(.modal.win, .win-float) {
+  --wg-h: var(--tap, 40px);
+}
+:is(.modal.win, .win-float) .win-dlg :is(select, .btn, input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='range']):not([type='file'])) {
+  box-sizing: border-box;
+  min-height: var(--wg-h);
+}
+/* a side pane is one column wide: the rows of a form go one under the other, the content stands at the padding of the pane */
+.modal.win .win-cols > :is(.win-left, .win-right) :is(.win-form.two, .shrow2:has(> .fl + .fl)) {
+  display: grid;
+  gap: var(--wg-row);
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#albEdDlg .win-cols > .win-left {
+  box-sizing: border-box;
+  width: 340px;
+  padding: var(--sp-4);
+}
+@media (max-width: 760px) {
+  #albEdDlg .win-cols > .win-left {
+    width: auto;
+  }
+}
+/* a tick and its text: one line, one gap */
+:is(.modal.win, .win-float) label:is(.ck, .chk):has(> input[type='checkbox']) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+}
+:is(.modal.win, .win-float) label:is(.ck, .chk) > input[type='checkbox'] {
+  flex: none;
+  margin: 0;
+}
+/* a tick with a long text: the text beside the tick, not under it */
+.modal.win label.long:has(> input[type='checkbox']:only-child) {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+/* the lists of the header and the specification: the same heights as in the windows, a finger's size on a touch screen */
+html body :is(.pop, #lswPop, #spec) :is(.btn, select, input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='range'])) {
+  box-sizing: border-box;
+  min-height: var(--h-ctl-s);
+}
+html[data-touch='1'] body :is(.pop, #lswPop, #spec) :is(.btn, .lsws button, .ib, #bAddLayer, select, input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='range'])),
+html[data-touch='1'] body .popx {
+  min-width: var(--tap, 40px);
+  min-height: var(--tap, 40px);
+}
+html[data-touch='1'] body #layersPop .lrow {
+  grid-template-columns: var(--tap, 40px) var(--tap, 40px) 16px minmax(0, 1fr) auto;
+}
+/* the «×» of a list has its own place at the right of the first heading */
+html body .pop.dd .sech:first-child {
+  padding-right: var(--sp-6);
+}
+html[data-touch='1'] body .pop.dd .sech:first-child {
+  min-height: var(--tap, 40px);
+  padding-right: var(--tap, 40px);
+}
+html[data-touch='1'] body :is(.hpop, .hgrp-pop) button {
+  min-height: var(--tap, 40px);
+}
+html #app #dock #cin {
+  min-height: var(--h-ctl-s);
+}
+html[data-touch='1'] #app #dock #cin {
+  min-height: var(--tap, 40px);
+}
+#lswPop .lsws {
+  flex: none;
+}
+/* a text that does not fit its field ends with «…», the whole text is in the hint (ui/dialog-grid.js, initCutHints) */
+select,
+input:not([type='checkbox']):not([type='radio']) {
+  text-overflow: ellipsis;
 }
 
 /* ---------- 4. the drum of the section tools on a phone (the same rule as the common tools in zzzzz-motion.css) ----------
@@ -14724,7 +14891,7 @@ html:not([data-form='phone']) #app #status {
   display: grid;
   width: max-content;
   max-width: calc(100vw - 16px);
-  grid-template-columns: minmax(0, max-content) auto;
+  grid-template-columns: minmax(0, 1fr) auto; /* the switch of the views at the right edge, all the rest is for the modes */
   grid-template-rows: var(--drowH) var(--stripH);
   height: auto;
   padding: 0;
@@ -14750,6 +14917,28 @@ html:not([data-form='phone']) #app #status #smodes {
 }
 html:not([data-form='phone']) #app #status #smodes::-webkit-scrollbar {
   display: none;
+}
+/* the controls of the mode strip are as high as the strip: one line, one height */
+html:not([data-form='phone']) #app #status #smodes :is(.mode, .caret, select, .sgrp, #filestat) {
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+}
+html:not([data-form='phone']) #app #status #smodes .sgrp {
+  align-items: stretch;
+}
+/* what does not fit stands behind «⋮» (ui/layout.js smodesFit): the strip shows whole items only */
+html #app #status #smodes .smoff,
+html #app #status #smMore[hidden] {
+  display: none;
+}
+html #app #status #smMore {
+  flex: none;
+  height: 100%;
+  min-width: var(--dd-zone);
+  color: var(--fg);
+  font-size: 18px;
+  font-weight: 700;
 }
 html:not([data-form='phone']) #app #status #views {
   grid-row: 2;
@@ -14867,7 +15056,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.276</div>
+  <div class="kl-ver">v59.277</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -15015,6 +15204,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
     <button class="mode" data-m="otrack" title="Объектное отслеживание — линии от точек привязки (F11)">Слежение<span class="fk">F11</span></button><button class="mode" data-v="dyn" title="Динамический ввод (F12): длина и угол у курсора; число + Tab — зафиксировать длину, затем угол">Дин. ввод</button><button class="mode" data-v="lwt" title="Отображение весов линий">Веса линий</button><button class="mode" data-v="cad" title="CAD-отображение чертежа:перья по ГОСТ, без заливок и свечения, чертёжный шрифт. Выкл — презентационный вид">Чертёж</button>
     <button id="filestat" hidden title="Проект сохранён только в этом браузере. Нажмите, чтобы сохранить его в файл." style="white-space:nowrap;flex:none;color:#c0392b;font-weight:600;font-size:12px;padding:0 8px;align-self:center;background:none;border:0;cursor:pointer"></button>
     <span id="savestat" hidden style="color:#c0392b;font-weight:600;font-size:12px;padding:0 8px;align-self:center"></span>
+    <button class="dd" id="smMore" hidden title="Ещё режимы" aria-label="Ещё режимы" aria-haspopup="menu">⋮</button>
     </div>
     <div class="seg" id="views" role="tablist" aria-label="Вид">
       <button data-v="plan" class="on">План</button><button data-v="split">План + 3D</button><button data-v="3d">3D</button><button data-v="spec">Спецификация</button>
@@ -22034,7 +22224,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.276';
+const APP_VER = '59.277';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -22440,8 +22630,6 @@ const OVERLAYS = [
   { id: 'marks', title: 'Значки проверок (треугольники замечаний)', group: 'mark' }
 ];
 const OV_IDX = new Map(OVERLAYS.map(o => [o.id, o]));
-/** Record of an overlay by id (undefined for an unknown one). */
-const ovFind = id => OV_IDX.get(id);
 /**
  * The state of an overlay: the viewport's own (when it is not «model»), else the model's, else 'on'.
  * vp — a viewport item or null, x — the settings of the document (S.x).
@@ -23534,8 +23722,6 @@ function save() {
   clearTimeout(saveT);
   saveT = setTimeout(flushSave, 400);
 }
-/** True while an autosave is waiting for its timer (a change was made less than 400 ms ago). */
-const savePending = () => saveT != null;
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
   // closing the tab must not lose an edit made in the last moments: the timer is skipped
   const urgent = () => {
@@ -24797,8 +24983,6 @@ const flowHooks = { duct: null };
 const climHooks = { wifiAt: null };
 /** Calculated state of a duct: { flow, v, vmax, ratio } or null outside a network. */
 const ductCalc = e => (flowHooks.duct ? flowHooks.duct(e) : null);
-/** Calculated flow of a duct, m³/h (0 outside a network). */
-const ductFlow = e => (flowHooks.duct && flowHooks.duct(e) ? flowHooks.duct(e).flow : 0);
 /** Calculated air velocity in a duct, m/s (0 outside a network). */
 const ductVel = e => (flowHooks.duct && flowHooks.duct(e) ? flowHooks.duct(e).v : 0);
 const plen = pts => {
@@ -25131,8 +25315,6 @@ const FLOW_PROV = new Map();
 function flowProvider(type, fn) {
   FLOW_PROV.set(type, fn);
 }
-/** True when the element type has a flow tracer (a pipe, a cable route). */
-const hasFlow = e => !!e && FLOW_PROV.has(e.type);
 
 const memo = { ver: -1, key: '', map: new Map(), epoch: 0 };
 /** Flow path of the element (the whole line it belongs to, oriented), or null; kept per document version (C6). */
@@ -26504,6 +26686,7 @@ function winArchChecks(e) {
   }
   return out;
 }
+/** True when the hinge side of a sash (hg 'L' or 'R') lies at its higher coordinate along the wall. */
 const hingeAtHigh = (M, s) => (s.hg === 'L' ? M.leftAtS1 : !M.leftAtS1);
 
 migrate.step(() => {
@@ -26877,17 +27060,9 @@ function saveAsset(a) {
 
 /* ---- built-in catalog: procedural, mm, origin at floor centre ---- */
 function builtins() {
-  const fab = '#8c93a0',
-    fabL = '#a3aab6',
-    wood = '#b48a5c',
-    woodD = '#6e5238',
-    white = '#e9ecef',
-    cer = '#f3f4f6',
-    chrome = '#c7ccd2',
+  const white = '#e9ecef',
     black = '#2b2f35',
     glass = '#9fd3ee',
-    green = '#5f8f4e',
-    terra = '#b5674a',
     lamp = '#f2efe6';
   const L = [];
   const add = (id, name, cat, props, tags, build, defZ = 0) => {
@@ -26927,7 +27102,6 @@ function builtins() {
   const tlegs = (mb, pts, h, r0 = 22, r1 = 14, c = oak) =>
     pts.forEach(([x, y]) => mb.cyl(x, y, 0, h, r1, c, 16, 1, r0));
   /** slim square metal legs */
-  const mlegs = (mb, pts, h, s = 12, c = steel) => pts.forEach(([x, y]) => mb.box(x - s, y - s, 0, x + s, y + s, h, c));
   add(
     'sofa',
     'Диван «Норд», 3-местный, мягкие подушки',
@@ -27899,10 +28073,6 @@ function MB(xf) {
         k.z + k.r < zb - 0.2
     );
   /** The rectangle xa…xb × za…zb of the plane y, normal −y, as two triangles. */
-  const rectFace = (a, xa, xb, za, zb, y) => {
-    tri(a, [xa, y, za], [xb, y, za], [xb, y, zb]);
-    tri(a, [xa, y, za], [xb, y, zb], [xa, y, zb]);
-  };
   /**
    * The rectangle xa…xb × za…zb of the plane y (normal −y) with a round hole pk (the hole lies inside), the wall of the pocket
    * (normals to the axis) and its floor at the depth dd. The ring between the circle and the rectangle is cut by rays from the
@@ -29455,18 +29625,6 @@ function cfLeg(mb, x, y, z0, z1, w0, d0, w1, d1, col, o = {}) {
 /** Round tapered leg between two points (radius r0 at A, r1 at B); an end on the floor is cut flat (see cfTube). */
 function cfRod(mb, A, B, r0, r1, col, seg = 14) {
   cfTube(mb, [A, B], [r0, r1], col, { bend: 0, seg });
-}
-
-/** Lathe profile of a fillet quarter: from (r0, z0) to (r1, z1), bulging as a convex arc (k steps), for pouf and pot shoulders. */
-function cfArc(r0, z0, r1, z1, k = 5, convex = true) {
-  const p = [];
-  for (let i = 0; i <= k; i++) {
-    const a = (i / k) * (Math.PI / 2);
-    const s = convex ? Math.sin(a) : 1 - Math.cos(a),
-      c = convex ? 1 - Math.cos(a) : Math.sin(a);
-    p.push([r0 + (r1 - r0) * s, z0 + (z1 - z0) * c]);
-  }
-  return p;
 }
 
 /** Catmull-Rom spline through the points, n samples per span: smooth bent-wood curves. */
@@ -32105,6 +32263,7 @@ function wallPolyLocal(w, B) {
   const M = wallCornerMods(w, B, J);
   return { lp: M.clips.length ? applyCornerClips(lp, M.clips) : lp, cuts: [s, e], fills: M.fills, fillsW: M.fillsW };
 }
+/** Half-plane clip of a polygon of [x, y] points: keeps f(p) ≥ 0. */
 function clipHP(poly, f) {
   const out = [];
   for (let i = 0; i < poly.length; i++) {
@@ -33184,7 +33343,6 @@ function gklLayout(w, shift) {
     ) +
     bentL * fr +
     arcL;
-  const FL = Math.max(0, fx1 - fx0);
   const uaN = uaPieces.length ? pack1D(uaPieces, studStock(Hh)) : 0;
   const uaStuds = uaPieces.length;
   // the bars: studs cut from the standard length that holds the height (a taller wall — spliced), tracks from the length with the fewest metres;
@@ -35099,7 +35257,6 @@ function mkPline(o_ = {}) {
     tan = null,
     ask = null,
     round = mkPline.r || 0;
-  const endTan = () => tan;
   const fin = closed => {
     if (pts.length >= 2) {
       let P_ = pts.slice(),
@@ -36953,7 +37110,6 @@ function mkDuct(opt = {}) {
   const pts = [];
   // a flexible connection drawn by hand: the same command, the duct is flexible; the end spigot gives its own height
   let flex = !!opt.flex,
-    zEnd = null,
     startSp = null;
   let sec = mkDuct.sec || { shape: 'round', d: 160 },
     z = mkDuct.z ?? S.ceil - 150,
@@ -39597,14 +39753,6 @@ function drawDev(e, color, o = {}) {
       }
     }
     devTag(e, col);
-  }
-  if (false) {
-    const q = w2s(L(0, -0.55 * r));
-    ctx.font = `600 ${clamp(r * view.k * 0.36, 9, 12)}px ${TFONT}`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = col;
-    ctx.fillText('×' + e.blk.posts, q.x, q.y);
   }
   ctx.restore();
 }
@@ -43799,7 +43947,6 @@ function doorMove(l, P3, open, subs) {
 }
 function devMeshesGeneric(e) {
   if (e.blk && DEVK[e.kind] && (DEVK[e.kind].f === 'socket' || DEVK[e.kind].f === 'switch')) return blkMeshes(e);
-  const d = DEVK[e.kind] || {};
   const mb = MB();
   const z = e.z || 0;
   const W = '#eef0f2',
@@ -45833,7 +45980,6 @@ function initResponsive() {
     const parts = () => ['#mbar', '#mquick'].map(q => document.querySelector(q)).filter(Boolean);
     if (open) {
       de.__drawerClosing = false;
-      parts().forEach(e => e.__rv && e.__rv.cancel());
       de.classList.add('mopen');
       parts().forEach(e => revealCircle(e, bm, true));
     } else {
@@ -46076,9 +46222,9 @@ function initResponsive() {
  * one card per row, «Автомат: C16», «Кабель: 3×2,5» — instead of running off the right edge.
  */
 function labelTables(root) {
-  for (const t of root.querySelectorAll('.modal table.mtbl, .modal table.sp')) {
+  for (const t of root.querySelectorAll('.modal table.mtbl, .modal table.sp, .modal table.pntbl')) {
     const hs = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
-    if (!hs.length || t.closest('.mfx-side')) continue;
+    if (!hs.length || t.closest('.mfx-side') || (t.matches('.pntbl') && t.querySelector('thead th[colspan]'))) continue;
     t.classList.add('cards');
     for (const tr of t.querySelectorAll('tbody tr'))
       [...tr.children].forEach((td, i) => {
@@ -46726,10 +46872,7 @@ function openMenu(i, anchor) {
     )
     .join('');
   const busy = !!p.__rv;
-  if (busy) {
-    p.__rv.cancel();
-    p.__rv = null;
-  }
+  if (busy) stopReveal(p); // the list goes on from the circle it has reached
   const was = !p.hidden && !busy;
   p.hidden = false;
   p.style.left = Math.round(r.left) + 'px';
@@ -47507,7 +47650,9 @@ function initToolbar() {
     hideMenus();
     if (!was) {
       pop.hidden = false;
-      const r = $('#bOs').getBoundingClientRect();
+      // the button may be behind the «⋮» of the mode strip (layout.js smodesFit): the list opens over that button then
+      let r = $('#bOs').getBoundingClientRect();
+      if (!r.width && $('#smMore')) r = $('#smMore').getBoundingClientRect();
       pop.style.left = clamp(r.left - 160, 8, window.innerWidth - 560) + 'px';
     }
   };
@@ -48207,15 +48352,19 @@ function titleSelects(root) {
  * @param {Element} root the properties panel
  */
 function fitLongLabels(root) {
+  // a word wider than the column: seen while the words are not allowed to break
+  root.classList.add('pg-measure');
   for (const dt of root.querySelectorAll('.props > dt')) {
     const nx = dt.nextElementSibling;
     if (!nx || nx.tagName !== 'DD') continue;
     dt.classList.remove('long');
     const h = dt.getBoundingClientRect().height;
     const lh = parseFloat(getComputedStyle(dt).lineHeight) || 16;
-    const long = h > 0 ? h > lh * 2.3 : (dt.textContent || '').trim().length > LONG_LABEL;
+    const long =
+      h > 0 ? h > lh * 2.3 || dt.scrollWidth > dt.clientWidth + 1 : (dt.textContent || '').trim().length > LONG_LABEL;
     if (long) dt.classList.add('long');
   }
+  root.classList.remove('pg-measure');
 }
 const LONG_LABEL = 24;
 /** Fields of a type that the panel of a phone always shows when nothing else is said: the first ones and the plain sizes. */
@@ -49604,6 +49753,7 @@ function lvCur() {
 function lvById(id) {
   return LV().list.find(l => l.id === id);
 }
+/** The levels sorted from the lowest. */
 function lvSorted() {
   return LV()
     .list.slice()
@@ -50185,6 +50335,7 @@ afterRestore(() => {
 
 
 
+
 /** Categories of the sources, in the order of the tree. */
 const VED_CATS = [
   ['arch', 'Архитектура'],
@@ -50249,16 +50400,6 @@ let vedOuter = -1;
 const vedPassVer = () => vedOuter;
 /** Document version without own bumps: the cache key. */
 const vedVer = () => documentState.docVer - vedBump;
-/** Point in a polygon (even–odd). */
-function vedInPoly(p, pts) {
-  let r = false;
-  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-    const a = pts[i],
-      b = pts[j];
-    if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) r = !r;
-  }
-  return r;
-}
 /** Area of a polygon, m². */
 const vedPolyA = pts => {
   let s = 0;
@@ -50285,7 +50426,7 @@ function makeCtx() {
           .map(x => ({ ...x, a: vedPolyA(x.pts) }))
           .sort((a, b) => a.a - b.a);
       const lv = e && e.__lv != null ? e.__lv : L.cur;
-      const r = rooms.find(z => z.lv === lv && vedInPoly(p, z.pts));
+      const r = rooms.find(z => z.lv === lv && inPoly(p, z.pts));
       return r ? r.n : '';
     }
   };
@@ -54974,6 +55115,12 @@ const escNum = (v, fb = 0) => {
 
 function hexOk(h) {
   return /^#[0-9a-f]{6}$/i.test(h || '');
+}
+
+/** How to scroll to a place after a press: smoothly, or at once when the user asked for no motion. @returns {'smooth'|'auto'} */
+function scrollMode() {
+  const q = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  return q && q.matches ? 'auto' : 'smooth';
 }
 
 // ===== blocks/uikit/progress.js =====
@@ -63786,6 +63933,7 @@ XT.fix = {
 
 
 
+
 /* sanitary model library: GROHE / TECE installations, Roca WC pans
    Frame follows the pan: drain/flush axes and studs come from the pan
    model and the chosen rim height; inlet side and bend direction come
@@ -64458,7 +64606,7 @@ function instGeo(e) {
   g.sup = instSupport(e, g);
   g.reinf = (c.reinf || 'auto') === 'on' || ((c.reinf || 'auto') === 'auto' && g.sup.need);
   g.tece = c.pipe === 'tece';
-  g.ps = g.tece ? teceSize() : +c.pipe || 50;
+  g.ps = g.tece ? teceSide() : +c.pipe || 50;
   g.join = c.join || 'screw';
   return g;
 }
@@ -64482,10 +64630,6 @@ function instSupport(e, g) {
       return { need: false, kind: 'solid', txt: `кронштейны к стене «${t2 ? t2.name : 'стена'}» за перегородкой` };
   }
   return { need: true, kind: 'gkl', txt: 'внутри каркасной перегородки — опора только на ГКЛ/профиль' };
-}
-/** Side of the TECEprofil section, mm (from the model of the profile; 33 until the record is known). */
-function teceSize() {
-  return ((profileInfo(profileId()) || {}).profile || {}).w || 33;
 }
 /** Lengths (mm) of the TECEprofil pieces of the installation reinforcement: two posts floor–ceiling and the rail between them. */
 function instReinfPieces(g) {
@@ -64651,10 +64795,6 @@ function buildInstShaft(mb, g) {
   mb.box(-pl.w / 2 - 8, yF - 4, pl.z + pl.h / 2 + 8, pl.w / 2 + 8, y0 - 2, pl.z + pl.h / 2 + 20, '#cfd3d8');
   mb.box(-pl.w / 2 - 8, yF - 4, pl.z - pl.h / 2 - 20, pl.w / 2 + 8, y0 - 2, pl.z - pl.h / 2 - 8, '#cfd3d8');
 }
-/** Box between x0..x1 of one side (s = ±1, x0 < x1 are absolute distances from the axis). */
-function instSideBox(mb, s, x0, x1, y0, y1, z0, z1, col) {
-  mb.box(s > 0 ? x0 : -x1, y0, z0, s > 0 ? x1 : -x0, y1, z1, col);
-}
 /** Ring of a rounded rectangle (x0..x1, y0..y1, corner radius r) at height z, counter-clockwise. */
 function instRectRing(x0, x1, y0, y1, r, z) {
   const out = [],
@@ -64710,8 +64850,7 @@ function buildInstLegs(mb, g, mdl, at) {
  */
 function buildInstModel(mb, g, mdl) {
   const { M, P, yF, y0 } = g,
-    dz = g.dz,
-    W = M.W;
+    dz = g.dz;
   const stR = libModelInfo(g.model).ports.find(p => p.id === 'studR');
   const sh = g.bolt / 2 - stR.p[0];
   const at =
@@ -64763,7 +64902,6 @@ function buildInstTail(mb, g) {
 /** The factory (procedural) graphics of the frame, tank, inlet and bend. */
 function buildInstFactory(mb, g) {
   const M = g.M,
-    c = g.c,
     { fb, yF, y0 } = g;
   const W = M.W,
     H = M.H,
@@ -65145,7 +65283,7 @@ function instPanel(e) {
             [
               [50, '50×50×2'],
               [60, '60×60×3'],
-              ['tece', `TECEprofil ${teceSize()}×${teceSize()} (система TECE, без сварки)`]
+              ['tece', `TECEprofil ${teceSide()}×${teceSide()} (система TECE, без сварки)`]
             ]
           ],
           ...(g.tece
@@ -67553,7 +67691,7 @@ function initMixers() {
     }
     const st = document.createElement('style');
     st.textContent =
-      '.pop:not(.menu),#v3cats{padding-top:22px!important}.popx{position:absolute;top:2px;right:4px;width:22px;height:20px;border:0;border-radius:4px;background:transparent;color:var(--muted,#9aa3ad);font-size:16px;line-height:18px;cursor:pointer;z-index:2}.popx:hover{background:rgba(255,255,255,.08);color:var(--text,#fff)}#v3cats{position:relative}';
+      '.pop:not(.menu),#v3cats{padding-top:24px!important}.popx{position:absolute;top:0;right:4px;width:24px;height:24px;border:0;border-radius:4px;background:transparent;color:var(--muted,#9aa3ad);font-size:16px;line-height:18px;cursor:pointer;z-index:2}.popx:hover{background:rgba(255,255,255,.08);color:var(--text,#fff)}#v3cats{position:relative}';
     document.head.appendChild(st);
   } catch (e) {}
 }
@@ -70176,18 +70314,6 @@ function mfPart(mb, it, hot, name) {
     hx(len - l, l, rr);
   };
   const mid = len / 2;
-  const up = (s, h, rr, col, seg) =>
-    mfRev(
-      mb,
-      at(s, 0),
-      top,
-      [
-        [0, rr],
-        [h, rr]
-      ],
-      col,
-      seg || 16
-    );
   mb.smooth(true);
   // the user's own model of this part kind: laid along the run and stretched to its length
   const own = 'mf.' + k.k,
@@ -70296,7 +70422,6 @@ function mfPart(mb, it, hot, name) {
   }
   mb.smooth(false);
 }
-const mfHot = s => s === 'gvs' || s === 'gvc' || s === 'ot';
 /* v14.2 layout: horizontal or vertical bars, inlet along the bar or on the riser, outlets down/up/front/sideways,
    wall-hung devices on brackets (expansion tank), pipes drawn in the editor */
 MFC.tank.wall = true;
@@ -71015,7 +71140,7 @@ function mfBuild(mb, e, opt) {
   for (const it of g.items) {
     const s = PSYS[it.sys] || PSYS.hvs,
       sc = s.col,
-      hot = mfHot(it.sys);
+      hot = hotSys(it.sys);
     if (it.kind === 'comp') {
       T((MFC[it.k.k] || { n: it.k.k }).n, it.addr);
       if (it.gap > 0) {
@@ -71168,7 +71293,6 @@ function mfBuild(mb, e, opt) {
         );
       }
       T('Кронштейн', it.addr);
-      const wn = [0, -1, 0];
       for (const t of it.brk === false ? [] : [it.mg * 0.45, it.bw - it.mg * 0.45]) {
         const B = mfA(it.S, ax, t);
         // the plate on the wall, across the bar (the bar may be turned in the wall plane)
@@ -71665,13 +71789,11 @@ function mfChain(c, addr) {
 function mfSvg(e) {
   if (e.cfg && e.cfg.v === 2) return mpSvg(e);
   const c = mfCfg(e);
-  const SC = 0.42;
   const n = Math.max(...c.lines.map(L => L.outs.length), 1);
   const colW = 64;
   let x0 = 40,
     y = 30;
   let h = '';
-  const rows = [];
   c.lines.forEach((L, li) => {
     const s = PSYS[L.sys] || PSYS.hvs;
     const inW = L.inlet.length * 64 + 20;
@@ -76656,21 +76778,6 @@ function gofraFor(c) {
   const od = cableOD(c);
   return (GOFRA.find(g => g[1] >= od * 1.15) || GOFRA[3])[0];
 }
-const WIRECOL = {
-  sw: '#f2d15e',
-  swp: '#f5b041',
-  swx: '#ec8b3a',
-  dim: '#f4e39a',
-  light: '#f7e27a',
-  sock: '#7fa8f5',
-  sockIP: '#5fc4e6',
-  sockPow: '#9b6cf2',
-  rj45: '#62d0a0',
-  tv: '#a6d36a',
-  av: '#8fd0a8',
-  lv: '#c9a6f2',
-  feed: '#e86a5a'
-};
 const WKN = {
   sw: 'Выключатель обычный',
   swp: 'Выключатель проходной',
@@ -78201,8 +78308,7 @@ function wireEngPaths(e, mb) {
     if (pts.length < 2) break;
     const id = st ? e.from : e.to;
     const d = id != null ? byId(id) : null;
-    const q = st ? pts[0] : pts[pts.length - 1],
-      q2 = st ? pts[1] : pts[pts.length - 2];
+    const q = st ? pts[0] : pts[pts.length - 1];
     const B = d ? (d.kind === 'jbox' || d.kind === 'jboxc' ? jbOfDev(d) : null) : jbAtPoint(P(q[0], q[1]));
     const x = B && mine(B, st);
     if (B && x) {
@@ -78634,6 +78740,7 @@ flowInfoProvider('wire', wireFlowInfo);
 
 
 
+
 function wireClass(e) {
   const k = wireKind(e);
   return k === 'rj45' || k === 'tv' || k === 'av'
@@ -78652,8 +78759,6 @@ function lightKeyOf(l) {
   const w = S.ents.find(w => w.type === 'wire' && w.sw && (w.from === l.id || w.to === l.id));
   return w ? { dev: w.sw.dev, key: w.sw.key } : null;
 }
-/** A junction box device (it owns no group of its own). */
-const isJboxDev = d => !!d && d.type === 'dev' && (d.kind === 'jbox' || d.kind === 'jboxc');
 /**
  * Check «the group of a cable is not the group of its consumer»: a cable of group N leads to a light / socket of group M
  * (a hand-drawn cable from a junction box used to take the group of the box). Only a note: the data are not changed.
@@ -78664,7 +78769,7 @@ function wireGroupIssues(add_) {
     if (w.type !== 'wire' || !visible(w) || w.group == null || /UTP|RG/.test(w.cable || '')) continue;
     const far = [w.from, w.to]
       .map(id => (id != null ? byId(id) : null))
-      .filter(d => d && d.type === 'dev' && d.kind !== 'panel' && !isJboxDev(d) && !isSwitch(d) && d.group != null);
+      .filter(d => d && d.type === 'dev' && d.kind !== 'panel' && !isBoxDev(d) && !isSwitch(d) && d.group != null);
     if (!far.length || far.some(d => d.group === w.group)) continue;
     add_(
       w,
@@ -79749,8 +79854,7 @@ function offsetDist(e, p) {
 function mkOffset() {
   let d = mkOffset.d ?? null,
     through = d == null,
-    src = null,
-    ask = d == null ? null : null;
+    src = null;
   return {
     name: 'offset',
     noSnap: false,
@@ -80185,7 +80289,6 @@ function trimAt(e, p) {
   }
   if (e.type === 'pline') {
     const segs = plineSegs(e);
-    const own = []; // self intersections with non-adjacent segments
     const pars = [];
     segs.forEach((sg, i) => {
       const others = cuts.concat(
@@ -81683,7 +81786,6 @@ function vwBox(v, cfg, layOn) {
     plane(0, 0, 1, 0, 0, e.z0 - 2),
     plane(0, 0, -1, 0, 0, e.z1)
   ];
-  const orig = B.render;
   B.r.clippingPlanes = planes;
   B.render = function () {
     const w = host.clientWidth,
@@ -82141,8 +82243,7 @@ function wallPie3D(t) {
       st2 = '#a7afb8';
     for (const c of cav) {
       const y0 = c.y0,
-        y1 = c.y1,
-        dpth = y1 - y0;
+        y1 = c.y1;
       const isPP = t.sys === 'С623' || (c.prof && c.prof.kind === 'furring');
       if (c.step) step = c.step;
       const pn = c.prof ? c.prof.n.split(' + ')[0] : isPP ? 'Профиль ПП 60/27' : `Профиль стоечный ПС ${pr}/50`;
@@ -88783,7 +88884,6 @@ function stairBuild(e, mb) {
   } else if (e.mat === 'cant') {
     const tt = +e.thT || 70;
     const cs = e.cantSide === 'outer' ? -1 : 1;
-    const ms = e.turn === 'right' ? -1 : 1;
     for (const t of [...G.treads, ...G.winders]) {
       const F = finOf(e, t.i);
       mb.tag('Ступень консольная (массив/бетон 70 мм)');
@@ -89018,7 +89118,6 @@ function stairRailBuild(mb, R, e, G) {
     mb.tag('Кронштейны настенного поручня');
     for (const sg of R.segs) {
       const P_ = sg.pts;
-      let acc = 0;
       for (let i = 1; i < P_.length; i++) {
         const A = P_[i - 1],
           B = P_[i];
@@ -91084,9 +91183,6 @@ function fpJointNames(T) {
 
 /** True when the zone has dividing lines. */
 const fpOn = e => !!(e && e.type === 'floorz' && e.parts && Array.isArray(e.parts.cuts) && e.parts.cuts.length);
-
-/** The cuts of a zone (a stored list, `[]` for a plain zone). */
-const fpCuts = e => (e && e.parts && Array.isArray(e.parts.cuts) ? e.parts.cuts : []);
 
 /**
  * Flattens a polyline with bulges into points (an arc by a sag of FP_SAG).
@@ -99205,7 +99301,6 @@ XT.vshaft = {
   fields: e => [],
   spec(e, put) {
     const L = vsLayout(e),
-      K = VSK[e.kind],
       H = (e.top || lvCur().h || 3000) / 1000;
     const S_ = 'Вентиляция: каналы и шахты';
     const solid = ((L.W * L.D - e.ch.reduce((a, c) => a + c.w * c.h, 0)) / 1e6) * H;
@@ -101574,7 +101669,6 @@ function nvHangRows(s, n) {
 
 
 
-
 /** The names of the kinds of rectangular fittings. */
 const RF_KIND = {
   rred: 'Переход прямоугольный',
@@ -102448,10 +102542,6 @@ function rfBuild(mb, e, col, dark) {
     stub(mb, q, base, col, dark);
   }
 }
-/** A short text of the sections of a part for the specification of the spigots: «400×200». */
-const rfSecText = st;
-/** Label helper for others: number with thin spaces. */
-const rfFmt = fmt;
 
 // ===== blocks/hvac/air-units.js =====
 /**
@@ -110196,7 +110286,6 @@ function hatchBuild(e, mb) {
       mb.smooth(false);
     }
   } else {
-    const s = F.ceil ? 1 : 1;
     if (F.floor) {
       mb.tag('Рама напольного люка (алюминий)');
       mb.box(-w / 2 - 15, -h / 2 - 15, -D - 10, w / 2 + 15, -h / 2, 0.3, AL);
@@ -111515,7 +111604,6 @@ function riserWBuild(mb, e) {
   const r0 = (c.dn || 32) / 2;
   mb.smooth(true);
   for (const nd of riserNodes(e)) {
-    const col = (PSYS[nd.sys] || PSYS.hvs).col;
     mb.tag(`Стояк ${PSYS[nd.sys] ? PSYS[nd.sys].n : ''} Ø${c.dn || 32}`);
     const z0 = lvCur().top - (lvCur().slab || 200);
     if (c.mat === 'stainless') {
@@ -111541,7 +111629,6 @@ function riserWBuild(mb, e) {
     mb.sweep(roundPath(R.pts, 25).pts, nd.d / 2 + 2, '#c9a640', 16);
     const P_ = a => [R.base[0] + R.d[0] * a, R.base[1] + R.d[1] * a, R.base[2]];
     const ax = [R.d[0], R.d[1], 0],
-      up = [0, 0, 1],
       sd = [-R.d[1], R.d[0], 0];
     const rb = nd.d / 2 + 9;
     for (const it of R.items) {
@@ -111728,7 +111815,6 @@ FIXK.riserW = {
     riserWBuild(mb, e);
   },
   panel: e => {
-    const c = e.cfg;
     const rows = [
       ['От стены до оси', 'cfg.y', 'n'],
       ['Расстояние между стояками', 'cfg.gap', 'n'],
@@ -114051,8 +114137,7 @@ function lightMesh(e, mb0) {
   const k = e.kind,
     c = lcOf(e),
     z = e.z || 0;
-  const W = '#f4f4f2',
-    Dk = '#2b2f35',
+  const Dk = '#2b2f35',
     CH = '#c7ccd2',
     lamp = '#fff6d8';
   mb.smooth(true);
@@ -114606,28 +114691,6 @@ function devCfgPanel(e) {
       );
   }
   if (PEND_KINDS.includes(k)) R.push(...pendRows(e));
-  if (false && k === 'lchand')
-    R.push(
-      [
-        'Вид',
-        'lc.style',
-        's',
-        [
-          ['globes', 'ветви с опаловыми шарами'],
-          ['rings', 'три светящихся кольца'],
-          ['cluster', 'гроздь шаров на подвесах']
-        ]
-      ],
-      [
-        (c.style || 'globes') === 'rings' ? 'Рожков (не используется)' : c.style === 'cluster' ? 'Шаров' : 'Ветвей',
-        'lc.arms',
-        'n'
-      ],
-      ['Длина подвеса, мм', 'lc.drop', 'n'],
-      ['Диаметр, мм', 'lc.dia', 'n'],
-      ['Цвет металла', 'lc.col', 'c'],
-      ['Мощность, Вт', 'pw', 'n']
-    );
   if (k === 'lpend')
     R.push(
       [
@@ -116499,7 +116562,6 @@ function aluArchFit(e, was) {
   al.rows = aluArchRows(e);
   if (JSON.stringify(al.cells) === JSON.stringify(D.cells) && r < 2000) al.cells = {};
 }
-const aluHingeHigh = (M, k) => (k.hg === 'L' ? M.leftAtS1 : !M.leftAtS1);
 /** Door closer size by leaf width (EN 1154). */
 const aluCloser = w => (w <= 950 ? 'EN 3' : w <= 1100 ? 'EN 4' : w <= 1250 ? 'EN 5' : 'EN 6');
 /** Leaves of a door cell: [{ x0, x1, hg }] (a double door splits in the middle, hinges outside). */
@@ -116514,7 +116576,7 @@ function aluLeaves(M, k) {
       { x0: xm, x1, hg: M.leftAtS1 ? 'L' : 'R', hi: true }
     ];
   }
-  return [{ x0, x1, hg: k.hg, hi: aluHingeHigh(M, k) }];
+  return [{ x0, x1, hg: k.hg, hi: hingeAtHigh(M, k) }];
 }
 
 /* ---------- 3D ---------- */
@@ -116636,7 +116698,7 @@ function buildAlu3(e) {
         gz0 = k.z0 + sw,
         gz1 = k.z1 - sw,
         dl = M.dG1 + 41;
-      const hi = aluHingeHigh(M, k);
+      const hi = hingeAtHigh(M, k);
       if (k.t === 'top') {
         handle((k.x0 + k.x1) / 2, k.z0 + sw / 2, 0, -1);
         lines.push([gx0, dl, gz0, (gx0 + gx1) / 2, dl, gz1], [gx1, dl, gz0, (gx0 + gx1) / 2, dl, gz1]);
@@ -116759,7 +116821,7 @@ function drawAluPlan(o, col, ghost) {
     };
     if (k.door)
       for (const L of aluLeaves(M, k)) swing(L.x0, L.x1, L.hi, k.open === 'out', k.open === 'out' ? M.dOut : M.dIn);
-    else if (k.t === 'tt' || k.t === 'turn') swing(k.x0, k.x1, aluHingeHigh(M, k), false, M.dIn);
+    else if (k.t === 'tt' || k.t === 'turn') swing(k.x0, k.x1, hingeAtHigh(M, k), false, M.dIn);
   }
 }
 
@@ -117520,7 +117582,6 @@ function mirrorBuild(e, mb, F) {
     th = +e.th || 5;
   const zc = e.z + e.h / 2;
   const O = mirrorOutline(e);
-  const map = (x, z, y) => [x, y, zc + z];
   const ring = (pts, y) => pts.map(([x, z]) => [x, y, zc + z]);
   mb.tag('Зеркало (стекло ' + th + ' мм)');
   prismPoly(mb, O, (x, z, y) => [x, y, zc + z], gap, gap + th, '#dfe9ee');
@@ -117792,7 +117853,6 @@ XT.mirror = {
   fields: e => [],
   spec(e, put) {
     const S_ = 'Зеркала';
-    const A = ((e.w * e.h) / 1e6) * (e.shape === 'round' || e.shape === 'oval' ? 0.785 : e.shape === 'arch' ? 0.9 : 1);
     put(
       S_,
       'mr' + e.shape + e.w + 'x' + e.h + e.frame + e.th,
@@ -118024,7 +118084,6 @@ function cabParts(c) {
   const inW = w - 2 * t - (sec - 1) * t;
   const sw = inW / sec;
   const front = c.doors || (c.fills || []).includes('drawers');
-  const dIn = d - (c.back === 'hdf' ? 0 : 0) - (front ? 0 : 0);
   add_('Боковина', h - lg, d, [0, 0, lg, t, d, h], 'Д1 2 мм');
   add_('Боковина', h - lg, d, [w - t, 0, lg, w, d, h], 'Д1 2 мм');
   add_('Крыша', w - 2 * t, d, [t, 0, h - t, w - t, d, h], 'Д1 2 мм');
@@ -119009,7 +119068,6 @@ function tvBuild(e, mb) {
     const q = [R(x0, y0), R(x1, y0), R(x1, y1), R(x0, y1)].map(([x, y]) => [x, y, z0]);
     prism3(mb, q, [0, 0, z1 - z0], col);
   };
-  const tl = (e.mount === 'wall' && e.bracket === 'tilt' ? +e.tilt || 5 : 0) * D2R;
   mb.tag(`Телевизор ${e.diag}″`);
   pr(-D.W / 2, -D.D / 2, D.W / 2, D.D / 2 - 8, zc - D.H / 2, zc + D.H / 2, dk);
   mb.tag('Экран');
@@ -120224,8 +120282,6 @@ const kitHobT = (e, m) => (m && m.hobT) || e.cfg.hobT || 'ind';
  * neither in the 3D, nor in the cutting list, the drilling and the bill.
  */
 const KIT_NICHE = { t_fridge: 1, t_freezer: 1, t_oven: 1, t_oven2: 1, t_steam: 1, t_coffee: 1, t_wine: 1, w_mw: 1 };
-/** Appliance fronts: f.tech — not a front of the carcass (no hinges, not in the cutting list). */
-const TECH_F = { oven: 1, mw: 1, steam: 1, coffee: 1, warm: 1 };
 /** Gap between the fronts of a kitchen module, mm (kitFrontsOf; the halves of an HF flap, aventos.js avHalves). */
 const KIT_FG = 3;
 function kitFrontsOf(e, it) {
@@ -120816,10 +120872,8 @@ function kitBuild(e, mb, o) {
   if (A) A.moves = A.moves || [];
   const c = e.cfg,
     L = kitLayout(e);
-  const cd = c.depth - 40,
-    ft = KIT_FT;
+  const ft = KIT_FT;
   const zt = c.legs + c.baseH;
-  const BK = '#16181b';
   const SUBS = [];
   // the drilling of the carcasses: the bores of the panels and the confirmats (the same holes as the drawings and the bill)
   const DRL = kitDrill(e, L);
@@ -120892,7 +120946,6 @@ function kitBuild(e, mb, o) {
         kitFreeUnit(F, k, w, c);
         continue;
       }
-      const H = it.tall ? c.wallZ + c.wallH : zt;
       if (!custom) {
         kitCarcassPut(
           SB.F,
@@ -121499,8 +121552,7 @@ const kitModelsReady = () => [
 ];
 /** Hobs: induction, flex, gas with grates, domino, induction with a built-in hood. */
 function kitHobMesh(mb, e, it, B, xf, zs) {
-  const c = e.cfg,
-    m = it.m,
+  const m = it.m,
     w = +m.w;
   const t = kitHobT(e, m);
   const hw = t === 'domino' ? Math.min(w - 20, 580) : Math.min(w - 20, w >= 800 ? 780 : 590),
@@ -121567,8 +121619,7 @@ function kitHobMesh(mb, e, it, B, xf, zs) {
 }
 /** Open hoods: dome (chimney), inclined, built into the ceiling. */
 function kitHoodOpen(mb, e, it, B, ht) {
-  const c = e.cfg,
-    w = +it.m.w,
+  const w = +it.m.w,
     r = it.r,
     xf = kitXF(r);
   const hz = kitHoodZ(e);
@@ -121604,9 +121655,6 @@ function kitHoodOpen(mb, e, it, B, ht) {
     B(w / 2 - 450, 100, ceil - 30, w / 2 + 450, 100 + 500, ceil, '#c7ccd2');
     B(w / 2 - 420, 120, ceil - 32, w / 2 + 420, 100 + 480, ceil - 30, '#9aa1a9');
   }
-}
-function r_n(r) {
-  return r.n;
 }
 /** Hood height modes: flush with the wall row (default), by the norm (gas 750 / electric 650 over the worktop), custom. */
 const HOOD_H = {
@@ -124347,8 +124395,6 @@ function cwGeom(e) {
     zIn1 = zt - t;
   const ant = c.topFill === 'ant' ? Math.max(200, +c.antH || 450) : 0;
   const zA = ant ? zIn1 - ant - t : zIn1;
-  const fg = +c.fg,
-    fgE = +c.fgE;
   const G = {
     c,
     t,
@@ -125362,8 +125408,7 @@ function cwChecks(e, G = cwGeom(e)) {
     if (R.wb && +c.gR < 3) W('warn', `Стена ${R.i + 1}: монтажный зазор справа ${c.gR} мм — нужно ≥ 3–5 мм и добор.`);
   }
   for (const S_ of G.secs) {
-    const s = S_.sec,
-      iw = S_.ix1 - S_.ix0;
+    const iw = S_.ix1 - S_.ix0;
     if (S_.w < 250) W('bad', `С${S_.gi}: ширина ${Math.round(S_.w)} мм — слишком узко.`);
     if (S_.zOver && S_.zOver !== 0)
       W('bad', `С${S_.gi}: зоны наполнения не помещаются по высоте — уменьшите высоты зон.`);
@@ -126439,8 +126484,7 @@ function cwFoot(e, G = cwGeom(e)) {
   });
 }
 function cwDraw(e, col, o, ghost) {
-  const c = e.cfg,
-    G = cwGeom(e);
+  const G = cwGeom(e);
   ctx.save();
   ctx.strokeStyle = ghost ? C.ghost : o.sel ? C.sel : col;
   ctx.lineWidth = o.hover ? 1.8 : 1.1;
@@ -133188,8 +133232,6 @@ function fdGeneralCab(M) {
     s += dimS(X2(x0), Y(0), X2(x0 + R.sw), Y(0), 6 + (i % 2) * 4, R.sw);
   }
   // side section
-  const ox3 = ox,
-    oy3 = oy + 0;
   const sx = ox2 + W * k + 28;
   const X3 = y => sx + y * k;
   s += svgT(sx, 20 + 0, 'Разрез (вид сбоку)', 3.5);
@@ -135149,7 +135191,6 @@ function cwGeneral(M) {
 /** Interior view (A3): carcass, zones and items of every wall, zone heights. */
 function cwGeneralInside(M) {
   const e = M.e,
-    c = e.cfg,
     G = cwGeom(e),
     U = cwUnits(e, G);
   // the drawing fills the working area of the sheet (the title block starts at y = 237): width 370, height 190 mm
@@ -135414,6 +135455,7 @@ function initSide() {
   g.addEventListener('pointerdown', e => {
     drag = true;
     g.classList.add('drag');
+    $('#app').classList.add('side-drag'); // what stands beside the panel follows the grip at once (CSS)
     g.setPointerCapture(e.pointerId);
     e.preventDefault();
   });
@@ -135426,6 +135468,7 @@ function initSide() {
     if (!drag) return;
     drag = false;
     g.classList.remove('drag');
+    $('#app').classList.remove('side-drag');
     sideW(window.innerWidth - e.clientX - margin());
   });
   g.addEventListener('dblclick', () => sideW(300));
@@ -136034,7 +136077,7 @@ function initLayerSwitch() {
   const st = document.createElement('style');
   st.textContent = `.lswbtn{position:absolute;left:10px;top:10px;z-index:5;font:12px var(--ui,sans-serif);padding:4px 10px;border-radius:6px;border:1px solid var(--line,#3a4048);background:var(--panel,#20252b);color:var(--fg,#d9dde3);cursor:pointer;opacity:.92}.lswbtn.on{border-color:#d9a441;color:#f0c66a}
 #v3bar .lswbtn{position:static}
-#lswPop{position:absolute;left:10px;top:44px;z-index:30;width:330px;max-height:calc(100% - 60px);overflow:auto;background:var(--panel,#20252b);border:1px solid var(--line,#3a4048);border-radius:8px;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:12px;color:var(--fg,#d9dde3)}
+#lswPop{position:absolute;left:10px;top:44px;z-index:30;width:min(388px,calc(100vw - 16px));box-sizing:border-box;max-height:calc(100% - 60px);overflow:auto;background:var(--panel,#20252b);border:1px solid var(--line,#3a4048);border-radius:8px;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:12px;color:var(--fg,#d9dde3)}
 #lswPop .lswh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 #lswPop .lswp{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
 #lswPop .lswg{margin:8px 0 2px;font-size:11px;opacity:.7;text-transform:uppercase}
@@ -142885,7 +142928,6 @@ function vedSheetHtml(sh) {
     const Ly = vedPartLayout(v, sizes, part);
     const own = (v.style || {}).ts === 'own';
     const ff = own ? '"Arial Narrow",Arial,sans-serif' : ts.font;
-    const bd = Ly.grid ? '0.18mm solid #111' : 'none';
     const vedTd = (c, tx, b, cls, sy, h) =>
       `<td class="${esc(cls || '')}" style="width:${c.w.toFixed(2)}mm;text-align:${c.al === 'r' ? 'right' : c.al === 'c' ? 'center' : 'left'};${b ? 'font-weight:bold;' : ''}${Ly.grid ? '' : 'border:none;'}">${sy ? vedSymSvg(sy, c.w - 1.2, Math.max(2, Number(h) - 1.2)) : tx.map(x => esc(x)).join('<br>')}</td>`;
     let t = `<div class="vedt" style="position:absolute;left:${Number(it.x)}mm;top:${H - it.y - it.h}mm;width:${Number(it.w)}mm;height:${Number(it.h)}mm;overflow:hidden;font:${esc(own ? '' : ts.wt + ' ')}${own || !ts.ital ? '' : 'italic '}${Number(Ly.fs)}mm/${Number(Ly.rh)}mm ${esc(ff)};color:#111">`;
@@ -144909,7 +144951,7 @@ function odWindow() {
     if (d) {
       d.open = true;
       openGroups.add(d.dataset.g);
-      d.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      d.scrollIntoView({ block: 'start', behavior: scrollMode() });
     }
   };
   return w;
@@ -151291,7 +151333,7 @@ function arCss() {
 #arView .arperm{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);border:0;border-radius:16px;padding:16px 22px;background:#0a84ff;color:#fff;font-weight:700;font-size:16px;line-height:1.25;font-family:inherit;box-shadow:0 8px 30px rgba(0,0,0,.4);max-width:80%}
 #arView .arstat.bad{background:rgba(255,69,58,.85)}
 #arView .arbar{position:absolute;left:0;right:0;top:0;display:flex;gap:6px;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0));flex-wrap:wrap}
-#arView .arbtn{border:0;border-radius:999px;padding:8px 13px;background:rgba(30,30,34,.72);color:#fff;font-weight:600;font-size:13px;font-family:inherit;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#arView .arbtn{border:0;border-radius:999px;padding:8px 13px;background:rgba(30,30,34,.72);color:#fff;font-weight:600;min-height:32px;font-size:13px;font-family:inherit;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #arView .arbtn.on{background:#0a84ff}
 #arView .arbtn.warn{background:#ff9f0a;color:#111}
 #arView .arcross{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none}
@@ -151346,8 +151388,8 @@ function arCss() {
 #arView .arpanel img{display:block;max-width:100%;max-height:150px;object-fit:cover}
 #arView .arpanel>.row:last-child{position:sticky;bottom:-12px;margin:8px -12px -12px;padding:8px 12px 12px;background:var(--g-solid)}
 @media (orientation:landscape) and (max-height:560px){
-#arView .arbar{flex-wrap:nowrap;overflow-x:auto;gap:5px;padding:calc(env(safe-area-inset-top,0px) + 4px) 8px 4px;scrollbar-width:none}
-#arView .arbtn{padding:6px 10px;font-size:12px;white-space:nowrap;flex:none}
+#arView .arbar{flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:calc(env(safe-area-inset-top,0px) + 4px) 8px 4px;scrollbar-width:none}
+#arView .arbtn,#arView .arseg .arbtn{padding:6px 8px;font-size:12px;white-space:nowrap;flex:none}
 #arView .arstat{max-width:46%;font-size:11px;padding:3px 7px}
 #arView .arpanel{top:var(--ar-bar,50px);bottom:8px;right:calc(env(safe-area-inset-right,0px) + 8px);max-height:none;width:min(340px,46%);padding:10px}
 #arView .arpanel>.row:last-child{bottom:-10px;margin:8px -10px -10px;padding:8px 10px 10px}
@@ -153476,6 +153518,8 @@ uiHooks.openArNotes = openArNotes;
  * `can-d` for a column), which the styles turn into edge shadows, and a horizontal strip gets two arrow buttons.
  * The module owns no data: it only reads the geometry of the scroller and sets scrollLeft / scrollTop.
  */
+
+
 const DRAG_PX = 5;
 
 /** The scroll state of an element on one axis: `{ pos, max }` (max is 0 when everything fits). */
@@ -153512,7 +153556,7 @@ function initHScroll(host, sel = '', axis = 'x', events = host) {
         ev.stopPropagation();
         host.__fling = (host.__fling || 0) + 1; // an arrow press stops the inertia of a drag that is still going
         const sc = find();
-        if (sc) sc.scrollBy({ left: dir * Math.max(80, sc.clientWidth * 0.7), behavior: 'smooth' });
+        if (sc) sc.scrollBy({ left: dir * Math.max(80, sc.clientWidth * 0.7), behavior: scrollMode() });
       });
       host.appendChild(a);
     }
@@ -153841,8 +153885,9 @@ function closeDropdowns() {
     const p = $(id);
     if (p) p.hidden = true;
   }
+  // the checks are taken out when the list is out of sight: without them the shrinking list would collapse to an empty strip
   const si = $('#secIss');
-  if (si) si.hidden = true;
+  if (si) whenHidden($('#issPop'), () => (si.hidden = true));
   document.querySelectorAll('.chip.open, .split.open').forEach(x => x.classList.remove('open'));
   POP.anchor = null;
 }
@@ -153875,6 +153920,7 @@ function popMenu(anchor, items, align) {
     if (it && it.a) it.a();
   };
   placeUnder(p, anchor, align);
+  p.scrollTop = 0;
   POP.anchor = anchor;
   const chip = anchor.closest('.chip');
   if (chip) chip.classList.add('open');
@@ -153888,6 +153934,7 @@ function popPanel(id, anchor, align, onOpen) {
   const p = $(id);
   if (onOpen) onOpen();
   placeUnder(p, anchor, align);
+  p.scrollTop = 0; // the list of the last time may have been scrolled: it opens from its head
   POP.anchor = anchor;
   const chip = anchor.closest('.chip');
   if (chip) chip.classList.add('open');
@@ -153994,6 +154041,47 @@ function newSheet() {
   if (n) n.click();
 }
 
+/* ---------- mode strip: what does not fit goes behind «⋮» ---------- */
+/** The items of the mode strip in their order (a mode with its list is one item); «⋮» and the items hidden by their owner are left out. */
+function modeItems() {
+  return [...$('#smodes').children].filter(e => e.id !== 'smMore' && !e.hidden);
+}
+/** Shows as many whole items of the mode strip as fit, the rest goes behind «⋮» (the same rule as mbarFit of the menu bar): no item is cut in the middle. */
+function smodesFit() {
+  const m = $('#smodes'),
+    more = $('#smMore');
+  if (!m || !more || !m.children) return;
+  const items = modeItems();
+  items.forEach(e => e.classList.remove('smoff'));
+  more.hidden = true;
+  if (formNow() === 'phone' || !m.clientWidth || m.scrollWidth <= m.clientWidth + 1) return;
+  more.hidden = false;
+  for (let i = items.length - 1; i > 0 && m.scrollWidth > m.clientWidth + 1; i--) items[i].classList.add('smoff');
+}
+/** Items of the «⋮» menu of the mode strip: the modes that did not fit, ticked when on; a press does what the button of the strip does. */
+function modeMoreItems() {
+  const out = [];
+  for (const e of modeItems().filter(x => x.classList.contains('smoff')))
+    for (const b of e.matches('button') ? [e] : e.querySelectorAll('button')) {
+      const caret = b.classList.contains('caret');
+      const fk = b.querySelector('.fk');
+      const n = caret
+        ? b.title || b.getAttribute('aria-label')
+        : [...b.childNodes]
+            .filter(t => t.nodeType === 3)
+            .map(t => t.textContent)
+            .join('')
+            .trim();
+      out.push({
+        n,
+        k: fk ? fk.textContent : '',
+        c: () => b.classList.contains('on'),
+        a: () => setTimeout(() => b.click(), 0)
+      });
+    }
+  return out;
+}
+
 /* ---------- dock ---------- */
 /** The form of the device now: phone, tablet or desk (from <html data-form>). */
 function formNow() {
@@ -154088,7 +154176,9 @@ function typeInCmd() {
 /** Switches the command history between the short and the tall view. */
 function toggleHist() {
   const dock = $('#dock');
-  if (dock) dock.classList.toggle('histbig');
+  if (!dock) return;
+  // the history itself grows: the command row under it stays in its place
+  morphBox($('#hist'), () => dock.classList.toggle('histbig'), 0, dock);
 }
 /** Shows or hides the mode strip at the bottom edge and remembers the choice. */
 function toggleStrip() {
@@ -154184,7 +154274,7 @@ function buildPhoneViews() {
     if (!b) return;
     const t = document.querySelector(`#views [data-v="${b.dataset.pv}"]`);
     if (t) t.click();
-    bar.classList.remove('fbopen');
+    setViewCard(bar, false);
   };
 }
 
@@ -154199,6 +154289,34 @@ function syncSideTog() {
   t.setAttribute('aria-expanded', open ? 'true' : 'false');
   const app = $('#app');
   if (app) app.classList.toggle('sidehide', !open);
+}
+
+/** The smallest circle of the phone card «Вид»: its own button stays whole in it, px. */
+const CARD_R0 = 40;
+
+/**
+ * Phone: opens or closes the card of the bar over the field («Вид ▾») as a circle from its button (ui/reveal.js); a press on the way turns it back.
+ * @param {HTMLElement} bar the bar `#v3bar`
+ * @param {boolean} open true — open
+ */
+function setViewCard(bar, open) {
+  const has = bar.classList.contains('fbopen');
+  if (open ? has && !bar.__cardOff : !has || bar.__cardOff) return;
+  const btn = $('#fbpBtn');
+  bar.__cardOff = !open;
+  if (open) bar.classList.add('fbopen');
+  revealCircle(
+    bar,
+    btn,
+    open,
+    () => {
+      if (!bar.__cardOff) return;
+      bar.__cardOff = false;
+      bar.classList.remove('fbopen');
+    },
+    popMs(),
+    CARD_R0
+  );
 }
 
 /** Wires the frame to the page. Called once by app/boot.js. */
@@ -154220,7 +154338,7 @@ function initLayout() {
     true
   );
   document.addEventListener('pointerdown', ev => {
-    if (!ev.target.closest('#popmenu,#issPop,#layersPop,.chip,#dockMore,#dockCur')) closeDropdowns();
+    if (!ev.target.closest('#popmenu,#issPop,#layersPop,.chip,#dockMore,#dockCur,#smMore')) closeDropdowns();
   });
   document.addEventListener('keydown', ev => {
     if (ev.key === 'Escape') closeDropdowns();
@@ -154256,6 +154374,15 @@ function initLayout() {
   bind('#dockTog', () => setDock(!$('#dock').classList.contains('collapsed')));
   bind('#dockMore', () => popMenu($('#dockMore'), dockMoreItems(), 'right'));
   bind('#dockCur', () => popMenu($('#dockCur'), tabItems()));
+  bind('#smMore', () => popMenu($('#smMore'), modeMoreItems(), 'right'));
+  const st = $('#status');
+  if (st && typeof ResizeObserver !== 'undefined') new ResizeObserver(smodesFit).observe(st);
+  if (st && typeof MutationObserver !== 'undefined')
+    new MutationObserver(r => r.some(x => x.target.id !== 'smMore') && smodesFit()).observe($('#smodes'), {
+      attributes: true,
+      attributeFilter: ['hidden'],
+      subtree: true
+    });
   // «Модель» of the tab strip: a press on the open tab shows or hides the common tools, on another tab opens them
   const tabsEl = $('#tabs');
   if (tabsEl)
@@ -154323,7 +154450,9 @@ function initLayout() {
     if (dock)
       new ResizeObserver(() => {
         const app = $('#app');
-        if (app) app.style.setProperty('--dockH', dock.offsetHeight + 'px');
+        // while the panel moves the frame takes its size at the end, once: the field is not resized at every frame
+        const h = dock.__mbTo ? Math.round(dock.__mbTo.height) : dock.offsetHeight;
+        if (app) app.style.setProperty('--dockH', h + 'px');
       }).observe(dock);
   }
   // panel over the field
@@ -154337,13 +154466,13 @@ function initLayout() {
         if (f && sceneState.viewMode !== '3d') zoomExtents();
         // the section «Камеры» of the menu «Вид»: the cameras of the project, read when the menu (or the sheet on a phone) opens
         if (ev.target.closest('.v3g, #fbpBtn')) camMenuFill($('#v3cams'));
-        if (ev.target.closest('#fbpBtn')) bar.classList.toggle('fbopen');
+        if (ev.target.closest('#fbpBtn')) setViewCard(bar, !bar.classList.contains('fbopen') || !!bar.__cardOff);
         setTimeout(placeV3Menus, 0);
       },
       true
     );
     document.addEventListener('pointerdown', ev => {
-      if (!ev.target.closest('#v3bar')) bar.classList.remove('fbopen');
+      if (!ev.target.closest('#v3bar')) setViewCard(bar, false);
     });
     const stage = $('#stage');
     if (stage && typeof MutationObserver !== 'undefined') {
@@ -155525,7 +155654,6 @@ function prismXZ(mb, poly, y0, y1, colFace0, colFace1, colSide) {
 }
 
 /* ---------- element type ---------- */
-const OPCOL = '#c9b48a';
 XT.opening = {
   zLim: (e, k) => openingZLim(e, k),
   layer: 'Стены',
@@ -156158,8 +156286,6 @@ function slabUnder(pts, ents) {
  * Source of every number below: ТехноНИКОЛЬ, «Инструкция по монтажу систем звукоизоляции внутренних конструкций с применением
  * материалов ТЕХНОНИКОЛЬ» (TN.RU, версия 2025), page numbers in `pg`.
  */
-
-
 /** The source document of the systems (for the properties and the knowledge base). */
 const SND_SRC =
   'ТехноНИКОЛЬ, «Инструкция по монтажу систем звукоизоляции внутренних конструкций…», TN.RU, версия 2025';
@@ -156308,9 +156434,6 @@ function sndCeilInfo(e) {
   };
 }
 
-/** One-line description of a wall system for the properties: «Rw 58 дБ · 62,5 мм (по документу)». */
-const sndWallLine = s => `Rw ${s.Rw} дБ · система ${fmt(s.total)} мм без основания (стр. ${s.pg})`;
-
 // ===== blocks/building/walls/wall-current.js =====
 /**
  * blocks/building/walls/wall-current.js
@@ -156458,8 +156581,6 @@ function skinsName(n) {
   }
   return skinsState.name;
 }
-/** Slots that have a model assigned: [[id, entry]]. */
-const skinsUsed = () => Object.keys(skinsState.map).filter(id => skinGet(id));
 
 /** The transform of a model into the frame of its slot: p → [x, y, z]. */
 function skinXf(slot, s, a) {
@@ -157353,8 +157474,10 @@ const coresOf = c => {
   const m = String(c || '').match(/(\d)\s*[×x]/);
   return m ? +m[1] : 3;
 };
+/** Power of a device, W: its own value, else the default of its kind; 0 for anything that is not a device. */
 const devPw = d =>
   d && d.type === 'dev' ? (d.pw != null && d.pw !== '' && isFinite(+d.pw) ? +d.pw : (DEVK[d.kind] || {}).pw || 0) : 0;
+/** True for a junction box device (it owns no group of its own). */
 const isBoxDev = d => !!d && d.type === 'dev' && (d.kind === 'jbox' || d.kind === 'jboxc');
 const wn = d => (d && d.type === 'dev' ? (DEVK[d.kind] || {}).n || d.kind : 'узел');
 
@@ -160807,8 +160930,8 @@ function onBodyClick(ev) {
   const body = document.getElementById('lvBody');
   if (fromCard) {
     const p = body.querySelector(`#lvScheme [data-no="${key}"]`);
-    if (p && p.scrollIntoView) p.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
-  } else if (card && card.scrollIntoView) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (p && p.scrollIntoView) p.scrollIntoView({ block: 'center', inline: 'center', behavior: scrollMode() });
+  } else if (card && card.scrollIntoView) card.scrollIntoView({ block: 'nearest', behavior: scrollMode() });
 }
 function pickInScheme(svg, ev) {
   const r = svg.getBoundingClientRect(),
@@ -166525,17 +166648,12 @@ function mfMigrate(e) {
   e.cfg = mpFromLegacy(e);
   return true;
 }
-/** The determinant of the frame of a part (three directions). */
-const mpDet = r =>
-  r[0][0] * (r[1][1] * r[2][2] - r[1][2] * r[2][1]) -
-  r[0][1] * (r[1][0] * r[2][2] - r[1][2] * r[2][0]) +
-  r[0][2] * (r[1][0] * r[2][1] - r[1][1] * r[2][0]);
 // nodes migrated before the fix have flat frames (the outlet chains): the handle and the branch are restored from the flow axis, so that rotate and mirror work
 migrate.step(() => {
   for (const e of S.ents)
     if (e.type === 'fix' && e.kind === 'manifold' && e.cfg && e.cfg.v === 2)
       for (const pt of e.cfg.parts || [])
-        if (pt.r && pt.r.length === 3 && Math.abs(mpDet(pt.r)) < 1e-3) {
+        if (pt.r && pt.r.length === 3 && Math.abs(asmDet(pt.r)) < 1e-3) {
           const [, br, tp] = mpFrame(pt.r[0]);
           pt.r = [pt.r[0], mpR6(br), mpR6(tp)];
         }
@@ -166742,16 +166860,6 @@ const asmSystems = () => [...ASM_SYS.keys()];
 
 /** Thread name → outer pipe diameter that fits it, mm (for the connection data of a free port). */
 const MP_THRD = { '1/2″': 16, '3/4″': 20, '1″': 25, '1 1/4″': 32 };
-/** Part frame: three directions in the node axes — the flow axis, the branch (side) and the top (handle). Not required to be orthogonal in migrated parts. */
-const mpPt = (pt, x = 0, y = 0, z = 0) => {
-  const [a, b, c] = pt.r;
-  return [0, 1, 2].map(i => pt.p[i] + a[i] * x + b[i] * y + c[i] * z);
-};
-/** The direction of the local vector (x, y, z) of a part in the node axes. */
-const mpDir = (pt, x = 0, y = 0, z = 0) => {
-  const [a, b, c] = pt.r;
-  return [0, 1, 2].map(i => a[i] * x + b[i] * y + c[i] * z);
-};
 /** Default frame for the flow axis d: [d, branch, top] — the top up (Z, or Y for a vertical axis), the branch across (top × d). */
 function mpFrame(d) {
   const a = norm3(d);
@@ -166760,8 +166868,6 @@ function mpFrame(d) {
   br = Math.hypot(...br) < 1e-6 ? [0, 1, 0] : norm3(br);
   return [a, br, tp];
 }
-/** A vector rounded to 6 digits. */
-const mpRound = v => v.map(x => Math.round(x * 1e6) / 1e6);
 /** Thread radius of a part (from its thread name dn), mm. */
 const mpRad = pt => MF_DNR[pt.prm.dn] || 16.9;
 /** A short label from a full name: the part before a bracket, comma or dash, whole words up to 22 characters, no trailing preposition. */
@@ -167321,7 +167427,7 @@ function mpPorts(pt) {
       return (rec ? rec.ports : []).map(q => {
         // m.tp — the thread of a port by its id (models of the archive); then the thread of the whole part, then the inlet / outlet threads of a collector
         const thr = (m.tp && m.tp[q.id]) || m.thr || (/^[sr]?[SF]$/.test(q.id) ? m.thrIn : m.thrOut) || null;
-        return o(q.id, mpPt(pt, ...q.p), mpDir(pt, ...q.dir), {
+        return o(q.id, asmLocal(pt, ...q.p), asmLocalDir(pt, ...q.dir), {
           thr,
           pd: MP_THRD[thr] || q.d,
           sys: q.s || pr.sys,
@@ -175015,8 +175121,17 @@ const DLG_ROW = '.modal.win label:not(.radio):not(.ck)';
 /** Length of a label in characters above which a label is long when there is no layout to measure (a test without a screen). */
 const LONG_CHARS = 28;
 
+/** Width of a word in the type of an element, px (0 without a canvas). */
+const wordW = el => {
+  const g = (cutText.cv = cutText.cv || document.createElement('canvas').getContext('2d'));
+  if (!g) return () => 0;
+  const c = getComputedStyle(el);
+  g.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
+  return w => g.measureText(w).width;
+};
 /**
- * Marks the long labels of the windows under `root`: the label text needs more than two lines in its column of the grid. A label
+ * Marks the long labels of the windows under `root`: the label text needs more than two lines in its column of the grid, or one of its words is wider
+ * than the column (a word is never torn). A label
  * that is not a grid row (its own layout: a radio, a label in a table or a row of buttons) is left as it is.
  * @param {ParentNode} [root] where to look (default: the whole page)
  * @returns {number} how many labels are long now
@@ -175036,19 +175151,59 @@ function fitDialogLabels(root = document) {
       rg.selectNodeContents(tn);
       lines = new Set([...rg.getClientRects()].map(r => Math.round(r.top))).size;
     } catch (_) {}
-    const lh = parseFloat(getComputedStyle(lb).lineHeight);
-    const long = lines > 0 ? lines > 2 : tn.textContent.trim().length > LONG_CHARS;
+    const wide = Math.max(0, ...tn.textContent.split(/\s+/).map(wordW(lb)));
+    const col = parseFloat(getComputedStyle(lb).gridTemplateColumns) || 0;
+    const long = lines > 0 ? lines > 2 || (col > 0 && wide > col + 1) : tn.textContent.trim().length > LONG_CHARS;
     // a label already stacked over its field cannot be measured by its column: the line count of the narrow column decides once, the class stays
     if (long !== lb.classList.contains('long')) lb.classList.toggle('long', long);
     if (long) n++;
-    void lh;
   }
   return n;
+}
+
+/** Full text of a control or a line whose text does not fit it, or '' when all of it is seen. */
+function cutText(e) {
+  const c = getComputedStyle(e);
+  const field = e.matches('select, input');
+  if (!field)
+    return c.textOverflow === 'ellipsis' && e.scrollWidth > e.clientWidth + 1
+      ? e.textContent.trim().replace(/\s+/g, ' ')
+      : '';
+  if (/^(checkbox|radio|range|color|file)$/.test(e.type)) return '';
+  // neither a list nor a placeholder tells the width of its text: the text is measured
+  const list = e.tagName === 'SELECT';
+  const o = list ? e.options[e.selectedIndex] : null;
+  const t = list ? (o ? o.text : '') : e.value || e.placeholder;
+  const room = e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) - (list ? 18 : 0); // 18 — the arrow of a list
+  return t && wordW(e)(t) > room ? t : '';
+}
+/**
+ * A text cut with «…» always has its whole text in the hint: the hint is set when the pointer or the focus comes to the control, before the
+ * hint of the control itself (which stays on the next line). One rule for the lists, the fields and the lines of the whole program.
+ */
+function initCutHints() {
+  const on = ev => {
+    const e = ev.target;
+    if (!e || e.nodeType !== 1 || !e.matches || e.closest('svg, canvas')) return;
+    const own = e.dataset.cut !== undefined ? e.dataset.cut : e.getAttribute('title') || '';
+    const t = cutText(e);
+    if (t && !own.includes(t)) {
+      e.dataset.cut = own;
+      e.title = own ? `${t}\n${own}` : t;
+    } else if (e.dataset.cut !== undefined) {
+      if (own) e.title = own;
+      else e.removeAttribute('title');
+      delete e.dataset.cut;
+    }
+  };
+  document.addEventListener('pointerover', on, { passive: true });
+  document.addEventListener('focusin', on);
 }
 
 /** Wires the grid of the windows: the labels are measured when a window opens, changes its content or the window is resized. */
 function initDialogGrid() {
   if (typeof document === 'undefined' || !document.body || typeof MutationObserver === 'undefined') return;
+  initCutHints();
   let raf = 0;
   const ask = () => {
     if (!raf) raf = requestAnimationFrame(run);
@@ -176424,21 +176579,24 @@ function initTips() {
   tip.hidden = true;
   document.body.appendChild(tip);
   let cur = null;
+  /** The button gets its `title` back. */
+  const giveBack = () => {
+    if (cur && cur.dataset.tip != null && !cur.hasAttribute('title')) cur.setAttribute('title', cur.dataset.tip);
+    cur = null;
+  };
   const hide = () => {
     tip.classList.remove('on');
     tip.hidden = true;
-    if (cur) {
-      if (cur.dataset.tip != null && !cur.hasAttribute('title')) cur.setAttribute('title', cur.dataset.tip);
-      cur = null;
-    }
+    giveBack();
   };
   document.addEventListener('pointerover', ev => {
     if (ev.pointerType === 'touch') return;
     const b = ev.target.closest && ev.target.closest(TIP_SEL);
     if (!b || b === cur) return;
-    hide();
+    // from a button to the next one the plaque stays shown and only moves: it does not fade out and in again
     const text = b.getAttribute('title') || b.dataset.tip;
-    if (!text) return;
+    if (!text) return hide();
+    giveBack();
     b.dataset.tip = text;
     b.removeAttribute('title');
     cur = b;
@@ -176463,7 +176621,8 @@ function initTips() {
     tip.classList.add('on');
   });
   document.addEventListener('pointerout', ev => {
-    if (cur && !(ev.relatedTarget && cur.contains(ev.relatedTarget))) hide();
+    const to = ev.relatedTarget;
+    if (cur && !(to && (cur.contains(to) || (to.closest && to.closest(TIP_SEL))))) hide();
   });
   document.addEventListener('pointerdown', hide, true);
   window.addEventListener('blur', hide);
@@ -176480,7 +176639,9 @@ function initFlash() {
       b.classList.remove('kflash');
       void b.offsetWidth;
       b.classList.add('kflash');
-      setTimeout(() => b.classList.remove('kflash'), 320);
+      // a second press restarts the flash: the timer of the first one must not cut it
+      clearTimeout(b.__flash);
+      b.__flash = setTimeout(() => b.classList.remove('kflash'), 320);
     },
     true
   );
@@ -177036,19 +177197,37 @@ function revealEase() {
 }
 
 /**
+ * Stops the circle that is on its way and remembers where it stood (`el.__rvFrom`: radius, centre, box), so that the next revealCircle of
+ * the same turn goes on from there instead of jumping to the end or to the start.
+ * @param {HTMLElement} el the panel
+ */
+function stopReveal(el) {
+  if (!el || !el.__rv) return;
+  const m = /circle\((\S+) at (\S+) (\S+)\)/.exec(getComputedStyle(el).clipPath || '');
+  if (m)
+    el.__rvFrom = { r: parseFloat(m[1]), x: parseFloat(m[2]), y: parseFloat(m[3]), box: el.getBoundingClientRect() };
+  try {
+    el.__rv.cancel();
+  } catch (_) {}
+  el.__rv = null;
+}
+
+/** The shortest movement of a circle that is turned back on its way, ms. */
+const TURN_MS = 120;
+
+/**
  * Animates `el` as a circle that grows (`opening`) or shrinks (not `opening`) around the centre of `anchor` (an element, a
  * rect or anything with getBoundingClientRect). The radius reaches the farthest corner, so the panel ends up whole and the
- * final state carries no clip-path. When the shrink is over, `done()` is called (it hides the panel). With reduced motion,
- * a hidden element or no Web Animations support nothing is animated and `done()` is called at once. `ms` — own length (the drop-down
- * lists use `--t-pop`). Returns the animation or null.
+ * final state carries no clip-path. When the shrink is over, `done()` is called (it hides the panel); while it lasts the panel is kept
+ * visible whatever its classes say. A press in the middle of the movement turns it back from the radius it has reached, in the share of the
+ * time that is left. With reduced motion, a hidden element or no Web Animations support nothing is animated and `done()` is called at
+ * once. `ms` — own length (the drop-down lists use `--t-pop`); `r0` — the smallest radius (a card whose own button must stay in view).
+ * Returns the animation or null.
  */
-function revealCircle(el, anchor, opening, done, ms) {
-  if (el && el.__rv) {
-    try {
-      el.__rv.cancel();
-    } catch (_) {}
-    el.__rv = null;
-  }
+function revealCircle(el, anchor, opening, done, ms, r0 = 0) {
+  stopReveal(el);
+  const from = el && el.__rvFrom;
+  if (el) el.__rvFrom = null;
   const end = () => {
     if (!opening && done) done();
   };
@@ -177061,16 +177240,31 @@ function revealCircle(el, anchor, opening, done, ms) {
   const x = Math.round(cx - r.left),
     y = Math.round(cy - r.top);
   const R = Math.ceil(Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y))) + 2;
-  const c0 = `circle(0px at ${x}px ${y}px)`,
+  const c0 = `circle(${r0}px at ${x}px ${y}px)`,
     c1 = `circle(${R}px at ${x}px ${y}px)`;
-  const an = el.animate(opening ? [{ clipPath: c0 }, { clipPath: c1 }] : [{ clipPath: c1 }, { clipPath: c0 }], {
-    duration: ms || revealMs(),
-    easing: revealEase(),
-    fill: opening ? 'none' : 'forwards'
-  });
+  let start = opening ? c0 : c1,
+    dur = ms || revealMs();
+  // the same box turned back on its way; a list that has moved to another button starts anew
+  const same =
+    from && ['left', 'top', 'width', 'height'].every(k => Math.abs(from.box[k] - r[k]) < 2) && isFinite(from.r);
+  if (same) {
+    const r1 = Math.max(r0, Math.min(R, from.r));
+    start = `circle(${r1}px at ${from.x}px ${from.y}px)`;
+    dur = Math.max(TURN_MS, dur * Math.min(1, Math.abs((opening ? R : r0) - r1) / Math.max(1, R - r0)));
+  }
+  const an = el.animate(
+    opening
+      ? [{ clipPath: start }, { clipPath: c1 }]
+      : [
+          { clipPath: start, visibility: 'visible' },
+          { clipPath: c0, visibility: 'visible' }
+        ],
+    // the first frame can fall a hair before the start of the animation: without the backward fill the whole panel would flash in it
+    { duration: dur, easing: revealEase(), fill: opening ? 'backwards' : 'both' }
+  );
   el.__rv = an;
   an.onfinish = () => {
-    el.__rv = null;
+    if (el.__rv === an) el.__rv = null;
     if (!opening) {
       done && done();
       try {
@@ -177079,6 +177273,17 @@ function revealCircle(el, anchor, opening, done, ms) {
     }
   };
   return an;
+}
+
+/**
+ * Runs `fn` when a drop-down list is out of sight: at once when it is hidden, else at the end of its shrink (the content of a list must not
+ * go while the list is still seen: it would collapse). Opening the list again forgets the call.
+ * @param {HTMLElement} el the list
+ * @param {Function} fn what to do then
+ */
+function whenHidden(el, fn) {
+  if (el && el.__closing) el.__after = fn;
+  else fn();
 }
 
 /** The length of the reveal of a drop-down list in ms (`--t-pop`, 280 by default). */
@@ -177251,7 +177456,7 @@ function pressAnchor() {
  * shows it: the `hidden` property of this element is replaced by one that, set to false, shows the list and grows a circle from the button
  * pressed a moment ago (from the point of the click for a context menu), and, set to true, shrinks the circle and sets the attribute only
  * at the end. The getter answers `true` at once while the list shrinks, so the callers see it closed; a list shrinking takes no pointer
- * (class `rv-closing`) and opening it again at once cancels the shrink. With reduced motion or no animation support nothing changes.
+ * (class `rv-closing`) and opening it again at once turns the shrink back. With reduced motion or no animation support nothing changes.
  */
 function popReveal(el) {
   if (!el || el.__popRv || !el.animate || typeof HTMLElement === 'undefined') return;
@@ -177263,6 +177468,9 @@ function popReveal(el) {
     el.classList.remove('rv-closing');
     d.set.call(el, true);
     menuDrop(el);
+    const fn = el.__after;
+    el.__after = null;
+    if (fn) fn();
   };
   Object.defineProperty(el, 'hidden', {
     configurable: true,
@@ -177278,12 +177486,12 @@ function popReveal(el) {
         revealCircle(el, el.__rvA, false, () => el.__closing && finishHide(), popMs());
         return;
       }
+      el.__after = null;
       const steady = !d.get.call(el) && !el.__closing && !el.__rv;
       if (el.__closing) {
         el.__closing = false;
         el.classList.remove('rv-closing');
-        if (el.__rv) el.__rv.cancel();
-        el.__rv = null;
+        stopReveal(el);
       }
       d.set.call(el, false);
       if (steady) return;
@@ -177324,36 +177532,107 @@ function initPopReveal() {
     });
 }
 
+/** The elements inside `el` that can be seen, with their opacity now. @param {HTMLElement} el @returns {Map<Element, number>} */
+function shownIn(el) {
+  const m = new Map();
+  for (const k of el.querySelectorAll('*'))
+    if (!k.ownerSVGElement && k.getClientRects().length) m.set(k, parseFloat(getComputedStyle(k).opacity));
+  return m;
+}
+
 /**
- * Changes the state of a box (`change()` toggles the classes) and animates its size from the old to the new one while its content
- * fades in (the bottom panel unfolds and folds, docs/UI-LAYOUT.md). The box is positioned by its edge, so it grows from it and the field
- * does not move. With reduced motion, no animation support or an unchanged size `change()` just runs.
+ * Changes the state of a box (`change()` toggles the classes) and animates its size from the old to the new one; what appears in it fades
+ * in, what stays is not touched (the bottom panel unfolds and folds, the command history grows, docs/UI-LAYOUT.md). The box is
+ * positioned by its edge, so it grows from it and the field does not move. A second call on the way goes on from the size it finds; the
+ * size at the end is kept in `el.__mbTo` (see settledRect). `host` — the panel that grows together with the box inside it: its size at
+ * the end is kept in the same way. With reduced motion, no animation support or an unchanged size
+ * `change()` just runs.
  */
-function morphBox(el, change, ms) {
-  if (!el || !el.animate || reducedMotion()) return change();
+function morphBox(el, change, ms, host) {
+  if (!el || !el.animate || reducedMotion() || (host && host.__mb)) return change();
   const a = el.getBoundingClientRect();
+  const old = shownIn(el);
+  // the movement on the way is taken off before the new size is measured (it would give the size of this moment for the size at the end)
+  if (el.__mb) {
+    el.__mb.forEach(x => {
+      x.onfinish = x.oncancel = null;
+      x.cancel();
+    });
+    morphEnd(el);
+  }
   change();
   const b = el.getBoundingClientRect();
   if (a.width < 2 || (Math.abs(a.width - b.width) < 1 && Math.abs(a.height - b.height) < 1)) return;
-  if (el.__mb) el.__mb.forEach(x => x.cancel());
   const dur = ms || popMs();
   const ease = revealEase();
   el.style.overflow = 'hidden';
+  el.__mbTo = b;
+  if (host) {
+    host.__mbTo = host.getBoundingClientRect();
+    el.__mbHost = host;
+  }
+  const free = { minHeight: '0px', maxHeight: 'none', boxSizing: 'border-box' }; // the limits of the new state must not stop the size on its way
   const box = el.animate(
     [
-      { width: a.width + 'px', height: a.height + 'px' },
-      { width: b.width + 'px', height: b.height + 'px' }
+      { width: a.width + 'px', height: a.height + 'px', ...free },
+      { width: b.width + 'px', height: b.height + 'px', ...free }
     ],
-    { duration: dur, easing: ease }
+    { duration: dur, easing: ease, fill: 'backwards' }
   );
-  const kids = [...el.children].map(k =>
-    k.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur, easing: 'ease-out' })
-  );
-  el.__mb = [box, ...kids];
-  box.onfinish = box.oncancel = () => {
-    el.style.overflow = '';
-    el.__mb = null;
+  const fades = [];
+  const walk = p => {
+    for (const k of p.children) {
+      if (!k.getClientRects().length) continue;
+      const to = parseFloat(getComputedStyle(k).opacity),
+        was = old.has(k) ? old.get(k) : 0;
+      if (was < to - 0.01)
+        fades.push(k.animate([{ opacity: was }, { opacity: to }], { duration: dur, easing: ease, fill: 'backwards' }));
+      else if (k.tagName !== 'svg') walk(k);
+    }
   };
+  walk(el);
+  el.__mb = [box, ...fades];
+  box.onfinish = box.oncancel = () => morphEnd(el);
+}
+
+/** The end of a morphBox: no inline style and no marks are left. @param {HTMLElement} el the box */
+function morphEnd(el) {
+  el.style.overflow = '';
+  if (!el.getAttribute('style')) el.removeAttribute('style');
+  el.__mb = null;
+  el.__mbTo = null;
+  if (el.__mbHost) el.__mbHost.__mbTo = null;
+  el.__mbHost = null;
+}
+
+/**
+ * The box of an element as it will be when its movement is over: the end size of a morphBox and the end of a running CSS transition of
+ * `transform` (a move). Whoever keeps clear of a moving panel aims at this place, not at the place of the moment.
+ * @param {HTMLElement} el the element
+ * @returns {{left:number, top:number, right:number, bottom:number, width:number, height:number}}
+ */
+function settledRect(el) {
+  if (el.__mbTo) return el.__mbTo;
+  const r = el.getBoundingClientRect();
+  const an = el.getAnimations ? el.getAnimations().find(x => x.transitionProperty === 'transform') : null;
+  if (!an || !window.DOMMatrix) return r;
+  const kf = an.effect.getKeyframes();
+  try {
+    const now = new window.DOMMatrix(getComputedStyle(el).transform),
+      to = new window.DOMMatrix(kf[kf.length - 1].transform);
+    const dx = to.m41 - now.m41,
+      dy = to.m42 - now.m42;
+    return {
+      left: r.left + dx,
+      right: r.right + dx,
+      top: r.top + dy,
+      bottom: r.bottom + dy,
+      width: r.width,
+      height: r.height
+    };
+  } catch (_) {
+    return r;
+  }
 }
 
 // ===== ui/rot-widget.js =====
@@ -177365,6 +177644,7 @@ function morphBox(el, change, ms) {
  * buttons «⟲ 90°», «⟳ 90°» and «по линии». It only calls the helpers of ui/screen-rotate.js, so the command ПОВОРОТЭКРАНА
  * and the widget share one path. Hidden in 3D, in the specification and on a sheet outside an active window.
  */
+
 
 
 
@@ -177388,7 +177668,9 @@ const RW_ICON = {
 let rwRoot,
   rwNeedle,
   rwVal,
-  rwKey = '';
+  rwKey = '',
+  /** The lift over the bottom dock now, px (CSS `--rwUp`: a part of the transform, it moves with the shift from the right panel). */
+  rwUp = 0;
 
 /** True when the widget belongs to the current view: a plan (alone or beside 3D), or an active viewport window of a sheet. */
 function rwWanted() {
@@ -177396,15 +177678,26 @@ function rwWanted() {
   if (docView.vp != null || docView.ms) return false;
   return sceneState.viewMode === 'plan' || sceneState.viewMode === 'split';
 }
-/** Moves the widget above the bottom dock when both would share the corner (a narrow field or an open right panel). */
+/** What the widget gives way to, from the bottom up: the bottom panel, the command line over it and the row of actions of the selected object (tablet). */
+const rwBelow = () => [$('#dock'), $('#cmdline'), $('#selBar')].filter(e => e && !e.hidden && e.offsetHeight);
+/** Moves the widget above the bottom panel and the row of actions when they would share the corner (a narrow field or an open right panel). */
 function rwAvoidDock() {
-  const dock = $('#dock');
-  rwRoot.style.bottom = '';
-  if (!dock || document.documentElement.dataset.form === 'phone') return;
-  const r = rwRoot.getBoundingClientRect(),
-    d = dock.getBoundingClientRect();
-  if (r.left < d.right && r.right > d.left && r.bottom > d.top)
-    rwRoot.style.bottom = `${Math.round(window.innerHeight - d.top + 8)}px`;
+  let up = 0;
+  if (document.documentElement.dataset.form !== 'phone') {
+    // the places at the end of the movement: the right panel may be opening and the bottom panel unfolding at this moment
+    const r = settledRect(rwRoot),
+      foot = r.bottom + rwUp,
+      h = r.bottom - r.top;
+    for (const el of rwBelow()) {
+      const d = settledRect(el);
+      if (r.left < d.right && r.right > d.left && foot - up > d.top - 1 && foot - up - h < d.bottom)
+        up = Math.round(foot - d.top + 8);
+    }
+  }
+  if (up === rwUp) return;
+  rwUp = up;
+  if (up) rwRoot.style.setProperty('--rwUp', up + 'px');
+  else rwRoot.style.removeProperty('--rwUp');
 }
 /** Redraws the widget from the current angle and view; cheap, runs on a timer and after clicks. */
 function rwUpdate() {
@@ -177413,14 +177706,13 @@ function rwUpdate() {
   if (!show) return;
   const inWin = winRotGet() != null;
   const d = degOf(curAngle());
-  const dock = $('#dock');
   const key = [
     d,
     inWin,
     viewAng(),
     window.innerWidth,
     window.innerHeight,
-    dock && dock.offsetHeight,
+    rwBelow().map(e => e.offsetHeight),
     $('#app').className
   ].join('|');
   if (key === rwKey) return;
@@ -177501,6 +177793,10 @@ function initRotWidget() {
     }
   };
   window.addEventListener('resize', () => ((rwKey = ''), rwUpdate()));
+  // the panels beside it: the widget starts with them, not at the next turn of the timer
+  if (typeof MutationObserver !== 'undefined')
+    for (const e of [app, $('#dock')])
+      if (e) new MutationObserver(rwUpdate).observe(e, { attributes: true, attributeFilter: ['class'] });
   const timer = setInterval(rwUpdate, 150);
   if (timer && timer.unref) timer.unref();
   rwUpdate();
@@ -182277,23 +182573,6 @@ const asmLibReady = pt => {
   const m = asmRecOf(pt);
   return m ? (libModelReady(m.id) ? 1 : 2) : 0;
 };
-/** The two ports of a part that lie on one line and look apart (the run of a tee, a coupling, a pipe), or null: [id1, id2]. */
-function asmThru(kit, pt) {
-  const ps = kit.ports(pt);
-  let best = null,
-    bd = -0.98;
-  for (let i = 0; i < ps.length; i++)
-    for (let j = i + 1; j < ps.length; j++) {
-      const dd = asmDot(ps[i].d, ps[j].d);
-      // look apart and stand on one line
-      const off = Math.hypot(...asmCross(asmSub(ps[j].p, ps[i].p), ps[i].d));
-      if (dd < bd && off < 1) {
-        bd = dd;
-        best = [ps[i].id, ps[j].id];
-      }
-    }
-  return best;
-}
 /** The unit direction of the axis of a straight part from its port a to its port b (null for a part without the two ends). */
 function asmAxisOf(kit, pt, a = 'a', b = 'b') {
   const ps = kit.ports(pt);
@@ -182346,8 +182625,6 @@ function asmCutLens(L, lens) {
   }
   return { pieces, joints };
 }
-/** The map «shift by the vector d». */
-const asmShiftBy = d => ({ pt: p => [p[0] + d[0], p[1] + d[1], p[2] + d[2]], vec: v => v });
 /** The distance between two points. */
 const asmGap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 /** The distance between the ports a and b of a part (0 when one is missing). */
@@ -182627,10 +182904,10 @@ function asmSetLen0(sys, c, id, len, o) {
   Object.assign(pt.prm, spec.prm, { len });
   const q1 = kit.ports(pt);
   const K1 = q1.find(q => q.id === keep);
-  asmXf(kit, pt, asmShiftBy([K0.p[0] - K1.p[0], K0.p[1] - K1.p[1], K0.p[2] - K1.p[2]]));
+  asmXf(kit, pt, asmShift([K0.p[0] - K1.p[0], K0.p[1] - K1.p[1], K0.p[2] - K1.p[2]]));
   const G1 = kit.ports(pt).find(q => q.id === go);
   const dv = [G1.p[0] - G0.p[0], G1.p[1] - G0.p[1], G1.p[2] - G0.p[2]];
-  if (!loop) for (const t of tail) asmXf(kit, asmPart(c, t), asmShiftBy(dv));
+  if (!loop) for (const t of tail) asmXf(kit, asmPart(c, t), asmShift(dv));
   const msgs = asmFixLinks(kit, c);
   if (o.to && !asmLinkOf(c, o.to) && !asmLinkOf(c, { part: id, port: go })) {
     const T = asmPortPos(kit, c, o.to);
@@ -182696,7 +182973,7 @@ function asmBranch0(sys, c, id, t, tee, o) {
   // (it is the same pipe cut shorter: its stock length and its socket stay)
   Object.assign(P.prm, { len: lenP, cut: true });
   const b1 = kit.ports(P).find(q => q.id === 'b');
-  asmXf(kit, P, asmShiftBy([qb.p[0] - b1.p[0], qb.p[1] - b1.p[1], qb.p[2] - b1.p[2]]));
+  asmXf(kit, P, asmShift([qb.p[0] - b1.p[0], qb.p[1] - b1.p[1], qb.p[2] - b1.p[2]]));
   // the tee on the end a of the old piece
   c.parts.push(T);
   let r = asmConnect(kit, c, { part: T.id, port: toB.id }, { part: id, port: 'a' });
@@ -187365,7 +187642,6 @@ function rwReason(C, ch, rd, starts, leaf, stat) {
   const { R } = C;
   const S = starts[0];
   const L = ch.Q.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - ch.Q[i][0], p[1] - ch.Q[i][1]), 0);
-  const where = S.tee ? 'врезки' : S.own ? 'соседней детали' : 'стояка';
   if (stat.clash) {
     const h = stat.clash,
       p = [0, 1, 2].map(k => (h.b.a[k] + h.b.b[k]) / 2);
@@ -187517,11 +187793,6 @@ function asmDo(e, fn) {
 /** The raw meshes of the parts by the key of their content (asmPartMeshes): the last ASM_MESH_MAX kinds, the oldest goes first. */
 const ASM_MESH = new Map();
 const ASM_MESH_MAX = 400;
-/** The determinant of the axes r of a part (negative — a mirrored part). */
-const asmDet3 = r =>
-  r[0][0] * (r[1][1] * r[2][2] - r[1][2] * r[2][1]) -
-  r[0][1] * (r[1][0] * r[2][2] - r[1][2] * r[2][0]) +
-  r[0][2] * (r[1][0] * r[2][1] - r[1][1] * r[2][0]);
 /**
  * The raw meshes of the part pt of the assembly of the system Y and the key of their content: a local part (Y.local, or every part without
  * Y.build) is built in its own axes — at the origin, the axes r replaced by the unit ones (the third one turned over for a mirrored part, so the
@@ -187533,7 +187804,7 @@ const asmDet3 = r =>
  * @returns {{key:string, meshes:object[]}}
  */
 function asmPartMeshes(Y, pt, loc) {
-  const flip = loc && asmDet3(pt.r) < 0;
+  const flip = loc && asmDet(pt.r) < 0;
   const q = loc
     ? {
         ...pt,
@@ -187582,7 +187853,7 @@ function asmBuild3(e) {
     // the placement: the axes of the assembly (turned by rot about z, shifted to p, z) times the axes of the part (column-major 4×4)
     let m;
     if (loc) {
-      const f = asmDet3(pt.r) < 0 ? -1 : 1;
+      const f = asmDet(pt.r) < 0 ? -1 : 1;
       const col = (v, k) => [c * v[0] * k - s * v[1] * k, s * v[0] * k + c * v[1] * k, v[2] * k, 0];
       m = [...col(pt.r[0], 1), ...col(pt.r[1], 1), ...col(pt.r[2], f), ...W.pt(pt.p), 1];
     } else m = [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, e.p.x, e.p.y, e.z || 0, 1];
@@ -187686,8 +187957,6 @@ function asmPtGap(a, b, c) {
       : Math.max(0, Math.min(1, ((c[0] - a[0]) * ab[0] + (c[1] - a[1]) * ab[1] + (c[2] - a[2]) * ab[2]) / l2));
   return Math.hypot(c[0] - a[0] - ab[0] * t, c[1] - a[1] - ab[1] * t, c[2] - a[2] - ab[2] * t);
 }
-/** The docking record of the port ref { part, port } of an assembly, or undefined. */
-const asmDockOf = (e, ref) => (e.ext || []).find(x => x.part === ref.part && x.port === ref.port);
 /**
  * Docks the free port ref { part, port } of an assembly with the port portName of the element entId (a fixture, a riser, another assembly): the docking is
  * kept by the id and the name, not by the place. Returns { ok, msgs } (the geometry is not changed: the caller brings the port to its place).
@@ -197122,12 +197391,6 @@ function buildWin3(e) {
   const mb = MB(P3);
   const { dOut, dIn, x0, x1, z0: fz0, z1: fz1, fw, mw } = M;
   const half = (dOut + dIn) / 2;
-  const ring = (a0, a1, b0, b1, w_, da, db, col) => {
-    mb.box(a0, da, b0, a1, db, b0 + w_, col);
-    mb.box(a0, da, b1 - w_, a1, db, b1, col);
-    mb.box(a0, da, b0 + w_, a0 + w_, db, b1 - w_, col);
-    mb.box(a1 - w_, da, b0 + w_, a1, db, b1 - w_, col);
-  };
   const twoTone = fn => {
     fn(dOut, half, c.colOut);
     fn(half, dIn, c.colIn);
@@ -197997,15 +198260,9 @@ function rlinksW() {
 function rlinkProvider(sys, fn) {
   PROV[sys] = fn;
 }
-/** The levels sorted from the lowest. */
-function lvSortedAll() {
-  return LV()
-    .list.slice()
-    .sort((a, b) => a.z - b.z);
-}
 /** The level just above (dir = 1) or below (dir = −1) the level id, or null. */
 function lvNeighbour(id, dir) {
-  const s = lvSortedAll(),
+  const s = lvSorted(),
     i = s.findIndex(l => l.id === id);
   return i < 0 ? null : s[i + dir] || null;
 }
@@ -198068,11 +198325,6 @@ function rlinkAt(lvId, id, ch) {
   return rlinks().filter(l =>
     [l.a, l.b].some(r => r.lv === lvId && r.id === id && (ch == null || r.ch == null || r.ch === ch))
   );
-}
-/** The other end of a link as seen from the ref (lv, id, ch). */
-function rlinkPeer(l, lvId, id, ch) {
-  const mine = r => r.lv === lvId && r.id === id && (ch == null || r.ch == null || r.ch === ch);
-  return mine(l.a) ? l.b : mine(l.b) ? l.a : null;
 }
 /** The end of a link resolved by the provider of its system: { …provider data, ref, lv (the level) } or null. */
 function rlinkEnd(l, which) {
@@ -200724,16 +200976,6 @@ function addFeature(e, f) {
 function solidTouch(e) {
   EV.delete(e.id);
 }
-/** Summary for tests / panels. */
-function solidInfo(e) {
-  const Q = solidCalc(e);
-  return {
-    mass: Q.mass,
-    parts: Q.parts.map(p => ({ mat: p.mat, V: p.V, kg: p.kg, A: p.A, sheets: p.sheets })),
-    faces: Q.faces.length,
-    cR
-  };
-}
 
 // ===== blocks/building/structure/steel-profiles.js =====
 /**
@@ -202366,9 +202608,6 @@ const nearestMark = (T, w) =>
       .map(Number)
       .reduce((a, k) => (Math.abs(k - w) < Math.abs(a - w) ? k : a), 50)
   ];
-/** Cache key part of the frame drawings: which of the models are loaded (the drawing changes when one arrives). */
-const frameModelsKey = () =>
-  [...Object.values(FRAME_MODELS), ...Object.values(PS_BY_W), ...Object.values(PN_BY_W)].map(id => profileReady(id));
 /** Web width of the model of a mark (outer, from the drawing): ПС 50 → 50, 65 → 65, 75 → 74, 100 → 99; ПН 51 / 65 / 75 / 100. */
 const WEB = {
   'gp-ps-50x50': 50,
@@ -204408,26 +204647,6 @@ function wnFrame(e) {
 function wnDepth(e, w = byId(e.host)) {
   return w ? clamp(+e.d || 0, 5, Math.max(5, w.th - 12.5)) : +e.d || 0;
 }
-/** The niches of a wall in the form of wallNiches (walls.js): the wall is cut there, a framed wall is framed round it. */
-function userWallNiches(w) {
-  const out = [];
-  for (const e of S.ents) {
-    if (e.type !== 'wniche' || e.host !== w.id) continue;
-    out.push({
-      x0: e.t - e.w / 2,
-      x1: e.t + e.w / 2,
-      z0: +e.z || 0,
-      z1: (+e.z || 0) + e.h,
-      side: e.side,
-      depth: wnDepth(e, w),
-      raw: +e.d,
-      n: `Ниша ${fmt(e.w)}×${fmt(e.h)}×${fmt(e.d)}`,
-      id: e.id,
-      user: true
-    });
-  }
-  return out;
-}
 /** Inner surfaces of a niche (mm²): back, reveals (2 sides, top, bottom), front edges (corner bead). */
 function wnAreas(e) {
   const d = wnDepth(e);
@@ -206172,23 +206391,6 @@ function wallRectLocal(w, L) {
   ];
 }
 
-/** Half-plane clip of a local polygon: keeps f(p) ≥ 0. */
-function clipF(poly, f) {
-  const out = [];
-  for (let i = 0; i < poly.length; i++) {
-    const a = poly[i],
-      b = poly[(i + 1) % poly.length];
-    const fa = f(a),
-      fb = f(b);
-    if (fa >= 0) out.push(a);
-    if (fa >= 0 !== fb >= 0) {
-      const k = fa / (fa - fb);
-      out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]);
-    }
-  }
-  return out;
-}
-
 /**
  * The band of a layer in the outline of a wall: between the nominal places y0 and y1 across the wall (as the layers
  * of the type lie, from −th / 2 to th / 2). In a wedge wall the band follows the real planes of the layer.
@@ -206205,8 +206407,8 @@ function wallBand(w, lp, y0, y1) {
   const lo = y0 <= -W.th / 2 + 0.01 ? null : q => q[1] - W.yn(y0, q[0]),
     hi = y1 >= W.th / 2 - 0.01 ? null : q => W.yn(y1, q[0]) - q[1];
   let p = lp;
-  if (lo) p = clipF(p, lo);
-  if (hi) p = clipF(p, hi);
+  if (lo) p = clipHP(p, lo);
+  if (hi) p = clipHP(p, hi);
   return p;
 }
 
@@ -302846,8 +303048,6 @@ const PRINT_INK = '#4a4f55',
   PRINT_NARROW = 0.8;
 /** Quarter-turn-free normalisation of a turn: degrees in 0…359 (an integer, so that planks of one direction share a group). */
 const rotN = r => (((Math.round(+r || 0) % 360) + 360) % 360) | 0;
-/** True for a plain finish name. */
-const finOk = f => !!FIN_MODES[f];
 /**
  * A descriptor of a surface: kind k, finish fin (the default of the kind when absent), the turn rot of the texture (degrees),
  * the period sz [mm, mm] when it is not the default of the kind, pic — the reference of an own picture (S.x.pics), lab — a
@@ -303880,8 +304080,6 @@ function catSwatch(cat) {
   return C.max ? `linear-gradient(90deg,${hsl(C.lo)},${hsl(C.hi)})` : hsl(C.lo.map((v, i) => (v + C.hi[i]) / 2));
 }
 
-const wcDevPw = d =>
-  d && d.type === 'dev' ? (d.pw != null && d.pw !== '' && isFinite(+d.pw) ? +d.pw : (DEVK[d.kind] || {}).pw || 0) : 0;
 const wcPk = p => 'p' + Math.round(p.x / 20) + ':' + Math.round(p.y / 20);
 
 const WL = { v: -1, m: new Map() };
@@ -303966,17 +304164,17 @@ function buildLoads(out) {
       for (const f of adj.get(n) || []) st.push(other(f, n));
     }
     let P = 0;
-    for (const d of devs) P += wcDevPw(d);
+    for (const d of devs) P += devPw(d);
     return P;
   };
   const grpP = new Map();
   for (const d of S.ents)
-    if (d.type === 'dev' && d.group != null && visible(d)) grpP.set(d.group, (grpP.get(d.group) || 0) + wcDevPw(d));
+    if (d.type === 'dev' && d.group != null && visible(d)) grpP.set(d.group, (grpP.get(d.group) || 0) + devPw(d));
   for (const e of edges) {
     const da = dist.get(e.a),
       db = dist.get(e.b);
     let P;
-    if (da == null && db == null) P = grpP.get(e.w.group) || Math.max(wcDevPw(nodeDev(e.a)), wcDevPw(nodeDev(e.b)));
+    if (da == null && db == null) P = grpP.get(e.w.group) || Math.max(devPw(nodeDev(e.a)), devPw(nodeDev(e.b)));
     else P = behind(e, da == null ? e.b : db == null ? e.a : da <= db ? e.a : e.b);
     // a split cable: its heaviest part is its load
     out.set(e.w.id, Math.max(out.get(e.w.id) || 0, P));
@@ -304661,7 +304859,6 @@ function ceilShadowGaps(e, pts) {
 
 /* ---------- edge runs ---------- */
 const CE = { ver: -1, m: new Map() };
-const ceilTopOf = e => (+e.z || 0) + (e.kind === 'gkl' ? ceilTh(e) : 0);
 /** Top of the space over a ceiling: the slab bottom (z + gap). */
 const ceilSlabZ = e => (+e.z || 0) + Math.max(0, +e.gap || 0);
 /** Top of a niche: the highest of the ceilings that touch it plus its depth. */
@@ -305144,15 +305341,6 @@ function evrFind(q) {
     .toLowerCase();
   return EVR_PROFILES.filter(p => !t || p.art.toLowerCase().includes(t) || p.name.toLowerCase().includes(t));
 }
-/** The library profile of an article typed by the user («1.50.162», «1.50.130f»), or undefined. */
-const evrByArt = s =>
-  EVR_PROFILES.find(
-    p =>
-      p.art.toLowerCase() ===
-      String(s || '')
-        .trim()
-        .toLowerCase()
-  );
 /** SVG miniature of a section (X from the wall to the right, Y from the ceiling down; the wall and the ceiling are drawn as lines; a molding stands upright, only the wall is drawn); w, h — box in px. */
 function evrThumb(p, w = 56, h = 40) {
   if (p.zone === 'wall') {
@@ -305988,6 +306176,9 @@ function panelPlan(F, sa, sb, da, db, seg, bev = null) {
  *   kerf on every cut edge, the piece may be shifted and turned 180°, a square tile also 90°).
  * Output — the cut tiles (sheets) with the pieces placed in them, the leftovers that go to waste, the waste area.
  */
+
+
+/** Bounding box of a polygon of [x, y] points: { x0, y0, x1, y1, w, h }. */
 const lcBox = q => {
   let x0 = Infinity,
     y0 = Infinity,
@@ -306010,24 +306201,6 @@ const lcArea = q => {
   }
   return Math.abs(a) / 2;
 };
-/** Convex hull, CCW. */
-function lcHull(P_) {
-  const p = P_.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  if (p.length < 3) return p;
-  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-  const lo = [],
-    up = [];
-  for (const q of p) {
-    while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop();
-    lo.push(q);
-  }
-  for (let i = p.length - 1; i >= 0; i--) {
-    const q = p[i];
-    while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop();
-    up.push(q);
-  }
-  return lo.slice(0, -1).concat(up.slice(0, -1));
-}
 /** True when two convex polygons are at least `gap` apart (separating axis test). */
 function lcApart(A, B, gap) {
   for (const P_ of [A, B])
@@ -306204,10 +306377,10 @@ function cutLayout(pieces, opt) {
       let placed = false;
       for (const sh of sheets) {
         for (const rot of rots) {
-          const q = lcHull(lcTurn(p.loc, rot, W, H));
+          const q = cutHull(lcTurn(p.loc, rot, W, H));
           // parts of one tile in their own places (a tile cut by a slope line or an opening) always go together
           const sib = it => p.orig != null && it.piece.orig === p.orig && it.rot === rot;
-          if (sh.items.every(it => sib(it) || lcApart(lcHull(it.poly), q, k))) {
+          if (sh.items.every(it => sib(it) || lcApart(cutHull(it.poly), q, k))) {
             sh.items.push({ piece: p, poly: lcTurn(p.loc, rot, W, H), rot });
             p.sheet = sh.n;
             p.rot = rot;
@@ -310600,8 +310773,7 @@ function hwPlace(b, o) {
 const INK = '#1d1d1d',
   MET = '#dfe4ea',
   MET2 = '#b9c1ca',
-  HWI_ACC = '#d0451b',
-  BLU = '#2a6fdb';
+  HWI_ACC = '#d0451b';
 /** Line in the local box. */
 const hl = (x1, y1, x2, y2, w = 0.9, c = INK, d = '') =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
@@ -313069,7 +313241,6 @@ function sheetChecks(c, R = sheetParts(c)) {
 let SHF = null;
 /** Opens the parts editor of an own item: parts, presets, hinges, own hardware. done() after every change. */
 function openSheetEditor(e, done) {
-  const c = e.cfg;
   let dlg = $('#shdlg');
   if (!dlg || !SHF || !SHF.win)
     SHF = {
@@ -313908,6 +314079,7 @@ function tzFront(M, p, H, cups, hdl) {
  */
 
 
+
 /** The draughting type of the sheets (GOST 2.304 type B, italic 75°): the embedded font of the program first. */
 const GOST_FONT =
   'font-family="GOST type B, ISOCPEUR, GOST 2.304, Arial Narrow, Arial, sans-serif" font-style="italic"';
@@ -314073,17 +314245,6 @@ function crossT(loops, px, py, dx, dy) {
     }
   return ts.sort((p, q) => p - q);
 }
-/** Inside a set of loops by the even-odd rule. */
-function gInsideEO(loops, x, y) {
-  let c = false;
-  for (const P of loops)
-    for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
-      const [xi, yi] = P[i],
-        [xj, yj] = P[j];
-      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
-    }
-  return c;
-}
 /** Intervals [a, b] of a minus the intervals of b (both sorted, not overlapping in themselves). */
 function minusIv(A, B) {
   const out = [];
@@ -314175,7 +314336,7 @@ function gHatch(loops, kind, o = {}) {
       const t = -Math.PI / 2 + (i / n) * (Math.PI / 2);
       const x = cx + r * Math.cos(t),
         y = cy + r * Math.sin(t);
-      if (gInsideEO(loops, x, y) && !gInsideEO(holes, x, y)) run.push([x, y]);
+      if (insideEO(loops, x, y) && !insideEO(holes, x, y)) run.push([x, y]);
       else flush();
     }
     flush();
@@ -314295,19 +314456,6 @@ const SPEC_COLS = [
 
 
 
-/** Breaks a text into lines of at most n characters on spaces. */
-function tzWrap(s, n) {
-  const out = [];
-  let cur = '';
-  for (const w of String(s).split(/\s+/)) {
-    if (cur && (cur + ' ' + w).length > n) {
-      out.push(cur);
-      cur = w;
-    } else cur = cur ? cur + ' ' + w : w;
-  }
-  if (cur) out.push(cur);
-  return out;
-}
 /** A size as written on the sheet: one decimal at most, decimal comma. */
 const tzNum = v => String(Math.round(v * 10) / 10).replace('.', ',');
 /** A dimension with the value as it is (one decimal), not rounded to millimetres as `dimS` writes it. */
@@ -314391,7 +314539,7 @@ function viewSvg(V, x0, y0, boxW, boxH) {
   const X = x => ox + x * k,
     Y = y => oy + ph - y * k;
   let s = svgR(ox, oy, pw, ph, 0.5, '#fff');
-  tzWrap(V.name, 58)
+  gWrap(V.name, 58)
     .slice(0, 2)
     .forEach((l, i, arr) => (s += svgT(x0, y0 - 4 - (arr.length - 1 - i) * 4.2, l, 3.4)));
   for (const m of V.marks || []) {
@@ -314532,10 +314680,10 @@ function nodePrims(prims, X, Y, k, g) {
 function nodeSvg(D, x0, y0, cw, ch) {
   const N = D.node;
   let s = '';
-  tzWrap(`${D.no ? D.no + '. ' : ''}${N.title}`, 44)
+  gWrap(`${D.no ? D.no + '. ' : ''}${N.title}`, 44)
     .slice(0, 2)
     .forEach((l, i) => (s += svgT(x0, y0 + 3 + i * 3.4, l, 2.6)));
-  const nl_ = (N.notes || []).flatMap(l => tzWrap(l, 56));
+  const nl_ = (N.notes || []).flatMap(l => gWrap(l, 56));
   const ML = 13,
     MR = N.inset ? 2 : 12,
     MT = 10,
@@ -314705,7 +314853,7 @@ function tzNodeCell(D, x0, y0, cw, ch) {
 function detailSvg(D, x0, y0, cw, ch) {
   const F = D.b.feats;
   let s = '';
-  const head = tzWrap(`${D.no ? D.no + '. ' : ''}${D.b.title}`, 44);
+  const head = gWrap(`${D.no ? D.no + '. ' : ''}${D.b.title}`, 44);
   head.slice(0, 2).forEach((l, i) => (s += svgT(x0, y0 + 3 + i * 3.4, l, 2.6)));
   if (!F.length) return s + svgT(x0, y0 + 11, 'присадка и размеры: ' + HW_TBD, 2.4);
   const ext = f =>
@@ -314789,7 +314937,7 @@ function tableSvg(rows, x, y, w, title = 'Фурнитура') {
   }
   let yy = y + 5;
   for (const r of rows) {
-    const lines = tzWrap(r.name + (r.note ? ' — ' + r.note : ''), Math.floor((cols[2][1] - 2) / 1.25));
+    const lines = gWrap(r.name + (r.note ? ' — ' + r.note : ''), Math.floor((cols[2][1] - 2) / 1.25));
     const h = Math.max(1, lines.length) * 3.3 + 1.6;
     cx = x;
     const cell = [r.no, r.art || HW_TBD, null, r.qty];
@@ -314857,7 +315005,7 @@ function tzSheet(S) {
   s += svgT(305, y, 'Примечания', 3);
   y += 4;
   for (const n of S.notes)
-    for (const l of tzWrap('• ' + n, 62)) {
+    for (const l of gWrap('• ' + n, 62)) {
       if (y < 228) s += svgT(305, y, l, 2.3);
       y += 3.2;
     }
@@ -314866,7 +315014,7 @@ function tzSheet(S) {
     if (y < 228) s += svgT(305, y, 'Уточнить:', 2.6, 'start', 'fill="#d0451b"');
     y += 3.4;
     for (const t of todo)
-      for (const l of tzWrap('• ' + t, 62)) {
+      for (const l of gWrap('• ' + t, 62)) {
         if (y < 228) s += svgT(305, y, l, 2.2);
         y += 3.1;
       }
@@ -314880,7 +315028,7 @@ function tzSheet(S) {
   s += svgT(25, 270, 'Источники размеров:', 2.4);
   let sy = 273.2;
   for (const t of src)
-    for (const l of tzWrap('— ' + t, 105)) {
+    for (const l of gWrap('— ' + t, 105)) {
       if (sy < 290) s += svgT(25, sy, l, 2);
       sy += 2.6;
     }
@@ -314895,7 +315043,7 @@ function tzList(S, mat) {
   s += svgT(28, y, 'Примечания', 3);
   y += 4;
   for (const n of S.notes)
-    for (const l of tzWrap('• ' + n, 110)) {
+    for (const l of gWrap('• ' + n, 110)) {
       s += svgT(28, y, l, 2.3);
       y += 3.2;
     }
@@ -315862,11 +316010,6 @@ function afRecSection(flow, vmax, hmax, shape) {
     for (const [w, h] of AF_RECT) if (h === hh && (w * h) / 1e6 >= A) return { shape: 'rect', w, hh };
   const big = AF_RECT[AF_RECT.length - 1];
   return { shape: 'rect', w: big[0], hh: hs.length ? hs[hs.length - 1] : big[1] };
-}
-/** Value of the section select of a duct: «160» or «400x200» when it is in the standard rows, else '' (own size). */
-function afSecStd(e) {
-  if (e.shape === 'rect') return AF_RECT.some(r => r[0] === +e.w && r[1] === +e.hh) ? `${e.w}x${e.hh}` : '';
-  return AF_RND.includes(+e.d) ? String(e.d) : '';
 }
 
 /**
@@ -317839,16 +317982,6 @@ const ductJointsKey = e =>
     )
   );
 
-/** The polyline from arc length s on (the part before s is dropped). */
-function cutFrom(path, s) {
-  let left = s;
-  for (let i = 1; i < path.length; i++) {
-    const l = jv.len(jv.sub(path[i], path[i - 1]));
-    if (left < l) return [jv.add(path[i - 1], jv.mul(jv.unit(jv.sub(path[i], path[i - 1])), left)), ...path.slice(i)];
-    left -= l;
-  }
-  return path.slice(-2);
-}
 /**
  * One end of a flexible duct, the path starting at the joint. Returns the path with the end made ready, the clamp
  * { a, b, r }, the extra parts [{ a, b, r, tag }] and ext — the length of the overlap segment put in front of the path.
@@ -320422,11 +320555,6 @@ function cadAdd(cad, e, block) {
   if (e.t === 'text') extAdd(cad, e.p[0] + e.h * (e.s || '').length * 0.7, e.p[1] + e.h);
   return e;
 }
-function cadBlock(cad, name, base = [0, 0]) {
-  name = cadName(name, 'B');
-  if (!cad.blocks.has(name)) cad.blocks.set(name, { name, base, ents: [] });
-  return name;
-}
 /** Moves every model-space entity by (dx, dy). */
 function cadShift(cad, dx, dy) {
   const mv = p => {
@@ -322455,6 +322583,7 @@ const mMul = (m, n) => [
 const mApply = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
 
 /* ---------- clipping (even-odd over any set of polygons) ---------- */
+/** Inside a set of loops of [x, y] points by the even-odd rule. */
 function insideEO(polys, x, y) {
   let c = false;
   for (const P of polys)
@@ -324653,7 +324782,6 @@ function writeDWG(cad) {
   const G = cadGraph(cad);
   const { H } = G;
   let next = G.seed;
-  const nh = () => next++;
   const vxCtl = H.vxCtl;
   const objs = [];
   const add = o => objs.push(o);
@@ -324870,7 +324998,6 @@ function writeDWG(cad) {
   });
 
   /* ---- blocks: records, BLOCK/ENDBLK entities and their contents ---- */
-  const entObjs = []; // [blockRecordHandle, list of entity objects]
   const blockRec = (br, name, hb, he, layout, ents, base, mode) => {
     const first = ents.length ? ents[0].h : 0,
       last = ents.length ? ents[ents.length - 1].h : 0;
@@ -328815,7 +328942,6 @@ function alnGauss(A, b) {
 }
 /** Levenberg–Marquardt over the residual of the model from q0 within the bounds of the lengths; wr — the weight of the change. Returns q. */
 function alnLM(M, q0, wr, iters) {
-  const n = M.dofs.length;
   const clamp = q =>
     q.map((v, i) =>
       M.fix && M.fix.has(i) ? 0 : M.dofs[i].k === 'len' ? Math.max(M.dofs[i].lo, Math.min(M.dofs[i].hi, v)) : v
@@ -339481,11 +339607,6 @@ function netPoeLoads(G) {
   }
   return m;
 }
-/** Text of the ports in use of a device for the panel, e.g. «3 из 8», or '' for a device without LAN ports. */
-function netPortsText(G, e) {
-  const cap = netPorts(e);
-  return cap > 0 ? `${G.ports.get(e.id) || 0} из ${cap}` : '';
-}
 
 // ===== blocks/network/spec-network.js =====
 /**
@@ -342184,10 +342305,6 @@ const sfTag = e =>
       : e.mat === 'ПП малошумный'
         ? 'ПП малошумный'
         : 'ПП';
-/** Turn mode of a sewer pipe: 'x45' (two 45° bends, the default) or 'x87' (one 87.5° bend). */
-const sfitTurnMode = e => (e.sturn === 'x87' ? 'x87' : 'x45');
-/** Length mode of a sewer pipe: 'std' (the stock lengths) or 'one' (one length, 3000, cut to size). */
-const sfitLenMode = e => (e.slen === 'one' ? 'one' : 'std');
 /** The name of a pipe row of the specification: «Труба ПП канализационная DN50×1000»; POLO-KAL NG with a record: «Poloplast POLO-KAL NG 02023 Труба DN50 × 1000 с раструбом PKEM». */
 const sfitPipeName = (e, stock) => {
   const m = sfitSer(e) === 'polokal' ? pkPipeRec(e.d, stock) : null;
@@ -343424,8 +343541,7 @@ function sfitCorners(e) {
   const out = [];
   if (!sfitOn(e)) return out;
   for (const v of pipeModules(e).verts) if (v.els && v.ch) out.push({ q: v.q, u: v.u, v: v.v, ch: v.ch, stub: false });
-  const zs = pipeZ(e),
-    n = e.pts.length;
+  const zs = pipeZ(e);
   for (const en of pipeEnds(e)) {
     const q = portAt(en.p, 30, 'k');
     if (!q || !q.fix || q.rk || Math.abs(q.z - zs[en.i]) <= 2) continue;
@@ -347548,8 +347664,6 @@ const GOF = {
 const GOF_THR_D = { '1/2': 20.955, '3/4': 26.441, 1: 33.249, '1 1/4': 41.91 };
 /** The material name of the corrugated stainless pipe. */
 const GOF_MAT = 'Нержавеющая гофра';
-/** The thread name of the models («1/2″», «1 1/4″») by the inch name. */
-const gofThrName = t => t + '″';
 /** The nominal Ø of the pipe at which the catalogue has no row (Ø40): it takes the row of DN 32 scaled by the diameter; the fittings are not offered for it. */
 const GOF_BASE = 32;
 
@@ -348475,6 +348589,7 @@ function leakThin(e) {
 
 
 
+
 /** Kinds that sit in the run with two ports (the model is as long as the part, its flow along the run). */
 const MFARM_2 = [
   'evalve',
@@ -348809,20 +348924,16 @@ function mfPutCtrl(mb, it) {
   libModelPut(mb, m, ['body'], (x, y, z) => [it.C[0] + x, it.wy + y, it.C[2] - it.H / 2 + z]);
   return true;
 }
-/** Record of the leak sensor (lies on the floor) or null. */
-function armSensRec() {
-  return libModelsOf('plumbing', 'mfarm').find(r => r.meta && r.meta.kind === 'leaksens') || null;
-}
 /** Place of the leak sensor of a node with the leak module: { p (the middle of the bottom on the floor), w, d } — under the node, in front of the wall; null without a record. */
 function mfSensAt(g) {
-  const r = armSensRec();
+  const r = leakSensRec();
   if (!r) return null;
   return { p: [(g.xMin + g.xMax) / 2, 70 + r.meta.d / 2, 0], w: r.meta.w, d: r.meta.d };
 }
 /** Puts the leak sensor on the floor (false while not loaded). */
 function mfPutSens(mb, g) {
   const a = mfSensAt(g),
-    r = armSensRec(),
+    r = leakSensRec(),
     m = a && libModel(r.id);
   if (!m) return false;
   libModelPut(mb, m, ['body'], (x, y, z) => [a.p[0] + x, a.p[1] + y, a.p[2] + z]);
@@ -351658,11 +351769,6 @@ function fitReady(j) {
     if (!libModel(id)) ok = false;
   return ok;
 }
-/** Names of the models that a pipe of the site uses (for tests and the card). */
-function fitModelsOf(e) {
-  const s = fitAny(e) && fitSites().get(e.id);
-  return s ? s.jobs.map(j => j.m.id) : [];
-}
 /** Cuts a polyline (3D points) at the ends and at the cuts: returns the list of the remaining polylines. */
 function fitCutPath(pts, t0, t1, cuts) {
   const Ls = [0];
@@ -353289,8 +353395,7 @@ function pwIssues(e) {
 
 
 const PCHR = '#c9cdd1',
-  PDARK = '#1c1d1f',
-  PGREY = '#9aa1a9';
+  PDARK = '#1c1d1f';
 
 /** Solid of revolution about a vertical axis at (cx, cy): prof = [[r, z], ...]. */
 function plathe(mb, prof, cx, cy, col, N = 36) {
@@ -357766,14 +357871,6 @@ function batchCheck() {
   const live = new Set([...V3.objs.values()].map(o => o.obj));
   return [...B.chunks].map(([k, ck]) => [k, ck.items.length, why(ck, live)]);
 }
-/** Forgets everything built (the merged copies are freed). */
-function batchClear() {
-  for (const ck of B.chunks.values()) dropChunk(ck);
-  B.chunks.clear();
-  B.seen = new Set();
-  if (B.timer) clearTimeout(B.timer);
-  B.timer = 0;
-}
 /**
  * Starts the merged drawing for one frame: the chunks that are still as they were built are shown, their single meshes are put on a
  * layer the camera does not see. Call it just before the frame is drawn and call the returned function right after (a `finally`).
@@ -358463,10 +358560,6 @@ function capSolidInfo(parts) {
   let open = 0;
   for (const n of F.values()) if (n !== 0) open++;
   return { open, vol };
-}
-/** Number of open edges of a triangle soup (see capSolidInfo); 0 = a closed, consistently wound solid. Pure. */
-function openEdgeCount(parts) {
-  return capSolidInfo(parts).open;
 }
 /** The soup of a mesh for capSolidInfo (positions, index, world transform). */
 const partOf = m => {
@@ -361141,17 +361234,9 @@ function helpFor(t) {
   for (const it of helpLibDocs(t.docs)) out.push({ ...it, from: 'lib' });
   return out;
 }
-/** The number of the materials of an element, a position and the library together. */
-const helpCount = t => helpFor(t).length;
 /** Is it a PDF by its first bytes (`%PDF-`); the name and the declared type are not trusted. */
 const helpIsPdf = b =>
   !!b && b.length > 5 && b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46 && b[4] === 0x2d;
-/** Bytes → base64 text, in chunks (a big file does not overflow the stack). */
-function helpB64(bytes) {
-  let s = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-  return btoa(s);
-}
 /**
  * Reads a file for the help by its content: a PDF goes to the store of the files, a picture (PNG / JPEG / WebP, SVG is drawn into a PNG) to the store of the pictures.
  * Returns { ok, kind: 'file' | 'pic', ref, name, msg } — msg tells what was changed or why the file was refused (size, type).
@@ -361165,7 +361250,7 @@ async function helpReadFile(file) {
   const head = new Uint8Array(await file.slice(0, 700).arrayBuffer());
   if (helpIsPdf(head)) {
     const bytes = new Uint8Array(await file.arrayBuffer());
-    const ref = fileAdd('data:application/pdf;base64,' + helpB64(bytes), { name, size: bytes.length });
+    const ref = fileAdd('data:application/pdf;base64,' + picB64(bytes), { name, size: bytes.length });
     return ref ? { ok: true, kind: 'file', ref, name, msg: '' } : { ok: false, msg: `PDF «${name}» слишком тяжёлый` };
   }
   if (!picSniff(head)) return { ok: false, msg: `«${name}» — не PDF, PNG, JPEG, WebP или SVG` };
@@ -362953,7 +363038,6 @@ function csgFrame(n, o) {
   const v = csgCross(nn, u);
   return { o: o.slice(), u, v, n: nn };
 }
-const CSGV = { csgSub, csgDot, csgCross, csgLen };
 
 // ===== ui/hover-pill.js =====
 /**

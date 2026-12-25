@@ -9,7 +9,6 @@
  * specification row, the rows of the properties. air-units.js dispatches to it by the kind; rect-parts.js owns the
  * commands. The run of a part is along the local x, the width of a rectangular section across it (y), the height up (z).
  */
-import { fmt } from '../../core/geom.js';
 import {
   NV_BEND_RECT,
   NV_JOG_END,
@@ -904,7 +903,3 @@ export function rfBuild(mb, e, col, dark) {
     stub(mb, q, base, col, dark);
   }
 }
-/** A short text of the sections of a part for the specification of the spigots: «400×200». */
-const rfSecText = st;
-/** Label helper for others: number with thin spaces. */
-const rfFmt = fmt;

@@ -923,11 +923,6 @@ export function fitReady(j) {
     if (!libModel(id)) ok = false;
   return ok;
 }
-/** Names of the models that a pipe of the site uses (for tests and the card). */
-function fitModelsOf(e) {
-  const s = fitAny(e) && fitSites().get(e.id);
-  return s ? s.jobs.map(j => j.m.id) : [];
-}
 /** Cuts a polyline (3D points) at the ends and at the cuts: returns the list of the remaining polylines. */
 export function fitCutPath(pts, t0, t1, cuts) {
   const Ls = [0];

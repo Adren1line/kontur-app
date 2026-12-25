@@ -45,7 +45,7 @@ floor-outlets.js: напольные выходы — электрические
 | `devAt` | `src/blocks/routing/engineering-data.js` | agent (1), commands (1) |
 | `devCenter` | `src/blocks/routing/engineering-data.js` | electrical (1) |
 | `devF` | `src/blocks/routing/engineering-data.js` | plumbing (8), electrical (4), building (2), furniture (2), hvac (2), shell (1), view2d (1), view3d (1) |
-| `DEVK` | `src/blocks/routing/engineering-data.js` | electrical (21), hvac (9), samples (4), shell (3), agent (2), building (2), furniture (2), network (2), plumbing (2), commands (1), view2d (1), view3d (1) |
+| `DEVK` | `src/blocks/routing/engineering-data.js` | electrical (20), hvac (9), samples (4), shell (3), agent (2), building (2), furniture (2), network (2), plumbing (2), commands (1), view2d (1), view3d (1) |
 | `devR` | `src/blocks/routing/engineering-data.js` | electrical (1), view2d (1) |
 | `devS` | `src/blocks/routing/engineering-data.js` | plumbing (7), electrical (3), hvac (2), building (1), shell (1), view2d (1) |
 | `DUCT_INS` | `src/blocks/routing/engineering-data.js` | hvac (1) |
@@ -132,14 +132,14 @@ floor-outlets.js: напольные выходы — электрические
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/routing/asset-ports.js` | 162 | Connection anchors of catalogue elements made in the converter (modelling: water, drain, heating, gas, power, low-current, ventilation, condensate) |
-| `src/blocks/routing/engineering-data.js` | 316 | Engineering reference data: cables, breakers, laying methods, device kinds, groups, ventilation systems and ducts |
+| `src/blocks/routing/engineering-data.js` | 314 | Engineering reference data: cables, breakers, laying methods, device kinds, groups, ventilation systems and ducts |
 | `src/blocks/routing/floor-outlets.js` | 598 | Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes for 2…4 posts with any inserts (230 V sockets, RJ45, USB, TV, HDMI), pop-up so… |
-| `src/blocks/routing/flow-path.js` | 434 | «Путь и направление» сети: по выделенной трубе или проводу находит всю связную линию (трасса) и ориентирует её по топологии от источника к потребителям (или на… |
+| `src/blocks/routing/flow-path.js` | 432 | «Путь и направление» сети: по выделенной трубе или проводу находит всю связную линию (трасса) и ориентирует её по топологии от источника к потребителям (или на… |
 | `src/blocks/routing/group-phases.js` | 77 | The phases of the groups of the panel (TASK-ph1, owner 2026-12-20): with a three-phase input every single-phase group sits on L1, L2 or L3 |
 | `src/blocks/routing/index.js` | 59 | Публичный API блока routing; генерируется tools/imports.js — не править вручную |
 | `src/blocks/routing/panel-designations.js` | 71 | Position designations of the panel apparatus (ГОСТ 2.710, through numbering over the panel): one source for the single-line diagram and the list of the apparat… |
 
-Итого: 7 модулей, 1717 строк.
+Итого: 7 модулей, 1713 строк.
 <!-- auto:end -->
 
 ## Инварианты

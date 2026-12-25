@@ -38,19 +38,37 @@ function revealEase() {
 }
 
 /**
+ * Stops the circle that is on its way and remembers where it stood (`el.__rvFrom`: radius, centre, box), so that the next revealCircle of
+ * the same turn goes on from there instead of jumping to the end or to the start.
+ * @param {HTMLElement} el the panel
+ */
+export function stopReveal(el) {
+  if (!el || !el.__rv) return;
+  const m = /circle\((\S+) at (\S+) (\S+)\)/.exec(getComputedStyle(el).clipPath || '');
+  if (m)
+    el.__rvFrom = { r: parseFloat(m[1]), x: parseFloat(m[2]), y: parseFloat(m[3]), box: el.getBoundingClientRect() };
+  try {
+    el.__rv.cancel();
+  } catch (_) {}
+  el.__rv = null;
+}
+
+/** The shortest movement of a circle that is turned back on its way, ms. */
+const TURN_MS = 120;
+
+/**
  * Animates `el` as a circle that grows (`opening`) or shrinks (not `opening`) around the centre of `anchor` (an element, a
  * rect or anything with getBoundingClientRect). The radius reaches the farthest corner, so the panel ends up whole and the
- * final state carries no clip-path. When the shrink is over, `done()` is called (it hides the panel). With reduced motion,
- * a hidden element or no Web Animations support nothing is animated and `done()` is called at once. `ms` — own length (the drop-down
- * lists use `--t-pop`). Returns the animation or null.
+ * final state carries no clip-path. When the shrink is over, `done()` is called (it hides the panel); while it lasts the panel is kept
+ * visible whatever its classes say. A press in the middle of the movement turns it back from the radius it has reached, in the share of the
+ * time that is left. With reduced motion, a hidden element or no Web Animations support nothing is animated and `done()` is called at
+ * once. `ms` — own length (the drop-down lists use `--t-pop`); `r0` — the smallest radius (a card whose own button must stay in view).
+ * Returns the animation or null.
  */
-export function revealCircle(el, anchor, opening, done, ms) {
-  if (el && el.__rv) {
-    try {
-      el.__rv.cancel();
-    } catch (_) {}
-    el.__rv = null;
-  }
+export function revealCircle(el, anchor, opening, done, ms, r0 = 0) {
+  stopReveal(el);
+  const from = el && el.__rvFrom;
+  if (el) el.__rvFrom = null;
   const end = () => {
     if (!opening && done) done();
   };
@@ -63,16 +81,31 @@ export function revealCircle(el, anchor, opening, done, ms) {
   const x = Math.round(cx - r.left),
     y = Math.round(cy - r.top);
   const R = Math.ceil(Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y))) + 2;
-  const c0 = `circle(0px at ${x}px ${y}px)`,
+  const c0 = `circle(${r0}px at ${x}px ${y}px)`,
     c1 = `circle(${R}px at ${x}px ${y}px)`;
-  const an = el.animate(opening ? [{ clipPath: c0 }, { clipPath: c1 }] : [{ clipPath: c1 }, { clipPath: c0 }], {
-    duration: ms || revealMs(),
-    easing: revealEase(),
-    fill: opening ? 'none' : 'forwards'
-  });
+  let start = opening ? c0 : c1,
+    dur = ms || revealMs();
+  // the same box turned back on its way; a list that has moved to another button starts anew
+  const same =
+    from && ['left', 'top', 'width', 'height'].every(k => Math.abs(from.box[k] - r[k]) < 2) && isFinite(from.r);
+  if (same) {
+    const r1 = Math.max(r0, Math.min(R, from.r));
+    start = `circle(${r1}px at ${from.x}px ${from.y}px)`;
+    dur = Math.max(TURN_MS, dur * Math.min(1, Math.abs((opening ? R : r0) - r1) / Math.max(1, R - r0)));
+  }
+  const an = el.animate(
+    opening
+      ? [{ clipPath: start }, { clipPath: c1 }]
+      : [
+          { clipPath: start, visibility: 'visible' },
+          { clipPath: c0, visibility: 'visible' }
+        ],
+    // the first frame can fall a hair before the start of the animation: without the backward fill the whole panel would flash in it
+    { duration: dur, easing: revealEase(), fill: opening ? 'backwards' : 'both' }
+  );
   el.__rv = an;
   an.onfinish = () => {
-    el.__rv = null;
+    if (el.__rv === an) el.__rv = null;
     if (!opening) {
       done && done();
       try {
@@ -81,6 +114,17 @@ export function revealCircle(el, anchor, opening, done, ms) {
     }
   };
   return an;
+}
+
+/**
+ * Runs `fn` when a drop-down list is out of sight: at once when it is hidden, else at the end of its shrink (the content of a list must not
+ * go while the list is still seen: it would collapse). Opening the list again forgets the call.
+ * @param {HTMLElement} el the list
+ * @param {Function} fn what to do then
+ */
+export function whenHidden(el, fn) {
+  if (el && el.__closing) el.__after = fn;
+  else fn();
 }
 
 /** The length of the reveal of a drop-down list in ms (`--t-pop`, 280 by default). */
@@ -253,7 +297,7 @@ function pressAnchor() {
  * shows it: the `hidden` property of this element is replaced by one that, set to false, shows the list and grows a circle from the button
  * pressed a moment ago (from the point of the click for a context menu), and, set to true, shrinks the circle and sets the attribute only
  * at the end. The getter answers `true` at once while the list shrinks, so the callers see it closed; a list shrinking takes no pointer
- * (class `rv-closing`) and opening it again at once cancels the shrink. With reduced motion or no animation support nothing changes.
+ * (class `rv-closing`) and opening it again at once turns the shrink back. With reduced motion or no animation support nothing changes.
  */
 function popReveal(el) {
   if (!el || el.__popRv || !el.animate || typeof HTMLElement === 'undefined') return;
@@ -265,6 +309,9 @@ function popReveal(el) {
     el.classList.remove('rv-closing');
     d.set.call(el, true);
     menuDrop(el);
+    const fn = el.__after;
+    el.__after = null;
+    if (fn) fn();
   };
   Object.defineProperty(el, 'hidden', {
     configurable: true,
@@ -280,12 +327,12 @@ function popReveal(el) {
         revealCircle(el, el.__rvA, false, () => el.__closing && finishHide(), popMs());
         return;
       }
+      el.__after = null;
       const steady = !d.get.call(el) && !el.__closing && !el.__rv;
       if (el.__closing) {
         el.__closing = false;
         el.classList.remove('rv-closing');
-        if (el.__rv) el.__rv.cancel();
-        el.__rv = null;
+        stopReveal(el);
       }
       d.set.call(el, false);
       if (steady) return;
@@ -326,34 +373,105 @@ export function initPopReveal() {
     });
 }
 
+/** The elements inside `el` that can be seen, with their opacity now. @param {HTMLElement} el @returns {Map<Element, number>} */
+function shownIn(el) {
+  const m = new Map();
+  for (const k of el.querySelectorAll('*'))
+    if (!k.ownerSVGElement && k.getClientRects().length) m.set(k, parseFloat(getComputedStyle(k).opacity));
+  return m;
+}
+
 /**
- * Changes the state of a box (`change()` toggles the classes) and animates its size from the old to the new one while its content
- * fades in (the bottom panel unfolds and folds, docs/UI-LAYOUT.md). The box is positioned by its edge, so it grows from it and the field
- * does not move. With reduced motion, no animation support or an unchanged size `change()` just runs.
+ * Changes the state of a box (`change()` toggles the classes) and animates its size from the old to the new one; what appears in it fades
+ * in, what stays is not touched (the bottom panel unfolds and folds, the command history grows, docs/UI-LAYOUT.md). The box is
+ * positioned by its edge, so it grows from it and the field does not move. A second call on the way goes on from the size it finds; the
+ * size at the end is kept in `el.__mbTo` (see settledRect). `host` — the panel that grows together with the box inside it: its size at
+ * the end is kept in the same way. With reduced motion, no animation support or an unchanged size
+ * `change()` just runs.
  */
-export function morphBox(el, change, ms) {
-  if (!el || !el.animate || reducedMotion()) return change();
+export function morphBox(el, change, ms, host) {
+  if (!el || !el.animate || reducedMotion() || (host && host.__mb)) return change();
   const a = el.getBoundingClientRect();
+  const old = shownIn(el);
+  // the movement on the way is taken off before the new size is measured (it would give the size of this moment for the size at the end)
+  if (el.__mb) {
+    el.__mb.forEach(x => {
+      x.onfinish = x.oncancel = null;
+      x.cancel();
+    });
+    morphEnd(el);
+  }
   change();
   const b = el.getBoundingClientRect();
   if (a.width < 2 || (Math.abs(a.width - b.width) < 1 && Math.abs(a.height - b.height) < 1)) return;
-  if (el.__mb) el.__mb.forEach(x => x.cancel());
   const dur = ms || popMs();
   const ease = revealEase();
   el.style.overflow = 'hidden';
+  el.__mbTo = b;
+  if (host) {
+    host.__mbTo = host.getBoundingClientRect();
+    el.__mbHost = host;
+  }
+  const free = { minHeight: '0px', maxHeight: 'none', boxSizing: 'border-box' }; // the limits of the new state must not stop the size on its way
   const box = el.animate(
     [
-      { width: a.width + 'px', height: a.height + 'px' },
-      { width: b.width + 'px', height: b.height + 'px' }
+      { width: a.width + 'px', height: a.height + 'px', ...free },
+      { width: b.width + 'px', height: b.height + 'px', ...free }
     ],
-    { duration: dur, easing: ease }
+    { duration: dur, easing: ease, fill: 'backwards' }
   );
-  const kids = [...el.children].map(k =>
-    k.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur, easing: 'ease-out' })
-  );
-  el.__mb = [box, ...kids];
-  box.onfinish = box.oncancel = () => {
-    el.style.overflow = '';
-    el.__mb = null;
+  const fades = [];
+  const walk = p => {
+    for (const k of p.children) {
+      if (!k.getClientRects().length) continue;
+      const to = parseFloat(getComputedStyle(k).opacity),
+        was = old.has(k) ? old.get(k) : 0;
+      if (was < to - 0.01)
+        fades.push(k.animate([{ opacity: was }, { opacity: to }], { duration: dur, easing: ease, fill: 'backwards' }));
+      else if (k.tagName !== 'svg') walk(k);
+    }
   };
+  walk(el);
+  el.__mb = [box, ...fades];
+  box.onfinish = box.oncancel = () => morphEnd(el);
+}
+
+/** The end of a morphBox: no inline style and no marks are left. @param {HTMLElement} el the box */
+function morphEnd(el) {
+  el.style.overflow = '';
+  if (!el.getAttribute('style')) el.removeAttribute('style');
+  el.__mb = null;
+  el.__mbTo = null;
+  if (el.__mbHost) el.__mbHost.__mbTo = null;
+  el.__mbHost = null;
+}
+
+/**
+ * The box of an element as it will be when its movement is over: the end size of a morphBox and the end of a running CSS transition of
+ * `transform` (a move). Whoever keeps clear of a moving panel aims at this place, not at the place of the moment.
+ * @param {HTMLElement} el the element
+ * @returns {{left:number, top:number, right:number, bottom:number, width:number, height:number}}
+ */
+export function settledRect(el) {
+  if (el.__mbTo) return el.__mbTo;
+  const r = el.getBoundingClientRect();
+  const an = el.getAnimations ? el.getAnimations().find(x => x.transitionProperty === 'transform') : null;
+  if (!an || !window.DOMMatrix) return r;
+  const kf = an.effect.getKeyframes();
+  try {
+    const now = new window.DOMMatrix(getComputedStyle(el).transform),
+      to = new window.DOMMatrix(kf[kf.length - 1].transform);
+    const dx = to.m41 - now.m41,
+      dy = to.m42 - now.m42;
+    return {
+      left: r.left + dx,
+      right: r.right + dx,
+      top: r.top + dy,
+      bottom: r.bottom + dy,
+      width: r.width,
+      height: r.height
+    };
+  } catch (_) {
+    return r;
+  }
 }

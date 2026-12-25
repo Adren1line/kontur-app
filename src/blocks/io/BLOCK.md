@@ -25,7 +25,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/io/index.js` (30 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (58 из 88) используются только внутри блока.
+Точка входа блока — `src/blocks/io/index.js` (31 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (58 из 89) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -36,6 +36,7 @@
 | `saveCnc` | `src/blocks/io/cad-export.js` | furniture (1) |
 | `zipStore` | `src/blocks/io/cad-export.js` | furniture (1) |
 | `wallsFromSelection` | `src/blocks/io/cad-import.js` | shell (1) |
+| `insideEO` | `src/blocks/io/cad-record.js` | — |
 | `parseDXF` | `src/blocks/io/dxf.js` | shell (1) |
 | `exportCatalog` | `src/blocks/io/files.js` | shell (1) |
 | `exportProject` | `src/blocks/io/files.js` | shell (2) |
@@ -102,14 +103,14 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/io/asset-intake.js` | 56 | Models and attached files that come with a project file (.kontur, .json): they are checked (assetSanitize) and become models of the project only — not the cata… |
-| `src/blocks/io/cad-doc.js` | 376 | Neutral CAD document — the exchange model between Контур and DXF/DWG |
+| `src/blocks/io/cad-doc.js` | 371 | Neutral CAD document — the exchange model between Контур and DXF/DWG |
 | `src/blocks/io/cad-export.js` | 971 | Export to DWG (AutoCAD 2000) and DXF: the plan of a level or of all levels, the sheets, the furniture drawings, the drilling of the parts for CNC machines, the… |
 | `src/blocks/io/cad-graph.js` | 123 | Object graph of a drawing database built from a neutral CAD document (io/cad-doc.js): every table, record, dictionary, layout and entity gets a handle and an o… |
 | `src/blocks/io/cad-import.js` | 756 | Import of DWG and DXF drawings onto the plan |
-| `src/blocks/io/cad-record.js` | 678 | A stand-in for CanvasRenderingContext2D that records vector geometry into a CAD document |
+| `src/blocks/io/cad-record.js` | 679 | A stand-in for CanvasRenderingContext2D that records vector geometry into a CAD document |
 | `src/blocks/io/dwg-bits.js` | 425 | Bit-level primitives of the DWG format (R13–R2000): bit stream writer and reader, bit-coded numbers (BS, BL, BD, DD), modular chars/shorts, handle references,… |
 | `src/blocks/io/dwg-read.js` | 1037 | Reader of DWG files AutoCAD R2000 (AC1015) — the format Контур writes |
-| `src/blocks/io/dwg-write.js` | 885 | DWG writer, AutoCAD 2000 (AC1015) — the oldest version every current CAD opens and saves |
+| `src/blocks/io/dwg-write.js` | 883 | DWG writer, AutoCAD 2000 (AC1015) — the oldest version every current CAD opens and saves |
 | `src/blocks/io/dxf-read.js` | 432 | DXF reader (R12…2018, ASCII): layers, blocks and the model-space entities in a neutral list (the «xe» records io/cad-import.js expands into a CAD document — in… |
 | `src/blocks/io/dxf-write.js` | 491 | DXF writer, AutoCAD 2000 (AC1015) with the full set of tables, dictionaries and layouts, so the file opens without repair in AutoCAD, nanoCAD, BricsCAD, Компас… |
 | `src/blocks/io/dxf.js` | 220 | DXF import (profiles and drawings) |
@@ -118,14 +119,14 @@
 | `src/blocks/io/ifc-write.js` | 947 | IFC4 export: the model with its spatial structure (project → site → building → storeys from the levels), elements by IFC class with their geometry as solids (w… |
 | `src/blocks/io/ifc.js` | 1076 | IFC (STEP) parser for importing models |
 | `src/blocks/io/import.js` | 329 | Import dialog and file reading (IFC, glTF/GLB, OBJ) |
-| `src/blocks/io/index.js` | 10 | Публичный API блока io; генерируется tools/imports.js — не править вручную |
+| `src/blocks/io/index.js` | 11 | Публичный API блока io; генерируется tools/imports.js — не править вручную |
 | `src/blocks/io/inflate-limit.js` | 39 | Decompression with a limit (SEC-15): a file that unpacks into more than the limit or more than it declares is refused while it is being read, before the memory… |
 | `src/blocks/io/kontur-format.js` | 417 | Native .kontur file: chunked binary container with optional deflate |
 | `src/blocks/io/library.js` | 188 | The library as a whole: one file with every element of the catalogue (with models, anchors and parameters) — saved, loaded (added to the catalogue or replacing… |
 | `src/blocks/io/save-contents.js` | 94 | What goes into a project file beyond what is seen on the plan (SEC-13): before «Сохранить проект…» and «Экспорт проекта в JSON…» a window lists it — AR notes w… |
 | `src/blocks/io/svg-cad.js` | 546 | SVG drawings (furniture sheets, drilling maps, cutting maps — all drawn in sheet millimetres) → CAD document |
 
-Итого: 23 модулей, 10502 строк.
+Итого: 23 модулей, 10497 строк.
 <!-- auto:end -->
 
 ## Инварианты

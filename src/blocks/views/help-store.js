@@ -12,7 +12,7 @@ import { safeUrl } from '../../core/doc-sanitize.js';
 import { S } from '../../core/document.js';
 import { FILE_LIMIT, fileAdd, picAdd, picSniff } from './pic-store.js';
 import { addSheet, shCur } from './sheet-model.js';
-import { addPicItem, picFromFile } from './sheet-pic.js';
+import { addPicItem, picB64, picFromFile } from './sheet-pic.js';
 
 /** The kinds of the materials: key → the name shown. */
 export const HELP_KINDS = {
@@ -165,17 +165,9 @@ export function helpFor(t) {
   for (const it of helpLibDocs(t.docs)) out.push({ ...it, from: 'lib' });
   return out;
 }
-/** The number of the materials of an element, a position and the library together. */
-const helpCount = t => helpFor(t).length;
 /** Is it a PDF by its first bytes (`%PDF-`); the name and the declared type are not trusted. */
 const helpIsPdf = b =>
   !!b && b.length > 5 && b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46 && b[4] === 0x2d;
-/** Bytes → base64 text, in chunks (a big file does not overflow the stack). */
-function helpB64(bytes) {
-  let s = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-  return btoa(s);
-}
 /**
  * Reads a file for the help by its content: a PDF goes to the store of the files, a picture (PNG / JPEG / WebP, SVG is drawn into a PNG) to the store of the pictures.
  * Returns { ok, kind: 'file' | 'pic', ref, name, msg } — msg tells what was changed or why the file was refused (size, type).
@@ -189,7 +181,7 @@ export async function helpReadFile(file) {
   const head = new Uint8Array(await file.slice(0, 700).arrayBuffer());
   if (helpIsPdf(head)) {
     const bytes = new Uint8Array(await file.arrayBuffer());
-    const ref = fileAdd('data:application/pdf;base64,' + helpB64(bytes), { name, size: bytes.length });
+    const ref = fileAdd('data:application/pdf;base64,' + picB64(bytes), { name, size: bytes.length });
     return ref ? { ok: true, kind: 'file', ref, name, msg: '' } : { ok: false, msg: `PDF «${name}» слишком тяжёлый` };
   }
   if (!picSniff(head)) return { ok: false, msg: `«${name}» — не PDF, PNG, JPEG, WebP или SVG` };

@@ -11,8 +11,7 @@ import { esc } from '../uikit/index.js';
 const INK = '#1d1d1d',
   MET = '#dfe4ea',
   MET2 = '#b9c1ca',
-  HWI_ACC = '#d0451b',
-  BLU = '#2a6fdb';
+  HWI_ACC = '#d0451b';
 /** Line in the local box. */
 const hl = (x1, y1, x2, y2, w = 0.9, c = INK, d = '') =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${d ? ` stroke-dasharray="${d}"` : ''}/>`;

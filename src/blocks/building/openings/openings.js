@@ -289,7 +289,6 @@ export function prismXZ(mb, poly, y0, y1, colFace0, colFace1, colSide) {
 }
 
 /* ---------- element type ---------- */
-const OPCOL = '#c9b48a';
 XT.opening = {
   zLim: (e, k) => openingZLim(e, k),
   layer: 'Стены',

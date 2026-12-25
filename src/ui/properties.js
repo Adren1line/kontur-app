@@ -447,15 +447,19 @@ function titleSelects(root) {
  * @param {Element} root the properties panel
  */
 function fitLongLabels(root) {
+  // a word wider than the column: seen while the words are not allowed to break
+  root.classList.add('pg-measure');
   for (const dt of root.querySelectorAll('.props > dt')) {
     const nx = dt.nextElementSibling;
     if (!nx || nx.tagName !== 'DD') continue;
     dt.classList.remove('long');
     const h = dt.getBoundingClientRect().height;
     const lh = parseFloat(getComputedStyle(dt).lineHeight) || 16;
-    const long = h > 0 ? h > lh * 2.3 : (dt.textContent || '').trim().length > LONG_LABEL;
+    const long =
+      h > 0 ? h > lh * 2.3 || dt.scrollWidth > dt.clientWidth + 1 : (dt.textContent || '').trim().length > LONG_LABEL;
     if (long) dt.classList.add('long');
   }
+  root.classList.remove('pg-measure');
 }
 const LONG_LABEL = 24;
 /** Fields of a type that the panel of a phone always shows when nothing else is said: the first ones and the plain sizes. */

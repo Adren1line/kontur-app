@@ -399,8 +399,6 @@ export function save() {
   clearTimeout(saveT);
   saveT = setTimeout(flushSave, 400);
 }
-/** True while an autosave is waiting for its timer (a change was made less than 400 ms ago). */
-const savePending = () => saveT != null;
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
   // closing the tab must not lose an edit made in the last moments: the timer is skipped
   const urgent = () => {

@@ -284,7 +284,9 @@ export function initToolbar() {
     hideMenus();
     if (!was) {
       pop.hidden = false;
-      const r = $('#bOs').getBoundingClientRect();
+      // the button may be behind the «⋮» of the mode strip (layout.js smodesFit): the list opens over that button then
+      let r = $('#bOs').getBoundingClientRect();
+      if (!r.width && $('#smMore')) r = $('#smMore').getBoundingClientRect();
       pop.style.left = clamp(r.left - 160, 8, window.innerWidth - 560) + 'px';
     }
   };

@@ -159,7 +159,7 @@ Modify commands: mirror, scale, stretch, lengthen, match properties
 | `defineTools: stretch` | 494 | — | Растянуть |
 | `defineTools: lengthen` | 500 | — | Увеличить (изменить длину) |
 
-### src/blocks/drafting/modify.js (1225 строк)
+### src/blocks/drafting/modify.js (1223 строк)
 
 Modify toolkit: offset, arrays, trim/extend, fillet/chamfer, break/explode/join
 
@@ -169,37 +169,37 @@ Modify toolkit: offset, arrays, trim/extend, fillet/chamfer, break/explode/join
 | `offsetSide` | 80 | — |  |
 | `offsetDist` | 103 | — |  |
 | `mkOffset` | 110 | — |  |
-| `arrayCopies` | 178 | — |  |
-| `arrayPopup` | 250 | э | The array parameters panel: a floating window on the common frame (openWindow float; a bottom sheet on a phone), built on each call (shell 1) |
-| `mkArray` | 436 | э | (shell 2) |
-| `drawArrayPreview` | 460 | э | (view3d 1) |
-| `cutPrims` | 483 | — |  |
-| `hitsOn` | 499 | — |  |
-| `trimAt` | 504 | — |  |
-| `sg_near` | 613 | — |  |
-| `extendAt` | 617 | — |  |
-| `pickDraft` | 676 | — | Picking for the drafting commands: a wire / pipe / duct… comes as its polyline stand-in |
-| `modifyState` | 681 | э | Mutable state of this module that other modules read or change (shell 1) |
-| `mkCut` | 684 | — |  |
-| `lineOf` | 744 | — |  |
-| `cornerOf` | 761 | — |  |
-| `mkFillet` | 779 | — |  |
-| `addEntNoUndo` | 960 | э | (electrical 2, io 2, building 1) |
-| `mkBreak` | 968 | — |  |
-| `explodeEnts` | 1033 | — |  |
-| `mkExplode` | 1060 | — |  |
-| `asPath` | 1075 | — |  |
-| `joinEnts` | 1085 | — |  |
-| `mkJoin` | 1162 | — |  |
-| `defineTools: offset` | 1180 | — | Подобие: копия объекта со смещением на расстояние или через точку |
-| `defineTools: array` | 1185 | — | Массив: прямоугольный, круговой, по траектории |
-| `defineTools: trimx` | 1190 | — | Обрезать (Shift — удлинить) |
-| `defineTools: extend` | 1195 | — | Удлинить (Shift — обрезать) |
-| `defineTools: fillet` | 1200 | — | Сопряжение (скругление) |
-| `defineTools: chamfer` | 1205 | — | Фаска |
-| `defineTools: break` | 1210 | — | Разорвать в точке |
-| `defineTools: explode` | 1215 | — | Расчленить |
-| `defineTools: join` | 1220 | — | Соединить в полилинию |
+| `arrayCopies` | 177 | — |  |
+| `arrayPopup` | 249 | э | The array parameters panel: a floating window on the common frame (openWindow float; a bottom sheet on a phone), built on each call (shell 1) |
+| `mkArray` | 435 | э | (shell 2) |
+| `drawArrayPreview` | 459 | э | (view3d 1) |
+| `cutPrims` | 482 | — |  |
+| `hitsOn` | 498 | — |  |
+| `trimAt` | 503 | — |  |
+| `sg_near` | 611 | — |  |
+| `extendAt` | 615 | — |  |
+| `pickDraft` | 674 | — | Picking for the drafting commands: a wire / pipe / duct… comes as its polyline stand-in |
+| `modifyState` | 679 | э | Mutable state of this module that other modules read or change (shell 1) |
+| `mkCut` | 682 | — |  |
+| `lineOf` | 742 | — |  |
+| `cornerOf` | 759 | — |  |
+| `mkFillet` | 777 | — |  |
+| `addEntNoUndo` | 958 | э | (electrical 2, io 2, building 1) |
+| `mkBreak` | 966 | — |  |
+| `explodeEnts` | 1031 | — |  |
+| `mkExplode` | 1058 | — |  |
+| `asPath` | 1073 | — |  |
+| `joinEnts` | 1083 | — |  |
+| `mkJoin` | 1160 | — |  |
+| `defineTools: offset` | 1178 | — | Подобие: копия объекта со смещением на расстояние или через точку |
+| `defineTools: array` | 1183 | — | Массив: прямоугольный, круговой, по траектории |
+| `defineTools: trimx` | 1188 | — | Обрезать (Shift — удлинить) |
+| `defineTools: extend` | 1193 | — | Удлинить (Shift — обрезать) |
+| `defineTools: fillet` | 1198 | — | Сопряжение (скругление) |
+| `defineTools: chamfer` | 1203 | — | Фаска |
+| `defineTools: break` | 1208 | — | Разорвать в точке |
+| `defineTools: explode` | 1213 | — | Расчленить |
+| `defineTools: join` | 1218 | — | Соединить в полилинию |
 
 ### src/blocks/drafting/path-objects.js (158 строк)
 
@@ -237,7 +237,7 @@ The drafting tools on objects drawn through points (wires, pipes, ducts, profile
 | `uiHooks.phaseBtn` | 220 | — | → v3PhaseBtn |
 | `uiHooks.phaseCol3` | 224 | — | Colour of an element in the software 3D views (sheets): { c: [r, g, b], op } or null |
 
-### src/blocks/drafting/polyline.js (290 строк)
+### src/blocks/drafting/polyline.js (289 строк)
 
 Polylines with arc segments (bulges): geometry, sub-paths, the PLINE command
 
@@ -259,7 +259,7 @@ Polylines with arc segments (bulges): geometry, sub-paths, the PLINE command
 | `filletVertex` | 131 | в |  |
 | `chamferVertex` | 149 | в |  |
 | `mkPline` | 166 | э | The PLINE command (commands 1) |
-| `uiHooks.mkPline` | 290 | — | The PLINE command for the tools that draw polylines into their own data (the floor constructor): `uiHooks.mkPline({ sink })` |
+| `uiHooks.mkPline` | 289 | — | The PLINE command for the tools that draw polylines into their own data (the floor constructor): `uiHooks.mkPline({ sink })` |
 
 ### src/blocks/drafting/prims-xt.js (220 строк)
 

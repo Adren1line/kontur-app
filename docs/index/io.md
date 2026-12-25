@@ -12,7 +12,7 @@ Models and attached files that come with a project file (.kontur, .json): they a
 | `projectAssetsIn` | 21 | в | Takes the models of a project file (already unpacked; ASSETS — the models in the browser, a Map by id): returns { assets — to add, remap —… |
 | `projectRemapAssets` | 44 | в | Points the elements of a parsed project (all levels) at the renamed models and files of projectAssetsIn |
 
-### src/blocks/io/cad-doc.js (376 строк)
+### src/blocks/io/cad-doc.js (371 строк)
 
 Neutral CAD document — the exchange model between Контур and DXF/DWG
 
@@ -30,14 +30,13 @@ Neutral CAD document — the exchange model between Контур and DXF/DWG
 | `cadEntPts` | 174 | в | Points of an entity (for extents and bounding boxes) |
 | `finiteEnt` | 198 | — | True when every point is a finite number within ±1e12 (file units), a circle/arc has a positive finite radius and a text a finite height |
 | `cadAdd` | 204 | в | Adds an entity to model space (or to a block: cadAdd(cad, e, blockName)) |
-| `cadBlock` | 216 | — |  |
-| `cadShift` | 222 | в | Moves every model-space entity by (dx, dy) |
-| `cadMerge` | 258 | в | Copies all entities, layers, linetypes and blocks of `src` into `dst`, shifted by (dx, dy) |
-| `cadAscii` | 268 | в | ASCII-only text for DXF/DWG: non-ASCII characters as \U+XXXX (read by every AutoCAD version) |
-| `cadUnescape` | 279 | в | Decodes \U+XXXX and \M+NXXXX escapes, %%c/%%d/%%p and the MTEXT formatting codes to plain text |
-| `cp1251` | 299 | в | Windows-1251 bytes (for 8-bit DWG strings); characters outside the code page come out as \U+XXXX |
-| `un1251` | 356 | в | Decodes Windows-1251 bytes |
-| `cadSym` | 372 | в | Ø/°/± in AutoCAD notation for TEXT |
+| `cadShift` | 217 | в | Moves every model-space entity by (dx, dy) |
+| `cadMerge` | 253 | в | Copies all entities, layers, linetypes and blocks of `src` into `dst`, shifted by (dx, dy) |
+| `cadAscii` | 263 | в | ASCII-only text for DXF/DWG: non-ASCII characters as \U+XXXX (read by every AutoCAD version) |
+| `cadUnescape` | 274 | в | Decodes \U+XXXX and \M+NXXXX escapes, %%c/%%d/%%p and the MTEXT formatting codes to plain text |
+| `cp1251` | 294 | в | Windows-1251 bytes (for 8-bit DWG strings); characters outside the code page come out as \U+XXXX |
+| `un1251` | 351 | в | Decodes Windows-1251 bytes |
+| `cadSym` | 367 | в | Ø/°/± in AutoCAD notation for TEXT |
 
 ### src/blocks/io/cad-export.js (971 строк)
 
@@ -107,7 +106,7 @@ Import of DWG and DXF drawings onto the plan
 | `wallsFromLines` | 676 | — | Selected lines / polylines of an imported plan → walls |
 | `wallsFromSelection` | 728 | э | Command «Стены по линиям»: the selected lines of an imported plan become walls of the matching thickness (shell 1) |
 
-### src/blocks/io/cad-record.js (678 строк)
+### src/blocks/io/cad-record.js (679 строк)
 
 A stand-in for CanvasRenderingContext2D that records vector geometry into a CAD document
 
@@ -115,16 +114,16 @@ A stand-in for CanvasRenderingContext2D that records vector geometry into a CAD 
 |---|---|---|---|
 | `mMul` | 15 | — |  |
 | `mApply` | 23 | — |  |
-| `insideEO` | 26 | — |  |
-| `recClipSeg` | 37 | — | Parts of segment a→b inside the clip region: list of [t0, t1] |
-| `clipPolyline` | 69 | — | Polyline (points) clipped by every region of the stack → list of polylines |
-| `clipPolygon` | 109 | — | Sutherland–Hodgman of a polygon by one clip polygon (exact for convex clips) |
-| `bulgePts` | 145 | — | Arc from a bulge segment flattened (end point excluded) |
-| `flatSub` | 166 | — | Subpath (points + bulges) → plain points |
-| `lum` | 178 | — |  |
-| `cdist` | 179 | — |  |
-| `cadRecorder` | 182 | в | Creates the recording context |
-| `invert` | 671 | — |  |
+| `insideEO` | 27 | э | Inside a set of loops of [x, y] points by the even-odd rule |
+| `recClipSeg` | 38 | — | Parts of segment a→b inside the clip region: list of [t0, t1] |
+| `clipPolyline` | 70 | — | Polyline (points) clipped by every region of the stack → list of polylines |
+| `clipPolygon` | 110 | — | Sutherland–Hodgman of a polygon by one clip polygon (exact for convex clips) |
+| `bulgePts` | 146 | — | Arc from a bulge segment flattened (end point excluded) |
+| `flatSub` | 167 | — | Subpath (points + bulges) → plain points |
+| `lum` | 179 | — |  |
+| `cdist` | 180 | — |  |
+| `cadRecorder` | 183 | в | Creates the recording context |
+| `invert` | 672 | — |  |
 
 ### src/blocks/io/dwg-bits.js (425 строк)
 
@@ -157,7 +156,7 @@ Reader of DWG files AutoCAD R2000 (AC1015) — the format Контур writes
 | `cadSink` | 981 | в | Entity sink writing into a CAD document |
 | `xformSink` | 995 | в | Sink that transforms through an insertion (scale, rotation, base point); layer 0 takes the insert's layer |
 
-### src/blocks/io/dwg-write.js (885 строк)
+### src/blocks/io/dwg-write.js (883 строк)
 
 DWG writer, AutoCAD 2000 (AC1015) — the oldest version every current CAD opens and saves
 
@@ -167,7 +166,7 @@ DWG writer, AutoCAD 2000 (AC1015) — the oldest version every current CAD opens
 | `dS` | 64 | — |  |
 | `tblHead` | 66 | — | Common fields of a table record (name, flags) — its xref handle is the first reference |
 | `writeDWG` | 74 | в | Neutral CAD document → DWG bytes (Uint8Array) |
-| `dwgGuid` | 882 | — | A random GUID in braces |
+| `dwgGuid` | 880 | — | A random GUID in braces |
 
 ### src/blocks/io/dxf-read.js (432 строк)
 
@@ -276,7 +275,7 @@ Import dialog and file reading (IFC, glTF/GLB, OBJ)
 | `runImport` | 168 | — |  |
 | `initImport` | 324 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/io/index.js (10 строк)
+### src/blocks/io/index.js (11 строк)
 
 Публичный API блока io; генерируется tools/imports.js — не править вручную
 

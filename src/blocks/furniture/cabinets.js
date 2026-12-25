@@ -159,7 +159,6 @@ export function cabParts(c) {
   const inW = w - 2 * t - (sec - 1) * t;
   const sw = inW / sec;
   const front = c.doors || (c.fills || []).includes('drawers');
-  const dIn = d - (c.back === 'hdf' ? 0 : 0) - (front ? 0 : 0);
   add_('Боковина', h - lg, d, [0, 0, lg, t, d, h], 'Д1 2 мм');
   add_('Боковина', h - lg, d, [w - t, 0, lg, w, d, h], 'Д1 2 мм');
   add_('Крыша', w - 2 * t, d, [t, 0, h - t, w - t, d, h], 'Д1 2 мм');

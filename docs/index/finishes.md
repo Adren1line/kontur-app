@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/finishes/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/finishes/ceiling-edges.js (385 строк)
+### src/blocks/finishes/ceiling-edges.js (384 строк)
 
 What lies along the edges of a ceiling, and what follows from it: - corners of the outline: rounded, chamfered or notched (a quarter-circle cut out of an outer…
 
@@ -17,15 +17,14 @@ What lies along the edges of a ceiling, and what follows from it: - corners of t
 | `shadowTrims` | 136 | — | The shadow profiles of the ceiling drawn in the project (trims of the kind shadowC with a line) |
 | `ceilEdgeProfile` | 141 | в | The library profile that holds the edge a→b of a sheet (the edge after the gap): { back } — how far from the edge the body of the profile g… |
 | `ceilShadowGaps` | 155 | э | Edges along which a ceiling shadow profile runs move inward by the gap (the sheet stops short of the wall) (building 1) |
-| `ceilTopOf` | 195 | — |  |
-| `ceilSlabZ` | 197 | — | Top of the space over a ceiling: the slab bottom (z + gap) |
-| `nicheTop` | 199 | в | Top of a niche: the highest of the ceilings that touch it plus its depth |
-| `ceilNicheTaken` | 206 | в | True when a ceiling takes the niche of the curtain rail with this id (a board of a plasterboard ceiling closes it) |
-| `ceilRuns` | 215 | — | Runs along the outline of a ceiling: [{a, b, len, kind: 'wall' \| 'ceil' \| 'niche' \| 'free', o (the other ceiling), z0, z1 (a board to draw,… |
-| `ceilBoards` | 351 | э | Boards of a ceiling (free edges up to the slab, steps to the neighbour): [{a, b, inw, z0, z1, len}] (building 1) |
-| `ceilGroup` | 357 | э | Plasterboard ceilings joined into one frame with e (sorted by id; [e] when alone or separate) (building 1) |
-| `ceilJointLen` | 372 | э | Length of the edges a ceiling shares with the ceilings of its joint frame, m (building 1) |
-| `ceilBoardsMesh` | 380 | э | 3D boards as prisms (thickness th, inside the outline) into a mesh builder (building 1) |
+| `ceilSlabZ` | 196 | — | Top of the space over a ceiling: the slab bottom (z + gap) |
+| `nicheTop` | 198 | в | Top of a niche: the highest of the ceilings that touch it plus its depth |
+| `ceilNicheTaken` | 205 | в | True when a ceiling takes the niche of the curtain rail with this id (a board of a plasterboard ceiling closes it) |
+| `ceilRuns` | 214 | — | Runs along the outline of a ceiling: [{a, b, len, kind: 'wall' \| 'ceil' \| 'niche' \| 'free', o (the other ceiling), z0, z1 (a board to draw,… |
+| `ceilBoards` | 350 | э | Boards of a ceiling (free edges up to the slab, steps to the neighbour): [{a, b, inw, z0, z1, len}] (building 1) |
+| `ceilGroup` | 356 | э | Plasterboard ceilings joined into one frame with e (sorted by id; [e] when alone or separate) (building 1) |
+| `ceilJointLen` | 371 | э | Length of the edges a ceiling shares with the ceilings of its joint frame, m (building 1) |
+| `ceilBoardsMesh` | 379 | э | 3D boards as prisms (thickness th, inside the outline) into a mesh builder (building 1) |
 
 ### src/blocks/finishes/checks-finishes.js (216 строк)
 
@@ -70,7 +69,7 @@ Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling,
 | `EVROPLAST_ROWS` | 10 | в |  |
 | `EVROPLAST_ORN` | 18 | в | Ornament modules of the plinths with a relief (from OBJ, tools/evroplast-ornament.js): article → { period, step, v, f }; v — Int16 xyz (t a… |
 
-### src/blocks/finishes/evroplast.js (205 строк)
+### src/blocks/finishes/evroplast.js (196 строк)
 
 Library of cornice, plinth and molding sections of Evroplast (from DXF, tools/evroplast-profiles.js): read-only profiles of the kind «trim» that are not stored…
 
@@ -78,12 +77,11 @@ Library of cornice, plinth and molding sections of Evroplast (from DXF, tools/ev
 |---|---|---|---|
 | `EVR_PROFILES` | 17 | э | Profiles of the library (objects of the kind «trim» with the fields art, brand, series, h, d, len, mat, flex, url, src) (shell 1) |
 | `evrFind` | 45 | э | Library profiles whose article or name contains the text (case-insensitive); an empty text gives all of them (shell 1) |
-| `evrByArt` | 52 | — | The library profile of an article typed by the user («1.50.162», «1.50.130f»), or undefined |
-| `evrThumb` | 61 | э | SVG miniature of a section (X from the wall to the right, Y from the ceiling down; the wall and the ceiling are drawn as lines; a molding s… (shell 1) |
-| `evrInfoHtml` | 86 | э | HTML of the data of a library profile (article, series, size, length of a bar, material, link) for the properties panel and the window of p… (shell 1) |
-| `evrOrnament` | 110 | в | The ornament module of a library profile: { period, pos: Float32Array (t, X, Y in mm, three per vertex), idx: Uint16Array } or null; decode… |
-| `clipHalf` | 128 | — | Clips a convex polygon of [x, y, z, u, v…] points by the half-space s(point) ≥ 0 (s — a function of the point), interpolating all the numbe… |
-| `evrOrnamentAdd` | 149 | в | Adds the ornament of a plinth with a relief to the mesh builder: the module is repeated along every straight run of the path (from its star… |
+| `evrThumb` | 52 | э | SVG miniature of a section (X from the wall to the right, Y from the ceiling down; the wall and the ceiling are drawn as lines; a molding s… (shell 1) |
+| `evrInfoHtml` | 77 | э | HTML of the data of a library profile (article, series, size, length of a bar, material, link) for the properties panel and the window of p… (shell 1) |
+| `evrOrnament` | 101 | в | The ornament module of a library profile: { period, pos: Float32Array (t, X, Y in mm, three per vertex), idx: Uint16Array } or null; decode… |
+| `clipHalf` | 119 | — | Clips a convex polygon of [x, y, z, u, v…] points by the half-space s(point) ≥ 0 (s — a function of the point), interpolating all the numbe… |
+| `evrOrnamentAdd` | 140 | в | Adds the ornament of a plinth with a relief to the mesh builder: the module is repeated along every straight run of the path (from its star… |
 
 ### src/blocks/finishes/fergipps-db.js (11 строк)
 
@@ -227,18 +225,17 @@ Floor coverings of a floor zone (floorz.cover): materials with their standard fo
 | `coverChecks` | 1740 | э | (building 1) |
 | `uiHooks.floorCover` | 1787 | — |  |
 
-### src/blocks/finishes/layout-cut.js (280 строк)
+### src/blocks/finishes/layout-cut.js (265 строк)
 
 Cutting of tiles (wall tiles, floor tiles and porcelain, planks) for a layout: which tile each cut piece comes from, where in that tile it lies, and what goes…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `lcBox` | 16 | — | blocks/finishes/layout-cut |
-| `lcArea` | 29 | — |  |
-| `lcHull` | 39 | — | Convex hull, CCW |
-| `lcApart` | 57 | — | True when two convex polygons are at least `gap` apart (separating axis test) |
-| `lcTurn` | 87 | — | The local polygon turned in the tile: 0 / 90 / 180 / 270° |
-| `cutLayout` | 99 | в | Cuts the pieces |
+| `lcBox` | 19 | — | Bounding box of a polygon of [x, y] points: { x0, y0, x1, y1, w, h } |
+| `lcArea` | 32 | — |  |
+| `lcApart` | 42 | — | True when two convex polygons are at least `gap` apart (separating axis test) |
+| `lcTurn` | 72 | — | The local polygon turned in the tile: 0 / 90 / 180 / 270° |
+| `cutLayout` | 84 | в | Cuts the pieces |
 
 ### src/blocks/finishes/layout-view.js (720 строк)
 
@@ -274,7 +271,7 @@ Cutting of tiles (wall tiles, floor tiles and porcelain, planks) for a layout: w
 | `tilePicAction` | 669 | — | Own texture of a tile face (the buttons of the panel of a tile zone / a floor covering): «add» picks a picture file and puts it into the st… |
 | `initLayoutView` | 709 | э | Wires the module: the buttons «Раскладка детально» / «Начало…» in Properties (shell 1) |
 
-### src/blocks/finishes/mirrors.js (542 строк)
+### src/blocks/finishes/mirrors.js (540 строк)
 
 Mirror generator: shapes, frames, lighting, heating, mounting
 
@@ -285,11 +282,11 @@ Mirror generator: shapes, frames, lighting, heating, mounting
 | `mirrorFrame` | 148 | — |  |
 | `mirrorPerim` | 151 | — |  |
 | `mirrorBuild` | 161 | — |  |
-| `mirrorPower` | 248 | — |  |
-| `mirrorChecks` | 251 | в |  |
-| `XT.mirror` | 276 | — |  |
-| `mkMirrorObj` | 493 | — |  |
-| `defineTools: mirrorobj` | 534 | — | Зеркало-предмет (генератор): шаблон, форма, подсветка, сенсор на стене |
+| `mirrorPower` | 247 | — |  |
+| `mirrorChecks` | 250 | в |  |
+| `XT.mirror` | 275 | — |  |
+| `mkMirrorObj` | 491 | — |  |
+| `defineTools: mirrorobj` | 532 | — | Зеркало-предмет (генератор): шаблон, форма, подсветка, сенсор на стене |
 
 ### src/blocks/finishes/molding-editor.js (1182 строк)
 

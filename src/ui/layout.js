@@ -24,7 +24,7 @@ import { initDrum, initHScroll } from './hscroll.js';
 import { ICON, renderLayers, setLayerOn, toggleLayerLock } from './layers-panel.js';
 import { MENUS } from './menubar.js';
 import { initMotion } from './motion.js';
-import { menuFit, morphBox } from './reveal.js';
+import { menuFit, morphBox, popMs, revealCircle, whenHidden } from './reveal.js';
 import { renderIssues } from './side-panel.js';
 import { themeState } from './theme.js';
 import { hideMenus } from './toolbar.js';
@@ -127,8 +127,9 @@ function closeDropdowns() {
     const p = $(id);
     if (p) p.hidden = true;
   }
+  // the checks are taken out when the list is out of sight: without them the shrinking list would collapse to an empty strip
   const si = $('#secIss');
-  if (si) si.hidden = true;
+  if (si) whenHidden($('#issPop'), () => (si.hidden = true));
   document.querySelectorAll('.chip.open, .split.open').forEach(x => x.classList.remove('open'));
   POP.anchor = null;
 }
@@ -161,6 +162,7 @@ function popMenu(anchor, items, align) {
     if (it && it.a) it.a();
   };
   placeUnder(p, anchor, align);
+  p.scrollTop = 0;
   POP.anchor = anchor;
   const chip = anchor.closest('.chip');
   if (chip) chip.classList.add('open');
@@ -174,6 +176,7 @@ function popPanel(id, anchor, align, onOpen) {
   const p = $(id);
   if (onOpen) onOpen();
   placeUnder(p, anchor, align);
+  p.scrollTop = 0; // the list of the last time may have been scrolled: it opens from its head
   POP.anchor = anchor;
   const chip = anchor.closest('.chip');
   if (chip) chip.classList.add('open');
@@ -280,6 +283,47 @@ function newSheet() {
   if (n) n.click();
 }
 
+/* ---------- mode strip: what does not fit goes behind «⋮» ---------- */
+/** The items of the mode strip in their order (a mode with its list is one item); «⋮» and the items hidden by their owner are left out. */
+function modeItems() {
+  return [...$('#smodes').children].filter(e => e.id !== 'smMore' && !e.hidden);
+}
+/** Shows as many whole items of the mode strip as fit, the rest goes behind «⋮» (the same rule as mbarFit of the menu bar): no item is cut in the middle. */
+function smodesFit() {
+  const m = $('#smodes'),
+    more = $('#smMore');
+  if (!m || !more || !m.children) return;
+  const items = modeItems();
+  items.forEach(e => e.classList.remove('smoff'));
+  more.hidden = true;
+  if (formNow() === 'phone' || !m.clientWidth || m.scrollWidth <= m.clientWidth + 1) return;
+  more.hidden = false;
+  for (let i = items.length - 1; i > 0 && m.scrollWidth > m.clientWidth + 1; i--) items[i].classList.add('smoff');
+}
+/** Items of the «⋮» menu of the mode strip: the modes that did not fit, ticked when on; a press does what the button of the strip does. */
+function modeMoreItems() {
+  const out = [];
+  for (const e of modeItems().filter(x => x.classList.contains('smoff')))
+    for (const b of e.matches('button') ? [e] : e.querySelectorAll('button')) {
+      const caret = b.classList.contains('caret');
+      const fk = b.querySelector('.fk');
+      const n = caret
+        ? b.title || b.getAttribute('aria-label')
+        : [...b.childNodes]
+            .filter(t => t.nodeType === 3)
+            .map(t => t.textContent)
+            .join('')
+            .trim();
+      out.push({
+        n,
+        k: fk ? fk.textContent : '',
+        c: () => b.classList.contains('on'),
+        a: () => setTimeout(() => b.click(), 0)
+      });
+    }
+  return out;
+}
+
 /* ---------- dock ---------- */
 /** The form of the device now: phone, tablet or desk (from <html data-form>). */
 function formNow() {
@@ -374,7 +418,9 @@ function typeInCmd() {
 /** Switches the command history between the short and the tall view. */
 function toggleHist() {
   const dock = $('#dock');
-  if (dock) dock.classList.toggle('histbig');
+  if (!dock) return;
+  // the history itself grows: the command row under it stays in its place
+  morphBox($('#hist'), () => dock.classList.toggle('histbig'), 0, dock);
 }
 /** Shows or hides the mode strip at the bottom edge and remembers the choice. */
 function toggleStrip() {
@@ -470,7 +516,7 @@ function buildPhoneViews() {
     if (!b) return;
     const t = document.querySelector(`#views [data-v="${b.dataset.pv}"]`);
     if (t) t.click();
-    bar.classList.remove('fbopen');
+    setViewCard(bar, false);
   };
 }
 
@@ -485,6 +531,34 @@ function syncSideTog() {
   t.setAttribute('aria-expanded', open ? 'true' : 'false');
   const app = $('#app');
   if (app) app.classList.toggle('sidehide', !open);
+}
+
+/** The smallest circle of the phone card «Вид»: its own button stays whole in it, px. */
+const CARD_R0 = 40;
+
+/**
+ * Phone: opens or closes the card of the bar over the field («Вид ▾») as a circle from its button (ui/reveal.js); a press on the way turns it back.
+ * @param {HTMLElement} bar the bar `#v3bar`
+ * @param {boolean} open true — open
+ */
+function setViewCard(bar, open) {
+  const has = bar.classList.contains('fbopen');
+  if (open ? has && !bar.__cardOff : !has || bar.__cardOff) return;
+  const btn = $('#fbpBtn');
+  bar.__cardOff = !open;
+  if (open) bar.classList.add('fbopen');
+  revealCircle(
+    bar,
+    btn,
+    open,
+    () => {
+      if (!bar.__cardOff) return;
+      bar.__cardOff = false;
+      bar.classList.remove('fbopen');
+    },
+    popMs(),
+    CARD_R0
+  );
 }
 
 /** Wires the frame to the page. Called once by app/boot.js. */
@@ -506,7 +580,7 @@ export function initLayout() {
     true
   );
   document.addEventListener('pointerdown', ev => {
-    if (!ev.target.closest('#popmenu,#issPop,#layersPop,.chip,#dockMore,#dockCur')) closeDropdowns();
+    if (!ev.target.closest('#popmenu,#issPop,#layersPop,.chip,#dockMore,#dockCur,#smMore')) closeDropdowns();
   });
   document.addEventListener('keydown', ev => {
     if (ev.key === 'Escape') closeDropdowns();
@@ -542,6 +616,15 @@ export function initLayout() {
   bind('#dockTog', () => setDock(!$('#dock').classList.contains('collapsed')));
   bind('#dockMore', () => popMenu($('#dockMore'), dockMoreItems(), 'right'));
   bind('#dockCur', () => popMenu($('#dockCur'), tabItems()));
+  bind('#smMore', () => popMenu($('#smMore'), modeMoreItems(), 'right'));
+  const st = $('#status');
+  if (st && typeof ResizeObserver !== 'undefined') new ResizeObserver(smodesFit).observe(st);
+  if (st && typeof MutationObserver !== 'undefined')
+    new MutationObserver(r => r.some(x => x.target.id !== 'smMore') && smodesFit()).observe($('#smodes'), {
+      attributes: true,
+      attributeFilter: ['hidden'],
+      subtree: true
+    });
   // «Модель» of the tab strip: a press on the open tab shows or hides the common tools, on another tab opens them
   const tabsEl = $('#tabs');
   if (tabsEl)
@@ -609,7 +692,9 @@ export function initLayout() {
     if (dock)
       new ResizeObserver(() => {
         const app = $('#app');
-        if (app) app.style.setProperty('--dockH', dock.offsetHeight + 'px');
+        // while the panel moves the frame takes its size at the end, once: the field is not resized at every frame
+        const h = dock.__mbTo ? Math.round(dock.__mbTo.height) : dock.offsetHeight;
+        if (app) app.style.setProperty('--dockH', h + 'px');
       }).observe(dock);
   }
   // panel over the field
@@ -623,13 +708,13 @@ export function initLayout() {
         if (f && sceneState.viewMode !== '3d') zoomExtents();
         // the section «Камеры» of the menu «Вид»: the cameras of the project, read when the menu (or the sheet on a phone) opens
         if (ev.target.closest('.v3g, #fbpBtn')) camMenuFill($('#v3cams'));
-        if (ev.target.closest('#fbpBtn')) bar.classList.toggle('fbopen');
+        if (ev.target.closest('#fbpBtn')) setViewCard(bar, !bar.classList.contains('fbopen') || !!bar.__cardOff);
         setTimeout(placeV3Menus, 0);
       },
       true
     );
     document.addEventListener('pointerdown', ev => {
-      if (!ev.target.closest('#v3bar')) bar.classList.remove('fbopen');
+      if (!ev.target.closest('#v3bar')) setViewCard(bar, false);
     });
     const stage = $('#stage');
     if (stage && typeof MutationObserver !== 'undefined') {

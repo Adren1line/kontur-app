@@ -583,7 +583,6 @@ function stairBuild(e, mb) {
   } else if (e.mat === 'cant') {
     const tt = +e.thT || 70;
     const cs = e.cantSide === 'outer' ? -1 : 1;
-    const ms = e.turn === 'right' ? -1 : 1;
     for (const t of [...G.treads, ...G.winders]) {
       const F = finOf(e, t.i);
       mb.tag('Ступень консольная (массив/бетон 70 мм)');
@@ -818,7 +817,6 @@ function stairRailBuild(mb, R, e, G) {
     mb.tag('Кронштейны настенного поручня');
     for (const sg of R.segs) {
       const P_ = sg.pts;
-      let acc = 0;
       for (let i = 1; i < P_.length; i++) {
         const A = P_[i - 1],
           B = P_[i];

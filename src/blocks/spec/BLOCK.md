@@ -98,7 +98,7 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 1 / 1 | ок |
+| geometry | 0 | 2 / 2 | ок |
 | kernel | 0 | 2 / 2 | ок |
 | model | 1 | 4 / 13 | ок |
 | uikit | 2 | 2 / 5 | ок |
@@ -131,10 +131,10 @@
 | `src/blocks/spec/spec-table.js` | 598 | The table of the «Спецификация» view and what hangs on it: columns miniature · name · article · quantity · unit · price · sum, foldable sections with totals, t… |
 | `src/blocks/spec/spec-xlsx.js` | 401 | Tables as files without outside packages: ZIP (stored on writing, stored or deflated on reading), the minimal .xlsx (one sheet, numbers as numbers, column widt… |
 | `src/blocks/spec/spec.js` | 212 | Specification (bill of quantities) of the whole project, across levels; the Specification tab |
-| `src/blocks/spec/ved-model.js` | 686 | «Ведомость» — the named, configured, LIVE table of the project (S.x.ved) |
+| `src/blocks/spec/ved-model.js` | 677 | «Ведомость» — the named, configured, LIVE table of the project (S.x.ved) |
 | `src/blocks/spec/ved-sources.js` | 133 | Sources of ведомостей made of the rows of the specification (the tables of all blocks): a source is a filter of the sections by title |
 
-Итого: 7 модулей, 2563 строк.
+Итого: 7 модулей, 2554 строк.
 <!-- auto:end -->
 
 ## Инварианты

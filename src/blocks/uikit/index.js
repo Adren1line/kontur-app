@@ -1,5 +1,5 @@
 // Публичный API блока uikit; генерируется tools/imports.js — не править вручную.
-export { esc, escNum, hexOk } from './dom.js';
+export { esc, escNum, hexOk, scrollMode } from './dom.js';
 export {
   cB,
   cC,

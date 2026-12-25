@@ -110,10 +110,10 @@
 | commands | 2 | 6 / 10 | ок |
 | routing | 2 | 3 / 3 | мимо depends |
 | spec | 2 | 2 / 3 | ок |
-| uikit | 2 | 11 / 30 | ок |
+| uikit | 2 | 11 / 31 | ок |
 | view2d | 2 | 7 / 16 | ок |
 | view3d | 2 | 5 / 9 | ок |
-| building | 3a | 16 / 77 | ок |
+| building | 3a | 17 / 77 | ок |
 | electrical | 3b | 2 / 2 | мимо depends, между 3b |
 | plumbing | 3b | 1 / 1 | мимо depends, между 3b |
 | shell | 4 | 2 / 2 | мимо depends, выше слоем |
@@ -140,19 +140,19 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/finishes/ceiling-edges.js` | 385 | What lies along the edges of a ceiling, and what follows from it: - corners of the outline: rounded, chamfered or notched (a quarter-circle cut out of an outer… |
+| `src/blocks/finishes/ceiling-edges.js` | 384 | What lies along the edges of a ceiling, and what follows from it: - corners of the outline: rounded, chamfered or notched (a quarter-circle cut out of an outer… |
 | `src/blocks/finishes/checks-finishes.js` | 216 | Checks of the finishes block (docs/validation.js runs them): tile layouts with narrow cuts, flush panels (chase, depth) in the wall zones, mirrors, curtain nic… |
 | `src/blocks/finishes/curtains.js` | 971 | Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling, ceiling plastic or aluminium rails, wall rods on brackets, wall profile rails,… |
 | `src/blocks/finishes/evroplast-db.js` | 20 | Сечения карнизов, плинтусов и молдингов Европласт (162 артикулов): генерируется tools/evroplast-profiles.js из DXF (models/inbox/evroplast) и models/src/interi… |
-| `src/blocks/finishes/evroplast.js` | 205 | Library of cornice, plinth and molding sections of Evroplast (from DXF, tools/evroplast-profiles.js): read-only profiles of the kind «trim» that are not stored… |
+| `src/blocks/finishes/evroplast.js` | 196 | Library of cornice, plinth and molding sections of Evroplast (from DXF, tools/evroplast-profiles.js): read-only profiles of the kind «trim» that are not stored… |
 | `src/blocks/finishes/fergipps-db.js` | 11 | Сечения профилей Fergipps / Interior Center (30): генерируется tools/fergipps-profiles.js по чертежам карточек каталога (https://interior-center.kz/tenevoy_pro… |
 | `src/blocks/finishes/fergipps.js` | 365 | Library of the aluminium profiles Fergipps / Interior Center (shadow gaps of a ceiling, hidden and micro plinths, joint profiles, curtain rails, light lines, a… |
 | `src/blocks/finishes/finish-path.js` | 290 | The face a wall finish lies on, as a developed strip: s runs along the face (mm), d is the depth outward from the structural face |
 | `src/blocks/finishes/finishing.js` | 1364 | Wall finishing: whole sides or zones, panels, areas and edges for the specification, the finishing tool |
 | `src/blocks/finishes/floor-cover.js` | 1787 | Floor coverings of a floor zone (floorz.cover): materials with their standard formats, layout generator (deck with offsets, English 1/2, 1/3, classic / double… |
-| `src/blocks/finishes/layout-cut.js` | 280 | Cutting of tiles (wall tiles, floor tiles and porcelain, planks) for a layout: which tile each cut piece comes from, where in that tile it lies, and what goes… |
+| `src/blocks/finishes/layout-cut.js` | 265 | Cutting of tiles (wall tiles, floor tiles and porcelain, planks) for a layout: which tile each cut piece comes from, where in that tile it lies, and what goes… |
 | `src/blocks/finishes/layout-view.js` | 720 | «Раскладка детально» — the layout of a tiled wall zone or a floor covering on one page, the way a master reads it: the outline of the surface, the layout schem… |
-| `src/blocks/finishes/mirrors.js` | 542 | Mirror generator: shapes, frames, lighting, heating, mounting |
+| `src/blocks/finishes/mirrors.js` | 540 | Mirror generator: shapes, frames, lighting, heating, mounting |
 | `src/blocks/finishes/molding-editor.js` | 1182 | The molding layout editor: an elevation of the wall face with its openings, where frames and lines are drawn, moved and resized by hand (snapping to each other… |
 | `src/blocks/finishes/moldings.js` | 999 | Wall moldings: a profile is swept along a geometry drawn on the face of a wall |
 | `src/blocks/finishes/profiles-api.js` | 16 | Writes into the key S.profiles that the block `finishes` owns, as functions: other blocks call these instead of assigning S.profiles themselves |
@@ -161,7 +161,7 @@
 | `src/blocks/finishes/trims.js` | 1164 | Transition elements: plinths, shadow gaps, cornices |
 | `src/blocks/finishes/ved-finishes.js` | 215 | Source of ведомостей «Ведомость отделки помещений»: по помещению — покрытие пола (материал, раскладка, размер), стяжка, потолки (registry blocks/spec/ved-model) |
 
-Итого: 20 модулей, 11314 строк.
+Итого: 20 модулей, 11287 строк.
 <!-- auto:end -->
 
 ## Инварианты

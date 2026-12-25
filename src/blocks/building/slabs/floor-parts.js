@@ -54,9 +54,6 @@ export function fpJointNames(T) {
 /** True when the zone has dividing lines. */
 export const fpOn = e => !!(e && e.type === 'floorz' && e.parts && Array.isArray(e.parts.cuts) && e.parts.cuts.length);
 
-/** The cuts of a zone (a stored list, `[]` for a plain zone). */
-const fpCuts = e => (e && e.parts && Array.isArray(e.parts.cuts) ? e.parts.cuts : []);
-
 /**
  * Flattens a polyline with bulges into points (an arc by a sag of FP_SAG).
  * @param {{pts:{x:number,y:number}[], b?:number[], closed?:boolean}} c cut

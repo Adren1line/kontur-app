@@ -24,7 +24,7 @@ const cutArea = q => {
   return a / 2;
 };
 /** Convex hull (CCW) of [x, y] points. */
-function cutHull(P_) {
+export function cutHull(P_) {
   const p = P_.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   if (p.length < 3) return p;
   const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);

@@ -75,7 +75,6 @@ export function writeDWG(cad) {
   const G = cadGraph(cad);
   const { H } = G;
   let next = G.seed;
-  const nh = () => next++;
   const vxCtl = H.vxCtl;
   const objs = [];
   const add = o => objs.push(o);
@@ -292,7 +291,6 @@ export function writeDWG(cad) {
   });
 
   /* ---- blocks: records, BLOCK/ENDBLK entities and their contents ---- */
-  const entObjs = []; // [blockRecordHandle, list of entity objects]
   const blockRec = (br, name, hb, he, layout, ents, base, mode) => {
     const first = ents.length ? ents[0].h : 0,
       last = ents.length ? ents[ents.length - 1].h : 0;

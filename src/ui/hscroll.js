@@ -7,6 +7,8 @@
  * `can-d` for a column), which the styles turn into edge shadows, and a horizontal strip gets two arrow buttons.
  * The module owns no data: it only reads the geometry of the scroller and sets scrollLeft / scrollTop.
  */
+import { scrollMode } from '../blocks/uikit/index.js';
+
 const DRAG_PX = 5;
 
 /** The scroll state of an element on one axis: `{ pos, max }` (max is 0 when everything fits). */
@@ -43,7 +45,7 @@ export function initHScroll(host, sel = '', axis = 'x', events = host) {
         ev.stopPropagation();
         host.__fling = (host.__fling || 0) + 1; // an arrow press stops the inertia of a drag that is still going
         const sc = find();
-        if (sc) sc.scrollBy({ left: dir * Math.max(80, sc.clientWidth * 0.7), behavior: 'smooth' });
+        if (sc) sc.scrollBy({ left: dir * Math.max(80, sc.clientWidth * 0.7), behavior: scrollMode() });
       });
       host.appendChild(a);
     }

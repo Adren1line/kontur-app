@@ -1977,7 +1977,6 @@ export function vedSheetHtml(sh) {
     const Ly = vedPartLayout(v, sizes, part);
     const own = (v.style || {}).ts === 'own';
     const ff = own ? '"Arial Narrow",Arial,sans-serif' : ts.font;
-    const bd = Ly.grid ? '0.18mm solid #111' : 'none';
     const vedTd = (c, tx, b, cls, sy, h) =>
       `<td class="${esc(cls || '')}" style="width:${c.w.toFixed(2)}mm;text-align:${c.al === 'r' ? 'right' : c.al === 'c' ? 'center' : 'left'};${b ? 'font-weight:bold;' : ''}${Ly.grid ? '' : 'border:none;'}">${sy ? vedSymSvg(sy, c.w - 1.2, Math.max(2, Number(h) - 1.2)) : tx.map(x => esc(x)).join('<br>')}</td>`;
     let t = `<div class="vedt" style="position:absolute;left:${Number(it.x)}mm;top:${H - it.y - it.h}mm;width:${Number(it.w)}mm;height:${Number(it.h)}mm;overflow:hidden;font:${esc(own ? '' : ts.wt + ' ')}${own || !ts.ital ? '' : 'italic '}${Number(Ly.fs)}mm/${Number(Ly.rh)}mm ${esc(ff)};color:#111">`;

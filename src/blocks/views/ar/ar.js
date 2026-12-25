@@ -278,7 +278,7 @@ function arCss() {
 #arView .arperm{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);border:0;border-radius:16px;padding:16px 22px;background:#0a84ff;color:#fff;font-weight:700;font-size:16px;line-height:1.25;font-family:inherit;box-shadow:0 8px 30px rgba(0,0,0,.4);max-width:80%}
 #arView .arstat.bad{background:rgba(255,69,58,.85)}
 #arView .arbar{position:absolute;left:0;right:0;top:0;display:flex;gap:6px;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0));flex-wrap:wrap}
-#arView .arbtn{border:0;border-radius:999px;padding:8px 13px;background:rgba(30,30,34,.72);color:#fff;font-weight:600;font-size:13px;font-family:inherit;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#arView .arbtn{border:0;border-radius:999px;padding:8px 13px;background:rgba(30,30,34,.72);color:#fff;font-weight:600;min-height:32px;font-size:13px;font-family:inherit;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #arView .arbtn.on{background:#0a84ff}
 #arView .arbtn.warn{background:#ff9f0a;color:#111}
 #arView .arcross{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none}
@@ -333,8 +333,8 @@ function arCss() {
 #arView .arpanel img{display:block;max-width:100%;max-height:150px;object-fit:cover}
 #arView .arpanel>.row:last-child{position:sticky;bottom:-12px;margin:8px -12px -12px;padding:8px 12px 12px;background:var(--g-solid)}
 @media (orientation:landscape) and (max-height:560px){
-#arView .arbar{flex-wrap:nowrap;overflow-x:auto;gap:5px;padding:calc(env(safe-area-inset-top,0px) + 4px) 8px 4px;scrollbar-width:none}
-#arView .arbtn{padding:6px 10px;font-size:12px;white-space:nowrap;flex:none}
+#arView .arbar{flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:calc(env(safe-area-inset-top,0px) + 4px) 8px 4px;scrollbar-width:none}
+#arView .arbtn,#arView .arseg .arbtn{padding:6px 8px;font-size:12px;white-space:nowrap;flex:none}
 #arView .arstat{max-width:46%;font-size:11px;padding:3px 7px}
 #arView .arpanel{top:var(--ar-bar,50px);bottom:8px;right:calc(env(safe-area-inset-right,0px) + 8px);max-height:none;width:min(340px,46%);padding:10px}
 #arView .arpanel>.row:last-child{bottom:-10px;margin:8px -10px -10px;padding:8px 10px 10px}

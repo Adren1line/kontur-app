@@ -945,14 +945,6 @@ export function drawDev(e, color, o = {}) {
     }
     devTag(e, col);
   }
-  if (false) {
-    const q = w2s(L(0, -0.55 * r));
-    ctx.font = `600 ${clamp(r * view.k * 0.36, 9, 12)}px ${TFONT}`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = col;
-    ctx.fillText('×' + e.blk.posts, q.x, q.y);
-  }
   ctx.restore();
 }
 /**

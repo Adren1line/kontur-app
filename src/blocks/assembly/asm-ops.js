@@ -18,6 +18,7 @@ import {
   asmPortAt,
   asmPortPos,
   asmRotP,
+  asmShift,
   asmTail,
   asmXf
 } from './asm-core.js';
@@ -52,8 +53,6 @@ export function asmCutLens(L, lens) {
   }
   return { pieces, joints };
 }
-/** The map «shift by the vector d». */
-const asmShiftBy = d => ({ pt: p => [p[0] + d[0], p[1] + d[1], p[2] + d[2]], vec: v => v });
 /** The distance between two points. */
 const asmGap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 /** The distance between the ports a and b of a part (0 when one is missing). */
@@ -333,10 +332,10 @@ function asmSetLen0(sys, c, id, len, o) {
   Object.assign(pt.prm, spec.prm, { len });
   const q1 = kit.ports(pt);
   const K1 = q1.find(q => q.id === keep);
-  asmXf(kit, pt, asmShiftBy([K0.p[0] - K1.p[0], K0.p[1] - K1.p[1], K0.p[2] - K1.p[2]]));
+  asmXf(kit, pt, asmShift([K0.p[0] - K1.p[0], K0.p[1] - K1.p[1], K0.p[2] - K1.p[2]]));
   const G1 = kit.ports(pt).find(q => q.id === go);
   const dv = [G1.p[0] - G0.p[0], G1.p[1] - G0.p[1], G1.p[2] - G0.p[2]];
-  if (!loop) for (const t of tail) asmXf(kit, asmPart(c, t), asmShiftBy(dv));
+  if (!loop) for (const t of tail) asmXf(kit, asmPart(c, t), asmShift(dv));
   const msgs = asmFixLinks(kit, c);
   if (o.to && !asmLinkOf(c, o.to) && !asmLinkOf(c, { part: id, port: go })) {
     const T = asmPortPos(kit, c, o.to);
@@ -402,7 +401,7 @@ function asmBranch0(sys, c, id, t, tee, o) {
   // (it is the same pipe cut shorter: its stock length and its socket stay)
   Object.assign(P.prm, { len: lenP, cut: true });
   const b1 = kit.ports(P).find(q => q.id === 'b');
-  asmXf(kit, P, asmShiftBy([qb.p[0] - b1.p[0], qb.p[1] - b1.p[1], qb.p[2] - b1.p[2]]));
+  asmXf(kit, P, asmShift([qb.p[0] - b1.p[0], qb.p[1] - b1.p[1], qb.p[2] - b1.p[2]]));
   // the tee on the end a of the old piece
   c.parts.push(T);
   let r = asmConnect(kit, c, { part: T.id, port: toB.id }, { part: id, port: 'a' });

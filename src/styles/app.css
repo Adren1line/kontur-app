@@ -302,7 +302,7 @@ select {
   bottom: 0;
   width: 1px;
   background: transparent;
-  transition: background 0.15s;
+  transition: background var(--t-hl) ease;
 }
 #sideGrip:hover::after,
 #sideGrip.drag::after {
@@ -643,6 +643,7 @@ select {
   border-radius: 6px;
 }
 table.sp {
+  font-size: var(--fs-3);
   border-collapse: collapse;
   width: 100%;
   min-width: 640px;
@@ -938,7 +939,7 @@ table.sp .spimg img {
 .bcat .tw {
   color: var(--muted);
   font-size: 10px;
-  transition: transform 0.15s;
+  transition: transform var(--t-hl) ease;
 }
 .bcat.open .tw {
   transform: rotate(90deg);
@@ -1007,12 +1008,12 @@ table.sp .spimg img {
 }
 .btnrow {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
   margin-top: 6px;
 }
 .btn {
-  padding: 5px 10px;
+  padding: 4px 12px;
   border-radius: 4px;
   background: var(--panel2);
   border: 1px solid var(--line);
@@ -1478,7 +1479,7 @@ details.ps dl {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  padding: 6px 10px 3px;
+  padding: 8px 12px 4px;
 }
 
 .modal {
@@ -1639,7 +1640,7 @@ details.ps dl {
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 .chip::before {
   content: '';
@@ -1795,7 +1796,7 @@ details.ps dl {
   width: 100%;
   transform: scaleX(0);
   transform-origin: 0 50%;
-  transition: transform 0.2s ease;
+  transition: transform var(--t-pill) ease;
 }
 #busyCancel {
   margin-top: 20px;
@@ -2056,6 +2057,7 @@ details.ps dl {
   color: var(--ok, #7fd6a5);
 }
 .mtbl {
+  font-size: var(--fs-3); /* a table does not take the size of the page by itself */
   border-collapse: collapse;
   width: 100%;
   min-width: 760px;
@@ -2125,8 +2127,8 @@ details.ps dl {
 }
 .layrow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 100px 30px;
-  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) 100px minmax(30px, auto);
+  gap: 8px;
   align-items: center;
 }
 .cons {
@@ -2196,7 +2198,7 @@ details.cfg > summary {
 details.cfg > summary::before {
   content: '▸';
   font-size: 10px;
-  transition: transform 0.15s;
+  transition: transform var(--t-hl) ease;
 }
 details.cfg[open] > summary::before {
   transform: rotate(90deg);
@@ -2321,7 +2323,6 @@ details.cfg .props {
     z-index: 15;
     box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
     transform: translateX(105%);
-    transition: transform 0.2s;
   }
   #side.open {
     transform: none;
@@ -2763,8 +2764,8 @@ label.ck {
 }
 .lays {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3px 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
   font-size: 12px;
 }
 #vwPrev {
@@ -2856,9 +2857,6 @@ label.ck {
   gap: 8px;
 }
 @media (prefers-reduced-motion: reduce) {
-  #side {
-    transition: none;
-  }
   .spin {
     animation-duration: 3s;
   }
@@ -2883,14 +2881,14 @@ label.ck {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 8px 6px;
+  padding: 8px;
   border-right: 1px solid var(--line);
   overflow: auto;
 }
 .soltools button {
   text-align: left;
   font-size: 12px;
-  padding: 6px 7px;
+  padding: 4px 8px;
   border-radius: 4px;
   color: var(--fg);
   background: none;
@@ -2932,7 +2930,7 @@ label.ck {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 6px 10px;
+  padding: 8px 12px;
   background: color-mix(in srgb, var(--scene) 86%, transparent);
   border-top: 1px solid var(--line);
   font-size: 12px;
@@ -2940,7 +2938,7 @@ label.ck {
 }
 .solvcb input {
   width: 120px;
-  margin-left: 6px;
+  margin-left: 0;
   font-family: var(--f-mono);
 }
 .solside {
@@ -3195,6 +3193,7 @@ label.ck {
 }
 .shlay .lsws {
   display: flex;
+  flex: none;
   border: 1px solid var(--line);
   border-radius: 5px;
   overflow: hidden;

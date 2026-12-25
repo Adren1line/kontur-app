@@ -12,8 +12,7 @@ import { meshState, ribSweep, roundPath } from '../../core/mesh.js';
 import { libModel, libModelInfo, libModelPut, libModelsOf } from '../catalog/index.js';
 
 export const PCHR = '#c9cdd1',
-  PDARK = '#1c1d1f',
-  PGREY = '#9aa1a9';
+  PDARK = '#1c1d1f';
 
 /** Solid of revolution about a vertical axis at (cx, cy): prof = [[r, z], ...]. */
 export function plathe(mb, prof, cx, cy, col, N = 36) {

@@ -125,57 +125,56 @@ Specification (bill of quantities) of the whole project, across levels; the Spec
 | `renderSpec` | 186 | э | Specification tab: all levels of the project (shell 2, view3d 1) |
 | `initSpec` | 195 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/spec/ved-model.js (686 строк)
+### src/blocks/spec/ved-model.js (677 строк)
 
 «Ведомость» — the named, configured, LIVE table of the project (S.x.ved)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `VED_CATS` | 22 | э | Categories of the sources, in the order of the tree (views 1) |
-| `VED_FILTERS` | 37 | э | Row attributes the filter can use: key → title (views 1) |
-| `vedHost` | 53 | э | Sets the passes over the levels (called by spec.js) (building 1) |
-| `vedSource` | 62 | э | Registers a source of ведомости (see the header) (building 1, electrical 1, finishes 1, heating 1, hvac 1, network 1, plumbing 1) |
-| `vedSources` | 68 | э | All sources in the order of the categories, then of the registration (shell 1, views 1) |
-| `vedSourceById` | 73 | э | A source by id or undefined (views 1) |
-| `vedPassVer` | 82 | в | Version of the pass in progress (shared priced rows), -1 outside a pass |
-| `vedVer` | 84 | — | Document version without own bumps: the cache key |
-| `vedInPoly` | 86 | — | Point in a polygon (even–odd) |
-| `vedPolyA` | 96 | — | Area of a polygon, m² |
-| `makeCtx` | 102 | — | Context of `rows(ctx)`: the entities of all levels, the level and the room of an element |
-| `vedRows` | 127 | — | Rows of a source for the current document (computed once per version of the document) |
-| `vedOptions` | 147 | э | Distinct values of a row attribute of a source (for the lists of the filter), sorted (views 1) |
-| `vedList` | 155 | э | The list of ведомостей of the project (a project without them gives an empty list and is not changed) (shell 1, views 1) |
-| `vedById` | 157 | э | A ведомость by id (views 3, shell 1) |
-| `vedStore` | 159 | — | The stored list of ведомости (S.x.ved), created on demand |
-| `vedDefaults` | 164 | — | Default settings of a source |
-| `vedDraft` | 178 | э | A ведомость of a source that is not stored (the template: the defaults of the source), id «tpl:<source>»; null for an unknown source (views 1) |
-| `vedAdd` | 183 | э | New ведомость from a source (the settings are the defaults of the source) (shell 1, views 1) |
-| `vedPatch` | 193 | э | Sets fields of a ведомость (a shallow merge of the given keys; objects `filter`, `group`, `sort`, `style`, `split` are merged one level dee… (shell 1, views 1) |
-| `vedDup` | 206 | э | A copy of a ведомость with the name «… (копия)» (views 1) |
-| `vedDel` | 218 | э | Deletes a ведомость (views 1) |
-| `vedReset` | 227 | э | Returns the settings of a ведомость to the defaults of its source (the name stays) (views 1) |
-| `vedCols` | 239 | — | Resolved columns of a ведомость: the enabled columns of the source in the order of the settings with the overrides (title, width, align, de… |
-| `vedSymEnt` | 260 | э | The descriptor of the symbol of an element for the legend column (kind `sym`): a copy of the element without the place and the links, drawn… (electrical 1, heating 1, network 1, plumbing 1) |
-| `vedSymLine` | 274 | э | The descriptor of the symbol of a line (a sample of the colour and of the dashes of a cable, a pipe or a duct) (electrical 1, hvac 1, plumbing 1) |
-| `vedLegend` | 286 | э | Registers what a block adds to the legend of the project («Условные обозначения»): fn(ctx) returns the rows { name, sym, lv } — a symbol an… (electrical 1, heating 1, hvac 1, plumbing 1) |
-| `vedLegendRows` | 290 | в | Rows of the legend of the sections (all when `secs` is empty) |
-| `vedSymSwatch` | 298 | э | The descriptor of a colour sample (a finish) (finishes 1) |
-| `vedSymMark` | 300 | э | The descriptor of a mark (a letter or a short text) (building 1) |
-| `vedNum` | 302 | — | A number from a cell text (NaN when none) |
-| `vedFmt` | 305 | — | A value of a cell as text: numbers with the decimal comma and the given decimals; text as is |
-| `vedCmp` | 319 | — | Compare two cell values: numbers by value, text by locale |
-| `vedCompute` | 329 | э | The lines of a ведомость: { src, cols (with the positions column first when `num`), lines: [{t:'r'\|'g'\|'s'\|'T', cells:[text], raw, ids, tex… (shell 1, views 1) |
-| `vedCw` | 435 | — | Estimated width of a character, mm, at the text height fs (digits are wider) |
-| `vedWrap` | 437 | — | Splits a text into lines of at most cap characters, by words (a longer word is cut) |
-| `vedStyleOf` | 463 | — | The style of a ведомость on a sheet with the defaults: text height (not less than VED_MIN_FS), line height (1.7 of the text when not set) |
-| `vedNatural` | 473 | — | Natural widths of the columns, mm, at the text height fs: by the content (the longest word of a column and of its header at least; a long t… |
-| `vedNatWidth` | 502 | э | Natural width of the table of a ведомость, mm (the sum of the columns): the width of an item of a part (shell 1, views 1) |
-| `vedTotalH` | 508 | э | Height of the item that holds all the lines of the ведомость in the width w (the title, the header and the rows), mm (views 1) |
-| `vedMinH` | 514 | э | The least height of an item that is worth a part: the title, the header and 10 rows (or all of them when fewer), mm (views 1) |
-| `vedPartLayout` | 530 | э | Layout of the part k of a ведомость in an item of w × h mm (relative coordinates, y down): { title, titleH, headH, rh, fs, cols [{x, w, al,… (views 2, shell 1) |
-| `vedMatrix` | 633 | — | The table as a matrix of text (header, lines): what the CSV carries |
-| `vedCsv` | 651 | э | The text of a CSV file (`;` delimiter, BOM) of a ведомость (shell 1) |
-| `vedXlsx` | 653 | э | The bytes of an .xlsx file of a ведомость: the numbers are numbers, the totals are bold (shell 1) |
+| `VED_CATS` | 23 | э | Categories of the sources, in the order of the tree (views 1) |
+| `VED_FILTERS` | 38 | э | Row attributes the filter can use: key → title (views 1) |
+| `vedHost` | 54 | э | Sets the passes over the levels (called by spec.js) (building 1) |
+| `vedSource` | 63 | э | Registers a source of ведомости (see the header) (building 1, electrical 1, finishes 1, heating 1, hvac 1, network 1, plumbing 1) |
+| `vedSources` | 69 | э | All sources in the order of the categories, then of the registration (shell 1, views 1) |
+| `vedSourceById` | 74 | э | A source by id or undefined (views 1) |
+| `vedPassVer` | 83 | в | Version of the pass in progress (shared priced rows), -1 outside a pass |
+| `vedVer` | 85 | — | Document version without own bumps: the cache key |
+| `vedPolyA` | 87 | — | Area of a polygon, m² |
+| `makeCtx` | 93 | — | Context of `rows(ctx)`: the entities of all levels, the level and the room of an element |
+| `vedRows` | 118 | — | Rows of a source for the current document (computed once per version of the document) |
+| `vedOptions` | 138 | э | Distinct values of a row attribute of a source (for the lists of the filter), sorted (views 1) |
+| `vedList` | 146 | э | The list of ведомостей of the project (a project without them gives an empty list and is not changed) (shell 1, views 1) |
+| `vedById` | 148 | э | A ведомость by id (views 3, shell 1) |
+| `vedStore` | 150 | — | The stored list of ведомости (S.x.ved), created on demand |
+| `vedDefaults` | 155 | — | Default settings of a source |
+| `vedDraft` | 169 | э | A ведомость of a source that is not stored (the template: the defaults of the source), id «tpl:<source>»; null for an unknown source (views 1) |
+| `vedAdd` | 174 | э | New ведомость from a source (the settings are the defaults of the source) (shell 1, views 1) |
+| `vedPatch` | 184 | э | Sets fields of a ведомость (a shallow merge of the given keys; objects `filter`, `group`, `sort`, `style`, `split` are merged one level dee… (shell 1, views 1) |
+| `vedDup` | 197 | э | A copy of a ведомость with the name «… (копия)» (views 1) |
+| `vedDel` | 209 | э | Deletes a ведомость (views 1) |
+| `vedReset` | 218 | э | Returns the settings of a ведомость to the defaults of its source (the name stays) (views 1) |
+| `vedCols` | 230 | — | Resolved columns of a ведомость: the enabled columns of the source in the order of the settings with the overrides (title, width, align, de… |
+| `vedSymEnt` | 251 | э | The descriptor of the symbol of an element for the legend column (kind `sym`): a copy of the element without the place and the links, drawn… (electrical 1, heating 1, network 1, plumbing 1) |
+| `vedSymLine` | 265 | э | The descriptor of the symbol of a line (a sample of the colour and of the dashes of a cable, a pipe or a duct) (electrical 1, hvac 1, plumbing 1) |
+| `vedLegend` | 277 | э | Registers what a block adds to the legend of the project («Условные обозначения»): fn(ctx) returns the rows { name, sym, lv } — a symbol an… (electrical 1, heating 1, hvac 1, plumbing 1) |
+| `vedLegendRows` | 281 | в | Rows of the legend of the sections (all when `secs` is empty) |
+| `vedSymSwatch` | 289 | э | The descriptor of a colour sample (a finish) (finishes 1) |
+| `vedSymMark` | 291 | э | The descriptor of a mark (a letter or a short text) (building 1) |
+| `vedNum` | 293 | — | A number from a cell text (NaN when none) |
+| `vedFmt` | 296 | — | A value of a cell as text: numbers with the decimal comma and the given decimals; text as is |
+| `vedCmp` | 310 | — | Compare two cell values: numbers by value, text by locale |
+| `vedCompute` | 320 | э | The lines of a ведомость: { src, cols (with the positions column first when `num`), lines: [{t:'r'\|'g'\|'s'\|'T', cells:[text], raw, ids, tex… (shell 1, views 1) |
+| `vedCw` | 426 | — | Estimated width of a character, mm, at the text height fs (digits are wider) |
+| `vedWrap` | 428 | — | Splits a text into lines of at most cap characters, by words (a longer word is cut) |
+| `vedStyleOf` | 454 | — | The style of a ведомость on a sheet with the defaults: text height (not less than VED_MIN_FS), line height (1.7 of the text when not set) |
+| `vedNatural` | 464 | — | Natural widths of the columns, mm, at the text height fs: by the content (the longest word of a column and of its header at least; a long t… |
+| `vedNatWidth` | 493 | э | Natural width of the table of a ведомость, mm (the sum of the columns): the width of an item of a part (shell 1, views 1) |
+| `vedTotalH` | 499 | э | Height of the item that holds all the lines of the ведомость in the width w (the title, the header and the rows), mm (views 1) |
+| `vedMinH` | 505 | э | The least height of an item that is worth a part: the title, the header and 10 rows (or all of them when fewer), mm (views 1) |
+| `vedPartLayout` | 521 | э | Layout of the part k of a ведомость in an item of w × h mm (relative coordinates, y down): { title, titleH, headH, rh, fs, cols [{x, w, al,… (views 2, shell 1) |
+| `vedMatrix` | 624 | — | The table as a matrix of text (header, lines): what the CSV carries |
+| `vedCsv` | 642 | э | The text of a CSV file (`;` delimiter, BOM) of a ведомость (shell 1) |
+| `vedXlsx` | 644 | э | The bytes of an .xlsx file of a ведомость: the numbers are numbers, the totals are bold (shell 1) |
 
 ### src/blocks/spec/ved-sources.js (133 строк)
 

@@ -16,6 +16,7 @@ import { log } from '../uikit/index.js';
 import { boxRoom } from './backboxes.js';
 import { wireKind } from './cables.js';
 import { MODK, hasSock } from './devices.js';
+import { isBoxDev } from './junction-boxes.js';
 import { criseChannel, criseEnsure, criseExtra, crisePair } from './level-risers.js';
 import { isLV } from './power-supplies.js';
 import { wireRoute } from './routing.js';
@@ -38,8 +39,6 @@ export function lightKeyOf(l) {
   const w = S.ents.find(w => w.type === 'wire' && w.sw && (w.from === l.id || w.to === l.id));
   return w ? { dev: w.sw.dev, key: w.sw.key } : null;
 }
-/** A junction box device (it owns no group of its own). */
-const isJboxDev = d => !!d && d.type === 'dev' && (d.kind === 'jbox' || d.kind === 'jboxc');
 /**
  * Check «the group of a cable is not the group of its consumer»: a cable of group N leads to a light / socket of group M
  * (a hand-drawn cable from a junction box used to take the group of the box). Only a note: the data are not changed.
@@ -50,7 +49,7 @@ export function wireGroupIssues(add_) {
     if (w.type !== 'wire' || !visible(w) || w.group == null || /UTP|RG/.test(w.cable || '')) continue;
     const far = [w.from, w.to]
       .map(id => (id != null ? byId(id) : null))
-      .filter(d => d && d.type === 'dev' && d.kind !== 'panel' && !isJboxDev(d) && !isSwitch(d) && d.group != null);
+      .filter(d => d && d.type === 'dev' && d.kind !== 'panel' && !isBoxDev(d) && !isSwitch(d) && d.group != null);
     if (!far.length || far.some(d => d.group === w.group)) continue;
     add_(
       w,

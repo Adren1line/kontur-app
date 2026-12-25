@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/uikit/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/uikit/dom.js (20 строк)
+### src/blocks/uikit/dom.js (26 строк)
 
 Generic DOM and text helpers for property forms: HTML escaping, colour check
 
@@ -11,6 +11,7 @@ Generic DOM and text helpers for property forms: HTML escaping, colour check
 | `esc` | 7 | э | Text → HTML text or attribute value (both quote kinds escaped) (shell 25, views 15, building 13, electrical 12, plumbing 12, furniture 11, finishes 9, hvac 8, drafting 5, io 3, mep 2, network 2, agent 1, assembly 1, checks 1, heating 1, routing 1, spec 1, view3d 1) |
 | `escNum` | 13 | э | A number for markup: the value as a finite number (a string or anything else from a file → the fallback, default 0) (views 8, shell 7, building 3, furniture 3, mep 2, plumbing 2, agent 1, drafting 1, electrical 1, hvac 1, spec 1) |
 | `hexOk` | 18 | э | (plumbing 3, building 2, finishes 2, shell 2, views 1) |
+| `scrollMode` | 23 | э | How to scroll to a place after a press: smoothly, or at once when the user asked for no motion (shell 2, finishes 1) |
 
 ### src/blocks/uikit/forms.js (225 строк)
 
@@ -37,7 +38,7 @@ Building blocks of property panels: rows and groups, forms bound to paths in an 
 | `cB` | 220 | э | (building 1) |
 | `cC` | 221 | э | (building 1) |
 | `cGrp` | 223 | э | (electrical 3, building 2, routing 1, shell 1) |
-| `cR` | 225 | э | (building 9, electrical 7, furniture 5, hvac 5, plumbing 4, network 3, finishes 2, shell 2, heating 1, routing 1, views 1) |
+| `cR` | 225 | э | (building 8, electrical 7, furniture 5, hvac 5, plumbing 4, network 3, finishes 2, shell 2, heating 1, routing 1, views 1) |
 
 ### src/blocks/uikit/index.js (26 строк)
 

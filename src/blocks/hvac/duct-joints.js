@@ -137,16 +137,6 @@ export const ductJointsKey = e =>
     )
   );
 
-/** The polyline from arc length s on (the part before s is dropped). */
-function cutFrom(path, s) {
-  let left = s;
-  for (let i = 1; i < path.length; i++) {
-    const l = jv.len(jv.sub(path[i], path[i - 1]));
-    if (left < l) return [jv.add(path[i - 1], jv.mul(jv.unit(jv.sub(path[i], path[i - 1])), left)), ...path.slice(i)];
-    left -= l;
-  }
-  return path.slice(-2);
-}
 /**
  * One end of a flexible duct, the path starting at the joint. Returns the path with the end made ready, the clamp
  * { a, b, r }, the extra parts [{ a, b, r, tag }] and ext — the length of the overlap segment put in front of the path.

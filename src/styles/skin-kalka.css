@@ -386,8 +386,8 @@
   border: 1px solid var(--ink);
   color: var(--ink);
   font-size: 12.5px;
-  padding: 4px 10px;
-  min-height: 26px;
+  padding: 4px 12px;
+  min-height: 28px;
 }
 [data-skin='kalka'] .btn:hover {
   background: var(--panel2);
@@ -637,7 +637,7 @@
 }
 [data-skin='kalka'] .dlgh {
   border-bottom: var(--main) solid var(--ink);
-  padding: 0 0 0 14px;
+  padding: 0 0 0 16px;
   min-height: 44px;
 }
 [data-skin='kalka'] .dlgh h3 {

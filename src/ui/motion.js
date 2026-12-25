@@ -30,21 +30,24 @@ function initTips() {
   tip.hidden = true;
   document.body.appendChild(tip);
   let cur = null;
+  /** The button gets its `title` back. */
+  const giveBack = () => {
+    if (cur && cur.dataset.tip != null && !cur.hasAttribute('title')) cur.setAttribute('title', cur.dataset.tip);
+    cur = null;
+  };
   const hide = () => {
     tip.classList.remove('on');
     tip.hidden = true;
-    if (cur) {
-      if (cur.dataset.tip != null && !cur.hasAttribute('title')) cur.setAttribute('title', cur.dataset.tip);
-      cur = null;
-    }
+    giveBack();
   };
   document.addEventListener('pointerover', ev => {
     if (ev.pointerType === 'touch') return;
     const b = ev.target.closest && ev.target.closest(TIP_SEL);
     if (!b || b === cur) return;
-    hide();
+    // from a button to the next one the plaque stays shown and only moves: it does not fade out and in again
     const text = b.getAttribute('title') || b.dataset.tip;
-    if (!text) return;
+    if (!text) return hide();
+    giveBack();
     b.dataset.tip = text;
     b.removeAttribute('title');
     cur = b;
@@ -69,7 +72,8 @@ function initTips() {
     tip.classList.add('on');
   });
   document.addEventListener('pointerout', ev => {
-    if (cur && !(ev.relatedTarget && cur.contains(ev.relatedTarget))) hide();
+    const to = ev.relatedTarget;
+    if (cur && !(to && (cur.contains(to) || (to.closest && to.closest(TIP_SEL))))) hide();
   });
   document.addEventListener('pointerdown', hide, true);
   window.addEventListener('blur', hide);
@@ -86,7 +90,9 @@ function initFlash() {
       b.classList.remove('kflash');
       void b.offsetWidth;
       b.classList.add('kflash');
-      setTimeout(() => b.classList.remove('kflash'), 320);
+      // a second press restarts the flash: the timer of the first one must not cut it
+      clearTimeout(b.__flash);
+      b.__flash = setTimeout(() => b.classList.remove('kflash'), 320);
     },
     true
   );

@@ -296,7 +296,7 @@ html[data-form='tablet'] .modal.win > .win-dlg {
   border-radius: var(--r-l);
   display: flex;
   flex-direction: column;
-  max-height: 80vh;
+  max-height: min(80vh, calc(100vh - 96px - var(--sp-2))); /* the panel stands at 96 px: it ends inside a low window too */
   overflow: hidden;
 }
 /* phone: the window fills the screen, the header is 48 px, the close button is on the left */
@@ -347,11 +347,15 @@ html[data-form='tablet'] .modal.win > .win-dlg {
     max-height: 40vh;
   }
   .win-foot {
-    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    padding-bottom: max(var(--sp-3), env(safe-area-inset-bottom, 0px));
+  }
+  .win-foot {
+    flex-wrap: wrap;
   }
   .win-foot .btn {
     flex: 1 1 auto;
     min-height: 44px;
+    white-space: nowrap;
   }
   .win.win-float {
     left: 0;
@@ -374,7 +378,7 @@ html[data-form='tablet'] .modal.win > .win-dlg {
 .win-form .colrow .btn {
   flex: none;
 }
-.win-body .mtbl td:last-child {
+.win-body .mtbl td:last-child:has(> :is(button, .btn)) {
   white-space: nowrap;
 }
 .win-form.two + .win-form {

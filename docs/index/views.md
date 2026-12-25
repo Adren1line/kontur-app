@@ -288,7 +288,7 @@ The camera of the project («Камера», element `cam`) as pure numbers, no 
 | `camPitchOfShift` | 234 | — | The pitch (rad) of the centre of the frame of a horizontal camera whose picture is shifted by `s` (see camShiftNdc) |
 | `camSheetSrc` | 245 | в | A camera as a source of a render on a sheet: the data of a camera viewport (`src`) and the frame in mm |
 
-### src/blocks/views/help-store.js (216 строк)
+### src/blocks/views/help-store.js (208 строк)
 
 The help of an element or a position of the specification (task 13): the materials the owner attaches — a link (YouTube, the site of the maker, any address), a…
 
@@ -306,11 +306,9 @@ The help of an element or a position of the specification (task 13): the materia
 | `helpScope` | 117 | — | Changes the scope of an item: to the element `ent` («к этому элементу») or to the position `pos` («ко всем таким») |
 | `helpLibDocs` | 130 | — | The materials the record of the model library brings (`meta.docs`: [{ kind, title, url \| file }]) — only what is well formed |
 | `helpFor` | 159 | э | The materials of an element: its own (`ent`), those of its position (`pos`), and those of the library (`docs`) (shell 1) |
-| `helpCount` | 169 | — | The number of the materials of an element, a position and the library together |
-| `helpIsPdf` | 171 | — | Is it a PDF by its first bytes (`%PDF-`); the name and the declared type are not trusted |
-| `helpB64` | 174 | — | Bytes → base64 text, in chunks (a big file does not overflow the stack) |
-| `helpReadFile` | 184 | э | Reads a file for the help by its content: a PDF goes to the store of the files, a picture (PNG / JPEG / WebP, SVG is drawn into a PNG) to t… (shell 1) |
-| `helpQrToSheet` | 205 | э | «На лист»: puts the PNG of a QR code (a data URL) on the current sheet as the item «Изображение» (the existing item `pic`, no frame); a pro… (shell 1) |
+| `helpIsPdf` | 169 | — | Is it a PDF by its first bytes (`%PDF-`); the name and the declared type are not trusted |
+| `helpReadFile` | 176 | э | Reads a file for the help by its content: a PDF goes to the store of the files, a picture (PNG / JPEG / WebP, SVG is drawn into a PNG) to t… (shell 1) |
+| `helpQrToSheet` | 197 | э | «На лист»: puts the PNG of a QR code (a data URL) on the current sheet as the item «Изображение» (the existing item `pic`, no frame); a pro… (shell 1) |
 
 ### src/blocks/views/camera.js (660 строк)
 
@@ -408,7 +406,7 @@ Pictures of the project for the sheets (item `t: 'pic'`): the one store of the d
 | `picSizeText` | 322 | в | The size of the store in a readable form (МБ / КБ) |
 | `picUses` | 325 | — | Reads the store through the sheets of the project: how many items use the picture |
 
-### src/blocks/views/pie3d.js (588 строк)
+### src/blocks/views/pie3d.js (587 строк)
 
 Wall "pie" in 3D and layered walls for views
 
@@ -418,11 +416,11 @@ Wall "pie" in 3D and layered walls for views
 | `partsList` | 157 | в |  |
 | `explodeGroup` | 172 | — |  |
 | `wallPie3D` | 191 | — |  |
-| `renderPie3D` | 330 | э | (shell 1) |
-| `pieVis` | 367 | — |  |
-| `wallLayers3D` | 404 | э | (shell 1) |
-| `partsOf` | 543 | в |  |
-| `clipKeep` | 569 | — | Clips a polygon (array points) by half-planes { q, n }: keeps the side n points to, for all of them |
+| `renderPie3D` | 329 | э | (shell 1) |
+| `pieVis` | 366 | — |  |
+| `wallLayers3D` | 403 | э | (shell 1) |
+| `partsOf` | 542 | в |  |
+| `clipKeep` | 568 | — | Clips a polygon (array points) by half-planes { q, n }: keeps the side n points to, for all of them |
 
 ### src/blocks/views/qr.js (563 строк)
 
@@ -545,7 +543,7 @@ The item «Изображение» of a sheet (`t: 'pic'`, not the drawing `img
 | `addPicItem` | 49 | э | A new picture item on the sheet sh for the reference ref of the store (shell 1) |
 | `picKeepRatio` | 83 | в | Keeps the aspect of a picture frame being resized by the handle k from the state o = { x, y, w, h } to (w, h): returns { x, y, w, h } |
 | `picKeepAspect` | 102 | в | After the width or the height of the frame was typed: the other side follows unless the item is «Свободно» |
-| `picB64` | 110 | — | Bytes → base64 text (in chunks, a big file does not overflow the stack) |
+| `picB64` | 110 | в | Bytes → base64 text (in chunks, a big file does not overflow the stack) |
 | `loadImg` | 116 | — | Loads an image from a URL (the browser decodes it; a script of an SVG does not run in an image) |
 | `picFromFile` | 128 | э | Reads an image file for the store: the type is taken from the content (the name and the declared type are not trusted), the size is limited… (shell 1) |
 | `uiHooks.picFromFile` | 201 | — | The panels of finishing (tile with an own texture) load a picture file into the store of the project through this hook |
@@ -634,7 +632,7 @@ Drawing of a sheet into the current 2D context, paper coordinates through the pl
 | `drawSheet` | 1240 | э | Draws the sheet into the current context with the current view as the paper view (io 1) |
 | `drawSheet0` | 1250 | — | The sheet drawing itself (drawSheet wraps it so that the paper is drawn without the angle of an active window) |
 
-### src/blocks/views/sheet-ui.js (2806 строк)
+### src/blocks/views/sheet-ui.js (2805 строк)
 
 Раздел «Проект»: sheet mode in the main canvas
 
@@ -711,26 +709,26 @@ Drawing of a sheet into the current 2D context, paper coordinates through the pl
 | `sheetFileName` | 1953 | — |  |
 | `sheetPNG` | 1957 | — |  |
 | `vedSheetHtml` | 1966 | э | HTML of the ведомости of a sheet as text over the picture of the sheet (the print document: the text is real text, not a picture) (shell 1) |
-| `setHTML` | 2002 | э | HTML of all sheets for printing and the set file: the picture of the sheet and the ведомости as text over it (shell 1) |
-| `setPage` | 2009 | — | One page of the set: the picture of the sheet (px per mm) and what the document needs to place it; `cv` — the canvas of the sheet already d… |
-| `setDocHTML` | 2014 | — | The document of the set from its pages (setPage): one @page per sheet size, the ведомости as text over the pictures |
-| `setHTMLSteps` | 2025 | — | The same document as setHTML, sheet by sheet under the indicator of heavy operations: `job.step` gets the share of the sheets drawn, the pa… |
-| `sheetsPrint` | 2041 | — |  |
-| `sheetsHTML` | 2072 | э | (shell 1) |
-| `selS` | 2090 | — |  |
-| `fl` | 2092 | — |  |
-| `drawingSources` | 2093 | — |  |
-| `camSources` | 2108 | — |  |
-| `itemPanel` | 2114 | — |  |
-| `specSections` | 2238 | — |  |
-| `sheetPanel` | 2241 | — |  |
-| `bindPanel` | 2307 | — |  |
-| `renderPanel` | 2665 | — |  |
-| `uiHooks.wsPanel` | 2672 | — |  |
-| `openTpl` | 2678 | — |  |
-| `uiHooks.wsSet` | 2748 | — | Workspace switch: sheet mode follows the «Проект» workspace |
-| `shortHead` | 2787 | — |  |
-| `sheetShort` | 2793 | — |  |
+| `setHTML` | 2001 | э | HTML of all sheets for printing and the set file: the picture of the sheet and the ведомости as text over it (shell 1) |
+| `setPage` | 2008 | — | One page of the set: the picture of the sheet (px per mm) and what the document needs to place it; `cv` — the canvas of the sheet already d… |
+| `setDocHTML` | 2013 | — | The document of the set from its pages (setPage): one @page per sheet size, the ведомости as text over the pictures |
+| `setHTMLSteps` | 2024 | — | The same document as setHTML, sheet by sheet under the indicator of heavy operations: `job.step` gets the share of the sheets drawn, the pa… |
+| `sheetsPrint` | 2040 | — |  |
+| `sheetsHTML` | 2071 | э | (shell 1) |
+| `selS` | 2089 | — |  |
+| `fl` | 2091 | — |  |
+| `drawingSources` | 2092 | — |  |
+| `camSources` | 2107 | — |  |
+| `itemPanel` | 2113 | — |  |
+| `specSections` | 2237 | — |  |
+| `sheetPanel` | 2240 | — |  |
+| `bindPanel` | 2306 | — |  |
+| `renderPanel` | 2664 | — |  |
+| `uiHooks.wsPanel` | 2671 | — |  |
+| `openTpl` | 2677 | — |  |
+| `uiHooks.wsSet` | 2747 | — | Workspace switch: sheet mode follows the «Проект» workspace |
+| `shortHead` | 2786 | — |  |
+| `sheetShort` | 2792 | — |  |
 
 ### src/blocks/views/sheet-win-ui.js (212 строк)
 
@@ -926,7 +924,7 @@ Writes into the key S.x.ascale that the block `views` owns, as a function: other
 |---|---|---|---|
 | `ascaleSet` | 10 | э | S.x.ascale = v: the annotation scale (1:v) (shell 2) |
 
-### src/blocks/views/views.js (1063 строк)
+### src/blocks/views/views.js (1062 строк)
 
 Project views (plans, sections, elevations, nodes) and visibility of components
 
@@ -947,14 +945,14 @@ Project views (plans, sections, elevations, nodes) and visibility of components
 | `plane` | 523 | — |  |
 | `vwPreview` | 525 | — |  |
 | `vwBox` | 803 | — |  |
-| `VST` | 881 | в |  |
-| `partCat` | 882 | в |  |
-| `entCat` | 924 | — |  |
-| `vGhostMat` | 938 | — |  |
-| `applyVis` | 950 | в |  |
-| `sceneVis` | 969 | э | (view3d 1) |
-| `catsUI` | 991 | э | (view3d 1) |
-| `catPreset` | 1006 | в | A preset of the composition of the 3D view (all / frame / nosheet / xray / mep) as {category: 'ghost' \| 'off'}; null — no such preset or no… |
-| `bindCats` | 1007 | э | (view3d 1) |
-| `renderViews` | 1038 | — | Views dialog + the hatch specification sheet attached to the selected view |
-| `defineTools: views` | 1051 | — | Менеджер проектных видов |
+| `VST` | 880 | в |  |
+| `partCat` | 881 | в |  |
+| `entCat` | 923 | — |  |
+| `vGhostMat` | 937 | — |  |
+| `applyVis` | 949 | в |  |
+| `sceneVis` | 968 | э | (view3d 1) |
+| `catsUI` | 990 | э | (view3d 1) |
+| `catPreset` | 1005 | в | A preset of the composition of the 3D view (all / frame / nosheet / xray / mep) as {category: 'ghost' \| 'off'}; null — no such preset or no… |
+| `bindCats` | 1006 | э | (view3d 1) |
+| `renderViews` | 1037 | — | Views dialog + the hatch specification sheet attached to the selected view |
+| `defineTools: views` | 1050 | — | Менеджер проектных видов |

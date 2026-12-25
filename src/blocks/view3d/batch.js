@@ -341,14 +341,6 @@ function batchCheck() {
   const live = new Set([...V3.objs.values()].map(o => o.obj));
   return [...B.chunks].map(([k, ck]) => [k, ck.items.length, why(ck, live)]);
 }
-/** Forgets everything built (the merged copies are freed). */
-function batchClear() {
-  for (const ck of B.chunks.values()) dropChunk(ck);
-  B.chunks.clear();
-  B.seen = new Set();
-  if (B.timer) clearTimeout(B.timer);
-  B.timer = 0;
-}
 /**
  * Starts the merged drawing for one frame: the chunks that are still as they were built are shown, their single meshes are put on a
  * layer the camera does not see. Call it just before the frame is drawn and call the returned function right after (a `finally`).

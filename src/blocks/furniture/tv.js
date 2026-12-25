@@ -82,7 +82,6 @@ function tvBuild(e, mb) {
     const q = [R(x0, y0), R(x1, y0), R(x1, y1), R(x0, y1)].map(([x, y]) => [x, y, z0]);
     prism3(mb, q, [0, 0, z1 - z0], col);
   };
-  const tl = (e.mount === 'wall' && e.bracket === 'tilt' ? +e.tilt || 5 : 0) * D2R;
   mb.tag(`Телевизор ${e.diag}″`);
   pr(-D.W / 2, -D.D / 2, D.W / 2, D.D / 2 - 8, zc - D.H / 2, zc + D.H / 2, dk);
   mb.tag('Экран');

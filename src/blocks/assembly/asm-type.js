@@ -24,7 +24,7 @@ import { esc, xGroups } from '../uikit/index.js';
 import { captionBoxRot, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { asmFreePorts, asmKey, asmLinkEnds, asmLinked, asmPart, asmSegGap } from './asm-core.js';
-import { asmLibAxes, asmLibBuild, asmLibLabel, asmLibReady } from './asm-lib.js';
+import { asmDet, asmLibAxes, asmLibBuild, asmLibLabel, asmLibReady } from './asm-lib.js';
 import { asmJointOf, asmPort, asmSys } from './asm-ports.js';
 
 TN.asm = 'Сборка';
@@ -80,11 +80,6 @@ export function asmDo(e, fn) {
 /** The raw meshes of the parts by the key of their content (asmPartMeshes): the last ASM_MESH_MAX kinds, the oldest goes first. */
 const ASM_MESH = new Map();
 const ASM_MESH_MAX = 400;
-/** The determinant of the axes r of a part (negative — a mirrored part). */
-const asmDet3 = r =>
-  r[0][0] * (r[1][1] * r[2][2] - r[1][2] * r[2][1]) -
-  r[0][1] * (r[1][0] * r[2][2] - r[1][2] * r[2][0]) +
-  r[0][2] * (r[1][0] * r[2][1] - r[1][1] * r[2][0]);
 /**
  * The raw meshes of the part pt of the assembly of the system Y and the key of their content: a local part (Y.local, or every part without
  * Y.build) is built in its own axes — at the origin, the axes r replaced by the unit ones (the third one turned over for a mirrored part, so the
@@ -96,7 +91,7 @@ const asmDet3 = r =>
  * @returns {{key:string, meshes:object[]}}
  */
 function asmPartMeshes(Y, pt, loc) {
-  const flip = loc && asmDet3(pt.r) < 0;
+  const flip = loc && asmDet(pt.r) < 0;
   const q = loc
     ? {
         ...pt,
@@ -145,7 +140,7 @@ function asmBuild3(e) {
     // the placement: the axes of the assembly (turned by rot about z, shifted to p, z) times the axes of the part (column-major 4×4)
     let m;
     if (loc) {
-      const f = asmDet3(pt.r) < 0 ? -1 : 1;
+      const f = asmDet(pt.r) < 0 ? -1 : 1;
       const col = (v, k) => [c * v[0] * k - s * v[1] * k, s * v[0] * k + c * v[1] * k, v[2] * k, 0];
       m = [...col(pt.r[0], 1), ...col(pt.r[1], 1), ...col(pt.r[2], f), ...W.pt(pt.p), 1];
     } else m = [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, e.p.x, e.p.y, e.z || 0, 1];
@@ -249,8 +244,6 @@ function asmPtGap(a, b, c) {
       : Math.max(0, Math.min(1, ((c[0] - a[0]) * ab[0] + (c[1] - a[1]) * ab[1] + (c[2] - a[2]) * ab[2]) / l2));
   return Math.hypot(c[0] - a[0] - ab[0] * t, c[1] - a[1] - ab[1] * t, c[2] - a[2] - ab[2] * t);
 }
-/** The docking record of the port ref { part, port } of an assembly, or undefined. */
-const asmDockOf = (e, ref) => (e.ext || []).find(x => x.part === ref.part && x.port === ref.port);
 /**
  * Docks the free port ref { part, port } of an assembly with the port portName of the element entId (a fixture, a riser, another assembly): the docking is
  * kept by the id and the name, not by the place. Returns { ok, msgs } (the geometry is not changed: the caller brings the port to its place).

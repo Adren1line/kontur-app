@@ -19,7 +19,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/assembly/index.js` (91 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (20 из 111) используются только внутри блока.
+Точка входа блока — `src/blocks/assembly/index.js` (94 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (21 из 115) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -56,11 +56,14 @@
 | `asmXf` | `src/blocks/assembly/asm-core.js` | mep (1), plumbing (1) |
 | `asmEditor` | `src/blocks/assembly/asm-ed.js` | mep (1), plumbing (1) |
 | `asmEdNums` | `src/blocks/assembly/asm-ed.js` | plumbing (1) |
+| `asmDet` | `src/blocks/assembly/asm-lib.js` | plumbing (1) |
 | `asmLibAxes` | `src/blocks/assembly/asm-lib.js` | plumbing (1) |
 | `asmLibBuild` | `src/blocks/assembly/asm-lib.js` | plumbing (2) |
 | `asmLibKit` | `src/blocks/assembly/asm-lib.js` | plumbing (2) |
 | `asmLibLabel` | `src/blocks/assembly/asm-lib.js` | plumbing (1) |
 | `asmLibReady` | `src/blocks/assembly/asm-lib.js` | plumbing (2) |
+| `asmLocal` | `src/blocks/assembly/asm-lib.js` | plumbing (1) |
+| `asmLocalDir` | `src/blocks/assembly/asm-lib.js` | plumbing (1) |
 | `asmRecOf` | `src/blocks/assembly/asm-lib.js` | plumbing (3), mep (1) |
 | `asmAim` | `src/blocks/assembly/asm-ops.js` | mep (1), shell (1) |
 | `asmBranch` | `src/blocks/assembly/asm-ops.js` | mep (1), shell (1) |
@@ -147,20 +150,20 @@
 |---|---|---|
 | `src/blocks/assembly/asm-core.js` | 442 | The core of an assembly by ports: pure operations on a configuration c = { parts: [{ id, k, p, r, prm }], links: [{ a: { part, port }, b: { part, port } }] } (… |
 | `src/blocks/assembly/asm-ed.js` | 600 | The editor of an assembly without drawing: the logic of the interaction that the constructor of the collector node had (plumbing/manifold-ed.js) — the command… |
-| `src/blocks/assembly/asm-lib.js` | 229 | The kit of the parts that come from the library of models (blocks/catalog, model.json) — the common supplier of the kinds for the systems whose parts are manuf… |
-| `src/blocks/assembly/asm-ops.js` | 527 | The operations of the core of an assembly that the collector constructor did not have: the chain (insert and go on from the free port of the new part), the bra… |
+| `src/blocks/assembly/asm-lib.js` | 212 | The kit of the parts that come from the library of models (blocks/catalog, model.json) — the common supplier of the kinds for the systems whose parts are manuf… |
+| `src/blocks/assembly/asm-ops.js` | 526 | The operations of the core of an assembly that the collector constructor did not have: the chain (insert and go on from the free port of the new part), the bra… |
 | `src/blocks/assembly/asm-ports.js` | 107 | The port of an assembly part, the registry of the joint rules and the registry of the systems |
 | `src/blocks/assembly/asm-route-fit.js` | 771 | One chain of a route without branches: from the port of the sink (a socket that takes the line) against the flow to the port of a source, both of them immovable |
 | `src/blocks/assembly/asm-route-guide.js` | 420 | The way round for a sketched route («Собрать», asm-route.js): where no template of the drawn line passes between what stands on the level, rgGuide looks for a… |
 | `src/blocks/assembly/asm-route-parts.js` | 443 | What the solver of the sketched routes (asm-route.js) stands on: the graph of a sketch and its trees of the flow (routeTree), the geometry of the parts of a se… |
 | `src/blocks/assembly/asm-route-way.js` | 955 | One chain of a sketched route («Собрать», asm-route.js): the search of its way among what stands on the level |
-| `src/blocks/assembly/asm-route-why.js` | 153 | The words of the solver of the sketched routes (asm-route.js): the reason a chain is not assembled — the nearest try to a success with its number and what to d… |
+| `src/blocks/assembly/asm-route-why.js` | 152 | The words of the solver of the sketched routes (asm-route.js): the reason a chain is not assembled — the nearest try to a success with its number and what to d… |
 | `src/blocks/assembly/asm-route.js` | 823 | The solver of a sketched route («Собрать» of the MEP mode): the lines drawn by hand between the ports of the fixtures and of the riser → the parts of a series… |
-| `src/blocks/assembly/asm-type.js` | 825 | The element type «asm» — an assembly: parts and the links between their ports inside one element of the level (the format of a collector node of version 2): {… |
+| `src/blocks/assembly/asm-type.js` | 818 | The element type «asm» — an assembly: parts and the links between their ports inside one element of the level (the format of a collector node of version 2): {… |
 | `src/blocks/assembly/asm-variants.js` | 117 | The variants «auto / manual» of a system (decision of the owner, 2026-12-18): the project keeps both the auto route of a system (the elements a generator lays:… |
-| `src/blocks/assembly/index.js` | 69 | Публичный API блока assembly; генерируется tools/imports.js — не править вручную |
+| `src/blocks/assembly/index.js` | 79 | Публичный API блока assembly; генерируется tools/imports.js — не править вручную |
 
-Итого: 14 модулей, 6481 строк.
+Итого: 14 модулей, 6465 строк.
 <!-- auto:end -->
 
 ## Назначение

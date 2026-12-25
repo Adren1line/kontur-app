@@ -997,7 +997,6 @@ export function cwGeneral(M) {
 /** Interior view (A3): carcass, zones and items of every wall, zone heights. */
 export function cwGeneralInside(M) {
   const e = M.e,
-    c = e.cfg,
     G = cwGeom(e),
     U = cwUnits(e, G);
   // the drawing fills the working area of the sheet (the title block starts at y = 237): width 370, height 190 mm

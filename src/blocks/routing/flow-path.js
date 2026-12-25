@@ -155,8 +155,6 @@ const FLOW_PROV = new Map();
 export function flowProvider(type, fn) {
   FLOW_PROV.set(type, fn);
 }
-/** True when the element type has a flow tracer (a pipe, a cable route). */
-const hasFlow = e => !!e && FLOW_PROV.has(e.type);
 
 const memo = { ver: -1, key: '', map: new Map(), epoch: 0 };
 /** Flow path of the element (the whole line it belongs to, oriented), or null; kept per document version (C6). */

@@ -85,7 +85,7 @@
   scrollbar-width: none;
 }
 .wtabs.sub button {
-  padding: 5px 11px;
+  padding: 4px 12px;
   font-size: 12.5px;
   color: var(--muted);
   border-bottom: 2px solid transparent;

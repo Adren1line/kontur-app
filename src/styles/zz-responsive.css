@@ -72,7 +72,6 @@ html[data-form='tablet'][data-orient='port'] #side {
   z-index: 30;
   box-shadow: -10px 0 30px rgba(0, 0, 0, 0.25);
   transform: translateX(105%);
-  transition: transform 0.22s;
   border-radius: 14px 0 0 14px;
 }
 html[data-form='tablet'][data-orient='port'] #side.open {
@@ -251,8 +250,6 @@ html[data-form='phone'] #side {
   border-radius: 18px 18px 0 0;
   box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.25);
   transform: translateY(105%);
-  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
-  visibility: visible;
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background: var(--solid, var(--panel));
 }
@@ -452,13 +449,7 @@ html[data-form='phone'] #sideHandle {
 #sheetShade {
   display: none;
 }
-html[data-form='phone'].sheetopen #sheetShade {
-  display: block;
-  position: fixed;
-  inset: 0;
-  z-index: 49;
-  background: rgba(0, 0, 0, 0.18);
-}
+/* (on a phone it fades with the sheet: zzzzz-motion.css) */
 
 /* v40.1: menus on a phone never open under the drawer or past the edge of the screen */
 html[data-form='phone'] #mbmenu {

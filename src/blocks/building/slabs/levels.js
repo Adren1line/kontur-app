@@ -45,7 +45,8 @@ export function lvCur() {
 export function lvById(id) {
   return LV().list.find(l => l.id === id);
 }
-function lvSorted() {
+/** The levels sorted from the lowest. */
+export function lvSorted() {
   return LV()
     .list.slice()
     .sort((a, b) => a.z - b.z);

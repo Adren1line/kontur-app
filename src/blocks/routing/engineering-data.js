@@ -210,8 +210,6 @@ export const flowHooks = { duct: null };
 export const climHooks = { wifiAt: null };
 /** Calculated state of a duct: { flow, v, vmax, ratio } or null outside a network. */
 export const ductCalc = e => (flowHooks.duct ? flowHooks.duct(e) : null);
-/** Calculated flow of a duct, m³/h (0 outside a network). */
-const ductFlow = e => (flowHooks.duct && flowHooks.duct(e) ? flowHooks.duct(e).flow : 0);
 /** Calculated air velocity in a duct, m/s (0 outside a network). */
 export const ductVel = e => (flowHooks.duct && flowHooks.duct(e) ? flowHooks.duct(e).v : 0);
 export const plen = pts => {

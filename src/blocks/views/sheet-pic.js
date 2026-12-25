@@ -107,7 +107,7 @@ export function picKeepAspect(it, p, o) {
 
 /* ---------- loading a file ---------- */
 /** Bytes → base64 text (in chunks, a big file does not overflow the stack). */
-const picB64 = bytes => {
+export const picB64 = bytes => {
   let s = '';
   for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
   return btoa(s);

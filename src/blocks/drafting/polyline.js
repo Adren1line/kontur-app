@@ -170,7 +170,6 @@ export function mkPline(o_ = {}) {
     tan = null,
     ask = null,
     round = mkPline.r || 0;
-  const endTan = () => tan;
   const fin = closed => {
     if (pts.length >= 2) {
       let P_ = pts.slice(),

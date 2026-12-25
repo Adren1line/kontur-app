@@ -5,7 +5,7 @@ const fs = require('fs'),
   http = require('http');
 const { chromium } = require('/opt/node-tools/node_modules/playwright');
 const ROOT = path.join(__dirname, '..', '..');
-const DIST = path.join(ROOT, 'dist');
+const DIST = process.env.UI_DIST || path.join(ROOT, 'dist');
 const OUT = path.join(ROOT, 'tests', 'out');
 const THREE_DIR = process.env.THREE_DIR || '/tmp/three';
 /** Window sizes of the layout review: [width, height, touch]. */

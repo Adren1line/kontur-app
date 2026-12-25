@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/view3d/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/view3d/batch.js (411 строк)
+### src/blocks/view3d/batch.js (403 строк)
 
 Static merge of small meshes for the main 3D view (lod2): many small objects of the same material in one area are drawn as ONE mesh, so that a villa costs hund…
 
@@ -22,12 +22,11 @@ Static merge of small meshes for the main 3D view (lod2): many small objects of 
 | `buildPass` | 265 | — | Builds (or rebuilds) the chunks that differ from the scene; one pass from a timer |
 | `batchStats` | 328 | — | Numbers of the merge for the tests and the diagnostics |
 | `batchCheck` | 340 | — | For the diagnostics: [chunk key, items, reason it is not used ('' — used)] of every chunk |
-| `batchClear` | 345 | — | Forgets everything built (the merged copies are freed) |
-| `batchBegin` | 359 | в | Starts the merged drawing for one frame: the chunks that are still as they were built are shown, their single meshes are put on a layer the… |
-| `batchTouch` | 400 | в | The meshes of the object of an element are again as they were built (a door closed by the animation): the next frame asks for a build of it… |
-| `batchItems` | 404 | — | The single meshes that are drawn by the merged copies now (a Set), for the tests |
+| `batchBegin` | 351 | в | Starts the merged drawing for one frame: the chunks that are still as they were built are shown, their single meshes are put on a layer the… |
+| `batchTouch` | 392 | в | The meshes of the object of an element are again as they were built (a door closed by the animation): the next frame asks for a build of it… |
+| `batchItems` | 396 | — | The single meshes that are drawn by the merged copies now (a Set), for the tests |
 
-### src/blocks/view3d/build.js (1280 строк)
+### src/blocks/view3d/build.js (1279 строк)
 
 Builds three.js objects for entities and keeps the 3D scene in sync with the model
 
@@ -50,30 +49,30 @@ Builds three.js objects for entities and keeps the 3D scene in sync with the mod
 | `buildDoor3` | 468 | э | (building 1) |
 | `doorMove` | 564 | — | The motion of a leaf for the opening animation (open-anim.js): the leaf with everything on it (group l.gid) goes by leafRot, the same funct… |
 | `devMeshesGeneric` | 578 | — |  |
-| `disposeObj` | 680 | э | (shell 3, views 3, building 1, mep 1) |
-| `sync3DSoon` | 688 | э | (shell 1) |
-| `sync3D` | 700 | э | (shell 4, views 3, building 1, drafting 1, mep 1, plumbing 1) |
-| `sync3DBusy` | 707 | э | True while a sliced pass is still building (shell 1) |
-| `sync3DNext` | 715 | — |  |
-| `s3Stat` | 732 | э | Timing of the last build (for the bench): slices, the longest one and the sum, ms; byType — ms of build3 per element type (shell 1) |
-| `sync3DPass` | 733 | — |  |
-| `s3Prog` | 757 | — | Shows the share of the elements of the project passed by the sliced build (the plate appears only when the build lasts) |
-| `s3ProgEnd` | 762 | — | Ends the plate of the 3D build |
-| `key3At` | 777 | — | key3 of an element, read once per build: the slices of one sliced pass (the same tok, the same docVer) take it from the cache; a new sync3D… |
-| `sync3DPass0` | 785 | — | One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass) |
-| `applySel3D` | 908 | э | Materials of the 3D objects by selection, dimmed layers and the on-screen visibility buttons: the selected ones in the selection material,… (views 3, drafting 1, mep 1, view2d 1) |
-| `setXray3` | 978 | э | Switches the «Рентген» view of the furniture in the main 3D: the carcass, the fronts and the shelves translucent with thin edges, the hardw… (views 1) |
-| `hide3Pause` | 985 | э | Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material (views 1) |
-| `hide3Resume` | 995 | э | Ends hide3Pause: the on-screen visibility buttons act again (views 1) |
-| `sceneBox` | 999 | — |  |
-| `fitShadow` | 1005 | — |  |
-| `camTo` | 1020 | э | (shell 2, io 1) |
-| `setView` | 1056 | э | (shell 3, commands 1, drafting 1, electrical 1, hvac 1, mep 1, network 1, spec 1, views 1) |
-| `devMeshes` | 1096 | — | 3D model of a device: socket/switch blocks, detailed light fittings, otherwise the generic symbol model |
-| `key3Q` | 1116 | — | The key a built 3D object is kept under: key3 and, for the elements with curved surfaces or textures, the surface quality and the version o… |
-| `key3` | 1124 | э | Cache key of the 3D model of an element (null = no 3D) (building 1, view2d 1, views 1) |
-| `initBuild` | 1131 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
-| `afterChange(order 40)` | 1280 | — |  |
+| `disposeObj` | 679 | э | (shell 3, views 3, building 1, mep 1) |
+| `sync3DSoon` | 687 | э | (shell 1) |
+| `sync3D` | 699 | э | (shell 4, views 3, building 1, drafting 1, mep 1, plumbing 1) |
+| `sync3DBusy` | 706 | э | True while a sliced pass is still building (shell 1) |
+| `sync3DNext` | 714 | — |  |
+| `s3Stat` | 731 | э | Timing of the last build (for the bench): slices, the longest one and the sum, ms; byType — ms of build3 per element type (shell 1) |
+| `sync3DPass` | 732 | — |  |
+| `s3Prog` | 756 | — | Shows the share of the elements of the project passed by the sliced build (the plate appears only when the build lasts) |
+| `s3ProgEnd` | 761 | — | Ends the plate of the 3D build |
+| `key3At` | 776 | — | key3 of an element, read once per build: the slices of one sliced pass (the same tok, the same docVer) take it from the cache; a new sync3D… |
+| `sync3DPass0` | 784 | — | One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass) |
+| `applySel3D` | 907 | э | Materials of the 3D objects by selection, dimmed layers and the on-screen visibility buttons: the selected ones in the selection material,… (views 3, drafting 1, mep 1, view2d 1) |
+| `setXray3` | 977 | э | Switches the «Рентген» view of the furniture in the main 3D: the carcass, the fronts and the shelves translucent with thin edges, the hardw… (views 1) |
+| `hide3Pause` | 984 | э | Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material (views 1) |
+| `hide3Resume` | 994 | э | Ends hide3Pause: the on-screen visibility buttons act again (views 1) |
+| `sceneBox` | 998 | — |  |
+| `fitShadow` | 1004 | — |  |
+| `camTo` | 1019 | э | (shell 2, io 1) |
+| `setView` | 1055 | э | (shell 3, commands 1, drafting 1, electrical 1, hvac 1, mep 1, network 1, spec 1, views 1) |
+| `devMeshes` | 1095 | — | 3D model of a device: socket/switch blocks, detailed light fittings, otherwise the generic symbol model |
+| `key3Q` | 1115 | — | The key a built 3D object is kept under: key3 and, for the elements with curved surfaces or textures, the surface quality and the version o… |
+| `key3` | 1123 | э | Cache key of the 3D model of an element (null = no 3D) (building 1, view2d 1, views 1) |
+| `initBuild` | 1130 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `afterChange(order 40)` | 1279 | — |  |
 
 ### src/blocks/view3d/cutaway.js (385 строк)
 
@@ -99,7 +98,7 @@ Builds three.js objects for entities and keeps the 3D scene in sync with the mod
 | `cutReset` | 361 | э | (views 1) |
 | `cutLabels` | 373 | в |  |
 
-### src/blocks/view3d/section-caps.js (674 строк)
+### src/blocks/view3d/section-caps.js (670 строк)
 
 Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell
 
@@ -118,17 +117,16 @@ Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cu
 | `cutSegments` | 186 | — | Outline of the cut: segments of the triangles of the meshes with the plane, clipped by the other planes, as a flat array of points |
 | `dummyMat` | 247 | — | A placeholder material of proxy meshes (the stencil pass overrides it) |
 | `capSolidInfo` | 255 | — | Solidity of a triangle soup made of parts [{ pos, index?, w? |
-| `openEdgeCount` | 325 | — | Number of open edges of a triangle soup (see capSolidInfo); 0 = a closed, consistently wound solid |
-| `partOf` | 329 | — | The soup of a mesh for capSolidInfo (positions, index, world transform) |
-| `capSolidMeshes` | 339 | — | The meshes of an element that may be counted by the stencil, split by winding (pos — outward, neg — inverted): every mesh that is closed it… |
-| `stencilMats` | 360 | — | Stencil material pair of a plane: back faces increment, front faces decrement the count, nothing is drawn |
-| `quadMat` | 390 | — | Material of the plane quad: drawn where the count is not zero, and clears it |
-| `planeQuad` | 408 | — | A quad lying in the plane that just covers the projection of the box (a few centimetres of margin): a huge quad would reach behind the came… |
-| `renderCapped` | 446 | — | Renders the scene clipped by `planes` (THREE.Plane[], keep the side the normals point to) and closes the cuts with section caps |
-| `renderScene` | 575 | э | Renders the scene; when the renderer has clipping planes, the cuts are capped (see renderCapped), otherwise a plain render (views 1) |
-| `cull3Stat` | 595 | э | Counters of the last culling pass: how many element objects were hidden of how many; `off` = true turns the culling off (for the tests and… (shell 1) |
-| `cullBox` | 597 | — | World box of an object (padded: parts that swing out of it — a door leaf, a drawer — stay inside), cached until its transform or child coun… |
-| `cullOutside` | 639 | — | Hides the element objects (children of the scene's top groups: the model root, the extra groups of the views) whose box lies wholly on the… |
+| `partOf` | 325 | — | The soup of a mesh for capSolidInfo (positions, index, world transform) |
+| `capSolidMeshes` | 335 | — | The meshes of an element that may be counted by the stencil, split by winding (pos — outward, neg — inverted): every mesh that is closed it… |
+| `stencilMats` | 356 | — | Stencil material pair of a plane: back faces increment, front faces decrement the count, nothing is drawn |
+| `quadMat` | 386 | — | Material of the plane quad: drawn where the count is not zero, and clears it |
+| `planeQuad` | 404 | — | A quad lying in the plane that just covers the projection of the box (a few centimetres of margin): a huge quad would reach behind the came… |
+| `renderCapped` | 442 | — | Renders the scene clipped by `planes` (THREE.Plane[], keep the side the normals point to) and closes the cuts with section caps |
+| `renderScene` | 571 | э | Renders the scene; when the renderer has clipping planes, the cuts are capped (see renderCapped), otherwise a plain render (views 1) |
+| `cull3Stat` | 591 | э | Counters of the last culling pass: how many element objects were hidden of how many; `off` = true turns the culling off (for the tests and… (shell 1) |
+| `cullBox` | 593 | — | World box of an object (padded: parts that swing out of it — a door leaf, a drawer — stay inside), cached until its transform or child coun… |
+| `cullOutside` | 635 | — | Hides the element objects (children of the scene's top groups: the model root, the extra groups of the views) whose box lies wholly on the… |
 
 ### src/blocks/view3d/index.js (95 строк)
 

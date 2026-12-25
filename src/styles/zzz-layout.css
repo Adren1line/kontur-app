@@ -88,8 +88,8 @@ html #app #bMenu svg path {
   transform-box: view-box;
   transform-origin: 0 0;
   transition:
-    transform 300ms cubic-bezier(0.3, 0.7, 0.2, 1),
-    stroke-dasharray 300ms ease;
+    transform var(--t-reveal) var(--e-reveal),
+    stroke-dasharray var(--t-reveal) var(--e-reveal);
 }
 html #app #bMenu .bm-a {
   transform: translate(3px, 6px);
@@ -107,8 +107,8 @@ html #app #bMenu .bm-mark {
   transform-origin: 50% 50%;
   transform: scale(0.3);
   transition:
-    opacity 140ms ease,
-    transform 220ms cubic-bezier(0.3, 0.7, 0.2, 1);
+    opacity var(--t-hl) ease,
+    transform var(--t-pill) var(--e-reveal);
 }
 html #app #bMenu.open .bm-a {
   transform: translate(3px, 3px);
@@ -124,7 +124,7 @@ html #app #bMenu.open .bm-b {
 html #app #bMenu.open .bm-mark {
   opacity: 1;
   transform: none;
-  transition-delay: 180ms;
+  transition-delay: calc(var(--t-reveal) - var(--t-pill));
 }
 @media (prefers-reduced-motion: reduce) {
   html #app #bMenu svg path,
@@ -428,6 +428,7 @@ html:not([data-form='phone']) #app #tools .tool {
   height: var(--toolS, 34px);
   padding: 0;
   display: grid;
+  place-content: center; /* the picture in the middle of a button wider than it (a finger's size) */
   place-items: center;
   gap: 0;
 }
@@ -447,7 +448,7 @@ html:not([data-form='phone']) #app #tools .tcap {
   letter-spacing: 0;
   text-transform: none;
   text-align: center;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal; /* a line ends between the words only, a word is never torn */
   white-space: normal;
 }
 html:not([data-form='phone']) #app #tools .tgrid .tsep {
@@ -503,8 +504,8 @@ html #app #v3 canvas.vcube3 {
   top: 70px;
   right: var(--mR);
 }
-html #app:not(.sidehide) #v3 canvas.vcube3 {
-  right: calc(var(--mR) + var(--sideW) + 16px);
+html:not([data-form='phone']) #app:not(.sidehide) #v3 canvas.vcube3 {
+  transform: translateX(calc(-16px - var(--sideW)));
 }
 html #app #lswPop {
   position: fixed;
@@ -685,7 +686,7 @@ html:not([data-form='phone']) #app #side {
   position: absolute;
   top: var(--fy);
   right: var(--mR);
-  bottom: var(--sp-6);
+  bottom: calc(var(--stripH) + var(--drowH) + var(--sp-2)); /* over the status bar: the switch of the views stays in reach */
   width: min(var(--sideW), calc(100vw - 24px));
   background: var(--sidebg);
   border: 0;
@@ -699,25 +700,29 @@ html:not([data-form='phone']) #app #side {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   /* closed: stays in the layout (the width does not jump) but is hidden and out of reach. Opening and closing are the circular
-     reveal of ui/reveal.js (ue1); `visibility` is held for the length of the reveal, so the closing circle is seen to the end */
+     reveal of ui/reveal.js (ue1), which keeps the panel visible to the end of the closing circle (an1) */
   transform: none;
   opacity: 1;
   visibility: hidden;
   pointer-events: none;
-  transition: visibility 0s linear var(--t-reveal, 340ms);
 }
 html:not([data-form='phone']) #app #side.open {
   visibility: visible;
   pointer-events: auto;
-  transition-delay: 0s;
 }
-/* what sits next to the panel follows it smoothly instead of jumping */
+/* what sits next to the panel follows it smoothly instead of jumping: a shift (transform), no layout at every frame (an1).
+   While the width of the panel is dragged by its grip they follow the grip at once */
 html #app #v3 canvas.vcube3,
-html[data-form='desk'] #app #rotw,
+html:not([data-form='phone']) #app #rotw,
 html #app #sideTog {
   transition:
-    right var(--t-reveal, 340ms) var(--e-reveal, cubic-bezier(0.2, 0.7, 0.2, 1)),
-    background-color 0.15s;
+    transform var(--t-reveal) var(--e-reveal),
+    width var(--t-reveal) var(--e-reveal),
+    height var(--t-reveal) var(--e-reveal),
+    background-color var(--t-hl) ease;
+}
+html #app.side-drag :is(#v3 canvas.vcube3, #rotw, #sideTog) {
+  transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
   html #app #side,
@@ -770,8 +775,7 @@ html #app #sideTog:hover {
   border: 0;
 }
 html:not([data-form='phone']) #app:not(.sidehide) #sideTog {
-  top: calc(var(--fy) + var(--sp-1));
-  right: calc(var(--mR) + min(var(--sideW), calc(100vw - 24px)) - var(--h-bar) - var(--sp-1));
+  transform: translate(calc(var(--h-bar) + var(--sp-1) - min(var(--sideW), calc(100vw - 24px))), var(--sp-1));
   background: transparent;
   width: calc(var(--h-bar) - var(--sp-1));
   height: calc(var(--h-bar) - var(--sp-1));
@@ -779,7 +783,7 @@ html:not([data-form='phone']) #app:not(.sidehide) #sideTog {
 html #app #sideGrip {
   position: absolute;
   top: calc(var(--fy) + var(--sp-4) + var(--sp-4));
-  bottom: calc(var(--sp-6) + var(--sp-6));
+  bottom: calc(var(--stripH) + var(--drowH) + var(--sp-6));
   right: calc(var(--mR) + var(--sideW) - 3px);
   width: 7px;
   z-index: 29;
@@ -939,7 +943,7 @@ html #app .hs::after {
   z-index: 1;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.15s;
+  transition: opacity var(--t-hl) ease;
 }
 html #app .hs::before {
   left: 0;
@@ -1255,7 +1259,7 @@ html.nostrip #app #status {
 /* ===================== tablet (768–1279) ===================== */
 html[data-form='tablet'][data-skin][data-tlab] #app {
   --bur: 56px;
-  --colW: 64px;
+  --colW: 100px; /* two tools side by side, as on the desk: the captions of the groups stand in whole words */
   --r1: 48px;
   --r2: 48px;
   --mR: 12px;
@@ -1287,6 +1291,9 @@ html[data-form='tablet'] #app #bIss .car {
 }
 html[data-form='tablet'] #app #bIss::before {
   content: '✓';
+  width: auto;
+  height: auto;
+  background: none;
   font-size: 16px;
   font-weight: 700;
 }
@@ -1329,13 +1336,22 @@ html[data-form='tablet'] #app #layerChip {
 html[data-form='tablet'] #app #wsPlaque .wsbtn {
   width: 200px;
 }
-html[data-form='tablet'] #app #tools .tgrid {
-  grid-template-columns: var(--toolS, 42px);
+html[data-touch='1'][data-form='tablet'] #app #tools .tgrid {
+  grid-template-columns: repeat(2, var(--tap, 44px)); /* two tools of a finger's size and one step between them: 92 px of the 100 px column */
+  gap: var(--sp-1);
+}
+html[data-touch='1'][data-form='tablet'] #app #tools .tcap {
+  margin-inline: calc(-1 * var(--sp-1));
+}
+/* the mode strip and the switch of the views are as high as a finger: the row is that high too, nothing is cut at the foot of the window */
+html[data-touch='1'][data-form='tablet'][data-skin][data-tlab] #app {
+  --stripH: var(--tap, 44px);
+  --dockB: calc(var(--stripH) + var(--sp-2));
 }
 html[data-form='tablet'] #app #v3bar {
   width: max-content;
   max-width: calc(100vw - 24px);
-  grid-template-columns: repeat(5, minmax(96px, max-content));
+  grid-template-columns: repeat(5, minmax(80px, max-content));
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
@@ -1794,8 +1810,12 @@ html #app #rotw {
 html #app #rotw[hidden] {
   display: none;
 }
-html[data-form='desk'] #app:not(.sidehide) #rotw {
-  right: calc(var(--mR) + min(var(--sideW), calc(100vw - 24px)) + var(--sp-4));
+/* the shift from the open right panel and the lift over the bottom dock (--rwUp, ui/rot-widget.js) are one movement */
+html:not([data-form='phone']) #app #rotw {
+  transform: translate(0, calc(0px - var(--rwUp, 0px)));
+}
+html:not([data-form='phone']) #app:not(.sidehide) #rotw {
+  transform: translate(calc(0px - min(var(--sideW), calc(100vw - 24px)) - var(--sp-4)), calc(0px - var(--rwUp, 0px)));
 }
 html #app #rotw button {
   display: inline-flex;
@@ -1825,7 +1845,7 @@ html #app #rotw #rotCompass {
 }
 html #app #rotw .rw-n {
   transform-origin: 16px 16px;
-  transition: transform 0.15s;
+  transition: transform var(--t-pill) var(--e-reveal);
 }
 html #app #rotw .rw-val {
   display: inline-flex;
@@ -1863,13 +1883,6 @@ html[data-form='phone'] #app #rotw #rotCcw,
 html[data-form='phone'] #app #rotw #rotCw,
 html[data-form='phone'] #app #rotw #rotLine {
   display: none;
-}
-
-/* a narrow column (tablet): the caption is as wide as the column minus a hair */
-html[data-form='tablet'] #app #tools .tcap {
-  margin-left: calc(-1 * var(--sp-2));
-  margin-right: calc(-1 * var(--sp-2));
-  padding: 0;
 }
 
 /* ---------- right panel: properties, forms, buttons on the same scale ---------- */
@@ -1967,7 +1980,7 @@ html.compact #app #hr1 #bCompact {
   color: var(--fg);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
   opacity: 0.55;
-  transition: opacity 0.18s ease;
+  transition: opacity var(--t-hl) ease;
 }
 html.compact #app #hr1 #bCompact:hover,
 html.compact #app #hr1 #bCompact:focus-visible {
@@ -2001,7 +2014,7 @@ html #app #toolsHs::after {
   content: '';
   position: absolute;
   opacity: 0;
-  transition: opacity 0.15s;
+  transition: opacity var(--t-hl) ease;
   pointer-events: none;
 }
 /* desk and tablet: the column (the shadows are above and below the groups) */
@@ -2140,33 +2153,4 @@ html:not([data-form='phone']) #wsmenu button {
 }
 html:not([data-form='phone']) #wsmenu .wab {
   display: none;
-}
-/* a tablet column is narrow: the short names (Арх., Эл., Сант.) stand in the plaque and in the list */
-html[data-form='tablet'] #app #wsPlaque .wsbtn {
-  width: calc(var(--colW) - 8px);
-  padding: 0;
-  font-size: 0;
-}
-html[data-form='tablet'] #app #wsPlaque .wsbtn::before {
-  content: attr(data-ab) ' ▾';
-  font-size: var(--fs-1);
-}
-html[data-form='tablet'] #wsmenu .wab {
-  display: inline;
-  width: auto;
-}
-html[data-form='tablet'] #wsmenu .wnm {
-  display: none;
-}
-html[data-form='tablet'] #wsmenu {
-  padding: 2px;
-}
-html[data-form='tablet'] #wsmenu button {
-  padding: 6px 2px;
-  text-align: center;
-}
-
-/* a tablet: the bottom panel stands over the field, not over the palette column */
-html[data-form='tablet'] #app #dock {
-  left: calc(50% + var(--colW) / 2);
 }

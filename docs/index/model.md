@@ -134,7 +134,7 @@ Geometry protocol of entities: primitives for picking/snapping/trim, key points,
 | `mapOffGroup` | 278 | э | mapOff for a whole group of pairs [original, copy]: a type with XT.<type>.mapOffGroup judges its pairs together (by the final places of the… (drafting 2, commands 1) |
 | `mapEnt` | 295 | э | (drafting 2, commands 1, shell 1, view2d 1, views 1) |
 
-### src/core/history.js (547 строк)
+### src/core/history.js (545 строк)
 
 Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stacks, changed(), addEnt(), eraseIds()
 
@@ -174,11 +174,10 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `tabConflict` | 327 | — | Another tab works with the same project: asks once what to do (the interface registers uiHooks.tabConflict) |
 | `flushSave` | 346 | — | Writes the project at once (the autosave timer is skipped); true when it is stored |
 | `save` | 398 | э | (shell 5, finishes 1, view3d 1, views 1) |
-| `savePending` | 403 | — | True while an autosave is waiting for its timer (a change was made less than 400 ms ago) |
-| `changed` | 416 | э | (building 18, shell 16, views 12, plumbing 11, electrical 8, hvac 8, drafting 7, furniture 6, finishes 4, mep 4, io 3, agent 2, assembly 2, commands 2, heating 1, spec 1, uikit 1, view3d 1) |
-| `tx` | 449 | э | (network 3, drafting 2) |
-| `addEnt` | 519 | э | (building 8, drafting 6, hvac 6, furniture 5, finishes 4, commands 2, electrical 2, plumbing 2, views 2, assembly 1, heating 1, shell 1) |
-| `eraseIds` | 536 | э | (agent 1, commands 1, hvac 1) |
+| `changed` | 414 | э | (building 18, shell 16, views 12, plumbing 11, electrical 8, hvac 8, drafting 7, furniture 6, finishes 4, mep 4, io 3, agent 2, assembly 2, commands 2, heating 1, spec 1, uikit 1, view3d 1) |
+| `tx` | 447 | э | (network 3, drafting 2) |
+| `addEnt` | 517 | э | (building 8, drafting 6, hvac 6, furniture 5, finishes 4, commands 2, electrical 2, plumbing 2, views 2, assembly 1, heating 1, shell 1) |
+| `eraseIds` | 534 | э | (agent 1, commands 1, hvac 1) |
 
 ### src/core/model-api.js (83 строк)
 
@@ -203,7 +202,7 @@ Writes into the keys of the document S that the block `model` owns, as functions
 | `xSet` | 76 | э | S.x = o (samples 1) |
 | `vrotSet` | 81 | э | S.x.vrot[id] = a: the screen angle (rad) of the plan of level id, a view state saved with the project (view2d 1) |
 
-### src/core/overlays.js (65 строк)
+### src/core/overlays.js (63 строк)
 
 Registry of the «расчётные наложения» of the plan: what the program draws over the model as a result of a calculation or as service marking, not as an element…
 
@@ -214,8 +213,7 @@ Registry of the «расчётные наложения» of the plan: what the 
 | `OV_GROUPS` | 18 | э | Groups of the registry: [id, title] (shell 1, views 1) |
 | `OV_DIM` | 30 | э | The one rule of the dim state (numbers are here and nowhere else): alpha — the whole drawing is multiplied by it (paler), line — the pen is… (io 1, view2d 1) |
 | `OVERLAYS` | 32 | э | The registry: { id, title, group } (views 2, shell 1) |
-| `ovFind` | 55 | — | Record of an overlay by id (undefined for an unknown one) |
-| `ovResolve` | 60 | э | The state of an overlay: the viewport's own (when it is not «model»), else the model's, else 'on' (shell 1, views 1) |
+| `ovResolve` | 58 | э | The state of an overlay: the viewport's own (when it is not «model»), else the model's, else 'on' (shell 1, views 1) |
 
 ### src/core/query.js (31 строк)
 

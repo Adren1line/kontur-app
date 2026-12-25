@@ -13,6 +13,9 @@
  *   kerf on every cut edge, the piece may be shifted and turned 180°, a square tile also 90°).
  * Output — the cut tiles (sheets) with the pieces placed in them, the leftovers that go to waste, the waste area.
  */
+import { cutHull } from '../building/index.js';
+
+/** Bounding box of a polygon of [x, y] points: { x0, y0, x1, y1, w, h }. */
 const lcBox = q => {
   let x0 = Infinity,
     y0 = Infinity,
@@ -35,24 +38,6 @@ const lcArea = q => {
   }
   return Math.abs(a) / 2;
 };
-/** Convex hull, CCW. */
-function lcHull(P_) {
-  const p = P_.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  if (p.length < 3) return p;
-  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-  const lo = [],
-    up = [];
-  for (const q of p) {
-    while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop();
-    lo.push(q);
-  }
-  for (let i = p.length - 1; i >= 0; i--) {
-    const q = p[i];
-    while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop();
-    up.push(q);
-  }
-  return lo.slice(0, -1).concat(up.slice(0, -1));
-}
 /** True when two convex polygons are at least `gap` apart (separating axis test). */
 function lcApart(A, B, gap) {
   for (const P_ of [A, B])
@@ -229,10 +214,10 @@ export function cutLayout(pieces, opt) {
       let placed = false;
       for (const sh of sheets) {
         for (const rot of rots) {
-          const q = lcHull(lcTurn(p.loc, rot, W, H));
+          const q = cutHull(lcTurn(p.loc, rot, W, H));
           // parts of one tile in their own places (a tile cut by a slope line or an opening) always go together
           const sib = it => p.orig != null && it.piece.orig === p.orig && it.rot === rot;
-          if (sh.items.every(it => sib(it) || lcApart(lcHull(it.poly), q, k))) {
+          if (sh.items.every(it => sib(it) || lcApart(cutHull(it.poly), q, k))) {
             sh.items.push({ piece: p, poly: lcTurn(p.loc, rot, W, H), rot });
             p.sheet = sh.n;
             p.rot = rot;

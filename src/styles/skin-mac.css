@@ -91,7 +91,7 @@
 }
 [data-skin='mac'] .seg button {
   border-radius: 7px;
-  padding: 4px 11px;
+  padding: 4px 12px;
   font-size: 12.5px;
   font-weight: 500;
   color: var(--fg);
@@ -134,7 +134,7 @@
 }
 [data-skin='mac'] .hmenu button {
   border-radius: 7px;
-  padding: 5px 11px;
+  padding: 4px 12px;
   color: var(--fg);
   font-weight: 500;
 }
@@ -392,8 +392,8 @@
   color: var(--fg);
   font-size: 12.5px;
   font-weight: 500;
-  padding: 4px 11px;
-  min-height: 26px;
+  padding: 4px 12px;
+  min-height: 28px;
   box-shadow:
     0 0 0 0.5px rgba(0, 0, 0, 0.16),
     0 1px 1.5px rgba(0, 0, 0, 0.08);
@@ -420,7 +420,7 @@
   box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1);
 }
 [data-skin='mac'] .btnrow {
-  gap: 6px;
+  gap: 8px;
 }
 [data-skin='mac'] input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
 [data-skin='mac'] select,
@@ -584,7 +584,7 @@
   box-shadow:
     0 0 0 0.5px rgba(0, 0, 0, 0.18),
     0 12px 32px rgba(0, 0, 0, 0.18) !important;
-  padding: 5px !important;
+  padding: 4px !important;
   color: var(--fg) !important;
 }
 [data-skin='mac'] .menu button,
@@ -653,7 +653,7 @@
 [data-skin='mac'] .dlgh {
   border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
   background: rgba(250, 250, 252, 0.9);
-  padding: 10px 14px;
+  padding: 8px 16px;
   position: relative;
 }
 [data-skin='mac'] .dlgh h3 {

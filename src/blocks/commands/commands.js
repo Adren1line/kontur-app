@@ -1401,7 +1401,6 @@ export function mkDuct(opt = {}) {
   const pts = [];
   // a flexible connection drawn by hand: the same command, the duct is flexible; the end spigot gives its own height
   let flex = !!opt.flex,
-    zEnd = null,
     startSp = null;
   let sec = mkDuct.sec || { shape: 'round', d: 160 },
     z = mkDuct.z ?? S.ceil - 150,

@@ -34,7 +34,7 @@ The core of an assembly by ports: pure operations on a configuration c = { parts
 | `asmNameOf` | 204 | — | The name of a part for the messages (the kit's, or its kind) |
 | `asmFixLinks` | 209 | э | Drops the links whose ports no longer meet (distance over tol, mm) or whose part is gone; returns the messages about the torn ones (plumbing 1) |
 | `asmXf` | 222 | э | Applies a map { pt (point → point), vec (vector → vector) } to a part: its place, its frame and its own points (the points of a pipe; the r… (mep 1, plumbing 1) |
-| `asmShift` | 232 | — | The map «shift by the vector d» |
+| `asmShift` | 232 | в | The map «shift by the vector d» |
 | `asmMove` | 234 | э | Moves the parts ids by the vector d (mm); the links to the parts left behind are cut (mep 1, plumbing 1, shell 1) |
 | `asmCopy` | 240 | э | Copies the parts ids (with the links between them) shifted by d; returns the new ids (mep 1, plumbing 1) |
 | `asmCentre` | 258 | — | The point about which a selection turns or mirrors: the middle of the bounding box of the origins of the parts |
@@ -66,54 +66,52 @@ The editor of an assembly without drawing: the logic of the interaction that the
 | `asmEdLegs` | 84 | — | Orthogonal legs from a to b: x, then y, then z (the points after a) |
 | `asmEditor` | 103 | э | The editor of an assembly over the state st and the adapter V (mep 1, plumbing 1) |
 
-### src/blocks/assembly/asm-lib.js (229 строк)
+### src/blocks/assembly/asm-lib.js (212 строк)
 
 The kit of the parts that come from the library of models (blocks/catalog, model.json) — the common supplier of the kinds for the systems whose parts are manuf…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `ASM_AXES` | 18 | — | The axes of a new part: the axes of the assembly |
-| `asmLocal` | 24 | — | The point (x, y, z) of the model of a part in the axes of the assembly |
-| `asmLocalDir` | 29 | — | The direction (x, y, z) of the model of a part in the axes of the assembly |
+| `asmLocal` | 24 | э | The point (x, y, z) of the model of a part in the axes of the assembly (plumbing 1) |
+| `asmLocalDir` | 29 | э | The direction (x, y, z) of the model of a part in the axes of the assembly (plumbing 1) |
 | `asmRecOf` | 34 | э | The record of the library a part stands for ('lib': prm.rec; 'run': prm.sock — the record of its socket), or null (plumbing 3, mep 1) |
 | `asmRecPort` | 36 | — | The data of the port id of a record: the port of the record joined with its pipe data (meta.pipe: kind 'sock' \| 'spig', stop) |
 | `asmRunExt` | 41 | — | How far the end b of a piece 'run' stands beyond the length of its pipe: the socket length minus the stop (0 for a plain tube), mm |
-| `asmDet` | 47 | — | The determinant of the frame of a part: negative for a mirrored part (its model is drawn with the winding flipped) |
+| `asmDet` | 47 | э | The determinant of the frame of a part: negative for a mirrored part (its model is drawn with the winding flipped) (plumbing 1) |
 | `asmLibKit` | 57 | э | The kit of library parts for a system (see AsmKit in asm-core.js) (plumbing 2) |
 | `asmLibLabel` | 122 | э | A short label of a library part: the name of its record, or «Труба Ø50 × 500» (plumbing 1) |
 | `asmRecCentre` | 128 | — | The model point «centre» of a record (meta.c: where the axes of its ports meet), or the middle of its ports |
 | `asmLibAxes` | 139 | э | The axes of a library part in the axes of the assembly: [{ a, b, d, sock }] — a segment from the tip of every port to the centre of the mod… (plumbing 1) |
 | `asmLibBuild` | 164 | э | The 3D of a library part into the mesh builder mb (the axes of the assembly): the model of the record at the place and in the frame of the… (plumbing 2) |
 | `asmLibReady` | 200 | э | The key of the readiness of the model file of a library part (the 3D is rebuilt when the file arrives) (plumbing 2) |
-| `asmThru` | 205 | — | The two ports of a part that lie on one line and look apart (the run of a tee, a coupling, a pipe), or null: [id1, id2] |
-| `asmAxisOf` | 222 | — | The unit direction of the axis of a straight part from its port a to its port b (null for a part without the two ends) |
+| `asmAxisOf` | 205 | — | The unit direction of the axis of a straight part from its port a to its port b (null for a part without the two ends) |
 
-### src/blocks/assembly/asm-ops.js (527 строк)
+### src/blocks/assembly/asm-ops.js (526 строк)
 
 The operations of the core of an assembly that the collector constructor did not have: the chain (insert and go on from the free port of the new part), the bra…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `asmCutLens` | 31 | э | The pieces of a run of the length L from the stock lengths lens (longest first): whole stock pipes and one cut one — one cut pipe when the… (plumbing 1) |
-| `asmShiftBy` | 56 | — | The map «shift by the vector d» |
-| `asmGap` | 58 | — | The distance between two points |
-| `asmSpan` | 60 | — | The distance between the ports a and b of a part (0 when one is missing) |
-| `asmLoops` | 67 | — | Whether the tail (ids of parts) that hangs on the port `port` of the part id comes back to the part through another of its ports (a loop) |
-| `asmSafe` | 76 | — | Runs an operation fn over the configuration c and, when it fails (ok false), puts the parts and the links back as they were: a failed opera… |
-| `asmFits` | 83 | — | The verdict of a joint is «may be joined as it is» |
-| `asmPlace` | 87 | — | Moves the part pt so that its port portId stands at the point P and looks along dOut (a unit vector outward) |
-| `asmInsertPort` | 96 | — | Puts a new part of the kind joined by its port portId to the free port ref (asmInsertAt chooses the port by its number) |
-| `asmAim` | 115 | э | Turns the part id about the axis of its port pivot so that its port `port` looks to the direction dir as near as the turn allows (the branc… (mep 1, shell 1) |
-| `asmChain` | 145 | э | The chain: puts a new part of the kind into the free port ref (as asmInsertAt) and names the port to go on from — the free port of the new… (mep 1, shell 1) |
-| `asmPipeFor` | 165 | — | The pipe part of the system for the length len: { kind, prm } with the stock length it is cut from (the shortest stock that is not shorter)… |
-| `asmLine` | 183 | э | «Line → pieces»: the straight run from the point A to the point B (the axes of the assembly) of the pipes of DN d is cut into the stock len… (mep 1, shell 1) |
-| `asmLine0` | 187 | — | The work of asmLine (the configuration may be left half-changed when it fails: asmLine restores it) |
-| `asmSetLen` | 293 | э | The length of a piece of a pipe: sets the length len (mm) of the part id — the stock length of the series is taken for it (the shortest tha… (mep 2, shell 1) |
-| `asmSetLen0` | 297 | — | The work of asmSetLen (the configuration may be left half-changed when it fails: asmSetLen restores it) |
-| `asmBranch` | 355 | э | The branch into a cut of a pipe: the straight piece id is divided in two and the part tee ({ kind, prm } — a tee of the series) stands in t… (mep 1, shell 1) |
-| `asmBranch0` | 359 | — | The work of asmBranch (the configuration may be left half-changed when it fails: asmBranch restores it) |
-| `asmSwap` | 435 | э | The replacement of a part within its family: the part id becomes the part repl ({ kind, prm }: an elbow 45° instead of 30°, a tee of anothe… (mep 2, shell 1) |
-| `asmSwap0` | 439 | — | The work of asmSwap (the configuration may be left half-changed when it fails: asmSwap restores it) |
+| `asmCutLens` | 32 | э | The pieces of a run of the length L from the stock lengths lens (longest first): whole stock pipes and one cut one — one cut pipe when the… (plumbing 1) |
+| `asmGap` | 57 | — | The distance between two points |
+| `asmSpan` | 59 | — | The distance between the ports a and b of a part (0 when one is missing) |
+| `asmLoops` | 66 | — | Whether the tail (ids of parts) that hangs on the port `port` of the part id comes back to the part through another of its ports (a loop) |
+| `asmSafe` | 75 | — | Runs an operation fn over the configuration c and, when it fails (ok false), puts the parts and the links back as they were: a failed opera… |
+| `asmFits` | 82 | — | The verdict of a joint is «may be joined as it is» |
+| `asmPlace` | 86 | — | Moves the part pt so that its port portId stands at the point P and looks along dOut (a unit vector outward) |
+| `asmInsertPort` | 95 | — | Puts a new part of the kind joined by its port portId to the free port ref (asmInsertAt chooses the port by its number) |
+| `asmAim` | 114 | э | Turns the part id about the axis of its port pivot so that its port `port` looks to the direction dir as near as the turn allows (the branc… (mep 1, shell 1) |
+| `asmChain` | 144 | э | The chain: puts a new part of the kind into the free port ref (as asmInsertAt) and names the port to go on from — the free port of the new… (mep 1, shell 1) |
+| `asmPipeFor` | 164 | — | The pipe part of the system for the length len: { kind, prm } with the stock length it is cut from (the shortest stock that is not shorter)… |
+| `asmLine` | 182 | э | «Line → pieces»: the straight run from the point A to the point B (the axes of the assembly) of the pipes of DN d is cut into the stock len… (mep 1, shell 1) |
+| `asmLine0` | 186 | — | The work of asmLine (the configuration may be left half-changed when it fails: asmLine restores it) |
+| `asmSetLen` | 292 | э | The length of a piece of a pipe: sets the length len (mm) of the part id — the stock length of the series is taken for it (the shortest tha… (mep 2, shell 1) |
+| `asmSetLen0` | 296 | — | The work of asmSetLen (the configuration may be left half-changed when it fails: asmSetLen restores it) |
+| `asmBranch` | 354 | э | The branch into a cut of a pipe: the straight piece id is divided in two and the part tee ({ kind, prm } — a tee of the series) stands in t… (mep 1, shell 1) |
+| `asmBranch0` | 358 | — | The work of asmBranch (the configuration may be left half-changed when it fails: asmBranch restores it) |
+| `asmSwap` | 434 | э | The replacement of a part within its family: the part id becomes the part repl ({ kind, prm }: an elbow 45° instead of 30°, a tee of anothe… (mep 2, shell 1) |
+| `asmSwap0` | 438 | — | The work of asmSwap (the configuration may be left half-changed when it fails: asmSwap restores it) |
 
 ### src/blocks/assembly/asm-ports.js (107 строк)
 
@@ -206,7 +204,7 @@ One chain of a sketched route («Собрать», asm-route.js): the search of 
 | `rwTees` | 280 | в | The tees a chain k may join the line `me` by, near the junction Pj: the starts for layChain, the nearest and the usual ones first |
 | `rwSearch` | 391 | в | The candidates of a chain, the cheapest first: { list: [cand], why (the reason when the list is empty) } |
 
-### src/blocks/assembly/asm-route-why.js (153 строк)
+### src/blocks/assembly/asm-route-why.js (152 строк)
 
 The words of the solver of the sketched routes (asm-route.js): the reason a chain is not assembled — the nearest try to a success with its number and what to d…
 
@@ -228,7 +226,7 @@ The solver of a sketched route («Собрать» of the MEP mode): the lines d
 | `routeSolve` | 42 | э | Assembles the graph g (routeTree) of the series R (routeSeries) round what stands in the way (env) (mep 1) |
 | `routeSteps` | 52 | э | routeSolve by portions: a generator that yields { done, all } (the chains laid and all of them) every few milliseconds and returns the same… (mep 1) |
 
-### src/blocks/assembly/asm-type.js (825 строк)
+### src/blocks/assembly/asm-type.js (818 строк)
 
 The element type «asm» — an assembly: parts and the links between their ports inside one element of the level (the format of a collector node of version 2): {…
 
@@ -241,33 +239,31 @@ The element type «asm» — an assembly: parts and the links between their port
 | `asmNew` | 50 | э | A new assembly of the system sysId (not yet in the document): o: { name, p, z, rot, layer } (mep 2, plumbing 1, shell 1) |
 | `asmAdd` | 67 | э | Puts a new assembly of the system into the document (one undo step) and returns it; o as in asmNew, o.fill(e) fills its parts before it is… (mep 2, shell 1) |
 | `asmDo` | 74 | э | One undo step over an assembly: pushUndo(), the change fn(e) of its parts and links, changed() (mep 1, shell 1) |
-| `asmDet3` | 84 | — | The determinant of the axes r of a part (negative — a mirrored part) |
-| `asmPartMeshes` | 98 | — | The raw meshes of the part pt of the assembly of the system Y and the key of their content: a local part (Y.local, or every part without Y.… |
-| `asmBuild3` | 135 | — | The 3D of an assembly (XT.asm.build3): a group of the groups of its parts |
-| `asmW` | 162 | э | The map of the axes of an assembly to the level: { pt (point [x, y, z] → [X, Y, Z]), vec (direction), inv (a level point → the axes of the… (mep 8, plumbing 2, shell 1) |
-| `asmAxes` | 177 | — | The axes of the parts of an assembly in the level: [{ part, a, b, d, sock }] (see asmLibAxes; a system may give its own by `axes`) |
-| `asmPortsW` | 188 | э | The ports of an assembly in the level: [{ part, id, p: [x, y, z], d, tip, free, port (the common record, asmPort) }] (mep 3, plumbing 2, shell 1) |
-| `asmExtPorts` | 208 | — | The free ports of an assembly as connection points of the pipe command and of other assemblies (the format of portHooks: { k, n, s, d, p, z… |
-| `asmDockGap` | 236 | — | How far the port w of another element ({ p: {x, y}, z }) is from the port q of an assembly, mm: the distance to the segment from the seat o… |
-| `asmPtGap` | 243 | — | The distance from the point c to the segment [a, b], mm |
-| `asmDockOf` | 253 | — | The docking record of the port ref { part, port } of an assembly, or undefined |
-| `asmDock` | 258 | э | Docks the free port ref { part, port } of an assembly with the port portName of the element entId (a fixture, a riser, another assembly): t… (shell 1) |
-| `asmUndock` | 267 | э | Removes the docking of the port ref; returns true when there was one (mep 1, shell 1) |
-| `asmDockNear` | 276 | э | Docks the free port ref with the nearest port of another element within tol mm of it (asmDockGap; the ports of fixtures, risers, radiators,… (plumbing 2, mep 1, shell 1) |
-| `asmDocks` | 296 | э | The state of the dockings of an assembly: [{ x (the record), port (the port of the other element or null), gap (mm between the two ports) }] (mep 3, shell 1) |
-| `asmLevelPeer` | 312 | — | The port of the assembly of another level the record x of e is docked with through the slab, in the coordinates of the level of e: { p: {x,… |
-| `asmSlabHole` | 325 | — | The holes the assembly e makes itself in the slabs: every vertical piece of a pipe that leaves the room of its level `lv` — goes under the… |
-| `asmBodies` | 364 | э | The bodies of an assembly for the intersection checks, in the level: capsules { a, b, r, part } — the axis of every pipe and of every arm o… (mep 2, shell 1) |
-| `asmBodyHit` | 387 | — | How deep two bodies (capsules { a, b, r } or boxes { mn, mx }) go into each other, mm (≤ 0 — they do not meet) |
-| `asmClash` | 405 | э | The intersections of the parts of an assembly between themselves: two parts whose bodies go into each other by more than 3 mm (shell 1) |
-| `asmClashOthers` | 444 | — | The intersections of an assembly with the other elements that give their bodies (the hook `bodies` of the type): [{ e (the other element),… |
-| `asmChecks` | 479 | э | The checks of an assembly: an open port (not joined, not docked, not plugged), a joint the rules forbid or allow only through a transition… (mep 1, shell 1) |
-| `checkRule('assembly')` | 534 | — | порядок 79 |
-| `asmSummary` | 545 | э | The composition of an assembly in short: { parts, pipes, fits, fixes (fasteners), len (mm of pipes), ds (the diameters), free (open ports),… (mep 1, shell 1) |
-| `asmSpecRows` | 566 | э | The specification rows of an assembly, part by part: [{ sec, key, name, u, q }] (the rows of the system, or one row by the label of a part) (shell 1) |
-| `asmPlanSegs` | 584 | — | The plan segments of an assembly: [{ a: {x, y}, b: {x, y}, d, sock, vert (a vertical piece: a point in the plan) }] |
-| `asmCaptions` | 598 | — | The captions of the pipes of an assembly on the plan (Ø and what the system adds: the slope of a sewer piece): [{ t, s (the screen point),… |
-| `XT.asm` | 618 | — |  |
+| `asmPartMeshes` | 93 | — | The raw meshes of the part pt of the assembly of the system Y and the key of their content: a local part (Y.local, or every part without Y.… |
+| `asmBuild3` | 130 | — | The 3D of an assembly (XT.asm.build3): a group of the groups of its parts |
+| `asmW` | 157 | э | The map of the axes of an assembly to the level: { pt (point [x, y, z] → [X, Y, Z]), vec (direction), inv (a level point → the axes of the… (mep 8, plumbing 2, shell 1) |
+| `asmAxes` | 172 | — | The axes of the parts of an assembly in the level: [{ part, a, b, d, sock }] (see asmLibAxes; a system may give its own by `axes`) |
+| `asmPortsW` | 183 | э | The ports of an assembly in the level: [{ part, id, p: [x, y, z], d, tip, free, port (the common record, asmPort) }] (mep 3, plumbing 2, shell 1) |
+| `asmExtPorts` | 203 | — | The free ports of an assembly as connection points of the pipe command and of other assemblies (the format of portHooks: { k, n, s, d, p, z… |
+| `asmDockGap` | 231 | — | How far the port w of another element ({ p: {x, y}, z }) is from the port q of an assembly, mm: the distance to the segment from the seat o… |
+| `asmPtGap` | 238 | — | The distance from the point c to the segment [a, b], mm |
+| `asmDock` | 251 | э | Docks the free port ref { part, port } of an assembly with the port portName of the element entId (a fixture, a riser, another assembly): t… (shell 1) |
+| `asmUndock` | 260 | э | Removes the docking of the port ref; returns true when there was one (mep 1, shell 1) |
+| `asmDockNear` | 269 | э | Docks the free port ref with the nearest port of another element within tol mm of it (asmDockGap; the ports of fixtures, risers, radiators,… (plumbing 2, mep 1, shell 1) |
+| `asmDocks` | 289 | э | The state of the dockings of an assembly: [{ x (the record), port (the port of the other element or null), gap (mm between the two ports) }] (mep 3, shell 1) |
+| `asmLevelPeer` | 305 | — | The port of the assembly of another level the record x of e is docked with through the slab, in the coordinates of the level of e: { p: {x,… |
+| `asmSlabHole` | 318 | — | The holes the assembly e makes itself in the slabs: every vertical piece of a pipe that leaves the room of its level `lv` — goes under the… |
+| `asmBodies` | 357 | э | The bodies of an assembly for the intersection checks, in the level: capsules { a, b, r, part } — the axis of every pipe and of every arm o… (mep 2, shell 1) |
+| `asmBodyHit` | 380 | — | How deep two bodies (capsules { a, b, r } or boxes { mn, mx }) go into each other, mm (≤ 0 — they do not meet) |
+| `asmClash` | 398 | э | The intersections of the parts of an assembly between themselves: two parts whose bodies go into each other by more than 3 mm (shell 1) |
+| `asmClashOthers` | 437 | — | The intersections of an assembly with the other elements that give their bodies (the hook `bodies` of the type): [{ e (the other element),… |
+| `asmChecks` | 472 | э | The checks of an assembly: an open port (not joined, not docked, not plugged), a joint the rules forbid or allow only through a transition… (mep 1, shell 1) |
+| `checkRule('assembly')` | 527 | — | порядок 79 |
+| `asmSummary` | 538 | э | The composition of an assembly in short: { parts, pipes, fits, fixes (fasteners), len (mm of pipes), ds (the diameters), free (open ports),… (mep 1, shell 1) |
+| `asmSpecRows` | 559 | э | The specification rows of an assembly, part by part: [{ sec, key, name, u, q }] (the rows of the system, or one row by the label of a part) (shell 1) |
+| `asmPlanSegs` | 577 | — | The plan segments of an assembly: [{ a: {x, y}, b: {x, y}, d, sock, vert (a vertical piece: a point in the plan) }] |
+| `asmCaptions` | 591 | — | The captions of the pipes of an assembly on the plan (Ø and what the system adds: the slope of a sewer piece): [{ t, s (the screen point),… |
+| `XT.asm` | 611 | — |  |
 
 ### src/blocks/assembly/asm-variants.js (117 строк)
 
@@ -285,7 +281,7 @@ The variants «auto / manual» of a system (decision of the owner, 2026-12-18): 
 | `asmVariantSet` | 77 | э | Makes the variant which ('auto' \| 'man') of the key active on the current level, by one undo step: the elements of the variant that was act… (mep 2, shell 1) |
 | `asmAutoBlock` | 109 | э | For a generator of the auto route of the key: the reason it must not lay the route now ('' — it may) (plumbing 2) |
 
-### src/blocks/assembly/index.js (69 строк)
+### src/blocks/assembly/index.js (79 строк)
 
 Публичный API блока assembly; генерируется tools/imports.js — не править вручную
 

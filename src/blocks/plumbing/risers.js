@@ -87,7 +87,6 @@ function riserWBuild(mb, e) {
   const r0 = (c.dn || 32) / 2;
   mb.smooth(true);
   for (const nd of riserNodes(e)) {
-    const col = (PSYS[nd.sys] || PSYS.hvs).col;
     mb.tag(`Стояк ${PSYS[nd.sys] ? PSYS[nd.sys].n : ''} Ø${c.dn || 32}`);
     const z0 = lvCur().top - (lvCur().slab || 200);
     if (c.mat === 'stainless') {
@@ -113,7 +112,6 @@ function riserWBuild(mb, e) {
     mb.sweep(roundPath(R.pts, 25).pts, nd.d / 2 + 2, '#c9a640', 16);
     const P_ = a => [R.base[0] + R.d[0] * a, R.base[1] + R.d[1] * a, R.base[2]];
     const ax = [R.d[0], R.d[1], 0],
-      up = [0, 0, 1],
       sd = [-R.d[1], R.d[0], 0];
     const rb = nd.d / 2 + 9;
     for (const it of R.items) {
@@ -300,7 +298,6 @@ FIXK.riserW = {
     riserWBuild(mb, e);
   },
   panel: e => {
-    const c = e.cfg;
     const rows = [
       ['От стены до оси', 'cfg.y', 'n'],
       ['Расстояние между стояками', 'cfg.gap', 'n'],

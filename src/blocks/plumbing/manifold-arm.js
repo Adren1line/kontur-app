@@ -7,6 +7,7 @@
  * from the record of the database (meta.len), not from the geometry.
  */
 import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
+import { leakSensRec } from './leak-sensors.js';
 import { cross3, norm3 } from './mixers.js';
 
 /** Kinds that sit in the run with two ports (the model is as long as the part, its flow along the run). */
@@ -343,20 +344,16 @@ export function mfPutCtrl(mb, it) {
   libModelPut(mb, m, ['body'], (x, y, z) => [it.C[0] + x, it.wy + y, it.C[2] - it.H / 2 + z]);
   return true;
 }
-/** Record of the leak sensor (lies on the floor) or null. */
-function armSensRec() {
-  return libModelsOf('plumbing', 'mfarm').find(r => r.meta && r.meta.kind === 'leaksens') || null;
-}
 /** Place of the leak sensor of a node with the leak module: { p (the middle of the bottom on the floor), w, d } — under the node, in front of the wall; null without a record. */
 function mfSensAt(g) {
-  const r = armSensRec();
+  const r = leakSensRec();
   if (!r) return null;
   return { p: [(g.xMin + g.xMax) / 2, 70 + r.meta.d / 2, 0], w: r.meta.w, d: r.meta.d };
 }
 /** Puts the leak sensor on the floor (false while not loaded). */
 export function mfPutSens(mb, g) {
   const a = mfSensAt(g),
-    r = armSensRec(),
+    r = leakSensRec(),
     m = a && libModel(r.id);
   if (!m) return false;
   libModelPut(mb, m, ['body'], (x, y, z) => [a.p[0] + x, a.p[1] + y, a.p[2] + z]);

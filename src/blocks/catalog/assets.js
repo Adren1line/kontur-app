@@ -139,17 +139,9 @@ export function saveAsset(a) {
 
 /* ---- built-in catalog: procedural, mm, origin at floor centre ---- */
 export function builtins() {
-  const fab = '#8c93a0',
-    fabL = '#a3aab6',
-    wood = '#b48a5c',
-    woodD = '#6e5238',
-    white = '#e9ecef',
-    cer = '#f3f4f6',
-    chrome = '#c7ccd2',
+  const white = '#e9ecef',
     black = '#2b2f35',
     glass = '#9fd3ee',
-    green = '#5f8f4e',
-    terra = '#b5674a',
     lamp = '#f2efe6';
   const L = [];
   const add = (id, name, cat, props, tags, build, defZ = 0) => {
@@ -189,7 +181,6 @@ export function builtins() {
   const tlegs = (mb, pts, h, r0 = 22, r1 = 14, c = oak) =>
     pts.forEach(([x, y]) => mb.cyl(x, y, 0, h, r1, c, 16, 1, r0));
   /** slim square metal legs */
-  const mlegs = (mb, pts, h, s = 12, c = steel) => pts.forEach(([x, y]) => mb.box(x - s, y - s, 0, x + s, y + s, h, c));
   add(
     'sofa',
     'Диван «Норд», 3-местный, мягкие подушки',

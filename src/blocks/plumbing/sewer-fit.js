@@ -109,10 +109,6 @@ const sfTag = e =>
       : e.mat === 'ПП малошумный'
         ? 'ПП малошумный'
         : 'ПП';
-/** Turn mode of a sewer pipe: 'x45' (two 45° bends, the default) or 'x87' (one 87.5° bend). */
-const sfitTurnMode = e => (e.sturn === 'x87' ? 'x87' : 'x45');
-/** Length mode of a sewer pipe: 'std' (the stock lengths) or 'one' (one length, 3000, cut to size). */
-const sfitLenMode = e => (e.slen === 'one' ? 'one' : 'std');
 /** The name of a pipe row of the specification: «Труба ПП канализационная DN50×1000»; POLO-KAL NG with a record: «Poloplast POLO-KAL NG 02023 Труба DN50 × 1000 с раструбом PKEM». */
 export const sfitPipeName = (e, stock) => {
   const m = sfitSer(e) === 'polokal' ? pkPipeRec(e.d, stock) : null;
@@ -1349,8 +1345,7 @@ function sfitCorners(e) {
   const out = [];
   if (!sfitOn(e)) return out;
   for (const v of pipeModules(e).verts) if (v.els && v.ch) out.push({ q: v.q, u: v.u, v: v.v, ch: v.ch, stub: false });
-  const zs = pipeZ(e),
-    n = e.pts.length;
+  const zs = pipeZ(e);
   for (const en of pipeEnds(e)) {
     const q = portAt(en.p, 30, 'k');
     if (!q || !q.fix || q.rk || Math.abs(q.z - zs[en.i]) <= 2) continue;

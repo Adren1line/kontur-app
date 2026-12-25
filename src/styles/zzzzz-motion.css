@@ -11,7 +11,7 @@
   --t-pill: 200ms; /* the shared highlight pill glides to the button under the pointer */
   --e-pill: cubic-bezier(0.25, 0.8, 0.3, 1);
   --e-reveal: cubic-bezier(0.2, 0.7, 0.2, 1);
-  /* highlight */
+  /* highlight, carets, small fades */
   --t-hl: 140ms;
   --hl: color-mix(in srgb, var(--accent, #0a84ff) 16%, transparent);
   --hl-press: color-mix(in srgb, var(--accent, #0a84ff) 30%, transparent);
@@ -25,6 +25,15 @@
   --glass-edge: color-mix(in srgb, var(--fg) 12%, transparent);
   --glass-hi: inset 0 1px 0 color-mix(in srgb, #fff 38%, transparent);
   --glass-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+}
+/* no motion: every length is zero, so each transition written with these tokens is off; ui/reveal.js checks the setting itself */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-reveal: 0ms;
+    --t-pop: 0ms;
+    --t-pill: 0ms;
+    --t-hl: 0ms;
+  }
 }
 /* a phone: smaller radius (the blur over a redrawn canvas is the costly part) */
 html[data-form='phone'] {
@@ -57,9 +66,7 @@ html[data-form='phone'] {
     background: color-mix(in srgb, var(--sidebg) var(--glass-a-side), transparent);
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    transition:
-      background-color 120ms ease,
-      visibility 0s linear var(--t-reveal, 340ms);
+    transition: background-color var(--t-hl) ease;
     box-shadow:
       var(--glass-hi),
       0 0 0 1px var(--glass-edge),
@@ -69,9 +76,6 @@ html[data-form='phone'] {
     background: color-mix(in srgb, var(--sidebg) var(--glass-a-busy), transparent);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-  }
-  html:not([data-form='phone']) #app #side.open {
-    transition-delay: 0s;
   }
   /* the sticky header under the arrow keeps what scrolls away from the arrow; almost as opaque as the panel */
   html:not([data-form='phone']) #app #side::before {
@@ -243,6 +247,38 @@ html #app #tools .tool.on {
   border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--fg) 10%, transparent);
   color: var(--muted);
+}
+
+/* ---------- the bottom sheet of the phone (properties): it slides, its backdrop fades with it (an1) ----------
+   `visibility` waits for the end of the slide: the sheet used to vanish at once when it was closed */
+html[data-form='phone'] #app #side {
+  visibility: hidden;
+  transition:
+    transform var(--t-reveal) var(--e-reveal),
+    visibility 0s linear var(--t-reveal);
+}
+html[data-form='phone'] #app #side.open {
+  visibility: visible;
+  transition-delay: 0s;
+}
+html[data-form='phone'] #sheetShade {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  background: rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--t-reveal) var(--e-reveal),
+    visibility 0s linear var(--t-reveal);
+}
+html[data-form='phone'].sheetopen #sheetShade {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
 }
 
 /* ---------- 4. the drum of the common tools (phone) ---------- */

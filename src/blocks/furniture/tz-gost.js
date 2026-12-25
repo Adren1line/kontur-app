@@ -8,6 +8,7 @@
  * own columns) — black lines 0.5 / 0.25, no fills, the draughting type B of GOST 2.304 at 3.5 / 5 mm.
  * The door sheets (building) take it through `uiHooks.tz`, like the other parts of the technical-task sheet.
  */
+import { insideEO } from '../io/index.js';
 import { esc, escNum } from '../uikit/index.js';
 
 /** The draughting type of the sheets (GOST 2.304 type B, italic 75°): the embedded font of the program first. */
@@ -175,17 +176,6 @@ function crossT(loops, px, py, dx, dy) {
     }
   return ts.sort((p, q) => p - q);
 }
-/** Inside a set of loops by the even-odd rule. */
-function gInsideEO(loops, x, y) {
-  let c = false;
-  for (const P of loops)
-    for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
-      const [xi, yi] = P[i],
-        [xj, yj] = P[j];
-      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
-    }
-  return c;
-}
 /** Intervals [a, b] of a minus the intervals of b (both sorted, not overlapping in themselves). */
 function minusIv(A, B) {
   const out = [];
@@ -277,7 +267,7 @@ export function gHatch(loops, kind, o = {}) {
       const t = -Math.PI / 2 + (i / n) * (Math.PI / 2);
       const x = cx + r * Math.cos(t),
         y = cy + r * Math.sin(t);
-      if (gInsideEO(loops, x, y) && !gInsideEO(holes, x, y)) run.push([x, y]);
+      if (insideEO(loops, x, y) && !insideEO(holes, x, y)) run.push([x, y]);
       else flush();
     }
     flush();

@@ -18,3 +18,9 @@ export const escNum = (v, fb = 0) => {
 export function hexOk(h) {
   return /^#[0-9a-f]{6}$/i.test(h || '');
 }
+
+/** How to scroll to a place after a press: smoothly, or at once when the user asked for no motion. @returns {'smooth'|'auto'} */
+export function scrollMode() {
+  const q = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  return q && q.matches ? 'auto' : 'smooth';
+}

@@ -15,6 +15,7 @@
  * Writers (`vedAdd`, `vedPatch`, `vedDup`, `vedDel`, `vedReset`) only change S.x.ved; the caller does pushUndo / changed.
  */
 import { S, documentState } from '../../core/document.js';
+import { inPoly } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { csvWrite, xlsxWrite } from './spec-xlsx.js';
 
@@ -82,16 +83,6 @@ let vedOuter = -1;
 export const vedPassVer = () => vedOuter;
 /** Document version without own bumps: the cache key. */
 const vedVer = () => documentState.docVer - vedBump;
-/** Point in a polygon (even–odd). */
-function vedInPoly(p, pts) {
-  let r = false;
-  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-    const a = pts[i],
-      b = pts[j];
-    if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) r = !r;
-  }
-  return r;
-}
 /** Area of a polygon, m². */
 const vedPolyA = pts => {
   let s = 0;
@@ -118,7 +109,7 @@ function makeCtx() {
           .map(x => ({ ...x, a: vedPolyA(x.pts) }))
           .sort((a, b) => a.a - b.a);
       const lv = e && e.__lv != null ? e.__lv : L.cur;
-      const r = rooms.find(z => z.lv === lv && vedInPoly(p, z.pts));
+      const r = rooms.find(z => z.lv === lv && inPoly(p, z.pts));
       return r ? r.n : '';
     }
   };

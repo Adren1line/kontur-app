@@ -80,21 +80,25 @@ html[data-form='tablet'] #app #layerChip {
 html[data-form='tablet'] #app #top {
   overflow: hidden;
 }
-@media (max-width: 899px) {
+@media (max-width: 959px) {
+  html[data-form='tablet'] #app #tchips {
+    gap: var(--sp-2);
+  }
   html[data-form='tablet'] #app #layerChip .cap,
   html[data-form='tablet'] #app #lcSw {
     display: none;
   }
 }
 
-/* ---------- panel over the field of a tablet: between the section plaque and the right-panel button ---------- */
+/* ---------- panel over the field of a tablet: between the palette column and the right-panel button (or the open panel) ---------- */
 html[data-form='tablet'] #app #v3bar {
-  left: calc(200px + var(--sp-4));
-  right: calc(var(--h-bar) + var(--sp-5));
+  --barR: max(var(--freeR), calc(var(--mR) + var(--h-bar) + var(--sp-2)));
+  left: calc(var(--colW) + var(--sp-3));
+  right: var(--barR);
   transform: none;
   margin: 0 auto;
   width: max-content;
-  max-width: calc(100vw - 200px - var(--h-bar) - var(--sp-4) - var(--sp-5) - var(--sp-2));
+  max-width: calc(100vw - var(--colW) - var(--sp-3) - var(--barR));
 }
 
 /* ---------- phone header: the layer chip takes what is left of the row and shortens its name ---------- */
@@ -196,7 +200,7 @@ html[data-form='phone'][data-orient='land'] #app #dock {
   }
   html[data-form='phone'][data-orient='land'] #app #dock.collapsed #dockBar {
     flex: none;
-    width: 200px;
+    width: 216px;
   }
   html[data-form='phone'][data-orient='land'] #app #dock.collapsed #toolsWrap {
     flex: 1 1 0;
@@ -405,8 +409,36 @@ html[data-touch='1'] .dlg input[type='color'] {
 }
 
 /* ---------- the corner widget of the rotation leaves the way for the right panel on a tablet too (it opens over the field) ---------- */
-html[data-form='tablet'] #app:not(.sidehide) #rotw {
-  right: calc(var(--mR) + min(var(--sideW), calc(100vw - 24px)) + var(--sp-4));
+/* (the shift is one rule with the desk: zzz-layout.css, «corner widget») */
+/* a tablet: what floats over the field stands in its free part — between the palette and the open right panel (--freeR), never under the panel */
+html[data-form='tablet'] #app {
+  --freeR: 0px;
+}
+html[data-form='tablet'] #app:not(.sidehide) {
+  --freeR: calc(var(--mR) + min(var(--sideW), calc(100vw - 24px)) + var(--sp-2));
+}
+html[data-form='tablet'] #app #dock {
+  left: calc(50% + (var(--colW) - var(--freeR)) / 2);
+  max-width: calc(100vw - var(--colW) - var(--freeR) - 2 * var(--sp-2));
+}
+/* the actions of the selected object: a row over the bottom panel, in the middle of the same free part */
+html[data-form='tablet'] #app #selBar {
+  position: fixed;
+  left: calc(50% + (var(--colW) - var(--freeR)) / 2);
+  bottom: calc(var(--dockB) + var(--drowH) + var(--dockH, 52px) + var(--sp-2));
+  width: max-content;
+  max-width: calc(100vw - var(--colW) - var(--freeR) - 2 * var(--sp-2));
+}
+html[data-form='tablet'] #app:not(.sidehide) #selBar [data-sb='props'] {
+  display: none; /* the panel of the properties is open already */
+}
+html[data-form='tablet'] #app #selBar button {
+  padding-inline: var(--sp-2);
+  font-size: var(--fs-1);
+}
+/* the hint of the 3D view ends before the corner cube (112 px) */
+html:not([data-form='phone']) #app #v3msg {
+  max-width: min(330px, calc(100% - 112px - var(--mR) - var(--freeR, 0px) - 2 * var(--sp-3)));
 }
 
 /* ======= one height for one zone (docs/UI-LAYOUT.md, «Единые размеры») ======= */
@@ -466,12 +498,6 @@ html #app {
 }
 
 /* a tablet with the right panel open: the panel over the field ends at its own button, the bar of the field stops before that button */
-html[data-form='tablet'] #app:not(.sidehide) #v3bar {
-  right: calc(min(var(--sideW), calc(100vw - 24px)) + var(--h-bar) + var(--sp-5) + var(--sp-2));
-  max-width: calc(
-    100vw - 200px - var(--sp-4) - min(var(--sideW), calc(100vw - 24px)) - var(--h-bar) - var(--sp-5) - var(--sp-2)
-  );
-}
 
 /* ======= content never wider than its container (windows) ======= */
 .win-dlg .fl {
@@ -494,7 +520,22 @@ html[data-form='tablet'] .modal table.cards tr {
 /* tables of text: a long cell wraps, the table keeps the width of its window */
 .modal .mtbl td,
 .modal .mtbl th {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+/* a number is never broken; the fields and the lists of a row give their width to the words and the numbers beside them */
+.modal .mtbl td.n {
+  white-space: nowrap;
+}
+#mepbody .tblwrap .mtbl td > :is(select, input:not([type='color']):not([type='checkbox']):not([type='radio'])) {
+  width: 100%;
+}
+/* a table in the properties panel keeps the width of the panel */
+html #app #side .mtbl {
+  min-width: 0;
+}
+html #app #side .mtbl :is(td, th) {
+  padding-inline: var(--sp-1);
+  overflow-wrap: break-word;
 }
 /* rows of buttons of a window wrap instead of scrolling sideways */
 html[data-form='phone'] .modal #mleTools,
@@ -516,6 +557,7 @@ html[data-form='phone'] .modal .odwin #odNav {
   white-space: normal;
 }
 #helpdlg .mtbl {
+  min-width: 0;
   table-layout: fixed;
   width: 100%;
 }
@@ -534,4 +576,12 @@ html[data-form='phone'] .modal .mepb.collmode {
 }
 #odLab {
   overflow: hidden;
+}
+
+/* a tick and its label stand in one line in the lists of the header too */
+html body .pop.dd .fl:has(> input[type='checkbox']) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sp-2);
 }

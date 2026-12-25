@@ -44,10 +44,10 @@
 | `dist` | `src/core/geom.js` | building (24), plumbing (16), drafting (13), electrical (11), hvac (10), finishes (6), furniture (6), network (5), views (4), shell (3), view2d (3), commands (2), io (2), samples (2), agent (1), assembly (1), heating (1), model (1), routing (1), view3d (1) |
 | `dot` | `src/core/geom.js` | building (17), plumbing (12), drafting (8), electrical (7), finishes (6), furniture (4), samples (3), views (3), commands (2), hvac (2), view2d (2), agent (1), heating (1), io (1), model (1), network (1), routing (1) |
 | `filletPoly` | `src/core/geom.js` | building (1) |
-| `fmt` | `src/core/geom.js` | building (20), shell (12), views (10), drafting (7), finishes (7), hvac (6), plumbing (6), electrical (3), commands (2), network (2), routing (2), furniture (1), uikit (1), view2d (1), view3d (1) |
+| `fmt` | `src/core/geom.js` | building (19), shell (12), views (10), drafting (7), finishes (7), plumbing (6), hvac (5), electrical (3), commands (2), network (2), routing (2), furniture (1), uikit (1), view2d (1), view3d (1) |
 | `fmtMoney` | `src/core/geom.js` | shell (1) |
 | `fmtNum` | `src/core/geom.js` | building (16), electrical (11), finishes (9), shell (5), hvac (4), furniture (3), plumbing (3), views (3), drafting (1), heating (1), io (1), network (1), view2d (1) |
-| `inPoly` | `src/core/geom.js` | building (19), plumbing (9), electrical (7), furniture (6), hvac (6), drafting (4), finishes (4), commands (1), heating (1), model (1), network (1) |
+| `inPoly` | `src/core/geom.js` | building (19), plumbing (9), electrical (7), furniture (6), hvac (6), drafting (4), finishes (4), commands (1), heating (1), model (1), network (1), spec (1) |
 | `len` | `src/core/geom.js` | drafting (4), building (2), commands (2), io (1), model (1), plumbing (1) |
 | `lineLine` | `src/core/geom.js` | drafting (1), view2d (1) |
 | `mid` | `src/core/geom.js` | building (14), drafting (9), hvac (4), electrical (3), finishes (2), plumbing (2), view2d (2), commands (1), furniture (1), heating (1), io (1), model (1), shell (1), views (1) |
@@ -92,10 +92,10 @@
 | `profileExtrude` | `src/core/profile.js` | plumbing (3), building (2), electrical (1), furniture (1) |
 | `profileFind` | `src/core/profile.js` | electrical (1) |
 | `profileId` | `src/core/profile.js` | plumbing (3), building (1) |
-| `profileInfo` | `src/core/profile.js` | building (2), plumbing (2), electrical (1) |
+| `profileInfo` | `src/core/profile.js` | building (2), electrical (1), plumbing (1) |
 | `profileLoad` | `src/core/profile.js` | electrical (1) |
 | `profileProps` | `src/core/profile.js` | building (1) |
-| `profileReady` | `src/core/profile.js` | building (2), plumbing (2), electrical (1) |
+| `profileReady` | `src/core/profile.js` | plumbing (2), building (1), electrical (1) |
 | `profileRowPut` | `src/core/profile.js` | building (1), plumbing (1) |
 | `profileSource` | `src/core/profile.js` | catalog (1) |
 | `profileSpecRows` | `src/core/profile.js` | plumbing (2), building (1) |
@@ -150,16 +150,16 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/core/csg.js` | 338 | Constructive solid geometry on polygon meshes with BSP trees (union, subtract, intersect) |
+| `src/core/csg.js` | 337 | Constructive solid geometry on polygon meshes with BSP trees (union, subtract, intersect) |
 | `src/core/geom.js` | 310 | 2D vector math and geometric predicates (points, segments, arcs, polygons) |
 | `src/core/loft.js` | 76 | Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes |
-| `src/core/mesh.js` | 1678 | MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK) |
+| `src/core/mesh.js` | 1674 | MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK) |
 | `src/core/profile.js` | 305 | Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e… |
 | `src/core/sanity.js` | 91 | Limits of numbers and the checks of a project's shape: coordinates and sizes are bounded (no Infinity, NaN or 1e300 gets into the document), and a project that… |
 | `src/core/solids.js` | 165 | Generic solids: prisms from polygons, slabs, rounded treads |
-| `src/core/surface.js` | 149 | The surface of a material in 3D: a plain descriptor `{ k, fin, … }` that a mesh group carries (MB.surf), without three.js |
+| `src/core/surface.js` | 147 | The surface of a material in 3D: a plain descriptor `{ k, fin, … }` that a mesh group carries (MB.surf), without three.js |
 
-Итого: 8 модулей, 3112 строк.
+Итого: 8 модулей, 3105 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -321,10 +321,6 @@ function capSolidInfo(parts) {
   for (const n of F.values()) if (n !== 0) open++;
   return { open, vol };
 }
-/** Number of open edges of a triangle soup (see capSolidInfo); 0 = a closed, consistently wound solid. Pure. */
-function openEdgeCount(parts) {
-  return capSolidInfo(parts).open;
-}
 /** The soup of a mesh for capSolidInfo (positions, index, world transform). */
 const partOf = m => {
   const g = m.geometry;

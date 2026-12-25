@@ -390,7 +390,7 @@ Plumbing fixtures registry FIXK and the fixture element type
 | `fixHull` | 1015 | в |  |
 | `XT.fix` | 1046 | — |  |
 
-### src/blocks/plumbing/gofra-data.js (64 строк)
+### src/blocks/plumbing/gofra-data.js (62 строк)
 
 Data of the corrugated stainless-steel pipe for water («Нержавеющая гофра»): the size row by the pipe diameter of the program (e.d 16 / 20 / 25 / 32), the thre…
 
@@ -398,14 +398,13 @@ Data of the corrugated stainless-steel pipe for water («Нержавеющая 
 |---|---|---|---|
 | `GOF_THR_D` | 22 | в | Major diameter of the pipe thread G (ISO 228-1), mm, by the inch name of the thread |
 | `GOF_MAT` | 24 | в | The material name of the corrugated stainless pipe |
-| `gofThrName` | 26 | — | The thread name of the models («1/2″», «1 1/4″») by the inch name |
-| `gofSpec` | 34 | в | Row of the pipe of the diameter d: the catalogue row as is, or (a diameter without a row) the row of DN 32 scaled by d / 32 — an assumption… |
-| `gofPitch` | 51 | в | Crest pitch of the corrugation, mm (100 / the least number of crests per 100 mm) |
-| `gofDepth` | 53 | в | Depth of the corrugation, mm: half of the difference of the outer and inner diameters (an assumption: the catalogue gives no depth; the wal… |
-| `gofRmin` | 55 | в | Minimal bend radius, mm: 'tool' — annealed (soft) pipe, 'hand' — not annealed, the default (the two ways of the property «Гибка» of the pip… |
-| `gofNut` | 57 | в | Nut over the pipe end: the hexagon across flats af, length ln (mm), by the thread; geometry proportions are an assumption (1,3·G and 0,6·G) |
-| `GOFS_COL` | 62 | в | Colour of the stainless steel in 3D (a light grey: the program has no metal shading, the shine is made by the shading of the crests) |
-| `GOFS_BRASS` | 64 | в | Colour of the brass fittings and nuts in 3D (the models of the collector set are grey in the data, the fittings of the corrugated pipe are… |
+| `gofSpec` | 32 | в | Row of the pipe of the diameter d: the catalogue row as is, or (a diameter without a row) the row of DN 32 scaled by d / 32 — an assumption… |
+| `gofPitch` | 49 | в | Crest pitch of the corrugation, mm (100 / the least number of crests per 100 mm) |
+| `gofDepth` | 51 | в | Depth of the corrugation, mm: half of the difference of the outer and inner diameters (an assumption: the catalogue gives no depth; the wal… |
+| `gofRmin` | 53 | в | Minimal bend radius, mm: 'tool' — annealed (soft) pipe, 'hand' — not annealed, the default (the two ways of the property «Гибка» of the pip… |
+| `gofNut` | 55 | в | Nut over the pipe end: the hexagon across flats af, length ln (mm), by the thread; geometry proportions are an assumption (1,3·G and 0,6·G) |
+| `GOFS_COL` | 60 | в | Colour of the stainless steel in 3D (a light grey: the program has no metal shading, the shine is made by the shading of the crests) |
+| `GOFS_BRASS` | 62 | в | Colour of the brass fittings and nuts in 3D (the models of the collector set are grey in the data, the fittings of the corrugated pipe are… |
 
 ### src/blocks/plumbing/hose-solver.js (262 строк)
 
@@ -449,7 +448,7 @@ Leak sensors of the Neptun system as separate plan objects (fixture kind `leakse
 | `leakGridRoute` | 207 | — | The orthogonal way over the floor of the room from a to b (A* on a grid of 100 mm, a turn costs more, cells near the walls are cheaper — th… |
 | `leakRoute` | 276 | э | The route of the cable of a wired sensor in plan: { pts [{x, y}] (from the sensor to the module), module, len (mm: along the plan + the ris… (shell 1) |
 | `leakParts` | 321 | — | What the sensor takes from the specification: { hose (m of the hose), ext (m of the extension cable beyond the standard cable), box (the ju… |
-| `leakSensRec` | 329 | — | The record of the model of the wired sensor (library, type mfarm, meta.kind leaksens) or null |
+| `leakSensRec` | 329 | в | The record of the model of the wired sensor (library, type mfarm, meta.kind leaksens) or null |
 | `leakBaseZ` | 333 | — | Height of the sensor body above the floor, mm (z of its bottom): on the floor 0, flush — the body sunk so that FLUSH_UP stands out |
 | `leakToLocal` | 335 | — | The point of the world in the frame of the sensor (x along its width, y along its depth) |
 | `defineTools: leaksens` | 529 | — | Датчик протечки Neptun: точка на пол, зона контроля и кабель в гофре |
@@ -480,34 +479,33 @@ WebGL view of the collector node editor: the camera (orbit, pan, zoom to the cur
 | `mf3Pick` | 248 | э | The mesh under the cursor: { t, addr, p } for the nearest hit of a mesh with an address, or null (shell 1) |
 | `mf3AxisT` | 264 | в | The parameter along the line P0 + t·d that is nearest to the ray of the cursor (null when the line is along the ray) |
 
-### src/blocks/plumbing/manifold-arm.js (364 строк)
+### src/blocks/plumbing/manifold-arm.js (361 строк)
 
 Models of the armature of the collector node (type mfarm of the model library): the leak-protection electric ball valve and the controller and sensor Neptun, a…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `armRecsOf` | 47 | — | Records of the models of one kind of armature (any type of the library that names the kind: meta.as, for mfarm also meta.kind) |
-| `armThr` | 55 | — | The thread of a record (the thread of the whole part, else of its first port) |
-| `mfArmCard` | 60 | в | True when a kind of the node has a card of its own in the catalogue of the constructor: a model of the library (not of the chain-only type… |
-| `mfArmKey` | 66 | в | Part of the 3D key of the node: which armature models are loaded (the node is rebuilt when one arrives) |
-| `armPick` | 77 | — | The record of a kind for a line of the pipe radius r: the one with the thread nearest to the line (dnr — radius by thread); a record that i… |
-| `mfArmGeo` | 109 | в | The model of an in-line part of a kind for a line of the pipe radius r: { rec, s (stretch), len (port to port, mm), flip } or null (r2 — th… |
-| `mfTeeArm` | 127 | в | The distance of the branch end of the tee model of the line from the axis of the run (the arm of the branch), mm, or 0 without a model |
-| `mfPumpSizes` | 139 | в | The pumps of the library for the property «Типоразмер» of a pump: [{ id, sz (thread or bore · length from port to port), label }], by the l… |
-| `armDir` | 146 | — | The unit vector of a record port (the direction it looks out) in the frame of the model |
-| `armMap2` | 151 | — | The map of the model of a two-port part into the node: the flow of the model (from its port a to b) goes along d from A, its top (meta.top,… |
-| `armMap1` | 175 | — | The map of a one-port model that stands on its port at P: the body goes along T (the way from the port), the face (local +y, or meta.face)… |
-| `mfPutArm` | 203 | в | Puts the model of the part of the item it of the chain (it.k.k, the start A, the direction d, the length, the radius, the top it.tp, the fr… |
-| `mfPutVessel` | 253 | в | Puts the model of an expansion vessel (the tank of the library with the volume nearest to the wanted one) into the builder: the body about… |
-| `mfA2` | 277 | — | The point at s along d and h along h from A |
-| `mfPutElbow` | 282 | в | Puts the model of a 90° elbow (the turn fitting) into the item it of the chain (the start A, the direction d, the direction after the turn… |
-| `mfPutTeeTurn` | 311 | в | Puts the tee that takes the flow into its branch (the turn part «Тройник с поворотом»): the ready tee of the thread of the line with its ru… |
-| `mfCtrlRec` | 326 | — | Record of the leak-protection controller (the module of Neptun Base): { rec, w, h, d } or null |
-| `mfCtrlSize` | 331 | в | Size of the controller of a kind ck for the layout (width, height, depth, mm): the model of the leak module, the plain box sizes otherwise |
-| `mfPutCtrl` | 339 | в | Puts the leak module on the wall: the model with the back plane on y = wy, the middle of the back at C[0], the box of the module centred at… |
-| `armSensRec` | 347 | — | Record of the leak sensor (lies on the floor) or null |
-| `mfSensAt` | 351 | — | Place of the leak sensor of a node with the leak module: { p (the middle of the bottom on the floor), w, d } — under the node, in front of… |
-| `mfPutSens` | 357 | в | Puts the leak sensor on the floor (false while not loaded) |
+| `armRecsOf` | 48 | — | Records of the models of one kind of armature (any type of the library that names the kind: meta.as, for mfarm also meta.kind) |
+| `armThr` | 56 | — | The thread of a record (the thread of the whole part, else of its first port) |
+| `mfArmCard` | 61 | в | True when a kind of the node has a card of its own in the catalogue of the constructor: a model of the library (not of the chain-only type… |
+| `mfArmKey` | 67 | в | Part of the 3D key of the node: which armature models are loaded (the node is rebuilt when one arrives) |
+| `armPick` | 78 | — | The record of a kind for a line of the pipe radius r: the one with the thread nearest to the line (dnr — radius by thread); a record that i… |
+| `mfArmGeo` | 110 | в | The model of an in-line part of a kind for a line of the pipe radius r: { rec, s (stretch), len (port to port, mm), flip } or null (r2 — th… |
+| `mfTeeArm` | 128 | в | The distance of the branch end of the tee model of the line from the axis of the run (the arm of the branch), mm, or 0 without a model |
+| `mfPumpSizes` | 140 | в | The pumps of the library for the property «Типоразмер» of a pump: [{ id, sz (thread or bore · length from port to port), label }], by the l… |
+| `armDir` | 147 | — | The unit vector of a record port (the direction it looks out) in the frame of the model |
+| `armMap2` | 152 | — | The map of the model of a two-port part into the node: the flow of the model (from its port a to b) goes along d from A, its top (meta.top,… |
+| `armMap1` | 176 | — | The map of a one-port model that stands on its port at P: the body goes along T (the way from the port), the face (local +y, or meta.face)… |
+| `mfPutArm` | 204 | в | Puts the model of the part of the item it of the chain (it.k.k, the start A, the direction d, the length, the radius, the top it.tp, the fr… |
+| `mfPutVessel` | 254 | в | Puts the model of an expansion vessel (the tank of the library with the volume nearest to the wanted one) into the builder: the body about… |
+| `mfA2` | 278 | — | The point at s along d and h along h from A |
+| `mfPutElbow` | 283 | в | Puts the model of a 90° elbow (the turn fitting) into the item it of the chain (the start A, the direction d, the direction after the turn… |
+| `mfPutTeeTurn` | 312 | в | Puts the tee that takes the flow into its branch (the turn part «Тройник с поворотом»): the ready tee of the thread of the line with its ru… |
+| `mfCtrlRec` | 327 | — | Record of the leak-protection controller (the module of Neptun Base): { rec, w, h, d } or null |
+| `mfCtrlSize` | 332 | в | Size of the controller of a kind ck for the layout (width, height, depth, mm): the model of the leak module, the plain box sizes otherwise |
+| `mfPutCtrl` | 340 | в | Puts the leak module on the wall: the model with the back plane on y = wy, the middle of the back at C[0], the box of the module centred at… |
+| `mfSensAt` | 348 | — | Place of the leak sensor of a node with the leak module: { p (the middle of the bottom on the floor), w, d } — under the node, in front of… |
+| `mfPutSens` | 354 | в | Puts the leak sensor on the floor (false while not loaded) |
 
 ### src/blocks/plumbing/manifold-ed.js (1598 строк)
 
@@ -581,84 +579,80 @@ The model of the output graphic of a collector node (the isometric sheet): the m
 | `mfIsoBridge` | 73 | — | The tube that stays in the line in place of a part taken out (between its two farthest ports; none for a part that is not in a line, as the… |
 | `mfIsoModel` | 99 | э | The model of the output graphic of a node of version 2: { title, parts: [{ id, name, ci, exp, meshes: [{ pos, color, op }] }], rows: [{ no,… (shell 1) |
 
-### src/blocks/plumbing/manifold-ops.js (352 строк)
+### src/blocks/plumbing/manifold-ops.js (348 строк)
 
 Operations on the parts of a collector node of version 2: the migration of a node of the old format into parts, the templates, insert, move, copy, rotate, mirr…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `mpInD` | 47 | — | Pipe Ø of the inlet of a bar of the thread dn (old rule of the inlet connection point) |
-| `mpFromLegacy` | 53 | — | Migration: the parts and links of a node of the old format (lines with chains, the pipes of the editor), laid out by the old layout mfLayLe… |
-| `mfMigrate` | 261 | э | Moves a node of the old format to parts (lossless: the 3D, the ports and the bill of materials stay) (shell 1) |
-| `mpDet` | 267 | — | The determinant of the frame of a part (three directions) |
-| `migrate.step(order 56)` | 272 | — | nodes migrated before the fix have flat frames (the outlet chains): the handle and the branch are restored from the flow axis, so that rota… |
-| `mpApplyTemplate` | 285 | э | Lays a template of the type (water / heat / ufh), the mode and the version out in the node: only the parts and the links are put, afterward… (shell 1) |
-| `mpDo` | 301 | э | One undo step: pushUndo(), the change fn(c) of the configuration, changed() (shell 1) |
-| `mpPart` | 310 | в | A part of the node by id (or undefined) |
-| `mpName` | 312 | в | The name of a part for messages |
-| `mpLinkOf` | 317 | в | The link that holds a port { part, port }, or undefined |
-| `mpGroup` | 319 | в | The ids of the parts connected to the part id through links (with it), for «select connected» |
-| `mpFixLinks` | 321 | в | Drops the links whose ports no longer meet (distance over tol, mm) or whose part is gone; returns the messages about the torn ones |
-| `mpXf` | 323 | в | Applies a map { pt (point → point), vec (vector → vector) } to a part: its place, its frame and its own points (pipes, the wall place of a… |
-| `mpMove` | 325 | э | Moves the parts ids by the vector d (mm); the links to the parts left behind are cut (shell 1) |
-| `mpCopy` | 327 | в | Copies the parts ids (with the links between them) shifted by d; returns the new ids |
-| `mpRotate` | 329 | э | Rotates the parts ids about the axis (a unit vector) through the point pivot (the centre of the selection by default) by deg degrees; cuts… (shell 1) |
-| `mpMirror` | 331 | в | Mirrors the parts ids (all when empty) about the plane x = the centre of the selection (left ↔ right of the node) |
-| `mpDelete` | 333 | в | Deletes the parts ids and their links; the neighbours stay where they are |
-| `mpDisconnect` | 335 | в | Cuts the link at the port ref { part, port }; returns true when there was one |
-| `mpConnect` | 340 | э | Joins the port A (of a part that moves) to the port B: the part A turns so that the ports meet head to head (coaxial, facing each other) an… (shell 1) |
-| `mpInsertAt` | 345 | э | Puts a new part of the kind joined to the free port ref: the part takes the system (and the thread) of the port and meets it with its port… (shell 1) |
-| `mpInsertFree` | 347 | в | Puts a new part of the kind at a point (free in space) with the frame r; returns it |
-| `mpAddPipe` | 352 | в | A pipe by the points pts (orthogonal runs): a part «pipe» of the Ø d in the system sys; its ends are joined to the ports a / b (refs, or nu… |
+| `mpInD` | 48 | — | Pipe Ø of the inlet of a bar of the thread dn (old rule of the inlet connection point) |
+| `mpFromLegacy` | 54 | — | Migration: the parts and links of a node of the old format (lines with chains, the pipes of the editor), laid out by the old layout mfLayLe… |
+| `mfMigrate` | 262 | э | Moves a node of the old format to parts (lossless: the 3D, the ports and the bill of materials stay) (shell 1) |
+| `migrate.step(order 56)` | 268 | — | nodes migrated before the fix have flat frames (the outlet chains): the handle and the branch are restored from the flow axis, so that rota… |
+| `mpApplyTemplate` | 281 | э | Lays a template of the type (water / heat / ufh), the mode and the version out in the node: only the parts and the links are put, afterward… (shell 1) |
+| `mpDo` | 297 | э | One undo step: pushUndo(), the change fn(c) of the configuration, changed() (shell 1) |
+| `mpPart` | 306 | в | A part of the node by id (or undefined) |
+| `mpName` | 308 | в | The name of a part for messages |
+| `mpLinkOf` | 313 | в | The link that holds a port { part, port }, or undefined |
+| `mpGroup` | 315 | в | The ids of the parts connected to the part id through links (with it), for «select connected» |
+| `mpFixLinks` | 317 | в | Drops the links whose ports no longer meet (distance over tol, mm) or whose part is gone; returns the messages about the torn ones |
+| `mpXf` | 319 | в | Applies a map { pt (point → point), vec (vector → vector) } to a part: its place, its frame and its own points (pipes, the wall place of a… |
+| `mpMove` | 321 | э | Moves the parts ids by the vector d (mm); the links to the parts left behind are cut (shell 1) |
+| `mpCopy` | 323 | в | Copies the parts ids (with the links between them) shifted by d; returns the new ids |
+| `mpRotate` | 325 | э | Rotates the parts ids about the axis (a unit vector) through the point pivot (the centre of the selection by default) by deg degrees; cuts… (shell 1) |
+| `mpMirror` | 327 | в | Mirrors the parts ids (all when empty) about the plane x = the centre of the selection (left ↔ right of the node) |
+| `mpDelete` | 329 | в | Deletes the parts ids and their links; the neighbours stay where they are |
+| `mpDisconnect` | 331 | в | Cuts the link at the port ref { part, port }; returns true when there was one |
+| `mpConnect` | 336 | э | Joins the port A (of a part that moves) to the port B: the part A turns so that the ports meet head to head (coaxial, facing each other) an… (shell 1) |
+| `mpInsertAt` | 341 | э | Puts a new part of the kind joined to the free port ref: the part takes the system (and the thread) of the port and meets it with its port… (shell 1) |
+| `mpInsertFree` | 343 | в | Puts a new part of the kind at a point (free in space) with the frame r; returns it |
+| `mpAddPipe` | 348 | в | A pipe by the points pts (orthogonal runs): a part «pipe» of the Ø d in the system sys; its ends are joined to the ports a / b (refs, or nu… |
 
-### src/blocks/plumbing/manifold-parts.js (1232 строк)
+### src/blocks/plumbing/manifold-parts.js (1222 строк)
 
 Free assembly of the collector node (version 2 of the node record): the catalogue of parts, the part frame, the ports, the layout of the parts into the items t…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `mpPt` | 55 | — | Part frame: three directions in the node axes — the flow axis, the branch (side) and the top (handle) |
-| `mpDir` | 60 | — | The direction of the local vector (x, y, z) of a part in the node axes |
-| `mpFrame` | 65 | в | Default frame for the flow axis d: [d, branch, top] — the top up (Z, or Y for a vertical axis), the branch across (top × d) |
-| `mpRound` | 73 | — | A vector rounded to 6 digits |
-| `mpRad` | 75 | — | Thread radius of a part (from its thread name dn), mm |
-| `mpShort` | 77 | — | A short label from a full name: the part before a bracket, comma or dash, whole words up to 22 characters, no trailing preposition |
-| `mpTeceLabel` | 90 | — | Catalogue label of a TECE record: the kind and its size (the cabinet width, the group threads, the end Ø and pipe) |
-| `mpKinds` | 111 | — | The kinds of the parts: { id, n (name), s (short label), cat (group of the catalogue), fam (family: comp, tee3, turn, grp, pipe, bar, oend,… |
-| `mpKind` | 212 | в | The kind record of a part (or of a kind id); an unknown kind falls back to a plain two-port component |
-| `mpRec` | 215 | в | The TECE record of a part (cabinet, group, splitter, end) by its article, or the default one of the type (null without records) |
-| `mpXRecs` | 239 | в | The records of the archive that belong to a kind of the catalogue |
-| `MP_CATS` | 241 | в | The categories of the catalogue of the constructor, in the order of the list |
-| `mpCatOf` | 299 | — | The category name of a kind id |
-| `mpMfrOf` | 301 | — | The manufacturer label of a kind: «TECE» for the models of the library, «Универсальные» for the parametric parts |
-| `mpBrandOf` | 303 | — | The manufacturer label of a record of the archive: the brand when it is known (it is in the name of the folder), «Универсальные» otherwise |
-| `mpXInfo` | 305 | — | The label, the card and the size of a record of the archive in the catalogue: meta.label / card / var (the label is the name up to the firs… |
-| `mpXLabel` | 311 | в | The name of a record of the archive for the list of the models in the property panel |
-| `mpArtOf` | 313 | — | The article of a record of the archive for the lists: empty while it is not known |
-| `mpCatalog` | 318 | э | The parts of the catalogue for the constructor: [{ cat, items: [{ kind, prm, label, title, art, mfr, cat }] }] by the categories of MP_CATS… (shell 1) |
-| `mpSeriesOf` | 393 | — | The series of a catalogue item: [name of the card, label of the size in the card] or null when the item is a card of its own |
-| `mpCatalogCards` | 439 | э | The catalogue of the constructor as cards: the sizes of one series (the 2…12 outlets of a collector, the thread of a ball valve, the width… (shell 1) |
-| `mpNew` | 462 | э | A new part of a kind with the default parameters; o: { sys, dn, p, r, prm } (shell 1) |
-| `mpId` | 508 | в | A new part id: unique within the node (time + counter + random) |
-| `mpLen` | 512 | — | Length of an inline component along its axis (the elbow radius for the turn fittings, the arm of a connection group), mm |
-| `mpBar` | 519 | в | Geometry of a collector bar: { S, F (the ends), ax, od (the outlet direction), pos (the outlets on the axis), op (the outlet ports), tp (th… |
-| `mpVessel` | 549 | — | The wall vessel numbers of a vessel part: { R, H, ax (the body axis), nd (the nipple side), C (the centre), N (the nipple end) } |
-| `mpOutEnd` | 556 | — | The end of the pipe of an outlet part: { E, E2 (the second end of a splitter), cv, spl }, the points where the pipes attach |
-| `mpPorts` | 574 | э | The ports of a part in the node axes: [{ id, p, d (outward direction), thr (thread), pd (pipe diameter), sys, closed }] (shell 1) |
-| `mpPortPos` | 678 | — | The point where a link joins: the position of the port on the part a, or null when a part or a port is missing |
-| `MP_KIT` | 685 | в | The kit of the collector node for the core of an assembly: the ports, the new part, the id and the name of a part, and what only the parts… |
-| `mpPartItems` | 728 | — | Items of one part for the 3D build / plan: pushes to items (and to lines for a bar); returns nothing |
-| `mpLay` | 862 | в | The layout of a node of version 2, in the shape of the old layout: { c, lines (one per bar), items, conns (external ports), xMin…yMax, outA… |
-| `mpPortName` | 950 | — | The name of a port for the lists of ports of the node: the inlet «ввод …», the outlet «… вых |
-| `mpOutNo` | 968 | — | The number of an outlet end among the ends of its system: pr.no, else the ordinal in the list of parts (from 1) |
-| `mpExtPorts` | 977 | в | The external ports of a node: its free (not connected and not blind) ports — the connections to the pipes of the building, to the generated… |
-| `mpCompKs` | 1003 | в | The component keys of the node ({k, servo, volt, nc, …}), for the electrical consumers and the power of the node |
-| `mpNoArt` | 1011 | в | The name of a position without the article («…, арт |
-| `mpSpec` | 1016 | в | The bill of materials of a node of version 2: [[name, quantity]] by the parts (TECE articles for the TECE parts, the pipes in metres, the f… |
-| `mpCabBox` | 1137 | в | Box of a cabinet part in the node axes: { x0, x1, z0, z1, d } or null without a record |
-| `mpChecks` | 1153 | в | Checks of the assembly of a node of version 2: an open port without a plug, a thread / DN that does not match in a link, a link whose ports… |
-| `mpClash` | 1214 | в | The intersections of the parts of a node of version 2 (the parts joined by a link and the pipes of the user are not counted), in the form o… |
-| `mfNodeChecks` | 1230 | в | The checks of a node of version 2 for the project check rule: [{ sev, msg }] (empty for a node of the old format) |
+| `mpFrame` | 57 | в | Default frame for the flow axis d: [d, branch, top] — the top up (Z, or Y for a vertical axis), the branch across (top × d) |
+| `mpRad` | 65 | — | Thread radius of a part (from its thread name dn), mm |
+| `mpShort` | 67 | — | A short label from a full name: the part before a bracket, comma or dash, whole words up to 22 characters, no trailing preposition |
+| `mpTeceLabel` | 80 | — | Catalogue label of a TECE record: the kind and its size (the cabinet width, the group threads, the end Ø and pipe) |
+| `mpKinds` | 101 | — | The kinds of the parts: { id, n (name), s (short label), cat (group of the catalogue), fam (family: comp, tee3, turn, grp, pipe, bar, oend,… |
+| `mpKind` | 202 | в | The kind record of a part (or of a kind id); an unknown kind falls back to a plain two-port component |
+| `mpRec` | 205 | в | The TECE record of a part (cabinet, group, splitter, end) by its article, or the default one of the type (null without records) |
+| `mpXRecs` | 229 | в | The records of the archive that belong to a kind of the catalogue |
+| `MP_CATS` | 231 | в | The categories of the catalogue of the constructor, in the order of the list |
+| `mpCatOf` | 289 | — | The category name of a kind id |
+| `mpMfrOf` | 291 | — | The manufacturer label of a kind: «TECE» for the models of the library, «Универсальные» for the parametric parts |
+| `mpBrandOf` | 293 | — | The manufacturer label of a record of the archive: the brand when it is known (it is in the name of the folder), «Универсальные» otherwise |
+| `mpXInfo` | 295 | — | The label, the card and the size of a record of the archive in the catalogue: meta.label / card / var (the label is the name up to the firs… |
+| `mpXLabel` | 301 | в | The name of a record of the archive for the list of the models in the property panel |
+| `mpArtOf` | 303 | — | The article of a record of the archive for the lists: empty while it is not known |
+| `mpCatalog` | 308 | э | The parts of the catalogue for the constructor: [{ cat, items: [{ kind, prm, label, title, art, mfr, cat }] }] by the categories of MP_CATS… (shell 1) |
+| `mpSeriesOf` | 383 | — | The series of a catalogue item: [name of the card, label of the size in the card] or null when the item is a card of its own |
+| `mpCatalogCards` | 429 | э | The catalogue of the constructor as cards: the sizes of one series (the 2…12 outlets of a collector, the thread of a ball valve, the width… (shell 1) |
+| `mpNew` | 452 | э | A new part of a kind with the default parameters; o: { sys, dn, p, r, prm } (shell 1) |
+| `mpId` | 498 | в | A new part id: unique within the node (time + counter + random) |
+| `mpLen` | 502 | — | Length of an inline component along its axis (the elbow radius for the turn fittings, the arm of a connection group), mm |
+| `mpBar` | 509 | в | Geometry of a collector bar: { S, F (the ends), ax, od (the outlet direction), pos (the outlets on the axis), op (the outlet ports), tp (th… |
+| `mpVessel` | 539 | — | The wall vessel numbers of a vessel part: { R, H, ax (the body axis), nd (the nipple side), C (the centre), N (the nipple end) } |
+| `mpOutEnd` | 546 | — | The end of the pipe of an outlet part: { E, E2 (the second end of a splitter), cv, spl }, the points where the pipes attach |
+| `mpPorts` | 564 | э | The ports of a part in the node axes: [{ id, p, d (outward direction), thr (thread), pd (pipe diameter), sys, closed }] (shell 1) |
+| `mpPortPos` | 668 | — | The point where a link joins: the position of the port on the part a, or null when a part or a port is missing |
+| `MP_KIT` | 675 | в | The kit of the collector node for the core of an assembly: the ports, the new part, the id and the name of a part, and what only the parts… |
+| `mpPartItems` | 718 | — | Items of one part for the 3D build / plan: pushes to items (and to lines for a bar); returns nothing |
+| `mpLay` | 852 | в | The layout of a node of version 2, in the shape of the old layout: { c, lines (one per bar), items, conns (external ports), xMin…yMax, outA… |
+| `mpPortName` | 940 | — | The name of a port for the lists of ports of the node: the inlet «ввод …», the outlet «… вых |
+| `mpOutNo` | 958 | — | The number of an outlet end among the ends of its system: pr.no, else the ordinal in the list of parts (from 1) |
+| `mpExtPorts` | 967 | в | The external ports of a node: its free (not connected and not blind) ports — the connections to the pipes of the building, to the generated… |
+| `mpCompKs` | 993 | в | The component keys of the node ({k, servo, volt, nc, …}), for the electrical consumers and the power of the node |
+| `mpNoArt` | 1001 | в | The name of a position without the article («…, арт |
+| `mpSpec` | 1006 | в | The bill of materials of a node of version 2: [[name, quantity]] by the parts (TECE articles for the TECE parts, the pipes in metres, the f… |
+| `mpCabBox` | 1127 | в | Box of a cabinet part in the node axes: { x0, x1, z0, z1, d } or null without a record |
+| `mpChecks` | 1143 | в | Checks of the assembly of a node of version 2: an open port without a plug, a thread / DN that does not match in a link, a link whose ports… |
+| `mpClash` | 1204 | в | The intersections of the parts of a node of version 2 (the parts joined by a link and the pipes of the user are not counted), in the form o… |
+| `mfNodeChecks` | 1220 | в | The checks of a node of version 2 for the project check rule: [{ sev, msg }] (empty for a node of the old format) |
 
 ### src/blocks/plumbing/manifold-scheme.js (173 строк)
 
@@ -678,7 +672,7 @@ TECE manufacturer models of the collector node (types mfcab, mfgrp, mfspl, mfend
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `recs` | 30 | — | Records of the TECE models of one type of the collector family |
-| `hotSys` | 32 | — | True for the supply side (hot water, heating supply) |
+| `hotSys` | 32 | в | True for the supply side (hot water, heating supply) |
 | `mfModelsKey` | 35 | в | 3D key part of a collector node: which TECE models are loaded (the node is rebuilt when one arrives) |
 | `mfCabPick` | 39 | — | The cabinet of the series that holds a node of this inner width (the smallest), or the largest one; null without records |
 | `mfCabFit` | 50 | в | Cabinet for the layout g of a node: { rec, box, nw, nh, dn, fits } |
@@ -698,83 +692,82 @@ TECE manufacturer models of the collector node (types mfcab, mfgrp, mfspl, mfend
 | `mfEndLen` | 233 | в | Length of a euro-cone end model (the nut mouth → the pipe side), mm; 21.55 without a record |
 | `mfPutMod` | 242 | в | A TECE model that has its own ports (a collector pair of bars, a ball valve, the air vent): the model is placed by the frame of the part —… |
 
-### src/blocks/plumbing/manifold.js (2366 строк)
+### src/blocks/plumbing/manifold.js (2351 строк)
 
 Manifold node constructor (water / heating / underfloor): components, layout, ports, checks
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `MFC` | 62 | э | L — length along the pipe, мм (ориентировочно); cat — group in the palette (shell 1) |
-| `mfElbR` | 116 | — | Bend radius of a turn fitting on a pipe of radius r (press elbow, centre line) |
-| `mfTurnDir` | 118 | — | Direction after a turn: the one asked; one along the pipe (no turn possible) falls back to up, or forward on a riser |
-| `mfTailRoute` | 128 | — | The pipe from the end of a chain that turned (E, going along dE) to the start of the bar S, entering it along its axis ax: straight pieces… |
-| `MFT` | 154 | в |  |
-| `MF_DN` | 159 | в |  |
-| `mfId` | 160 | — |  |
-| `mfc` | 161 | — |  |
-| `mfOutChain` | 162 | — |  |
-| `mfInChain` | 192 | — |  |
-| `mfDefault` | 209 | э | The default configuration (version 1, lines of chains) of a node of the type (water / heat / ufh) and the mode (plumber / owner) (samples 2, shell 1) |
-| `mfAutoWater` | 240 | в | one outlet per consumer port (radial layout) |
-| `mfSetMode` | 267 | — |  |
-| `MFP` | 289 | в |  |
-| `MFCTRL` | 307 | в |  |
-| `mfPresetOf` | 313 | — |  |
-| `mfApplyPreset` | 323 | — |  |
-| `mfTemplateCfg` | 343 | э | Old-format configuration of a template: the node of a type with the chains of a mode and a version (preset), without touching the document… (shell 1) |
-| `mfOutFix` | 355 | в | The fixture id assigned to the outlet number k (1-based) of the line of the system sys, or undefined: for the water generator |
-| `mfPower` | 365 | в | electrical consumers of the node (typical ratings; check the chosen models) |
-| `mfSock` | 394 | в |  |
-| `mfEnsureSocket` | 401 | в | Adds the 230 V socket next to the node when its parts need power and no socket is near yet; returns the new socket or undefined |
-| `mfAddSocket` | 404 | — |  |
-| `mfPowerHTML` | 427 | в |  |
-| `MF_UFH` | 434 | в | Type of a collector node whose bars are underfloor-heating combs |
-| `manifoldState` | 436 | э | Mutable state of this module that other modules read or change; render / show are the window hooks set by initManifold (redraw of the windo… (shell 1) |
-| `mfCfg` | 444 | в |  |
-| `mfNewLine` | 451 | — | a new collector (bar) of any water / heating system inside the node |
-| `MF_LSYS` | 470 | в |  |
-| `mfFlipLine` | 476 | — | rotation of a part about its own pipe axis mirror one collector (inlet from the other end) or the whole node about its centre line |
-| `mfMirror` | 483 | — |  |
-| `mfRotP` | 500 | в |  |
-| `mfMerge` | 512 | — |  |
-| `MF_DNR` | 575 | в |  |
-| `mfNum` | 576 | в |  |
-| `mfLen` | 578 | — | Length of a part along the run: a pipe piece by its setting, a turn by its radius, a part with a model by the ports of the model, the other… |
-| `mfA` | 587 | в |  |
-| `mfLenS` | 589 | в | Length of a chain part on a line of the system sys: a connection group is as long as its arm (nut axis → thread of the collector) |
-| `mfChainLen` | 590 | — |  |
-| `mfHang` | 591 | в |  |
-| `mfTankR` | 593 | в | one layout shared by the 3D block, the 3D editor, ports, plan and clash checks |
-| `mfRev` | 597 | — |  |
-| `mfDial` | 643 | — |  |
-| `mfTurnPart` | 698 | — | A turn fitting: a press elbow, or a tee taking the flow into its branch with a gauge or a plug on the run |
-| `mfPart` | 712 | — |  |
-| `mfHot` | 880 | — |  |
-| `mfIsWall` | 898 | в |  |
-| `mfLineOpt` | 899 | — |  |
-| `mfCabOf` | 917 | в | The cabinet of a node of either format: { art } (art — the TECE article of the cabinet part, null for the old record or an unknown article)… |
-| `mfInletGroups` | 929 | в | The TECE connection groups at the inlets of a node of either format: [{ dn }], dn — the thread of the collector bar the group feeds (an old… |
-| `mfLay` | 973 | э | Layout of a collector node: items, connection points and bounds (shell 1) |
-| `mfLayLegacy` | 977 | в | Layout of a node of the old format (lines with chains of components): the base of the migration to parts |
-| `mfPlate` | 1378 | — | A plate on the wall (y 0..t): half-sizes a along u (a direction in the wall plane) and b across it |
-| `mfAng` | 1413 | — | Angles of a collector: ang — turn in the wall plane (about the wall normal, through the bar centre), 45° steps; tilt — the outlets turned a… |
-| `mfTilt` | 1414 | — |  |
-| `mfTurnLine` | 1419 | — |  |
-| `mfWallItem` | 1476 | в | a wall-hung device: own position on the wall, bracket, connection pipe from the tee in the chain |
-| `mfPorts` | 1516 | — |  |
-| `mfBuildVessel` | 1542 | — | An expansion vessel of the free assembly: the body about its axis it.ax, the connection nipple on the side it.nd, the wall bracket when it.… |
-| `mfBuild` | 1589 | в |  |
-| `mfPlan` | 1981 | — |  |
-| `mfPipeLen` | 2003 | в |  |
-| `mfBoxes` | 2015 | в |  |
-| `mfClash` | 2039 | в |  |
-| `mfClash0` | 2049 | — |  |
-| `mfItems` | 2107 | в | bill of materials |
-| `mfNodes` | 2234 | в |  |
-| `mfChain` | 2237 | — |  |
-| `mfSvg` | 2246 | э | (views 1) |
-| `mfSchemeTab` | 2307 | в | Draws the scheme mode of the «Коллектор» tab into `el` |
-| `initManifold` | 2328 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `MFC` | 63 | э | L — length along the pipe, мм (ориентировочно); cat — group in the palette (shell 1) |
+| `mfElbR` | 117 | — | Bend radius of a turn fitting on a pipe of radius r (press elbow, centre line) |
+| `mfTurnDir` | 119 | — | Direction after a turn: the one asked; one along the pipe (no turn possible) falls back to up, or forward on a riser |
+| `mfTailRoute` | 129 | — | The pipe from the end of a chain that turned (E, going along dE) to the start of the bar S, entering it along its axis ax: straight pieces… |
+| `MFT` | 155 | в |  |
+| `MF_DN` | 160 | в |  |
+| `mfId` | 161 | — |  |
+| `mfc` | 162 | — |  |
+| `mfOutChain` | 163 | — |  |
+| `mfInChain` | 193 | — |  |
+| `mfDefault` | 210 | э | The default configuration (version 1, lines of chains) of a node of the type (water / heat / ufh) and the mode (plumber / owner) (samples 2, shell 1) |
+| `mfAutoWater` | 241 | в | one outlet per consumer port (radial layout) |
+| `mfSetMode` | 268 | — |  |
+| `MFP` | 290 | в |  |
+| `MFCTRL` | 308 | в |  |
+| `mfPresetOf` | 314 | — |  |
+| `mfApplyPreset` | 324 | — |  |
+| `mfTemplateCfg` | 344 | э | Old-format configuration of a template: the node of a type with the chains of a mode and a version (preset), without touching the document… (shell 1) |
+| `mfOutFix` | 356 | в | The fixture id assigned to the outlet number k (1-based) of the line of the system sys, or undefined: for the water generator |
+| `mfPower` | 366 | в | electrical consumers of the node (typical ratings; check the chosen models) |
+| `mfSock` | 395 | в |  |
+| `mfEnsureSocket` | 402 | в | Adds the 230 V socket next to the node when its parts need power and no socket is near yet; returns the new socket or undefined |
+| `mfAddSocket` | 405 | — |  |
+| `mfPowerHTML` | 428 | в |  |
+| `MF_UFH` | 435 | в | Type of a collector node whose bars are underfloor-heating combs |
+| `manifoldState` | 437 | э | Mutable state of this module that other modules read or change; render / show are the window hooks set by initManifold (redraw of the windo… (shell 1) |
+| `mfCfg` | 445 | в |  |
+| `mfNewLine` | 452 | — | a new collector (bar) of any water / heating system inside the node |
+| `MF_LSYS` | 471 | в |  |
+| `mfFlipLine` | 477 | — | rotation of a part about its own pipe axis mirror one collector (inlet from the other end) or the whole node about its centre line |
+| `mfMirror` | 484 | — |  |
+| `mfRotP` | 501 | в |  |
+| `mfMerge` | 513 | — |  |
+| `MF_DNR` | 576 | в |  |
+| `mfNum` | 577 | в |  |
+| `mfLen` | 579 | — | Length of a part along the run: a pipe piece by its setting, a turn by its radius, a part with a model by the ports of the model, the other… |
+| `mfA` | 588 | в |  |
+| `mfLenS` | 590 | в | Length of a chain part on a line of the system sys: a connection group is as long as its arm (nut axis → thread of the collector) |
+| `mfChainLen` | 591 | — |  |
+| `mfHang` | 592 | в |  |
+| `mfTankR` | 594 | в | one layout shared by the 3D block, the 3D editor, ports, plan and clash checks |
+| `mfRev` | 598 | — |  |
+| `mfDial` | 644 | — |  |
+| `mfTurnPart` | 699 | — | A turn fitting: a press elbow, or a tee taking the flow into its branch with a gauge or a plug on the run |
+| `mfPart` | 713 | — |  |
+| `mfIsWall` | 886 | в |  |
+| `mfLineOpt` | 887 | — |  |
+| `mfCabOf` | 905 | в | The cabinet of a node of either format: { art } (art — the TECE article of the cabinet part, null for the old record or an unknown article)… |
+| `mfInletGroups` | 917 | в | The TECE connection groups at the inlets of a node of either format: [{ dn }], dn — the thread of the collector bar the group feeds (an old… |
+| `mfLay` | 961 | э | Layout of a collector node: items, connection points and bounds (shell 1) |
+| `mfLayLegacy` | 965 | в | Layout of a node of the old format (lines with chains of components): the base of the migration to parts |
+| `mfPlate` | 1366 | — | A plate on the wall (y 0..t): half-sizes a along u (a direction in the wall plane) and b across it |
+| `mfAng` | 1401 | — | Angles of a collector: ang — turn in the wall plane (about the wall normal, through the bar centre), 45° steps; tilt — the outlets turned a… |
+| `mfTilt` | 1402 | — |  |
+| `mfTurnLine` | 1407 | — |  |
+| `mfWallItem` | 1464 | в | a wall-hung device: own position on the wall, bracket, connection pipe from the tee in the chain |
+| `mfPorts` | 1504 | — |  |
+| `mfBuildVessel` | 1530 | — | An expansion vessel of the free assembly: the body about its axis it.ax, the connection nipple on the side it.nd, the wall bracket when it.… |
+| `mfBuild` | 1577 | в |  |
+| `mfPlan` | 1968 | — |  |
+| `mfPipeLen` | 1990 | в |  |
+| `mfBoxes` | 2002 | в |  |
+| `mfClash` | 2026 | в |  |
+| `mfClash0` | 2036 | — |  |
+| `mfItems` | 2094 | в | bill of materials |
+| `mfNodes` | 2221 | в |  |
+| `mfChain` | 2224 | — |  |
+| `mfSvg` | 2233 | э | (views 1) |
+| `mfSchemeTab` | 2292 | в | Draws the scheme mode of the «Коллектор» tab into `el` |
+| `initManifold` | 2313 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
 ### src/blocks/plumbing/mixers-models.js (75 строк)
 
@@ -908,7 +901,7 @@ Pipes running side by side on one level are fastened by modular (stackable) clip
 | `bundleSnap` | 197 | э | Snaps a newly drawn pipe to the pipes running next to it, so that they sit in one row of modular clips: - a piece running along an existing… (commands 2, shell 1) |
 | `snapPipes` | 333 | э | After a move / copy / paste: the moved or new pipes join the rows next to them (one by one, so they stack) (commands 1, shell 1) |
 
-### src/blocks/plumbing/pipe-fit.js (1742 строк)
+### src/blocks/plumbing/pipe-fit.js (1737 строк)
 
 TECE press fittings on water pipes made of PE-Xc (PEX) / metal-plastic (16, 20, 25): the model of the manufacturer (type «fit» of the model library) replaces t…
 
@@ -961,46 +954,45 @@ TECE press fittings on water pipes made of PE-Xc (PEX) / metal-plastic (16, 20, 
 | `fitOwnedRows` | 894 | в | Specification rows { key, name } of the jobs that the pipe owns (every fitting is counted once, by its owner) |
 | `fitKey` | 900 | в | Number of the jobs on the pipe and their loaded states: part of the 3D key of the pipe |
 | `fitReady` | 920 | в | All models of the job are loaded (the request of loading is started for the missing ones) |
-| `fitModelsOf` | 927 | — | Names of the models that a pipe of the site uses (for tests and the card) |
-| `fitCutPath` | 932 | в | Cuts a polyline (3D points) at the ends and at the cuts: returns the list of the remaining polylines |
-| `fitJobPorts` | 977 | — | The pipe ports of a job in the world: [{ id, Q (the point where the end of the pipe stands: the stop of the port on its axis), D (unit vect… |
-| `fitBlendEnd` | 993 | — | The end of a swept path (points from the end inwards) brought onto the axis of the port: the end stands at Q, the first piece runs along D,… |
-| `fitAlignPaths` | 1024 | в | The swept paths of a pipe with their ends brought onto the axes of the ports of the jobs (see fitBlendEnd) |
-| `fitPlan` | 1057 | в | Plan of the 3D of a pipe: { paths (the polylines to sweep instead of the whole path), put(mb) (places the models), tee(t) (true when the te… |
-| `fitModuleOutlets` | 1114 | в | Wall elbow of a module with two outlets (TECEprofil module): the mounting plate and the elbows, true when drawn |
-| `fitModuleRows` | 1132 | в | Specification rows [key, name, q, u] of the module outlets (one plate, two elbows) |
-| `fitModuleKey` | 1142 | в | Readiness of the models of the module outlets (part of the 3D key of the module) |
-| `fitTopRec` | 1147 | — | The record of the connector at the top of a floor water outlet: 'f' female thread, 'm' nipple, 'n' union nut (or null) |
-| `fitFloorTop` | 1156 | в | The top of a floor water outlet (the pipe in the screed goes up to z): the straight TECE connector with the thread, standing on the pipe wi… |
-| `fitFloorRows` | 1171 | — | Specification rows of the top connectors of a floor outlet: [key, name, q, u] for count legs of diameter dw |
-| `fitFloorKey` | 1181 | — | Readiness of the models of the floor outlet top (part of the 3D key) |
-| `fitFixRows` | 1187 | в | Specification rows of a fixture where the TECE connectors of the library replace the generic ones (floor outlets); rows unchanged otherwise |
-| `fitFixKey` | 1196 | в | Part of the 3D key of a fixture: the loaded state of its library connectors |
-| `pprPaint` | 1204 | в | The model with the PPR parts painted in the colour col (the brass parts keep their own): the tag «PPR» of the materials in model.json |
-| `pprJob` | 1210 | — | A job of the PPR models: the scaled map, stops and trims of the ends (t — what is cut off the pipe end so that it stands at the stop) |
-| `pprJoint` | 1217 | — | A job of two PPR pipe ends at one point: a coupling (equal diameters), a reducer (the nearest model, scaled), an elbow 90° or 45° (the angl… |
-| `pprJointPick` | 1248 | — | The coupling model for the joints of the stock lengths of a PPR pipe: { m, k } or null |
-| `pprStickJobs` | 1252 | — | The couplings at the joints of the stock lengths (every 4 m of a run) of a PPR pipe: jobs that cut the pipe at the point (cuts), drawn by t… |
-| `pprPortEnd` | 1277 | — | A PPR pipe end at a fixture port (water): the elbow with the inner thread ½″ when the pipe comes at 90° to the direction of the port (the s… |
-| `pprTurns` | 1320 | — | The elbows at the turns of a PPR pipe: 90° (pelbow) and 45° (pelbow45), any plane; the pipe is cut at the stops (a cut of the path at the c… |
-| `pprElbow45Legs` | 1369 | в | Legs of the PPR 45° elbow for a pipe Ø d (or null: no record): a, b — from the corner to the ends of the pipes at its two ports (the stops)… |
-| `pprCrossJobs` | 1384 | — | The 45° elbows of the crossovers of a welded (PPR) pipe over other pipes (crossings.js, e45): four elbows at the corners of the hump found… |
-| `fitPprEnd` | 1423 | в | The job of a PPR model at the end i of the pipe whose models are loaded (or null): the pipe does not draw its own thread elbow there |
-| `gofPortThr` | 1432 | — | The size of the thread of a pipe port of a fixture (inches, as in `GOF_THR_D`): ¾ when the port is named so or its bore is above 16, else ½ |
-| `gofTp` | 1436 | — | The thread name of an mffit record port («1/2″», «1 1/4″») without the sign of inches |
-| `gofRecs` | 1438 | — | Records of the threaded fittings of the collector set by the kind (meta.as: tee, elbow, coupling, reduce) |
-| `gofPick` | 1448 | — | The threaded fitting of a kind for the threads of the pipe ends (want — thread names of the ports in order: a tee [run, run, branch], two-p… |
-| `gofCross` | 1483 | — | The point where the axes of two ports of a record meet (the centre of an elbow) |
-| `gofRec` | 1499 | — | The mffit record in the form of the job machinery (like the PPR records): meta.c — the centre (the junction of the axes), meta.pipe[id].sto… |
-| `gofRows` | 1533 | — | Specification rows of a job: the fitting (by the name of the record, no brand when it has none) and the union nuts |
-| `gofNutRow` | 1539 | — | The specification row of the union nut for a thread (the DN of the pipe it goes with: the catalogue pairs ½″ with DN 15, ¾″ with 20, 1″ wit… |
-| `gofJob` | 1545 | — | The job of a threaded fitting for a set of pipe ends: a record adapted by gofRec, the map, the trims |
-| `gofPutNuts` | 1574 | — | Draws the union nuts of a job: a hexagon over the end of the pipe at every pipe port, a ring of the gasket at its outer end (small details… |
-| `gofJoint` | 1597 | — | A job of two pipe ends at one point: a coupling or a reducer (straight), an elbow 90° (equal threads) |
-| `gofTee` | 1623 | — | A tee of three pipe ends (run ra, rc, branch br; the ends that are trimmed: trims; cuts of the run pipe: cuts; owner of the job) |
-| `gofPortEnd` | 1652 | — | A pipe end at a port of a fixture: the union nut screwed on the thread of the port (no model of a fitting): the pipe ends at the nut |
-| `gofThreadIssues` | 1677 | — | Remarks of the checks about the ends of a corrugated pipe at fixture ports whose thread is not the thread of the union nut (an adapter is n… |
-| `gofTurns` | 1693 | — | The elbows at the turns of a corrugated pipe: 90° elbows of the collector set (threaded, with nuts), by the property «Повороты»: «уголок» —… |
+| `fitCutPath` | 927 | в | Cuts a polyline (3D points) at the ends and at the cuts: returns the list of the remaining polylines |
+| `fitJobPorts` | 972 | — | The pipe ports of a job in the world: [{ id, Q (the point where the end of the pipe stands: the stop of the port on its axis), D (unit vect… |
+| `fitBlendEnd` | 988 | — | The end of a swept path (points from the end inwards) brought onto the axis of the port: the end stands at Q, the first piece runs along D,… |
+| `fitAlignPaths` | 1019 | в | The swept paths of a pipe with their ends brought onto the axes of the ports of the jobs (see fitBlendEnd) |
+| `fitPlan` | 1052 | в | Plan of the 3D of a pipe: { paths (the polylines to sweep instead of the whole path), put(mb) (places the models), tee(t) (true when the te… |
+| `fitModuleOutlets` | 1109 | в | Wall elbow of a module with two outlets (TECEprofil module): the mounting plate and the elbows, true when drawn |
+| `fitModuleRows` | 1127 | в | Specification rows [key, name, q, u] of the module outlets (one plate, two elbows) |
+| `fitModuleKey` | 1137 | в | Readiness of the models of the module outlets (part of the 3D key of the module) |
+| `fitTopRec` | 1142 | — | The record of the connector at the top of a floor water outlet: 'f' female thread, 'm' nipple, 'n' union nut (or null) |
+| `fitFloorTop` | 1151 | в | The top of a floor water outlet (the pipe in the screed goes up to z): the straight TECE connector with the thread, standing on the pipe wi… |
+| `fitFloorRows` | 1166 | — | Specification rows of the top connectors of a floor outlet: [key, name, q, u] for count legs of diameter dw |
+| `fitFloorKey` | 1176 | — | Readiness of the models of the floor outlet top (part of the 3D key) |
+| `fitFixRows` | 1182 | в | Specification rows of a fixture where the TECE connectors of the library replace the generic ones (floor outlets); rows unchanged otherwise |
+| `fitFixKey` | 1191 | в | Part of the 3D key of a fixture: the loaded state of its library connectors |
+| `pprPaint` | 1199 | в | The model with the PPR parts painted in the colour col (the brass parts keep their own): the tag «PPR» of the materials in model.json |
+| `pprJob` | 1205 | — | A job of the PPR models: the scaled map, stops and trims of the ends (t — what is cut off the pipe end so that it stands at the stop) |
+| `pprJoint` | 1212 | — | A job of two PPR pipe ends at one point: a coupling (equal diameters), a reducer (the nearest model, scaled), an elbow 90° or 45° (the angl… |
+| `pprJointPick` | 1243 | — | The coupling model for the joints of the stock lengths of a PPR pipe: { m, k } or null |
+| `pprStickJobs` | 1247 | — | The couplings at the joints of the stock lengths (every 4 m of a run) of a PPR pipe: jobs that cut the pipe at the point (cuts), drawn by t… |
+| `pprPortEnd` | 1272 | — | A PPR pipe end at a fixture port (water): the elbow with the inner thread ½″ when the pipe comes at 90° to the direction of the port (the s… |
+| `pprTurns` | 1315 | — | The elbows at the turns of a PPR pipe: 90° (pelbow) and 45° (pelbow45), any plane; the pipe is cut at the stops (a cut of the path at the c… |
+| `pprElbow45Legs` | 1364 | в | Legs of the PPR 45° elbow for a pipe Ø d (or null: no record): a, b — from the corner to the ends of the pipes at its two ports (the stops)… |
+| `pprCrossJobs` | 1379 | — | The 45° elbows of the crossovers of a welded (PPR) pipe over other pipes (crossings.js, e45): four elbows at the corners of the hump found… |
+| `fitPprEnd` | 1418 | в | The job of a PPR model at the end i of the pipe whose models are loaded (or null): the pipe does not draw its own thread elbow there |
+| `gofPortThr` | 1427 | — | The size of the thread of a pipe port of a fixture (inches, as in `GOF_THR_D`): ¾ when the port is named so or its bore is above 16, else ½ |
+| `gofTp` | 1431 | — | The thread name of an mffit record port («1/2″», «1 1/4″») without the sign of inches |
+| `gofRecs` | 1433 | — | Records of the threaded fittings of the collector set by the kind (meta.as: tee, elbow, coupling, reduce) |
+| `gofPick` | 1443 | — | The threaded fitting of a kind for the threads of the pipe ends (want — thread names of the ports in order: a tee [run, run, branch], two-p… |
+| `gofCross` | 1478 | — | The point where the axes of two ports of a record meet (the centre of an elbow) |
+| `gofRec` | 1494 | — | The mffit record in the form of the job machinery (like the PPR records): meta.c — the centre (the junction of the axes), meta.pipe[id].sto… |
+| `gofRows` | 1528 | — | Specification rows of a job: the fitting (by the name of the record, no brand when it has none) and the union nuts |
+| `gofNutRow` | 1534 | — | The specification row of the union nut for a thread (the DN of the pipe it goes with: the catalogue pairs ½″ with DN 15, ¾″ with 20, 1″ wit… |
+| `gofJob` | 1540 | — | The job of a threaded fitting for a set of pipe ends: a record adapted by gofRec, the map, the trims |
+| `gofPutNuts` | 1569 | — | Draws the union nuts of a job: a hexagon over the end of the pipe at every pipe port, a ring of the gasket at its outer end (small details… |
+| `gofJoint` | 1592 | — | A job of two pipe ends at one point: a coupling or a reducer (straight), an elbow 90° (equal threads) |
+| `gofTee` | 1618 | — | A tee of three pipe ends (run ra, rc, branch br; the ends that are trimmed: trims; cuts of the run pipe: cuts; owner of the job) |
+| `gofPortEnd` | 1647 | — | A pipe end at a port of a fixture: the union nut screwed on the thread of the port (no model of a fitting): the pipe ends at the nut |
+| `gofThreadIssues` | 1672 | — | Remarks of the checks about the ends of a corrugated pipe at fixture ports whose thread is not the thread of the union nut (an adapter is n… |
+| `gofTurns` | 1688 | — | The elbows at the turns of a corrugated pipe: 90° elbows of the collector set (threaded, with nuts), by the property «Повороты»: «уголок» —… |
 
 ### src/blocks/plumbing/pipe-flow.js (178 строк)
 
@@ -1192,7 +1184,7 @@ Categories of the plumbing fixtures (1 rough-in, 2 sewer, 3 finish, 4 equipment)
 | `plumbCatHidden` | 78 | — | Hidden by the category switches: true for a fixture of a category that is switched off |
 | `plumbShowSet` | 83 | э | Switches the display of a category on or off (the plan and 3D redraw by the caller); returns the state (shell 2) |
 
-### src/blocks/plumbing/plumb-parts.js (540 строк)
+### src/blocks/plumbing/plumb-parts.js (539 строк)
 
 Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with a braided hose, bottle trap, deck and wall mixers (basin / kitchen), a dual flu…
 
@@ -1200,24 +1192,23 @@ Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with 
 |---|---|---|---|
 | `PCHR` | 14 | в |  |
 | `PDARK` | 15 | в |  |
-| `PGREY` | 16 | в |  |
-| `plathe` | 19 | в | Solid of revolution about a vertical axis at (cx, cy): prof = [[r, z], ...] |
-| `gofLod` | 36 | — | A corrugated body as a pair «smooth from afar (lod 'f') / ribbed near the camera (lod 'n')» |
-| `gofra` | 47 | в | Corrugated hose (гофра): a smooth hose from afar, ribs near the camera |
-| `gofraTube` | 63 | в | The corrugated tube of the stainless water pipe along a ready path (it is not rounded here: the bends of the pipe are already arcs): from a… |
-| `angleValve` | 80 | в | Angle valve on the wall at (x, z) with a braided hose up to (tx, ty, tz) |
-| `partHex` | 123 | в | Colour of the first chunk of a part of a library model as '#rrggbb' (for the tubes that fill the gaps between the pieces) |
-| `basinSiphonId` | 137 | в | The id of the library siphon of a basin by the mounting: 'open' (visible, Grohe) or 'closed' (inside a vanity, McAlpine); null when the dat… |
-| `bottleTrap` | 146 | в | The siphon of a basin from the model of the manufacturer (type wsif: Grohe for the open mounting, McAlpine inside a vanity): the model is p… |
-| `deckMixer` | 164 | в | Deck mixer for a basin: round body on the deck at (x, y, z) with a short spout forward and a lever; H — height of the body (default 160) |
-| `wallMixer` | 209 | в | Wall mixer for a basin: round plate, lever on top, spout |
-| `dualButton` | 248 | в | Dual flush button on a tank lid at (x, y, z): a ring with two keys (small and large) |
-| `showerPanel` | 271 | в | Concealed shower control on the wall face at height z: thermostat (two knobs) or a single lever |
-| `rainHead` | 340 | в | Overhead shower head: a thin disc / square plate with a rounded edge and nozzles |
-| `handShowerSet` | 375 | в | Wall outlet (elbow), a holder and a hand shower hanging on it, with a hose loop |
-| `sagHose` | 486 | — | A flexible hose drooping between two points (a cubic curve with slack below the chord): the same soft sagging line as the flexible mixer co… |
-| `uHook` | 520 | в | The plastic U-hook that holds the end of a drain hose on a trap or a standpipe: an inverted U over the pipe at (x, y), the arc springs at z… |
-| `hoseSweep` | 530 | в | A hose given by a dense smooth path (the result of the hose solver): a corrugated one (ribs near the camera) when `rib` is set, else a smoo… |
+| `plathe` | 18 | в | Solid of revolution about a vertical axis at (cx, cy): prof = [[r, z], ...] |
+| `gofLod` | 35 | — | A corrugated body as a pair «smooth from afar (lod 'f') / ribbed near the camera (lod 'n')» |
+| `gofra` | 46 | в | Corrugated hose (гофра): a smooth hose from afar, ribs near the camera |
+| `gofraTube` | 62 | в | The corrugated tube of the stainless water pipe along a ready path (it is not rounded here: the bends of the pipe are already arcs): from a… |
+| `angleValve` | 79 | в | Angle valve on the wall at (x, z) with a braided hose up to (tx, ty, tz) |
+| `partHex` | 122 | в | Colour of the first chunk of a part of a library model as '#rrggbb' (for the tubes that fill the gaps between the pieces) |
+| `basinSiphonId` | 136 | в | The id of the library siphon of a basin by the mounting: 'open' (visible, Grohe) or 'closed' (inside a vanity, McAlpine); null when the dat… |
+| `bottleTrap` | 145 | в | The siphon of a basin from the model of the manufacturer (type wsif: Grohe for the open mounting, McAlpine inside a vanity): the model is p… |
+| `deckMixer` | 163 | в | Deck mixer for a basin: round body on the deck at (x, y, z) with a short spout forward and a lever; H — height of the body (default 160) |
+| `wallMixer` | 208 | в | Wall mixer for a basin: round plate, lever on top, spout |
+| `dualButton` | 247 | в | Dual flush button on a tank lid at (x, y, z): a ring with two keys (small and large) |
+| `showerPanel` | 270 | в | Concealed shower control on the wall face at height z: thermostat (two knobs) or a single lever |
+| `rainHead` | 339 | в | Overhead shower head: a thin disc / square plate with a rounded edge and nozzles |
+| `handShowerSet` | 374 | в | Wall outlet (elbow), a holder and a hand shower hanging on it, with a hose loop |
+| `sagHose` | 485 | — | A flexible hose drooping between two points (a cubic curve with slack below the chord): the same soft sagging line as the flexible mixer co… |
+| `uHook` | 519 | в | The plastic U-hook that holds the end of a drain hose on a trap or a standpipe: an inverted U over the pipe at (x, y), the arc springs at z… |
+| `hoseSweep` | 529 | в | A hose given by a dense smooth path (the result of the hose solver): a corrugated one (ribs near the camera) when `rib` is set, else a smoo… |
 
 ### src/blocks/plumbing/riser-sewer.js (617 строк)
 
@@ -1252,7 +1243,7 @@ The sewer riser Ø110 (fixture kind riserK) of the series Poloplast POLO-KAL NG:
 | `rkDrawParam` | 556 | — | The parametric tee / cross / inspection tee (no record of the library or the file is not loaded yet): the cylinder on the riser and the stu… |
 | `rkBuild` | 585 | в | Builds the riser of POLO-KAL NG into the mesh builder mb (local frame): the pipes with the sockets PKEM, the fittings (the models where the… |
 
-### src/blocks/plumbing/risers.js (665 строк)
+### src/blocks/plumbing/risers.js (662 строк)
 
 Risers with inlet nodes (tees, angle taps) and sewer risers
 
@@ -1262,90 +1253,88 @@ Risers with inlet nodes (tees, angle taps) and sewer risers
 | `riserNodes` | 51 | — |  |
 | `riserNodePath` | 57 | — |  |
 | `riserWBuild` | 84 | — |  |
-| `riserWPorts` | 177 | — |  |
-| `holeRows` | 193 | — | Panel rows of a riser: the «Отверстие в плите» flag and, when it is on, the gap |
-| `riserHole` | 202 | — | The hole a riser makes in the slabs it crosses: { polys, z0, z1 } (z from the floor of its level `lv`), or null when the flag cfg.slabHole… |
-| `riserBodies` | 239 | — | The vertical bodies of a riser for the frames of the walls (XT.fix.frameBodies): the axes [x, …] in the axes of the riser, the radius, the… |
-| `defineTools: manifold` | 607 | — | Коллекторный узел: гребёнки, краны, шкаф |
-| `defineTools: wout` | 617 | — | Вывод воды со стены: водорозетки на планке или в модуле, выпуск канализации |
-| `defineTools: vtrap` | 623 | — | Гидрозатвор встраиваемый для стиральной и посудомоечной машины |
-| `defineTools: wcfloor` | 629 | — | Унитаз напольный |
-| `defineTools: sink` | 635 | — | Раковина (в т |
-| `defineTools: bath` | 641 | — | Ванна; [Душ] — душевая зона, поддон |
-| `defineTools: mixer` | 647 | — | Смеситель; [СкрытыйДуш], [ДушеваяСистема], [Гигиенический] |
-| `defineTools: riserw` | 653 | — | Стояки ХВС/ГВС с узлами ввода |
-| `defineTools: inst` | 659 | — | Инсталляция для подвесного унитаза: рама, бачок, клавиша |
+| `riserWPorts` | 175 | — |  |
+| `holeRows` | 191 | — | Panel rows of a riser: the «Отверстие в плите» flag and, when it is on, the gap |
+| `riserHole` | 200 | — | The hole a riser makes in the slabs it crosses: { polys, z0, z1 } (z from the floor of its level `lv`), or null when the flag cfg.slabHole… |
+| `riserBodies` | 237 | — | The vertical bodies of a riser for the frames of the walls (XT.fix.frameBodies): the axes [x, …] in the axes of the riser, the radius, the… |
+| `defineTools: manifold` | 604 | — | Коллекторный узел: гребёнки, краны, шкаф |
+| `defineTools: wout` | 614 | — | Вывод воды со стены: водорозетки на планке или в модуле, выпуск канализации |
+| `defineTools: vtrap` | 620 | — | Гидрозатвор встраиваемый для стиральной и посудомоечной машины |
+| `defineTools: wcfloor` | 626 | — | Унитаз напольный |
+| `defineTools: sink` | 632 | — | Раковина (в т |
+| `defineTools: bath` | 638 | — | Ванна; [Душ] — душевая зона, поддон |
+| `defineTools: mixer` | 644 | — | Смеситель; [СкрытыйДуш], [ДушеваяСистема], [Гигиенический] |
+| `defineTools: riserw` | 650 | — | Стояки ХВС/ГВС с узлами ввода |
+| `defineTools: inst` | 656 | — | Инсталляция для подвесного унитаза: рама, бачок, клавиша |
 
-### src/blocks/plumbing/sanitary-lib.js (2199 строк)
+### src/blocks/plumbing/sanitary-lib.js (2190 строк)
 
 Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `SAN_CATS` | 45 | в |  |
-| `SANLIB0` | 46 | в |  |
-| `SANDEF` | 355 | в | Default model of each catalogue category; tece — the default installation of the TECE brand (the model of the library) |
-| `sanUser` | 357 | — |  |
-| `sanLS` | 361 | — |  |
-| `sanWriteLS` | 368 | — |  |
-| `sanAll` | 373 | э | (shell 1) |
-| `sanFill` | 380 | — |  |
-| `SAN_RETIRED` | 409 | в | The installation records that left the catalog (TECE modules that the program drew itself, without a file of the maker) and the loaded reco… |
-| `sanM` | 410 | в |  |
-| `migrate.step(order 56)` | 416 | — | a project with a retired TECE installation: the element gets the loaded record (cfg.inst) and remembers the old id (cfg.migFrom — the remar… |
-| `sanStore` | 423 | — |  |
-| `sanDelete` | 434 | — |  |
-| `sanBowlTop` | 444 | — | opening of the bowl and seat/lid for both wall-hung and floor pans; yb — back line, yEnd — front |
-| `buildWallPan` | 489 | — |  |
-| `instOf` | 534 | в |  |
-| `panOf` | 537 | в |  |
-| `finTh` | 544 | э | (finishes 1) |
-| `faceSheetsTh` | 550 | — | thickness of the layers between a face of a framed wall and its cavity |
-| `backBoards` | 564 | — | Are there boards between the frame and the face of the wall on this side? |
-| `instHost` | 572 | — |  |
-| `wallFinishAt` | 577 | в | Thickness (mm) of the finish of the host wall in front of a wall item at the height zz (tiles, panels, paint: the finished surface over the… |
-| `wallFinishZoneAt` | 588 | в | The finish zone (a drawn layer of the wall: tile, panels, paint) that stands in front of a wall item e at the height zz and the shift dx al… |
-| `wallFaceCol` | 598 | в | The colour of the finished face of the host wall in front of a wall item e (the finish of its side: the paint, the plaster; '' without a ho… |
-| `instGeo` | 605 | э | (building 1) |
-| `instSupport` | 715 | — | what carries the frame: a solid wall (brackets/anchors) or nothing / only GKL |
-| `teceSize` | 736 | — | Side of the TECEprofil section, mm (from the model of the profile; 33 until the record is known) |
-| `instReinfPieces` | 740 | — | Lengths (mm) of the TECEprofil pieces of the installation reinforcement: two posts floor–ceiling and the rail between them |
-| `instReinfDims` | 744 | — |  |
-| `instModelPort` | 752 | — | Connection point of a library model by id, in the frame of the item (the model is placed by its drain axis) |
-| `instDrainEnd` | 764 | — | The end of the drain bend of an installation frame in the plane behind the frame (y = g.yB): the bend turns about the axis of the outlet to… |
-| `instDrainDraw` | 781 | — | The bend of the drain turned to an angle: the tube from the outlet to the end of the (cut) leg and, on an uncut leg, the adapter Ø90/110 |
-| `instPorts` | 803 | — |  |
-| `buildPlate` | 846 | — | The flush plate: the model of the maker (pl.model, back at y0, centred on the axis and on the height pl.z) when it is loaded, else the gene… |
-| `buildInst` | 886 | — | 3D of the installation: the library model at every distance once it is loaded; the factory graphics only while the file loads (and when it… |
-| `buildInstShaft` | 894 | — | The revision shaft around the flush plate |
-| `instSideBox` | 904 | — | Box between x0..x1 of one side (s = ±1, x0 < x1 are absolute distances from the axis) |
-| `instRectRing` | 908 | — | Ring of a rounded rectangle (x0..x1, y0..y1, corner radius r) at height z, counter-clockwise |
-| `buildInstLegs` | 929 | — | Telescopic legs of a library installation (the «legs» of its model.json): the feet of the model stand on the base (the top of the screed, w… |
-| `buildInstModel` | 960 | — | A library model in place of the factory frame / tank / inlet / bend: the model is shifted so that its drain Ø90 comes to the drain axis of… |
-| `buildInstTail` | 1006 | — | The finishing of the installation common to every graphics: the flush plate, the pan, the reinforcement and the box |
-| `buildInstFactory` | 1013 | — | The factory (procedural) graphics of the frame, tank, inlet and bend |
-| `buildInstReinf` | 1129 | — |  |
-| `buildInstBox` | 1191 | — |  |
-| `instPlan` | 1223 | — |  |
-| `instPanel` | 1278 | — |  |
-| `sanInfoHTML` | 1459 | в |  |
-| `instInfo` | 1462 | — |  |
-| `instSpec` | 1486 | — |  |
-| `floorOf` | 1536 | в |  |
-| `floorGeo` | 1539 | — |  |
-| `floorPorts` | 1546 | — |  |
-| `buildFloorWC` | 1556 | — |  |
-| `floorPlan` | 1642 | — |  |
-| `floorPanel` | 1665 | — |  |
-| `floorInfo` | 1710 | — |  |
-| `floorSpec` | 1725 | — |  |
-| `SANF` | 1776 | в |  |
-| `sanSideSVG` | 1890 | — |  |
-| `openSanLib` | 1971 | э | (shell 2) |
-| `initSanitaryLib` | 2187 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
-| `bus.on('libmodel') в initSanitaryLib` | 2189 | — | a library model came from the network: only the items of that model are rebuilt (their 3D key includes the flag) |
+| `SAN_CATS` | 46 | в |  |
+| `SANLIB0` | 47 | в |  |
+| `SANDEF` | 356 | в | Default model of each catalogue category; tece — the default installation of the TECE brand (the model of the library) |
+| `sanUser` | 358 | — |  |
+| `sanLS` | 362 | — |  |
+| `sanWriteLS` | 369 | — |  |
+| `sanAll` | 374 | э | (shell 1) |
+| `sanFill` | 381 | — |  |
+| `SAN_RETIRED` | 410 | в | The installation records that left the catalog (TECE modules that the program drew itself, without a file of the maker) and the loaded reco… |
+| `sanM` | 411 | в |  |
+| `migrate.step(order 56)` | 417 | — | a project with a retired TECE installation: the element gets the loaded record (cfg.inst) and remembers the old id (cfg.migFrom — the remar… |
+| `sanStore` | 424 | — |  |
+| `sanDelete` | 435 | — |  |
+| `sanBowlTop` | 445 | — | opening of the bowl and seat/lid for both wall-hung and floor pans; yb — back line, yEnd — front |
+| `buildWallPan` | 490 | — |  |
+| `instOf` | 535 | в |  |
+| `panOf` | 538 | в |  |
+| `finTh` | 545 | э | (finishes 1) |
+| `faceSheetsTh` | 551 | — | thickness of the layers between a face of a framed wall and its cavity |
+| `backBoards` | 565 | — | Are there boards between the frame and the face of the wall on this side? |
+| `instHost` | 573 | — |  |
+| `wallFinishAt` | 578 | в | Thickness (mm) of the finish of the host wall in front of a wall item at the height zz (tiles, panels, paint: the finished surface over the… |
+| `wallFinishZoneAt` | 589 | в | The finish zone (a drawn layer of the wall: tile, panels, paint) that stands in front of a wall item e at the height zz and the shift dx al… |
+| `wallFaceCol` | 599 | в | The colour of the finished face of the host wall in front of a wall item e (the finish of its side: the paint, the plaster; '' without a ho… |
+| `instGeo` | 606 | э | (building 1) |
+| `instSupport` | 716 | — | what carries the frame: a solid wall (brackets/anchors) or nothing / only GKL |
+| `instReinfPieces` | 737 | — | Lengths (mm) of the TECEprofil pieces of the installation reinforcement: two posts floor–ceiling and the rail between them |
+| `instReinfDims` | 741 | — |  |
+| `instModelPort` | 749 | — | Connection point of a library model by id, in the frame of the item (the model is placed by its drain axis) |
+| `instDrainEnd` | 761 | — | The end of the drain bend of an installation frame in the plane behind the frame (y = g.yB): the bend turns about the axis of the outlet to… |
+| `instDrainDraw` | 778 | — | The bend of the drain turned to an angle: the tube from the outlet to the end of the (cut) leg and, on an uncut leg, the adapter Ø90/110 |
+| `instPorts` | 800 | — |  |
+| `buildPlate` | 843 | — | The flush plate: the model of the maker (pl.model, back at y0, centred on the axis and on the height pl.z) when it is loaded, else the gene… |
+| `buildInst` | 883 | — | 3D of the installation: the library model at every distance once it is loaded; the factory graphics only while the file loads (and when it… |
+| `buildInstShaft` | 891 | — | The revision shaft around the flush plate |
+| `instRectRing` | 901 | — | Ring of a rounded rectangle (x0..x1, y0..y1, corner radius r) at height z, counter-clockwise |
+| `buildInstLegs` | 922 | — | Telescopic legs of a library installation (the «legs» of its model.json): the feet of the model stand on the base (the top of the screed, w… |
+| `buildInstModel` | 953 | — | A library model in place of the factory frame / tank / inlet / bend: the model is shifted so that its drain Ø90 comes to the drain axis of… |
+| `buildInstTail` | 998 | — | The finishing of the installation common to every graphics: the flush plate, the pan, the reinforcement and the box |
+| `buildInstFactory` | 1005 | — | The factory (procedural) graphics of the frame, tank, inlet and bend |
+| `buildInstReinf` | 1120 | — |  |
+| `buildInstBox` | 1182 | — |  |
+| `instPlan` | 1214 | — |  |
+| `instPanel` | 1269 | — |  |
+| `sanInfoHTML` | 1450 | в |  |
+| `instInfo` | 1453 | — |  |
+| `instSpec` | 1477 | — |  |
+| `floorOf` | 1527 | в |  |
+| `floorGeo` | 1530 | — |  |
+| `floorPorts` | 1537 | — |  |
+| `buildFloorWC` | 1547 | — |  |
+| `floorPlan` | 1633 | — |  |
+| `floorPanel` | 1656 | — |  |
+| `floorInfo` | 1701 | — |  |
+| `floorSpec` | 1716 | — |  |
+| `SANF` | 1767 | в |  |
+| `sanSideSVG` | 1881 | — |  |
+| `openSanLib` | 1962 | э | (shell 2) |
+| `initSanitaryLib` | 2178 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `bus.on('libmodel') в initSanitaryLib` | 2180 | — | a library model came from the network: only the items of that model are rebuilt (their 3D key includes the flag) |
 
-### src/blocks/plumbing/sewer-fit.js (1862 строк)
+### src/blocks/plumbing/sewer-fit.js (1857 строк)
 
 Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 1451; DN32 … DN110): the places where sewer pipes meet (couplings, reducers, elbo…
 
@@ -1364,82 +1353,80 @@ Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 14
 | `sfNum` | 100 | — | Number with a decimal comma for names: 87.5 → «87,5» |
 | `sfitOn` | 102 | в | Is e a sewer pipe handled by the standard fittings |
 | `sfTag` | 104 | — | Material tag for the names: ПП / ПП малошумный / ПВХ |
-| `sfitTurnMode` | 113 | — | Turn mode of a sewer pipe: 'x45' (two 45° bends, the default) or 'x87' (one 87.5° bend) |
-| `sfitLenMode` | 115 | — | Length mode of a sewer pipe: 'std' (the stock lengths) or 'one' (one length, 3000, cut to size) |
-| `sfitPipeName` | 117 | в | The name of a pipe row of the specification: «Труба ПП канализационная DN50×1000»; POLO-KAL NG with a record: «Poloplast POLO-KAL NG 02023… |
-| `sfitCutName` | 122 | в | The name of a cut row: «Обрезка из трубы ПП DN50×250»; POLO-KAL NG with a record: «Обрезка из трубы Poloplast POLO-KAL NG 02021 Труба DN50… |
-| `sfitElbowName` | 127 | в | The name of an elbow row: «Отвод ПП DN50 45°»; POLO-KAL NG with a record: «Poloplast POLO-KAL NG 02122 Отвод DN50 45° PKB» |
-| `sfitPieces` | 136 | — | Pieces of a run of length L: whole stock pipes and one cut one |
-| `sfitRunPieces` | 154 | в | Pieces of a run of POLO-KAL NG pipes of length L between the places where the two ends stop (the fitting stops of the pipe), with the socke… |
-| `sfitTeeDims` | 202 | — | Half-length of a tee along the run and the length of its branch from the center (mm) for the run DN dh, branch DN db, angle a |
-| `sfRevLen` | 210 | — | Length of the inspection tee body at the free end (the pipe is trimmed by it) |
-| `sfRedLen` | 212 | — | Length of the reducer |
-| `pkRow` | 219 | в | Specification row of a model record: «Poloplast POLO-KAL NG 02347 Ревизия DN90 PKRE» (does not depend on the load of the file) |
-| `pkFind` | 221 | э | The record of a kind (meta.fit) whose meta passes the test (or null) (shell 1) |
-| `pkPort` | 224 | в | The port of a record by id, with the stop of the pipe from meta.pipe |
-| `pkPipeRec` | 226 | — | The record of the pipe PKEM of DN d and the stock length (the socket and the name of the row) |
-| `pkSockRec` | 228 | в | The record of the socket of the pipes of DN d: the shortest PKEM (the socket is the same in all the lengths) |
-| `pkElbowRec` | 233 | э | The record of the elbow PKB of DN d and the angle a |
-| `pkLeg` | 238 | — | The end of a pipe at the port id of the record m: { mm (the cut, see pkTrim), need, stop } |
-| `v3x` | 243 | — | Cross product of two 3D vectors |
-| `pkSide` | 245 | — | Second world vector for a model without a second axis: up, or X for a vertical axis (the model one is X) |
-| `pkTrim` | 250 | в | Cut of a pipe at the port id of the record m, mm: the distance along the pipe from the vertex (the model point c, or meta.cBy[id]) to the p… |
-| `pkJob` | 257 | в | Placement of a model: the model point c goes to P, the model vectors (a1, a2) to the world vectors (w1, w2); `c` is the model point of the… |
-| `pkEnd` | 265 | — | The model of a free end of the pipe (leg l, the point c): a plug, a condensate collector or an inspection tee of the library with the DN of… |
-| `pkComp` | 273 | — | The long socket (compensation) of the library for the pipe e of DN d at the point c of the run with the flow direction u, or null |
-| `pkTeeP` | 284 | — | Parallel-inlet tee (45°): the spigot a goes into the pipe A, the two sockets b (straight) and c (the branch, parallel, off the axis) take t… |
-| `pkTeePOff` | 293 | — | The offset of the branch c of the parallel tee from the axis of its run (mm) or null: the window of the search of the third end |
-| `pkCross` | 305 | в | Corner cross (a run and two branches at 87.5° / 90° to it and to each other): the legs run t (upstream, socket) and a (downstream, spigot),… |
-| `pkCross180` | 335 | — | Cross 87.5° of the run with two opposite branches (PKEA ×180°): t — the run leg at the acute angle to the branches; the legs are { dir, d } |
-| `pkAim` | 363 | — | The direction the branch of a fitting is laid along when its run axis is t (unit) and its branch makes the angle A (degrees, of the model)… |
-| `pkTee` | 395 | — | Tee PKEA at the meeting of the run (the legs i, j) and the branch k at the angle ang: t — the run leg at the acute angle to the branch (the… |
-| `pkEccDir` | 416 | — | The world direction of the offset of the small end of an eccentric reducer (the model +Z) at the point c of the pipe with the unit directio… |
-| `pkReducer` | 428 | — | Reducer PKR / PKRK for the legs big and sm at the point c (the short one is taken first, then the long one) or null (mode 'axis' of the pip… |
-| `pkCoupling` | 440 | — | Coupling PKD of DN d between the legs l0 and l1 at the point c, or null |
-| `sfEndLeg` | 448 | — | The unit direction in 3D of the leg from the end i of the pipe e into the pipe, and the point |
-| `sfAngOf` | 460 | — | Angle between two unit vectors, degrees |
-| `sfitInsDef` | 463 | в | Default length of the insert between two elbows of a bend, mm (a short one) |
-| `sfitChain` | 471 | в | Geometry of a bend made of the elbows els (degrees) that turns the pipe by t degrees, with inserts ins mm between the elbows |
-| `sfitLegMin` | 523 | в | The least length of a straight leg of the route of the sewer pipe e, mm between its two corner points: the leg holds the fittings of its tw… |
-| `sfitTeeRoom` | 542 | в | The room a tee 45° for a branch of DN db takes on a straight leg of the sewer pipe e, mm from the two corner points of the leg to the point… |
-| `sfW` | 552 | — | World point of a chain point c (planar frame) for the corner q, incoming unit direction u and the unit side n |
-| `sfDrawBend` | 558 | — | Draws a bend (chain) at the corner q: u — the incoming direction, v — the outgoing one; each elbow is a part with sockets |
-| `sfitSites` | 590 | — | All sites of the document (cached by the document version): { sites, byPipe: Map id → { own, trims: Map end → mm, splits: [{ k, t, h, site… |
-| `sfitInfo` | 603 | — | The data of one pipe: { own, trims, splits, touch } |
-| `sfitTrim` | 608 | в | Cut of the pipe end i (0 or last) at its fitting, mm |
-| `sfitEndNeed` | 610 | в | What the pipe end i needs at its fitting of POLO-KAL NG: { need: 'sock' \| 'spig', stop } or null (no model fitting: a free end, a port, the… |
-| `sfitSplits` | 612 | в | Splits of the run of the segment k: [{ t (from the start of the segment), h, lo, hi (what the fitting takes on the lower / on the upper sid… |
-| `sfitBuild` | 618 | — | Builds all sites (see sfitSites) |
-| `sfitLifts` | 805 | — | The lifts of the pipes behind the eccentric reducers: the pipes joined by the sites (not by the reducers with a lift) are one rigid group;… |
-| `sfSlotsOf` | 849 | — | The slots of all the pipes that the sites touch: [[id, slot]] |
-| `sfitLift` | 858 | в | The vector the 3D of the sewer pipe e is moved by, mm: behind an eccentric reducer POLO-KAL NG the pipe, its fittings, sockets, clamps and… |
-| `sfitRegister` | 864 | — | Puts a site into the tables: owner, trims of the ends, splits of the host |
-| `sfitClassify` | 902 | — | Classifies the meeting of legs (the unit directions from the point into each pipe) at the point c: returns the site { kind, c, legs, d, row… |
-| `sfitCornerCross` | 1122 | — | Corner cross of POLO-KAL NG at the meeting of four legs: a run (the collinear pair) and two branches at 87.5° / 90° to it and to each other |
-| `sfStubRows` | 1149 | — | Names of the elbow rows at the vertical stubs of the ends at the ports of fixtures (87.5° at the outlet) |
-| `sfitRows` | 1160 | в | Specification rows { key, name } of the sites the pipe owns (every fitting is counted once, by its owner) and of the elbows at the outlets |
-| `sfitKey` | 1168 | в | Key of the 3D / plan cache part: the sites that touch the pipe, their kinds and places |
-| `pkReady` | 1202 | — | Key of the readiness of the model files the pipe e may draw (sockets, elbows of its bends, clamps, plates, connecting clamps) and of its fi… |
-| `sfitChecks` | 1221 | в | Checks of a sewer pipe by its sites: [{ lvl, msg, p }] (every site is reported by its owner) |
-| `sfCutPoly` | 1244 | — | Cuts a polyline (3D points) by the arc-length ranges [[s0, s1]] to remove: returns the remaining polylines |
-| `sfNearS` | 1277 | — | Arc length of the point of the polyline nearest to c, with the distance to it |
-| `sfitCutPaths` | 1293 | в | The 3D paths of a sewer pipe cut at its fittings: the ends (sockets of the fittings) and the runs at the tees |
-| `sfCollar` | 1324 | — | A socket collar: the hub of a fitting at its end point a, the body goes toward the unit vector t |
-| `sfCurve` | 1333 | — | Quadratic curve through A, c, B: points |
-| `sfitCorners` | 1348 | — | Bends of the pipe e that are separate parts: the turns inside the pipe and the 87.5° elbows at the outlets of fixtures: [{ q (corner), u (i… |
-| `sfitAsmParts` | 1374 | в | The pipe e of the series POLO-KAL NG as separate parts for an assembly (plumbing/asm-sewer-mep.js: «open the auto route in the MEP mode»),… |
-| `sfitDraw3` | 1424 | в | Draws the fittings owned by the pipe e into the mesh builder mb (fcol — the color of the fittings) |
-| `sfitDrawSite3` | 1449 | — | Draws one site |
-| `v3neg` | 1543 | — | The opposite 3D vector |
-| `sfitDrawSockets` | 1548 | в | Draws the sockets PKEM at the pieces of the pipe e (the models of the library; the pipe itself is the swept tube) |
-| `sfClampUp` | 1565 | — | The unit direction «up» of a clamp on the pipe at the point p with the direction u: up for a horizontal pipe, to the nearest wall for a ver… |
-| `sfitDrawClamps` | 1581 | в | Draws the clamps POLO-CLIP at the points CL of the pipe e (near(PATHS, c) gives the point of the 3D path and its direction) |
-| `sfitAsvJoints` | 1617 | — | The sockets of the pipe e that are joints (the places for the connecting clamps ASV): [{ c (the point on the axis of the pipe at the middle… |
-| `sfitDrawAsv` | 1657 | в | Draws the connecting clamps ASV on the socket joints of the pipe e (the property «защита от расстыковки») |
-| `sfitFixRows` | 1671 | в | The specification rows of the fixing of the pipe e in the series POLO-KAL NG: the clamps by the article (n — how many clamps the pipe has),… |
-| `sfitHasClip` | 1692 | в | Does the pipe e use the clamps of the series (a record for its DN): then the old row «Хомут с резиновым уплотнением» is not written |
-| `sfitDrawPlan` | 1697 | в | Draws the fittings owned by the pipe e on the plan as outlines (col — the color of the system, dark — the outline) |
-| `sfitPurchase` | 1826 | в | The purchase list of the sewer pipes: how many whole stock pipes of every length to buy when the cut pieces are taken from the offcuts of t… |
+| `sfitPipeName` | 113 | в | The name of a pipe row of the specification: «Труба ПП канализационная DN50×1000»; POLO-KAL NG with a record: «Poloplast POLO-KAL NG 02023… |
+| `sfitCutName` | 118 | в | The name of a cut row: «Обрезка из трубы ПП DN50×250»; POLO-KAL NG with a record: «Обрезка из трубы Poloplast POLO-KAL NG 02021 Труба DN50… |
+| `sfitElbowName` | 123 | в | The name of an elbow row: «Отвод ПП DN50 45°»; POLO-KAL NG with a record: «Poloplast POLO-KAL NG 02122 Отвод DN50 45° PKB» |
+| `sfitPieces` | 132 | — | Pieces of a run of length L: whole stock pipes and one cut one |
+| `sfitRunPieces` | 150 | в | Pieces of a run of POLO-KAL NG pipes of length L between the places where the two ends stop (the fitting stops of the pipe), with the socke… |
+| `sfitTeeDims` | 198 | — | Half-length of a tee along the run and the length of its branch from the center (mm) for the run DN dh, branch DN db, angle a |
+| `sfRevLen` | 206 | — | Length of the inspection tee body at the free end (the pipe is trimmed by it) |
+| `sfRedLen` | 208 | — | Length of the reducer |
+| `pkRow` | 215 | в | Specification row of a model record: «Poloplast POLO-KAL NG 02347 Ревизия DN90 PKRE» (does not depend on the load of the file) |
+| `pkFind` | 217 | э | The record of a kind (meta.fit) whose meta passes the test (or null) (shell 1) |
+| `pkPort` | 220 | в | The port of a record by id, with the stop of the pipe from meta.pipe |
+| `pkPipeRec` | 222 | — | The record of the pipe PKEM of DN d and the stock length (the socket and the name of the row) |
+| `pkSockRec` | 224 | в | The record of the socket of the pipes of DN d: the shortest PKEM (the socket is the same in all the lengths) |
+| `pkElbowRec` | 229 | э | The record of the elbow PKB of DN d and the angle a |
+| `pkLeg` | 234 | — | The end of a pipe at the port id of the record m: { mm (the cut, see pkTrim), need, stop } |
+| `v3x` | 239 | — | Cross product of two 3D vectors |
+| `pkSide` | 241 | — | Second world vector for a model without a second axis: up, or X for a vertical axis (the model one is X) |
+| `pkTrim` | 246 | в | Cut of a pipe at the port id of the record m, mm: the distance along the pipe from the vertex (the model point c, or meta.cBy[id]) to the p… |
+| `pkJob` | 253 | в | Placement of a model: the model point c goes to P, the model vectors (a1, a2) to the world vectors (w1, w2); `c` is the model point of the… |
+| `pkEnd` | 261 | — | The model of a free end of the pipe (leg l, the point c): a plug, a condensate collector or an inspection tee of the library with the DN of… |
+| `pkComp` | 269 | — | The long socket (compensation) of the library for the pipe e of DN d at the point c of the run with the flow direction u, or null |
+| `pkTeeP` | 280 | — | Parallel-inlet tee (45°): the spigot a goes into the pipe A, the two sockets b (straight) and c (the branch, parallel, off the axis) take t… |
+| `pkTeePOff` | 289 | — | The offset of the branch c of the parallel tee from the axis of its run (mm) or null: the window of the search of the third end |
+| `pkCross` | 301 | в | Corner cross (a run and two branches at 87.5° / 90° to it and to each other): the legs run t (upstream, socket) and a (downstream, spigot),… |
+| `pkCross180` | 331 | — | Cross 87.5° of the run with two opposite branches (PKEA ×180°): t — the run leg at the acute angle to the branches; the legs are { dir, d } |
+| `pkAim` | 359 | — | The direction the branch of a fitting is laid along when its run axis is t (unit) and its branch makes the angle A (degrees, of the model)… |
+| `pkTee` | 391 | — | Tee PKEA at the meeting of the run (the legs i, j) and the branch k at the angle ang: t — the run leg at the acute angle to the branch (the… |
+| `pkEccDir` | 412 | — | The world direction of the offset of the small end of an eccentric reducer (the model +Z) at the point c of the pipe with the unit directio… |
+| `pkReducer` | 424 | — | Reducer PKR / PKRK for the legs big and sm at the point c (the short one is taken first, then the long one) or null (mode 'axis' of the pip… |
+| `pkCoupling` | 436 | — | Coupling PKD of DN d between the legs l0 and l1 at the point c, or null |
+| `sfEndLeg` | 444 | — | The unit direction in 3D of the leg from the end i of the pipe e into the pipe, and the point |
+| `sfAngOf` | 456 | — | Angle between two unit vectors, degrees |
+| `sfitInsDef` | 459 | в | Default length of the insert between two elbows of a bend, mm (a short one) |
+| `sfitChain` | 467 | в | Geometry of a bend made of the elbows els (degrees) that turns the pipe by t degrees, with inserts ins mm between the elbows |
+| `sfitLegMin` | 519 | в | The least length of a straight leg of the route of the sewer pipe e, mm between its two corner points: the leg holds the fittings of its tw… |
+| `sfitTeeRoom` | 538 | в | The room a tee 45° for a branch of DN db takes on a straight leg of the sewer pipe e, mm from the two corner points of the leg to the point… |
+| `sfW` | 548 | — | World point of a chain point c (planar frame) for the corner q, incoming unit direction u and the unit side n |
+| `sfDrawBend` | 554 | — | Draws a bend (chain) at the corner q: u — the incoming direction, v — the outgoing one; each elbow is a part with sockets |
+| `sfitSites` | 586 | — | All sites of the document (cached by the document version): { sites, byPipe: Map id → { own, trims: Map end → mm, splits: [{ k, t, h, site… |
+| `sfitInfo` | 599 | — | The data of one pipe: { own, trims, splits, touch } |
+| `sfitTrim` | 604 | в | Cut of the pipe end i (0 or last) at its fitting, mm |
+| `sfitEndNeed` | 606 | в | What the pipe end i needs at its fitting of POLO-KAL NG: { need: 'sock' \| 'spig', stop } or null (no model fitting: a free end, a port, the… |
+| `sfitSplits` | 608 | в | Splits of the run of the segment k: [{ t (from the start of the segment), h, lo, hi (what the fitting takes on the lower / on the upper sid… |
+| `sfitBuild` | 614 | — | Builds all sites (see sfitSites) |
+| `sfitLifts` | 801 | — | The lifts of the pipes behind the eccentric reducers: the pipes joined by the sites (not by the reducers with a lift) are one rigid group;… |
+| `sfSlotsOf` | 845 | — | The slots of all the pipes that the sites touch: [[id, slot]] |
+| `sfitLift` | 854 | в | The vector the 3D of the sewer pipe e is moved by, mm: behind an eccentric reducer POLO-KAL NG the pipe, its fittings, sockets, clamps and… |
+| `sfitRegister` | 860 | — | Puts a site into the tables: owner, trims of the ends, splits of the host |
+| `sfitClassify` | 898 | — | Classifies the meeting of legs (the unit directions from the point into each pipe) at the point c: returns the site { kind, c, legs, d, row… |
+| `sfitCornerCross` | 1118 | — | Corner cross of POLO-KAL NG at the meeting of four legs: a run (the collinear pair) and two branches at 87.5° / 90° to it and to each other |
+| `sfStubRows` | 1145 | — | Names of the elbow rows at the vertical stubs of the ends at the ports of fixtures (87.5° at the outlet) |
+| `sfitRows` | 1156 | в | Specification rows { key, name } of the sites the pipe owns (every fitting is counted once, by its owner) and of the elbows at the outlets |
+| `sfitKey` | 1164 | в | Key of the 3D / plan cache part: the sites that touch the pipe, their kinds and places |
+| `pkReady` | 1198 | — | Key of the readiness of the model files the pipe e may draw (sockets, elbows of its bends, clamps, plates, connecting clamps) and of its fi… |
+| `sfitChecks` | 1217 | в | Checks of a sewer pipe by its sites: [{ lvl, msg, p }] (every site is reported by its owner) |
+| `sfCutPoly` | 1240 | — | Cuts a polyline (3D points) by the arc-length ranges [[s0, s1]] to remove: returns the remaining polylines |
+| `sfNearS` | 1273 | — | Arc length of the point of the polyline nearest to c, with the distance to it |
+| `sfitCutPaths` | 1289 | в | The 3D paths of a sewer pipe cut at its fittings: the ends (sockets of the fittings) and the runs at the tees |
+| `sfCollar` | 1320 | — | A socket collar: the hub of a fitting at its end point a, the body goes toward the unit vector t |
+| `sfCurve` | 1329 | — | Quadratic curve through A, c, B: points |
+| `sfitCorners` | 1344 | — | Bends of the pipe e that are separate parts: the turns inside the pipe and the 87.5° elbows at the outlets of fixtures: [{ q (corner), u (i… |
+| `sfitAsmParts` | 1369 | в | The pipe e of the series POLO-KAL NG as separate parts for an assembly (plumbing/asm-sewer-mep.js: «open the auto route in the MEP mode»),… |
+| `sfitDraw3` | 1419 | в | Draws the fittings owned by the pipe e into the mesh builder mb (fcol — the color of the fittings) |
+| `sfitDrawSite3` | 1444 | — | Draws one site |
+| `v3neg` | 1538 | — | The opposite 3D vector |
+| `sfitDrawSockets` | 1543 | в | Draws the sockets PKEM at the pieces of the pipe e (the models of the library; the pipe itself is the swept tube) |
+| `sfClampUp` | 1560 | — | The unit direction «up» of a clamp on the pipe at the point p with the direction u: up for a horizontal pipe, to the nearest wall for a ver… |
+| `sfitDrawClamps` | 1576 | в | Draws the clamps POLO-CLIP at the points CL of the pipe e (near(PATHS, c) gives the point of the 3D path and its direction) |
+| `sfitAsvJoints` | 1612 | — | The sockets of the pipe e that are joints (the places for the connecting clamps ASV): [{ c (the point on the axis of the pipe at the middle… |
+| `sfitDrawAsv` | 1652 | в | Draws the connecting clamps ASV on the socket joints of the pipe e (the property «защита от расстыковки») |
+| `sfitFixRows` | 1666 | в | The specification rows of the fixing of the pipe e in the series POLO-KAL NG: the clamps by the article (n — how many clamps the pipe has),… |
+| `sfitHasClip` | 1687 | в | Does the pipe e use the clamps of the series (a record for its DN): then the old row «Хомут с резиновым уплотнением» is not written |
+| `sfitDrawPlan` | 1692 | в | Draws the fittings owned by the pipe e on the plan as outlines (col — the color of the system, dark — the outline) |
+| `sfitPurchase` | 1821 | в | The purchase list of the sewer pipes: how many whole stock pipes of every length to buy when the cut pieces are taken from the offcuts of t… |
 
 ### src/blocks/plumbing/sewer-gen.js (918 строк)
 
@@ -1491,7 +1478,7 @@ TECEprofil installation modules for wall-hung washbasins / vanity units and for 
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `teceSide` | 53 | — | Side of the TECEprofil section, mm (from the model record; 33 until it is known) |
+| `teceSide` | 53 | в | Side of the TECEprofil section, mm (from the model record; 33 until it is known) |
 | `teceParts` | 57 | — | Pieces of the profile of a module (mm) and the number of connecting angles: 2 posts, 2 rails (+ a cross-bar), 4 (+ 2) angles |
 | `teceGeo` | 65 | — | Parameters of a module (with the defaults of its type) |
 | `teceModuleAt` | 200 | э | The TECE module behind a point load on a wall (or null): same wall, same face, inside the frame (building 1) |

@@ -163,7 +163,6 @@ function mirrorBuild(e, mb, F) {
     th = +e.th || 5;
   const zc = e.z + e.h / 2;
   const O = mirrorOutline(e);
-  const map = (x, z, y) => [x, y, zc + z];
   const ring = (pts, y) => pts.map(([x, z]) => [x, y, zc + z]);
   mb.tag('Зеркало (стекло ' + th + ' мм)');
   prismPoly(mb, O, (x, z, y) => [x, y, zc + z], gap, gap + th, '#dfe9ee');
@@ -435,7 +434,6 @@ XT.mirror = {
   fields: e => [],
   spec(e, put) {
     const S_ = 'Зеркала';
-    const A = ((e.w * e.h) / 1e6) * (e.shape === 'round' || e.shape === 'oval' ? 0.785 : e.shape === 'arch' ? 0.9 : 1);
     put(
       S_,
       'mr' + e.shape + e.w + 'x' + e.h + e.frame + e.th,

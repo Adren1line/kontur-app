@@ -37,7 +37,7 @@ import {
   winTopTxt
 } from './opening-outline.js';
 import { profileRing } from './window-parts.js';
-import { defWinCfg } from './windows.js';
+import { defWinCfg, hingeAtHigh } from './windows.js';
 
 /* ---------- catalogues (typical published values; check against the system catalogue before ordering) ---------- */
 export const ALU_SYS = {
@@ -362,7 +362,6 @@ export function aluArchFit(e, was) {
   al.rows = aluArchRows(e);
   if (JSON.stringify(al.cells) === JSON.stringify(D.cells) && r < 2000) al.cells = {};
 }
-const aluHingeHigh = (M, k) => (k.hg === 'L' ? M.leftAtS1 : !M.leftAtS1);
 /** Door closer size by leaf width (EN 1154). */
 const aluCloser = w => (w <= 950 ? 'EN 3' : w <= 1100 ? 'EN 4' : w <= 1250 ? 'EN 5' : 'EN 6');
 /** Leaves of a door cell: [{ x0, x1, hg }] (a double door splits in the middle, hinges outside). */
@@ -377,7 +376,7 @@ function aluLeaves(M, k) {
       { x0: xm, x1, hg: M.leftAtS1 ? 'L' : 'R', hi: true }
     ];
   }
-  return [{ x0, x1, hg: k.hg, hi: aluHingeHigh(M, k) }];
+  return [{ x0, x1, hg: k.hg, hi: hingeAtHigh(M, k) }];
 }
 
 /* ---------- 3D ---------- */
@@ -499,7 +498,7 @@ export function buildAlu3(e) {
         gz0 = k.z0 + sw,
         gz1 = k.z1 - sw,
         dl = M.dG1 + 41;
-      const hi = aluHingeHigh(M, k);
+      const hi = hingeAtHigh(M, k);
       if (k.t === 'top') {
         handle((k.x0 + k.x1) / 2, k.z0 + sw / 2, 0, -1);
         lines.push([gx0, dl, gz0, (gx0 + gx1) / 2, dl, gz1], [gx1, dl, gz0, (gx0 + gx1) / 2, dl, gz1]);
@@ -622,7 +621,7 @@ export function drawAluPlan(o, col, ghost) {
     };
     if (k.door)
       for (const L of aluLeaves(M, k)) swing(L.x0, L.x1, L.hi, k.open === 'out', k.open === 'out' ? M.dOut : M.dIn);
-    else if (k.t === 'tt' || k.t === 'turn') swing(k.x0, k.x1, aluHingeHigh(M, k), false, M.dIn);
+    else if (k.t === 'tt' || k.t === 'turn') swing(k.x0, k.x1, hingeAtHigh(M, k), false, M.dIn);
   }
 }
 

@@ -51,8 +51,6 @@ export const OVERLAYS = [
   { id: 'marks', title: 'Значки проверок (треугольники замечаний)', group: 'mark' }
 ];
 const OV_IDX = new Map(OVERLAYS.map(o => [o.id, o]));
-/** Record of an overlay by id (undefined for an unknown one). */
-const ovFind = id => OV_IDX.get(id);
 /**
  * The state of an overlay: the viewport's own (when it is not «model»), else the model's, else 'on'.
  * vp — a viewport item or null, x — the settings of the document (S.x).

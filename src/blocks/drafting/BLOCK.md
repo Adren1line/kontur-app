@@ -144,17 +144,17 @@
 | `src/blocks/drafting/entities.js` | 600 | Drafting entity types: ellipse, spline, xline/ray, point, hatch, aligned/radial dimensions |
 | `src/blocks/drafting/inquiry-commands.js` | 143 | Inquiry commands: distance, area, point coordinates |
 | `src/blocks/drafting/modify-commands.js` | 506 | Modify commands: mirror, scale, stretch, lengthen, match properties |
-| `src/blocks/drafting/modify.js` | 1225 | Modify toolkit: offset, arrays, trim/extend, fillet/chamfer, break/explode/join |
+| `src/blocks/drafting/modify.js` | 1223 | Modify toolkit: offset, arrays, trim/extend, fillet/chamfer, break/explode/join |
 | `src/blocks/drafting/path-objects.js` | 158 | The drafting tools on objects drawn through points (wires, pipes, ducts, profiles, railings, tracks, AC lines, underfloor heating loops): trim, extend, break,… |
 | `src/blocks/drafting/phases.js` | 233 | Фазы элементов и упрощённое отображение |
-| `src/blocks/drafting/polyline.js` | 290 | Polylines with arc segments (bulges): geometry, sub-paths, the PLINE command |
+| `src/blocks/drafting/polyline.js` | 289 | Polylines with arc segments (bulges): geometry, sub-paths, the PLINE command |
 | `src/blocks/drafting/prims-xt.js` | 220 | XT.line, XT.pline, XT.circle, XT.arc — the plain drafting primitives in the registry of element types: plan primitives, snap points, sample points, mapping (mo… |
 | `src/blocks/drafting/stages.js` | 489 | Стадии черчения (раздел «Черчение») |
 | `src/blocks/drafting/text-styles.js` | 41 | Owner of the styles of text and dimensions in the document: S.x.textStyle (default style of new texts), S.x.dimStyle (style of dimensions) and S.x.fv (version… |
 | `src/blocks/drafting/text.js` | 258 | Text: fonts, annotative height, multi-line layout, in-place editor, the TEXT command |
 | `src/blocks/drafting/vertex-edit.js` | 204 | Editing the vertices of anything drawn through points (polylines, splines, pipes, wires, ducts, tracks, slabs, ceilings, roofs, railings…), as with the multifu… |
 
-Итого: 18 модулей, 6204 строк.
+Итого: 18 модулей, 6201 строк.
 <!-- auto:end -->
 
 ## Инварианты

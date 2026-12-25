@@ -53,26 +53,6 @@ function wnFrame(e) {
 function wnDepth(e, w = byId(e.host)) {
   return w ? clamp(+e.d || 0, 5, Math.max(5, w.th - 12.5)) : +e.d || 0;
 }
-/** The niches of a wall in the form of wallNiches (walls.js): the wall is cut there, a framed wall is framed round it. */
-function userWallNiches(w) {
-  const out = [];
-  for (const e of S.ents) {
-    if (e.type !== 'wniche' || e.host !== w.id) continue;
-    out.push({
-      x0: e.t - e.w / 2,
-      x1: e.t + e.w / 2,
-      z0: +e.z || 0,
-      z1: (+e.z || 0) + e.h,
-      side: e.side,
-      depth: wnDepth(e, w),
-      raw: +e.d,
-      n: `Ниша ${fmt(e.w)}×${fmt(e.h)}×${fmt(e.d)}`,
-      id: e.id,
-      user: true
-    });
-  }
-  return out;
-}
 /** Inner surfaces of a niche (mm²): back, reveals (2 sides, top, bottom), front edges (corner bead). */
 function wnAreas(e) {
   const d = wnDepth(e);

@@ -86,7 +86,7 @@ export {
   withLevel,
   withLevelView
 } from './slabs/levels.js';
-export { CUTK, coverCuttersIn, cutPolys, floorFinOf } from './slabs/plan-cutters.js';
+export { CUTK, coverCuttersIn, cutHull, cutPolys, floorFinOf } from './slabs/plan-cutters.js';
 export { offsetPolyline, slabHoles, slabOutline } from './slabs/railings.js';
 export { ceilSlabTop, lvArr, secondLight, slabCsgMeshes, slabPierce, slabUnder } from './slabs/second-light.js';
 export { sholeCen, sholeNear, sholePoly, slabHoleAt } from './slabs/slab-openings.js';
@@ -190,6 +190,7 @@ export {
   WLOC,
   WLOC_SHORT,
   byId,
+  clipHP,
   clipX,
   clipY,
   coreRangeT,

@@ -48,8 +48,6 @@ export const PRINT_INK = '#4a4f55',
   PRINT_NARROW = 0.8;
 /** Quarter-turn-free normalisation of a turn: degrees in 0…359 (an integer, so that planks of one direction share a group). */
 const rotN = r => (((Math.round(+r || 0) % 360) + 360) % 360) | 0;
-/** True for a plain finish name. */
-const finOk = f => !!FIN_MODES[f];
 /**
  * A descriptor of a surface: kind k, finish fin (the default of the kind when absent), the turn rot of the texture (degrees),
  * the period sz [mm, mm] when it is not the default of the kind, pic — the reference of an own picture (S.x.pics), lab — a

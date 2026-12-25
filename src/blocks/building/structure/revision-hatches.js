@@ -265,7 +265,6 @@ function hatchBuild(e, mb) {
       mb.smooth(false);
     }
   } else {
-    const s = F.ceil ? 1 : 1;
     if (F.floor) {
       mb.tag('Рама напольного люка (алюминий)');
       mb.box(-w / 2 - 15, -h / 2 - 15, -D - 10, w / 2 + 15, -h / 2, 0.3, AL);

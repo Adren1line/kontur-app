@@ -349,18 +349,6 @@ export function cfRod(mb, A, B, r0, r1, col, seg = 14) {
   cfTube(mb, [A, B], [r0, r1], col, { bend: 0, seg });
 }
 
-/** Lathe profile of a fillet quarter: from (r0, z0) to (r1, z1), bulging as a convex arc (k steps), for pouf and pot shoulders. */
-function cfArc(r0, z0, r1, z1, k = 5, convex = true) {
-  const p = [];
-  for (let i = 0; i <= k; i++) {
-    const a = (i / k) * (Math.PI / 2);
-    const s = convex ? Math.sin(a) : 1 - Math.cos(a),
-      c = convex ? 1 - Math.cos(a) : Math.sin(a);
-    p.push([r0 + (r1 - r0) * s, z0 + (z1 - z0) * c]);
-  }
-  return p;
-}
-
 /** Catmull-Rom spline through the points, n samples per span: smooth bent-wood curves. */
 export function cfSpline(pts, n = 8) {
   const out = [];

@@ -1523,7 +1523,7 @@ export function initMixers() {
     }
     const st = document.createElement('style');
     st.textContent =
-      '.pop:not(.menu),#v3cats{padding-top:22px!important}.popx{position:absolute;top:2px;right:4px;width:22px;height:20px;border:0;border-radius:4px;background:transparent;color:var(--muted,#9aa3ad);font-size:16px;line-height:18px;cursor:pointer;z-index:2}.popx:hover{background:rgba(255,255,255,.08);color:var(--text,#fff)}#v3cats{position:relative}';
+      '.pop:not(.menu),#v3cats{padding-top:24px!important}.popx{position:absolute;top:0;right:4px;width:24px;height:24px;border:0;border-radius:4px;background:transparent;color:var(--muted,#9aa3ad);font-size:16px;line-height:18px;cursor:pointer;z-index:2}.popx:hover{background:rgba(255,255,255,.08);color:var(--text,#fff)}#v3cats{position:relative}';
     document.head.appendChild(st);
   } catch (e) {}
 }

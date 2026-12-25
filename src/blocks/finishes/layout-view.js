@@ -16,7 +16,7 @@ import { changed, pushUndo } from '../../core/history.js';
 import { query, queryFirst } from '../../core/query.js';
 import { byId, clipBox, wallInfo } from '../building/index.js';
 import { defineTools, kw, startCmd } from '../commands/index.js';
-import { esc, log, openWindow, paperCss } from '../uikit/index.js';
+import { esc, log, openWindow, paperCss, scrollMode } from '../uikit/index.js';
 import { wallSideAt, zoneCuts, zoneRects } from './finishing.js';
 import { COVER_MAT, COVER_PAT, coverCfg, coverLayout, coverSize, coverStats } from './floor-cover.js';
 import { holeOutline, tileCfg, tileGlue, tileGrout, tileLayout } from './tiles.js';
@@ -466,8 +466,8 @@ function onBodyClick(ev) {
   const body = document.getElementById('lvBody');
   if (fromCard) {
     const p = body.querySelector(`#lvScheme [data-no="${key}"]`);
-    if (p && p.scrollIntoView) p.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
-  } else if (card && card.scrollIntoView) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (p && p.scrollIntoView) p.scrollIntoView({ block: 'center', inline: 'center', behavior: scrollMode() });
+  } else if (card && card.scrollIntoView) card.scrollIntoView({ block: 'nearest', behavior: scrollMode() });
 }
 function pickInScheme(svg, ev) {
   const r = svg.getBoundingClientRect(),

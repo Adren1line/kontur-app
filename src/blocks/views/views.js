@@ -832,7 +832,6 @@ function vwBox(v, cfg, layOn) {
     plane(0, 0, 1, 0, 0, e.z0 - 2),
     plane(0, 0, -1, 0, 0, e.z1)
   ];
-  const orig = B.render;
   B.r.clippingPlanes = planes;
   B.render = function () {
     const w = host.clientWidth,

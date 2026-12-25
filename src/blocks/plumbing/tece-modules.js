@@ -50,7 +50,7 @@ const TECEM = {
   }
 };
 /** Side of the TECEprofil section, mm (from the model record; 33 until it is known). */
-function teceSide() {
+export function teceSide() {
   return ((profileInfo(profileId()) || {}).profile || {}).w || 33;
 }
 /** Pieces of the profile of a module (mm) and the number of connecting angles: 2 posts, 2 rails (+ a cross-bar), 4 (+ 2) angles. */

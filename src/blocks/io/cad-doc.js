@@ -213,11 +213,6 @@ export function cadAdd(cad, e, block) {
   if (e.t === 'text') extAdd(cad, e.p[0] + e.h * (e.s || '').length * 0.7, e.p[1] + e.h);
   return e;
 }
-function cadBlock(cad, name, base = [0, 0]) {
-  name = cadName(name, 'B');
-  if (!cad.blocks.has(name)) cad.blocks.set(name, { name, base, ents: [] });
-  return name;
-}
 /** Moves every model-space entity by (dx, dy). */
 export function cadShift(cad, dx, dy) {
   const mv = p => {

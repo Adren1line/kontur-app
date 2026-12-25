@@ -22,8 +22,6 @@ const GOF = {
 export const GOF_THR_D = { '1/2': 20.955, '3/4': 26.441, 1: 33.249, '1 1/4': 41.91 };
 /** The material name of the corrugated stainless pipe. */
 export const GOF_MAT = 'Нержавеющая гофра';
-/** The thread name of the models («1/2″», «1 1/4″») by the inch name. */
-const gofThrName = t => t + '″';
 /** The nominal Ø of the pipe at which the catalogue has no row (Ø40): it takes the row of DN 32 scaled by the diameter; the fittings are not offered for it. */
 const GOF_BASE = 32;
 

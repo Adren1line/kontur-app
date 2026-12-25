@@ -155,7 +155,7 @@ html .modal.win > .mlewin.win-dlg {
   display: grid;
   gap: 8px;
 }
-.mle-side input,
+.mle-side input:not([type='checkbox']),
 .mle-side select {
   box-sizing: border-box;
   width: 100%;
@@ -524,7 +524,7 @@ html .modal.win > .mlewin.win-dlg {
 /* ---- 37 finishing brush: a floating panel (a bottom sheet on a phone) ---- */
 @media (min-width: 761px) {
   #finpop.win-float {
-    left: 76px;
+    left: 112px; /* beside the palette column (100 px), not over it */
     right: auto;
     top: 112px;
   }
@@ -532,8 +532,8 @@ html .modal.win > .mlewin.win-dlg {
 .finwin .win-body {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 12px;
+  gap: 8px;
+  padding: 8px 12px;
 }
 .finwin .fp-row {
   display: flex;
@@ -566,7 +566,7 @@ html .modal.win > .mlewin.win-dlg {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 10px 12px;
+  padding: 8px 12px;
   max-height: calc(100vh - 220px);
   overflow: auto;
 }

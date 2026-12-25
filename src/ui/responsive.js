@@ -194,7 +194,6 @@ export function initResponsive() {
     const parts = () => ['#mbar', '#mquick'].map(q => document.querySelector(q)).filter(Boolean);
     if (open) {
       de.__drawerClosing = false;
-      parts().forEach(e => e.__rv && e.__rv.cancel());
       de.classList.add('mopen');
       parts().forEach(e => revealCircle(e, bm, true));
     } else {
@@ -437,9 +436,9 @@ export function initResponsive() {
  * one card per row, «Автомат: C16», «Кабель: 3×2,5» — instead of running off the right edge.
  */
 function labelTables(root) {
-  for (const t of root.querySelectorAll('.modal table.mtbl, .modal table.sp')) {
+  for (const t of root.querySelectorAll('.modal table.mtbl, .modal table.sp, .modal table.pntbl')) {
     const hs = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
-    if (!hs.length || t.closest('.mfx-side')) continue;
+    if (!hs.length || t.closest('.mfx-side') || (t.matches('.pntbl') && t.querySelector('thead th[colspan]'))) continue;
     t.classList.add('cards');
     for (const tr of t.querySelectorAll('tbody tr'))
       [...tr.children].forEach((td, i) => {

@@ -7,7 +7,7 @@
 import { visible } from '../../core/document.js';
 import { dist } from '../../core/geom.js';
 import { query } from '../../core/query.js';
-import { netPoeBudget, netPoeDraw, netPoePorts, netPorts } from './net-data.js';
+import { netPoeBudget, netPoeDraw, netPoePorts } from './net-data.js';
 import { LINK_R, nearNet } from './net-lines.js';
 
 /** Link graph of the current level: { nets, g: Map id → Set of ids, ports: Map id → ports in use (cable ends + patch cords) }. */
@@ -69,9 +69,4 @@ export function netPoeLoads(G) {
     r.ids.push(e.id);
   }
   return m;
-}
-/** Text of the ports in use of a device for the panel, e.g. «3 из 8», or '' for a device without LAN ports. */
-function netPortsText(G, e) {
-  const cap = netPorts(e);
-  return cap > 0 ? `${G.ports.get(e.id) || 0} из ${cap}` : '';
 }

@@ -257,8 +257,7 @@ function wallPie3D(t) {
       st2 = '#a7afb8';
     for (const c of cav) {
       const y0 = c.y0,
-        y1 = c.y1,
-        dpth = y1 - y0;
+        y1 = c.y1;
       const isPP = t.sys === 'С623' || (c.prof && c.prof.kind === 'furring');
       if (c.step) step = c.step;
       const pn = c.prof ? c.prof.n.split(' + ')[0] : isPP ? 'Профиль ПП 60/27' : `Профиль стоечный ПС ${pr}/50`;
