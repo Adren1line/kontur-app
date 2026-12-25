@@ -61,6 +61,7 @@ import { SH_T, SH_W } from '../walls/gkl-sheets.js';
 import { ROD_LOW_Z, barPlan, directReach, hangerFor, profMass } from '../walls/profile-stock.js';
 import { SHEETS } from '../walls/wall-types.js';
 import { prismL } from '../walls/walls.js';
+import { SPOT_WAYS, spotFrames, spotLines } from './ceil-spots.js';
 import { cuttersIn, zoneMinusCutters } from './plan-cutters.js';
 import { slabUnder } from './second-light.js';
 
@@ -444,12 +445,15 @@ export function ceilLayout(e) {
       return off < 80 && Math.min(p1, s1) - Math.max(p0, s0) > 0;
     });
   };
-  for (let x = x0 + sC / 2; x < x1; x += sC)
+  // the recessed spots: the lines of the profiles go round them (`spf: 'grid'`) or the profiles are cut and framed below ('frame')
+  const spots = e.spf && XT.dev.ceilHoles ? XT.dev.ceilHoles(e).map(q => ({ ...R.to(q.p), r: q.r })) : [],
+    lines = (a, b, st, k) => spotLines(a, b, st, e.spf === 'grid' ? spots.map(q => ({ x: q[k], r: q.r })) : []);
+  for (const x of lines(x0, x1, sC, 'x'))
     for (const [a, b] of polyHits(pswap, x))
       if (!nearTrack(P(x, a + 30), P(x, b - 30))) r.bear.push([P(x, a + inset(P(x, a))), P(x, b - inset(P(x, b)))]);
   // a hanger may not stand on a connector: the clear distance between their middles along the base profile
   const need = hangClear(e);
-  for (let y = y0 + sB / 2; y < y1; y += sB)
+  for (const y of lines(y0, y1, sB, 'y'))
     for (const [a, b] of polyHits(loops, y)) {
       if (nearTrack(P(a + 30, y), P(b - 30, y))) continue;
       r.base.push([P(a + inset(P(a, y)), y), P(b - inset(P(b, y)), y)]);
@@ -482,6 +486,18 @@ export function ceilLayout(e) {
       r.hangTrack++;
     }
   }
+  r.lint = [];
+  r.lcross = [];
+  if (e.spf === 'frame') {
+    const edge = (h, v) => h.find(([a, b]) => v >= a && v <= b) || [v, v];
+    for (const q of spots) {
+      const h = edge(polyHits(loops, q.y), q.x),
+        v = edge(polyHits(pswap, q.x), q.y);
+      q.edge = { x0: h[0] + 30, x1: h[1] - 30, y0: v[0] + 30, y1: v[1] - 30 };
+    }
+    spotFrames(r, spots, e.sys === 'П113', need);
+  }
+  r.lintL = r.lint.reduce((s, [a, b]) => s + dist(a, b), 0) / 1000;
   r.bearL = r.bear.reduce((s, [a, b]) => s + dist(a, b), 0) / 1000;
   r.baseL = r.base.reduce((s, [a, b]) => s + dist(a, b), 0) / 1000;
   // the connectors stand where a bearing profile (along y) crosses a base one (along x): the real crossings of the layout
@@ -691,6 +707,19 @@ function buildCeilParts3(e) {
     for (const [a, b] of r.base)
       ceilProfPut(mb, a.x, a.y, b.x, a.y, zb, 'ПП 60/27 основной') ||
         mb.box(a.x, a.y - 30, zb, b.x, a.y + 30, zb + 27, '#a7afb8');
+    // the framing of the holes of the spots: the lintels stand at the level of the profiles they hold
+    if (r.lint.length) mb.tag('Обрамление спота: перемычка ПП 60/27');
+    for (const [a, b] of r.lint)
+      ceilProfPut(mb, a.x, a.y, b.x, b.y, z + th, 'Обрамление спота: перемычка ПП 60/27') ||
+        mb.box(
+          Math.min(a.x, b.x) - (a.x === b.x ? 30 : 0),
+          Math.min(a.y, b.y) - (a.y === b.y ? 30 : 0),
+          z + th,
+          Math.max(a.x, b.x) + (a.x === b.x ? 30 : 0),
+          Math.max(a.y, b.y) + (a.y === b.y ? 30 : 0),
+          z + th + 27,
+          '#b9c0c8'
+        );
     mb.tag('Подвесы');
     const ztop = z + (e.gap || 100);
     const HG = ceilHanger(e);
@@ -730,6 +759,8 @@ function buildCeilParts3(e) {
       mb.tag('Соединитель одноуровневый «краб»');
       for (const q of r.cross) crabPut(mb, q.x, q.y, zb + 27, { screws: e.jk !== 'punch' });
     } else for (const q of r.cross) cross2Put(mb, q.x, q.y, zb, 1, 0);
+    if (r.lcross.length) mb.tag('Соединитель одноуровневый «краб»');
+    for (const q of r.lcross) crabPut(mb, q.x, q.y, z + th + 27, { screws: e.jk !== 'punch' });
     mb.tag('ПН 28/27 по периметру');
     for (const pts of [r.poly, ...r.holes])
       for (let i = 0; i < pts.length; i++) {
@@ -907,7 +938,7 @@ XT.ceil = {
     const r = ceilLayout(e);
     const bq = ceilBoardQ(e),
       grp = ceilGroup(e);
-    const info = `<dl class="props">${cR('Площадь', fmtNum(r.A, 2) + ' м²')}${cR('Периметр', fmtNum(r.Pm, 2) + ' м')}${bq.A > 0.005 ? cR('Короба и перепады', `${fmtNum(bq.A, 2)} м² · ${fmtNum(bq.L, 2)} м`) : ''}${r.frame.length ? cR('Ниша карниза', `кромка ${fmtNum(r.frameL, 2)} м · бортик ${fmtNum(bq.nA, 2)} м²${e.kind === 'gkl' ? ` · подвесов ${r.hangTrack} шт` : ''}`) : ''}${grp.length > 1 ? cR('Единый каркас', `с ${grp.length - 1} потол. (общий раскрой, без ПН на стыке)`) : ''}${e.kind === 'gkl' ? cR('Листов (раскрой)', r.sheets + ' шт') + cR('Подвесов', r.hang.length + ' шт') + cR('ПП 60/27', fmtNum(r.bearL + r.baseL, 1) + ' м') : ''}${e.kind === 'stretch' ? cR('Закладных под светильники', stretchLights(e) + ' шт') : ''}</dl>`;
+    const info = `<dl class="props">${cR('Площадь', fmtNum(r.A, 2) + ' м²')}${cR('Периметр', fmtNum(r.Pm, 2) + ' м')}${bq.A > 0.005 ? cR('Короба и перепады', `${fmtNum(bq.A, 2)} м² · ${fmtNum(bq.L, 2)} м`) : ''}${r.frame.length ? cR('Ниша карниза', `кромка ${fmtNum(r.frameL, 2)} м · бортик ${fmtNum(bq.nA, 2)} м²${e.kind === 'gkl' ? ` · подвесов ${r.hangTrack} шт` : ''}`) : ''}${grp.length > 1 ? cR('Единый каркас', `с ${grp.length - 1} потол. (общий раскрой, без ПН на стыке)`) : ''}${e.kind === 'gkl' ? cR('Листов (раскрой)', r.sheets + ' шт') + cR('Подвесов', r.hang.length + ' шт') + cR('ПП 60/27', fmtNum(r.bearL + r.baseL + r.lintL, 1) + ' м') : ''}${e.kind === 'stretch' ? cR('Закладных под светильники', stretchLights(e) + ' шт') : ''}</dl>`;
     const G = [
       [
         'Общее',
@@ -962,6 +993,7 @@ XT.ceil = {
           ['Шаг несущих ПП', 'stepC', 'n'],
           ['Шаг основных ПП', 'stepB', 'n'],
           ['Шаг подвесов', 'stepH', 'n'],
+          ['Спот на профиле', 'spf', 's', SPOT_WAYS],
           [
             'Крепление соединителей',
             'jk',
@@ -1088,7 +1120,9 @@ XT.ceil = {
         for (let q = B; q > 0.5; q -= c) o.push(Math.min(c, q));
         return o;
       };
-      const ppPlan = barPlan([...r.bear, ...r.base].map(([a, b]) => dist(a, b)).concat(chunk(bq.st * 1000, 3000)));
+      const ppPlan = barPlan(
+        [...r.bear, ...r.base, ...r.lint].map(([a, b]) => dist(a, b)).concat(chunk(bq.st * 1000, 3000))
+      );
       const ref = pl => String(pl.metres.toFixed(1)).replace('.', ',');
       if (ppPlan.n) {
         put(
@@ -1273,16 +1307,22 @@ XT.ceil = {
         'ccn' + e.sys,
         { name: e.sys === 'П113' ? 'Соединитель одноуровневый «краб»' : 'Соединитель двухуровневый', u: 'шт' },
         x => {
-          x.q += r.conn;
+          x.q += r.conn + (e.sys === 'П113' ? r.lcross.length : 0);
           x.ids.push(e.id);
         }
       );
+      if (e.sys !== 'П113' && r.lcross.length)
+        put(S_, 'ccnП113', { name: 'Соединитель одноуровневый «краб»', u: 'шт' }, x => {
+          x.q += r.lcross.length;
+          x.ids.push(e.id);
+        });
       // the crab is screwed with one self-tapping metal screw into every lug (the owner's rule 2026-12-13; the number of lugs is the model's `meta.lugs`);
       // a punch tool (`jk: 'punch'`) makes the joint without screws: no row, no tool in the specification
       const crabLugs = ((profileInfo('gp-crab-pp') || {}).meta || {}).lugs;
-      if (e.sys === 'П113' && r.conn && e.jk !== 'punch' && crabLugs)
+      const crabs = (e.sys === 'П113' ? r.conn : 0) + r.lcross.length;
+      if (crabs && e.jk !== 'punch' && crabLugs)
         put(S_, 'cscr', { name: 'Шуруп LN 9 — саморез по металлу (клоп) — краб, по 1 в каждый загиб', u: 'шт' }, x => {
-          x.q += r.conn * crabLugs;
+          x.q += crabs * crabLugs;
           x.ids.push(e.id);
         });
       put(S_, 'ctn', { name: 'Шуруп TN 25 (≈23 шт/м² на слой, ориентир.)', u: 'шт' }, x => {

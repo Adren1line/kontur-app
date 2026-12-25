@@ -177,7 +177,7 @@ setTimeout(async () => {
     gk.sys = 'П113';
     documentState.docVer++;
 
-    // --- 6. the hole on a profile: the old remark and the framing stay, the clamps keep clear of the lintels
+    // --- 6. the hole on a profile: the old remark stays; the framing is made by the ceiling (`spf: 'frame'`, test 2012), the clamps keep clear of the lintels
     const s3 = D('lspot', bx + 20, by + 400);
     documentState.docVer++;
     const h3 = spotHits(gk, s3);
@@ -185,15 +185,9 @@ setTimeout(async () => {
     const w3 = iss().filter(i => i[0] === s3.id);
     ok(w3.some(i => /Спот попадает на несущий профиль ГКЛ-потолка — сдвиньте или сделайте обрамление/.test(i[2])), 'the remark about the hole and the framing as before');
     {
-      const mb = MB((x, y, z) => [x, y, z]);
-      const gg = { add() {}, children: [], userData: {} };
-      const keep = meshGroup;
-      let got = null;
-      meshGroup = ms => ((got = ms), { children: [], userData: {} });
-      groupAddMesh = () => {};
-      addCeilLightParts(gk, gg);
-      meshGroup = keep;
-      ok(got && got.some(m => /Обрамление отверстия/.test(m.tag)), 'the framing of the hole is drawn');
+      gk.spf = 'frame';
+      documentState.docVer++;
+      ok(!spotHits(gk, s3).length, 'a framed hole cuts nothing');
       const seat = spotSeat(s3, lcOf(s3)),
         s = frameHalf(75),
         q = L.R.to(s3.p);
@@ -202,6 +196,8 @@ setTimeout(async () => {
         .filter(p => Math.hypot(p[0], p[1]) > 37.5)
         .map(p => L.R.to(P(s3.p.x + p[0], s3.p.y + p[1])));
       ok(a.every(p => Math.abs(Math.abs(p.y - q.y) - s) > 30 || Math.abs(p.x - q.x) > s), 'the clamps do not pass through the lintels');
+      delete gk.spf;
+      documentState.docVer++;
     }
 
     // --- 7. the options of the element: the zones move, the clamps are not distorted

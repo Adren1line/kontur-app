@@ -39,7 +39,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/electrical/index.js` (101 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (209 из 310) используются только внутри блока.
+Точка входа блока — `src/blocks/electrical/index.js` (101 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (210 из 311) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -153,7 +153,7 @@
 |---|---|---|---|
 | geometry | 0 | 28 / 145 | ок |
 | kernel | 0 | 12 / 26 | ок |
-| model | 1 | 34 / 140 | ок |
+| model | 1 | 34 / 142 | ок |
 | catalog | 2 | 13 / 33 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 7 / 10 | ок |
@@ -198,11 +198,11 @@
 | `src/blocks/electrical/bticino.js` | 644 | BTicino Living Now: a block is a support frame (or a row of them) with modules clicked into it, not a row of posts 71 mm apart |
 | `src/blocks/electrical/cable-hops.js` | 1052 | The cables of a level laid clear of one another (wr1) |
 | `src/blocks/electrical/cables.js` | 166 | Cables, corrugated conduits, colours by purpose |
-| `src/blocks/electrical/ceiling-lights.js` | 332 | Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and reinforcement |
+| `src/blocks/electrical/ceiling-lights.js` | 350 | Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and reinforcement |
 | `src/blocks/electrical/checks-electrical.js` | 199 | Checks of the electrical block (docs/validation.js runs them): flush boxes in columns and load-bearing / RC / plasterboard walls, devices under a beam, wall ch… |
 | `src/blocks/electrical/comb-n.js` | 186 | The blue comb bus N and the feed-in terminals of the combs (TASK-ph1, the sample of the owner `use-3pn.jpg`: «Системы 3P+N» — the white comb BS9 3/12 of the ph… |
 | `src/blocks/electrical/dev-host.js` | 156 | Wall-mounted devices (sockets, switches, panels, data outlets…) stay on the face of their wall |
-| `src/blocks/electrical/dev-xt.js` | 240 | XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry… |
+| `src/blocks/electrical/dev-xt.js` | 242 | XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry… |
 | `src/blocks/electrical/device-series.js` | 207 | Wiring-device series (Schneider AtlasDesign / ArtGallery / flush): palettes, frame materials, block defaults and panel rows |
 | `src/blocks/electrical/devices-3d.js` | 507 | 3D models of socket/switch blocks |
 | `src/blocks/electrical/devices.js` | 430 | Modular wiring devices: mechanisms, back boxes, the block panel, keys of switches |
@@ -233,7 +233,7 @@
 | `src/blocks/electrical/wire-xt.js` | 236 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
 | `src/blocks/electrical/wiring.js` | 795 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 41 модулей, 21959 строк.
+Итого: 41 модулей, 21979 строк.
 <!-- auto:end -->
 
 ## Инварианты

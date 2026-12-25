@@ -506,39 +506,39 @@ Window configurator model
 | `hingeAtHigh` | 354 | э | (view2d 1) |
 | `migrate.step(order 31)` | 356 | — |  |
 
-### src/blocks/building/slabs/ceilings.js (1335 строк)
+### src/blocks/building/slabs/ceilings.js (1375 строк)
 
 Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ceilSoundNotes` | 74 | в | Notes of the acoustic ceiling (ТН-ПОТОЛОК) for the checks: the ceiling space that must hold the plate and the profile, the hanger step of t… |
-| `CEILK` | 93 | э | (commands 1) |
-| `ceilTh` | 108 | э | Thickness of the plasterboard of a ceiling, mm: the sheet (12,5 or 9,5 by the property `sht`) × the layers (finishes 2, electrical 1) |
-| `ceilPts` | 110 | — | Outline of the ceiling with rounded corners: rOut for convex corners, rIn for inner (concave) ones |
-| `ceilBase` | 114 | — | The outline after shadow gaps along the walls and the worked corners (round / chamfer / notch) |
-| `ceilOutline` | 118 | э | (finishes 2, hvac 1) |
-| `ceilCut` | 124 | — | The cut outline (columns and shafts at the edges taken off, the ones inside as holes) costs a raster trace — 30–40 ms for the ceilings of t… |
-| `ceilCurvedLen` | 148 | — | Curved part of the ceiling perimeter, m (bent profiles / flexible baguette): arcs of rounded and notched corners |
-| `frameEdgesOf` | 155 | — | Frame edges of a ceiling (uncached): the cut outline's edges that lie on the boundary of a framed cutter |
-| `ceilFrameEdges` | 209 | э | Edges of a ceiling that run along a cut-out with its own frame (a curtain niche): [{a, b, len, depth, kind, cu (id of the cutter), inw (uni… (finishes 2) |
-| `ceilJoins` | 223 | — | Transition lines (ПЕРЕХОД) of a ceiling with the parts that run through a cut-out with a frame taken off: [{a, b, kind}] |
-| `ceilRot` | 261 | — |  |
-| `polyHits` | 267 | — | Intervals [x0, x1] of the line at y inside the loops (even–odd: the outline and its holes) |
-| `swapXY` | 280 | — |  |
-| `hangClear` | 284 | — | The clear distance (mm) between the middles of a hanger and of a connector of the frame of the ceiling e, along the base profile: half of b… |
-| `hangShift` | 298 | — | Moves the hangers of one base profile off the connectors |
-| `ceilHangNote` | 330 | в | Remark of the check about the hangers of a frame ceiling left on connectors ('' — there are none): no free place within HANG_MOVE at the st… |
-| `ceilLayout` | 344 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
-| `drawCeilPlan` | 504 | — |  |
-| `ceilCaption` | 559 | — | The two caption lines of a ceiling on the plan («Натяжной · матовое», «низ +2700»): text and screen point of each, the font; null when the… |
-| `buildCeil3` | 578 | — |  |
-| `clipRect` | 620 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
-| `ceilHanger` | 649 | — | The hanger of a frame ceiling by the gap: { gap (mm, from the web of the main profile to the slab), reach, kind: 'direct' \| 'clamp', rod } |
-| `buildCeilParts3` | 656 | — |  |
-| `ceilBoardQ` | 817 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
-| `XT.ceil` | 841 | — |  |
-| `stretchLights` | 1330 | — |  |
+| `ceilSoundNotes` | 75 | в | Notes of the acoustic ceiling (ТН-ПОТОЛОК) for the checks: the ceiling space that must hold the plate and the profile, the hanger step of t… |
+| `CEILK` | 94 | э | (commands 1) |
+| `ceilTh` | 109 | э | Thickness of the plasterboard of a ceiling, mm: the sheet (12,5 or 9,5 by the property `sht`) × the layers (finishes 2, electrical 1) |
+| `ceilPts` | 111 | — | Outline of the ceiling with rounded corners: rOut for convex corners, rIn for inner (concave) ones |
+| `ceilBase` | 115 | — | The outline after shadow gaps along the walls and the worked corners (round / chamfer / notch) |
+| `ceilOutline` | 119 | э | (finishes 2, hvac 1) |
+| `ceilCut` | 125 | — | The cut outline (columns and shafts at the edges taken off, the ones inside as holes) costs a raster trace — 30–40 ms for the ceilings of t… |
+| `ceilCurvedLen` | 149 | — | Curved part of the ceiling perimeter, m (bent profiles / flexible baguette): arcs of rounded and notched corners |
+| `frameEdgesOf` | 156 | — | Frame edges of a ceiling (uncached): the cut outline's edges that lie on the boundary of a framed cutter |
+| `ceilFrameEdges` | 210 | э | Edges of a ceiling that run along a cut-out with its own frame (a curtain niche): [{a, b, len, depth, kind, cu (id of the cutter), inw (uni… (finishes 2) |
+| `ceilJoins` | 224 | — | Transition lines (ПЕРЕХОД) of a ceiling with the parts that run through a cut-out with a frame taken off: [{a, b, kind}] |
+| `ceilRot` | 262 | — |  |
+| `polyHits` | 268 | — | Intervals [x0, x1] of the line at y inside the loops (even–odd: the outline and its holes) |
+| `swapXY` | 281 | — |  |
+| `hangClear` | 285 | — | The clear distance (mm) between the middles of a hanger and of a connector of the frame of the ceiling e, along the base profile: half of b… |
+| `hangShift` | 299 | — | Moves the hangers of one base profile off the connectors |
+| `ceilHangNote` | 331 | в | Remark of the check about the hangers of a frame ceiling left on connectors ('' — there are none): no free place within HANG_MOVE at the st… |
+| `ceilLayout` | 345 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
+| `drawCeilPlan` | 520 | — |  |
+| `ceilCaption` | 575 | — | The two caption lines of a ceiling on the plan («Натяжной · матовое», «низ +2700»): text and screen point of each, the font; null when the… |
+| `buildCeil3` | 594 | — |  |
+| `clipRect` | 636 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
+| `ceilHanger` | 665 | — | The hanger of a frame ceiling by the gap: { gap (mm, from the web of the main profile to the slab), reach, kind: 'direct' \| 'clamp', rod } |
+| `buildCeilParts3` | 672 | — |  |
+| `ceilBoardQ` | 848 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
+| `XT.ceil` | 872 | — |  |
+| `stretchLights` | 1370 | — |  |
 
 ### src/blocks/building/slabs/floor-parts-ui.js (645 строк)
 

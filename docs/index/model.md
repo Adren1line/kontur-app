@@ -160,7 +160,7 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `undoSame` | 179 | э | True when a step equals the current document (shell 2) |
 | `undoPrune` | 187 | — | Drops pooled strings no step refers to any more (cheap: runs when the pool has grown well past the steps) |
 | `dropBadEnts` | 201 | э | Removes the elements that are not fit to live in the document (NaN, beyond ±10 km) after an import or the agent; they go to the quarantine… (io 1) |
-| `pushUndo` | 214 | э | (building 17, shell 16, views 11, plumbing 10, electrical 8, hvac 8, furniture 7, drafting 6, finishes 4, mep 4, io 3, agent 2, assembly 2, commands 1, heating 1, routing 1, spec 1, uikit 1, view3d 1) |
+| `pushUndo` | 214 | э | (building 17, shell 16, views 11, plumbing 10, electrical 9, hvac 8, furniture 7, drafting 6, finishes 4, mep 4, io 3, agent 2, assembly 2, commands 1, heating 1, routing 1, spec 1, uikit 1, view3d 1) |
 | `undoJoin` | 226 | э | Joins the undo steps taken after the stack had `depth` entries into one: the first of them (the state before the whole action) stays, so on… (mep 2, plumbing 1) |
 | `undoBack` | 233 | э | Takes back everything done after the undo stack had `depth` entries and forgets it (an action of several steps that failed midway) (mep 2) |
 | `undo` | 242 | э | (shell 6, commands 1, drafting 1, mep 1, plumbing 1) |
@@ -175,7 +175,7 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `flushSave` | 346 | — | Writes the project at once (the autosave timer is skipped); true when it is stored |
 | `save` | 398 | э | (shell 5, finishes 1, view3d 1, views 1) |
 | `savePending` | 403 | — | True while an autosave is waiting for its timer (a change was made less than 400 ms ago) |
-| `changed` | 416 | э | (building 18, shell 16, views 12, plumbing 11, hvac 8, drafting 7, electrical 7, furniture 6, finishes 4, mep 4, io 3, agent 2, assembly 2, commands 2, heating 1, spec 1, uikit 1, view3d 1) |
+| `changed` | 416 | э | (building 18, shell 16, views 12, plumbing 11, electrical 8, hvac 8, drafting 7, furniture 6, finishes 4, mep 4, io 3, agent 2, assembly 2, commands 2, heating 1, spec 1, uikit 1, view3d 1) |
 | `tx` | 449 | э | (network 3, drafting 2) |
 | `addEnt` | 519 | э | (building 8, drafting 6, hvac 6, furniture 5, finishes 4, commands 2, electrical 2, plumbing 2, views 2, assembly 1, heating 1, shell 1) |
 | `eraseIds` | 536 | э | (agent 1, commands 1, hvac 1) |

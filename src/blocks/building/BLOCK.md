@@ -423,7 +423,7 @@
 | `src/blocks/building/openings/window-3d.js` | 264 | The 3D model of a window (XT.window.build3): the frame, the mullions and the transom, the sashes with the handles, hinges and insect screens, the glass units w… |
 | `src/blocks/building/openings/window-parts.js` | 406 | Shaped parts of a PVC window, in the local frame of the window model (s — along the wall, d — across it, + into the room, z — up; see buildWin3 in view3d/build… |
 | `src/blocks/building/openings/windows.js` | 361 | Window configurator model |
-| `src/blocks/building/slabs/ceilings.js` | 1335 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
+| `src/blocks/building/slabs/ceilings.js` | 1375 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
 | `src/blocks/building/slabs/floor-parts-ui.js` | 645 | «Конструктор пола»: what the floor zone does with its parts (floor-parts.js) — the joints between the regions (kinds by the difference of heights and coverings… |
 | `src/blocks/building/slabs/floor-parts.js` | 532 | Parts of a floor zone (floorz.parts, «Конструктор пола»): the dividing lines and closed outlines drawn inside a zone (polylines with arc segments, the same dat… |
 | `src/blocks/building/slabs/floors.js` | 1688 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
@@ -467,7 +467,7 @@
 | `src/blocks/building/walls/walls.js` | 2260 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 300 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 65 модулей, 35216 строк.
+Итого: 65 модулей, 35256 строк.
 <!-- auto:end -->
 
 ## Инварианты

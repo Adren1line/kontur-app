@@ -188,24 +188,26 @@ The blue comb bus N and the feed-in terminals of the combs (TASK-ph1, the sample
 | `feedInSvg` | 152 | в | A feed-in terminal on the front drawing: the body (12 mm wide) with the screw, its bottom at y |
 | `combNSpec` | 164 | в | The comb N and the feed-in terminals in the list of parts: pieces of 12 poles (BS9 1/12 NA) for the runs; terminals 3P on the 3P combs, 1P… |
 
-### src/blocks/electrical/ceiling-lights.js (332 строк)
+### src/blocks/electrical/ceiling-lights.js (350 строк)
 
 Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and reinforcement
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ceilLights` | 24 | — |  |
-| `ceilTracks` | 34 | — |  |
-| `spotCut` | 37 | — |  |
-| `spotHits` | 42 | э | which GKL profiles does a recessed spot hit? (samples 1) |
-| `spotClamps` | 50 | — | The clamps of a recessed spot against the profiles of its plasterboard ceiling: the seat of the spot (spot-models.js spotSeat) when the hol… |
-| `ceilSpotCuts` | 55 | в | The round holes the spots drawn by a model make in a ceiling: [{ p, r }] (the sheet and the film are really cut: the reflector is seen in t… |
-| `ceilExtras` | 64 | — |  |
-| `addCeilLightParts` | 191 | э | Exploded / parts view of a ceiling: profile frame, platforms and reinforcement for the lights (added to XT.ceil.parts3) (building 1) |
-| `addCeilSpotHoles` | 202 | э | Cut-outs for recessed spots in a GKL ceiling (added to XT.ceil.build3) (building 1) |
-| `ceilLightsKey` | 215 | э | 3D cache key part: lights and tracks in the ceiling (building 1) |
-| `drawCeilLightsOverlay` | 229 | э | Plan overlay: GKL profile layout, spot collisions with profiles, stretch-ceiling platforms (called from XT.ceil.draw) (building 1) |
-| `lightCeilIssues` | 302 | в |  |
+| `ceilLights` | 25 | — |  |
+| `ceilTracks` | 35 | — |  |
+| `ceilSpotZones` | 39 | в | The holes of the recessed spots of a plasterboard ceiling: [{ p, r }] — the place and the radius with the clearance of the hole (the layout… |
+| `spotCut` | 44 | — |  |
+| `spotHits` | 49 | э | which GKL profiles does a recessed spot hit? (samples 1) |
+| `spotClamps` | 57 | — | The clamps of a recessed spot against the profiles of its plasterboard ceiling: the seat of the spot (spot-models.js spotSeat) when the hol… |
+| `ceilSpotCuts` | 62 | в | The round holes the spots drawn by a model make in a ceiling: [{ p, r }] (the sheet and the film are really cut: the reflector is seen in t… |
+| `ceilExtras` | 71 | — |  |
+| `addCeilLightParts` | 184 | э | Exploded / parts view of a ceiling: profile frame, platforms and reinforcement for the lights (added to XT.ceil.parts3) (building 1) |
+| `addCeilSpotHoles` | 195 | э | Cut-outs for recessed spots in a GKL ceiling (added to XT.ceil.build3) (building 1) |
+| `ceilLightsKey` | 208 | э | 3D cache key part: lights and tracks in the ceiling (building 1) |
+| `drawCeilLightsOverlay` | 222 | э | Plan overlay: GKL profile layout, spot collisions with profiles, stretch-ceiling platforms (called from XT.ceil.draw) (building 1) |
+| `spotWays` | 302 | — | The buttons of the remark «the spot is on a profile»: the ways of the ceiling that really free this spot |
+| `lightCeilIssues` | 319 | в | The remarks about the lights in the ceilings: a hole on a profile, a clamp on a profile, a light without its ceiling, the tracks |
 
 ### src/blocks/electrical/checks-electrical.js (199 строк)
 
@@ -245,16 +247,16 @@ Wall-mounted devices (sockets, switches, panels, data outlets…) stay on the fa
 | `wallGap` | 135 | — | The gap, mm, between a point and the surface of the nearest straight wall (Infinity when there is none) |
 | `devHostIssues` | 140 | в | Issues: wall devices that are not on a wall: no wall at their place (the gap to the surface is told) |
 
-### src/blocks/electrical/dev-xt.js (240 строк)
+### src/blocks/electrical/dev-xt.js (242 строк)
 
 XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `XT.dev` | 39 | — |  |
-| `devFields` | 167 | — | Simple fields of a device for the properties table (XT.dev.fields) |
-| `devPanel` | 219 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
-| `devPanelAfter` | 237 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
+| `devFields` | 169 | — | Simple fields of a device for the properties table (XT.dev.fields) |
+| `devPanel` | 221 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
+| `devPanelAfter` | 239 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
 
 ### src/blocks/electrical/device-series.js (207 строк)
 

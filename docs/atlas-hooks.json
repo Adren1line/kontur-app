@@ -6182,6 +6182,23 @@
       ],
       "nav": true,
       "from": "sp1, 2026-12-25"
+    },
+    {
+      "id": "nav-building-cg1",
+      "target": {
+        "kind": "block",
+        "name": "building"
+      },
+      "title": "Спот на профиле потолка ГКЛ: сообщить, сдвинуть раскладку, обрамление",
+      "when": "Раскладка профилей потолка должна обходить отверстие; вырез профиля и перемычки у спота; кнопки замечания «Спот попадает на … профиль»; шаг линий после сдвига",
+      "where": "src/blocks/building/slabs/ceil-spots.js (`spotLines`, `moveLines`, `spotFrames`, `SPOT_WAYS`), ceilings.js (`ceilLayout`: `spf`, `lint`, `lcross`; `buildCeilParts3`; спецификация), src/blocks/electrical/ceiling-lights.js (`ceilSpotZones`, `spotWays`, `lightCeilIssues`), dev-xt.js (`XT.dev.ceilHoles`)",
+      "how": "Отверстия потолок получает хуком `XT.dev.ceilHoles(c)` → [{p, r}], импорта из electrical нет. `spotLines(x0, x1, step, zones)` — чистая функция: сдвиг всей сетки, затем подбор отдельных линий (шаг ≤ заданного). `spotFrames` режет `r.bear` / `r.base` и добавляет `r.lint` (перемычки) и `r.lcross` (крабы); подвес над вырезом переезжает.",
+      "tests": [
+        "2012-cg1-ceil-spot-grid",
+        "2000-sp1-spots"
+      ],
+      "nav": true,
+      "rules": []
     }
   ]
 }

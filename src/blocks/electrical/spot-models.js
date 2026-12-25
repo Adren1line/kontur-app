@@ -67,7 +67,7 @@ function ceilBars(c) {
     const L = ceilLayout(c);
     const o = L.R.to({ x: 0, y: 0 }),
       u = L.R.to({ x: 1, y: 0 });
-    r = { R: L.R, rot: Math.atan2(u.y - o.y, u.x - o.x), bear: L.bear, base: L.base };
+    r = { R: L.R, rot: Math.atan2(u.y - o.y, u.x - o.x), bear: L.bear, base: L.base, lint: L.lint || [] };
     LAY.m.set(c.id, r);
   }
   return r;
@@ -106,10 +106,19 @@ export function spotCutHits(c, d, cut) {
     if (Math.abs(q.x - a.x) < R + PP_HALF && q.y > Math.min(a.y, b.y) - R && q.y < Math.max(a.y, b.y) + R)
       out.push({ kind: 'bear', a, b });
   }
+  // the lintels of a neighbouring spot
+  for (const [a, b] of r.lint)
+    if (
+      q.x > Math.min(a.x, b.x) - R - (a.x === b.x ? PP_HALF : 0) &&
+      q.x < Math.max(a.x, b.x) + R + (a.x === b.x ? PP_HALF : 0) &&
+      q.y > Math.min(a.y, b.y) - R - (a.y === b.y ? PP_HALF : 0) &&
+      q.y < Math.max(a.y, b.y) + R + (a.y === b.y ? PP_HALF : 0)
+    )
+      out.push({ kind: 'lint', a, b });
   return out;
 }
 /** Half-side of the framing of a hole that cuts a profile: the lintels ПП 60/27 lie on both sides of the hole, mm from its centre. */
-export const frameHalf = cut => cut / 2 + 40;
+const frameHalf = cut => cut / 2 + 40;
 /**
  * What lies on the sheet round a spot, as boxes [x0, y0, x1, y1] in the axes of the layout: the profiles of the level of the sheet (the upper level of
  * П112 is above the clamps), without the pieces cut out by the framing of the hole, and the lintels of the framing.
@@ -140,6 +149,11 @@ function seatObstacles(c, d, cut, clampTop) {
         if (x1 > q.x + s) out.push([q.x + s, a.y - PP_HALF, x1, a.y + PP_HALF]);
       } else out.push([x0, a.y - PP_HALF, x1, a.y + PP_HALF]);
     }
+  for (const [a, b] of r.lint) {
+    const w = a.x === b.x ? PP_HALF : 0,
+      h = PP_HALF - w;
+    out.push([Math.min(a.x, b.x) - w, Math.min(a.y, b.y) - h, Math.max(a.x, b.x) + w, Math.max(a.y, b.y) + h]);
+  }
   if (hits.length)
     for (const sg of [-1, 1]) out.push([q.x - s, q.y + sg * s - PP_HALF, q.x + s, q.y + sg * s + PP_HALF]);
   return { q, rot: r.rot, boxes: out };

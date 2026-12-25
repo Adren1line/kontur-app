@@ -6,6 +6,7 @@
 import { S, view } from '../../core/document.js';
 import { TAU, ctx } from '../../core/env.js';
 import { P, add, inPoly, mul, nrm, sub } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { query } from '../../core/query.js';
 import { themeState } from '../../ui/theme.js';
@@ -15,7 +16,7 @@ import { hexA, pathPoly, w2s } from '../view2d/index.js';
 import { groupAddMesh, meshGroup } from '../view3d/index.js';
 import { ceilKindAt, lcOf } from './lights.js';
 import { pendBox } from './pendants.js';
-import { SPOT_MODELS, frameHalf, spotCutHits, spotHoleR, spotSeat } from './spot-models.js';
+import { SPOT_MODELS, spotCutHits, spotHoleR, spotSeat } from './spot-models.js';
 import { trackChecks, trackPath, trackSize } from './tracks.js';
 
 /* свет ↔ потолок: раскладка профиля ГКЛ на плане, споты не должны попадать на профиль (иначе обрамление),
@@ -33,6 +34,12 @@ function ceilLights(c) {
 }
 function ceilTracks(c) {
   return S.ents.filter(t => t.type === 'track' && t.pts.some(p => inPoly(p, c.pts)));
+}
+/** The holes of the recessed spots of a plasterboard ceiling: [{ p, r }] — the place and the radius with the clearance of the hole (the layout of the frame goes by them). */
+export function ceilSpotZones(e) {
+  return ceilLights(e)
+    .filter(d => RECESSED.has(d.kind))
+    .map(d => ({ p: d.p, r: spotCut(d) / 2 }));
 }
 function spotCut(d) {
   const c = lcOf(d);
@@ -73,20 +80,6 @@ function ceilExtras(c, mb) {
       // the sheets of the detailed ceiling are whole boxes: the hole is shown by a dark disc under the sheet
       mb.tag('Отверстия под споты (вырез в ГКЛ)');
       mb.cyl(d.p.x, d.p.y, z - 0.6, z - 0.2, cut / 2, '#1f2327', 28);
-      const hits = spotHits(c, d);
-      if (hits.length) {
-        mb.tag('Обрамление отверстия: вырез профиля + перемычки ПП 60/27');
-        const s = frameHalf(cut);
-        const R = ceilLayout(c).R;
-        for (const sg of [
-          [-s, -s, s, -s],
-          [-s, s, s, s]
-        ]) {
-          const a = R.back(P(R.to(d.p).x + sg[0], R.to(d.p).y + sg[1])),
-            b = R.back(P(R.to(d.p).x + sg[2], R.to(d.p).y + sg[3]));
-          mb.obox([a.x, a.y, z + th + 13], [b.x, b.y, z + th + 13], 60, 27, '#d9a441');
-        }
-      }
     }
     if (c.kind === 'stretch') {
       // the hidden spot is a housing fixed to the slab by its own brackets (the model): no platform is drawn for it
@@ -247,6 +240,11 @@ export function drawCeilLightsOverlay(e, o) {
       ctx.stroke();
     }
     ctx.setLineDash([]);
+    ctx.strokeStyle = hexA('#3f9d5a', 0.9);
+    for (const [a, b] of r.lint) {
+      pathPoly([r.R.back(a), r.R.back(b)], false);
+      ctx.stroke();
+    }
     ctx.fillStyle = hexA('#a7afb8', 0.8);
     for (const h of r.hang) {
       const s = w2s(r.R.back(h));
@@ -299,6 +297,25 @@ export function drawCeilLightsOverlay(e, o) {
   }
   ctx.restore();
 }
+const HIT_NAME = { base: 'основной', bear: 'несущий', lint: 'соседний (перемычка)' };
+/** The buttons of the remark «the spot is on a profile»: the ways of the ceiling that really free this spot. */
+function spotWays(c, d) {
+  return [
+    ['grid', 'Сдвинуть раскладку профилей', 'Профили этого потолка обойдут все споты, шаг не станет больше заданного'],
+    ['frame', 'Сделать обрамление', 'Профиль вырезается у спота, концы держат перемычки на крабах']
+  ]
+    .filter(([k]) => !spotCutHits({ ...c, id: `${c.id}:${k}`, spf: k }, d, spotCut(d)).length)
+    .map(([k, l, t]) => ({
+      l,
+      t,
+      run: () => {
+        pushUndo();
+        c.spf = k;
+        changed();
+      }
+    }));
+}
+/** The remarks about the lights in the ceilings: a hole on a profile, a clamp on a profile, a light without its ceiling, the tracks. */
 export function lightCeilIssues(add_) {
   for (const c of query('ceil')) {
     for (const d of ceilLights(c)) {
@@ -307,8 +324,9 @@ export function lightCeilIssues(add_) {
         add_(
           d,
           'warn',
-          `Спот попадает на ${h.map(x => (x.kind === 'base' ? 'основной' : 'несущий')).join(' и ')} профиль ГКЛ-потолка — сдвиньте или сделайте обрамление (вырез профиля + перемычки).`,
-          d.p
+          `Спот попадает на ${h.map(x => HIT_NAME[x.kind]).join(' и ')} профиль ГКЛ-потолка — сдвиньте или сделайте обрамление (вырез профиля + перемычки).`,
+          d.p,
+          c.spf ? [] : spotWays(c, d)
         );
       const seat = spotClamps(c, d);
       if (seat && seat.clash)

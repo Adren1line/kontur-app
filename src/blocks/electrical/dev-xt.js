@@ -24,7 +24,7 @@ import { captionBox, devTagSpec, drawDev } from '../view2d/index.js';
 import { buildDev3 } from '../view3d/index.js';
 import { backboxGroup, backboxKey, boxWallHoles } from './backboxes.js';
 import { devFrameBodies } from './box-frame.js';
-import { ceilSpotCuts } from './ceiling-lights.js';
+import { ceilSpotCuts, ceilSpotZones } from './ceiling-lights.js';
 import { devSetZ, devZEff } from './dev-height.js';
 import { devHostFlip } from './dev-host.js';
 import { blkSpec } from './devices-3d.js';
@@ -37,6 +37,8 @@ import { DEDICATED } from './wire-colors.js';
 import { allKeys, isLight, isSwitch } from './wiring.js';
 
 XT.dev = {
+  /** The holes of the recessed spots in a plasterboard ceiling, [{ p, r }]: its frame is laid by them (building/slabs/ceil-spots.js). */
+  ceilHoles: c => ceilSpotZones(c),
   /** The wall was flipped (flipWall): a wall device stays on the same face of the room (devHostFlip). */
   hostFlip: (e, w, L) => devHostFlip(e, w, L),
   /** Miniature of a row: the device itself for the rows «Выключатель …» / «Розетка …» (frames and boxes are its parts); a cable outlet has no picture of its own (a placeholder box). */
